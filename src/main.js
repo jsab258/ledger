@@ -20,7 +20,7 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
-import { lookStep, lookSwitch } from './render/look.js';
+import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame } from './render/look.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
@@ -508,7 +508,9 @@ async function boot() {
     setStepped: (on) => {
       stepped = !!on;
       ui.stepped = stepped;
+      lookClock(stepped);
     },
+    lookAfterStep,
     saveText: hook.saveText,
     loadWeek,
     bank: (seconds) => BANK.spend(seconds), // the game's own accumulator, for the door's frames call (8.11.2)
@@ -1437,11 +1439,22 @@ function fixedStep() {
     // measured at once (on the real clock the frame after this step does it).
     const k0 = stopwatch();
     if (lookStep() && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play') {
-      syncActors(0, camera);
-      frame(0, time, drawCostS > 0 ? drawCostS : undefined);
+      lookMeasureFrame((t) => {
+        syncActors(0, camera);
+        frame(0, t, drawCostS > 0 ? drawCostS : undefined);
+      });
       TICKLOG.noteAfter('look', stopwatch() - k0, 1, G.t);
     }
   }
+}
+// C5b (B-152): on the stepped clock the eye measures by the step count alone. The door calls this after each of its
+// steps; when the look's own gap has passed, the picture is drawn once for the measure, outside the logic step's time.
+function lookAfterStep() {
+  if (!stepped || window.LEDGER_NORENDER || G.story.phase !== 'play' || !lookStepDue()) return;
+  lookMeasureFrame((t) => {
+    syncActors(0, camera);
+    frame(0, t, drawCostS > 0 ? drawCostS : undefined);
+  });
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';

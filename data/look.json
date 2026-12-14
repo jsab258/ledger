@@ -789,6 +789,18 @@
    "value": 0.8,
    "unit": "",
    "src": "builder's first value (C5b, LOOK-F01-GROUND), the 0.8 that stood written in effects.js since slice 1, now a row: the share of the horizon's tone that the water and the wet ground mirror outside a spell. 0.92 (the sky shader's own horizon, so the far sea meets the sky) was built and run on 14 Dec (build 989f111c085e): the far band's structure rose from 0.105 to 0.109, and at Mickey's front the brick's pink share rose from 0.147 to 0.162 of 0.15 in the eye's darker state (build/DECISIONS.md B-148, B-149), so the row holds 0.8"
+  },
+  {
+   "id": "look.stepped_measure_s",
+   "value": 0.5,
+   "unit": "s of step time",
+   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): on the stepped clock, how often the door draws a frame for the eye's measure, by the step count alone. Frames the machine's clock draws there never measure, so the same steps and camera give the same exposure. On the real clock look.measure_per_s stands"
+  },
+  {
+   "id": "look.cut_speed_m_s",
+   "value": 30,
+   "unit": "m/s",
+   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): a drawn camera that moved faster than this between two of the eye's measures has cut to another place (a restored save, a harness's fixed view), and its first measure there is always taken, whatever the dead band holds. 30 m/s is 67 miles an hour, faster than anything in the town is driven"
   }
  ],
  "materials": [

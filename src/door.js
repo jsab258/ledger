@@ -70,6 +70,7 @@ export function makeDoor(x) {
           for (let j = 0; j < n; j++) {
             window.LEDGER.step();
             stepsRun++;
+            if (x.lookAfterStep) x.lookAfterStep(); // the eye's measure by the step count (look.js, B-152)
           }
           x.present();
           ran++;
@@ -80,6 +81,7 @@ export function makeDoor(x) {
       for (let i = 0; i < a.steps; i++) {
         window.LEDGER.step();
         stepsRun++;
+        if (x.lookAfterStep) x.lookAfterStep(); // the eye's measure by the step count (look.js, B-152)
       }
       x.present();
       return { ok: true, steps: a.steps };

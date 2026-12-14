@@ -213,8 +213,12 @@ function gradeAt(state, elev) {
 
 // Eye adaptation (5.12.2 step 2). scene: the picture's centre-weighted log average of scene luminance, as last
 // measured on a drawn frame; value: the factor now applied; on: the look switch (off draws the pin alone).
-const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false };
+// C5b (B-152): byStep, the stepped clock is on and the eye measures by the step count alone; due, the frame being drawn
+// now is one the step count asked for; eye, where the drawn camera stood at the last measure.
+const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false, byStep: false, due: false, eye: null };
 const SPELL_EXPOSURE = lookNum('look.spell_exposure');
+const STEPPED_MEASURE_S = lookNum('look.stepped_measure_s'),
+  CUT_SPEED = lookNum('look.cut_speed_m_s');
 // C5b: the picture's view. null is the picture; 'kinds' draws every pixel flat in its surface's key colour with the
 // post chain bypassed (effects.js drawKinds), for the oracles' colour and car measures. A presentation switch, never
 // saved.
@@ -268,6 +272,8 @@ export function lookNow() {
     toneMap: { agx: LOOK.agx, acesInputGain: LOOK.acesIn },
     rendererToneMapping: LOOK.rendererToneMapping ? LOOK.rendererToneMapping() : null,
     measuredSceneLuminance: A.scene,
+    measuredAtStep: A.measuredAt > -1e8 ? A.measuredAt : null,
+    measuresByStep: A.byStep,
     steps: A.steps,
   };
 }
@@ -286,7 +292,28 @@ export function lookStep() {
     A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside)), POWER), lo, hi);
   } else A.target = clamp(1, lo, hi);
   A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
-  return A.steps <= A.framesUntil && lookWantsMeasure();
+  return A.steps <= A.framesUntil && sinceMeasure() * MEASURE_PER_S >= 1;
+}
+// C5b (B-152): the stepped clock. There the picture is drawn by the machine's clock, a few frames a real second, so
+// which frame the eye measured differed by the run and one build gave two exposures (B-149, B-151). On the stepped
+// clock the eye measures only on frames the step count asks for: the frames after a change of space (lookStep) and one
+// every look.stepped_measure_s of step time, drawn by the door after its step (lookStepDue); a frame the machine's
+// clock draws never measures. The same steps and camera then give the same exposure. On the real clock nothing changes.
+const sinceMeasure = () => (A.steps - A.measuredAt) * STEP_S;
+export function lookClock(stepped) {
+  A.byStep = !!stepped;
+  A.due = false;
+}
+export const lookStepDue = () => A.byStep && sinceMeasure() >= STEPPED_MEASURE_S;
+// Draw one frame for the eye's measure (the caller's draw), in the frame's time by the step count, so the water and
+// the rain stand the same in it every run.
+export function lookMeasureFrame(draw) {
+  A.due = true;
+  try {
+    draw(A.steps * STEP_S);
+  } finally {
+    A.due = false;
+  }
 }
 // The camera's space: a room or the street. Outdoors the clamp holds at once (never brighter than the pin).
 export function lookInside(inside) {
@@ -300,8 +327,15 @@ export function lookInside(inside) {
 }
 // A drawn frame asks whether its picture should be measured (at most so many times a second of step time), and
 // hands the measure back: the cells' luminances, row by row.
-export const lookWantsMeasure = () => (A.steps - A.measuredAt) * STEP_S * MEASURE_PER_S >= 1;
-export function lookMeasured(cells) {
+export const lookWantsMeasure = () => (A.byStep ? A.due : sinceMeasure() * MEASURE_PER_S >= 1);
+// eye: where the drawn camera stands, world metres. A camera that moved faster than look.cut_speed_m_s since the last
+// measure has cut to another place (a restored save, a harness's fixed view), and its measure is always taken, so a
+// place is measured the same way whatever was looked at before it (B-152).
+export function lookMeasured(cells, eye) {
+  if (eye) {
+    if (A.eye && Math.hypot(eye.x - A.eye[0], eye.y - A.eye[1], eye.z - A.eye[2]) > CUT_SPEED * Math.max(sinceMeasure(), STEP_S)) A.fresh = true;
+    A.eye = [eye.x, eye.y, eye.z];
+  }
   let sum = 0,
     wsum = 0;
   const W = LOOK.gridW,

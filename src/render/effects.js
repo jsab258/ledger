@@ -62,6 +62,7 @@ const C = {
   hgN: col('#15110f'),
 };
 const drawnCam = new THREE.PerspectiveCamera(); // a copy of the camera the scene was last drawn through (contact shadow, motion blur)
+const EYE_NOW = new THREE.Vector3(); // where it stands, for the eye's measure (look.js lookMeasured, B-152)
 // C5b: the bright spell's light and the sun's shadow box, from data/look.json
 const SPELL_SUN = lookNum('look.spell_sun_rgb'),
   SPELL_SKY = lookNum('look.spell_sky_rgb'),
@@ -387,7 +388,7 @@ class MeasurePass extends Pass {
     renderer.setRenderTarget(old);
     for (let i = 0; i < this.cells.length; i++)
       this.cells[i] = Math.pow(2, ((this.bytes[i * 4] * 256 + this.bytes[i * 4 + 1]) / 65535) * 32 - 16);
-    lookMeasured(this.cells);
+    lookMeasured(this.cells, EYE_NOW.setFromMatrixPosition(drawnCam.matrixWorld));
   }
   dispose() {
     this.rt.dispose();
