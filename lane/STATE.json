@@ -2,7 +2,24 @@
  "id": "J16",
  "slices": 1,
  "status": "done",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261214-1042",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 25.0,
+   "dollars": 0.1951,
+   "tokens": {
+    "fresh_input": 256299,
+    "cache_read": 9815424,
+    "cache_write": 0,
+    "output": 49468
+   },
+   "window": "mixed",
+   "status": "done",
+   "note": ""
+  }
+ ],
  "minutes": 25.0,
  "dollars": 0.1951
 }
