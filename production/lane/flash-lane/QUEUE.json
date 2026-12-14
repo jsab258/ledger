@@ -1319,6 +1319,95 @@
    "check_context": [
     "refs/remotes/origin/flash-lane/J21:lane/FIXES.md"
    ]
+  },
+  {
+   "id": "J24",
+   "title": "A save inside Mickey's no longer strands Sheila",
+   "brief": "jobs/J24-save-strands-sheila.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "test/builder"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/stage-1-build:build/REVIEWS/review-6.json"
+   ]
+  },
+  {
+   "id": "J25",
+   "title": "A3's law numbers named for what they tune, identifiers back in code",
+   "brief": "jobs/J25-law-numbers.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "scope": [
+    "src/game",
+    "data",
+    "test/builder"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/stage-1-build:build/REVIEWS/review-6.json"
+   ]
+  },
+  {
+   "id": "J26",
+   "title": "The cab office's radio sets look like radios, not dice",
+   "brief": "jobs/J26-radio-not-dice.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "scope": [
+    "src/render",
+    "test/builder",
+    "lane"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/stage-1-build:build/REVIEWS/review-6.json"
+   ]
   }
  ],
  "review_slots": 4,
