@@ -1,4 +1,5 @@
-// Builds: 5.4.1 5.4.3 5.12.2 5.10 (C5, the grade and the light). The look's state: the exposure pin, eye adaptation
+// Builds: 5.4.1 5.4.3 5.12.2 5.10 (C5, the grade and the light); LOOK-F01-SUN LOOK-F01-POST (C5b: the sun's bearing,
+// the bright spell's light and exposure, the kinds view's switch). The look's state: the exposure pin, eye adaptation
 // and the colour grade, read from data/light-weather.json (the pin's curve by the sun's elevation, colour_grade by
 // state and by weather) and from the look rows of data/tune.json. Presentation only: nothing here is game state and
 // nothing is saved. Eye adaptation advances with the logic step (lookStep), never with the frame's own time, and is
@@ -108,6 +109,14 @@ function curveAt(name, elev) {
   }
   return k[0][1];
 }
+// the same for a curve of triples (linear between keys)
+function curveAt3(name, elev) {
+  const k = [...CURVES[name].keys].sort((a, b) => a[0] - b[0]);
+  if (elev <= k[0][0]) return k[0][1].slice();
+  if (elev >= k[k.length - 1][0]) return k[k.length - 1][1].slice();
+  for (let i = 0; i < k.length - 1; i++) if (elev >= k[i][0] && elev <= k[i + 1][0]) return mix3(k[i][1], k[i + 1][1], (elev - k[i][0]) / (k[i + 1][0] - k[i][0]));
+  return k[0][1].slice();
+}
 const PIN_TOP = Math.max(...CURVES.exposure_pin.keys.map((k) => k[1]));
 
 // The sun's centre elevation in degrees at a game minute, by the NOAA solar equations the data's own rows were
@@ -135,7 +144,35 @@ export function sunAt(t) {
     ha = solarMin / 4 - 180,
     lat = LW.location.lat_deg_n * RAD;
   const cosZ = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha * RAD);
-  return { elevation: 90 - Math.acos(clamp(cosZ, -1, 1)) / RAD, morning: ha < 0 };
+  // the compass bearing, clockwise from north (the same equations: from south by the hour angle, turned half round)
+  const bearing = (Math.atan2(Math.sin(ha * RAD), Math.cos(ha * RAD) * Math.sin(lat) - Math.tan(decl) * Math.cos(lat)) / RAD + 180 + 360) % 360;
+  return { elevation: 90 - Math.acos(clamp(cosZ, -1, 1)) / RAD, morning: ha < 0, bearing };
+}
+// C5b: a bright spell as the weather record holds it (light-weather.json bright_spell): lit while bright is true and
+// the game minute is short of brightUntil. Its sun stands where the real sun stood for the date and the hour the spell
+// opened (brightFrom), held for the spell (RULINGS 7 Oct: no moving sun).
+const SPELL = LW.weather.bright_spell;
+export function spellNow() {
+  const w = G.weather;
+  if (!w || w.bright !== true || !(w.brightUntil > G.t)) return null;
+  const s = sunAt(Number.isFinite(w.brightFrom) ? w.brightFrom : G.t);
+  return s.elevation > SUNSET_DEG ? { elevation: s.elevation, bearing: s.bearing, keyMult: SPELL.key_light_mult_over_overcast, softness: SPELL.shadow_softness } : null;
+}
+// C5b (decision 46, no fog; 5.12.6): the air by the data. Its density by the sun's elevation times the weather's own
+// multiplier, at the share the look keeps of it, and the ceiling its opacity never passes (fog_max_opacity plus the
+// weather's addition), so far things keep their own tones under a thin veil and never sink into a wall.
+const PROFILE = Object.fromEntries(LW.weather.profiles.map((q) => [q.id, q]));
+const AIR_SHARE = lookNum('look.air_density_share');
+export function airNow() {
+  const sun = sunAt(G.t),
+    k = G.weather && G.weather.kind,
+    q = PROFILE[k] || PROFILE.dry_overcast,
+    spell = spellNow();
+  return {
+    density: curveAt('fog_density', sun.elevation) * (spell ? 1 : q.fog_density_mult) * AIR_SHARE,
+    ceiling: curveAt('fog_max_opacity', sun.elevation) + (spell ? 0 : q.fog_max_opacity_add),
+    rgb: curveAt3('fog_rgb_linear', sun.elevation),
+  };
 }
 
 // The state of light-weather.json (states, less "state_") at an elevation and clock hour: day above sunset, dusk and
@@ -169,6 +206,11 @@ function gradeAt(state, elev) {
 // Eye adaptation (5.12.2 step 2). scene: the picture's centre-weighted log average of scene luminance, as last
 // measured on a drawn frame; value: the factor now applied; on: the look switch (off draws the pin alone).
 const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false };
+const SPELL_EXPOSURE = lookNum('look.spell_exposure');
+// C5b: the picture's view. null is the picture; 'kinds' draws every pixel flat in its surface's key colour with the
+// post chain bypassed (effects.js drawKinds), for the oracles' colour and car measures. A presentation switch, never
+// saved.
+let VIEW = null;
 const K_STEP = 1 - Math.exp(-STEP_S / TAU_S);
 const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [OUT_MIN, OUT_MAX]);
 
@@ -187,9 +229,13 @@ export function lookNow() {
     grade = gradeAt(state, sun.elevation),
     wk = GRADE.by_weather[G.weather && G.weather.kind] ? G.weather.kind : 'dry_overcast',
     w = GRADE.by_weather[wk],
-    gain = sceneGain(pin, A.inside);
+    gain = sceneGain(pin, A.inside),
+    spell = A.inside ? null : spellNow(),
+    spellExposure = spell ? SPELL_EXPOSURE : 1;
   return {
     state,
+    view: VIEW,
+    spell,
     indoor: A.inside,
     adaptation: A.value,
     adaptationOn: A.on,
@@ -197,7 +243,9 @@ export function lookNow() {
     pin,
     sunElevationDeg: sun.elevation,
     sceneGain: gain,
-    exposure: pin * gain * (A.on ? A.value : 1),
+    // a bright spell takes its own exposure, so glare reads as glare (bright_spell exposure_note); the pin of 29 Oct
+    // holds on grey days
+    exposure: pin * gain * (A.on ? A.value : 1) * spellExposure,
     grade: Object.fromEntries(FIELDS.slice(0, 6).map((f) => [f, grade[f]])),
     grain: grade.grain,
     vignette: grade.vignette,
@@ -225,7 +273,7 @@ export function lookStep() {
   if (A.scene != null && A.scene > 0) {
     const sun = sunAt(G.t),
       pin = curveAt('exposure_pin', sun.elevation);
-    A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside)), POWER), lo, hi);
+    A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside) * (!A.inside && spellNow() ? SPELL_EXPOSURE : 1)), POWER), lo, hi);
   } else A.target = clamp(1, lo, hi);
   A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
   return A.steps <= A.framesUntil && lookWantsMeasure();
@@ -267,6 +315,7 @@ export function lookMeasured(cells) {
 // frame, look({ adaptation: true }) puts adaptation back. Never saved.
 export function lookSwitch(o) {
   if (o && typeof o === 'object' && typeof o.adaptation === 'boolean') A.on = o.adaptation;
+  if (o && typeof o === 'object' && 'view' in o) VIEW = o.view === 'kinds' ? 'kinds' : null;
   return lookNow();
 }
 // AX-11: the colour-blind filters (red-green two ways, blue-yellow), offered though no cue relies on colour. Each

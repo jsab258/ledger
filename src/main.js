@@ -25,10 +25,11 @@ import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
 import { surfacesWithout } from './render/grime.js';
+import { carList } from './render/towncars.js';
 import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
-import { initEnv, simStep, neverLeftAway, simStopwatch } from './clock.js';
+import { initEnv, simStep, neverLeftAway, simStopwatch, setWeatherTo } from './clock.js';
 import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
@@ -481,10 +482,17 @@ async function boot() {
   // look({ surfaces: true }) adds 5.12.5's list: the map town's pieces with no vertex grime or no macro row
   // look({ motion: true }) adds the motion blur switch's state (5.12.2 Switches): in the chain or not, the count of
   // frames drawn, and what the last drawn frame did (its shutter share, or a cut)
+  // C5b: look({ view: 'kinds' }) draws every pixel flat in its surface's key colour from the next frame, the post
+  // chain bypassed (look({ view: null }) gives the picture back); look({ cars: true }) adds the list of every car the
+  // game made for the town (render/towncars.js), each its own marked object or absent.
   hook.look = (o) => {
-    const r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
+    let r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
+    if (o && o.cars) r = { ...r, cars: carList() };
     return o && o.motion ? { ...r, motion: fx.motion ? { on: true, drawn: fx.drawn, ...fx.motion } : { on: false, drawn: fx.drawn } } : r;
   };
+  // C5b: the weather set whole, for the oracles (test/oracles/C5b/README.md): kind, rain, mist, wet, and with bright
+  // true a bright spell until the game minute brightUntil. A switch like C6's wet(): no driver calls it.
+  hook.setWeather = (o) => ({ ...setWeatherTo(o) });
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.
