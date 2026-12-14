@@ -281,7 +281,9 @@ export function lookStep() {
   if (A.scene != null && A.scene > 0) {
     const sun = sunAt(G.t),
       pin = curveAt('exposure_pin', sun.elevation);
-    A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside) * (!A.inside && spellNow() ? SPELL_EXPOSURE : 1)), POWER), lo, hi);
+    // C5b: the eye adapts to the scene as it is lit; a bright spell's own exposure (look.spell_exposure) rides on top of
+    // what the eye settles at, so the row is not undone by the eye (it was divided out here, and did nothing while the eye was free)
+    A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside)), POWER), lo, hi);
   } else A.target = clamp(1, lo, hi);
   A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
   return A.steps <= A.framesUntil && lookWantsMeasure();

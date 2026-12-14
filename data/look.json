@@ -595,9 +595,9 @@
   },
   {
    "id": "look.spell_exposure",
-   "value": 1.0,
+   "value": 1.2,
    "unit": "",
-   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value, set by the blown-pixel measure at the three stands"
+   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b): the spell's exposure over what the eye settles at, set by the blown-pixel measure at the three stands and by F01's brighter spell"
   },
   {
    "id": "look.air_density_share",
@@ -729,10 +729,24 @@
    "src": "builder's first value (C5b, LOOK-F01-GEN): how far the game's camera draws, so the far bank across the harbour (about 900 m) and the dock sheds east are in its picture as they are in a stand's (harness/reads/reads.js view() draws to 2,000 m); the prototype's 620 m cut them off"
   },
   {
-   "id": "look.spell_bank_dark",
-   "value": 0.5,
+   "id": "look.spell_bank",
+   "value": [
+    0.15,
+    0.8,
+    0.2,
+    1.0
+   ],
    "unit": "",
-   "src": "builder's first value (C5b, LOOK-F01-POST): how dark the departing rain's bank stands in a bright spell's sky, as a share of F01's own bank (F01 HANDOFF.md: the rain going off as a dark bank on the far side), so the sunlit street and what lies beyond it stand light against it; 1 leaves F01's bank as it was"
+   "src": "builder's first values (C5b, LOOK-F01-POST): the departing rain's bank in a bright spell's sky (F01 HANDOFF.md: the rain going off as a dark bank on the far side). In order: how dark it stands as a share of F01's own bank (1 leaves F01's); the two edges of its arc, as the share of the way round toward the sun where it ends and where it is whole (F01's bank thinned by a power of the same share and left clear sky showing through it at the horizon); and how much of its darkness the harbour and the wet ground mirror away from the sun. Set so the sunlit street and what lies beyond stand light against it (C5b-O5)"
+  },
+  {
+   "id": "look.wet_grazing",
+   "value": [
+    0.9,
+    0.99
+   ],
+   "unit": "",
+   "src": "builder's first values (C5b, LOOK-F01-GROUND): a wet film mirrors more the flatter it is seen, as wet road does toward the far end of a street (his ruling of 3 Oct: the wet street dark and mirroring; F01's far road mirrors the sky). The two edges are one less the cosine of the angle from straight down: from the first (about 6 degrees above the ground) the film's mirror share rises from its material's own to whole at the second (about half a degree)"
   }
  ],
  "materials": [

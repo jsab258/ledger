@@ -68,7 +68,7 @@ const SPELL_SUN = lookNum('look.spell_sun_rgb'),
   SPELL_SKY_SHARE = lookNum('look.spell_sky_light_share'),
   SPELL_SKY_GAIN = lookNum('look.spell_sky_gain'),
   SPELL_CLOUD = lookNum('look.spell_cloud'),
-  SPELL_BANK = lookNum('look.spell_bank_dark'),
+  SPELL_BANK = lookNum('look.spell_bank'),
   SHADOW_PX = lookNum('look.shadow_map_px'),
   SHADOW_REACH = lookNum('look.shadow_reach_m'),
   SHADOW_BIAS = lookNum('look.shadow_bias'),
@@ -161,7 +161,7 @@ export function initRenderer(cv) {
         uBright: { value: 0 },
         uSkyGain: { value: SPELL_SKY_GAIN },
         uCloud: { value: SPELL_CLOUD },
-        uBank: { value: SPELL_BANK },
+        uBank: { value: new THREE.Vector3(SPELL_BANK[0], SPELL_BANK[1], SPELL_BANK[2]) },
         uSunDir: { value: new THREE.Vector3(0, 1, 0) },
         uSunCol: { value: new THREE.Vector3(...SPELL_SUN) },
         tNoise: U.tNoise,
@@ -174,7 +174,7 @@ export function initRenderer(cv) {
       // on the far side as a dark bank, broken cloud above drawn from the shared noise, clear low toward the sun, the
       // sun's glow and its disc; F01's own shader, its noise read from the game's texture. uCloud 0 leaves the
       // clear sky alone.
-      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uBright; uniform float uSkyGain; uniform float uCloud; uniform float uBank; uniform vec3 uSunDir; uniform vec3 uSunCol; uniform sampler2D tNoise; varying vec3 vD;
+      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uBright; uniform float uSkyGain; uniform float uCloud; uniform vec3 uBank; uniform vec3 uSunDir; uniform vec3 uSunCol; uniform sampler2D tNoise; varying vec3 vD;
       vec4 fb(vec2 p){ return texture2D(tNoise, p * 0.125); }
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
@@ -192,7 +192,7 @@ export function initRenderer(cv) {
           clearC += uSunCol * 0.11 * (pow(s, 8.0) * 0.5 + pow(s, 64.0) * 1.6 + pow(s, 600.0) * 6.0);
           float bias = mix(0.13, -0.07, pow(ts, 1.4));
           float cov = smoothstep(0.42, 0.6, body + bias);
-          float bank = smoothstep(0.42, 0.06, h + (dens - 0.5) * 0.16) * pow(1.0 - ts, 1.3);                 // the departing rain, a wall of it
+          float bank = smoothstep(0.42, 0.06, h + (dens - 0.5) * 0.16) * smoothstep(uBank.y, uBank.z, ts);                 // the departing rain, a wall of it
           cov = max(cov, bank * 0.97) * uCloud;
           float thick = smoothstep(0.45, 0.8, body + bias + bank * 0.4);
           vec3 shade = mix(vec3(0.42, 0.45, 0.52), vec3(0.14, 0.16, 0.2), thick);                           // slate undersides
@@ -203,7 +203,7 @@ export function initRenderer(cv) {
           cloudC = mix(cloudC, shade * 0.85, bank * 0.8);
           vec3 hc = mix(vec3(0.42, 0.47, 0.55), vec3(1.1, 0.98, 0.8), pow(ts, 2.0));
           cloudC = mix(cloudC, hc * 0.6 + cloudC * 0.4, exp(-h * 12.0) * (1.0 - bank * 0.6));
-          cloudC *= mix(1.0, uBank, bank);                                                                  // the bank's own depth (look.spell_bank_dark): what is sunlit stands light against it
+          cloudC *= mix(1.0, uBank.x, bank);                                                                  // the bank's own depth (look.spell_bank_dark): what is sunlit stands light against it
           vec3 bright = mix(clearC, cloudC, cov);
           bright += uSunCol * smoothstep(0.99990, 0.99996, mu) * 60.0 * (1.0 - cov * 0.9);
           c = mix(c, bright * uSkyGain, uBright);
@@ -699,7 +699,7 @@ export function frame(dt, t, cost) {
   U.uWaterShare.value = WATER_SHARE;
   U.uSunGlint.value.set(0, 0, 0);
   if (spell) {
-    U.uWaterSky.value.set(SPELL_WATER[0], SPELL_WATER[1], SPELL_WATER[2]).multiplyScalar(SPELL_SKY_GAIN);
+    U.uWaterSky.value.set(SPELL_WATER[0], SPELL_WATER[1], SPELL_WATER[2]).multiplyScalar(SPELL_SKY_GAIN * (1 - SPELL_BANK[3] * (1 - SPELL_BANK[0])));
     U.uWaterSun.value.set(SPELL_WATER[3], SPELL_WATER[4], SPELL_WATER[5]).multiplyScalar(SPELL_SKY_GAIN);
     const b = spell.bearing * RAD,
       e = spell.elevation * RAD;

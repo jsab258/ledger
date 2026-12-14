@@ -704,8 +704,8 @@
       1.6
      ],
      "tones": [
+      "#1d2a3c",
       "#d9d4c2",
-      "#1d3a5c",
       "#6a6254"
      ]
     },
@@ -738,7 +738,7 @@
       1.6
      ],
      "tones": [
-      "#7a2a24",
+      "#5a1f1c",
       "#d9d4c2",
       "#6a6254"
      ]
@@ -772,7 +772,7 @@
       1.7
      ],
      "tones": [
-      "#22455a",
+      "#1c2b24",
       "#d9d4c2",
       "#6a6254"
      ]
@@ -929,8 +929,8 @@
   },
   {
    "id": "beyond",
-   "what": "what the street looks onto past the map's edge: the far bank across the harbour with its sheds, tanks and stacks, the dock sheds east of the fish dock with a coaster lying there, the low hills behind; far is each piece's share sunk into the horizon's tone",
-   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (its backdrop; HANDOFF.md guess 9: the build's own skyline kinds, bank, docks and town; every shape the builder's). Left out as 5.12.9 and F01 say: containers, hazard stripes, cranes at full punch. The far shares are the builder's first values, lower than F01's (both judges read F01's far end as haze). size by kind: bank and bank_sheds: length east, depth south, height; stack: height, foot radius; tanks: count, pitch, radius, height; shed: length east, depth north, eaves, ridge rise, gables side by side (tones: wall, roof, openings); coaster: length, beam (tones: hull, upperworks, funnel; turn: which way she lies); crane: height; hills: length east, least height, most height",
+   "what": "what the street looks onto past the map's edge: the far bank across the harbour with its sheds, tanks and stacks, the dock sheds east of the fish dock with a coaster lying there and a silo behind, the low hills behind; far is each piece's share sunk into the horizon's tone",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (its backdrop; HANDOFF.md guess 9: the build's own skyline kinds, bank, docks and town; every shape the builder's). Left out as 5.12.9 and F01 say: containers, hazard stripes, cranes at full punch. The far shares are the builder's first values, lower than F01's (both judges read F01's far end as haze). size by kind: bank and bank_sheds: length east, depth south, height; stack: height, foot radius; tanks: count, pitch, radius, height; shed: length east, depth north, eaves, ridge rise, gables side by side (tones: wall, roof, openings); coaster: length, beam (tones: hull, upperworks, funnel; turn: which way she lies); crane: height; silo: depth east, width north, height, bins (tones: concrete, joints, head house); hills: length east, least height, most height",
    "items": [
     {
      "kind": "bank",
@@ -1088,16 +1088,16 @@
      "size": [
       88,
       100,
-      13,
-      7,
+      10,
+      9,
       4
      ],
      "tones": [
       "#b3ad9c",
-      "#4a4d50",
+      "#33363a",
       "#1f2428"
      ],
-     "far": 0.1
+     "far": 0.05
     },
     {
      "kind": "shed",
@@ -1148,7 +1148,7 @@
       "#d9d6cb",
       "#b3935a"
      ],
-     "far": 0.08,
+     "far": 0.04,
      "turn": 1.5708
     },
     {
@@ -1176,6 +1176,23 @@
       "#7a3a30"
      ],
      "far": 0.2
+    },
+    {
+     "kind": "silo",
+     "x": 640,
+     "y": -22,
+     "size": [
+      24,
+      34,
+      34,
+      6
+     ],
+     "tones": [
+      "#a8a498",
+      "#3a3d40",
+      "#4a4d50"
+     ],
+     "far": 0.08
     }
    ]
   }

@@ -381,14 +381,15 @@ export function buildMapTown(scene, offset, renderer) {
   // highlight on it is held under a cap so the glare reads as glare and never as a blown white
   M.water.onBeforeCompile = (sh) => {
     for (const k of ['uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uWaterShare']) sh.uniforms[k] = U[k];
+    sh.uniforms.uWetZ = { value: new THREE.Vector2(...lookNum('look.wet_grazing')) }; // seen flat, the water mirrors whole (as the wet ground does)
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform float uWaterShare;')
+      .replace('#include <common>', '#include <common>\nuniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform float uWaterShare; uniform vec2 uWetZ;')
       .replace(
         '#include <opaque_fragment>',
         `{ vec3 wV = normalize(vViewPosition); float wF = 0.02 + 0.98 * pow(1.0 - max(dot(normal, wV), 0.0), 5.0);
           vec3 wR = inverseTransformDirection(reflect(-wV, normal), viewMatrix);
           float wT = clamp(dot(normalize(wR.xz + vec2(1e-5)), uSunFlat) * 0.5 + 0.5, 0.0, 1.0);
-          outgoingLight = (totalDiffuse + totalEmissiveRadiance) * (1.0 - wF) + mix(uWaterSky, uWaterSun, wT * wT * wT) * wF * uWaterShare + min(totalSpecular, vec3(uGlareCap)); }
+          outgoingLight = (totalDiffuse + totalEmissiveRadiance) * (1.0 - wF) + mix(uWaterSky, uWaterSun, wT * wT * wT) * wF * mix(uWaterShare, 1.0, smoothstep(uWetZ.x, uWetZ.y, 1.0 - max(dot(normal, wV), 0.0))) + min(totalSpecular, vec3(uGlareCap)); }
         #include <opaque_fragment>`,
       );
   };

@@ -580,14 +580,14 @@ export function dressStreet(c) {
     } else if (it.kind === 'stack') B.cyl('far', x, y, 1, 1 + S[0], S[1], S[1] * 0.7, 10, (px, py, h) => (h > S[0] - 8 && h < S[0] - 5 ? T[1] : T[0]));
     else if (it.kind === 'tanks') for (let i = 0; i < S[0]; i++) B.cyl('far', x + i * S[1], y, 1, 1 + S[3] + (i % 3) * 3, S[2], S[2], 16, T[0]);
     else if (it.kind === 'shed') {
-      // a transit shed: its gables stand side by side along its depth, and its west wall has a door every other bay and a light over each
+      // a transit shed: its gables stand side by side along its depth, and its west wall has a tall door a bay (a low shed, one every other bay)
       const nb = S[4] || 1, wb = S[1] / nb;
       B.box('far', x, y, 0, x + S[0], y + S[1], S[2], T[0]);
       for (let k = 0; k < nb; k++) B.extrude('far', [[y + k * wb, S[2]], [y + (k + 1) * wb, S[2]], [y + (k + 0.5) * wb, S[2] + S[3]]], x - 0.3, x + S[0], T[1]);
       if (T[2])
         for (let u = 5.5, k = 0; u + 4 < S[1]; u += 11, k++) {
-          if (k % 2 === 0 && S[2] > 7) B.box('far', x - 0.4, y + u - 3, 0, x, y + u + 3, 5.5, T[2], { skip: 'X' });
-          if (S[2] > 9.5) B.box('far', x - 0.4, y + u - 3.5, S[2] - 4.2, x, y + u + 3.5, S[2] - 2.0, T[2], { skip: 'X' });
+          if (S[2] > 7) B.box('far', x - 0.4, y + u - 3.5, 0, x, y + u + 3.5, 6.5, T[2], { skip: 'X' });
+          else if (k % 2 === 0) B.box('far', x - 0.4, y + u - 2, 0, x, y + u + 2, 3.5, T[2], { skip: 'X' });
         }
     } else if (it.kind === 'coaster') {
       // a coaster lying at the dock: a dark hull with a pale strake, her upperworks and funnel aft, two king posts over the hatches
@@ -605,6 +605,12 @@ export function dressStreet(c) {
           B.box('far', mx - 6, -hb + 1.5, 3.4, mx + 6, hb - 1.5, 4.6, mulc(T[0], 1.6));
         }
       });
+    } else if (it.kind === 'silo') {
+      // a dockside silo: a row of concrete bins, a head house along the top, a lift tower at its north end
+      B.box('far', x, y, 0, x + S[0], y + S[1], S[2], T[0]);
+      for (let k = 1; k < S[3]; k++) B.box('far', x - 0.5, y + (k * S[1]) / S[3] - 0.7, 0, x, y + (k * S[1]) / S[3] + 0.7, S[2] - 2, T[1], { skip: 'X' });
+      B.box('far', x + 2, y + S[1] * 0.2, S[2], x + S[0] - 2, y + S[1] * 0.8, S[2] + 7, T[2]);
+      B.box('far', x, y + S[1] - 8, S[2], x + 9, y + S[1], S[2] + 14, T[0]);
     } else if (it.kind === 'crane') {
       const h = S[0];
       for (const [dx, dy] of [[-7, -5], [7, -5], [-7, 5], [7, 5]]) B.box('far', x + dx - 0.8, y + dy - 0.8, 0, x + dx + 0.8, y + dy + 0.8, h, T[0]);

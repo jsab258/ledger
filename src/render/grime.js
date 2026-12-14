@@ -43,8 +43,9 @@ const frac = (v) => v - Math.floor(v);
 // bearing and direction, its highlight's colour and the cap.
 const WET_BLEND = lookNum('look.wet_blend'),
   WET_PUD = lookNum('look.wet_puddles'),
-  WET_GLINT = lookNum('look.wet_glint');
-const WET_PARS_F = `uniform float uWet; uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunDirW; uniform vec3 uSunGlint;`;
+  WET_GLINT = lookNum('look.wet_glint'),
+  WET_GRAZE = lookNum('look.wet_grazing');
+const WET_PARS_F = `uniform float uWet; uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec2 uWetZ; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunDirW; uniform vec3 uSunGlint;`;
 const WET_COLOUR_F = `float wUp = smoothstep(0.5, 0.9, vGr.w);
   float wBlend = smoothstep(uWetK.x, uWetK.y, uWet) * wUp;
   float wHollow = gNoise(vec3(vGp.xz * uWetN.x, 2.7)) * 0.6 + gNoise(vec3(vGp.xz * uWetN.y, 9.1)) * 0.4;
@@ -57,7 +58,7 @@ const WET_LIGHT_F = `{ vec3 wV = normalize(cameraPosition - vGp);
     float wF = 0.03 + 0.97 * pow(1.0 - max(dot(wN, wV), 0.0), 5.0);
     vec3 wR = reflect(-wV, wN);
     float wT = clamp(dot(normalize(wR.xz + vec2(1e-5)), uSunFlat) * 0.5 + 0.5, 0.0, 1.0);
-    float wG = mix(uWetRow.y * wBlend, 1.0, wPud);
+    float wG = mix(mix(uWetRow.y, 1.0, smoothstep(uWetZ.x, uWetZ.y, 1.0 - max(dot(wN, wV), 0.0))) * wBlend, 1.0, wPud);   // seen flat, the film mirrors whole
     outgoingLight = outgoingLight * (1.0 - wF * wG) + mix(uWaterSky, uWaterSun, wT * wT * wT) * wF * wG;
     outgoingLight += min(uSunGlint * pow(max(dot(wR, uSunDirW), 0.0), mix(uWetN.z, uWetN.w, wPud)) * wG, vec3(uGlareCap)); }`;
 // One piece, before it is merged with others: its foot, its own tint (from where it stands, so the same every
@@ -159,6 +160,7 @@ export function grimed(mat, name = 'default') {
       sh.uniforms.uWetK = { value: new THREE.Vector4(WET_BLEND[0], WET_BLEND[1], WET_PUD[1], WET_PUD[2]) };
       sh.uniforms.uWetN = { value: new THREE.Vector4(WET_PUD[3], WET_PUD[4], WET_GLINT[0], WET_GLINT[1]) };
       sh.uniforms.uWetM = { value: new THREE.Vector2(WET_GLINT[2], WET_PUD[0]) };
+      sh.uniforms.uWetZ = { value: new THREE.Vector2(WET_GRAZE[0], WET_GRAZE[1]) };
     }
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <project_vertex>', '#include <project_vertex>\n' + MAIN_V);
     sh.fragmentShader = sh.fragmentShader
