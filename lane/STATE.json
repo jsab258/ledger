@@ -18,6 +18,22 @@
    "window": "peak",
    "status": "done",
    "note": ""
+  },
+  {
+   "run": "lane-20261214-1115",
+   "slice": 2,
+   "exit": "0",
+   "minutes": 2.7,
+   "dollars": 0.0453,
+   "tokens": {
+    "fresh_input": 81140,
+    "cache_read": 5094400,
+    "cache_write": 0,
+    "output": 29758
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
   }
  ],
  "minutes": 5.5,
