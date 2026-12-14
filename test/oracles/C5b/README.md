@@ -82,8 +82,8 @@ hash the game reports; a car with no passing entry comes off the street. With no
 | O1 | each seed, one keyframe set: the landing, Quay Street from the quay and Mickey's front in the grey day, then in the bright spell (set and read back), then the game's camera: 7 keyframes, the count kept, every machine screen passed; the spell changes each stand's picture by at least 0.09 mean luma (amended at the opening, below); look().state day; no piece without grime or a macro row. Logs the landing deck's regularity, stripes and gloss spread | Finish (the three stands in both weathers as keyframes; no placeholder); Proves; keyframe rubric; 5.12.5 |
 | O2 | C5B_VERDICTS over O1's sets: for O1's build; accepted by keyframe_rubric.py; every judge fresh and blind, shown Saltline and F01; grey at least 7 and bright at least 7 from every judge; the five faults each named passed; no placeholder. No record: "judge owed" | Finish (a blind judge's score of each weather; the five faults; no placeholder); JUDGING.md |
 | O3 | the game's car list; no unmarked car-sized object (3.0 to 5.6 by 1.3 to 2.3 by 1.0 to 2.7 m) in a carriageway of map.json; every marked car listed as drawn and every drawn one marked; each drawn car of the four classes, right-hand drive, no badges, a prefix plate B to H, at least 5,000 triangles (4.6.1's background cars, 5,000 to 25,000), with a passing record at its model hash; at the three stands the kinds view's car pixels inside drawn cars' bounds (at most 0.001 of the frame outside) | Builds (the cars as a gated part); Finish (the cars fault); his ruling of 2 Oct; N09-13-CAR-COSTS; 4.6.1 |
-| O4 | grey day, at Mickey's front and Quay Street from the quay, by the kinds view: brick at least 0.03 of the frame, median hue 37 to 57, mean chroma 8 to 21, pink share at most 0.15; paving at least 0.03, chroma at most 11, pink share at most 0.25; data/look.json carries brick and paving tones with the Hook sheet as src (brick tone hue 30 to 65, paving tone chroma at most 16) | Finish (brick and paving too warm and saturated for the grey base; the Hook sheet and look.json decide colour); 5.10 |
-| O5 | Quay Street from the quay, both weathers: the far band's spread and structure at least 1.25 times F01's in the same weather; the band set off from the sky by at least 0.08 | Finish (far street and quay fade into flat haze with a thin middle distance); decision 46 |
+| O4 | grey day, at Mickey's front and Quay Street from the quay, by the kinds view: brick at least 0.03 of the frame, median hue 37 to 57, mean chroma 8 to 21, pink share at most 0.15; paving at least 0.02 (amended 14 Dec, B-146), chroma at most 11, pink share at most 0.25; data/look.json carries brick and paving tones with the Hook sheet as src (brick tone hue 30 to 65, paving tone chroma at most 16) | Finish (brick and paving too warm and saturated for the grey base; the Hook sheet and look.json decide colour); 5.10 |
+| O5 | Quay Street from the quay, both weathers: the far band's structure at least 1.25 times F01's in the same weather, and its spread in the grey day (the bright spell's spread dropped 14 Dec, B-145); the band set off from the sky by at least 0.08 | Finish (far street and quay fade into flat haze with a thin middle distance); decision 46 |
 | O6 | the three stands in the bright spell: under the horizon at most 0.1% of pixels blown (every channel 235 or over), no blown patch over 0.05% of the frame | Finish (the bright spell's sun glare blown out); bright_spell exposure_note |
 | O7 | C5's run.mjs exits 0 and A1's run.mjs --only O2,O10 exits 0 on the same build | Finish (C5's oracles and A1's frame budget still passing); A1 Finish; 8.11.2 |
 
@@ -156,3 +156,19 @@ flat by surface with the post chain bypassed, game code a verifier does not writ
 missing car list, kinds view and colour rows themselves, and the advisor's planted F01 colour on a planted kinds view
 failed O4 as it should. The first verification checks O3 and O4 on the builder's own kinds view before trusting a
 pass.
+
+## The flags of slice 3 (14 Dec 2026, hb-20261214-1754-verify)
+
+B-146, O4's paving share at Quay Street from the quay (0.0285 of 0.03 under the game's hint box): amended. The 0.03
+was a floor for the colour sample, with no source line behind it; the source asks about colour, and every colour line
+passed (paving chroma 1.1). Paving now needs 0.02 of the frame (18,432 pixels); brick keeps 0.03. Leaving interface
+boxes out as O6 does was weighed and not taken: the share would then turn on the box's size, not the street's.
+
+B-145, O5's bright spread (0.1492 of 0.2162): amended, the line dropped. At the opening the planted record-only spell
+over the head's fog wall read a bright spread of 0.1937 and 0.1920, higher than the builder's street, so the line passed
+the fault it was meant to catch and failed the mend; structure (0.0478 on the fog wall, 0.1678 on the builder's street,
+bar 0.1271) and the set-off from the sky (bar 0.08) separate them and stay. F01's bright figure came from a morning sun
+its builder chose (its HANDOFF.md guess 2), where the data's spell holds the real sun of the hour (his rulings of 7 Oct
+and 30 Nov). The grey day's spread and structure lines stand: they were not flagged, and the builder reads them near.
+Neither amendment was rerun on a build in this session: the figures above are the builder's own runs on build
+f26a44c32211 and the opening's runs, and the first verification runs both oracles whole.

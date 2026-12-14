@@ -499,7 +499,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 3,
    "slices_left": 1,
@@ -2693,6 +2693,23 @@
     "output": 10625
    },
    "note": "Slice 3 oracle flagged (46 builder minutes, returned 17:47). Built: cloud shade in a bright spell (look.spell_cloud_shade, B-142), rain on upright faces and wet slate (look.wet_upright, B-143), the far road's ripple fading with distance, figures casting and taking the sun's shadow in a spell (B-144). Flagged: C5b-O5 bright spread 0.149 of 0.2162 on both seeds, cloud shade tried and not enough, the data's afternoon sun (B-145); C5b-O4 paving 0.0285 of 0.03 under the hint box (B-146, as B-140). Builder's own runs on build f26a44c32211, both seeds: C5b O1, O3, O6 pass; O4 fails the paving line only; O5 fails three of six (grey spread 0.168 of 0.1767, grey structure 0.103 of 0.1156, bright spread); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass. Not run: C5b-O2 (judge owed), C5-O6, O8. Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1754-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-14T17:54:00+01:00",
+   "end": "2026-12-14T17:57:00+01:00",
+   "minutes": 3,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 51,
+    "cache_read": 1846092,
+    "cache_write": 82835,
+    "output": 10967
+   },
+   "session_ms": "not reported",
+   "note": "oracle flagged ruled: B-146 (C5b-O4 paving share floor 0.03 to 0.02, a sample floor with no source line, the game's hint box over the near pavement) and B-145 (C5b-O5's bright spread line dropped: it read the opening's fog-wall plant at 0.1937 above the builder's street at 0.1492, so it could not tell fault from mend; F01's figure from a morning sun the data does not give); both amended on stage-1-build with an audit line, frozen again; not rerun on a build here. Status building; slices_left 1 as it stands."
   }
  ],
  "reviews": [
@@ -3121,11 +3138,17 @@
    "by": "advisor",
    "what": "C5b The street the Saltline way added after C5 and before C6 (todo, share 1.7, Fable, need 10): its block in STAGE-1-PROMPT.md, its row in BUILD-METHOD.md's table, seven COVERAGE-1.csv rows (LOOK-F01-GEN to LOOK-F01-CARS) and its oracles O1 to O7 in test/oracles/C5b/ for the verifier opening it; every share scaled by 100/101.7 and rounded to one decimal by largest remainder (the eleven 2.1 steps and C27, C28, C29, C33, C34 and D1 lost 0.1 each; rounding each share alone would have left C5b 0.0); shares_sum 100.0",
    "why": "his pick of 14 Dec 13:39 (A): Fable's one-shot Quay Street (F01, scored 7 and 8 against Saltline's 10 by two blind judges, where the build's C5 scored 2 to 3) becomes the look's target and source; a new street step before C6 puts the page's methods into the game, matched against its frames at the game's own stands, and fixes the five faults both judges named; C6 and C7 then follow in order"
+  },
+  {
+   "at": "2026-12-14T17:56:00+01:00",
+   "by": "hb-20261214-1754-verify",
+   "what": "test/oracles/C5b/o4-brick-and-paving-colour.mjs: paving's share floor 0.03 to 0.02 (brick keeps 0.03); o5-far-street-not-haze.mjs: the bright spell's spread line dropped (structure and the set-off from the sky kept in both weathers, the grey day's spread kept); README notes both",
+   "why": "the builder's flags B-146 (the game's hint box over the near pavement; the floor a sample size with no source line) and B-145 (the bright spread could not tell the fog wall, 0.1937, from the builder's street, 0.1492; F01's figure from a morning sun the data does not give)"
   }
  ],
  "in_hand": {
   "step": null,
-  "note": "C5b opened (tests red) at 15:02 by hb-20261214-1453-verify; nothing in hand"
+  "note": "C5b flags B-145 and B-146 ruled (oracles amended) at 17:56 by hb-20261214-1754-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",

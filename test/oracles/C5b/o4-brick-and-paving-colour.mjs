@@ -13,7 +13,7 @@
 // F01's grey day, measured the same way at 1280 by 720: brick hue 27.1 to 27.9 with pink shares 0.55 to 0.80 (a crimson
 // the Hook sheet does not have), chroma 8.1 to 10.7; flags chroma 3.5 to 3.8. The current head: brick hue 27.8.
 // Expected, each seed, in the grey day (S01's afternoon) at Mickey's front and Quay Street from the quay, after SETTLE:
-//   - the kinds view (README) shows at least MIN_SHARE of the frame as brick and as paving;
+//   - the kinds view (README) shows at least MIN_SHARE of the frame as brick and MIN_PAVING_SHARE as paving;
 //   - brick: median hue inside BRICK_HUE (the near walls' 44.3 to 49.7, seven degrees either side); mean chroma inside
 //     BRICK_CHROMA (at least 8: brick reads as brick; at most 0.8 x 26.3 = 21.0: the grade's day saturation on the
 //     sheet's most saturated wall); pink share at most BRICK_PINK;
@@ -27,6 +27,12 @@ import { distOf, SEEDS, guarded, report, openInPlay, standAt, STANDS, greyDay, s
 const NAME = 'C5b-O4 brick and paving inside the Hook sheet\'s colour, tones from data/look.json';
 const SOURCE = 'STAGE-1-PROMPT 5 C5b Finish (brick and paving too warm and saturated for the grey base; the Hook sheet and data/look.json decide colour); BLUEPRINT-05 5.10; the Hook sheet measured 14 Dec 2026';
 const MIN_SHARE = 0.03;
+// Amended 14 Dec 2026 by hb-20261214-1754-verify on the builder's flag B-146: the share is a sample floor for the colour
+// measure, not a source line. At Quay Street from the quay the game's own hint box lies over the near pavement 270 steps
+// after the stand is set, and paving read 0.0285 on both seeds (build f26a44c32211; 0.0468 before the hint shows; 0.0907
+// at Mickey's front). 0.02 of the frame is 18,432 pixels, ample for a median and a mean, and still fails a street with
+// no flags drawn. Brick keeps 0.03.
+const MIN_PAVING_SHARE = 0.02;
 const BRICK_HUE = [37, 57], BRICK_CHROMA = [8, 21.0], BRICK_PINK = 0.15;
 const PAVING_CHROMA = 11.0, PAVING_PINK = 0.25;
 const TONE_BRICK_HUE = [30, 65], TONE_PAVING_CHROMA = 16;
@@ -73,7 +79,7 @@ await guarded(NAME, SOURCE, async () => {
           if (!(b.chroma >= BRICK_CHROMA[0] && b.chroma <= BRICK_CHROMA[1])) misses.push(`${w}: brick chroma ${b.chroma}, outside ${BRICK_CHROMA.join(' to ')}`);
           if (!(b.pinkShare <= BRICK_PINK)) misses.push(`${w}: brick pink share ${b.pinkShare}, over ${BRICK_PINK}`);
         }
-        if (!(p.share >= MIN_SHARE)) misses.push(`${w}: paving ${p.share} of the frame in the kinds view, under ${MIN_SHARE}`);
+        if (!(p.share >= MIN_PAVING_SHARE)) misses.push(`${w}: paving ${p.share} of the frame in the kinds view, under ${MIN_PAVING_SHARE}`);
         else {
           if (!(p.chroma <= PAVING_CHROMA)) misses.push(`${w}: paving chroma ${p.chroma}, over ${PAVING_CHROMA}`);
           if (!(p.pinkShare <= PAVING_PINK)) misses.push(`${w}: paving pink share ${p.pinkShare}, over ${PAVING_PINK}`);

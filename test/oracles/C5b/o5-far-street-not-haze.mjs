@@ -13,8 +13,8 @@
 // F01's frames, measured the same way on 14 Dec 2026 (the faulted frames both judges named): grey day spread 0.1414,
 // structure 0.0925, haze 0.1665; bright spell spread 0.1730, structure 0.1017, haze 0.2199. The current head, grey day:
 // spread 0.1171, structure 0.0267, haze 0.0466 (a fog wall).
-// Expected, each seed, at that stand after SETTLE, in the grey day and in the bright spell: spread and structure each
-// at least GAIN times F01's in the same weather (a visible gain on the frame both judges faulted), and the band set off
+// Expected, each seed, at that stand after SETTLE, in the grey day and in the bright spell: structure (and in the grey
+// day spread too; SPREAD_IN) at least GAIN times F01's in the same weather (a visible gain on the frame both judges faulted), and the band set off
 // from the sky by at least HAZE_MIN either way (no wall of haze the colour of the sky).
 // The judge names the fault in C5b-O2. Planted faults (calibration, README): F01's frames themselves; the head's fog.
 import { distOf, SEEDS, guarded, report, openInPlay, standAt, STANDS, greyDay, brightSpell, settle, grab, analyse, projector, H } from './c5blib.mjs';
@@ -23,6 +23,15 @@ const SOURCE = 'STAGE-1-PROMPT 5 C5b Finish (far street and quay fade into flat 
 const GAIN = 1.25;
 const F01 = { grey: { spread: 0.1414, structure: 0.0925 }, bright: { spread: 0.1730, structure: 0.1017 } };
 const HAZE_MIN = 0.08;
+// Amended 14 Dec 2026 by hb-20261214-1754-verify on the builder's flag B-145: the bright spell's spread line is dropped;
+// structure and the set-off from the sky stay in both weathers, and the grey day's spread stays. Why: (1) the spread does
+// not separate the fault in the bright spell: at the opening a planted record-only spell over the head's fog wall read a
+// bright spread of 0.1937 and 0.1920 (structure 0.0478 and 0.0473), above the builder's street of build f26a44c32211
+// (spread 0.1492, structure 0.1678); structure separates them, spread does not. (2) F01's 0.1730 came from a morning sun
+// its builder chose (F01 HANDOFF.md guess 2: "an afternoon sun sits behind stands two and three and flattens them"),
+// where the data's bright_spell takes the real sun of the hour and holds it (his rulings of 7 Oct, no moving sun, and
+// 30 Nov). The judge still names the haze fault in C5b-O2 in both weathers.
+const SPREAD_IN = { grey: true, bright: false };
 await guarded(NAME, SOURCE, async () => {
   const dist = distOf(process.argv);
   const s = STANDS.find((x) => x.id === 'quay_street_from_quay');
@@ -31,7 +40,7 @@ await guarded(NAME, SOURCE, async () => {
   const misses = [], measured = {};
   const judge = (w, seed, b) => {
     const bar = { spread: +(GAIN * F01[w].spread).toFixed(4), structure: +(GAIN * F01[w].structure).toFixed(4) };
-    for (const k of ['spread', 'structure']) if (!(b[k] >= bar[k])) misses.push(`${seed} ${w}: the far band's ${k} ${b[k]}, under ${bar[k]} (${GAIN} x F01's ${F01[w][k]})`);
+    for (const k of ['spread', 'structure']) if ((k !== 'spread' || SPREAD_IN[w]) && !(b[k] >= bar[k])) misses.push(`${seed} ${w}: the far band's ${k} ${b[k]}, under ${bar[k]} (${GAIN} x F01's ${F01[w][k]})`);
     if (!(Math.abs(b.haze) >= HAZE_MIN)) misses.push(`${seed} ${w}: the far band within ${Math.abs(b.haze)} of the sky, under ${HAZE_MIN}: a wall of haze`);
   };
   for (const seed of SEEDS) {
