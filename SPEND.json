@@ -2920,6 +2920,77 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/8f43e129-b5a3-563b-ae08-c8b41192ac6f.jsonl"
    }
+  },
+  {
+   "run": "lane-20261214-2011",
+   "start": "2026-12-14T20:11:45+01:00",
+   "end": "2026-12-14T20:20:59+01:00",
+   "jobs": [
+    {
+     "id": "J29-C1",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 0,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PARTLY",
+       "musts": 1
+      },
+      "claude-haiku-5-5": {
+       "verdict": "PARTLY",
+       "musts": 2
+      },
+      "claude-fable-5-2": {
+       "verdict": "PARTLY",
+       "musts": 1
+      }
+     },
+     "check_of": "J29",
+     "round": 1,
+     "verdict": "PASS"
+    },
+    {
+     "id": "J30-C1",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 2,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PARTLY",
+       "musts": 2
+      },
+      "claude-haiku-5-5": {
+       "verdict": "PARTLY",
+       "musts": 3
+      }
+     },
+     "check_of": "J30",
+     "round": 1,
+     "verdict": "PARTLY"
+    }
+   ],
+   "api": {
+    "calls": 8,
+    "dollars": 1.4723
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 29,
+     "cache_read": 900058,
+     "cache_write": 43558,
+     "output": 3326
+    },
+    "total": 946971,
+    "messages": 14,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/8f43e129-b5a3-563b-ae08-c8b41192ac6f.jsonl"
+   }
   }
  ],
  "warned": []
