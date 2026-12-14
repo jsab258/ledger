@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261214-1518-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-14T15:57+01:00",
+ "written": "2026-12-14T16:04+01:00",
  "status": "paused",
  "what_changed": [
   "The weather can be set whole for the oracles: window.LEDGER.setWeather({kind, rain, mist, wet, bright, brightUntil}) sets the weather record from the next step with no blend, and with bright true lights a bright spell until brightUntil. The spell lives in the weather record (bright, brightUntil, and brightFrom, the minute it opened), so a save carries it. In a spell rain and mist hold, the street dries at twice the rate (the data's drying_mult) down to the damp floor, and the spell closes by itself. Nothing in play lights a spell yet: the weather's own seeded opening of spells is C6's.",
@@ -14,7 +14,7 @@
   "The kinds view: window.LEDGER.look({view: 'kinds'}) draws every pixel flat in its surface's key colour with the post chain off (brick, paving, setts, asphalt, deck, water, car, sky, other), and look({view: null}) gives the picture back. No surface is 'render' yet: the map town has no rendered wall.",
   "The car list: look({cars: true}).cars is the game's list of the street's cars. It is empty and no car stands in the town. The module that will hold each car as its own marked object, or take it off the street with a reason, is in place.",
   "Brick and flags are drawn from tones in data/look.json (rows look.colour.*), each naming the Hook sheet. In the grey day the brick now measures hue 46.6 and 49.2, chroma 12.3 and 13.4, pink share 0.07, where the head measured hue 27.8. The three brick kinds now look nearly alike (B-132).",
-  "A first wet ground on the road, flags, setts and the landing's deck: darker by the data's table as the wetness rises, water standing in hollows, the sky mirrored by the angle of view, and in a spell the sun's highlight under a cap. The harbour mirrors the sky the same way. It mirrors two tones of sky, not the street itself. C6 still proves the wet rows and the puddle ground.",
+  "A first wet ground on the road, flags, setts and the landing's deck: darker by the data's table as the wetness rises, water standing in hollows, the sky mirrored by the angle of view, and in a spell the sun's highlight under a cap. The harbour mirrors the sky the same way, giving back 0.72 of its tone so the sea reads darker than the sky and the horizon shows. Ground and harbour mirror two tones of sky, not the street itself. C6 still proves the wet rows and the puddle ground.",
   "The map town is built 57 m further east, to the ship's stores at 245 m, by a row of data/look.json, because data/tune.json holds the zone's limit and the builder may no longer write it (B-128). Pieces went from 623 to 703.",
   "The rain now falls round the camera the picture is drawn through, so it shows at the test stands.",
   "Three builder's probes: the three stands in both weathers with every machine measure printed beside the pictures; the spell in the weather record with a save and a reload; a page's start-up errors."
@@ -45,15 +45,15 @@
   },
   {
    "oracle": "C5b-O4",
-   "last_error": "build c7c8296b2304, both seeds: one miss, 'quay_street_from_quay: paving 0.0273 of the frame in the kinds view, under 0.03'. Every colour line passes at both stands (brick hue 46.6 and 49.2, chroma 12.3 and 13.4, pink share 0.067 to 0.073; paving chroma 1.1; all 19 tone rows inside their bands). The game's hint box covers the near pavement at 270 steps: at 60 steps, before the hint shows, the same stand reads 0.040."
+   "last_error": "build bcce31533903, both seeds: 1990 quay_street_from_quay: paving 0.0273 of the frame in the kinds view, under 0.03; 20261207 quay_street_from_quay: paving 0.0273 of the frame in the kinds view, under 0.03. Every colour line passes at both stands and all 19 tone rows sit inside their bands. Seed 1990: brick hue 46.6 and 49.2, chroma 12.3 and 13.4, pink 0.0729 and 0.0685; paving share 0.0951 and 0.0273, chroma 1.1 and 1.1. The game's hint box covers the near pavement at 270 steps: at 60 steps, before the hint shows, the same stand reads 0.040."
   },
   {
    "oracle": "C5b-O5",
-   "last_error": "build c7c8296b2304, seed 1990 (20261207 within 0.002): grey day spread 0.1988 (passes 0.1768), structure 0.0611 under 0.1156, haze 0.1486 (passes 0.08); bright spell spread 0.0796 under 0.2162, structure 0.0718 under 0.1271, the band within 0.0014 of the sky under 0.08. The fog wall is gone but the middle distance is still nearly empty."
+   "last_error": "build bcce31533903: 1990 grey: the far band's structure 0.0609, under 0.1156 (1.25 x F01's 0.0925); 1990 bright: the far band's spread 0.0774, under 0.2162 (1.25 x F01's 0.173); 1990 bright: the far band's structure 0.0702, under 0.1271 (1.25 x F01's 0.1017); 1990 bright: the far band within 0.0065 of the sky, under 0.08: a wall of haze (the other seed the same within 0.002). The fog wall is gone, but the middle distance is still nearly empty."
   },
   {
    "oracle": "C5b-O7",
-   "last_error": "not run as one oracle. C5's O1 to O5 pass on build f25895ed98ae (before the wet ground and the rain's mend) and C5-O7's scan passes on build aad004868b8b's source; C5-O6 is red for its judge's record only (six keyframes a seed pass the machine screens) and C5-O8 was not run. A1 O2 and O10 on build c7c8296b2304: both pass: logic 99.9th percentile 2.0 and 1.8 ms against 4, the town's step at worst 1.0 and 1.1 ms against 2; real frames step the game (at most 5 steps a frame)."
+   "last_error": "not run as one oracle. C5's O1 to O5 pass on build f25895ed98ae (before the wet ground, the rain's mend and the sea's share) and C5-O7's scan passes on the final source; C5-O6 is red for its judge's record only (six keyframes a seed pass the machine screens) and C5-O8 was not run. A1 O2 and O10 on build bcce31533903, run alone: O2 pass (logic 99.9th percentile 1.3 and 1.8 ms against 4, the town's step at worst 0.7 and 0.8 ms against 2); O10 pass."
   }
  ],
  "open_items": {
@@ -119,7 +119,7 @@
     "source": "data/light-weather.json (bright_spell, elevation_keys, weather.profiles), read as they stand"
    },
    {
-    "row": "look.spell_sky_rgb, look.spell_sky_light_share 0.72, look.spell_sky_gain 0.9, look.spell_exposure 1.0, look.spell_water_rgb, look.glare_cap 1.1",
+    "row": "look.spell_sky_rgb, look.spell_sky_light_share 0.72, look.spell_sky_gain 0.9, look.spell_exposure 1.0, look.spell_water_rgb, look.glare_cap 1.1, look.water_mirror_share 0.72",
     "source": "builder's first values (B-130, B-135), set by eye and by the blown-pixel measure at the three stands"
    },
    {
@@ -190,19 +190,19 @@
   "B-134",
   "B-135"
  ],
- "minutes": 40.0,
+ "minutes": 47.0,
  "faults": [],
- "next_action": "Slice 2 resumes on stage-1-wip/C5b at build c7c8296b2304. First the far band and the bare street (C5b-O5, and what C5b-O2's judges will see): bring in F01's generators for props in clusters, the landing's dressing with the ferry, boats in the harbour, road markings and a far shore, each piece through maptown.js put() so grime and shadows apply, seeds from an authored list in data; then flag the strip between a pavement's back and the plots (C5b-O4's one miss). Run node test/builder/c5b_stands.mjs DIST OUT after each change: it prints every machine measure in about 30 seconds. Read B-127 to B-135 before touching the sky, the zone or the weather record: three of them (the sky's cloud, the look row that grows the zone, the save version) are flagged for the verifier to accept or overturn.",
+ "next_action": "Slice 2 resumes on stage-1-wip/C5b at build bcce31533903. First the far band and the bare street (C5b-O5, and what C5b-O2's judges will see): bring in F01's generators for props in clusters, the landing's dressing with the ferry, boats in the harbour, road markings and a far shore, each piece through maptown.js put() so grime and shadows apply, seeds from an authored list in data; then flag the strip between a pavement's back and the plots (C5b-O4's one miss). Run node test/builder/c5b_stands.mjs DIST OUT after each change: it prints every machine measure in about 30 seconds. Read B-127 to B-135 before touching the sky, the zone or the weather record: three of them (the sky's cloud, the look row that grows the zone, the save version) are flagged for the verifier to accept or overturn.",
  "working_note": {
   "built": [
-   "Build c7c8296b2304. Weather: src/clock.js setWeatherTo(o) sets kind, rain, mist, wet whole and lights a spell (bright, brightUntil, brightFrom in G.weather); weatherStep holds rain and mist in a spell, dries the street by the data's drying_mult and closes the spell at brightUntil. main.js hook.setWeather. No save bump (B-129).",
+   "Build bcce31533903. Weather: src/clock.js setWeatherTo(o) sets kind, rain, mist, wet whole and lights a spell (bright, brightUntil, brightFrom in G.weather); weatherStep holds rain and mist in a spell, dries the street by the data's drying_mult and closes the spell at brightUntil. main.js hook.setWeather. No save bump (B-129).",
    "look.js: sunAt() also gives bearing; spellNow() (the held sun, keyMult) or null; airNow() (density, ceiling, rgb from light-weather.json); lookTones(name), lookHex(id), lookWet(name); lookSwitch takes { view: 'kinds' | null }; lookNow() carries view and spell; look.spell_exposure multiplies the exposure and the eye's target.",
    "effects.js frame(): `spell` drives the sun (direction from bearing and elevation, 2.9 x keyMult, look.spell_sun_rgb), the hemisphere light, sun.castShadow and the shadow box fitted to drawnCam; the sky's uBright and uSunDir; and core.js U's uWaterSky, uWaterSun, uSunFlat, uSunDirW, uSunGlint, uGlareCap for the water and the wet ground.",
    "The air: initRenderer replaces THREE.ShaderChunk.fog_fragment so linear Fog reads near as the density and far as the ceiling; frame() sets scene.fog.near and far from airNow(). Any material with fog on takes it.",
    "Kinds view: effects.js drawKinds() swaps materials by userData.kind (the mesh's first, then the material's), hides blended layers, lines and points, and draws to the screen. Kinds are set in maptown.js after M is made and on the landing deck and gangway meshes. Everything under a root with userData.ledgerCar is car.",
    "towncars.js: listCar({ id, kind, model, plate, rhd, badges, root }), withdrawCar(id, why), carList(). Empty. A car must be its own Group, its meshes merged within it.",
    "Colour: maptown.js bricks(name, mortar) and GT.flags hand tones from data/look.json to core.js brickTex(kind, courseMm, reliefGain, tones) and groundTex('flags', tones). The old prototype town passes none. The seeded draws are the same in number.",
-   "Wet ground: grime.js WET_PARS_F, WET_COLOUR_F, WET_LIGHT_F go into any material whose row carries wet (asphalt, paving, setts, deck); M.flags, M.setts and M.planks take those rows. M.water has its own onBeforeCompile in maptown.js (the harbour's mirror, the capped highlight).",
+   "Wet ground: grime.js WET_PARS_F, WET_COLOUR_F, WET_LIGHT_F go into any material whose row carries wet (asphalt, paving, setts, deck); M.flags, M.setts and M.planks take those rows. M.water has its own onBeforeCompile in maptown.js (the harbour's mirror at look.water_mirror_share, the capped highlight).",
    "Zone: maptown.js ZONE.x1 = kit.zone.x1_m + look.zone_east_more_m (B-128). put() sets castShadow and receiveShadow on every solid piece.",
    "data/tune.json is guarded (the harness imports it): never stage it. data/look.json numbers are a number or a flat list of numbers (schemas.json); materials may carry paint and wet.",
    "Seen in pictures and not mended: the landing is bare; no props or road markings; the brick kinds look alike; no horizon at the landing; puddles read as pale blobs in a spell; shadow edges are hard; the bank fills the sky from the quay in a spell."
@@ -215,7 +215,7 @@
    "The ground's mirror of the street: the harness swaps the camera in every renderer.render, the mirror's too. Flip the world (scene scale y -1 about the road's level, with a clip plane), keep the camera, and read the mirror at the fragment's own screen place. effects.js renderReflection() is the prototype's and uses the game's camera.",
    "Shadows: F01's blocker search and penumbra (70-render.js, uShPen) in place of PCFShadowMap; wide faint shadows on the grey day from a fixed soft key; figures and cars casting; the box following Frank. The grey day's key still follows the hour by the prototype's formula.",
    "Textures (LOOK-F01-TEX): F01's 40-textures.js bakes colour and height together (garden wall bond, render, pebbledash, slate, flags, setts, road metal, boards, concrete) and one label sheet with wear. The deck is still plainTex('planks'): the judges' deck fault. O1 logs its regularity, stripes and gloss spread.",
-   "Brick variety (B-132): soot and buff sit near the red. The pink share comes from dark warm tones in the tone map's toe; try lighter mortar or less of the odd brick's darkening before darker soot. Keep hue 37 to 57, chroma 8 to 21, pink at most 0.15 at both stands.",
+   "Brick variety (B-132): soot and buff sit near the red. Darker soot (L 34 to 43) was tried at the end of slice 1 and put back: pink share 0.199 at Mickey's front, over 0.15. The pink comes from dark warm tones in the tone map's toe; try lighter mortar or a lighter foot band first.",
    "Cars: read N09-13-CAR-COSTS and 4.6.1 first. F01's lofted saloon and hatchback are in 60d-things.js. A car needs 5,000 triangles, a prefix plate B to H, its own Group through towncars.js listCar, the paint layer in its own space (grime.js vGp), and a judge's pass record or it stays off.",
    "The sea: F01's (a grid coarser with distance, near-black body, roughness by distance, wind patches, scum at the wall) in place of the flat harbour and the cap (B-135); then the sky captured into the environment so glass and wet ground mirror the real sky.",
    "Numbers owed to data: the bright sky shader's constants, the light levels 2.9 and 3.1, the sun's stand-off, the fresnel floors, the ripple's frequency, the air colour's mixes (number_sources, last row).",
@@ -244,12 +244,16 @@
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/C5b/run.mjs DIST --only O1,O3,O6 (build c7c8296b2304, both seeds)",
-    "result": "O1 pass (7 keyframes a seed; change 0.1159, 0.1266, 0.1463 and 0.1278, 0.1259, 0.1474 against 0.09; 703 pieces, none without grime or a macro row). O3 pass (no car, nothing car-sized in a road, no car pixels). O6 pass (0 blown pixels at every stand)."
+    "test": "node test/oracles/C5b/run.mjs DIST --only O1,O3,O6 (build bcce31533903, both seeds)",
+    "result": "O1 pass (7 keyframes a seed; change 0.1179, 0.1116, 0.1504 and 0.1178, 0.1116, 0.1503 against 0.09; 703 pieces, none without grime or a macro row). O3 pass (no car, nothing car-sized in a road, no car pixels). O6 pass (at most 0 blown pixels at any stand)."
    },
    {
-    "test": "node test/oracles/C5b/run.mjs DIST --only O4,O5 (build c7c8296b2304, both seeds)",
-    "result": "O4 fail on one line (paving 0.0273 of the frame at the quay stand, under 0.03); every colour line and all 19 tone rows pass. O5 fail: grey structure 0.061 of 0.1156; bright spread 0.080 of 0.2162, structure 0.072 of 0.1271, haze 0.001 of 0.08."
+    "test": "node test/oracles/C5b/run.mjs DIST --only O4 (build bcce31533903, both seeds)",
+    "result": "O4 fail (2 misses, all on the paving share at the quay stand). Seed 1990: brick hue 46.6 and 49.2, chroma 12.3 and 13.4, pink 0.0729 and 0.0685; paving share 0.0951 and 0.0273, chroma 1.1 and 1.1."
+   },
+   {
+    "test": "node test/oracles/C5b/run.mjs DIST --only O5 (build bcce31533903, both seeds)",
+    "result": "O5 fail. Seed 1990: grey spread 0.195 (0.1768), structure 0.0609 (0.1156), haze 0.1553 (0.08); bright spread 0.0774 (0.2162), structure 0.0702 (0.1271), haze 0.0065 (0.08)."
    },
    {
     "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3 (build f25895ed98ae, before the wet ground and the rain's mend, both seeds)",
@@ -260,15 +264,15 @@
     "result": "O4 pass (153 pictures a seed, worst near-black 0.2913 and 0.2978); O5 pass; O6 red for the judge's record only (its six keyframes a seed pass the machine screens: near black 0.0097 to 0.1261, spread 33.4 to 53.5)."
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O7 (source at build aad004868b8b)",
-    "result": "pass (191 files): the scan finds no named part. B-127 says what that pass does not show."
+    "test": "node test/oracles/C5/o7-nothing-unruled.mjs (the final source)",
+    "result": "pass: the scan finds no named part. B-127 says what that pass does not show."
    },
    {
-    "test": "node test/oracles/A1/run.mjs DIST --only O2,O10 (build c7c8296b2304, both seeds, nothing else running)",
-    "result": "both pass: logic 99.9th percentile 2.0 and 1.8 ms against 4, the town's step at worst 1.0 and 1.1 ms against 2; real frames step the game (at most 5 steps a frame)."
+    "test": "node test/oracles/A1/run.mjs DIST --only O2,O10 (build bcce31533903, both seeds, nothing else running)",
+    "result": "O2 pass (logic 99.9th percentile 1.3 and 1.8 ms against 4, the town's step at worst 0.7 and 0.8 ms against 2); O10 pass."
    },
    {
-    "test": "node test/builder/c5b_weather_probe.mjs DIST (build c7c8296b2304, seed 1990)",
+    "test": "node test/builder/c5b_weather_probe.mjs DIST (build c7c8296b2304, the build before the sea's share, seed 1990)",
     "result": "7 of 7: no spell at the start; the record set whole; rain and mist held and the street drying; look().spell names the held sun; the spell closes at brightUntil; a save in the spell restored as it stood; a record without the fields steps without fault."
    },
    {
@@ -280,12 +284,16 @@
     "result": "on the final source: numbers lint 0 over the record in 118 files; determinism lint 0 in 122 simulation files; dead rules 0."
    },
    {
-    "test": "python3 harness/data_validator.py",
+    "test": "python3 harness/data_validator.py (the final data)",
     "result": "no failure names look.json or schemas.json; 2,699 failures in other files, not compared with the red commit's."
    },
    {
+    "test": "node test/builder/c5_look_probe.mjs DIST OUT --night (build c7c8296b2304, seed 1990)",
+    "result": "dusk mean 0.2035, near black 0.015; night stands 0.049, 0.041, 0.016, 0.016, 0.010 (C5's last slice read 0.013 to 0.036 at four views). One night picture looked at: near black with a glow at the horizon, as before; C7 builds the night."
+   },
+   {
     "test": "not run in this slice",
-    "result": "C5b-O2 and C5b-O7 as oracles; C5-O8; A4a, A5 and A6's oracles; S01 from New game beyond C5-O4's walk; the low and medium presets; dusk and night with the new air and wet ground."
+    "result": "C5b-O2 and C5b-O7 as oracles; C5-O8; C5's O1 to O6 on the final build; A4a, A5 and A6's oracles; S01 from New game beyond C5-O4's walk; the low and medium presets; the second seed in any builder's probe."
    }
   ]
  }
