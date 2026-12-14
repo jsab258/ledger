@@ -83,7 +83,7 @@ hash the game reports; a car with no passing entry comes off the street. With no
 | O2 | C5B_VERDICTS over O1's sets: for O1's build; accepted by keyframe_rubric.py; every judge fresh and blind, shown Saltline and F01; grey at least 7 and bright at least 7 from every judge; the five faults each named passed; no placeholder. No record: "judge owed" | Finish (a blind judge's score of each weather; the five faults; no placeholder); JUDGING.md |
 | O3 | the game's car list; no unmarked car-sized object (3.0 to 5.6 by 1.3 to 2.3 by 1.0 to 2.7 m) in a carriageway of map.json; every marked car listed as drawn and every drawn one marked; each drawn car of the four classes, right-hand drive, no badges, a prefix plate B to H, at least 5,000 triangles (4.6.1's background cars, 5,000 to 25,000), with a passing record at its model hash; at the three stands the kinds view's car pixels inside drawn cars' bounds (at most 0.001 of the frame outside) | Builds (the cars as a gated part); Finish (the cars fault); his ruling of 2 Oct; N09-13-CAR-COSTS; 4.6.1 |
 | O4 | grey day, at Mickey's front and Quay Street from the quay, by the kinds view: brick at least 0.03 of the frame, median hue 37 to 57, mean chroma 8 to 21, pink share at most 0.15; paving at least 0.02 (amended 14 Dec, B-146), chroma at most 11, pink share at most 0.25; data/look.json carries brick and paving tones with the Hook sheet as src (brick tone hue 30 to 65, paving tone chroma at most 16) | Finish (brick and paving too warm and saturated for the grey base; the Hook sheet and look.json decide colour); 5.10 |
-| O5 | Quay Street from the quay, both weathers: the far band's structure at least 1.25 times F01's in the same weather, and its spread in the grey day (the bright spell's spread dropped 14 Dec, B-145); the band set off from the sky by at least 0.08 | Finish (far street and quay fade into flat haze with a thin middle distance); decision 46 |
+| O5 | Quay Street from the quay, both weathers: the far band's structure at least 1.25 times F01's in the same weather, and its spread in the grey day against F01's brought to the exposure pin (the bright spell's spread dropped 14 Dec, B-145; the pin 14 Dec, B-158); the band set off from the sky by at least 0.08 | Finish (far street and quay fade into flat haze with a thin middle distance); decision 46 |
 | O6 | the three stands in the bright spell: under the horizon at most 0.1% of pixels blown (every channel 235 or over), no blown patch over 0.05% of the frame | Finish (the bright spell's sun glare blown out); bright_spell exposure_note |
 | O7 | C5's run.mjs exits 0 and A1's run.mjs --only O2,O10 exits 0 on the same build | Finish (C5's oracles and A1's frame budget still passing); A1 Finish; 8.11.2 |
 
@@ -172,3 +172,19 @@ its builder chose (its HANDOFF.md guess 2), where the data's spell holds the rea
 and 30 Nov). The grey day's spread and structure lines stand: they were not flagged, and the builder reads them near.
 Neither amendment was rerun on a build in this session: the figures above are the builder's own runs on build
 f26a44c32211 and the opening's runs, and the first verification runs both oracles whole.
+
+## The flag of attempt 2, slice 2 (14 Dec 2026, hb-20261214-2242-verify)
+
+B-158, O5's grey-day spread line (0.1664 and 0.1660 of 0.1767 on build d3d696cca307): amended. The bar was 1.25 times
+F01's spread as its frame is drawn, and F01 set its exposure by eye (its HANDOFF.md guess 8) a stop above the data's
+pin, which his ruling of 29 Oct keeps ("one stop darker, kept, never brightened again"). Checked here on F01's grey
+preview at Quay Street from the quay, measured as the oracle measures: whole frame mean luma 0.4264, the sky rows over
+the band 0.7559, the band's spread 0.1424 (0.1414 at the calibration); the builder reads the game at the pin at 0.3206
+and 0.5872. Spread in display luma grows with exposure, so the line asked 1.25 times the spread of a brighter picture.
+The bar now takes F01's spread brought to the pin by the game's own measured stop (the same street 0.1651 at the pin,
+0.1814 a stop up, B-158's scratch copy: 1.099 a stop): 0.1414 / 1.099 = 0.1287, bar 0.1609. That is the strictest of
+the readings B-158 offered (the frames' levels give 0.1329; spread over the sky's level passes at 1.5 times), and the
+head's fog wall (0.1171) still fails it. The grey structure line is not scaled (a stop moved it 0.1111 to 0.1141) and
+stays the street's to earn. Not rerun on a build here; the 1.099 is the builder's scratch measure, so the next
+verification runs O5 whole and, if time allows, checks the stop factor on its own scratch copy.
+

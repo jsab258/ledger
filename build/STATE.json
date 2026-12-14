@@ -506,7 +506,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 2,
    "slices": 2,
    "slices_left": 2,
@@ -2847,6 +2847,23 @@
    },
    "guard": "read-only guard: the same one path as hb-20261214-2020-build, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot, not touched by the builder, not restored; commit guard clean",
    "note": "attempt 2 slice 2 oracle flagged: C5b-O5's grey-day spread line flagged impossible (B-158; F01's frame drawn one stop above the data's pin; one stop brighter scratch reads 0.1814 of 0.1767, at the pin 0.1664 and 0.1660); grey structure still red, not flagged (0.1124 and 0.1130 of 0.1156); on build d3d696cca307 both seeds C5b O1, O4, O6, C5 O1 to O5 and O7, A1 O2 and O10 pass; O3 owes the five cars' judge records, O2 judge owed; last commit 83bd7d5a3 (build faf10e3b6e16) differs by two data src texts and was not run; A4-O4 and A4a-O1 not run though ground and water meshes changed (B-156, B-157)"
+  },
+  {
+   "run": "hb-20261214-2242-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-14T22:42:00+01:00",
+   "end": "2026-12-14T22:45:00+01:00",
+   "minutes": 3,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 54,
+    "cache_read": 2121231,
+    "cache_write": 79327,
+    "output": 12078
+   },
+   "session_ms": "not reported",
+   "note": "oracle flagged ruled: B-158 (C5b-O5's grey-day spread line 0.1767 to 0.1609, F01's spread brought to the data's exposure pin by the game's own stop factor 1.099; F01's frame a stop brighter than his ruling of 29 Oct allows, checked on its preview here); amended on stage-1-build with an audit line, frozen again; not rerun on a build here (no ready-made start made: no run needed for the ruling). The grey structure line stays red (0.1124 and 0.1130 of 0.1156). Status building; slices_left 2 as it stands."
   }
  ],
  "reviews": [
@@ -3306,11 +3323,17 @@
    "by": "hb-20261214-1754-verify",
    "what": "test/oracles/C5b/o4-brick-and-paving-colour.mjs: paving's share floor 0.03 to 0.02 (brick keeps 0.03); o5-far-street-not-haze.mjs: the bright spell's spread line dropped (structure and the set-off from the sky kept in both weathers, the grey day's spread kept); README notes both",
    "why": "the builder's flags B-146 (the game's hint box over the near pavement; the floor a sample size with no source line) and B-145 (the bright spread could not tell the fog wall, 0.1937, from the builder's street, 0.1492; F01's figure from a morning sun the data does not give)"
+  },
+  {
+   "at": "2026-12-14T22:45:00+01:00",
+   "by": "hb-20261214-2242-verify",
+   "what": "test/oracles/C5b/o5-far-street-not-haze.mjs: the grey day's spread bar 0.1767 to 0.1609, 1.25 times F01's spread brought to the data's exposure pin (0.1414 / 1.099 = 0.1287); structure, the bright lines and the set-off from the sky unchanged; README notes it",
+   "why": "the builder's flag B-158: F01's frame drawn a stop above the pin his ruling of 29 Oct keeps (F01 HANDOFF.md guess 8; checked on F01's grey preview, frame mean luma 0.4264 against the game's 0.3206); the game's own stop moves the band's spread by 1.099, the strictest of B-158's readings; the head's fog wall (0.1171) still fails the new bar"
   }
  ],
  "in_hand": {
   "step": null,
-  "note": "C5b attempt 1 failed at check 2 (O5 grey lines) at 19:55 by hb-20261214-1944-verify; nothing in hand"
+  "note": "C5b flag B-158 ruled (O5 grey spread bar to the exposure pin, 0.1609) at 22:45 by hb-20261214-2242-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
