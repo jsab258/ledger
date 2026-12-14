@@ -1,22 +1,18 @@
-# Claude's check 1 of your done hand-off (fix round 1 of 2)
+# Claude's check 2 of your done hand-off (fix round 2 of 2)
 
 Your job is open again: fix every MUST point below, commit, and hand off done again. A NOTE is yours to judge.
 
-1. MUST. `lane/BASE-HANDOFF.md` (new file, 9 lines). The brief did not ask for it, and REPORT.md's diff stat does not list it. It is J15's hand-off text copied in, and it now says things this job made false: that `test/oracles/C7/c7lib.mjs` and `o2-night-picture.mjs` are "new" parts of the change, and that "the brief's done line is met" for J15's slice. Fix: delete the file. J15's own record stays on the J15 branch.
+1. MUST. `lane/REPORT.md` task 4 and fix-round point 2, with the `BLUEPRINT-06-interface.md` Notes bullet hunk. Earlier MUST 2 asked for R11's B1-2 words to be shown, and they are not shown. The report says the phrase it removed was "J17's own earlier phrase 'in the account database with the same fields'". The diff's base is J15, and the removed line reads "and in the account database's notes collection, with the same fields". That is J15's own clause, not a slice-1 phrase, and the report also says J15's two hunks "stay". Fix: rewrite task 4 and point 2 to say what was actually removed and from where. Quote R11's B1-2 sentence from `git show origin/flash-lane/R11:lane/REVIEW.md` beside the new bullet so the match can be seen. If R11 did decide the notes-collection clause, put it back.
 
-2. MUST. `production/lane/blueprint/BLUEPRINT-06-interface.md`, Notes bullet. Task 4 says an edit R11 did not decide goes back to stage-1-build's text. The worker instead wrote a new phrase, "in the account database with the same fields", without showing that it is R11's wording or stage-1-build's. REPORT.md also says "no other J15 edit was found" in the two blueprints, and the diff cannot show that for BLUEPRINT-05. Fix: compare the sentence with R11's B1-2 text (`git show origin/flash-lane/R11:lane/REVIEW.md`). Use R11's words exactly, or stage-1-build's text if R11 gave none. Then state in the report how the BLUEPRINT-05 check was done.
+2. NOTE. `harness/tests/door_tick_test.mjs`. Only a missing fps is tested. The door also refuses any fps outside 30, 60 and 144 (`door.js` hunk), and no test covers that. Add `door.tick({frames: 5, fps: 120})` and require `ok === false` with nothing banked.
 
-3. NOTE. `src/door.js`, `return { ok: true, frames: ran, steps: stepsRun }`. The hunk does not show `stepsRun`'s declaration. The schema says this field is "the step counter since launch it reached". Confirm `stepsRun` is that counter, the same one `untilSteps` is compared against, and not a count for this call only.
+3. NOTE. `harness/tests/door_tick_test.mjs`. The bank is a stand-in that returns `Math.round(dt * 60)` with no cap. The real `BANK.spend` caps at 5 steps a frame, as REPORT.md says. The report should say plainly that the real bank and the real browser path are untested here. HANDOFF.md already admits the game was not run; REPORT.md task 5 does not.
 
-4. NOTE. `harness/door-contract.schema.json`, `tickArgs.oneOf`. A call `{steps, frames}` with no `fps` still validates, because it matches only the `steps` branch. The door then takes the frames branch and returns its fps error. REPORT.md says "both keys" are rejected, which holds only when `fps` is present. Fix: forbid `frames`, `fps` and `untilSteps` in the `steps` branch with `"not": {"anyOf": [...]}`, or word the claim narrowly.
+4. NOTE. `build/DECISIONS.md`, the new line. Its heading, "hb-20261214-1140-verify", names a verifier heartbeat and time that this worker cannot have had. Earlier check point 6 asked for a new audit line, not a new verifier identity. Relabel the line as a Flash-lane (J17) note, or have the advisor confirm the id before it is taken in.
 
-5. NOTE. The new behaviours (a missing fps is refused; the answer carries `steps`) have no test in the diff. The "stub-page door test" REPORT.md cites is not committed, and `door_check.py --selftest` shows no planted fault for a frames call without fps. Add a planted fault or a small test that fails when the default of 60 comes back. Until then, say plainly that the stub test was a throwaway run.
+Earlier MUST 1 (`lane/BASE-HANDOFF.md`) is fixed: the file is in neither this diff nor the stat. Earlier MUST 2 is not fixed until point 1 above is mended. The step-rate (60 steps a second, 600 steps in 10 real seconds) and the frames-call changes read correctly, and the new tests would fail if a default of 60 or a per-call counter came back.
 
-6. NOTE. `build/DECISIONS.md`. The verifier's audit line `hb-20261212-2020-verify` was rewritten in place, so it now speaks for the verifier about a rule the verifier never wrote. Prefer leaving that line and adding a new audit line for the fps and answer change. If it stays, say in the report that the verifier line was amended and why.
-
-7. NOTE. `STAGE-1-PROMPT.md` B2 Finish and the `BUILD-METHOD.md` B2 row now read "the driving study's car is the cab, at 60 steps a second". REPORT.md says the cab physics runs its own 120-a-second substep (`src/qr/cab.js`). The old "120" may have meant that substep, so the sentence now misstates the cab. The brief asked for this change, but put the question to the advisor: either word it as the game's 60-step rate with the cab's substep inside it, or leave the cab rate out.
-
-VERDICT: PARTLY: the step-rate and door changes look right, but the stray `lane/BASE-HANDOFF.md` must come out and the BLUEPRINT-06 phrase must be shown to match R11 before the build takes the work in.
+VERDICT: PARTLY: the door and plan changes can go in, but the build should not take the work until the BLUEPRINT-06 report claim is corrected and R11's wording is shown against it.
 
 (Reviewed by claude-sonnet-5-5 through the Claude API.)
 
