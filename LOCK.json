@@ -1,5 +1,6 @@
 {
  "run": "lane-20261214-1443",
  "claimed": "2026-12-14T14:43:08+01:00",
- "state": "running"
+ "state": "stopped",
+ "stopped": "2026-12-14T14:53:38+01:00"
 }
