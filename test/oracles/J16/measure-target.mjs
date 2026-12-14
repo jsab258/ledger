@@ -7,7 +7,7 @@ const SOURCE = 'a11y-pc.json AX-028 (GAG basic: menu targets at least 44 px at 1
 await guarded('J16 target size', SOURCE, async () => {
   const dist = distOf(process.argv);
   const out = [];
-  for (const height of [720, 800, 900]) {
+  for (const height of [720, 800, 900, 1080]) {
     const g = await openGame(dist, { launch: false, width: 1280, height, tag: 'j16-target-' + height });
     try {
       const m = await g.page.evaluate(() => {

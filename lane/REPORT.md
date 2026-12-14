@@ -1,8 +1,9 @@
 # J16: the PageDown fix made safe for text boxes and sliders
 
 Build 5ab96a0545ce (branch lane-J16, from J14's mended branch; `node build.mjs --out SCRATCH/after
---ready-start /home/claude/ready-start`, exit 0). The build before the guard is 8a52457a764c, built from this
-branch's HEAD with the same command. Every number below is read from the built page in Playwright.
+--ready-start /home/claude/ready-start`, exit 0). The build before the guard is 8a52457a764c, built from
+9d50bb677 (this branch before J16's commits) with the same command. Every number below is read from the built
+page in Playwright.
 
 ## The fault
 
@@ -76,6 +77,7 @@ basic): "Menu targets are at least 44 px at 1080p and not packed together." Meas
 | 720 | 41.2 px | 250 px | 4 px | no, 2.8 px short |
 | 800 | 41.2 px | 250 px | 4 px | no, 2.8 px short |
 | 900 | 51.2 px | 250 px | 8 px | yes |
+| 1080 | 51.2 px | 250 px | 8 px | yes |
 
 The 4 px vertical padding of J14's short-window block gives 24 px text at 1.3 line height plus 8 px padding and
 a border: 41.2 px tall, not the review's estimate of 36. Width and the 900 px window meet the floor; the short
@@ -91,10 +93,13 @@ reported for the verifier's decision.
   its End/Home/PageUp checks. The mended behaviour it tests is unchanged; its full sequence passes (PageDown
   moved the focus, End index 34 of 35, Home index 0, PageUp index 0).
 - A1 on the after build, as J14 ran it (`LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules`, `--ready-start
-  /home/claude/ready-start`): all eleven PASS.
-- C5 on the after build, as J14 ran it: six of eight PASS (O1, O2, O3, O4, O5, O7); O6 and O8 FAIL only on "judge
-  owed" (the records C5_VERDICTS and C5_AX11_VERDICTS need a person's verdicts and do not exist in this
-  container), the same two as J14 reported on the mended and the pre-mend builds.
+  /home/claude/ready-start`): 11 of 11 PASS (O1, O2, O3, O4, O5, O6, O7, O8, O9, O10, O11); O5's determinism
+  lint reads "0 in 122 simulation files".
+- C5 on the after build, as J14 ran it: 6 of 8 PASS (O1, O2, O3, O4, O5, O7). O6 (the grey-day rubric) and O8
+  (cues under three colour-blind simulations) FAIL only on "judge owed": the records C5_VERDICTS and
+  C5_AX11_VERDICTS need a person's verdicts and do not exist in this container. Their own numbers are gathered
+  (O6: six keyframes a seed, near-black 0.0076 to 0.1545; O8: 40 frames, every cue listed), the same two as J14
+  reported on the mended and the pre-mend builds.
 
 ## Files changed
 
