@@ -2324,6 +2324,49 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/e96d75b6-88f1-5c61-9dfc-9a7f8747245c.jsonl"
    }
+  },
+  {
+   "run": "lane-20261214-1645",
+   "start": "2026-12-14T16:43:20+01:00",
+   "end": "2026-12-14T17:02:07+01:00",
+   "jobs": [
+    {
+     "id": "J24",
+     "dollars": 0.0472,
+     "minutes": 16.0,
+     "status": "done"
+    },
+    {
+     "id": "J25",
+     "dollars": 0.0378,
+     "minutes": 2.2,
+     "status": "done"
+    },
+    {
+     "id": "J26",
+     "dollars": 0.1196,
+     "minutes": 17.4,
+     "status": "done"
+    }
+   ],
+   "api": {
+    "calls": 1,
+    "dollars": 0.0001
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 25,
+     "cache_read": 738585,
+     "cache_write": 39768,
+     "output": 2309
+    },
+    "total": 780687,
+    "messages": 12,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/5a634dae-6b37-599b-a95b-1fcdd44b8a92.jsonl"
+   }
   }
  ],
  "warned": []
