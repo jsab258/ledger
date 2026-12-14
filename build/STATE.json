@@ -134,6 +134,13 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "Two crew rules can never change simulation state and four numbers have no reader: fate() reads s.rivalOffer (poaching) but no caller passes it; strain() reads s.paidShort for the paid-short sign but nothing sets m.paidShort since pay() was removed (B-048); crewCutShareOfTake, paidShortBelowShareOfCut, paidShortLoyaltyLost and paidFairLoyaltyGained in tune/econ.js are read nowhere. The dead-rules count reads zero only because the machine check cannot see an input no caller supplies or an unread table number."
+    },
+    {
+     "n": 2,
+     "from": "review 7",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Three of the fights piece's six rules are reached by no game code. src/game/pieces/fights.js says in its first line that every function is called by game code and every field it returns is read, but stands() (the other man's nerve), breath() and odds() are only listed in src/game/fightx.js's hook table (hook.rules), which nothing in the game reads; only incoming(), counter() and mayLayHandsOn() are called in play (the boxing club's spar and the quiet blow). harness/dead_rules.mjs reads zero on this build because it counts the table's reference as a call; BUILD-METHOD 4.5 counts a reader as live only if it changes simulation state. Either the fight systems call them (B4 builds the fight core) with a word saying which step owns them, or the piece's header and the dead-rules count say they wait for B4."
     }
    ]
   },
@@ -2765,6 +2772,23 @@
    },
    "session_ms": "not reported",
    "note": "Check of C5b (four slices used). Ready-made start matched. stage-1-wip/C5b brought up to date with stage-1-build (merge 2266704a4, game code unchanged, build f9bd58ba5328). Check 1: read-only guard clean, no faults in the hand-off, hand-off valid. Check 2, first run, both seeds: C5b-O1, O3, O4, O6 pass; O5 fails the grey day's spread and structure on both seeds (0.1671 and 0.1665 of 0.1767; 0.1035 and 0.1061 of 0.1156); O2 judge owed. Attempt 1 failed; failure note and a screenshot (build/diag/C5b-a1-O5-quay-street-grey-1990.jpg) pushed to stage-1-wip/C5b at edfb0ddbe. O7 (C5's and A1's runs) stopped unfinished once the step had already failed. STATE: status building, attempts 2, slices 0, slices_left 4; the builder mends on the same branch. Tracker not written (no green)."
+  },
+  {
+   "run": "hb-20261214-1956-review",
+   "role": "review",
+   "step": "review-7",
+   "start": "2026-12-14T19:56:00+01:00",
+   "end": "2026-12-14T20:05:00+01:00",
+   "minutes": 9,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 192,
+    "cache_read": 14149701,
+    "cache_write": 205060,
+    "output": 40125
+   },
+   "session_ms": "not reported",
+   "note": "second role of the session that ran hb-20261214-1944-verify (step 6); session_tokens cover both roles. Review 7 at 1,399.1 builder minutes on stage-1-build 7868a700a (build bda8bdbf9ced): three green parts of S01 played off their routes on seed 1990 (A4's walk by S, A6's core by N with Save and quit and Continue, C5's look by N), 23 keyframes judged, five code pieces read. One finding, against A2 (fights.js: stands, breath and odds reached only by a hook table); the rest carried (A5 Sheila not shown, A4 title after quitting cut, A4a radios as dice) or owed to C7 (night near black). No fault, no page error in any play. A failure event recorded: with reviews 5 and 6 it is the third since C5's green, so heartbeat.py's thrashing breaker will pause the build for the advisor."
   }
  ],
  "reviews": [
@@ -2906,6 +2930,27 @@
    ],
    "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title cut: the title as launched now fits, the title after quitting still cut) and review 5's against A6 (the pause page unmarked) seen again, still open",
    "record": "build/REVIEWS/review-6.json"
+  },
+  {
+   "n": 7,
+   "at": "2026-12-14T20:03:00+01:00",
+   "by": "hb-20261214-1956-review",
+   "at_builder_minutes": 1399.1,
+   "played": "S01's walk with a save and restore mid-walk (route S, seed 1990), S01's core at night then Save and quit and Continue on a fresh page (route N, seed 1990), the grey-day look at night (route N, seed 1990); 23 keyframes judged",
+   "code": "src/game/pieces/fights.js thin (A2); src/game/outfit.js (A1), src/game/spine_files.js (C5's change), data/tools/render_map.py (A3), src/narrate.js (A6) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A2",
+     "kind": "thin",
+     "rows": "TP-02.2 (layer 2: every rule piece function called by game code and every field it returns read)",
+     "what": "Three of the fights piece's six rules are reached by no game code. src/game/pieces/fights.js says in its first line that every function is called by game code and every field it returns is read, but stands() (the other man's nerve), breath() and odds() are only listed in src/game/fightx.js's hook table (hook.rules), which nothing in the game reads; only incoming(), counter() and mayLayHandsOn() are called in play (the boxing club's spar and the quiet blow). harness/dead_rules.mjs reads zero on this build because it counts the table's reference as a call; BUILD-METHOD 4.5 counts a reader as live only if it changes simulation state. Either the fight systems call them (B4 builds the fight core) with a word saying which step owns them, or the piece's header and the dead-rules count say they wait for B4.",
+     "seen": "code reading on stage-1-build 7868a700a; node harness/dead_rules.mjs --src src: DEAD RULES 0; grep: no caller of F.stands, F.breath or F.odds outside the hook table",
+     "review": "build/REVIEWS/review-7.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title after quitting cut) and review 6's against A4a (radios as dice) seen again, still open",
+   "record": "build/REVIEWS/review-7.json"
   }
  ],
  "failure_events": [
@@ -2940,6 +2985,10 @@
   {
    "at": "2026-12-14T15:05:00+01:00",
    "what": "review 6: three findings, one against A5 (a save made inside Mickey's strands Sheila in the office's map frame after Continue: src/game/mapstand.js keeps where she belongs only in memory), one against A3 (law.js's numbers lifted to data mechanically, stage and kind numbers made tunable under names by value) and one against A4a (the cab office's radio sets read as dice); review 4's and 5's findings against A4, A5 and A6 seen again, still open"
+  },
+  {
+   "at": "2026-12-14T20:03:00+01:00",
+   "what": "review 7: one finding, against A2 (src/game/pieces/fights.js: stands, breath and odds reached by no game code, only by fightx's hook table, which the dead-rules count reads as a call); review 4's and 6's findings against A5, A4 and A4a seen again, still open"
   }
  ],
  "progress": [

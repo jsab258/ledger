@@ -1,0 +1,614 @@
+{
+ "n": 7,
+ "run": "hb-20261214-1956-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-14T20:03:00+01:00",
+ "head": "stage-1-build 7868a700a (C5 green d2b95ffd3; C5b attempt 1 failed, attempt 2 to come); game built from it with the ready-made start (build bda8bdbf9ced)",
+ "at_builder_minutes": 1399.1,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5"
+ ],
+ "independence": "This session ran the verify role for C5b (hb-20261214-1944-verify) before this review, under the hourly prompt's step 6, and read C5b's hand-off and decision lines B-142 to B-151 there. It read no hand-off, PROGRESS.md or DECISIONS.md of the steps reviewed here, and C5b, not green, is not reviewed.",
+ "played_note": "No whole story or lab is green yet (S01 whole is C4's). Three green parts of S01 were chosen by seed 20261221 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core and C5's look, then for each a route from H N P S R and a seed by the same generator): A4's walk with a save and restore mid-walk (route S, not in its P R), A6's core at night then Save and quit and Continue on a fresh page (route N, not in its P S R) and C5's grey-day look at night (route N, not in its H P), all on seed 1990. One browser at a time; the frozen walk driver under harness/perturb.mjs, keyframes by harness/keyframes.mjs. For N, New game was pressed and control waited for first, as in reviews 4 to 6; the harness held the wait key to night (look().state night) and handed over.",
+ "played": [
+  {
+   "set": "walk-S-1990",
+   "part": "S01's walk (A4)",
+   "seed": 1990,
+   "route": "S",
+   "how": "the frozen walk driver from the title, the harness's save and restore at step 1936 (pickMark in 1,300 to 2,000); at the door, E and two seconds",
+   "result": "the walk reached Mickey's door (minute 1002.8) with the prompt naming it; E took him into the office; no fault, no page error"
+  },
+  {
+   "set": "core-N-1990 and core-N-1990-b",
+   "part": "S01's core (A6)",
+   "seed": 1990,
+   "route": "N",
+   "how": "New game, control at once; the wait key held from minute 936 to night at 1162 (6,781 steps); the frozen walk driver to the door; Escape, Save and quit to the title; the game's storage carried to a fresh page; Continue; E at the door",
+   "result": "the walk reached the door at minute 1222; the pause page came up with Resume focused; quitting saved (five keys under ledger.save.v5); Continue: Monday put him at the door at night, in control within 44 steps; E took him in; no fault, no page error"
+  },
+  {
+   "set": "look-N-1990",
+   "part": "the grey-day view on Quay Street (C5)",
+   "seed": 1990,
+   "route": "N",
+   "how": "as the core at night, with a day frame on the landing before the wait and frames along The Quay and at the door at night",
+   "result": "the grade held from the grey day to night; the street at Mickey's door reads 93 per cent near black (owed to C7), as in reviews 4 to 6; no fault, no page error"
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-7 (outside git); no picture kept",
+ "keyframes": [
+  {
+   "set": "walk-S-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over a dark backdrop, words clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title as launched fits the 1280 by 720 window, the paragraph under Quit whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title, as launched"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry's view of the landing and the terrace across the water in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot: the ferry shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the ferry shot, before control (900 steps after Enter)"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty, the rail, the quay and the terrace beyond in rain, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the rail, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking off the jetty, after the harness's save and restore at step 1936"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "as the frame before, the quay wall and terrace clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the rail, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking; the walk driver steers along the rail"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front, Laverack's beside it, the rank's markings and the street, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the rank, feet on the road"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at the door, the prompt naming Mickey's"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the office reads, but the radio sets on the cabinet read as dice (carried: review 6's finding 3 against A4a)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the carpet behind the counter, feet hidden by the counter's edge and the camera's angle, nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt and Sheila's subtitle whole and clear of each other"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the prompt and the subtitle name Sheila Dunn and she is not drawn in the room (carried: review 4's finding 1, A5's finding 1)"
+    }
+   }
+  },
+  {
+   "set": "look-N-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over a dark backdrop, words clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title as launched fits the 1280 by 720 window, the paragraph under Quit whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title, as launched"
+    }
+   }
+  },
+  {
+   "set": "look-N-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing by day in rain, the shelter, rail and terrace readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards, feet on them"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the first-save notice whole at the top"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "control on the landing after the ferry shot"
+    }
+   }
+  },
+  {
+   "set": "look-N-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing at night: the terrace and the shelter readable against the sky, dark but clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank a dim shape on the boards, feet on them"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "night reached by the wait key, his lamps-on hour (minute 1162)"
+    }
+   }
+  },
+  {
+   "set": "look-N-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "night along The Quay: most of the frame near black, the rail and the lit water the only shapes; owed to C7 (night and air), as reviews 4 to 6 found; not a new finding"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank cannot be made out in the dark; owed to C7"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up The Quay at night (1201 steps into the walk)"
+    }
+   }
+  },
+  {
+   "set": "look-N-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "night along The Quay: most of the frame near black, the rail and the lit water the only shapes; owed to C7 (night and air), as reviews 4 to 6 found; not a new finding"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank cannot be made out in the dark; owed to C7"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up The Quay at night (2401 steps into the walk)"
+    }
+   }
+  },
+  {
+   "set": "look-N-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the street at Mickey's door at night reads near black (93 per cent at or under level 24 by the machine), the fascia barely there; owed to C7, carried from reviews 4 to 6"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank not to be made out; owed to C7"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at the door, the prompt naming Mickey's"
+    }
+   }
+  },
+  {
+   "set": "look-N-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the office reads, but the radio sets on the cabinet read as dice (carried: review 6's finding 3 against A4a)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the carpet behind the counter, feet hidden by the counter's edge and the camera's angle, nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt and Sheila's subtitle whole and clear of each other"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the prompt and the subtitle name Sheila Dunn and she is not drawn in the room (carried: review 4's finding 1, A5's finding 1)"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over a dark backdrop, words clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title as launched fits the 1280 by 720 window, the paragraph under Quit whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title, as launched"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing by day in rain, the shelter, rail and terrace readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards, feet on them"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the first-save notice whole at the top"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "control on the landing after the ferry shot"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing at night: the terrace and the shelter readable against the sky, dark but clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank a dim shape on the boards, feet on them"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "night reached by the wait key, his lamps-on hour (minute 1162)"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "night along The Quay: most of the frame near black, the rail and the lit water the only shapes; owed to C7 (night and air), as reviews 4 to 6 found; not a new finding"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank cannot be made out in the dark; owed to C7"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up The Quay at night (1201 steps into the walk)"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "night along The Quay: most of the frame near black, the rail and the lit water the only shapes; owed to C7 (night and air), as reviews 4 to 6 found; not a new finding"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank cannot be made out in the dark; owed to C7"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up The Quay at night (2401 steps into the walk)"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the street at Mickey's door at night reads near black (93 per cent at or under level 24 by the machine), the fascia barely there; owed to C7, carried from reviews 4 to 6"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank not to be made out; owed to C7"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at the door, the prompt naming Mickey's"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the pause page over the street, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "every item whole, Resume focused"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "paused, as the harness pressed Escape"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990-b",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over a dark backdrop"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "after Save and quit, the title with Continue and Load game cuts the paragraph under Quit at the bottom edge (carried: review 4's finding 2, A4's finding 1, partly mended 14 Dec)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title on a fresh page, Continue: Monday focused"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990-b",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the street at Mickey's door at night near black, as before quitting; owed to C7"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank not to be made out; owed to C7"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Continue put him at the door at night as saved, control within 44 steps"
+    }
+   }
+  },
+  {
+   "set": "core-N-1990-b",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the office reads, but the radio sets on the cabinet read as dice (carried: review 6's finding 3 against A4a)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the carpet behind the counter, feet hidden by the counter's edge and the camera's angle, nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt and Sheila's subtitle whole and clear of each other"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the prompt and the subtitle name Sheila Dunn and she is not drawn in the room (carried: review 4's finding 1, A5's finding 1)"
+    }
+   }
+  }
+ ],
+ "rubric_check": "python3 harness/keyframe_rubric.py check over the four sets: 2 problems (core-N-1990 was closed at the title before the fresh page, so it has no end frame; core-N-1990-b, the three frames after Continue, is under the count of five), both from the play's shape, as in review 6, and 21 rubric fails, every one carried or owed to C7: the night frames near black (C7), the radio sets as dice (review 6's finding 3 against A4a), Sheila not drawn in the office (review 4's finding 1 against A5), the title after quitting cut at the bottom (review 4's finding 2 against A4). core-N-1990 frames 1 to 6 differ from look-N-1990's by under 3 levels a pixel on average (rain and grain), and are judged alike.",
+ "code_seed": "20261221, Python random.Random(seed).sample of 5 steps from the green steps with a file under src/ or data/tools/ changed by 50 lines or more between the step's red and green commits, then one such file of each, leaving out the 27 files earlier reviews read",
+ "code": [
+  {
+   "piece": "src/game/outfit.js",
+   "built_by": "A1",
+   "rows": "the prototype's outfit system, carried in at A1",
+   "call": "real",
+   "why": "A working system for a later story (the old firm's first ask): Ron comes from the rank after dark once the debt book has been shown, puts the ask through decision(), waits on the rank for an answer, leaves the envelope with Sheila if Frank stays away, and gives the coat, the crowbar and the envelope as hotspots with their own lines and Ledger entries. Not reached by S01. Noted for its story's step, not a finding now: Ron is moved between the office and the rank by setting his place, not by walking through the door, which the position guard will catch once that story runs; and its number rows carry A3's mechanical names (code.outfit.street_0p8, sub_arg_3_3p5), the kind review 6's finding 2 against A3 already names."
+  },
+  {
+   "piece": "src/game/spine_files.js (C5's change)",
+   "built_by": "C5",
+   "rows": "TP-03.1 to TP-03.5 9.13.2",
+   "call": "real",
+   "why": "A generated index of every data file the game reads, remade by test/builder/a3_spine_index.py; C5's 656 changed lines are the renumbering after one data file was added (287 to 288), as its head says. Nothing hand-written to judge in C5's change."
+  },
+  {
+   "piece": "data/tools/render_map.py",
+   "built_by": "A3",
+   "rows": "the data spine's map tools",
+   "call": "real",
+   "why": "Draws the top-down map and a Quay Street inset from data/map.json with the standard library alone: roads, pavements, buildings, doors, lamps and edges in their own colours. Run here on the head's map.json: it wrote an SVG of 1390 by 1710 with 509 shapes; validate_data.py checks the map picture was drawn by it."
+  },
+  {
+   "piece": "src/game/pieces/fights.js",
+   "built_by": "A2",
+   "rows": "TP-02.2",
+   "call": "thin",
+   "why": "A2 cut the piece to six pure rules (odds, the other man's nerve, defence, the counter, breath, who he may lay hands on). Three are called in play (incoming and counter by the boxing club's spar, mayLayHandsOn by the quiet blow); stands, breath and odds are reached only through fightx's hook table, which nothing reads, against the piece's own first line (finding 1)."
+  },
+  {
+   "piece": "src/narrate.js",
+   "built_by": "A6",
+   "rows": "AX-09",
+   "call": "real",
+   "why": "Reads menus aloud through the system's speech voice when the switch is on: the focused item's name and value, a new page's heading once, a changed value once, the Ledger's part, page and line in hand as they change, and the prompts when their set changes (ui.js setPrompts returns early when they have not). Every saying is kept in SPOKEN, capped by a data row. Nothing in it touches the week."
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "A2",
+   "kind": "thin",
+   "rows": "TP-02.2 (layer 2: every rule piece function called by game code and every field it returns read)",
+   "what": "Three of the fights piece's six rules are reached by no game code. src/game/pieces/fights.js says in its first line that every function is called by game code and every field it returns is read, but stands() (the other man's nerve), breath() and odds() are only listed in src/game/fightx.js's hook table (hook.rules), which nothing in the game reads; only incoming(), counter() and mayLayHandsOn() are called in play (the boxing club's spar and the quiet blow). harness/dead_rules.mjs reads zero on this build because it counts the table's reference as a call; BUILD-METHOD 4.5 counts a reader as live only if it changes simulation state. Either the fight systems call them (B4 builds the fight core) with a word saying which step owns them, or the piece's header and the dead-rules count say they wait for B4.",
+   "seen": "code reading on stage-1-build 7868a700a; node harness/dead_rules.mjs --src src: DEAD RULES 0; grep: no caller of F.stands, F.breath or F.odds outside the hook table"
+  }
+ ],
+ "carried": [
+  "review 4's finding 1, A5's finding 1 (Sheila not shown in the office and talk): seen again in every office frame, still open",
+  "review 4's finding 2, A4's finding 1 (the title cut): the title as launched fits; the title after Save and quit still cuts the paragraph under Quit (core-N-1990-b frame 1), still open",
+  "review 6's finding 3 against A4a (the radio sets read as dice): seen again in every office frame, still open"
+ ],
+ "notes": [
+  "Night: along The Quay and at Mickey's door at night the picture is near black and Frank cannot be made out, as in reviews 4 to 6; C7 owes it.",
+  "The S route's save and restore at step 1936 left the walk on its own path: the driver reached the door and named it."
+ ],
+ "record": "build/REVIEWS/review-7.json"
+}
