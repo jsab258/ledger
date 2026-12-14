@@ -15,7 +15,7 @@ Made 14 December 2026 by the Flash lane (job J17, slice 1 of at most 2), from R1
    "at 60 steps a second" in `STAGE-1-PROMPT.md` (B2 Finish) and in the B2 row of
    `production/lane/build-plan/BUILD-METHOD.md`. The other 600s already agree at 60: B2 and B3's 600 logic steps
    in 10 real seconds, the C7 perf window's 600 ticks, `data/tune.json`'s `tech.perf_window_ticks` 600, and
-   `harness/door-contract.schema.json`'s perf `ticks` minimum 600. Nothing else carrying a 600 disagreed.
+   `harness/door-contract.schema.json`'s perf `ticks` minimum 600. Nothing else carrying a 600 disagreed. `src/qr/cab.js`'s 120 is the cab physics' own substep, not the game's logic step, and the 3 December method review quotes the old B2 row as its dated anchor; both stay as they are.
 3. Door and schema in `src/door.js` and `harness/door-contract.schema.json`. `fps` is now required for a frames
    call: a missing or other fps returns `{ok:false, error:"a frames call needs fps of 30, 60 or 144"}` and the
    default of 60 is gone. The schema's `tickArgs` oneOf now requires `frames` with `fps`. `bankReset` on launch
