@@ -501,9 +501,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 44,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 93,
    "need": 10,
    "builder": "fable",
    "attempt_builder": {
@@ -2630,6 +2630,35 @@
     "output": 10810
    },
    "note": "slice 1 paused (44 builder minutes, returned 16:04): LEDGER.setWeather with a bright spell held in the weather record and saved; the spell drawn with the real sun, view-fitted shadows and F01's bright sky (B-127, noise cloud, for the verifier); air from data in place of the fog wall; look kinds view and an empty car list, no car made; brick and flags from look.colour rows (B-128 zone row in look.json, tune.json guarded); a first wet ground; save fields with no version bump (B-129, for the verifier). Builder's own runs: C5b-O1, O3, O6 pass; O4 fails on paving share 0.0273 under 0.03 at the quay stand (hint box covers the pavement); O5 fails on structure and, in the spell, spread and haze; O2 judge owed; O7 not run whole (A1 O2 and O10 pass). Next: F01's generators to fill the far band. Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1605-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T16:05:00+01:00",
+   "end": "2026-12-14T16:57:00+01:00",
+   "minutes": 52,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 8.5 + one slice 9.3 < 95; reading 3% at 2026-12-14T14:13+01:00 + 0.78 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "8e8b36344",
+   "slice": 2,
+   "status": "paused",
+   "builder_tokens": 482191,
+   "builder_ms": 2921698,
+   "builder_tokens_split": {
+    "fresh_input": 168,
+    "cache_read": 24285339,
+    "cache_write": 907571,
+    "output": 213934
+   },
+   "session_tokens": {
+    "fresh_input": 82,
+    "cache_read": 3320726,
+    "cache_write": 77911,
+    "output": 16306
+   },
+   "note": "second role of the session that ran hb-20261214-1518-build (step 6); session_tokens cover both roles. Slice 2 paused (49 builder minutes, returned 16:54): F01's builder and generators in the game (src/render/dressbuilder.js, dress.js) with data/street-dress.json and its schema; props in clusters, the landing's boards, clutter and ferry, boats, road markings, the quay road past the zone, a dock end and far bank (B-137, invented unnamed geography, for the advisor); camera far plane 2,000 m; the spell's rain bank and exposure row; wet road and water mirrors; B-136 to B-141. Builder's own runs on build 835a985487bb: C5b-O1, O3, O6 pass; O4 fails on paving 0.0285 under 0.03 (hint box over the pavement, B-140, for the verifier); O5 fails three of six lines (grey spread 0.166 of 0.1767, grey structure 0.105 of 0.1156, bright spread 0.162 of 0.2162; B-141); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass; A4, A4a, A5, A6 not rerun with the dressing (A4-O4 and A4a-O1 first). Guards clean before and after the push; hand-off valid."
   }
  ],
  "reviews": [
