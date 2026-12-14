@@ -499,11 +499,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 93,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 139,
    "need": 10,
    "builder": "fable",
    "attempt_builder": {
@@ -2659,6 +2659,35 @@
     "output": 16306
    },
    "note": "second role of the session that ran hb-20261214-1518-build (step 6); session_tokens cover both roles. Slice 2 paused (49 builder minutes, returned 16:54): F01's builder and generators in the game (src/render/dressbuilder.js, dress.js) with data/street-dress.json and its schema; props in clusters, the landing's boards, clutter and ferry, boats, road markings, the quay road past the zone, a dock end and far bank (B-137, invented unnamed geography, for the advisor); camera far plane 2,000 m; the spell's rain bank and exposure row; wet road and water mirrors; B-136 to B-141. Builder's own runs on build 835a985487bb: C5b-O1, O3, O6 pass; O4 fails on paving 0.0285 under 0.03 (hint box over the pavement, B-140, for the verifier); O5 fails three of six lines (grey spread 0.166 of 0.1767, grey structure 0.105 of 0.1156, bright spread 0.162 of 0.2162; B-141); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass; A4, A4a, A5, A6 not rerun with the dressing (A4-O4 and A4a-O1 first). Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1700-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T17:00:00+01:00",
+   "end": "2026-12-14T17:48:00+01:00",
+   "minutes": 48,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 13.1 + one slice 9.3 < 95; reading 8% at 2026-12-14T16:13+01:00 + 0.73 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "9717709e6",
+   "slice": 3,
+   "status": "oracle flagged",
+   "builder_tokens": 379382,
+   "builder_ms": 2741113,
+   "builder_tokens_split": {
+    "fresh_input": 159,
+    "cache_read": 19585846,
+    "cache_write": 377258,
+    "output": 151056
+   },
+   "session_tokens": {
+    "fresh_input": 59,
+    "cache_read": 2465779,
+    "cache_write": 74601,
+    "output": 10625
+   },
+   "note": "Slice 3 oracle flagged (46 builder minutes, returned 17:47). Built: cloud shade in a bright spell (look.spell_cloud_shade, B-142), rain on upright faces and wet slate (look.wet_upright, B-143), the far road's ripple fading with distance, figures casting and taking the sun's shadow in a spell (B-144). Flagged: C5b-O5 bright spread 0.149 of 0.2162 on both seeds, cloud shade tried and not enough, the data's afternoon sun (B-145); C5b-O4 paving 0.0285 of 0.03 under the hint box (B-146, as B-140). Builder's own runs on build f26a44c32211, both seeds: C5b O1, O3, O6 pass; O4 fails the paving line only; O5 fails three of six (grey spread 0.168 of 0.1767, grey structure 0.103 of 0.1156, bright spread); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass. Not run: C5b-O2 (judge owed), C5-O6, O8. Guards clean before and after the push; hand-off valid."
   }
  ],
  "reviews": [
@@ -3128,8 +3157,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-14T14:13+01:00",
-   "percent": 3
+   "at": "2026-12-14T16:13+01:00",
+   "percent": 8
   }
  },
  "flash": {
