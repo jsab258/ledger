@@ -68,16 +68,16 @@ or macro row.
 
 ```
 git diff --stat origin/stage-1-build...HEAD
-PLACEHOLDER1
-PLACEHOLDER2
-PLACEHOLDER3
-PLACEHOLDER4
-PLACEHOLDER5
-PLACEHOLDER6
-PLACEHOLDER7
-PLACEHOLDER8
-PLACEHOLDER9
-PLACEHOLDER10
-PLACEHOLDER11
-PLACEHOLDER12
+ lane/HANDOFF.md                           |  20 ++
+ lane/REPORT.md                            |  83 +++++++
+ lane/TASKS.md                             |   7 +
+ lane/a4a-result.json                      | 349 ++++++++++++++++++++++++++++++
+ lane/frames/office-counter-after.jpg      | Bin 0 -> 78111 bytes
+ lane/frames/office-counter-before.jpg     | Bin 0 -> 77500 bytes
+ lane/frames/office-radio-close-after.jpg  | Bin 0 -> 84197 bytes
+ lane/frames/office-radio-close-before.jpg | Bin 0 -> 82941 bytes
+ src/render/maptown.js                     | 172 +++++++++++++--
+ test/builder/j26_look.mjs                 |  47 ++++
+ test/builder/j26_radio_not_dice.mjs       | 135 ++++++++++++
+ 11 files changed, 799 insertions(+), 14 deletions(-)
 ```
