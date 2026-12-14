@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261214-j16",
+ "run": "advisor-20261214-c5b",
  "role": "advisor",
- "step": "j16-intake",
- "claimed": "2026-12-14T13:10:09+00:00",
- "refreshed": "2026-12-14T13:10:13+00:00",
- "state": "stopped"
+ "step": "c5b-open",
+ "claimed": "2026-12-14T13:40:18+00:00",
+ "refreshed": "2026-12-14T13:40:18+00:00",
+ "state": "claimed"
 }
