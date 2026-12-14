@@ -273,7 +273,7 @@ export function resolve(P, where) {
   const s = SPOTS[where] || SPOTS.pave;
   return { kind: 'street', x: s[0], z: s[1], ang: s[2] };
 }
-export function placeNow(P) {
+function placeNow(P) {
   // put someone where their routine says, with no walking (start, load, after sleep)
   if (P.dead) {
     P.gone = true;

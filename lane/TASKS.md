@@ -7,3 +7,4 @@
 5. Run the new test on branch dist: passes. (check: exit 0, all 7 checks pass)
 6. Rebuild baseline dist confirm test still fails (already from step 3), run A5 oracles on branch dist per README. (check: O1 to O4 pass on both seeds 1990 and 20261207, exit 0)
 7. Write lane/REPORT.md and lane/HANDOFF.md; commit. (check: git diff --stat and hand-off first line; done)
+8. Fix round 1: remove else branch, placeNow import and export per CRITIQUE; rebuild and rerun test and oracles; trim REPORT. (check: test exits 1 on stage-1-build and 0 on branch, O1 to O4 pass, diff only mapstand.js and test)

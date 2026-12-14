@@ -10,7 +10,6 @@ import { ROOM, roomCentre } from './mapwalk.js';
 import { ROOMS as PROTO_ROOMS } from '../map.js';
 import { knownNames, heardNames, note } from '../ledger.js';
 import { num } from './data.js';
-import { placeNow } from '../routines.js';
 
 const STAND_OFF = num('code.mapstand.stand_off_m');
 const COUNTER_SHARE = num('code.mapstand.counter_share');
@@ -73,9 +72,6 @@ export function unstandRoom(roomId) {
       P.route = b.route;
       P.moving = b.moving;
       P.state = b.state;
-    } else {
-      // a save made before the town place travelled on the record: put him where his routine has him now
-      placeNow(P);
     }
     delete P.mapRoom;
     delete P.mapBack;
