@@ -1,0 +1,16 @@
+{
+ "id": "J19-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1251",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". The mends are mostly in as the advisor answered, but the stale 6.11.6 percentages (finding 1) need correcting, and the B1/B3 grime clause (finding 2) must be added, before the build takes the work i"
+ }
+}
