@@ -2816,6 +2816,73 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/1c0afaf5-c3f2-5c37-a863-f3bb44ce6c80.jsonl"
    }
+  },
+  {
+   "run": "lane-20261214-1923",
+   "start": "2026-12-14T19:22:21+01:00",
+   "end": "2026-12-14T19:32:33+01:00",
+   "jobs": [
+    {
+     "id": "J27-C3",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 1,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PARTLY",
+       "musts": 1
+      },
+      "claude-haiku-5-5": {
+       "verdict": "PARTLY",
+       "musts": 1
+      }
+     },
+     "check_of": "J27",
+     "round": 3,
+     "verdict": "PARTLY"
+    },
+    {
+     "id": "J28-C3",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 0,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PARTLY",
+       "musts": 1
+      },
+      "claude-haiku-5-5": {
+       "verdict": "PARTLY",
+       "musts": 1
+      }
+     },
+     "check_of": "J28",
+     "round": 3,
+     "verdict": "PASS"
+    }
+   ],
+   "api": {
+    "calls": 7,
+    "dollars": 0.9571
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 74,
+     "cache_read": 2891755,
+     "cache_write": 65053,
+     "output": 9310
+    },
+    "total": 2966192,
+    "messages": 38,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/1c0afaf5-c3f2-5c37-a863-f3bb44ce6c80.jsonl"
+   }
   }
  ],
  "warned": []
