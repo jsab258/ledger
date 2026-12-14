@@ -346,14 +346,16 @@ export function lookInside(inside) {
 export const lookWantsMeasure = () => (A.byStep ? A.due : sinceMeasure() * MEASURE_PER_S >= 1);
 // eye: where the picture was drawn from; own: where the game's own camera stands (world metres). A cut (B-152): the
 // picture moved look.cut_m further than the game's own camera did since the last measure (a fixed view placed, moved
-// or taken away), or the game's own camera moved faster than look.cut_speed_m_s (a restored save), or the light was
-// set (lookCut). A cut has no before to adapt from: its measure is always taken and the eye opens settled on it, so
+// or taken away), or the game's own camera moved look.cut_m and then faster than look.cut_speed_m_s (a restored
+// save), or the light was set (lookCut). A cut has no before to adapt from: its measure is always taken and the eye opens settled on it, so
 // a place is exposed the same way whatever was looked at before it.
 const far = (a, b) => Math.hypot(a.x - b[0], a.y - b[1], a.z - b[2]);
 export function lookMeasured(cells, eye, own) {
   let cut = A.cut;
   if (eye && own) {
-    if (A.eye && (far(eye, A.eye) - far(own, A.own) > CUT_M || far(own, A.own) > CUT_SPEED * Math.max(sinceMeasure(), STEP_S))) cut = true;
+    // the own camera swings round Frank at arm's length when the player turns, so its reach is the cut distance and
+    // then the speed: a quick turn of the view is never a cut
+    if (A.eye && (far(eye, A.eye) - far(own, A.own) > CUT_M || far(own, A.own) > CUT_M + CUT_SPEED * Math.max(sinceMeasure(), STEP_S))) cut = true;
     A.eye = [eye.x, eye.y, eye.z];
     A.own = [own.x, own.y, own.z];
   }
