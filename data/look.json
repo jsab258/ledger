@@ -753,6 +753,20 @@
    "value": 1.5,
    "unit": "m",
    "src": "builder's first value (C5b, LOOK-F01-GROUND; C5b-O4): how far behind a pavement's back a built plot's front may stand for the flags to run on to it. The map leaves 1 m between the quay road's north pavement (its back at 6.5 m) and the plots (7.5 m), which the land filled with setts; F01 flags its pavements to the wall"
+  },
+  {
+   "id": "look.spell_cloud_shade",
+   "value": [
+    0.011,
+    0.85,
+    0.42,
+    0.56,
+    4,
+    0,
+    0
+   ],
+   "unit": "",
+   "src": "C5b, LOOK-F01-SUN (build/DECISIONS.md B-142): broken cloud between a bright spell's sun and the street lays soft patches of shade on it. In order: the pattern's grain a metre (F01's 0.011, patches about 90 m across; production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js, look bright, cloud); the share of the sun's light a patch takes (builder's first value; F01's 0.92); the two edges of a patch in the pattern's own value, more shade as both rise (builder's first values); how far the pattern drifts away from the sun in a game minute, in metres (builder's first value: 2 m a real second at 120 real seconds a game hour); and where the pattern lies at minute 0, metres east and north (builder's first values). 0 in the second place lifts the shade"
   }
  ],
  "materials": [

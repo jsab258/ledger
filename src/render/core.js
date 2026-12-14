@@ -41,7 +41,33 @@ export const U = {
   // C5b, the wet ground (grime.js): the sun's direction in the world and its highlight's colour (black on a grey day)
   uSunDirW: { value: new THREE.Vector3(0, 1, 0) },
   uSunGlint: { value: new THREE.Vector3(0, 0, 0) },
+  // C5b, the cloud's shade in a bright spell (CLOUD_PARS below): its grain a metre, its share (0 outside a spell),
+  // where the pattern lies now (east, north; it drifts); and the two edges of the shade in the pattern's own value
+  uCloudShade: { value: new THREE.Vector4(0.01, 0, 0, 0) },
+  uCloudK: { value: new THREE.Vector2(0.4, 0.6) },
 };
+// C5b (LOOK-F01-SUN; F01 HANDOFF.md guess 2, its own addition): broken cloud between a bright spell's low sun and the
+// street lays wide soft patches of shade over it. The shade takes the sun's own light only (the sky's light stays),
+// and a point is shaded by where its ray to the sun meets the ground, so the edge of a patch leans up a wall the
+// way the sun does. Three scales of noise in the world's own metres; the numbers are data/look.json
+// look.spell_cloud_shade. Every lit material of the town takes it (lit below, grime.js grimed).
+export const CLOUD_PARS = `uniform vec4 uCloudShade; uniform vec2 uCloudK; uniform vec3 uSunDirW;
+float cHash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float cNoise(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(cHash(i), cHash(i + vec2(1.0, 0.0)), f.x), mix(cHash(i + vec2(0.0, 1.0)), cHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+float cloudShade(vec3 wp){
+  if (uCloudShade.y <= 0.0) return 1.0;
+  vec2 p = (wp.xz - uSunDirW.xz * (wp.y / max(uSunDirW.y, 0.05)) + uCloudShade.zw) * uCloudShade.x;
+  float n = cNoise(p) * 0.55 + cNoise(p * 2.13 + 7.3) * 0.3 + cNoise(p * 4.31 + 2.9) * 0.15;
+  return mix(1.0, smoothstep(uCloudK.x, uCloudK.y, n), uCloudShade.y);
+}`;
+// the library's own loop over the sun, with the shade laid on the sun's light at the world point named
+const SUN_LINE = 'getDirectionalLightInfo( directionalLight, directLight );';
+export function cloudLights(wp) {
+  const c = THREE.ShaderChunk.lights_fragment_begin;
+  if (!c.includes(SUN_LINE)) return '#include <lights_fragment_begin>'; // the library's chunk has changed: no shade, its own light kept
+  return c.replace(SUN_LINE, SUN_LINE + '\n\t\tdirectLight.color *= cloudShade(' + wp + ');');
+}
 const LAMP_PARS = `
 uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
 varying vec3 vWp;
@@ -86,7 +112,8 @@ export function lit(mat, opts = {}) {
         '#include <project_vertex>\n{ vec4 wp_ = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nwp_ = instanceMatrix * wp_;\n#endif\nvWp = (modelMatrix * wp_).xyz; }',
       );
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : ''))
+      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : '') + '\n' + CLOUD_PARS)
+      .replace('#include <lights_fragment_begin>', cloudLights('vWp'))
       .replace(
         '#include <opaque_fragment>',
         'outgoingLight += diffuseColor.rgb * lampLight(vWp) * ' +

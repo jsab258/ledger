@@ -69,6 +69,7 @@ const SPELL_SUN = lookNum('look.spell_sun_rgb'),
   SPELL_SKY_GAIN = lookNum('look.spell_sky_gain'),
   SPELL_CLOUD = lookNum('look.spell_cloud'),
   SPELL_BANK = lookNum('look.spell_bank'),
+  CLOUD_SHADE = lookNum('look.spell_cloud_shade'),
   SHADOW_PX = lookNum('look.shadow_map_px'),
   SHADOW_REACH = lookNum('look.shadow_reach_m'),
   SHADOW_BIAS = lookNum('look.shadow_bias'),
@@ -698,6 +699,7 @@ export function frame(dt, t, cost) {
   U.uGlareCap.value = GLARE_CAP;
   U.uWaterShare.value = WATER_SHARE;
   U.uSunGlint.value.set(0, 0, 0);
+  U.uCloudShade.value.y = 0;
   if (spell) {
     U.uWaterSky.value.set(SPELL_WATER[0], SPELL_WATER[1], SPELL_WATER[2]).multiplyScalar(SPELL_SKY_GAIN * (1 - SPELL_BANK[3] * (1 - SPELL_BANK[0])));
     U.uWaterSun.value.set(SPELL_WATER[3], SPELL_WATER[4], SPELL_WATER[5]).multiplyScalar(SPELL_SKY_GAIN);
@@ -706,6 +708,11 @@ export function frame(dt, t, cost) {
     U.uSunFlat.value.set(Math.sin(b), -Math.cos(b));
     U.uSunDirW.value.set(Math.sin(b) * Math.cos(e), Math.sin(e), -Math.cos(b) * Math.cos(e));
     U.uSunGlint.value.set(SPELL_SUN[0], SPELL_SUN[1], SPELL_SUN[2]).multiplyScalar(2.9 * spell.keyMult * WET_SUN_GAIN);
+    // the cloud's shade over the street (core.js CLOUD_PARS): it drifts away from the sun, after the rain, by the
+    // game's own clock, so the same minute of the same day lays the same shade
+    const drift = CLOUD_SHADE[4] * G.t;
+    U.uCloudShade.value.set(CLOUD_SHADE[0], CLOUD_SHADE[1], CLOUD_SHADE[5] + Math.sin(b) * drift, -CLOUD_SHADE[6] - Math.cos(b) * drift);
+    U.uCloudK.value.set(CLOUD_SHADE[2], CLOUD_SHADE[3]);
   }
   sun.color
     .copy(C.sunD)

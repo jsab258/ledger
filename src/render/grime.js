@@ -12,7 +12,7 @@
 // roughness = base + chalk x 0.26 + dirt x 0.3. All of it is drawn in world space and fades before a pixel is wider
 // than its detail, so it cannot shimmer far off.
 // Presentation only. surfacesWithout() is the part's S line: the pieces with no bake or no macro row.
-import { THREE, U } from './core.js';
+import { THREE, U, CLOUD_PARS, cloudLights } from './core.js';
 import { lookNum, lookMacro, lookPaint, lookWet } from './look.js';
 
 const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
@@ -45,7 +45,7 @@ const WET_BLEND = lookNum('look.wet_blend'),
   WET_PUD = lookNum('look.wet_puddles'),
   WET_GLINT = lookNum('look.wet_glint'),
   WET_GRAZE = lookNum('look.wet_grazing');
-const WET_PARS_F = `uniform float uWet; uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec2 uWetZ; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunDirW; uniform vec3 uSunGlint;`;
+const WET_PARS_F = `uniform float uWet; uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec2 uWetZ; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunGlint;`;
 const WET_COLOUR_F = `float wUp = smoothstep(0.5, 0.9, vGr.w);
   float wBlend = smoothstep(uWetK.x, uWetK.y, uWet) * wUp;
   float wHollow = gNoise(vec3(vGp.xz * uWetN.x, 2.7)) * 0.6 + gNoise(vec3(vGp.xz * uWetN.y, 9.1)) * 0.4;
@@ -60,7 +60,7 @@ const WET_LIGHT_F = `{ vec3 wV = normalize(cameraPosition - vGp);
     float wT = clamp(dot(normalize(wR.xz + vec2(1e-5)), uSunFlat) * 0.5 + 0.5, 0.0, 1.0);
     float wG = mix(mix(uWetRow.y, 1.0, smoothstep(uWetZ.x, uWetZ.y, 1.0 - max(dot(wN, wV), 0.0))) * wBlend, 1.0, wPud);   // seen flat, the film mirrors whole
     outgoingLight = outgoingLight * (1.0 - wF * wG) + mix(uWaterSky, uWaterSun, wT * wT * wT) * wF * wG;
-    outgoingLight += min(uSunGlint * pow(max(dot(wR, uSunDirW), 0.0), mix(uWetN.z, uWetN.w, wPud)) * wG, vec3(uGlareCap)); }`;
+    outgoingLight += min(uSunGlint * pow(max(dot(wR, uSunDirW), 0.0), mix(uWetN.z, uWetN.w, wPud)) * wG, vec3(uGlareCap)) * cloudShade(vGp); }`;   // no highlight under a cloud's shade
 // One piece, before it is merged with others: its foot, its own tint (from where it stands, so the same every
 // load) and whether it stands (ground surfaces and pieces lower than the row's height take no foot band).
 export function grimeBake(geo, standing = true) {
@@ -144,6 +144,7 @@ export function grimed(mat, name = 'default') {
     sh.uniforms.uMacro = { value: new THREE.Vector4(row[0], row[1], row[2], row[3]) };
     sh.uniforms.uFoot = { value: new THREE.Vector3(...FOOT_RGB.map((v) => (1 - v) / DEFAULT_GRIME)) };
     sh.uniforms.uGrimeK = { value: new THREE.Vector4(FOOT_M, UP_GAIN, PIECE_TINT, FILM) };
+    for (const k of ['uCloudShade', 'uCloudK', 'uSunDirW']) sh.uniforms[k] = U[k]; // C5b: the cloud's shade in a bright spell (core.js CLOUD_PARS)
     if (pr) {
       sh.uniforms.uPaint = { value: new THREE.Vector4(pr[0], pr[1], pr[2], pr[3]) };
       sh.uniforms.uChip = { value: new THREE.Vector4(P_CHIP[0], P_CHIP[1], P_CHIP[2], P_CHIP[3]) };
@@ -155,7 +156,7 @@ export function grimed(mat, name = 'default') {
       sh.uniforms.uRough = { value: new THREE.Vector2(P_ROUGH[0], P_ROUGH[1]) };
     }
     if (wr) {
-      for (const k of ['uWet', 'uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uSunDirW', 'uSunGlint']) sh.uniforms[k] = U[k];
+      for (const k of ['uWet', 'uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uSunGlint']) sh.uniforms[k] = U[k];
       sh.uniforms.uWetRow = { value: new THREE.Vector3(wr[0], wr[1], wr[2]) };
       sh.uniforms.uWetK = { value: new THREE.Vector4(WET_BLEND[0], WET_BLEND[1], WET_PUD[1], WET_PUD[2]) };
       sh.uniforms.uWetN = { value: new THREE.Vector4(WET_PUD[3], WET_PUD[4], WET_GLINT[0], WET_GLINT[1]) };
@@ -164,7 +165,8 @@ export function grimed(mat, name = 'default') {
     }
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <project_vertex>', '#include <project_vertex>\n' + MAIN_V);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + PARS_F + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : '') + (wr ? '\n' + WET_PARS_F : ''))
+      .replace('#include <lights_fragment_begin>', cloudLights('vGp'))
+      .replace('#include <common>', '#include <common>\n' + PARS_F + '\n' + CLOUD_PARS + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : '') + (wr ? '\n' + WET_PARS_F : ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + MAIN_F + (pr ? '\n' + PAINT_F : '') + '\n' + FOOT_F + (wr ? '\n' + WET_COLOUR_F : ''))
       .replace('#include <opaque_fragment>', (wr ? WET_LIGHT_F + '\n' : '') + '#include <opaque_fragment>')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + ROUGH_F + (pr ? '\n' + PAINT_ROUGH_F : ''));
