@@ -1,0 +1,16 @@
+{
+ "id": "J25-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1723",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": ": no MUST finding remains, so the build can take this in, and the two note fixes can follow at any time."
+ }
+}
