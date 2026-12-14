@@ -1,0 +1,17 @@
+{
+ "id": "J16b-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1311",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the PageUp/PageDown skip, restored J14-O5 and cases O1 to O4 look sound, but the Home trap is written in as \"accepted\" with an oracle that asserts it and a `done` hand-off, so a fix round must resto",
+  "escalated": true
+ }
+}
