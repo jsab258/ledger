@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:08+01:00",
+ "updated": "2026-12-14T14:46+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "The street the Saltline way (C5b, new, before C6): being opened (its plan, tests and place in the order), then built by Fable from its one-shot page; the build resumes about 15:00, its first slice at 15:42",
+ "now": "The street the Saltline way (C5b, new, before C6): opened 14:40 and the build restarted; a review that was due runs first, then Fable's first slice",
  "next": "Then C6, Wet streets and rain (half built), C7 Night and air, B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
@@ -247,12 +247,8 @@
    "day": "2026-12-14",
    "items": [
     [
-     "me",
-     "Done: the lane pairs every Flash job with an automatic Claude check and puts back files outside a job's brief"
-    ],
-    [
      "cloud",
-     "Done: Flash's plan mends for C6 to B9 passed Claude's checks (C6 to B3 in the build; B5 to B9 going in), and the PageDown fix with the Home ruling passed"
+     "Done: Flash's plan mends for C6 to B9 passed Claude's checks; the four screen fixes are in the build"
     ],
     [
      "me",
@@ -260,11 +256,11 @@
     ],
     [
      "you",
-     "Done 13:39: your pick A, Fable's page becomes the look's target and source"
+     "Done 13:39: your pick A, Fable's page is the look's target; 14:39: all three browser stages in full, Unreal sized after"
     ],
     [
-     "me",
-     "Running: the new street step C5b opened (plan, tests, order), checked, then the build resumes about 15:00"
+     "cloud",
+     "Running since 14:40: the build, a due review first, then C5b on Fable"
     ]
    ]
   },
