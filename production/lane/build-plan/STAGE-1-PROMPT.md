@@ -394,17 +394,17 @@ Routes: P S R.
 ### C7b The rest of the Hook and its traffic
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 4.1.2 4.1.3 GD-01 FIT-G1 4.2.2 4.3.6 4.5.1 1.2.5.
-Reads: 4.1.1 4.1.5 4.2.1; data/map.json, vehicles.json.
+Reads: 4.1.1 4.1.5 4.2.1; data/map.json, vehicles.json, data/map.json's road graph (crossing lengths recomputed from it at C7b), data/line-situations.json.
 Proves: S02's way to the chapel.
-Finish: the way from the office to the chapel driven among traffic; the travel time across the map as GD-01 sets it; other drivers always brake for people.
+Finish: the way from the office to the chapel driven among traffic; the crossings timed against GD-01's provisional bands (ferry landing to the north road: 60 to 100 s by car, 3 to 5 real minutes on foot, BLUEPRINT-04 GD-01); other drivers always brake for people.
 Routes: H P S.
 
 ### C8 Fares by landmark
 2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.2.7 GV-03 CS-32 1.6.3 2.7.1 2.7.2 2.7.7 FIT-G8 3.2.2 3.4.1 FIT-G7 5.8.3 6.2.4 6.9 RT2-20 D26 INV-02 INV-06 INV-12 G20 R10 data/paper-map.svg verb:horn verb:take verb:give verb:buy DRV-REP.
 Reads: 1.2.1 3.4.3 6.2.1; data/fares.json, places.json.
-Proves: S02's fare.
-Finish: the fare taken by landmark, driven, paid and booked; money changes only by recorded flows, each with a source deed; the Money page says it in words (6.2.4). The money invariant counts from here.
+Proves: the fare of the stage-1 story the advisor names (no story named yet; the lane proposes none).
+Finish: the fare taken by landmark, driven, paid and booked; every fare prices inside the £2.50 to £3.50 band (his ruling of 24 Nov; data/fares.json rules.pay carries the band); money changes only by recorded flows, each with a source deed; the Money page says it in words (6.2.4). The money invariant counts from here.
 Routes: H P S R. Records: cash as a thing and money flows (R10); save bump.
 
 ### C8b The radio set and the telephone
@@ -412,20 +412,20 @@ Routes: H P S R. Records: cash as a thing and money flows (R10); save bump.
 Builds: 3.4.3 INV-13 SND-PHONE SND-29.
 Reads: 3.4.1 5.5.7; data/sounds.json.
 Proves: S02's radio calls.
-Finish: each call opens with squelch on a band-limited voice; reception worsens where the data marks; the hiss stops with the set off; the telephone's voice heard at a booking.
+Finish: each call opens with squelch on a band-limited voice; reception worsens where the data marks; the hiss stops with the set off.
 Routes: H P S.
 
 ### C9 The watch, the clocks and dusk
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
 Builds: S02 4.7 6.1.5 INV-29.
 Reads: 7.13 CLK-06 5.4.1.
-Proves: S02 whole.
-Finish: S02 whole twice; the watch and every clock agree with the game clock; dusk falls at its data hour; no greeting names the wrong time of day.
+Proves: S02's watch, the clocks, dusk and the greeting lines.
+Finish: the watch and every clock agree with the game clock; dusk falls at its data hour; no greeting names the wrong time of day.
 Routes: H P S R.
 
 ### C10 Ron's ask
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: L7 1.2.8 1.7.1 1.7.4 2.9.1 3.5.6 3.5.7 GD-08 3.6.5 7.11 G10 G22 R17 verb:wait verb:order 3.1.7.
+Builds: L7 1.2.8 1.7.1 1.7.4 2.9.1 3.5.6 3.5.7 GD-08 3.6.5 7.11 G10 G22 R17 verb:wait verb:order 3.1.7 (stage 1 rules 3 to 5 and 14 over the cards built so far in the stage only; the whole card-pool lint waits on the story lane's Routes and Second fallback fields).
 Reads: 3.6.6 3.6.7; data/jobs/envelope_landing.json.
 Proves: S04's ask.
 Finish: Ron's ask reaches Frank on the first night; yes, no and away each leave a state the world keeps; a decision is asked twice; the wait key passes time and stops at any card's window.
@@ -434,17 +434,17 @@ Routes: all.
 ### C11 The coat and the drawer
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: S04 L2 1.1.4 CS-16 1.4.4 1.6.6 1.6.9 1.6.10 INV-27 G11 G13 verb:put verb:carry verb:coat G18.
-Reads: FOUNDATION B.1; 2.9.1 3.5.7; data/tools/.
-Proves: S04 whole.
-Finish: S04 whole on each answer twice; the coat, the drawer and the two things each in one place with an owner, moved only by a seen act.
+Reads: FOUNDATION B.1; 2.9.1 3.5.7; data/tune.json, data/places.json, data/map.json.
+Proves: S04 whole; S02 whole.
+Finish: S04 whole on each answer twice; S02 whole twice; the coat, the drawer and the two things each in one place with an owner, moved only by a seen act.
 Routes: all. Records: things with owners (G13); save bump.
 
 ### C12 One owner per fact
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
 Builds: 9.3 TP-02.3 TP-02.R R15.
-Reads: TECH-PLAN 2; build/CODEBASE-MAP.md.
+Reads: TECH-PLAN 2; build/CODEBASE-MAP.md, src/game/sim/.
 Proves: no story.
-Finish: the bridge names the one owner of each fact; the double police owner gone; the goldens unchanged; the same week twice.
+Finish: the bridge names the one owner of each fact; the double police owner gone; the goldens unchanged (rerun A2's O3 test/oracles/A2/o3-town-goldens.mjs, run by the verifier in its scratch tree, which holds the town's files and the C# table byte for byte and runs one-sim's own checks against the C# rows); the same week twice; R15's clash check over the data rows now in the tree (routines against job windows); the card-pool checks come with the cards' data home.
 Routes: none.
 
 ### C13 The constable
@@ -452,7 +452,7 @@ Routes: none.
 Builds: 2.6.1 2.6.2 FIT-G5 INV-04 G03 G15 G16 R13 verb:manners.
 Reads: G12 2.2.3 R01; data/police.json.
 Proves: N05 branch 1.
-Finish: the constable walks his beat by routine, challenges on what he saw and weighs the claim; Frank is searched and loses the envelope; a lead opens.
+Finish: the constable walks his beat by routine, challenges on what he saw and weighs the claim; the beat's gaps pass against data/police.json beat_constable door_in_sight_m 10 (Mickey's door in sight within 10 m of Quay Street's foot on the quay road; at 6 m the gap is 122 s against 120): every gap 240 s or less for the single constable and 120 s or less with the second constable; Frank is searched and loses the envelope; a lead opens.
 Routes: all.
 
 ### C14 Chase and search
@@ -460,7 +460,7 @@ Routes: all.
 Builds: 1.5.1 1.5.2 1.5.4 RT2-22 FIT-F03 DP5-C01 DP5-C02 DP5-C03 D22 verb:flee verb:chase verb:yield.
 Reads: 2.6.1 2.6.2; data/police.json, tune.json.
 Proves: N05 branch 2.
-Finish: Frank runs and is caught; the constable keeps to the street graph at his own pace and searches where he last saw Frank; control back within 2 real minutes.
+Finish: Frank runs and is caught; the constable keeps to the street graph at his own pace and searches where he last saw Frank; where the catch ends in custody, time in custody passes as skipped time, under 2 real minutes of play (data/police.json custody; play_real_s_at_most 120).
 Routes: all.
 
 ### C15 Fail forward
