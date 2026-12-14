@@ -1,6 +1,6 @@
 # J27: the plans of C15 to C24, pre-read and mends proposed
 
-Written 14 December 2026 by the Flash lane (job J27, slice 1), from stage-1-build at commit 98cc6d32b. Nothing here changes a plan, a part, data or a test. Every mend is a proposal, quoted against the words it replaces or naming the exact test or data change, with its file and line. Every question is for the advisor; where a mend needs a design decision it is written as a question with a recommendation marked.
+Written 14 December 2026 by the Flash lane (job J27, slice 1; fix round 1 in slice 2, addressing Claude's check), from stage-1-build at commit 98cc6d32b. Nothing here changes a plan, a part, data or a test. Every mend is a proposal, quoted against the words it replaces or naming the exact test or data change, with its file and line. Every question is for the advisor; where a mend needs a design decision it is written as a question with a recommendation marked.
 
 Sources read: the ten blocks C15 to C24 in production/lane/build-plan/STAGE-1-PROMPT.md lines 466 to 545; COVERAGE-1.csv rows for those steps; the blueprint parts named by the blocks through tools/lane/build/part.py and the chapter sources; BLUEPRINT-07 shape parts 7.9, 7.10, 7.17, 7.18 and its fail-forward rules, read at source because part.py returns only the summary heading for those duplicate ids; BLUEPRINT-02 2.6.2, 2.7.3, 2.8.1, 2.8.2, 2.9.1, 2.11.4, 2.5.3, 2.4.1, 2.4.3, 2.4.4, WI-P03, WI-P09; BLUEPRINT-01 1.1.8, 1.2.7, 1.2.11, 1.4.7, 1.5.2, 1.6.4, 1.6.7, 1.6.9, RT2-19; BLUEPRINT-03 3.4.1, 3.4.2, 3.5.1, 3.5.2, 3.5.6, 3.5.7, 3.5.8, 3.6.6, 3.6.8, FIT-F20; BLUEPRINT-04 4.3.4, 4.3.5; BLUEPRINT-06 6.2.4, 6.2.7, 6.1.3, 6.2.1, RT-14; BLUEPRINT-05 5.2.6; BLUEPRINT-12 G01, G02, G04, G05, G07, G08, G12, G14, G25, G26; FOUNDATION B.2, B.3, B.5, B.8; economy/ECONOMY-PASS-2026-12.md, economy/PRICES-WAGES-1990.md and foundation/RANKING.md, foundation/REVIEW.md; questions/angles/RULES-R01-R23.md R02, R04, R06, R08, R09, R10, R14, R19, R20; build-plan/NEW-STORIES.md N01, N02, N03, N05; ONE-SHOT-PROMPT.md S05, S06, S07, S09; BUILD-METHOD.md rows C15 to C24; FINISH-1.md items 3 and 4; data/jobs/envelope_landing.json, debt_lee.json, debt_darren.json, debt_julie.json, data/obligations.json, data/ties.json, data/fares.json, data/places.json, data/verbs.json, data/lines/frank.json, data/lines/story.json, data/ledger-texts.json, data/people/lee_drewery.json, data/map.json; LOOK-FIRST-1.md; J08a's PRECHECK.md, J18's FIXES.md and checks, and R11's review of J13 for the method.
 
@@ -8,21 +8,21 @@ There are no test/oracles/C15 to C24 folders on this tree (test/oracles holds A1
 
 ## Counts
 
-| Step | Problems | Mends proposed | Questions for the advisor |
-|---|---|---|---|
-| C15 Fail forward | 1 | 0 | 1 |
-| C16 The yard, the lanes and the landing | 1 | 1 | 0 |
-| C17 The debt book | 2 | 2 | 0 |
-| C18 Fronting up | 1 | 1 | 0 |
-| C19 It comes back | 0 | 0 | 0 |
-| C20 The count and the wash | 3 | 2 | 1 |
-| C21 Every act on suggested lines | 1 | 0 | 1 |
-| C22 Every act by pad and typed | 2 | 1 | 1 |
-| C23 The day shift | 2 | 1 | 1 |
-| C24 Lee's £15 three ways | 3 | 2 | 1 |
-| All ten | 16 | 10 | 6 |
+| Step | Problems | Answered by a mend (by problem) | Distinct mend edits | Questions for the advisor |
+|---|---|---|---|---|
+| C15 Fail forward | 1 | 0 | 0 | 1 |
+| C16 The yard, the lanes and the landing | 1 | 1 | 4 | 0 |
+| C17 The debt book | 2 | 2 | 1 | 0 |
+| C18 Fronting up | 1 | 1 | 1 | 0 |
+| C19 It comes back | 0 | 0 | 0 | 0 |
+| C20 The count and the wash | 3 | 2 | 2 | 1 |
+| C21 Every act on suggested lines | 1 | 0 | 0 | 1 |
+| C22 Every act by pad and typed | 2 | 1 | 2 | 1 |
+| C23 The day shift | 2 | 1 | 1 | 1 |
+| C24 Lee's £15 three ways | 2 | 1 | 1 | 1 |
+| All ten | 15 | 9 | 12 | 6 |
 
-One rule: each numbered problem is counted once, as a mend when its answer is exact replacement text or a named test or data change, and as a question when it needs the advisor's decision. In every row mends plus questions equal problems. C19 has no problem and is kept in the table to show all ten steps were read.
+One rule: each numbered problem is counted once, as answered by a mend when its answer is exact replacement text or a named test or data change, and as a question when it needs the advisor's decision. In every row the mends answered plus questions equal problems (15 = 9 + 6). The counts are by problem, not by edit: C16's one problem carries four separate edits in four files, C17's two problems share one replacement Finish, C20's two Finish mends replace two separate clauses in one line, and C22's one problem carries a Finish edit and a coverage-notes edit. The distinct mend edits are counted in their own column; text proposed inside a question is not counted as a mend. C19 has no problem and is kept in the table to show all ten steps were read. C24's aside on R04's stage line is not counted, because it has no effect on any check.
 
 ---
 
@@ -66,8 +66,9 @@ The block: STAGE-1-PROMPT lines 474 to 480, Builds S05 and parts; Reads data/job
 - economy/ECONOMY-PASS-2026-12.md line 57: "So the outfit's Act I runs pay Frank nothing: 2.9.1's 'Frank's cut comes back into the tin' and the economy design's £20 a run (5.6) are struck." Line 167: "The outfit's runs in Act I | pay Frank nothing".
 - data/ledger-texts.json line 5740: "jobs/envelope_landing.json still pays 2000 pence to the tin and has a step for the cut. Scene 03 and ECONOMY-PASS-2026-12 pay nothing."
 - STAGE-1-PROMPT.md line 479: "Finish: S05 whole by each way twice; SM-08 on at least 9 of 10 seeds..."
+- data/schemas.json lines 21077 to 21084: `pay` is required in `jobs/<id>.json`; lines 21195 to 21212: `pay` requires only `to`, and `pence` is an integer with `"minimum": 0`.
 
-**Mend 1, in data/jobs/envelope_landing.json:**
+**Mend 1, in data/jobs/envelope_landing.json.** The pay block stays because the schema requires it (data/schemas.json lines 21077 to 21084); its `pence` is an integer with minimum 0 (lines 21209 to 21212), so zero is allowed.
 
 Replace `"id": "cut",` with `"id": "back",`
 Replace `"verb": "take the cut back for the tin",` with `"verb": "hand it over; the empty envelope comes back",`
@@ -122,11 +123,11 @@ The block: STAGE-1-PROMPT lines 482 to 488, Builds L4 WI-P09 2.8.1 2.8.2 RT-07 3
 - foundation/REVIEW.md line 31: "no shared data item holds a price board."
 - FOUNDATION.md line 499 lists "price boards per business" as new files still to come.
 
-**Mend, in STAGE-1-PROMPT.md line 487:** replace the whole Finish with:
+**Mend, in STAGE-1-PROMPT.md line 487:** replace `Finish: the debt book reads as written; each debt an obligation between named people, changed only by a stated act; prices from each business's own board in data.` with:
 
-> Finish: the debt book reads as written; each debt an obligation between named parties, changed only by a stated act or a party's condition (FOUNDATION B.8 line 434; R14); the debts, the rent and any sum the book shows come from their data rows (data/obligations.json, data/jobs/debt_*.json, data/timetables.json), never written in code; business price boards are stage 2 (G20, RANKING line 79; ECONOMY-PASS-2026-12 line 76).
+> Finish: the debt book reads as written; each debt an obligation between named people, changed only by a stated act or a party's condition (FOUNDATION B.8 line 434; R14); prices from each business's own board are stage 2 (G20, RANKING line 79; ECONOMY-PASS-2026-12 line 76).
 
-**Why.** The clause demands a stage 2 part and a data shape that does not exist; the one-home rule already puts the stage 1 sums in the data rows named.
+**Why.** The clause demands a stage 2 part and a data shape that does not exist; the original words stay except for the new condition clause and the stage 2 placement.
 
 ### 2. The Finish omits a party's condition from what may change an obligation
 
@@ -150,20 +151,22 @@ The block: STAGE-1-PROMPT lines 490 to 496, Builds S03, 1.4.7, 1.6.4, 2.5.3, G08
 
 ### 1. "Who gathers and who steps in comes from the ties" cannot be measured on S03 at C18
 
-**Problem.** C18's only proof is S03, whose three branches end in a shove and onlookers; S03's must happen says only that after the shove people look and "one gathers and drifts back". 2.5.3's step-in rule applies "at a hold-up or a beating in the street", and G08 puts who gathers and who steps in at stage 1 with S08 (the first fight, C25), not S03. data/ties.json's rows hold only [a, b, strength, meetings] and no kinds, sub, direction or compat, which G08's build shape needs to tell kin, crew and friend rows apart; G08 line 98 puts those in the data builder's work at C18. A test on S03 cannot show who steps in, and S03 has no gathering (funeral, wake or tea) either, so the Finish's second clause has no playable event at this step.
+**Problem.** C18's only proof is S03, whose three branches end in a shove and onlookers; S03's must happen says only that after the shove near people look and "one gathers and drifts back". G08 keeps a stage 1 touch at S03: line 98 says "Stage 1 (S03 debtors' ties, S08 friends join a fight)", and STAGES.csv line 679 repeats "stage-1 touch: S03 debtors' ties; S08 friends join a fight". The G08 follow-up line 97 puts "Who steps in, chases or pulls a man out" at stage 1 (S08), and 2.5.3's step-in rule applies "at a hold-up or a beating in the street". S03's debtors' ties are the tie rows S03 reads at C18, and data/ties.json's rows hold only [a, b, strength, meetings] and no kinds, sub, direction or compat, which G08's build shape (lines 98 to 101) needs to tell kin, crew and friend rows apart; G08 line 98 puts those in the data builder's work at C18. As written, the Finish's "who gathers and who steps in comes from the ties" cannot be measured on S03: S03's gathering is "one gathers and drifts back" (S03; 2.5.3) with no tie row rule, and who steps in or pulls a fight apart by ties needs S08's fight at C25.
 
 **Evidence.**
 - STAGE-1-PROMPT.md line 495: "Finish: S03 whole on its three branches twice; who gathers and who steps in comes from the ties."
 - ONE-SHOT-PROMPT.md line 116 (S03): "Somebody sees it: at least one person within sight turns, and after the shove near people look, one gathers and drifts back."
-- BLUEPRINT-02-town.md line 382 (2.5.3): "A person steps in, unarmed, at a hold-up or a beating in the street if nerve reaches 0.75 - 0.05 x (other bystanders, at most 4) and either law is 0.5 or more or they have a tie to the victim".
+- BLUEPRINT-02-town.md line 382 (2.5.3): "After a seen deed, people within a few metres look, at least one gathers and drifts back, witnesses talk quieter for a game hour, and bystanders who saw a weapon flee." The same line: "A person steps in, unarmed, at a hold-up or a beating in the street if nerve reaches 0.75 - 0.05 x (other bystanders, at most 4) and either law is 0.5 or more or they have a tie to the victim".
 - BLUEPRINT-12-general-rules.md line 97 (G08 follow-up): "Who steps in, chases or pulls a man out... Stage 1 (S08), stage 2 (S16, S18), stage 3 (S31, S32)." Line 98: "Stage 1 (S03 debtors' ties, S08 friends join a fight)."
+- STAGES.csv line 679 (G08): "stage-1 touch: S03 debtors' ties; S08 friends join a fight".
+- COVERAGE-1.csv line 415 (G08): built_in_step C18, proved_by S03, notes "Moved from C19 on 7 Dec: S03 needs ties at C18 (job O's order fault 3)."
 - data/ties.json format: "[a, b, strength 0..1, 'place hh:mm Days; ...'] with at most three meetings"; no kind, sub, direction or compat field.
 
 **Mend, in STAGE-1-PROMPT.md line 495:** replace the Finish with:
 
-> Finish: S03 whole on its three branches twice; the onlookers look and one gathers by 2.5.3's temper rule, and the tie rows carry kinds, strength and compat (G08's build shape); who steps in or pulls a fight apart by ties is proved at C25 where S08's fight first plays (G08 follow-up: stage 1 (S08)).
+> Finish: S03 whole on its three branches twice; the tie rows carry kinds, strength and compat (G08's build shape), including the debtors' ties S03 reads (G08 line 98: stage 1 (S03 debtors' ties)); after the shove near people look and one gathers and drifts back (S03; 2.5.3); only the step-in and pull-apart proof moves to C25, where S08's fight first plays (G08 follow-up line 97: stage 1 (S08)).
 
-**Why.** S03 has a shove and onlookers only, while the step-in test and the tie kinds belong to S08 at C25 under 2.5.3 and G08.
+**Why.** S03 has a shove and onlookers only, and its gathering is stated in S03 and 2.5.3 with no tie row rule; G08 line 98 keeps S03's debtors' ties in stage 1 at C18 and puts only step-in and pull-apart with S08's fight at C25.
 
 ---
 
@@ -189,7 +192,7 @@ The block: STAGE-1-PROMPT lines 506 to 512, Builds S06 N01 2.7.3 RT-17 SM-04 ver
 - data/lines/story.json line 1936: "N05 failure 4 (the wash pushed twice and not put through): Sheila names what would let the book stand more, a front".
 - ONE-SHOT-PROMPT.md line 162 (S06): "Asked for more, she says the books would be off before she does it; inside the limit she does it."
 - BLUEPRINT-02-town.md line 824 (2.7.3): "Pushed, she warns first ('That's more than the book will stand, love. You sure?'), then by her temper and regard (2.14) either puts it through, thinking less of him and recording the week over for the Act III inspection, or washes only the safe amount and says why; a push never costs the safe amount."
-- NEW-STORIES.md line 49: "DESIGN GAP: what a push costs (how much cooler, whether the second ask does it or she refuses)...
+- NEW-STORIES.md line 49: "DESIGN GAP: what a push costs (how much cooler, whether the second ask does it or she refuses)".
 
 **Question for the advisor (recommended: take 2.7.3 as the one rule and amend the stories).** Confirm whether a second push is decided by Sheila's temper and regard as 2.7.3 says, or always goes through as N01 says. If 2.7.3 is kept, recommended replacement for NEW-STORIES.md line 41:
 
@@ -253,7 +256,7 @@ The block: STAGE-1-PROMPT lines 522 to 528, Builds N02 L8; Reads R20 3.6.8 and d
 
 ### 1. "Every core verb once by pad alone" cannot be met at C22 and N02 does not test it
 
-**Problem.** C22's Finish says "every core verb once by pad alone, sums and third persons included". data/verbs.json holds 50 core stage 1 verbs, and seven of them are built after C22: ring at C23, break, throw and helpup at C25, search at C27, lock and force at C33 (COVERAGE-1.csv lines 587, 591 to 593, 602, 604, 611). N02, the story proved here, scripts only seven talk acts in six steps: offer with a sum, rumour with a third person, promise, claim, lie, and threat then bluff, by pad and then by keyboard (NEW-STORIES lines 54 to 61). It never uses vault, drop, give-thing, boot, knock, vault, sit, smoke, hide, follow, flee, chase, manners, horn, ring, order, use, lock, force, search, take, put, carry, give, buy, read, coat, break, thingact, throw, strike, guard, grab, yield, helpup, drive, getin or enter. COVERAGE's notes on each core verb also repeat that "N02 proves every core verb once by pad at C22", which the story does not do.
+**Problem.** C22's Finish says "every core verb once by pad alone, sums and third persons included". data/verbs.json holds 50 core stage 1 verbs, and seven of them are built after C22: ring at C23, break, throw and helpup at C25, search at C27, lock and force at C33 (COVERAGE-1.csv lines 587, 591 to 593, 602, 604, 611). N02, the story proved here, scripts only seven talk acts in six steps: offer with a sum, rumour with a third person, promise, claim, lie, and threat then bluff, by pad and then by keyboard (NEW-STORIES lines 54 to 61). It never uses the other 37 core verbs: vault, drop, give-thing, boot, knock, sit, smoke, hide, follow, flee, chase, manners, horn, ring, order, use, lock, force, search, take, put, carry, give, buy, read, coat, break, thingact, throw, strike, guard, grab, yield, helpup, drive, getin or enter. Seven of those 37 are built later (ring at C23; break, throw and helpup at C25; search at C27; lock and force at C33). COVERAGE's notes on each core verb also repeat that "N02 proves every core verb once by pad at C22", which the story does not do.
 
 **Evidence.**
 - STAGE-1-PROMPT.md line 527: "Finish: every core verb once by pad alone, sums and third persons included; the typed path reads every act as at most one act."
@@ -317,11 +320,11 @@ The block: STAGE-1-PROMPT lines 530 to 536, Builds S07, 1.2.11, RT2-19, 3.4.2, F
 - COVERAGE-1.csv line 373 (INV-25): "Phone boxes: the verb book's first ring is S07 (ringing the office)."
 - data/places.json lines 2050, 2076 and 2102 (three phone boxes), line 3300 (office number 960 418).
 
-**Question for the advisor (recommended: state the call as a concrete check).** Confirm the light stage 1 form of RT2-19: whether a phone box is usable at C23 (the blueprint text says box and machine stage 2, the coverage note says ringing from a telephone is light stage 1). Recommended replacement for STAGE-1-PROMPT.md line 535:
+**Question for the advisor (recommended: state the call as a concrete check).** Confirm the light stage 1 form of RT2-19: whether a phone box is usable at C23 (the blueprint text says box and machine stage 2, the coverage note says ringing from a telephone is light stage 1), and whether the call stops the clock as talk does; the recommended Finish below leaves that clock behaviour out until the advisor rules. Recommended replacement for STAGE-1-PROMPT.md line 535:
 
-> Finish: S07 whole twice: fares with something going on (every fare after the first carries one wrinkle: FIT-F20 and data/fares.json; S07's old "about half" is replaced), the runner, the horn; ringing the office: Frank rings 960 418 from a telephone (the office phone or, if the advisor confirms the box is in the light form, the phone box by the landing), whoever is there by schedule answers in a line, and the call stops the clock as talk does (RT2-19 light form, stage 1).
+> Finish: S07 whole twice: fares with something going on (every fare after the first carries one wrinkle: FIT-F20 and data/fares.json; S07's old "about half" is replaced), the runner, the horn; ringing the office: Frank rings 960 418 (data/places.json line 3300) from a telephone (the office phone or, if the advisor confirms the box is in the light form, the phone box by the landing; data/places.json lines 2050, 2076 and 2102), and whoever is there by schedule answers in a line (COVERAGE-1.csv lines 107 and 373; RT2-19 light form, stage 1).
 
-**Why.** RT2-19 gives the rule and data/places.json gives the number and the boxes; without a named caller, phone, number and answer the clause is a phrase, not a check.
+**Why.** RT2-19 gives the rule and data/places.json gives the number and the boxes; without a named caller, phone, number and answer the clause is a phrase, not a check, and the clock behaviour stays in the question.
 
 ---
 
@@ -363,16 +366,4 @@ The block: STAGE-1-PROMPT lines 538 to 544, Builds G05 R04; Reads G25 G02 R09 2.
 
 **Why.** N03 line 85 tests that the fact comes from a person who really holds it and that Lee can guess the source (R04); the tree has no holder, no cunning key and no tagged routes, and N03 line 90 records the gap as unwritten.
 
-### 3. R04 says its changes are stages 2 and 3, but C24 builds it at stage 1
-
-**Problem.** C24 Builds R04 at stage 1 (coverage line 438, built_in_step C24, proved_by N03) and N03 proves R04, but R04's own line says "Changes stage(s): 2, 3." An oracle writer reading the rule would take it out of stage 1, though N03's cunning route at C24 depends on the hearer guessing the source of a fact Frank should not have been able to hold.
-
-**Evidence.**
-- STAGE-1-PROMPT.md lines 540 and 542: "Builds: G05 R04"; "Proves: N03's talk and cunning routes."
-- questions/angles/RULES-R01-R23.md line 25 (R04): "Changes stage(s): 2, 3. Merged from: NR23."
-- NEW-STORIES.md line 89 (N03 Proves): "G25, 3.5.6, MS-01, MS-02, G05, G02, R04, R09, 2.8.1, 2.8.2, CS-17".
-- COVERAGE-1.csv line 438: R04 built_in_step C24, proved_by N03, oracle_folder test/oracles/C24/.
-
-**Mend, in questions/angles/RULES-R01-R23.md line 25:** replace `Changes stage(s): 2, 3.` with `Changes stage(s): 1, 2, 3 (stage 1: N03's cunning route at C24, NEW-STORIES N03 proves R04).`
-
-**Why.** N03 line 89 and COVERAGE line 438 place R04 in stage 1 at C24; the rule's stage line contradicts the step and the story that prove it.
+**Aside (not counted).** questions/angles/RULES-R01-R23.md line 25 gives R04's changes as stages 2 and 3, while COVERAGE-1.csv line 438 already places R04 at C24 and no check reads the stage line; no mend is proposed.
