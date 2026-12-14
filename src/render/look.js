@@ -298,6 +298,11 @@ export function lookInside(inside) {
   A.measuredAt = -1e9;
   A.fresh = true;
 }
+// SCRATCH (B-149 trial): the drawn camera has jumped, so the next measure is of a new place and is always taken
+export function lookCut() {
+  A.measuredAt = -1e9;
+  A.fresh = true;
+}
 // A drawn frame asks whether its picture should be measured (at most so many times a second of step time), and
 // hands the measure back: the cells' luminances, row by row.
 export const lookWantsMeasure = () => (A.steps - A.measuredAt) * STEP_S * MEASURE_PER_S >= 1;

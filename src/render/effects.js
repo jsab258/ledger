@@ -12,7 +12,7 @@ import { ContactShadow } from './contact.js';
 import { MotionBlur, DepthNote } from './motion.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
-import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter, lookNum, spellNow, airNow } from './look.js';
+import { LOOK, lookNow, lookInside, lookCut, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter, lookNum, spellNow, airNow } from './look.js';
 import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
@@ -61,6 +61,8 @@ const C = {
   hgD: col('#57524b'),
   hgN: col('#15110f'),
 };
+const CUT_NOW = new THREE.Vector3(), CUT_LAST = new THREE.Vector3();
+let CUT_HAVE = false;
 const drawnCam = new THREE.PerspectiveCamera(); // a copy of the camera the scene was last drawn through (contact shadow, motion blur)
 // C5b: the bright spell's light and the sun's shadow box, from data/look.json
 const SPELL_SUN = lookNum('look.spell_sun_rgb'),
@@ -432,7 +434,13 @@ export function resize(rebuild) {
     // the scene is drawn, so the contact shadow rebuilds places with the picture's own lens and the blur follows
     // the picture's own turn; the mirror's drawing is not it
     scene.onBeforeRender = (r, sc, cam, target) => {
-      if (cam && cam.isPerspectiveCamera && target !== reflRT) drawnCam.copy(cam, false);
+      if (cam && cam.isPerspectiveCamera && target !== reflRT) {
+        drawnCam.copy(cam, false);
+        CUT_NOW.setFromMatrixPosition(cam.matrixWorld);
+        if (CUT_HAVE && CUT_NOW.distanceTo(CUT_LAST) > 4) lookCut();
+        CUT_LAST.copy(CUT_NOW);
+        CUT_HAVE = true;
+      }
     };
     composer.addPass(new MeasurePass());
     // after the measure: the contact shadow fades by the exposed picture, and eye adaptation must not chase it
