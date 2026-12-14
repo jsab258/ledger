@@ -5,7 +5,7 @@
  "slice": 4,
  "run": "hb-20261214-2345-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-15T00:32+01:00",
+ "written": "2026-12-15T00:39+01:00",
  "status": "paused",
  "what_changed": [
   "The far-street check now gives the same reading every time it runs. Before, the rain streaks and the gulls were placed by chance each time the game loaded, and the rain moved by the computer's own clock. Now they are placed from a fixed list and, when a test steps the game, they move by the game's clock. A player sees no difference.",
@@ -215,6 +215,30 @@
     "source": "data/tune.json through src/game/time.js (his clock: 120 real seconds a game hour); no new number"
    },
    {
+    "row": "look.json look.rain_streaks (sixteen numbers): box 26 by 15 by 26 m, fall 9.4 m/s, drift 2.82 m/s, speed 0.82 to 1.18, length 0.03 s, pixel share 0.75, fade in 0.7 to 2.6 m, full share at rain 0.6, most 9,000",
+    "source": "5.12.4's note values"
+   },
+   {
+    "row": "look.json look.rain_streaks: the drift's bearing (east 0.81, north 0.59), the least width 0.0032 m, the fade out from 0.82 of the box's half",
+    "source": "F01's rain (70-render.js GLSL_RAIN_V and its uVel); the data holds no wind"
+   },
+   {
+    "row": "look.json look.rain_density 0.5, 0.8, 1",
+    "source": "5.12.7's rain density by preset (C7 proves the presets)"
+   },
+   {
+    "row": "look.json look.rain_streak_seed 1990, look.gull_seed 1990",
+    "source": "builder's first values (B-164): the year the game is set in, written before any reading and not changed after one"
+   },
+   {
+    "row": "numbers left in presentation code, not rows (src/render/effects.js): the rain's light (grey 0.55, 0.6, 0.66 by 0.05 plus 0.2 by day; sodium 0.9; the lamp map's reach 3 to 9 m up), the streak's end fades (0.25, 0.6), the gulls' rounds (centres, radius 8 to 30 m, height 10 to 26 m)",
+    "source": "the prototype's, unchanged; owed to rows with C6's rain light"
+   },
+   {
+    "row": "main.js pictureTime: the game minute times the ticks a game minute times the step's length",
+    "source": "data/tune.json through src/game/time.js (his clock: 120 real seconds a game hour); no new number"
+   },
+   {
     "row": "street-dress.json car_small_hatch, car_family_saloon, car_estate, car_van (objects: zR, zF, axle, halfW, arch, belt, top, side, front, rear, scuttle)",
     "source": "the driving study's STYLES, unchanged (production/lane/blueprint/quay-run/source/src/gfx/carmodel.js); B-159. They replace the builder's first values of B-153."
    },
@@ -264,6 +288,7 @@
    "data_validator.py: 2,699 failures in 289 files (2,693 of 9,660 records without src), the same count as before the slice; none new."
   ],
   "player_moments": [
+   "In drizzle the rain is faint. Through the game's own wide camera a player may see wet ground and no streaks at all.",
    "In drizzle the rain is faint. Through the game's own wide camera a player may see wet ground and no streaks at all.",
    "In drizzle the rain is faint. Through the game's own wide camera a player may see wet ground and no streaks at all.",
    "In drizzle the rain is faint. Through the game's own wide camera a player may see wet ground and no streaks at all.",
@@ -335,11 +360,15 @@
   "B-164",
   "B-165",
   "B-166",
+  "B-167",
+  "B-164",
+  "B-165",
+  "B-166",
   "B-167"
  ],
- "minutes": 47.0,
+ "minutes": 53.0,
  "faults": [],
- "next_action": "Attempt 2 ends here, at its fourth slice: the verifier checks stage-1-wip/C5b as it stands (last game commit f6ee0683d, build 5a6ad15a8ec4). One machine line is red and will fail: C5b-O5's grey structure, 0.1126 of 0.1156 at both seeds, now one record (B-164). The rain is now the part's (B-165; B-166 corrects its numbers). At the oracle's own moment the builder's probe reads 0.1126 with the streaks and 0.1098 with them not drawn (seed 1990): the rain gives 0.0028 of the reading there, and the street alone is 0.0058 under the bar. Not flagged: nothing shows the line cannot be met, only that no true thing worth the missing amount was found in this attempt. B-167 sets down, for whoever may amend an oracle, that the shortfall (2.6%) is the size of the one stop between F01's exposure and the pin, by the oracle's own figures. On this build, one browser at a time: C5b: pass: C5b-O1, C5b-O4, C5b-O6; fail: C5b-O2, C5b-O3, C5b-O5 (00:03:35 to 00:08:00, exit 1). A1 alone: pass: A1-O2, A1-O10 (00:08:00 to 00:13:08, exit 0). C5: pass: C5-O1, C5-O2, C5-O3, C5-O4, C5-O5, C5-O7 (00:13:08 to 00:27:37, exit 0). O2 and O3 wait on the judges: the five cars' model hashes are slice 3's, unchanged. If a third attempt comes, working_note.next says what was tried for the band and what is left to try.",
+ "next_action": "Attempt 2 ends here, at its fourth slice: the verifier checks stage-1-wip/C5b as it stands (last game commit f6ee0683d, build 5a6ad15a8ec4). One machine line is red and will fail: C5b-O5's grey structure, 0.1126 of 0.1156 at both seeds, now one record (B-164). The rain is now the part's (B-165; B-166 corrects its numbers). At the oracle's own moment the builder's probe reads 0.1126 with the streaks and 0.1098 with them not drawn (seed 1990): the rain gives 0.0028 of the reading there, and the street alone is 0.0058 under the bar. Not flagged: nothing shows the line cannot be met, only that no true thing worth the missing amount was found in this attempt. B-167 sets down, for whoever may amend an oracle, that the shortfall (2.6%) is the size of the one stop between F01's exposure and the pin, by the oracle's own figures. On this build, one browser at a time: C5b: pass: C5b-O1, C5b-O4, C5b-O6; fail: C5b-O2, C5b-O3, C5b-O5 (00:03:35 to 00:08:00, exit 1). A1 alone: pass: A1-O2, A1-O10 (00:08:00 to 00:13:08, exit 0). C5: pass: C5-O1, C5-O2, C5-O3, C5-O4, C5-O5, C5-O7 (00:13:08 to 00:27:37, exit 0). A4-O4 and A4a-O1, run because the rain is a new mesh: A4-O4 (the camera never inside): exit 0 (pass), 00:33:28 to 00:38:33; A4a-O1 (places on plots): exit 0 (pass), 00:38:33 to 00:39:02. O2 and O3 wait on the judges: the five cars' model hashes are slice 3's, unchanged. If a third attempt comes, working_note.next says what was tried for the band and what is left to try.",
  "working_note": {
   "built": [
    "Attempt 2 slice 4, the last. The last game commit is f6ee0683d, build 5a6ad15a8ec4. To build: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node build.mjs --out DIST (build.mjs is in the sparse set now). Times alone: stands grey 30 s, both 60 s; cars tool 40 s; C5b O5 55 s; C5b O1 to O6 5 min; A1 O2 O10 5 min; C5's six 16 min.",
@@ -448,12 +477,16 @@
     "result": "with the streaks 0.1126, without 0.1098; the last build at the same moment 0.1126 and 0.1098. Looked at: the gable's crop at three times size: one sash, the back half behind Mickey's"
    },
    {
+    "test": "node test/oracles/A4/run.mjs DIST --only O4, then node test/oracles/A4a/run.mjs DIST --only O1, on build 5a6ad15a8ec4, alone (the rain is a new mesh: both read mesh boxes)",
+    "result": "A4-O4 (the camera never inside): exit 0 (pass), 00:33:28 to 00:38:33; A4a-O1 (places on plots): exit 0 (pass), 00:38:33 to 00:39:02"
+   },
+   {
     "test": "the copy's commit hook, every commit of this slice",
     "result": "read-only guard clean, commit guard clean."
    },
    {
     "test": "not run in this slice",
-    "result": "C5b-O7 as an oracle; C5-O6, O8 (judges' records); A4-O4 and A4a-O1 (no mesh but the rain's changed); A5, A6; S01 beyond C5-O4's walk; the low and medium presets; full rain, night rain; the cars' close pictures; any picture on a graphics card."
+    "result": "C5b-O7 as an oracle; C5-O6, O8 (judges' records); A4's and A4a's other oracles; A5, A6; S01 beyond C5-O4's walk; the low and medium presets; full rain, night rain; the cars' close pictures; any picture on a graphics card."
    }
   ]
  }
