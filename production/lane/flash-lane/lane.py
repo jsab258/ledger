@@ -546,6 +546,13 @@ def prepare_check(repo, job, rd):
                                              ":(exclude)lane/CRITIQUE.md", ":(exclude)lane/TASKS.md", ":(exclude)lane/frames"]
     body = subprocess.run(["git", "diff", "--stat", "-p", base + "..." + wb, "--"] + spec, cwd=repo, capture_output=True,
                           text=True).stdout
+    frames = git(repo, "ls-tree", "-l", wb + ":lane/frames", check=False)
+    frames = frames.stdout if hasattr(frames, "stdout") and frames.returncode == 0 else ""
+    if frames.strip():  # pictures are left out of DIFF.md; say they are on the branch (14 Dec: J26-C1's shadows took them for missing)
+        open(os.path.join(rd, "FRAMES.md"), "w", encoding="utf-8").write(
+            "The worker's pictures, committed on its branch under lane/frames/ (left out of DIFF.md, which holds text only; "
+            "they are there, with these sizes in bytes):\n\n" + "\n".join(
+                "- %s (%s bytes)" % (ln.split()[-1], ln.split()[3]) for ln in frames.strip().split("\n")) + "\n")
     if len(body) > CHECK_DIFF_MAX:
         body = body[:CHECK_DIFF_MAX] + "\n[... cut here: the change is %d characters; the rest was not sent]\n" % len(body)
     open(os.path.join(rd, "DIFF.md"), "w", encoding="utf-8").write(
