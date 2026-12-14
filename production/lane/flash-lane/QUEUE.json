@@ -1504,6 +1504,38 @@
    "check_context": [
     "refs/remotes/origin/flash-lane/J28:lane/FIXES.md"
    ]
+  },
+  {
+   "id": "J30",
+   "title": "The checked plan mends for C15 to C24 written in, with the advisor's answers",
+   "brief": "jobs/J30-plans-apply-C15-C24.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J27",
+    "flash-lane/J27-C1",
+    "flash-lane/J27-C2",
+    "flash-lane/J27-C3"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test",
+    "tools/lane/build"
+   ],
+   "scope": [
+    "production/lane/build-plan",
+    "production/lane/blueprint",
+    "build/STATE.json"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/flash-lane/J27:lane/FIXES.md"
+   ]
   }
  ],
  "review_slots": 4,
