@@ -1,0 +1,16 @@
+{
+ "id": "J24-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1723",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": ": the fix is at its cause, confined to `mapstand.js` and one new test that fails on the fault, and the build can take the work in."
+ }
+}
