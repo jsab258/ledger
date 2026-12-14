@@ -304,6 +304,7 @@ export function buildChar(look, o = {}) {
   const tR = mk(hips, -hw, 0, 0);
   mk(tR, 0, -th, 0);
   const mesh = new THREE.SkinnedMesh(geo, charMat);
+  mesh.castShadow = mesh.receiveShadow = true; // C5b (LOOK-F01-SUN): as rig.js
   mesh.add(hips);
   mesh.bind(new THREE.Skeleton(bones));
   mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 2.4);

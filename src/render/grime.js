@@ -53,8 +53,10 @@ const WET_COLOUR_F = `float wUp = smoothstep(0.5, 0.9, vGr.w);
   float wPud = (1.0 - smoothstep(wFill - 0.05, wFill + 0.03, wHollow)) * step(uWetM.y, uWet) * wUp;
   diffuseColor.rgb *= 1.0 - uWetRow.x * uWet * wUp * (1.0 + 0.5 * wPud);`;
 const WET_LIGHT_F = `{ vec3 wV = normalize(cameraPosition - vGp);
-    float wR1 = (gNoise(vGp * 7.0) - 0.5) * uWetM.x * (1.0 - wPud), wR2 = (gNoise(vGp * 7.0 + 5.3) - 0.5) * uWetM.x * (1.0 - wPud);
-    vec3 wN = normalize(vec3(wR1, 1.0, wR2));
+    float wPx = max(length(dFdx(vGp)), length(dFdy(vGp))), wNear = 1.0 - smoothstep(0.3, 0.9, wPx * 7.0);   // the ripple fades before a pixel is wider than it (as the paint's detail does), so the far film does not speckle
+    float wR1 = (gNoise(vGp * 7.0) - 0.5) * uWetM.x * (1.0 - wPud) * wNear, wR2 = (gNoise(vGp * 7.0 + 5.3) - 0.5) * uWetM.x * (1.0 - wPud) * wNear;
+    vec3 wFace = normalize(cross(dFdx(vGp), dFdy(vGp))); if (wFace.y < 0.0) wFace = -wFace;   // the face's own tilt (flat ground: straight up), so a wet roof mirrors by its pitch
+    vec3 wN = normalize(wFace + vec3(wR1, 0.0, wR2));
     float wF = 0.03 + 0.97 * pow(1.0 - max(dot(wN, wV), 0.0), 5.0);
     vec3 wR = reflect(-wV, wN);
     float wT = clamp(dot(normalize(wR.xz + vec2(1e-5)), uSunFlat) * 0.5 + 0.5, 0.0, 1.0);

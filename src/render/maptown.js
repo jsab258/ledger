@@ -349,7 +349,7 @@ export function buildMapTown(scene, offset, renderer) {
       yellow: relief(brickTex('yellow', COURSE_MM, RELIEF[0], bricks('brick_buff', 'look.colour.mortar_rgb'))),
     },
     stone: relief(brickTex('stone', COURSE_MM, RELIEF[0])),
-    slate: L({ map: slateTex(), side: THREE.DoubleSide }),
+    slate: grimed(new THREE.MeshLambertMaterial({ map: slateTex(), side: THREE.DoubleSide }), 'slate'), // C5b: its own row, which carries wet
     asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
     flags: ground(GT.flags.map, 'paving', GT.flags.normalMap),
     setts: ground(GT.setts.map, 'setts', GT.setts.normalMap),
