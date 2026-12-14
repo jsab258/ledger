@@ -30,7 +30,7 @@ Advisor's answers of 14 Dec 2026: every question takes FIXES.md's recommended op
 | Critique point | Step / item | Fix made | File |
 |---|---|---|---|
 | 1 MUST | C15 FIXES 1 | Branch 6 written as proved at C32 only in the Proves line and the N05 note; S09 row gains the branch 6 note. | STAGE-1-PROMPT.md line 470; COVERAGE-1.csv S09, N05 rows |
-| 2 MUST | C22 FIXES 2 | Sweep line now reads "the full core-verb pad sweep is not proved here; it is proved at C34". | STAGE-1-PROMPT.md line 528 |
+| 2 MUST | C22 FIXES 2 | Sweep line changed then, but the trailing clause remained; fully fixed in fix round 2 below. Final line reads "the full core-verb pad sweep is not proved here; it is proved at C34. R20's typed path is proved here, in the Finish above." | STAGE-1-PROMPT.md line 528 |
 | 3 NOTE | C22 FIXES 2 | C34 Finish is outside the brief's C15 to C24 scope and was not touched; the advisor must append the sweep sentence at line 623 when taking the branch in. | none |
 | 4 NOTE | C22 FIXES 3 | 3.4.2 row oracle_folder set to test/oracles/C22/ and check_id to C22:S07:3.4.2, following the built step C22; note says so. | COVERAGE-1.csv 3.4.2 row |
 | 5 NOTE | C22 FIXES 1 and 2 | "; N02 by pad" cut from hidden_check_family on all 50 core verb rows. | COVERAGE-1.csv 50 verb rows |
@@ -39,9 +39,17 @@ Advisor's answers of 14 Dec 2026: every question takes FIXES.md's recommended op
 | 8 NOTE | C16 FIXES 1 | Root data/jobs/envelope_landing.json and data/ledger-texts.json are outside the brief's paths and untouched; the advisor must copy the blueprint versions to the root before C16 opens. | none |
 | 9 NOTE | C22 FIXES 2, C24 FIXES 2 | Checked: cover_check and order_check read only the usual step lines (### step, share line, Builds, Reads, Proves) and pass with the Sweep and Before C24 opens lines present. No change. | none |
 
+## Fix round 2 (CRITIQUE.md check 2)
+
+| Critique point | Step / item | Fix made | File |
+|---|---|---|---|
+| 1 MUST | C22 FIXES 2 | Trailing clause cut: the Sweep line now ends "it is proved at C34. R20's typed path is proved here, in the Finish above." | STAGE-1-PROMPT.md line 528 |
+| 2 MUST | honesty | Report and hand-off wording corrected to the true final line, now that finding 1 is mended. | lane/REPORT.md; lane/HANDOFF.md |
+| 3 NOTE | C23 FIXES 2 | Line-number pointers replaced by row ids: "(the RT2-19 row and the INV-25 row in COVERAGE-1.csv; RT2-19 light form, stage 1)". | STAGE-1-PROMPT.md line 536 |
+
 ## Notes on text and limits
 
-- Smallest texts written where FIXES names a fix without full replacement text (all marked here): the C20 Finish sentence "The oracle states which pushed-wash case its seed reaches."; the C22 block "Sweep" line; the C22 Finish clause for step 5 with 3.4.2 moved; the C22 coverage verb-note wording with C34 in place of "question for the advisor"; the 3.4.2 coverage note; the C24 "Before C24 opens" line; and the C15 wording change below.
+- Smallest texts written where FIXES names a fix without full replacement text (all marked here): the C20 Finish sentence "The oracle states which pushed-wash case its seed reaches."; the C22 block "Sweep" line (cut in fix round 2 per CRITIQUE MUST 1); the C22 Finish clause for step 5 with 3.4.2 moved; the C22 coverage verb-note wording with C34 in place of "question for the advisor"; the 3.4.2 coverage note; the C24 "Before C24 opens" line; the C23 row-id citation (CRITIQUE NOTE 3); and the C15 wording change below.
 - C15: FIXES's exact words name "ONE-SHOT S09" and "N05 whole", which order_check reads as proving S09 and N05 whole at C15 (13 failures). Written minimally as "ONE-SHOT S09's message" and "N05's whole story", same meaning; order_check passes. In fix round 1 branch 6's proof is settled at C32 (first option), and the wording reads "branch 6 is proved at C32 (the missed meeting)".
 - C22 item 2: the brief forbids touching a step outside C15 to C24, so the recommended append to C34's Finish (line 623) was not made; the advisor's answer (C34) is recorded in C22's block and in the 50 core verb coverage notes (CRITIQUE NOTE 3).
 - C16: the blueprint copy of the job file and its generator line (jobs_src.py) are both updated; the root data/jobs/envelope_landing.json is outside the brief's allowed paths and untouched (CRITIQUE NOTE 8).
@@ -60,11 +68,11 @@ Advisor's answers of 14 Dec 2026: every question takes FIXES.md's recommended op
 ## git diff --stat origin/stage-1-build...HEAD
 
 ```
- lane/CRITIQUE.md                                   |  26 +++++
+ lane/CRITIQUE.md                                   |  14 +++
  lane/HANDOFF.md                                    |   9 ++
- lane/REPORT.md                                     |  75 +++++++++++++++
- lane/STATE.json                                    |  26 +++++
- lane/TASKS.md                                      |  10 ++
+ lane/REPORT.md                                     |  83 ++++++++++++++++
+ lane/STATE.json                                    |  42 ++++++++
+ lane/TASKS.md                                      |   6 ++
  production/lane/blueprint/BLUEPRINT-03-story.md    |   2 +-
  .../lane/blueprint/data/jobs/envelope_landing.json |  10 +-
  production/lane/blueprint/data/ledger-texts.json   |   2 +-
