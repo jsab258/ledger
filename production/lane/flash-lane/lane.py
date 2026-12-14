@@ -690,6 +690,11 @@ def begin(a):
             rd, n = prepare_review(repo, job, states, d, rng)
             run["judges"].append({"id": job["id"], "dir": d, "kind": "review"})
             say("review: %s brief %s/BRIEF.md dir %s write %s/lane/REVIEW.md" % (job["id"], rd, rd, d))
+            api_so_far = sum(float((f.get("api") or {}).get("dollars") or 0) for f in spend.get("firings", [])
+                             if f.get("start", "") >= q.get("shadow_from", "9999"))
+            if job.get("check_of") and api_so_far < float(q.get("shadow_api_cap", 0)):
+                for m in q.get("shadow_models", []):  # the same check by other models, for the checking comparison
+                    say("shadow: %s model %s brief %s/BRIEF.md dir %s write %s/lane/REVIEW-%s.md" % (job["id"], m, rd, rd, d, m))
             continue
         jd, labels = prepare_judge(repo, q, job, states, d, rng)
         run["judges"].append({"id": job["id"], "dir": d, "head": git(d, "rev-parse", "HEAD"), "labels": labels,
@@ -939,6 +944,12 @@ def end(a):
                 st["status"] = "done"
                 rec = {"id": jid, "dollars": 0, "minutes": 0, "status": "done", "review": True}
                 if job.get("check_of"):
+                    musts = lambda t: len(re.findall(r"(?m)^\W*\d+[.)]\s*\**MUST", t))
+                    rec["musts"] = musts(txt)
+                    for sp in glob.glob(os.path.join(d, "lane", "REVIEW-*.md")):
+                        st_ = open(sp, encoding="utf-8").read()
+                        sv = re.search(r"VERDICT:\s*(PASS|PARTLY|FAIL)\b", st_)
+                        rec.setdefault("shadows", {})[os.path.basename(sp)[7:-3]] = {"verdict": sv.group(1) if sv else None, "musts": musts(st_)}
                     n, rounds = int(job.get("round", 1)), int(q.get("fix_rounds", 2))
                     rec.update({"check_of": job["check_of"], "round": n, "verdict": v.group(1)})
                     what = ""
@@ -1178,6 +1189,7 @@ def selftest():
     json.dump({"claude_line": 90, "claude_line_week_from": "2026-12-07T13:00:00+01:00", "lane_rate": 0.1,
                "deepseek": {"credit": 21, "credit_at": "2026-12-11T13:58:00+01:00", "warn_left": 1, "stop_left": 0.5},
                "workers": 2, "slice": {"wrap": 40, "handoff": 44, "worker_end": 48}, "fix_rounds": 2,
+               "shadow_models": ["claude-opus-5-5"], "shadow_api_cap": 50, "shadow_from": "2026-12-01",
                "jobs": [{"id": "W3", "title": "scoped", "brief": "jobs/J16-page-keys-guard.md", "paths": ["lane", "src", "data"],
                          "scope": ["src"], "check": True}]}, open(qc, "w"))
 
@@ -1201,8 +1213,13 @@ def selftest():
     check("the done job gets its check W3-C1 with the job's brief, hand-off and diff",
           "review: W3-C1" in out and os.path.exists(os.path.join(rd, "JOB-BRIEF.md")) and os.path.exists(os.path.join(rd, "HANDOFF.md"))
           and "// changed" in open(os.path.join(rd, "DIFF.md")).read() and "stray" not in open(os.path.join(rd, "DIFF.md")).read(), out)
+    check("the check has its shadow line for the comparison", "shadow: W3-C1 model claude-opus-5-5" in out, out)
     open(os.path.join(home, "jobs", "W3-C1", "lane", "REVIEW.md"), "w").write("1. MUST: wrong.\nVERDICT: PARTLY one fault.\n")
+    open(os.path.join(home, "jobs", "W3-C1", "lane", "REVIEW-claude-opus-5-5.md"), "w").write("1. MUST: wrong.\n2. MUST: also.\nVERDICT: PARTLY two.\n")
     out, _ = lanec("2026-12-11T21:00:00+01:00", "end")
+    sh = [j for f in lock_read(repo)[2]["firings"] for j in f["jobs"] if j.get("id") == "W3-C1"]
+    check("the shadow's verdict and MUST count are booked beside the real check's",
+          sh and sh[-1].get("musts") == 1 and sh[-1].get("shadows", {}).get("claude-opus-5-5") == {"verdict": "PARTLY", "musts": 2}, json.dumps(sh))
     fetch(repo, PREFIX + "W3")
     s3 = json.loads(show(repo, w3, "lane/STATE.json"))
     check("a PARTLY reopens the job with the check as its critique and one more slice",

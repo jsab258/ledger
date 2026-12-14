@@ -1412,5 +1412,13 @@
  ],
  "review_slots": 4,
  "fix_rounds": 2,
- "checks_why": "his pattern of 14 Dec: Flash makes, Claude checks. A job with check true gets ID-C1 on done; PARTLY or FAIL reopens it with the check as its critique, up to 2 fix rounds, then escalates. scope: the paths a worker may change; the rest is put back."
+ "checks_why": "his pattern of 14 Dec: Flash makes, Claude checks. A job with check true gets ID-C1 on done; PARTLY or FAIL reopens it with the check as its critique, up to 2 fix rounds, then escalates. scope: the paths a worker may change; the rest is put back.",
+ "shadow_models": [
+  "claude-opus-5-5",
+  "claude-fable-5-2",
+  "claude-haiku-5-5"
+ ],
+ "shadow_api_cap": 120,
+ "shadow_from": "2026-12-14T17:00:00+01:00",
+ "shadow_why": "his ask, 14 Dec 16:47: let cheaper Claude models check, measured against Opus (the build's checker) and Fable on the same work. Every automatic check of a Flash job (Sonnet 5.5, the one that decides) is also run, beside it, by Opus 5.5, Fable 5.2 and Haiku 5.5 through the API; their verdicts and MUST counts are booked, never acted on. Stops when the lane's API spend since shadow_from reaches shadow_api_cap (US$ of his plan's API credit, which lapses 8 Jan). Prices and ids read 14 Dec at platform.claude.com/docs/en/about-claude/pricing and /models/overview."
 }

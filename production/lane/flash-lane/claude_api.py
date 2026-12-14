@@ -17,7 +17,8 @@ import base64, glob, io, json, os, re, subprocess, sys, urllib.error, urllib.req
 HOME = os.environ.get("LANE_HOME", "/home/claude")
 URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("LANE_API_MODEL", "claude-sonnet-5-5")
-PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0), "claude-haiku-5-5": (0.10, 0.50)}  # US$ a million, read 11 Dec 2026
+PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0), "claude-haiku-5-5": (0.10, 0.50),
+          "claude-fable-5-2": (8.0, 40.0)}  # US$ a million, platform.claude.com/docs/en/about-claude/pricing, read 14 Dec 2026
 WIDTH = 1024        # frames are sent at this width at most, to keep requests small
 MAX_IMAGES = 90
 
@@ -27,11 +28,12 @@ def key():
     return k or None
 
 
-def call(content, max_tokens=4000, system=None):
+def call(content, max_tokens=4000, system=None, model=None):
+    model = model or MODEL
     k = key()
     if not k:
         raise RuntimeError("LEDGER_CLAUDE_KEY is not set in this environment")
-    body = {"model": MODEL, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}]}
+    body = {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}]}
     if system:
         body["system"] = system
     req = urllib.request.Request(URL, data=json.dumps(body).encode(), method="POST", headers={
@@ -47,10 +49,10 @@ def call(content, max_tokens=4000, system=None):
     if out.get("stop_reason") == "max_tokens":
         raise RuntimeError("the reply was cut off at %d tokens" % max_tokens)
     u = out.get("usage", {})
-    pin, pout = PRICES.get(MODEL, (4.0, 20.0))
+    pin, pout = PRICES.get(model, (8.0, 40.0))
     dollars = (u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0)) / 1e6 * pin + u.get("output_tokens", 0) / 1e6 * pout
     with open(os.path.join(HOME, "api-usage.jsonl"), "a") as fh:
-        fh.write(json.dumps({"model": MODEL, "input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0),
+        fh.write(json.dumps({"model": model, "input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0),
                              "dollars": round(dollars, 4)}) + "\n")
     return "".join(b.get("text", "") for b in out.get("content", []) if b.get("type") == "text")
 
@@ -133,7 +135,7 @@ def do_judge(m):
     open(out, "w", encoding="utf-8").write(text.strip() + "\n\n(Judged by %s through the Claude API, sets viewed %s.)\n" % (MODEL, ", ".join(labels)))
 
 
-def do_review(m):
+def do_review(m, model=None):
     rd, out = m.group("dir"), m.group("out")
     parts = [open(m.group("brief"), encoding="utf-8").read()]
     for f in sorted(glob.glob(os.path.join(rd, "*.md"))):
@@ -142,13 +144,14 @@ def do_review(m):
     if os.path.exists(os.path.join(rd, "SAMPLE.csv")):
         parts.append("=== SAMPLE.csv ===\n" + open(os.path.join(rd, "SAMPLE.csv"), encoding="utf-8").read())
     parts.append("Your reply is saved as the report as it stands, so reply with the report itself.")
-    text = call([{"type": "text", "text": "\n\n".join(parts)}], 16000)
+    text = call([{"type": "text", "text": "\n\n".join(parts)}], 16000, model=model)
     if not re.search(r"AGREEMENT:\s*\d+\s+of\s+\d+|VERDICT:\s*(PASS|PARTLY|FAIL)\b", text):
         raise RuntimeError("no AGREEMENT or VERDICT line in the review")
-    open(out, "w", encoding="utf-8").write(text.strip() + "\n\n(Reviewed by %s through the Claude API.)\n" % MODEL)
+    open(out, "w", encoding="utf-8").write(text.strip() + "\n\n(Reviewed by %s through the Claude API.)\n" % (model or MODEL))
 
 
 CRIT = re.compile(r"^critique: (?P<id>\S+) brief (?P<brief>\S+) frames (?P<frames>\S+) refs (?P<refs>\S+) write (?P<out>\S+)\s*$")
+SHADOW = re.compile(r"^shadow: (?P<id>\S+) model (?P<model>\S+) brief (?P<brief>\S+) dir (?P<dir>\S+) write (?P<out>\S+)\s*$")
 REVIEW = re.compile(r"^review: (?P<id>\S+) brief (?P<brief>\S+) dir (?P<dir>\S+) write (?P<out>\S+)\s*$")
 JUDGE = re.compile(r"^judge: (?P<id>\S+) judge (?P<k>\d+) brief (?P<brief>\S+) frames (?P<frames>\S+) view sets in the order (?P<order>[A-H](?:, [A-H])*) write (?P<out>\S+)\s*$")
 
@@ -162,6 +165,12 @@ def run(line):
     if m:
         do_judge(m)
         return "judge report written: " + m.group("out")
+    m = SHADOW.match(line.strip())
+    if m:  # the same check by another model, beside the real one; it never decides anything (his ask, 14 Dec 16:47)
+        if m.group("model") not in PRICES:
+            raise RuntimeError("unknown model " + m.group("model"))
+        do_review(m, m.group("model"))
+        return "shadow review written: " + m.group("out")
     m = REVIEW.match(line.strip())
     if m:
         do_review(m)
