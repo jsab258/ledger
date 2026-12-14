@@ -6,6 +6,6 @@ What is next: nothing for this job; slice 2 is not needed. The advisor can merge
 
 Files that matter: production/lane/build-plan/reuse-sweeps/J31-sweep.md, production/lane/build-plan/reuse-sweeps/J31-entries.json, lane/REPORT.md.
 
-Checks run and results: every entry path checked with git cat-file -e HEAD:<path>, all 67 path checks passed (66 of 67 files on disk, ledger/Assets/Resources/router-examples.json only in HEAD because of sparse checkout); JSON parsed; 20 ids unique and none in EARLIER-WORK.json; every step covered by entries; no em dashes in the sweep; sizes 30 KB and 9 KB. Both files committed in 06abbc712; the hand-off in a22c09db8, corrected in 2c52f4e79.
+Checks run and results: every entry path checked with git cat-file -e HEAD:<path>, all 67 path checks passed (66 of 67 files on disk, ledger/Assets/Resources/router-examples.json only in HEAD because of sparse checkout); JSON parsed; 20 ids unique and none in EARLIER-WORK.json; every step covered by entries; no em dashes in the sweep; sizes 30 KB and 9 KB. Both files committed in 06abbc712 (later lane commits only correct this hand-off).
 
 Most costly misses: C7b traffic (tools/lane/traffic model and goldens, Quay Run traffic.js and signals.js, Core Traffic.cs); C3 typed talk (Core IntentRouter, ContentRule, ContentWords, AiNotice, tools/content-gate.py, brain harness); C2b C2c C8b sound and telephone (cloud-week sound build and Core Acoustics.cs and Phones.cs).
