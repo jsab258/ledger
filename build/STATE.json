@@ -508,9 +508,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 2,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 379,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 432,
    "need": 10,
    "builder": "fable",
    "attempt_builder": {
@@ -2894,6 +2894,36 @@
    "session_ms": "not reported",
    "guard": "read-only guard: the same one path as the two slices before, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), not touched by the builder, not restored; commit guard clean. The first merge of stage-1-build hit a DECISIONS.md conflict because the sparse copy lacked .gitattributes (the log driver unused); aborted, .gitattributes added to the sparse set, merged cleanly.",
    "note": "attempt 2 slice 3 paused (58 builder minutes, 22:47 to 23:45): the parked cars are now the driving study's car ported into parkedcars.js (B-159, B-160; STYLES in data/street-dress.json), dry patch under each car, clear coat; five cars on the street. On build 34272f72761e both seeds: C5b O1, O4, O6 pass; O3 only the five cars' judge records (new model hashes); O5 grey spread passes the ruled bar (about 0.166 of 0.1609), grey structure 0.1123 to 0.1161 of 0.1156 over six readings, one pass in six: rain streaks placed by Math.random and moved by real frame time (B-161 to B-163); mended on a scratch copy it reads 0.1149 both seeds, the mend owed next slice with A1 and C5 reruns. A1 O2, O10, A4-O4, A4a-O1 pass; C5 O1 to O5, O7 pass on e7abf140de69 (one commit earlier). Not read: the Saltline notes, F01 HANDOFF.md, N09-13."
+  },
+  {
+   "run": "hb-20261214-2345-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T23:45+01:00",
+   "end": "2026-12-15T00:40+01:00",
+   "minutes": -1325,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 27.9 + one slice 4.8 < 95; reading 23% at 2026-12-14T22:14+01:00 + 1.37 Fable builder hours x f 3.6 (measured, the newest of 2 intervals))",
+   "status": "paused",
+   "checkpoint": "60a738964",
+   "builder_tokens": 385325,
+   "builder_ms": 3190821,
+   "builder_tokens_split": {
+    "fresh_input": 228,
+    "cache_read": 28714765,
+    "cache_write": 1078349,
+    "output": 184354
+   },
+   "session_tokens": {
+    "fresh_input": 146,
+    "cache_read": 8675918,
+    "cache_write": 134755,
+    "output": 33518
+   },
+   "session_ms": "not reported",
+   "guard": "read-only guard: the same one path as the slices before, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), not touched by the builder, not restored; commit guard clean",
+   "note": "attempt 2 slice 4 paused, the attempt's last slice (slices_left 0, so the verifier checks it next): rain streaks and gulls placed from seeds in data and drawn frames timed by the game clock on the stepped clock (B-164), so C5b-O5 reads the same every run; rain rebuilt as 5.12.4's instanced streaks with numbers in data (B-165, B-166; preset rain counts now 4,500, 7,200, 9,000, C7's to prove). On build 5a6ad15a8ec4 both seeds: C5b O1, O4, O6 pass; O5 grey structure 0.1126 of 0.1156, both seeds, identical twice (spread, bright structure and set-offs pass); O2 and O3 judge owed (O3 only the five cars' records); A1 O2, O10 alone pass; C5 O1 to O5, O7 pass; A4-O4, A4a-O1 pass. Not flagged; B-167 offers for the verifier that one stop moved this street's structure 0.1111 to 0.1141, so a pin-scaled bar would read about 0.1126 (the builder's arithmetic, not a measurement). Figures' idle phase still from Math.random (rig.js, figures.js)."
   }
  ],
  "reviews": [
@@ -3363,7 +3393,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "C5b attempt 2 slice 3 paused at 23:45 by hb-20261214-2246-build; nothing in hand"
+  "note": "C5b attempt 2 slice 4 paused at 00:39 by hb-20261214-2345-build, slices run out; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
