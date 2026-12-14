@@ -394,7 +394,7 @@ Routes: P S R.
 ### C7b The rest of the Hook and its traffic
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 4.1.2 4.1.3 GD-01 FIT-G1 4.2.2 4.3.6 4.5.1 1.2.5.
-Reads: 4.1.1 4.1.5 4.2.1; data/map.json, vehicles.json, data/map.json's road graph (crossing lengths recomputed from it at C7b), data/line-situations.json.
+Reads: 4.1.1 4.1.5 4.2.1; data/map.json (its road graph; crossing lengths recomputed from it at C7b), vehicles.json, data/line-situations.json.
 Proves: S02's way to the chapel.
 Finish: the way from the office to the chapel driven among traffic; the crossings timed against GD-01's provisional bands (ferry landing to the north road: 60 to 100 s by car, 3 to 5 real minutes on foot, BLUEPRINT-04 GD-01); other drivers always brake for people.
 Routes: H P S.
@@ -404,7 +404,7 @@ Routes: H P S.
 Builds: 1.2.7 GV-03 CS-32 1.6.3 2.7.1 2.7.2 2.7.7 FIT-G8 3.2.2 3.4.1 FIT-G7 5.8.3 6.2.4 6.9 RT2-20 D26 INV-02 INV-06 INV-12 G20 R10 data/paper-map.svg verb:horn verb:take verb:give verb:buy DRV-REP.
 Reads: 1.2.1 3.4.3 6.2.1; data/fares.json, places.json.
 Proves: the fare of the stage-1 story the advisor names (no story named yet; the lane proposes none).
-Finish: the fare taken by landmark, driven, paid and booked; every fare prices inside the £2.50 to £3.50 band (his ruling of 24 Nov; data/fares.json rules.pay carries the band); money changes only by recorded flows, each with a source deed; the Money page says it in words (6.2.4). The money invariant counts from here.
+Finish: the fare taken by landmark, driven, paid and booked; every fare prices inside the £2.50 to £3.50 band (his ruling of 24 Nov; to carry the band, the builder changes data/fares.json rules.pay); money changes only by recorded flows, each with a source deed; the Money page says it in words (6.2.4). The money invariant counts from here.
 Routes: H P S R. Records: cash as a thing and money flows (R10); save bump.
 
 ### C8b The radio set and the telephone
@@ -417,7 +417,7 @@ Routes: H P S.
 
 ### C9 The watch, the clocks and dusk
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
-Builds: S02 4.7 6.1.5 INV-29.
+Builds: 4.7 6.1.5 INV-29.
 Reads: 7.13 CLK-06 5.4.1.
 Proves: S02's watch, the clocks, dusk and the greeting lines.
 Finish: the watch and every clock agree with the game clock; dusk falls at its data hour; no greeting names the wrong time of day.
@@ -433,7 +433,7 @@ Routes: all.
 
 ### C11 The coat and the drawer
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: S04 L2 1.1.4 CS-16 1.4.4 1.6.6 1.6.9 1.6.10 INV-27 G11 G13 verb:put verb:carry verb:coat G18.
+Builds: S04 S02 L2 1.1.4 CS-16 1.4.4 1.6.6 1.6.9 1.6.10 INV-27 G11 G13 verb:put verb:carry verb:coat G18.
 Reads: FOUNDATION B.1; 2.9.1 3.5.7; data/tune.json, data/places.json, data/map.json.
 Proves: S04 whole; S02 whole.
 Finish: S04 whole on each answer twice; S02 whole twice; the coat, the drawer and the two things each in one place with an owner, moved only by a seen act.
@@ -452,7 +452,7 @@ Routes: none.
 Builds: 2.6.1 2.6.2 FIT-G5 INV-04 G03 G15 G16 R13 verb:manners.
 Reads: G12 2.2.3 R01; data/police.json.
 Proves: N05 branch 1.
-Finish: the constable walks his beat by routine, challenges on what he saw and weighs the claim; the beat's gaps pass against data/police.json beat_constable door_in_sight_m 10 (Mickey's door in sight within 10 m of Quay Street's foot on the quay road; at 6 m the gap is 122 s against 120): every gap 240 s or less for the single constable and 120 s or less with the second constable; Frank is searched and loses the envelope; a lead opens.
+Finish: the constable walks his beat by routine, challenges on what he saw and weighs the claim; the beat's gaps pass against the chosen sight rule, which the builder records as door_in_sight_m 10 in data/police.json beat_constable (Mickey's door in sight within 10 m of Quay Street's foot on the quay road; at 6 m the gap is 122 s against 120): Mickey's door 240 s single, 120 s with the second constable; the yards' lane and the landing 450 s single, 240 s with the second constable; Frank is searched and loses the envelope; a lead opens.
 Routes: all.
 
 ### C14 Chase and search

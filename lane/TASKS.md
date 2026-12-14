@@ -8,5 +8,9 @@
 6. [done] Apply C12, C13 and C14 mends and answers (C12 Finish and Reads, R15 text, C13 Finish and FIT-G5 chosen sight rule, C14 Finish, BLUEPRINT-01 1.5.2 Standard). Check: grep shows the new text; unsourced 240 s claim absent.
 7. [done] Check COVERAGE-1.csv rows for changed claims. Check: S02 row moved to C11; cover_check 0 failures.
 8. [done] Check BUILD-METHOD step table and build/STATE.json shares and hours. Check: no share or hour moved; step table 61 rows sum 100.0; STATE share sum 100.0; both untouched.
-9. [done] Verify every quoted old string found exactly once and only allowed paths changed. Check: 24 scripted replacements each count 1 plus the S02 row; git status shows only allowed paths and lane/.
+9. [done] Verify every quoted old string found exactly once and only allowed paths changed. Check: 23 scripted replacements each count 1 plus the S02 row; git status shows only allowed paths and lane/.
 10. [done] Write lane/REPORT.md with table, checks and diff stat; commit. Check: commit made, report stat matches.
+11. [done] Fix round 1 MUST 1: correct gap limits in C13 Finish and FIT-G5 (Mickey's door 240/120; yards' lane and landing 450/240). Check: grep shows new text; old 'every gap 240 s' text absent.
+12. [done] Fix round 1 MUST 2: move S02 from C9 Builds to C11 Builds; rerun cover_check and order_check. Check: both 0 failures.
+13. [done] Fix round 1 MUST 3: word door_in_sight_m 10 as a builder instruction in C13 Finish and FIT-G5. Check: grep shows new text.
+14. [done] Fix round 1 NOTEs 4 to 7: cite sight_checks figures, agree replacement count, word C8 rules.pay as builder change, merge C7b Reads entry, update HANDOFF and REPORT. Check: grep and diff stat.
