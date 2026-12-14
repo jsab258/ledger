@@ -39,6 +39,20 @@ FLASH_VARS = ("ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic ANTHROPIC_A
               "ANTHROPIC_MODEL=deepseek-flash ANTHROPIC_SMALL_FAST_MODEL=deepseek-flash "
               "ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash")
 NO_TOKENS_DOLLARS = 1.0   # as flash_cost.py: a slice with no token counts is booked at US$1.00, the safe side
+
+
+def measured_rate(spend):
+    """US$ a minute over the last 50 reported worker slices (no flat bookings); 0.01 when there are none."""
+    xs = []
+    for f in reversed(spend.get("firings", [])):
+        for j in f.get("jobs", []):
+            d, m = float(j.get("dollars") or 0), float(j.get("minutes") or 0)
+            if m >= 2 and 0 < d and abs(d - NO_TOKENS_DOLLARS) > 1e-9:
+                xs.append(d / m)
+        if len(xs) >= 50:
+            break
+    xs.sort()
+    return xs[len(xs) // 2] if xs else 0.01
 MAX_FILE = 1_000_000      # bytes, any file a job commits (frames: 500 KB, JPEG, under lane/frames/)
 MAX_FRAME = 500_000
 MAX_TOTAL = 30_000_000
@@ -752,6 +766,8 @@ def end(a):
                                             iso(dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH)) if os.path.exists(x) else iso(t))
             t_end = dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH) if os.path.exists(x) else t
             minutes = round((t_end - ts(s0)).total_seconds() / 60, 1)
+            if tokens == "not reported":  # 14 Dec: flat US$1 bookings overstated the spend by about US$4 against his real balance;
+                dollars = round(max(0.02, measured_rate(spend) * minutes), 4)  # book the measured cost a minute instead
             status, note = handoff_status(d)
             frames_changed = bool(git(d, "status", "--porcelain", "--", "lane/frames", check=False).stdout.strip()) or \
                 bool(git(d, "diff", "--name-only", w["head"], "HEAD", "--", "lane/frames", check=False).stdout.strip())

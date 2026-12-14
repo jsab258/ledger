@@ -9,11 +9,11 @@
  "lane_rate_why": "measured 12 Dec 11:55: readings 87% at 16:14 and 90% at 08:13 (11 Dec to 12 Dec) against about 12 lane session hours, advisor included: about 0.25 a lane hour; 0.3 kept as the margin. The guessed 1.0 stopped the lane at 11:40 with the week at 90%.",
  "reading_max_hours": 30,
  "deepseek": {
-  "credit": 21.0,
-  "credit_at": "2026-12-11T13:58:00+01:00",
+  "credit": 11.81,
+  "credit_at": "2026-12-14T08:51:00+01:00",
   "warn_left": 3,
   "stop_left": 1,
-  "source": "his words, 11 Dec 13:58: 'I have $21 credit remaining. let me know if we get close and I need to top up'",
+  "source": "his reading, 14 Dec 08:51: 'I actually have 11.81 left' (the lane had booked about US$4 too much: flat US$1 for rounds with no token counts)",
   "why": "his answer 14 Dec 08:13: warn at US$3 left; the lane stops at US$1 so no round dies mid-slice when the credit runs out"
  },
  "workers": 4,
