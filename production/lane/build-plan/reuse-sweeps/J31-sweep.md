@@ -1,6 +1,6 @@
 # Reuse sweep: C1, C1b, C2, C2b, C2c, C3, C4, C7b, C8, C8b
 
-Read-only sweep of HEAD (origin/stage-1-build plus the lane's own commit). Every path below exists in HEAD and was checked with `git cat-file -e HEAD:<path>`. Steps swept: 10. Steps with findings: 10 (sure or likely in 10, worth a look in 10). Entries written: `production/lane/build-plan/reuse-sweeps/J31-entries.json`.
+Read-only sweep of HEAD (origin/stage-1-build plus the lane's own commit). Every repository path named as earlier work in this sweep and every path in the entries file exists in HEAD and was checked with `git cat-file -e HEAD:<path>`; quoted Reads lines keep the blocks' own short forms. Steps swept: 10. Steps with findings: 10 (sure or likely in 10, worth a look in 5 steps: C1, C1b, C2b, C4, C7b). Entries written: `production/lane/build-plan/reuse-sweeps/J31-entries.json`.
 
 ## Summary (most costly miss first)
 
@@ -8,7 +8,7 @@ Read-only sweep of HEAD (origin/stage-1-build plus the lane's own commit). Every
 2. C3 (act menu): the town code's typed-text router, response validator, content rule and AI notice (`ledger/Assets/Scripts/Core/IntentRouter.cs`, `ContentRule.cs`, `ContentWords.cs`, `AiNotice.cs`), the content gate tool and the brain harness with its RT-14 reader tags are named by no block. Sure.
 3. C2b, C2c, C8b (sound and telephone): the cloud week's 97-file sound build with its small-speaker radio filter, through-wall voices and phone box set (`production/cloud-week/sound/`) and the town code's acoustics and phone rules (`ledger/Assets/Scripts/Core/Acoustics.cs`, `Phones.cs`) are named by no block. Likely.
 4. C1, C1b (crowd, bodies and faces): the ambient line cooldown rules and 30-minute walk check (`production/cloud-week/lines/`), the population and occupancy rules (`Population.cs`, `Occupancy.cs`), the body and wardrobe rules (`Physique.cs`, `Wardrobe.cs`, `BodyArchetype.cs`) and the idle and clone-perception research notes are not named. Likely.
-5. C2, C4, C8 (walk-round, Ledger, fares): Sheila's walk-round in `DayOne.cs` and paper scene 01, the frozen S01 drivers, the game's existing Ledger screen and the economy run's weekly flow audit are not named. Likely.
+5. C2, C4, C8 (walk-round, Ledger, fares): Sheila's walk-round in `DayOne.cs` and paper scene 01, the frozen S01 drivers, the game's existing Ledger screen and fares code and the economy run's weekly flow audit are not named. Likely.
 
 ---
 
@@ -140,9 +140,9 @@ Finding C4-1 (likely)
 Finding C4-2 (likely)
 - Must make: the Ledger's four stage 1 pages (Open, People, Day book, Money in words), every line traced to a deed Frank saw, heard, did or was told of with the cause said (6.2.1 to 6.2.4).
 - Earlier work: src/ledger.js, src/ledger_screen.js, src/game/ledgerx.js, src/money.js, src/game/pieces/money.js.
-- Holds: `src/ledger.js` books each act by basis (saw, heard, did, was told), tracks names and beliefs and opens entries; `src/ledger_screen.js` already draws the four parts People, Day book, Open and Money, with page keys and a letter jump; `src/game/ledgerx.js` opens letters and papers and records signs he was shown; `src/money.js` and `pieces/money.js` record every pound as a flow and render money in words.
+- Holds: `src/ledger.js` books each act by basis (saw, heard, did, was told), tracks names and beliefs and opens entries; `src/ledger_screen.js` already draws the four parts People, Day book, Open and Money, with page keys and a letter jump; `src/game/ledgerx.js` opens letters and papers and records signs he was shown; `src/money.js` and `src/game/pieces/money.js` record every pound as a flow and render money in words.
 - Named by the block? No. Reads line: "6.1.1 6.1.2 6.2.4 R22; data/ledger-texts.json." The files are in the game, visible to the builder; the block should stop a second Ledger being built.
-- Add to block: extend src/ledger.js and src/ledger_screen.js for the four stage 1 pages, and use src/money.js's flows and words for the Money page; add the ledger-line trace against the existing basis fields.
+- Add to block: extend the existing src/ledger.js and src/ledger_screen.js for the four stage 1 pages rather than building a second Ledger, and use src/money.js's flows and words for the Money page; add the ledger-line trace against the existing basis fields.
 
 Finding C4-3 (worth a look)
 - Must make: every line traces to what Frank saw, heard, did or was told of, the cause said.
@@ -185,7 +185,7 @@ Finding C8-1 (likely)
 - Holds: a 13-week weekly money model with four play styles, 300 seeded runs each, and a flows audit at each week's end (book plus tin plus pocket plus loans out); the pass 4b files apply the 24 Nov tariff (60p plus 80p a mile, a quarter more at night and on Sunday) and hold the corrected figures; the deterministic run records "the flows balance every week in every run". Note that `economy_run.py` still carries the older 80p plus 1.10 a mile constants at its top, while pass 4b and data/fares.json hold the ruling.
 - Named by the block? No. Reads line: "1.2.1 3.4.3 6.2.1; data/fares.json, places.json." Add to block: use the economy pass 4b figures for the fare band check and the weekly flows audit as the model for C8's money invariant; take the tariff from data/fares.json, not economy_run.py's old constants.
 
-Finding C8-2 (worth a look)
+Finding C8-2 (likely)
 - Must make: the fare taken by landmark, driven, paid and booked, with the wrinkles and no ride repeated (FIT-G7), and the paper map read.
 - Earlier work: src/fares.js, src/game/fares.js, src/money.js, data/lines/directions.json, production/lane/writing/stage1/drafts/routes-stage1.json.
 - Holds: `src/game/fares.js` already implements fares with stories, seven wrinkles, the offer log with no repeat in a week, Pauline's landmark way and the pickup, carrying and drop-off states; `src/fares.js` holds the prototype cab's radio offer, pickup spots and destinations; data/lines/directions.json holds 163 landmark direction lines; the writing draft holds the stage 1 route lines.

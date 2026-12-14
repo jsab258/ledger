@@ -1,11 +1,9 @@
 status: done
 
-What was done: the reuse sweep for all ten steps C1 C1b C2 C2b C2c C3 C4 C7b C8 C8b is written to production/lane/build-plan/reuse-sweeps/J31-sweep.md, with 20 entries in production/lane/build-plan/reuse-sweeps/J31-entries.json. All ten steps had findings (6 sure findings and 15 likely findings across the steps, plus 6 worth-a-look notes); none had nothing found.
+What was done: fixed Claude check 1 on the reuse sweep for all ten steps C1 C1b C2 C2b C2c C3 C4 C7b C8 C8b in production/lane/build-plan/reuse-sweeps/J31-sweep.md and J31-entries.json. Corrected the worth-a-look count to 5 steps (C1, C1b, C2b, C4, C7b) in the sweep and lane/REPORT.md; replaced the shorthand pieces/money.js path; checked every repository path named as earlier work in the sweep and every path in the entries file with git cat-file -e HEAD:<path>, and the sweep says exactly that; promoted C8-2 to likely with its own entry C8-FARES-CODE; set LEDGER-GAME-CODE serves to C4; strengthened C4-2's instruction to extend the existing Ledger.
 
-What is next: nothing for this job; slice 2 is not needed. The advisor can merge the swept lines and entries into EARLIER-WORK.json.
+What is next: nothing for this job; the advisor can merge the swept lines and entries into EARLIER-WORK.json.
 
 Files that matter: production/lane/build-plan/reuse-sweeps/J31-sweep.md, production/lane/build-plan/reuse-sweeps/J31-entries.json, lane/REPORT.md.
 
-Checks run and results: every entry path checked with git cat-file -e HEAD:<path>, all 67 path checks passed (66 of 67 files on disk, ledger/Assets/Resources/router-examples.json only in HEAD because of sparse checkout); JSON parsed; 20 ids unique and none in EARLIER-WORK.json; every step covered by entries; no em dashes in the sweep; sizes 30 KB and 9 KB. Both files committed in 06abbc712 (later lane commits only correct this hand-off).
-
-Most costly misses: C7b traffic (tools/lane/traffic model and goldens, Quay Run traffic.js and signals.js, Core Traffic.cs); C3 typed talk (Core IntentRouter, ContentRule, ContentWords, AiNotice, tools/content-gate.py, brain harness); C2b C2c C8b sound and telephone (cloud-week sound build and Core Acoustics.cs and Phones.cs).
+Checks run and results: all 117 repository path tokens in the sweep checked (all exist except the blocks' quoted short forms and the git ref origin/stage-1-build); all 71 unique paths in 21 entries exist in HEAD (70 on disk, router-examples.json in HEAD only); JSON parses; 21 ids unique and none in EARLIER-WORK.json; all 10 steps swept and served; 6 sure, 16 likely, 5 worth a look findings; no em dashes; sweep 30 KB, entries 9 KB.

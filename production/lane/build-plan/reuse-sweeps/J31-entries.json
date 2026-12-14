@@ -262,7 +262,21 @@
     "src/game/pieces/money.js"
    ],
    "serves": [
-    "C4",
+    "C4"
+   ],
+   "floor": []
+  },
+  {
+   "id": "C8-FARES-CODE",
+   "what": "The game's existing fares and landmark code: offers with stories, seven wrinkles, a no-repeat offer log and Pauline's landmark way, the prototype cab's offers and pickup spots, and the landmark direction lines and stage 1 route draft.",
+   "where": [
+    "src/fares.js",
+    "src/game/fares.js",
+    "src/money.js",
+    "data/lines/directions.json",
+    "production/lane/writing/stage1/drafts/routes-stage1.json"
+   ],
+   "serves": [
     "C8"
    ],
    "floor": []
