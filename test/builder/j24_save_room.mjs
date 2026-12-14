@@ -67,6 +67,16 @@ function initStore(entries) {
   writeFileSync(p, `try{if(!sessionStorage.getItem('j24.put')){const e=${JSON.stringify(entries)};for(const k in e)localStorage.setItem(k,e[k]);sessionStorage.setItem('j24.put','1');}}catch(e){}`);
   return p;
 }
+const recOf = (g) =>
+  g.page.evaluate(() => {
+    const P = window.LEDGER.G.people.sheila;
+    if (!P) return null;
+    return {
+      space: P.space, x: P.x, z: P.z, ang: P.ang, goalKey: P.goalKey, route: P.route, moving: P.moving, state: P.state,
+      mapRoom: P.mapRoom === undefined ? null : P.mapRoom, hasMapBack: P.mapBack !== undefined,
+    };
+  });
+const townPart = (r) => r && { space: r.space, x: r.x, z: r.z, ang: r.ang, goalKey: r.goalKey, route: r.route, moving: r.moving, state: r.state };
 const r2 = (v) => (typeof v === 'number' ? +v.toFixed(2) : v);
 const shOf = (s) => {
   const p = (s && s.people && s.people.sheila) || null;
@@ -82,6 +92,7 @@ try {
   await walk(g.door, { seed });
   // She is in the town's prototype frame at the door, before Frank goes in.
   before = shOf(await snap(g));
+  const beforeRec = await recOf(g);
   await press(g, 'KeyE');
   let inOffice = false;
   for (let n = 0; n < 120 && !inOffice; n++) {
@@ -148,14 +159,17 @@ try {
     }
   }
   const after = shOf(await snap(g));
+  const afterRec = await recOf(g);
   const near = !!(before && after && after.space === before.space && Math.hypot(after.x - before.x, after.y - before.y) <= 0.05);
-  check('once Frank is out, Sheila is back in the town\'s prototype frame exactly as before he went in', leavePrompt && outSteps !== null && near, { leavePrompt, promptsText, outSteps, before, after, inside: preSave });
+  const sameRecord = !!beforeRec && !!afterRec && JSON.stringify(townPart(afterRec)) === JSON.stringify(townPart(beforeRec)) && afterRec.mapRoom === null && !afterRec.hasMapBack;
+  check('once Frank is out, Sheila is back in the town\'s prototype frame exactly as before he went in', leavePrompt && outSteps !== null && near && sameRecord, { leavePrompt, promptsText, outSteps, before, after, beforeRec: townPart(beforeRec), afterRec, inside: preSave });
 
   // An hour on: she stays in the town's frame, not stranded in the map room.
   await tick(g, 7200);
   const hour = shOf(await snap(g));
+  const hourRec = await recOf(g);
   const stranded = hr => !!hr && hr.space === 'mickeys_office';
-  check('an hour on, Sheila is still in the town\'s frame and not left in the map room', !!hour && !stranded(hour) && hour.space !== 'off', { before, after, hour, errors: g.errors.slice(0, 3) });
+  check('an hour on, Sheila is still in the town\'s frame and not left in the map room', !!hour && !stranded(hour) && hour.space !== 'off' && hourRec.mapRoom === null, { before, after, hour, mapRoom: hourRec.mapRoom, errors: g.errors.slice(0, 3) });
   check('no page error', g.errors.length === 0, g.errors.slice(0, 3));
 } catch (e) {
   check('the run did not throw', false, String((e && e.message) || e).slice(0, 200));
