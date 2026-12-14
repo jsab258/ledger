@@ -462,7 +462,7 @@ export function dressStreet(c) {
       const name = sp.name.replace(/^the /, '').toUpperCase(), sub = sp.use.replace(/_/g, ' ').toUpperCase();
       const bare = (v) => v.replace(/[^A-Z]/g, '');
       aBoard(B, x, y, z, yaw, hex('#d9d4c2'));
-      lettering.push([boardFaces(x, y, z, yaw), textTex(bare(name).includes(bare(sub)) ? [name] : [name, sub], { bg: '#e4dfcd', fg: '#1f2326', w: 256, h: 384, font: 'serif' }), 'A board ' + sp.id, { side: THREE.DoubleSide }]);
+      lettering.push([boardFaces(x, y, z, yaw), textTex(bare(name).includes(bare(sub)) ? [name] : [name, ...sub.split(' ')], { bg: '#e4dfcd', fg: '#1f2326', w: 256, h: 384, font: 'serif' }), 'A board ' + sp.id, { side: THREE.DoubleSide }]);
     }
   }
   // television aerials on the built houses' stacks: a share of them, all turned to the one transmitter

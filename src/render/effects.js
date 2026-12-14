@@ -69,8 +69,8 @@ const SPELL_SUN = lookNum('look.spell_sun_rgb'),
   SPELL_SKY_GAIN = lookNum('look.spell_sky_gain'),
   SPELL_CLOUD = lookNum('look.spell_cloud'),
   SPELL_BANK = lookNum('look.spell_bank'),
-  // the share of the horizon's tone the water and the wet ground mirror outside a spell: the sky's own share (its
-  // shader draws the horizon at 0.92 of that tone), so the far sea meets the sky
+  // the share of the horizon's tone the water and the wet ground mirror outside a spell (the sky's shader draws its
+  // own horizon at 0.92 of that tone; the row's src says why it holds less)
   MIRROR_HOR = lookNum('look.mirror_horizon_share'),
   CLOUD_SHADE = lookNum('look.spell_cloud_shade'),
   SHADOW_PX = lookNum('look.shadow_map_px'),
