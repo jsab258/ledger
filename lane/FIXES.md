@@ -1,34 +1,47 @@
 # J18: the plans of B5 to B9, mended before they are built
 
-Written 14 December 2026 by the Flash lane (job J18, slice 1), from a read of stage-1-build's tree at commit
-fcf703bac, from stage-1-build. Nothing in this file changes a plan, a part, data or a test. Every mend below is a
-proposal, quoted against the words it replaces or naming the exact test or data change, with the file and the step.
+Written 14 December 2026 by the Flash lane (job J18; slice 1's read, slice 2's fix round after Claude's check of
+14 December), from a read of stage-1-build's tree at commit fcf703bac, from stage-1-build. Nothing in this file
+changes a plan, a part, data or a test. Every mend below is a proposal, quoted against the words it replaces or
+naming the exact test or data change, with the file and the step. Every question is for the advisor, with a
+recommendation marked; where a mend would need a design decision it is a question instead. The fix round answered
+every MUST point of the check: the counts follow one rule, the bot-gap carve-outs are gone, the invented sound
+records and data shapes are questions, and each block whose items overlap is given one merged Finish line at the
+end.
 
 Sources read: the seven blocks B5, B6, B7, B8, B8b, B8c and B9 in production/lane/build-plan/STAGE-1-PROMPT.md;
 COVERAGE-1.csv rows for those steps; part.py's blueprint texts (BLUEPRINT-01, 02, 06, 09); the combat blueprint
 (COMBAT-SYSTEM.md, GUNFIGHT-RULES-2026-12.md, COVER-PENETRATION-2026-12.md, SIM/results.json and SIM/README.md);
-data/verbs.json, data/sounds.json, data/tune.json, data/cover.json, data/map.json and data/schemas.json; the frozen
-harness; J08a's pre-check (origin/flash-lane/J08a lane/PRECHECK.md and .csv); and J13's FIXES.md with R11's review
-for the method. There are no test/oracles/B5 to B9 folders on this tree (test/oracles holds A1 to A6, C5 and C6), so
-none of these mends is already covered by an oracle. Where a mend needs a decision that is the advisor's, it is
-written as a question, with a recommendation.
+the combat simulator's code (production/lane/blueprint/combat/SIM/combat_sim.py); BUILD-METHOD
+(production/lane/build-plan/BUILD-METHOD.md); the his-page skill (.claude/skills/his-page/SKILL.md) and the
+approval page's items home (production/approvals/needs-you/items.json); the C5 oracles (test/oracles/C5/, among
+them o4-no-black-frame-s01.mjs and c5lib.mjs) and src/render/grime.js; data/verbs.json, data/sounds.json,
+data/tune.json, data/cover.json, data/map.json, data/schemas.json and data/ui-text.json; the frozen harness
+(harness/reads/reads.js); J08a's pre-check (origin/flash-lane/J08a lane/PRECHECK.md and .csv); and J13's FIXES.md
+with R11's review for the method. There are no test/oracles/B5 to B9 folders on this tree (test/oracles holds A1 to
+A6, C5 and C6), so none of these mends is already covered by an oracle.
 
 ## Counts
 
 | Step | Problems | Mends proposed | Questions for the advisor | From J08a |
 |---|---|---|---|---|
-| B5 The fight ring | 3 | 3 | 1 | 2 |
-| B6 Sight and sound | 4 | 4 | 0 | 1 |
+| B5 The fight ring | 3 | 1 | 2 | 2 |
+| B6 Sight and sound | 2 | 1 | 1 | 1 |
 | B7 The stealth yard | 3 | 2 | 1 | 1 |
-| B8 The player's gun | 7 | 6 | 1 | 4 |
-| B8b Armed men and cover | 4 | 4 | 1 | 1 |
+| B8 The player's gun | 6 | 2 | 4 | 4 |
+| B8b Armed men and cover | 4 | 2 | 2 | 1 |
 | B8c Crews, flanks and the hunt | 1 | 1 | 0 | 0 |
-| B9 The labs page | 6 | 4 | 2 | 2 |
-| All seven | 28 | 24 | 6 | 11 |
+| B9 The labs page | 6 | 3 | 3 | 2 |
+| All seven | 25 | 12 | 13 | 11 |
 
-"From J08a" counts the J08a rows that still stand on this tree under the step they belong to (J08a's B7 row asking
-for 6.11.5's remaining lines is covered in B6 item 1, where 6.11.5's move is mended). The remaining problems are new
-on this tree or are the numeric drift of the 8 December simulator remake.
+One rule: each numbered problem is counted once, as a mend when its answer is exact replacement text or a named test
+or data change, and as a question when it needs the advisor's decision. In every row mends plus questions equal
+problems. One question can bind three steps (the 5-point bar and 6.11.1's bot gap, written once as B5 item 3) and the
+B6 and B8 problems it answers are not separate entries. "From J08a" counts the pre-check rows that still stand on
+this tree: B5 two (the win basis and the roster), B6 one (the drills), B7 one (the car tail), B8 four (the reload
+stage, the shot bands, the 15 m rows and the case list), B8b one (2,000 against 200), B9 two (9.9 and the cross-lab
+sweep), B8c none. The CS-12 half of B6 item 1 is new on this tree. The remaining problems are the numeric drift of the
+8 December simulator remake or are new here.
 
 ---
 
@@ -143,17 +156,23 @@ TEMPERS is an opponent style, not a drill. Separately, 6.11.4 Standard says "whe
 the results are set beside results.json's", but neither 6.11.4 nor B5 says which results.json scenario belongs to
 which drill, and results.json has no opponent-temper axis: its rows are player styles (`1v1 fists patient`,
 `1v1 fists masher`, `2v1 fists patient`, `2v1 fists street`, ...) against default foes. B5 Finish asks for "careful
-and masher bots, 2,000 runs a drill and temper", which is 12 bot-and-temper combinations a drill, while results.json
-has one row a scenario. An oracle cannot pick the bar from the plan as written.
+and masher bots, 2,000 runs a drill and temper"; read with 6.11.4's "careful or a wild opponent, read from temper",
+that is two bot styles and two tempers, four runs of 2,000 at each of six drills (24 runs), but the plan states
+neither the pairing nor the count, while results.json has one row a scenario. An oracle cannot pick the bar from the
+plan as written.
 
 **Evidence.** STAGE-1-PROMPT B5 Builds: "LAB-RING-1V1 LAB-RING-2V1 LAB-RING-RON LAB-RING-KNIFE LAB-RING-TAKEDOWN
 LAB-RING-TEMPERS". BLUEPRINT-06 6.11.4 Drills: "Fists, guard, slip and counter. / One on one. / Two on one. / Two on
 two, with Ron. / A knife. / A takedown from behind." 6.11.4 also says "Each drill is played against a careful or a
 wild opponent, read from temper as in the town (CS-09)". COVERAGE-1.csv line 528 gives LAB-RING-TEMPERS parts "6.11.4
-CS-09" and note "careful or wild opponents"; line 511 gives 6.11.4 built at B5. results.json `scenarios` has 13 fight
-rows (1v1 fists patient, masher, street, runner, menace, kerbside, yard, bat masher, knife patient; 2v1 fists
-patient, masher, street, runner, menace, knife patient; 2v2 with Ron patient; 3v1 fists patient) and none named
-"careful" or "wild" except patient/masher styles.
+CS-09" and note "careful or wild opponents"; line 511 gives 6.11.4 built at B5. results.json `scenarios` has 25
+rows: `1v1 fists patient`, `1v1 fists masher`, `1v1 fists street`, `1v1 fists runner`, `1v1 fists menace`,
+`1v1 kerbside patient`, `1v1 yard at night, nobody about`, `1v1 Frank bat masher`, `1v1 Frank knife patient`,
+`1v1 vs knife man patient`, `1v1 Frank cosh patient`, `1v1 Frank bat vs knife man patient`, `1v1 menace with knife
+shown`, `1v1 fists, Frank finishes`, `1v1 fists, Frank finishes but heeds the cue`, `1v1 cosh, Frank finishes`,
+`1v1 cosh, Frank finishes but heeds the cue`, `2v1 fists patient`, `2v1 fists masher`, `2v1 fists street`,
+`2v1 fists runner`, `2v1 fists menace`, `2v1 Frank knife patient`, `2v2 with Ron patient` and `3v1 fists patient`.
+None is named "careful" or "wild" except patient/masher styles; `takedowns` holds `choke|careful` for the takedown.
 
 **Question for the advisor (recommended option first).** Which six drills and ids does B5 build, and which
 results.json row does each bot-and-temper run compare with?
@@ -171,44 +190,53 @@ results.json row does each bot-and-temper run compare with?
   counter" from 6.11.4's drill list, which changes 6.11.4's text.
 
 **Why.** The builder names files and drivers from Builds and 6.11.4; with two rosters the oracle for LAB-RING-FISTS
-has no coverage row and LAB-RING-TEMPERS has no definition in 6.11.4. With no mapping, each of the 12 bot-and-temper
-runs has no stated bar. J08a row 1 and row 2 both name this.
+has no coverage row and LAB-RING-TEMPERS has no definition in 6.11.4. With no mapping, each of the 24 bot-and-temper
+runs has no stated bar. J08a's B5 row 2 names the roster; its row 1 names the win basis.
 
-### 3. 6.11.1 lets a lab bot's gap below results.json stand, while B5's Finish and 6.11.4 make any gap over 5 points a finding
+### 3. The 5-point bar and 6.11.1's bot gap: one rule or an allowance (question for the advisor; binds B5, B6 and B8)
 
-**Problem.** 6.11.1 says: "Where the simulator's bots had none [reaction time and aim error], the lab's shares will
-run below results.json's by design, and that gap is logged as the bot's and not a fault in the rule." B5's Finish
-requires "decided fights within 5 points of results.json", and 6.11.4 Standard ends "A gap of more than 5 points
-(chosen 13c) is logged as a finding." Those cannot both bind the same run: a by-design bot gap under 6.11.1 is a
-finding under 6.11.4 and fails the Finish.
+**Problem.** Three steps' Finish lines and three chapter Standards make any gap of more than 5 points a finding, while
+6.11.1 says a gap caused by the lab bot's reaction time or aim error, where the simulator's bot had none, "is logged
+as the bot's and not a fault in the rule." The two rules cannot bind the same run: a by-design bot gap under 6.11.1
+is a finding under 6.11.4, 6.11.5 or 6.11.6 and fails the step's Finish. The three places are:
+- B5 Finish: "decided fights within 5 points of results.json"; 6.11.4 Standard: "A gap of more than 5 points (chosen
+  13c) is logged as a finding."
+- B6 Finish: "over 2,000 runs a scene the careful bot is within 5 points of CS-12"; 6.11.5 Standard: "A gap of more
+  than 5 points (chosen 13c) is a finding."
+- B8 Finish: "2,000 aimed shots a case within 5 points of the simulator"; 6.11.6 Standard: "Its hit shares sit within
+  5 points of the simulator's (chosen 13c), or the sway rows are retuned and logged."
 
 **Evidence.** BLUEPRINT-06 6.11.1, Lab bots bullet (lines 359 to 360): "Reaction time, first values (chosen
 7 Dec): 0.25 s for the careful and steady-aim bots and 0.20 s for the masher ... Aim error ... 0.5 degrees ... 1.5
 degrees", then "Where the simulator's bots had none, the lab's shares will run below results.json's by design, and
 that gap is logged as the bot's and not a fault in the rule." 6.11.4 Standard: "A gap of more than 5 points (chosen
-13c) is logged as a finding." STAGE-1-PROMPT B5 Finish: "decided fights within 5 points of results.json".
+13c) is logged as a finding." 6.11.5 Standard: "A gap of more than 5 points (chosen 13c) is a finding." 6.11.6
+Standard: "Its hit shares sit within 5 points of the simulator's (chosen 13c), or the sway rows are retuned and
+logged." STAGE-1-PROMPT B5 Finish: "decided fights within 5 points of results.json"; B6 Finish: "over 2,000 runs a
+scene the careful bot is within 5 points of CS-12"; B8 Finish: "2,000 aimed shots a case within 5 points of the
+simulator". The simulator's stealth approach has no reaction-time draw or aim error (combat_sim.py `approach`, lines
+720 to 794) and its gun table is a Gaussian aim spread with no reaction-time term (`gun_hit`, lines 852 to 865); the
+fight model does carry a reaction time for the struck man (`react`, line 310), so whether 6.11.1's "had none" holds
+for a fight row is the advisor's reading.
 
-**Mend, in BLUEPRINT-06 6.11.4 Standard,** replace:
+**Question for the advisor (recommended option first).** Which allowance, if any, does 6.11.1 give a lab bot whose
+simulator counterpart had no reaction time or aim error? The figure is the advisor's; this pre-read proposes none.
+- Recommended: one stated allowance, written once in 6.11.1's Lab bots bullet (for example in data/tune.json as a
+  single `lab.bot_gap_max_pct`, a first value). Where the simulator's bot had a reaction time or aim error, the
+  window stays 5 points; where it had none, the gap is logged and passes only up to that one figure. 6.11.4, 6.11.5
+  and 6.11.6 then read "within 5 points, or within 6.11.1's stated allowance where the simulator's bot had none", and
+  the three Finish lines keep 5 points with the same pointer. Cost: one number and one data row, and the oracle can
+  measure both cases.
+- Alternative: a wider window everywhere. Raise the bar to one stated wider percentage for every run and delete
+  6.11.1's exemption sentence. Simpler to write, but it weakens the check on the fight rows, where the simulator's
+  bot did carry reaction time and aim error.
+- Alternative: no allowance. Delete 6.11.1's "logged as the bot's and not a fault in the rule" sentence and keep 5
+  points everywhere; the lab bot's 0.25 s and 0.5 degrees must then be tuned until its shares meet the simulator's,
+  which may make the lab bot better than 6.11.1's chosen values.
 
-> A gap of more than 5 points (chosen 13c) is logged as a finding.
-
-with:
-
-> A gap of more than 5 points (chosen 13c) is logged as a finding, except a gap 6.11.1 makes the bot's own gap
-> where the simulator's bot carried no reaction time or aim error.
-
-**Mend, in STAGE-1-PROMPT B5 Finish,** replace:
-
-> decided fights within 5 points of results.json (careful two on one about 40% won, the masher under 10%; the
-> careful choke about 87%).
-
-with:
-
-> decided fights within 5 points of results.json (careful two on one about 40% won, the masher under 10%; the
-> careful choke about 87%), under 6.11.1's bot-gap rule where the simulator's bot had no reaction time or aim error.
-
-**Why.** One rule for the 5-point window across 6.11.1 and 6.11.4; without the carve-out the oracle must fail a
-build that follows 6.11.1's own bot values, or the builder must ignore 6.11.1's Reaction time bullet to pass.
+**Why.** One rule and one home for the allowance; without it the oracle must fail a build that follows 6.11.1's own
+bot values, or the builder must ignore 6.11.1's Reaction time bullet to pass. Until the advisor answers, no Finish
+line changes: the carve-out wording that the first draft proposed is withdrawn, and B6 and B8 carry no separate mend.
 
 ---
 
@@ -219,77 +247,39 @@ LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR; Reads FOUNDATION B.4, CS-12, data/
 lab-stealth; Finish both drills, 2,000 runs a scene within 5 points of CS-12, AX-11 light cue; Records the sight and
 sound map). No B6 oracle exists yet.
 
-### 1. B6's two drills belong to 6.11.5, which COVERAGE-1.csv and B7 build at B7 (J08a row 1)
+### 1. 6.11.5 and CS-12 are built at B7, while B6 builds the chapter's two drills and tests CS-12's shares (question for the advisor; J08a row 1)
 
 **Problem.** B6 builds LAB-STEALTH-LIGHTDARK and LAB-STEALTH-NOISYFLOOR, both under blueprint part 6.11.5, and its
-Finish requires "both drills whole". 6.11.5 is built at B7 (COVERAGE-1.csv line 512, built_in_step B7; B7 Builds
-6.11.5). B6 cannot run a chapter that does not exist until the next step; the builder either builds 6.11.5 early
-(taking B7's part) or stops.
+Finish requires "both drills whole" and a run "within 5 points of CS-12". 6.11.5 and CS-12 are built at B7 by both
+CS-12 coverage rows and by 6.11.5's row, and B7 Builds names both. B6 cannot run a chapter or a rule that does not
+exist until the next step; heading 4 says "a part built later is read for its standard only". The builder either
+builds 6.11.5 and CS-12 early (taking B7's parts) or stops.
 
-**Evidence.** STAGE-1-PROMPT B6 Builds: "LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR". COVERAGE-1.csv line 529:
-"LAB-STEALTH-LIGHTDARK,lab drill,B6,...,6.11.5 1.4.2 2.2.3"; line 530: "LAB-STEALTH-NOISYFLOOR,lab drill,B6,...,
-6.11.5 1.4.3 2.2.4"; line 512: "6.11.5,blueprint part,B7,lab-stealth,...,6.11.5,BLUEPRINT-06-interface". STAGE-1-PROMPT
-B7 Builds: "1.1.5 1.1.6 1.2.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL ...".
+**Evidence.** STAGE-1-PROMPT B6 Builds: "1.4.2 1.4.3 2.2.3 2.2.4 G12 LAB-STEALTH-LIGHTDARK
+LAB-STEALTH-NOISYFLOOR." COVERAGE-1.csv line 529: "LAB-STEALTH-LIGHTDARK,lab drill,B6,...,6.11.5 1.4.2 2.2.3"; line
+530: "LAB-STEALTH-NOISYFLOOR,lab drill,B6,...,6.11.5 1.4.3 2.2.4"; line 512: "6.11.5,blueprint part,B7,lab-stealth,
+...,6.11.5,BLUEPRINT-06-interface"; line 79: "CS-12,blueprint part,B7,lab-stealth,..."; line 338: "CS-12,combat
+part,B7,lab-stealth,...". STAGE-1-PROMPT B7 Builds: "1.1.5 1.1.6 1.2.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5
+LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL ...". B6 Reads: "FOUNDATION B.4; CS-12; ...".
 
-**Mend.**
-- In COVERAGE-1.csv line 512, change `6.11.5,blueprint part,B7,lab-stealth,test/oracles/B7/,test/drivers/lab-stealth/`
-  to `6.11.5,blueprint part,B6,lab-stealth,test/oracles/B6/,test/drivers/lab-stealth/` (the oracle folder and driver
-  follow built_in_step; the row's check_id becomes `B6:lab-stealth:6.11.5`). If the verifier prefers the chapter's
-  two B7 drills to keep their B7 rows, those two rows (lines 531 and 532) stay at B7 unchanged.
-- In STAGE-1-PROMPT B6 Builds, replace:
+**Question for the advisor (recommended option first).** Which way does the roster move?
+- Recommended: move 6.11.5 and CS-12 to B6, so B6 builds what its Finish already tests. Cost: B6 also builds the
+  stealth yard chapter and CS-12, so its share and hours (1.7; 0.9 to 1.4 h in the step table) must rise; B7 keeps
+  1.1.5, 1.1.6, 1.2.6, CS-28, 1.4.1 and 1.6.11 and adds its glance and foot-tail drills to the lab B6 built, so its
+  share and hours (1.3; 0.7 to 1.1 h) fall; the build order is unchanged (B6 before B7); coverage rows 512, 79 and
+  338 move to B6; no Finish or Proves line changes. The Builds and Reads texts under this option are in the final
+  merged texts section.
+- Alternative: move the two B6 drills to B7, leaving 6.11.5 and CS-12 where both coverage rows put them. Cost: B6
+  keeps 1.4.2, 1.4.3, 2.2.3, 2.2.4, G12 and the AX-11 light cue, but loses both drills and the CS-12 share bar, so
+  its Finish needs the model's own check (2.2.3's and 2.2.4's tests) and its Proves line must stop naming the two
+  drills; B7 grows from two drills to four, so its share and hours (1.3; 0.7 to 1.1 h) rise and B6's (1.7; 0.9 to
+  1.4 h) fall; coverage rows 529 and 530 move to B7.
 
-  > Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
+**Why.** Heading 4: "Builds lists ids from COVERAGE-1.csv's built_in_step". One roster and one home per part; as
+written B6 cannot pass its own Finish without taking B7's parts. J08a row 1 names the same gap; its B6 and B7
+paragraphs both point at the move.
 
-  with:
-
-  > Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 6.11.5 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
-
-- In STAGE-1-PROMPT B7 Builds, replace:
-
-  > Builds: 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch
-  > verb:hide verb:follow.
-
-  with:
-
-  > Builds: 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 1.6.11 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide
-  > verb:follow.
-
-- In STAGE-1-PROMPT B7 Reads, replace:
-
-  > Reads: G12 1.4.2 1.4.3; data/verbs.json.
-
-  with:
-
-  > Reads: 6.11.5 G12 1.4.2 1.4.3; data/verbs.json.
-
-**Why.** Heading 4: "Builds lists ids from COVERAGE-1.csv's built_in_step". A part built at B7 cannot be a B6
-build; moving 6.11.5's row to B6 lets B6 build the stealth yard chapter and its two drills, and B7 adds its glance
-and foot-tail drills to the lab it finds, still under 6.11.5's standard.
-
-### 2. CS-12 is built at B7, while B6's Finish tests CS-12's shares at 2,000 runs (new)
-
-**Problem.** B6's Finish measures the careful bot "over 2,000 runs a scene ... within 5 points of CS-12 (dark doorway
-99.6%, unlit street 86%, under a lamp 19%, by day 7%, metal deck 25%)". Those figures and their rules are CS-12's,
-and both CS-12 coverage rows (blueprint part and combat part) have built_in_step B7; B7 Builds CS-12. B6 reads CS-12,
-but heading 4 says "a part built later is read for its standard only": B6 cannot pass a test of a rule B7 builds.
-
-**Evidence.** COVERAGE-1.csv line 79: "CS-12,blueprint part,B7,lab-stealth,..."; line 338: "CS-12,combat part,B7,
-lab-stealth,..."; STAGE-1-PROMPT B7 Builds includes "CS-12"; B6 Reads: "FOUNDATION B.4; CS-12; ...".
-
-**Mend.**
-- In COVERAGE-1.csv line 79, change `CS-12,blueprint part,B7,lab-stealth,test/oracles/B7/,test/drivers/lab-stealth/`
-  to `CS-12,blueprint part,B6,lab-stealth,test/oracles/B6/,test/drivers/lab-stealth/` (check_id
-  `B6:lab-stealth:CS-12`); do the same on line 338 for the combat part (`CS-12,combat part,B6,...`, check_id
-  `B6:lab-stealth:CS-12:combat`).
-- In STAGE-1-PROMPT B6 Builds, include CS-12 (with item 1's line: "Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 CS-12 6.11.5
-  LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.").
-- In STAGE-1-PROMPT B7 Builds, remove CS-12 (as in item 1's text); in B7 Reads add CS-12: "Reads: 6.11.5 CS-12 G12
-  1.4.2 1.4.3; data/verbs.json."
-
-**Why.** CS-12's careful figures are the bar B6's Finish checks; its rules (senses and stealth, How he turns) are
-the rules B6 builds through 1.4.2, 1.4.3, 2.2.3 and 2.2.4. B7 still reads CS-12 for its glance and foot-tail drills.
-
-### 3. CS-12's careful shares in B6 Finish, 6.11.5 and CS-12 disagree with results.json
+### 2. CS-12's careful shares in B6 Finish, 6.11.5 and CS-12 disagree with results.json
 
 **Problem.** B6 Finish and 6.11.5 quote five careful out shares; CS-12's revision line quotes the same five, and two
 of the five and several of its supporting shares do not match results.json (the simulator's home, revision 1, 2,000
@@ -297,8 +287,10 @@ runs a stealth cell). As written an oracle taking the figures from the block fai
 
 **Evidence.** results.json `stealth_approach`, careful rows on wet_cobbles (and metal_deck for the unlit street):
 `doorway_dark|careful|wet_cobbles` out 0.998, held_back 0.003; `unlit_street|careful|wet_cobbles` out 0.868,
-held_back 0.132; `lamp|careful|wet_cobbles` out 0.187, held_back 0.558, spotted 0.255; `day|careful|wet_cobbles`
-out 0.064; `unlit_street|careful|metal_deck` out 0.252, heard_turned 0.562, held_back 0.186.
+held_back 0.132; `unlit_street|walk|wet_cobbles` out absent (0%), heard_turned 0.636, spotted 0.363;
+`lamp|careful|wet_cobbles` out 0.187, held_back 0.558, spotted 0.255; `day|careful|wet_cobbles` out 0.064;
+`unlit_street|careful|metal_deck` out 0.252, heard_turned 0.562, held_back 0.186. (`day|walk|wet_cobbles` is a
+different row: out absent, spotted 0.588, heard_turned 0.412; `day|walk|dry_flags` is the row with out 0.107.)
 The tree reads:
 - STAGE-1-PROMPT B6 Finish: "(dark doorway 99.6%, unlit street 86%, under a lamp 19%, by day 7%, metal deck 25%)".
 - BLUEPRINT-06 6.11.5 Standard: "a dark doorway on wet cobbles 99.6%; an unlit street on wet cobbles 86%; under a
@@ -335,43 +327,14 @@ with:
 with:
 
 > Doorway dark, wet cobbles: careful 99.8% out (0.3% held back because the gap never came), crouch-and-go 22.6%
-> out; unlit street, wet cobbles: careful 86.8% out, 13.2% held back; walking straight in 0% (41.2% heard, 58.8%
+> out; unlit street, wet cobbles: careful 86.8% out, 13.2% held back; walking straight in 0% (63.6% heard, 36.3%
 > seen); under a lamp: careful 18.7% out, 55.8% held back, 25.5% seen; by day careful 6.4% out; on a metal deck in
 > the dark careful 25.2% out, 56.2% heard
 
 **Why.** results.json is the home of every CS-12 share; the block, the chapter and CS-12 must quote the numbers the
-5-point check compares against. (The last replacement also corrects three supporting shares in the same sentence
-against results.json's `stealth_approach` rows.)
-
-### 4. B6's 5-point bar clashes with 6.11.1's bot-gap rule, as in B5 item 3
-
-**Problem.** B6 Finish requires the careful bot "within 5 points of CS-12"; 6.11.5 Standard says "A gap of more than
-5 points (chosen 13c) is a finding"; 6.11.1 says a gap caused by the lab bot's reaction time or aim error, where the
-simulator's bot had none, "is logged as the bot's and not a fault in the rule." The simulator's stealth bot (play
-`careful` in combat_sim.py's `approach`) is a deterministic script with no reaction-time draw and no aim error.
-
-**Evidence.** BLUEPRINT-06 6.11.1 Lab bots bullet, last dash; 6.11.5 Standard, last clause before "S: in 100
-foot-tail runs"; combat_sim.py `approach(scene, play, ...)` lines 720 to 794 has no reaction-time or aim-error term.
-
-**Mend, in BLUEPRINT-06 6.11.5 Standard,** replace:
-
-> A gap of more than 5 points (chosen 13c) is a finding.
-
-with:
-
-> A gap of more than 5 points (chosen 13c) is a finding, except a gap 6.11.1 makes the bot's own gap where the
-> simulator's bot carried no reaction time or aim error.
-
-**Mend, in STAGE-1-PROMPT B6 Finish,** replace:
-
-> over 2,000 runs a scene the careful bot is within 5 points of CS-12
-
-with:
-
-> over 2,000 runs a scene the careful bot is within 5 points of CS-12, under 6.11.1's bot-gap rule where the
-> simulator's bot had no reaction time or aim error
-
-**Why.** As B5 item 3.
+5-point check compares against. The walking-straight-in figures now come from `unlit_street|walk|wet_cobbles`
+(63.6/36.3), not from the `day|walk|wet_cobbles` row (41.2/58.8) that the first draft misquoted; the other three supporting
+shares also follow results.json's rows.
 
 ---
 
@@ -382,7 +345,7 @@ LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow; Reads
 Proves lab-stealth; Finish both drills whole by pad, 100 foot-tail runs look back at 20 to 40 s, B6's shares still
 hold). No B7 oracle exists yet.
 
-### 1. 1.2.6 (the car tail) is built and given a check id, but B7's Finish names no car, and stage 1 has no traffic until C7b (J08a row 1)
+### 1. 1.2.6 (the car tail) is built and given a check id, but B7's Finish names no car, and stage 1 has no traffic until C7b (question for the advisor; J08a row 1)
 
 **Problem.** B7 Builds 1.2.6 and COVERAGE-1.csv gives it proved_by lab-stealth and an oracle at
 test/oracles/B7/, but B7's Finish checks only the two stealth drills (the glance and the foot tail) and B6's shares.
@@ -411,7 +374,7 @@ rule: "a car held behind him at two junctions of one leg ... is a doubt ... at t
   car on a scripted route, made at three junctions and not at two;".
 
 **Why.** A check id with no scene or measure cannot be written as an oracle, and "both drills" names only the two
-stealth drills; J08a row 3 names the same gap. Traffic is C7b's, so the alternative needs a new scripted scene.
+stealth drills; J08a's B7 row names the same gap. Traffic is C7b's, so the alternative needs a new scripted scene.
 
 ### 2. 1.1.5's simulated figures are the first pass's, superseded by results.json revision 1
 
@@ -423,8 +386,9 @@ cause"). An oracle reading 1.1.5's Standard checks against values the simulator 
 **Evidence.** BLUEPRINT-01-hands.md 1.1.5 Standard: "Simulated: approach from 12 m behind an unaware man in a dark
 doorway, crouched, wet cobbles: 58% put out, 13% spotted; by day walking 15% out, 77% spotted (leads, judgement)."
 results.json `stealth_approach`: `doorway_dark|crouch|wet_cobbles` out 0.226, spotted 0.213, heard_turned 0.560;
-`day|walk|wet_cobbles` out 0.107, spotted 0.588, heard_turned 0.412. COMBAT-SYSTEM.md CS-12 Test: "Was (the first
-pass): dark doorway crouched 58% out with 23% broken free and 7% turned for no cause."
+`day|walk|wet_cobbles` out absent (0%), spotted 0.588, heard_turned 0.412; the out 0.107 quoted in the first draft
+belongs to a different row, `day|walk|dry_flags` (out 0.107, spotted 0.625, heard_turned 0.268). COMBAT-SYSTEM.md CS-12
+Test: "Was (the first pass): dark doorway crouched 58% out with 23% broken free and 7% turned for no cause."
 
 **Mend, in BLUEPRINT-01-hands.md 1.1.5 Standard,** replace:
 
@@ -434,7 +398,7 @@ pass): dark doorway crouched 58% out with 23% broken free and 7% turned for no c
 with:
 
 > Simulated (results.json, revision 1): approach from 12 m behind an unaware man in a dark doorway, crouched, wet
-> cobbles: 22.6% put out, 21.3% spotted, 56% heard and turned; by day walking, wet cobbles: 10.7% out, 58.8%
+> cobbles: 22.6% put out, 21.3% spotted, 56% heard and turned; by day walking, wet cobbles: 0% out, 58.8%
 > spotted, 41.2% heard and turned.
 
 **Why.** The home is results.json, revision 1 (revision 1 was made 25 November; the first-pass figures are kept
@@ -461,9 +425,9 @@ light).
 
 with:
 
-> Standard: G12's made rule on 2.2.3's distance bands scaled by light: two fresh sightings at mark rung in one leg
-> is a doubt, shown first, and three is made; a scripted tail is made at the rule and never fails on a hidden
-> distance; the bands are tuned in play. Test:
+> Standard: G12's item 10d on 2.2.3's distance bands scaled by light: two fresh sightings of a mark in one leg is a
+> doubt, always shown first and never hidden, and three is made; a held mark from an earlier day counts as one; the
+> bands are tuned in play. Test:
 
 **Mend, in BLUEPRINT-01-hands.md 1.2.6 Standard,** replace:
 
@@ -487,7 +451,7 @@ LAB-RANGE-REVOLVER-SAWNOFF LAB-RANGE-HEARD-AFAR CS-23 RT-10 CS-46 CS-45 GF-RELOA
 AX-05, blueprint/combat/GUNFIGHT-RULES-2026-12.md, data/verbs.json, sounds.json, tune.json; Proves lab-range). No B8
 oracle exists yet.
 
-### 1. The reload and shoot verbs are stage 3, but B8 builds the range lab at stage 1 and its oracle must find them there (J08a row 1)
+### 1. The reload and shoot verbs are stage 3, but B8 builds the range lab at stage 1 and its oracle must find them there (question for the advisor; J08a row 1)
 
 **Problem.** data/verbs.json gives both `shoot` and `reload` "stage": 3, though their preconditions say "the range
 lab from stage 1, 6.11.6". COVERAGE-1.csv builds GF-RELOAD at B8 (lab-range, stage 1). Any stage filter that keeps
@@ -502,23 +466,31 @@ from stage 1, 6.11.6)"`. COVERAGE-1.csv line 556: "GF-RELOAD,added after STAGES,
 data/verbs.json,lab-range,...,owed data, phase 0 item 1". BLUEPRINT-06 6.11.6: "Stage 1 for the range; stage 3 for
 guns in the town."
 
-**Mend.**
-- In data/schemas.json, files.verbs.properties.verbs.items.properties, add:
-  ```json
-  "lab_stage": { "type": "integer", "minimum": 1 }
-  ```
-  (the item schema has no additionalProperties: false, so no required list changes).
-- In data/verbs.json, add `"lab_stage": 1` to the `shoot` row and to the `reload` row, keeping `"stage": 3`.
-- In COVERAGE-1.csv line 556, replace the note "GUNFIGHT-RULES hand-over: data/verbs.json's reload row (owed data,
-  phase 0 item 1)." with "GUNFIGHT-RULES hand-over: data/verbs.json's reload row (added by CONTROLS-1, 7 Dec 2026);
-  stage 3 in the town, lab_stage 1 in the range lab."
-- In STAGE-1-PROMPT B8 Finish, after "six shots then the click", add: "; the range lab reads the shoot and reload
-  rows by their lab_stage 1 while the town keeps stage 3".
+**Question for the advisor (recommended option first).** How does the range lab see `shoot` and `reload` from stage
+1 while the town keeps them at stage 3? The schema's one integer `stage` cannot carry both.
+- Recommended: a second integer field `lab_stage`. Add to data/schemas.json's verbs item properties
+  `"lab_stage": { "type": "integer", "minimum": 1 }` (the item schema has no `additionalProperties: false`, so no
+  required list changes), and add `"lab_stage": 1` to the `shoot` and `reload` rows, keeping `"stage": 3`. Cost: one
+  schema field and two data lines; every other verb keeps the one `stage`; the oracle reads the field and the lab
+  offers the verbs from stage 1.
+- Alternative: a lab stage filter in the range lab's code, admitting a verb from stage 1 when its preconditions name
+  the range lab. Cost: no data change, but a code exception and no field for the oracle to read; the oracle must
+  check the lab's offered verb list instead.
+- Alternative: lower both rows' `stage` to 1. Cost: no schema change, but the town's stage gate then admits guns at
+  stage 1 unless another gate stops them, against 6.11.6's "Stage 1 for the range; stage 3 for guns in the town".
 
-**Why.** The design already says guns are stage 1 in the range and stage 3 in the town; the schema speaks only of
-one integer stage, so a second integer field is the smallest shape that keeps both true and passes the data check.
+**Mend, in COVERAGE-1.csv line 556,** replace the note "GUNFIGHT-RULES hand-over: data/verbs.json's reload row (owed
+data, phase 0 item 1)." with "GUNFIGHT-RULES hand-over: data/verbs.json's reload row (added by CONTROLS-1, 7 Dec
+2026); stage 3 in the town, from stage 1 in the range lab."
 
-### 2. GF-SHOT-BANDS: sounds.json has no band keys or rows for a shot, and the plan names neither their keys nor their names in mix() (J08a row 2)
+**Mend, in STAGE-1-PROMPT B8 Finish,** after "six shots then the click", add: "; the range lab offers shoot and
+reload from stage 1, and the town keeps them at stage 3".
+
+**Why.** The design already says guns are stage 1 in the range and stage 3 in the town; the schema speaks only of one
+integer stage, so the shape of the second reading is the advisor's call, with `lab_stage` the smallest that keeps
+both true and passes the data check.
+
+### 2. GF-SHOT-BANDS: sounds.json has no band rows for a shot, and the plan names neither their names nor their values (question for the advisor; J08a row 2)
 
 **Problem.** B8 builds GF-SHOT-BANDS ("sounds.json's three band keys for the shot in place of sound.reach.shot")
 and its Finish asks for "CS-45's golden band rows; every shot heard by mix()". data/sounds.json still has one
@@ -535,36 +507,38 @@ drizzle 0.8, busy x0.7 and openings.
 harness/reads/reads.js line 368 to 369: mix() reads each source's `ledgerSound` name lowercased, characters other
 than a-z 0-9 _ . - replaced; door-contract name pattern `^[A-Za-z0-9_.-]{1,64}$`.
 
-**Mend.**
-- In data/sounds.json `sound_list`, replace the single shot rows' reach use with six band rows (recipes copied from
-  revolver_shot and shotgun_shot; names as given): `revolver_shot_near` ("a revolver shot, near"; reach_key
-  `tune:gun.sound.near_day_m.revolver`), `revolver_shot_middle` ("a bang, a revolver shot from a way off"; reach_key
-  `tune:gun.sound.middle_day_m.revolver`), `revolver_shot_far` ("a revolver bang, far off"; reach_key
-  `tune:gun.sound.far_day_m.revolver`), `sawn_off_shot_near` ("a sawn-off blast, near"; reach_key
-  `tune:gun.sound.near_day_m.sawn_off`), `sawn_off_shot_middle` ("a sawn-off bang from a way off"; reach_key
-  `tune:gun.sound.middle_day_m.sawn_off`), `sawn_off_shot_far` ("a sawn-off bang, far off"; reach_key
-  `tune:gun.sound.far_day_m.sawn_off`). Keep `shot_echo` as the echo row and set its reach_key to
-  `tune:gun.sound.near_day_m.revolver` (it travels with the direct shot). In `reach_keys`, replace
-  `"tune:sound.reach.shot"` with the six `tune:gun.sound.*` keys. The game names each shot source by the row id
-  (so mix() reports `revolver_shot_near`, `revolver_shot_middle`, `revolver_shot_far`, `sawn_off_shot_near`,
-  `sawn_off_shot_middle`, `sawn_off_shot_far`).
-- In STAGE-1-PROMPT B8 Finish, replace:
+**Readers checked.** `revolver_shot` is read outside sounds.json by data/ui-text.json's sound cue (the word "a
+shot", `"sound_id": "revolver_shot"`); `shotgun_shot` and `shot_echo` have no reader elsewhere in the tree (searched
+.js, .json and .md files; src/game/spine_files.js only packs sounds.json, and harness/reads/reads.js names a source
+by its `ledgerSound`). Any replacement of the shot rows must keep `revolver_shot` or update that cue; `shotgun_shot`
+may be retired without another file changing.
 
-  > CS-45's golden band rows; every shot heard by mix().
+**Mend, in STAGE-1-PROMPT B8 Finish,** replace:
 
-  with:
+> CS-45's golden band rows; every shot heard by mix().
 
-  > CS-45's golden band rows; every shot heard by mix() under its band sound's name (revolver_shot_near,
-  > revolver_shot_middle, revolver_shot_far, sawn_off_shot_near, sawn_off_shot_middle, sawn_off_shot_far).
+with:
 
-- In COMBAT-SYSTEM.md CS-45 Hand-over line, replace "Hand-over: sounds.json's shot record to read the three band
-  keys." with "Hand-over: sounds.json's six band records (revolver_shot_near, _middle, _far; sawn_off_shot_near,
-  _middle, _far) reading the six tune:gun.sound.* band keys."
+> CS-45's golden band rows; every shot heard by mix() under the name of the data/sounds.json row the builder adds as
+> its first value.
 
-**Why.** An oracle reading mix() needs a fixed name; without one it can only look for "a sound", and the plan itself
-names no key. The tune figures and CS-45's tables already exist, so the keys are the only missing part.
+**Mend, in COMBAT-SYSTEM.md CS-45 Hand-over line,** replace "Hand-over: sounds.json's shot record to read the three
+band keys." with "Hand-over: sounds.json's shot records to read the six tune:gun.sound.* band keys (near, middle and
+far for the revolver and the sawn-off)."
 
-### 3. The empty click has no sound row and no name in mix()
+**Question for the advisor (recommended option first).** Who gives the band records their names and values?
+- Recommended: the builder adds the band rows to data/sounds.json as its first values, one row for each shot and
+  band, reading the six `tune:gun.sound.*` keys, and logs the names, recipes and levels in DECISIONS.md. Cost: the
+  oracle reads the names from the rows the builder added (through mix()'s `ledgerSound`, harness/reads/reads.js) and
+  the plan fixes none.
+- Alternative: fix the six sound ids in the plan so that the oracle can name them, taking the names the first draft
+  invented. Cost: six names and their recipes enter the plan as if designed, outside the builder's first values.
+
+**Why.** An oracle reading mix() needs a name, and the plan names none; the tune figures and CS-45's tables already
+exist, so the rows are the only missing part, and their names and values are the builder's first values, not this
+pre-read's.
+
+### 3. The empty click has no sound row and no name in mix() (question for the advisor)
 
 **Problem.** B8 Finish asks for "six shots then the click"; CS-46 says "the sixth is followed by the click" and
 tune.json holds `gun.empty_click_cue_s` 0.3 s. data/sounds.json has no empty-click or dry-fire row (searched ids and
@@ -577,15 +551,21 @@ tune.json gun.empty_click_cue_s value 0.3, status working, src "design value, no
 CS-46 How: "The six shots: no count on screen; the player counts, the sixth is followed by the click (his ruling of
 24 Nov)".
 
-**Mend.**
-- In data/sounds.json sound_list, add one row `gun_empty_click` ("a revolver's empty click"; group fight; kind
-  one_shot; origin synthesis; recipe: short noise burst high-passed about 2,000 Hz, 30 ms, plus a 120 ms lowpass
-  thud, first values; reach_key `tune:gun.empty_click_cue_s`, owner "a firearm (rare and late)").
-- In STAGE-1-PROMPT B8 Finish, replace "six shots then the click;" with "six shots then the click heard by mix() as
-  gun_empty_click;".
+**Mend, in STAGE-1-PROMPT B8 Finish,** replace "six shots then the click;" with "six shots then the click heard by
+mix() as the empty-click row the builder adds as its first value;".
 
-**Why.** Sounds live in sounds.json (BLUEPRINT-05 data lines); a named cue with no row cannot be heard or named in
-mix(), so the oracle cannot check the Finish clause.
+**Question for the advisor (recommended option first).** Does the empty click need a data/sounds.json row?
+- Recommended: yes. The builder adds one one_shot row to data/sounds.json as its first values (its name, recipe,
+  level and reach key, logged in DECISIONS.md), because a cue with no row cannot be heard or named in mix(); the
+  oracle checks the row and the name mix() reports. Cost: one sound row to make and one name for the builder to
+  choose.
+- Alternative: no row. The click stays a state and a timing value (tune.json's `gun.empty_click_cue_s` 0.3 s), and
+  the Finish checks the click at the sixth shot against the tune value, not by a mix() name. Cost: the oracle checks
+  a state, not a sound, and "heard by mix()" is dropped from the Finish.
+
+**Why.** Sounds live in sounds.json (BLUEPRINT-05 data lines); the plan names no row, so either the builder adds one
+and the oracle reads it, or the check is a state check. The row's name, recipe and level are the builder's first
+values, not this pre-read's.
 
 ### 4. 6.11.6 says the simulator has no revolver row at 15 m; results.json has four (J08a row 3)
 
@@ -626,7 +606,9 @@ the case list is the advisor's scope call (3 cases is 6,000 shots, 24 cases is 4
 **Evidence.** STAGE-1-PROMPT B8 Finish quoted above; BLUEPRINT-06 6.11.6 Standard quoted above; COMBAT-SYSTEM.md
 CS-46 Test: "200 steady aimed shots in each of CS-23's cases sit within 5 points of the simulator's table, else the
 sway rows are retuned and logged (6.11.6)"; results.json `guns` has 24 keys; COVERAGE-1.csv line 511 builds 6.11.6
-at B8; BLUEPRINT-06 6.11.1: "at 200 runs a 5-point gap comes by chance alone up to about one time in six".
+at B8; BLUEPRINT-06 6.11.1: "at 200 runs a 5-point gap comes by chance alone up to about one time in six". The
+sawn-off case's hit share is from results.json's `sawn_off 3 m aimed torso` row, `hit_torso` 1.0, `dead` 0.495; the
+revolver cases' amended shares are item 6's.
 
 **Mend, in COMBAT-SYSTEM.md CS-46 Test,** replace:
 
@@ -643,7 +625,7 @@ with:
   the three B8 already names plus one sawn-off case. In STAGE-1-PROMPT B8 Finish, replace "2,000 aimed shots a case
   within 5 points of the simulator (revolver: arm at 3 m 63%, legs at 8 m 47%, body at 8 m 79%)" with "2,000 aimed
   shots a case within 5 points of the simulator (revolver: arm at 3 m 64.1%, legs at 8 m 47.2%, body at 8 m 76.5%;
-  sawn-off: body at 3 m hits 100%, kills 49.5%)"; in 6.11.6 Standard, replace "in each of CS-23's cases" with "in
+  sawn-off: body at 3 m hit 100.0%, kills 49.5%)"; in 6.11.6 Standard, replace "in each of CS-23's cases" with "in
   each of B8's four listed cases (B8's Finish names them; the other 20 rows of results.json are recorded for later
   steps and not checked here)". (The percentages in that text are the amended ones from item 6.)
 - Alternative: check all 24 rows of results.json at 2,000 shots each (48,000 shots); then state that in B8 Finish
@@ -693,37 +675,8 @@ The tree reads:
 
 **Why.** One home for simulator figures; the parts say they come from combat/SIM revision 1.
 
-### 7. B8's 5-point bar clashes with 6.11.1's bot-gap rule, as in B5 item 3
-
-**Problem.** B8 Finish demands hit shares "within 5 points of the simulator" for the steady-aim bot, which 6.11.6
-defines as carrying "6.11.1's reaction time and aim error" (0.25 s, 0.5 degrees). 6.11.1 says where the simulator's
-bot had none (the simulator's gun table is a Gaussian aim spread with no reaction-time draw: combat_sim.py `gun_hit`,
-"A player's aim, simulated as a bot's error"), a resulting gap "is logged as the bot's and not a fault in the rule".
-6.11.6 Standard says "Its hit shares sit within 5 points of the simulator's (chosen 13c), or the sway rows are
-retuned and logged." The two rules disagree if the bot's 0.5 degrees moves a share past 5 points.
-
-**Evidence.** BLUEPRINT-06 6.11.1 Lab bots bullet; 6.11.6 Standard; combat_sim.py lines 852 to 865 (`gun_hit`;
-spread from range, moving and steady only); STAGE-1-PROMPT B8 Finish.
-
-**Mend, in BLUEPRINT-06 6.11.6 Standard,** replace:
-
-> Its hit shares sit within 5 points of the simulator's (chosen 13c), or the sway rows are retuned and logged.
-
-with:
-
-> Its hit shares sit within 5 points of the simulator's (chosen 13c), or the sway rows are retuned and logged,
-> except a gap 6.11.1 makes the bot's own gap where the simulator's bot carried no reaction time or aim error.
-
-**Mend, in STAGE-1-PROMPT B8 Finish,** replace:
-
-> 2,000 aimed shots a case within 5 points of the simulator
-
-with:
-
-> 2,000 aimed shots a case within 5 points of the simulator, under 6.11.1's bot-gap rule where the simulator's bot
-> had no reaction time or aim error
-
-**Why.** As B5 item 3.
+*The bot-gap clash that the first draft listed as B8 item 7 is the same problem as B5 item 3, where the single
+question is asked for B5, B6 and B8; no B8 Finish change is made until it is answered.*
 
 ---
 
@@ -734,13 +687,15 @@ LAB-RANGE-HOLDUP CS-36 CS-37 CS-39 CS-42; Reads CS-23 CS-46 CS-10, data/cover.js
 tests of CS-36, CS-37, CS-39 and CS-42 pass, CS-37's car-door share at 2,000 shots, every listed prop has a cover
 kind). No B8b oracle exists yet.
 
-### 1. CS-37's test is 200 shots a class and its table is cover.json's; B8b Finish says 2,000 shots and an old car-door share (J08a row 1)
+### 1. CS-37's test count and B8b's bar disagree: 200 shots a class in the part, "at 2,000 shots" in the Finish, and the old car-door share (J08a row 1)
 
 **Problem.** CS-37's current replacement text (COVER-PENETRATION-2026-12.md section 6) tests "200 revolver shots at
 90 degrees into each class ... pass within 5 points of the table", and the table's car door is `car_body,
 revolver_through 0.75` in data/cover.json; the old CS-37 text ("200 steady revolver shots at a target behind a car
 door pass 68%") is superseded on 3 December. B8b Finish asks for "CS-37's car-door share at 2,000 shots". The count
 contradicts the part's own test tenfold, and "car-door share" is the superseded number, not cover.json's class row.
+B8 item 5 and 6.11.1 give the reason the count must be 2,000: at 200 runs a 5-point gap comes by chance about one
+time in six, and across eleven classes that false-fails often.
 
 **Evidence.** COMBAT-SYSTEM.md CS-37: "Superseded on 3 Dec 2026: COVER-PENETRATION-2026-12.md section 6 (cover by
 material class) replaces this part". COVER-PENETRATION-2026-12.md section 6 Standard: "B (range lab, one each of
@@ -749,7 +704,12 @@ partition one wall and three) pass within 5 points of the table; 0 of 200 throug
 engine end; through a car door at 20 degrees, half the 90-degree rate within 5 points; at 5 degrees none through
 any class; birdshot through a 2 cm board at 2 m in 10 of 10 and at 6 m in 0 of 10". data/cover.json `rows` class
 car_body: `revolver_through: 0.75`. STAGE-1-PROMPT B8b Finish: "the lab tests of CS-36, CS-37, CS-39 and CS-42
-pass, CS-37's car-door share at 2,000 shots;".
+pass, CS-37's car-door share at 2,000 shots;". BLUEPRINT-06 6.11.1: "at 200 runs a 5-point gap comes by chance alone
+up to about one time in six".
+
+**Mend, in COVER-PENETRATION-2026-12.md section 6 Standard,** replace "200 revolver shots" with "2,000 revolver
+shots" and "0 of 200 through masonry" with "0 of 2,000 through masonry". The count then lives once, in the part's
+Standard, at the same 2,000 as B8 item 5.
 
 **Mend, in STAGE-1-PROMPT B8b Finish,** replace:
 
@@ -757,12 +717,11 @@ pass, CS-37's car-door share at 2,000 shots;".
 
 with:
 
-> CS-37's 200 revolver shots a class at 90 degrees pass within 5 points of data/cover.json's table (0 through
-> masonry, heavy metal and the car's engine end; a car door at 20 degrees half its 90-degree rate within 5 points;
-> none through any class at 5 degrees; birdshot through a 2 cm board 10 of 10 at 2 m and 0 of 10 at 6 m);
+> CS-37's test passes at its Standard's counts and angles, within 5 points of data/cover.json's table;
 
 **Why.** One count and one table in the part and the block; J08a row 1. The table is data/cover.json, the build's
-home for the class rows.
+home for the class rows, and the part's Standard is the count's home; the Finish names the test rather than repeating
+a number.
 
 ### 2. B8b does not read the file that now holds CS-37's text (new)
 
@@ -826,7 +785,7 @@ cover home).
 **Why.** Without a list and a home the "every prop" test has nothing to read; the change from "cover kind" to
 "class and thickness where the class has a band" is CS-37's own current text.
 
-### 4. Cover impact and punch-through sound keys are owed by data/cover.json, absent from sounds.json, and named by no B8b finish line (new)
+### 4. Cover impact and punch-through sound keys are owed by data/cover.json, absent from sounds.json, and named by no B8b finish line (question for the advisor; new)
 
 **Problem.** data/cover.json's `how_to_read` says "impact_sound and through_sound are keys sounds.json owes
 (hand-over)" and "cover.impact.tyre is a key sounds.json owes". Each of the eleven class rows carries an
@@ -841,25 +800,23 @@ sound on the far side, heard by the man behind it". B8b's Finish has no line for
 **Evidence.** data/cover.json `how_to_read`, `rows[*].impact_sound`, `rows[*].through_sound`, `car_zones[tyre].
 impact_sound`; COVER-PENETRATION-2026-12.md section 8 Hearing; STAGE-1-PROMPT B8b Builds and Finish (no sound).
 
-**Mend, in STAGE-1-PROMPT B8b Finish,** replace:
+**Mend, in STAGE-1-PROMPT B8b Finish,** with item 3's replacement in place, append:
 
-> every listed prop has a cover kind.
+> ; each class's impact sound and the punch-through sound are heard by mix() under the names data/cover.json gives
+> (cover.impact.<class>, cover.impact.tyre, cover.through), named by data/sounds.json rows the builder adds as its
+> first values.
 
-with (alongside item 3's replacement):
-
-> every prop in data/map.json's props list carries a class from data/cover.json (and a thickness where the class
-> has a band), or is marked no cover; each class's impact sound and the punch-through sound are heard by mix()
-> under the names data/cover.json gives (cover.impact.<class>, cover.impact.tyre, cover.through).
-
-**Mend, in data/sounds.json:** add a one_shot record for each of the 12 impact keys and `cover.through` (recipes
-are the builder's first values: each a short synthesis as COVER-PENETRATION section 8 describes, e.g. masonry a hard
-smack and grit trickle, heavy_metal a flat clang, plate_steel a deep boom, car_body/sheet_metal a hollow tinny punch,
-glass a crack and fall, windscreen a craze, board a dry crack, heavy_timber a dull knock, partition a dull puff,
-packed a wet thud, tyre a dull thud, cover.through a sharp tearing crack; target_lufs_m_max about -18 or the
-existing impact row's level), and list their keys in sounds.json's key list.
+**Question for the advisor (recommended option first).** Who adds the cover sound rows, and are they B8b's work?
+- Recommended: the builder adds one one_shot row per key (the twelve impact keys and `cover.through`) to
+  data/sounds.json as its first values, with names, recipes and levels logged in DECISIONS.md, because the keys are
+  already referenced by data/cover.json and CS-37's How it works requires them. Cost: 13 rows inside B8b's 1.2 to
+  1.8 h; if the step's cap cannot hold them, the advisor splits them out.
+- Alternative: a separate sound item makes the 13 rows before B8b, and B8b's Finish checks only that each key is
+  present and heard. Cost: one more item and a dependency for B8b, in exchange for a smaller B8b.
 
 **Why.** The keys are already referenced by data/cover.json and the rule requires them; with no step or finish line
-they are a silent hole at the range lab's hard-and-soft drill.
+they are a silent hole at the range lab's hard-and-soft drill. The names are data/cover.json's own; their recipes and
+levels are the builder's first values, not this pre-read's.
 
 ---
 
@@ -914,7 +871,7 @@ and C6 every lab's materials and props carry C5's grime and C6's wet rows, and n
 No B9 oracle exists yet. The labs themselves are not built on this tree yet (no lab code in src/), so these mends are
 against the plan and parts only.
 
-### 1. B9 builds 9.9, a measuring sheet marked machinery with no coverage row, while its Finish is the labs page's (J08a row 1)
+### 1. B9 builds 9.9, a measuring sheet marked machinery with no coverage row, while its Finish is the labs page's (question for the advisor; J08a row 1)
 
 **Problem.** B9's Builds is "9.9" alone. 9.9 "Feel measurement" is "Measuring sheets for driving and the other felt
 verbs and activity shares, from footage, outside only", Status "machinery. Coverage row: none (group 9 is not met by
@@ -973,7 +930,7 @@ with:
 **Why.** One order sentence matching LOOK-FIRST-1 and BUILD-METHOD; without it B1's builder may publish early or
 watch for a page step it does not have.
 
-### 3. The cross-lab grime and wet-row check is over-scoped for 0.9 share and cannot be measured as written (J08a row 2)
+### 3. The cross-lab grime and wet-row check is over-scoped for 0.9 share and cannot be measured as written (question for the advisor; J08a row 2)
 
 **Problem.** B9's Finish asks that "every lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, and
 no lab shows a black frame". Four things make that unmeasurable at B9 as written:
@@ -1057,22 +1014,34 @@ with:
 
 **Why.** The step's check would rest on two standards it does not list; adding them follows the Reads rule.
 
-### 6. "The row asking for his notes is written" names no file, format or marker for an oracle to check (new)
+### 6. "The row asking for his notes is written" names no file, no writer and no marker for an oracle to check (question for the advisor; new)
 
 **Problem.** B9 Finish says "the row asking for his notes is written." His page's items live in
-production/approvals/needs-you/items.json, written by tools/needs_you_page.py (the his-page skill), and BUILD-METHOD
-4.5 says the B9 row asks "for about 20 minutes on his pad and his notes". The block names neither the file, nor the
-fields, nor a marker. An oracle at test/oracles/B9/ cannot read a live page and has nothing in the tree to read; and
-BUILD-METHOD 382 says anything that asks for approval moves to a daytime advisor job, with B9's page as the stated
-exception, so who writes it and when the row closes are unstated.
+production/approvals/needs-you/items.json, written by tools/needs_you_page.py and published to the one page with the
+Artifact tool (the his-page skill), and BUILD-METHOD 4.5 says the B9 row asks "for about 20 minutes on his pad and his
+notes". The block names neither the file, the writer, nor a marker. An oracle at test/oracles/B9/ cannot read a live
+page, and the builder and the door-only drivers cannot write or read the page; BUILD-METHOD 382 also moves anything
+that asks for approval to a daytime advisor job, with B9's page as the stated exception. Who writes the row, when it
+is written and what the oracle reads are all unstated.
 
 **Evidence.** STAGE-1-PROMPT B9 Finish: "the row asking for his notes is written." BUILD-METHOD line 318: "B9
 publishes the labs page and writes a row to his page asking for about 20 minutes on his pad and his notes." BUILD-
 METHOD line 382: "publishing: a 'ready to publish' row; the build does not wait for it, except at B9, where his
 notes need the page". .claude/skills/his-page/SKILL.md: items' home is production/approvals/needs-you/items.json,
-written by tools/needs_you_page.py, each item carrying id, added, text, links, recommendation, state and tag.
+written by tools/needs_you_page.py, each item carrying id, added, text, links, recommendation, state and tag; the
+page is published with the Artifact tool, which a build session does not hold.
 
-**Mend, in STAGE-1-PROMPT B9 Finish,** replace:
+**Question for the advisor (recommended option first).** Who writes B9's notes row, and what does the oracle read?
+- Recommended: the production session (the advisor's daytime job) writes the row into items.json and publishes it by
+  the his-page method, using the text B9's builder returns in its step report; B9's oracle checks the row's fields in
+  items.json (id, added, text naming the labs page link, state open), which is in the tree, not the live page. Cost:
+  the oracle runs after the session writes the row, and the row's publication is the session's routine page check.
+- Alternative: the builder writes the row into items.json itself and the session only publishes it. Cost: the builder
+  is trusted with the page's items file, in exchange for an oracle that can read the row directly at the step.
+- Alternative: drop the row from B9's Finish and leave the ask to the session's page routine. Cost: B9's Finish no
+  longer covers the ask BUILD-METHOD 4.5 requires.
+
+**Mend (the recommended option's Finish text), in STAGE-1-PROMPT B9 Finish,** replace:
 
 > the row asking for his notes is written.
 
@@ -1081,8 +1050,66 @@ with:
 > the row asking for about 20 minutes on his pad and his notes is open in production/approvals/needs-you/items.json
 > (BUILD-METHOD 4.5), its text naming the labs page link.
 
-**Why.** Naming the home file and the ask's content gives the oracle and the builder one measurable place, and ties
-the row to BUILD-METHOD 4.5's wording. The row itself must still be published to his page by the his-page method.
+**Why.** Naming the home file, the writer and the ask's content gives the oracle and the builder one measurable place,
+and ties the row to BUILD-METHOD 4.5's wording. The row itself must still be published to his page by the his-page
+method; who does that is the advisor's call.
+
+---
+
+## Final merged Finish and Builds texts
+
+Where several items in one block touch the same Finish line or Builds line, the parts read together would break
+their own quoted old strings if applied one by one. These are the final lines, with the mends applied and the
+question-dependent clauses marked by their item, in the recommended wording; each line replaces the block's current
+Finish or Builds line in one edit, and the individual Finish substitutions above are its working, not a second
+application. Nothing here decides a question.
+
+**B8 Finish** (items 1, 2, 3, 5 and 6; item 5's recommended case list marked):
+
+> the four drills whole; 2,000 aimed shots a case within 5 points of the simulator (revolver: arm at 3 m 64.1%,
+> legs at 8 m 47.2%, body at 8 m 76.5%; [item 5, recommended: sawn-off: body at 3 m hit 100.0%, kills 49.5%]); six
+> shots then the click heard by mix() as the empty-click row the builder adds as its first value; the range lab
+> offers shoot and reload from stage 1, and the town keeps them at stage 3; CS-45's golden band rows; every shot
+> heard by mix() under the name of the data/sounds.json row the builder adds as its first value.
+
+**B8b Finish** (items 1, 3 and 4):
+
+> the lab tests of CS-36, CS-37, CS-39 and CS-42 pass; CS-37's test passes at its Standard's counts and angles,
+> within 5 points of data/cover.json's table; every prop in data/map.json's props list carries a class from
+> data/cover.json (and a thickness where the class has a band), or is marked no cover; each class's impact sound and the
+> punch-through sound are heard by mix() under the names data/cover.json gives (cover.impact.<class>,
+> cover.impact.tyre, cover.through), named by data/sounds.json rows the builder adds as its first values.
+
+**B9 Finish** (items 3, 4 and 6; items 3 and 6 marked):
+
+> the published page opens to Labs and every drill starts; [item 6, recommended: the row asking for about 20 minutes
+> on his pad and his notes is open in production/approvals/needs-you/items.json (BUILD-METHOD 4.5), its text naming
+> the labs page link]. From C5 and C6 (LOOK-FIRST-1): [item 3, recommended: a read-only sweep re-runs each lab's
+> grime and wet-row check at every lab's first drill start, with no fixes at B9], and no lab frame is black: at each
+> lab's drill start and every 30 ticks of its first 300, a screenshot decoded at 160 by 90 has a near-black share at
+> or under 0.9 at black_level 24 (C5-O4's bar).
+
+**B6 and B7 Builds and Reads** (item 1; one line for each option):
+
+B6 item 1, recommended option (move 6.11.5 and CS-12 to B6):
+
+> Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 6.11.5 CS-12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
+>
+> Builds: 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 1.6.11 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
+>
+> Reads: 6.11.5 CS-12 G12 1.4.2 1.4.3; data/verbs.json.
+
+(the first line is B6's, the second B7's, the third B7's Reads; B6's Reads keeps "FOUNDATION B.4; CS-12; ...").
+
+B6 item 1, alternative (move the two drills to B7):
+
+> Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12.
+>
+> Builds: 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR verb:crouch verb:hide verb:follow.
+>
+> Reads: G12 1.4.2 1.4.3; data/verbs.json.
+
+(the first line is B6's, the second B7's, the third B7's Reads, unchanged; B6's Reads keeps "FOUNDATION B.4; CS-12; ...").
 
 ---
 
