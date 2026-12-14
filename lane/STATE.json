@@ -1,0 +1,16 @@
+{
+ "id": "J29-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-2011",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": "(no MUST finding), the build can take the work in once the advisor copies the banger row into `data/tune.json` and checks the 09:10 hour against the S01 card."
+ }
+}
