@@ -309,6 +309,11 @@ export const mapTown = { root: null, doors: new Map(), places: new Map(), glassA
 
 // The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame;
 // `renderer`, when given, takes the one picture of the street that the office's plate glass reflects (4.3.1).
+// glass that reflects the street's picture: the picture is taken by day, so its share fades as night comes on
+function fadeGlassByNight(mesh, glass) {
+  const full = glass.envMapIntensity;
+  mesh.onBeforeRender = () => (glass.envMapIntensity = full * (1 - 0.92 * U.uNight.value));
+}
 export function buildMapTown(scene, offset, renderer) {
   const MAP = JSON.parse(MAP_TEXT);
   const ROOMS = JSON.parse(ROOMS_TEXT);
@@ -779,8 +784,7 @@ export function buildMapTown(scene, offset, renderer) {
       const pane = put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
       if (inside) {
         // the picture in the glass is taken by day: it fades as night comes on, so no day sky shows in it after dark
-        const full = M.streetGlass.envMapIntensity;
-        if (pane) pane.onBeforeRender = () => (M.streetGlass.envMapIntensity = full * (1 - 0.92 * U.uNight.value));
+        if (pane) fadeGlassByNight(pane, M.streetGlass);
         put(g, panes, M.glassInner, 'shop glass, inner face');
         if (!mapTown.glassAt) mapTown.glassAt = [...at(0, hd + 0.6), Lv + 1.5]; // just outside the glass, at eye height
       }
@@ -1299,6 +1303,7 @@ export function buildMapTown(scene, offset, renderer) {
     built: new Set(plots.map((p) => p.id)),
   });
   // C5b (LOOK-F01-CARS): the parked cars of data/vehicles.json, each its own marked object (parkedcars.js)
+  let carGlass = null;
   {
     const CF = lookNum('look.car_finish'), std = (r, m, row) => grimed(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: r, metalness: m, side: THREE.DoubleSide }), row);
     parkCars({
@@ -1308,10 +1313,13 @@ export function buildMapTown(scene, offset, renderer) {
         return r ? roadLevel(r, x, y, nearOn(r, x, y)) : 0;
       },
       mats: {
-        paint: std(CF[0], CF[1], 'car_paint'),
+        // the paint takes a class's livery sheet (shut lines, rubbing strips, surrounds); the car's colour is in its corners
+        paintOn: (map) => grimed(new THREE.MeshStandardMaterial({ map, vertexColors: true, roughness: CF[0], metalness: CF[1], side: THREE.DoubleSide }), 'car_paint'),
+        wheel: (map) => grimed(new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide }), 'car_trim'),
         bright: std(CF[2], CF[3], 'car_trim'),
         trim: grimed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'car_trim'),
-        glass: new THREE.MeshStandardMaterial({ color: lookHex('look.colour.car_glass_rgb'), transparent: true, opacity: CF[4], roughness: CF[5], metalness: CF[6], depthWrite: false, side: THREE.DoubleSide }),
+        glass: (carGlass = new THREE.MeshStandardMaterial({ color: lookHex('look.colour.car_glass_rgb'), transparent: true, opacity: CF[4], roughness: CF[5], metalness: CF[6], envMapIntensity: CF[7], depthWrite: false, side: THREE.DoubleSide })),
+        fadeGlass: (mesh) => fadeGlassByNight(mesh, carGlass),
         plate: (map) => grimed(new THREE.MeshLambertMaterial({ map }), 'car_trim'),
       },
     });
@@ -1329,6 +1337,11 @@ export function buildMapTown(scene, offset, renderer) {
     const maker = new THREE.PMREMGenerator(renderer);
     M.streetGlass.envMap = maker.fromCubemap(target.texture).texture;
     M.streetGlass.needsUpdate = true;
+    // the cars' glass takes the same picture of the street (the study's glass had the sky in it)
+    if (carGlass) {
+      carGlass.envMap = M.streetGlass.envMap;
+      carGlass.needsUpdate = true;
+    }
     target.dispose();
   }
   return root;

@@ -830,12 +830,13 @@
     0.1,
     0.22,
     0.3,
-    0.62,
+    0.4,
     0.06,
-    0.5
+    0.5,
+    1.6
    ],
    "unit": "",
-   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153): a parked car's surfaces. In order: the paint's roughness and metalness; the lamps', caps' and wheels' roughness and metalness; the glass's opacity, roughness and metalness"
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153): a parked car's surfaces. In order: the paint's roughness and metalness; the lamps', caps' and wheels' roughness and metalness; the glass's opacity, roughness and metalness. The glass's opacity is the driving study's own car's, 0.4 (production/lane/blueprint/quay-run/source/src/gfx/carmodel.js buildPlayerCar; B-159): glass seen through to the seats; and last the glass's share of the street's picture it reflects (the shop glass's own picture, maptown.js): the study's 1.6 (its glass's envMapIntensity)"
   },
   {
    "id": "look.colour.car_glass_rgb",
