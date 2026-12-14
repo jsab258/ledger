@@ -1,8 +1,8 @@
 {
- "run": "hb-20261214-2127-build",
- "role": "build",
- "step": "C5b",
- "claimed": "2026-12-14T20:27:44+00:00",
- "refreshed": "2026-12-14T21:35:52+00:00",
- "state": "stopped"
+ "run": "advisor-20261214-cars",
+ "role": "advisor",
+ "step": "c5b-cars-and-plans",
+ "claimed": "2026-12-14T21:38:14+00:00",
+ "refreshed": "2026-12-14T21:38:14+00:00",
+ "state": "claimed"
 }
