@@ -2367,6 +2367,102 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/5a634dae-6b37-599b-a95b-1fcdd44b8a92.jsonl"
    }
+  },
+  {
+   "run": "lane-20261214-1703",
+   "start": "2026-12-14T17:02:38+01:00",
+   "end": "2026-12-14T17:15:48+01:00",
+   "jobs": [
+    {
+     "id": "J24-C1",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 1,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PASS",
+       "musts": 0
+      },
+      "claude-haiku-5-5": {
+       "verdict": "PARTLY",
+       "musts": 2
+      },
+      "claude-fable-5-2": {
+       "verdict": "PARTLY",
+       "musts": 2
+      }
+     },
+     "check_of": "J24",
+     "round": 1,
+     "verdict": "PARTLY"
+    },
+    {
+     "id": "J25-C1",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 1,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PARTLY",
+       "musts": 2
+      },
+      "claude-haiku-5-5": {
+       "verdict": "PARTLY",
+       "musts": 2
+      },
+      "claude-fable-5-2": {
+       "verdict": "PARTLY",
+       "musts": 1
+      }
+     },
+     "check_of": "J25",
+     "round": 1,
+     "verdict": "PARTLY"
+    },
+    {
+     "id": "J26-C1",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 0,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PARTLY",
+       "musts": 2
+      },
+      "claude-haiku-5-5": {
+       "verdict": "PARTLY",
+       "musts": 2
+      }
+     },
+     "check_of": "J26",
+     "round": 1,
+     "verdict": "PASS"
+    }
+   ],
+   "api": {
+    "calls": 12,
+    "dollars": 2.2908
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 42,
+     "cache_read": 1416292,
+     "cache_write": 49003,
+     "output": 4858
+    },
+    "total": 1470195,
+    "messages": 21,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/5a634dae-6b37-599b-a95b-1fcdd44b8a92.jsonl"
+   }
   }
  ],
  "warned": []
