@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:32+01:00",
+ "updated": "2026-12-14T19:55+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "The street the Saltline way (C5b): Fable's fourth and last slice of attempt 1 since 17:56, after the checker ruled on two unfair tests; C7 set to Fable",
+ "now": "The street the Saltline way (C5b): attempt 1's four Fable slices done (189 builder minutes); the check with the blind judge since 19:44; a second attempt, if needed, stays on Fable",
  "next": "Then C6, Wet streets and rain (half built), C7 Night and air, B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "Last week ended at 99% (your word, 13:01). The new week began at 13:00; first reading at 14:13.",
+ "allowance": "This week: 12% at 18:14 (Fable 14%), from the 13:00 reset.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -264,7 +264,7 @@
     ],
     [
      "cloud",
-     "Running: C5b's last slice of attempt 1 until about 19:15; the lane pre-reads the plans of C15 to D3"
+     "Running: C5b's check since 19:44; the lane writes the plan mends for C25 to D3 in tonight"
     ]
    ]
   },
