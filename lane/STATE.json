@@ -1,0 +1,16 @@
+{
+ "id": "R15",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1111",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": "— the guard is correct for text boxes, sliders and the other named controls on both paths and the key tests really fail on the old fault, but PageDown in Settings now lands on a slider and then change"
+ }
+}
