@@ -2,7 +2,7 @@
 
 His catches since the last run (7 Dec 14:15 to 14 Dec 14:15): 27; sessions first on none, partly on 11, he alone on 16 (his release ruling answered last week's question 1 and is not counted as his catch). Lenses added: six (25 to 30, HIS-CATCHES.md), all used in this week's three passes.
 
-Run 14:15 to about 15:10 on Opus 5.5, two Opus helpers, an Opus checker. Allowance: 3% at 14:13 (the reading task, just after the reset), inside the week's line plus 10. 44 ways merged from 92 listed; 19 new, 5 partly new. Of last week's top 15: 1 fixed, 1 set, 11 partly guarded, 2 bare.
+Run 14:15 to 14:35 on Opus 5.5, two Opus helpers, an Opus checker. Allowance: 3% at 14:13 (the reading task, just after the reset), inside the week's line plus 10. 44 ways merged from 92 listed; 19 new, 5 partly new. Of last week's top 15: 1 fixed, 1 set, 11 partly guarded, 2 bare.
 
 ## The top 15
 
