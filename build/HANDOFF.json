@@ -5,7 +5,7 @@
  "slice": 3,
  "run": "hb-20261214-1700-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-14T17:40+01:00",
+ "written": "2026-12-14T17:47+01:00",
  "status": "oracle flagged",
  "what_changed": [
   "In a bright spell, broken cloud now lays soft patches of shade on the street and its fronts. The shade takes the sun's light only and leans up a wall the way the sun does. It lies still, as the spell's sky does.",
@@ -43,7 +43,7 @@
   },
   {
    "oracle": "C5b-O7",
-   "last_error": "not run as one oracle. On build f26a44c32211, both seeds: C5 pending. A1 pending."
+   "last_error": "not run as one oracle. On build f26a44c32211, both seeds: C5's O1, O2, O3, O4, O5 and O7 all pass, exit 0 (O1 worst lift 0.0014; O3 residual 4.99% and 4.95% of 6%; O4 153 pictures a seed, worst near-black 0.290 and 0.299). C5-O6 and O8 not run (judges' records). A1 O2 and O10 pass, exit 0, run alone after the others had ended (the run prints only its pass lines without --out, so no percentile was kept)."
   }
  ],
  "open_items": {
@@ -147,12 +147,12 @@
    "decision_line": "B-146"
   }
  ],
- "minutes": 40.0,
+ "minutes": 48.0,
  "faults": [],
  "next_action": "The verifier rules on the two flags first: B-145 (C5b-O5's bright spread bar of 0.2162 against the data's afternoon sun) and B-146 (C5b-O4's paving share read under the game's hint box). The last slice then resumes on stage-1-wip/C5b at build f26a44c32211 and reads the ruling and B-142 to B-146. In order: (1) the grey day's two O5 lines if they still stand (look.mirror_horizon_share, in the working note, is ready to try; then more on the far street); (2) the label sheet (LOOK-F01-TEX) with words from data only; (3) the brick tile at 1,024 px and the deck's boards; (4) the cars, only if one can pass its own check (read N09-13-CAR-COSTS and 4.6.1 first), else none; (5) aerials, smoke, a small shadow box round the player. Before the verifier: C5b O1 to O6, C5's whole run with its judges' records and A1 O2, O10 on the final build, both seeds; tell the verifier of B-127, B-128, B-129, B-137, B-138, B-140, B-141 and B-142 to B-146.",
  "working_note": {
   "built": [
-   "Slice 3, build f26a44c32211. To build: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node build.mjs --out DIST (build.mjs is in the copy now; under a second). The lints want the same variable. Times here: the stands tool at 270 steps, both weathers, 1 minute; the C5b run 5 minutes; C5's O1 to O5 and O7 about 15; then A1 O2, O10. Leave 25 minutes for the last runs.",
+   "Slice 3, build f26a44c32211. To build: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node build.mjs --out DIST (build.mjs is in the copy now; under a second). The lints want the same variable. Times here: the stands tool at 270 steps, both weathers, 1 minute; the C5b run 5 minutes; C5's O1 to O5 and O7 12; A1 O2, O10 5 (one after another). Leave 25 minutes for the last runs.",
    "Slice 3, cloud shade: core.js CLOUD_PARS (cloudShade(world point): three scales of hash noise, the point carried down the sun's ray to the ground) and cloudLights(name) (the library's lights_fragment_begin, the sun's light times the shade). Used by lit() (figures, old town) and grime.js grimed(). effects.js frame() sets U.uCloudShade, U.uCloudK from look.spell_cloud_shade; share 0 outside a spell.",
    "Slice 3, rain on upright faces: the last block of grime.js FOOT_F, uniforms uSideWet and uSideK from look.wet_upright; uWet and uInside now go to every grimed material (uWet is declared in PARS_F, uSunDirW in CLOUD_PARS: declare neither twice). Slate: maptown.js M.slate = grimed(.., 'slate'). WET_LIGHT_F: wFace (the face's tilt), wNear (the ripple's fade), the highlight times cloudShade.",
    "Slice 3, figures: rig.js and figures.js set castShadow and receiveShadow on the skinned meshes (B-144). The shade's place: a still pattern, so a scan is exact: copy DIST, swap the two offsets in the bundle's uCloudShade.value.set(...) for a window value, step 90 and grab at each stand.",
@@ -201,11 +201,11 @@
    },
    {
     "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3,O4,O5,O7 (build f26a44c32211, both seeds)",
-    "result": "C5 pending."
+    "result": "C5's O1, O2, O3, O4, O5 and O7 all pass, exit 0 (O1 worst lift 0.0014; O3 residual 4.99% and 4.95% of 6%; O4 153 pictures a seed, worst near-black 0.290 and 0.299). C5-O6 and O8 not run (judges' records)."
    },
    {
     "test": "node test/oracles/A1/run.mjs DIST --only O2,O10 (build f26a44c32211, both seeds, after the others had ended)",
-    "result": "A1 pending."
+    "result": "A1 O2 and O10 pass, exit 0, run alone after the others had ended (the run prints only its pass lines without --out, so no percentile was kept)."
    },
    {
     "test": "node test/builder/c5b_stands.mjs DIST OUT 1990 both 270 (four builds; the last is the final build) and both 60 (two builds)",
