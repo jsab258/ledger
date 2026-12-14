@@ -104,8 +104,8 @@ Order of authority: canon, RULINGS and RULINGS-ENFORCED.md (his rulings moved th
 Silent. Take the smallest playable reading: the smallest that keeps the laws and rulings, passes the story, passes the visual and interaction rubric and meets the number floors. Build it general. Put any number in a data row marked "builder's first value". Write a decision line. The floors are in FINISH-1.md and the step block:
 - labs: each lab's standard in 6.11 (2,000-run shares within 5 points, grip within 0.01, the same end at 30, 60 and 144 frames a second);
 - fighting: FIT-P18, and CS-11's careful and masher shares;
-- routines: FIT-G9's crowd band (dry: inside it; rain: inside half of it), every named person on his schedule rows, and no sampled hour under a quarter of the dry band's low figure;
-- talk: every person met can be spoken to and left by Escape; no line repeated within 30 minutes of play; every act reachable from suggested lines; a typed line is at most one act.
+- routines: the people drawn in one screen() frame at Quay Street's parade front, sampled each game hour, inside the hour band's frame_min to frame_max (dry: inside it; rain: inside half of it), every named person on his schedule rows, and no sampled hour under a quarter of the dry band's frame_min;
+- talk: every person met can be spoken to and left by Escape; no line repeated by the same speaker within 30 real minutes of play, and no shared street line heard twice in one real hour anywhere; every act reachable from suggested lines; a typed line is at most one act.
 
 Wrong (parts clash, a part contradicts a ruling or another stage's shape, or cannot run in the browser): the ruling wins; between parts, the newer by BLUEPRINT-11; an Unreal-only part is built in its light browser form; then a decision line. If a story's wording contradicts its parts, the parts win, with a decision line.
 
@@ -338,9 +338,9 @@ Routes: P.
 ### C1 The crowd
 1.7; 0.9 to 1.4 h; first, scout, Fable.
 Builds: L3 2.1.1 2.1.5 FIT-G9 FIT-G10 3.2.4 3.6.3 FIT-F19 FIT-L01 4.3.3 4.4 4.9 4.10 FIT-P45 CLK-03 INV-09 INV-28 G09 G23.
-Reads: 4.1.1 4.2.1; build/notes/SCOUT-crowd.md; data/routines.json, crowd.json, people/.
+Reads: 4.1.1 4.2.1; build/notes/SCOUT-crowd.md; data/routines.json, crowd.json, people/, timetables.json, places.json.
 Proves: S01's world lines.
-Finish: every named person keeps his schedule rows; the crowd, counted as drawn each game hour, sits inside FIT-G9's band when dry and inside half of it in rain, and no hour falls under a quarter of the dry band's low figure; no street line repeats within 30 minutes.
+Finish: every named person keeps his schedule rows; shops keep FIT-G10's opening hours and at 23:00 at least three places are open with people in them; the people drawn in one screen() frame at Quay Street's parade front (data/crowd.json zone z_parade_quay_street), sampled each game hour, sit between that hour band's frame_min and frame_max when dry and inside half of it in rain, and no hour falls under a quarter of the dry band's frame_min; no line is repeated by the same speaker within 30 real minutes of play, and no shared street line is heard twice in one real hour anywhere; a named human review at S01's gate walks 30 minutes through crowds with its H screenshots, no clipping or jams (2.1.5).
 Routes: P S R.
 
 ### C1b Bodies, faces and clothes
@@ -348,47 +348,47 @@ Routes: P S R.
 Builds: 5.1.1 5.1.2 5.1.3 5.1.4 5.1.5 5.2.5 5.11.3 INV-07 GV2.
 Reads: 5.11.1 5.11.2; data/people/, crowd.json.
 Proves: S01's first people, the quay crowd.
-Finish: keyframes at talk distance and of the quay crowd pass the rubric; no identical pair of people in one frame (5.1.5); every body an adult. From C5 to C7, which run before the cab, the crowd and its props (LOOK-FIRST-1): the grey-day, bright-spell and night views with the crowd drawn pass C5's, C6's and C7's finish tests again; what the cab (B2), C1 and C1b add carries C5's grime and period lettering (the cab's paint layer among them), C6's wet rows (rain on the cab's roof and bonnet, its dry underside, and clothes drying indoors among them) and C7's standards (5.11.4); perf() over 600 ticks with the crowd and the wet mirror on logs the frame rows, draw calls and triangles on High (TP-06.3).
+Finish: keyframes at talk distance and of the quay crowd pass the rubric; no identical pair of people in one frame (5.1.5); every body an adult; a named human review at S01's gate with keyframes of the quay crowd shows height, build and age differing as the people data holds them (GV2); a named human review of the quay crowd at S01's gate shows no stiff idle and nobody frozen stiff (5.2.5). From C5 to C7, which run before the cab, the crowd and its props (LOOK-FIRST-1): the grey-day, bright-spell and night views with the crowd drawn pass C5's, C6's and C7's finish tests again; what the cab (B2), C1 and C1b add carries C5's grime and period lettering (the cab's paint layer among them), C6's wet rows (rain on the cab's roof and bonnet, its dry underside, and clothes drying indoors among them) and C7's standards (5.11.4); perf() over 600 ticks with the crowd and the wet mirror on logs the frame rows on High (TP-06.3); benchmark at the night view's stand with the crowd and the wet mirror on logs draw calls at most 1,000 and triangles at most 1.5 million (8.11.1's caps).
 Routes: P S R.
 
 ### C2 Sheila's walk-round
 1.3; 0.7 to 1.1 h; volume, Fable or Opus.
 Builds: 1.1.7 3.2.1 4.3.2 6.10 INV-01 INV-14 INV-20 verb:sit verb:smoke verb:read.
-Reads: 3.6.1 6.7; data/lines/story.json.
+Reads: 3.6.1 6.7; data/lines/story.json, letters-and-print.json.
 Proves: S01's walk-round lines.
-Finish: Sheila walks her round on her own routine and says each of her six lines at the thing itself; sit, smoke and read work at their places.
+Finish: Sheila walks her round on her own routine and says each of her six lines at the thing itself; the flat is up the stair from the office, where Frank sleeps and the game saves (4.3.2); the verbs mark Frank as stopped or smoking, not as loitering (1.1.7); sit, smoke and read work at their places; a letter or paper Frank holds opens on screen with its words (6.10).
 Routes: P S R.
 
 ### C2b The Hook's sound
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.5.3 5.5.4 5.5.7 SND-TV-WALLS SND-KEYSCENE-PASS 2.1.6 SND-34 SND-35 8.4.1.
-Reads: blueprint/SOUND-PLAN.md; the played key scenes; data/sounds.json.
+Reads: blueprint/SOUND-PLAN.md; the played key scenes; data/sounds.json, timetables.json.
 Proves: S01's sounds.
-Finish: every loop and timed sound of the Hook heard by mix(); a television murmurs through lived-in walls at night; every cue the played key scenes name is in sounds.json with its file or marked owed.
+Finish: every loop and timed sound of the Hook heard by mix(); a television murmurs through lived-in walls at night; crossing a door changes the room reverb's wet level over at least 0.5 s with no audible jump (5.5.4, SND-16); during a spoken line the bed is at least 6 dB under the voice (5.5.7, SND-24); with the sound-shown assist on, each of the four cues (Frank's loud noise, a street gone quiet, a shout, a car heard) shows its word at the screen's edge and none shows with the assist off (8.4.1, SND-26); every cue the played key scenes name is in sounds.json with its file or marked owed. The ferry horn sounds at each departure in timetables.json and at no other minute (2.1.6). A line's date, weekday and weeks or days to Christmas equal the clock's on every seeded day, and no line is typed with a date (2.1.6).
 Routes: H N P.
 
 ### C2c The radio station
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.7.1 FIT-P09 2.4.5 SND-28.
-Reads: 5.5.7; data/sounds.json, light-weather.json; build/pc/MEDIA.json.
+Reads: 5.5.7; data/sounds.json, light-weather.json, timetables.json; build/pc/MEDIA.json.
 Proves: the station's hours.
-Finish: the station heard by mix() on the caff's and the office's sets; the weather bulletin matches the seeded day; every item through the small-speaker filter; an owed item is silence for its length.
+Finish: the station heard by mix() on the caff's and the office's sets; over 30 seeded days, every bulletin's words for today and tomorrow equal that day's drawn weather in the weather log (pass: no difference; a bright spell is read when the seed draws one); every item through the small-speaker filter; the music count is 10 to 12 music briefs and recipes in data, each carrying its tool and licence line, with files owed counting as present; the content check finds no real band, brand, drink or gambling word in any item; no score plays in stage 1; no music station plays in the cab, and music is heard only where it plays in the world (5.7.1, FIT-P09, SND-28); an owed item is silence for its length. Every {to} and {from} in a dedication resolves to an adult in the people records; each bulletin names the next departures in timetables.json and the Sunday line equals ferry.sun; the sea line matches its table row for the day's drawn type (2.4.5).
 Routes: H P S.
 
 ### C3 The act menu
 2.0; 1.2 to 1.8 h; first, Fable.
-Builds: L1 RT2-03 2.14.1 3.2.6 3.6.6 3.6.7 3.6.8 RT-14 8.8 10.11 R01 R20 R21 R22 ai-brain/BRAIN-SWITCH.md verb:talk-ask verb:talk-agree verb:talk-refuse verb:talk-offer verb:talk-threaten verb:talk-promise verb:talk-claim verb:talk-smalltalk verb:talk-leave.
-Reads: 6.7 3.6.1; FOUNDATION B.5; data/line-situations.json, lines/frank.json.
+Builds: L1 RT2-03 2.14.1 3.2.6 3.6.6 3.6.7 3.6.8 RT-14 8.8 10.11 R01 R20 R21 R22 ai-brain/BRAIN-SWITCH.md verb:talk-ask verb:talk-agree verb:talk-refuse verb:talk-offer verb:talk-threaten verb:talk-promise verb:talk-claim verb:talk-smalltalk verb:talk-leave verb:talk-insult.
+Reads: 6.7 3.6.1; FOUNDATION B.5; data/line-situations.json, lines/frank.json; production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl.
 Proves: S01's talk lines.
-Finish: S01's talk by keys, by pad and typed; all ten talk acts on the menu with a named person; a typed line is at most one act, and one matching no suggested line is none; the AI notice once before the first talk; every act a deed.
+Finish: S01's talk by keys, by pad and typed; all ten talk acts on the menu with a named person; a typed line is read into at most one of RT-14's ten acts and answered in character, and two conflicting acts are answered as not understood; on the labelled set typed-talk/RT14-SET-2026-11-21.jsonl (300 lines, 67 hard) the reader's act matches the label or an allowed alternative on at least 95% of lines and 90% of hard lines, and every amount is read exactly (RT-14, R20, 6.7); the AI notice once before the first talk; the runtime content guard screens every suggested and typed line by meaning before it is heard (8.8, R21); every act a deed.
 Routes: P S R. Records: the deed record's first fields; save bump.
 
 ### C4 The Ledger
 2.0; 1.2 to 1.8 h; first, Fable.
 Builds: S01 6.2.1 6.2.2 6.2.3 7.1 INV-19 TP-03.6 R08.
-Reads: 6.1.1 6.1.2 R22; data/ledger-texts.json.
+Reads: 6.1.1 6.1.2 6.2.4 R22; data/ledger-texts.json.
 Proves: S01 whole.
-Finish: S01 whole twice; the Ledger's four pages; every line traces to a deed Frank saw, heard or was told, the cause said; the Money page in shape only. The Ledger-line trace counts from here. From C5 (LOOK-FIRST-1): AX-11's pass over the cues C1 to C4 add (the high-contrast edge on the crowd, the act menu, the Ledger's pages), a fresh reviewer naming each; street to shop settles within 4.5 s into each shop interior C1 to C4 add, and none of those interiors shows a black frame.
+Finish: S01 whole twice; the 7.1 bar log runs on every run from New game and holds S01's opening bars (control within 1.5 minutes, the ferry shot skippable, no 60 s without a choice or control, the AI notice once before the first talk); the Ledger's four stage 1 pages (Open, People, Day book and Money in words; 6.2's stage line), with Money in words in shape only (6.2.4); every line traces to a deed Frank saw, heard, or did, or was told of, the cause said. The Ledger-line trace counts from here. From C5 (LOOK-FIRST-1): AX-11's pass over the cues C1 to C4 add (the high-contrast edge on the crowd, the act menu, the Ledger's pages), a fresh reviewer naming each; street to shop settles within 4.5 s into each shop interior C1 to C4 add, and none of those interiors shows a black frame.
 Routes: P S R.
 
 ### C7b The rest of the Hook and its traffic
@@ -513,7 +513,7 @@ Routes: H P S R.
 
 ### C21 Every act on suggested lines
 1.7; 0.9 to 1.4 h; volume, Fable or Opus.
-Builds: verb:talk-insult.
+Builds: none.
 Reads: RT-14 3.6.6; data/lines/frank.json.
 Proves: N02's acts by keys.
 Finish: every remaining stage 1 act reachable from suggested lines wherever it fits; no outcome needs a typed line.
