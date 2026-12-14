@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T10:08+01:00",
+ "updated": "2026-12-14T12:06+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 96% at 08:13 on Mon (your reading), Fable 79%. Your ok of 09:48: the lane and the preparation use about 2 points until the 13:00 reset (ending near 98%); the build stays paused until 12:40.",
+ "allowance": "This week: 96% at 12:00 on Mon (your word), Fable 79% at the last reading. Your ask at 12:02 to pick up the pace: the Fable look test started at 12:05 on this week's leftover; the week resets at 13:00.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -248,19 +248,19 @@
    "items": [
     [
      "you",
-     "Done 09:48: your ok for the lane and preparation from 10:00, the Fable test at 13:00"
+     "Done 09:48: your ok for the lane and preparation from 10:00"
     ],
     [
      "me",
-     "Done: the lane now pairs every Flash job with an automatic Claude check (up to two fix rounds), puts back files outside a job's brief, and runs up to six workers"
+     "Done: the lane pairs every Flash job with an automatic Claude check (up to two fix rounds) and puts back files outside a job's brief"
     ],
     [
      "cloud",
-     "From 10:41: the lane runs the PageDown guard and its check, J15's plan mends cleaned, and the pre-read of B5 to B9, each checked by Claude"
+     "Since 10:43: six lane rounds; every first check found real faults (wrong figures, decisions written in, an untested trap); fixes running"
     ],
     [
      "me",
-     "13:00: the Fable look test (Quay Street in one shot, the Saltline way), judged blind beside Flash's street, C5 and Saltline"
+     "Running since 12:05 (moved up from 13:00 at your ask): the Fable look test, Quay Street in one shot the Saltline way, then judged blind beside Flash's street, C5 and Saltline"
     ],
     [
      "cloud",
