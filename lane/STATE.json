@@ -1,0 +1,16 @@
+{
+ "id": "J16b-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1243",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the PageUp/PageDown skip, the restored J14-O5 and the new O1 to O4 cases look sound, but Home still lands on a control that eats the next page key (O5 red), so the build should not take this in unti"
+ }
+}
