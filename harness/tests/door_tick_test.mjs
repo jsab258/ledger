@@ -36,6 +36,12 @@ check('a frames call with no fps is refused', noFps.ok === false && /fps/.test(n
 check('a refused frames call runs no frame and banks nothing', stepped === 0 && presents === 0 && dtSeen.length === 0,
   'steps ' + stepped + ', presents ' + presents + ', banks ' + dtSeen.length);
 
+// 1b. A frames call with an fps outside 30, 60 and 144 is refused too, and banks nothing.
+const badFps = await door.tick({ frames: 5, fps: 120 });
+check('a frames call at 120 fps is refused', badFps.ok === false && /fps/.test(badFps.error || ''), JSON.stringify(badFps));
+check('a refused 120 fps call runs no frame and banks nothing', stepped === 0 && presents === 0 && dtSeen.length === 0,
+  'steps ' + stepped + ', presents ' + presents + ', banks ' + dtSeen.length);
+
 // 2. A frames call banks dt = 1/fps in the game's own bank and answers the launch step counter.
 const f30 = await door.tick({ frames: 5, fps: 30 });
 check('30 fps banks dt = 1/30 a frame', dtSeen.length === 5 && dtSeen.every((d) => d === 1 / 30), JSON.stringify(dtSeen));
