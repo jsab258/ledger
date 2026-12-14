@@ -1,0 +1,6 @@
+status: done
+
+What I did: wrote FIXES.md's mends for C1, C1b, C2, C2b, C2c, C3 and C4 into production/lane/build-plan/STAGE-1-PROMPT.md, with each question answered by FIXES.md's recommended option (first option where two unnamed); updated heading 3's routines and talk floors as the C1 advisor note gives; moved verb:talk-insult to C3 in Builds, C21 Builds and COVERAGE-1.csv. Clause text for C1 question 4 and C1b questions 1 to 3 was written by this job as FIXES gives no full clause, and is marked in lane/REPORT.md. No share or hours move, so BUILD-METHOD.md and build/STATE.json are unchanged.
+What is next: a slice or the advisor must apply the two outside-step finish lines (C28 Finish from the C1 advisor note and C19 Finish from C3 item 2) because this slice forbade touching steps outside the seven; the verifier must add the benchmark door read behind C1b's Finish; the story lane owes C2's six walk-round records and the writing lane owes C2c's radio content and air flag.
+Files that matter: production/lane/build-plan/STAGE-1-PROMPT.md, production/lane/build-plan/COVERAGE-1.csv, lane/REPORT.md.
+Checks ran: all 27 old prompt strings and both coverage row strings found exactly once; share sum 100.0 in prompt, BUILD-METHOD step table and STATE agree; cover_check.py 0 failures; order_check.py 0 failures.
