@@ -855,6 +855,18 @@
    "value": 5,
    "unit": "m",
    "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): the picture drawn from a place this much further on than the game's own camera moved between two of the eye's measures was cut to another view (a fixed view placed, moved or taken away); its measure is always taken and the eye opens settled on it"
+  },
+  {
+   "id": "look.rain_streak_seed",
+   "value": 1990,
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-POST; build/DECISIONS.md B-164): the seed the rain's streaks are placed from when the picture is set up, the same on every load (src/render/effects.js mkRain). The year the game is set in; not picked by any reading"
+  },
+  {
+   "id": "look.gull_seed",
+   "value": 1990,
+   "unit": "",
+   "src": "builder's first value (C5b; build/DECISIONS.md B-164): the seed the twelve gulls' rounds are placed from when the picture is set up, the same on every load (src/render/effects.js mkGull). The year the game is set in; not picked by any reading"
   }
  ],
  "materials": [

@@ -6,7 +6,7 @@
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
 import { createBank, createJobQueue, createTickLog, worldStepsFor, budgetRows } from './game/step.js';
-import { STEP_SECONDS, clock, tickOfMinute, chance, hasClock, restoreClock, seedNow } from './game/time.js';
+import { STEP_SECONDS, TICKS_PER_GAME_MINUTE, clock, tickOfMinute, chance, hasClock, restoreClock, seedNow } from './game/time.js';
 import { unpackPeople } from './people_save.js';
 import { num } from './game/data.js';
 import { spineFaults } from './game/spine.js';
@@ -1048,7 +1048,7 @@ function pictureNow() {
   try {
     const src = gfx().renderer.domElement;
     if (!src || !src.width) return null;
-    frame(0, time, drawCostS > 0 ? drawCostS : undefined);
+    frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
     if (!picCv) picCv = document.createElement('canvas');
     picCv.width = PIC_W;
     picCv.height = Math.max(1, Math.round((PIC_W * src.height) / src.width));
@@ -1442,9 +1442,9 @@ function fixedStep() {
     // measured at once (on the real clock the frame after this step does it).
     const k0 = stopwatch();
     if (lookStep() && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play') {
-      lookMeasureFrame((t) => {
+      lookMeasureFrame(() => {
         syncActors(0, camera);
-        frame(0, t, drawCostS > 0 ? drawCostS : undefined);
+        frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
       });
       TICKLOG.noteAfter('look', stopwatch() - k0, 1, G.t);
     }
@@ -1453,13 +1453,18 @@ function fixedStep() {
 // C5b (B-152): on the stepped clock the eye measures by the step count alone. When the steps are presented and the
 // look's own gap has passed, the picture is drawn once for the measure, outside the logic step's time. A cut found
 // there (the view or the light was set) leaves that picture exposed for the place left, so it is drawn once more.
+// C5b (B-164): the picture's own time (the rain's fall, the water's run, the gulls' rounds, a lamp's flicker). On
+// the real clock it adds each drawn frame's length. On the stepped clock, in play, it is the game clock's own
+// count of real seconds (his clock: 120 real seconds a game hour), so the same steps draw the same picture on any
+// machine and at any frame rate. The title, where no game time passes, keeps the frame's.
+const pictureTime = () => (stepped && G.story.phase !== 'title' ? G.t * TICKS_PER_GAME_MINUTE * STEP_SECONDS : time);
 function lookAfterSteps() {
   if (!stepped || window.LEDGER_NORENDER || G.story.phase !== 'play' || !lookStepDue()) return;
-  const draw = (t) => {
+  const draw = () => {
     syncActors(0, camera);
-    frame(0, t, drawCostS > 0 ? drawCostS : undefined);
+    frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
   };
-  if (lookMeasureFrame(draw)) draw(time);
+  if (lookMeasureFrame(draw)) draw();
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
@@ -1661,8 +1666,8 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
   last = now;
-  time += dt;
   const ph = G.story.phase;
+  time = stepped && ph !== 'title' ? pictureTime() : time + dt;
   FRAMELOG.note(Math.max(0, now - lastFrame), 0);
   if (lastDrew) {
     // the frame before this one was drawn: this is what it truly cost, and only now has it truly ended (the

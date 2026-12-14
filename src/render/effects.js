@@ -14,6 +14,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter, lookNum, spellNow, airNow } from './look.js';
 import { clamp, lerp } from '../util.js';
+import { rng } from './dressbuilder.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
@@ -276,7 +277,13 @@ export function initRenderer(cv) {
   setQuality(G.settings.quality);
   return { renderer, scene, camera };
 }
+// C5b (B-164): the gulls' rounds and the rain's streaks are placed from seeds in data (look.gull_seed,
+// look.rain_streak_seed), the same on every load, and moved by the picture's time alone: the same steps on the
+// stepped clock draw the same picture (STAGE-1-PROMPT 4: the same record twice).
+let gullChance = null;
 function mkGull() {
+  if (!gullChance) gullChance = rng(lookNum('look.gull_seed'));
+  const R = gullChance;
   const g = new THREE.Group(),
     m = new THREE.MeshBasicMaterial({ color: 0xd8d8d2, side: THREE.DoubleSide, fog: true });
   const wing = () => {
@@ -297,13 +304,14 @@ function mkGull() {
     g,
     l,
     r,
-    cx: 20 + Math.random() * 80 - 40,
-    cz: 58 + Math.random() * 30,
-    rad: 8 + Math.random() * 22,
-    h: 10 + Math.random() * 16,
-    sp: 0.25 + Math.random() * 0.3,
-    ph: Math.random() * 6.3,
-    dir: Math.random() < 0.5 ? 1 : -1,
+    cx: 20 + R() * 80 - 40,
+    cz: 58 + R() * 30,
+    rad: 8 + R() * 22,
+    h: 10 + R() * 16,
+    sp: 0.25 + R() * 0.3,
+    ph0: R() * 6.3,
+    ph: 0,
+    dir: R() < 0.5 ? 1 : -1,
   };
 }
 function mkRain(n) {
@@ -312,11 +320,12 @@ function mkRain(n) {
     rain.geometry.dispose();
   }
   const pos = new Float32Array(n * 6),
-    end = new Float32Array(n * 2);
+    end = new Float32Array(n * 2),
+    R = rng(lookNum('look.rain_streak_seed'));
   for (let i = 0; i < n; i++) {
-    const x = Math.random() * 44,
-      y = Math.random() * 20,
-      z = Math.random() * 44;
+    const x = R() * 44,
+      y = R() * 20,
+      z = R() * 44;
     pos.set([x, y, z, x, y, z], i * 6);
     end[i * 2] = 0;
     end[i * 2 + 1] = 1;
@@ -842,7 +851,7 @@ export function frame(dt, t, cost) {
     const vis = n < 0.6 && !ins;
     g.g.visible = vis;
     if (!vis) continue;
-    g.ph += dt * g.sp * g.dir;
+    g.ph = g.ph0 + t * g.sp * g.dir;
     const x = g.cx + Math.cos(g.ph) * g.rad,
       z = g.cz + Math.sin(g.ph) * g.rad * 0.7,
       y = g.h + Math.sin(g.ph * 2.3) * 2;
