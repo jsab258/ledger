@@ -1,0 +1,16 @@
+{
+ "id": "J31-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-2252",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the entries and paths look sound, but the false worth-a-look count and the overstated path check must be corrected before the advisor takes the sweep in."
+ }
+}
