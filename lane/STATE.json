@@ -1,0 +1,16 @@
+{
+ "id": "J17-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1123",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the door and plan changes can go in, but the build should not take the work until the BLUEPRINT-06 report claim is corrected and R11's wording is shown against it."
+ }
+}
