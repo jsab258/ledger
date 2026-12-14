@@ -1090,6 +1090,38 @@
    "check_context": [
     "refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md"
    ]
+  },
+  {
+   "id": "J16b",
+   "title": "The PageDown guard mended after its Claude check",
+   "brief": "jobs/J16b-page-keys-mend.md",
+   "base": "origin/flash-lane/J16",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J16",
+    "flash-lane/R15",
+    "flash-lane/J14"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "test"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/flash-lane/R15:lane/REVIEW.md"
+   ]
   }
  ],
  "review_slots": 4,
