@@ -1,21 +1,26 @@
 status: done
 
-What I did: mended the panel's PageUp and PageDown target choice in src/ui.js so they skip controls that own
-the page keys (sliders, selects, text boxes, text areas, editable content); Home and End still take the first
-and last item. Restored J14-O5 to J14's own text (no ArrowDown step). Added the key-prevented probe to
-test/oracles/J16/lib.mjs, required the talk box's PageUp and PageDown to be unprevented in O2, and added O3
-(title path text box, text area and select) and O4 (real end-screen playtest text area). Updated run.mjs and
-the README.
+What I did: fix round 1 after the Claude check. Added J16-O5 (Home then PageDown on Settings: Home must not
+land on a control that owns the page keys, and PageDown must leave the subSize select unchanged while moving
+the focus) to test/oracles/J16 and its run.mjs; it fails on J14's build (Home lands on the subSize select), on
+J16 un-mended (5ab96a0545ce) and on this branch (same trap). Kept Home at index 0 because the restored J14-O5
+requires index 0 and may not be softened; the Home trap is therefore open and flagged in lane/REPORT.md for
+the verifier, not decided here. Updated the src/ui.js comment to name that conflict. Added unprevented-key
+checks to the slider steps of J16-O1 and O2 (NOTE 7), corrected O3's select wording and Chromium caret comment
+(NOTE 4) and O4's header on why its text has no space (NOTE 5). Regenerated the diff stat after the last edit;
+build/briefs/verify.md comes from J14's branch base, not from J16 or this slice.
 
-What is next: nothing for J16b; the brief's done line is met.
+What is next: the verifier's ruling on the Home conflict (amend J14-O5's Home and PageUp index 0 checks and
+let Home skip owning controls, or accept Home landing on the select); nothing else for J16b.
 
-Files that matter: lane/REPORT.md (one line per task, before and after runs, diff stat); src/ui.js;
-test/oracles/J14/o5-page-keys.mjs; test/oracles/J16/lib.mjs, o2-play-page-keys.mjs, o3-title-controls.mjs,
-o4-end-textarea.mjs, run.mjs, README.md.
+Files that matter: lane/REPORT.md (one line per task, before and after runs for every case, the conflict
+options, real diff stat); src/ui.js (comment only in this round; the PageUp/PageDown skip is slice 1's);
+test/oracles/J16/o5-home-pagedown.mjs (new), o1-title-page-keys.mjs and o2-play-page-keys.mjs (slider keys),
+o3-title-controls.mjs, o4-end-textarea.mjs, lib.mjs (slice 1 key probe), run.mjs and README.md;
+test/oracles/J14/o5-page-keys.mjs (restored J14 text, no diff).
 
 Checks I ran and their results: builds before 8a52457a764c (origin/flash-lane/J14), J16 un-mended 5ab96a0545ce
-and after 867723797b1a (this branch), all exit 0. J16 suite on before FAIL O1, O2, O3, O4; on after PASS all
-four. J14 suite on after PASS O1, O2, O3, O5; J14-O5 alone FAIL on 5ab96a0545ce (End and Home stuck on index 12)
-and PASS on 867723797b1a with no step added. A1 quick oracles on after (O1, O2, O4, O5, O6, O8, O9, O10, O11)
-9 of 9 PASS. Observation recorded in the report: Space is still prevented in a text area by the in-play key
-listener (not part of this brief, untouched).
+(de08c22cf) and after 867723797b1a (this branch), exit 0. J16 suite on after: PASS O1, O2, O3, O4, FAIL O5
+(flagged conflict), exit 1. J16 suite on before J14: FAIL O1 to O5, exit 1. J14 suite on after: PASS O1, O2,
+O3, O5, exit 0. J14-O5 on J16 un-mended: FAIL (End/Home/PageUp index 12). A1 quick oracles on after: 9 of 9
+PASS; A1-O3 and O7 not run (long runs outside the quick set); npm test not runnable in this sparse copy.

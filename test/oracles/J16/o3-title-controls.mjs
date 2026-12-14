@@ -6,8 +6,8 @@
 // browser) and the focus stays on the control. The text box and the text area keep their text; a one-line text
 // box also keeps its caret at 4 because Chromium does not move the caret on PageUp or PageDown in a single-line
 // input (this caret assertion depends on that browser behaviour). A text area moves its own caret natively,
-// and the select may change its own choice (PageDown moves Standard to Small and PageUp back), which the oracle
-// reports and does not forbid: leaving the key to the control is the point. Before J16b's guard (J14's build)
+// and the select may change its own choice (in the last run PageDown moved Standard to Large and PageUp to
+// Small), which the oracle reports and does not forbid: leaving the key to the control is the point. Before J16b's guard (J14's build)
 // the title guard prevented every page key and the panel took the focus. The text box and the text area are
 // added to the open Settings panel by this oracle: the game has no title-path text box of its own, and the
 // review asked for one.
