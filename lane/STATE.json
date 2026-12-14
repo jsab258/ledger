@@ -1,0 +1,16 @@
+{
+ "id": "J33-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-2252",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": ". The build can take the sweep in and add the 17 entries to `EARLIER-WORK.json` and the step blocks."
+ }
+}
