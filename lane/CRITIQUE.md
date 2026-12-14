@@ -1,34 +1,22 @@
-# Claude's check 1 of your done hand-off (fix round 1 of 2)
+# Claude's check 2 of your done hand-off (fix round 2 of 2)
 
 Your job is open again: fix every MUST point below, commit, and hand off done again. A NOTE is yours to judge.
 
-1. MUST, lane/FIXES.md, C9 item 1 (Proves and Finish mend). The mend drops "S02 whole" from C9 and says the whole check "belongs at C11's Finish". C11's Finish proves "S04 whole", not S02, so S02 whole is then proved by no step. Moving a story's proof is a plan decision. Turn it into a question for the advisor, with the options: C9 keeps S02 whole and the coat and carry parts move earlier, or S02 whole moves to C11 by name. Do not write replacement Finish text for the plan.
+1. MUST, HANDOFF.md "Checks ran", against lane/FIXES.md, closing NOTE under C13. The hand-off says grep found no "under either clock" in lane/FIXES.md. The phrase is in the diff, in the NOTE that begins "FIT-G5 says the beat cycle is 'about 7 real minutes under either clock'". Either correct the hand-off to say the phrase is kept inside that NOTE, or reword the NOTE so the claim holds.
 
-2. MUST, lane/FIXES.md, C9 item 1 replacement text. "the ask at twenty to ten" has no source. The only 21:40 quoted in the file is Pauline's radio call for Terry (C8 item 2). C10 item 1 quotes envelope_landing.json as "night one after 22:00", window 22:00 to 01:00. The file contradicts itself. Remove the time, or cite the card line and reconcile it with the data row.
+2. MUST, lane/FIXES.md, C14 item 1, mend text. The mend swaps "Frank runs and is caught … control back within 2 real minutes" for "time in custody passes as skipped time". The item's own evidence (RT2-22) says a caught man with nothing found is not arrested, only named and warned. In that case there is no custody, so the new Finish measures nothing. It also rewrites the plan's outcome, which is a design call. Fix: scope the text to "where the catch ends in custody", or turn the item into a question to the advisor ("what is the control-back measure when the catch ends without arrest?") and drop the replacement text.
 
-3. MUST, lane/FIXES.md, C8 item 1, "Recommended" option. It makes the tariff in fares.json win over the £2.50 to £3.50 band. That band is his ruling of 24 Nov (R11), and the prompt's order of authority puts his rulings above data files. Reverse the order: the ruling binds, and the question is how fares.json carries the band. The tariff option goes under "Alternative", marked as needing his yes. Drop the line about redrafting S04's £2.80, which is story prose.
+3. MUST, lane/FIXES.md, C13 item 1, Recommended option. The reason given is wrong: "the figure at which the beat's own 4-minute check passes". At 6 m the gap is 122 s, which already passes a 240 s check. The 10 m rule is needed only for the 120 s gap (the 2-minute gap with the second constable, FIT-G5). The Problem line "fails 120 s by 2 s" also leaves it unclear which of the two checks fails. Fix: reword the Recommended reason and the Problem to say the 120 s second-constable check is the one that needs 10 m. The oracle then reads 240 s for the single-constable case and 120 s with the second.
 
-4. MUST, lane/FIXES.md, C8 item 2 and C10 item 2. F1 is offered as the story that proves C8, and "S01 to S04 and F1" is named as the stage-1 card set. F1 appears in no step's Builds or Proves in the prompt, and the 15 stories are S01 to S09 and N01 to N06. S03 is not built until C18, so "S01 to S04" is not "built so far" at C10. Remove F1 from the recommendations, or flag it as unverified and ask which story proves the fare. For 3.1.7, use "the cards built so far in the stage" without a list.
+4. NOTE, lane/FIXES.md, C8 item 1 Evidence. "94p at night after the quarter" is unsourced. The pay rule says "a quarter more after 22:00", which most naturally applies to the whole fare and gives about 109p. Either cite how the quarter is applied or drop the night figure; the conclusion that the tariff cannot reach £2.50 is unaffected.
 
-5. MUST, lane/FIXES.md, C7b item 1. The mend text adds "the distances read from data/map.json's roads". That answers item 2 (which lengths win), which is posed as an open question. Cut the clause so the mend stands alone. The Why also says the part "stays pending on its dated study", which the mend does not say and the evidence does not support. Remove it from the Why or put it in the mend.
+5. NOTE, lane/FIXES.md, C9 item 2 mend text. "28 rounded" reads as if 29.3 rounds to 28. Use "the earlier rounded figure was 28" or drop the clause.
 
-6. MUST, lane/FIXES.md, C14 item 1. The claim that no data row holds "control back within 2 real minutes" is contradicted by the file's own evidence: police.json custody says the hours pass as skipped time, "under 2 real minutes of play". "Frank runs and is caught" leads to custody, not to the 30 to 120 s search after a lost chase. The sentence "a searched man with nothing found has control back in the same step" has no source. The "contradicts the 4-minute bound" claim is wrong, since the two figures measure different things. Rewrite: tie "control back" to custody's under-2-minutes row, or ask the advisor what the measure is. Delete the invented sentence.
+6. NOTE, lane/FIXES.md, C12 item 1 mend. The mend ends with ";" where the original Finish ended with ".". It also adds A2's O3 test to the builder's Reads, though the item's own evidence says O3 needs files outside the builder's sparse copy. Say that the verifier runs it in its scratch tree, and keep only "src/game/sim/" in the builder's Reads.
 
-7. MUST, lane/FIXES.md, C14 item 2. The mend writes provisional figures into 1.5.2's Standard as if settled. The worker's own source says the part is pending and that police.json marks the G4 speeds as pending on footage. The mend also leaves out the DP5-C02 band (median 30 to 90 s) that the problem statement names as the bar. Make it a question for the advisor: are the 5.2 versus 5.5 m/s speeds and the 7 s and 70 m rules the bar now, or still to be measured? If it stays a mend, keep "provisional" and include the band.
+7. NOTE, HANDOFF.md. "Commits made on the worktree branch lane-J21" cannot be seen in DIFF.md. The verifier should not take it on trust.
 
-8. MUST, lane/FIXES.md, C11 item 1. The mend is unneeded. Heading 4 already says the harness "picks one, never outside the window", so "all" cannot make it run N against S04's morning window. Cutting N here also makes the step inconsistent with C10, C13 and C14, which keep "all". Drop the item, or make it a NOTE. Then fix the counts table.
-
-9. MUST, lane/FIXES.md, C10 item 1 mend. It cites "story cards on paper (S02, S03)" as the scene wording. S03 is the debt scene (C18), and no evidence ties it to the ask. The mend also declares the scenes file no longer needed, which is a design decision. Cite only the card that holds the ask. Turn "no scenes file is needed" into a question.
-
-10. MUST, lane/FIXES.md, C11 item 2, "Recommended" option, together with the closing section. The closing section admits that C11's G18 and 1.6.10 tool rows were not read in full. Those parts may be where "data/tools/" is explained, so the recommendation to drop it rests on parts the worker has not read. Read them first, or reword the item as a question with no recommendation.
-
-11. NOTE, lane/FIXES.md, C13 item 2. The prompt (section 3) says a stale clock figure of 60 or 45 reads 120 with no decision line. The blueprint wording "either clock" does not block the oracle. This is the kind of hardening R11 dropped, so drop it or demote it to a note. The mend also does not show that the 7-minute cycle holds under the 120 s hour.
-
-12. NOTE, HANDOFF.md. The line "evidence by file and line" is only partly true: most evidence names a file and a quotation, not a line. The diff cannot show the commit "on lane-J21" or the scripted COVERAGE-1.csv cross-check. Neither is a fault in FIXES.md, but the verifier should not take them on trust.
-
-13. NOTE, lane/FIXES.md, Counts table. The 19, 9 and 10 totals add up now. They must be recounted after findings 1, 4, 6, 7, 8, 9 and 10 change the mends and questions.
-
-VERDICT: PARTLY. The pre-read is useful, but several mends are design decisions, rest on unsourced or invented facts, or reverse the authority order, so a fix round must correct them before the build takes the file in.
+VERDICT: PARTLY. The earlier MUST points are all mended and the counts add up (17 problems, 4 mends, 13 questions). One false hand-off claim, one mend that cannot be measured and one wrong rationale need a short fix round before the build takes the file in.
 
 (Reviewed by claude-sonnet-5-5 through the Claude API.)
 
