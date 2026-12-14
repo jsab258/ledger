@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:37+01:00",
+ "updated": "2026-12-14T13:32+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 96% at 12:00 on Mon (your word), Fable 79% at the last reading. Your ask at 12:02 to pick up the pace: the Fable look test started at 12:05 on this week's leftover; the week resets at 13:00.",
+ "allowance": "Last week ended at 99% (your word, 13:01). The new week began at 13:00; first reading at 14:13.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -247,24 +247,20 @@
    "day": "2026-12-14",
    "items": [
     [
-     "you",
-     "Done 09:48: your ok for the lane and preparation from 10:00"
-    ],
-    [
      "me",
-     "Done: the lane pairs every Flash job with an automatic Claude check (up to two fix rounds) and puts back files outside a job's brief"
+     "Done: the lane pairs every Flash job with an automatic Claude check and puts back files outside a job's brief"
     ],
     [
      "cloud",
-     "Done: J15 and J17's plan mends for C6 to B3 passed Claude's third check and went into the build; the B5 to B9 pre-read answered and being written in (J19)"
+     "Done: the plan mends for C6 to B3 in the build; B5 to B9's being written in (J19)"
     ],
     [
      "me",
-     "Running since 12:05 (moved up from 13:00 at your ask): the Fable look test, then judged blind beside Flash's street, C5 and Saltline"
+     "Done 13:31: the Fable look test (88 minutes, one shot). Two blind judges, same order: Fable 7 and 7 (grey day), 8 and 8 (bright spell); Flash's street 5 and 4, 5 and 4; the build's C5 3 and 2"
     ],
     [
      "you",
-     "After the look test: your look verdict, which sets the street step before C6; the build stays paused until then"
+     "Your look verdict, which sets the street step before C6; the build stays paused until then"
     ]
    ]
   },
