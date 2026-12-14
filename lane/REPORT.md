@@ -1,10 +1,27 @@
-# J16b: the PageDown guard mended after the Claude check (slice 2, fix round 1)
+# J16b: the PageDown guard mended after the Claude check (slice 3, fix round 2)
 
 Builds: before = 8a52457a764c, built from origin/flash-lane/J14 (9d50bb677); J16's un-mended guard =
 5ab96a0545ce, built from de08c22cf; after = 867723797b1a, built from this branch (the source is slice 1's
 code plus this round's comment-only edit in src/ui.js). All built with
 `node build.mjs --out SCRATCH --ready-start /home/claude/ready-start`, exit 0. Every number is read from the
 built page in Playwright through the J16 oracles.
+
+## Fix round 2: the Claude check 2's points
+
+1. MUST 1, status. The hand-off is `status: continue`, blocked on the verifier's Home ruling: task 1 is done
+   for PageUp and PageDown but open for Home, because J14-O5 (restored, not to be softened) requires Home to
+   land on index 0, the `subSize` select, which keeps its page keys. No Home filter was added to `src/ui.js`,
+   as the check directs. The ruling is between (a) Home skips owning controls and J14-O5's Home and PageUp
+   expectations move to index 3 (`chatterSubs`), or (b) accept the Home trap and record it.
+2. MUST 2, diff stat. Regenerated with three dots, `git diff --stat origin/stage-1-build...HEAD`, after the last
+   edit; the real output is pasted below. `build/briefs/verify.md` is not in it: that file belongs to
+   stage-1-build since the merge-base, not to this branch.
+3. NOTE 3, the J14-O5 PageUp pass. After Home, focus is on the `subSize` select, `ownsPageKeys` returns early,
+   the key goes to the select and focus never moves, so "PageUp index 0 in sight" is a product of the Home trap,
+   not evidence that PageUp pages. The real PageUp evidence is J14-O5's PageDown then End then PageUp sequence
+   (index 34 then PageUp moves) and the PageUp steps in J16-O1 and O2.
+4. NOTE 4, README. `test/oracles/J16/README.md` now says O5 is expected to fail until the Home ruling is made,
+   so the red result on this branch is not read as a regression.
 
 ## Fix round 1: the Claude check's points
 
@@ -38,8 +55,8 @@ built page in Playwright through the J16 oracles.
 
 ## Task 1: page keys never land on a control that eats them
 
-File: `src/ui.js`. Result: done for PageUp and PageDown (the brief's named handling); Home conflict flagged
-under MUST 1 above.
+File: `src/ui.js`. Result: done for PageUp and PageDown; open for Home, blocked pending the verifier's ruling
+(not done, see MUST 1 above).
 
 The panel's PageUp and PageDown choose their target from the panel items that do not own the page keys
 (`items.filter((el) => !ownsPageKeys(el))`, falling back to the whole list if none). The active control's own
@@ -48,7 +65,8 @@ text area that has the focus keeps its native keys. Choice: skipping owning cont
 because it is a filter on the existing page-target list (smallest change), while heading focus would mean
 making headings focusable in every panel and changing the arrow-key item order J14-O5 counts (35 items).
 Evidence: J14-O5 on after PASS (PageDown scroll 0 to 471, End index 34 of 35 in sight, Home index 0, PageUp
-index 0); on J16 un-mended 5ab96a0545ce FAIL (PageDown lands on the sensitivity slider, End/Home/PageUp stay
+index 0; the PageUp pass sits on the Home trap and does not show PageUp paging, see NOTE 3 in fix round 2); on
+J16 un-mended 5ab96a0545ce FAIL (PageDown lands on the sensitivity slider, End/Home/PageUp stay
 at index 12). J16-O5 Home-then-PageDown result: J14 FAIL (homeSafe false, pageOk true: PageDown prevented,
 focus moved to `sens`, select stayed Standard), J16 un-mended FAIL (both false: PageDown unprevented, select
 Standard to Large, focus stayed on it), after FAIL (both false, same as J16 un-mended); conflict as above.
@@ -61,7 +79,7 @@ J14; no ArrowDown step, no copied `editable()`). Result: PASS on after with no s
 | build | J14-O5 |
 |---|---|
 | J16 un-mended 5ab96a0545ce | FAIL: PageDown lands on the slider; End index 12 (not 34), Home index 12 (not 0), PageUp index 12 |
-| after 867723797b1a | PASS: PageDown moved and scrolled 0 to 471; End index 34 of 35 in sight; Home index 0 in sight; PageUp index 0 in sight |
+| after 867723797b1a | PASS: PageDown moved and scrolled 0 to 471; End index 34 of 35 in sight; Home index 0 in sight; PageUp index 0 in sight (this PageUp pass comes from the Home trap, see NOTE 3, and is not evidence that PageUp pages) |
 
 ## Task 3: the cases the R15 check named (and the check's Home case)
 
@@ -120,26 +138,27 @@ untouched, and O4's header says why its text has no space.
   test/oracles and test/builder are present). The J16 and A1 READMEs name only their own run commands; J14 has
   no README in the repository.
 
-## git diff --stat against origin/stage-1-build
+## git diff --stat origin/stage-1-build...HEAD
+
+(regenerated after the last edit in fix round 2)
 
 ```
- build/briefs/verify.md                  |   2 +-
- lane/BASE-HANDOFF.md                    |  28 ++++++
- lane/CRITIQUE.md                        |  29 ++++++
+ lane/BASE-HANDOFF.md                    |  28 +++++
+ lane/CRITIQUE.md                        |  18 ++++
  lane/HANDOFF.md                         |  26 +++++
- lane/REPORT.md                          | 167 ++++++++++++++++++++++++++++++++
- lane/STATE.json                         |  26 +++++
- lane/TASKS.md                           |  12 +++
+ lane/REPORT.md                          | 186 ++++++++++++++++++++++++++++++++
+ lane/STATE.json                         |  42 ++++++++
+ lane/TASKS.md                           |   8 ++
  lane/drivers/check-css.mjs              |   5 +
- lane/drivers/lib.mjs                    |  75 ++++++++++++++
- lane/drivers/measure-settings.mjs       |  40 ++++++++
+ lane/drivers/lib.mjs                    |  75 +++++++++++++
+ lane/drivers/measure-settings.mjs       |  40 +++++++
  lane/drivers/measure-settings2.mjs      |  37 +++++++
- lane/drivers/measure-settings3.mjs      |  17 ++++
- lane/drivers/measure-settings4.mjs      |  17 ++++
+ lane/drivers/measure-settings3.mjs      |  17 +++
+ lane/drivers/measure-settings4.mjs      |  17 +++
  lane/drivers/measure-talk.mjs           |  43 ++++++++
- lane/drivers/measure.mjs                |  33 +++++++
+ lane/drivers/measure.mjs                |  33 ++++++
  lane/drivers/phase.mjs                  |   7 ++
- lane/drivers/settings-factor.mjs        |  17 ++++
+ lane/drivers/settings-factor.mjs        |  17 +++
  lane/drivers/try-css.mjs                |  18 ++++
  lane/drivers/try-talk.mjs               |  21 ++++
  lane/frames/01-j14-talk-640.jpg         | Bin 0 -> 29645 bytes
@@ -149,19 +168,19 @@ untouched, and O4's header says why its text has no space.
  src/player.js                           |   9 +-
  src/ui.js                               |  37 +++++++
  test/oracles/J14/lib.mjs                |  25 +++++
- test/oracles/J14/o1-title-fits.mjs      |  46 +++++++++
- test/oracles/J14/o2-talk-words.mjs      |  60 ++++++++++++
- test/oracles/J14/o3-small-window.mjs    |  99 +++++++++++++++++++
- test/oracles/J14/o5-page-keys.mjs       |  68 +++++++++++++
+ test/oracles/J14/o1-title-fits.mjs      |  46 ++++++++
+ test/oracles/J14/o2-talk-words.mjs      |  60 +++++++++++
+ test/oracles/J14/o3-small-window.mjs    |  99 +++++++++++++++++
+ test/oracles/J14/o5-page-keys.mjs       |  68 ++++++++++++
  test/oracles/J14/run.mjs                |  36 +++++++
- test/oracles/J16/README.md              |  35 +++++++
- test/oracles/J16/lib.mjs                |  40 ++++++++
- test/oracles/J16/measure-target.mjs     |  55 +++++++++++
- test/oracles/J16/o1-title-page-keys.mjs | 106 ++++++++++++++++++++
- test/oracles/J16/o2-play-page-keys.mjs  | 154 +++++++++++++++++++++++++++++
- test/oracles/J16/o3-title-controls.mjs  |  94 ++++++++++++++++++
- test/oracles/J16/o4-end-textarea.mjs    |  56 +++++++++++
- test/oracles/J16/o5-home-pagedown.mjs   |  75 ++++++++++++++
- test/oracles/J16/run.mjs                |  38 ++++++++
- 40 files changed, 1669 insertions(+), 7 deletions(-)
+ test/oracles/J16/README.md              |  36 +++++++
+ test/oracles/J16/lib.mjs                |  40 +++++++
+ test/oracles/J16/measure-target.mjs     |  55 ++++++++++
+ test/oracles/J16/o1-title-page-keys.mjs | 106 ++++++++++++++++++
+ test/oracles/J16/o2-play-page-keys.mjs  | 154 ++++++++++++++++++++++++++
+ test/oracles/J16/o3-title-controls.mjs  |  94 ++++++++++++++++
+ test/oracles/J16/o4-end-textarea.mjs    |  56 ++++++++++
+ test/oracles/J16/o5-home-pagedown.mjs   |  75 +++++++++++++
+ test/oracles/J16/run.mjs                |  38 +++++++
+ 39 files changed, 1689 insertions(+), 6 deletions(-)
 ```

@@ -2,7 +2,8 @@
 
 Written for job J16, after the R14 review of J14's F5 mend; J16b added O3 and O4 and the prevented-key probe in
 lib.mjs after the R15 review of J16; J16b fix round 1 added O5 (Home then PageDown in Settings) and the slider
-unprevented checks in O1 and O2. Read-only once the checks are green.
+unprevented checks in O1 and O2. O5 is expected to fail until the Home ruling is made (its red result on this
+branch is not a regression); the other four are read-only once green.
 
 Run: `node test/oracles/J16/run.mjs DIST [--out RESULT.json] [--only O1,O2,O3,O4,O5]`
 
