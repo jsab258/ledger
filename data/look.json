@@ -786,7 +786,7 @@
   },
   {
    "id": "look.mirror_horizon_share",
-   "value": 0.8,
+   "value": 0.92,
    "unit": "",
    "src": "builder's first value (C5b, LOOK-F01-GROUND), the 0.8 that stood written in effects.js since slice 1, now a row: the share of the horizon's tone that the water and the wet ground mirror outside a spell. 0.92 (the sky shader's own horizon, so the far sea meets the sky) was built and run on 14 Dec (build 989f111c085e): the far band's structure rose from 0.105 to 0.109, and at Mickey's front the brick's pink share rose from 0.147 to 0.162 of 0.15 in the eye's darker state (build/DECISIONS.md B-148, B-149), so the row holds 0.8"
   },
