@@ -582,7 +582,12 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "fable",
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "fable",
+    "why": "his pick A of 14 Dec 17:23: C7 straight to Fable, as C5b, so the look is done by the morning (the Flash test is measured on B1 to B4)"
+   }
   },
   {
    "id": "B1",
