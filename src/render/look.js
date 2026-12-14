@@ -355,7 +355,10 @@ export function lookMeasured(cells, eye, own) {
   if (eye && own) {
     // the own camera swings round Frank at arm's length when the player turns, so its reach is the cut distance and
     // then the speed: a quick turn of the view is never a cut
-    if (A.eye && (far(eye, A.eye) - far(own, A.own) > CUT_M || far(own, A.own) > CUT_M + CUT_SPEED * Math.max(sinceMeasure(), STEP_S))) cut = true;
+    // A change of space is never a cut: there the eye adapts in its own time, as C5 built it (the camera may jump
+    // through a door).
+    const flip = A.steps <= A.framesUntil;
+    if (A.eye && (far(eye, A.eye) - far(own, A.own) > CUT_M || (!flip && far(own, A.own) > CUT_M + CUT_SPEED * Math.max(sinceMeasure(), STEP_S)))) cut = true;
     A.eye = [eye.x, eye.y, eye.z];
     A.own = [own.x, own.y, own.z];
   }
