@@ -79,7 +79,7 @@ hash the game reports; a car with no passing entry comes off the street. With no
 
 | Id | Checks | Source line |
 |---|---|---|
-| O1 | each seed, one keyframe set: the landing, Quay Street from the quay and Mickey's front in the grey day, then in the bright spell (set and read back), then the game's camera: 7 keyframes, the count kept, every machine screen passed; the spell changes each stand's picture by at least 0.02 mean luma; look().state day; no piece without grime or a macro row. Logs the landing deck's regularity, stripes and gloss spread | Finish (the three stands in both weathers as keyframes; no placeholder); Proves; keyframe rubric; 5.12.5 |
+| O1 | each seed, one keyframe set: the landing, Quay Street from the quay and Mickey's front in the grey day, then in the bright spell (set and read back), then the game's camera: 7 keyframes, the count kept, every machine screen passed; the spell changes each stand's picture by at least 0.09 mean luma (amended at the opening, below); look().state day; no piece without grime or a macro row. Logs the landing deck's regularity, stripes and gloss spread | Finish (the three stands in both weathers as keyframes; no placeholder); Proves; keyframe rubric; 5.12.5 |
 | O2 | C5B_VERDICTS over O1's sets: for O1's build; accepted by keyframe_rubric.py; every judge fresh and blind, shown Saltline and F01; grey at least 7 and bright at least 7 from every judge; the five faults each named passed; no placeholder. No record: "judge owed" | Finish (a blind judge's score of each weather; the five faults; no placeholder); JUDGING.md |
 | O3 | the game's car list; no unmarked car-sized object (3.0 to 5.6 by 1.3 to 2.3 by 1.0 to 2.7 m) in a carriageway of map.json; every marked car listed as drawn and every drawn one marked; each drawn car of the four classes, right-hand drive, no badges, a prefix plate B to H, at least 5,000 triangles (4.6.1's background cars, 5,000 to 25,000), with a passing record at its model hash; at the three stands the kinds view's car pixels inside drawn cars' bounds (at most 0.001 of the frame outside) | Builds (the cars as a gated part); Finish (the cars fault); his ruling of 2 Oct; N09-13-CAR-COSTS; 4.6.1 |
 | O4 | grey day, at Mickey's front and Quay Street from the quay, by the kinds view: brick at least 0.03 of the frame, median hue 37 to 57, mean chroma 8 to 21, pink share at most 0.15; paving at least 0.03, chroma at most 11, pink share at most 0.25; data/look.json carries brick and paving tones with the Hook sheet as src (brick tone hue 30 to 65, paving tone chroma at most 16) | Finish (brick and paving too warm and saturated for the grey base; the Hook sheet and look.json decide colour); 5.10 |
@@ -130,3 +130,29 @@ browser on the machine. A planted F01 colour on a planted kinds view failed O4 a
 
 Not done here, owed to the verifier at the opening: a planted-good run of O1, O3 to O6 on a scratch build with a
 planted setWeather, kinds view and car list, to show each can pass and fails its planted fault on the game itself.
+
+## The opening (14 Dec 2026, hb-20261214-1453-verify)
+
+Run on stage-1-build 684823cd8 (build 8830b4f22def, the ready-made start matching its manifest), both seeds, O1 to O6:
+all red, each on the missing capability (no setWeather, no car list, no kinds view, no colour rows, the far band a
+fog wall at spread 0.1171, structure 0.0266, 0.0462 from the sky on both seeds); O2 judge owed. O7 not rerun here
+(the advisor ran it on d3d20b083fe5; the game code is unchanged but for the advisor's screen mends of 5792c3512).
+
+Planted, on a scratch copy outside the repository: LEDGER.setWeather assigning its fields to G.weather and nothing
+else (no spell drawn). O1 then passed every machine screen at every stand (7 keyframes, 623 pieces with grime and a
+macro row) but read the change grey to bright as 0.0792 (0.0774 on a second run) at the landing, 0.0358 at Quay Street from the quay and
+0.0198 at Mickey's front on both seeds: the rain and mist taken away, not a spell. So the old line (0.02, its note
+saying a record-only spell reads under 0.005) passed a spell never drawn at two stands and failed the third by
+0.0002, inside noise. F01's own frames, scaled to 1280 by 720 and measured the same way, change by 0.1088, 0.1188 and
+0.1456. MIN_CHANGE is now 0.09: above every record-only change, under every change of the page the step copies.
+O6 on the plant: 0 blown pixels at every stand (the head draws no glare); it is red on the head only for the missing
+setWeather, and F01's landing in the bright spell (share 0.0022, over 0.001) is its fault as the advisor measured.
+O5 on the plant: the bright spell's far band spread 0.1937 and 0.1920, structure 0.0478 and 0.0473, against
+0.2162 and 0.1271 wanted: red on the fog wall in both weathers, the capability itself; 1.25 stays the advisor's
+unmeasured first value.
+
+Still owed, and why: a planted-good run of O3 and O4. Both need a kinds view, which means drawing the whole scene
+flat by surface with the post chain bypassed, game code a verifier does not write; on the head both are red on the
+missing car list, kinds view and colour rows themselves, and the advisor's planted F01 colour on a planted kinds view
+failed O4 as it should. The first verification checks O3 and O4 on the builder's own kinds view before trusting a
+pass.

@@ -26,7 +26,7 @@ import { distOf, SEEDS, guarded, report, REPO, openInPlay, standAt, STANDS, look
 const NAME = 'C5b-O1 the three stands in both weathers pass the rubric\'s machine screens';
 const SOURCE = 'STAGE-1-PROMPT 5 C5b Finish (the three stands in the grey day and the bright spell as keyframes; no placeholder), Proves; harness/keyframe-rubric.json; 5.12.5';
 const DIR = process.env.C5B_KEYFRAMES || join(REPO, 'build', 'artifacts', 'keyframes', 'C5b');
-const MIN_CHANGE = 0.02; // a mean absolute luma change of 2% of the range: a spell that only changes the weather record reads under 0.005
+const MIN_CHANGE = 0.09; // a mean absolute luma change of 9% of the range (amended at the opening, hb-20261214-1453-verify): the weather record set alone, with no spell drawn, changed the three stands by 0.0792, 0.0358 and 0.0198 on the game; F01's own spell changes them by 0.1088, 0.1188 and 0.1456
 const DECK_INSET = 1.5, DECK_FAR_CUT = 4; // metres: off the landing's rails, short of the gangway end
 await guarded(NAME, SOURCE, async () => {
   const dist = distOf(process.argv);
