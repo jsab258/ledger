@@ -20381,6 +20381,173 @@
      }
     }
    }
+  },
+  "street-dress.json": {
+   "x-made": "by the C5b builder 2026-12-14 (hb-20261214-1605-build, decision B-136): the street's dressing as authored lists; the blueprint's schemas.json named no format for it",
+   "type": "object",
+   "required": [
+    "file",
+    "version",
+    "clock",
+    "source",
+    "how_to_read",
+    "rules",
+    "lists"
+   ],
+   "properties": {
+    "file": {
+     "type": "string",
+     "enum": [
+      "street-dress.json"
+     ]
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "clock": {
+     "type": "object",
+     "required": [
+      "realSecondsPerGameHour"
+     ],
+     "properties": {
+      "realSecondsPerGameHour": {
+       "type": "integer",
+       "minimum": 120,
+       "maximum": 120
+      }
+     }
+    },
+    "source": {
+     "type": "string",
+     "minLength": 1
+    },
+    "how_to_read": {
+     "type": "string",
+     "minLength": 1
+    },
+    "rules": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "value",
+       "src"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "value": {
+        "type": [
+         "number",
+         "array"
+        ],
+        "items": {
+         "type": "number"
+        }
+       },
+       "src": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    "lists": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "what",
+       "src",
+       "items"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "what": {
+        "type": "string",
+        "minLength": 1
+       },
+       "src": {
+        "type": "string",
+        "minLength": 1
+       },
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "kind",
+          "x",
+          "y"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "type": "string",
+           "minLength": 1
+          },
+          "x": {
+           "type": "number"
+          },
+          "y": {
+           "type": "number"
+          },
+          "z": {
+           "type": "number"
+          },
+          "turn": {
+           "type": "number"
+          },
+          "n": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "seed": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "size": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "number"
+           }
+          },
+          "tones": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+           }
+          },
+          "text": {
+           "type": "string",
+           "minLength": 1
+          },
+          "far": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "files_to_come": {

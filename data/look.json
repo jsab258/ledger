@@ -721,6 +721,18 @@
    "value": 0.72,
    "unit": "",
    "src": "builder's first value (C5b): how much of the sky's tone the harbour gives back, so the sea reads darker than the sky and the horizon shows (F01's sea has a near-black body)"
+  },
+  {
+   "id": "look.camera_far_m",
+   "value": 2000,
+   "unit": "m",
+   "src": "builder's first value (C5b, LOOK-F01-GEN): how far the game's camera draws, so the far bank across the harbour (about 900 m) and the dock sheds east are in its picture as they are in a stand's (harness/reads/reads.js view() draws to 2,000 m); the prototype's 620 m cut them off"
+  },
+  {
+   "id": "look.spell_bank_dark",
+   "value": 0.5,
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-POST): how dark the departing rain's bank stands in a bright spell's sky, as a share of F01's own bank (F01 HANDOFF.md: the rain going off as a dark bank on the far side), so the sunlit street and what lies beyond it stand light against it; 1 leaves F01's bank as it was"
   }
  ],
  "materials": [

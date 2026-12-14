@@ -68,6 +68,7 @@ const SPELL_SUN = lookNum('look.spell_sun_rgb'),
   SPELL_SKY_SHARE = lookNum('look.spell_sky_light_share'),
   SPELL_SKY_GAIN = lookNum('look.spell_sky_gain'),
   SPELL_CLOUD = lookNum('look.spell_cloud'),
+  SPELL_BANK = lookNum('look.spell_bank_dark'),
   SHADOW_PX = lookNum('look.shadow_map_px'),
   SHADOW_REACH = lookNum('look.shadow_reach_m'),
   SHADOW_BIAS = lookNum('look.shadow_bias'),
@@ -115,7 +116,8 @@ export function initRenderer(cv) {
   // OLD); its cameras hang there too, so every place the game sets stays in the prototype's own frame.
   scene.position.copy(OLD);
   scene.updateMatrixWorld(true);
-  camera = new THREE.PerspectiveCamera(56, 1.6, 0.2, 620);
+  // C5b (LOOK-F01-GEN): the far plane is a row of data/look.json, so what lies across the harbour is in the picture
+  camera = new THREE.PerspectiveCamera(56, 1.6, 0.2, lookNum('look.camera_far_m'));
   camera.layers.enable(1);
   reflCam = new THREE.PerspectiveCamera(56, 1.6, 0.2, 700);
   for (const c of [camera, reflCam]) {
@@ -159,6 +161,7 @@ export function initRenderer(cv) {
         uBright: { value: 0 },
         uSkyGain: { value: SPELL_SKY_GAIN },
         uCloud: { value: SPELL_CLOUD },
+        uBank: { value: SPELL_BANK },
         uSunDir: { value: new THREE.Vector3(0, 1, 0) },
         uSunCol: { value: new THREE.Vector3(...SPELL_SUN) },
         tNoise: U.tNoise,
@@ -171,7 +174,7 @@ export function initRenderer(cv) {
       // on the far side as a dark bank, broken cloud above drawn from the shared noise, clear low toward the sun, the
       // sun's glow and its disc; F01's own shader, its noise read from the game's texture. uCloud 0 leaves the
       // clear sky alone.
-      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uBright; uniform float uSkyGain; uniform float uCloud; uniform vec3 uSunDir; uniform vec3 uSunCol; uniform sampler2D tNoise; varying vec3 vD;
+      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uBright; uniform float uSkyGain; uniform float uCloud; uniform float uBank; uniform vec3 uSunDir; uniform vec3 uSunCol; uniform sampler2D tNoise; varying vec3 vD;
       vec4 fb(vec2 p){ return texture2D(tNoise, p * 0.125); }
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
@@ -200,6 +203,7 @@ export function initRenderer(cv) {
           cloudC = mix(cloudC, shade * 0.85, bank * 0.8);
           vec3 hc = mix(vec3(0.42, 0.47, 0.55), vec3(1.1, 0.98, 0.8), pow(ts, 2.0));
           cloudC = mix(cloudC, hc * 0.6 + cloudC * 0.4, exp(-h * 12.0) * (1.0 - bank * 0.6));
+          cloudC *= mix(1.0, uBank, bank);                                                                  // the bank's own depth (look.spell_bank_dark): what is sunlit stands light against it
           vec3 bright = mix(clearC, cloudC, cov);
           bright += uSunCol * smoothstep(0.99990, 0.99996, mu) * 60.0 * (1.0 - cov * 0.9);
           c = mix(c, bright * uSkyGain, uBright);

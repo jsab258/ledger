@@ -8,6 +8,7 @@
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
+import { dressStreet } from './dress.js';
 import { lookNum, lookHex, lookTones } from './look.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
@@ -1193,6 +1194,17 @@ export function buildMapTown(scene, offset, renderer) {
     const t = toward(q.x, q.y, q.road);
     put(root, [quad(1.1, 0.24, q.x + t[0] * 0.03, q.y + t[1] * 0.03, surface(q.x, q.y) + 2.5, t[0], t[1])], L({ map: textTex([q.text], { bg: '#e9e6da', fg: '#17191a', w: 256, h: 56, font: 'serif' }) }), 'plate ' + q.id);
   }
+  // C5b (LOOK-F01-GEN): the street's dressing (dress.js): the map's props grown into clusters, the working quay, the
+  // landing's clutter and fittings with the ferry, boats, the paint on the roads, and what lies beyond the zone
+  dressStreet({
+    MAP, root, put, quad, tbox, L, M, surface, onCarriageway, toward, ZONE, drop, K,
+    mat: (row, o) => grimed(new THREE.MeshLambertMaterial(Object.assign({ vertexColors: true, side: THREE.DoubleSide }, o)), row),
+    levelOn: (id, x, y) => {
+      const r = road(id);
+      return r ? roadLevel(r, x, y, nearOn(r, x, y)) : 0;
+    },
+    built: new Set(plots.map((p) => p.id)),
+  });
   // real glass reflecting the street (4.3.1; his ruling of 4 Oct): one picture of the street all round, taken once
   // from just outside the office's window, is what its plate glass reflects
   if (renderer && mapTown.glassAt) {

@@ -1,0 +1,1183 @@
+{
+ "file": "street-dress.json",
+ "version": "2026-12-14",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "source": "C5b (LOOK-F01-GEN): the street's dressing as authored lists, taken from F01's page (his pick of 14 Dec 13:39) and set on the game's own map. Presentation only: nothing here is game state, nothing is saved, and no person, place or story fact is added.",
+ "how_to_read": "rules: one number or short list a rule of the generators (id, value, src). lists: one authored list a kind of dressing (id, what, src, items). An item is a kind at a map place (x east, y north, metres; z above the quay road when given), with its turn (radians), its count n, its seed, its size (metres, in the order its kind takes), its tones (sRGB hex), its text and its far share (how far it sinks into the horizon's tone) where its kind uses them. The map's own props (map.json props.items) are grown into clusters by the rules, each seeded from map.json props.seed and its own id. Read by src/render/dress.js.",
+ "rules": [
+  {
+   "id": "prop_edge_clear_m",
+   "value": 2,
+   "src": "F01 (props within 2 m of the drawn zone's west and east ends are left out)"
+  },
+  {
+   "id": "crate_stack",
+   "value": [
+    2,
+    4
+   ],
+   "src": "F01 (a crates prop is two to four crates, the first two stacked)"
+  },
+  {
+   "id": "fish_stack",
+   "value": [
+    2,
+    5
+   ],
+   "src": "F01 (a fish boxes prop is a stack of two to five and a second of one to three)"
+  },
+  {
+   "id": "second_bin_share",
+   "value": 0.6,
+   "src": "F01 (how often a dustbin has a second beside it)"
+  },
+  {
+   "id": "rubber_bin_share",
+   "value": 0.3,
+   "src": "F01 (how often a dustbin is a black rubber one)"
+  },
+  {
+   "id": "bin_litter_share",
+   "value": 0.5,
+   "src": "F01 (how often litter lies by a dustbin)"
+  },
+  {
+   "id": "tub_by_fish_share",
+   "value": 0.5,
+   "src": "F01 (how often a tub stands by the fish boxes)"
+  },
+  {
+   "id": "litter_pieces",
+   "value": [
+    7,
+    12
+   ],
+   "src": "F01 (a litter prop: seven papers and cartons over 0.7 m, twelve leaves over 0.9 m)"
+  },
+  {
+   "id": "gutter_leaves_m",
+   "value": [
+    3.1,
+    8,
+    0.22
+   ],
+   "src": "F01 (leaves in the channels by the kerbs: one drift every 3.1 m, eight leaves, 0.22 m spread)"
+  },
+  {
+   "id": "far_plot",
+   "value": [
+    150,
+    900,
+    0.12,
+    0.5
+   ],
+   "src": "builder's first values (C5b): a plot of the map beyond the drawn zone is drawn as a plain block; its far share runs from 0.12 at 150 m from the foot of Quay Street to 0.5 at 900 m (F01 sank its far kind by 0.4 and more, which both judges read as haze)"
+  },
+  {
+   "id": "far_plot_storey_m",
+   "value": [
+    2.9,
+    4.2
+   ],
+   "src": "builder's first values (C5b): the height of a storey of a far block, a house or shop and a warehouse or store; kit.terrace.storey_m stays the built street's"
+  },
+  {
+   "id": "centre_line",
+   "value": [
+    2,
+    4,
+    0.1
+   ],
+   "src": "the Traffic Signs Regulations and General Directions 1981, diagram 1008 (a centre line where the limit is 40 mph or less: 2 m mark, 4 m gap, 100 mm wide)"
+  },
+  {
+   "id": "give_way",
+   "value": [
+    0.6,
+    0.3,
+    0.2,
+    0.3
+   ],
+   "src": "the Traffic Signs Regulations and General Directions 1981, diagram 1003 (give way: two broken lines of 600 mm marks and 300 mm gaps, 200 mm wide, 300 mm apart)"
+  },
+  {
+   "id": "double_yellow",
+   "value": [
+    0.075,
+    0.1,
+    0.25
+   ],
+   "src": "the Traffic Signs Regulations and General Directions 1981, diagram 1018 (two continuous yellow lines 75 mm wide, 100 mm apart, here 250 mm from the kerb face); builder's first value for the stand-off"
+  }
+ ],
+ "lists": [
+  {
+   "id": "road_marks",
+   "what": "the paint on the carriageways",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (a centre line on the quay road, give way lines at the foot of Quay Street, double yellow lines round the junction); size: for a centre line the run from x to its end x; for a double yellow line its far end as x, y",
+   "items": [
+    {
+     "kind": "centre_line",
+     "x": -20,
+     "y": 0,
+     "size": [
+      540
+     ]
+    },
+    {
+     "kind": "give_way",
+     "x": 117,
+     "y": 4.75,
+     "size": [
+      6
+     ]
+    },
+    {
+     "kind": "double_yellow",
+     "x": 116.75,
+     "y": 5.5,
+     "size": [
+      116.75,
+      30
+     ]
+    },
+    {
+     "kind": "double_yellow",
+     "x": 123.25,
+     "y": 5.5,
+     "size": [
+      123.25,
+      17.6
+     ]
+    },
+    {
+     "kind": "double_yellow",
+     "x": 104,
+     "y": 4.25,
+     "size": [
+      116,
+      4.25
+     ]
+    },
+    {
+     "kind": "double_yellow",
+     "x": 124,
+     "y": 4.25,
+     "size": [
+      136,
+      4.25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "landing_deck",
+   "what": "the landing's clutter, in clusters along its rails and at its head",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (its DECK list, as placed)",
+   "items": [
+    {
+     "kind": "fish_boxes",
+     "x": 6.2,
+     "y": -10.5,
+     "turn": 0.1,
+     "n": 4,
+     "seed": 119
+    },
+    {
+     "kind": "fish_boxes",
+     "x": 7.1,
+     "y": -10.3,
+     "turn": 0.3,
+     "n": 2,
+     "seed": 148
+    },
+    {
+     "kind": "fish_boxes",
+     "x": 5.6,
+     "y": -12.2,
+     "turn": 1.6,
+     "n": 3,
+     "seed": 88
+    },
+    {
+     "kind": "tub",
+     "x": 6.9,
+     "y": -11.7,
+     "seed": 90
+    },
+    {
+     "kind": "crates",
+     "x": 5.5,
+     "y": -15.8,
+     "turn": 0.2,
+     "n": 2,
+     "seed": 94
+    },
+    {
+     "kind": "crates",
+     "x": 6.3,
+     "y": -16.1,
+     "turn": 0.9,
+     "n": 1,
+     "seed": 107
+    },
+    {
+     "kind": "rope",
+     "x": 7.4,
+     "y": -17.6,
+     "seed": 673
+    },
+    {
+     "kind": "fish_boxes",
+     "x": 24.3,
+     "y": -11.5,
+     "turn": 0.05,
+     "n": 5,
+     "seed": 673
+    },
+    {
+     "kind": "fish_boxes",
+     "x": 24.4,
+     "y": -12.6,
+     "turn": 1.5,
+     "n": 3,
+     "seed": 668
+    },
+    {
+     "kind": "fish_boxes",
+     "x": 23.3,
+     "y": -11.2,
+     "turn": 0.4,
+     "n": 2,
+     "seed": 644
+    },
+    {
+     "kind": "tub",
+     "x": 23.2,
+     "y": -13.1,
+     "seed": 302
+    },
+    {
+     "kind": "rope",
+     "x": 22.6,
+     "y": -15.9,
+     "seed": 2057
+    },
+    {
+     "kind": "lobster_pot",
+     "x": 24.0,
+     "y": -18.6,
+     "turn": 31.2,
+     "seed": 24
+    },
+    {
+     "kind": "lobster_pot",
+     "x": 23.1,
+     "y": -19.9,
+     "turn": 30.0,
+     "seed": 23
+    },
+    {
+     "kind": "crates",
+     "x": 24.3,
+     "y": -21.8,
+     "turn": 0.3,
+     "n": 2,
+     "seed": 413
+    },
+    {
+     "kind": "rope",
+     "x": 9.2,
+     "y": -24.6,
+     "seed": 837
+    },
+    {
+     "kind": "fish_boxes",
+     "x": 5.9,
+     "y": -22.4,
+     "turn": 0.2,
+     "n": 3,
+     "seed": 26
+    },
+    {
+     "kind": "fish_boxes",
+     "x": 5.8,
+     "y": -23.5,
+     "turn": 1.4,
+     "n": 2,
+     "seed": 15
+    },
+    {
+     "kind": "tub",
+     "x": 7.0,
+     "y": -23.0,
+     "seed": 91
+    },
+    {
+     "kind": "dustbin",
+     "x": 12.4,
+     "y": -8.6,
+     "seed": 9
+    },
+    {
+     "kind": "bench",
+     "x": 19.6,
+     "y": -26.4,
+     "turn": 3.1416
+    },
+    {
+     "kind": "bench",
+     "x": 9.8,
+     "y": -26.4,
+     "turn": 3.1416
+    },
+    {
+     "kind": "bicycle",
+     "x": 23.6,
+     "y": -24.6,
+     "turn": 1.57,
+     "seed": 41
+    },
+    {
+     "kind": "trolley",
+     "x": 16.9,
+     "y": -10.6,
+     "turn": 0.5
+    },
+    {
+     "kind": "cases",
+     "x": 17.6,
+     "y": -11.9,
+     "turn": 0.3
+    }
+   ]
+  },
+  {
+   "id": "landing_fittings",
+   "what": "the landing's own fittings: the company's board and its chalk board at the head, the lower stage at the gangway's foot, the ferry lying at it, her two lines",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (HANDOFF.md guess 6: the lower stage on piles at minus 1.2 m and the ferry laid there); the board's words are data/places.json's owner of the landing (the Meridian Ferry company); the chalked time is S01's own (test/oracles/A4a/s01-places.json: the ferry landing, 9.20 chalked; data/ledger-texts.json: the 9.20 boat)",
+   "items": [
+    {
+     "kind": "company_board",
+     "x": 22.3,
+     "y": -8.5,
+     "turn": 0,
+     "size": [
+      3.4,
+      0.95,
+      2.6
+     ],
+     "tones": [
+      "#1c3350",
+      "#e8e2cc"
+     ],
+     "text": "MERIDIAN FERRY"
+    },
+    {
+     "kind": "chalk_board",
+     "x": 22.3,
+     "y": -8.5,
+     "turn": 0,
+     "size": [
+      1.3,
+      0.8,
+      1.2
+     ],
+     "tones": [
+      "#17191a",
+      "#e9e6da"
+     ],
+     "text": "9.20"
+    },
+    {
+     "kind": "lower_stage",
+     "x": 15,
+     "y": -35.8,
+     "z": -1.2,
+     "size": [
+      10,
+      3.6
+     ]
+    },
+    {
+     "kind": "ferry",
+     "x": 15.4,
+     "y": -41.0,
+     "turn": 0,
+     "seed": 31,
+     "size": [
+      19.5,
+      5.6,
+      1.55
+     ],
+     "tones": [
+      "#16222e",
+      "#d6d3c5",
+      "#5f5a50"
+     ],
+     "text": "MERIDIAN FERRY"
+    },
+    {
+     "kind": "line",
+     "x": 8.4,
+     "y": -38.3,
+     "z": -1.6,
+     "size": [
+      11.3,
+      -37.3,
+      -0.6
+     ]
+    },
+    {
+     "kind": "line",
+     "x": 23.0,
+     "y": -38.3,
+     "z": -1.6,
+     "size": [
+      20.0,
+      -37.3,
+      -0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quay_working",
+   "what": "the working quay east and west of the foot of Quay Street: fish boxes, a heap of net, drums, in clusters between the bollards; n is how full the cluster is",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (its eight clusters); the four east of 180 m are the builder's, on the same rule, for the quay the zone now reaches (B-128)",
+   "items": [
+    {
+     "kind": "quay_cluster",
+     "x": 113.2,
+     "y": -6.2,
+     "n": 3,
+     "seed": 792
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 126.4,
+     "y": -6.2,
+     "n": 2,
+     "seed": 885
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 141.2,
+     "y": -6.2,
+     "n": 2,
+     "seed": 988
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 156.6,
+     "y": -6.2,
+     "n": 2,
+     "seed": 1096
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 171.0,
+     "y": -6.2,
+     "n": 1,
+     "seed": 1197
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 92.0,
+     "y": -6.2,
+     "n": 2,
+     "seed": 644
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 66.0,
+     "y": -6.2,
+     "n": 1,
+     "seed": 462
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 40.5,
+     "y": -6.2,
+     "n": 2,
+     "seed": 284
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 187.5,
+     "y": -6.2,
+     "n": 3,
+     "seed": 1312
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 203.0,
+     "y": -6.2,
+     "n": 1,
+     "seed": 1421
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 219.5,
+     "y": -6.2,
+     "n": 2,
+     "seed": 1536
+    },
+    {
+     "kind": "quay_cluster",
+     "x": 234.0,
+     "y": -6.2,
+     "n": 2,
+     "seed": 1638
+    }
+   ]
+  },
+  {
+   "id": "moorings",
+   "what": "boats riding in the harbour and lying at the quay, and their buoys; size: length, beam, freeboard",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (four cobles off the working quay, three off the landing, two trawlers alongside east of the street, ten buoys); the six boats between 246 and 384 m, lying across the view from the foot of Quay Street, and the three trawlers at the fish dock quay (493 to 529 m) are the builder's, on the same generator",
+   "items": [
+    {
+     "kind": "coble",
+     "x": 128,
+     "y": -17,
+     "turn": 0.35,
+     "seed": 21,
+     "size": [
+      6.2,
+      2.0,
+      0.7
+     ],
+     "tones": [
+      "#22455a",
+      "#c9c4b0",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": 143,
+     "y": -25,
+     "turn": 2.3,
+     "seed": 23,
+     "size": [
+      5.4,
+      1.9,
+      0.7
+     ],
+     "tones": [
+      "#7a2a24",
+      "#c9c4b0",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": 117,
+     "y": -31,
+     "turn": 1.1,
+     "seed": 25,
+     "size": [
+      5.8,
+      2.0,
+      0.7
+     ],
+     "tones": [
+      "#cfc9b4",
+      "#2a4a6a",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": 158,
+     "y": -19,
+     "turn": 5.9,
+     "seed": 27,
+     "size": [
+      6.6,
+      2.1,
+      0.7
+     ],
+     "tones": [
+      "#2f4a3a",
+      "#c9c4b0",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": 36,
+     "y": -21,
+     "turn": 0.5,
+     "seed": 3,
+     "size": [
+      6.4,
+      2.1,
+      0.7
+     ],
+     "tones": [
+      "#274a5a",
+      "#c9c4b0",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": -3.5,
+     "y": -25,
+     "turn": 2.9,
+     "seed": 5,
+     "size": [
+      5.6,
+      1.9,
+      0.7
+     ],
+     "tones": [
+      "#7a2a24",
+      "#c9c4b0",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": 44,
+     "y": -35,
+     "turn": 1.2,
+     "seed": 7,
+     "size": [
+      5.0,
+      1.8,
+      0.7
+     ],
+     "tones": [
+      "#d9d4c2",
+      "#2a4a6a",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "trawler",
+     "x": 176,
+     "y": -10.6,
+     "turn": 0.02,
+     "seed": 11,
+     "size": [
+      17,
+      5.2,
+      1.7
+     ],
+     "tones": [
+      "#1d3a5c",
+      "#c9c4b0",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "trawler",
+     "x": 208,
+     "y": -11.2,
+     "turn": 3.1,
+     "seed": 13,
+     "size": [
+      13,
+      4.4,
+      1.5
+     ],
+     "tones": [
+      "#6a2420",
+      "#d9d4c2",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "trawler",
+     "x": 268,
+     "y": -19,
+     "turn": 1.35,
+     "seed": 15,
+     "size": [
+      15,
+      4.8,
+      1.6
+     ],
+     "tones": [
+      "#d9d4c2",
+      "#1d3a5c",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": 246,
+     "y": -27,
+     "turn": 1.2,
+     "seed": 17,
+     "size": [
+      6.8,
+      2.2,
+      0.7
+     ],
+     "tones": [
+      "#d9d4c2",
+      "#7a2a24",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "trawler",
+     "x": 318,
+     "y": -27,
+     "turn": 1.75,
+     "seed": 19,
+     "size": [
+      14,
+      4.6,
+      1.6
+     ],
+     "tones": [
+      "#7a2a24",
+      "#d9d4c2",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": 296,
+     "y": -14,
+     "turn": 1.9,
+     "seed": 29,
+     "size": [
+      7.2,
+      2.3,
+      0.8
+     ],
+     "tones": [
+      "#cfc9b4",
+      "#2a4a6a",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "trawler",
+     "x": 384,
+     "y": -21,
+     "turn": 1.45,
+     "seed": 33,
+     "size": [
+      16,
+      5.0,
+      1.7
+     ],
+     "tones": [
+      "#22455a",
+      "#d9d4c2",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "coble",
+     "x": 352,
+     "y": -34,
+     "turn": 1.6,
+     "seed": 35,
+     "size": [
+      6.4,
+      2.1,
+      0.7
+     ],
+     "tones": [
+      "#d9d4c2",
+      "#2f4a3a",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "trawler",
+     "x": 493,
+     "y": -11.0,
+     "turn": 0.03,
+     "seed": 37,
+     "size": [
+      15,
+      4.8,
+      1.6
+     ],
+     "tones": [
+      "#1d3a5c",
+      "#d9d4c2",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "trawler",
+     "x": 511,
+     "y": -15.5,
+     "turn": 3.12,
+     "seed": 39,
+     "size": [
+      16,
+      5.0,
+      1.7
+     ],
+     "tones": [
+      "#6a2420",
+      "#d9d4c2",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "trawler",
+     "x": 529,
+     "y": -11.2,
+     "turn": 0.05,
+     "seed": 43,
+     "size": [
+      14,
+      4.6,
+      1.6
+     ],
+     "tones": [
+      "#2f4a3a",
+      "#d9d4c2",
+      "#6a6254"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 124,
+     "y": -22,
+     "tones": [
+      "#b8541c"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 136,
+     "y": -31,
+     "tones": [
+      "#b8541c"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 150,
+     "y": -27,
+     "tones": [
+      "#c9c4b0"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 110,
+     "y": -24,
+     "tones": [
+      "#8a2a24"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 166,
+     "y": -30,
+     "tones": [
+      "#b8541c"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 30,
+     "y": -30,
+     "tones": [
+      "#b8541c"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 52,
+     "y": -42,
+     "tones": [
+      "#b8541c"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": -8,
+     "y": -34,
+     "tones": [
+      "#c9c4b0"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 70,
+     "y": -24,
+     "tones": [
+      "#b8541c"
+     ]
+    },
+    {
+     "kind": "buoy",
+     "x": 95,
+     "y": -38,
+     "tones": [
+      "#8a2a24"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond",
+   "what": "what the street looks onto past the map's edge: the far bank across the harbour with its sheds, tanks and stacks, the dock sheds east of the fish dock with a coaster lying there, the low hills behind; far is each piece's share sunk into the horizon's tone",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (its backdrop; HANDOFF.md guess 9: the build's own skyline kinds, bank, docks and town; every shape the builder's). Left out as 5.12.9 and F01 say: containers, hazard stripes, cranes at full punch. The far shares are the builder's first values, lower than F01's (both judges read F01's far end as haze). size by kind: bank and bank_sheds: length east, depth south, height; stack: height, foot radius; tanks: count, pitch, radius, height; shed: length east, depth north, eaves, ridge rise, gables side by side (tones: wall, roof, openings); coaster: length, beam (tones: hull, upperworks, funnel; turn: which way she lies); crane: height; hills: length east, least height, most height",
+   "items": [
+    {
+     "kind": "bank",
+     "x": -2400,
+     "y": -900,
+     "size": [
+      5600,
+      500,
+      1.5
+     ],
+     "tones": [
+      "#3a4034"
+     ],
+     "far": 0.42
+    },
+    {
+     "kind": "bank_sheds",
+     "x": -2300,
+     "y": -900,
+     "seed": 1990,
+     "size": [
+      5400,
+      200,
+      18
+     ],
+     "tones": [
+      "#5a4a40",
+      "#4a4f52",
+      "#6a665c",
+      "#3f4448",
+      "#5f574a"
+     ],
+     "far": 0.42
+    },
+    {
+     "kind": "stack",
+     "x": -640,
+     "y": -1040,
+     "size": [
+      46,
+      2.6
+     ],
+     "tones": [
+      "#5a5550",
+      "#7a3a30"
+     ],
+     "far": 0.48
+    },
+    {
+     "kind": "stack",
+     "x": -170,
+     "y": -1040,
+     "size": [
+      58,
+      2.6
+     ],
+     "tones": [
+      "#5a5550",
+      "#7a3a30"
+     ],
+     "far": 0.48
+    },
+    {
+     "kind": "stack",
+     "x": 330,
+     "y": -1040,
+     "size": [
+      40,
+      2.6
+     ],
+     "tones": [
+      "#5a5550",
+      "#7a3a30"
+     ],
+     "far": 0.48
+    },
+    {
+     "kind": "stack",
+     "x": 760,
+     "y": -1040,
+     "size": [
+      64,
+      2.6
+     ],
+     "tones": [
+      "#5a5550",
+      "#7a3a30"
+     ],
+     "far": 0.48
+    },
+    {
+     "kind": "stack",
+     "x": 1500,
+     "y": -1040,
+     "size": [
+      52,
+      2.6
+     ],
+     "tones": [
+      "#5a5550",
+      "#7a3a30"
+     ],
+     "far": 0.48
+    },
+    {
+     "kind": "tanks",
+     "x": -1150,
+     "y": -980,
+     "size": [
+      7,
+      44,
+      15,
+      12
+     ],
+     "tones": [
+      "#73767a"
+     ],
+     "far": 0.45
+    },
+    {
+     "kind": "shed",
+     "x": 96,
+     "y": -960,
+     "size": [
+      14,
+      14,
+      26,
+      18
+     ],
+     "tones": [
+      "#5a5852",
+      "#4a4a48"
+     ],
+     "far": 0.45
+    },
+    {
+     "kind": "hills",
+     "x": -3000,
+     "y": -1750,
+     "seed": 31,
+     "size": [
+      6800,
+      16,
+      60
+     ],
+     "tones": [
+      "#4a5448"
+     ],
+     "far": 0.7
+    },
+    {
+     "kind": "shed",
+     "x": 552,
+     "y": -40,
+     "size": [
+      88,
+      100,
+      13,
+      7,
+      4
+     ],
+     "tones": [
+      "#b3ad9c",
+      "#4a4d50",
+      "#1f2428"
+     ],
+     "far": 0.1
+    },
+    {
+     "kind": "shed",
+     "x": 548,
+     "y": 70,
+     "size": [
+      52,
+      40,
+      12,
+      7,
+      2
+     ],
+     "tones": [
+      "#a39d8c",
+      "#3a3d40",
+      "#1f2428"
+     ],
+     "far": 0.12
+    },
+    {
+     "kind": "shed",
+     "x": 548,
+     "y": 118,
+     "size": [
+      52,
+      40,
+      15,
+      7,
+      2
+     ],
+     "tones": [
+      "#8f8a7c",
+      "#3a3d40",
+      "#1f2428"
+     ],
+     "far": 0.12
+    },
+    {
+     "kind": "coaster",
+     "x": 547,
+     "y": -70,
+     "size": [
+      62,
+      10.5
+     ],
+     "tones": [
+      "#1d2023",
+      "#d9d6cb",
+      "#b3935a"
+     ],
+     "far": 0.08,
+     "turn": 1.5708
+    },
+    {
+     "kind": "crane",
+     "x": 700,
+     "y": -52,
+     "size": [
+      36
+     ],
+     "tones": [
+      "#3f474d"
+     ],
+     "far": 0.3
+    },
+    {
+     "kind": "stack",
+     "x": 668,
+     "y": 36,
+     "size": [
+      48,
+      2.4
+     ],
+     "tones": [
+      "#5a5550",
+      "#7a3a30"
+     ],
+     "far": 0.2
+    }
+   ]
+  }
+ ]
+}

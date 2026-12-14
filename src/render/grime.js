@@ -64,6 +64,8 @@ const WET_LIGHT_F = `{ vec3 wV = normalize(cameraPosition - vGp);
 // load) and whether it stands (ground surfaces and pieces lower than the row's height take no foot band).
 export function grimeBake(geo, standing = true) {
   if (!geo || !geo.attributes || !geo.attributes.position) return geo;
+  // C5b (LOOK-F01-GEN): a geometry that already carries its bake, thing by thing (dressbuilder.js), keeps it
+  if (geo.userData && geo.userData.grimeBaked && geo.attributes.aGrime) return geo;
   geo.computeBoundingBox();
   const b = geo.boundingBox,
     n = geo.attributes.position.count,
