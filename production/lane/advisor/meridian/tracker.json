@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T15:22+01:00",
+ "updated": "2026-12-14T17:03+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "The street the Saltline way (C5b, new, before C6): tests written and red at 15:00; Fable's first slice started 15:17, first frames about 16:40",
+ "now": "The street the Saltline way (C5b, new, before C6): Fable's third slice since 17:00 (slices 1 and 2 brought F01's builders, textures and weather into the game; no cars yet)",
  "next": "Then C6, Wet streets and rain (half built), C7 Night and air, B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
@@ -248,7 +248,7 @@
    "items": [
     [
      "cloud",
-     "Done: Flash's plan mends for C6 to B9 passed Claude's checks; the four screen fixes are in the build"
+     "Done: Flash's plan mends for C6 to C14 passed Claude's checks and are all in the build; the four screen fixes are in"
     ],
     [
      "me",
@@ -260,11 +260,15 @@
     ],
     [
      "cloud",
-     "Done 14:53: review 6, three findings (Sheila stranded by a save inside Mickey's, law numbers lifted mechanically, radios that read as dice)"
+     "Done 14:53: review 6, three findings; Flash fixes them from 16:41 (Sheila's save, the law's numbers, radios that read as dice)"
+    ],
+    [
+     "me",
+     "From 17:00: every Flash check also run by Opus, Fable and Haiku beside Sonnet, to measure cheaper checking"
     ],
     [
      "cloud",
-     "Running: C5b on Fable since 15:17; the lane writes the story steps' plan mends (C1 to C4, C7b to C14), each checked by Claude"
+     "Running: C5b's third Fable slice since 17:00"
     ]
    ]
   },
