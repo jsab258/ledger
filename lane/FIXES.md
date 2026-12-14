@@ -1,13 +1,15 @@
 # J18: the plans of B5 to B9, mended before they are built
 
-Written 14 December 2026 by the Flash lane (job J18; slice 1's read, slice 2's fix round after Claude's check of
-14 December), from a read of stage-1-build's tree at commit fcf703bac, from stage-1-build. Nothing in this file
+Written 14 December 2026 by the Flash lane (job J18; slice 1's read, slice 2's fix round after Claude's check 1 and
+slice 3's fix round after Claude's check 2, both of 14 December), from a read of stage-1-build's tree at commit
+fcf703bac, from stage-1-build. Nothing in this file
 changes a plan, a part, data or a test. Every mend below is a proposal, quoted against the words it replaces or
 naming the exact test or data change, with the file and the step. Every question is for the advisor, with a
-recommendation marked; where a mend would need a design decision it is a question instead. The fix round answered
-every MUST point of the check: the counts follow one rule, the bot-gap carve-outs are gone, the invented sound
-records and data shapes are questions, and each block whose items overlap is given one merged Finish line at the
-end.
+recommendation marked; where a mend would need a design decision it is a question instead. The two fix rounds
+answered every MUST point of both checks: the counts follow one rule, the bot-gap carve-outs are gone, the invented
+sound records and data shapes are questions, each block whose items overlap is given one merged Finish line at the
+end with every question-dependent clause marked, and the Standards, simulator figures and wet-row wording are
+quoted from their homes.
 
 Sources read: the seven blocks B5, B6, B7, B8, B8b, B8c and B9 in production/lane/build-plan/STAGE-1-PROMPT.md;
 COVERAGE-1.csv rows for those steps; part.py's blueprint texts (BLUEPRINT-01, 02, 06, 09); the combat blueprint
@@ -40,7 +42,7 @@ problems. One question can bind three steps (the 5-point bar and 6.11.1's bot ga
 B6 and B8 problems it answers are not separate entries. "From J08a" counts the pre-check rows that still stand on
 this tree: B5 two (the win basis and the roster), B6 one (the drills), B7 one (the car tail), B8 four (the reload
 stage, the shot bands, the 15 m rows and the case list), B8b one (2,000 against 200), B9 two (9.9 and the cross-lab
-sweep), B8c none. The CS-12 half of B6 item 1 is new on this tree. The remaining problems are the numeric drift of the
+sweep), B8c none. The CS-12 half of B6 item 2 is new on this tree. The remaining problems are the numeric drift of the
 8 December simulator remake or are new here.
 
 ---
@@ -59,13 +61,17 @@ alone"), so that is not counted.
 decided fights (was 43%); the masher two on one still wins none; the careful choke is out 87%"), and results.json
 (seed 1990, n 2000, revision 1) is the home every part's "simulated" figure must match. Five places named by B5 still
 quote older numbers; 6.11.4 computes 43% from them and says the Ron row waits for a stopped share that results.json
-already prints.
+already holds (stepped_in and police_arrived).
 
 **Evidence.** results.json, scenarios: `2v1 fists patient` win 27.4% of all fights, `frank_win_of_decided_pct` 39.6,
-lost 41.9%, stepped_in 24.3% + police 6.5% (stopped 30.8%); `2v1 fists masher` win 0.0% (lost 89.8%, stopped 10.3%);
-`2v2 with Ron patient` win 73.8%, decided 94.7%, lost 4.2%, stopped 22.8%; `3v1 fists patient` win 0.4%, decided 0.5,
-lost 81.7%; `1v1 fists patient` win 74.3%, decided 95.4, foe yield 27%, flee 12%; `1v1 fists masher` win 10.9%,
-decided 13.4; `takedowns choke|careful` out 86.9%; `threats` at menace 0.3 revolver 1 man 0.673, 2 man 0.123.
+lost 41.9%, stepped_in 24.3% + police 6.5% (printed as stopped 30.8%), no_result 30.6%; `2v1 fists masher` win 0.0%
+(lost 89.8%, stepped_in 10.2% + police 0.1%); `2v2 with Ron patient` win 73.8%, decided 94.7%, lost 4.2%, stepped_in
+19.4% + police 3.4% (printed as stopped 22.8%), no_result 22.0%; `3v1 fists patient` win 0.4%, decided 0.5, lost
+81.7%, no_result 17.9%; `1v1 fists patient` win 74.3%, decided 95.4, foe yield 27%, flee 12%; `1v1 fists masher`
+win 10.9%, decided 13.4; `takedowns choke|careful` out 86.9%; `threats` at menace 0.3 revolver 1 man 0.673, 2 man
+0.123. The row has no `stopped` field: the simulator's print line prints `stepped_in_pct + police_arrived_pct` as
+"stopped" (SIM/combat_sim.py lines 1025 to 1026), and that sum can overlap won or lost, so it is not a third
+exclusive share (2v2 with Ron patient: 73.8 + 4.2 + 22.8 = 100.8 while `no_result_pct` is 22.0).
 SIM/README.md's 8 December note says results.json and results-print.txt were remade and match byte for byte.
 
 Against those, the tree reads:
@@ -89,10 +95,11 @@ Against those, the tree reads:
 
 with:
 
-> CS-11's careful 2 on 1 (results.json, 2v1 fists patient: won 27.4%, lost 41.9%, stopped by a bystander or the
-> police 30.8%) becomes won 39.6% of decided fights (about 40%), and the masher's 0% stays 0%. With Ron,
-> results.json's 2v2 with Ron patient is won 73.8% of all fights, 94.7% of decided fights (4.2% lost, 22.8%
-> stopped), and is compared on its decided share.
+> CS-11's careful 2 on 1 (results.json, 2v1 fists patient: won 27.4%, lost 41.9%, stepped_in 24.3% and
+> police_arrived 6.5%, printed as stopped 30.8%, which can overlap won or lost; no_result 30.6%) becomes won 39.6%
+> of decided fights (about 40%), and the masher's 0% stays 0%. With Ron, results.json's 2v2 with Ron patient is
+> won 73.8% of all fights, 94.7% of decided fights (4.2% lost, stepped_in 19.4% and police_arrived 3.4%, printed
+> as stopped 22.8%, which can overlap won or lost; no_result 22.0%), and is compared on its decided share.
 
 **Mend, in COMBAT-SYSTEM.md CS-11 Test,** replace:
 
@@ -101,8 +108,9 @@ with:
 
 with:
 
-> a careful Frank wins 2 v 1 27.4% of all fights (39.6% of decided: 41.9% lost, 30.8% stopped by a bystander or the
-> police), a masher 0%; 3 v 1 0.4% won (0.5% of decided, 81.7% lost); with Ron (2 v 2) 73.8% won (94.7% of decided).
+> a careful Frank wins 2 v 1 27.4% of all fights (39.6% of decided: 41.9% lost, stepped_in 24.3% and
+> police_arrived 6.5%, printed as stopped 30.8%, which can overlap won or lost), a masher 0%; 3 v 1 0.4% won (0.5%
+> of decided, 81.7% lost); with Ron (2 v 2) 73.8% won (94.7% of decided).
 
 **Mend, in BLUEPRINT-01-hands.md FIT-P18 How it works,** replace:
 
@@ -112,8 +120,9 @@ with:
 with:
 
 > Simulated (combat/SIM/results.json, revision 1, seed 1990, 2,000 fights a scenario): careful Frank 27.4% of all
-> fights won (39.6% of decided: 41.9% lost, 30.8% stopped by a bystander or the police), masher 0%; three against
-> one 0.4% won (81.7% lost); with Ron at his side (2 v 2) 73.8% won, 94.7% of decided.
+> fights won (39.6% of decided: 41.9% lost, stepped_in 24.3% and police_arrived 6.5%, printed as stopped 30.8%,
+> which can overlap won or lost), masher 0%; three against one 0.4% won (81.7% lost); with Ron at his side (2 v 2)
+> 73.8% won, 94.7% of decided.
 
 **Mend, in the same FIT-P18 Standard,** replace:
 
@@ -407,17 +416,21 @@ only as the record in CS-12).
 ### 3. 1.1.6 and 1.2.6 Standards still say "none yet" although G12's follow-up now states the made rule
 
 **Problem.** 1.1.6's Standard reads "none yet: distance bands and the 'made' rule to be measured", and 1.2.6's the
-same, while both parts' How it works already state the made rule from G12's follow-up of item 10d and their own
-follow-ups say "'to be measured' here now means only their tuning in play". A Standard that says none yet gives the
+same, while both parts' How it works already state the made rule from G12's follow-up of item 10d, 1.1.6's own
+follow-up says "'to be measured' here now means only their tuning in play", and 1.2.6's follow-up points at G12's
+car line. A Standard that says none yet gives the
 oracle nothing to test for the part's own made rule (two fresh sightings at mark rung in one leg is a doubt, shown
 first; three is made; by car, two junctions a doubt, three made).
 
 **Evidence.** BLUEPRINT-01-hands.md 1.1.6 How: "a mark caught twice in fresh places in one leg is a doubt ... three
 is made"; Standard: "none yet: distance bands and the 'made' rule to be measured". 1.2.6 How: "a cab behind him twice
-is a doubt, and the roof sign makes it worse; the doubt always shows first." BLUEPRINT-12 G12 follow-up item 10d:
-"two sightings is a doubt ... three is made"; its car line: "a car held behind him at two junctions of one leg ...
-is a doubt ... at three ... he is made". 2.2.3 gives the distance bands (shape 35 m, mark 18 m, face 8 m, scaled by
-light).
+is a doubt, and the roof sign makes it worse; the doubt always shows first." 1.2.6 Follow-up (item 10b): "how a car
+tail is seen and lost, lamps off included, is BLUEPRINT-12 G12's car line (D-M06)". BLUEPRINT-12 G12 follow-up item
+10d: "two sightings is a doubt, always shown first and never hidden ... three is made"; its across-days item (3):
+"a mark he held seen near him on an earlier day counts as one sighting already when it is caught again within four
+game days (first value), so the first catch on a later day is a doubt"; its car line: "a car held behind him at two
+junctions of one leg, at mark rung ..., is a doubt, shown first ...; at three, or a car he knows ..., he is made".
+2.2.3 gives the distance bands (shape 35 m, mark 18 m, face 8 m, scaled by light).
 
 **Mend, in BLUEPRINT-01-hands.md 1.1.6 Standard,** replace:
 
@@ -425,9 +438,10 @@ light).
 
 with:
 
-> Standard: G12's item 10d on 2.2.3's distance bands scaled by light: two fresh sightings of a mark in one leg is a
-> doubt, always shown first and never hidden, and three is made; a held mark from an earlier day counts as one; the
-> bands are tuned in play. Test:
+> Standard: G12's item 10d on 2.2.3's distance bands scaled by light: two sightings in one leg is a doubt, always
+> shown first and never hidden, and three is made; across days, a mark he held seen near him on an earlier day
+> counts as one sighting already when it is caught again within four game days (first value), so the first catch on
+> a later day is a doubt. Test:
 
 **Mend, in BLUEPRINT-01-hands.md 1.2.6 Standard,** replace:
 
@@ -435,8 +449,8 @@ with:
 
 with:
 
-> Standard: G12's car line: a car held behind the target at two junctions of one leg is a doubt, shown first, and at
-> three is made; a scripted car tail is made at the rule. Test:
+> Standard: G12's car line: a car held behind him at two junctions of one leg, at mark rung, is a doubt, shown first;
+> at three, or a car he knows, he is made. Test:
 
 **Why.** The rules already exist in the same part and G12's follow-up; the Standard's "none yet" contradicts them
 and leaves the part's only oracle test ("scripted tail ... at the addendum's rule") citing a rule the plan does not
@@ -642,10 +656,10 @@ plan and parts quote 63%, 47%, 79% and 18%. The 5-point window hides most of thi
 bar from the block tests against a value the simulator does not hold, and 79% versus 76.5% moves the edge of the
 window.
 
-**Evidence.** results.json `guns`: "revolver 3 m aimed arms" hit_arms 0.641, dropped_weapon 0.541, hit_torso 0.358;
-"revolver 8 m aimed legs" hit_legs 0.472, hit_torso 0.445, miss 0.083, dead 0.147; "revolver 8 m aimed torso"
-hit_torso 0.765, dead 0.221; "sawn_off 10 m aimed torso" dead 0.162; "sawn_off 3 m aimed torso" dead 0.495;
-"sawn_off 20 m aimed torso" dead 0.009.
+**Evidence.** results.json `guns`: "revolver 3 m aimed arms" hit_arms 0.641, dropped_weapon 0.541, hit_torso 0.358,
+dead 0.106; "revolver 8 m aimed legs" hit_legs 0.472, hit_torso 0.445, miss 0.083, dead 0.147, cannot_run 0.424;
+"revolver 8 m aimed torso" hit_torso 0.765, dead 0.221; "sawn_off 10 m aimed torso" dead 0.162; "sawn_off 3 m aimed
+torso" dead 0.495; "sawn_off 20 m aimed torso" dead 0.009.
 The tree reads:
 - STAGE-1-PROMPT B8 Finish: "revolver: arm at 3 m 63%, legs at 8 m 47%, body at 8 m 79%".
 - BLUEPRINT-06 6.11.6 first values: "Revolver at 3 m aimed at the arm: hits it 63% (54% drop the weapon); strays
@@ -950,8 +964,13 @@ no lab shows a black frame". Four things make that unmeasurable at B9 as written
 
 **Evidence.** STAGE-1-PROMPT B9 Finish; C5 README ("grime over the labs at B9 ... 5.12.5's grime script ('a script
 lists any building piece or prop without vertex grime or a macro row') is in Builds but not in C5's Finish");
-C6-o1's definition quoted in J13 FIXES.md C6 item 1; src/render/grime.js line 136 to 155; src/main.js line 476 to
-480; J08a row 2.
+C6's wet() schema (C6 README: `wetRow` is "5.12.1's four numbers [darkening, roughness multiplier, vertical
+wetness, beads] (null only where outdoor is false)"); 5.12.1 (BLUEPRINT-05-looks-sound.md line 572: "Each material
+carries four numbers, its wet row: darkening, roughness multiplier when wet, wetness on vertical faces, and rain
+bead amount."); C6-O1's row check (four finite numbers, darkening, vertical wetness and beads in 0 to 1, roughness
+multiplier in (0, 1], glass 0, 1, 0, 0; outdoor when the mesh centre lies inside data/map.json's footprint grown by
+20 m); C6-o1's definition quoted in J13 FIXES.md C6 item 1; src/render/grime.js line 136 to 155; src/main.js line
+476 to 480; J08a row 2.
 
 **Question for the advisor (recommended option first).** Move each lab's grime and wet-row check to the step that
 builds the lab, and leave B9 a read-only cross-lab regression?
@@ -961,8 +980,12 @@ builds the lab, and leave B9 a read-only cross-lab regression?
   "a read-only sweep re-runs each lab's grime and wet-row check at every lab's first drill start (no fixes at B9)".
   For the measure, define it once: "a lab's grime check calls surfacesWithout on the lab's own root with the drawn
   scene (the same function C5's S line uses); its wet check lists every lit material drawn in the drill and requires
-  each to carry a wet row of four finite numbers, outdoor as the lab's own indoor or off-map place reads (wet rows
-  for every lit material the lab draws, since the lab is not on the town map)."
+  each to carry 5.12.1's wet row of four finite numbers (darkening, roughness multiplier when wet, wetness on
+  vertical faces, rain bead amount) within C6-O1's ranges (darkening, vertical wetness and beads in 0 to 1,
+  roughness multiplier in (0, 1], glass 0, 1, 0, 0). For this check every lit material drawn in a lab is treated
+  as outdoor, because the labs are separate places away from the town map and C6-O1's outdoor test (mesh centre
+  inside data/map.json's footprint grown by 20 m) does not reach them, so each lab material needs its 5.12.1 wet
+  row."
 - Alternative: keep the sweep at B9 as written, giving B9 a larger share (about 1.5 to 2.0, not 0.9), and add to
   B9's Finish the same definition and the list of lab drill starts to walk.
 
@@ -1059,26 +1082,32 @@ method; who does that is the advisor's call.
 ## Final merged Finish and Builds texts
 
 Where several items in one block touch the same Finish line or Builds line, the parts read together would break
-their own quoted old strings if applied one by one. These are the final lines, with the mends applied and the
-question-dependent clauses marked by their item, in the recommended wording; each line replaces the block's current
-Finish or Builds line in one edit, and the individual Finish substitutions above are its working, not a second
-application. Nothing here decides a question.
+their own quoted old strings if applied one by one. These are the final lines, with the mends applied and every
+question-dependent clause marked [item N, recommended: ...]; an unmarked clause is a mend only and is not a
+recommendation. Each line replaces the block's current Finish or Builds line in one edit, and the individual Finish
+substitutions above are its working, not a second application. Nothing here decides a question.
 
-**B8 Finish** (items 1, 2, 3, 5 and 6; item 5's recommended case list marked):
+**B8 Finish** (items 1, 2, 3, 5 and 6; items 1, 2, 3 and 5 marked):
 
-> the four drills whole; 2,000 aimed shots a case within 5 points of the simulator (revolver: arm at 3 m 64.1%,
-> legs at 8 m 47.2%, body at 8 m 76.5%; [item 5, recommended: sawn-off: body at 3 m hit 100.0%, kills 49.5%]); six
-> shots then the click heard by mix() as the empty-click row the builder adds as its first value; the range lab
-> offers shoot and reload from stage 1, and the town keeps them at stage 3; CS-45's golden band rows; every shot
-> heard by mix() under the name of the data/sounds.json row the builder adds as its first value.
+> the four drills whole; 2,000 aimed shots a case within 5 points of the simulator [item 5, recommended: (revolver:
+> arm at 3 m 64.1%, legs at 8 m 47.2%, body at 8 m 76.5%; sawn-off: body at 3 m hit 100.0%, kills 49.5%);
+> alternative: each of results.json's 24 gun rows at 2,000 shots a case]; six shots then the click [item 3,
+> recommended: heard by mix() as the empty-click row the builder adds as its first value; no-row alternative:
+> checked at the sixth shot against tune.json's gun.empty_click_cue_s (0.3 s), not by a mix() name]; [item 1,
+> recommended: the range lab offers shoot and reload from stage 1, and the town keeps them at stage 3]; CS-45's
+> golden band rows; every shot heard by mix() [item 2, recommended: under the name of the data/sounds.json row the
+> builder adds as its first value; alternative: under the six band names the plan fixes].
 
-**B8b Finish** (items 1, 3 and 4):
+**B8b Finish** (items 1, 3 and 4; items 3 and 4 marked):
 
 > the lab tests of CS-36, CS-37, CS-39 and CS-42 pass; CS-37's test passes at its Standard's counts and angles,
-> within 5 points of data/cover.json's table; every prop in data/map.json's props list carries a class from
-> data/cover.json (and a thickness where the class has a band), or is marked no cover; each class's impact sound and the
-> punch-through sound are heard by mix() under the names data/cover.json gives (cover.impact.<class>,
-> cover.impact.tyre, cover.through), named by data/sounds.json rows the builder adds as its first values.
+> within 5 points of data/cover.json's table; every prop in data/map.json's props list carries [item 3,
+> recommended: a class from data/cover.json (and a thickness where the class has a band), or is marked no cover;
+> no-cover alternative: a class from data/cover.json (and a thickness where the class has a band), with no prop
+> marked no cover]; each class's impact sound and the punch-through sound are heard by mix() under the names
+> data/cover.json gives (cover.impact.<class>, cover.impact.tyre, cover.through) [item 4, recommended: named by
+> data/sounds.json rows the builder adds as its first values (13 rows); alternative: named by data/sounds.json rows
+> a separate sound item adds before B8b].
 
 **B9 Finish** (items 3, 4 and 6; items 3 and 6 marked):
 
@@ -1089,27 +1118,37 @@ application. Nothing here decides a question.
 > lab's drill start and every 30 ticks of its first 300, a screenshot decoded at 160 by 90 has a near-black share at
 > or under 0.9 at black_level 24 (C5-O4's bar).
 
-**B6 and B7 Builds and Reads** (item 1; one line for each option):
+**B6 and B7 Builds and Reads** (B6 item 1 and B7 item 1; the two questions interact: B6 item 1 decides where 6.11.5
+and CS-12 sit, and B7 item 1 recommends moving 1.2.6 out of B7 to C7b. For each B6 option the B7 Builds line is given
+both with 1.2.6 kept (B7 item 1's alternative) and without it (B7 item 1's recommendation); if 1.2.6 moves, C7b
+Builds adds 1.2.6 and C7b Finish adds "the car tail whole by pad: a target car held at two junctions is a doubt and
+at three is made, on G12's car line" (B7 item 1)):
 
 B6 item 1, recommended option (move 6.11.5 and CS-12 to B6):
 
 > Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 6.11.5 CS-12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
 >
-> Builds: 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 1.6.11 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
+> Builds (B7, 1.2.6 kept): 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 1.6.11 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
+>
+> Builds (B7, 1.2.6 moved to C7b): 1.1.5 1.1.6 CS-28 1.4.1 1.6.11 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
 >
 > Reads: 6.11.5 CS-12 G12 1.4.2 1.4.3; data/verbs.json.
 
-(the first line is B6's, the second B7's, the third B7's Reads; B6's Reads keeps "FOUNDATION B.4; CS-12; ...").
+(the first line is B6's, the next two are B7's Builds with and without 1.2.6, the last is B7's Reads; B6's Reads
+keeps "FOUNDATION B.4; CS-12; ...").
 
 B6 item 1, alternative (move the two drills to B7):
 
 > Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12.
 >
-> Builds: 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR verb:crouch verb:hide verb:follow.
+> Builds (B7, 1.2.6 kept): 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR verb:crouch verb:hide verb:follow.
+>
+> Builds (B7, 1.2.6 moved to C7b): 1.1.5 1.1.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR verb:crouch verb:hide verb:follow.
 >
 > Reads: G12 1.4.2 1.4.3; data/verbs.json.
 
-(the first line is B6's, the second B7's, the third B7's Reads, unchanged; B6's Reads keeps "FOUNDATION B.4; CS-12; ...").
+(the first line is B6's, the next two are B7's Builds with and without 1.2.6, the last is B7's Reads, unchanged;
+B6's Reads keeps "FOUNDATION B.4; CS-12; ...").
 
 ---
 
