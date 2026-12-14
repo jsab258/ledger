@@ -20094,6 +20094,10 @@
         "type": "integer",
         "minimum": 1
        },
+       "lab_stage": {
+        "type": "integer",
+        "minimum": 1
+       },
        "core": {
         "type": "boolean"
        },

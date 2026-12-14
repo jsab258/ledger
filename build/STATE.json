@@ -672,10 +672,10 @@
   {
    "id": "B6",
    "title": "Sight and sound",
-   "share": 1.7,
+   "share": 2.1,
    "planned_hours": [
-    0.9,
-    1.4
+    1.2,
+    1.8
    ],
    "mark": "first, Fable",
    "status": "todo",
@@ -689,10 +689,10 @@
   {
    "id": "B7",
    "title": "The stealth yard",
-   "share": 1.3,
+   "share": 0.9,
    "planned_hours": [
-    0.7,
-    1.1
+    0.5,
+    0.8
    ],
    "mark": "first, Fable",
    "status": "todo",
