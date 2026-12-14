@@ -1,36 +1,22 @@
-# Claude's check 1 of your done hand-off (fix round 1 of 2)
+# Claude's check 2 of your done hand-off (fix round 2 of 2)
 
 Your job is open again: fix every MUST point below, commit, and hand off done again. A NOTE is yours to judge.
 
-1. MUST, lane/FIXES.md, B6 item 3, the CS-12 Test mend. It gives "walking straight in 0% (41.2% heard, 58.8% seen)" for the unlit street. B7 item 2's evidence gives exactly 0.412 and 0.588 as the `day|walk|wet_cobbles` row, which has 10.7% out, and no `unlit_street|walk` row is quoted anywhere. One of the two rows is misquoted. Pull the `unlit_street|walk|wet_cobbles` figures from results.json and quote them, then recheck the other one.
+1. MUST, lane/FIXES.md, "Final merged Finish and Builds texts", B8 Finish and B8b Finish. The section says "Nothing here decides a question", and only item 5 (B8) and items 3 and 6 (B9) are marked as recommended answers. The B8 line also writes in item 2's "row the builder adds" and item 3's "empty-click row the builder adds". Item 3 has an explicit no-row alternative that drops "heard by mix()". The B8b line writes in item 3's "or is marked no cover" and item 4's thirteen cover sound rows. Both are advisor questions. Fix: mark each such clause "[item N, recommended: ...]" as the B9 line does. Also give the no-row and no-cover fallbacks, or state that an unmarked clause is not a recommendation.
 
-2. MUST, lane/FIXES.md, B7 item 2, the 1.1.5 mend. "By day walking, wet cobbles: 10.7% out, 58.8% spotted, 41.2% heard and turned" adds to 110.7%, so a build checked against it could never match. This is the same row confusion as finding 1. Re-read the `day|walk|wet_cobbles` row and fix the three shares.
+2. MUST, lane/FIXES.md, B7 item 3, the 1.1.6 and 1.2.6 Standard mends. The earlier NOTE 12 asked for G12's item 10d wording only, and TASKS.md and HANDOFF say this is done. It is not. "a held mark from an earlier day counts as one" has no quoted source. Nor does "the bands are tuned in play", and "a scripted car tail is made at the rule" is circular. A test built from the Standard would check a rule the plan does not state. Fix: quote exactly where "earlier day counts as one" comes from, or cut it. Cut the other two clauses, and keep only the 10d and car-line wording the evidence quotes. Then correct the HANDOFF claim.
 
-3. MUST, lane/FIXES.md, B5 item 3, B6 item 4 and B8 item 7. The carve-out "except a gap 6.11.1 makes the bot's own gap" has no bound. An oracle cannot tell a bot gap from a rule fault, so the 5-point check passes whatever the gap, and that is the test-passes-either-way fault. Choosing the allowance (a wider window, or a logged gap measured against a stated figure) is a design decision. Replace the three text mends with one question for the advisor, and drop the carve-out wording from the B5, B6 and B8 Finish lines until it is answered.
+3. MUST, lane/FIXES.md, B8 item 6, the CS-23 Test mend. It introduces "kills 10.6%" for the revolver at 3 m aimed at the arm, and "42.4% cannot run" for 8 m aimed at the legs. Neither figure is in the item's Evidence, which gives only hit_arms, dropped_weapon, hit_torso, hit_legs, miss and dead for other rows. An unsourced number replaces numbers the file is trying to correct. Fix: quote the `dead` value for "revolver 3 m aimed arms" and the cannot-run field for "revolver 8 m aimed legs" from results.json in the Evidence. If either row does not hold the figure, leave the old text for that clause.
 
-4. MUST, lane/FIXES.md, B6 items 1 and 2. These move 6.11.5, both 6.11.5 coverage rows and CS-12 from B7 to B6 as a decided fix. That changes both steps' share and hours (B6 is 0.9 to 1.4 h) and the build order, and no other direction is offered. The brief bars design decisions. Rewrite as one advisor question with the options: move the two B6 drills to B7, or move 6.11.5 and CS-12 to B6, with the cost of each. Fix B6 items 1 and 2 so they do not conflict (item 1 keeps CS-12 in B7 Builds, item 2 removes it).
+4. NOTE, lane/FIXES.md, Counts section. It says "The CS-12 half of B6 item 1 is new". After the fix round, B6 item 1 is the roster question and CS-12's figures are item 2. Fix: say "B6 item 2".
 
-5. MUST, lane/FIXES.md, B8 item 1. The new `lab_stage` schema field and the data/verbs.json edits are a data-design choice written in as decided. Make it a question, with the alternatives (a lab stage filter, or lowering `stage`), and recommend `lab_stage`.
+5. NOTE, lane/FIXES.md, merged B6/B7 Builds under the recommended option. The B7 Builds line keeps 1.2.6, while B7 item 1's recommendation removes it and moves it to C7b. Fix: add a note that the two questions interact. Alternatively, give the B7 line with and without 1.2.6.
 
-6. MUST, lane/FIXES.md, B8 item 2, B8 item 3 and B8b item 4. These write invented sound records as decided: six band rows with names, a `gun_empty_click` row with a synthesis recipe, 13 cover sounds with recipes and a -18 LUFS level, and a repointed `shot_echo` reach key. They also delete `shotgun_shot` without checking who reads it. Reduce each to the Finish-line wording plus a question: "named by a data/sounds.json row the builder adds as its first value". Leave the names, recipes and levels to the builder.
+6. NOTE, lane/FIXES.md, B5 item 1, the "2v2 with Ron patient" figures. Won 73.8%, lost 4.2% and stopped 22.8% sum to 100.8%. The other rows sum to about 100%. Fix: check the row's `stopped` field, or note that it overlaps won or lost.
 
-7. MUST, lane/FIXES.md, B8b item 1. The mend fixes B8b's bar at 200 shots a class, while B8 item 5 and 6.11.1 say 200 gives a 5-point chance gap about one time in six. Across eleven classes that false-fails often, which is a check that cannot be measured as written. State 2,000 a class, or ask the advisor which count, and say so in one place. Use the same count as B8 item 5.
+7. NOTE, lane/FIXES.md, B9 item 3, the recommended wet check. "outdoor as the lab's own indoor or off-map place reads" is unclear. It also adds a new "four finite numbers" test with no source line. Fix: cite where a wet row's four numbers are defined (C6's schema), and reword the clause in plain words.
 
-8. MUST, lane/FIXES.md, B8 item 5, the recommended Finish text. "sawn-off: body at 3 m hits 100%" has no source; the evidence gives only `dead` 0.495 for that row. Quote the hit share from results.json's `sawn_off 3 m aimed torso` row, or drop the figure.
-
-9. MUST, lane/FIXES.md, the counts table, and the HANDOFF "counts table adds to…" claim. The table and handoff give 28 problems, 24 mends and 6 questions, but 24 + 6 = 30. The B5 row (3 problems, 3 mends, 1 question) and the B8b row (4, 4, 1) count the question item as a mend, while B7, B8 and B9 do not. Pick one rule and recount: 22 mends plus 6 questions if the question items are excluded. Then correct the handoff.
-
-10. NOTE, lane/FIXES.md, B5 item 2. The evidence says "13 fight rows" but lists 9 + 6 + 1 + 1 = 17. The mapping names "1v1 vs knife man patient", and the listed row is "1v1 ... knife patient". The "12 bot-and-temper combinations a drill" has no stated basis. Correct the count, and check the row names against results.json.
-
-11. NOTE, lane/FIXES.md, B8 Finish. Items 1, 2, 3, 5, 6 and 7 all replace overlapping parts of the same Finish line, so applying them in order breaks the quoted old strings. B6 items 1 and 2 (Builds) and B8b items 3 and 4 (one Finish sentence) overlap the same way. Give one final merged Finish text per block.
-
-12. NOTE, lane/FIXES.md, B7 item 3. "never fails on a hidden distance" is new rule wording, not from G12. Keep to what G12's item 10d states.
-
-13. NOTE, lane/FIXES.md, B9 item 6. The mend has the check read production/approvals/needs-you/items.json, a file the builder and the door-only drivers cannot write or read. State who writes the row, which is a question for the advisor.
-
-14. NOTE, lane/FIXES.md, Sources read. It omits files that are cited as evidence: combat_sim.py, BUILD-METHOD, the his-page skill, the C5 oracles and src/render/grime.js. Add them.
-
-VERDICT: PARTLY: the findings are mendable in one round (wrong figures, unbounded carve-outs, decisions written in as decided), but the file cannot go to the advisor as it stands.
+VERDICT: PARTLY: the earlier MUSTs 1 to 9 are fixed and the counts now add up, but three new MUSTs remain. A second fix round can mend them, after which the advisor can take the file in.
 
 (Reviewed by claude-sonnet-5-5 through the Claude API.)
 
