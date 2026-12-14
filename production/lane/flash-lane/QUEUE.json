@@ -1122,6 +1122,39 @@
    "check_context": [
     "refs/remotes/origin/flash-lane/R15:lane/REVIEW.md"
    ]
+  },
+  {
+   "id": "J19",
+   "title": "The checked plan mends for B5 to B9 written in, with the advisor's answers",
+   "brief": "jobs/J19-plans-apply-B5-B9.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J18",
+    "flash-lane/J18-C1",
+    "flash-lane/J18-C2",
+    "flash-lane/J18-C3",
+    "flash-lane/J17-C3"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test"
+   ],
+   "scope": [
+    "production/lane/build-plan",
+    "production/lane/blueprint",
+    "data/schemas.json",
+    "data/verbs.json"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/flash-lane/J18:lane/FIXES.md"
+   ]
   }
  ],
  "review_slots": 4,
