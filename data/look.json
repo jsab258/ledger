@@ -867,6 +867,39 @@
    "value": 1990,
    "unit": "",
    "src": "builder's first value (C5b; build/DECISIONS.md B-164): the seed the twelve gulls' rounds are placed from when the picture is set up, the same on every load (src/render/effects.js mkGull). The year the game is set in; not picked by any reading"
+  },
+  {
+   "id": "look.rain_streaks",
+   "value": [
+    26,
+    15,
+    26,
+    2.28,
+    -9.4,
+    -1.66,
+    0.82,
+    1.18,
+    0.03,
+    0.0032,
+    0.7,
+    2.6,
+    0.82,
+    0.75,
+    0.6,
+    9000
+   ],
+   "unit": "",
+   "src": "C5b, LOOK-F01-POST (build/DECISIONS.md B-165): the rain's streaks, 5.12.4's note values with F01's bearing (production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js GLSL_RAIN_V). In order: the box that wraps round the eye (26 by 15 by 26 m: east, up, south); a drop's velocity in the drawn world (m/s: east, up, south): the part's fall of 9.4 and its drift of 2.82 (the root of 2.6 and 1.1 squared) along the bearing F01's rain and smoke lean by (east 0.81, north 0.59; the data holds no wind); each drop's speed from 0.82 to 1.18 of that; its length, 0.03 s of travel; the least width (m; F01's 0.0032); the fade in from 0.7 to 2.6 m from the eye; the fade out from 0.82 of the box's half (F01's); the pixel's share of the least width (0.75); the rain level at which every drop is drawn (0.6); the most drops (9,000), which a preset takes by its rain density (look.rain_density)"
+  },
+  {
+   "id": "look.rain_density",
+   "value": [
+    0.5,
+    0.8,
+    1
+   ],
+   "unit": "",
+   "src": "5.12.7 (the presets' rain density: 0.5, 0.8, 1, 1 for low, medium, high and ultra; the game has the first three): the share of look.rain_streaks' most drops a preset draws, 4,500, 7,200 and 9,000 (5.12.4). C7 proves the presets"
   }
  ],
  "materials": [

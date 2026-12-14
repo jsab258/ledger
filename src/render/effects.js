@@ -41,10 +41,14 @@ let renderer,
   gulls = [],
   blobs,
   roomLight;
+// C5b (5.12.4, 5.12.7; B-165): the most streaks a preset draws is the part's 9,000 times the preset's rain density
+// (data/look.json look.rain_streaks, its last number, and look.rain_density)
+const RAIN = lookNum('look.rain_streaks'),
+  RAIN_DENSITY = lookNum('look.rain_density');
 const QUAL = {
-  low: { refl: 0, bloom: false, rain: 1200, cap: 1, msaa: 0, contact: false },
-  medium: { refl: 0.4, bloom: true, rain: 2600, cap: 1.25, msaa: 0, contact: true },
-  high: { refl: 0.5, bloom: true, rain: 4200, cap: 1.5, msaa: 4, contact: true },
+  low: { refl: 0, bloom: false, rain: Math.round(RAIN[15] * RAIN_DENSITY[0]), cap: 1, msaa: 0, contact: false },
+  medium: { refl: 0.4, bloom: true, rain: Math.round(RAIN[15] * RAIN_DENSITY[1]), cap: 1.25, msaa: 0, contact: true },
+  high: { refl: 0.5, bloom: true, rain: Math.round(RAIN[15] * RAIN_DENSITY[2]), cap: 1.5, msaa: 4, contact: true },
 };
 const col = (h) => new THREE.Color(h);
 const C = {
@@ -314,25 +318,25 @@ function mkGull() {
     dir: R() < 0.5 ? 1 : -1,
   };
 }
+// C5b (LOOK-F01-POST; 5.12.4 for the method, which C6 proves; B-165): the rain's streaks as F01 and the part draw
+// them. Instanced quads in a box that wraps round the eye, falling and leaning with the wind, never thinner than a
+// pixel (a far drop keeps its width and fades by the share it was widened, so it cannot flicker), fading in near
+// the eye and out at the box's edge, additive, no depth write. The share drawn follows the rain's level. Every
+// number is data/look.json look.rain_streaks; the places come from look.rain_streak_seed (B-164). The light on a
+// streak is the game's own first rule (the day's grey, the lamps' sodium by the lamp map); the part's is C6's.
 function mkRain(n) {
   if (rain) {
     scene.remove(rain);
     rain.geometry.dispose();
   }
-  const pos = new Float32Array(n * 6),
-    end = new Float32Array(n * 2),
+  const g = new THREE.InstancedBufferGeometry(),
+    spots = new Float32Array(n * 4),
     R = rng(lookNum('look.rain_streak_seed'));
-  for (let i = 0; i < n; i++) {
-    const x = R() * 44,
-      y = R() * 20,
-      z = R() * 44;
-    pos.set([x, y, z, x, y, z], i * 6);
-    end[i * 2] = 0;
-    end[i * 2 + 1] = 1;
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('aEnd', new THREE.BufferAttribute(end, 1));
+  for (let i = 0; i < spots.length; i++) spots[i] = R();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
+  g.setIndex([0, 1, 2, 0, 2, 3]);
+  g.setAttribute('aS', new THREE.InstancedBufferAttribute(spots, 4));
+  g.instanceCount = n;
   const m = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -340,8 +344,13 @@ function mkRain(n) {
     uniforms: {
       uCam: { value: new THREE.Vector3() },
       uOld: U.uOld,
-      uAmt: { value: 0.3 },
+      uAmt: { value: 0.5 },
       uTime: U.uTime,
+      uPix: { value: 0.001 },
+      uBox: { value: new THREE.Vector3(RAIN[0], RAIN[1], RAIN[2]) },
+      uVel: { value: new THREE.Vector3(RAIN[3], RAIN[4], RAIN[5]) },
+      uDrop: { value: new THREE.Vector4(RAIN[6], RAIN[7], RAIN[8], RAIN[9]) },
+      uFade: { value: new THREE.Vector4(RAIN[10], RAIN[11], RAIN[12], RAIN[13]) },
       uLampMap: U.uLampMap,
       uLampOrg: U.uLampOrg,
       uLampInv: U.uLampInv,
@@ -349,14 +358,27 @@ function mkRain(n) {
       uSodium: U.uSodium,
       uDay: { value: 1 },
     },
-    vertexShader: `attribute float aEnd; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL;
-      void main(){ vec3 p = position; float sp = 17.0 + fract(p.x * 7.13) * 7.0; p.y = mod(p.y - uTime * sp, 20.0); p.xz = mod(p.xz - uCam.xz + 22.0, 44.0) - 22.0 + uCam.xz; p.y += uCam.y - 7.0;
-        p += vec3(0.05, 1.0, 0.02) * aEnd * (0.35 + 0.5 * uAmt); vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
-        vA = (1.0 - aEnd * 0.6) * step(fract(position.z * 3.7), uAmt * 1.05); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
-    fragmentShader:
-      'uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; void main(){ vec3 c = vec3(0.55,0.6,0.66) * (0.05 + 0.2 * uDay) + uSodium * vL * 0.9; gl_FragColor = vec4(c * vA, 1.0); }',
+    // uDrop: a drop's least and most speed as shares, its length in seconds of travel, its least width (m).
+    // uFade: fade in from and to (m from the eye), fade out from this share of the box's half, the pixel's share
+    // of the least width. p is in the prototype's frame, as the lamp map is; uOld brings it to the drawn world.
+    vertexShader: `attribute vec4 aS; uniform vec3 uOld; uniform vec3 uCam; uniform vec3 uBox; uniform vec3 uVel; uniform vec4 uDrop; uniform vec4 uFade; uniform float uTime; uniform float uAmt; uniform float uPix;
+      uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL; varying vec2 vQ;
+      void main(){ vec3 vel = uVel * mix(uDrop.x, uDrop.y, aS.w); vec3 p = aS.xyz * uBox + vel * uTime;
+        p = mod(p - uCam + uBox * 0.5, uBox) - uBox * 0.5 + uCam;
+        vec3 dir = normalize(vel); float len = uDrop.z * length(vel);
+        vec3 toCam = uCam - p; float dist = max(length(toCam), 1e-4); toCam /= dist; vec3 side = normalize(cross(dir, toCam));
+        float w = max(uDrop.w, dist * uPix * uFade.w), on = step(fract(aS.w * 3.77), uAmt);   // a drop not drawn is a point: it costs no pixel
+        vec3 wp = p + (dir * (position.y * len) + side * (position.x * w)) * on;   // the quad faces the eye: side, then the fall
+        vec3 e = abs(p - uCam) / (uBox * 0.5);
+        vA = (uDrop.w / w) * smoothstep(uFade.x, uFade.y, dist) * (1.0 - smoothstep(uFade.z, 1.0, max(e.x, max(e.y, e.z)))) * on;
+        vL = texture2D(uLampMap, (wp.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, wp.y));
+        vQ = position.xy; gl_Position = projectionMatrix * viewMatrix * vec4(wp + uOld, 1.0); }`,
+    fragmentShader: `uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; varying vec2 vQ;
+      void main(){ vec3 c = vec3(0.55,0.6,0.66) * (0.05 + 0.2 * uDay) + uSodium * vL * 0.9;
+        float e = 1.0 - abs(vQ.x) * 2.0, t = smoothstep(0.0, 0.25, vQ.y) * smoothstep(1.0, 0.6, vQ.y);
+        gl_FragColor = vec4(c * vA * e * t, 1.0); }`,
   });
-  rain = new THREE.LineSegments(g, m);
+  rain = new THREE.Mesh(g, m);
   rain.frustumCulled = false;
   rain.layers.set(1);
   scene.add(rain);
@@ -799,7 +821,8 @@ export function frame(dt, t, cost) {
   // own camera: B-122), in the prototype's frame the rain's shader works in
   rain.material.uniforms.uCam.value.setFromMatrixPosition(drawnCam.matrixWorld).sub(OLD);
   if (!fx.drawn) rain.material.uniforms.uCam.value.copy(camera.position);
-  rain.material.uniforms.uAmt.value = w.rain;
+  rain.material.uniforms.uAmt.value = Math.min(1, w.rain / RAIN[14]); // the share of the drops drawn (5.12.4)
+  rain.material.uniforms.uPix.value = (2 * Math.tan(((fx.drawn ? drawnCam.fov : camera.fov) * Math.PI) / 360)) / Math.max(1, renderer.domElement.height);
   rain.material.uniforms.uDay.value = 1 - n * 0.85;
   // lamps strike pink, then burn orange
   for (const hh of town.halos) {
