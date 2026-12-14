@@ -501,9 +501,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 139,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 189,
    "need": 10,
    "builder": "fable",
    "attempt_builder": {
@@ -2710,6 +2710,36 @@
    },
    "session_ms": "not reported",
    "note": "oracle flagged ruled: B-146 (C5b-O4 paving share floor 0.03 to 0.02, a sample floor with no source line, the game's hint box over the near pavement) and B-145 (C5b-O5's bright spread line dropped: it read the opening's fog-wall plant at 0.1937 above the builder's street at 0.1492, so it could not tell fault from mend; F01's figure from a morning sun the data does not give); both amended on stage-1-build with an audit line, frozen again; not rerun on a build here. Status building; slices_left 1 as it stands."
+  },
+  {
+   "run": "hb-20261214-1756-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T17:56:00+01:00",
+   "end": "2026-12-14T18:49:00+01:00",
+   "minutes": 53,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 18.7 + one slice 9.3 < 95; reading 8% at 2026-12-14T16:13+01:00 + 1.53 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "84395ae55",
+   "slice": 4,
+   "status": "paused",
+   "builder_tokens": 378293,
+   "builder_ms": 2977837,
+   "builder_tokens_split": {
+    "fresh_input": 199,
+    "cache_read": 24524040,
+    "cache_write": 376304,
+    "output": 177619
+   },
+   "session_tokens": {
+    "fresh_input": 116,
+    "cache_read": 6434576,
+    "cache_write": 119430,
+    "output": 24649
+   },
+   "session_ms": "not reported",
+   "note": "second role of the session that ran hb-20261214-1754-verify (step 6); session_tokens cover both roles. Ready-made start matched; preflight OK (oracles not run there, no DIST). Slice 4, the attempt's last, paused (builder returned 18:48): A boards from the map's sign props, aerials, the quay road's lamp columns and props past the zone, look.mirror_horizon_share; B-147 to B-151. Builder's runs on build f9bd58ba5328, both seeds: C5b O1, O3, O4, O6 pass; O5 fails the grey day's two lines only (spread 0.1669 and 0.1667 of 0.1767, structure 0.1042 and 0.1047 of 0.1156); O2 judge owed; C5 O1 to O5 and O7 pass; A1 O2, O10 pass. A fault found, not mended (B-149, B-151): one build and seed can give two exposures about 1.056 apart after the harness moves its camera, so Mickey's front pink share reads about 0.148 or 0.100 of 0.15: two runs may not agree, for the verifier. One builder commit refused by the copy's hook (an edit to its own committed line B-149), restored and rewritten as B-151; nothing guarded committed. Guards clean (read-only and commit guard over merge-base to origin/stage-1-wip/C5b); hand-off valid. Slices left 0: next is the check."
   }
  ],
  "reviews": [
