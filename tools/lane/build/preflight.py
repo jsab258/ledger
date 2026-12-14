@@ -6,7 +6,7 @@
           [--only O1,O3] [--oracle-args "DIST ..."] [--out /home/claude/preflight-STEP.json]
   python3 tools/lane/build/preflight.py --selftest
 
-Before the builder starts, four checks, each named in the output:
+Before the builder starts, five checks, each named in the output:
   start    the ready-made start assembled: ready_start.py check --out READY_START exits 0;
   merge    the merge of BASE into the builder's copy is clean: no merge in progress, no unmerged path, BASE an
            ancestor of the copy's HEAD (a merge that was aborted leaves it behind, and that fails);
@@ -14,10 +14,13 @@ Before the builder starts, four checks, each named in the output:
            --minutes; OUT holds a result for each oracle, none of them "no result line" (an oracle that crashed
            has not run), and at least one fails; if every oracle already passes, the last line says so;
   harness  no harness_due piece in STATE.json is still open whose "before" step is STEP or comes before it in
-           STATE.json's order of steps (a side task, not one of the steps, passes this check).
+           STATE.json's order of steps (a side task, not one of the steps, passes this check);
+  reuse    reuse first (his yes of 14 Dec 2026): in the builder's copy, STEP is swept in
+           production/lane/build-plan/EARLIER-WORK.json and its block names every earlier work listed for it
+           (tools/lane/build/reuse_check.py; a side task passes).
 The oracles are not run when start or merge failed (their run would prove nothing and cost minutes).
 Prints one JSON line with every check's result, then "PREFLIGHT OK" or "PREFLIGHT FAILED: <reasons>".
-Exit codes: 0 all four hold; 1 a check failed (the session exits as the start rule does, counting no attempt);
+Exit codes: 0 all five hold; 1 a check failed (the session exits as the start rule does, counting no attempt);
 2 usage. It reads the copy and STATE.json and writes only OUT, outside every copy.
 """
 import json, os, shlex, subprocess, sys, tempfile
@@ -120,17 +123,32 @@ def check_harness(step, state):
     return True, "no harness piece open before %s" % step
 
 
+def check_reuse(step, copy, state):
+    steps = [s.get("id") for s in state.get("steps", [])]
+    if step not in steps:
+        return True, "%s is not one of the steps (a side task): no reuse check" % step
+    sys.path.insert(0, HERE)
+    import reuse_check
+    try:
+        data, prompt = reuse_check.load(copy)
+    except (OSError, ValueError) as e:
+        return False, "the earlier-work list or the plan could not be read in the copy: %s" % e
+    ok, why = reuse_check.check_step(step, data, prompt)
+    return (True, "%s swept and names its earlier work" % step) if ok else (False, "; ".join(why))
+
+
 def preflight(step, copy, state, ready_start, base, out, minutes, only=None, extra=(), node="node", runner=run):
     res = {"step": step}
     ok_s, res["start"] = check_start(ready_start, runner)
     ok_m, res["merge"] = check_merge(copy, base, runner)
     ok_h, res["harness"] = check_harness(step, state)
+    ok_r, res["reuse"] = check_reuse(step, copy, state)
     if ok_s and ok_m:
         ok_o, res["oracles"], _ = check_oracles(step, copy, ready_start, out, minutes, only, extra, node, runner)
     else:
         ok_o, res["oracles"] = False, "not run: the start or the merge failed"
-    res["ok"] = ok_s and ok_m and ok_o and ok_h
-    res["failed"] = [k for k, ok in (("start", ok_s), ("merge", ok_m), ("oracles", ok_o), ("harness", ok_h)) if not ok]
+    res["ok"] = ok_s and ok_m and ok_o and ok_h and ok_r
+    res["failed"] = [k for k, ok in (("start", ok_s), ("merge", ok_m), ("oracles", ok_o), ("harness", ok_h), ("reuse", ok_r)) if not ok]
     return res
 
 
@@ -222,6 +240,20 @@ def selftest():
     st2 = dict(st, harness_due=[{"piece": "hardening", "before": "A2"}])
     chk("harness planted: a piece due before an earlier step and still open fails A4a", check_harness("A4a", st2)[0] is False)
     chk("harness: a side task passes", check_harness("side-3", st2)[0])
+
+    rc = os.path.join(d, "reusecopy")
+    os.makedirs(os.path.join(rc, "production", "lane", "build-plan"))
+    open(os.path.join(rc, "production", "lane", "build-plan", "STAGE-1-PROMPT.md"), "w").write(
+        "## 5. The steps\n\n### A3 Three\nReads: tools/a.py.\n\n### A4 Four\nReads: nothing.\n")
+    open(os.path.join(rc, "production", "lane", "build-plan", "EARLIER-WORK.json"), "w").write(json.dumps(
+        {"swept": {"A3": "2026-12-14 x", "A4": "2026-12-14 x"}, "entries": [{"id": "E1", "where": ["tools/a.py"], "serves": ["A3", "A4"]}]}))
+    chk("reuse: a swept step naming its earlier work passes", check_reuse("A3", rc, st)[0])
+    chk("reuse planted: a step not naming its earlier work fails, naming the entry", check_reuse("A4", rc, st)[0] is False and "E1" in check_reuse("A4", rc, st)[1])
+    chk("reuse planted: a step not swept fails", check_reuse("A2", rc, st)[0] is False)
+    chk("reuse planted: a copy without the list fails", check_reuse("A3", os.path.join(d, "none"), st)[0] is False)
+    chk("reuse: a side task passes", check_reuse("side-3", rc, st)[0])
+    r = preflight("A4", copy, st, "/rs", "stage-1-build", res_out, 1, node=py, runner=lambda c, **k: (1, "x"))
+    chk("planted: the reuse check failing fails the preflight and is named", r["ok"] is False and "reuse" in r["failed"], json.dumps(r))
 
     oracle_set([{"oracle": "O1", "pass": False, "detail": "x"}])
     def fake(cmd, **kw):
