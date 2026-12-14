@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261214-j17",
+ "run": "advisor-20261214-f01",
  "role": "advisor",
- "step": "j17-intake",
- "claimed": "2026-12-14T11:08:41+00:00",
- "refreshed": "2026-12-14T11:09:22+00:00",
- "state": "stopped"
+ "step": "f01",
+ "claimed": "2026-12-14T12:56:01+00:00",
+ "refreshed": "2026-12-14T12:56:01+00:00",
+ "state": "claimed"
 }
