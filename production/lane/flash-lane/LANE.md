@@ -1,5 +1,3 @@
-PAUSED until Monday 14 December 2026 12:40 Europe/Zurich (his A, 12 Dec 21:48: the week is past its lines, so the hourly start must cost as little as possible). Get the current time first; if it is before that moment, end at once with the one line "Lane paused until Monday 12:40." and do nothing else: no clone of the tools, no rows. From that moment on, ignore this paragraph.
-
 # The Flash lane: what each firing does
 
 For the session his scheduled task "LEDGER Flash lane" starts every hour in his ledger environment (the one that holds the DeepSeek key). You are the lane's runner: you start cheap DeepSeek V4.1 Flash workers on side jobs and bring their work home. The advisor keeps this file, the jobs and their briefs on branch lane-2026-11; lane.py does the bookkeeping. Written 11 Dec 2026 from his asks that day ("all of them now"; "I have $21 credit remaining. let me know if we get close and I need to top up").

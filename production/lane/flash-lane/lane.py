@@ -21,7 +21,7 @@ flash-lane/* branches, updates each job's lane/STATE.json and the lock's SPEND.j
 "row:" lines for his page. Nothing here pushes any other branch, ever.
 """
 import math
-import argparse, datetime as dt, glob, io, json, os, random, re, shutil, subprocess, sys, zoneinfo
+import argparse, datetime as dt, fnmatch, glob, io, json, os, random, re, shutil, subprocess, sys, zoneinfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ZURICH = zoneinfo.ZoneInfo("Europe/Zurich")
@@ -262,10 +262,11 @@ def pick(q, states):
             continue
         if any(not finished(states.get(a, {})) for a in job.get("after", [])):
             continue
-        if st["slices"] >= int(job.get("max_slices", 3)):
+        if st["slices"] >= int(job.get("max_slices", 3)) + int(st.get("fix_rounds", 0)):
             continue
-        if kind in ("judge", "review"):
-            if not judges:
+        if kind in ("judge", "review"):  # one judge a round; reviews (Claude API, a minute each) up to review_slots
+            if (kind == "judge" and not any(j.get("kind") == "judge" for j in judges)) or (
+                    kind == "review" and sum(1 for j in judges if j.get("kind") == "review") < int(q.get("review_slots", 4))):
                 judges.append(job)
             continue
         if len(workers) >= int(q.get("workers", 4)):
@@ -316,6 +317,28 @@ def base_for(repo, job, st):
     return sha
 
 
+def checks_for(q, states):
+    """Flash makes, Claude checks (his pattern, 14 Dec 2026): a worker job with "check" (or the queue's auto_check)
+    gets the review job ID-C1 once it hands off done. A PARTLY or FAIL reopens the job with the check as
+    lane/CRITIQUE.md for one more slice and ID-C2 checks again, up to "fix_rounds" (2); a miss after that is
+    escalated and never taken in."""
+    out = []
+    for job in q["jobs"]:
+        st = states.get(job["id"], {})
+        if job.get("kind", "worker") != "worker" or not job.get("check", q.get("auto_check")) or st.get("status") != "done":
+            continue
+        n = int(st.get("fix_rounds", 0)) + 1
+        b = job.get("base", "origin/stage-1-build")
+        out.append({"id": "%s-C%d" % (job["id"], n), "title": "Claude check %d of %s" % (n, job["id"]), "kind": "review",
+                    "brief": job.get("check_brief", "jobs/CHECK-BRIEF.md"), "after": [job["id"]], "max_slices": 2,
+                    "check_of": job["id"], "worker": job, "round": n, "fetch": [b[len("origin/"):] if b.startswith("origin/") else b]})
+    return out
+
+
+def in_scope(p, scope):
+    return p.startswith("lane/") or any(p == s or p.startswith(s.rstrip("/") + "/") or fnmatch.fnmatch(p, s) for s in scope)
+
+
 def slice_brief(q, job, st, claim, d):
     wrap, hand, end = (claim + dt.timedelta(minutes=q["slice"][k]) for k in ("wrap", "handoff", "worker_end"))
     fetched = ", ".join("origin/" + f for f in job.get("fetch", [])) or "none beyond your own branch"
@@ -332,7 +355,16 @@ def slice_brief(q, job, st, claim, d):
         "you go (git add, git commit); the session pushes your branch after you exit." % (d, job["id"]),
         "Other branches you may read with git show origin/BRANCH:PATH or git ls-tree: %s." % fetched,
         "If lane/HANDOFF.md exists in your copy, it is the last slice's hand-off: read it before anything else and go on "
-        "from it. If lane/CRITIQUE.md exists, it is a Claude reviewer's notes on your latest frames: act on them.",
+        "from it. If lane/CRITIQUE.md exists, it is a Claude reviewer's notes (on your latest frames, or a check of your "
+        "last done hand-off): act on every point, the ones marked MUST first, then hand off done again.",
+        "Work plan: in your first minutes write lane/TASKS.md, the brief's work as a numbered list of tasks of about 5 to 10 "
+        "minutes each, and do them in order, ticking each with its check's result. Use the whole slice: when the list is "
+        "done and the brief's done line is not met yet, add the next tasks and go on; stopping early with time left is a "
+        "fault. When the done line is met, hand off done at once.",
+        ("You may change only these paths (and lane/): %s. Anything else you change is put back automatically when the "
+         "slice ends." % ", ".join(job["scope"])) if job.get("scope") else "",
+        ("When you hand off done, a Claude reviewer checks your whole change against the brief: every claim in your "
+         "hand-off must show in your commits, and every test must fail on the fault it guards.") if job.get("check", q.get("auto_check")) else "",
         "The ready-made start (what building and running the game needs) is at %s if that folder exists; if your job "
         "needs it and it is missing, say so in your hand-off and do the rest." % os.path.join(HOME, "ready-start"),
         "",
@@ -444,6 +476,8 @@ def prepare_review(repo, job, states, d, rng):
     rd = os.path.join(HOME, "review-" + job["id"])
     shutil.rmtree(rd, ignore_errors=True)
     os.makedirs(rd)
+    if job.get("check_of"):
+        return prepare_check(repo, job, rd), 0
     smp = job.get("sample") or {"files": []}  # a check of one job's work needs no sample (12 Dec: R10, R11)
     out_rows, header = [], None
     for f in smp["files"]:
@@ -484,6 +518,67 @@ def prepare_review(repo, job, states, d, rng):
     return rd, len(out_rows)
 
 
+CHECK_DIFF_MAX = 160_000  # characters; about 40,000 tokens, US$0.12 of Sonnet input
+
+
+def prepare_check(repo, job, rd):
+    """The folder of an automatic check: BRIEF.md (the check brief), JOB-BRIEF.md (what the worker was asked),
+    HANDOFF.md and REPORT.md (its account), DIFF.md (its whole change since its base, in its scope) and the earlier
+    rounds' checks."""
+    wj = job.get("worker", {})
+    wb = "refs/remotes/origin/" + PREFIX + job["check_of"]
+    fetch(repo, PREFIX + job["check_of"])
+    shutil.copy(os.path.join(HERE, job["brief"]), os.path.join(rd, "BRIEF.md"))
+    if wj.get("brief") and os.path.exists(os.path.join(HERE, wj["brief"])):
+        shutil.copy(os.path.join(HERE, wj["brief"]), os.path.join(rd, "JOB-BRIEF.md"))
+    for n in ("HANDOFF.md", "REPORT.md", "TASKS.md"):
+        body = show(repo, wb, "lane/" + n)
+        if body:
+            open(os.path.join(rd, n), "w", encoding="utf-8").write(body)
+    for ctx in wj.get("check_context", []):  # what the reviewer needs beside the diff, e.g. the plan a pre-read quotes
+        ref, path = ctx.split(":", 1)
+        body = show(repo, ref, path)
+        if body:
+            open(os.path.join(rd, "SOURCE-" + os.path.basename(path) + ("" if path.endswith(".md") else ".md")), "w",
+                 encoding="utf-8").write(body)
+    b = wj.get("base", "origin/stage-1-build")
+    base = "refs/remotes/" + b if b.startswith("origin/") else b
+    spec = list(wj.get("scope") or ["."]) + ["lane", ":(exclude)lane/STATE.json", ":(exclude)lane/HANDOFF.md",
+                                             ":(exclude)lane/CRITIQUE.md", ":(exclude)lane/TASKS.md", ":(exclude)lane/frames"]
+    body = subprocess.run(["git", "diff", "--stat", "-p", base + "..." + wb, "--"] + spec, cwd=repo, capture_output=True,
+                          text=True).stdout
+    if len(body) > CHECK_DIFF_MAX:
+        body = body[:CHECK_DIFF_MAX] + "\n[... cut here: the change is %d characters; the rest was not sent]\n" % len(body)
+    open(os.path.join(rd, "DIFF.md"), "w", encoding="utf-8").write(
+        "The worker's whole change since its base (%s), in its scope:\n\n```diff\n%s```\n" % (b, body))
+    for k in range(1, int(job.get("round", 1))):
+        old = show(repo, "refs/remotes/origin/%s%s-C%d" % (PREFIX, job["check_of"], k), "lane/REVIEW.md")
+        if fetch(repo, "%s%s-C%d" % (PREFIX, job["check_of"], k)) and old is None:
+            old = show(repo, "refs/remotes/origin/%s%s-C%d" % (PREFIX, job["check_of"], k), "lane/REVIEW.md")
+        if old:
+            open(os.path.join(rd, "EARLIER-CHECK-%d.md" % k), "w", encoding="utf-8").write(old)
+    return rd
+
+
+def reopen(repo, wj, review, n, rounds):
+    """After a PARTLY or FAIL: the worker job back to continue with the check as lane/CRITIQUE.md, one more slice."""
+    wb = PREFIX + wj["id"]
+    fetch(repo, wb)
+    wst = job_state(repo, wj)
+    d = worktree(repo, dict(wj, id=wj["id"] + "-fix"), rev(repo, "refs/remotes/origin/" + wb))
+    try:
+        open(os.path.join(d, "lane", "CRITIQUE.md"), "w", encoding="utf-8").write(
+            "# Claude's check %d of your done hand-off (fix round %d of %d)\n\nYour job is open again: fix every MUST point "
+            "below, commit, and hand off done again. A NOTE is yours to judge.\n\n%s\n" % (n, n, rounds, review))
+        wst["status"], wst["fix_rounds"] = "continue", n
+        write_state(d, wst)
+        guard_and_commit(d, "Flash lane: %s reopened by its Claude check %d" % (wj["id"], n))
+        ok, err = push_job(d, wj["id"])
+        return ok, err
+    finally:
+        git(repo, "worktree", "remove", "--force", d, check=False)
+
+
 def prepare_critique(repo, job, d):
     cd = os.path.join(HOME, "crit-" + job["id"])
     shutil.rmtree(cd, ignore_errors=True)
@@ -522,6 +617,10 @@ def begin(a):
             "waits for his top-up" % (left, ds["credit"], ds["credit_at"][11:16], lane_d, bd))
         return 0
     states = {j["id"]: job_state(repo, j) for j in q["jobs"]}
+    synth = checks_for(q, states)
+    for c in synth:
+        states[c["id"]] = job_state(repo, c)
+    q["jobs"] = q["jobs"] + synth
     workers, judges = pick(q, states)
     if not workers and not judges:
         say("stop: no job ready (every job finished, out of slices or waiting for another)")
@@ -549,7 +648,8 @@ def begin(a):
     if os.path.exists(os.path.join(HOME, "api-usage.jsonl")):
         os.remove(os.path.join(HOME, "api-usage.jsonl"))
     rng = random.Random(a.seed if a.seed is not None else None)
-    run = {"run": a.run, "claimed": iso(t), "repo": repo, "lock": new, "workers": [], "judges": [], "critiques": []}
+    run = {"run": a.run, "claimed": iso(t), "repo": repo, "lock": new, "workers": [], "judges": [], "critiques": [],
+           "synth": synth}
     say("go", why, "DeepSeek: about US$%.2f left of US$%g (lane US$%.2f, build US$%.2f since %s)" % (
         left, ds["credit"], lane_d, bd, ds["credit_at"][11:16]))
     if warn:
@@ -652,6 +752,8 @@ def wait(a):
 def price(out_path, start, end):
     """(dollars, tokens, window) by the build's trusted flash_cost.py; the safe US$1.00 when it cannot price."""
     tool = os.path.join(TRUSTED, "tools", "lane", "build", "flash_cost.py")
+    if os.environ.get("LANE_FAKE_PRICE") == "none":
+        return NO_TOKENS_DOLLARS, "not reported", None
     if os.environ.get("LANE_FAKE_PRICE"):
         return float(os.environ["LANE_FAKE_PRICE"]), {"output": 1}, "off-peak"
     try:
@@ -734,9 +836,10 @@ def end(a):
     q = load_queue(a.queue)
     repo = run["repo"]
     t = now_z(os.environ.get("LANE_NOW_END"))
-    jobs = {j["id"]: j for j in q["jobs"]}
+    jobs = {j["id"]: j for j in q["jobs"] + run.get("synth", [])}
     firing = {"run": run["run"], "start": run["claimed"], "end": iso(t), "jobs": []}
     rows = []
+    spend0 = lock_read(repo)[2]  # 14 Dec: measured_rate(spend) ran before spend existed and would have failed every end
     for w in run["workers"]:
         jid, d = w["id"], w["dir"]
         if jid in run.get("ended", []):  # end ran before for this job (a retried end): never twice
@@ -767,7 +870,7 @@ def end(a):
             t_end = dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH) if os.path.exists(x) else t
             minutes = round((t_end - ts(s0)).total_seconds() / 60, 1)
             if tokens == "not reported":  # 14 Dec: flat US$1 bookings overstated the spend by about US$4 against his real balance;
-                dollars = round(max(0.02, measured_rate(spend) * minutes), 4)  # book the measured cost a minute instead
+                dollars = round(max(0.02, measured_rate(spend0) * minutes), 4)  # book the measured cost a minute instead
             status, note = handoff_status(d)
             frames_changed = bool(git(d, "status", "--porcelain", "--", "lane/frames", check=False).stdout.strip()) or \
                 bool(git(d, "diff", "--name-only", w["head"], "HEAD", "--", "lane/frames", check=False).stdout.strip())
@@ -777,7 +880,7 @@ def end(a):
                 st["critique_at"] = st.get("frames_at")
             if frames_changed:
                 st["frames_at"] = run["run"]
-            if status == "continue" and st["slices"] >= int(job.get("max_slices", 3)):
+            if status == "continue" and st["slices"] >= int(job.get("max_slices", 3)) + int(st.get("fix_rounds", 0)):
                 status, note = "set aside", (note + "; " if note else "") + "out of slices (%s)" % job.get("max_slices", 3)
             st["status"] = status
             st["minutes"] = round(float(st.get("minutes", 0)) + minutes, 1)
@@ -788,14 +891,28 @@ def end(a):
             ok, dropped = guard_and_commit(d, "Flash lane %s: %s slice %d (%s)" % (run["run"], jid, st["slices"], status))
             if dropped:
                 entry["dropped"] = dropped
+            if job.get("scope"):  # the mechanical scope guard: what the brief did not name goes back as it was
+                changed = [x for x in git(d, "diff", "--name-only", w["head"], "HEAD").split("\n") if x]
+                outside = [x for x in changed if not in_scope(x, job["scope"])]
+                for x in outside:
+                    if git(d, "cat-file", "-e", "%s:%s" % (w["head"], x), check=False).returncode == 0:
+                        git(d, "checkout", w["head"], "--", x, check=False)
+                    else:
+                        git(d, "rm", "-q", "-f", "--", x, check=False)
+                if outside and git(d, "diff", "--cached", "--quiet", check=False).returncode != 0:
+                    git(d, "commit", "-q", "-m", "Flash lane %s: %s scope guard put back %d file(s) outside its brief" % (
+                        run["run"], jid, len(outside)))
+                    entry["outside_scope"] = outside[:20]
             st["runs"].append(entry)
             write_state(d, st)
             guard_and_commit(d, "Flash lane %s: %s state" % (run["run"], jid))
             pushed, err = push_job(d, jid)
             entry["pushed"] = pushed if pushed else "no: " + err
             firing["jobs"].append({"id": jid, "dollars": round(dollars, 4), "minutes": minutes, "status": status})
-            rows.append("%s slice %d %s (%.0f min, US$%.2f%s)" % (jid, st["slices"], status, minutes, dollars,
-                                                                   "" if pushed else ", push failed"))
+            rows.append("%s slice %d %s (%.0f min, US$%.2f%s%s)" % (jid, st["slices"], status, minutes, dollars,
+                                                                   "" if pushed else ", push failed",
+                                                                   ", %d file(s) outside its scope put back" % len(entry["outside_scope"])
+                                                                   if entry.get("outside_scope") else ""))
             run.setdefault("ended", []).append(jid)
             json.dump(run, open(RUNFILE, "w"), indent=1)
         except Exception as e:  # one job's fault never keeps the lock or the other jobs' work
@@ -819,6 +936,24 @@ def end(a):
             elif v:
                 st["result"] = {"verdict": v.group(1), "line": v.group(2).strip()[:200]}
                 st["status"] = "done"
+                rec = {"id": jid, "dollars": 0, "minutes": 0, "status": "done", "review": True}
+                if job.get("check_of"):
+                    n, rounds = int(job.get("round", 1)), int(q.get("fix_rounds", 2))
+                    rec.update({"check_of": job["check_of"], "round": n, "verdict": v.group(1)})
+                    what = ""
+                    if v.group(1) != "PASS" and n <= rounds:
+                        ok_, err = reopen(repo, jobs[job["check_of"]], txt, n, rounds)
+                        what = "; %s reopened for fix %d of %d" % (job["check_of"], n, rounds) if ok_ else "; reopening failed (%s)" % err[:80]
+                    elif v.group(1) != "PASS":
+                        what = "; escalated: %d fixes did not pass, not taken in" % rounds
+                        st["result"]["escalated"] = True
+                    rows.append("%s (check %d of %s) by Claude: %s%s" % (jid, n, job["check_of"], v.group(1), what))
+                    st["runs"].append({"run": run["run"], "slice": st["slices"], "status": st["status"]})
+                    write_state(d, st)
+                    guard_and_commit(d, "Flash lane %s: %s check (%s)" % (run["run"], jid, v.group(1)))
+                    push_job(d, jid)
+                    firing["jobs"].append(rec)
+                    continue
                 rows.append("%s checked by Claude: %s %s" % (jid, v.group(1), v.group(2).strip()[:160]))
             else:
                 st["status"] = "continue" if st["slices"] < int(job.get("max_slices", 2)) else "set aside"
@@ -1026,6 +1161,61 @@ def selftest():
     out = lane("begin", "--repo", repo, "--rows", os.path.join(home, "rows"), "--run", "lane-test-4",
                e=dict(env, LANE_NOW="2026-12-11T19:00:00+01:00"))
     check("later the same day, 1.6 lane hours since the 86% reading: 86 + 1.6 + 1 < 90 goes", out.startswith("go"), out)
+    e4 = dict(env, LANE_NOW="2026-12-11T19:00:00+01:00", LANE_NOW_END="2026-12-11T19:50:00+01:00")
+    subprocess.run(["bash", os.path.join(home, "lane-start.sh")], env=e4, capture_output=True)
+    lane("wait", e=e4)
+    lane("end", e=e4)
+
+    # Flash makes, Claude checks: the scope guard, the automatic check, a PARTLY that reopens the job, the next check
+    open(fake, "w").write("#!/bin/bash\nmkdir -p lane data src\nif [ -f lane/CRITIQUE.md ]; then echo fixed >> src/game.js; else "
+                          "echo '// changed' >> src/game.js; echo '{}' > data/stray.json; fi\n"
+                          "printf 'status: done\\nmade it\\n' > lane/HANDOFF.md; git add -A; git commit -qm work; echo '{}'\n")
+    qc = os.path.join(root, "QUEUE-C.json")
+    json.dump({"claude_line": 90, "claude_line_week_from": "2026-12-07T13:00:00+01:00", "lane_rate": 0.1,
+               "deepseek": {"credit": 21, "credit_at": "2026-12-11T13:58:00+01:00", "warn_left": 1, "stop_left": 0.5},
+               "workers": 2, "slice": {"wrap": 40, "handoff": 44, "worker_end": 48}, "fix_rounds": 2,
+               "jobs": [{"id": "W3", "title": "scoped", "brief": "jobs/J16-page-keys-guard.md", "paths": ["lane", "src", "data"],
+                         "scope": ["src"], "check": True}]}, open(qc, "w"))
+
+    def lanec(when, *args, price="0.30"):
+        e = dict(env, LANE_NOW=when, LANE_NOW_END=iso(ts(when) + dt.timedelta(minutes=50)), LANE_FAKE_PRICE=price)
+        r = subprocess.run([sys.executable, me] + list(args) + ["--queue", qc], capture_output=True, text=True, env=e)
+        return r.stdout + r.stderr, e
+    out, e5 = lanec("2026-12-11T20:00:00+01:00", "begin", "--repo", repo, "--rows", os.path.join(home, "rows"), "--run", "c-1")
+    slp = open(os.path.join(home, "slice-W3.md")).read()
+    check("a checked job's brief names its scope, the task list and the check", "src" in slp and "TASKS.md" in slp and "Claude reviewer checks" in slp, slp[-900:])
+    subprocess.run(["bash", os.path.join(home, "lane-start.sh")], env=e5, capture_output=True)
+    lanec("2026-12-11T20:00:00+01:00", "wait")
+    out, _ = lanec("2026-12-11T20:00:00+01:00", "end", price="none")
+    fetch(repo, PREFIX + "W3")
+    w3 = "refs/remotes/origin/" + PREFIX + "W3"
+    check("an unpriced slice is booked at the measured rate, never a failed end", "W3 slice 1 done" in out and "end failed" not in out, out)
+    check("the scope guard put back the file outside the scope, kept the one inside",
+          show(repo, w3, "data/stray.json") is None and "changed" in (show(repo, w3, "src/game.js") or "") and "outside its scope" in out, out)
+    out, _ = lanec("2026-12-11T21:00:00+01:00", "begin", "--repo", repo, "--rows", os.path.join(home, "rows"), "--run", "c-2")
+    rd = os.path.join(home, "review-W3-C1")
+    check("the done job gets its check W3-C1 with the job's brief, hand-off and diff",
+          "review: W3-C1" in out and os.path.exists(os.path.join(rd, "JOB-BRIEF.md")) and os.path.exists(os.path.join(rd, "HANDOFF.md"))
+          and "// changed" in open(os.path.join(rd, "DIFF.md")).read() and "stray" not in open(os.path.join(rd, "DIFF.md")).read(), out)
+    open(os.path.join(home, "jobs", "W3-C1", "lane", "REVIEW.md"), "w").write("1. MUST: wrong.\nVERDICT: PARTLY one fault.\n")
+    out, _ = lanec("2026-12-11T21:00:00+01:00", "end")
+    fetch(repo, PREFIX + "W3")
+    s3 = json.loads(show(repo, w3, "lane/STATE.json"))
+    check("a PARTLY reopens the job with the check as its critique and one more slice",
+          "reopened for fix 1 of 2" in out and s3["status"] == "continue" and s3["fix_rounds"] == 1
+          and "MUST: wrong" in (show(repo, w3, "lane/CRITIQUE.md") or ""), out + json.dumps(s3))
+    out, e6 = lanec("2026-12-11T22:00:00+01:00", "begin", "--repo", repo, "--rows", os.path.join(home, "rows"), "--run", "c-3")
+    check("the reopened job runs its fix slice", "job: W3" in out and "(slice 2 of 3)" in out, out)
+    subprocess.run(["bash", os.path.join(home, "lane-start.sh")], env=e6, capture_output=True)
+    lanec("2026-12-11T22:00:00+01:00", "wait")
+    lanec("2026-12-11T22:00:00+01:00", "end")
+    out, _ = lanec("2026-12-11T23:00:00+01:00", "begin", "--repo", repo, "--rows", os.path.join(home, "rows"), "--run", "c-4")
+    check("the fixed job gets check 2, with check 1 beside it", "review: W3-C2" in out
+          and os.path.exists(os.path.join(home, "review-W3-C2", "EARLIER-CHECK-1.md")), out)
+    open(os.path.join(home, "jobs", "W3-C2", "lane", "REVIEW.md"), "w").write("fine\nVERDICT: PASS can go in.\n")
+    out, _ = lanec("2026-12-11T23:00:00+01:00", "end")
+    out2, _ = lanec("2026-12-11T23:30:00+01:00", "begin", "--repo", repo, "--rows", os.path.join(home, "rows"), "--run", "c-5")
+    check("a PASS ends it: no more checks or slices", "W3-C2" in out and "PASS" in out and "stop: no job ready" in out2, out + out2)
     shutil.rmtree(root, ignore_errors=True)
     print("%d fault%s" % (bad, "" if bad == 1 else "s"))
     return 1 if bad else 0

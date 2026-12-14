@@ -1,8 +1,8 @@
 {
  "about": "The Flash lane's jobs and limits (advisor, 11 Dec 2026; his asks of 13:41, 13:55 'all of them now' and 13:58). lane.py reads this. Order is priority: a job runs when the jobs it waits for are finished.",
- "claude_line": 92,
+ "claude_line": 98,
  "claude_line_week_from": "2026-12-07T13:00:00+01:00",
- "claude_line_why": "his pick A of 11 Dec 16:54 (raise it to 92% so all twelve points finish tonight); 90% before, the advisor's recommendation of 13:46",
+ "claude_line_why": "advisor's plan, his 'ok' of 14 Dec 09:48 (lane and preparation from 10:00 until the 13:00 reset, about 2 points, ending near 98%); 92 before, his pick A of 11 Dec 16:54",
  "next_week_line": 85,
  "next_week_why": "his pick A of 11 Dec 17:04: from Monday's reset the lane stops at the same 85% line as the build (75% was the advisor's own figure, never his)",
  "lane_rate": 0.3,
@@ -16,7 +16,7 @@
   "source": "his reading, 14 Dec 08:51: 'I actually have 11.81 left' (the lane had booked about US$4 too much: flat US$1 for rounds with no token counts)",
   "why": "his answer 14 Dec 08:13: warn at US$3 left; the lane stops at US$1 so no round dies mid-slice when the credit runs out"
  },
- "workers": 4,
+ "workers": 6,
  "browser_workers": 3,
  "slice": {
   "wrap": 40,
@@ -1026,6 +1026,73 @@
    "id": "J03",
    "title": "A cheaper runner: the lane's own sessions on Sonnet, measured by the advisor",
    "kind": "measure"
+  },
+  {
+   "id": "J17",
+   "title": "J15's plan mends cleaned to what was decided",
+   "brief": "jobs/J17-plans-apply-mend.md",
+   "base": "origin/flash-lane/J15",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J15",
+    "flash-lane/R13",
+    "flash-lane/R11"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test"
+   ],
+   "scope": [
+    "production/lane/build-plan",
+    "production/lane/blueprint/BLUEPRINT-05-looks-sound.md",
+    "production/lane/blueprint/BLUEPRINT-06-interface.md",
+    "build/DECISIONS.md",
+    "data",
+    "src/door.js",
+    "src/main.js",
+    "harness",
+    "test"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/flash-lane/R13:lane/REVIEW.md"
+   ]
+  },
+  {
+   "id": "J18",
+   "title": "The plans of B5 to B9 pre-read and mends proposed",
+   "brief": "jobs/J18-plans-precheck-B5-B9.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J13",
+    "flash-lane/R11",
+    "flash-lane/J08a"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test"
+   ],
+   "scope": [
+    "lane"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md"
+   ]
   }
- ]
+ ],
+ "review_slots": 4,
+ "fix_rounds": 2,
+ "checks_why": "his pattern of 14 Dec: Flash makes, Claude checks. A job with check true gets ID-C1 on done; PARTLY or FAIL reopens it with the check as its critique, up to 2 fix rounds, then escalates. scope: the paths a worker may change; the rest is put back."
 }
