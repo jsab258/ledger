@@ -10,10 +10,10 @@ import { ROOM, roomCentre } from './mapwalk.js';
 import { ROOMS as PROTO_ROOMS } from '../map.js';
 import { knownNames, heardNames, note } from '../ledger.js';
 import { num } from './data.js';
+import { placeNow } from '../routines.js';
 
 const STAND_OFF = num('code.mapstand.stand_off_m');
 const COUNTER_SHARE = num('code.mapstand.counter_share');
-const BACK = new Map(); // person id -> the prototype record they had before they stood in the map room
 
 const counterOf = (room) => (room.objects || []).find((o) => o.kind === 'counter' && o.w && o.d) || null;
 // The first person at the counter's west end (the side the book is kept), the next either side of the middle.
@@ -43,8 +43,10 @@ export function standInRoom(roomId) {
   let i = 0;
   for (const P of G.named) {
     if (P.dead || P.gone || P.busy || P.space !== r.place) continue;
-    if (!BACK.has(P.id))
-      BACK.set(P.id, { space: P.space, x: P.x, z: P.z, ang: P.ang, goalKey: P.goalKey, route: P.route, moving: P.moving, state: P.state });
+    // The prototype record travels on the person, so a save made while he stands in the map room keeps his
+    // town place too and a reload puts him back in the town's frame when Frank leaves.
+    if (!P.mapBack)
+      P.mapBack = { space: P.space, x: P.x, z: P.z, ang: P.ang, goalKey: P.goalKey, route: P.route, moving: P.moving, state: P.state };
     const s = spotAt(c, i);
     P.mapRoom = roomId;
     P.space = roomId;
@@ -61,7 +63,7 @@ export function standInRoom(roomId) {
 export function unstandRoom(roomId) {
   for (const P of G.named) {
     if (P.mapRoom !== roomId) continue;
-    const b = BACK.get(P.id);
+    const b = P.mapBack;
     if (b) {
       P.space = b.space;
       P.x = b.x;
@@ -71,8 +73,11 @@ export function unstandRoom(roomId) {
       P.route = b.route;
       P.moving = b.moving;
       P.state = b.state;
+    } else {
+      // a save made before the town place travelled on the record: put him where his routine has him now
+      placeNow(P);
     }
     delete P.mapRoom;
-    BACK.delete(P.id);
+    delete P.mapBack;
   }
 }
