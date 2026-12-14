@@ -1,6 +1,6 @@
 # J20: the plans of C1 to C4, mended before they are built
 
-Written 14 December 2026 by the Flash lane (job J20, slice 1; fix round 1 in slice 2), from a read of stage-1-build's tree at commit 1d5e825b4, in the worktree lane-J20. Nothing in this file changes a plan, a part, data or a test. Every mend below is a proposal, quoted against the words it replaces or naming the exact test or data change, with the file and the step. Every question is for the advisor, with a recommendation marked; where a mend would need a design decision it is a question instead. There are no test/oracles/C1, C1b, C2, C2b, C2c, C3 or C4 folders on this tree (test/oracles holds A1 to A6, C5, C5b, C6, J14 and J16), so none of these mends is already covered by an oracle. J08a's pre-check has no rows for C1 to C4 (its rows cover C6, C7 and B1 to B9).
+Written 14 December 2026 by the Flash lane (job J20, slice 1; fix rounds 1 and 2 in slices 2 and 3), from a read of stage-1-build's tree at commit 1d5e825b4, in the worktree lane-J20. Nothing in this file changes a plan, a part, data or a test. Every mend below is a proposal, quoted against the words it replaces or naming the exact test or data change, with the file and the step. Every question is for the advisor, with a recommendation marked; where a mend would need a design decision it is a question instead. There are no test/oracles/C1, C1b, C2, C2b, C2c, C3 or C4 folders on this tree (test/oracles holds A1 to A6, C5, C5b, C6, J14 and J16), so none of these mends is already covered by an oracle. J08a's pre-check has no rows for C1 to C4 (its rows cover C6, C7 and B1 to B9).
 
 Sources read: the seven blocks C1, C1b, C2, C2b, C2c, C3 and C4 and headings 2 to 5 in production/lane/build-plan/STAGE-1-PROMPT.md; COVERAGE-1.csv rows and notes for those steps; BUILD-METHOD.md; FINISH-1.md; LOOK-FIRST-1.md; REVIEW-STAGE-1-PROMPT-2026-12-07.md; BLUEPRINT-01-hands.md, BLUEPRINT-02-town.md, BLUEPRINT-03-story.md, BLUEPRINT-04-place.md, BLUEPRINT-05-looks-sound.md, BLUEPRINT-06-interface.md, BLUEPRINT-07-shape.md, BLUEPRINT-08-technical.md, BLUEPRINT-10-shipping.md and BLUEPRINT-12-general-rules.md; SOUND-PLAN.md; foundation/FOUNDATION.md; questions/angles/RULES-R01-R23.md; ai-brain/BRAIN-SWITCH.md; TECH-PLAN.md; data/crowd.json, routines.json, people/ (among them sheila_dunn.json, ron_kirby.json, darren_milner.json), timetables.json, places.json, verbs.json, sounds.json, light-weather.json, line-situations.json, lines/frank.json, lines/story.json, ledger-texts.json, letters-and-print.json, schemas.json and tune.json; harness/door-contract.schema.json, door-record.mjs, monitors/monitors.mjs and README.md; test/oracles/C5 (README and o8-cues-colour-blind.mjs) and test/oracles/C6 (README); production/lane/story/paper/scenes/01-the-ferry-and-the-office.md and production/lane/story/paper/frank-written/scenes/01-the-ferry-and-the-office.md (searched for the walk-round lines); production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl; J08a's PRECHECK.md and .csv; and J13's lane/FIXES.md with the checks J18-C1, J18-C2, J18-C3 and R11 for the method.
 
@@ -9,13 +9,13 @@ Sources read: the seven blocks C1, C1b, C2, C2b, C2c, C3 and C4 and headings 2 t
 | Step | Problems | Mends proposed | Questions for the advisor | From J08a |
 |---|---|---|---|---|
 | C1 The crowd | 4 | 3 | 1 | 0 |
-| C1b Bodies, faces and clothes | 3 | 1 | 2 | 0 |
+| C1b Bodies, faces and clothes | 3 | 0 | 3 | 0 |
 | C2 Sheila's walk-round | 4 | 3 | 1 | 0 |
 | C2b The Hook's sound | 4 | 4 | 0 | 0 |
 | C2c The radio station | 4 | 3 | 1 | 0 |
-| C3 The act menu | 4 | 3 | 1 | 0 |
+| C3 The act menu | 5 | 3 | 2 | 0 |
 | C4 The Ledger | 3 | 2 | 1 | 0 |
-| All seven | 26 | 19 | 7 | 0 |
+| All seven | 27 | 18 | 9 | 0 |
 
 One rule: each numbered problem is counted once, as a mend when its answer is exact replacement text or a named test or data change, and as a question when it needs the advisor's decision. In every row mends plus questions equal problems.
 
@@ -93,6 +93,24 @@ Final merged C1 Finish under these three mends (item 4 is a question and is not 
 
 > Finish: every named person keeps his schedule rows; shops keep FIT-G10's opening hours and at 23:00 at least three places are open with people in them; the people drawn in one screen() frame at Quay Street's parade front (data/crowd.json zone z_parade_quay_street), sampled each game hour, sit between that hour band's frame_min and frame_max when dry and inside half of it in rain, and no hour falls under a quarter of the dry band's frame_min; no line is repeated by the same speaker within 30 real minutes of play, and no shared street line is heard twice in one real hour anywhere.
 
+Advisor note (items 1 and 2): applying the mends of items 1 and 2 also changes two other places in production/lane/build-plan/STAGE-1-PROMPT.md that use the old wording, or C1 and C28 will disagree. In heading 3 (lines 107 and 108), replace:
+
+> - routines: FIT-G9's crowd band (dry: inside it; rain: inside half of it), every named person on his schedule rows, and no sampled hour under a quarter of the dry band's low figure;
+> - talk: every person met can be spoken to and left by Escape; no line repeated within 30 minutes of play; every act reachable from suggested lines; a typed line is at most one act.
+
+with:
+
+> - routines: the people drawn in one screen() frame at Quay Street's parade front, sampled each game hour, inside the hour band's frame_min to frame_max (dry: inside it; rain: inside half of it), every named person on his schedule rows, and no sampled hour under a quarter of the dry band's frame_min;
+> - talk: every person met can be spoken to and left by Escape; no line repeated by the same speaker within 30 real minutes of play, and no shared street line heard twice in one real hour anywhere; every act reachable from suggested lines; a typed line is at most one act.
+
+and in C28 Finish (line 575), replace:
+
+> Finish: people counted on the street every game hour, in rain and dry, inside FIT-G9's band as at C1.
+
+with:
+
+> Finish: the people drawn in one screen() frame at Quay Street's parade front, sampled each game hour, in rain and dry, inside the hour band's frame_min to frame_max as at C1.
+
 ---
 
 ## C1b Bodies, faces and clothes
@@ -115,25 +133,17 @@ The block: STAGE-1-PROMPT.md heading 5, "C1b Bodies, faces and clothes", lines 3
 
 **Question for the advisor.** What measurable bar should C1b's Finish set for GV2's height, build and age, and should it be a data check or a named human review? Recommendation: a named human review at S01's gate with keyframes of the quay crowd showing height, build and age differing as the people data holds them, because GV2 says "the look shows them" and gives no number; alternative: the advisor sets a spread figure in data (for example, the seeded crowd contains all three builds, at least three height values and every age band in data/crowd.json look_tables) and the oracle reads it from the people data.
 
-### 3. C1b builds 5.2.5 but its Finish has no idle check
+### 3. C1b builds 5.2.5 but its Finish has no measurable check for idle or frozen figures
 
-**Problem.** C1b's Builds names 5.2.5, whose Standard is "No stiff idle; nobody frozen stiff (clothes floor)". The Finish has no clause for it, and keyframes are still pictures, so a frozen or identically-timed crowd passes the rubric.
+**Problem.** C1b's Builds names 5.2.5, whose Standard is "No stiff idle; nobody frozen stiff (clothes floor)" and whose Test is "the gate". The Finish has no clause for it, but keyframes are still pictures, so a frozen or identically-timed crowd passes the rubric. The frozen door's `screen()` returns only screen positions, so no oracle can fail on "frozen" through it, and 5.2.5's Standard gives no numeric bar.
 
-**Evidence.** STAGE-1-PROMPT.md line 348 names 5.2.5. BLUEPRINT-05-looks-sound.md line 94 (5.2.5 Standard): "No stiff idle; nobody frozen stiff (clothes floor) Test: the gate"; line 93: "Idles must not hold still: looping idles with a random start, a play rate of 0.9 to 1.1 and neighbours differing, so nobody stands frozen."
+**Evidence.** STAGE-1-PROMPT.md line 348 names 5.2.5. BLUEPRINT-05-looks-sound.md line 94 (5.2.5 Standard): "No stiff idle; nobody frozen stiff (clothes floor) Test: the gate"; line 93: "Idles must not hold still: looping idles with a random start, a play rate of 0.9 to 1.1 and neighbours differing, so nobody stands frozen." harness/door-contract.schema.json `screen.people` returns screen positions only.
 
-**Mend.** In production/lane/build-plan/STAGE-1-PROMPT.md, C1b Finish (line 351), replace:
+**Question for the advisor.** How should C1b's Finish test 5.2.5's "No stiff idle; nobody frozen stiff"? Recommendation: a named human review of the quay crowd at S01's gate, which is 5.2.5's own Test ("the gate"), because keyframes are still pictures and the door returns only screen positions; alternative: the advisor sets a data bar from BLUEPRINT-05 line 93 (each idle loop carries a random start, a play rate of 0.9 to 1.1, and neighbours differ) and the oracle reads it from the idle data, since no door read measures a frozen figure.
 
-> no identical pair of people in one frame (5.1.5);
+Final C1b Finish (all three items are questions and none is applied; unchanged from STAGE-1-PROMPT.md line 351):
 
-with:
-
-> no identical pair of people in one frame (5.1.5), and no stiff idle or frozen figure (5.2.5);
-
-**Why.** 5.2.5's Standard is "No stiff idle; nobody frozen stiff" (BLUEPRINT-05-looks-sound.md line 94), and the step builds it with no Finish clause.
-
-Final merged C1b Finish under the one text mend (items 1 and 2 are questions and are not applied):
-
-> Finish: keyframes at talk distance and of the quay crowd pass the rubric; no identical pair of people in one frame (5.1.5), and no stiff idle or frozen figure (5.2.5); every body an adult. From C5 to C7, which run before the cab, the crowd and its props (LOOK-FIRST-1): the grey-day, bright-spell and night views with the crowd drawn pass C5's, C6's and C7's finish tests again; what the cab (B2), C1 and C1b add carries C5's grime and period lettering (the cab's paint layer among them), C6's wet rows (rain on the cab's roof and bonnet, its dry underside, and clothes drying indoors among them) and C7's standards (5.11.4); perf() over 600 ticks with the crowd and the wet mirror on logs the frame rows, draw calls and triangles on High (TP-06.3).
+> Finish: keyframes at talk distance and of the quay crowd pass the rubric; no identical pair of people in one frame (5.1.5); every body an adult. From C5 to C7, which run before the cab, the crowd and its props (LOOK-FIRST-1): the grey-day, bright-spell and night views with the crowd drawn pass C5's, C6's and C7's finish tests again; what the cab (B2), C1 and C1b add carries C5's grime and period lettering (the cab's paint layer among them), C6's wet rows (rain on the cab's roof and bonnet, its dry underside, and clothes drying indoors among them) and C7's standards (5.11.4); perf() over 600 ticks with the crowd and the wet mirror on logs the frame rows, draw calls and triangles on High (TP-06.3).
 
 ---
 
@@ -285,7 +295,7 @@ insert:
 
 > with the sound-shown assist on, each of the four cues (Frank's loud noise, a street gone quiet, a shout, a car heard) shows its word at the screen's edge and none shows with the assist off (8.4.1, SND-26);
 
-**Why.** The clause is SND-26's own test (SOUND-PLAN.md line 100) applied in 8.4.1's stage 1 light form: its coverage note gives "a short word at the screen's edge, on the side it comes from, for each sound Frank hears by the sound map (G12) from out of the picture or behind him", with the siren in stage 2, so the four-cue test is the light form in which 8.4.1 is built at C2b; without it the assist has no check in the Finish.
+**Why.** The clause is SND-26's own test (SOUND-PLAN.md line 100): its coverage note gives "a short word at the screen's edge, on the side it comes from, for each sound Frank hears by the sound map (G12) from out of the picture or behind him", with the siren in stage 2; SND-26's four-cue test is the nearest measurable form of 8.4.1's stage 1 light; without it the assist has no check in the Finish.
 
 Final merged C2b Finish under these four mends:
 
@@ -351,7 +361,7 @@ insert:
 
 > the music count is 10 to 12 music briefs and recipes in data, each carrying its tool and licence line, with files owed counting as present; the content check finds no real band, brand, drink or gambling word in any item; no score plays in stage 1; no music station plays in the cab, and music is heard only where it plays in the world (5.7.1, FIT-P09, SND-28);
 
-**Why.** The clauses are the tests of 5.7.1 (BLUEPRINT-05-looks-sound.md line 328), SND-28 (SOUND-PLAN.md line 108) and FIT-P09 (BLUEPRINT-05-looks-sound.md line 340), all built at C2c with no Finish clause. The count is of music briefs and recipes in data, with files owed counting as present, because the binding rule (STAGE-1-PROMPT.md heading 2, Q8) puts music only from his PC, so the cloud build owes the files rather than owning them.
+**Why.** The clauses are the tests of 5.7.1 (BLUEPRINT-05-looks-sound.md line 328), SND-28 (SOUND-PLAN.md line 108) and FIT-P09 (BLUEPRINT-05-looks-sound.md line 340), all built at C2c with no Finish clause. The count is of music briefs and recipes in data, with files owed counting as present, because the binding rule (STAGE-1-PROMPT.md heading 2, Q8) puts music only from his PC, so the cloud build owes the files rather than owning them. The music-count clause waits on item 4's answer, as item 2's adult test waits on the air flag.
 
 ### 4. C2c's radio content, station name and the air flag are not yet in the tree's data
 
@@ -401,7 +411,7 @@ with:
 
 > what Frank did comes back to his face; every offer, threat, promise and lie enters the hearer's memory, and a typed line with two conflicting acts enters no memory (RT-14, 6.7).
 
-**Why.** The clause is RT-14's own Standard and test (BLUEPRINT-06-interface.md line 283), 6.7's not-understood rule (line 277) and R20's at-most-one-act rule; the old "none" wording has no source and makes a do-nothing reader pass. The memory halves wait for the memory store built at C19 (STAGE-1-PROMPT.md line 504, C19 Records), so they are carried there instead of into C3's Finish.
+**Why.** The clause is RT-14's own Standard and test (BLUEPRINT-06-interface.md line 283), 6.7's not-understood rule (line 277) and R20's at-most-one-act rule; the old "none" wording has no source and makes a do-nothing reader pass. The 95% and 90% labelled-set bar is RT-14's own Standard (BLUEPRINT-06-interface.md line 283), but heading 3 says that in the cloud typed lines are read by the written path (3.6.6, R20) with no model call, so question 5 asks the advisor whether RT-14's bar applies unchanged to that written reader. The memory halves wait for the memory store built at C19 (STAGE-1-PROMPT.md line 504, C19 Records), so they are carried there instead of into C3's Finish.
 
 ### 3. C3 Reads omits the RT-14 labelled set its own Standard runs on
 
@@ -435,9 +445,17 @@ insert:
 
 **Why.** The check is the coverage note's own description of 8.8 and R21's rule (RULES-R01-R23.md line 127); the step builds both parts with no Finish clause.
 
-Final merged C3 Finish under the three text mends (item 1 is a question):
+### 5. C3's labelled-set bar is RT-14's own, and heading 3 makes the cloud's typed reader the written path with no model call
 
-> Finish: S01's talk by keys, by pad and typed; the ten talk acts on the menu with a named person (subject to item 1); a typed line is read into at most one of RT-14's ten acts and answered in character, and two conflicting acts are answered as not understood; on the labelled set typed-talk/RT14-SET-2026-11-21.jsonl (300 lines, 67 hard) the reader's act matches the label or an allowed alternative on at least 95% of lines and 90% of hard lines, and every amount is read exactly (RT-14, R20, 6.7); the AI notice once before the first talk; the runtime content guard screens every suggested and typed line by meaning before it is heard (8.8, R21); every act a deed. RT-14's memory clauses are carried to C19's Finish (item 2's second mend).
+**Problem.** C3's Finish, under item 2's mend, sets RT-14's 95% and 90% labelled-set bar on the typed-line reader. Heading 3 says that in the cloud typed lines are read by the written path (3.6.6, R20) with no model call, while RT-14's Standard names the labelled set without saying whether the bar was measured for that written reader or for a model-backed one. If the bar was meant for a model-backed reader, the cloud builder's written reader could be held to a bar it was not designed for.
+
+**Evidence.** STAGE-1-PROMPT.md heading 3: "Talk in the cloud: typed lines are read by the written path (3.6.6, R20), with no model call." BLUEPRINT-06-interface.md line 283 (RT-14 Standard): "On the labelled set typed-talk/RT14-SET-2026-11-21.jsonl (300 lines, period, modern, terse and misspelt, 67 hard), the reader's act matches the label or an allowed alternative on at least 95% of lines and 90% of hard lines; every amount read exactly; every offer, threat, promise and lie enters the hearer's memory." production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl holds 300 lines, 67 marked hard.
+
+**Question for the advisor.** Does RT-14's 95% and 90% labelled-set bar apply unchanged to the cloud's written reader (3.6.6, R20, no model call)? Recommendation: yes, the bar applies unchanged, because RT-14's Standard names the labelled set without naming a reader, and heading 3 makes the written path the only typed-line reader in the cloud; alternative: the advisor sets a separate bar for the written reader and the clause in item 2 names it.
+
+Final merged C3 Finish under the three text mends (items 1 and 5 are questions):
+
+> Finish: S01's talk by keys, by pad and typed; the ten talk acts on the menu with a named person (subject to item 1); a typed line is read into at most one of RT-14's ten acts and answered in character, and two conflicting acts are answered as not understood; on the labelled set typed-talk/RT14-SET-2026-11-21.jsonl (300 lines, 67 hard) the reader's act matches the label or an allowed alternative on at least 95% of lines and 90% of hard lines, and every amount is read exactly (RT-14, R20, 6.7; subject to item 5); the AI notice once before the first talk; the runtime content guard screens every suggested and typed line by meaning before it is heard (8.8, R21); every act a deed. RT-14's memory clauses are carried to C19's Finish (item 2's second mend).
 
 ---
 

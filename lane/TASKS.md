@@ -21,3 +21,11 @@
 16. [done] Fix C2b item 4 (say the four-cue test is the light form in Why) and point 9 punctuation in C2b mends 1 and 2, C2c mend 2 and C4 item 1. Check: no inserted text ends ';' at a Finish end; passed.
 17. [done] Update the counts table and totals (19 mends, 7 questions, 26 problems) and verify quotes, line numbers, no em dashes and only lane/ changed. Check: table adds up and quotes verified; passed.
 18. [done] Write lane/HANDOFF.md status: done and commit. Check: committed on lane-J20; passed.
+
+## Slice 3 (fix round 2 from lane/CRITIQUE.md)
+
+19. [done] Read lane/CRITIQUE.md and check the five points (one MUST, four NOTEs) against lane/FIXES.md. Check: all five listed; passed.
+20. [done] Fix C1b item 3: turn it into a numbered question with recommendation (named human review at S01's gate, or a data bar from BLUEPRINT-05 line 93), drop the clause from C1b's merged Finish, and update C1b's counts to 3 problems, 0 mends, 3 questions. Check: no unmeasurable clause remains in C1b; passed.
+21. [done] Add the advisor note to C1 (items 1 and 2): exact replacement wording for heading 3 lines 107 and 108 and C28 Finish line 575 so C1 and C28 agree. Check: quotes match STAGE-1-PROMPT.md; passed.
+22. [done] Fix C2b item 4 Why (SND-26's four-cue test is the nearest measurable form of 8.4.1's stage 1 light), C2c item 3 Why (music-count clause waits on item 4's answer), and C3 item 2 Why plus a new C3 item 5 question on the written reader, with C3's merged Finish noting item 5. Check: all three Wys updated; question 5 has recommendation; counts table sums 27 = 18 + 9; passed.
+23. [done] Verify no em dashes, only lane/ changed, and update lane/HANDOFF.md and commit. Check: git diff shows only lane/FIXES.md and lane/TASKS.md, then HANDOFF.md; passed.
