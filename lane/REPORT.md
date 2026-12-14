@@ -47,8 +47,9 @@ Made 14 December 2026 by the Flash lane (job J17, slice 2 of at most 2: fix roun
 
 ## The Claude check's points (fix round 1)
 
-1. **MUST, stray hand-off.** `lane/BASE-HANDOFF.md` is deleted; J15's record stays on the J15 branch. A search
-   finds the file named only in `lane/TASKS.md`, as removed. It no longer appears in the diff.
+1. **MUST, stray hand-off.** `lane/BASE-HANDOFF.md` is deleted; J15's record stays on the J15 branch. Only the
+   lane records (`CRITIQUE.md`, `HANDOFF.md`, `REPORT.md`, `TASKS.md`) name it now, all as removed. It no longer
+   appears in the diff.
 2. **MUST, BLUEPRINT-06 wording.** The Notes bullet now reads R11's words: the record
    `{drill, build, date, feelRows, text}`, the key `ledger.notes.<drill>`, the `data-door="notes"` mark, then
    the original sentence "Notes are kept in browser storage and the account database, as saves are (8.11.3)".
