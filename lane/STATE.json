@@ -1,0 +1,16 @@
+{
+ "id": "J17-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1111",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the step-rate and door changes look right, but the stray `lane/BASE-HANDOFF.md` must come out and the BLUEPRINT-06 phrase must be shown to match R11 before the build takes the work in."
+ }
+}
