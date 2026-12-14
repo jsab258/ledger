@@ -78,7 +78,7 @@ His rulings that bind the build:
 - Decision 40: only DS Ellis, Alison Sedman and Ada Vane may ask about Frank's past.
 - Talk (24, 25 Sep): unprompted speech is written ahead; a person says only what the simulation knows; the AI notice before the first talk.
 - Q8: no voice cast without his yes. Voices, the radio's content and music come only from his PC.
-- D04, D11, D17, D18, D19, D22, D26, D32, D35, decisions 48 to 51 (BLUEPRINT-12's tables): as answered there, at the steps listing them.
+- D04, D11, D17, D18, D19, D22, D26, D35, decisions 48 to 51 (BLUEPRINT-12's tables): as answered there, at the steps listing them.
 
 Build rules:
 - Numbers only in data files, each with its src. One owner per fact.
@@ -562,7 +562,7 @@ Routes: all.
 ### C27 Searching a downed man
 1.6; 0.9 to 1.4 h; first, Fable.
 Builds: N04 CS-33 1.6.2 WI-P05 R05 R11 verb:search.
-Reads: G13 R10 CS-17; data/tools/.
+Reads: G13 R10 CS-17; data/role-kits.json (owed by the people pass).
 Proves: N04.
 Finish: a downed man is searched within the search's scope; held facts are found; the robbery is a deed watchers read.
 Routes: all.
@@ -572,7 +572,7 @@ Routes: all.
 Builds: 2.1.2 2.1.3 2.1.4 3.2.3 3.6.4 GD-02 CLK-05 D11 INV-03 INV-10 INV-11.
 Reads: 2.1.1 2.1.5 FIT-G9; data/routines.json, crowd.json.
 Proves: S09's evening lines.
-Finish: people counted on the street every game hour, in rain and dry, inside FIT-G9's band as at C1.
+Finish: people counted in one screen() frame at Quay Street's parade front (data/crowd.json zone z_parade_quay_street), sampled each game hour, inside that hour band's frame_min to frame_max when dry and inside half of it in rain (as at C1).
 Routes: all.
 
 ### C29 Happenings
@@ -585,7 +585,7 @@ Routes: all.
 
 ### C30 A side story
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
-Builds: 3.3 GD-05 D32 INV-15.
+Builds: 3.3 GD-05 INV-15.
 Reads: 3.5.7 G22; data/side-stories/.
 Proves: S09's side-story lines.
 Finish: one ruled side story plays and ends in a change to what someone knows or says. As adopted on 7 Dec (FINISH-1 section 10): D03 with its four endings, the yard as a job with a wage among them, each reachable on all three arms; D25 not chosen until the watchman's routine and van are in data; D01 never in week one.
@@ -618,7 +618,7 @@ Routes: H N S R.
 ### C34 The counter lift and the coat slot
 1.6; 0.9 to 1.4 h; first, Fable.
 Builds: N05 N06 1.6.13 GV-02 G28 SM-01.
-Reads: 1.6.9 G13; data/tools/.
+Reads: 1.6.9 G13; data/role-kits.json (owed by the people pass).
 Proves: N06, SM-01; N05 branch 5, then N05 whole.
 Finish: N06 whole by pad on three seeds; SM-01 played, never set, on at least 9 of 10 seeds; N05 re-run whole.
 Routes: H N S R.
@@ -628,7 +628,7 @@ Routes: H N S R.
 Builds: S37 S38 S39 S40 S41 OUT-01 OUT-02 OUT-03 OUT-04 OUT-05 OUT-06 OUT-07 OUT-08 OUT-09 OUT-10 OUT-11 OUT-12 OUT-13 CS-OUT.
 Reads: 7.9 6.1.1 7.12; data/content-words.json.
 Proves: S37 to S41.
-Finish: the five guards hold over every story, twice; never five real minutes with nothing new.
+Finish: the five guards hold over every story, twice; never five real minutes with nothing new outside a skip or a wait the player chose (FINISH-1.md item 2, S41).
 Routes: none.
 
 ### D2 The first-hour bars
@@ -636,7 +636,7 @@ Routes: none.
 Builds: CLK-01.
 Reads: 7.1 G28; FINISH-1.md item 4.
 Proves: the 7.1 bars.
-Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 real second of play, logs every 7.1 bar inside its limit; the lint finds no unreachable scene time.
+Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 real second of play, logs the seven bars of FINISH-1.md item 4 at its thresholds (control within 1.5 real minutes of New game, a verb with the hands within 3 real minutes, a choice and a deed within 20 real minutes, never 60 real seconds without a choice or control, something new every 3 real minutes, 13 distinct activities by real minute 30, a deed said to his face by real minute 30), each inside its limit; the other three 7.1 bars are logged as reported figures; the lint finds no unreachable scene time.
 Routes: none.
 
 ### D3 Replay and hand-off
