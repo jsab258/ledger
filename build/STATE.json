@@ -499,8 +499,8 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
@@ -510,6 +510,15 @@
     "attempt": 1,
     "builder": "fable",
     "why": "his pick A of 14 Dec 13:39: Fable puts its own one-shot page's methods into the game (F01), so the step is Fable's from its first slice, not Flash's"
+   },
+   "red_commit": "47aa2414ccb0274025e16950f8c852db35b72ec5",
+   "opened": {
+    "at": "2026-12-14T15:02:00+01:00",
+    "by": "hb-20261214-1453-verify (oracles written by the advisor, 14 Dec)",
+    "oracles": "test/oracles/C5b/ (O1 to O7), run by node test/oracles/C5b/run.mjs DIST [--only O1,O3]; O2 and the cars by C5B_VERDICTS",
+    "mark": "first, Fable: checked, capabilities the build has not made (no LEDGER.setWeather, no kinds view, no car list, no colour rows in data/look.json, the far street a fog wall)",
+    "note": "red on build 8830b4f22def, both seeds, O1 to O6 each on the missing capability, O2 judge owed; O7 not rerun (the advisor's run on d3d20b083fe5 stands). Calibrated with a planted record-only setWeather on a scratch copy: O1 passed every machine screen but read the spell's change at 0.0774 to 0.0792, 0.0358 and 0.0196 to 0.0198, so MIN_CHANGE was raised from 0.02 to 0.09 before the opening (F01's spell 0.1088 to 0.1456); O6 passed on the plant (no glare drawn); O5 red on the fog wall in both weathers",
+    "owed": "a planted-good O3 and O4 (they need a kinds view); the first verification checks both on the builder's own kinds view before trusting a pass. The game owes LEDGER.setWeather, look({view:'kinds'}), look({cars:true}) and LEDGER.scene and LEDGER.THREE for the car check (README)"
    }
   },
   {
@@ -2575,6 +2584,23 @@
    },
    "session_ms": "not reported",
    "note": "review 6 on stage-1-build 1d5e825b4 (build 8830b4f22def, ready-made start matching its manifest): three green parts of S01 played off their routes by seed 20261220 (walk N, core S with Save and quit and Continue, the look N, all seed 20261207), 23 keyframes judged, five code pieces read (two thin, three real), and a save inside Mickey's continued on a fresh page. Three findings: A5 (Sheila stranded in the office's map frame after a save made inside and Continue), A3 (law.js's numbers lifted mechanically, stage numbers made tunable), A4a (the radio sets read as dice). Review 4's and 5's findings against A4, A5 and A6 seen again, still open; the title as launched now fits. Record build/REVIEWS/review-6.json."
+  },
+  {
+   "run": "hb-20261214-1453-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-14T14:53:00+01:00",
+   "end": "2026-12-14T15:05:00+01:00",
+   "minutes": 12,
+   "job": "open",
+   "session_tokens": {
+    "fresh_input": 227,
+    "cache_read": 20453995,
+    "cache_write": 245893,
+    "output": 63237
+   },
+   "session_ms": "not reported",
+   "note": "C5b opened: the advisor's O1 to O7 checked against the block; O1 to O6 red on build 8830b4f22def (stage-1-build 684823cd8), both seeds, each on the missing capability; O1's least spell change amended 0.02 to 0.09 on a planted record-only setWeather (audit line in build/DECISIONS.md, values in test/oracles/C5b/README.md); a planted-good O3 and O4 owed to the first verification. Status red, attempt 1 on Fable as planned. Same session as hb-20261214-1442-review (its second role); session_tokens are the whole session's."
   }
  ],
  "reviews": [
@@ -3007,7 +3033,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "C6 opened (tests red) at 15:50 by hb-20261210-1514-verify; nothing in hand"
+  "note": "C5b opened (tests red) at 15:02 by hb-20261214-1453-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
