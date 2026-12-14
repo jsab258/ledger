@@ -339,7 +339,7 @@ export function buildMapTown(scene, offset, renderer) {
   // C5b (LOOK-F01-TEX; 5.10: the Hook sheet governs palette): brick and flags are drawn from the tones of
   // data/look.json (look.colour.*), never from colours written here
   const STRAY = lookNum('look.colour.jitter');
-  const bricks = (name, mortar) => ({ mortar: lookHex(mortar), bricks: lookTones(name), jitter: STRAY[0] });
+  const bricks = (name, mortar) => ({ mortar: lookHex(mortar), bricks: lookTones(name), jitter: STRAY[0], dark: STRAY[2] });
   const GT = { asphalt: groundTex('asphalt'), flags: groundTex('flags', { joint: lookHex('look.colour.paving_joint_rgb'), flags: lookTones('paving'), jitter: STRAY[1] }), setts: groundTex('setts') };
   const M = {
     brick: {
@@ -350,9 +350,9 @@ export function buildMapTown(scene, offset, renderer) {
     stone: relief(brickTex('stone', COURSE_MM, RELIEF[0])),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
     asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
-    flags: ground(GT.flags.map, undefined, GT.flags.normalMap),
-    setts: ground(GT.setts.map, undefined, GT.setts.normalMap),
-    planks: ground(plainTex('planks')),
+    flags: ground(GT.flags.map, 'paving', GT.flags.normalMap),
+    setts: ground(GT.setts.map, 'setts', GT.setts.normalMap),
+    planks: ground(plainTex('planks'), 'deck'),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),

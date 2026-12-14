@@ -1,4 +1,5 @@
-// Builds: 5.12.5 (C5: grime per vertex, contact darkening and world-space variation on the map town's pieces).
+// Builds: 5.12.5 (C5: grime per vertex, contact darkening and world-space variation on the map town's pieces);
+// LOOK-F01-GROUND LOOK-F01-MAT (C5b: the wet row of ground that lies open to the rain; see WET below).
 // Each building piece and prop is baked once at load (grimeBake): every vertex carries the piece's foot (its lowest
 // point), the piece's own tint and whether it is a standing piece at all. The material (grimed) then draws, from
 // its four-number macro row of data/look.json (colour variation, roughness variation, noise frequency a metre,
@@ -11,8 +12,8 @@
 // roughness = base + chalk x 0.26 + dirt x 0.3. All of it is drawn in world space and fades before a pixel is wider
 // than its detail, so it cannot shimmer far off.
 // Presentation only. surfacesWithout() is the part's S line: the pieces with no bake or no macro row.
-import { THREE } from './core.js';
-import { lookNum, lookMacro, lookPaint } from './look.js';
+import { THREE, U } from './core.js';
+import { lookNum, lookMacro, lookPaint, lookWet } from './look.js';
 
 const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
   FOOT_M = lookNum('look.grime_contact_height_m'),
@@ -31,6 +32,34 @@ const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
   P_RUNS = Math.round(lookNum('look.paint_run_steps')),
   P_ROUGH = [lookNum('look.paint_rough_chalk'), lookNum('look.paint_rough_dirt')];
 const frac = (v) => v - Math.floor(v);
+// C5b, the wet ground (5.12.1 and 5.12.3 for the standard, which C6 proves; F01's ground for the method, its mirror of
+// the street itself still to come). A ground row that carries wet darkens with the one wetness value by the data's
+// table, holds water in its hollows (world-space noise, more of them as the wetness rises past the film's start),
+// and mirrors the sky by the angle it is seen at: wholly on standing water, by the row's share on the wet film
+// between. In a bright spell the sun's own highlight lies on it, tight on water and wide on the film, under the cap.
+// Only faces that look up are wet. uWetRow: the row's three numbers. uWetK: the blend's two edges, the film's start,
+// the least and the most of the hollows that fill. uWetN: the hollows' two frequencies, the highlight's two
+// tightnesses. uWetM: the ripple that breaks the film's mirror, the film's start. Shared uniforms (core.js U): the wetness, what is mirrored away from and toward the sun, the sun's
+// bearing and direction, its highlight's colour and the cap.
+const WET_BLEND = lookNum('look.wet_blend'),
+  WET_PUD = lookNum('look.wet_puddles'),
+  WET_GLINT = lookNum('look.wet_glint');
+const WET_PARS_F = `uniform float uWet; uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunDirW; uniform vec3 uSunGlint;`;
+const WET_COLOUR_F = `float wUp = smoothstep(0.5, 0.9, vGr.w);
+  float wBlend = smoothstep(uWetK.x, uWetK.y, uWet) * wUp;
+  float wHollow = gNoise(vec3(vGp.xz * uWetN.x, 2.7)) * 0.6 + gNoise(vec3(vGp.xz * uWetN.y, 9.1)) * 0.4;
+  float wFill = mix(uWetK.z, uWetK.w, smoothstep(uWetM.y, 1.0, uWet)) * uWetRow.z;
+  float wPud = (1.0 - smoothstep(wFill - 0.05, wFill + 0.03, wHollow)) * step(uWetM.y, uWet) * wUp;
+  diffuseColor.rgb *= 1.0 - uWetRow.x * uWet * wUp * (1.0 + 0.5 * wPud);`;
+const WET_LIGHT_F = `{ vec3 wV = normalize(cameraPosition - vGp);
+    float wR1 = (gNoise(vGp * 7.0) - 0.5) * uWetM.x * (1.0 - wPud), wR2 = (gNoise(vGp * 7.0 + 5.3) - 0.5) * uWetM.x * (1.0 - wPud);
+    vec3 wN = normalize(vec3(wR1, 1.0, wR2));
+    float wF = 0.03 + 0.97 * pow(1.0 - max(dot(wN, wV), 0.0), 5.0);
+    vec3 wR = reflect(-wV, wN);
+    float wT = clamp(dot(normalize(wR.xz + vec2(1e-5)), uSunFlat) * 0.5 + 0.5, 0.0, 1.0);
+    float wG = mix(uWetRow.y * wBlend, 1.0, wPud);
+    outgoingLight = outgoingLight * (1.0 - wF * wG) + mix(uWaterSky, uWaterSun, wT * wT * wT) * wF * wG;
+    outgoingLight += min(uSunGlint * pow(max(dot(wR, uSunDirW), 0.0), mix(uWetN.z, uWetN.w, wPud)) * wG, vec3(uGlareCap)); }`;
 // One piece, before it is merged with others: its foot, its own tint (from where it stands, so the same every
 // load) and whether it stands (ground surfaces and pieces lower than the row's height take no foot band).
 export function grimeBake(geo, standing = true) {
@@ -103,8 +132,10 @@ const ROUGH_F = 'roughnessFactor = clamp(roughnessFactor * (1.0 + uMacro.y * (gF
 // paint layer where that row carries paint amounts.
 export function grimed(mat, name = 'default') {
   const row = lookMacro(name),
-    pr = lookPaint(name);
+    pr = lookPaint(name),
+    wr = lookWet(name);
   mat.userData.macro = row;
+  if (wr) mat.userData.wet = wr;
   if (pr) mat.userData.paint = pr;
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uMacro = { value: new THREE.Vector4(row[0], row[1], row[2], row[3]) };
@@ -120,13 +151,21 @@ export function grimed(mat, name = 'default') {
       sh.uniforms.uOxide = { value: new THREE.Vector3(...P_OXIDE) };
       sh.uniforms.uRough = { value: new THREE.Vector2(P_ROUGH[0], P_ROUGH[1]) };
     }
+    if (wr) {
+      for (const k of ['uWet', 'uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uSunDirW', 'uSunGlint']) sh.uniforms[k] = U[k];
+      sh.uniforms.uWetRow = { value: new THREE.Vector3(wr[0], wr[1], wr[2]) };
+      sh.uniforms.uWetK = { value: new THREE.Vector4(WET_BLEND[0], WET_BLEND[1], WET_PUD[1], WET_PUD[2]) };
+      sh.uniforms.uWetN = { value: new THREE.Vector4(WET_PUD[3], WET_PUD[4], WET_GLINT[0], WET_GLINT[1]) };
+      sh.uniforms.uWetM = { value: new THREE.Vector2(WET_GLINT[2], WET_PUD[0]) };
+    }
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <project_vertex>', '#include <project_vertex>\n' + MAIN_V);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + PARS_F + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : ''))
-      .replace('#include <color_fragment>', '#include <color_fragment>\n' + MAIN_F + (pr ? '\n' + PAINT_F : '') + '\n' + FOOT_F)
+      .replace('#include <common>', '#include <common>\n' + PARS_F + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : '') + (wr ? '\n' + WET_PARS_F : ''))
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + MAIN_F + (pr ? '\n' + PAINT_F : '') + '\n' + FOOT_F + (wr ? '\n' + WET_COLOUR_F : ''))
+      .replace('#include <opaque_fragment>', (wr ? WET_LIGHT_F + '\n' : '') + '#include <opaque_fragment>')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + ROUGH_F + (pr ? '\n' + PAINT_ROUGH_F : ''));
   };
-  mat.customProgramCacheKey = () => 'grime' + row.join(',') + (pr ? 'paint' + pr.join(',') : '');
+  mat.customProgramCacheKey = () => 'grime' + row.join(',') + (pr ? 'paint' + pr.join(',') : '') + (wr ? 'wet' + wr.join(',') : '');
   return mat;
 }
 // 5.12.5's S line: every building piece or prop under a root that has no vertex grime or whose material has no macro

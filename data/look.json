@@ -5,7 +5,7 @@
   "realSecondsPerGameHour": 120
  },
  "source": "BLUEPRINT 5.12.2 (the browser's post chain) and 5.12.5 (surface rows); made by the C5 builder on 10 Dec 2026 because data/tune.json stands at the file cap (build/DECISIONS.md B-112)",
- "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one four-number macro row a material (colour variation, roughness variation, noise frequency a metre, grime amount), read by src/render/grime.js; a material the list does not name takes the row called default. A material row may also carry paint: the shared paint layer's four amounts (chips, scratches, chalk, dirt); a row without it is not painted.",
+ "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one four-number macro row a material (colour variation, roughness variation, noise frequency a metre, grime amount), read by src/render/grime.js; a material the list does not name takes the row called default. A material row may also carry paint: the shared paint layer's four amounts (chips, scratches, chalk, dirt); a row without it is not painted. A material row may carry wet (C5b): the darkening at full wetness, the mirror's share between puddles and the puddles' share, for ground that lies open to the rain.",
  "numbers": [
   {
    "id": "look.bloom_levels",
@@ -410,9 +410,9 @@
   {
    "id": "look.colour.brick_soot_1",
    "value": [
-    0.435,
-    0.305,
-    0.198
+    0.552,
+    0.381,
+    0.236
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
@@ -420,9 +420,9 @@
   {
    "id": "look.colour.brick_soot_2",
    "value": [
-    0.396,
-    0.28,
-    0.19
+    0.513,
+    0.355,
+    0.221
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
@@ -430,9 +430,9 @@
   {
    "id": "look.colour.brick_soot_3",
    "value": [
-    0.468,
-    0.332,
-    0.218
+    0.587,
+    0.409,
+    0.257
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
@@ -440,9 +440,9 @@
   {
    "id": "look.colour.brick_soot_4",
    "value": [
-    0.355,
-    0.257,
-    0.181
+    0.482,
+    0.34,
+    0.221
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
@@ -500,9 +500,9 @@
   {
    "id": "look.colour.mortar_soot_rgb",
    "value": [
-    0.241,
-    0.22,
-    0.202
+    0.321,
+    0.268,
+    0.221
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the joints of the sooted wall; builder's first value"
@@ -561,10 +561,11 @@
    "id": "look.colour.jitter",
    "value": [
     0.12,
+    0.08,
     0.08
    ],
    "unit": "",
-   "src": "builder's first value: how far one brick and one flag may stray from its tone when the tile is drawn (the old tile strayed by 0.3 and 0.2, which gave the crimson and pink bricks the judges named)"
+   "src": "builder's first values: how far one brick and one flag may stray from its tone when the tile is drawn, and how much the odd brick is darkened (the old tile strayed by 0.3 and 0.2 and darkened by 0.3, which gave the crimson and pink bricks the judges named)"
   },
   {
    "id": "look.spell_sun_rgb",
@@ -594,7 +595,7 @@
   },
   {
    "id": "look.spell_exposure",
-   "value": 0.8,
+   "value": 1.0,
    "unit": "",
    "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value, set by the blown-pixel measure at the three stands"
   },
@@ -662,25 +663,58 @@
   {
    "id": "look.spell_water_rgb",
    "value": [
-    [
-     0.27,
-     0.3,
-     0.36
-    ],
-    [
-     0.95,
-     0.86,
-     0.72
-    ]
+    0.27,
+    0.3,
+    0.36,
+    0.95,
+    0.86,
+    0.72
    ],
    "unit": "",
-   "src": "builder's first value (C5b): what the harbour mirrors in a bright spell, away from the sun (the departing rain's slate) and toward it (the low sun's side of the sky), from F01's sky tones in the game's scene units"
+   "src": "builder's first value (C5b): what the harbour and the wet ground mirror in a bright spell, three numbers away from the sun (the departing rain's slate) and three toward it (the low sun's side of the sky), from F01's sky tones in the game's scene units"
   },
   {
    "id": "look.glare_cap",
    "value": 1.1,
    "unit": "",
    "src": "light-weather.json bright_spell exposure_note (glare reads as glare); builder's first value (C5b): the most the sun's own highlight on the water may add, in scene units, set by the blown-pixel measure at the landing (F01's landing blew 0.0022 of the pixels under the horizon)"
+  },
+  {
+   "id": "look.wet_blend",
+   "value": [
+    0.15,
+    0.85
+   ],
+   "unit": "",
+   "src": "light-weather.json wet_street_table chosen_note (roughness blends with smoothstep(0.15, 0.85, wetness))"
+  },
+  {
+   "id": "look.wet_puddles",
+   "value": [
+    0.5,
+    0.14,
+    0.4,
+    0.31,
+    0.07
+   ],
+   "unit": "",
+   "src": "light-weather.json wet_road look_values_existing wet_film_from 0.5 (standing water begins there); builder's first value (C5b, LOOK-F01-GROUND): the share of the ground's hollows that hold water at the least and at full wetness, and the hollows' two noise frequencies a metre (F01 draws its hollows from world-space noise)"
+  },
+  {
+   "id": "look.wet_glint",
+   "value": [
+    60,
+    900,
+    0.05
+   ],
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-GROUND): the sun's highlight on wet ground: its tightness on the film and on standing water, and the ripple that breaks the film's mirror"
+  },
+  {
+   "id": "look.wet_sun_gain",
+   "value": 0.6,
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-GROUND): the sun's highlight on wet ground as a share of the sun's own light, before the cap (look.glare_cap)"
   }
  ],
  "materials": [
@@ -702,7 +736,12 @@
     0.3,
     0.3
    ],
-   "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile)"
+   "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile); wet (darkening at full wetness, the mirror's share between puddles, the puddles' share): light-weather.json wet_street_table rain row (albedo share of dry 0.72, so 0.28); the mirror's share is F01 HANDOFF.md guess 8 (0.3 between puddles; the data's 0.06 roughness made the whole road a mirror); builder's first values (C5b)",
+   "wet": [
+    0.28,
+    0.35,
+    1.0
+   ]
   },
   {
    "id": "paint",
@@ -735,6 +774,51 @@
     0.5
    ],
    "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront)"
+  },
+  {
+   "id": "paving",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "wet": [
+    0.43,
+    0.3,
+    0.7
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry 0.57, so 0.43); the mirror's share and the puddles' share are builder's first values (C5b)"
+  },
+  {
+   "id": "setts",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "wet": [
+    0.43,
+    0.22,
+    0.8
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry kerbstone 0.57, so 0.43, read for granite setts); the mirror's share and the puddles' share are builder's first values (C5b)"
+  },
+  {
+   "id": "deck",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "wet": [
+    0.35,
+    0.3,
+    0.35
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b) for sawn boards, between the table's asphalt and paving"
   }
  ]
 }

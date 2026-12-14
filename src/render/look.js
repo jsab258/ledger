@@ -32,6 +32,10 @@ export const lookMacro = (name) => MACRO_ROWS.get(name) || MACRO_ROWS.get('defau
 // null for a material that is not painted.
 const PAINT_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.paint)).map((m) => [m.id, m.paint]));
 export const lookPaint = (name) => PAINT_ROWS.get(name) || null;
+// C5b (LOOK-F01-GROUND): a ground material's wet row (the darkening at full wetness, the mirror's share between
+// puddles, the puddles' share); null for a material that does not lie open to the rain.
+const WET_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.wet)).map((m) => [m.id, m.wet]));
+export const lookWet = (name) => WET_ROWS.get(name) || null;
 const CURVES = LW.elevation_keys.curves;
 const GRADE = LW.colour_grade;
 const RAD = Math.PI / 180;

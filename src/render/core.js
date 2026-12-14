@@ -37,6 +37,9 @@ export const U = {
   uWaterSun: { value: new THREE.Vector3(0.4, 0.42, 0.44) },
   uSunFlat: { value: new THREE.Vector2(0, 1) },
   uGlareCap: { value: 1 },
+  // C5b, the wet ground (grime.js): the sun's direction in the world and its highlight's colour (black on a grey day)
+  uSunDirW: { value: new THREE.Vector3(0, 1, 0) },
+  uSunGlint: { value: new THREE.Vector3(0, 0, 0) },
 };
 const LAMP_PARS = `
 uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
@@ -213,7 +216,7 @@ export function noiseTex() {
 // from a height picture drawn with the bricks (faces high, joints low). 5.12.5: the baker's height and normal map,
 // done on the tile's own canvas until the baker bakes it on the graphics card.
 // tones (C5b, LOOK-F01-TEX): the bricks' own tones from data/look.json (look.colour.brick_*, the Hook sheet's), as
-// { mortar, bricks: [...], jitter } in hex; without it the old prototype's table stands. The draws taken from the
+// { mortar, bricks: [...], jitter, dark } (hex colours, the stray, the odd brick's darkening); without it the old prototype's table stands. The draws taken from the
 // seeded source are the same either way.
 export function brickTex(kind, courseMm, reliefGain, tones) {
   const S = 512,
@@ -278,7 +281,7 @@ export function brickTex(kind, courseMm, reliefGain, tones) {
       x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       if (hx) hx.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       if (rr() < 0.12) {
-        x.fillStyle = tones ? 'rgba(0,0,0,0.16)' : 'rgba(0,0,0,0.3)';
+        x.fillStyle = tones ? `rgba(0,0,0,${tones.dark})` : 'rgba(0,0,0,0.3)';
         x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       }
     }
