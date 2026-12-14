@@ -1,0 +1,16 @@
+{
+ "id": "J25-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1703",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the build can take this in once finding 1 is fixed, since the other done-line items (values unchanged, test, oracles, report) hold up."
+ }
+}
