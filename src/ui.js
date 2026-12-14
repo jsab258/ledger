@@ -734,15 +734,14 @@ export function key(code) {
       if (code === 'PageDown' || code === 'PageUp' || code === 'Home' || code === 'End') {
         if (ownsPageKeys(document.activeElement)) return false; // the control keeps its own page keys (J16)
         const box = book.getBoundingClientRect();
-        // J16b: PageUp and PageDown move a page of the panel, never the focus into a control that keeps the next
-        // page key for itself (a slider, select, text box or text area: the review's PageDown onto the sensitivity
-        // slider then changed the setting instead of paging). With no such item the whole list stands.
-        // Home and End still take the first and last item, as J14's O5 requires. Known shortfall, accepted and
-        // written down (R15 review point 1, option (b)): in Settings the first item is the subSize select, which
-        // keeps the next page key, so Home followed by a page key works that select. Changing Home to skip owning
-        // controls would fail restored J14-O5, so it is not done; see lane/REPORT.md and test/oracles/J16/README.md.
-        const targets = code === 'PageDown' || code === 'PageUp' ? items.filter((el) => !ownsPageKeys(el)) : items;
-        const list = targets.length ? targets : items;
+        // J16b and the advisor's ruling of 14 Dec 2026: all four page keys move the panel only among items that
+        // do not own the page keys (a slider, select, text box or text area keeps the next key for itself; the
+        // review's PageDown onto the sensitivity slider then changed the setting instead of paging). Home lands
+        // on the first such item and End on the last (the same rule PageUp and PageDown follow). A menu whose
+        // every item owns the page keys leaves focus where it is.
+        const targets = items.filter((el) => !ownsPageKeys(el));
+        if (!targets.length) return true;
+        const list = targets;
         let n = -1;
         if (code === 'PageDown') n = list.findIndex((el) => el.getBoundingClientRect().bottom > box.bottom + 1);
         else if (code === 'PageUp') {

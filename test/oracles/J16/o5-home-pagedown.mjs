@@ -1,20 +1,31 @@
-// J16b-O5: Home in Settings, then PageDown: the first item is the subSize select, an accepted known shortfall.
-// Source: R15 review point 1 ("Either panel paging should land on a non-owning item, or this should be accepted
-// and written down"); J16b brief tasks 1 and 2; Claude check 1 MUST 1 and check 2 MUST 1 option (b); AX-06 (keys
-// alone); J16's ownsPageKeys guard.
-// Expected, accepted behaviour under option (b): Home goes to the first Settings item (index 0, the subSize
-// select, visible), because restored J14-O5 requires index 0 and may not be softened. The select keeps its own
-// page keys: the following PageDown is not prevented, the focus stays on the select, and the select changes its
-// own choice (Chromium moves Standard to Large; the value is reported, not fixed by the game). The known
-// shortfall, Home landing on a control that owns the page keys, is recorded in lane/REPORT.md. On J14's branch
-// the panel prevented PageDown and moved the focus to another item, so this oracle fails there; it passes on
-// this branch. It guards the guard: after the panel's Home the owning control, not the panel, receives the key.
+// J16c-O5: Home in Settings lands on a non-owning item, and the PageDown after it pages the panel.
+// Source: advisor's ruling of 14 Dec 2026 (Home and End land on the first and last item that does not own the
+// page keys, the same rule PageUp and PageDown follow); Claude check 1 MUST 1 (an oracle that presses Home and
+// then PageDown on the Settings panel and asserts the select value is unchanged and the focus moves); AX-06
+// (keys alone); J16's ownsPageKeys guard.
+// Expected: Home puts the focus on the first Settings item that does not own the page keys (index 3, the
+// chatter checkbox, visible). The following PageDown is taken by the panel, not by a control: the focus moves
+// to another non-owning item, in sight, the panel scrolls by a page, and the subtitle size select keeps its
+// value. On J16b's branch Home lands on the subSize select (index 0, an owning control), so the following
+// PageDown is left to the select, which changes its own value and keeps the focus: this oracle fails there and
+// passes on J16c's branch. The oracle also checks the ruling's second sentence: a menu whose every item owns the
+// page keys leaves focus where it is (the panel's items are replaced here with a slider, a text box and a
+// select, none in focus; Home and End leave focus outside them).
 import { distOf, openGame, report, guarded, installKeyProbe, lastKey } from './lib.mjs';
-const SOURCE = 'R15 review point 1; J16b brief tasks 1 and 2; check 2 MUST 1 option (b); AX-06 keys alone';
+const SOURCE = "advisor's ruling 14 Dec 2026; Claude check 1 MUST 1; AX-06 keys alone";
 const read = (page) =>
   page.evaluate(() => {
     const book = document.getElementById('book');
     const items = [...book.querySelectorAll('button, [data-act], input, select')].filter((e) => !e.disabled && e.offsetParent !== null);
+    const owns = (e) => {
+      if (!e) return false;
+      if (e.isContentEditable) return true;
+      const tag = e.tagName;
+      if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (tag === 'INPUT') return !['checkbox', 'radio', 'button', 'submit', 'reset', 'image'].includes((e.type || 'text').toLowerCase());
+      return false;
+    };
+    const free = items.map((e, i) => (owns(e) ? -1 : i)).filter((i) => i >= 0);
     const a = document.activeElement;
     const br = book.getBoundingClientRect();
     const ar = a ? a.getBoundingClientRect() : null;
@@ -24,25 +35,19 @@ const read = (page) =>
       activeSet: a && a.dataset ? a.dataset.set || null : null,
       activeId: a ? a.id || null : null,
       activeType: a && a.type ? a.type : null,
+      owns: owns(a),
       index: items.indexOf(a),
       count: items.length,
+      firstFree: free.length ? free[0] : -1,
+      lastFree: free.length ? free[free.length - 1] : -1,
+      scrollTop: +book.scrollTop.toFixed(1),
       selectValue: sel ? sel.value : null,
       visible: !!ar && ar.top >= br.top + book.clientTop - 0.5 && ar.bottom <= br.top + book.clientTop + book.clientHeight + 0.5,
     };
   });
-const readOwns = (page) =>
-  page.evaluate(() => {
-    const a = document.activeElement;
-    if (!a) return { owns: false, tag: null, type: null };
-    let own = false;
-    if (a.isContentEditable) own = true;
-    else if (a.tagName === 'TEXTAREA' || a.tagName === 'SELECT') own = true;
-    else if (a.tagName === 'INPUT') own = !['checkbox', 'radio', 'button', 'submit', 'reset', 'image'].includes((a.type || 'text').toLowerCase());
-    return { owns: own, tag: a.tagName, type: a.type || null };
-  });
-await guarded('J16b-O5 Home then PageDown in Settings (accepted shortfall)', SOURCE, async () => {
+await guarded('J16c-O5 Home then PageDown in Settings', SOURCE, async () => {
   const dist = distOf(process.argv);
-  const g = await openGame(dist, { launch: false, width: 1280, height: 720, tag: 'j16b-o5' });
+  const g = await openGame(dist, { launch: false, width: 1280, height: 720, tag: 'j16c-o5' });
   try {
     const labels = await g.page.$$eval('#tmenu button', (bs) => bs.map((b) => b.textContent.trim()));
     const i = labels.indexOf('Settings');
@@ -52,26 +57,46 @@ await guarded('J16b-O5 Home then PageDown in Settings (accepted shortfall)', SOU
     await g.page.keyboard.press('Home');
     await g.page.waitForTimeout(200);
     const home = await read(g.page);
-    const homeOwns = await readOwns(g.page);
     const keyHome = await lastKey(g.page);
     await g.page.keyboard.press('PageDown');
     await g.page.waitForTimeout(200);
     const down = await read(g.page);
     const keyDown = await lastKey(g.page);
-    const homeOk = home.index === 0 && home.visible;
-    const controlKeepsKey =
-      down.activeTag === home.activeTag && down.activeSet === home.activeSet &&
-      keyDown && keyDown.code === 'PageDown' && !keyDown.prevented;
-    report('J16b-O5 Home then PageDown in Settings (accepted shortfall)', SOURCE, !!(homeOk && controlKeepsKey), {
+    const homeOk = home.firstFree >= 0 && home.index === home.firstFree && !home.owns && home.visible;
+    const pageDownOk =
+      !down.owns && down.visible && down.index !== home.index && down.index >= 0 &&
+      down.selectValue === home.selectValue &&
+      keyDown && keyDown.code === 'PageDown' && keyDown.prevented &&
+      (down.scrollTop !== home.scrollTop || down.index !== home.index);
+    // Ruling: a menu whose every item owns the page keys leaves focus where it is.
+    await g.page.evaluate(() => {
+      const book = document.getElementById('book');
+      book.innerHTML = '<input type="range" min="0" max="1" value="0.5"><input type="text" value="x"><select><option>a</option><option>b</option></select>';
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    });
+    const allOwnsStart = await g.page.evaluate(() => ({
+      activeTag: document.activeElement ? document.activeElement.tagName : null,
+      inBook: !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#book')),
+    }));
+    await g.page.keyboard.press('Home');
+    await g.page.waitForTimeout(150);
+    const allOwnsHome = await g.page.evaluate(() => ({
+      activeTag: document.activeElement ? document.activeElement.tagName : null,
+      inBook: !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#book')),
+    }));
+    await g.page.keyboard.press('End');
+    await g.page.waitForTimeout(150);
+    const allOwnsEnd = await g.page.evaluate(() => ({
+      activeTag: document.activeElement ? document.activeElement.tagName : null,
+      inBook: !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#book')),
+    }));
+    const allOwnsOk = !allOwnsStart.inBook && !allOwnsHome.inBook && !allOwnsEnd.inBook;
+    report('J16c-O5 Home then PageDown in Settings', SOURCE, !!(homeOk && pageDownOk && allOwnsOk), {
       openedSettings: i >= 0,
-      Home: { ...home, homeOwns, key: keyHome },
+      Home: { ...home, key: keyHome },
       PageDown: { ...down, key: keyDown },
-      knownShortfall: {
-        homeLandsOnOwningControl: homeOwns.owns,
-        tag: homeOwns.tag,
-        accepted: 'option (b): accepted and written down in lane/REPORT.md; J14-O5 requires Home at index 0',
-      },
-      pass: { homeOk, controlKeepsKey },
+      allOwningMenu: { start: allOwnsStart, Home: allOwnsHome, End: allOwnsEnd, ok: allOwnsOk },
+      pass: { homeOk, pageDownOk, allOwnsOk },
     });
   } finally {
     await g.close();
