@@ -1,0 +1,16 @@
+{
+ "id": "J23-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1548",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": three MUST findings (the wrong lane and landing gap limits, the S02 Builds mismatch with the coverage row, and a data row stated as existing when it was not made) need a short fix round before the b"
+ }
+}
