@@ -3068,6 +3068,37 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/8f43e129-b5a3-563b-ae08-c8b41192ac6f.jsonl"
    }
+  },
+  {
+   "run": "lane-20261214-2029",
+   "start": "2026-12-14T20:29:12+01:00",
+   "end": "2026-12-14T20:30:07+01:00",
+   "jobs": [
+    {
+     "id": "J30",
+     "dollars": 0.0109,
+     "minutes": 0.5,
+     "status": "done"
+    }
+   ],
+   "api": {
+    "calls": 1,
+    "dollars": 0.0001
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 43317,
+     "cache_read": 497664,
+     "cache_write": 0,
+     "output": 4792
+    },
+    "total": 545773,
+    "messages": 13,
+    "models": [
+     "deepseek-flash"
+    ],
+    "source": "/root/.claude/projects/-home-claude-jobs-J30/f728ff24-d7b8-4a65-97c6-fd62413581d5.jsonl"
+   }
   }
  ],
  "warned": []
