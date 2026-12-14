@@ -20,6 +20,7 @@ end: prices each worker's tokens with the build's flash_cost.py, commits each jo
 flash-lane/* branches, updates each job's lane/STATE.json and the lock's SPEND.json, releases the lock and prints
 "row:" lines for his page. Nothing here pushes any other branch, ever.
 """
+import math
 import argparse, datetime as dt, glob, io, json, os, random, re, shutil, subprocess, sys, zoneinfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -515,8 +516,18 @@ def begin(a):
     tag = "credit-%s-%g" % (ds["credit_at"], ds["credit"])
     if left <= float(ds["warn_left"]) and tag not in spend["warned"]:
         spend["warned"].append(tag)
-        warn = ("LEDGER Flash lane: about US$%.2f of your DeepSeek credit left (of US$%g on %s). Top up when you can; "
-                "the lane pauses at US$%g left." % (left, ds["credit"], ds["credit_at"][:10], ds["stop_left"]))
+        # how much to top up (his ask, 14 Dec 08:12: "tell me when we get close and how much"): the last day's
+        # measured spend a lane hour times the hours to the next Monday reset, rounded up to US$5
+        day = [f for f in spend.get("firings", []) if f.get("start", "") >= iso(t - dt.timedelta(hours=24))]
+        d24 = sum(float(j.get("dollars") or 0) for f in day for j in f.get("jobs", []))
+        h24 = sum(max(0.0, (dt.datetime.fromisoformat(f["end"]) - dt.datetime.fromisoformat(f["start"])).total_seconds() / 3600)
+                  for f in day if f.get("end") and f.get("start")) or 1.0
+        now_l = t.astimezone(dt.timezone(dt.timedelta(hours=1)))
+        reset = (now_l + dt.timedelta(days=(7 - now_l.weekday()) % 7 or 7)).replace(hour=13, minute=0, second=0, microsecond=0)
+        need = max(10, 5 * math.ceil((d24 / h24) * max(1.0, (reset - now_l).total_seconds() / 3600) * 0.6 / 5))
+        warn = ("LEDGER Flash lane: about US$%.2f of your DeepSeek credit left (of US$%g on %s). Suggested top-up: about US$%d, "
+                "from the last day's spend to the next Monday reset. The lane pauses at US$%g left." % (
+                    left, ds["credit"], ds["credit_at"][:10], need, ds["stop_left"]))
     new = lock_write(repo, sha, {"run": a.run, "claimed": iso(t), "state": "running"}, spend, "Flash lane: %s claims" % a.run)
     if not new:
         say("stop: another session claimed the lane first")
