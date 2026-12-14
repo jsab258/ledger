@@ -456,10 +456,10 @@ oracle exists yet.
 **Problem.** data/verbs.json gives both `shoot` and `reload` "stage": 3, though their preconditions say "the range
 lab from stage 1, 6.11.6". COVERAGE-1.csv builds GF-RELOAD at B8 (lab-range, stage 1). Any stage filter that keeps
 stage 3 verbs out of stage 1 hides both verbs in the range lab, and an oracle that reads the row's stage finds 3
-where B8 says stage 1. The verbs schema requires an integer stage (`data/schemas.json`, files.verbs.properties.
-verbs.items.properties.stage: `{"type":"integer","minimum":1}`), so J08a's suggested "1 lab, 3 town" string would
-fail the data schema. GF-RELOAD's coverage note ("owed data, phase 0 item 1") is also stale: the reload row exists,
-added with CONTROLS-1 on 7 December.
+where B8 says stage 1. The verbs schema requires an integer stage (data/schemas.json's `verbs.json` entry,
+`properties.verbs.items.properties.stage`: `{"type":"integer","minimum":1}`), so J08a's suggested "1 lab, 3 town"
+string would fail the data schema. GF-RELOAD's coverage note ("owed data, phase 0 item 1") is also stale: the reload
+row exists, added with CONTROLS-1 on 7 December.
 
 **Evidence.** data/verbs.json `shoot` and `reload` rows: `"stage": 3`, `"preconditions": "... stage 3; the range lab
 from stage 1, 6.11.6)"`. COVERAGE-1.csv line 556: "GF-RELOAD,added after STAGES,B8,lab-range,...,RT-10 CS-46,
