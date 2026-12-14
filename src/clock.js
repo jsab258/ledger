@@ -10,9 +10,6 @@ import { lightAt, bake } from './light.js';
 import { RULES } from './rules.js';
 import { clock, tickOfMinute, STEP_SECONDS } from './game/time.js';
 import { num } from './game/data.js';
-import LW_TEXT from '../data/light-weather.json' with { type: 'text' };
-// C5b (2.1.4, 5.4.1; LOOK-F01-POST): a bright spell in the one weather record, by light-weather.json bright_spell
-const SPELL = JSON.parse(LW_TEXT).weather.bright_spell;
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_ABS = num('code.top.clock.abs');
 const N_FLOOR_ARG_0 = num('code.top.clock.floor_arg_0');
@@ -33,37 +30,8 @@ export function setWeather(kind) {
   G.weather.kind = kind;
   G.weather.next = G.t + rnd(WX.changesAfterGameMinutesAtLeast, WX.changesAfterGameMinutesAtMost);
 }
-// C5b: the weather set whole, from the next step and with no blend: kind, rain, mist and wet as given, and with
-// bright true a bright spell lit until the game minute brightUntil (light-weather.json bright_spell). The spell lives
-// in the weather record, so a save carries it; a record without the fields (every save before this) holds no spell.
-// The spell's sun is the real sun of the minute it opened, held (brightFrom). No draw is taken from the seeded
-// source: the weather's own next change waits for the spell to close. This is the oracles' switch
-// (window.LEDGER.setWeather); no driver calls it, and the weather's own seeded opening of spells is C6's to build.
-export function setWeatherTo(o) {
-  const w = G.weather;
-  if (!o || typeof o !== 'object') return w;
-  if (typeof o.kind === 'string') w.kind = o.kind;
-  for (const k of ['rain', 'mist', 'wet']) if (Number.isFinite(o[k])) w[k] = clamp(o[k], 0, 1);
-  w.bright = o.bright === true && Number.isFinite(o.brightUntil) && o.brightUntil > G.t;
-  w.brightUntil = w.bright ? o.brightUntil : null;
-  w.brightFrom = w.bright ? G.t : null;
-  if (w.bright) w.next = Math.max(w.next, w.brightUntil);
-  return w;
-}
 function weatherStep(dm) {
   const w = G.weather;
-  const spell = w.bright === true && w.brightUntil > G.t;
-  if (w.bright === true && !spell) {
-    // the spell has run its length: the grey comes back by the weather's own rules
-    w.bright = false;
-    w.brightUntil = null;
-    w.brightFrom = null;
-  }
-  if (spell) {
-    // a spell holds its own clear air; the street dries faster under the sun, never past the damp floor
-    w.wet = clamp(w.wet - dm * WX.streetDriesPerGameMinute * SPELL.drying_mult, WX.streetNeverDrierThan, 1);
-    return;
-  }
   if (G.t >= w.next) {
     const h = hour(),
       opts =

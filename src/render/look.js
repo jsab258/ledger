@@ -1,5 +1,4 @@
-// Builds: 5.4.1 5.4.3 5.12.2 5.10 (C5, the grade and the light); LOOK-F01-SUN LOOK-F01-POST (C5b: the sun's bearing,
-// the bright spell's light and exposure, the kinds view's switch). The look's state: the exposure pin, eye adaptation
+// Builds: 5.4.1 5.4.3 5.12.2 5.10 (C5, the grade and the light). The look's state: the exposure pin, eye adaptation
 // and the colour grade, read from data/light-weather.json (the pin's curve by the sun's elevation, colour_grade by
 // state and by weather) and from the look rows of data/tune.json. Presentation only: nothing here is game state and
 // nothing is saved. Eye adaptation advances with the logic step (lookStep), never with the frame's own time, and is
@@ -20,10 +19,6 @@ export function lookNum(id) {
   if (!LOOK_ROWS.has(id)) throw new Error('data/look.json holds no number called ' + id);
   return LOOK_ROWS.get(id);
 }
-// C5b: the tones a surface is drawn from (rows look.colour.NAME_*), in the file's order, as hex colours
-const hex3 = (v) => '#' + v.map((c) => Math.round(Math.min(1, Math.max(0, c)) * 255).toString(16).padStart(2, '0')).join('');
-export const lookHex = (id) => hex3(lookNum(id));
-export const lookTones = (name) => [...LOOK_ROWS.keys()].filter((k) => k.startsWith('look.colour.' + name + '_')).map((k) => hex3(LOOK_ROWS.get(k)));
 // 5.12.5: a material's four-number macro row (colour variation, roughness variation, noise frequency a metre, grime
 // amount); the row called default where the data names none for it.
 const MACRO_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.map((m) => [m.id, m.macro]));
@@ -32,10 +27,6 @@ export const lookMacro = (name) => MACRO_ROWS.get(name) || MACRO_ROWS.get('defau
 // null for a material that is not painted.
 const PAINT_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.paint)).map((m) => [m.id, m.paint]));
 export const lookPaint = (name) => PAINT_ROWS.get(name) || null;
-// C5b (LOOK-F01-GROUND): a ground material's wet row (the darkening at full wetness, the mirror's share between
-// puddles, the puddles' share); null for a material that does not lie open to the rain.
-const WET_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.wet)).map((m) => [m.id, m.wet]));
-export const lookWet = (name) => WET_ROWS.get(name) || null;
 const CURVES = LW.elevation_keys.curves;
 const GRADE = LW.colour_grade;
 const RAD = Math.PI / 180;
@@ -117,14 +108,6 @@ function curveAt(name, elev) {
   }
   return k[0][1];
 }
-// the same for a curve of triples (linear between keys)
-function curveAt3(name, elev) {
-  const k = [...CURVES[name].keys].sort((a, b) => a[0] - b[0]);
-  if (elev <= k[0][0]) return k[0][1].slice();
-  if (elev >= k[k.length - 1][0]) return k[k.length - 1][1].slice();
-  for (let i = 0; i < k.length - 1; i++) if (elev >= k[i][0] && elev <= k[i + 1][0]) return mix3(k[i][1], k[i + 1][1], (elev - k[i][0]) / (k[i + 1][0] - k[i][0]));
-  return k[0][1].slice();
-}
 const PIN_TOP = Math.max(...CURVES.exposure_pin.keys.map((k) => k[1]));
 
 // The sun's centre elevation in degrees at a game minute, by the NOAA solar equations the data's own rows were
@@ -152,35 +135,7 @@ export function sunAt(t) {
     ha = solarMin / 4 - 180,
     lat = LW.location.lat_deg_n * RAD;
   const cosZ = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha * RAD);
-  // the compass bearing, clockwise from north (the same equations: from south by the hour angle, turned half round)
-  const bearing = (Math.atan2(Math.sin(ha * RAD), Math.cos(ha * RAD) * Math.sin(lat) - Math.tan(decl) * Math.cos(lat)) / RAD + 180 + 360) % 360;
-  return { elevation: 90 - Math.acos(clamp(cosZ, -1, 1)) / RAD, morning: ha < 0, bearing };
-}
-// C5b: a bright spell as the weather record holds it (light-weather.json bright_spell): lit while bright is true and
-// the game minute is short of brightUntil. Its sun stands where the real sun stood for the date and the hour the spell
-// opened (brightFrom), held for the spell (RULINGS 7 Oct: no moving sun).
-const SPELL = LW.weather.bright_spell;
-export function spellNow() {
-  const w = G.weather;
-  if (!w || w.bright !== true || !(w.brightUntil > G.t)) return null;
-  const s = sunAt(Number.isFinite(w.brightFrom) ? w.brightFrom : G.t);
-  return s.elevation > SUNSET_DEG ? { elevation: s.elevation, bearing: s.bearing, keyMult: SPELL.key_light_mult_over_overcast, softness: SPELL.shadow_softness } : null;
-}
-// C5b (decision 46, no fog; 5.12.6): the air by the data. Its density by the sun's elevation times the weather's own
-// multiplier, at the share the look keeps of it, and the ceiling its opacity never passes (fog_max_opacity plus the
-// weather's addition), so far things keep their own tones under a thin veil and never sink into a wall.
-const PROFILE = Object.fromEntries(LW.weather.profiles.map((q) => [q.id, q]));
-const AIR_SHARE = lookNum('look.air_density_share');
-export function airNow() {
-  const sun = sunAt(G.t),
-    k = G.weather && G.weather.kind,
-    q = PROFILE[k] || PROFILE.dry_overcast,
-    spell = spellNow();
-  return {
-    density: curveAt('fog_density', sun.elevation) * (spell ? 1 : q.fog_density_mult) * AIR_SHARE,
-    ceiling: curveAt('fog_max_opacity', sun.elevation) + (spell ? 0 : q.fog_max_opacity_add),
-    rgb: curveAt3('fog_rgb_linear', sun.elevation),
-  };
+  return { elevation: 90 - Math.acos(clamp(cosZ, -1, 1)) / RAD, morning: ha < 0 };
 }
 
 // The state of light-weather.json (states, less "state_") at an elevation and clock hour: day above sunset, dusk and
@@ -213,19 +168,7 @@ function gradeAt(state, elev) {
 
 // Eye adaptation (5.12.2 step 2). scene: the picture's centre-weighted log average of scene luminance, as last
 // measured on a drawn frame; value: the factor now applied; on: the look switch (off draws the pin alone).
-// C5b (B-152): byStep, the stepped clock is on and the eye measures by the step count alone; due, the frame being drawn
-// now is one the step count asked for; eye, where the drawn camera stood at the last measure.
-// own: where the game's own camera stood then; cut: the next measure is of a picture that was set, not played;
-// wasCut: the last measure frame found a cut.
-const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false, byStep: false, due: false, eye: null, own: null, cut: false, wasCut: false };
-const SPELL_EXPOSURE = lookNum('look.spell_exposure');
-const STEPPED_MEASURE_S = lookNum('look.stepped_measure_s'),
-  CUT_SPEED = lookNum('look.cut_speed_m_s'),
-  CUT_M = lookNum('look.cut_m');
-// C5b: the picture's view. null is the picture; 'kinds' draws every pixel flat in its surface's key colour with the
-// post chain bypassed (effects.js drawKinds), for the oracles' colour and car measures. A presentation switch, never
-// saved.
-let VIEW = null;
+const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false };
 const K_STEP = 1 - Math.exp(-STEP_S / TAU_S);
 const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [OUT_MIN, OUT_MAX]);
 
@@ -244,13 +187,9 @@ export function lookNow() {
     grade = gradeAt(state, sun.elevation),
     wk = GRADE.by_weather[G.weather && G.weather.kind] ? G.weather.kind : 'dry_overcast',
     w = GRADE.by_weather[wk],
-    gain = sceneGain(pin, A.inside),
-    spell = A.inside ? null : spellNow(),
-    spellExposure = spell ? SPELL_EXPOSURE : 1;
+    gain = sceneGain(pin, A.inside);
   return {
     state,
-    view: VIEW,
-    spell,
     indoor: A.inside,
     adaptation: A.value,
     adaptationOn: A.on,
@@ -258,9 +197,7 @@ export function lookNow() {
     pin,
     sunElevationDeg: sun.elevation,
     sceneGain: gain,
-    // a bright spell takes its own exposure, so glare reads as glare (bright_spell exposure_note); the pin of 29 Oct
-    // holds on grey days
-    exposure: pin * gain * (A.on ? A.value : 1) * spellExposure,
+    exposure: pin * gain * (A.on ? A.value : 1),
     grade: Object.fromEntries(FIELDS.slice(0, 6).map((f) => [f, grade[f]])),
     grain: grade.grain,
     vignette: grade.vignette,
@@ -275,8 +212,6 @@ export function lookNow() {
     toneMap: { agx: LOOK.agx, acesInputGain: LOOK.acesIn },
     rendererToneMapping: LOOK.rendererToneMapping ? LOOK.rendererToneMapping() : null,
     measuredSceneLuminance: A.scene,
-    measuredAtStep: A.measuredAt > -1e8 ? A.measuredAt : null,
-    measuresByStep: A.byStep,
     steps: A.steps,
   };
 }
@@ -287,49 +222,13 @@ export function lookNow() {
 export function lookStep() {
   A.steps++;
   const [lo, hi] = bounds();
-  aim();
-  A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
-  return A.steps <= A.framesUntil && sinceMeasure() * MEASURE_PER_S >= 1;
-}
-// where the eye is heading, from the scene as last measured
-function aim() {
-  const [lo, hi] = bounds();
   if (A.scene != null && A.scene > 0) {
     const sun = sunAt(G.t),
       pin = curveAt('exposure_pin', sun.elevation);
-    // C5b: the eye adapts to the scene as it is lit; a bright spell's own exposure (look.spell_exposure) rides on top of
-    // what the eye settles at, so the row is not undone by the eye (it was divided out here, and did nothing while the eye was free)
     A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside)), POWER), lo, hi);
   } else A.target = clamp(1, lo, hi);
-}
-// C5b (B-152): the stepped clock. There the picture is drawn by the machine's clock, a few frames a real second, so
-// which frame the eye measured differed by the run and one build gave two exposures (B-149, B-151). On the stepped
-// clock the eye measures only on frames the step count asks for: the frames after a change of space (lookStep), and
-// one after a run of steps once look.stepped_measure_s of step time has passed since the last (lookStepDue; main.js
-// draws it when the steps are presented); a frame the machine's clock draws never measures. The same steps and
-// camera then give the same exposure. On the real clock nothing changes.
-const sinceMeasure = () => (A.steps - A.measuredAt) * STEP_S;
-export function lookClock(stepped) {
-  A.byStep = !!stepped;
-  A.due = false;
-}
-export const lookStepDue = () => A.byStep && sinceMeasure() >= STEPPED_MEASURE_S;
-// Draw one frame for the eye's measure (the caller's draw), in the frame's time by the step count, so the water and
-// the rain stand the same in it every run. True when the measure found a cut: the picture just drawn was exposed for
-// the place left, so the caller draws it once more.
-export function lookMeasureFrame(draw) {
-  A.due = true;
-  A.wasCut = false;
-  try {
-    draw(A.steps * STEP_S);
-  } finally {
-    A.due = false;
-  }
-  return A.wasCut;
-}
-// The world's light was set, not played (the weather hook): the next measure is a cut.
-export function lookCut() {
-  A.cut = true;
+  A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
+  return A.steps <= A.framesUntil && lookWantsMeasure();
 }
 // The camera's space: a room or the street. Outdoors the clamp holds at once (never brighter than the pin).
 export function lookInside(inside) {
@@ -343,25 +242,8 @@ export function lookInside(inside) {
 }
 // A drawn frame asks whether its picture should be measured (at most so many times a second of step time), and
 // hands the measure back: the cells' luminances, row by row.
-export const lookWantsMeasure = () => (A.byStep ? A.due : sinceMeasure() * MEASURE_PER_S >= 1);
-// eye: where the picture was drawn from; own: where the game's own camera stands (world metres). A cut (B-152): the
-// picture moved look.cut_m further than the game's own camera did since the last measure (a fixed view placed, moved
-// or taken away), or the game's own camera moved look.cut_m and then faster than look.cut_speed_m_s (a restored
-// save), or the light was set (lookCut). A cut has no before to adapt from: its measure is always taken and the eye opens settled on it, so
-// a place is exposed the same way whatever was looked at before it.
-const far = (a, b) => Math.hypot(a.x - b[0], a.y - b[1], a.z - b[2]);
-export function lookMeasured(cells, eye, own) {
-  let cut = A.cut;
-  if (eye && own) {
-    // the own camera swings round Frank at arm's length when the player turns, so its reach is the cut distance and
-    // then the speed: a quick turn of the view is never a cut
-    // A change of space is never a cut: there the eye adapts in its own time, as C5 built it (the camera may jump
-    // through a door).
-    const flip = A.steps <= A.framesUntil;
-    if (A.eye && (far(eye, A.eye) - far(own, A.own) > CUT_M || (!flip && far(own, A.own) > CUT_M + CUT_SPEED * Math.max(sinceMeasure(), STEP_S)))) cut = true;
-    A.eye = [eye.x, eye.y, eye.z];
-    A.own = [own.x, own.y, own.z];
-  }
+export const lookWantsMeasure = () => (A.steps - A.measuredAt) * STEP_S * MEASURE_PER_S >= 1;
+export function lookMeasured(cells) {
   let sum = 0,
     wsum = 0;
   const W = LOOK.gridW,
@@ -377,13 +259,7 @@ export function lookMeasured(cells, eye, own) {
   // a measure within the dead band of the one held changes nothing, so the eye does not hunt with every sway of a
   // figure; the first measure of a new place is always taken
   const v = Math.exp(sum / wsum);
-  if (A.scene == null || A.fresh || cut || Math.abs(v / A.scene - 1) > DEAD_BAND) A.scene = v;
-  if (cut) {
-    aim();
-    A.value = A.target;
-    A.wasCut = true;
-  }
-  A.cut = false;
+  if (A.scene == null || A.fresh || Math.abs(v / A.scene - 1) > DEAD_BAND) A.scene = v;
   A.fresh = false;
   A.measuredAt = A.steps;
 }
@@ -391,7 +267,6 @@ export function lookMeasured(cells, eye, own) {
 // frame, look({ adaptation: true }) puts adaptation back. Never saved.
 export function lookSwitch(o) {
   if (o && typeof o === 'object' && typeof o.adaptation === 'boolean') A.on = o.adaptation;
-  if (o && typeof o === 'object' && 'view' in o) VIEW = o.view === 'kinds' ? 'kinds' : null;
   return lookNow();
 }
 // AX-11: the colour-blind filters (red-green two ways, blue-yellow), offered though no cue relies on colour. Each

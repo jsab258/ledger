@@ -19,9 +19,6 @@ export function freshState() {
       mist: WEATHER.startsMist,
       wet: WEATHER.startsWet,
       next: START_T + WEATHER.firstChangeAfterGameMinutes,
-      bright: false, // C5b: a bright spell lit (light-weather.json bright_spell), until the game minute brightUntil,
-      brightUntil: null, // its sun held where the real sun stood at the minute it opened (brightFrom)
-      brightFrom: null,
     },
     tom: {
       x: -5.4,

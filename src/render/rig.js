@@ -550,7 +550,6 @@ function realise(c) {
   for (const m of [near, far]) {
     m.bind(c.skel, new THREE.Matrix4());
     m.frustumCulled = true;
-    m.castShadow = m.receiveShadow = true; // C5b (LOOK-F01-SUN): in a bright spell a figure casts on the street and stands in a wall's shade
     c.arm.add(m);
   }
   far.visible = false;
