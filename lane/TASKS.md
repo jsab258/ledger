@@ -1,17 +1,10 @@
-# J16 tasks
+# J16b tasks (from the brief; about 5 to 10 minutes each)
 
-1. Read brief, BASE-HANDOFF, R14 review and the key-handling code; write this list. (done)
-2. Find the house hit-target floor and how A1/C5 run; note paths. (done: a11y-pc.json AX-028, 44 px at 1080p;
-   `test/oracles/A1/run.mjs DIST --ready-start DIR`, `test/oracles/C5/run.mjs DIST`)
-3. Build the before dist from HEAD (mended J14, unguarded F5 keys). (done: 8a52457a764c)
-4. Guard the page keys in src/ui.js, src/main.js and src/player.js for text boxes, text areas, sliders, selects and
-   editable content. (done)
-5. Write J16 tests: title path (main.js) and in-play modal path (player.js); text caret unchanged, slider value
-   unchanged, PageUp after End moves focus. (done: test/oracles/J16 O1 and O2)
-6. Build the after dist and run J16 tests on before (fail) and after (pass); run J14 suite too. (done: after
-   5ab96a0545ce, J16 O1 and O2 FAIL before, PASS after; J14 O1, O2, O3, O5 PASS after)
-7. Measure the title button hit-target size at 1280x720 against the house floor and record the number. (done:
-   41.2 px at 720 and 800 against 44 px, 51.2 px at 900; lane/REPORT.md)
-8. Run A1 and C5 oracles on the after build as J14 ran them. (done: A1 11 of 11 PASS; C5 6 of 8 PASS, O6 and O8
-   judge owed only, as J14 found)
-9. Write lane/REPORT.md and lane/HANDOFF.md; commit. (done)
+1. Read brief, R15 review, BASE-HANDOFF and the page-key code. (done)
+2. Mend task 1: the panel's PageUp/PageDown target choice skips owning controls (sliders, selects, text boxes, text areas, editable), so paging never lands on a control that eats the next page key. Smaller change, src/ui.js only. (done; J14-O5 fails on 5ab96a0545ce, passes on after)
+3. Task 2: put J14-O5 back to its own text, no ArrowDown step; check it passes on the fix. (done; no diff against J14)
+4. Build the before dist from origin/flash-lane/J14 (9d50bb677, 8a52457a764c), J16 un-mended (de08c22cf, 5ab96a0545ce) and the after dist from this branch (867723797b1a). (done)
+5. Task 3: add PageUp/PageDown cases for a text box, a slider, a select, a text area and a title-path text box, each showing defaultPrevented and focus; run on before (fail) and after (pass). (done; O2 extended with prevented checks, O3 and O4 added; before FAIL 4 of 4, after PASS 4 of 4)
+6. Run J16's and J14's oracles on the after build; run J14-O5 on the un-mended J16 build. (done; J16 4 of 4 PASS, J14 4 of 4 PASS, O5 FAIL on 5ab96a0545ce)
+7. Task 4: run the game's quick checks the oracles' READMEs name; give each result. (done; A1 quick oracles 9 of 9 PASS, O3 and O7 are the week-long pair; READMEs name only their run commands; sparse copy has no test/*.mjs so npm test not runnable)
+8. Write lane/REPORT.md with one line per task, before and after runs per new test, and git diff --stat against origin/stage-1-build; commit. (done)

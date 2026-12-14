@@ -1,111 +1,128 @@
-# J16: the PageDown fix made safe for text boxes and sliders
+# J16b: the PageDown guard mended after the R15 Claude check
 
-Build 5ab96a0545ce (branch lane-J16, from J14's mended branch; `node build.mjs --out SCRATCH/after
---ready-start /home/claude/ready-start`, exit 0). The build before the guard is 8a52457a764c, built from
-9d50bb677 (this branch before J16's commits) with the same command. Every number below is read from the built
-page in Playwright.
+Builds: before = 8a52457a764c, built from origin/flash-lane/J14 (9d50bb677); J16's un-mended guard =
+5ab96a0545ce, built from de08c22cf; after = 867723797b1a, this branch. All built with
+`node build.mjs --out SCRATCH --ready-start /home/claude/ready-start`, exit 0. Every number is read from the
+built page in Playwright through the J16 oracles.
 
-## The fault
+## Task 1: page keys never land on a control that eats them
 
-R14's review of J14 (`git show origin/flash-lane/R14:lane/REVIEW.md`) found that the F5 mend in `src/ui.js`
-took Home, End, PageUp and PageDown from text boxes and probably sliders. The page-key block in the panel had no
-typing guard, `src/main.js` prevented the four keys on every target while a title box was open, and
-`src/player.js` whitelisted them past its typing return and then prevented their browser action. In a text box
-the caret stayed where it was; on a slider the value stayed and the focus jumped to the panel's last or first
-item. The in-play modal path (player.js) had no test.
+File: `src/ui.js`. Result: done.
 
-## The change
+The panel's PageUp and PageDown now choose their target from the panel items that do not own the page keys
+(`items.filter((el) => !ownsPageKeys(el))`, falling back to the whole list if there is none). Home and End still
+take the first and last item, as J14-O5 checks. The active control's own guard (return when the focused element
+owns the keys) is unchanged, so a slider, select, text box or text area that has the focus keeps its native keys.
 
-- `src/ui.js`: `ownsPageKeys(el)` is true for a text box (every input type except checkbox, radio, button,
-  submit, reset and image), a text area, a select, or anything editable. The panel's page-key block returns
-  before moving the focus when the active element owns the keys.
-- `src/main.js` (the title path): a page key whose target or active element owns the keys returns before
-  `preventDefault` and before `uiKey`, so the browser's own action stands.
-- `src/player.js` (the in-play path): the same guard at the top of the keydown listener, before the typing
-  return and the `preventDefault`. Checkboxes, radios and buttons keep the panel's page-key navigation.
+Choice: skipping owning controls, not focusing panel headings. Reason: the skip is a filter on the existing page
+target list (the smallest change), while heading focus would mean making every `<h1>`/`<h2>` focusable in every
+panel, adding focus styling and changing the arrow-key item order that J14-O5 counts (35 items). Evidence: with
+the restored J14-O5 test, PageDown from item 11 of Settings lands at scrollTop 471 on a non-owning item and End
+then lands on Back (index 34 of 35); on J16's un-mended build 5ab96a0545ce the same test fails, PageDown landing
+on the sensitivity slider so End leaves its value at index 12 and Home cannot move it.
 
-## The tests
+## Task 2: J14-O5 put back
 
-`test/oracles/J16/run.mjs DIST` runs two oracles, each in its own process.
+File: `test/oracles/J14/o5-page-keys.mjs` restored to origin/flash-lane/J14's text (the J16 edits, the
+`editable()` copy of `ownsPageKeys` and the ArrowDown loop, are gone; no diff against J14's file).
 
-### J16-O1: the title path (main.js)
+| build | J14-O5 |
+|---|---|
+| J16 un-mended 5ab96a0545ce | FAIL: PageDown lands on the slider; End index 12 (not 34), Home index 12 (not 0), PageUp index 12 |
+| after 867723797b1a | PASS: PageDown moved and scrolled 0 to 471; End index 34 of 35 in sight; Home index 0 in sight; PageUp index 0 in sight |
 
-Open the title, click Settings. With the brightness slider focused:
+## Task 3: the cases the R15 check named
 
-| key | before (8a52457a764c) | after (5ab96a0545ce) |
-|---|---|---|
-| End | focus jumped to Back (index 34 of 35), value stayed 1.00 | focus stayed on the slider, value 1.40 (max) |
-| Home | focus jumped to the first item (subSize, index 0) | focus stayed on the slider, value 0.70 (min) |
-| PageUp from 1.05 | focus off the slider, value unchanged | focus on the slider, value 1.10 |
-| PageDown from 1.05 | focus on the slider again, value 1.00 | focus on the slider, value 1.05 |
+Added `installKeyProbe`/`lastKey` in `test/oracles/J16/lib.mjs`: it records whether the game called
+`preventDefault` on each PageUp/PageDown/Home/End press, so a text box that "looked unchanged" because the key
+was prevented is told from one that kept the key. New `test/oracles/J16/o3-title-controls.mjs` (O3) and
+`o4-end-textarea.mjs` (O4); O2 in `o2-play-page-keys.mjs` now also requires the talk box's PageUp and PageDown
+to be unprevented; `run.mjs` runs O1 to O4; README updated.
 
-PageUp after End: with a checkbox focused, End put the focus on the last item (index 34 of 35, in sight);
-PageUp then moved it to index 23 (`liveTalk`), also in sight. Before and after agree on this part; the before
-build's O5 only pressed PageUp from the first item, where a no-op passed, which is why this check is added.
+- Text box (in-play talk box `#tin`), PageUp and PageDown: before prevented true, caret 4 stayed, focus stayed;
+  after prevented false, caret 4, focus stayed, text unchanged. Fails before (prevented), passes after.
+- Slider (brightness, title and pause Settings), PageUp and PageDown: before focus left the slider, PageUp
+  onSlider false, PageDown value 1.00; after focus on slider, PageUp raised the value, PageDown lowered it, and
+  the slider now keeps the keys unprevented. Fails before, passes after (O1 and O2).
+- Select (Settings `subSize`), PageUp and PageDown: before prevented true, focus moved to `quality` and `sens`;
+  after prevented false, focus stayed, PageUp changed Standard to Small and PageDown back to Large.
+- Text area (title path, added by the oracle to the open Settings panel since the title has no text area of its
+  own): before prevented true, focus moved to `liveTalk` and `volMusic`; after prevented false, focus stayed,
+  text unchanged, caret moved natively (4 to 0, 0 to 12).
+- Text area (in-play, real end-screen playtest box `data-pt="0"`, opened with the game's own end hook
+  `G.hooks.end()`): before prevented true; after prevented false, focus stayed, text unchanged, caret moved
+  natively (4 to 0, 0 to 12).
+- Title screen's text box (added by the oracle to the open Settings panel on the title path, the only place a
+  plain text box exists there): before prevented true, focus moved to `liveTalk` then `volMusic`; after
+  prevented false, focus stayed, caret 4 stayed, text unchanged.
 
-Before: FAIL (the slider's `End` step alone fails: `onSlider` false, index 34). After: PASS.
+Both runs, whole suite:
 
-### J16-O2: the in-play modal path (player.js)
+Before (origin/flash-lane/J14, 8a52457a764c): FAIL O1, FAIL O2, FAIL O3, FAIL O4 (exit 1).
+After (867723797b1a): PASS O1, PASS O2, PASS O3, PASS O4 (exit 0).
 
-Walk to Sheila with the frozen S01 driver, press E to open the talk, type "Meridian 1990" in the own-words box.
+Observation for the next order, not part of this brief: in the end screen's text area the game's in-play key
+listener still prevents Space (the typing return covers INPUT only), so a space cannot be typed there; left
+untouched.
 
-| key | before | after |
-|---|---|---|
-| Home | caret stayed at 13 | caret moved to 0 |
-| End | caret stayed at 13 | caret moved to 13 (the end) |
-| PageUp with caret at 4 | caret 4, text unchanged | caret 4, text unchanged |
-| PageDown with caret at 4 | caret 4, text unchanged | caret 4, text unchanged |
+## Task 4: the oracles and quick checks
 
-The text stayed "Meridian 1990" throughout, and the focus stayed in `#tin` after every key.
+- J16 run on after: 4 of 4 PASS (O1, O2, O3, O4). On before: 0 of 4.
+- J14 run on after: 4 of 4 PASS (O1, O2, O3, O5). O5 on J16's un-mended build: FAIL as shown above.
+- A1's quick oracles on after, as the A1 README and J16 ran them (`LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules`,
+  `--ready-start /home/claude/ready-start`, `--only O1,O2,O4,O5,O6,O8,O9,O10,O11`, leaving out the two week-long
+  runs O3 and O7): 9 of 9 PASS. O5 determinism lint passed.
+- The J16 and A1 READMEs name only their own run commands; the sparse copy has no `test/*.mjs`, so `npm test`
+  could not be run from it. J14 has no README in the repository.
 
-Then leave the talk (Esc), open the pause menu (Esc) and its Settings. The brightness slider behaves as on the
-title path: before, End moved the focus to Back and left the value at 1.00; after, End set the value to 1.40
-with the focus on the slider, Home set it to 0.70, PageUp raised 1.05 to 1.10, PageDown lowered it to 1.05.
-End then PageUp moved the panel focus from index 34 to index 23, in sight.
+## git diff --stat against origin/stage-1-build
 
-Before: FAIL (the text box's Home leaves the caret at 13; the slider's End leaves the focus off the slider).
-After: PASS.
+`git diff --cached --stat origin/stage-1-build` (this slice's staged files against the stage-1 base; includes
+J14's and J16's earlier oracles because the branch starts from J16's branch):
 
-## The button hit target (R14's F2 question)
+```
+ build/briefs/verify.md                  |   2 +-
+ lane/BASE-HANDOFF.md                    |  26 ++++++
+ lane/HANDOFF.md                         |  28 ++++++
+ lane/REPORT.md                          | 102 ++++++++++++++++++++++
+ lane/STATE.json                         |  25 ++++++
+ lane/TASKS.md                           |  10 +++
+ lane/drivers/check-css.mjs              |   5 ++
+ lane/drivers/lib.mjs                    |  75 ++++++++++++++++
+ lane/drivers/measure-settings.mjs       |  40 +++++++++
+ lane/drivers/measure-settings2.mjs      |  37 ++++++++
+ lane/drivers/measure-settings3.mjs      |  17 ++++
+ lane/drivers/measure-settings4.mjs      |  17 ++++
+ lane/drivers/measure-talk.mjs           |  43 +++++++++
+ lane/drivers/measure.mjs                |  33 +++++++
+ lane/drivers/phase.mjs                  |   7 ++
+ lane/drivers/settings-factor.mjs        |  17 ++++
+ lane/drivers/try-css.mjs                |  18 ++++
+ lane/drivers/try-talk.mjs               |  21 +++++
+ lane/frames/01-j14-talk-640.jpg         | Bin 0 -> 29645 bytes
+ lane/frames/02-j14-talk-1280.jpg        | Bin 0 -> 93409 bytes
+ src/index.html                          |  14 ++-
+ src/main.js                             |   9 +-
+ src/player.js                           |   9 +-
+ src/ui.js                               |  35 ++++++++
+ test/oracles/J14/lib.mjs                |  25 ++++++
+ test/oracles/J14/o1-title-fits.mjs      |  46 ++++++++++
+ test/oracles/J14/o2-talk-words.mjs      |  60 +++++++++++++
+ test/oracles/J14/o3-small-window.mjs    |  99 ++++++++++++++++++
+ test/oracles/J14/o5-page-keys.mjs       |  68 +++++++++++++++
+ test/oracles/J14/run.mjs                |  36 ++++++++
+ test/oracles/J16/README.md              |  26 ++++++
+ test/oracles/J16/lib.mjs                |  40 +++++++++
+ test/oracles/J16/measure-target.mjs     |  55 ++++++++++++
+ test/oracles/J16/o1-title-page-keys.mjs | 100 ++++++++++++++++++++++
+ test/oracles/J16/o2-play-page-keys.mjs  | 149 ++++++++++++++++++++++++++++++++
+ test/oracles/J16/o3-title-controls.mjs  |  89 +++++++++++++++++++
+ test/oracles/J16/o4-end-textarea.mjs    |  54 ++++++++++
+ test/oracles/J16/run.mjs                |  37 +++++++
+ 38 files changed, 1467 insertions(+), 7 deletions(-)
+```
 
-The house floor is `production/lane/design-proof/sources/a11y-pc.json` AX-028 (Game Accessibility Guidelines
-basic): "Menu targets are at least 44 px at 1080p and not packed together." Measured on the built title with
-`test/oracles/J16/measure-target.mjs` at 1280 wide:
-
-| window height | menu button height | width (smallest) | gap between buttons | meets 44 px |
-|---|---|---|---|---|
-| 720 | 41.2 px | 250 px | 4 px | no, 2.8 px short |
-| 800 | 41.2 px | 250 px | 4 px | no, 2.8 px short |
-| 900 | 51.2 px | 250 px | 8 px | yes |
-| 1080 | 51.2 px | 250 px | 8 px | yes |
-
-The 4 px vertical padding of J14's short-window block gives 24 px text at 1.3 line height plus 8 px padding and
-a border: 41.2 px tall, not the review's estimate of 36. Width and the 900 px window meet the floor; the short
-windows do not. This is a measured shortfall, not a new fault: meeting 44 px at 720 would make the title scroll
-(or need a further design change), and J14-O1 requires the title not to scroll at exactly 720. The number is
-reported for the verifier's decision.
-
-## Checks
-
-- J16 on the after build: PASS O1, O2. On the before build (8a52457a764c): FAIL O1, O2, for the reasons above.
-- J14 on the after build: PASS O1, O2, O3, O5. J14-O5 needed one test change because PageDown now lands on the
-  sensitivity slider, which keeps its own End; the test steps off an editable control with one ArrowDown before
-  its End/Home/PageUp checks. The mended behaviour it tests is unchanged; its full sequence passes (PageDown
-  moved the focus, End index 34 of 35, Home index 0, PageUp index 0).
-- A1 on the after build, as J14 ran it (`LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules`, `--ready-start
-  /home/claude/ready-start`): 11 of 11 PASS (O1, O2, O3, O4, O5, O6, O7, O8, O9, O10, O11); O5's determinism
-  lint reads "0 in 122 simulation files".
-- C5 on the after build, as J14 ran it: 6 of 8 PASS (O1, O2, O3, O4, O5, O7). O6 (the grey-day rubric) and O8
-  (cues under three colour-blind simulations) FAIL only on "judge owed": the records C5_VERDICTS and
-  C5_AX11_VERDICTS need a person's verdicts and do not exist in this container. Their own numbers are gathered
-  (O6: six keyframes a seed, near-black 0.0076 to 0.1545; O8: 40 frames, every cue listed), the same two as J14
-  reported on the mended and the pre-mend builds.
-
-## Files changed
-
-- `src/ui.js` (the guard helper and the panel's page-key check)
-- `src/main.js` (the title's page-key guard)
-- `src/player.js` (the in-play page-key guard)
-- `test/oracles/J16/lib.mjs`, `run.mjs`, `o1-title-page-keys.mjs`, `o2-play-page-keys.mjs`,
-  `measure-target.mjs` (new)
-- `test/oracles/J14/o5-page-keys.mjs` (steps off an editable control before its End/Home/PageUp checks)
+This slice's own changes: `src/ui.js` (the page-target skip), `test/oracles/J14/o5-page-keys.mjs` (restored to
+J14's text), `test/oracles/J16/lib.mjs` (key probe), `test/oracles/J16/o2-play-page-keys.mjs` (unprevented
+checks), `test/oracles/J16/o3-title-controls.mjs` and `o4-end-textarea.mjs` (new), `test/oracles/J16/run.mjs`
+(O3, O4 registered), `test/oracles/J16/README.md`, `lane/REPORT.md`, `lane/TASKS.md`.

@@ -8,7 +8,7 @@
 // the slider (the value stayed put and focus jumped to the last or first item).
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { distOf, openGame, report, guarded, HERE } from './lib.mjs';
+import { distOf, openGame, report, guarded, HERE, installKeyProbe, lastKey } from './lib.mjs';
 const SOURCE = 'R14 review F5; AX-06 page keys in panels; talk text box and slider native keys';
 const readText = (page) =>
   page.evaluate(() => {
@@ -72,16 +72,21 @@ await guarded('J16-O2 in-play page keys', SOURCE, async () => {
     const afterEnd = await press('End');
     await g.page.evaluate(() => document.getElementById('tin').setSelectionRange(4, 4));
     const at4 = await readText(g.page);
+    await installKeyProbe(g.page);
     const afterPageUp = await press('PageUp');
+    const puKey = await lastKey(g.page);
     const afterPageDown = await press('PageDown');
+    const pdKey = await lastKey(g.page);
     const textVal = 'Meridian 1990';
     const textOk =
       typed.value === textVal &&
       afterHome.onTin && afterHome.value === textVal && afterHome.selStart === 0 && afterHome.selEnd === 0 &&
       afterEnd.onTin && afterEnd.value === textVal && afterEnd.selStart === textVal.length && afterEnd.selEnd === textVal.length &&
       at4.selStart === 4 &&
-      afterPageUp.onTin && afterPageUp.value === textVal &&
-      afterPageDown.onTin && afterPageDown.value === textVal;
+      // J16b: the box keeps the keys themselves, so the game must not prevent them (the R15 review's point: an
+      // unprevented key and a prevented one looked the same through the caret alone)
+      afterPageUp.onTin && afterPageUp.value === textVal && puKey && puKey.code === 'PageUp' && !puKey.prevented &&
+      afterPageDown.onTin && afterPageDown.value === textVal && pdKey && pdKey.code === 'PageDown' && !pdKey.prevented;
     // leave the talk, open the pause menu and its Settings (the in-play panel path)
     await g.page.keyboard.press('Escape');
     await g.page.waitForTimeout(300);
@@ -126,8 +131,8 @@ await guarded('J16-O2 in-play page keys', SOURCE, async () => {
     report('J16-O2 in-play page keys', SOURCE, !!(textOk && sliderOk && navOk), {
       textBox: {
         typed, afterHome, afterEnd, at4,
-        PageUp: { onTin: afterPageUp.onTin, selStart: afterPageUp.selStart, selEnd: afterPageUp.selEnd },
-        PageDown: { onTin: afterPageDown.onTin, selStart: afterPageDown.selStart, selEnd: afterPageDown.selEnd },
+        PageUp: { onTin: afterPageUp.onTin, selStart: afterPageUp.selStart, selEnd: afterPageUp.selEnd, key: puKey },
+        PageDown: { onTin: afterPageDown.onTin, selStart: afterPageDown.selStart, selEnd: afterPageDown.selEnd, key: pdKey },
         ok: textOk,
       },
       slider: {

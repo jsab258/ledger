@@ -14,6 +14,8 @@ const dist = args[0] && !args[0].startsWith('--') ? args[0] : '';
 const ORACLES = [
   ['O1', 'o1-title-page-keys.mjs'],
   ['O2', 'o2-play-page-keys.mjs'],
+  ['O3', 'o3-title-controls.mjs'],
+  ['O4', 'o4-end-textarea.mjs'],
 ];
 const only = argOf('--only') ? argOf('--only').split(',') : null;
 const results = [];

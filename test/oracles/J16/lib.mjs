@@ -12,6 +12,21 @@ export async function openGame(dist, { seed = 1990, width = 1280, height = 720, 
   return a1Open(dist, { seed, width, height, launch, log: join(tmpdir(), `${tag}-${seed}-${width}x${height}.jsonl`) });
 }
 
+// J16b: records, for each page-key press, whether the game called preventDefault on it. The listener is added
+// after the game's own (both on window, bubble), so it runs after it and reads what the game did. Used to tell
+// "the control kept the key" from "the panel took it and the control happened to look unchanged".
+export async function installKeyProbe(page) {
+  await page.evaluate(() => {
+    window.__j16bKeys = [];
+    addEventListener('keydown', (e) => {
+      if (!['PageUp', 'PageDown', 'Home', 'End'].includes(e.code)) return;
+      setTimeout(() => window.__j16bKeys.push({ code: e.code, prevented: !!e.defaultPrevented }), 0);
+    });
+  });
+}
+export const lastKey = (page) =>
+  page.evaluate(() => (window.__j16bKeys && window.__j16bKeys.length ? window.__j16bKeys[window.__j16bKeys.length - 1] : null));
+
 // The rectangle of an element in the window, or null.
 export const rect = (page, selector) =>
   page.evaluate((sel) => {

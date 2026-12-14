@@ -1,28 +1,21 @@
 status: done
 
-What I did: J16 slice 1 guarded the F5 page keys. `ownsPageKeys` in src/ui.js is true for text boxes (every type
-but checkbox, radio, button, submit, reset and image), text areas, selects and editable content; src/main.js and
-src/player.js now return before preventDefault and uiKey when the target or active element owns Home, End, PageUp
-or PageDown, and the panel block in ui.js does the same. Checkboxes, radios and buttons still work the panel. I
-added test/oracles/J16 with two oracles: the title path (Settings slider and PageUp after End) and the in-play
-modal path (the talk's own-words box and the pause menu's Settings). J14-O5 steps off an editable control with
-one ArrowDown after PageDown, because PageDown now lands on the sensitivity slider, which keeps its own End.
-The title menu hit target is measured against the house floor: 41.2 px tall at 720 and 800, 2.8 px under the
-44 px floor, and 51.2 px at 900 and 1080; width 250 px and gaps 4 px at the short windows. That is reported, not
-changed, because meeting 44 px at 720 would make the title scroll and J14-O1 requires it not to.
+What I did: mended the panel's PageUp and PageDown target choice in src/ui.js so they skip controls that own
+the page keys (sliders, selects, text boxes, text areas, editable content); Home and End still take the first
+and last item. Restored J14-O5 to J14's own text (no ArrowDown step). Added the key-prevented probe to
+test/oracles/J16/lib.mjs, required the talk box's PageUp and PageDown to be unprevented in O2, and added O3
+(title path text box, text area and select) and O4 (real end-screen playtest text area). Updated run.mjs and
+the README.
 
-What is next: nothing for J16; the brief's done line is met and the branch can go to the verifier. C5-O6 and
-C5-O8 stay red in any container without the two judge records (C5_VERDICTS and C5_AX11_VERDICTS), as J14 found;
-their machine numbers are gathered.
+What is next: nothing for J16b; the brief's done line is met.
 
-Files that matter: lane/REPORT.md (the change, tests, before and after, the target measurement, all checks);
-src/ui.js, src/main.js, src/player.js (the guard); test/oracles/J16/lib.mjs, run.mjs, o1-title-page-keys.mjs,
-o2-play-page-keys.mjs, measure-target.mjs, README.md (new); test/oracles/J14/o5-page-keys.mjs (the one step off
-an editable control).
+Files that matter: lane/REPORT.md (one line per task, before and after runs, diff stat); src/ui.js;
+test/oracles/J14/o5-page-keys.mjs; test/oracles/J16/lib.mjs, o2-play-page-keys.mjs, o3-title-controls.mjs,
+o4-end-textarea.mjs, run.mjs, README.md.
 
-Checks I ran and their results: before build 8a52457a764c, after 5ab96a0545ce, both built with `node build.mjs
---out SCRATCH --ready-start /home/claude/ready-start`, exit 0. J16 on before FAIL O1 and O2; on after PASS O1 and
-O2 (title slider End: focus stayed on the slider, value 1.40; talk box Home: caret 13 to 0 with the text
-unchanged). J14 on after PASS O1, O2, O3, O5. A1 on after with LEDGER_NODE_MODULES=/home/claude/ready-start/
-node_modules: 11 of 11 PASS, O5 lint "0 in 122 simulation files". C5 on after: 6 of 8 PASS (O1, O2, O3, O4, O5,
-O7); O6 and O8 FAIL only on judge owed, the same two as J14.
+Checks I ran and their results: builds before 8a52457a764c (origin/flash-lane/J14), J16 un-mended 5ab96a0545ce
+and after 867723797b1a (this branch), all exit 0. J16 suite on before FAIL O1, O2, O3, O4; on after PASS all
+four. J14 suite on after PASS O1, O2, O3, O5; J14-O5 alone FAIL on 5ab96a0545ce (End and Home stuck on index 12)
+and PASS on 867723797b1a with no step added. A1 quick oracles on after (O1, O2, O4, O5, O6, O8, O9, O10, O11)
+9 of 9 PASS. Observation recorded in the report: Space is still prevented in a text area by the in-play key
+listener (not part of this brief, untouched).

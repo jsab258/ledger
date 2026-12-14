@@ -734,14 +734,20 @@ export function key(code) {
       if (code === 'PageDown' || code === 'PageUp' || code === 'Home' || code === 'End') {
         if (ownsPageKeys(document.activeElement)) return false; // the control keeps its own page keys (J16)
         const box = book.getBoundingClientRect();
+        // J16b: PageUp and PageDown move a page of the panel, never the focus into a control that keeps the next
+        // page key for itself (a slider, select, text box or text area: the review's PageDown onto the sensitivity
+        // slider then changed the setting instead of paging). Home and End still take the first and last item, as
+        // J14's O5 checks. With no such item the whole list stands.
+        const targets = code === 'PageDown' || code === 'PageUp' ? items.filter((el) => !ownsPageKeys(el)) : items;
+        const list = targets.length ? targets : items;
         let n = -1;
-        if (code === 'PageDown') n = items.findIndex((el) => el.getBoundingClientRect().bottom > box.bottom + 1);
+        if (code === 'PageDown') n = list.findIndex((el) => el.getBoundingClientRect().bottom > box.bottom + 1);
         else if (code === 'PageUp') {
-          for (let i = items.length - 1; i >= 0; i--) if (items[i].getBoundingClientRect().top < box.top - 1) { n = i; break; }
-        } else n = code === 'Home' ? 0 : items.length - 1;
-        if (n < 0) n = code === 'PageUp' ? 0 : items.length - 1;
-        items[n].focus();
-        if (items[n].scrollIntoView) items[n].scrollIntoView({ block: 'nearest' });
+          for (let i = list.length - 1; i >= 0; i--) if (list[i].getBoundingClientRect().top < box.top - 1) { n = i; break; }
+        } else n = code === 'Home' ? 0 : list.length - 1;
+        if (n < 0) n = code === 'PageUp' ? 0 : list.length - 1;
+        list[n].focus();
+        if (list[n].scrollIntoView) list[n].scrollIntoView({ block: 'nearest' });
         return true;
       }
       if ((code === 'Enter' || ((code === 'Space' || code === 'KeyE') && !typing)) && at >= 0) {
