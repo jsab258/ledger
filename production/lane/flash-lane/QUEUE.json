@@ -1155,6 +1155,42 @@
    "check_context": [
     "refs/remotes/origin/flash-lane/J18:lane/FIXES.md"
    ]
+  },
+  {
+   "id": "J16c",
+   "title": "The page keys finished with the advisor's ruling on Home",
+   "brief": "jobs/J16c-page-keys-home.md",
+   "base": "origin/flash-lane/J16b",
+   "after": [
+    "J16b"
+   ],
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J16b",
+    "flash-lane/J16b-C1",
+    "flash-lane/J16b-C2",
+    "flash-lane/J14"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "test"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/flash-lane/J16b-C2:lane/REVIEW.md"
+   ]
   }
  ],
  "review_slots": 4,
