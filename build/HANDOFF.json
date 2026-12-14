@@ -5,7 +5,7 @@
  "slice": 3,
  "run": "hb-20261214-2246-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-14T23:36+01:00",
+ "written": "2026-12-14T23:44+01:00",
  "status": "paused",
  "what_changed": [
   "The parked cars are now the driving study's car, as he asked. Each has a shaped body with a crease along its side, glass you can see through to seats and a steering wheel on the right, door mirrors, wipers, door lines, black rubbing strips, bumpers, wheel trims, lamp lenses and number plates you can read.",
@@ -13,7 +13,7 @@
   "The cars this attempt made before are gone. There is one car code, not two.",
   "The pale patch on the road under a car is gone. The road under a parked car is dry and dark.",
   "The paint has a shine and the glass reflects the street.",
-  "One machine check is still red. The far end of the street in the grey day reads 0.112 to 0.116 against a bar of 0.1156, and passed one time in six. The reading moves with where the rain streaks fall. The street alone, with no streaks, reads 0.110.",
+  "One machine check is still red. The far end of the street in the grey day reads 0.112 to 0.116 against a bar of 0.1156, and passed one time in six. The reading moves with where the rain streaks fall: they are placed by chance each time the game loads. With that mended on a test copy the reading is 0.1149 every time, just under the bar. The mend is not in the game yet.",
   "The far end's other line, which the verifier ruled on, now passes.",
   "Each car still needs its judge's verdict beside the study's own car. The builder cannot give it."
  ],
@@ -29,7 +29,7 @@
  "failing_oracles": [
   {
    "oracle": "C5b-O5",
-   "last_error": "build 34272f72761e, the grey day at Quay Street from the quay. Spread passes since the ruling on B-158: 0.1659 to 0.1675 of 0.1609. Structure, three runs by two seeds on this one build: 0.1126 and 0.1161; 0.1141 and 0.1139; 0.1123 and 0.1133, of 0.1156: one pass in six. The reading moves with the rain streaks' place, which rides the machine's clock (B-161); with no streaks drawn (a scratch copy) the street reads 0.1101, the same twice. Passing: bright structure 0.1682 of 0.1271; the band 0.18 (grey) and 0.15 (bright) from the sky, of 0.08."
+   "last_error": "build 34272f72761e, the grey day at Quay Street from the quay. Spread passes since the ruling on B-158: 0.1659 to 0.1675 of 0.1609. Structure, three runs by two seeds on this one build: 0.1126 and 0.1161; 0.1141 and 0.1139; 0.1123 and 0.1133, of 0.1156: one pass in six. The reading moves with the rain streaks' place from run to run (B-161, B-162); with no streaks drawn (a scratch copy) the street reads 0.1101, the same every time. With the streaks placed from a fixed seed and the picture's time from the game clock (a scratch copy, B-163) both seeds read 0.1149, twice: one record, 0.0007 under. Passing: bright structure 0.1682 of 0.1271; the band 0.18 (grey) and 0.15 (bright) from the sky, of 0.08."
   },
   {
    "oracle": "C5b-O3",
@@ -61,8 +61,8 @@
     "workaround_tried": "The ported cars did not move it (0.1120 to 0.1129 before and after, the stands tool). The street's own mirror in the wet ground was tried on a scratch copy (the game's existing mirror pass, F01's method): it changed nothing in the quay stand's picture, capped or not, so it is not wired right yet and says nothing of its worth. Weighed and left: a ground floor window on the gable (only its head would fall in the band); name plates and the bridge's lamp columns (drawn already, under a pixel there)."
    },
    {
-    "what": "C5b-O5's record cannot be the same twice: the rain's streaks ride the machine's clock even on the stepped clock (B-161).",
-    "workaround_tried": "Measured only: six readings on one build, and a scratch copy with no streaks that reads the same twice. Not mended this slice: the picture's time is main.js's, and a change there owes A1's and C5's runs again, which the clock did not leave."
+    "what": "C5b-O5's record cannot be the same twice yet: the rain's streaks fall in a different place each run, even on the stepped clock (B-161 to B-163).",
+    "workaround_tried": "Six readings on one build; a scratch copy with no streaks reads the same every time. A scratch trial that took main.js's picture time from the game clock when stepped still read 0.1142 then 0.1126 at seed 1990 and 0.1138 then 0.1148 at seed 20261207: that line alone is not the cause. With the streaks' places also taken from a fixed seed (effects.js mkRain uses Math.random on every load) both seeds read 0.1149 twice (B-163). Not mended in the game this slice: it owes A1's and C5's runs again."
    },
    {
     "what": "Cars cannot pass C5b-O3 from the builder's side alone: each needs a judge's record at its model hash, beside the study's own car.",
@@ -187,11 +187,13 @@
   "B-158",
   "B-159",
   "B-160",
-  "B-161"
+  "B-161",
+  "B-162",
+  "B-163"
  ],
  "minutes": 60.0,
  "faults": [],
- "next_action": "Attempt 2, slice 4 of 4, the last, resumes on stage-1-wip/C5b at this slice's last commit (build 34272f72761e). One machine line is red: C5b-O5's grey structure, 0.1123 to 0.1161 of 0.1156 over six readings, moving with the rain's streaks, which ride the machine's clock (B-161); the street alone reads 0.1101. First give the picture's time to the stepped clock so the oracle has one record, then earn about 0.006 in the picture honestly, or flag with B-161's numbers. Then on the last build, one browser at a time: C5b O1 to O6, C5's O1 to O5 and O7, A1's O2 and O10 alone. The cars are the driving study's car, ported (B-159, B-160): on build 34272f72761e C5b O1, O4 and O6 and A1 O2 and O10 pass, and C5's six pass on the build before it. The cars wait on their judge beside the study's own car.",
+ "next_action": "Attempt 2, slice 4 of 4, the last, resumes on stage-1-wip/C5b at this slice's last commit (build 34272f72761e). One machine line is red: C5b-O5's grey structure, 0.1123 to 0.1161 of 0.1156 over six readings, moving from run to run with the rain's streaks (B-161, B-162); the street alone reads 0.1101. First mend the record as B-163 found it: effects.js mkRain places the streaks by Math.random on every load; with a fixed seed there and the picture's time from the game clock when stepped, a scratch copy reads 0.1149 at both seeds twice, one record, 0.0007 under. Then earn the rest in the picture honestly, or flag with B-161 to B-163's numbers. Then on the last build, one browser at a time: C5b O1 to O6, C5's O1 to O5 and O7, A1's O2 and O10 alone. The cars are the driving study's car, ported (B-159, B-160): on build 34272f72761e C5b O1, O4 and O6 and A1 O2 and O10 pass, and C5's six pass on the build before it. The cars wait on their judge beside the study's own car.",
  "working_note": {
   "built": [
    "Attempt 2 slice 3. The last commit's build is 34272f72761e. To build: git show HEAD:build.mjs > build.mjs (it is outside the sparse set; same bytes, never stage it), then LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node build.mjs --out DIST. Times alone: stands grey 30 s, both 60 s; cars tool 40 s; C5b O5 90 s; C5b's set 5 min; A1 O2 O10 5 min; C5's six 16 min.",
@@ -199,7 +201,7 @@
    "carBody's order: shell (paint, dark, flat, glass), bumpers, four wheels, the dry patch, lamp lenses (bucket bright), plates, grille slats, mirrors, mud flaps, tail pipe, aerial, wipers (B.bar along the glass), then inside: tub, fascia, seats, a van's bulkhead or a bench and shelf, door cards, the wheel on the right (study x below 0). Buckets: paint, trim, glass, bright, wheel, plateF, plateR.",
    "Car materials (maptown.js, at the parkCars call): paintOn(map) is MeshPhysical with the study's clear coat, one a livery sheet; wheel(map); glass; fadeGlass and fadePaint use fadeGlassByNight. Glass and paint take M.streetGlass.envMap once the cube is taken. A car is scaled whole by its model's length over the style's (B.at's last argument).",
    "The dry patch (B-160): one matt quad in trim, 12 mm up, inside the sills. It stops the sky's mirror under a car. The glow came from the wet ground mirroring U.uWaterSky everywhere, and the contact shadow fades on lit pixels by its own rule.",
-   "C5b-O5 on build 34272f72761e: grey spread passes (0.1659 to 0.1675 of 0.1609). Grey structure, six readings: 0.1126, 0.1161, 0.1141, 0.1139, 0.1123, 0.1133 of 0.1156. It moves with the rain's streaks (B-161). With no streaks (scratch: uAmt 0 in effects.js where it is set from w.rain) the band reads 0.1101 and spread 0.1668, the same twice.",
+   "C5b-O5 on build 34272f72761e: grey spread passes (0.166 of 0.1609). Grey structure, six readings: 0.1126, 0.1161, 0.1141, 0.1139, 0.1123, 0.1133 of 0.1156. With no streaks (scratch: the rain's uAmt 0 in effects.js) the band reads 0.1101 each time. Scratch too: mkRain's places from a fixed seed and main.js time = G.t * 2 when stepped: 0.1149 at both seeds, twice (B-163).",
    "The band as 8 px blocks (34 by 12): the flat places are the gable (70 blocks near 0.14, one sash), the sky top right (40 near 0.60) and the road's far ramp (20 near 0.58). The ramp is the quay road from 130 to 250 m, not the bridge: the bridge is 8 rows. One lone block moved by d adds 8d to the sum; the bar wants the sum up by 2.5 (0.0055 by 455 blocks).",
    "The mirror trial (scratch only): effects.js renderReflection already draws a mirror pass each frame on medium and high (reflRT, U.tRefl, U.uReflMat) and grime.js WET_LIGHT_F does not sample it. A patch that samples it changed nothing at the quay stand, capped or not: start from uReflOn and the projected point. The pass mirrors camera, not drawnCam; the ground is two-sided (hide it in the pass).",
    "Scratch copies go outside the repository (the keeper checkpoints the copy's tree every 10 minutes): copy src, data and build.mjs, link harness and content, and write the ten font files from git (data/letters-and-print.json world_faces), or the lettering faults and the quay stand's picture comes out black.",
@@ -207,15 +209,15 @@
    "Data habits: data/tune.json is guarded, never stage it. look.json and street-dress.json are json.dumps(indent=1, ensure_ascii=False) plus a newline. A committed DECISIONS line cannot be changed (B-160 corrects B-159 on the vans). A data src string is in the bundle: changing one changes the build id."
   ],
   "next": [
-   "First: the rain on the stepped clock. main.js adds dt to time on each drawn frame and hands it to frame(dt, time) (effects.js sets U.uTime); lookAfterSteps and the stepped path call frame(0, t). Give the picture a time counted from steps when the clock is stepped, then run C5b O5 twice: one record. A1's O2 and O10 and C5's six are owed after any change in main.js.",
-   "Then the grey structure, honestly: about 0.006 over the street's own 0.1101, so it does not lean on the rain. Not tried: chimney smoke at the terrace's stacks (F01 has it), rain stains down a gable end (F01's gable has them; render's stains are B-150's), the street's mirror once it works. If no honest way is found, flag the line with B-161's numbers. Never re-tone (B-137).",
+   "First: one record for O5 (B-163). effects.js mkRain places the streaks with Math.random on every load: take them from a fixed seed. main.js loop: time = stepped ? G.t * 2 : time + dt (2 s a game minute). A scratch copy then read 0.1149 at both seeds twice, 0.0007 under. A1's two and C5's six are owed after it. The bright structure still moved once (0.1682, 0.1671): not chased.",
+   "Then the grey structure, honestly: 0.0007 short once the record is one (0.1149); aim 0.003 over. The street alone, no streaks, is 0.1101. Not tried: chimney smoke at the terrace's stacks, rain stains down a gable end (F01's gable has them; render's stains are B-150's), the street's mirror once it works. If no honest way is found, flag with B-161 to B-163's numbers. Never re-tone (B-137).",
    "On the last build, both seeds, one browser at a time: C5b O1 to O6, C5's O1 to O5 and O7, A1 O2 and O10 alone (nothing else running during A1-O2: it is a timing).",
    "A4-O4 and A4a-O1 read mesh boxes (the cars add meshes in the roads; two water meshes and smaller ground meshes since B-156). On build 34272f72761e: A4-O4 (the camera never inside): exit 0 (pass); A4a-O1 (places on plots): exit 0 (pass).",
    "The cars for their judge: CAR.md's close-ups (front and rear corners, both weathers) beside production/previews/look-quay-run-car/quay-run-car-own-*.jpg. Known shortfalls: no beads of rain on the glass, no car's picture in the wet road, lamps dull in rain, grille slats thin, the estate and van unseen in the game's own data. Check with test/builder/c5b_cars.mjs.",
    "Tell the verifier: every car's model hash is new with the port, so each owes a fresh record in C5B_VERDICTS; a class that fails comes off by car_classes_on_street and the step goes on.",
    "Untouched this slice, as slice 2 listed them: lettering (8 A boards, 37 sign props with no words), render (B-150), the brick tile at 1,024 px, the Old Basin's quay walls, a second shadow box, smoke and gulls, clay chimney pots, cloud drift.",
    "Read first what no slice of this attempt has: SALTLINE-CODE-NOTE 2.5 (wet ground) and 2.6 (textures), F01's HANDOFF.md whole, N09-13 on cars.",
-   "Tell the verifier of B-127 to B-129, B-137, B-138 and B-140 to B-161."
+   "Tell the verifier of B-127 to B-129, B-137, B-138 and B-140 to B-163."
   ],
   "files": [
    "src/render/parkedcars.js: the study's car ported: Geo, topAt, widthAt, ringAt, shell, bumper, wheel, wheelTex, liveryOf, carBody, hashOf, parkCars",
@@ -223,7 +225,7 @@
    "src/render/towncars.js: the car list the look reports (not touched)",
    "src/render/dress.js: dressStreet: the far road (bucket farroad), far plots, the beyond list, moorings, far lamp columns, the bridge's parapets and piers; sinkFar",
    "src/render/grime.js: grimed(mat, row); WET_COLOUR_F and WET_LIGHT_F (the wet ground mirrors uWaterSky; the mirror pass is not sampled)",
-   "src/render/effects.js: frame(dt, t) sets U.uTime; renderReflection (the mirror pass, drawn and unused by the map town's ground); QUAL (refl 0, 0.4, 0.5); the rain's uAmt; MIRROR_HOR; drawnCam",
+   "src/render/effects.js: frame(dt, t) sets U.uTime; renderReflection (the mirror pass, drawn and unused by the map town's ground); QUAL (refl 0, 0.4, 0.5); mkRain (Math.random) and uAmt; drawnCam",
    "src/render/contact.js: the contact shadow (it fades on lit pixels: why the sky's mirror showed under a car)",
    "src/render/dressbuilder.js: class Dresser (bucket, v, idx, quad, box, cyl, tube, bar, at with scale, piece, geometries)",
    "src/render/core.js: canvas, tex, textTex; U (tRefl, uReflMat, uReflOn, uWaterSky, uTime); the old ground's GROUND_APPLY shows how the mirror was sampled",
@@ -242,7 +244,7 @@
    "test/builder/c5b_what_is_there.mjs: what a pixel of a stand is (DIST STAND x,y ...)",
    "test/oracles/C5b/o5-far-street-not-haze.mjs (read only): the band and its bars (grey spread 0.1609, structure 0.1156); o3: the cars' checks and CAR_TRIS_MIN",
    "test/oracles/A1/o2-tick-budget.mjs (read only): a timing; run alone",
-   "build/DECISIONS.md: B-159 (the port), B-160 (the dry patch, the clear coat, a correction), B-161 (the rain's clock and O5's record)"
+   "build/DECISIONS.md: B-159 (the port), B-160 (the dry patch, the clear coat, a correction), B-161 to B-163 (O5's record and the rain's streaks)"
   ],
   "tests_ran": [
    {
@@ -284,6 +286,14 @@
    {
     "test": "the stands tool, grey, on scratch copies with no rain streaks drawn, with and without the mirror patch",
     "result": "band structure 0.1101 and spread 0.1668 every time (three runs without, two with): the street alone, and a mirror patch that does nothing there yet."
+   },
+   {
+    "test": "node test/oracles/C5b/run.mjs DIST --only O5 twice on a scratch copy whose main.js takes the picture's time from the game clock when stepped",
+    "result": "grey structure 0.1142 and 0.1138, then 0.1126 and 0.1148: still not one record. Bright structure 0.1671 and 0.1682, the same both times."
+   },
+   {
+    "test": "the same twice on a scratch copy that also places the rain's streaks from a fixed seed (effects.js mkRain)",
+    "result": "grey spread 0.1651 and structure 0.1149 at both seeds, both runs: one record, 0.0007 under the bar. Bright structure 0.1671 and 0.1682, then 0.1671 and 0.1671."
    },
    {
     "test": "LEDGER_NODE_MODULES=... node harness/numbers.mjs; node harness/determinism_lint.mjs; node harness/dead_rules.mjs --src src --modules ... (the committed source)",
