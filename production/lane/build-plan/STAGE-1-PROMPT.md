@@ -467,7 +467,7 @@ Routes: all.
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: L6 WI-P03 7.9 R09 R19 7.18 verb:boot 7.10.
 Reads: 7.11 6.2.1 R08.
-Proves: N05 branches 1 and 2 whole (the constable branches, with the fail-forward lines, leads and Open lines); branch 6 (the missed meeting) is proved at C32 where Sheila's message is built (3.5.8; ONE-SHOT S09's message), or at C34 with N05's whole story.
+Proves: N05 branches 1 and 2 whole (the constable branches, with the fail-forward lines, leads and Open lines); branch 6 is proved at C32 (the missed meeting), where Sheila's message is built (3.5.8; ONE-SHOT S09's message).
 Finish: each failure costs something said in words and opens a person, a route or a lead within a game day, written in Open; nothing ends; by the clumsy bot, then keys.
 Routes: all.
 
@@ -525,7 +525,7 @@ Builds: N02 L8 3.4.2.
 Reads: R20 3.6.8; data/verbs.json, data/fares.json.
 Proves: N02 whole.
 Finish: N02 whole: its six steps and seven acts once by pad alone (offer with a sum, rumour with a third person, promise, claim, lie, threat and bluff), step 5's parcel under the coat and lie to the constable included (3.4.2 moved from C23 to C22), then the same by keyboard, with sums and third persons included; the typed path reads every act as at most one act (R20).
-Sweep (C22 item 2, advisor's answer): the full core-verb pad sweep is proved at C34; every core verb once by pad alone, sums and third persons included (the full sweep, R20's typed path alongside).
+Sweep (C22 item 2, advisor's answer): the full core-verb pad sweep is not proved here; it is proved at C34; every core verb once by pad alone, sums and third persons included (the full sweep, R20's typed path alongside).
 Routes: S R.
 
 ### C23 The day shift
@@ -533,7 +533,7 @@ Routes: S R.
 Builds: S07 1.2.11 RT2-19 FIT-F20 CLK-02 7.14 INV-25 verb:ring.
 Reads: 3.4.1 1.2.7 1.5.2; data/fares.json.
 Proves: S07.
-Finish: S07 whole twice: fares with something going on (every fare after the first carries one wrinkle: FIT-F20 and data/fares.json; S07's old "about half" is replaced), the runner, the horn; ringing the office: Frank rings 960 418 (data/places.json line 3300) from the phone box phone_landing (data/places.json lines 2049 to 2072: name "the phone box by the landing" line 2050, label "the Quay, by the landing" line 2062, landmark "the red box by the landing shelter" line 2063; the other two boxes are phone_parade line 2075 and phone_dock_gate line 2101), if the advisor confirms the box is in the light form, and whoever is there by schedule answers in a line (COVERAGE-1.csv lines 107 and 373; RT2-19 light form, stage 1).
+Finish: S07 whole twice: fares with something going on (every fare after the first carries one wrinkle: FIT-F20 and data/fares.json; S07's old "about half" is replaced), the runner, the horn; ringing the office: Frank rings 960 418 (data/places.json line 3300) from the phone box phone_landing (data/places.json lines 2049 to 2072: name "the phone box by the landing" line 2050, label "the Quay, by the landing" line 2062, landmark "the red box by the landing shelter" line 2063; the other two boxes are phone_parade line 2075 and phone_dock_gate line 2101), and whoever is there by schedule answers in a line (COVERAGE-1.csv lines 107 and 373; RT2-19 light form, stage 1).
 Routes: H P S R.
 
 ### C24 Lee's £15 three ways
