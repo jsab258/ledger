@@ -1,0 +1,16 @@
+{
+ "id": "J21-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1455",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". The pre-read is useful, but several mends are design decisions, rest on unsourced or invented facts, or reverse the authority order, so a fix round must correct them before the build takes the file "
+ }
+}
