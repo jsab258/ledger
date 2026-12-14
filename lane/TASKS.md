@@ -18,3 +18,12 @@
 13. [x] Act on NOTE 11: C13 item 2 dropped and kept as an unnumbered note; 7-minute cycle checked in data/police.json open_points ("about 2.3 beat cycles of 7 real minutes" in a 960 s night).
 14. [x] Recount the table and check by script and grep: C7b 3/1/2, C8 2/0/2, C8b 2/0/2, C9 2/1/1, C10 2/0/2, C11 1/0/1, C12 2/1/1, C13 1/0/1, C14 2/1/1, all 17/4/13; mends plus questions equal problems in every row.
 15. [x] Rewrite lane/HANDOFF.md with only checks actually run in this copy, commit both files.
+
+## Slice 3 (fix round 2 after Claude's check 2)
+
+16. [x] Check 2 MUST 1: reword the C13 NOTE so it does not contain the phrase "under either clock", then grep lane/FIXES.md for it (expect 0 matches).
+17. [x] Check 2 MUST 2: C14 item 1 scope the mend to "where the catch ends in custody" and state RT2-22's no-arrest case carries no custody time, adjusting the Problem and Why.
+18. [x] Check 2 MUST 3: C13 item 1 reword Problem and Recommended so the 120 s second-constable check is the one needing 10 m; oracle reads 240 s single and 120 s with the second.
+19. [x] Check 2 NOTEs 4 and 5: drop "(94p at night after the quarter)" from C8 item 1 Evidence; change "28 rounded" to "the earlier rounded figure was 28" in C9 item 2.
+20. [x] Check 2 NOTE 6: C12 item 1 mend ends with "."; builder's Reads adds only "src/game/sim/", with the verifier running A2's O3 in its scratch tree.
+21. [x] Run checks by script and grep (counts, phrase absent, punctuation, quotes present in STAGE-1-PROMPT and blueprint), update FIXES.md header and closing section, rewrite lane/HANDOFF.md without the branch-commit trust claim, commit.

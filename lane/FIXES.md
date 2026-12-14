@@ -1,7 +1,7 @@
 # J21: the plans of C7b to C14, pre-read and mends proposed
 
-Written 14 December 2026 by the Flash lane (job J21, slice 1; mended in slice 2 after Claude's check 1), from a
-read of stage-1-build at commit 1d5e825b4
+Written 14 December 2026 by the Flash lane (job J21, slice 1; mended in slice 2 after Claude's check 1 and in
+slice 3 after check 2), from a read of stage-1-build at commit 1d5e825b4
 (the working copy starts from stage-1-build's head). Nothing in this file changes a plan, a part, data or a test.
 Every mend is a proposal quoted against the words it replaces, with the file and the step. Every question is for
 the advisor, with a recommendation marked. Only real problems are kept: no new features, no design decisions.
@@ -145,8 +145,8 @@ ruling of 24 Nov, R11, replacing the old 80p plus distance) at the real late-199
 plus 80p a mile". Its follow-up: "a fare's price is the board's, by the ride's miles at the tariff (fares.json)".
 data/fares.json rules.pay: "60p flag fall plus 80p a mile, a quarter more after 22:00 and on Sunday" and the rides
 carry no price field (keys are id, n, from, to, wrinkle, when, lines, src, line_slots, scene_ride, fitted_from,
-lines_src). map.json's road crossing is 548 m (GD-01): 0.34 mile at 80p is 27p, plus 60p is 87p (94p at night
-after the quarter). S02's and S04's scene money (£2.80 in S04: "A fare (£2.80 from his own pocket)") sits in the
+lines_src). map.json's road crossing is 548 m (GD-01): 0.34 mile at 80p is 27p, plus 60p is 87p. S02's and S04's
+scene money (£2.80 in S04: "A fare (£2.80 from his own pocket)") sits in the
 £2.50 to £3.50 band, not the tariff.
 
 **Question for the advisor (recommended option first).** The prompt's order of authority (STAGE-1-PROMPT heading 3,
@@ -295,7 +295,7 @@ data/tune.json numbers: key "clock.dark_real_min_per_day", value 29.3, unit "min
 with:
 
 > and the dark part about 29.3 of them (data/tune.json clock.dark_real_min_per_day, the light-weather.json mean
-> on the 120 s clock; 28 rounded; his ruling of 24 Nov)
+> on the 120 s clock; the earlier rounded figure was 28; his ruling of 24 Nov)
 
 **Why.** Numbers live only in data files with one owner; tune.json's 29.3 is the row C9's dusk check reads, and
 the blueprint text is the derived copy that must agree with it.
@@ -433,10 +433,12 @@ production/specs outside the builder's sparse copy (passed in a scratch tree).
 with:
 
 > the bridge names the one owner of each fact; the double police owner gone; the goldens unchanged (rerun A2's O3
-> test/oracles/A2/o3-town-goldens.mjs, which holds the town's files and the C# table byte for byte and runs
-> one-sim's own checks against the C# rows); the same week twice;
+> test/oracles/A2/o3-town-goldens.mjs, run by the verifier in its scratch tree, which holds the town's files and
+> the C# table byte for byte and runs one-sim's own checks against the C# rows); the same week twice.
 
-and in C12 Reads, after "build/CODEBASE-MAP.md", add "test/oracles/A2/o3-town-goldens.mjs; src/game/sim/".
+and in C12 Reads, after "build/CODEBASE-MAP.md", add "src/game/sim/". A2's O3 test is not added to the builder's
+Reads; as build/STATE.json records, it needs files kept outside the builder's sparse copy, so the verifier runs it
+in its scratch tree.
 
 **Why.** C12 edits the bridge (src/game/sim/one-sim-bridge.mjs's ownership lines), so the regression that proves
 the town and its goldens untouched is A2-O3; 9.3's C#-Core harnesses belong to the C#/Unreal port, not the
@@ -476,12 +478,14 @@ N05 branch 1. Finish: "the constable walks his beat by routine, challenges on wh
 Frank is searched and loses the envelope; a lead opens." Routes: all. All Builds ids resolve at C13;
 data/police.json holds beat_constable, shift_roster, search_rules, custody and memory_and_description.
 
-### 1. FIT-G5's Mickey's-door gap fails 120 s by 2 s unless a sight rule is chosen (question for the advisor)
+### 1. FIT-G5's Mickey's-door gap fails the 120 s second-constable check by 2 s unless a sight rule is chosen (question for the advisor)
 
 **Problem.** C13 builds FIT-G5, whose beat check (Mickey's door in sight at least every 4 real minutes, i.e.
-240 s; the other gaps 2 and 4 minutes) has an open point in data/police.json: the door passes the 120 s line
-only with a chosen sight rule of 10 m; with 6 m the gap is 122 s against 120. An oracle cannot fix the sight
-distance on its own.
+240 s, the yards' lane and the landing every 7.5; with the street on edge a second constable walks half a cycle
+behind and the gaps become 2 and 4 minutes, i.e. 120 s and 240 s) has an open point in data/police.json: at 6 m
+the gap at Mickey's door is 122 s, which passes the 240 s single-constable check but fails the 120 s
+second-constable check by 2 s; the door passes the 120 s line only with a chosen sight rule of 10 m. An oracle
+cannot fix the sight distance on its own.
 
 **Evidence.** data/police.json open_points[0]: "FIT-G5 on edge for Mickey's door passes only with a chosen sight
 rule: the door counts as in sight within 10 m of Quay Street's foot on the quay road. With 6 m the gap is 122 s
@@ -491,15 +495,18 @@ walks half a cycle behind and the gaps become 2 and 4."
 
 **Question for the advisor (recommended option first).** Does the 10 m sight rule become the chosen value?
 - Recommended: yes: record "door_in_sight_m": 10 in data/police.json beat_constable (moving the open point to a
-  chosen row with its note), because the open point states it is the figure at which the beat's own 4-minute
-  check passes; the oracle reads the row and checks every gap against 240 s (120 s with the second constable).
-- Alternative: keep 6 m and accept Mickey's door's gap at 122 s (the beat line becomes "at least every 125 s"
-  for that door), which changes FIT-G5's wording and is the advisor's call.
+  chosen row with its note), because 10 m is the sight distance at which the 120 s second-constable check passes
+  (at 6 m the gap is 122 s); the single-constable 240 s check passes at either 6 m or 10 m. The oracle reads the
+  row and checks every gap against 240 s for the single constable and 120 s with the second constable.
+- Alternative: keep 6 m and accept that Mickey's door's gap of 122 s fails the 120 s second-constable check
+  (the beat line becomes "at least every 125 s" for that door), which changes FIT-G5's wording and is the
+  advisor's call.
 
-NOTE (not a problem; dropped after check 1): FIT-G5 says the beat cycle is "about 7 real minutes under either
-clock". STAGE-1-PROMPT heading 3 says a stale clock figure of 60 or 45 seconds a game hour reads 120 with no
-decision line, so "either clock" does not block the oracle; the 7-minute cycle is consistent with the 120 s hour
-in data (a night of 960 real seconds is "about 2.3 beat cycles of 7 real minutes", data/police.json open_points).
+NOTE (not a problem; dropped after check 1): FIT-G5 says the beat cycle is "about 7 real minutes" whichever of
+the two clocks is used. STAGE-1-PROMPT heading 3 says a stale clock figure of 60 or 45 seconds a game hour reads
+120 with no decision line, so the phrase does not block the oracle; the 7-minute cycle is consistent with the
+120 s hour in data (a night of 960 real seconds is "about 2.3 beat cycles of 7 real minutes", data/police.json
+open_points).
 No problem kept.
 
 ---
@@ -519,7 +526,9 @@ part says control is taken away in a chase or search (1.5.1, 1.5.4 and DP5-C01: 
 search run live). The only data row with an under-2-real-minute figure is custody: data/police.json custody says
 the hours pass as skipped time, "under 2 real minutes of play", with play_real_s_at_most 120. The search after a
 lost chase is a different measure, 30 to 120 real s (search_rules.after_a_lost_chase, DP5-C03), and RT2-22 says a
-caught man with nothing found is not arrested, so "control back" cannot be read as the search ending.
+caught man with nothing found is not arrested, so "control back" cannot be read as the search ending. Where the
+catch ends with nothing found and no cause beyond running, RT2-22 makes it no arrest (name taken and a word), so
+there is no custody in that case either and the Finish's "control back" phrase covers a case no row measures.
 
 **Evidence.** BLUEPRINT-01-hands.md 1.5.1: "There is no timer. It is lost once the constable has not seen Frank
 for 7 s, or the gap is over 70 m while he is out of sight ... After losing him the constable searches the
@@ -538,13 +547,15 @@ play_real_s_at_most 120. BLUEPRINT-01 RT2-22: "Found nothing and no cause beyond
 
 with:
 
-> time in custody passes as skipped time, under 2 real minutes of play (data/police.json custody;
-> play_real_s_at_most 120).
+> where the catch ends in custody, time in custody passes as skipped time, under 2 real minutes of play
+> (data/police.json custody; play_real_s_at_most 120).
 
 **Why.** The only under-2-real-minute figure in the parts or data is custody's own row (data/police.json custody:
-"the hours pass as skipped time, under 2 real minutes of play"); the Finish should quote that row and not an
-unmeasured phrase. The search after a lost chase keeps its own 30 to 120 real s band (data/police.json
-search_rules, DP5-C03) and the 4-minute chase ceiling stays DP5-C01's check.
+"the hours pass as skipped time, under 2 real minutes of play"), so the mend scopes the Finish's time claim to
+the catch that ends in custody and quotes that row rather than an unmeasured phrase. RT2-22's catch with nothing
+found and no cause beyond running is not an arrest (name taken and a word), carries no custody and is outside the
+mend's scope. The search after a lost chase keeps its own 30 to 120 real s band (data/police.json search_rules,
+DP5-C03) and the 4-minute chase ceiling stays DP5-C01's check.
 
 ### 2. 1.5.2's Standard says "none yet", while its own How it works and Test give speeds, rules and the band (question for the advisor)
 
@@ -585,3 +596,13 @@ became advisor questions, the authority order of the 24 Nov fare ruling was put 
 dropped, C10's Data line cites only S02's card with the scenes-file question left open, C11's data/tools/ item was
 checked by reading G18 and 1.6.10 in full, C14's "control back" was tied to custody's row and 1.5.2 became a
 question with the DP5-C02 band, and the counts were recounted.
+
+## What slice 3 took
+
+Claude's check 2 of the slice 2 hand-off was acted on: the C13 NOTE was reworded so the phrase the hand-off's
+grep said was absent is absent; C14 item 1 scopes its mend to the catch that ends in custody and states RT2-22's
+no-arrest case carries no custody; C13 item 1 says the 120 s second-constable check is the one that needs 10 m
+(the 240 s single-constable check passes at 6 m too); C8 item 1 drops the unsourced night figure; C9 item 2 says
+"the earlier rounded figure was 28"; C12 item 1 ends its Finish mend with a full stop and keeps only
+"src/game/sim/" in the builder's Reads, with the verifier running A2's O3 in its scratch tree. The counts are
+unchanged: 17 problems, 4 mends, 13 questions.
