@@ -1,0 +1,16 @@
+{
+ "id": "J20-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1502",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": earlier MUSTs 1 to 6 are fixed and the counts add up, but finding 1 is one unmeasurable clause that a short fix round can mend before the advisor applies the mends to STAGE-1-PROMPT.md."
+ }
+}
