@@ -1,0 +1,16 @@
+{
+ "id": "J20-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1507",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": "(no MUST finding): the advisor can take lane/FIXES.md in, though the four NOTEs are worth a quick tidy first."
+ }
+}
