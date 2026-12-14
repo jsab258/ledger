@@ -1,0 +1,17 @@
+{
+ "id": "J27-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1923",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": one MUST, a C22 mend that item 3 says cannot be met at C22, needs a one-clause fix round before the advisor takes the file.",
+  "escalated": true
+ }
+}
