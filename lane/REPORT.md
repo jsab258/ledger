@@ -105,7 +105,7 @@ Made 14 December 2026 by the Flash lane (job J17, slice 2 of at most 2: fix roun
  production/lane/build-plan/STAGE-1-PROMPT.md       | 11 ++--
  src/door.js                                        | 30 ++++++++-
  src/main.js                                        |  2 +
- 18 files changed, 331 insertions(+), 14 deletions(-)
+ 18 files changed, 332 insertions(+), 14 deletions(-)
 ```
 
 The J15 work below this slice accounts for `build/briefs/verify.md`, `data/sounds.json`, `COVERAGE-1.csv`,
