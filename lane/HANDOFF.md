@@ -1,0 +1,6 @@
+status: done
+
+What I did: wrote every mend FIXES.md proposes for B5, B6, B7, B8, B8b, B8c and B9 into the stage 1 prompt, COVERAGE-1.csv, the step table's shares and hours, the named blueprint parts, data/schemas.json and data/verbs.json, taking the advisor's recommended options for every question. Added B2's one door-check Finish sentence from J17-C3 notes 1 to 3.
+What is next: the advisor can take this branch into the build; B1 and B3 did not get the grime and wet-row clause from B9 item 3 because the brief bars touching steps outside B2 and B5 to B9, so that clause may be added when the build takes the work in.
+Files that matter: production/lane/build-plan/STAGE-1-PROMPT.md, production/lane/build-plan/COVERAGE-1.csv, production/lane/build-plan/BUILD-METHOD.md, production/lane/blueprint/BLUEPRINT-06-interface.md, production/lane/blueprint/BLUEPRINT-01-hands.md, production/lane/blueprint/combat/COMBAT-SYSTEM.md, production/lane/blueprint/combat/COVER-PENETRATION-2026-12.md, data/schemas.json, data/verbs.json, lane/REPORT.md.
+Checks and results: data validator 0 failures in 290 files (0 of 9687 records without src); every replaced old string found exactly once; JSON parses; no sound ids, recipes, levels or extra data rows added.
