@@ -1,0 +1,17 @@
+{
+ "id": "J21-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1507",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". One unsourced and probably wrong figure in C13 item 1 needs a short fix round, then the build can take lane/FIXES.md in.",
+  "escalated": true
+ }
+}
