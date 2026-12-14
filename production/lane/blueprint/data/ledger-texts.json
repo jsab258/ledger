@@ -5723,7 +5723,7 @@
     "lost_line (the constable keeps the envelope) rests on NEW-STORIES N05 and BLUEPRINT-02 WI-P03, not on the scenes. HEADERS L03 has him hand the carbon back at the cost of time: that is more_lines 'stopped'. The keeper's paths envelope_seized and envelope_handed_back carry both.",
     "late_line names one o'clock because scene 03's header and HEADERS L03 do. Nobody tells Frank the hour in scenes 02 or 03.",
     "Place values changed with the words: lift is rank_mickeys (was landing_shelter), drop is ferry_landing (was metcalfes). Step wear is new. The quay wall where Ron waits has no map id, so the envelope going back to Ron (more_lines 'to_ron') is a line and not a step.",
-    "jobs/envelope_landing.json still pays 2000 pence to the tin and has a step for the cut. Scene 03 and ECONOMY-PASS-2026-12 pay nothing.",
+    "jobs/envelope_landing.json pays nothing to the tin and its hand-over returns the envelope empty (2.9.1; ECONOMY-PASS-2026-12 4b).",
     "kept_words 'next': 'Right. Wednesday, same again.' becomes Friday when the scene first plays on the Wednesday (scene 03, Variants).",
     "If Ron never finds him (scene 02), nothing is written that night: Frank has been told nothing. The ask comes again on Wednesday.",
     "kept_words are night one's, as scene 03 has them. On the Wednesday the man's already-held lines in lines/story.json (story.L03) are said in their place, and the Ledger keeps what is said."

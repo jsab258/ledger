@@ -78,7 +78,7 @@ His rulings that bind the build:
 - Decision 40: only DS Ellis, Alison Sedman and Ada Vane may ask about Frank's past.
 - Talk (24, 25 Sep): unprompted speech is written ahead; a person says only what the simulation knows; the AI notice before the first talk.
 - Q8: no voice cast without his yes. Voices, the radio's content and music come only from his PC.
-- D04, D11, D17, D18, D19, D22, D26, D32, D35, decisions 48 to 51 (BLUEPRINT-12's tables): as answered there, at the steps listing them.
+- D04, D11, D17, D18, D19, D22, D26, D35, decisions 48 to 51 (BLUEPRINT-12's tables): as answered there, at the steps listing them.
 
 Build rules:
 - Numbers only in data files, each with its src. One owner per fact.
@@ -467,7 +467,7 @@ Routes: all.
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: L6 WI-P03 7.9 R09 R19 7.18 verb:boot 7.10.
 Reads: 7.11 6.2.1 R08.
-Proves: N05 branch 6; its constable branches whole.
+Proves: N05 branches 1 and 2 whole (the constable branches, with the fail-forward lines, leads and Open lines); branch 6 is proved at C32 (the missed meeting), where Sheila's message is built (3.5.8; ONE-SHOT S09's message).
 Finish: each failure costs something said in words and opens a person, a route or a lead within a game day, written in Open; nothing ends; by the clumsy bot, then keys.
 Routes: all.
 
@@ -476,7 +476,7 @@ Routes: all.
 Builds: S05 1.1.8 1.6.7 3.5.1 4.3.4 GD-03 CLK-04 7.17 INV-17 G14 G25 GV5 SM-08 verb:vault verb:drop verb:give-thing.
 Reads: 2.6.1 1.4.1 1.4.2 2.2.3; data/jobs/envelope_landing.json.
 Proves: S05, SM-08.
-Finish: S05 whole by each way twice; SM-08 on at least 9 of 10 seeds. From C7 (LOOK-FIRST-1): the yard, the lane behind the warehouses and the landing readable at night along S05's dark way, the 5 m disc round Frank above 0.05.
+Finish: S05 whole by each way twice, with the hand-over leaving the envelope empty and adding nothing to the tin (2.9.1; ECONOMY-PASS-2026-12 4b; S05's old "the cut comes back" reads as the empty envelope coming back); SM-08 on at least 9 of 10 seeds. From C7 (LOOK-FIRST-1): the yard, the lane behind the warehouses and the landing readable at night along S05's dark way, the 5 m disc round Frank above 0.05.
 Routes: all.
 
 ### C17 The debt book
@@ -484,7 +484,7 @@ Routes: all.
 Builds: L4 WI-P09 2.8.1 2.8.2 RT-07 3.5.2 4.3.5 INV-18 G04 R14 economy/ECONOMY-DESIGN-2026-11-26.md economy/PRICES-WAGES-1990.md verb:knock.
 Reads: FOUNDATION B.8; R10; data/jobs/, ledger-texts.json, obligations.json.
 Proves: S03's debt lines.
-Finish: the debt book reads as written; each debt an obligation between named people, changed only by a stated act; prices from each business's own board in data.
+Finish: the debt book reads as written; each debt an obligation between named people, changed only by a stated act or a party's condition (FOUNDATION B.8 line 434; R14); prices from each business's own board are stage 2 (G20, RANKING line 79; ECONOMY-PASS-2026-12 line 76).
 Routes: H P S R. Records: the ledger of obligations (G04); save bump.
 
 ### C18 Fronting up
@@ -492,7 +492,7 @@ Routes: H P S R. Records: the ledger of obligations (G04); save bump.
 Builds: S03 1.4.7 1.6.4 2.5.3 G08 GV1.
 Reads: FOUNDATION B.2; 2.8.1 2.8.2 3.5.2; data/ties.json.
 Proves: S03 whole.
-Finish: S03 whole on its three branches twice; who gathers and who steps in comes from the ties.
+Finish: S03 whole on its three branches twice; the tie rows carry kinds, strength and compat (G08's build shape), including the debtors' ties S03 reads (G08 line 98: stage 1 (S03 debtors' ties)); S03 reads the five debtors' rows in data/ties.json (Darren Milner, Wayne Harrison, Lee Drewery, Julie Kettlewell, Dennis Iveson) only as fixed rows by kind, not formed in play, each carrying kind, sub, strength and compat (G08 build shape line 98; M5-15 line 287: rows by kind and by hiring, not forming); after the shove near people look and one gathers and drifts back (S03; 2.5.3); only the step-in and pull-apart proof moves to C25, where S08's fight first plays (G08 follow-up line 97: stage 1 (S08)).
 Routes: H P S R. Records: ties (G08); save bump.
 
 ### C19 It comes back
@@ -508,7 +508,7 @@ Routes: H P S R. Records: the memory store with its seven slots, and the town's 
 Builds: S06 N01 2.7.3 RT-17 SM-04 verb:enter 2.11.4 6.2.7.
 Reads: 6.2.4 2.7.1 2.7.2 2.7.7 R10.
 Proves: N01, S06, SM-04; N05 branch 4.
-Finish: N01's four branches and S06 whole twice; the count under one real minute; tin and book move by the sum Sheila spoke; the Money page in three lines; SM-04 on 9 of 10 seeds, something coming back in the first 30 real minutes.
+Finish: N01's four branches and S06 whole twice; the count under one real minute; tin and book move by the sum Sheila spoke (2.7.3: £10 a day plus 40% of the drivers' fares and 80% of Frank's own since the last count; S06's old "80% of the fares" reads with this); the Money page in three lines; SM-04 on at least 9 of 10 seeds, with something coming back in the first 30 real minutes in every seed counted as a pass (FINISH-1 items 3 and 4). The oracle states which pushed-wash case its seed reaches.
 Routes: H P S R.
 
 ### C21 Every act on suggested lines
@@ -521,18 +521,19 @@ Routes: P S R.
 
 ### C22 Every act by pad and typed
 1.7; 0.9 to 1.4 h; volume, Fable or Opus.
-Builds: N02 L8.
-Reads: R20 3.6.8; data/verbs.json.
+Builds: N02 L8 3.4.2.
+Reads: R20 3.6.8; data/verbs.json, data/fares.json.
 Proves: N02 whole.
-Finish: every core verb once by pad alone, sums and third persons included; the typed path reads every act as at most one act.
+Finish: N02 whole: its six steps and seven acts once by pad alone (offer with a sum, rumour with a third person, promise, claim, lie, threat and bluff), step 5's parcel under the coat and lie to the constable included (3.4.2 moved from C23 to C22), then the same by keyboard, with sums and third persons included; the typed path reads every act as at most one act (R20).
+Sweep (C22 item 2, advisor's answer): the full core-verb pad sweep is not proved here; it is proved at C34. R20's typed path is proved here, in the Finish above.
 Routes: S R.
 
 ### C23 The day shift
 1.7; 0.9 to 1.4 h; volume, Fable or Opus.
-Builds: S07 1.2.11 RT2-19 3.4.2 FIT-F20 CLK-02 7.14 INV-25 verb:ring.
+Builds: S07 1.2.11 RT2-19 FIT-F20 CLK-02 7.14 INV-25 verb:ring.
 Reads: 3.4.1 1.2.7 1.5.2; data/fares.json.
 Proves: S07.
-Finish: S07 whole twice: fares with something going on, the runner, the horn, ringing the office.
+Finish: S07 whole twice: fares with something going on (every fare after the first carries one wrinkle: FIT-F20 and data/fares.json; S07's old "about half" is replaced), the runner, the horn; ringing the office: Frank rings 960 418 (data/places.json line 3300) from the phone box phone_landing (data/places.json lines 2049 to 2072: name "the phone box by the landing" line 2050, label "the Quay, by the landing" line 2062, landmark "the red box by the landing shelter" line 2063; the other two boxes are phone_parade line 2075 and phone_dock_gate line 2101), and whoever is there by schedule answers in a line (the RT2-19 row and the INV-25 row in COVERAGE-1.csv; RT2-19 light form, stage 1).
 Routes: H P S R.
 
 ### C24 Lee's £15 three ways
@@ -540,7 +541,8 @@ Routes: H P S R.
 Builds: G05 R04.
 Reads: G25 G02 R09 2.8.1 3.5.6; data/jobs/debt_lee.json.
 Proves: N03's talk and cunning routes.
-Finish: each route settles Lee's £15 and leaves its own traces; watchers read only what they could see.
+Finish: each of the two routes proved here, talk and cunning, moves Lee's £15, in part or whole as N03 allows, and leaves its own traces; watchers read only what they could see; the force route is proved at C26 (N03 whole).
+Before C24 opens (C24 item 2, advisor's answer): the story lane adds the hook fact and its holder rows (who holds it, strength, the lines) and updates data/jobs/debt_lee.json with the tagged collect keys (force; terms talker; the hook talker/cunning key; Ron collects ghost; Stathers pays schemer), the evening place for collect, and the leads[] entries.
 Routes: all.
 
 ### C25 The first fight in the town
@@ -562,7 +564,7 @@ Routes: all.
 ### C27 Searching a downed man
 1.6; 0.9 to 1.4 h; first, Fable.
 Builds: N04 CS-33 1.6.2 WI-P05 R05 R11 verb:search.
-Reads: G13 R10 CS-17; data/tools/.
+Reads: G13 R10 CS-17; data/role-kits.json (owed by the people pass).
 Proves: N04.
 Finish: a downed man is searched within the search's scope; held facts are found; the robbery is a deed watchers read.
 Routes: all.
@@ -572,7 +574,7 @@ Routes: all.
 Builds: 2.1.2 2.1.3 2.1.4 3.2.3 3.6.4 GD-02 CLK-05 D11 INV-03 INV-10 INV-11.
 Reads: 2.1.1 2.1.5 FIT-G9; data/routines.json, crowd.json.
 Proves: S09's evening lines.
-Finish: people counted on the street every game hour, in rain and dry, inside FIT-G9's band as at C1.
+Finish: people counted in one screen() frame at Quay Street's parade front (data/crowd.json zone z_parade_quay_street), sampled each game hour, inside that hour band's frame_min to frame_max when dry and inside half of it in rain (as at C1).
 Routes: all.
 
 ### C29 Happenings
@@ -585,7 +587,7 @@ Routes: all.
 
 ### C30 A side story
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
-Builds: 3.3 GD-05 D32 INV-15.
+Builds: 3.3 GD-05 INV-15.
 Reads: 3.5.7 G22; data/side-stories/.
 Proves: S09's side-story lines.
 Finish: one ruled side story plays and ends in a change to what someone knows or says. As adopted on 7 Dec (FINISH-1 section 10): D03 with its four endings, the yard as a job with a wage among them, each reachable on all three arms; D25 not chosen until the watchman's routine and van are in data; D01 never in week one.
@@ -618,7 +620,7 @@ Routes: H N S R.
 ### C34 The counter lift and the coat slot
 1.6; 0.9 to 1.4 h; first, Fable.
 Builds: N05 N06 1.6.13 GV-02 G28 SM-01.
-Reads: 1.6.9 G13; data/tools/.
+Reads: 1.6.9 G13; data/role-kits.json (owed by the people pass).
 Proves: N06, SM-01; N05 branch 5, then N05 whole.
 Finish: N06 whole by pad on three seeds; SM-01 played, never set, on at least 9 of 10 seeds; N05 re-run whole.
 Routes: H N S R.
@@ -628,7 +630,7 @@ Routes: H N S R.
 Builds: S37 S38 S39 S40 S41 OUT-01 OUT-02 OUT-03 OUT-04 OUT-05 OUT-06 OUT-07 OUT-08 OUT-09 OUT-10 OUT-11 OUT-12 OUT-13 CS-OUT.
 Reads: 7.9 6.1.1 7.12; data/content-words.json.
 Proves: S37 to S41.
-Finish: the five guards hold over every story, twice; never five real minutes with nothing new.
+Finish: the five guards hold over every story, twice; never five real minutes with nothing new outside a skip or a wait the player chose (FINISH-1.md item 2, S41).
 Routes: none.
 
 ### D2 The first-hour bars
@@ -636,7 +638,7 @@ Routes: none.
 Builds: CLK-01.
 Reads: 7.1 G28; FINISH-1.md item 4.
 Proves: the 7.1 bars.
-Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 real second of play, logs every 7.1 bar inside its limit; the lint finds no unreachable scene time.
+Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 real second of play, logs the seven bars of FINISH-1.md item 4 at its thresholds (control within 1.5 real minutes of New game, a verb with the hands within 3 real minutes, a choice and a deed within 20 real minutes, never 60 real seconds without a choice or control, something new every 3 real minutes, 13 distinct activities by real minute 30, a deed said to his face by real minute 30), each inside its limit; the other three 7.1 bars are logged as reported figures; the lint finds no unreachable scene time.
 Routes: none.
 
 ### D3 Replay and hand-off
