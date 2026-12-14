@@ -1,7 +1,7 @@
 # J28: the plans of C25 to D3, mended before they are built
 
-Written 14 December 2026 by the Flash lane (job J28, slice 1), from a read of stage-1-build's tree in this
-worktree. Nothing in this file changes a plan, a part, data or a test. Every mend below is a proposal, quoted
+Written 14 December 2026 by the Flash lane (job J28, slice 1), revised in slice 2 after Claude's check 1.
+From a read of stage-1-build's tree in this worktree. Nothing in this file changes a plan, a part, data or a test. Every mend below is a proposal, quoted
 against the words it replaces, with its file and step. Every question is for the advisor, with a recommendation
 marked; where a mend would need a design or scope decision it is a question instead.
 
@@ -32,9 +32,9 @@ by an oracle.
 | C33 The quiet routes | 0 | 0 | 0 | 0 |
 | C34 The counter lift and the coat slot | 0 | 0 | 0 | 0 |
 | D1 The guards over every story | 1 | 1 | 0 | 0 |
-| D2 The first-hour bars | 3 | 1 | 2 | 0 |
+| D2 The first-hour bars | 2 | 0 | 2 | 0 |
 | D3 Replay and hand-off | 0 | 0 | 0 | 0 |
-| All thirteen | 10 | 5 | 5 | 0 |
+| All thirteen | 9 | 4 | 5 | 0 |
 
 One rule: each numbered problem is counted once, as a mend when its answer is exact replacement text or a named
 test or data change, and as a question when it needs the advisor's decision. In every row mends plus questions
@@ -106,10 +106,12 @@ downed-person and belt-kit times, and data/verbs.json's search row already carri
 Standard can leave them unset and still claim the Standard met.
 
 **Evidence.** BLUEPRINT-01-hands.md line 949 (1.6.2 How it works): "Search times are a drawer 2 s, a desk 4 s, a
-wardrobe 5 s ... Searching makes noise (a drawer about 2 m, a forced cupboard about 10 m at night)". CS-33
-Standard (BLUEPRINT-01-hands.md line 552): "searching takes about 4 s (6 s for the belt kit)". data/verbs.json,
-verb `search`, preconditions: "times by container (drawer 2 s, desk 4 s, wardrobe 5 s, person 4 s, constable's
-belt 6 s)".
+wardrobe 5 s ... Searching makes noise (a drawer about 2 m, a forced cupboard about 10 m at night); in a dark
+room it takes twice as long without a torch." The torch section's Standard (BLUEPRINT-01-hands.md line 1045)
+repeats it: "In the same dark room, a search with the torch takes the table time and without it twice that".
+CS-33 Standard (BLUEPRINT-01-hands.md line 552): "searching takes about 4 s (6 s for the belt kit)".
+data/verbs.json, verb `search`, preconditions: "times by container (drawer 2 s, desk 4 s, wardrobe 5 s, person
+4 s, constable's belt 6 s)".
 
 Mend, in production/lane/blueprint/BLUEPRINT-01-hands.md line 950 (1.6.2 Standard), replace:
 
@@ -119,10 +121,11 @@ with:
 
 > search times and noise (data/verbs.json search; CS-33): drawer 2 s, desk 4 s, wardrobe 5 s, a downed person
 > about 4 s and a constable's belt kit about 6 s; a drawer heard about 2 m, a forced cupboard about 10 m at
-> night; twice as long in a dark room without a torch.
+> night; in a dark room a search takes twice as long without a torch.
 
 **Why.** The numbers are already set in the same part and in verbs.json; the Standard contradicts them and
-cannot be checked as written.
+cannot be checked as written. The twice-as-long rule without a torch is 1.6.2 How it works itself
+(BLUEPRINT-01-hands.md line 949) and the torch Standard (line 1045), so it needs no new number.
 
 ### 2. Neither C27 nor C34 has a data file to read: `data/tools/` holds only map scripts, and the role-kit data N04 needs is not in data/
 
@@ -138,12 +141,16 @@ NEW-STORIES.md N04 under DESIGN GAP ("carried inventories by role ... owed by th
 DESIGN GAP) and line 16 ("carried inventories by role ... are owed by the people pass"); BLUEPRINT-02-town.md's
 N04 system pass ("A role kit (role-kits.json, B.1's record) lists tracked kinds on the person ...").
 
-**Question for the advisor (recommended: replace the Reads line).** Point C27's and C34's Reads at the role-kit
-and item data once it exists (the name the blueprint uses is data/role-kits.json), or confirm the builder writes
-the role kits as first values at C27. Proposed replacement Reads line at C27 (and the same token at C34):
+**Question for the advisor (recommended: replace the Reads line).** data/tools/ may have been meant as the
+place A3 builds data/tools/ (validators and map scripts: build_map.py, check_map.py, make_schemas.py,
+render_map.py, render_paper_map.py, validate_data.py), which a builder might read to write new data against
+the schemas; if so, say so and leave the line. Otherwise point C27's and C34's Reads at the role-kit data once
+it exists (the name the blueprint uses is data/role-kits.json), or confirm that the builder writes the role
+kits as first values at C27; that is an inventory decision for the advisor, because N04's Must happen line
+names Lee's items and the builder's "never add a story fact" rule may forbid inventing them. Proposed
+replacement Reads line at C27 (and the same token at C34), if data/tools/ is replaced:
 
-> Reads: G13 R10 CS-17; data/role-kits.json (owed by the people pass; until it is in data, C27 writes Lee's kit
-> as builder's first values from N04's Must happen line).
+> Reads: G13 R10 CS-17; data/role-kits.json (owed by the people pass).
 
 **Why.** A Reads line naming a directory that holds no game data cannot be met or refused; the missing role
 kits are a design-record gap the blueprint already names, so choosing their home is the advisor's call.
@@ -178,8 +185,7 @@ with:
 
 > people counted in one screen() frame at Quay Street's parade front (data/crowd.json zone
 > z_parade_quay_street), sampled each game hour, inside that hour band's frame_min to frame_max when dry and
-> inside half of it in rain (as at C1), and the same seed in dry, drizzle and rain gives the same counts each
-> time (2.1.4).
+> inside half of it in rain (as at C1).
 
 **Why.** The same measure must name the same field as C1 (one home per fact); FIT-G9's stretch band and
 crowd.json's frame band differ by 8 to 10 people at busy hours, so the present wording cannot be measured.
@@ -235,7 +241,10 @@ not yet carded"); FINISH-1.md line 255 ("The side stories stage 1 can offer are 
 
 **Question for the advisor (recommended: drop D32 from C30 Builds).** Remove D32 from C30's Builds line (leave
 it as a design decision for a later stage or a story-lane card), or have the story lane card it and add it to
-FINISH-1.md section 10. If dropped:
+FINISH-1.md section 10. Dropping it from Builds also needs COVERAGE-1.csv line 325 (D32, built_in_step C30)
+changed to a later stage or none, which the builder cannot do (STAGE-1-PROMPT line 87 bars builders from
+editing COVERAGE-1.csv); and STAGE-1-PROMPT line 81 (heading 2, binding rules) still lists D32 among the
+decisions "as answered there, at the steps listing them", so that line needs the same change. If dropped:
 
 > Builds: 3.3 GD-05 INV-15.
 
@@ -317,51 +326,41 @@ legitimate chosen skips and waits.
 The block: STAGE-1-PROMPT lines 634 to 640. CLK-01 is homed at D2; Reads 7.1 (C4), G28 (C34) and
 FINISH-1.md item 4 exist.
 
-### 1. "every 7.1 bar" names two different bar lists
+### 1. "every 7.1 bar" names two different bar lists and two control limits, and the three extra bars need the advisor's yes or no
 
 **Problem.** D2 Finish says the run "logs every 7.1 bar inside its limit". BLUEPRINT-07-shape.md 7.1 How it
 works gives ten bars, while FINISH-1.md item 4's table gives seven (it drops "under 5% watched", "every scene
 skippable and 60 s at most" and "a search, lost fight or arrest each under 2 min", and adds nothing) and 7.18
-EX-02's pass list gives the same seven. An oracle cannot tell which list is meant.
+EX-02's pass list gives the same seven. An oracle cannot tell which list is meant, and whether D2's log must
+include the other three is undecided. The control limit also differs: FINISH-1.md item 4 says "within 1.5 real
+minutes of New game", while 7.1 says "control within 1.5 min (here 20 s)".
 
 **Evidence.** BLUEPRINT-07-shape.md line 20 (7.1 How it works: "Bars (all kept): control within 1.5 min (here
 20 s), a verb with the hands within 3, a choice and a deed within 20, no 60 s without a choice or control,
 under 5% watched, every scene skippable and 60 s at most, something new every 3 min, 13 distinct activities by
 minute 30, a deed said to his face by minute 30, a search, lost fight or arrest each under 2 min");
-FINISH-1.md item 4's table (Control, A verb with the hands, A choice and a deed, No stretch without a choice or
-control, Something new, Distinct activities, A deed said to his face); BLUEPRINT-07-shape.md line 464 (EX-02
-lists the same seven).
+FINISH-1.md item 4's table: Control "within 1.5 real minutes of New game", A verb with the hands "within 3 real
+minutes", A choice and a deed "within 20 real minutes", No stretch without a choice or control "never 60 real
+seconds", Something new "every 3 real minutes", Distinct activities "13 by real minute 30", A deed said to his
+face "by real minute 30"; BLUEPRINT-07-shape.md line 464 (EX-02 lists the same seven).
 
-Mend, in production/lane/build-plan/STAGE-1-PROMPT.md line 639 (D2 Finish), replace:
+**Question for the advisor (recommended: keep FINISH-1.md item 4's seven as D2's pass list, log the other
+three as reported figures, and check control against FINISH-1.md item 4's own limit of 1.5 real minutes of New
+game, with 20 s as the measured time here).** If the three 7.1 bars are also pass/fail bars, 7.1 and FINISH-1.md
+item 4 must be brought into line first; otherwise D2's oracle checks only the seven. If the advisor chooses
+FINISH-1.md item 4's seven, replace "logs every 7.1 bar inside its limit" in production/lane/build-plan/STAGE-1-PROMPT.md
+line 639 (D2 Finish) with:
 
-> logs every 7.1 bar inside its limit
-
-with:
-
-> logs the seven bars of FINISH-1.md item 4 (control within 1.5 real minutes, a verb with the hands within 3,
-> a choice and a deed within 20, never 60 real seconds without a choice or control, something new every 3 real
-> minutes, 13 distinct activities by real minute 30, a deed said to his face by real minute 30) each inside its
-> limit
+> logs the seven bars of FINISH-1.md item 4 at its thresholds (control within 1.5 real minutes of New game, a
+> verb with the hands within 3 real minutes, a choice and a deed within 20 real minutes, never 60 real seconds
+> without a choice or control, something new every 3 real minutes, 13 distinct activities by real minute 30, a
+> deed said to his face by real minute 30), each inside its limit
 
 **Why.** FINISH-1.md item 4 is the judging plan's own table and is cited by the block; naming it gives the
-oracle one list instead of two.
+oracle one list instead of two. Adding bars to a check or dropping them is a threshold choice with two homes in
+conflict, so the advisor owns it.
 
-### 2. The three 7.1 bars outside FINISH-1 item 4 need the advisor's yes or no
-
-**Problem.** 7.1's own bar list also includes "under 5% watched", "every scene skippable and 60 s at most" and
-"a search, lost fight or arrest each under 2 min", none in FINISH-1 item 4's table (the source the prompt
-cites). Whether D2's log must include them is undecided.
-
-**Evidence.** As item 1: BLUEPRINT-07-shape.md line 20 against FINISH-1.md item 4's table.
-
-**Question for the advisor (recommended: keep FINISH-1 item 4's seven as D2's pass list and log the other three
-as reported figures).** If the three are also pass/fail bars, 7.1 and FINISH-1.md item 4 must be brought into
-line first; otherwise D2's oracle checks only the seven.
-
-**Why.** Adding bars to a check or dropping them is a threshold choice with two homes in conflict; the advisor
-owns it.
-
-### 3. CLK-01 says the start hour is not stated, which the lint and the first-hour log both need
+### 2. CLK-01 says the start hour is not stated, which the lint and the first-hour log both need
 
 **Problem.** D2 Finish requires "the lint finds no unreachable scene time", and FINISH-1.md item 4 defines the
 lint as "no clock time named in an authored scene or card is unreachable at 120 real seconds a game hour from
