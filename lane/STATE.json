@@ -1,0 +1,16 @@
+{
+ "id": "J32-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-2252",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": "(no MUST finding). The sweep and entries can go to the advisor to take into `EARLIER-WORK.json` and the C9 to C20 blocks, with the notes above tidied first."
+ }
+}
