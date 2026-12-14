@@ -31,6 +31,12 @@ export const U = {
   uWinLevel: { value: 0 },
   uShopLit: { value: new THREE.Vector3(0, 0, 0) },
   uNight: { value: 0 },
+  // C5b: what the harbour mirrors (away from the sun, toward it), the sun's flat bearing in the world, and the most
+  // the sun's own highlight may add (data/look.json look.glare_cap); set each frame by effects.js
+  uWaterSky: { value: new THREE.Vector3(0.4, 0.42, 0.44) },
+  uWaterSun: { value: new THREE.Vector3(0.4, 0.42, 0.44) },
+  uSunFlat: { value: new THREE.Vector2(0, 1) },
+  uGlareCap: { value: 1 },
 };
 const LAMP_PARS = `
 uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
@@ -206,7 +212,10 @@ export function noiseTex() {
 // reliefGain (the map town, with courseMm): the tile also carries its relief as texture.userData.normal, a normal map
 // from a height picture drawn with the bricks (faces high, joints low). 5.12.5: the baker's height and normal map,
 // done on the tile's own canvas until the baker bakes it on the graphics card.
-export function brickTex(kind, courseMm, reliefGain) {
+// tones (C5b, LOOK-F01-TEX): the bricks' own tones from data/look.json (look.colour.brick_*, the Hook sheet's), as
+// { mortar, bricks: [...], jitter } in hex; without it the old prototype's table stands. The draws taken from the
+// seeded source are the same either way.
+export function brickTex(kind, courseMm, reliefGain, tones) {
   const S = 512,
     c = canvas(S, S),
     x = c.getContext('2d');
@@ -227,6 +236,11 @@ export function brickTex(kind, courseMm, reliefGain) {
       red: ['#4a3a32', ['#8e4533', '#7a3c2e', '#96523c', '#693a2e', '#844a38', '#55362e']],
       yellow: ['#4a4336', ['#8a7650', '#7a6846', '#6d5d42', '#5a4f3c']],
     }[kind] || null;
+  if (tones && P) {
+    P[0] = tones.mortar;
+    P[1] = tones.bricks;
+  }
+  const stray = tones ? tones.jitter : 0.3;
   if (kind === 'stone') {
     x.fillStyle = '#4b4840';
     x.fillRect(0, 0, S, S);
@@ -260,11 +274,11 @@ export function brickTex(kind, courseMm, reliefGain) {
   for (let r = 0; r < rows; r++)
     for (let i = -1; i < 11; i++) {
       const bx = i * bw + (r % 2 ? bw / 2 : 0);
-      x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], 0.3);
+      x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], stray);
       x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       if (hx) hx.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       if (rr() < 0.12) {
-        x.fillStyle = 'rgba(0,0,0,0.3)';
+        x.fillStyle = tones ? 'rgba(0,0,0,0.16)' : 'rgba(0,0,0,0.3)';
         x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       }
     }
@@ -293,7 +307,9 @@ export function slateTex() {
   speckle(x, S, 300, 0.25, '120,140,90');
   return tex(c);
 }
-export function groundTex(kind) {
+// tones (C5b): for the flags, their own tones from data/look.json (look.colour.paving_*, the Hook sheet's), as
+// { joint, flags: [...], jitter } in hex, each flag's tone by its place in the tile (no draw is taken for it).
+export function groundTex(kind, tones) {
   const S = 512,
     c = canvas(S, S),
     x = c.getContext('2d'),
@@ -318,13 +334,13 @@ export function groundTex(kind) {
     return { map: tex(c), normalMap: normalFrom(h, 1.2) };
   }
   if (kind === 'flags') {
-    x.fillStyle = '#34322e';
+    x.fillStyle = tones ? tones.joint : '#34322e';
     x.fillRect(0, 0, S, S);
     for (let r = 0; r < 3; r++)
       for (let i = -1; i < 3; i++) {
         const bx = i * 256 + (r % 2 ? 128 : 0),
           by = (r * S) / 3;
-        x.fillStyle = jit('#5f5d57', 0.2);
+        x.fillStyle = tones ? jit(tones.flags[(r * 5 + (i + 1) * 3) % tones.flags.length], tones.jitter) : jit('#5f5d57', 0.2);
         x.fillRect(bx + 2, by + 2, 252, S / 3 - 4);
         hx.fillStyle = '#909090';
         hx.fillRect(bx + 3, by + 3, 250, S / 3 - 6);

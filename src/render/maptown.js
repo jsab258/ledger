@@ -8,7 +8,7 @@
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
-import { lookNum } from './look.js';
+import { lookNum, lookHex, lookTones } from './look.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
@@ -108,6 +108,8 @@ function put(parent, geos, material, name) {
   const g = list.length === 1 ? list[0] : mergeGeometries(list, false);
   const m = new THREE.Mesh(g, material);
   m.name = name || '';
+  // C5b (LOOK-F01-SUN): every solid piece casts and takes the sun's shadow; see-through layers do neither
+  m.castShadow = m.receiveShadow = !material.transparent;
   parent.add(m);
   return m;
 }
@@ -334,9 +336,17 @@ export function buildMapTown(scene, offset, renderer) {
   const texed = new Map();
   const texMat = (key, make, o = {}, row = 'default') => texed.get(key) || (texed.set(key, grimed(new THREE.MeshLambertMaterial(Object.assign({ map: make() }, o)), row)), texed.get(key));
   // the ground tiles come with the normal maps their makers already draw (joints and aggregate), unused here until now
-  const GT = { asphalt: groundTex('asphalt'), flags: groundTex('flags'), setts: groundTex('setts') };
+  // C5b (LOOK-F01-TEX; 5.10: the Hook sheet governs palette): brick and flags are drawn from the tones of
+  // data/look.json (look.colour.*), never from colours written here
+  const STRAY = lookNum('look.colour.jitter');
+  const bricks = (name, mortar) => ({ mortar: lookHex(mortar), bricks: lookTones(name), jitter: STRAY[0] });
+  const GT = { asphalt: groundTex('asphalt'), flags: groundTex('flags', { joint: lookHex('look.colour.paving_joint_rgb'), flags: lookTones('paving'), jitter: STRAY[1] }), setts: groundTex('setts') };
   const M = {
-    brick: { soot: relief(brickTex('soot', COURSE_MM, RELIEF[0])), red: relief(brickTex('red', COURSE_MM, RELIEF[0])), yellow: relief(brickTex('yellow', COURSE_MM, RELIEF[0])) },
+    brick: {
+      soot: relief(brickTex('soot', COURSE_MM, RELIEF[0], bricks('brick_soot', 'look.colour.mortar_soot_rgb'))),
+      red: relief(brickTex('red', COURSE_MM, RELIEF[0], bricks('brick_red', 'look.colour.mortar_rgb'))),
+      yellow: relief(brickTex('yellow', COURSE_MM, RELIEF[0], bricks('brick_buff', 'look.colour.mortar_rgb'))),
+    },
     stone: relief(brickTex('stone', COURSE_MM, RELIEF[0])),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
     asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
@@ -359,6 +369,30 @@ export function buildMapTown(scene, offset, renderer) {
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
 
+  // C5b: each surface's kind, for the kinds view (effects.js drawKinds; test/oracles/C5b/README.md)
+  for (const k in M.brick) M.brick[k].userData.kind = 'brick';
+  M.asphalt.userData.kind = 'asphalt';
+  M.flags.userData.kind = 'paving';
+  M.setts.userData.kind = 'setts';
+  M.water.userData.kind = 'water';
+  // C5b (LOOK-F01-POST, the sea; the sun glare fault of F01's judging): the harbour mirrors the sky by the angle it
+  // is seen at, the slate of the departing rain away from the sun and the bright side toward it, and the sun's own
+  // highlight on it is held under a cap so the glare reads as glare and never as a blown white
+  M.water.onBeforeCompile = (sh) => {
+    for (const k of ['uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap']) sh.uniforms[k] = U[k];
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap;')
+      .replace(
+        '#include <opaque_fragment>',
+        `{ vec3 wV = normalize(vViewPosition); float wF = 0.02 + 0.98 * pow(1.0 - max(dot(normal, wV), 0.0), 5.0);
+          vec3 wR = inverseTransformDirection(reflect(-wV, normal), viewMatrix);
+          float wT = clamp(dot(normalize(wR.xz + vec2(1e-5)), uSunFlat) * 0.5 + 0.5, 0.0, 1.0);
+          outgoingLight = (totalDiffuse + totalEmissiveRadiance) * (1.0 - wF) + mix(uWaterSky, uWaterSun, wT * wT * wT) * wF + min(totalSpecular, vec3(uGlareCap)); }
+        #include <opaque_fragment>`,
+      );
+  };
+  M.water.customProgramCacheKey = () => 'harbour';
+
   // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
   const road = (id) => MAP.roads.find((r) => r.id === id);
   const QS = road('quay_street');
@@ -366,7 +400,8 @@ export function buildMapTown(scene, offset, renderer) {
   const qsTop = QS.pts[QS.pts.length - 1][1], qsTopZ = QS.z[QS.z.length - 1];
   const hill = (y) => (y <= qsY0 + qsLen ? clamp((y - qsY0 - qsFlat) / (qsLen - qsFlat), 0, 1) * QS.built.climb_m : QS.built.climb_m + (qsTopZ - QS.built.climb_m) * clamp((y - qsY0 - qsLen) / Math.max(0.01, qsTop - qsY0 - qsLen), 0, 1));
   const reach = (x) => clamp(1 - (Math.abs(x - qsX) - K('hill.full_m')) / (K('hill.zero_m') - K('hill.full_m')), 0, 1);
-  const ZONE = { x0: K('zone.x0_m'), x1: K('zone.x1_m'), y0: K('zone.y0_m'), y1: K('zone.y1_m') };
+  // C5b (B-128): the zone's east limit grows by a row of data/look.json, so the far end of the quay road is built
+  const ZONE = { x0: K('zone.x0_m'), x1: K('zone.x1_m') + lookNum('look.zone_east_more_m'), y0: K('zone.y0_m'), y1: K('zone.y1_m') };
   const inZone = (x, y) => x >= ZONE.x0 && x <= ZONE.x1 && y >= ZONE.y0 && y <= ZONE.y1;
   function roadLevel(r, x, y, t) {
     if (r.id === QS.id) return hill(y);
@@ -957,7 +992,7 @@ export function buildMapTown(scene, offset, renderer) {
     root.add(g);
     mapTown.places.set(p.id, g);
     const b = p.bb, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
-    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, 0.3, cx, cy, -0.3, 2)], M.planks, 'landing deck');
+    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, 0.3, cx, cy, -0.3, 2)], M.planks, 'landing deck').userData.kind = 'deck';
     const iron = [], piles = [];
     for (let x = b.x0 + 1; x <= b.x1 - 1 + 0.01; x += 4) for (let y = b.y0 + 1; y <= b.y1 - 1 + 0.01; y += 4.5) piles.push(cyl(0.22, 0.26, drop + 2, x, y, -drop - 2.3, 8));
     put(g, piles, M.wood, 'piles');
@@ -973,7 +1008,7 @@ export function buildMapTown(scene, offset, renderer) {
     rail(cx + gap, b.y0 + 0.1, b.x1 - 0.1, b.y0 + 0.1);
     put(g, iron, M.iron, 'landing rails');
     // the gangway down to the boat's berth at the seaward end
-    put(g, [shape([[cx - gap, b.y0, 0], [cx + gap, b.y0, 0], [cx + gap, b.y0 - 6, -1.2], [cx - gap, b.y0 - 6, -1.2]], [[0, 0], [1, 0], [1, 3], [0, 3]], [0, 2, 1, 0, 3, 2])], M.planks, 'gangway');
+    put(g, [shape([[cx - gap, b.y0, 0], [cx + gap, b.y0, 0], [cx + gap, b.y0 - 6, -1.2], [cx - gap, b.y0 - 6, -1.2]], [[0, 0], [1, 0], [1, 3], [0, 3]], [0, 2, 1, 0, 3, 2])], M.planks, 'gangway').userData.kind = 'deck';
     for (const q of doorsOf.get(p.id) || []) {
       const n = bearing(q.facing || 0);
       // a pair of barred iron gates, hung on their posts and standing open onto the deck

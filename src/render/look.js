@@ -20,6 +20,10 @@ export function lookNum(id) {
   if (!LOOK_ROWS.has(id)) throw new Error('data/look.json holds no number called ' + id);
   return LOOK_ROWS.get(id);
 }
+// C5b: the tones a surface is drawn from (rows look.colour.NAME_*), in the file's order, as hex colours
+const hex3 = (v) => '#' + v.map((c) => Math.round(Math.min(1, Math.max(0, c)) * 255).toString(16).padStart(2, '0')).join('');
+export const lookHex = (id) => hex3(lookNum(id));
+export const lookTones = (name) => [...LOOK_ROWS.keys()].filter((k) => k.startsWith('look.colour.' + name + '_')).map((k) => hex3(LOOK_ROWS.get(k)));
 // 5.12.5: a material's four-number macro row (colour variation, roughness variation, noise frequency a metre, grime
 // amount); the row called default where the data names none for it.
 const MACRO_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.map((m) => [m.id, m.macro]));

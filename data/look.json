@@ -350,9 +350,9 @@
   {
    "id": "look.colour.brick_red_1",
    "value": [
-    0.504,
-    0.328,
-    0.242
+    0.58,
+    0.384,
+    0.215
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
@@ -360,9 +360,9 @@
   {
    "id": "look.colour.brick_red_2",
    "value": [
-    0.442,
-    0.285,
-    0.215
+    0.53,
+    0.348,
+    0.2
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
@@ -370,9 +370,9 @@
   {
    "id": "look.colour.brick_red_3",
    "value": [
-    0.558,
-    0.376,
-    0.278
+    0.623,
+    0.423,
+    0.251
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
@@ -380,9 +380,9 @@
   {
    "id": "look.colour.brick_red_4",
    "value": [
-    0.382,
-    0.257,
-    0.207
+    0.481,
+    0.327,
+    0.203
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
@@ -390,9 +390,9 @@
   {
    "id": "look.colour.brick_red_5",
    "value": [
-    0.502,
-    0.357,
-    0.273
+    0.573,
+    0.4,
+    0.254
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
@@ -400,9 +400,9 @@
   {
    "id": "look.colour.brick_red_6",
    "value": [
-    0.324,
-    0.241,
-    0.205
+    0.436,
+    0.304,
+    0.199
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
@@ -410,9 +410,9 @@
   {
    "id": "look.colour.brick_soot_1",
    "value": [
-    0.339,
-    0.272,
-    0.237
+    0.435,
+    0.305,
+    0.198
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
@@ -420,9 +420,9 @@
   {
    "id": "look.colour.brick_soot_2",
    "value": [
-    0.294,
-    0.239,
-    0.213
+    0.396,
+    0.28,
+    0.19
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
@@ -430,9 +430,9 @@
   {
    "id": "look.colour.brick_soot_3",
    "value": [
-    0.38,
-    0.308,
-    0.266
+    0.468,
+    0.332,
+    0.218
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
@@ -440,9 +440,9 @@
   {
    "id": "look.colour.brick_soot_4",
    "value": [
-    0.256,
-    0.216,
-    0.196
+    0.355,
+    0.257,
+    0.181
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
@@ -450,9 +450,9 @@
   {
    "id": "look.colour.brick_buff_1",
    "value": [
-    0.576,
-    0.439,
-    0.339
+    0.624,
+    0.45,
+    0.306
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the right cottage, hue 49.7, chroma 16.5; 5.3.1 prior research (Hull red and buff): the buff brick taken toward the sheet's yellow side; builder's first value"
@@ -460,9 +460,9 @@
   {
    "id": "look.colour.brick_buff_2",
    "value": [
-    0.518,
-    0.391,
-    0.306
+    0.56,
+    0.405,
+    0.279
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the right cottage, hue 49.7, chroma 16.5; 5.3.1 prior research (Hull red and buff): the buff brick taken toward the sheet's yellow side; builder's first value"
@@ -470,9 +470,9 @@
   {
    "id": "look.colour.brick_buff_3",
    "value": [
-    0.63,
-    0.488,
-    0.378
+    0.682,
+    0.499,
+    0.348
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the right cottage, hue 49.7, chroma 16.5; 5.3.1 prior research (Hull red and buff): the buff brick taken toward the sheet's yellow side; builder's first value"
@@ -480,9 +480,9 @@
   {
    "id": "look.colour.brick_buff_4",
    "value": [
-    0.45,
-    0.349,
-    0.283
+    0.489,
+    0.363,
+    0.263
    ],
    "unit": "sRGB 0 to 1",
    "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the right cottage, hue 49.7, chroma 16.5; 5.3.1 prior research (Hull red and buff): the buff brick taken toward the sheet's yellow side; builder's first value"
@@ -594,7 +594,7 @@
   },
   {
    "id": "look.spell_exposure",
-   "value": 0.5,
+   "value": 0.8,
    "unit": "",
    "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value, set by the blown-pixel measure at the three stands"
   },
@@ -640,6 +640,47 @@
    ],
    "unit": "",
    "src": "light-weather.json bright_spell shadow_softness 0.35 read as a tight edge; builder's first values (blur radius in the spell and on the grey day)"
+  },
+  {
+   "id": "look.spell_sky_gain",
+   "value": 0.9,
+   "unit": "",
+   "src": "builder's first value: F01's bright spell sky in the game's scene units (F01's sky stands near 1 where the game's overcast stands near 0.4)"
+  },
+  {
+   "id": "look.spell_cloud",
+   "value": 1,
+   "unit": "",
+   "src": "his pick of 14 Dec 13:39 (F01's sky, with its broken cloud, is the look's source; build/DECISIONS.md B-127); 0 leaves the bright spell's sky clear (5.12.9 item 3's reading)"
+  },
+  {
+   "id": "look.zone_east_more_m",
+   "value": 57,
+   "unit": "m",
+   "src": "builder's first value (C5b, B-128): how far east of the drawn zone's own limit (data/tune.json kit.zone.x1_m, 188 m, which the builder may no longer write) the map's plots are also built, to the east end of the ship's stores on The Quay, so the far end of the quay road stands built in the pictures and is not bare ground"
+  },
+  {
+   "id": "look.spell_water_rgb",
+   "value": [
+    [
+     0.27,
+     0.3,
+     0.36
+    ],
+    [
+     0.95,
+     0.86,
+     0.72
+    ]
+   ],
+   "unit": "",
+   "src": "builder's first value (C5b): what the harbour mirrors in a bright spell, away from the sun (the departing rain's slate) and toward it (the low sun's side of the sky), from F01's sky tones in the game's scene units"
+  },
+  {
+   "id": "look.glare_cap",
+   "value": 1.1,
+   "unit": "",
+   "src": "light-weather.json bright_spell exposure_note (glare reads as glare); builder's first value (C5b): the most the sun's own highlight on the water may add, in scene units, set by the blown-pixel measure at the landing (F01's landing blew 0.0022 of the pixels under the horizon)"
   }
  ],
  "materials": [
