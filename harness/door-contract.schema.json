@@ -66,21 +66,29 @@
    },
    "oneOf": [
     {"required": ["steps"]},
-    {"required": ["frames"]}
+    {"required": ["frames", "fps"]}
    ]
   },
   "tickAnswer": {
-   "type": "object", "additionalProperties": false,
+   "oneOf": [
+    {"$ref": "#/$defs/tickStepsAnswer"},
+    {"$ref": "#/$defs/tickFramesAnswer"}
+   ]
+  },
+  "tickStepsAnswer": {
+   "type": "object", "additionalProperties": false, "required": ["ok", "steps"],
    "properties": {
     "ok": {"const": true},
-    "steps": {"type": "integer", "minimum": 1},
-    "frames": {"type": "integer", "minimum": 1}
-   },
-   "required": ["ok"],
-   "oneOf": [
-    {"required": ["steps"]},
-    {"required": ["frames"]}
-   ]
+    "steps": {"type": "integer", "minimum": 1}
+   }
+  },
+  "tickFramesAnswer": {
+   "type": "object", "additionalProperties": false, "required": ["ok", "frames", "steps"],
+   "properties": {
+    "ok": {"const": true},
+    "frames": {"type": "integer", "minimum": 1, "description": "the frames the call ran"},
+    "steps": {"type": "integer", "minimum": 0, "description": "the step counter since launch it reached"}
+   }
   },
   "saveArgs": {
    "type": "object", "additionalProperties": false, "required": ["name"],

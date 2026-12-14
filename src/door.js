@@ -54,10 +54,12 @@ export function makeDoor(x) {
     },
     // Runs whole logic steps, each through LEDGER.step, then shows the result once.
     // frames: presents once a frame, banking dt = 1/fps in the game's own accumulator (8.11.2) and running
-    // the whole steps it owes; untilSteps stops once the step counter since launch reaches that many steps.
+    // the whole steps it owes; fps is required (30, 60 or 144, never a default); untilSteps stops once the step
+    // counter since launch reaches that many steps; the answer gives the frames run and the step count reached.
     async tick(a = {}) {
       if (Number.isInteger(a.frames) && a.frames >= 1) {
-        const fps = a.fps || 60;
+        if (![30, 60, 144].includes(a.fps)) return failed('a frames call needs fps of 30, 60 or 144');
+        const fps = a.fps;
         const until = Number.isInteger(a.untilSteps) ? a.untilSteps : Infinity;
         if (!x.bank) return failed('a frames call needs the game\'s own frame bank');
         let ran = 0;
@@ -72,7 +74,7 @@ export function makeDoor(x) {
           x.present();
           ran++;
         }
-        return { ok: true, frames: ran };
+        return { ok: true, frames: ran, steps: stepsRun };
       }
       if (!Number.isInteger(a.steps) || a.steps < 1) return failed('tick needs a whole number of steps');
       for (let i = 0; i < a.steps; i++) {
