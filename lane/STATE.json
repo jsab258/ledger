@@ -1,0 +1,16 @@
+{
+ "id": "J16b-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1149",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the skip logic and the new O3 and O4 cases look sound, but Home still lands on a control that eats the next page key, which is untested and undisclosed, and the report's diff stat is stale, so a fix"
+ }
+}
