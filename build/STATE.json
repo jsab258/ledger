@@ -506,11 +506,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "oracle flagged",
    "attempts": 2,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 254,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 321,
    "need": 10,
    "builder": "fable",
    "attempt_builder": {
@@ -2818,6 +2818,35 @@
    },
    "guard": "read-only guard: one guarded path, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), present on stage-1-wip/C5b and not on stage-1-build; no builder commit touched it, so it was not restored; commit guard clean",
    "note": "attempt 2 slice 1 paused: eye measured by step count (B-152, B-153, B-155), five parked cars made in code (B-154), each owing its pass record; C5b-O5 still red on the grey day at both seeds (spread 0.166 of 0.1767, structure 0.105 of 0.1156); O1, O4, O6 pass; C5's run and A1 O2, O10 owed first next slice"
+  },
+  {
+   "run": "hb-20261214-2127-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T21:27+01:00",
+   "end": "2026-12-14T22:37+01:00",
+   "minutes": 70,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 23.9 + one slice 9.3 < 95; reading 16% at 2026-12-14T20:14+01:00 + 1.13 Fable builder hours)",
+   "status": "oracle flagged",
+   "checkpoint": "a4e994a1a",
+   "builder_tokens": 389550,
+   "builder_ms": 4037928,
+   "builder_tokens_split": {
+    "fresh_input": 222,
+    "cache_read": 26319242,
+    "cache_write": 1467368,
+    "output": 168308
+   },
+   "session_tokens": {
+    "fresh_input": 90,
+    "cache_read": 3678451,
+    "cache_write": 230145,
+    "output": 18805
+   },
+   "guard": "read-only guard: the same one path as hb-20261214-2020-build, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot, not touched by the builder, not restored; commit guard clean",
+   "note": "attempt 2 slice 2 oracle flagged: C5b-O5's grey-day spread line flagged impossible (B-158; F01's frame drawn one stop above the data's pin; one stop brighter scratch reads 0.1814 of 0.1767, at the pin 0.1664 and 0.1660); grey structure still red, not flagged (0.1124 and 0.1130 of 0.1156); on build d3d696cca307 both seeds C5b O1, O4, O6, C5 O1 to O5 and O7, A1 O2 and O10 pass; O3 owes the five cars' judge records, O2 judge owed; last commit 83bd7d5a3 (build faf10e3b6e16) differs by two data src texts and was not run; A4-O4 and A4a-O1 not run though ground and water meshes changed (B-156, B-157)"
   }
  ],
  "reviews": [
