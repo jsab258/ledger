@@ -679,6 +679,19 @@ export function closePanel() {
   ui.modal = null;
   setPaused(!!ui.inScene, 'the panel is closed');
 }
+// J16: controls that own Home, End, PageUp and PageDown themselves: text boxes, text areas, sliders, selects and
+// anything editable. The panel's page keys must leave them alone (the keys keep their normal meaning there).
+export function ownsPageKeys(el) {
+  if (!el || el.nodeType !== 1) return false;
+  if (el.isContentEditable) return true;
+  const tag = el.tagName;
+  if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (tag === 'INPUT') {
+    const t = (el.type || 'text').toLowerCase();
+    return !['checkbox', 'radio', 'button', 'submit', 'reset', 'image'].includes(t);
+  }
+  return false;
+}
 export function key(code) {
   // returns true when the interface used the key
   if (ui.modal === 'ledger') {
@@ -719,6 +732,7 @@ export function key(code) {
       // left the focus where it was, so the control in hand went off the page; here the focus and the view move
       // together, the item in hand always scrolled into sight.
       if (code === 'PageDown' || code === 'PageUp' || code === 'Home' || code === 'End') {
+        if (ownsPageKeys(document.activeElement)) return false; // the control keeps its own page keys (J16)
         const box = book.getBoundingClientRect();
         let n = -1;
         if (code === 'PageDown') n = items.findIndex((el) => el.getBoundingClientRect().bottom > box.bottom + 1);

@@ -60,6 +60,7 @@ import {
   wordsState,
   restoreWords,
   key as uiKey,
+  ownsPageKeys,
 } from './ui.js';
 import { believedLine, ledgerHTML, drawMap, ledgerInput, ledgerClick, LS, PARTS } from './ledger_screen.js';
 import { endHTML, reportText, playtestHTML, measuresHTML } from './end_screen.js';
@@ -397,6 +398,9 @@ async function boot() {
       if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.code)) return;
       const inInput = e.target && e.target.tagName === 'INPUT';
       const pageKey = ['PageDown', 'PageUp', 'Home', 'End'].includes(e.code);
+      // J16: in a text box, text area, slider, select or editable area the control keeps Home, End, PageUp and
+      // PageDown; the panel's page keys must not take them away.
+      if (pageKey && (ownsPageKeys(e.target) || ownsPageKeys(document.activeElement))) return;
       if (e.code === 'Enter' || e.code === 'Escape' || pageKey || inInput) e.preventDefault(); // one press is one choice
       uiKey(e.code);
       return;

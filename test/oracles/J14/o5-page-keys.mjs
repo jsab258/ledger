@@ -45,6 +45,21 @@ await guarded('J14-O5 settings page keys', SOURCE, async () => {
       return read(g.page);
     };
     seq.PageDown = { before: before, after: await press('PageDown') };
+    // J16: PageDown can land on a slider or a text box, which now keeps its own Home, End, PageUp and PageDown.
+    // Step off such a control so this oracle still checks the panel's End, Home and PageUp on the panel's own items.
+    const editable = () =>
+      g.page.evaluate(() => {
+        const a = document.activeElement;
+        if (!a) return false;
+        if (a.isContentEditable) return true;
+        if (a.tagName === 'TEXTAREA' || a.tagName === 'SELECT') return true;
+        if (a.tagName === 'INPUT') return !['checkbox', 'radio', 'button', 'submit', 'reset', 'image'].includes((a.type || 'text').toLowerCase());
+        return false;
+      });
+    for (let k = 0; k < 4 && (await editable()); k++) {
+      await g.page.keyboard.press('ArrowDown');
+      await g.page.waitForTimeout(100);
+    }
     seq.End = await press('End');
     seq.Home = await press('Home');
     seq.PageUp = await press('PageUp');

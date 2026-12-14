@@ -7,7 +7,7 @@ import { inRect } from './util.js';
 import { nightF } from './seeing.js';
 
 import { BARKS } from './cast.js';
-import { ui, key as uiKey, setPrompts, sub, bubble, tomName, show , choose, scene } from './ui.js';
+import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show , choose, scene } from './ui.js';
 import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { hotspots, beatFor } from './scenes.js';
@@ -209,6 +209,10 @@ export function initPlayer(cv, cameraObj) {
   camera = cameraObj;
   canvasEl = cv;
   addEventListener('keydown', (e) => {
+    const pageKey = ['PageDown', 'PageUp', 'Home', 'End'].includes(e.code);
+    // J16: in a text box, text area, slider, select or editable area the control keeps Home, End, PageUp and
+    // PageDown; the panel's page keys must not take them away.
+    if (ui.modal && pageKey && (ownsPageKeys(e.target) || ownsPageKeys(document.activeElement))) return;
     // typing is for talk and for the settings: a typing box swallows the keys only while its own page is open (a box
     // left in focus behind a shut page took the move keys with it)
     if (
@@ -221,7 +225,7 @@ export function initPlayer(cv, cameraObj) {
     if (
       e.code === 'Tab' ||
       e.code === 'F2' ||
-      (ui.modal && ['PageDown', 'PageUp', 'Home', 'End'].includes(e.code)) ||
+      (ui.modal && pageKey) ||
       (e.target && e.target.tagName === 'INPUT' && e.code.startsWith('Arrow'))
     )
       e.preventDefault();
