@@ -1255,6 +1255,70 @@
    "check_context": [
     "refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md"
    ]
+  },
+  {
+   "id": "J22",
+   "title": "The checked plan mends for C1 to C4 written in, with the advisor's answers",
+   "brief": "jobs/J22-plans-apply-C1-C4.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J20",
+    "flash-lane/J20-C1",
+    "flash-lane/J20-C2",
+    "flash-lane/J20-C3"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test",
+    "tools/lane/build"
+   ],
+   "scope": [
+    "production/lane/build-plan",
+    "production/lane/blueprint",
+    "build/STATE.json"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/flash-lane/J20:lane/FIXES.md"
+   ]
+  },
+  {
+   "id": "J23",
+   "title": "The checked plan mends for C7b to C14 written in, with the advisor's answers",
+   "brief": "jobs/J23-plans-apply-C7b-C14.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J21",
+    "flash-lane/J21-C1",
+    "flash-lane/J21-C2",
+    "flash-lane/J21-C3"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test",
+    "tools/lane/build"
+   ],
+   "scope": [
+    "production/lane/build-plan",
+    "production/lane/blueprint",
+    "build/STATE.json"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/flash-lane/J21:lane/FIXES.md"
+   ]
   }
  ],
  "review_slots": 4,
