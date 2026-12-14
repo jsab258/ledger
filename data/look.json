@@ -661,6 +661,27 @@
    "src": "builder's first value (C5b, B-128): how far east of the drawn zone's own limit (data/tune.json kit.zone.x1_m, 188 m, which the builder may no longer write) the map's plots are also built, to the east end of the ship's stores on The Quay, so the far end of the quay road stands built in the pictures and is not bare ground"
   },
   {
+   "id": "look.made_ground_cell_m",
+   "value": 10,
+   "unit": "m",
+   "src": "builder's first value (C5b, LOOK-F01-GEN; build/DECISIONS.md B-156): the side of a cell of the made ground under the town, so a cell whose middle lies in the map's water or on a bridge's span can be left out (the made ground was one sheet and lay over the Old Basin's mouth)"
+  },
+  {
+   "id": "look.span_edge_m",
+   "value": 0.2,
+   "unit": "m",
+   "src": "builder's first value (C5b, LOOK-F01-GEN; B-156): how far past its footway a road's span reaches before the water begins, the parapet's own thickness; with the quay road's 4.5 m half carriageway and 2 m footway it gives the 6.7 m the map's water outlines leave the basin bridge (data/map.json water: 6.625 m)"
+  },
+  {
+   "id": "look.gable_window",
+   "value": [
+    1.5,
+    0.5
+   ],
+   "unit": "",
+   "src": "builder's first values (C5b, LOOK-F01-GEN; build/DECISIONS.md B-157; 5.3.1 the terrace carcass and its sash window): a house's or shop's side wall with no building plot within the first (m) is a gable end and carries one sash on each floor above the ground, with its sill and lintel; the second is where the sash sits, as a share of the half depth from the ridge toward the front. F01's gable ends carry windows and lettering; the game's stood blank"
+  },
+  {
    "id": "look.spell_water_rgb",
    "value": [
     0.27,

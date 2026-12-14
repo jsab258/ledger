@@ -601,7 +601,8 @@ export function dressStreet(c) {
   for (let x = ZONE.x1; x < qEnd; x += 20) {
     const x1 = Math.min(qEnd, x + 20);
     B.far = farAt((x + x1) / 2, 0);
-    B.quad('far', [x, -half, 0], [x1, -half, 0], [x1, half, 0], [x, half, 0], hex('#34373a'));
+    // the carriageway itself is wet road like the zone's own (B-156): it takes the asphalt row, so it mirrors the sky seen flat
+    B.quad('farroad', [x, -half, 0], [x1, -half, 0], [x1, half, 0], [x, half, 0], hex('#34373a'), 'g');
     for (const s of [-1, 1]) B.box('far', x, s > 0 ? half : -half - 2, 0, x1, s > 0 ? half + 2 : -half, 0.115, hex('#6f6e69'), { skip: 'z' });
     const span = (QR.spans || []).find((sp) => x >= sp.from_x - 0.01 && x1 <= sp.to_x + 0.01);
     if (span) {
@@ -715,16 +716,16 @@ export function dressStreet(c) {
   B.far = 0;
 
   // ---- into the town: one mesh a bucket, each with its material row ----
-  const rows = { paint: 'paint', iron: 'paint_iron', matt: 'default', wood: 'default', rope: 'default', far: 'default', mark: 'asphalt' };
+  const rows = { paint: 'paint', iron: 'paint_iron', matt: 'default', wood: 'default', rope: 'default', far: 'default', mark: 'asphalt', farroad: 'asphalt' };
   const group = new THREE.Group();
   group.name = 'street dressing';
   root.add(group);
   for (const [name, geo] of B.geometries()) {
     const m = mat(rows[name] || 'default', name === 'mark' ? { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 } : {});
-    if (name === 'mark') m.userData.ground = true;
+    if (name === 'mark' || name === 'farroad') m.userData.ground = true;
     if (name === 'far') sinkFar(m);
     const mesh = put(group, [geo], m, 'dressing ' + name);
-    if (name === 'mark') {
+    if (name === 'mark' || name === 'farroad') {
       mesh.userData.kind = 'asphalt';
       mesh.castShadow = false;
     }

@@ -28,6 +28,12 @@ const COURSE_MM = lookNum('look.brick_course_mm');
 const RELIEF = lookNum('look.brick_relief');
 const BEVEL_M = lookNum('look.bevel_m'),
   BEVEL_MIN_M = BEVEL_M * lookNum('look.bevel_min_side_bevels');
+// C5b (B-156): the made ground's cell, and how far a span's strip reaches past its footway (data/look.json)
+const MADE_CELL_M = lookNum('look.made_ground_cell_m'),
+  SPAN_EDGE_M = lookNum('look.span_edge_m');
+// C5b (B-157): a gable end's windows: how far a side wall must stand clear of any building, and where along the
+// half depth toward the front the sash sits
+const GABLE = lookNum('look.gable_window');
 // A text row of the kit (which streets are built, which rooms have an inside), read here on the drawing's own side
 // from the same data/tune.json the game's reader holds: the drawing calls nothing under src/game that the game
 // itself does not call.
@@ -539,7 +545,32 @@ export function buildMapTown(scene, offset, renderer) {
     list.forEach((g, i) => put(G, [g], M[k], k + ' ' + i));
   }
   // the land under everything, the quay wall, its cope and the water (4.2.1)
-  put(G, [flat(ZONE.x0 - 80, -7.6, ZONE.x1 + 120, ZONE.y1 + 160, -0.4, 2)], M.setts, 'made ground');
+  // C5b (4.2.1; B-156): the map's water and its bridge spans are never land. A point is wet when it lies in one of the
+  // map's water outlines, or on a road's span between its ends and within the strip the waters leave it
+  const inOutline = (poly, x, y) => {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  const SPANS = MAP.roads.flatMap((r) => (r.spans || []).map((sp) => ({ x0: sp.from_x, x1: sp.to_x, y: r.pts[0][1], half: r.carriageway_m / 2 + Math.max(sp.left.width_m || 0, sp.right.width_m || 0) + SPAN_EDGE_M })));
+  const wetAt = (x, y) => MAP.water.some((w) => inOutline(w.poly, x, y)) || SPANS.some((sp) => x > sp.x0 && x < sp.x1 && Math.abs(y - sp.y) < sp.half);
+  // the made ground under everything, in cells, so none lies over the water
+  {
+    const pos = [], uv = [], idx = [];
+    for (let x = ZONE.x0 - 80; x < ZONE.x1 + 120; x += MADE_CELL_M)
+      for (let y = -7.6; y < ZONE.y1 + 160; y += MADE_CELL_M) {
+        const xb = Math.min(x + MADE_CELL_M, ZONE.x1 + 120), yb = Math.min(y + MADE_CELL_M, ZONE.y1 + 160);
+        if (wetAt((x + xb) / 2, (y + yb) / 2)) continue;
+        const a = pos.length;
+        pos.push([x, y, -0.4], [xb, y, -0.4], [xb, yb, -0.4], [x, yb, -0.4]);
+        uv.push([x / 2, y / 2], [xb / 2, y / 2], [xb / 2, yb / 2], [x / 2, yb / 2]);
+        idx.push(a, a + 2, a + 1, a, a + 3, a + 2); // listed as shape() takes them: as they turn seen from below
+      }
+    put(G, [shape(pos, uv, idx)], M.setts, 'made ground');
+  }
   for (const e of MAP.quay_edges) {
     const [[ax, ay], [bx, by]] = e.pts;
     if (ay !== by || Math.max(ax, bx) < ZONE.x0 || Math.min(ax, bx) > ZONE.x1 + 120) continue;
@@ -549,6 +580,12 @@ export function buildMapTown(scene, offset, renderer) {
   }
   const drop = MAP.quay_edges[0].drop_to_water_m;
   put(G, [flat(ZONE.x0 - 600, -1600, ZONE.x1 + 900, -7.3, -drop, 6)], M.water, 'the harbour');
+  // C5b (B-156): the map's other waters at the harbour's level (the Old Basin), and the water under each span
+  MAP.water.slice(1).forEach((w) => {
+    const xs = w.poly.map((q) => q[0]), ys = w.poly.map((q) => q[1]);
+    put(G, [flat(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), -drop, 6)], M.water, 'water ' + w.id);
+  });
+  SPANS.forEach((sp, i) => put(G, [flat(sp.x0, Math.min(-7.3, sp.y - sp.half), sp.x1, sp.y + sp.half, -drop, 6)], M.water, 'water under span ' + i));
 
   // ---------- doors: only the whitelist's, each once ----------
   const mapDoor = new Map(MAP.doors.map((d) => [d.id, d]));
@@ -759,6 +796,22 @@ export function buildMapTown(scene, offset, renderer) {
     // the back: a window a floor, clear of the back door
     const back = ds.find((q) => q.kind === 'back');
     for (let f = 0; f < st; f++) win(back && f === 0 ? clamp(-uOf(back) + (uOf(back) > 0 ? 1.9 : -1.9), -hw + 0.8, hw - 0.8) * -1 : hw / 2, (f === 0 ? 0 : gh + (f - 1) * uh) + 1.0, -1);
+    // C5b (5.3.1; B-157): a side wall with no building within look.gable_window's reach of it is a gable end, not a
+    // party wall, and carries a sash a floor above the ground, set toward the front, with its sill and lintel
+    if (!site && kind !== 'plain' && st > 1)
+      for (const side of [-1, 1]) {
+        const c0 = at(side * (hw + 0.05), -hd), c1 = at(side * (hw + GABLE[0]), hd);
+        const strip = { x0: Math.min(c0[0], c1[0]), x1: Math.max(c0[0], c1[0]), y0: Math.min(c0[1], c1[1]), y1: Math.max(c0[1], c1[1]) };
+        if (inReach.some((q) => q.building && q.id !== p.id && q.bb.x0 < strip.x1 && q.bb.x1 > strip.x0 && q.bb.y0 < strip.y1 && q.bb.y1 > strip.y0)) continue;
+        for (let f = 1; f < st; f++) {
+          const v = hd * GABLE[1], z = (kind === 'shop' ? gh + (f - 1) * uh + 0.85 : f * uh + 0.9), [sx, sy] = at(side * (hw + 0.03), v);
+          sashes.push(quad(sash[0], sash[1], sx, sy, Lv + z + sash[1] / 2, r[0] * side, r[1] * side));
+          for (const [qh, zz] of [[0.16, z - 0.08], [0.2, z + sash[1] + 0.1]]) {
+            const dep = 0.045 + BEVEL_MIN_M, [qx, qy] = at(side * (hw + 0.045 - dep / 2), v);
+            stone.push(bbox(along ? sash[0] + 0.3 : dep, along ? dep : sash[0] + 0.3, qh, qx, qy, Lv + zz - qh / 2));
+          }
+        }
+      }
     // cast-iron rainwater goods: a gutter along each eaves and a pipe down by the party wall
     put(g, [bx(w, 0.11, 0.1, 0, hd + 0.3, H - 0.06), bx(w, 0.11, 0.1, 0, -hd - 0.3, H - 0.06), bx(0.08, 0.08, H - 0.1, -hw + 0.16, hd + 0.07, 0), bx(0.08, 0.3, 0.08, -hw + 0.16, hd + 0.18, H - 0.12), bx(0.08, 0.08, H - 0.1, hw - 0.16, -hd - 0.07, 0), bx(0.08, 0.3, 0.08, hw - 0.16, -hd - 0.18, H - 0.12)], M.iron, 'gutters and pipes');
     put(g, sashes, M.sash, 'windows');
@@ -1107,6 +1160,7 @@ export function buildMapTown(scene, offset, renderer) {
       }
     for (let i = 0; i < xs.length - 1; i++)
       for (let j = 0; j < ys.length - 1; j++) {
+        if (wetAt((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2)) continue; // C5b (B-156): no land over the map's water or a span
         const a = i * ys.length + j, c = a + ys.length;
         idx.push(a, a + 1, c, a + 1, c + 1, c);
       }
