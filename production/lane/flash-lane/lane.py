@@ -155,9 +155,8 @@ def allowance(q, rows, spend, t):
     line, rate = lane_line(q, t), float(q.get("lane_rate", 1.0))
     reset = last_reset(t)
     week = [r for r in rows if reset <= r[0] <= t]
-    if not week:
-        newest = rows[-1][0] if rows else None
-        return False, "no Claude reading since the Monday 13:00 reset (newest %s)" % (iso(newest) if newest else "none")
+    if not week:  # 14 Dec: the week is 0% at its reset; waiting for the 14:13 reading left the lane idle an hour
+        week = [(reset, 0)]
     at, pc = week[-1]
     age = (t - at).total_seconds() / 3600
     if age > float(q.get("reading_max_hours", 30)):
@@ -1055,7 +1054,10 @@ def selftest():
     check("three lane hours since the reading at 1 a hour stop it (86 + 3 + 1 >= 90)", not ok, why)
     check("the line lapses at the reset to next_week_line", lane_line(q, ts("2026-12-14T13:30:00+01:00")) == 75)
     ok, why = allowance(q, rows, {"firings": []}, ts("2026-12-14T13:30:00+01:00"))
-    check("after the reset with no reading since: stop", not ok and "since the Monday" in why, why)
+    check("after the reset with no reading since: the week counts from 0% at the reset", ok and "reading 0%" in why, why)
+    ok, why = allowance(q, rows, {"firings": [{"start": "2026-12-14T13:00:00+01:00", "end": "2026-12-15T13:00:00+01:00"}]},
+                        ts("2026-12-15T13:30:00+01:00") - dt.timedelta(hours=1))
+    check("with no reading since the reset, lane hours still count against the line", not ok, why)
     ok, why = allowance(q, [(ts("2026-12-10T05:00:00+01:00"), 50)], {"firings": []}, t)
     check("a reading over 30 hours old: stop", not ok, why)
     q2 = {"deepseek": {"credit": 21, "credit_at": "2026-12-11T13:58:00+01:00"}}

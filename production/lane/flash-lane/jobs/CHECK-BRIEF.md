@@ -5,7 +5,7 @@ A cheap model (DeepSeek V4.1 Flash) has handed off a LEDGER job as done. You che
 Files beside this brief:
 - JOB-BRIEF.md: what the worker was asked, with its done line.
 - HANDOFF.md (and REPORT.md or TASKS.md if present): the worker's own account.
-- DIFF.md: the worker's whole change since its base, limited to the paths its brief allows.
+- DIFF.md: the worker's whole change since its base, limited to the paths its brief allows. Only DIFF.md shows the worker's own change: it is taken from where the worker's branch left its base. A diff stat in the worker's report taken against the base branch as it is now may also list changes others made to that branch since; those are not the worker's and are no finding.
 - EARLIER-CHECK-n.md, if present: your earlier rounds. The worker was sent back to fix them; say for each MUST point whether it is now fixed.
 
 Check, in this order:

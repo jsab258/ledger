@@ -11,6 +11,6 @@ Tasks:
 
 Never touch a step outside C6, C7, B1, B2 and B3, never soften a test, never push.
 
-Write lane/REPORT.md: one line per task (what changed, the file, the result), the step rate you found and where, and git diff --stat against origin/stage-1-build.
+Write lane/REPORT.md: one line per task (what changed, the file, the result), the step rate you found and where, and git diff --stat origin/stage-1-build...HEAD (three dots: your branch's own change; anything else on stage-1-build since your base is not yours and never yours to touch).
 
 Done: tasks 1 to 5 done and lane/REPORT.md written.
