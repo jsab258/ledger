@@ -1,0 +1,16 @@
+{
+ "id": "J28-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1909",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". One unsourced \"Monday night\" in D2 §2 needs a one-line fix, after which the build can take FIXES.md in."
+ }
+}
