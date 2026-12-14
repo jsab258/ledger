@@ -1,0 +1,9 @@
+status: done
+
+What I did: applied all four mends and all five questions' advisor answers for C25 to D3 from FIXES.md into the plan and blueprint, using FIXES.md wording word for word where given and the recommended option for each question: C25 stale simulator figures (BLUEPRINT-01-hands.md, combat/COMBAT-SYSTEM.md), C27 §1 search times Standard (BLUEPRINT-01-hands.md), C27 §2 Reads lines at C27 and C34 (STAGE-1-PROMPT.md), C28 frame band Finish (STAGE-1-PROMPT.md), C29 tune.json sound.reach.banger 180 m row (production/lane/blueprint/data/tune.json), C30 D32 dropped from C30 Builds, the binding decisions line and COVERAGE-1.csv, D1 skip/wait exception Finish (STAGE-1-PROMPT.md), D2 §1 seven FINISH-1 item 4 bars plus other three as reported figures (STAGE-1-PROMPT.md), D2 §2 waking hour quoted in CLK-01 from S01's card (BLUEPRINT-07-shape.md).
+
+What is next: nothing on this job; reviewer checks the branch. Note for the advisor: data/tune.json is outside the allowed paths and was not changed, so the new sound.reach.banger row lives only in production/lane/blueprint/data/tune.json. D32's COVERAGE row was removed rather than moved because cover_check.py only accepts prompt steps or P0 as built_in_step.
+
+Files that matter: production/lane/build-plan/STAGE-1-PROMPT.md, production/lane/build-plan/COVERAGE-1.csv, production/lane/blueprint/BLUEPRINT-01-hands.md, production/lane/blueprint/BLUEPRINT-07-shape.md, production/lane/blueprint/combat/COMBAT-SYSTEM.md, production/lane/blueprint/data/tune.json, lane/REPORT.md.
+
+Checks: old strings each found exactly once (11 replacements); FIXES replacement text matched word for word; tune JSON valid with one added row value 180; shares sum 100.0; build/STATE.json untouched; cover_check.py COVER CHECK 647 lines, 61 steps, shares 100.0, 0 failures; order_check.py ORDER CHECK 647 lines over 61 steps, 0 failures; git diff --check clean.
