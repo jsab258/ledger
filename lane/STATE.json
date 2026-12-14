@@ -1,0 +1,16 @@
+{
+ "id": "J18-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1111",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the findings are mendable in one round (wrong figures, unbounded carve-outs, decisions written in as decided), but the file cannot go to the advisor as it stands."
+ }
+}
