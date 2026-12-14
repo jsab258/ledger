@@ -116,7 +116,7 @@
   {
    "id": "road_marks",
    "what": "the paint on the carriageways",
-   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (a centre line on the quay road, give way lines at the foot of Quay Street, double yellow lines round the junction); size: for a centre line the run from x to its end x; for a double yellow line its far end as x, y",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (a centre line on the quay road, give way lines at the foot of Quay Street, double yellow lines round the junction, the west side's to 17.6 m as F01 HANDOFF.md guess 10 has it, the east side's stopping short of Mickey's rank); size: for a centre line the run from x to its end x; for a double yellow line its far end as x, y",
    "items": [
     {
      "kind": "centre_line",
@@ -136,20 +136,20 @@
     },
     {
      "kind": "double_yellow",
-     "x": 116.75,
+     "x": 117.25,
      "y": 5.5,
      "size": [
-      116.75,
-      30
+      117.25,
+      17.6
      ]
     },
     {
      "kind": "double_yellow",
-     "x": 123.25,
+     "x": 122.75,
      "y": 5.5,
      "size": [
-      123.25,
-      17.6
+      122.75,
+      8.9
      ]
     },
     {

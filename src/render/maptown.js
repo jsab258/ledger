@@ -1195,6 +1195,38 @@ export function buildMapTown(scene, offset, renderer) {
     const t = toward(q.x, q.y, q.road);
     put(root, [quad(1.1, 0.24, q.x + t[0] * 0.03, q.y + t[1] * 0.03, surface(q.x, q.y) + 2.5, t[0], t[1])], L({ map: textTex([q.text], { bg: '#e9e6da', fg: '#17191a', w: 256, h: 56, font: 'serif' }) }), 'plate ' + q.id);
   }
+  // C5b (LOOK-F01-GROUND; C5b-O4): where a built plot's front stands a little behind a pavement's back, the flags run
+  // on to it (look.pavement_back_m), so no strip of setts is left between a pavement and a wall
+  {
+    const BACK = lookNum('look.pavement_back_m'), pos = [], uv = [], idx = [];
+    for (const r of MAP.roads) {
+      const half = r.carriageway_m / 2;
+      for (const [sideOf, sgn] of [[r.left, 1], [r.right, -1]]) {
+        if (!sideOf || sideOf.kind !== 'pavement' || !sideOf.width_m) continue;
+        const o = half + sideOf.width_m, z = (r.kerb_upstand_m || 0) + 0.001;
+        const reach = (s) => {
+          for (let g = 0.125; g <= BACK + 0.001; g += 0.125) {
+            const x = s.x + s.nx * sgn * (o + g + 0.02), y = s.y + s.ny * sgn * (o + g + 0.02);
+            if (plots.some((q) => x >= q.bb.x0 && x <= q.bb.x1 && y >= q.bb.y0 && y <= q.bb.y1)) return g;
+          }
+          return 0;
+        };
+        for (const seg of stations(r))
+          for (let i = 0; i < seg.length - 1; i++) {
+            const s = seg[i], u = seg[i + 1], gs = reach(s), gu = reach(u);
+            if (!gs || !gu) continue;
+            const n = pos.length;
+            for (const [p, g] of [[s, gs], [u, gu]])
+              for (const off of sgn > 0 ? [o, o + g] : [-o - g, -o]) {
+                pos.push([p.x + p.nx * off, p.y + p.ny * off, p.z + z]);
+                uv.push([(p.x + p.nx * off) / 2, (p.y + p.ny * off) / 2]);
+              }
+            idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
+          }
+      }
+    }
+    if (pos.length) put(G, [shape(pos, uv, idx)], M.flags, 'flags to the fronts');
+  }
   // C5b (LOOK-F01-GEN): the street's dressing (dress.js): the map's props grown into clusters, the working quay, the
   // landing's clutter and fittings with the ferry, boats, the paint on the roads, and what lies beyond the zone
   dressStreet({
