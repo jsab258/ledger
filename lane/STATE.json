@@ -1,0 +1,16 @@
+{
+ "id": "J27-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1857",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the file covers all ten steps and the counts add up as stated, but two MUST points (the C18 misreading of G08 and the C23 invented rule) need a fix round before the mends go to the advisor."
+ }
+}
