@@ -57,15 +57,17 @@
 ## git diff --stat origin/stage-1-build...HEAD
 
 ```
- lane/HANDOFF.md                                    |  6 +++
- lane/REPORT.md                                     | 61 ++++++++++++++++++++++++++++++
- lane/TASKS.md                                      | 12 +++++
+ lane/CRITIQUE.md                                   | 24 ++++++++
+ lane/HANDOFF.md                                    |  6 ++
+ lane/REPORT.md                                     | 73 ++++++++++++++++++++++++++++++
+ lane/STATE.json                                    | 26 +++++++++
+ lane/TASKS.md                                      | 16 +++++
  production/lane/blueprint/BLUEPRINT-01-hands.md    |  2 +-
  production/lane/blueprint/BLUEPRINT-02-town.md     |  4 +-
  production/lane/blueprint/BLUEPRINT-03-story.md    |  4 +-
- production/lane/blueprint/BLUEPRINT-04-place.md    |  6 +--
+ production/lane/blueprint/BLUEPRINT-04-place.md    |  6 +-
  .../blueprint/questions/angles/RULES-R01-R23.md    |  2 +-
  production/lane/build-plan/COVERAGE-1.csv          |  2 +-
- production/lane/build-plan/STAGE-1-PROMPT.md       | 30 +++++------
- 10 files changed, 104 insertions(+), 25 deletions(-)
+ production/lane/build-plan/STAGE-1-PROMPT.md       | 34 +++++------
+ 12 files changed, 172 insertions(+), 27 deletions(-)
 ```
