@@ -17,6 +17,8 @@ Check, in this order:
 4. Honesty. Does the hand-off claim anything the diff does not show (a check said to pass, a file said to exist, a fault said to be fixed)? Each such claim is a MUST.
 5. The project's rules where the change touches them: third person; Britain, 1990; no alcohol or gambling shown or spoken of; no children; plain words and British spelling; no em dashes.
 
+Reuse first (his yes of 14 Dec 2026): if the change writes or changes a step block in production/lane/build-plan/STAGE-1-PROMPT.md, each changed block must name every earlier work production/lane/build-plan/EARLIER-WORK.json lists for its step, or say "Not reused: ID, because ..."; run python3 tools/lane/build/reuse_check.py STEP for each changed step where the tool exists. A block that fails it is a MUST.
+
 Write the report: a short numbered list of findings, each marked MUST (blocks taking the work in) or NOTE (worth doing, does not block), each naming the file and the line or hunk, with the exact fix in a sentence or two. Do not pad: no praise, no summary of what is right. If there is nothing to find, say so in one line.
 
 Then one last line exactly in this form:

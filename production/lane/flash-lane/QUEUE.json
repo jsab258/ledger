@@ -1536,6 +1536,96 @@
    "check_context": [
     "refs/remotes/origin/flash-lane/J27:lane/FIXES.md"
    ]
+  },
+  {
+   "id": "J31",
+   "title": "Reuse sweep for C1 to C8b: earlier work the coming steps would make again",
+   "brief": "jobs/J31-reuse-sweep.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build"
+   ],
+   "paths": [
+    "production/lane",
+    "production/research",
+    "production/cloud-week",
+    "tools",
+    "src",
+    "data",
+    "test",
+    "game-design",
+    "research",
+    "content",
+    "ledger-v2",
+    "ue-probe",
+    "ledger/Assets/Scripts",
+    "build"
+   ],
+   "scope": [
+    "production/lane/build-plan/reuse-sweeps"
+   ],
+   "max_slices": 2,
+   "check": true
+  },
+  {
+   "id": "J32",
+   "title": "Reuse sweep for C9 to C20: earlier work the coming steps would make again",
+   "brief": "jobs/J32-reuse-sweep.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build"
+   ],
+   "paths": [
+    "production/lane",
+    "production/research",
+    "production/cloud-week",
+    "tools",
+    "src",
+    "data",
+    "test",
+    "game-design",
+    "research",
+    "content",
+    "ledger-v2",
+    "ue-probe",
+    "ledger/Assets/Scripts",
+    "build"
+   ],
+   "scope": [
+    "production/lane/build-plan/reuse-sweeps"
+   ],
+   "max_slices": 2,
+   "check": true
+  },
+  {
+   "id": "J33",
+   "title": "Reuse sweep for C21 to D3: earlier work the coming steps would make again",
+   "brief": "jobs/J33-reuse-sweep.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build"
+   ],
+   "paths": [
+    "production/lane",
+    "production/research",
+    "production/cloud-week",
+    "tools",
+    "src",
+    "data",
+    "test",
+    "game-design",
+    "research",
+    "content",
+    "ledger-v2",
+    "ue-probe",
+    "ledger/Assets/Scripts",
+    "build"
+   ],
+   "scope": [
+    "production/lane/build-plan/reuse-sweeps"
+   ],
+   "max_slices": 2,
+   "check": true
   }
  ],
  "review_slots": 4,
