@@ -188,3 +188,11 @@ head's fog wall (0.1171) still fails it. The grey structure line is not scaled (
 stays the street's to earn. Not rerun on a build here; the 1.099 is the builder's scratch measure, so the next
 verification runs O5 whole and, if time allows, checks the stop factor on its own scratch copy.
 
+## The escalation after attempt 2 (15 Dec 2026, hb-20261215-0040-verify)
+
+O5's grey structure line checked against its source after the second failed verification (0.1126 of 0.1156 at both
+seeds, build 5a6ad15a8ec4): kept. On a scratch copy of that build with the post chain's exposure doubled (F01's level)
+the band reads structure 0.1153, still under the bar, so the shortfall is the street's and not the exposure. The same
+copy reads spread 0.1823 against 0.1668 at the pin (1.093 a stop, against B-158's 1.099; the game passes the spread
+bar either way). 1.25 stays the advisor's first value. No oracle changed.
+
