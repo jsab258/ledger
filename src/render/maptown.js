@@ -9,6 +9,7 @@
 import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
 import { dressStreet } from './dress.js';
+import { parkCars } from './parkedcars.js';
 import { lookNum, lookHex, lookTones } from './look.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
@@ -1243,6 +1244,24 @@ export function buildMapTown(scene, offset, renderer) {
     },
     built: new Set(plots.map((p) => p.id)),
   });
+  // C5b (LOOK-F01-CARS): the parked cars of data/vehicles.json, each its own marked object (parkedcars.js)
+  {
+    const CF = lookNum('look.car_finish'), std = (r, m, row) => grimed(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: r, metalness: m, side: THREE.DoubleSide }), row);
+    parkCars({
+      MAP, root, put, ZONE,
+      levelOn: (id, x, y) => {
+        const r = road(id);
+        return r ? roadLevel(r, x, y, nearOn(r, x, y)) : 0;
+      },
+      mats: {
+        paint: std(CF[0], CF[1], 'car_paint'),
+        bright: std(CF[2], CF[3], 'car_trim'),
+        trim: grimed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'car_trim'),
+        glass: new THREE.MeshStandardMaterial({ color: lookHex('look.colour.car_glass_rgb'), transparent: true, opacity: CF[4], roughness: CF[5], metalness: CF[6], depthWrite: false, side: THREE.DoubleSide }),
+        plate: (map) => grimed(new THREE.MeshLambertMaterial({ map }), 'car_trim'),
+      },
+    });
+  }
   // real glass reflecting the street (4.3.1; his ruling of 4 Oct): one picture of the street all round, taken once
   // from just outside the office's window, is what its plate glass reflects
   if (renderer && mapTown.glassAt) {

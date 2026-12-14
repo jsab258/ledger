@@ -20,7 +20,7 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
-import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame } from './render/look.js';
+import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut } from './render/look.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
@@ -492,7 +492,11 @@ async function boot() {
   };
   // C5b: the weather set whole, for the oracles (test/oracles/C5b/README.md): kind, rain, mist, wet, and with bright
   // true a bright spell until the game minute brightUntil. A switch like C6's wet(): no driver calls it.
-  hook.setWeather = (o) => ({ ...setWeatherTo(o) });
+  hook.setWeather = (o) => {
+    const w = { ...setWeatherTo(o) };
+    lookCut(); // the light was set, not played: the eye opens settled on it (look.js, B-152)
+    return w;
+  };
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.
@@ -510,7 +514,6 @@ async function boot() {
       ui.stepped = stepped;
       lookClock(stepped);
     },
-    lookAfterStep,
     saveText: hook.saveText,
     loadWeek,
     bank: (seconds) => BANK.spend(seconds), // the game's own accumulator, for the door's frames call (8.11.2)
@@ -1447,14 +1450,16 @@ function fixedStep() {
     }
   }
 }
-// C5b (B-152): on the stepped clock the eye measures by the step count alone. The door calls this after each of its
-// steps; when the look's own gap has passed, the picture is drawn once for the measure, outside the logic step's time.
-function lookAfterStep() {
+// C5b (B-152): on the stepped clock the eye measures by the step count alone. When the steps are presented and the
+// look's own gap has passed, the picture is drawn once for the measure, outside the logic step's time. A cut found
+// there (the view or the light was set) leaves that picture exposed for the place left, so it is drawn once more.
+function lookAfterSteps() {
   if (!stepped || window.LEDGER_NORENDER || G.story.phase !== 'play' || !lookStepDue()) return;
-  lookMeasureFrame((t) => {
+  const draw = (t) => {
     syncActors(0, camera);
     frame(0, t, drawCostS > 0 ? drawCostS : undefined);
-  });
+  };
+  if (lookMeasureFrame(draw)) draw(time);
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
@@ -1466,6 +1471,7 @@ function present() {
   // words on the page (prompts, bubbles, the clock, subtitles' ends) are brought up to date here, so a read
   // of the screen straight after a tick sees this tick's words.
   if (stepped && G.story.phase !== 'title') hud(0);
+  lookAfterSteps();
 }
 // The launch's width and height: the window is asked to take that size (a desktop window does; a tab keeps
 // its own) and the picture is fitted to whatever window there is.

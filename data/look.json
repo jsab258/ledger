@@ -794,13 +794,43 @@
    "id": "look.stepped_measure_s",
    "value": 0.5,
    "unit": "s of step time",
-   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): on the stepped clock, how often the door draws a frame for the eye's measure, by the step count alone. Frames the machine's clock draws there never measure, so the same steps and camera give the same exposure. On the real clock look.measure_per_s stands"
+   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): on the stepped clock, the step time that must pass between two of the eye's measures; the picture is drawn for the measure when a run of steps is presented, by the step count alone. Frames the machine's clock draws never measure there, so the same steps and camera give the same exposure. On the real clock look.measure_per_s stands"
   },
   {
    "id": "look.cut_speed_m_s",
    "value": 30,
    "unit": "m/s",
-   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): a drawn camera that moved faster than this between two of the eye's measures has cut to another place (a restored save, a harness's fixed view), and its first measure there is always taken, whatever the dead band holds. 30 m/s is 67 miles an hour, faster than anything in the town is driven"
+   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): the game's own camera moving faster than this between two of the eye's measures has cut to another place (a restored save); its measure there is always taken and the eye opens settled on it. 30 m/s is 67 miles an hour, faster than anything in the town is driven"
+  },
+  {
+   "id": "look.car_finish",
+   "value": [
+    0.34,
+    0.1,
+    0.22,
+    0.3,
+    0.62,
+    0.06,
+    0.5
+   ],
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153): a parked car's surfaces. In order: the paint's roughness and metalness; the lamps', caps' and wheels' roughness and metalness; the glass's opacity, roughness and metalness"
+  },
+  {
+   "id": "look.colour.car_glass_rgb",
+   "value": [
+    0.11,
+    0.14,
+    0.15
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153): a parked car's glass, dark with the grey sky in it"
+  },
+  {
+   "id": "look.cut_m",
+   "value": 5,
+   "unit": "m",
+   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): the picture drawn from a place this much further on than the game's own camera moved between two of the eye's measures was cut to another view (a fixed view placed, moved or taken away); its measure is always taken and the eye opens settled on it"
   }
  ],
  "materials": [
@@ -920,6 +950,32 @@
     0
    ],
    "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b, LOOK-F01-MAT; build/DECISIONS.md B-143): a slate roof lies open to the rain, so it darkens a little, mirrors the sky by the angle it is seen at and takes the sun's highlight in a bright spell (F01's slate row 0.38, 0.58, 0.8 is for a material with a roughness; this one has none); no water stands on a pitch, so the puddles' share is 0"
+  },
+  {
+   "id": "car_paint",
+   "macro": [
+    0.06,
+    0.1,
+    0.8,
+    0.25
+   ],
+   "paint": [
+    0.12,
+    0.25,
+    0.2,
+    0.45
+   ],
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's paint. macro: less colour variation than a wall (0.06), the default row's roughness variation and grain, a little more grime; paint amounts (chips, scratches, chalk, dirt): few chips, some scratches, a chalked top coat and the road's dirt"
+  },
+  {
+   "id": "car_trim",
+   "macro": [
+    0.08,
+    0.1,
+    0.8,
+    0.25
+   ],
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's rubber, plastic, lamps and wheels: the default row's note values with less colour variation and a little more grime"
   }
  ]
 }

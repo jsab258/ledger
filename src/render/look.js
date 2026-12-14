@@ -215,10 +215,13 @@ function gradeAt(state, elev) {
 // measured on a drawn frame; value: the factor now applied; on: the look switch (off draws the pin alone).
 // C5b (B-152): byStep, the stepped clock is on and the eye measures by the step count alone; due, the frame being drawn
 // now is one the step count asked for; eye, where the drawn camera stood at the last measure.
-const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false, byStep: false, due: false, eye: null };
+// own: where the game's own camera stood then; cut: the next measure is of a picture that was set, not played;
+// wasCut: the last measure frame found a cut.
+const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false, byStep: false, due: false, eye: null, own: null, cut: false, wasCut: false };
 const SPELL_EXPOSURE = lookNum('look.spell_exposure');
 const STEPPED_MEASURE_S = lookNum('look.stepped_measure_s'),
-  CUT_SPEED = lookNum('look.cut_speed_m_s');
+  CUT_SPEED = lookNum('look.cut_speed_m_s'),
+  CUT_M = lookNum('look.cut_m');
 // C5b: the picture's view. null is the picture; 'kinds' draws every pixel flat in its surface's key colour with the
 // post chain bypassed (effects.js drawKinds), for the oracles' colour and car measures. A presentation switch, never
 // saved.
@@ -284,6 +287,13 @@ export function lookNow() {
 export function lookStep() {
   A.steps++;
   const [lo, hi] = bounds();
+  aim();
+  A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
+  return A.steps <= A.framesUntil && sinceMeasure() * MEASURE_PER_S >= 1;
+}
+// where the eye is heading, from the scene as last measured
+function aim() {
+  const [lo, hi] = bounds();
   if (A.scene != null && A.scene > 0) {
     const sun = sunAt(G.t),
       pin = curveAt('exposure_pin', sun.elevation);
@@ -291,14 +301,13 @@ export function lookStep() {
     // what the eye settles at, so the row is not undone by the eye (it was divided out here, and did nothing while the eye was free)
     A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside)), POWER), lo, hi);
   } else A.target = clamp(1, lo, hi);
-  A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
-  return A.steps <= A.framesUntil && sinceMeasure() * MEASURE_PER_S >= 1;
 }
 // C5b (B-152): the stepped clock. There the picture is drawn by the machine's clock, a few frames a real second, so
 // which frame the eye measured differed by the run and one build gave two exposures (B-149, B-151). On the stepped
-// clock the eye measures only on frames the step count asks for: the frames after a change of space (lookStep) and one
-// every look.stepped_measure_s of step time, drawn by the door after its step (lookStepDue); a frame the machine's
-// clock draws never measures. The same steps and camera then give the same exposure. On the real clock nothing changes.
+// clock the eye measures only on frames the step count asks for: the frames after a change of space (lookStep), and
+// one after a run of steps once look.stepped_measure_s of step time has passed since the last (lookStepDue; main.js
+// draws it when the steps are presented); a frame the machine's clock draws never measures. The same steps and
+// camera then give the same exposure. On the real clock nothing changes.
 const sinceMeasure = () => (A.steps - A.measuredAt) * STEP_S;
 export function lookClock(stepped) {
   A.byStep = !!stepped;
@@ -306,14 +315,21 @@ export function lookClock(stepped) {
 }
 export const lookStepDue = () => A.byStep && sinceMeasure() >= STEPPED_MEASURE_S;
 // Draw one frame for the eye's measure (the caller's draw), in the frame's time by the step count, so the water and
-// the rain stand the same in it every run.
+// the rain stand the same in it every run. True when the measure found a cut: the picture just drawn was exposed for
+// the place left, so the caller draws it once more.
 export function lookMeasureFrame(draw) {
   A.due = true;
+  A.wasCut = false;
   try {
     draw(A.steps * STEP_S);
   } finally {
     A.due = false;
   }
+  return A.wasCut;
+}
+// The world's light was set, not played (the weather hook): the next measure is a cut.
+export function lookCut() {
+  A.cut = true;
 }
 // The camera's space: a room or the street. Outdoors the clamp holds at once (never brighter than the pin).
 export function lookInside(inside) {
@@ -328,13 +344,18 @@ export function lookInside(inside) {
 // A drawn frame asks whether its picture should be measured (at most so many times a second of step time), and
 // hands the measure back: the cells' luminances, row by row.
 export const lookWantsMeasure = () => (A.byStep ? A.due : sinceMeasure() * MEASURE_PER_S >= 1);
-// eye: where the drawn camera stands, world metres. A camera that moved faster than look.cut_speed_m_s since the last
-// measure has cut to another place (a restored save, a harness's fixed view), and its measure is always taken, so a
-// place is measured the same way whatever was looked at before it (B-152).
-export function lookMeasured(cells, eye) {
-  if (eye) {
-    if (A.eye && Math.hypot(eye.x - A.eye[0], eye.y - A.eye[1], eye.z - A.eye[2]) > CUT_SPEED * Math.max(sinceMeasure(), STEP_S)) A.fresh = true;
+// eye: where the picture was drawn from; own: where the game's own camera stands (world metres). A cut (B-152): the
+// picture moved look.cut_m further than the game's own camera did since the last measure (a fixed view placed, moved
+// or taken away), or the game's own camera moved faster than look.cut_speed_m_s (a restored save), or the light was
+// set (lookCut). A cut has no before to adapt from: its measure is always taken and the eye opens settled on it, so
+// a place is exposed the same way whatever was looked at before it.
+const far = (a, b) => Math.hypot(a.x - b[0], a.y - b[1], a.z - b[2]);
+export function lookMeasured(cells, eye, own) {
+  let cut = A.cut;
+  if (eye && own) {
+    if (A.eye && (far(eye, A.eye) - far(own, A.own) > CUT_M || far(own, A.own) > CUT_SPEED * Math.max(sinceMeasure(), STEP_S))) cut = true;
     A.eye = [eye.x, eye.y, eye.z];
+    A.own = [own.x, own.y, own.z];
   }
   let sum = 0,
     wsum = 0;
@@ -351,7 +372,13 @@ export function lookMeasured(cells, eye) {
   // a measure within the dead band of the one held changes nothing, so the eye does not hunt with every sway of a
   // figure; the first measure of a new place is always taken
   const v = Math.exp(sum / wsum);
-  if (A.scene == null || A.fresh || Math.abs(v / A.scene - 1) > DEAD_BAND) A.scene = v;
+  if (A.scene == null || A.fresh || cut || Math.abs(v / A.scene - 1) > DEAD_BAND) A.scene = v;
+  if (cut) {
+    aim();
+    A.value = A.target;
+    A.wasCut = true;
+  }
+  A.cut = false;
   A.fresh = false;
   A.measuredAt = A.steps;
 }

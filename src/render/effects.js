@@ -388,7 +388,7 @@ class MeasurePass extends Pass {
     renderer.setRenderTarget(old);
     for (let i = 0; i < this.cells.length; i++)
       this.cells[i] = Math.pow(2, ((this.bytes[i * 4] * 256 + this.bytes[i * 4 + 1]) / 65535) * 32 - 16);
-    lookMeasured(this.cells, EYE_NOW.setFromMatrixPosition(drawnCam.matrixWorld));
+    lookMeasured(this.cells, EYE_NOW.setFromMatrixPosition(drawnCam.matrixWorld), camera.position);
   }
   dispose() {
     this.rt.dispose();
