@@ -1,0 +1,16 @@
+{
+ "id": "J30-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-2011",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". The branch needs a short fix round for findings 1 and 2; after that the build can take it in, with the advisor adding the C34 sweep line (finding 3) and syncing the root data files (finding 8)."
+ }
+}
