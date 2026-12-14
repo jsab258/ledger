@@ -3,6 +3,6 @@
  "role": "advisor",
  "step": "reuse-rest",
  "claimed": "2026-12-14T23:47:33+00:00",
- "refreshed": "2026-12-14T23:47:33+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-14T23:47:39+00:00",
+ "state": "stopped"
 }
