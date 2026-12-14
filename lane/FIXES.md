@@ -1,6 +1,6 @@
 # J28: the plans of C25 to D3, mended before they are built
 
-Written 14 December 2026 by the Flash lane (job J28, slice 1), revised in slice 2 after Claude's check 1.
+Written 14 December 2026 by the Flash lane (job J28, slice 1), revised in slice 2 after Claude's check 1 and in slice 3 after Claude's check 2.
 From a read of stage-1-build's tree in this worktree. Nothing in this file changes a plan, a part, data or a test. Every mend below is a proposal, quoted
 against the words it replaces, with its file and step. Every question is for the advisor, with a recommendation
 marked; where a mend would need a design or scope decision it is a question instead.
@@ -305,8 +305,7 @@ says "no such stretch outside a skip or a wait the player chose". A guard oracle
 would fail a run on a skip or wait the player chose, which the judging plan allows.
 
 **Evidence.** FINISH-1.md line 67: "| S41 | five real minutes with nothing new | the screen log and mix(), new
-things as 'Stuck A' lists them | no such stretch outside a skip or a wait the player chose |";
-BUILD-METHOD.md / EXPERIENCE-BOTS-v2's Stuck A definition carries the same exception.
+things as 'Stuck A' lists them | no such stretch outside a skip or a wait the player chose |".
 
 Mend, in production/lane/build-plan/STAGE-1-PROMPT.md line 631 (D1 Finish), replace:
 
@@ -326,14 +325,14 @@ legitimate chosen skips and waits.
 The block: STAGE-1-PROMPT lines 634 to 640. CLK-01 is homed at D2; Reads 7.1 (C4), G28 (C34) and
 FINISH-1.md item 4 exist.
 
-### 1. "every 7.1 bar" names two different bar lists and two control limits, and the three extra bars need the advisor's yes or no
+### 1. "every 7.1 bar" names two different bar lists, and the three extra bars need the advisor's yes or no
 
 **Problem.** D2 Finish says the run "logs every 7.1 bar inside its limit". BLUEPRINT-07-shape.md 7.1 How it
 works gives ten bars, while FINISH-1.md item 4's table gives seven (it drops "under 5% watched", "every scene
 skippable and 60 s at most" and "a search, lost fight or arrest each under 2 min", and adds nothing) and 7.18
 EX-02's pass list gives the same seven. An oracle cannot tell which list is meant, and whether D2's log must
-include the other three is undecided. The control limit also differs: FINISH-1.md item 4 says "within 1.5 real
-minutes of New game", while 7.1 says "control within 1.5 min (here 20 s)".
+include the other three is undecided. Both lists share the same 1.5-minute control limit; 20 s is the figure
+logged against that limit.
 
 **Evidence.** BLUEPRINT-07-shape.md line 20 (7.1 How it works: "Bars (all kept): control within 1.5 min (here
 20 s), a verb with the hands within 3, a choice and a deed within 20, no 60 s without a choice or control,
@@ -372,8 +371,8 @@ along; they are not recomputed here because the start hour is not stated (gap)")
 no clock time named in an authored scene or card is unreachable at 120 real seconds a game hour from its waking
 state."
 
-**Question for the advisor (recommended: state the waking hour).** What clock time is the hand-over at the
-landing on Monday night (the waking state for the first-hour lint)? Recommendation: give the opening card's
+**Question for the advisor (recommended: state the waking hour).** What clock time is the waking state for the
+first-hour lint, at New game (S01's opening)? Recommendation: give the opening card's
 start time in the story lane's own data (or tune.json) and quote it in CLK-01, so the lint and the first-hour
 log read one hour.
 
