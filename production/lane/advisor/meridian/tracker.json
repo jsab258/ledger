@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:48+01:00",
+ "updated": "2026-12-14T15:22+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "The street the Saltline way (C5b, new, before C6): opened 14:40 and the build restarted; a review that was due runs first, then Fable's first slice",
+ "now": "The street the Saltline way (C5b, new, before C6): tests written and red at 15:00; Fable's first slice started 15:17, first frames about 16:40",
  "next": "Then C6, Wet streets and rain (half built), C7 Night and air, B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
@@ -256,11 +256,15 @@
     ],
     [
      "you",
-     "Done 13:39: your pick A, Fable's page is the look's target; 14:39: all three browser stages in full, Unreal sized after"
+     "Done: your pick A (Fable's page is the look's target); all three browser stages in full; the Flash test runs to B1 to B4"
     ],
     [
      "cloud",
-     "Running since 14:40: the build, a due review first, then C5b on Fable"
+     "Done 14:53: review 6, three findings (Sheila stranded by a save inside Mickey's, law numbers lifted mechanically, radios that read as dice)"
+    ],
+    [
+     "cloud",
+     "Running: C5b on Fable since 15:17; the lane writes the story steps' plan mends (C1 to C4, C7b to C14), each checked by Claude"
     ]
    ]
   },
