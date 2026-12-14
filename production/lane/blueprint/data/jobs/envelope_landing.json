@@ -63,13 +63,13 @@
    ]
   },
   {
-   "id": "cut",
+   "id": "back",
    "at": "ferry_landing",
-   "verb": "take the cut back for the tin",
+   "verb": "hand it over; the empty envelope comes back",
    "keys": [
     {
      "way": "choice",
-     "how": "hand it over and take the cut"
+     "how": "hand it over; the empty envelope comes back"
     },
     {
      "way": "choice",
@@ -113,8 +113,8 @@
  ],
  "pay": {
   "to": "tin",
-  "pence": 2000,
-  "note": "economy: Frank's cut a run, nights one, three, five and seven of Act I"
+  "pence": 0,
+  "note": "Act I's runs pay Frank nothing: the envelope comes back empty (2.9.1; ECONOMY-PASS-2026-12 4b)"
  },
  "ledger": "An envelope to the landing, for Mickey's arrangement.",
  "returns": "the line in the book next morning (Sheila); Ron's look",
