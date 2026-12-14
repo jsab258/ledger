@@ -1,0 +1,16 @@
+{
+ "id": "J17-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1153",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": ". No MUST finding: the build can take the work in, with notes 1 to 3 left for the B2 door check."
+ }
+}
