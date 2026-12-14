@@ -1,0 +1,16 @@
+{
+ "id": "J20-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1455",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the seven steps are covered and the table adds up, but the mends in findings 1 to 6 need a fix round before the advisor takes any of them into STAGE-1-PROMPT.md."
+ }
+}
