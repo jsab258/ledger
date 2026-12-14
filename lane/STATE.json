@@ -1,0 +1,16 @@
+{
+ "id": "J27-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1909",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the file covers all ten steps and the counts hold, but the C22 mend and the C23 recommended Finish still write unresolved or unsourced choices in as decided, and a fix round can mend both before the"
+ }
+}
