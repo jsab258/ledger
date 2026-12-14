@@ -8,4 +8,4 @@
 6. [done] `build/DECISIONS.md`: the verifier's J15 line is restored byte for byte (diff against J15 shows one added line only), and a new audit line hb-20261214-1140-verify records the fps and answer change.
 7. [done] B2 Finish and the BUILD-METHOD B2 row now say the game's 60 logic steps a second with the cab's own 120 substeps a second inside it. The advisor is asked in the report.
 8. [done] Checks: `door_tick_test.mjs` 11 of 11; `door_check.py --selftest` clean passes and 10 planted faults caught; recorder test and its clean log (6 lines) pass; `node --check` clean.
-9. [ ] `lane/REPORT.md` and `lane/HANDOFF.md` written.
+9. [done] `lane/REPORT.md` and `lane/HANDOFF.md` written and committed; the report carries the final diff stat.
