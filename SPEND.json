@@ -3099,6 +3099,52 @@
     ],
     "source": "/root/.claude/projects/-home-claude-jobs-J30/f728ff24-d7b8-4a65-97c6-fd62413581d5.jsonl"
    }
+  },
+  {
+   "run": "lane-20261214-2030",
+   "start": "2026-12-14T20:30:24+01:00",
+   "end": "2026-12-14T20:35:34+01:00",
+   "jobs": [
+    {
+     "id": "J30-C3",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 1,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PASS",
+       "musts": 0
+      },
+      "claude-fable-5-2": {
+       "verdict": "PASS",
+       "musts": 0
+      }
+     },
+     "check_of": "J30",
+     "round": 3,
+     "verdict": "PARTLY"
+    }
+   ],
+   "api": {
+    "calls": 4,
+    "dollars": 1.5992
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 62,
+     "cache_read": 2387051,
+     "cache_write": 61748,
+     "output": 8631
+    },
+    "total": 2457492,
+    "messages": 32,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/8f43e129-b5a3-563b-ae08-c8b41192ac6f.jsonl"
+   }
   }
  ],
  "warned": []
