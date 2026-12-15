@@ -12,7 +12,7 @@
 //     a film to a mirror, each step smoother and darker (the ladder), rain rings in it, and the street's own mirror
 //     read at the pixel by its roughness (effects.js draws the mirror);
 //   - the light: the game's own sky light and key (three's lights) for the diffuse part; the sky's picture for
-//     what a surface mirrors; the town's lamp light at night from one map of the lamp pools (maptown.js bakes it);
+//     what a surface mirrors (a smooth dome: SKY_GLSL); the town's lamp light at night from one map of the lamp pools (maptown.js bakes it);
 //     a room behind glass carries its own light;
 //   - soft shadows: three's own shadow read is replaced by a blocker search and a disc filter whose width grows
 //     with the blocker's distance (softShadows()).
@@ -59,13 +59,28 @@ const MAIN_V = `{ vec4 gp_ = vec4(transformed, 1.0);
   vGp = (modelMatrix * gp_).xyz;
   vGn = normalize(mat3(modelMatrix) * objectNormal);
   vGr = vec4(transformed.y - aGrime.x, aGrime.y, aGrime.z, aux); }`;
+// The sky as what a surface mirrors (5.12.1): a smooth dome from the frame's own tones, read by direction and
+// widened by roughness. uSkyA and uSkyB: the horizon away from the key and toward it (one tone on the grey day, the
+// departing rain's slate and the low sun's side in a spell); uSkyT: overhead; uSkyG: what lies under the horizon;
+// uSkyDir: the key's bearing on the ground. No picture of the sky is taken for it: three's own blurred set is drawn
+// through a lens, and a test's fixed view takes every lens over (harness/reads view), which left the harbour black
+// after any change of weather under a fixed view. The level ground's mirror still holds the sky itself, clouds and all.
+export const SKY_GLSL = `uniform vec3 uSkyA; uniform vec3 uSkyB; uniform vec3 uSkyT; uniform vec3 uSkyG; uniform vec2 uSkyDir;
+vec3 qSky(vec3 d, float r){
+  float h = d.y, ts = clamp(dot(normalize(d.xz + vec2(1e-5)), uSkyDir) * 0.5 + 0.5, 0.0, 1.0);
+  vec3 hor = mix(uSkyA, uSkyB, ts * ts * (1.0 - 0.6 * r));
+  vec3 up = mix(hor, uSkyT, pow(clamp(h, 0.0, 1.0), 0.5 + 0.4 * r));
+  vec3 c = mix(uSkyG, up, smoothstep(-0.08 - 0.6 * r, 0.04 + 0.5 * r, h));
+  return mix(c, (uSkyA + uSkyB + uSkyT) * 0.26 + uSkyG * 0.22, r * r); }
+`;
 // what every patched material knows. uMirrorCut: while the street's mirror is drawn (x), a piece that stood under the
 // mirror's level is left out (y), and a height is read the right way up again (z: twice the level).
 const COMMON_F = `uniform float uWet; uniform float uPuddle; uniform float uRain; uniform float uDry; uniform float uTime; uniform float uInside; uniform float uSpecK; uniform float uView;
 uniform sampler2D tRand; uniform vec4 uWetP; uniform vec4 uMacro; uniform vec3 uFoot; uniform float uTint; uniform vec3 uMirrorCut;
 uniform sampler2D uTownLamp; uniform vec4 uTownLampBox; uniform vec4 uTownLampOn; uniform vec3 uSodiumNow; uniform vec3 uShopCol; uniform vec4 uLampK;
-uniform vec3 uSheltLo[8]; uniform vec3 uSheltHi[8]; uniform vec2 uSheltK; uniform float uRoomK;
+uniform vec3 uSheltLo[8]; uniform vec3 uSheltHi[8]; uniform vec2 uSheltK; uniform float uRoomK; uniform float uEnvK;
 varying vec3 vGp; varying vec3 vGn; varying vec4 vGr;
+${SKY_GLSL}
 float qWetOut = 0.0;
 #ifndef Q_SUN_SEEN
 #define Q_SUN_SEEN
@@ -153,7 +168,7 @@ const GROUND_A = `vec2 gx = vec2(vGp.x, -vGp.z); gDist = length(cameraPosition -
   { float gL = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = max(mix(vec3(gL), diffuseColor.rgb, 1.0 + 0.5 * damp * (1.0 - uGnd.z)), 0.0); }
   diffuseColor.rgb *= mix(1.0, uGnd.z, damp * 0.85 + 0.15 * damp * fringe);
   diffuseColor.rgb *= mix(1.0, 0.62, gSoak);
-  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * mix(0.85, 0.42, deep) + vec3(0.004, 0.006, 0.0065) * deep, gPud);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * mix(0.7, 0.35, deep) + vec3(0.004, 0.006, 0.0065) * deep, gPud);
   gRough = mix(uGnd.x, uGnd.y, smoothstep(0.15, 0.85, damp)) + (gGrain - 0.5) * 0.2 * (1.0 - damp * 0.5) + (gMac - 0.5) * 0.14 - gOil * 0.12;
   gRough = mix(gRough, 0.16 + (gGrain - 0.5) * 0.1, gSoak * 0.9);
   gRough = mix(gRough, 0.11, gFilm * 0.8);
@@ -208,9 +223,10 @@ const VIEW_F = `if (uView > 0.5) { float qv = qWetOut;
     #endif
     gl_FragColor = vec4(vec3(qv), 1.0); }`;
 
+const SKY_R = '\n#ifndef USE_ENVMAP\n  { vec3 qR = reflect(-geometryViewDir, geometryNormal); qR = inverseTransformDirection(normalize(mix(qR, geometryNormal, material.roughness * material.roughness)), viewMatrix); if (uMirrorCut.x > 0.5) qR.y = -qR.y; radiance = qSky(qR, material.roughness) * uEnvK; }\n#endif';
 const ALL = []; // every patched material, for the look's switches and the wet read
 export const surfaces = () => ALL;
-const SHARED = ['uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
+const SHARED = ['uSkyA', 'uSkyB', 'uSkyT', 'uSkyG', 'uSkyDir', 'uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
 
 // A material with its rows (by name; the default rows where the data names none for it). o: ground (a ground kind:
 // the row's ground numbers), glass (a see-through pane: its share), room (a room behind glass: lit by its own light,
@@ -236,6 +252,7 @@ export function grimed(mat, name = 'default', o = {}) {
     uSheltK: { value: new THREE.Vector2(SHELTER[0], SHELTER[1]) },
     uLampK: { value: new THREE.Vector4(LAMP_K[0], LAMP_K[1], LAMP_K[2], LAMP_K[3]) },
     uRoomK: { value: 0 },
+    uEnvK: { value: 1 },
   });
   if (gnd) {
     own.uGnd = { value: new THREE.Vector4(...gnd.a) };
@@ -259,12 +276,12 @@ export function grimed(mat, name = 'default', o = {}) {
           '#include <normal_fragment_maps>\n  { vec3 gW = inverseTransformDirection(normal, viewMatrix); float gk = 1.0 - max(gPud, gFilm * 0.75); gW = normalize(vec3(gW.x * gk * uGnd2.x - gN.x, gW.y, gW.z * gk * uGnd2.x + gN.y)); gW = normalize(mix(gW, vec3(-gN.x, 1.0, gN.y), gPud)); normal = normalize((viewMatrix * vec4(gW, 0.0)).xyz); }',
         )
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(uMirK.w), max(gPud, gSoak * 0.5)); material.specularColorBlended = mix(material.specularColor, diffuseColor.rgb, metalnessFactor);')
-        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);\n' + GROUND_REFL);
+        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);' + SKY_R + '\n' + GROUND_REFL);
     } else {
       f = f
         .replace('#include <color_fragment>', '#include <color_fragment>\n' + SURF_A + (o.chip ? '\n  { float qc = qfbm(vGp.xz * 7.0) * 0.6 + qn(vGp.xz * 41.0) * 0.4; if (qc < ' + o.chip.toFixed(3) + ') discard; }' : ''))
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + SURF_R + (wet[3] > 0 ? '\n' + BEADS : ''))
-        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);');
+        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);' + SKY_R);
       // a room behind glass takes no sky light of its own account: it carries its own light (look.room_glow)
       // (seen from the street it stands in the building's own shade: uRoomDim of the light out of doors)
       if (o.room) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * uRoomK * (1.0 - uInside);\n  diffuseColor.rgb *= mix(' + ROOM_DIM.toFixed(3) + ', 1.0, uInside);');
@@ -293,17 +310,10 @@ export function grimed(mat, name = 'default', o = {}) {
 export function roomGlow(shut, open) {
   for (const m of ALL) if (m.userData.room) m.userData.uniforms.uRoomK.value = m.userData.room === 'open' ? open : shut;
 }
-// what the sky's picture is to every patched material: its mirror of the sky (the diffuse sky light is the game's own)
-export function surfaceEnv(tex, share) {
-  for (const m of ALL) {
-    if (m.userData.ownEnv) continue;
-    if (m.envMap !== tex) {
-      const had = !!m.envMap;
-      m.envMap = tex;
-      if (!had) m.needsUpdate = true;
-    }
-    m.envMapIntensity = (m.userData.env == null ? 1 : m.userData.env) * share;
-  }
+// how much of the sky every patched material mirrors: its own share (userData.env, 1 where none is set) times the
+// frame's (the diffuse sky light is the game's own)
+export function surfaceEnv(share) {
+  for (const m of ALL) m.userData.uniforms.uEnvK.value = (m.userData.env == null ? 1 : m.userData.env) * share;
 }
 // the mean of a colour map as the wet albedo test reads it (linear, Rec. 709), for a ground material's calibrated
 // dry albedo (5.3.2): the material's own colour is set so that colour times map is the data's figure

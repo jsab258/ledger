@@ -44,6 +44,13 @@ export const U = {
   tRand: { value: null },
   uSpecK: { value: 0 },
   uView: { value: 0 },
+  // the sky as what surfaces mirror (grime.js SKY_GLSL): the horizon away from the key and toward it, overhead, under
+  // the horizon, and the key's bearing on the ground
+  uSkyA: { value: new THREE.Vector3(0.4, 0.42, 0.44) },
+  uSkyB: { value: new THREE.Vector3(0.4, 0.42, 0.44) },
+  uSkyT: { value: new THREE.Vector3(0.2, 0.22, 0.25) },
+  uSkyG: { value: new THREE.Vector3(0.05, 0.05, 0.05) },
+  uSkyDir: { value: new THREE.Vector2(0, 1) },
   // the six lanterns nearest the eye (their places and strengths), their light and their cone, for the wet ground's sheen
   uGlintP: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, -1e4, 0, 0)) },
   uGlintCol: { value: new THREE.Vector3() },

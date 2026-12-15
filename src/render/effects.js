@@ -44,11 +44,6 @@ let renderer,
   gulls = [],
   blobs,
   roomLight,
-  skyEnv = null, // the sky's picture as what surfaces mirror (LOOK-1): an equirect drawing of the sky, then its blurred set
-  skyEnvRT = null,
-  skyEnvQuad = null,
-  skyEnvKey = '',
-  pmrem = null,
   airPass = null; // the light in the air (LOOK-1): the sun's shafts in a spell, the lamps' cones by night
 // C5b (5.12.4, 5.12.7; B-165): the most streaks a preset draws is the part's 9,000 times the preset's rain density
 // (data/look.json look.rain_streaks, its last number, and look.rain_density)
@@ -107,6 +102,7 @@ const SHADOW_BOX = lookNum('look.shadow_box'),
   SKY_ENV = lookNum('look.sky_env'),
   DECK = lookNum('look.grey_deck'),
   AIR_LIGHT = lookNum('look.air_light'),
+  SMOKE_TONE = lookNum('look.chimney_smoke_tone'),
   LAMP_MAP = lookNum('look.lamp_map');
 const RAD = Math.PI / 180;
 const sunDir = new THREE.Vector3(),
@@ -118,9 +114,9 @@ const kindMats = {};
 const tmp = new THREE.Color(),
   tmp2 = new THREE.Color();
 
-// The sky's own drawing, shared by the sky itself and by the picture of it that surfaces mirror (skyPicture()).
+// The sky's own drawing.
 const SKY_F = `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uBright; uniform float uSkyGain; uniform float uCloud; uniform vec3 uBank; uniform vec3 uSunDir; uniform vec3 uSunCol;
-      uniform vec4 uDeck; uniform vec3 uKeyDir; uniform float uFlip; uniform float uEnv; uniform vec3 uLow; uniform sampler2D tNoise; varying vec3 vD;
+      uniform vec4 uDeck; uniform vec3 uKeyDir; uniform float uFlip; uniform sampler2D tNoise; varying vec3 vD;
       vec4 fb(vec2 p){ return texture2D(tNoise, p * 0.125); }
       void main(){ vec3 d = normalize(vD); d.y *= uFlip; float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
         vec2 q = d.xz / (h + 0.2) * vec2(0.62, 0.8) + vec2(3.1, 7.7);                                      // a flat ceiling, so it crowds toward the horizon
@@ -161,10 +157,9 @@ const SKY_F = `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform
           cloudC = mix(cloudC, hc * 0.6 + cloudC * 0.4, exp(-h * 12.0) * (1.0 - bank * 0.6));
           cloudC *= mix(1.0, uBank.x, bank);                                                                  // the bank's own depth (look.spell_bank_dark): what is sunlit stands light against it
           vec3 bright = mix(clearC, cloudC, cov);
-          bright += uSunCol * smoothstep(0.99990, 0.99996, mu) * 60.0 * (1.0 - cov * 0.9) * (1.0 - uEnv);
+          bright += uSunCol * smoothstep(0.99990, 0.99996, mu) * 60.0 * (1.0 - cov * 0.9);
           c = mix(c, bright * uSkyGain, uBright);
         }
-        if (uEnv > 0.5) { if (d.y < 0.0) c = mix(c, uLow, smoothstep(0.0, 0.25, -d.y)); c = min(c, vec3(5.0)); }
         gl_FragColor = vec4(c, 1.0); }`;
 
 export function initRenderer(cv) {
@@ -252,8 +247,6 @@ export function initRenderer(cv) {
         uDeck: { value: new THREE.Vector4(DECK[0], DECK[1], DECK[2], DECK[3]) },
         uKeyDir: { value: new THREE.Vector3(0, 1, 0) },
         uFlip: { value: 1 },
-        uEnv: { value: 0 },
-        uLow: { value: new THREE.Vector3(0.05, 0.05, 0.05) },
         tNoise: U.tNoise,
       },
       vertexShader:
@@ -267,8 +260,7 @@ export function initRenderer(cv) {
       // LOOK-1 (F01 70-render.js GLSL_SKY, the grey day): the overcast is a whole deck drawn from the same cloud
       // field, bright overhead and where the key sits behind it, darker in its bellies, lighter where it is thin,
       // with rain hanging low; laid over the game's own two tones at their own level (uDeck is how deep its
-      // modelling goes). uFlip turns the sky over for the street's mirror; uEnv draws it as what surfaces mirror
-      // (no disc, and what lies under the horizon a dark ground).
+      // modelling goes). uFlip turns the sky over for the street's mirror.
       fragmentShader: SKY_F,
     }),
   );
@@ -741,6 +733,22 @@ function renderReflection() {
       const m = o.isMesh ? (Array.isArray(o.material) ? o.material[0] : o.material) : null;
       if (m && m.userData && (m.userData.ground || m.userData.kind === 'water')) hide(o);
     });
+  // LOOK-1 (5.12.3: nothing under the ground in a reflection): a patched surface leaves out whatever of it stood
+  // under the level, pixel by pixel (grime.js); anything else that lies wholly under the level, whatever its
+  // material, is left out whole
+  for (const top of scene.children) {
+    if (top === mirrorRoot || !top.visible) continue;
+    top.traverseVisible((o) => {
+      if (!o.isMesh || !o.geometry || (o.material && o.material.userData && o.material.userData.uniforms)) return;
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+      const bs = o.geometry.boundingSphere,
+        e = o.matrixWorld.elements;
+      if (!bs) return;
+      const cy = e[1] * bs.center.x + e[5] * bs.center.y + e[9] * bs.center.z + e[13],
+        sc = Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
+      if (cy + bs.radius * sc < level - MIRROR[1]) hide(o);
+    });
+  }
   // the wet ground samples this target, so it must not be bound while the target is being drawn (no feedback loop)
   const keep = U.tRefl.value;
   U.tRefl.value = blankTex || (blankTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1));
@@ -779,36 +787,6 @@ function renderReflection() {
   U.tRefl.value = keep;
   U.uReflOn.value = 1;
   fx.reflPass = false;
-}
-// LOOK-1 (5.12.1, 5.12.3; F01 70-render.js for the method: its sky drawn into a small picture all round, then blurred
-// by roughness): the sky's picture as what every surface mirrors. The sky's own drawing is laid out flat by bearing
-// and height (no lens, so a test's fixed view cannot take it over), then three's own blur makes the set a rough
-// surface reads. Made again only when the sky's state has changed. The diffuse sky light stays the game's own.
-function skyPicture(key) {
-  if (key === skyEnvKey && skyEnv) return;
-  skyEnvKey = key;
-  const su = sky.material.uniforms;
-  if (!skyEnvRT) {
-    skyEnvRT = new THREE.WebGLRenderTarget(256, 128, { type: THREE.HalfFloatType, depthBuffer: false });
-    skyEnvRT.texture.mapping = THREE.EquirectangularReflectionMapping;
-    skyEnvQuad = new FullScreenQuad(
-      new THREE.ShaderMaterial({
-        depthTest: false,
-        depthWrite: false,
-        uniforms: su,
-        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-        fragmentShader: SKY_F.replace('varying vec3 vD;', 'varying vec2 vUv;').replace('vec3 d = normalize(vD);', 'float ph = (vUv.x - 0.5) * 6.2831853, th = (vUv.y - 0.5) * 3.14159265; vec3 d = vec3(cos(th) * cos(ph), sin(th), cos(th) * sin(ph));'),
-      }),
-    );
-    pmrem = new THREE.PMREMGenerator(renderer);
-  }
-  const old = renderer.getRenderTarget();
-  su.uEnv.value = 1;
-  renderer.setRenderTarget(skyEnvRT);
-  skyEnvQuad.render(renderer);
-  su.uEnv.value = 0;
-  skyEnv = pmrem.fromEquirectangular(skyEnvRT.texture, skyEnv || null);
-  renderer.setRenderTarget(old);
 }
 // LOOK-1 (5.12.1, 5.3.3): the street's wet state as the picture draws it: the game's one wetness; the standing water
 // it implies (the game keeps no puddle level of its own yet: look.puddle_from_wet; a test's switch may set one); and
@@ -989,6 +967,8 @@ export function frame(dt, t, cost) {
     MMn.glasslit.emissiveIntensity = s.on * NIGHT_LAMPS[3];
     roomGlow(lerp(ROOM_GLOW[0], ROOM_GLOW[2], s.on), lerp(ROOM_GLOW[1], ROOM_GLOW[3], s.on));
     if (mapTown.glassEnv) mapTown.glassEnv.mat.envMapIntensity = mapTown.glassEnv.full * (1 - 0.92 * n);
+    // the chimneys' smoke takes the sky light's tone: pale in a spell's sun, slate on the grey day, dark by night
+    if (mapTown.smokeTone) mapTown.smokeTone.set(hemi.color.r, hemi.color.g, hemi.color.b).multiplyScalar((spell ? SMOKE_TONE[1] : SMOKE_TONE[0]) * (hemi.intensity / 3.1));
     // 5.12.1 dry under cover: the eight sheltered boxes nearest the eye go to the patch (map frame to the world's)
     const SH = mapTown.sheltered;
     if (SH.length) {
@@ -1051,17 +1031,22 @@ export function frame(dt, t, cost) {
       au.uCone.value.set(Math.cos(LAMP_MAP[2] * RAD), Math.cos((LAMP_MAP[3] + 6) * RAD));
     }
   }
-  // the sky's picture for what surfaces mirror: made again when the sky has changed
-  if (!ins) {
-    su.uLow.value.set(hemi.groundColor.r, hemi.groundColor.g, hemi.groundColor.b).multiplyScalar((hemi.intensity / Math.PI) * SKY_ENV[1]);
-    skyPicture([spell ? spell.bearing.toFixed(0) + ':' + spell.elevation.toFixed(0) : 'g', n.toFixed(2), dusk.toFixed(2), w.rain.toFixed(1)].join('|'));
-    surfaceEnv(skyEnv.texture, SKY_ENV[0]);
-    if (mapTown.water && mapTown.water.envMap !== skyEnv.texture) {
-      mapTown.water.envMap = skyEnv.texture;
-      mapTown.water.envMapIntensity = WATER_SHARE;
-      mapTown.water.needsUpdate = true;
-    }
+  // LOOK-1 (5.12.1): the sky as what surfaces mirror (grime.js SKY_GLSL): the frame's own sky tones as a smooth
+  // dome. On the grey day and by night the horizon's and the top's own tones; in a spell the two sides of the sky
+  // (look.spell_water_rgb: the departing rain's slate away from the sun, the low sun's side toward it) under the
+  // spell's blue. Under the horizon lies the ground's own light.
+  if (spell) {
+    U.uSkyA.value.set(SPELL_WATER[0], SPELL_WATER[1], SPELL_WATER[2]).multiplyScalar(SPELL_SKY_GAIN * (1 - SPELL_BANK[3] * (1 - SPELL_BANK[0])));
+    U.uSkyB.value.set(SPELL_WATER[3], SPELL_WATER[4], SPELL_WATER[5]).multiplyScalar(SPELL_SKY_GAIN);
+    U.uSkyT.value.set(SPELL_SKY[0], SPELL_SKY[1], SPELL_SKY[2]).multiplyScalar(SPELL_SKY_GAIN * SKY_ENV[2]);
+  } else {
+    U.uSkyA.value.set(hor.r, hor.g, hor.b).multiplyScalar(MIRROR_HOR);
+    U.uSkyB.value.copy(U.uSkyA.value);
+    U.uSkyT.value.set(top.r, top.g, top.b).multiplyScalar(MIRROR_HOR);
   }
+  U.uSkyG.value.set(hemi.groundColor.r, hemi.groundColor.g, hemi.groundColor.b).multiplyScalar((hemi.intensity / Math.PI) * SKY_ENV[1]);
+  U.uSkyDir.value.set(sunDir.x, sunDir.z).normalize();
+  surfaceEnv(ins ? 0 : SKY_ENV[0]);
   fill.intensity = ins ? 0 : n * 5;
   fill.position.copy(camera.position);
   fill.position.y += 1.5;

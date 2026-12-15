@@ -12,7 +12,7 @@
 // F01's baked tiles and one label sheet (bake.js); the ground carries the gutter share in its vertices, kerb stones
 // laid one by one, a cope of single stones; the lamps' pools are baked into one map for the night.
 // Nothing here is simulation: it reads no clock and no chance.
-import { grimeBake, grimed, calibrate } from './grime.js';
+import { grimeBake, grimed, calibrate, SKY_GLSL } from './grime.js';
 import { dressStreet, dustbin, bench } from './dress.js';
 import { parkCars } from './parkedcars.js';
 import { lookNum, lookHex, lookFinish } from './look.js';
@@ -213,7 +213,7 @@ function faceTex(kind) {
 
 // lamps: every lantern's place (map frame) with its ground's height. sheltered: 5.12.1's sheltered boxes (map frame).
 // shopLights: the glass of each shop lit by night. smokes: where each lit fire's smoke starts. mats: the materials by name.
-export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null, lamps: [], sheltered: [], shopLights: [], smokes: [], mats: null, sheet: null, glassEnv: null };
+export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null, lamps: [], sheltered: [], shopLights: [], smokes: [], smokeTone: null, mats: null, sheet: null, glassEnv: null };
 
 // The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame;
 // `renderer`, when given, takes the one picture of the street that the office's plate glass reflects (4.3.1).
@@ -321,13 +321,14 @@ export function buildMapTown(scene, offset, renderer) {
   // near-neutral and led by what it mirrors, with centimetre chop that dies with distance, wind patches and scum at
   // the wall; it mirrors the sky's picture, and the sun's own highlight on it is held under the glare's cap.
   M.water.onBeforeCompile = (sh) => {
-    for (const k of ['uGlareCap', 'tRand', 'uRain', 'uTime', 'uSpecK']) sh.uniforms[k] = U[k];
+    for (const k of ['uGlareCap', 'tRand', 'uRain', 'uTime', 'uSpecK', 'uSkyA', 'uSkyB', 'uSkyT', 'uSkyG', 'uSkyDir', 'uWaterShare']) sh.uniforms[k] = U[k];
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWw;').replace('#include <project_vertex>', '#include <project_vertex>\nvWw = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
         `#include <common>
-        uniform float uGlareCap; uniform sampler2D tRand; uniform float uRain; uniform float uTime; uniform float uSpecK; varying vec3 vWw;
+        uniform float uGlareCap; uniform sampler2D tRand; uniform float uRain; uniform float uTime; uniform float uSpecK; uniform float uWaterShare; varying vec3 vWw;
+        ${SKY_GLSL}
         float wn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(tRand, (i + f + 0.5) / 256.0).r; }
         float wn2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(tRand, (i + f + 0.5) / 256.0).g; }
         float wDist, wGust, wShore;
@@ -338,7 +339,7 @@ export function buildMapTown(scene, offset, renderer) {
         `#include <color_fragment>
         vec2 wx = vec2(vWw.x, -vWw.z); wDist = length(cameraPosition - vWw);
         wGust = smoothstep(0.3, 0.75, wn(wx * 0.021 + 5.0) * 0.6 + wn2(wx * 0.047) * 0.4);
-        wShore = smoothstep(2.2, 0.0, (-7.625 - wx.y) + (wn(wx * 1.3) - 0.5) * 1.5) * smoothstep(0.3, 0.7, wn(wx * vec2(0.4, 1.4)));
+        wShore = smoothstep(2.2, 0.0, abs(-7.45 - wx.y) + (wn(wx * 1.3) - 0.5) * 1.5) * smoothstep(0.3, 0.7, wn(wx * vec2(0.4, 1.4)));   // scum along the quay wall's foot
         diffuseColor.rgb = mix(vec3(0.0045, 0.013, 0.017), vec3(0.035, 0.04, 0.034), wShore * 0.8);`,
       )
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.08, 0.3, smoothstep(12.0, 380.0, wDist)) * (0.75 + 0.5 * wGust) + 0.1 * uRain + wShore * 0.25;')
@@ -353,11 +354,11 @@ export function buildMapTown(scene, offset, renderer) {
       // water gives back more of the sky the lower the eye looks along it; its chop, too small to draw far off,
       // turns faces toward the eye, so the far harbour stands nearer the sky's own tone (look.water_far_mirror)
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  { float wf = mix(0.06, ' + lookNum('look.water_far_mirror').toFixed(3) + ', pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0)); material.specularColor = vec3(wf); material.specularColorBlended = vec3(wf); }')
-      .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);')
+      // it mirrors the sky (the smooth dome every surface reads: grime.js SKY_GLSL) by its share
+      .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);\n  { vec3 wR = reflect(-geometryViewDir, geometryNormal); wR = inverseTransformDirection(normalize(mix(wR, geometryNormal, material.roughness * material.roughness)), viewMatrix); wR.y = abs(wR.y); radiance = qSky(wR, material.roughness) * uWaterShare; }')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n  reflectedLight.directSpecular = min(reflectedLight.directSpecular * uSpecK, vec3(uGlareCap));');
   };
   M.water.customProgramCacheKey = () => 'harbour1';
-  M.water.userData.sky = true; // it takes the sky's picture as what it mirrors (effects.js)
   mapTown.water = M.water;
   // A builder's buckets as meshes of the town's materials (a bucket marked '^' is a mesh of its own).
   // LOOK-1 (8.11.1, the draw calls): with `own` given, only the buckets it names stay the parent's own meshes (a
@@ -1366,6 +1367,44 @@ export function buildMapTown(scene, offset, renderer) {
     });
   }
   sheet.done();
+  // Coal smoke from the pots with a fire under them (F01 70-render.js, its smoke): soft puffs that lean with the wind
+  // and thin as they rise, all of them one drawing. Their places and sizes come from a seed in data, so the same on
+  // every load; the puffs' own grain drifts with the picture's time. effects.js sets their tone by the light.
+  if (mapTown.smokes.length) {
+    const SM = lookNum('look.chimney_smoke'), PN = Math.round(SM[0]), n = mapTown.smokes.length * PN, g = new THREE.InstancedBufferGeometry(), aP = new Float32Array(n * 4), aA = new Float32Array(n * 2), q = rng(SM[5]);
+    let k = 0;
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    for (const [x, y, z] of mapTown.smokes)
+      for (let i = 0; i < PN; i++) {
+        const t = (i + q() * 0.7) / PN, w = t * SM[1], j = (q() - 0.5) * 0.9 * t;
+        aP.set([x + 0.81 * w - 0.59 * j, z + t * 1.7 + t * t * SM[2] + (q() - 0.5) * 0.3 * t, -(y + 0.59 * w + 0.81 * j), 0.4 + t * SM[3]], k * 4);
+        aA.set([SM[4] * Math.pow(1 - t, 0.9) * (0.6 + 0.4 * q()), q() * 40], k * 2);
+        k++;
+      }
+    g.setAttribute('aP', new THREE.InstancedBufferAttribute(aP, 4));
+    g.setAttribute('aA', new THREE.InstancedBufferAttribute(aA, 2));
+    g.instanceCount = n;
+    const smoke = new THREE.Mesh(
+      g,
+      new THREE.ShaderMaterial({
+        uniforms: { uCol: { value: new THREE.Vector3(0.3, 0.31, 0.33) }, tRand: U.tRand, uTime: U.uTime },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.CustomBlending,
+        blendSrc: THREE.OneFactor,
+        blendDst: THREE.OneMinusSrcAlphaFactor,
+        vertexShader: 'attribute vec4 aP; attribute vec2 aA; varying vec2 vQ; varying vec2 vA; void main(){ vec4 mv = viewMatrix * modelMatrix * vec4(aP.xyz, 1.0); mv.xy += position.xy * aP.w; vQ = position.xy; vA = aA; gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform vec3 uCol; uniform sampler2D tRand; uniform float uTime; varying vec2 vQ; varying vec2 vA; void main(){ float d = length(vQ) * 2.0; vec2 p = vQ * 2.6 + vA.y + vec2(uTime * 0.05, -uTime * 0.11); vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float n = texture2D(tRand, (i + f + 0.5) / 256.0).r; float a = smoothstep(1.0, 0.15, d + (n - 0.5) * 0.7) * vA.x; gl_FragColor = vec4(uCol * (0.8 + 0.4 * n) * a, a); }',
+      }),
+    );
+    smoke.name = 'chimney smoke';
+    smoke.frustumCulled = false;
+    smoke.renderOrder = 15;
+    smoke.userData.noMirror = true;
+    root.add(smoke);
+    mapTown.smokeTone = smoke.material.uniforms.uCol.value;
+  }
   // ---------- the lamps' pools by night, baked into one map (5.4.2, 5.12.8; light-weather.json lamp) ----------
   // red: each sodium lantern's pool on the ground, the data's profile (inverse square with cosine and a soft edge from
   // the cone's inner to its outer angle), 1 under the lamp; green: what a lit shop front throws on its pavement, dying
