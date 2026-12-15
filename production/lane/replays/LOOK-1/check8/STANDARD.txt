@@ -1,0 +1,10 @@
+What is judged: "never worse than before". For anything a person sees that an earlier piece of work already made, the game's picture must be at least as good as that earlier work's floor picture, taken at the same place in the same weather; worse fails.
+
+The game: a third-person game set in a British port town in October 1990 (wet brick terraces, a stone quay, a timber ferry landing on piles, a harbour). The pictures are from fixed cameras, 1280 by 720 (the floor's are 1600 by 900; judge the picture, not the size). The game's grey-day standard: a grey, overcast, drizzly afternoon in a northern English port, plausible as a photograph, wet ground that reads wet and gives back the sky and the buildings, brick and paving in true muted colours (no pink or crimson), the far end of a street holding its shapes rather than dissolving into haze. The bright-spell standard: a low sun breaking through after rain on wet ground and brick, glare reading as glare (not blown white), the street mirroring sky and buildings, shade keeping detail.
+
+Frames (same name in both folders = same camera and weather):
+- landing-grey, quay_street_from_quay-grey, mickeys_front-grey: game in its grey day (drizzle, rain level 0.28, wetness about 0.82). The floor's grey frames were made in steady rain with full puddles (wetness 1, puddles 1, rain 0.6), so they are wetter than the game's grey day.
+- landing-bright, quay_street_from_quay-bright, mickeys_front-bright: a bright spell after rain (dry, wetness about 0.92, low sun), both sets.
+- landing-rain, quay_street_from_quay-rain, mickeys_front-rain (game only): the game in steady rain (rain 0.6, wetness 1, puddles 1), the same weather profile as the floor's grey frames; compare each with the floor's grey frame of the same camera.
+
+Interface text over the picture (a subtitle box) is not part of the look.

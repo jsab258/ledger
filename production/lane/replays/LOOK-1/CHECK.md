@@ -19,3 +19,38 @@ The oracle: amend/test/oracles/C5b/f1-picture-at-control.mjs (to go in as test/o
 | LOOK-1 copy (f59bebd86254) | pass, pass, pass | pass, pass, pass | drawn at once (frame 90 to 94 before, 96 to 99 after); Frank on the landing (pictures/check6-look1-1990-at-control.jpg) | drawn |
 
 No page error in any trial. Records: check6-head.json, check6-look.json. Red on the head, green on the copy: LOOK-1's mend (src/main.js lookAfterSteps, turnNow) holds. Pass.
+
+## Check 7: the frame's cost
+
+`LEDGER.benchmark(3)` at 1280 by 720, seed 1990, at the three stands through the harness's fixed view (as the hand-off read it), each weather set as the C5b and C6 oracles set it (bright: setWeather as C5b's brightSpell; rain: rain 0.6, wetness 1, puddles 1). The 8.11.1 caps: 1,000 draw calls, 1.5 million triangles, 16.7 ms a frame.
+
+| Stand, weather | LOOK-1 calls | LOOK-1 triangles | stage-1-build head calls | head triangles |
+|---|---|---|---|---|
+| landing grey | 386 | 1,159,529 | 301 | 688,756 |
+| Quay Street from the quay grey | 659 | 1,226,498 | 1,082 | 745,170 |
+| Mickey's front grey | 652 | 1,222,560 | 1,033 | 740,722 |
+| landing bright | 412 | 1,159,952 | 1,445 | 1,303,059 |
+| Quay Street from the quay bright | 669 | 1,229,058 | 2,226 | 1,359,475 |
+| Mickey's front bright | 666 | 1,226,070 | 2,177 | 1,355,027 |
+| rain, the three stands | 386, 659, 652 | 1.16 to 1.23 million | 301, 1,082, 1,033 | 0.69 to 0.75 million |
+| spell after rain (LEDGER.wet brightSpell, wetness 1, puddles 1), the three | 412, 670, 666 | 1.18 to 1.25 million | not read | |
+
+Calls and triangles are within the caps at every stand and weather (busiest: 670 calls, 1.25 million triangles); the head was over the call cap at four of nine (2,226 at most). Frame time: not measured on his card. This machine draws in software (llvmpipe), so its figures are not 8.11.1's; read for the ratio only, LOOK-1's frame took 1.4 to 2.7 s against the head's 0.76 to 1.6 s at the same stands, 1.6 to 2.3 times as long, which points to heavier shading per pixel and is the thing to read first on the RX 6700. Records: check7-look-capture.json, check7-head-capture.json. Pass on calls and triangles; frame time owed on his card.
+
+## Check 8: never worse than before (F01's floor)
+
+Judged by a fresh subagent (the blind judge exited 3: no key in this environment), given only check8/STANDARD.txt, F01's six floor frames (renamed by stand and weather, no maker in the names) and the game's nine frames (check8/game-*.jpg, seed 1990, 1280 by 720, taken after the 270-step settle at the three stands: the grey day as reached, the bright spell as C5b's oracles set it, and rain at F01's rain profile). It was not told who built either. Its record: check8/VERDICTS.json.
+
+| Comparison | F01 | LOOK-1 | Verdict |
+|---|---|---|---|
+| landing, grey | 7 | 5.5 | worse: deck and paving dull, give back little sky; flatter, milky |
+| Quay Street from the quay, grey | 6 | 7 | at least as good: far street holds its shapes, truer brick |
+| Mickey's front, grey | 7 | 6.5 | worse: flags pale and nearly dry-looking, no sheen |
+| landing, bright | 7 | 5 | worse: no low sun read, no glare, faint shadows, ground barely mirrors |
+| Quay Street from the quay, bright | 6 | 6.5 | at least as good |
+| Mickey's front, bright | 7 | 6 | worse: ground dry and matte, weak shadows |
+| landing, rain (against F01's grey) | 7 | 6 | worse: puddles there but reflections weak and blurred, milky veil |
+| Quay Street from the quay, rain | 6 | 7.5 | at least as good |
+| Mickey's front, rain | 7 | 7.5 | at least as good |
+
+Five of nine worse: check 8 fails. My own look agrees with the landing in the bright spell (the frame reads overcast; F01's has the sun's glare on the water and long shadows), and a second capture with the spell lit through LEDGER.wet (brightSpell, wetness 1, puddles 1), the hand-off's own setting, shows the same faint-shadowed landing, so it is not the way the spell was set. Note against the judge: F01's grey frames are F01's rain profile, so the game's grey day (drizzle at 0.8) is judged against wetter frames, as the hand-off says; but the rain frames at the same profile still lose at the landing.

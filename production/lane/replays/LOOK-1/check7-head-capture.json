@@ -1,0 +1,182 @@
+[
+ {
+  "seed": 1990,
+  "weather": "grey",
+  "stand": "landing",
+  "weatherRead": {
+   "kind": "drizzle",
+   "rain": 0.28,
+   "wet": 0.8140933333333384,
+   "bright": false
+  },
+  "bench": {
+   "ms": 759.2,
+   "calls": 301,
+   "tris": 688756,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ },
+ {
+  "seed": 1990,
+  "weather": "grey",
+  "stand": "quay_street_from_quay",
+  "weatherRead": {
+   "kind": "drizzle",
+   "rain": 0.28,
+   "wet": 0.8267866666666763,
+   "bright": false
+  },
+  "bench": {
+   "ms": 992.5,
+   "calls": 1082,
+   "tris": 745170,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ },
+ {
+  "seed": 1990,
+  "weather": "grey",
+  "stand": "mickeys_front",
+  "weatherRead": {
+   "kind": "drizzle",
+   "rain": 0.28,
+   "wet": 0.8394800000000142,
+   "bright": false
+  },
+  "bench": {
+   "ms": 1086.5,
+   "calls": 1033,
+   "tris": 740722,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ },
+ {
+  "seed": 1990,
+  "weather": "bright",
+  "stand": "landing",
+  "weatherRead": {
+   "kind": "dry",
+   "rain": 0,
+   "wet": 0.9245399999999904,
+   "bright": true
+  },
+  "bench": {
+   "ms": 1143.7,
+   "calls": 1445,
+   "tris": 1303059,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ },
+ {
+  "seed": 1990,
+  "weather": "bright",
+  "stand": "quay_street_from_quay",
+  "weatherRead": {
+   "kind": "dry",
+   "rain": 0,
+   "wet": 0.9190999999999809,
+   "bright": true
+  },
+  "bench": {
+   "ms": 1383.4,
+   "calls": 2226,
+   "tris": 1359475,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ },
+ {
+  "seed": 1990,
+  "weather": "bright",
+  "stand": "mickeys_front",
+  "weatherRead": {
+   "kind": "dry",
+   "rain": 0,
+   "wet": 0.9136599999999715,
+   "bright": true
+  },
+  "bench": {
+   "ms": 1570.5,
+   "calls": 2177,
+   "tris": 1355027,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ },
+ {
+  "seed": 1990,
+  "weather": "rain",
+  "stand": "landing",
+  "weatherRead": {
+   "kind": "rain",
+   "rain": 0.6,
+   "wet": 1,
+   "bright": false
+  },
+  "bench": {
+   "ms": 849.2,
+   "calls": 301,
+   "tris": 688762,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ },
+ {
+  "seed": 1990,
+  "weather": "rain",
+  "stand": "quay_street_from_quay",
+  "weatherRead": {
+   "kind": "rain",
+   "rain": 0.6,
+   "wet": 1,
+   "bright": false
+  },
+  "bench": {
+   "ms": 1078,
+   "calls": 1082,
+   "tris": 745176,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ },
+ {
+  "seed": 1990,
+  "weather": "rain",
+  "stand": "mickeys_front",
+  "weatherRead": {
+   "kind": "rain",
+   "rain": 0.6,
+   "wet": 1,
+   "bright": false
+  },
+  "bench": {
+   "ms": 1188.9,
+   "calls": 1033,
+   "tris": 740726,
+   "w": 1280,
+   "h": 720,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvm"
+  },
+  "pageErrors": 0
+ }
+]
