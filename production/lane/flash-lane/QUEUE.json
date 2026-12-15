@@ -17,7 +17,8 @@
   "why": "his answer 14 Dec 08:13: warn at US$3 left; the lane stops at US$1 so no round dies mid-slice when the credit runs out"
  },
  "workers": 6,
- "browser_workers": 3,
+ "browser_workers": 1,
+ "browser_workers_why": "advisor, 16 Dec 00:55: one game in a browser at a time. The lane's machine has about 7.5 GB and two cores, drawing in software; one game on the new look takes about 2.2 GB (measured 16 Dec 00:52, A1's openGame on LOOK-1c), and the B4 opening found two at once ran out of memory. The round of 15 Dec 22:43 ran three (SB2, SB6, SC6) and never ended. Each worker now has the machine to itself, as the build's own Flash builder does.",
  "slice": {
   "wrap": 40,
   "handoff": 44,
@@ -1679,13 +1680,14 @@
    "check": true
   },
   {
-   "id": "SB6",
-   "title": "Build B6 Sight and sound ahead of the build (his A, 15 Dec 20:36)",
-   "brief": "jobs/SB6-build-B6.md",
+   "id": "SB3",
+   "title": "Build B3 The driving yard ahead of the build, on B2's draft (his A, 15 Dec 20:36)",
+   "brief": "jobs/SB3-build-B3.md",
    "base": "origin/lane-base/look-b1",
    "fetch": [
     "lane-base/look-b1",
-    "lane-2026-11"
+    "lane-2026-11",
+    "flash-lane/SB2"
    ],
    "paths": [
     "src",
@@ -1746,14 +1748,13 @@
    "check": true
   },
   {
-   "id": "SB3",
-   "title": "Build B3 The driving yard ahead of the build, on B2's draft (his A, 15 Dec 20:36)",
-   "brief": "jobs/SB3-build-B3.md",
+   "id": "SB4",
+   "title": "Build B4 The fight core ahead of the build (his A, 15 Dec 20:36)",
+   "brief": "jobs/SB4-build-B4.md",
    "base": "origin/lane-base/look-b1",
    "fetch": [
     "lane-base/look-b1",
-    "lane-2026-11",
-    "flash-lane/SB2"
+    "lane-2026-11"
    ],
    "paths": [
     "src",
@@ -1780,9 +1781,9 @@
    "check": true
   },
   {
-   "id": "SB4",
-   "title": "Build B4 The fight core ahead of the build (his A, 15 Dec 20:36)",
-   "brief": "jobs/SB4-build-B4.md",
+   "id": "SB6",
+   "title": "Build B6 Sight and sound ahead of the build (his A, 15 Dec 20:36)",
+   "brief": "jobs/SB6-build-B6.md",
    "base": "origin/lane-base/look-b1",
    "fetch": [
     "lane-base/look-b1",
