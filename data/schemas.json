@@ -20257,7 +20257,7 @@
    }
   },
   "look.json": {
-   "x-made": "by the C5 builder 2026-12-10 (hb-20261210-0818-build, decision B-112): the look's numbers beyond tune.json's cap; the blueprint's schemas.json named no format for it",
+   "x-made": "by the C5 builder 2026-12-10 (hb-20261210-0818-build, decision B-112): the look's numbers beyond tune.json's cap; the blueprint's schemas.json named no format for it. Amended 2026-12-15 (C6 slice 4, B-187): a material's wet row is 5.12.1's four numbers [darkening, roughness multiplier, vertical wetness, beads], not C5b's three",
    "type": "object",
    "required": [
     "file",
@@ -20373,8 +20373,8 @@
        },
        "wet": {
         "type": "array",
-        "minItems": 3,
-        "maxItems": 3,
+        "minItems": 4,
+        "maxItems": 4,
         "items": {
          "type": "number",
          "minimum": 0,
