@@ -594,8 +594,8 @@
    },
    "attempt_builder": {
     "attempt": 1,
-    "builder": "fable",
-    "why": "attempt fable (planned; PF 69.0 + one slice 3.7 < 95; reading 69% at 2026-12-10T14:14+01:00 + 0.00 Fable builder hours x f 2.8 (measured, the newest of 5 intervals))"
+    "builder": "flash",
+    "why": "his pick A of 15 Dec 08:13, for the weekly limit (30% at 06:14, about 1.3 points an hour overnight, mostly Fable builder hours): this attempt goes on with Flash; Fable only after two failed Flash attempts (his rule of 10 Dec 16:08 for look steps); slices 1 and 2 were Fable's"
    },
    "rulings": [
     {
@@ -630,8 +630,8 @@
    "builder": "fable",
    "attempt_builder": {
     "attempt": 1,
-    "builder": "fable",
-    "why": "his pick A of 14 Dec 17:23: C7 straight to Fable, as C5b, so the look is done by the morning (the Flash test is measured on B1 to B4)"
+    "builder": "flash",
+    "why": "his pick A of 15 Dec 08:13, for the weekly limit (30% at 06:14, about 1.3 points an hour overnight, mostly Fable builder hours): this attempt goes on with Flash; Fable only after two failed Flash attempts (his rule of 10 Dec 16:08 for look steps)"
    }
   },
   {
@@ -3808,7 +3808,12 @@
    "B8b",
    "B8c"
   ],
-  "look_why": "His pick A of 10 Dec 16:08, after the blind C5 comparison (Fable, then Opus, then Flash on looks; the gap small to his eye): look steps Flash first, a second Flash try with the checker's notes, Fable as the last resort. Replaces skip_steps (his 9 Dec 14:00: look steps on Fable at maximum)."
+  "look_why": "His pick A of 10 Dec 16:08, after the blind C5 comparison (Fable, then Opus, then Flash on looks; the gap small to his eye): look steps Flash first, a second Flash try with the checker's notes, Fable as the last resort. Replaces skip_steps (his 9 Dec 14:00: look steps on Fable at maximum).",
+  "look_fallback": {
+   "builder": "opus",
+   "until": "2026-12-21T13:00:00+01:00",
+   "why": "his pick A of 15 Dec 08:17: this week, after two failed Flash attempts, a look step falls back to Opus, not Fable (the weekly limit)"
+  }
  },
  "trial": {
   "verdict": "opus enough",
