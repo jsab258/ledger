@@ -383,7 +383,7 @@ function mkRain(n) {
         vL = texture2D(uLampMap, (wp.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, wp.y));
         vQ = position.xy; gl_Position = projectionMatrix * viewMatrix * vec4(wp + uOld, 1.0); }`,
     fragmentShader: `uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; varying vec2 vQ;
-      void main(){ vec3 c = vec3(0.55,0.6,0.66) * (0.15 + 0.85 * uDay) + uSodium * vL * 0.9;
+      void main(){ vec3 c = vec3(0.6,0.62,0.64) * (0.15 + 0.75 * uDay) + uSodium * vL * 0.9;
         float e = 1.0 - abs(vQ.x) * 2.0, t = smoothstep(0.0, 0.25, vQ.y) * smoothstep(1.0, 0.6, vQ.y);
         gl_FragColor = vec4(c * vA * e * t, 1.0); }`,
   });
