@@ -1,0 +1,270 @@
+{
+ "judge": "verifier hb-20261215-1427-verify (Claude Opus 5.5), C6 attempt 1",
+ "kfdir": "build/artifacts/keyframes/C6",
+ "keyframes": [
+  {
+   "set": "C6-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry landing in a bright spell after rain: deck, shelter and Quay Street behind it read; Frank grounded with his shadow"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the ground with a contact shadow where seen; no other person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the deck reads wet: a water film mirrors the buildings, crates and posts, sun from behind left, as a spell after rain should"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay: street, harbour and terraces read under a dark sky lit by low sun"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the road reads wet with a soft mirror of the kerb and lamps; no puddles stand as water anywhere on road or flags though puddles is 1 (5.12.3 'puddles as water'); the brick reads a flat saturated orange beside F01's natural brick on the same stand; passed narrowly on the road's own wet read"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front and its rank read: shopfronts, signs, lamps, the street"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "pavement flags show only a faint sheen by the lamp post; road mirrors lamps and cars; no puddles at puddles 1; passed narrowly on the wet road"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard behind Mickey's reads: walls, setts, bays, shed"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: at wetness 1 and puddles 1 after rain the yard's setts and the pavement below read pale, matte and dry: no darkening a player can see, no sheen, no puddle, nothing mirrored; the picture does not show the state set (5.12.3 Standard 'dark and glistening, mirroring sky and buildings, with puddles as water')"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "inside Mickey's office looking out: counter, window, the street outside read"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "indoors dry, the street beyond the window wet and bright; matches"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the game's own camera at the landing with control back: Frank grounded, place readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the ground with a contact shadow where seen; no other person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the deck reads wet with mirrored buildings, as frame 1"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry landing in a bright spell after rain: deck, shelter and Quay Street behind it read; Frank grounded with his shadow"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the ground with a contact shadow where seen; no other person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the deck reads wet: a water film mirrors the buildings, crates and posts, sun from behind left, as a spell after rain should"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay: street, harbour and terraces read under a dark sky lit by low sun"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the road reads wet with a soft mirror of the kerb and lamps; no puddles stand as water anywhere on road or flags though puddles is 1 (5.12.3 'puddles as water'); the brick reads a flat saturated orange beside F01's natural brick on the same stand; passed narrowly on the road's own wet read"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front and its rank read: shopfronts, signs, lamps, the street"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "pavement flags show only a faint sheen by the lamp post; road mirrors lamps and cars; no puddles at puddles 1; passed narrowly on the wet road"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard behind Mickey's reads: walls, setts, bays, shed"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: at wetness 1 and puddles 1 after rain the yard's setts and the pavement below read pale, matte and dry: no darkening a player can see, no sheen, no puddle, nothing mirrored; the picture does not show the state set (5.12.3 Standard 'dark and glistening, mirroring sky and buildings, with puddles as water')"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "inside Mickey's office looking out: counter, window, the street outside read"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "indoors dry, the street beyond the window wet and bright; matches"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the game's own camera at the landing with control back: Frank grounded, place readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the ground with a contact shadow where seen; no other person in frame"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes read whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the deck reads wet with mirrored buildings, as frame 1"
+    }
+   }
+  }
+ ]
+}

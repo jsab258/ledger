@@ -1,155 +1,27 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "C6",
  "attempt": 1,
- "slice": 4,
- "run": "hb-20261215-1311-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-15T14:16:00+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "C6 is complete against its oracles on final build 9672258cbb02: C6-O1 to O5 and C6-O7 pass both seeds, C6-O4 passes with wetOver 0, insideStreak 0, controlStreak 0.0022 (> 0.002), controlWetness 0.915, floorPoints 149 none missed, frames 112; C6-O6's machine screens pass both seeds and only the judge verdicts are owed",
-  "Fixed the data schema C6 slice 3 missed: data/schemas.json look.json.materials[].wet now accepts 5.12.1's four numbers (0 to 1); how_to_read describes the four-number row and wet_ground (B-187). harness/data_validator.py reads 0 failures in 291 files",
-  "Reran C5b-O4 and C5b-O6 on the final build (albedo 0.0705/0.131, wet_upright 3.6): both pass both seeds (brick pink 0.0502 at Mickey's front and 0.1175 at Quay Street from the quay, bar 0.15; no blown glare pixels)",
-  "Wet rows on every look material with wet_ground; ground albedos scaled to 0.0705 asphalt and 0.131 flags/setts; wet.js/wetglsl.js extend grime.js for every lit material, dry mask under landing_shelter and shelter_bus_qs, rain removed under cover, wetness and sunlit views, LEDGER.wet() read and switch; bus shelter restored; tuning in look.json (B-175 to B-186)"
- ],
- "files_touched": [
-  "data/schemas.json",
-  "data/look.json",
-  "src/render/look.js",
-  "src/render/core.js",
-  "src/render/wetglsl.js",
-  "src/render/grime.js",
-  "src/render/wet.js",
-  "src/render/maptown.js",
-  "src/render/effects.js",
-  "src/render/dress.js",
-  "src/main.js",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
- ],
+ "run": "hb-20261215-1428-verify",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-15T15:05:00+01:00",
+ "check": "2 oracles twice (C6-O6's judged half) and 8 never worse than before (F01-LOOK's floor)",
+ "seed": 1990,
+ "game_time": "15:38 (game minute 938.6, tick 308), the bright spell set by wet({weather: 'dry_overcast', wetness: 1, puddles: 1, brightSpell: true})",
+ "faults": [],
+ "console_errors": [],
+ "invariant": null,
+ "last_screen": "frame 125, no subtitles, prompts or panels, ledger shut, no person in view (C6-O6 keyframe 4, the yard behind Mickey's)",
+ "screenshot": "build/diag/C6-a1-yard-dry.jpg",
  "failing_oracles": [
   {
    "oracle": "C6-O6",
-   "last_error": "judge owed: no verdicts record (C6_VERDICTS); machine screens pass both seeds on final build 9672258cbb02 (6 keyframes each, nearBlack 0.0052 to 0.1263, lumaStd 41.31 to 54.95)"
+   "last_error": "judged half failed on both seeds (record build/diag/C6-verdicts-attempt1.json, accepted by harness/keyframe_rubric.py: 2 rubric fails): keyframe 4, the yard behind Mickey's, action_matches_state: at wetness 1 and puddles 1 after rain the setts and the pavement below read pale, matte and dry, with no darkening a player can see, no sheen, no puddle and nothing mirrored (5.12.3 Standard 'dark and glistening, mirroring sky and buildings, with puddles as water'). Machine screens pass on all twelve frames"
+  },
+  {
+   "oracle": "check 8 (EARLIER-WORK F01-LOOK, floor production/previews/look-F01/)",
+   "last_error": "beside F01's bright frames at the same stands the game's wet street is worse: F01's flags and road glisten and hold puddles mirroring the kerb, lamps and buildings; the game shows no standing puddle in any of the six frames at puddles 1, its flags only a faint sheen by a lamp post (Mickey's front) or none (the yard), and the brick under the spell a flat saturated orange where F01's keeps its variation. Side by side: build/diag/C6-a1-floor-vs-game.jpg (F01 above, the game below)"
   }
  ],
- "open_items": {
-  "not_designed": [
-   "C6 on this head has no seeded day weather plan, spells or self-opening bright spells (src/game/weather.js from the 10 Dec slices is not brought over); weather kind changes stay the head's simple seeded pick and brightSpell is lit only through wet({brightSpell:true})",
-   "Puddles are the standing profile's table level unless set by wet({puddles}); filling, draining and a saved puddle field (save version 6) are not built",
-   "Splashes, drip bands and drips, puddle ripples, an authored per-street puddle mask and the night lamp backlight on rain are not built (5.12.4, 5.12.3)",
-   "Sheltered boxes exist only for the two roofed map shelters (landing and bus stop); boxes for awnings, blinds, canopies, porches, bay roofs, deep doorway recesses and car undersides are not in the map/kit data and were not built",
-   "Frank's clothes do not carry the coat's wetness yet: wetFrank is never wired to his render root, so the coat read moves but his drawn coat does not",
-   "Glass recipe (baked dust, drips, rain trails) is not built; glass carries only the 5.12.1 row 0,1,0,0"
-  ],
-  "cannots": [
-   {
-    "what": "C6-O4's fixed 4 m cameras for the landing shelter read the floor through the map's own dressing: the grit bin at (6.1, -5.85) stood between the east camera and 45 of 105 inside floor points and read wetness 1.0 where the oracle expects at most 0.15; inside points along the south edge landed on the quay cope and railing (B-183, B-186)",
-    "workaround_tried": "the wetness view draws the ground plus any piece standing inside a roofed shelter's plan (all other walls, props and rain left out), so the mask is read on the floor and under-cover pieces; the sunlit view draws every lit surface with a white open sky (B-178, B-180, B-186)"
-   },
-   {
-    "what": "C6-O3 at C5b's look.spell_sky_light_share 0.72 read the shaded street at 0.661 to 0.741 of grey at three stands; raising sky light alone was cancelled by eye adaptation (yard stayed 0.778 at 1.30), and the sunlit view drew the sky black so sky pixels counted as shade",
-    "workaround_tried": "sunlit view background white for the open sky, spell sky share back to 1.15, look.spell_exposure raised 1.2 to 1.30 (B-180, B-185); O3 passes both seeds (ratios 1.248, 0.894, 1.162, 0.803; 0.803 is a narrow margin at Mickey's yard)"
-   },
-   {
-    "what": "C6-O4 control streak threshold (>0.2%) read 0.08% at C5b's rain light/least width; brightening rain bluish pushed C5b-O4's brick pink over its bar",
-    "workaround_tried": "rain least width 0.005 m and neutral grey day light 1.10 (B-181); O4 controlStreak 0.0022 on both seeds; C5b-O4 brick pink 0.1175 at Quay Street from the quay (bar 0.15)"
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "look.wet_* (shelter_share 0.12, shelter_edge_m 0.3, up_from_to 0.15/0.85, splash_band_m 0.5, saturation 0.5, normal_flatten 0.45, carried_dries 0.1, outdoor_margin 20, scan_frames 30, shelter_boxes 8)",
-    "source": "5.12.1 note values / chosen 7 Dec / builder's first values as their src rows say"
-   },
-   {
-    "row": "look.wet_shelter_roof_over_m 0.15",
-    "source": "maptown.js shelter roof geometry (roof 0.3 m wider than its plot)"
-   },
-   {
-    "row": "look.albedo_asphalt_wet 0.0705, look.albedo_paving_wet 0.131",
-    "source": "5.3.2 prior research measured wet reflectances (asphalt 0.07-0.08, flags 0.13-0.22), set at the lower edge so C5b-O5's grey spread holds"
-   },
-   {
-    "row": "data/look.json materials wet rows (four numbers each)",
-    "source": "5.12.1 rows (note values) and wet_street_table rain shares 0.72/0.57 for asphalt/paving/kerbstone; roughness multipliers 0.3, 0.12, 0.12 and vertical wetness values are 5.12.1 note values / builder's first values"
-   },
-   {
-    "row": "look.wet_hold_game_minutes 10080",
-    "source": "builder's first value (a week of game days; the weather switch holds the profile)"
-   },
-   {
-    "row": "look.spell_sky_light_share 1.15, look.spell_exposure 1.30, look.wet_upright last 3.6",
-    "source": "builder's first values tuned to C6-O3's 0.8 floor and C5b-O4's brick pink bar (B-180, B-182, B-185)"
-   },
-   {
-    "row": "look.rain_streaks least width 0.005, rain day light vec3(0.6,0.62,0.64) x 1.10",
-    "source": "builder's first values tuned to C6-O4's 0.2% control streak floor (B-181)"
-   }
-  ],
-  "proxies": [
-   "ground reflectances met by scaling each ground material's colour at load (texture mean measured as the oracle reads it) rather than redrawing the texture tiles"
-  ],
-  "player_moments": [
-   "Walking in rain normally: the weather is the head's simple seeded pick, bright spells never open on their own, and puddles/splashes/drips are absent, so the street's rain reads as wet dark ground with streaks only",
-   "Frank's coat: his coat wetness changes only after wet({coat}) has been called (the test switch); no weather-driven clothing wetness in normal play"
-  ]
- },
- "owed_art": [],
- "decision_lines": [
-  "B-175",
-  "B-176",
-  "B-177",
-  "B-178",
-  "B-179",
-  "B-180",
-  "B-181",
-  "B-182",
-  "B-183",
-  "B-184",
-  "B-185",
-  "B-186",
-  "B-187"
- ],
- "minutes": 64,
- "faults": [],
- "working_note": {
-  "built": [
-   "Final build 9672258cbb02 = commit before slice 4 plus B-187 schema fix (data/schemas.json look.json.materials[].wet four numbers, 0 to 1) and look.json how_to_read describing the four-number wet row and wet_ground.",
-   "Every C6 oracle passes both seeds except C6-O6's judged half: C6-O1 to O5 passed in the full run on 9672258cbb02; C6-O6 machine screens pass (judge owed); C6-O7 passed both seeds alone on 9672258cbb02 (coat 1 at door, 0.899 one game minute in, 0 at ten).",
-   "C6-O4 full run on 9672258cbb02: wetOver 0, floorPoints 149 floorMissed 0, frames 112, controlWetness 0.915, insideStreak 0, controlStreak 0.0022 (> 0.002); both seeds identical.",
-   "C5b-O4 and C5b-O6 rerun on 9672258cbb02: both pass both seeds (brick pink 0.0502/0.1175 bar 0.15; zero blown glare pixels).",
-   "harness/data_validator.py on data/: 0 failures in 291 files (0 of 9801 records without src); a1_save_migration all 23 cases hold."
-  ],
-  "next": [
-   "Verify C6: O6 needs the verifier's judge verdicts record (C6_VERDICTS) over C6_KEYFRAMES; machine half and all other C6 oracles pass.",
-   "No oracle work left before verification: O6's judge verdicts record over C6_KEYFRAMES is all that remains.",
-   "Remaining C6 design work: seeded weather plan/spells/bright-spell opening (old src/game/weather.js from 938857b1c), saved puddles (save v6), splashes/drips/ripples, authored puddle mask, lamp backlight on rain, more sheltered boxes, coat wired to Frank's render root, glass recipe."
-  ],
-  "files": [
-   "data/schemas.json: look.json materials wet row shape four numbers (B-187)",
-   "data/look.json: 13 material wet rows, wet_ground, look.wet_*/spell/albedo/rain numbers",
-   "src/render/wet.js: wet registry, material patch, wet read/switch, wetness/sunlit views, sheltered boxes, coat",
-   "src/render/wetglsl.js: shared GLSL for cover mask, cloud shade, wet views and uniform binding",
-   "src/render/grime.js: four-number wet rows, wet_ground, cover mask, views, general up-face wet",
-   "src/render/maptown.js: ground albedo scaling, water glass row, landing shelter box, bus shelter geometry and box",
-   "src/render/effects.js: wetFrame, wet views bypassing post chain, rain cover removal, neutral day light",
-   "src/render/core.js: U wet view/box/sun uniforms, canvasLinearMean",
-   "src/render/look.js: lookWet four numbers, lookWetGround",
-   "src/render/dress.js: skips map props inside roofed shelter plans",
-   "src/main.js: hook.wet, wetStep in fixedStep",
-   "build/DECISIONS.md: B-175 to B-187"
-  ],
-  "tests_ran": [
-   {"test": "C6 full run on final build 9672258cbb02 (O1-O6 completed; runner hit its 30 min limit during O7 and was stopped)", "result": "O1-O5 pass both seeds (O2 0.0705/0.131; O3 ratios 1.248/0.894/1.162/0.803; O4 wetOver 0, floorPoints 149, frames 112, controlWetness 0.915, controlStreak 0.0022; O5 worst 0); O6 machine screens pass, judge owed only; O7 not reached before runner limit."},
-   {"test": "C6-O4 full run on build f57d7e4ab168 (slice 3 final before schema/how_to_read text change)", "result": "pass both seeds: wetOver 0, floorPoints 149, floorMissed 0, frames 112, controlWetness 0.915, insideStreak 0, controlStreak 0.0022"},
-   {"test": "C6-O7 on final build 9672258cbb02", "result": "pass both seeds: coat 1 at door, 0.899 one game minute in, 0 at ten; indoor materials wetness 0"},
-   {"test": "C5b-O4 on final build 9672258cbb02", "result": "pass both seeds: brick pink 0.0502 / 0.1175 (bar 0.15), chroma 17.3/15.4, hue 49.6/47.5"},
-   {"test": "C5b-O6 on final build 9672258cbb02", "result": "pass both seeds: 0 blown pixels at all three stands"},
-   {"test": "harness/data_validator.py --data data", "result": "0 failures in 291 files (0 of 9801 records without src)"},
-   {"test": "test/builder/a1_save_migration.mjs", "result": "all 23 cases hold"}
-  ]
- },
- "next_action": "Verify C6: O6's judge verdicts are the only owed half. On final build 9672258cbb02 O1-O5 and O7 pass both seeds, O6 machine screens pass, and C5b-O4/O6 and the data validator pass. O7 finished after the full run's 30-minute limit, so its result was run alone on the same build."
+ "next_action": "Attempt 2 (four slices): make the wet read visible where the state says wet. At wetness 1 and puddles 1 the flags, setts and yard ground must read dark and glistening and puddles must stand as water mirroring sky and buildings (5.12.3's puddle ladder from wet_street_table and wet_ground's puddle share, extending F01's 60a-ground.js as the block's Reads line says), seen from a high camera as well as a low one; then look at the bright spell at A4a's five stands beside production/previews/look-F01/ and keep the game at least as good. Keep C6-O1 to O5 and O7 passing and C5b-O4, O5 and O6 with them (B-182, B-184, B-185 traded the picture against those bars). Passed in this verification, first run: C6-O1, O2, O3, O4, O5 on both seeds; C6-O7: not finished in this session's first run; read-only guard clean; dead rules 0, determinism lint 0, numbers lint 0, data validator no new failure against the head, cover check 0; HANDOFF valid. Not run: the second run, check 3's route, checks 4 and 5's runtime parts."
 }
