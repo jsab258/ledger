@@ -752,7 +752,17 @@ function renderReflection() {
       if (!bs) return;
       const cy = e[1] * bs.center.x + e[5] * bs.center.y + e[9] * bs.center.z + e[13],
         sc = Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
-      if (cy + bs.radius * sc < level - MIRROR[1]) hide(o);
+      // LOOK-1b: a wide flat thing just under the level has a bounding sphere that reaches over it, and was drawn
+      // into the mirror (C6-O5's probe: faint in LOOK-1's puddles, plain once the rain's film gave the mirror back
+      // whole). So the test is the highest corner of its box; an instanced mesh, whose own box says nothing of
+      // where its copies stand, keeps the sphere
+      let top = cy + bs.radius * sc;
+      if (!o.isInstancedMesh) {
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const bb = o.geometry.boundingBox;
+        if (bb) top = e[13] + Math.max(e[1] * bb.min.x, e[1] * bb.max.x) + Math.max(e[5] * bb.min.y, e[5] * bb.max.y) + Math.max(e[9] * bb.min.z, e[9] * bb.max.z);
+      }
+      if (top < level - MIRROR[1]) hide(o);
     });
   }
   // the wet ground samples this target, so it must not be bound while the target is being drawn (no feedback loop)
