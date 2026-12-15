@@ -2,29 +2,24 @@
  "kind": "slice",
  "step": "C5b",
  "attempt": 3,
- "slice": 2,
- "run": "hb-20261215-0300-build",
+ "slice": 3,
+ "run": "hb-20261215-0444-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-15T04:04+01:00",
- "status": "paused",
+ "written": "2026-12-15T05:47+01:00",
+ "status": "ready to verify",
  "what_changed": [
-  "The wet street now mirrors the street. Buildings, lamp posts, cars and people show in the wet road, the pavements and the landing's deck, faintly on the wet film and sharply in the puddles. Before, the wet ground only took a flat tone from the sky and the road read matt and dry.",
-  "It cost no extra drawing. The game was already drawing a mirror picture every frame for the old town, and nothing in the new town used it.",
-  "The mirror reaches 40 to 90 metres from the eye. Past that the far road keeps the pale sky tone it had. That is on purpose: with the mirror on the far road the far-street check lost most of its margin.",
-  "Mickey's gable now carries the plot's own name, painted on the brick: MICKEY'S, CAB OFFICE. The same rule paints any shop's free gable end, from the map's own names. Nothing is taken from the target page's wording.",
-  "The older look checks from step C5 were run alone on the sharp pictures of the last slice. The first four passed. The two long ones took 13 and 17 minutes, inside the 25 minutes the runner allows. The builder then stopped the run to free the one browser for the wet street. The last of the long ones (the colour-blind cue frames) has not been run on sharp pictures yet.",
-  "On the new build this step's own machine checks all pass at both seeds, with the far-street check where it was: 0.1197 against 0.1110.",
-  "On the new build the short older checks and the frame budget pass too. The three long older checks have not been run on it.",
-  "The slice ends paused, not ready. Those three long checks have to be run on the new build first. That is about 50 minutes of the one browser and is the next slice's first job.",
-  "The cars are unchanged. Each still needs its judge's verdict. The builder cannot give it."
+  "Nothing a player sees changed this slice. The build is the last slice's own, byte for byte: 5f6a5d317194. It was rebuilt after the session's merge and again after this slice's one edit, and came out the same both times.",
+  "The three long older look checks were run on that build, alone in the one browser, as the last slice asked. Street to shop settles within 4.5 seconds (C5-O3): passed, in 17 min 19 s. No black frame on the walk to Mickey's (C5-O4): passed, in 23 min 14 s, with 153 pictures a seed and none near black (worst share 0.31 of 0.9 allowed). The colour-blind cue frames (C5-O8): what a machine can check passed, in 17 min 10 s: 40 frames with cues kept, none flat or near black under any of the three simulations. It fails only for want of its judge's record.",
+  "The long checks now take most of the time their runner allows. It stops each check at 25 minutes. On this session's machine the settle check took 17 min 19 s and the walk check 23 min 14 s. On the build before the mirror, on the last slice's machine, the same two took 12 min 43 s and 16 min 55 s. Timed on this same build in both sessions, C5-O6 took 1 min 0 s here against 48 s and C5b-O3 took 1 min 13 s here against 53 s on the last slice's machine: this session's machine takes about 1.32 times as long. So most of the longer time is this machine's, not the build's, and a machine like the last slice's would leave O4 a wider margin. The cause is the sharp picture of slice 1 (B-168): the test machine draws in software, and a full-size picture has four times the pixels of the half-size one it drew before. Run whole, the older set and the two frame budget lines come to about 78 minutes here, against a session's 80. B-174 sets this down for the verifier, who alone may change the runner's limit.",
+  "A fault of the builder's own was found and mended while the long checks held the browser. The harness's data check failed one file on this branch and none on the build branch. The street dressing file's format did not allow the shape of the five car rows. The format now says what the file holds. The game never reads the format file, so the build did not change (B-173).",
+  "The other checks a verifier runs without a browser were run from the session's trusted copy and are clean: the determinism lint, the numbers lint, dead rules, the commit guard, and a home in the code for each of the step's seven rows. The read-only guard names only the two failure pictures the verifiers themselves put in build/diag.",
+  "Of this step's own machine checks, only the cars check was run again this slice, for its time. It reads as it did, failing only on the five cars' missing pass records, in 1 min 13 s against 53 s on the last slice's machine. The others stand from the last slice's run on this same build: the three stands in both weathers, brick and paving colour, the far street (0.1197 against 0.1110) and the glare all pass at both seeds.",
+  "A new builder's probe takes the car close-ups the way the car sheet asks: the front and rear corner of each car, on the car's own heading, from its clearer side, in both weathers. It was written while the browser was busy and has not been run. Its head says so.",
+  "Three things wait on judges, and none is the builder's to give: the blind judges' scores and fault lines, a pass record for each of the five cars, and the judged halves of the two older checks (the grey day's rubric and the colour-blind cues)."
  ],
  "files_touched": [
-  "data/look.json",
-  "src/render/core.js",
-  "src/render/effects.js",
-  "src/render/grime.js",
-  "src/render/maptown.js",
-  "test/builder/c5b_stands.mjs",
+  "data/schemas.json",
+  "test/builder/c5b_car_closeups.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -32,15 +27,15 @@
  "failing_oracles": [
   {
    "oracle": "C5b-O2",
-   "last_error": "build 5f6a5d317194: judge owed: no verdicts record (C5B_VERDICTS). The blind judges' records are the verifier's to gather, never the builder's. C5b-O1's sets for this build were captured to a scratch folder, not to build/artifacts."
+   "last_error": "build 5f6a5d317194: judge owed: no verdicts record (C5B_VERDICTS). The blind judges' records are the verifier's to gather, never the builder's. No keyframe set of this build is kept in build/artifacts: the verifier's own C5b-O1 run leaves the sets the judges are shown."
   },
   {
    "oracle": "C5b-O3",
-   "last_error": "build 5f6a5d317194, both seeds, run alone at 04:01: only the five cars' pass records are missing (pc_01 dunmere_tarn-042222fb, pc_02 dunmere_tarn-8ec53df3, pc_03 harwick_carrow-61c028e8, pc_04 orsett_vale-032c4709, pc_05 dunmere_fenn-85e2845b; the hashes are attempt 2's, unchanged). Each car is marked and listed, 7,498 or 7,694 triangles; nothing loose in the road; no stray car pixel at the three stands."
+   "last_error": "build 5f6a5d317194, both seeds: only the five cars' pass records are missing (pc_01 dunmere_tarn-042222fb, pc_02 dunmere_tarn-8ec53df3, pc_03 harwick_carrow-61c028e8, pc_04 orsett_vale-032c4709, pc_05 dunmere_fenn-85e2845b; the hashes are attempt 2's, unchanged). Each car is marked and listed, 7,498 or 7,694 triangles; nothing loose in the road; no stray car pixel at the three stands. Run alone again this slice: the same."
   },
   {
    "oracle": "C5b-O7",
-   "last_error": "build 5f6a5d317194: not run whole. On it, each run alone: C5-O5 pass, C5-O6 machine screens pass (its only miss is judge owed, no C5_VERDICTS), C5-O7 pass; C5-O1 pass (worst lift 0.0002 of 0.004; adaptation 1 at every stand) and C5-O2 pass, run alone from 03:57 (3 min 25 s); A1-O2 pass (9 min 7 s) and A1-O10 pass (1 min 17 s), run alone from 03:46. C5-O3, O4 and O8 (the three that walk S01) were not run on this build. On the last build (0ae4d9cb51e2, sharp pictures, no mirror): C5-O1, O2, O3 (12 min 43 s) and O4 (16 min 55 s) pass; O5 to O8 were not run there. C5-O8 has never been run on sharp pictures."
+   "last_error": "build 5f6a5d317194: not run whole as one O7, but every line inside it is now known on this build, each run alone. C5-O1, O2, O5, O7 pass and A1-O2, O10 pass (slice 2, from 03:45). This slice, alone from 04:47: C5-O3 pass (17 min 19 s); C5-O4 pass (23 min 14 s; 153 pictures a seed, worst near-black share 0.31 of 0.9); C5-O8 machine half pass (17 min 10 s; 40 frames kept), judge owed only. C5-O6 passes its machine screens and fails only as judge owed (no C5_VERDICTS). C5's runner stops an oracle at 25 minutes; O4 came within 1 min 46 s of it on this machine (B-174)."
   }
  ],
  "open_items": {
@@ -55,28 +50,40 @@
   ],
   "cannots": [
    {
-    "what": "The mirror could not be made the usual way, by turning the camera over.",
-    "workaround_tried": "The test harness swaps the lens of every drawing for its own fixed view, so a turned-over lens would have been swapped away at every stand. The scene itself is turned over instead and drawn through an ordinary copy of the camera (B-171). It holds for the game's own camera and for the fixed views."
+    "what": "The time the stepped tests take on the sharp picture could not be brought down, and it now sits at the edge of two limits.",
+    "workaround_tried": "Measured this slice on build 5f6a5d317194, each alone: C5-O3 17 min 19 s, C5-O4 23 min 14 s, C5-O8 17 min 10 s, against the runner's 25 minutes an oracle; C5's set with A1's two lines comes to about 78 minutes run whole, against a session's 80. Where the time goes, read from the door's log: in O3's log for seed 1990 the 8,911 steps took 496 s, 263 s in the tick calls and 185 s in the places reads, where the logic of those steps is near 20 s by A1's budget. The rest is pictures: one for the eye every 0.5 s of steps and one for the page after steps, at full size since B-168, with a rest of 250 ms between (tech.stepped_clock_draw_gap_ms, guarded). Weighed and not built, since each would make every run on this build stale with one slice left: the eye's measure pictures drawn small; a longer rest (the harness drops people not drawn for a second); B-168 taken out (the judges would be shown a half-size picture stretched). B-174 sets it down for the verifier."
    },
    {
-    "what": "The far road could not keep the street's mirror.",
-    "workaround_tried": "Measured with and without: with the mirror on the far road the far-street check fell from 0.1198 to 0.1137 against a bar of 0.1110. The mirror is given a reach of 40 to 90 m, written in data, and the reason is set down plainly in B-171 for the audit."
+    "what": "The last hand-off's fall-back, git revert dd35408ef, cannot be done. That commit and 34d031a52 were the last session's own. The pushed branch holds only the keeper's checkpoints, so neither is in this copy.",
+    "workaround_tried": "The lever is named by its place instead. B-168 is one call: holdScale(stepped) in src/main.js setStepped. B-169 is one number: the last of look.wet_upright in data/look.json (1.5; it was 0.5). Neither was touched this slice."
    },
    {
-    "what": "C5's set could not be run to its end on any build this slice.",
-    "workaround_tried": "It ran 33 minutes on the last build and passed its first four oracles. The builder stopped it to test the wet street in the one browser. On the new build the short ones (O1, O2, O5, O6, O7) and A1's two lines were then run alone. The three that walk S01 (O3, O4, O8) on the new build are the next slice's first job."
+    "what": "This step's own machine checks could not all be run a second time this slice.",
+    "workaround_tried": "C5's three long checks held the one browser from 04:47 to 05:44. After them only the cars check was run again, and it reads as it did. O1, O4, O5 and O6 stand from slice 2's run of 03:40 on this same build (the bundle is byte for byte the same). The verifier's two runs give the same-record check."
    },
    {
-    "what": "The ground on Quay Street's climb could not be given the street's mirror.",
+    "what": "A3-O3 (the written strings carried over) fails on this branch, and the builder did not mend it.",
+    "workaround_tried": "Traced: one Ledger text of 2,255. The blueprint's copy was changed by the advisor's commit 649a6e601 of 14 Dec 22:38; the game's data/ledger-texts.json is as A3 left it, and both files are the same on stage-1-build's head, so it fails there too. It is a later step's text and the bundle reads that file, so a mend here would make every run on this build stale. Set down in B-173 for the verifier and the advisor."
+   },
+   {
+    "what": "The mirror could not be made the usual way, by turning the camera over (slice 2).",
+    "workaround_tried": "The test harness swaps the lens of every drawing for its own fixed view, so a turned-over lens would have been swapped away at every stand. The scene itself is turned over instead and drawn through an ordinary copy of the camera (B-171)."
+   },
+   {
+    "what": "The far road could not keep the street's mirror (slice 2).",
+    "workaround_tried": "With the mirror on the far road the far-street check fell from 0.1198 to 0.1137 against a bar of 0.1110. The mirror has a reach of 40 to 90 m, written in data, and B-171 sets the reason down plainly for the audit."
+   },
+   {
+    "what": "The ground on Quay Street's climb could not be given the street's mirror (slice 2).",
     "workaround_tried": "One flat mirror serves one level. The climb keeps the sky's tone, as before. Not tried: a second mirror, or one that follows the ground under the eye."
    },
    {
     "what": "Cars cannot pass C5b-O3 from the builder's side alone: each needs a judge's record at its model hash.",
-    "workaround_tried": "Everything a machine screens passed on the last whole run. A class a judge fails comes off by one number in data (car_classes_on_street)."
+    "workaround_tried": "Everything a machine screens passes. A class a judge fails comes off by one number in data (car_classes_on_street in data/street-dress.json)."
    },
    {
     "what": "The estate and the van still cannot be seen in the game as it stands: the data parks no van, and its one estate is on a road outside the drawn zone.",
-    "workaround_tried": "None this slice."
+    "workaround_tried": "None. A judge who wants all four classes in close-ups needs the verifier's scratch copy with two models swapped, as attempt 2's verifier did."
    },
    {
     "what": "N09-13-CAR-COSTS could not be read: it is not in the builder's copy or the repository's file list.",
@@ -85,35 +92,42 @@
    {
     "what": "Mickey's corner still has no tie plates and no hanging sign.",
     "workaround_tried": "Only the painted name was built (B-172). The map's sign props were not read for a hanging sign."
-   },
-   {
-    "what": "The tests' time on sharp pictures could not be brought down.",
-    "workaround_tried": "Measured only: C5-O3 12 min 43 s and C5-O4 16 min 55 s, against the runner's 25 min an oracle. Weighed and not built: a longer rest between the stepped clock's pictures (the harness drops people from its reading when the scene has not been drawn for a second, so the rest cannot grow much)."
    }
   ],
   "number_sources": [
    {
-    "row": "look.json look.wet_mirror: level 0; cut 0.02 m; fade 0.18 and 0.5 m; spread 0.012 and 0.0015; ripple 0.4; reach 40 and 90 m",
+    "row": "No number was added to the game this slice. data/schemas.json's format for street-dress.json rules now allows an object value (B-173); it carries no number.",
+    "source": "The five car rows it now describes are B-159's, ported unchanged from production/lane/blueprint/quay-run/source/src/gfx/carmodel.js."
+   },
+   {
+    "row": "test/builder/c5b_car_closeups.mjs CAM: 3.6 m along the car, 3.0 m to the side, the eye at 1.6 m, the aim at 0.7 m, 50 degrees (a test probe's numbers, not the game's)",
+    "source": "production/lane/blueprint/quay-run/CAR.md, The camera for the close-ups."
+   },
+   {
+    "row": "look.json look.wet_mirror: level 0; cut 0.02 m; fade 0.18 and 0.5 m; spread 0.012 and 0.0015; ripple 0.4; reach 40 and 90 m (slice 2)",
     "source": "The level is data/map.json's quay road z. The fade's two edges are F01's own (50-materials.js). The rest are builder's first values. The reach was set against C5b-O5's measure (B-171)."
    },
    {
-    "row": "look.json materials asphalt, paving, setts, deck: the wet row's middle number (the film's mirror share) 0.35 to 0.7, 0.3 to 0.45, 0.22 to 0.35, 0.3 to 0.5",
-    "source": "builder's values of 15 Dec (B-171), looked at in two builds side by side (the old shares and these). light-weather.json's wet street table gives drizzle asphalt a roughness of 0.072, close to a mirror, which is why the film may mirror more than a third."
+    "row": "look.json materials asphalt, paving, setts, deck: the wet row's middle number (the film's mirror share) 0.7, 0.45, 0.35, 0.5 (slice 2)",
+    "source": "builder's values of 15 Dec (B-171), reasoned from the angle rule and light-weather.json's wet street table (drizzle asphalt roughness 0.072), not matched to a photograph."
    },
    {
-    "row": "look.json look.gable_name: span 3.4 m, height 0.34 of it, foot 0.95 m over the upper floor, paint 0.86 thick, 260 flecks, 0.4 thinner at a joint, colour 0.86, 0.83, 0.74, 0.35 m clear at each end",
+    "row": "look.json look.gable_name: span 3.4 m, height 0.34 of it, foot 0.95 m over the upper floor, paint 0.86 thick, 260 flecks, 0.4 thinner at a joint, colour 0.86, 0.83, 0.74, 0.35 m clear at each end (slice 2)",
     "source": "builder's first values (B-172)."
    }
   ],
   "proxies": [
-   "F01 was compared as its six preview pictures, not by running its page.",
-   "The look review is the builder's own eye on stills from the test browser's software renderer at 1280 by 720. It is not a blind judge's and stands in for none.",
+   "F01 was compared as its six preview pictures, not by running its page (slices 1 and 2).",
+   "The look review is the builder's own eye on stills from the test browser's software renderer at 1280 by 720 (slice 2). It is not a blind judge's and stands in for none. This slice the builder looked at two of C5-O8's frames from the game's own camera (the quay by the landing, where the wet road mirrors the house fronts, and Mickey's office): no fault of this step's seen.",
    "How much a wet road should mirror was reasoned from the angle rule and the data's wet street table, not from a photograph. The period photographs are owed art.",
-   "The mirror was looked at in the grey day and the bright spell at the three stands and from the game's own camera on the landing. It was not looked at by night, indoors through glass, or on the low and medium settings.",
-   "C5's O3 and O4 are known on the build before the mirror, not on the mirror's build."
+   "The mirror was looked at in the grey day and the bright spell at the three stands and from the game's own camera on the landing (slice 2). It was not looked at by night, indoors through glass, or on the low and medium settings.",
+   "This slice's runs kept their logs and frames in scratch folders outside the repository (C5_LOG_DIR, C5_AX11). Nothing was left in build/artifacts, so the frames a judge is shown are the verifier's own runs'.",
+   "C5b-O7 was not run as one oracle: its lines were run alone, over two slices, on the same build.",
+   "Whether this session's machine is slower than the last slice's was read from the times of two short checks on the same build, not from a benchmark."
   ],
   "player_moments": [
-   "The step plays no route, so no driver ran. At the stands, two hint boxes lie over the landing for the first minutes of play and one stays at each later stand.",
+   "The step plays no route, so no driver of its own ran. The older checks' frozen S01 walk takes 8,310 steps from New game to Mickey's door, about 2 minutes 20 seconds of play, and the first prompt on it (the dustbin lid) comes more than a minute in. That is S01's own pacing and nothing on the walk was changed here, but a player may find it long.",
+   "At the stands, two hint boxes lie over the landing for the first minutes of play and one stays at each later stand.",
    "In drizzle the rain is faint. Through the game's own wide camera a player may see wet ground and no streaks.",
    "A parked car can be walked through."
   ]
@@ -121,7 +135,7 @@
  "owed_art": [
   {
    "what": "The sky photograph of 15 Sep",
-   "why": "5.12.9 item 3: the sky is a photograph. Still owed: the grey day's sky is an even overcast and the bright spell's is drawn (B-127). The flat grey sky is now the plainest shortfall beside F01."
+   "why": "5.12.9 item 3: the sky is a photograph. Still owed: the grey day's sky is an even overcast and the bright spell's is drawn (B-127). The flat grey sky is the plainest shortfall beside F01."
   },
   {
    "what": "Period photographs of ordinary British cars of 1985 to 1990 (small hatch, family saloon, estate, van)",
@@ -133,95 +147,119 @@
   }
  ],
  "decision_lines": [
-  "B-171",
-  "B-172"
+  "B-173",
+  "B-174"
  ],
- "minutes": 64.0,
+ "minutes": 64.3,
  "faults": [],
- "next_action": "Paused after slice 2 of attempt 3, on purpose. Game commit 34d031a52, build 5f6a5d317194. On it, both seeds alike: C5b O1, O4, O5, O6 pass (O5 grey structure 0.1197 of 0.1110, spread 0.1682 of 0.1609; O4 brick pink 0.0922 and 0.1299 of 0.15). O2 and O3 wait on judges. O7 is not known whole on this build. On this same build, run alone: C5-O1, O2, O5 and O7 pass, C5-O6's machine screens pass, A1-O2 and O10 pass. Not yet run on it: C5-O3, O4 and O8, the three that walk S01. Next slice, in order: (1) at once, before any edit, run node test/oracles/C5/run.mjs DIST --only O3,O4,O8 on build 5f6a5d317194 and leave the browser to it: allow 50 minutes (O3 about 13, O4 about 17, O8 unknown on sharp pictures; each must stay under the runner's 25). Make no game edit while it runs: any edit makes every run stale. (2) If they pass (O8 may fail only as judge owed), run C5b O1, O3, O4, O5, O6 once more and return ready to verify. The verifier's own C5b-O7 then takes about an hour a run. (3) If C5-O8 runs past 25 minutes, or a line fails on the sharp picture: git revert dd35408ef takes B-168 and B-169 out together, but the mirror and the gable name were measured only on sharp pictures, so O4 and O5 must be measured again after it. (4) Only with a slice to spare: the look items in working_note.next. The builder's own look says the grey day now stands near F01's, with the wet road mended; the flat grey sky is the plainest shortfall left and is owed art.",
+ "next_action": "Ready to verify. Build 5f6a5d317194 at the branch's head; no game change this slice. Every machine check of the step passes on it, each run alone. C5b O1, O4, O5, O6 pass at both seeds (slice 2: far street 0.1197 of 0.1110 and 0.1682 of 0.1609; brick pink 0.0922 and 0.1299 of 0.15). Inside C5b-O7: C5's O1 to O5 and O7 and A1's O2 and O10 pass; C5-O6 and C5-O8 are judge owed only. C5b-O2 and O3 wait on judges. For the verifier, before anything else: read B-174. C5-O4 took 23 min 14 s of the 25 minutes C5's runner allows on this session's machine (1 min 46 s to spare), and C5b-O7 run whole comes to about 78 minutes against a session's 80. The cap is in test/oracles/C5/run.mjs, the verifier's own file; a longer cap, or C5's set and A1's two lines as separate runs, changes nothing an oracle measures. Then: gather C5B_VERDICTS, C5_VERDICTS and C5_AX11_VERDICTS on this build. The car close-ups can come from test/builder/c5b_car_closeups.mjs, which is written to CAR.md's camera but has not been run yet. B-173 mended the builder's own data format fault (the data validator read 1 failure; now 0) with no change to the build. A3-O3 fails on the build branch's own state, one Ledger text the advisor changed in the blueprint on 14 Dec; it is not this step's. The builder's own look, unchanged from slice 2: the grey day stands near F01's with the wet road mended; the flat grey sky is the plainest shortfall left and is owed art.",
  "working_note": {
   "built": [
-   "Attempt 3 slice 2. Game commit 34d031a52, build 5f6a5d317194. Build: node build.mjs --out DIST. Times alone on this build: C5b O1, O4, O5, O6 together 4 min 31 s; stands probe both weathers 51 s; C5-O5 32 s, C5-O6 48 s.",
-   "B-171, the street's mirror (effects.js renderReflection). The scene is turned over about level 0 by scene.scale.y = -1 and drawn through reflCam, a copy of the camera outside the scene, into reflRT (half size, no sky: alpha 0). Hidden in it: sky, ground materials (userData.ground), water. grime.js MAIN_F cuts what stood under the level (U.uMirrorCut).",
-   "Why the scene and not the lens: harness/reads/reads.js swaps every perspective camera handed to renderer.render for its fixed view. A mirrored camera is swapped away. A point on the level lies at the same pixel in both pictures, so the ground samples tRefl at gl_FragCoord times U.uReflPx (grime.js WET_LIGHT_F).",
-   "WET_LIGHT_F: five taps up and down (each pixel spaces them a little differently), wide on the film and tight on water; where the mirror is empty the sky's tone stays; under uGlareCap; only flat faces within 0.18 to 0.5 m of the level and within 40 to 90 m of the eye. All numbers in look.wet_mirror.",
-   "The film's mirror shares raised in data/look.json materials (wet, middle number): asphalt 0.7, paving 0.45, setts 0.35, deck 0.5. With the old shares the mirror showed but the road stayed dark.",
-   "The reach (40 to 90 m) is there for C5b-O5. Quay stand, grey, seed 1990: no mirror 0.1198 structure, 0.1684 spread; mirror with no reach 0.1150, 0.1659 (old shares) and 0.1137, 0.1632 (raised); with the reach 0.1197, 0.1682. Bars 0.1110 and 0.1609.",
-   "The eye at the stands after 270 steps (the probe now prints it): grey landing 1, quay 0.875 (about 0.92 before the mirror), Mickey's 1; bright 0.80, 1, 0.75. A brighter road closes the eye at the quay stand and lifts brick pink there (0.120 to 0.130 of 0.15).",
-   "B-172, the gable name (maptown.js gableNameTex and the gable loop): a shop's free gable end carries its plot's name and use, worded as its fascia, on the upper floor between the gable's sash and the back corner. A see-through layer; look.gable_name's first number at 0 paints none. C5-O5 (the faces rule) passes with it.",
-   "C5's set alone on build 0ae4d9cb51e2 (sharp pictures, before the mirror): O1 pass 2 min 44 s, O2 pass 34 s, O3 pass 12 min 43 s, O4 pass 16 min 55 s. C5's runner kills an oracle at 25 min. Stopped by the builder after O4. C5b-O7 itself allows 6 hours.",
-   "The builder's own look (no judge's): the road, flags and deck now read wet in both weathers, with buildings, posts and cars in them; the deck's gloss spread reads 0.269 grey, F01's 0.273. Short of F01 still: the grey sky is flat; the near road is dark seen from above; the picture is a stop darker by his ruling.",
-   "Habits: data/tune.json is guarded. Edit look.json by text. A DECISIONS line cannot be changed. A src string is in the bundle and changes the build id. Test a game edit in a scratch copy outside the repository first (the scratch needs the ten font files under production/fonts). One browser at a time."
+   "Attempt 3 slice 3. No game edit. Build 5f6a5d317194, confirmed twice by rebuilding (node build.mjs --out DIST, outside the repository): after the session's merge and after B-173. The last hand-off's hashes 34d031a52 and dd35408ef are not in this copy: the pushed branch holds only the keeper's checkpoints.",
+   "C5's long three on this build, alone from 04:47 (C5_LOG_DIR and C5_AX11 set to scratch): O3 pass 17 min 19 s (residual 0.0455 and 0.0498 of 0.06; pictures 0.0022 and 0.0023 apart of 0.01). C5-O4 pass (23 min 14 s; 153 pictures a seed, worst near-black share 0.31 of 0.9). C5-O8 machine half pass (17 min 10 s; 40 frames kept), judge owed only.",
+   "So every line inside C5b-O7 is known on this build, each alone: C5 O1 to O5 and O7, O6 and O8 judge owed only, A1 O2 and O10 (slice 2 and this one). C5b O1, O4, O5, O6 pass at both seeds (slice 2, 03:40); O2 and O3 wait on judges.",
+   "The time (B-174). The walk is 8,310 steps a seed. Door log, O3 seed 1990: 8,911 steps in 496 s (ticks 263 s, places 185 s; logic alone near 20 s). The rest is full-size pictures drawn in software: one for the eye every 0.5 s of steps, one for the page after steps, 250 ms rest between. Machine against slice 2's, by short checks on this build: about 1.32 times the time.",
+   "B-173: the harness's data validator failed data/street-dress.json on this branch (the five car rows are objects; the format allowed a number or a list). data/schemas.json widened; data untouched; bundle byte for byte the same. Validator 0 failures in 291 files; A3-O1 passes.",
+   "Browser-free checks from /home/claude/trusted on the branch: determinism lint 0 in 122 files, numbers lint 0 in 118, dead rules 0, commit guard clean. The read-only guard against stage-1-build's head names only build/diag/C5b-a1 and a2 (the verifiers' own failure pictures). Each of the seven LOOK-F01 ids has a home in src.",
+   "A3's set (no browser): O1, O2, O4 pass. O3 fails on one Ledger text of 2,255 that the advisor's commit 649a6e601 changed in the blueprint on 14 Dec 22:38. It fails on stage-1-build's head too. Not this step's, and not mended: the bundle reads that file.",
+   "test/builder/c5b_car_closeups.mjs: CAR.md's close-ups (3.6 m along, 3.0 m out, eye 1.6 m, aim 0.7 m, 50 degrees), each car on its own heading, the clearer side by the kinds view, grey day and bright spell, 270 steps before each picture, closeups.json beside them. NOT YET RUN (node --check only).",
+   "The session's merge did not change the step block. It touched later steps' Reads lines, EARLIER-WORK.json, and C5b's O5 and README, which slice 2 had already run as amended (structure bar 0.1110).",
+   "From slices 1 and 2, unchanged: B-168 the sharp stepped picture, B-169 look.wet_upright 1.5, B-171 the street's mirror (effects.js renderReflection; reach 40 to 90 m for O5), B-172 the gable name. Their notes stand in build/DECISIONS.md.",
+   "Habits: data/tune.json is guarded. Edit look.json and schemas.json by text. A DECISIONS line cannot be changed. A src string is in the bundle and changes the build id; data/schemas.json is not in it. One browser at a time. Set C5_LOG_DIR, C5_AX11 and C5B_KEYFRAMES to scratch so nothing lands in build/artifacts."
   ],
   "next": [
-   "First, before any edit: node test/oracles/C5/run.mjs DIST --only O3,O4,O8 on build 5f6a5d317194, alone in the browser, allow 50 min. The rest of C5b-O7 is known on this build (C5 O1, O2, O5, O7 pass, O6 judge owed only, A1 O2 and O10 pass). Expect O8 to fail only as judge owed; read its line.",
-   "While it runs, edit nothing in src or data. Browser-free work only: read the keyframes, place CAR.md's close-ups for the verifier by hand (the cars probe's second view of pc_03 looks from inside a wall and pc_01's first looks through the shelter's glass).",
-   "If C5-O8 takes more than 25 min on sharp pictures it is killed and fails. Then either B-168 comes out (git revert dd35408ef, which also takes B-169) or the stepped clock draws fewer pictures. After either, measure C5b O4 and O5 again: the mirror was only measured on sharp pictures.",
-   "If everything passes: C5b O1, O3 to O6 once more, then ready to verify. Tell the verifier of B-168 to B-172 beside attempt 2's B-140 to B-167, and that B-171's reach was set against O5's measure.",
+   "For the verifier, first: read B-174 before running C5b-O7. C5-O4 took 23 min 14 s of the 25 minutes C5's runner allows on this session's machine, and O7 run whole comes to about 78 minutes against a session's 80. The cap is in test/oracles/C5/run.mjs (timeout 1500000), the verifier's own file.",
+   "The judges' records the verifier gathers on build 5f6a5d317194: C5B_VERDICTS (keyframes, the blind judges' scores and five faults, the five cars at their hashes), C5_VERDICTS (C5-O6) and C5_AX11_VERDICTS (C5-O8: 40 frames, three simulations each).",
+   "Car close-ups for the judge: node test/builder/c5b_car_closeups.mjs DIST OUT (not yet run; about 4 minutes). The estate and van are not on the drawn street: a scratch copy with two models swapped shows them, as attempt 2's verifier did.",
+   "Tell the audit of B-168 to B-174 beside attempt 2's B-140 to B-167. B-171's reach was set against O5's measure and says so. B-173 is a format mend with no game change.",
+   "If a slice comes back to the builder with the time refused: take out the one call holdScale(stepped) in src/main.js setStepped, rebuild, and measure C5b O4 and O5 at once (attempt 2's street read structure 0.1126 of 0.1110 at half scale; the mirror and the gable name were never measured there). Then C5's short ones and A1's two.",
+   "Cheaper than taking B-168 out, unbuilt: draw the eye's measure picture (main.js lookAfterSteps, every 0.5 s of steps) at a small scale. It moves the measured light by a hair, so every measure must be read again after it.",
    "A lever if O4's brick pink at the quay stand (0.130 of 0.15) is called close: the asphalt's share back toward 0.5 opens the eye again, or look.wet_upright's last number up from 1.5 (about 0.05 of pink a unit).",
-   "Look items only if a slice is to spare, each needing the whole set after it: tie plates and a hanging sign at Mickey's from the map's sign props; rain rings in puddles (F01 gRing); a gutter of standing water along the kerb; a mirror for Quay Street's climb.",
+   "Look items only with a slice to spare, each needing the whole set after it: tie plates and a hanging sign at Mickey's from the map's sign props; rain rings in puddles (F01 gRing); a gutter of standing water along the kerb; a mirror for Quay Street's climb.",
    "Brick, only if a judge names it: the sheet would bear lighter, fuller brick. The spell's brick is a strong orange; the lever is the spell's sun or look.wet_upright's last number at 1.",
-   "Do not repeat (recovery brief and this slice): a second gable sash, more boats, a painted sign behind Mickey's block for the quay stand, any tone or the exposure for C5b-O5, the street's mirror on the far road past 90 m (it costs O5 0.005).",
-   "The estate and van are not in the game's own data. A judge who wants all four classes in close-ups needs the verifier's scratch copy with two models swapped, as attempt 2 did."
+   "Do not repeat (recovery brief and slice 2): a second gable sash, more boats, a painted sign behind Mickey's block for the quay stand, any tone or the exposure for C5b-O5, the street's mirror on the far road past 90 m (it costs O5 0.005).",
+   "A3-O3's one missing Ledger text is the build branch's own state (the advisor's blueprint edit of 14 Dec 22:38). It is for the advisor or the step that owns data/ledger-texts.json, not C5b.",
+   "Seen in passing in C5-O8's office frames, for the advisor (an earlier step's piece, not touched): the two black radio sets on the back desk in Mickey's office carry the same face on every side, four white knobs and a grille, so at a glance each reads as a die showing four. The content rule shows no gambling; knobs on the front alone would end the likeness."
   ],
   "files": [
-   "src/render/effects.js: renderReflection (B-171: the scene turned over, what is hidden, reflCam outside the scene); resize (uReflPx); frame (uReflOn off after the picture); holdScale (B-168); QUAL",
-   "src/render/grime.js: WET_LIGHT_F (the mirror's taps, level and reach), WET_COLOUR_F (puddles), MAIN_F (the mirror pass's cut), FOOT_F (wet walls), grimed() (uniforms)",
-   "src/render/core.js: U (tRefl, uReflOn, uReflPx, uMirrorCut, uWaterSky); GROUND_APPLY (the old town's ground reads the new picture by uReflMat)",
-   "src/render/maptown.js: gableNameTex and the gable loop (B-172, B-157); ground() (userData.ground marks what the mirror hides); M.water; fascia wording",
-   "data/look.json: look.wet_mirror, look.gable_name (new); materials asphalt, paving, setts, deck (wet shares); look.wet_upright, look.wet_puddles, look.wet_grazing",
+   "data/schemas.json: files, street-dress.json, rules, value (B-173: number, list, or an object of numbers and number lists). Read by the validator only, never by the game",
+   "build/DECISIONS.md: B-173 (the format mend; A3-O3 seen in passing), B-174 (the long checks' time and the cap; the revert hash put right); B-168 to B-172 (slices 1 and 2); B-140 to B-167",
+   "test/builder/c5b_car_closeups.mjs: CAR.md's close-ups of every drawn car, both weathers, with closeups.json; NOT YET RUN",
+   "test/builder/c5b_cars.mjs: the older probe, four fixed views a car; two look through a wall and the shelter's glass",
+   "test/builder/c5b_stands.mjs: the three stands with the oracles' measures and the eye (DIST OUT 1990 grey|both 270; OUT outside the repository)",
+   "src/main.js: setStepped (holdScale(stepped), B-168's one call); loop (the 250 ms rest after a drawn picture); lookAfterSteps (the eye's measure picture every 0.5 s of steps)",
+   "src/render/effects.js: holdScale (B-168); renderReflection (B-171, the mirror pass, drawn every outdoor frame); frame; QUAL",
+   "src/render/grime.js: WET_LIGHT_F (the mirror's taps, level and reach), WET_COLOUR_F, MAIN_F (the mirror pass's cut), FOOT_F",
+   "src/render/core.js: U (tRefl, uReflOn, uReflPx, uMirrorCut, uWaterSky); GROUND_APPLY",
+   "src/render/maptown.js: gableNameTex and the gable loop (B-172, B-157); ground(); M.water; fascia wording",
+   "src/render/parkedcars.js, towncars.js, dress.js, dressbuilder.js: the cars and the street's dressing (unchanged this slice)",
+   "src/render/look.js: the eye (lookStep, lookStepDue, lookMeasureFrame); lookNum(id); sunAt, spellNow, airNow",
+   "data/look.json: look.wet_mirror, look.gable_name, look.wet_upright (B-169's 1.5), materials' wet rows, look.stepped_measure_s",
+   "data/street-dress.json: the dressing's lists and rules; rules 17 to 21 the car rows; car_classes_on_street takes a class off",
+   "data/tune.json (guarded, read only): tech.stepped_clock_draw_gap_ms 250, tech.stepped_clock_idle_draw_ms 800",
+   "test/oracles/C5/run.mjs (read only): the 25 minute cap on each of C5's oracles (timeout 1500000); C5b's o7 runs it whole",
+   "test/oracles/C5/o3, o4, o8 (read only): the three that walk S01 (8,310 steps to the door); o8 leaves its frames in C5_AX11",
    "harness/reads/reads.js (read only): attach() swaps the lens of every drawing for the fixed view; readPeople drops a scene not drawn for 1000 ms",
-   "src/main.js: setStepped, loop (the stepped clock's rest between pictures), lookAfterSteps (the eye's measure picture), present()",
-   "src/render/look.js: the eye (lookStep, aim, lookStepDue); lookNum(id); sunAt, spellNow, airNow",
-   "src/render/dress.js, dressbuilder.js, parkedcars.js: the street's dressing and the cars (unchanged this slice)",
-   "data/light-weather.json: wet_street_table (drizzle asphalt roughness 0.072), bright_spell, colour_grade (read only: C5's)",
-   "test/builder/c5b_stands.mjs: the three stands with the oracles' measures and now the eye (DIST OUT 1990 grey|both 270; OUT outside the repository)",
-   "test/builder/c5b_cars.mjs, c5b_what_is_there.mjs: the car list with close pictures; what a pixel of a stand is",
-   "test/oracles/C5b/c5blib.mjs, o4, o5, o7 (read only): the measures; o7 runs C5's run.mjs (25 min an oracle) and A1 O2, O10",
-   "production/lane/blueprint/look/F01-fable-quay-street/src/50-materials.js, 70-render.js: F01's ground ladder, rain rings (gRing), renderMirror: methods still to take",
-   "build/DECISIONS.md: B-171 (the mirror, its reach and why), B-172 (the gable name); B-168 to B-170 (slice 1); B-140 to B-167 (attempts 1 and 2)",
+   "harness/data_validator.py, determinism_lint.mjs, numbers.mjs, dead_rules.mjs (read only): run from /home/claude/trusted, no browser, seconds each",
+   "production/lane/blueprint/quay-run/CAR.md: what the study's car has and the camera for the close-ups",
    "build/RECOVERY/C5b.md: what failed twice and what not to repeat"
   ],
   "tests_ran": [
    {
-    "test": "C5's set alone (node test/oracles/C5/run.mjs) on build 0ae4d9cb51e2, one browser, from 03:02",
-    "result": "O1 pass (2 min 44 s; adaptation 1 at every stand), O2 pass (34 s), O3 pass (12 min 43 s), O4 pass (16 min 55 s; 153 pictures a seed, worst near-black share 0.31). Stopped by the builder at 03:35 inside O5; O5 to O8 not run there"
+    "test": "Rebuild (node build.mjs --out DIST, outside the repository) after the session's merge, 04:46, and again after B-173",
+    "result": "build 5f6a5d317194 both times; ledger.js byte for byte the same (cmp)"
    },
    {
-    "test": "Stands probe, seed 1990, both weathers, scratch build 55f7739dcb40: the mirror with the old shares, no reach",
-    "result": "grey quay: structure 0.1150, spread 0.1659, brick pink 0.110, eye 0.928; Mickey's pink 0.0945; spell's change 0.1194, 0.1504, 0.1659; no blown pixel; no shader or console error; 51 s"
+    "test": "C5-O3 on build 5f6a5d317194, first of run.mjs --only O3,O4,O8, alone in the browser from 04:47:02",
+    "result": "pass, 17 min 19 s. Residual at 4.5 s 0.0455 and 0.0498 of 0.06; the picture at 4.5 s and at 10 s 0.2723 and 0.2745, 0.2720 and 0.2743 (0.01 allowed)"
    },
    {
-    "test": "Stands probe, scratch build 21fda0075ad6: the mirror with the raised shares, no reach",
-    "result": "grey quay: structure 0.1137, spread 0.1632 (bar 0.1609), brick pink 0.128, eye 0.879; spell's change 0.1207, 0.1526, 0.1696; no blown pixel; no fault"
+    "test": "C5-O4 on the same build, second of that run, from 05:04:21",
+    "result": "pass, 23 min 14 s (the runner allows 25). 153 pictures a seed; worst near-black share 0.3096 and 0.3090 of 0.9; the five stands 0.026, 0.0134, 0.1255, 0.0904, 0.0455 at both seeds. The first seed took 11 min 44 s"
    },
    {
-    "test": "Stands probe, scratch build 2c3fc28be631: raised shares and the reach of 40 to 90 m (the game code committed)",
-    "result": "grey quay: structure 0.1193, spread 0.1682, brick pink 0.1295, eye 0.875; Mickey's pink 0.0945; bright structure 0.1834; spell's change 0.1208, 0.1522, 0.1706; no blown pixel; 754 pieces; no fault"
+    "test": "C5-O8 on the same build, third of that run",
+    "result": "machine half pass, 17 min 10 s: 40 frames with cues kept (20 a seed), none flat or near black under protanopia, deuteranopia or tritanopia. Its one miss: judge owed, no C5_AX11_VERDICTS. Frames left in scratch, not in build/artifacts"
    },
    {
-    "test": "C5b O1, O4, O5, O6 (run.mjs --only) on build 5f6a5d317194, both seeds, from 03:40",
-    "result": "all pass, both seeds alike. O1: change 0.1206, 0.1522, 0.1705; deck grey regularity 0.117, stripes 0.165, gloss 0.269. O4: brick pink 0.0922 and 0.1299, chroma 13.5 and 13.6, hue 46.8 and 46.2; paving chroma 1.6, 1.5. O5: grey 0.1197, 0.1682; bright 0.1801. O6: none blown. 4 min 31 s"
+    "test": "harness/data_validator.py --data data from the trusted copy, before and after B-173",
+    "result": "before: 1 failure in 291 files (street-dress.json's car rows, an object where a number or list was allowed); stage-1-build's head: 0 in 290. After: 0 failures in 291 files, 0 of 9,784 records without src"
    },
    {
-    "test": "C5-O7 (the lint of src) on the committed source",
-    "result": "pass, 194 files"
+    "test": "Planted faults in a scratch copy of data after B-173: a word in a car row, a word inside a pair, a string as a rule's whole value",
+    "result": "the validator fails the file at each of the three places"
    },
    {
-    "test": "C5b O3 alone on build 5f6a5d317194, both seeds, from 04:01",
-    "result": "fails only on the five cars' missing pass records (judge owed). Five cars marked and listed, hashes unchanged, 7,498 or 7,694 triangles, nothing loose in the road, no stray car pixel at the stands; 53 s"
+    "test": "A3's set (node test/oracles/A3/run.mjs, no browser) on the branch after B-173",
+    "result": "O1 pass (0 failures over 291 files), O2 pass, O4 pass. O3 fail: 1 of 2,255 written strings absent, the advisor's blueprint edit of 14 Dec 22:38; the same on stage-1-build's head. 1.5 s"
    },
    {
-    "test": "C5 O5 and O6 alone on build 5f6a5d317194, from 03:45",
-    "result": "O5 pass (32 s; the gable name's lettering is inside the faces rule). O6: machine screens pass at both seeds; its only miss is judge owed, no C5_VERDICTS (48 s)"
+    "test": "determinism_lint.mjs, numbers.mjs and dead_rules.mjs from the trusted copy on the branch",
+    "result": "0 in 122 simulation files; 0 numbers over the record in 118 files; dead rules 0"
    },
    {
-    "test": "A1 O2 and O10 alone on build 5f6a5d317194",
-    "result": "A1-O2 pass (9 min 7 s) and A1-O10 pass (1 min 17 s), run alone from 03:46"
+    "test": "readonly_guard.py --base origin/stage-1-build --head HEAD, and commit_guard.sh over the same range",
+    "result": "read-only guard: 2 named, both the verifiers' failure pictures in build/diag (C5b-a1, C5b-a2), none the builder's. Commit guard clean. The commit hook passed both guards on this slice's commits"
    },
    {
-    "test": "C5 O1 and O2 alone on build 5f6a5d317194",
-    "result": "C5-O1 pass (worst lift 0.0002 of 0.004; adaptation 1 at every stand) and C5-O2 pass, run alone from 03:57 (3 min 25 s)"
+    "test": "C5b-O3 alone on build 5f6a5d317194, for its time against slice 2's 53 s",
+    "result": "as slice 2: fails only on the five cars' missing pass records (judge owed); 1 min 13 s"
+   },
+   {
+    "test": "C5-O6 alone on build 5f6a5d317194, for its time against slice 2's 48 s",
+    "result": "machine screens pass at both seeds; its one miss is judge owed (no C5_VERDICTS); 60.5 s, so 1 min 0 s. Keyframes left in scratch"
+   },
+   {
+    "test": "node --check test/builder/c5b_car_closeups.mjs",
+    "result": "syntax ok. Not run in a browser this slice"
+   },
+   {
+    "test": "From slice 2, same build: C5b O1, O4, O5, O6 (run.mjs --only), both seeds, from 03:40",
+    "result": "all pass, both seeds alike. O1 change 0.1206, 0.1522, 0.1705. O4 brick pink 0.0922 and 0.1299 of 0.15. O5 grey 0.1197 of 0.1110 and 0.1682 of 0.1609; bright 0.1801. O6 none blown. 4 min 31 s"
+   },
+   {
+    "test": "From slice 2, same build, each alone: C5 O1, O2, O5, O6, O7; A1 O2, O10",
+    "result": "C5-O1 and O2 pass (3 min 25 s together), O5 pass (32 s), O6 machine screens pass and judge owed only (48 s), O7 pass (194 files); A1-O2 pass (9 min 7 s), A1-O10 pass (1 min 17 s)"
    }
   ]
  }
