@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15T16:02+01:00",
+ "updated": "2026-12-15T17:31+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. 9 of 61 steps green (14.0 of 100 shares). Latest: C5b, The street the Saltline way, green at 11:36 today.",
+ "status": "Stage 1 build running. 9 of 61 steps green (14.0 of 100 shares; C5b's share is out until its fault is mended in the look job). Latest: C5b, The street the Saltline way, green at 11:36 today.",
  "done": 14.0,
  "parts": [
   {
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "The look in one job (your pick A, 15:48): Fable at max, from 15:58, one pass on the real game: the street brought to F01 (buildings, shop fronts, brick), wet ground and rain, and the night, about four hours at most. Then a blind judge beside F01 and Saltline, then you look before it goes in. C6 and C7 are folded into it. The build moves on to B1 at about 17:00, after a C6 session that started at 15:44 before the hold.",
+ "now": "Two things at once. The look job (your pick A, 15:48): Fable at max since 15:58, one pass on the real game; the whole map is already drawn in F01's look, now the night, lamps, light in the air and puddles; about four hours at most, then a blind judge beside F01 and Saltline, then you look. And B1 The Labs menu and the walking lab: its tests being written since 17:27, then Flash builds it.",
  "next": "B1 The Labs menu and the walking lab, then B2 The cab and B3 The driving yard (Flash first). Your first test: the labs page after B9.",
  "gates": [
   {
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 34% at 14:14 (Fable 46%), from Monday's 13:00 reset.",
+ "allowance": "This week: 38% at 16:14 (Fable 49%), from Monday's 13:00 reset.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
