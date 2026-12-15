@@ -76,7 +76,9 @@ await guarded(NAME, SOURCE, async () => {
         }
       }
       await g.page.evaluate(() => window.__ledgerReads.view(null));
-      await g.door.tick({ steps: 2 });
+      // amended 15 Dec 2026 by hb-20261215-0753-verify: two steps with no wait left the last stand's composite in the
+      // end frame (the game's camera was back, drawn by 30 steps and 150 ms); settled as O3 settles after a stand
+      await settle(g, 30);
       await kf.capture('end', { note: "the game's own camera, control back", expect: { control: { movesFrank: true } } });
       const man = kf.finish();
       if (!man.ok) misses.push(`${seed} set: ${man.problems.join('; ')}`);
