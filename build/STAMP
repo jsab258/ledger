@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261215-a3notes",
- "role": "advisor",
- "step": "a3-o3-notes",
- "claimed": "2026-12-15T06:51:04+00:00",
- "refreshed": "2026-12-15T06:51:10+00:00",
- "state": "stopped"
+ "run": "hb-20261215-0753-verify",
+ "role": "verify",
+ "step": "C5b",
+ "claimed": "2026-12-15T06:53:15+00:00",
+ "refreshed": "2026-12-15T06:53:15+00:00",
+ "state": "claimed"
 }
