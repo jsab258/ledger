@@ -13,22 +13,24 @@ export default async function (door, { seed } = {}) {
     if (/\b(complete|completed|done|finished)\b/.test(t)) { await K.none(); await settle(); return; }
     const sc = await door.screen();
     const prompts = sc.prompts || [];
-    const many = prompts.some((p) => (p.text || '').includes(' / '));
-    if (!pickedStairDoor && t.includes('stair door') && many) {
+    const combined = prompts.find((p) => (p.text || '').includes(' / '));
+    if (!pickedStairDoor && t.includes('stair door') && combined) {
+      const parts = combined.text.split(' / ');
+      const want = Math.max(0, parts.findIndex((x) => /stair hall/i.test(x)));
       await K.none();
       await K.tap('KeyE');
       await door.tick({ steps: 10 });
-      await K.tap('ArrowDown'); // from the first option to the second: the stair-hall door
-      await door.tick({ steps: 1 });
+      for (let i = 0; i < want; i++) { await K.tap('ArrowDown'); await door.tick({ steps: 1 }); }
       await K.tap('Enter');
       await door.tick({ steps: 40 });
       pickedStairDoor = true;
-    } else if (!pickedStair && t.includes('stair hall') && many) {
+    } else if (!pickedStair && t.includes('stair hall') && combined) {
+      const parts = combined.text.split(' / ');
+      const want = Math.max(0, parts.findIndex((x) => /stair/i.test(x) && !/door/i.test(x)));
       await K.none();
       await K.tap('KeyE');
       await door.tick({ steps: 10 });
-      await K.tap('ArrowDown'); // from the first option to the second: the stair to the flat
-      await door.tick({ steps: 1 });
+      for (let i = 0; i < want; i++) { await K.tap('ArrowDown'); await door.tick({ steps: 1 }); }
       await K.tap('Enter');
       await door.tick({ steps: 40 });
       pickedStair = true;
