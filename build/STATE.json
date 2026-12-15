@@ -574,7 +574,16 @@
     "build": "5f6a5d317194",
     "merged_from": "stage-1-wip/C5b at 7cd8797f3, brought up to date with stage-1-build, one merge commit",
     "carried": "A3-O3 fails on stage-1-build's head too (not this step's); the office's dice-faced radio box, review 6's open finding; A6-O2 run whole takes over 45 minutes with other browsers running; C5b-O7 run whole is about 78 minutes (B-174); no driver to freeze, no save to pin"
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 9",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state."
+    }
+   ]
   },
   {
    "id": "C6",
@@ -3285,6 +3294,23 @@
    },
    "session_ms": "not reported",
    "note": "C6 check of attempt 1: guard clean; C6-O1 to O5 pass both seeds on build 9672258cbb02; O6's machine screens pass and its judged half fails keyframe 4 (the yard reads dry at wetness 1, puddles 1); check 8 fails against F01's floor (no puddles, little glisten). Not blind: the hand-off and session lines naming the builder were read before the pictures were judged, by the order of reading; the bar applied was the rubric and the floor alone. Attempt 2 opens red with four slices. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1512-review",
+   "role": "review",
+   "step": "review-9",
+   "start": "2026-12-15T15:12+01:00",
+   "end": "2026-12-15T16:05+01:00",
+   "minutes": 53,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 243,
+    "cache_read": 18523785,
+    "cache_write": 209427,
+    "output": 49135
+   },
+   "session_ms": "not reported",
+   "note": "Review 9 at 1,959.1 builder minutes: three green parts of S01 played off their routes (A4 walk R, C5 look H, A5 talk R), 20 keyframes judged, five C5b code files all real; one finding against C5b (the stepped clock's picture not redrawn at control after New game), A5's and A4a's earlier findings seen again. Second role of this session (after hb-20261215-1427-verify, which read C6's notes; none of the steps played here); session_tokens are the whole session's. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3477,6 +3503,28 @@
    ],
    "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title cut after quitting), review 5's against A6 (the pause page unmarked) and review 6's against A4a (radios as dice) seen again, still open",
    "record": "build/REVIEWS/review-8.json"
+  },
+  {
+   "n": 9,
+   "at": "2026-12-15T16:05:00+01:00",
+   "by": "hb-20261215-1512-review",
+   "at_builder_minutes": 1959.1,
+   "played": "S01's walk with a reload before the door (route R, seed 20261207), the grey-day look an hour later (route H, seed 20261207), S01's first talk with a reload (route R, seed 1990); 20 keyframes judged",
+   "code": "src/render/grime.js, look.js, maptown.js, src/main.js, src/render/figures.js (C5b) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "C5b",
+     "kind": "rubric",
+     "rows": "LOOK-F01-POST 5.12.2 (B-152's stepped-clock measure frame); 4.12 keyframes",
+     "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state.",
+     "seen": "walk-R-20261207 1, look-H-20261207 1, talk-R-1990 1 (keyframes.json reads: control movesFrank true, no person); picture build/diag/review-9-f1.jpg",
+     "review": "build/REVIEWS/review-9.json"
+    }
+   ],
+   "carried": "review 4's finding 1 against A5 (Sheila not shown; the prompt over the open talk), review 6's against A4a (radios as dice) and review 8's finding 1 against A5 (street lines unread) seen again, still open",
+   "independence": "second role of its session, after a C6 verification; read no notes of the steps played",
+   "record": "build/REVIEWS/review-9.json"
   }
  ],
  "failure_events": [
@@ -3523,6 +3571,10 @@
   {
    "at": "2026-12-15T01:51:00+01:00",
    "what": "review 8: two findings, one against A5 (src/ui.js sub() marks nothing, so every street line, hint and notice drawn as a subtitle is unread by the harness's screen()) and one against A3 (the mechanical lift of numbers is 570 rows of data/tune.json, not law.js's 29 alone); review 4's, 5's and 6's findings against A5, A4, A6 and A4a seen again, still open"
+  },
+  {
+   "at": "2026-12-15T16:05:00+01:00",
+   "what": "review 9: one finding, against C5b (on the stepped clock the picture is not redrawn at control after New game: the title's backdrop street stays in place of Frank on the landing); review 4's, 6's and 8's findings against A5 and A4a seen again, still open"
   }
  ],
  "progress": [

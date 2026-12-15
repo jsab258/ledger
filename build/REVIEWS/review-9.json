@@ -1,0 +1,615 @@
+{
+ "n": 9,
+ "run": "hb-20261215-1512-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-15T16:05:00+01:00",
+ "head": "stage-1-build 18b526f09 (C5b green 425c94586; C6 attempt 1 failed, attempt 2 to open red); game built from it with the ready-made start (build 5f6a5d317194, C5b's)",
+ "at_builder_minutes": 1959.1,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b"
+ ],
+ "independence": "Not wholly fresh: this review is the second role of its session. The first role (hb-20261215-1427-verify) verified C6 and so read C6's hand-off and its new DECISIONS.md lines (B-175 to B-187). It read no hand-off, PROGRESS.md or DECISIONS.md line of any step played or read here (A4, A4a, A5, C5, C5b), and C6 is not green, so nothing played here was built by the notes it saw.",
+ "played_note": "No whole story or lab is green yet. Three green parts chosen by seed 20261224 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look and C5b's street, then a route from H N P S R and a seed for each by the same generator): A4's walk with a reload before the door (route R) on seed 20261207, C5's look an hour later (route H) on seed 20261207, A5's talk with a reload (route R) on seed 1990. One browser at a time; the frozen S01 drivers (walk.mjs, to-sheila.mjs) under harness/perturb.mjs, keyframes by harness/keyframes.mjs, from a capture script outside the repository: New game by Enter, Escape past the ferry shot, control, two steps, the start frame; checkpoints every 1,500 steps; at the door; through it or the talk.",
+ "played": [
+  {
+   "set": "walk-R-20261207",
+   "part": "S01's walk (A4)",
+   "seed": 20261207,
+   "route": "R",
+   "how": "control at once; the harness saved at step 1,499 and restored it at 2,099; the frozen walk driver to the door; E",
+   "result": "reached Mickey's door (minute 995.3, prompt naming it); E took him into the office; no fault, no page error",
+   "applied": {
+    "route": "R",
+    "mark": 1499,
+    "replay": 600,
+    "ticked": 7710,
+    "saved": true,
+    "restored": true,
+    "complete": true,
+    "events": [
+     {
+      "route": "R",
+      "at": 1499,
+      "did": "save",
+      "name": "perturb-R"
+     },
+     {
+      "route": "R",
+      "at": 2099,
+      "did": "restore",
+      "name": "perturb-R",
+      "back_to": 1499
+     }
+    ]
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "part": "the grey-day look on the quay and Quay Street (C5, with C5b's street)",
+   "seed": 20261207,
+   "route": "H",
+   "how": "control at once; the wait key held from minute 936.0 to 996.0 (1,801 steps); the frozen walk driver to the door; E",
+   "result": "reached the door at minute 1055.4; into the office; no fault, no page error",
+   "applied": {
+    "route": "H",
+    "from": 936.0166666666667,
+    "to": 996.025,
+    "steps": 1801,
+    "complete": true,
+    "events": [
+     {
+      "route": "H",
+      "at": 0,
+      "did": "wait",
+      "key": "KeyZ",
+      "from": 936.0166666666667
+     },
+     {
+      "route": "H",
+      "at": 0,
+      "did": "handed over",
+      "from": 936.0166666666667,
+      "to": 996.025,
+      "steps": 1801
+     }
+    ]
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "part": "S01's first talk (A5)",
+   "seed": 1990,
+   "route": "R",
+   "how": "control at once; save at step 1,936, restore at 2,536; the frozen to-sheila driver to the prompt naming her; E; Enter on the first suggested line; four seconds; Escape",
+   "result": "talk opened, 'Hello there.' answered 'Yes?', Escape left it; no fault, no page error",
+   "applied": {
+    "route": "R",
+    "mark": 1936,
+    "replay": 600,
+    "ticked": 7724,
+    "saved": true,
+    "restored": true,
+    "complete": true,
+    "events": [
+     {
+      "route": "R",
+      "at": 1936,
+      "did": "save",
+      "name": "perturb-R"
+     },
+     {
+      "route": "R",
+      "at": 2536,
+      "did": "restore",
+      "name": "perturb-R",
+      "back_to": 1936
+     }
+    ]
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-9 (outside git); one picture kept: build/diag/review-9-f1.jpg",
+ "keyframes": [
+  {
+   "set": "walk-R-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "a lit street, readable, but not where Frank is"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save notice whole in its box"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail (finding 1, C5b): control is back (control() says movesFrank) but the picture is still the title's backdrop street with the first save notice over it; neither Frank nor the landing is drawn two steps after control; and the save notice is drawn but screen() reads no subtitle (review 8 finding 1, A5, carried)"
+    }
+   }
+  },
+  {
+   "set": "walk-R-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank on the landing's boards by the rail, rain, the quay and the terraces"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Mickey's, as the walk driver steers (the harness's reload at step 2,099 back to 1,499 not seen in the picture, as it should be)"
+    }
+   }
+  },
+  {
+   "set": "walk-R-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank along the quay rail, the harbour and Quay Street's terraces in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Mickey's, as the walk driver steers (the harness's reload at step 2,099 back to 1,499 not seen in the picture, as it should be)"
+    }
+   }
+  },
+  {
+   "set": "walk-R-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank on the quay's setts by the bins, the wet road beside him mirroring"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Mickey's, as the walk driver steers (the harness's reload at step 2,099 back to 1,499 not seen in the picture, as it should be)"
+    }
+   }
+  },
+  {
+   "set": "walk-R-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank at Mickey's door, the taxi rank's marks, the prompt naming the door"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn but the prompt where shown, whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at the door the use prompt names Mickey's"
+    }
+   }
+  },
+  {
+   "set": "walk-R-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "inside Mickey's office from behind Frank, counter and bench"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt and Sheila's line whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Sheila Dunn not shown in the office: only an arm at the top left edge while her line and the prompt name her (review 4 finding 1, A5, carried); the radios drawn as dice on the back shelf (review 6 finding 3, A4a, carried); her line drawn while screen() reads no subtitle (review 8 finding 1, carried)"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "a lit street, readable, but not where Frank is"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save notice whole in its box"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail (finding 1, C5b): control is back (control() says movesFrank) but the picture is still the title's backdrop street with the first save notice over it; neither Frank nor the landing is drawn two steps after control; and the save notice is drawn but screen() reads no subtitle (review 8 finding 1, A5, carried)"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank on the landing's boards by the rail, rain, the quay and the terraces"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Mickey's, as the walk driver steers an hour later (minute 996 on), the grey afternoon light holding"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank along the quay rail, the harbour and Quay Street's terraces in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Mickey's, as the walk driver steers an hour later (minute 996 on), the grey afternoon light holding"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank on the quay's setts by the bins, the wet road beside him mirroring"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Mickey's, as the walk driver steers an hour later (minute 996 on), the grey afternoon light holding"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank at Mickey's door, the taxi rank's marks, the prompt naming the door"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn but the prompt where shown, whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at the door the use prompt names Mickey's"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "inside Mickey's office from behind Frank, counter and bench"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt and Sheila's line whole and unclipped"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Sheila Dunn not shown in the office: only an arm at the top left edge while her line and the prompt name her (review 4 finding 1, A5, carried); the radios drawn as dice on the back shelf (review 6 finding 3, A4a, carried); her line drawn while screen() reads no subtitle (review 8 finding 1, carried)"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "a lit street, readable, but not where Frank is"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save notice whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail (finding 1, C5b): control is back (control() says movesFrank) but the picture is still the title's backdrop street with the first save notice over it; neither Frank nor the landing is drawn two steps after control; and the save notice is drawn but screen() reads no subtitle (review 8 finding 1, A5, carried)"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank on the landing by the rail in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking toward Mickey's"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank along the quay rail"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking toward Mickey's"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank on the quay's setts by the bins"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking toward Mickey's"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office from close over Frank: counter, bench"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet, seen steeply from above and close"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt and her line whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the prompt names Sheila Dunn and her line is drawn, but she is not in the picture (review 4 finding 1, A5, carried); her line unread by screen() (review 8 finding 1, carried)"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the talk panel over the office"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no whole person in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the panel's lines, buttons and the Ledger tag whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the talk with Sheila is open, yet the use prompt 'Talk to Sheila Dunn' is still drawn above the panel and read by screen(), and her street line still drawn behind it; Sheila not shown (review 4 finding 1, A5, carried)"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the talk panel over the office"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no whole person in shot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Frank's line and her answer whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank said 'Hello there.' and Sheila answered 'Yes?'; screen() reads both. (Its prompts list still holds 'Talk to Sheila Dunn' though none is drawn: review 4 finding 1, carried)"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office over Frank"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Escape closed the talk and the prompt is back, as it should be; Sheila still not shown (review 4 finding 1, carried)"
+    }
+   }
+  }
+ ],
+ "code_seed": "20261224, Python random.Random(seed).sample of 5 from the 14 code files under src/ or data/tools/ changed by C5b's green merge (425c94586), C5b being the only step green since review 8",
+ "code": [
+  {
+   "file": "src/render/grime.js",
+   "step": "C5b",
+   "call": "real",
+   "why": "C5b's wet ground: darkening by the material's row and the one wetness value, hollows filling by world-space noise, a Fresnel mirror from the street's own reflection picture spread by roughness, a capped sun glint under cloud shade; all read from data/look.json rows"
+  },
+  {
+   "file": "src/render/look.js",
+   "step": "C5b",
+   "call": "real",
+   "why": "the sun's bearing from date and hour, the bright spell from the weather record with its sun held for the spell, the air's density and ceiling by elevation from light-weather.json, the stepped clock's eye measure and the kinds view; numbers from data"
+  },
+  {
+   "file": "src/render/maptown.js",
+   "step": "C5b",
+   "call": "real",
+   "why": "made ground in cells kept off the map's waters and spans, gable-end windows by a clearance test, a shop's name painted on its free gable, tones from look.colour rows, shadows on solid pieces; real geometry and data, not stubs"
+  },
+  {
+   "file": "src/main.js",
+   "step": "C5b",
+   "call": "real",
+   "why": "the picture's own time from the game clock on the stepped clock, the look's measure frame, and the oracles' switches (setWeather, kinds view, car list) wired to working code; the switches are test hooks, said so"
+  },
+  {
+   "file": "src/render/figures.js",
+   "step": "C5b",
+   "call": "real",
+   "why": "one line: people cast and take the sun's shadow, as the rig does; small and real"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "C5b",
+   "kind": "rubric",
+   "rows": "LOOK-F01-POST 5.12.2 (B-152's stepped-clock measure frame); 4.12 keyframes",
+   "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state.",
+   "seen": "walk-R-20261207 1, look-H-20261207 1, talk-R-1990 1 (keyframes.json reads: control movesFrank true, no person); picture build/diag/review-9-f1.jpg"
+  }
+ ],
+ "carried": [
+  "review 4's finding 1 against A5 (Sheila not shown in the office: walk-R-20261207 6, look-H-20261207 6, talk-R-1990 5 to 8; and its second half, the use prompt and her street line still drawn above the open talk panel: talk-R-1990 6, with screen() still listing the prompt in 7)",
+  "review 6's finding 3 against A4a (the radios as dice: every office frame)",
+  "review 8's finding 1 against A5 (street lines and notices drawn as subtitles unread by screen(): every start frame, the office frames with her line)"
+ ],
+ "notes": [
+  "The walk and the talk both ended as they would have after the reload (route R) and after the waited hour (route H): no fault, no page error, the door and the talk reached.",
+  "The office camera in talk-R-1990 5 and 8 stands steeply over Frank and close, so most of the frame is his back and the counter; with Sheila framed out this is the carried finding's picture, not judged again."
+ ],
+ "record": "build/REVIEWS/review-9.json"
+}
