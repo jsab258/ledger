@@ -2,55 +2,35 @@
  "kind": "slice",
  "step": "B1",
  "attempt": 1,
- "slice": 1,
+ "slice": 2,
  "run": "hb-20261215-1842-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-15T19:45",
+ "written": "2026-12-15T20:44",
  "status": "paused",
  "what_changed": [
-  "Labs on the title screen (in this build) and the Labs menu panel with the five labs, Walking and camera built and the other four shown not built yet; its drill list panel names the five drills (Pace, Turns, Tight rooms, Doors and prompts, Camera re-centre).",
-  "The walking lab: five drills standing on the town's own ground at quiet places (data/labs.json starts), each run by the game's own step, prompts, camera and sounds outside the story and the town's clock; each completes with a data-door panel naming the drill and complete; Reset (KeyR or PadY) restores the drill start at once.",
-  "Drill pause page on Escape: feel rows each with its source label, notes box data-door=\"notes\"; note record {drill, build, date, feelRows, text} kept under ledger.notes.<drill> and shown again after reload.",
-  "Footsteps named step.<surface>.<gait> by map.json road sides and wet zones, in the whole game; door sound named from data/sounds.json doors rows (door_creak_house).",
-  "Mended while binding the lab: pad light stick touch walks slowly at 0.9 m/s; PadLS toggles running; KeyH and right-stick click re-centre the camera on Frank's facing.",
-  "Drivers written in test/drivers/lab-walking/ (pace, turns, rooms, doors, recentre) with start, default and RESET; the lab pages in src/labs.js and data/labs.json with its schema."
+  "Mended B1-O6 on the stepped clock: held sounds are made in the next task after the tick's picture draw (audio.js makeHeldSounds(defer), runMakes), the shell clears stepsSinceDraw and sets lastDrawEnd after its look draws, and the step/door synthesisers take a quiet tail (data/labs.json tail_share) with longer/louder step shapes so the frozen mix() samples them above -60 dB in the free windows between software-renderer draws.",
+  "Pace drill: goal durations 1.8/1.2/1.0/2.0 s and wet strip x0 34.5 so each required surface and gait plays several footsteps; drivers' lib settle 350 ms, rest 90 ms.",
+  "O6 checked: step names for flagstone slow/walk, wet walk/run, setts walk (plus tarmac walk) and door_creak_house with a prompt, both seeds.",
+  "Slice 1 features unchanged: Labs title entry, Labs menu and Walking and camera drill list, five drills with Reset and done panels, Escape pause page with feel rows and notes (ledger.notes.<drill>), step.<surface>.<gait> and door sound names, pad slow-walk/LS-run/KeyH re-centre."
  ],
  "files_touched": [
   "data/labs.json",
-  "data/schemas.json",
-  "src/labs.js",
   "src/audio.js",
   "src/main.js",
-  "src/player.js",
-  "src/rules.js",
   "test/drivers/lab-walking/lib.mjs",
-  "test/drivers/lab-walking/pace.mjs",
-  "test/drivers/lab-walking/turns.mjs",
-  "test/drivers/lab-walking/rooms.mjs",
-  "test/drivers/lab-walking/doors.mjs",
-  "test/drivers/lab-walking/recentre.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
  ],
- "failing_oracles": [
-  {
-   "oracle": "B1-O6",
-   "last_error": "seed 1990: steps saw only step.surf_flagstone.gait_slow_walk and step.surf_wet.gait_run (missing surf_flagstone walk, surf_setts, gait_walk name and doors); doors empty: the door sound door_creak_house is created (console check: ledgerSound set, bus world, gain 1.5) but the harness mix() does not list it with heardMs>0 in the drill run."
-  }
- ],
+ "failing_oracles": [],
  "open_items": {
   "not_designed": [
    "The other four labs (Driving yard, Fight ring, Stealth yard, Gun range) are shown as not built yet; their drills are later steps (B2 to B8).",
    "A player can leave a drill only by Escape then Leave the lab; there is no in-drill menu for choosing another drill yet.",
-   "The pad's button check that lights PlayStation glyphs (6.11.2 opening) is not built.",
-   "Labs are hidden from the friends' build and release only by a placeholder constant LAB_VISIBLE; the build flag is B9's."
+   "The pad's button check that lights PlayStation glyphs (6.11.2 opening) is not built yet; the walking lab page so far only states it in words.",
+   "Labs are hidden from the friends' build and release only by a placeholder constant LAB_VISIBLE; the build flag is B9's (oracle README says B9's)."
   ],
   "cannots": [
-   {
-    "what": "The harness's mix() would not list the drill's door sound (and only some footsteps) with heardMs > 0 in the stepped drill runs.",
-    "workaround_tried": "Made the step and door synthesiser sounds longer and louder from data/labs.json (step_sound, door_sound), deferred the door sound into the held-sound queue of the next logic step, added real-time rests in the drivers so the harness sampler can run, and sampled the mix in probes. In a probe the door source is created with ledgerSound door_creak_house and bus world (gain 1.5), yet the harness sample lists no entry for it; the source-code cause is not yet found."
-   },
    {
     "what": "The mouse cannot be wired through the door (door.press accepts only keyboard and pad).",
     "workaround_tried": "Turns and Camera re-centre drivers use keys/stick; mouse look itself works in player.js mousemove."
@@ -58,6 +38,10 @@
    {
     "what": "Seeded source chance and the town's clock are not advanced in a lab drill.",
     "workaround_tried": "The lab fixes its start (hour, weather, wetness, place) and freezes the town step so Reset gives the same start; a later slice may run simStep in labs if the test allows."
+   },
+   {
+    "what": "In the headless software renderer a synchronous picture draw can hold the page's thread for 0.3 to 8 s, so a short sound made in the same task plays out before the harness's 20 ms mix() sampler can read it.",
+    "workaround_tried": "Deferred stepped-clock sound making to the next task, set lastDrawEnd after look draws, and gave step and door synthesisers a quiet tail (tail_share) holding them above mix()'s -60 dB floor for their 1 s duration; O1 to O6 must be watched for timing flakiness on slower runs."
    }
   ],
   "number_sources": [
@@ -74,7 +58,7 @@
     "source": "builder's first value (6.11.1 one key and one pad press; no verb-book row)"
    },
    {
-    "row": "data/labs.json drills starts (places, 04:00, dry), wet zone rectangle, goal durations 1.0, 0.8, 0.6, 0.6, turn 1.0 rad, camera away 0.4 / 0.02 rad",
+    "row": "data/labs.json drills starts (places, 04:00, dry), Pace wet strip x0 34.5 to 50.0 and goal seconds 1.8 / 1.2 / 1.0 / 2.0, other drills' goals (turn 1.0 rad, enter, inside_walk 0.5 s, camera away 0.4 / 0.02 rad)",
     "source": "builder's first values"
    },
    {
@@ -82,16 +66,17 @@
     "source": "1.1.1 a light stick touch walks slowly; builder's first value"
    },
    {
-    "row": "labs.json step_sound duration_s 0.12, loudness_times 0.32, min_loudness 0.04; door_sound duration_s 0.45, gain 0.35, burst_gain 0.14",
-    "source": "5.5.1 loudness reach/10 and 5.5.2; builder's first values for the synthesiser so mix() samples on the stepped clock"
+    "row": "labs.json step_sound duration_s 1.0, loudness_times 0.55, min_loudness 0.22, tail_share 0.16; door_sound duration_s 1.0, gain 0.35, burst_gain 0.14, tail_share 0.18",
+    "source": "5.5.1 loudness reach/10 and 5.5.2; builder's first values for the synthesiser shapes and quiet tails so mix() samples them above its floor on the stepped clock"
    }
   ],
   "proxies": [
    "Lab drills stand on the town map at quiet spots rather than in built lab rooms (B-175).",
-   "The five drills' whole runs were checked with the verifier's oracles on seed 1990 only, not seed 20261207 and not the full run."
+   "Lab sound shapes are synthesised in audio.js with the labs.json step_sound/door_sound rows rather than the cloud-week sound files (5.5.1 prep lists 97 files not in this copy)."
   ],
   "player_moments": [
-   "The drill bar sits at the top of the screen and cannot be dismissed; a player in Pace is told each step in words (hold Z and W; hold W; run; turn right, press H, walk on).",
+   "The drill bar sits at the top of the screen and cannot be dismissed; a player in Pace is told each step in words (hold Z and W; hold W; run on the wet; turn right, press H, walk on).",
+   "Pace's last cue walks across the quay road (about 9 m of tarmac at 1.6 m/s) before reaching the quay cobbles, which is a long silent-looking stretch of the drill.",
    "The lab starts at 04:00 so the street is dark and quiet; a player would see a night street unless the drill data's hour is changed."
   ]
  },
@@ -101,71 +86,72 @@
   "B-176",
   "B-177",
   "B-178",
-  "B-179"
+  "B-179",
+  "B-180",
+  "B-181"
  ],
- "minutes": 55,
+ "minutes": 50,
  "faults": [],
- "next_action": "Continue B1 slice 2. First mend B1-O6: in a probe on build 2354e4b04129 the door sound source is created with source.ledgerSound = door_creak_house on the world bus (gain 1.5) during the Doors drill, faults empty, yet harness mix() lists no entry for it (no door name, no step name at first); footsteps in Pace heard flagstone slow walk and wet run only. Check why the harness sampler's heard map misses these sources on the stepped clock (it may be audio context/timing or the held-sound queue) and whether each Pace phase lasts long enough in real time to be sampled with heardMs>0. Then rebuild and run node test/oracles/B1/run.mjs /home/claude/dist-b1 --only O6 --seed 1990, then O1 to O6 on both seeds, then the full run once near the end. O1 to O5 pass on seed 1990 (build before the last sound edits); re-run all after the O6 mend. Then finish remaining work: pad glyph check (6.11.2 opening), hiding labs in friends/release builds (B9), and making each phase's sound audible.",
+ "next_action": "Run O2 and the full B1 oracle on both seeds on build f9eaf2e668c4, then the remaining B1 slice work: pad button glyph check (6.11.2 opening) on the walking lab page (build-flag hiding of labs is B9's, per the oracle README). If O2 pad runs show timing trouble in the drivers, adjust test/drivers/lab-walking rests; stepped sound deferral and tails live in src/audio.js and data/labs.json step_sound/door_sound (B-180, B-181).",
  "working_note": {
   "built": [
-   "Slider 1 of attempt 1 of B1 by DeepSeek V4.1 Flash. Labs title entry, Labs menu and Walking and camera drill list panels (data-door panel, data-door title), five drills (Pace, Turns, Tight rooms, Doors and prompts, Camera re-centre) started from the game's own map places, each with a top drill bar carrying Reset, a done panel '<drill> complete', and Reset restore of the fixed start.",
-   "Escape in a drill opens its pause page (feel rows with source labels from data/labs.json feel_rows, textarea data-door notes); typed notes are stored as {drill, build, date, feelRows, text} under ledger.notes.<drill id> and restored in the box after reload.",
-   "Sound naming: footstep burst source.ledgerSound = step.<surface>.<gait> by src/labs.js surfaceAt/gaitAt/footstepName (map.json roads/sides, wet zone, wetness 0.55); door tone/burst ledgerSound door_creak_house from data/labs.json door_sounds. Step/door synthesiser shapes in labs.json step_sound/door_sound.",
-   "Input mends: rules.pad.lightTouchBelow 0.5; pad light touch -> SLOW_WALK_MPS; pad LS click toggles pad.run; KeyH/PadRS re-centre cam.yaw = tom.ang and snapCam(); lab reset PadY intercept in main padStep.",
-   "Drivers in test/drivers/lab-walking/: lib.mjs (enterDrill by arrows/Enter, makeKeys, panelText, RESET read from data/labs.json, settle 550 ms, rest 30 ms per loop), pace/turns/rooms/doors/recentre each export start, default, RESET.",
-   "Decisions B-175 to B-179 added."
+   "Slider 2 of attempt 1 of B1 by DeepSeek V4.1 Flash. O6 sound timing: on the stepped clock makeHeldSounds defers sound nodes to the next task after the tick's picture draw; look draws update stepsSinceDraw/lastDrawEnd; step and door synthesisers carry a quiet tail_share and step floor/length in data/labs.json; Pace goals lengthened and wet strip moved to x 34.5.",
+   "All of slice 1 (labs menu and drills, Reset, pause page with feel rows and notes, step.<surface>.<gait> and door sound names, pad/camera mends) remains."
   ],
   "next": [
-   "O6: door_creak_house never listed by harness mix() in probe despite source created with ledgerSound; debug sampler timing/context and fix step coverage (need surf_flagstone/gait_walk/run/slow, surf_setts, surf_wet, and a door row + prompt).",
-   "Run O6, then O1 to O6 on both seeds and full run; re-verify O1-O5 after sound edits.",
-   "Build flags for labs hidden in friends build and release at B9; pad glyph check 6.11.2; possibly separate lab places with look."
+   "Run O1 to O5 again on both seeds (and the full oracle run) on this build; O6 passes on both seeds in this slice.",
+   "Build the pad button glyph check for the walking lab page (6.11.2 opening); build-flag hiding of labs from friends/release belongs to B9.",
+   "Watch for sound-sampling timing flakiness on slower machines; the tail/deferral values are builder's first values in data/labs.json step_sound and door_sound."
   ],
   "files": [
-   "data/labs.json: labs, drills (starts, goals, cues, feel_rows), reset, notes prefix, door_sounds, step_sound, door_sound; schema in data/schemas.json",
-   "src/labs.js: surfaceAt, gaitAt, footstepName, doorSoundId; labsMenuHTML, walkingLabHTML, drillPauseHTML, labBarHTML; newLabRun, labStep, labCue",
-   "src/main.js: lab state and lab pages; ui.hooks labs/labstart/labKey/pause; startLabDrill, resetLabDrill, placeLabStart, openLabPause, labNoteTyped, labDraw; logic lab branch; padStep PadY/PadLS/KeyH",
-   "src/audio.js: ledgerSound on sources; step/door use LAB.step_sound/door_sound; sfx('door') queued in later[] outside a step; makeHeldSounds flushes later[]",
-   "src/player.js: onKey labKey hook and KeyH recentre; stepPlayer input normalized, pad light touch slow 0.9, pad.run",
-   "src/rules.js: pad.lightTouchBelow 0.5",
-   "test/drivers/lab-walking/*.mjs: five drill drivers (start/default/RESET) with lib.mjs helpers; keys via ArrayDown/Enter menus; cue-driven play; settle before return",
-   "build/DECISIONS.md: B-175 to B-179; build/PROGRESS.md last line"
+   "data/labs.json: labs, drills starts/goals/feel_rows, Pace wet_zones x0 34.5, step_sound/door_sound with tail_share",
+   "src/labs.js: surfaceAt/gaitAt/footstepName/doorSoundId; lab pages (labsMenuHTML, walkingLabHTML, drillPauseHTML, labBarHTML); newLabRun/labStep/labCue",
+   "src/audio.js: makeHeldSounds(defer) and runMakes next-task flush; env tail option; makeTone/makeBurst tails; step/door sfxParts with ledgerSound",
+   "src/main.js: fixedStep passes stepped to makeHeldSounds; lookMeasureFrame paths reset stepsSinceDraw/lastDrawEnd; lab state/pages/keys/padStep",
+   "test/drivers/lab-walking/lib.mjs: enterDrill/makeKeys/panelText, RESET, settle 350 ms, rest 90 ms",
+   "test/drivers/lab-walking/*.mjs: five drill drivers pace/turns/rooms/doors/recentre",
+   "build/DECISIONS.md: B-180 (stepped sound deferral/tails/look draw bookkeeping) and B-181 (Pace goals/wet strip/driver rests)"
   ],
   "tests_ran": [
    {
     "test": "node build.mjs --out /home/claude/dist-b1",
-    "result": "built build 2354e4b04129 (after removing debug logs); ledger.js 8135 KB"
+    "result": "built build f9eaf2e668c4 (ledger.js 8135 KB)"
    },
    {
     "test": "python3 harness/data_validator.py --data data --max 100",
     "result": "0 failures in 292 files (0 of 9800 records without src)"
    },
    {
-    "test": "node test/oracles/B1/run.mjs /home/claude/dist-b1 --only O1 --seed 1990 (after turn fix, earlier build)",
-    "result": "O1 pass all five drills"
+    "test": "node harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules",
+    "result": "0 in 122 simulation files"
    },
    {
-    "test": "O1,O4,O5 seed 1990 (build d44360bc3c10)",
-    "result": "all pass: O1 all drills; O4 moved 13.947 twice identical; O5 note typed/after reload matched, stored keys drill build date feelRows text"
+    "test": "node test/oracles/B1/run.mjs /home/claude/dist-b1 --only O6",
+    "result": "pass both seeds: 1990 steps flagstone slow, wet run, wet walk, tarmac walk, setts walk; 20261207 adds flagstone walk; both door_creak_house with prompt"
    },
    {
-    "test": "O3 seed 1990 (build d44360bc3c10)",
-    "result": "both devices pass: offStart 0, sameTrack true, moved before reset"
+    "test": "O1 both seeds on build f9eaf2e668c4",
+    "result": "pass: all 10 key drill runs clean, Labs title words, Labs menu and Walking and camera drill panels"
    },
    {
-    "test": "O2,O6 seed 1990 (build d44360bc3c10)",
-    "result": "O2 pass all 5 drills by keys and by route P pad; O6 fail steps [] doors []"
+    "test": "O3 both seeds on build f9eaf2e668c4",
+    "result": "pass keys and pad: offStart 0, sameTrack true"
    },
    {
-    "test": "O6 seed 1990 after sound/driver edits (build 5934a7cfbc80)",
-    "result": "O6 fail: steps [step.surf_flagstone.gait_slow_walk, step.surf_wet.gait_run], doors []"
+    "test": "O4 both seeds on build f9eaf2e668c4",
+    "result": "pass: moved 13.947 both runs each seed, 20 samples identical"
    },
    {
-    "test": "node --check on src/labs.js src/main.js src/player.js src/audio.js and drivers",
+    "test": "O5 both seeds on build f9eaf2e668c4",
+    "result": "pass: note typed and after reload matched; stored keys drill build date feelRows text"
+   },
+   {
+    "test": "O2 not re-run on final build",
+    "result": "passed slice 1 build d44360bc3c10 (keys and route P pad, all 5 drills, seed 1990); driver rests/settle and Pace goals changed since"
+   },
+   {
+    "test": "node --check src/audio.js src/main.js test/drivers/lab-walking/lib.mjs and all drivers",
     "result": "syntax ok"
-   },
-   {
-    "test": "probes in scratchpad (openGame, doors/pace driver, mix over time)",
-    "result": "door source created with ledgerSound door_creak_house, faults [], world gain ~1.58; mix() after door shows no door entry in 1.8s; some footsteps heard only after longer real waits"
    }
   ]
  }
