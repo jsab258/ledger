@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:31+01:00",
+ "updated": "2026-12-15T15:22+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build running. 9 of 61 steps green (14.0 of 100 shares). Latest: C5b, The street the Saltline way, green at 11:36 today.",
  "done": 14.0,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "C6 Wet streets and rain: being checked from 14:28 (tests, judges on the rain pictures, replays of earlier steps). Built in four slices: two by Fable before the restart, then two by Flash at maximum effort with Saltline's source, extending the wet and rain code that came with C5b. If the check fails, Flash gets a second attempt, then Opus.",
+ "now": "C6 Wet streets and rain: Flash's first attempt failed its check at 15:06 (the yard behind Mickey's still looks dry at full rain with puddles; a blind second judge agreed). A routine two-hourly review runs now; then Flash's second attempt, up to four sessions, then the check. Opus is the last resort after two failed Flash attempts.",
  "next": "Then C7 Night and air (Flash first, Opus as the last resort this week), B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
