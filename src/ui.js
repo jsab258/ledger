@@ -679,6 +679,19 @@ export function closePanel() {
   ui.modal = null;
   setPaused(!!ui.inScene, 'the panel is closed');
 }
+// J16: controls that own Home, End, PageUp and PageDown themselves: text boxes, text areas, sliders, selects and
+// anything editable. The panel's page keys must leave them alone (the keys keep their normal meaning there).
+export function ownsPageKeys(el) {
+  if (!el || el.nodeType !== 1) return false;
+  if (el.isContentEditable) return true;
+  const tag = el.tagName;
+  if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (tag === 'INPUT') {
+    const t = (el.type || 'text').toLowerCase();
+    return !['checkbox', 'radio', 'button', 'submit', 'reset', 'image'].includes(t);
+  }
+  return false;
+}
 export function key(code) {
   // returns true when the interface used the key
   if (ui.modal === 'ledger') {
@@ -713,6 +726,30 @@ export function key(code) {
       }
       if (code === 'ArrowUp' || (code === 'KeyW' && !typing)) {
         items[(at - 1 + items.length) % items.length].focus();
+        return true;
+      }
+      // J14 F5: PageDown, PageUp, Home and End work the panel too. The browser scrolled the box on its own and
+      // left the focus where it was, so the control in hand went off the page; here the focus and the view move
+      // together, the item in hand always scrolled into sight.
+      if (code === 'PageDown' || code === 'PageUp' || code === 'Home' || code === 'End') {
+        if (ownsPageKeys(document.activeElement)) return false; // the control keeps its own page keys (J16)
+        const box = book.getBoundingClientRect();
+        // J16b and the advisor's ruling of 14 Dec 2026: all four page keys move the panel only among items that
+        // do not own the page keys (a slider, select, text box or text area keeps the next key for itself; the
+        // review's PageDown onto the sensitivity slider then changed the setting instead of paging). Home lands
+        // on the first such item and End on the last (the same rule PageUp and PageDown follow). A menu whose
+        // every item owns the page keys leaves focus where it is.
+        const targets = items.filter((el) => !ownsPageKeys(el));
+        if (!targets.length) return true;
+        const list = targets;
+        let n = -1;
+        if (code === 'PageDown') n = list.findIndex((el) => el.getBoundingClientRect().bottom > box.bottom + 1);
+        else if (code === 'PageUp') {
+          for (let i = list.length - 1; i >= 0; i--) if (list[i].getBoundingClientRect().top < box.top - 1) { n = i; break; }
+        } else n = code === 'Home' ? 0 : list.length - 1;
+        if (n < 0) n = code === 'PageUp' ? 0 : list.length - 1;
+        list[n].focus();
+        if (list[n].scrollIntoView) list[n].scrollIntoView({ block: 'nearest' });
         return true;
       }
       if ((code === 'Enter' || ((code === 'Space' || code === 'KeyE') && !typing)) && at >= 0) {

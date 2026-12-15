@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Quay Street, the Hook, October 1990</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- F01: Quay Street in one shot. A picture test of LEDGER's first street: no player, no story.
+     #stand=landing|quay_street_from_quay|mickeys_front & look=grey|bright shows that stand's fixed camera, still, at
+     1600 by 900, and sets window.__ready = true when it is drawn. Built from work/src by work/build.py. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0c0d; overflow: hidden; }
+  canvas#view { display: block; position: absolute; left: 0; top: 0; }
+  #note { position: absolute; left: 12px; bottom: 10px; font: 12px/1.3 system-ui, sans-serif; color: #c8ccd0; opacity: 0.8; pointer-events: none; text-shadow: 0 1px 2px #000; }
+</style></head>
+<body><canvas id="view" width="1600" height="900"></canvas><div id="note"></div>
+<script type="module">
+import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.180.0/three.module.min.js';

@@ -158,7 +158,7 @@
     const people = [];
     const now = nowOrig();
     for (const [scene, r] of st.renders) {
-      if (now - r.t > 1000) { st.renders.delete(scene); continue; } // not drawn in the last second: not on screen
+      if (now - r.t > 1000) continue; // not drawn in the last second: not on screen (skipped, never deleted: amended 15 Dec 2026, hb-20261215-1013-verify; a delete here took the world scene from camera() and boxes() when a stepped frame on a loaded machine came over a real second apart)
       const cam = r.camera; if (!cam || !cam.matrixWorldInverse || !cam.projectionMatrix) continue;
       const cw = cam.matrixWorld.elements, camPos = [cw[12], cw[13], cw[14]];
       const seenMeshes = new Set();

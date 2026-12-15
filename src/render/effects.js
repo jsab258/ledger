@@ -1,5 +1,7 @@
 // Builds: 5.12.2 5.4.1 5.4.3 5.12.9 AX-11 (C5: the high-range picture, one post chain for exposure, grade and tone
-// map, the sky with no cloud layer of its own, the light cue at the frame's corners).
+// map, the grey day's sky an even overcast, the light cue at the frame's corners); LOOK-F01-SUN LOOK-F01-POST (C5b:
+// the bright spell's sun with its shadows fitted to the view, the spell's sky as F01 draws it, the air by the data
+// with its ceiling in place of fog, and the kinds view).
 // Renderer, weather and time of day: overcast sky, real dusk, sodium lamps striking, rain, mist, gulls, the Humber.
 import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex } from './core.js';
 import { stepExtras } from './extras.js';
@@ -10,15 +12,13 @@ import { ContactShadow } from './contact.js';
 import { MotionBlur, DepthNote } from './motion.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
-import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter, lookSpell, lookNum } from './look.js';
-import LW_SPELL from '../../data/light-weather.json' with { type: 'text' };
+import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter, lookNum, spellNow, airNow } from './look.js';
 import { clamp, lerp } from '../util.js';
+import { rng } from './dressbuilder.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
-import { mapTown } from './maptown.js';
 import { WATER } from '../map.js';
-import { wetFrame, wetView, wetDrawView, wetUniforms, wetRain, MIRROR_CLIP_M } from './wet.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
 let renderer,
@@ -41,10 +41,14 @@ let renderer,
   gulls = [],
   blobs,
   roomLight;
+// C5b (5.12.4, 5.12.7; B-165): the most streaks a preset draws is the part's 9,000 times the preset's rain density
+// (data/look.json look.rain_streaks, its last number, and look.rain_density)
+const RAIN = lookNum('look.rain_streaks'),
+  RAIN_DENSITY = lookNum('look.rain_density');
 const QUAL = {
-  low: { refl: 0, bloom: false, rain: 0, cap: 1, msaa: 0, contact: false },
-  medium: { refl: 0.4, bloom: true, rain: 1, cap: 1.25, msaa: 0, contact: true },
-  high: { refl: 0.5, bloom: true, rain: 2, cap: 1.5, msaa: 4, contact: true },
+  low: { refl: 0, bloom: false, rain: Math.round(RAIN[15] * RAIN_DENSITY[0]), cap: 1, msaa: 0, contact: false },
+  medium: { refl: 0.4, bloom: true, rain: Math.round(RAIN[15] * RAIN_DENSITY[1]), cap: 1.25, msaa: 0, contact: true },
+  high: { refl: 0.5, bloom: true, rain: Math.round(RAIN[15] * RAIN_DENSITY[2]), cap: 1.5, msaa: 4, contact: true },
 };
 const col = (h) => new THREE.Color(h);
 const C = {
@@ -62,15 +66,34 @@ const C = {
   hgD: col('#57524b'),
   hgN: col('#15110f'),
 };
-const SPELL = JSON.parse(LW_SPELL).weather.bright_spell,
-  SPELL_SHADOW = lookNum('look.spell_shadow'),
-  SPELL_RGB = lookNum('look.spell_sun_rgb');
-let spellSun = null;
-// 5.12.4's streaks, from data/look.json and light-weather.json (the full rain's level)
-const RAIN = { most: lookNum('look.rain_most'), density: lookNum('look.rain_density'), box: lookNum('look.rain_box_m'), velocity: lookNum('look.rain_velocity_m_s'), drop: lookNum('look.rain_drop'), fade: lookNum('look.rain_fade'), light: lookNum('look.rain_light'), ease: lookNum('look.rain_share_per_s'), full: JSON.parse(LW_SPELL).weather.profiles.find((p) => p.id === 'rain').rain_level };
-let rainShare = 0,
-  rainT = null;
 const drawnCam = new THREE.PerspectiveCamera(); // a copy of the camera the scene was last drawn through (contact shadow, motion blur)
+const EYE_NOW = new THREE.Vector3(); // where it stands, for the eye's measure (look.js lookMeasured, B-152)
+// C5b: the bright spell's light and the sun's shadow box, from data/look.json
+const SPELL_SUN = lookNum('look.spell_sun_rgb'),
+  SPELL_SKY = lookNum('look.spell_sky_rgb'),
+  SPELL_SKY_SHARE = lookNum('look.spell_sky_light_share'),
+  SPELL_SKY_GAIN = lookNum('look.spell_sky_gain'),
+  SPELL_CLOUD = lookNum('look.spell_cloud'),
+  SPELL_BANK = lookNum('look.spell_bank'),
+  // the share of the horizon's tone the water and the wet ground mirror outside a spell (the sky's shader draws its
+  // own horizon at 0.92 of that tone; the row's src says why it holds less)
+  MIRROR_HOR = lookNum('look.mirror_horizon_share'),
+  CLOUD_SHADE = lookNum('look.spell_cloud_shade'),
+  SHADOW_PX = lookNum('look.shadow_map_px'),
+  SHADOW_REACH = lookNum('look.shadow_reach_m'),
+  SHADOW_BIAS = lookNum('look.shadow_bias'),
+  SHADOW_RADIUS = lookNum('look.shadow_radius'),
+  SPELL_WATER = lookNum('look.spell_water_rgb'),
+  GLARE_CAP = lookNum('look.glare_cap'),
+  WET_SUN_GAIN = lookNum('look.wet_sun_gain'),
+  WATER_SHARE = lookNum('look.water_mirror_share');
+const RAD = Math.PI / 180;
+const sunDir = new THREE.Vector3(),
+  eyeAt = new THREE.Vector3(),
+  eyeFwd = new THREE.Vector3();
+// C5b, the kinds view (test/oracles/C5b/README.md): each surface's key colour, sRGB bytes
+const KIND_RGB = { brick: [255, 0, 0], render: [255, 128, 0], paving: [0, 255, 0], setts: [0, 128, 0], asphalt: [0, 0, 255], deck: [255, 255, 0], water: [0, 255, 255], car: [255, 0, 255], sky: [40, 40, 40], other: [128, 128, 128] };
+const kindMats = {};
 const tmp = new THREE.Color(),
   tmp2 = new THREE.Color();
 
@@ -85,15 +108,30 @@ export function initRenderer(cv) {
   LOOK.rendererToneMapping = () => (renderer.toneMapping === THREE.NoToneMapping ? 'none' : 'on');
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
+  // C5b (decision 46: no fog; 5.12.6: the air's depth capped by the data): the air is a thin veil with a ceiling.
+  // three's linear fog carries the two numbers (its near is the air's density, its far the ceiling the veil never
+  // passes), and its one line of shader is replaced to read them so, for every material that takes the scene's air.
+  THREE.ShaderChunk.fog_fragment = `#ifdef USE_FOG
+	#ifdef FOG_EXP2
+		float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+	#else
+		float fogFactor = min( fogFar, 1.0 - exp( - fogNear * fogNear * vFogDepth * vFogDepth ) );
+	#endif
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );
+#endif`;
+  scene.fog = new THREE.Fog(0x8a8f90, 0.0012, 0.1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   // A4a: everything the prototype draws hangs under the scene, moved bodily out of sight of the map's town (core.js
   // OLD); its cameras hang there too, so every place the game sets stays in the prototype's own frame.
   scene.position.copy(OLD);
   scene.updateMatrixWorld(true);
-  camera = new THREE.PerspectiveCamera(56, 1.6, 0.2, 620);
+  // C5b (LOOK-F01-GEN): the far plane is a row of data/look.json, so what lies across the harbour is in the picture
+  camera = new THREE.PerspectiveCamera(56, 1.6, 0.2, lookNum('look.camera_far_m'));
   camera.layers.enable(1);
+  // C5b: the mirror's lens hangs outside the scene, so the scene's own turning over does not turn it (renderReflection)
   reflCam = new THREE.PerspectiveCamera(56, 1.6, 0.2, 700);
-  for (const c of [camera, reflCam]) {
+  for (const c of [camera]) {
     scene.add(c);
     const la = c.lookAt;
     c.lookAt = function (x, y, z) {
@@ -109,21 +147,11 @@ export function initRenderer(cv) {
   sun.position.set(-60, 90, 40);
   scene.add(sun);
   scene.add(sun.target);
-  // C6 (5.3.3, light-weather.json bright_spell): the spell's low sun, the one light that casts shadows. It stands in
-  // the scene always, dark outside a spell, so that no material is rebuilt when a spell opens; its shadow picture is
-  // drawn only while a spell is lit.
-  spellSun = new THREE.DirectionalLight(0xffffff, 0);
-  spellSun.castShadow = true;
-  spellSun.shadow.mapSize.set(SPELL_SHADOW[0], SPELL_SHADOW[0]);
-  Object.assign(spellSun.shadow.camera, { left: -SPELL_SHADOW[1], right: SPELL_SHADOW[1], top: SPELL_SHADOW[1], bottom: -SPELL_SHADOW[1], near: 1, far: SPELL_SHADOW[1] * 5 });
-  spellSun.shadow.bias = -SPELL_SHADOW[2];
-  spellSun.shadow.normalBias = SPELL_SHADOW[3];
-  spellSun.shadow.radius = 1 + SPELL.shadow_softness * SPELL_SHADOW[4];
-  spellSun.shadow.autoUpdate = false;
-  spellSun.shadow.needsUpdate = true;
-  scene.add(spellSun);
-  scene.add(spellSun.target);
-  renderer.shadowMap.enabled = true;
+  // C5b: the sun's shadows, cast in a bright spell, in one box fitted to the view each frame (frame())
+  sun.shadow.bias = SHADOW_BIAS[0];
+  sun.shadow.normalBias = SHADOW_BIAS[1];
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 900;
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
   scene.add(fill);
   roomLight = new THREE.PointLight(0xffd9a0, 0, 30, 1.0);
@@ -141,16 +169,56 @@ export function initRenderer(cv) {
         cGlow: { value: new THREE.Color(1.0, 0.42, 0.12) },
         uGlow: { value: 0 },
         uDusk: { value: 0 },
+        uBright: { value: 0 },
+        uSkyGain: { value: SPELL_SKY_GAIN },
+        uCloud: { value: SPELL_CLOUD },
+        uBank: { value: new THREE.Vector3(SPELL_BANK[0], SPELL_BANK[1], SPELL_BANK[2]) },
+        uSunDir: { value: new THREE.Vector3(0, 1, 0) },
+        uSunCol: { value: new THREE.Vector3(...SPELL_SUN) },
+        tNoise: U.tNoise,
       },
       vertexShader:
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
-      // 5.12.9 item 3: no drawn cloud of its own. An even overcast from the horizon's grey to the top's, at the level
-      // the old sky averaged (the sky photograph of 15 Sep is owed art); the dusk's glow and the town's at night stay.
-      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; varying vec3 vD;
+      // The grey day (5.12.9 item 3): an even overcast from the horizon's grey to the top's, at the level the old sky
+      // averaged (the sky photograph of 15 Sep is owed art); the dusk's glow and the town's at night stay.
+      // The bright spell (C5b, his pick of 14 Dec 13:39: F01's sky is the look's source; B-127): the rain going off
+      // on the far side as a dark bank, broken cloud above drawn from the shared noise, clear low toward the sun, the
+      // sun's glow and its disc; F01's own shader, its noise read from the game's texture. uCloud 0 leaves the
+      // clear sky alone.
+      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uBright; uniform float uSkyGain; uniform float uCloud; uniform vec3 uBank; uniform vec3 uSunDir; uniform vec3 uSunCol; uniform sampler2D tNoise; varying vec3 vD;
+      vec4 fb(vec2 p){ return texture2D(tNoise, p * 0.125); }
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.8;
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.85;
+        if (uBright > 0.0) {
+          float mu = dot(d, uSunDir), s = max(mu, 0.0);
+          float ts = clamp(dot(normalize(d.xz + vec2(1e-5)), normalize(uSunDir.xz)) * 0.5 + 0.5, 0.0, 1.0);   // 1 on the sun's side of the sky
+          vec2 q = d.xz / (h + 0.2) * vec2(0.62, 0.8) + vec2(3.1, 7.7);                                      // a flat ceiling, so it crowds toward the horizon
+          float warp = fb(q * 0.45 + 4.0).b; vec2 qq = q + (warp - 0.5) * 1.3;
+          float dens = fb(qq).r, big = fb(q * 0.2 + 9.0).g, body = dens * 0.72 + big * 0.36;
+          vec2 sd = normalize(uSunDir.xz); float relief = clamp((dens - fb(qq + sd * 0.2).r) * 4.0 + 0.5, 0.0, 1.0);
+          vec3 clearC = mix(vec3(0.62, 0.78, 1.0), vec3(0.2, 0.38, 0.78), smoothstep(0.0, 0.55, h)) * 0.95;
+          clearC = mix(clearC, vec3(1.25, 1.1, 0.88), pow(ts, 3.0) * exp(-h * 5.0) * 0.8);
+          clearC += uSunCol * 0.11 * (pow(s, 8.0) * 0.5 + pow(s, 64.0) * 1.6 + pow(s, 600.0) * 6.0);
+          float bias = mix(0.13, -0.07, pow(ts, 1.4));
+          float cov = smoothstep(0.42, 0.6, body + bias);
+          float bank = smoothstep(0.42, 0.06, h + (dens - 0.5) * 0.16) * smoothstep(uBank.y, uBank.z, ts);                 // the departing rain, a wall of it
+          cov = max(cov, bank * 0.97) * uCloud;
+          float thick = smoothstep(0.45, 0.8, body + bias + bank * 0.4);
+          vec3 shade = mix(vec3(0.42, 0.45, 0.52), vec3(0.14, 0.16, 0.2), thick);                           // slate undersides
+          vec3 litC = vec3(1.9, 1.74, 1.5) * (0.25 + 0.75 * relief) * mix(1.0, 0.5, thick);                   // tops and edges the low sun reaches
+          float front = mix(0.75, 0.2, ts);
+          vec3 cloudC = mix(shade, litC, clamp(front * (0.35 + 0.9 * relief) * (1.0 - 0.75 * bank), 0.0, 1.0));
+          cloudC += uSunCol * 0.2 * cov * (1.0 - cov) * 4.0 * pow(ts, 3.0) * (0.3 + pow(s, 6.0) * 2.0);
+          cloudC = mix(cloudC, shade * 0.85, bank * 0.8);
+          vec3 hc = mix(vec3(0.42, 0.47, 0.55), vec3(1.1, 0.98, 0.8), pow(ts, 2.0));
+          cloudC = mix(cloudC, hc * 0.6 + cloudC * 0.4, exp(-h * 12.0) * (1.0 - bank * 0.6));
+          cloudC *= mix(1.0, uBank.x, bank);                                                                  // the bank's own depth (look.spell_bank_dark): what is sunlit stands light against it
+          vec3 bright = mix(clearC, cloudC, cov);
+          bright += uSunCol * smoothstep(0.99990, 0.99996, mu) * 60.0 * (1.0 - cov * 0.9);
+          c = mix(c, bright * uSkyGain, uBright);
+        }
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
@@ -192,6 +260,7 @@ export function initRenderer(cv) {
   }
   scene.add(water);
   fx.waterMat = wm;
+  wm.userData.kind = 'water';
   // blob shadows
   blobs = new THREE.InstancedMesh(
     new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
@@ -213,7 +282,13 @@ export function initRenderer(cv) {
   setQuality(G.settings.quality);
   return { renderer, scene, camera };
 }
+// C5b (B-164): the gulls' rounds and the rain's streaks are placed from seeds in data (look.gull_seed,
+// look.rain_streak_seed), the same on every load, and moved by the picture's time alone: the same steps on the
+// stepped clock draw the same picture (STAGE-1-PROMPT 4: the same record twice).
+let gullChance = null;
 function mkGull() {
+  if (!gullChance) gullChance = rng(lookNum('look.gull_seed'));
+  const R = gullChance;
   const g = new THREE.Group(),
     m = new THREE.MeshBasicMaterial({ color: 0xd8d8d2, side: THREE.DoubleSide, fog: true });
   const wing = () => {
@@ -234,87 +309,79 @@ function mkGull() {
     g,
     l,
     r,
-    cx: 20 + Math.random() * 80 - 40,
-    cz: 58 + Math.random() * 30,
-    rad: 8 + Math.random() * 22,
-    h: 10 + Math.random() * 16,
-    sp: 0.25 + Math.random() * 0.3,
-    ph: Math.random() * 6.3,
-    dir: Math.random() < 0.5 ? 1 : -1,
+    cx: 20 + R() * 80 - 40,
+    cz: 58 + R() * 30,
+    rad: 8 + R() * 22,
+    h: 10 + R() * 16,
+    sp: 0.25 + R() * 0.3,
+    ph0: R() * 6.3,
+    ph: 0,
+    dir: R() < 0.5 ? 1 : -1,
   };
 }
-// 5.12.4, the streaks: instanced quads in a box that wraps round the camera drawn, so the same drops are reused. The
-// most drawn is round(look.rain_most x the preset's rain density); the share drawn follows the weather (the rain
-// level over the full rain's, at most 1), easing at the data's rate. Each drop falls at the part's velocity times its
-// own 0.82 to 1.18, is 0.03 x its speed long and never narrower than a pixel (its light thinned as it is widened, so
-// far drops fade instead of flickering); it fades in near the camera and out at the box's edge, is lit by the air
-// and, forward of the key light, by the light itself, and is removed under cover (5.12.1's boxes) and under the road.
-function mkRain(density) {
+// C5b (LOOK-F01-POST; 5.12.4 for the method, which C6 proves; B-165): the rain's streaks as F01 and the part draw
+// them. Instanced quads in a box that wraps round the eye, falling and leaning with the wind, never thinner than a
+// pixel (a far drop keeps its width and fades by the share it was widened, so it cannot flicker), fading in near
+// the eye and out at the box's edge, additive, no depth write. The share drawn follows the rain's level. Every
+// number is data/look.json look.rain_streaks; the places come from look.rain_streak_seed (B-164). The light on a
+// streak is the game's own first rule (the day's grey, the lamps' sodium by the lamp map); the part's is C6's.
+function mkRain(n) {
   if (rain) {
     scene.remove(rain);
     rain.geometry.dispose();
   }
-  const n = Math.round(RAIN.most * density),
-    seed = new Float32Array(n * 4);
-  for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
-  const g = new THREE.InstancedBufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-0.5, 0, 0, 0.5, 0, 0, -0.5, 1, 0, 0.5, 1, 0]), 3));
-  g.setIndex([0, 1, 2, 2, 1, 3]);
-  g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seed, 4));
-  g.instanceCount = 0;
-  const wu = wetUniforms(),
-    m = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-      defines: { WET_BOXES: wu.boxes, WET_EDGE: wu.edge.toFixed(3) }, // the boxes handed over are grown by the soft edge; rain stops at the cover's own edge
-      uniforms: {
-        uCam: { value: new THREE.Vector3() },
-        uOld: U.uOld,
-        uTime: U.uTime,
-        uBox: { value: new THREE.Vector3(RAIN.box[0], RAIN.box[1], RAIN.box[2]) },
-        uVel: { value: new THREE.Vector3(RAIN.velocity[0], RAIN.velocity[1], RAIN.velocity[2]) },
-        uDrop: { value: new THREE.Vector4(RAIN.drop[0], RAIN.drop[1], RAIN.drop[2], RAIN.drop[3]) }, // speed spread from, to; length a m/s; width in m
-        uFade: { value: new THREE.Vector4(RAIN.fade[0], RAIN.fade[1], RAIN.fade[2], 0) }, // fade in from, to (m); the pixel's share of the width; the size of a pixel at 1 m
-        uAir: { value: new THREE.Color() },
-        uKey: { value: new THREE.Color() },
-        uKeyDir: { value: new THREE.Vector3(0, 1, 0) },
-        uLight: { value: new THREE.Vector3(RAIN.light[0], RAIN.light[1], RAIN.light[2]) }, // the air's share, the backlight's gain, the phase's g
-        uWetShMin: wu.uWetShMin,
-        uWetShMax: wu.uWetShMax,
-        uLampMap: U.uLampMap,
-        uLampOrg: U.uLampOrg,
-        uLampInv: U.uLampInv,
-        uLampOn: U.uLampOn,
-        uSodium: U.uSodium,
-      },
-      vertexShader: `attribute vec4 aSeed; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform vec3 uBox; uniform vec3 uVel; uniform vec4 uDrop; uniform vec4 uFade;
-      uniform vec3 uWetShMin[WET_BOXES]; uniform vec3 uWetShMax[WET_BOXES]; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec3 uKeyDir; uniform vec3 uLight;
-      varying float vA; varying float vL; varying float vPh;
-      void main(){
-        vec3 vel = uVel * mix(uDrop.x, uDrop.y, aSeed.w);
-        vec3 p = mod(aSeed.xyz * uBox + vel * uTime - uCam + 0.5 * uBox, uBox) - 0.5 * uBox;
-        vec3 rel = p + normalize(vel) * (-position.y * uDrop.z * length(vel));
-        float d = length(rel);
-        float w = max(uDrop.w, d * uFade.w * uFade.z);
-        vec3 wp = rel + uCam + normalize(cross(vel, rel)) * position.x * w;
-        vec3 world = wp + uOld;
-        float cover = 0.0;
-        for (int i = 0; i < WET_BOXES; i++) { vec3 a = world - uWetShMin[i], b = uWetShMax[i] - world; cover = max(cover, step(WET_EDGE, min(min(a.x, b.x), min(a.z, b.z))) * step(0.0, b.y)); }
-        vec3 e = abs(p) / (0.5 * uBox);
-        vA = (uDrop.w / w) * smoothstep(uFade.x, uFade.y, d) * (1.0 - smoothstep(0.8, 1.0, max(e.x, max(e.y, e.z)))) * (1.0 - cover) * step(0.0, world.y) * (1.0 - 0.6 * position.y);
+  const g = new THREE.InstancedBufferGeometry(),
+    spots = new Float32Array(n * 4),
+    R = rng(lookNum('look.rain_streak_seed'));
+  for (let i = 0; i < spots.length; i++) spots[i] = R();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
+  g.setIndex([0, 1, 2, 0, 2, 3]);
+  g.setAttribute('aS', new THREE.InstancedBufferAttribute(spots, 4));
+  g.instanceCount = n;
+  const m = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uCam: { value: new THREE.Vector3() },
+      uOld: U.uOld,
+      uAmt: { value: 0.5 },
+      uTime: U.uTime,
+      uPix: { value: 0.001 },
+      uBox: { value: new THREE.Vector3(RAIN[0], RAIN[1], RAIN[2]) },
+      uVel: { value: new THREE.Vector3(RAIN[3], RAIN[4], RAIN[5]) },
+      uDrop: { value: new THREE.Vector4(RAIN[6], RAIN[7], RAIN[8], RAIN[9]) },
+      uFade: { value: new THREE.Vector4(RAIN[10], RAIN[11], RAIN[12], RAIN[13]) },
+      uLampMap: U.uLampMap,
+      uLampOrg: U.uLampOrg,
+      uLampInv: U.uLampInv,
+      uLampOn: U.uLampOn,
+      uSodium: U.uSodium,
+      uDay: { value: 1 },
+    },
+    // uDrop: a drop's least and most speed as shares, its length in seconds of travel, its least width (m).
+    // uFade: fade in from and to (m from the eye), fade out from this share of the box's half, the pixel's share
+    // of the least width. p is in the prototype's frame, as the lamp map is; uOld brings it to the drawn world.
+    vertexShader: `attribute vec4 aS; uniform vec3 uOld; uniform vec3 uCam; uniform vec3 uBox; uniform vec3 uVel; uniform vec4 uDrop; uniform vec4 uFade; uniform float uTime; uniform float uAmt; uniform float uPix;
+      uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL; varying vec2 vQ;
+      void main(){ vec3 vel = uVel * mix(uDrop.x, uDrop.y, aS.w); vec3 p = aS.xyz * uBox + vel * uTime;
+        p = mod(p - uCam + uBox * 0.5, uBox) - uBox * 0.5 + uCam;
+        vec3 dir = normalize(vel); float len = uDrop.z * length(vel);
+        vec3 toCam = uCam - p; float dist = max(length(toCam), 1e-4); toCam /= dist; vec3 side = normalize(cross(dir, toCam));
+        float w = max(uDrop.w, dist * uPix * uFade.w), on = step(fract(aS.w * 3.77), uAmt);   // a drop not drawn is a point: it costs no pixel
+        vec3 wp = p + (dir * (position.y * len) + side * (position.x * w)) * on;   // the quad faces the eye: side, then the fall
+        vec3 e = abs(p - uCam) / (uBox * 0.5);
+        vA = (uDrop.w / w) * smoothstep(uFade.x, uFade.y, dist) * (1.0 - smoothstep(uFade.z, 1.0, max(e.x, max(e.y, e.z)))) * on;
         vL = texture2D(uLampMap, (wp.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, wp.y));
-        float c = dot(uKeyDir, rel / max(d, 0.001)), g = uLight.z;
-        vPh = (1.0 - g * g) / (12.566 * pow(1.0 + g * g - 2.0 * g * c, 1.5));
-        gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.0); }`,
-      fragmentShader:
-        'uniform vec3 uSodium; uniform vec3 uAir; uniform vec3 uKey; uniform vec3 uLight; varying float vA; varying float vL; varying float vPh; void main(){ vec3 c = uAir * uLight.x + uKey * uLight.y * vPh + uSodium * vL * 0.9; gl_FragColor = vec4(c * vA, 1.0); }',
-    });
+        vQ = position.xy; gl_Position = projectionMatrix * viewMatrix * vec4(wp + uOld, 1.0); }`,
+    fragmentShader: `uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; varying vec2 vQ;
+      void main(){ vec3 c = vec3(0.55,0.6,0.66) * (0.05 + 0.2 * uDay) + uSodium * vL * 0.9;
+        float e = 1.0 - abs(vQ.x) * 2.0, t = smoothstep(0.0, 0.25, vQ.y) * smoothstep(1.0, 0.6, vQ.y);
+        gl_FragColor = vec4(c * vA * e * t, 1.0); }`,
+  });
   rain = new THREE.Mesh(g, m);
   rain.frustumCulled = false;
   rain.layers.set(1);
-  rain.userData.most = n;
   scene.add(rain);
 }
 // 5.12.2 step 2: the picture's 7 by 5 grid for eye adaptation, read from the high-range scene before bloom and
@@ -353,19 +420,31 @@ class MeasurePass extends Pass {
     renderer.setRenderTarget(old);
     for (let i = 0; i < this.cells.length; i++)
       this.cells[i] = Math.pow(2, ((this.bytes[i * 4] * 256 + this.bytes[i * 4 + 1]) / 65535) * 32 - 16);
-    lookMeasured(this.cells);
+    lookMeasured(this.cells, EYE_NOW.setFromMatrixPosition(drawnCam.matrixWorld), camera.position);
   }
   dispose() {
     this.rt.dispose();
     this.quad.dispose();
   }
 }
+// C5b (B-168): on the stepped clock the picture is held at the setting's full scale. The rule below trades
+// resolution for the frame rate, and the stepped clock has no frame rate to hold: it draws a few pictures a second
+// whatever each costs (main.js loop). Fed the drawn frame's cost there, the rule only made the picture's sharpness a
+// reading of the machine's speed (half scale on a slow one), so one build gave two pictures on two machines. The real
+// clock keeps the rule as it was.
+export function holdScale(on) {
+  fx.held = !!on;
+  if (fx.held && composer && fx.scale !== fx.maxScale) {
+    fx.scale = fx.maxScale;
+    resize(false);
+  }
+}
 export function setQuality(q) {
   const Q = QUAL[q] || QUAL.high;
   fx.Q = Q;
   fx.maxScale = Math.min(window.devicePixelRatio || 1, Q.cap);
-  fx.scale = Math.min(fx.scale, fx.maxScale);
-  mkRain(RAIN.density[Q.rain]); // 5.12.7: the preset's rain density
+  fx.scale = fx.held ? fx.maxScale : Math.min(fx.scale, fx.maxScale);
+  mkRain(Q.rain);
   U.uReflOn.value = Q.refl ? 1 : 0;
   resize(true);
 }
@@ -540,6 +619,7 @@ export function resize(rebuild) {
   composer.setPixelRatio(1);
   composer.setSize(pw, ph);
   finish.uniforms.uRes.value.set(pw, ph);
+  U.uReflPx.value.set(1 / pw, 1 / ph); // C5b: the wet ground reads the street's mirror at its own pixel (grime.js)
   if (reflRT)
     reflRT.setSize(Math.max(2, Math.floor(pw * fx.Q.refl)), Math.max(2, Math.floor(ph * fx.Q.refl)));
 }
@@ -560,78 +640,74 @@ const mat4 = new THREE.Matrix4(),
   v3 = new THREE.Vector3(),
   bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
 let blankTex = null;
-// 5.12.3, the mirror: a camera mirrored below the road plane draws the street. It follows the camera the scene was
-// truly drawn through (a test's fixed view hands the renderer its own lens, B-122), and is itself handed over as a
-// plain camera with its matrices set, so that no one takes it for the world's view. Oblique near-plane clipping at
-// the road plane (offset look.mirror_clip_offset_m): nothing at or under the ground is in the mirror. Off with the
-// camera under 3 cm.
-const MIRROR_FALL_M = lookNum('look.mirror_fall_over_m');
-const mirCam = new THREE.Camera(),
-  mirPlane = new THREE.Plane(),
-  mirUp = new THREE.Vector3(0, 1, 0),
-  mirAt = new THREE.Vector3(),
-  clipV = new THREE.Vector4(),
-  clipQ = new THREE.Vector4();
-mirCam.matrixAutoUpdate = false;
-mirCam.matrixWorldAutoUpdate = false;
+// C5b (LOOK-F01-GROUND; F01 70-render.js renderMirror for the method): the street's own mirror for the wet ground.
+// The whole scene is turned over about the mirror's level by its own matrix, so its lights turn over with it, and
+// drawn once more through a copy of the camera that hangs outside the scene, into a smaller picture that is empty
+// where the sky shows (the wet ground keeps the sky's own tones there: grime.js WET_LIGHT_F). A point of the level
+// ground lies at the same place in both pictures, so the ground reads the mirror at its own pixel. Turning the
+// scene, and not the lens, also holds under a test's fixed view, which hands the renderer its own lens for every
+// drawing. Left out of the mirror: the sky; the ground itself and the water (the ground is two-sided and would lie
+// over its own mirror); whatever stood under the level (core.js uMirrorCut, grime.js); and, as before, the layer
+// of rain, blob shadows and markers, which this lens does not see. Numbers: data/look.json look.wet_mirror.
+const MIRROR = lookNum('look.wet_mirror');
+const mirrorHid = [],
+  clearWas = new THREE.Color();
+let mirrorRoot = null;
 function renderReflection() {
-  const de = drawnCam.matrixWorld.elements;
-  // The mirror's plane is the street nearest the camera, with its fall (C6, 5.12.3; decision line B-138): on the
-  // quay it is the level road at height 0, as before; up Quay Street it is the street's own slope, so the wet hill
-  // mirrors what stands on it and not a street some metres lower. The map's frame is x east, y north, z up; the
-  // drawn world is x, z up as y, minus y as z.
-  const cx = de[12],
-    cz = de[14],
-    pl = mapTown.roadPlane ? mapTown.roadPlane(cx, -cz, MIRROR_FALL_M) : null,
-    h = pl ? pl.h : 0,
-    gx = pl ? pl.gx : 0,
-    gz = pl ? -pl.gy : 0;
-  mirUp.set(-gx, 1, -gz).normalize();
-  const wy = (cx * mirUp.x + de[13] * mirUp.y + cz * mirUp.z) - (cx * mirUp.x + h * mirUp.y + cz * mirUp.z); // the camera's height over the plane
-  if (!reflRT || fx.inside || !(wy > 0.03)) {
+  if (!reflRT || fx.inside) {
     U.uReflOn.value = 0;
     return;
   }
-  U.uReflOn.value = 1;
-  // the camera, its aim and its up, each mirrored in the plane
-  const mirror = (v, off) => v.addScaledVector(mirUp, -2 * (v.dot(mirUp) - off));
-  v3.set(-de[8], -de[9], -de[10]).normalize();
-  mirror(v3, 0);
-  mirror(mirAt.set(cx, de[13], cz), cx * mirUp.x + h * mirUp.y + cz * mirUp.z);
-  reflCam.position.set(mirAt.x - OLD.x, mirAt.y - OLD.y, mirAt.z - OLD.z);
-  mirror(reflCam.up.set(0, 1, 0), 0);
-  reflCam.lookAt(reflCam.position.x + v3.x * 10, reflCam.position.y + v3.y * 10, reflCam.position.z + v3.z * 10);
-  reflCam.fov = drawnCam.fov;
-  reflCam.aspect = drawnCam.aspect;
+  const level = MIRROR[0];
+  camera.updateWorldMatrix(true, false);
+  reflCam.fov = camera.fov;
+  reflCam.aspect = camera.aspect;
+  reflCam.near = camera.near;
   reflCam.updateProjectionMatrix();
+  camera.matrixWorld.decompose(reflCam.position, reflCam.quaternion, reflCam.scale);
   reflCam.updateMatrixWorld();
-  mirCam.matrixWorld.copy(reflCam.matrixWorld);
-  mirCam.matrixWorldInverse.copy(reflCam.matrixWorld).invert();
-  mirCam.projectionMatrix.copy(reflCam.projectionMatrix);
-  // the ground's lookup hands over (x, 0, z): it is first lifted onto the plane
-  mat4.set(1, 0, 0, 0, gx, 0, gz, h - gx * cx - gz * cz, 0, 0, 1, 0, 0, 0, 0, 1);
-  U.uReflMat.value.copy(bias).multiply(mirCam.projectionMatrix).multiply(mirCam.matrixWorldInverse).multiply(mat4);
-  mirPlane.setFromNormalAndCoplanarPoint(mirUp, mirAt.set(cx, h + MIRROR_CLIP_M, cz)).applyMatrix4(mirCam.matrixWorldInverse);
-  clipV.set(mirPlane.normal.x, mirPlane.normal.y, mirPlane.normal.z, mirPlane.constant);
-  const pe = mirCam.projectionMatrix.elements;
-  clipQ.set((Math.sign(clipV.x) + pe[8]) / pe[0], (Math.sign(clipV.y) + pe[9]) / pe[5], -1, (1 + pe[10]) / pe[14]);
-  clipV.multiplyScalar(2 / clipV.dot(clipQ));
-  pe[2] = clipV.x;
-  pe[6] = clipV.y;
-  pe[10] = clipV.z + 1;
-  pe[14] = clipV.w;
-  mirCam.projectionMatrixInverse.copy(mirCam.projectionMatrix).invert();
+  // the old town's ground reads the same picture by the place of its own point on the level
+  U.uReflMat.value
+    .copy(bias)
+    .multiply(reflCam.projectionMatrix)
+    .multiply(mat4.copy(reflCam.matrixWorld).invert());
+  mirrorHid.length = 0;
+  const hide = (o) => {
+    if (o.visible) {
+      o.visible = false;
+      mirrorHid.push(o);
+    }
+  };
+  hide(sky);
+  if (!mirrorRoot || mirrorRoot.parent !== scene) mirrorRoot = scene.children.find((o) => o.name === 'map town') || null;
+  if (mirrorRoot)
+    mirrorRoot.traverseVisible((o) => {
+      const m = o.isMesh ? (Array.isArray(o.material) ? o.material[0] : o.material) : null;
+      if (m && m.userData && (m.userData.ground || m.userData.kind === 'water')) hide(o);
+    });
   // the wet ground samples this target, so it must not be bound while the target is being drawn (no feedback loop)
   const keep = U.tRefl.value;
   U.tRefl.value = blankTex || (blankTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1));
   blankTex.needsUpdate = !blankTex.version;
   U.uReflOn.value = 0;
+  U.uMirrorCut.value.set(1, level - MIRROR[1]);
+  scene.position.y = 2 * level - OLD.y;
+  scene.scale.y = -1;
   fx.reflPass = true;
-  const old = renderer.getRenderTarget();
+  const old = renderer.getRenderTarget(),
+    alphaWas = renderer.getClearAlpha();
+  renderer.getClearColor(clearWas);
   renderer.setRenderTarget(reflRT);
+  renderer.setClearColor(0x000000, 0);
   renderer.clear();
-  renderer.render(scene, mirCam);
+  renderer.render(scene, reflCam);
   renderer.setRenderTarget(old);
+  renderer.setClearColor(clearWas, alphaWas);
+  scene.position.y = OLD.y;
+  scene.scale.y = 1;
+  scene.updateMatrixWorld(true);
+  U.uMirrorCut.value.x = 0;
+  for (const o of mirrorHid) o.visible = true;
   U.tRefl.value = keep;
   U.uReflOn.value = 1;
   fx.reflPass = false;
@@ -664,10 +740,8 @@ export function frame(dt, t, cost) {
     ins = fx.inside;
   const dusk = Math.exp(-Math.pow((h - 18.0) / 0.85, 2)) + Math.exp(-Math.pow((h - 7.0) / 0.8, 2)) * 0.8;
   U.uTime.value = t;
-  // C6 (5.12.1): the street's one wetness value, the puddle level and the rain level as the wet state has them now
-  const wetS = wetFrame(scene, drawnCam);
-  U.uWet.value = wetS.wetness;
-  U.uRain.value = wetS.rainLevel;
+  U.uWet.value = w.wet;
+  U.uRain.value = w.rain;
   U.uNight.value = n;
   U.uLampOn.value.set(s.on, s.on, s.late, s.early);
   U.uFerry.value.w = s.ferry ? 0 : 1;
@@ -692,39 +766,94 @@ export function frame(dt, t, cost) {
   top.multiplyScalar(1 - 0.25 * w.rain * (1 - n));
   sky.material.uniforms.uGlow.value = n * 0.16;
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
-  scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
-  scene.fog.density = ins ? 0 : 0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015;
+  // C5b: the air by the data (look.js airNow): its colour the data's by the sun's elevation, by day drawn toward the
+  // horizon's own tone so far things sink into the sky they stand against; its density and its ceiling in the
+  // fog's two numbers (see initRenderer)
+  const spell = ins ? null : spellNow(),
+    air = airNow();
+  scene.fog.color.setRGB(air.rgb[0], air.rgb[1], air.rgb[2]).lerp(hor, 0.5).lerp(tmp.set(0x1c1510), n * 0.5);
+  if (spell) scene.fog.color.lerp(tmp.setRGB(SPELL_SKY[0], SPELL_SKY[1], SPELL_SKY[2]), 0.5);
+  scene.fog.near = ins ? 0 : air.density;
+  scene.fog.far = air.ceiling;
+  const su = sky.material.uniforms;
+  su.uBright.value = spell ? 1 : 0;
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
+  // C5b: what the map town's harbour mirrors (maptown.js): the horizon's own grey, or the spell's two sides of the sky
+  U.uWaterSky.value.set(hor.r, hor.g, hor.b).multiplyScalar(MIRROR_HOR);
+  U.uWaterSun.value.copy(U.uWaterSky.value);
+  U.uGlareCap.value = GLARE_CAP;
+  U.uWaterShare.value = WATER_SHARE;
+  U.uSunGlint.value.set(0, 0, 0);
+  U.uCloudShade.value.y = 0;
+  if (spell) {
+    U.uWaterSky.value.set(SPELL_WATER[0], SPELL_WATER[1], SPELL_WATER[2]).multiplyScalar(SPELL_SKY_GAIN * (1 - SPELL_BANK[3] * (1 - SPELL_BANK[0])));
+    U.uWaterSun.value.set(SPELL_WATER[3], SPELL_WATER[4], SPELL_WATER[5]).multiplyScalar(SPELL_SKY_GAIN);
+    const b = spell.bearing * RAD,
+      e = spell.elevation * RAD;
+    U.uSunFlat.value.set(Math.sin(b), -Math.cos(b));
+    U.uSunDirW.value.set(Math.sin(b) * Math.cos(e), Math.sin(e), -Math.cos(b) * Math.cos(e));
+    U.uSunGlint.value.set(SPELL_SUN[0], SPELL_SUN[1], SPELL_SUN[2]).multiplyScalar(2.9 * spell.keyMult * WET_SUN_GAIN);
+    // the cloud's shade over the street (core.js CLOUD_PARS): it drifts away from the sun, after the rain, by the
+    // game's own clock, so the same minute of the same day lays the same shade
+    const drift = CLOUD_SHADE[4] * G.t;
+    U.uCloudShade.value.set(CLOUD_SHADE[0], CLOUD_SHADE[1], CLOUD_SHADE[5] + Math.sin(b) * drift, -CLOUD_SHADE[6] - Math.cos(b) * drift);
+    U.uCloudK.value.set(CLOUD_SHADE[2], CLOUD_SHADE[3]);
+  }
   sun.color
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
   sun.intensity = ins ? 0.3 * LOOK.roomLight : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
-  sun.position.set(
-    camera.position.x - Math.cos(sa) * 80,
-    40 + Math.max(0, Math.sin(sa)) * 70,
-    camera.position.z + 50,
-  );
-  sun.target.position.copy(camera.position);
+  if (spell) {
+    // C5b, the bright spell: the real sun of the minute the spell opened, held; its light the overcast key's times
+    // the data's multiple, in the spell's own colour; its shadows cast in one box fitted to the view as it was last
+    // drawn (a test's fixed view swaps the camera inside the draw call, so the game's own camera is not it: B-122)
+    const el = spell.elevation * RAD,
+      az = spell.bearing * RAD;
+    sunDir.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+    su.uSunDir.value.copy(sunDir);
+    sun.color.setRGB(SPELL_SUN[0], SPELL_SUN[1], SPELL_SUN[2]);
+    sun.intensity = 2.9 * spell.keyMult;
+    eyeAt.setFromMatrixPosition(drawnCam.matrixWorld);
+    eyeFwd.set(-drawnCam.matrixWorld.elements[8], 0, -drawnCam.matrixWorld.elements[10]);
+    if (eyeFwd.lengthSq() < 1e-6) eyeFwd.set(0, 0, -1);
+    eyeFwd.normalize();
+    const half = SHADOW_REACH[0],
+      cx = eyeAt.x + eyeFwd.x * (half - 20),
+      cz = eyeAt.z + eyeFwd.z * (half - 20);
+    sun.target.position.set(cx - OLD.x, -OLD.y, cz - OLD.z);
+    sun.position.set(cx + sunDir.x * 420 - OLD.x, sunDir.y * 420 - OLD.y, cz + sunDir.z * 420 - OLD.z);
+    const sc = sun.shadow.camera,
+      px = SHADOW_PX[G.settings.quality === 'low' ? 0 : G.settings.quality === 'medium' ? 1 : 2];
+    if (sc.right !== half || sun.shadow.mapSize.x !== px) {
+      sc.left = sc.bottom = -half;
+      sc.right = sc.top = half;
+      sc.updateProjectionMatrix();
+      sun.shadow.mapSize.set(px, px);
+      if (sun.shadow.map) {
+        sun.shadow.map.dispose();
+        sun.shadow.map = null;
+      }
+    }
+    sun.shadow.radius = SHADOW_RADIUS[0];
+  } else {
+    sun.position.set(
+      camera.position.x - Math.cos(sa) * 80,
+      40 + Math.max(0, Math.sin(sa)) * 70,
+      camera.position.z + 50,
+    );
+    sun.target.position.copy(camera.position);
+  }
+  if (sun.castShadow !== !!spell) sun.castShadow = !!spell;
   sun.target.updateMatrixWorld();
-  // the bright spell: the grey day's soft key stays as it is (the sky's light, which the shade keeps) and the low sun
-  // comes on top of it, the two together the data's multiple of the overcast key; its shadows follow the camera drawn
-  const spellOn = wetS.brightSpell && !ins;
-  lookSpell(spellOn);
-  if (spellOn) {
-    v3.setFromMatrixPosition(drawnCam.matrixWorld).sub(OLD);
-    spellSun.target.position.copy(v3);
-    spellSun.position.set(v3.x + wetS.sun[0] * SPELL_SHADOW[1] * 2.5, v3.y + wetS.sun[1] * SPELL_SHADOW[1] * 2.5, v3.z + wetS.sun[2] * SPELL_SHADOW[1] * 2.5);
-    spellSun.target.updateMatrixWorld();
-    spellSun.color.setRGB(SPELL_RGB[0], SPELL_RGB[1], SPELL_RGB[2]);
-    spellSun.intensity = (SPELL.key_light_mult_over_overcast - 1) * sun.intensity;
-    spellSun.shadow.needsUpdate = true;
-    wetUniforms().uWetSunC.value.copy(spellSun.color).multiplyScalar(spellSun.intensity); // the glint on wet ground
-  } else spellSun.intensity = 0;
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
   hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1, 0.62, n);
+  if (spell) {
+    hemi.color.setRGB(SPELL_SKY[0], SPELL_SKY[1], SPELL_SKY[2]);
+    hemi.intensity *= SPELL_SKY_SHARE;
+  }
   if (ins) {
     hemi.color.set(0xd8cdb8);
     hemi.groundColor.set(0x4a4038);
@@ -737,28 +866,14 @@ export function frame(dt, t, cost) {
   sky.visible = !ins;
   water.visible = !ins;
   // rain
-  // rain (5.12.4): the share drawn eases toward the rain level over the full rain's; none in dry overcast
-  {
-    const want = clamp(wetS.rainLevel / RAIN.full, 0, 1),
-      ds = rainT == null ? 1 : clamp(t - rainT, 0, 0.5) * RAIN.ease;
-    rainT = t;
-    rainShare += clamp(want - rainShare, -ds, ds);
-    const ru = rain.material.uniforms;
-    rain.geometry.instanceCount = Math.round(rain.userData.most * rainShare);
-    rain.visible = !ins && rain.geometry.instanceCount > 0;
-    ru.uCam.value.setFromMatrixPosition(drawnCam.matrixWorld).sub(OLD); // the box wraps round the camera truly drawn
-    ru.uFade.value.w = (2 * Math.tan((drawnCam.fov * Math.PI) / 360)) / Math.max(1, renderer.domElement.height);
-    ru.uAir.value.copy(hor);
-    // the key: the grey day's soft key, or the low sun in a bright spell, where backlit rain is strongest
-    if (spellOn) {
-      ru.uKey.value.copy(spellSun.color).multiplyScalar(spellSun.intensity);
-      ru.uKeyDir.value.set(wetS.sun[0], wetS.sun[1], wetS.sun[2]);
-    } else {
-      ru.uKey.value.copy(sun.color).multiplyScalar(sun.intensity);
-      ru.uKeyDir.value.copy(sun.position).sub(sun.target.position).normalize();
-    }
-    wetRain({ most: rain.userData.most, share: +rainShare.toFixed(3), drawn: rain.visible ? rain.geometry.instanceCount : 0 });
-  }
+  rain.visible = !ins && w.rain > 0.03;
+  // C5b: the rain falls round the camera the picture was last drawn through (a test's fixed view is not the game's
+  // own camera: B-122), in the prototype's frame the rain's shader works in
+  rain.material.uniforms.uCam.value.setFromMatrixPosition(drawnCam.matrixWorld).sub(OLD);
+  if (!fx.drawn) rain.material.uniforms.uCam.value.copy(camera.position);
+  rain.material.uniforms.uAmt.value = Math.min(1, w.rain / RAIN[14]); // the share of the drops drawn (5.12.4)
+  rain.material.uniforms.uPix.value = (2 * Math.tan(((fx.drawn ? drawnCam.fov : camera.fov) * Math.PI) / 360)) / Math.max(1, renderer.domElement.height);
+  rain.material.uniforms.uDay.value = 1 - n * 0.85;
   // lamps strike pink, then burn orange
   for (const hh of town.halos) {
     let on = s.on * (hh.l.ferry && !s.ferry ? 0 : 1);
@@ -809,7 +924,7 @@ export function frame(dt, t, cost) {
     const vis = n < 0.6 && !ins;
     g.g.visible = vis;
     if (!vis) continue;
-    g.ph += dt * g.sp * g.dir;
+    g.ph = g.ph0 + t * g.sp * g.dir;
     const x = g.cx + Math.cos(g.ph) * g.rad,
       z = g.cz + Math.sin(g.ph) * g.rad * 0.7,
       y = g.h + Math.sin(g.ph * 2.3) * 2;
@@ -854,10 +969,13 @@ export function frame(dt, t, cost) {
   fu.uSeed.value = L.grainFrame;
   fu.uFade.value = fx.fade;
   gu.uFilter.value.set(...colourFilter());
+  if (L.view === 'kinds') {
+    drawKinds();
+    return;
+  }
   renderReflection();
-  // the look switch's views (wetness, sunlit) are drawn straight to the screen, the post chain bypassed
-  if (wetView()) wetDrawView(renderer, scene, camera);
-  else composer.render(dt);
+  composer.render(dt);
+  U.uReflOn.value = 0; // the mirror is this picture's alone: no other drawing of the scene reads it
   // hold the frame rate by trading resolution
   const spent = cost === undefined ? dt : cost;
   acc += spent;
@@ -868,7 +986,7 @@ export function frame(dt, t, cost) {
     fx.fps = 1 / avg;
     acc = 0;
     frames = 0;
-    if (G.settings.autoRes && cool <= 0) {
+    if (G.settings.autoRes && !fx.held && cool <= 0) {
       let sc = fx.scale;
       if (avg > 1 / 44) sc -= 0.09;
       else if (avg < 1 / 57 && sc < fx.maxScale) sc += 0.05;
@@ -880,6 +998,51 @@ export function frame(dt, t, cost) {
       }
     }
   }
+}
+// C5b, the kinds view (look({ view: 'kinds' }); test/oracles/C5b/README.md): every pixel flat in its surface's key
+// colour, straight to the screen with the post chain bypassed: no light, no air, no grain, no blending. A surface's
+// kind is its mesh's or its material's (userData.kind: the map town names brick, render, paving, setts, asphalt, deck
+// and water); anything under a car's marked root is a car; the sky is the sky; the rest is other. Layers that only
+// blend over what is behind them (glass, glows, blob shadows, rain) and lines and points are left out.
+function drawKinds() {
+  const swapped = [],
+    hidden = [];
+  const matOf = (k) => {
+    if (!kindMats[k]) {
+      const c = KIND_RGB[k];
+      kindMats[k] = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace), fog: false, toneMapped: false, side: k === 'sky' ? THREE.BackSide : THREE.DoubleSide, depthWrite: k !== 'sky' });
+    }
+    return kindMats[k];
+  };
+  const walk = (o, car) => {
+    if (!o.visible) return;
+    car = car || (o.userData && o.userData.ledgerCar != null);
+    if (o.isLine || o.isPoints || o.isSprite) {
+      o.visible = false;
+      hidden.push(o);
+      return;
+    }
+    if (o.isMesh) {
+      const m = Array.isArray(o.material) ? o.material[0] : o.material;
+      const kind = car ? 'car' : o === sky ? 'sky' : o.userData.kind || (m && m.userData && m.userData.kind) || null;
+      if (!kind && m && (m.transparent || m.blending !== THREE.NormalBlending)) {
+        o.visible = false;
+        hidden.push(o);
+      } else {
+        swapped.push([o, o.material]);
+        o.material = matOf(kind || 'other');
+      }
+    }
+    for (const k of o.children) walk(k, car);
+  };
+  walk(scene, false);
+  const air = scene.fog;
+  scene.fog = null;
+  renderer.setRenderTarget(null);
+  renderer.render(scene, camera);
+  scene.fog = air;
+  for (const [o, m] of swapped) o.material = m;
+  for (const o of hidden) o.visible = true;
 }
 // Draw a run of frames back to back and wait for the card each time: the true cost of a frame on this machine.
 export function benchmark(n = 40) {

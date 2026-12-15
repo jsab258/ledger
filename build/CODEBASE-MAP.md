@@ -1,10 +1,10 @@
 # Codebase map
 
-Made by tools/lane/build/codebase_map.py from the source (188 files). Regenerated at each green step; never edited by hand.
+Made by tools/lane/build/codebase_map.py from the source (192 files). Regenerated at each green step; never edited by hand.
 
 Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.js, G.x.book by src/game/book.js, G.x.carry by src/game/carry.js, G.x.cars by src/game/cars.js, G.x.count by src/game/count.js, G.x.crew by src/game/crew.js, G.x.crime by src/game/crime.js, G.x.dial by src/game/dial.js, G.x.econ by src/game/econ.js, G.x.endings by src/game/endings.js, G.x.fares by src/game/fares.js, G.x.feel by src/game/feel.js, G.x.fightx by src/game/fightx.js, G.x.firm by src/game/firm.js, G.x.foot by src/game/foot.js, G.x.hour1 by src/game/hour1.js, G.x.jobsx by src/game/jobsx.js, G.x.law by src/game/law.js, G.x.ledgerx by src/game/ledgerx.js, G.x.life by src/game/life.js, G.x.outfit by src/game/outfit.js, G.x.rise by src/game/rise.js, G.x.rivals by src/game/rivals.js, G.x.shops by src/game/shops.js, G.x.town by src/game/town.js, G.x.traces by src/game/traces.js, G.x.walks by src/game/walks.js, G.x.way by src/game/way.js
 
-- src/ (42 files, folded): exports 469
+- src/ (42 files, folded): exports 471
 - src/game/ (43 files, folded): systems acts, back, book, carry, cars, count, crew, crime, dial, econ, endings, fares, feel, fightx, firm, foot, hour1, jobsx, law, ledgerx, life, outfit, rise, rivals, shops, town, traces, walks, way
 - src/game/cast/acts.js: exports CAST_ADD
 - src/game/cast/cars.js: exports CAST_ADD
@@ -95,17 +95,21 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/render/bloom.js: exports BloomChain
 - src/render/cars.js: exports buildCar, carLights, setCarEnv
 - src/render/contact.js: exports ContactShadow
-- src/render/core.js: exports Batch, OLD, THREE, U, WALL_TILE_M, bevelBoxG, bevelCylG, blobTex, boxG, brickTex, canvas, font, glowTex, groundTex, lampMapTexture, lit, mat, mergeGeometries, noiseTex, plainTex, planeXZ, shopInsideTex, signTex, slateTex, tex, textTex, wallBox, windowTex, xform
-- src/render/effects.js: exports benchmark, frame, fx, gfx, initRenderer, resize, setBlobs, setInside, setQuality
+- src/render/core.js: exports Batch, CLOUD_PARS, OLD, THREE, U, WALL_TILE_M, bevelBoxG, bevelCylG, blobTex, boxG, brickTex, canvas, cloudLights, font, glowTex, groundTex, lampMapTexture, lit, mat, mergeGeometries, noiseTex, plainTex, planeXZ, shopInsideTex, signTex, slateTex, tex, textTex, wallBox, windowTex, xform
+- src/render/dress.js: exports dressStreet
+- src/render/dressbuilder.js: exports Dresser, TAU, WHITE, clamp, fbm2, hex, lerp, mixc, mulc, rng, sstep, strSeed, vnoise2, vnoise3
+- src/render/effects.js: exports benchmark, frame, fx, gfx, holdScale, initRenderer, resize, setBlobs, setInside, setQuality
 - src/render/extras.js: exports aerial, buildExtras, extraMaterials, hash2, numUV, posterUV, stepExtras
 - src/render/faces.js: exports loadWorldFaces, worldFont
 - src/render/figures.js: exports BONE, buildChar, holdProp, poseChar
 - src/render/grime.js: exports grimeBake, grimed, surfacesWithout
-- src/render/look.js: exports LOOK, colourFilter, lookInside, lookMacro, lookMeasured, lookNow, lookNum, lookPaint, lookStep, lookSwitch, lookWantsMeasure, sunAt, whiteBalance
+- src/render/look.js: exports LOOK, airNow, colourFilter, lookClock, lookCut, lookHex, lookInside, lookMacro, lookMeasureFrame, lookMeasured, lookNow, lookNum, lookPaint, lookStep, lookStepDue, lookSwitch, lookTones, lookWantsMeasure, lookWet, spellNow, sunAt, whiteBalance
 - src/render/maptown.js: exports buildMapTown, mapTown
 - src/render/motion.js: exports DepthNote, MotionBlur
+- src/render/parkedcars.js: exports parkCars
 - src/render/rig.js: exports buildCharR, holdPropR, loadPeople, peopleInfo, peopleReady, poseCharR, poseClip, realiseChar
 - src/render/rooms.js: exports buildRooms, rooms
 - src/render/sync.js: exports LOD, S, buildActors, charOf, setMarker, syncActors, toScreen
 - src/render/tailor.js: exports BN, SLOT, ball, box, clip, cluster, extras, headwear, inflate, measure, merge, mk, normals, paint, smooth, strip, subdivide, tailor, topKinds, weld
 - src/render/town.js: exports buildTown, town
+- src/render/towncars.js: exports carList, listCar, withdrawCar

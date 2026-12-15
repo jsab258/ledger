@@ -134,6 +134,13 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "Two crew rules can never change simulation state and four numbers have no reader: fate() reads s.rivalOffer (poaching) but no caller passes it; strain() reads s.paidShort for the paid-short sign but nothing sets m.paidShort since pay() was removed (B-048); crewCutShareOfTake, paidShortBelowShareOfCut, paidShortLoyaltyLost and paidFairLoyaltyGained in tune/econ.js are read nowhere. The dead-rules count reads zero only because the machine check cannot see an input no caller supplies or an unread table number."
+    },
+    {
+     "n": 2,
+     "from": "review 7",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Three of the fights piece's six rules are reached by no game code. src/game/pieces/fights.js says in its first line that every function is called by game code and every field it returns is read, but stands() (the other man's nerve), breath() and odds() are only listed in src/game/fightx.js's hook table (hook.rules), which nothing in the game reads; only incoming(), counter() and mayLayHandsOn() are called in play (the boxing club's spar and the quiet blow). harness/dead_rules.mjs reads zero on this build because it counts the table's reference as a call; BUILD-METHOD 4.5 counts a reader as live only if it changes simulation state. Either the fight systems call them (B4 builds the fight core) with a word saying which step owns them, or the piece's header and the dead-rules count say they wait for B4."
     }
    ]
   },
@@ -184,6 +191,20 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The carried blueprint validator fails 3 of its checks in the game's tree (paper-map.svg and temper/tempers.json not carried) and silently skips the key-book and wave 2 cross-file checks whose helpers were not carried; nothing runs it, so a builder or verifier who did would read a broken tool as a data fault. Either carry what it needs, cut the checks that belong to later steps with a word saying so, or remove it in favour of harness/data_validator.py."
+    },
+    {
+     "n": 2,
+     "from": "review 6",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "A3's lift of src/game/law.js's numbers into data/tune.json is mechanical: 29 rows named by value or by their call (code.law.t, code.law.d_1p25, code.law.metres_99, code.law.hour_now_17, code.law.max_arg_0) that say nothing of what they tune, and stage and kind numbers turned into tunables: code.law.stage (3) decides which Ellis stage sends the police car and code.law.owed (3) which owed step is 'witnessed killing', while their siblings in the same lines (stage === 1, owed === 2) stay in code. Changing either row in data would quietly rewire DS Ellis's steps. Identifiers belong in code or as named constants; tuning numbers need names that say what they tune."
+    },
+    {
+     "n": 3,
+     "from": "review 8",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Review 6's finding against A3 named law.js's 29 mechanically lifted rows; the lift is the same across the game: 570 of data/tune.json's 1,689 rows are 'code.*' rows named by their value or by the call they sat in (code.cars.abs_4p6, code.cars.z_37p4, code.cars.hyp_arg_2), each with src 'carried from code at A3 ... builder's first value', no unit, and positions in the old town's frame turned into tunables. Mending law.js alone leaves the other 541. Each row needs a name that says what it tunes, a unit and a real source, or to go back into code as a named constant when it is an identifier or a place."
     }
    ]
   },
@@ -239,7 +260,16 @@
     "at": "2026-12-09T04:21:20+01:00",
     "check": "4 and 5: dead rules zero (A2-O1)"
    },
-   "green_commit": "fe14dcb14eeb84131774a3ba56115e2015ec0a07"
+   "green_commit": "fe14dcb14eeb84131774a3ba56115e2015ec0a07",
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 6",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The two radio sets on the desk behind Mickey's counter read as a pair of large dice. src/render/maptown.js draws a radio's texture as a dark face with four cream circles in a square, on every face of a near-cube (0.2 to 0.4 m), so each shows four pips. The canon's content rule bars gambling shown, and the cab office's radio, the town's working link to the cabs, cannot be read as a radio. Rubric fail: scene readable, in every office frame of all three sets."
+    }
+   ]
   },
   {
    "id": "A4",
@@ -351,6 +381,20 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The talk with Sheila does not show Sheila. In every office and talk frame of talk-H-20261207 (frames 3 to 6) and walk-N-1990 frame 6 the harness reads one head, Frank's back, while the prompt and the panel name her; by the monitor channel Frank stops 2.41 m from her where 5.2.4 asks about 1.5 m with both facing. While the talk is open the use prompt and her earlier bark subtitle stay drawn above the panel, and the free-text field's hint is cut to 'Say something in your'. Rubric fails: action matching state and interface unclipped."
+    },
+    {
+     "n": 2,
+     "from": "review 6",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "A save made while Frank is inside Mickey's strands Sheila there for good. src/game/mapstand.js keeps each person's place in the town's own frame only in memory (BACK), while the save writes her as she stands in the map room (space mickeys_office, mapRoom set). After Save and quit to the title and Continue on a fresh page, Frank leaves the office and unstandRoom finds no record to put back: Sheila stays in space mickeys_office at the map room's counter (126.52, 11.82) with mapRoom cleared, where the rest of the town's systems never look, and an hour of game time later she is still there (seed 1990; build/artifacts/review-6/room-log.json). The autosave after every deed makes this a common path once deeds happen indoors."
+    },
+    {
+     "n": 3,
+     "from": "review 8",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Lines spoken in the street and the game's own notices are drawn as subtitles that the harness cannot read. src/ui.js sub(), which draws every bark, hint and notice (Sheila's 'A word, when you're ready.', the first save notice, the dark hint 'In the dark, standing still is the hiding...'), sets no data-door marks; A5 marked only the talk panel's lines (talkLine). So screen().subtitles reads empty in every frame where such a line is drawn: walk-H-1990 frames 2 and 6, core-N-20261207 frames 2 and 4, core-N-20261207-b frames 2 and 3, look-R-1990 frame 6. A hidden twin, a bot or a gate's machine screen cannot hear Sheila call Frank over, nor check that a spoken line names its speaker. Rubric fail: action matching state (machine)."
     }
    ]
   },
@@ -468,6 +512,71 @@
    "green_commit": "d2b95ffd3316e8a3edff3e45c286463a6f3fd39f"
   },
   {
+   "id": "C5b",
+   "title": "The street the Saltline way",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "green",
+   "attempts": 3,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 624,
+   "need": 10,
+   "builder": "fable",
+   "attempt_builder": {
+    "attempt": 3,
+    "builder": "fable",
+    "why": "heartbeat.py's builder: line: fable, Claude Fable 5.2 (his pick of 10 Dec 16:08: look steps Flash first, Fable as the last resort; reading 31% at 2026-12-15T00:14+01:00)"
+   },
+   "red_commit": "47aa2414ccb0274025e16950f8c852db35b72ec5",
+   "opened": {
+    "at": "2026-12-14T15:02:00+01:00",
+    "by": "hb-20261214-1453-verify (oracles written by the advisor, 14 Dec)",
+    "oracles": "test/oracles/C5b/ (O1 to O7), run by node test/oracles/C5b/run.mjs DIST [--only O1,O3]; O2 and the cars by C5B_VERDICTS",
+    "mark": "first, Fable: checked, capabilities the build has not made (no LEDGER.setWeather, no kinds view, no car list, no colour rows in data/look.json, the far street a fog wall)",
+    "note": "red on build 8830b4f22def, both seeds, O1 to O6 each on the missing capability, O2 judge owed; O7 not rerun (the advisor's run on d3d20b083fe5 stands). Calibrated with a planted record-only setWeather on a scratch copy: O1 passed every machine screen but read the spell's change at 0.0774 to 0.0792, 0.0358 and 0.0196 to 0.0198, so MIN_CHANGE was raised from 0.02 to 0.09 before the opening (F01's spell 0.1088 to 0.1456); O6 passed on the plant (no glare drawn); O5 red on the fog wall in both weathers",
+    "owed": "a planted-good O3 and O4 (they need a kinds view); the first verification checks both on the builder's own kinds view before trusting a pass. The game owes LEDGER.setWeather, look({view:'kinds'}), look({cars:true}) and LEDGER.scene and LEDGER.THREE for the car check (README)"
+   },
+   "last_failure": {
+    "attempt": 2,
+    "at": "2026-12-15T00:45+01:00",
+    "by": "hb-20261215-0040-verify",
+    "check": "2 oracles twice",
+    "commit": "58c2a255b",
+    "what": "C5b-O5 red on the grey day, both seeds, build 5a6ad15a8ec4: structure 0.1126 under 0.1156 (kept after a check against its source: one stop brighter it reads 0.1153); grey spread 0.1668 of 0.1609 passes; O2 judge owed, O3 the five cars' records owed; guard clean but for the attempt 1 verifier's screenshot; failure note on stage-1-wip/C5b"
+   },
+   "escalation": {
+    "at": "2026-12-15T00:45+01:00",
+    "by": "hb-20261215-0040-verify",
+    "recovery": "build/RECOVERY/C5b.md",
+    "restore_commit": "93bee3e87",
+    "attempt2_last": "60a738964",
+    "oracles_amended": "none (O5 grey structure checked and kept)"
+   },
+   "last_slice": {
+    "run": "hb-20261215-0444-build",
+    "n": 3,
+    "attempt": 3,
+    "status": "ready to verify",
+    "checkpoint": "7cd8797f3",
+    "note": "no game change; build 5f6a5d317194 confirmed after the merge. C5-O3 pass (17 min 19 s), C5-O4 pass (23 min 14 s, 1 min 46 s under the runner's 25), C5-O8 machine half pass (judge owed); with slice 2 every line of C5b-O7 known on this build, each run alone, not as one run (B-174: run whole about 78 minutes on this machine). B-173: data/schemas.json widened so the five car rows in street-dress.json validate (A3-O1 passes again). Judges owed: C5B_VERDICTS, C5_VERDICTS, C5_AX11_VERDICTS. A3-O3 fails on stage-1-build's head too (not this step's)."
+   },
+   "verified": {
+    "at": "2026-12-15T11:36:00+01:00",
+    "by": "hb-20261215-1116-verify",
+    "attempt": 3,
+    "result": "green",
+    "checks": "begun by hb-20261215-0549-verify and carried by hb-20261215-0640, 0753, 0854 and 1013-verify, finished here with the game code unmoved (build 5f6a5d317194, the builder's). 1 read-only guard from the merge base clean but the earlier verifiers' own screenshots in build/diag/, append-only logs, no faults in the hand-off; 2 C5b O1 to O7 twice on both seeds with the same record (O1 after its end-frame amendment), O2 and O3 judged (C5B_VERDICTS), C5-O6 and O8 judged (C5_VERDICTS, C5_AX11_VERDICTS), C5b-O7 run in its parts (B-174); 3 none (Routes none, two seeds); 4 A1 O2 and O10, A4 O1 to O4 (O4 after the harness read amendment f950f087e), A5 O1 to O4, A6 O1 to O5 (O2 on seed 20261207 run alone), A4a O1, O2, O4 and O3's machine half, all on both seeds; 5 data validator 0 failures in 291 files, determinism lint 0, numbers lint 0, dead rules 0, cover check 0, runtime monitors over 6,000 ticks a seed with no kind the head lacks, page errors 0; 6 B-168 to B-174 accepted (audit line 15 Dec 07:20); 7 hand-off valid, the seven LOOK-F01 rows homed, no save bump",
+    "build": "5f6a5d317194",
+    "merged_from": "stage-1-wip/C5b at 7cd8797f3, brought up to date with stage-1-build, one merge commit",
+    "carried": "A3-O3 fails on stage-1-build's head too (not this step's); the office's dice-faced radio box, review 6's open finding; A6-O2 run whole takes over 45 minutes with other browsers running; C5b-O7 run whole is about 78 minutes (B-174); no driver to freeze, no save to pin"
+   }
+  },
+  {
    "id": "C6",
    "title": "Wet streets and rain",
    "share": 1.7,
@@ -476,11 +585,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 124,
    "need": 7,
    "builder": "fable",
    "red_commit": "dfd13ed401aa972aaf8df76e840a019e51c19882",
@@ -492,7 +601,26 @@
     "note": "red on build 24b1aa03c480, both seeds, each on the missing wet() read. Calibrated on scratch copies with a planted wet(): O2 and O7 pass sound and fail each planted fault; O1 passes sound but for kerbstone (no material of its own in the head); O2 reads the head's asphalt dry 0.0208 and flags 0.1025 (wet 0.015 and 0.058 against 0.07 to 0.08 and 0.13 to 0.22); O5 passes on the head and is kept as a regression guard; O4's streak half did not separate on the head (0.02 to 0.10% inside against 2.2 to 2.4% outside) and O3's and O4's views are checked at the first verification against the game's own. Mended before the opening: a fresh-frame wait, the probe through the scene's transform, O7's minutes by the game's clock. Plan's O8 dropped (check 4 runs C5's oracles)",
     "owed": "LEDGER.wet() read and switch with views 'wetness' and 'sunlit' (README); LEDGER.scene the scene drawn",
     "carried": "tune.json near its cap (C6's rows in data/look.json, B-112); the harbour mist and distance fog to C7 (5.12.6 never fog)"
-   }
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "his pick A of 15 Dec 08:13, for the weekly limit (30% at 06:14, about 1.3 points an hour overnight, mostly Fable builder hours): this attempt goes on with Flash; Fable only after two failed Flash attempts (his rule of 10 Dec 16:08 for look steps); slices 1 and 2 were Fable's"
+   },
+   "rulings": [
+    {
+     "at": "2026-12-10T17:42:00+01:00",
+     "by": "hb-20261210-1700-verify",
+     "flag": "B-135 (C6-O4)",
+     "ruling": "amended: no camera over the harbour, control strip on each camera's own side and on ground, inside streaks from cameras 0.2 m off the cover, 270 steps' settle; thresholds unchanged; the streak half inside a guard only (a planted rain under cover not caught); the shelter_bus_qs box stays the builder's"
+    },
+    {
+     "at": "2026-12-10T20:25:00+01:00",
+     "by": "hb-20261210-1951-verify",
+     "flag": "B-139 (C6-O4)",
+     "ruling": "amended in part: inside points, control points and cameras on the true floor (a ray down through LEDGER.scene, the box's own pieces left out); no camera or control point inside a built plot; the control streak threshold kept (more than 0.2%): on c172c125df69 the rain is drawn but seen in 0.08% against 2.2% at the landing's east camera on slice 1's build, the build's to find (clock.js and B-140 changed). O4 now red on control streaks alone, both seeds"
+    }
+   ]
   },
   {
    "id": "C7",
@@ -509,7 +637,12 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "fable",
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "his pick A of 15 Dec 08:13, for the weekly limit (30% at 06:14, about 1.3 points an hour overnight, mostly Fable builder hours): this attempt goes on with Flash; Fable only after two failed Flash attempts (his rule of 10 Dec 16:08 for look steps)"
+   }
   },
   {
    "id": "B1",
@@ -548,7 +681,7 @@
   {
    "id": "B3",
    "title": "The driving yard",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -565,7 +698,7 @@
   {
    "id": "B4",
    "title": "The fight core",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -599,10 +732,10 @@
   {
    "id": "B6",
    "title": "Sight and sound",
-   "share": 1.7,
+   "share": 2.1,
    "planned_hours": [
-    0.9,
-    1.4
+    1.2,
+    1.8
    ],
    "mark": "first, Fable",
    "status": "todo",
@@ -616,10 +749,10 @@
   {
    "id": "B7",
    "title": "The stealth yard",
-   "share": 1.3,
+   "share": 0.9,
    "planned_hours": [
-    0.7,
-    1.1
+    0.5,
+    0.8
    ],
    "mark": "first, Fable",
    "status": "todo",
@@ -633,7 +766,7 @@
   {
    "id": "B8",
    "title": "The player's gun",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -650,7 +783,7 @@
   {
    "id": "B8b",
    "title": "Armed men and cover",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -667,7 +800,7 @@
   {
    "id": "B8c",
    "title": "Crews, flanks and the hunt",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -786,7 +919,7 @@
   {
    "id": "C3",
    "title": "The act menu",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -803,7 +936,7 @@
   {
    "id": "C4",
    "title": "The Ledger",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -837,7 +970,7 @@
   {
    "id": "C8",
    "title": "Fares by landmark",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -939,7 +1072,7 @@
   {
    "id": "C13",
    "title": "The constable",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -1007,7 +1140,7 @@
   {
    "id": "C17",
    "title": "The debt book",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -1177,7 +1310,7 @@
   {
    "id": "C27",
    "title": "Searching a downed man",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1194,7 +1327,7 @@
   {
    "id": "C28",
    "title": "The town by hour and weather",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1211,7 +1344,7 @@
   {
    "id": "C29",
    "title": "Happenings",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1279,7 +1412,7 @@
   {
    "id": "C33",
    "title": "The quiet routes",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1296,7 +1429,7 @@
   {
    "id": "C34",
    "title": "The counter lift and the coat slot",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1313,7 +1446,7 @@
   {
    "id": "D1",
    "title": "The guards over every story",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1347,7 +1480,7 @@
   {
    "id": "D3",
    "title": "Replay and hand-off",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -2403,6 +2536,677 @@
    },
    "session_ms": "not reported",
    "note": "second role of the session after hb-20261210-1506-review (step 6); token figures are the whole session's"
+  },
+  {
+   "run": "hb-20261210-1557-build",
+   "role": "build",
+   "step": "C6",
+   "start": "2026-12-10T15:57:00+01:00",
+   "end": "2026-12-10T17:03:00+01:00",
+   "minutes": 66,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (planned; PF 69.0 + one slice 3.7 < 95; reading 69% at 2026-12-10T14:14+01:00 + 0.00 Fable builder hours x f 2.8 (measured, the newest of 5 intervals))",
+   "checkpoint": "74a6d5f4e",
+   "slice": 1,
+   "status": "oracle flagged",
+   "builder_tokens": 440681,
+   "builder_ms": 3629611,
+   "builder_tokens_split": {
+    "fresh_input": 244,
+    "cache_read": 35675582,
+    "cache_write": 438862,
+    "output": 223414
+   },
+   "session_tokens": {
+    "fresh_input": 63,
+    "cache_read": 2313190,
+    "cache_write": 65791,
+    "output": 10834
+   },
+   "note": "slice 1 oracle flagged (60 builder minutes): wet patch and wet rows on every lit material (src/render/wet.js, data/look.json), LEDGER.wet() read and switch with wetness and sunlit views, measured ground albedos, puddles and a clipped mirror, landing shelter box and dry mask, rain at 9,000 x density by rain level and none under cover, a switched bright spell with shadows, coat wetness; B-127 to B-135. C6 O1, O2, O3, O5, O7 pass both seeds; O6 judge owed; O4 red: no box for shelter_bus_qs (owed, the bus shelter is a pole alone) and flagged in part (B-135: control points over the harbour and behind panels, south camera over the harbour, streaks counted in the open). C5-O1 passes run alone; other regressions not rerun. Builder reports a refused uncommitted edit to its own decision line times, restored, listed under faults in HANDOFF.json. Ready-made start, preflight, read-only, hand-off and commit guards clean; slices_left now 3."
+  },
+  {
+   "run": "hb-20261210-1700-verify",
+   "role": "verify",
+   "step": "C6",
+   "start": "2026-12-10T17:00:00+01:00",
+   "end": "2026-12-10T17:45:00+01:00",
+   "minutes": 45,
+   "job": "oracle flagged",
+   "session_tokens": {
+    "fresh_input": 142,
+    "cache_read": 7346817,
+    "cache_write": 122019,
+    "output": 33829
+   },
+   "session_ms": "not reported",
+   "note": "C6-O4 amended on the builder's flag B-135 (audit line in build/DECISIONS.md, measured values in test/oracles/C6/README.md): on build 8958e36285e4 both seeds the amended O4 fails only on the builder's own owed box for shelter_bus_qs (wet over the line 0, control wetness 0.859, control streaks 0.81% and 0.61%, inside streaks 0); planted share 1 caught; planted rain under cover not caught (0.02%), so the streak half is a guard and 5.12.4's logged streak count is owed to the next verification. Status building. Not ruled here: the builder's listed fault (a refused, uncommitted edit of its own decision lines, restored), for check 1 at verification."
+  },
+  {
+   "run": "hb-20261210-1842-build",
+   "role": "build",
+   "step": "C6",
+   "start": "2026-12-10T18:44:00+01:00",
+   "end": "2026-12-10T19:54:00+01:00",
+   "minutes": 70,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 72.0 + one slice 3.6 < 95; reading 72% at 2026-12-10T18:14+01:00 + 0.00 Fable builder hours x f 2.7 (measured, the newest of 6 intervals))",
+   "checkpoint": "938857b1c",
+   "slice": 2,
+   "status": "oracle flagged",
+   "builder_tokens": 405474,
+   "builder_ms": 3839594,
+   "builder_tokens_split": {
+    "fresh_input": 248,
+    "cache_read": 33172892,
+    "cache_write": 785367,
+    "output": 198525
+   },
+   "session_tokens": {
+    "fresh_input": 56,
+    "cache_read": 1945893,
+    "cache_write": 117798,
+    "output": 9969
+   },
+   "note": "slice 2 oracle flagged (64 builder minutes, returned 19:50): Quay Street bus shelter and its sheltered box shelter_bus_qs (B-136); 4.8 weather by the data in src/game/weather.js, day types, spells and bright spells by seed and day, road and puddles wetting and drying at light-weather.json's rates (B-137); save version 6 with a converter from 5 and test/builder/c6_weather.mjs; the wet road's mirror on the nearest street's plane (B-138); coat dry under a roof and look switch shown next frame (B-140). C6-O4 flagged (B-139): its points lie on a level plane at the box's lowest height while the pavement rises 0.28 m under the roof, the west camera stands inside Peart's shop (168 of 392 wet readings), control streaks 0.16% and 0.21% against more than 0.2; the builder's true-floor probe test/builder/c6_o4_true_floor.mjs reads 0 wet inside, control wetness 0.881. On build 35a6f7e41004 C6 O1, O2, O3, O5, O7 pass both seeds, O6 judge owed, C5 O2 to O5 and O7 pass, C5-O1 failed once (frame lag, mended by B-140) and passed twice on final build c172c125df69, where C6 O1 and O7 also pass; other oracles not rerun on the final build; A1 tick budget and S01 not rerun. Read-only and commit guards clean on the pushed branch; hand-off valid."
+  },
+  {
+   "run": "hb-20261210-1951-verify",
+   "role": "verify",
+   "step": "C6",
+   "start": "2026-12-10T19:51:00+01:00",
+   "end": "2026-12-10T20:27:00+01:00",
+   "minutes": 36,
+   "job": "oracle flagged",
+   "session_tokens": {
+    "fresh_input": 132,
+    "cache_read": 6540088,
+    "cache_write": 175727,
+    "output": 29286
+   },
+   "session_ms": "not reported",
+   "note": "C6-O4 amended in part on the builder's flag B-139 (audit line in build/DECISIONS.md, measured values in test/oracles/C6/README.md): level floor and in-building camera accepted and mended; the control streak threshold kept. On build c172c125df69 (stage-1-wip/C6 938857b1c) both seeds the amended O4 reads wet over the line 0, control wetness 0.881, inside streaks 0, control streaks 0.08% (more than 0.2% wanted), so red on the rain not seen moving on the open street alone; slice 1's build saw 2.2% at the landing's east camera on the same probe. Planted share 1 caught (7,032 a seed). Other oracles not rerun here. Status building. Same session as hb-20261210-1842-build (its second role)."
+  },
+  {
+   "run": "hb-20261214-1442-review",
+   "role": "review",
+   "step": "review-6",
+   "start": "2026-12-14T14:42:00+01:00",
+   "end": "2026-12-14T14:55:00+01:00",
+   "minutes": 13,
+   "session_tokens": {
+    "fresh_input": 151,
+    "cache_read": 10231422,
+    "cache_write": 194355,
+    "output": 43953
+   },
+   "session_ms": "not reported",
+   "note": "review 6 on stage-1-build 1d5e825b4 (build 8830b4f22def, ready-made start matching its manifest): three green parts of S01 played off their routes by seed 20261220 (walk N, core S with Save and quit and Continue, the look N, all seed 20261207), 23 keyframes judged, five code pieces read (two thin, three real), and a save inside Mickey's continued on a fresh page. Three findings: A5 (Sheila stranded in the office's map frame after a save made inside and Continue), A3 (law.js's numbers lifted mechanically, stage numbers made tunable), A4a (the radio sets read as dice). Review 4's and 5's findings against A4, A5 and A6 seen again, still open; the title as launched now fits. Record build/REVIEWS/review-6.json."
+  },
+  {
+   "run": "hb-20261214-1453-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-14T14:53:00+01:00",
+   "end": "2026-12-14T15:05:00+01:00",
+   "minutes": 12,
+   "job": "open",
+   "session_tokens": {
+    "fresh_input": 227,
+    "cache_read": 20453995,
+    "cache_write": 245893,
+    "output": 63237
+   },
+   "session_ms": "not reported",
+   "note": "C5b opened: the advisor's O1 to O7 checked against the block; O1 to O6 red on build 8830b4f22def (stage-1-build 684823cd8), both seeds, each on the missing capability; O1's least spell change amended 0.02 to 0.09 on a planted record-only setWeather (audit line in build/DECISIONS.md, values in test/oracles/C5b/README.md); a planted-good O3 and O4 owed to the first verification. Status red, attempt 1 on Fable as planned. Same session as hb-20261214-1442-review (its second role); session_tokens are the whole session's."
+  },
+  {
+   "run": "hb-20261214-1518-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T15:18:00+01:00",
+   "end": "2026-12-14T16:06:00+01:00",
+   "minutes": 48,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 3.0 + one slice 9.3 < 95; reading 3% at 2026-12-14T14:13+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (6.9), the higher of it and 7.0))",
+   "checkpoint": "1d48b4832",
+   "slice": 1,
+   "status": "paused",
+   "builder_tokens": 465133,
+   "builder_ms": 2634237,
+   "builder_tokens_split": {
+    "fresh_input": 253,
+    "cache_read": 39897773,
+    "cache_write": 463102,
+    "output": 193215
+   },
+   "session_tokens": {
+    "fresh_input": 55,
+    "cache_read": 2023160,
+    "cache_write": 64475,
+    "output": 10810
+   },
+   "note": "slice 1 paused (44 builder minutes, returned 16:04): LEDGER.setWeather with a bright spell held in the weather record and saved; the spell drawn with the real sun, view-fitted shadows and F01's bright sky (B-127, noise cloud, for the verifier); air from data in place of the fog wall; look kinds view and an empty car list, no car made; brick and flags from look.colour rows (B-128 zone row in look.json, tune.json guarded); a first wet ground; save fields with no version bump (B-129, for the verifier). Builder's own runs: C5b-O1, O3, O6 pass; O4 fails on paving share 0.0273 under 0.03 at the quay stand (hint box covers the pavement); O5 fails on structure and, in the spell, spread and haze; O2 judge owed; O7 not run whole (A1 O2 and O10 pass). Next: F01's generators to fill the far band. Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1605-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T16:05:00+01:00",
+   "end": "2026-12-14T16:57:00+01:00",
+   "minutes": 52,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 8.5 + one slice 9.3 < 95; reading 3% at 2026-12-14T14:13+01:00 + 0.78 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "8e8b36344",
+   "slice": 2,
+   "status": "paused",
+   "builder_tokens": 482191,
+   "builder_ms": 2921698,
+   "builder_tokens_split": {
+    "fresh_input": 168,
+    "cache_read": 24285339,
+    "cache_write": 907571,
+    "output": 213934
+   },
+   "session_tokens": {
+    "fresh_input": 82,
+    "cache_read": 3320726,
+    "cache_write": 77911,
+    "output": 16306
+   },
+   "note": "second role of the session that ran hb-20261214-1518-build (step 6); session_tokens cover both roles. Slice 2 paused (49 builder minutes, returned 16:54): F01's builder and generators in the game (src/render/dressbuilder.js, dress.js) with data/street-dress.json and its schema; props in clusters, the landing's boards, clutter and ferry, boats, road markings, the quay road past the zone, a dock end and far bank (B-137, invented unnamed geography, for the advisor); camera far plane 2,000 m; the spell's rain bank and exposure row; wet road and water mirrors; B-136 to B-141. Builder's own runs on build 835a985487bb: C5b-O1, O3, O6 pass; O4 fails on paving 0.0285 under 0.03 (hint box over the pavement, B-140, for the verifier); O5 fails three of six lines (grey spread 0.166 of 0.1767, grey structure 0.105 of 0.1156, bright spread 0.162 of 0.2162; B-141); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass; A4, A4a, A5, A6 not rerun with the dressing (A4-O4 and A4a-O1 first). Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1700-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T17:00:00+01:00",
+   "end": "2026-12-14T17:48:00+01:00",
+   "minutes": 48,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 13.1 + one slice 9.3 < 95; reading 8% at 2026-12-14T16:13+01:00 + 0.73 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "9717709e6",
+   "slice": 3,
+   "status": "oracle flagged",
+   "builder_tokens": 379382,
+   "builder_ms": 2741113,
+   "builder_tokens_split": {
+    "fresh_input": 159,
+    "cache_read": 19585846,
+    "cache_write": 377258,
+    "output": 151056
+   },
+   "session_tokens": {
+    "fresh_input": 59,
+    "cache_read": 2465779,
+    "cache_write": 74601,
+    "output": 10625
+   },
+   "note": "Slice 3 oracle flagged (46 builder minutes, returned 17:47). Built: cloud shade in a bright spell (look.spell_cloud_shade, B-142), rain on upright faces and wet slate (look.wet_upright, B-143), the far road's ripple fading with distance, figures casting and taking the sun's shadow in a spell (B-144). Flagged: C5b-O5 bright spread 0.149 of 0.2162 on both seeds, cloud shade tried and not enough, the data's afternoon sun (B-145); C5b-O4 paving 0.0285 of 0.03 under the hint box (B-146, as B-140). Builder's own runs on build f26a44c32211, both seeds: C5b O1, O3, O6 pass; O4 fails the paving line only; O5 fails three of six (grey spread 0.168 of 0.1767, grey structure 0.103 of 0.1156, bright spread); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass. Not run: C5b-O2 (judge owed), C5-O6, O8. Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1754-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-14T17:54:00+01:00",
+   "end": "2026-12-14T17:57:00+01:00",
+   "minutes": 3,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 51,
+    "cache_read": 1846092,
+    "cache_write": 82835,
+    "output": 10967
+   },
+   "session_ms": "not reported",
+   "note": "oracle flagged ruled: B-146 (C5b-O4 paving share floor 0.03 to 0.02, a sample floor with no source line, the game's hint box over the near pavement) and B-145 (C5b-O5's bright spread line dropped: it read the opening's fog-wall plant at 0.1937 above the builder's street at 0.1492, so it could not tell fault from mend; F01's figure from a morning sun the data does not give); both amended on stage-1-build with an audit line, frozen again; not rerun on a build here. Status building; slices_left 1 as it stands."
+  },
+  {
+   "run": "hb-20261214-1756-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T17:56:00+01:00",
+   "end": "2026-12-14T18:49:00+01:00",
+   "minutes": 53,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 18.7 + one slice 9.3 < 95; reading 8% at 2026-12-14T16:13+01:00 + 1.53 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "84395ae55",
+   "slice": 4,
+   "status": "paused",
+   "builder_tokens": 378293,
+   "builder_ms": 2977837,
+   "builder_tokens_split": {
+    "fresh_input": 199,
+    "cache_read": 24524040,
+    "cache_write": 376304,
+    "output": 177619
+   },
+   "session_tokens": {
+    "fresh_input": 116,
+    "cache_read": 6434576,
+    "cache_write": 119430,
+    "output": 24649
+   },
+   "session_ms": "not reported",
+   "note": "second role of the session that ran hb-20261214-1754-verify (step 6); session_tokens cover both roles. Ready-made start matched; preflight OK (oracles not run there, no DIST). Slice 4, the attempt's last, paused (builder returned 18:48): A boards from the map's sign props, aerials, the quay road's lamp columns and props past the zone, look.mirror_horizon_share; B-147 to B-151. Builder's runs on build f9bd58ba5328, both seeds: C5b O1, O3, O4, O6 pass; O5 fails the grey day's two lines only (spread 0.1669 and 0.1667 of 0.1767, structure 0.1042 and 0.1047 of 0.1156); O2 judge owed; C5 O1 to O5 and O7 pass; A1 O2, O10 pass. A fault found, not mended (B-149, B-151): one build and seed can give two exposures about 1.056 apart after the harness moves its camera, so Mickey's front pink share reads about 0.148 or 0.100 of 0.15: two runs may not agree, for the verifier. One builder commit refused by the copy's hook (an edit to its own committed line B-149), restored and rewritten as B-151; nothing guarded committed. Guards clean (read-only and commit guard over merge-base to origin/stage-1-wip/C5b); hand-off valid. Slices left 0: next is the check."
+  },
+  {
+   "run": "hb-20261214-1944-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-14T19:43:00+01:00",
+   "end": "2026-12-14T19:57:00+01:00",
+   "minutes": 14,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 81,
+    "cache_read": 3759333,
+    "cache_write": 101488,
+    "output": 10529
+   },
+   "session_ms": "not reported",
+   "note": "Check of C5b (four slices used). Ready-made start matched. stage-1-wip/C5b brought up to date with stage-1-build (merge 2266704a4, game code unchanged, build f9bd58ba5328). Check 1: read-only guard clean, no faults in the hand-off, hand-off valid. Check 2, first run, both seeds: C5b-O1, O3, O4, O6 pass; O5 fails the grey day's spread and structure on both seeds (0.1671 and 0.1665 of 0.1767; 0.1035 and 0.1061 of 0.1156); O2 judge owed. Attempt 1 failed; failure note and a screenshot (build/diag/C5b-a1-O5-quay-street-grey-1990.jpg) pushed to stage-1-wip/C5b at edfb0ddbe. O7 (C5's and A1's runs) stopped unfinished once the step had already failed. STATE: status building, attempts 2, slices 0, slices_left 4; the builder mends on the same branch. Tracker not written (no green)."
+  },
+  {
+   "run": "hb-20261214-1956-review",
+   "role": "review",
+   "step": "review-7",
+   "start": "2026-12-14T19:56:00+01:00",
+   "end": "2026-12-14T20:05:00+01:00",
+   "minutes": 9,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 192,
+    "cache_read": 14149701,
+    "cache_write": 205060,
+    "output": 40125
+   },
+   "session_ms": "not reported",
+   "note": "second role of the session that ran hb-20261214-1944-verify (step 6); session_tokens cover both roles. Review 7 at 1,399.1 builder minutes on stage-1-build 7868a700a (build bda8bdbf9ced): three green parts of S01 played off their routes on seed 1990 (A4's walk by S, A6's core by N with Save and quit and Continue, C5's look by N), 23 keyframes judged, five code pieces read. One finding, against A2 (fights.js: stands, breath and odds reached only by a hook table); the rest carried (A5 Sheila not shown, A4 title after quitting cut, A4a radios as dice) or owed to C7 (night near black). No fault, no page error in any play. A failure event recorded: with reviews 5 and 6 it is the third since C5's green, so heartbeat.py's thrashing breaker will pause the build for the advisor."
+  },
+  {
+   "run": "hb-20261214-2020-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T20:20+01:00",
+   "end": "2026-12-14T21:29+01:00",
+   "minutes": 69,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 16.0 + one slice 9.3 < 95; reading 16% at 2026-12-14T20:14+01:00)",
+   "status": "paused",
+   "checkpoint": "83645e08c",
+   "builder_tokens": 405519,
+   "builder_ms": 3897559,
+   "builder_tokens_split": {
+    "fresh_input": 216,
+    "cache_read": 25208235,
+    "cache_write": 1165771,
+    "output": 213335
+   },
+   "session_tokens": {
+    "fresh_input": 64,
+    "cache_read": 2386444,
+    "cache_write": 137195,
+    "output": 13167
+   },
+   "guard": "read-only guard: one guarded path, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), present on stage-1-wip/C5b and not on stage-1-build; no builder commit touched it, so it was not restored; commit guard clean",
+   "note": "attempt 2 slice 1 paused: eye measured by step count (B-152, B-153, B-155), five parked cars made in code (B-154), each owing its pass record; C5b-O5 still red on the grey day at both seeds (spread 0.166 of 0.1767, structure 0.105 of 0.1156); O1, O4, O6 pass; C5's run and A1 O2, O10 owed first next slice"
+  },
+  {
+   "run": "hb-20261214-2127-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T21:27+01:00",
+   "end": "2026-12-14T22:37+01:00",
+   "minutes": 70,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 23.9 + one slice 9.3 < 95; reading 16% at 2026-12-14T20:14+01:00 + 1.13 Fable builder hours)",
+   "status": "oracle flagged",
+   "checkpoint": "a4e994a1a",
+   "builder_tokens": 389550,
+   "builder_ms": 4037928,
+   "builder_tokens_split": {
+    "fresh_input": 222,
+    "cache_read": 26319242,
+    "cache_write": 1467368,
+    "output": 168308
+   },
+   "session_tokens": {
+    "fresh_input": 90,
+    "cache_read": 3678451,
+    "cache_write": 230145,
+    "output": 18805
+   },
+   "guard": "read-only guard: the same one path as hb-20261214-2020-build, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot, not touched by the builder, not restored; commit guard clean",
+   "note": "attempt 2 slice 2 oracle flagged: C5b-O5's grey-day spread line flagged impossible (B-158; F01's frame drawn one stop above the data's pin; one stop brighter scratch reads 0.1814 of 0.1767, at the pin 0.1664 and 0.1660); grey structure still red, not flagged (0.1124 and 0.1130 of 0.1156); on build d3d696cca307 both seeds C5b O1, O4, O6, C5 O1 to O5 and O7, A1 O2 and O10 pass; O3 owes the five cars' judge records, O2 judge owed; last commit 83bd7d5a3 (build faf10e3b6e16) differs by two data src texts and was not run; A4-O4 and A4a-O1 not run though ground and water meshes changed (B-156, B-157)"
+  },
+  {
+   "run": "hb-20261214-2242-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-14T22:42:00+01:00",
+   "end": "2026-12-14T22:45:00+01:00",
+   "minutes": 3,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 54,
+    "cache_read": 2121231,
+    "cache_write": 79327,
+    "output": 12078
+   },
+   "session_ms": "not reported",
+   "note": "oracle flagged ruled: B-158 (C5b-O5's grey-day spread line 0.1767 to 0.1609, F01's spread brought to the data's exposure pin by the game's own stop factor 1.099; F01's frame a stop brighter than his ruling of 29 Oct allows, checked on its preview here); amended on stage-1-build with an audit line, frozen again; not rerun on a build here (no ready-made start made: no run needed for the ruling). The grey structure line stays red (0.1124 and 0.1130 of 0.1156). Status building; slices_left 2 as it stands."
+  },
+  {
+   "run": "hb-20261214-2246-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T22:46+01:00",
+   "end": "2026-12-14T23:45+01:00",
+   "minutes": 59,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 24.4 + one slice 4.8 < 95; reading 23% at 2026-12-14T22:14+01:00 + 0.38 Fable builder hours x f 3.6 (measured, the newest of 2 intervals))",
+   "status": "paused",
+   "checkpoint": "618ba4f31",
+   "builder_tokens": 454878,
+   "builder_ms": 3444754,
+   "builder_tokens_split": {
+    "fresh_input": 223,
+    "cache_read": 32708525,
+    "cache_write": 452083,
+    "output": 243414
+   },
+   "session_tokens": {
+    "fresh_input": 120,
+    "cache_read": 6481640,
+    "cache_write": 120282,
+    "output": 25895
+   },
+   "session_ms": "not reported",
+   "guard": "read-only guard: the same one path as the two slices before, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), not touched by the builder, not restored; commit guard clean. The first merge of stage-1-build hit a DECISIONS.md conflict because the sparse copy lacked .gitattributes (the log driver unused); aborted, .gitattributes added to the sparse set, merged cleanly.",
+   "note": "attempt 2 slice 3 paused (58 builder minutes, 22:47 to 23:45): the parked cars are now the driving study's car ported into parkedcars.js (B-159, B-160; STYLES in data/street-dress.json), dry patch under each car, clear coat; five cars on the street. On build 34272f72761e both seeds: C5b O1, O4, O6 pass; O3 only the five cars' judge records (new model hashes); O5 grey spread passes the ruled bar (about 0.166 of 0.1609), grey structure 0.1123 to 0.1161 of 0.1156 over six readings, one pass in six: rain streaks placed by Math.random and moved by real frame time (B-161 to B-163); mended on a scratch copy it reads 0.1149 both seeds, the mend owed next slice with A1 and C5 reruns. A1 O2, O10, A4-O4, A4a-O1 pass; C5 O1 to O5, O7 pass on e7abf140de69 (one commit earlier). Not read: the Saltline notes, F01 HANDOFF.md, N09-13."
+  },
+  {
+   "run": "hb-20261214-2345-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T23:45+01:00",
+   "end": "2026-12-15T00:40+01:00",
+   "minutes": 55,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 27.9 + one slice 4.8 < 95; reading 23% at 2026-12-14T22:14+01:00 + 1.37 Fable builder hours x f 3.6 (measured, the newest of 2 intervals))",
+   "status": "paused",
+   "checkpoint": "60a738964",
+   "builder_tokens": 385325,
+   "builder_ms": 3190821,
+   "builder_tokens_split": {
+    "fresh_input": 228,
+    "cache_read": 28714765,
+    "cache_write": 1078349,
+    "output": 184354
+   },
+   "session_tokens": {
+    "fresh_input": 146,
+    "cache_read": 8675918,
+    "cache_write": 134755,
+    "output": 33518
+   },
+   "session_ms": "not reported",
+   "guard": "read-only guard: the same one path as the slices before, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), not touched by the builder, not restored; commit guard clean",
+   "note": "attempt 2 slice 4 paused, the attempt's last slice (slices_left 0, so the verifier checks it next): rain streaks and gulls placed from seeds in data and drawn frames timed by the game clock on the stepped clock (B-164), so C5b-O5 reads the same every run; rain rebuilt as 5.12.4's instanced streaks with numbers in data (B-165, B-166; preset rain counts now 4,500, 7,200, 9,000, C7's to prove). On build 5a6ad15a8ec4 both seeds: C5b O1, O4, O6 pass; O5 grey structure 0.1126 of 0.1156, both seeds, identical twice (spread, bright structure and set-offs pass); O2 and O3 judge owed (O3 only the five cars' records); A1 O2, O10 alone pass; C5 O1 to O5, O7 pass; A4-O4, A4a-O1 pass. Not flagged; B-167 offers for the verifier that one stop moved this street's structure 0.1111 to 0.1141, so a pin-scaled bar would read about 0.1126 (the builder's arithmetic, not a measurement). Figures' idle phase still from Math.random (rig.js, figures.js)."
+  },
+  {
+   "run": "hb-20261215-0040-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T00:40+01:00",
+   "end": "2026-12-15T00:45+01:00",
+   "minutes": 5,
+   "status": "red",
+   "session_tokens": {
+    "fresh_input": 191,
+    "cache_read": 12954866,
+    "cache_write": 165714,
+    "output": 50101
+   },
+   "session_ms": "not reported",
+   "note": "checked C5b attempt 2 (slices run out): check 1 clean but for the attempt 1 verifier's own screenshot; check 2 failed on C5b-O5 grey structure 0.1126 of 0.1156, both seeds, build 5a6ad15a8ec4 (only O5 run: the first record already failed). Second failure, so the escalation: build/RECOVERY/C5b.md; O5's structure line checked on a scratch copy a stop brighter (0.1153, still under) and kept; stage-1-wip/C5b's game files restored to stage-1-build's head by one commit (93bee3e87), attempt 2 kept in history at 60a738964. Status red for attempt 3, the last; slices_left 4. Also mended hb-20261214-2345-build's minutes (a sum error wrote -1325; 55)."
+  },
+  {
+   "run": "hb-20261215-0142-review",
+   "role": "review",
+   "step": "review-8",
+   "start": "2026-12-15T01:43+01:00",
+   "end": "2026-12-15T01:52+01:00",
+   "minutes": 9,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 151,
+    "cache_read": 10064211,
+    "cache_write": 176278,
+    "output": 36857
+   },
+   "session_ms": "not reported",
+   "note": "review 8 at 1642.1 builder minutes: three green parts of S01 played off their routes (walk H 1990, core N 20261207 with Save and quit and Continue, look R 1990), 23 keyframes judged, five code pieces read; two findings (A5: street lines and notices drawn by sub() unread by screen(); A3: the mechanical number lift is 570 rows); carried findings seen again. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0152-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-15T01:51+01:00",
+   "end": "2026-12-15T03:01+01:00",
+   "minutes": 70,
+   "status": "paused",
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2 at maximum effort",
+   "builder_why": "fable, Claude Fable 5.2, attempt fable (his pick of 10 Dec 16:08: look steps Flash first, Fable as the last resort); reading 31% at 2026-12-15T00:14+01:00",
+   "checkpoint": "b83463e97",
+   "builder_tokens": 314211,
+   "builder_ms": 3962806,
+   "builder_tokens_split": {
+    "fresh_input": 200,
+    "cache_read": 19046016,
+    "cache_write": 1490122,
+    "output": 139010
+   },
+   "session_tokens": {
+    "fresh_input": 217,
+    "cache_read": 17900452,
+    "cache_write": 219713,
+    "output": 53127
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3 slice 1 (builder 01:53 to 03:00, 67 minutes, 120 tool calls); preflight OK; hand-off valid (paused); read-only guard over the branch names only the two verifiers' failure screenshots in build/diag/ (C5b-a1 and C5b-a2, written by the attempt 1 and 2 verifiers, not the builder), left in place; commit guard clean. This session also ran review 8 (hb-20261215-0142-review) before this slice. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0300-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-15T03:00+01:00",
+   "end": "2026-12-15T04:04+01:00",
+   "minutes": 64,
+   "status": "paused",
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2 at maximum effort",
+   "builder_why": "fable, Claude Fable 5.2, attempt fable (this attempt began on Fable; PF 37.2 + one slice 5.5 < 95; reading 34% at 2026-12-15T02:14+01:00)",
+   "checkpoint": "e2b575a09",
+   "builder_tokens": 398467,
+   "builder_ms": 3711296,
+   "builder_tokens_split": {
+    "fresh_input": 201,
+    "cache_read": 23767756,
+    "cache_write": 1074316,
+    "output": 164144
+   },
+   "session_tokens": {
+    "fresh_input": 256,
+    "cache_read": 23369696,
+    "cache_write": 240775,
+    "output": 61721
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3 slice 2 (builder 03:01 to 04:03, 62 minutes, 114 tool calls); preflight OK; hand-off valid (paused); read-only guard names only the attempt 1 and 2 verifiers' screenshots in build/diag/, left in place; commit guard clean. Third role of this session (after review 8 and slice 1). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0444-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-15T04:43+01:00",
+   "end": "2026-12-15T05:50+01:00",
+   "minutes": 67,
+   "status": "ready to verify",
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2 at maximum effort",
+   "builder_why": "fable, Claude Fable 5.2, attempt fable (this attempt began on Fable; PF 41.0 + one slice 5.0 < 95; reading 41% at 2026-12-15T04:14+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 4 intervals))",
+   "checkpoint": "7cd8797f3",
+   "builder_tokens": 364853,
+   "builder_ms": 3761404,
+   "builder_tokens_split": {
+    "fresh_input": 241,
+    "cache_read": 27194056,
+    "cache_write": 1220676,
+    "output": 180908
+   },
+   "session_tokens": {
+    "fresh_input": 54,
+    "cache_read": 1974543,
+    "cache_write": 134644,
+    "output": 9928
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3 slice 3 (builder 04:46 to 05:48, 63 minutes, 131 tool calls); ready-made start matched; preflight OK; hand-off valid (ready to verify); read-only guard names only the attempt 1 and 2 verifiers' screenshots in build/diag/, left in place as before; commit guard clean. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0549-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T05:49+01:00",
+   "end": "2026-12-15T06:41+01:00",
+   "minutes": 52,
+   "job": "check",
+   "status": "ready (check in hand)",
+   "session_tokens": {
+    "fresh_input": 167,
+    "cache_read": 9517019,
+    "cache_write": 199401,
+    "output": 29859
+   },
+   "session_ms": "not reported",
+   "note": "check of C5b attempt 3 begun, not finished: checks 1 and 7 pass; C5b O1, O4, O5, O6 pass twice at both seeds, O3 judge owed only; C5b-O7 in parts, all run lines pass (C5-O6 judge owed), C5-O4 and O8 not yet run; static invariants clean; B-168 to B-174 read and accepted, audit lines owed. All in in_hand. Second role of this session (after hb-20261215-0444-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0640-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T06:40+01:00",
+   "end": "2026-12-15T07:46+01:00",
+   "minutes": 66,
+   "job": "check",
+   "status": "ready (check in hand)",
+   "session_tokens": {
+    "fresh_input": 215,
+    "cache_read": 13797916,
+    "cache_write": 224964,
+    "output": 40093
+   },
+   "session_ms": "not reported",
+   "note": "check of C5b attempt 3 continued from in_hand (neither commit moved): C5-O4 pass in 19 min and C5-O8's machine half pass, so C5b-O7's first run in parts is whole, every machine line passing; C5-O6 judged by the verifier (12 frames pass); second run of C5's short set, A1 O2 and O10 and C5-O3 pass; B-168 to B-174 accepted with an audit line. Owed: C5-O4 and O8 second runs, the fresh judges (C5B_VERDICTS with the five cars, C5_AX11_VERDICTS), checks 3 to 5's runtime parts. Third role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0753-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T07:53+01:00",
+   "end": "2026-12-15T08:54+01:00",
+   "minutes": 63,
+   "job": "check",
+   "status": "ready (check in hand)",
+   "session_tokens": {
+    "fresh_input": 236,
+    "cache_read": 18721711,
+    "cache_write": 207357,
+    "output": 49067
+   },
+   "session_ms": "not reported",
+   "note": "check of C5b attempt 3 continued from in_hand (stage-1-build moved only by the advisor's A3 oracle fix): C5b-O1 amended for a stale end frame (the oracle's, the game hands the camera back) and passed twice; fresh judges written and kept; C5b O2 and O3, C5-O6 pass with them; C5-O4 second run pass; C5-O8 second run pass with C5_AX11_VERDICTS (120 judged pictures). Owed: checks 4 and 5's runs, then green. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0854-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T08:54+01:00",
+   "end": "2026-12-15T10:00+01:00",
+   "minutes": 67,
+   "job": "check",
+   "status": "ready (check in hand)",
+   "session_tokens": {
+    "fresh_input": 288,
+    "cache_read": 25404626,
+    "cache_write": 229787,
+    "output": 59745
+   },
+   "session_ms": "not reported",
+   "note": "check of C5b attempt 3 continued from in_hand (stage-1-build moved only by this session's first role): check 5's runtime monitors pass (no kind new against the head); check 4 begun: A4 O1 to O3 pass, O4 cut by the session's own run timeout; A5 O1 to O4 pass on both seeds (18 min); A6 begun, cut at the role's end with no result. Owed: the rest of check 4, then green. Second role of this session (after hb-20261215-0753-verify); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1013-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T10:13+01:00",
+   "end": "2026-12-15T11:16+01:00",
+   "minutes": 63,
+   "job": "check",
+   "status": "ready (check in hand)",
+   "session_tokens": {
+    "fresh_input": 177,
+    "cache_read": 10037358,
+    "cache_write": 135758,
+    "output": 27121
+   },
+   "session_ms": "not reported",
+   "note": "check of C5b attempt 3 continued from in_hand (game code unmoved; stage-1-build moved by the advisor's three tool and brief commits and this session's harness amendment): A4-O4 red at first on unread camera samples alone, traced to the harness's people read deleting the world scene on slow stepped frames, amended (f950f087e, audit line) and rerun: pass on both seeds. A4a O1, O2, O4 and O3's machine half pass on both seeds; A6 O1, O3, O4, O5 pass on both seeds and O2 on 1990; A6-O2 on 20261207 cut by the run timeout, owed. Then green. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1116-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T11:16+01:00",
+   "end": "2026-12-15T11:36+01:00",
+   "minutes": 20,
+   "job": "check",
+   "status": "green",
+   "session_tokens": "in the line above (hb-20261215-1013-verify): one session, the figures are the whole session's",
+   "session_ms": "not reported",
+   "note": "C5b check finished from in_hand: A6-O2 on seed 20261207 run alone, pass (no difference between the unbroken and continued runs); all seven checks pass; C5b green, merged as one commit; coverage, codebase map and state updated. Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1143-build",
+   "role": "build",
+   "step": "C6",
+   "start": "2026-12-15T11:43+01:00",
+   "end": "2026-12-15T11:44+01:00",
+   "minutes": 1,
+   "status": "building",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash), not started",
+   "builder_why": "attempt flash (his pick A of 15 Dec 08:13; the week's DeepSeek US$0.00 + one slice US$1.00 within the cap US$15)",
+   "session_tokens": {
+    "fresh_input": 35,
+    "cache_read": 1220450,
+    "cache_write": 58667,
+    "output": 4073
+   },
+   "note": "preflight failed: merge: origin/stage-1-build is not merged into the builder's copy (a conflict aborted, or no merge made); oracles: not run: the start or the merge failed; reuse: the earlier-work list or the plan could not be read in the copy (production/lane/build-plan/EARLIER-WORK.json missing). Merging origin/stage-1-build (C5b green) into stage-1-wip/C6 at 938857b1c conflicts in build/HANDOFF.json, data/look.json, data/schemas.json, src/clock.js, src/main.js, src/render/effects.js, src/render/look.js, src/render/maptown.js and src/state.js; merge aborted. No slice run, no attempt counted; the ready-made start matched. For the advisor or the next verify to mend (C6's branch onto C5b's game code)."
   }
  ],
  "reviews": [
@@ -2508,6 +3312,93 @@
    ],
    "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title page cut) seen again, still open",
    "record": "build/REVIEWS/review-5.json"
+  },
+  {
+   "n": 6,
+   "at": "2026-12-14T15:05:00+01:00",
+   "by": "hb-20261214-1442-review",
+   "at_builder_minutes": 1210.1,
+   "played": "S01's walk at night (route N, seed 20261207), S01's core with a save and restore mid-walk then Save and quit and Continue on a fresh page (route S, seed 20261207), the grey-day look at night (route N, seed 20261207); 23 keyframes judged; and a save inside Mickey's continued (seed 1990, no keyframes)",
+   "code": "src/game/mapstand.js thin (A5); src/game/law.js thin (A3); src/player.js (A1 additions), src/render/maptown.js (C5 additions), src/audio.js (A6 additions) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A5",
+     "kind": "thin",
+     "rows": "5.2.4 6.4 7.8 TP-06.5",
+     "what": "A save made while Frank is inside Mickey's strands Sheila there for good. src/game/mapstand.js keeps each person's place in the town's own frame only in memory (BACK), while the save writes her as she stands in the map room (space mickeys_office, mapRoom set). After Save and quit to the title and Continue on a fresh page, Frank leaves the office and unstandRoom finds no record to put back: Sheila stays in space mickeys_office at the map room's counter (126.52, 11.82) with mapRoom cleared, where the rest of the town's systems never look, and an hour of game time later she is still there (seed 1990; build/artifacts/review-6/room-log.json). The autosave after every deed makes this a common path once deeds happen indoors.",
+     "review": "build/REVIEWS/review-6.json"
+    },
+    {
+     "n": 2,
+     "step": "A3",
+     "kind": "thin",
+     "rows": "TP-03.x (numbers only in data files, each with its src)",
+     "what": "A3's lift of src/game/law.js's numbers into data/tune.json is mechanical: 29 rows named by value or by their call (code.law.t, code.law.d_1p25, code.law.metres_99, code.law.hour_now_17, code.law.max_arg_0) that say nothing of what they tune, and stage and kind numbers turned into tunables: code.law.stage (3) decides which Ellis stage sends the police car and code.law.owed (3) which owed step is 'witnessed killing', while their siblings in the same lines (stage === 1, owed === 2) stay in code. Changing either row in data would quietly rewire DS Ellis's steps. Identifiers belong in code or as named constants; tuning numbers need names that say what they tune.",
+     "review": "build/REVIEWS/review-6.json"
+    },
+    {
+     "n": 3,
+     "step": "A4a",
+     "kind": "rubric",
+     "rows": "5.12 canon content rule",
+     "what": "The two radio sets on the desk behind Mickey's counter read as a pair of large dice. src/render/maptown.js draws a radio's texture as a dark face with four cream circles in a square, on every face of a near-cube (0.2 to 0.4 m), so each shows four pips. The canon's content rule bars gambling shown, and the cab office's radio, the town's working link to the cabs, cannot be read as a radio. Rubric fail: scene readable, in every office frame of all three sets.",
+     "review": "build/REVIEWS/review-6.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title cut: the title as launched now fits, the title after quitting still cut) and review 5's against A6 (the pause page unmarked) seen again, still open",
+   "record": "build/REVIEWS/review-6.json"
+  },
+  {
+   "n": 7,
+   "at": "2026-12-14T20:03:00+01:00",
+   "by": "hb-20261214-1956-review",
+   "at_builder_minutes": 1399.1,
+   "played": "S01's walk with a save and restore mid-walk (route S, seed 1990), S01's core at night then Save and quit and Continue on a fresh page (route N, seed 1990), the grey-day look at night (route N, seed 1990); 23 keyframes judged",
+   "code": "src/game/pieces/fights.js thin (A2); src/game/outfit.js (A1), src/game/spine_files.js (C5's change), data/tools/render_map.py (A3), src/narrate.js (A6) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A2",
+     "kind": "thin",
+     "rows": "TP-02.2 (layer 2: every rule piece function called by game code and every field it returns read)",
+     "what": "Three of the fights piece's six rules are reached by no game code. src/game/pieces/fights.js says in its first line that every function is called by game code and every field it returns is read, but stands() (the other man's nerve), breath() and odds() are only listed in src/game/fightx.js's hook table (hook.rules), which nothing in the game reads; only incoming(), counter() and mayLayHandsOn() are called in play (the boxing club's spar and the quiet blow). harness/dead_rules.mjs reads zero on this build because it counts the table's reference as a call; BUILD-METHOD 4.5 counts a reader as live only if it changes simulation state. Either the fight systems call them (B4 builds the fight core) with a word saying which step owns them, or the piece's header and the dead-rules count say they wait for B4.",
+     "seen": "code reading on stage-1-build 7868a700a; node harness/dead_rules.mjs --src src: DEAD RULES 0; grep: no caller of F.stands, F.breath or F.odds outside the hook table",
+     "review": "build/REVIEWS/review-7.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title after quitting cut) and review 6's against A4a (radios as dice) seen again, still open",
+   "record": "build/REVIEWS/review-7.json"
+  },
+  {
+   "n": 8,
+   "at": "2026-12-15T01:51:00+01:00",
+   "by": "hb-20261215-0142-review",
+   "at_builder_minutes": 1642.1,
+   "played": "S01's walk an hour later (route H, seed 1990), S01's core at night then Save and quit and Continue on a fresh page (route N, seed 20261207), the grey-day look with a reload before the door (route R, seed 1990); 23 keyframes judged",
+   "code": "src/game/cars.js thin (A3's lift); src/qr/vehicle.js, src/map.js, src/render/actors.js, src/game/cast/feel.js (A1) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "6.1.2 AX-01 4.12",
+     "what": "Lines spoken in the street and the game's own notices are drawn as subtitles that the harness cannot read. src/ui.js sub(), which draws every bark, hint and notice (Sheila's 'A word, when you're ready.', the first save notice, the dark hint 'In the dark, standing still is the hiding...'), sets no data-door marks; A5 marked only the talk panel's lines (talkLine). So screen().subtitles reads empty in every frame where such a line is drawn: walk-H-1990 frames 2 and 6, core-N-20261207 frames 2 and 4, core-N-20261207-b frames 2 and 3, look-R-1990 frame 6. A hidden twin, a bot or a gate's machine screen cannot hear Sheila call Frank over, nor check that a spoken line names its speaker. Rubric fail: action matching state (machine).",
+     "seen": "keyframes.json reads in build/artifacts/review-8; src/ui.js sub() at line 262 against talkLine() at line 611; picture build/diag/review-8-f1.jpg",
+     "review": "build/REVIEWS/review-8.json"
+    },
+    {
+     "n": 2,
+     "step": "A3",
+     "kind": "thin",
+     "rows": "TP-03 (numbers only in data files, each with its src)",
+     "what": "Review 6's finding against A3 named law.js's 29 mechanically lifted rows; the lift is the same across the game: 570 of data/tune.json's 1,689 rows are 'code.*' rows named by their value or by the call they sat in (code.cars.abs_4p6, code.cars.z_37p4, code.cars.hyp_arg_2), each with src 'carried from code at A3 ... builder's first value', no unit, and positions in the old town's frame turned into tunables. Mending law.js alone leaves the other 541. Each row needs a name that says what it tunes, a unit and a real source, or to go back into code as a named constant when it is an identifier or a place.",
+     "seen": "python3 over data/tune.json on stage-1-build 0795d2b05: 570 rows with key 'code.' and src 'carried from code at A3'; src/game/cars.js lines 20 to 41",
+     "review": "build/REVIEWS/review-8.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title cut after quitting), review 5's against A6 (the pause page unmarked) and review 6's against A4a (radios as dice) seen again, still open",
+   "record": "build/REVIEWS/review-8.json"
   }
  ],
  "failure_events": [
@@ -2538,6 +3429,22 @@
   {
    "at": "2026-12-10T15:13:30+01:00",
    "what": "review 5: one finding, against A6 (the pause page, the menus and the save pages carry no data-door marks, so the harness's screen() reads no panel while the game is paused); review 4's findings against A5 and A4 seen again, still open"
+  },
+  {
+   "at": "2026-12-14T15:05:00+01:00",
+   "what": "review 6: three findings, one against A5 (a save made inside Mickey's strands Sheila in the office's map frame after Continue: src/game/mapstand.js keeps where she belongs only in memory), one against A3 (law.js's numbers lifted to data mechanically, stage and kind numbers made tunable under names by value) and one against A4a (the cab office's radio sets read as dice); review 4's and 5's findings against A4, A5 and A6 seen again, still open"
+  },
+  {
+   "at": "2026-12-14T20:03:00+01:00",
+   "what": "review 7: one finding, against A2 (src/game/pieces/fights.js: stands, breath and odds reached by no game code, only by fightx's hook table, which the dead-rules count reads as a call); review 4's and 6's findings against A5, A4 and A4a seen again, still open"
+  },
+  {
+   "at": "2026-12-15T00:45+01:00",
+   "what": "C5b attempt 2 failed verification at check 2 (C5b-O5 grey structure 0.1126 of 0.1156, both seeds); the escalation: recovery brief written, the failing line checked and kept, the step's game files restored to stage-1-build's head; attempt 3, the last, opens red"
+  },
+  {
+   "at": "2026-12-15T01:51:00+01:00",
+   "what": "review 8: two findings, one against A5 (src/ui.js sub() marks nothing, so every street line, hint and notice drawn as a subtitle is unread by the harness's screen()) and one against A3 (the mechanical lift of numbers is 570 rows of data/tune.json, not law.js's 29 alone); review 4's, 5's and 6's findings against A5, A4, A6 and A4a seen again, still open"
   }
  ],
  "progress": [
@@ -2612,6 +3519,13 @@
    "by": "hb-20261210-1449-verify",
    "share": 1.7,
    "note": "first green, attempt 1, built on Claude Fable 5.2, four slices"
+  },
+  {
+   "step": "C5b",
+   "at": "2026-12-15T11:36:00+01:00",
+   "by": "hb-20261215-1116-verify",
+   "share": 1.7,
+   "note": "first green, attempt 3, built on Claude Fable 5.2, three slices on attempt 3"
   }
  ],
  "side_list": [],
@@ -2785,11 +3699,29 @@
    "by": "hb-20261210-0644-verify",
    "what": "test/oracles/C5/o5-period-lettering.mjs and o5-faces-rule.mjs: world_faces rows judged on the research's dated letter row; the per-face photograph named (1986 to 1992) or owed as owed art",
    "why": "the builder's flag B-109: no record holds a dated photograph per face and no builder may fetch one; 5.12.9 item 12 asks for period faces from dated sources"
+  },
+  {
+   "at": "2026-12-14T14:23:00+01:00",
+   "by": "advisor",
+   "what": "C5b The street the Saltline way added after C5 and before C6 (todo, share 1.7, Fable, need 10): its block in STAGE-1-PROMPT.md, its row in BUILD-METHOD.md's table, seven COVERAGE-1.csv rows (LOOK-F01-GEN to LOOK-F01-CARS) and its oracles O1 to O7 in test/oracles/C5b/ for the verifier opening it; every share scaled by 100/101.7 and rounded to one decimal by largest remainder (the eleven 2.1 steps and C27, C28, C29, C33, C34 and D1 lost 0.1 each; rounding each share alone would have left C5b 0.0); shares_sum 100.0",
+   "why": "his pick of 14 Dec 13:39 (A): Fable's one-shot Quay Street (F01, scored 7 and 8 against Saltline's 10 by two blind judges, where the build's C5 scored 2 to 3) becomes the look's target and source; a new street step before C6 puts the page's methods into the game, matched against its frames at the game's own stands, and fixes the five faults both judges named; C6 and C7 then follow in order"
+  },
+  {
+   "at": "2026-12-14T17:56:00+01:00",
+   "by": "hb-20261214-1754-verify",
+   "what": "test/oracles/C5b/o4-brick-and-paving-colour.mjs: paving's share floor 0.03 to 0.02 (brick keeps 0.03); o5-far-street-not-haze.mjs: the bright spell's spread line dropped (structure and the set-off from the sky kept in both weathers, the grey day's spread kept); README notes both",
+   "why": "the builder's flags B-146 (the game's hint box over the near pavement; the floor a sample size with no source line) and B-145 (the bright spread could not tell the fog wall, 0.1937, from the builder's street, 0.1492; F01's figure from a morning sun the data does not give)"
+  },
+  {
+   "at": "2026-12-14T22:45:00+01:00",
+   "by": "hb-20261214-2242-verify",
+   "what": "test/oracles/C5b/o5-far-street-not-haze.mjs: the grey day's spread bar 0.1767 to 0.1609, 1.25 times F01's spread brought to the data's exposure pin (0.1414 / 1.099 = 0.1287); structure, the bright lines and the set-off from the sky unchanged; README notes it",
+   "why": "the builder's flag B-158: F01's frame drawn a stop above the pin his ruling of 29 Oct keeps (F01 HANDOFF.md guess 8; checked on F01's grey preview, frame mean luma 0.4264 against the game's 0.3206); the game's own stop moves the band's spread by 1.099, the strictest of B-158's readings; the head's fog wall (0.1171) still fails the new bar"
   }
  ],
  "in_hand": {
   "step": null,
-  "note": "C6 opened (tests red) at 15:50 by hb-20261210-1514-verify; nothing in hand"
+  "note": "C5b green at 11:36 by hb-20261215-1116-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
@@ -2826,8 +3758,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-10T12:14+01:00",
-   "percent": 65
+   "at": "2026-12-15T04:14+01:00",
+   "percent": 41
   }
  },
  "flash": {
@@ -2892,8 +3824,9 @@
   ],
   "week_from": "2026-12-07T13:00:00+01:00",
   "week_dollars": 1.4984,
-  "skip_steps": [
+  "look_steps": [
    "C5",
+   "C5b",
    "C6",
    "C7",
    "B1",
@@ -2905,7 +3838,12 @@
    "B8b",
    "B8c"
   ],
-  "skip_why": "his 9 Dec 14:00: look and feel steps go to Fable at maximum (tests cannot judge look or feel); a blind three-way comparison (Fable, Opus, Flash) on C5 and B1 decides the rest"
+  "look_why": "His pick A of 10 Dec 16:08, after the blind C5 comparison (Fable, then Opus, then Flash on looks; the gap small to his eye): look steps Flash first, a second Flash try with the checker's notes, Fable as the last resort. Replaces skip_steps (his 9 Dec 14:00: look steps on Fable at maximum).",
+  "look_fallback": {
+   "builder": "opus",
+   "until": "2026-12-21T13:00:00+01:00",
+   "why": "his pick A of 15 Dec 08:17: this week, after two failed Flash attempts, a look step falls back to Opus, not Fable (the weekly limit)"
+  }
  },
  "trial": {
   "verdict": "opus enough",
@@ -2935,5 +3873,12 @@
    },
    "note": "A4 was built by DeepSeek V4.1 Flash, not Claude Fable 5.2 (his pick A, 8 Dec), so the Fable side holds A1 alone; beside it, A4a on Fable 141 minutes for 1.7 shares (82.9 a share), green at the second verification, and A4 on Flash 37 minutes for 1.7 (21.8 a share), green at the first. The gap is over a third either way."
   }
- }
+ },
+ "breaker_cleared": [
+  {
+   "at": "2026-12-14T20:17:38+01:00",
+   "by": "advisor",
+   "why": "Reviews 5, 6 and 7 found faults in green steps A2 to A6 while C5b, a new look step, was being built; no step went green since C5 on 10 Dec because C5b was added and the look waited for his verdict, not because mending kept turning up faults. Review 6's three faults are mended (Flash J24 to J26, Claude-checked) and go in at the next gap; review 7's finding (A2) and reviews 4 and 5's open ones go on the side list. C5b's attempt 2 goes on."
+  }
+ ]
 }

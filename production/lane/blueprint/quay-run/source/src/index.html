@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quay Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* One dark world: a wet night seen from the kerb. Amber is the instrument colour; type follows road-sign lettering. Panels sit left, the road stays clear. */
+:root {
+  color-scheme: dark;
+  --ink: #0a0c0f; --panel: rgba(10, 12, 15, 0.88); --line: #2b3038; --text: #ece7da; --dim: #a09a8c; --amber: #ffb000; --red: #e5392d; --green: #4cc76f;
+  --display: "Overpass", "Arial Narrow", Arial, sans-serif; --body: "Overpass", Arial, sans-serif; --mono: "Overpass Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.45; overflow: hidden; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button, input, select { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* ---- instruments */
+#hud { position: fixed; right: 18px; bottom: 14px; width: 318px; height: 150px; pointer-events: none; opacity: 0.94; }
+#hud text { font-family: var(--display); fill: var(--text); }
+#hud .num { font-size: 9.5px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+#hud .unit { font-size: 7.5px; fill: var(--dim); text-anchor: middle; letter-spacing: 0.08em; }
+#hud .gear { font-size: 30px; font-weight: 800; text-anchor: middle; fill: var(--amber); }
+#toast { position: fixed; left: 18px; bottom: 16px; font-family: var(--display); font-weight: 600; letter-spacing: 0.04em; color: var(--text); text-shadow: 0 1px 6px #000; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+#toast.on { opacity: 0.95; }
+#b-menu { position: fixed; left: 12px; top: 12px; padding: 8px 12px; background: rgba(8, 9, 11, 0.6); font-size: 12px; }
+#b-menu[hidden] { display: none; }
+
+/* ---- menu */
+#menu { position: fixed; inset: 0; display: flex; align-items: stretch; background: linear-gradient(90deg, rgba(6, 7, 9, 0.9) 0, rgba(6, 7, 9, 0.62) 34rem, rgba(6, 7, 9, 0.12) 62rem, rgba(6, 7, 9, 0) 100%); }
+#menu[hidden], #tune[hidden], #export[hidden], #bench[hidden], #results[hidden], #drv[hidden] { display: none; }
+.rail { width: min(30rem, 100%); padding: clamp(18px, 5vh, 54px) clamp(18px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; overflow-y: auto; }
+.brand { border-left: 6px solid var(--amber); padding-left: 16px; }
+.brand h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 7vw, 76px); line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase; }
+.brand p { margin: 8px 0 0; color: var(--dim); max-width: 26rem; }
+.stack { display: flex; flex-direction: column; gap: 8px; max-width: 22rem; }
+.btn { appearance: none; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); padding: 11px 14px; text-align: left; cursor: pointer; font-family: var(--display); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.btn small { color: var(--dim); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.btn:hover { border-color: var(--amber); background: rgba(255, 176, 0, 0.08); }
+.btn.go { background: var(--amber); color: #14110a; border-color: var(--amber); }
+.btn.go small { color: #4a3a12; }
+.btn.go:hover { background: #ffc233; }
+.stack.wait .btn { opacity: 0.38; pointer-events: none; }
+#loading { color: var(--amber); font-family: var(--display); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+.note { color: var(--dim); font-size: 13px; max-width: 26rem; margin: 0; }
+.sheet { max-width: 26rem; display: flex; flex-direction: column; gap: 12px; }
+.sheet[hidden] { display: none; }
+.sheet h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+.sheet h3 { margin: 10px 0 0; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+.sheet p, .sheet li { margin: 0; color: #d6d1c4; }
+.sheet ul, .sheet ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 10px; align-items: center; }
+.row label { color: var(--dim); }
+.seg { display: flex; border: 1px solid var(--line); }
+.seg button { flex: 1; appearance: none; border: 0; border-right: 1px solid var(--line); background: transparent; padding: 7px 6px; cursor: pointer; font-size: 13px; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--amber); color: #14110a; font-weight: 600; }
+input[type="range"] { width: 100%; accent-color: var(--amber); }
+.keys { display: grid; grid-template-columns: 8.5rem 1fr; gap: 5px 12px; font-size: 14px; }
+.keys kbd { font-family: var(--mono); font-size: 12px; color: var(--amber); }
+.keys span { color: #d6d1c4; }
+.back { align-self: flex-start; }
+
+/* ---- tuning and telemetry */
+#tune { position: fixed; inset: 0 auto 0 0; width: min(25rem, 100%); background: #0b0d10; border-right: 1px solid var(--line); display: flex; flex-direction: column; font-size: 13px; }
+body.tuning #menu .rail { visibility: hidden; }   /* the menu steps aside while the tuning panel is up */
+#tune header { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+#tune header h2 { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 16px; }
+#tune .tools { display: flex; gap: 6px; flex-wrap: wrap; }
+#tune .tools .btn { padding: 6px 10px; font-size: 12px; }
+#tune .scroll { overflow-y: auto; padding: 4px 14px 20px; flex: 1; }
+#tune details { border-bottom: 1px solid var(--line); padding: 6px 0; }
+#tune summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); padding: 4px 0; }
+.prm { display: grid; grid-template-columns: 1fr 6.2rem 3.6rem; gap: 6px; align-items: center; padding: 2px 0; }
+.prm label { color: #d6d1c4; }
+.prm input { width: 100%; background: #14171c; border: 1px solid var(--line); padding: 3px 6px; font-family: var(--mono); font-size: 12px; text-align: right; }
+.prm input.changed { border-color: var(--amber); }
+.prm span { color: var(--dim); font-size: 11px; }
+#tele { position: fixed; right: 14px; top: 12px; background: var(--panel); border: 1px solid var(--line); padding: 10px 12px; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
+#tele[hidden] { display: none; }
+#tele table { border-collapse: collapse; }
+#tele th { font-family: var(--display); font-weight: 600; color: var(--dim); text-align: right; padding: 0 0 2px 12px; letter-spacing: 0.06em; font-size: 11px; }
+#tele td { text-align: right; padding: 1px 0 1px 12px; }
+#tele td:first-child, #tele th:first-child { text-align: left; padding-left: 0; color: var(--dim); }
+#tele .bar { display: inline-block; height: 6px; background: var(--amber); vertical-align: middle; }
+#tele .hot { color: var(--red); }
+#export, #bench { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(4, 5, 7, 0.72); padding: 16px; }
+.modal { width: min(46rem, 100%); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); background: #0d1014; border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.modal h2 { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 16px; }
+.modal textarea { width: 100%; height: 46vh; min-height: 6rem; flex: 1 1 auto; background: #07090b; color: #d6d1c4; border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; padding: 8px; resize: vertical; }
+.modal .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.modal .tools .btn { padding: 7px 12px; }
+/* ---- round two: input note, live readout of a scripted drive, results, sliders */
+#toast { bottom: 40px; }
+#inputnote { position: fixed; left: 18px; bottom: 12px; font-size: 12px; color: var(--dim); text-shadow: 0 1px 4px #000; pointer-events: none; max-width: min(34rem, calc(100% - 350px)); }
+#inputnote b { color: var(--text); font-weight: 600; letter-spacing: 0.04em; }
+#drv { position: fixed; left: 12px; top: 12px; width: min(27rem, calc(100% - 24px)); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--amber); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+#drv h2 { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 15px; }
+#drv .stage { font-family: var(--display); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; color: var(--amber); }
+#drv pre { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; color: #d6d1c4; white-space: pre; overflow: hidden; }
+#drv .tools { display: flex; gap: 6px; align-items: stretch; }
+#drv .tools .seg { flex: 1; }
+#drv .tools .btn { padding: 6px 12px; font-size: 12px; }
+#results { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(4, 5, 7, 0.72); padding: 12px; }
+#results .modal { width: min(50rem, 100%); }
+.scrolly { overflow: auto; border: 1px solid var(--line); min-height: 5rem; flex: 1 1 auto; }
+.sheet .scrolly { max-height: 22rem; }
+table.res { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.res th { text-align: left; font-family: var(--display); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; color: var(--dim); padding: 6px 8px; position: sticky; top: 0; background: #0d1014; border-bottom: 1px solid var(--line); }
+table.res td { padding: 4px 8px; border-bottom: 1px solid #1a1e24; vertical-align: baseline; }
+table.res td.v, table.res td.t { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+table.res tr.in td.v { color: var(--green); } table.res tr.out td.v { color: var(--red); }
+table.res td.s { white-space: nowrap; font-family: var(--display); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; }
+table.res tr.in td.s { color: var(--green); } table.res tr.out td.s { color: var(--red); } table.res tr.none td.s { color: var(--dim); }
+table.res tr.grp td { font-family: var(--display); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 11px; color: var(--amber); padding-top: 10px; border-bottom: 1px solid var(--line); }
+.modal .tools select, #tune select { background: #14171c; border: 1px solid var(--line); padding: 7px 8px; max-width: 12rem; }
+.count { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: 0.04em; }
+.count.in { color: var(--green); } .count.out { color: var(--red); }
+#tune header input[type="text"] { background: #14171c; border: 1px solid var(--line); padding: 5px 8px; font-size: 13px; flex: 1; min-width: 6rem; }
+#tune .namerow { display: flex; gap: 8px; align-items: center; color: var(--dim); font-size: 12px; }
+.prm { grid-template-columns: 1fr 5.6rem 3.4rem; }
+.prm label { grid-column: 1 / -1; padding-top: 5px; }
+.prm input[type="range"] { padding: 0; border: 0; background: transparent; min-width: 0; }
+.drvbtn { text-transform: none; letter-spacing: 0; flex-direction: column; align-items: flex-start; gap: 2px; }
+.drvbtn b { font-family: var(--display); letter-spacing: 0.05em; text-transform: uppercase; }
+.files { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 12px; }
+.files button { appearance: none; background: transparent; border: 0; border-bottom: 1px dotted var(--line); padding: 3px 0; text-align: left; color: #d6d1c4; cursor: pointer; font-family: var(--mono); font-size: 12px; }
+.files button:hover { color: var(--amber); }
+.sheet table.res { font-size: 12px; }
+/* ---- round three: the reference set beside the results, the save-page line, sliders in a row */
+table.res td.r { font-size: 11px; color: var(--dim); white-space: nowrap; }
+table.res td.r.in { color: #86b895; } table.res td.r.out { color: #c2938c; }
+#save-msg { color: var(--amber); }
+/* the only thing a police chase puts on screen: a blue light at the edge of the view, on the side the police car is */
+#heat { position: fixed; pointer-events: none; opacity: 0; background: #7fb0ff; border-radius: 50%; box-shadow: 0 0 46px 22px rgba(64, 128, 255, 0.8), 0 0 110px 46px rgba(40, 90, 255, 0.3); transition: opacity 0.07s linear; display: none; }
+#heat.t, #heat.b { display: block; left: 34%; width: 32%; height: 6px; } #heat.t { top: -6px; } #heat.b { bottom: -6px; }
+#heat.l, #heat.r { display: block; top: 30%; height: 40%; width: 6px; } #heat.l { left: -6px; } #heat.r { right: -6px; }
+.row input[type="range"] { min-width: 0; }
+@media (max-width: 640px) { #hud { transform: scale(0.72); transform-origin: right bottom; right: 8px; bottom: 8px; } .row { grid-template-columns: 1fr; } #tele { display: none; } #inputnote { max-width: calc(100% - 250px); left: 10px; } #drv pre { font-size: 11px; } .stack { max-width: none; } }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } #loading { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<svg id="hud" viewBox="0 0 318 150" aria-hidden="true"></svg>
+<div id="heat" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<div id="inputnote" hidden><b id="in-dev">Keyboard</b> <span id="in-pad"></span></div>
+<button class="btn" id="b-menu" hidden>Menu</button>
+
+<div id="drv" hidden>
+  <h2 id="drv-name">D1 Straight run</h2>
+  <div class="stage" id="drv-stage">run</div>
+  <pre id="drv-live"></pre>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Speed of the drive" data-set="dspeed"><button data-v="0">Real time</button><button data-v="1">4x</button><button data-v="2">Fastest</button></div>
+    <button class="btn" id="drv-stop">Stop</button>
+  </div>
+</div>
+
+<div id="menu">
+  <div class="rail">
+    <div class="brand">
+      <h1>Quay Run</h1>
+      <p>A driving study. One small hatchback, one wet evening in a port town, 1990. Round three: the car retuned to be fun and easy first, then the full driving prototype around it: getting in and out on foot, traffic that reacts, damage in stages and a basic police chase.</p>
+    </div>
+
+    <div class="stack wait" id="home">
+      <p class="note" id="loading">Building the town</p>
+      <button class="btn go" id="b-drive">Drive <small>keyboard or controller</small></button>
+      <button class="btn" id="b-demo">Watch a lap <small>the car drives itself</small></button>
+      <button class="btn" id="b-chase">Start a police chase <small>test button; key Y while driving</small></button>
+      <button class="btn" data-sheet="drives">Test drives <small>D1 to D8, results, telemetry</small></button>
+      <button class="btn" id="b-tune">Tuning <small>every setting, live</small></button>
+      <button class="btn" data-sheet="settings">Settings <small>aids, gearbox, camera, sound, weather</small></button>
+      <button class="btn" data-sheet="controls">Controls</button>
+      <button class="btn" data-sheet="how">Notes <small>round three, how it works</small></button>
+      <button class="btn" id="b-savepage">Save this page to play with a controller <small id="save-line">then open the saved copy in Chrome or Edge</small></button>
+      <p class="note" id="save-msg" hidden></p>
+      <p class="note" id="touchnote" hidden>Driving needs a keyboard or a controller on a PC. On a phone you can watch a lap, run the test drives and read the notes.</p>
+    </div>
+
+    <div class="sheet" id="sheet-drives" hidden>
+      <h2>Test drives</h2>
+      <p class="note">Scripted drives on a flat, dry test ground. The script sets every input on every physics step; keys and controller are ignored while one runs. The same drive gives exactly the same numbers every time.</p>
+      <div class="row"><label id="l-tset">Check against</label><div class="seg" role="group" aria-labelledby="l-tset" data-set="tset"><button data-v="0">Game</button><button data-v="1">Ordinary</button><button data-v="2">Fast</button></div></div>
+      <div class="row"><label id="l-daids">Driver aids in the drives</label><div class="seg" role="group" aria-labelledby="l-daids" data-set="daids"><button data-v="1">Mild</button><button data-v="0">None</button></div></div>
+      <div class="row"><label id="l-dspeed">Speed</label><div class="seg" role="group" aria-labelledby="l-dspeed" data-set="dspeed"><button data-v="0">Real time</button><button data-v="1">4x</button><button data-v="2">Fastest</button></div></div>
+      <div class="stack">
+        <button class="btn go" id="b-runall">Run all in order <small id="runall-note">about 10 minutes in real time</small></button>
+        <div class="stack" id="drive-list"></div>
+        <button class="btn" id="b-lastres">Latest results</button>
+      </div>
+      <p class="note">The drives measure the car a player gets: automatic gearbox and the mild driver aids. Game is the set the car is tuned to. The results screen also shows the ordinary set beside it, for reference. Switch the aids to None to measure the bare car.</p>
+      <p class="note" id="drives-note"></p>
+      <button class="btn back" data-home>Back</button>
+    </div>
+
+    <div class="sheet" id="sheet-settings" hidden>
+      <h2>Settings</h2>
+      <div class="row"><label id="l-gear">Gearbox</label><div class="seg" role="group" aria-labelledby="l-gear" data-set="auto"><button data-v="1">Automatic</button><button data-v="0">Manual</button></div></div>
+      <div class="row"><label id="l-assist">Driver aids</label><div class="seg" role="group" aria-labelledby="l-assist" data-set="assists"><button data-v="1">Mild</button><button data-v="0">None</button></div></div>
+      <div class="row"><label id="l-side">Getting in from the passenger side</label><div class="seg" role="group" aria-labelledby="l-side" data-set="side"><button data-v="0">Slide across</button><button data-v="1">Walk round</button></div></div>
+      <div class="row"><label id="l-shake">Camera shake</label><div class="seg" role="group" aria-labelledby="l-shake" data-set="shake"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="row"><label id="l-blur">Motion blur</label><div class="seg" role="group" aria-labelledby="l-blur" data-set="blur"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="row"><label id="l-wet">Weather</label><div class="seg" role="group" aria-labelledby="l-wet" data-set="wet"><button data-v="0">Dry</button><button data-v="1">Wet</button><button data-v="2">Heavy rain</button></div></div>
+      <div class="row"><label id="l-tod">Time of day</label><div class="seg" role="group" aria-labelledby="l-tod" data-set="tod"><button data-v="0">Day</button><button data-v="1">Dusk</button><button data-v="2">Night</button></div></div>
+      <div class="row"><label id="l-gfx">Picture</label><div class="seg" role="group" aria-labelledby="l-gfx" data-set="gfx"><button data-v="0">Low</button><button data-v="1">Medium</button><button data-v="2">High</button></div></div>
+      <div class="row"><label for="vol">Volume, all sound</label><input id="vol" type="range" min="0" max="100" value="80"></div>
+      <div class="row"><label for="volE">Engine</label><input id="volE" type="range" min="0" max="100" value="100"></div>
+      <div class="row"><label for="volT">Tyres and road</label><input id="volT" type="range" min="0" max="100" value="100"></div>
+      <div class="row"><label for="volW">World</label><input id="volW" type="range" min="0" max="100" value="100"></div>
+      <p class="note">Getting in from the passenger side: slide across takes the nearer door and moves over to the wheel (about 1.7 s); walk round goes to the driver's door on foot (about 5 s). The gearbox is automatic unless you change it here or with G; your choice is remembered. Mild aids are gentle traction control, anti-lock brakes and a stability nudge. World sound is wind, rain, impacts, horns and the siren. Motion blur smears only the edges of the view at speed and is skipped on the Low picture. Dusk darkens into night on its own over a few minutes.</p>
+      <div class="stack">
+        <button class="btn" id="b-full">Full screen</button>
+        <button class="btn" id="b-bench">Measure frame time <small>two short laps drawn flat out, the second with a police chase</small></button>
+        <button class="btn back" data-home>Back</button>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet-controls" hidden>
+      <h2>Controls</h2>
+      <h3>Keyboard</h3>
+      <div class="keys">
+        <kbd>W / Up</kbd><span>Throttle</span>
+        <kbd>S / Down</kbd><span>Brake. Held at a standstill: reverse</span>
+        <kbd>A D / Left Right</kbd><span>Steer</span>
+        <kbd>Space</kbd><span>Handbrake</span>
+        <kbd>C</kbd><span>Chase view: far or close</span>
+        <kbd>B</kbd><span>Hold to look behind</span>
+        <kbd>H</kbd><span>Horn</span>
+        <kbd>N / M</kbd><span>Indicate left / right</span>
+        <kbd>J</kbd><span>Hazard lights</span>
+        <kbd>L</kbd><span>Headlamps</span>
+        <kbd>O</kbd><span>Wipers</span>
+        <kbd>1</kbd><span>Weather: dry, wet, heavy rain</span>
+        <kbd>2</kbd><span>Time: day, dusk, night</span>
+        <kbd>G</kbd><span>Gearbox: automatic or manual (E and Q change gear when manual; also . and ,)</span>
+        <kbd>K</kbd><span>Driver aids: mild or none</span>
+        <kbd>F / Enter</kbd><span>Get out of the car (when stopped), or get in (on foot, near a front door)</span>
+        <kbd>W S / Up Down</kbd><span>On foot: walk forward, step back</span>
+        <kbd>A D / Left Right</kbd><span>On foot: turn</span>
+        <kbd>Shift</kbd><span>On foot: hold to run</span>
+        <kbd>Y</kbd><span>Start a police chase (test button)</span>
+        <kbd>R</kbd><span>Repair the car (for testing)</span>
+        <kbd>Backspace</kbd><span>Put the car back on the road</span>
+        <kbd>T</kbd><span>Tuning and telemetry</span>
+        <kbd>Esc / P</kbd><span>This menu</span>
+      </div>
+      <h3>Controller</h3>
+      <p class="note" id="padnote"></p>
+      <div class="keys">
+        <kbd>Right trigger</kbd><span>Throttle</span>
+        <kbd>Left trigger</kbd><span>Brake</span>
+        <kbd>Left stick</kbd><span>Steer</span>
+        <kbd>Right stick</kbd><span>Look around the car. Let go and the camera swings back behind after about 1.5 s</span>
+        <kbd>A / RB</kbd><span>Handbrake (cross or R1 on PlayStation layouts)</span>
+        <kbd>LB</kbd><span>Hold to look behind</span>
+        <kbd>Right stick click</kbd><span>Chase view: far or close</span>
+        <kbd>Left stick click</kbd><span>Horn</span>
+        <kbd>D-pad</kbd><span>Left and right indicate, up headlamps, down wipers</span>
+        <kbd>Y</kbd><span>Get out of the car, or get in (triangle on PlayStation layouts)</span>
+        <kbd>Left stick, on foot</kbd><span>Walk where the stick points, as seen on screen. Hold A to run</span>
+        <kbd>B / X</kbd><span>Gear up / down (manual gearbox only)</span>
+        <kbd>Start / Back</kbd><span>Menu / back on the road</span>
+      </div>
+      <p class="note">Controllers in the standard layout are used. Dead zones and the steering curve are in the tuning panel.</p>
+      <button class="btn back" data-home>Back</button>
+    </div>
+
+    <div class="sheet" id="sheet-how" hidden>
+      <h2>Notes</h2>
+      <h3>Round three, <span id="r3-date">18 November 2026</span></h3>
+      <div id="r3-note">
+      <p>Round two made the car measurable and met all 28 targets of the ordinary set. The direction since then: LEDGER is not a driving sim. Its cars should feel fun and easy first, the way open-world games that are not sims do it: more grip, quicker turn-in, shorter braking, forgiving slides. The 1990 character comes second, carried by the engine sound, the body sway and the look. Part A of this round retunes the car to a new target set, "game", and finishes the camera, the sound and the sense of speed. Part B builds the driving prototype around it: on foot, traffic that reacts, damage in stages and a basic police chase.</p>
+      <h3>Part A: what changed and was added</h3>
+      <ul>
+        <li>A third target set, "game", is the default. Ordinary and fast stay as reference sets, and the results screen shows the ordinary set beside the chosen one. The game numbers are provisional and sit in one block in src/targets.js, easy to swap whole.</li>
+        <li>The default car is retuned until every number lands inside the game set: about a third more power, more tyre grip (0.98 sideways, 1.43 lengthways, 0.72 of that on a wet road), a much lower yaw inertia, the centre of mass 8 cm lower, softer springs so the body still leans and dives, more steering lock and quicker steering.</li>
+        <li>Automatic gearbox and the mild driver aids are the defaults, remembered unless you change them (G and K, or Settings). Mild aids are gentle traction control, anti-lock brakes (new) and a stability nudge that waits for a handbrake turn to finish. The scripted drives measure the car a player gets, so they run with the mild aids; a switch on the Drives screen reruns them on the bare car.</li>
+        <li>Tyres: a wheel that is locked while the road slides under it grips the same in every direction, and a new setting, handbrake drag, sets how much lengthways grip the rear tyres keep while the handbrake is held.</li>
+        <li>Two faults found and fixed while tuning the handbrake turn. The car's own measure of how far it is sliding read zero when it slid exactly broadside, so the anti-lock let the brakes off for a moment in a sideways slide. And lengthways tyre slip froze as a sliding car swung through broadside, so the tyres pushed the wrong way for a moment.</li>
+        <li>The automatic gearbox goes down two gears at once when the foot goes hard down a long way under the power. The published drives never reach that case, so their numbers are unchanged by it.</li>
+        <li>Chase camera: it keeps out of walls and vans by shortening its arm quickly and easing back out, rides over the roofs of ordinary cars (so a car on your tail stays in view), and steps round lamp posts. Look behind on B or LB. Free look on the right stick, swinging back behind the car about 1.5 s after the stick is let go. Kerbs and bumps under the car barely move the view. It lags a turn slightly and looks a little into the corner. A light shake starts above 50 mph and an impact gives a short jolt sized by the impact; one setting turns all shake off.</li>
+        <li>Sound, all made in the page: the engine in three layers crossfaded by revs and load (idle, on throttle, off throttle with a burble on the overrun), about 28 Hz at idle up to about 210 Hz at the limit, with a short dip at each automatic gear change. Tyre squeal starts at 80 percent of the grip limit and rises with slip. Road noise rises with speed, with a hiss on a wet road. Wind. Impact sounds in four sizes by impact speed. Separate volumes for engine, tyres and world.</li>
+        <li>Sense of speed without changing real speed: the view widens with speed, the light shake, wind and road noise, the camera's lag, and a little motion blur at the edges of the view that can be switched off. No speed lines.</li>
+        <li>"Save this page to play with a controller" on the menu saves the whole page as one file. Opened in Chrome or Edge, the saved copy can see a controller, which the Claude view does not allow. The Controls screen says which case applies.</li>
+      </ul>
+      <h3>Part B: what was added</h3>
+      <ul>
+        <li>On foot, third person only. W and S walk, A and D turn, Shift runs; on a controller the left stick walks where it points on screen and A runs. The camera follows the person the way it follows the car, and blends between the two while getting in or out.</li>
+        <li>One button gets in and out: F or Enter, or Y on a controller. Near a front door it walks the last step, opens the door, sits and closes it. In the car and stopped it opens, steps out and closes. Moving away calls getting in off until the moment of sitting down. The car is held on its brakes while its driver is out.</li>
+        <li>From the wrong side, both ways were built. The default is slide across: in through the passenger door and over to the wheel. Walk round is a setting.</li>
+        <li>The car has two real front doors, cut out of the body and hung on hinges, and the driver is only in the seat when someone is in the car.</li>
+        <li>Traffic reacts. Drivers obey one set of traffic lights (at the crossroads of Back Street and Hill Road, added so there is a red light to run), stop for a person in the road and sound the horn after about 3 s, brake and sound the horn when cut up, swerve a little to avoid a slow crash, and pull in to the kerb for a police car with its lights on.</li>
+        <li>A car that is hit goes on to the same full physics as your car, then drives on or stays for good with hazard lights and smoke, by the damage.</li>
+        <li>A car left standing in a lane (yours with you out of it, a wreck, a parked car shoved into the road) is gone round where there is room: drivers stop well back, wait until nothing is coming the other way, and pass on the other side. The police car on patrol does the same. Nobody pulls out while you are standing in the road beside your door: the driver's door is on the road side, so step onto the pavement and they go. Beside parked cars and on the approach to the zebra crossing there is no room and nobody goes round: they queue. Nobody waits for ever: a driver who has not moved for a minute or so with nobody watching gives up and is put down elsewhere in town.</li>
+        <li>Damage in stages by the closing speed of the impact: under 5 mph nothing; 5 to 15 mph a dent, and lamps may break; 15 to about 35 mph the panels crumple, the steering pulls to one side and the engine may lose power and smoke; over about 35 mph, or after enough smaller hits, the car will not drive on. R repairs.</li>
+        <li>One police car of a made-up town police: white, a plain blue band, the word POLICE, two blue roof lamps. No real force, crest or colour scheme. It is your car with the same settings, so it cannot outrun what your car can do.</li>
+        <li>A chase starts from the test button (Y, or the menu) or from reckless driving in its sight: hitting a car, running the red light, speeding past it. It follows the path you drove, tries to stay close and gives a light nudge when it can. Come past it the other way and it turns round in the road. Escape: out of its sight for 20 s. Caught: stopped beside it for 3 s, or your car will not drive on and it arrives. Two more ways to be caught close the gaps in that rule: stopped in plain sight where the road does not reach (on the quay, behind a queue), 6 s after the police car has stopped as near as it can get; and on foot, within 8 m of it for 3 s. It never drives at a person. On screen there is only a blue light at the edge of the view, on the side the police car is, while it can see you. No map.</li>
+      </ul>
+      </div>
+      <div id="r3-targets"></div>
+      <h3 id="r3-partb-h">Part B, measured</h3>
+      <ul id="r3-partb" hidden></ul>
+      <div id="r3-note2">
+      <h3>What fought, and how it was chosen</h3>
+      <ol>
+        <li>Braking distance against the handbrake turn's stop. 8 to 11 m from 30 mph caps straight braking near 1.1 g; settling a handbrake turn within 1.6 s needs about 1.2 g while the car slides. Chosen: the anti-lock holds each tyre at about three quarters of its grip, which also leaves room to steer under full braking, while a locked, sliding tyre uses all of it. Side effects: a car thrown sideways with its wheels locked stops a little sooner than one braked in a straight line, and with the aids off the dry stops are about a tenth shorter.</li>
+        <li>Highest steady lateral grip (no more than 0.92 g) against the same sideways stop. Chosen: the locked-wheel rule above, so cornering grip and sliding grip are set apart.</li>
+        <li>Handbrake yaw against handbrake settle: a car that stops sooner has less time to come round, and the loaded outer rear wheel's drag holds the nose back. Chosen: handbrake drag at 0.7 and a low yaw inertia.</li>
+        <li>Visible lean and dive against staying on four wheels in a slide. Chosen: a lower centre of mass with softer springs, which keeps the lean and the dive inside their ranges.</li>
+        <li>Wet braking ratio against wet grip: with the anti-lock holding the same share of grip wet and dry, the ratio is one over the wet grip factor, so that factor cannot rise much above 0.72.</li>
+        <li>"About 30 to 60 percent of speed lost" in a dent against what a collision does. Square into a car of the same weight, half the speed goes by momentum alone. A wall takes all of the closing speed, a glancing hit about a fifth, and a square bump at 3 mph into a parked car simply stops, since 3 mph is all there was. Chosen: collisions stay physical and the stage goes by closing speed; "little speed lost" under 5 mph holds for a scrape.</li>
+        <li>A light nudge against never denting the player. Closing up gently takes seconds of straight road, and a player who brakes turns a touch into a dent. Chosen: the police car closes the last metres at under 3 mph and gives the nudge up when the player brakes. The cost: nudges are rare, most of all on a dry road.</li>
+        <li>Staying close against ramming. The first version hit the player at up to 22 mph on a wet road. Chosen: it never closes faster than it could brake off again in the room it has, planning with a third of the braking the car can do.</li>
+        <li>The same car against being possible to escape. Chosen: it takes bends at a little under half the grip and brakes early. Both numbers were set against the demo driver, not by hand.</li>
+        <li>Pulling in for the police against being in its way. Chosen: the police car passes on the crown of the road, and oncoming drivers pull in as well. A driver who is out on the other side going round something finishes that and gets back across before pulling in.</li>
+        <li>Going round a car left in the road against meeting someone head on. Chosen: a driver waits until the other side is clear for 60 m and nobody is about to turn into it, then goes; once properly out there is no going back (a car cannot move sideways standing still), so it carries on, and the driver coming the other way holds back and leaves room beyond the obstruction too. Where parked cars or the zebra crossing leave no room, nobody goes round at all.</li>
+        <li>Never jamming for ever against never cheating in view. Rail traffic cannot reverse, so some knots cannot be untied by driving. Chosen: a driver who has not moved for 60 s (90 s near your car) with nobody watching is put down elsewhere, as a crashed car already was; the police car on patrol follows the same rule. Watched, they wait, so a queue behind your car stays for as long as you look at it.</li>
+        <li>The police car in tight places. Three faults found by leaving it among traffic for hours and fixed: it could not back off while its lane driver held the wheel (the lane driver kept taking it out of reverse), the test button could drop it at speed on top of a junction or in the path of a driver going round something, and a chase that ended out on the crown of the road left it wedged. It now makes room behind a car it has stopped too close to, waits for a gap like anyone else, and looks behind before it backs.</li>
+      </ol>
+      <h3>What does not feel right yet</h3>
+      <ul>
+        <li>Nobody has driven this tune by hand or played part B. Every number here comes from scripted drives and automatic checks. The feel, the sound by ear, a real controller and the frame rate on a real PC are still to be judged by a person.</li>
+        <li>The low yaw inertia that the handbrake numbers ask for may feel darty on the keys at speed. The 60 mph lane change on the keys stays under control in the checks, but that is the first thing to try by hand.</li>
+        <li>A sideways slide with locked wheels stops sooner than straight braking. That follows from the provisional numbers (see the first point above) and may feel odd.</li>
+        <li>With the aids off the car fails four game targets (dry braking from 70 mph by 4 cm, and the three wet to dry ratios). The game set was tuned with the aids a player gets.</li>
+        <li>The engine layers are synthesis, not recordings: correct in pitch and behaviour, plain in tone.</li>
+        <li>Getting in and out: the timing is as asked, the look is plain. The figure is made of boxes, its hands do not reach the door, and it passes through the sill a little as it sits.</li>
+        <li>The chase is all or nothing. While the police car can see you, steady driving does not shake it; once it has lost sight it rarely finds you again, because its search is simple. The escape rate in the numbers above hides that split. This is the part most in need of a person's hands.</li>
+        <li>"Caught" only ends the chase, with one word on screen that is there for testing. Nothing follows from it; the police car moves off on patrol again a few seconds later.</li>
+        <li>Traffic that is hit shows no dents, only hazard lights and smoke, and neither does the police car. A wrecked car stays where it stopped until you are out of sight and 60 m away, so several wrecks at one junction can block it for a while.</li>
+        <li>A person on foot cannot be hurt. Traffic stops for them, and a car that slides into them pushes them aside.</li>
+        <li>A car left in a lane beside parked cars, or just before the zebra crossing, blocks that lane. Nobody goes round, nobody sounds a horn at an empty car, and the queue only clears when you move the car or stop looking. That is honest about the room there is, but it may look like the traffic has given up thinking.</li>
+        <li>On foot the chase is thin. The police car comes by the road, stops level with you and that is "Caught"; step out of its sight for 20 s and that is "You got away". Nobody gets out of the police car.</li>
+        <li>In heavy traffic the police car is patient to a fault: it waits for junctions to clear and for a gap before going round anything, which costs it seconds a player can use.</li>
+      </ul>
+      <h3>Not in this round, and what could not be done</h3>
+      <ul>
+        <li>Left out as agreed: a full interior, weapons from the car, more than one police car at once, and new car models. The police car is the same hatch in another livery.</li>
+        <li>No hand driving, no real controller and no listening: there is no person in the loop here, and the PC this work is linked to is not operated from here.</li>
+        <li>No frame rate on a real PC: the build machine draws in software. "Measure frame time" in Settings measures it on the machine it runs on, and its second lap now includes the police chase.</li>
+        <li>No chase numbers for a person: the demo driver stands in at three levels of pace. It never stops, never doubles back and is cautious on a wet road.</li>
+      </ul>
+      </div>
+      <h3>Files beside this page</h3>
+      <p class="note">The results, telemetry and settings of the published run, the changelog and the readable source are stored with the page. Press one to read it here. A saved copy of the page does not carry them.</p>
+      <div class="files" id="r3-files"></div>
+      <h3>Round two, 18 November 2026</h3>
+      <p>Round two made the car measurable: eight scripted test drives (D1 to D8) on a flat test ground, one telemetry row per physics step, a results file, a tuning panel and controller support. It met all 28 targets of the ordinary set (telemetry digest 165dc939). Its files are still stored beside the page under round2/.</p>
+      <h3>How the numbers are worked out</h3>
+      <ul>
+        <li>A telemetry row is the state at the start of a physics step together with the inputs the script applies during that step. Row 0 is the reset state. Time is the row number divided by 120.</li>
+        <li>Frame: x to the right, y forward, heading 0 facing +y and positive when turned right, position at the centre of mass. Signs are kept in the files: pitch nose up positive, roll right side down positive. Targets are checked by size.</li>
+        <li>Sideways and forward g are the change of velocity over the step just finished, along the car's own level axes. Front load share is the front tyres' share of the vertical tyre forces.</li>
+        <li>A crossing (0 to 30 mph, speed after 100 m, 63 percent of yaw rate, field of view at a speed) is read on the straight line between the two rows either side. A "stays under" time (self-centring, handbrake settle, recovery) is the first row from which it holds for good.</li>
+        <li>Braking distance is measured from the first brake row to the stop, the furthest point the car reaches. After a hard stop the body rocks back on its springs, about 3 cm at the centre of mass, before the speed falls to 0.01 m/s and the run ends. So the last row of a braking run can lie that far behind the stop.</li>
+        <li>Slide recovery uses the slip angle worked out from the positions either side of each row, so it can be reproduced from the file. The slalom counts as clean when the car reaches the end and never comes closer than 0.9 m to a cone, on the right side of each.</li>
+        <li>The steady circle's target speed rises as a ramp of 0.15 m/s per second after the first 10 s.</li>
+        <li>Drives use the automatic gearbox, because the scripts have no gear input, and the mild driver aids, because that is the car a player gets. A switch on the Drives screen reruns them with the aids off. Wet braking applies the wet grip setting (the wet grip factor and the wet curve shape) with no wet road or wet look.</li>
+      </ul>
+      <h3>How it works: simulated</h3>
+      <ul>
+        <li>One rigid body for the car. A physics step is 1/120 s; inside it the body, hubs, tyres and driveline are integrated in 4 sub-steps, so the feel does not change with frame rate. The picture interpolates between steps. Each frame runs the steps that are owed, carries the remainder over and stops at 14 steps so a slow frame cannot spiral.</li>
+        <li>Each corner is a quarter car: spring, bump and rebound damping, bump stop, an anti-roll bar across the axle, a hub with its own mass, and a tyre that is itself a vertical spring. The tyre rolls over kerbs and cobbles as a disc, so a kerb pushes back as well as up.</li>
+        <li>Weight transfer is not scripted. It comes out of the body pitching and rolling on those springs.</li>
+        <li>Engine torque curve, flywheel inertia, a clutch that slips and locks, five gears, an open front differential, engine braking and a rev limiter. Brakes have a fixed front bias. Anti-lock, traction control and the stability nudge are the mild driver aids, worked out once per step from the wheels' slip.</li>
+        <li>Collisions use impulses with friction, spread over a few steps like a crumple zone, so the car is slowed, spun and shoved. Parked cars, traffic and crates are pushed in turn.</li>
+        <li>Dents are the same hits applied to the body's vertices, with a limit per panel.</li>
+      </ul>
+      <h3>The tyre model</h3>
+      <p>A simplified Pacejka Magic Formula with combined slip. Slip angle and slip ratio are each divided by their value at peak grip, combined into one slip number, and put through one curve (B, C, E, with B solved so the peak sits at 1). The force is then shared between sideways and lengthways in proportion, which gives a friction ellipse: braking or power takes away cornering grip. Slip builds up over a relaxation length, grip falls with load, and the surface and the weather scale the peak and sharpen the fall-off once sliding. Lengthways slip is measured against the speed of the road under the tyre in any direction, so it stays meaningful when the car slides broadside.</p>
+      <h3>Faked</h3>
+      <ul>
+        <li>The car's steering smoothing is a game departure: the road wheels follow any input with a short lag, slower back toward centre. The step-steer targets ask for it.</li>
+        <li>Hand input gets steering help that scripts do not: full input asks only for the lock that is useful at the speed, the front tyres are not steered far past peak slip, and with the input released in a slide the wheels follow the direction of travel.</li>
+        <li>Keys are not pedals. They ramp in and out, a held throttle key eases off part of the way while the front wheels spin, and a held brake key stops at 84 percent, just short of locking on a dry road. A controller's stick and triggers pass through after their dead zones and the steering curve.</li>
+        <li>The handbrake lever has a short lag, and two settings cut the rear tyres' grip while it is held: to 0.29 sideways and 0.7 lengthways. A wheel that is locked and sliding grips with its lengthways figure in every direction. Both are game departures, made so a handbrake turn comes round and stops the way the game targets ask.</li>
+        <li>The anti-lock holds each tyre at about three quarters of its grip, not at the peak. That sets the dry braking distance and leaves room to steer under full braking.</li>
+        <li>Traffic and parked cars are flat 2D bodies. Traffic follows lanes on rails until something hits it.</li>
+        <li>Wet-road reflections are streaks drawn on the road between your eye and each light, not ray traced. Street lamps cast no shadows; the sun and the headlamps do.</li>
+        <li>No roll centres, no camber or toe change, no tyre heat or wear, no clutch pedal.</li>
+        <li>Sound is synthesised in the page. The engine is one pulse per firing, shaped three ways (idle, on throttle, off throttle) into fixed resonances and crossfaded by revs and load. Nothing is recorded.</li>
+        <li>Motion blur is a smear of the finished picture along lines through the point the car is heading for, at the edges of the view only. It is not true blur per object.</li>
+        <li>The camera rides over the roofs of ordinary cars and steps round lamp posts; only walls and vans shorten its arm.</li>
+        <li>The town, the test ground, the cars, the textures and the sounds are all generated in code when the page opens: no models, pictures or recordings are loaded. The picture is drawn with the three.js library (MIT licence).</li>
+      </ul>
+      <button class="btn back" data-home>Back</button>
+    </div>
+  </div>
+</div>
+
+<div id="tune" hidden>
+  <header>
+    <h2>Tuning</h2>
+    <div class="namerow"><label for="tune-name">Name</label><input id="tune-name" type="text" value="default" maxlength="40" spellcheck="false"></div>
+    <div class="tools">
+      <button class="btn" id="b-savesettings">Save settings</button>
+      <button class="btn" id="b-loadsettings">Load settings</button>
+      <button class="btn" id="b-defaults">Reset to defaults</button>
+      <button class="btn" id="b-exportall">Export settings and results</button>
+      <button class="btn" id="b-closetune">Close (T)</button>
+    </div>
+    <p class="note" id="tune-msg">Changes act at once.</p>
+  </header>
+  <div class="scroll" id="tune-body"></div>
+</div>
+<div id="tele" hidden></div>
+
+<div id="export" hidden>
+  <div class="modal" role="dialog" aria-labelledby="ex-h">
+    <h2 id="ex-h">Export</h2>
+    <p class="note" id="ex-note"></p>
+    <textarea id="ex-text" readonly spellcheck="false"></textarea>
+    <div class="tools">
+      <button class="btn go" id="ex-copy">Copy</button>
+      <button class="btn" id="ex-save" hidden>Save file</button>
+      <button class="btn" id="ex-close">Close</button>
+      <span class="note" id="ex-msg"></span>
+    </div>
+  </div>
+</div>
+
+<div id="results" hidden>
+  <div class="modal" role="dialog" aria-labelledby="res-h">
+    <h2 id="res-h">Results</h2>
+    <p class="note" id="res-sub"></p>
+    <div class="scrolly" id="res-table"></div>
+    <div class="tools">
+      <button class="btn go" id="res-zip">Download all (zip)</button>
+      <button class="btn" id="res-json">Results (JSON)</button>
+      <select id="res-file" aria-label="Telemetry file"></select>
+      <button class="btn" id="res-tel">Telemetry (CSV)</button>
+    </div>
+    <div class="tools">
+      <button class="btn" id="res-again">Run again</button>
+      <button class="btn" id="res-close">Back to the drives</button>
+      <span class="note" id="res-msg"></span>
+    </div>
+  </div>
+</div>
+<input type="file" id="f-settings" accept=".json,application/json" hidden>
+
+<div id="bench" hidden>
+  <div class="modal" role="dialog" aria-labelledby="bn-h">
+    <h2 id="bn-h">Frame time</h2>
+    <p id="bn-text" style="font-family: var(--mono); white-space: pre-wrap; margin: 0"></p>
+    <div class="tools"><button class="btn" id="bn-close">Close</button><button class="btn" id="bn-prof">Break it down</button></div>
+  </div>
+</div>
+
+<!--__LICENSE__-->
+<script id="qr-app">/*__APP__*/</script>
+</body>
+</html>

@@ -78,7 +78,7 @@ His rulings that bind the build:
 - Decision 40: only DS Ellis, Alison Sedman and Ada Vane may ask about Frank's past.
 - Talk (24, 25 Sep): unprompted speech is written ahead; a person says only what the simulation knows; the AI notice before the first talk.
 - Q8: no voice cast without his yes. Voices, the radio's content and music come only from his PC.
-- D04, D11, D17, D18, D19, D22, D26, D32, D35, decisions 48 to 51 (BLUEPRINT-12's tables): as answered there, at the steps listing them.
+- D04, D11, D17, D18, D19, D22, D26, D35, decisions 48 to 51 (BLUEPRINT-12's tables): as answered there, at the steps listing them.
 
 Build rules:
 - Numbers only in data files, each with its src. One owner per fact.
@@ -104,8 +104,8 @@ Order of authority: canon, RULINGS and RULINGS-ENFORCED.md (his rulings moved th
 Silent. Take the smallest playable reading: the smallest that keeps the laws and rulings, passes the story, passes the visual and interaction rubric and meets the number floors. Build it general. Put any number in a data row marked "builder's first value". Write a decision line. The floors are in FINISH-1.md and the step block:
 - labs: each lab's standard in 6.11 (2,000-run shares within 5 points, grip within 0.01, the same end at 30, 60 and 144 frames a second);
 - fighting: FIT-P18, and CS-11's careful and masher shares;
-- routines: FIT-G9's crowd band (dry: inside it; rain: inside half of it), every named person on his schedule rows, and no sampled hour under a quarter of the dry band's low figure;
-- talk: every person met can be spoken to and left by Escape; no line repeated within 30 minutes of play; every act reachable from suggested lines; a typed line is at most one act.
+- routines: the people drawn in one screen() frame at Quay Street's parade front, sampled each game hour, inside the hour band's frame_min to frame_max (dry: inside it; rain: inside half of it), every named person on his schedule rows, and no sampled hour under a quarter of the dry band's frame_min;
+- talk: every person met can be spoken to and left by Escape; no line repeated by the same speaker within 30 real minutes of play, and no shared street line heard twice in one real hour anywhere; every act reachable from suggested lines; a typed line is at most one act.
 
 Wrong (parts clash, a part contradicts a ruling or another stage's shape, or cannot run in the browser): the ruling wins; between parts, the newer by BLUEPRINT-11; an Unreal-only part is built in its light browser form; then a decision line. If a story's wording contradicts its parts, the parts win, with a decision line.
 
@@ -131,6 +131,7 @@ Verification. A step is green when a verifier finds, on the branch brought up to
 5. the invariants over those runs: FAULTS empty, dead rules zero, the tick budget, the lints, valid door outputs, real sound, the position guard, money flows, the Ledger-line trace, the content scans; each from A1 unless a block names a later step;
 6. the audits: decision lines; new triggers and routine overrides read for staging; new doors, spawn points, money holders and unwitnessed deeds;
 7. code homes for its rows, any migration test passing, a valid HANDOFF.json.
+8. never worse than before (his yes of 14 Dec 2026): for anything a person sees, hears or plays that an entry of production/lane/build-plan/EARLIER-WORK.json serves in this step, the step's judge, or with none a fresh blind reviewer, is shown that entry's floor beside the game's and finds the game's at least as good; worse fails.
 The verifier merges one commit, "STEP green", pins the story's saves, freezes its drivers, regenerates the codebase map and updates STATE.json and COVERAGE-1.csv. A story is done only when its hidden twins also pass at the next gate.
 
 Attempts. An attempt takes up to four slices and never more than twice the step's planned hours; then it goes to the verifier as it stands. A pause is not a failure. A failed verification is an attempt: the failure note goes into HANDOFF.json and the builder mends on the same branch. After two failures, one escalation: a verifier writes build/RECOVERY/STEP.md, checks the failing oracles against their sources and restores the red commit's files by a new commit; the builder makes a third and last attempt. If that fails the step is set aside in DECISIONS.md. If a later step depends on it, the state is blocked, a row goes to his page and the build stops until the advisor clears it; the side list in STATE.json may run meanwhile.
@@ -145,13 +146,13 @@ Each block's second line: share; planned builder hours (the share times 0.55 to 
 
 Mark and model. The builder's model is the one heartbeat.py's builder: line names (the Fable plan, his yes of 8 December), which outranks any model named here or in a step block. first: a capability the build has not made, built by Claude Fable 5.2 at maximum effort. scout: read the named note if it has come, else build from the blueprint alone. volume: a proven pattern repeated, built by Fable 5.2 until the trial's row is on his page, then by Claude Opus 5.5 if that row says Opus is enough. A2 and A3 are the trial, on Opus 5.5.
 
-Builds lists ids from COVERAGE-1.csv's built_in_step; one id covers each of its rows there. Reads adds parts and files beyond those; a part built later is read for its standard only. Read every part with part.py, and data by data/schemas.json and a few records. Confirm a row's reuse line before reusing old code. Parts that COVERAGE-1.csv's notes mark light are built in their simple form. Thirteen rows are homed in phase 0 and built by no step: 5.11.1 5.11.2 9.5 9.7 9.7.1 9.10 9.11 9.14 INV-32 INV-33 TP-07 TP-08.1 TP-08.2.
+Builds lists ids from COVERAGE-1.csv's built_in_step; one id covers each of its rows there. Reads adds parts and files beyond those; a part built later is read for its standard only. Read every part with part.py, and data by data/schemas.json and a few records. Confirm a row's reuse line before reusing old code. Reuse first (his yes of 14 Dec 2026): a block names every earlier work production/lane/build-plan/EARLIER-WORK.json lists for its step (one of the entry's paths or its id), or says "Not reused: ID, because ..."; a step starts only once swept for earlier work there. tools/lane/build/reuse_check.py checks it, the preflight refuses a step that fails it, and anyone who writes or changes a block runs it. Parts that COVERAGE-1.csv's notes mark light are built in their simple form. Thirteen rows are homed in phase 0 and built by no step: 5.11.1 5.11.2 9.5 9.7 9.7.1 9.10 9.11 9.14 INV-32 INV-33 TP-07 TP-08.1 TP-08.2.
 
 Routes: H another hour in the story's window; N night; P pad for keys; S Save and Continue mid-way; R a reload before the consequence; all means every one of them; none means two seeds. The harness picks one, never outside the window. A save bump ships its converter and migration test. Gates follow B9 (gate 1), C16 (2), C26 (3), C34 (4) and D3 (the finish run).
 
 ## 5. The steps
 
-60 steps, in this order. C5 to C7, the look, keep their ids and run after A6 and before B1 (his pick of 7 Dec, applied by the job LOOK-FIRST-1; a Finish line marked "From C5", "From C6" or "From C7" is a check of theirs placed at the step that builds what it needs). Shares sum to 100.0 (A 15.7: A1 to A6 with A4a 10.6, then the look 5.1; B 19.5; C 59.8; D 5.0).
+61 steps, in this order. C5 to C7, the look, keep their ids and run after A6 and before B1 (his pick of 7 Dec, applied by the job LOOK-FIRST-1; a Finish line marked "From C5", "From C6" or "From C7" is a check of theirs placed at the step that builds what it needs). C5b runs after C5 and before C6 (his pick of 14 Dec 13:39). Shares sum to 100.0 (A 17.4: A1 to A6 with A4a 10.6, then the look 6.8; B 19.0; C 58.8; D 4.8).
 
 ### A1 The start and the fixed step
 1.7; 0.9 to 1.4 h; first, Fable.
@@ -217,10 +218,23 @@ Proves: the grey-day view on Quay Street.
 Finish: by day the street's mean luminance with adaptation on is never above the same frame at the pin alone; street to shop (Mickey's front office) settles within 4.5 s; no black frame in any S01 place; period lettering; the rubric. Run after A6 and before B1 (his pick of 7 Dec; LOOK-FIRST-1), on Quay Street as A4a built it: AX-11's pass covers the cues built by now, its light cue is judged at B6, the cab at B2 and the cues C1 to C4 add at C4; the grey-day view with the crowd, and grime and lettering on what the cab, C1 and C1b add, at C1b; grime and no black frame over the labs at B9; shop interiors C1 to C4 add at C4.
 Routes: H P.
 
+### C5b The street the Saltline way
+1.7; 0.9 to 1.4 h; first, Fable.
+Builds: LOOK-F01-GEN LOOK-F01-TEX LOOK-F01-MAT LOOK-F01-GROUND LOOK-F01-SUN LOOK-F01-POST LOOK-F01-CARS.
+Reads: production/lane/blueprint/look/F01-fable-quay-street/ (HANDOFF.md, JUDGING.md, quay-street.html, src/), production/previews/look-F01/, production/lane/blueprint/quay-run/ (CAR.md, source/src/gfx/carmodel.js) and production/previews/look-quay-run-car/, the Saltline frame in production/lane/blueprint/look/; 4.6.1, 5.3.1, 5.12.1 to 5.12.9 for their standards; N09-13-CAR-COSTS-2026-11-08.md; data/map.json, look.json, light-weather.json, vehicles.json; test/oracles/C5b/README.md (what the game owes the oracles).
+Fable's page F01 is the look's target and source (his pick of 14 Dec 13:39). Its methods go into the game by kind: the builder's generators with seeds from an authored list in data; baked textures and one worn label sheet; the material patch with each material's wet and macro rows; the ground's wet ladder, ripples and mirrors; the sun's soft shadows fitted to the view; the post chain, sky, sea, backdrop and rain. Every number a designer tunes lives in data with its src. Saltline's code is never copied.
+Owners: C6 still proves the wet rows, the puddle ground, its mirror, rain and the bright spell after rain (C6-O1 to O6); C7 proves soft shadows, presets, the air, the night and 8.11.1's caps. C5b may build these methods early; their oracles still decide them, unchanged. The cab (4.6.1) is B2's and falls under C5b's car rule once on the street. C6, building, waits for C5b's green.
+The cars are made in code: period photographs of ordinary British cars of 1985 to 1990, class averages of small hatch, family saloon, estate and van, right-hand drive, invented period plates, no badges; each its own marked object, listed by the game. Reuse first (his words of 14 Dec 22:08 on attempt 2's cars: "they look like shit... the car in the driving study was much better"): the cars start from the driving study's car code, production/lane/blueprint/quay-run/source/src/gfx/carmodel.js, whose STYLES already loft all four classes, ported into the game's parked cars (src/render/parkedcars.js), never left as a second copy. Its own car (buildPlayerCar) is the floor for every class: glass seen through to seats and a wheel on the right, door mirrors, wipers, door lines, rubbing strips, bumpers and valance as their own pieces, wheel trims, lamp lenses, readable plates; never the study's plainer traffic bodies. Parked cars are still: no driver, wipers and doors at rest; within 8.11.1's caps. No cars is better than box cars (his ruling of 2 Oct): a car that fails its own check comes off the street and the step goes on without it.
+Proves: the look of Quay Street.
+Finish: keyframes at the three stands (landing, quay_street_from_quay, mickeys_front, as test/oracles/A4a/s01-places.json gives them) in the grey day (S01's afternoon) and the bright spell (LEDGER.setWeather: dry, rain 0, mist 0.03, wet 0.93, bright for 120 game minutes), each 270 steps after the camera or weather moves, pass the rubric's machine screens, the spell changing each picture by at least 0.02 mean luma; a fresh blind judge, shown Saltline's frame as 10 and F01's six frames beside the game's, scores the grey day at least 7 and the bright spell at least 7 (F01's scores less at most one point) and names each of the five faults passed (cars, colour, far haze, deck planks, sun glare); every car on a carriageway marked, listed, one of the four classes, right-hand drive, no badges, a 1984 to 1990 prefix plate, at least 5,000 triangles and its own pass record, or absent; each class in CAR.md's close-ups (front and rear corners), in both weathers, shown to the blind judge beside the study's own car (production/previews/look-quay-run-car/quay-run-car-own-*.jpg) and judged at least as good, with no glow on the road under a car, no car floating or sunk and no hole; in the grey day brick and flags inside the Hook sheet's colour (brick hue 37 to 57 degrees, chroma 8 to 21, pink share at most 0.15; flags chroma at most 11) from tones in data/look.json; at Quay Street from the quay the far band's spread and structure at least 1.25 times F01's in each weather, set off from the sky by 0.08; in the bright spell at most 0.1% of the picture below the horizon blown white (every channel 235 or over), no blown patch over 0.05% of the frame; every piece with grime and a macro row, and no placeholder; C5's oracles and A1's frame budget (A1-O2, O10) still passing.
+Routes: none.
+
 ### C6 Wet streets and rain
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 4.8 5.3.2 5.3.3 5.3.4 5.12.1 5.12.3 5.12.4.
-Reads: 5.12.2 5.12.5; data/light-weather.json.
+Reads: 5.12.2 5.12.5; data/light-weather.json; production/lane/blueprint/look/F01-fable-quay-street/HANDOFF.md ("What I would do next": what F01 left undone is C6's own work) and production/lane/blueprint/look/F01-fable-quay-street/src/50-materials.js, 60a-ground.js, 70-render.js (what C5b brings in: extend it, never a second copy).
+5.3.2's browser form (grime, contact darkening, baker) is 5.12.5, built at C5; C6 builds no grime. C6 adds 5.12.1's wet rows and brings 5.3.2's asphalt and paving albedos to the wet reflectances C6-O2 reads.
+Of 5.3.4, C6 builds only the glass wet row (0, 1, 0, 0) that 5.12.1 gives; its frames, glass and watcher rules are Unreal work.
 Proves: the bright spell after rain on Quay Street.
 Finish: every lit outdoor material has a wet row; at wetness 1 wet asphalt reads 0.07 to 0.08 and wet flags 0.13 to 0.22; the shaded street keeps 0.8 of the grey day's luminance; nothing wet over 0.3 m under an awning; nothing under the ground in a reflection. Run before B1 (LOOK-FIRST-1): the wet rows of every lab's materials and props at B9; the wet rows of what the cab, C1 and C1b add, and the bright spell with the crowd, at C1b.
 Routes: H P.
@@ -228,263 +242,264 @@ Routes: H P.
 ### C7 Night and air
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.4.2 5.11.4 TP-06.3 5.12.6 5.12.7 5.12.8.
-Reads: 5.12.2 8.11.1; data/tune.json.
+Reads: 5.12.2 8.11.1; data/tune.json; data/light-weather.json (the lamp and night rows); production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js (soft shadows, air, bloom: extend what C5b brought in) and HANDOFF.md (the night look and lamp light in the air were left undone).
 Proves: the night view on Quay Street.
-Finish: near-black share at most 0.45; the 5 m disc round Frank above 0.05; under-lamp to midpoint at least 10 to 1; the yard and dock readable at night, as Mickey's yard and the quay at the ferry landing (both built at A4a); perf() over 600 ticks with the wet mirror on logs the frame rows on High. Run before B1 (LOOK-FIRST-1): the night view with the crowd, 5.11.4's standards for what the cab, C1 and C1b add, and the frame rows with the crowd (TP-06.3) at C1b; S05's night way behind the warehouses at C16.
+Finish: near-black share at most 0.45 from screen().nearBlackShare at black_level 24; the 5 m disc round Frank above 0.05, and under-lamp to midpoint at least 10 to 1, both read from the keyframe screenshot at 320 by 180 decoded to linear luminance at the quay_street_from_quay stand at 22:00 on both seeds with Frank in the frame (the disc from the fixed stand's projection of 5 m round Frank; the ratio between a 9 by 9 patch at a lamp's foot and one at the midpoint between two lamps on the same road); the yard and dock readable at night, as Mickey's yard and the quay at the ferry landing (both built at A4a), each from A4a's own stand at 22:00 on a seeded night and named readable by a fresh reviewer beside the night photograph; perf() over 600 ticks with the wet mirror on logs the frame rows on High; LEDGER.benchmark at the night view's stand with the wet mirror on logs draw calls at most 1,000 and triangles at most 1.5 million (8.11.1's caps; the crowd version is C1b's); the dynamic resolution log (the game's own log) shows no preset step-down and the time below scale 1.0; the two shadow tests read the keyframe screenshots, Frank's shadow staying within a texel of his feet over 300 frames of walking and turning, and a still camera while the box steps showing no shimmer. Run before B1 (LOOK-FIRST-1): the night view with the crowd, 5.11.4's standards for what the cab, C1 and C1b add, and the frame rows with the crowd (TP-06.3) at C1b; S05's night way behind the warehouses at C16.
 Routes: N P.
 
 ### B1 The Labs menu and the walking lab
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.5.1 5.5.2 6.11.1 6.11.2 LAB-WALK-PACE LAB-WALK-TURNS LAB-WALK-ROOMS.
-Reads: 1.1.1 1.1.2 5.8.1 6.6; data/sounds.json.
+Reads: 1.1.1 1.1.2 5.8.1 6.6; data/sounds.json; tools/lane/gate/feel_numbers.py (how walk and camera numbers W1 to W8 are measured: port the measures to the door's screen and places); production/lane/blueprint/quay-run/source/src/walker.js (on foot, getting in and out).
 Proves: lab-walking.
-Finish: Labs on the title screen; each drill whole by keys and by stubbed pad; Reset gives the same start; one seed and input give the same first 10 s twice; a note survives a reload; footsteps and doors heard by mix().
+Finish: Labs on the title screen; each drill whole by keys and by stubbed pad; Reset gives the same start; one seed and input give the same first 10 s twice; a note survives a reload; footsteps named step.<surface id>.<gait id> and doors heard by mix(), each from its data/sounds.json row.
+The menu, the notes box and the labs page are 6.11.1's part, built here.
 Routes: P R.
 
 ### B2 The cab
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 1.2.1 1.2.2 FIT-G2 4.6.1 INV-26 verb:drive.
-Reads: 8.11.2; data/vehicles.json, tune.json.
+Reads: 8.11.2; data/vehicles.json, tune.json; production/lane/blueprint/quay-run/CAR.md (the cab's look starts from the study's own car, as its physics already did in src/qr/) and production/lane/blueprint/quay-run/README.md (which study file serves which step); src/qr/camera.js (the study's chase camera, already in the game and unused: the cab's camera is it, never a second one); tools/lane/driving-gate/README.md (the seven clumsy-player checks) and production/lane/DRIVING-ROUND4-FINDINGS.md (its nine fixes).
 Proves: lab-driving.
-Finish: the driving study's car is the cab, at 120 steps a second; one seed and one recorded input end in the same state at 30, 60 and 144 frames a second. From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
+Finish: the driving study's car is the cab, at the game's 60 logic steps a second (the cab's own physics at 120 substeps a second inside it); one seed and one recorded input, applied at the same logic step, end in the same saved state (the game's save text) when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (the door's frames call, feeding the game's own accumulator and stopping at 600 steps). Door check: a 144 fps frames call with a true step accumulator, a frames call when untilSteps is already met, and a frames call that also carries steps. From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
 Routes: P R.
 
 ### B3 The driving yard
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.2.3 1.2.10 GV-01 5.5.5 6.11.3 LAB-DRIVE-CORNERS LAB-DRIVE-HANDBRAKE LAB-DRIVE-WETDRY LAB-DRIVE-CHASE LAB-DRIVE-FARESTOP LAB-DRIVE-QUAYEDGE SND-GEARS verb:getin.
-Reads: 1.2.1 1.2.2 5.3.2; data/light-weather.json, sounds.json.
+Reads: 1.2.1 1.2.2 5.3.2; data/light-weather.json, sounds.json; tools/lane/driving_drives.py and tools/lane/DRIVING-DRIVES-README.md (drives D1 to D8: the drills reuse their controllers, gains and end conditions, so the numbers compare); tools/lane/driving-gate/README.md (the driving gate's rules 6.11.3 names); production/lane/blueprint/quay-run/source/src/audio.js (engine, gears, tyres and impacts by sound), production/lane/blueprint/quay-run/source/src/police.js, traffic.js and signals.js (the chasing car).
 Proves: lab-driving.
-Finish: the six drills whole by pad; logged grip within 0.01 of 1 minus 0.31 times wetness, at 0.4 and 1.0; each gear change heard by mix(); gears included, the same end at 30, 60 and 144 frames a second.
+Finish: the six drills whole by pad; logged grip within 0.01 of 1 minus 0.31 times wetness, at 0.4 and 1.0; each gear change heard by mix(); the same recorded input, its gears included, ends in the same saved state when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (B2's door frames call, feeding the game's own accumulator and stopping at 600 steps).
 Routes: P R.
 
 ### B4 The fight core
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.3.1 1.3.2 1.3.3 1.3.4 CS-08 CS-13 1.3.7 CS-26 CS-31 CS-35 RT2-11 5.2.2 5.2.8 5.5.6 CS-00 CS-01 CS-02 CS-03 CS-05 combat/COMBAT-SYSTEM.md verb:strike verb:guard verb:grab.
-Reads: blueprint/combat/SIM; data/tune.json, sounds.json.
+Reads: blueprint/combat/SIM; data/tune.json, sounds.json; tools/lane/melee_drills.py (blow timing events and their scorer: the same log scores the browser and later Unreal) and production/research/lane/FEEL-TARGETS-MELEE-2026-11-18.md.
 Proves: lab-fight.
 Finish: one on one from one seed gives the same result twice; the ladder, blocks and the takedown from behind work; every blow, block, slip and fall heard by mix(); no music.
 Routes: P R.
 
 ### B5 The fight ring
 1.7; 0.9 to 1.4 h; first, scout, Fable.
-Builds: 1.3.8 1.3.12 CS-29 CS-30 RT-11 FIT-P17 FIT-P18 CS-04 CS-09 CS-11 6.11.4 LAB-RING-1V1 LAB-RING-2V1 LAB-RING-RON LAB-RING-KNIFE LAB-RING-TAKEDOWN LAB-RING-TEMPERS CS-06 1.3.6.
-Reads: CS-03; build/notes/SCOUT-fight-ring.md; blueprint/combat/SIM.
+Builds: 1.3.8 1.3.12 CS-29 CS-30 RT-11 FIT-P17 FIT-P18 CS-04 CS-09 CS-11 6.11.4 LAB-RING-FISTS LAB-RING-1V1 LAB-RING-2V1 LAB-RING-RON LAB-RING-KNIFE LAB-RING-TAKEDOWN CS-06 1.3.6.
+Reads: CS-03; build/notes/SCOUT-fight-ring.md; blueprint/combat/SIM; tools/lane/melee_drills.py; tools/lane/prototype/project/test/melee3.mjs and melee4.mjs (working drill drivers for the prototype's fights, two on one included).
 Proves: lab-fight.
-Finish: the six drills whole by pad; careful and masher bots, 2,000 runs a drill and temper; decided fights within 5 points of results.json (careful two on one about 40% won, the masher under 10%; the careful choke about 87%).
+Finish: the six drills whole by pad; careful and masher bots, 2,000 runs a drill and temper; decided fights within 5 points of results.json, or within 6.11.1's stated allowance where the simulator's bot had none (careful two on one about 40% won, the masher under 10%; the careful choke about 87%); its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B6 Sight and sound
-1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
-Reads: FOUNDATION B.4; CS-12; data/light-weather.json, map.json.
+2.1; 1.2 to 1.8 h; first, Fable.
+Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 6.11.5 CS-12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
+Reads: FOUNDATION B.4; CS-12; data/light-weather.json, map.json; ue-probe/Source/LedgerProbe/Public/Perception.h, Private/Perception.cpp, Public/Sighting.h and ue-probe/perception-golden/ (the town code's own sight and hearing rules and golden rows, read with git show if outside the copy: the lab follows them, or a decision line says why not).
 Proves: lab-stealth: light and dark, noisy floors.
-Finish: both drills whole; over 2,000 runs a scene the careful bot is within 5 points of CS-12 (dark doorway 99.6%, unlit street 86%, under a lamp 19%, by day 7%, metal deck 25%). From C5 (LOOK-FIRST-1): the light cue at the frame's corners through AX-11's three colour-blind simulations, a fresh reviewer naming its meaning.
+Finish: both drills whole; over 2,000 runs a scene the careful bot is within 5 points of CS-12, or within 6.11.1's stated allowance where the simulator's bot had none (dark doorway 99.8%, unlit street 86.8%, under a lamp 18.7%, by day 6.4%, metal deck 25.2%). From C5 (LOOK-FIRST-1): the light cue at the frame's corners through AX-11's three colour-blind simulations, a fresh reviewer naming its meaning; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R. Records: the sight and sound map (G12); a save bump only if a field is saved.
 
 ### B7 The stealth yard
-1.3; 0.7 to 1.1 h; first, Fable.
-Builds: 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
-Reads: G12 1.4.2 1.4.3; data/verbs.json.
+0.9; 0.5 to 0.8 h; first, Fable.
+Builds: 1.1.5 1.1.6 CS-28 1.4.1 1.6.11 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
+Reads: 6.11.5 CS-12 G12 1.4.2 1.4.3; data/verbs.json; src/game/foot.js (hiding, slow walking and tails already in the game: extend it, never a second system); B6's perception sources.
 Proves: lab-stealth: the glance, the foot tail.
-Finish: both drills whole by pad; in 100 foot-tail runs the target looks back at gaps of 20 to 40 s; B6's shares still hold.
+Finish: both drills whole by pad; in 100 foot-tail runs the target looks back at gaps of 20 to 40 s; B6's shares still hold; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B8 The player's gun
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 6.11.6 LAB-RANGE-TARGETS LAB-RANGE-MOVING LAB-RANGE-REVOLVER-SAWNOFF LAB-RANGE-HEARD-AFAR CS-23 RT-10 CS-46 CS-45 GF-RELOAD GF-SHOT-BANDS 1.3.10.
 Reads: CS-31 AX-05; blueprint/combat/GUNFIGHT-RULES-2026-12.md; data/verbs.json, sounds.json, tune.json.
 Proves: lab-range.
-Finish: the four drills whole; 2,000 aimed shots a case within 5 points of the simulator (revolver: arm at 3 m 63%, legs at 8 m 47%, body at 8 m 79%); six shots then the click; CS-45's golden band rows; every shot heard by mix().
+Finish: the four drills whole; 2,000 aimed shots a case within 5 points of the simulator, or within 6.11.1's stated allowance where the simulator's bot had none (revolver: arm at 3 m 64.1%, legs at 8 m 47.2%, body at 8 m 76.5%; sawn-off: body at 3 m hit 100.0%, kills 49.5%); six shots then the click heard by mix() as the empty-click row the builder adds as its first value; the range lab offers shoot and reload from stage 1, and the town keeps them at stage 3; CS-45's golden band rows; every shot heard by mix() under the name of the data/sounds.json row the builder adds as its first value; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B8b Armed men and cover
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: LAB-RANGE-COVER-HARDSOFT LAB-RANGE-ARMED-MEN LAB-RANGE-HOLDUP CS-36 CS-37 CS-39 CS-42.
-Reads: CS-23 CS-46 CS-10; data/cover.json.
+Reads: CS-23 CS-46 CS-10; blueprint/combat/COVER-PENETRATION-2026-12.md; data/cover.json.
 Proves: lab-range.
-Finish: the lab tests of CS-36, CS-37, CS-39 and CS-42 pass, CS-37's car-door share at 2,000 shots; every listed prop has a cover kind.
+Finish: the lab tests of CS-36, CS-37, CS-39 and CS-42 pass; CS-37's test passes at its Standard's counts and angles, within 5 points of data/cover.json's table; every prop in data/map.json's props list carries a class from data/cover.json (and a thickness where the class has a band), or is marked no cover; prop_kinds is in data/cover.json keyed by the nine kinds in data/map.json's props.kinds, each a class from data/cover.json's eleven rows with band_unit and thickness where the class has a band, or class none for litter, its rows the builder's first values logged in DECISIONS.md; each class's impact sound and the punch-through sound are heard by mix() under the names data/cover.json gives (cover.impact.<class>, cover.impact.tyre, cover.through), named by data/sounds.json rows the builder adds as its first values (13 rows); its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B8c Crews, flanks and the hunt
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: LAB-RANGE-PINNED-FLANKER LAB-RANGE-COUNTING-SHOTS LAB-RANGE-HUNTED-MAN CS-38 CS-40 CS-41.
-Reads: CS-36 CS-37 CS-39; data/cover.json.
+Reads: CS-36 CS-37 CS-39; data/cover.json, verbs.json.
 Proves: lab-range.
-Finish: the lab tests of CS-38, CS-40 and CS-41 pass; the three drills whole by pad twice from one seed.
+Finish: the lab tests of CS-38, CS-40 and CS-41 pass; the three drills whole by pad twice from one seed; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B9 The labs page
 0.9; 0.5 to 0.8 h; volume, Fable or Opus.
-Builds: 9.9.
-Reads: 6.11.1 to 6.11.6.
+Builds: 6.11.1's labs page (published at B9; a COVERAGE-1.csv row 'labs-page' under part 6.11.1, built_in_step B9, oracle folder test/oracles/B9/, driver test/drivers/labs-page/). 9.9 is machinery with no coverage row and is not built here.
+Reads: 6.11.1 to 6.11.6; 5.12.5 5.12.1.
 Proves: the labs page.
-Finish: the published page opens to Labs and every drill starts; the row asking for his notes is written. From C5 and C6 (LOOK-FIRST-1): every lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, and no lab shows a black frame.
+Finish: the published page opens to Labs and every drill starts; the row asking for about 20 minutes on his pad and his notes is open in production/approvals/needs-you/items.json (BUILD-METHOD 4.5), its text naming the labs page link. From C5 and C6 (LOOK-FIRST-1): a read-only sweep re-runs each lab's grime and wet-row check at every lab's first drill start, with no fixes at B9, and no lab frame is black: at each lab's drill start and every 30 ticks of its first 300, a screenshot decoded at 160 by 90 has a near-black share at or under 0.9 at black_level 24 (C5-O4's bar).
 Routes: P.
 
 ### C1 The crowd
 1.7; 0.9 to 1.4 h; first, scout, Fable.
 Builds: L3 2.1.1 2.1.5 FIT-G9 FIT-G10 3.2.4 3.6.3 FIT-F19 FIT-L01 4.3.3 4.4 4.9 4.10 FIT-P45 CLK-03 INV-09 INV-28 G09 G23.
-Reads: 4.1.1 4.2.1; build/notes/SCOUT-crowd.md; data/routines.json, crowd.json, people/.
+Reads: 4.1.1 4.2.1; build/notes/SCOUT-crowd.md; data/routines.json, crowd.json, people/, timetables.json, places.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): C1-AMBIENT-RULES production/cloud-week/lines/rules.json, production/cloud-week/lines/check_lines.py, production/cloud-week/lines/walk_sim.py, production/cloud-week/lines/lines.json, production/cloud-week/lines/checks/walk_v1.json, production/cloud-week/lines/NOTES.md; C1-POPULATION-CORE ledger/Assets/Scripts/Core/Population.cs, ledger/Assets/Scripts/Core/Occupancy.cs, ledger/Assets/Scripts/Core/TownRounds.cs, game-design/research/inhabited-street.md.
 Proves: S01's world lines.
-Finish: every named person keeps his schedule rows; the crowd, counted as drawn each game hour, sits inside FIT-G9's band when dry and inside half of it in rain, and no hour falls under a quarter of the dry band's low figure; no street line repeats within 30 minutes.
+Finish: every named person keeps his schedule rows; shops keep FIT-G10's opening hours and at 23:00 at least three places are open with people in them; the people drawn in one screen() frame at Quay Street's parade front (data/crowd.json zone z_parade_quay_street), sampled each game hour, sit between that hour band's frame_min and frame_max when dry and inside half of it in rain, and no hour falls under a quarter of the dry band's frame_min; no line is repeated by the same speaker within 30 real minutes of play, and no shared street line is heard twice in one real hour anywhere; a named human review at S01's gate walks 30 minutes through crowds with its H screenshots, no clipping or jams (2.1.5).
 Routes: P S R.
 
 ### C1b Bodies, faces and clothes
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.1.1 5.1.2 5.1.3 5.1.4 5.1.5 5.2.5 5.11.3 INV-07 GV2.
-Reads: 5.11.1 5.11.2; data/people/, crowd.json.
+Reads: 5.11.1 5.11.2; data/people/, crowd.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): C1B-NATURAL-IDLES production/research/natural-idles/NOTE.md; C1B-CROWD-VARIETY production/research/casting/notes/crowd.md; C1B-BODY-RULES ledger/Assets/Scripts/Core/Physique.cs, ledger/Assets/Scripts/Core/Wardrobe.cs, ledger/Assets/Scripts/Core/BodyArchetype.cs, ledger/Assets/Scripts/Core/Proportion.cs.
 Proves: S01's first people, the quay crowd.
-Finish: keyframes at talk distance and of the quay crowd pass the rubric; no identical pair of people in one frame (5.1.5); every body an adult. From C5 to C7, which run before the cab, the crowd and its props (LOOK-FIRST-1): the grey-day, bright-spell and night views with the crowd drawn pass C5's, C6's and C7's finish tests again; what the cab (B2), C1 and C1b add carries C5's grime and period lettering (the cab's paint layer among them), C6's wet rows (rain on the cab's roof and bonnet, its dry underside, and clothes drying indoors among them) and C7's standards (5.11.4); perf() over 600 ticks with the crowd and the wet mirror on logs the frame rows, draw calls and triangles on High (TP-06.3).
+Finish: keyframes at talk distance and of the quay crowd pass the rubric; no identical pair of people in one frame (5.1.5); every body an adult; a named human review at S01's gate with keyframes of the quay crowd shows height, build and age differing as the people data holds them (GV2); a named human review of the quay crowd at S01's gate shows no stiff idle and nobody frozen stiff (5.2.5). From C5 to C7, which run before the cab, the crowd and its props (LOOK-FIRST-1): the grey-day, bright-spell and night views with the crowd drawn pass C5's, C6's and C7's finish tests again; what the cab (B2), C1 and C1b add carries C5's grime and period lettering (the cab's paint layer among them), C6's wet rows (rain on the cab's roof and bonnet, its dry underside, and clothes drying indoors among them) and C7's standards (5.11.4); perf() over 600 ticks with the crowd and the wet mirror on logs the frame rows on High (TP-06.3); benchmark at the night view's stand with the crowd and the wet mirror on logs draw calls at most 1,000 and triangles at most 1.5 million (8.11.1's caps).
 Routes: P S R.
 
 ### C2 Sheila's walk-round
 1.3; 0.7 to 1.1 h; volume, Fable or Opus.
 Builds: 1.1.7 3.2.1 4.3.2 6.10 INV-01 INV-14 INV-20 verb:sit verb:smoke verb:read.
-Reads: 3.6.1 6.7; data/lines/story.json.
+Reads: 3.6.1 6.7; data/lines/story.json, letters-and-print.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): C2-DAYONE-WALKROUND ledger/Assets/Scripts/Core/DayOne.cs, ledger/Assets/Scripts/Core/FirstMoments.cs, ledger/Assets/Scripts/Core/Waiting.cs; C2-SCENE01 production/lane/story/paper/scenes/01-the-ferry-and-the-office.md, production/lane/story/paper/frank-written/scenes/01-the-ferry-and-the-office.md.
 Proves: S01's walk-round lines.
-Finish: Sheila walks her round on her own routine and says each of her six lines at the thing itself; sit, smoke and read work at their places.
+Finish: Sheila walks her round on her own routine and says each of her six lines at the thing itself; the flat is up the stair from the office, where Frank sleeps and the game saves (4.3.2); the verbs mark Frank as stopped or smoking, not as loitering (1.1.7); sit, smoke and read work at their places; a letter or paper Frank holds opens on screen with its words (6.10).
 Routes: P S R.
 
 ### C2b The Hook's sound
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.5.3 5.5.4 5.5.7 SND-TV-WALLS SND-KEYSCENE-PASS 2.1.6 SND-34 SND-35 8.4.1.
-Reads: blueprint/SOUND-PLAN.md; the played key scenes; data/sounds.json.
+Reads: blueprint/SOUND-PLAN.md; the played key scenes; data/sounds.json, timetables.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): SOUND-CLOUD-WEEK production/cloud-week/sound/make_sound.py, production/cloud-week/sound/sndlib.py, production/cloud-week/sound/check_sound.py, production/cloud-week/sound/manifest.json, production/cloud-week/sound/NOTES.md, production/cloud-week/sound/BRIEF.md; ACOUSTICS-CORE ledger/Assets/Scripts/Core/Acoustics.cs.
 Proves: S01's sounds.
-Finish: every loop and timed sound of the Hook heard by mix(); a television murmurs through lived-in walls at night; every cue the played key scenes name is in sounds.json with its file or marked owed.
+Finish: every loop and timed sound of the Hook heard by mix(); a television murmurs through lived-in walls at night; crossing a door changes the room reverb's wet level over at least 0.5 s with no audible jump (5.5.4, SND-16); during a spoken line the bed is at least 6 dB under the voice (5.5.7, SND-24); with the sound-shown assist on, each of the four cues (Frank's loud noise, a street gone quiet, a shout, a car heard) shows its word at the screen's edge and none shows with the assist off (8.4.1, SND-26); every cue the played key scenes name is in sounds.json with its file or marked owed. The ferry horn sounds at each departure in timetables.json and at no other minute (2.1.6). A line's date, weekday and weeks or days to Christmas equal the clock's on every seeded day, and no line is typed with a date (2.1.6).
 Routes: H N P.
 
 ### C2c The radio station
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.7.1 FIT-P09 2.4.5 SND-28.
-Reads: 5.5.7; data/sounds.json, light-weather.json; build/pc/MEDIA.json.
+Reads: 5.5.7; data/sounds.json, light-weather.json, timetables.json; build/pc/MEDIA.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): SOUND-CLOUD-WEEK production/cloud-week/sound/make_sound.py, production/cloud-week/sound/sndlib.py, production/cloud-week/sound/check_sound.py, production/cloud-week/sound/manifest.json, production/cloud-week/sound/NOTES.md, production/cloud-week/sound/BRIEF.md.
 Proves: the station's hours.
-Finish: the station heard by mix() on the caff's and the office's sets; the weather bulletin matches the seeded day; every item through the small-speaker filter; an owed item is silence for its length.
+Finish: the station heard by mix() on the caff's and the office's sets; over 30 seeded days, every bulletin's words for today and tomorrow equal that day's drawn weather in the weather log (pass: no difference; a bright spell is read when the seed draws one); every item through the small-speaker filter; the music count is 10 to 12 music briefs and recipes in data, each carrying its tool and licence line, with files owed counting as present; the content check finds no real band, brand, drink or gambling word in any item; no score plays in stage 1; no music station plays in the cab, and music is heard only where it plays in the world (5.7.1, FIT-P09, SND-28); an owed item is silence for its length. Every {to} and {from} in a dedication resolves to an adult in the people records; each bulletin names the next departures in timetables.json and the Sunday line equals ferry.sun; the sea line matches its table row for the day's drawn type (2.4.5).
 Routes: H P S.
 
 ### C3 The act menu
-2.1; 1.2 to 1.8 h; first, Fable.
-Builds: L1 RT2-03 2.14.1 3.2.6 3.6.6 3.6.7 3.6.8 RT-14 8.8 10.11 R01 R20 R21 R22 ai-brain/BRAIN-SWITCH.md verb:talk-ask verb:talk-agree verb:talk-refuse verb:talk-offer verb:talk-threaten verb:talk-promise verb:talk-claim verb:talk-smalltalk verb:talk-leave.
-Reads: 6.7 3.6.1; FOUNDATION B.5; data/line-situations.json, lines/frank.json.
+2.0; 1.2 to 1.8 h; first, Fable.
+Builds: L1 RT2-03 2.14.1 3.2.6 3.6.6 3.6.7 3.6.8 RT-14 8.8 10.11 R01 R20 R21 R22 ai-brain/BRAIN-SWITCH.md verb:talk-ask verb:talk-agree verb:talk-refuse verb:talk-offer verb:talk-threaten verb:talk-promise verb:talk-claim verb:talk-smalltalk verb:talk-leave verb:talk-insult.
+Reads: 6.7 3.6.1; FOUNDATION B.5; data/line-situations.json, lines/frank.json; production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): C3-INTENT-ROUTER ledger/Assets/Scripts/Core/IntentRouter.cs, ledger/Assets/Scripts/Core/RouterExamples.cs, ledger/Assets/Scripts/Core/ResponseValidator.cs, ledger/Assets/Resources/router-examples.json; C3-ROUTER-TEST production/research/conversation-model-capability/PAID-ROUTER-TEST.md; C3-CONTENT-GUARD ledger/Assets/Scripts/Core/ContentRule.cs, ledger/Assets/Scripts/Core/ContentWords.cs, ledger/Assets/Scripts/Core/AiNotice.cs, tools/content-gate.py, data/content-words.json; C3-BRAIN-HARNESS production/lane/blueprint/ai-brain/brain_harness.py, production/lane/blueprint/ai-brain/rerun-2026-12/rerun_harness.py, production/lane/blueprint/ai-brain/rerun-2026-12/PLAN.md.
 Proves: S01's talk lines.
-Finish: S01's talk by keys, by pad and typed; all ten talk acts on the menu with a named person; a typed line is at most one act, and one matching no suggested line is none; the AI notice once before the first talk; every act a deed.
+Finish: S01's talk by keys, by pad and typed; all ten talk acts on the menu with a named person; a typed line is read into at most one of RT-14's ten acts and answered in character, and two conflicting acts are answered as not understood; on the labelled set typed-talk/RT14-SET-2026-11-21.jsonl (300 lines, 67 hard) the reader's act matches the label or an allowed alternative on at least 95% of lines and 90% of hard lines, and every amount is read exactly (RT-14, R20, 6.7); the AI notice once before the first talk; the runtime content guard screens every suggested and typed line by meaning before it is heard (8.8, R21); every act a deed.
 Routes: P S R. Records: the deed record's first fields; save bump.
 
 ### C4 The Ledger
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: S01 6.2.1 6.2.2 6.2.3 7.1 INV-19 TP-03.6 R08.
-Reads: 6.1.1 6.1.2 R22; data/ledger-texts.json.
+Reads: 6.1.1 6.1.2 6.2.4 R22; data/ledger-texts.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): C4-S01-DRIVERS test/drivers/S01/walk.mjs, test/drivers/S01/to-sheila.mjs; LEDGER-GAME-CODE src/ledger.js, src/ledger_screen.js, src/game/ledgerx.js, src/money.js, src/game/pieces/money.js.
 Proves: S01 whole.
-Finish: S01 whole twice; the Ledger's four pages; every line traces to a deed Frank saw, heard or was told, the cause said; the Money page in shape only. The Ledger-line trace counts from here. From C5 (LOOK-FIRST-1): AX-11's pass over the cues C1 to C4 add (the high-contrast edge on the crowd, the act menu, the Ledger's pages), a fresh reviewer naming each; street to shop settles within 4.5 s into each shop interior C1 to C4 add, and none of those interiors shows a black frame.
+Finish: S01 whole twice; the 7.1 bar log runs on every run from New game and holds S01's opening bars (control within 1.5 minutes, the ferry shot skippable, no 60 s without a choice or control, the AI notice once before the first talk); the Ledger's four stage 1 pages (Open, People, Day book and Money in words; 6.2's stage line), with Money in words in shape only (6.2.4); every line traces to a deed Frank saw, heard, or did, or was told of, the cause said. The Ledger-line trace counts from here. From C5 (LOOK-FIRST-1): AX-11's pass over the cues C1 to C4 add (the high-contrast edge on the crowd, the act menu, the Ledger's pages), a fresh reviewer naming each; street to shop settles within 4.5 s into each shop interior C1 to C4 add, and none of those interiors shows a black frame.
 Routes: P S R.
 
 ### C7b The rest of the Hook and its traffic
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 4.1.2 4.1.3 GD-01 FIT-G1 4.2.2 4.3.6 4.5.1 1.2.5.
-Reads: 4.1.1 4.1.5 4.2.1; data/map.json, vehicles.json.
+Builds: 4.1.2 4.1.3 GD-01 FIT-G1 4.2.2 4.3.6 4.5.1 1.2.5 1.2.6.
+Reads: 4.1.1 4.1.5 4.2.1; data/map.json (its road graph; crossing lengths recomputed from it at C7b), vehicles.json, data/line-situations.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): C7-TRAFFIC-MODEL tools/lane/traffic/traffic_model.py, tools/lane/traffic/rates.json, tools/lane/traffic/cars.json, tools/lane/traffic/lanes.json, tools/lane/traffic/make_goldens.py, tools/lane/traffic/test_traffic_model.py, tools/lane/traffic/goldens/G1-free-road.csv, tools/lane/traffic/goldens/G8-blocked-rush.csv, production/lane/TRAFFIC-STAGE1-REFERENCE-MODEL-2026-11-18.md; C7-QR-TRAFFIC production/lane/blueprint/quay-run/source/src/traffic.js, production/lane/blueprint/quay-run/source/src/signals.js; C7-TRAFFIC-CORE ledger/Assets/Scripts/Core/Traffic.cs.
 Proves: S02's way to the chapel.
-Finish: the way from the office to the chapel driven among traffic; the travel time across the map as GD-01 sets it; other drivers always brake for people.
+Finish: the way from the office to the chapel driven among traffic; the crossings timed against GD-01's provisional bands (ferry landing to the north road: 60 to 100 s by car, 3 to 5 real minutes on foot, BLUEPRINT-04 GD-01); other drivers always brake for people; the car tail whole by pad: a target car held at two junctions is a doubt and at three is made, on G12's car line.
 Routes: H P S.
 
 ### C8 Fares by landmark
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.2.7 GV-03 CS-32 1.6.3 2.7.1 2.7.2 2.7.7 FIT-G8 3.2.2 3.4.1 FIT-G7 5.8.3 6.2.4 6.9 RT2-20 D26 INV-02 INV-06 INV-12 G20 R10 data/paper-map.svg verb:horn verb:take verb:give verb:buy DRV-REP.
-Reads: 1.2.1 3.4.3 6.2.1; data/fares.json, places.json.
-Proves: S02's fare.
-Finish: the fare taken by landmark, driven, paid and booked; money changes only by recorded flows, each with a source deed; the Money page says it in words (6.2.4). The money invariant counts from here.
+Reads: 1.2.1 3.4.3 6.2.1; data/fares.json, places.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): C8-FARES-CODE src/fares.js, src/game/fares.js, src/money.js, data/lines/directions.json, production/lane/writing/stage1/drafts/routes-stage1.json; C8-ECONOMY-RUN production/lane/blueprint/economy/economy_run.py, production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md, production/lane/blueprint/economy/PRICES-WAGES-1990.md, production/lane/blueprint/economy/pass-2026-12/economy_pass.py, production/lane/blueprint/economy/pass-2026-12/money-figures.json, production/lane/blueprint/economy/pass-2026-12/run_checks.py.
+Proves: the fare of the stage-1 story the advisor names (no story named yet; the lane proposes none).
+Finish: the fare taken by landmark, driven, paid and booked; every fare prices inside the £2.50 to £3.50 band (his ruling of 24 Nov; to carry the band, the builder changes data/fares.json rules.pay); money changes only by recorded flows, each with a source deed; the Money page says it in words (6.2.4). The money invariant counts from here.
 Routes: H P S R. Records: cash as a thing and money flows (R10); save bump.
 
 ### C8b The radio set and the telephone
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
 Builds: 3.4.3 INV-13 SND-PHONE SND-29.
-Reads: 3.4.1 5.5.7; data/sounds.json.
+Reads: 3.4.1 5.5.7; data/sounds.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): SOUND-CLOUD-WEEK production/cloud-week/sound/make_sound.py, production/cloud-week/sound/sndlib.py, production/cloud-week/sound/check_sound.py, production/cloud-week/sound/manifest.json, production/cloud-week/sound/NOTES.md, production/cloud-week/sound/BRIEF.md; ACOUSTICS-CORE ledger/Assets/Scripts/Core/Acoustics.cs; PHONES-CORE ledger/Assets/Scripts/Core/Phones.cs.
 Proves: S02's radio calls.
-Finish: each call opens with squelch on a band-limited voice; reception worsens where the data marks; the hiss stops with the set off; the telephone's voice heard at a booking.
+Finish: each call opens with squelch on a band-limited voice; reception worsens where the data marks; the hiss stops with the set off.
 Routes: H P S.
 
 ### C9 The watch, the clocks and dusk
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
-Builds: S02 4.7 6.1.5 INV-29.
-Reads: 7.13 CLK-06 5.4.1.
-Proves: S02 whole.
-Finish: S02 whole twice; the watch and every clock agree with the game clock; dusk falls at its data hour; no greeting names the wrong time of day.
+Builds: 4.7 6.1.5 INV-29.
+Reads: 7.13 CLK-06 5.4.1; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-LIGHT-WEATHER data/light-weather.json, src/render/look.js; J32-WATCH-TIME src/game/ledgerx.js, src/game/pieces/life.js, src/talk_lines.js; J32-TIMED-LINES data/lines/shared-street.json, data/lines/shared-street-2.json; J32-SOUNDS-BELL data/sounds.json.
+Proves: S02's watch, the clocks, dusk and the greeting lines.
+Finish: the watch and every clock agree with the game clock; dusk falls at its data hour; no greeting names the wrong time of day.
 Routes: H P S R.
 
 ### C10 Ron's ask
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: L7 1.2.8 1.7.1 1.7.4 2.9.1 3.5.6 3.5.7 GD-08 3.6.5 7.11 G10 G22 R17 verb:wait verb:order 3.1.7.
-Reads: 3.6.6 3.6.7; data/jobs/envelope_landing.json.
+Builds: L7 1.2.8 1.7.1 1.7.4 2.9.1 3.5.6 3.5.7 GD-08 3.6.5 7.11 G10 G22 R17 verb:wait verb:order 3.1.7 (stage 1 rules 3 to 5 and 14 over the cards built so far in the stage only; the whole card-pool lint waits on the story lane's Routes and Second fallback fields).
+Reads: 3.6.6 3.6.7; data/jobs/envelope_landing.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-WAIT-ENGINE ledger/Assets/Scripts/Core/Waiting.cs, ue-probe/Source/LedgerProbe/Public/Waiting.h, ue-probe/perception-golden/; J32-ASK-ENGINE ledger/Assets/Scripts/Core/Arrangement.cs, ledger/Assets/Scripts/Core/TheLanding.cs, ue-probe/Source/LedgerProbe/Public/Arrangement.h, tools/lane/one-sim/wasm/one_sim.cpp, tools/lane/one-sim/BRIDGE.md, ue-probe/perception-golden/; J32-GAME-ASK-GETREADY src/game/outfit.js; J32-GAME-CREW src/game/crew.js, src/game/pieces/crew.js; J32-TALK-DECISION src/talk.js; J32-GAME-JOBS src/game/pieces/jobs.js, src/game/jobsx.js.
 Proves: S04's ask.
 Finish: Ron's ask reaches Frank on the first night; yes, no and away each leave a state the world keeps; a decision is asked twice; the wait key passes time and stops at any card's window.
 Routes: all.
 
 ### C11 The coat and the drawer
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: S04 L2 1.1.4 CS-16 1.4.4 1.6.6 1.6.9 1.6.10 INV-27 G11 G13 verb:put verb:carry verb:coat G18.
-Reads: FOUNDATION B.1; 2.9.1 3.5.7; data/tools/.
-Proves: S04 whole.
-Finish: S04 whole on each answer twice; the coat, the drawer and the two things each in one place with an owner, moved only by a seen act.
+Builds: S04 S02 L2 1.1.4 CS-16 1.4.4 1.6.6 1.6.9 1.6.10 INV-27 G11 G13 verb:put verb:carry verb:coat G18.
+Reads: FOUNDATION B.1; 2.9.1 3.5.7; data/tune.json, data/places.json, data/map.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-GAME-ASK-GETREADY src/game/outfit.js; J32-GAME-DRAWER src/game/crime.js, src/game/outfit.js, src/game/ledgerx.js; J32-CORE-COAT ledger/Assets/Scripts/Core/Coat.cs.
+Proves: S04 whole; S02 whole.
+Finish: S04 whole on each answer twice; S02 whole twice; the coat, the drawer and the two things each in one place with an owner, moved only by a seen act.
 Routes: all. Records: things with owners (G13); save bump.
 
 ### C12 One owner per fact
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
 Builds: 9.3 TP-02.3 TP-02.R R15.
-Reads: TECH-PLAN 2; build/CODEBASE-MAP.md.
+Reads: TECH-PLAN 2; build/CODEBASE-MAP.md, src/game/sim/; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-ONESIM-BRIDGE production/lane/ONE-SHOT-SIM-DIFFERENCES.md, tools/lane/one-sim/BRIDGE.md, tools/lane/one-sim/DIFFERENCES.md, tools/lane/one-sim/wasm/one-sim-bridge.mjs, tools/lane/one-sim/wasm/checks.mjs, tools/lane/one-sim/wasm/breaker.mjs, tools/lane/one-sim/wasm/test_one_sim.mjs, tools/lane/one-sim/wasm/selftest.mjs, tools/lane/one-sim/wasm/breaks.py, tools/lane/one-sim/differences/measure.mjs; J32-SIMWASM tools/lane/simwasm/export_golden.py, tools/lane/simwasm/harness.mjs, tools/lane/simwasm/README.md, tools/lane/one-sim/reference/compare_sources.py; J32-FOUNDATION-OWNER production/lane/blueprint/foundation/FOUNDATION.md.
 Proves: no story.
-Finish: the bridge names the one owner of each fact; the double police owner gone; the goldens unchanged; the same week twice.
+Finish: the bridge names the one owner of each fact; the double police owner gone; the goldens unchanged (rerun A2's O3 test/oracles/A2/o3-town-goldens.mjs, run by the verifier in its scratch tree, which holds the town's files and the C# table byte for byte and runs one-sim's own checks against the C# rows); the same week twice; R15's clash check over the data rows now in the tree (routines against job windows); the card-pool checks come with the cards' data home.
 Routes: none.
 
 ### C13 The constable
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 2.6.1 2.6.2 FIT-G5 INV-04 G03 G15 G16 R13 verb:manners.
-Reads: G12 2.2.3 R01; data/police.json.
+Reads: G12 2.2.3 R01; data/police.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-NEW-STORIES production/lane/build-plan/NEW-STORIES.md; J32-SIGNATURE-MOMENTS production/lane/blueprint/hype/SIGNATURE-MOMENTS.md; J32-WAIT-ENGINE ledger/Assets/Scripts/Core/Waiting.cs, ue-probe/Source/LedgerProbe/Public/Waiting.h, ue-probe/perception-golden/; J32-GAME-DRAWER src/game/crime.js, src/game/outfit.js, src/game/ledgerx.js; J32-ONESIM-BRIDGE production/lane/ONE-SHOT-SIM-DIFFERENCES.md, tools/lane/one-sim/BRIDGE.md, tools/lane/one-sim/DIFFERENCES.md, tools/lane/one-sim/wasm/one-sim-bridge.mjs, tools/lane/one-sim/wasm/checks.mjs, tools/lane/one-sim/wasm/breaker.mjs, tools/lane/one-sim/wasm/test_one_sim.mjs, tools/lane/one-sim/wasm/selftest.mjs, tools/lane/one-sim/wasm/breaks.py, tools/lane/one-sim/differences/measure.mjs; J32-GAME-LAW src/game/law.js, src/game/pieces/law.js, src/game/foot.js, src/police.js; J32-POLICE-CORE ledger/Assets/Scripts/Core/PoliceFile.cs, ledger/Assets/Scripts/Core/Custody.cs, ue-probe/Source/LedgerProbe/Public/PoliceFile.h, ledger/Assets/Scripts/Core/Perception.cs, ledger/Assets/Scripts/Core/Sighting.cs, ue-probe/perception-golden/; J32-WATCH2-TEST tools/lane/prototype/project/test/watch2.mjs; J32-POLICE-DATA data/police.json.
 Proves: N05 branch 1.
-Finish: the constable walks his beat by routine, challenges on what he saw and weighs the claim; Frank is searched and loses the envelope; a lead opens.
+Finish: the constable walks his beat by routine, challenges on what he saw and weighs the claim; the beat's gaps pass against the chosen sight rule, which the builder records as door_in_sight_m 10 in data/police.json beat_constable (Mickey's door in sight within 10 m of Quay Street's foot on the quay road; at 6 m the gap is 122 s against 120): Mickey's door 240 s single, 120 s with the second constable; the yards' lane and the landing 450 s single, 240 s with the second constable; Frank is searched and loses the envelope; a lead opens.
 Routes: all.
 
 ### C14 Chase and search
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 1.5.1 1.5.2 1.5.4 RT2-22 FIT-F03 DP5-C01 DP5-C02 DP5-C03 D22 verb:flee verb:chase verb:yield.
-Reads: 2.6.1 2.6.2; data/police.json, tune.json.
+Reads: 2.6.1 2.6.2; data/police.json, tune.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-NEW-STORIES production/lane/build-plan/NEW-STORIES.md; J32-ONESIM-BRIDGE production/lane/ONE-SHOT-SIM-DIFFERENCES.md, tools/lane/one-sim/BRIDGE.md, tools/lane/one-sim/DIFFERENCES.md, tools/lane/one-sim/wasm/one-sim-bridge.mjs, tools/lane/one-sim/wasm/checks.mjs, tools/lane/one-sim/wasm/breaker.mjs, tools/lane/one-sim/wasm/test_one_sim.mjs, tools/lane/one-sim/wasm/selftest.mjs, tools/lane/one-sim/wasm/breaks.py, tools/lane/one-sim/differences/measure.mjs; J32-GAME-LAW src/game/law.js, src/game/pieces/law.js, src/game/foot.js, src/police.js; J32-POLICE-CORE ledger/Assets/Scripts/Core/PoliceFile.cs, ledger/Assets/Scripts/Core/Custody.cs, ue-probe/Source/LedgerProbe/Public/PoliceFile.h, ledger/Assets/Scripts/Core/Perception.cs, ledger/Assets/Scripts/Core/Sighting.cs, ue-probe/perception-golden/; J32-WATCH2-TEST tools/lane/prototype/project/test/watch2.mjs; J32-MAP-ROUTES data/map.json; J32-POLICE-DATA data/police.json.
 Proves: N05 branch 2.
-Finish: Frank runs and is caught; the constable keeps to the street graph at his own pace and searches where he last saw Frank; control back within 2 real minutes.
+Finish: Frank runs and is caught; the constable keeps to the street graph at his own pace and searches where he last saw Frank; where the catch ends in custody, time in custody passes as skipped time, under 2 real minutes of play (data/police.json custody; play_real_s_at_most 120).
 Routes: all.
 
 ### C15 Fail forward
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: L6 WI-P03 7.9 R09 R19 7.18 verb:boot 7.10.
-Reads: 7.11 6.2.1 R08.
-Proves: N05 branch 6; its constable branches whole.
+Reads: 7.11 6.2.1 R08; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-NEW-STORIES production/lane/build-plan/NEW-STORIES.md; J32-FAIL-FORWARD-AUDIT production/lane/helper/experience/FAIL-FORWARD-AUDIT-2026-11-29.md, production/lane/helper/check-3/CHECK3-EXPERIENCE-2026-11-29.md; J32-GAME-ASSISTS src/game/feel.js; J32-OPEN-LEDGER src/ledger.js, src/ledger_screen.js, src/game/ledgerx.js.
+Proves: N05 branches 1 and 2 whole (the constable branches, with the fail-forward lines, leads and Open lines); branch 6 is proved at C32 (the missed meeting), where Sheila's message is built (3.5.8; ONE-SHOT S09's message).
 Finish: each failure costs something said in words and opens a person, a route or a lead within a game day, written in Open; nothing ends; by the clumsy bot, then keys.
 Routes: all.
 
 ### C16 The yard, the lanes and the landing
 1.7; 0.9 to 1.4 h; volume, Fable or Opus.
 Builds: S05 1.1.8 1.6.7 3.5.1 4.3.4 GD-03 CLK-04 7.17 INV-17 G14 G25 GV5 SM-08 verb:vault verb:drop verb:give-thing.
-Reads: 2.6.1 1.4.1 1.4.2 2.2.3; data/jobs/envelope_landing.json.
+Reads: 2.6.1 1.4.1 1.4.2 2.2.3; data/jobs/envelope_landing.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-SIGNATURE-MOMENTS production/lane/blueprint/hype/SIGNATURE-MOMENTS.md; J32-WAIT-ENGINE ledger/Assets/Scripts/Core/Waiting.cs, ue-probe/Source/LedgerProbe/Public/Waiting.h, ue-probe/perception-golden/; J32-ASK-ENGINE ledger/Assets/Scripts/Core/Arrangement.cs, ledger/Assets/Scripts/Core/TheLanding.cs, ue-probe/Source/LedgerProbe/Public/Arrangement.h, tools/lane/one-sim/wasm/one_sim.cpp, tools/lane/one-sim/BRIDGE.md, ue-probe/perception-golden/; J32-GAME-ASK-GETREADY src/game/outfit.js; J32-GAME-JOBS src/game/pieces/jobs.js, src/game/jobsx.js; J32-GAME-DRAWER src/game/crime.js, src/game/outfit.js, src/game/ledgerx.js; J32-GAME-LAW src/game/law.js, src/game/pieces/law.js, src/game/foot.js, src/police.js; J32-WATCH2-TEST tools/lane/prototype/project/test/watch2.mjs; J32-MAP-ROUTES data/map.json; J32-POLICE-DATA data/police.json; J32-GAME-CARRY src/game/carry.js; J32-LOOK-FIRST-1 production/lane/build-plan/LOOK-FIRST-1.md.
 Proves: S05, SM-08.
-Finish: S05 whole by each way twice; SM-08 on at least 9 of 10 seeds. From C7 (LOOK-FIRST-1): the yard, the lane behind the warehouses and the landing readable at night along S05's dark way, the 5 m disc round Frank above 0.05.
+Finish: S05 whole by each way twice, with the hand-over leaving the envelope empty and adding nothing to the tin (2.9.1; ECONOMY-PASS-2026-12 4b; S05's old "the cut comes back" reads as the empty envelope coming back); SM-08 on at least 9 of 10 seeds. From C7 (LOOK-FIRST-1): the yard, the lane behind the warehouses and the landing readable at night along S05's dark way, the 5 m disc round Frank above 0.05.
 Routes: all.
 
 ### C17 The debt book
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: L4 WI-P09 2.8.1 2.8.2 RT-07 3.5.2 4.3.5 INV-18 G04 R14 economy/ECONOMY-DESIGN-2026-11-26.md economy/PRICES-WAGES-1990.md verb:knock.
-Reads: FOUNDATION B.8; R10; data/jobs/, ledger-texts.json, obligations.json.
+Reads: FOUNDATION B.8; R10; data/jobs/, ledger-texts.json, obligations.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-GAME-JOBS src/game/pieces/jobs.js, src/game/jobsx.js; J32-OPEN-LEDGER src/ledger.js, src/ledger_screen.js, src/game/ledgerx.js; J32-GAME-BOOK src/game/book.js; J32-CORE-DEBTS ledger/Assets/Scripts/Core/Debts.cs; J32-ECONOMY-PASS production/lane/blueprint/economy/ECONOMY-PASS-2026-12.md, production/lane/blueprint/economy/pass-2026-12/economy_pass.py, production/lane/blueprint/economy/pass-2026-12/money-figures.json, production/lane/blueprint/economy/pass-2026-12/figures-table.md; J32-OBLIGATIONS-DATA data/obligations.json, production/lane/blueprint/data/obligations.json.
 Proves: S03's debt lines.
-Finish: the debt book reads as written; each debt an obligation between named people, changed only by a stated act; prices from each business's own board in data.
+Finish: the debt book reads as written; each debt an obligation between named people, changed only by a stated act or a party's condition (FOUNDATION B.8 line 434; R14); prices from each business's own board are stage 2 (G20, RANKING line 79; ECONOMY-PASS-2026-12 line 76).
 Routes: H P S R. Records: the ledger of obligations (G04); save bump.
 
 ### C18 Fronting up
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: S03 1.4.7 1.6.4 2.5.3 G08 GV1.
-Reads: FOUNDATION B.2; 2.8.1 2.8.2 3.5.2; data/ties.json.
+Reads: FOUNDATION B.2; 2.8.1 2.8.2 3.5.2; data/ties.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-NEW-STORIES production/lane/build-plan/NEW-STORIES.md; J32-GAME-LAW src/game/law.js, src/game/pieces/law.js, src/game/foot.js, src/police.js; J32-GAME-BOOK src/game/book.js; J32-CORE-DEBTS ledger/Assets/Scripts/Core/Debts.cs; J32-CORE-REACTION ledger/Assets/Scripts/Core/Reaction.cs.
 Proves: S03 whole.
-Finish: S03 whole on its three branches twice; who gathers and who steps in comes from the ties.
+Finish: S03 whole on its three branches twice; the tie rows carry kinds, strength and compat (G08's build shape), including the debtors' ties S03 reads (G08 line 98: stage 1 (S03 debtors' ties)); S03 reads the five debtors' rows in data/ties.json (Darren Milner, Wayne Harrison, Lee Drewery, Julie Kettlewell, Dennis Iveson) only as fixed rows by kind, not formed in play, each carrying kind, sub, strength and compat (G08 build shape line 98; M5-15 line 287: rows by kind and by hiring, not forming); after the shove near people look and one gathers and drifts back (S03; 2.5.3); only the step-in and pull-apart proof moves to C25, where S08's fight first plays (G08 follow-up line 97: stage 1 (S08)).
 Routes: H P S R. Records: ties (G08); save bump.
 
 ### C19 It comes back
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 2.2.1 2.3.1 2.4.1 2.4.3 2.4.4 5.2.6 6.1.3 D04 G01 G02 G07 G26 R02 R06.
-Reads: FOUNDATION B.3, B.5; G12; data/people/, routines.json, label-table.json.
+Reads: FOUNDATION B.3, B.5; G12; data/people/, routines.json, label-table.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-SIGNATURE-MOMENTS production/lane/blueprint/hype/SIGNATURE-MOMENTS.md; J32-ONESIM-BRIDGE production/lane/ONE-SHOT-SIM-DIFFERENCES.md, tools/lane/one-sim/BRIDGE.md, tools/lane/one-sim/DIFFERENCES.md, tools/lane/one-sim/wasm/one-sim-bridge.mjs, tools/lane/one-sim/wasm/checks.mjs, tools/lane/one-sim/wasm/breaker.mjs, tools/lane/one-sim/wasm/test_one_sim.mjs, tools/lane/one-sim/wasm/selftest.mjs, tools/lane/one-sim/wasm/breaks.py, tools/lane/one-sim/differences/measure.mjs; J32-GAME-GOSSIP src/gossip.js, src/seeing.js, src/ledger.js, src/events.js; J32-CORE-GOSSIP ledger/Assets/Scripts/Core/Gossip.cs, ledger/Assets/Scripts/Core/DeedTalk.cs, ledger/Assets/Scripts/Core/Suspecting.cs, ledger/Assets/Scripts/Core/MemoryStore.cs, ledger/Assets/Scripts/Core/MemoryRetrieval.cs, ledger/Assets/Scripts/Core/TownRounds.cs, ue-probe/Source/LedgerProbe/Public/Gossip.h, ue-probe/Source/LedgerProbe/Public/GossipFuzz.h, ue-probe/Source/LedgerProbe/Public/Suspecting.h, ue-probe/Source/LedgerProbe/Public/MemoryStore.h, ue-probe/Source/LedgerProbe/Public/Telling.h, ue-probe/Source/LedgerProbe/Public/TownRounds.h, ue-probe/perception-golden/; J32-PROTO-RESULTS tools/lane/prototype/published/results/gossip_before.json, tools/lane/prototype/published/results/gossip_after.json, tools/lane/prototype/published/results/arrivals.json, tools/lane/prototype/published/results/nights.json; J32-RUMOUR-RESEARCH production/research/rumour-propagation/SUMMARY.md, production/research/rumour-propagation/DELIVERY.md, game-design/rumour-reach-2026-09-23.md, game-design/rumour-reach-quay-2026-09-23.md; J32-BUILD-TIES production/lane/blueprint/data/tools/wave2/build_ties.py.
 Proves: S06's coming-back lines.
 Finish: news travels only where routines cross; a told version is weaker than the seen one; each person reads Frank from the deeds he holds; what Frank did comes back to his face.
 Routes: H P S R. Records: the memory store with its seven slots, and the town's reading per person (G26); save bump.
@@ -492,14 +507,14 @@ Routes: H P S R. Records: the memory store with its seven slots, and the town's 
 ### C20 The count and the wash
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: S06 N01 2.7.3 RT-17 SM-04 verb:enter 2.11.4 6.2.7.
-Reads: 6.2.4 2.7.1 2.7.2 2.7.7 R10.
+Reads: 6.2.4 2.7.1 2.7.2 2.7.7 R10; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): J32-STORY-DRIVERS tools/lane/prototype/project/test/stories/S02.mjs, tools/lane/prototype/project/test/stories/S03.mjs, tools/lane/prototype/project/test/stories/S04.mjs, tools/lane/prototype/project/test/stories/S05.mjs, tools/lane/prototype/project/test/stories/S06.mjs, tools/lane/prototype/project/test/stories/play.mjs; J32-ONESHOT-STORIES production/lane/ONE-SHOT-PROMPT.md; J32-NEW-STORIES production/lane/build-plan/NEW-STORIES.md; J32-SIGNATURE-MOMENTS production/lane/blueprint/hype/SIGNATURE-MOMENTS.md; J32-GAME-ASK-GETREADY src/game/outfit.js; J32-GAME-CREW src/game/crew.js, src/game/pieces/crew.js; J32-ONESIM-BRIDGE production/lane/ONE-SHOT-SIM-DIFFERENCES.md, tools/lane/one-sim/BRIDGE.md, tools/lane/one-sim/DIFFERENCES.md, tools/lane/one-sim/wasm/one-sim-bridge.mjs, tools/lane/one-sim/wasm/checks.mjs, tools/lane/one-sim/wasm/breaker.mjs, tools/lane/one-sim/wasm/test_one_sim.mjs, tools/lane/one-sim/wasm/selftest.mjs, tools/lane/one-sim/wasm/breaks.py, tools/lane/one-sim/differences/measure.mjs; J32-OPEN-LEDGER src/ledger.js, src/ledger_screen.js, src/game/ledgerx.js; J32-GAME-CARRY src/game/carry.js; J32-ECONOMY-PASS production/lane/blueprint/economy/ECONOMY-PASS-2026-12.md, production/lane/blueprint/economy/pass-2026-12/economy_pass.py, production/lane/blueprint/economy/pass-2026-12/money-figures.json, production/lane/blueprint/economy/pass-2026-12/figures-table.md; J32-GAME-COUNT src/game/count.js, src/game/pieces/money.js, src/money.js, src/game/econ.js; J32-GAME-ENTER src/player.js.
 Proves: N01, S06, SM-04; N05 branch 4.
-Finish: N01's four branches and S06 whole twice; the count under one real minute; tin and book move by the sum Sheila spoke; the Money page in three lines; SM-04 on 9 of 10 seeds, something coming back in the first 30 real minutes.
+Finish: N01's four branches and S06 whole twice; the count under one real minute; tin and book move by the sum Sheila spoke (2.7.3: £10 a day plus 40% of the drivers' fares and 80% of Frank's own since the last count; S06's old "80% of the fares" reads with this); the Money page in three lines; SM-04 on at least 9 of 10 seeds, with something coming back in the first 30 real minutes in every seed counted as a pass (FINISH-1 items 3 and 4). The oracle states which pushed-wash case its seed reaches.
 Routes: H P S R.
 
 ### C21 Every act on suggested lines
 1.7; 0.9 to 1.4 h; volume, Fable or Opus.
-Builds: verb:talk-insult.
+Builds: none.
 Reads: RT-14 3.6.6; data/lines/frank.json.
 Proves: N02's acts by keys.
 Finish: every remaining stage 1 act reachable from suggested lines wherever it fits; no outcome needs a typed line.
@@ -507,32 +522,34 @@ Routes: P S R.
 
 ### C22 Every act by pad and typed
 1.7; 0.9 to 1.4 h; volume, Fable or Opus.
-Builds: N02 L8.
-Reads: R20 3.6.8; data/verbs.json.
+Builds: N02 L8 3.4.2.
+Reads: R20 3.6.8; data/verbs.json, data/fares.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): RT14-SET production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl, production/lane/design-proof/typed-talk/README.md, production/lane/design-proof/typed-talk/agreement-2026-11-21.json.
 Proves: N02 whole.
-Finish: every core verb once by pad alone, sums and third persons included; the typed path reads every act as at most one act.
+Finish: N02 whole: its six steps and seven acts once by pad alone (offer with a sum, rumour with a third person, promise, claim, lie, threat and bluff), step 5's parcel under the coat and lie to the constable included (3.4.2 moved from C23 to C22), then the same by keyboard, with sums and third persons included; the typed path reads every act as at most one act (R20).
+Sweep (C22 item 2, advisor's answer): the full core-verb pad sweep is not proved here; it is proved at C34. R20's typed path is proved here, in the Finish above.
 Routes: S R.
 
 ### C23 The day shift
 1.7; 0.9 to 1.4 h; volume, Fable or Opus.
-Builds: S07 1.2.11 RT2-19 3.4.2 FIT-F20 CLK-02 7.14 INV-25 verb:ring.
-Reads: 3.4.1 1.2.7 1.5.2; data/fares.json.
+Builds: S07 1.2.11 RT2-19 FIT-F20 CLK-02 7.14 INV-25 verb:ring.
+Reads: 3.4.1 1.2.7 1.5.2; data/fares.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PHONES-CS ledger/Assets/Scripts/Core/Phones.cs; PROTO-WORK tools/lane/prototype/project/test/game/work.mjs.
 Proves: S07.
-Finish: S07 whole twice: fares with something going on, the runner, the horn, ringing the office.
+Finish: S07 whole twice: fares with something going on (every fare after the first carries one wrinkle: FIT-F20 and data/fares.json; S07's old "about half" is replaced), the runner, the horn; ringing the office: Frank rings 960 418 (data/places.json line 3300) from the phone box phone_landing (data/places.json lines 2049 to 2072: name "the phone box by the landing" line 2050, label "the Quay, by the landing" line 2062, landmark "the red box by the landing shelter" line 2063; the other two boxes are phone_parade line 2075 and phone_dock_gate line 2101), and whoever is there by schedule answers in a line (the RT2-19 row and the INV-25 row in COVERAGE-1.csv; RT2-19 light form, stage 1).
 Routes: H P S R.
 
 ### C24 Lee's £15 three ways
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: G05 R04.
-Reads: G25 G02 R09 2.8.1 3.5.6; data/jobs/debt_lee.json.
+Reads: G25 G02 R09 2.8.1 3.5.6; data/jobs/debt_lee.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): DEBTS-PIECE tools/lane/prototype/project/src/game/pieces/debts.js, tools/lane/prototype/project/test/cases/debts.json; HOOKS-CS ledger/Assets/Scripts/Core/Hooks.cs, ledger/Assets/Scripts/Core/Debts.cs.
 Proves: N03's talk and cunning routes.
-Finish: each route settles Lee's £15 and leaves its own traces; watchers read only what they could see.
+Finish: each of the two routes proved here, talk and cunning, moves Lee's £15, in part or whole as N03 allows, and leaves its own traces; watchers read only what they could see; the force route is proved at C26 (N03 whole).
+Before C24 opens (C24 item 2, advisor's answer): the story lane adds the hook fact and its holder rows (who holds it, strength, the lines) and updates data/jobs/debt_lee.json with the tagged collect keys (force; terms talker; the hook talker/cunning key; Ron collects ghost; Stathers pays schemer), the evening place for collect, and the leads[] entries.
 Routes: all.
 
 ### C25 The first fight in the town
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 1.3.5 1.3.9 1.4.8 1.6.14 4.3.8 5.9 AX-03 CS-10 CS-14 CS-15 G19 G32 R12 verb:break verb:throw verb:helpup 2.14.2 G17 WI-P01.
-Reads: 1.3.1 to 1.3.4 1.3.8 FIT-P18; data/tune.json.
+Reads: 1.3.1 to 1.3.4 1.3.8 FIT-P18; data/tune.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): COMBAT-SIM production/lane/blueprint/combat/SIM/combat_sim.py, production/lane/blueprint/combat/SIM/results.json, production/lane/blueprint/combat/SIM/results-print.txt; PROTO-CRIME-TESTS tools/lane/prototype/project/test/game/crime.mjs.
 Proves: S08's fight lines; N05 branch 3.
 Finish: bystanders look, gather and may step in; the fight lost costs hospital days, never money; control back within 60 real seconds of a beating.
 Routes: all.
@@ -540,39 +557,39 @@ Routes: all.
 ### C26 The named witness
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: S08 N03 CS-17 2.2.2 GV-06 R03 R07 RT2-10.
-Reads: 2.2.1 G12 2.5.3.
+Reads: 2.2.1 G12 2.5.3; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): SIGHTING-ID ledger/Assets/Scripts/Core/Perception.cs, ledger/Assets/Scripts/Core/Sighting.cs, ue-probe/Source/LedgerProbe/Public/Perception.h, ue-probe/Source/LedgerProbe/Public/Sighting.h, ue-probe/perception-golden/.
 Proves: S08 whole; N03's force route, then N03 whole.
 Finish: S08 whole twice, one branch leaving a named witness; recognition by relationship, never by distance and light alone.
 Routes: all.
 
 ### C27 Searching a downed man
-1.7; 0.9 to 1.4 h; first, Fable.
+1.6; 0.9 to 1.4 h; first, Fable.
 Builds: N04 CS-33 1.6.2 WI-P05 R05 R11 verb:search.
-Reads: G13 R10 CS-17; data/tools/.
+Reads: G13 R10 CS-17; data/role-kits.json (owed by the people pass); earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PROTO-CRIME-TESTS tools/lane/prototype/project/test/game/crime.mjs.
 Proves: N04.
 Finish: a downed man is searched within the search's scope; held facts are found; the robbery is a deed watchers read.
 Routes: all.
 
 ### C28 The town by hour and weather
-1.7; 0.9 to 1.4 h; volume, Fable or Opus.
+1.6; 0.9 to 1.4 h; volume, Fable or Opus.
 Builds: 2.1.2 2.1.3 2.1.4 3.2.3 3.6.4 GD-02 CLK-05 D11 INV-03 INV-10 INV-11.
-Reads: 2.1.1 2.1.5 FIT-G9; data/routines.json, crowd.json.
+Reads: 2.1.1 2.1.5 FIT-G9; data/routines.json, crowd.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PROTO-WORK tools/lane/prototype/project/test/game/work.mjs; MACHINE-PLUS tools/lane/checkers/machine_plus.py, tools/lane/gate/machine_checks.py.
 Proves: S09's evening lines.
-Finish: people counted on the street every game hour, in rain and dry, inside FIT-G9's band as at C1.
+Finish: people counted in one screen() frame at Quay Street's parade front (data/crowd.json zone z_parade_quay_street), sampled each game hour, inside that hour band's frame_min to frame_max when dry and inside half of it in rain (as at C1).
 Routes: all.
 
 ### C29 Happenings
-1.7; 0.9 to 1.4 h; first, Fable.
+1.6; 0.9 to 1.4 h; first, Fable.
 Builds: 3.7 FIT-G6 7.6 7.12 FIT-F32 D17 D18 INV-16 SND-BANGERS.
-Reads: 2.1.2 7.2; data/happenings.json, sounds.json.
+Reads: 2.1.2 7.2; data/happenings.json, sounds.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PROTO-WORK tools/lane/prototype/project/test/game/work.mjs.
 Proves: S09's happening lines.
 Finish: happenings fire by their repeat rules; on a season evening, reached by the wait key if need be, bangers are heard by mix() from out of sight, nobody shown.
 Routes: all.
 
 ### C30 A side story
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
-Builds: 3.3 GD-05 D32 INV-15.
-Reads: 3.5.7 G22; data/side-stories/.
+Builds: 3.3 GD-05 INV-15.
+Reads: 3.5.7 G22; data/side-stories/; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): D03-LINES data/lines/frank.json.
 Proves: S09's side-story lines.
 Finish: one ruled side story plays and ends in a change to what someone knows or says. As adopted on 7 Dec (FINISH-1 section 10): D03 with its four endings, the yard as a job with a wage among them, each reachable on all three arms; D25 not chosen until the watchman's routine and van are in data; D01 never in week one.
 Routes: all.
@@ -580,7 +597,7 @@ Routes: all.
 ### C31 Minding
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
 Builds: 1.6.5 3.5.4.
-Reads: 3.5.7; data/jobs/mind_julie.json.
+Reads: 3.5.7; data/jobs/mind_julie.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PROTO-WORK tools/lane/prototype/project/test/game/work.mjs.
 Proves: S09's minding lines.
 Finish: the minding job plays by its data; its failure opens something.
 Routes: all.
@@ -588,47 +605,47 @@ Routes: all.
 ### C32 Hold-ups, light
 1.2; 0.7 to 1.0 h; first, Fable.
 Builds: S09 1.6.15 WI-P12 7.2.
-Reads: CS-10 1.3.1.
+Reads: CS-10 1.3.1; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PROTO-HOLDUP-TEST tools/lane/prototype/project/test/game/rise.mjs, tools/lane/prototype/project/src/game/crime.js, tools/lane/prototype/project/src/game/pieces/rise.js.
 Proves: S09 whole.
 Finish: S09 whole three ways (keys, pad alone, sleeping through the day) twice; a weapon drawn at a counter is answered by the rules, no input refused; no gun. Its side story as FINISH-1 section 10.
 Routes: all.
 
 ### C33 The quiet routes
-1.7; 0.9 to 1.4 h; volume, Fable or Opus.
+1.6; 0.9 to 1.4 h; volume, Fable or Opus.
 Builds: 1.6.1 G27 G29 verb:lock verb:force 3.5.8.
-Reads: G25 G26 7.17 1.4.1; data/jobs/.
+Reads: G25 G26 7.17 1.4.1; data/jobs/; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PROTO-CRIME-TESTS tools/lane/prototype/project/test/game/crime.mjs.
 Proves: N06's routes.
 Finish: every step of the span has a quiet route the ghost finds by pad: no blow, no threat, never seen.
 Routes: H N S R.
 
 ### C34 The counter lift and the coat slot
-1.7; 0.9 to 1.4 h; first, Fable.
+1.6; 0.9 to 1.4 h; first, Fable.
 Builds: N05 N06 1.6.13 GV-02 G28 SM-01.
-Reads: 1.6.9 G13; data/tools/.
+Reads: 1.6.9 G13; data/role-kits.json (owed by the people pass); earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PROTO-WORK tools/lane/prototype/project/test/game/work.mjs; PROTO-CRIME-TESTS tools/lane/prototype/project/test/game/crime.mjs; SM-01-SPEC production/lane/blueprint/hype/SIGNATURE-MOMENTS.md.
 Proves: N06, SM-01; N05 branch 5, then N05 whole.
 Finish: N06 whole by pad on three seeds; SM-01 played, never set, on at least 9 of 10 seeds; N05 re-run whole.
 Routes: H N S R.
 
 ### D1 The guards over every story
-1.7; 0.9 to 1.4 h; volume, Fable or Opus.
+1.6; 0.9 to 1.4 h; volume, Fable or Opus.
 Builds: S37 S38 S39 S40 S41 OUT-01 OUT-02 OUT-03 OUT-04 OUT-05 OUT-06 OUT-07 OUT-08 OUT-09 OUT-10 OUT-11 OUT-12 OUT-13 CS-OUT.
-Reads: 7.9 6.1.1 7.12; data/content-words.json.
+Reads: 7.9 6.1.1 7.12; data/content-words.json; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): MACHINE-PLUS tools/lane/checkers/machine_plus.py, tools/lane/gate/machine_checks.py; HARNESS-GUARDS harness/monitors/monitors.mjs, harness/scans.json, harness/base-list.json, harness/README.md; CONTENT-GATE tools/content-gate.py, tools/canon-gate.py; PROTO-PLAYTESTER tools/lane/prototype/playtester/playtest.py, tools/lane/prototype/playtester/README.md.
 Proves: S37 to S41.
-Finish: the five guards hold over every story, twice; never five real minutes with nothing new.
+Finish: the five guards hold over every story, twice; never five real minutes with nothing new outside a skip or a wait the player chose (FINISH-1.md item 2, S41).
 Routes: none.
 
 ### D2 The first-hour bars
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
 Builds: CLK-01.
-Reads: 7.1 G28; FINISH-1.md item 4.
+Reads: 7.1 G28; FINISH-1.md item 4; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): PROTO-PLAYTESTER tools/lane/prototype/playtester/playtest.py, tools/lane/prototype/playtester/README.md.
 Proves: the 7.1 bars.
-Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 real second of play, logs every 7.1 bar inside its limit; the lint finds no unreachable scene time.
+Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 real second of play, logs the seven bars of FINISH-1.md item 4 at its thresholds (control within 1.5 real minutes of New game, a verb with the hands within 3 real minutes, a choice and a deed within 20 real minutes, never 60 real seconds without a choice or control, something new every 3 real minutes, 13 distinct activities by real minute 30, a deed said to his face by real minute 30), each inside its limit; the other three 7.1 bars are logged as reported figures; the lint finds no unreachable scene time.
 Routes: none.
 
 ### D3 Replay and hand-off
-2.1; 1.2 to 1.8 h; volume, Fable or Opus.
+2.0; 1.2 to 1.8 h; volume, Fable or Opus.
 Builds: 9.7.2 9.12.
-Reads: FINISH-1.md; COVERAGE-1.csv.
+Reads: FINISH-1.md; COVERAGE-1.csv; earlier work to reuse (EARLIER-WORK.json, sweep of 14 Dec): LOOK-CAPTURE test/builder/c5_close_views.mjs, test/oracles/C5/c5lib.mjs, test/oracles/C6/c6lib.mjs, test/oracles/C5/o6-grey-day-rubric.mjs, test/oracles/C6/o6-bright-spell-rubric.mjs; CODEBASE-MAP tools/lane/build/codebase_map.py, build/CODEBASE-MAP.md, tools/lane/build/cover_check.py.
 Proves: the hand-off.
 Finish: the chain replay of all 15 stories passes twice; the three finish pictures in build/FINISH/; the reverse trace; the report; the page published.
 Routes: none.

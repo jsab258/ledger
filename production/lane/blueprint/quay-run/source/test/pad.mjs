@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+import { serve } from './serve.mjs';
+const { server, url } = await serve('dist');
+const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+const errs = []; page.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 600)));
+await page.goto(url); await page.waitForFunction(() => window.QR && window.QR.frames > 1, null, { timeout: 180000 });
+console.log('pad note:', await page.evaluate(() => document.getElementById('padnote').textContent), '| hidden:', await page.evaluate(() => document.getElementById('padnote').hidden));
+console.log(errs.length ? errs.join('\n') : 'no errors');
+await browser.close(); server.close();

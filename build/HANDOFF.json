@@ -3,221 +3,44 @@
  "step": "C6",
  "attempt": 1,
  "slice": 2,
- "run": "hb-20261210-1842-build",
- "model": "Claude Fable 5.2",
- "written": "2026-12-10T19:49+01:00",
- "status": "oracle flagged",
+ "run": "advisor-20261215-c6restart",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-15T12:02:00+01:00",
+ "status": "paused",
  "what_changed": [
-  "The bus shelter (5.12.1; decision line B-136): Quay Street's stop now has its roofed shelter where data/map.json puts it, a dark green steel cantilever on the west pavement in front of Peart's and the ironmonger: two posts and a half-glazed screen at the back of the pavement, a level roof 3.3 m long out toward the kerb, a perch for two, and the stop's own post under the roof's front carrying the flag above it. No end screens, so nobody walks through a panel. Its sheltered box is the roof's own plan; the pavement under it draws dry, with a soft edge outside, and no rain falls under the roof.",
-  "The weather by the data (4.8; B-137): the game no longer rolls the prototype's weather. Each game day (from 05:00) has a type, spells and bright spells drawn from the run's seed and the day number alone, by light-weather.json: day types by the period's weights, each day's hours by its shares, spells of 100 to 240 game minutes, Monday opening in drizzle for 150 game minutes. A reload never rerolls it and tomorrow can be read today (forecasts always right). Bright spells open by the seed: after rain or drizzle gives way to dry by day (chance 0.5) and on a dry day in the 11:00 to 14:00 window (0.4), 60 to 180 game minutes, never past sunset, at most two a day.",
-  "The road and the puddles (4.8): the one wetness value now wets and dries at the data's rates: rain 0.1 a game minute to 1, drizzle 0.05 to 0.8, a dry sky drying 0.3, 0.2 or 0.075 a game hour by the hour (traffic peak, day, night), twice as fast in a bright spell, never under the damp floor 0.4. Puddles fill in rain (0.025 a minute) and to 0.35 in drizzle, drain 0.005 a game hour and are gone under 0.05. The look reads these: the wet read's weather, wetness, puddles, rain level and bright spell are the game's own unless the look switch sets them.",
-  "The save (L5): the weather's record gained two fields, the puddle level and whether a bright spell is lit, so the save is version 6 with a converter from 5 (and from 4 through both) and a migration test; an older save's mist or heavy rain reads as dry or rain. No save is pinned yet.",
-  "The mirror on the hill (5.12.3; B-138): the wet road's mirror took one level plane at map height 0, so up Quay Street the road mirrored mostly sky and read as a flat grey sheet. The plane is now the nearest street's own, with its fall, so the wet hill mirrors the sky down its middle and the buildings along its sides. On the level quay nothing changes.",
-  "C6-O4 is flagged again, in part (B-139): with the bus shelter built, its only miss is the wet reading at that shelter. The oracle lays its points on one level plane at the box's lowest height, and Quay Street's pavement rises 0.28 m under the 3.3 m roof, so its rays land on open pavement uphill of the cover; one of its cameras also stands inside Peart's shop. Its control, streak and frame halves pass, and the landing shelter passes whole.",
-  "Two small mends. Frank's coat no longer wets under a sheltered box's roof: there it neither wets nor dries. And on the stepped clock a look switch (LEDGER.look or LEDGER.wet with a setting) is shown by the very next frame (B-140): C5-O1 had failed on one seed, alone, on pictures one drawn frame behind its steps, the miss slice 1 saw twice; on the final build it passes on both seeds with its pictures in step.",
-  "The builder's own tests: test/builder/c6_weather.mjs (29 cases under Node: the save, the plan by the seed, the shares over 2,040 days, the bright spells' rules, each rate), c6_weather_play.mjs (the game's own weather in play, with pictures), c6_o4_true_floor.mjs (O4's reading on the true floor, counted by camera)."
+  "C6 restarts on stage-1-build's head (C5b green, 425c94586): the game's files here are stage-1-build's, by one merge commit; the two Fable slices of 10 Dec stay in this branch's history (938857b1c) for reuse file by file"
  ],
- "files_touched": [
-  "src/game/weather.js",
-  "src/game/time.js",
-  "src/clock.js",
-  "src/state.js",
-  "src/save_convert.js",
-  "src/render/maptown.js",
-  "src/render/effects.js",
-  "src/render/wet.js",
-  "src/main.js",
-  "data/light-weather.json",
-  "data/look.json",
-  "test/builder/c6_weather.mjs",
-  "test/builder/c6_weather_play.mjs",
-  "test/builder/c6_o4_true_floor.mjs",
-  "test/builder/a1_save_migration.mjs",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
- ],
- "failing_oracles": [
-  {
-   "oracle": "C6-O4",
-   "last_error": "On build 35a6f7e41004, alone, both seeds: 392 wet readings more than 0.3 m inside a sheltered box, every one at shelter_bus_qs (84 from the east camera, 168 from the west camera, which stands inside Peart's shop, 140 from the north camera; counted by the builder's probe with O4's own level floor). O4 lays its points on a level plane at the box's lowest height (1.4725) and Quay Street's pavement rises 0.28 m under the roof, so its rays land on open pavement uphill. On seed 1990 also: no streak seen on the open street (9 of 5,621 readings, 0.16 per cent against more than 0.2; 0.21 on seed 20261207). Frames 105, control wetness 0.845, no streak inside, both boxes held, the landing shelter clean. Flagged in part, B-139."
-  },
-  {
-   "oracle": "C6-O6",
-   "last_error": "judge owed: no verdicts record (C6_VERDICTS). Its machine screens pass on twelve keyframes on build 35a6f7e41004 (near black 0.006 to 0.129, luma spread 42.9 to 47.5)."
-  }
- ],
+ "files_touched": [],
+ "failing_oracles": [],
  "open_items": {
-  "not_designed": [
-   "A player who waits under the bus shelter will expect a bus to stop there and people to sit on the perch: crowd.json gives the stop two seats, but where a sitter sits and how he faces is not designed for the drawn shelter, and nothing says what a waiting Frank can do there.",
-   "A player caught in rain will run for the bus shelter and expect his coat to stop getting wetter under it: the coat's rule is under the sky or indoors (5.12.1), and nothing says what standing under a roof outdoors does to it. Today it still wets there.",
-   "A player will try to wait out the rain: he will expect to learn when it stops (the radio's forecast is the designed way) and to pass the time on the perch; passing time at a shelter is not designed.",
-   "A player in a bright spell will watch the road dry: at the data's rates a soaked street is at the damp floor in one game hour at a traffic peak (two real minutes), while its puddles stand for days. How drying shows (patches, the shade last) is not designed, and nothing says whether so fast a change should be seen.",
-   "A player will expect a sunny interval to change who is out and what people say (washing put out, a remark on the sun): the data gives a bright spell crowd, voices and sight factors of 1 and a glare cut toward the sun, but no line or routine reads the spell.",
-   "A player who sleeps through a wet night will expect the morning street to tell him it rained: the wetness and the puddles do carry over, but nothing is designed for gutters running, drips from eaves after rain or wet coats on people who were out."
-  ],
-  "cannots": [
-   {
-    "what": "C6-O4 cannot pass at the bus shelter with a true shelter there: its inside and control points lie on one level plane at the box's lowest height and its cameras stand 1.0 m over that plane, but the pavement under the roof rises 0.28 m, and one camera stands inside Peart's building.",
-    "workaround_tried": "Looked for a level that passes (none: with the floor at the lowest ground the uphill rows land up to 1.5 m outside the roof, at the highest the far rows overshoot by metres); a level plinth (figures stand on the pavement's slope, so they would sink into it or float); a shelter under 1.9 m long (not a shelter for seven, and built to the oracle). Kept the true shelter and box, wrote test/builder/c6_o4_true_floor.mjs to read O4's own figures on the real pavement, and flagged the oracle (B-139)."
-   },
-   {
-    "what": "The game's own bright spell could not be pictured from the street inside the slice: by the Wednesday noon of seed 20261207's first spell the untouched Frank of a fixed-view run is indoors (the picture is exposed for his room), and no driver walks him out at that hour.",
-    "workaround_tried": "Ticked the game to that spell and read it: the record and the wet read both say bright spell, the sunlit view shows the sun on the street and the buildings' shadows, wetness falls at the spell's rate. The street's picture in a spell is still the look switch's (C6-O3, O6)."
-   },
-   {
-    "what": "The mirror cannot be right for two streets of different fall in one view: it is one plane.",
-    "workaround_tried": "The plane is the street nearest the camera drawn, so the ground that fills the picture is right; the far street is mirrored about the near one's plane (B-138)."
-   },
-   {
-    "what": "The weather's plan cannot draw from the save's counted streams of chance and stay a pure function of the seed and the day (a forecast must read tomorrow without moving any stream).",
-    "workaround_tried": "time.js drawFor makes a stream afresh from the run's seed and a name (the harness's own fork), kept nowhere and counted into no save; the same seed and name always give the same draws."
-   },
-   {
-    "what": "Every C5 oracle and the earlier steps' regression (A1's tick budget, S01) could not all be rerun alone inside the slice.",
-    "workaround_tried": "C6's seven and C5's eight oracles were run alone, one browser, both seeds, on build 35a6f7e41004; the two small changes after it (the coat under a roof, a look switch shown by the next frame; build c172c125df69) had only C5-O1 and C6-O1 and O7 rerun. A1's tick budget and S01's own oracles were not rerun: owed to the next slice."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "light-weather.json weather.day_types.draw_at 05:00",
-    "source": "the same record's how (at 05:00 each game day draw a day type), written as a row"
-   },
-   {
-    "row": "every weather figure src/game/weather.js reads: weights_by_period, hour_shares_within_day, spells (100 to 240, settle 25, first change 150, opening drizzle), bright_spell (0.5, 0.4, 11:00 to 14:00, 60 to 180, two a day, drying 2), wet_road (wetting 0.1 and 0.05, drying 0.3, 0.2, 0.075, damp floor 0.4, puddles 0.025, 0.01, cap 0.35, drain 0.005, gone under 0.05), the profiles' rain level, mist and wetness, days' sunrise and sunset",
-    "source": "data rows of light-weather.json as they stood (2.1.4, 4.8; his ruling of 2 Dec for the bright spell's chances)"
-   },
-   {
-    "row": "look.mirror_fall_over_m 3",
-    "source": "builder's first value (B-138)"
-   },
-   {
-    "row": "the bus shelter's sizes in src/render/maptown.js busShelter (3.3 m long, roof from 0.08 m off the fronts to 0.22 m past the post, screen 0.22 m off the fronts, perch 1.8 m at 0.5 m, panel to 0.9 m)",
-    "source": "builder's first values, in the code beside the landing shelter's own sizes (B-136); its height is kit shelter.height_m 2.6 and its box's soft edge look.wet_shelter_edge_m"
-   },
-   {
-    "row": "the weather log: 3.2 bright spells a week; day types 0.386, 0.248, 0.366; hours by day type",
-    "source": "measured by test/builder/c6_weather.mjs over 2,040 seeded days (120 seeds, days 0 to 16); not a data row"
-   }
-  ],
-  "proxies": [
-   "The bus shelter and the mirror were judged from fixed test cameras in the test browser's software renderer at 1280 by 720 (across the road, along the pavement, up and down Quay Street), not from the game's own camera behind Frank and not beside the Hook sheet, a KCD2 frame or a photograph of a 1990 shelter (none is in this copy).",
-   "The weather's shares and the bright spells' rules were proved on the plan under Node over many seeds, and in play only by the record's values over three game days of one seed each; no player walked a street through a change of weather.",
-   "The true-floor reading at the bus shelter is the builder's probe, O4's code with the points on the real pavement; it is not the oracle.",
-   "Dry under the roof was read from the wetness view and the probe, and the missing rain under it from O4's streak half; no picture was taken from under the roof looking out."
-  ],
-  "player_moments": [
-   "Standing under the bus shelter in rain Frank's coat still gets wetter: the coat only knows the street and indoors.",
-   "Looking down Quay Street from the top the wet road still reads matt: the mirror shows at low angles looking up the hill and along the quay, less looking down on the road.",
-   "In a bright spell the street dries to merely damp within a couple of real minutes at midday, so the glistening moment the step proves is short unless the puddles carry it.",
-   "The first weather change of a new game comes at 18:06 on Monday, after dark: a player's first hour is always the same drizzle.",
-   "A player who stands still for two game days is moved through sleep and indoors by the game; nothing tells him the weather he missed."
-  ]
+  "not_designed": [],
+  "cannots": [],
+  "number_sources": [],
+  "proxies": [],
+  "player_moments": []
  },
  "owed_art": [],
- "decision_lines": [
-  "B-136",
-  "B-137",
-  "B-138",
-  "B-139",
-  "B-140"
- ],
- "flagged_oracles": [
-  {
-   "oracle": "C6-O4",
-   "decision_line": "B-139"
-  }
- ],
+ "decision_lines": [],
+ "minutes": 0,
+ "faults": [],
  "working_note": {
   "built": [
-   "Final build c172c125df69. src/game/weather.js is 4.8: dayPlan(gd) (type, spells, bright spells; pure by seedNow() and the day through time.js drawFor), weatherAt(t), weatherStep(w, t, dm) on G.weather (kind dry, drizzle or rain; rain, mist, wet, puddles, brightSpell, next). clock.js simStep calls it. Held when next is beyond the calendar (the title).",
-   "Save version 6 (src/save_convert.js): converter 5 sets weather.puddles null and brightSpell false; a null puddle level is set from wet_street_table at the first step. freshState has the two fields.",
-   "wet.js stateNow reads G.weather's wet, puddles, rain and brightSpell; kind dry maps to dry_overcast. A spell the plan lights is lit by the look with no switch (seen in play: seed 20261207, Wednesday 11:51 to 13:56).",
-   "The bus shelter: maptown.js busShelter(q, sh, z), called for a bus_stop that a shelters record of kind bus_shelter names; pieces in a group named shelter_bus_qs; box by wetShelter, the roof's plan, floor 1.4525 (lowest ground), top 4.215.",
-   "The mirror: effects.js renderReflection takes mapTown.roadPlane(x, y, e) (the nearest drivable road's level and fall) for the mirrored camera, the lookup matrix (the ground's (x, 0, z) lifted onto the plane) and the clip plane.",
-   "O4's readings on this build: only the bus shelter's wet half fails, 392 a seed, 84 from the east camera, 168 from the west (inside Peart's), 140 from the north, all by the level floor (B-139). On the real pavement (seed 1990): 0 wet readings inside either box, control wetness 0.881, no streak inside; control streaks 8 of 5,288 (0.15 per cent)."
+   "Nothing new here: the advisor restarted C6 on stage-1-build's head (C5b green, 425c94586); the game's files are stage-1-build's, by one merge commit.",
+   "Your two slices of 10 Dec stay in this branch's history at 938857b1c: the bus shelter, its box and dry mask, inside streak readings, src/game/weather.js, save version 6 (B-135, B-139; C6-O4 amended then).",
+   "Why: merging stage-1-build into the old branch conflicted in nine files, because C5b built C6's methods early: wet rows on every material, the wet ground and mirrors, F01's rain as instanced streaks."
   ],
   "next": [
-   "After the ruling on C6-O4 (B-139): rerun it. Nothing in the game is owed for the bus shelter unless the ruling says so; test/builder/c6_o4_true_floor.mjs reads O4 on the real pavement, by camera. Its control streak half is marginal (0.16 to 0.25 per cent against 0.2) where its control strip lies 1 to 3 m from the camera, inside the drops' near fade.",
-   "Two drivers in test/drivers: one walks Frank out into a bright spell the plan lights (seed 20261207: Wednesday 11:51 to 13:56, game minute 3,591 to 3,716) and pictures Quay Street from his own camera, the step's Proves line by the game's own weather; one stands him under the bus shelter in rain (coat steady, floor dry, no streak under the roof).",
-   "Rerun alone on the final build: A1's tick budget, S01's oracles, and C5 and C6 whole (C5-O1 passed twice after B-140's fix; if a first shot after a fixed view is still stale somewhere, the harness's view() is the place, not the game).",
-   "The wet street from the player's own camera: looking down Quay Street the road still reads matt. Decide whether the map town's ground becomes a Standard material (wet roughness, beads, a true specular film as Saltline's ladder: film 0.13, puddle 0.055) or the Lambert patch gets a stronger film; tune look.wet_ladder, look.wet_puddle and the mirror's blur from pictures at his camera.",
-   "4.8's rest: sight, noise and the crowd still read the prototype's rules by rain level and kind (sight agrees with the profiles); bright_spell glare_sight_cut (sight 0.5 within 30 degrees of the sun) is not built; the radio's forecast should read dayPlan of tomorrow; a weather log for the audit. src/rules.js weather keeps unread prototype figures.",
-   "The bright spell's picture: the sky stays flat grey with no sun in it (sun_disc true in the data), the sun reads mild at 3 times the key, the glint is unclamped (5.12.3: 40). In a spell at midday the road dries to the damp floor in one game hour by the data: check the glistening holds on the puddles.",
-   "5.12.4's rest: splashes on puddles, drips from eaves onto a drip band (5.12.1), the ripples' three ring layers by the rain level; removal of rain inside buildings.",
-   "Boxes for car undersides (cars move: a box each frame from src/render/cars.js) and for any awning, porch or recess a later step draws; frankUnderCover() in wet.js reads the same boxes for the coat.",
-   "The puddle cover log at puddle levels 0, 0.35 and 1.0 (5.12.3's S line) in the wet read, from the same noise picture on the CPU; the streak log is in wet().streaks.",
-   "Other people and cars need a carried wetness of their own; people have no place to sit on the bus shelter's perch (crowd.json mp_bus_stop seats 2)."
+   "Read first: production/lane/blueprint/look/LOOK-RECIPE.md, F01's HANDOFF.md ('What I would do next' is most of C6), Saltline's source beside the brief.",
+   "Run test/oracles/C6/ on this head to see which are red.",
+   "Extend C5b's code, never a second copy; take back from 938857b1c, file by file (git show 938857b1c:PATH), only what the head lacks: check src/game/weather.js and the save version first."
   ],
   "files": [
-   "src/game/weather.js: the weather by the data (new; read first for 4.8)",
-   "src/clock.js: simStep calls weatherStep; the prototype's setWeather is gone",
-   "src/save_convert.js, src/state.js: version 6, converter 5, the two new fields",
-   "src/game/time.js: drawFor(name), a stream afresh from the seed and a name",
-   "src/render/maptown.js: busShelter near the street furniture loop; mapTown.roadPlane after surface()",
-   "src/main.js: showSwitched (a look switch lifts the stepped clock's frame rest for one frame, B-140)",
-   "src/render/effects.js: renderReflection with the street's plane; MIRROR_FALL_M",
-   "src/render/wet.js: the wet state, patch, views, coat (wetStep: the coat still wets under a roof)",
-   "data/light-weather.json weather: every figure weather.js reads; day_types.draw_at added",
-   "data/look.json: look.mirror_fall_over_m; the wet rows and look.wet_* of slice 1",
-   "test/builder/c6_weather.mjs: 29 cases under Node (save, plan, shares, spells, rates)",
-   "test/builder/c6_weather_play.mjs: DIST minutes seed [OUT] [spell]: the game's own weather in play",
-   "test/builder/c6_o4_true_floor.mjs: DIST [seed] [level]: O4 on the real pavement, counted by camera",
-   "test/builder/c6_wet_views.mjs: pictures and views at any camera and wet state",
-   "test/oracles/C6/README.md and o4-dry-under-cover.mjs: the contract; O4's level floor is at its lines 53 to 62"
+   "production/lane/blueprint/look/LOOK-RECIPE.md",
+   "src/render/effects.js",
+   "src/render/look.js",
+   "data/look.json"
   ],
-  "tests_ran": [
-   {
-    "test": "node test/oracles/C6/run.mjs DIST on build 35a6f7e41004, alone, both seeds (13 minutes; C6_KEYFRAMES outside the repository)",
-    "result": "O1 pass; O2 pass; O3 pass (shade against the grey day 1.13, 0.89, 1.23, 1.09); O4 fail (the bus shelter's level floor, B-139; streaks 0.16 per cent on seed 1990); O5 pass (sunk probe in no frame); O6 fail (judge owed; machine screens pass, 12 keyframes); O7 pass (1, 0.899, 0)"
-   },
-   {
-    "test": "node test/oracles/C5/run.mjs DIST on build 35a6f7e41004, alone, both seeds (17 minutes)",
-    "result": "O1 fail on seed 20261207 at walk 40, one frame behind (seed 1990 pass, 0.00489); O2 pass; O3 pass (4.96 and 4.97 per cent left of its 6); O4 pass (worst near-black 0.32 and 0.33 against 0.9); O5 pass; O6 judge owed; O7 pass; O8 reviewer owed"
-   },
-   {
-    "test": "node test/oracles/C5/run.mjs DIST --only O1 on the final build c172c125df69 (after B-140's fix), twice: beside the builder's probe, then alone",
-    "result": "On the final build c172c125df69: pass twice, once beside another browser and once alone, both seeds, its pictures in step (worst lifts 0.00001 and 0.00063, against 0.00489 before on a passing seed)."
-   },
-   {
-    "test": "node test/oracles/C6/run.mjs DIST --only O1,O7 on the final build c172c125df69",
-    "result": "O1 pass (248 lit materials, 146 outdoor); O7 pass (coat 1 at the door, 0.899 one game minute inside, 0 after ten), both seeds"
-   },
-   {
-    "test": "node test/builder/c6_o4_true_floor.mjs DIST 1990 level (O4's own level floor and cameras, counted by camera; build 35a6f7e41004)",
-    "result": "392 wet readings, as the oracle: shelter_bus_qs from the east camera 84, from the west camera (inside Peart's) 168, from the north camera 140; none from the south camera, none from the 0.2 m cameras, none at the landing"
-   },
-   {
-    "test": "node test/builder/c6_o4_true_floor.mjs DIST 1990 (points on the real pavement, cameras 1 m over their own ground, none inside a building)",
-    "result": "On the real pavement (seed 1990): 0 wet readings inside either box, control wetness 0.881, no streak inside; control streaks 8 of 5,288 (0.15 per cent)."
-   },
-   {
-    "test": "node test/builder/c6_weather.mjs (Node, 29 cases)",
-    "result": "all hold: version 6 and its converters, 0 pinned saves; the plan the same by seed and day; over 2,040 days day types 0.386, 0.248, 0.366 and hours within 0.04 of the data's shares; bright spells by their rules, 3.2 a week; every rate of the road and the puddles"
-   },
-   {
-    "test": "node test/builder/a1_save_migration.mjs (Node, 23 cases, mended for version 6)",
-    "result": "all hold"
-   },
-   {
-    "test": "node test/builder/c6_weather_play.mjs DIST 200 1990 and DIST 4000 20261207 OUT spell (build cef2ab36a504)",
-    "result": "no fault, no console error; drizzle to 18:06 then the plan; wetness and puddles at the data's rates; on seed 20261207 the game lit its own bright spell on Wednesday from 11:51, the record and the wet read both true, the sunlit view showing sun and shadows"
-   },
-   {
-    "test": "node test/builder/c6_wet_views.mjs DIST OUT at the bus shelter (across the road, along the pavement, O4's south and north cameras) and up and down Quay Street, old mirror and new",
-    "result": "the shelter stands dry under its roof with a soft edge outside, perch and posts dry; with the street's own plane the wet hill mirrors sky and buildings where the old plane gave a flat grey; no fault, no console error"
-   },
-   {
-    "test": "harness/numbers.mjs, harness/determinism_lint.mjs, python3 harness/data_validator.py --data data, harness/dead_rules.mjs --src src (final tree)",
-    "result": "numbers 0 over the record in 119 files; determinism 0 in 123 simulation files; data 0 failures in 290 files, none of 9,721 records without src; dead rules 0"
-   },
-   {
-    "test": "node build.mjs --out DIST from the committed tree",
-    "result": "build c172c125df69 (the oracle runs above name their own builds: 35a6f7e41004 is two small commits earlier, before the coat under a roof and B-140)"
-   }
-  ]
+  "tests_ran": []
  },
- "minutes": 66.0,
- "faults": [],
- "next_action": "The slice ends as oracle flagged: a verifier rules on C6-O4 (decision line B-139). At the bus shelter its points lie on a level plane under a pavement that rises 0.28 m, one camera stands inside Peart's shop, and its control streak reading sits on its threshold; the shelter, its box and the rain are true and stay. The verifier may also look at C5-O1's walk (B-140: its pictures could be one drawn frame behind; mended in the game). Then the builder goes on, on stage-1-wip/C6 at build c172c125df69, with the working note's next list: the two drivers (a bright spell the game lights, seen from Frank's camera on Quay Street; Frank under the bus shelter), the full regression alone, then the wet street from the player's camera."
+ "next_action": "run test/oracles/C6/ on this head; bring back the 10 Dec shelter and dry-mask work only where C5b's code lacks it; then the wet rows, puddles, splashes and drips F01 left undone"
 }

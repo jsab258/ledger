@@ -6,7 +6,7 @@
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
 import { createBank, createJobQueue, createTickLog, worldStepsFor, budgetRows } from './game/step.js';
-import { STEP_SECONDS, clock, tickOfMinute, chance, hasClock, restoreClock, seedNow } from './game/time.js';
+import { STEP_SECONDS, TICKS_PER_GAME_MINUTE, clock, tickOfMinute, chance, hasClock, restoreClock, seedNow } from './game/time.js';
 import { unpackPeople } from './people_save.js';
 import { num } from './game/data.js';
 import { spineFaults } from './game/spine.js';
@@ -19,17 +19,17 @@ import { soundShown } from './game/feel.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
-import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
-import { lookStep, lookSwitch } from './render/look.js';
-import { wetSwitch, wetStep } from './render/wet.js';
+import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx, holdScale } from './render/effects.js';
+import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut } from './render/look.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
 import { surfacesWithout } from './render/grime.js';
+import { carList } from './render/towncars.js';
 import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
-import { initEnv, simStep, neverLeftAway, simStopwatch } from './clock.js';
+import { initEnv, simStep, neverLeftAway, simStopwatch, setWeatherTo } from './clock.js';
 import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
@@ -61,6 +61,7 @@ import {
   wordsState,
   restoreWords,
   key as uiKey,
+  ownsPageKeys,
 } from './ui.js';
 import { believedLine, ledgerHTML, drawMap, ledgerInput, ledgerClick, LS, PARTS } from './ledger_screen.js';
 import { endHTML, reportText, playtestHTML, measuresHTML } from './end_screen.js';
@@ -395,9 +396,13 @@ async function boot() {
       // A box behind the title is worked by keys as a box in play is: the arrows move between its buttons,
       // Enter presses the one in hand, Escape shuts it. (The game's own key handler does nothing before play,
       // so before this a title box ignored Escape: one of 20 November's faults.) Typing in a box is left alone.
-      if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(e.code)) return;
+      if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.code)) return;
       const inInput = e.target && e.target.tagName === 'INPUT';
-      if (e.code === 'Enter' || e.code === 'Escape' || inInput) e.preventDefault(); // one press is one choice
+      const pageKey = ['PageDown', 'PageUp', 'Home', 'End'].includes(e.code);
+      // J16: in a text box, text area, slider, select or editable area the control keeps Home, End, PageUp and
+      // PageDown; the panel's page keys must not take them away.
+      if (pageKey && (ownsPageKeys(e.target) || ownsPageKeys(document.activeElement))) return;
+      if (e.code === 'Enter' || e.code === 'Escape' || pageKey || inInput) e.preventDefault(); // one press is one choice
       uiKey(e.code);
       return;
     }
@@ -477,15 +482,20 @@ async function boot() {
   // look({ surfaces: true }) adds 5.12.5's list: the map town's pieces with no vertex grime or no macro row
   // look({ motion: true }) adds the motion blur switch's state (5.12.2 Switches): in the chain or not, the count of
   // frames drawn, and what the last drawn frame did (its shutter share, or a cut)
+  // C5b: look({ view: 'kinds' }) draws every pixel flat in its surface's key colour from the next frame, the post
+  // chain bypassed (look({ view: null }) gives the picture back); look({ cars: true }) adds the list of every car the
+  // game made for the town (render/towncars.js), each its own marked object or absent.
   hook.look = (o) => {
-    if (o && typeof o === 'object') showSwitched = true;
-    const r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
+    let r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
+    if (o && o.cars) r = { ...r, cars: carList() };
     return o && o.motion ? { ...r, motion: fx.motion ? { on: true, drawn: fx.drawn, ...fx.motion } : { on: false, drawn: fx.drawn } } : r;
   };
-  // C6 (5.12.1): the wet read and its look switch (test/oracles/C6/README). Never game state, never saved.
-  hook.wet = (o) => {
-    if (o && typeof o === 'object') showSwitched = true;
-    return wetSwitch(o, gfx().scene);
+  // C5b: the weather set whole, for the oracles (test/oracles/C5b/README.md): kind, rain, mist, wet, and with bright
+  // true a bright spell until the game minute brightUntil. A switch like C6's wet(): no driver calls it.
+  hook.setWeather = (o) => {
+    const w = { ...setWeatherTo(o) };
+    lookCut(); // the light was set, not played: the eye opens settled on it (look.js, B-152)
+    return w;
   };
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
@@ -502,9 +512,13 @@ async function boot() {
     setStepped: (on) => {
       stepped = !!on;
       ui.stepped = stepped;
+      lookClock(stepped);
+      holdScale(stepped); // B-168: the stepped clock's picture never trades its sharpness for a frame rate it has not got
     },
     saveText: hook.saveText,
     loadWeek,
+    bank: (seconds) => BANK.spend(seconds), // the game's own accumulator, for the door's frames call (8.11.2)
+    bankReset: () => BANK.reset(),
     tickLog: TICKLOG,
     frameLog: FRAMELOG,
     frames: () => frames,
@@ -1035,7 +1049,7 @@ function pictureNow() {
   try {
     const src = gfx().renderer.domElement;
     if (!src || !src.width) return null;
-    frame(0, time, drawCostS > 0 ? drawCostS : undefined);
+    frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
     if (!picCv) picCv = document.createElement('canvas');
     picCv.width = PIC_W;
     picCv.height = Math.max(1, Math.round((PIC_W * src.height) / src.width));
@@ -1400,11 +1414,6 @@ simStopwatch((which) => lap(SIM_LAP[which]));
 let stepped = false,
   frames = 0;
 let stepsSinceDraw = 0; // logic steps since the last drawn frame: with none, the picture drawn is still the true one
-// C6: a look switch (LEDGER.look or LEDGER.wet with a setting) is shown by the very next frame. On the stepped clock
-// a frame rests for a gap after each drawn one, so a picture taken straight after a switch and one step could still
-// be the frame before the switch: the views and the adaptation switch then read one frame behind (C5-O1's walk, the
-// last hand-off's stale first shot). A switch now lifts the rest for one frame. Presentation only.
-let showSwitched = false;
 function fixedStep() {
   stepsSinceDraw++;
   const t0 = stopwatch();
@@ -1433,13 +1442,30 @@ function fixedStep() {
     // is of the place left; on the stepped clock, where frames rest, the picture is drawn now so the new place is
     // measured at once (on the real clock the frame after this step does it).
     const k0 = stopwatch();
-    wetStep(); // C6 (5.12.1): the coat wets and dries on the step clock
     if (lookStep() && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play') {
-      syncActors(0, camera);
-      frame(0, time, drawCostS > 0 ? drawCostS : undefined);
+      lookMeasureFrame(() => {
+        syncActors(0, camera);
+        frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
+      });
       TICKLOG.noteAfter('look', stopwatch() - k0, 1, G.t);
     }
   }
+}
+// C5b (B-152): on the stepped clock the eye measures by the step count alone. When the steps are presented and the
+// look's own gap has passed, the picture is drawn once for the measure, outside the logic step's time. A cut found
+// there (the view or the light was set) leaves that picture exposed for the place left, so it is drawn once more.
+// C5b (B-164): the picture's own time (the rain's fall, the water's run, the gulls' rounds, a lamp's flicker). On
+// the real clock it adds each drawn frame's length. On the stepped clock, in play, it is the game clock's own
+// count of real seconds (his clock: 120 real seconds a game hour), so the same steps draw the same picture on any
+// machine and at any frame rate. The title, where no game time passes, keeps the frame's.
+const pictureTime = () => (stepped && G.story.phase !== 'title' ? G.t * TICKS_PER_GAME_MINUTE * STEP_SECONDS : time);
+function lookAfterSteps() {
+  if (!stepped || window.LEDGER_NORENDER || G.story.phase !== 'play' || !lookStepDue()) return;
+  const draw = () => {
+    syncActors(0, camera);
+    frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
+  };
+  if (lookMeasureFrame(draw)) draw();
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
@@ -1451,6 +1477,7 @@ function present() {
   // words on the page (prompts, bubbles, the clock, subtitles' ends) are brought up to date here, so a read
   // of the screen straight after a tick sees this tick's words.
   if (stepped && G.story.phase !== 'title') hud(0);
+  lookAfterSteps();
 }
 // The launch's width and height: the window is asked to take that size (a desktop window does; a tab keeps
 // its own) and the picture is fitted to whatever window there is.
@@ -1640,8 +1667,8 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
   last = now;
-  time += dt;
   const ph = G.story.phase;
+  time = stepped && ph !== 'title' ? pictureTime() : time + dt;
   FRAMELOG.note(Math.max(0, now - lastFrame), 0);
   if (lastDrew) {
     // the frame before this one was drawn: this is what it truly cost, and only now has it truly ended (the
@@ -1662,7 +1689,7 @@ function loop(now) {
   // On the stepped clock nothing moves in real time, so the picture is drawn at most a few times a second and
   // a gap is always left after a drawn frame: a slow renderer never keeps the door waiting behind every frame.
   // When no step has run since the last drawn frame the same picture is drawn again only after a longer rest.
-  const restFrame = stepped && !showSwitched && now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS);
+  const restFrame = stepped && now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS);
   if (window.LEDGER_NORENDER || restFrame) {
     // the picture is off or resting for this frame: the words on screen still run
     if (ph !== 'title') hud(dt);
@@ -1695,7 +1722,6 @@ function loop(now) {
   // On the stepped clock most frames rest, so the time since the last frame says nothing of what a drawn frame
   // costs: the picture's own resolution rule is given the last drawn frame's true cost instead.
   frame(dt, time, stepped && drawCostS > 0 ? drawCostS : undefined);
-  showSwitched = false;
   stepsSinceDraw = 0;
   lastDrew = true;
   lastDrawEnd = performance.now();

@@ -27,11 +27,53 @@ export const U = {
   tRefl: { value: null },
   uReflMat: { value: new THREE.Matrix4() },
   uReflOn: { value: 1 },
+  // C5b (LOOK-F01-GROUND, the street's own mirror; effects.js renderReflection): one texel of the picture as drawn
+  // (a point of the ground lies at the same place in the mirror's picture), and the mirror drawing's cut: on while
+  // the turned-over street is drawn, and the height over which a turned-over piece is left out (it stood under the
+  // mirror's level, so it has no place in it)
+  uReflPx: { value: new THREE.Vector2(1 / 1280, 1 / 720) },
+  uMirrorCut: { value: new THREE.Vector2(0, 0) },
   tNoise: { value: null },
   uWinLevel: { value: 0 },
   uShopLit: { value: new THREE.Vector3(0, 0, 0) },
   uNight: { value: 0 },
+  // C5b: what the harbour mirrors (away from the sun, toward it), the sun's flat bearing in the world, and the most
+  // the sun's own highlight may add (data/look.json look.glare_cap); set each frame by effects.js
+  uWaterSky: { value: new THREE.Vector3(0.4, 0.42, 0.44) },
+  uWaterSun: { value: new THREE.Vector3(0.4, 0.42, 0.44) },
+  uSunFlat: { value: new THREE.Vector2(0, 1) },
+  uGlareCap: { value: 1 },
+  uWaterShare: { value: 1 }, // how much of the sky's tone the harbour gives back (data/look.json look.water_mirror_share)
+  // C5b, the wet ground (grime.js): the sun's direction in the world and its highlight's colour (black on a grey day)
+  uSunDirW: { value: new THREE.Vector3(0, 1, 0) },
+  uSunGlint: { value: new THREE.Vector3(0, 0, 0) },
+  // C5b, the cloud's shade in a bright spell (CLOUD_PARS below): its grain a metre, its share (0 outside a spell),
+  // where the pattern lies now (east, north; it drifts); and the two edges of the shade in the pattern's own value
+  uCloudShade: { value: new THREE.Vector4(0.01, 0, 0, 0) },
+  uCloudK: { value: new THREE.Vector2(0.4, 0.6) },
 };
+// C5b (LOOK-F01-SUN; F01 HANDOFF.md guess 2, its own addition): broken cloud between a bright spell's low sun and the
+// street lays wide soft patches of shade over it. The shade takes the sun's own light only (the sky's light stays),
+// and a point is shaded by where its ray to the sun meets the ground, so the edge of a patch leans up a wall the
+// way the sun does. Three scales of noise in the world's own metres; the numbers are data/look.json
+// look.spell_cloud_shade. Every lit material of the town takes it (lit below, grime.js grimed).
+export const CLOUD_PARS = `uniform vec4 uCloudShade; uniform vec2 uCloudK; uniform vec3 uSunDirW;
+float cHash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float cNoise(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(cHash(i), cHash(i + vec2(1.0, 0.0)), f.x), mix(cHash(i + vec2(0.0, 1.0)), cHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+float cloudShade(vec3 wp){
+  if (uCloudShade.y <= 0.0) return 1.0;
+  vec2 p = (wp.xz - uSunDirW.xz * (wp.y / max(uSunDirW.y, 0.05)) + uCloudShade.zw) * uCloudShade.x;
+  float n = cNoise(p) * 0.55 + cNoise(p * 2.13 + 7.3) * 0.3 + cNoise(p * 4.31 + 2.9) * 0.15;
+  return mix(1.0, smoothstep(uCloudK.x, uCloudK.y, n), uCloudShade.y);
+}`;
+// the library's own loop over the sun, with the shade laid on the sun's light at the world point named
+const SUN_LINE = 'getDirectionalLightInfo( directionalLight, directLight );';
+export function cloudLights(wp) {
+  const c = THREE.ShaderChunk.lights_fragment_begin;
+  if (!c.includes(SUN_LINE)) return '#include <lights_fragment_begin>'; // the library's chunk has changed: no shade, its own light kept
+  return c.replace(SUN_LINE, SUN_LINE + '\n\t\tdirectLight.color *= cloudShade(' + wp + ');');
+}
 const LAMP_PARS = `
 uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
 varying vec3 vWp;
@@ -46,7 +88,7 @@ vec3 lampLight(vec3 wp){
   return (uSodium * sod * 1.75 + uWhite * wh * 1.25) * hf * (1.0 - uInside);
 }`;
 const GROUND_PARS = `
-uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;`;
+uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn; uniform vec3 uWaterSky;`;
 const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
   float puddle = smoothstep(0.60 - uWet * 0.16, 0.69 - uWet * 0.14, pn) * (1.0 - uInside) * PUDDLE;
@@ -59,7 +101,7 @@ const GROUND_APPLY = `
   vec2 ruv = rc.xy / max(rc.w, 0.001) + rough + rip;
   float blur = mix(0.045, 0.006, puddle);
   vec3 rf = vec3(0.0);
-  for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
+  for (int i = 0; i < 6; i++) { vec4 rt = texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)); rf += rt.rgb + uWaterSky * (1.0 - rt.a); }   // C5b: the mirror holds the street alone; where it is empty the sky's tone shows
   rf *= 0.1667 * uReflOn;
   outgoingLight *= 1.0 - 0.38 * wet;
   outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
@@ -76,7 +118,8 @@ export function lit(mat, opts = {}) {
         '#include <project_vertex>\n{ vec4 wp_ = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nwp_ = instanceMatrix * wp_;\n#endif\nvWp = (modelMatrix * wp_).xyz; }',
       );
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : ''))
+      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : '') + '\n' + CLOUD_PARS)
+      .replace('#include <lights_fragment_begin>', cloudLights('vWp'))
       .replace(
         '#include <opaque_fragment>',
         'outgoingLight += diffuseColor.rgb * lampLight(vWp) * ' +
@@ -206,7 +249,10 @@ export function noiseTex() {
 // reliefGain (the map town, with courseMm): the tile also carries its relief as texture.userData.normal, a normal map
 // from a height picture drawn with the bricks (faces high, joints low). 5.12.5: the baker's height and normal map,
 // done on the tile's own canvas until the baker bakes it on the graphics card.
-export function brickTex(kind, courseMm, reliefGain) {
+// tones (C5b, LOOK-F01-TEX): the bricks' own tones from data/look.json (look.colour.brick_*, the Hook sheet's), as
+// { mortar, bricks: [...], jitter, dark } (hex colours, the stray, the odd brick's darkening); without it the old prototype's table stands. The draws taken from the
+// seeded source are the same either way.
+export function brickTex(kind, courseMm, reliefGain, tones) {
   const S = 512,
     c = canvas(S, S),
     x = c.getContext('2d');
@@ -227,6 +273,11 @@ export function brickTex(kind, courseMm, reliefGain) {
       red: ['#4a3a32', ['#8e4533', '#7a3c2e', '#96523c', '#693a2e', '#844a38', '#55362e']],
       yellow: ['#4a4336', ['#8a7650', '#7a6846', '#6d5d42', '#5a4f3c']],
     }[kind] || null;
+  if (tones && P) {
+    P[0] = tones.mortar;
+    P[1] = tones.bricks;
+  }
+  const stray = tones ? tones.jitter : 0.3;
   if (kind === 'stone') {
     x.fillStyle = '#4b4840';
     x.fillRect(0, 0, S, S);
@@ -260,11 +311,11 @@ export function brickTex(kind, courseMm, reliefGain) {
   for (let r = 0; r < rows; r++)
     for (let i = -1; i < 11; i++) {
       const bx = i * bw + (r % 2 ? bw / 2 : 0);
-      x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], 0.3);
+      x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], stray);
       x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       if (hx) hx.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       if (rr() < 0.12) {
-        x.fillStyle = 'rgba(0,0,0,0.3)';
+        x.fillStyle = tones ? `rgba(0,0,0,${tones.dark})` : 'rgba(0,0,0,0.3)';
         x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       }
     }
@@ -293,7 +344,9 @@ export function slateTex() {
   speckle(x, S, 300, 0.25, '120,140,90');
   return tex(c);
 }
-export function groundTex(kind) {
+// tones (C5b): for the flags, their own tones from data/look.json (look.colour.paving_*, the Hook sheet's), as
+// { joint, flags: [...], jitter } in hex, each flag's tone by its place in the tile (no draw is taken for it).
+export function groundTex(kind, tones) {
   const S = 512,
     c = canvas(S, S),
     x = c.getContext('2d'),
@@ -318,13 +371,13 @@ export function groundTex(kind) {
     return { map: tex(c), normalMap: normalFrom(h, 1.2) };
   }
   if (kind === 'flags') {
-    x.fillStyle = '#34322e';
+    x.fillStyle = tones ? tones.joint : '#34322e';
     x.fillRect(0, 0, S, S);
     for (let r = 0; r < 3; r++)
       for (let i = -1; i < 3; i++) {
         const bx = i * 256 + (r % 2 ? 128 : 0),
           by = (r * S) / 3;
-        x.fillStyle = jit('#5f5d57', 0.2);
+        x.fillStyle = tones ? jit(tones.flags[(r * 5 + (i + 1) * 3) % tones.flags.length], tones.jitter) : jit('#5f5d57', 0.2);
         x.fillRect(bx + 2, by + 2, 252, S / 3 - 4);
         hx.fillStyle = '#909090';
         hx.fillRect(bx + 3, by + 3, 250, S / 3 - 6);

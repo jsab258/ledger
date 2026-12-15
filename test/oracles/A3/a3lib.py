@@ -8,7 +8,7 @@ GAME_DATA = os.environ.get('A3_DATA') or os.path.join(REPO, 'data')
 GAME_SRC = os.environ.get('A3_SRC') or os.path.join(REPO, 'src')  # A3_DATA and A3_SRC: calibration copies only
 BLUE = os.path.join(REPO, 'production', 'lane', 'blueprint', 'data')
 SWEEP = os.path.join(REPO, 'production', 'lane', 'blueprint', 'data-sweep', 'DATA-SWEEP.csv')
-META = {'file', 'version', 'clock', 'sources', 'open_points', 'src', 'note', 'notes', 'basis', 'changed'}
+META = {'file', 'version', 'clock', 'sources', 'open_points', 'src', 'note', 'notes', 'basis', 'changed', 'to_check'}
 
 # A3's Builds line, the data homes in data/ (STAGE-1-PROMPT heading 5 A3)
 HOMES = ['map.json', 'map-topdown.svg', 'rooms.json', 'places.json', 'timetables.json', 'tune.json', 'police.json',

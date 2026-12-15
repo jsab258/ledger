@@ -4,8 +4,8 @@
  "clock": {
   "realSecondsPerGameHour": 120
  },
- "source": "BLUEPRINT 5.12.2 (the browser's post chain) and 5.12.5 (surface rows); made by the C5 builder on 10 Dec 2026 because data/tune.json stands at the file cap (build/DECISIONS.md B-112); C6 added 5.12.1's wet rows and the wet patch's numbers",
- "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one four-number macro row a material (colour variation, roughness variation, noise frequency a metre, grime amount), read by src/render/grime.js; a material the list does not name takes the row called default. A material row may also carry paint: the shared paint layer's four amounts (chips, scratches, chalk, dirt); a row without it is not painted. C6: a material row's wet is 5.12.1's wet row (darkening, roughness multiplier when wet, wetness on vertical faces, rain beads), read by src/render/wet.js by the material's kind.",
+ "source": "BLUEPRINT 5.12.2 (the browser's post chain) and 5.12.5 (surface rows); made by the C5 builder on 10 Dec 2026 because data/tune.json stands at the file cap (build/DECISIONS.md B-112)",
+ "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one four-number macro row a material (colour variation, roughness variation, noise frequency a metre, grime amount), read by src/render/grime.js; a material the list does not name takes the row called default. A material row may also carry paint: the shared paint layer's four amounts (chips, scratches, chalk, dirt); a row without it is not painted. A material row may carry wet (C5b): the darkening at full wetness, the mirror's share between puddles and the puddles' share, for ground that lies open to the rain.",
  "numbers": [
   {
    "id": "look.bloom_levels",
@@ -348,163 +348,581 @@
    "src": "builder's first value (B-126: how steep a mortar joint's shoulder reads in the walling tile's normal map, and the strength of every tile's normal map in the map town, the road's, the flags' and the setts' among them)"
   },
   {
-   "id": "look.wet_shelter_share",
-   "value": 0.12,
-   "unit": "",
-   "src": "5.12.1 Dry under awnings (note value: inside the box the patch's wetness is multiplied by 0.12)"
-  },
-  {
-   "id": "look.wet_shelter_edge_m",
-   "value": 0.3,
-   "unit": "m",
-   "src": "5.12.1 Dry under awnings (the box's soft edge, chosen 13c)"
-  },
-  {
-   "id": "look.wet_shelter_roof_over_m",
-   "value": 0.15,
-   "unit": "m",
-   "src": "the kit's shelter roof as src/render/maptown.js builds it (0.3 m wider and deeper than its plot); read here for the sheltered box (B-128)"
-  },
-  {
-   "id": "look.wet_shelter_boxes",
-   "value": 8,
-   "unit": "",
-   "src": "builder's first value (B-128: how many of the nearest sheltered boxes the patch reads at once)"
-  },
-  {
-   "id": "look.wet_up_from_to",
+   "id": "look.colour.brick_red_1",
    "value": [
-    0.15,
-    0.85
+    0.58,
+    0.384,
+    0.215
    ],
-   "unit": "",
-   "src": "5.12.1 (note values: faces turned up wet fully, smoothstep(0.15, 0.85, the normal's up part))"
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
   },
   {
-   "id": "look.wet_splash_band_m",
-   "value": 0.5,
-   "unit": "m",
-   "src": "5.12.1 (note value: walls take a splash band in their bottom 0.5 m)"
-  },
-  {
-   "id": "look.wet_saturation",
-   "value": 0.5,
-   "unit": "",
-   "src": "5.12.1 (note value: saturation rises by 1 + 0.5 x wet x darkening)"
-  },
-  {
-   "id": "look.wet_normal_flatten",
-   "value": 0.45,
-   "unit": "",
-   "src": "5.12.1 (note value: wet normals are flattened by up to 0.45 on faces turned up)"
-  },
-  {
-   "id": "look.wet_dampness_share",
+   "id": "look.colour.brick_red_2",
    "value": [
-    0.8,
+    0.53,
+    0.348,
     0.2
    ],
-   "unit": "",
-   "src": "5.12.3 (chosen 13c: local wetness = the wetness value x (0.8 + 0.2 x dampness))"
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
   },
   {
-   "id": "look.wet_puddle",
+   "id": "look.colour.brick_red_3",
    "value": [
-    1.25,
-    0.035,
-    0.01
+    0.623,
+    0.423,
+    0.251
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
+  },
+  {
+   "id": "look.colour.brick_red_4",
+   "value": [
+    0.481,
+    0.327,
+    0.203
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
+  },
+  {
+   "id": "look.colour.brick_red_5",
+   "value": [
+    0.573,
+    0.4,
+    0.254
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
+  },
+  {
+   "id": "look.colour.brick_red_6",
+   "value": [
+    0.436,
+    0.304,
+    0.199
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): near brick walls hue 44.3 to 49.7 degrees, chroma 12.0 to 26.3, pink share 0.05 to 0.11 (CIE Lab); this tone is the builder's first value inside that band, hue set a little to the yellow side because the grey day's cool light pulls the drawn wall back toward red"
+  },
+  {
+   "id": "look.colour.brick_soot_1",
+   "value": [
+    0.552,
+    0.381,
+    0.236
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
+  },
+  {
+   "id": "look.colour.brick_soot_2",
+   "value": [
+    0.513,
+    0.355,
+    0.221
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
+  },
+  {
+   "id": "look.colour.brick_soot_3",
+   "value": [
+    0.587,
+    0.409,
+    0.257
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
+  },
+  {
+   "id": "look.colour.brick_soot_4",
+   "value": [
+    0.482,
+    0.34,
+    0.221
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the wall between the windows, hue 44.9, chroma 12.0 (the sheet's sooted brick); the red brick's hue kept and its chroma cut for soot; builder's first value"
+  },
+  {
+   "id": "look.colour.brick_buff_1",
+   "value": [
+    0.624,
+    0.45,
+    0.306
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the right cottage, hue 49.7, chroma 16.5; 5.3.1 prior research (Hull red and buff): the buff brick taken toward the sheet's yellow side; builder's first value"
+  },
+  {
+   "id": "look.colour.brick_buff_2",
+   "value": [
+    0.56,
+    0.405,
+    0.279
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the right cottage, hue 49.7, chroma 16.5; 5.3.1 prior research (Hull red and buff): the buff brick taken toward the sheet's yellow side; builder's first value"
+  },
+  {
+   "id": "look.colour.brick_buff_3",
+   "value": [
+    0.682,
+    0.499,
+    0.348
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the right cottage, hue 49.7, chroma 16.5; 5.3.1 prior research (Hull red and buff): the buff brick taken toward the sheet's yellow side; builder's first value"
+  },
+  {
+   "id": "look.colour.brick_buff_4",
+   "value": [
+    0.489,
+    0.363,
+    0.263
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the right cottage, hue 49.7, chroma 16.5; 5.3.1 prior research (Hull red and buff): the buff brick taken toward the sheet's yellow side; builder's first value"
+  },
+  {
+   "id": "look.colour.mortar_rgb",
+   "value": [
+    0.304,
+    0.272,
+    0.243
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the joints of the near walls read as a dark warm grey; builder's first value"
+  },
+  {
+   "id": "look.colour.mortar_soot_rgb",
+   "value": [
+    0.321,
+    0.268,
+    0.221
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the joints of the sooted wall; builder's first value"
+  },
+  {
+   "id": "look.colour.paving_1",
+   "value": [
+    0.405,
+    0.387,
+    0.357
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): flags chroma 5.3 on the right pavement (dry) and 13.7 on the left (wet), hue 78.8; this tone is the builder's first value: a grey York stone with a trace of buff, no pink"
+  },
+  {
+   "id": "look.colour.paving_2",
+   "value": [
+    0.459,
+    0.434,
+    0.398
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): flags chroma 5.3 on the right pavement (dry) and 13.7 on the left (wet), hue 78.8; this tone is the builder's first value: a grey York stone with a trace of buff, no pink"
+  },
+  {
+   "id": "look.colour.paving_3",
+   "value": [
+    0.363,
+    0.349,
+    0.326
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): flags chroma 5.3 on the right pavement (dry) and 13.7 on the left (wet), hue 78.8; this tone is the builder's first value: a grey York stone with a trace of buff, no pink"
+  },
+  {
+   "id": "look.colour.paving_4",
+   "value": [
+    0.436,
+    0.403,
+    0.364
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): flags chroma 5.3 on the right pavement (dry) and 13.7 on the left (wet), hue 78.8; this tone is the builder's first value: a grey York stone with a trace of buff, no pink"
+  },
+  {
+   "id": "look.colour.paving_joint_rgb",
+   "value": [
+    0.2,
+    0.193,
+    0.18
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png) as the advisor measured it on 14 Dec 2026 (test/oracles/C5b/README.md, Calibration): the flags' joints; builder's first value"
+  },
+  {
+   "id": "look.colour.jitter",
+   "value": [
+    0.12,
+    0.08,
+    0.08
    ],
    "unit": "",
-   "src": "hollow height scale and shoreline noise: builder's first values (B-129: water stands on about four tenths of the noise at puddle level 1 and only in the deepest hollows at 0.35); the ramp 0.035: 5.12.3 (note value)"
-  },
-  {
-   "id": "look.wet_ladder",
-   "value": [
-    0.5,
-    0.55
-   ],
-   "unit": "",
-   "src": "the soaked band's colour factor 0.5: 5.12.3 (note value); the film's share of the puddle's mirror between puddles: builder's first value (B-129)"
-  },
-  {
-   "id": "look.wet_carried_dries_per_game_minute",
-   "value": 0.1,
-   "unit": "",
-   "src": "5.12.1 (first value, chosen 7 Dec: people, clothes and cars dry 0.1 of wetness a game minute indoors)"
-  },
-  {
-   "id": "look.wet_outdoor_margin_m",
-   "value": 20,
-   "unit": "m",
-   "src": "builder's first value (B-127: a material is outdoor once a shown piece of it stands inside data/map.json's footprint, with this margin; the rooms are drawn far off the map)"
-  },
-  {
-   "id": "look.wet_scan_frames",
-   "value": 30,
-   "unit": "",
-   "src": "builder's first value (B-127: the scene is walked for new lit materials every so many drawn frames)"
-  },
-  {
-   "id": "look.mirror_fall_over_m",
-   "value": 3,
-   "unit": "m",
-   "src": "builder's first value (B-138: the nearest street's fall is read this far to each side of the camera for the mirror's plane)"
-  },
-  {
-   "id": "look.mirror_clip_offset_m",
-   "value": 0.01,
-   "unit": "m",
-   "src": "5.12.3 (note value: oblique near-plane clipping, offset 0.01)"
-  },
-  {
-   "id": "look.ground_dry_albedo",
-   "value": [
-    0.104,
-    0.3,
-    0.25
-   ],
-   "unit": "",
-   "src": "5.3.2 prior research (measured reflectances: wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22) over light-weather.json wet_street_table's shares at wetness 1 (0.72, 0.57): dry asphalt 0.097 to 0.111 and dry flags 0.228 to 0.386; the middles 0.104 and 0.30, and setts 0.25: builder's first values inside those bands (B-130)"
-  },
-  {
-   "id": "look.spell_min_elevation_deg",
-   "value": 2,
-   "unit": "deg",
-   "src": "builder's first value (B-132: a bright spell is lit only with the sun this far above the horizon; light-weather.json bright_spell opens only by day)"
-  },
-  {
-   "id": "look.spell_exposure_keep",
-   "value": 0.9,
-   "unit": "",
-   "src": "builder's first value (B-132), from 5.12.2 step 2 (the shaded street keeps at least 0.8 of the grey day's level, a first value chosen 7 Dec): the eye may close to 0.9 of where it stood as the spell opened, which leaves room for the tone curve"
+   "src": "builder's first values: how far one brick and one flag may stray from its tone when the tile is drawn, and how much the odd brick is darkened (the old tile strayed by 0.3 and 0.2 and darkened by 0.3, which gave the crimson and pink bricks the judges named)"
   },
   {
    "id": "look.spell_sun_rgb",
    "value": [
     1.0,
-    0.86,
-    0.66
+    0.89,
+    0.74
    ],
    "unit": "",
-   "src": "builder's first value (B-132: the colour of low autumn sun; light-weather.json bright_spell gives no colour)"
+   "src": "production/lane/blueprint/look/F01-fable-quay-street/HANDOFF.md guess 2 (the spell's sun colour, paler than the Saltline note's 1, 0.72, 0.42 to keep clear of amber)"
   },
   {
-   "id": "look.spell_shadow",
+   "id": "look.spell_sky_rgb",
    "value": [
-    2048,
-    90,
-    0.0015,
-    0.2,
-    4
+    0.62,
+    0.74,
+    0.96
    ],
    "unit": "",
-   "src": "builder's first values (B-132: the shadow picture's size in pixels, its half width in metres round the camera, its depth bias, its bias along the surface's normal in metres, and the blur a shadow_softness of 1 would add)"
+   "src": "builder's first value: the sky light's colour in a bright spell (F01's clear sky between horizon and zenith)"
   },
   {
-   "id": "look.rain_most",
-   "value": 9000,
+   "id": "look.spell_sky_light_share",
+   "value": 0.72,
    "unit": "",
-   "src": "5.12.4 (note value: the most drawn is round(9,000 x the preset's rain density))"
+   "src": "builder's first value: the sky light kept in a bright spell, so shadows are not black"
+  },
+  {
+   "id": "look.spell_exposure",
+   "value": 1.2,
+   "unit": "",
+   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b): the spell's exposure over what the eye settles at, set by the blown-pixel measure at the three stands and by F01's brighter spell"
+  },
+  {
+   "id": "look.air_density_share",
+   "value": 0.3,
+   "unit": "",
+   "src": "production/lane/blueprint/look/F01-fable-quay-street/HANDOFF.md guess 8 (air density at 0.3 of the data's, its ceiling kept)"
+  },
+  {
+   "id": "look.shadow_map_px",
+   "value": [
+    1024,
+    2048,
+    4096
+   ],
+   "unit": "px",
+   "src": "builder's first values by preset (low, medium, high); F01 and the Saltline code note use one 4096 map"
+  },
+  {
+   "id": "look.shadow_reach_m",
+   "value": [
+    150,
+    170
+   ],
+   "unit": "m",
+   "src": "builder's first values: the sun's shadow box, its half width across the view and how far ahead of the camera its centre sits is the half width less 20 m (the far end of Quay Street from the quay stands 140 m off)"
+  },
+  {
+   "id": "look.shadow_bias",
+   "value": [
+    -0.0004,
+    0.06
+   ],
+   "unit": "",
+   "src": "builder's first values (depth bias, normal bias in metres) for a box this wide"
+  },
+  {
+   "id": "look.shadow_radius",
+   "value": [
+    1.5,
+    3.5
+   ],
+   "unit": "",
+   "src": "light-weather.json bright_spell shadow_softness 0.35 read as a tight edge; builder's first values (blur radius in the spell and on the grey day)"
+  },
+  {
+   "id": "look.spell_sky_gain",
+   "value": 0.9,
+   "unit": "",
+   "src": "builder's first value: F01's bright spell sky in the game's scene units (F01's sky stands near 1 where the game's overcast stands near 0.4)"
+  },
+  {
+   "id": "look.spell_cloud",
+   "value": 1,
+   "unit": "",
+   "src": "his pick of 14 Dec 13:39 (F01's sky, with its broken cloud, is the look's source; build/DECISIONS.md B-127); 0 leaves the bright spell's sky clear (5.12.9 item 3's reading)"
+  },
+  {
+   "id": "look.zone_east_more_m",
+   "value": 57,
+   "unit": "m",
+   "src": "builder's first value (C5b, B-128): how far east of the drawn zone's own limit (data/tune.json kit.zone.x1_m, 188 m, which the builder may no longer write) the map's plots are also built, to the east end of the ship's stores on The Quay, so the far end of the quay road stands built in the pictures and is not bare ground"
+  },
+  {
+   "id": "look.made_ground_cell_m",
+   "value": 10,
+   "unit": "m",
+   "src": "builder's first value (C5b, LOOK-F01-GEN; build/DECISIONS.md B-156): the side of a cell of the made ground under the town, so a cell whose middle lies in the map's water or on a bridge's span can be left out (the made ground was one sheet and lay over the Old Basin's mouth)"
+  },
+  {
+   "id": "look.span_edge_m",
+   "value": 0.2,
+   "unit": "m",
+   "src": "builder's first value (C5b, LOOK-F01-GEN; B-156): how far past its footway a road's span reaches before the water begins, the parapet's own thickness; with the quay road's 4.5 m half carriageway and 2 m footway it gives the 6.7 m the map's water outlines leave the basin bridge (data/map.json water: 6.625 m)"
+  },
+  {
+   "id": "look.gable_window",
+   "value": [
+    1.5,
+    0.5
+   ],
+   "unit": "",
+   "src": "builder's first values (C5b, LOOK-F01-GEN; build/DECISIONS.md B-157; 5.3.1 the terrace carcass and its sash window): a house's or shop's side wall with no building plot within the first (m) is a gable end and carries one sash on each floor above the ground, with its sill and lintel; the second is where the sash sits, as a share of the half depth from the ridge toward the front. F01's gable ends carry windows and lettering; the game's stood blank"
+  },
+  {
+   "id": "look.gable_name",
+   "value": [
+    3.4,
+    0.34,
+    0.95,
+    0.86,
+    260,
+    0.4,
+    0.86,
+    0.83,
+    0.74,
+    0.35
+   ],
+   "unit": "",
+   "src": "builder's first values (C5b, LOOK-F01-GEN, LOOK-F01-TEX; production/lane/blueprint/look/F01-fable-quay-street/src/60c-fronts.js paints its corner shop's name on the gable end; the wording is the plot's own name and use from data/map.json, as the fascia's is): a shop's name painted on its free gable end, on the floor above the shop, between the gable's sash and the back corner. In order: the most the lettering spans, in metres (0 paints none); its height as a share of that span; how far over the upper floor's floor line its foot stands, in metres (the sash's sill stands at 0.85); how thick the paint lies (1 hides the brick); how many flecks of it have gone; how much thinner it lies along a course's joint; the paint's colour, red, green and blue (an off-white gone cream); and the clear brick kept at each end of the stretch, in metres"
+  },
+  {
+   "id": "look.spell_water_rgb",
+   "value": [
+    0.27,
+    0.3,
+    0.36,
+    0.95,
+    0.86,
+    0.72
+   ],
+   "unit": "",
+   "src": "builder's first value (C5b): what the harbour and the wet ground mirror in a bright spell, three numbers away from the sun (the departing rain's slate) and three toward it (the low sun's side of the sky), from F01's sky tones in the game's scene units"
+  },
+  {
+   "id": "look.glare_cap",
+   "value": 1.1,
+   "unit": "",
+   "src": "light-weather.json bright_spell exposure_note (glare reads as glare); builder's first value (C5b): the most the sun's own highlight on the water may add, in scene units, set by the blown-pixel measure at the landing (F01's landing blew 0.0022 of the pixels under the horizon)"
+  },
+  {
+   "id": "look.wet_blend",
+   "value": [
+    0.15,
+    0.85
+   ],
+   "unit": "",
+   "src": "light-weather.json wet_street_table chosen_note (roughness blends with smoothstep(0.15, 0.85, wetness))"
+  },
+  {
+   "id": "look.wet_puddles",
+   "value": [
+    0.5,
+    0.14,
+    0.4,
+    0.31,
+    0.07
+   ],
+   "unit": "",
+   "src": "light-weather.json wet_road look_values_existing wet_film_from 0.5 (standing water begins there); builder's first value (C5b, LOOK-F01-GROUND): the share of the ground's hollows that hold water at the least and at full wetness, and the hollows' two noise frequencies a metre (F01 draws its hollows from world-space noise)"
+  },
+  {
+   "id": "look.wet_glint",
+   "value": [
+    60,
+    900,
+    0.05
+   ],
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-GROUND): the sun's highlight on wet ground: its tightness on the film and on standing water, and the ripple that breaks the film's mirror"
+  },
+  {
+   "id": "look.wet_sun_gain",
+   "value": 0.6,
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-GROUND): the sun's highlight on wet ground as a share of the sun's own light, before the cap (look.glare_cap)"
+  },
+  {
+   "id": "look.water_mirror_share",
+   "value": 0.72,
+   "unit": "",
+   "src": "builder's first value (C5b): how much of the sky's tone the harbour gives back, so the sea reads darker than the sky and the horizon shows (F01's sea has a near-black body)"
+  },
+  {
+   "id": "look.camera_far_m",
+   "value": 2000,
+   "unit": "m",
+   "src": "builder's first value (C5b, LOOK-F01-GEN): how far the game's camera draws, so the far bank across the harbour (about 900 m) and the dock sheds east are in its picture as they are in a stand's (harness/reads/reads.js view() draws to 2,000 m); the prototype's 620 m cut them off"
+  },
+  {
+   "id": "look.spell_bank",
+   "value": [
+    0.25,
+    0.8,
+    0.2,
+    0.75
+   ],
+   "unit": "",
+   "src": "builder's first values (C5b, LOOK-F01-POST): the departing rain's bank in a bright spell's sky (F01 HANDOFF.md: the rain going off as a dark bank on the far side). In order: how dark it stands as a share of F01's own bank (1 leaves F01's); the two edges of its arc, as the share of the way round toward the sun where it ends and where it is whole (F01's bank thinned by a power of the same share and left clear sky showing through it at the horizon); and how much of its darkness the harbour and the wet ground mirror away from the sun. Set so the sunlit street and what lies beyond stand light against it (C5b-O5)"
+  },
+  {
+   "id": "look.wet_grazing",
+   "value": [
+    0.9,
+    0.99
+   ],
+   "unit": "",
+   "src": "builder's first values (C5b, LOOK-F01-GROUND): a wet film mirrors more the flatter it is seen, as wet road does toward the far end of a street (his ruling of 3 Oct: the wet street dark and mirroring; F01's far road mirrors the sky). The two edges are one less the cosine of the angle from straight down: from the first (about 6 degrees above the ground) the film's mirror share rises from its material's own to whole at the second (about half a degree)"
+  },
+  {
+   "id": "look.wet_mirror",
+   "value": [
+    0,
+    0.02,
+    0.18,
+    0.5,
+    0.012,
+    0.0015,
+    0.4,
+    40,
+    90
+   ],
+   "unit": "",
+   "src": "C5b, LOOK-F01-GROUND (the ground's mirror of the street itself: production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js renderMirror and 50-materials.js GLSL_GROUND_REFL for the method; his ruling of 3 Oct: the wet street dark and mirroring; build/DECISIONS.md B-171). In order: the level the mirror stands at, in metres over the map's datum (data/map.json quay_road z: 0, the quay road, the landing and the foot of Quay Street); how far under that level a piece must stand to be left out of the mirror (m; builder's first value); the two edges of the fade by a ground's height off the level, in metres (F01's 0.18 and 0.5: a pavement mirrors whole, Quay Street's climb loses the mirror and keeps the sky's tone); how far the mirror is spread up and down the picture on the wet film and on standing water, as shares of the picture's height (builder's first values; F01 spreads by roughness through the mirror's smaller copies); how far the film's ripple shifts what it mirrors, as a share of the picture a unit of tilt (builder's first value); and the mirror's reach from the eye, whole to the first distance and gone by the second, in metres (builder's first values: past it the half-size mirror holds little, and the far road keeps the sky's tone as it had before)"
+  },
+  {
+   "id": "look.pavement_back_m",
+   "value": 1.5,
+   "unit": "m",
+   "src": "builder's first value (C5b, LOOK-F01-GROUND; C5b-O4): how far behind a pavement's back a built plot's front may stand for the flags to run on to it. The map leaves 1 m between the quay road's north pavement (its back at 6.5 m) and the plots (7.5 m), which the land filled with setts; F01 flags its pavements to the wall"
+  },
+  {
+   "id": "look.wet_upright",
+   "value": [
+    0.55,
+    0.26,
+    0.55,
+    0.9,
+    4,
+    0.3,
+    0.5,
+    0.2,
+    1.5
+   ],
+   "unit": "",
+   "src": "C5b, LOOK-F01-MAT (build/DECISIONS.md B-143): rain on upright faces, as SALTLINE-CODE-NOTE 2.6 gives the method and F01's brick row its first values (production/lane/blueprint/look/F01-fable-quay-street/src/50-materials.js WET brick 0.26, 0.55, 0.55). In order: how wet an upright face gets, as a share of the one wetness value (0.55); how much a fully wet face darkens (0.26); the streaks, a base and a swing on stretched noise (0.55 and 0.9, the note's); the streaks' grain across and down a wall, a metre (builder's first values); the height of the splash band at a standing piece's foot, wet whole (0.5 m, the note's); the share of all this a painted material takes (builder's first value; F01's paint row darkens 0.05 against brick's 0.26); and how much the colour deepens with the darkening (1.5: three times the note's 0.25 times 2, the builder's value of 15 Dec, B-169: the note's figure sits under Saltline's teal lift, which raises green with blue; the game's day grade lifts blue alone, so darkened warm brick drifted to maroon, and at the picture's full scale its pink share read 0.165 of 0.15 at Quay Street from the quay. Measured there and at Mickey's front: 0 gives 0.193 and 0.156, 0.5 gives 0.165 and 0.130, 1 gives 0.141 and 0.110, 1.5 gives 0.120 and 0.092, against the Hook sheet's own walls at 0.05 to 0.11). Faces that look down stay dry; nothing is wet indoors"
+  },
+  {
+   "id": "look.spell_cloud_shade",
+   "value": [
+    0.011,
+    0.85,
+    0.36,
+    0.5,
+    0,
+    210,
+    0
+   ],
+   "unit": "",
+   "src": "C5b, LOOK-F01-SUN (build/DECISIONS.md B-142): broken cloud between a bright spell's sun and the street lays soft patches of shade on it. In order: the pattern's grain a metre (F01's 0.011, patches about 90 m across; production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js, look bright, cloud); the share of the sun's light a patch takes (builder's first value; F01's 0.92); the two edges of a patch in the pattern's own value, more shade as both rise (builder's first values); how far the pattern drifts away from the sun in a game minute, in metres (builder's first value: 2 m a real second at 120 real seconds a game hour); and where the pattern lies at minute 0, metres east and north (builder's first values). 0 in the second place lifts the shade"
+  },
+  {
+   "id": "look.mirror_horizon_share",
+   "value": 0.92,
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-GROUND): the share of the horizon's tone that the water and the wet ground mirror outside a spell. 0.92 is where the sky's shader draws its own horizon, so the far sea meets the sky with no dark line. The row stood at 0.8 while one build gave two exposures (build/DECISIONS.md B-148, B-149: at 0.92 the brick's pink share at Mickey's front read 0.162 of 0.15 in the eye's darker state); with the eye mended (B-152, B-153) it reads 0.117 and 0.081 at 0.92 (B-156)"
+  },
+  {
+   "id": "look.stepped_measure_s",
+   "value": 0.5,
+   "unit": "s of step time",
+   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): on the stepped clock, the step time that must pass between two of the eye's measures; the picture is drawn for the measure when a run of steps is presented, by the step count alone. Frames the machine's clock draws never measure there, so the same steps and camera give the same exposure. On the real clock look.measure_per_s stands"
+  },
+  {
+   "id": "look.cut_speed_m_s",
+   "value": 30,
+   "unit": "m/s",
+   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): the game's own camera moving faster than this between two of the eye's measures has cut to another place (a restored save); its measure there is always taken and the eye opens settled on it. 30 m/s is 67 miles an hour, faster than anything in the town is driven"
+  },
+  {
+   "id": "look.car_finish",
+   "value": [
+    0.34,
+    0.1,
+    0.22,
+    0.3,
+    0.4,
+    0.06,
+    0.5,
+    1.6,
+    0.7,
+    0.14
+   ],
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153): a parked car's surfaces. In order: the paint's roughness and metalness; the lamps', caps' and wheels' roughness and metalness; the glass's opacity, roughness and metalness. The glass's opacity is the driving study's own car's, 0.4 (production/lane/blueprint/quay-run/source/src/gfx/carmodel.js buildPlayerCar; B-159): glass seen through to the seats; and last the glass's share of the street's picture it reflects (the shop glass's own picture, maptown.js): the study's 1.6 (its glass's envMapIntensity); then the paint's clear coat and that coat's roughness, the study's 0.7 and 0.14 (its own car's paint)"
+  },
+  {
+   "id": "look.colour.car_glass_rgb",
+   "value": [
+    0.11,
+    0.14,
+    0.15
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153): a parked car's glass, dark with the grey sky in it"
+  },
+  {
+   "id": "look.cut_m",
+   "value": 5,
+   "unit": "m",
+   "src": "builder's first value (C5b, build/DECISIONS.md B-152; 5.12.2 step 2): the picture drawn from a place this much further on than the game's own camera moved between two of the eye's measures was cut to another view (a fixed view placed, moved or taken away); its measure is always taken and the eye opens settled on it"
+  },
+  {
+   "id": "look.rain_streak_seed",
+   "value": 1990,
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-POST; build/DECISIONS.md B-164): the seed the rain's streaks are placed from when the picture is set up, the same on every load (src/render/effects.js mkRain). The year the game is set in; not picked by any reading"
+  },
+  {
+   "id": "look.gull_seed",
+   "value": 1990,
+   "unit": "",
+   "src": "builder's first value (C5b; build/DECISIONS.md B-164): the seed the twelve gulls' rounds are placed from when the picture is set up, the same on every load (src/render/effects.js mkGull). The year the game is set in; not picked by any reading"
+  },
+  {
+   "id": "look.rain_streaks",
+   "value": [
+    26,
+    15,
+    26,
+    2.28,
+    -9.4,
+    -1.66,
+    0.82,
+    1.18,
+    0.03,
+    0.0032,
+    0.7,
+    2.6,
+    0.82,
+    0.75,
+    0.6,
+    9000
+   ],
+   "unit": "",
+   "src": "C5b, LOOK-F01-POST (build/DECISIONS.md B-165): the rain's streaks, 5.12.4's note values with F01's bearing (production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js GLSL_RAIN_V). In order: the box that wraps round the eye (26 by 15 by 26 m: east, up, south); a drop's velocity in the drawn world (m/s: east, up, south): the part's fall of 9.4 and its drift of 2.82 (the root of 2.6 and 1.1 squared) along the bearing F01's rain and smoke lean by (east 0.81, north 0.59; the data holds no wind); each drop's speed from 0.82 to 1.18 of that; its length, 0.03 s of travel; the least width (m; F01's 0.0032); the fade in from 0.7 to 2.6 m from the eye; the fade out from 0.82 of the box's half (F01's); the pixel's share of the least width (0.75); the rain level at which every drop is drawn (0.6); the most drops (9,000), which a preset takes by its rain density (look.rain_density)"
   },
   {
    "id": "look.rain_density",
@@ -514,73 +932,7 @@
     1
    ],
    "unit": "",
-   "src": "5.12.7 (rain density by preset: low 0.5, medium 0.8, high 1)"
-  },
-  {
-   "id": "look.rain_box_m",
-   "value": [
-    26,
-    15,
-    26
-   ],
-   "unit": "m",
-   "src": "5.12.4 (note value: a 26 by 15 by 26 m box that wraps round the camera)"
-  },
-  {
-   "id": "look.rain_velocity_m_s",
-   "value": [
-    -2.6,
-    -9.4,
-    1.1
-   ],
-   "unit": "m/s",
-   "src": "5.12.4 (note value: velocity (-2.6, -9.4, 1.1) m/s)"
-  },
-  {
-   "id": "look.rain_drop",
-   "value": [
-    0.82,
-    1.18,
-    0.03,
-    0.004
-   ],
-   "unit": "",
-   "src": "5.12.4 (note values: each drop x 0.82 to 1.18; length 0.03 x speed); the drop's own width 0.004 m: builder's first value (B-133)"
-  },
-  {
-   "id": "look.rain_fade",
-   "value": [
-    0.7,
-    2.6,
-    0.75
-   ],
-   "unit": "",
-   "src": "5.12.4 (note values: drops fade in from 0.7 to 2.6 m; width never under a pixel, distance x pixel size x 0.75)"
-  },
-  {
-   "id": "look.rain_light",
-   "value": [
-    0.15,
-    1.9,
-    0.72
-   ],
-   "unit": "",
-   "src": "5.12.4 (note values: ambient the air's colour x 0.15; backlight the light's colour x 1.9 x a Henyey-Greenstein phase with g 0.72)"
-  },
-  {
-   "id": "look.rain_share_per_s",
-   "value": 0.8,
-   "unit": "",
-   "src": "5.12.4 (note value: on a change of spell the share eases toward its target at 0.8 a second)"
-  },
-  {
-   "id": "look.wet_glint",
-   "value": [
-    300,
-    6
-   ],
-   "unit": "",
-   "src": "builder's first values (B-134: how sharp the low sun's glint is in the wet film, and how far the film's small waves tilt it; light-weather.json bright_spell glare_on_wet gives no figure)"
+   "src": "5.12.7 (the presets' rain density: 0.5, 0.8, 1, 1 for low, medium, high and ultra; the game has the first three): the share of look.rain_streaks' most drops a preset draws, 4,500, 7,200 and 9,000 (5.12.4). C7 proves the presets"
   }
  ],
  "materials": [
@@ -592,13 +944,7 @@
     0.8,
     0.2
    ],
-   "src": "5.12.5 (note values: the default macro row; colour variation, roughness variation, noise frequency a metre, grime amount); wet: 5.12.1 (note values: the default row; brick, render, slate, timber, cloth, chosen 13c)",
-   "wet": [
-    0.42,
-    0.38,
-    0.5,
-    0
-   ]
+   "src": "5.12.5 (note values: the default macro row; colour variation, roughness variation, noise frequency a metre, grime amount)"
   },
   {
    "id": "asphalt",
@@ -608,12 +954,11 @@
     0.3,
     0.3
    ],
-   "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile); wet: 5.12.1 (note values: the asphalt row; its darkening and wet roughness are replaced in use by light-weather.json wet_street_table, LEDGER data wins)",
+   "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile); wet (darkening at full wetness, the mirror's share between puddles, the puddles' share): light-weather.json wet_street_table rain row (albedo share of dry 0.72, so 0.28); the mirror's share is F01 HANDOFF.md guess 8 (0.3 between puddles; the data's 0.06 roughness made the whole road a mirror); builder's first values (C5b)",
    "wet": [
-    0.45,
-    0.3,
-    0.5,
-    0
+    0.28,
+    0.7,
+    1.0
    ]
   },
   {
@@ -630,13 +975,7 @@
     0.35,
     0.4
    ],
-   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124); wet: 5.12.1 (note values: the paint row)",
-   "wet": [
-    0.05,
-    0.62,
-    0.65,
-    0.7
-   ]
+   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.7 where it stood at 0.35, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
   },
   {
    "id": "paint_iron",
@@ -652,13 +991,7 @@
     0.2,
     0.5
    ],
-   "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront); wet: 5.12.1 (the paint row: painted street furniture takes it, chosen 13c)",
-   "wet": [
-    0.05,
-    0.62,
-    0.65,
-    0.7
-   ]
+   "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront)"
   },
   {
    "id": "paving",
@@ -668,61 +1001,83 @@
     0.8,
     0.2
    ],
-   "src": "C6: paving flags and setts. macro: 5.12.5's default row (note values). wet: darkening and wet roughness from light-weather.json wet_street_table (LEDGER data wins, 5.12.1); vertical wetness and beads from the note's asphalt row",
    "wet": [
     0.43,
-    1,
-    0.5,
-    0
-   ]
+    0.45,
+    0.7
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry 0.57, so 0.43); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.45 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
   },
   {
-   "id": "kerbstone",
+   "id": "setts",
    "macro": [
     0.14,
     0.1,
     0.8,
     0.2
    ],
-   "src": "C6: kerbstone. macro: 5.12.5's default row (note values). wet: darkening and wet roughness from light-weather.json wet_street_table (LEDGER data wins, 5.12.1); vertical wetness 0.5 and beads 0 from the note's asphalt row, for kerb faces",
    "wet": [
     0.43,
-    1,
+    0.35,
+    0.8
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry kerbstone 0.57, so 0.43, read for granite setts); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.35 where it stood at 0.22, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+  },
+  {
+   "id": "deck",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "wet": [
+    0.35,
     0.5,
-    0
-   ]
+    0.35
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b) for sawn boards, between the table's asphalt and paving C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.5 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
   },
   {
-   "id": "metal",
+   "id": "slate",
    "macro": [
     0.14,
     0.1,
     0.8,
     0.2
    ],
-   "src": "C6: bare metal street furniture. macro: 5.12.5's default row (note values). wet: 5.12.1 (note values: the metal row)",
    "wet": [
-    0,
-    0.7,
-    0.55,
-    0.5
-   ]
+    0.15,
+    0.45,
+    0
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b, LOOK-F01-MAT; build/DECISIONS.md B-143): a slate roof lies open to the rain, so it darkens a little, mirrors the sky by the angle it is seen at and takes the sun's highlight in a bright spell (F01's slate row 0.38, 0.58, 0.8 is for a material with a roughness; this one has none); no water stands on a pitch, so the puddles' share is 0"
   },
   {
-   "id": "glass",
+   "id": "car_paint",
    "macro": [
-    0.14,
+    0.06,
     0.1,
     0.8,
-    0.2
+    0.25
    ],
-   "src": "C6: glass and water. macro: 5.12.5's default row (note values; unused on glass). wet: 5.12.1 (note values: the glass and water row)",
-   "wet": [
-    0,
-    1,
-    0,
-    0
-   ]
+   "paint": [
+    0.12,
+    0.25,
+    0.2,
+    0.45
+   ],
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's paint. macro: less colour variation than a wall (0.06), the default row's roughness variation and grain, a little more grime; paint amounts (chips, scratches, chalk, dirt): few chips, some scratches, a chalked top coat and the road's dirt"
+  },
+  {
+   "id": "car_trim",
+   "macro": [
+    0.08,
+    0.1,
+    0.8,
+    0.25
+   ],
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's rubber, plastic, lamps and wheels: the default row's note values with less colour variation and a little more grime"
   }
  ]
 }

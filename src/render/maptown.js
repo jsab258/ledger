@@ -8,8 +8,9 @@
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
-import { wetShelter } from './wet.js';
-import { lookNum } from './look.js';
+import { dressStreet } from './dress.js';
+import { parkCars } from './parkedcars.js';
+import { lookNum, lookHex, lookTones } from './look.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
@@ -25,9 +26,16 @@ const K = (k) => num('kit.' + k);
 const COURSE_MM = lookNum('look.brick_course_mm');
 // 5.12.5 (rounded edges): the bevel, and the least size a piece must have every way to take it (data/look.json)
 const RELIEF = lookNum('look.brick_relief');
-const ALBEDO = lookNum('look.ground_dry_albedo'); // C6 (5.3.2): the dry reflectance of asphalt, flags and setts
 const BEVEL_M = lookNum('look.bevel_m'),
   BEVEL_MIN_M = BEVEL_M * lookNum('look.bevel_min_side_bevels');
+// C5b (B-156): the made ground's cell, and how far a span's strip reaches past its footway (data/look.json)
+const MADE_CELL_M = lookNum('look.made_ground_cell_m'),
+  SPAN_EDGE_M = lookNum('look.span_edge_m');
+// C5b (B-157): a gable end's windows: how far a side wall must stand clear of any building, and where along the
+// half depth toward the front the sash sits
+const GABLE = lookNum('look.gable_window');
+// C5b: a shop's name painted on its free gable end (data/look.json look.gable_name; gableNameTex below)
+const GNAME = lookNum('look.gable_name');
 // A text row of the kit (which streets are built, which rooms have an inside), read here on the drawing's own side
 // from the same data/tune.json the game's reader holds: the drawing calls nothing under src/game that the game
 // itself does not call.
@@ -110,6 +118,8 @@ function put(parent, geos, material, name) {
   const g = list.length === 1 ? list[0] : mergeGeometries(list, false);
   const m = new THREE.Mesh(g, material);
   m.name = name || '';
+  // C5b (LOOK-F01-SUN): every solid piece casts and takes the sun's shadow; see-through layers do neither
+  m.castShadow = m.receiveShadow = !material.transparent;
   parent.add(m);
   return m;
 }
@@ -297,10 +307,44 @@ function faceTex(kind) {
   return tex(c, false);
 }
 
-export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null, roadPlane: null };
+// C5b (LOOK-F01-TEX): a name painted straight on brick. Only the letters are drawn, so the wall shows between them;
+// the paint is thinner along each course's joint and flecked where it has gone, the flecks placed by the plot's own
+// id, so they are the same every load. Numbers: data/look.json look.gable_name.
+function gableNameTex(lines, fontKey, key, metres) {
+  const w = 1024, h = Math.round(w * GNAME[1]), c = canvas(w, h), x = c.getContext('2d');
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillStyle = `rgba(${Math.round(GNAME[6] * 255)},${Math.round(GNAME[7] * 255)},${Math.round(GNAME[8] * 255)},${GNAME[3]})`;
+  const line = (t, px, cy) => {
+    x.font = worldFont(fontKey, px);
+    while (x.measureText(t).width > w * 0.94 && px > 10) x.font = worldFont(fontKey, (px -= 2));
+    x.fillText(t, w / 2, cy);
+  };
+  if (lines.length > 1) {
+    line(lines[0], h * 0.56, h * 0.34);
+    line(lines[1], h * 0.27, h * 0.8);
+  } else line(lines[0], h * 0.66, h * 0.52);
+  x.globalCompositeOperation = 'destination-out';
+  const course = ((COURSE_MM / 1000) * h) / metres;
+  x.fillStyle = `rgba(0,0,0,${GNAME[5]})`;
+  for (let y = course * 0.5; y < h; y += course) x.fillRect(0, Math.round(y) - 1, w, 2);
+  for (let i = 0; i < GNAME[4]; i++) {
+    const s = 2 + hash(key, 'gs' + i) * 9;
+    x.fillStyle = `rgba(0,0,0,${0.35 + 0.65 * hash(key, 'ga' + i)})`;
+    x.fillRect(hash(key, 'gx' + i) * w, hash(key, 'gy' + i) * h, s * (1 + 2 * hash(key, 'gw' + i)), s);
+  }
+  return tex(c, false);
+}
+
+export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null };
 
 // The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame;
 // `renderer`, when given, takes the one picture of the street that the office's plate glass reflects (4.3.1).
+// glass that reflects the street's picture: the picture is taken by day, so its share fades as night comes on
+function fadeGlassByNight(mesh, glass) {
+  const full = glass.envMapIntensity;
+  mesh.onBeforeRender = () => (glass.envMapIntensity = full * (1 - 0.92 * U.uNight.value));
+}
 export function buildMapTown(scene, offset, renderer) {
   const MAP = JSON.parse(MAP_TEXT);
   const ROOMS = JSON.parse(ROOMS_TEXT);
@@ -311,23 +355,10 @@ export function buildMapTown(scene, offset, renderer) {
   mapTown.root = root;
   // 5.12.5: every surface material carries its macro row and draws the grime its pieces are baked with
   const L = (o) => grimed(new THREE.MeshLambertMaterial(o));
-  // C6 (5.12.1, 5.3.2): kind is the surface's wet kind (asphalt, paving, kerbstone); albedo, where given, is its dry
-  // reflectance from data/look.json: the tile's own mean (read back as drawn, linear) is brought to it by the
-  // material's colour, so the road and the flags stand at measured values and their wet rows darken from there
-  const ground = (t, row, normal, kind, albedo) => {
+  const ground = (t, row, normal) => {
     const m = grimed(new THREE.MeshLambertMaterial({ map: t, normalMap: normal || null, side: THREE.DoubleSide }), row);
     if (normal) m.normalScale.set(RELIEF[1], RELIEF[1]);
     m.userData.ground = true;
-    if (kind) m.userData.wetKind = kind;
-    if (albedo && t.image) {
-      const c = canvas(64, 64), x = c.getContext('2d');
-      x.drawImage(t.image, 0, 0, 64, 64);
-      const d = x.getImageData(0, 0, 64, 64).data, lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-      let sum = 0;
-      for (let i = 0; i < d.length; i += 4) sum += 0.2126 * lin(d[i] / 255) + 0.7152 * lin(d[i + 1] / 255) + 0.0722 * lin(d[i + 2] / 255);
-      const mean = sum / (d.length / 4);
-      if (mean > 0) m.color.setScalar(albedo / mean);
-    }
     return m;
   };
   // plain(): one plain colour. paint(): the same with the shared paint layer of its material row (5.12.5): 'paint' for
@@ -349,16 +380,23 @@ export function buildMapTown(scene, offset, renderer) {
   const texed = new Map();
   const texMat = (key, make, o = {}, row = 'default') => texed.get(key) || (texed.set(key, grimed(new THREE.MeshLambertMaterial(Object.assign({ map: make() }, o)), row)), texed.get(key));
   // the ground tiles come with the normal maps their makers already draw (joints and aggregate), unused here until now
-  const GT = { asphalt: groundTex('asphalt'), flags: groundTex('flags'), setts: groundTex('setts') };
+  // C5b (LOOK-F01-TEX; 5.10: the Hook sheet governs palette): brick and flags are drawn from the tones of
+  // data/look.json (look.colour.*), never from colours written here
+  const STRAY = lookNum('look.colour.jitter');
+  const bricks = (name, mortar) => ({ mortar: lookHex(mortar), bricks: lookTones(name), jitter: STRAY[0], dark: STRAY[2] });
+  const GT = { asphalt: groundTex('asphalt'), flags: groundTex('flags', { joint: lookHex('look.colour.paving_joint_rgb'), flags: lookTones('paving'), jitter: STRAY[1] }), setts: groundTex('setts') };
   const M = {
-    brick: { soot: relief(brickTex('soot', COURSE_MM, RELIEF[0])), red: relief(brickTex('red', COURSE_MM, RELIEF[0])), yellow: relief(brickTex('yellow', COURSE_MM, RELIEF[0])) },
+    brick: {
+      soot: relief(brickTex('soot', COURSE_MM, RELIEF[0], bricks('brick_soot', 'look.colour.mortar_soot_rgb'))),
+      red: relief(brickTex('red', COURSE_MM, RELIEF[0], bricks('brick_red', 'look.colour.mortar_rgb'))),
+      yellow: relief(brickTex('yellow', COURSE_MM, RELIEF[0], bricks('brick_buff', 'look.colour.mortar_rgb'))),
+    },
     stone: relief(brickTex('stone', COURSE_MM, RELIEF[0])),
-    slate: L({ map: slateTex(), side: THREE.DoubleSide }),
-    asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap, 'asphalt', ALBEDO[0]),
-    flags: ground(GT.flags.map, undefined, GT.flags.normalMap, 'paving', ALBEDO[1]),
-    setts: ground(GT.setts.map, undefined, GT.setts.normalMap, 'paving', ALBEDO[2]),
-    kerb: ground(GT.flags.map, undefined, GT.flags.normalMap, 'kerbstone', ALBEDO[1]), // C6: the kerb's own material, so it carries its own wet row
-    planks: ground(plainTex('planks')),
+    slate: grimed(new THREE.MeshLambertMaterial({ map: slateTex(), side: THREE.DoubleSide }), 'slate'), // C5b: its own row, which carries wet
+    asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
+    flags: ground(GT.flags.map, 'paving', GT.flags.normalMap),
+    setts: ground(GT.setts.map, 'setts', GT.setts.normalMap),
+    planks: ground(plainTex('planks'), 'deck'),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),
@@ -374,7 +412,31 @@ export function buildMapTown(scene, offset, renderer) {
     wood: plain('#5a4630'),
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
-  M.water.userData.wetKind = 'glass'; // 5.12.1: glass and water share a row
+
+  // C5b: each surface's kind, for the kinds view (effects.js drawKinds; test/oracles/C5b/README.md)
+  for (const k in M.brick) M.brick[k].userData.kind = 'brick';
+  M.asphalt.userData.kind = 'asphalt';
+  M.flags.userData.kind = 'paving';
+  M.setts.userData.kind = 'setts';
+  M.water.userData.kind = 'water';
+  // C5b (LOOK-F01-POST, the sea; the sun glare fault of F01's judging): the harbour mirrors the sky by the angle it
+  // is seen at, the slate of the departing rain away from the sun and the bright side toward it, and the sun's own
+  // highlight on it is held under a cap so the glare reads as glare and never as a blown white
+  M.water.onBeforeCompile = (sh) => {
+    for (const k of ['uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uWaterShare']) sh.uniforms[k] = U[k];
+    sh.uniforms.uWetZ = { value: new THREE.Vector2(...lookNum('look.wet_grazing')) }; // seen flat, the water mirrors whole (as the wet ground does)
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform float uWaterShare; uniform vec2 uWetZ;')
+      .replace(
+        '#include <opaque_fragment>',
+        `{ vec3 wV = normalize(vViewPosition); float wF = 0.02 + 0.98 * pow(1.0 - max(dot(normal, wV), 0.0), 5.0);
+          vec3 wR = inverseTransformDirection(reflect(-wV, normal), viewMatrix);
+          float wT = clamp(dot(normalize(wR.xz + vec2(1e-5)), uSunFlat) * 0.5 + 0.5, 0.0, 1.0);
+          outgoingLight = (totalDiffuse + totalEmissiveRadiance) * (1.0 - wF) + mix(uWaterSky, uWaterSun, wT * wT * wT) * wF * mix(uWaterShare, 1.0, smoothstep(uWetZ.x, uWetZ.y, 1.0 - max(dot(normal, wV), 0.0))) + min(totalSpecular, vec3(uGlareCap)); }
+        #include <opaque_fragment>`,
+      );
+  };
+  M.water.customProgramCacheKey = () => 'harbour';
 
   // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
   const road = (id) => MAP.roads.find((r) => r.id === id);
@@ -383,8 +445,10 @@ export function buildMapTown(scene, offset, renderer) {
   const qsTop = QS.pts[QS.pts.length - 1][1], qsTopZ = QS.z[QS.z.length - 1];
   const hill = (y) => (y <= qsY0 + qsLen ? clamp((y - qsY0 - qsFlat) / (qsLen - qsFlat), 0, 1) * QS.built.climb_m : QS.built.climb_m + (qsTopZ - QS.built.climb_m) * clamp((y - qsY0 - qsLen) / Math.max(0.01, qsTop - qsY0 - qsLen), 0, 1));
   const reach = (x) => clamp(1 - (Math.abs(x - qsX) - K('hill.full_m')) / (K('hill.zero_m') - K('hill.full_m')), 0, 1);
-  const ZONE = { x0: K('zone.x0_m'), x1: K('zone.x1_m'), y0: K('zone.y0_m'), y1: K('zone.y1_m') };
+  // C5b (B-128): the zone's east limit grows by a row of data/look.json, so the far end of the quay road is built
+  const ZONE = { x0: K('zone.x0_m'), x1: K('zone.x1_m') + lookNum('look.zone_east_more_m'), y0: K('zone.y0_m'), y1: K('zone.y1_m') };
   const inZone = (x, y) => x >= ZONE.x0 && x <= ZONE.x1 && y >= ZONE.y0 && y <= ZONE.y1;
+  const stacks = []; // where each built stack tops out, for the dressing's aerials (dress.js)
   function roadLevel(r, x, y, t) {
     if (r.id === QS.id) return hill(y);
     if (Array.isArray(r.z)) {
@@ -429,20 +493,6 @@ export function buildMapTown(scene, offset, renderer) {
   // the height of the made ground at a point: a carriageway, a pavement (its kerb up) or the quay's strip; off every
   // way, the land between them (set once the land is laid, further down)
   let landAt = () => 0;
-  // C6 (5.12.3, B-138): the plane of the street nearest a map point, for the wet road's mirror: the level of the
-  // nearest road a car may drive at its own nearest point, and its fall east and north read over e metres each way.
-  // The carriageway's own level, not the pavement's or the land's: a camera over the harbour or a yard still gets
-  // the street it looks along.
-  mapTown.roadPlane = (x, y, e) => {
-    let r = null, best = Infinity;
-    for (const d of drivable) {
-      const dist = distTo(d, x, y);
-      if (dist < best) { best = dist; r = d; }
-    }
-    if (!r) return { h: 0, gx: 0, gy: 0 };
-    const lv = (px, py) => roadLevel(r, px, py, nearOn(r, px, py));
-    return { h: lv(x, y), gx: (lv(x + e, y) - lv(x - e, y)) / (2 * e), gy: (lv(x, y + e) - lv(x, y - e)) / (2 * e) };
-  };
   function surface(x, y) {
     let side = null;
     for (const r of MAP.roads) {
@@ -503,7 +553,7 @@ export function buildMapTown(scene, offset, renderer) {
   const G = new THREE.Group();
   G.name = 'ground';
   root.add(G);
-  const lay = { asphalt: [], flags: [], setts: [], kerb: [] };
+  const lay = { asphalt: [], flags: [], setts: [] };
   MAP.roads.forEach((r, order) => {
     const sts = stations(r);
     if (!sts.length) return;
@@ -519,7 +569,7 @@ export function buildMapTown(scene, offset, renderer) {
       const kb = beveled(kerb) ? BEVEL_M : 0; // the kerb's top edge is cut back, and the pavement starts that much in
       const a = sgn > 0 ? half + kb : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half - kb;
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(...strip(sts, a, b, kerb + up, 2, cut));
-      if (kerb) lay.kerb.push(curtain(sts, sgn * half, up, kerb + up, cut, kb, sgn));
+      if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut, kb, sgn));
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(curtain(sts, sgn * (half + sideOf.width_m), up - SKIRT, kerb + up, cut)); // the side's outer edge down to the land
     }
     // the turn of a way at each inner point of its line
@@ -531,7 +581,32 @@ export function buildMapTown(scene, offset, renderer) {
     list.forEach((g, i) => put(G, [g], M[k], k + ' ' + i));
   }
   // the land under everything, the quay wall, its cope and the water (4.2.1)
-  put(G, [flat(ZONE.x0 - 80, -7.6, ZONE.x1 + 120, ZONE.y1 + 160, -0.4, 2)], M.setts, 'made ground');
+  // C5b (4.2.1; B-156): the map's water and its bridge spans are never land. A point is wet when it lies in one of the
+  // map's water outlines, or on a road's span between its ends and within the strip the waters leave it
+  const inOutline = (poly, x, y) => {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  const SPANS = MAP.roads.flatMap((r) => (r.spans || []).map((sp) => ({ x0: sp.from_x, x1: sp.to_x, y: r.pts[0][1], half: r.carriageway_m / 2 + Math.max(sp.left.width_m || 0, sp.right.width_m || 0) + SPAN_EDGE_M })));
+  const wetAt = (x, y) => MAP.water.some((w) => inOutline(w.poly, x, y)) || SPANS.some((sp) => x > sp.x0 && x < sp.x1 && Math.abs(y - sp.y) < sp.half);
+  // the made ground under everything, in cells, so none lies over the water
+  {
+    const pos = [], uv = [], idx = [];
+    for (let x = ZONE.x0 - 80; x < ZONE.x1 + 120; x += MADE_CELL_M)
+      for (let y = -7.6; y < ZONE.y1 + 160; y += MADE_CELL_M) {
+        const xb = Math.min(x + MADE_CELL_M, ZONE.x1 + 120), yb = Math.min(y + MADE_CELL_M, ZONE.y1 + 160);
+        if (wetAt((x + xb) / 2, (y + yb) / 2)) continue;
+        const a = pos.length;
+        pos.push([x, y, -0.4], [xb, y, -0.4], [xb, yb, -0.4], [x, yb, -0.4]);
+        uv.push([x / 2, y / 2], [xb / 2, y / 2], [xb / 2, yb / 2], [x / 2, yb / 2]);
+        idx.push(a, a + 2, a + 1, a, a + 3, a + 2); // listed as shape() takes them: as they turn seen from below
+      }
+    put(G, [shape(pos, uv, idx)], M.setts, 'made ground');
+  }
   for (const e of MAP.quay_edges) {
     const [[ax, ay], [bx, by]] = e.pts;
     if (ay !== by || Math.max(ax, bx) < ZONE.x0 || Math.min(ax, bx) > ZONE.x1 + 120) continue;
@@ -541,6 +616,12 @@ export function buildMapTown(scene, offset, renderer) {
   }
   const drop = MAP.quay_edges[0].drop_to_water_m;
   put(G, [flat(ZONE.x0 - 600, -1600, ZONE.x1 + 900, -7.3, -drop, 6)], M.water, 'the harbour');
+  // C5b (B-156): the map's other waters at the harbour's level (the Old Basin), and the water under each span
+  MAP.water.slice(1).forEach((w) => {
+    const xs = w.poly.map((q) => q[0]), ys = w.poly.map((q) => q[1]);
+    put(G, [flat(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), -drop, 6)], M.water, 'water ' + w.id);
+  });
+  SPANS.forEach((sp, i) => put(G, [flat(sp.x0, Math.min(-7.3, sp.y - sp.half), sp.x1, sp.y + sp.half, -drop, 6)], M.water, 'water under span ' + i));
 
   // ---------- doors: only the whitelist's, each once ----------
   const mapDoor = new Map(MAP.doors.map((d) => [d.id, d]));
@@ -688,6 +769,10 @@ export function buildMapTown(scene, offset, renderer) {
         return tbox(along ? 0.9 : 0.55, along ? 0.55 : 0.9, 1.5, x, y, top + rise - 0.4);
       })()], brick, 'stack');
       for (const k of [-0.2, 0.2]) trims.push(cyl(0.1, 0.13, 0.4, ...at(hw - 0.4, k), top + rise + 1.1));
+      {
+        const [sx, sy] = at(hw - 0.4 - 0.31, 0);
+        stacks.push({ id: p.id, x: sx, y: sy, z: top + rise + 1.1 });
+      }
     }
     // the front (5.3.1: shopfront kit, sash window; 4.1.1)
     const win = (u, z, face) => {
@@ -730,8 +815,7 @@ export function buildMapTown(scene, offset, renderer) {
       const pane = put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
       if (inside) {
         // the picture in the glass is taken by day: it fades as night comes on, so no day sky shows in it after dark
-        const full = M.streetGlass.envMapIntensity;
-        if (pane) pane.onBeforeRender = () => (M.streetGlass.envMapIntensity = full * (1 - 0.92 * U.uNight.value));
+        if (pane) fadeGlassByNight(pane, M.streetGlass);
         put(g, panes, M.glassInner, 'shop glass, inner face');
         if (!mapTown.glassAt) mapTown.glassAt = [...at(0, hd + 0.6), Lv + 1.5]; // just outside the glass, at eye height
       }
@@ -747,6 +831,34 @@ export function buildMapTown(scene, offset, renderer) {
     // the back: a window a floor, clear of the back door
     const back = ds.find((q) => q.kind === 'back');
     for (let f = 0; f < st; f++) win(back && f === 0 ? clamp(-uOf(back) + (uOf(back) > 0 ? 1.9 : -1.9), -hw + 0.8, hw - 0.8) * -1 : hw / 2, (f === 0 ? 0 : gh + (f - 1) * uh) + 1.0, -1);
+    // C5b (5.3.1; B-157): a side wall with no building within look.gable_window's reach of it is a gable end, not a
+    // party wall, and carries a sash a floor above the ground, set toward the front, with its sill and lintel
+    if (!site && kind !== 'plain' && st > 1)
+      for (const side of [-1, 1]) {
+        const c0 = at(side * (hw + 0.05), -hd), c1 = at(side * (hw + GABLE[0]), hd);
+        const strip = { x0: Math.min(c0[0], c1[0]), x1: Math.max(c0[0], c1[0]), y0: Math.min(c0[1], c1[1]), y1: Math.max(c0[1], c1[1]) };
+        if (inReach.some((q) => q.building && q.id !== p.id && q.bb.x0 < strip.x1 && q.bb.x1 > strip.x0 && q.bb.y0 < strip.y1 && q.bb.y1 > strip.y0)) continue;
+        for (let f = 1; f < st; f++) {
+          const v = hd * GABLE[1], z = (kind === 'shop' ? gh + (f - 1) * uh + 0.85 : f * uh + 0.9), [sx, sy] = at(side * (hw + 0.03), v);
+          sashes.push(quad(sash[0], sash[1], sx, sy, Lv + z + sash[1] / 2, r[0] * side, r[1] * side));
+          for (const [qh, zz] of [[0.16, z - 0.08], [0.2, z + sash[1] + 0.1]]) {
+            const dep = 0.045 + BEVEL_MIN_M, [qx, qy] = at(side * (hw + 0.045 - dep / 2), v);
+            stone.push(bbox(along ? sash[0] + 0.3 : dep, along ? dep : sash[0] + 0.3, qh, qx, qy, Lv + zz - qh / 2));
+          }
+        }
+        // C5b (LOOK-F01-GEN, LOOK-F01-TEX; F01 60c-fronts.js paints its corner shop's name on the gable end): a shop's
+        // free gable end carries the plot's own name and use from data/map.json, worded as its fascia is, painted
+        // on the brick of the floor above the shop, on the blank stretch between the gable's sash and the back corner
+        if (kind === 'shop' && p.use !== 'empty_shop' && p.name && GNAME[0] > 0) {
+          const v0 = -hd + GNAME[9], v1 = hd * GABLE[1] - sash[0] / 2 - GNAME[9], gw = Math.min(GNAME[0], v1 - v0), gm = gw * GNAME[1];
+          if (gw > 1.2) {
+            const [gx, gy] = at(side * (hw + 0.02), (v0 + v1) / 2);
+            const name = p.name.replace(/^the /, '').toUpperCase(), sub = p.use.replace(/_/g, ' ').toUpperCase(), bare = (t) => t.replace(/[^A-Z]/g, '');
+            const lines = bare(name).includes(bare(sub)) ? [name] : [name, sub];
+            put(g, [quad(gw, gm, gx, gy, Lv + gh + GNAME[2] + gm / 2, r[0] * side, r[1] * side)], texMat('gable name ' + p.id, () => gableNameTex(lines, pickBy(FONTS, p.id, 'font'), p.id, gm), { transparent: true, depthWrite: false }), 'gable name');
+          }
+        }
+      }
     // cast-iron rainwater goods: a gutter along each eaves and a pipe down by the party wall
     put(g, [bx(w, 0.11, 0.1, 0, hd + 0.3, H - 0.06), bx(w, 0.11, 0.1, 0, -hd - 0.3, H - 0.06), bx(0.08, 0.08, H - 0.1, -hw + 0.16, hd + 0.07, 0), bx(0.08, 0.3, 0.08, -hw + 0.16, hd + 0.18, H - 0.12), bx(0.08, 0.08, H - 0.1, hw - 0.16, -hd - 0.07, 0), bx(0.08, 0.3, 0.08, hw - 0.16, -hd - 0.18, H - 0.12)], M.iron, 'gutters and pipes');
     put(g, sashes, M.sash, 'windows');
@@ -988,7 +1100,7 @@ export function buildMapTown(scene, offset, renderer) {
     root.add(g);
     mapTown.places.set(p.id, g);
     const b = p.bb, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
-    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, 0.3, cx, cy, -0.3, 2)], M.planks, 'landing deck');
+    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, 0.3, cx, cy, -0.3, 2)], M.planks, 'landing deck').userData.kind = 'deck';
     const iron = [], piles = [];
     for (let x = b.x0 + 1; x <= b.x1 - 1 + 0.01; x += 4) for (let y = b.y0 + 1; y <= b.y1 - 1 + 0.01; y += 4.5) piles.push(cyl(0.22, 0.26, drop + 2, x, y, -drop - 2.3, 8));
     put(g, piles, M.wood, 'piles');
@@ -1004,7 +1116,7 @@ export function buildMapTown(scene, offset, renderer) {
     rail(cx + gap, b.y0 + 0.1, b.x1 - 0.1, b.y0 + 0.1);
     put(g, iron, M.iron, 'landing rails');
     // the gangway down to the boat's berth at the seaward end
-    put(g, [shape([[cx - gap, b.y0, 0], [cx + gap, b.y0, 0], [cx + gap, b.y0 - 6, -1.2], [cx - gap, b.y0 - 6, -1.2]], [[0, 0], [1, 0], [1, 3], [0, 3]], [0, 2, 1, 0, 3, 2])], M.planks, 'gangway');
+    put(g, [shape([[cx - gap, b.y0, 0], [cx + gap, b.y0, 0], [cx + gap, b.y0 - 6, -1.2], [cx - gap, b.y0 - 6, -1.2]], [[0, 0], [1, 0], [1, 3], [0, 3]], [0, 2, 1, 0, 3, 2])], M.planks, 'gangway').userData.kind = 'deck';
     for (const q of doorsOf.get(p.id) || []) {
       const n = bearing(q.facing || 0);
       // a pair of barred iron gates, hung on their posts and standing open onto the deck
@@ -1040,12 +1152,6 @@ export function buildMapTown(scene, offset, renderer) {
     put(g, posts, M.iron, 'shelter posts');
     put(g, panels, paint('#2f3a33', 'paint_iron'), 'shelter panels');
     put(g, panes, M.glass, 'shelter glass');
-    // C6 (5.12.1 Dry under awnings): the shelter's box, map frame: its roof's own plan, from its floor to the roof's
-    // underside. The floor is the shelter's own base as it is built here (map height 0, the quay's apron), not the
-    // made ground's level by the road: the first box stood 0.115 m over the real floor, and that floor drew wet. The
-    // patch's soft edge lies outside this box (B-128), so everything under the roof is dry.
-    const over = lookNum('look.wet_shelter_roof_over_m');
-    wetShelter({ id: p.id, kind: 'shelter', min: [b.x0 - over, b.y0 - over, 0], max: [b.x1 + over, b.y1 + over, h] });
   }
   for (const p of plots) {
     if (p.building && p.use === 'shelter') shelter(p);
@@ -1101,6 +1207,7 @@ export function buildMapTown(scene, offset, renderer) {
       }
     for (let i = 0; i < xs.length - 1; i++)
       for (let j = 0; j < ys.length - 1; j++) {
+        if (wetAt((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2)) continue; // C5b (B-156): no land over the map's water or a span
         const a = i * ys.length + j, c = a + ys.length;
         idx.push(a, a + 1, c, a + 1, c + 1, c);
       }
@@ -1170,46 +1277,6 @@ export function buildMapTown(scene, offset, renderer) {
     add('#33383a', bbox(0.3, 0.14, 0.5, q.x, q.y + 0.3, z + 1.0));
     put(root, [box(0.84, 0.84, 1.95, q.x, q.y, z + 0.1)], M.glass, 'kiosk glass ' + q.id);
   }
-  // C6 (5.12.1 Dry under awnings; data/map.json shelters, kind bus_shelter): the roofed shelter at a bus stop, a steel
-  // cantilever of the kit's own colours standing on the pavement as it falls: two posts and a half-glazed screen at the
-  // back of the pavement, a level roof out toward the kerb, a perch along the screen, and the stop's own post under the
-  // roof's front edge carrying the flag above it (the post is the one thing there a man walks round, as before). No end
-  // screens: the pavement is walked along under the roof, and nothing off a plot stops a walker. Its sheltered box is
-  // the roof's own plan, from the lowest made ground under it and its soft edge to the roof's underside (B-136).
-  function busShelter(q, sh, z) {
-    const r = drivable.filter((d) => (d.left && d.left.kind === 'pavement') || (d.right && d.right.kind === 'pavement')).sort((a, b) => distTo(a, q.x, q.y) - distTo(b, q.x, q.y))[0];
-    if (!r) return;
-    const t = toward(q.x, q.y, r.id), alongY = Math.abs(t[0]) >= Math.abs(t[1]), sgn = alongY ? Math.sign(t[0]) : Math.sign(t[1]);
-    const side = Math.max(r.left && r.left.width_m ? r.left.width_m : 0, r.right && r.right.width_m ? r.right.width_m : 0);
-    const back = r.carriageway_m / 2 + side - distTo(r, q.x, q.y); // from the stop's post to the back of the pavement
-    // u along the street, v toward the road, both from the stop's post
-    const at = (u, v) => (alongY ? [q.x + v * sgn, q.y + u] : [q.x + u, q.y + v * sgn]);
-    const size = (su, sv) => (alongY ? [sv, su] : [su, sv]);
-    const pc = (mk, su, sv, h, u, v, z0) => mk(...size(su, sv), h, ...at(u, v), z0);
-    const g = new THREE.Group();
-    g.name = sh.id;
-    root.add(g);
-    const H = K('shelter.height_m'), half = 1.65, vb = -(back - 0.22), v0 = -(back - 0.08), v1 = 0.22, edge = lookNum('look.wet_shelter_edge_m');
-    const zs = [-half - edge, half + edge].map((u) => surface(...at(u, 0))), zLow = Math.min(...zs), top = z + H;
-    const iron = paint('#2f3a33', 'paint_iron');
-    put(g, [pc(bbox, 2 * half, v1 - v0, 0.1, 0, (v0 + v1) / 2, top), pc(box, 2 * half + 0.04, 0.04, 0.16, 0, v1, top - 0.06)], iron, 'bus shelter roof');
-    const posts = [];
-    for (const u of [-half + 0.15, half - 0.15]) {
-      const zu = surface(...at(u, vb));
-      posts.push(pc(bbox, 0.1, 0.1, top - zu, u, vb, zu));
-    }
-    // the stop's own post, up through the roof's front to its flag
-    posts.push(cyl(0.04, 0.04, top + 0.75 - z, q.x, q.y, z, 8));
-    put(g, posts, M.iron, 'bus shelter posts');
-    const len = 2 * half - 0.3;
-    put(g, [pc(box, len, 0.05, z + 0.9 - zLow + 0.3, 0, vb, zLow - 0.3), pc(box, len, 0.05, 0.06, 0, vb, top - 0.06)], iron, 'bus shelter screen');
-    put(g, [pc(box, len, 0.02, top - 0.06 - (z + 0.9), 0, vb, z + 0.9)], M.glass, 'bus shelter glass');
-    // the perch: a narrow slatted seat on the screen, for the two who sit (crowd.json mp_bus_stop)
-    put(g, [pc(bbox, 1.8, 0.1, 0.04, 0, vb + 0.12, z + 0.5), pc(bbox, 1.8, 0.1, 0.04, 0, vb + 0.25, z + 0.5), pc(box, 0.05, 0.3, 0.05, -0.7, vb + 0.17, z + 0.45), pc(box, 0.05, 0.3, 0.05, 0.7, vb + 0.17, z + 0.45)], paint('#3f3526', 'paint_iron'), 'bus shelter perch');
-    put(g, [pc(box, 0.4, 0.04, 0.4, 0, 0, top + 0.32)], paint('#d9d2b8', 'paint_iron'), 'bus stop flag');
-    const [ax, ay] = at(-half, v0), [bx, by] = at(half, v1);
-    wetShelter({ id: sh.id, kind: sh.kind, min: [Math.min(ax, bx), Math.min(ay, by), zLow], max: [Math.max(ax, bx), Math.max(ay, by), top] });
-  }
   for (const q of MAP.street_furniture) {
     if (!inZone(q.x, q.y)) continue;
     const z = surface(q.x, q.y);
@@ -1221,12 +1288,8 @@ export function buildMapTown(scene, offset, renderer) {
       add('#7f8684', cyl(0.24, 0.2, 0.7, q.x, q.y, z, 12));
       add('#6f7674', cyl(0.26, 0.26, 0.05, q.x, q.y, z + 0.7, 12));
     } else if (q.kind === 'bus_stop') {
-      const sh = (MAP.shelters || []).find((s) => s.kind === 'bus_shelter' && s.at === q.id);
-      if (sh) busShelter(q, sh, z);
-      else {
-        add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
-        add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
-      }
+      add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
+      add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
     } else if (q.kind === 'bench') {
       add('#3f3526', bbox(1.6, 0.4, 0.06, q.x, q.y, z + 0.42));
       add('#3f3526', bbox(1.6, 0.06, 0.4, q.x, q.y + 0.2, z + 0.5));
@@ -1238,6 +1301,78 @@ export function buildMapTown(scene, offset, renderer) {
     if (!inZone(q.x, q.y)) continue;
     const t = toward(q.x, q.y, q.road);
     put(root, [quad(1.1, 0.24, q.x + t[0] * 0.03, q.y + t[1] * 0.03, surface(q.x, q.y) + 2.5, t[0], t[1])], L({ map: textTex([q.text], { bg: '#e9e6da', fg: '#17191a', w: 256, h: 56, font: 'serif' }) }), 'plate ' + q.id);
+  }
+  // C5b (LOOK-F01-GROUND; C5b-O4): where a built plot's front stands a little behind a pavement's back, the flags run
+  // on to it (look.pavement_back_m), so no strip of setts is left between a pavement and a wall
+  {
+    const BACK = lookNum('look.pavement_back_m'), pos = [], uv = [], idx = [];
+    for (const r of MAP.roads) {
+      const half = r.carriageway_m / 2;
+      for (const [sideOf, sgn] of [[r.left, 1], [r.right, -1]]) {
+        if (!sideOf || sideOf.kind !== 'pavement' || !sideOf.width_m) continue;
+        const o = half + sideOf.width_m, z = (r.kerb_upstand_m || 0) + 0.001;
+        const reach = (s) => {
+          for (let g = 0.125; g <= BACK + 0.001; g += 0.125) {
+            const x = s.x + s.nx * sgn * (o + g + 0.02), y = s.y + s.ny * sgn * (o + g + 0.02);
+            if (plots.some((q) => x >= q.bb.x0 && x <= q.bb.x1 && y >= q.bb.y0 && y <= q.bb.y1)) return g;
+          }
+          return 0;
+        };
+        for (const seg of stations(r))
+          for (let i = 0; i < seg.length - 1; i++) {
+            const s = seg[i], u = seg[i + 1], gs = reach(s), gu = reach(u);
+            if (!gs || !gu) continue;
+            const n = pos.length;
+            for (const [p, g] of [[s, gs], [u, gu]])
+              for (const off of sgn > 0 ? [o, o + g] : [-o - g, -o]) {
+                pos.push([p.x + p.nx * off, p.y + p.ny * off, p.z + z]);
+                uv.push([(p.x + p.nx * off) / 2, (p.y + p.ny * off) / 2]);
+              }
+            idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
+          }
+      }
+    }
+    if (pos.length) put(G, [shape(pos, uv, idx)], M.flags, 'flags to the fronts');
+  }
+  // C5b (LOOK-F01-GEN): the street's dressing (dress.js): the map's props grown into clusters, the working quay, the
+  // landing's clutter and fittings with the ferry, boats, the paint on the roads, and what lies beyond the zone
+  dressStreet({
+    MAP, root, put, quad, tbox, L, M, surface, onCarriageway, toward, ZONE, drop, K, SHOPS, stacks,
+    mat: (row, o) => grimed(new THREE.MeshLambertMaterial(Object.assign({ vertexColors: true, side: THREE.DoubleSide }, o)), row),
+    levelOn: (id, x, y) => {
+      const r = road(id);
+      return r ? roadLevel(r, x, y, nearOn(r, x, y)) : 0;
+    },
+    built: new Set(plots.map((p) => p.id)),
+  });
+  // C5b (LOOK-F01-CARS): the parked cars of data/vehicles.json, each its own marked object (parkedcars.js)
+  let carGlass = null;
+  const carPaints = [];
+  {
+    const CF = lookNum('look.car_finish'), std = (r, m, row) => grimed(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: r, metalness: m, side: THREE.DoubleSide }), row);
+    parkCars({
+      MAP, root, put, ZONE,
+      levelOn: (id, x, y) => {
+        const r = road(id);
+        return r ? roadLevel(r, x, y, nearOn(r, x, y)) : 0;
+      },
+      mats: {
+        // the paint takes a class's livery sheet (shut lines, rubbing strips, surrounds); the car's colour is in its corners
+        paintOn: (map) => {
+          // the study's paint: a clear coat over the colour, with the street's picture in it once that is taken
+          const m = grimed(new THREE.MeshPhysicalMaterial({ map, vertexColors: true, roughness: CF[0], metalness: CF[1], clearcoat: CF[8], clearcoatRoughness: CF[9], side: THREE.DoubleSide }), 'car_paint');
+          carPaints.push(m);
+          return m;
+        },
+        fadePaint: (mesh, m) => fadeGlassByNight(mesh, m),
+        wheel: (map) => grimed(new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide }), 'car_trim'),
+        bright: std(CF[2], CF[3], 'car_trim'),
+        trim: grimed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'car_trim'),
+        glass: (carGlass = new THREE.MeshStandardMaterial({ color: lookHex('look.colour.car_glass_rgb'), transparent: true, opacity: CF[4], roughness: CF[5], metalness: CF[6], envMapIntensity: CF[7], depthWrite: false, side: THREE.DoubleSide })),
+        fadeGlass: (mesh) => fadeGlassByNight(mesh, carGlass),
+        plate: (map) => grimed(new THREE.MeshLambertMaterial({ map }), 'car_trim'),
+      },
+    });
   }
   // real glass reflecting the street (4.3.1; his ruling of 4 Oct): one picture of the street all round, taken once
   // from just outside the office's window, is what its plate glass reflects
@@ -1252,6 +1387,11 @@ export function buildMapTown(scene, offset, renderer) {
     const maker = new THREE.PMREMGenerator(renderer);
     M.streetGlass.envMap = maker.fromCubemap(target.texture).texture;
     M.streetGlass.needsUpdate = true;
+    // the cars' glass and paint take the same picture of the street (the study's glass and clear coat had the sky in them)
+    for (const m of carGlass ? [carGlass, ...carPaints] : []) {
+      m.envMap = M.streetGlass.envMap;
+      m.needsUpdate = true;
+    }
     target.dispose();
   }
   return root;
