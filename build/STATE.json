@@ -581,7 +581,8 @@
      "from": "review 9",
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
-     "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state."
+     "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state.",
+     "owner": "the look job (his pick A, 15 Dec 15:48): its pass redraws the picture at control after New game"
     }
    ]
   },
@@ -594,7 +595,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "set aside",
    "attempts": 2,
    "slices": 0,
    "slices_left": 4,
@@ -637,7 +638,10 @@
     "check": "2 oracles twice (C6-O6 judged half) and 8 never worse than before",
     "commit": "0463f95a4",
     "what": "build 9672258cbb02 (C6 attempt 1, slice 4): C6-O1 to O5 pass on both seeds; C6-O6's judge fails keyframe 4 on both seeds (the yard behind Mickey's reads dry at wetness 1 and puddles 1: no darkening seen, no sheen, no puddle, nothing mirrored); check 8 fails beside F01-LOOK's floor (no standing puddle in any frame, flags barely glisten, brick a flat saturated orange under the spell). Guard clean, static invariants clean, HANDOFF valid; C6-O7 unfinished in the session; second run, routes and regression not run. Failure note on stage-1-wip/C6 with build/diag/C6-a1-yard-dry.jpg, C6-a1-floor-vs-game.jpg and the verdicts"
-   }
+   },
+   "status_before_hold": "red",
+   "held_for": "the look job",
+   "held_why": "his pick A of 15 Dec 15:48 (after his words at 15:29: step back; Fable at max can one-shot a good look, as Saltline and F01 show): one Fable max pass on the real game makes the whole prototype's look, the street brought to F01 with rain, wet ground and night, instead of C5b's rework, C6 and C7 as separate steps; their oracles and a blind judge beside F01 and Saltline check it, then he looks; the build goes on with B1 meanwhile"
   },
   {
    "id": "C7",
@@ -648,7 +652,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
@@ -659,7 +663,10 @@
     "attempt": 1,
     "builder": "flash",
     "why": "his pick A of 15 Dec 08:13, for the weekly limit (30% at 06:14, about 1.3 points an hour overnight, mostly Fable builder hours): this attempt goes on with Flash; Fable only after two failed Flash attempts (his rule of 10 Dec 16:08 for look steps)"
-   }
+   },
+   "status_before_hold": "todo",
+   "held_for": "the look job",
+   "held_why": "his pick A of 15 Dec 15:48 (after his words at 15:29: step back; Fable at max can one-shot a good look, as Saltline and F01 show): one Fable max pass on the real game makes the whole prototype's look, the street brought to F01 with rain, wet ground and night, instead of C5b's rework, C6 and C7 as separate steps; their oracles and a blind judge beside F01 and Saltline check it, then he looks; the build goes on with B1 meanwhile"
   },
   {
    "id": "B1",
@@ -670,13 +677,21 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 6,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
+   "opened": {
+    "at": "2026-12-15T18:42:32+01:00",
+    "by": "hb-20261215-1828-verify (oracles by hb-20261215-1727-verify)",
+    "oracles": "test/oracles/B1/ (O1 to O6), run by node test/oracles/B1/run.mjs DIST [--only O1,O3] [--route P|R|pick]; drivers owed in test/drivers/lab-walking/ (pace, turns, rooms, doors, recentre: start, default, RESET)",
+    "mark": "first, Fable: checked, a capability the build has not made (no Labs entry on the title screen, no lab, drill, Reset or notes box; footsteps not named by surface and gait)",
+    "note": "red on build 5f6a5d317194, both seeds, each on its missing capability (O1 no Labs on the title, O2 no drill done, O3 Reset leaves Frank 6.384 m off the start, O5 no notes box, O6 every sound unnamed); O4 passes and is kept as a regression guard. Calibrated with scratch drivers outside the commit (README). Oracles written by hb-20261215-1727-verify, calibration finished by hb-20261215-1828-verify."
+   }
   },
   {
    "id": "B2",
@@ -3311,6 +3326,56 @@
    },
    "session_ms": "not reported",
    "note": "Review 9 at 1,959.1 builder minutes: three green parts of S01 played off their routes (A4 walk R, C5 look H, A5 talk R), 20 keyframes judged, five C5b code files all real; one finding against C5b (the stepped clock's picture not redrawn at control after New game), A5's and A4a's earlier findings seen again. Second role of this session (after hb-20261215-1427-verify, which read C6's notes; none of the steps played here); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1727-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-15T17:27+01:00",
+   "end": "2026-12-15T18:31+01:00",
+   "minutes": 64,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 132,
+     "cache_read": 8270386,
+     "cache_write": 155280,
+     "output": 45045
+    },
+    "total": 8470843,
+    "messages": 67,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Opening B1: mark checked (first, Fable: no Labs, drill, Reset or notes box on the head); six oracles written from the B1 block, 6.11.1, 6.11.2, 5.5.1, 5.5.2 and FINISH-1; calibrated O1 to O5 with scratch drivers, O6 left in hand because the full two-seed run of 30 plays outran the session. Pictures: none judged. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1828-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-15T18:28+01:00",
+   "end": "2026-12-15T18:42+01:00",
+   "minutes": 14,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 154,
+     "cache_read": 10548738,
+     "cache_write": 166568,
+     "output": 51560
+    },
+    "total": 10767020,
+    "messages": 79,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "B1 opened red: went on from the in-hand entry (neither commit moved), O6 calibrated on both seeds and O3 to O5 on seed 20261207; 'B1 tests red' committed; status red, attempts 1, slices_left 4. Second role of this session (after hb-20261215-1727-verify); session_tokens are the whole session's. Pictures: none judged. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3723,7 +3788,25 @@
  ],
  "lab_notes": {},
  "readings_used": [],
- "unclean_stops": [],
+ "unclean_stops": [
+  {
+   "run": "hb-20261215-1544-build",
+   "role": "build",
+   "step": "C6",
+   "claimed": "2026-12-15T15:44:22+01:00",
+   "lease": "expired (last refreshed 17:00:49, hard limit 17:04, never stopped)",
+   "found": "2026-12-15T17:24+01:00",
+   "by": "advisor-20261215-hold",
+   "checkpoints_since_handoff": [
+    {
+     "commit": "aae947f48",
+     "at": "15:55",
+     "files": "the builder's own paths (lease.sh checkpoint)"
+    }
+   ],
+   "note": "C6 attempt 2's first Flash slice, claimed by go-on after review 9 before his answer of 15:48; no session line or hand-off pushed. Recorded by the advisor taking the expired lease to set C6 and C7 aside for the look job; slices not counted, C6 held."
+  }
+ ],
  "blocks_cleared": [
   {
    "step": "A4",
@@ -3851,7 +3934,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "C6 attempt 1 failed at 15:05 by hb-20261215-1428-verify; nothing in hand"
+  "note": "B1 opened red at 2026-12-15T18:42:32+01:00 by hb-20261215-1727-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
