@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:32+01:00",
+ "updated": "2026-12-15T19:50+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build running. 9 of 61 steps green; 12.3 of 100 shares count while C5b's fault is open (14.0 once the look job mends it). Latest: C5b, The street the Saltline way, green at 11:36 today.",
  "done": 14.0,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "Two things at once. The look job (your pick A, 15:48): Fable at max since 15:58, one pass on the real game; the whole map in F01's look, then the night, lamps, light in the air, puddles, wet ground that reads from above, chimney smoke; done by about 20:00, then a blind judge beside F01 and Saltline, then you look. And B1 The Labs menu and the walking lab: six tests written; the last one's calibration continues from 18:28, then Flash builds it.",
+ "now": "The look job finished at 19:36 (Fable at max, 3 h 37 min): the whole map in F01's look, wet ground and puddles, rain, night with lamplight, and C5b's redraw fault mended; walking, camera, talking and the street tests pass, three look tests fail on numbers. It waits on its branch for the blind comparison beside F01 and Saltline and for your look before it goes into the build. B1 The Labs menu and the walking lab: Flash building since 18:42.",
  "next": "B1 The Labs menu and the walking lab, then B2 The cab and B3 The driving yard (Flash first). Your first test: the labs page after B9.",
  "gates": [
   {
@@ -438,14 +438,14 @@
    "id": "B1",
    "title": "The Labs menu and the walking lab",
    "share": 1.7,
-   "state": "next",
+   "state": "here",
    "who": "Flash twice, then Opus"
   },
   {
    "id": "B2",
    "title": "The cab",
    "share": 1.7,
-   "state": "ahead",
+   "state": "next",
    "who": "Flash twice, then Opus"
   },
   {
