@@ -296,7 +296,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
   os.type = type;
   os.frequency.setValueAtTime(f0, t);
   if (f1) os.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  env(g, t, o.a || 0.01, vol, dur);
+  env(g, t, o.a || 0.01, vol, dur, o.tail || 0);
   os.connect(g);
   const dry = o.bus || sfxBus,
     wet = WET.get(dry) || BUS.effects.wet; // the echo goes out by the same bus as the sound
@@ -309,7 +309,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
   }
   if (o.ledger) os.ledgerSound = o.ledger;
   os.start(t);
-  os.stop(t + dur + (o.a || 0.01) + 0.1);
+  os.stop(t + dur + (o.a || 0.01) + (o.tail ? 0.3 : 0.1));
 }
 function burst(freq, q, dur, vol, o = {}) {
   const v = vol * softK;
@@ -408,8 +408,8 @@ function sfxParts(name, loud) {
       break;
     case 'door': {
       const ds = doorSoundId(), da = LAB.door_sound;
-      tone('sine', 150, 70, da.duration_s, da.gain, { bus: world, ledger: ds });
-      burst(500, 1, da.duration_s, da.burst_gain, { at: 0.02, bus: world, ledger: ds });
+      tone('sine', 150, 70, da.duration_s, da.gain, { bus: world, tail: da.tail_share || 0, ledger: ds });
+      burst(500, 1, da.duration_s, da.burst_gain, { at: 0.02, bus: world, tail: da.tail_share || 0, ledger: ds });
       break;
     }
     case 'cardoor':

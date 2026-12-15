@@ -141,7 +141,7 @@
      "y0": 4.6,
      "x1": 50.0,
      "y1": 6.6,
-     "src": "builder's first value: a wet strip across the north pavement, the puddle-under-foot rule of sounds.json footsteps.wet_rule"
+     "src": "builder's first value: a wet strip across the north pavement (x 34.5 to 50.0), clear of the dry walk before it; the puddle-under-foot rule of sounds.json footsteps.wet_rule"
     }
    ],
    "goals": [
@@ -151,7 +151,7 @@
      "gait": "gait_slow_walk",
      "seconds": 1.8,
      "cue": "Walk slowly on the dry flags (hold Z and W)",
-     "src": "6.11.2 Pace; builder's first value 1.0 s"
+     "src": "6.11.2 Pace; builder's first value 1.8 s"
     },
     {
      "kind": "step",
@@ -159,7 +159,7 @@
      "gait": "gait_walk",
      "seconds": 1.2,
      "cue": "Walk on the dry flags (hold W)",
-     "src": "6.11.2 Pace; builder's first value 0.8 s"
+     "src": "6.11.2 Pace; builder's first value 1.2 s"
     },
     {
      "kind": "step",
@@ -169,7 +169,7 @@
      "cue": "Wet flags ahead: walk in (hold W)",
      "cue_alt": "Run now on the wet flags (hold Shift and W)",
      "alt_surface": "surf_wet",
-     "src": "6.11.2 Pace; builder's first value 0.6 s"
+     "src": "6.11.2 Pace; builder's first value 1.0 s"
     },
     {
      "kind": "step",
@@ -177,7 +177,7 @@
      "gait": "gait_walk",
      "seconds": 2.0,
      "cue": "Turn right, re-centre (H), then walk down to the cobbles",
-     "src": "6.11.2 Pace; builder's first value 0.6 s"
+     "src": "6.11.2 Pace; builder's first value 2.0 s"
     }
    ],
    "done": "complete",
@@ -347,13 +347,14 @@
   "duration_s": 1.0,
   "loudness_times": 0.55,
   "min_loudness": 0.22,
-  "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain, length and quiet tail so the stepped clock's mix() samples a step above its -60 dB floor",
+  "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain, length and quiet tail (tail_share) so the stepped clock's mix() samples a step above its -60 dB floor",
   "tail_share": 0.16
  },
  "door_sound": {
-  "duration_s": 0.9,
+  "duration_s": 1.0,
   "gain": 0.35,
   "burst_gain": 0.14,
-  "src": "5.5.2 door sound; builder's first value for the synth door's length and gain so mix() hears it on the stepped clock"
+  "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears it on the stepped clock",
+  "tail_share": 0.18
  }
 }
