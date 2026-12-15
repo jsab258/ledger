@@ -3075,6 +3075,24 @@
    },
    "session_ms": "not reported",
    "note": "attempt 3 slice 3 (builder 04:46 to 05:48, 63 minutes, 131 tool calls); ready-made start matched; preflight OK; hand-off valid (ready to verify); read-only guard names only the attempt 1 and 2 verifiers' screenshots in build/diag/, left in place as before; commit guard clean. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0549-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T05:49+01:00",
+   "end": "2026-12-15T06:41+01:00",
+   "minutes": 52,
+   "job": "check",
+   "status": "ready (check in hand)",
+   "session_tokens": {
+    "fresh_input": 167,
+    "cache_read": 9517019,
+    "cache_write": 199401,
+    "output": 29859
+   },
+   "session_ms": "not reported",
+   "note": "check of C5b attempt 3 begun, not finished: checks 1 and 7 pass; C5b O1, O4, O5, O6 pass twice at both seeds, O3 judge owed only; C5b-O7 in parts, all run lines pass (C5-O6 judge owed), C5-O4 and O8 not yet run; static invariants clean; B-168 to B-174 read and accepted, audit lines owed. All in in_hand. Second role of this session (after hb-20261215-0444-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3581,8 +3599,36 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "C5b attempt 2 failed and escalated at 00:45 by hb-20261215-0040-verify; attempt 3 opens red; nothing in hand"
+  "step": "C5b",
+  "job": "check",
+  "attempt": 3,
+  "by": "hb-20261215-0549-verify",
+  "commits": {
+   "stage-1-wip/C5b": "7cd8797f3",
+   "stage-1-build": "bbe6a3206 (merged clean in a scratch copy, not pushed; game code unchanged)"
+  },
+  "build": "5f6a5d317194",
+  "seeds": [
+   "1990",
+   "20261207"
+  ],
+  "done": [
+   "ready-made start matched",
+   "check 1: read-only guard names only the attempt 1 and 2 verifiers' own screenshots in build/diag/ (accepted, a verifier's); commit guard clean; DECISIONS.md and PROGRESS.md lines only added; no faults in the hand-off",
+   "check 7: hand-off valid (slice, C5b, attempt 3); the LOOK-F01 ids have code homes (builder's cover); no save-version bump seen",
+   "check 2, C5b O1, O3, O4, O5, O6 twice, both seeds: O1, O4, O5, O6 pass both runs with the same misses (none; O1's measures differ only in the fourth decimal); O5 grey structure 0.1197 of 0.1110, spread 0.1682 of 0.1609, bright structure 0.1801; O3 fails both runs only on the five cars' missing pass records (judge owed)",
+   "check 2, C5b-O7 run in parts on this build (B-174: run whole it is about 78 minutes, more than a session): C5 O1, O2, O5, O7 pass, O6 machine screens pass and judge owed only; A1 O2 and O10 pass; C5 O3 pass. One run each",
+   "check 5 static half: data validator 0 failures in 291 files; determinism lint 0 in 122; numbers lint 0; dead rules 0 on the branch's src; cover check 0 failures",
+   "check 6: B-168 to B-174 read and accepted (B-168 the stepped picture held at full scale; B-169 look.wet_upright 1.5; B-170 and B-174 records; B-171 the street's mirror with a 40 to 90 m reach, set plainly against O5, whether the far road reads right left to the judge; B-172 the gable name from map.json's own words; B-173 schemas.json widened, data untouched); not yet written as audit lines"
+  ],
+  "owed": [
+   "C5-O4 (about 23 min, near the runner's 25 min cap) and C5-O8 (about 17 min, judge owed) on this build; then C5b-O7's second run in parts",
+   "judges: C5B_VERDICTS (O2's grey and bright scores, the five faults, and the five cars' records for O3: pc_01 dunmere_tarn-042222fb, pc_02 dunmere_tarn-8ec53df3, pc_03 harwick_carrow-61c028e8, pc_04 orsett_vale-032c4709, pc_05 dunmere_fenn-85e2845b), C5_VERDICTS and C5_AX11_VERDICTS. Verify sessions start no subagent, so the judge is a verify session; it should look at the frames against Saltline and F01 before reading the hand-off, decisions or this entry's figures, to stay as blind as it can",
+   "checks 3 and 4 (no second route: the step plays no story, two seeds instead; targeted regression of the stories sharing edited part ids) and check 5's runtime monitors",
+   "the audit lines for B-168 to B-174 in build/DECISIONS.md",
+   "A3-O3 fails on stage-1-build's head as well (one Ledger text, the advisor's commit 649a6e601): not this step's"
+  ],
+  "note": "the container restarted at about 06:07 mid-run; the keeper was restarted and the runs repeated"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
