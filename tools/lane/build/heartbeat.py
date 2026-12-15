@@ -453,19 +453,27 @@ def unpriced_flash_runs(state, since, until, priced):
 
 
 def flash_unavailable(state, now):
-    """The newest build session this week that ended "Flash builder not available", unless the flash block's
-    available_again (the advisor's) is later; None otherwise. One such session sets Flash aside for the week
-    (REVIEW-LANDING-1 finding 2), so a refused key or an empty balance does not repeat every hour."""
+    """The newest build session this week that ended "Flash builder not available", while it still counts; None
+    otherwise. Amended 15 Dec 2026 by the advisor (the fairness review: one failed call benched Flash for the week,
+    a rule no Claude builder has): one such session skips Flash for the next slice only (within 90 minutes of it);
+    two in a row, with no Flash slice between them, set Flash aside for the week, so a refused key or an empty
+    balance still does not repeat every hour (REVIEW-LANDING-1 finding 2). The advisor's available_again, if later,
+    clears either."""
     reset = last_reset(now)
-    hits = [x for x in state.get("sessions", []) if x.get("role") == "build" and x.get("start") and reset <= t(x["start"]) <= now
-            and str(x.get("did") or "").strip().lower().startswith("flash builder not available")]
+    na = lambda x: str(x.get("did") or "").strip().lower().startswith("flash builder not available")
+    builds = sorted([x for x in state.get("sessions", []) if x.get("role") == "build" and x.get("start") and reset <= t(x["start"]) <= now],
+                    key=lambda x: t(x["start"]))
+    hits = [x for x in builds if na(x)]
     if not hits:
         return None
-    last = max(hits, key=lambda x: t(x["start"]))
+    last = hits[-1]
     again = (state.get("flash") or {}).get("available_again")
     if again and t(again) > t(last["start"]):
         return None
-    return last
+    before = [x for x in builds[:builds.index(last)] if na(x) or "flash" in str(x.get("builder") or "").lower()]
+    if before and na(before[-1]):
+        return last
+    return last if (now - t(last["start"])).total_seconds() <= 90 * 60 else None
 
 
 def nobuild_run(state, step):
@@ -1155,8 +1163,11 @@ def flash_selftest():
     case("flash: a look step whose attempt began on Fable keeps Fable (C6, 10 Dec)", S({"A4a": {"attempts": 1, "attempt_builder": {"attempt": 1, "builder": "fable"}}}, flash=FB(look_steps=["A4a"])), "A4a", "fable")
     case("flash: a functional step's third attempt is still Opus", S({"A4a": {"attempts": 3, "attempt_builder": {"attempt": 2, "builder": "flash"}}}, flash=FB(look_steps=["B9"])), "A4a", "opus", "never Fable")
     na = {"run": "hb-na", "role": "build", "step": "A4a", "start": "2026-12-09T07:00:00+01:00", "end": "2026-12-09T07:05:00+01:00", "did": "Flash builder not available: HTTP 402"}
-    case("flash planted: one 'Flash builder not available' this week sets Flash aside (Opus builds)", S(sessions=[na]), "A4a", "opus", "not available")
-    case("flash: the advisor's available_again after it brings Flash back", S(sessions=[na], flash=FB(available_again="2026-12-09T08:00:00+01:00")), "A4a", "flash")
+    case("flash planted: one 'Flash builder not available' within 90 minutes skips Flash for the next slice (Opus builds)", S(sessions=[dict(na, start="2026-12-09T09:00:00+01:00")]), "A4a", "opus", "not available")
+    case("flash: one 'not available' three hours ago no longer counts (15 Dec, the fairness review)", S(sessions=[na]), "A4a", "flash")
+    case("flash planted: two 'not available' in a row this week set Flash aside (Opus builds)", S(sessions=[dict(na, run="hb-na0", start="2026-12-09T05:00:00+01:00"), na]), "A4a", "opus", "not available")
+    case("flash: a Flash slice between two 'not available' sessions breaks the row", S(sessions=[dict(na, run="hb-na0", start="2026-12-09T05:00:00+01:00"), {"run": "hb-ok", "role": "build", "step": "A4a", "builder": "flash", "start": "2026-12-09T06:00:00+01:00", "did": "A4a slice"}, na]), "A4a", "flash")
+    case("flash: the advisor's available_again after it brings Flash back", S(sessions=[dict(na, start="2026-12-09T09:00:00+01:00")], flash=FB(available_again="2026-12-09T09:30:00+01:00")), "A4a", "flash")
     case("flash: last week's 'not available' does not count", S(sessions=[dict(na, start="2026-12-04T07:00:00+01:00")]), "A4a", "flash")
     fsess = {"run": "hb-f", "role": "build", "step": "A4a", "builder": "flash", "start": "2026-12-09T06:00:00+01:00", "end": "2026-12-09T07:00:00+01:00", "did": "A4a slice 1"}
     spent, one, n = flash_spend(S(sessions=[fsess], flash=FB(cap_dollars=15, slices=[sl("2026-12-08T10:00:00+01:00", 14.2)])), now)
