@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261215-fair",
- "role": "advisor",
- "step": "flash-fairness",
- "claimed": "2026-12-15T10:37:51+00:00",
- "refreshed": "2026-12-15T10:38:05+00:00",
- "state": "stopped"
+ "run": "hb-20261215-1143-build",
+ "role": "build",
+ "step": "C6",
+ "claimed": "2026-12-15T10:43:49+00:00",
+ "refreshed": "2026-12-15T10:43:49+00:00",
+ "state": "claimed"
 }
