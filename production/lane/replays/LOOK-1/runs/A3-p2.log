@@ -1,0 +1,4 @@
+PASS O1 the data spine present, valid by schema with src, and loaded by the game: homes missing 0, validator failures 0 over 291 files (0 of 9856 records without src), homes the bundle does not read 0
+PASS O2 the numbers lint clean: NUMBERS LINT: 0 numbers over the record in 0 of 118 files
+PASS O3 the 14 fares and the written strings carried over into data: fares not carried 0 of 14; written strings absent 0 of 2241
+PASS O4 each sweep figure in its data home: 0 of 155 sweep rows not homed

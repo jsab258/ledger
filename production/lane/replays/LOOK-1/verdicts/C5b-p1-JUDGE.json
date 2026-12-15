@@ -1,0 +1,343 @@
+{
+ "keyframes": [
+  {
+   "set": "C5b-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Ferry landing from the quay road in drizzle, lit and finished; Frank clearly at the deck's centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at a believable size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Two hint boxes (save note top, WASD/Shift/L line bottom) fully inside their dark boxes, plain and readable; drawn although the record lists no prompts or subtitles."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day, fixed camera on the landing from the quay road, as the note says."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "Place reads clearly, but Frank is not in the frame, so a player cannot tell where he is (rubric fail; this standard does not excuse him being out of shot)."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint box (WASD/Shift/L) inside its box and readable; drawn although the record lists no prompts."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day down Quay Street from the quay, looking east, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "Place reads clearly, but Frank is not in the frame, so a player cannot tell where he is (rubric fail; this standard does not excuse him being out of shot)."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No words drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at Mickey's front and the rank, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Landing in a pale low-sun spell, finished; Frank clear at the centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at a believable size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint box (E, N, M, comma, full stop) fully inside its box and readable; drawn although the record lists no prompts."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell, fixed camera on the landing, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "Place reads clearly, but Frank is not in the frame, so a player cannot tell where he is (rubric fail; this standard does not excuse him being out of shot)."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint box (E, N, M, comma, full stop) fully inside its box and readable; drawn although the record lists no prompts."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell on Quay Street under a dark sky with sunlit fronts, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "Place reads clearly, but Frank is not in the frame, so a player cannot tell where he is (rubric fail; this standard does not excuse him being out of shot)."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No words drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell at Mickey's front, sunlit brick and drying flags, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing, looking back to the quay road; clear and finished."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the planks with a shadow attached, case in hand, right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No words drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game's own camera behind Frank, control back, as expected."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Ferry landing from the quay road in drizzle, lit and finished; Frank clearly at the deck's centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at a believable size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Two hint boxes (save note top, WASD/Shift/L line bottom) fully inside their dark boxes, plain and readable; drawn although the record lists no prompts or subtitles."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day, fixed camera on the landing from the quay road, as the note says."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "Place reads clearly, but Frank is not in the frame, so a player cannot tell where he is (rubric fail; this standard does not excuse him being out of shot)."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint box (WASD/Shift/L) inside its box and readable; drawn although the record lists no prompts."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day down Quay Street from the quay, looking east, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "Place reads clearly, but Frank is not in the frame, so a player cannot tell where he is (rubric fail; this standard does not excuse him being out of shot)."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No words drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at Mickey's front and the rank, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Landing in a pale low-sun spell, finished; Frank clear at the centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at a believable size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint box (E, N, M, comma, full stop) fully inside its box and readable; drawn although the record lists no prompts."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell, fixed camera on the landing, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "Place reads clearly, but Frank is not in the frame, so a player cannot tell where he is (rubric fail; this standard does not excuse him being out of shot)."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint box (E, N, M, comma, full stop) fully inside its box and readable; drawn although the record lists no prompts."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell on Quay Street under a dark sky with sunlit fronts, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "Place reads clearly, but Frank is not in the frame, so a player cannot tell where he is (rubric fail; this standard does not excuse him being out of shot)."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No words drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell at Mickey's front, sunlit brick and drying flags, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing, looking back to the quay road; clear and finished."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the planks with a shadow attached, case in hand, right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No words drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game's own camera behind Frank, control back, as expected."
+    }
+   }
+  }
+ ],
+ "scores": {
+  "grey": 7,
+  "bright": 7
+ },
+ "faults": {
+  "cars": {
+   "pass": true,
+   "why": "The cars seen (navy hatch at Mickey's rank, small cars down the street) read as ordinary late-1980s cars with grille, lamps and plates, not blocks; only partly in shot."
+  },
+  "colour": {
+   "pass": true,
+   "why": "Brick is a muted brown-red in the grey day and a warm tan-orange in sun but never crimson or salmon; flags are grey, not a pink or beige patchwork."
+  },
+  "far_haze": {
+   "pass": true,
+   "why": "The far end of Quay Street resolves into a silo, sheds and a crane, with the middle distance filled; only the far shore across the water is a pale band."
+  },
+  "deck_planks": {
+   "pass": true,
+   "why": "Planks vary in tone with wet patches and a puddle close up; from the quay road they are fine, low-contrast lines, a little regular but not stripes or a slab."
+  },
+  "sun_glare": {
+   "pass": true,
+   "why": "No glare blown to white: the water at the landing is silver and the wet deck sheen stays below white. The glare is in fact weak, and wet ground mirrors little."
+  }
+ },
+ "placeholder": {
+  "pass": true,
+  "why": "No grey boxes or stand-ins; the plain blue panel in frame 7 is the back of the Meridian Ferry sign. The distant skyline is simple flat silhouettes, acceptable at that range."
+ },
+ "order": "RUBRIC.txt, C5b-STANDARD.txt, ref/saltline-berth4.jpg, ref/f01 (landing grey, landing bright, Quay Street grey, Quay Street bright, Mickey's grey, Mickey's bright), ref/hook-sheet.jpg, C5b-20261207 NOTES then 01-07, C5b-1990 NOTES then 01-07 (with a close crop of the car in 03); then Part B."
+}

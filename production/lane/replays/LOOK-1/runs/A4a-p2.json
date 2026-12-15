@@ -1,0 +1,349 @@
+[
+ {
+  "oracle": "A4a-O1 places on their plots",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 A4a Finish (every place S01 names drawn on its map.json plot); BUILD-METHOD 4.1 row A4a; SPINE-CARDS S01; 4.1.1 4.2.1 D19",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": [
+     {
+      "id": "ferry_landing",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "landing_shelter",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_mickeys",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_mickeys_yard",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_laveracks",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_ritas",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_empty_unit",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_launderette",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_grocer",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_chandler",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_ada",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_cottage_4",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_cottage_6",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_pearts",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_ironmonger",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_copper_kettle",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_corner_store",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "rank_ferry",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "rank_mickeys",
+      "share": 1,
+      "ok": true
+     }
+    ],
+    "20261207": [
+     {
+      "id": "ferry_landing",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "landing_shelter",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_mickeys",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_mickeys_yard",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_laveracks",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_ritas",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_empty_unit",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_launderette",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_grocer",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_chandler",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_ada",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_cottage_4",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_cottage_6",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_pearts",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_ironmonger",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_copper_kettle",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "qs_corner_store",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "rank_ferry",
+      "share": 1,
+      "ok": true
+     },
+     {
+      "id": "rank_mickeys",
+      "share": 1,
+      "ok": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "oracle": "A4a-O2 doors whitelisted",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 A4a Finish (every door whitelisted and tied to its building); Reads harness/whitelist.json; BUILD-METHOD 4.1 row A4a, 4.5 point 5; 4.3.1 5.3.1 INV-22 INV-23 INV-24",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": {
+     "drawn": 53,
+     "owed": 28,
+     "missing": 0
+    },
+    "20261207": {
+     "drawn": 53,
+     "owed": 28,
+     "missing": 0
+    }
+   }
+  }
+ },
+ {
+  "oracle": "A4a-O3 fixed-camera keyframes",
+  "pass": false,
+  "source": "STAGE-1-PROMPT 5 A4a Finish (fixed-camera keyframes pass the rubric); BUILD-METHOD 4.1 row A4a, 4.12; harness/keyframe-rubric.json",
+  "detail": {
+   "misses": [
+    "judge owed: no verdicts record (A4A_VERDICTS)"
+   ],
+   "measured": {
+    "1990": [
+     {
+      "n": 1,
+      "nearBlack": 0.0208,
+      "lumaStd": 33.65,
+      "blankShots": 0
+     },
+     {
+      "n": 2,
+      "nearBlack": 0.0099,
+      "lumaStd": 40.88,
+      "blankShots": 0
+     },
+     {
+      "n": 3,
+      "nearBlack": 0.07,
+      "lumaStd": 37.87,
+      "blankShots": 0
+     },
+     {
+      "n": 4,
+      "nearBlack": 0.1438,
+      "lumaStd": 28.25,
+      "blankShots": 0
+     },
+     {
+      "n": 5,
+      "nearBlack": 0.1893,
+      "lumaStd": 41.63,
+      "blankShots": 0
+     },
+     {
+      "n": 6,
+      "nearBlack": 0.0335,
+      "lumaStd": 36.13,
+      "blankShots": 0
+     }
+    ],
+    "20261207": [
+     {
+      "n": 1,
+      "nearBlack": 0.0208,
+      "lumaStd": 33.64,
+      "blankShots": 0
+     },
+     {
+      "n": 2,
+      "nearBlack": 0.0099,
+      "lumaStd": 40.87,
+      "blankShots": 0
+     },
+     {
+      "n": 3,
+      "nearBlack": 0.0701,
+      "lumaStd": 37.86,
+      "blankShots": 0
+     },
+     {
+      "n": 4,
+      "nearBlack": 0.1439,
+      "lumaStd": 28.24,
+      "blankShots": 0
+     },
+     {
+      "n": 5,
+      "nearBlack": 0.1897,
+      "lumaStd": 41.62,
+      "blankShots": 0
+     },
+     {
+      "n": 6,
+      "nearBlack": 0.0337,
+      "lumaStd": 36.12,
+      "blankShots": 0
+     }
+    ]
+   },
+   "keyframes": "/home/claude/kf/A4a-p2"
+  }
+ },
+ {
+  "oracle": "A4a-O4 no black frame",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 A4a Finish (no black frame); BUILD-METHOD 4.1 row A4a; harness/keyframe-rubric.json",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": {
+     "pictures": 20,
+     "worst": 0.1897,
+     "stands": [
+      0.0208,
+      0.0099,
+      0.0701,
+      0.1439,
+      0.1897
+     ],
+     "blankShots": 0
+    },
+    "20261207": {
+     "pictures": 20,
+     "worst": 0.1892,
+     "stands": [
+      0.0208,
+      0.0099,
+      0.0701,
+      0.1437,
+      0.1892
+     ],
+     "blankShots": 0
+    }
+   }
+  }
+ }
+]

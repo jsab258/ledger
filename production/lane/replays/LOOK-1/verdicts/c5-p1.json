@@ -1,0 +1,270 @@
+{
+ "build": "f59bebd86254",
+ "judge": "a fresh blind subagent of the LOOK-1 check, given only the frames, the rubric, the standard (5.12.2's grey-day line) and the Hook sheet",
+ "keyframes": [
+  {
+   "set": "C5-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Landing deck and quay road buildings in the grey day, finished; Frank in the centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the planks at a believable size, case in hand."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note fully inside its box at the top, readable; drawn although the record lists no subtitles."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Note says the fixed camera on the landing from the quay road; the picture is the game's camera behind Frank on the landing looking back at the quay road, the same view as frame 6."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay in the grey day, cool and darkened, readable; Frank may be out of shot here."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note inside its box over the sky, readable; not in the record."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day, Quay Street looking east, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front and the rank in the grey day, readable and finished."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note readable inside its box, though it covers the top of the painted gable sign; not in the record."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at Mickey's front and rank, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Walled yard behind Mickey's with two marked bays, shed and outhouse; stains and grime on the setts and flags."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note fully inside its box at the top, readable; drawn although the record lists no subtitles."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day, the yard behind Mickey's from above, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front room from behind the counter, street and quay through the window; readable, though the cream walls and ceiling are mostly bare with little wear."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The one small figure outside by the quay sits grounded; no one inside."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note readable inside its box over the window; the mirrored window lettering is correct seen from inside."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day, inside the office looking back from the counter, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing, grey day, clear and finished."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the planks, right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note fully inside its box at the top, readable; drawn although the record lists no subtitles."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game's own camera behind Frank, control back, as expected."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Landing deck and quay road buildings in the grey day, finished; Frank in the centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the planks at a believable size, case in hand."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note fully inside its box at the top, readable; drawn although the record lists no subtitles."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Note says the fixed camera on the landing from the quay road; the picture is the game's camera behind Frank on the landing looking back at the quay road, the same view as frame 6."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay in the grey day, cool and darkened, readable; Frank may be out of shot here."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note inside its box over the sky, readable; not in the record."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day, Quay Street looking east, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front and the rank in the grey day, readable and finished."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note readable inside its box, though it covers the top of the painted gable sign; not in the record."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at Mickey's front and rank, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Walled yard behind Mickey's with two marked bays, shed and outhouse; stains and grime on the setts and flags."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn and no person is said to be in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note fully inside its box at the top, readable; drawn although the record lists no subtitles."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day, the yard behind Mickey's from above, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front room from behind the counter, street and quay through the window; readable, though the cream walls and ceiling are mostly bare with little wear."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The one small figure outside by the quay sits grounded; no one inside."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note readable inside its box over the window; the mirrored window lettering is correct seen from inside."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day, inside the office looking back from the counter, as noted."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing, grey day, clear and finished."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the planks, right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save note fully inside its box at the top, readable; drawn although the record lists no subtitles."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game's own camera behind Frank, control back, as expected."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "step": "A3",
+ "results": [
+  {
+   "oracle": "the data spine present, valid by schema with src, and loaded by the game",
+   "pass": true,
+   "detail": "homes missing 0, validator failures 0 over 291 files (0 of 9856 records without src), homes the bundle does not read 0",
+   "missing": [],
+   "validator_first": [],
+   "unloaded": [],
+   "bundle_read": true,
+   "id": "O1"
+  },
+  {
+   "oracle": "the numbers lint clean",
+   "pass": true,
+   "detail": "NUMBERS LINT: 0 numbers over the record in 0 of 118 files",
+   "exit": 0,
+   "id": "O2"
+  },
+  {
+   "oracle": "the 14 fares and the written strings carried over into data",
+   "pass": true,
+   "detail": "fares not carried 0 of 14; written strings absent 0 of 2241",
+   "fares": [],
+   "strings": {},
+   "id": "O3"
+  },
+  {
+   "oracle": "each sweep figure in its data home",
+   "pass": true,
+   "detail": "0 of 155 sweep rows not homed",
+   "first": [],
+   "id": "O4"
+  }
+ ]
+}

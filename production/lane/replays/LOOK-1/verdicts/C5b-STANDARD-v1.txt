@@ -1,0 +1,13 @@
+The game: a third-person game set in a British port town (Meridian) in October 1990: wet brick terraces, a stone quay, a timber ferry landing on piles, a harbour. Each set is seven pictures at 1280 by 720: three fixed stands (the ferry landing from the quay road; Quay Street from the quay looking east; Mickey's front, a minicab office, and its rank) in the grey day (a drizzly October afternoon, the game's opening weather), the same three in a bright spell after rain (low sun, wet ground drying), and the game's own camera behind the player character at the end. NOTES.txt in each set says which is which.
+
+The bar and the comparison: ref/saltline-berth4.jpg is the bar, a 10 (a wet port at its best). ref/f01/ holds six frames of an earlier prototype of the same street at the same three stands (X-grey and X-bright; its grey frames were made in steady rain with full puddles, wetter than the game's grey day). ref/hook-sheet.jpg is the project's reference sheet for the street's look (colours and materials). The earlier prototype's frames were scored 7 and 7 for its grey day and 8 and 8 for its bright spell by two judges; the bar for the game is at least 7 for each weather.
+
+The standard (the look's own lines): the grey day reads cool, desaturated and one stop darker, never brightened; the bright spell reads as low sun and glare on wet ground, glare as glare (not blown white), the street mirroring sky and buildings; the wet street is dark and glistening, mirroring sky and buildings, with puddles as water; brick and paving in true muted colours.
+
+The five faults judges named in the earlier prototype; for each, say whether the game is free of it (pass) or not, with a reason:
+- cars: a car that reads as a low-poly block or box rather than an ordinary car of the late 1980s;
+- colour: brick drifting crimson or salmon-pink, pavement flags in a saturated pink, orange or beige patchwork;
+- far_haze: the far end of the street and the quay fading into a soft, bright haze, the middle distance thin;
+- deck_planks: the landing's plank deck a repeated, uniform grid or high-contrast stripes, or a flat dark slab, with a too-even gloss;
+- sun_glare: the sun's glare on the water or wet ground blown out to white.
+And the placeholder line: any grey box, untextured shape or stand-in where finished art belongs.

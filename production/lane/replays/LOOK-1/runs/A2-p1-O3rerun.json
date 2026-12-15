@@ -1,0 +1,19 @@
+{
+ "step": "A2",
+ "results": [
+  {
+   "oracle": "A2-O3 town goldens unchanged",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A2 Finish (\"the town's goldens unchanged\"); TECH-PLAN 2 layer 3; STAGE-1-PROMPT 2 (one-sim from the ready-made start)",
+   "detail": {
+    "changed": [],
+    "extraParts": [],
+    "exit": 0,
+    "verdict": "one-sim tests: all passed",
+    "fails": [],
+    "oks": 10
+   },
+   "id": "O3"
+  }
+ ]
+}

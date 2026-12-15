@@ -1,0 +1,268 @@
+{
+ "keyframes": [
+  {
+   "set": "A4a-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Ferry landing clearly told: pier deck, railings, ferry moored, MERIDIAN FERRY sign; grey drizzly light; Frank small mid-deck, easy to find"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at a fitting size, feet on the boards, holding a case"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Only the save hint is drawn: whole, inside its dark box, large and high contrast, plain era-neutral English"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey afternoon at the landing, Frank free on the deck; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay looking east: terrace, Mickey's shopfront, wet road, harbour water; whole and lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn; a fixed stand where Frank may be out of shot, so nothing to fault"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole, inside its box and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey wet afternoon on Quay Street as stated; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's Radio Cars front, CARS sign, painted gable and kerbside rank markings plainly drawn; Laverack's and phone box beside it"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn; Frank may be out of shot at this fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole and readable; it covers part of the roofline but not the shop"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Mickey's front and rank in grey afternoon light, no contrary action; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Walled yard behind Mickey's from above: marked bays, outbuildings, back gate, pavement; whole and lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn; Frank may be out of shot at this fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole and readable over the back wall"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "The yard as stated, grey daylight; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Inside Mickey's front room from behind the counter, looking out through the reversed window lettering to the street; readable, though the plain dark block at the counter's middle and the flat counter top are thinly finished"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No one inside; a small far figure by the quay outside sits correctly on the ground; Frank out of shot is allowed here"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole and readable; its dark box keeps it clear over the window frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Office front room looking back from the counter, grey day outside as stated; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing deck, quay buildings beyond; Frank central and clear, grey afternoon"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards at right scale, natural pose with case, no float, sink or clipping"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole and readable; no other words drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Control back with the game's camera behind Frank, as the expectation movesFrank says; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Ferry landing clearly told: pier deck, railings, ferry moored, MERIDIAN FERRY sign; grey drizzly light; Frank small mid-deck, easy to find"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at a fitting size, feet on the boards, holding a case"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Only the save hint is drawn: whole, inside its dark box, large and high contrast, plain era-neutral English"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey afternoon at the landing, Frank free on the deck; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay looking east: terrace, Mickey's shopfront, wet road, harbour water; whole and lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn; a fixed stand where Frank may be out of shot, so nothing to fault"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole, inside its box and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey wet afternoon on Quay Street as stated; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's Radio Cars front, CARS sign, painted gable and kerbside rank markings plainly drawn; Laverack's and phone box beside it"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn; Frank may be out of shot at this fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole and readable; it covers part of the roofline but not the shop"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Mickey's front and rank in grey afternoon light, no contrary action; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Walled yard behind Mickey's from above: marked bays, outbuildings, back gate, pavement; whole and lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody drawn; Frank may be out of shot at this fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole and readable over the back wall"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "The yard as stated, grey daylight; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Inside Mickey's front room from behind the counter, looking out through the reversed window lettering to the street; readable, though the plain dark block at the counter's middle and the flat counter top are thinly finished"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No one inside; a small far figure by the quay outside sits correctly on the ground; Frank out of shot is allowed here"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole and readable; its dark box keeps it clear over the window frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Office front room looking back from the counter, grey day outside as stated; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing deck, quay buildings beyond; Frank central and clear, grey afternoon"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards at right scale, natural pose with case, no float, sink or clipping"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save hint whole and readable; no other words drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Control back with the game's camera behind Frank, as the expectation movesFrank says; the save hint banner is drawn though the run lists no panels or prompts; it does not contradict player control"
+    }
+   }
+  }
+ ]
+}
