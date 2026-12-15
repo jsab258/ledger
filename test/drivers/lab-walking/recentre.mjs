@@ -1,5 +1,5 @@
 // B1 driver: Camera re-centre (LAB-WALK-RECENTRE; 6.11.2; 5.8.1; his ruling of 24 Nov).
-import { enterDrill, makeKeys, panelText, settle, RESET } from './lib.mjs';
+import { enterDrill, makeKeys, panelText, settle, rest, RESET } from './lib.mjs';
 export { RESET };
 export async function start(door, { seed } = {}) { await enterDrill(door, 4); }
 export default async function (door, { seed } = {}) {
@@ -18,6 +18,7 @@ export default async function (door, { seed } = {}) {
       }
     }
     await door.tick({ steps: 10 });
+    await rest();
   }
   await K.none();
   throw new Error('Camera re-centre did not complete');

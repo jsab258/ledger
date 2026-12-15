@@ -1,5 +1,5 @@
 // B1 driver: Turns (LAB-WALK-TURNS; 6.11.2 Turns: by stick and by mouse; 1.1.1).
-import { enterDrill, makeKeys, panelText, settle, RESET } from './lib.mjs';
+import { enterDrill, makeKeys, panelText, settle, rest, RESET } from './lib.mjs';
 export { RESET };
 export async function start(door, { seed } = {}) { await enterDrill(door, 1); }
 export default async function (door, { seed } = {}) {
@@ -10,6 +10,7 @@ export default async function (door, { seed } = {}) {
     if (t.includes('turn left')) await K.only('KeyA');
     else if (t.includes('turn right')) await K.only('KeyD');
     await door.tick({ steps: 10 });
+    await rest();
   }
   await K.none();
   throw new Error('Turns did not complete');

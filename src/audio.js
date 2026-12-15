@@ -236,22 +236,24 @@ export function soundDesk() {
 // step's time is the world's work). The asking is kept at once (heard, below), so what is heard and when is
 // as before; only the making of the sound's own parts waits, for the end of the same step, where the shell
 // times it apart from the step (the tick log's sounds). A sound asked for outside a step is made at once.
-let held = null;
+let held = null, later = [];
 export function holdSounds() {
   if (!held) held = [];
 }
 export function makeHeldSounds() {
   const q = held;
   held = null;
-  if (!q) return 0;
-  for (const make of q) {
+  const now = later;
+  later = [];
+  if (!q && !now.length) return 0;
+  for (const make of (q || []).concat(now)) {
     try {
       make();
     } catch (e) {
       if (G.hooks.fault) G.hooks.fault('a sound not made', String((e && e.message) || e)); // kept with the game's faults, on screen
     }
   }
-  return q.length;
+  return (q ? q.length : 0) + now.length;
 }
 function env(g, t, a, peak, d) {
   g.gain.cancelScheduledValues(t);
@@ -345,6 +347,17 @@ export function sfx(name, loud) {
     for (let i = 0; i < +name.slice(5); i++) tone('sine', 523, 0, 1.4, 0.12 * (loud || 0.5) * 2, { at: i * 1.1, bus: world, wet: 0.7 });
     return;
   }
+  if (!held && name === 'door') {
+    later.push(() => {
+      softK = softenFor(name);
+      try {
+        sfxParts(name, loud);
+      } finally {
+        softK = 1;
+      }
+    });
+    return;
+  }
   softK = softenFor(name);
   try {
     sfxParts(name, loud);
@@ -378,10 +391,9 @@ function sfxParts(name, loud) {
       for (let i = 0; i < 4; i++) tone('sine', 140, 80, 0.07, 0.2, { at: i * 0.24, bus: world });
       break;
     case 'door': {
-      const ds = doorSoundId();
-      console.log('DOORLEDGER', ds, !!A.ctx, A.ctx && A.ctx.state, held ? 'held' : 'free');
-      tone('sine', 150, 70, 0.14, 0.35, { bus: world, ledger: ds });
-      burst(500, 1, 0.1, 0.12, { at: 0.02, bus: world, ledger: ds });
+      const ds = doorSoundId(), da = LAB.door_sound;
+      tone('sine', 150, 70, da.duration_s, da.gain, { bus: world, ledger: ds });
+      burst(500, 1, da.duration_s, da.burst_gain, { at: 0.02, bus: world, ledger: ds });
       break;
     }
     case 'cardoor':

@@ -1,5 +1,5 @@
 // B1 driver: Pace (LAB-WALK-PACE; 6.11.2 Pace: slow walk, walk and run on dry and wet flags and cobbles; 5.5.1).
-import { enterDrill, makeKeys, panelText, settle, RESET } from './lib.mjs';
+import { enterDrill, makeKeys, panelText, settle, rest, RESET } from './lib.mjs';
 export { RESET };
 export async function start(door, { seed } = {}) { await enterDrill(door, 0); }
 export default async function (door, { seed } = {}) {
@@ -24,6 +24,7 @@ export default async function (door, { seed } = {}) {
       } else await K.only('KeyW');
     } else if (t.includes('walk on the dry')) await K.only('KeyW');
     await door.tick({ steps: 10 });
+    await rest();
   }
   await K.none();
   throw new Error('Pace did not complete');
