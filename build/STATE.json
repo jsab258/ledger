@@ -585,10 +585,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 1,
-   "slices": 4,
-   "slices_left": 0,
+   "status": "red",
+   "attempts": 2,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 249,
    "need": 7,
    "builder": "fable",
@@ -620,7 +620,15 @@
      "flag": "B-139 (C6-O4)",
      "ruling": "amended in part: inside points, control points and cameras on the true floor (a ray down through LEDGER.scene, the box's own pieces left out); no camera or control point inside a built plot; the control streak threshold kept (more than 0.2%): on c172c125df69 the rain is drawn but seen in 0.08% against 2.2% at the landing's east camera on slice 1's build, the build's to find (clock.js and B-140 changed). O4 now red on control streaks alone, both seeds"
     }
-   ]
+   ],
+   "last_failure": {
+    "attempt": 1,
+    "at": "2026-12-15T15:05+01:00",
+    "by": "hb-20261215-1428-verify",
+    "check": "2 oracles twice (C6-O6 judged half) and 8 never worse than before",
+    "commit": "0463f95a4",
+    "what": "build 9672258cbb02 (C6 attempt 1, slice 4): C6-O1 to O5 pass on both seeds; C6-O6's judge fails keyframe 4 on both seeds (the yard behind Mickey's reads dry at wetness 1 and puddles 1: no darkening seen, no sheen, no puddle, nothing mirrored); check 8 fails beside F01-LOOK's floor (no standing puddle in any frame, flags barely glisten, brick a flat saturated orange under the spell). Guard clean, static invariants clean, HANDOFF valid; C6-O7 unfinished in the session; second run, routes and regression not run. Failure note on stage-1-wip/C6 with build/diag/C6-a1-yard-dry.jpg, C6-a1-floor-vs-game.jpg and the verdicts"
+   }
   },
   {
    "id": "C7",
@@ -3260,6 +3268,23 @@
    "checkpoint": "c88327fd3",
    "session_tokens": "in the line above (hb-20261215-1210-build): one session, the figures are the whole session's: {\"fresh_input\": 116, \"cache_read\": 5461276, \"cache_write\": 89205, \"output\": 22097}",
    "note": "C6 slice 4 on Flash, from 13:13 to 14:21, effort max, thinking on (MAX_THINKING_TOKENS 63999), exit 0, returned ready to verify: C6-O4 full pass after B-186, schema wet row four numbers; only O6's judged half owed. The output's token counts and duration (8 turns, 11.9 s) cover far less than the 68 minutes the builder ran, so this slice's cost is likely under-read. Guards clean. Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1428-verify",
+   "role": "verify",
+   "step": "C6",
+   "start": "2026-12-15T14:27+01:00",
+   "end": "2026-12-15T15:20+01:00",
+   "minutes": 53,
+   "status": "attempt failed",
+   "session_tokens": {
+    "fresh_input": 157,
+    "cache_read": 9550437,
+    "cache_write": 141715,
+    "output": 25594
+   },
+   "session_ms": "not reported",
+   "note": "C6 check of attempt 1: guard clean; C6-O1 to O5 pass both seeds on build 9672258cbb02; O6's machine screens pass and its judged half fails keyframe 4 (the yard reads dry at wetness 1, puddles 1); check 8 fails against F01's floor (no puddles, little glisten). Not blind: the hand-off and session lines naming the builder were read before the pictures were judged, by the order of reading; the bar applied was the rubric and the floor alone. Attempt 2 opens red with four slices. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3774,7 +3799,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "C5b green at 11:36 by hb-20261215-1116-verify; nothing in hand"
+  "note": "C6 attempt 1 failed at 15:05 by hb-20261215-1428-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
