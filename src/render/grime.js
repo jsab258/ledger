@@ -64,10 +64,7 @@ const WET_COLOUR_F = `float wUp = smoothstep(0.5, 0.9, vGr.w);
 // take streaks and a splash band at their foot, saturation rises 1 + 0.5 x wet x darkening and the colour darkens by
 // (1 - darkening x wet)
 const WET_ALL_F = `{ float gUp = smoothstep(wWetUp.x, wWetUp.y, vGr.w);
-  float gSide = (1.0 - smoothstep(0.15, 0.85, abs(vGr.w))) * step(-0.5, vGr.w);
-  float gStreak = gNoise(vec3((vGp.x + vGp.z * 0.83) * 9.0, vGp.y * 0.7, 2.3));
-  float gBand = (1.0 - smoothstep(0.0, uWetSplash, vGr.x)) * vGr.z * step(0.001, vGr.z);
-  float gK = wAmt * max(gUp, max(gSide * uWetRow.z * (0.35 + 0.65 * gStreak), gBand * uWetRow.z));
+  float gK = wAmt * gUp;   // upright faces already take C5b's tuned side wet above (FOOT_F: look.wet_upright); this adds the 5.12.1 row's wet look on the upward faces
   float gD = uWetRow.x * gK;
   float gL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
   diffuseColor.rgb = mix(vec3(gL), diffuseColor.rgb, 1.0 + uWetSat * gD) * (1.0 - gD); }`;

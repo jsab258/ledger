@@ -253,7 +253,8 @@ export function wetDrawView(renderer, scene, camera) {
   scene.fog = null;
   U.uWetV.value = W.view === 'sunlit' ? 2 : 1;
   renderer.setRenderTarget(null);
-  renderer.setClearColor(0x000000, 1);
+  // the sunlit view's background is the open sky (the sun reaches it directly), so only shaded surfaces read black
+  renderer.setClearColor(W.view === 'sunlit' ? 0xffffff : 0x000000, 1);
   renderer.clear();
   renderer.render(scene, camera);
   U.uWetV.value = 0;

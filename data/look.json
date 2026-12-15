@@ -589,9 +589,9 @@
   },
   {
    "id": "look.spell_sky_light_share",
-   "value": 0.72,
+   "value": 1.15,
    "unit": "",
-   "src": "builder's first value: the sky light kept in a bright spell, so shadows are not black"
+   "src": "builder's first value (C5b: 0.72 at first); C6 (B-180): raised to 1.15 so the bright spell's shaded street keeps 0.8 of the grey day's displayed luminance at every A4a stand (C6-O3 read 0.661 to 0.741 at three stands at 0.72)"
   },
   {
    "id": "look.spell_exposure",
@@ -819,10 +819,10 @@
     0.3,
     0.5,
     0.2,
-    1.5
+    2.4
    ],
    "unit": "",
-   "src": "C5b, LOOK-F01-MAT (build/DECISIONS.md B-143): rain on upright faces, as SALTLINE-CODE-NOTE 2.6 gives the method and F01's brick row its first values (production/lane/blueprint/look/F01-fable-quay-street/src/50-materials.js WET brick 0.26, 0.55, 0.55). In order: how wet an upright face gets, as a share of the one wetness value (0.55); how much a fully wet face darkens (0.26); the streaks, a base and a swing on stretched noise (0.55 and 0.9, the note's); the streaks' grain across and down a wall, a metre (builder's first values); the height of the splash band at a standing piece's foot, wet whole (0.5 m, the note's); the share of all this a painted material takes (builder's first value; F01's paint row darkens 0.05 against brick's 0.26); and how much the colour deepens with the darkening (1.5: three times the note's 0.25 times 2, the builder's value of 15 Dec, B-169: the note's figure sits under Saltline's teal lift, which raises green with blue; the game's day grade lifts blue alone, so darkened warm brick drifted to maroon, and at the picture's full scale its pink share read 0.165 of 0.15 at Quay Street from the quay. Measured there and at Mickey's front: 0 gives 0.193 and 0.156, 0.5 gives 0.165 and 0.130, 1 gives 0.141 and 0.110, 1.5 gives 0.120 and 0.092, against the Hook sheet's own walls at 0.05 to 0.11). Faces that look down stay dry; nothing is wet indoors"
+   "src": "C5b, LOOK-F01-MAT (build/DECISIONS.md B-143): rain on upright faces, as SALTLINE-CODE-NOTE 2.6 gives the method and F01's brick row its first values (production/lane/blueprint/look/F01-fable-quay-street/src/50-materials.js WET brick 0.26, 0.55, 0.55). In order: how wet an upright face gets, as a share of the one wetness value (0.55); how much a fully wet face darkens (0.26); the streaks, a base and a swing on stretched noise (0.55 and 0.9, the note's); the streaks' grain across and down a wall, a metre (builder's first values); the height of the splash band at a standing piece's foot, wet whole (0.5 m, the note's); the share of all this a painted material takes (builder's first value; F01's paint row darkens 0.05 against brick's 0.26); and how much the colour deepens with the darkening (1.5: three times the note's 0.25 times 2, the builder's value of 15 Dec, B-169: the note's figure sits under Saltline's teal lift, which raises green with blue; the game's day grade lifts blue alone, so darkened warm brick drifted to maroon, and at the picture's full scale its pink share read 0.165 of 0.15 at Quay Street from the quay. Measured there and at Mickey's front: 0 gives 0.193 and 0.156, 0.5 gives 0.165 and 0.130, 1 gives 0.141 and 0.110, 1.5 gives 0.120 and 0.092, against the Hook sheet's own walls at 0.05 to 0.11). Faces that look down stay dry; nothing is wet indoors; C6 (B-182): the last number (colour deepening on wet walls) raised from 1.5 to 2.4 because the calibrated wet ground brightness lowers eye adaptation and darkened brick into the pink share at Quay Street from the quay (C5b-O4 read 0.198 of 0.15 at B-169's 1.5)"
   },
   {
    "id": "look.spell_cloud_shade",
@@ -913,7 +913,7 @@
     0.82,
     1.18,
     0.03,
-    0.0032,
+    0.005,
     0.7,
     2.6,
     0.82,
@@ -922,7 +922,7 @@
     9000
    ],
    "unit": "",
-   "src": "C5b, LOOK-F01-POST (build/DECISIONS.md B-165): the rain's streaks, 5.12.4's note values with F01's bearing (production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js GLSL_RAIN_V). In order: the box that wraps round the eye (26 by 15 by 26 m: east, up, south); a drop's velocity in the drawn world (m/s: east, up, south): the part's fall of 9.4 and its drift of 2.82 (the root of 2.6 and 1.1 squared) along the bearing F01's rain and smoke lean by (east 0.81, north 0.59; the data holds no wind); each drop's speed from 0.82 to 1.18 of that; its length, 0.03 s of travel; the least width (m; F01's 0.0032); the fade in from 0.7 to 2.6 m from the eye; the fade out from 0.82 of the box's half (F01's); the pixel's share of the least width (0.75); the rain level at which every drop is drawn (0.6); the most drops (9,000), which a preset takes by its rain density (look.rain_density)"
+   "src": "C5b, LOOK-F01-POST (build/DECISIONS.md B-165): the rain's streaks, 5.12.4's note values with F01's bearing (production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js GLSL_RAIN_V). In order: the box that wraps round the eye (26 by 15 by 26 m: east, up, south); a drop's velocity in the drawn world (m/s: east, up, south): the part's fall of 9.4 and its drift of 2.82 (the root of 2.6 and 1.1 squared) along the bearing F01's rain and smoke lean by (east 0.81, north 0.59; the data holds no wind); each drop's speed from 0.82 to 1.18 of that; its length, 0.03 s of travel; the least width (m; F01's 0.0032); the fade in from 0.7 to 2.6 m from the eye; the fade out from 0.82 of the box's half (F01's); the pixel's share of the least width (0.75); the rain level at which every drop is drawn (0.6); the most drops (9,000), which a preset takes by its rain density (look.rain_density); C6 (B-181): the least width 0.005 m (was 0.0032) so the streaks are seen at the control points in C6-O4"
   },
   {
    "id": "look.rain_density",
