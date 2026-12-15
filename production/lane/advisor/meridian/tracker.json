@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T09:32+01:00",
+ "updated": "2026-12-15T12:12+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "The street the Saltline way (C5b): the fresh blind judges passed it, the five cars (now from the driving study's car) included; every machine test passes. Last checks (the regression of the first story, the runtime monitors) run now; green expected about 10:00 to 10:30. Then C6 Wet streets and rain, on Flash.",
- "next": "Then C6, Wet streets and rain (half built), C7 Night and air, B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
+ "now": "C6 Wet streets and rain, on Flash from 12:10 (Saltline's source, the look recipe, thinking at maximum effort; two Flash attempts, then Opus). It restarts on C5b's code, which already holds C6's wet and rain methods. C5b, the street the Saltline way, went green at 11:37.",
+ "next": "Then C7 Night and air (Flash first), B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
