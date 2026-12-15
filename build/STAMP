@@ -1,8 +1,8 @@
 {
- "run": "hb-20261215-1512-review",
- "role": "review",
- "step": "review-9",
- "claimed": "2026-12-15T14:13:00+00:00",
- "refreshed": "2026-12-15T14:42:28+00:00",
- "state": "stopped"
+ "run": "advisor-20261215-split",
+ "role": "advisor",
+ "step": "blind-judge-and-replay",
+ "claimed": "2026-12-15T14:42:35+00:00",
+ "refreshed": "2026-12-15T14:42:35+00:00",
+ "state": "claimed"
 }
