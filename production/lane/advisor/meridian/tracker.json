@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:50+01:00",
+ "updated": "2026-12-15T22:26+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build running. 9 of 61 steps green; 12.3 of 100 shares count while C5b's fault is open (14.0 once the look job mends it). Latest: C5b, The street the Saltline way, green at 11:36 today.",
  "done": 14.0,
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "The look job finished at 19:36 (Fable at max, 3 h 37 min): the whole map in F01's look, wet ground and puddles, rain, night with lamplight, and C5b's redraw fault mended; walking, camera, talking and the street tests pass, three look tests fail on numbers. It waits on its branch for the blind comparison beside F01 and Saltline and for your look before it goes into the build. B1 The Labs menu and the walking lab: Flash building since 18:42.",
- "next": "B1 The Labs menu and the walking lab, then B2 The cab and B3 The driving yard (Flash first). Your first test: the labs page after B9.",
+ "now": "The new look (one Fable job and two short passes) is being checked tonight and goes into the build once its tests pass, at B1's green; what it left (the landing and Mickey's front's wet ground, people and Frank's coat getting wet) Flash finishes in parallel, judged against F01. B1 The Labs menu and the walking lab: Flash's last session of attempt 1 until about 22:45, then the check. In parallel: tests written for B2 and B6 (B3 and B4 coming), and the Flash lane builds B2 (with every car up to the driving study's car) and B6 overnight.",
+ "next": "B1 green, then B2 The cab and B3 The driving yard (taken in from the Flash lane), B4 The fight core, B6 Sight and sound. Your first test: the labs page after B9; a driving preview page after B3.",
  "gates": [
   {
    "name": "Gate 1",
