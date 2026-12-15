@@ -677,11 +677,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 190,
    "need": 6,
    "builder": "fable",
    "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
@@ -691,6 +691,11 @@
     "oracles": "test/oracles/B1/ (O1 to O6), run by node test/oracles/B1/run.mjs DIST [--only O1,O3] [--route P|R|pick]; drivers owed in test/drivers/lab-walking/ (pace, turns, rooms, doors, recentre: start, default, RESET)",
     "mark": "first, Fable: checked, a capability the build has not made (no Labs entry on the title screen, no lab, drill, Reset or notes box; footsteps not named by surface and gait)",
     "note": "red on build 5f6a5d317194, both seeds, each on its missing capability (O1 no Labs on the title, O2 no drill done, O3 Reset leaves Frank 6.384 m off the start, O5 no notes box, O6 every sound unnamed); O4 passes and is kept as a regression guard. Calibrated with scratch drivers outside the commit (README). Oracles written by hb-20261215-1727-verify, calibration finished by hb-20261215-1828-verify."
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.51 + one slice US$1.00 within the cap US$15"
    }
   },
   {
@@ -3376,6 +3381,184 @@
    },
    "session_ms": "not reported",
    "note": "B1 opened red: went on from the in-hand entry (neither commit moved), O6 calibrated on both seeds and O3 to O5 on seed 20261207; 'B1 tests red' committed; status red, attempts 1, slices_left 4. Second role of this session (after hb-20261215-1727-verify); session_tokens are the whole session's. Pictures: none judged. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1842-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-15T18:42+01:00",
+   "end": "2026-12-15T19:40+01:00",
+   "minutes": 58,
+   "status": "paused",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.51 + one slice US$1.00 within the cap US$15; reading 61% at 2026-12-15T18:14+01:00",
+   "builder_tokens": {
+    "fresh_input": 251537,
+    "cache_read": 31325696,
+    "cache_write": 0,
+    "output": 179764
+   },
+   "builder_ms": 2730693,
+   "builder_dollars": 0.2396,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
+   "checkpoint": "d4220f628",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 198,
+     "cache_read": 15428327,
+     "cache_write": 193113,
+     "output": 62974
+    },
+    "total": 15684612,
+    "messages": 102,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Slice 1 of attempt 1: builder ran 18:51 to 19:37 (149 turns, exit 0), returned paused with a valid hand-off; read-only and commit guards clean. It built the Labs menu, the walking lab's drills, Reset, the notes pause and sound names; O6 still red (footsteps heard only for flagstone slow walk and wet run; the door sound made with its name but not heard by mix()). Third role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1943-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-15T19:43+01:00",
+   "end": "2026-12-15T20:45+01:00",
+   "minutes": 62,
+   "status": "paused",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.75 + one slice US$1.00 within the cap US$15; reading 61% at 2026-12-15T18:14+01:00",
+   "builder_tokens": {
+    "fresh_input": 200081,
+    "cache_read": 30700416,
+    "cache_write": 0,
+    "output": 164921
+   },
+   "builder_ms": 3089096,
+   "builder_dollars": 0.2211,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
+   "checkpoint": "52aaf1f10",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 85,
+     "cache_read": 3657589,
+     "cache_write": 77418,
+     "output": 13621
+    },
+    "total": 3748713,
+    "messages": 42,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
+   },
+   "note": "B1 slice 2 on Flash, 151 turns, exit 0, paused: O6 now passes both seeds by the builder's report; O2 and the full run owed next slice. Guards clean. Saltline's page source was not read: the Artifact tool asks for his approval of a public outside page, which an unattended run cannot give. A worker restart near the start cost about 7 minutes. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-2047-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-15T20:45+01:00",
+   "end": "2026-12-15T21:15+01:00",
+   "minutes": 30,
+   "status": "oracle flagged",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.97 + one slice US$1.00 within the cap US$15; reading 70% at 2026-12-15T20:14+01:00",
+   "builder_tokens": {
+    "fresh_input": 186540,
+    "cache_read": 18162688,
+    "cache_write": 0,
+    "output": 101888
+   },
+   "builder_ms": 1724595,
+   "builder_dollars": 0.1436,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
+   "checkpoint": "5d15610a9",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 115,
+     "cache_read": 5469771,
+     "cache_write": 90407,
+     "output": 20833
+    },
+    "total": 5581126,
+    "messages": 58,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
+   },
+   "note": "B1 slice 3 on Flash, 126 turns, exit 0: pad button check built; by the builder's report every B1 oracle passes on both seeds and route P passes, but O2 under --route pick picks route R whose mark and replay fall after every drill ends (B-183): oracle flagged for the verifier's ruling. Guards clean. Second role of this session (after hb-20261215-1943-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-2117-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-15T21:15+01:00",
+   "end": "2026-12-15T21:25+01:00",
+   "minutes": 10,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 166,
+     "cache_read": 9461186,
+     "cache_write": 136634,
+     "output": 36839
+    },
+    "total": 9634825,
+    "messages": 85,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "B1 oracle flagged (B-183): ruled against the lines O2 rests on; route R's window amended to sit inside each drill's own length and frozen again (b4531bb6f); calibrated on 74111f68da40, O2 route pick seed 1990 passes. Status building. Pictures: none judged. Third role of this session (after hb-20261215-1943-build and hb-20261215-2047-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-2128-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-15T21:26+01:00",
+   "end": "2026-12-15T22:31+01:00",
+   "minutes": 65,
+   "status": "paused",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$3.11 + one slice US$1.00 within the cap US$15; reading 70% at 2026-12-15T20:14+01:00",
+   "builder_tokens": {
+    "fresh_input": 222373,
+    "cache_read": 48969728,
+    "cache_write": 0,
+    "output": 169865
+   },
+   "builder_ms": 3835235,
+   "builder_dollars": 0.2822,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
+   "checkpoint": "87d604cfd",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 204,
+     "cache_read": 12925666,
+     "cache_write": 150559,
+     "output": 44935
+    },
+    "total": 13121364,
+    "messages": 105,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
+   },
+   "note": "B1 slice 4 on Flash, 253 turns, exit 0, paused: deeper rooms and doors drills; by the builder's report O6's door sound in the new Doors drill is not heard by mix() on both seeds. Last slice of attempt 1: B1 goes to the verifier as it stands. Guards clean. The builder's copy needed the root .gitattributes in its sparse set for the log merge driver (added; the merge then ran clean). Fourth role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3930,11 +4113,17 @@
    "by": "hb-20261214-2242-verify",
    "what": "test/oracles/C5b/o5-far-street-not-haze.mjs: the grey day's spread bar 0.1767 to 0.1609, 1.25 times F01's spread brought to the data's exposure pin (0.1414 / 1.099 = 0.1287); structure, the bright lines and the set-off from the sky unchanged; README notes it",
    "why": "the builder's flag B-158: F01's frame drawn a stop above the pin his ruling of 29 Oct keeps (F01 HANDOFF.md guess 8; checked on F01's grey preview, frame mean luma 0.4264 against the game's 0.3206); the game's own stop moves the band's spread by 1.099, the strictest of B-158's readings; the head's fog wall (0.1171) still fails the new bar"
+  },
+  {
+   "at": "2026-12-15T21:25:00+01:00",
+   "by": "hb-20261215-2117-verify",
+   "what": "test/oracles/B1/b1lib.mjs and run.mjs: route R's window from the same drill's run by keys on the same seed (mark by seed in the first half of the play, restore a quarter of the play later; a play under 4 steps by route P); README notes it",
+   "why": "the builder's flag B-183: the fixed window (600 to 1,800 steps from launch, replay 600) assumed drills of 30 s and more, which no blueprint line sets; calibrated on 74111f68da40, O2 route pick seed 1990 passes with every reload inside its drill"
   }
  ],
  "in_hand": {
   "step": null,
-  "note": "B1 opened red at 2026-12-15T18:42:32+01:00 by hb-20261215-1727-verify; nothing in hand"
+  "note": "B1 slice 1 paused at 19:37 by hb-20261215-1842-build (checkpoint d4220f628); nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
@@ -4059,10 +4248,62 @@
      "output": 40702
     },
     "dollars": 0.0821
+   },
+   {
+    "run": "hb-20261215-1842-build",
+    "step": "B1",
+    "at": "2026-12-15T18:51:53+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 251537,
+     "cache_read": 31325696,
+     "cache_write": 0,
+     "output": 179764
+    },
+    "dollars": 0.2396
+   },
+   {
+    "run": "hb-20261215-1943-build",
+    "step": "B1",
+    "at": "2026-12-15T19:53:09+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 200081,
+     "cache_read": 30700416,
+     "cache_write": 0,
+     "output": 164921
+    },
+    "dollars": 0.2211
+   },
+   {
+    "run": "hb-20261215-2047-build",
+    "step": "B1",
+    "at": "2026-12-15T20:46:17+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 186540,
+     "cache_read": 18162688,
+     "cache_write": 0,
+     "output": 101888
+    },
+    "dollars": 0.1436
+   },
+   {
+    "run": "hb-20261215-2128-build",
+    "step": "B1",
+    "at": "2026-12-15T21:26:48+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 222373,
+     "cache_read": 48969728,
+     "cache_write": 0,
+     "output": 169865
+    },
+    "dollars": 0.2822
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 0.5069,
+  "week_dollars": 1.3934,
   "look_steps": [
    "C5",
    "C5b",

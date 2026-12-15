@@ -2,11 +2,12 @@
 //   node test/oracles/B1/run.mjs DIST [--out RESULT.json] [--route P|R|pick] [--seed N] [--only O1,O3]
 // --route sets the verifier's second route (4.5 point 3) on the drill runs by keys (harness/perturb.mjs, under the
 // driver, untold; pick chooses P or R by each seed). The pad runs of O2 are route P by construction.
-// Written by the verifier hb-20261215-1727-verify, opening B1. Read-only to the builder.
+// Written by the verifier hb-20261215-1727-verify, opening B1; route R's window amended by hb-20261215-2117-verify
+// (B1-O2 flagged by the builder, B-183). Read-only to the builder.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { distOf } from '../A1/lib.mjs';
-import { SEEDS, REPO, DRILLS, playDrill, resetRun, firstTen, noteRun, soundRows, judgeMenus, judgeWhole, judgeReset, judgeFirstTen, judgeNote, judgeSounds } from './b1lib.mjs';
+import { SEEDS, REPO, DRILLS, playDrill, routeWindow, resetRun, firstTen, noteRun, soundRows, judgeMenus, judgeWhole, judgeReset, judgeFirstTen, judgeNote, judgeSounds } from './b1lib.mjs';
 const args = process.argv.slice(2);
 const argOf = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const dist = distOf(process.argv);
@@ -30,12 +31,23 @@ const emit = (id, pass, detail) => { const line = { oracle: `B1-${id}`, pass: !!
 // Every drill by keys (or the second route), and every drill by the stubbed pad.
 const keyRuns = [], padRuns = [];
 if (want('O1') || want('O2') || want('O6')) {
-  for (const seed of seeds) for (const d of DRILLS) keyRuns.push(await playDrill(dist, seed, d, routeFor(seed)));
+  for (const seed of seeds) for (const d of DRILLS) {
+    const r = routeFor(seed);
+    if (r !== 'R') { keyRuns.push(await playDrill(dist, seed, d, r)); continue; }
+    // Route R (amended by hb-20261215-2117-verify, B1-O2 flag): the window comes from this drill's run by keys on
+    // this seed; a drill too short for a reload is played by route P instead, the record saying so.
+    const keys = await playDrill(dist, seed, d, null);
+    const win = routeWindow(keys);
+    const run = win ? await playDrill(dist, seed, d, 'R', win) : await playDrill(dist, seed, d, 'P');
+    if (!win) run.routeFallback = `R has no room in a play of ${(keys.driverSteps ?? 0) - (keys.startSteps ?? 0)} steps: route P`;
+    run.keysFirst = { pass: judgeWhole(keys), steps: keys.driverSteps, startSteps: keys.startSteps };
+    keyRuns.push(run);
+  }
 }
 if (want('O2')) for (const seed of seeds) for (const d of DRILLS) padRuns.push(await playDrill(dist, seed, d, 'P'));
 records.drills = [...keyRuns, ...padRuns];
 if (want('O1')) emit('O1', judgeMenus(keyRuns.filter((r) => r.route !== 'P')), keyRuns.map((r) => ({ seed: r.seed, drill: r.drill, why: r.why || r.startError || r.driverError || r.error || null, titleLabs: /\blabs\b/i.test(r.titleWords || '') })));
-if (want('O2')) emit('O2', [...keyRuns, ...padRuns].every(judgeWhole), [...keyRuns, ...padRuns].map((r) => ({ seed: r.seed, drill: r.drill, route: r.route, pass: judgeWhole(r), why: r.why || r.startError || r.driverError || r.error || null })));
+if (want('O2')) emit('O2', [...keyRuns, ...padRuns].every(judgeWhole), [...keyRuns, ...padRuns].map((r) => ({ seed: r.seed, drill: r.drill, route: r.route, window: r.window || null, fallback: r.routeFallback || null, pass: judgeWhole(r), why: r.why || r.startError || r.driverError || r.error || null })));
 if (want('O3')) {
   const rs = [];
   for (const seed of seeds) for (const dev of ['keys', 'pad']) rs.push(await resetRun(dist, seed, dev));

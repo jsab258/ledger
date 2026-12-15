@@ -18,7 +18,13 @@ Run: `node test/oracles/B1/run.mjs DIST [--out RESULT.json] [--route P|R|pick] [
 1990 and 20261207, on the stepped clock (60 logic steps a real second). Every drill is played whole once by keys and
 once by the stubbed pad (harness/perturb.mjs route P: the driver's keys turned into the pad by VERB-BOOK's map,
 untold); O1 and O6 judge the runs by keys. --route is the verifier's second route at check 3 on the runs by keys
-(P, or R a reload with its mark inside the drill, steps 600 to 1,800 from launch; pick by seed). The whole run takes
+(P, or R a reload with its mark inside the drill; pick by seed). Route R's window (amended 15 Dec 2026 by
+hb-20261215-2117-verify on the builder's flag B-183): first the drill is played by keys on the same seed, giving S, the
+steps its start took, and L, all its steps; the mark falls by seed in the first half of the play (S + 1 to
+S + (L - S) / 2, and at most L - replay - 1) and the restore a quarter of the play later (replay = (L - S) / 4, at least
+1 step), so both land inside the drill. A play under 4 steps has no room for a reload and is played by route P instead,
+the record saying so. The window was steps 600 to 1,800 from launch with a 600-step replay, which assumed drills of
+30 s and more; no blueprint line sets a drill's length. The whole run takes
 about 25 minutes with drivers in place; --only runs a part.
 
 ## What the builder owes these oracles
