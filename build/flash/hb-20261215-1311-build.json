@@ -1,0 +1,1 @@
+{"builder_tokens": {"fresh_input": 151081, "cache_read": 11676160, "cache_write": 0, "output": 40702}, "builder_ms": 11921, "num_turns": 8, "is_error": false, "models": ["deepseek-flash"], "window": "off-peak", "rates": {"hit": 0.003, "miss": 0.15, "output": 0.6, "unit": "US$ a million tokens, deepseek-flash"}, "dollars": 0.0821}

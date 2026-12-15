@@ -585,11 +585,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 181,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 249,
    "need": 7,
    "builder": "fable",
    "red_commit": "dfd13ed401aa972aaf8df76e840a019e51c19882",
@@ -3236,6 +3236,30 @@
     "output": 13872
    },
    "note": "C6 slice 3 on Flash, from 12:13 to 13:10, 283 turns, effort max, thinking on (MAX_THINKING_TOKENS 63999), exit 0; the ready-made start matched and the preflight passed on the advisor's restart branch. Built: wet rows on every material, wet reflectances, shelter boxes, the wetness and sunlit views, the wet read, spell sky light. Hand-off paused: C6-O4's full rerun owed after its landing mend (B-186), O6's judge owed; guards clean (read-only guard and commit guard). Saltline's source was given to the builder. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1311-build",
+   "role": "build",
+   "step": "C6",
+   "start": "2026-12-15T13:11+01:00",
+   "end": "2026-12-15T14:24+01:00",
+   "minutes": 73,
+   "status": "ready (ready to verify)",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "attempt flash (this attempt began on Flash; the week's DeepSeek US$1.42 + one slice US$1.00 within the cap US$15; reading 46% at 2026-12-15T12:14+01:00)",
+   "builder_tokens": {
+    "fresh_input": 151081,
+    "cache_read": 11676160,
+    "cache_write": 0,
+    "output": 40702
+   },
+   "builder_ms": 11921,
+   "builder_dollars": 0.0821,
+   "price_window": "off-peak",
+   "checkpoint": "c88327fd3",
+   "session_tokens": "in the line above (hb-20261215-1210-build): one session, the figures are the whole session's: {\"fresh_input\": 116, \"cache_read\": 5461276, \"cache_write\": 89205, \"output\": 22097}",
+   "note": "C6 slice 4 on Flash, from 13:13 to 14:21, effort max, thinking on (MAX_THINKING_TOKENS 63999), exit 0, returned ready to verify: C6-O4 full pass after B-186, schema wet row four numbers; only O6's judged half owed. The output's token counts and duration (8 turns, 11.9 s) cover far less than the 68 minutes the builder ran, so this slice's cost is likely under-read. Guards clean. Second role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3862,10 +3886,23 @@
      "output": 240138
     },
     "dollars": 0.4248
+   },
+   {
+    "run": "hb-20261215-1311-build",
+    "step": "C6",
+    "at": "2026-12-15T13:11:00+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 151081,
+     "cache_read": 11676160,
+     "cache_write": 0,
+     "output": 40702
+    },
+    "dollars": 0.0821
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 0.4248,
+  "week_dollars": 0.5069,
   "look_steps": [
    "C5",
    "C5b",
