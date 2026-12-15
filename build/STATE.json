@@ -198,6 +198,13 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "A3's lift of src/game/law.js's numbers into data/tune.json is mechanical: 29 rows named by value or by their call (code.law.t, code.law.d_1p25, code.law.metres_99, code.law.hour_now_17, code.law.max_arg_0) that say nothing of what they tune, and stage and kind numbers turned into tunables: code.law.stage (3) decides which Ellis stage sends the police car and code.law.owed (3) which owed step is 'witnessed killing', while their siblings in the same lines (stage === 1, owed === 2) stay in code. Changing either row in data would quietly rewire DS Ellis's steps. Identifiers belong in code or as named constants; tuning numbers need names that say what they tune."
+    },
+    {
+     "n": 3,
+     "from": "review 8",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Review 6's finding against A3 named law.js's 29 mechanically lifted rows; the lift is the same across the game: 570 of data/tune.json's 1,689 rows are 'code.*' rows named by their value or by the call they sat in (code.cars.abs_4p6, code.cars.z_37p4, code.cars.hyp_arg_2), each with src 'carried from code at A3 ... builder's first value', no unit, and positions in the old town's frame turned into tunables. Mending law.js alone leaves the other 541. Each row needs a name that says what it tunes, a unit and a real source, or to go back into code as a named constant when it is an identifier or a place."
     }
    ]
   },
@@ -381,6 +388,13 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "A save made while Frank is inside Mickey's strands Sheila there for good. src/game/mapstand.js keeps each person's place in the town's own frame only in memory (BACK), while the save writes her as she stands in the map room (space mickeys_office, mapRoom set). After Save and quit to the title and Continue on a fresh page, Frank leaves the office and unstandRoom finds no record to put back: Sheila stays in space mickeys_office at the map room's counter (126.52, 11.82) with mapRoom cleared, where the rest of the town's systems never look, and an hour of game time later she is still there (seed 1990; build/artifacts/review-6/room-log.json). The autosave after every deed makes this a common path once deeds happen indoors."
+    },
+    {
+     "n": 3,
+     "from": "review 8",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Lines spoken in the street and the game's own notices are drawn as subtitles that the harness cannot read. src/ui.js sub(), which draws every bark, hint and notice (Sheila's 'A word, when you're ready.', the first save notice, the dark hint 'In the dark, standing still is the hiding...'), sets no data-door marks; A5 marked only the talk panel's lines (talkLine). So screen().subtitles reads empty in every frame where such a line is drawn: walk-H-1990 frames 2 and 6, core-N-20261207 frames 2 and 4, core-N-20261207-b frames 2 and 3, look-R-1990 frame 6. A hidden twin, a bot or a gate's machine screen cannot hear Sheila call Frank over, nor check that a spoken line names its speaker. Rubric fail: action matching state (machine)."
     }
    ]
   },
@@ -2949,6 +2963,23 @@
    },
    "session_ms": "not reported",
    "note": "checked C5b attempt 2 (slices run out): check 1 clean but for the attempt 1 verifier's own screenshot; check 2 failed on C5b-O5 grey structure 0.1126 of 0.1156, both seeds, build 5a6ad15a8ec4 (only O5 run: the first record already failed). Second failure, so the escalation: build/RECOVERY/C5b.md; O5's structure line checked on a scratch copy a stop brighter (0.1153, still under) and kept; stage-1-wip/C5b's game files restored to stage-1-build's head by one commit (93bee3e87), attempt 2 kept in history at 60a738964. Status red for attempt 3, the last; slices_left 4. Also mended hb-20261214-2345-build's minutes (a sum error wrote -1325; 55)."
+  },
+  {
+   "run": "hb-20261215-0142-review",
+   "role": "review",
+   "step": "review-8",
+   "start": "2026-12-15T01:43+01:00",
+   "end": "2026-12-15T01:52+01:00",
+   "minutes": 9,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 151,
+    "cache_read": 10064211,
+    "cache_write": 176278,
+    "output": 36857
+   },
+   "session_ms": "not reported",
+   "note": "review 8 at 1642.1 builder minutes: three green parts of S01 played off their routes (walk H 1990, core N 20261207 with Save and quit and Continue, look R 1990), 23 keyframes judged, five code pieces read; two findings (A5: street lines and notices drawn by sub() unread by screen(); A3: the mechanical number lift is 570 rows); carried findings seen again. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3111,6 +3142,36 @@
    ],
    "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title after quitting cut) and review 6's against A4a (radios as dice) seen again, still open",
    "record": "build/REVIEWS/review-7.json"
+  },
+  {
+   "n": 8,
+   "at": "2026-12-15T01:51:00+01:00",
+   "by": "hb-20261215-0142-review",
+   "at_builder_minutes": 1642.1,
+   "played": "S01's walk an hour later (route H, seed 1990), S01's core at night then Save and quit and Continue on a fresh page (route N, seed 20261207), the grey-day look with a reload before the door (route R, seed 1990); 23 keyframes judged",
+   "code": "src/game/cars.js thin (A3's lift); src/qr/vehicle.js, src/map.js, src/render/actors.js, src/game/cast/feel.js (A1) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "6.1.2 AX-01 4.12",
+     "what": "Lines spoken in the street and the game's own notices are drawn as subtitles that the harness cannot read. src/ui.js sub(), which draws every bark, hint and notice (Sheila's 'A word, when you're ready.', the first save notice, the dark hint 'In the dark, standing still is the hiding...'), sets no data-door marks; A5 marked only the talk panel's lines (talkLine). So screen().subtitles reads empty in every frame where such a line is drawn: walk-H-1990 frames 2 and 6, core-N-20261207 frames 2 and 4, core-N-20261207-b frames 2 and 3, look-R-1990 frame 6. A hidden twin, a bot or a gate's machine screen cannot hear Sheila call Frank over, nor check that a spoken line names its speaker. Rubric fail: action matching state (machine).",
+     "seen": "keyframes.json reads in build/artifacts/review-8; src/ui.js sub() at line 262 against talkLine() at line 611; picture build/diag/review-8-f1.jpg",
+     "review": "build/REVIEWS/review-8.json"
+    },
+    {
+     "n": 2,
+     "step": "A3",
+     "kind": "thin",
+     "rows": "TP-03 (numbers only in data files, each with its src)",
+     "what": "Review 6's finding against A3 named law.js's 29 mechanically lifted rows; the lift is the same across the game: 570 of data/tune.json's 1,689 rows are 'code.*' rows named by their value or by the call they sat in (code.cars.abs_4p6, code.cars.z_37p4, code.cars.hyp_arg_2), each with src 'carried from code at A3 ... builder's first value', no unit, and positions in the old town's frame turned into tunables. Mending law.js alone leaves the other 541. Each row needs a name that says what it tunes, a unit and a real source, or to go back into code as a named constant when it is an identifier or a place.",
+     "seen": "python3 over data/tune.json on stage-1-build 0795d2b05: 570 rows with key 'code.' and src 'carried from code at A3'; src/game/cars.js lines 20 to 41",
+     "review": "build/REVIEWS/review-8.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title cut after quitting), review 5's against A6 (the pause page unmarked) and review 6's against A4a (radios as dice) seen again, still open",
+   "record": "build/REVIEWS/review-8.json"
   }
  ],
  "failure_events": [
@@ -3153,6 +3214,10 @@
   {
    "at": "2026-12-15T00:45+01:00",
    "what": "C5b attempt 2 failed verification at check 2 (C5b-O5 grey structure 0.1126 of 0.1156, both seeds); the escalation: recovery brief written, the failing line checked and kept, the step's game files restored to stage-1-build's head; attempt 3, the last, opens red"
+  },
+  {
+   "at": "2026-12-15T01:51:00+01:00",
+   "what": "review 8: two findings, one against A5 (src/ui.js sub() marks nothing, so every street line, hint and notice drawn as a subtitle is unread by the harness's screen()) and one against A3 (the mechanical lift of numbers is 570 rows of data/tune.json, not law.js's 29 alone); review 4's, 5's and 6's findings against A5, A4, A6 and A4a seen again, still open"
   }
  ],
  "progress": [
