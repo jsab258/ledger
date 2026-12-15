@@ -19,7 +19,7 @@
   "tools/lane/prototype/project/src/light.js, rules.js (light, weather, seeing, noise, time), clock.js",
   "production/specs/unreal-look.json",
   "production/specs/vignette-pieces.json (conditions overcast_day, wet_night)",
-  "RULINGS.md 1 Oct, 5 Oct, 7 Oct, 29 Oct, 15 Sep",
+  "RULINGS.md 1 Oct, 5 Oct, 7 Oct, 29 Oct, 15 Sep; his ruling of 15 Dec 21:18 (the day half a stop brighter than the 29 Oct pin)",
   "BLUEPRINT-02 2.1.4; BLUEPRINT-04 4.4, 4.7, 4.8; BLUEPRINT-05 5.3.3, 5.4.1, 5.4.2, 5.4.3",
   "production/lane/design-proof/DEFINITIONS-2026-11-21.md G9, G10",
   "computed, NOAA solar equations (sunrise, sunset, twilight, sun elevation; Hull 53.7456 N, 0.3367 W; BST to 01:00 UTC on Sun 28 Oct 1990, GMT after)",
@@ -179,11 +179,11 @@
     "keys": [
      [
       6,
-      4.0
+      5.656
      ],
      [
       3,
-      3.4
+      4.808
      ],
      [
       -0.833,
@@ -206,7 +206,7 @@
       0.4
      ]
     ],
-    "note": "day 4.0 and night 0.4 are existing (RULINGS 29 Oct one stop darker, never brightened; look file night_exposure_pin); dusk 0.5 to 1.0 from production/lane/LIGHT-WEATHER-VALUES-2026-11-17.md 'What it changes'; the intermediate keys are chosen",
+    "note": "day keys (6 and 3 degrees) half a stop brighter than the pin of 29 Oct (one stop darker): 4.0 and 3.4 times 1.414, his ruling of 15 Dec 21:18 (the day half a stop brighter than the 29 Oct pin; LOOK-1c); dusk and night keys as they were: night 0.4 is existing (look file night_exposure_pin); dusk 0.5 to 1.0 from production/lane/LIGHT-WEATHER-VALUES-2026-11-17.md 'What it changes'; the intermediate keys are chosen",
     "chosen": true
    },
    "sky_intensity": {
@@ -537,7 +537,7 @@
    "src": "4.7",
    "range": "sunrise to sunset",
    "lux_dry_overcast": "about 100 to 6,300 (noon 15 Oct about 17,000 by the chosen clear-sky curve times 0.25)",
-   "exposure_pin": "2.0 to 4.0, held 4.0 above +6 degrees",
+   "exposure_pin": "2.0 to 5.656, held 5.656 above +6 degrees (15 Dec 21:18: half a stop over the 29 Oct pin of 4.0)",
    "lamps": "off (strike near the end of the state under rain)",
    "sound_state_link": "day"
   },
@@ -1120,7 +1120,7 @@
      "game_hour": 7.633333333333334,
      "sun_elevation_deg": 0.58,
      "state": "day",
-     "exposure_pin": 2.433,
+     "exposure_pin": 2.763,
      "sky_intensity": 0.621,
      "ambient_rgb_linear": [
       0.508,
@@ -1155,7 +1155,7 @@
      "game_hour": 7.8,
      "sun_elevation_deg": 2.0,
      "state": "day",
-     "exposure_pin": 2.961,
+     "exposure_pin": 3.825,
      "sky_intensity": 0.641,
      "ambient_rgb_linear": [
       0.527,
@@ -1190,7 +1190,7 @@
      "game_hour": 8.0,
      "sun_elevation_deg": 3.68,
      "state": "day",
-     "exposure_pin": 3.528,
+     "exposure_pin": 4.988,
      "sky_intensity": 0.666,
      "ambient_rgb_linear": [
       0.549,
@@ -1224,7 +1224,7 @@
      "game_hour": 8.133333333333333,
      "sun_elevation_deg": 4.79,
      "state": "day",
-     "exposure_pin": 3.746,
+     "exposure_pin": 5.297,
      "sky_intensity": 0.682,
      "ambient_rgb_linear": [
       0.564,
@@ -1259,7 +1259,7 @@
      "game_hour": 8.466666666666667,
      "sun_elevation_deg": 7.5,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1294,7 +1294,7 @@
      "game_hour": 9.0,
      "sun_elevation_deg": 11.63,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1328,7 +1328,7 @@
      "game_hour": 10.0,
      "sun_elevation_deg": 18.49,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1362,7 +1362,7 @@
      "game_hour": 11.0,
      "sun_elevation_deg": 23.76,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1396,7 +1396,7 @@
      "game_hour": 12.0,
      "sun_elevation_deg": 26.95,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1430,7 +1430,7 @@
      "game_hour": 13.0,
      "sun_elevation_deg": 27.67,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1464,7 +1464,7 @@
      "game_hour": 14.0,
      "sun_elevation_deg": 25.84,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1498,7 +1498,7 @@
      "game_hour": 15.0,
      "sun_elevation_deg": 21.67,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1532,7 +1532,7 @@
      "game_hour": 16.0,
      "sun_elevation_deg": 15.63,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1566,7 +1566,7 @@
      "game_hour": 17.0,
      "sun_elevation_deg": 8.23,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1600,7 +1600,7 @@
      "game_hour": 17.083333333333332,
      "sun_elevation_deg": 7.56,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -1635,7 +1635,7 @@
      "game_hour": 17.583333333333332,
      "sun_elevation_deg": 3.47,
      "state": "day",
-     "exposure_pin": 3.487,
+     "exposure_pin": 4.932,
      "sky_intensity": 0.663,
      "ambient_rgb_linear": [
       0.546,
@@ -1670,7 +1670,7 @@
      "game_hour": 17.833333333333332,
      "sun_elevation_deg": 1.36,
      "state": "day",
-     "exposure_pin": 2.708,
+     "exposure_pin": 3.304,
      "sky_intensity": 0.632,
      "ambient_rgb_linear": [
       0.518,
@@ -1705,7 +1705,7 @@
      "game_hour": 18.0,
      "sun_elevation_deg": -0.07,
      "state": "day",
-     "exposure_pin": 2.223,
+     "exposure_pin": 2.382,
      "sky_intensity": 0.611,
      "ambient_rgb_linear": [
       0.495,
@@ -1739,7 +1739,7 @@
      "game_hour": 18.083333333333332,
      "sun_elevation_deg": -0.79,
      "state": "day",
-     "exposure_pin": 2.013,
+     "exposure_pin": 2.02,
      "sky_intensity": 0.601,
      "ambient_rgb_linear": [
       0.447,
@@ -2704,7 +2704,7 @@
      "game_hour": 7.366666666666666,
      "sun_elevation_deg": -0.8,
      "state": "day",
-     "exposure_pin": 2.009,
+     "exposure_pin": 2.015,
      "sky_intensity": 0.6,
      "ambient_rgb_linear": [
       0.447,
@@ -2739,7 +2739,7 @@
      "game_hour": 7.533333333333333,
      "sun_elevation_deg": 0.47,
      "state": "day",
-     "exposure_pin": 2.395,
+     "exposure_pin": 2.695,
      "sky_intensity": 0.619,
      "ambient_rgb_linear": [
       0.506,
@@ -2774,7 +2774,7 @@
      "game_hour": 7.7,
      "sun_elevation_deg": 1.71,
      "state": "day",
-     "exposure_pin": 2.845,
+     "exposure_pin": 3.579,
      "sky_intensity": 0.637,
      "ambient_rgb_linear": [
       0.523,
@@ -2809,7 +2809,7 @@
      "game_hour": 8.0,
      "sun_elevation_deg": 3.88,
      "state": "day",
-     "exposure_pin": 3.565,
+     "exposure_pin": 5.043,
      "sky_intensity": 0.669,
      "ambient_rgb_linear": [
       0.552,
@@ -2843,7 +2843,7 @@
      "game_hour": 8.033333333333333,
      "sun_elevation_deg": 4.11,
      "state": "day",
-     "exposure_pin": 3.611,
+     "exposure_pin": 5.106,
      "sky_intensity": 0.672,
      "ambient_rgb_linear": [
       0.555,
@@ -2878,7 +2878,7 @@
      "game_hour": 8.366666666666667,
      "sun_elevation_deg": 6.38,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -2913,7 +2913,7 @@
      "game_hour": 9.0,
      "sun_elevation_deg": 10.27,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -2947,7 +2947,7 @@
      "game_hour": 10.0,
      "sun_elevation_deg": 15.07,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -2981,7 +2981,7 @@
      "game_hour": 11.0,
      "sun_elevation_deg": 17.9,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -3015,7 +3015,7 @@
      "game_hour": 12.0,
      "sun_elevation_deg": 18.49,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -3049,7 +3049,7 @@
      "game_hour": 13.0,
      "sun_elevation_deg": 16.77,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -3083,7 +3083,7 @@
      "game_hour": 14.0,
      "sun_elevation_deg": 12.92,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -3117,7 +3117,7 @@
      "game_hour": 15.0,
      "sun_elevation_deg": 7.27,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -3151,7 +3151,7 @@
      "game_hour": 15.15,
      "sun_elevation_deg": 6.3,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -3186,7 +3186,7 @@
      "game_hour": 15.65,
      "sun_elevation_deg": 2.84,
      "state": "day",
-     "exposure_pin": 3.326,
+     "exposure_pin": 4.635,
      "sky_intensity": 0.654,
      "ambient_rgb_linear": [
       0.538,
@@ -3221,7 +3221,7 @@
      "game_hour": 15.9,
      "sun_elevation_deg": 1.0,
      "state": "day",
-     "exposure_pin": 2.579,
+     "exposure_pin": 3.042,
      "sky_intensity": 0.627,
      "ambient_rgb_linear": [
       0.513,
@@ -3256,7 +3256,7 @@
      "game_hour": 16.0,
      "sun_elevation_deg": 0.25,
      "state": "day",
-     "exposure_pin": 2.324,
+     "exposure_pin": 2.562,
      "sky_intensity": 0.616,
      "ambient_rgb_linear": [
       0.503,
@@ -4331,7 +4331,7 @@
      "game_hour": 7.9,
      "sun_elevation_deg": -0.79,
      "state": "day",
-     "exposure_pin": 2.012,
+     "exposure_pin": 2.02,
      "sky_intensity": 0.601,
      "ambient_rgb_linear": [
       0.447,
@@ -4366,7 +4366,7 @@
      "game_hour": 8.0,
      "sun_elevation_deg": -0.09,
      "state": "day",
-     "exposure_pin": 2.217,
+     "exposure_pin": 2.371,
      "sky_intensity": 0.611,
      "ambient_rgb_linear": [
       0.494,
@@ -4400,7 +4400,7 @@
      "game_hour": 8.066666666666666,
      "sun_elevation_deg": 0.37,
      "state": "day",
-     "exposure_pin": 2.363,
+     "exposure_pin": 2.634,
      "sky_intensity": 0.618,
      "ambient_rgb_linear": [
       0.505,
@@ -4435,7 +4435,7 @@
      "game_hour": 8.233333333333333,
      "sun_elevation_deg": 1.5,
      "state": "day",
-     "exposure_pin": 2.762,
+     "exposure_pin": 3.411,
      "sky_intensity": 0.634,
      "ambient_rgb_linear": [
       0.52,
@@ -4470,7 +4470,7 @@
      "game_hour": 8.566666666666666,
      "sun_elevation_deg": 3.65,
      "state": "day",
-     "exposure_pin": 3.522,
+     "exposure_pin": 4.98,
      "sky_intensity": 0.666,
      "ambient_rgb_linear": [
       0.549,
@@ -4505,7 +4505,7 @@
      "game_hour": 8.9,
      "sun_elevation_deg": 5.65,
      "state": "day",
-     "exposure_pin": 3.924,
+     "exposure_pin": 5.55,
      "sky_intensity": 0.695,
      "ambient_rgb_linear": [
       0.575,
@@ -4540,7 +4540,7 @@
      "game_hour": 9.0,
      "sun_elevation_deg": 6.21,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -4574,7 +4574,7 @@
      "game_hour": 10.0,
      "sun_elevation_deg": 10.97,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -4608,7 +4608,7 @@
      "game_hour": 11.0,
      "sun_elevation_deg": 13.84,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -4642,7 +4642,7 @@
      "game_hour": 12.0,
      "sun_elevation_deg": 14.58,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -4676,7 +4676,7 @@
      "game_hour": 13.0,
      "sun_elevation_deg": 13.1,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -4710,7 +4710,7 @@
      "game_hour": 14.0,
      "sun_elevation_deg": 9.55,
      "state": "day",
-     "exposure_pin": 4.0,
+     "exposure_pin": 5.656,
      "sky_intensity": 0.7,
      "ambient_rgb_linear": [
       0.58,
@@ -4744,7 +4744,7 @@
      "game_hour": 14.766666666666667,
      "sun_elevation_deg": 5.6,
      "state": "day",
-     "exposure_pin": 3.915,
+     "exposure_pin": 5.535,
      "sky_intensity": 0.694,
      "ambient_rgb_linear": [
       0.575,
@@ -4779,7 +4779,7 @@
      "game_hour": 15.0,
      "sun_elevation_deg": 4.22,
      "state": "day",
-     "exposure_pin": 3.632,
+     "exposure_pin": 5.136,
      "sky_intensity": 0.674,
      "ambient_rgb_linear": [
       0.556,
@@ -4813,7 +4813,7 @@
      "game_hour": 15.266666666666667,
      "sun_elevation_deg": 2.54,
      "state": "day",
-     "exposure_pin": 3.192,
+     "exposure_pin": 4.328,
      "sky_intensity": 0.649,
      "ambient_rgb_linear": [
       0.534,
@@ -4848,7 +4848,7 @@
      "game_hour": 15.516666666666667,
      "sun_elevation_deg": 0.89,
      "state": "day",
-     "exposure_pin": 2.538,
+     "exposure_pin": 2.967,
      "sky_intensity": 0.625,
      "ambient_rgb_linear": [
       0.512,
@@ -7355,7 +7355,7 @@
     "within_deg_of_sun": 30,
     "sight_factor_toward_sun": 0.5
    },
-   "exposure_note": "its own exposure so glare reads as glare; the one-stop-darker pin of 29 Oct holds on grey days",
+   "exposure_note": "its own exposure so glare reads as glare; on grey days the pin stands half a stop over the one-stop-darker pin of 29 Oct (his ruling of 15 Dec 21:18), and the spell keeps its own exposure unchanged by it (look.scene_pin_ref)",
    "same_seed_same_spell": true,
    "chosen": true,
    "chosen_note": "the 2 Dec figures (0.5, 0.4, the 60 to 180 game minutes and two a day) are his ruling's words; the open window for dry days, 11:00 to 14:00, and the rule that spells never overlap or pass sunset are first values chosen 7 Dec; every light figure here is chosen, not sourced or measured; stage 1 tries it in the browser build and the PC FPS-page look note may replace the light values"

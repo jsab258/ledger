@@ -17839,10 +17839,10 @@
   },
   {
    "key": "look.grain_day",
-   "value": 0.02,
+   "value": 0.005,
    "unit": "",
    "group": "look",
-   "src": "5.12.2 step 8 (note value: the day maps to 0.02; dusk and night keep the file's ratios)",
+   "src": "5.12.2 step 8 (note value: the day maps to 0.02; dusk and night keep the file's ratios); LOOK-1c, his ruling of 15 Dec 21:18 (no visible grain): 0.005, a quarter, since on the grey frames the flat sky's pixel-to-pixel noise was the grain alone (standard deviation 2.4 of 255 against F01's 0.3, which draws none)",
    "basis": "none",
    "chosen": false
   },

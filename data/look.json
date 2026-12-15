@@ -85,9 +85,9 @@
   },
   {
    "id": "look.sharpen",
-   "value": 0.3,
+   "value": 0.15,
    "unit": "",
-   "src": "5.12.2 step 8 (note value: the unsharp mask)"
+   "src": "5.12.2 step 8 (note value: the unsharp mask, 0.3); LOOK-1c (no visible grain, his ruling of 15 Dec 21:18): halved, since the mask lifts every pixel-sized difference (the shadow filter's rotation, what aliasing is left) by up to 60% at 0.3; edges keep FXAA and the textures' own detail"
   },
   {
    "id": "look.sharpen_ease_from",
@@ -592,6 +592,30 @@
    "value": 1.3,
    "unit": "x",
    "src": "the sky light kept in a bright spell, as a multiple of the old grey day's sky light (C5b's first value was 0.72, so shadows are not black). LOOK-1: raised so that what stands in shade in a spell keeps about the grey day's own light (C6's Finish and 5.12.2 step 2: the shaded street keeps 0.8 of the grey day's luminance; after rain the sky is no darker for the sun coming out), now that the grey day's own sky light stands at 1.5 (look.grey_key)"
+  },
+  {
+   "id": "look.noise_aa",
+   "value": [
+    0.2,
+    0.5
+   ],
+   "unit": "noise cells a pixel",
+   "src": "LOOK-1c (no visible grain, his ruling of 15 Dec 21:18): the patch's value noise fades to its mean as its cells shrink from this many a pixel to this many (grime.js qAA): past half a cell a pixel it can only alias into pixel-sized speckle. The clamping method of procedural texturing (Ebert and others, Texturing and Modeling, as recalled, not fetched); the edges are builder's first values, set by the frames' high-frequency measure"
+  },
+  {
+   "id": "look.specular_aa",
+   "value": [
+    0.5,
+    0.18
+   ],
+   "unit": "",
+   "src": "LOOK-1c (no visible grain): geometric specular anti-aliasing, the shading normal's screen-space spread added to the GGX roughness squared (grime.js SPEC_AA): twice the pixel filter's variance (0.25) and the clamp (0.18), the published defaults of Tokuyoshi and Kaplanyan 2019 as recalled, not fetched"
+  },
+  {
+   "id": "look.scene_pin_ref",
+   "value": 4.0,
+   "unit": "",
+   "src": "LOOK-1c: the exposure pin the browser scene's light share is set against, the day pin of his ruling of 29 Oct (one stop darker; light-weather.json exposure_pin's day key before 15 Dec). By his ruling of 15 Dec 21:18 the day stands half a stop over it: where the pin's curve stands over this the share lifts the picture after the eye (look.js dayLift); under it (dusk, night) the picture is as before; a bright spell is not lifted"
   },
   {
    "id": "look.spell_exposure",

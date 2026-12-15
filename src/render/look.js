@@ -3,8 +3,9 @@
 // and the colour grade, read from data/light-weather.json (the pin's curve by the sun's elevation, colour_grade by
 // state and by weather) and from the look rows of data/tune.json. Presentation only: nothing here is game state and
 // nothing is saved. Eye adaptation advances with the logic step (lookStep), never with the frame's own time, and is
-// fed by the picture's 7 by 5 grid measured on a drawn frame (effects.js). The pin is his ruling of 29 Oct (one stop
-// darker, never brightened): outdoors adaptation may darken the street but never lifts it above the pin.
+// fed by the picture's 7 by 5 grid measured on a drawn frame (effects.js). The pin was his ruling of 29 Oct (one stop
+// darker, never brightened); by his ruling of 15 Dec 21:18 the day stands half a stop over it (dayLift). Outdoors
+// adaptation may darken the street but never lifts it above the pin.
 import LW_TEXT from '../../data/light-weather.json' with { type: 'text' };
 import LOOK_TEXT from '../../data/look.json' with { type: 'text' };
 import { num } from '../game/data.js';
@@ -133,7 +134,10 @@ function curveAt3(name, elev) {
   for (let i = 0; i < k.length - 1; i++) if (elev >= k[i][0] && elev <= k[i + 1][0]) return mix3(k[i][1], k[i + 1][1], (elev - k[i][0]) / (k[i + 1][0] - k[i][0]));
   return k[0][1].slice();
 }
-const PIN_TOP = Math.max(...CURVES.exposure_pin.keys.map((k) => k[1]));
+// LOOK-1c: the pin the browser scene's light share is set against (look.scene_pin_ref): the day pin of 29 Oct (4.0).
+// It stood for the curve's top while the day was held at that pin; by his ruling of 15 Dec 21:18 the day's keys stand
+// half a stop over it, and the rise reaches the picture after the eye (dayLift), so the eye does not take it back.
+const PIN_REF = lookNum('look.scene_pin_ref');
 
 // The sun's centre elevation in degrees at a game minute, by the NOAA solar equations the data's own rows were
 // computed with (light-weather.json sun_anchors src), at the data's place (location) from the calendar's first day;
@@ -241,8 +245,13 @@ const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [OUT_MIN, OUT_MAX]);
 // lamps and windows are not yet on the data's curves (C7), so the share rises as the pin falls and their picture
 // stands until then.
 function sceneGain(pin, inside) {
-  return GAIN_DAY * (PIN_TOP / pin) * (inside ? 1 : mix(1, GAIN_NIGHT_LIFT, nightF()));
+  return GAIN_DAY * (PIN_REF / pin) * (inside ? 1 : mix(1, GAIN_NIGHT_LIFT, nightF()));
 }
+// LOOK-1c (his ruling of 15 Dec 21:18): where the pin stands over the 29 Oct pin (the day, from about 2 degrees of
+// elevation up; half a stop from 6 degrees), that share lifts the picture after the eye's adaptation, so the grey day
+// really stands half a stop brighter. Dusk and night, where the pin is under the reference, are as they were; a
+// bright spell keeps its own exposure (look.spell_exposure over what the eye settles at) and is not lifted.
+const dayLift = (pin, spell) => (spell ? 1 : Math.max(1, pin / PIN_REF));
 // The look now, as plain data (the look read of the test hook; README of test/oracles/C5).
 export function lookNow() {
   const sun = sunAt(G.t),
@@ -254,7 +263,8 @@ export function lookNow() {
     w = GRADE.by_weather[wk],
     gain = sceneGain(pin, A.inside),
     spell = A.inside ? null : spellNow(),
-    spellExposure = spell ? SPELL_EXPOSURE : 1;
+    spellExposure = spell ? SPELL_EXPOSURE : 1,
+    lift = dayLift(pin, A.inside ? spellNow() : spell);
   return {
     state,
     view: VIEW,
@@ -266,9 +276,10 @@ export function lookNow() {
     pin,
     sunElevationDeg: sun.elevation,
     sceneGain: gain,
-    // a bright spell takes its own exposure, so glare reads as glare (bright_spell exposure_note); the pin of 29 Oct
-    // holds on grey days
-    exposure: pin * gain * (A.on ? A.value : 1) * spellExposure,
+    // a bright spell takes its own exposure, so glare reads as glare (bright_spell exposure_note); on grey days the
+    // pin's rise over the 29 Oct pin lifts the picture (dayLift, his ruling of 15 Dec 21:18)
+    dayLift: lift,
+    exposure: pin * gain * (A.on ? A.value : 1) * spellExposure * lift,
     grade: Object.fromEntries(FIELDS.slice(0, 6).map((f) => [f, grade[f]])),
     grain: grade.grain,
     vignette: grade.vignette,

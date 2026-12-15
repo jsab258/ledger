@@ -27,7 +27,8 @@ const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
   PIECE_TINT = lookNum('look.grime_piece_tint'),
   SHELTER = lookNum('look.wet_shelter'),
   LAMP_K = lookNum('look.lamp_surface'),
-  ROOM_DIM = lookNum('look.room_glow')[4];
+  ROOM_DIM = lookNum('look.room_glow')[4],
+  NOISE_AA = lookNum('look.noise_aa');
 const frac = (v) => v - Math.floor(v);
 
 // One piece, before it is merged with others: its foot (its lowest point), its own tint (from where it stands, so
@@ -86,8 +87,13 @@ float qWetOut = 0.0;
 #define Q_SUN_SEEN
 float qSunSeen = 1.0;
 #endif
-float qn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(tRand, (i + f + 0.5) / 256.0).r; }
-float qn2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(tRand, (i + f + 0.5) / 256.0).g; }
+// LOOK-1c: the noise is band-limited by the pixel's footprint (clamping, the procedural texture's own anti-aliasing):
+// where one of its cells grows toward a pixel (cells a pixel from QAA.x to QAA.y) it fades to its mean, since past that
+// it can only alias into pixel-sized speckle (the road's grain, the walls' streaks, the fbm's fine octaves)
+const vec2 QAA = vec2(${NOISE_AA[0].toFixed(3)}, ${NOISE_AA[1].toFixed(3)});
+float qAA(vec2 p){ vec2 w = fwidth(p); return 1.0 - smoothstep(QAA.x, QAA.y, max(w.x, w.y)); }
+float qn(vec2 p){ float k = qAA(p); vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(0.5, texture2D(tRand, (i + f + 0.5) / 256.0).r, k); }
+float qn2(vec2 p){ float k = qAA(p); vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(0.5, texture2D(tRand, (i + f + 0.5) / 256.0).g, k); }
 float qfbm(vec2 p){ return qn(p) * 0.5 + qn2(p * 2.03 + 17.0) * 0.25 + qn(p * 4.1 + 5.0) * 0.15 + qn2(p * 8.3 + 9.0) * 0.1; }
 float qY(){ return uMirrorCut.x > 0.5 ? uMirrorCut.z - vGp.y : vGp.y; }
 // dry under cover (5.12.1): inside a sheltered box the wetness falls to its share, with a soft edge
@@ -123,7 +129,7 @@ const SURF_A = `if (uMirrorCut.x > 0.5 && vGp.y > uMirrorCut.y) discard;
 const SURF_R = `roughnessFactor *= 1.0 + (qMac - 0.5) * 2.0 * uMacro.y;
   roughnessFactor = clamp(mix(roughnessFactor, roughnessFactor * uWetP.y, qWetK), 0.04, 1.0);`;
 // rain beads on paint and glass: tiny bright points that fade with distance
-const BEADS = `{ float qd = length(cameraPosition - vGp); float qb = uWetP.w * qWetK * (1.0 - smoothstep(6.0, 16.0, qd));
+const BEADS = `{ float qd = length(cameraPosition - vGp); float qb = uWetP.w * qWetK * (1.0 - smoothstep(6.0, 16.0, qd)) * qAA(vGp.xy * 170.0) * qAA(vGp.zy * 170.0);
     if (qb > 0.01) { vec3 qp = vGp * 170.0; float b1 = texture2D(tRand, (qp.xy + qp.z * 0.37) / 256.0).b; float b2 = texture2D(tRand, (qp.zy * 1.7 + qp.x * 0.61) / 256.0).a;
       float bead = smoothstep(0.86, 0.95, b1 * 0.6 + b2 * 0.4); roughnessFactor = mix(roughnessFactor, 0.05, bead * qb); } }`;
 // ground: a height of hollows says where water stands; from dry through damp, soaked and a film to a mirror, each
@@ -226,6 +232,14 @@ const GLINTS = `  if (uTownLampOn.x > 0.01) { PhysicalMaterial gm = material; gm
       float cone = smoothstep(uGlintCone.y, uGlintCone.x, lw.y * di) * uGlintP[i].w;
       if (cone > 0.001) { vec3 lv = normalize(mat3(viewMatrix) * lw);
         reflectedLight.directSpecular += uGlintCol * (uTownLampOn.x * cone * saturate(dot(geometryNormal, lv)) / (d2 + 0.4)) * BRDF_GGX(lv, geometryViewDir, geometryNormal, gm); } } }`;
+// LOOK-1c: geometric specular anti-aliasing (Kaplanyan and others 2016, Tokuyoshi and Kaplanyan 2019, as recalled, not
+// fetched): the spread of the shading normal across the pixel, from its screen derivatives, is added to the GGX
+// roughness squared, clamped (look.specular_aa: twice the filter's variance, the clamp). The setts, the planks, the
+// relief the rain's film keeps and the mirror read by roughness then cannot sparkle pixel by pixel where their relief
+// is finer than a pixel; near to, where the normal is smooth across a pixel, nothing changes.
+const SPEC_AA_K = lookNum('look.specular_aa');
+const SPEC_AA = `\n  { vec3 qdx = dFdx(normal), qdy = dFdy(normal); float qa = material.roughness * material.roughness;
+    qa = qa * qa + min(${SPEC_AA_K[0].toFixed(3)} * (dot(qdx, qdx) + dot(qdy, qdy)), ${SPEC_AA_K[1].toFixed(3)}); material.roughness = min(1.0, sqrt(sqrt(qa))); }`;
 const CAM_RIGHT = 'vec3 cameraRight(){ return normalize(vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0])); }';
 // the views (LEDGER.wet({ view })): 1 the wetness applied at the pixel, as an untoned grey; 2 white where the sun
 // reaches the surface directly, black where it does not
@@ -292,12 +306,13 @@ export function grimed(mat, name = 'default', o = {}) {
           '#include <normal_fragment_maps>',
           '#include <normal_fragment_maps>\n  { vec3 gW = inverseTransformDirection(normal, viewMatrix); float gk = 1.0 - max(gPud, max(gFilm * 0.75, gRainF * uFilmK2.y)); gW = normalize(vec3(gW.x * gk * uGnd2.x - gN.x, gW.y, gW.z * gk * uGnd2.x + gN.y)); gW = normalize(mix(gW, vec3(-gN.x, 1.0, gN.y), gPud)); normal = normalize((viewMatrix * vec4(gW, 0.0)).xyz); }',
         )
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(uFilmK.w), gRainF); material.specularColor = mix(material.specularColor, vec3(uMirK.w), max(gPud, gSoak * 0.5)); material.specularColorBlended = mix(material.specularColor, diffuseColor.rgb, metalnessFactor);')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(uFilmK.w), gRainF); material.specularColor = mix(material.specularColor, vec3(uMirK.w), max(gPud, gSoak * 0.5)); material.specularColorBlended = mix(material.specularColor, diffuseColor.rgb, metalnessFactor);' + SPEC_AA)
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);' + SKY_R + '\n' + GROUND_REFL);
     } else {
       f = f
         .replace('#include <color_fragment>', '#include <color_fragment>\n' + SURF_A + (o.chip ? '\n  { float qc = qfbm(vGp.xz * 7.0) * 0.6 + qn(vGp.xz * 41.0) * 0.4; if (qc < ' + o.chip.toFixed(3) + ') discard; }' : ''))
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + SURF_R + (wet[3] > 0 ? '\n' + BEADS : ''))
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>' + SPEC_AA)
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);' + SKY_R);
       // a room behind glass takes no sky light of its own account: it carries its own light (look.room_glow)
       // (seen from the street it stands in the building's own shade: uRoomDim of the light out of doors)
@@ -312,7 +327,7 @@ export function grimed(mat, name = 'default', o = {}) {
     );
     sh.fragmentShader = f.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  ' + VIEW_F);
   };
-  mat.customProgramCacheKey = () => 'L1b' + name + (gnd ? 'G' : 'S') + (o.chip || 0) + (o.glass || 0) + (o.room ? 'R' : '') + wet[3];
+  mat.customProgramCacheKey = () => 'L1c' + name + (gnd ? 'G' : 'S') + (o.chip || 0) + (o.glass || 0) + (o.room ? 'R' : '') + wet[3];
   if (o.glass) {
     mat.transparent = true;
     mat.blending = THREE.CustomBlending;
