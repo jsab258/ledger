@@ -237,23 +237,35 @@ export function soundDesk() {
 // as before; only the making of the sound's own parts waits, for the end of the same step, where the shell
 // times it apart from the step (the tick log's sounds). A sound asked for outside a step is made at once.
 let held = null, later = [];
+// On the stepped clock the page draws the step's picture in the same task the step ran in (present, look measure); a
+// sound made there would play out while that drawing holds the page's thread, unheard by a sampler on the page's
+// timers. So on that clock the step's sounds are made in the next task, once the drawing has returned; on the real
+// clock they are made at once as before.
+let deferred = [], deferredTimer = 0;
 export function holdSounds() {
   if (!held) held = [];
 }
-export function makeHeldSounds() {
-  const q = held;
-  held = null;
-  const now = later;
-  later = [];
-  if (!q && !now.length) return 0;
-  for (const make of (q || []).concat(now)) {
+function runMakes(list) {
+  for (const make of list) {
     try {
       make();
     } catch (e) {
       if (G.hooks.fault) G.hooks.fault('a sound not made', String((e && e.message) || e)); // kept with the game's faults, on screen
     }
   }
-  return (q ? q.length : 0) + now.length;
+}
+export function makeHeldSounds(defer = false) {
+  const q = held;
+  held = null;
+  const now = later;
+  later = [];
+  if (!q && !now.length) return 0;
+  const list = (q || []).concat(now);
+  if (defer) {
+    deferred.push(...list);
+    if (!deferredTimer) deferredTimer = setTimeout(() => { deferredTimer = 0; const l = deferred; deferred = []; runMakes(l); }, 0);
+  } else runMakes(list);
+  return list.length;
 }
 function env(g, t, a, peak, d) {
   g.gain.cancelScheduledValues(t);

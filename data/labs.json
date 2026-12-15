@@ -149,7 +149,7 @@
      "kind": "step",
      "surface": "surf_flagstone",
      "gait": "gait_slow_walk",
-     "seconds": 1.0,
+     "seconds": 1.4,
      "cue": "Walk slowly on the dry flags (hold Z and W)",
      "src": "6.11.2 Pace; builder's first value 1.0 s"
     },
@@ -157,7 +157,7 @@
      "kind": "step",
      "surface": "surf_flagstone",
      "gait": "gait_walk",
-     "seconds": 0.8,
+     "seconds": 1.2,
      "cue": "Walk on the dry flags (hold W)",
      "src": "6.11.2 Pace; builder's first value 0.8 s"
     },
@@ -165,7 +165,7 @@
      "kind": "step",
      "surface": "surf_wet",
      "gait": "gait_run",
-     "seconds": 0.6,
+     "seconds": 1.0,
      "cue": "Wet flags ahead: walk in (hold W)",
      "cue_alt": "Run now on the wet flags (hold Shift and W)",
      "alt_surface": "surf_wet",
@@ -175,7 +175,7 @@
      "kind": "step",
      "surface": "surf_setts",
      "gait": "gait_walk",
-     "seconds": 0.6,
+     "seconds": 1.6,
      "cue": "Turn right, re-centre (H), then walk down to the cobbles",
      "src": "6.11.2 Pace; builder's first value 0.6 s"
     }
@@ -344,13 +344,13 @@
   }
  ],
  "step_sound": {
-  "duration_s": 0.12,
+  "duration_s": 0.24,
   "loudness_times": 0.32,
-  "min_loudness": 0.04,
+  "min_loudness": 0.12,
   "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain and length so the stepped clock's mix() samples a step above its -60 dB floor"
  },
  "door_sound": {
-  "duration_s": 0.45,
+  "duration_s": 0.9,
   "gain": 0.35,
   "burst_gain": 0.14,
   "src": "5.5.2 door sound; builder's first value for the synth door's length and gain so mix() hears it on the stepped clock"

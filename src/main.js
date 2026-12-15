@@ -1562,7 +1562,7 @@ function fixedStep() {
   } finally {
     // the page's work after the step, timed apart and kept in the trace: the frame pays for it, the logic step does not
     const s0 = stopwatch(),
-      made = makeHeldSounds();
+      made = makeHeldSounds(stepped);
     if (made) TICKLOG.noteAfter('sounds', stopwatch() - s0, made, G.t);
     const b0 = stopwatch(),
       bodies = makeSpareBodies(); // the next car's body, made ready outside the step (drive.js)
@@ -1576,6 +1576,8 @@ function fixedStep() {
         syncActors(0, camera);
         frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
       });
+      stepsSinceDraw = 0;
+      lastDrawEnd = performance.now();
       TICKLOG.noteAfter('look', stopwatch() - k0, 1, G.t);
     }
   }
@@ -1595,6 +1597,8 @@ function lookAfterSteps() {
     frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
   };
   if (lookMeasureFrame(draw)) draw();
+  stepsSinceDraw = 0;
+  lastDrawEnd = performance.now();
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
