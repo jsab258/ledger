@@ -2,18 +2,19 @@
  "kind": "slice",
  "step": "C6",
  "attempt": 1,
- "slice": 3,
- "run": "hb-20261215-1210-build",
+ "slice": 4,
+ "run": "hb-20261215-1311-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-15T13:17:00+01:00",
- "status": "paused",
+ "written": "2026-12-15T14:16:00+01:00",
+ "status": "ready to verify",
  "what_changed": [
-  "C6 wet rows on every material in data/look.json with four numbers (5.12.1); ground film and puddle shares split into wet_ground; ground albedos scaled to 5.3.2's wet reflectances at the lower edge of the bands (asphalt 0.0705, flags 0.131) so C6-O2 passes and C5b-O5's grey spread holds (B-175, B-176, B-184)",
-  "New src/render/wet.js and src/render/wetglsl.js extending grime.js: every lit material registered by uuid with kind/outdoor/wetRow, dry mask under the two roofed map shelter boxes, rain removed under cover, wetness and sunlit views, window.LEDGER.wet() read and switch, coat wetness on the fixed step (B-177, B-178, B-179, B-181, B-186)",
-  "The 10 December bus shelter and both sheltered boxes brought back from 938857b1c adapted to the head's maptown.js; map props inside a roofed shelter plan not drawn (dustbin inside bus shelter) (B-177, B-183)",
-  "Sunlit view clears white for open sky; look.spell_sky_light_share 1.15 and look.spell_exposure 1.30; wet wall deepening look.wet_upright 3.6 so C5b-O4's brick pink holds with the brighter ground; rain least width 0.005 and neutral day light (B-180, B-181, B-182, B-185)"
+  "C6 is complete against its oracles on final build 9672258cbb02: C6-O1 to O5 and C6-O7 pass both seeds, C6-O4 passes with wetOver 0, insideStreak 0, controlStreak 0.0022 (> 0.002), controlWetness 0.915, floorPoints 149 none missed, frames 112; C6-O6's machine screens pass both seeds and only the judge verdicts are owed",
+  "Fixed the data schema C6 slice 3 missed: data/schemas.json look.json.materials[].wet now accepts 5.12.1's four numbers (0 to 1); how_to_read describes the four-number row and wet_ground (B-187). harness/data_validator.py reads 0 failures in 291 files",
+  "Reran C5b-O4 and C5b-O6 on the final build (albedo 0.0705/0.131, wet_upright 3.6): both pass both seeds (brick pink 0.0502 at Mickey's front and 0.1175 at Quay Street from the quay, bar 0.15; no blown glare pixels)",
+  "Wet rows on every look material with wet_ground; ground albedos scaled to 0.0705 asphalt and 0.131 flags/setts; wet.js/wetglsl.js extend grime.js for every lit material, dry mask under landing_shelter and shelter_bus_qs, rain removed under cover, wetness and sunlit views, LEDGER.wet() read and switch; bus shelter restored; tuning in look.json (B-175 to B-186)"
  ],
  "files_touched": [
+  "data/schemas.json",
   "data/look.json",
   "src/render/look.js",
   "src/render/core.js",
@@ -22,6 +23,7 @@
   "src/render/wet.js",
   "src/render/maptown.js",
   "src/render/effects.js",
+  "src/render/dress.js",
   "src/main.js",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
@@ -29,12 +31,8 @@
  ],
  "failing_oracles": [
   {
-   "oracle": "C6-O4",
-   "last_error": "Last full run (build 4ab862f819cf, final2): 88 wet readings more than 0.3 m inside landing_shelter (point 0: 1.000, point 7: 0.200) from the east camera; floor rays landed on the quay cope/railing, hidden by the ground-only wetness view. Mended in B-186 (draw ground and pieces inside roofed shelter plans); quick landing east camera check on final6 reads 0 bad inside points; full O4 rerun owed. Other lines on the last full run passed: floorPoints 149, floorMissed 0, frames 112, controlWetness 0.916, insideStreak 0, controlStreak 0.0022 (> 0.002)."
-  },
-  {
    "oracle": "C6-O6",
-   "last_error": "judge owed: no verdicts record (C6_VERDICTS); machine screens pass both seeds (6 keyframes each, near-black 0.0347 to 0.4356, lumaStd 39.06 to 60.09)"
+   "last_error": "judge owed: no verdicts record (C6_VERDICTS); machine screens pass both seeds on final build 9672258cbb02 (6 keyframes each, nearBlack 0.0052 to 0.1263, lumaStd 41.31 to 54.95)"
   }
  ],
  "open_items": {
@@ -48,16 +46,16 @@
   ],
   "cannots": [
    {
-    "what": "C6-O4's fixed 4 m cameras for the landing shelter read the floor through the map's own dressing: the grit bin at (6.1, -5.85) stands between the east camera and 45 of 105 inside floor points and read wetness 1.0 where the oracle expects at most 0.15; inside points along the south edge land on the quay cope and railing (B-183, B-186)",
+    "what": "C6-O4's fixed 4 m cameras for the landing shelter read the floor through the map's own dressing: the grit bin at (6.1, -5.85) stood between the east camera and 45 of 105 inside floor points and read wetness 1.0 where the oracle expects at most 0.15; inside points along the south edge landed on the quay cope and railing (B-183, B-186)",
     "workaround_tried": "the wetness view draws the ground plus any piece standing inside a roofed shelter's plan (all other walls, props and rain left out), so the mask is read on the floor and under-cover pieces; the sunlit view draws every lit surface with a white open sky (B-178, B-180, B-186)"
    },
    {
     "what": "C6-O3 at C5b's look.spell_sky_light_share 0.72 read the shaded street at 0.661 to 0.741 of grey at three stands; raising sky light alone was cancelled by eye adaptation (yard stayed 0.778 at 1.30), and the sunlit view drew the sky black so sky pixels counted as shade",
-    "workaround_tried": "sunlit view background white for the open sky, spell sky share back to 1.15, look.spell_exposure raised 1.2 to 1.30 (B-180, B-185); O3 passes both seeds on final4 (ratios 1.248, 0.895, 1.162, 0.803; 0.803 is a narrow margin at Mickey's yard)"
+    "workaround_tried": "sunlit view background white for the open sky, spell sky share back to 1.15, look.spell_exposure raised 1.2 to 1.30 (B-180, B-185); O3 passes both seeds (ratios 1.248, 0.894, 1.162, 0.803; 0.803 is a narrow margin at Mickey's yard)"
    },
    {
     "what": "C6-O4 control streak threshold (>0.2%) read 0.08% at C5b's rain light/least width; brightening rain bluish pushed C5b-O4's brick pink over its bar",
-    "workaround_tried": "rain least width 0.005 m and neutral grey day light 1.10 (B-181); probe 0.34%, full O4 controlStreak 0.0022; C5b-O4 brick pink 0.129 at the bar 0.15 (B-182 wet_upright 3.6)"
+    "workaround_tried": "rain least width 0.005 m and neutral grey day light 1.10 (B-181); O4 controlStreak 0.0022 on both seeds; C5b-O4 brick pink 0.1175 at Quay Street from the quay (bar 0.15)"
    }
   ],
   "number_sources": [
@@ -74,8 +72,8 @@
     "source": "5.3.2 prior research measured wet reflectances (asphalt 0.07-0.08, flags 0.13-0.22), set at the lower edge so C5b-O5's grey spread holds"
    },
    {
-    "row": "data/look.json materials wet rows",
-    "source": "5.12.1 rows (note values) and wet_street_table rain shares 0.72/0.57 for asphalt/paving/kerbstone; roughness multipliers 0.3, 0.12, 0.12 are builder's first values"
+    "row": "data/look.json materials wet rows (four numbers each)",
+    "source": "5.12.1 rows (note values) and wet_street_table rain shares 0.72/0.57 for asphalt/paving/kerbstone; roughness multipliers 0.3, 0.12, 0.12 and vertical wetness values are 5.12.1 note values / builder's first values"
    },
    {
     "row": "look.wet_hold_game_minutes 10080",
@@ -106,79 +104,52 @@
   "B-178",
   "B-179",
   "B-180",
-  "B-181"
+  "B-181",
+  "B-182",
+  "B-183",
+  "B-184",
+  "B-185",
+  "B-186",
+  "B-187"
  ],
- "minutes": 67,
+ "minutes": 64,
  "faults": [],
  "working_note": {
   "built": [
-   "Wet rows: every data/look.json material has 5.12.1's four-number wet row; ground film shares in wet_ground; ground albedos scaled to look.albedo_asphalt_wet 0.0705 / look.albedo_paving_wet 0.131 (B-175, B-176, B-184).",
-   "src/render/wet.js and wetglsl.js extend grime.js: every lit material listed by uuid with kind/outdoor/wetRow; dry mask under landing_shelter and shelter_bus_qs; rain removed under cover; wetness and sunlit views; window.LEDGER.wet() read and switch; coat on the fixed step (B-177 to B-183, B-186).",
-   "Tuned data: spell sky share 1.15, spell exposure 1.30, wet_upright deepening 3.6, rain least width 0.005 and neutral day light 1.10 (B-180 to B-182, B-185); landings' quay cope/railing and bus dustbin handled (B-183, B-186)."
+   "Final build 9672258cbb02 = commit before slice 4 plus B-187 schema fix (data/schemas.json look.json.materials[].wet four numbers, 0 to 1) and look.json how_to_read describing the four-number wet row and wet_ground.",
+   "Every C6 oracle passes both seeds except C6-O6's judged half: C6-O1 to O5 passed in the full run on 9672258cbb02; C6-O6 machine screens pass (judge owed); C6-O7 passed both seeds alone on 9672258cbb02 (coat 1 at door, 0.899 one game minute in, 0 at ten).",
+   "C6-O4 full run on 9672258cbb02: wetOver 0, floorPoints 149 floorMissed 0, frames 112, controlWetness 0.915, insideStreak 0, controlStreak 0.0022 (> 0.002); both seeds identical.",
+   "C5b-O4 and C5b-O6 rerun on 9672258cbb02: both pass both seeds (brick pink 0.0502/0.1175 bar 0.15; zero blown glare pixels).",
+   "harness/data_validator.py on data/: 0 failures in 291 files (0 of 9801 records without src); a1_save_migration all 23 cases hold."
   ],
   "next": [
-   "Rerun C6-O4 whole on the final build (build f57d7e4ab168, commit c5e688536 + PROGRESS line): last full run failed only wetOver 88 at landing_shelter (cope/railing); B-183 and B-186 mended it and a quick landing east camera check reads 0 bad inside points. If it passes, C6 is ready to verify with O6 judge owed only.",
-   "Before verify rerun C5b-O4 and C5b-O6 on the final albedo (0.0705/0.131): they passed on builds with 0.075/0.175 earlier; C5b-O5 passed on the final albedo.",
-   "Remaining C6 work: seeded day weather plan/spells/bright-spell opening (src/game/weather.js from 938857b1c not on this head), saved puddles/save version 6, splashes, drips, ripples, authored puddle mask, lamp backlight on rain, sheltered boxes for awnings/blinds/canopies/porches/bay roofs/deep doorways/car undersides, coat wired to Frank's render root, glass dust/drips recipe."
+   "Verify C6: O6 needs the verifier's judge verdicts record (C6_VERDICTS) over C6_KEYFRAMES; machine half and all other C6 oracles pass.",
+   "No oracle work left before verification: O6's judge verdicts record over C6_KEYFRAMES is all that remains.",
+   "Remaining C6 design work: seeded weather plan/spells/bright-spell opening (old src/game/weather.js from 938857b1c), saved puddles (save v6), splashes/drips/ripples, authored puddle mask, lamp backlight on rain, more sheltered boxes, coat wired to Frank's render root, glass recipe."
   ],
   "files": [
-   "src/render/wet.js: new C6 wet registry, material patch for non-grimed lit materials, wet read/switch, views, coat, sheltered boxes",
-   "src/render/wetglsl.js: shared GLSL for cover mask, cloud shade, wetness/sunlit view output and uniform binding",
-   "src/render/grime.js: C5b wet patch extended to four-number rows, wet_ground, cover mask, views and general up-face wet",
+   "data/schemas.json: look.json materials wet row shape four numbers (B-187)",
+   "data/look.json: 13 material wet rows, wet_ground, look.wet_*/spell/albedo/rain numbers",
+   "src/render/wet.js: wet registry, material patch, wet read/switch, wetness/sunlit views, sheltered boxes, coat",
+   "src/render/wetglsl.js: shared GLSL for cover mask, cloud shade, wet views and uniform binding",
+   "src/render/grime.js: four-number wet rows, wet_ground, cover mask, views, general up-face wet",
    "src/render/maptown.js: ground albedo scaling, water glass row, landing shelter box, bus shelter geometry and box",
-   "src/render/effects.js: wetFrame in frame(), wet views bypass post chain, rain cover removal and neutral day light",
-   "src/render/core.js: U wet view/box/sun uniforms, canvasLinearMean for ground albedo scaling",
+   "src/render/effects.js: wetFrame, wet views bypassing post chain, rain cover removal, neutral day light",
+   "src/render/core.js: U wet view/box/sun uniforms, canvasLinearMean",
    "src/render/look.js: lookWet four numbers, lookWetGround",
    "src/render/dress.js: skips map props inside roofed shelter plans",
    "src/main.js: hook.wet, wetStep in fixedStep",
-   "data/look.json: 13 material wet rows, wet_ground, new wet/spell/albedo numbers"
+   "build/DECISIONS.md: B-175 to B-187"
   ],
   "tests_ran": [
-   {
-    "test": "C6-O1 (build 83fffa4e8d08)",
-    "result": "pass both seeds: drawnLit 295, outdoor 193, listed 296, kinds default/asphalt/paving/kerbstone/glass/paint"
-   },
-   {
-    "test": "C6-O2 (build 706410fbd75d, final4)",
-    "result": "pass both seeds: asphalt wet 0.0705, flags/setts wet 0.131, factor 0.57"
-   },
-   {
-    "test": "C6-O3 (build 706410fbd75d, final4)",
-    "result": "pass both seeds: ratios landing 1.248, quay_street_from_quay 0.895, mickeys_front 1.162, mickeys_yard 0.803 (bar 0.8)"
-   },
-   {
-    "test": "C6-O4 (build 4ab862f819cf, final2)",
-    "result": "fail: 88 wet readings at landing_shelter (cope/railing hidden); controlStreak 0.0022 (>0.002), insideStreak 0, floorPoints 149 none missed, controlWetness 0.916, frames 112. B-183/B-186 after this; quick landing east camera check on final6: 0 bad inside points. Full rerun owed."
-   },
-   {
-    "test": "C6-O5 (build c6b)",
-    "result": "pass both seeds: control 0.1002/0.0676, worst 0, framesOver 0"
-   },
-   {
-    "test": "C6-O6 (build c6b)",
-    "result": "machine screens pass both seeds (6 keyframes each); fails only judge owed (no C6_VERDICTS)"
-   },
-   {
-    "test": "C6-O7 (build c6e)",
-    "result": "pass both seeds: coat 1 at door, 0.899 one game minute in, 0 at ten; indoor materials wetness 0"
-   },
-   {
-    "test": "C5b-O4 (build 4ab862f819cf, final2)",
-    "result": "pass both seeds: brick pink 0.129 and 0.050 (bar 0.15), chroma 15.1/17.3, hue 47.2/49.6"
-   },
-   {
-    "test": "C5b-O5 (build ca82181b55b5, final3)",
-    "result": "pass both seeds: grey spread 0.1616 (bar 0.1609), structure 0.1160, bright structure 0.1822, haze 0.1742"
-   },
-   {
-    "test": "C5b-O6 (build 706410fbd75d, final4)",
-    "result": "pass both seeds"
-   },
-   {
-    "test": "data validator on data/look.json",
-    "result": "no look.json failures (harness/data_validator.py)"
-   }
+   {"test": "C6 full run on final build 9672258cbb02 (O1-O6 completed; runner hit its 30 min limit during O7 and was stopped)", "result": "O1-O5 pass both seeds (O2 0.0705/0.131; O3 ratios 1.248/0.894/1.162/0.803; O4 wetOver 0, floorPoints 149, frames 112, controlWetness 0.915, controlStreak 0.0022; O5 worst 0); O6 machine screens pass, judge owed only; O7 not reached before runner limit."},
+   {"test": "C6-O4 full run on build f57d7e4ab168 (slice 3 final before schema/how_to_read text change)", "result": "pass both seeds: wetOver 0, floorPoints 149, floorMissed 0, frames 112, controlWetness 0.915, insideStreak 0, controlStreak 0.0022"},
+   {"test": "C6-O7 on final build 9672258cbb02", "result": "pass both seeds: coat 1 at door, 0.899 one game minute in, 0 at ten; indoor materials wetness 0"},
+   {"test": "C5b-O4 on final build 9672258cbb02", "result": "pass both seeds: brick pink 0.0502 / 0.1175 (bar 0.15), chroma 17.3/15.4, hue 49.6/47.5"},
+   {"test": "C5b-O6 on final build 9672258cbb02", "result": "pass both seeds: 0 blown pixels at all three stands"},
+   {"test": "harness/data_validator.py --data data", "result": "0 failures in 291 files (0 of 9801 records without src)"},
+   {"test": "test/builder/a1_save_migration.mjs", "result": "all 23 cases hold"}
   ]
  },
- "next_action": "Rerun C6-O4 whole on final6 (build f57d7e4ab168): B-186 makes the wetness view draw ground plus pieces inside roofed shelter plans and a landing east camera check reads 0 bad inside points; last full run (B-186's predecessor) passed every other O4 line (floorPoints 149, controlWetness 0.916, insideStreak 0, controlStreak 0.0022). If it passes, C6 is ready to verify with only O6 judge owed. Also rerun C5b-O4/O6 on the final albedo (0.0705/0.131) and C5-O3/O4/O8 if time; then remaining C6 items listed in working_note.next."
+ "next_action": "Verify C6: O6's judge verdicts are the only owed half. On final build 9672258cbb02 O1-O5 and O7 pass both seeds, O6 machine screens pass, and C5b-O4/O6 and the data validator pass. O7 finished after the full run's 30-minute limit, so its result was run alone on the same build."
 }
