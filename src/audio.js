@@ -7,7 +7,7 @@ import { num } from './game/data.js';
 import { VOLUMES, volumeShare } from './ax_options.js';
 import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
-import { footstepName, doorSoundId } from './labs.js';
+import { LAB, footstepName, doorSoundId } from './labs.js';
 
 const A = { ctx: null, room: null };
 // AX-04: the buses. Every sound goes out through exactly one of four (voices, effects, the street, music), dry by
@@ -379,6 +379,7 @@ function sfxParts(name, loud) {
       break;
     case 'door': {
       const ds = doorSoundId();
+      console.log('DOORLEDGER', ds, !!A.ctx, A.ctx && A.ctx.state, held ? 'held' : 'free');
       tone('sine', 150, 70, 0.14, 0.35, { bus: world, ledger: ds });
       burst(500, 1, 0.1, 0.12, { at: 0.02, bus: world, ledger: ds });
       break;
@@ -415,9 +416,11 @@ function sfxParts(name, loud) {
     case 'radio':
       radio();
       break;
-    case 'step':
-      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, 0.05, Math.max(0.01, (loud == null ? 0.5 : loud) * 0.12), { bus: world, type: 'bandpass', ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet) });
+    case 'step': {
+      const ss = LAB.step_sound;
+      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, ss.duration_s, Math.max(ss.min_loudness, (loud == null ? 0.5 : loud) * ss.loudness_times), { bus: world, type: 'bandpass', ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet) });
       break;
+    }
   }
 }
 function radio() {

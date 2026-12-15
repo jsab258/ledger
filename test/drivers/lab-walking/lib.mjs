@@ -40,6 +40,7 @@ export function makeKeys(door) {
     tap: (k) => press(k, 'tap'),
   };
 }
+export const settle = () => new Promise((r) => setTimeout(r, 150));
 export async function panelText(door) {
   const s = await door.screen();
   return (s.panels || []).map((p) => ((p.title || '') + ' ' + (p.text || ''))).join(' | ').toLowerCase();

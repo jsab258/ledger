@@ -36,79 +36,317 @@
   "src": "data/sounds.json sound_list, group doors"
  },
  "labs": [
-  {"id": "LAB-WALK", "name": "Walking and camera", "built": true, "src": "6.11.1"},
-  {"id": "LAB-DRIVE", "name": "Driving yard", "built": false, "src": "6.11.1"},
-  {"id": "LAB-FIGHT", "name": "Fight ring", "built": false, "src": "6.11.1"},
-  {"id": "LAB-STEALTH", "name": "Stealth yard", "built": false, "src": "6.11.1"},
-  {"id": "LAB-GUN", "name": "Gun range", "built": false, "src": "6.11.1"}
+  {
+   "id": "LAB-WALK",
+   "name": "Walking and camera",
+   "built": true,
+   "src": "6.11.1"
+  },
+  {
+   "id": "LAB-DRIVE",
+   "name": "Driving yard",
+   "built": false,
+   "src": "6.11.1"
+  },
+  {
+   "id": "LAB-FIGHT",
+   "name": "Fight ring",
+   "built": false,
+   "src": "6.11.1"
+  },
+  {
+   "id": "LAB-STEALTH",
+   "name": "Stealth yard",
+   "built": false,
+   "src": "6.11.1"
+  },
+  {
+   "id": "LAB-GUN",
+   "name": "Gun range",
+   "built": false,
+   "src": "6.11.1"
+  }
  ],
  "feel_rows": [
-  {"id": "feel.walk_mps", "label": "Walk speed", "value": 1.6, "unit": "m/s", "source": "design value", "src": "1.1.1; data/tune.json feel.walk_mps"},
-  {"id": "feel.slow_walk_mps", "label": "Slow walk speed", "value": 0.9, "unit": "m/s", "source": "design value", "src": "1.1.1; data/tune.json feel.slow_walk_mps"},
-  {"id": "feel.run_mps", "label": "Run speed", "value": 5.5, "unit": "m/s", "source": "design value", "src": "1.1.1; data/tune.json feel.run_mps"},
-  {"id": "feel.input_answer_ms", "label": "Input answer within", "value": 100, "unit": "ms", "source": "design value", "src": "1.1.1 ER-INPUT-01; data/tune.json feel.input_answer_ms"},
-  {"id": "cam.street.lens_deg", "label": "Street camera lens", "value": 86, "unit": "deg", "source": "design value", "src": "5.8.1; data/tune.json cam.street.lens_deg"},
-  {"id": "cam.street.back_m", "label": "Street camera back", "value": 3.1, "unit": "m", "source": "design value", "src": "5.8.1; data/tune.json cam.street.back_m"}
+  {
+   "id": "feel.walk_mps",
+   "label": "Walk speed",
+   "value": 1.6,
+   "unit": "m/s",
+   "source": "design value",
+   "src": "1.1.1; data/tune.json feel.walk_mps"
+  },
+  {
+   "id": "feel.slow_walk_mps",
+   "label": "Slow walk speed",
+   "value": 0.9,
+   "unit": "m/s",
+   "source": "design value",
+   "src": "1.1.1; data/tune.json feel.slow_walk_mps"
+  },
+  {
+   "id": "feel.run_mps",
+   "label": "Run speed",
+   "value": 5.5,
+   "unit": "m/s",
+   "source": "design value",
+   "src": "1.1.1; data/tune.json feel.run_mps"
+  },
+  {
+   "id": "feel.input_answer_ms",
+   "label": "Input answer within",
+   "value": 100,
+   "unit": "ms",
+   "source": "design value",
+   "src": "1.1.1 ER-INPUT-01; data/tune.json feel.input_answer_ms"
+  },
+  {
+   "id": "cam.street.lens_deg",
+   "label": "Street camera lens",
+   "value": 86,
+   "unit": "deg",
+   "source": "design value",
+   "src": "5.8.1; data/tune.json cam.street.lens_deg"
+  },
+  {
+   "id": "cam.street.back_m",
+   "label": "Street camera back",
+   "value": 3.1,
+   "unit": "m",
+   "source": "design value",
+   "src": "5.8.1; data/tune.json cam.street.back_m"
+  }
  ],
  "drills": [
   {
-   "id": "LAB-WALK-PACE", "lab": "LAB-WALK", "file": "pace", "name": "Pace",
+   "id": "LAB-WALK-PACE",
+   "lab": "LAB-WALK",
+   "file": "pace",
+   "name": "Pace",
    "src": "6.11.2 Pace: walk slowly, walk and run, on dry and wet flags and cobbles; 5.5.1",
-   "start": {"x": 30.0, "y": 5.3, "ang": 1.5708, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "src": "builder's first value: The Quay's north pavement, facing east, 04:00, dry"},
+   "start": {
+    "x": 30.0,
+    "y": 5.3,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: The Quay's north pavement, facing east, 04:00, dry"
+   },
    "wet_zones": [
-    {"x0": 34.0, "y0": 4.6, "x1": 50.0, "y1": 6.6, "src": "builder's first value: a wet strip across the north pavement, the puddle-under-foot rule of sounds.json footsteps.wet_rule"}
+    {
+     "x0": 34.0,
+     "y0": 4.6,
+     "x1": 50.0,
+     "y1": 6.6,
+     "src": "builder's first value: a wet strip across the north pavement, the puddle-under-foot rule of sounds.json footsteps.wet_rule"
+    }
    ],
    "goals": [
-    {"kind": "step", "surface": "surf_flagstone", "gait": "gait_slow_walk", "seconds": 1.0, "cue": "Walk slowly on the dry flags (hold Z and W)", "src": "6.11.2 Pace; builder's first value 1.0 s"},
-    {"kind": "step", "surface": "surf_flagstone", "gait": "gait_walk", "seconds": 0.8, "cue": "Walk on the dry flags (hold W)", "src": "6.11.2 Pace; builder's first value 0.8 s"},
-    {"kind": "step", "surface": "surf_wet", "gait": "gait_run", "seconds": 0.6, "cue": "Wet flags ahead: walk in (hold W)", "cue_alt": "Run now on the wet flags (hold Shift and W)", "alt_surface": "surf_wet", "src": "6.11.2 Pace; builder's first value 0.6 s"},
-    {"kind": "step", "surface": "surf_setts", "gait": "gait_walk", "seconds": 0.6, "cue": "Turn right, re-centre (H), then walk down to the cobbles", "src": "6.11.2 Pace; builder's first value 0.6 s"}
+    {
+     "kind": "step",
+     "surface": "surf_flagstone",
+     "gait": "gait_slow_walk",
+     "seconds": 1.0,
+     "cue": "Walk slowly on the dry flags (hold Z and W)",
+     "src": "6.11.2 Pace; builder's first value 1.0 s"
+    },
+    {
+     "kind": "step",
+     "surface": "surf_flagstone",
+     "gait": "gait_walk",
+     "seconds": 0.8,
+     "cue": "Walk on the dry flags (hold W)",
+     "src": "6.11.2 Pace; builder's first value 0.8 s"
+    },
+    {
+     "kind": "step",
+     "surface": "surf_wet",
+     "gait": "gait_run",
+     "seconds": 0.6,
+     "cue": "Wet flags ahead: walk in (hold W)",
+     "cue_alt": "Run now on the wet flags (hold Shift and W)",
+     "alt_surface": "surf_wet",
+     "src": "6.11.2 Pace; builder's first value 0.6 s"
+    },
+    {
+     "kind": "step",
+     "surface": "surf_setts",
+     "gait": "gait_walk",
+     "seconds": 0.6,
+     "cue": "Turn right, re-centre (H), then walk down to the cobbles",
+     "src": "6.11.2 Pace; builder's first value 0.6 s"
+    }
    ],
    "done": "complete",
-   "feel_rows": ["feel.walk_mps", "feel.slow_walk_mps", "feel.run_mps", "feel.input_answer_ms", "cam.street.lens_deg", "cam.street.back_m"]
+   "feel_rows": [
+    "feel.walk_mps",
+    "feel.slow_walk_mps",
+    "feel.run_mps",
+    "feel.input_answer_ms",
+    "cam.street.lens_deg",
+    "cam.street.back_m"
+   ]
   },
   {
-   "id": "LAB-WALK-TURNS", "lab": "LAB-WALK", "file": "turns", "name": "Turns",
+   "id": "LAB-WALK-TURNS",
+   "lab": "LAB-WALK",
+   "file": "turns",
+   "name": "Turns",
    "src": "6.11.2 Turns: by stick and by mouse; 1.1.1",
-   "start": {"x": 75.0, "y": 5.2, "ang": 1.5708, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "src": "builder's first value: The Quay pavement, facing east"},
+   "start": {
+    "x": 75.0,
+    "y": 5.2,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: The Quay pavement, facing east"
+   },
    "goals": [
-    {"kind": "turn", "dir": -1, "radians": 1.0, "cue": "Turn left: hold A", "src": "1.1.1 turning; builder's first value"},
-    {"kind": "turn", "dir": 1, "radians": 1.0, "cue": "Turn right: hold D", "src": "1.1.1 turning; builder's first value"}
+    {
+     "kind": "turn",
+     "dir": -1,
+     "radians": 1.0,
+     "cue": "Turn left: hold A",
+     "src": "1.1.1 turning; builder's first value"
+    },
+    {
+     "kind": "turn",
+     "dir": 1,
+     "radians": 1.0,
+     "cue": "Turn right: hold D",
+     "src": "1.1.1 turning; builder's first value"
+    }
    ],
    "done": "complete",
-   "feel_rows": ["feel.walk_mps", "feel.turn_rate_deg_s", "feel.input_answer_ms", "cam.street.lens_deg", "cam.street.back_m"]
+   "feel_rows": [
+    "feel.walk_mps",
+    "feel.turn_rate_deg_s",
+    "feel.input_answer_ms",
+    "cam.street.lens_deg",
+    "cam.street.back_m"
+   ]
   },
   {
-   "id": "LAB-WALK-ROOMS", "lab": "LAB-WALK", "file": "rooms", "name": "Tight rooms",
+   "id": "LAB-WALK-ROOMS",
+   "lab": "LAB-WALK",
+   "file": "rooms",
+   "name": "Tight rooms",
    "src": "6.11.2 Tight rooms: the room camera row, never inside a wall; 5.8.1",
-   "start": {"x": 124.3, "y": 13.9, "ang": 1.5708, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "src": "builder's first value: Quay Street pavement at d_qs_3, facing the door"},
+   "start": {
+    "x": 124.3,
+    "y": 13.9,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: Quay Street pavement at d_qs_3, facing the door"
+   },
    "goals": [
-    {"kind": "enter", "cue": "At the door: wait for the prompt, then press E to go in", "src": "6.11.2 Tight rooms; builder's first value"},
-    {"kind": "inside_walk", "seconds": 0.5, "cue": "Walk inside the tight room (hold W)", "src": "6.11.2 Tight rooms; builder's first value"}
+    {
+     "kind": "enter",
+     "cue": "At the door: wait for the prompt, then press E to go in",
+     "src": "6.11.2 Tight rooms; builder's first value"
+    },
+    {
+     "kind": "inside_walk",
+     "seconds": 0.5,
+     "cue": "Walk inside the tight room (hold W)",
+     "src": "6.11.2 Tight rooms; builder's first value"
+    }
    ],
    "done": "complete",
-   "feel_rows": ["cam.room.back_m", "cam.room.lens_deg", "cam.room.blend_s", "cam.keeps_off_walls_m", "feel.input_answer_ms"]
+   "feel_rows": [
+    "cam.room.back_m",
+    "cam.room.lens_deg",
+    "cam.room.blend_s",
+    "cam.keeps_off_walls_m",
+    "feel.input_answer_ms"
+   ]
   },
   {
-   "id": "LAB-WALK-DOORS", "lab": "LAB-WALK", "file": "doors", "name": "Doors and prompts",
+   "id": "LAB-WALK-DOORS",
+   "lab": "LAB-WALK",
+   "file": "doors",
+   "name": "Doors and prompts",
    "src": "6.11.2 Doors and prompts: a door, a stair and a person in reach together; 6.1.1; 5.5.2",
-   "start": {"x": 124.3, "y": 9.15, "ang": 1.5708, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "src": "builder's first value: Quay Street pavement at Mickey's door d_qs_1"},
+   "start": {
+    "x": 124.3,
+    "y": 9.15,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: Quay Street pavement at Mickey's door d_qs_1"
+   },
    "goals": [
-    {"kind": "enter", "cue": "At the door: wait for the prompt, then press E to go in", "src": "6.11.2 Doors and prompts; builder's first value"}
+    {
+     "kind": "enter",
+     "cue": "At the door: wait for the prompt, then press E to go in",
+     "src": "6.11.2 Doors and prompts; builder's first value"
+    }
    ],
    "done": "complete",
-   "feel_rows": ["feel.input_answer_ms", "cam.street.lens_deg", "cam.street.back_m", "cam.room.back_m"]
+   "feel_rows": [
+    "feel.input_answer_ms",
+    "cam.street.lens_deg",
+    "cam.street.back_m",
+    "cam.room.back_m"
+   ]
   },
   {
-   "id": "LAB-WALK-RECENTRE", "lab": "LAB-WALK", "file": "recentre", "name": "Camera re-centre",
+   "id": "LAB-WALK-RECENTRE",
+   "lab": "LAB-WALK",
+   "file": "recentre",
+   "name": "Camera re-centre",
    "src": "6.11.2 Camera re-centre; 5.8.1; his ruling of 24 Nov",
-   "start": {"x": 85.0, "y": 5.2, "ang": 1.5708, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "src": "builder's first value: The Quay pavement, facing east"},
+   "start": {
+    "x": 85.0,
+    "y": 5.2,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: The Quay pavement, facing east"
+   },
    "goals": [
-    {"kind": "camera_away", "radians": 0.4, "cue": "Walk right off the camera line: hold D", "src": "6.11.2 Camera re-centre; builder's first value"},
-    {"kind": "recentred", "radians": 0.02, "cue": "Press H to re-centre", "src": "6.11.2 Camera re-centre; builder's first value"}
+    {
+     "kind": "camera_away",
+     "radians": 0.4,
+     "cue": "Walk right off the camera line: hold D",
+     "src": "6.11.2 Camera re-centre; builder's first value"
+    },
+    {
+     "kind": "recentred",
+     "radians": 0.02,
+     "cue": "Press H to re-centre",
+     "src": "6.11.2 Camera re-centre; builder's first value"
+    }
    ],
    "done": "complete",
-   "feel_rows": ["cam.street.lens_deg", "cam.street.back_m", "feel.turn_rate_deg_s", "feel.input_answer_ms"]
+   "feel_rows": [
+    "cam.street.lens_deg",
+    "cam.street.back_m",
+    "feel.turn_rate_deg_s",
+    "feel.input_answer_ms"
+   ]
   }
- ]
+ ],
+ "step_sound": {
+  "duration_s": 0.12,
+  "loudness_times": 0.32,
+  "min_loudness": 0.04,
+  "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain and length so the stepped clock's mix() samples a step above its -60 dB floor"
+ }
 }
