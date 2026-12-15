@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:31+01:00",
+ "updated": "2026-12-15T18:32+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build running. 9 of 61 steps green; 12.3 of 100 shares count while C5b's fault is open (14.0 once the look job mends it). Latest: C5b, The street the Saltline way, green at 11:36 today.",
  "done": 14.0,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "Two things at once. The look job (your pick A, 15:48): Fable at max since 15:58, one pass on the real game; the whole map is already drawn in F01's look, now the night, lamps, light in the air and puddles; about four hours at most, then a blind judge beside F01 and Saltline, then you look. And B1 The Labs menu and the walking lab: its tests being written since 17:27, then Flash builds it.",
+ "now": "Two things at once. The look job (your pick A, 15:48): Fable at max since 15:58, one pass on the real game; the whole map in F01's look, then the night, lamps, light in the air, puddles, wet ground that reads from above, chimney smoke; done by about 20:00, then a blind judge beside F01 and Saltline, then you look. And B1 The Labs menu and the walking lab: six tests written; the last one's calibration continues from 18:28, then Flash builds it.",
  "next": "B1 The Labs menu and the walking lab, then B2 The cab and B3 The driving yard (Flash first). Your first test: the labs page after B9.",
  "gates": [
   {
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 38% at 16:14 (Fable 49%), from Monday's 13:00 reset.",
+ "allowance": "This week: 45% at 18:14 (Fable 61%), from Monday's 13:00 reset.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
