@@ -243,7 +243,17 @@ export function wetDrawView(renderer, scene, camera) {
   scene.traverse((o) => {
     if (!o.visible || !(o.isMesh || o.isLine || o.isPoints || o.isSprite)) return;
     const m = Array.isArray(o.material) ? o.material[0] : o.material;
-    const ok = o.isMesh && m && REG.has(m.uuid) && !m.transparent && (!groundOnly || (m.userData && m.userData.ground));
+    // ground and the ground group's own pieces are the wetness view's surface; pieces standing inside a roofed shelter's
+    // plan (its posts, rails, the quay cope and railing along its edge) are drawn too because they are under its cover;
+    // other walls, props and rain are left out so a piece outside the cover cannot hide the floor behind it
+    const groundPiece = m && m.userData && (m.userData.ground || (o.parent && o.parent.name === 'ground'));
+    let underCover = false;
+    if (groundOnly && !groundPiece && o.isMesh && o.geometry) {
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      o.geometry.boundingBox.getCenter(centre).applyMatrix4(o.matrixWorld);
+      underCover = sheltered.some((b) => centre.x >= b.min[0] && centre.x <= b.max[0] && -centre.z >= b.min[1] && -centre.z <= b.max[1]);
+    }
+    const ok = o.isMesh && m && REG.has(m.uuid) && !m.transparent && (!groundOnly || groundPiece || underCover);
     if (ok) return;
     o.visible = false;
     hidden.push(o);
