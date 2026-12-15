@@ -1,127 +1,23 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "B1",
  "attempt": 1,
- "slice": 4,
- "run": "hb-20261215-2128-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-15T22:33",
- "status": "paused",
- "what_changed": [
-  "Verifier ruling on B-183 checked: on the amended oracle, route R takes its mark and restore inside the same drill's key run; node test/oracles/B1/run.mjs dist --seed 1990 --route pick --only O2 passes exit 0 on the old build 74111f68da40 and on slice 4 build 1e4c0cd96af3: every drill reloaded inside its play (windows pace 27-412 replay 193, turns 27-121 replay 47, rooms 27-68 replay 21, doors 27-79 replay 26, recentre 27-66 replay 20) and all five pad runs pass.",
-  "B-184: map rooms now offer prompt for every unlocked rooms.json connection (inner door and stair) within reach, crossRoom moves him through with the room's light, name and standing people; a person and doors in reach share one E prompt asking which (6.1.1); lab drill start may name start.space; written-choice first option highlighted, keyboard ArrowUp/Down moves and Enter picks; lab logic ticks dialogs and counts G.played so the use-key rest ends.",
-  "B-185: deepened the three short walking-lab drills: Tight rooms enters Laverack's, walks 0.6 s, turns left 1.5 rad inside, steps back 0.5 s and leaves by the street door; Doors and prompts starts inside Mickey's office at 12:00 Monday (Sheila, June and Pauline at the counter) with a person and the stair-hall/back-room doors in reach together, chooses the stair door from the Which? prompt, then the stair to the flat from the stair hall's choice; Camera re-centre steps right off line, H, walks 0.4 s, takes a left walking slant (0.6 rad), H, walks 0.4 s, takes a right walking slant, H.",
-  "Full B1 oracle on build 1e4c0cd96af3 (dist-b1-s7): O1 pass, O2 pass (20 drill runs keys+pad), O3 pass offStart 0 sameTrack, O4 pass 13.947 m, O5 pass note survives; O6 fails both seeds: Pace step names pass, Doors and prompts hears no door_creak_house (doors []), though the game MIX records door and stair and the sound is made; the harness mix sampler did not catch the 1 s door sound across the room-transition frames. Previous slice 1-3 work remains."
- ],
- "files_touched": [
-  "data/labs.json",
-  "src/labs.js",
-  "src/main.js",
-  "src/player.js",
-  "src/ui.js",
-  "test/drivers/lab-walking/doors.mjs",
-  "test/drivers/lab-walking/recentre.mjs",
-  "test/drivers/lab-walking/rooms.mjs",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
- ],
+ "run": "hb-20261215-2241-verify",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-15T23:14:00+01:00",
+ "check": "2 oracles twice (B1-O6, the door heard by mix() in Doors and prompts)",
+ "seed": 1990,
+ "game_time": "the Doors and prompts drill on the stepped clock, just after the crossing from Mickey's office to the stair hall (screen frame 42)",
+ "faults": [],
+ "console_errors": [],
+ "invariant": "5: every sound mix() reports playing with real energy and duration (the door's creak is not heard by the oracle's reads)",
+ "last_screen": "frame 74: panel 'Doors and prompts' complete; prompt E 'Up the stair to The stair hall and stair to the flat / Through the door to The flat: bedroom (Tom's)'; ledger shut; one person drawn",
+ "screenshot": "build/diag/B1-a1-doors-stair-hall.jpg",
  "failing_oracles": [
   {
-   "oracle": "B1-O6 (both seeds) on build 1e4c0cd96af3",
-   "last_error": "Pace steps valid but Doors and prompts' door sound heard by mix() is empty (doors []); MIX records door at G.played 0.03 and stair at 0.75, and the door_creak_house sources are created, but the harness sampler records no heardMs above its floor during the transition from Mickey's office to the stair hall (new Doors drill uses crossRoom's inner-door sfx)."
+   "oracle": "B1-O6",
+   "last_error": "red in three runs on build 1e4c0cd96af3 (two full runs and one run of O6 alone), both seeds: Pace's footsteps are named and valid (step.surf_flagstone, surf_wet, surf_setts and surf_tarmac with all three gaits) and a prompt is drawn, but no door row is heard by mix() in the Doors drill's run (doors []). One read of mix() taken by hand right after the 40-step tick that follows the stair-door choice did hear door_creak_house at -19.6 dB, heardMs 46: the creak is played, but sounds for only about 50 ms of real time, so the oracle's reads every 10 steps miss it. Seed 1990's Pace names also differed between the two full runs (first run without step.surf_flagstone.gait_walk among the first seen)."
   }
  ],
- "open_items": {
-  "not_designed": [
-   "The other four labs (Driving yard, Fight ring, Stealth yard, Gun range) are shown as not built yet; their drills are later steps (B2 to B8).",
-   "A player can leave a drill only by Escape then Leave the lab; there is no in-drill menu for choosing another drill yet.",
-   "The pad button check draws the 16 standard gamepad buttons the verb book reads; stick deflection and any PS/touchpad buttons beyond the 16 standard positions are not drawn.",
-   "Labs are hidden from the friends' build and release only by a placeholder constant LAB_VISIBLE; the build flag is B9's (oracle README says B9's).",
-   "Inner map-room doors and stairs have prompts and crossRoom movement, but inner room objects' other hotspots and the room-frame lighting blend are minimal."
-  ],
-  "cannots": [
-   {
-    "what": "The mouse cannot be wired through the door (door.press accepts only keyboard and pad).",
-    "workaround_tried": "Turns and Camera re-centre drivers use keys/stick; mouse look itself works in player.js mousemove."
-   },
-   {
-    "what": "Seeded source chance and the town's clock are not advanced in a lab drill.",
-    "workaround_tried": "The lab fixes its start (hour, weather, wetness, place) and freezes the town step so Reset gives the same start."
-   },
-   {
-    "what": "The harness mix() sampler missed the one-shot inner-door and stair sounds asked at the room transition in the new Doors and prompts drill on the stepped clock (O6 doors [] though game MIX and audio nodes exist).",
-    "workaround_tried": "Tuned driver waits and tick batches after Enter; external polling hears door_creak_house, but the oracle's watched read at the transition did not catch it in the time left; the drill itself completes by keys and pad and O1-O5 pass. Needs the door sound made inside a logic tick (or driver wait aligned to watchedDoor.read)."
-   },
-   {
-    "what": "In the headless software renderer a synchronous picture draw can hold the page's thread for 0.3 to 8 s, so a short sound made in the same task plays out before the harness's 20 ms mix() sampler can read it.",
-    "workaround_tried": "Stepped-clock held sounds are deferred to the next task, look draws set lastDrawEnd, step and door synthesisers carry a quiet tail; Pace and doors from the street door passed in earlier slices."
-   },
-   {
-    "what": "A real DualSense could not be plugged in in the cloud, so its Chrome and Edge standard-layout reporting was not seen on hardware.",
-    "workaround_tried": "test/builder/b1_padcheck.mjs drives all 16 stubbed pad controls through the door and reads each glyph's lit class, aria-pressed and status text."
-   }
-  ],
-  "number_sources": [
-   {"row": "data/labs.json settings wetness_surface_at 0.55", "source": "sounds.json footsteps.wet_rule smoothstep 0.55 to 0.90; builder's first value"},
-   {"row": "data/labs.json settings slow_below_mps 1.2, run_above_mps 2.5", "source": "between 1.1.1 slow walk 0.9, walk 1.6 and run 5.5; builder's first values"},
-   {"row": "data/labs.json reset KeyR / PadY", "source": "builder's first value (6.11.1 one key and one pad press)"},
-   {"row": "data/labs.json drills starts, Pace wet strip x0 34.5 to 50.0 and goals 1.8/1.2/1.0/2.0 s", "source": "builder's first values"},
-   {"row": "data/labs.json rooms inside_walk 0.6/0.5 s, inside_turn 1.5 rad; doors start 129.3, 12.2 ang -2.2455 hour 12 space mickeys_office; recentre camera_away 1.0/0.6 rad, walk 0.4 s", "source": "builder's first values; 6.11.2 drill content, 6.1.1 prompts; rooms.json mickeys_office; rules.js schedules Monday noon"},
-   {"row": "labs.json step_sound duration 1.0, loudness_times 0.55, min_loudness 0.22, tail_share 0.16; door_sound duration 1.0, gain 0.35, burst_gain 0.14, tail_share 0.18", "source": "5.5.1 loudness reach/10 and 5.5.2; builder's first values for synthesiser shapes and tails"},
-   {"row": "data/labs.json pad_check 16 standard gamepad buttons", "source": "6.11.2 opening and 6.6 PS5 pad standard layout; pad names from data/verbs.json; builder's first value for other labels"}
-  ],
-  "proxies": [
-   "Lab drills stand on the town map at quiet spots rather than in built lab rooms (B-175).",
-   "Lab sound shapes are synthesised in audio.js with the labs.json step_sound/door_sound rows rather than the cloud-week sound files (5.5.1 prep lists 97 files not in this copy).",
-   "The pad button check draws PlayStation glyphs as Unicode symbols and text labels in the panel's system faces rather than an imported controller drawing; no art fetched."
-  ],
-  "player_moments": [
-   "The drill bar sits at the top of the screen and cannot be dismissed; a player in Pace is told each step in words.",
-   "Pace's last cue walks across the quay road (about 9 m of tarmac at 1.6 m/s) before reaching the quay cobbles, a long silent-looking stretch.",
-   "The lab starts at 04:00 except Doors and prompts (12:00 Monday) so the street is dark and quiet in the other drills.",
-   "Doors and prompts starts inside Mickey's office with the person, stair door and back door in one prompt; choosing the back-room door instead takes the player to another room with no done goal, and Escape/Leave is the way out.",
-   "On the walking lab page the pad button check takes the top of the panel, so at 1280 by 720 the five drill buttons sit below the fold; no drill is focused until the D-pad or arrows move focus."
-  ]
- },
- "owed_art": [],
- "decision_lines": ["B-175", "B-176", "B-177", "B-178", "B-179", "B-180", "B-181", "B-182", "B-183", "B-184", "B-185"],
- "flagged_oracles": [],
- "minutes": 64,
- "faults": [],
- "next_action": "B1-O6 fails on build 1e4c0cd96af3: Doors and prompts' inner-door sound is asked at crossRoom (B-184) and recorded in game MIX, but the harness mix() sampler hears no door row (doors []), while O1-O5 pass both seeds and O2 --route pick seed 1990 passes all drills. Verifier: rule on whether the drill's door sound must come from the street door as in slice 3 or whether the sound made at an inner door during the stepped transition needs making inside a logic tick; next slice (if any) should move the door sound into lab logic or adjust the Doors driver's wait so watchedDoor.read samples it.",
- "working_note": {
-  "built": [
-   "Slice 4 of attempt 1 of B1 by DeepSeek V4.1 Flash. B-183 fixed by the verifier's amended route R: O2 --route pick seed 1990 passes exit 0 on build 74111f68da40 and on new build 1e4c0cd96af3 (route R windows inside every drill, pad P passes).",
-   "B-184: map rooms give prompts for unlocked rooms.json inner doors and stairs; crossRoom moves between rooms with light, name and standing people; person and doors in reach share one E prompt (6.1.1) asking Which?; keyboard arrows select dialog choices with Enter; lab start.space and lab dialogTick/G.played added.",
-   "B-185: deeper Tight rooms (enter, walk 0.6 s, turn 1.5 rad, step back 0.5 s, leave), Doors and prompts (Mickey's office Monday noon: person + stair door + back door in reach together, Which? choice, stair hall, stair to flat) and Camera re-centre (right, left slants and two walking slants with H).",
-   "Full oracle on 1e4c0cd96af3: O1, O2 (20 runs), O3, O4 (13.947 m), O5 pass both seeds; O6 fails both seeds with doors [] (door_creak_house not caught by mix during the new inner-door transition; steps all valid)."
-  ],
-  "next": [
-   "Fix B1-O6 for Doors and prompts: make the door sound at the inner door be heard by harness mix() (ask sfx inside a logic tick or ensure watched read catches it), then rerun O6 and full B1 oracle on both seeds and route pick seed 1990.",
-   "All slice 1-3 work remains; B-183 no longer blocked."
-  ],
-  "files": [
-   "data/labs.json: drills deepened (rooms/doors/recentre goals and start.space/hour 12), pad_check, step_sound/door_sound",
-   "src/player.js: crossRoom inner door/stair, buildPrompts room connections, combined Which? prompt",
-   "src/ui.js: dialog options first highlighted; ArrowUp/Down and Enter selection by keyboard",
-   "src/main.js: placeLabStart start.space + standInRoom/unstandRoom; lab dialogTick and G.played; toTitle unstandRoom",
-   "src/labs.js: labStep goal kinds walk, in_room, leave, inside_turn",
-   "src/audio.js: stepped held sounds, tail env, step/door synths",
-   "test/drivers/lab-walking/lib.mjs and *.mjs: enterDrill ArrowDown; pause/turns/rooms/doors/recentre drivers",
-   "test/builder/b1_padcheck.mjs: 16 pad glyph check",
-   "build/DECISIONS.md: B-184 inner room prompts/dialog keys, B-185 deeper drills"
-  ],
-  "tests_ran": [
-   {"test": "node build.mjs --out /home/claude/dist-b1-s7", "result": "built ledger.js 8142 KB build 1e4c0cd96af3"},
-   {"test": "python3 harness/data_validator.py --data data --max 100", "result": "0 failures in 292 files (0 of 9800 records without src)"},
-   {"test": "node harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules", "result": "0 in 122 simulation files"},
-   {"test": "node harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules --max 100", "result": "0 numbers over the record in 0 of 118 files"},
-   {"test": "node test/builder/b1_padcheck.mjs /home/claude/dist-b1-s7", "result": "all passed: 16 glyphs light and dim, page stays open, Pace starts by pad, no page error"},
-   {"test": "node test/oracles/B1/run.mjs /home/claude/dist-b1-s5 --seed 1990 --route pick --only O2 (old build 74111f68da40)", "result": "exit 0: all five drills route R windows inside play and pad P pass"},
-   {"test": "node test/oracles/B1/run.mjs /home/claude/dist-b1-s7 --seed 1990 --route pick --only O2", "result": "exit 0: B1-O2 pass, route R windows paces/rooms/doors/recentre all inside drill (doors 27-79 replay 26), pad P pass"},
-   {"test": "node test/oracles/B1/run.mjs /home/claude/dist-b1-s7 --out build/diag/full-s7.json", "result": "exit 1: O1 pass, O2 pass (20 runs), O3 pass (offStart 0 sameTrack), O4 pass 13.947 m, O5 pass, O6 FAIL both seeds doors [] (steps valid)"},
-   {"test": "node test/oracles/B1/run.mjs dist --seed 1990 --only O6", "result": "timed out at 120 s in slice; full run shows O6 red on doors"}
-  ]
- }
+ "next_action": "Attempt 2 (four slices). Ruling on the builder's question (slice 4's next action): B1-O6 stands as written. The door's own sound must play its whole length with real energy after Frank crosses, whichever door the drill uses (inner or street), so that mix() hears it at any read in the following steps; a creak cut to about 50 ms by the room change is the game's fault, not the probe's (harness/reads mix(), the same read A5's and C5b's oracles hear named sounds through; invariant 5 'real energy and duration'). Look at what the crossing does to playing sources (crossRoom, setInside) and keep the door's sound alive through it; do not change the drivers' waits to chase the read. Keep B1-O1 to O5 passing. Passed in this verification, both full runs, both seeds: B1-O1, O2, O3, O4, O5; read-only guard clean; dead rules 0; determinism lint 0; numbers lint 0; data validator 0 failures (292 files); cover check 0. Not run: check 3's second route, checks 4 to 8."
 }
