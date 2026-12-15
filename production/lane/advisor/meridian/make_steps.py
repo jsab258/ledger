@@ -67,6 +67,8 @@ HERE = ("red", "building", "ready", "verifying", "oracle flagged", "attempt fail
 
 
 def who(step, flash_on, flash_from_seen, skip=(), look_last="Fable"):
+    if step.get("held_for") == "the look job":
+        return "Fable, in the one look job"
     b = str(step.get("builder") or "").lower()
     ab = (step.get("attempt_builder") or {}).get("builder")
     if step.get("status") == "green":
@@ -245,7 +247,9 @@ def main(state_path, tracker_path):
         if s.get("id") == first:
             seen = True
         status = s.get("status")
-        if status == "green":
+        if s.get("held_for"):  # set aside for another job, not failed (C6 and C7 for the look job, his A of 15 Dec 15:48)
+            state = "here"
+        elif status == "green":
             state = "done"
         elif status in HERE:
             state = "here"
