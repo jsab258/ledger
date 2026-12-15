@@ -522,9 +522,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 3,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 499,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 561,
    "need": 10,
    "builder": "fable",
    "attempt_builder": {
@@ -558,12 +558,12 @@
     "oracles_amended": "none (O5 grey structure checked and kept)"
    },
    "last_slice": {
-    "run": "hb-20261215-0152-build",
-    "n": 1,
+    "run": "hb-20261215-0300-build",
+    "n": 2,
     "attempt": 3,
     "status": "paused",
-    "checkpoint": "b83463e97",
-    "note": "attempt 2's game files taken back from 60a738964 (build 5a6ad15a8ec4, O5 grey structure 0.1126 of the amended 0.1110); the stepped clock now holds full picture scale (B-168): O5 grey structure 0.1201, spread 0.1684, bright structure 0.1796; wet brick deeper in colour so O4's pink share passes (B-169); C5b O1, O4, O5, O6 and A1-O2, O10 pass at both seeds on build 0ae4d9cb51e2; O2 and O3 judges owed; O7 (C5's set) not finished, slower on the software renderer since B-168 (B-170); paused, not ready, on the builder's own look of the wet road and Mickey's corner"
+    "checkpoint": "e2b575a09",
+    "note": "the level wet ground mirrors the street (B-171, reach 40 to 90 m to keep O5's margin) and a shop's free gable end carries its plot's name (B-172); build 5f6a5d317194: C5b O1, O4, O5 (grey structure 0.1197 of 0.1110, spread 0.1682 of 0.1609), O6 pass; O3 only the cars' judge records owed, O2 judge owed; C5 O1, O2, O5, O7 pass, O6 judge owed; A1-O2, O10 pass; C5-O3, O4, O8 not yet run on this build (next slice first, about 50 minutes)"
    }
   },
   {
@@ -3017,6 +3017,35 @@
    },
    "session_ms": "not reported",
    "note": "attempt 3 slice 1 (builder 01:53 to 03:00, 67 minutes, 120 tool calls); preflight OK; hand-off valid (paused); read-only guard over the branch names only the two verifiers' failure screenshots in build/diag/ (C5b-a1 and C5b-a2, written by the attempt 1 and 2 verifiers, not the builder), left in place; commit guard clean. This session also ran review 8 (hb-20261215-0142-review) before this slice. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0300-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-15T03:00+01:00",
+   "end": "2026-12-15T04:04+01:00",
+   "minutes": 64,
+   "status": "paused",
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2 at maximum effort",
+   "builder_why": "fable, Claude Fable 5.2, attempt fable (this attempt began on Fable; PF 37.2 + one slice 5.5 < 95; reading 34% at 2026-12-15T02:14+01:00)",
+   "checkpoint": "e2b575a09",
+   "builder_tokens": 398467,
+   "builder_ms": 3711296,
+   "builder_tokens_split": {
+    "fresh_input": 201,
+    "cache_read": 23767756,
+    "cache_write": 1074316,
+    "output": 164144
+   },
+   "session_tokens": {
+    "fresh_input": 256,
+    "cache_read": 23369696,
+    "cache_write": 240775,
+    "output": 61721
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3 slice 2 (builder 03:01 to 04:03, 62 minutes, 114 tool calls); preflight OK; hand-off valid (paused); read-only guard names only the attempt 1 and 2 verifiers' screenshots in build/diag/, left in place; commit guard clean. Third role of this session (after review 8 and slice 1). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3561,8 +3590,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-15T00:14+01:00",
-   "percent": 31
+   "at": "2026-12-15T02:14+01:00",
+   "percent": 34
   }
  },
  "flash": {
