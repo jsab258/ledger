@@ -3188,6 +3188,25 @@
    "session_tokens": "in the line above (hb-20261215-1013-verify): one session, the figures are the whole session's",
    "session_ms": "not reported",
    "note": "C5b check finished from in_hand: A6-O2 on seed 20261207 run alone, pass (no difference between the unbroken and continued runs); all seven checks pass; C5b green, merged as one commit; coverage, codebase map and state updated. Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1143-build",
+   "role": "build",
+   "step": "C6",
+   "start": "2026-12-15T11:43+01:00",
+   "end": "2026-12-15T11:44+01:00",
+   "minutes": 1,
+   "status": "building",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash), not started",
+   "builder_why": "attempt flash (his pick A of 15 Dec 08:13; the week's DeepSeek US$0.00 + one slice US$1.00 within the cap US$15)",
+   "session_tokens": {
+    "fresh_input": 35,
+    "cache_read": 1220450,
+    "cache_write": 58667,
+    "output": 4073
+   },
+   "note": "preflight failed: merge: origin/stage-1-build is not merged into the builder's copy (a conflict aborted, or no merge made); oracles: not run: the start or the merge failed; reuse: the earlier-work list or the plan could not be read in the copy (production/lane/build-plan/EARLIER-WORK.json missing). Merging origin/stage-1-build (C5b green) into stage-1-wip/C6 at 938857b1c conflicts in build/HANDOFF.json, data/look.json, data/schemas.json, src/clock.js, src/main.js, src/render/effects.js, src/render/look.js, src/render/maptown.js and src/state.js; merge aborted. No slice run, no attempt counted; the ready-made start matched. For the advisor or the next verify to mend (C6's branch onto C5b's game code)."
   }
  ],
  "reviews": [
