@@ -957,12 +957,12 @@
   {
    "id": "look.colour.mortar_bed_rgb",
    "value": [
-    0.5,
-    0.47,
-    0.42
+    0.6,
+    0.57,
+    0.5
    ],
    "unit": "sRGB 0 to 1",
-   "src": "the Hook sheet (production/reference/hook-sheet.png): the lime mortar between its near wall's bricks, paler than the brick and greyed with soot (LOOK-1's reading of the sheet, 15 Dec 2026; F01 40-textures.js uses 0.66, 0.62, 0.54)"
+   "src": "the Hook sheet (production/reference/hook-sheet.png): the lime mortar between its near wall's bricks, paler than the brick and greyed with soot (LOOK-1's reading of the sheet, 15 Dec 2026; F01 40-textures.js uses 0.66, 0.62, 0.54); LOOK-1b: raised from LOOK-1's 0.5, 0.47, 0.42 toward F01's, because under the grey day's flat light the joints drew darker than the brick and the wall read low in contrast and noisy beside F01's (the two judges, 15 Dec 2026), against the sheet's own 'paler than the brick'"
   },
   {
    "id": "look.brick_dark_share",
@@ -1061,11 +1061,11 @@
     200,
     25,
     0.5,
-    1.5,
+    1.25,
     0.5
    ],
    "unit": "deg, deg, share, x, share",
-   "src": "light-weather.json elevation_keys.fixed_key_light (the grey day's soft key from one fixed direction: azimuth 200, elevation 25) and F01 70-render.js LOOKS.grey (a faint key under a full deck, no highlight of its own): bearing, elevation, the key's share of the game's key, the sky light's gain that keeps the day's level (the eye's own adaptation stood at its limit on the first pass, the street reading dim beside F01's grey frames), how deep its shadow may go"
+   "src": "light-weather.json elevation_keys.fixed_key_light (the grey day's soft key from one fixed direction: azimuth 200, elevation 25) and F01 70-render.js LOOKS.grey (a faint key under a full deck, no highlight of its own): bearing, elevation, the key's share of the game's key, the sky light's gain that keeps the day's level (the eye's own adaptation stood at its limit on the first pass, the street reading dim beside F01's grey frames), how deep its shadow may go. LOOK-1b: the sky light's gain lowered from 1.5 to 1.25. At 1.5 the eye closed down on the grey day at all three stands (adaptation 0.66 to 0.86 of the pin, read from LEDGER.look()), so the gain gave the street little and drew the sky, and all the wet ground mirrors of it, darker: the judges' 'dim and murky' of 15 Dec 2026. At 1.25 the eye stands at 0.73 to 0.94 of the pin at the three stands"
   },
   {
    "id": "look.kerb_stone",
@@ -1152,6 +1152,28 @@
    ],
    "unit": "wetness, wetness, power",
    "src": "LOOK-1 (5.3.3; light-weather.json wet_road): the standing water the picture draws at the street's one wetness. The game keeps no puddle level of its own yet (wet_road.puddles is unbuilt in the simulation), so the picture takes one from the wetness: none at the damp floor (wet_road.damp_floor 0.4), full at 1, by a power between. A test's switch (LEDGER.wet({ puddles })) sets it outright. To be replaced by the simulation's own level when it keeps one"
+  },
+  {
+   "id": "look.rain_film",
+   "value": [
+    1.0,
+    0.25,
+    0.16,
+    0.07,
+    0.45,
+    0.2,
+    1.2,
+    1.9,
+    1.0
+   ],
+   "unit": "share, rain level, roughness, share, share, share, mirror levels, x, share",
+   "src": "LOOK-1b (the grey day: two blind judges on 15 Dec 2026 read the grey day's road as matte and dead and its ground as not wet beside F01's grey frames, production/previews/look-F01/fable-*-grey.jpg; his ruling of 3 Oct: the wet street dark and mirroring; light-weather.json weather.wet_street_table, row wet_street_drizzle: at wetness 0.8 asphalt's roughness is 0.072 and paving's 0.111, the relief no longer kept, the albedo 0.776 and 0.656 of dry). While rain falls, the open ground between the puddles carries a film of water (grime.js GROUND_A). In order: the film's share at its fullest; the rain level at which it is whole (drizzle's 0.28 is past it: light-weather.json weather.profiles); the film's roughness (0.16: between the table's 0.07 to 0.11, which made the whole road one mirror, F01 HANDOFF guess 8, and the 0.3 F01 and LOOK-1 kept between puddles); what the film gives back of what stands over it looking straight down (F01's 0.06 for standing water and a little over, so the film reads from the high stands; water's own is about 0.02); the film's share on the crowns, where it is thinnest; the share of the surface's own relief the film takes (the table keeps none; most is kept here, so the planks and the setts still read under it); the mirror level it reads at before its roughness widens the read; how many times its own picture the sky stands in what wet ground mirrors while rain falls by day (the sky is drawn darker than the light it gives the street: as a sky, the sky light of 3.1 times look.grey_key's gain is about 0.74 in scene units, against 0.27 to 0.38 drawn; 1.9 holds the far road under the sky's own tone); and how far the film takes the ground's darkening toward the full wet figure (1: where the film is whole the ground is as dark as the table's wetness 1, and with the crowns' thinner film the mean stands near the table's drizzle row). Builder's values by eye beside F01's grey frames at the three stands and up Quay Street. No rain falls in a bright spell, so the spell is drawn as before"
+  },
+  {
+   "id": "look.harbour_rain_chop",
+   "value": 0.45,
+   "unit": "slope a rain level",
+   "src": "LOOK-1b (the grey day: the judges' 'the sea flat' beside F01's grey landing frame): how much falling rain steepens the harbour's chop, as slope a unit of rain level (the harbour's patch carried 0.1 in code: maptown.js). Builder's value by eye beside F01's grey landing frame. No rain falls in a bright spell, so the spell's harbour and its glare are as they were"
   },
   {
    "id": "look.night_lamps",

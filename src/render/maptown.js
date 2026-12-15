@@ -350,7 +350,7 @@ export function buildMapTown(scene, offset, renderer) {
         `#include <normal_fragment_maps>
         { float f1 = 1.0 - smoothstep(60.0, 220.0, wDist), f2 = 1.0 - smoothstep(18.0, 70.0, wDist), f3 = 1.0 - smoothstep(6.0, 26.0, wDist);
           vec2 wx2 = vec2(vWw.x, -vWw.z); float h0 = wH(wx2, f1, f2, f3);
-          vec2 wG = vec2(wH(wx2 + vec2(0.05, 0.0), f1, f2, f3) - h0, wH(wx2 + vec2(0.0, 0.05), f1, f2, f3) - h0) / 0.05 * (0.11 + 0.14 * wGust + 0.1 * uRain);
+          vec2 wG = vec2(wH(wx2 + vec2(0.05, 0.0), f1, f2, f3) - h0, wH(wx2 + vec2(0.0, 0.05), f1, f2, f3) - h0) / 0.05 * (0.11 + 0.14 * wGust + ${lookNum('look.harbour_rain_chop').toFixed(3)} * uRain);
           vec3 wN = normalize(vec3(-wG.x, 1.0, wG.y)); normal = normalize((viewMatrix * vec4(wN, 0.0)).xyz); }`,
       )
       // water gives back more of the sky the lower the eye looks along it; its chop, too small to draw far off,

@@ -97,6 +97,7 @@ const SHADOW_BOX = lookNum('look.shadow_box'),
   PEN_WIDE = lookNum('look.shadow_pen_wide'),
   GREY_KEY = lookNum('look.grey_key'),
   PUDDLE_FROM = lookNum('look.puddle_from_wet'),
+  RAIN_FILM = lookNum('look.rain_film'),
   NIGHT_LAMPS = lookNum('look.night_lamps'),
   NIGHT_SKY = lookNum('look.night_sky_light'),
   ROOM_GLOW = lookNum('look.room_glow'),
@@ -117,7 +118,7 @@ const tmp = new THREE.Color(),
 
 // The sky's own drawing.
 const SKY_F = `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uBright; uniform float uSkyGain; uniform float uCloud; uniform vec3 uBank; uniform vec3 uSunDir; uniform vec3 uSunCol;
-      uniform vec4 uDeck; uniform vec3 uKeyDir; uniform float uFlip; uniform sampler2D tNoise; varying vec3 vD;
+      uniform vec4 uDeck; uniform vec3 uKeyDir; uniform float uFlip; uniform float uMirGain; uniform sampler2D tNoise; varying vec3 vD;
       vec4 fb(vec2 p){ return texture2D(tNoise, p * 0.125); }
       void main(){ vec3 d = normalize(vD); d.y *= uFlip; float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
         vec2 q = d.xz / (h + 0.2) * vec2(0.62, 0.8) + vec2(3.1, 7.7);                                      // a flat ceiling, so it crowds toward the horizon
@@ -161,7 +162,7 @@ const SKY_F = `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform
           bright += uSunCol * smoothstep(0.99990, 0.99996, mu) * 60.0 * (1.0 - cov * 0.9);
           c = mix(c, bright * uSkyGain, uBright);
         }
-        gl_FragColor = vec4(c, 1.0); }`;
+        gl_FragColor = vec4(c * uMirGain, 1.0); }`;
 
 export function initRenderer(cv) {
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });
@@ -248,6 +249,7 @@ export function initRenderer(cv) {
         uDeck: { value: new THREE.Vector4(DECK[0], DECK[1], DECK[2], DECK[3]) },
         uKeyDir: { value: new THREE.Vector3(0, 1, 0) },
         uFlip: { value: 1 },
+        uMirGain: { value: 1 }, // LOOK-1b: the sky's level in the street's mirror (look.rain_film), 1 in its own picture
         tNoise: U.tNoise,
       },
       vertexShader:
@@ -764,6 +766,7 @@ function renderReflection() {
   U.uMirrorCut.value.set(1, level + MIRROR[1], 2 * level);
   // the sky is in the mirror, turned over with the street (its own drawing ignores the scene's turn)
   sky.material.uniforms.uFlip.value = -1;
+  sky.material.uniforms.uMirGain.value = U.uSkyMir.value;
   // the key's shadows are not drawn again for the mirror: its picture is read wide and dark, and a second shadow
   // pass a frame is not worth what it would show
   const deep = sun.shadow.intensity;
@@ -787,6 +790,7 @@ function renderReflection() {
   sun.shadow.intensity = deep;
   renderer.shadowMap.autoUpdate = true;
   sky.material.uniforms.uFlip.value = 1;
+  sky.material.uniforms.uMirGain.value = 1;
   U.uMirrorCut.value.x = 0;
   for (const o of mirrorHid) o.visible = true;
   U.tRefl.value = keep;
@@ -1060,6 +1064,11 @@ export function frame(dt, t, cost) {
   U.uSkyG.value.set(hemi.groundColor.r, hemi.groundColor.g, hemi.groundColor.b).multiplyScalar((hemi.intensity / Math.PI) * SKY_ENV[1]);
   U.uSkyDir.value.set(sunDir.x, sunDir.z).normalize();
   surfaceEnv(ins ? 0 : SKY_ENV[0]);
+  // LOOK-1b (the grey day): the picture's sky is drawn darker than the light it gives the street (the sky light
+  // stands at look.grey_key's gain over it), so wet ground that mirrored the picture's sky read matte and dead. While
+  // rain falls by day, what the ground mirrors of the sky stands at look.rain_film's multiple of its picture, toward
+  // the level it lights the street by. Not in a bright spell, not by night, not once the rain is off.
+  U.uSkyMir.value = ins || spell ? 1 : 1 + (RAIN_FILM[7] - 1) * clamp(w.rain / RAIN_FILM[1], 0, 1) * (1 - n);
   fill.intensity = ins ? 0 : n * 5;
   fill.position.copy(camera.position);
   fill.position.y += 1.5;

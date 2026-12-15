@@ -132,7 +132,10 @@ const GROUND_PARS = `uniform sampler2D tRefl; uniform vec2 uReflPx; uniform floa
 uniform vec4 uGlintP[6]; uniform vec3 uGlintCol; uniform vec2 uGlintCone;
 uniform vec4 uGnd;   // dry roughness, wet roughness, wet share of dry colour, how deep the hollows run
 uniform vec4 uGnd2;  // grit in the normal, crown drying, plane lift for the mirror, how much the kerb gutter fills
-float gRough, gPud, gSoak, gFilm, gDist; vec2 gN;
+uniform vec4 uFilmK; // the rain's film (look.rain_film): its share, the rain at which it is whole, its roughness, what it gives back looking straight down
+uniform vec4 uFilmK2; // its thinnest on the crowns, the share of the surface's relief it takes, how much sharper it reads the mirror, how far it takes the darkening to the full wet figure
+uniform float uSkyMir;
+float gRough, gPud, gSoak, gFilm, gDist, gRainF; vec2 gN;
 vec3 gH3(vec2 p){ vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }
 vec2 gRing(vec2 p, float t, float cell, float seed){
   vec2 q = p / cell + seed * 17.3, id = floor(q), f = fract(q); vec3 h0 = gH3(id + seed);
@@ -164,14 +167,20 @@ const GROUND_A = `vec2 gx = vec2(vGp.x, -vGp.z); gDist = length(cameraPosition -
   float dryP = uDry * smoothstep(0.25, 0.6, gMac * 0.6 + gMac2 * 0.5 - fringe * 0.55 + uGnd2.y * (1.0 - vGr.w) * 0.25);
   float damp = clamp(uWet * gCov * (0.8 + 0.2 * gMac) * (1.0 - dryP), 0.0, 1.0);
   qWetOut = max(damp, gPud);
+  gRainF = uFilmK.x * smoothstep(0.0, uFilmK.y, uRain) * gOpen * smoothstep(0.3, 0.7, damp) * mix(uFilmK2.x, 1.0, smoothstep(0.3, 0.75, fringe * 0.6 + gMac2 * 0.5 + (gMac - 0.5) * 0.3));
   gFilm = clamp(gSoak * (1.0 - smoothstep(0.35, 0.95, gGrain + (1.0 - gSoak) * 0.6)), 0.0, 1.0);
   { float gL = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = max(mix(vec3(gL), diffuseColor.rgb, 1.0 + 0.5 * damp * (1.0 - uGnd.z)), 0.0); }
-  diffuseColor.rgb *= mix(1.0, uGnd.z, damp * 0.85 + 0.15 * damp * fringe);
+  diffuseColor.rgb *= mix(1.0, uGnd.z, mix(damp * 0.85 + 0.15 * damp * fringe, 1.0, gRainF * gRainF * uFilmK2.w));
   diffuseColor.rgb *= mix(1.0, 0.62, gSoak);
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * mix(0.7, 0.35, deep) + vec3(0.004, 0.006, 0.0065) * deep, gPud);
   gRough = mix(uGnd.x, uGnd.y, smoothstep(0.15, 0.85, damp)) + (gGrain - 0.5) * 0.2 * (1.0 - damp * 0.5) + (gMac - 0.5) * 0.14 - gOil * 0.12;
   gRough = mix(gRough, 0.16 + (gGrain - 0.5) * 0.1, gSoak * 0.9);
   gRough = mix(gRough, 0.11, gFilm * 0.8);
+  // LOOK-1b (the grey day): while rain falls the open ground between the puddles carries a film of water, thinner on
+  // the crowns and whole toward the hollows. It is smoother than damp road metal and gives the street's mirror back
+  // whole, as soaked ground does, but keeps most of the surface's own relief (the planks, the setts). Once the rain is
+  // off it drains: the ground between the puddles goes back to damp (the bright spell is drawn as before).
+  gRough = mix(gRough, uFilmK.z + (gGrain - 0.5) * 0.06 + (gMac - 0.5) * 0.1, gRainF);
   gRough += smoothstep(12.0, 90.0, gDist) * 0.05;
   gRough = mix(clamp(gRough, 0.07, 1.0), 0.045, gPud);
   gN = vec2(0.0);
@@ -186,6 +195,7 @@ const GROUND_A = `vec2 gx = vec2(vGp.x, -vGp.z); gDist = length(cameraPosition -
 // the street's own mirror: the turned-over street as the same lens sees it, so a point of the level ground lies at
 // its own pixel of that picture; read wider by roughness, sharper at grazing angles, and pushed by the water's tilt
 const GROUND_REFL = `{
+    radiance *= uSkyMir; // LOOK-1b: the sky in what wet ground mirrors, at the level the sky lights the street by (look.rain_film)
     vec3 gV = normalize(cameraPosition - vGp);
     vec2 ruv = gl_FragCoord.xy * uReflPx;
     vec3 gWn = inverseTransformDirection(normal, viewMatrix);
@@ -194,13 +204,14 @@ const GROUND_REFL = `{
     float r = material.roughness, graz = pow(1.0 - clamp(gV.y, 0.0, 1.0), 5.0);
     float lodP = clamp(r * 9.5 - 0.45, 0.0, 6.5) + 0.6, lodD = clamp(2.6 + r * 6.5 - 3.4 * graz, 1.6, 7.5);
     float lod = mix(mix(lodD, min(lodD, 2.2 + r * 5.0), gSoak), lodP, gPud);
+    lod = mix(lod, min(lod, uFilmK2.z + r * 5.0), gRainF);
     vec2 st = vec2(0.0, r * 0.11 + (1.0 - gPud) * 0.04), lo = vec2(0.002), hi = vec2(0.998);
     vec3 pr = textureLod(tRefl, clamp(ruv, lo, hi), lod).rgb * 0.5 + textureLod(tRefl, clamp(ruv + st, lo, hi), lod + 0.6).rgb * 0.25 + textureLod(tRefl, clamp(ruv - st * 0.6, lo, hi), lod + 0.6).rgb * 0.25;
     pr = min(pr, vec3(uMirK.z));
     float lvl = 1.0 - smoothstep(0.18, 0.5, abs(vGp.y - uReflY - uGnd2.z));
     // wet road metal between the puddles gives the street back broken by its own grain and by a share; standing
     // water gives it back whole
-    float still = max(gPud, gSoak);
+    float still = max(max(gPud, gSoak), gRainF); // LOOK-1b: the rain's film gives the mirror back whole too
     pr *= mix(0.55 + 0.9 * gGrain, 1.0, still);
     float pw = mix((1.0 - smoothstep(0.5, 0.9, r)) * uMirK.y, 1.0, still) * uReflOn * lvl;
     radiance = mix(radiance * mix(uMirK.y, 1.0, still), pr, pw);
@@ -226,7 +237,7 @@ const VIEW_F = `if (uView > 0.5) { float qv = qWetOut;
 const SKY_R = '\n#ifndef USE_ENVMAP\n  { vec3 qR = reflect(-geometryViewDir, geometryNormal); qR = inverseTransformDirection(normalize(mix(qR, geometryNormal, material.roughness * material.roughness)), viewMatrix); if (uMirrorCut.x > 0.5) qR.y = -qR.y; radiance = qSky(qR, material.roughness) * uEnvK; }\n#endif';
 const ALL = []; // every patched material, for the look's switches and the wet read
 export const surfaces = () => ALL;
-const SHARED = ['uGlareCap', 'uSkyA', 'uSkyB', 'uSkyT', 'uSkyG', 'uSkyDir', 'uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
+const SHARED = ['uSkyMir', 'uGlareCap', 'uSkyA', 'uSkyB', 'uSkyT', 'uSkyG', 'uSkyDir', 'uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
 
 // A material with its rows (by name; the default rows where the data names none for it). o: ground (a ground kind:
 // the row's ground numbers), glass (a see-through pane: its share), room (a room behind glass: lit by its own light,
@@ -259,6 +270,9 @@ export function grimed(mat, name = 'default', o = {}) {
     own.uGnd2 = { value: new THREE.Vector4(...gnd.b) };
     own.uReflY = { value: lookNum('look.wet_mirror')[0] };
     own.uMirK = { value: new THREE.Vector4(...lookNum('look.mirror_read')) };
+    const film = lookNum('look.rain_film');
+    own.uFilmK = { value: new THREE.Vector4(film[0], film[1], film[2], film[3]) };
+    own.uFilmK2 = { value: new THREE.Vector4(film[4], film[5], film[6], film[8]) };
   }
   mat.onBeforeCompile = (sh) => {
     for (const k of SHARED) sh.uniforms[k] = U[k];
@@ -273,9 +287,9 @@ export function grimed(mat, name = 'default', o = {}) {
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;' + (o.chip ? '\n  { float qc = qfbm(gx * 2.3 + 7.0) * 0.62 + qn(gx * 11.0) * 0.26 + qn2(gx * 29.0) * 0.12; if (qc < ' + o.chip.toFixed(3) + ' * (0.8 + 0.4 * gMac2)) discard; }' : ''))
         .replace(
           '#include <normal_fragment_maps>',
-          '#include <normal_fragment_maps>\n  { vec3 gW = inverseTransformDirection(normal, viewMatrix); float gk = 1.0 - max(gPud, gFilm * 0.75); gW = normalize(vec3(gW.x * gk * uGnd2.x - gN.x, gW.y, gW.z * gk * uGnd2.x + gN.y)); gW = normalize(mix(gW, vec3(-gN.x, 1.0, gN.y), gPud)); normal = normalize((viewMatrix * vec4(gW, 0.0)).xyz); }',
+          '#include <normal_fragment_maps>\n  { vec3 gW = inverseTransformDirection(normal, viewMatrix); float gk = 1.0 - max(gPud, max(gFilm * 0.75, gRainF * uFilmK2.y)); gW = normalize(vec3(gW.x * gk * uGnd2.x - gN.x, gW.y, gW.z * gk * uGnd2.x + gN.y)); gW = normalize(mix(gW, vec3(-gN.x, 1.0, gN.y), gPud)); normal = normalize((viewMatrix * vec4(gW, 0.0)).xyz); }',
         )
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(uMirK.w), max(gPud, gSoak * 0.5)); material.specularColorBlended = mix(material.specularColor, diffuseColor.rgb, metalnessFactor);')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(uFilmK.w), gRainF); material.specularColor = mix(material.specularColor, vec3(uMirK.w), max(gPud, gSoak * 0.5)); material.specularColorBlended = mix(material.specularColor, diffuseColor.rgb, metalnessFactor);')
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);' + SKY_R + '\n' + GROUND_REFL);
     } else {
       f = f
@@ -295,7 +309,7 @@ export function grimed(mat, name = 'default', o = {}) {
     );
     sh.fragmentShader = f.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  ' + VIEW_F);
   };
-  mat.customProgramCacheKey = () => 'L1' + name + (gnd ? 'G' : 'S') + (o.chip || 0) + (o.glass || 0) + (o.room ? 'R' : '') + wet[3];
+  mat.customProgramCacheKey = () => 'L1b' + name + (gnd ? 'G' : 'S') + (o.chip || 0) + (o.glass || 0) + (o.room ? 'R' : '') + wet[3];
   if (o.glass) {
     mat.transparent = true;
     mat.blending = THREE.CustomBlending;
