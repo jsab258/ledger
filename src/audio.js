@@ -267,11 +267,15 @@ export function makeHeldSounds(defer = false) {
   } else runMakes(list);
   return list.length;
 }
-function env(g, t, a, peak, d) {
+function env(g, t, a, peak, d, tail = 0) {
   g.gain.cancelScheduledValues(t);
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(peak, t + a);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+  if (tail > 0) {
+    // a quiet tail that still sounds for the whole duration, then a short fade out (lab step sounds; 5.5.1)
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * tail), t + a + d);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + d + 0.08);
+  } else g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
 }
 // AX-04, soften loud noises: a sound whose own loudness (LOUD, below) is over a slammed door's is made at the
 // door's, every part of it by the same share, so a bang keeps its shape and loses its height. softK is that
@@ -323,7 +327,7 @@ function makeBurst(freq, q, dur, vol, o) {
   f.type = o.type || 'bandpass';
   f.frequency.value = freq;
   f.Q.value = q;
-  env(g, t, o.a || 0.004, vol, dur);
+  env(g, t, o.a || 0.004, vol, dur, o.tail || 0);
   s.connect(f);
   f.connect(g);
   const dry = o.bus || sfxBus;
@@ -336,7 +340,7 @@ function makeBurst(freq, q, dur, vol, o) {
   }
   if (o.ledger) s.ledgerSound = o.ledger;
   s.start(t, Math.random() * 2);
-  s.stop(t + dur + 0.2);
+  s.stop(t + dur + (o.tail ? 0.3 : 0.2));
 }
 export const MIX = []; // every sound asked for: { n: name, loud: 0..1, who?, at: real seconds played }
 export function heard(n, loud = 0.5, who) {
@@ -442,7 +446,7 @@ function sfxParts(name, loud) {
       break;
     case 'step': {
       const ss = LAB.step_sound;
-      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, ss.duration_s, Math.max(ss.min_loudness, (loud == null ? 0.5 : loud) * ss.loudness_times), { bus: world, type: 'bandpass', ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet) });
+      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, ss.duration_s, Math.max(ss.min_loudness, (loud == null ? 0.5 : loud) * ss.loudness_times), { bus: world, type: 'bandpass', tail: ss.tail_share || 0, ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet) });
       break;
     }
   }

@@ -137,7 +137,7 @@
    },
    "wet_zones": [
     {
-     "x0": 34.0,
+     "x0": 34.5,
      "y0": 4.6,
      "x1": 50.0,
      "y1": 6.6,
@@ -149,7 +149,7 @@
      "kind": "step",
      "surface": "surf_flagstone",
      "gait": "gait_slow_walk",
-     "seconds": 1.4,
+     "seconds": 1.8,
      "cue": "Walk slowly on the dry flags (hold Z and W)",
      "src": "6.11.2 Pace; builder's first value 1.0 s"
     },
@@ -175,7 +175,7 @@
      "kind": "step",
      "surface": "surf_setts",
      "gait": "gait_walk",
-     "seconds": 1.6,
+     "seconds": 2.0,
      "cue": "Turn right, re-centre (H), then walk down to the cobbles",
      "src": "6.11.2 Pace; builder's first value 0.6 s"
     }
@@ -344,10 +344,11 @@
   }
  ],
  "step_sound": {
-  "duration_s": 0.24,
-  "loudness_times": 0.32,
-  "min_loudness": 0.12,
-  "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain and length so the stepped clock's mix() samples a step above its -60 dB floor"
+  "duration_s": 1.0,
+  "loudness_times": 0.55,
+  "min_loudness": 0.22,
+  "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain, length and quiet tail so the stepped clock's mix() samples a step above its -60 dB floor",
+  "tail_share": 0.16
  },
  "door_sound": {
   "duration_s": 0.9,
