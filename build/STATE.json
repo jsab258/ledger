@@ -581,7 +581,8 @@
      "from": "review 9",
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
-     "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state."
+     "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state.",
+     "owner": "the look job (his pick A, 15 Dec 15:48): its pass redraws the picture at control after New game"
     }
    ]
   },
@@ -594,7 +595,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "set aside",
    "attempts": 2,
    "slices": 0,
    "slices_left": 4,
@@ -637,7 +638,10 @@
     "check": "2 oracles twice (C6-O6 judged half) and 8 never worse than before",
     "commit": "0463f95a4",
     "what": "build 9672258cbb02 (C6 attempt 1, slice 4): C6-O1 to O5 pass on both seeds; C6-O6's judge fails keyframe 4 on both seeds (the yard behind Mickey's reads dry at wetness 1 and puddles 1: no darkening seen, no sheen, no puddle, nothing mirrored); check 8 fails beside F01-LOOK's floor (no standing puddle in any frame, flags barely glisten, brick a flat saturated orange under the spell). Guard clean, static invariants clean, HANDOFF valid; C6-O7 unfinished in the session; second run, routes and regression not run. Failure note on stage-1-wip/C6 with build/diag/C6-a1-yard-dry.jpg, C6-a1-floor-vs-game.jpg and the verdicts"
-   }
+   },
+   "status_before_hold": "red",
+   "held_for": "the look job",
+   "held_why": "his pick A of 15 Dec 15:48 (after his words at 15:29: step back; Fable at max can one-shot a good look, as Saltline and F01 show): one Fable max pass on the real game makes the whole prototype's look, the street brought to F01 with rain, wet ground and night, instead of C5b's rework, C6 and C7 as separate steps; their oracles and a blind judge beside F01 and Saltline check it, then he looks; the build goes on with B1 meanwhile"
   },
   {
    "id": "C7",
@@ -648,7 +652,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
@@ -659,7 +663,10 @@
     "attempt": 1,
     "builder": "flash",
     "why": "his pick A of 15 Dec 08:13, for the weekly limit (30% at 06:14, about 1.3 points an hour overnight, mostly Fable builder hours): this attempt goes on with Flash; Fable only after two failed Flash attempts (his rule of 10 Dec 16:08 for look steps)"
-   }
+   },
+   "status_before_hold": "todo",
+   "held_for": "the look job",
+   "held_why": "his pick A of 15 Dec 15:48 (after his words at 15:29: step back; Fable at max can one-shot a good look, as Saltline and F01 show): one Fable max pass on the real game makes the whole prototype's look, the street brought to F01 with rain, wet ground and night, instead of C5b's rework, C6 and C7 as separate steps; their oracles and a blind judge beside F01 and Saltline check it, then he looks; the build goes on with B1 meanwhile"
   },
   {
    "id": "B1",
@@ -3723,7 +3730,25 @@
  ],
  "lab_notes": {},
  "readings_used": [],
- "unclean_stops": [],
+ "unclean_stops": [
+  {
+   "run": "hb-20261215-1544-build",
+   "role": "build",
+   "step": "C6",
+   "claimed": "2026-12-15T15:44:22+01:00",
+   "lease": "expired (last refreshed 17:00:49, hard limit 17:04, never stopped)",
+   "found": "2026-12-15T17:24+01:00",
+   "by": "advisor-20261215-hold",
+   "checkpoints_since_handoff": [
+    {
+     "commit": "aae947f48",
+     "at": "15:55",
+     "files": "the builder's own paths (lease.sh checkpoint)"
+    }
+   ],
+   "note": "C6 attempt 2's first Flash slice, claimed by go-on after review 9 before his answer of 15:48; no session line or hand-off pushed. Recorded by the advisor taking the expired lease to set C6 and C7 aside for the look job; slices not counted, C6 held."
+  }
+ ],
  "blocks_cleared": [
   {
    "step": "A4",
