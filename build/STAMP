@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261215-cost2",
- "role": "advisor",
- "step": "cost-stop-claude-minutes",
- "claimed": "2026-12-15T13:22:02+00:00",
- "refreshed": "2026-12-15T13:22:14+00:00",
- "state": "stopped"
+ "run": "hb-20261215-1428-verify",
+ "role": "verify",
+ "step": "C6",
+ "claimed": "2026-12-15T13:28:19+00:00",
+ "refreshed": "2026-12-15T13:28:19+00:00",
+ "state": "claimed"
 }
