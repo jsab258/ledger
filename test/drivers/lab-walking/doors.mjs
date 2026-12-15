@@ -22,7 +22,10 @@ export default async function (door, { seed } = {}) {
       await door.tick({ steps: 10 });
       for (let i = 0; i < want; i++) { await K.tap('ArrowDown'); await door.tick({ steps: 1 }); }
       await K.tap('Enter');
-      await door.tick({ steps: 40 });
+      await door.tick({ steps: 1 });
+      await rest(200);
+      await door.tick({ steps: 10 });
+      await door.tick({ steps: 30 });
       pickedStairDoor = true;
     } else if (!pickedStair && t.includes('stair hall') && combined) {
       const parts = combined.text.split(' / ');
@@ -32,7 +35,10 @@ export default async function (door, { seed } = {}) {
       await door.tick({ steps: 10 });
       for (let i = 0; i < want; i++) { await K.tap('ArrowDown'); await door.tick({ steps: 1 }); }
       await K.tap('Enter');
-      await door.tick({ steps: 40 });
+      await door.tick({ steps: 1 });
+      await rest(200);
+      await door.tick({ steps: 10 });
+      await door.tick({ steps: 30 });
       pickedStair = true;
     }
     await door.tick({ steps: 2 });
