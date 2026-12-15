@@ -127,7 +127,9 @@ function put(parent, geos, material, name) {
   let g = list[0];
   if (list.length > 1) {
     // pieces of different makes are merged by what they share
-    const keep = ['position', 'normal', 'uv', 'color', 'aGrime'].filter((k) => list.every((q) => q.attributes[k]));
+    // (ground pieces keep their gutter share through the merge: a piece that carries none takes none)
+    if (material.userData.ground && list.some((q) => q.attributes.aux)) for (const q of list) if (!q.attributes.aux) q.setAttribute('aux', new THREE.BufferAttribute(new Float32Array(q.attributes.position.count), 1));
+    const keep = ['position', 'normal', 'uv', 'color', 'aGrime', 'aux'].filter((k) => list.every((q) => q.attributes[k]));
     for (const q of list) for (const k of Object.keys(q.attributes)) if (!keep.includes(k)) q.deleteAttribute(k);
     const allIdx = list.every((q) => q.index), flat = allIdx ? list : list.map((q) => (q.index ? q.toNonIndexed() : q));
     g = mergeGeometries(flat, false);
@@ -580,7 +582,8 @@ export function buildMapTown(scene, offset, renderer) {
     // the turn of a way at each inner point of its line
     if (!r.foot_only) r.pts.slice(1, -1).forEach(([x, y]) => inZone(x, y) && lay.asphalt.push(metres(new THREE.CircleGeometry(half, 20).rotateX(-Math.PI / 2).translate(x, roadLevel(r, x, y, { seg: 0, f: 0 }) + up + 0.001, -y))));
   });
-  for (const k of Object.keys(lay)) put(G, lay[k], MM[k], 'way edges ' + k);
+  // (the ways' edges are drawn with the made ground of their kind, at the end: on their own the asphalt edges made
+  // one mesh exactly 60 m across and 3 m high, which the camera test read as a solid standing over Quay Street)
   // the land under everything, the quay wall, its cope and the water (4.2.1)
   // C5b (4.2.1; B-156): the map's water and its bridge spans are never land. A point is wet when it lies in one of the
   // map's water outlines, or on a road's span between its ends and within the strip the waters leave it
@@ -1318,7 +1321,10 @@ export function buildMapTown(scene, offset, renderer) {
     built: new Set(plots.map((p) => p.id)),
   });
   meshes(root, SB, 'street things');
-  meshes(G, GB, 'made ground');
+  {
+    const made = GB.geometries(), kinds = new Set([...made.keys(), ...Object.keys(lay)]);
+    for (const k of kinds) put(G, [made.get(k), ...(lay[k] || [])], MM[k], 'made ground ' + k);
+  }
   // the pooled buckets of every front, yard wall, outhouse and the landing's fittings: one mesh a material
   {
     const pooled = new THREE.Group();
