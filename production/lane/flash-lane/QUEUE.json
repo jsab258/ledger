@@ -1626,6 +1626,24 @@
    ],
    "max_slices": 2,
    "check": true
+  },
+  {
+   "id": "J34",
+   "title": "Can the Flash builder see pictures? (the fairness review's first finding)",
+   "brief": "jobs/J34-can-flash-see.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build"
+   ],
+   "paths": [
+    "production/previews/look-quay-run-car",
+    "production/lane/flash-vision"
+   ],
+   "scope": [
+    "production/lane/flash-vision"
+   ],
+   "max_slices": 1,
+   "check": false
   }
  ],
  "review_slots": 4,
