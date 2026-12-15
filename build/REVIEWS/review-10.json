@@ -1,0 +1,581 @@
+{
+ "n": 10,
+ "run": "hb-20261215-2313-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-15T23:50:00+01:00",
+ "head": "stage-1-build 57543c89b (B1 attempt 1 failed, attempt 2 to open red; C6 and C7 held for the look job); game built from it with the ready-made start (build 5f6a5d317194, the same game code as review 9's: no src/ or data/ change on the head since)",
+ "at_builder_minutes": 2149.1,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b"
+ ],
+ "independence": "Not wholly fresh: this review is the second role of its session. The first role (hb-20261215-2241-verify) checked B1 and so read B1's hand-off (its status, failing oracle and next action) and STATE.json's B1 entry. It read no hand-off, PROGRESS.md or DECISIONS.md line of any step played or read here (A1, A3, A4, A4a, A5, C5, C5b), and B1 is not green, so nothing played or read here was built by the notes it saw. The 'Tom' room name was first seen in B1's Doors drill prompt during that check; it is the head's data/rooms.json line.",
+ "played_note": "No whole story or lab is green yet. Three green parts chosen by seed 20261225 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look and C5b's street, then a route from H N P S R and a seed from 1990 and 20261207 for each by the same generator): C5's look at night (route N) on seed 20261207, A4's walk at night (route N) on seed 1990, A5's talk by pad (route P) on seed 20261207. One browser at a time; the frozen S01 drivers (walk.mjs, to-sheila.mjs) under harness/perturb.mjs, keyframes by harness/keyframes.mjs, from a capture script outside the repository: New game by Enter, polls until control, two steps, the start frame; then wrapped, a checkpoint every 1,500 driver steps (three at most); at the door or at Sheila's prompt; through the door, or the talk: E, Enter on the first suggested line, four seconds, Escape. Route N's window: the start minute to 12 game hours on (as harness/tests/perturb_test.mjs gives it), night as LEDGER.lampsOn() at 1.",
+ "played": [
+  {
+   "set": "look-N-20261207",
+   "part": "the grey-day look on the quay and Quay Street at night (C5, with C5b's street)",
+   "seed": 20261207,
+   "route": "N",
+   "how": "control at once; the harness's wait key from minute 944.5 to 1143.5 (5,971 steps) until the lamps read fully lit; the frozen walk driver to Mickey's door; E",
+   "result": "reached the door at minute 1202.9; into the office; no fault, no page error",
+   "applied": {
+    "route": "N",
+    "from": 944.52,
+    "to": 1143.53,
+    "steps": 5971,
+    "complete": true
+   }
+  },
+  {
+   "set": "walk-N-1990",
+   "part": "S01's walk (A4) at night",
+   "seed": 1990,
+   "route": "N",
+   "how": "as above on seed 1990",
+   "result": "reached the door at minute 1202.9; into the office; no fault, no page error",
+   "applied": {
+    "route": "N",
+    "from": 944.52,
+    "to": 1143.53,
+    "steps": 5971,
+    "complete": true
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "part": "S01's first talk (A5) by pad",
+   "seed": 20261207,
+   "route": "P",
+   "how": "control at once; every key the driver pressed turned into the pad by the harness (41 presses: the stick for W, A, D; A for E and Enter; Start for Escape); the frozen to-sheila driver to her prompt; A; A on the first suggested line; four seconds; Start",
+   "result": "talk opened by A, 'Hello there.' answered 'New management.'; Start (Escape's pad button in the harness map) left the talk open: VERB-BOOK leaves talk by B, so not judged a fault; no fault, no page error",
+   "applied": {
+    "route": "P",
+    "complete": true,
+    "presses": 41
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-10 (outside git); one picture kept: build/diag/review-10-f1.jpg",
+ "keyframes": [
+  {
+   "set": "look-N-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry landing's boards, the quay rail, the terrace and Mickey's Cars across the road, rain, a grey day"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards, feet on the ground, bag in hand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save notice whole in its box, readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "pass by picture (control back, Frank on the landing, review 9's backdrop fault not seen here); fail as carried: the save notice is drawn but screen() reads no subtitle (review 8 finding 1, A5)"
+    }
+   }
+  },
+  {
+   "set": "look-N-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "dusk on the quay: the terraces, the harbour, boats, cranes, the sea wall; dim but readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the rail, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Quay Street at dusk after the harness's night wait, as the walk driver steers"
+    }
+   }
+  },
+  {
+   "set": "look-N-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay at night, the terraces and the harbour readable on the right half"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank not seen: screen() places a person at the middle of the page (0.50, 0.51) but the picture there is the face of a tall blue board on the quay edge, close to the camera"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail (finding 1, A4): the same blue board on the quay edge at night, between the camera and Frank; screen() places him at the middle of the page and the picture there is the board's face (5.8.1)"
+    }
+   }
+  },
+  {
+   "set": "look-N-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "night on Quay Street: rooftops against the sky and one lamp post's silhouette; the street, the pavements and Frank lost in black; the lamp head gives no light though the game's own lampsOn() reads fully lit (C7's night, set aside, no green step's)"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank not made out in the dark (C7's night, set aside)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "night with the lamps reading fully lit but no lamp light on the street (C7's night look, set aside; no green step's)"
+    }
+   }
+  },
+  {
+   "set": "look-N-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "machine fail stands: 91.6% near black; Mickey's front a dark shape, its sign barely made out, the lamp post unlit (C7's night, set aside)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one made out; nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt 'Go into Mickey's' and the dark hint whole and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the hint is drawn but screen() reads no subtitle (review 8 finding 1, A5, carried); the lamps unlit at night (C7, set aside)"
+    }
+   }
+  },
+  {
+   "set": "look-N-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front office: counter, shelves, a settee, lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt 'Talk to Sheila Dunn (a word)' and her line whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "carried: Sheila's prompt and her line, but she is not in the picture (review 4 finding 1, A5); the radios on the shelf read as dice (review 6 finding 3, A4a); her line drawn but screen() reads no subtitle (review 8 finding 1, A5)"
+    }
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry landing's boards, the quay rail, the terrace and Mickey's Cars across the road, rain, a grey day"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards, feet on the ground, bag in hand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save notice whole in its box, readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "pass by picture (control back, Frank on the landing, review 9's backdrop fault not seen here); fail as carried: the save notice is drawn but screen() reads no subtitle (review 8 finding 1, A5)"
+    }
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay by day in rain, the terraces and the harbour"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank walking the quay, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Quay Street by the pad's stick, as the driver's keys turned into the pad by the harness"
+    }
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay by day in rain, the terraces, Rinaldi's and the harbour readable past the board"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank hidden behind the blue board, a sliver of him past its edge"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail (finding 1, A4): a tall blue board on the quay edge stands between the camera and Frank; only a sliver of him shows past its edge while screen() places him at the middle of the page; a player walking the quay sees the board, not himself (5.8.1)"
+    }
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street by day, the terrace fronts and the road"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn here by screen(); nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "turning into Quay Street toward Mickey's, as the driver steers"
+    }
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the front office: counter, shelves, settee"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt shows the pad's glyph A 'Talk to Sheila Dunn' and her line whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "carried: the prompt names Sheila but she is not in the picture (review 4 finding 1, A5); the radios read as dice (review 6 finding 3, A4a); her line drawn, screen() reads no subtitle (review 8 finding 1, A5)"
+    }
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the talk panel over the office"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the panel whole: her name, the note on AI words, the suggested lines, SAY, LEAVE, REPORT A LINE"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "carried: talk open with Sheila, who is not in the picture; the use prompt still listed by screen() under the open panel (review 4 finding 1's second half, A5)"
+    }
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the talk panel over the office"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the exchange 'Hello there.' and 'New management.' readable, the next lines offered"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "carried: the line said and answered, but she is still not in the picture (review 4 finding 1, A5)"
+    }
+   }
+  },
+  {
+   "set": "talk-P-20261207",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the talk panel over the office"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the panel whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the talk still open after the harness sent Escape as the pad's Start (Menu pauses, VERB-BOOK): on the pad VERB-BOOK leaves talk by B, so the panel staying is not judged a fault; noted for the advisor"
+    }
+   }
+  },
+  {
+   "set": "walk-N-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry landing's boards, the quay rail, the terrace and Mickey's Cars across the road, rain, a grey day"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards, feet on the ground, bag in hand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save notice whole in its box, readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "pass by picture (control back, Frank on the landing, review 9's backdrop fault not seen here); fail as carried: the save notice is drawn but screen() reads no subtitle (review 8 finding 1, A5)"
+    }
+   }
+  },
+  {
+   "set": "walk-N-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "dusk on the quay: the terraces, the harbour, boats, cranes, the sea wall; dim but readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the rail, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward Quay Street at dusk after the harness's night wait, as the walk driver steers"
+    }
+   }
+  },
+  {
+   "set": "walk-N-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay at night, the terraces and the harbour readable on the right half"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank not seen: screen() places a person at the middle of the page (0.50, 0.51) but the picture there is the face of a tall blue board on the quay edge, close to the camera"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail (finding 1, A4): the same blue board on the quay edge at night, between the camera and Frank; screen() places him at the middle of the page and the picture there is the board's face (5.8.1)"
+    }
+   }
+  },
+  {
+   "set": "walk-N-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "night on Quay Street: rooftops against the sky and one lamp post's silhouette; the street, the pavements and Frank lost in black; the lamp head gives no light though the game's own lampsOn() reads fully lit (C7's night, set aside, no green step's)"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank not made out in the dark (C7's night, set aside)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "night with the lamps reading fully lit but no lamp light on the street (C7's night look, set aside; no green step's)"
+    }
+   }
+  },
+  {
+   "set": "walk-N-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "machine fail stands: 91.6% near black; Mickey's front a dark shape, its sign barely made out, the lamp post unlit (C7's night, set aside)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one made out; nothing floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the use prompt 'Go into Mickey's' and the dark hint whole and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the hint is drawn but screen() reads no subtitle (review 8 finding 1, A5, carried); the lamps unlit at night (C7, set aside)"
+    }
+   }
+  },
+  {
+   "set": "walk-N-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front office: counter, shelves, a settee, lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt 'Talk to Sheila Dunn (a word)' and her line whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "carried: Sheila's prompt and her line, but she is not in the picture (review 4 finding 1, A5); the radios on the shelf read as dice (review 6 finding 3, A4a); her line drawn but screen() reads no subtitle (review 8 finding 1, A5)"
+    }
+   }
+  }
+ ],
+ "code_seed": "20261225, Python random.Random(seed).sample of 5 from the 187 files under src/ not called in reviews 8 and 9's code lists (no step has gone green since review 9, so the sample is drawn from all the green steps' code)",
+ "code": [
+  {
+   "file": "src/game/spine.js",
+   "step": "A3",
+   "call": "real",
+   "why": "the one reader of the data homes: each file parsed once from the bundled text, a start check that every file states the game hour of data/tune.json and every person file its src, and the content version of every file for the save (A6); called by the game"
+  },
+  {
+   "file": "src/game/cast/crime.js",
+   "step": "A1",
+   "call": "real",
+   "why": "an empty entry in the cast registry (CAST_ADD = []): the crime system adds no new people, and the file claims none; nothing pretends"
+  },
+  {
+   "file": "src/game/kinds/fightx.js",
+   "step": "A1",
+   "call": "real",
+   "why": "three kinds of act (sparred, searched_man, quiet_blow) with their weights from tune/fightx.js, made by src/game/fightx.js's quiet blow and search; the rules are real, but their words name the hero Tom (finding 2)"
+  },
+  {
+   "file": "src/game/crew.js",
+   "step": "A1",
+   "call": "real",
+   "why": "recruiting by a need or a hook, orders in two inputs, loyalty and nerve kept off the screen, through pieces/crew.js; its number lift (code.crew.cos, sin, hyp, x, t as data rows) is review 8's finding 2 against A3, carried, not raised again"
+  },
+  {
+   "file": "src/game/kinds_all.js",
+   "step": "A1",
+   "call": "real",
+   "why": "merges the 21 systems' kinds of act into one table the game reads"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "A4",
+   "kind": "rubric",
+   "rows": "5.8.1 (the camera, built at A4); 4.12 keyframes",
+   "what": "On the quay the camera stands with a tall blue board on the quay edge between it and Frank, so he is hidden while he walks: in all three sets the third keyframe (by day on seed 20261207 and at night on seeds 20261207 and 1990, each 3,000 steps into the walk) shows the board's face filling the lower left and middle of the page, with screen() placing a person at the page's middle (0.50, 0.51); by day only a sliver of Frank shows past its edge. 5.8.1 keeps the camera off walls with him in view (A4 builds 5.8.1). Rubric fail: people grounded and action matching state.",
+   "seen": "look-N-20261207 3, walk-N-1990 3, talk-P-20261207 3; picture build/diag/review-10-f1.jpg"
+  },
+  {
+   "n": 2,
+   "step": "A1",
+   "kind": "canon",
+   "rows": "canon.md (the lead renamed Frank, 24 Nov 2026); STAGE-1-PROMPT heading 3 ('Tom reads Frank')",
+   "what": "The game calls its hero Tom in words a player reads, though canon renamed him Frank on 24 Nov 2026 (canon.md: 'Frank, then Frankie ... was Tom, then Tommy'): src/scenes.js (\"You're Tom. June Suddaby...\", \"Go home, Tom. It'll keep till Monday.\", \"Right then, Tom.\", notes such as \"She knew Tom by his walk.\"), and the kinds of act whose truth() words are read out in talk (src/talk_lines.js line 652), the street's sightings and the police statements: src/game/kinds/fightx.js ('Tom went a few rounds with the gloves on at the boxing club', 'Tom struck ... from behind') and its fellows under src/game/kinds/. About 180 code lines outside comments name Tom. Heading 3's 'Tom reads Frank' is how a builder reads old sources, never leave to show Tom on screen.",
+   "seen": "code reading on stage-1-build 57543c89b: grep of src/ for the word Tom outside comments"
+  },
+  {
+   "n": 3,
+   "step": "A3",
+   "kind": "canon",
+   "rows": "canon.md (the lead renamed Frank, 24 Nov 2026); data/rooms.json",
+   "what": "Room names a player reads in the use prompt still call the hero Tom: data/rooms.json 'The flat: bedroom (Tom's)' (seen in the prompt 'Through the door to The flat: bedroom (Tom's)' in Mickey's stair hall) and the label \"Tom's things in\"; canon renamed him Frank on 24 Nov 2026.",
+   "seen": "data/rooms.json lines 1894 and 2166 on stage-1-build 57543c89b; the prompt read by screen() in B1's Doors drill on the B1 build, whose rooms.json line is the head's"
+  }
+ ],
+ "carried": [
+  "review 4's finding 1 against A5 (Sheila not in the picture in the office: look-N-20261207 6, walk-N-1990 6, talk-P-20261207 5 to 7; and its second half, the use prompt still listed by screen() under the open talk panel: talk-P-20261207 6 to 8)",
+  "review 6's finding 3 against A4a (the radios as dice: every office frame)",
+  "review 8's finding 1 against A5 (lines and notices drawn as subtitles unread by screen(): every start frame, both night door frames, the office frames with her line)",
+  "review 8's finding 2 against A3 (the mechanical number lift, as in src/game/crew.js)"
+ ],
+ "notes": [
+  "Review 9's finding against C5b (the title's backdrop at control) was not seen: all three start frames, two steps after control, show Frank on the landing in the grey day. The finding stays open for its oracle.",
+  "At night Quay Street and Mickey's front are near black (91.6% at the door, both night sets) and the lamp heads give no light though LEDGER.lampsOn() reads 1: the night look is C7's, held for the look job with C6 (his pick A of 15 Dec 15:48), so no green step's and no finding.",
+  "screen() at the office frames reads nearBlackShare 0.82 while the picture is lit; and at talk-P-20261207 4 it lists no person though Frank walks in the middle of the page: the harness's reads, noted for the advisor, not judged.",
+  "By pad the harness sends Escape as Start (VERB-BOOK: Esc pauses, Menu pauses), which in talk neither paused nor left; VERB-BOOK's way out of talk on the pad is B. Noted for the advisor."
+ ],
+ "record": "build/REVIEWS/review-10.json"
+}
