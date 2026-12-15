@@ -1744,6 +1744,40 @@
    ],
    "max_slices": 6,
    "check": true
+  },
+  {
+   "id": "SB3",
+   "title": "Build B3 The driving yard ahead of the build, on B2's draft (his A, 15 Dec 20:36)",
+   "brief": "jobs/SB3-build-B3.md",
+   "base": "origin/lane-base/look-b1",
+   "fetch": [
+    "lane-base/look-b1",
+    "lane-2026-11",
+    "flash-lane/SB2"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content",
+    "production/previews/look-quay-run-car",
+    "production/previews/look-F01"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "data",
+    "test/drivers",
+    "test/builder",
+    "build",
+    "lane"
+   ],
+   "max_slices": 6,
+   "check": true
   }
  ],
  "review_slots": 4,
