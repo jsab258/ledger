@@ -1776,6 +1776,7 @@ function logic(dt) {
   // A lab drill (6.11.1, 6.11.2): outside the story and the town's clock; the game's own step, prompts, camera and sounds run.
   if (lab && lab.drill) {
     if (!G.paused) {
+      G.played += dt;
       stepPlayer(dt);
       tomTarget();
       footsteps(dt);

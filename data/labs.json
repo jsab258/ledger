@@ -382,10 +382,34 @@
      "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
     },
     {
+     "kind": "walk",
+     "seconds": 0.4,
+     "cue": "Walk on along the pavement (hold W)",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.4 s"
+    },
+    {
      "kind": "camera_away",
-     "radians": 1.0,
-     "cue": "Step left off the camera line: hold A",
-     "src": "6.11.2 Camera re-centre; builder's first value 1.0 rad"
+     "radians": 0.6,
+     "cue": "Turn left off the camera line while walking (hold W and A)",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.6 rad (a walking slant is 45 degrees)"
+    },
+    {
+     "kind": "recentred",
+     "radians": 0.02,
+     "cue": "Press H to re-centre while walking",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
+    },
+    {
+     "kind": "walk",
+     "seconds": 0.4,
+     "cue": "Walk on along the pavement again (hold W)",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.4 s"
+    },
+    {
+     "kind": "camera_away",
+     "radians": 0.6,
+     "cue": "Turn right off the camera line while walking (hold W and D)",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.6 rad (a walking slant is 45 degrees)"
     },
     {
      "kind": "recentred",

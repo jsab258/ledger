@@ -17,20 +17,20 @@ export default async function (door, { seed } = {}) {
     if (!pickedStairDoor && t.includes('stair door') && many) {
       await K.none();
       await K.tap('KeyE');
-      await door.tick({ steps: 4 });
+      await door.tick({ steps: 10 });
       await K.tap('ArrowDown'); // from the first option to the second: the stair-hall door
       await door.tick({ steps: 1 });
       await K.tap('Enter');
-      await door.tick({ steps: 6 });
+      await door.tick({ steps: 40 });
       pickedStairDoor = true;
     } else if (!pickedStair && t.includes('stair hall') && many) {
       await K.none();
       await K.tap('KeyE');
-      await door.tick({ steps: 4 });
+      await door.tick({ steps: 10 });
       await K.tap('ArrowDown'); // from the first option to the second: the stair to the flat
       await door.tick({ steps: 1 });
       await K.tap('Enter');
-      await door.tick({ steps: 6 });
+      await door.tick({ steps: 40 });
       pickedStair = true;
     }
     await door.tick({ steps: 2 });

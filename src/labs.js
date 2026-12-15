@@ -103,7 +103,9 @@ export function labStep(run, t, cam, dt, wetness) {
   const g = run.goals[run.goalIndex];
   let ok = false;
   if (!g) { run.done = true; return run; }
-  if (g.kind === 'step') {
+  if (g.kind === 'walk') {
+    if (t.v > 0.2) { g.t += dt; if (g.t >= g.seconds) ok = true; }
+  } else if (g.kind === 'step') {
     if (t.v > 0.25 && footstepName(t, run.wetZones, wetness) === 'step.' + g.surface + '.' + g.gait) { g.t += dt; if (g.t >= g.seconds) ok = true; }
   } else if (g.kind === 'turn') {
     const d = angDiff(run.prevAng, t.ang);

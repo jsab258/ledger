@@ -8,8 +8,10 @@ export default async function (door, { seed } = {}) {
   for (let n = 0; n < 900; n++) {
     const t = await panelText(door);
     if (/\b(complete|completed|done|finished)\b/.test(t)) { await K.none(); await settle(); return; }
-    if (t.includes('off the camera line: hold d')) await K.only('KeyD');
-    else if (t.includes('off the camera line: hold a')) await K.only('KeyA');
+    if (t.includes('step right off the camera line')) await K.only('KeyD');
+    else if (t.includes('turn left off the camera line while walking')) await K.only('KeyW', 'KeyA');
+    else if (t.includes('turn right off the camera line while walking')) await K.only('KeyW', 'KeyD');
+    else if (t.includes('walk on along the pavement')) await K.only('KeyW');
     else if (t.includes('press h')) {
       await K.none();
       if (t !== lastCue) tapped = false;
