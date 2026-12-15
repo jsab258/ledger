@@ -3,6 +3,6 @@
  "role": "advisor",
  "step": "c6-restart",
  "claimed": "2026-12-15T11:00:02+00:00",
- "refreshed": "2026-12-15T11:00:02+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-15T11:00:44+00:00",
+ "state": "stopped"
 }
