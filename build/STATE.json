@@ -520,7 +520,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "green",
    "attempts": 3,
    "slices": 3,
    "slices_left": 1,
@@ -564,6 +564,16 @@
     "status": "ready to verify",
     "checkpoint": "7cd8797f3",
     "note": "no game change; build 5f6a5d317194 confirmed after the merge. C5-O3 pass (17 min 19 s), C5-O4 pass (23 min 14 s, 1 min 46 s under the runner's 25), C5-O8 machine half pass (judge owed); with slice 2 every line of C5b-O7 known on this build, each run alone, not as one run (B-174: run whole about 78 minutes on this machine). B-173: data/schemas.json widened so the five car rows in street-dress.json validate (A3-O1 passes again). Judges owed: C5B_VERDICTS, C5_VERDICTS, C5_AX11_VERDICTS. A3-O3 fails on stage-1-build's head too (not this step's)."
+   },
+   "verified": {
+    "at": "2026-12-15T11:36:00+01:00",
+    "by": "hb-20261215-1116-verify",
+    "attempt": 3,
+    "result": "green",
+    "checks": "begun by hb-20261215-0549-verify and carried by hb-20261215-0640, 0753, 0854 and 1013-verify, finished here with the game code unmoved (build 5f6a5d317194, the builder's). 1 read-only guard from the merge base clean but the earlier verifiers' own screenshots in build/diag/, append-only logs, no faults in the hand-off; 2 C5b O1 to O7 twice on both seeds with the same record (O1 after its end-frame amendment), O2 and O3 judged (C5B_VERDICTS), C5-O6 and O8 judged (C5_VERDICTS, C5_AX11_VERDICTS), C5b-O7 run in its parts (B-174); 3 none (Routes none, two seeds); 4 A1 O2 and O10, A4 O1 to O4 (O4 after the harness read amendment f950f087e), A5 O1 to O4, A6 O1 to O5 (O2 on seed 20261207 run alone), A4a O1, O2, O4 and O3's machine half, all on both seeds; 5 data validator 0 failures in 291 files, determinism lint 0, numbers lint 0, dead rules 0, cover check 0, runtime monitors over 6,000 ticks a seed with no kind the head lacks, page errors 0; 6 B-168 to B-174 accepted (audit line 15 Dec 07:20); 7 hand-off valid, the seven LOOK-F01 rows homed, no save bump",
+    "build": "5f6a5d317194",
+    "merged_from": "stage-1-wip/C5b at 7cd8797f3, brought up to date with stage-1-build, one merge commit",
+    "carried": "A3-O3 fails on stage-1-build's head too (not this step's); the office's dice-faced radio box, review 6's open finding; A6-O2 run whole takes over 45 minutes with other browsers running; C5b-O7 run whole is about 78 minutes (B-174); no driver to freeze, no save to pin"
    }
   },
   {
@@ -3165,6 +3175,19 @@
    },
    "session_ms": "not reported",
    "note": "check of C5b attempt 3 continued from in_hand (game code unmoved; stage-1-build moved by the advisor's three tool and brief commits and this session's harness amendment): A4-O4 red at first on unread camera samples alone, traced to the harness's people read deleting the world scene on slow stepped frames, amended (f950f087e, audit line) and rerun: pass on both seeds. A4a O1, O2, O4 and O3's machine half pass on both seeds; A6 O1, O3, O4, O5 pass on both seeds and O2 on 1990; A6-O2 on 20261207 cut by the run timeout, owed. Then green. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1116-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T11:16+01:00",
+   "end": "2026-12-15T11:36+01:00",
+   "minutes": 20,
+   "job": "check",
+   "status": "green",
+   "session_tokens": "in the line above (hb-20261215-1013-verify): one session, the figures are the whole session's",
+   "session_ms": "not reported",
+   "note": "C5b check finished from in_hand: A6-O2 on seed 20261207 run alone, pass (no difference between the unbroken and continued runs); all seven checks pass; C5b green, merged as one commit; coverage, codebase map and state updated. Second role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3477,6 +3500,13 @@
    "by": "hb-20261210-1449-verify",
    "share": 1.7,
    "note": "first green, attempt 1, built on Claude Fable 5.2, four slices"
+  },
+  {
+   "step": "C5b",
+   "at": "2026-12-15T11:36:00+01:00",
+   "by": "hb-20261215-1116-verify",
+   "share": 1.7,
+   "note": "first green, attempt 3, built on Claude Fable 5.2, three slices on attempt 3"
   }
  ],
  "side_list": [],
@@ -3671,48 +3701,8 @@
   }
  ],
  "in_hand": {
-  "step": "C5b",
-  "job": "check",
-  "attempt": 3,
-  "by": "hb-20261215-0549-verify, hb-20261215-0640-verify and hb-20261215-0753-verify, hb-20261215-0854-verify and hb-20261215-1013-verify",
-  "commits": {
-   "stage-1-wip/C5b": "7cd8797f3",
-   "stage-1-build": "f950f087e (this session's harness amendment of readPeople; game code unchanged since 435d2328d), merged clean into the branch in a scratch copy, not pushed"
-  },
-  "build": "5f6a5d317194",
-  "seeds": [
-   "1990",
-   "20261207"
-  ],
-  "done": [
-   "ready-made start matched",
-   "check 1: read-only guard names only the attempt 1 and 2 verifiers' own screenshots in build/diag/ (accepted, a verifier's); commit guard clean; DECISIONS.md and PROGRESS.md lines only added; no faults in the hand-off",
-   "check 7: hand-off valid (slice, C5b, attempt 3); the LOOK-F01 ids have code homes (builder's cover); no save-version bump seen",
-   "check 2, C5b O1, O3, O4, O5, O6 twice, both seeds: O1, O4, O5, O6 pass both runs with the same misses (none; O1's measures differ only in the fourth decimal); O5 grey structure 0.1197 of 0.1110, spread 0.1682 of 0.1609, bright structure 0.1801; O3 fails both runs only on the five cars' missing pass records (judge owed)",
-   "check 2, C5b-O7 run in parts on this build (B-174: run whole it is about 78 minutes, more than a session): C5 O1, O2, O5, O7 pass, O6 machine screens pass and judge owed only; A1 O2 and O10 pass; C5 O3 pass. One run each",
-   "check 5 static half: data validator 0 failures in 291 files; determinism lint 0 in 122; numbers lint 0; dead rules 0 on the branch's src; cover check 0 failures",
-   "check 2, C5b-O7 in parts, first run complete: C5 O1 to O7 pass (O6 with the verifier's C5_VERDICTS, 12 frames, keyframe_rubric 0 problems), C5-O4 pass (19 min, under the 25 min cap), C5-O8 machine half pass (judge owed only), A1 O2 and O10 pass",
-   "check 2, C5b-O7 second run so far: C5 O1, O2, O5, O6 (with C5_VERDICTS), O7 pass; A1 O2 and O10 pass; C5 O3 pass. C5-O4 and O8's second runs owed",
-   "check 6: B-168 to B-174 accepted, audit line written in build/DECISIONS.md (15 Dec 07:20)",
-   "C5_VERDICTS (C5-O6's judged half): written by the verifier over the 12 C5 keyframes, all four criteria pass each, the office radios noted as review 6's open dice finding; the file was in the session's scratch and is gone: the next session rewrites it the same way from fresh frames (the README has the verifier look)",
-   "C5b-O1 amended (end frame settles after the camera hand-back; audit line 15 Dec 08:15) and rerun twice, both seeds: pass, same misses (none)",
-   "C5B_VERDICTS written by a fresh verify session (J1, Claude Opus 5.5): grey 7, bright 7, five faults and placeholder passed, the five cars passed at their model hashes; kept in test/oracles/C5b/verdicts-2026-12-15/ with C5_VERDICTS and C5_AX11_VERDICTS",
-   "C5b O2 and O3 pass with that record (O3's cars, plates, triangles and kinds view all pass); C5-O6 passes with C5_VERDICTS",
-   "C5-O4 second run pass (20 min 40 s, under the 25 min cap); C5-O8 second run machine half pass, 40 frames; pass with C5_AX11_VERDICTS (120 judged pictures)",
-   "check 5's runtime monitors (test/builder/a4a_monitors.mjs --walk, 6,000 ticks, both seeds), branch build 5f6a5d317194 against stage-1-build's head bda8bdbf9ced, run side by side: the branch nine kinds, all also on the head (ten kinds), none new; page errors 0; the logic step's 99.9th percentile 5.0 and 5.3 ms with three browsers at once, a kind the head shares",
-   "check 4 part: A4 O1, O2, O3 pass on both seeds (the run was cut at this session's own 30 minute timeout during O4, no result line for O4)",
-   "check 4 part: A5 O1 to O4 pass on both seeds (18 min); A6 begun, cut at the role's end with no result",
-   "check 4 part (hb-20261215-1013-verify, build 5f6a5d317194, the branch merged with stage-1-build in a scratch copy): A4-O4 first run red on camera samples alone (36 and 8 unread of 831, none in a wall or body); cause the harness (readPeople deleted the world scene when a stepped frame came over a real second apart on a loaded machine), amended on stage-1-build f950f087e with an audit line; rerun on the amended harness: pass on both seeds, 831 samples each, 0 unread, 0 in a wall or body, 0 page errors",
-   "check 4 part: A4a O1, O2 and O4 pass on both seeds; O3 machine screens pass on both seeds, its judged half not asked (as at C5 green, A5 and A6)",
-   "check 4 part: A6 O1, O3, O4 and O5 pass on both seeds; A6 O2 pass on seed 1990; on seed 20261207 its unbroken run read (record 245696, 60 readings) but the continued run was cut by the session run timeout of 45 minutes (page closed), no result: owed, not a fail"
-  ],
-  "owed": [
-   "check 3: none for this step (Routes none; two seeds stand for it)",
-   "check 4: A6-O2 on seed 20261207 alone (node test/oracles/A6/run.mjs DIST --only O2 --seed 20261207; give it 40 minutes, run alone). Everything else in check 4 is done (A4 O1 to O4, A5, A6 O1 O3 O4 O5 and O2 on 1990, A4a)",
-   "then green: the merge as one commit, CODEBASE-MAP, COVERAGE (LOOK-F01-* homes: GEN src/render/dressbuilder.js, TEX and GROUND src/render/core.js, MAT src/render/grime.js, SUN src/render/rig.js, POST src/render/effects.js, CARS src/render/parkedcars.js and towncars.js), progress, the tracker, the audits at green",
-   "A3-O3 on stage-1-build head: the advisor oracle fix 435d2328d landed; not this step"
-  ],
-  "note": "the judges were done in this session before it read the hand-off or the step's decision lines; it had read this entry and the oracle README first, as the judge's note in the record says"
+  "step": null,
+  "note": "C5b green at 11:36 by hb-20261215-1116-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
