@@ -384,13 +384,17 @@ def cost_stop(state, entry):
     builder minutes at or past COST_STOP times its planned top hours (or past his cost_ok minutes for it)."""
     if int(entry.get("attempts") or 1) < 2 or entry.get("slices"):
         return None
-    used = float(entry.get("builder_minutes") or 0)
+    # Claude builder minutes only (amended 15 Dec 2026 by the advisor, after the fairness review and his words of 12:32:
+    # Flash's minutes cost DeepSeek cents and have their own dollar cap, so they must not stop a Flash attempt)
+    flash_min = sum(float(x.get("minutes") or 0) for x in state.get("sessions", [])
+                    if x.get("role") == "build" and x.get("step") == entry.get("id") and "flash" in str(x.get("builder") or "").lower())
+    used = max(0.0, float(entry.get("builder_minutes") or 0) - flash_min)
     cap = COST_STOP * top_hours(entry) * 60
     ok = (state.get("cost_ok") or {}).get(entry.get("id")) or {}
     cap = max(cap, float(ok.get("minutes") or 0))
     if used < cap:
         return None
-    return "cost stop: %s has used %.1f h of builder time against a planned top of %.1f h, so attempt %d waits for his yes (cost_ok)" % (
+    return "cost stop: %s has used %.1f h of Claude builder time against a planned top of %.1f h, so attempt %d waits for his yes (cost_ok)" % (
         entry.get("id"), used / 60.0, top_hours(entry), int(entry.get("attempts") or 1))
 
 
@@ -893,6 +897,10 @@ def selftest():
          S(steps=[{"id": "A1", "status": "green", "builder_minutes": 40, "slices": 2}, {"id": "A2", "status": "building", "attempts": 1, "slices": 0, "slices_left": 4, "builder_minutes": 500}], reviews=[{"at_builder_minutes": 1000}]), stopped, fresh, "build"),
         ("cost stop: his cost_ok minutes lift the cap",
          S(steps=[{"id": "A1", "status": "green", "builder_minutes": 40, "slices": 2}, {"id": "A2", "status": "red", "attempts": 2, "slices": 0, "slices_left": 4, "builder_minutes": 200}], cost_ok={"A2": {"minutes": 400, "by": "his yes"}}, reviews=[{"at_builder_minutes": 1000}]), stopped, fresh, "build"),
+        ("cost stop: Flash minutes do not count (200 builder minutes, 150 of them Flash's)",
+         S(steps=[{"id": "A1", "status": "green", "builder_minutes": 40, "slices": 2}, {"id": "A2", "status": "red", "attempts": 2, "slices": 0, "slices_left": 4, "builder_minutes": 200}], sessions=[{"run": "hb-f1", "role": "build", "step": "A2", "builder": "flash", "minutes": 150, "start": "2026-12-09T06:00:00+01:00"}], reviews=[{"at_builder_minutes": 1000}]), stopped, fresh, "build"),
+        ("cost stop planted: Claude minutes still count (200 builder minutes, 150 of them Fable's)",
+         S(steps=[{"id": "A1", "status": "green", "builder_minutes": 40, "slices": 2}, {"id": "A2", "status": "red", "attempts": 2, "slices": 0, "slices_left": 4, "builder_minutes": 200}], sessions=[{"run": "hb-c1", "role": "build", "step": "A2", "builder": "fable", "minutes": 150, "start": "2026-12-09T06:00:00+01:00"}], reviews=[{"at_builder_minutes": 1000}]), stopped, fresh, "wait"),
         ("cost stop: under twice the planned top builds",
          S(steps=[{"id": "A1", "status": "green", "builder_minutes": 40, "slices": 2}, {"id": "A2", "status": "red", "attempts": 2, "slices": 0, "slices_left": 4, "builder_minutes": 150}], reviews=[{"at_builder_minutes": 1000}]), stopped, fresh, "build"),
         ("no state yet", None, stopped, fresh, "wait"),
