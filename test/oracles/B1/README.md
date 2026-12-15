@@ -88,5 +88,10 @@ play: walk slowly, walk and run on W for 360 steps, RESET named as KeyR and PadY
   stepped clock and seeded source already give the same first 10 s. Kept as a regression guard, marked so.
 - O5 red on its own capability (seed 1990): Escape paused the game (control() paused) but drew no source labels and
   no notes box.
-- O6: calibration still in hand (the full both-seed run of all 30 plays was cut at 25 minutes): the next verify runs
-  `--only O6` with a scratch Pace and Doors driver on both seeds before the step opens.
+- Seed 20261207 (hb-20261215-1828-verify, the same build): O3 the same (6.317 m moved, 6.384 m off the start
+  after Reset, sameTrack true, by key and by pad); O4 passes (8.943 m, 20 samples identical); O5 the same.
+- O6 red on its own capability, both seeds (hb-20261215-1828-verify): in Pace's and Doors' scratch runs (walk
+  slowly, walk and run) mix() heard sounds, but every one as "unnamed": the head's footsteps carry no
+  source.ledgerSound, so no step.<surface>.<gait> name and no door row is heard; no prompt was drawn on that stretch
+  of street. The read is the harness's frozen mix() (harness/reads/reads.js, names from source.ledgerSound), the same
+  read A5's and C5b's oracles hear named sounds through; the red is the missing names, not the probe.
