@@ -32,7 +32,25 @@ export const U = {
   // the turned-over street is drawn, and the height over which a turned-over piece is left out (it stood under the
   // mirror's level, so it has no place in it)
   uReflPx: { value: new THREE.Vector2(1 / 1280, 1 / 720) },
-  uMirrorCut: { value: new THREE.Vector2(0, 0) },
+  // LOOK-1: on while the mirror is drawn; the height over which a turned-over piece is left out; twice the level
+  uMirrorCut: { value: new THREE.Vector3(0, 0, 0) },
+  // LOOK-1 (grime.js): the street's puddle level and how far a bright spell has dried it; the plain random picture the
+  // patch's noise is read from (bake.js); the key's own highlight's share; the picture's view (0 the picture, 1 the
+  // wetness, 2 the sunlit); the town's lamp pools as one map, its box on the ground (east, minus north, one over its
+  // width and depth), how far the sodium lamps and the lit shop fronts are on, and their colours now; the sheltered
+  // boxes nearest the camera (low and high corners, world)
+  uPuddle: { value: 0 },
+  uDry: { value: 0 },
+  tRand: { value: null },
+  uSpecK: { value: 0 },
+  uView: { value: 0 },
+  uTownLamp: { value: null },
+  uTownLampBox: { value: new THREE.Vector4(0, 0, 1, 1) },
+  uTownLampOn: { value: new THREE.Vector4(0, 0, 0, 0) },
+  uSodiumNow: { value: new THREE.Vector3(1, 0.22, 0) },
+  uShopCol: { value: new THREE.Vector3(1, 0.86, 0.66) },
+  uSheltLo: { value: Array.from({ length: 8 }, () => new THREE.Vector3(1e6, 1e6, 1e6)) },
+  uSheltHi: { value: Array.from({ length: 8 }, () => new THREE.Vector3(-1e6, -1e6, -1e6)) },
   tNoise: { value: null },
   uWinLevel: { value: 0 },
   uShopLit: { value: new THREE.Vector3(0, 0, 0) },
@@ -76,6 +94,7 @@ export function cloudLights(wp) {
 }
 const LAMP_PARS = `
 uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
+uniform sampler2D uTownLamp; uniform vec4 uTownLampBox; uniform vec4 uTownLampOn; uniform vec3 uSodiumNow; uniform vec3 uShopCol;
 varying vec3 vWp;
 vec3 lampLight(vec3 wp){
   wp -= uOld;
@@ -85,7 +104,11 @@ vec3 lampLight(vec3 wp){
   float sod = max(0.0, l.r - fo) * uLampOn.x;
   float wh = l.g * uLampOn.x + l.b * uLampOn.z + l.a * uLampOn.w;
   float hf = 1.0 - smoothstep(4.0, 15.0, wp.y);
-  return (uSodium * sod * 1.75 + uWhite * wh * 1.25) * hf * (1.0 - uInside);
+  // LOOK-1: on the map's own town the lamp pools come from its own map (maptown.js), so a person under a lamp is lit by it
+  vec3 tw = wp + uOld; vec4 tl = texture2D(uTownLamp, (tw.xz - uTownLampBox.xy) * uTownLampBox.zw);
+  float th = 1.0 - smoothstep(3.4, 5.0, tw.y - tl.b * 16.0);
+  vec3 town = (uSodiumNow * tl.r * uTownLampOn.x + uShopCol * tl.g * uTownLampOn.y) * th * 0.32;
+  return (uSodium * sod * 1.75 + uWhite * wh * 1.25) * hf * (1.0 - uInside) + town * (1.0 - uInside);
 }`;
 const GROUND_PARS = `
 uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn; uniform vec3 uWaterSky;`;

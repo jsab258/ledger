@@ -85,13 +85,14 @@ class Bucket {
     this.g = new Float32Array(this.cap * 3); // the grime bake: foot, tint, stands
     this.u = new Float32Array(this.cap * 2);
     this.a = new Float32Array(this.cap); // the far share
+    this.x = new Float32Array(this.cap); // aux: a ground vertex's gutter share (how readily water stands there)
     this.ni = 0;
     this.i = new Uint32Array(8192);
   }
   need(k) {
     if (this.n + k <= this.cap) return;
     while (this.n + k > this.cap) this.cap *= 2;
-    for (const [f, s] of [['p', 3], ['q', 3], ['c', 3], ['g', 3], ['u', 2], ['a', 1]]) {
+    for (const [f, s] of [['p', 3], ['q', 3], ['c', 3], ['g', 3], ['u', 2], ['a', 1], ['x', 1]]) {
       const o = this[f];
       this[f] = new Float32Array(this.cap * s);
       this[f].set(o);
@@ -115,12 +116,24 @@ export class Dresser {
     this.T = { x: 0, y: 0, z: 0, c: 1, s: 0, k: 1 };
     this.far = 0;
     this.open = false;
+    // LOOK-1 (F01 10-util-builder.js): the dirt rule a generator may ask for, baked into the vertex colours: wide and
+    // fine noise, tops lighter than sides, and with g0 set (the ground's height where the thing stands) a brown band
+    // at its foot. dirt 0 leaves the colour as given (the things of dress.js, which piece() grounds). aux rides in
+    // every vertex made while it is set (the ground's gutter share).
+    this.dirt = 0;
+    this.g0 = null;
+    this.aux = 0;
+    this.uo = 0; // a wall's uv offset along its run, so two units do not lay the same tile at the same place
+    this.sfx = '';
   }
+  // sfx: a mark added to every bucket's name while it is set, so a generator can keep some of its parts apart
+  // (what hangs high over a pavement is its own mesh, with its own small bounds)
   bucket(m) {
-    let k = this.b.get(m);
+    const key = this.sfx ? m + this.sfx : m;
+    let k = this.b.get(key);
     if (!k) {
       k = new Bucket();
-      this.b.set(m, k);
+      this.b.set(key, k);
     }
     return k;
   }
@@ -168,6 +181,23 @@ export class Dresser {
     bk.need(1);
     const X = T.x + (x * T.c - y * T.s) * T.k, Y = T.y + (x * T.s + y * T.c) * T.k, Z = T.z + z * T.k;
     const NX = nx * T.c - ny * T.s, NY = nx * T.s + ny * T.c;
+    let r = col[0], g = col[1], b = col[2];
+    if (this.dirt > 0) {
+      const d = this.dirt, n1 = vnoise3(X * 1.9, Y * 1.9, Z * 1.9), n2 = vnoise3(X * 9, Y * 9, Z * 9);
+      const m = (1 - 0.2 * d + 0.2 * d * n1) * (1 - 0.08 * d + 0.08 * d * n2) * (1 - 0.2 * d + 0.2 * d * clamp(nz * 0.5 + 0.5, 0, 1));
+      r *= m;
+      g *= m;
+      b *= m;
+      if (this.g0 !== null) {
+        const h = Z - this.g0;
+        if (h < 0.22) {
+          const k = Math.pow(1 - clamp(h / 0.22, 0, 1), 2) * 0.45 * d;
+          r *= 1 - k * 0.8;
+          g *= 1 - k * 0.92;
+          b *= 1 - k;
+        }
+      }
+    }
     const i = bk.n++, i3 = i * 3;
     bk.p[i3] = X;
     bk.p[i3 + 1] = Z;
@@ -175,15 +205,18 @@ export class Dresser {
     bk.q[i3] = NX;
     bk.q[i3 + 1] = nz;
     bk.q[i3 + 2] = -NY;
-    bk.c[i3] = col[0];
-    bk.c[i3 + 1] = col[1];
-    bk.c[i3 + 2] = col[2];
-    bk.g[i3] = Z; // outside piece(): no foot band, no tint
+    bk.c[i3] = r;
+    bk.c[i3 + 1] = g;
+    bk.c[i3 + 2] = b;
+    // the grime bake: with g0 set the vertex stands on that ground (the shader's splash band and foot darkening);
+    // outside piece() and with no ground named: no foot band, no tint
+    bk.g[i3] = this.g0 !== null ? this.g0 : Z;
     bk.g[i3 + 1] = 0;
-    bk.g[i3 + 2] = 0;
+    bk.g[i3 + 2] = this.g0 !== null ? 1 : 0;
     bk.u[i * 2] = u;
     bk.u[i * 2 + 1] = w;
     bk.a[i] = this.far;
+    bk.x[i] = this.aux;
     return i;
   }
   // a flat quad a, b, c, d (anticlockwise seen from its front). uv: 'w' wall, 'g' ground, or four pairs.
@@ -206,7 +239,7 @@ export class Dresser {
       const p = P[k];
       let u, w;
       if (uv === 'w') {
-        u = (Math.abs(nx) > Math.abs(ny) ? p[1] : p[0]) * T.k;
+        u = (Math.abs(nx) > Math.abs(ny) ? p[1] : p[0]) * T.k + this.uo;
         w = T.z + p[2] * T.k;
         if (Math.abs(nz) > 0.9) {
           u = p[0] * T.k;
@@ -224,7 +257,7 @@ export class Dresser {
     bk.idx(I[0], I[1], I[2]);
     bk.idx(I[0], I[2], I[3]);
   }
-  tri(m, a, b, c, col = WHITE) {
+  tri(m, a, b, c, col = WHITE, uv = null) {
     const bk = this.bucket(m);
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
     let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
@@ -232,7 +265,21 @@ export class Dresser {
     nx /= l;
     ny /= l;
     nz /= l;
-    const I = [a, b, c].map((p) => this.v(bk, p[0], p[1], p[2], nx, ny, nz, col, p[0], p[2]));
+    // uv: 'g' ground (the map's own metres), three pairs, or by default a wall's (along, up)
+    const T = this.T, I = [a, b, c].map((p, k) => {
+      let u = Math.abs(nx) > Math.abs(ny) ? p[1] : p[0], w = p[2];
+      if (uv === 'g') {
+        u = T.x + (p[0] * T.c - p[1] * T.s) * T.k;
+        w = T.y + (p[0] * T.s + p[1] * T.c) * T.k;
+      } else if (uv) {
+        u = uv[k][0];
+        w = uv[k][1];
+      } else {
+        u = u * T.k + this.uo;
+        w = T.z + p[2] * T.k;
+      }
+      return this.v(bk, p[0], p[1], p[2], nx, ny, nz, col, u, w);
+    });
     bk.idx(I[0], I[1], I[2]);
   }
   // a box from corner to corner. o.bevel cuts every edge back (a chamfer that catches light); o.skip names faces
@@ -383,12 +430,13 @@ export class Dresser {
     });
   }
   // a 2D outline (a list of [a, b], anticlockwise) pushed along the local x axis from x0 to x1: a is local y, b up
-  extrude(m, prof, x0, x1, col = WHITE) {
+  extrude(m, prof, x0, x1, col = WHITE, o = {}) {
     const n = prof.length;
     for (let i = 0; i < n; i++) {
       const p = prof[i], q = prof[(i + 1) % n];
       this.quad(m, [x1, p[0], p[1]], [x0, p[0], p[1]], [x0, q[0], q[1]], [x1, q[0], q[1]], col);
     }
+    if (o.caps === false) return;
     for (let i = 1; i < n - 1; i++) {
       this.tri(m, [x0, prof[0][0], prof[0][1]], [x0, prof[i + 1][0], prof[i + 1][1]], [x0, prof[i][0], prof[i][1]], col);
       this.tri(m, [x1, prof[0][0], prof[0][1]], [x1, prof[i][0], prof[i][1]], [x1, prof[i + 1][0], prof[i + 1][1]], col);
@@ -433,6 +481,7 @@ export class Dresser {
       g.setAttribute('uv', new THREE.BufferAttribute(bk.u.slice(0, bk.n * 2), 2));
       g.setAttribute('aGrime', new THREE.BufferAttribute(bk.g.slice(0, bk.n * 3), 3));
       g.setAttribute('aFar', new THREE.BufferAttribute(bk.a.slice(0, bk.n), 1));
+      g.setAttribute('aux', new THREE.BufferAttribute(bk.x.slice(0, bk.n), 1));
       g.setIndex(new THREE.BufferAttribute(bk.i.slice(0, bk.ni), 1));
       g.userData.grimeBaked = true;
       g.computeBoundingSphere();

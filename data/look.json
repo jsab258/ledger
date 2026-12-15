@@ -5,7 +5,7 @@
   "realSecondsPerGameHour": 120
  },
  "source": "BLUEPRINT 5.12.2 (the browser's post chain) and 5.12.5 (surface rows); made by the C5 builder on 10 Dec 2026 because data/tune.json stands at the file cap (build/DECISIONS.md B-112)",
- "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one four-number macro row a material (colour variation, roughness variation, noise frequency a metre, grime amount), read by src/render/grime.js; a material the list does not name takes the row called default. A material row may also carry paint: the shared paint layer's four amounts (chips, scratches, chalk, dirt); a row without it is not painted. A material row may carry wet (C5b): the darkening at full wetness, the mirror's share between puddles and the puddles' share, for ground that lies open to the rain.",
+ "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one row a material, read by src/render/grime.js; a material the list does not name takes the row called default. macro: colour variation, roughness variation, noise frequency a metre, grime amount (5.12.5). wet_row (LOOK-1; 5.12.1's four numbers): darkening at full wetness, roughness multiplier when wet, wetness on upright faces, rain beads. finish: roughness and metalness when dry. A ground kind also carries ground (dry roughness, wet roughness between puddles, wet share of dry colour, how deep its hollows run) and ground2 (grit in the normal, crown drying, the plane's lift for the mirror in metres, how much the kerb's gutter fills). paint (C5): the shared paint layer's four amounts (chips, scratches, chalk, dirt), kept for the step that draws chips again.",
  "numbers": [
   {
    "id": "look.bloom_levels",
@@ -627,11 +627,11 @@
   {
    "id": "look.shadow_bias",
    "value": [
-    -0.0004,
-    0.06
+    -8e-05,
+    0.05
    ],
-   "unit": "",
-   "src": "builder's first values (depth bias, normal bias in metres) for a box this wide"
+   "unit": "depth share, m",
+   "src": "LOOK-1: the key's shadow bias for the soft read (grime.js softShadows, which adds its own slope term): about 7 cm of the box's depth toward the light, and 5 cm along the surface's normal. Builder's first values for a box 180 m wide at 4096 px"
   },
   {
    "id": "look.shadow_radius",
@@ -933,6 +933,263 @@
    ],
    "unit": "",
    "src": "5.12.7 (the presets' rain density: 0.5, 0.8, 1, 1 for low, medium, high and ultra; the game has the first three): the share of look.rain_streaks' most drops a preset draws, 4,500, 7,200 and 9,000 (5.12.4). C7 proves the presets"
+  },
+  {
+   "id": "look.bake_px",
+   "value": 1024,
+   "unit": "px",
+   "src": "LOOK-1: the side of a baked tile (F01 40-textures.js bakes at 1,024; 5.12.5 the baker's tiles)"
+  },
+  {
+   "id": "look.brick_bake",
+   "value": [
+    0.26,
+    0.72,
+    0.07,
+    0.2,
+    0.2
+   ],
+   "unit": "",
+   "src": "LOOK-1 (F01 40-textures.js BRICKS and its brick bake): a brick's own spread about its tone, a burnt header's share of its tone, the share of stretchers fired dark, the wide blotch, the fine speck"
+  },
+  {
+   "id": "look.colour.mortar_bed_rgb",
+   "value": [
+    0.5,
+    0.47,
+    0.42
+   ],
+   "unit": "sRGB 0 to 1",
+   "src": "the Hook sheet (production/reference/hook-sheet.png): the lime mortar between its near wall's bricks, paler than the brick and greyed with soot (LOOK-1's reading of the sheet, 15 Dec 2026; F01 40-textures.js uses 0.66, 0.62, 0.54)"
+  },
+  {
+   "id": "look.brick_dark_share",
+   "value": [
+    0.8,
+    0.6
+   ],
+   "unit": "",
+   "src": "LOOK-1 (F01 40-textures.js BRICKS brown and dark): how much darker than the Hook sheet's sooted brick the brown and the dark walling tiles are baked (yard walls, the smoke house)"
+  },
+  {
+   "id": "look.flag_bake",
+   "value": [
+    0.24,
+    0.16,
+    0.18
+   ],
+   "unit": "",
+   "src": "LOOK-1 (F01 40-textures.js flags): a flag's own spread about its tone, its aggregate's, its mottle's; no pink flag is drawn (F01 JUDGING.md: pink and orange patchwork)"
+  },
+  {
+   "id": "look.dry_albedo",
+   "value": [
+    0.104,
+    0.28
+   ],
+   "unit": "linear",
+   "src": "5.3.2 prior research and C6's Finish: a dry road's and a dry flag's reflectance, so that wet (light-weather.json wet_street_table: 0.72 and 0.57 of dry) asphalt reads 0.07 to 0.08 and wet flags 0.13 to 0.22; the Hook sheet's flags are drawn wet, so its tones stand for the wet flag"
+  },
+  {
+   "id": "look.wet_shelter",
+   "value": [
+    0.12,
+    0.3
+   ],
+   "unit": "",
+   "src": "5.12.1 Dry under awnings (inside a sheltered box the patch's wetness is multiplied by 0.12; the box has a soft edge of 0.3 m)"
+  },
+  {
+   "id": "look.lamp_surface",
+   "value": [
+    0.6,
+    3.4,
+    5.0,
+    0.3
+   ],
+   "unit": "",
+   "src": "LOOK-1 (5.12.8, 5.4.2): how a surface reads the map of lamp pools: how far out from a wall it reads (m), the heights over the ground between which a lamp's light on a wall dies (the lantern hangs at 4.83 m: light-weather.json lamp), and an upright face's share of a level one's; builder's first values"
+  },
+  {
+   "id": "look.mirror_read",
+   "value": [
+    0.35,
+    0,
+    48,
+    0
+   ],
+   "unit": "",
+   "src": "5.12.3 (note values by way of F01 50-materials.js GLSL_GROUND_REFL): how far a tilted water face pushes the mirror's read, a mip bias, the reflected colour's clamp (48)"
+  },
+  {
+   "id": "look.shadow_box",
+   "value": [
+    90,
+    20,
+    420,
+    900
+   ],
+   "unit": "m",
+   "src": "LOOK-1 (5.12.6): the key's one shadow box fitted to the view: its half width, how far behind the eye it starts, how far off the light stands, its depth; builder's first values (F01 fits 40 to 84 m a stand)"
+  },
+  {
+   "id": "look.shadow_pen_tight",
+   "value": [
+    0.035,
+    0.03,
+    0.7
+   ],
+   "unit": "m",
+   "src": "5.12.6 by way of F01 70-render.js LOOKS.bright pen: the bright spell's shadow edge: penumbra a metre of blocker distance, its least and its most"
+  },
+  {
+   "id": "look.shadow_pen_wide",
+   "value": [
+    0.5,
+    0.25,
+    3.2
+   ],
+   "unit": "m",
+   "src": "light-weather.json elevation_keys.fixed_key_light (source angle 30 degrees, shadow softness 1.0: faint wide shadows that never read as sunshine) by way of F01 70-render.js LOOKS.grey pen"
+  },
+  {
+   "id": "look.grey_key",
+   "value": [
+    200,
+    25,
+    0.42,
+    1.2,
+    0.5
+   ],
+   "unit": "",
+   "src": "light-weather.json elevation_keys.fixed_key_light (the grey day's soft key from one fixed direction: azimuth 200, elevation 25) and F01 70-render.js LOOKS.grey (a faint key under a full deck, no highlight of its own): bearing, elevation, the key's share of the game's key, the sky light's gain that keeps the day's level, how deep its shadow may go"
+  },
+  {
+   "id": "look.kerb_stone",
+   "value": [
+    0.15,
+    0.915
+   ],
+   "unit": "m",
+   "src": "LOOK-1 (F01 60a-ground.js kerbs): a kerb stone's width across and its length along the kerb, each stone laid on its own with a joint; the length is the British Standard kerb unit's 915 mm (BS 340, as F01's hand-off cites it), the width the 150 mm unit's"
+  },
+  {
+   "id": "look.gutter_share",
+   "value": [
+    1,
+    0.6,
+    0.5,
+    0.2,
+    0.3,
+    0.2,
+    0.5,
+    0.25
+   ],
+   "unit": "share",
+   "src": "LOOK-1 (F01 60a-ground.js aux): how readily water stands at a ground vertex, baked into the ground (0 never, 1 the channel at the kerb). In order: the carriageway's channel at the kerb; the channel's inner edge; a foot way's edge; a foot way's middle; a pavement by its kerb; a pavement's back and the open land; a yard; the landing's deck. Builder's first values from F01's, by eye beside F01's bright frames"
+  },
+  {
+   "id": "look.night_windows",
+   "value": [
+    0.5,
+    0.35
+   ],
+   "unit": "share",
+   "src": "LOOK-1 (5.12.8 lit windows): the share of upstairs windows lit at night, a home's and a flat's over a shop. Builder's first value: at ten at night about half a terrace's fronts show a light (canon gives no figure)"
+  },
+  {
+   "id": "look.window_glow_rgb",
+   "value": [
+    1.0,
+    0.72,
+    0.38
+   ],
+   "unit": "linear RGB",
+   "src": "LOOK-1 (5.12.8): the colour of a lit room seen through its window at night, a tungsten bulb behind a blind or curtain (about 2700 K), as a share of the brightest channel; F01 70-render.js uses the same warm tone for its lit sashes"
+  },
+  {
+   "id": "look.bus_shelter",
+   "value": [
+    3.3,
+    1.1,
+    2.3,
+    1.3,
+    2.6
+   ],
+   "unit": "m",
+   "src": "LOOK-1: the bus shelter at Quay Street's stop (data/map.json shelters shelter_bus_qs): its length along the kerb, depth, height, how far its middle stands back from the stop's pole, and how far along the kerb from the pole. Builder's first value: a 1980s cantilever shelter of three bays, about 3.3 by 1.1 m"
+  },
+  {
+   "id": "look.lamp_map",
+   "value": [
+    0.5,
+    4.83,
+    22,
+    46,
+    0.08,
+    16,
+    4.5
+   ],
+   "unit": "m, m, deg, deg, share, m, m",
+   "src": "LOOK-1 (5.12.8; data/light-weather.json lamp): the one map of the lamps' pools baked for the night. In order: a texel's size; the lantern's height over its ground (the kit's column); the cone's inner and outer half angles (light-weather.json lamp cone_inner_deg and cone_outer_deg); the share of the pool's peak that spills beyond the cone as a skirt; how far a lamp's light is laid at all; how far a lit shop front's light reaches across its pavement"
+  },
+  {
+   "id": "look.plate_glass_mirror",
+   "value": 1.6,
+   "unit": "x",
+   "src": "the plate glass's share of the street's picture it mirrors by day (the value the office's glass has carried since C5b: maptown.js streetGlass envMapIntensity 1.6); it fades by night"
+  },
+  {
+   "id": "look.puddle_from_wet",
+   "value": [
+    0.4,
+    1.0,
+    1.5
+   ],
+   "unit": "wetness, wetness, power",
+   "src": "LOOK-1 (5.3.3; light-weather.json wet_road): the standing water the picture draws at the street's one wetness. The game keeps no puddle level of its own yet (wet_road.puddles is unbuilt in the simulation), so the picture takes one from the wetness: none at the damp floor (wet_road.damp_floor 0.4), full at 1, by a power between. A test's switch (LEDGER.wet({ puddles })) sets it outright. To be replaced by the simulation's own level when it keeps one"
+  },
+  {
+   "id": "look.night_lamps",
+   "value": [
+    6.0,
+    2.2,
+    14.0,
+    2.4
+   ],
+   "unit": "scene units",
+   "src": "LOOK-1 (5.12.8, 5.4.2; light-weather.json lamp): the town's lamps by night in the picture's own units. In order: the light a sodium lantern lays on the ground right under it; the light a lit shop front lays on its pavement at the glass; how bright the lantern's own bowl stands (so it blooms); how bright a lit window stands. Builder's first values by eye beside F01's night notes and the Hook sheet; the lamp's lumens in the data are not carried through a physical chain here"
+  },
+  {
+   "id": "look.room_glow",
+   "value": [
+    0.0,
+    0.12,
+    0.2,
+    1.5
+   ],
+   "unit": "share",
+   "src": "LOOK-1 (5.12.8): the light a room behind glass carries of itself, as a share of its own colours: a shut shop by day, an open one by day, a shut one by night (a lamp left on at the back), an open one by night. Builder's first values by eye"
+  },
+  {
+   "id": "look.sky_env",
+   "value": [
+    1.0,
+    0.5
+   ],
+   "unit": "share",
+   "src": "LOOK-1 (5.12.1): the sky's picture as what surfaces mirror: its share in a surface's mirror light, and the tone under the horizon in that picture as a share of the ground's own light. Builder's first values"
+  },
+  {
+   "id": "look.grey_deck",
+   "value": [
+    0.7,
+    1.2,
+    0.6,
+    0.5
+   ],
+   "unit": "share",
+   "src": "LOOK-1 (F01 70-render.js GLSL_SKY, the grey day): the overcast as a whole deck over the game's own two sky tones: how deep the deck's modelling goes (0 the even overcast C5 drew, 1 F01's); the gain that keeps the sky's mean level under that modelling; the glow where the key sits behind the deck; the rain hanging low. Builder's first values by eye beside F01's grey frames"
   }
  ],
  "materials": [
@@ -944,7 +1201,17 @@
     0.8,
     0.2
    ],
-   "src": "5.12.5 (note values: the default macro row; colour variation, roughness variation, noise frequency a metre, grime amount)"
+   "wet_row": [
+    0.42,
+    0.38,
+    0.5,
+    0
+   ],
+   "finish": [
+    0.78,
+    0
+   ],
+   "src": "5.12.5 (note values: the default macro row); 5.12.1 (note values: the default wet row); finish: F01 50-materials.js matt"
   },
   {
    "id": "asphalt",
@@ -954,12 +1221,29 @@
     0.3,
     0.3
    ],
-   "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile); wet (darkening at full wetness, the mirror's share between puddles, the puddles' share): light-weather.json wet_street_table rain row (albedo share of dry 0.72, so 0.28); the mirror's share is F01 HANDOFF.md guess 8 (0.3 between puddles; the data's 0.06 roughness made the whole road a mirror); builder's first values (C5b)",
-   "wet": [
+   "wet_row": [
     0.28,
-    0.7,
-    1.0
-   ]
+    0.3,
+    0.5,
+    0
+   ],
+   "ground": [
+    0.9,
+    0.3,
+    0.72,
+    0.37
+   ],
+   "ground2": [
+    1.3,
+    1.0,
+    0,
+    0.5
+   ],
+   "finish": [
+    0.9,
+    0
+   ],
+   "src": "5.12.1 and light-weather.json wet_street_table (asphalt 0.72 of dry at wetness 1, so darkening 0.28; dry roughness 0.90); 5.12.3's ladder by way of F01 50-materials.js asphalt (wet roughness 0.3 between puddles: the table's 0.06 made the whole road one mirror, F01 HANDOFF guess 8)"
   },
   {
    "id": "paint",
@@ -969,13 +1253,23 @@
     0.8,
     0.2
    ],
+   "wet_row": [
+    0.05,
+    0.62,
+    0.65,
+    0.7
+   ],
+   "finish": [
+    0.42,
+    0
+   ],
    "paint": [
     0.6,
     0.4,
     0.35,
     0.4
    ],
-   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.7 where it stood at 0.35, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+   "src": "5.12.1 (note values: the paint row, for painted shopfronts, doors and railings); F01 50-materials.js paint (gloss paint on timber and iron)"
   },
   {
    "id": "paint_iron",
@@ -985,73 +1279,139 @@
     0.8,
     0.2
    ],
+   "wet_row": [
+    0.05,
+    0.62,
+    0.65,
+    0.7
+   ],
+   "finish": [
+    0.45,
+    0.1
+   ],
    "paint": [
     1.0,
     0.3,
     0.2,
     0.5
    ],
-   "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront)"
+   "src": "5.12.1 (painted iron takes the paint row, chosen 13c)"
   },
   {
    "id": "paving",
    "macro": [
-    0.14,
     0.1,
-    0.8,
-    0.2
+    0.1,
+    0.4,
+    0.15
    ],
-   "wet": [
+   "wet_row": [
     0.43,
-    0.45,
-    0.7
+    0.3,
+    0.5,
+    0
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry 0.57, so 0.43); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.45 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+   "ground": [
+    0.85,
+    0.34,
+    0.57,
+    0.33
+   ],
+   "ground2": [
+    1.2,
+    0.6,
+    0.115,
+    0.3
+   ],
+   "finish": [
+    0.85,
+    0
+   ],
+   "src": "5.12.1 and light-weather.json wet_street_table (paving 0.57 of dry, so darkening 0.43; dry roughness 0.85); F01 50-materials.js flags (the plane's lift is the kerb's upstand: 5.12.3 one plane at road level, pavement puddles a small error)"
   },
   {
    "id": "setts",
    "macro": [
     0.14,
     0.1,
-    0.8,
+    0.4,
     0.2
    ],
-   "wet": [
+   "wet_row": [
     0.43,
     0.35,
-    0.8
+    0.5,
+    0
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry kerbstone 0.57, so 0.43, read for granite setts); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.35 where it stood at 0.22, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+   "ground": [
+    0.85,
+    0.32,
+    0.57,
+    0.35
+   ],
+   "ground2": [
+    1.3,
+    0.5,
+    0,
+    0.4
+   ],
+   "finish": [
+    0.85,
+    0
+   ],
+   "src": "light-weather.json wet_street_table (kerbstone 0.57 of dry, read for granite setts); F01 50-materials.js setts"
   },
   {
    "id": "deck",
    "macro": [
-    0.14,
+    0.16,
     0.1,
-    0.8,
-    0.2
+    0.5,
+    0.25
    ],
-   "wet": [
+   "wet_row": [
+    0.45,
     0.35,
     0.5,
-    0.35
+    0
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b) for sawn boards, between the table's asphalt and paving C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.5 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+   "ground": [
+    0.82,
+    0.3,
+    0.55,
+    0.36
+   ],
+   "ground2": [
+    1.3,
+    0.5,
+    0,
+    0.3
+   ],
+   "finish": [
+    0.82,
+    0
+   ],
+   "src": "F01 50-materials.js deck (sawn boards of the landing; its wet share 0.5 eased to 0.55)"
   },
   {
    "id": "slate",
    "macro": [
-    0.14,
-    0.1,
-    0.8,
+    0.12,
+    0.12,
+    0.7,
     0.2
    ],
-   "wet": [
-    0.15,
-    0.45,
+   "wet_row": [
+    0.38,
+    0.58,
+    0.8,
     0
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b, LOOK-F01-MAT; build/DECISIONS.md B-143): a slate roof lies open to the rain, so it darkens a little, mirrors the sky by the angle it is seen at and takes the sun's highlight in a bright spell (F01's slate row 0.38, 0.58, 0.8 is for a material with a roughness; this one has none); no water stands on a pitch, so the puddles' share is 0"
+   "finish": [
+    0.62,
+    0
+   ],
+   "src": "F01 50-materials.js slate (WET.slate)"
   },
   {
    "id": "car_paint",
@@ -1061,13 +1421,23 @@
     0.8,
     0.25
    ],
+   "wet_row": [
+    0.04,
+    0.5,
+    0.7,
+    0.8
+   ],
+   "finish": [
+    0.3,
+    0
+   ],
    "paint": [
     0.12,
     0.25,
     0.2,
     0.45
    ],
-   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's paint. macro: less colour variation than a wall (0.06), the default row's roughness variation and grain, a little more grime; paint amounts (chips, scratches, chalk, dirt): few chips, some scratches, a chalked top coat and the road's dirt"
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's paint: less colour variation than a wall; wet row: F01 50-materials.js carpaint (5.12.1: the paint row's kin, beads 0.8)"
   },
   {
    "id": "car_trim",
@@ -1077,7 +1447,323 @@
     0.8,
     0.25
    ],
-   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's rubber, plastic, lamps and wheels: the default row's note values with less colour variation and a little more grime"
+   "wet_row": [
+    0.2,
+    0.5,
+    0.5,
+    0
+   ],
+   "finish": [
+    0.8,
+    0
+   ],
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's rubber, plastic, lamps and wheels; wet row: F01 50-materials.js rubber"
+  },
+  {
+   "id": "brick",
+   "macro": [
+    0.16,
+    0.1,
+    0.6,
+    0.3
+   ],
+   "wet_row": [
+    0.26,
+    0.55,
+    0.55,
+    0
+   ],
+   "finish": [
+    0.88,
+    0
+   ],
+   "src": "F01 50-materials.js (brick: macro and WET.brick; 5.12.1 gives brick the default row as the nearest, chosen 13c: F01's judged street darkens brick less, so its red holds in the rain)"
+  },
+  {
+   "id": "render",
+   "macro": [
+    0.1,
+    0.1,
+    0.5,
+    0.45
+   ],
+   "wet_row": [
+    0.3,
+    0.55,
+    0.6,
+    0
+   ],
+   "finish": [
+    0.82,
+    0
+   ],
+   "src": "F01 50-materials.js render"
+  },
+  {
+   "id": "pebble",
+   "macro": [
+    0.12,
+    0.1,
+    0.5,
+    0.45
+   ],
+   "wet_row": [
+    0.36,
+    0.5,
+    0.55,
+    0
+   ],
+   "finish": [
+    0.9,
+    0
+   ],
+   "src": "F01 50-materials.js pebble"
+  },
+  {
+   "id": "stone",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.35
+   ],
+   "wet_row": [
+    0.32,
+    0.45,
+    0.5,
+    0
+   ],
+   "finish": [
+    0.8,
+    0
+   ],
+   "src": "F01 50-materials.js stone (sills, lintels, copings, steps)"
+  },
+  {
+   "id": "kerbstone",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.35
+   ],
+   "wet_row": [
+    0.43,
+    0.38,
+    0.5,
+    0
+   ],
+   "finish": [
+    0.8,
+    0
+   ],
+   "src": "5.12.1 (kerbstone: light-weather.json wet_street_table, 0.57 of dry at wetness 1, so darkening 0.43; the note's vertical wetness 0.5 for kerb faces); macro: F01's stone"
+  },
+  {
+   "id": "concrete",
+   "macro": [
+    0.14,
+    0.1,
+    0.6,
+    0.3
+   ],
+   "wet_row": [
+    0.28,
+    0.5,
+    0.5,
+    0
+   ],
+   "finish": [
+    0.85,
+    0
+   ],
+   "src": "F01 50-materials.js concrete"
+  },
+  {
+   "id": "metal",
+   "macro": [
+    0.1,
+    0.2,
+    2.0,
+    0.25
+   ],
+   "wet_row": [
+    0,
+    0.7,
+    0.55,
+    0.5
+   ],
+   "finish": [
+    0.5,
+    0.5
+   ],
+   "src": "5.12.1 (note values: the metal row); F01 50-materials.js metal (galvanised and bare steel)"
+  },
+  {
+   "id": "timber",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.3
+   ],
+   "wet_row": [
+    0.32,
+    0.45,
+    0.6,
+    0
+   ],
+   "finish": [
+    0.8,
+    0
+   ],
+   "src": "F01 50-materials.js timber (sawn boards: fences, gates, piles)"
+  },
+  {
+   "id": "wood",
+   "macro": [
+    0.16,
+    0.1,
+    1.2,
+    0.3
+   ],
+   "wet_row": [
+    0.3,
+    0.5,
+    0.6,
+    0
+   ],
+   "finish": [
+    0.82,
+    0
+   ],
+   "src": "F01 50-materials.js wood (loose sawn wood: crates, slats)"
+  },
+  {
+   "id": "rubber",
+   "macro": [
+    0.08,
+    0.1,
+    2,
+    0.2
+   ],
+   "wet_row": [
+    0.2,
+    0.5,
+    0.5,
+    0
+   ],
+   "finish": [
+    0.85,
+    0
+   ],
+   "src": "F01 50-materials.js rubber"
+  },
+  {
+   "id": "fabric",
+   "macro": [
+    0.12,
+    0.1,
+    1.2,
+    0.3
+   ],
+   "wet_row": [
+    0.5,
+    0.6,
+    0.8,
+    0
+   ],
+   "finish": [
+    0.9,
+    0
+   ],
+   "src": "F01 50-materials.js fabric (blinds, rope, net)"
+  },
+  {
+   "id": "label",
+   "macro": [
+    0.05,
+    0.1,
+    0.8,
+    0.25
+   ],
+   "wet_row": [
+    0.08,
+    0.6,
+    0.6,
+    0.3
+   ],
+   "finish": [
+    0.6,
+    0
+   ],
+   "src": "F01 50-materials.js label (painted signs and plates from the one sheet)"
+  },
+  {
+   "id": "glass",
+   "macro": [
+    0,
+    0.3,
+    1.2,
+    0.2
+   ],
+   "wet_row": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "finish": [
+    0.06,
+    0
+   ],
+   "src": "5.12.1 (note values: glass 0, 1, 0, 0); F01 50-materials.js glass"
+  },
+  {
+   "id": "room",
+   "macro": [
+    0.08,
+    0.05,
+    0.8,
+    0.1
+   ],
+   "finish": [
+    0.8,
+    0
+   ],
+   "src": "F01 50-materials.js inside (a lit room behind glass: no wet row, 5.12.1 indoors the patch is off)"
+  },
+  {
+   "id": "marking",
+   "macro": [
+    0.2,
+    0.1,
+    0.3,
+    0.3
+   ],
+   "wet_row": [
+    0.2,
+    0.3,
+    0.5,
+    0
+   ],
+   "ground": [
+    0.7,
+    0.3,
+    0.8,
+    0.37
+   ],
+   "ground2": [
+    1.0,
+    1.0,
+    0,
+    0.5
+   ],
+   "finish": [
+    0.7,
+    0
+   ],
+   "src": "F01 50-materials.js marking (road paint lies in the same puddles as the road under it, worn through in chips)"
   }
  ]
 }

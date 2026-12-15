@@ -27,7 +27,7 @@ const items = (id) => {
 const IRON = hex('#16181a'), IRON_BLUE = hex('#1d2b33'), RUST = hex('#5a2f1a'), TAR = hex('#241e18');
 
 // ---------- the things (each one piece: its own foot band and tint) ----------
-function dustbin(B, x, y, z, seed, rubber) {
+export function dustbin(B, x, y, z, seed, rubber) {
   const r = rng(seed), galv = rubber ? hex('#1a1a1a') : mulc(hex('#a9aeb0'), 0.85 + 0.25 * r());
   B.piece(() => {
     B.lathe('matt', x, y, z, [[0.2, 0], [0.205, 0.02], [0.215, 0.2], [0.222, 0.21], [0.215, 0.22], [0.228, 0.45], [0.235, 0.46], [0.228, 0.47], [0.24, 0.68], [0.25, 0.7]], 16, galv);
@@ -36,7 +36,7 @@ function dustbin(B, x, y, z, seed, rubber) {
   });
 }
 // a park bench: iron ends, five seat slats and three back slats; the sitter looks along local minus y
-function bench(B, x, y, z, yaw) {
+export function bench(B, x, y, z, yaw) {
   const gr = hex('#2f4a38');
   B.piece(() =>
     B.at(x, y, z, yaw, () => {
@@ -406,7 +406,7 @@ function aerial(B, x, y, z, yaw, h) {
 }
 
 export function dressStreet(c) {
-  const { MAP, root, put, quad, tbox, L, mat, M, surface, onCarriageway, toward, levelOn, ZONE, drop, built, K, SHOPS, stacks } = c;
+  const { MAP, root, put, quad, tbox, mats, M, surface, onCarriageway, toward, levelOn, ZONE, drop, built, K, SHOPS, stacks } = c;
   const B = new Dresser();
   const inZone = (x, y) => x >= ZONE.x0 && x <= ZONE.x1 && y >= ZONE.y0 && y <= ZONE.y1;
   const sea = -drop - 0.05;
@@ -715,15 +715,17 @@ export function dressStreet(c) {
   }
   B.far = 0;
 
-  // ---- into the town: one mesh a bucket, each with its material row ----
-  const rows = { paint: 'paint', iron: 'paint_iron', matt: 'default', wood: 'default', rope: 'default', far: 'default', mark: 'asphalt', farroad: 'asphalt' };
+  // ---- into the town: one mesh a bucket, on the town's own materials (maptown.js hands them over by name) ----
+  const of = { paint: mats.paint, iron: mats.iron, matt: mats.matt, wood: mats.wood, rope: mats.rope, mark: mats.marking, farroad: mats.asphalt };
   const group = new THREE.Group();
   group.name = 'street dressing';
   root.add(group);
   for (const [name, geo] of B.geometries()) {
-    const m = mat(rows[name] || 'default', name === 'mark' ? { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 } : {});
-    if (name === 'mark' || name === 'farroad') m.userData.ground = true;
-    if (name === 'far') sinkFar(m);
+    let m = of[name] || mats.matt;
+    if (name === 'far') {
+      m = c.far();
+      sinkFar(m);
+    }
     const mesh = put(group, [geo], m, 'dressing ' + name);
     if (name === 'mark' || name === 'farroad') {
       mesh.userData.kind = 'asphalt';
@@ -731,7 +733,7 @@ export function dressStreet(c) {
     }
     if (name === 'far') mesh.castShadow = mesh.receiveShadow = false;
   }
-  for (const [geo, map, name, o] of lettering) put(group, [geo], L(Object.assign({ map }, o || {})), name);
+  for (const [geo, map, name, o] of lettering) put(group, [geo], c.lettered(Object.assign({ map }, o || {})), name);
   return B.count();
 }
 // a far piece sinks into the horizon's own tone by its share (aFar), over whatever the air has already done to it

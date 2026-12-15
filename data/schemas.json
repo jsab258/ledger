@@ -20257,7 +20257,7 @@
    }
   },
   "look.json": {
-   "x-made": "by the C5 builder 2026-12-10 (hb-20261210-0818-build, decision B-112): the look's numbers beyond tune.json's cap; the blueprint's schemas.json named no format for it",
+   "x-made": "by the C5 builder 2026-12-10 (hb-20261210-0818-build, decision B-112): the look's numbers beyond tune.json's cap; the blueprint's schemas.json named no format for it Amended 2026-12-15 (LOOK-1): a material row may carry wet_row, ground, ground2 and finish; the three-number wet row is no longer written.",
    "type": "object",
    "required": [
     "file",
@@ -20380,6 +20380,40 @@
          "minimum": 0,
          "maximum": 1
         }
+       },
+       "wet_row": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+         "type": "number"
+        }
+       },
+       "ground": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+         "type": "number"
+        }
+       },
+       "ground2": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+         "type": "number"
+        }
+       },
+       "finish": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        }
        }
       }
      }
@@ -20387,7 +20421,7 @@
    }
   },
   "street-dress.json": {
-   "x-made": "by the C5b builder 2026-12-14 (hb-20261214-1605-build, decision B-136): the street's dressing as authored lists; the blueprint's schemas.json named no format for it. Amended 2026-12-15 (hb-20261215-0444-build, decision B-173): a rule's value may also be an object of named numbers, number lists and lists of number pairs, as the five car rows of B-159 are; the data validator failed the file on them",
+   "x-made": "by the C5b builder 2026-12-14 (hb-20261214-1605-build, decision B-136): the street's dressing as authored lists; the blueprint's schemas.json named no format for it. Amended 2026-12-15 (hb-20261215-0444-build, decision B-173): a rule's value may also be an object of named numbers, number lists and lists of number pairs, as the five car rows of B-159 are; the data validator failed the file on them. Amended 2026-12-15 (LOOK-1): fronts, the authored fronts F01 carried in its own source, now data",
    "type": "object",
    "required": [
     "file",
@@ -20563,6 +20597,138 @@
           }
          }
         }
+       }
+      }
+     }
+    },
+    "fronts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "src"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "wall": {
+        "type": "string",
+        "enum": [
+         "brick_red",
+         "brick_brown",
+         "brick_buff",
+         "brick_dark",
+         "render",
+         "pebble"
+        ]
+       },
+       "wcol": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+       },
+       "stone": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+       },
+       "door": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+       },
+       "kinds": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 9
+        }
+       },
+       "smoke": {
+        "type": "boolean"
+       },
+       "board": {
+        "type": "string"
+       },
+       "gable": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+         "type": "string"
+        }
+       },
+       "shop": {
+        "type": "object",
+        "required": [
+         "name",
+         "bg",
+         "fg",
+         "room"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "sub": {
+          "type": "string"
+         },
+         "bg": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "fg": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "room": {
+          "type": "string",
+          "enum": [
+           "office",
+           "fish",
+           "pawn",
+           "empty",
+           "wash",
+           "grocer",
+           "rope",
+           "news",
+           "tools",
+           "tea",
+           "shut"
+          ]
+         },
+         "awning": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "hang": {
+          "type": "string"
+         },
+         "balls": {
+          "type": "boolean"
+         },
+         "tolet": {
+          "type": "boolean"
+         },
+         "late": {
+          "type": "boolean"
+         },
+         "glass": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "src": {
+        "type": "string",
+        "minLength": 1
        }
       }
      }

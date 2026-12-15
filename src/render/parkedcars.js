@@ -537,7 +537,7 @@ function hashOf(geos) {
 }
 
 // The parked cars of the data on the roads the map town draws, each its own marked object under the town's root.
-// c: { MAP, root, put, levelOn, ZONE, mats: { paintOn(map), fadePaint(mesh, m), trim, bright, glass, fadeGlass(mesh), wheel(map), plate(map) } }
+// c: { MAP, root, put, levelOn, ZONE, under(id, min, max), mats: { paintOn(map), fadePaint(mesh, m), trim, bright, glass, fadeGlass(mesh), wheel(map), plate(map) } }
 export function parkCars(c) {
   const { MAP, root, put, levelOn, ZONE, mats } = c;
   const paints = new Map(), paintOf = (map) => paints.get(map) || paints.set(map, mats.paintOn(map)).get(map);
@@ -585,6 +585,11 @@ export function parkCars(c) {
       if (mesh && name === 'paint') mats.fadePaint(mesh, m);
     }
     root.add(group);
+    // 5.12.1: the ground under a parked car stays dry (a sheltered box, map frame, a little inside the car's plan)
+    if (c.under) {
+      const hl = mo.length_m / 2 - 0.45, hw = S.halfW * k - 0.2, ex = Math.abs(fx) * hl + Math.abs(fy) * hw, ey = Math.abs(fy) * hl + Math.abs(fx) * hw;
+      c.under(car.id, [x - ex, y - ey, z - 0.1], [x + ex, y + ey, z + 0.45]);
+    }
     out.push(listCar({ id: car.id, kind, model, plate: car.plate, rhd: true, badges: 0, root: group }));
   }
   return out;

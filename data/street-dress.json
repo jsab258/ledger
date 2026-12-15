@@ -5,7 +5,7 @@
   "realSecondsPerGameHour": 120
  },
  "source": "C5b (LOOK-F01-GEN): the street's dressing as authored lists, taken from F01's page (his pick of 14 Dec 13:39) and set on the game's own map. Presentation only: nothing here is game state, nothing is saved, and no person, place or story fact is added.",
- "how_to_read": "rules: one number or short list a rule of the generators (id, value, src). lists: one authored list a kind of dressing (id, what, src, items). An item is a kind at a map place (x east, y north, metres; z above the quay road when given), with its turn (radians), its count n, its seed, its size (metres, in the order its kind takes), its tones (sRGB hex), its text and its far share (how far it sinks into the horizon's tone) where its kind uses them. The map's own props (map.json props.items) are grown into clusters by the rules, each seeded from map.json props.seed and its own id. Read by src/render/dress.js.",
+ "how_to_read": "rules: one number or short list a rule of the generators (id, value, src). lists: one authored list a kind of dressing (id, what, src, items). An item is a kind at a map place (x east, y north, metres; z above the quay road when given), with its turn (radians), its count n, its seed, its size (metres, in the order its kind takes), its tones (sRGB hex), its text and its far share (how far it sinks into the horizon's tone) where its kind uses them. The map's own props (map.json props.items) are grown into clusters by the rules, each seeded from map.json props.seed and its own id. Read by src/render/dress.js. fronts: one authored front a plot of data/map.json (id the plot's id): its wall (a baked brick, render or pebble dash), the wall's tint (wcol), its dressings' paint (stone), its upper windows' kinds in turn (kinds: fronts.js WIN_KINDS), a house door's paint (door), whether a fire is lit under its stack (smoke), a board over its door (board), three lines painted on its gable (gable), and a shop's front: its name and second line, fascia paint (bg) and letters (fg), the room behind the glass (room), a blind (awning: its colour), a hanging board (hang), the pawnbroker's three balls (balls), a to let board (tolet), open late so lit by night (late), and lettering on the plate glass (glass, three lines). A plot with no row takes its name and trade from the map and its paints by its id.",
  "rules": [
   {
    "id": "prop_edge_clear_m",
@@ -1612,6 +1612,333 @@
      "far": 0.08
     }
    ]
+  }
+ ],
+ "fronts": [
+  {
+   "id": "qs_mickeys",
+   "wall": "brick_red",
+   "stone": "#d8d2c0",
+   "kinds": [
+    2,
+    5
+   ],
+   "gable": [
+    "MICKEY'S",
+    "RADIO CARS",
+    "960 418"
+   ],
+   "shop": {
+    "name": "MICKEY'S",
+    "sub": "RADIO CARS  ·  960 418",
+    "bg": "#551d22",
+    "fg": "#e8c46a",
+    "room": "office",
+    "hang": "CARS",
+    "late": true,
+    "glass": [
+     "MICKEY'S",
+     "RADIO CARS",
+     "960 418"
+    ]
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_laveracks",
+   "smoke": true,
+   "wall": "render",
+   "wcol": "#d5cfbd",
+   "stone": "#e6e1d2",
+   "kinds": [
+    1,
+    3
+   ],
+   "shop": {
+    "name": "LAVERACK'S",
+    "sub": "WET FISH  ·  SMOKED ON THE QUAY",
+    "bg": "#1c5562",
+    "fg": "#f1ead2",
+    "awning": "#2b5c86",
+    "room": "fish"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_ritas",
+   "wall": "brick_red",
+   "stone": "#1d1f22",
+   "kinds": [
+    4,
+    1
+   ],
+   "shop": {
+    "name": "RITA'S",
+    "sub": "PAWNBROKER  ·  JEWELLERY BOUGHT",
+    "bg": "#1b2140",
+    "fg": "#e3bf58",
+    "balls": true,
+    "room": "pawn"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_empty_unit",
+   "wall": "brick_red",
+   "stone": "#b9b3a0",
+   "kinds": [
+    8,
+    0
+   ],
+   "shop": {
+    "name": "",
+    "sub": "",
+    "bg": "#6a6558",
+    "fg": "#3a352c",
+    "room": "empty",
+    "tolet": true
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_launderette",
+   "wall": "pebble",
+   "wcol": "#cdc6b2",
+   "stone": "#e6e1d2",
+   "kinds": [
+    1,
+    6
+   ],
+   "shop": {
+    "name": "WASHETERIA",
+    "sub": "SELF SERVICE LAUNDERETTE",
+    "bg": "#e1dbc6",
+    "fg": "#1f4a6b",
+    "room": "wash",
+    "late": true
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_grocer",
+   "smoke": true,
+   "wall": "brick_red",
+   "stone": "#d8d2c0",
+   "kinds": [
+    3,
+    2
+   ],
+   "shop": {
+    "name": "HOOK STORES",
+    "sub": "GROCER  ·  PROVISIONS",
+    "bg": "#243d2d",
+    "fg": "#efe6c8",
+    "room": "grocer"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_chandler",
+   "wall": "brick_buff",
+   "stone": "#8f8a7c",
+   "kinds": [
+    0,
+    5
+   ],
+   "shop": {
+    "name": "CHANDLERY",
+    "sub": "ROPE  ·  LAMPS  ·  SHIPS' STORES",
+    "bg": "#272c30",
+    "fg": "#d9cfae",
+    "room": "rope"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_ada",
+   "smoke": true,
+   "wall": "brick_red",
+   "door": "#27402f",
+   "stone": "#e6e1d2",
+   "kinds": [
+    1,
+    1
+   ],
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_cottage_4",
+   "wall": "render",
+   "wcol": "#c9c3b0",
+   "door": "#5a1f1a",
+   "stone": "#2a2c2e",
+   "kinds": [
+    3,
+    2
+   ],
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_cottage_6",
+   "smoke": true,
+   "wall": "brick_brown",
+   "door": "#1d2a5c",
+   "stone": "#d8d2c0",
+   "kinds": [
+    4,
+    7
+   ],
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_pearts",
+   "wall": "brick_brown",
+   "shop": {
+    "name": "PEART'S",
+    "sub": "NEWSAGENT  ·  TOBACCONIST",
+    "bg": "#721a1a",
+    "fg": "#f4ecd2",
+    "room": "news"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_ironmonger",
+   "wall": "brick_red",
+   "shop": {
+    "name": "IRONMONGER",
+    "sub": "KEYS CUT  ·  TOOLS  ·  PARAFFIN",
+    "bg": "#292927",
+    "fg": "#e6dcc0",
+    "room": "tools"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_copper_kettle",
+   "smoke": true,
+   "wall": "render",
+   "wcol": "#e0dac8",
+   "shop": {
+    "name": "THE COPPER KETTLE",
+    "sub": "TEAS  ·  LUNCHEONS",
+    "bg": "#6a4a1a",
+    "fg": "#f4ecd2",
+    "room": "tea"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "qs_corner_store",
+   "wall": "brick_dark",
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_smokehouse",
+   "wall": "brick_dark",
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_snooker",
+   "wall": "brick_brown",
+   "board": "SNOOKER HALL  ·  UPSTAIRS",
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_regent",
+   "wall": "render",
+   "wcol": "#d8d0bc",
+   "board": "REGENT HOUSE",
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_caff",
+   "wall": "brick_red",
+   "shop": {
+    "name": "RINALDI'S",
+    "sub": "BREAKFASTS  ·  DINNERS  ·  TEAS",
+    "bg": "#7a1f1c",
+    "fg": "#f4ecd2",
+    "room": "tea"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_metcalfes",
+   "smoke": true,
+   "wall": "render",
+   "wcol": "#d9d4c6",
+   "shop": {
+    "name": "METCALFE'S",
+    "sub": "COINS  ·  MEDALS",
+    "bg": "#30343a",
+    "fg": "#d9cfae",
+    "room": "pawn"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_secondhand",
+   "wall": "brick_brown",
+   "shop": {
+    "name": "SECOND HAND",
+    "sub": "RADIOS  ·  COATS  ·  BOUGHT AND SOLD",
+    "bg": "#2f5a3c",
+    "fg": "#efe6c8",
+    "room": "pawn"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_chandler_store",
+   "wall": "brick_red",
+   "board": "CHANDLER'S STORE",
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_ships_stores",
+   "wall": "brick_buff",
+   "shop": {
+    "name": "SHIP'S STORES",
+    "sub": "",
+    "bg": "#3a3d3b",
+    "fg": "#a9a48f",
+    "room": "shut"
+   },
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "quay_boxing",
+   "wall": "brick_brown",
+   "board": "BOXING CLUB",
+   "src": "F01 60c-fronts.js FRONTS (his pick of 14 Dec 13:39, carried into the game by LOOK-1); names are data/map.json's own"
+  },
+  {
+   "id": "bp_chippy",
+   "wall": "render",
+   "wcol": "#d6d0be",
+   "shop": {
+    "name": "DOBSON'S",
+    "sub": "FISH AND CHIPS",
+    "bg": "#1f3f6b",
+    "fg": "#f1ead2",
+    "room": "tea",
+    "late": true
+   },
+   "src": "LOOK-1: the chip shop of data/map.json (bp_chippy, Dobson's), lettered with its name and trade and open late; the paints are the builder's first value"
+  },
+  {
+   "id": "nr_wayne",
+   "wall": "brick_brown",
+   "shop": {
+    "name": "HARRISON'S",
+    "sub": "PAWNBROKER",
+    "bg": "#2a2420",
+    "fg": "#d9b65a",
+    "balls": true,
+    "room": "pawn"
+   },
+   "src": "LOOK-1: Wayne Harrison's pawn of data/map.json (nr_wayne: three brass balls), lettered with its name and trade; the paints are the builder's first value"
   }
  ]
 }

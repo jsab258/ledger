@@ -19,12 +19,12 @@ import { soundShown } from './game/feel.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
-import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx, holdScale } from './render/effects.js';
+import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx, holdScale, wetLook, wetState } from './render/effects.js';
 import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut } from './render/look.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
-import { surfacesWithout } from './render/grime.js';
+import { surfacesWithout, surfaces } from './render/grime.js';
 import { carList } from './render/towncars.js';
 import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
@@ -496,6 +496,60 @@ async function boot() {
     const w = { ...setWeatherTo(o) };
     lookCut(); // the light was set, not played: the eye opens settled on it (look.js, B-152)
     return w;
+  };
+  // LOOK-1 (C6, test/oracles/C6/README.md): the wet state as plain data, and its switches, applied from the next
+  // drawn frame and never saved. weather is a light-weather.json profile (dry_overcast, drizzle, rain), set at its
+  // own rain level; wetness the street's one wetness; puddles the standing water (a test's value, held until it is
+  // set to null: the game keeps none of its own yet, look.puddle_from_wet); brightSpell lights a spell by day;
+  // view draws the applied wetness ('wetness'), where the key reaches ('sunlit') or the picture (null).
+  // materials: every lit material the scene draws now, by its three.js uuid; one under the patch (grime.js) with its
+  // row and the wetness applied to it, any other (people, the old far town) with no row.
+  hook.wet = (o) => {
+    const w = G.weather;
+    if (o && typeof o === 'object') {
+      const set = {};
+      if (typeof o.weather === 'string') {
+        const kind = o.weather === 'dry_overcast' ? 'dry' : o.weather;
+        if (RULES.weather[kind]) Object.assign(set, { kind, rain: RULES.weather[kind].rain, mist: RULES.weather[kind].mist });
+      }
+      if (Number.isFinite(o.wetness)) set.wet = o.wetness;
+      const spell = 'brightSpell' in o ? o.brightSpell === true : w.bright === true && w.brightUntil > G.t;
+      if (Object.keys(set).length || 'brightSpell' in o) {
+        setWeatherTo({ ...set, bright: spell, brightUntil: spell ? (w.bright === true && w.brightUntil > G.t ? w.brightUntil : G.t + 180) : null });
+        lookCut();
+      }
+      if ('puddles' in o) wetLook.puddles = Number.isFinite(o.puddles) ? Math.max(0, Math.min(1, o.puddles)) : null;
+      if ('view' in o) wetLook.view = o.view === 'wetness' || o.view === 'sunlit' ? o.view : null;
+    }
+    const now = wetState(),
+      seen = new Map(),
+      patched = new Set(surfaces());
+    gfx().scene.traverseVisible((m) => {
+      if (!m.isMesh) return;
+      for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+        if (!mat || seen.has(mat.uuid) || !(mat.isMeshStandardMaterial || mat.isMeshLambertMaterial || mat.isMeshPhongMaterial)) continue;
+        const u = mat.userData || {},
+          under = patched.has(mat);
+        seen.set(mat.uuid, {
+          uuid: mat.uuid,
+          name: under ? u.row : mat.name || 'unnamed',
+          kind: under ? u.wetKind : 'default',
+          outdoor: under ? !!u.outdoor : true,
+          wetRow: under && u.wetRow ? [...u.wetRow] : null,
+          wetness: under && u.outdoor && !fx.inside ? now.wetness : 0,
+        });
+      }
+    });
+    return {
+      weather: w.kind === 'drizzle' || w.kind === 'rain' ? w.kind : 'dry_overcast',
+      wetness: now.wetness,
+      puddles: now.puddles,
+      rainLevel: w.rain,
+      brightSpell: w.bright === true && w.brightUntil > G.t,
+      coat: 0,
+      materials: [...seen.values()],
+      sheltered: mapTown.sheltered.map((b) => ({ id: b.id, kind: b.kind, min: [...b.min], max: [...b.max] })),
+    };
   };
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
@@ -1459,12 +1513,26 @@ function fixedStep() {
 // count of real seconds (his clock: 120 real seconds a game hour), so the same steps draw the same picture on any
 // machine and at any frame rate. The title, where no game time passes, keeps the frame's.
 const pictureTime = () => (stepped && G.story.phase !== 'title' ? G.t * TICKS_PER_GAME_MINUTE * STEP_SECONDS : time);
+// LOOK-1 (the fault of 15 Dec): whose turn it was when the picture was last drawn. On the stepped clock the frames
+// rest, and the picture was drawn after the steps only when the look's own measure was due; so when control came
+// back after New game (the ferry shot over, Frank the player's) the page still showed the shot's last picture. Now
+// the picture is drawn at once whenever control has changed hands since it was last drawn, so the first frame of
+// play shows Frank where he stands, on the landing.
+const turnNow = () => G.story.phase + '|' + (ui.shot ? 'shot' : '') + '|' + (ui.inScene ? 'scene' : '') + '|' + (ui.modal || '') + '|' + (G.paused ? 'paused' : '');
+let turnDrawn = '';
 function lookAfterSteps() {
-  if (!stepped || window.LEDGER_NORENDER || G.story.phase !== 'play' || !lookStepDue()) return;
+  if (!stepped || window.LEDGER_NORENDER || G.story.phase !== 'play') return;
   const draw = () => {
     syncActors(0, camera);
     frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
+    turnDrawn = turnNow();
   };
+  if (turnNow() !== turnDrawn) {
+    draw();
+    stepsSinceDraw = 0;
+    lastDrawEnd = performance.now();
+  }
+  if (!lookStepDue()) return;
   if (lookMeasureFrame(draw)) draw();
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
@@ -1722,6 +1790,7 @@ function loop(now) {
   // On the stepped clock most frames rest, so the time since the last frame says nothing of what a drawn frame
   // costs: the picture's own resolution rule is given the last drawn frame's true cost instead.
   frame(dt, time, stepped && drawCostS > 0 ? drawCostS : undefined);
+  turnDrawn = turnNow();
   stepsSinceDraw = 0;
   lastDrew = true;
   lastDrawEnd = performance.now();

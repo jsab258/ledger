@@ -36,6 +36,14 @@ export const lookPaint = (name) => PAINT_ROWS.get(name) || null;
 // puddles, the puddles' share); null for a material that does not lie open to the rain.
 const WET_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.wet)).map((m) => [m.id, m.wet]));
 export const lookWet = (name) => WET_ROWS.get(name) || null;
+// LOOK-1 (5.12.1): a material's wet row, 5.12.1's four numbers (darkening, roughness multiplier when wet, wetness on
+// upright faces, rain beads); the row called default where the data names none for it. And a ground kind's two rows
+// (dry roughness, wet roughness, wet share of dry colour, how deep its hollows run; grit in the normal, crown
+// drying, the plane's lift for the mirror, how much the kerb's gutter fills); null for a material that is not ground.
+const ROWS4 = new Map(JSON.parse(LOOK_TEXT).materials.map((m) => [m.id, m]));
+export const lookWetRow = (name) => (ROWS4.get(name) && ROWS4.get(name).wet_row) || ROWS4.get('default').wet_row;
+export const lookGround = (name) => (ROWS4.get(name) && ROWS4.get(name).ground ? { a: ROWS4.get(name).ground, b: ROWS4.get(name).ground2 } : null);
+export const lookFinish = (name) => (ROWS4.get(name) && ROWS4.get(name).finish) || ROWS4.get('default').finish;
 const CURVES = LW.elevation_keys.curves;
 const GRADE = LW.colour_grade;
 const RAD = Math.PI / 180;
