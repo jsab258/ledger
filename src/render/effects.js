@@ -9,6 +9,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { BloomChain } from './bloom.js';
 import { ContactShadow } from './contact.js';
+import { AirLight, AIR_LAMPS } from './airlight.js';
 import { MotionBlur, DepthNote } from './motion.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
@@ -48,7 +49,7 @@ let renderer,
   skyEnvQuad = null,
   skyEnvKey = '',
   pmrem = null,
-  air = null; // the light in the air (LOOK-1): the sun's shafts in a spell, the lamps' cones by night
+  airPass = null; // the light in the air (LOOK-1): the sun's shafts in a spell, the lamps' cones by night
 // C5b (5.12.4, 5.12.7; B-165): the most streaks a preset draws is the part's 9,000 times the preset's rain density
 // (data/look.json look.rain_streaks, its last number, and look.rain_density)
 const RAIN = lookNum('look.rain_streaks'),
@@ -104,7 +105,9 @@ const SHADOW_BOX = lookNum('look.shadow_box'),
   NIGHT_LAMPS = lookNum('look.night_lamps'),
   ROOM_GLOW = lookNum('look.room_glow'),
   SKY_ENV = lookNum('look.sky_env'),
-  DECK = lookNum('look.grey_deck');
+  DECK = lookNum('look.grey_deck'),
+  AIR_LIGHT = lookNum('look.air_light'),
+  LAMP_MAP = lookNum('look.lamp_map');
 const RAD = Math.PI / 180;
 const sunDir = new THREE.Vector3(),
   eyeAt = new THREE.Vector3(),
@@ -122,7 +125,7 @@ const SKY_F = `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform
       void main(){ vec3 d = normalize(vD); d.y *= uFlip; float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
         vec2 q = d.xz / (h + 0.2) * vec2(0.62, 0.8) + vec2(3.1, 7.7);                                      // a flat ceiling, so it crowds toward the horizon
         float warp = fb(q * 0.45 + 4.0).b; vec2 qq = q + (warp - 0.5) * 1.3;
-        float dens = fb(qq).r, big = fb(q * 0.2 + 9.0).g, body = dens * 0.72 + big * 0.36;
+        float dens = clamp((fb(qq).r * 0.62 + fb(qq * 2.07 + 13.0).g * 0.25 + fb(qq * 4.3 + 31.0).b * 0.13 - 0.5) * 1.45 + 0.5, 0.0, 1.0), big = fb(q * 0.2 + 9.0).g, body = dens * 0.72 + big * 0.36;
         {
           // the grey deck: bellies, thin places, the key's place behind it, rain hanging low
           vec2 kd = normalize(uKeyDir.xz + vec2(1e-5)); float relief = clamp((dens - fb(qq + kd * 0.2).r) * 4.0 + 0.5, 0.0, 1.0);
@@ -519,7 +522,7 @@ export function resize(rebuild) {
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
     const held = { depth: null };
-    if (blurOn) composer.addPass(new DepthNote(held));
+    if (blurOn || fx.Q.contact) composer.addPass(new DepthNote(held));
     // the camera the scene was truly drawn through (a test's fixed view hands the renderer its own lens), noted as
     // the scene is drawn, so the contact shadow rebuilds places with the picture's own lens and the blur follows
     // the picture's own turn; the mirror's drawing is not it
@@ -530,6 +533,10 @@ export function resize(rebuild) {
     // after the measure: the contact shadow fades by the exposed picture, and eye adaptation must not chase it
     contact = fx.Q.contact ? new ContactShadow(drawnCam, LOOK.contact) : null;
     if (contact) composer.addPass(contact);
+    // LOOK-1 (5.12.6, 5.12.8): the light in the air, after the contact shadow and ahead of the blur and bloom
+    // (airlight.js); with the contact shadow it is off on the low preset, which draws no depth picture
+    airPass = fx.Q.contact ? new AirLight(drawnCam, held, AIR_LIGHT) : null;
+    if (airPass) composer.addPass(airPass);
     // the camera's own blur, after the measure and the contact shadow, in high range ahead of bloom (motion.js)
     motion = blurOn ? new MotionBlur(drawnCam, LOOK.motion, held) : null;
     if (motion) composer.addPass(motion);
@@ -730,6 +737,7 @@ function renderReflection() {
   if (!mirrorRoot || mirrorRoot.parent !== scene) mirrorRoot = scene.children.find((o) => o.name === 'map town') || null;
   if (mirrorRoot)
     mirrorRoot.traverseVisible((o) => {
+      if (o.userData.noMirror) return hide(o); // LOOK-1: the props and the rooms behind glass are left out (maptown.js)
       const m = o.isMesh ? (Array.isArray(o.material) ? o.material[0] : o.material) : null;
       if (m && m.userData && (m.userData.ground || m.userData.kind === 'water')) hide(o);
     });
@@ -1000,6 +1008,47 @@ export function frame(dt, t, cost) {
           U.uSheltHi.value[i].set(1e6, 1e6, 1e6);
         }
       }
+    }
+  }
+  // the lanterns nearest the eye, for the wet ground's sheen (grime.js GLINTS) and the light in the air
+  if (!ins && s.on > 0.02 && mapTown.lamps.length) {
+    const LS = mapTown.lamps,
+      hgt = LAMP_MAP[1];
+    if (!LS.sorted) LS.sorted = LS.slice();
+    LS.sorted.sort((p, q) => (p.x - eyeAt.x) ** 2 + (-p.y - eyeAt.z) ** 2 - ((q.x - eyeAt.x) ** 2 + (-q.y - eyeAt.z) ** 2));
+    for (let i = 0; i < 6; i++) {
+      const lp = LS.sorted[i];
+      if (lp) U.uGlintP.value[i].set(lp.x, lp.z, -lp.y, 1);
+      else U.uGlintP.value[i].set(0, -1e4, 0, 0);
+    }
+    U.uGlintCol.value.set(U.uSodium.value.r, U.uSodium.value.g, U.uSodium.value.b).multiplyScalar(NIGHT_LAMPS[0] * hgt * hgt * NIGHT_LAMPS[4]);
+    U.uGlintCone.value.set(Math.cos(LAMP_MAP[2] * RAD), Math.cos(Math.min(89, LAMP_MAP[3] + 30) * RAD));
+  }
+  // the light in the air (airlight.js): the spell's shafts, the cones under the eight lanterns nearest the eye
+  if (airPass) {
+    const au = airPass.u,
+      lampsOn = !ins && s.on > 0.02 && mapTown.lamps.length > 0;
+    airPass.on = !ins && (!!spell || lampsOn);
+    au.uAir.value.x = AIR_LIGHT[0] * (1 + AIR_LIGHT[7] * w.mist + AIR_LIGHT[8] * w.rain);
+    au.uAir.value.z = spell && sun.shadow.map ? AIR_LIGHT[2] : 0;
+    au.uAir.value.w = lampsOn ? AIR_LIGHT[3] * s.on : 0;
+    if (spell && sun.shadow.map) {
+      au.tShadow.value = sun.shadow.map.depthTexture;
+      au.uShadowM.value.copy(sun.shadow.matrix);
+      au.uSunDir.value.copy(sunDir);
+      au.uSunCol.value.set(sun.color.r, sun.color.g, sun.color.b).multiplyScalar(sun.intensity);
+    }
+    if (lampsOn) {
+      const LS = mapTown.lamps;
+      for (let i = 0; i < AIR_LAMPS; i++) {
+        const lp = LS.sorted[i];
+        if (lp) au.uLamp.value[i].set(lp.x, lp.z, -lp.y, 1);
+        else au.uLamp.value[i].set(0, -1e4, 0, 0);
+      }
+      // a lantern's strength is what lays the pool's light on the ground right under it (look.night_lamps)
+      const hgt = LAMP_MAP[1];
+      au.uLampCol.value.set(U.uSodium.value.r, U.uSodium.value.g, U.uSodium.value.b).multiplyScalar(NIGHT_LAMPS[0] * hgt * hgt);
+      au.uCone.value.set(Math.cos(LAMP_MAP[2] * RAD), Math.cos((LAMP_MAP[3] + 6) * RAD));
     }
   }
   // the sky's picture for what surfaces mirror: made again when the sky has changed

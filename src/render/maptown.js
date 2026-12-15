@@ -242,7 +242,7 @@ export function buildMapTown(scene, offset, renderer) {
   const tx = (t, o = {}) => Object.assign({ map: t.map, normalMap: t.nrm }, o);
   const nscale = (m, k) => (m.normalScale.set(k, k), m);
   const kind = (m, k) => ((m.userData.kind = k), m);
-  const DRY = lookNum('look.dry_albedo'), GLOW = lookNum('look.window_glow_rgb');
+  const DRY = lookNum('look.dry_albedo'), GLOW = lookNum('look.window_glow_rgb'), NIGHT = lookNum('look.night_windows');
   const MM = (mapTown.mats = {});
   for (const k of ['red', 'brown', 'buff', 'dark']) MM['brick_' + k] = kind(nscale(std('brick', tx(T['brick_' + k])), RELIEF[1]), 'brick');
   MM.render = kind(nscale(std('render', tx(T.render)), 0.6), 'render');
@@ -268,6 +268,7 @@ export function buildMapTown(scene, offset, renderer) {
   MM.glass.userData.env = 1.5;
   MM.glasslit = std('glass', { map: sheet.tex, emissiveMap: sheet.tex, emissive: new THREE.Color(GLOW[0], GLOW[1], GLOW[2]), emissiveIntensity: 0 }, { kind: 'glass' });
   MM.glasslit.userData.env = 1.5;
+  MM.glasslit.color.setScalar(NIGHT[2]); // by day a lit room's window is as dark as its neighbours'; its light is its own by night
   // plate glass you can see through: it gives back what it mirrors and a little of what falls on it
   MM.glasst = std('glass', { fog: false }, { glass: 0.16, kind: 'glass' });
   MM.glasst.userData.env = 1.5;
@@ -349,24 +350,42 @@ export function buildMapTown(scene, offset, renderer) {
           vec2 wG = vec2(wH(wx2 + vec2(0.05, 0.0), f1, f2, f3) - h0, wH(wx2 + vec2(0.0, 0.05), f1, f2, f3) - h0) / 0.05 * (0.11 + 0.14 * wGust + 0.1 * uRain);
           vec3 wN = normalize(vec3(-wG.x, 1.0, wG.y)); normal = normalize((viewMatrix * vec4(wN, 0.0)).xyz); }`,
       )
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColor = vec3(0.06); material.specularColorBlended = vec3(0.06);')
+      // water gives back more of the sky the lower the eye looks along it; its chop, too small to draw far off,
+      // turns faces toward the eye, so the far harbour stands nearer the sky's own tone (look.water_far_mirror)
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  { float wf = mix(0.06, ' + lookNum('look.water_far_mirror').toFixed(3) + ', pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0)); material.specularColor = vec3(wf); material.specularColorBlended = vec3(wf); }')
       .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n  reflectedLight.directSpecular = min(reflectedLight.directSpecular * uSpecK, vec3(uGlareCap));');
   };
   M.water.customProgramCacheKey = () => 'harbour1';
   M.water.userData.sky = true; // it takes the sky's picture as what it mirrors (effects.js)
   mapTown.water = M.water;
-  // a builder's buckets as meshes of the town's materials (a bucket marked '^' is a mesh of its own)
-  const meshes = (parent, B, name) => {
+  // A builder's buckets as meshes of the town's materials (a bucket marked '^' is a mesh of its own).
+  // LOOK-1 (8.11.1, the draw calls): with `own` given, only the buckets it names stay the parent's own meshes (a
+  // plot's walls, by which the harness counts the place as drawn); every other bucket goes into one pool a
+  // material, drawn at the end as one mesh for the whole town (wider than any place, so it counts for none and no
+  // camera test reads it as a solid). A front's sashes, dressings, roof, glass and lettering cost one draw call a
+  // material for the town, not one a plot.
+  const POOL = new Map();
+  const meshes = (parent, B, name, own) => {
     const out = [];
     for (const [key, geo] of B.geometries()) {
       const base = key.split('^')[0], m = MM[base];
       if (!m) throw new Error('the map town has no material called ' + base);
+      if (own && !own(key, base)) {
+        // into the town's frame, where the parent stands turned or moved
+        parent.updateMatrix();
+        if (parent !== root) geo.applyMatrix4(parent.matrix);
+        (POOL.get(base) || POOL.set(base, []).get(base)).push(geo);
+        continue;
+      }
       const mesh = put(parent, [geo], m, name + ' ' + key);
       if (mesh) out.push(mesh);
     }
     return out;
   };
+  const WALLING = new Set(['brick_red', 'brick_brown', 'brick_buff', 'brick_dark', 'render', 'pebble']);
+  const wallsOwn = (key, base) => key === base && WALLING.has(base);
+  const noneOwn = () => false;
   // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
   const road = (id) => MAP.roads.find((r) => r.id === id);
   const QS = road('quay_street');
@@ -712,7 +731,6 @@ export function buildMapTown(scene, offset, renderer) {
     FRONTS[p.id] = F;
     return F;
   }
-  const NIGHT = lookNum('look.night_windows'); // the share of upstairs rooms lit by night: a home's, a flat's over a shop
   function building(p, site) {
     const g = new THREE.Group();
     g.name = p.id;
@@ -753,7 +771,7 @@ export function buildMapTown(scene, offset, renderer) {
     let out = null;
     const spec = { id: p.id, use: p.use, w, d, st, kind, gh, uh, du, num: p.number || (/^\d+/.exec(p.name || '') || [null])[0], real: inside, ground: groundAt, back: ds.filter((q) => q.kind === 'back').map((q) => uOf(q) + hw), litShare: kind === 'shop' ? NIGHT[1] : NIGHT[0], simple: false };
     B.at(O[0], O[1], Lv, yaw, () => L.at(O[0], O[1], Lv, yaw, () => (out = FR.terrace(B, L, spec))));
-    meshes(g, B, 'front');
+    meshes(g, B, 'front', wallsOwn);
     // its doors, each at its whitelist place: the front door's leaf is the front's own; the others are plank leaves
     for (const q of ds) {
       const big = q.kind === 'loading' || q.kind === 'garage' || q.kind === 'workshop';
@@ -969,7 +987,7 @@ export function buildMapTown(scene, offset, renderer) {
       }
       B.sfx = '';
     });
-    meshes(g, B, 'yard walls');
+    meshes(g, B, 'yard walls', noneOwn);
     for (const q of ds) plankDoor(g, q, Lv, gateW, wallH - 0.15, '#2f3a33');
     for (const rm of ROOMS.rooms.filter((q) => q.plot === p.id && Array.isArray(q.outline))) {
       if (rm.height_m > 0) {
@@ -986,7 +1004,7 @@ export function buildMapTown(scene, offset, renderer) {
           O.dirt = 0.9;
           O.at(ex + o2[0] * 0.03, ey + o2[1] * 0.03, Lv, Math.atan2(-o2[0], o2[1]) + Math.PI, () => O.at(-0.35, 0, 0, 0, () => FR.gate(O, 0.7, 1.85, '#3b3327')));
         }
-        meshes(g, O, 'outhouse ' + rm.id);
+        meshes(g, O, 'outhouse ' + rm.id, noneOwn);
       } else furnish(g, rm, Lv, true);
     }
   }
@@ -1053,7 +1071,7 @@ export function buildMapTown(scene, offset, renderer) {
       }
     }
     B.sfx = '';
-    meshes(g, B, 'landing');
+    meshes(g, B, 'landing', (key, base) => base === 'deck');
     for (const q of doorsOf.get(p.id) || []) {
       // a pair of barred iron gates, hung on their posts and standing open onto the deck
       const L = new Dresser();
@@ -1300,6 +1318,19 @@ export function buildMapTown(scene, offset, renderer) {
   });
   meshes(root, SB, 'street things');
   meshes(G, GB, 'made ground');
+  // the pooled buckets of every front, yard wall, outhouse and the landing's fittings: one mesh a material
+  {
+    const pooled = new THREE.Group();
+    pooled.name = 'fronts';
+    root.add(pooled);
+    for (const [base, list] of POOL) {
+      const mesh = put(pooled, list, MM[base], 'fronts ' + base);
+      // a room behind glass is too small a thing for the street's mirror
+      if (mesh && MM[base].userData.room) mesh.userData.noMirror = true;
+    }
+    const dressing = root.getObjectByName('street dressing');
+    if (dressing) dressing.userData.noMirror = true; // nor are the props: the mirror is read wide and dark
+  }
   // C5b (LOOK-F01-CARS): the parked cars of data/vehicles.json, each its own marked object (parkedcars.js)
   let carGlass = null;
   const carPaints = [];

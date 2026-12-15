@@ -98,7 +98,7 @@ export const TEX = {};
 export function bakeTextures() {
   if (TEX.done) return TEX;
   const S = lookNum('look.bake_px');
-  const BK = lookNum('look.brick_bake'); // tone spread, burnt header share of tone, dark stretcher share, blotch, speck
+  const BK = lookNum('look.brick_bake'); // tone spread, a burnt brick's share of its tone, dark stretcher share, blotch, speck, burnt header share, how far a brick's tone stands from the mean of its kind
   const mortar = lookNum('look.colour.mortar_bed_rgb'), red = tonesOf('brick_red'), soot = tonesOf('brick_soot'), buff = tonesOf('brick_buff');
   const dk = lookNum('look.brick_dark_share');
   const BRICKS = {
@@ -110,6 +110,8 @@ export function bakeTextures() {
   // brick in English garden wall bond (three stretcher courses, then a header course), 28 courses of 85.7 mm a tile
   for (const kind of Object.keys(BRICKS)) {
     const B = BRICKS[kind], sd = strSeed(kind) % 997, nt = B.t.length;
+    const mean = [0, 1, 2].map((q) => B.t.reduce((a, c) => a + c[q], 0) / nt);
+    B.t = B.t.map((c) => c.map((v, q) => mean[q] + (v - mean[q]) * BK[6]));
     TEX['brick_' + kind] = bake(S, S, (u, v, o) => {
       const cr = v * 28, ci = Math.floor(cr), yf = cr - ci, head = ci % 4 === 3;
       const n = head ? 20 : 10, s = u * n + (head ? 0.25 : (ci % 2) * 0.5 + (ci % 4 === 1 ? 0.25 : 0)), bi = Math.floor(s), xf = s - bi;
@@ -119,7 +121,7 @@ export function bakeTextures() {
       const bw = ((bi % n) + n) % n, hb = h3(bw, ci, sd), hb2 = h3(bw, ci, sd + 5), hb3 = h3(bw, ci, sd + 9);
       const c = B.t[Math.floor(hb * nt) % nt];
       let k = 1 - BK[0] / 2 + BK[0] * hb2;
-      if (head && hb3 < 0.55) k *= B.burn; // burnt headers
+      if (head && hb3 < BK[5]) k *= B.burn; // burnt headers
       else if (hb3 > 1 - BK[2]) k *= B.burn * 0.9; // the odd dark stretcher
       const sp = tnoise(u * 330, v * 330, 330, sd + 2), bl = tfbm(u, v, 6, sd + 3, 3);
       k *= 1 - BK[4] / 2 + BK[4] * sp;
@@ -166,19 +168,20 @@ export function bakeTextures() {
     const gr = tnoise(u * 40, v * 200, 40, 44), sp = tnoise(u * 260, v * 260, 260, 45);
     const k = 0.2 + 0.11 * hb + 0.05 * (gr - 0.5) + 0.04 * (sp - 0.5);
     let r = k * 0.98, g = k * 1.02, b = k * 1.13;
+    // blue-grey Welsh slate; the odd one a shade toward purple or green, the odd one paler
     if (hb2 > 0.8) {
-      r = k * 1.12;
+      r = k * 1.04;
       g = k * 1.0;
-      b = k * 1.14;
+      b = k * 1.13;
     } else if (hb2 < 0.12) {
-      r = k * 0.98;
-      g = k * 1.1;
-      b = k * 1.04;
+      r = k * 0.97;
+      g = k * 1.045;
+      b = k * 1.08;
     }
     if (hb3 > 0.9) {
-      r *= 1.3;
-      g *= 1.3;
-      b *= 1.28;
+      r *= 1.16;
+      g *= 1.16;
+      b *= 1.15;
     }
     const lich = sstep(0.74, 0.8, tfbm(u, v, 9, 46, 3)) * sstep(0.5, 0.8, tnoise(u * 60, v * 60, 60, 47));
     r = lerp(r, 0.46, lich * 0.55);
@@ -192,7 +195,8 @@ export function bakeTextures() {
   }, { tile: [2.4, 2.4], strength: 1.6 });
   // paving flags, three feet by two, in broken bond: the data's own greys (no pink one: JUDGING.md), dirt in the joints
   {
-    const flags = tonesOf('paving'), joint = lookNum('look.colour.paving_joint_rgb'), nf = flags.length, FB = lookNum('look.flag_bake');
+    const FB = lookNum('look.flag_bake'), joint = lookNum('look.colour.paving_joint_rgb'), raw = tonesOf('paving'), nf = raw.length;
+    const fmean = [0, 1, 2].map((q) => raw.reduce((a, c) => a + c[q], 0) / nf), flags = raw.map((c) => c.map((v, q) => fmean[q] + (v - fmean[q]) * FB[3]));
     TEX.flags = bake(S, S, (u, v, o) => {
       const cr = v * 6, ci = Math.floor(cr), yf = cr - ci, s = u * 4 + (ci % 2) * 0.5 + (ci % 3) * 0.17, bi = Math.floor(s), xf = s - bi;
       const id0 = ((bi % 4) + 4) % 4, hb = h3(id0, ci, 51), hb2 = h3(id0, ci, 52), hb3 = h3(id0, ci, 53);
@@ -220,16 +224,17 @@ export function bakeTextures() {
     const cr = v * 20, ci = Math.floor(cr), yf = cr - ci, s = u * 10 + h3(ci, 3, 61) * 3, bi = Math.floor(s), xf = s - bi;
     const wi = ((bi % 10) + 10) % 10, hb = h3(wi, ci, 62), hb2 = h3(wi, ci, 63);
     const ex = Math.min(xf, 1 - xf) * 200, ey = Math.min(yf, 1 - yf) * 100, e = Math.min(ex, ey) + (tnoise(u * 160, v * 160, 160, 64) - 0.5) * 10;
-    const sp = tnoise(u * 400, v * 400, 400, 65), k = 0.33 + 0.16 * hb + 0.1 * (sp - 0.5);
-    let r = k * 1.02, g = k, b = k * 0.97;
-    if (hb2 > 0.7) {
-      r = k * 1.06;
+    // grey granite with a little warmth, every sett its own tone; the odd one browner or bluer by a hair
+    const sp = tnoise(u * 400, v * 400, 400, 65), k = 0.35 + 0.1 * hb + 0.1 * (sp - 0.5);
+    let r = k * 1.02, g = k, b = k * 0.965;
+    if (hb2 > 0.75) {
+      r = k * 1.04;
       g = k * 1.0;
-      b = k * 0.93;
-    } else if (hb2 < 0.2) {
-      r = k * 0.94;
-      g = k * 0.99;
-      b = k * 1.05;
+      b = k * 0.945;
+    } else if (hb2 < 0.15) {
+      r = k * 0.99;
+      g = k * 1.0;
+      b = k * 1.0;
     }
     const inb = sstep(4, 12, e), dome = sstep(0, 38, e);
     o[0] = lerp(0.1, r, inb);

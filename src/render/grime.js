@@ -26,7 +26,8 @@ const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
   FOOT_RGB = lookNum('look.grime_contact_rgb'),
   PIECE_TINT = lookNum('look.grime_piece_tint'),
   SHELTER = lookNum('look.wet_shelter'),
-  LAMP_K = lookNum('look.lamp_surface');
+  LAMP_K = lookNum('look.lamp_surface'),
+  ROOM_DIM = lookNum('look.room_glow')[4];
 const frac = (v) => v - Math.floor(v);
 
 // One piece, before it is merged with others: its foot (its lowest point), its own tint (from where it stands, so
@@ -113,6 +114,7 @@ const BEADS = `{ float qd = length(cameraPosition - vGp); float qb = uWetP.w * q
 // ground: a height of hollows says where water stands; from dry through damp, soaked and a film to a mirror, each
 // step smoother and darker (the ladder), with rain rings in it
 const GROUND_PARS = `uniform sampler2D tRefl; uniform vec2 uReflPx; uniform float uReflOn; uniform float uReflY; uniform vec4 uMirK;
+uniform vec4 uGlintP[6]; uniform vec3 uGlintCol; uniform vec2 uGlintCone;
 uniform vec4 uGnd;   // dry roughness, wet roughness, wet share of dry colour, how deep the hollows run
 uniform vec4 uGnd2;  // grit in the normal, crown drying, plane lift for the mirror, how much the kerb gutter fills
 float gRough, gPud, gSoak, gFilm, gDist; vec2 gN;
@@ -138,7 +140,7 @@ const GROUND_A = `vec2 gx = vec2(vGp.x, -vGp.z); gDist = length(cameraPosition -
   float gHol = gMac2 * 0.55 + qn(gx * 0.47 + 9.0) * 0.3 + qn2(gx * 1.9) * 0.15;
   float gLvl = uPuddle * uGnd.w + vGr.w * uGnd2.w * (0.35 + 0.65 * uPuddle);
   float depth = gLvl - gHol + (gFine - 0.5) * 0.05 + (gGrain - 0.5) * 0.02;
-  float flatK = smoothstep(0.985, 0.999, normalize(vGn).y);
+  float flatK = smoothstep(0.985, 0.999, abs(normalize(vGn).y)); // level ground, whichever way its faces were wound
   gPud = smoothstep(0.0, 0.03, depth) * flatK * step(0.001, uPuddle) * gOpen;
   float deep = smoothstep(0.0, 0.2, depth);
   gSoak = smoothstep(-0.07 - 0.1 * gMac, 0.0, depth) * flatK * step(0.001, uPuddle) * gOpen;
@@ -176,14 +178,25 @@ const GROUND_REFL = `{
     ruv += clamp(vec2(dot(gWn, cameraRight()), dot(gWn.xz, normalize(-gV.xz + vec2(1e-5)))) * dk, vec2(-0.12), vec2(0.12));
     float r = material.roughness, graz = pow(1.0 - clamp(gV.y, 0.0, 1.0), 5.0);
     float lodP = clamp(r * 9.5 - 0.45, 0.0, 6.5) + 0.6, lodD = clamp(2.6 + r * 6.5 - 3.4 * graz, 1.6, 7.5);
-    float lod = mix(mix(lodD, min(lodD, 2.2 + r * 5.0), gSoak), lodP, gPud) + uMirK.y;
+    float lod = mix(mix(lodD, min(lodD, 2.2 + r * 5.0), gSoak), lodP, gPud);
     vec2 st = vec2(0.0, r * 0.11 + (1.0 - gPud) * 0.04), lo = vec2(0.002), hi = vec2(0.998);
     vec3 pr = textureLod(tRefl, clamp(ruv, lo, hi), lod).rgb * 0.5 + textureLod(tRefl, clamp(ruv + st, lo, hi), lod + 0.6).rgb * 0.25 + textureLod(tRefl, clamp(ruv - st * 0.6, lo, hi), lod + 0.6).rgb * 0.25;
     pr = min(pr, vec3(uMirK.z));
     float lvl = 1.0 - smoothstep(0.18, 0.5, abs(vGp.y - uReflY - uGnd2.z));
-    float pw = mix(1.0 - smoothstep(0.5, 0.9, r), 1.0, max(gPud, gSoak)) * uReflOn * lvl;
-    radiance = mix(radiance, pr, pw);
+    // wet road metal between the puddles gives the street back broken by its own grain and by a share; standing
+    // water gives it back whole
+    float still = max(gPud, gSoak);
+    pr *= mix(0.55 + 0.9 * gGrain, 1.0, still);
+    float pw = mix((1.0 - smoothstep(0.5, 0.9, r)) * uMirK.y, 1.0, still) * uReflOn * lvl;
+    radiance = mix(radiance * mix(uMirK.y, 1.0, still), pr, pw);
   }`;
+// the nearest lanterns' own light on the ground's sheen by night (5.12.8: wet ground holds the lamps' reflections):
+// each lantern a point at its height, its highlight three's own (so on a wet road it draws out toward the eye)
+const GLINTS = `  if (uTownLampOn.x > 0.01) { PhysicalMaterial gm = material; gm.roughness = max(material.roughness, 0.13);
+    for (int i = 0; i < 6; i++) { vec3 lw = uGlintP[i].xyz - vGp; float d2 = dot(lw, lw), di = inversesqrt(d2 + 1e-4);
+      float cone = smoothstep(uGlintCone.y, uGlintCone.x, lw.y * di) * uGlintP[i].w;
+      if (cone > 0.001) { vec3 lv = normalize(mat3(viewMatrix) * lw);
+        reflectedLight.directSpecular += uGlintCol * (uTownLampOn.x * cone * saturate(dot(geometryNormal, lv)) / (d2 + 0.4)) * BRDF_GGX(lv, geometryViewDir, geometryNormal, gm); } } }`;
 const CAM_RIGHT = 'vec3 cameraRight(){ return normalize(vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0])); }';
 // the views (LEDGER.wet({ view })): 1 the wetness applied at the pixel, as an untoned grey; 2 white where the sun
 // reaches the surface directly, black where it does not
@@ -197,7 +210,7 @@ const VIEW_F = `if (uView > 0.5) { float qv = qWetOut;
 
 const ALL = []; // every patched material, for the look's switches and the wet read
 export const surfaces = () => ALL;
-const SHARED = ['uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
+const SHARED = ['uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
 
 // A material with its rows (by name; the default rows where the data names none for it). o: ground (a ground kind:
 // the row's ground numbers), glass (a see-through pane: its share), room (a room behind glass: lit by its own light,
@@ -245,7 +258,7 @@ export function grimed(mat, name = 'default', o = {}) {
           '#include <normal_fragment_maps>',
           '#include <normal_fragment_maps>\n  { vec3 gW = inverseTransformDirection(normal, viewMatrix); float gk = 1.0 - max(gPud, gFilm * 0.75); gW = normalize(vec3(gW.x * gk * uGnd2.x - gN.x, gW.y, gW.z * gk * uGnd2.x + gN.y)); gW = normalize(mix(gW, vec3(-gN.x, 1.0, gN.y), gPud)); normal = normalize((viewMatrix * vec4(gW, 0.0)).xyz); }',
         )
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(0.06), max(gPud, gSoak * 0.5)); material.specularColorBlended = mix(material.specularColor, diffuseColor.rgb, metalnessFactor);')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(uMirK.w), max(gPud, gSoak * 0.5)); material.specularColorBlended = mix(material.specularColor, diffuseColor.rgb, metalnessFactor);')
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);\n' + GROUND_REFL);
     } else {
       f = f
@@ -253,13 +266,14 @@ export function grimed(mat, name = 'default', o = {}) {
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + SURF_R + (wet[3] > 0 ? '\n' + BEADS : ''))
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n  iblIrradiance = vec3(0.0);');
       // a room behind glass takes no sky light of its own account: it carries its own light (look.room_glow)
-      if (o.room) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * uRoomK * (1.0 - uInside);');
+      // (seen from the street it stands in the building's own shade: uRoomDim of the light out of doors)
+      if (o.room) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * uRoomK * (1.0 - uInside);\n  diffuseColor.rgb *= mix(' + ROOM_DIM.toFixed(3) + ', 1.0, uInside);');
       if (o.glass) f = f.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor = vec4(totalSpecular + totalEmissiveRadiance + totalDiffuse * ' + (o.glass * 0.22).toFixed(3) + ', ' + o.glass.toFixed(3) + ');');
     }
     // the lamps' light by night on what the surface gives back, and the key's own highlight by its share
     f = f.replace(
       '#include <lights_fragment_end>',
-      '#include <lights_fragment_end>\n  reflectedLight.directSpecular *= uSpecK;\n  reflectedLight.directDiffuse += material.diffuseContribution * RECIPROCAL_PI * qLamp(vec3(vGp.x, qY(), vGp.z), normalize(vGn) * vec3(1.0, uMirrorCut.x > 0.5 ? -1.0 : 1.0, 1.0));',
+      '#include <lights_fragment_end>\n  reflectedLight.directSpecular *= uSpecK;\n  reflectedLight.directDiffuse += material.diffuseContribution * RECIPROCAL_PI * qLamp(vec3(vGp.x, qY(), vGp.z), ' + (gnd ? 'vec3(0.0, 1.0, 0.0)' : 'normalize(vGn) * vec3(1.0, uMirrorCut.x > 0.5 ? -1.0 : 1.0, 1.0)') + ');' + (gnd ? '\n' + GLINTS : ''),
     );
     sh.fragmentShader = f.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  ' + VIEW_F);
   };

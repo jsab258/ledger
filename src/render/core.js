@@ -44,6 +44,10 @@ export const U = {
   tRand: { value: null },
   uSpecK: { value: 0 },
   uView: { value: 0 },
+  // the six lanterns nearest the eye (their places and strengths), their light and their cone, for the wet ground's sheen
+  uGlintP: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, -1e4, 0, 0)) },
+  uGlintCol: { value: new THREE.Vector3() },
+  uGlintCone: { value: new THREE.Vector2(0.9, 0.6) },
   uTownLamp: { value: null },
   uTownLampBox: { value: new THREE.Vector4(0, 0, 1, 1) },
   uTownLampOn: { value: new THREE.Vector4(0, 0, 0, 0) },

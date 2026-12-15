@@ -769,13 +769,13 @@
   {
    "id": "look.spell_bank",
    "value": [
-    0.25,
+    0.7,
     0.8,
     0.2,
     0.75
    ],
-   "unit": "",
-   "src": "builder's first values (C5b, LOOK-F01-POST): the departing rain's bank in a bright spell's sky (F01 HANDOFF.md: the rain going off as a dark bank on the far side). In order: how dark it stands as a share of F01's own bank (1 leaves F01's); the two edges of its arc, as the share of the way round toward the sun where it ends and where it is whole (F01's bank thinned by a power of the same share and left clear sky showing through it at the horizon); and how much of its darkness the harbour and the wet ground mirror away from the sun. Set so the sunlit street and what lies beyond stand light against it (C5b-O5)"
+   "unit": "share",
+   "src": "builder's first values (C5b, LOOK-F01-POST), eased by LOOK-1: the departing rain's bank in a bright spell's sky (F01 HANDOFF.md: the rain going off as a dark bank on the far side). In order: how dark it stands as a share of F01's own bank (1 leaves F01's; C5b drew it at 0.25, which left the wet street nothing light to mirror on that side: LOOK-1 by eye beside F01's bright frames); the two edges of its arc, as the share of the way round toward the sun where it ends and where it is whole; and how much of its darkness the harbour and the wet ground mirror away from the sun"
   },
   {
    "id": "look.wet_grazing",
@@ -943,14 +943,16 @@
   {
    "id": "look.brick_bake",
    "value": [
-    0.26,
-    0.72,
-    0.07,
+    0.18,
+    0.8,
+    0.04,
     0.2,
-    0.2
+    0.2,
+    0.35,
+    0.8
    ],
-   "unit": "",
-   "src": "LOOK-1 (F01 40-textures.js BRICKS and its brick bake): a brick's own spread about its tone, a burnt header's share of its tone, the share of stretchers fired dark, the wide blotch, the fine speck"
+   "unit": "share",
+   "src": "LOOK-1 (F01 40-textures.js BRICKS and its brick bake, quietened by eye beside the Hook sheet: F01's own mix read as a salt and pepper of dark bricks in the game's light): a brick's own spread about its tone; a burnt brick's share of its tone; the share of stretchers fired dark; the wide blotch; the fine speck; the share of headers burnt; how far a brick's tone stands from the mean of its kind (1 the sheet's tones as measured)"
   },
   {
    "id": "look.colour.mortar_bed_rgb",
@@ -974,12 +976,13 @@
   {
    "id": "look.flag_bake",
    "value": [
-    0.24,
+    0.1,
     0.16,
-    0.18
+    0.18,
+    0.55
    ],
-   "unit": "",
-   "src": "LOOK-1 (F01 40-textures.js flags): a flag's own spread about its tone, its aggregate's, its mottle's; no pink flag is drawn (F01 JUDGING.md: pink and orange patchwork)"
+   "unit": "share",
+   "src": "LOOK-1 (F01 40-textures.js flags): a flag's own spread about its tone, its aggregate's, its mottle's, and how far a flag's tone stands from the mean of the data's four (1 the tones as measured; lower, a quieter pavement). No pink flag is drawn (F01 JUDGING.md: pink and orange patchwork); the first pass at F01's own spread read as a chequerboard"
   },
   {
    "id": "look.dry_albedo",
@@ -1003,23 +1006,23 @@
    "id": "look.lamp_surface",
    "value": [
     0.6,
-    3.4,
-    5.0,
-    0.3
+    5.5,
+    9.0,
+    0.45
    ],
-   "unit": "",
-   "src": "LOOK-1 (5.12.8, 5.4.2): how a surface reads the map of lamp pools: how far out from a wall it reads (m), the heights over the ground between which a lamp's light on a wall dies (the lantern hangs at 4.83 m: light-weather.json lamp), and an upright face's share of a level one's; builder's first values"
+   "unit": "m, m, m, share",
+   "src": "LOOK-1 (5.12.8, 5.4.2): how a surface reads the map of lamp pools: how far out from a wall it reads (m), the heights over the ground between which a lamp's light on a wall dies (the lantern hangs at 4.83 m and lights the fronts above itself too), and an upright face's share of a level one's; builder's first values by eye"
   },
   {
    "id": "look.mirror_read",
    "value": [
     0.35,
-    0,
+    0.6,
     48,
-    0
+    0.1
    ],
-   "unit": "",
-   "src": "5.12.3 (note values by way of F01 50-materials.js GLSL_GROUND_REFL): how far a tilted water face pushes the mirror's read, a mip bias, the reflected colour's clamp (48)"
+   "unit": "share, share, scene units, share",
+   "src": "5.12.3 (note values by way of F01 50-materials.js GLSL_GROUND_REFL): how far a tilted water face pushes the mirror's read; the share of the street's mirror that wet road metal between the puddles gives back (standing water gives it whole, so puddles stand out as water: LOOK-1 by eye beside F01's bright frames); the reflected colour's clamp (48); and the share of what stands over it that standing water gives back looking straight down (F01's 0.06 raised to 0.1 so puddles read as water from a high camera too: the yard keyframe)"
   },
   {
    "id": "look.shadow_box",
@@ -1057,12 +1060,12 @@
    "value": [
     200,
     25,
-    0.42,
-    1.2,
+    0.5,
+    1.5,
     0.5
    ],
-   "unit": "",
-   "src": "light-weather.json elevation_keys.fixed_key_light (the grey day's soft key from one fixed direction: azimuth 200, elevation 25) and F01 70-render.js LOOKS.grey (a faint key under a full deck, no highlight of its own): bearing, elevation, the key's share of the game's key, the sky light's gain that keeps the day's level, how deep its shadow may go"
+   "unit": "deg, deg, share, x, share",
+   "src": "light-weather.json elevation_keys.fixed_key_light (the grey day's soft key from one fixed direction: azimuth 200, elevation 25) and F01 70-render.js LOOKS.grey (a faint key under a full deck, no highlight of its own): bearing, elevation, the key's share of the game's key, the sky light's gain that keeps the day's level (the eye's own adaptation stood at its limit on the first pass, the street reading dim beside F01's grey frames), how deep its shadow may go"
   },
   {
    "id": "look.kerb_stone",
@@ -1079,23 +1082,24 @@
     1,
     0.6,
     0.5,
-    0.2,
     0.3,
-    0.2,
+    0.45,
+    0.35,
     0.5,
     0.25
    ],
    "unit": "share",
-   "src": "LOOK-1 (F01 60a-ground.js aux): how readily water stands at a ground vertex, baked into the ground (0 never, 1 the channel at the kerb). In order: the carriageway's channel at the kerb; the channel's inner edge; a foot way's edge; a foot way's middle; a pavement by its kerb; a pavement's back and the open land; a yard; the landing's deck. Builder's first values from F01's, by eye beside F01's bright frames"
+   "src": "LOOK-1 (F01 60a-ground.js aux): how readily water stands at a ground vertex, baked into the ground (0 never, 1 the channel at the kerb). In order: the carriageway's channel at the kerb; the channel's inner edge; a foot way's edge; a foot way's middle; a pavement by its kerb; a pavement's back and the open land; a yard; the landing's deck. Builder's first values from F01's, the pavements' raised by eye so the flags hold water at puddles 1"
   },
   {
    "id": "look.night_windows",
    "value": [
     0.5,
-    0.35
+    0.35,
+    0.3
    ],
    "unit": "share",
-   "src": "LOOK-1 (5.12.8 lit windows): the share of upstairs windows lit at night, a home's and a flat's over a shop. Builder's first value: at ten at night about half a terrace's fronts show a light (canon gives no figure)"
+   "src": "LOOK-1 (5.12.8 lit windows): the share of upstairs windows lit at night, a home's and a flat's over a shop; and how dark a lit room's window stands by day (its picture is drawn bright for the night). Builder's first value: at ten at night about half a terrace's fronts show a light (canon gives no figure)"
   },
   {
    "id": "look.window_glow_rgb",
@@ -1126,12 +1130,12 @@
     4.83,
     22,
     46,
-    0.08,
-    16,
+    0.22,
+    20,
     4.5
    ],
    "unit": "m, m, deg, deg, share, m, m",
-   "src": "LOOK-1 (5.12.8; data/light-weather.json lamp): the one map of the lamps' pools baked for the night. In order: a texel's size; the lantern's height over its ground (the kit's column); the cone's inner and outer half angles (light-weather.json lamp cone_inner_deg and cone_outer_deg); the share of the pool's peak that spills beyond the cone as a skirt; how far a lamp's light is laid at all; how far a lit shop front's light reaches across its pavement"
+   "src": "LOOK-1 (5.12.8; data/light-weather.json lamp): the one map of the lamps' pools baked for the night. In order: a texel's size; the lantern's height over its ground (the kit's column); the cone's inner and outer half angles (light-weather.json lamp cone_inner_deg and cone_outer_deg); the share of the pool's peak that spills beyond the cone as a skirt (a real lantern's bowl throws along the street; first pass 0.08 left the street between two lamps black); how far a lamp's light is laid at all; how far a lit shop front's light reaches across its pavement"
   },
   {
    "id": "look.plate_glass_mirror",
@@ -1152,24 +1156,26 @@
   {
    "id": "look.night_lamps",
    "value": [
-    6.0,
-    2.2,
+    4.5,
+    1.6,
     14.0,
-    2.4
+    2.4,
+    1.6
    ],
    "unit": "scene units",
-   "src": "LOOK-1 (5.12.8, 5.4.2; light-weather.json lamp): the town's lamps by night in the picture's own units. In order: the light a sodium lantern lays on the ground right under it; the light a lit shop front lays on its pavement at the glass; how bright the lantern's own bowl stands (so it blooms); how bright a lit window stands. Builder's first values by eye beside F01's night notes and the Hook sheet; the lamp's lumens in the data are not carried through a physical chain here"
+   "src": "LOOK-1 (5.12.8, 5.4.2; light-weather.json lamp): the town's lamps by night in the picture's own units. In order: the light a sodium lantern lays on the ground right under it (at 10 the flags under a lantern burnt out to white and lost the sodium's colour); the light a lit shop front lays on its pavement at the glass; how bright the lantern's own bowl stands (so it blooms); how bright a lit window stands; the share of the lantern's light in its own highlight on wet ground. Builder's first values by eye beside F01's night notes and the Hook sheet; the lamp's lumens in the data are not carried through a physical chain here"
   },
   {
    "id": "look.room_glow",
    "value": [
     0.0,
-    0.12,
-    0.2,
-    1.5
+    0.3,
+    0.3,
+    0.9,
+    0.3
    ],
    "unit": "share",
-   "src": "LOOK-1 (5.12.8): the light a room behind glass carries of itself, as a share of its own colours: a shut shop by day, an open one by day, a shut one by night (a lamp left on at the back), an open one by night. Builder's first values by eye"
+   "src": "LOOK-1 (5.12.8): the light a room behind glass carries of itself, as a share of its own colours: a shut shop by day, an open one by day, a shut one by night (a lamp left on at the back), an open one by night (at 2.2 the office burnt out to white); and, last, the share of the light out of doors that falls on a room seen from the street (it stands in the building's own shade). Builder's first values by eye beside F01's frames"
   },
   {
    "id": "look.sky_env",
@@ -1190,6 +1196,28 @@
    ],
    "unit": "share",
    "src": "LOOK-1 (F01 70-render.js GLSL_SKY, the grey day): the overcast as a whole deck over the game's own two sky tones: how deep the deck's modelling goes (0 the even overcast C5 drew, 1 F01's); the gain that keeps the sky's mean level under that modelling; the glow where the key sits behind the deck; the rain hanging low. Builder's first values by eye beside F01's grey frames"
+  },
+  {
+   "id": "look.air_light",
+   "value": [
+    0.004,
+    70,
+    0.22,
+    0.16,
+    5.5,
+    0.6,
+    14,
+    2.5,
+    1.0
+   ],
+   "unit": "per m, m, share, share, m, m, steps, x, x",
+   "src": "LOOK-1 (5.12.6, 5.12.8; F01 70-render.js GLSL_VOL for the method and its look sigma): the light in the air. In order: the air's scatter a metre on a clear grey day; how far the walk along a line of sight goes; the key's share (the shafts in a bright spell); the lamps' share (the cones by night; the first pass at 0.5 hung a milky block under the near lantern); the height by which the air thins; a lantern's own size in the fall-off; the walk's steps; how much mist and rain add to the scatter (times the weather's mist and rain levels). Builder's first values by eye"
+  },
+  {
+   "id": "look.water_far_mirror",
+   "value": 0.7,
+   "unit": "share",
+   "src": "LOOK-1 (5.12.3): how much of the sky the harbour gives back where the eye looks along it (its mirror share rises from 0.06 looking straight down to this at the horizon), so the far water stands near the sky's tone as F01's harbour does. Builder's first value by eye beside F01's landing frames"
   }
  ],
  "materials": [
@@ -1315,7 +1343,7 @@
     0.85,
     0.34,
     0.57,
-    0.33
+    0.4
    ],
    "ground2": [
     1.2,
@@ -1327,7 +1355,7 @@
     0.85,
     0
    ],
-   "src": "5.12.1 and light-weather.json wet_street_table (paving 0.57 of dry, so darkening 0.43; dry roughness 0.85); F01 50-materials.js flags (the plane's lift is the kerb's upstand: 5.12.3 one plane at road level, pavement puddles a small error)"
+   "src": "5.12.1 and light-weather.json wet_street_table (paving 0.57 of dry, so darkening 0.43; dry roughness 0.85); F01 50-materials.js flags (the plane's lift is the kerb's upstand: 5.12.3 one plane at road level, pavement puddles a small error); the hollows a little deeper than F01's 0.33 so a pavement holds water at puddles 1 as the yard and road do"
   },
   {
    "id": "setts",
