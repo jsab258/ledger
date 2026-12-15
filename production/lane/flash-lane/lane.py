@@ -37,7 +37,7 @@ GIT_ENV = {"GIT_AUTHOR_NAME": "LEDGER Flash lane", "GIT_AUTHOR_EMAIL": "flash-la
            "GIT_COMMITTER_NAME": "LEDGER Flash lane", "GIT_COMMITTER_EMAIL": "flash-lane@ledger.invalid"}
 FLASH_VARS = ("ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic ANTHROPIC_AUTH_TOKEN=placeholder "
               "ANTHROPIC_MODEL=deepseek-flash ANTHROPIC_SMALL_FAST_MODEL=deepseek-flash "
-              "ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash")
+              "ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash MAX_THINKING_TOKENS=63999")  # thinking on, as build.md (15 Dec)
 NO_TOKENS_DOLLARS = 1.0   # as flash_cost.py: a slice with no token counts is booked at US$1.00, the safe side
 
 
@@ -387,7 +387,10 @@ def slice_brief(q, job, st, claim, d):
 def start_script(q, workers, claim):
     end = claim + dt.timedelta(minutes=q["slice"]["worker_end"])
     secs = max(60, int((end - now_z()).total_seconds())) if not os.environ.get("LANE_NOW") else 60
-    out = ["#!/bin/bash", "# The Flash lane's workers (lane.py begin wrote this). Run it with the shell's background option."]
+    out = ["#!/bin/bash", "# The Flash lane's workers (lane.py begin wrote this). Run it with the shell's background option.",
+           # Flash on the build's terms (advisor, 15 Dec 2026, his words "I swear to god if I found youve been handicapping
+           # flash again"): maximum effort when the CLI offers it, thinking on, the 2000-turn cap; the slice's timeout bounds it
+           "EFFORT=\"\"; claude --help 2>/dev/null | grep -q -- '--effort' && EFFORT=\"--effort max\""]
     for job in workers:
         i, d = job["id"], os.path.join(JOBS, job["id"])
         o, e, x, s = (os.path.join(HOME, n % i) for n in ("out-%s.json", "err-%s.txt", "exit-%s", "start-%s"))
@@ -395,7 +398,7 @@ def start_script(q, workers, claim):
             cmd = "%s %s" % (os.environ["LANE_FAKE"], i)
         else:
             cmd = ("env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN -u LEDGER_CLAUDE_KEY %s timeout --kill-after=60 %d claude -p "
-                   "\"Read %s and do what it says.\" --output-format json --max-turns 400 "
+                   "\"Read %s and do what it says.\" --output-format json --max-turns 2000 $EFFORT "
                    "--allowedTools \"Bash,Read,Write,Edit,Glob,Grep\" --permission-mode acceptEdits") % (
                        FLASH_VARS, secs, os.path.join(HOME, "slice-%s.md" % i))
         # never build the game on stand-in art, nor study Saltline without its source (the 11 to 12 Dec sprint did both, all night)
