@@ -137,7 +137,7 @@ Files: `src/render/grime.js` (the film, the mirror's lift), `src/render/effects.
 
 ### What this does to the other weathers
 
-- The bright spell: no rain falls in a spell, so there is no film and the mirror's lift stands at 1; `look.grey_key` is not read in a spell. The one change that reaches it is the paler mortar: against LOOK-1's, the bright frames changed by 3.5 to 4.5 of 255 in mean luma (the landing, which has no brick in view, least).
+- The bright spell: no rain falls in a spell, so there is no film and the mirror's lift stands at 1; `look.grey_key` is not read in a spell. The one change that reaches it is the paler mortar: against LOOK-1's, with the grain averaged out (means of 16 by 16 pixels), the four bright frames differ by 0.2 to 1.9 of 255 in luma, the landing, with no brick in view, least. The night frames differ by 0.5 to 2.3, the rain frames by 4.5 to 12.1 and the grey frames by 4.4 to 10.8.
 - The rain: the same film and lift as the grey day, whole (rain 0.6), over full standing water. It now sits closest to F01's grey frames, which were themselves taken at the rain profile (see the guesses).
 - The night: the film is there when rain falls by night (the frames are in drizzle), so wet flags and road hold the lanterns and the lit fronts more sharply. The lift is a day thing and stands at 1 by night; the night's sky light is its own row.
 
