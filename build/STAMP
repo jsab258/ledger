@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261215-o5gain",
- "role": "advisor",
- "step": "c5b-o5-gain",
- "claimed": "2026-12-14T23:48:58+00:00",
- "refreshed": "2026-12-14T23:49:19+00:00",
- "state": "stopped"
+ "run": "hb-20261215-0142-review",
+ "role": "review",
+ "step": "review-8",
+ "claimed": "2026-12-15T00:43:59+00:00",
+ "refreshed": "2026-12-15T00:43:59+00:00",
+ "state": "claimed"
 }
