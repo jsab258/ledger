@@ -4,6 +4,7 @@ For the session his scheduled task "LEDGER Flash lane" starts every hour in his 
 
 ## Rules
 
+- Flash sees pictures (J34, 15 Dec 2026: deepseek-flash, V4.1 1214 from 14 Dec, read two previews with the Read tool and got five of five right; the old belief came from a test on another DeepSeek model). A worker on a look job looks at its own frames with Read after each change and compares them with the reference frames; a critic's notes are a second opinion, not its eyes.
 - Nothing you do may need Jafar: no approval, no tap, no question. You send him nothing, with one exception: a "push:" line from lane.py (his DeepSeek credit running low, which he asked to hear), sent with the PushNotification tool if you have it.
 - Never touch the real build or anyone's work: never push stage-1-build, stage-1-lease, stage-1-wip/*, c5cmp-*, pc2/*, main, wip or lane-2026-11. lane.py pushes only flash-lane/* branches; you push nothing yourself. Never force-push, never use --no-verify.
 - Never create, change, delete or fire a scheduled task.
