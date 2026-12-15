@@ -7,6 +7,7 @@ import { num } from './game/data.js';
 import { VOLUMES, volumeShare } from './ax_options.js';
 import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
+import { footstepName, doorSoundId } from './labs.js';
 
 const A = { ctx: null, room: null };
 // AX-04: the buses. Every sound goes out through exactly one of four (voices, effects, the street, music), dry by
@@ -288,6 +289,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
     g.connect(w);
     w.connect(wet);
   }
+  if (o.ledger) os.ledgerSound = o.ledger;
   os.start(t);
   os.stop(t + dur + (o.a || 0.01) + 0.1);
 }
@@ -318,6 +320,7 @@ function makeBurst(freq, q, dur, vol, o) {
     g.connect(w);
     w.connect(WET.get(dry) || BUS.effects.wet);
   }
+  if (o.ledger) s.ledgerSound = o.ledger;
   s.start(t, Math.random() * 2);
   s.stop(t + dur + 0.2);
 }
@@ -374,10 +377,12 @@ function sfxParts(name, loud) {
     case 'stair':
       for (let i = 0; i < 4; i++) tone('sine', 140, 80, 0.07, 0.2, { at: i * 0.24, bus: world });
       break;
-    case 'door':
-      tone('sine', 150, 70, 0.14, 0.35, { bus: world });
-      burst(500, 1, 0.1, 0.12, { at: 0.02, bus: world });
+    case 'door': {
+      const ds = doorSoundId();
+      tone('sine', 150, 70, 0.14, 0.35, { bus: world, ledger: ds });
+      burst(500, 1, 0.1, 0.12, { at: 0.02, bus: world, ledger: ds });
       break;
+    }
     case 'cardoor':
       tone('sine', 120, 58, 0.11, 0.5, { bus: world });
       burst(380, 1.4, 0.07, 0.3, { bus: world });
@@ -411,7 +416,7 @@ function sfxParts(name, loud) {
       radio();
       break;
     case 'step':
-      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, 0.05, Math.max(0.01, (loud == null ? 0.5 : loud) * 0.12), { bus: world, type: 'bandpass' });
+      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, 0.05, Math.max(0.01, (loud == null ? 0.5 : loud) * 0.12), { bus: world, type: 'bandpass', ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet) });
       break;
   }
 }

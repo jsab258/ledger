@@ -118,6 +118,7 @@ import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrat
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
 import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
+import { LAB, labsMenuHTML, walkingLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue } from './labs.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
 // nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
@@ -131,6 +132,8 @@ on('acts.beat', ({ id }) => {
   tell('He has people now. The digits give an order to whoever is with him or nearest: 1 with me, 2 wait here, 3 watch that, 4 fetch him, 5 take this there, 6 drive, 7 lean on him.', '', 10);
 });
 
+let lab = null,
+  labEl = null;
 let scene,
   camera,
   last = 0,
@@ -249,9 +252,24 @@ async function boot() {
     sfx,
     voice: (who, text, loud) => (loud === 0 ? null : voice(who, text, loud == null ? RULES.game.hour1.voiceLoudness : loud)),
     pause: () => {
+      if (lab && lab.drill) return openLabPause();
       prevPanel = null;
       panel(pauseHTML(), 'pause');
     },
+    labKey: (code) => {
+      if (!(lab && lab.drill)) return false;
+      if (code === LAB.reset.key) { resetLabDrill(); return true; }
+      return false;
+    },
+    labs: () => {
+      prevPanel = null;
+      panel(labsMenuHTML(), 'labs');
+    },
+    labwalk: () => panel(walkingLabHTML(), 'labs'),
+    labwalkback: () => panel(labsMenuHTML(), 'labs'),
+    labstart: (arg) => startLabDrill(arg),
+    labresume: () => closePanel(),
+    labquit: () => toTitle(),
     ledger: (device) => {
       if (ui.modal === 'ledger') return closeLedger();
       if (ui.modal === 'pause') closePanel();
@@ -383,6 +401,7 @@ async function boot() {
     },
   });
   addEventListener('resize', () => resize(false));
+  addEventListener('keydown', labNoteTyped);
   // The title works by keys alone (and so through the door's press, whose keys are not a person's own and
   // never set off a button by themselves): the arrows move along the menu, Enter takes the one in focus,
   // or the first when none is.
@@ -681,7 +700,7 @@ function showAsk() {
 //   a talk: Y suggested lines (Tab), D-pad up and down choose, A says it (Enter), B leaves (Esc)
 //   Menu pauses and carries on; B closes any other box
 const padWas = { block: false, wait: false };
-const PAD_FOOT = { 0: 'KeyE', 2: 'KeyT', 3: 'KeyF', 1: 'KeyC', 4: 'KeyQ', 5: 'KeyG', 12: 'KeyY' },
+const PAD_FOOT = { 0: 'KeyE', 2: 'KeyT', 3: 'KeyF', 1: 'KeyC', 4: 'KeyQ', 5: 'KeyG', 12: 'KeyY', 11: 'KeyH' },
   PAD_CAB = { 3: 'KeyF', 12: 'KeyY' },
   PAD_FIGHT = { 2: 'KeyJ', 3: 'KeyU', 0: 'Space', 5: 'KeyG', 4: 'KeyR', 13: 'KeyX', 11: 'KeyV' },
   PAD_FRONT = { 4: 'KeyR', 13: 'KeyX', 1: 'KeyX' },
@@ -784,6 +803,11 @@ function padStep() {
     }
     if (ui.modal) {
       if (press[1] || press[9]) onKey('Escape');
+      continue;
+    }
+    if (press[10]) pad.run = !pad.run;
+    if (lab && lab.drill && press[3]) {
+      onKey(LAB.reset.key);
       continue;
     }
     if (press[9]) {
@@ -943,6 +967,106 @@ async function copyReport() {
     if (msg) msg.textContent = 'Select all in the box above and copy it by hand.';
   }
 }
+
+// ---------- labs (6.11.1, 6.11.2; the walking lab's five drills) ----------
+const LAB_VISIBLE = true; // his builds show the Labs entry; the friends' build and release hide it (6.11.1 Test S, at B9)
+const LAB_FEEL = (drill) => (drill.feel_rows || []).map((id) => LAB.feel_rows.find((r) => r.id === id)).filter(Boolean);
+function labBar() {
+  if (!labEl) {
+    labEl = document.getElementById('labbar');
+    if (!labEl) {
+      labEl = document.createElement('div');
+      labEl.id = 'labbar';
+      labEl.setAttribute('data-door', 'panel');
+      labEl.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(18,14,10,.86);color:#f2ead6;font:16px/1.35 sans-serif;padding:6px 14px;border:1px solid #b9a57a;border-radius:3px;max-width:90vw;text-align:center;display:none';
+      document.body.appendChild(labEl);
+    }
+  }
+  return labEl;
+}
+function labDraw() {
+  const el = labBar();
+  if (!lab || !lab.drill) { el.style.display = 'none'; return; }
+  const html = labBarHTML(lab.drill, labCue(lab, G.tom, G.weather.wet), lab.done);
+  if (el.dataset.html === html && el.style.display !== 'none') return;
+  el.dataset.html = html;
+  el.innerHTML = html;
+  el.style.display = 'block';
+}
+function placeLabStart(drill) {
+  G.story.phase = 'play';
+  G.t = drill.start.hour * 60;
+  clock().set(tickOfMinute(G.t));
+  Object.assign(G.weather, { kind: drill.start.kind || 'dry', rain: 0, mist: 0, wet: drill.start.wet || 0, next: 1e9, bright: false, brightUntil: null, brightFrom: null });
+  placeAll();
+  const t = G.tom;
+  t.x = drill.start.x; t.z = drill.start.y; t.y = groundAt(drill.start.x, drill.start.y);
+  t.ang = drill.start.ang; t.space = 'street'; t.inCar = false; t.v = 0; t.run = false; t.slow = false;
+  t.carry = null; t.hurt = 0; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
+  G.played = 0;
+  restoreHands(null);
+  cam.yaw = drill.start.ang; cam.pitch = drill.start.pitch != null ? drill.start.pitch : 0.24; cam.dist = drill.start.dist != null ? drill.start.dist : 5.4; cam.idle = 0; cam.yawV = 0;
+  snapCam();
+  setInside(null); ui.roomName = null;
+  for (const k in keys) keys[k] = false;
+  pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0; pad.run = false;
+  setPaused(false, 'a lab drill');
+  ui.shot = false; ui.inScene = false; ui.sceneEndedAt = null;
+  if (rooms.lockDoor) rooms.lockDoor.visible = false;
+  show('hud', true); show('touch', G.settings.touch); show('title', false);
+  lab = newLabRun(drill);
+  G.lab = lab;
+  labDraw();
+}
+function startLabDrill(id) {
+  const drill = LAB.drills.find((d) => d.id === id);
+  if (!drill) return;
+  initAudio();
+  titleMenu([], false);
+  if (ui.modal) closePanel();
+  clearTraffic();
+  newWeek();
+  gameLoaded();
+  placeLabStart(drill);
+}
+function resetLabDrill() {
+  if (!lab || !lab.drill) return false;
+  const drill = lab.drill;
+  newWeek();
+  gameLoaded();
+  clearTraffic();
+  placeLabStart(drill);
+  return true;
+}
+function openLabPause() {
+  if (!lab || !lab.drill) return;
+  const drill = lab.drill;
+  let noteText = '';
+  try {
+    const raw = localStorage.getItem(LAB.notes_key_prefix + drill.id);
+    if (raw) { const r = JSON.parse(raw); if (r && typeof r.text === 'string') noteText = r.text; }
+  } catch (e) { /* no storage */ }
+  panel(drillPauseHTML(drill, noteText), 'labpause');
+}
+function labNoteTyped(e) {
+  if (ui.modal !== 'labpause' || !lab || !lab.drill) return;
+  const box = document.querySelector('[data-door="notes"]');
+  if (!box || document.activeElement !== box) return;
+  let ch = null;
+  if (/^Key[A-Z]$/.test(e.code)) ch = e.code.slice(3).toLowerCase();
+  else if (e.code === 'Space') ch = ' ';
+  else if (e.code === 'Backspace') ch = 'back';
+  if (ch === null) return;
+  if (ch === 'back') box.value = box.value.slice(0, -1);
+  else box.value += ch;
+  const rec = {
+    drill: lab.drill.id, build: BUILD_ID, date: new Date().toISOString(),
+    feelRows: LAB_FEEL(lab.drill).map((r) => ({ key: r.id, label: r.label, value: r.value, unit: r.unit, source: r.source })),
+    text: box.value,
+  };
+  try { localStorage.setItem(LAB.notes_key_prefix + lab.drill.id, JSON.stringify(rec)); } catch (err) { /* no storage */ }
+  e.preventDefault();
+}
 function showTitle() {
   const items = [];
   if (saveInfo)
@@ -954,6 +1078,7 @@ function showTitle() {
     });
   items.push(
     { t: 'New game', act: 'new', alt: !!saveInfo },
+    ...(LAB_VISIBLE ? [{ t: 'Labs', act: 'labs', alt: 1 }] : []),
     ...(saveInfo ? [{ t: LOAD_GAME, act: 'saves', arg: 'load', alt: 1 }] : []),
     { t: 'How the town watches', act: 'titlehow', alt: 1 },
     { t: 'Subtitles', act: 'titlesettings', alt: 1 },
@@ -1077,6 +1202,9 @@ async function loadSaved(text) {
 let titleKey = null; // the key press during which the title last came up (see the title's key handler)
 function toTitle() {
   unlock();
+  lab = null;
+  G.lab = null;
+  if (labEl) labEl.style.display = 'none';
   closePanel();
   titleKey = ui.keyNow || null;
   G.story.phase = 'title';
@@ -1520,6 +1648,9 @@ function sizeTo(w, h) {
 }
 // The world as the page first shows it: the title, the street going about its evening behind it.
 function freshTitle() {
+  lab = null;
+  G.lab = null;
+  if (labEl) labEl.style.display = 'none';
   // whatever ran on the page before this world is dropped, as a load drops it, and no line said before it is
   // remembered: the launch's world starts the same whatever the title did while it waited (B-025)
   if (ui.modal === 'ledger') closeLedger();
@@ -1579,6 +1710,19 @@ function logic(dt) {
     lap(P_PEOPLE);
     stepTraffic(dt);
     lap(P_TRAFFIC);
+    return;
+  }
+  // A lab drill (6.11.1, 6.11.2): outside the story and the town's clock; the game's own step, prompts, camera and sounds run.
+  if (lab && lab.drill) {
+    if (!G.paused) {
+      stepPlayer(dt);
+      footsteps(dt);
+      labStep(lab, G.tom, cam, dt, G.weather.wet);
+      labDraw();
+    }
+    lap(P_PAGE);
+    if (!held) stepCamera(dt);
+    lap(P_CAMERA);
     return;
   }
   dialogTick(dt);
