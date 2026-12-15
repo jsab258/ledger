@@ -1,0 +1,270 @@
+{
+ "build": "5f6a5d317194",
+ "judge": "hb-20261215-0753-verify (Claude Opus 5.5), the verifier's look as the C5 README asks; the office's dice-faced box on the counter's shelf is review 6's open finding, carried",
+ "keyframes": [
+  {
+   "set": "C5-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing, deck, rails, ferry and board read plainly in drizzle"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at his size"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint boxes whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day at the landing; the grey day reads cool, desaturated and darker than the bright spell, never brightened, beside the Hook sheet"
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street end to end, Mickey's on the corner, the far end built"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day on Quay Street; the grey day reads cool, desaturated and darker than the bright spell, never brightened, beside the Hook sheet"
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office front with its neighbours and the rank"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day at Mickey's front; the grey day reads cool, desaturated and darker than the bright spell, never brightened, beside the Hook sheet"
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the walled yard behind Mickey's with its two marked bays and shed; place plain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day in the yard, wet setts"
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "inside Mickey's front room from the counter, the window onto Quay Street; drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in the room in view, none expected at this stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day outside the office window, wet street"
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "behind Frank on the landing, the quay houses beyond"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands grounded on the deck"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint boxes whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the game's camera behind Frank, control back"
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing, deck, rails, ferry and board read plainly in drizzle"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at his size"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint boxes whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day at the landing; the grey day reads cool, desaturated and darker than the bright spell, never brightened, beside the Hook sheet"
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street end to end, Mickey's on the corner, the far end built"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day on Quay Street; the grey day reads cool, desaturated and darker than the bright spell, never brightened, beside the Hook sheet"
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office front with its neighbours and the rank"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day at Mickey's front; the grey day reads cool, desaturated and darker than the bright spell, never brightened, beside the Hook sheet"
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the walled yard behind Mickey's with its two marked bays and shed; place plain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day in the yard, wet setts"
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "inside Mickey's front room from the counter, the window onto Quay Street; drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in the room in view, none expected at this stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day outside the office window, wet street"
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "behind Frank on the landing, the quay houses beyond"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands grounded on the deck"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint boxes whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the game's camera behind Frank, control back"
+    }
+   }
+  }
+ ]
+}

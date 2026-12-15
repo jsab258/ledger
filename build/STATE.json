@@ -3111,6 +3111,24 @@
    },
    "session_ms": "not reported",
    "note": "check of C5b attempt 3 continued from in_hand (neither commit moved): C5-O4 pass in 19 min and C5-O8's machine half pass, so C5b-O7's first run in parts is whole, every machine line passing; C5-O6 judged by the verifier (12 frames pass); second run of C5's short set, A1 O2 and O10 and C5-O3 pass; B-168 to B-174 accepted with an audit line. Owed: C5-O4 and O8 second runs, the fresh judges (C5B_VERDICTS with the five cars, C5_AX11_VERDICTS), checks 3 to 5's runtime parts. Third role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-0753-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T07:53+01:00",
+   "end": "2026-12-15T08:54+01:00",
+   "minutes": 63,
+   "job": "check",
+   "status": "ready (check in hand)",
+   "session_tokens": {
+    "fresh_input": 236,
+    "cache_read": 18721711,
+    "cache_write": 207357,
+    "output": 49067
+   },
+   "session_ms": "not reported",
+   "note": "check of C5b attempt 3 continued from in_hand (stage-1-build moved only by the advisor's A3 oracle fix): C5b-O1 amended for a stale end frame (the oracle's, the game hands the camera back) and passed twice; fresh judges written and kept; C5b O2 and O3, C5-O6 pass with them; C5-O4 second run pass; C5-O8 second run pass with C5_AX11_VERDICTS (120 judged pictures). Owed: checks 4 and 5's runs, then green. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3620,10 +3638,10 @@
   "step": "C5b",
   "job": "check",
   "attempt": 3,
-  "by": "hb-20261215-0549-verify and hb-20261215-0640-verify",
+  "by": "hb-20261215-0549-verify, hb-20261215-0640-verify and hb-20261215-0753-verify",
   "commits": {
    "stage-1-wip/C5b": "7cd8797f3",
-   "stage-1-build": "bbe6a3206 (merged clean in a scratch copy, not pushed; game code unchanged)"
+   "stage-1-build": "f70875d4f (the C5b-O1 end-frame amendment; game code unchanged since 435d2328d), merged clean into the branch in a scratch copy, not pushed"
   },
   "build": "5f6a5d317194",
   "seeds": [
@@ -3640,15 +3658,20 @@
    "check 2, C5b-O7 in parts, first run complete: C5 O1 to O7 pass (O6 with the verifier's C5_VERDICTS, 12 frames, keyframe_rubric 0 problems), C5-O4 pass (19 min, under the 25 min cap), C5-O8 machine half pass (judge owed only), A1 O2 and O10 pass",
    "check 2, C5b-O7 second run so far: C5 O1, O2, O5, O6 (with C5_VERDICTS), O7 pass; A1 O2 and O10 pass; C5 O3 pass. C5-O4 and O8's second runs owed",
    "check 6: B-168 to B-174 accepted, audit line written in build/DECISIONS.md (15 Dec 07:20)",
-   "C5_VERDICTS (C5-O6's judged half): written by the verifier over the 12 C5 keyframes, all four criteria pass each, the office radios noted as review 6's open dice finding; the file was in the session's scratch and is gone: the next session rewrites it the same way from fresh frames (the README has the verifier look)"
+   "C5_VERDICTS (C5-O6's judged half): written by the verifier over the 12 C5 keyframes, all four criteria pass each, the office radios noted as review 6's open dice finding; the file was in the session's scratch and is gone: the next session rewrites it the same way from fresh frames (the README has the verifier look)",
+   "C5b-O1 amended (end frame settles after the camera hand-back; audit line 15 Dec 08:15) and rerun twice, both seeds: pass, same misses (none)",
+   "C5B_VERDICTS written by a fresh verify session (J1, Claude Opus 5.5): grey 7, bright 7, five faults and placeholder passed, the five cars passed at their model hashes; kept in test/oracles/C5b/verdicts-2026-12-15/ with C5_VERDICTS and C5_AX11_VERDICTS",
+   "C5b O2 and O3 pass with that record (O3's cars, plates, triangles and kinds view all pass); C5-O6 passes with C5_VERDICTS",
+   "C5-O4 second run pass (20 min 40 s, under the 25 min cap); C5-O8 second run machine half pass, 40 frames; pass with C5_AX11_VERDICTS (120 judged pictures)"
   ],
   "owed": [
-   "C5-O4 and C5-O8 second runs on build 5f6a5d317194 (about 19 and 15 min)",
-   "fresh judges, not the verifier who has read the hand-off: C5B_VERDICTS (O2's grey and bright scores, the five faults, placeholder; and the five cars' records for O3: pc_01 dunmere_tarn-042222fb, pc_02 dunmere_tarn-8ec53df3, pc_03 harwick_carrow-61c028e8, pc_04 orsett_vale-032c4709, pc_05 dunmere_fenn-85e2845b) and C5_AX11_VERDICTS (C5-O8, a fresh reviewer names every cue). Verify sessions start no subagent, so a fresh verify session judges first, looking at the frames against Saltline and F01 before reading the hand-off, the decisions or this entry's figures",
-   "checks 3 and 4 (no second route for this step: two seeds; the targeted regression of stories sharing edited part ids) and check 5's runtime monitors",
-   "A3-O3 fails on stage-1-build's head as well (one Ledger text, the advisor's commit 649a6e601): not this step's"
+   "check 3: none for this step (Routes none; two seeds stand for it)",
+   "check 4: the targeted regression of S01, the story sharing LOOK-F01-* in COVERAGE-1.csv: A4, A5, A6 and A4a oracles from New game on this build (C5 and A1 O2, O10 already pass inside C5b-O7)",
+   "check 5: the runtime monitors (test/builder/a4a_monitors.mjs --walk, 6,000 ticks, both seeds) on this build and on stage-1-build's head (bda8bdbf9ced), kinds compared",
+   "then green: the merge, CODEBASE-MAP, COVERAGE, the tracker, the audits at green",
+   "A3-O3 on stage-1-build's head: the advisor's oracle fix 435d2328d landed; not this step's"
   ],
-  "note": "the container restarted at about 06:07 mid-run; the keeper was restarted and the runs repeated"
+  "note": "the judges were done in this session before it read the hand-off or the step's decision lines; it had read this entry and the oracle README first, as the judge's note in the record says"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",

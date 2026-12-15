@@ -1,0 +1,395 @@
+{
+ "build": "5f6a5d317194",
+ "keyframes": [
+  {
+   "set": "C5b-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing reads at once: the deck, rails, the ferry at the far end, the Meridian Ferry board and the quay road; nothing smeared or half drawn"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at his size, feet on the planks"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes sit inside the frame, whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "a grey day with drizzle at the landing, as the note says"
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street reads end to end: terraces, Mickey's on the corner, the wet road and the quay's props, with the mill, crane and sheds standing at the far end"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view at this stand, and the state puts nobody there"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "one hint box, whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day on Quay Street, as noted"
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office front, Laverack's and Rita's beside it, the rank's markings and the side street; brick and signs drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view; the state has nobody at this stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words drawn but the shop signs, which read"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day at Mickey's front, as noted"
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the same landing under a low hazy sun: brighter water to the right, soft shadows on the deck; place plain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the bright spell drawn: sun on the water, shadows, drier light"
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the street under a dark broken sky with the sun on the brick; far end and quay as in the grey day"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the bright spell drawn: sunlit brick under a broken sky"
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front lit warm, the gable lettering and shop windows clear; nothing broken"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface words; the signs read"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the bright spell drawn on Mickey's front"
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "behind Frank on the landing, the quay houses and the shelter lit, wet deck reflections; the place can be told"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck, grounded, his shadow cast on the planks"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface words drawn; nothing clipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the game's camera behind Frank with control back, the bright spell still lit (end frame taken after the amended settle)"
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing reads at once: the deck, rails, the ferry at the far end, the Meridian Ferry board and the quay road; nothing smeared or half drawn"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at his size, feet on the planks"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the two hint boxes sit inside the frame, whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "a grey day with drizzle at the landing, as the note says"
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street reads end to end: terraces, Mickey's on the corner, the wet road and the quay's props, with the mill, crane and sheds standing at the far end"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view at this stand, and the state puts nobody there"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "one hint box, whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day on Quay Street, as noted"
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office front, Laverack's and Rita's beside it, the rank's markings and the side street; brick and signs drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view; the state has nobody at this stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words drawn but the shop signs, which read"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "grey day at Mickey's front, as noted"
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the same landing under a low hazy sun: brighter water to the right, soft shadows on the deck; place plain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck, his shadow under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the bright spell drawn: sun on the water, shadows, drier light"
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the street under a dark broken sky with the sun on the brick; far end and quay as in the grey day"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint box whole and readable"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the bright spell drawn: sunlit brick under a broken sky"
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front lit warm, the gable lettering and shop windows clear; nothing broken"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody in view, none expected"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface words; the signs read"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the bright spell drawn on Mickey's front"
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "behind Frank on the landing, the quay houses and the shelter lit, wet deck reflections; the place can be told"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck, grounded, his shadow cast on the planks"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface words drawn; nothing clipped"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the game's camera behind Frank with control back, the bright spell still lit (end frame taken after the amended settle)"
+    }
+   }
+  }
+ ],
+ "judges": [
+  {
+   "id": "J1",
+   "model": "Claude Opus 5.5",
+   "fresh": true,
+   "blind": true,
+   "order": "Saltline first, then F01's six frames, then C5b-1990 and C5b-20261207 (O1's sets from the amended O1, run 1, build 5f6a5d317194), each in order 1 to 7; cars after, from close views the judge took of each drawn car",
+   "shown": [
+    "production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "production/previews/look-F01/ (six frames)",
+    "C5b-1990 and C5b-20261207 (labels only)"
+   ],
+   "note": "hb-20261215-0753-verify judging in its own session, before reading the hand-off, PROGRESS or the step's decisions; it had read the in_hand entry and the oracle README (machine figures) beforehand, and knew the sets were the build's (one build, no other sets to hide them among). Period photographs of cars were not reachable from this session (no web fetch): the cars were judged against the classes as known, not beside photographs",
+   "scores": {
+    "grey": 7,
+    "bright": 7
+   },
+   "faults": {
+    "cars": {
+     "pass": true,
+     "why": "the five cars are modelled hatches and saloons with wheels, lamps, grilles, plates and mirrors, never blocks; plainer than the buildings, flat panels, but they read as ordinary cars of the time"
+    },
+    "colour": {
+     "pass": true,
+     "why": "brick is a brown-orange with dark headers, no crimson; the flags are neutral grey with no pink patchwork; the grade sits cool against the brick"
+    },
+    "far_haze": {
+     "pass": true,
+     "why": "Quay Street's far end holds the mill, crane, sheds and the ferry, with cars, lamps and quay props through the middle distance; no flat fog wall"
+    },
+    "deck_planks": {
+     "pass": true,
+     "why": "the deck reads as fine weathered planks with uneven wet sheen, no hard stripes or regular grid; a little plain at the centre"
+    },
+    "sun_glare": {
+     "pass": true,
+     "why": "the low sun brightens the water to the right of the landing without white bloom; no blown patch in any bright frame"
+    }
+   },
+   "placeholder": {
+    "pass": true,
+    "why": "no grey box or untextured stand-in where finished art belongs; the far skyline across the water and the mill are pale simple shapes, acceptable as distant haze silhouettes"
+   }
+  }
+ ],
+ "cars": [
+  {
+   "id": "pc_01",
+   "model": "dunmere_tarn-042222fb",
+   "pass": true,
+   "why": "a blue three-door small hatch of the mid 1980s class: wheels with plain trims, lamps, grille, rubbing strip, mirrors, front and rear plates (E655 WJT), no badge, no real make's face; simple flat panels but a car, never a box",
+   "judged_by": "J1, Claude Opus 5.5"
+  },
+  {
+   "id": "pc_02",
+   "model": "dunmere_tarn-8ec53df3",
+   "pass": true,
+   "why": "the same small hatch body in pale silver, F218 CVR, white front plate; reads as an ordinary late 1980s hatch, no badge, no look-alike",
+   "judged_by": "J1, Claude Opus 5.5"
+  },
+  {
+   "id": "pc_03",
+   "model": "harwick_carrow-61c028e8",
+   "pass": true,
+   "why": "a red five-door family hatch of Sierra or Cavalier size, sloped nose, twin lamps and slatted grille, D617 PNK, no badge; resembles the class, no one make",
+   "judged_by": "J1, Claude Opus 5.5"
+  },
+  {
+   "id": "pc_04",
+   "model": "orsett_vale-032c4709",
+   "pass": true,
+   "why": "a white four-door saloon with a square boot, rear lamps and yellow rear plate C283 TLB, wheel arches and trims; boxy as the class was, an ordinary saloon, no badge; the roof reads a touch flat",
+   "judged_by": "J1, Claude Opus 5.5"
+  },
+  {
+   "id": "pc_05",
+   "model": "dunmere_fenn-85e2845b",
+   "pass": true,
+   "why": "a beige three-door small hatch of the early 1980s class, B540 DHW on a yellow rear plate, rear lamps and bumper, aerial; plain, period, no badge, no real make",
+   "judged_by": "J1, Claude Opus 5.5"
+  }
+ ]
+}
