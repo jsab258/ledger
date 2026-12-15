@@ -4,21 +4,20 @@ export { RESET };
 export async function start(door, { seed } = {}) { await enterDrill(door, 4); }
 export default async function (door, { seed } = {}) {
   const K = makeKeys(door);
-  let doneH = false;
+  let lastCue = '', tapped = false;
   for (let n = 0; n < 900; n++) {
     const t = await panelText(door);
     if (/\b(complete|completed|done|finished)\b/.test(t)) { await K.none(); await settle(); return; }
-    if (t.includes('walk right')) await K.only('KeyD');
+    if (t.includes('off the camera line: hold d')) await K.only('KeyD');
+    else if (t.includes('off the camera line: hold a')) await K.only('KeyA');
     else if (t.includes('press h')) {
-      if (!doneH) {
-        await K.none();
-        await door.tick({ steps: 2 });
-        await K.tap('KeyH');
-        doneH = true;
-      }
+      await K.none();
+      if (t !== lastCue) tapped = false;
+      if (!tapped) { await door.tick({ steps: 1 }); await K.tap('KeyH'); tapped = true; }
     }
-    await door.tick({ steps: 10 });
-    await rest();
+    lastCue = t;
+    await door.tick({ steps: 3 });
+    await rest(60);
   }
   await K.none();
   throw new Error('Camera re-centre did not complete');

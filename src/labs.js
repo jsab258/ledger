@@ -109,8 +109,16 @@ export function labStep(run, t, cam, dt, wetness) {
     const d = angDiff(run.prevAng, t.ang);
     if (t.v > 0.2 && d * g.dir > 0) { g.t += Math.abs(d); if (g.t >= g.radians) ok = true; }
   } else if (g.kind === 'enter') ok = t.space !== 'street';
+  else if (g.kind === 'in_room') ok = t.space === g.room;
+  else if (g.kind === 'leave') ok = t.space === 'street';
   else if (g.kind === 'inside_walk') {
     if (t.space !== 'street' && t.v > 0.2) { g.t += dt; if (g.t >= g.seconds) ok = true; }
+  } else if (g.kind === 'inside_turn') {
+    if (t.space !== 'street') {
+      const d = angDiff(run.prevAng, t.ang);
+      g.t += Math.abs(d);
+      if (g.t >= g.radians) ok = true;
+    }
   } else if (g.kind === 'camera_away') ok = Math.abs(angDiff(cam.yaw, t.ang)) > g.radians;
   else if (g.kind === 'recentred') ok = Math.abs(angDiff(cam.yaw, t.ang)) <= g.radians;
   run.prevAng = t.ang;

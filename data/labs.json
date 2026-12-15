@@ -280,8 +280,25 @@
     },
     {
      "kind": "inside_walk",
-     "seconds": 0.5,
+     "seconds": 0.6,
      "cue": "Walk inside the tight room (hold W)",
+     "src": "6.11.2 Tight rooms; builder's first value 0.6 s"
+    },
+    {
+     "kind": "inside_turn",
+     "radians": 1.5,
+     "cue": "Turn left inside the room (hold A)",
+     "src": "6.11.2 Tight rooms; builder's first value 1.5 rad"
+    },
+    {
+     "kind": "inside_walk",
+     "seconds": 0.5,
+     "cue": "Step back toward the door (hold S)",
+     "src": "6.11.2 Tight rooms; builder's first value 0.5 s"
+    },
+    {
+     "kind": "leave",
+     "cue": "Press E to leave by the street door",
      "src": "6.11.2 Tight rooms; builder's first value"
     }
    ],
@@ -301,21 +318,29 @@
    "name": "Doors and prompts",
    "src": "6.11.2 Doors and prompts: a door, a stair and a person in reach together; 6.1.1; 5.5.2",
    "start": {
-    "x": 124.3,
-    "y": 9.15,
-    "ang": 1.5708,
-    "hour": 4,
+    "x": 129.3,
+    "y": 12.2,
+    "ang": -2.2455,
+    "hour": 12,
+    "space": "mickeys_office",
     "wet": 0,
     "kind": "dry",
     "pitch": 0.24,
     "dist": 5.4,
-    "src": "builder's first value: Quay Street pavement at Mickey's door d_qs_1"
+    "src": "builder's first value: inside Mickey's office at 12:00 Monday, facing the counter's east end, where a person, the stair-hall door and the back-room door stand in reach together (rooms.json mickeys_office; rules.js schedules at Monday noon: Sheila, June and Pauline at Mickey's)"
    },
    "goals": [
     {
-     "kind": "enter",
-     "cue": "At the door: wait for the prompt, then press E to go in",
-     "src": "6.11.2 Doors and prompts; builder's first value"
+     "kind": "in_room",
+     "room": "mickeys_stair_hall",
+     "cue": "A person and the doors are in reach together: press E, then choose the stair door (second choice)",
+     "src": "6.11.2 Doors and prompts: a door, a stair and a person in reach together; 6.1.1 one prompt asks which; builder's first value"
+    },
+    {
+     "kind": "in_room",
+     "room": "flat_kitchen",
+     "cue": "In the stair hall the door and the stair are in reach together: press E, then choose the stair to the flat (second choice)",
+     "src": "6.11.2 Doors and prompts; 6.1.1; builder's first value"
     }
    ],
    "done": "complete",
@@ -346,15 +371,27 @@
    "goals": [
     {
      "kind": "camera_away",
-     "radians": 0.4,
-     "cue": "Walk right off the camera line: hold D",
-     "src": "6.11.2 Camera re-centre; builder's first value"
+     "radians": 1.0,
+     "cue": "Step right off the camera line: hold D",
+     "src": "6.11.2 Camera re-centre; builder's first value 1.0 rad"
     },
     {
      "kind": "recentred",
      "radians": 0.02,
      "cue": "Press H to re-centre",
-     "src": "6.11.2 Camera re-centre; builder's first value"
+     "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
+    },
+    {
+     "kind": "camera_away",
+     "radians": 1.0,
+     "cue": "Step left off the camera line: hold A",
+     "src": "6.11.2 Camera re-centre; builder's first value 1.0 rad"
+    },
+    {
+     "kind": "recentred",
+     "radians": 0.02,
+     "cue": "Press H to re-centre again",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
     }
    ],
    "done": "complete",

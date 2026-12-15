@@ -32,6 +32,7 @@ import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state
 import { initEnv, simStep, neverLeftAway, simStopwatch, setWeatherTo } from './clock.js';
 import { tomTarget } from './seeing.js';
 import { initPeople, placeAll } from './routines.js';
+import { standInRoom, unstandRoom } from './game/mapstand.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
 import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES } from './game/mapwalk.js';
@@ -1043,16 +1044,26 @@ function placeLabStart(drill) {
   G.t = drill.start.hour * 60;
   clock().set(tickOfMinute(G.t));
   Object.assign(G.weather, { kind: drill.start.kind || 'dry', rain: 0, mist: 0, wet: drill.start.wet || 0, next: 1e9, bright: false, brightUntil: null, brightFrom: null });
+  const prevSpace = G.tom.space;
+  if (prevSpace !== 'street' && roomExists(prevSpace)) unstandRoom(prevSpace);
   placeAll();
   const t = G.tom;
-  t.x = drill.start.x; t.z = drill.start.y; t.y = groundAt(drill.start.x, drill.start.y);
-  t.ang = drill.start.ang; t.space = 'street'; t.inCar = false; t.v = 0; t.run = false; t.slow = false;
+  const sp = drill.start.space && roomExists(drill.start.space) ? drill.start.space : 'street';
+  t.x = drill.start.x; t.z = drill.start.y;
+  t.ang = drill.start.ang; t.space = sp; t.inCar = false; t.v = 0; t.run = false; t.slow = false;
   t.carry = null; t.hurt = 0; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
   G.played = 0;
   restoreHands(null);
   cam.yaw = drill.start.ang; cam.pitch = drill.start.pitch != null ? drill.start.pitch : 0.24; cam.dist = drill.start.dist != null ? drill.start.dist : 5.4; cam.idle = 0; cam.yawV = 0;
   snapCam();
-  setInside(null); ui.roomName = null;
+  if (sp === 'street') { t.y = groundAt(drill.start.x, drill.start.y); setInside(null); ui.roomName = null; }
+  else {
+    t.y = 0;
+    const c = roomCentre(sp);
+    setInside({ k: c ? c.k : 'office', ox: c ? c.x : t.x, oz: c ? -c.y - OLD.z : -t.z - OLD.z });
+    ui.roomName = roomName(sp);
+    standInRoom(sp);
+  }
   for (const k in keys) keys[k] = false;
   pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0; pad.run = false;
   setPaused(false, 'a lab drill');
@@ -1247,6 +1258,7 @@ async function loadSaved(text) {
 let titleKey = null; // the key press during which the title last came up (see the title's key handler)
 function toTitle() {
   unlock();
+  if (G.tom.space !== 'street' && roomExists(G.tom.space)) unstandRoom(G.tom.space);
   lab = null;
   G.lab = null;
   if (labEl) labEl.style.display = 'none';
@@ -1769,7 +1781,7 @@ function logic(dt) {
       footsteps(dt);
       labStep(lab, G.tom, cam, dt, G.weather.wet);
       labDraw();
-    }
+    } else dialogTick(dt);
     lap(P_PAGE);
     if (!held) stepCamera(dt);
     lap(P_CAMERA);
