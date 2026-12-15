@@ -1644,6 +1644,106 @@
    ],
    "max_slices": 1,
    "check": false
+  },
+  {
+   "id": "SB2",
+   "title": "Build B2 The cab ahead of the build (his A, 15 Dec 20:36)",
+   "brief": "jobs/SB2-build-B2.md",
+   "base": "origin/lane-base/look-b1",
+   "fetch": [
+    "lane-base/look-b1",
+    "lane-2026-11"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content",
+    "production/previews/look-quay-run-car",
+    "production/previews/look-F01"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "data",
+    "test/drivers",
+    "test/builder",
+    "build",
+    "lane"
+   ],
+   "max_slices": 6,
+   "check": true
+  },
+  {
+   "id": "SB6",
+   "title": "Build B6 Sight and sound ahead of the build (his A, 15 Dec 20:36)",
+   "brief": "jobs/SB6-build-B6.md",
+   "base": "origin/lane-base/look-b1",
+   "fetch": [
+    "lane-base/look-b1",
+    "lane-2026-11"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content",
+    "production/previews/look-quay-run-car",
+    "production/previews/look-F01"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "data",
+    "test/drivers",
+    "test/builder",
+    "build",
+    "lane"
+   ],
+   "max_slices": 6,
+   "check": true
+  },
+  {
+   "id": "SC6",
+   "title": "The look's follow-up: C6 finished on the new look, five views to F01 (his A, 15 Dec 22:10)",
+   "brief": "jobs/SC6-look-followup.md",
+   "base": "origin/lane-base/look-b1",
+   "fetch": [
+    "lane-base/look-b1",
+    "lane-2026-11"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content",
+    "production/previews/look-quay-run-car",
+    "production/previews/look-F01"
+   ],
+   "browser": true,
+   "saltline_source": true,
+   "scope": [
+    "src",
+    "data",
+    "test/drivers",
+    "test/builder",
+    "build",
+    "lane"
+   ],
+   "max_slices": 6,
+   "check": true
   }
  ],
  "review_slots": 4,
