@@ -3496,6 +3496,31 @@
     "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
    },
    "note": "B1 slice 3 on Flash, 126 turns, exit 0: pad button check built; by the builder's report every B1 oracle passes on both seeds and route P passes, but O2 under --route pick picks route R whose mark and replay fall after every drill ends (B-183): oracle flagged for the verifier's ruling. Guards clean. Second role of this session (after hb-20261215-1943-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-2117-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-15T21:15+01:00",
+   "end": "2026-12-15T21:25+01:00",
+   "minutes": 10,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 166,
+     "cache_read": 9461186,
+     "cache_write": 136634,
+     "output": 36839
+    },
+    "total": 9634825,
+    "messages": 85,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "B1 oracle flagged (B-183): ruled against the lines O2 rests on; route R's window amended to sit inside each drill's own length and frozen again (b4531bb6f); calibrated on 74111f68da40, O2 route pick seed 1990 passes. Status building. Pictures: none judged. Third role of this session (after hb-20261215-1943-build and hb-20261215-2047-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
