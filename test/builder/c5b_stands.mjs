@@ -33,6 +33,7 @@ try {
       const p = await grab(g.page);
       writeFileSync(join(out, `${s.id}-${weather}.png`), p.png);
       const row = { mean: p.mean, nearBlack: p.nearBlack, lumaStd: p.lumaStd };
+      row.eye = await g.page.evaluate(() => { const l = window.LEDGER.look(); return l ? +(+l.adaptation).toFixed(4) : null; }); // where eye adaptation stands (1: held at the pin)
       const hq = projector(s).horizonRow();
       if (s.id === 'quay_street_from_quay') row.band = await analyse(g.page, p.png, { kind: 'band', rows: [hq / H - 0.07, hq / H + 0.06], cols: [0.53, 0.74], sky: [hq / H - 0.20, hq / H - 0.12] });
       if (weather === 'bright') {
