@@ -3147,6 +3147,24 @@
    },
    "session_ms": "not reported",
    "note": "check of C5b attempt 3 continued from in_hand (stage-1-build moved only by this session's first role): check 5's runtime monitors pass (no kind new against the head); check 4 begun: A4 O1 to O3 pass, O4 cut by the session's own run timeout; A5 O1 to O4 pass on both seeds (18 min); A6 begun, cut at the role's end with no result. Owed: the rest of check 4, then green. Second role of this session (after hb-20261215-0753-verify); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1013-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-15T10:13+01:00",
+   "end": "2026-12-15T11:16+01:00",
+   "minutes": 63,
+   "job": "check",
+   "status": "ready (check in hand)",
+   "session_tokens": {
+    "fresh_input": 177,
+    "cache_read": 10037358,
+    "cache_write": 135758,
+    "output": 27121
+   },
+   "session_ms": "not reported",
+   "note": "check of C5b attempt 3 continued from in_hand (game code unmoved; stage-1-build moved by the advisor's three tool and brief commits and this session's harness amendment): A4-O4 red at first on unread camera samples alone, traced to the harness's people read deleting the world scene on slow stepped frames, amended (f950f087e, audit line) and rerun: pass on both seeds. A4a O1, O2, O4 and O3's machine half pass on both seeds; A6 O1, O3, O4, O5 pass on both seeds and O2 on 1990; A6-O2 on 20261207 cut by the run timeout, owed. Then green. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3656,10 +3674,10 @@
   "step": "C5b",
   "job": "check",
   "attempt": 3,
-  "by": "hb-20261215-0549-verify, hb-20261215-0640-verify and hb-20261215-0753-verify and hb-20261215-0854-verify",
+  "by": "hb-20261215-0549-verify, hb-20261215-0640-verify and hb-20261215-0753-verify, hb-20261215-0854-verify and hb-20261215-1013-verify",
   "commits": {
    "stage-1-wip/C5b": "7cd8797f3",
-   "stage-1-build": "f334cbab1 (game code unchanged since 435d2328d), merged clean into the branch in a scratch copy, not pushed"
+   "stage-1-build": "f950f087e (this session's harness amendment of readPeople; game code unchanged since 435d2328d), merged clean into the branch in a scratch copy, not pushed"
   },
   "build": "5f6a5d317194",
   "seeds": [
@@ -3683,13 +3701,16 @@
    "C5-O4 second run pass (20 min 40 s, under the 25 min cap); C5-O8 second run machine half pass, 40 frames; pass with C5_AX11_VERDICTS (120 judged pictures)",
    "check 5's runtime monitors (test/builder/a4a_monitors.mjs --walk, 6,000 ticks, both seeds), branch build 5f6a5d317194 against stage-1-build's head bda8bdbf9ced, run side by side: the branch nine kinds, all also on the head (ten kinds), none new; page errors 0; the logic step's 99.9th percentile 5.0 and 5.3 ms with three browsers at once, a kind the head shares",
    "check 4 part: A4 O1, O2, O3 pass on both seeds (the run was cut at this session's own 30 minute timeout during O4, no result line for O4)",
-   "check 4 part: A5 O1 to O4 pass on both seeds (18 min); A6 begun, cut at the role's end with no result"
+   "check 4 part: A5 O1 to O4 pass on both seeds (18 min); A6 begun, cut at the role's end with no result",
+   "check 4 part (hb-20261215-1013-verify, build 5f6a5d317194, the branch merged with stage-1-build in a scratch copy): A4-O4 first run red on camera samples alone (36 and 8 unread of 831, none in a wall or body); cause the harness (readPeople deleted the world scene when a stepped frame came over a real second apart on a loaded machine), amended on stage-1-build f950f087e with an audit line; rerun on the amended harness: pass on both seeds, 831 samples each, 0 unread, 0 in a wall or body, 0 page errors",
+   "check 4 part: A4a O1, O2 and O4 pass on both seeds; O3 machine screens pass on both seeds, its judged half not asked (as at C5 green, A5 and A6)",
+   "check 4 part: A6 O1, O3, O4 and O5 pass on both seeds; A6 O2 pass on seed 1990; on seed 20261207 its unbroken run read (record 245696, 60 readings) but the continued run was cut by the session run timeout of 45 minutes (page closed), no result: owed, not a fail"
   ],
   "owed": [
    "check 3: none for this step (Routes none; two seeds stand for it)",
-   "check 4: A4-O4 alone, then A5 (unless passed above), A6 and A4a oracles from New game on build 5f6a5d317194 (give each run 45 minutes; A4 whole ran past 30)",
+   "check 4: A6-O2 on seed 20261207 alone (node test/oracles/A6/run.mjs DIST --only O2 --seed 20261207; give it 40 minutes, run alone). Everything else in check 4 is done (A4 O1 to O4, A5, A6 O1 O3 O4 O5 and O2 on 1990, A4a)",
    "then green: the merge as one commit, CODEBASE-MAP, COVERAGE (LOOK-F01-* homes: GEN src/render/dressbuilder.js, TEX and GROUND src/render/core.js, MAT src/render/grime.js, SUN src/render/rig.js, POST src/render/effects.js, CARS src/render/parkedcars.js and towncars.js), progress, the tracker, the audits at green",
-   "A3-O3 on stage-1-build's head: the advisor's oracle fix 435d2328d landed; not this step's"
+   "A3-O3 on stage-1-build head: the advisor oracle fix 435d2328d landed; not this step"
   ],
   "note": "the judges were done in this session before it read the hand-off or the step's decision lines; it had read this entry and the oracle README first, as the judge's note in the record says"
  },
