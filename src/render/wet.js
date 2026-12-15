@@ -26,7 +26,9 @@ const SHARE = lookNum('look.wet_shelter_share'),
   SAT = lookNum('look.wet_saturation'),
   DRY_IN = lookNum('look.wet_carried_dries_per_game_minute'),
   MARGIN_M = lookNum('look.wet_outdoor_margin_m'),
-  SCAN_FRAMES = Math.round(lookNum('look.wet_scan_frames'));
+  SCAN_FRAMES = Math.round(lookNum('look.wet_scan_frames')),
+  HOLD_MIN = lookNum('look.wet_hold_game_minutes'),
+  SPELL_MAX_MIN = WX.bright_spell.length_game_minutes[1];
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const KINDS = ['asphalt', 'paving', 'kerbstone', 'glass', 'metal', 'paint', 'default'];
 
@@ -177,7 +179,7 @@ function scan(scene) {
         if (!e) {
           const name = m.name || o.name || (o.parent && o.parent.name) || '';
           const kind = kindOf(m, name);
-          const row = kind === 'glass' ? [0, 1, 0, 0] : (Array.isArray(m.userData && m.userData.wet) ? m.userData.wet.slice(0, 4) : (ROWS.get(kind) || ROWS.get('default') || [0.42, 0.38, 0.5, 0]).slice());
+          const row = kind === 'glass' ? [0, 1, 0, 0] : (Array.isArray(m.userData && m.userData.wet) ? m.userData.wet.slice(0, 4) : (ROWS.get(kind) || ROWS.get('default')).slice());
           e = { mat: m, name, kind, outdoor: false, row, carried: false };
           REG.set(m.uuid, e);
           if (!(m.userData && m.userData.macro)) patchOther(m, e);
@@ -231,10 +233,13 @@ function fxInside() { return insideNow; }
 export const wetView = () => W.view;
 const hidden = [];
 export function wetDrawView(renderer, scene, camera) {
+  // The wetness view reads the ground's applied wetness (the street, the pavement and the deck), so pieces that
+  // stand on it (walls, posts, street clutter) are left out of it; the sunlit view draws every lit surface.
+  const groundOnly = W.view === 'wetness';
   scene.traverse((o) => {
     if (!o.visible || !(o.isMesh || o.isLine || o.isPoints || o.isSprite)) return;
     const m = Array.isArray(o.material) ? o.material[0] : o.material;
-    const ok = o.isMesh && m && REG.has(m.uuid) && !m.transparent;
+    const ok = o.isMesh && m && REG.has(m.uuid) && !m.transparent && (!groundOnly || (m.userData && m.userData.ground));
     if (ok) return;
     o.visible = false;
     hidden.push(o);
@@ -272,7 +277,7 @@ function applyOpts(o) {
       w.kind = KIND_OF_PROFILE[over.weather] || 'dry';
       w.rain = p.rain_level;
       w.mist = p.mist;
-      w.next = G.t + 1e6;
+      w.next = G.t + HOLD_MIN;
       touched = true;
     }
   }
@@ -282,7 +287,7 @@ function applyOpts(o) {
     over.brightSpell = o.brightSpell == null ? null : !!o.brightSpell;
     const w = G.weather;
     if (over.brightSpell === true) {
-      w.bright = true; w.brightFrom = G.t; w.brightUntil = G.t + 240; w.next = Math.max(w.next, w.brightUntil);
+      w.bright = true; w.brightFrom = G.t; w.brightUntil = G.t + SPELL_MAX_MIN; w.next = Math.max(w.next, w.brightUntil);
     } else if (over.brightSpell === false) {
       w.bright = false; w.brightUntil = null; w.brightFrom = null;
     }

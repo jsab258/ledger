@@ -21,7 +21,7 @@ import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from '
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx, holdScale } from './render/effects.js';
 import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut } from './render/look.js';
-import { wetSwitch } from './render/wet.js';
+import { wetSwitch, wetStep } from './render/wet.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
@@ -1429,6 +1429,7 @@ function fixedStep() {
     JOBS.due(clock().tick);
     lap(P_JOBS);
     logic(STEP_SECONDS);
+    wetStep(); // C6 (5.12.1): Frank's coat wets and dries on the step clock, by the data's rates
     JOBS.work();
     lap(P_JOBS);
     const town = JOBS.close() + townSpentMs();

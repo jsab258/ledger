@@ -5,7 +5,8 @@
 // a point under cover takes the wetness multiplied by look.wet_shelter_share inside; it fades over
 // look.wet_shelter_edge_m outside the cover. uWetV (wWetV) selects the view: 1 the applied wetness as an untoned
 // grey, 2 the spell's own sun where it reaches the surface directly (facing it, no shadow, no cloud).
-export const WET_BOXES = 8;
+import LOOK_TEXT from '../../data/look.json' with { type: 'text' };
+export const WET_BOXES = Math.round(JSON.parse(LOOK_TEXT).numbers.find((n) => n.id === 'look.wet_shelter_boxes').value);
 export const WET_PARS = `uniform float wWet; uniform float wInside; uniform float wWetV; uniform vec2 wWetUp; uniform vec4 wWetS; uniform vec4 wWetSun; uniform vec3 wShMin[${WET_BOXES}]; uniform vec3 wShMax[${WET_BOXES}];
 uniform vec4 wCloud; uniform vec2 wCloudK; uniform vec3 wSunW;
 float wHash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }

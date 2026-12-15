@@ -1014,6 +1014,12 @@
    "value": 0.175,
    "unit": "albedo 0 to 1",
    "src": "5.3.2 prior research: measured wet flags albedo 0.13 to 0.22 (midpoint); divided by wet_street_table's rain share of dry 0.57 for the dry albedo the ground texture is scaled to"
+  },
+  {
+   "id": "look.wet_hold_game_minutes",
+   "value": 10080,
+   "unit": "game minutes",
+   "src": "builder's first value: the wet() weather switch holds the weather record from changing for a week of game days, so an oracle's weather stands through its steps"
   }
  ],
  "materials": [
