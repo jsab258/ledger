@@ -78,7 +78,7 @@ vec3 qSky(vec3 d, float r){
 const COMMON_F = `uniform float uWet; uniform float uPuddle; uniform float uRain; uniform float uDry; uniform float uTime; uniform float uInside; uniform float uSpecK; uniform float uView;
 uniform sampler2D tRand; uniform vec4 uWetP; uniform vec4 uMacro; uniform vec3 uFoot; uniform float uTint; uniform vec3 uMirrorCut;
 uniform sampler2D uTownLamp; uniform vec4 uTownLampBox; uniform vec4 uTownLampOn; uniform vec3 uSodiumNow; uniform vec3 uShopCol; uniform vec4 uLampK;
-uniform vec3 uSheltLo[8]; uniform vec3 uSheltHi[8]; uniform vec2 uSheltK; uniform float uRoomK; uniform float uEnvK;
+uniform vec3 uSheltLo[8]; uniform vec3 uSheltHi[8]; uniform vec2 uSheltK; uniform float uRoomK; uniform float uEnvK; uniform float uGlareCap;
 varying vec3 vGp; varying vec3 vGn; varying vec4 vGr;
 ${SKY_GLSL}
 float qWetOut = 0.0;
@@ -226,7 +226,7 @@ const VIEW_F = `if (uView > 0.5) { float qv = qWetOut;
 const SKY_R = '\n#ifndef USE_ENVMAP\n  { vec3 qR = reflect(-geometryViewDir, geometryNormal); qR = inverseTransformDirection(normalize(mix(qR, geometryNormal, material.roughness * material.roughness)), viewMatrix); if (uMirrorCut.x > 0.5) qR.y = -qR.y; radiance = qSky(qR, material.roughness) * uEnvK; }\n#endif';
 const ALL = []; // every patched material, for the look's switches and the wet read
 export const surfaces = () => ALL;
-const SHARED = ['uSkyA', 'uSkyB', 'uSkyT', 'uSkyG', 'uSkyDir', 'uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
+const SHARED = ['uGlareCap', 'uSkyA', 'uSkyB', 'uSkyT', 'uSkyG', 'uSkyDir', 'uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
 
 // A material with its rows (by name; the default rows where the data names none for it). o: ground (a ground kind:
 // the row's ground numbers), glass (a see-through pane: its share), room (a room behind glass: lit by its own light,
@@ -287,10 +287,11 @@ export function grimed(mat, name = 'default', o = {}) {
       if (o.room) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * uRoomK * (1.0 - uInside);\n  diffuseColor.rgb *= mix(' + ROOM_DIM.toFixed(3) + ', 1.0, uInside);');
       if (o.glass) f = f.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor = vec4(totalSpecular + totalEmissiveRadiance + totalDiffuse * ' + (o.glass * 0.22).toFixed(3) + ', ' + o.glass.toFixed(3) + ');');
     }
-    // the lamps' light by night on what the surface gives back, and the key's own highlight by its share
+    // the lamps' light by night on what the surface gives back, and the key's own highlight by its share, held under
+    // the glare's cap as the harbour's is (look.glare_cap: glare reads as glare and is not blown white, C5b-O6)
     f = f.replace(
       '#include <lights_fragment_end>',
-      '#include <lights_fragment_end>\n  reflectedLight.directSpecular *= uSpecK;\n  reflectedLight.directDiffuse += material.diffuseContribution * RECIPROCAL_PI * qLamp(vec3(vGp.x, qY(), vGp.z), ' + (gnd ? 'vec3(0.0, 1.0, 0.0)' : 'normalize(vGn) * vec3(1.0, uMirrorCut.x > 0.5 ? -1.0 : 1.0, 1.0)') + ');' + (gnd ? '\n' + GLINTS : ''),
+      '#include <lights_fragment_end>\n  reflectedLight.directSpecular = min(reflectedLight.directSpecular * uSpecK, vec3(uGlareCap));\n  reflectedLight.directDiffuse += material.diffuseContribution * RECIPROCAL_PI * qLamp(vec3(vGp.x, qY(), vGp.z), ' + (gnd ? 'vec3(0.0, 1.0, 0.0)' : 'normalize(vGn) * vec3(1.0, uMirrorCut.x > 0.5 ? -1.0 : 1.0, 1.0)') + ');' + (gnd ? '\n' + GLINTS : ''),
     );
     sh.fragmentShader = f.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  ' + VIEW_F);
   };
