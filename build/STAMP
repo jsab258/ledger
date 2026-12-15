@@ -3,6 +3,6 @@
  "role": "advisor",
  "step": "look-job-hold",
  "claimed": "2026-12-15T16:24:43+00:00",
- "refreshed": "2026-12-15T16:24:43+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-15T16:24:50+00:00",
+ "state": "stopped"
 }
