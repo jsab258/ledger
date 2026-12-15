@@ -177,3 +177,60 @@ Measured on the three grey stand frames (display luma, 0 to 255; the landing, Qu
 8. Not run in this pass: every oracle outside the nine above (C5b-O5, which LOOK-1 left failing on the grey day's far band, among them), and the frame time on his card.
 
 For the recipe (to carry into RECIPE.md when the look goes into the build): when wet ground reads dead under an overcast sky, compare the level of the sky as drawn with the level of the sky light before touching roughness: a mirror can only give back what the picture's sky holds. And read the eye's state before raising any light: a gain the eye takes back darkens everything the gain did not reach. Cost: about an hour. Evidence: the frames above and this section.
+
+## LOOK-1c, exposure and grain
+
+One short pass on branch `look-1-exp` (from `look-1`, worktree `/home/claude/lookjob`; one session, no helpers, nothing from the web). Two blind judges had called the grey day dim, low in contrast and grainy, noisy, muddy. His ruling of 15 Dec 21:18 replaces the one of 29 Oct (the day one stop darker, never brightened): the day stands half a stop brighter than the 29 Oct pin, and the visible grain goes.
+
+### Exposure
+
+1. `data/light-weather.json` `elevation_keys.curves.exposure_pin`: the day keys times 1.414, 6 degrees 4.0 to 5.656 and 3 degrees 3.4 to 4.808; dusk and night keys as they were; the note cites his ruling. The 52 hourly rows derived from the curve (those whose elevation the change reaches) and the day state's text follow it; `bright_spell.exposure_note` and the file's sources say the same.
+2. The 29 Oct pin was also held in code. `src/render/look.js` set the browser scene's light share against the curve's top (`PIN_TOP / pin`), so exposure was `pin x share`, the same at every elevation: no change to the curve could ever reach the picture, and raising the top would have lifted the night too. The share is now set against the 29 Oct pin itself (new row `look.scene_pin_ref`, 4.0), and where the pin stands over it the share of the rise lifts the picture after the eye's adaptation (`dayLift`). The eye measures the scene before exposure and aims by `pin x share`, which is unchanged, so it does not take the lift back.
+3. What it reaches: by day from about 2 degrees of elevation up (1.2 at 3 degrees, 1.414 from 6; the stands' afternoon is far above it); not dusk or night (the pin is under 4.0 there; the night frames read exposure 1.758, as before); not a bright spell, which keeps its own exposure (`look.spell_exposure` over what the eye settles at; its frames read lift 1). Indoors by day is lifted with the street.
+4. Read at the three stands (`LEDGER.look()`, grey, seed 1990): the eye at 0.86, 0.73 and 0.90 (LOOK-1b: 0.78, 0.71, 0.89), the lift 1.414. The grey frames' mean display luma went from 84, 84 and 78 to 103, 103 and 97 (F01's: 102, 109 and 86), their lower half from 63, 64 and 72 to 77, 81 and 90 (F01's: 67, 72 and 73). The rain frames went the same way (83, 84 and 78 to 103, 102 and 96); the bright frames stand where they were (105, 91 and 90 to 107, 91 and 89) and the night frames too (10, 26 and 40 to 10, 26 and 42).
+5. `look.adapt_outdoor_max` stays 1 (the eye never lifts the street above the pin; the pin is now the higher one).
+
+### The grain: what it was
+
+Measured on the frames themselves (high-frequency energy: each pixel less the mean of its 3 by 3, standard deviation in 0 to 255 luma), with crops at full size beside F01's:
+
+1. The film grain. On the flat grey sky the whole of the pixel-to-pixel noise was the grain: 2.4 to 2.5 against F01's 0.3 to 0.7 (F01 draws none). 0.02 sounds small but it is white noise of plus or minus 5 levels on every pixel. Now `look.grain_day` 0.005 (dusk and night keep their ratios to it); the dither (one level) stays against banding.
+2. Aliased shader noise. The patch's value noise reads a 256 by 256 random texture with no mipmaps, and the ground's grain runs at 43 cells a metre (2.3 cm), its fine noise at 9, the walls' wet streaks at 31: past about 15 m from the eye a cell is under a pixel, so each pixel drew a random cell. That speckle went into the road's roughness, into its mirror (between puddles the mirror was scaled 0.55 to 1.45 by the grain, pixel by pixel), into the film's edges and the walls' streaks: the road's and wall's "noisy, muddy". Now `qn` and `qn2` fade to their mean as their cells shrink from 0.2 to 0.5 of a pixel (`grime.js` `qAA`, row `look.noise_aa`), the clamping method of procedural texturing; near to, nothing changes. The rain beads (170 a metre) fade the same way.
+3. Specular aliasing. The rain's film keeps the setts' and planks' relief under a smooth, bright sheen (LOOK-1b), and relief finer than a pixel sparkles: at the landing the quay's setts drew as a hard white grid. Every patched material now adds the shading normal's spread across the pixel to its roughness (geometric specular anti-aliasing, `SPEC_AA`, row `look.specular_aa`: twice the filter's variance 0.25 and the clamp 0.18). Where relief is finer than a pixel the sheen widens to what the pixel really holds; near to, the setts still catch the light one by one, and the wet road still mirrors the street.
+4. The unsharp mask. At 0.3 it lifts every pixel-sized difference by up to 60%, the shadow filter's rotation and what aliasing was left among them. Now `look.sharpen` 0.15; edges keep FXAA.
+5. Looked at and left: the soft shadows' disc is turned pixel by pixel (interleaved gradient noise, 8 and 16 taps). With no temporal pass to average it this leaves a fine pattern in wide penumbrae; on the grey day the key is half the old one and the penumbrae faint, and with the mask halved I could not single it out in the frames. More taps or a temporal pass is the mend if it shows on his card. Rain streaks are drawn rain.
+
+The noise measure on the grey frames (whole frame; the landing, Quay Street from the quay, Mickey's front): LOOK-1b 9.0, 5.8 and 7.4; LOOK-1c 6.5, 4.7 and 6.8 (F01's 9.1, 6.6 and 9.3), lower though the picture is a fifth brighter and every difference with it. On the rain frames 7.2, 5.4 and 7.2 to 5.4, 4.5 and 6.6; the bright 8.5, 6.1 and 7.9 to 8.6, 4.8 and 6.7; the night 2.2, 4.7 and 6.6 to 1.2, 3.0 and 5.1. The flat sky: 2.5 and 2.4 to 1.0 and 0.8.
+
+### Files
+
+`data/light-weather.json` (the curve, its rows and notes), `data/look.json` (new rows `look.scene_pin_ref`, `look.noise_aa`, `look.specular_aa`; `look.sharpen` amended), `data/tune.json` (`look.grain_day` amended), `src/render/look.js` (the reference pin and `dayLift`; `look()` reports `dayLift`), `src/render/grime.js` (`qAA`, the band-limited `qn` and `qn2`, the beads' fade, `SPEC_AA`; program cache key `L1c`). `python3 harness/data_validator.py --data data`: 0 failures. No new pass, mesh or texture; the shader adds two derivative reads a noise call and one a pixel for the specular term.
+
+### The frames
+
+In `/home/claude/lookjob-frames-exp/`: the twelve stand frames (`landing`, `quay_street_from_quay`, `mickeys_front`, each `-grey`, `-bright`, `-rain`, `-night`) and `yard-bright.jpg`, taken with LOOK-1b's script and settings (seed 1990, the harness's fixed views, 1,600 by 900, under 500 KB, 1,700 steps before the first so the opening's hint has gone).
+
+### Test results
+
+Run with pictures, as they stand in `test/oracles`, on both seeds (1990 and 20261207, which read alike), against the build of commit 7fcecc926 (the only code commit of this pass), on this session's software renderer.
+
+| Test | Result | What it read |
+|---|---|---|
+| C5-O1 adaptation never brightens the day street | pass | 19 pairs a seed; the worst lift of "on" over "the pin alone" 0.00044 and 0.00041 (0.008 allowed); adaptation 0.943 at the stands. The pin alone now carries the lift, so it compares against the new pin |
+| C5-O2 pin and grade from data | pass | look().pin 5.656 at 18.2 and 17.2 degrees, the curve's 5.656 (state day; the grade, AgX 0.25 and tone mapping as before) |
+| C5b-O1 the three stands in both weathers | pass, with less room at the landing | the spell's picture differs from the grey day's by 0.103, 0.122 and 0.113 (0.09 wanted; LOOK-1b: 0.123, 0.111 and 0.123): the grey landing now stands nearly as bright as the spell's, which keeps its own exposure. Near-black shares 0.01 to 0.08; 220 pieces, none without grime or a macro row. The deck's gloss spread (logged, no pass line) 0.20 grey and 0.29 bright |
+| C5b-O4 brick and paving colour | pass | brick at Quay Street from the quay: hue 53.6, chroma 11.0, pink share 0.04; at Mickey's front: hue 55.5, chroma 12.8, pink share 0.02; paving chroma 3.1 and 2.5. The chroma's room over its floor of 8 is back (LOOK-1b: 8.4 and 10.4), but the brighter picture draws the brick yellower: the hue band ends at 56.7, so Mickey's front has 1.2 of room (LOOK-1b: 51.7) |
+| C5b-O6 glare not blown | pass | no blown pixel at any stand (the spell is not lifted) |
+| C6-O2 wet albedo | pass | asphalt 0.0749, flags 0.1425, kerb 0.1157, as before (the data's figures) |
+| C6-O5 nothing under the ground in a reflection | pass | the sunk probe in no frame over the allowance (worst 0); the control fills 3.7% and 4.8% |
+
+C5-O1 and C5-O2 and the old pin. Both read the pin from `data/light-weather.json`, so both pass on the new curve as they stand. What still carries the 29 Oct pin is their text, and through it the blueprint's: C5-O2's source line and its README row quote 5.12.2 step 2 ("day 4.0, night 0.4", "held 4.0 above +6 degrees"); C5-O1's quotes step 2's "never makes the street brighter than the pin". Read against the old figure, O2 would fail by 41% (5.656 against 4.0, 2% allowed). The amended values his ruling needs: day 5.656, held above +6 degrees; 3 degrees 4.808; dusk and night unchanged (2.0 at sunset, 0.4 at night); the planted fault "pin 4.0 at night elevation" still a fault. C5-O1's rule holds as written once "the pin" is the new one. C5-O6's grey-day line ("one stop darker, never brightened (29 Oct)") and C5b-O5's note (the pin of 29 Oct that "forbids brightening") need the same words. I did not edit `test/oracles/`.
+
+### What I could not do, and where I guessed
+
+1. The lift's reach near sunset is mine: the browser scene's picture had never followed the pin (the share cancelled it), so the half stop is carried from where the pin passes the 29 Oct day pin (about 2 degrees) and is whole from 6 degrees. Under 2 degrees the picture is as before; the data's curve between 3 degrees and sunset is higher than before, but nothing in the browser draws it.
+2. Indoors by day is lifted with the street; the ruling names the day, not the street. If rooms by day now read too bright, `dayLift` can be kept to the street.
+3. The numbers are first values: the grain at 0.005, the mask at 0.15, the noise's fade from 0.2 to 0.5 cells a pixel; the specular term's are the published defaults as I recall them (nothing fetched). The frames were judged by eye at full size and by the high-frequency measure above, beside F01's and LOOK-1b's.
+4. The landing's deck is lighter and its sheen wider: the half stop, and the specular term, which no longer lets plank relief finer than a pixel sparkle. It still reads wet; whether it reads wet enough beside F01 is a judge's call.
+5. The soft shadows' per-pixel disc turn is left as it was (see the grain, item 5).
+6. Not run: every other oracle (A4a, C5b-O3 and O5, C6-O1, O3 and O4, the rest of C5); the frame time on his card. The shader's added cost (two derivative reads a noise call, one a pixel for the specular term) is small but not measured.
