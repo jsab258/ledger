@@ -3318,6 +3318,31 @@
    },
    "session_ms": "not reported",
    "note": "Review 9 at 1,959.1 builder minutes: three green parts of S01 played off their routes (A4 walk R, C5 look H, A5 talk R), 20 keyframes judged, five C5b code files all real; one finding against C5b (the stepped clock's picture not redrawn at control after New game), A5's and A4a's earlier findings seen again. Second role of this session (after hb-20261215-1427-verify, which read C6's notes; none of the steps played here); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1727-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-15T17:27+01:00",
+   "end": "2026-12-15T18:31+01:00",
+   "minutes": 64,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 132,
+     "cache_read": 8270386,
+     "cache_write": 155280,
+     "output": 45045
+    },
+    "total": 8470843,
+    "messages": 67,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Opening B1: mark checked (first, Fable: no Labs, drill, Reset or notes box on the head); six oracles written from the B1 block, 6.11.1, 6.11.2, 5.5.1, 5.5.2 and FINISH-1; calibrated O1 to O5 with scratch drivers, O6 left in hand because the full two-seed run of 30 plays outran the session. Pictures: none judged. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3875,8 +3900,14 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "C6 attempt 1 failed at 15:05 by hb-20261215-1428-verify; nothing in hand"
+  "step": "B1",
+  "job": "open",
+  "note": "Oracles written and committed at a1e6e562840a (test/oracles/B1, O1 to O6). Red on build 5f6a5d317194: O1, O2 both seeds; O3, O5 seed 1990, each on its missing capability; O4 passes and is kept as a regression guard. Left: O6's calibration on both seeds (--only O6 with scratch Pace and Doors drivers), O3 to O5 on seed 20261207, then the opening commit 'B1 tests red' and status red, attempts 1, slices 0, slices_left 4.",
+  "commits": {
+   "oracles": "a1e6e562840a87c1015bc5c0877fa0a4b61944d4",
+   "stage_1_build_head_before": "5f6a5d317194"
+  },
+  "by": "hb-20261215-1727-verify"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
