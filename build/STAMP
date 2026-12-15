@@ -3,6 +3,6 @@
  "role": "advisor",
  "step": "cost-stop",
  "claimed": "2026-12-15T09:00:24+00:00",
- "refreshed": "2026-12-15T09:00:24+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-15T09:00:36+00:00",
+ "state": "stopped"
 }
