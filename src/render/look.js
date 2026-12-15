@@ -32,10 +32,14 @@ export const lookMacro = (name) => MACRO_ROWS.get(name) || MACRO_ROWS.get('defau
 // null for a material that is not painted.
 const PAINT_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.paint)).map((m) => [m.id, m.paint]));
 export const lookPaint = (name) => PAINT_ROWS.get(name) || null;
-// C5b (LOOK-F01-GROUND): a ground material's wet row (the darkening at full wetness, the mirror's share between
-// puddles, the puddles' share); null for a material that does not lie open to the rain.
+// C6 (5.12.1): every material's wet row, four numbers: darkening at full wetness, roughness multiplier when wet,
+// wetness on vertical faces, rain bead amount. A name the data does not give takes the row called default.
 const WET_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.wet)).map((m) => [m.id, m.wet]));
-export const lookWet = (name) => WET_ROWS.get(name) || null;
+export const lookWet = (name) => WET_ROWS.get(name) || WET_ROWS.get('default') || null;
+// C5b (LOOK-F01-GROUND): the ground's film and puddles (the mirror's share between puddles, the puddles' share); null
+// for a material that is not level ground open to the rain.
+const GROUND_WET = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.wet_ground)).map((m) => [m.id, m.wet_ground]));
+export const lookWetGround = (name) => GROUND_WET.get(name) || null;
 const CURVES = LW.elevation_keys.curves;
 const GRADE = LW.colour_grade;
 const RAD = Math.PI / 180;

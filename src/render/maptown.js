@@ -10,7 +10,8 @@ import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
 import { dressStreet } from './dress.js';
 import { parkCars } from './parkedcars.js';
-import { lookNum, lookHex, lookTones } from './look.js';
+import { lookNum, lookHex, lookTones, lookWet } from './look.js';
+import { wetShelter } from './wet.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
@@ -355,9 +356,16 @@ export function buildMapTown(scene, offset, renderer) {
   mapTown.root = root;
   // 5.12.5: every surface material carries its macro row and draws the grime its pieces are baked with
   const L = (o) => grimed(new THREE.MeshLambertMaterial(o));
-  const ground = (t, row, normal) => {
+  // C6 (5.3.2, 5.12.1): the ground's dry colour is scaled so that at wetness 1 it reads the measured wet reflectances
+  // of 5.3.2 (data/look.json look.albedo_*_wet) through the wet_street_table rain share of dry (1 - the row's
+  // darkening); t.mean is the texture's mean linear luminance as the oracles read it (core.js canvasLinearMean)
+  const ground = (t, row, normal, targetWet, mean) => {
     const m = grimed(new THREE.MeshLambertMaterial({ map: t, normalMap: normal || null, side: THREE.DoubleSide }), row);
     if (normal) m.normalScale.set(RELIEF[1], RELIEF[1]);
+    if (targetWet != null && mean > 0) {
+      const share = 1 - lookWet(row)[0], k = targetWet / share / mean;
+      m.color.setRGB(k, k, k);
+    }
     m.userData.ground = true;
     return m;
   };
@@ -393,9 +401,9 @@ export function buildMapTown(scene, offset, renderer) {
     },
     stone: relief(brickTex('stone', COURSE_MM, RELIEF[0])),
     slate: grimed(new THREE.MeshLambertMaterial({ map: slateTex(), side: THREE.DoubleSide }), 'slate'), // C5b: its own row, which carries wet
-    asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
-    flags: ground(GT.flags.map, 'paving', GT.flags.normalMap),
-    setts: ground(GT.setts.map, 'setts', GT.setts.normalMap),
+    asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap, lookNum('look.albedo_asphalt_wet'), GT.asphalt.mean),
+    flags: ground(GT.flags.map, 'paving', GT.flags.normalMap, lookNum('look.albedo_paving_wet'), GT.flags.mean),
+    setts: ground(GT.setts.map, 'setts', GT.setts.normalMap, lookNum('look.albedo_paving_wet'), GT.setts.mean),
     planks: ground(plainTex('planks'), 'deck'),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
@@ -419,6 +427,7 @@ export function buildMapTown(scene, offset, renderer) {
   M.flags.userData.kind = 'paving';
   M.setts.userData.kind = 'setts';
   M.water.userData.kind = 'water';
+  M.water.userData.wetKind = 'glass'; // C6 (5.12.1): glass and water take the glass row (0, 1, 0, 0)
   // C5b (LOOK-F01-POST, the sea; the sun glare fault of F01's judging): the harbour mirrors the sky by the angle it
   // is seen at, the slate of the departing rain away from the sun and the bright side toward it, and the sun's own
   // highlight on it is held under a cap so the glare reads as glare and never as a blown white
@@ -1152,6 +1161,10 @@ export function buildMapTown(scene, offset, renderer) {
     put(g, posts, M.iron, 'shelter posts');
     put(g, panels, paint('#2f3a33', 'paint_iron'), 'shelter panels');
     put(g, panes, M.glass, 'shelter glass');
+    // C6 (5.12.1 Dry under awnings): the shelter's box, map frame: its roof's own plan from floor to roof, plus the
+    // soft edge (the roof is built 0.3 m wider and deeper than its plot, look.wet_shelter_roof_over_m)
+    const over = lookNum('look.wet_shelter_roof_over_m');
+    wetShelter({ id: p.id, kind: 'shelter', min: [b.x0 - over, b.y0 - over, 0], max: [b.x1 + over, b.y1 + over, h] });
   }
   for (const p of plots) {
     if (p.building && p.use === 'shelter') shelter(p);
@@ -1277,6 +1290,42 @@ export function buildMapTown(scene, offset, renderer) {
     add('#33383a', bbox(0.3, 0.14, 0.5, q.x, q.y + 0.3, z + 1.0));
     put(root, [box(0.84, 0.84, 1.95, q.x, q.y, z + 0.1)], M.glass, 'kiosk glass ' + q.id);
   }
+  // C6 (5.12.1 Dry under awnings; data/map.json shelters, kind bus_shelter): the roofed shelter at a bus stop, a steel
+  // cantilever of the kit's own colours standing on the pavement as it falls: two posts and a half-glazed screen at the
+  // back of the pavement, a level roof out toward the kerb, a perch along the screen, and the stop's own post under the
+  // roof's front edge carrying the flag above it. Its sheltered box is the roof's own plan, from the lowest made
+  // ground under it and its soft edge to the roof's underside.
+  function busShelter(q, sh, z) {
+    const r = drivable.filter((d) => (d.left && d.left.kind === 'pavement') || (d.right && d.right.kind === 'pavement')).sort((a, b) => distTo(a, q.x, q.y) - distTo(b, q.x, q.y))[0];
+    if (!r) return;
+    const t = toward(q.x, q.y, r.id), alongY = Math.abs(t[0]) >= Math.abs(t[1]), sgn = alongY ? Math.sign(t[0]) : Math.sign(t[1]);
+    const side = Math.max(r.left && r.left.width_m ? r.left.width_m : 0, r.right && r.right.width_m ? r.right.width_m : 0);
+    const back = r.carriageway_m / 2 + side - distTo(r, q.x, q.y);
+    const at = (u, v) => (alongY ? [q.x + v * sgn, q.y + u] : [q.x + u, q.y + v * sgn]);
+    const size = (su, sv) => (alongY ? [sv, su] : [su, sv]);
+    const pc = (mk, su, sv, h, u, v, z0) => mk(...size(su, sv), h, ...at(u, v), z0);
+    const g = new THREE.Group();
+    g.name = sh.id;
+    root.add(g);
+    const H = K('shelter.height_m'), half = 1.65, vb = -(back - 0.22), v0 = -(back - 0.08), v1 = 0.22, edge = lookNum('look.wet_shelter_edge_m');
+    const zs = [-half - edge, half + edge].map((u) => surface(...at(u, 0))), zLow = Math.min(...zs), top = z + H;
+    const iron = paint('#2f3a33', 'paint_iron');
+    put(g, [pc(bbox, 2 * half, v1 - v0, 0.1, 0, (v0 + v1) / 2, top), pc(box, 2 * half + 0.04, 0.04, 0.16, 0, v1, top - 0.06)], iron, 'bus shelter roof');
+    const posts = [];
+    for (const u of [-half + 0.15, half - 0.15]) {
+      const zu = surface(...at(u, vb));
+      posts.push(pc(bbox, 0.1, 0.1, top - zu, u, vb, zu));
+    }
+    posts.push(cyl(0.04, 0.04, top + 0.75 - z, q.x, q.y, z, 8));
+    put(g, posts, M.iron, 'bus shelter posts');
+    const len = 2 * half - 0.3;
+    put(g, [pc(box, len, 0.05, z + 0.9 - zLow + 0.3, 0, vb, zLow - 0.3), pc(box, len, 0.05, 0.06, 0, vb, top - 0.06)], iron, 'bus shelter screen');
+    put(g, [pc(box, len, 0.02, top - 0.06 - (z + 0.9), 0, vb, z + 0.9)], M.glass, 'bus shelter glass');
+    put(g, [pc(bbox, 1.8, 0.1, 0.04, 0, vb + 0.12, z + 0.5), pc(bbox, 1.8, 0.1, 0.04, 0, vb + 0.25, z + 0.5), pc(box, 0.05, 0.3, 0.05, -0.7, vb + 0.17, z + 0.45), pc(box, 0.05, 0.3, 0.05, 0.7, vb + 0.17, z + 0.45)], paint('#3f3526', 'paint_iron'), 'bus shelter perch');
+    put(g, [pc(box, 0.4, 0.04, 0.4, 0, 0, top + 0.32)], paint('#d9d2b8', 'paint_iron'), 'bus stop flag');
+    const [ax, ay] = at(-half, v0), [bx, by] = at(half, v1);
+    wetShelter({ id: sh.id, kind: sh.kind, min: [Math.min(ax, bx), Math.min(ay, by), zLow], max: [Math.max(ax, bx), Math.max(ay, by), top] });
+  }
   for (const q of MAP.street_furniture) {
     if (!inZone(q.x, q.y)) continue;
     const z = surface(q.x, q.y);
@@ -1288,8 +1337,12 @@ export function buildMapTown(scene, offset, renderer) {
       add('#7f8684', cyl(0.24, 0.2, 0.7, q.x, q.y, z, 12));
       add('#6f7674', cyl(0.26, 0.26, 0.05, q.x, q.y, z + 0.7, 12));
     } else if (q.kind === 'bus_stop') {
-      add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
-      add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
+      const sh = (MAP.shelters || []).find((s) => s.kind === 'bus_shelter' && s.at === q.id);
+      if (sh) busShelter(q, sh, z);
+      else {
+        add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
+        add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
+      }
     } else if (q.kind === 'bench') {
       add('#3f3526', bbox(1.6, 0.4, 0.06, q.x, q.y, z + 0.42));
       add('#3f3526', bbox(1.6, 0.06, 0.4, q.x, q.y + 0.2, z + 0.5));

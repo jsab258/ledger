@@ -16,6 +16,7 @@ import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance
 import { clamp, lerp } from '../util.js';
 import { rng } from './dressbuilder.js';
 import { G, hour } from '../state.js';
+import { wetFrame, wetView, wetDrawView, wetInside, wetStep } from './wet.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
 import { WATER } from '../map.js';
@@ -358,17 +359,24 @@ function mkRain(n) {
       uLampOn: U.uLampOn,
       uSodium: U.uSodium,
       uDay: { value: 1 },
+      uShMin: U.uShMin,
+      uShMax: U.uShMax,
     },
     // uDrop: a drop's least and most speed as shares, its length in seconds of travel, its least width (m).
     // uFade: fade in from and to (m from the eye), fade out from this share of the box's half, the pixel's share
     // of the least width. p is in the prototype's frame, as the lamp map is; uOld brings it to the drawn world.
     vertexShader: `attribute vec4 aS; uniform vec3 uOld; uniform vec3 uCam; uniform vec3 uBox; uniform vec3 uVel; uniform vec4 uDrop; uniform vec4 uFade; uniform float uTime; uniform float uAmt; uniform float uPix;
-      uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL; varying vec2 vQ;
+      uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec3 uShMin[8]; uniform vec3 uShMax[8]; varying float vA; varying float vL; varying vec2 vQ;
       void main(){ vec3 vel = uVel * mix(uDrop.x, uDrop.y, aS.w); vec3 p = aS.xyz * uBox + vel * uTime;
         p = mod(p - uCam + uBox * 0.5, uBox) - uBox * 0.5 + uCam;
         vec3 dir = normalize(vel); float len = uDrop.z * length(vel);
         vec3 toCam = uCam - p; float dist = max(length(toCam), 1e-4); toCam /= dist; vec3 side = normalize(cross(dir, toCam));
         float w = max(uDrop.w, dist * uPix * uFade.w), on = step(fract(aS.w * 3.77), uAmt);   // a drop not drawn is a point: it costs no pixel
+        // C6 (5.12.4): drops are removed under cover (5.12.1's dry mask), boxes in the drawn world
+        vec3 ww = p + dir * (position.y * len) + uOld;
+        for (int i = 0; i < 8; i++) { vec3 a = ww - uShMin[i], b = uShMax[i] - ww;
+          float cov = step(0.0, min(min(a.x, b.x), min(a.z, b.z))) * step(-0.05, a.y) * step(0.0, b.y);
+          on *= 1.0 - cov; }
         vec3 wp = p + (dir * (position.y * len) + side * (position.x * w)) * on;   // the quad faces the eye: side, then the fall
         vec3 e = abs(p - uCam) / (uBox * 0.5);
         vA = (uDrop.w / w) * smoothstep(uFade.x, uFade.y, dist) * (1.0 - smoothstep(uFade.z, 1.0, max(e.x, max(e.y, e.z)))) * on;
@@ -740,8 +748,10 @@ export function frame(dt, t, cost) {
     ins = fx.inside;
   const dusk = Math.exp(-Math.pow((h - 18.0) / 0.85, 2)) + Math.exp(-Math.pow((h - 7.0) / 0.8, 2)) * 0.8;
   U.uTime.value = t;
-  U.uWet.value = w.wet;
-  U.uRain.value = w.rain;
+  wetInside(ins);
+  const wetS = wetFrame(scene, camera); // C6: the street's wetness, the rain level, the sheltered boxes' uniforms
+  U.uWet.value = wetS.wetness;
+  U.uRain.value = wetS.rainLevel;
   U.uNight.value = n;
   U.uLampOn.value.set(s.on, s.on, s.late, s.early);
   U.uFerry.value.w = s.ferry ? 0 : 1;
@@ -971,6 +981,12 @@ export function frame(dt, t, cost) {
   gu.uFilter.value.set(...colourFilter());
   if (L.view === 'kinds') {
     drawKinds();
+    return;
+  }
+  // C6: the wet views (wetness, sunlit) draw straight to the screen, the post chain bypassed
+  const wv = wetView();
+  if (wv === 'wetness' || wv === 'sunlit') {
+    wetDrawView(renderer, scene, camera);
     return;
   }
   renderReflection();

@@ -21,6 +21,7 @@ import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from '
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx, holdScale } from './render/effects.js';
 import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut } from './render/look.js';
+import { wetSwitch } from './render/wet.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
@@ -497,6 +498,8 @@ async function boot() {
     lookCut(); // the light was set, not played: the eye opens settled on it (look.js, B-152)
     return w;
   };
+  // C6 (5.12.1, test/oracles/C6/README.md "What the game owes"): the wet read and its look switch. Never game state.
+  hook.wet = (o) => wetSwitch(o, gfx().scene);
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.

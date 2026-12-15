@@ -51,7 +51,28 @@ export const U = {
   // where the pattern lies now (east, north; it drifts); and the two edges of the shade in the pattern's own value
   uCloudShade: { value: new THREE.Vector4(0.01, 0, 0, 0) },
   uCloudK: { value: new THREE.Vector2(0.4, 0.6) },
+  // C6 (5.12.1): the wet views, the sheltered boxes (grown by their soft edge, in the drawn world: x east, y up,
+  // z minus map y), the spell's sun toward it (xyz, w: a spell is lit), and the up face's edges
+  uWetV: { value: 0 }, // 0 the picture, 1 the wetness view, 2 the sunlit view
+  uWetS: { value: new THREE.Vector4(0.12, 0.3, 0, 0) }, // the share under cover, the soft edge
+  uWetSun: { value: new THREE.Vector4(0, 1, 0, 0) },
+  uWetUp: { value: new THREE.Vector2(0.15, 0.85) },
+  uShMin: { value: Array.from({ length: 8 }, () => new THREE.Vector3(1e9, 1e9, 1e9)) },
+  uShMax: { value: Array.from({ length: 8 }, () => new THREE.Vector3(-1e9, -1e9, -1e9)) },
 };
+// C6 (5.12.1 wet colour): the mean linear luminance of a drawn canvas as the oracles read it (drawn to 64 by 64,
+// each texel decoded from sRGB to linear), for ground whose dry albedo is set against the measured reflectances
+export function canvasLinearMean(c) {
+  const small = document.createElement('canvas');
+  small.width = small.height = 64;
+  const x = small.getContext('2d');
+  x.drawImage(c, 0, 0, 64, 64);
+  const d = x.getImageData(0, 0, 64, 64).data,
+    lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  let s = 0;
+  for (let i = 0; i < d.length; i += 4) s += 0.2126 * lin(d[i] / 255) + 0.7152 * lin(d[i + 1] / 255) + 0.0722 * lin(d[i + 2] / 255);
+  return s / (d.length / 4);
+}
 // C5b (LOOK-F01-SUN; F01 HANDOFF.md guess 2, its own addition): broken cloud between a bright spell's low sun and the
 // street lays wide soft patches of shade over it. The shade takes the sun's own light only (the sky's light stays),
 // and a point is shaded by where its ray to the sun meets the ground, so the edge of a patch leans up a wall the
@@ -368,7 +389,7 @@ export function groundTex(kind, tones) {
       hx.fillStyle = `rgb(${v},${v},${v})`;
       hx.fillRect(rr() * S, rr() * S, 2, 2);
     }
-    return { map: tex(c), normalMap: normalFrom(h, 1.2) };
+    return { map: tex(c), normalMap: normalFrom(h, 1.2), mean: canvasLinearMean(c) };
   }
   if (kind === 'flags') {
     x.fillStyle = tones ? tones.joint : '#34322e';
@@ -398,7 +419,7 @@ export function groundTex(kind, tones) {
       x.arc(rr() * S, rr() * S, 1.5 + rr() * 2, 0, 7);
       x.fill();
     }
-    return { map: tex(c), normalMap: normalFrom(h, 1.5) };
+    return { map: tex(c), normalMap: normalFrom(h, 1.5), mean: canvasLinearMean(c) };
   }
   // setts
   x.fillStyle = '#1b1b1c';
@@ -423,7 +444,7 @@ export function groundTex(kind, tones) {
       hx.fill();
     }
   speckle(x, S, 9000, 0.25);
-  return { map: tex(c), normalMap: normalFrom(h, 2.4) };
+  return { map: tex(c), normalMap: normalFrom(h, 2.4), mean: canvasLinearMean(c) };
 }
 export function plainTex(kind) {
   const S = 256,

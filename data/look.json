@@ -933,6 +933,87 @@
    ],
    "unit": "",
    "src": "5.12.7 (the presets' rain density: 0.5, 0.8, 1, 1 for low, medium, high and ultra; the game has the first three): the share of look.rain_streaks' most drops a preset draws, 4,500, 7,200 and 9,000 (5.12.4). C7 proves the presets"
+  },
+  {
+   "id": "look.wet_shelter_share",
+   "value": 0.12,
+   "unit": "",
+   "src": "5.12.1 Dry under awnings (note value: inside the box the patch's wetness is multiplied by 0.12)"
+  },
+  {
+   "id": "look.wet_shelter_edge_m",
+   "value": 0.3,
+   "unit": "m",
+   "src": "5.12.1 Dry under awnings (the box's soft edge, chosen 13c)"
+  },
+  {
+   "id": "look.wet_shelter_roof_over_m",
+   "value": 0.15,
+   "unit": "m",
+   "src": "the kit's shelter roof as src/render/maptown.js builds it (0.3 m wider and deeper than its plot); read here for the sheltered box"
+  },
+  {
+   "id": "look.wet_shelter_boxes",
+   "value": 8,
+   "unit": "",
+   "src": "builder's first value: how many of the nearest sheltered boxes the patch reads at once"
+  },
+  {
+   "id": "look.wet_up_from_to",
+   "value": [
+    0.15,
+    0.85
+   ],
+   "unit": "",
+   "src": "5.12.1 (note values: faces turned up wet fully, smoothstep(0.15, 0.85, the normal's up part))"
+  },
+  {
+   "id": "look.wet_splash_band_m",
+   "value": 0.5,
+   "unit": "m",
+   "src": "5.12.1 (note value: walls take a splash band in their bottom 0.5 m)"
+  },
+  {
+   "id": "look.wet_saturation",
+   "value": 0.5,
+   "unit": "",
+   "src": "5.12.1 (note value: saturation rises by 1 + 0.5 x wet x darkening)"
+  },
+  {
+   "id": "look.wet_normal_flatten",
+   "value": 0.45,
+   "unit": "",
+   "src": "5.12.1 (note value: wet normals are flattened by up to 0.45 on faces turned up)"
+  },
+  {
+   "id": "look.wet_carried_dries_per_game_minute",
+   "value": 0.1,
+   "unit": "",
+   "src": "5.12.1 (first value, chosen 7 Dec: people, clothes and cars dry 0.1 of wetness a game minute indoors)"
+  },
+  {
+   "id": "look.wet_outdoor_margin_m",
+   "value": 20,
+   "unit": "m",
+   "src": "builder's first value: a material is outdoor once a shown piece of it stands inside data/map.json's footprint, with this margin; the rooms are drawn far off the map"
+  },
+  {
+   "id": "look.wet_scan_frames",
+   "value": 30,
+   "unit": "",
+   "src": "builder's first value: the scene is walked for new lit materials every so many drawn frames"
+  },
+  {
+   "id": "look.albedo_asphalt_wet",
+   "value": 0.075,
+   "unit": "albedo 0 to 1",
+   "src": "5.3.2 prior research: measured wet asphalt albedo 0.07 to 0.08 (midpoint); divided by wet_street_table's rain share of dry 0.72 for the dry albedo the ground texture is scaled to"
+  },
+  {
+   "id": "look.albedo_paving_wet",
+   "value": 0.175,
+   "unit": "albedo 0 to 1",
+   "src": "5.3.2 prior research: measured wet flags albedo 0.13 to 0.22 (midpoint); divided by wet_street_table's rain share of dry 0.57 for the dry albedo the ground texture is scaled to"
   }
  ],
  "materials": [
@@ -944,7 +1025,13 @@
     0.8,
     0.2
    ],
-   "src": "5.12.5 (note values: the default macro row; colour variation, roughness variation, noise frequency a metre, grime amount)"
+   "src": "5.12.5 (note values: the default macro row; colour variation, roughness variation, noise frequency a metre, grime amount)",
+   "wet": [
+    0.42,
+    0.38,
+    0.5,
+    0
+   ]
   },
   {
    "id": "asphalt",
@@ -957,6 +1044,11 @@
    "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile); wet (darkening at full wetness, the mirror's share between puddles, the puddles' share): light-weather.json wet_street_table rain row (albedo share of dry 0.72, so 0.28); the mirror's share is F01 HANDOFF.md guess 8 (0.3 between puddles; the data's 0.06 roughness made the whole road a mirror); builder's first values (C5b)",
    "wet": [
     0.28,
+    0.3,
+    0.5,
+    0
+   ],
+   "wet_ground": [
     0.7,
     1.0
    ]
@@ -975,7 +1067,13 @@
     0.35,
     0.4
    ],
-   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.7 where it stood at 0.35, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.7 where it stood at 0.35, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end",
+   "wet": [
+    0.05,
+    0.62,
+    0.65,
+    0.7
+   ]
   },
   {
    "id": "paint_iron",
@@ -991,7 +1089,13 @@
     0.2,
     0.5
    ],
-   "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront)"
+   "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront)",
+   "wet": [
+    0.05,
+    0.62,
+    0.65,
+    0.7
+   ]
   },
   {
    "id": "paving",
@@ -1003,10 +1107,15 @@
    ],
    "wet": [
     0.43,
+    0.12,
+    0.5,
+    0
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry 0.57, so 0.43); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.45 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end",
+   "wet_ground": [
     0.45,
     0.7
-   ],
-   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry 0.57, so 0.43); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.45 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+   ]
   },
   {
    "id": "setts",
@@ -1018,10 +1127,15 @@
    ],
    "wet": [
     0.43,
+    0.12,
+    0.8,
+    0
+   ],
+   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry kerbstone 0.57, so 0.43, read for granite setts); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.35 where it stood at 0.22, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end",
+   "wet_ground": [
     0.35,
     0.8
-   ],
-   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry kerbstone 0.57, so 0.43, read for granite setts); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.35 where it stood at 0.22, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+   ]
   },
   {
    "id": "deck",
@@ -1034,9 +1148,14 @@
    "wet": [
     0.35,
     0.5,
-    0.35
+    0.35,
+    0
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b) for sawn boards, between the table's asphalt and paving C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.5 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
+   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b) for sawn boards, between the table's asphalt and paving C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.5 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end",
+   "wet_ground": [
+    0.5,
+    0.35
+   ]
   },
   {
    "id": "slate",
@@ -1049,9 +1168,14 @@
    "wet": [
     0.15,
     0.45,
+    0,
     0
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b, LOOK-F01-MAT; build/DECISIONS.md B-143): a slate roof lies open to the rain, so it darkens a little, mirrors the sky by the angle it is seen at and takes the sun's highlight in a bright spell (F01's slate row 0.38, 0.58, 0.8 is for a material with a roughness; this one has none); no water stands on a pitch, so the puddles' share is 0"
+   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b, LOOK-F01-MAT; build/DECISIONS.md B-143): a slate roof lies open to the rain, so it darkens a little, mirrors the sky by the angle it is seen at and takes the sun's highlight in a bright spell (F01's slate row 0.38, 0.58, 0.8 is for a material with a roughness; this one has none); no water stands on a pitch, so the puddles' share is 0",
+   "wet_ground": [
+    0.45,
+    0
+   ]
   },
   {
    "id": "car_paint",
@@ -1067,7 +1191,13 @@
     0.2,
     0.45
    ],
-   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's paint. macro: less colour variation than a wall (0.06), the default row's roughness variation and grain, a little more grime; paint amounts (chips, scratches, chalk, dirt): few chips, some scratches, a chalked top coat and the road's dirt"
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's paint. macro: less colour variation than a wall (0.06), the default row's roughness variation and grain, a little more grime; paint amounts (chips, scratches, chalk, dirt): few chips, some scratches, a chalked top coat and the road's dirt",
+   "wet": [
+    0.05,
+    0.62,
+    0.65,
+    0.7
+   ]
   },
   {
    "id": "car_trim",
@@ -1077,7 +1207,61 @@
     0.8,
     0.25
    ],
-   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's rubber, plastic, lamps and wheels: the default row's note values with less colour variation and a little more grime"
+   "src": "builder's first value (C5b, LOOK-F01-CARS; B-153; 5.12.5): a parked car's rubber, plastic, lamps and wheels: the default row's note values with less colour variation and a little more grime",
+   "wet": [
+    0.42,
+    0.38,
+    0.5,
+    0
+   ]
+  },
+  {
+   "id": "kerbstone",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "wet": [
+    0.43,
+    0.12,
+    0.5,
+    0
+   ],
+   "src": "5.12.1 rows (note values for default, paint, metal, glass; LEDGER wet_street_table for kerbstone darkening 0.43). Macro: default note values."
+  },
+  {
+   "id": "metal",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "wet": [
+    0,
+    0.7,
+    0.55,
+    0.5
+   ],
+   "src": "5.12.1 rows (note values for default, paint, metal, glass; LEDGER wet_street_table for kerbstone darkening 0.43). Macro: default note values."
+  },
+  {
+   "id": "glass",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "wet": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "src": "5.12.1 rows (note values for default, paint, metal, glass; LEDGER wet_street_table for kerbstone darkening 0.43). Macro: default note values."
   }
  ]
 }
