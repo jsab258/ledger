@@ -195,19 +195,22 @@ const GROUND_A = `vec2 gx = vec2(vGp.x, -vGp.z); gDist = length(cameraPosition -
 // the street's own mirror: the turned-over street as the same lens sees it, so a point of the level ground lies at
 // its own pixel of that picture; read wider by roughness, sharper at grazing angles, and pushed by the water's tilt
 const GROUND_REFL = `{
-    radiance *= uSkyMir; // LOOK-1b: the sky in what wet ground mirrors, at the level the sky lights the street by (look.rain_film)
     vec3 gV = normalize(cameraPosition - vGp);
     vec2 ruv = gl_FragCoord.xy * uReflPx;
     vec3 gWn = inverseTransformDirection(normal, viewMatrix);
     float dk = uMirK.x / (1.0 + gDist * 0.07);
     ruv += clamp(vec2(dot(gWn, cameraRight()), dot(gWn.xz, normalize(-gV.xz + vec2(1e-5)))) * dk, vec2(-0.12), vec2(0.12));
     float r = material.roughness, graz = pow(1.0 - clamp(gV.y, 0.0, 1.0), 5.0);
+    // LOOK-1b: what wet ground mirrors stands toward the level the sky lights the street by (look.rain_film) where the
+    // eye looks down on it; where it looks along the ground, which gives nearly all of it back, it stands at its own
+    // picture's level, so a far road is never lighter than the sky over it
+    float gSk = mix(uSkyMir, 1.0, graz); radiance *= gSk;
     float lodP = clamp(r * 9.5 - 0.45, 0.0, 6.5) + 0.6, lodD = clamp(2.6 + r * 6.5 - 3.4 * graz, 1.6, 7.5);
     float lod = mix(mix(lodD, min(lodD, 2.2 + r * 5.0), gSoak), lodP, gPud);
     lod = mix(lod, min(lod, uFilmK2.z + r * 5.0), gRainF);
     vec2 st = vec2(0.0, r * 0.11 + (1.0 - gPud) * 0.04), lo = vec2(0.002), hi = vec2(0.998);
     vec3 pr = textureLod(tRefl, clamp(ruv, lo, hi), lod).rgb * 0.5 + textureLod(tRefl, clamp(ruv + st, lo, hi), lod + 0.6).rgb * 0.25 + textureLod(tRefl, clamp(ruv - st * 0.6, lo, hi), lod + 0.6).rgb * 0.25;
-    pr = min(pr, vec3(uMirK.z));
+    pr = min(pr * gSk, vec3(uMirK.z));
     float lvl = 1.0 - smoothstep(0.18, 0.5, abs(vGp.y - uReflY - uGnd2.z));
     // wet road metal between the puddles gives the street back broken by its own grain and by a share; standing
     // water gives it back whole
