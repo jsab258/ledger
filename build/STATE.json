@@ -679,9 +679,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 126,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 190,
    "need": 6,
    "builder": "fable",
    "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
@@ -3521,6 +3521,44 @@
    },
    "session_ms": "not reported",
    "note": "B1 oracle flagged (B-183): ruled against the lines O2 rests on; route R's window amended to sit inside each drill's own length and frozen again (b4531bb6f); calibrated on 74111f68da40, O2 route pick seed 1990 passes. Status building. Pictures: none judged. Third role of this session (after hb-20261215-1943-build and hb-20261215-2047-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-2128-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-15T21:26+01:00",
+   "end": "2026-12-15T22:31+01:00",
+   "minutes": 65,
+   "status": "paused",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$3.11 + one slice US$1.00 within the cap US$15; reading 70% at 2026-12-15T20:14+01:00",
+   "builder_tokens": {
+    "fresh_input": 222373,
+    "cache_read": 48969728,
+    "cache_write": 0,
+    "output": 169865
+   },
+   "builder_ms": 3835235,
+   "builder_dollars": 0.2822,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
+   "checkpoint": "87d604cfd",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 204,
+     "cache_read": 12925666,
+     "cache_write": 150559,
+     "output": 44935
+    },
+    "total": 13121364,
+    "messages": 105,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
+   },
+   "note": "B1 slice 4 on Flash, 253 turns, exit 0, paused: deeper rooms and doors drills; by the builder's report O6's door sound in the new Doors drill is not heard by mix() on both seeds. Last slice of attempt 1: B1 goes to the verifier as it stands. Guards clean. The builder's copy needed the root .gitattributes in its sparse set for the log merge driver (added; the merge then ran clean). Fourth role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4249,10 +4287,23 @@
      "output": 101888
     },
     "dollars": 0.1436
+   },
+   {
+    "run": "hb-20261215-2128-build",
+    "step": "B1",
+    "at": "2026-12-15T21:26:48+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 222373,
+     "cache_read": 48969728,
+     "cache_write": 0,
+     "output": 169865
+    },
+    "dollars": 0.2822
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 1.1112,
+  "week_dollars": 1.3934,
   "look_steps": [
    "C5",
    "C5b",
