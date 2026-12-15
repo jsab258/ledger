@@ -1778,6 +1778,39 @@
    ],
    "max_slices": 6,
    "check": true
+  },
+  {
+   "id": "SB4",
+   "title": "Build B4 The fight core ahead of the build (his A, 15 Dec 20:36)",
+   "brief": "jobs/SB4-build-B4.md",
+   "base": "origin/lane-base/look-b1",
+   "fetch": [
+    "lane-base/look-b1",
+    "lane-2026-11"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content",
+    "production/previews/look-quay-run-car",
+    "production/previews/look-F01"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "data",
+    "test/drivers",
+    "test/builder",
+    "build",
+    "lane"
+   ],
+   "max_slices": 6,
+   "check": true
   }
  ],
  "review_slots": 4,
