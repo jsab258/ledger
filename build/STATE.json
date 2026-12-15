@@ -677,7 +677,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 3,
    "slices_left": 1,
@@ -4050,6 +4050,12 @@
    "by": "hb-20261214-2242-verify",
    "what": "test/oracles/C5b/o5-far-street-not-haze.mjs: the grey day's spread bar 0.1767 to 0.1609, 1.25 times F01's spread brought to the data's exposure pin (0.1414 / 1.099 = 0.1287); structure, the bright lines and the set-off from the sky unchanged; README notes it",
    "why": "the builder's flag B-158: F01's frame drawn a stop above the pin his ruling of 29 Oct keeps (F01 HANDOFF.md guess 8; checked on F01's grey preview, frame mean luma 0.4264 against the game's 0.3206); the game's own stop moves the band's spread by 1.099, the strictest of B-158's readings; the head's fog wall (0.1171) still fails the new bar"
+  },
+  {
+   "at": "2026-12-15T21:25:00+01:00",
+   "by": "hb-20261215-2117-verify",
+   "what": "test/oracles/B1/b1lib.mjs and run.mjs: route R's window from the same drill's run by keys on the same seed (mark by seed in the first half of the play, restore a quarter of the play later; a play under 4 steps by route P); README notes it",
+   "why": "the builder's flag B-183: the fixed window (600 to 1,800 steps from launch, replay 600) assumed drills of 30 s and more, which no blueprint line sets; calibrated on 74111f68da40, O2 route pick seed 1990 passes with every reload inside its drill"
   }
  ],
  "in_hand": {

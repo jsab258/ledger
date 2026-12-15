@@ -77,7 +77,7 @@ async function loadDriver(drill) {
 
 // A watched door: every press is logged by device, the driver's ticks are capped, and every 30 driver steps (and
 // after every press) the oracle reads the screen and the mix itself, keeping what it saw. route: null or 'P'.
-async function watchedDoor(g, seed, route, seen) {
+async function watchedDoor(g, seed, route, seen, win = null) {
   const { perturb, pickMark } = await import(join(HARNESS, 'perturb.mjs'));
   let ticked = 0, sinceRead = 0;
   const read = async () => {
@@ -98,8 +98,12 @@ async function watchedDoor(g, seed, route, seen) {
     if (sinceRead >= 10) { sinceRead = 0; await read(); }
     return r;
   };
-  // R and S's mark: inside the drill, after the menus (10 s) and before its end (30 s from launch), by seed.
-  const { door, applied } = perturb(base, { route, mark: route === 'R' || route === 'S' ? pickMark(seed, 600, 1800) : undefined, replay: 600 });
+  // R and S's mark: inside the drill, by seed. Amended by hb-20261215-2117-verify (B1-O2 flagged, B-183): the window
+  // was steps 600 to 1,800 from launch with a 600-step replay, which assumed drills of 30 s and more; no blueprint
+  // line sets a drill's length (6.11.1 gives a repeatable start, Reset and "Reset mid-drill" only). The window now
+  // comes from the same drill's run by keys on the same seed (win: { lo, hi, replay }, made by routeWindow below).
+  const lo = win ? win.lo : 600, hi = win ? win.hi : 1800, replay = win ? win.replay : 600;
+  const { door, applied } = perturb(base, { route, mark: route === 'R' || route === 'S' ? pickMark(seed, lo, hi) : undefined, replay });
   return { door: Object.freeze({ ...door }), applied, read, steps: () => ticked };
 }
 
@@ -107,7 +111,21 @@ const newSeen = () => ({ panels: [], prompts: [], sounds: [], devices: {} });
 
 // One drill played whole: launch, the driver's start then its play, by keys (route null) or by the stubbed pad
 // (route 'P'). Returns the record; never judges.
-export async function playDrill(dist, seed, drill, route) {
+// Route R's window inside one drill (amended by hb-20261215-2117-verify, B1-O2 flag): from the run by keys of the same
+// drill and seed, S the steps its start took and L all its steps. The mark falls by seed in the first half of the
+// drill's own play (after S), and the restore a quarter of the play later, so both land before the drill ends.
+// A play of under 4 steps has no room for a reload: null, and the caller plays route P instead (4.5 point 3: the
+// verifier picks from the perturbations valid for the lab).
+export function routeWindow(keysRun) {
+  const S = keysRun && Number.isInteger(keysRun.startSteps) ? keysRun.startSteps : null;
+  const L = keysRun && Number.isInteger(keysRun.driverSteps) ? keysRun.driverSteps : null;
+  if (S == null || L == null || L - S < 4) return null;
+  const play = L - S, replay = Math.max(1, Math.floor(play / 4));
+  const lo = S + 1, hi = Math.min(S + Math.max(1, Math.floor(play / 2)), L - replay - 1);
+  return hi >= lo ? { lo, hi, replay, startSteps: S, steps: L } : null;
+}
+
+export async function playDrill(dist, seed, drill, route, win = null) {
   const g = await openGame(dist, { seed, log: join(LOGS, `drill-${drill.file}-${seed}-${route || 'keys'}.jsonl`) });
   const rec = { seed, drill: drill.file, route, driver: false, seen: newSeen() };
   try {
@@ -116,8 +134,10 @@ export async function playDrill(dist, seed, drill, route) {
     const { mod, why } = await loadDriver(drill);
     if (!mod) { rec.why = why; return rec; }
     rec.driver = true;
-    const w = await watchedDoor(g, seed, route, rec.seen);
+    const w = await watchedDoor(g, seed, route, rec.seen, win);
+    if (win) rec.window = win;
     try { await mod.start(w.door, { seed }); } catch (e) { rec.startError = String(e && e.message || e).slice(0, 300); }
+    rec.startSteps = w.steps();
     rec.controlAtStart = await g.door.control();
     try { await mod.default(w.door, { seed }); } catch (e) { rec.driverError = String(e && e.message || e).slice(0, 300); }
     await w.read();
