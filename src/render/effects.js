@@ -98,6 +98,7 @@ const SHADOW_BOX = lookNum('look.shadow_box'),
   GREY_KEY = lookNum('look.grey_key'),
   PUDDLE_FROM = lookNum('look.puddle_from_wet'),
   NIGHT_LAMPS = lookNum('look.night_lamps'),
+  NIGHT_SKY = lookNum('look.night_sky_light'),
   ROOM_GLOW = lookNum('look.room_glow'),
   SKY_ENV = lookNum('look.sky_env'),
   DECK = lookNum('look.grey_deck'),
@@ -400,12 +401,14 @@ function mkRain(n) {
       uLampOn: U.uLampOn,
       uSodium: U.uSodium,
       uDay: { value: 1 },
+      uSheltLo: U.uSheltLo,
+      uSheltHi: U.uSheltHi,
     },
     // uDrop: a drop's least and most speed as shares, its length in seconds of travel, its least width (m).
     // uFade: fade in from and to (m from the eye), fade out from this share of the box's half, the pixel's share
     // of the least width. p is in the prototype's frame, as the lamp map is; uOld brings it to the drawn world.
     vertexShader: `attribute vec4 aS; uniform vec3 uOld; uniform vec3 uCam; uniform vec3 uBox; uniform vec3 uVel; uniform vec4 uDrop; uniform vec4 uFade; uniform float uTime; uniform float uAmt; uniform float uPix;
-      uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL; varying vec2 vQ;
+      uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec3 uSheltLo[8]; uniform vec3 uSheltHi[8]; varying float vA; varying float vL; varying vec2 vQ;
       void main(){ vec3 vel = uVel * mix(uDrop.x, uDrop.y, aS.w); vec3 p = aS.xyz * uBox + vel * uTime;
         p = mod(p - uCam + uBox * 0.5, uBox) - uBox * 0.5 + uCam;
         vec3 dir = normalize(vel); float len = uDrop.z * length(vel);
@@ -414,6 +417,8 @@ function mkRain(n) {
         vec3 wp = p + (dir * (position.y * len) + side * (position.x * w)) * on;   // the quad faces the eye: side, then the fall
         vec3 e = abs(p - uCam) / (uBox * 0.5);
         vA = (uDrop.w / w) * smoothstep(uFade.x, uFade.y, dist) * (1.0 - smoothstep(uFade.z, 1.0, max(e.x, max(e.y, e.z)))) * on;
+        // LOOK-1 (5.12.4: no drops under cover): a drop under one of the sheltered boxes nearest the eye is not drawn
+        { vec3 q = p + uOld; for (int i = 0; i < 8; i++) { if (q.x > uSheltLo[i].x && q.x < uSheltHi[i].x && q.z > uSheltLo[i].z && q.z < uSheltHi[i].z && q.y < uSheltHi[i].y) vA = 0.0; } }
         vL = texture2D(uLampMap, (wp.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, wp.y));
         vQ = position.xy; gl_Position = projectionMatrix * viewMatrix * vec4(wp + uOld, 1.0); }`,
     fragmentShader: `uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; varying vec2 vQ;
@@ -799,7 +804,7 @@ export function wetState() {
   const dry = (1 - clamp(w.rain / 0.1, 0, 1)) * clamp((1 - wet) / (1 - PUDDLE_FROM[0]), 0, 1);
   return { wetness: wet, puddles, dry };
 }
-const sheltAt = new THREE.Vector3();
+const tmp3 = new THREE.Vector3();
 const dummy = new THREE.Object3D();
 export function setBlobs(list) {
   let i = 0;
@@ -944,9 +949,12 @@ export function frame(dt, t, cost) {
     sun.shadow.intensity = ins ? 0 : spell ? 1 : GREY_KEY[4];
   }
   sun.target.updateMatrixWorld();
-  hemi.color.copy(C.hsD).lerp(C.hsN, n);
+  // LOOK-1: by night the sky light is the town's own glow on the low cloud (look.night_sky_light), enough to tell
+  // shapes apart between the lamps' pools; the first pass at the old night level left whatever stood outside a pool
+  // black, on surfaces that no longer take the old flat tones
+  hemi.color.copy(C.hsD).lerp(tmp.setRGB(NIGHT_SKY[0], NIGHT_SKY[1], NIGHT_SKY[2]), n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1 * (spell ? 1 : GREY_KEY[3]), 0.62, n);
+  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1 * (spell ? 1 : GREY_KEY[3]), NIGHT_SKY[3], n);
   if (spell) {
     hemi.color.setRGB(SPELL_SKY[0], SPELL_SKY[1], SPELL_SKY[2]);
     hemi.intensity *= SPELL_SKY_SHARE;
@@ -968,7 +976,12 @@ export function frame(dt, t, cost) {
     roomGlow(lerp(ROOM_GLOW[0], ROOM_GLOW[2], s.on), lerp(ROOM_GLOW[1], ROOM_GLOW[3], s.on));
     if (mapTown.glassEnv) mapTown.glassEnv.mat.envMapIntensity = mapTown.glassEnv.full * (1 - 0.92 * n);
     // the chimneys' smoke takes the sky light's tone: pale in a spell's sun, slate on the grey day, dark by night
-    if (mapTown.smokeTone) mapTown.smokeTone.set(hemi.color.r, hemi.color.g, hemi.color.b).multiplyScalar((spell ? SMOKE_TONE[1] : SMOKE_TONE[0]) * (hemi.intensity / 3.1));
+    if (mapTown.smokeTone) {
+      // (grey by night: the night's sky light is cool, and blue smoke is not coal smoke)
+      const st = mapTown.smokeTone.set(hemi.color.r, hemi.color.g, hemi.color.b),
+        grey = 0.2126 * st.x + 0.7152 * st.y + 0.0722 * st.z;
+      st.lerp(tmp3.set(grey, grey, grey), n).multiplyScalar((spell ? SMOKE_TONE[1] : SMOKE_TONE[0]) * (hemi.intensity / 3.1) * (1 - 0.6 * n));
+    }
     // 5.12.1 dry under cover: the eight sheltered boxes nearest the eye go to the patch (map frame to the world's)
     const SH = mapTown.sheltered;
     if (SH.length) {
@@ -1245,7 +1258,8 @@ function drawWetView() {
   scene.traverseVisible((o) => {
     if (!(o.isMesh || o.isLine || o.isPoints || o.isSprite)) return;
     const m = Array.isArray(o.material) ? o.material[0] : o.material;
-    if (!(o.isMesh && m && m.userData && m.userData.uniforms && !m.transparent)) hidden.push(o);
+    // (the rain's own streaks stay in the wetness view: 5.12.4's drops are part of what is read under cover)
+    if (!(o.isMesh && m && m.userData && m.userData.uniforms && !m.transparent) && !(o === rain && wetLook.view === 'wetness')) hidden.push(o);
   });
   for (const o of hidden) o.visible = false;
   const airWas = scene.fog,

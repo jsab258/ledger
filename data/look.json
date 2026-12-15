@@ -1085,11 +1085,11 @@
     0.3,
     0.45,
     0.35,
-    0.5,
+    0.3,
     0.25
    ],
    "unit": "share",
-   "src": "LOOK-1 (F01 60a-ground.js aux): how readily water stands at a ground vertex, baked into the ground (0 never, 1 the channel at the kerb). In order: the carriageway's channel at the kerb; the channel's inner edge; a foot way's edge; a foot way's middle; a pavement by its kerb; a pavement's back and the open land; a yard; the landing's deck. Builder's first values from F01's, the pavements' raised by eye so the flags hold water at puddles 1"
+   "src": "LOOK-1 (F01 60a-ground.js aux): how readily water stands at a ground vertex, baked into the ground (0 never, 1 the channel at the kerb). In order: the carriageway's channel at the kerb; the channel's inner edge; a foot way's edge; a foot way's middle; a pavement by its kerb; a pavement's back and the open land; a yard; the landing's deck. Builder's first values from F01's, the pavements' raised by eye so the flags hold water at puddles 1, the yard's lowered from 0.5 so its water stands in pools with shores and not as one sheet"
   },
   {
    "id": "look.night_windows",
@@ -1130,12 +1130,12 @@
     4.83,
     22,
     46,
-    0.22,
-    20,
+    0.45,
+    28,
     4.5
    ],
    "unit": "m, m, deg, deg, share, m, m",
-   "src": "LOOK-1 (5.12.8; data/light-weather.json lamp): the one map of the lamps' pools baked for the night. In order: a texel's size; the lantern's height over its ground (the kit's column); the cone's inner and outer half angles (light-weather.json lamp cone_inner_deg and cone_outer_deg); the share of the pool's peak that spills beyond the cone as a skirt (a real lantern's bowl throws along the street; first pass 0.08 left the street between two lamps black); how far a lamp's light is laid at all; how far a lit shop front's light reaches across its pavement"
+   "src": "LOOK-1 (5.12.8; data/light-weather.json lamp): the one map of the lamps' pools baked for the night. In order: a texel's size; the lantern's height over its ground (the kit's column); the cone's inner and outer half angles (light-weather.json lamp cone_inner_deg and cone_outer_deg); the share of the pool's peak that spills beyond the cone as a skirt (a real lantern's bowl throws along the street; at 0.08 and at 0.22 the street between two lamps and the landing's head stood black); how far a lamp's light is laid at all; how far a lit shop front's light reaches across its pavement"
   },
   {
    "id": "look.plate_glass_mirror",
@@ -1241,6 +1241,17 @@
    ],
    "unit": "share",
    "src": "LOOK-1 (F01 70-render.js, its coal smoke: 0.3 on the grey day, 0.7 in the bright spell): the smoke's tone as a share of the sky light's colour, on the grey day and in a bright spell; it falls with the sky light by night"
+  },
+  {
+   "id": "look.night_sky_light",
+   "value": [
+    0.07,
+    0.09,
+    0.14,
+    2.2
+   ],
+   "unit": "linear RGB, x",
+   "src": "LOOK-1 (5.12.8): the sky light by night: the town's glow on low cloud as a colour and a level in the sky light's own units (the grey day's stands at 3.1 times look.grey_key's gain). Builder's first value, set so shapes can be told apart between the lamps' pools and no more; cool, against the sodium of the lamps (the grade's night split tone is cool in the shadows too)"
   }
  ],
  "materials": [

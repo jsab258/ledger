@@ -353,9 +353,10 @@ function boat(B, x, y, z, yaw, o) {
 }
 
 // ---------- the street, dressed ----------
-// c: what maptown.js hands over: MAP, the town's root, put(), quad(), tbox(), the plain Lambert maker L(), the
-// vertex-coloured material maker mat(row, more), the materials M, surface(x, y), onCarriageway(x, y), toward(x, y,
-// road), levelOn(road, x, y), the zone, the water's drop, the plots already built, the kit's reader K().
+// c: what maptown.js hands over: MAP, the town's root, put(), quad(), tbox(), the town's own materials by name
+// (mats: LOOK-1, each bucket here is drawn on one of them), far() and lettered(more) for the far pieces' and the
+// lettering's materials, the materials M, surface(x, y), onCarriageway(x, y), toward(x, y, road), levelOn(road, x,
+// y), the zone, the water's drop, the plots already built, the kit's reader K().
 // an A board (F01's aBoard): two painted boards hinged at the top on battens; its faces look along local plus and
 // minus y. The lettered faces are the caller's (boardFaces).
 const BOARD = { w: 0.6, foot: 0.22, top: 0.025, h: 0.92 };
