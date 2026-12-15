@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:15+01:00",
+ "updated": "2026-12-15T09:32+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "The street the Saltline way (C5b): attempt 3 (Fable, three slices overnight, the cars from the driving study's car) is in its check since 06:40: every machine test passes so far; the blind judges' scores and the cars' records are still owed. Then C6, Wet streets and rain.",
+ "now": "The street the Saltline way (C5b): the fresh blind judges passed it, the five cars (now from the driving study's car) included; every machine test passes. Last checks (the regression of the first story, the runtime monitors) run now; green expected about 10:00 to 10:30. Then C6 Wet streets and rain, on Flash.",
  "next": "Then C6, Wet streets and rain (half built), C7 Night and air, B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 12% at 18:14 (Fable 16% at 20:14), from the 13:00 reset.",
+ "allowance": "This week: 31% at 08:14 (Fable 46%), from Monday's 13:00 reset.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
