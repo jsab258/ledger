@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-15T12:12+01:00",
+ "updated": "2026-12-15T14:31+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
- "done": 12.3,
+ "status": "Stage 1 build running. 9 of 61 steps green (14.0 of 100 shares). Latest: C5b, The street the Saltline way, green at 11:36 today.",
+ "done": 14.0,
  "parts": [
   {
    "key": "A",
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "C6 Wet streets and rain, on Flash from 12:10 (Saltline's source, the look recipe, thinking at maximum effort; two Flash attempts, then Opus). It restarts on C5b's code, which already holds C6's wet and rain methods. C5b, the street the Saltline way, went green at 11:37.",
- "next": "Then C7 Night and air (Flash first), B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
+ "now": "C6 Wet streets and rain: being checked from 14:28 (tests, judges on the rain pictures, replays of earlier steps). Built in four slices: two by Fable before the restart, then two by Flash at maximum effort with Saltline's source, extending the wet and rain code that came with C5b. If the check fails, Flash gets a second attempt, then Opus.",
+ "next": "Then C7 Night and air (Flash first, Opus as the last resort this week), B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 31% at 08:14 (Fable 46%), from Monday's 13:00 reset.",
+ "allowance": "This week: 34% at 14:14 (Fable 46%), from Monday's 13:00 reset.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -414,88 +414,95 @@
    "who": "built by Fable"
   },
   {
+   "id": "C5b",
+   "title": "The street the Saltline way",
+   "share": 1.7,
+   "state": "done",
+   "who": "built by Fable"
+  },
+  {
    "id": "C6",
    "title": "Wet streets and rain",
    "share": 1.7,
    "state": "here",
-   "who": "Fable (this try)"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C7",
    "title": "Night and air",
    "share": 1.7,
    "state": "next",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B1",
    "title": "The Labs menu and the walking lab",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B2",
    "title": "The cab",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B3",
    "title": "The driving yard",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B4",
    "title": "The fight core",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B5",
    "title": "The fight ring",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B6",
    "title": "Sight and sound",
-   "share": 1.7,
+   "share": 2.1,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
   {
    "id": "B7",
    "title": "The stealth yard",
-   "share": 1.3,
+   "share": 0.9,
    "state": "ahead",
    "who": "Opus (trial)"
   },
   {
    "id": "B8",
    "title": "The player's gun",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B8b",
    "title": "Armed men and cover",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B8c",
    "title": "Crews, flanks and the hunt",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
-   "who": "Flash twice, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B9",
@@ -542,14 +549,14 @@
   {
    "id": "C3",
    "title": "The act menu",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
   {
    "id": "C4",
    "title": "The Ledger",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
@@ -563,7 +570,7 @@
   {
    "id": "C8",
    "title": "Fares by landmark",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
@@ -605,7 +612,7 @@
   {
    "id": "C13",
    "title": "The constable",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
@@ -633,7 +640,7 @@
   {
    "id": "C17",
    "title": "The debt book",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
@@ -703,21 +710,21 @@
   {
    "id": "C27",
    "title": "Searching a downed man",
-   "share": 1.7,
+   "share": 1.6,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
   {
    "id": "C28",
    "title": "The town by hour and weather",
-   "share": 1.7,
+   "share": 1.6,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
   {
    "id": "C29",
    "title": "Happenings",
-   "share": 1.7,
+   "share": 1.6,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
@@ -745,21 +752,21 @@
   {
    "id": "C33",
    "title": "The quiet routes",
-   "share": 1.7,
+   "share": 1.6,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
   {
    "id": "C34",
    "title": "The counter lift and the coat slot",
-   "share": 1.7,
+   "share": 1.6,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
   {
    "id": "D1",
    "title": "The guards over every story",
-   "share": 1.7,
+   "share": 1.6,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   },
@@ -773,7 +780,7 @@
   {
    "id": "D3",
    "title": "Replay and hand-off",
-   "share": 2.1,
+   "share": 2.0,
    "state": "ahead",
    "who": "Flash twice, then Opus"
   }
@@ -795,31 +802,31 @@
    "id": "town",
    "name": "The town: people's days, laws and rules",
    "done": 7,
-   "total": 91
+   "total": 90
   },
   {
    "id": "story",
    "name": "Story and people",
    "done": 11,
-   "total": 57
+   "total": 58
   },
   {
    "id": "place",
    "name": "The place",
-   "done": 11,
-   "total": 27
+   "done": 13,
+   "total": 29
   },
   {
    "id": "look",
    "name": "Look and sound",
-   "done": 18,
-   "total": 61
+   "done": 23,
+   "total": 66
   },
   {
    "id": "ui",
    "name": "Interface and the Ledger",
    "done": 9,
-   "total": 26
+   "total": 27
   },
   {
    "id": "shape",
@@ -831,12 +838,12 @@
    "id": "tech",
    "name": "Saving, speed and the machinery",
    "done": 53,
-   "total": 117
+   "total": 116
   }
  ],
  "eta": {
-  "text": "Around 10 Jan (range 9 Jan to 22 Jan).",
-  "basis": "From the last 48 hours: 6.4 shares green (0.13 an hour while running), about 3.8 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 12.3 of 100 done, 87.7 to go. The range is that speed 30% faster or slower. Rough: 8 green steps so far.",
-  "at": "2026-12-11T07:34+01:00"
+  "text": "Around 24 Apr (range 23 Apr to 10 May).",
+  "basis": "From the last 48 hours: 1.7 shares green (0.04 an hour while running), about 18.2 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 14.0 of 100 done, 86.0 to go. The range is that speed 30% faster or slower. Rough: 9 green steps so far.",
+  "at": "2026-12-15T14:29+01:00"
  }
 }

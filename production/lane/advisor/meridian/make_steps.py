@@ -66,7 +66,7 @@ def systems(coverage_path):
 HERE = ("red", "building", "ready", "verifying", "oracle flagged", "attempt failed", "escalated")
 
 
-def who(step, flash_on, flash_from_seen, skip=()):
+def who(step, flash_on, flash_from_seen, skip=(), look_last="Fable"):
     b = str(step.get("builder") or "").lower()
     ab = (step.get("attempt_builder") or {}).get("builder")
     if step.get("status") == "green":
@@ -78,9 +78,18 @@ def who(step, flash_on, flash_from_seen, skip=()):
         if ab == "fable" or ab == "opus":
             return "%s (this try)" % ab.capitalize()
         if step.get("id") in skip:  # a look step (the flash block's look_steps): Flash first, Fable as the last resort, his pick of 10 Dec 16:08
-            return "Flash twice, then Fable"
+            return "Flash twice, then %s" % look_last  # this week Opus (flash.look_fallback, his pick A of 15 Dec 08:17)
         return "Flash twice, then Opus"  # his pick of 9 Dec 21:29: never Fable on a functional step
     return b.split(",")[0].capitalize() if b else ""
+
+
+def look_last(fb):
+    """The last resort on a look step: Fable, or the flash block's look_fallback builder while it holds."""
+    lf = (fb or {}).get("look_fallback") or {}
+    until = lf.get("until")
+    if lf.get("builder") and until and datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(until):
+        return lf["builder"].capitalize()
+    return "Fable"
 
 
 def _ts(x):
@@ -112,7 +121,8 @@ def eta(st, rows_dir, now, window_h=48, line=85, reset_wd=0, reset_h=13):
     if win <= 0 or len(a) < 2:
         return {"text": "Not measured yet: too few green steps or readings in the last %d hours." % window_h}
     per_h = win / window_h
-    pts = max(0.1, (a[-1][1] - a[0][1]) / win)
+    # points used: the rises between readings only, so a window across Monday's reset is not read as negative use
+    pts = max(0.1, sum(max(0, b[1] - x[1]) for x, b in zip(a, a[1:])) / win)
     allow_now = rd[-1][1]
 
     def walk(rate):
@@ -246,7 +256,7 @@ def main(state_path, tracker_path):
         else:
             state = "ahead"
         out.append({"id": s.get("id"), "title": s.get("title", ""), "share": s.get("share", 0), "state": state,
-                    "who": who(s, bool(fb), seen, tuple((fb or {}).get("look_steps") or (fb or {}).get("skip_steps") or ()))})
+                    "who": who(s, bool(fb), seen, tuple((fb or {}).get("look_steps") or (fb or {}).get("skip_steps") or ()), look_last(fb))})
     tr["steps"] = out
     if len(sys.argv) > 3:
         tr["systems"] = systems(sys.argv[3])
