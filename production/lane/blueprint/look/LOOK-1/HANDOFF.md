@@ -143,7 +143,7 @@ Files: `src/render/grime.js` (the film, the mirror's lift), `src/render/effects.
 
 ### Test results
 
-Run with pictures, as they stand in `test/oracles`, on both seeds (1990 and 20261207, which read alike to the last figure shown), on this session's software renderer. The first six rows are on the build of commit a6aed6837 (the film, the lift, the sky light at 1.4, the mortar, the chop). One code commit follows it (e7197d63e, the mirror's leaving-out by box, below); C6-O5 was being run again on it as this was written. A4a was not reached in the time.
+Run with pictures, as they stand in `test/oracles`, on both seeds (1990 and 20261207, which read alike to the last figure shown), on this session's software renderer. The first six rows are on the build of commit a6aed6837 (the film, the lift, the sky light at 1.4, the mortar, the chop). One code commit follows it (e7197d63e, the mirror's leaving-out by box, below); C6-O5 was run again on it and passes. A4a was not reached in the time.
 
 | Test | Result | What it read |
 |---|---|---|
@@ -152,7 +152,7 @@ Run with pictures, as they stand in `test/oracles`, on both seeds (1990 and 2026
 | C5b-O6 glare not blown | pass | no blown pixel at any of the three stands |
 | C6-O2 wet albedo | pass | asphalt 0.0749, flags 0.1425, kerb factor 0.57, as before |
 | C6-O3 bright-spell shade | as LOOK-1 left it: FAIL at one stand of three | the landing 1.32 and Quay Street from the quay 0.804 hold (LOOK-1: 1.33 and 0.81); Mickey's front 0.66 (0.8 wanted), unchanged. Quay Street from the quay holds by 0.004 |
-| C6-O5 nothing under the ground in a reflection | FAIL on a6aed6837; mended in e7197d63e; the run on e7197d63e not finished when this was written | see below |
+| C6-O5 nothing under the ground in a reflection | FAIL on a6aed6837; pass on e7197d63e | on e7197d63e the sunk probe shows in no frame of 50 a seed over the allowance (worst 0.000% of the picture, 0.02% allowed; laid on the ground as the control it fills at least 6.8%) |
 | A4a-O1 places on their plots, A4a-O2 doors whitelisted, A4a-O4 no black frame | not run | on the list to run, and not reached: the mend below took their place in the last minutes. Nothing in this pass moves a plot, a door or a frame toward black (C5b-O1 read the grey stands at 0.04 to 0.09 near black), but that is an expectation, not a result |
 
 C6-O5, which LOOK-1 had passing, failed on a6aed6837: the oracle's probe, a flat slab sunk 0.4 m under the road, showed in the reflection in 25 of 25 frames at both stands (0.10% of the picture at the landing, 0.38% at Quay Street from the quay; 0.02% allowed). The cause is older than this pass: the mirror left out a thing under its level only when the thing's bounding sphere lay under it, and a wide flat slab's sphere reaches well over the level, so the probe was always drawn into the mirror. LOOK-1 read it at 0.005% because only puddles gave the mirror back whole; the rain's film gives it back over all the open ground. The mend (`effects.js` renderReflection, e7197d63e): a mesh is left out when the highest corner of its box lies under the level; an instanced mesh keeps the sphere, since its own box says nothing of where its copies stand.
