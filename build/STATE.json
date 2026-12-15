@@ -677,10 +677,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
-   "attempts": 1,
-   "slices": 4,
-   "slices_left": 0,
+   "status": "red",
+   "attempts": 2,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 190,
    "need": 6,
    "builder": "fable",
@@ -696,6 +696,14 @@
     "attempt": 1,
     "builder": "flash",
     "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.51 + one slice US$1.00 within the cap US$15"
+   },
+   "last_failure": {
+    "attempt": 1,
+    "at": "2026-12-15T23:14+01:00",
+    "by": "hb-20261215-2241-verify",
+    "check": "2 oracles twice (B1-O6, the door heard by mix())",
+    "commit": "931ab5ce6",
+    "what": "build 1e4c0cd96af3 (B1 attempt 1, after slice 4): B1-O1 to O5 pass on both seeds in two full runs; B1-O6 red in three runs (two full, one alone), both seeds: footsteps named and valid, a prompt drawn, but no door row heard by mix() in Doors and prompts. A read taken by hand after the stair-door crossing heard door_creak_house at -19.6 dB for 46 ms only: the creak is cut short at the room change. Ruling: O6 stands. Guard clean, dead rules 0, determinism and numbers lints 0, data validator 0, cover check 0, HANDOFF valid; route, regression, audits and check 8 not run. Failure note on stage-1-wip/B1 with build/diag/B1-a1-doors-stair-hall.jpg."
    }
   },
   {
@@ -3559,6 +3567,23 @@
     "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
    },
    "note": "B1 slice 4 on Flash, 253 turns, exit 0, paused: deeper rooms and doors drills; by the builder's report O6's door sound in the new Doors drill is not heard by mix() on both seeds. Last slice of attempt 1: B1 goes to the verifier as it stands. Guards clean. The builder's copy needed the root .gitattributes in its sparse set for the log merge driver (added; the merge then ran clean). Fourth role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-2241-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-15T22:41+01:00",
+   "end": "2026-12-15T23:16+01:00",
+   "minutes": 35,
+   "status": "attempt failed",
+   "session_tokens": {
+    "fresh_input": 134,
+    "cache_read": 7208292,
+    "cache_write": 110723,
+    "output": 23616
+   },
+   "session_ms": "not reported",
+   "note": "B1 check of attempt 1 (slices ran out): guard clean; B1-O1 to O5 pass twice on both seeds on build 1e4c0cd96af3; B1-O6 fails three times (no door heard by mix(); the creak sounds about 50 ms). O6 kept as written, the builder's question answered in the failure note. No pictures judged, so the blind judge was not needed; not blind all the same: STATE.json's builder line and commit messages naming the builder were read before the check by the order of reading; the bar applied was the oracles alone. Attempt 2 opens red with four slices. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4123,7 +4148,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "B1 slice 1 paused at 19:37 by hb-20261215-1842-build (checkpoint d4220f628); nothing in hand"
+  "note": "B1 attempt 1 failed at 23:14 by hb-20261215-2241-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
