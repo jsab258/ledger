@@ -591,13 +591,13 @@
    "id": "look.spell_sky_light_share",
    "value": 1.15,
    "unit": "",
-   "src": "builder's first value (C5b: 0.72 at first); C6 (B-180): raised to 1.15 so the bright spell's shaded street keeps 0.8 of the grey day's displayed luminance at every A4a stand (C6-O3 read 0.661 to 0.741 at three stands at 0.72)"
+   "src": "builder's first value (C5b: 0.72 at first); C6 (B-180): raised to 1.15 (kept; further increase is cancelled by eye adaptation) so the bright spell's shaded street keeps 0.8 of the grey day's displayed luminance at every A4a stand (C6-O3 read 0.661 to 0.741 at three stands at 0.72)"
   },
   {
    "id": "look.spell_exposure",
-   "value": 1.2,
+   "value": 1.3,
    "unit": "",
-   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b): the spell's exposure over what the eye settles at, set by the blown-pixel measure at the three stands and by F01's brighter spell"
+   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b): the spell's exposure over what the eye settles at, set by the blown-pixel measure at the three stands and by F01's brighter spell; C6 (B-185): raised from 1.2 to 1.3 so the bright spell's shaded street at Mickey's yard clears 0.8 of the grey day (0.778 at 1.2, the eye's adaptation compensating changes in the spell's sky light)"
   },
   {
    "id": "look.air_density_share",
@@ -1005,15 +1005,15 @@
   },
   {
    "id": "look.albedo_asphalt_wet",
-   "value": 0.075,
+   "value": 0.0705,
    "unit": "albedo 0 to 1",
-   "src": "5.3.2 prior research: measured wet asphalt albedo 0.07 to 0.08 (midpoint); divided by wet_street_table's rain share of dry 0.72 for the dry albedo the ground texture is scaled to"
+   "src": "5.3.2 prior research: measured wet asphalt albedo 0.07 to 0.08 (midpoint); divided by wet_street_table's rain share of dry 0.72 for the dry albedo the ground texture is scaled to; C6 (B-184): set at the lower edge of the measured band to keep C5b-O5's far-band grey spread (0.1599 of 0.1609 at the midpoint)"
   },
   {
    "id": "look.albedo_paving_wet",
-   "value": 0.175,
+   "value": 0.131,
    "unit": "albedo 0 to 1",
-   "src": "5.3.2 prior research: measured wet flags albedo 0.13 to 0.22 (midpoint); divided by wet_street_table's rain share of dry 0.57 for the dry albedo the ground texture is scaled to"
+   "src": "5.3.2 prior research: measured wet flags albedo 0.13 to 0.22 (midpoint); divided by wet_street_table's rain share of dry 0.57 for the dry albedo the ground texture is scaled to; C6 (B-184): set near the lower edge of the measured band to keep C5b-O5's far-band grey spread"
   },
   {
    "id": "look.wet_hold_game_minutes",

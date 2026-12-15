@@ -13,6 +13,7 @@
 import { THREE, textTex } from './core.js';
 import { Dresser, rng, strSeed, hex, mulc, mixc, clamp, lerp, sstep, TAU, vnoise2, vnoise3, fbm2 } from './dressbuilder.js';
 import DRESS from '../../data/street-dress.json' with { type: 'json' };
+import { wetRoofed } from './wet.js';
 
 const rule = (id) => {
   const r = DRESS.rules.find((q) => q.id === id);
@@ -433,6 +434,7 @@ export function dressStreet(c) {
   for (const p of MAP.props.items) {
     const { x, y } = p, far = onFarPavement(p);
     if (!far && (!inZone(x, y) || x < ZONE.x0 + edge || x > ZONE.x1 - edge || onCarriageway(x, y))) continue;
+    if (!far && wetRoofed(x, y)) continue; // C6: a map prop inside a roofed shelter's plan is not drawn (the dustbin stood inside the bus shelter)
     const ground = far ? () => QRD.kerb_upstand_m : surface;
     const seed = (MAP.props.seed + strSeed(p.id)) >>> 0, q = rng(seed), z = ground(x, y), t = toward(x, y, p.road);
     const face = Math.atan2(t[0], -t[1]), along = Math.atan2(t[1], t[0]) + Math.PI / 2, ax = Math.cos(along), ay = Math.sin(along), onQuay = p.road === 'quay_road' && y < 0;

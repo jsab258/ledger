@@ -87,6 +87,10 @@ const sheltered = [];
 export function wetShelter(box) {
   if (box && box.id && !sheltered.some((b) => b.id === box.id)) sheltered.push({ id: box.id, kind: box.kind, min: box.min.slice(), max: box.max.slice() });
 }
+// C6: whether a map point lies in the plan of a roofed shelter (a map prop standing there is not drawn; the map's dustbin prop stood inside the bus shelter)
+export function wetRoofed(x, y) {
+  return sheltered.some((b) => x >= b.min[0] && x <= b.max[0] && y >= b.min[1] && y <= b.max[1]);
+}
 function nearestBoxes(eye) {
   const cx = eye ? eye.x : 0,
     cz = eye ? eye.z : 0;
