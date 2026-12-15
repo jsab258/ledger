@@ -30,6 +30,7 @@ import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
 import { initEnv, simStep, neverLeftAway, simStopwatch, setWeatherTo } from './clock.js';
+import { tomTarget } from './seeing.js';
 import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
@@ -1716,6 +1717,7 @@ function logic(dt) {
   if (lab && lab.drill) {
     if (!G.paused) {
       stepPlayer(dt);
+      tomTarget();
       footsteps(dt);
       labStep(lab, G.tom, cam, dt, G.weather.wet);
       labDraw();
