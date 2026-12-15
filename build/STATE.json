@@ -677,11 +677,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 97,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 126,
    "need": 6,
    "builder": "fable",
    "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
@@ -3458,6 +3458,44 @@
     "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
    },
    "note": "B1 slice 2 on Flash, 151 turns, exit 0, paused: O6 now passes both seeds by the builder's report; O2 and the full run owed next slice. Guards clean. Saltline's page source was not read: the Artifact tool asks for his approval of a public outside page, which an unattended run cannot give. A worker restart near the start cost about 7 minutes. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-2047-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-15T20:45+01:00",
+   "end": "2026-12-15T21:15+01:00",
+   "minutes": 30,
+   "status": "oracle flagged",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.97 + one slice US$1.00 within the cap US$15; reading 70% at 2026-12-15T20:14+01:00",
+   "builder_tokens": {
+    "fresh_input": 186540,
+    "cache_read": 18162688,
+    "cache_write": 0,
+    "output": 101888
+   },
+   "builder_ms": 1724595,
+   "builder_dollars": 0.1436,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
+   "checkpoint": "5d15610a9",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 115,
+     "cache_read": 5469771,
+     "cache_write": 90407,
+     "output": 20833
+    },
+    "total": 5581126,
+    "messages": 58,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
+   },
+   "note": "B1 slice 3 on Flash, 126 turns, exit 0: pad button check built; by the builder's report every B1 oracle passes on both seeds and route P passes, but O2 under --route pick picks route R whose mark and replay fall after every drill ends (B-183): oracle flagged for the verifier's ruling. Guards clean. Second role of this session (after hb-20261215-1943-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4167,10 +4205,23 @@
      "output": 164921
     },
     "dollars": 0.2211
+   },
+   {
+    "run": "hb-20261215-2047-build",
+    "step": "B1",
+    "at": "2026-12-15T20:46:17+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 186540,
+     "cache_read": 18162688,
+     "cache_write": 0,
+     "output": 101888
+    },
+    "dollars": 0.1436
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 0.9676,
+  "week_dollars": 1.1112,
   "look_steps": [
    "C5",
    "C5b",
