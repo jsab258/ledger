@@ -677,13 +677,21 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 6,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
+   "opened": {
+    "at": "2026-12-15T18:42:32+01:00",
+    "by": "hb-20261215-1828-verify (oracles by hb-20261215-1727-verify)",
+    "oracles": "test/oracles/B1/ (O1 to O6), run by node test/oracles/B1/run.mjs DIST [--only O1,O3] [--route P|R|pick]; drivers owed in test/drivers/lab-walking/ (pace, turns, rooms, doors, recentre: start, default, RESET)",
+    "mark": "first, Fable: checked, a capability the build has not made (no Labs entry on the title screen, no lab, drill, Reset or notes box; footsteps not named by surface and gait)",
+    "note": "red on build 5f6a5d317194, both seeds, each on its missing capability (O1 no Labs on the title, O2 no drill done, O3 Reset leaves Frank 6.384 m off the start, O5 no notes box, O6 every sound unnamed); O4 passes and is kept as a regression guard. Calibrated with scratch drivers outside the commit (README). Oracles written by hb-20261215-1727-verify, calibration finished by hb-20261215-1828-verify."
+   }
   },
   {
    "id": "B2",
@@ -3343,6 +3351,31 @@
    },
    "session_ms": "not reported",
    "note": "Opening B1: mark checked (first, Fable: no Labs, drill, Reset or notes box on the head); six oracles written from the B1 block, 6.11.1, 6.11.2, 5.5.1, 5.5.2 and FINISH-1; calibrated O1 to O5 with scratch drivers, O6 left in hand because the full two-seed run of 30 plays outran the session. Pictures: none judged. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-1828-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-15T18:28+01:00",
+   "end": "2026-12-15T18:42+01:00",
+   "minutes": 14,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 154,
+     "cache_read": 10548738,
+     "cache_write": 166568,
+     "output": 51560
+    },
+    "total": 10767020,
+    "messages": 79,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "B1 opened red: went on from the in-hand entry (neither commit moved), O6 calibrated on both seeds and O3 to O5 on seed 20261207; 'B1 tests red' committed; status red, attempts 1, slices_left 4. Second role of this session (after hb-20261215-1727-verify); session_tokens are the whole session's. Pictures: none judged. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -3900,14 +3933,8 @@
   }
  ],
  "in_hand": {
-  "step": "B1",
-  "job": "open",
-  "note": "Oracles written and committed at a1e6e562840a (test/oracles/B1, O1 to O6). Red on build 5f6a5d317194: O1, O2 both seeds; O3, O5 seed 1990, each on its missing capability; O4 passes and is kept as a regression guard. Left: O6's calibration on both seeds (--only O6 with scratch Pace and Doors drivers), O3 to O5 on seed 20261207, then the opening commit 'B1 tests red' and status red, attempts 1, slices 0, slices_left 4.",
-  "commits": {
-   "oracles": "a1e6e562840a87c1015bc5c0877fa0a4b61944d4",
-   "stage_1_build_head_before": "5f6a5d317194"
-  },
-  "by": "hb-20261215-1727-verify"
+  "step": null,
+  "note": "B1 opened red at 2026-12-15T18:42:32+01:00 by hb-20261215-1727-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
