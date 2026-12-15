@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-15T17:31+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. 9 of 61 steps green (14.0 of 100 shares; C5b's share is out until its fault is mended in the look job). Latest: C5b, The street the Saltline way, green at 11:36 today.",
+ "status": "Stage 1 build running. 9 of 61 steps green; 12.3 of 100 shares count while C5b's fault is open (14.0 once the look job mends it). Latest: C5b, The street the Saltline way, green at 11:36 today.",
  "done": 14.0,
  "parts": [
   {
