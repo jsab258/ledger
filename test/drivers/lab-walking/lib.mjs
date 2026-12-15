@@ -17,6 +17,7 @@ export async function enterDrill(door, index) {
   await door.tick({ steps: 12 });
   await tap('Enter'); // Walking and camera is the focused button
   await door.tick({ steps: 12 });
+  await tap('ArrowDown'); // the walking lab opens on the pad check with no drill in hand; move to the first
   for (let i = 0; i < index; i++) await tap('ArrowDown');
   await tap('Enter');
   await door.tick({ steps: 2 });

@@ -722,6 +722,46 @@ function doorPadSet(o) {
   }
   padStep();
 }
+// 6.11.2 opening: the walking lab's pad button check. Each button held on a connected pad lights its PlayStation
+// glyph on the page; the most recent press stays named in the status line so a quick tap still shows it was seen.
+let padCheckRoot = null,
+  padCheckLast = '';
+function padCheckSync(pads) {
+  const root = document.querySelector('[data-door="padcheck"]');
+  if (!root) {
+    padCheckRoot = null;
+    return;
+  }
+  if (root !== padCheckRoot) {
+    padCheckRoot = root;
+    padCheckLast = '';
+  }
+  const live = (pads || []).filter((g) => g && g.connected);
+  const lit = [];
+  for (const el of root.querySelectorAll('[data-pad-button]')) {
+    const i = Number(el.dataset.padButton);
+    const on = live.some((g) => {
+      const b = g.buttons && g.buttons[i];
+      return !!(b && (b.pressed || (b.value || 0) > 0.5));
+    });
+    const label = el.dataset.glyph + (el.dataset.name && el.dataset.name !== el.dataset.glyph ? ' (' + el.dataset.name + ')' : '');
+    if (on && !el.classList.contains('lit')) padCheckLast = label;
+    if (el.classList.contains('lit') !== on) {
+      el.classList.toggle('lit', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (on) lit.push(label);
+  }
+  const status = root.querySelector('[data-pad-status]');
+  if (status) {
+    const text = lit.length
+      ? 'Lit now: ' + lit.join(' ')
+      : padCheckLast
+        ? 'Last pressed: ' + padCheckLast + '. Press any button.'
+        : 'Press a button on the pad.';
+    if (status.textContent !== text) status.textContent = text;
+  }
+}
 function padStep() {
   const pads = [...(navigator.getGamepads ? navigator.getGamepads() : []), doorPad];
   let seen = false;
@@ -765,7 +805,10 @@ function padStep() {
       // Before play the pad works the title and its boxes as the keys do (heading 2: every menu and box by
       // keys alone, and the pad for keys): the D-pad moves along the menu, A takes it, B or Start shuts a box.
       const code = press[12] ? 'ArrowUp' : press[13] ? 'ArrowDown' : press[0] ? 'Enter' : press[1] || press[9] ? 'Escape' : null;
-      if (code && G.story.phase === 'title') {
+      // 6.11.2 opening: on the walking lab's pad check Circle (B) and Options (Start) light their own glyphs rather
+      // than close the page, so every button can be checked there; the Back button and the Escape key still leave.
+      const checkOn = !!document.querySelector('[data-door="padcheck"]');
+      if (code && G.story.phase === 'title' && !(checkOn && code === 'Escape')) {
         const init = { code, key: code, bubbles: true, cancelable: true };
         window.dispatchEvent(new KeyboardEvent('keydown', init));
         window.dispatchEvent(new KeyboardEvent('keyup', init));
@@ -824,6 +867,7 @@ function padStep() {
         : PAD_FOOT;
     for (const i in map) if (press[i]) onKey(map[i]);
   }
+  padCheckSync(pads);
   if (!seen && (pad.x || pad.y || pad.cx || pad.cy || pad.gas || pad.brake || pad.hb)) {
     // the pad has gone: nothing is held
     pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0;

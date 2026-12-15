@@ -67,9 +67,22 @@ export function labsMenuHTML() {
     : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
   return `<div data-door="panel"><h1 data-door="title">Labs</h1><p>Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
 }
+// 6.11.2 opening: the walking lab opens with the pad's button check. Each button pressed on the pad lights its
+// PlayStation glyph (6.6: the PS5 pad read through the browser's standard gamepad layout). The buttons are plain
+// spans, never menu controls, so the check cannot take key focus; the page's own buttons stay under the D-pad.
+export function padCheckHTML() {
+  const pc = LAB.pad_check;
+  const buttons = pc.buttons
+    .map(
+      (b) =>
+        `<span class="padbtn" data-pad-button="${b.index}" data-glyph="${esc(b.glyph)}" data-name="${esc(b.name)}" aria-label="${esc(b.name)}" aria-pressed="false">${esc(b.glyph)}</span>`,
+    )
+    .join('');
+  return `<section class="padcheck" data-door="padcheck" aria-label="${esc(pc.title)}"><div class="padmain"><h2>${esc(pc.title)}</h2><p class="padhint">${esc(pc.hint)}</p><div class="padgrid">${buttons}</div></div><div class="padside"><p class="padstat" data-pad-status>Press a button on the pad.</p></div></section>`;
+}
 export function walkingLabHTML() {
-  const rows = LAB.drills.map((d, i) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button>`).join('');
-  return `<div data-door="panel"><h1 data-door="title">Walking and camera</h1><p>The pad's buttons light their places on a PlayStation pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
+  const rows = LAB.drills.map((d) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button>`).join('');
+  return `<div data-door="panel"><h1 data-door="title">Walking and camera</h1>${padCheckHTML()}<p>Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
 }
 export function drillPauseHTML(drill, noteText) {
   const rows = drillRows(drill)
