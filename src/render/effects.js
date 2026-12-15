@@ -129,8 +129,9 @@ export function initRenderer(cv) {
   // C5b (LOOK-F01-GEN): the far plane is a row of data/look.json, so what lies across the harbour is in the picture
   camera = new THREE.PerspectiveCamera(56, 1.6, 0.2, lookNum('look.camera_far_m'));
   camera.layers.enable(1);
+  // C5b: the mirror's lens hangs outside the scene, so the scene's own turning over does not turn it (renderReflection)
   reflCam = new THREE.PerspectiveCamera(56, 1.6, 0.2, 700);
-  for (const c of [camera, reflCam]) {
+  for (const c of [camera]) {
     scene.add(c);
     const la = c.lookAt;
     c.lookAt = function (x, y, z) {
@@ -618,6 +619,7 @@ export function resize(rebuild) {
   composer.setPixelRatio(1);
   composer.setSize(pw, ph);
   finish.uniforms.uRes.value.set(pw, ph);
+  U.uReflPx.value.set(1 / pw, 1 / ph); // C5b: the wet ground reads the street's mirror at its own pixel (grime.js)
   if (reflRT)
     reflRT.setSize(Math.max(2, Math.floor(pw * fx.Q.refl)), Math.max(2, Math.floor(ph * fx.Q.refl)));
 }
@@ -638,38 +640,74 @@ const mat4 = new THREE.Matrix4(),
   v3 = new THREE.Vector3(),
   bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
 let blankTex = null;
+// C5b (LOOK-F01-GROUND; F01 70-render.js renderMirror for the method): the street's own mirror for the wet ground.
+// The whole scene is turned over about the mirror's level by its own matrix, so its lights turn over with it, and
+// drawn once more through a copy of the camera that hangs outside the scene, into a smaller picture that is empty
+// where the sky shows (the wet ground keeps the sky's own tones there: grime.js WET_LIGHT_F). A point of the level
+// ground lies at the same place in both pictures, so the ground reads the mirror at its own pixel. Turning the
+// scene, and not the lens, also holds under a test's fixed view, which hands the renderer its own lens for every
+// drawing. Left out of the mirror: the sky; the ground itself and the water (the ground is two-sided and would lie
+// over its own mirror); whatever stood under the level (core.js uMirrorCut, grime.js); and, as before, the layer
+// of rain, blob shadows and markers, which this lens does not see. Numbers: data/look.json look.wet_mirror.
+const MIRROR = lookNum('look.wet_mirror');
+const mirrorHid = [],
+  clearWas = new THREE.Color();
+let mirrorRoot = null;
 function renderReflection() {
   if (!reflRT || fx.inside) {
     U.uReflOn.value = 0;
     return;
   }
-  U.uReflOn.value = 1;
-  camera.getWorldDirection(v3);
-  reflCam.position.set(camera.position.x, -camera.position.y, camera.position.z);
-  reflCam.up.set(0, -1, 0);
-  reflCam.lookAt(
-    camera.position.x + v3.x * 10,
-    -(camera.position.y + v3.y * 10),
-    camera.position.z + v3.z * 10,
-  );
+  const level = MIRROR[0];
+  camera.updateWorldMatrix(true, false);
   reflCam.fov = camera.fov;
+  reflCam.aspect = camera.aspect;
+  reflCam.near = camera.near;
   reflCam.updateProjectionMatrix();
+  camera.matrixWorld.decompose(reflCam.position, reflCam.quaternion, reflCam.scale);
   reflCam.updateMatrixWorld();
+  // the old town's ground reads the same picture by the place of its own point on the level
   U.uReflMat.value
     .copy(bias)
     .multiply(reflCam.projectionMatrix)
     .multiply(mat4.copy(reflCam.matrixWorld).invert());
+  mirrorHid.length = 0;
+  const hide = (o) => {
+    if (o.visible) {
+      o.visible = false;
+      mirrorHid.push(o);
+    }
+  };
+  hide(sky);
+  if (!mirrorRoot || mirrorRoot.parent !== scene) mirrorRoot = scene.children.find((o) => o.name === 'map town') || null;
+  if (mirrorRoot)
+    mirrorRoot.traverseVisible((o) => {
+      const m = o.isMesh ? (Array.isArray(o.material) ? o.material[0] : o.material) : null;
+      if (m && m.userData && (m.userData.ground || m.userData.kind === 'water')) hide(o);
+    });
   // the wet ground samples this target, so it must not be bound while the target is being drawn (no feedback loop)
   const keep = U.tRefl.value;
   U.tRefl.value = blankTex || (blankTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1));
   blankTex.needsUpdate = !blankTex.version;
   U.uReflOn.value = 0;
+  U.uMirrorCut.value.set(1, level - MIRROR[1]);
+  scene.position.y = 2 * level - OLD.y;
+  scene.scale.y = -1;
   fx.reflPass = true;
-  const old = renderer.getRenderTarget();
+  const old = renderer.getRenderTarget(),
+    alphaWas = renderer.getClearAlpha();
+  renderer.getClearColor(clearWas);
   renderer.setRenderTarget(reflRT);
+  renderer.setClearColor(0x000000, 0);
   renderer.clear();
   renderer.render(scene, reflCam);
   renderer.setRenderTarget(old);
+  renderer.setClearColor(clearWas, alphaWas);
+  scene.position.y = OLD.y;
+  scene.scale.y = 1;
+  scene.updateMatrixWorld(true);
+  U.uMirrorCut.value.x = 0;
+  for (const o of mirrorHid) o.visible = true;
   U.tRefl.value = keep;
   U.uReflOn.value = 1;
   fx.reflPass = false;
@@ -937,6 +975,7 @@ export function frame(dt, t, cost) {
   }
   renderReflection();
   composer.render(dt);
+  U.uReflOn.value = 0; // the mirror is this picture's alone: no other drawing of the scene reads it
   // hold the frame rate by trading resolution
   const spent = cost === undefined ? dt : cost;
   acc += spent;

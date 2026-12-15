@@ -32,8 +32,9 @@ const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
   P_RUNS = Math.round(lookNum('look.paint_run_steps')),
   P_ROUGH = [lookNum('look.paint_rough_chalk'), lookNum('look.paint_rough_dirt')];
 const frac = (v) => v - Math.floor(v);
-// C5b, the wet ground (5.12.1 and 5.12.3 for the standard, which C6 proves; F01's ground for the method, its mirror of
-// the street itself still to come). A ground row that carries wet darkens with the one wetness value by the data's
+// C5b, the wet ground (5.12.1 and 5.12.3 for the standard, which C6 proves; F01's ground for the method). Level
+// ground also mirrors the street itself (uWetMir, uWetMirS: data/look.json look.wet_mirror; effects.js
+// renderReflection draws the mirror), by the same shares: the film faintly and spread, standing water sharply. A ground row that carries wet darkens with the one wetness value by the data's
 // table, holds water in its hollows (world-space noise, more of them as the wetness rises past the film's start),
 // and mirrors the sky by the angle it is seen at: wholly on standing water, by the row's share on the wet film
 // between. In a bright spell the sun's own highlight lies on it, tight on water and wide on the film, under the cap.
@@ -45,8 +46,9 @@ const WET_BLEND = lookNum('look.wet_blend'),
   WET_PUD = lookNum('look.wet_puddles'),
   WET_GLINT = lookNum('look.wet_glint'),
   WET_GRAZE = lookNum('look.wet_grazing'),
-  WET_SIDE = lookNum('look.wet_upright');
-const WET_PARS_F = `uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec2 uWetZ; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunGlint;`;
+  WET_SIDE = lookNum('look.wet_upright'),
+  WET_MIRROR = lookNum('look.wet_mirror');
+const WET_PARS_F = `uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec2 uWetZ; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunGlint; uniform sampler2D tRefl; uniform float uReflOn; uniform vec2 uReflPx; uniform vec4 uWetMir; uniform vec2 uWetMirS; uniform vec2 uWetMirR;`;
 const WET_COLOUR_F = `float wUp = smoothstep(0.5, 0.9, vGr.w);
   float wBlend = smoothstep(uWetK.x, uWetK.y, uWet) * wUp;
   float wHollow = gNoise(vec3(vGp.xz * uWetN.x, 2.7)) * 0.6 + gNoise(vec3(vGp.xz * uWetN.y, 9.1)) * 0.4;
@@ -62,7 +64,15 @@ const WET_LIGHT_F = `{ vec3 wV = normalize(cameraPosition - vGp);
     vec3 wR = reflect(-wV, wN);
     float wT = clamp(dot(normalize(wR.xz + vec2(1e-5)), uSunFlat) * 0.5 + 0.5, 0.0, 1.0);
     float wG = mix(mix(uWetRow.y, 1.0, smoothstep(uWetZ.x, uWetZ.y, 1.0 - max(dot(wN, wV), 0.0))) * wBlend, 1.0, wPud);   // seen flat, the film mirrors whole
-    outgoingLight = outgoingLight * (1.0 - wF * wG) + mix(uWaterSky, uWaterSun, wT * wT * wT) * wF * wG;
+    vec3 wSee = mix(uWaterSky, uWaterSun, wT * wT * wT);
+    if (uReflOn > 0.5) {   // the street's own mirror: read at this pixel of its picture, spread up and down the picture by the film's roughness and broken by its ripple; where nothing stands in it the sky's tone stays
+      float wLvl = (1.0 - smoothstep(uWetMir.y, uWetMir.z, abs(vGp.y - uWetMir.x))) * step(0.9, wFace.y) * (1.0 - smoothstep(uWetMirR.x, uWetMirR.y, length(cameraPosition - vGp)));   // level ground, within the mirror's reach
+      vec2 wUv = gl_FragCoord.xy * uReflPx + vec2(wR1, wR2) * uWetMir.w;
+      vec2 wS = vec2(0.0, mix(uWetMirS.x, uWetMirS.y, wPud) * (0.6 + 0.8 * gHash(vec3(gl_FragCoord.xy, 3.0))));   // each pixel spreads a little differently, so the spread reads as a rough film and not as copies
+      vec4 wM = texture2D(tRefl, wUv) * 0.34 + (texture2D(tRefl, wUv + wS) + texture2D(tRefl, wUv - wS)) * 0.22 + (texture2D(tRefl, wUv + wS * 2.2) + texture2D(tRefl, wUv - wS * 2.2)) * 0.11;
+      wSee = mix(wSee, wSee * (1.0 - wM.a) + min(wM.rgb, vec3(uGlareCap)), wLvl);
+    }
+    outgoingLight = outgoingLight * (1.0 - wF * wG) + wSee * wF * wG;
     outgoingLight += min(uSunGlint * pow(max(dot(wR, uSunDirW), 0.0), mix(uWetN.z, uWetN.w, wPud)) * wG, vec3(uGlareCap)) * cloudShade(vGp); }`;   // no highlight under a cloud's shade
 // One piece, before it is merged with others: its foot, its own tint (from where it stands, so the same every
 // load) and whether it stands (ground surfaces and pieces lower than the row's height take no foot band).
@@ -91,13 +101,15 @@ const MAIN_V = `{ vec4 gp_ = vec4(transformed, 1.0);
 #endif
   vGp = (modelMatrix * gp_).xyz;
   vGr = vec4(transformed.y - aGrime.x, aGrime.y, aGrime.z, normalize(mat3(modelMatrix) * normal).y); }`;
-const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; uniform float uWet; uniform float uInside; uniform vec4 uSideWet; uniform vec4 uSideK; varying vec3 vGp; varying vec4 vGr;
+const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; uniform float uWet; uniform float uInside; uniform vec4 uSideWet; uniform vec4 uSideK; uniform vec2 uMirrorCut; varying vec3 vGp; varying vec4 vGr;
 float gHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float gNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(gHash(i), gHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(gHash(i + vec3(0.0, 1.0, 0.0)), gHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
              mix(mix(gHash(i + vec3(0.0, 0.0, 1.0)), gHash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(gHash(i + vec3(0.0, 1.0, 1.0)), gHash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }`;
 // uGrimeK: the foot band's height, the upward gain, the piece tint's share, the film's share
-const MAIN_F = `float gFine = gNoise(vGp * uMacro.z), gWide = gNoise(vGp * uMacro.z * 0.23 + 17.0);
+// uMirrorCut (C5b): while the street's mirror is drawn, a piece that stood under the mirror's level is left out
+const MAIN_F = `if (uMirrorCut.x > 0.5 && vGp.y > uMirrorCut.y) discard;
+  float gFine = gNoise(vGp * uMacro.z), gWide = gNoise(vGp * uMacro.z * 0.23 + 17.0);
   diffuseColor.rgb *= 1.0 + uMacro.x * ((gFine * 0.5 + gWide * 0.5) * 2.0 - 1.0) + uGrimeK.z * vGr.y;`;
 const FOOT_F = `diffuseColor.rgb *= 1.0 - uMacro.w * uGrimeK.w * gWide;
   diffuseColor.rgb *= 1.0 + uGrimeK.y * max(vGr.w, 0.0) * vGr.z;
@@ -152,7 +164,7 @@ export function grimed(mat, name = 'default') {
     sh.uniforms.uMacro = { value: new THREE.Vector4(row[0], row[1], row[2], row[3]) };
     sh.uniforms.uFoot = { value: new THREE.Vector3(...FOOT_RGB.map((v) => (1 - v) / DEFAULT_GRIME)) };
     sh.uniforms.uGrimeK = { value: new THREE.Vector4(FOOT_M, UP_GAIN, PIECE_TINT, FILM) };
-    for (const k of ['uCloudShade', 'uCloudK', 'uSunDirW', 'uWet', 'uInside']) sh.uniforms[k] = U[k];
+    for (const k of ['uCloudShade', 'uCloudK', 'uSunDirW', 'uWet', 'uInside', 'uMirrorCut']) sh.uniforms[k] = U[k];
     // C5b (LOOK-F01-MAT): rain on upright faces; a painted material sheds most of it
     sh.uniforms.uSideWet = { value: new THREE.Vector4(WET_SIDE[0], WET_SIDE[1] * (pr ? WET_SIDE[7] : 1), WET_SIDE[2], WET_SIDE[3]) };
     sh.uniforms.uSideK = { value: new THREE.Vector4(WET_SIDE[4], WET_SIDE[5], WET_SIDE[6], WET_SIDE[8]) }; // C5b: the cloud's shade in a bright spell (core.js CLOUD_PARS)
@@ -167,7 +179,10 @@ export function grimed(mat, name = 'default') {
       sh.uniforms.uRough = { value: new THREE.Vector2(P_ROUGH[0], P_ROUGH[1]) };
     }
     if (wr) {
-      for (const k of ['uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uSunGlint']) sh.uniforms[k] = U[k];
+      for (const k of ['uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uSunGlint', 'tRefl', 'uReflOn', 'uReflPx']) sh.uniforms[k] = U[k];
+      sh.uniforms.uWetMir = { value: new THREE.Vector4(WET_MIRROR[0], WET_MIRROR[2], WET_MIRROR[3], WET_MIRROR[6]) };
+      sh.uniforms.uWetMirS = { value: new THREE.Vector2(WET_MIRROR[4], WET_MIRROR[5]) };
+      sh.uniforms.uWetMirR = { value: new THREE.Vector2(WET_MIRROR[7], WET_MIRROR[8]) };
       sh.uniforms.uWetRow = { value: new THREE.Vector3(wr[0], wr[1], wr[2]) };
       sh.uniforms.uWetK = { value: new THREE.Vector4(WET_BLEND[0], WET_BLEND[1], WET_PUD[1], WET_PUD[2]) };
       sh.uniforms.uWetN = { value: new THREE.Vector4(WET_PUD[3], WET_PUD[4], WET_GLINT[0], WET_GLINT[1]) };

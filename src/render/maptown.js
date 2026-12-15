@@ -34,6 +34,8 @@ const MADE_CELL_M = lookNum('look.made_ground_cell_m'),
 // C5b (B-157): a gable end's windows: how far a side wall must stand clear of any building, and where along the
 // half depth toward the front the sash sits
 const GABLE = lookNum('look.gable_window');
+// C5b: a shop's name painted on its free gable end (data/look.json look.gable_name; gableNameTex below)
+const GNAME = lookNum('look.gable_name');
 // A text row of the kit (which streets are built, which rooms have an inside), read here on the drawing's own side
 // from the same data/tune.json the game's reader holds: the drawing calls nothing under src/game that the game
 // itself does not call.
@@ -301,6 +303,35 @@ function faceTex(kind) {
   } else {
     x.fillStyle = '#d6d0bc';
     x.fillRect(0, 0, 256, 128);
+  }
+  return tex(c, false);
+}
+
+// C5b (LOOK-F01-TEX): a name painted straight on brick. Only the letters are drawn, so the wall shows between them;
+// the paint is thinner along each course's joint and flecked where it has gone, the flecks placed by the plot's own
+// id, so they are the same every load. Numbers: data/look.json look.gable_name.
+function gableNameTex(lines, fontKey, key, metres) {
+  const w = 1024, h = Math.round(w * GNAME[1]), c = canvas(w, h), x = c.getContext('2d');
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillStyle = `rgba(${Math.round(GNAME[6] * 255)},${Math.round(GNAME[7] * 255)},${Math.round(GNAME[8] * 255)},${GNAME[3]})`;
+  const line = (t, px, cy) => {
+    x.font = worldFont(fontKey, px);
+    while (x.measureText(t).width > w * 0.94 && px > 10) x.font = worldFont(fontKey, (px -= 2));
+    x.fillText(t, w / 2, cy);
+  };
+  if (lines.length > 1) {
+    line(lines[0], h * 0.56, h * 0.34);
+    line(lines[1], h * 0.27, h * 0.8);
+  } else line(lines[0], h * 0.66, h * 0.52);
+  x.globalCompositeOperation = 'destination-out';
+  const course = ((COURSE_MM / 1000) * h) / metres;
+  x.fillStyle = `rgba(0,0,0,${GNAME[5]})`;
+  for (let y = course * 0.5; y < h; y += course) x.fillRect(0, Math.round(y) - 1, w, 2);
+  for (let i = 0; i < GNAME[4]; i++) {
+    const s = 2 + hash(key, 'gs' + i) * 9;
+    x.fillStyle = `rgba(0,0,0,${0.35 + 0.65 * hash(key, 'ga' + i)})`;
+    x.fillRect(hash(key, 'gx' + i) * w, hash(key, 'gy' + i) * h, s * (1 + 2 * hash(key, 'gw' + i)), s);
   }
   return tex(c, false);
 }
@@ -813,6 +844,18 @@ export function buildMapTown(scene, offset, renderer) {
           for (const [qh, zz] of [[0.16, z - 0.08], [0.2, z + sash[1] + 0.1]]) {
             const dep = 0.045 + BEVEL_MIN_M, [qx, qy] = at(side * (hw + 0.045 - dep / 2), v);
             stone.push(bbox(along ? sash[0] + 0.3 : dep, along ? dep : sash[0] + 0.3, qh, qx, qy, Lv + zz - qh / 2));
+          }
+        }
+        // C5b (LOOK-F01-GEN, LOOK-F01-TEX; F01 60c-fronts.js paints its corner shop's name on the gable end): a shop's
+        // free gable end carries the plot's own name and use from data/map.json, worded as its fascia is, painted
+        // on the brick of the floor above the shop, on the blank stretch between the gable's sash and the back corner
+        if (kind === 'shop' && p.use !== 'empty_shop' && p.name && GNAME[0] > 0) {
+          const v0 = -hd + GNAME[9], v1 = hd * GABLE[1] - sash[0] / 2 - GNAME[9], gw = Math.min(GNAME[0], v1 - v0), gm = gw * GNAME[1];
+          if (gw > 1.2) {
+            const [gx, gy] = at(side * (hw + 0.02), (v0 + v1) / 2);
+            const name = p.name.replace(/^the /, '').toUpperCase(), sub = p.use.replace(/_/g, ' ').toUpperCase(), bare = (t) => t.replace(/[^A-Z]/g, '');
+            const lines = bare(name).includes(bare(sub)) ? [name] : [name, sub];
+            put(g, [quad(gw, gm, gx, gy, Lv + gh + GNAME[2] + gm / 2, r[0] * side, r[1] * side)], texMat('gable name ' + p.id, () => gableNameTex(lines, pickBy(FONTS, p.id, 'font'), p.id, gm), { transparent: true, depthWrite: false }), 'gable name');
           }
         }
       }

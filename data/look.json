@@ -682,6 +682,23 @@
    "src": "builder's first values (C5b, LOOK-F01-GEN; build/DECISIONS.md B-157; 5.3.1 the terrace carcass and its sash window): a house's or shop's side wall with no building plot within the first (m) is a gable end and carries one sash on each floor above the ground, with its sill and lintel; the second is where the sash sits, as a share of the half depth from the ridge toward the front. F01's gable ends carry windows and lettering; the game's stood blank"
   },
   {
+   "id": "look.gable_name",
+   "value": [
+    3.4,
+    0.34,
+    0.95,
+    0.86,
+    260,
+    0.4,
+    0.86,
+    0.83,
+    0.74,
+    0.35
+   ],
+   "unit": "",
+   "src": "builder's first values (C5b, LOOK-F01-GEN, LOOK-F01-TEX; production/lane/blueprint/look/F01-fable-quay-street/src/60c-fronts.js paints its corner shop's name on the gable end; the wording is the plot's own name and use from data/map.json, as the fascia's is): a shop's name painted on its free gable end, on the floor above the shop, between the gable's sash and the back corner. In order: the most the lettering spans, in metres (0 paints none); its height as a share of that span; how far over the upper floor's floor line its foot stands, in metres (the sash's sill stands at 0.85); how thick the paint lies (1 hides the brick); how many flecks of it have gone; how much thinner it lies along a course's joint; the paint's colour, red, green and blue (an off-white gone cream); and the clear brick kept at each end of the stretch, in metres"
+  },
+  {
    "id": "look.spell_water_rgb",
    "value": [
     0.27,
@@ -768,6 +785,22 @@
    ],
    "unit": "",
    "src": "builder's first values (C5b, LOOK-F01-GROUND): a wet film mirrors more the flatter it is seen, as wet road does toward the far end of a street (his ruling of 3 Oct: the wet street dark and mirroring; F01's far road mirrors the sky). The two edges are one less the cosine of the angle from straight down: from the first (about 6 degrees above the ground) the film's mirror share rises from its material's own to whole at the second (about half a degree)"
+  },
+  {
+   "id": "look.wet_mirror",
+   "value": [
+    0,
+    0.02,
+    0.18,
+    0.5,
+    0.012,
+    0.0015,
+    0.4,
+    40,
+    90
+   ],
+   "unit": "",
+   "src": "C5b, LOOK-F01-GROUND (the ground's mirror of the street itself: production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js renderMirror and 50-materials.js GLSL_GROUND_REFL for the method; his ruling of 3 Oct: the wet street dark and mirroring; build/DECISIONS.md B-171). In order: the level the mirror stands at, in metres over the map's datum (data/map.json quay_road z: 0, the quay road, the landing and the foot of Quay Street); how far under that level a piece must stand to be left out of the mirror (m; builder's first value); the two edges of the fade by a ground's height off the level, in metres (F01's 0.18 and 0.5: a pavement mirrors whole, Quay Street's climb loses the mirror and keeps the sky's tone); how far the mirror is spread up and down the picture on the wet film and on standing water, as shares of the picture's height (builder's first values; F01 spreads by roughness through the mirror's smaller copies); how far the film's ripple shifts what it mirrors, as a share of the picture a unit of tilt (builder's first value); and the mirror's reach from the eye, whole to the first distance and gone by the second, in metres (builder's first values: past it the half-size mirror holds little, and the far road keeps the sky's tone as it had before)"
   },
   {
    "id": "look.pavement_back_m",
@@ -924,7 +957,7 @@
    "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile); wet (darkening at full wetness, the mirror's share between puddles, the puddles' share): light-weather.json wet_street_table rain row (albedo share of dry 0.72, so 0.28); the mirror's share is F01 HANDOFF.md guess 8 (0.3 between puddles; the data's 0.06 roughness made the whole road a mirror); builder's first values (C5b)",
    "wet": [
     0.28,
-    0.35,
+    0.7,
     1.0
    ]
   },
@@ -942,7 +975,7 @@
     0.35,
     0.4
    ],
-   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124)"
+   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.7 where it stood at 0.35, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
   },
   {
    "id": "paint_iron",
@@ -970,10 +1003,10 @@
    ],
    "wet": [
     0.43,
-    0.3,
+    0.45,
     0.7
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry 0.57, so 0.43); the mirror's share and the puddles' share are builder's first values (C5b)"
+   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry 0.57, so 0.43); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.45 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
   },
   {
    "id": "setts",
@@ -985,10 +1018,10 @@
    ],
    "wet": [
     0.43,
-    0.22,
+    0.35,
     0.8
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry kerbstone 0.57, so 0.43, read for granite setts); the mirror's share and the puddles' share are builder's first values (C5b)"
+   "src": "5.12.5 (the default macro row's note values); wet: light-weather.json wet_street_table rain row (albedo share of dry kerbstone 0.57, so 0.43, read for granite setts); the mirror's share and the puddles' share are builder's first values (C5b) C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.35 where it stood at 0.22, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
   },
   {
    "id": "deck",
@@ -1000,10 +1033,10 @@
    ],
    "wet": [
     0.35,
-    0.3,
+    0.5,
     0.35
    ],
-   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b) for sawn boards, between the table's asphalt and paving"
+   "src": "5.12.5 (the default macro row's note values); wet: builder's first values (C5b) for sawn boards, between the table's asphalt and paving C5b, 15 Dec (build/DECISIONS.md B-171): the film's mirror share is the builder's value, 0.5 where it stood at 0.3, raised once the level ground mirrored the street itself (data/look.json look.wet_mirror), so the road reads wet from the stands and not only at the far end"
   },
   {
    "id": "slate",

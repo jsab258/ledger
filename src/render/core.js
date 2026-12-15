@@ -27,6 +27,12 @@ export const U = {
   tRefl: { value: null },
   uReflMat: { value: new THREE.Matrix4() },
   uReflOn: { value: 1 },
+  // C5b (LOOK-F01-GROUND, the street's own mirror; effects.js renderReflection): one texel of the picture as drawn
+  // (a point of the ground lies at the same place in the mirror's picture), and the mirror drawing's cut: on while
+  // the turned-over street is drawn, and the height over which a turned-over piece is left out (it stood under the
+  // mirror's level, so it has no place in it)
+  uReflPx: { value: new THREE.Vector2(1 / 1280, 1 / 720) },
+  uMirrorCut: { value: new THREE.Vector2(0, 0) },
   tNoise: { value: null },
   uWinLevel: { value: 0 },
   uShopLit: { value: new THREE.Vector3(0, 0, 0) },
@@ -82,7 +88,7 @@ vec3 lampLight(vec3 wp){
   return (uSodium * sod * 1.75 + uWhite * wh * 1.25) * hf * (1.0 - uInside);
 }`;
 const GROUND_PARS = `
-uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;`;
+uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn; uniform vec3 uWaterSky;`;
 const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
   float puddle = smoothstep(0.60 - uWet * 0.16, 0.69 - uWet * 0.14, pn) * (1.0 - uInside) * PUDDLE;
@@ -95,7 +101,7 @@ const GROUND_APPLY = `
   vec2 ruv = rc.xy / max(rc.w, 0.001) + rough + rip;
   float blur = mix(0.045, 0.006, puddle);
   vec3 rf = vec3(0.0);
-  for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
+  for (int i = 0; i < 6; i++) { vec4 rt = texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)); rf += rt.rgb + uWaterSky * (1.0 - rt.a); }   // C5b: the mirror holds the street alone; where it is empty the sky's tone shows
   rf *= 0.1667 * uReflOn;
   outgoingLight *= 1.0 - 0.38 * wet;
   outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
