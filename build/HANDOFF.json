@@ -5,7 +5,7 @@
  "slice": 2,
  "run": "hb-20261215-0300-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-15T04:03+01:00",
+ "written": "2026-12-15T04:04+01:00",
  "status": "paused",
  "what_changed": [
   "The wet street now mirrors the street. Buildings, lamp posts, cars and people show in the wet road, the pavements and the landing's deck, faintly on the wet film and sharply in the puddles. Before, the wet ground only took a flat tone from the sky and the road read matt and dry.",
@@ -36,7 +36,7 @@
   },
   {
    "oracle": "C5b-O3",
-   "last_error": "build 5f6a5d317194: not rerun whole this slice. The stands probe on the same game code (seed 1990) lists the five cars marked, with attempt 2's hashes unchanged (pc_01 dunmere_tarn-042222fb, pc_02 dunmere_tarn-8ec53df3, pc_03 harwick_carrow-61c028e8, pc_04 orsett_vale-032c4709, pc_05 dunmere_fenn-85e2845b), 7,498 or 7,694 triangles, nothing loose in the road. Only the five pass records are missing."
+   "last_error": "build 5f6a5d317194, both seeds, run alone at 04:01: only the five cars' pass records are missing (pc_01 dunmere_tarn-042222fb, pc_02 dunmere_tarn-8ec53df3, pc_03 harwick_carrow-61c028e8, pc_04 orsett_vale-032c4709, pc_05 dunmere_fenn-85e2845b; the hashes are attempt 2's, unchanged). Each car is marked and listed, 7,498 or 7,694 triangles; nothing loose in the road; no stray car pixel at the three stands."
   },
   {
    "oracle": "C5b-O7",
@@ -136,7 +136,7 @@
   "B-171",
   "B-172"
  ],
- "minutes": 63.0,
+ "minutes": 64.0,
  "faults": [],
  "next_action": "Paused after slice 2 of attempt 3, on purpose. Game commit 34d031a52, build 5f6a5d317194. On it, both seeds alike: C5b O1, O4, O5, O6 pass (O5 grey structure 0.1197 of 0.1110, spread 0.1682 of 0.1609; O4 brick pink 0.0922 and 0.1299 of 0.15). O2 and O3 wait on judges. O7 is not known whole on this build. On this same build, run alone: C5-O1, O2, O5 and O7 pass, C5-O6's machine screens pass, A1-O2 and O10 pass. Not yet run on it: C5-O3, O4 and O8, the three that walk S01. Next slice, in order: (1) at once, before any edit, run node test/oracles/C5/run.mjs DIST --only O3,O4,O8 on build 5f6a5d317194 and leave the browser to it: allow 50 minutes (O3 about 13, O4 about 17, O8 unknown on sharp pictures; each must stay under the runner's 25). Make no game edit while it runs: any edit makes every run stale. (2) If they pass (O8 may fail only as judge owed), run C5b O1, O3, O4, O5, O6 once more and return ready to verify. The verifier's own C5b-O7 then takes about an hour a run. (3) If C5-O8 runs past 25 minutes, or a line fails on the sharp picture: git revert dd35408ef takes B-168 and B-169 out together, but the mirror and the gable name were measured only on sharp pictures, so O4 and O5 must be measured again after it. (4) Only with a slice to spare: the look items in working_note.next. The builder's own look says the grey day now stands near F01's, with the wet road mended; the flat grey sky is the plainest shortfall left and is owed art.",
  "working_note": {
@@ -197,7 +197,7 @@
    },
    {
     "test": "Stands probe, scratch build 2c3fc28be631: raised shares and the reach of 40 to 90 m (the game code committed)",
-    "result": "grey quay: structure 0.1193, spread 0.1682, brick pink 0.1295, eye 0.875; Mickey's pink 0.0945; bright structure 0.1834; spell's change 0.1208, 0.1522, 0.1706; no blown pixel; 754 pieces; cars' hashes unchanged"
+    "result": "grey quay: structure 0.1193, spread 0.1682, brick pink 0.1295, eye 0.875; Mickey's pink 0.0945; bright structure 0.1834; spell's change 0.1208, 0.1522, 0.1706; no blown pixel; 754 pieces; no fault"
    },
    {
     "test": "C5b O1, O4, O5, O6 (run.mjs --only) on build 5f6a5d317194, both seeds, from 03:40",
@@ -206,6 +206,10 @@
    {
     "test": "C5-O7 (the lint of src) on the committed source",
     "result": "pass, 194 files"
+   },
+   {
+    "test": "C5b O3 alone on build 5f6a5d317194, both seeds, from 04:01",
+    "result": "fails only on the five cars' missing pass records (judge owed). Five cars marked and listed, hashes unchanged, 7,498 or 7,694 triangles, nothing loose in the road, no stray car pixel at the stands; 53 s"
    },
    {
     "test": "C5 O5 and O6 alone on build 5f6a5d317194, from 03:45",
