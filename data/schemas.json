@@ -20387,7 +20387,7 @@
    }
   },
   "street-dress.json": {
-   "x-made": "by the C5b builder 2026-12-14 (hb-20261214-1605-build, decision B-136): the street's dressing as authored lists; the blueprint's schemas.json named no format for it",
+   "x-made": "by the C5b builder 2026-12-14 (hb-20261214-1605-build, decision B-136): the street's dressing as authored lists; the blueprint's schemas.json named no format for it. Amended 2026-12-15 (hb-20261215-0444-build, decision B-173): a rule's value may also be an object of named numbers, number lists and lists of number pairs, as the five car rows of B-159 are; the data validator failed the file on them",
    "type": "object",
    "required": [
     "file",
@@ -20448,10 +20448,26 @@
        "value": {
         "type": [
          "number",
-         "array"
+         "array",
+         "object"
         ],
         "items": {
          "type": "number"
+        },
+        "additionalProperties": {
+         "type": [
+          "number",
+          "array"
+         ],
+         "items": {
+          "type": [
+           "number",
+           "array"
+          ],
+          "items": {
+           "type": "number"
+          }
+         }
         }
        },
        "src": {
