@@ -5,8 +5,8 @@
  "slice": 1,
  "run": "hb-20261216-1654-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T17:45:00+01:00",
- "status": "paused",
+ "written": "2026-12-16T17:47:00+01:00",
+ "status": "ready to verify",
  "what_changed": [
   "The Driving yard is built (data/labs.json drive_yard, LAB-DRIVE built; src/labs.js menu button; src/main.js placeDriveStart/startDriveYard): the Labs menu opens it at once on the game's one cab (G.car) at open level ground in the map's frame (x 42, z -50, heading east, 12:00 dry), Frank at the wheel, outside the story.",
   "The cab's physics is the study's Vehicle at 1/120 s inside the 60 logic steps (src/qr/cab.js, driven through src/drive.js driveLabStart/restoreDriveCab); its camera is the study's ChaseCam from src/qr/camera.js and params.js, made once in src/cabcam.js and never a second one; O1 to O4 and O7 pass.",
@@ -83,7 +83,7 @@
   "B-190",
   "B-191"
  ],
- "minutes": 60,
+ "minutes": 53,
  "working_note": {
   "built": [
    "Driving yard lab: data/labs.json labs LAB-DRIVE built and drive_yard row (start 42,-50 east, noon dry; src/fields); src/labs.js labsMenuHTML Driving yard button; src/main.js placeDriveStart, startDriveYard, lab branch camera switch and loadWeek restore.",
@@ -92,7 +92,7 @@
    "Door contract on the installed door in src/main.js (frames with steps refused; untilSteps already met refused, nothing banked) because src/door.js is guarded; test/drivers/lab-driving/cab.mjs added."
   ],
   "next": [
-   "Slice 1 is ready to verify if every machine oracle passes on final build 4e6ad00635ae: B2 O1 to O4 and O7, O2 route R on both seeds, O5 and O6 machine halves (judged halves owed to the verifier's blind judge and fresh reviewer).",
+   "Slice 1 is ready to verify on build 4e6ad00635ae: B2 O1 to O4 and O7 pass both seeds, O5 and O6 machine halves pass both seeds (judged halves owed to the verifier's blind judge and fresh reviewer), O2 passes both seeds at 30/60/144 fps and its reload twin under route R on both seeds.",
    "B3 owns the Driving yard's drills (6.11.3), game set M1 to M9, handbrake, the clumsy-player gate's seven checks and FIT-G2's stop band; B2's yard has open ground for them (80 m ahead, 40 m sides) and no drill list yet.",
    "If the verifier runs A6 on this branch, note B-191: A6's frozen oracle pins save version 5; the field G.car.qr is optional in version 5. Amending A6 to read the game's own version would allow the version bump with a converter.",
    "The blind judge for O5 (B2_LOOK_VERDICTS with QR-CAR's floor production/previews/look-quay-run-car; not in this sparse copy) and the fresh reviewer for O6 (B2_AX11_VERDICTS) are owed at verification; use B2_KEYFRAMES/B2_AX11 to a folder outside the repo."
@@ -129,8 +129,8 @@
     "result": "determinism 0 in 122 files; numbers 0 over record in 0 of 118 files; dead rules 0; a1_save_migration 23 cases hold; data validator 341 pass, 4 pre-existing fails (paper map, content gate, temper not in sparse copy)"
    },
    {
-    "test": "B2 final build 4e6ad00635ae recheck",
-    "result": "running at hand-off: O1,O3,O4,O7 both seeds; O5,O6 both seeds; O2 seed 1990 see working_note.next and final-a/b/c logs; builder's earlier runs on 0488a2ce857f differ only by the reverted src/door.js"
+    "test": "B2 final build 4e6ad00635ae (dist-b2f) recheck after reverting src/door.js",
+    "result": "pass: O1 O3 O4 O7 both seeds; O5 O6 machine halves both seeds (12 frames, none flat/near black; judge owed); O2 seed 1990 plain pass (same SHA 380ef917); O2 seed 20261207 route pick (=R) pass with reloadSame (mark 415)"
    }
   ]
  },
