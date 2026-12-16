@@ -22,5 +22,6 @@ Checks run:
 - B6-O4 seed 1990: PASS (3.6 m dry flags; 1.25 wet; 1.7 gravel; 2.1 metal; 0.5 crouch, slow, rain; 0 noon).
 - Quick no-render driver checks: lightdark completes by cues with light values 0.12, 0.25, 0.7 and a complete panel; noisyfloor completes with a complete panel.
 - Scene probe at Light and dark start: look({ surfaces: true }) 220 pieces, none without grime or a macro row; wet() 195 materials, 0 without a wet row.
+- Light cue probe at the doorway: lightOnFrank 0.12, look({ lightCue: false }) answers false, corner darkening 0.378 (0.024 on vs 0.038 off), centre unchanged 0.132.
 - Seed 20261207 on final build a6cecbca1c7c: O2 PASS (out 99.6, 85.3, 16.3, 6.0, 23.7% of 2,000; 16,557 reaction events, mean 0.250 s, least 0.200 s), O3 PASS (decision line), O4 PASS.
 - Not yet run by the oracle: O1, O5, O6, O7 (software rendering very slow in this session; full O1/O6 runs exceeded the slice clock).
