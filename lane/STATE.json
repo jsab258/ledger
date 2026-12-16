@@ -1,6 +1,6 @@
 {
  "id": "SB6",
- "slices": 1,
+ "slices": 2,
  "status": "continue",
  "runs": [
   {
@@ -39,6 +39,6 @@
    ]
   }
  ],
- "minutes": 29.5,
- "dollars": 0.3514
+ "minutes": 68.9,
+ "dollars": 0.6645
 }
