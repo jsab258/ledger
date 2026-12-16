@@ -2,17 +2,20 @@
  "kind": "slice",
  "step": "B4",
  "attempt": 1,
- "slice": 1,
+ "slice": 2,
  "run": "lane-SB4",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T07:23",
+ "written": "2026-12-16T08:04",
  "status": "paused",
  "what_changed": [
   "src/fightcore.js: the fight core (1.3.1 to 1.3.4, CS-01 to CS-03, CS-08, CS-13 rev 1, CS-26, 5.5.6): one model for Frank and the man, jab 0.22 s, heavy 0.70 s, hit-stop 0.035/0.09 s, uncancellable heavy, guard/block, slip 0.30 s, read 0.5 s telegraphs, ladder rungs as acts, grab and choke from behind (out 7.5 s, up 12 s after release), fist from behind floors never puts out; every strike/grab press is an input event, record at F.tele in melee_drills format; numbers in data/labs.json fight_lab.",
   "src/door.js: door.press takes device mouse, MouseLeft, MouseMiddle, MouseRight (mousedown on #c, mouseup on window); src/player.js routes mouse and fight keys to the core (R climbs the ladder during the climb, otherwise Reset).",
   "src/audio.js rowSound: plays data/sounds.json group fight recipes by row id with ledgerSound set; layers held at least 1.0 s with tail 0.12 (B-188).",
   "src/labs.js + src/main.js + data/labs.json: Labs menu Fight ring button and page; LAB-FIGHT-ONE, LAB-FIGHT-BEHIND, LAB-FIGHT-LADDER on The Quay carriageway at 04:00 facing north (x 90, y 0), opponent pax0, other people off the street, nobody else within 4 m; reset restores the start; core step runs in the lab branch.",
-  "test/drivers/lab-fight/{lib,one,behind,ladder}.mjs: open Labs, Fight ring, the scene by keys steering on the screen; behind exports CHOKE (KeyF down then KeyA tap wait 6; release KeyF up); ladder default presses Q then R per cue then left mouse and waits for 'Blow landed'."
+  "test/drivers/lab-fight/{lib,one,behind,ladder}.mjs: open Labs, Fight ring, the scene by keys steering on the screen; behind exports CHOKE (KeyF down then KeyA tap wait 6; release KeyF up); ladder default presses Q then R per cue then left mouse and waits for 'Blow landed'.",
+  "Slice 2: all six B4 oracles pass on both seeds on build b6e81eae34f1 (pass 1: O1-O6 both seeds; pass 2: O1-O5 both seeds, O6 seed 1990 pass, seed 20261207 failed one scene 1 of 12 impacts unheard).",
+  "B-189: src/audio.js rowSound starts each fight sound layer after a 0.015 s lead (data/labs.json fight_lab sound_lead_s), so a same-row impact created on consecutive steps never ties the sampler's onset rule at heardMs 20; build de44de8c1675.",
+  "O6-only rerun on de44de8c1675: PASS on both seeds, all three scenes, all unheard counts 0, no music. Route P O5 passes both seeds with pad presses; route R O5 passes both seeds but the mark (60 to 600) was never reached (driver start ticks 24)."
  ],
  "files_touched": [
   "src/fightcore.js",
@@ -35,12 +38,12 @@
  ],
  "failing_oracles": [
   {
-   "oracle": "B4-O6 seed 1990 (build 1d36ddfa465f)",
-   "last_error": "one scene: unheard impact 2, pain 3, fall 1 of starts 20 contacts 12 falls 1 (heardMs 0 then gone after a blocked frame); behind choke run: counts all 0 (no start or fall inside fineT, ko fell in the last 0.5 s); behind fist run passed. Fixed in build b6e81eae34f1 (sound hold 1.0 s tail 0.12; choke emits hit_start + whoosh) but not yet rerun."
+   "oracle": "Full B4 suite on build de44de8c1675 twice on both seeds",
+   "last_error": "Not yet run: O6-only passes both seeds on de44de8c1675; O1-O5 passed twice on both seeds on b6e81eae34f1, which differs from de44de8c1675 only by B-189's 0.015 s sound lead. Pass 1 all six passed both seeds on b6e81eae34f1; pass 2 O1-O5 passed both seeds and O6 failed seed 20261207 one impact unheard before B-189."
   },
   {
-   "oracle": "B4-O1 to O6 seed 20261207 and all second runs",
-   "last_error": "not yet run in slice 1; only seed 1990 on build 1d36ddfa465f (O1-O3, O5, O6 one/fist/choke; O4 on 6c0de7eef32b standalone); route P and route R not run; O1's second run was run only under O1 (same record, 14 contacts)."
+   "oracle": "Routes P and R full",
+   "last_error": "Route P O5 passed both seeds (pad presses); full route P not run. Route R O5 passed both seeds but perturb applied complete false: the drivers' start ticks 24 steps and the oracle mark is 60 to 600."
   }
  ],
  "open_items": {
@@ -54,7 +57,7 @@
   "cannots": [
    {
     "what": "O6's choke run has no event inside the judge's fine window because the ko is always within 0.5 s of the loop stop; the run then failed starts+falls>0.",
-    "workaround_tried": "The choke start now emits hit_start (action choke) with a whoosh inside the fine window (B-188); not yet rerun in this slice."
+    "workaround_tried": "Fixed in build b6e81eae34f1 (B-188): sound hold 1.0 s tail 0.12 and choke hit_start with whoosh. O6 passed both seeds twice on seed 1990 and once on seed 20261207; the second pass on seed 20261207 missed one impact (B-189 sound lead 0.015 s, build de44de8c1675)."
    }
   ],
   "number_sources": [
@@ -75,7 +78,7 @@
    "The lab's man is the town's own pax0 placed on open carriageway; other people are set off the street for the drill's repeatable start (no crowd within 4 m)."
   ],
   "player_moments": [
-   "None observed in drivers' runs so far (full both-seed runs pending)."
+   "None observed in the drivers' full runs on both seeds."
   ]
  },
  "owed_art": [],
@@ -84,63 +87,57 @@
   "B-187",
   "B-188"
  ],
- "minutes": 39,
+ "minutes": 41,
  "faults": [],
- "next_action": "Slice 2: rerun O6 on build b6e81eae34f1 both seeds (the sound-hold and choke hit_start fix); run seed 20261207 for O1-O6; rerun O1 (twice) and O4 both seeds, and --route P and --route R (the step's routes); fix any failure; then B4 done.",
+ "next_action": "Rerun the full B4 oracle suite twice on both seeds on de44de8c1675 (O6-only already passes both seeds there), run full --route P on both seeds, decide route R (drivers' start ticks 24 vs mark 60 to 600), then hand off ready to verify.",
  "working_note": {
   "built": [
-   "The fight core in src/fightcore.js drives the Fight ring lab's three scenes on The Quay carriageway (x 90, y 0, 04:00 north) with one opponent, the town's pax0, and nobody else within 4 m; the record is F.tele in melee_drills format.",
-   "The door takes mouse buttons (MouseLeft/Middle/Right) and the verb book bindings reach the core; mouseup handles each button separately; R climbs the ladder during the climb and resets the drill otherwise.",
-   "Fight sounds play from data/sounds.json group fight recipes by row id through rowSound in audio.js, layers held 1.0 s with tail 0.12 (B-188).",
-   "Drivers one/behind/ladder open Labs, Fight ring and the scene by keys steering on the screen; behind exports CHOKE; ladder default climbs by Q/R cues then left mouse."
+   "Fight core in src/fightcore.js and Fight ring lab (one, behind, ladder) with mouse door and fight sound rows (B-186 to B-188), all from slice 1; slice 2 verified pass 1 all six oracles on both seeds on build b6e81eae34f1.",
+   "Pass 2 on b6e81eae34f1: O1-O5 pass both seeds; O6 pass seed 1990, fail seed 20261207 one scene 1 of 12 impacts unheard. B-189 adds sound_lead_s 0.015 s in rowSound (build de44de8c1675); O6-only rerun on de44de8c1675 passes both seeds with all unheard 0."
   ],
   "next": [
-   "Rerun B4-O6 on build b6e81eae34f1 both seeds (previous seed 1990 failure was short sounds lost behind a blocked frame and no hit_start in the choke run; both patched, not yet rerun).",
-   "Run seed 20261207 O1 to O6 and the second runs of O1 (twice), O4 both seeds, and routes P/R; then hand off done if all pass twice both seeds.",
-   "Consider wiring the town's prototype fight (src/fight.js) to the core so CS-01 holds everywhere."
+   "Run the full suite twice on both seeds on de44de8c1675 to have every oracle twice on the committing build.",
+   "Run --route P full both seeds (O5 route P passed both seeds with pad presses); route R cannot fire while the drivers' start ticks 24 steps and the oracle mark is 60 to 600.",
+   "If route R must actually apply, lengthen a driver's start past 600 ticks or get the verifier's lower mark; test save/restore during a lab first (loadWeek rebuilds G.people, while F.core holds the old opponent object)."
   ],
   "files": [
-   "src/fightcore.js: the core, scenes, events, sounds, ladder, grab/choke, pad mapping",
-   "src/audio.js: rowSound recipe player and sound hold/tail",
+   "src/fightcore.js: the fight core, scenes, events, sounds, ladder, grab/choke, pad mapping",
+   "src/audio.js: rowSound recipe player, hold 1.0 s tail 0.12 lead 0.015 s (B-188, B-189)",
    "src/door.js: mouse button presses through the door",
-   "src/player.js: core key/mouse routing and R vs Reset order",
-   "src/main.js: lab wiring, coreStep in lab branch, labfight hooks, stopLabFight",
-   "src/labs.js: Labs menu Fight ring entry and page; walking drills filtered to LAB-WALK",
-   "data/labs.json: fight_lab timing/scenes, LAB-FIGHT-ONE/BEHIND/LADDER drills, feel rows",
-   "test/drivers/lab-fight/: lib enterFightScene, one/behind/ladder drivers"
+   "src/player.js: core key/mouse routing",
+   "src/main.js: lab wiring and coreStep",
+   "src/labs.js: Fight ring menu and page",
+   "data/labs.json: fight_lab timing, sound_lead_s, scenes, LAB-FIGHT drills",
+   "test/drivers/lab-fight/: lib, one, behind (CHOKE), ladder (default)"
   ],
   "tests_ran": [
    {
-    "test": "B4-O1 seed 1990 (build 1d36ddfa465f)",
-    "result": "pass: same record twice, 14 player contacts, failedPress null"
+    "test": "B4-O1..O6 pass 1, build b6e81eae34f1, both seeds",
+    "result": "all six PASS on 1990 and 20261207"
    },
    {
-    "test": "B4-O2 seed 1990",
-    "result": "pass: tie off 0 all 45 presses, jab 0.22 s, heavy 0.70 s, hit-stop 0.035/0.09 s, uncancel ends hit_contact, no guard-up in wind-up"
+    "test": "B4-O1..O6 pass 2, build b6e81eae34f1, both seeds",
+    "result": "O1-O5 PASS both seeds; O6 seed 1990 PASS; O6 seed 20261207 FAIL one scene 1 impact unheard"
    },
    {
-    "test": "B4-O3 seed 1990",
-    "result": "pass: 13 enemy blows read 0.5 s, 6 blocks in guard, 0 floored, slip 0 s answer / 0.30 s length"
+    "test": "B4-O6 only, build de44de8c1675, both seeds",
+    "result": "PASS both seeds, all scenes unheard 0, no music (after B-189)"
    },
    {
-    "test": "B4-O4 seed 1990 (build 6c0de7eef32b, standalone)",
-    "result": "pass: fist reach 0.897 m, knockdown 0.7 s, no ko/death; choke out 7.6 s, out 12 s, no death"
+    "test": "B4-O5 --route P, both seeds",
+    "result": "PASS both seeds with pad presses"
    },
    {
-    "test": "B4-O5 seed 1990",
-    "result": "pass: deeds stare, squareup, threat, shove, strike in order"
+    "test": "B4-O5 --route R, both seeds",
+    "result": "PASS both seeds, route mark not reached (applied complete false)"
    },
    {
-    "test": "B4-O6 seed 1990 (build 1d36ddfa465f)",
-    "result": "fail: one scene missed impact 2, pain 3, fall 1; behind fist pass; behind choke counts 0; patched in b6e81eae34f1, not rerun"
-   },
-   {
-    "test": "python3 harness/data_validator.py --data data",
+    "test": "data validator",
     "result": "0 failures in 292 files"
    },
    {
-    "test": "node harness/determinism_lint.mjs",
-    "result": "not run: missing tools/lane/prototype/project/node_modules/acorn in this sparse copy"
+    "test": "determinism lint",
+    "result": "not runnable: acorn missing in sparse copy"
    }
   ]
  }
