@@ -41,5 +41,5 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 28. [x] Control room ambush: 2 spawns at (15.3,-9.3) and (14.4,-13.1), total 14; window glass now a solid collider; idle drones orbit their home point. Check: spawn check returns []; playthrough test wins 14/14.
 29. [x] Rain falling through the two skylights into the light shafts (additive streak ribbons, die at floor, 34/s). Check: frame 12 shows streaks in the shaft.
 30. [x] Warden health bar (`#bossbar`, shows when heavy is awake or damaged) and kill toast (DRONE DESTROYED / WARDEN DESTROYED). Check: frames 12/13 show the bar; flow + playthrough pass. Also refactored the main loop into `simulate(dt)` + render so headless tests can step the game synchronously (`window.__game.simulate`), and rewrote `playthrough_test.mjs` on it: victory in 2.5 s real (22.8 s sim), 14/14 kills, 125 shots / 46 hits, 77 hp. — done.
-31. [ ] Polish pass with remaining time (floor markings or equal) and final checks.
-32. [ ] Regenerate final frames, update NOTES/TASKS/HANDOFF, commit.
+31. [x] Polish: painted floor hazard strips (doorway threshold, lift approach, corridor mouth, shutter), living title-screen camera pan, key hints (F torch, Esc pause). Check: frames 06/14/15 show floor strips, ambush pair and the menu.
+32. [x] Regenerate 15 final frames from the final build, update NOTES/TASKS/HANDOFF, run all five tests (all pass; two needed a solo rerun because the shared CPU timed a chained batch out), commit.
