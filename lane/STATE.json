@@ -96,6 +96,33 @@
    "window": "off-peak",
    "status": "done",
    "note": ""
+  },
+  {
+   "run": "lane-20261216-1927",
+   "slice": 5,
+   "exit": "0",
+   "minutes": 40.4,
+   "dollars": 0.1877,
+   "tokens": {
+    "fresh_input": 168319,
+    "cache_read": 26535936,
+    "cache_write": 0,
+    "output": 138021
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": "",
+   "outside_scope": [
+    "production/lane/openings/B6/OPENING.md",
+    "production/lane/openings/B6/test/oracles/B6/README.md",
+    "production/lane/openings/B6/test/oracles/B6/b6lib.mjs",
+    "production/lane/openings/B6/test/oracles/B6/cue_judged.mjs",
+    "production/lane/openings/B6/test/oracles/B6/run.mjs",
+    "test/oracles/B6/README.md",
+    "test/oracles/B6/b6lib.mjs",
+    "test/oracles/B6/cue_judged.mjs",
+    "test/oracles/B6/run.mjs"
+   ]
   }
  ],
  "minutes": 158.1,
