@@ -41,22 +41,22 @@
   "buttons": [
    {
     "index": 0,
-    "glyph": "✕",
+    "glyph": "\u2715",
     "name": "Cross"
    },
    {
     "index": 1,
-    "glyph": "○",
+    "glyph": "\u25cb",
     "name": "Circle"
    },
    {
     "index": 2,
-    "glyph": "□",
+    "glyph": "\u25a1",
     "name": "Square"
    },
    {
     "index": 3,
-    "glyph": "△",
+    "glyph": "\u25b3",
     "name": "Triangle"
    },
    {
@@ -101,22 +101,22 @@
    },
    {
     "index": 12,
-    "glyph": "▲",
+    "glyph": "\u25b2",
     "name": "D-pad up"
    },
    {
     "index": 13,
-    "glyph": "▼",
+    "glyph": "\u25bc",
     "name": "D-pad down"
    },
    {
     "index": 14,
-    "glyph": "◀",
+    "glyph": "\u25c0",
     "name": "D-pad left"
    },
    {
     "index": 15,
-    "glyph": "▶",
+    "glyph": "\u25b6",
     "name": "D-pad right"
    }
   ],
