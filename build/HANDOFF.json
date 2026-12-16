@@ -5,13 +5,13 @@
  "slice": 4,
  "run": "lane-SB4",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T13:45",
+ "written": "2026-12-16T13:55",
  "status": "paused",
  "what_changed": [
   "Slice 6 note: schema caps slice at 4, so the slice field stays 4; this is slice 6 of the job. No game or data change: source rebuilt to build 6dfeca7fa284 (same id as slice 5).",
   "Fresh full B4 suite run 1 on build 6dfeca7fa284: seed 1990 O1 to O6 all PASS (exit 0); seed 20261207 O1 to O5 PASS, O6 FAIL by two sound onsets (one pain_cry in the one scene, one blow_whoosh in the choke scene), exit 1. Outputs lane/sub-B4/out6p1-1990.json and out6p1-20261207.json.",
-  "O6-only second-pass reruns started on both seeds on the same build (lane/sub-B4/out6p2-O6-1990.json, out6p2-O6-20261207.json; results updated before hand-off). Full-suite second passes on both seeds and the full B1 suite on base and change were not run in the slice clock.",
-  "Removed superseded out4p1 trial-run outputs; trimmed lane/sub-B4. Determinism lint and data validator unchanged since slice 5 (no src or data edit)."
+  "O6-only second passes on the same build, both seeds: FAIL on the one scene pain_cry only (seed 1990 pain 1; seed 20261207 pain 2); behind fist and choke PASS both seeds. Outputs lane/sub-B4/out6p2-O6-1990.json and out6p2-O6-20261207.json.",
+  "Full-suite second passes on both seeds and the full B1 suite on base and change were not run in the slice clock. Removed superseded out4p1 trial-run outputs; determinism lint and data validator unchanged since slice 5 (no src or data edit)."
  ],
  "files_touched": [
   "build/HANDOFF.json",
@@ -27,7 +27,7 @@
  "failing_oracles": [
   {
    "oracle": "B4-O6",
-   "last_error": "Build 6dfeca7fa284, fresh full run 1 seed 20261207: O6 FAIL by two onsets (one scene pain 1 unheard; behind choke whoosh 1 unheard; behind fist pass). Seed 1990 run 1 O6 PASS (all unheard 0). Under other lanes' browser load. Output lane/sub-B4/out6p1-20261207.json."
+   "last_error": "Build 6dfeca7fa284: fresh full run 1 seed 1990 PASS (all unheard 0); fresh full run 1 seed 20261207 FAIL by 2 onsets (one scene pain 1; behind choke whoosh 1). O6-only second passes both FAIL on the one scene pain only (seed 1990 pain 1; seed 20261207 pain 2); behind scenes PASS both. Outputs out6p1-*, out6p2-O6-*."
   }
  ],
  "open_items": {
@@ -85,13 +85,13 @@
  ],
  "minutes": 40,
  "faults": [],
- "next_action": "Slice 7 (if granted): run the full B4 suite twice both seeds on build 6dfeca7fa284 at the quietest load available (seed 1990 already has one full pass all six; seed 20261207 needs O6 green in a full pass; O6-only reruns in out6p2-O6-*), and run the full B1 oracle suite both seeds on base 50c0478b51c1 and change 6dfeca7fa284, committing both results. Build id 6dfeca7fa284 everywhere.",
+ "next_action": "Slice 7 (if granted): diagnose and fix the repeated pain_cry onset miss in the one scene (same-row overlap: Frank's and the man's pain_cry close together; make each playback produce an unambiguous onset under the harness's heardMs rule), then run the full B4 suite twice both seeds on the new build, and run the full B1 oracle suite both seeds on base 50c0478b51c1 and change, committing both results.",
  "working_note": {
   "built": [
    "Slices 1 and 2: fight core in src/fightcore.js, Fight ring lab scenes (one, behind, ladder), mouse door, fight sound rows, B-186 to B-189.",
    "Slice 3: full suite O1 to O6 passed twice on both seeds on de44de8c1675.",
    "Slices 4 and 5: pad_check restored byte for byte; sound_lead_s 0.015 tried and removed (build 1ae47e550a59); final build 6dfeca7fa284; slice 5 full suite twice both seeds (O1-O5 pass both, O6 fails both seeds by 1 to 5 onsets).",
-   "Slice 6: build 6dfeca7fa284 rebuilt (same id); fresh full run 1 seed 1990 all six PASS (out6p1-1990), seed 20261207 O1-O5 PASS, O6 FAIL by 2 onsets (out6p1-20261207); O6-only second-pass reruns started on both seeds (out6p2-O6-*). B1 full suite not run (slice clock)."
+   "Slice 6: build 6dfeca7fa284 rebuilt (same id); fresh full run 1 seed 1990 all six PASS (out6p1-1990), seed 20261207 O1-O5 PASS O6 FAIL by 2 onsets (out6p1-20261207); O6-only second passes both seeds FAIL on one scene pain_cry only (out6p2-O6-*); B1 full suite not run (slice clock)."
   ],
   "next": [
    "Get seed 20261207 full pass with O6 green and full-suite second passes on both seeds on build 6dfeca7fa284 (O6 shows load-dependent misses under other lanes' headless browsers).",
@@ -126,8 +126,8 @@
     "result": "O1 to O5 PASS; O6 FAIL by 2 onsets (one pain_cry, choke blow_whoosh); exit 1; out6p1-20261207.json"
    },
    {
-    "test": "B4 O6-only second pass, build 6dfeca7fa284, both seeds",
-    "result": "started; see lane/HANDOFF.md for result at hand-off"
+    "test": "B4 O6-only second pass, build 6dfeca7fa284, seeds 1990 and 20261207",
+    "result": "both FAIL: one scene pain 1 (1990) and pain 2 (20261207) unheard; behind fist and choke PASS both; out6p2-O6-*.json"
    },
    {
     "test": "B1 full oracle suite on base and change",

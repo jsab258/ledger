@@ -23,7 +23,10 @@ Run 1, seed 20261207 (lane/sub-B4/out6p1-20261207.json, exit 1):
 Run 1 was made with another lane's headless browser running on the same machine (load average about 3.5 on 4 cores); earlier slice 5 runs failed O6 by 1 to 5 onsets under heavier load.
 
 ## Second pass (O6 only) and the done line
-On the same final build, O6-only second passes were started on both seeds after run 1: lane/sub-B4/out6p2-O6-1990.json and out6p2-O6-20261207.json (results below once finished; otherwise named as not finished). Full-suite second passes on both seeds were not run: one full seed run takes about 6 to 8 minutes on this shared machine and the slice clock ran out. Slice 5's out5p1-* and out5p2-* remain the other two full-suite runs on the same build 6dfeca7fa284: O1 to O5 PASS both seeds in both passes; O6 FAIL both seeds in both passes (1 to 5 onsets). The done line "every B4 test passing twice on both seeds" is NOT met by fresh full-suite runs; the best evidence on the final build is the 1990 full pass of run 1 (all six) and the 20261207 pass except O6 by two onsets, with O6 reruns in lane/sub-B4/out6p2-O6-*.json.
+On the same final build, O6-only second passes were run on both seeds after run 1 (lane/sub-B4/out6p2-O6-1990.json, out6p2-O6-20261207.json):
+- Seed 1990: B4-O6 FAIL by one onset: the one scene pain 1 unheard; behind fist PASS and behind choke PASS (all unheard 0).
+- Seed 20261207: B4-O6 FAIL by two onsets: the one scene pain 2 unheard; behind fist PASS and behind choke PASS (all unheard 0).
+Full-suite second passes on both seeds were not run: one full seed run takes about 6 to 8 minutes on this shared machine and the slice clock ran out. Slice 5's out5p1-* and out5p2-* remain the other two full-suite runs on the same build 6dfeca7fa284: O1 to O5 PASS both seeds in both passes; O6 FAIL both seeds in both passes (1 to 5 onsets). The done line "every B4 test passing twice on both seeds" is NOT met. Best evidence on the final build: run 1 seed 1990 all six PASS (exit 0); run 1 seed 20261207 O1-O5 PASS and O6 FAIL by two onsets; O6-only reruns miss only pain_cry in the one scene (1 and 2), behind scenes pass.
 
 ## B1 full suite (earlier tests, check 2 MUST 2)
 NOT run in slice 6: after the B4 runs there was no time in the slice clock. No new B1 result files are claimed. Slice 4's B1 padcheck (4 of 4 pass on base and change, both seeds) and B1-O1 seed 1990 (lane/sub-B4/b1-base.json, b1-change.json) remain the B1 evidence; the full B1 suites on both seeds, base and change, are still owed.
@@ -44,7 +47,7 @@ NOT run in slice 6: after the B4 runs there was no time in the slice clock. No n
 - lane/REPORT.md, lane/HANDOFF.md: slice 6 report and hand-off.
 - build/HANDOFF.json: slice 6 results, files, tests, next action.
 - build/PROGRESS.md: slice 6 dated line.
-- lane/sub-B4/: added out6p1-1990.json, out6p1-20261207.json, out6p2-O6-1990.json and out6p2-O6-20261207.json (if finished); removed out4p1-1990.json, out4p1-20261207.json and their .exit files.
+- lane/sub-B4/: added out6p1-1990.json, out6p1-20261207.json, out6p2-O6-1990.json and out6p2-O6-20261207.json; removed out4p1-1990.json, out4p1-20261207.json and their .exit files.
 - No src/, data/, test/drivers/ or build/HANDOFF schema change; no game or data edit.
 
 ## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
