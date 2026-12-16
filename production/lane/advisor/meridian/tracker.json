@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:46+01:00",
+ "updated": "2026-12-16T11:31:15+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build running. 9 of 61 steps green; 12.3 of 100 shares count while C5b's fault is open (14.0 once the look's mend lands). Now: B1's third and last try, on Opus.",
  "done": 14.0,
@@ -439,7 +439,7 @@
    "title": "The Labs menu and the walking lab",
    "share": 1.7,
    "state": "here",
-   "who": "Flash twice, then Opus"
+   "who": "Opus (this try)"
   },
   {
    "id": "B2",
