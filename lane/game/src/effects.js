@@ -1,0 +1,208 @@
+// Particles, tracers, decals and transient lights. All geometry is rebuilt per frame
+// into MeshBuilders and submitted to the renderer's dynamic pool.
+import { MeshBuilder } from './geometry.js';
+import { v3, clamp, lerp, makeRng } from './math.js';
+
+const rng = makeRng(4242);
+const rand = (a = 1, b) => (b === undefined ? rng() * a : a + rng() * (b - a));
+
+export class Effects {
+  constructor() {
+    this.particles = [];
+    this.decals = [];
+    this.tracers = [];
+    this.lights = [];
+    this.maxDecals = 70;
+    this.maxParticles = 600;
+  }
+
+  // ---- spawners
+  sparks(pos, normal, count = 10, speed = 4.5, color = 0) {
+    for (let i = 0; i < count && this.particles.length < this.maxParticles; i++) {
+      const rnd = v3.norm([rand(-1, 1), rand(-1, 1), rand(-1, 1)]);
+      const d = v3.norm(v3.add(v3.scale(normal, 0.75), rnd));
+      const s = speed * rand(0.25, 1.0);
+      this.particles.push({
+        type: 'spark', pos: [...pos], vel: v3.scale(d, s), life: rand(0.18, 0.5), maxLife: 0.5,
+        size: rand(0.012, 0.028), grav: 9.5, drag: 1.2, stretch: true,
+      });
+    }
+  }
+
+  smoke(pos, normal, count = 3, scale = 1) {
+    for (let i = 0; i < count && this.particles.length < this.maxParticles; i++) {
+      const d = v3.norm(v3.add(normal, [rand(-0.4, 0.4), rand(0.0, 0.5), rand(-0.4, 0.4)]));
+      this.particles.push({
+        type: 'smoke', pos: [...pos], vel: v3.add(v3.scale(d, rand(0.3, 0.9) * scale), [0, 0.25, 0]),
+        life: rand(0.7, 1.5), maxLife: 1.5, size: rand(0.06, 0.12) * scale, grav: -0.25, drag: 1.8, grow: 1.6,
+      });
+    }
+  }
+
+  glow(pos, vel, life, size, type = 'spark') {
+    this.particles.push({ type: 'glow', pos: [...pos], vel: [...vel], life, maxLife: life, size, grav: 0, drag: 0.5 });
+  }
+
+  explosion(pos, scale = 1) {
+    this.glow(pos, [0, 0, 0], 0.12, 0.55 * scale, 'glow');
+    this.glow(pos, [0, 0.4, 0], 0.22, 0.35 * scale, 'glow');
+    this.sparks(pos, [0, 1, 0], Math.round(26 * scale), 7.5 * scale, 1);
+    this.smoke(pos, [0, 1, 0], Math.round(7 * scale), 1.6 * scale);
+    // fire ring
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + rand(0.3);
+      this.glow(pos, [Math.cos(a) * 2.2 * scale, rand(0.5, 1.8), Math.sin(a) * 2.2 * scale], rand(0.25, 0.45), 0.22 * scale, 'spark');
+    }
+    this.light(pos, [1.0, 0.55, 0.2], 7.0 * scale, 12 * scale, 0.28);
+  }
+
+  tracer(from, to) {
+    this.tracers.push({ from: [...from], to: [...to], life: 0.055, maxLife: 0.055 });
+  }
+
+  decal(pos, normal, size = 0.055) {
+    this.decals.push({ pos: [...pos], normal: [...normal], size, rot: rand(0, Math.PI * 2) });
+    if (this.decals.length > this.maxDecals) this.decals.shift();
+  }
+
+  light(pos, color, intensity, range, life) {
+    this.lights.push({ pos: [...pos], color, intensity, range, type: 'point', life, maxLife: life, factor: 1 });
+  }
+
+  // ---- simulation
+  update(dt) {
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const p = this.particles[i];
+      p.life -= dt;
+      if (p.life <= 0) { this.particles.splice(i, 1); continue; }
+      p.vel[1] -= p.grav * dt;
+      const drag = Math.max(0, 1 - p.drag * dt);
+      p.vel[0] *= drag; p.vel[1] *= drag; p.vel[2] *= drag;
+      p.pos[0] += p.vel[0] * dt; p.pos[1] += p.vel[1] * dt; p.pos[2] += p.vel[2] * dt;
+      if (p.grow) p.size += p.size * p.grow * dt * 0.4;
+      // bounce sparks on the floor so they do not sink
+      if (p.type === 'spark' && p.pos[1] < 0.02) { p.pos[1] = 0.02; p.vel[1] = Math.abs(p.vel[1]) * 0.35; p.vel[0] *= 0.6; p.vel[2] *= 0.6; }
+    }
+    for (let i = this.tracers.length - 1; i >= 0; i--) {
+      const t = this.tracers[i];
+      t.life -= dt;
+      if (t.life <= 0) this.tracers.splice(i, 1);
+    }
+    for (let i = this.lights.length - 1; i >= 0; i--) {
+      const l = this.lights[i];
+      l.life -= dt;
+      if (l.life <= 0) { this.lights.splice(i, 1); continue; }
+      const k = l.life / l.maxLife;
+      l.factor = k * k;
+    }
+  }
+
+  getLights() {
+    return this.lights;
+  }
+
+  // ---- build geometry for this frame
+  build(camera, renderer) {
+    const f = camera.forward;
+    let right = v3.cross(f, [0, 1, 0]);
+    if (v3.len(right) < 1e-4) right = [1, 0, 0];
+    right = v3.norm(right);
+    const up = v3.cross(right, f);
+    const viewDir = f;
+
+    // ---- particles
+    const builders = {};
+    const getB = (mat) => (builders[mat] || (builders[mat] = new MeshBuilder()));
+    const billboard = (b, pos, r, u, size, rot, alpha, uvScale = 1) => {
+      const c = Math.cos(rot), s = Math.sin(rot);
+      const ax = v3.add(v3.scale(r, c * size), v3.scale(u, s * size));
+      const ay = v3.add(v3.scale(r, -s * size), v3.scale(u, c * size));
+      const p0 = v3.sub(v3.sub(pos, ax), ay), p1 = v3.add(v3.sub(pos, ay), ax);
+      const p2 = v3.add(v3.add(pos, ax), ay), p3 = v3.sub(v3.add(pos, ay), ax);
+      const n = v3.scale(viewDir, -1);
+      const base = b.n;
+      b.vert(p0, n, right, 1, 0, 0, alpha);
+      b.vert(p1, n, right, 1, uvScale, 0, alpha);
+      b.vert(p2, n, right, 1, uvScale, uvScale, alpha);
+      b.vert(p3, n, right, 1, 0, uvScale, alpha);
+      b.i.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    };
+    // sparks as camera-facing stretched quads
+    for (const p of this.particles) {
+      const k = clamp(p.life / p.maxLife, 0, 1);
+      if (p.type === 'spark') {
+        const speed = v3.len(p.vel);
+        const dir = speed > 0.05 ? v3.scale(p.vel, 1 / speed) : [0, 1, 0];
+        const side = v3.norm(v3.cross(dir, viewDir));
+        const len = Math.max(p.size, speed * 0.022);
+        const w = p.size * 0.55;
+        const a = v3.add(p.pos, v3.scale(dir, len));
+        const n = v3.scale(viewDir, -1);
+        const b = getB('spark');
+        const base = b.n;
+        const pts = [
+          v3.sub(p.pos, v3.scale(side, w)), v3.add(p.pos, v3.scale(side, w)),
+          v3.add(a, v3.scale(side, w * 0.6)), v3.sub(a, v3.scale(side, w * 0.6)),
+        ];
+        b.vert(pts[0], n, right, 1, 0, 0, k);
+        b.vert(pts[1], n, right, 1, 1, 0, k);
+        b.vert(pts[2], n, right, 1, 1, 1, k * 0.2);
+        b.vert(pts[3], n, right, 1, 0, 1, k * 0.2);
+        b.i.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      } else if (p.type === 'glow') {
+        const alpha = k;
+        billboard(getB('spark'), p.pos, right, up, p.size * (0.6 + k * 0.6), p.rot || 0, alpha, 1);
+      } else if (p.type === 'smoke') {
+        const alpha = Math.min(1, k * 1.6) * 0.9;
+        billboard(getB('smoke'), p.pos, right, up, p.size, p.rot || 0, alpha, 1);
+      }
+    }
+    for (const [mat, b] of Object.entries(builders)) renderer.addDynamic(mat, b);
+
+    // ---- tracers
+    if (this.tracers.length) {
+      const b = getB('tracer');
+      for (const t of this.tracers) {
+        const k = t.life / t.maxLife;
+        const dir = v3.sub(t.to, t.from);
+        const len = v3.len(dir);
+        if (len < 0.01) continue;
+        const d = v3.scale(dir, 1 / len);
+        let side = v3.cross(d, viewDir);
+        if (v3.len(side) < 1e-4) side = right;
+        side = v3.norm(side);
+        const w = 0.012 + 0.006 * k;
+        const n = v3.scale(viewDir, -1);
+        const a = v3.sub(t.from, v3.scale(d, 0.02));
+        const z = t.to;
+        const base = b.n;
+        b.vert(v3.sub(a, v3.scale(side, w)), n, right, 1, 0, 0, k * 0.35);
+        b.vert(v3.add(a, v3.scale(side, w)), n, right, 1, 1, 0, k * 0.35);
+        b.vert(v3.add(z, v3.scale(side, w * 0.5)), n, right, 1, 1, 1, k);
+        b.vert(v3.sub(z, v3.scale(side, w * 0.5)), n, right, 1, 0, 1, k);
+        b.i.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      }
+    }
+
+    // ---- decals
+    if (this.decals.length) {
+      const b = getB('decal_hole');
+      for (const d of this.decals) {
+        const n = v3.norm(d.normal);
+        const ref = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+        let t = v3.norm(v3.cross(ref, n));
+        let bt = v3.cross(n, t);
+        const c = Math.cos(d.rot), s = Math.sin(d.rot);
+        const t2 = v3.add(v3.scale(t, c), v3.scale(bt, s));
+        const b2 = v3.sub(v3.scale(bt, c), v3.scale(t, s));
+        const p = v3.add(d.pos, v3.scale(n, 0.006));
+        const sz = d.size;
+        const a = v3.sub(v3.sub(p, v3.scale(t2, sz)), v3.scale(b2, sz));
+        const bb = v3.add(v3.sub(p, v3.scale(b2, sz)), v3.scale(t2, sz));
+        const cc = v3.add(v3.add(p, v3.scale(t2, sz)), v3.scale(b2, sz));
+        const dd = v3.sub(v3.add(p, v3.scale(b2, sz)), v3.scale(t2, sz));
+        b.quad(a, bb, cc, dd, { uvScale: 1 / (2 * sz), normal: n, ao: 1 });
+      }
+    }
+  }
+}

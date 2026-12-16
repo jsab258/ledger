@@ -205,6 +205,14 @@ export class MeshBuilder {
     return this;
   }
 
+  clone() {
+    const b = new MeshBuilder();
+    b.v = this.v.slice();
+    b.i = this.i.slice();
+    b.n = this.n;
+    return b;
+  }
+
   // Append another builder's geometry.
   append(other) {
     const base = this.n;

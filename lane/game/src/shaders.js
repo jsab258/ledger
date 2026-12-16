@@ -50,6 +50,7 @@ uniform vec3 uEmissiveColor;
 uniform float uRoughMul;
 uniform float uMetalMul;
 uniform float uOpacity;
+uniform float uAOAffectsAlpha;
 uniform float uUVScale;
 uniform vec2 uUVOffset;
 uniform float uTime;
@@ -182,7 +183,8 @@ void main() {
   float fog = 1.0 - exp(-d * uFogDensity);
   color = mix(color, uFogColor, fog);
 
-  outColor = vec4(color, uOpacity);
+  float alpha = uOpacity * mix(1.0, vAO, uAOAffectsAlpha);
+  outColor = vec4(color, alpha);
 }`;
 
 export const depthVS = `#version 300 es

@@ -328,7 +328,28 @@ function materialLamp(noise) {
   return { albedo, normal, orm };
 }
 
+function materialHole() {
+  const w = 64, h = 64;
+  const albedo = new ImageData(w, h), normal = new ImageData(w, h), orm = new ImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = (x + 0.5) / w - 0.5, dy = (y + 0.5) / h - 0.5;
+    const r = Math.hypot(dx, dy) * 2; // 0 centre .. 1 edge
+    const ang = Math.atan2(dy, dx);
+    const rim = 0.42 + 0.05 * Math.sin(ang * 5.0) + 0.03 * Math.sin(ang * 11.0 + 1.0);
+    const dark = 1 - smoothstep(rim - 0.1, rim + 0.04, r);
+    const halo = (1 - smoothstep(rim, 0.95, r)) * (1 - dark);
+    const c = 0.03 + halo * 0.22 + (1 - smoothstep(0.0, r, 0.9)) * 0.03;
+    const i = (y * w + x) * 4;
+    const vC = clamp(c, 0, 1) * 255;
+    albedo.data[i] = vC; albedo.data[i + 1] = vC * 0.95; albedo.data[i + 2] = vC * 0.9; albedo.data[i + 3] = 255;
+    normal.data[i] = 128 + dx * 90 * halo; normal.data[i + 1] = 128 - dy * 90 * halo; normal.data[i + 2] = 255; normal.data[i + 3] = 255;
+    orm.data[i] = 255; orm.data[i + 1] = (dark * 40 + (1 - dark) * 160); orm.data[i + 2] = 0; orm.data[i + 3] = 255;
+  }
+  return { albedo, normal, orm };
+}
+
 const MATERIAL_FNS = {
+  hole: materialHole,
   concrete_wall: materialConcreteWall,
   concrete_floor: materialConcreteFloor,
   metal_panel: (n) => materialMetalPanel(n, [0.86, 1.0, 0.92]),

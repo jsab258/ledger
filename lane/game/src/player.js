@@ -27,9 +27,22 @@ export class Player {
     this.fovCurrent = this.fovBase;
     this.ads = 0;
     this.alive = true;
+    this.dead = false;
+    this.health = 100;
+    this.maxHealth = 100;
+    this.hurtFlash = 0;
+    this.hurtDir = null;
     this.stepCounter = 0;
     this.onFootstep = null;
     this.lastPos = [...this.pos];
+  }
+
+  hurt(dmg, dir) {
+    if (this.dead) return;
+    this.health = Math.max(0, this.health - dmg);
+    this.hurtFlash = Math.min(1, this.hurtFlash + dmg / 28);
+    this.hurtDir = dir || null;
+    if (this.health <= 0) this.dead = true;
   }
 
   get feet() { return this.pos; }
@@ -51,6 +64,7 @@ export class Player {
   }
 
   update(dt, input) {
+    this.hurtFlash = Math.max(0, this.hurtFlash - dt * 1.8);
     // look
     this.yaw -= input.lookX || 0;
     this.pitch = clamp(this.pitch - (input.lookY || 0), -1.45, 1.45);

@@ -248,6 +248,12 @@ export class Renderer {
     gl.depthMask(true);
     gl.disable(gl.BLEND);
 
+    // upload all dynamic geometry once per frame
+    this._frameDyn = [];
+    for (const matName of this.dynBuilders.keys()) {
+      this._frameDyn.push({ matName, mesh: this.uploadDyn(matName) });
+    }
+
     // ============ shadow pass
     if (shadowLight) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.fbo);
@@ -265,28 +271,16 @@ export class Renderer {
       };
       for (const d of this.staticDraws) {
         const m = MATERIALS[d.mat];
-        if (m.blend === 'alpha' || m.blend === 'add') continue;
+        if (m.blend || m.noShadow) continue;
         drawDepth(d.mesh, d.model);
       }
-      // dynamic opaque
-      const dynMeshes = [];
-      for (const matName of this.dynBuilders.keys()) {
-        const m = MATERIALS[matName];
-        if (m.blend) continue;
-        const mesh = this.uploadDyn(matName);
-        dynMeshes.push(mesh);
-        drawDepth(mesh, m4.identity());
+      for (const dm of this._frameDyn) {
+        const m = MATERIALS[dm.matName];
+        if (m.blend || m.noShadow) continue;
+        drawDepth(dm.mesh, m4.identity());
       }
       gl.colorMask(true, true, true, true);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      this._frameDyn = dynMeshes;
-    } else {
-      this._frameDyn = [];
-      for (const matName of this.dynBuilders.keys()) {
-        const m = MATERIALS[matName];
-        if (m.blend) continue;
-        this._frameDyn.push({ matName, mesh: this.uploadDyn(matName) });
-      }
     }
 
     // ============ main geometry pass
@@ -353,6 +347,7 @@ export class Renderer {
       gl.uniform1f(U.uRoughMul, m.roughMul ?? 1.0);
       gl.uniform1f(U.uMetalMul, m.metalMul ?? 1.0);
       gl.uniform1f(U.uOpacity, m.opacity ?? 1.0);
+      gl.uniform1f(U.uAOAffectsAlpha, m.aoAffectsAlpha ? 1.0 : 0.0);
       gl.uniform1f(U.uUVScale, m.uvScale ?? 1.0);
       gl.uniform2fv(U.uUVOffset, m.uvOffset || [0, 0]);
       gl.uniform1f(U.uEmissive, m.emissiveStrength ?? 0);
@@ -371,28 +366,17 @@ export class Renderer {
 
     const isOpaque = (matName) => {
       const m = MATERIALS[matName];
-      return !m.blend && !m.decal;
+      return !m.blend;
     };
 
     // opaque static
     for (const d of this.staticDraws) {
       if (isOpaque(d.mat)) drawMesh(d.mat, d.mesh, d.model, d.modelNormal);
     }
-    // dynamic opaque: _frameDyn entries are either mesh objects or {matName, mesh}
-    if (shadowLight) {
-      for (const mesh of this._frameDyn) {
-        // need mat name; recompute below from dynBuilders instead
-      }
-      for (const matName of this.dynBuilders.keys()) {
-        if (!isOpaque(matName)) continue;
-        const entry = this.dynPool.get(matName);
-        drawMesh(matName, entry.mesh, m4.identity(), m4.identity());
-      }
-    } else {
-      for (const dm of this._frameDyn) {
-        if (!isOpaque(dm.matName)) continue;
-        drawMesh(dm.matName, dm.mesh, m4.identity(), m4.identity());
-      }
+    // dynamic opaque
+    for (const dm of this._frameDyn) {
+      if (!isOpaque(dm.matName)) continue;
+      drawMesh(dm.matName, dm.mesh, m4.identity(), m4.identity());
     }
 
     // ============ volumetric light shafts (additive)
@@ -418,16 +402,20 @@ export class Renderer {
       gl.disable(gl.BLEND);
     }
 
-    // ============ transparent geometry (glass)
+    // ============ transparent geometry (glass, particles)
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);
     gl.useProgram(P.program);
-    for (const d of this.staticDraws) {
-      if (MATERIALS[d.mat].blend === 'alpha') drawMesh(d.mat, d.mesh, d.model, d.modelNormal);
-    }
-    for (const matName of this.dynBuilders.keys()) {
-      if (MATERIALS[matName].blend === 'alpha') drawMesh(matName, this.dynPool.get(matName).mesh, m4.identity(), m4.identity());
+    // alpha blended first, then additive
+    for (const pass of ['alpha', 'add']) {
+      if (pass === 'alpha') gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      else gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      for (const d of this.staticDraws) {
+        if (MATERIALS[d.mat].blend === pass) drawMesh(d.mat, d.mesh, d.model, d.modelNormal);
+      }
+      for (const dm of this._frameDyn) {
+        if (MATERIALS[dm.matName].blend === pass) drawMesh(dm.matName, dm.mesh, m4.identity(), m4.identity());
+      }
     }
     gl.depthMask(true);
     gl.disable(gl.BLEND);
