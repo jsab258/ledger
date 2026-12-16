@@ -23,9 +23,10 @@
 
 ## git diff --stat origin/lane-base/look-b1...HEAD
  build/DECISIONS.md                      |   3 +
- build/HANDOFF.json                      | 215 ++++++++++----------
+ build/HANDOFF.json                      | 203 +++++++++----------
  data/labs.json                          | 346 ++++++++++++++++++++++++++++++--
- lane/HANDOFF.md                         |  25 +++
+ lane/HANDOFF.md                         |  28 +++
+ lane/REPORT.md                          |  40 ++++
  lane/STATE.json                         |  22 ++
  lane/TASKS.md                           |  13 ++
  src/audio.js                            |   2 +-
@@ -33,8 +34,8 @@
  src/main.js                             |  26 ++-
  src/render/effects.js                   |   2 +-
  src/render/look.js                      |   4 +
- src/stealth.js                          | 257 ++++++++++++++++++++++++
+ src/stealth.js                          | 259 ++++++++++++++++++++++++
  test/drivers/lab-stealth/lib.mjs        |  48 +++++
  test/drivers/lab-stealth/lightdark.mjs  |  19 ++
  test/drivers/lab-stealth/noisyfloor.mjs |  18 ++
- 15 files changed, 897 insertions(+), 144 deletions(-)
+ 16 files changed, 937 insertions(+), 137 deletions(-)
