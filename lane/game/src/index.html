@@ -48,6 +48,7 @@
   #ammo .n { font-size: 46px; font-weight: 700; letter-spacing: 2px; line-height: 1; }
   #ammo .r { font-size: 18px; color: #9fb0c0; margin-left: 6px; }
   #ammo .label { font-size: 11px; letter-spacing: 4px; color: #8fa0b0; margin-bottom: 4px; }
+  #toast { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); font-size: 18px; font-weight: 700; letter-spacing: 3px; opacity: 0; text-shadow: 0 1px 4px rgba(0,0,0,0.9); transition: opacity 0.15s linear; }
   #vitals { position: absolute; left: 44px; bottom: 36px; color: #e8eef4; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
   #vitals .label { font-size: 11px; letter-spacing: 4px; color: #8fa0b0; margin-bottom: 6px; }
   #vitals .bar { width: 240px; height: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); }
@@ -66,6 +67,7 @@
   <div id="hitmarker"><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i></div>
   <div id="ammo"><div class="label">PULSE CARBINE</div><span class="n" id="ammo-n">30</span><span class="r" id="ammo-r">/ 150</span></div>
   <div id="vitals"><div class="label">VITALS</div><div class="bar"><div class="fill" id="hp-fill"></div></div><div class="num" id="hp-num">100</div></div>
+  <div id="toast"></div>
   <div id="objective"><div class="ot">OBJECTIVE</div><div class="od" id="obj-text">Eliminate hostile drones &amp; reach the extraction lift</div></div>
 </div>
 <canvas id="gl"></canvas>

@@ -7,6 +7,7 @@ import { Effects } from './effects.js';
 import { Weapon } from './weapon.js';
 import { EnemyManager } from './enemies.js';
 import { AudioEngine } from './audio.js';
+import { PickupManager } from './pickups.js';
 import { v3, clamp, lerp } from './math.js';
 
 const canvas = document.getElementById('gl');
@@ -25,14 +26,14 @@ const state = {
   heartbeatT: 0,
 };
 
-let renderer, level, player, effects, weapon, enemies, audio;
+let renderer, level, player, effects, weapon, enemies, audio, pickups;
 let gameState = 'menu'; // menu | playing | paused | dead | victory
 let deathTimer = 0;
 let victoryTimer = -1;
 
 const hud = {
   root: null, ammoN: null, ammoR: null, hitmarker: null, crosshair: null,
-  hpFill: null, hpNum: null, objText: null,
+  hpFill: null, hpNum: null, objText: null, toast: null,
 };
 
 const KEY_LINE = '<b>WASD</b> move &nbsp;&middot;&nbsp; <b>Mouse</b> aim &nbsp;&middot;&nbsp; <b>Left click</b> fire &nbsp;&middot;&nbsp; <b>Right click</b> aim down sights &nbsp;&middot;&nbsp; <b>R</b> reload &nbsp;&middot;&nbsp; <b>Shift</b> sprint &nbsp;&middot;&nbsp; <b>Space</b> jump';
@@ -70,6 +71,7 @@ function resetRun() {
   weapon.reset();
   enemies.reset();
   effects.reset();
+  if (pickups) pickups.reset();
   state.runTime = 0;
   deathTimer = 0;
   victoryTimer = -1;
@@ -182,6 +184,7 @@ function frame(now) {
     weapon.update(dt, { ...inp, fire: false, reload: false, ads: false }, player.camera, enemies.list);
   }
   enemies.update(dt, state.time);
+  pickups.update(dt, state.time);
   effects.ambientDust(level.shafts, dt);
   effects.update(dt);
 
@@ -233,6 +236,7 @@ function frame(now) {
   renderer.beginDynamic();
   weapon.build(player.camera, renderer);
   enemies.build(player.camera, renderer, state.time);
+  pickups.build(player.camera, renderer, state.time);
   effects.build(player.camera, renderer);
   const lights = [];
   // weapon-mounted torch attached to the camera (casts the scene shadow map); first so it is never cut
@@ -282,6 +286,11 @@ function updateHud(active) {
   hud.crosshair.style.opacity = String(1 - weapon.adsBlend * 0.85);
   hud.hpFill.style.width = Math.max(0, player.health) + '%';
   hud.hpNum.textContent = String(Math.ceil(Math.max(0, player.health)));
+  if (hud.toast) {
+    hud.toast.textContent = pickups.message;
+    hud.toast.style.opacity = String(Math.min(1, pickups.messageT / 0.5));
+    hud.toast.style.color = pickups.messageColor;
+  }
   hud.objText.textContent = enemies.aliveCount() > 0
     ? `Eliminate hostile drones (${enemies.kills} / ${enemies.total})`
     : 'Hostiles cleared. Reach the extraction lift.';
@@ -296,6 +305,7 @@ function boot() {
   audio = new AudioEngine();
   weapon = new Weapon(player, effects);
   enemies = new EnemyManager(level, effects, player);
+  pickups = new PickupManager(player, weapon, audio);
   hud.root = document.getElementById('hud');
   hud.ammoN = document.getElementById('ammo-n');
   hud.ammoR = document.getElementById('ammo-r');
@@ -303,6 +313,7 @@ function boot() {
   hud.hpFill = document.getElementById('hp-fill');
   hud.hpNum = document.getElementById('hp-num');
   hud.objText = document.getElementById('obj-text');
+  hud.toast = document.getElementById('toast');
   hud.crosshair = document.getElementById('crosshair');
   hud.crossParts = {
     t: hud.crosshair.querySelector('.t'), b: hud.crosshair.querySelector('.b'),
@@ -313,7 +324,7 @@ function boot() {
 
   // --- wire game events to sound
   player.onFootstep = (sprinting) => audio.footstep(sprinting);
-  weapon.onShot = () => { audio.gunshot(); enemies.alertNear(player.pos, 26); };
+  weapon.onShot = () => { audio.gunshot(); enemies.alertNear(player.pos, 15); };
   weapon.onReloadStart = () => audio.reloadStart();
   weapon.onReloadEnd = () => audio.reloadEnd();
   weapon.onEmpty = () => audio.dryFire();
@@ -328,7 +339,7 @@ function boot() {
 
   // debug / screenshot API
   window.__game = {
-    renderer, level, player, state, effects, weapon, enemies, audio,
+    renderer, level, player, state, effects, weapon, enemies, audio, pickups,
     get gameState() { return gameState; },
     setPose(pos, yaw, pitch) {
       if (pos) player.pos = [...pos];

@@ -32,6 +32,7 @@ export class Player {
     this.maxHealth = 100;
     this.hurtFlash = 0;
     this.hurtDir = null;
+    this.regenDelay = 0;
     this.stepCounter = 0;
     this.onFootstep = null;
     this.lastPos = [...this.pos];
@@ -44,7 +45,7 @@ export class Player {
     this.yaw = sp.yaw || 0; this.pitch = sp.pitch || 0;
     this.onGround = true;
     this.bobPhase = 0; this.bobAmount = 0; this.landDip = 0; this.stepSmooth = 0;
-    this.health = this.maxHealth; this.dead = false; this.hurtFlash = 0; this.hurtDir = null;
+    this.health = this.maxHealth; this.dead = false; this.hurtFlash = 0; this.hurtDir = null; this.regenDelay = 0;
     this.fovCurrent = this.fovBase;
     this.stepCounter = 0;
   }
@@ -54,6 +55,7 @@ export class Player {
     this.health = Math.max(0, this.health - dmg);
     this.hurtFlash = Math.min(1, this.hurtFlash + dmg / 28);
     this.hurtDir = dir || null;
+    this.regenDelay = 4.0;
     if (this.health <= 0) this.dead = true;
   }
 
@@ -77,6 +79,9 @@ export class Player {
 
   update(dt, input) {
     this.hurtFlash = Math.max(0, this.hurtFlash - dt * 1.8);
+    // suit auto-repair: health regenerates after 4 s without damage
+    if (this.regenDelay > 0) this.regenDelay = Math.max(0, this.regenDelay - dt);
+    else if (!this.dead && this.health < this.maxHealth) this.health = Math.min(this.maxHealth, this.health + 13 * dt);
     // look
     this.yaw -= input.lookX || 0;
     this.pitch = clamp(this.pitch - (input.lookY || 0), -1.45, 1.45);

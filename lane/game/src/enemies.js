@@ -89,12 +89,28 @@ export class EnemyManager {
     this.spawnAll();
   }
 
+  // nudge a spawn point to a free floor spot if it overlaps level geometry
+  freeSpawn(x, z) {
+    const r = 0.5, y = 1.55;
+    const clear = (px, pz) => !this.level.colliders.some((c) => px + r > c.min[0] && px - r < c.max[0] && pz + r > c.min[2] && pz - r < c.max[2] && y + 0.3 > c.min[1] && y - 0.3 < c.max[1]);
+    if (clear(x, z)) return [x, z];
+    for (let rad = 0.6; rad <= 4.0; rad += 0.6) {
+      for (let k = 0; k < 12; k++) {
+        const a = (k / 12) * Math.PI * 2;
+        const px = x + Math.cos(a) * rad, pz = z + Math.sin(a) * rad;
+        if (clear(px, pz)) return [px, pz];
+      }
+    }
+    return [x, z];
+  }
+
   spawnAll() {
     this.list = [];
     this.kills = 0;
     this.alerted = false;
     this.shots = [];
-    this.level.botSpawns.forEach(([x, z], i) => {
+    this.level.botSpawns.forEach(([sx, sz], i) => {
+      const [x, z] = this.freeSpawn(sx, sz);
       const e = {
         id: i, pos: [x, 1.55, z], home: [x, 1.55, z], yaw: rand(0, Math.PI * 2),
         hp: 60, maxHp: 60, alive: true, radius: 0.48, hitCenter: [x, 1.55, z],
@@ -193,7 +209,7 @@ export class EnemyManager {
             e.charge -= dt;
             if (e.charge <= 0) {
               this.fireAt(e, chest);
-              e.fireT = rand(1.9, 2.9);
+              e.fireT = rand(2.2, 3.4);
             }
           } else if (e.fireT <= 0 && los && dist < 24) {
             e.charge = 0.42;
@@ -226,7 +242,7 @@ export class EnemyManager {
       }
       const wallHit = raycastAABBs(s.pos, dir, len + 0.05, colliders);
       if (hitPlayer && (!wallHit || wallHit.t >= len * 0.5)) {
-        const dmg = 6;
+        const dmg = 5;
         if (p.hurt) p.hurt(dmg, eDir(s));
         this.effects.sparks(v3.add(s.pos, v3.scale(dir, len * 0.5)), v3.scale(dir, -1), 6, 3.0, 1);
         if (this.onPlayerHit) this.onPlayerHit(dmg);
@@ -252,7 +268,7 @@ export class EnemyManager {
     const d = Math.hypot(dx, dy, dz) || 1;
     const speed = 17.0;
     // slight inaccuracy so strafing the player can dodge
-    const sx = dx / d + rand(-0.06, 0.06), sy = dy / d + rand(-0.04, 0.04), sz = dz / d + rand(-0.06, 0.06);
+    const sx = dx / d + rand(-0.085, 0.085), sy = dy / d + rand(-0.05, 0.05), sz = dz / d + rand(-0.085, 0.085);
     const sl = Math.hypot(sx, sy, sz);
     this.shots.push({
       pos: [muzzle[0] + (sx / sl) * 0.4, muzzle[1] + (sy / sl) * 0.4, muzzle[2] + (sz / sl) * 0.4],

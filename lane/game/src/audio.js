@@ -312,6 +312,17 @@ export class AudioEngine {
     this.tone({ type: 'square', f0: 1600, f1: 1200, dur: 0.05, gain: 0.05, wet: 0.05 });
   }
 
+  pickup(kind) {
+    if (!this.ready) return;
+    if (kind === 'medkit') {
+      this.tone({ type: 'sine', f0: 523, f1: 784, sweep: 0.12, dur: 0.18, gain: 0.16, attack: 0.005, wet: 0.3 });
+      this.tone({ type: 'triangle', f0: 1046, dur: 0.22, gain: 0.1, when: 0.1, attack: 0.005, wet: 0.3 });
+    } else {
+      this.noiseBurst({ type: 'bandpass', freq: 1600, q: 2, dur: 0.06, gain: 0.2, wet: 0.1 });
+      this.tone({ type: 'square', f0: 320, f1: 520, sweep: 0.08, dur: 0.12, gain: 0.1, lp: 1800, wet: 0.2 });
+    }
+  }
+
   uiClick() {
     this.noiseBurst({ type: 'bandpass', freq: 2200, q: 3, dur: 0.03, gain: 0.14, wet: 0.05 });
     this.tone({ type: 'triangle', f0: 720, f1: 520, dur: 0.06, gain: 0.08, wet: 0.1 });
