@@ -1,8 +1,7 @@
-# SC6 slice 1 tasks
+# SC6 slice 2 tasks
 
-1. Fix C6-O1 wet() outdoor rule: decide outdoor from the mesh's world box centre against map.json footprint (20 m margin), not a default of true for unpatched materials. Check: O1 lists 131 far-town materials outdoors wrongly.
-2. Fix C6-O1 wet rows: give the lit materials drawn in the town that have no row (people, harbour, old rooms' floor/ceiling/screen) a four-number wet row in wet(); check with O1 output.
-3. Build and run C6-O1 on both seeds (once); record result.
-4. Fix C6-O3 shade at Mickey's front: raise look.spell_sky_light_share (data, with src) and measure; check against O3 and C5b-O6.
-5. Implement C6-O7 coat wetness: wetLook.coat, wet({coat}) switch, drying 0.1 a game minute indoors (Mickey's), wet().coat read; run O7.
-6. Check the five views' frames beside F01's if time remains; write lane/REPORT.md and build/HANDOFF.json.
+1. Fix wet() material merge for shared indoor/outdoor materials and glass row; check by reading the oracle's O1 rules.
+2. Build dist-SC6; run C6-O1, C6-O7 and C6-O3; record results.
+3. Tune the bright spell shade (look.spell_exposure or spell_sky_light_share) so C6-O3 passes, re-check C5b-O6 glare.
+4. Retake the five views (landing grey/bright/rain, Mickey's front grey/bright) beside F01's; tune wet ground/sky so each is at least as good as F01; save frames under test/builder/SC6/.
+5. Run earlier steps' touched tests (C5b-O1, C5b-O6, C6-O2, C6-O5) on both seeds; write lane/REPORT.md and build/HANDOFF.json.

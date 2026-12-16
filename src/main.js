@@ -570,15 +570,19 @@ async function boot() {
         if (!mat || !(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial || mat.isMeshLambertMaterial || mat.isMeshPhongMaterial)) continue;
         const u = mat.userData || {},
           under = patched.has(mat),
+          kind = under ? u.wetKind || 'default' : 'default',
+          row = kind === 'glass' ? [0, 1, 0, 0] : under && u.wetRow ? [...u.wetRow] : [...lookWetRow(under ? u.row : 'default')],
           cur = seen.get(mat.uuid);
-        if (cur) { if (out) cur.outdoor = true; continue; }
-        const row = under && u.wetRow ? [...u.wetRow] : under && u.wetKind === 'glass' ? [0, 1, 0, 0] : [...lookWetRow(under ? u.row : 'default')];
+        if (cur) {
+          if (out && !cur.outdoor) { cur.outdoor = true; cur.wetRow = [...row]; cur.wetness = under && u.outdoor !== false && !fx.inside ? now.wetness : 0; }
+          continue;
+        }
         seen.set(mat.uuid, {
           uuid: mat.uuid,
           name: under ? u.row : mat.name || m.name || 'unnamed',
-          kind: under ? u.wetKind : 'default',
+          kind,
           outdoor: out,
-          wetRow: out ? row : null,
+          wetRow: out ? [...row] : null,
           wetness: out && under && u.outdoor !== false && !fx.inside ? now.wetness : 0,
         });
       }
