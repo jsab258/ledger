@@ -1,139 +1,23 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "B2",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261216-1654-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T17:47:00+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "The Driving yard is built (data/labs.json drive_yard, LAB-DRIVE built; src/labs.js menu button; src/main.js placeDriveStart/startDriveYard): the Labs menu opens it at once on the game's one cab (G.car) at open level ground in the map's frame (x 42, z -50, heading east, 12:00 dry), Frank at the wheel, outside the story.",
-  "The cab's physics is the study's Vehicle at 1/120 s inside the 60 logic steps (src/qr/cab.js, driven through src/drive.js driveLabStart/restoreDriveCab); its camera is the study's ChaseCam from src/qr/camera.js and params.js, made once in src/cabcam.js and never a second one; O1 to O4 and O7 pass.",
-  "The cab is drawn by the same carBody code as every parked car (src/render/parkedcars.js buildCab: white saloon, plate E412 TKL, roof sign MICKEY'S CARS from data/vehicles.json firm_fleet, no roof light), placed in the map's frame by src/render/sync.js; O5 and O6 machine halves pass.",
-  "Route R's reload twin: the save text carries the cab whole in G.car.qr (the study Vehicle's live fields and the cab's control state, src/qr/cab.js cabSnapshot/cabRestore; src/saving.js; src/main.js loadWeek), restored at the wheel with the next step continuing from the restored state.",
-  "The door's frames call is kept to its contract on the installed door in src/main.js (a frames call carrying steps refused; untilSteps already met refused, no frame, nothing banked); src/door.js is untouched (guarded through harness/tests).",
-  "test/drivers/lab-driving/cab.mjs added: from the title by keys alone to Labs then Driving yard, returning at the cab's start with control his."
+ "run": "hb-20261216-1842-verify",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-16T18:52+01:00",
+ "check": "2 oracles twice: O5's judged half (the keyframe rubric and QR-CAR's floor)",
+ "seed": "1990 and 20261207 (both the same)",
+ "game_time": "the yard's start hour, the cab at rest (O5) and during O2's input (O6)",
+ "faults": [],
+ "console_errors": [],
+ "invariant": null,
+ "last_screen": "the tab 'Driving yard complete' at the top; 'E Get out' over the cab",
+ "screenshot": "build/diag/B2/b2-attempt1-cab-in-harbour.jpg",
+ "failing_oracles": [
+  {
+   "oracle": "B2-O5",
+   "last_error": "judged: the cab stands in the harbour basin, not on a yard or road: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around, a ladder down the quay wall beside the cab in O6's third drive frame. scene_readable and action_matches_state fail on all ten frames; worse than QR-CAR's floor, which stands its car on a drawn street with a contact shadow. Also: 'Driving yard complete' shows at the yard's start with the cab at rest, before any drill. The car itself is up to the floor (lofted body, glass to seats and wheel, mirrors, wipers, plate E412 TKL, the roof sign, no real badge). Verdicts beside the screenshot: build/diag/B2/B2_LOOK_VERDICTS.json"
+  }
  ],
- "files_touched": [
-  "src/cabcam.js",
-  "src/qr/cab.js",
-  "src/drive.js",
-  "src/main.js",
-  "src/labs.js",
-  "src/render/parkedcars.js",
-  "src/render/sync.js",
-  "src/saving.js",
-  "data/labs.json",
-  "data/schemas.json",
-  "test/drivers/lab-driving/cab.mjs",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md"
- ],
- "failing_oracles": [],
- "open_items": {
-  "not_designed": [
-   "The Driving yard has no drills yet (B3's 6.11.3): it opens on the cab at the yard's start, its lab bar reads complete at once, and nothing measures the player; the handbrake, reverse and the game set M1 to M9 are B3's.",
-   "Outside the Driving yard the town's street cab is still drawn by the older prototype code (src/render/cars.js) and uses the earlier camera path in src/player.js; one car code and the study's ChaseCam reach the street cab only in the lab at B2.",
-   "No yard dressing (cones, bay markings, kerb or fence) or pause feel rows beyond one cab camera row; the yard is open ground in the map's frame.",
-   "The other three labs (Fight ring, Stealth yard, Gun range) still show as not built yet in the Labs menu."
-  ],
-  "cannots": [
-   {
-    "what": "Bumping the save version for the new saved field G.car.qr turns A6's frozen oracles red: test/oracles/A6 reads ledger.save.v5 and requires v === 5 (A6-O1, A6-O5), and the builder may not touch them.",
-    "workaround_tried": "As B-129 did for C5b's weather fields, the field is optional in version 5 and no bump was made (B-191); a save without it seats the cab at rest. The clean mend is a verifier amendment of A6 to read the game's own version, then a bump with a converter."
-   },
-   {
-    "what": "src/door.js is read-only to the builder: harness/tests/door_tick_test.mjs imports makeDoor, putting src/door.js in the guard's import closure, though B2's README names the door's frames-call fix in src/door.js.",
-    "workaround_tried": "The contract's refusals are enforced on the installed door in src/main.js (hook.door tick wrapper, tracking the step counter); src/door.js is unchanged and harness/tests' direct makeDoor calls keep the old behaviour."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "data/labs.json drive_yard start x 42.0, y -50.0, ang 1.5708, hour 12, wet 0, kind dry",
-    "source": "builder's first value: open level ground in the map's frame clear 80 m ahead and 40 m each side of the town's buildings, walls, posts and props; 12:00 dry"
-   },
-   {
-    "row": "src/qr/camera.js and src/qr/params.js camera numbers (camDist 5.8 m, camHeight 1.8 m, camLag 0.17 s, camFovRest 62 deg, camFovSpeed 80.5 at 90 mph, camFovRate 4, camSwing 6.2)",
-    "source": "driving study's own params.js defaults (Quay Run round 3; 1.2.2 M10 bands); files unchanged, O7"
-   },
-   {
-    "row": "data/labs.json feel_rows cam.cab_view_across_at_rest_degrees 62 deg",
-    "source": "1.2.2; data/tune.json feel.cab_view_across_at_rest_degrees"
-   },
-   {
-    "row": "src/render/parkedcars.js buildCab roof sign box (0.18 x 0.58 x 0.15 m at roof top) and sign faces (0.56k x 0.13 m), materials",
-    "source": "builder's first values: presentation of the look from CAR.md's floor and the firm's roof sign; colour white #e9e9e4, plate E412 TKL, sign MICKEY'S CARS from data/vehicles.json firm_fleet"
-   },
-   {
-    "row": "src/render/parkedcars.js buildCab sign background #e8d24a and face colours",
-    "source": "builder's first value (the old prototype cab's roof sign colours in src/render/cars.js)"
-   }
-  ],
-  "proxies": [
-   "The cab's engine, gear and tyre sounds (5.5.5, SND-08 to SND-GEARS at B3) are not made in B2; the pictures are the game's real render and the physics the study's own.",
-   "The yard is open ground in the map's frame rather than a separately built location; its ground is the harbour plane seen from the quay side."
-  ],
-  "player_moments": [
-   "In the Driving yard a player sees one prompt, 'E Get out', over the cab (the lab has no drill cue yet) and the lab bar reads 'Driving yard complete'; pressing E puts him on foot beside the cab, and F near it seats him again. Reset (R, pad Y) returns him to the yard's start in the cab."
-  ]
- },
- "owed_art": [],
- "decision_lines": [
-  "B-190",
-  "B-191"
- ],
- "minutes": 53,
- "working_note": {
-  "built": [
-   "Driving yard lab: data/labs.json labs LAB-DRIVE built and drive_yard row (start 42,-50 east, noon dry; src/fields); src/labs.js labsMenuHTML Driving yard button; src/main.js placeDriveStart, startDriveYard, lab branch camera switch and loadWeek restore.",
-   "Cab as the study's car: src/qr/cab.js cabSnapshot/cabRestore (study Vehicle live fields + cab control state in G.car.qr); src/drive.js driveLabStart, restoreDriveCab, stepCar first-step seat skip; src/saving.js writes qr; src/cabcam.js makes the study ChaseCam with defaultParams and maps its pose into the scene camera.",
-   "Cab look: src/render/parkedcars.js buildCab reuses carBody (one car code with parked cars), white #e9e9e4, plate E412 TKL, MICKEY'S CARS roof sign from data/vehicles.json firm_fleet; src/render/sync.js draws it in the map's frame under mapTown.root and seats Frank at the wheel there.",
-   "Door contract on the installed door in src/main.js (frames with steps refused; untilSteps already met refused, nothing banked) because src/door.js is guarded; test/drivers/lab-driving/cab.mjs added."
-  ],
-  "next": [
-   "Slice 1 is ready to verify on build 4e6ad00635ae: B2 O1 to O4 and O7 pass both seeds, O5 and O6 machine halves pass both seeds (judged halves owed to the verifier's blind judge and fresh reviewer), O2 passes both seeds at 30/60/144 fps and its reload twin under route R on both seeds.",
-   "B3 owns the Driving yard's drills (6.11.3), game set M1 to M9, handbrake, the clumsy-player gate's seven checks and FIT-G2's stop band; B2's yard has open ground for them (80 m ahead, 40 m sides) and no drill list yet.",
-   "If the verifier runs A6 on this branch, note B-191: A6's frozen oracle pins save version 5; the field G.car.qr is optional in version 5. Amending A6 to read the game's own version would allow the version bump with a converter.",
-   "The blind judge for O5 (B2_LOOK_VERDICTS with QR-CAR's floor production/previews/look-quay-run-car; not in this sparse copy) and the fresh reviewer for O6 (B2_AX11_VERDICTS) are owed at verification; use B2_KEYFRAMES/B2_AX11 to a folder outside the repo."
-  ],
-  "files": [
-   "src/main.js: placeDriveStart/startDriveYard (Driving yard lab), lab camera branch (cabCamStep), loadWeek drive-lab restore, installed-door tick wrapper.",
-   "src/cabcam.js: the one ChaseCam (new ChaseCam(defaultParams(), open world)), shim to the scene camera.",
-   "src/qr/cab.js: cabSnapshot/cabRestore (save whole cab); src/drive.js: driveLabStart, restoreDriveCab, SKIP_SEAT in stepCar.",
-   "src/render/parkedcars.js: buildCab (shared carBody, roof sign, plate from data/vehicles.json); src/render/sync.js: yard cab mesh in map frame and Frank at the wheel.",
-   "src/labs.js: labsMenuHTML Driving yard button; data/labs.json: LAB-DRIVE built, drive_yard row; data/schemas.json: drive_yard schema.",
-   "src/saving.js: serialize writes G.car.qr; src/save_convert.js stays at SAVE_VERSION 5 (B-191).",
-   "test/drivers/lab-driving/cab.mjs: the B2 driver (title -> Labs -> Driving yard by keys/pad).",
-   "build/DECISIONS.md: B-190 (yard, drawing, camera, door wrapper), B-191 (optional saved field, no version bump, A6 conflict)."
-  ],
-  "tests_ran": [
-   {
-    "test": "B2 O3, O7 on build 1990/20261207-era dist (33f97e8bb1df) and O3 on wrapper build 0488a2ce857f",
-    "result": "pass: 144 fps calls bank 60 a second, one-frame 0/1, 60 in a second; untilSteps met refused no bank; frames+steps refused; O7 vehicle/params/camera unchanged, cab.js Vehicle 1/120, cabcam.js new ChaseCam, no other"
-   },
-   {
-    "test": "B2 O1, O3, O4, O7 both seeds on build e46313aa2811",
-    "result": "pass both seeds both seeds: O1 keys and pad move 14.9 m in 180 steps, turn 29-33 deg, brake stops; O4 rest 5.507 m back, 1.8 m up, 62 deg, no band miss, no clip"
-   },
-   {
-    "test": "B2 O2 seed 1990 route R and B2 O2 seed 20261207 route pick (=R) on build 0488a2ce857f",
-    "result": "pass: 30/60/144 fps same SHA at 600 steps (seed 1990 380ef917, seed 20261207 e78bb827), frames 300/600/1440, still differs, reload twin same SHA (marks 409 and 415)"
-   },
-   {
-    "test": "B2 O5, O6 machine halves both seeds on build 0488a2ce857f",
-    "result": "pass machine: car-sized mesh at the cab's place (O5), keyframes 5 per seed all machine screens pass, 12 frames none flat/near black; judge owed (no verdicts records)"
-   },
-   {
-    "test": "Lints on the tree of build 4e6ad00635ae",
-    "result": "determinism 0 in 122 files; numbers 0 over record in 0 of 118 files; dead rules 0; a1_save_migration 23 cases hold; data validator 341 pass, 4 pre-existing fails (paper map, content gate, temper not in sparse copy)"
-   },
-   {
-    "test": "B2 final build 4e6ad00635ae (dist-b2f) recheck after reverting src/door.js",
-    "result": "pass: O1 O3 O4 O7 both seeds; O5 O6 machine halves both seeds (12 frames, none flat/near black; judge owed); O2 seed 1990 plain pass (same SHA 380ef917); O2 seed 20261207 route pick (=R) pass with reloadSame (mark 415)"
-   }
-  ]
- },
- "next_action": "Verify B2 attempt 1 on build 4e6ad00635ae (branch stage-1-wip/B2). Run B2 O1 to O7 both seeds (O5/O6 judged halves need B2_LOOK_VERDICTS with QR-CAR's floor and B2_AX11_VERDICTS from a fresh reviewer), route R (reload twin) and route P passed for the builder; check B-190 and B-191 (B-191 accepts or overturns the optional saved field in save version 5, as B-129). B3 next builds the Driving yard's drills.",
- "faults": []
+ "next_action": "Move the Driving yard's start onto land: open, level, drawn ground at the street's own height in the map's frame (a quay road or open hardstanding), with 80 m clear ahead and 40 m each side as the oracles' README says, nowhere in the harbour basin or any water; the cab grounded there with its contact shadow. If the land there is not at height 0, flag the oracle whose height reading then fails (O1 or O3) with a decision line rather than keeping the cab on the water. Do not show 'Driving yard complete' until a drill is complete (or name the tab for what it is). O1 to O4, O6 and O7 passed twice on both seeds, the second route passed and the static lints were clean (STATE.json's in-hand entry of the last verification); O6's reviewer named the cab in all 48 frames and simulations. Then hand off as ready to verify."
 }

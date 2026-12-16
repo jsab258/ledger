@@ -1,0 +1,434 @@
+[
+ {
+  "frame": "1990-1",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-1",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-1",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-1",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-2",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-2",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-2",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-2",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-3",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-3",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-3",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-3",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-4",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-4",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-4",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-4",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-5",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-5",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-5",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-5",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-6",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-6",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-6",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "1990-6",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-1",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-1",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-1",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-1",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-2",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-2",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-2",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-2",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-3",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-3",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-3",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-3",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-4",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-4",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-4",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-4",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-5",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-5",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-5",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-5",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-6",
+  "sim": "normal",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-6",
+  "sim": "protanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-6",
+  "sim": "deuteranopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ },
+ {
+  "frame": "20261207-6",
+  "sim": "tritanopia",
+  "cab": {
+   "named": true,
+   "where": "the white car centre frame (the only car in view)",
+   "how": "a pale three-box saloon body bright against the dark flat ground, the lit roof sign box on top and the two rear lamp blocks either side of the plate; the shape alone carries it in every simulation"
+  }
+ }
+]

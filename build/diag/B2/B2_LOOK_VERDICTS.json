@@ -1,0 +1,229 @@
+{
+ "judged_by": "the verifier itself: blind_judge.py check answered 'no: empty answer' (exit 3 path); judged before reading anything naming the builder",
+ "keyframes": [
+  {
+   "set": "B2-look-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; and note says front corner (right) but the picture is the game's camera from straight behind (the fixed view did not take hold); the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; and note says front corner (right) but the picture is the game's camera from straight behind (the fixed view did not take hold); the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the place reads as the harbour water, not a yard or road: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel behind the glass, at his size; nobody else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Get out' with its E key and the 'Driving yard complete' tab are whole, sharp and readable"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "fail: the cab stands in the harbour basin: a flat dark water surface below the quay wall, a rowing boat and orange buoys on the same surface beside it, moored boats around; a player reads a car on the water, not a driving yard on open ground; the banner 'Driving yard complete' shows with the cab at rest before any drill"
+    }
+   }
+  }
+ ],
+ "floor": {
+  "pass": false,
+  "why": "the car itself matches the floor's own car (lofted saloon body, glass seen through to seats, wheel and driver, mirrors, wipers, a readable invented plate E412 TKL, the firm's roof sign MICKEY'S CARS, no real badge), but the floor stands on a drawn street with its contact shadow; these frames stand it on the harbour water among a rowing boat and buoys, with no contact shadow, so the frames as a whole are worse than the floor"
+ }
+}
