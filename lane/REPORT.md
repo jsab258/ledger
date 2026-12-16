@@ -50,5 +50,78 @@ data_validator 0 failures in 292 files; determinism_lint 0 in 122 simulation fil
 
 ## git diff --stat lane-base/look-b1...HEAD
 ```
-PENDING_STAT
+ build/DECISIONS.md                                 |     8 +
+ build/HANDOFF.json                                 |   207 +-
+ data/labs.json                                     |   220 +-
+ lane/CRITIQUE.md                                   |    41 +
+ lane/HANDOFF.md                                    |    19 +
+ lane/REPORT.md                                     |    54 +
+ lane/STATE.json                                    |   131 +
+ lane/TASKS.md                                      |     7 +
+ lane/b6_pass.mjs                                   |    86 +
+ lane/tmpruns/logA/drill-lightdark-1990-P.jsonl     |   125 +
+ lane/tmpruns/logA/drill-lightdark-1990-R.jsonl     |   213 +
+ lane/tmpruns/logA/drill-lightdark-1990-keys.jsonl  |   149 +
+ lane/tmpruns/logA/drill-lightdark-20261207-P.jsonl |   125 +
+ lane/tmpruns/logA/drill-lightdark-20261207-R.jsonl |    96 +
+ .../logA/drill-lightdark-20261207-keys.jsonl       |   149 +
+ lane/tmpruns/logA/drill-noisyfloor-1990-P.jsonl    |   346 +
+ lane/tmpruns/logA/drill-noisyfloor-1990-R.jsonl    |   354 +
+ lane/tmpruns/logA/drill-noisyfloor-1990-keys.jsonl |   346 +
+ .../tmpruns/logA/drill-noisyfloor-20261207-P.jsonl |    15 +
+ .../logA/drill-noisyfloor-20261207-keys.jsonl      |   220 +
+ lane/tmpruns/logA2/bot-1990.jsonl                  |    15 +
+ lane/tmpruns/logA2/bot-20261207.jsonl              |    15 +
+ lane/tmpruns/logA2/drill-lightdark-1990-P.jsonl    |    69 +
+ lane/tmpruns/logA2/drill-lightdark-1990-R.jsonl    |   119 +
+ lane/tmpruns/logA2/drill-lightdark-1990-keys.jsonl |    91 +
+ .../tmpruns/logA2/drill-lightdark-20261207-P.jsonl |    69 +
+ .../tmpruns/logA2/drill-lightdark-20261207-R.jsonl |   107 +
+ .../logA2/drill-lightdark-20261207-keys.jsonl      |    91 +
+ lane/tmpruns/logA2/drill-noisyfloor-1990-P.jsonl   |   346 +
+ lane/tmpruns/logA2/drill-noisyfloor-1990-R.jsonl   |   354 +
+ .../tmpruns/logA2/drill-noisyfloor-1990-keys.jsonl |   346 +
+ .../logA2/drill-noisyfloor-20261207-P.jsonl        |   346 +
+ .../logA2/drill-noisyfloor-20261207-R.jsonl        |   350 +
+ .../logA2/drill-noisyfloor-20261207-keys.jsonl     |   346 +
+ lane/tmpruns/logA2/rules-1990.jsonl                |    15 +
+ lane/tmpruns/logA2/rules-20261207.jsonl            |    15 +
+ lane/tmpruns/logB/bot-1990.jsonl                   |    15 +
+ lane/tmpruns/logB/bot-20261207.jsonl               |    15 +
+ lane/tmpruns/logB/drill-lightdark-1990-keys.jsonl  |    91 +
+ .../logB/drill-lightdark-20261207-keys.jsonl       |    91 +
+ lane/tmpruns/logB/drill-noisyfloor-1990-keys.jsonl |   346 +
+ .../logB/drill-noisyfloor-20261207-keys.jsonl      |   346 +
+ lane/tmpruns/logB/rules-1990.jsonl                 |    15 +
+ lane/tmpruns/logB/rules-20261207.jsonl             |    15 +
+ lane/tmpruns/logR/drill-lightdark-1990-P.jsonl     |    69 +
+ lane/tmpruns/logR/drill-lightdark-1990-R.jsonl     |   119 +
+ lane/tmpruns/logR/drill-lightdark-20261207-P.jsonl |    69 +
+ lane/tmpruns/logR/drill-lightdark-20261207-R.jsonl |   107 +
+ lane/tmpruns/logR/drill-noisyfloor-1990-P.jsonl    |   346 +
+ lane/tmpruns/logR/drill-noisyfloor-1990-R.jsonl    |   354 +
+ .../tmpruns/logR/drill-noisyfloor-20261207-P.jsonl |   346 +
+ .../tmpruns/logR/drill-noisyfloor-20261207-R.jsonl |   350 +
+ lane/tmpruns/passA.json                            | 36558 +++++++++++++++++++
+ lane/tmpruns/passA.out                             |    26 +
+ lane/tmpruns/passA2.json                           |     1 +
+ lane/tmpruns/passA2.out                            |    25 +
+ lane/tmpruns/passB.json                            | 15564 ++++++++
+ lane/tmpruns/passB.out                             |    18 +
+ lane/tmpruns/passR.json                            | 29130 +++++++++++++++
+ lane/tmpruns/passR.out                             |    12 +
+ lane/tmpruns/quick1990.out                         |     0
+ lane/tmpruns/quick1990.time                        |     0
+ lane/tmpruns/rulesA2.json                          |   982 +
+ lane/tmpruns/rulesA2.out                           |     4 +
+ src/audio.js                                       |    45 +-
+ src/labs.js                                        |    41 +-
+ src/main.js                                        |    27 +-
+ src/render/effects.js                              |     2 +-
+ src/render/look.js                                 |     3 +
+ src/stealth.js                                     |   201 +
+ test/drivers/lab-stealth/lib.mjs                   |    48 +
+ test/drivers/lab-stealth/lightdark.mjs             |    20 +
+ test/drivers/lab-stealth/noisyfloor.mjs            |    23 +
+ 73 files changed, 90895 insertions(+), 134 deletions(-)
 ```
