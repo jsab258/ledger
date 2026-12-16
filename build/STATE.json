@@ -777,11 +777,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 2,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 45.3,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 72.3,
    "need": 10,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -792,11 +792,18 @@
     "mark": "\"first, Fable\": checked and right. The cab as the driving study's car, in the Labs' Driving yard, drawn, on the study's chase camera, the same saved state at three frame rates and the door's frames call kept to its contract are a capability the build has not made. On the head the game's one cab drives on the study's physics (src/qr/cab.js) but in the prototype's frame, with no cab drawn where it stands; src/qr/camera.js is in the game unused; B1's Labs menu (not yet green) lists the Driving yard as not built. Reuse: EARLIER-WORK.json serves B2 with QR-CAR (floor of four corner pictures), QR-CAM and QR-GATE; the step block names all three; QR-CAR's floor is O5's comparison and check 8's.",
     "note": "Opened ahead of the build by the opening job (cse_018cXTcGcLKsR62wVmpL9HAc, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B2)."
    },
-   "attempt_builder": {
-    "attempt": 1,
-    "builder": "flash",
-    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$1.76 + one slice US$0.42 within the cap US$15; reading 75% at 2026-12-16T16:14+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)"
-   },
+   "attempt_builder": [
+    {
+     "attempt": 1,
+     "builder": "flash",
+     "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$1.76 + one slice US$0.42 within the cap US$15; reading 75% at 2026-12-16T16:14+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)"
+    },
+    {
+     "attempt": 2,
+     "builder": "flash",
+     "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.02 + one slice US$0.42 within the cap US$15"
+    }
+   ],
    "last_slice": {
     "run": "hb-20261216-1654-build",
     "n": 1,
@@ -4119,6 +4126,45 @@
    },
    "session_ms": "not reported",
    "note": "finished B2's verification of attempt 1 from the in-hand entry (stage-1-build moved only by STATE.json, the B2 branch not at all). Judged O5 and O6 myself: blind_judge.py check answered 'no: empty answer'; nothing naming the builder was read before the verdicts were written. O5 fails: the cab stands in the harbour basin on the water on all ten keyframes, worse than QR-CAR's floor; the car itself is up to the floor. O6 passes (the cab named in all 48 frames and simulations). A note on the oracle side: in O5's and O6's fixed views the first view shows the previous camera (O5 frame 1 is the game's camera, not the front corner; O6 frames 2 and 3 alike), so the capture takes a view one frame late; to be looked at by the next verifier opening B2's check. Regression and monitors not run: check 2 already fails. Failure note pushed; attempts 2, slices_left 4, status building. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-1853-build",
+   "role": "build",
+   "step": "B2",
+   "start": "2026-12-16T18:52+01:00",
+   "end": "2026-12-16T19:21+01:00",
+   "minutes": 29,
+   "status": "ready to verify",
+   "checkpoint": "199a5d1a6",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.02 + one slice US$0.42 within the cap US$15",
+   "builder_tokens": {
+    "fresh_input": 264982,
+    "cache_read": 23054336,
+    "cache_write": 0,
+    "output": 133400
+   },
+   "builder_ms": 1611559,
+   "builder_dollars": 0.189,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 169,
+     "cache_read": 10466847,
+     "cache_write": 139571,
+     "output": 36459
+    },
+    "total": 10643046,
+    "messages": 87,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 2, slice 1 of B2 on Flash, from the verifier's failure note (the yard's cab in the harbour basin). Preflight ok; the builder exited 0 after 27 minutes and 171 turns with HANDOFF.json valid, status ready to verify: the yard moved onto a drawn hardstanding on land (B-192, B-193). Read-only guard: the only three flags are the verifier's own failure-note files in build/diag/B2/ (screenshot and two verdict records, commit 37ac04c97), which the builder did not touch, so nothing restored; commit guard clean. Second role of this session (the first was B2's verification). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash."
   }
  ],
  "reviews": [
@@ -5002,10 +5048,23 @@
      "output": 125095
     },
     "dollars": 0.2533
+   },
+   {
+    "run": "hb-20261216-1853-build",
+    "step": "B2",
+    "at": "2026-12-16T17:53:59+00:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 264982,
+     "cache_read": 23054336,
+     "cache_write": 0,
+     "output": 133400
+    },
+    "dollars": 0.189
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 2.0182,
+  "week_dollars": 2.2072,
   "look_steps": [
    "C5",
    "C5b",
