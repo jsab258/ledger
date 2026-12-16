@@ -114,3 +114,44 @@ NOT run in slice 7. The oracle README puts a full B1 run at about 25 minutes per
  test/drivers/lab-fight/one.mjs              |    5 +
  46 files changed, 24206 insertions(+), 134 deletions(-)
 ```
+
+# B4 slice 8 report
+
+## Builds
+- Base (unchanged): origin/lane-base/look-b1 as /home/claude/dist-SB4-base, build 50c0478b51c1.
+- Final build 545c0a63a4f5 (/home/claude/dist-SB4): no source change since slice 7. Rebuilt to a scratch folder with node build.mjs: built build 545c0a63a4f5, ledger.js byte-identical (sha256 73cbbb749c196688e50efe7befe1964d0cf9994d5a995453b68f3e142e388c3b).
+
+## B4 full suite pass 2 on 545c0a63a4f5 (two seeds, run in parallel, no source change)
+Seed 1990 (out7p3-1990.json, exit 0):
+- B4-O1 PASS (same true, contacts 14)
+- B4-O2 PASS (tie 45 of 45 off 0, worst 0; jabs all hit_contact 0.22 s hit-stop 0.035 s; heavies all hit_contact 0.7 s hit-stop 0.09 s; uncancelled heavy ok true)
+- B4-O3 PASS (enemy blows 13, reads all 0.5 s, readOk true, blocks in guard 6, floored 0, slip answer 0 s, slip length 0.3 s)
+- B4-O4 PASS (fist reached 0.897 m, knockdown 0.7 s, ko false, dead false; choke out after 7.6 s, out for 12 s, dead false, keys true)
+- B4-O5 PASS (rungs 5 of 5: stare, squareup, threat, shove, strike)
+- B4-O6 PASS (one, behind fist, behind choke all pass; unheard all 0; music []; heard includes blow_whoosh, hit_light, hit_heavy, pain_cry, attack_shout, body_fall)
+Seed 20261207 (out7p3-20261207.json, exit 0):
+- B4-O1 PASS (same true, contacts 14)
+- B4-O2 PASS (tie 45 of 45 off 0, worst 0; same timings as seed 1990)
+- B4-O3 PASS (enemy blows 13, reads all 0.5 s, readOk true, blocks in guard 6, floored 0, slip answer 0 s, slip length 0.3 s)
+- B4-O4 PASS (fist reached 0.897 m, knockdown 0.7 s, ko false, dead false; choke out after 7.6 s, out for 12 s, dead false, keys true)
+- B4-O5 PASS (rungs 5 of 5: stare, squareup, threat, shove, strike)
+- B4-O6 PASS (one, behind fist, behind choke all pass; unheard all 0; music []; heard includes blow_whoosh, hit_light, hit_heavy, pain_cry, attack_shout, body_fall)
+Done line: every B4 test passes twice on both seeds on final build 545c0a63a4f5 (pass 1 out7p2-*, pass 2 out7p3-*).
+
+## B1 full oracle suite (check 2 MUST 2): both seeds, base and change
+Command: node test/oracles/B1/run.mjs DIST --out RESULT (both seeds, full suite), change /home/claude/dist-SB4 (545c0a63a4f5) and base /home/claude/dist-SB4-base (50c0478b51c1), run in parallel, 40 minutes wall.
+Results (b1-full-base.json and b1-full-change.json; both exit 1):
+- B1-O1 PASS on base and on change, both seeds (all five drills, title Labs named, no driver error)
+- B1-O2 PASS on base and on change, both seeds (all five drills by keys and by stubbed pad)
+- B1-O3 PASS on base and on change, both seeds (Reset, key and pad)
+- B1-O4 PASS on base and on change, both seeds (same first 10 s twice)
+- B1-O5 PASS on base and on change, both seeds (note survives reload)
+- B1-O6 FAIL on base and on change, both seeds. O6 requires footstep ids covering surf_flagstone, surf_setts and surf_wet and all three gaits, plus a door sound heard and a prompt drawn in Doors and prompts. On base seed 1990 heard steps: surf_flagstone slow/walk, surf_wet run/walk, surf_tarmac walk; doors []; seed 20261207 adds surf_setts walk, doors []. On change seed 1990 heard steps: surf_flagstone slow, surf_wet run; seed 20261207: surf_wet run, surf_tarmac walk, surf_setts walk; doors []. The verdicts for O1 to O5 are identical on base and change; O6 fails on the base as well, so this is B1's own open work (B1 is in progress, not green), not a regression from B4.
+Earlier slice 4 partial evidence (padcheck 4 of 4 pass, slice4-checks.txt and padcheck-*.exit) is kept; its partial O1-only JSONs are superseded by the full results and removed.
+
+## Change by file (this slice)
+- No change to src/, data/ or test/drivers/.
+- lane/sub-B4/: added out7p3-* (pass 2 both seeds) and b1-full-base.*, b1-full-change.* (full B1 suite both seeds on base and change); removed superseded out3-P/R-*.json, out4-O5-*.json, b1-base.json/.exit, b1-change.json/.exit.
+- build/HANDOFF.json: slice 8 hand-off, status ready to verify, flagged_oracles keeps B4-O5 route R (B-190).
+- build/PROGRESS.md: slice 8 dated line appended.
+- lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md: slice 8.

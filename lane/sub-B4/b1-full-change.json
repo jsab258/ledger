@@ -1,0 +1,2790 @@
+{
+ "verdicts": [
+  {
+   "oracle": "B1-O1",
+   "pass": true,
+   "source": "B1 Finish \"Labs on the title screen\"; 6.11.1 (the Labs menu lists five labs); 6.11.2 (Drills: Pace, Turns, Tight rooms, Doors and prompts, Camera re-centre); heading 2 \"Every menu, the title screen and every box works by keys alone\"",
+   "detail": [
+    {
+     "seed": 1990,
+     "drill": "pace",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 1990,
+     "drill": "turns",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 1990,
+     "drill": "rooms",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 1990,
+     "drill": "doors",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 1990,
+     "drill": "recentre",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 20261207,
+     "drill": "pace",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 20261207,
+     "drill": "turns",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 20261207,
+     "drill": "rooms",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 20261207,
+     "drill": "doors",
+     "why": null,
+     "titleLabs": true
+    },
+    {
+     "seed": 20261207,
+     "drill": "recentre",
+     "why": null,
+     "titleLabs": true
+    }
+   ]
+  },
+  {
+   "oracle": "B1-O2",
+   "pass": true,
+   "source": "B1 Finish \"each drill whole by keys and by stubbed pad\"; 6.11.1 Standard (\"every lab and drill plays whole by pad alone and by keyboard and mouse\"; B: every drill completed on a stubbed pad); FINISH-1 section 3 \"Every lab\"",
+   "detail": [
+    {
+     "seed": 1990,
+     "drill": "pace",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "turns",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "rooms",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "doors",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "recentre",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "pace",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "turns",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "rooms",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "doors",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "recentre",
+     "route": null,
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "pace",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "turns",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "rooms",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "doors",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "drill": "recentre",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "pace",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "turns",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "rooms",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "doors",
+     "route": "P",
+     "pass": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "drill": "recentre",
+     "route": "P",
+     "pass": true,
+     "why": null
+    }
+   ]
+  },
+  {
+   "oracle": "B1-O3",
+   "pass": true,
+   "source": "B1 Finish \"Reset gives the same start\"; 6.11.1 (\"Reset puts the drill back at its start at once, with the same seed. It is one press on the pad and one key\"); FINISH-1 section 5 \"a Reset button\"; 6.6 (100 ms)",
+   "detail": [
+    {
+     "seed": 1990,
+     "device": "keys",
+     "pass": true,
+     "offStart": 0,
+     "sameTrack": true,
+     "why": null
+    },
+    {
+     "seed": 1990,
+     "device": "pad",
+     "pass": true,
+     "offStart": 0,
+     "sameTrack": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "device": "keys",
+     "pass": true,
+     "offStart": 0,
+     "sameTrack": true,
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "device": "pad",
+     "pass": true,
+     "offStart": 0,
+     "sameTrack": true,
+     "why": null
+    }
+   ]
+  },
+  {
+   "oracle": "B1-O4",
+   "pass": true,
+   "source": "B1 Finish \"one seed and input give the same first 10 s twice\"; 6.11.1 Test (\"each drill reset and run twice on one seed with the same recorded input ... the first 10 s of state compared (as 8.11.2's seeded runs)\")",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true,
+     "moved": [
+      13.947,
+      13.947
+     ],
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "pass": true,
+     "moved": [
+      13.947,
+      13.947
+     ],
+     "why": null
+    }
+   ]
+  },
+  {
+   "oracle": "B1-O5",
+   "pass": true,
+   "source": "B1 Finish \"a note survives a reload\"; 6.11.1 (notes box data-door=\"notes\"; record {drill, build, date, feelRows, text} under ledger.notes.<drill>; the pause page lists feel rows with source labels; Test: the box's text after the reload equals the note's text)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true,
+     "typed": "turns feel slow on the stick",
+     "afterReload": "turns feel slow on the stick",
+     "stored": [
+      "drill",
+      "build",
+      "date",
+      "feelRows",
+      "text"
+     ],
+     "why": null
+    },
+    {
+     "seed": 20261207,
+     "pass": true,
+     "typed": "turns feel slow on the stick",
+     "afterReload": "turns feel slow on the stick",
+     "stored": [
+      "drill",
+      "build",
+      "date",
+      "feelRows",
+      "text"
+     ],
+     "why": null
+    }
+   ]
+  },
+  {
+   "oracle": "B1-O6",
+   "pass": false,
+   "source": "B1 Finish \"footsteps named step.<surface id>.<gait id> and doors heard by mix(), each from its data/sounds.json row\"; 6.11.2 (Pace on dry and wet flags and cobbles; walk slowly, walk and run; Doors and prompts); 5.5.1, SND-05; 5.5.2, SND-18; 6.1.1 (every door has a prompt)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": false,
+     "steps": [
+      "step.surf_flagstone.gait_slow_walk",
+      "step.surf_wet.gait_run"
+     ],
+     "doors": []
+    },
+    {
+     "seed": 20261207,
+     "pass": false,
+     "steps": [
+      "step.surf_wet.gait_run",
+      "step.surf_tarmac.gait_walk",
+      "step.surf_setts.gait_walk"
+     ],
+     "doors": []
+    }
+   ]
+  }
+ ],
+ "records": {
+  "drills": [
+   {
+    "seed": 1990,
+    "drill": "pace",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Pace Walk slowly on the dry flags (hold Z and W) — Reset [R] / pad Y",
+      "Pace Walk on the dry flags (hold W) — Reset [R] / pad Y",
+      "Pace Wet flags ahead: walk in (hold W) — Reset [R] / pad Y",
+      "Pace Run now on the wet flags (hold Shift and W) — Reset [R] / pad Y",
+      "Pace Turn right, re-centre (H), then walk down to the cobbles — Reset [R] / pad Y",
+      "Pace complete"
+     ],
+     "prompts": [
+      "E Go into Regent House"
+     ],
+     "sounds": [
+      "unnamed",
+      "step.surf_flagstone.gait_slow_walk",
+      "step.surf_wet.gait_run"
+     ],
+     "devices": {
+      "keyboard": 17
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 799,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "turns",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Turns Turn right: hold D — Reset [R] / pad Y",
+      "Turns complete"
+     ],
+     "prompts": [],
+     "sounds": [
+      "unnamed",
+      "step.surf_flagstone.gait_walk"
+     ],
+     "devices": {
+      "keyboard": 11
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 216,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "rooms",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Tight rooms Walk inside the tight room (hold W) — Reset [R] / pad Y",
+      "Tight rooms Turn left inside the room (hold A) — Reset [R] / pad Y",
+      "Tight rooms Step back toward the door (hold S) — Reset [R] / pad Y",
+      "Tight rooms Press E to leave by the street door — Reset [R] / pad Y",
+      "Tight rooms complete"
+     ],
+     "prompts": [
+      "E Leave Laverack's fish shop by the street door",
+      "E Go into Laverack's"
+     ],
+     "sounds": [
+      "unnamed",
+      "door_creak_house"
+     ],
+     "devices": {
+      "keyboard": 16
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 110,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "doors",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Doors and prompts A person and the doors are in reach together: press E, then choose the stair door (second choice) — Reset [R] / pad Y",
+      "Doors and prompts In the stair hall the door and the stair are in reach together: press E, then choose the stair to the flat (second choice) — Reset [R] / pad Y",
+      "Doors and prompts complete"
+     ],
+     "prompts": [
+      "E Talk to the woman on the radio at Mickey's / Through the door to The stair hall and stair to the flat / Through the door to Mickey's back room (kettle, the tin)",
+      "E Through the door to Mickey's office, the front room / Up the stair to The flat: kitchen and landing (stair head)",
+      "E Up the stair to The stair hall and stair to the flat / Through the door to The flat: bedroom (Tom's)"
+     ],
+     "sounds": [],
+     "devices": {
+      "keyboard": 15
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 132,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "recentre",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Camera re-centre Press H to re-centre — Reset [R] / pad Y",
+      "Camera re-centre Walk on along the pavement (hold W) — Reset [R] / pad Y",
+      "Camera re-centre Press H to re-centre while walking — Reset [R] / pad Y",
+      "Camera re-centre Walk on along the pavement again (hold W) — Reset [R] / pad Y",
+      "Camera re-centre Press H to re-centre again — Reset [R] / pad Y",
+      "Camera re-centre complete"
+     ],
+     "prompts": [],
+     "sounds": [
+      "unnamed"
+     ],
+     "devices": {
+      "keyboard": 23
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 107,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "pace",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Pace Walk slowly on the dry flags (hold Z and W) — Reset [R] / pad Y",
+      "Pace Walk on the dry flags (hold W) — Reset [R] / pad Y",
+      "Pace Wet flags ahead: walk in (hold W) — Reset [R] / pad Y",
+      "Pace Run now on the wet flags (hold Shift and W) — Reset [R] / pad Y",
+      "Pace Turn right, re-centre (H), then walk down to the cobbles — Reset [R] / pad Y",
+      "Pace complete"
+     ],
+     "prompts": [
+      "E Go into Regent House"
+     ],
+     "sounds": [
+      "unnamed",
+      "step.surf_wet.gait_run",
+      "step.surf_tarmac.gait_walk",
+      "step.surf_setts.gait_walk"
+     ],
+     "devices": {
+      "keyboard": 17
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 799,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "turns",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Turns Turn right: hold D — Reset [R] / pad Y",
+      "Turns complete"
+     ],
+     "prompts": [],
+     "sounds": [
+      "unnamed",
+      "step.surf_flagstone.gait_walk"
+     ],
+     "devices": {
+      "keyboard": 11
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 216,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "rooms",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Tight rooms Walk inside the tight room (hold W) — Reset [R] / pad Y",
+      "Tight rooms Turn left inside the room (hold A) — Reset [R] / pad Y",
+      "Tight rooms Step back toward the door (hold S) — Reset [R] / pad Y",
+      "Tight rooms Press E to leave by the street door — Reset [R] / pad Y",
+      "Tight rooms complete"
+     ],
+     "prompts": [
+      "E Leave Laverack's fish shop by the street door",
+      "E Go into Laverack's"
+     ],
+     "sounds": [
+      "unnamed"
+     ],
+     "devices": {
+      "keyboard": 16
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 110,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "doors",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Doors and prompts A person and the doors are in reach together: press E, then choose the stair door (second choice) — Reset [R] / pad Y",
+      "Doors and prompts In the stair hall the door and the stair are in reach together: press E, then choose the stair to the flat (second choice) — Reset [R] / pad Y",
+      "Doors and prompts complete"
+     ],
+     "prompts": [
+      "E Talk to the woman on the radio at Mickey's / Through the door to The stair hall and stair to the flat / Through the door to Mickey's back room (kettle, the tin)",
+      "E Through the door to Mickey's office, the front room / Up the stair to The flat: kitchen and landing (stair head)",
+      "E Up the stair to The stair hall and stair to the flat / Through the door to The flat: bedroom (Tom's)"
+     ],
+     "sounds": [],
+     "devices": {
+      "keyboard": 15
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 132,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "recentre",
+    "route": null,
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Press a button on the pad. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Camera re-centre Press H to re-centre — Reset [R] / pad Y",
+      "Camera re-centre Walk on along the pavement (hold W) — Reset [R] / pad Y",
+      "Camera re-centre Press H to re-centre while walking — Reset [R] / pad Y",
+      "Camera re-centre Walk on along the pavement again (hold W) — Reset [R] / pad Y",
+      "Camera re-centre Press H to re-centre again — Reset [R] / pad Y",
+      "Camera re-centre complete"
+     ],
+     "prompts": [],
+     "sounds": [
+      "unnamed"
+     ],
+     "devices": {
+      "keyboard": 23
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": null,
+     "complete": false,
+     "events": []
+    },
+    "driverSteps": 107,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "pace",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Pace Walk slowly on the dry flags (hold Z and W) — Reset [R] / pad Y",
+      "Pace Walk on the dry flags (hold W) — Reset [R] / pad Y",
+      "Pace Wet flags ahead: walk in (hold W) — Reset [R] / pad Y",
+      "Pace Run now on the wet flags (hold Shift and W) — Reset [R] / pad Y",
+      "Pace Turn right, re-centre (H), then walk down to the cobbles — Reset [R] / pad Y",
+      "Pace complete"
+     ],
+     "prompts": [
+      "A Go into Regent House"
+     ],
+     "sounds": [
+      "unnamed",
+      "step.surf_wet.gait_run",
+      "step.surf_tarmac.gait_walk",
+      "step.surf_setts.gait_walk"
+     ],
+     "devices": {
+      "pad": 17
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyZ",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0.35
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyZ",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "ShiftLeft",
+       "action": "down",
+       "pad": "PadLS"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "ShiftLeft",
+       "action": "up",
+       "pad": "PadLS"
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyH",
+       "action": "tap",
+       "pad": "PadRS"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      }
+     ]
+    },
+    "driverSteps": 799,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "turns",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Turns Turn right: hold D — Reset [R] / pad Y",
+      "Turns complete"
+     ],
+     "prompts": [],
+     "sounds": [
+      "unnamed",
+      "step.surf_flagstone.gait_walk"
+     ],
+     "devices": {
+      "pad": 11
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      }
+     ]
+    },
+    "driverSteps": 216,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "rooms",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Tight rooms Walk inside the tight room (hold W) — Reset [R] / pad Y",
+      "Tight rooms Turn left inside the room (hold A) — Reset [R] / pad Y",
+      "Tight rooms Step back toward the door (hold S) — Reset [R] / pad Y",
+      "Tight rooms Press E to leave by the street door — Reset [R] / pad Y",
+      "Tight rooms complete"
+     ],
+     "prompts": [
+      "A Leave Laverack's fish shop by the street door",
+      "A Go into Laverack's"
+     ],
+     "sounds": [
+      "unnamed",
+      "step.surf_boards_lino.gait_walk",
+      "door_creak_house"
+     ],
+     "devices": {
+      "pad": 16
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyE",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyS",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": -1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyS",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyE",
+       "action": "tap",
+       "pad": "PadA"
+      }
+     ]
+    },
+    "driverSteps": 110,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "doors",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Doors and prompts A person and the doors are in reach together: press E, then choose the stair door (second choice) — Reset [R] / pad Y",
+      "Doors and prompts In the stair hall the door and the stair are in reach together: press E, then choose the stair to the flat (second choice) — Reset [R] / pad Y",
+      "Doors and prompts complete"
+     ],
+     "prompts": [
+      "E Talk to the woman on the radio at Mickey's / Through the door to The stair hall and stair to the flat / Through the door to Mickey's back room (kettle, the tin)",
+      "A Through the door to Mickey's office, the front room / Up the stair to The flat: kitchen and landing (stair head)",
+      "A Up the stair to The stair hall and stair to the flat / Through the door to The flat: bedroom (Tom's)"
+     ],
+     "sounds": [],
+     "devices": {
+      "pad": 15
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyE",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyE",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      }
+     ]
+    },
+    "driverSteps": 132,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "drill": "recentre",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Camera re-centre Press H to re-centre — Reset [R] / pad Y",
+      "Camera re-centre Walk on along the pavement (hold W) — Reset [R] / pad Y",
+      "Camera re-centre Press H to re-centre while walking — Reset [R] / pad Y",
+      "Camera re-centre Walk on along the pavement again (hold W) — Reset [R] / pad Y",
+      "Camera re-centre Press H to re-centre again — Reset [R] / pad Y",
+      "Camera re-centre complete"
+     ],
+     "prompts": [],
+     "sounds": [
+      "unnamed"
+     ],
+     "devices": {
+      "pad": 23
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyH",
+       "action": "tap",
+       "pad": "PadRS"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyH",
+       "action": "tap",
+       "pad": "PadRS"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyH",
+       "action": "tap",
+       "pad": "PadRS"
+      }
+     ]
+    },
+    "driverSteps": 107,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "pace",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Pace Walk slowly on the dry flags (hold Z and W) — Reset [R] / pad Y",
+      "Pace Walk on the dry flags (hold W) — Reset [R] / pad Y",
+      "Pace Wet flags ahead: walk in (hold W) — Reset [R] / pad Y",
+      "Pace Run now on the wet flags (hold Shift and W) — Reset [R] / pad Y",
+      "Pace Turn right, re-centre (H), then walk down to the cobbles — Reset [R] / pad Y",
+      "Pace complete"
+     ],
+     "prompts": [
+      "A Go into Regent House"
+     ],
+     "sounds": [
+      "unnamed",
+      "step.surf_flagstone.gait_slow_walk",
+      "step.surf_flagstone.gait_walk",
+      "step.surf_wet.gait_run",
+      "step.surf_wet.gait_walk",
+      "step.surf_tarmac.gait_walk",
+      "step.surf_setts.gait_walk"
+     ],
+     "devices": {
+      "pad": 17
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyZ",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0.35
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyZ",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "ShiftLeft",
+       "action": "down",
+       "pad": "PadLS"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "ShiftLeft",
+       "action": "up",
+       "pad": "PadLS"
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyH",
+       "action": "tap",
+       "pad": "PadRS"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      }
+     ]
+    },
+    "driverSteps": 799,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "turns",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Turns Turn right: hold D — Reset [R] / pad Y",
+      "Turns complete"
+     ],
+     "prompts": [],
+     "sounds": [
+      "unnamed",
+      "step.surf_flagstone.gait_walk"
+     ],
+     "devices": {
+      "pad": 11
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      }
+     ]
+    },
+    "driverSteps": 216,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "rooms",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Tight rooms Walk inside the tight room (hold W) — Reset [R] / pad Y",
+      "Tight rooms Turn left inside the room (hold A) — Reset [R] / pad Y",
+      "Tight rooms Step back toward the door (hold S) — Reset [R] / pad Y",
+      "Tight rooms Press E to leave by the street door — Reset [R] / pad Y",
+      "Tight rooms complete"
+     ],
+     "prompts": [
+      "A Leave Laverack's fish shop by the street door",
+      "A Go into Laverack's"
+     ],
+     "sounds": [
+      "unnamed"
+     ],
+     "devices": {
+      "pad": 16
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyE",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyS",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": -1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyS",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyE",
+       "action": "tap",
+       "pad": "PadA"
+      }
+     ]
+    },
+    "driverSteps": 110,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "doors",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Doors and prompts A person and the doors are in reach together: press E, then choose the stair door (second choice) — Reset [R] / pad Y",
+      "Doors and prompts In the stair hall the door and the stair are in reach together: press E, then choose the stair to the flat (second choice) — Reset [R] / pad Y",
+      "Doors and prompts complete"
+     ],
+     "prompts": [
+      "E Talk to the woman on the radio at Mickey's / Through the door to The stair hall and stair to the flat / Through the door to Mickey's back room (kettle, the tin)",
+      "A Through the door to Mickey's office, the front room / Up the stair to The flat: kitchen and landing (stair head)",
+      "A Up the stair to The stair hall and stair to the flat / Through the door to The flat: bedroom (Tom's)"
+     ],
+     "sounds": [],
+     "devices": {
+      "pad": 15
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyE",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyE",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      }
+     ]
+    },
+    "driverSteps": 132,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "drill": "recentre",
+    "route": "P",
+    "driver": true,
+    "seen": {
+     "panels": [
+      "LABS Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) FIGHT RING Stealth yard (not built yet) Gun range (not built yet) BACK",
+      "WALKING AND CAMERA PAD BUTTON CHECK Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout. ✕ ○ □ △ L1 R1 L2 R2 CREATE OPTIONS L3 R3 ▲ ▼ ◀ ▶ Last pressed: ✕ (Cross). Press any button. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS PACE TURNS TIGHT ROOMS DOORS AND PROMPTS CAMERA RE-CENTRE BACK",
+      "Camera re-centre Press H to re-centre — Reset [R] / pad Y",
+      "Camera re-centre Walk on along the pavement (hold W) — Reset [R] / pad Y",
+      "Camera re-centre Press H to re-centre while walking — Reset [R] / pad Y",
+      "Camera re-centre Walk on along the pavement again (hold W) — Reset [R] / pad Y",
+      "Camera re-centre Press H to re-centre again — Reset [R] / pad Y",
+      "Camera re-centre complete"
+     ],
+     "prompts": [],
+     "sounds": [
+      "unnamed"
+     ],
+     "devices": {
+      "pad": 23
+     }
+    },
+    "launched": true,
+    "titleWords": "LEDGER MERIDIAN · ON THE HUMBER · OCTOBER 1990 NEW GAME LABS HOW THE TOWN WATCHES SUBTITLES SETTINGS DESIGN NOTES SOURCE AND FILES CREDITS QUIT READ THE MENUS ALOUD? A design testbed for one week on Quay Street. What people know about you is the game. Keyboard and mouse. Sound on.",
+    "controlAtStart": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyH",
+       "action": "tap",
+       "pad": "PadRS"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyH",
+       "action": "tap",
+       "pad": "PadRS"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 1,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyH",
+       "action": "tap",
+       "pad": "PadRS"
+      }
+     ]
+    },
+    "driverSteps": 107,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   }
+  ],
+  "reset": [
+   {
+    "seed": 1990,
+    "device": "keys",
+    "driver": true,
+    "launched": true,
+    "resetControl": "KeyR",
+    "resetShown": true,
+    "start": {
+     "x": 30,
+     "y": 5.3,
+     "space": "street"
+    },
+    "movedBeforeReset": 14.117,
+    "afterReset": {
+     "x": 30,
+     "y": 5.3,
+     "space": "street"
+    },
+    "offStart": 0,
+    "sameSpace": true,
+    "sameTrack": true,
+    "trackFirst": [
+     14.117,
+     0,
+     "street"
+    ],
+    "trackAgain": [
+     14.117,
+     0,
+     "street"
+    ],
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 1990,
+    "device": "pad",
+    "driver": true,
+    "launched": true,
+    "resetControl": "PadY",
+    "resetShown": true,
+    "start": {
+     "x": 30,
+     "y": 5.3,
+     "space": "street"
+    },
+    "movedBeforeReset": 14.117,
+    "afterReset": {
+     "x": 30,
+     "y": 5.3,
+     "space": "street"
+    },
+    "offStart": 0,
+    "sameSpace": true,
+    "sameTrack": true,
+    "trackFirst": [
+     14.117,
+     0,
+     "street"
+    ],
+    "trackAgain": [
+     14.117,
+     0,
+     "street"
+    ],
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "device": "keys",
+    "driver": true,
+    "launched": true,
+    "resetControl": "KeyR",
+    "resetShown": true,
+    "start": {
+     "x": 30,
+     "y": 5.3,
+     "space": "street"
+    },
+    "movedBeforeReset": 14.117,
+    "afterReset": {
+     "x": 30,
+     "y": 5.3,
+     "space": "street"
+    },
+    "offStart": 0,
+    "sameSpace": true,
+    "sameTrack": true,
+    "trackFirst": [
+     14.117,
+     0,
+     "street"
+    ],
+    "trackAgain": [
+     14.117,
+     0,
+     "street"
+    ],
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "device": "pad",
+    "driver": true,
+    "launched": true,
+    "resetControl": "PadY",
+    "resetShown": true,
+    "start": {
+     "x": 30,
+     "y": 5.3,
+     "space": "street"
+    },
+    "movedBeforeReset": 14.117,
+    "afterReset": {
+     "x": 30,
+     "y": 5.3,
+     "space": "street"
+    },
+    "offStart": 0,
+    "sameSpace": true,
+    "sameTrack": true,
+    "trackFirst": [
+     14.117,
+     0,
+     "street"
+    ],
+    "trackAgain": [
+     14.117,
+     0,
+     "street"
+    ],
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   }
+  ],
+  "firstTen": [
+   {
+    "seed": 1990,
+    "a": {
+     "seed": 1990,
+     "run": 1,
+     "driver": true,
+     "track": 20,
+     "launched": true,
+     "controlAtStart": {
+      "movesFrank": true,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     },
+     "moved": 13.947,
+     "pageErrors": 0,
+     "pageErrorFirst": null
+    },
+    "b": {
+     "seed": 1990,
+     "run": 2,
+     "driver": true,
+     "track": 20,
+     "launched": true,
+     "controlAtStart": {
+      "movesFrank": true,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     },
+     "moved": 13.947,
+     "pageErrors": 0,
+     "pageErrorFirst": null
+    }
+   },
+   {
+    "seed": 20261207,
+    "a": {
+     "seed": 20261207,
+     "run": 1,
+     "driver": true,
+     "track": 20,
+     "launched": true,
+     "controlAtStart": {
+      "movesFrank": true,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     },
+     "moved": 13.947,
+     "pageErrors": 0,
+     "pageErrorFirst": null
+    },
+    "b": {
+     "seed": 20261207,
+     "run": 2,
+     "driver": true,
+     "track": 20,
+     "launched": true,
+     "controlAtStart": {
+      "movesFrank": true,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     },
+     "moved": 13.947,
+     "pageErrors": 0,
+     "pageErrorFirst": null
+    }
+   }
+  ],
+  "note": [
+   {
+    "seed": 1990,
+    "driver": true,
+    "launched": true,
+    "build": "545c0a63a4f5",
+    "pausePage": "PACE PAUSED Pace: its feel rows, each with its source label. ROW VALUE SOURCE Walk speed 1.6 m/s design value Slow walk speed 0.9 m/s design value Run speed 5.5 m/s design value Input answer within 100 ms design value Street camera lens 86 deg design value Street camera back 3.1 m design value Notes: what did you feel? (kept for this drill under ledger.notes.LAB-WALK-PACE) BACK TO THE DRILL LEAVE THE LAB Pace Walk slowly on the dry flags (hold Z and W) — Reset [R] / pad Y",
+    "labelsShown": [
+     "design value"
+    ],
+    "controlPaused": {
+     "movesFrank": false,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": true
+    },
+    "boxBefore": {
+     "shown": true,
+     "text": ""
+    },
+    "typed": "turns feel slow on the stick",
+    "relaunched": true,
+    "boxAfterReload": "turns feel slow on the stick",
+    "storedKey": "ledger.notes.LAB-WALK-PACE",
+    "stored": {
+     "drill": "LAB-WALK-PACE",
+     "build": "545c0a63a4f5",
+     "date": "2026-12-16T15:14:28.714Z",
+     "feelRows": [
+      {
+       "key": "feel.walk_mps",
+       "label": "Walk speed",
+       "value": 1.6,
+       "unit": "m/s",
+       "source": "design value"
+      },
+      {
+       "key": "feel.slow_walk_mps",
+       "label": "Slow walk speed",
+       "value": 0.9,
+       "unit": "m/s",
+       "source": "design value"
+      },
+      {
+       "key": "feel.run_mps",
+       "label": "Run speed",
+       "value": 5.5,
+       "unit": "m/s",
+       "source": "design value"
+      },
+      {
+       "key": "feel.input_answer_ms",
+       "label": "Input answer within",
+       "value": 100,
+       "unit": "ms",
+       "source": "design value"
+      },
+      {
+       "key": "cam.street.lens_deg",
+       "label": "Street camera lens",
+       "value": 86,
+       "unit": "deg",
+       "source": "design value"
+      },
+      {
+       "key": "cam.street.back_m",
+       "label": "Street camera back",
+       "value": 3.1,
+       "unit": "m",
+       "source": "design value"
+      }
+     ],
+     "text": "turns feel slow on the stick"
+    },
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "driver": true,
+    "launched": true,
+    "build": "545c0a63a4f5",
+    "pausePage": "PACE PAUSED Pace: its feel rows, each with its source label. ROW VALUE SOURCE Walk speed 1.6 m/s design value Slow walk speed 0.9 m/s design value Run speed 5.5 m/s design value Input answer within 100 ms design value Street camera lens 86 deg design value Street camera back 3.1 m design value Notes: what did you feel? (kept for this drill under ledger.notes.LAB-WALK-PACE) BACK TO THE DRILL LEAVE THE LAB Pace Walk slowly on the dry flags (hold Z and W) — Reset [R] / pad Y",
+    "labelsShown": [
+     "design value"
+    ],
+    "controlPaused": {
+     "movesFrank": false,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": true
+    },
+    "boxBefore": {
+     "shown": true,
+     "text": ""
+    },
+    "typed": "turns feel slow on the stick",
+    "relaunched": true,
+    "boxAfterReload": "turns feel slow on the stick",
+    "storedKey": "ledger.notes.LAB-WALK-PACE",
+    "stored": {
+     "drill": "LAB-WALK-PACE",
+     "build": "545c0a63a4f5",
+     "date": "2026-12-16T15:15:37.460Z",
+     "feelRows": [
+      {
+       "key": "feel.walk_mps",
+       "label": "Walk speed",
+       "value": 1.6,
+       "unit": "m/s",
+       "source": "design value"
+      },
+      {
+       "key": "feel.slow_walk_mps",
+       "label": "Slow walk speed",
+       "value": 0.9,
+       "unit": "m/s",
+       "source": "design value"
+      },
+      {
+       "key": "feel.run_mps",
+       "label": "Run speed",
+       "value": 5.5,
+       "unit": "m/s",
+       "source": "design value"
+      },
+      {
+       "key": "feel.input_answer_ms",
+       "label": "Input answer within",
+       "value": 100,
+       "unit": "ms",
+       "source": "design value"
+      },
+      {
+       "key": "cam.street.lens_deg",
+       "label": "Street camera lens",
+       "value": 86,
+       "unit": "deg",
+       "source": "design value"
+      },
+      {
+       "key": "cam.street.back_m",
+       "label": "Street camera back",
+       "value": 3.1,
+       "unit": "m",
+       "source": "design value"
+      }
+     ],
+     "text": "turns feel slow on the stick"
+    },
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   }
+  ]
+ }
+}
