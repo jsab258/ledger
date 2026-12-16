@@ -3654,6 +3654,33 @@
    },
    "session_ms": "not reported",
    "note": "Review 10 at 2,149.1 builder minutes: three green parts of S01 played off their routes (C5 look N, A4 walk N, A5 talk P), 20 keyframes judged, five code files all real; three findings: A4 (a blue board on the quay between the camera and Frank, hiding him), A1 (the hero called Tom in words a player reads), A3 (room names call him Tom); A5's, A4a's and A3's earlier findings seen again; review 9's C5b finding not seen this time; the night's near black is C7's, held. Not wholly fresh: second role of this session after verifying B1 (its hand-off read). session_tokens are this role's share of the session's count. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-0542-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-16T05:43+01:00",
+   "end": "2026-12-16T06:41+01:00",
+   "minutes": 58,
+   "status": "builder not started",
+   "builder": "flash",
+   "builder_why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$5.39 + one slice US$1.00 within the cap US$15; reading 75% at 2026-12-16T04:14+01:00",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 55,
+     "cache_read": 2136957,
+     "cache_write": 66161,
+     "output": 8697
+    },
+    "total": 2211870,
+    "messages": 28,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/c887e3e9-6c3e-5e02-a5bf-a800ea214f96.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "No slice run, no slice counted for this session (the slice added at 05:43 is hb-20261216-0343-build's unclean one). Ready-made start assembled and matched; builder's copy made and merged clean; preflight OK. The look step's Saltline read (Artifact read of the Saltline page, the brief's step 3) did not return for 55 minutes (called 04:45 UTC, answered 05:40 UTC), leaving too little of the slice for a builder (the timeout would fall at 05:59 UTC, the wrap-up at 05:51). Likely the cause of the two unclean stops before (hb-20261216-0144-build and hb-20261216-0343-build, both silent from about 17 minutes after the claim, at the same point of the brief). For the advisor: the Saltline read can hang a build session; the page's HTML was saved this time. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
