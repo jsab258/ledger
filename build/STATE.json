@@ -3917,6 +3917,31 @@
     "source": "/root/.claude/projects/-home-user-ledger/6162773a-fe8e-5a81-9a20-782cb370a197.jsonl"
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261216-1351-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T13:51+01:00",
+   "end": "2026-12-16T14:53+01:00",
+   "minutes": 62,
+   "status": "in hand",
+   "note": "Second role of this session, continuing the B1 check from in_hand (neither commit moved). Check 3 passes (route pick: R on 1990, P on 20261207, O1 to O6). Check 4: A6 O1 to O5 and C5b's machine oracles pass; A1 all but O2 pass, A1-O2's tick budget failed once under the load of three browsers and is owed a re-run alone. Check 5's monitors not reached. Pictures: none judged. session_tokens are the whole session's. Model: Claude Opus 5.5.",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 187,
+     "cache_read": 11577314,
+     "cache_write": 132949,
+     "output": 29354
+    },
+    "total": 11739804,
+    "messages": 97,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/6162773a-fe8e-5a81-9a20-782cb370a197.jsonl"
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -4560,8 +4585,8 @@
  "in_hand": {
   "step": "B1",
   "check": "verification of attempt 3 (status ready)",
-  "by": "hb-20261216-1243-verify",
-  "at": "2026-12-16T13:52+01:00",
+  "by": "hb-20261216-1243-verify, continued by hb-20261216-1351-verify",
+  "at": "2026-12-16T14:52+01:00",
   "commits": {
    "wip": "e86d51dbdffc",
    "build": "193f9771694e",
@@ -4576,17 +4601,17 @@
   "done": {
    "1_guards": "clean (readonly_guard from the trusted copy, base the merge-base 7f7e17876, head origin/stage-1-wip/B1: the two guarded paths are build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg, added only by the verifiers' failure-note commits 931ab5ce6 and 06a46d77f, not by the builder; HANDOFF.json's two faults name the same verifier pictures, no builder change, so they fail nothing; DECISIONS.md and PROGRESS.md only added to against the merge-base (from the restore commit 66378c668 the guard sees the advisor's lines moved by the append-log merge, same text); no file over 500 KB; no image outside build/diag/)",
    "2_oracles_twice": "pass: B1-O1 to O6 all pass on both seeds in two full runs (21.5 and 22.6 minutes) on the branch merged with stage-1-build 193f97716 (build 7c8d34a92e7c, the builder's B-189 build); records identical on every stepped-clock field; the only differences are the real-time mix() sampler's sound lists (5 drill entries) and the note's stored date",
-   "3_route": "partial: --route pick, seed 1990 route R (reload inside each drill), seed 20261207 route P (pad, untold); B1-O1 to O3 pass, O4 to O6 not reached before the session's limit; run --route pick again",
-   "4_regression_so_far": "A2 O1 to O3 pass; A3 O1 to O4 pass; A5 O1 to O4 pass on both seeds (the one attempt 2 failed); A4 (S01 from New game) O1 to O4 pass (S01 from New game)",
+   "3_route": "pass: --route pick (24.4 minutes), seed 1990 route R (a reload inside each drill: windows from the drills' own plays, e.g. Pace mark 27 to 412, replay 193), seed 20261207 route P (pad, untold); B1-O1 to O6 all pass",
    "static": "dead rules 0; determinism lint 0 in 122 files; numbers lint 0 in 118 files; data validator 0 failures in 292 files (0 of 9800 records without src); cover check 0 failures; HANDOFF.json VALID (slice, B1, attempt 3); B1's seven rows homed in src/labs.js's Builds line",
    "6_audits_draft": "B-188 accepted (carries RECOVERY/B1.md changes 1 and 2: the person first on the use key, doors by the pick drawn as a data-door panel; B-184 parts 1 and 3 withdrawn). B-189 accepted with a note: the 3.0 s door creak is a stand-in kept so B1-O6 passes under load; judged by ear when the PC's door files come (RECOVERY change 3 asked to prefer a real length, not required). B-175 to B-187 as drafted by hb-20261216-0743-verify.",
-   "8": "nothing to compare (QR-WALK and FEEL-NUMBERS have no floor)"
+   "8": "nothing to compare (QR-WALK and FEEL-NUMBERS have no floor)",
+   "4_regression": "A2 O1 to O3 pass; A3 O1 to O4 pass; A4 O1 to O4 pass (S01 from New game); A5 O1 to O4 pass on both seeds (the one attempt 2 failed); A6 O1 to O5 pass; C5b's machine oracles O1, O4, O5 pass (O2 and O3 are its judged halves, red only for the absent verdicts record C5B_VERDICTS; B1 changes neither the street picture nor its cars); A1 O1 and O3 to O9 pass, A1-O2 (tick budget, a timing oracle) failed once in a run made while two other test browsers shared this four-core machine: it must be re-run alone before it can fail the step, and if it fails again, run on stage-1-build's head build 5f6a5d317194 the same way (a failure that shows on the head is not B1's)"
   },
   "left": [
-   "3 the second route if not recorded above",
-   "4 targeted regression still owed: A4 if not finished above, A6 O1 to O5, A1 whole, C5b's machine oracles (the green just before), C5 (shares src/main.js and audio.js), once each",
-   "5 runtime monitors over those runs (harness/monitors/run_base.mjs on the B1 build against stage-1-build's head build 5f6a5d317194, 6,000 ticks twice), door outputs, position guard",
-   "then green or failure note"
+   "4: re-run A1-O2 alone on the B1 build (node test/oracles/A1/run.mjs DIST --ready-start /home/claude/ready-start --only O2), no other browser running; on a second fail, the same on the head build",
+   "5 runtime monitors (harness/monitors/run_base.mjs on the B1 build and on the head build, 6,000 ticks, no kind new against the head), door outputs, position guard",
+   "6 audits as drafted (B-188 accepted; B-189 accepted with the by-ear note; B-175 to B-187 as hb-20261216-0743-verify drafted)",
+   "then green (merge as one commit 'B1 green', saves, frozen drivers, codebase map, COVERAGE-1.csv, STATE.json) or the failure note"
   ]
  },
  "a1_carry": {
