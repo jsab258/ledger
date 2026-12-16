@@ -497,6 +497,16 @@ def restore_session(jid, d):
     return sid if os.path.exists(os.path.join(session_dir(jid), sid + ".jsonl")) else None
 
 
+def why_no(home):
+    """The session's own note of why Saltline's source could not be fetched (LANE.md step 3), one line, for the row."""
+    f = os.path.join(home, "saltline", "why.txt")
+    try:
+        w = " ".join(open(f, errors="replace").read().split())[:200]
+    except OSError:
+        return " (no reason written)"
+    return " (%s)" % w if w else " (no reason written)"
+
+
 def size_words(n):
     return "%g MB" % (n / 1_000_000.0)
 
@@ -1173,7 +1183,7 @@ def end(a):
     sl = os.path.join(HOME, "saltline", "saltline.html")
     sl_ok = os.path.exists(sl) and os.path.getsize(sl) > 500000  # the real page is about 1.4 MB; a summary is a few KB
     rows.append("ready-made start %s, Saltline's source %s" % (have(os.path.join(HOME, "ready-start", "art", "people.jpg")),
-                                                              ("yes (%d KB)" % (os.path.getsize(sl) // 1024)) if sl_ok else "NO"))
+                                                              ("yes (%d KB)" % (os.path.getsize(sl) // 1024)) if sl_ok else "NO" + why_no(HOME)))
     say("row: %s-lane Lane row. Flash lane %s: %s. DeepSeek this firing US$%.2f; about US$%.2f of his credit left. "
         "Models: DeepSeek V4.1 Flash (workers), the session's own Claude model (runner, critiques, judges)." % (
             stamp, run["run"], "; ".join(rows) or "nothing ran", total, left))
