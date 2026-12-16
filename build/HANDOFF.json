@@ -134,5 +134,16 @@
     ]
   },
   "next_action": "Verify B1 attempt 3 on build 7c8d34a92e7c (no game change since slice 1). Run by the builder on it: B1 O1 to O6 on both seeds and on the second route, A6, A5, C5b O1 and O3 to O6, C5 O1 to O3, O5 to O7 and A1-O10 (working_note.tests_ran). Left for check 4: C5-O4 and O8, and A2-O3 in a full checkout.",
-  "faults": []
+  "faults": [
+    {
+      "path": "build/diag/B1-a1-doors-stair-hall.jpg",
+      "reason": "outside the builder own paths (read-only guard, slice 2)",
+      "restored_from": "05043e23eabe0542f83d771c416a664b47841796"
+    },
+    {
+      "path": "build/diag/B1-a2-A5-sheila-choice.jpg",
+      "reason": "outside the builder own paths (read-only guard, slice 2)",
+      "restored_from": "05043e23eabe0542f83d771c416a664b47841796"
+    }
+  ]
 }
