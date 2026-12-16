@@ -60,6 +60,7 @@ export const MATERIALS = {
   medkit_red: { map: 'grunge', tint: [0.85, 0.1, 0.08], emissive: [1.0, 0.12, 0.08], emissiveStrength: 0.9, roughMul: 0.8, metalMul: 0.0, normalStrength: 0.4 },
   ammo_olive: { map: 'metal_panel_dark', tint: [0.70, 0.8, 0.5], roughMul: 1.1, metalMul: 0.3, normalStrength: 0.8 },
   casing: { map: 'grunge', tint: [0.85, 0.62, 0.28], roughMul: 0.45, metalMul: 0.8, normalStrength: 0.2, noShadow: true, noCull: true },
+  steam: { map: 'grunge', tint: [0.62, 0.66, 0.7], roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, opacity: 0.30, blend: 'alpha', aoAffectsAlpha: true, noCull: true, noShadow: true },
   smoke: { map: 'grunge', tint: [0.32, 0.32, 0.33], roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, opacity: 0.42, blend: 'alpha', aoAffectsAlpha: true, noCull: true, noShadow: true },
   tracer: { map: 'grunge', tint: [1.0, 0.8, 0.5], emissive: [1.0, 0.72, 0.35], emissiveStrength: 12.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   drone_shot: { map: 'grunge', tint: [1.0, 0.3, 0.2], emissive: [1.0, 0.2, 0.1], emissiveStrength: 10.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },

@@ -16,6 +16,7 @@ export class Effects {
     this.maxParticles = 600;
     this.time = 0;
     this.dustAcc = 0;
+    this.steamAcc = 0;
   }
 
   // Floating dust motes inside a light shaft (frustum from top rect to a wider bottom rect).
@@ -29,6 +30,20 @@ export class Effects {
       type: 'dust', pos, vel: [rand(-0.05, 0.05), rand(-0.03, 0.02), rand(-0.05, 0.05)],
       life: rand(4, 9), maxLife: 9, size: rand(0.008, 0.02), grav: -0.004, drag: 0.3, phase: rand(0, 6.28),
     });
+  }
+
+  // Continuous steam jet leaking beside the pump plinth.
+  ambientSteam(dt) {
+    this.steamAcc += dt * 13;
+    while (this.steamAcc >= 1) {
+      this.steamAcc -= 1;
+      if (this.particles.length >= this.maxParticles) return;
+      const pos = [-3.35 + rand(-0.04, 0.04), 0.08 + rand(0, 0.05), -12.05 + rand(-0.04, 0.04)];
+      this.particles.push({
+        type: 'steam', pos, vel: [rand(-0.35, 0.35), rand(1.3, 2.3), rand(-0.35, 0.35)],
+        life: rand(1.5, 2.6), maxLife: 2.6, size: rand(0.045, 0.08), grav: -0.3, drag: 1.15, grow: 2.4, rot: rand(0, 6.28),
+      });
+    }
   }
 
   ambientDust(shafts, dt) {
@@ -208,6 +223,9 @@ export class Effects {
         billboard(getB('smoke'), p.pos, right, up, p.size, p.rot || 0, alpha, 1);
       } else if (p.type === 'casing') {
         billboard(getB('casing'), p.pos, right, up, p.size, p.settled ? p.spin0 : p.spin0 + this.time * 19, 1, 1);
+      } else if (p.type === 'steam') {
+        const env = Math.min(1, k * 2.5) * Math.min(1, (1 - k) * 3.0);
+        billboard(getB('steam'), p.pos, right, up, p.size, p.rot || 0, env * 0.85, 1);
       } else if (p.type === 'dust') {
         const env = Math.sin(Math.min(1, k) * Math.PI);
         const tw = 0.55 + 0.45 * Math.sin(this.time * 1.8 + p.phase);

@@ -23,9 +23,12 @@ export class AudioEngine {
     this.started = true;
     this.master = ctx.createGain();
     this.master.gain.value = 0.85;
+    this.muffle = ctx.createBiquadFilter();
+    this.muffle.type = 'lowpass'; this.muffle.frequency.value = 20000; this.muffle.Q.value = 0.4;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.knee.value = 20; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.2;
-    this.master.connect(comp);
+    this.master.connect(this.muffle);
+    this.muffle.connect(comp);
     comp.connect(ctx.destination);
 
     // reverb bus
@@ -47,6 +50,15 @@ export class AudioEngine {
   }
 
   resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+
+  setMuffle(amount) {
+    if (!this.ready || !this.muffle) return;
+    const f = 20000 * Math.pow(0.055, Math.max(0, Math.min(1, amount)));
+    if (Math.abs(f - (this._muffleF || 20000)) > 15) {
+      this._muffleF = f;
+      this.muffle.frequency.setTargetAtTime(f, this.ctx.currentTime, 0.12);
+    }
+  }
 
   makeImpulse(seconds, decay) {
     const ctx = this.ctx;

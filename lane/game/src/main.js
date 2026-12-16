@@ -92,9 +92,12 @@ function startPlaying() {
 }
 
 function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  const w = Math.max(320, Math.floor(window.innerWidth * dpr));
-  const h = Math.max(200, Math.floor(window.innerHeight * dpr));
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+  let w = Math.max(320, Math.floor(window.innerWidth * dpr));
+  let h = Math.max(200, Math.floor(window.innerHeight * dpr));
+  // cap the internal render resolution at 1920 x 1080 worth of pixels
+  const maxPixels = 1920 * 1080;
+  if (w * h > maxPixels) { const k = Math.sqrt(maxPixels / (w * h)); w = Math.floor(w * k); h = Math.floor(h * k); }
   if (renderer) renderer.resize(w, h);
 }
 
@@ -186,6 +189,7 @@ function frame(now) {
   enemies.update(dt, state.time);
   pickups.update(dt, state.time);
   effects.ambientDust(level.shafts, dt);
+  effects.ambientSteam(dt);
   effects.update(dt);
 
   // audio listener & drone hum bed
@@ -193,6 +197,8 @@ function frame(now) {
     audio.setListener(player.eye, player.forward);
     const alerted = enemies.list.reduce((n, e) => n + (e.alive && e.state === 'chase' ? 1 : 0), 0);
     audio.setDroneHum(alerted / 4);
+    // muffle the mix when badly hurt or dead
+    audio.setMuffle(player.dead ? 1 : (player.health < 35 ? ((35 - player.health) / 35) * 0.8 : 0));
   }
 
   // low-health heartbeat and desaturation
