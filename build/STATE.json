@@ -700,8 +700,8 @@
    "mark": "first, Fable",
    "status": "red",
    "attempts": 2,
-   "slices": 1,
-   "slices_left": 3,
+   "slices": 2,
+   "slices_left": 2,
    "builder_minutes": 190,
    "need": 6,
    "builder": "fable",
@@ -4137,6 +4137,26 @@
     }
    ],
    "console_errors": "none found (the earlier session's console is not reachable from here)"
+  },
+  {
+   "run": "hb-20261216-0343-build",
+   "role": "build",
+   "step": "B1",
+   "claimed": "2026-12-16T02:43:54+00:00",
+   "lease": "expired (claimed 03:43, 119 minutes before; last refreshed 04:00:28 UTC)",
+   "found": "2026-12-16T05:43+01:00",
+   "by": "hb-20261216-0542-build",
+   "checkpoints_since_handoff": [
+    {
+     "commit": "ca620fcdc",
+     "at": "2026-12-16T00:55:10+00:00",
+     "files": [
+      "build/DECISIONS.md"
+     ],
+     "note": "from hb-20261216-0144-build; none from hb-20261216-0343-build"
+    }
+   ],
+   "console_errors": "none found (the earlier session's console is not reachable from here); second unclean stop in a row on B1, both with the last lease refresh about 17 minutes after the claim and no checkpoint of their own"
   }
  ],
  "blocks_cleared": [
