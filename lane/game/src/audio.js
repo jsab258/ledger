@@ -300,6 +300,12 @@ export class AudioEngine {
     this.tone({ type: 'sine', f0: 90 + Math.random() * 20, f1: 50, dur: 0.08, gain: 0.14 * v, attack: 0.002, wet: 0.05 });
   }
 
+  heartbeat(strength = 1) {
+    if (!this.ready) return;
+    this.tone({ type: 'sine', f0: 64, f1: 40, dur: 0.16, gain: 0.26 * strength, attack: 0.01, wet: 0.05 });
+    this.tone({ type: 'sine', f0: 54, f1: 34, dur: 0.14, gain: 0.19 * strength, when: 0.21, attack: 0.01, wet: 0.05 });
+  }
+
   playerHurt() {
     this.tone({ type: 'sine', f0: 130, f1: 55, dur: 0.2, gain: 0.4, attack: 0.002, wet: 0.1 });
     this.noiseBurst({ type: 'bandpass', freq: 700, q: 0.8, dur: 0.15, gain: 0.25, attack: 0.002, wet: 0.15 });

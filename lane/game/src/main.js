@@ -22,6 +22,7 @@ const state = {
   keys: new Set(),
   reloadQueued: false,
   flashlight: true,
+  heartbeatT: 0,
 };
 
 let renderer, level, player, effects, weapon, enemies, audio;
@@ -191,6 +192,16 @@ function frame(now) {
     audio.setDroneHum(alerted / 4);
   }
 
+  // low-health heartbeat and desaturation
+  if (active && !player.dead && player.health < 35) {
+    state.heartbeatT -= dt;
+    if (state.heartbeatT <= 0) {
+      const k = 1 - player.health / 35;
+      if (audio) audio.heartbeat(0.55 + k * 0.45);
+      state.heartbeatT = 0.55 + (1 - k) * 0.55;
+    }
+  } else state.heartbeatT = 0;
+
   // game flow transitions
   if (gameState === 'playing' && !state.forceActive) {
     if (player.dead) {
@@ -217,7 +228,7 @@ function frame(now) {
   }
 
   renderer.damageFlash = clamp(player.hurtFlash * 0.9, 0, 1);
-  renderer.desaturate = player.dead ? 0.85 : 0;
+  renderer.desaturate = player.dead ? 0.85 : (player.health < 35 ? ((35 - player.health) / 35) * 0.35 : 0);
 
   renderer.beginDynamic();
   weapon.build(player.camera, renderer);

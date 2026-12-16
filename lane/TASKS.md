@@ -22,7 +22,7 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 15. [x] Commit, 10 fresh frames, NOTES.md, HANDOFF.md. — done.
 
 ## Next slice (after resume)
-16. [ ] Verify audio by reading the sound path once more; add low-health heartbeat / muffling if time.
+16. [x] Low-health heartbeat + desaturation added; audio context verified running in flow test. Muffling still open.
 17. [x] Wall signage (hand-coded 5x7 stencil font), wainscot alignment fix, dust motes in shafts. Check: frames 03/05/07 show signs, wainscot band, dust specks. Shell casings, explosion debris and gloved hands added later in the slice; SSAO still open.
 18. [ ] Extend tests into `lane/tools/` (move combat + flow scripts there); tune balance with a scripted play-through.
 19. [ ] Performance sanity: shadow map size / bloom cost; check light count and dynamic mesh churn on real GPU assumptions.
