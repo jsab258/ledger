@@ -777,11 +777,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 3,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 72.3,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 133.0,
    "need": 10,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -793,17 +793,17 @@
     "note": "Opened ahead of the build by the opening job (cse_018cXTcGcLKsR62wVmpL9HAc, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B2)."
    },
    "attempt_builder": {
-    "attempt": 2,
-    "builder": "flash",
-    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.02 + one slice US$0.42 within the cap US$15"
+    "attempt": 3,
+    "builder": "opus",
+    "why": "third attempt on Opus after 2 failed Flash attempts (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); Fable reading 75% at 2026-12-16T20:13+01:00"
    },
    "last_slice": {
-    "run": "hb-20261216-1654-build",
+    "run": "hb-20261216-2143-build",
     "n": 1,
-    "attempt": 1,
-    "status": "ready to verify",
-    "checkpoint": "e96cab186",
-    "note": "the cab in the Labs' Driving yard on the study's physics and chase camera, drawn by the parked cars' code (build 4e6ad00635ae); B-190, B-191 (an optional saved field in save version 5); the builder reports O1 to O7 run on both seeds and routes P and R, with O5 and O6's judged halves owed"
+    "attempt": 3,
+    "status": "paused",
+    "checkpoint": "28db07876",
+    "note": "attempt 2's passing work rebuilt from 199a5d1a6; Frank seated on the right at the drawn wheel (B-194, seat in data/vehicles.json firm_fleet.driver_seat), yard steering mirrored the right way (B-195), shins folded at the wheel (B-196), yard reset runs the yard's start (B-197); builder reports B2 O1 to O4 and O7 twice on both seeds, routes P and R, A3, A5, C5b machine oracles pass; owed: A1 O2, A2, A4 rest, A4a, A6, C5, B1 O1 to O6, then O5 and O6 judged halves"
    }
   },
   {
@@ -4208,6 +4208,44 @@
    },
    "session_ms": "not reported",
    "note": "went on from the in-hand entry of B2's attempt 2 verification. The blind judge answered this time, so the pictures were judged blind (this session had started B2's builder). First judgement: floor pass, frame 1 of both sets not the labelled corner; tests showed a set's first capture is the game's camera whatever view is set (a warm-up view did not help; swapping the first two views moved the fault with the slot), so O5 was amended with an audit line (the start frame is the game's camera). Second judgement on the amended O5: floor pass, corners right, but Frank in the left seat in 10 of 12 frames: O5 fails. I agree with it from the pictures; I had missed the seat in attempt 1 when judging myself. Failure note 9324e5db2; escalation done: build/RECOVERY/B2.md, restore commit 776dafe06, status red, attempts 3, slices_left 4. O6's judged half not reached. Fourth role of this session. Model: Claude Opus 5.5; blind judge claude-opus-5-5."
+  },
+  {
+   "run": "hb-20261216-2143-build",
+   "role": "build",
+   "step": "B2",
+   "start": "2026-12-16T21:43+01:00",
+   "end": "2026-12-16T22:46+01:00",
+   "minutes": 63,
+   "status": "paused",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "third attempt on Opus after 2 failed Flash attempts (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); Fable reading 75% at 2026-12-16T20:13+01:00",
+   "checkpoint": "28db07876",
+   "builder_tokens": 381344,
+   "builder_ms": 3641502,
+   "builder_tokens_split": {
+    "fresh_input": 422,
+    "cache_read": 54804789,
+    "cache_write": 379634,
+    "output": 153869
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 69,
+     "cache_read": 2919597,
+     "cache_write": 76827,
+     "output": 15342
+    },
+    "total": 3011835,
+    "messages": 35,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/03df6963-a7b0-5f25-b933-2bed7961f465.jsonl"
+   },
+   "session_ms": "not reported",
+   "guards": "read-only guard over the builder's own commits (from the pre-slice merge 78874c8d9) clean; over the merge-base the only flags are six files in build/diag/B2 the verifier of attempts 1 and 2 committed, not the builder's, left in place; commit guard clean; HANDOFF.json valid",
+   "note": "first slice of B2's third and last attempt, builder Claude Opus 5.5 at maximum effort (subagent), 61 minutes, 240 tool calls, returned paused with a valid hand-off. Seat fault mended and checked by eye on O5's frames on both seeds; part of check 4's regression owed to the next slice. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4929,7 +4967,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-16T18:14+01:00",
+   "at": "2026-12-16T20:13+01:00",
    "percent": 75
   }
  },
