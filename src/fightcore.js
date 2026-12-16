@@ -277,7 +277,10 @@ function resolveFrankHit(c, action, t) {
     if (!m.active) startManFighting(c, t);
     if (m.hurt >= T.down_harm && !m.down && !m.ko && !m.out) startManDown(c, t);
   }
-  if (c.ladder.on) c.cue = c.scene.behind ? c.cue : 'Blow landed. The man is fighting back.';
+  if (c.ladder.on) {
+    c.ladder.on = false;
+    c.cue = c.scene.behind ? c.cue : 'Blow landed. The man is fighting back.';
+  }
   endFrankBlow(c, action, t, true);
   if (RULES) void t0;
 }
@@ -435,8 +438,11 @@ export function coreKey(code) {
   const f = c.f;
   if (code === 'KeyQ') return frontUp(c);
   if (code === 'KeyR') {
-    if (c.ladder.on) climbLadder(c);
-    return true;
+    if (c.ladder.on && c.ladder.rung < 4) {
+      climbLadder(c);
+      return true;
+    }
+    return false; // outside the climb R is the lab's Reset (6.11.1)
   }
   if (code === 'KeyX') return true;
   if (code === 'KeyF') return grabKey(c);

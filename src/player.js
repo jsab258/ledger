@@ -309,6 +309,7 @@ export const unlock = () => {
 export function onKey(code) {
   if (G.story.phase !== 'play' || ui.shot) return; // nothing is his to do while the ferry comes in (Escape there ends the shot: main.js)
   if (uiKey(code)) return;
+  if (coreActive() && coreKey(code)) return; // B4: the fight core takes its verb book keys and mouse
   if (ui.hooks.labKey && ui.hooks.labKey(code)) return;
   if (code === 'KeyH') {
     cam.yaw = G.tom.ang;
@@ -330,7 +331,6 @@ export function onKey(code) {
   }
   if (G.paused) return;
   if (gameKey(code)) return; // the whole game's systems may take a key first (game/core.js)
-  if (coreActive() && coreKey(code)) return; // B4: the fight core takes its verb book keys and mouse
   // the hands-on run's fault: E moves a talk on and E goes through a door, so the press that ended a talk at a
   // doorway took him in and out. The use key rests for a moment after a written scene ends.
   if (code === 'KeyE' && ui.sceneEndedAt != null && G.played - ui.sceneEndedAt >= 0 && G.played - ui.sceneEndedAt < RULES.game.feel.useKeyRestsAfterASceneRealSeconds) return;
