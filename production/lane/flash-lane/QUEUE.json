@@ -1761,7 +1761,8 @@
     "lane"
    ],
    "max_slices": 6,
-   "check": true
+   "check": true,
+   "hold": "advisor, 16 Dec 19:00: SB4's last check (SB4-C3) is PARTLY and escalated, so B4 goes the build's own route and SB5 must build on the build's B4 (stage-1-wip/B4), not on SB4 or the parked look; re-based and released when B4 is ready to verify"
   },
   {
    "id": "SB6",
