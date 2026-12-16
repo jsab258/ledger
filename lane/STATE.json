@@ -1,6 +1,6 @@
 {
  "id": "SB2",
- "slices": 1,
+ "slices": 0,
  "status": "continue",
  "runs": [
   {
@@ -8,13 +8,15 @@
    "slice": 1,
    "exit": "still running at the end",
    "minutes": 0.2,
-   "dollars": 0.02,
+   "dollars": 0,
    "tokens": "not reported",
    "window": null,
    "status": "continue",
-   "note": "no lane/HANDOFF.md"
+   "note": "no lane/HANDOFF.md",
+   "void": "not Flash's doing: the night of 15 to 16 Dec, when the lane runner was held on a page read that waited for an approval nobody could give (advisor investigation production/lane/advisor/postmortems/2026-12-16-LOST-NIGHT.md); nothing kept, so the slice is given back and its booked dollars (an estimate by wall clock, tokens not reported) are not Flash's cost",
+   "void_dollars_estimate": 0.02
   }
  ],
- "minutes": 0.2,
- "dollars": 0.02
+ "minutes": 0,
+ "dollars": 0.0
 }
