@@ -408,8 +408,6 @@ def start_script(q, workers, claim):
         need = [("late", "late")]
         if job.get("browser"):
             need.append((os.path.join(HOME, "ready-start", "art", "people.jpg"), "noready"))
-        if job.get("saltline_source"):
-            need.append((os.path.join(HOME, "saltline", "saltline.html"), "nosaltline"))
         if need:
             # the source must be the real page (about 1.4 MB), never a few KB of summary written in its place
             test = " elif ".join(('[ "$SECS" -lt 300 ]' if why == "late" else
@@ -717,23 +715,8 @@ def begin(a):
         for k in range(int(job.get("judges", 2))):
             say("judge: %s judge %d brief %s/BRIEF.md frames %s/FRAMES view sets in the order %s write %s/lane/judge-%d.md" % (
                 job["id"], k + 1, jd, jd, ", ".join(order[k % 2]), d, k + 1))
-    slp = os.path.join(HOME, "saltline", "saltline.html")
-    if any(j.get("saltline_source") or j.get("saltline_wanted") for j in workers) and not (os.path.exists(slp) and os.path.getsize(slp) > 500000):
-        # the Artifact tool saves Saltline's raw page under the session's tool results even when its summary says
-        # "no code" (12 Dec 09:15: the runner trusted the summary); take the saved page if this session read it already
-        import glob
-        saved = [f for pat in ("/root/.claude/projects/*/tool-results/artifact-0bf14e33-*.html",  # and one level down:
-                               "/root/.claude/projects/*/*/tool-results/artifact-0bf14e33-*.html",  # a session's own folder
-                               os.path.expanduser("~/.claude/projects/*/tool-results/artifact-0bf14e33-*.html"),
-                               os.path.expanduser("~/.claude/projects/*/*/tool-results/artifact-0bf14e33-*.html"))
-                 for f in glob.glob(pat) if os.path.getsize(f) > 500000]
-        if saved:
-            os.makedirs(os.path.dirname(slp), exist_ok=True)
-            shutil.copy(max(saved, key=os.path.getsize), slp)
-            say("saltline: saved page found and copied (%d KB)" % (os.path.getsize(slp) // 1024))
-        else:
-            say("saltline: needed (do the Artifact read; its header line says 'raw HTML saved to PATH': copy that file to %s. "
-                "The summary under the header says no code is included; that is wrong, the code is in the saved file)" % slp)
+    # Saltline's page is never read by the lane (advisor, 16 Dec 2026): the read of a page outside the organisation was held for an
+    # approval nobody could give on the night of 15 to 16 Dec and stalled every round; workers learn from the written notes.
     if browser and not os.path.isdir(os.path.join(HOME, "ready-start")):
         say("ready-start: needed")
     if workers:

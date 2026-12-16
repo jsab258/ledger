@@ -1,13 +1,13 @@
 # SC6: the look's follow-up, C6's wet streets and rain finished on the new look
 
-Why: on 15 Dec one Fable session rebuilt the prototype's whole look in the game (LOOK-1, then passes LOOK-1b and LOOK-1c). Jafar chose (22:10) to take it into the build and to give what it left to this follow-up, judged view by view against F01 (the target page). You are the builder, on the same terms as the build's own Flash builder for a look step (the same model, effort, thinking and inputs, Saltline's source included).
+Why: on 15 Dec one Fable session rebuilt the prototype's whole look in the game (LOOK-1, then passes LOOK-1b and LOOK-1c). Jafar chose (22:10) to take it into the build and to give what it left to this follow-up, judged view by view against F01 (the target page). You are the builder, on the same terms as the build's own Flash builder for a look step (the same model, effort, thinking and inputs; from 16 Dec no builder, Fable included, reads Saltline's page itself: every builder learns it from the two written notes on it).
 
 Your copy starts from lane-base/look-b1 (the new look, with B1's Labs menu in progress).
 
 ## Read first
 
 1. production/lane/blueprint/look/LOOK-1/HANDOFF.md (what the look is, by file and function, and the three passes).
-2. production/lane/blueprint/look/LOOK-RECIPE.md and F01's source and frames (production/lane/blueprint/look/F01-fable-quay-street/, production/previews/look-F01/); Saltline's source at /home/claude/saltline/saltline.html (someone else's page: learn its methods, never copy its code).
+2. production/lane/blueprint/look/LOOK-RECIPE.md and F01's source and frames (production/lane/blueprint/look/F01-fable-quay-street/, production/previews/look-F01/); production/lane/blueprint/look/SALTLINE-LOOK-NOTE-2026-12-01.md and SALTLINE-CODE-NOTE-2026-12-01.md and SALTLINE-SCENE-NOTE-2026-12-12.md (how Saltline made its wet port look good, technique by technique, with its numbers).
 3. build/briefs/build.md (the builder's part); production/lane/build-plan/STAGE-1-PROMPT.md heading 0, 3, 4 and C6's block in heading 5; test/oracles/C6/README.md.
 4. The look's check: `git checkout origin/lane-2026-11 -- production/lane/replays/LOOK-1`, then CHECK.md there and its check8 pictures.
 
