@@ -1,8 +1,8 @@
 {
- "run": "hb-20261216-0641-build",
- "role": "build",
- "step": "B1",
- "claimed": "2026-12-16T05:40:42+00:00",
- "refreshed": "2026-12-16T06:32:32+00:00",
- "state": "stopped"
+ "run": "advisor-20261216-0732-salt",
+ "role": "advisor",
+ "step": "B1-salt-fix",
+ "claimed": "2026-12-16T06:32:40+00:00",
+ "refreshed": "2026-12-16T06:32:40+00:00",
+ "state": "claimed"
 }
