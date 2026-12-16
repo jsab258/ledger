@@ -2,7 +2,19 @@
  "id": "SB2",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261216-0042",
+   "slice": 1,
+   "exit": "still running at the end",
+   "minutes": 0.2,
+   "dollars": 0.02,
+   "tokens": "not reported",
+   "window": null,
+   "status": "continue",
+   "note": "no lane/HANDOFF.md"
+  }
+ ],
  "minutes": 0.2,
  "dollars": 0.02
 }
