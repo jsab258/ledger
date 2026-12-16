@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261216-2143-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-16T22:29+01:00",
+ "written": "2026-12-16T22:45+01:00",
  "status": "paused",
  "what_changed": [
   "Rebuilt attempt 2's passing work file by file from 199a5d1a6 (no stage-1-build change touched those files since): the cab as G.car on the study's Vehicle at 1/120 s; the study's ChaseCam made once in src/cabcam.js; the cab drawn by the parked cars' carBody (parkedcars.js buildCab, one car code); G.car.qr optional in save version 5 (B-191); the yard as drawn hardstanding on land with map-frame collision (B-192); no 'complete' bar for an empty-goal drill (B-193); the installed door's frames-call refusals; the driver test/drivers/lab-driving/cab.mjs. data/labs.json carries attempt 2's content in the file's own formatting.",
@@ -95,14 +95,14 @@
  ],
  "minutes": 70,
  "faults": [],
- "next_action": "Finish check 4's regression on the final build dbcf9c758fbb (branch head; rebuild with node build.mjs --out DIR and the ready-made start), each run alone or two at a time: C5b (running: O1 and O4 passed so far); A1's O2 (alone on a quiet machine: its tick budget is real time); A2 (O3 needs the full checkout); A4; A4a; C5's machine oracles; B1 O1 to O6 (about 25 minutes). Already passed on it: B2 O1 to O7 twice on both seeds (O5 and O6 judged halves owed), routes P and R on both seeds, A3 O1 to O4. If they pass, hand off ready to verify: nothing else of B2 is known to be open. If one fails, mend it here; B-194 to B-197 name this slice's changes. O5's frames are worth a look at verification: from the front-left corner, parallax puts his head nearer the windscreen's middle than the wheel, as it does for any driver sat 0.6 m behind the wheel; from the rear and the front-right corner he is plainly in the right-hand seat.",
+ "next_action": "Finish check 4's regression on the final build dbcf9c758fbb (branch head; rebuild with node build.mjs --out DIR and the ready-made start), each run alone or two at a time: A4 (unfinished here: O1 passed, O2 onward still running at 22:45); A6 (unfinished here: started 22:09 beside the B2 runs, still in O2 ten-minute runs at 22:45); A1's O2 (alone on a quiet machine: its tick budget is real time); A2 (O3 needs the full checkout); A4a; C5's machine oracles; B1 O1 to O6 (about 25 minutes). Already passed on it: B2 O1 to O7 twice on both seeds (O5 and O6 judged halves owed), routes P and R on both seeds, A3 O1 to O4, A5 O1 to O4, C5b O1, O4, O5 and O6, its machine oracles. If they pass, hand off ready to verify: nothing else of B2 is known to be open. If one fails, mend it here; B-194 to B-197 name this slice's changes. O5's frames are worth a look at verification: from the front-left corner, parallax puts his head nearer the windscreen's middle than the wheel, as it does for any driver sat 0.6 m behind the wheel; from the rear and the front-right corner he is plainly in the right-hand seat.",
  "working_note": {
   "built": [
    "The cab in the Labs' Driving yard (B-190 to B-193 kept): the study's Vehicle at 1/120 s as G.car, ChaseCam from src/qr/camera.js via src/cabcam.js, drawn by parkedcars.js buildCab on asphalt hardstanding at x -20..75, y 26..122, start x 23, y 42 heading north.",
    "Frank in the right-hand seat behind the drawn wheel (B-194), shins folded at the wheel (B-196); D steers right in the yard (B-195); Reset in the yard is the yard's start (B-197)."
   ],
   "next": [
-   "Run the rest of check 4 on build dbcf9c758fbb: C5b (running: O1 and O4 passed so far); A1's O2 (alone on a quiet machine: its tick budget is real time); A2 (O3 needs the full checkout); A4; A4a; C5's machine oracles; B1 O1 to O6 (about 25 minutes).",
+   "Run the rest of check 4 on build dbcf9c758fbb: A4 (unfinished here: O1 passed, O2 onward still running at 22:45); A6 (unfinished here: started 22:09 beside the B2 runs, still in O2 ten-minute runs at 22:45); A1's O2 (alone on a quiet machine: its tick budget is real time); A2 (O3 needs the full checkout); A4a; C5's machine oracles; B1 O1 to O6 (about 25 minutes).",
    "Then hand off ready to verify (O5's and O6's judged halves are the verifier's: the blind judge with QR-CAR's floor, and a fresh reviewer for O6).",
    "If the verifier's judge still faults the seat from the front-left corner, data/vehicles.json firm_fleet.driver_seat.forward_m moves him along the car (the study's driver's head is 0.57 m behind the wheel)."
   ],
@@ -141,8 +141,20 @@
     "result": "all pass or clean: numbers 0 over record in 118 files, determinism 0 in 122, dead rules 0, validator 0 failures in 292 files, cover 0 failures, 23 migration cases hold"
    },
    {
+    "test": "Regression A5 on the final build",
+    "result": "pass: O1 to O4"
+   },
+   {
     "test": "Regression C5b on the final build",
-    "result": "running: O1 and O4 passed so far"
+    "result": "pass: O1, O4, O5 and O6, its machine oracles"
+   },
+   {
+    "test": "Regression A6 on the final build",
+    "result": "unfinished here: started 22:09 beside the B2 runs, still in O2 ten-minute runs at 22:45"
+   },
+   {
+    "test": "Regression A4 on the final build",
+    "result": "unfinished here: O1 passed, O2 onward still running at 22:45"
    }
   ]
  }
