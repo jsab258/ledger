@@ -2,35 +2,17 @@
  "kind": "slice",
  "step": "B2",
  "attempt": 3,
- "slice": 1,
- "run": "hb-20261216-2143-build",
+ "slice": 2,
+ "run": "hb-20261216-2247-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-16T22:45+01:00",
+ "written": "2026-12-16T23:50+01:00",
  "status": "paused",
  "what_changed": [
-  "Rebuilt attempt 2's passing work file by file from 199a5d1a6 (no stage-1-build change touched those files since): the cab as G.car on the study's Vehicle at 1/120 s; the study's ChaseCam made once in src/cabcam.js; the cab drawn by the parked cars' carBody (parkedcars.js buildCab, one car code); G.car.qr optional in save version 5 (B-191); the yard as drawn hardstanding on land with map-frame collision (B-192); no 'complete' bar for an empty-goal drill (B-193); the installed door's frames-call refusals; the driver test/drivers/lab-driving/cab.mjs. data/labs.json carries attempt 2's content in the file's own formatting.",
-  "Frank sits in the right-hand driving seat (B-194): the seat is one data fact, data/vehicles.json firm_fleet.driver_seat (right_m 0.36, forward_m 0.02, from the study's own car), put on the car's right in the frame each branch draws in (src/render/sync.js; parkedcars.js driverSeat and cabSeat). Attempt 2's fault was the street's side offset mirrored with the place into the map's frame. The street branch keeps the same numbers on the car's right.",
-  "The yard's steering the right way round (B-195): the yard runs the study's car with the map's frame as its own, which is a mirror, so D turned the drawn cab left (attempt 2 too). In lab.drive the wheel is read the other way round (src/qr/cab.js stepCab, src/drive.js) and the camera's small lean follows (src/cabcam.js). The study's files are unchanged.",
-  "Frank's shins fold away at the wheel (B-196, src/render/rig.js): his driving pose reached below the cab's floor and his trousers showed under the sill from the corners (attempt 2's frames too). The study's own driver has no lower legs either.",
-  "Reset [R] / pad Y in the yard now runs the yard's own start (B-197, src/main.js resetLabDrill): before, it ran the walking lab's start, which put Frank on foot and dropped the yard's driving state."
+  "No game file changed in this slice: the branch head builds dbcf9c758fbb, slice 1's final build, and every run below is on it.",
+  "Check 4's regression on it, each run alone or two at a time, every run passing on both seeds: A4 O1 to O4, A6 O1 to O5, A4a O1, O2 and O4 with O3's machine half (judge owed), A2 O1 and O3, B1 O1 to O6, C5 O1, O2, O5 and O7 with O6's machine half (judge owed), and A1-O2 alone (logic 99.9th percentile 2.1 and 1.8 ms of 4, town step worst 0.8 and 1.3 ms of 2). Not run yet: C5 O3, O4 and O8's machine half, and A2-O2.",
+  "The sparse copy was widened for reading only (git sparse-checkout add ue-probe/perception-golden production/specs) so that A2-O3 could read the town's goldens and specs; nothing there was changed."
  ],
  "files_touched": [
-  "data/labs.json",
-  "data/schemas.json",
-  "data/vehicles.json",
-  "src/cabcam.js",
-  "src/drive.js",
-  "src/game/mapwalk.js",
-  "src/labs.js",
-  "src/main.js",
-  "src/qr/cab.js",
-  "src/render/maptown.js",
-  "src/render/parkedcars.js",
-  "src/render/rig.js",
-  "src/render/sync.js",
-  "src/saving.js",
-  "test/drivers/lab-driving/cab.mjs",
-  "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
  ],
@@ -93,17 +75,17 @@
   "B-196",
   "B-197"
  ],
- "minutes": 70,
+ "minutes": 66,
  "faults": [],
- "next_action": "Finish check 4's regression on the final build dbcf9c758fbb (branch head; rebuild with node build.mjs --out DIR and the ready-made start), each run alone or two at a time: A4 (unfinished here: O1 passed, O2 onward still running at 22:45); A6 (unfinished here: started 22:09 beside the B2 runs, still in O2 ten-minute runs at 22:45); A1's O2 (alone on a quiet machine: its tick budget is real time); A2 (O3 needs the full checkout); A4a; C5's machine oracles; B1 O1 to O6 (about 25 minutes). Already passed on it: B2 O1 to O7 twice on both seeds (O5 and O6 judged halves owed), routes P and R on both seeds, A3 O1 to O4, A5 O1 to O4, C5b O1, O4, O5 and O6, its machine oracles. If they pass, hand off ready to verify: nothing else of B2 is known to be open. If one fails, mend it here; B-194 to B-197 name this slice's changes. O5's frames are worth a look at verification: from the front-left corner, parallax puts his head nearer the windscreen's middle than the wheel, as it does for any driver sat 0.6 m behind the wheel; from the rear and the front-right corner he is plainly in the right-hand seat.",
+ "next_action": "Finish check 4's regression on build dbcf9c758fbb (the branch head; rebuild with node build.mjs --out DIR and the ready-made start), each run alone or two at a time: C5's three that walk S01 to Mickey's door, O3, O4 and O8's machine half (about 17, 23 and 17 minutes alone: run O3 and O4 together, then O8), and A2-O2, the live readers (long: every fired reader switched off over three game hours, two seeds; B2 added no listener in src/game/, only mapwalk.js's yard collision). Already passed on this build: B2 O1 to O7 twice on both seeds (O5's and O6's judged halves owed) and routes P and R; A3 O1 to O4; A4 O1 to O4; A4a O1, O2, O4 and O3's machine half (its judge owed); A5 O1 to O4; A6 O1 to O5; A2 O1 and O3; B1 O1 to O6; C5 O1, O2, O5, O7 and O6's machine half (its judge owed); C5b O1, O4, O5 and O6. If the rest pass, hand off ready to verify: nothing else of B2 is known to be open. If one fails, mend it within B2's paths with a decision line, then rerun B2 O1 to O7 on both seeds. O5's frames are worth a look at verification: from the front-left corner parallax puts his head nearer the windscreen's middle than the wheel; from the rear and the front-right corner he is plainly in the right-hand seat.",
  "working_note": {
   "built": [
    "The cab in the Labs' Driving yard (B-190 to B-193 kept): the study's Vehicle at 1/120 s as G.car, ChaseCam from src/qr/camera.js via src/cabcam.js, drawn by parkedcars.js buildCab on asphalt hardstanding at x -20..75, y 26..122, start x 23, y 42 heading north.",
    "Frank in the right-hand seat behind the drawn wheel (B-194), shins folded at the wheel (B-196); D steers right in the yard (B-195); Reset in the yard is the yard's start (B-197)."
   ],
   "next": [
-   "Run the rest of check 4 on build dbcf9c758fbb: A4 (unfinished here: O1 passed, O2 onward still running at 22:45); A6 (unfinished here: started 22:09 beside the B2 runs, still in O2 ten-minute runs at 22:45); A1's O2 (alone on a quiet machine: its tick budget is real time); A2 (O3 needs the full checkout); A4a; C5's machine oracles; B1 O1 to O6 (about 25 minutes).",
-   "Then hand off ready to verify (O5's and O6's judged halves are the verifier's: the blind judge with QR-CAR's floor, and a fresh reviewer for O6).",
+   "Run the rest of check 4 on build dbcf9c758fbb: C5 O3 and O4 together, then C5 O8 (its machine half); A2-O2 (long).",
+   "Then hand off ready to verify (O5's and O6's judged halves are the verifier's: the blind judge with QR-CAR's floor, and a fresh reviewer for O6; A4a-O3's and C5-O6's judges likewise).",
    "If the verifier's judge still faults the seat from the front-left corner, data/vehicles.json firm_fleet.driver_seat.forward_m moves him along the car (the study's driver's head is 0.57 m behind the wheel)."
   ],
   "files": [
@@ -149,12 +131,28 @@
     "result": "pass: O1, O4, O5 and O6, its machine oracles"
    },
    {
-    "test": "Regression A6 on the final build",
-    "result": "unfinished here: started 22:09 beside the B2 runs, still in O2 ten-minute runs at 22:45"
+    "test": "Regression A4 O1 to O4, both seeds (slice 2, final build)",
+    "result": "pass: control at 1,200 steps on the landing; the walk 8,310 steps, at most 1.008 m in 10, no wall, 2.17 m from Mickey's door with 'Go into Mickey's'; keys and pad answer by the 2nd step; the camera never in a wall or body (831 samples a seed)"
    },
    {
-    "test": "Regression A4 on the final build",
-    "result": "unfinished here: O1 passed, O2 onward still running at 22:45"
+    "test": "Regression A6 O1 to O5, both seeds (slice 2, final build)",
+    "result": "pass: the continued ten minutes read the unbroken run's record (60 readings; 245,665 and 245,696 characters); the version 4 save converts, version 3 is refused; first save version 5, 78,251 and 78,471 characters"
+   },
+   {
+    "test": "Regression B1 O1 to O6, both seeds, keys and route P pad (slice 2, final build, 17 minutes)",
+    "result": "pass: the Labs menu with its five labs; every drill by keys and pad; Reset; O4 13.947 m both runs; the note survives reload; six step names and door_creak_house heard on both seeds"
+   },
+   {
+    "test": "Regression A4a, both seeds; A2 O1 and O3 (slice 2, final build)",
+    "result": "A4a O1, O2, O4 pass; O3's machine half passes (six keyframes a seed, none blank, near-black at most 0.126), its judge owed (A4A_VERDICTS). A2-O1 DEAD RULES 0; A2-O3 the town's files unchanged and one-sim's checks all passed. A2-O2 not run"
+   },
+   {
+    "test": "Regression C5 O1, O2, O5, O7 and O6's machine half, both seeds (slice 2, final build)",
+    "result": "pass: O1 worst lift 0.00022 and 0.00023 over 19 pairs; O2 pin and grade from data; O5 period lettering; O7 nothing on 5.12.9's list in 196 files; O6 six frames a seed, near-black at most 0.126, judge owed (C5_VERDICTS). O3, O4 and O8 not run"
+   },
+   {
+    "test": "Regression A1-O2 alone on a quiet machine (slice 2, final build)",
+    "result": "pass: logic 99.9th percentile 2.1 and 1.8 ms of 4, town step worst 0.8 and 1.3 ms of 2, 6,000 ticks a seed"
    }
   ]
  }
