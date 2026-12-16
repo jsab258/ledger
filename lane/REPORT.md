@@ -64,7 +64,7 @@ O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seed
  data/labs.json                              |  207 +-
  lane/CRITIQUE.md                            |   26 +
  lane/HANDOFF.md                             |    9 +
- lane/REPORT.md                              |  102 +
+ lane/REPORT.md                              |  104 +
  lane/STATE.json                             |   73 +
  lane/TASKS.md                               |    8 +
  lane/sub-B4/b1-base.exit                    |    1 +
@@ -100,5 +100,5 @@ O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seed
  test/drivers/lab-fight/ladder.mjs           |   27 +
  test/drivers/lab-fight/lib.mjs              |   39 +
  test/drivers/lab-fight/one.mjs              |    5 +
- 42 files changed, 35186 insertions(+), 130 deletions(-)
+ 42 files changed, 35188 insertions(+), 130 deletions(-)
 ```
