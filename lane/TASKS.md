@@ -1,8 +1,9 @@
-# SB6 slice 3 tasks (B6 Sight and sound)
+# SB6 slice 4 tasks (fix round 1 on Claude's check)
 
-1. Read slice 2 hand-off, oracle README and OPENING; restore oracle copy for running. (done)
-2. Build the final dist to /home/claude/dist-SB6 and record its build id. CHECK: build 99462ba9a688, same as slice 2, exit 0. (done)
-3. Run O1 Light and dark route R on both seeds (two parallel workers with b6lib playDrill and judgeWhole). CHECK: PASS both seeds (seed 1990 steps 2666 mark 619 applied complete true 0 faults; seed 20261207 steps 2336 mark 1709 applied complete true 0 faults). (done)
-4. Run O6 machine half and judged frames on both seeds (b6lib playDrill lightdark keys + judgeCue, cue_judged frames left in scratch dirs). CHECK: machine PASS both seeds; frames kept at doorway, unlit street, lamp; judged half reports judge owed. (running)
-5. Run O3, O4 via run.mjs; O5, O7 and O1 keys from fresh key plays on the final build both seeds; O2 botRuns both seeds. CHECK: O2 PASS both seeds; O3 PASS both seeds (run.mjs); O4 PASS both seeds (run.mjs); O1 keys PASS; O5 PASS (4.5 dB, 4.3 dB vs want 4.5); O7 PASS. (done)
-6. Update lane/REPORT.md, build/HANDOFF.json, lane/HANDOFF.md, commit. (pending)
+1. MUST 1: src/main.js skip fx.light smoothing only for a stepped lab drill with light zones; re-run an earlier light-cue oracle. CHECK: done; C5-O2 PASS both seeds on final build 6893da502a9f.
+2. MUST 2: src/main.js noiseR gait from gaitAt(G.tom) (slow_walk when gait_slow_walk) so sound and reach agree. CHECK: done; gaitAt imported, node --check clean, O4/O5 PASS on final build.
+3. NOTEs 5 to 9: move danger margin 1.0 m and 120 s cap to data/labs.json stealth.bot; drop unused PERCEPTION port and perception constants; restore compact pad_check.buttons; delete duplicate lightCue line in look.js; clean hook.wet fallback (confirm lookWetRow export and u guard).
+4. NOTE 10: stand_hold checks the deck surface; record the route R window ruling ask in the hand-off; decision lines B-190 and B-191.
+5. Rebuild dist to /home/claude/dist-SB6; run node --check, data_validator, determinism_lint, numbers.mjs. CHECK: done; build 6893da502a9f, lints clean.
+6. Materialise B6 oracles and ue-probe, run all B6 oracles on both seeds twice where practical; re-run earlier light-cue/regression oracles. CHECK: done; O1 keys, O2, O3, O4, O5 solo, O6 machine, O7 PASS on final build; O6 judged owed; O1 routes P R not re-run this slice.
+7. Rewrite build/HANDOFF.json (model "DeepSeek V4.1 Flash (deepseek-flash)", honest test claims, tests_ran with lints), lane/REPORT.md (per-file change), lane/HANDOFF.md; commit. CHECK: handoff_check VALID; REPORT per-file added; diff stat refreshed in next commit.

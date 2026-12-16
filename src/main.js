@@ -120,7 +120,7 @@ import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrat
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
 import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
-import { LAB, labsMenuHTML, walkingLabHTML, stealthLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue, surfaceAt } from './labs.js';
+import { LAB, labsMenuHTML, walkingLabHTML, stealthLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue, surfaceAt, gaitAt } from './labs.js';
 import { labLightAt, noiseReach, sightReach, labBot } from './stealth.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
@@ -564,7 +564,7 @@ async function boot() {
           name: under ? u.row : mat.name || 'unnamed',
           kind: under ? u.wetKind : 'default',
           outdoor: under ? !!u.outdoor : true,
-          wetRow: under && u.wetRow ? [...u.wetRow] : Array.isArray(u.wetRow) ? [...u.wetRow] : lookWetRow(u.row || mat.name || 'default'),
+          wetRow: under ? (u.wetRow ? [...u.wetRow] : [0, 1, 0, 0]) : Array.isArray(u.wetRow) ? [...u.wetRow] : lookWetRow(u.row || mat.name || 'default'),
           wetness: under && u.outdoor && !fx.inside ? now.wetness : 0,
         });
       }
@@ -1861,9 +1861,9 @@ function logic(dt) {
         if (Array.isArray(lab.drill.surface_zones)) {
           const surf = surfaceAt(G.tom.x, G.tom.z, lab.wetZones, G.weather.wet, G.tom.space !== 'street', lab.drill);
           const hour = Math.floor(G.t / 60) % 24;
-          G.tom.noiseR = noiseReach({ act: 'footstep', surface: surf, gait: G.tom.slow ? 'slow_walk' : 'walk', crouch: false, hour, rain: G.weather.rain > 0 });
+          G.tom.noiseR = noiseReach({ act: 'footstep', surface: surf, gait: gaitAt(G.tom) === 'gait_slow_walk' ? 'slow_walk' : 'walk', crouch: false, hour, rain: G.weather.rain > 0 });
         }
-        if (stepped) fx.light = Math.min(1, Math.max(0, G.tom.light == null ? 1 : G.tom.light));
+        if (stepped && lz != null) fx.light = Math.min(1, Math.max(0, lz));
       }
       footsteps(dt);
       labStep(lab, G.tom, cam, dt, G.weather.wet);
@@ -2002,7 +2002,8 @@ function loop(now) {
       camera.updateProjectionMatrix();
     }
   }
-  if (!stepped) {
+  // A stepped lab drill with light zones sets fx.light exactly in logic(); everywhere else the corners smooth as before.
+  if (!(stepped && lab && lab.drill && Array.isArray(lab.drill.light_zones))) {
     const want =
       ph === 'play' && !G.tom.inCar ? Math.min(1, Math.max(0, G.tom.light == null ? 1 : G.tom.light)) : 0.8;
     fx.light += (want - fx.light) * Math.min(1, dt * 2.2);

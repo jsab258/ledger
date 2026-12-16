@@ -143,7 +143,7 @@ export function labStep(run, t, cam, dt, wetness) {
   } else if (g.kind === 'surface_walk_hold') {
     if (t.v > 0.2 && surfaceAt(t.x, t.z, run.wetZones, wetness, t.space !== 'street', run.drill) === g.surface && gaitAt(t) === g.gait) { g.t += dt; if (g.t >= g.seconds) ok = true; }
   } else if (g.kind === 'stand_hold') {
-    if (t.v < 0.2) { g.t += dt; if (g.t >= g.seconds) ok = true; }
+    if (t.v < 0.2 && (!g.surface || surfaceAt(t.x, t.z, run.wetZones, wetness, t.space !== 'street', run.drill) === g.surface)) { g.t += dt; if (g.t >= g.seconds) ok = true; }
   }
   run.prevAng = t.ang;
   if (ok) {

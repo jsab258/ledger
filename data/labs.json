@@ -39,86 +39,22 @@
   "title": "Pad button check",
   "hint": "Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout.",
   "buttons": [
-   {
-    "index": 0,
-    "glyph": "✕",
-    "name": "Cross"
-   },
-   {
-    "index": 1,
-    "glyph": "○",
-    "name": "Circle"
-   },
-   {
-    "index": 2,
-    "glyph": "□",
-    "name": "Square"
-   },
-   {
-    "index": 3,
-    "glyph": "△",
-    "name": "Triangle"
-   },
-   {
-    "index": 4,
-    "glyph": "L1",
-    "name": "L1"
-   },
-   {
-    "index": 5,
-    "glyph": "R1",
-    "name": "R1"
-   },
-   {
-    "index": 6,
-    "glyph": "L2",
-    "name": "L2"
-   },
-   {
-    "index": 7,
-    "glyph": "R2",
-    "name": "R2"
-   },
-   {
-    "index": 8,
-    "glyph": "CREATE",
-    "name": "Create"
-   },
-   {
-    "index": 9,
-    "glyph": "OPTIONS",
-    "name": "Options"
-   },
-   {
-    "index": 10,
-    "glyph": "L3",
-    "name": "L3"
-   },
-   {
-    "index": 11,
-    "glyph": "R3",
-    "name": "R3"
-   },
-   {
-    "index": 12,
-    "glyph": "▲",
-    "name": "D-pad up"
-   },
-   {
-    "index": 13,
-    "glyph": "▼",
-    "name": "D-pad down"
-   },
-   {
-    "index": 14,
-    "glyph": "◀",
-    "name": "D-pad left"
-   },
-   {
-    "index": 15,
-    "glyph": "▶",
-    "name": "D-pad right"
-   }
+   { "index": 0, "glyph": "✕", "name": "Cross" },
+   { "index": 1, "glyph": "○", "name": "Circle" },
+   { "index": 2, "glyph": "□", "name": "Square" },
+   { "index": 3, "glyph": "△", "name": "Triangle" },
+   { "index": 4, "glyph": "L1", "name": "L1" },
+   { "index": 5, "glyph": "R1", "name": "R1" },
+   { "index": 6, "glyph": "L2", "name": "L2" },
+   { "index": 7, "glyph": "R2", "name": "R2" },
+   { "index": 8, "glyph": "CREATE", "name": "Create" },
+   { "index": 9, "glyph": "OPTIONS", "name": "Options" },
+   { "index": 10, "glyph": "L3", "name": "L3" },
+   { "index": 11, "glyph": "R3", "name": "R3" },
+   { "index": 12, "glyph": "▲", "name": "D-pad up" },
+   { "index": 13, "glyph": "▼", "name": "D-pad down" },
+   { "index": 14, "glyph": "◀", "name": "D-pad left" },
+   { "index": 15, "glyph": "▶", "name": "D-pad right" }
   ],
   "src": "6.11.2 opening: the walking lab opens with the pad's button check, each button pressed lights its PlayStation glyph; 6.6 PS5 pad in the browser, read through the browser's standard gamepad layout; data/verbs.json pad names (A Cross, B Circle, X Square, Y Triangle, LB L1, RB R1, LT L2, RT R2, View Create, Menu Options); builder's first value for the other labels and their order"
  },
@@ -625,9 +561,10 @@
     },
     {
      "kind": "stand_hold",
+     "surface": "surf_iron",
      "seconds": 33.0,
      "cue": "Stop on the deck and listen (let go)",
-     "src": "6.11.5 noisy floors; builder's first value 33 s (so the drill reaches past route R's mark on seed 20261207)"
+     "src": "6.11.5 noisy floors; 1.4.3; builder's first value 33 s (so the drill reaches past route R's mark on seed 20261207); the stop is checked on the metal deck"
     }
    ],
    "done": "complete",
@@ -687,6 +624,8 @@
    "reaction_mean_s": 0.25,
    "reaction_spread_s": 0.05,
    "takedown_reach_m": 1.5,
+   "danger_margin_m": 1.0,
+   "max_run_s": 120,
    "crouch_speed_mps": 1.2,
    "walk_speed_mps": 1.6,
    "slow_speed_share": 0.5,
@@ -711,45 +650,7 @@
    "shadow_freeze_light": 0.5,
    "shadow_freeze_factor": 0.7,
    "ctl_runs": 500,
-   "src": "6.11.5 Test B and 6.11.1 (reaction 0.25 s plus or minus 0.05 s, control 0); CS-12 Test B and combat_sim.py approach() revision 1 (12 m start, 1.5 m takedown reach, 1.2 m/s crouch, glance 6 to 20 s for 1 to 2 s, rain 3 in 10, shadow 7 in 10, turn 0.8 s after a heard step)"
-  },
-  "perception": {
-   "constants": {
-    "FovDegrees": 120.0,
-    "AcuityDegrees": 60.0,
-    "DetectRangeMetres": 40.0,
-    "Rung1SilhouetteMetres": 35.0,
-    "Rung2MarkMetres": 18.0,
-    "Rung3FaceMetres": 8.0,
-    "Rung4RecogniseMetres": 25.0,
-    "RecognitionFamiliarity": 0.35,
-    "StillBelow": 0.35,
-    "FacingReadableMetres": 18.0,
-    "NoticeSeconds": 0.35,
-    "AmbientNight3am": 15.0,
-    "AmbientDaytimeStreet": 45.0,
-    "LoudShout": 65.0,
-    "LoudBottleSmash": 70.0,
-    "WallAttenuation": 22.0,
-    "LoudRemark": 58.0,
-    "AudibleBaseMetres": 1.5,
-    "AudibleDivisor": 8.0,
-    "AudibleCapMetres": 250.0,
-    "AlertFloorDrop": 8.0,
-    "AmbientMarketNoon": 58.0,
-    "AmbientBarBusy": 68.0,
-    "AmbientRainAdds": 12.0,
-    "LoudFootstepWalk": 25.0,
-    "LoudFootstepRun": 38.0,
-    "LoudDoorSlam": 55.0,
-    "LoudSuppressed22": 62.0,
-    "LoudSnub38": 100.0,
-    "LoudConversation": 42.0,
-    "WalkSpeed": 4.0,
-    "RunSpeed": 7.0,
-    "src": "ue-probe/Source/LedgerProbe/Public/Perception.h"
-   },
-   "src": "ue-probe/Source/LedgerProbe/Public/Perception.h and Private/Perception.cpp (TOWN-PERCEPTION)"
+   "src": "6.11.5 Test B and 6.11.1 (reaction 0.25 s plus or minus 0.05 s, control 0); CS-12 Test B and combat_sim.py approach() revision 1 (12 m start, 1.5 m takedown reach, 1.2 m/s crouch, glance 6 to 20 s for 1 to 2 s, rain 3 in 10, shadow 7 in 10, turn 0.8 s after a heard step); builder's first values: 1.0 m danger margin beyond the watcher's reach, 120 s run cap"
   },
   "src": "STAGE-1-PROMPT B6 Reads: FOUNDATION B.4, CS-12, 1.4.2, 1.4.3, 2.2.3, 2.2.4, 6.11.5, G12; data/sounds.json footsteps surfaces"
  }

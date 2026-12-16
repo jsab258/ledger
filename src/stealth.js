@@ -2,8 +2,8 @@
 // One sight and sound map for the lab and the town (G12): the light on Frank, the light's reach at a given light,
 // the reach of a footstep by surface, gait, hour and weather, and the careful lab bot (6.11.5 Test B) played on the
 // game's own rules at the 1/60 s step. Every number is a row of data/labs.json stealth, each with its src.
-// The town code's Perception.h port is here too (TOWN-PERCEPTION): the golden rows pin it; the lab's sight reach is
-// CS-12's model (see the B6 decision line) because the two disagree (OPENING.md).
+// The lab's sight reach is CS-12's model (see the B6 decision line B-186); the town code's Perception.h reach disagrees
+// and is not followed in the stage 1 browser build.
 import LAB_TEXT from '../data/labs.json' with { type: 'text' };
 const LAB = JSON.parse(LAB_TEXT);
 export const STEALTH = LAB.stealth;
@@ -55,66 +55,6 @@ export function labSurfaceAt(drill, x, z) {
   for (const z0 of drill.surface_zones) if (x >= z0.x0 && x <= z0.x1 && z >= z0.y0 && z <= z0.y1) return z0.surface;
   return drill.surface_default || null;
 }
-
-// ---------- the town code's perception port (Perception.h / Perception.cpp; TOWN-PERCEPTION) ----------
-const K = STEALTH.perception.constants;
-const clamp01 = (v) => (Number.isNaN(v) ? NaN : v < 0 ? 0 : v > 1 ? 1 : v);
-const clamp = (v, lo, hi) => (Number.isNaN(v) ? NaN : v < lo ? lo : v > hi ? hi : v);
-const MotionFactor = (v) => {
-  if (v <= 0.05) return 0.5;
-  if (v >= K.RunSpeed) return 2.0;
-  return v <= K.WalkSpeed ? 0.5 + (0.5 * (v - 0.05)) / (K.WalkSpeed - 0.05) : 1.0 + (1.0 * (v - K.WalkSpeed)) / (K.RunSpeed - K.WalkSpeed);
-};
-const ConeWeight = (deg) => {
-  const a = Math.abs(deg);
-  if (a <= K.AcuityDegrees / 2.0) return 1.0;
-  if (a <= K.FovDegrees / 2.0) return 0.35;
-  return 0.0;
-};
-const LightFactor = (L) => clamp(0.12 + 0.88 * Math.pow(clamp01(L), 0.78), 0.12, 1.0);
-const InSight = (m, deg, L, occluded, speed = -1) => {
-  if (occluded) return false;
-  if (speed < 0.0) speed = K.WalkSpeed;
-  const w = ConeWeight(deg);
-  if (w <= 0.0) return false;
-  if (w < 1.0 && speed < K.StillBelow) return false;
-  return m <= K.DetectRangeMetres * LightFactor(L);
-};
-const IdRung = (m, L, fam, mark, face = true) => {
-  const f = LightFactor(L);
-  let best = 0;
-  if (m <= K.Rung1SilhouetteMetres * f) best = 1;
-  if (mark && m <= K.Rung2MarkMetres * f) best = 2;
-  if (face && m <= K.Rung3FaceMetres * f) best = 3;
-  if (fam >= K.RecognitionFamiliarity && m <= K.Rung4RecogniseMetres * f) best = 4;
-  return best;
-};
-const FacingIsReadable = (m, L) => m <= K.FacingReadableMetres * LightFactor(L);
-const SymmetryPredictsSeen = (m, deg, lightYou, lightThem, occluded) => {
-  if (!FacingIsReadable(m, lightThem)) return false;
-  return InSight(m, deg, lightYou, occluded);
-};
-const AudibleRadius = (loud, floor, occluded = false) => {
-  const l = loud - (occluded ? K.WallAttenuation : 0.0);
-  if (l <= floor) return 0.0;
-  const r = K.AudibleBaseMetres * Math.pow(2.0, (l - floor) / K.AudibleDivisor);
-  return r < K.AudibleCapMetres ? r : K.AudibleCapMetres;
-};
-const EffectiveFloor = (floor, alert) => floor - K.AlertFloorDrop * clamp01(alert);
-const Heard = (m, loud, floor, occluded = false, alert = 0.0) => m <= AudibleRadius(loud, EffectiveFloor(floor, alert), occluded);
-export const PERCEPTION = {
-  MotionFactor,
-  ConeWeight,
-  LightFactor,
-  InSight,
-  IdRung,
-  FacingIsReadable,
-  SymmetryPredictsSeen,
-  AudibleRadius,
-  EffectiveFloor,
-  Heard,
-  constants: { ...K },
-};
 
 // ---------- the careful lab bot (6.11.5 Test B; CS-12; combat_sim.py approach revision 1) ----------
 const mulberry32 = (a) => () => {
@@ -190,7 +130,7 @@ export function labBot(opts = {}) {
       glanceActive = false,
       resumeAt = 0;
     let done = null;
-    const maxSteps = 60 * 120;
+    const maxSteps = Math.round(60 * BOT.max_run_s);
     while (dist > TD && n < maxSteps) {
       t += dt;
       n++;
@@ -212,7 +152,7 @@ export function labBot(opts = {}) {
       if (glancing || t + 1e-9 < resumeAt) {
         moving = false;
       } else if (!committed) {
-        const danger = Math.max(sight(true, true), hear(true, slow, rain)) + 1.0;
+        const danger = Math.max(sight(true, true), hear(true, slow, rain)) + BOT.danger_margin_m;
         if (dist - speed * dt <= danger) {
           const left = glanceEvery - phase;
           const need = (dist - TD) / speed + BOT.commit_step_s;

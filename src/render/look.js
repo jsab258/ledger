@@ -413,7 +413,6 @@ export function lookMeasured(cells, eye, own) {
 export function lookSwitch(o) {
   if (o && typeof o === 'object' && typeof o.adaptation === 'boolean') A.on = o.adaptation;
   if (o && typeof o === 'object' && typeof o.lightCue === 'boolean') LIGHT_CUE = o.lightCue;
-  if (o && typeof o === 'object' && 'lightCue' in o && typeof o.lightCue !== 'boolean' && o.lightCue !== undefined) LIGHT_CUE = o.lightCue !== false;
   if (o && typeof o === 'object' && 'view' in o) VIEW = o.view === 'kinds' ? 'kinds' : null;
   return lookNow();
 }
