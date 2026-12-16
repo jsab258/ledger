@@ -1,31 +1,111 @@
 {
- "kind": "failure note",
+ "kind": "slice",
  "step": "B1",
- "attempt": 2,
- "run": "hb-20261216-0837-verify",
+ "attempt": 3,
+ "slice": 1,
+ "run": "hb-20261216-0956-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-16T09:33:00+01:00",
- "check": "4 targeted regression (A5, Talking to Sheila: O1, O2 and O4 red on both seeds)",
- "seed": 1990,
- "game_time": "S01 on the stepped clock, Monday morning in Mickey's office, after test/drivers/S01/to-sheila.mjs stops Frank beside Sheila (8,324 steps from launch), then the use key and 36 steps",
- "faults": [],
- "console_errors": [],
- "invariant": "4: an earlier story that now fails fails this step (A5 green at fc8b6909c, passed on both seeds in C5b's check on 15 Dec)",
- "last_screen": "prompt 'Talk to Sheila Dunn / Leave Mickey's office, the front room by the street door'; after E a written choice 'Which? 1 Talk to Sheila Dunn. 2 Leave Mickey's office, the front room by the street door. 3 Neither.' is drawn but screen() lists no panel (the choice carries no data-door mark); control() picksLine true, cutScene true, paused true",
- "screenshot": "build/diag/B1-a2-A5-sheila-choice.jpg",
- "failing_oracles": [
-  {
-   "oracle": "A5-O1",
-   "last_error": "both seeds: the use key at Sheila opens no talk panel naming Sheila within 6 steps; it opens the 'Which?' choice of B-184 (a person and doors in reach share one prompt that asks which), because the street door of Mickey's office is in reach where Sheila stands"
-  },
-  {
-   "oracle": "A5-O2",
-   "last_error": "both seeds: no talk panel, so no suggested lines and no Leave"
-  },
-  {
-   "oracle": "A5-O4",
-   "last_error": "both seeds: no line said, so no subtitles"
-  }
+ "written": "2026-12-16T10:31:00+01:00",
+ "status": "paused",
+ "what_changed": [
+  "Attempt 2's lab brought back file by file from de89566be (data/labs.json, data/schemas.json, src/audio.js, src/index.html, src/labs.js, src/main.js, src/player.js, src/rules.js, the lab-walking drivers, three probes in test/builder/), each read before keeping it.",
+  "B-188 replaces B-184 part 1: a person and doors in reach share one prompt naming them, the person first, and the use key runs the one offered first at once, so the use key at Sheila opens talk as before B1. No written question stands on the use key anywhere.",
+  "B-188 the pick (VERB-BOOK, data/verbs.json key.pick): where several things share the use key a second prompt 'Pick which' (Tab, pad LB) shows; Tab or LB opens a page element marked data-door=\"panel\" titled 'Pick which', the arrows or D-pad step it, a number, E, Enter or A gives, Tab, Backspace, Escape, B, LB or Menu shut it; it follows what is in reach and shuts at a drill's start and Reset.",
+  "B-188 withdraws B-184 part 3: ui.js is stage-1-build's again (written choices keep their pre-B1 keys) but for the pad's name of Tab (LB).",
+  "Doors and prompts: its cues name E for the person and Tab (pad LB) for the pick; its driver takes the stair-hall door and then the stair to the flat by the pick, by keys and by the stubbed pad.",
+  "The door creak is 1.5 s (data/labs.json door_sound), in place of B-186's 3.0 s; B-186 part 1 (no look measure picture inside a lab step) stays and removed the cause."
  ],
- "next_action": "Attempt 3 is the last; this is the second failure, so a verifier first writes build/RECOVERY/B1.md and restores the red commit's files (BUILD-METHOD 4.5). For the builder: the use key at a person must open talk with that person as before B1 (A5, S01 'the use key at Sheila opens talk'); a door in reach must not turn the person's prompt into a question. Keep the town's talk and door prompts as A5 expects, and keep B1-O1 to O6 passing. If a choice is ever drawn, it must be a page element marked data-door so screen() reads it. Passed in this verification (build 8bf595938f8a, the branch merged with stage-1-build 58e92e54d): B1-O1 to O6 twice on both seeds (records the same on every stepped-clock field; only the mix() sampler's catch of sound names varies), the second route (R on 1990, P on 20261207); read-only guard clean; dead rules 0; determinism, numbers, data and cover checks 0; HANDOFF valid; regression A1 (O1, O4 to O6, O8 seen), A2 O1 to O3, A3 O1 to O4, A4 O1 to O4 and A6 O1 to O5 pass; runtime monitors over 6,000 ticks twice show no kind new against the head and no page errors. C5b and the rest of A1 not run (time)."
+ "files_touched": [
+  "src/player.js",
+  "src/main.js",
+  "src/ui.js",
+  "src/index.html",
+  "src/labs.js",
+  "src/audio.js",
+  "src/rules.js",
+  "data/labs.json",
+  "data/schemas.json",
+  "test/drivers/lab-walking/doors.mjs",
+  "test/drivers/lab-walking/lib.mjs",
+  "test/drivers/lab-walking/pace.mjs",
+  "test/drivers/lab-walking/turns.mjs",
+  "test/drivers/lab-walking/rooms.mjs",
+  "test/drivers/lab-walking/recentre.mjs",
+  "test/builder/b1_audio_probe_init.js",
+  "test/builder/b1_doors_probe.mjs",
+  "test/builder/b1_padcheck.mjs",
+  "build/DECISIONS.md",
+  "build/HANDOFF.json"
+ ],
+ "failing_oracles": [],
+ "open_items": {
+  "not_designed": [
+   "The pick holds only the use key's things here. A player will try Tab or LB for the manners ring (nod, greet, hard look), the held acts and orders the verb book also puts on the pick, and LB held to show it only while held; those are later steps' (only the tap is built).",
+   "The other four labs (Driving yard, Fight ring, Stealth yard, Gun range) are listed in the Labs menu as not built yet (6.11.1 allows this until their steps).",
+   "In Doors and prompts the use key at the person opens the town's own talk inside the lab; nothing of a lab is saved (B-177), but no lab-only talk is designed.",
+   "No lab measures and fills feel rows as 'measured' yet; the pause page shows each row's source label."
+  ],
+  "cannots": [
+   {
+    "what": "The frozen mix() sampler (a 20 ms page timer) counts heardMs only when two samples fall within 60 ms while a sound is above its floor, and on the software renderer a drawn picture holds the page's thread 0.2 to 2.7 s.",
+    "workaround_tried": "B-180 defers held sounds past the draw and B-186 part 1 draws no look measure picture inside a lab step. With those, the door creak is set back to a real door's length (1.5 s, B-188) and is still heard on both seeds; at 0.8 s it was still heard, so 1.5 s has room."
+   },
+   {
+    "what": "A2-O3 (town goldens) cannot run in this copy: the sparse checkout lacks ue-probe/perception-golden.",
+    "workaround_tried": "Checked instead that no simulation file (src/game/) differs from stage-1-build; the verifier's full checkout runs A2-O3."
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "data/labs.json door_sound duration_s 1.5 (gain 0.35, burst_gain 0.14, tail_share 0.18 unchanged)",
+    "source": "builder's first value: the length of an old house door's opening creak, to be judged by ear against the PC's door files (B-188)"
+   },
+   {
+    "row": "data/labs.json reset: key KeyR, pad PadY",
+    "source": "builder's first value (6.11.1 one key and one pad press; B-176)"
+   },
+   {
+    "row": "data/labs.json drill starts, goals, wet_zones, step_sound",
+    "source": "builder's first values with src on each row (B-175, B-180, B-181, B-185)"
+   },
+   {
+    "row": "src/rules.js pad.lightTouchBelow 0.5",
+    "source": "builder's first value (B-179)"
+   }
+  ],
+  "proxies": [
+   "The door creak and footsteps are the game's synthesised sounds named by their data/sounds.json rows; the recorded files (door_house_open_01 to 03 and the footstep files) come from his PC."
+  ],
+  "player_moments": [
+   "At Sheila in Mickey's office the prompt now names her and the street door, with 'Pick which' under it; a player who wants the street door there must use the pick or step nearer the door.",
+   "In Doors and prompts a player who presses E at the person gets the town's talk, not a door; the drill's cue says to use Tab (pad LB) for the doors.",
+   "In Doors and prompts the stair to the flat plays the stair thump, not a doors row; the inner door's creak is the one mix() hears."
+  ]
+ },
+ "owed_art": [],
+ "decision_lines": [
+  "B-188"
+ ],
+ "minutes": 34,
+ "faults": [],
+ "working_note": {
+  "built": [
+   "Attempt 2's walking lab restored from de89566be and read (Labs on the title, five drills, Reset R and pad Y, notes, pad check, footsteps step.<surface>.<gait>, the door's own row, B-175 to B-187 kept but B-184 parts 1 and 3).",
+   "B-188: the shared prompt sends the use key to the person offered first (talk at once, as A5 asks); the pick (Tab, pad LB) reaches the doors, drawn as a data-door panel; Doors and prompts and its driver use the pick; the door creak is 1.5 s."
+  ],
+  "next": [
+   "Finish check 4's regression on the final build: A1 whole, A6 and C5b's machine oracles (C5's set and A1's two lines inside C5b-O7 take over an hour on this machine; run them as separate runs). A4 O3 and O4 if this slice's run did not end.",
+   "If all pass, a second B1 run for the same record and the second route (R on 1990, P on 20261207), then hand off ready to verify."
+  ],
+  "files": [
+   "src/player.js: end of buildPrompts (shared prompt, use key to the first offered) and the pick (openPick, pickKey, givePick, pickRefresh, closePick, pickFits).",
+   "src/main.js: padStep PAD_PICK and LB (pick only where it fits); placeLabStart shuts the pick; lab branch and B-186 look gate.",
+   "src/index.html: #pick styles. src/ui.js: stage-1-build's but PAD_NAMES Tab: LB.",
+   "data/labs.json: LAB-WALK-DOORS cues and src; door_sound duration_s 1.5.",
+   "test/drivers/lab-walking/doors.mjs: byThePick (Tab, wait for the Pick which panel, ArrowDown, Enter), steered by the cue.",
+   "build/DECISIONS.md: B-188 at the end."
+  ],
+  "tests_ran": []
+ },
+ "next_action": "Run the remaining regression on the branch's build (A1 whole, A6, C5b's machine oracles, A4 if unfinished), then B1 O1 to O6 a second time and the second route; if green, return ready to verify."
 }
