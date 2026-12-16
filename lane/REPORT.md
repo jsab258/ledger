@@ -10,10 +10,10 @@ Status: continue. Slice 10 of at most 10 tried four more levers toward F01 and k
 - All trials reverted; the tree rebuilds to build 477cd419f9d3. DECISIONS B-194 records them.
 
 ## Tests on the final build 477cd419f9d3 (both seeds 1990 and 20261207)
-- C6-O1: PASS both seeds (198 drawn lit, 96 outdoor, 198 listed; misses []). Record: lane/c6-s10-o125.log.
-- C6-O2: PASS both seeds (paving 0.25 x 0.57 = 0.1425; asphalt 0.104 x 0.72 = 0.0749; kerbstone 0.203 x 0.57 = 0.1157). Record: lane/c6-s10-o125.log.
+- C6-O1: PASS both seeds (198 drawn lit, 96 outdoor, 198 listed; misses []). Record: lane/c6-s10-o125.txt.
+- C6-O2: PASS both seeds (paving 0.25 x 0.57 = 0.1425; asphalt 0.104 x 0.72 = 0.0749; kerbstone 0.203 x 0.57 = 0.1157). Record: lane/c6-s10-o125.txt.
 - C6-O3: PASS both seeds (misses []): landing 1.333 / 1.332 (grey 0.4030 / 0.4035, spell 0.5373 / 0.5377), quay_street_from_quay 0.893 / 0.893 (0.5176 / 0.5179, 0.4620 / 0.4623), mickeys_front 0.831 / 0.831 (0.5957 / 0.5960, 0.4949 / 0.4951). Records: lane/c6-s10-o3.json.
-- C6-O5: PASS both seeds (misses []): laid probe control 0.62% and 0.51% (seed 1990), 0.61% and 0.51% (seed 20261207) at landing and quay_street_from_quay; sunk probe worst 0, framesOver 0. Record: lane/c6-s10-o5.json. (The combined O1, O2, O5 run was stopped by its 10-minute background limit before writing its JSON; O1 and O2 lines are in lane/c6-s10-o125.log and O5 was run alone.)
+- C6-O5: PASS both seeds (misses []): laid probe control 0.62% and 0.51% (seed 1990), 0.61% and 0.51% (seed 20261207) at landing and quay_street_from_quay; sunk probe worst 0, framesOver 0. Record: lane/c6-s10-o5.json. (The combined O1, O2, O5 run was stopped by its 10-minute background limit before writing its JSON; O1 and O2 lines are in lane/c6-s10-o125.txt and O5 was run alone.)
 - C6-O7 no-render: PASS both seeds (coat door 1, one minute 0.8992, ten minutes 0; misses []). Record: lane/o7-s10.txt.
 - python3 harness/data_validator.py --data data: 0 failures in 292 files (0 of 9878 records without src).
 - Not run: C6-O4 (100 frames a seed, hours here); C6-O6 (needs the verifier's judge record); earlier steps' tests (source and data identical to slice 8's build 477cd419f9d3).
@@ -30,7 +30,7 @@ Status: continue. Slice 10 of at most 10 tried four more levers toward F01 and k
 ## Change by file (this slice)
 - No source, data or frame change kept: src/render/effects.js, src/render/grime.js, data/look.json and test/builder/SC6/game-*.jpg are identical to slice 8.
 - build/DECISIONS.md: B-194 appended (the four trials, numbers and reversion).
-- build/HANDOFF.json, lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md, lane/c6-s10-o125.log, lane/c6-s10-o5.json, lane/c6-s10-o3.json, lane/o7-s10.txt.
+- build/HANDOFF.json, lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md, lane/c6-s10-o125.txt, lane/c6-s10-o5.json, lane/c6-s10-o3.json, lane/o7-s10.txt.
 
 ## git diff --stat origin/lane-base/look-b1...HEAD
 ```
@@ -38,10 +38,11 @@ Status: continue. Slice 10 of at most 10 tried four more levers toward F01 and k
  build/HANDOFF.json                              | 212 +++++++--------------
  data/look.json                                  |  36 +++-
  lane/HANDOFF.md                                 |   9 +
- lane/REPORT.md                                  |  38 ++++
+ lane/REPORT.md                                  |  77 ++++++++
  lane/STATE.json                                 | 173 +++++++++++++++++
  lane/TASKS.md                                   |   8 +
  lane/c6-new.json                                | 236 ++++++++++++++++++++++++
+ lane/c6-s10-o125.txt                            |   2 +
  lane/c6-s10-o3.json                             |   1 +
  lane/c6-s10-o5.json                             |   1 +
  lane/c6-trial-84dfc18cf126.json                 | 231 +++++++++++++++++++++++
@@ -73,5 +74,5 @@ Status: continue. Slice 10 of at most 10 tried four more levers toward F01 and k
  test/builder/SC6/probe.mjs                      |  28 +++
  test/builder/SC6/probe2.mjs                     |  26 +++
  test/builder/SC6/probe3.mjs                     |  30 +++
- 39 files changed, 1592 insertions(+), 181 deletions(-)
+ 40 files changed, 1633 insertions(+), 181 deletions(-)
 ```

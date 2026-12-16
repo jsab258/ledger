@@ -4,6 +4,6 @@ What I did: slice 10 of at most 10 tried four more levers toward F01 and kept no
 
 What is next: the job is at its last slice with the done line unmet. Any bright-spell darkening still breaks C6-O3 because the shade mask reads wet ground mirroring the spell sky; lifting that ratio needs a lever independent of the sky picture and mirror (shadow-weighted tone curve or a separate display/mirror sky gain) or a ruling on the spell sun bearing (B-190). Grey ground darkening still meets C6-O5's laid-probe desaturation limit (B-193). C6-O4 and C6-O6 remain unrun.
 
-Files that matter: build/DECISIONS.md B-194, build/HANDOFF.json, lane/REPORT.md, lane/TASKS.md, lane/c6-s10-o125.log, lane/c6-s10-o5.json, lane/c6-s10-o3.json, lane/o7-s10.txt. Source, data and the five frames under test/builder/SC6/ are unchanged from slice 8 (build 477cd419f9d3).
+Files that matter: build/DECISIONS.md B-194, build/HANDOFF.json, lane/REPORT.md, lane/TASKS.md, lane/c6-s10-o125.txt, lane/c6-s10-o5.json, lane/c6-s10-o3.json, lane/o7-s10.txt. Source, data and the five frames under test/builder/SC6/ are unchanged from slice 8 (build 477cd419f9d3).
 
 Checks ran: on final build 477cd419f9d3 both seeds C6-O1 PASS, C6-O2 PASS, C6-O3 PASS (landing 1.333 / 1.332, quay 0.893 / 0.893, mickeys_front 0.831 / 0.831), C6-O5 PASS, C6-O7 no-render PASS (coat 0.8992 at one minute, 0 at ten); data validator 0 failures in 292 files. Not run: C6-O4, C6-O6, earlier steps' tests (source and data identical to slice 8).
