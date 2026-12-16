@@ -2,15 +2,17 @@
  "kind": "slice",
  "step": "B2",
  "attempt": 3,
- "slice": 2,
- "run": "hb-20261216-2247-build",
+ "slice": 3,
+ "run": "hb-20261216-2351-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-16T23:50+01:00",
- "status": "paused",
+ "written": "2026-12-17T00:27+01:00",
+ "status": "ready to verify",
  "what_changed": [
-  "No game file changed in this slice: the branch head builds dbcf9c758fbb, slice 1's final build, and every run below is on it.",
-  "Check 4's regression on it, each run alone or two at a time, every run passing on both seeds: A4 O1 to O4, A6 O1 to O5, A4a O1, O2 and O4 with O3's machine half (judge owed), A2 O1 and O3, B1 O1 to O6, C5 O1, O2, O5 and O7 with O6's machine half (judge owed), and A1-O2 alone (logic 99.9th percentile 2.1 and 1.8 ms of 4, town step worst 0.8 and 1.3 ms of 2). Not run yet: C5 O3, O4 and O8's machine half, and A2-O2.",
-  "The sparse copy was widened for reading only (git sparse-checkout add ue-probe/perception-golden production/specs) so that A2-O3 could read the town's goldens and specs; nothing there was changed."
+  "No game file changed in this slice: the branch head still builds dbcf9c758fbb, slice 1's final build, and every check of attempt 3 from slice 1 on ran on that build.",
+  "Check 4 finished on it, two runs at a time, both seeds: C5-O3 passes (Mickey's front office settles: adaptation 1.505 and 1.515 at 4.5 s, 5% of the step left, of a final 1.532 and 1.543); C5-O4 passes (153 pictures a seed, worst near-black share 0.316 and 0.307 of 0.9); C5-O8's machine half passes (40 frames, 20 a seed, each through the three colour-blind simulations, none flat or near black), its judge owed; A2-O2 passes (43 readers, none fired in the window, none dead, base digest the same twice, calibration live and dead).",
+  "Also run, since B2 touched the parked cars' code: C5b-O3 with the 15 December car records passes on both seeds (the five parked cars at their judged model hashes, 7,498 and 7,694 triangles, none loose in the road, no stray car pixels).",
+  "Looked again at B2-O5's six frames on both seeds: Frank in the right-hand seat in every one, the left front seat empty; but frames 2, 4 and 6 are not the views their labels name (each capture shows the view in place at the capture before it, and +35 degrees lands on the cab's left), written for the verifier as B-198; nothing changed.",
+  "Attempt 3 as a whole: Frank sits in the right-hand driving seat behind the wheel the cab draws, from data/vehicles.json firm_fleet.driver_seat, the study's own car (B-194), his shins folded at the wheel (B-196); D steers the cab right in the yard (B-195); Reset in the yard puts the cab back at the yard's start with Frank in it (B-197); attempt 2's passing work rebuilt and kept (B-190 to B-193)."
  ],
  "files_touched": [
   "build/PROGRESS.md",
@@ -19,11 +21,11 @@
  "failing_oracles": [
   {
    "oracle": "B2-O5",
-   "last_error": "only its judged half is open: on the final build dbcf9c758fbb its machine half passes on both seeds, twice (a car-sized mesh at the cab's place, six keyframes, every machine screen); 'judge owed: no verdicts record (B2_LOOK_VERDICTS)', the blind judge's or the verifier's"
+   "last_error": "only its judged half is open: on the final build dbcf9c758fbb its machine half passes on both seeds, twice (a car-sized mesh at the cab's place, six keyframes, every machine screen); 'judge owed: no verdicts record (B2_LOOK_VERDICTS)', the blind judge's with QR-CAR's floor, at verification; its frames 2, 4 and 6 are not the corners their labels name (the harness's view lag and the corners' turn, B-198), to be read by what they show"
   },
   {
    "oracle": "B2-O6",
-   "last_error": "only its judged half is open: six frames per seed through the three simulations, none flat or near black, twice on both seeds; 'judge owed: no fresh reviewer record (B2_AX11_VERDICTS)'"
+   "last_error": "only its judged half is open: six frames per seed through the three simulations, none flat or near black, twice on both seeds; 'judge owed: no fresh reviewer record (B2_AX11_VERDICTS)', at verification"
   }
  ],
  "open_items": {
@@ -73,20 +75,21 @@
   "B-194",
   "B-195",
   "B-196",
-  "B-197"
+  "B-197",
+  "B-198"
  ],
- "minutes": 66,
+ "minutes": 41,
  "faults": [],
- "next_action": "Finish check 4's regression on build dbcf9c758fbb (the branch head; rebuild with node build.mjs --out DIR and the ready-made start), each run alone or two at a time: C5's three that walk S01 to Mickey's door, O3, O4 and O8's machine half (about 17, 23 and 17 minutes alone: run O3 and O4 together, then O8), and A2-O2, the live readers (long: every fired reader switched off over three game hours, two seeds; B2 added no listener in src/game/, only mapwalk.js's yard collision). Already passed on this build: B2 O1 to O7 twice on both seeds (O5's and O6's judged halves owed) and routes P and R; A3 O1 to O4; A4 O1 to O4; A4a O1, O2, O4 and O3's machine half (its judge owed); A5 O1 to O4; A6 O1 to O5; A2 O1 and O3; B1 O1 to O6; C5 O1, O2, O5, O7 and O6's machine half (its judge owed); C5b O1, O4, O5 and O6. If the rest pass, hand off ready to verify: nothing else of B2 is known to be open. If one fails, mend it within B2's paths with a decision line, then rerun B2 O1 to O7 on both seeds. O5's frames are worth a look at verification: from the front-left corner parallax puts his head nearer the windscreen's middle than the wheel; from the rear and the front-right corner he is plainly in the right-hand seat.",
+ "next_action": "Verify B2 on build dbcf9c758fbb (the branch head; node build.mjs --out DIR with the ready-made start). Every machine oracle of B2 and of check 4 passes on it, on both seeds (the working note lists each run). Owed to the verifier: B2-O5's blind judge with QR-CAR's floor over its six frames a seed, B2-O6's fresh reviewer (B2_AX11_VERDICTS), and the regression's judged halves (A4a-O3, C5-O6, C5-O8). Before the judge: B2-O5's frames 2, 4 and 6 are not the corners their labels name (B-198: 2 the game's camera from behind, 4 the front-right corner, 6 the rear-right corner), so the frames are read by what they show or the views amended. Worth a look: from the front-left corner, parallax puts Frank's head nearer the windscreen's middle than the wheel; from the rear and the front-right corner he is plainly in the right-hand seat. If a judge faults the seat, data/vehicles.json firm_fleet.driver_seat.forward_m moves him along the car (the study's driver's head is 0.57 m behind the wheel), then B2 O1 to O7 again on both seeds.",
  "working_note": {
   "built": [
    "The cab in the Labs' Driving yard (B-190 to B-193 kept): the study's Vehicle at 1/120 s as G.car, ChaseCam from src/qr/camera.js via src/cabcam.js, drawn by parkedcars.js buildCab on asphalt hardstanding at x -20..75, y 26..122, start x 23, y 42 heading north.",
    "Frank in the right-hand seat behind the drawn wheel (B-194), shins folded at the wheel (B-196); D steers right in the yard (B-195); Reset in the yard is the yard's start (B-197)."
   ],
   "next": [
-   "Run the rest of check 4 on build dbcf9c758fbb: C5 O3 and O4 together, then C5 O8 (its machine half); A2-O2 (long).",
-   "Then hand off ready to verify (O5's and O6's judged halves are the verifier's: the blind judge with QR-CAR's floor, and a fresh reviewer for O6; A4a-O3's and C5-O6's judges likewise).",
-   "If the verifier's judge still faults the seat from the front-left corner, data/vehicles.json firm_fleet.driver_seat.forward_m moves him along the car (the study's driver's head is 0.57 m behind the wheel)."
+   "Verification of B2 on build dbcf9c758fbb: nothing of B2 is known to be open but the judged halves (B2-O5's blind judge with QR-CAR's floor, B2-O6's fresh reviewer; A4a-O3's, C5-O6's and C5-O8's judges in the regression).",
+   "If a judge faults the seat from the front-left corner: data/vehicles.json firm_fleet.driver_seat.forward_m moves him along the car (the study's driver's head is 0.57 m behind the wheel); then B2 O1 to O7 again on both seeds.",
+   "B3 builds the yard's drills inside data/labs.json drive_yard.yard (x -20 to 75, y 26 to 122); the handbrake and the cab's sound are B3's."
   ],
   "files": [
    "src/render/sync.js: Frank at the wheel; yard branch right = (cos, -sin) in the map frame, street right = (-cos, sin); the yard cab.",
@@ -95,7 +98,9 @@
    "src/main.js: placeDriveStart, startDriveYard, resetLabDrill, loadWeek's yard branch, the door's frames-call refusals.",
    "src/render/rig.js: the calf fold at the wheel.",
    "src/cabcam.js: the study's ChaseCam and its map-frame shim (rotateZ turned over).",
-   "test/drivers/lab-driving/cab.mjs: the driver (title, Labs, Driving yard by keys)."
+   "test/drivers/lab-driving/cab.mjs: the driver (title, Labs, Driving yard by keys).",
+   "data/vehicles.json: firm_fleet.driver_seat (right_m 0.36, forward_m 0.02), the study's own car, with its src.",
+   "data/labs.json: drive_yard.start (x 23, y 42, north) and drive_yard.yard (the hardstanding)."
   ],
   "tests_ran": [
    {
@@ -127,10 +132,6 @@
     "result": "pass: O1 to O4"
    },
    {
-    "test": "Regression C5b on the final build",
-    "result": "pass: O1, O4, O5 and O6, its machine oracles"
-   },
-   {
     "test": "Regression A4 O1 to O4, both seeds (slice 2, final build)",
     "result": "pass: control at 1,200 steps on the landing; the walk 8,310 steps, at most 1.008 m in 10, no wall, 2.17 m from Mickey's door with 'Go into Mickey's'; keys and pad answer by the 2nd step; the camera never in a wall or body (831 samples a seed)"
    },
@@ -143,16 +144,32 @@
     "result": "pass: the Labs menu with its five labs; every drill by keys and pad; Reset; O4 13.947 m both runs; the note survives reload; six step names and door_creak_house heard on both seeds"
    },
    {
-    "test": "Regression A4a, both seeds; A2 O1 and O3 (slice 2, final build)",
-    "result": "A4a O1, O2, O4 pass; O3's machine half passes (six keyframes a seed, none blank, near-black at most 0.126), its judge owed (A4A_VERDICTS). A2-O1 DEAD RULES 0; A2-O3 the town's files unchanged and one-sim's checks all passed. A2-O2 not run"
+    "test": "Regression A1-O2 alone on a quiet machine (slice 2, final build)",
+    "result": "pass: logic 99.9th percentile 2.1 and 1.8 ms of 4, town step worst 0.8 and 1.3 ms of 2, 6,000 ticks a seed"
+   },
+   {
+    "test": "Regression C5b, both seeds, final build: O1, O4, O5 and O6 (slice 1); O3 with the 15 December car records (C5B_VERDICTS, slice 3)",
+    "result": "pass: O1, O4, O5 and O6, its machine oracles; O3 the five parked cars at their judged model hashes (7,498 and 7,694 triangles), none loose in the road, stray car pixels 0 at the three stands"
+   },
+   {
+    "test": "Regression A4a, both seeds (slice 2, final build)",
+    "result": "A4a O1, O2 and O4 pass; O3's machine half passes (six keyframes a seed, none blank, near-black at most 0.126), its judge owed (A4A_VERDICTS)"
+   },
+   {
+    "test": "Regression A2, both seeds, final build: O1 and O3 (slice 2), O2 (slice 3, 3.4 minutes)",
+    "result": "pass: O1 DEAD RULES 0; O2 43 readers, none fired in the 18,480-tick window, none dead, base digests the same twice (545a1f0b7f47683e, 895794c29872c1f5), calibration live and dead, no page error; O3 the town's files unchanged, one-sim's checks passed"
    },
    {
     "test": "Regression C5 O1, O2, O5, O7 and O6's machine half, both seeds (slice 2, final build)",
-    "result": "pass: O1 worst lift 0.00022 and 0.00023 over 19 pairs; O2 pin and grade from data; O5 period lettering; O7 nothing on 5.12.9's list in 196 files; O6 six frames a seed, near-black at most 0.126, judge owed (C5_VERDICTS). O3, O4 and O8 not run"
+    "result": "pass: O1 worst lift 0.00022 and 0.00023 over 19 pairs; O2 pin and grade from data; O5 period lettering; O7 nothing on 5.12.9's list in 196 files; O6 six frames a seed, near-black at most 0.126, judge owed (C5_VERDICTS)"
    },
    {
-    "test": "Regression A1-O2 alone on a quiet machine (slice 2, final build)",
-    "result": "pass: logic 99.9th percentile 2.1 and 1.8 ms of 4, town step worst 0.8 and 1.3 ms of 2, 6,000 ticks a seed"
+    "test": "Regression C5 O3, O4 and O8's machine half, both seeds (slice 3, final build; O3 and O4 at once, O4 by its oracle file, then O8 beside A2-O2)",
+    "result": "pass: O3 the office settles (adaptation at 4.5 s 5% short of a final 1.532 and 1.543, picture within 0.01); O4 153 pictures a seed, worst near-black 0.316 and 0.307 of 0.9; O8 40 frames with their cues, 20 a seed, through the three simulations, none flat or near black; judge owed (C5_AX11_VERDICTS)"
+   },
+   {
+    "test": "B2-O5 again on both seeds (slice 3, final build), its twelve frames looked at",
+    "result": "machine half passes, judge owed; Frank on the right in every frame (rear glass; front-right by the driver's window; front-left behind the windscreen); frames 2, 4, 6 not their labels: the game's camera, front-right, rear-right (B-198)"
    }
   ]
  }
