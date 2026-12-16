@@ -698,11 +698,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 3,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 240,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 306,
    "need": 6,
    "builder": "fable",
    "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
@@ -714,9 +714,9 @@
     "note": "red on build 5f6a5d317194, both seeds, each on its missing capability (O1 no Labs on the title, O2 no drill done, O3 Reset leaves Frank 6.384 m off the start, O5 no notes box, O6 every sound unnamed); O4 passes and is kept as a regression guard. Calibrated with scratch drivers outside the commit (README). Oracles written by hb-20261215-1727-verify, calibration finished by hb-20261215-1828-verify."
    },
    "attempt_builder": {
-    "attempt": 2,
-    "builder": "flash",
-    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$6.39 + one slice US$1.00 within the cap US$15; reading 75% at 2026-12-16T06:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 5 intervals)"
+    "attempt": 3,
+    "builder": "opus",
+    "why": "after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-16T08:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 4 intervals)"
    },
    "last_failure": {
     "attempt": 2,
@@ -3810,6 +3810,47 @@
    },
    "session_ms": "not reported",
    "note": "B1 escalation after the second failure, from in_hand: build/RECOVERY/B1.md written; A5-O1, O2, O4 checked against their sources and kept (6.1.1 and VERB-BOOK: the person offered first takes the use key, a door in the same reach goes to the pick; B-184's written question overturned); B1-O6 stands. stage-1-wip/B1 merged with stage-1-build (f5f47c389) and restored to stage-1-build's game by one commit (66378c668), pushed. B1 red for attempt 3, slices 0, slices_left 4. No pictures judged; nothing played. For the advisor: the dice-like cubes on Mickey's office shelf noted by the attempt 2 verifier (content rule) are named in the recovery brief, not B1's to mend."
+  },
+  {
+   "run": "hb-20261216-0956-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-16T09:56+01:00",
+   "end": "2026-12-16T11:05+01:00",
+   "minutes": 69,
+   "status": "building (paused)",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-16T08:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 4 intervals)",
+   "checkpoint": "e0f14b7df",
+   "builder_tokens": {
+    "total": 252812,
+    "tool_uses": 148
+   },
+   "builder_ms": 3951023,
+   "builder_tokens_split": {
+    "fresh_input": 275,
+    "cache_read": 23160443,
+    "cache_write": 251047,
+    "output": 97355
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 129,
+     "cache_read": 6909419,
+     "cache_write": 233609,
+     "output": 27170
+    },
+    "total": 7170327,
+    "messages": 65,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
+   },
+   "session_ms": "not reported",
+   "guard_faults": "read-only guard flagged build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg (the verifiers' failure-note pictures on stage-1-wip/B1, absent from stage-1-build); restore commit b2b8323c9 removed them from the branch and the guard over the pushed branch still names them; they remain in the history at 931ab5ce6 and 06a46d77f; noted in HANDOFF.json faults",
+   "note": "Attempt 3 slice 1 from build/RECOVERY/B1.md. Builder restored attempt 2's lab, B-188 person first with the use key and doors by the pick (Tab, pad LB, data-door panel), B-189 door creak kept 3.0 s. Builder reports A5 O1 to O4 pass both seeds; B1 O1 to O6 pass both seeds; second route O6 passes at 3.0 s; A1 to A4 pass; owed: B1 twice on the final build, A6 and C5b's machine oracles."
   }
  ],
  "reviews": [
