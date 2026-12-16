@@ -72,5 +72,25 @@ The tests were run once on each seed in this slice (O7 is a code read with no se
 
 ## git diff --stat lane-base/look-b1...HEAD (three dots, base origin/lane-base/look-b1)
 
+```
 See below, filled at commit.
 
+ build/DECISIONS.md               |   5 +
+ build/HANDOFF.json               | 222 ++++++++---------
+ data/labs.json                   |  14 +-
+ lane/HANDOFF.md                  |   9 +
+ lane/REPORT.md                   |  76 ++++++
+ lane/STATE.json                  |  22 ++
+ lane/TASKS.md                    |  12 +
+ src/door.js                      |   2 +
+ src/drive.js                     |   9 +-
+ src/labs.js                      |   2 +
+ src/main.js                      |  62 +++++
+ src/qr/cab.js                    |  35 +++
+ src/render/carmodel.js           | 515 +++++++++++++++++++++++++++++++++++++++
+ src/render/sync.js               |  42 +++-
+ src/saving.js                    |   7 +-
+ src/yard.js                      |  34 +++
+ test/drivers/lab-driving/cab.mjs |  25 ++
+ 17 files changed, 967 insertions(+), 126 deletions(-)
+```
