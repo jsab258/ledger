@@ -1,0 +1,16 @@
+{
+ "id": "SB6-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261216-1653",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the two code faults (1 and 2) and the unsupported \"twice\" and lint claims (3 and 4) need a fix round before the build can take the work in."
+ }
+}
