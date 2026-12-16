@@ -2,40 +2,18 @@
   "kind": "slice",
   "step": "B1",
   "attempt": 3,
-  "slice": 1,
-  "run": "hb-20261216-0956-build",
+  "slice": 2,
+  "run": "hb-20261216-1104-build",
   "model": "Claude Opus 5.5",
-  "written": "2026-12-16T11:03:00+01:00",
-  "status": "paused",
+  "written": "2026-12-16T12:10:00+01:00",
+  "status": "ready to verify",
   "what_changed": [
-    "Attempt 2's lab brought back file by file from de89566be (data/labs.json, data/schemas.json, src/audio.js, src/index.html, src/labs.js, src/main.js, src/player.js, src/rules.js, the lab-walking drivers, three probes in test/builder/), each read before keeping it.",
-    "B-188 replaces B-184 part 1: a person and doors in reach share one prompt naming them, the person first, and the use key runs the one offered first at once, so the use key at Sheila opens talk as before B1. No written question stands on the use key anywhere.",
-    "B-188 the pick (VERB-BOOK, data/verbs.json key.pick): where several things share the use key a second prompt 'Pick which' (Tab, pad LB) shows; Tab or LB opens a page element marked data-door=\"panel\" titled 'Pick which', the arrows or D-pad step it, a number, E, Enter or A gives, Tab, Backspace, Escape, B, LB or Menu shut it; it follows what is in reach and shuts at a drill's start and Reset.",
-    "B-188 withdraws B-184 part 3: ui.js is stage-1-build's again (written choices keep their pre-B1 keys) but for the pad's name of Tab (LB).",
-    "Doors and prompts: its cues name E for the person and Tab (pad LB) for the pick; its driver takes the stair-hall door and then the stair to the flat by the pick, by keys and by the stubbed pad.",
-    "The door creak was tried at 1.5 s (B-188) and set back to B-186's 3.0 s (B-189) after the second route's pad run missed it under load; B-186 part 1 stays."
+    "No game file changed in this slice: the build stays 7c8d34a92e7c (B-188's one shared prompt with the person first and the pick on Tab and pad LB; B-189's 3.0 s door creak).",
+    "The regression slice 1 owed was run on that build: B1 whole on both seeds and again on the second route, A6, A5, C5b's machine oracles with C5's shorter set and C5-O3, and A1-O10. Results under tests_ran."
   ],
   "files_touched": [
-    "src/player.js",
-    "src/main.js",
-    "src/ui.js",
-    "src/index.html",
-    "src/labs.js",
-    "src/audio.js",
-    "src/rules.js",
-    "data/labs.json",
-    "data/schemas.json",
-    "test/drivers/lab-walking/doors.mjs",
-    "test/drivers/lab-walking/lib.mjs",
-    "test/drivers/lab-walking/pace.mjs",
-    "test/drivers/lab-walking/turns.mjs",
-    "test/drivers/lab-walking/rooms.mjs",
-    "test/drivers/lab-walking/recentre.mjs",
-    "test/builder/b1_audio_probe_init.js",
-    "test/builder/b1_doors_probe.mjs",
-    "test/builder/b1_padcheck.mjs",
-    "build/DECISIONS.md",
-    "build/HANDOFF.json"
+    "build/HANDOFF.json",
+    "build/PROGRESS.md"
   ],
   "failing_oracles": [],
   "open_items": {
@@ -87,92 +65,74 @@
     "B-188",
     "B-189"
   ],
-  "minutes": 66,
-  "faults": [
-    {
-      "path": "build/diag/B1-a1-doors-stair-hall.jpg",
-      "reason": "outside the builder own paths (read-only guard)",
-      "restored_from": "dfcb2c029a1441be7a9cf4c99700430e4a166b60"
-    },
-    {
-      "path": "build/diag/B1-a2-A5-sheila-choice.jpg",
-      "reason": "outside the builder own paths (read-only guard)",
-      "restored_from": "dfcb2c029a1441be7a9cf4c99700430e4a166b60"
-    }
-  ],
+  "minutes": 68,
   "working_note": {
     "built": [
-      "Attempt 2's walking lab restored file by file from de89566be and read: Labs on the title, five drills, Reset R and pad Y, notes, the pad check, footsteps step.<surface>.<gait>, the door's own row; B-175 to B-187 kept except B-184 parts 1 and 3.",
-      "B-188: one shared prompt, the person first, and the use key goes to the one offered first (talk at once, as A5 asks); the pick (Tab, pad LB) reaches the doors, drawn as a data-door panel; Doors and prompts and its driver use the pick.",
-      "B-189: the door creak stays at 3.0 s (1.5 s was missed by mix() on the second route's pad run under load)."
+      "Attempt 3 as slice 1 left it (no change here): attempt 2's walking lab restored file by file and read (Labs on the title, five drills, Reset R and pad Y, notes, the pad check, footsteps step.<surface>.<gait>, the door's own row), B-175 to B-187 kept except B-184 parts 1 and 3.",
+      "B-188: a person and doors in reach share one prompt, the person first; the use key opens talk at once (A5); the doors are reached by the pick (Tab, pad LB), drawn as a data-door panel. B-189: the door creak stays 3.0 s.",
+      "This slice: the regression on build 7c8d34a92e7c, all green except lines that wait on a judge's record (C5-O6, C5b-O2) and three not run for time (below)."
     ],
     "next": [
-      "On the branch's final build (7c8d34a92e7c or later): B1 O1 to O6 twice on both seeds, and the second route (--route pick) whole; the full run so far was on 43b2b6de1ab9 (door 1.5 s).",
-      "Check 4's regression not yet run here: A6 (started, stopped for time) and C5b's machine oracles (C5's set and A1's two lines as separate runs; over an hour on this machine). One browser at a time: A1-O2 and B1-O6 are timing-sensitive.",
-      "Then hand off ready to verify. A2-O3 needs a full checkout (ue-probe/perception-golden); no src/game/ file differs from stage-1-build."
+      "Ready to verify. Not run by the builder on 7c8d34a92e7c: C5-O4 and C5-O8 (about 17 to 23 minutes each alone, B-174) and a second plain B1 run (the second-route run is the second here); A2-O3 needs the full checkout.",
+      "If the verifier finds B1-O6 short of a door on a loaded machine, the creak's length (B-189) and B-186's lab-only look gate are the places; a pad run hears the door later in the drill than a run by keys.",
+      "Not B1's, from the recovery brief: the two dice-like cubes on Mickey's shelf (content rule) are for the advisor."
     ],
     "files": [
       "src/player.js: end of buildPrompts (shared prompt, use key to the first offered) and the pick (openPick, pickKey, givePick, pickRefresh, closePick, pickFits).",
-      "src/main.js: padStep PAD_PICK and LB (pick only where it fits); placeLabStart shuts the pick; lab branch and B-186 look gate.",
-      "src/index.html: #pick styles. src/ui.js: stage-1-build's but PAD_NAMES Tab: LB.",
-      "data/labs.json: LAB-WALK-DOORS cues and src; door_sound duration_s 3.0 (B-189).",
-      "test/drivers/lab-walking/doors.mjs: byThePick (Tab, wait for the Pick which panel, ArrowDown, Enter), steered by the cue.",
+      "src/main.js: padStep PAD_PICK and LB; placeLabStart shuts the pick; the lab branch; B-186's lab-only gate on the look's in-step draw.",
+      "src/main.js fixedStep and lookAfterSteps: B-180's draw bookkeeping (stepsSinceDraw, lastDrawEnd) after the look's draws, shared with the town.",
+      "src/audio.js: B-180's held sounds deferred past the draw on the stepped clock; footsteps step.<surface>.<gait>; the door's own row.",
+      "data/labs.json: the drills, cues and src; door_sound duration_s 3.0 (B-189).",
+      "test/drivers/lab-walking/: the five drivers (doors.mjs takes the stair-hall door and the stair by the pick).",
       "build/DECISIONS.md: B-188 and B-189 at the end."
     ],
     "tests_ran": [
       {
-        "test": "B1 O1 to O6 whole, both seeds, build 43b2b6de1ab9 (door 1.5 s; the doors driver before its cue steering), with other test browsers running",
-        "result": "all pass (17 min): O6 all six step names and door_creak_house on both seeds"
+        "test": "B1 O1 to O6 whole, both seeds, build 7c8d34a92e7c (11:06 to 11:22, A6's browser running beside it)",
+        "result": "all pass, exit 0: every drill by keys and by the stubbed pad complete with FAULTS 0 and no page error; Reset 0 m off the start with the same track; first 10 s the same twice (13.947 m); the note back after a reload; O6 the six step names and door_creak_house heard on both seeds"
       },
       {
-        "test": "B1 --route pick --only O2,O6, build 43b2b6de1ab9, the cue-steered doors driver, four test browsers on four cores",
-        "result": "O2 pass (R on 1990 saved at 63 and restored at 85 inside Doors, complete; P on 20261207); O6 fail on 20261207: no door heard in the pad run, so B-189"
+        "test": "B1 O1 to O6 whole on the second route (--route pick: R on 1990, P on 20261207), build 7c8d34a92e7c (11:22 to 11:42, A6 and later C5b beside it)",
+        "result": "all pass, exit 0: R's mark and restore inside every drill (Doors saved at 63, restored at 85), route complete; O6 door_creak_house heard on both seeds, 20261207's by the pad; O3 and O4 records the same as the first run"
       },
       {
-        "test": "B1 --route pick --seed 20261207 --only O6, build 7c8d34a92e7c (door 3.0 s)",
-        "result": "pass: steps and door_creak_house heard"
+        "test": "A6 O1 to O5, both seeds, build 7c8d34a92e7c (11:08 to 11:44, beside the B1 runs)",
+        "result": "all pass, exit 0: the version 4 save converts, the continued ten minutes equal the unbroken, the notice once, Esc and Resume, the save's fields"
       },
       {
-        "test": "A5 O1 to O4, both seeds, build e30c97cc193c (the town's prompts and talk as now)",
-        "result": "all pass: prompt names Sheila, talk at step 1, panel SHEILA DUNN with the greeting and Leave, Escape leaves, subtitles Frank and Sheila at 26 px, FAULTS 0"
+        "test": "A5 O1 to O4, both seeds, build 7c8d34a92e7c (11:43 to 11:56)",
+        "result": "all pass, exit 0: the prompt names Sheila, talk at step 1, panel SHEILA DUNN, subtitles Frank and Sheila at step 1, FAULTS 0"
       },
       {
-        "test": "A4 O1 to O4, both seeds, build 43b2b6de1ab9",
-        "result": "all pass"
+        "test": "C5b O1, O3 to O6, both seeds, build 7c8d34a92e7c (11:37 to 11:43)",
+        "result": "O1, O4, O5, O6 pass; O3's machine half passes and its judged half waits on a record; run again with the 15 December judged record (test/oracles/C5b/verdicts-2026-12-15) O3 passes: the five cars' model hashes are unchanged"
       },
       {
-        "test": "A1 whole, build 43b2b6de1ab9, with three other test browsers on four cores",
-        "result": "O1, O3, O4, O6 to O11 pass; O5 failed only for want of acorn (with LEDGER_NODE_MODULES: 0 in 122); O2 p999 4.9 and 4.5 ms, town worst 3.3 ms on 1990, under load"
+        "test": "C5 O1, O2, O5, O6, O7, both seeds, build 7c8d34a92e7c (11:45 to 11:49)",
+        "result": "O1, O2, O5, O7 pass; O6's machine screens pass, its judge's record owed (no C5_VERDICTS given)"
       },
       {
-        "test": "A1 O2 and O5 alone on a quiet machine, build 7c8d34a92e7c",
-        "result": "both pass alone: O2 p999 2.2 and 2.9 ms (bar 4), town worst 0.8 and 1.1 ms (bar 2); O5 0 in 122 with LEDGER_NODE_MODULES; the earlier O2 miss was the loaded machine"
+        "test": "A1-O10, build 7c8d34a92e7c (11:56 to 11:57, C5-O3 beside it)",
+        "result": "pass"
       },
       {
-        "test": "A2 (no browser)",
-        "result": "O1 and O2 pass; O3 cannot run in this sparse copy (ue-probe/perception-golden absent); no src/game/ file differs from stage-1-build"
+        "test": "C5-O3 (the use key at Mickey's door, the eye settles), both seeds, build 7c8d34a92e7c",
+        "result": "PENDING"
       },
       {
-        "test": "A3 (no browser)",
-        "result": "O1 to O4 pass (292 files, 0 of 9,800 records without src; written strings absent 0 of 2,241)"
+        "test": "Carried from slice 1: A1 on the same build or files",
+        "result": "A1-O2 alone on 7c8d34a92e7c pass (p999 2.2 and 2.9 ms); A1 whole on 43b2b6de1ab9 (door 1.5 s, else the same game): O1, O3 to O11 pass, O5 with LEDGER_NODE_MODULES"
       },
       {
-        "test": "A6",
-        "result": "not run: started, then stopped before its verdicts to free the machine for A1-O2"
+        "test": "Carried from slice 1: A2 to A4 and the static checks",
+        "result": "A4 O1 to O4 pass; A3 O1 to O4 pass; A2 O1 and O2 pass, O3 needs the full checkout; data validator, determinism, numbers and dead-rules lints 0"
       },
       {
-        "test": "Static checks from the trusted harness",
-        "result": "data validator 0 failures in 292 files; determinism lint 0 in 122; numbers lint 0 in 118; dead rules 0"
-      },
-      {
-        "test": "Scratch probe at the Doors drill's start (a person and two doors in reach), seed 1990",
-        "result": "E opens talk at step 1; Escape gives control back; Tab and pad LB draw the Pick which panel; Backspace and pad B shut it; no page error"
-      },
-      {
-        "test": "Scratch runs of Doors and prompts by keys and by pad (route P), both seeds, builds 43b2b6de1ab9 and 7c8d34a92e7c",
-        "result": "complete in the flat kitchen, the pick drawn, door_creak_house heard, FAULTS 0, no page error"
+        "test": "Not run on 7c8d34a92e7c",
+        "result": "C5-O4 and C5-O8 (S01's frames, 17 to 23 minutes each alone, B-174): not run on any build of attempt 3, for time; a second plain B1 run (the second-route run is this slice's second); A2-O3 (needs the full checkout)"
       }
     ]
   },
-  "next_action": "Slice 2 of attempt 3: on the branch's build, run B1 O1 to O6 twice on both seeds and the second route whole, then A6 and C5b's machine oracles, one browser at a time; if all pass, return ready to verify. Nothing in the game is known to fail."
+  "next_action": "Verify B1 attempt 3 on build 7c8d34a92e7c (no game change since slice 1). The builder ran on it: B1 O1 to O6 on both seeds and again on the second route, A6, A5, C5b O1 and O3 to O6, C5 O1 to O3, O5 to O7 and A1-O10 (results in working_note.tests_ran). Still for the verifier's check 4: C5-O4 and O8, and A2-O3 in a full checkout.",
+  "faults": []
 }
