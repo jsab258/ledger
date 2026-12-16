@@ -698,7 +698,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "verifying",
    "attempts": 2,
    "slices": 1,
    "slices_left": 3,
@@ -3726,6 +3726,31 @@
    },
    "session_ms": "not reported",
    "note": "B1 attempt 2, third slice counted (the first two were the unclean stops), on Flash: 173 turns, exit 0, 06:41 to 07:31, returned ready to verify (by the builder's report the door creak now survives the crossing and mix() hears it; the footstep clock resets at a drill's start; B-186, B-187). Handoff valid. Commit guard clean. Read-only guard: one hit, build/diag/B1-a1-doors-stair-hall.jpg, the verifier's own failure-note picture from attempt 1 (931ab5ce6), which lies between the merge-base and the branch head; not the builder's change, so not restored. The Saltline page's HTML was the copy this session saved at 06:40 (the read hung 55 minutes in the role before). Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-0743-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T07:43+01:00",
+   "end": "2026-12-16T08:37+01:00",
+   "minutes": 57,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 121,
+     "cache_read": 6443661,
+     "cache_write": 106742,
+     "output": 18310
+    },
+    "total": 6568834,
+    "messages": 62,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/e990464f-5399-59ec-9416-831923ab3307.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Checked B1 attempt 2 (ready). Ready-made start assembled and matched; no replay for B1 on lane-2026-11. Checks 1, 2, 3 and 7 and the static invariants done (see in_hand); checks 4 to 6 left for the next verify session, which goes on from in_hand if neither commit has moved. No pictures judged (B1's oracles judge none; check 8 has no floor); a commit subject naming the builder was seen before the checks, which judge nothing by eye."
   }
  ],
  "reviews": [
@@ -4363,8 +4388,33 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "review 10 done at 23:50 by hb-20261215-2313-review; nothing in hand"
+  "step": "B1",
+  "check": "verification of attempt 2 (status ready)",
+  "by": "hb-20261216-0743-verify",
+  "at": "2026-12-16T08:37+01:00",
+  "commits": {
+   "wip": "de89566bed12c94daf9035767b3f60de6b8b2b66",
+   "build": "58e92e54d",
+   "merge_base": "f1beed486686fa4cf1343375702456093dfafe40",
+   "dist_build": "8bf595938f8a"
+  },
+  "seeds": [
+   1990,
+   20261207
+  ],
+  "done": {
+   "1_guards": "clean (readonly_guard from the trusted copy, base the merge-base: one guarded path, build/diag/B1-a1-doors-stair-hall.jpg, the verifier's own failure-note picture of attempt 1; no file over 500 KB; DECISIONS.md and PROGRESS.md only added to)",
+   "2_oracles_twice": "pass: B1-O1 to O6 all pass on both seeds in two full runs on the branch merged with stage-1-build 58e92e54d (build 8bf595938f8a); records identical on every stepped-clock field (drills' positions, panels, prompts, Reset, first 10 s, note); only the sound names the real-time mix() sampler caught differ in order and coverage (Pace by keys seed 1990 run 2 missed step.surf_flagstone.gait_walk, O6 still covered by surf_wet.gait_walk); door_creak_house heard in Doors and prompts in both runs, both seeds",
+   "3_route": "pass: --route pick, seed 1990 route R (reload inside each drill: Pace mark 27 to 412, replay 193; Turns replay 47; Tight rooms 21; Doors 26; Re-centre 20), seed 20261207 route P (pad, untold); all five drills whole with done panels, O1 to O6 pass",
+   "static": "dead rules 0; determinism lint 0 in 122 files; numbers lint 0; data validator 0 failures in 292 files; cover check 0 failures; HANDOFF.json VALID (slice, B1, attempt 2); B1's seven rows homed in src/labs.js's Builds line"
+  },
+  "left": [
+   "4 targeted regression: S01 from New game (A4's oracles), C5b (the green just before) and A1 to A6 (their code homes src/main.js, audio.js, player.js, ui.js, rules.js are edited), once each",
+   "5 invariants over those runs (monitors, door outputs, position guard; B-184 adds inner doors in map rooms to the town)",
+   "6 audits of B-175 to B-187 (draft: all acceptable; B-186's door creak lengthened 1.0 to 3.0 s for the sampler to be read against the sound's real length; B-180's stepped-clock-only deferral noted)",
+   "8 nothing to compare (QR-WALK and FEEL-NUMBERS have no floor)",
+   "then green or failure note"
+  ]
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
