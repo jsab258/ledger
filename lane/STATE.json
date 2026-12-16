@@ -1,7 +1,7 @@
 {
  "id": "SF1",
- "slices": 3,
- "status": "continue",
+ "slices": 4,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261216-1135",
@@ -58,7 +58,7 @@
    "clean_room": []
   }
  ],
- "frames_at": "lane-20261216-1239",
- "minutes": 77.4,
- "dollars": 0.9989
+ "frames_at": "lane-20261216-1344",
+ "minutes": 91.4,
+ "dollars": 1.5381
 }
