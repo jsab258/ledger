@@ -1672,7 +1672,7 @@
     "build",
     "lane"
    ],
-   "max_slices": 6,
+   "max_slices": 10,
    "check": true
   },
   {
