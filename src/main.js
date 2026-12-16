@@ -97,6 +97,7 @@ import {
   pad,
   pickOpen,
   pickFits,
+  closePick,
 } from './player.js';
 import {
   initTraffic,
@@ -715,6 +716,7 @@ const PAD_FOOT = { 0: 'KeyE', 2: 'KeyT', 3: 'KeyF', 1: 'KeyC', 4: 'KeyQ', 5: 'Ke
     [0, 'Enter'],
     [1, 'Backspace'],
     [4, 'Tab'],
+    [9, 'Escape'],
   ];
 // The door's stubbed pad (9.13.3's experience pass): a press through the door is read here exactly as a real
 // pad's is, through the one input layer, and at once, so it lands at a known step and not when a frame comes.
@@ -1074,6 +1076,7 @@ function placeLabStart(drill) {
   t.carry = null; t.hurt = 0; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
   G.played = 0;
   resetFootsteps(); // B-187: the same start gives the same footsteps (the step clock begins afresh)
+  closePick(); // B-188: a drill's start and its Reset begin with the pick shut
   restoreHands(null);
   cam.yaw = drill.start.ang; cam.pitch = drill.start.pitch != null ? drill.start.pitch : 0.24; cam.dist = drill.start.dist != null ? drill.start.dist : 5.4; cam.idle = 0; cam.yawV = 0;
   snapCam();
