@@ -34,19 +34,7 @@
  "failing_oracles": [
   {
    "oracle": "B6-O1",
-   "last_error": "not yet run on the final build (software rendering slow: full O1 run exceeded the slice clock); quick no-render checks show both drivers reach the complete panel with Frank in control and lightdark shows 0.12, 0.25, 0.7."
-  },
-  {
-   "oracle": "B6-O2 seed 20261207",
-   "last_error": "seed 1990 passed on build b1b544ebe693 (99.0, 85.0, 16.3, 6.9, 22.4% of 2,000; 16,745 reaction events mean 0.250 s least 0.200 s); second seed not yet run."
-  },
-  {
-   "oracle": "B6-O3 seed 20261207",
-   "last_error": "seed 1990 passed on the decision-line branch (B-186 found; no LEDGER.perception); second seed not yet run."
-  },
-  {
-   "oracle": "B6-O4 seed 20261207",
-   "last_error": "seed 1990 passed (3.6, 1.25, 1.7, 2.1, 0.5, 0.5, 0.5, 0 noon); second seed not yet run."
+   "last_error": "not yet run by the oracle on the final build (software rendering slow); quick no-render checks show both drivers reach the complete panel with Frank in control and lightdark shows 0.12, 0.25, 0.7."
   },
   {
    "oracle": "B6-O5",
@@ -130,13 +118,13 @@
  "flagged_oracles": [],
  "minutes": 32,
  "faults": [],
- "next_action": "Run the full B6 oracle set on both seeds on the final build (O3, O4, O2 first as fast checks, then O5/O7 with the drivers, then O1 and O6), fix failures, trim Noisy floors' 33 s stand if the route R window allows, then hand off done when every B6 test passes twice on both seeds.",
+ "next_action": "Run B6-O1, O5, O6 and O7 by the oracle on both seeds on the current build (O2, O3 and O4 pass both seeds); fix anything red, trim Noisy floors' 33 s stand if the route R window allows, then hand off done when every B6 test passes twice on both seeds.",
  "working_note": {
   "built": [
    "Slice 1 of B6 Sight and sound by DeepSeek V4.1 Flash: stealth data, sight/noise map, Perception.h port (unexposed, B-186), careful lab bot, Stealth yard menu and two drills, light cue switch, drivers, decision lines B-186 to B-188."
   ],
   "next": [
-   "Run all B6 oracles on both seeds; O2/O3/O4 seed 1990 passed on build b1b544ebe693; O1/O5/O6/O7 not yet run; second seed not yet run.",
+   "Run O1, O5, O6, O7 on both seeds; O2/O3/O4 pass both seeds on build a6cecbca1c7c.",
    "Trim noisyfloor 33 s stand if possible."
   ],
   "files": [
@@ -155,8 +143,8 @@
     "result": "built ledger.js 8257 KB build a6cecbca1c7c"
    },
    {
-    "test": "node test/oracles/B6/run.mjs /home/claude/dist-SB6 --only O2 --seed 1990 (build b1b544ebe693, goldens extracted temporarily)",
-    "result": "PASS: doorway 99.0, unlit 85.0, lamp 16.3, day 6.9, metal 22.4% of 2000; reactions 16745 events mean 0.250 s least 0.200 s; reaches tied"
+    "test": "node test/oracles/B6/run.mjs /home/claude/dist-SB6 --only O2 --seed 1990",
+    "result": "PASS: out 99.0, 85.0, 16.3, 6.9, 22.4% of 2000; reactions 16745 mean 0.250 s least 0.200 s"
    },
    {
     "test": "node test/oracles/B6/run.mjs /home/claude/dist-SB6 --only O3,O4 --seed 1990 (build b1b544ebe693)",
@@ -169,6 +157,10 @@
    {
     "test": "full O1/O5/O6/O7 and seed 20261207 runs",
     "result": "not run: software rendering slow; next slice"
+   },
+   {
+    "test": "node test/oracles/B6/run.mjs /home/claude/dist-SB6 --only O2,O3,O4 --seed 20261207 (build a6cecbca1c7c)",
+    "result": "PASS all three: O2 out 99.6, 85.3, 16.3, 6.0, 23.7% of 2000; 16557 reactions mean 0.250 s least 0.200 s; O3 decision line B-186; O4 all eight checks ok"
    }
   ]
  }

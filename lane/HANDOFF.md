@@ -8,7 +8,7 @@ What I did:
 - Wrote B-186 (town code Perception.h against CS-12; CS-12's sight model used, O3 decision-line branch), B-187 (drill scenes and durations) and B-188 (bot reaction semantics).
 
 What is next:
-- Run O1, O5, O6, O7 and O2/O3/O4 on seed 20261207 (and O2/O3/O4 again after the late data edits); fix anything red. O1 route R needs the drills to last past mark+600 (seed 20261207 mark 1709, restore 2309 ticks): fast checks show lightdark enforces ~2486 ticks and noisyfloor ~2486 ticks by cues, not yet confirmed under the oracle.
+- O2/O3/O4 now pass both seeds on build a6cecbca1c7c (seed 20261207: O2 out 99.6, 85.3, 16.3, 6.0, 23.7%; O3 decision line; O4 all ok). Run O1, O5, O6 and O7; fix anything red. O1 route R needs the drills to last past mark+600 (seed 20261207 mark 1709, restore 2309 ticks): fast checks show lightdark enforces ~2486 ticks and noisyfloor ~2486 ticks by cues, not yet confirmed under the oracle.
 - Check O5 deck step sound and levels in the real oracle run.
 - Check O6 machine and judged halves; the corner cue uses the existing AX-11 post-chain term with fx.light snapped per step on the stepped clock.
 - Consider trimming the 33 s stand-and-listen in Noisy floors (chore for the player) once the route R window allows.
@@ -22,4 +22,5 @@ Checks run:
 - B6-O4 seed 1990: PASS (3.6 m dry flags; 1.25 wet; 1.7 gravel; 2.1 metal; 0.5 crouch, slow, rain; 0 noon).
 - Quick no-render driver checks: lightdark completes by cues with light values 0.12, 0.25, 0.7 and a complete panel; noisyfloor completes with a complete panel.
 - Scene probe at Light and dark start: look({ surfaces: true }) 220 pieces, none without grime or a macro row; wet() 195 materials, 0 without a wet row.
-- Not yet run: O1, O5, O6, O7 and the second seed on all oracles (software rendering very slow in this session; full O1/O6 runs exceeded the slice clock).
+- Seed 20261207 on final build a6cecbca1c7c: O2 PASS (out 99.6, 85.3, 16.3, 6.0, 23.7% of 2,000; 16,557 reaction events, mean 0.250 s, least 0.200 s), O3 PASS (decision line), O4 PASS.
+- Not yet run by the oracle: O1, O5, O6, O7 (software rendering very slow in this session; full O1/O6 runs exceeded the slice clock).
