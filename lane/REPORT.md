@@ -4,7 +4,7 @@
 - Base: origin/lane-base/look-b1 built to /home/claude/dist-SB4-base, build 50c0478b51c1.
 - Slice 3 build (source 1144967ba): de44de8c1675, rebuilt to /home/claude/dist-SB4-s3; its bundle embeds escaped pad_check text whose parsed labs.json object is identical to the final build's.
 - Slice 4 trial build 1ae47e550a59: data/labs.json with pad_check restored and sound_lead_s 0.015 added to fight_lab.
-- Final slice 4 build 817acff23ba3: sound_lead_s removed (rowSound lead 0 in src/audio.js), pad_check byte-for-byte base text; built /home/claude/dist-SB4. Its parsed labs.json data and source behaviour equal de44de8c1675 (only B1's pad_check text formatting differs).
+- Final slice 4 build 6dfeca7fa284: sound_lead_s removed (rowSound lead 0 in src/audio.js), pad_check byte-for-byte base text; built /home/claude/dist-SB4. Its parsed labs.json data equals de44de8c1675 except the pad_check text (same values) and the fight_lab.src description string; B4 code is unchanged (only a comment).
 
 ## B4 results on final runtime
 The final build's parsed data and code equal de44de8c1675, whose full oracle suite passed twice on both seeds in slice 3 (lane/sub-B4/out3p1-*.json, out3p2-*.json):
@@ -26,7 +26,7 @@ Slice 4 pass 1 on trial build 1ae47e550a59 (with sound_lead_s 0.015), both seeds
 - B4-O4 seed 20261207 on 1ae47e550a59: PASS (fist reached 0.897 m, knockdown 0.7 s, no ko, nobody dead; choke out 7.6 s, out for 12 s, dead False).
 - B4-O5 seed 20261207 on 1ae47e550a59: PASS (rungs 5 in order: stare, squareup, threat, shove, strike; driverError None).
 - B4-O6 seed 20261207 on 1ae47e550a59: FAIL (one FAIL unheard {'whoosh': 0, 'impact': 0, 'pain': 1, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}; behind PASS unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}; behind FAIL unheard {'whoosh': 1, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}).
-O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seeds; one pain_cry unseen seed 20261207), so the key was removed. A fresh full suite was not rerun on 817acff23ba3 in the slice time left; its B4 runtime equals de44de8c1675 as verified by JSON equality and bundle comparison (only embedded pad_check text differs).
+O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seeds; one pain_cry unseen seed 20261207), so the key was removed. A fresh full suite was not rerun on 6dfeca7fa284 in the slice time left; its B4 runtime equals de44de8c1675 as verified by JSON equality and bundle comparison (only embedded pad_check text differs).
 
 ## Route status (unchanged, B-190)
 - O5 route P passes both seeds on de44de8c1675 (out3-P-*). Route R passes but perturb.complete is false (mark 156/215 plus replay 120 beyond the drivers' 24/41 tick start); verifier asked to pick P or amend the mark window.
@@ -34,7 +34,7 @@ O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seed
 ## Checks
 - Determinism lint: `LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/determinism_lint.mjs --files src/fightcore.js` -> DETERMINISM LINT: 0 in 1 simulation files; `--root .` -> 0 in 122 simulation files. (acorn present under ready-start node_modules.)
 - Data validator: `python3 harness/data_validator.py --data data` -> 0 failures in 292 files (0 of 9885 records without src).
-- Final build 817acff23ba3 smoke: B4-O5 PASS both seeds (five rungs in order: stare, squareup, threat, shove, strike; out4-O5-*.json).
+- Final build 6dfeca7fa284 smoke: B4-O5 PASS both seeds (five rungs in order: stare, squareup, threat, shove, strike; out4-O5-*.json).
 - B1 padcheck (`test/builder/b1_padcheck.mjs`): base and change builds, seeds 1990 and 20261207: all four runs "PAD CHECK: all passed" (lane/sub-B4/slice4-checks.txt).
 - B1 walking drivers: `node test/oracles/B1/run.mjs DIST --only O1 --seed 1990` on base and change -> B1-O1 PASS both, identical detail: all five drills (pace, turns, rooms, doors, recentre) complete with why null and titleLabs true (lane/sub-B4/b1-base.json, b1-change.json).
 

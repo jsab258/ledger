@@ -586,7 +586,7 @@
   "tail_share": 0.18
  },
  "fight_lab": {
-  "src": "B4 the fight core (1.3.1 to 1.3.4, CS-01 to CS-03, CS-08, CS-13 revision 1, CS-26, 5.5.6); every value a builder's first value inside the part's band unless a source is named; sound_hold_s 1.0, sound_tail_share 0.12 and sound_lead_s 0.015 are builder's first values so each fight layer stays above the harness's -60 dB floor across a blocked frame (as B1's step_sound and door_sound tails) and its first sampled read never ties a same-row sound started the step before (B-189)",
+  "src": "B4 the fight core (1.3.1 to 1.3.4, CS-01 to CS-03, CS-08, CS-13 revision 1, CS-26, 5.5.6); every value a builder's first value inside the part's band unless a source is named; sound_hold_s 1.0 and sound_tail_share 0.12 are builder's first values so each fight layer stays above the harness's -60 dB floor across a blocked frame (as B1's step_sound and door_sound tails); no sound lead is applied (sound_lead_s 0.015 failed O6 in slice 4; B-191)",
   "timing": {
    "jab_lands_s": 0.22,
    "heavy_lands_s": 0.7,

@@ -4,7 +4,7 @@ Builds:
 - base origin/lane-base/look-b1: 50c0478b51c1 (/home/claude/dist-SB4-base)
 - slice 3 source 1144967ba rebuilt: de44de8c1675 (/home/claude/dist-SB4-s3)
 - trial with sound_lead_s 0.015: 1ae47e550a59 (/home/claude/dist-SB4 before removal)
-- final: 817acff23ba3 (/home/claude/dist-SB4), parsed labs.json equal to de44de8c1675
+- final: 6dfeca7fa284 (/home/claude/dist-SB4), parsed labs.json differs from de44de8c1675 only in the pad_check text (same values) and the fight_lab.src description string (no sound_lead_s claim); source comments only otherwise
 
 Determinism lint:
 LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/determinism_lint.mjs --files src/fightcore.js
@@ -31,4 +31,4 @@ B4 pass 1 on trial build 1ae47e550a59 (sound_lead_s 0.015), seeds 1990 and 20261
 - O6 FAIL on both seeds: choke blow_whoosh unheard both seeds; one pain_cry unseen seed 20261207 (detail in out4p1-1990.json and out4p1-20261207.json)
 B4 full suite passes 1 and 2 on de44de8c1675, both seeds: all six PASS (out3p1-*.json, out3p2-*.json)
 
-Final build 817acff23ba3 O5 smoke (both seeds): PASS, five rungs in order stare, squareup, threat, shove, strike (out4-O5-1990.json, out4-O5-20261207.json)
+Final build 6dfeca7fa284 O5 smoke (both seeds): PASS, five rungs in order stare, squareup, threat, shove, strike (out4-O5-1990.json, out4-O5-20261207.json)
