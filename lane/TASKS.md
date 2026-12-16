@@ -1,9 +1,9 @@
-# B4 slice 2 tasks
+# B4 slice 3 tasks
 
-1. [done] Build dist b6e81eae34f1 and start oracle runs on both seeds in background.
-2. [done] Rerun O6 (and O4) on seed 1990: O4 and O6 pass; O6 one scene unheard counts all 0, behind fist and choke pass.
-3. [done] Run O1 to O6 on seed 20261207: all six pass on build b6e81eae34f1 (O1 same twice with 14 contacts, O2 timings, O3 reads/blocks/slip, O4 fist and choke, O5 five rungs, O6 all layers heard, no music).
-4. [done] No failing oracle to fix; build unchanged (b6e81eae34f1).
-5. [done] Second pass of O1 to O6 on both seeds (O1-O5 pass both seeds; O6 seed 1990 pass, seed 20261207 failed one impact; fixed B-189 build de44de8c1675, O6-only rerun passes both seeds).
-6. [part] Routes: O5 route P passes both seeds with pad presses; O5 route R passes both seeds but the driver's start ticks fewer than 60 so the route's mark never fired (owed to the verifier).
-7. [done] Write build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md, commit.
+1. [done] Build de44de8c1675 and measure one oracle run (O5 seed 1990 route R: 29 s; full suite pass 1 about 14.5 min with both seeds in parallel).
+2. [done] Run full B4 oracle suite pass 1 on both seeds, build de44de8c1675: O1 to O6 pass on both seeds, exit 0 each.
+3. [done] Run full B4 oracle suite pass 2 on both seeds, build de44de8c1675: O1 to O6 pass on both seeds, exit 0 each.
+4. [done] O5 route P run on both seeds on de44de8c1675: PASS; full --route P not run (route R decision below; O5 route P covers the driver start under P).
+5. [done] Route R decided in B-190: marks 156/215 plus replay 120 lie beyond the driver start (24 ticks, 41 with ladder default); no tick padding; verifier asked to pick P or amend the oracle mark window.
+6. [done] O5 route R run on both seeds on de44de8c1675: PASS but perturb not applied (complete false; B-190).
+7. [done] Write build/HANDOFF.json (valid), lane/REPORT.md, lane/HANDOFF.md, build/PROGRESS.md line, commit.
