@@ -1,0 +1,11 @@
+PASS O1 A1-O1 start hash
+PASS O5 A1-O5 determinism lint
+PASS O8 A1-O8 layers
+PASS O4 A1-O4 game hour
+PASS O6 A1-O6 faults on screen
+PASS O2 A1-O2 tick budget
+PASS O7 A1-O7 reload never rerolls
+PASS O3 A1-O3 week same record
+PASS O9 A1-O9 input moves Frank
+PASS O10 A1-O10 real frames step the game
+PASS O11 A1-O11 launch on load

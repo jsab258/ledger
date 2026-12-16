@@ -1,0 +1,383 @@
+{
+ "step": "A1",
+ "results": [
+  {
+   "oracle": "A1-O1 start hash",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Finish: \"the start matches its hash\"; blueprint 9.13.3; TP-09",
+   "detail": "ready_start.py check exit 0: ready-made start matches its manifest",
+   "id": "O1"
+  },
+  {
+   "oracle": "A1-O5 determinism lint",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Finish (\"the determinism lint clean\"); STAGE-1-PROMPT 2 build rules",
+   "detail": "determinism_lint exit 0: DETERMINISM LINT: 0 in 122 simulation files",
+   "id": "O5"
+  },
+  {
+   "oracle": "A1-O8 layers",
+   "pass": true,
+   "source": "blueprint 9.13.1 (\"no layer calls upward\"; import check); TP-02.5; TP-05; blueprint 8.11.2",
+   "detail": {
+    "simulationFiles": 122,
+    "upward": []
+   },
+   "id": "O8"
+  },
+  {
+   "oracle": "A1-O4 game hour",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Finish (\"a game hour takes 120 real seconds\"); ruling of 24 Nov; blueprint 8.11.2; STAGE-1-PROMPT 2 (time only from the harness clock)",
+   "detail": [
+    {
+     "seed": 1990,
+     "start": {
+      "seed": 1990,
+      "step": 0.016666666666666666,
+      "tick": 14040,
+      "real": 234,
+      "game": 1053
+     },
+     "hours": [
+      {
+       "seed": 1990,
+       "step": 0.016666666666666666,
+       "tick": 21240,
+       "real": 354,
+       "game": 1113
+      },
+      {
+       "seed": 1990,
+       "step": 0.016666666666666666,
+       "tick": 28440,
+       "real": 474,
+       "game": 1173
+      }
+     ],
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "start": {
+      "seed": 20261207,
+      "step": 0.016666666666666666,
+      "tick": 14040,
+      "real": 234,
+      "game": 1053
+     },
+     "hours": [
+      {
+       "seed": 20261207,
+       "step": 0.016666666666666666,
+       "tick": 21240,
+       "real": 354,
+       "game": 1113
+      },
+      {
+       "seed": 20261207,
+       "step": 0.016666666666666666,
+       "tick": 28440,
+       "real": 474,
+       "game": 1173
+      }
+     ],
+     "pass": true
+    }
+   ],
+   "id": "O4"
+  },
+  {
+   "oracle": "A1-O6 faults on screen",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Finish (\"FAULTS on screen\"); TECH-PLAN 2 via blueprint 8.11.2; TP-08.4; FINISH-1 section 3",
+   "detail": [
+    {
+     "seed": 1990,
+     "emptyBefore": true,
+     "planted": true,
+     "shown": true,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "emptyBefore": true,
+     "planted": true,
+     "shown": true,
+     "pass": true
+    }
+   ],
+   "id": "O6"
+  },
+  {
+   "oracle": "A1-O2 tick budget",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Finish (logic 99.9th under 4 ms over 6,000 ticks; town at most 2 ms a frame); FINISH-1 \"Logic step\"; blueprint 8.11.1, 8.11.2; TP-06.2; amended on the O2 ruling (a1_carry)",
+   "detail": [
+    {
+     "seed": 1990,
+     "toControl": 0,
+     "atControl": 936,
+     "hourMinute": 960,
+     "settle": 0,
+     "window": [
+      936,
+      986
+     ],
+     "ticksLogged": 6000,
+     "p999": 2.800000000745058,
+     "townRead": 6000,
+     "townAbove0": 123,
+     "townWorst": 1,
+     "townMissing": 0,
+     "underReported": false,
+     "perfP999": 2.800000000745058,
+     "pageErrors": 0,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "toControl": 0,
+     "atControl": 936,
+     "hourMinute": 960,
+     "settle": 0,
+     "window": [
+      936,
+      986
+     ],
+     "ticksLogged": 6000,
+     "p999": 3.199999999254942,
+     "townRead": 6000,
+     "townAbove0": 164,
+     "townWorst": 1.5,
+     "townMissing": 0,
+     "underReported": false,
+     "perfP999": 3.199999999254942,
+     "pageErrors": 0,
+     "pass": true
+    }
+   ],
+   "id": "O2"
+  },
+  {
+   "oracle": "A1-O7 reload never rerolls",
+   "pass": true,
+   "source": "law 5 (\"the same save and acts give the same world; a reload never rerolls\"); TP-08.3; blueprint 9.13.3",
+   "detail": [
+    {
+     "seed": 1990,
+     "same": true,
+     "firstDifferenceAt": null,
+     "ticks": [
+      35640,
+      35640
+     ],
+     "readings": 12,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "same": true,
+     "firstDifferenceAt": null,
+     "ticks": [
+      35640,
+      35640
+     ],
+     "readings": 12,
+     "pass": true
+    }
+   ],
+   "id": "O7"
+  },
+  {
+   "oracle": "A1-O3 week same record",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Finish (\"one game week twice from one seed gives the same record\"); law 5; blueprint 9.13.1 (\"same seed, same week\"); L5",
+   "detail": [
+    {
+     "seed": 1990,
+     "same": true,
+     "firstDifferenceAt": null,
+     "digests": [
+      "3d10b336d832b1bfd66fbcc7d7bc893d6d488befffc1319279585e612080c552",
+      "3d10b336d832b1bfd66fbcc7d7bc893d6d488befffc1319279585e612080c552"
+     ],
+     "faultReadings": 0,
+     "moved": true,
+     "saveOk": true,
+     "pageErrors": [],
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "same": true,
+     "firstDifferenceAt": null,
+     "digests": [
+      "e2691bad17336b7355fa1aa582a5e090d8188a0e544c0f368dca61b38249bfb2",
+      "e2691bad17336b7355fa1aa582a5e090d8188a0e544c0f368dca61b38249bfb2"
+     ],
+     "faultReadings": 0,
+     "moved": true,
+     "saveOk": true,
+     "pageErrors": [],
+     "pass": true
+    }
+   ],
+   "id": "O3"
+  },
+  {
+   "oracle": "A1-O9 input moves Frank",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Builds (9.13.3 press and control; TP-08.3); 9.13.1 one input layer; 8.11.2 walking in logic steps; A1 oracle hardening (advisor, 8 Dec)",
+   "detail": [
+    {
+     "seed": 1990,
+     "toControl": 0,
+     "still": 0,
+     "w": 3.139,
+     "s": 3.052,
+     "dot": -9.507,
+     "heldSaysMoves": true,
+     "pausedSays": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": true
+     },
+     "pausedW": 0,
+     "pageErrors": 0,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "toControl": 0,
+     "still": 0,
+     "w": 3.139,
+     "s": 3.052,
+     "dot": -9.507,
+     "heldSaysMoves": true,
+     "pausedSays": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": true
+     },
+     "pausedW": 0,
+     "pageErrors": 0,
+     "pass": true
+    }
+   ],
+   "id": "O9"
+  },
+  {
+   "oracle": "A1-O10 real frames step the game",
+   "pass": true,
+   "source": "blueprint 8.11.2 (fixed 1/60 s step, accumulator, at most 5 steps a frame; walking independent of the frame rate); STAGE-1-PROMPT 5 A1 Builds and Finish (120 real seconds a game hour); 9.13.3 the door tick; A1 oracle hardening (advisor, 8 Dec)",
+   "detail": [
+    {
+     "seed": 1990,
+     "tick": {
+      "answer": {
+       "ok": true,
+       "steps": 50
+      },
+      "counted": 50,
+      "minutes": 0.4167
+     },
+     "tickPass": true,
+     "control": true,
+     "toControlMs": 1934,
+     "window": {
+      "frames": 7,
+      "stepsCounted": 35,
+      "stepsInFrames": 35,
+      "owed": 31,
+      "worstFrame": 5,
+      "minutes": 0.2917,
+      "moved": 0.65
+     },
+     "realPass": true,
+     "afterStall": [
+      5,
+      5,
+      5
+     ],
+     "stallPass": true,
+     "pageErrors": 0,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "tick": {
+      "answer": {
+       "ok": true,
+       "steps": 50
+      },
+      "counted": 50,
+      "minutes": 0.4167
+     },
+     "tickPass": true,
+     "control": true,
+     "toControlMs": 2034,
+     "window": {
+      "frames": 7,
+      "stepsCounted": 35,
+      "stepsInFrames": 35,
+      "owed": 31,
+      "worstFrame": 5,
+      "minutes": 0.2917,
+      "moved": 0.65
+     },
+     "realPass": true,
+     "afterStall": [
+      5,
+      5,
+      5
+     ],
+     "stallPass": true,
+     "pageErrors": 0,
+     "pass": true
+    }
+   ],
+   "id": "O10"
+  },
+  {
+   "oracle": "A1-O11 launch on load",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Builds (the start; 9.13.3 the door beside the game); blueprint 8.11.1 \"page open to title 5 s\" (recorded here, judged on his PC); A1 oracle hardening (advisor, 8 Dec)",
+   "detail": [
+    {
+     "opening": 1,
+     "titleMs": 15220,
+     "frames": {
+      "steps": 20,
+      "frames": 5,
+      "wrapped": true,
+      "doorCalls": 0,
+      "firstStepAt": 4555.699999999255,
+      "firstDoorAt": null
+     },
+     "differShare": 0.5741888443310245,
+     "pageErrors": 0,
+     "pass": true
+    },
+    {
+     "opening": 2,
+     "titleMs": 14712,
+     "frames": {
+      "steps": 20,
+      "frames": 5,
+      "wrapped": true,
+      "doorCalls": 0,
+      "firstStepAt": 4113.4000000003725,
+      "firstDoorAt": null
+     },
+     "differShare": 0.5741888443310245,
+     "pageErrors": 0,
+     "pass": true
+    }
+   ],
+   "id": "O11"
+  }
+ ]
+}

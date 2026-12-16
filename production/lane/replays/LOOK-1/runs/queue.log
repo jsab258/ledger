@@ -21,3 +21,13 @@
 02:17 copied C5 frames for p2
 03:07 end C6-p1 exit 1 3044s
 03:07 start C6-p2
+03:57 end C6-p2 exit 1 3021s
+03:57 start A1-p1
+04:39 end A1-p1 exit 0 2488s
+04:39 start A1-p2
+05:20 end A1-p2 exit 0 2453s
+05:20 start A4-p1
+06:07 end A4-p1 exit 1 2806s
+06:07 start A4-p2
+06:53 end A4-p2 exit 1 2803s
+06:53 start A5-p1

@@ -1,0 +1,371 @@
+[
+ {
+  "oracle": "C6-O1 every lit outdoor material has a wet row",
+  "pass": false,
+  "source": "STAGE-1-PROMPT 5 C6 Finish (every lit outdoor material has a wet row); 5.12.1 (the wet row; Standard; S line material audit; LEDGER materials)",
+  "detail": {
+   "misses": [
+    "1990 outdoor disagrees: 131 (town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint)",
+    "1990 outdoor with no wet row: 33 (7e7aa7a2-24f1-4f77-856a-ed943f6bbb8f; 948018c4-ac9a-4029-937e-7aab599540f8; the harbour; floor; ceiling; screen)",
+    "20261207 outdoor disagrees: 131 (town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint; town: listed outdoor true, drawn outside the footprint)",
+    "20261207 outdoor with no wet row: 33 (69a7b2cf-132a-4cdc-977b-449f807530b9; 1334ab34-40ce-4cad-b722-cc7e832384b1; the harbour; floor; ceiling; screen)"
+   ],
+   "measured": {
+    "1990": {
+     "drawnLit": 198,
+     "outdoor": 96,
+     "listed": 198,
+     "kinds": [
+      "default",
+      "paving",
+      "asphalt",
+      "kerbstone",
+      "paint",
+      "glass",
+      "metal"
+     ]
+    },
+    "20261207": {
+     "drawnLit": 198,
+     "outdoor": 96,
+     "listed": 198,
+     "kinds": [
+      "default",
+      "paving",
+      "asphalt",
+      "kerbstone",
+      "paint",
+      "glass",
+      "metal"
+     ]
+    }
+   },
+   "footprint": {
+    "x0": -100,
+    "x1": 575.125,
+    "y0": -48,
+    "y1": 560
+   }
+  }
+ },
+ {
+  "oracle": "C6-O2 wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.3.2 prior research (wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22); 5.12.1 (darkening 0.28 and 0.43 from wet_street_table); light-weather.json wet_street_rain",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": [
+     {
+      "kind": "paving",
+      "name": "paving",
+      "dry": 0.25,
+      "factor": 0.5700000000000001,
+      "wet": 0.1425
+     },
+     {
+      "kind": "asphalt",
+      "name": "asphalt",
+      "dry": 0.104,
+      "factor": 0.72,
+      "wet": 0.0749
+     },
+     {
+      "kind": "kerbstone",
+      "name": "kerbstone",
+      "dry": 0.203,
+      "factor": 0.5700000000000001,
+      "wet": 0.1157
+     }
+    ],
+    "20261207": [
+     {
+      "kind": "paving",
+      "name": "paving",
+      "dry": 0.25,
+      "factor": 0.5700000000000001,
+      "wet": 0.1425
+     },
+     {
+      "kind": "asphalt",
+      "name": "asphalt",
+      "dry": 0.104,
+      "factor": 0.72,
+      "wet": 0.0749
+     },
+     {
+      "kind": "kerbstone",
+      "name": "kerbstone",
+      "dry": 0.203,
+      "factor": 0.5700000000000001,
+      "wet": 0.1157
+     }
+    ]
+   },
+   "share": {
+    "asphalt": 0.72,
+    "paving": 0.57,
+    "kerbstone": 0.57
+   },
+   "range": {
+    "asphalt": [
+     0.07,
+     0.08
+    ],
+    "paving": [
+     0.13,
+     0.22
+    ]
+   }
+  }
+ },
+ {
+  "oracle": "C6-O3 the shaded street keeps 0.8 of the grey day in a bright spell",
+  "pass": false,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.12.2 step 2 (bright spell: shaded street at least 0.8 of the grey day, tested not assumed); 5.3.3; light-weather.json bright_spell",
+  "detail": {
+   "misses": [
+    "1990 mickeys_front: shaded street 0.3439 in the spell against 0.5211 grey (0.660, under 0.8)",
+    "20261207 mickeys_front: shaded street 0.3439 in the spell against 0.5211 grey (0.660, under 0.8)"
+   ],
+   "measured": {
+    "1990": [
+     {
+      "stand": "landing",
+      "shadeShare": 0.578,
+      "litShare": 0.422,
+      "grey": 0.3332,
+      "spell": 0.4407,
+      "ratio": 1.323
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "shadeShare": 0.49,
+      "litShare": 0.51,
+      "grey": 0.4369,
+      "spell": 0.3515,
+      "ratio": 0.804
+     },
+     {
+      "stand": "mickeys_front",
+      "shadeShare": 0.12,
+      "litShare": 0.88,
+      "grey": 0.5211,
+      "spell": 0.3439,
+      "ratio": 0.66
+     },
+     {
+      "stand": "mickeys_yard",
+      "shadeShare": 0.097,
+      "litShare": 0.903
+     }
+    ],
+    "20261207": [
+     {
+      "stand": "landing",
+      "shadeShare": 0.578,
+      "litShare": 0.422,
+      "grey": 0.3332,
+      "spell": 0.4407,
+      "ratio": 1.323
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "shadeShare": 0.49,
+      "litShare": 0.51,
+      "grey": 0.4369,
+      "spell": 0.3515,
+      "ratio": 0.804
+     },
+     {
+      "stand": "mickeys_front",
+      "shadeShare": 0.12,
+      "litShare": 0.88,
+      "grey": 0.5211,
+      "spell": 0.3439,
+      "ratio": 0.66
+     },
+     {
+      "stand": "mickeys_yard",
+      "shadeShare": 0.097,
+      "litShare": 0.903
+     }
+    ]
+   },
+   "keep": 0.8
+  }
+ },
+ {
+  "oracle": "C6-O4 nothing wet over 0.3 m under an awning, no rain there",
+  "pass": false,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.12.1 Dry under awnings and S line (100 frames); 5.12.4 (drops removed under cover; S line); data/map.json shelters",
+  "detail": {
+   "misses": [
+    "1990: no sheltered box holds shelter_bus_qs (116.4, 34.5)",
+    "1990: 11663 wet readings more than 0.3 m inside a sheltered box (over 0.12 x 1 + 0.03): shelter_landing frame 0 point 0: 0.369; shelter_landing frame 0 point 1: 0.337; shelter_landing frame 0 point 2: 0.227; shelter_landing frame 0 point 3: 0.204",
+    "20261207: no sheltered box holds shelter_bus_qs (116.4, 34.5)",
+    "20261207: 11663 wet readings more than 0.3 m inside a sheltered box (over 0.12 x 1 + 0.03): shelter_landing frame 0 point 0: 0.369; shelter_landing frame 0 point 1: 0.337; shelter_landing frame 0 point 2: 0.227; shelter_landing frame 0 point 3: 0.204"
+   ],
+   "measured": {
+    "1990": {
+     "boxes": 8,
+     "used": [
+      "shelter_landing"
+     ],
+     "cameras": 6,
+     "underCameras": 3,
+     "skippedOverWater": [
+      "shelter_landing camera at 3.0, -11.4"
+     ],
+     "floorPoints": 128,
+     "floorMissed": 0,
+     "frames": 102,
+     "controlPoints": 5695,
+     "wetOver": 11663,
+     "controlWetness": 0.874,
+     "insideStreak": 0,
+     "controlStreak": 0.0123
+    },
+    "20261207": {
+     "boxes": 8,
+     "used": [
+      "shelter_landing"
+     ],
+     "cameras": 6,
+     "underCameras": 3,
+     "skippedOverWater": [
+      "shelter_landing camera at 3.0, -11.4"
+     ],
+     "floorPoints": 128,
+     "floorMissed": 0,
+     "frames": 102,
+     "controlPoints": 5695,
+     "wetOver": 11663,
+     "controlWetness": 0.874,
+     "insideStreak": 0,
+     "controlStreak": 0.0123
+    }
+   }
+  }
+ },
+ {
+  "oracle": "C6-O5 nothing under the ground in a reflection",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.12.3 (the mirror below the road plane, oblique clipping; S line 50 frames)",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": [
+     {
+      "stand": "landing",
+      "control": 0.1189,
+      "worst": 0,
+      "framesOver": 0
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "control": 0.0679,
+      "worst": 0,
+      "framesOver": 0
+     }
+    ],
+    "20261207": [
+     {
+      "stand": "landing",
+      "control": 0.1192,
+      "worst": 0,
+      "framesOver": 0
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "control": 0.068,
+      "worst": 0,
+      "framesOver": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "oracle": "C6-O6 the bright spell after rain passes the rubric",
+  "pass": false,
+  "source": "STAGE-1-PROMPT 5 C6 Proves (the bright spell after rain on Quay Street), Finish (the rubric); 5.12.1 and 5.12.3 H lines; 5.3.3; BUILD-METHOD 4.12",
+  "detail": {
+   "misses": [
+    "judge owed: no verdicts record (C6_VERDICTS)"
+   ],
+   "measured": {
+    "1990": [
+     {
+      "n": 1,
+      "nearBlack": 0.0804,
+      "lumaStd": 42
+     },
+     {
+      "n": 2,
+      "nearBlack": 0.0535,
+      "lumaStd": 37.46
+     },
+     {
+      "n": 3,
+      "nearBlack": 0.0601,
+      "lumaStd": 48.04
+     },
+     {
+      "n": 4,
+      "nearBlack": 0.1234,
+      "lumaStd": 31.39
+     },
+     {
+      "n": 5,
+      "nearBlack": 0.1808,
+      "lumaStd": 49.11
+     },
+     {
+      "n": 6,
+      "nearBlack": 0.0801,
+      "lumaStd": 42.02
+     }
+    ],
+    "20261207": [
+     {
+      "n": 1,
+      "nearBlack": 0.0804,
+      "lumaStd": 42
+     },
+     {
+      "n": 2,
+      "nearBlack": 0.0535,
+      "lumaStd": 37.46
+     },
+     {
+      "n": 3,
+      "nearBlack": 0.0602,
+      "lumaStd": 48.04
+     },
+     {
+      "n": 4,
+      "nearBlack": 0.1237,
+      "lumaStd": 31.38
+     },
+     {
+      "n": 5,
+      "nearBlack": 0.1808,
+      "lumaStd": 49.1
+     },
+     {
+      "n": 6,
+      "nearBlack": 0.0802,
+      "lumaStd": 42.03
+     }
+    ]
+   },
+   "keyframes": "/home/claude/kf/C6-p2"
+  }
+ },
+ {
+  "oracle": "O7",
+  "pass": false,
+  "detail": "no output"
+ }
+]

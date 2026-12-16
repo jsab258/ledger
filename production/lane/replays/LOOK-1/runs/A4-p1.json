@@ -1,0 +1,84 @@
+[
+ {
+  "oracle": "A4-O1 control on the landing",
+  "pass": true,
+  "source": "A4 Finish \"control within 1.5 real minutes of New game\"; S01 Must happen (control, ends by itself); SPINE-CARDS S01 the ferry landing",
+  "detail": [
+   {
+    "seed": 1990,
+    "controlSteps": 1200,
+    "controlSeconds": 20,
+    "control": true,
+    "frank": {
+     "x": 15,
+     "y": -18,
+     "space": "street"
+    },
+    "onLanding": true,
+    "within20s": true,
+    "pageErrors": 0,
+    "pass": true
+   },
+   {
+    "seed": 20261207,
+    "controlSteps": 1200,
+    "controlSeconds": 20,
+    "control": true,
+    "frank": {
+     "x": 15,
+     "y": -18,
+     "space": "street"
+    },
+    "onLanding": true,
+    "within20s": true,
+    "pageErrors": 0,
+    "pass": true
+   }
+  ]
+ },
+ {
+  "oracle": "O2",
+  "pass": false,
+  "detail": "no output"
+ },
+ {
+  "oracle": "A4-O3 input within 100 ms",
+  "pass": true,
+  "source": "A4 Finish \"input answers within 100 ms\"; 1.1.1 ER-INPUT-01; 6.6; VERB-BOOK left stick; 8.11.2 (6 steps)",
+  "detail": [
+   {
+    "seed": 1990,
+    "still": 0,
+    "keysStart": 2,
+    "keysTurn": 1,
+    "keysStop": 1,
+    "padPress": true,
+    "padStart": 2,
+    "padStop": 1,
+    "heldStep": 0.0267,
+    "padHeldStep": 0.0267,
+    "pageErrors": 0,
+    "pass": true
+   },
+   {
+    "seed": 20261207,
+    "still": 0,
+    "keysStart": 2,
+    "keysTurn": 1,
+    "keysStop": 1,
+    "padPress": true,
+    "padStart": 2,
+    "padStop": 1,
+    "heldStep": 0.0267,
+    "padHeldStep": 0.0267,
+    "pageErrors": 0,
+    "pass": true
+   }
+  ]
+ },
+ {
+  "oracle": "O4",
+  "pass": false,
+  "detail": "no output"
+ }
+]
