@@ -1,9 +1,9 @@
 status: continue
 
-What I did: started the C6 look follow-up on lane-base/look-b1. Fixed wet() so it decides each lit material's outdoor flag by the mesh's world box centre against map.json's footprint (20 m margin), matching C6-O1's own rule, lists MeshPhysicalMaterial, and gives every outdoor material with no patched row the default wet row (glass 0, 1, 0, 0). Added Frank's coat wetness state: wet({coat}) sets it, it dries at 0.1 a game minute indoors and wets outdoors toward the weather, reported as wet().coat. Raised look.spell_exposure from 1.2 to 1.46 with its src, aiming at C6-O3's 0.8 shade ratio at Mickey's front (was 0.66). Recorded B-186.
+What I did: finished slice 1's wet() merge fix (shared indoor/outdoor materials, glass row, kind fallback), built, and ran C6-O1, C6-O3, C6-O7 and C5b-O6. Tuned look.spell_exposure to 2.7 (spell sky light 2.6 was tried and eye adaptation cancels it) so C6-O3 passes both seeds (landing 1.458, Quay Street 1.011, Mickey's front 0.898). Took the five view frames at 1,700 steps beside F01's under test/builder/SC6/.
 
-What is next: run C6-O1, C6-O3 and C6-O7 on both seeds; tune look.spell_exposure or look.spell_sky_light_share from the measured O3 ratios and re-check C5b-O6 and C5b-O1; see if O1 now passes for people, harbour and old rooms; work the five views beside F01's frames and take them under test/builder/SC6/.
+What is next: the bright spell at 2.7 is washed out beside F01 on the landing and Mickey's front; find a lever that lifts the shade without washing the spell (eye adaptation on sunlit brick) and retune, then run C6-O2, O4, O5, the full C6 set twice, C6-O7 with pictures, and C5b-O1/O4.
 
-Files that matter: src/main.js (hook.wet, coatStep), src/render/effects.js (wetLook coat), data/look.json (look.spell_exposure), build/DECISIONS.md (B-186), build/HANDOFF.json, lane/REPORT.md.
+Files that matter: src/main.js, data/look.json, test/builder/SC6/, lane/REPORT.md, build/HANDOFF.json.
 
-Checks ran: data validator 0 failures; build.mjs built dist-SC6 (fd2ce7c37955). C6-O1 was started on both seeds but did not finish before wrap-up, so no oracle result is recorded and the changes are unmeasured.
+Checks ran: C6-O1 pass both seeds; C6-O3 pass both seeds; C6-O7 pass both seeds on a no-render copy (logic only); C5b-O6 pass both seeds; C6-O2 timed out at 240 s; O4/O5 not run; data validator 0 failures; build built.

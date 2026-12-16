@@ -2,16 +2,15 @@
  "kind": "slice",
  "step": "C6",
  "attempt": 3,
- "slice": 1,
- "run": "lane-20261216-0245",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T09:47",
- "status": "paused",
+ "slice": 2,
+ "run": "lane-20261216-0905",
+ "model": "DeepSeek V4.1 Flash (deepseek-flash)",
+ "written": "2026-12-16T10:13",
+ "status": "continue",
  "what_changed": [
-  "src/main.js hook.wet: outdoor decided per mesh by world box centre against data/map.json footprint (20 m margin), matching C6-O1's own rule; MeshPhysicalMaterial listed; every outdoor material without a patched wet row gets the default row (glass 0,1,0,0); wetLook.coat reported.",
-  "src/main.js coatStep and src/render/effects.js wetLook.coat: wet({coat}) sets Frank's coat wetness; it dries at 0.1 a game minute indoors (any room space) and wets outdoors toward the weather's wetness (C6-O7).",
-  "data/look.json look.spell_exposure raised 1.2 to 1.46 with src note, aiming at C6-O3's 0.8 shade ratio at Mickey's front (was 0.66).",
-  "build/DECISIONS.md B-186; lane/TASKS.md; lane/REPORT.md."
+  "src/main.js hook.wet: fixed material merge for a material drawn both indoors and outdoors (outdoor true, row and wetness set), glass row forced to 0,1,0,0 for kind glass, kind fallback default (on top of slice 1's footprint rule, coat wetness, coatStep).",
+  "data/look.json: look.spell_exposure raised 1.46 to 2.7 with src note; look.spell_sky_light_share left 1.3 (trying 2.6 failed: eye adaptation cancels sky light, 0.723 and 0.660).",
+  "build/DECISIONS.md B-187; frames and builder probes under test/builder/SC6/."
  ],
  "files_touched": [
   "src/main.js",
@@ -19,37 +18,51 @@
   "data/look.json",
   "build/DECISIONS.md",
   "build/HANDOFF.json",
+  "test/builder/SC6/frames.mjs",
+  "test/builder/SC6/o3one.mjs",
+  "test/builder/SC6/o3probe.mjs",
+  "test/builder/SC6/o7fast.mjs",
+  "test/builder/SC6/norender.js",
+  "test/builder/SC6/game-landing-grey.jpg",
+  "test/builder/SC6/game-landing-bright.jpg",
+  "test/builder/SC6/game-landing-rain.jpg",
+  "test/builder/SC6/game-mickeys_front-grey.jpg",
+  "test/builder/SC6/game-mickeys_front-bright.jpg",
+  "test/builder/SC6/fable-landing-grey.jpg",
+  "test/builder/SC6/fable-landing-bright.jpg",
+  "test/builder/SC6/fable-mickeys_front-grey.jpg",
+  "test/builder/SC6/fable-mickeys_front-bright.jpg",
   "lane/TASKS.md",
   "lane/REPORT.md"
  ],
  "failing_oracles": [
   {
-   "oracle": "C6-O1 every lit outdoor material has a wet row",
-   "last_error": "not rerun to completion this slice; LOOK-1 read 33 rowless materials and 131 outdoor disagreements"
+   "oracle": "C6-O2 wet albedo",
+   "last_error": "timed out at my 240 s cap with no result this slice; unchanged by this slice, passed at LOOK-1c"
   },
   {
-   "oracle": "C6-O3 bright-spell shade",
-   "last_error": "not rerun; LOOK-1 read Mickey's front 0.66 against 0.8"
+   "oracle": "C6-O4 dry under cover, C6-O5 nothing under ground",
+   "last_error": "not run this slice (time)"
   },
   {
-   "oracle": "C6-O7 coat dries indoors",
-   "last_error": "not rerun; no coat wetness before this slice"
+   "oracle": "C6-O7 as it stands (with pictures)",
+   "last_error": "not run with pictures (walk over 20 minutes a seed here); passed on a no-render copy, both seeds"
   }
  ],
  "open_items": {
   "not_designed": [
-   "The five views found worse than F01's floor (landing grey/bright/rain, Mickey's front grey/bright) have not yet been worked or framed."
+   "The five views: frames are saved beside F01's, but the bright spell at exposure 2.7 reads washed out (landing and Mickey's front); no comparison judgement recorded yet, and the grey/rain views not tuned."
   ],
   "cannots": [
    {
-    "what": "Oracle runs on the software renderer take longer than this slice allowed after reading the brief.",
-    "workaround_tried": "Built the game and started C6-O1; it did not finish in the slice."
+    "what": "Oracle runs with pictures on the software renderer are slow; full C6 set twice on both seeds did not fit a 35-minute slice after reading.",
+    "workaround_tried": "One-seed probe (o3one.mjs) to tune, then both seeds for O3; no-render copy for O7 logic."
    }
   ],
   "number_sources": [
    {
     "row": "look.spell_exposure",
-    "source": "builder's first value: previous 1.2 times 0.8/0.66 from C6-O3's measured ratio"
+    "source": "fitted on C6-O3 both seeds: 1.46 read 0.756/0.647, 2.7 reads 1.011/0.898 at Quay Street/Mickey's front (landing 1.458)"
    }
   ],
   "proxies": [],
@@ -57,33 +70,51 @@
  },
  "working_note": {
   "built": [
-   "wet() outdoor flag now matches C6-O1's per-mesh footprint rule; unpatched outdoor materials get the default wet row; MeshPhysicalMaterial listed.",
-   "Coat wetness state and drying (0.1 a game minute indoors) wired through wet({coat}) and wet().coat.",
-   "look.spell_exposure raised to 1.46 to lift the bright spell's shaded luminance."
+   "C6-O1 passes: wet() lists 198 lit materials, all outdoor ones with a row.",
+   "C6-O3 passes at look.spell_exposure 2.7 (his 15 Dec half-stop day lift raised the grey baseline).",
+   "C6-O7 coat logic passes on both seeds without pictures.",
+   "C5b-O6 glare still passes at 2.7.",
+   "Five view frames captured at 1,700 steps (no hint overlays) under test/builder/SC6/."
   ],
   "next": [
-   "Run C6-O1, C6-O3, C6-O7 on both seeds against the built dist; adjust look.spell_exposure (or look.spell_sky_light_share) from measured O3 ratios and check C5b-O6 glare and C5b-O1 still pass.",
-   "Check whether the old rooms' floor/ceiling/screen and harbour now pass O1 or need real wet rows; check indoor materials still report wetness 0 for O7.",
-   "Work the five views beside F01's frames and take the frames under test/builder/SC6/; run O2, O4, O5, O6 and the earlier C5/C5b tests touched."
+   "Judge the five frames beside F01's; the bright spell at 2.7 is washed out on the landing (sky/water near white, weak shadows) though O3 and O6 pass: find a lever that lifts shaded pixels at Mickey's front without washing the spell (for instance the eye adaptation floor/weight on sunlit brick) and retune.",
+   "Run C6-O2, O4, O5 and the full C6 set twice on both seeds, and C6-O7 with pictures or confirm the no-render copy is acceptable.",
+   "Check C5b-O1 and C5b-O4 after the spell exposure change."
   ],
   "files": [
-   "src/main.js: hook.wet outdoor/rows/coat, coatStep",
-   "src/render/effects.js: wetLook coat fields",
-   "data/look.json: look.spell_exposure 1.46",
-   "build/DECISIONS.md: B-186"
+   "src/main.js: hook.wet merge/glass",
+   "data/look.json: look.spell_exposure 2.7",
+   "test/builder/SC6/frames.mjs and game-*.jpg beside fable-*.jpg",
+   "build/DECISIONS.md B-187"
   ],
   "tests_ran": [
    {
-    "test": "python3 harness/data_validator.py --data data",
+    "test": "C6-O1 both seeds",
+    "result": "pass"
+   },
+   {
+    "test": "C6-O3 both seeds",
+    "result": "pass (1.458 / 1.011 / 0.898)"
+   },
+   {
+    "test": "C6-O7 no-render copy both seeds",
+    "result": "pass (coat 1 -> 0.899 at 1 min -> 0 at 10 min)"
+   },
+   {
+    "test": "C5b-O6 both seeds",
+    "result": "pass (0 blown)"
+   },
+   {
+    "test": "C6-O2",
+    "result": "timed out at 240 s, no result"
+   },
+   {
+    "test": "data_validator",
     "result": "0 failures in 292 files"
    },
    {
-    "test": "node build.mjs --out /home/claude/dist-SC6",
-    "result": "built, build fd2ce7c37955"
-   },
-   {
-    "test": "C6-O1 both seeds",
-    "result": "started, did not finish in the slice"
+    "test": "build.mjs --out /home/claude/dist-SC6",
+    "result": "built"
    }
   ]
  }

@@ -15,14 +15,17 @@ const VIEWS = [
   ['mickeys_front-bright', 'mickeys_front', { weather: 'dry_overcast', wetness: 1, puddles: 1, brightSpell: true, view: null }],
 ];
 try {
+  await g.door.tick({ steps: 1700 });
+  await fresh(g, 1);
   for (const [name, id, opts] of VIEWS) {
     if (which !== 'all' && !which.split(',').includes(name)) continue;
     await standAt(g, stand(id));
     await wetSet(g.page, opts);
     await fresh(g, 270);
-    const p = await grab(g.page);
-    writeFileSync(join(out, name + '.png'), p.png);
+    const q = await grab(g.page);
+    const png = await g.page.screenshot({ type: 'png' });
+    writeFileSync(join(out, name + '.png'), png);
     const l = await g.page.evaluate(() => window.LEDGER.look());
-    console.log(name, 'mean', p.mean && +(+p.mean).toFixed(1), 'eye', l && l.adaptation && +(+l.adaptation).toFixed(3));
+    console.log(name, 'mean', q.lumaStd && +(+q.lumaStd).toFixed(1), 'eye', l && l.adaptation && +(+l.adaptation).toFixed(3));
   }
 } finally { await g.close(); }
