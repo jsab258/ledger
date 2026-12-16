@@ -1,0 +1,75 @@
+[
+ {
+  "oracle": "C6-O3 the shaded street keeps 0.8 of the grey day in a bright spell",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.12.2 step 2 (bright spell: shaded street at least 0.8 of the grey day, tested not assumed); 5.3.3; light-weather.json bright_spell",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": [
+     {
+      "stand": "landing",
+      "shadeShare": 0.574,
+      "litShare": 0.426,
+      "grey": 0.4036,
+      "spell": 0.5377,
+      "ratio": 1.333
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "shadeShare": 0.49,
+      "litShare": 0.51,
+      "grey": 0.5179,
+      "spell": 0.4622,
+      "ratio": 0.892
+     },
+     {
+      "stand": "mickeys_front",
+      "shadeShare": 0.119,
+      "litShare": 0.881,
+      "grey": 0.5959,
+      "spell": 0.4951,
+      "ratio": 0.831
+     },
+     {
+      "stand": "mickeys_yard",
+      "shadeShare": 0.095,
+      "litShare": 0.905
+     }
+    ],
+    "20261207": [
+     {
+      "stand": "landing",
+      "shadeShare": 0.574,
+      "litShare": 0.426,
+      "grey": 0.4036,
+      "spell": 0.5377,
+      "ratio": 1.333
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "shadeShare": 0.49,
+      "litShare": 0.51,
+      "grey": 0.5179,
+      "spell": 0.4622,
+      "ratio": 0.892
+     },
+     {
+      "stand": "mickeys_front",
+      "shadeShare": 0.119,
+      "litShare": 0.881,
+      "grey": 0.5959,
+      "spell": 0.4951,
+      "ratio": 0.831
+     },
+     {
+      "stand": "mickeys_yard",
+      "shadeShare": 0.095,
+      "litShare": 0.905
+     }
+    ]
+   },
+   "keep": 0.8
+  }
+ }
+]

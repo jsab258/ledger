@@ -2,22 +2,20 @@
  "kind": "slice",
  "step": "C6",
  "attempt": 3,
- "slice": 7,
+ "slice": 8,
  "run": "lane-20261216-1345",
  "model": "DeepSeek V4.1 Flash (deepseek-flash)",
- "written": "2026-12-16T14:15",
+ "written": "2026-12-16T14:45",
  "status": "continue",
  "what_changed": [
-  "Wet ground now reads the street mirror by its own point set on the mirror plane through the mirrored camera's view-projection (new shared uniform uReflVP, set in effects.js renderReflection; grime.js GROUND_REFL), F01's own method, and the height fade lvl stands at 1 for ground: the hill's flags and road at Mickey's front, which gave back no reflection at all, now reflect the street and sky (visible sheen and reflected fronts on the road in mickeys_front-grey and mickeys_front-bright).",
-  "The high-quality mirror picture is drawn at full size (effects.js QUAL.high refl 0.5 to 1) and the rain film reads it at mirror level 0.35 instead of 1.2 (data/look.json look.rain_film), so film reflections of railings, lamps and walls stay sharp.",
-  "Official C6-O3 on final build a9810f23626d, both seeds (lane/o3-new.json): landing 1.294 and 1.293, Quay Street from the quay 0.875, Mickey's front 0.821 (slice 6: 1.291, 0.861, 0.801); pass with wider margins. Official C6-O1, O2, O5 pass both seeds; C6-O7 no-render passes both seeds (lane/o125-new.json); data validator 0 failures.",
-  "Trials reverted: qSky dome reflection added to ground under every surface (landing-grey std 38.7 to 36.8, no visible gain); wet-ground specular boost gDamp (flags unchanged); spell exposure 1.46 with sky gain 1.40 (bright frames brighter, std unchanged: landing 135.9 and 46.2); spell sun gain and grade contrast in slice 6 already reverted.",
-  "Five views retaken on final build a9810f23626d (1600 by 900 JPEG): landing-grey 103.6 / 38.3 (F01 101.7 / 45.7), landing-bright 132.2 / 46.4 (F01 108.2 / 52.9), landing-rain 104.0 / 36.2, mickeys_front-grey 98.9 / 44.7 (F01 85.1 / 43.6), mickeys_front-bright 101.2 / 42.0 (F01 86.5 / 58.2)."
+  "Bright-spell grade contrast: new row look.spell_contrast_gain 1.12 multiplied into uContrast in effects.js only while a bright spell is outdoors (L.spell && !L.indoor); the day and night grades are untouched. A trial with a day-wide contrast gain (1.08 and 1.07) lifted spreads but failed C6-O1 and C6-O5 both seeds (the oracle's magenta probe read 0.24% and 0.19 to 0.24%, under 0.5%: AgX desaturates the bright probe under raised day contrast) and was removed.",
+  "Damp-ground darkening: new row look.wet_ground_dark 0.72 multiplies damp outdoor ground diffuse in grime.js GROUND_A (new uniform uGndDark set per ground material), on top of the calibrated wet share (C6-O2 reads data, not render).",
+  "Five views retaken on final build 477cd419f9d3 (1600 by 900 JPEG): landing-grey 103.1 / 39.7 (was 103.6 / 38.3; F01 101.7 / 45.7), landing-bright 133.1 / 51.2 (was 132.2 / 46.4; F01 108.2 / 52.9), landing-rain 103.7 / 37.1 (was 104.0 / 36.2), mickeys_front-grey 98.9 / 43.7 (was 98.9 / 44.7; F01 85.1 / 43.6), mickeys_front-bright 99.7 / 46.0 (was 101.2 / 42.0; F01 86.5 / 58.2).",
+  "Official C6 tests on build 477cd419f9d3, both seeds: O1, O2, O5 PASS (lane/o125-final.json); O3 PASS (lane/o3-final.json: landing 1.333, Quay Street from the quay 0.892, Mickey's front 0.831); C6-O7 no-render PASS (lane/o7-final.txt: coat door 1, one minute 0.8992, ten minutes 0); data validator 0 failures in 292 files."
  ],
  "files_touched": [
   "src/render/grime.js",
   "src/render/effects.js",
-  "src/render/core.js",
   "data/look.json",
   "build/DECISIONS.md",
   "build/HANDOFF.json",
@@ -29,13 +27,14 @@
   "lane/TASKS.md",
   "lane/REPORT.md",
   "lane/HANDOFF.md",
-  "lane/o3-new.json",
-  "lane/o125-new.json"
+  "lane/o3-final.json",
+  "lane/o125-final.json",
+  "lane/o7-final.txt"
  ],
  "failing_oracles": [
   {
    "oracle": "The five views beside F01",
-   "last_error": "Not yet at F01's floor: bright frames remain brighter and flatter than F01 (landing-bright mean 132.2, std 46.4 against 108.2, 52.9; mickeys_front-bright 101.2, 42.0 against 86.5, 58.2) with no low sun read, no glare on the water or deck and weak shadows; the bright spell's real afternoon sun (bearing 227.7, elevation 16.7 at 15:50) lies just outside the landing frame and behind the camera at Mickey's front, against F01's fixed morning sun (140, 20); grey and rain frames keep lower spread than F01 (landing-grey 103.6, 38.3 against 101.7, 45.7; landing-rain 104.0, 36.2; mickeys_front-grey 98.9, 44.7 against 85.1, 43.6) and the flags there still read pale beside F01's; the road at Mickey's front now reflects."
+   "last_error": "Still short of F01's floor on the bright frames' brightness and on the pale flags at Mickey's front: landing-bright mean 133.1 against F01's 108.2 (spread now 51.2 against 52.9), mickeys_front-bright 99.7 against 86.5 (spread 46.0 against 58.2); landing-grey spread 39.7 against 45.7; landing-rain 37.1; mickeys_front-grey 98.9 / 43.7 against 85.1 / 43.6. No low sun read, glare on the water or long cast shadows at these stands: the spell's real afternoon sun (bearing 227.7, elevation 16.7) lies outside the landing frame and behind the camera at Mickey's front against F01's fixed 140/20 sun (advisor ruling, B-190)."
   },
   {
    "oracle": "C6-O4 dry under cover, C6-O6 judge",
@@ -44,24 +43,25 @@
  ],
  "open_items": {
   "not_designed": [
-   "Bright spell contrast (low sun, glare, hard shadows) while holding C6-O3: with the wider O3 margin (Mickey's front 0.821) grade contrast in a spell can now be tried again; the spell's sun bearing against F01's is for the advisor to rule on.",
-   "The flags at Mickey's front pale in both grey and bright: they are viewed at steep angles where Fresnel is low, and neither the qSky dome term nor a wet-ground specular boost moved them visibly; a stronger wet film darkening or a sheen term of their own may be needed.",
-   "Grey-day local contrast on the landing deck and railings (spread 38.3 and 36.2 against F01's 45.7) and the milky veil in rain."
+   "The bright spell's remaining gap beside F01 is its sun bearing and the brightness of the grey half-stop lift (his ruling of 15 Dec 21:18) against F01's fixed morning sun; an advisor ruling was asked in B-190.",
+   "Day-wide grade contrast cannot rise while C6-O1 and C6-O5 plant their magenta probe in the day: at 1.08 contrast the probe reads 0.24% (under 0.5%) because AgX desaturates the saturated bright probe. A different contrast curve (for example display-space or shadow-weighted, not about mid grey) would be needed.",
+   "Mickey's front flags remain pale in grey and bright at steep viewing angles; the mirror now reflects the road and sky there but the flags' own sheen and wet darkness are still short of F01's.",
+   "The milky veil in landing-rain and the landing deck's lower spread in grey."
   ],
   "cannots": [
    {
     "what": "Official C6-O3 takes 3 minutes 20 both seeds on the full-size mirror; O1, O2, O5 together 6 minutes 40; the five-view frame script 66 s.",
-    "workaround_tried": "One-sided frame runs (frames.mjs DIST OUT seed view list) for trials; probe.mjs for eye, exposure and shade ratios."
+    "workaround_tried": "One-sided frame runs (frames.mjs DIST OUT seed all) for trials; o3one.mjs for a single-seed O3 check; rebuild takes 0.4 s."
    }
   ],
   "number_sources": [
    {
-    "row": "look.rain_film (7th number, film mirror level)",
-    "source": "lowered 1.2 to 0.35 on build a9810f23626d; frames and O3 measured (lane/o3-new.json, test/builder/SC6/game-*.jpg)"
+    "row": "look.spell_contrast_gain",
+    "source": "1.12 by eye beside F01's bright frames; trial day+spell contrast 1.08/1.07 frames and O1/O5 failure recorded in B-192; final O3 in lane/o3-final.json"
    },
    {
-    "row": "effects.js QUAL.high refl",
-    "source": "raised 0.5 to 1 (F01 70-render.js draws its mirror at full size W by H); frame script time 53 s to 66 s"
+    "row": "look.wet_ground_dark",
+    "source": "0.72 by eye beside F01's grey and bright frames; frames stats in lane/REPORT.md"
    }
   ],
   "proxies": [],
@@ -69,24 +69,25 @@
  },
  "working_note": {
   "built": [
-   "Ground mirror projected onto its plane (uReflVP, F01's method) and no height fade for ground: hill flags and road reflect; full-size mirror; sharper rain film read.",
-   "Five views retaken on final build a9810f23626d; DECISIONS B-191 appended."
+   "Spell-only grade contrast 1.12 (look.spell_contrast_gain, effects.js) raised the bright frames' spread: landing-bright 46.4 to 51.2, mickeys_front-bright 42.0 to 46.0.",
+   "Damp-ground darkening 0.72 (look.wet_ground_dark, grime.js uGndDark) on top of the calibrated wet share; subtle: landing-grey spread 38.3 to 39.7, landing-rain 36.2 to 37.1.",
+   "Trial day-wide contrast gain 1.08/1.07 reverted after C6-O1 and C6-O5 failed both seeds on the magenta probe reading under 0.5%; frames retaken; DECISIONS B-192 appended."
   ],
   "next": [
-   "With C6-O3 margin at Mickey's front 0.821 and Quay Street 0.875, try bright-spell grade contrast and sun intensity again to answer the flat bright frames beside F01.",
-   "Find a wet sheen for the flags at Mickey's front at steep viewing angles (Fresnel low); grey-day contrast on the landing deck; run C6-O4 and O6.",
-   "Advisor ruling on the real afternoon sun (bearing 227.7) against F01's fixed morning sun (140)."
+   "Advisor ruling on the real afternoon sun against F01's fixed morning sun (B-190); without it no low sun, glare or long shadows appear at the landing and Mickey's front.",
+   "For the remaining flatness and the pale flags: try a display-space or shadow-weighted contrast that leaves the oracle's saturated magenta probe intact, and a sheen term for the hill flags at steep angles; look at the bright frames beside F01's first.",
+   "Run C6-O4 and C6-O6; the earlier steps' tests and a second run of O1/O2/O3/O5/O7 in the official runner were not done this slice."
   ],
   "files": [
    "src/render/grime.js",
    "src/render/effects.js",
-   "src/render/core.js",
    "data/look.json",
    "build/DECISIONS.md",
    "build/HANDOFF.json",
    "test/builder/SC6/game-*.jpg",
-   "lane/o3-new.json",
-   "lane/o125-new.json",
+   "lane/o125-final.json",
+   "lane/o3-final.json",
+   "lane/o7-final.txt",
    "lane/REPORT.md",
    "lane/HANDOFF.md",
    "lane/TASKS.md"
@@ -94,12 +95,12 @@
   "tests_ran": [
    "C6-O1 PASS both seeds (drawnLit 198, outdoor 96, listed 198)",
    "C6-O2 PASS both seeds (paving 0.1425, asphalt 0.0749, kerbstone 0.1157)",
-   "C6-O3 PASS both seeds (landing 1.294/1.293, quay 0.875, mickeys_front 0.821)",
-   "C6-O5 PASS both seeds (landing control 0.0098, quay 0.0096, worst 0, framesOver 0)",
-   "C6-O7 no-render PASS both seeds (coat 0.8992 one minute, 0 ten minutes)",
+   "C6-O5 PASS both seeds (landing control 0.0062, quay control 0.0051, worst 0, framesOver 0)",
+   "C6-O3 PASS both seeds (landing 1.333, Quay Street 0.892, Mickey's front 0.831)",
+   "C6-O7 no-render PASS both seeds (coat door 1, one minute 0.8992, ten minutes 0)",
    "data validator 0 failures in 292 files"
   ]
  },
- "next_action": "With the wider C6-O3 margin (Mickey's front 0.821, Quay Street 0.875) try bright-spell grade contrast and sun intensity again; seek a wet sheen for the hill flags at steep angles and grey-day contrast on the landing deck; run C6-O4 and O6; the spell sun bearing is for the advisor to rule on.",
- "slice_no": 7
+ "next_action": "Seek the advisor ruling on the bright spell's sun bearing against F01's (B-190); then try a contrast that does not desaturate the oracle's day magenta probe (display-space or shadow-weighted) and a wet sheen for the flags at Mickey's front; run C6-O4 and O6 on the full renderer.",
+ "slice_no": 8
 }

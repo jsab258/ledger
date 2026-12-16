@@ -1,0 +1,155 @@
+[
+ {
+  "oracle": "C6-O1 every lit outdoor material has a wet row",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 C6 Finish (every lit outdoor material has a wet row); 5.12.1 (the wet row; Standard; S line material audit; LEDGER materials)",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": {
+     "drawnLit": 198,
+     "outdoor": 96,
+     "listed": 198,
+     "kinds": [
+      "default",
+      "paving",
+      "asphalt",
+      "kerbstone",
+      "paint",
+      "glass",
+      "metal"
+     ]
+    },
+    "20261207": {
+     "drawnLit": 198,
+     "outdoor": 96,
+     "listed": 198,
+     "kinds": [
+      "default",
+      "paving",
+      "asphalt",
+      "kerbstone",
+      "paint",
+      "glass",
+      "metal"
+     ]
+    }
+   },
+   "footprint": {
+    "x0": -100,
+    "x1": 575.125,
+    "y0": -48,
+    "y1": 560
+   }
+  }
+ },
+ {
+  "oracle": "C6-O2 wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.3.2 prior research (wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22); 5.12.1 (darkening 0.28 and 0.43 from wet_street_table); light-weather.json wet_street_rain",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": [
+     {
+      "kind": "paving",
+      "name": "paving",
+      "dry": 0.25,
+      "factor": 0.5700000000000001,
+      "wet": 0.1425
+     },
+     {
+      "kind": "asphalt",
+      "name": "asphalt",
+      "dry": 0.104,
+      "factor": 0.72,
+      "wet": 0.0749
+     },
+     {
+      "kind": "kerbstone",
+      "name": "kerbstone",
+      "dry": 0.203,
+      "factor": 0.5700000000000001,
+      "wet": 0.1157
+     }
+    ],
+    "20261207": [
+     {
+      "kind": "paving",
+      "name": "paving",
+      "dry": 0.25,
+      "factor": 0.5700000000000001,
+      "wet": 0.1425
+     },
+     {
+      "kind": "asphalt",
+      "name": "asphalt",
+      "dry": 0.104,
+      "factor": 0.72,
+      "wet": 0.0749
+     },
+     {
+      "kind": "kerbstone",
+      "name": "kerbstone",
+      "dry": 0.203,
+      "factor": 0.5700000000000001,
+      "wet": 0.1157
+     }
+    ]
+   },
+   "share": {
+    "asphalt": 0.72,
+    "paving": 0.57,
+    "kerbstone": 0.57
+   },
+   "range": {
+    "asphalt": [
+     0.07,
+     0.08
+    ],
+    "paving": [
+     0.13,
+     0.22
+    ]
+   }
+  }
+ },
+ {
+  "oracle": "C6-O5 nothing under the ground in a reflection",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.12.3 (the mirror below the road plane, oblique clipping; S line 50 frames)",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": [
+     {
+      "stand": "landing",
+      "control": 0.0062,
+      "worst": 0,
+      "framesOver": 0
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "control": 0.0051,
+      "worst": 0,
+      "framesOver": 0
+     }
+    ],
+    "20261207": [
+     {
+      "stand": "landing",
+      "control": 0.0062,
+      "worst": 0,
+      "framesOver": 0
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "control": 0.0051,
+      "worst": 0,
+      "framesOver": 0
+     }
+    ]
+   }
+  }
+ }
+]
