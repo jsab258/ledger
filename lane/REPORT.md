@@ -52,5 +52,51 @@ NOT run in slice 6: after the B4 runs there was no time in the slice clock. No n
 
 ## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
 ```
-(see the final commit diff stat line in lane/HANDOFF.md and the last commit)
+ build/DECISIONS.md                          |    6 +
+ build/HANDOFF.json                          |  210 +-
+ build/PROGRESS.md                           |    6 +
+ data/labs.json                              |  207 +-
+ lane/CRITIQUE.md                            |   26 +
+ lane/HANDOFF.md                             |    9 +
+ lane/REPORT.md                              |   56 +
+ lane/STATE.json                             |  114 +
+ lane/TASKS.md                               |   10 +
+ lane/sub-B4/b1-base.exit                    |    1 +
+ lane/sub-B4/b1-base.json                    |  261 ++
+ lane/sub-B4/b1-change.exit                  |    1 +
+ lane/sub-B4/b1-change.json                  |  262 ++
+ lane/sub-B4/out3-P-1990.json                |   26 +
+ lane/sub-B4/out3-P-20261207.json            |   26 +
+ lane/sub-B4/out3-R-1990.json                |   26 +
+ lane/sub-B4/out3-R-20261207.json            |   26 +
+ lane/sub-B4/out4-O5-1990.json               |   26 +
+ lane/sub-B4/out4-O5-20261207.json           |   26 +
+ lane/sub-B4/out5p1-1990.exit                |    1 +
+ lane/sub-B4/out5p1-1990.json                | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out5p1-20261207.exit            |    1 +
+ lane/sub-B4/out5p1-20261207.json            | 5538 ++++++++++++++++++++++++++
+ lane/sub-B4/out5p2-1990.exit                |    1 +
+ lane/sub-B4/out5p2-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out5p2-20261207.exit            |    1 +
+ lane/sub-B4/out5p2-20261207.json            | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out6p1-1990.json                | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out6p1-20261207.json            | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out6p2-O6-1990.json             | 3499 +++++++++++++++++
+ lane/sub-B4/out6p2-O6-20261207.json         | 3499 +++++++++++++++++
+ lane/sub-B4/padcheck-SB4-1990.exit          |    1 +
+ lane/sub-B4/padcheck-SB4-20261207.exit      |    1 +
+ lane/sub-B4/padcheck-SB4-base-1990.exit     |    1 +
+ lane/sub-B4/padcheck-SB4-base-20261207.exit |    1 +
+ lane/sub-B4/slice4-checks.txt               |   34 +
+ src/audio.js                                |   28 +
+ src/door.js                                 |   14 +
+ src/fightcore.js                            |  519 +++
+ src/labs.js                                 |   15 +-
+ src/main.js                                 |   22 +-
+ src/player.js                               |    5 +
+ test/drivers/lab-fight/behind.mjs           |   13 +
+ test/drivers/lab-fight/ladder.mjs           |   27 +
+ test/drivers/lab-fight/lib.mjs              |   39 +
+ test/drivers/lab-fight/one.mjs              |    5 +
+ 46 files changed, 42162 insertions(+), 134 deletions(-)
 ```
