@@ -698,9 +698,9 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "attempt failed",
+   "status": "red",
    "attempts": 3,
-   "slices": 1,
+   "slices": 0,
    "slices_left": 4,
    "builder_minutes": 240,
    "need": 6,
@@ -731,6 +731,15 @@
     "n": 2,
     "by": "advisor",
     "why": "hb-20261216-0144-build and hb-20261216-0343-build were held on the Saltline page read before any builder started (build.md step 3, narrowed)"
+   },
+   "escalation": {
+    "at": "2026-12-16T09:55+01:00",
+    "by": "hb-20261216-0952-verify",
+    "recovery": "build/RECOVERY/B1.md",
+    "merge_commit": "f5f47c389",
+    "restore_commit": "66378c668",
+    "attempt2_last": "de89566be",
+    "oracles_amended": "none (A5-O1, O2, O4 checked against A5 Finish, S01 Must happen, 6.1.1 and VERB-BOOK the pick, and kept; B1-O6 stands as ruled)"
    }
   },
   {
@@ -3776,6 +3785,31 @@
    },
    "session_ms": "not reported",
    "note": "Second role of this session, continuing the B1 check from in_hand (neither commit moved). Check 4: A2 O1 to O3, A3 O1 to O4, A4 O1 to O4 (S01 from New game), A6 O1 to O5 pass; A1 O1, O4, O5 (passes with LEDGER_NODE_MODULES set), O6, O8 pass, the rest not seen; A5 O1, O2, O4 red on both seeds, the use key at Sheila opening B-184's Which? choice; C5b not run. Check 5: runtime monitors over 6,000 ticks twice, no kind new against the head (head 11 kinds, B1 10), no page errors. Failure note and picture pushed to stage-1-wip/B1 (06a46d77f). session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-0952-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T09:52+01:00",
+   "end": "2026-12-16T09:56+01:00",
+   "minutes": 4,
+   "status": "red",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 76,
+     "cache_read": 3397383,
+     "cache_write": 88790,
+     "output": 15705
+    },
+    "total": 3501954,
+    "messages": 38,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "B1 escalation after the second failure, from in_hand: build/RECOVERY/B1.md written; A5-O1, O2, O4 checked against their sources and kept (6.1.1 and VERB-BOOK: the person offered first takes the use key, a door in the same reach goes to the pick; B-184's written question overturned); B1-O6 stands. stage-1-wip/B1 merged with stage-1-build (f5f47c389) and restored to stage-1-build's game by one commit (66378c668), pushed. B1 red for attempt 3, slices 0, slices_left 4. No pictures judged; nothing played. For the advisor: the dice-like cubes on Mickey's office shelf noted by the attempt 2 verifier (content rule) are named in the recovery brief, not B1's to mend."
   }
  ],
  "reviews": [
@@ -4416,19 +4450,7 @@
    "why": "the builder's flag B-183: the fixed window (600 to 1,800 steps from launch, replay 600) assumed drills of 30 s and more, which no blueprint line sets; calibrated on 74111f68da40, O2 route pick seed 1990 passes with every reload inside its drill"
   }
  ],
- "in_hand": {
-  "step": "B1",
-  "check": "escalation after the second failure (BUILD-METHOD 4.5 Attempts; verify.md 'A check fails')",
-  "by": "hb-20261216-0837-verify",
-  "at": "2026-12-16T09:37+01:00",
-  "owed": [
-   "build/RECOVERY/B1.md from both failure notes (attempt 1: B1-O6 door not heard; attempt 2: A5 regression from B-184) and the code",
-   "each failing oracle checked against its source line (B1-O6 passed in attempt 2; A5-O1, O2, O4 rest on A5 Finish and S01 Must happen)",
-   "the red commit b73b4f0fc's files restored on stage-1-wip/B1 by one new commit (never a force-push)",
-   "status red for attempt 3, slices_left 4"
-  ],
-  "notes": "Audits of B-175 to B-187 drafted, none overturned so far except that B-184's shared prompt must not stand between a person and talk; B-186's 3.0 s door creak was lengthened for the harness's sampler and should be judged by ear against a real door's length. Picture seen in Mickey's office: two black cubes with white pips on the shelf behind the counter read as dice (content rule: no gambling shown); not B1's, for the advisor or the next review."
- },
+ "in_hand": {},
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
