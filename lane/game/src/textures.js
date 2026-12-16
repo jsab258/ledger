@@ -348,6 +348,54 @@ function materialHole() {
   return { albedo, normal, orm };
 }
 
+// Dark blued gun steel: brushed streaks, light edge wear, high metalness.
+function materialGunmetal(noise) {
+  const n = noise; const fbm = n.fbm;
+  return buildMaps(256, (u, v) => {
+    const big = fbm(u * 5 + 2, v * 5 + 7, 3, 5);
+    const brush = fbm(u * 6 + 1, v * 90 + 3, 2, 90);
+    const scratch = smoothstep(0.72, 0.86, fbm(u * 3 + 40, v * 60 + 9, 2, 60));
+    const wear = smoothstep(0.6, 0.78, fbm(u * 9 + 17, v * 9 + 4, 3, 9));
+    let r = 0.155 + (big - 0.5) * 0.05 + (brush - 0.5) * 0.04;
+    let g = 0.16 + (big - 0.5) * 0.05 + (brush - 0.5) * 0.04;
+    let b = 0.18 + (big - 0.5) * 0.05 + (brush - 0.5) * 0.04;
+    r = lerp(r, 0.34, wear * 0.45 + scratch * 0.35); g = lerp(g, 0.35, wear * 0.45 + scratch * 0.35); b = lerp(b, 0.38, wear * 0.45 + scratch * 0.35);
+    const height = 0.5 + (brush - 0.5) * 0.05 + scratch * 0.06 + (big - 0.5) * 0.03;
+    const rough = clamp(0.30 + (big - 0.5) * 0.1 + brush * 0.08 + wear * 0.25 + scratch * 0.2, 0.15, 0.85);
+    const metal = clamp(0.92 - wear * 0.1, 0, 1);
+    return [r, g, b, height, rough, metal];
+  }, { normalStrength: 1.4, ao: false });
+}
+
+// Matte black polymer with fine stipple grain.
+function materialPolymer(noise) {
+  const n = noise; const fbm = n.fbm;
+  return buildMaps(256, (u, v) => {
+    const big = fbm(u * 4 + 5, v * 4 + 1, 3, 4);
+    const gran = fbm(u * 110 + 2, v * 110 + 7, 2, 110);
+    const scuff = smoothstep(0.68, 0.84, fbm(u * 12 + 21, v * 12 + 9, 3, 12));
+    const base = 0.085 + (big - 0.5) * 0.025 + (gran - 0.5) * 0.03 + scuff * 0.09;
+    const height = 0.5 + (gran - 0.5) * 0.35 + (big - 0.5) * 0.05;
+    const rough = clamp(0.60 + (gran - 0.5) * 0.15 - scuff * 0.18 + (big - 0.5) * 0.1, 0.3, 0.9);
+    return [base, base * 1.02, base * 1.06, height, rough, 0.0];
+  }, { normalStrength: 2.2, ao: false });
+}
+
+// Dark tactical glove fabric: woven pattern.
+function materialFabric(noise) {
+  const n = noise; const fbm = n.fbm;
+  return buildMaps(128, (u, v) => {
+    const big = fbm(u * 4 + 1, v * 4 + 3, 3, 4);
+    const w1 = Math.sin((u + v) * Math.PI * 2 * 24);
+    const w2 = Math.sin((u - v) * Math.PI * 2 * 24);
+    const weave = (w1 * w2) * 0.5 + 0.5;
+    const base = 0.075 + (big - 0.5) * 0.03 + (weave - 0.5) * 0.035;
+    const height = 0.5 + (weave - 0.5) * 0.35 + (big - 0.5) * 0.1;
+    const rough = clamp(0.88 + (weave - 0.5) * 0.08, 0.6, 1.0);
+    return [base, base * 1.03, base * 1.02, height, rough, 0.0];
+  }, { normalStrength: 1.4, ao: false });
+}
+
 // 5x7 stencil bitmap font for wall signage (drawn from scratch, no fonts).
 const FONT5 = {
   A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -464,6 +512,9 @@ const MATERIAL_FNS = {
   pipe: materialPipe,
   rust: materialRust,
   grunge: materialGrunge,
+  gunmetal: materialGunmetal,
+  polymer: materialPolymer,
+  fabric: materialFabric,
   lamp: materialLamp,
 };
 

@@ -245,6 +245,15 @@ function frame(now) {
     const fp = [cam.pos[0] + r[0] * 0.16 - u[0] * 0.13 + f[0] * 0.25, cam.pos[1] + r[1] * 0.16 - u[1] * 0.13 + f[1] * 0.25, cam.pos[2] + r[2] * 0.16 - u[2] * 0.13 + f[2] * 0.25];
     lights.push({ pos: fp, color: [1.0, 0.93, 0.82], intensity: 3.6, range: 26, type: 'spot', dir: f, cone: [0.74, 0.92], shadow: true });
   }
+  // soft fill light so the weapon view model always reads in dark corners (short range)
+  {
+    const cam = player.camera;
+    const f = cam.forward;
+    let r = v3.cross(f, [0, 1, 0]);
+    r = v3.len(r) < 1e-4 ? [1, 0, 0] : v3.norm(r);
+    const u = v3.cross(r, f);
+    lights.push({ pos: [cam.pos[0] - r[0] * 0.10 - u[0] * 0.24 + f[0] * 0.36, cam.pos[1] - r[1] * 0.10 - u[1] * 0.24 + f[1] * 0.36, cam.pos[2] - r[2] * 0.10 - u[2] * 0.24 + f[2] * 0.36], color: [0.78, 0.84, 0.96], intensity: 0.62, range: 2.6, type: "point" });
+  }
   // transient effect lights (muzzle flashes, explosions), most recent first, capped
   const fxLights = effects.getLights();
   for (let i = fxLights.length - 1; i >= 0 && lights.length < 24; i--) lights.push(fxLights[i]);

@@ -27,3 +27,11 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 18. [ ] Extend tests into `lane/tools/` (move combat + flow scripts there); tune balance with a scripted play-through.
 19. [ ] Performance sanity: shadow map size / bloom cost; check light count and dynamic mesh churn on real GPU assumptions.
 20. [ ] Final frames, NOTES, handoff done when the game is finished.
+
+## Slice 2 (12:09 to 12:48)
+21. [x] Review slice 1 frames and code for gaps. Findings: rifle reads as pale green stack of boxes (metal_panel texture on gun, oversized rail teeth, pale slab hands/forearms); crates are flat tinted grunge; no pickups; no full play-through script. — done.
+22. [x] Weapon art pass: procedural gunmetal / polymer / glove-fabric maps, rebuilt rifle geometry (round handguard, slimmer rail teeth, buffer-tube stock, curved magazine, torch, smaller dark gloved hands with angled forearms, view-model fill light). Check: hip view airlock/hall and ADS frames read as a dark carbine with metallic highlights; sight glass removed (it blew out white).
+23. [x] Crate/prop material upgrade: crates mapped to panelled metal texture with olive/tan tints. Check: crates in ADS frame now show rivets/panels/chips.
+24. [ ] Pickups: medkit (+40 hp) and ammo box (+60 reserve) placed in the bay/control room, glowing, proximity pickup, HUD/audio feedback. Check: scripted pickup test.
+25. [ ] Full scripted play-through test `lane/tools/playthrough_test.mjs` (walk to bay, engage drones, collect pickup, reach extraction, victory). Check: passes.
+26. [ ] Performance sanity notes + final frames, NOTES, HANDOFF, commit.

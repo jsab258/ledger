@@ -66,9 +66,9 @@ function part(mat, fn) {
 
 // Builds the rifle parts in gun space: +x right, +y up, -z towards the muzzle.
 function buildRifleParts() {
-  const M = 'gun_metal', P = 'gun_polymer', A = 'gun_accent', G = 'sight_glow';
+  const M = 'gun_metal', P = 'gun_polymer', A = 'gun_accent', G = 'sight_glow', D = 'grunge_dark';
   const parts = [];
-  const box = (mat, min, max, uvScale = 3.5, rotX = 0, pivot = null) => {
+  const box = (mat, min, max, uvScale = 6.0, rotX = 0, pivot = null) => {
     const b = new MeshBuilder();
     b.box(min, max, { uvScale, uvSeed: Math.round((min[0] + min[2]) * 53) });
     if (rotX) {
@@ -77,76 +77,100 @@ function buildRifleParts() {
     }
     parts.push({ mat, builder: b });
   };
-  // receivers
-  box(M, [-0.031, 0.012, -0.24], [0.031, 0.076, 0.20], 4.0);
-  box(P, [-0.027, -0.032, -0.10], [0.027, 0.014, 0.18], 5.0);
-  // angled magazine well lip
-  box(M, [-0.033, 0.012, -0.13], [0.033, 0.05, -0.10], 4.0);
-  // ejection port + bolt (right side)
-  box('grunge_dark', [0.031, 0.04, -0.10], [0.034, 0.062, -0.02], 6.0);
-  box(A, [0.031, 0.052, -0.05], [0.042, 0.062, 0.0], 6.0);
-  // charging handle (left)
-  box(M, [-0.045, 0.05, 0.04], [-0.031, 0.062, 0.12], 4.0);
-  // handguard with vent slots
-  box(P, [-0.028, 0.02, -0.60], [0.028, 0.072, -0.24], 5.0);
-  for (let i = 0; i < 5; i++) {
-    const z = -0.56 + i * 0.065;
-    box('grunge_dark', [-0.030, 0.036, z], [0.030, 0.05, z + 0.035], 6.0);
-  }
-  // side rails on handguard
-  box(M, [-0.032, 0.03, -0.58], [-0.028, 0.062, -0.30], 4.0);
-  box(M, [0.028, 0.03, -0.58], [0.032, 0.062, -0.30], 4.0);
-  // top rail with teeth
-  box(M, [-0.012, 0.076, -0.58], [0.012, 0.086, 0.20], 4.0);
-  for (let z = -0.57; z < 0.19; z += 0.032) box(M, [-0.013, 0.086, z], [0.013, 0.093, z + 0.016], 4.0);
-  // barrel + muzzle brake
-  {
+  const cyl = (mat, x, y, zRear, len, r0, r1, segs = 12, uvScale = 6.0) => {
     const b = new MeshBuilder();
-    cylZ(b, 0, 0.048, -0.60, 0.14, 0.013, 0.013, 12, 5.0);
-    cylZ(b, 0, 0.048, -0.70, 0.075, 0.021, 0.021, 12, 5.0);
-    cylZ(b, 0, 0.048, -0.775, 0.02, 0.017, 0.017, 12, 5.0);
-    parts.push({ mat: M, builder: b });
-  }
-  // gas block
-  box(M, [-0.014, 0.03, -0.645], [0.014, 0.068, -0.60], 4.0);
-  // stock
-  box(P, [-0.024, -0.008, 0.20], [0.024, 0.064, 0.40], 5.0);
-  box(M, [-0.018, 0.064, 0.24], [0.018, 0.08, 0.36], 4.0);
-  box(P, [-0.029, -0.035, 0.40], [0.029, 0.08, 0.428], 5.0);
-  // pistol grip (raked)
-  box(P, [-0.018, -0.155, 0.085], [0.018, -0.02, 0.148], 5.0, -0.28, [0, -0.02, 0.116]);
-  // trigger guard + trigger
-  box(M, [-0.008, -0.062, 0.02], [0.008, -0.055, 0.105], 4.0);
-  box(M, [-0.006, -0.055, 0.095], [0.006, -0.02, 0.108], 4.0);
-  box(M, [-0.005, -0.05, 0.045], [0.005, -0.02, 0.058], 4.0);
-  // angled foregrip
-  box(P, [-0.016, -0.02, -0.47], [0.016, 0.024, -0.40], 5.0);
-  // holographic sight housing
-  box(M, [-0.024, 0.086, -0.105], [0.024, 0.102, 0.02], 4.0);
-  box(M, [-0.024, 0.102, -0.10], [-0.016, 0.158, -0.085], 4.0);
-  box(M, [0.016, 0.102, -0.10], [0.024, 0.158, -0.085], 4.0);
-  box(M, [-0.024, 0.15, -0.10], [0.024, 0.16, -0.085], 4.0);
-  // rear iron sight + front post
-  box(M, [-0.014, 0.086, 0.14], [0.014, 0.108, 0.165], 4.0);
-  box(M, [-0.006, 0.086, -0.585], [0.006, 0.115, -0.57], 4.0);
-  // glowing reticle dot + ammo indicator strip
-  box(G, [-0.003, 0.124, -0.092], [0.003, 0.13, -0.088], 1.0);
-  box(G, [-0.032, 0.034, 0.09], [-0.030, 0.044, 0.12], 1.0);
-  box(G, [0.030, 0.034, 0.09], [0.032, 0.044, 0.12], 1.0);
+    cylZ(b, x, y, zRear, len, r0, r1, segs, uvScale);
+    parts.push({ mat, builder: b });
+  };
+  // tube that starts at (x, y, zRear) and runs backwards (+z) tilted down by tiltX and sideways by yawY
+  const tube = (mat, x, y, zRear, len, r, tiltX, yawY) => {
+    const b = new MeshBuilder();
+    b.cylinder(0, 0, 0, len, r, r * 0.84, 10, { uvScale: 3.2, capTop: true, capBottom: false });
+    const m = m4.multiply(m4.translate(x, y, zRear), m4.multiply(m4.rotX(tiltX), m4.multiply(m4.rotY(yawY), m4.rotX(Math.PI / 2))));
+    b.transform(m);
+    parts.push({ mat, builder: b });
+  };
 
-  // magazine (separate so reload can animate it)
-  const mag = new MeshBuilder();
-  mag.box([-0.017, -0.21, -0.055], [0.017, -0.02, 0.03], { uvScale: 4.5 });
-  mag.transform(m4.multiply(m4.translate(0, -0.02, 0.0), m4.multiply(m4.rotX(0.22), m4.translate(0, 0.02, -0.01))));
-  parts.push({ mat: 'gun_metal', builder: mag, mag: true });
-  // gloved hands (dark tactical gloves): right hand on the grip, left under the handguard
-  box('glove', [-0.031, -0.115, 0.07], [0.031, -0.028, 0.17], 6.0);
-  box('glove', [-0.014, -0.08, 0.02], [0.012, -0.052, 0.095], 6.0);
-  box('glove', [-0.032, -0.14, 0.15], [0.036, -0.05, 0.36], 6.0, 0.18, [0, -0.1, 0.25]);
-  box('glove', [-0.036, -0.075, -0.52], [0.036, 0.01, -0.39], 6.0);
-  box('glove', [-0.042, -0.05, -0.50], [-0.024, 0.035, -0.40], 6.0);
-  box('glove', [0.024, -0.05, -0.49], [0.042, 0.02, -0.41], 6.0);
-  box('glove', [-0.06, -0.17, -0.40], [0.03, -0.05, -0.19], 6.0, 0.38, [-0.015, -0.11, -0.3]);
+  // ---- receivers
+  box(M, [-0.026, 0.014, -0.22], [0.026, 0.072, 0.185], 5.0);          // upper receiver
+  box(P, [-0.023, -0.03, -0.10], [0.023, 0.016, 0.175], 6.0);           // lower receiver
+  box(M, [-0.029, -0.052, -0.145], [0.029, 0.016, -0.088], 5.0);        // flared magazine well
+  box(D, [0.026, 0.038, -0.09], [0.0285, 0.058, -0.02], 8.0);           // ejection port
+  box(A, [0.026, 0.044, -0.03], [0.034, 0.052, 0.012], 8.0);            // bolt carrier
+  box(M, [-0.040, 0.050, 0.02], [-0.026, 0.058, 0.085], 6.0);           // charging handle (left)
+  box(M, [-0.027, -0.012, 0.0], [-0.0255, 0.0, 0.012], 8.0);            // takedown pins
+  box(M, [-0.027, 0.024, 0.06], [-0.0255, 0.036, 0.072], 8.0);
+  box(D, [-0.024, 0.02, -0.07], [-0.0225, 0.06, 0.02], 8.0);            // left side inset plate
+  // ---- handguard: octagonal tube with rings and slots
+  cyl(P, 0, 0.044, -0.62, 0.41, 0.036, 0.036, 8, 8.0);
+  for (const z of [-0.585, -0.50, -0.415, -0.33, -0.245]) cyl(M, 0, 0.044, z, 0.012, 0.0385, 0.0385, 8, 6.0);
+  for (const z of [-0.55, -0.465, -0.38, -0.295]) {
+    box(D, [-0.039, 0.036, z], [-0.033, 0.052, z + 0.045], 8.0);
+    box(D, [0.033, 0.036, z], [0.039, 0.052, z + 0.045], 8.0);
+  }
+  // ---- top rail (slim base + fine teeth)
+  box(M, [-0.010, 0.070, -0.60], [0.010, 0.079, 0.19], 6.0);
+  for (let z = -0.59; z < 0.175; z += 0.022) box(M, [-0.0115, 0.079, z], [0.0115, 0.0835, z + 0.013], 8.0);
+  // ---- barrel, gas block, muzzle brake
+  cyl(M, 0, 0.044, -0.73, 0.12, 0.0115, 0.0115, 12, 6.0);
+  box(M, [-0.012, 0.03, -0.655], [0.012, 0.066, -0.615], 6.0);
+  cyl(M, 0, 0.044, -0.815, 0.09, 0.019, 0.019, 12, 6.0);
+  for (const z of [-0.80, -0.765, -0.735]) cyl(D, 0, 0.044, z, 0.012, 0.0205, 0.0205, 12, 6.0);
+  cyl(M, 0, 0.044, -0.832, 0.018, 0.0155, 0.0155, 12, 6.0);
+  // ---- stock: buffer tube + polymer body + rubber butt pad
+  cyl(M, 0, 0.052, 0.43, 0.25, 0.0155, 0.0155, 10, 6.0);
+  box(P, [-0.021, 0.0, 0.30], [0.021, 0.066, 0.425], 6.0);
+  box(P, [-0.019, 0.066, 0.315], [0.019, 0.079, 0.405], 6.0);
+  box(D, [-0.024, -0.025, 0.425], [0.024, 0.078, 0.45], 8.0);
+  box(M, [-0.012, -0.02, 0.20], [0.012, 0.002, 0.31], 6.0);            // stock strut
+  // ---- pistol grip, trigger, guard
+  box(P, [-0.017, -0.15, 0.085], [0.017, -0.02, 0.14], 6.0, -0.3, [0, -0.02, 0.11]);
+  box(M, [-0.007, -0.062, 0.02], [0.007, -0.055, 0.10], 6.0);
+  box(M, [-0.004, -0.05, 0.045], [0.004, -0.015, 0.055], 6.0);
+  box(P, [-0.014, -0.012, -0.44], [0.014, 0.03, -0.39], 6.0);           // angled foregrip
+  // ---- holographic sight
+  box(M, [-0.022, 0.079, -0.10], [0.022, 0.094, 0.015], 6.0);
+  box(M, [-0.022, 0.094, -0.095], [-0.016, 0.156, -0.078], 6.0);
+  box(M, [0.016, 0.094, -0.095], [0.022, 0.156, -0.078], 6.0);
+  box(M, [-0.022, 0.148, -0.095], [0.022, 0.158, -0.078], 6.0);
+  box(M, [-0.026, 0.082, -0.075], [-0.022, 0.09, -0.03], 8.0);          // side button pod
+  box(G, [-0.0025, 0.121, -0.088], [0.0025, 0.127, -0.084], 1.0);       // reticle dot
+  // folded iron sights
+  box(M, [-0.012, 0.083, 0.14], [0.012, 0.095, 0.17], 6.0);
+  box(M, [-0.005, 0.079, -0.585], [0.005, 0.095, -0.565], 6.0);
+  // ---- weapon torch on the left of the handguard + glowing lens
+  cyl(M, -0.048, 0.044, -0.40, 0.11, 0.0135, 0.0155, 10, 6.0);
+  cyl('lamp_cool', -0.048, 0.044, -0.508, 0.006, 0.0115, 0.0115, 10, 1.0);
+  box(M, [-0.048, 0.032, -0.462], [-0.034, 0.058, -0.442], 6.0);
+  // ammo indicator strips
+  box(G, [-0.0245, 0.03, 0.10], [-0.0238, 0.038, 0.13], 1.0);
+  box(G, [0.0238, 0.03, 0.10], [0.0245, 0.038, 0.13], 1.0);
+
+  // ---- curved magazine (separate so reload can animate it)
+  {
+    const mag = new MeshBuilder();
+    mag.box([-0.015, -0.14, -0.05], [0.015, 0.01, 0.025], { uvScale: 7.0 });
+    mag.transform(m4.multiply(m4.translate(0, 0.01, -0.01), m4.multiply(m4.rotX(0.14), m4.translate(0, -0.01, 0.01))));
+    const lower = new MeshBuilder();
+    lower.box([-0.015, -0.24, -0.075], [0.015, -0.125, 0.0], { uvScale: 7.0 });
+    lower.transform(m4.multiply(m4.translate(0, -0.125, -0.02), m4.multiply(m4.rotX(0.34), m4.translate(0, 0.125, 0.02))));
+    mag.append(lower);
+    parts.push({ mat: P, builder: mag, mag: true });
+    const plate = new MeshBuilder();
+    plate.box([-0.017, -0.26, -0.085], [0.017, -0.235, 0.0], { uvScale: 7.0 });
+    plate.transform(m4.multiply(m4.translate(0, -0.125, -0.02), m4.multiply(m4.rotX(0.34), m4.translate(0, 0.125, 0.02))));
+    parts.push({ mat: M, builder: plate, mag: true });
+  }
+
+  // ---- gloved hands: small wrap-around shapes, forearms angled out of frame
+  box('glove', [-0.026, -0.105, 0.075], [0.026, -0.035, 0.158], 8.0);          // right hand on grip
+  box('glove', [0.0, -0.10, 0.052], [0.024, -0.045, 0.085], 8.0);              // curled fingers
+  box('glove', [-0.011, -0.07, 0.03], [0.013, -0.047, 0.085], 8.0);            // trigger finger
+  tube('glove', 0.01, -0.09, 0.15, 0.19, 0.032, 1.15, 0.4);                   // right forearm
+  box('glove', [-0.032, -0.064, -0.50], [0.032, -0.004, -0.40], 8.0);          // left palm under handguard
+  box('glove', [-0.041, -0.04, -0.49], [-0.025, 0.026, -0.41], 8.0);           // left fingers up the left side
+  box('glove', [0.026, -0.045, -0.48], [0.040, 0.01, -0.42], 8.0);             // left thumb on the right
+  tube('glove', -0.006, -0.05, -0.40, 0.17, 0.032, 1.25, -0.42);               // left forearm
   // scale the whole rifle to a realistic carbine length (~0.95 m)
   const S = 0.82;
   for (const p of parts) p.builder.transform(m4.scale(S, S, S));
@@ -155,7 +179,7 @@ function buildRifleParts() {
 
 const HIP_POS = [0.175, -0.175, -0.40];
 const ADS_POS = [0.0, -0.104, -0.165];
-const MUZZLE_LOCAL = [0, 0.039, -0.66];
+const MUZZLE_LOCAL = [0, 0.036, -0.68];
 
 export class Weapon {
   constructor(player, effects) {
