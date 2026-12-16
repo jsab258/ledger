@@ -123,6 +123,22 @@
     "test/oracles/B6/cue_judged.mjs",
     "test/oracles/B6/run.mjs"
    ]
+  },
+  {
+   "run": "lane-20261216-2008",
+   "slice": 6,
+   "exit": "0",
+   "minutes": 15.8,
+   "dollars": 0.0415,
+   "tokens": {
+    "fresh_input": 94630,
+    "cache_read": 3626496,
+    "cache_write": 0,
+    "output": 27317
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
   }
  ],
  "minutes": 173.9,
