@@ -1,0 +1,17 @@
+{
+ "id": "SB6-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261216-2025",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the B6 oracles look met, but the earlier steps' tests are not re-run and the pass 2 record cited is a truncated file, so a fix round is needed before the build takes B6 in.",
+  "escalated": true
+ }
+}
