@@ -64,7 +64,9 @@ export const doorSoundId = () => LAB.door_sounds.house_open;
 export function labsMenuHTML() {
   const rows = LAB.labs.map((l, i) => l.id === 'LAB-WALK'
     ? `<button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>`
-    : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
+    : l.id === 'LAB-DRIVE' && l.built
+      ? `<button class="btn" data-act="labdrive">${esc(l.name)}</button>`
+      : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
   return `<div data-door="panel"><h1 data-door="title">Labs</h1><p>Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
 }
 // 6.11.2 opening: the walking lab opens with the pad's button check. Each button pressed on the pad lights its

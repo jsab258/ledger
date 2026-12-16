@@ -207,3 +207,70 @@ export function setSpeed(c, speed) {
   }
   v.speed = speed;
 }
+// B2: the cab carried whole in a save (O2 route R): the study Vehicle's every live field and the cab's own
+// control state (keys easing, reverse timer, substep bank), so a drive after a restore is the drive without one.
+function packVal(v) {
+  if (typeof Float64Array !== 'undefined' && v instanceof Float64Array) return { __f64: Array.from(v) };
+  if (Array.isArray(v)) return v.map(packVal);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k of Object.keys(v)) o[k] = packVal(v[k]);
+    return o;
+  }
+  return v;
+}
+function unpackInto(cur, s) {
+  if (s && typeof s === 'object' && Array.isArray(s.__f64)) {
+    const a = new Float64Array(s.__f64);
+    if (cur instanceof Float64Array && cur.length === a.length) { cur.set(a); return cur; }
+    return a;
+  }
+  if (Array.isArray(s)) {
+    if (Array.isArray(cur)) { for (let i = 0; i < s.length; i++) cur[i] = unpackInto(cur[i], s[i]); return cur; }
+    return s.map((x) => unpackInto(undefined, x));
+  }
+  if (s && typeof s === 'object') {
+    if (cur && typeof cur === 'object' && !(cur instanceof Float64Array)) {
+      for (const k of Object.keys(s)) cur[k] = unpackInto(cur[k], s[k]);
+      return cur;
+    }
+    const o = {};
+    for (const k of Object.keys(s)) o[k] = unpackInto(undefined, s[k]);
+    return o;
+  }
+  return s;
+}
+export function cabSnapshot() {
+  const v = CAB.veh, veh = {};
+  for (const k of Object.keys(v)) {
+    if (k === 'p' || k === 'g' || k === 'd') continue;
+    veh[k] = packVal(v[k]);
+  }
+  return {
+    veh,
+    ctl: { steer: CAB.k.steer, thr: CAB.k.thr, brk: CAB.k.brk, hb: CAB.k.hb, revT: CAB.revT, touch: CAB.touch, crushV: CAB.crushV, acc: CAB.acc, live: CAB.live, touching: !!CAB.touching },
+  };
+}
+export function cabRestore(s) {
+  if (!s || typeof s !== 'object' || !s.veh || !s.ctl) return false;
+  const v = CAB.veh;
+  for (const k of Object.keys(s.veh)) {
+    if (k === 'p' || k === 'g' || k === 'd') continue;
+    v[k] = unpackInto(v[k], s.veh[k]);
+  }
+  const c = s.ctl;
+  if (Number.isFinite(c.steer)) CAB.k.steer = c.steer;
+  if (Number.isFinite(c.thr)) CAB.k.thr = c.thr;
+  if (Number.isFinite(c.brk)) CAB.k.brk = c.brk;
+  if (Number.isFinite(c.hb)) CAB.k.hb = c.hb;
+  if (Number.isFinite(c.revT)) CAB.revT = c.revT;
+  if (Number.isFinite(c.touch)) CAB.touch = c.touch;
+  if (Number.isFinite(c.crushV)) CAB.crushV = c.crushV;
+  if (Number.isFinite(c.acc)) CAB.acc = c.acc;
+  CAB.live = !!c.live;
+  CAB.touching = !!c.touching;
+  v.auto = true;
+  v.assists = 1;
+  CAB.proxy = CAB.proxy || new CarProxy(v);
+  return true;
+}

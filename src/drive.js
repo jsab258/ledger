@@ -145,6 +145,28 @@ function solidAt(x, z, r, self, parkedOnly) {
 // The cab Tom drives.
 // Round 6 (the gate): what the cab is doing that a save does not hold: the eased steering, a jam being timed.
 const CAB = { steer: 0, jam: 0, wedged: false, boxed: null, last: null };
+// B2: the driving yard (lab-driving). Its start seats the study's cab at the yard's place; a restore puts the cab's
+// saved state back and lets the next step go on from it (the study's state was restored whole, never seated again).
+let SKIP_SEAT = false;
+export function driveLabStart(c) {
+  CAB.steer = 0;
+  CAB.jam = 0;
+  CAB.wedged = false;
+  CAB.boxed = null;
+  CAB.last = null;
+  T.crashCool = 0;
+  QR.seat(c);
+}
+export function restoreDriveCab(car) {
+  const saved = car && car.qr;
+  CAB.steer = 0;
+  CAB.jam = 0;
+  CAB.boxed = null;
+  CAB.last = null;
+  if (saved && QR.cabRestore(saved)) SKIP_SEAT = true;
+  else QR.seat(car);
+  if (car && 'qr' in car) delete car.qr;
+}
 // for the test hook: the eased steering, whether the cab is wedged, and whether it stands clear of everything solid
 export const cabFeel = () => ({
   steerMinusOneToOne: CAB.steer,
@@ -294,7 +316,8 @@ export function stepCar(dt, inp) {
   }
   // The car is the driving study's (qr/cab.js). It is sat where the game's car stands whenever the game has moved
   // the car itself (getting in, a load, a car fetched back or worked clear).
-  if (!QR.CAB.live || !CAB.last || hyp(c.x, c.z, CAB.last[0], CAB.last[1]) > N_HYP_0P02 || Math.abs(c.ang - CAB.last[2]) > N_ABS_0P001) QR.seat(c);
+  if (SKIP_SEAT) { SKIP_SEAT = false; CAB.last = [c.x, c.z, c.ang, c.v]; }
+  else if (!QR.CAB.live || !CAB.last || hyp(c.x, c.z, CAB.last[0], CAB.last[1]) > N_HYP_0P02 || Math.abs(c.ang - CAB.last[2]) > N_ABS_0P001) QR.seat(c);
   else if (Math.abs(c.v - CAB.last[N_LAST_INDEX]) > N_ABS_1EM6) QR.setSpeed(c, c.v); // the game itself has changed its speed (a wreck rolling to rest, a test's own run-up)
   const thr = inp.y,
     hb = inp.hb,

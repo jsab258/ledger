@@ -58,9 +58,11 @@ export function makeDoor(x) {
     // counter since launch reaches that many steps; the answer gives the frames run and the step count reached.
     async tick(a = {}) {
       if (Number.isInteger(a.frames) && a.frames >= 1) {
+        if (a.steps !== undefined) return failed('a frames call may not also carry steps');
         if (![30, 60, 144].includes(a.fps)) return failed('a frames call needs fps of 30, 60 or 144');
         const fps = a.fps;
         const until = Number.isInteger(a.untilSteps) ? a.untilSteps : Infinity;
+        if (stepsRun >= until) return failed('untilSteps is already met: no frame is shown and nothing is banked');
         if (!x.bank) return failed('a frames call needs the game\'s own frame bank');
         let ran = 0;
         for (let i = 0; i < a.frames; i++) {

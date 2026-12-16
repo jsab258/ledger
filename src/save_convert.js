@@ -3,7 +3,7 @@
 // A save names its version. An older save is brought forward one version at a time by the converter for
 // its version; a save with no converter is refused, never guessed at. Pure data in, pure data out: no
 // clock, no chance, no page, so the migration test runs it under Node (test/builder/a1_save_migration.mjs).
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 // 4 to 5 (A1): a version 5 save also holds every person's place and walk (people: one record a person,
 // src/people_save.js) and the clock's place (clock: the seed, the tick and how many draws each stream of
@@ -12,6 +12,12 @@ export const SAVE_VERSION = 5;
 // as version 4 did on every load, its clock is set from the saved game minute with every stream at its
 // start, and its street starts with no car moving.
 const CONVERTERS = {
+  // 5 to 6 (B2): a version 6 save carries the cab whole in G.car.qr (the study Vehicle's live state and the cab's
+  // control state, src/qr/cab.js); a version 5 save has none, and its cab is seated by the load as at rest.
+  5: (o) => {
+    o.v = 6;
+    return o;
+  },
   4: (o) => {
     o.people = null;
     o.clock = null;

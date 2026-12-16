@@ -39,22 +39,86 @@
   "title": "Pad button check",
   "hint": "Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout.",
   "buttons": [
-   { "index": 0, "glyph": "✕", "name": "Cross" },
-   { "index": 1, "glyph": "○", "name": "Circle" },
-   { "index": 2, "glyph": "□", "name": "Square" },
-   { "index": 3, "glyph": "△", "name": "Triangle" },
-   { "index": 4, "glyph": "L1", "name": "L1" },
-   { "index": 5, "glyph": "R1", "name": "R1" },
-   { "index": 6, "glyph": "L2", "name": "L2" },
-   { "index": 7, "glyph": "R2", "name": "R2" },
-   { "index": 8, "glyph": "CREATE", "name": "Create" },
-   { "index": 9, "glyph": "OPTIONS", "name": "Options" },
-   { "index": 10, "glyph": "L3", "name": "L3" },
-   { "index": 11, "glyph": "R3", "name": "R3" },
-   { "index": 12, "glyph": "▲", "name": "D-pad up" },
-   { "index": 13, "glyph": "▼", "name": "D-pad down" },
-   { "index": 14, "glyph": "◀", "name": "D-pad left" },
-   { "index": 15, "glyph": "▶", "name": "D-pad right" }
+   {
+    "index": 0,
+    "glyph": "\u2715",
+    "name": "Cross"
+   },
+   {
+    "index": 1,
+    "glyph": "\u25cb",
+    "name": "Circle"
+   },
+   {
+    "index": 2,
+    "glyph": "\u25a1",
+    "name": "Square"
+   },
+   {
+    "index": 3,
+    "glyph": "\u25b3",
+    "name": "Triangle"
+   },
+   {
+    "index": 4,
+    "glyph": "L1",
+    "name": "L1"
+   },
+   {
+    "index": 5,
+    "glyph": "R1",
+    "name": "R1"
+   },
+   {
+    "index": 6,
+    "glyph": "L2",
+    "name": "L2"
+   },
+   {
+    "index": 7,
+    "glyph": "R2",
+    "name": "R2"
+   },
+   {
+    "index": 8,
+    "glyph": "CREATE",
+    "name": "Create"
+   },
+   {
+    "index": 9,
+    "glyph": "OPTIONS",
+    "name": "Options"
+   },
+   {
+    "index": 10,
+    "glyph": "L3",
+    "name": "L3"
+   },
+   {
+    "index": 11,
+    "glyph": "R3",
+    "name": "R3"
+   },
+   {
+    "index": 12,
+    "glyph": "\u25b2",
+    "name": "D-pad up"
+   },
+   {
+    "index": 13,
+    "glyph": "\u25bc",
+    "name": "D-pad down"
+   },
+   {
+    "index": 14,
+    "glyph": "\u25c0",
+    "name": "D-pad left"
+   },
+   {
+    "index": 15,
+    "glyph": "\u25b6",
+    "name": "D-pad right"
+   }
   ],
   "src": "6.11.2 opening: the walking lab opens with the pad's button check, each button pressed lights its PlayStation glyph; 6.6 PS5 pad in the browser, read through the browser's standard gamepad layout; data/verbs.json pad names (A Cross, B Circle, X Square, Y Triangle, LB L1, RB R1, LT L2, RT R2, View Create, Menu Options); builder's first value for the other labels and their order"
  },
@@ -68,8 +132,8 @@
   {
    "id": "LAB-DRIVE",
    "name": "Driving yard",
-   "built": false,
-   "src": "6.11.1"
+   "built": true,
+   "src": "6.11.1; B2"
   },
   {
    "id": "LAB-FIGHT",
@@ -138,6 +202,14 @@
    "unit": "m",
    "source": "design value",
    "src": "5.8.1; data/tune.json cam.street.back_m"
+  },
+  {
+   "id": "cam.cab_view_across_at_rest_degrees",
+   "label": "Cab camera view across at rest",
+   "value": 62,
+   "unit": "deg",
+   "source": "design value",
+   "src": "1.2.2; data/tune.json feel.cab_view_across_at_rest_degrees"
   }
  ],
  "drills": [
@@ -440,5 +512,26 @@
   "burst_gain": 0.14,
   "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears its whole length on the stepped clock through the blocking draws after a crossing (B-186: 3.0 s, a long creak of an old house door; B-189 keeps it: 1.5 s, nearer a real door, was missed by mix() on the second route's pad runs on a loaded machine)",
   "tail_share": 0.18
+ },
+ "drive_yard": {
+  "id": "LAB-DRIVE-YARD",
+  "lab": "LAB-DRIVE",
+  "file": "yard",
+  "name": "Driving yard",
+  "src": "6.11.1; B2 (1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the driving study's car as the game's one cab in the Labs' Driving yard",
+  "start": {
+   "x": 42.0,
+   "y": -50.0,
+   "ang": 1.5708,
+   "hour": 12,
+   "wet": 0,
+   "kind": "dry",
+   "src": "builder's first value: open level ground south of the Hook's harbour, heading east; 80 m clear ahead and 40 m each side of the map's buildings and posts (B2 O1's owed open ground), 12:00 dry"
+  },
+  "goals": [],
+  "done": "Driving yard",
+  "feel_rows": [
+   "cam.cab_view_across_at_rest_degrees"
+  ]
  }
 }
