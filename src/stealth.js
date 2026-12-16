@@ -15,6 +15,8 @@ const BOT = STEALTH.bot;
 export function noiseReach(spec = {}) {
   if (spec.act !== 'footstep') return 0;
   // data/sounds.json surface ids map to CS-12's surface names (surf_wet is wet_cobbles and surf_iron is metal_deck)
+  // Only CS-12's four surfaces and the drills' data/sounds.json ids (surf_wet, surf_iron, surf_flagstone) are mapped;
+  // the town's other surface ids (surf_tarmac, surf_setts, surf_boards_lino) return 0 until a later step maps them.
   const alias = { surf_wet: 'wet_cobbles', surf_iron: 'metal_deck', surf_flagstone: 'dry_flags' };
   const surf = STEALTH.surface_noise[spec.surface] != null ? STEALTH.surface_noise[spec.surface] : STEALTH.surface_noise[alias[spec.surface]];
   if (!Number.isFinite(surf)) return 0;

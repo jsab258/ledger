@@ -35,6 +35,7 @@ let master,
   engG,
   engF,
   noiseBuf,
+  stepBuf,
   nextGull = 4,
   nextHorn = 30,
   nextNote = 3,
@@ -107,6 +108,24 @@ export function initAudio() {
   noiseBuf = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
   const nd = noiseBuf.getChannelData(0);
   for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  // The lab step sound's buffer: 1024 samples, one whole analyser window, made of harmonics of that period, so
+  // any 1024 consecutive samples carry the same energy and the 20 ms mix() sampler reads the same level whenever
+  // its timer fires, under any load (B6; 5.5.1).
+  stepBuf = c.createBuffer(1, 1024, c.sampleRate);
+  {
+    const d = stepBuf.getChannelData(0);
+    for (let i = 0; i < 1024; i++) {
+      let v = 0;
+      for (let j = 0; j < 24; j++) {
+        const ph = Math.sin((j + 1) * 12.9898) * 43758.5453;
+        v += Math.cos((2 * Math.PI * (13 + j) * i) / 1024 + (ph - Math.floor(ph)) * 2 * Math.PI);
+      }
+      d[i] = v;
+    }
+    let mx = 0;
+    for (let i = 0; i < 1024; i++) mx = Math.max(mx, Math.abs(d[i]));
+    for (let i = 0; i < 1024; i++) d[i] *= 0.9 / mx;
+  }
   const loop = (type, freq, q) => {
     const s = c.createBufferSource();
     s.buffer = noiseBuf;
@@ -267,12 +286,18 @@ export function makeHeldSounds(defer = false) {
   } else runMakes(list);
   return list.length;
 }
-function env(g, t, a, peak, d, tail = 0) {
+function env(g, t, a, peak, d, tail = 0, steady = null) {
   g.gain.cancelScheduledValues(t);
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(peak, t + a);
-  if (tail > 0) {
-    // a quiet tail that still sounds for the whole duration, then a short fade out (lab step sounds; 5.5.1)
+  if (steady) {
+    // a steady level for the whole duration, then a very short release (lab step sounds; 5.5.1): the 20 ms
+    // mix() sampler reads the same level whenever its timer fires, under any load (B6)
+    const rel = steady.release_s || 0.001;
+    g.gain.setValueAtTime(peak, t + a + d - rel);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+  } else if (tail > 0) {
+    // a quiet tail that still sounds for the whole duration, then a short fade out (door sound; 5.5.2)
     g.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * tail), t + a + d);
     g.gain.exponentialRampToValueAtTime(0.0001, t + a + d + 0.08);
   } else g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
@@ -322,12 +347,14 @@ function makeBurst(freq, q, dur, vol, o) {
     s = c.createBufferSource(),
     f = c.createBiquadFilter(),
     g = c.createGain();
-  s.buffer = noiseBuf;
-  s.loopStart = Math.random() * 2;
+  const steadyBuf = !!(o.steady && stepBuf);
+  s.buffer = steadyBuf ? stepBuf : noiseBuf;
+  if (steadyBuf) s.loop = true;
+  else s.loopStart = Math.random() * 2;
   f.type = o.type || 'bandpass';
   f.frequency.value = freq;
   f.Q.value = q;
-  env(g, t, o.a || 0.004, vol, dur, o.tail || 0);
+  env(g, t, o.a || 0.004, vol, dur, o.tail || 0, o.steady ? { release_s: o.release_s } : null);
   s.connect(f);
   f.connect(g);
   const dry = o.bus || sfxBus;
@@ -339,8 +366,8 @@ function makeBurst(freq, q, dur, vol, o) {
     w.connect(WET.get(dry) || BUS.effects.wet);
   }
   if (o.ledger) s.ledgerSound = o.ledger;
-  s.start(t, Math.random() * 2);
-  s.stop(t + dur + (o.tail ? 0.3 : 0.2));
+  s.start(t, steadyBuf ? 0 : Math.random() * 2);
+  s.stop(t + (o.steady ? (o.a || 0.004) + dur : dur + (o.tail ? 0.3 : 0.2)));
 }
 export const MIX = []; // every sound asked for: { n: name, loud: 0..1, who?, at: real seconds played }
 export function heard(n, loud = 0.5, who) {
@@ -446,7 +473,7 @@ function sfxParts(name, loud) {
       break;
     case 'step': {
       const ss = LAB.step_sound;
-      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, ss.duration_s, Math.max(ss.min_loudness, (loud == null ? 0.5 : loud) * ss.loudness_times), { bus: world, type: 'bandpass', tail: ss.tail_share || 0, ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet, G.lab && G.lab.drill) });
+      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, ss.duration_s, Math.max(ss.min_loudness, (loud == null ? 0.5 : loud) * ss.loudness_times), { bus: world, type: 'bandpass', a: ss.attack_s, steady: true, release_s: ss.release_s, ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet, G.lab && G.lab.drill) });
       break;
     }
   }

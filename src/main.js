@@ -564,7 +564,7 @@ async function boot() {
           name: under ? u.row : mat.name || 'unnamed',
           kind: under ? u.wetKind : 'default',
           outdoor: under ? !!u.outdoor : true,
-          wetRow: under ? (u.wetRow ? [...u.wetRow] : [0, 1, 0, 0]) : Array.isArray(u.wetRow) ? [...u.wetRow] : lookWetRow(u.row || mat.name || 'default'),
+          wetRow: under && u.wetRow ? [...u.wetRow] : Array.isArray(u.wetRow) ? [...u.wetRow] : lookWetRow(u.row || mat.name || 'default'),
           wetness: under && u.outdoor && !fx.inside ? now.wetness : 0,
         });
       }

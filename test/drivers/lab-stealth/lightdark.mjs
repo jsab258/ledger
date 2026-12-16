@@ -9,9 +9,10 @@ export default async function (door, { seed } = {}) {
   for (let n = 0; n < 2000; n++) {
     const t = await panelText(door);
     if (/\b(complete|completed|done|finished)\b/.test(t)) { await K.none(); await settle(); return; }
-    if (t.includes('hold w')) await K.only('KeyW');
+    const walking = t.includes('hold w');
+    if (walking) await K.only('KeyW');
     else await K.none();
-    await door.tick({ steps: 30 });
+    await door.tick({ steps: walking ? 120 : 300 });
     await rest(60);
   }
   await K.none();

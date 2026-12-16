@@ -14,7 +14,7 @@ export default async function (door, { seed } = {}) {
       await rest(90);
     } else {
       await K.none();
-      await door.tick({ steps: 30 });
+      await door.tick({ steps: 300 });
       await rest(60);
     }
   }

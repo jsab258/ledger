@@ -1,67 +1,63 @@
-# SB6 slice 4 report: B6 Sight and sound (fix round 1)
+# SB6 slice 5 report: B6 Sight and sound (fix round 2)
 
-Final build 6893da502a9f (rebuilt from this tree with `node build.mjs --out /home/claude/dist-SB6`). Slice 4 answers Claude's check 1: MUST points 1 to 4 and NOTEs 5 to 11. No oracle or frozen driver changed.
+Final build 25a716ccc916 (this tree: `node build.mjs --out /home/claude/dist-SB6`, 8255 KB). Earlier build 7c7a99d5b29c is the same tree before the `hook.wet` fallback and the periodic step buffer.
 
-## Claude's check 1
+## Claude's check 2
 
-1. MUST fixed. `src/main.js`: the `fx.light` smoothing in `loop()` is skipped only while a stepped lab drill with light zones runs (`!(stepped && lab && lab.drill && Array.isArray(lab.drill.light_zones))`); the lab-drill block in `logic()` sets the exact zone light on the stepped clock (`if (stepped && lz != null) fx.light = ...`). Outside a drilled light zone the old smoothing runs as before. Earlier look oracle re-run on the final build: C5-O2 (pin and grade from light-weather.json, stepped clock in play, both seeds) PASS, exit 0. C5-O8 (the colour-blind cue oracle) still reports judge owed without C5_AX11_VERDICTS, as at C5's green, so it cannot report pass here.
-2. MUST fixed. `src/main.js` lab surface noise reach uses `gait: gaitAt(G.tom) === 'gait_slow_walk' ? 'slow_walk' : 'walk'` (`gaitAt` imported from `src/labs.js`), the same function the footstep sound names its gait by (G12 one map).
-3. MUST fixed. Results below name what was actually run in this slice and on which build; old-slice results are named as such and not counted as fresh. No "twice on both seeds" claim is carried over unlisted.
-4. MUST fixed. Lints on the final tree: data_validator 0 failures in 292 files (0 of 9877 records without src); determinism_lint 0 in 122 simulation files; numbers.mjs 0 over the record in 0 of 118 files; `node --check` clean on the six changed source files.
-5. NOTE done. `danger_margin_m` 1.0 and `max_run_s` 120 moved to `data/labs.json` `stealth.bot` with src; `src/stealth.js` reads `BOT.danger_margin_m` and `BOT.max_run_s`.
-6. NOTE done. The unused Perception.h port (PERCEPTION and its helpers) and `stealth.perception` constants removed; B-186's decision-line path (O3) does not need them. Decision line B-190.
-7. NOTE done. `pad_check.buttons` restored to the base's one-line-per-button form; no diff against base in that block.
-8. NOTE done. The second loose `lightCue` line in `lookSwitch` deleted.
-9. NOTE confirmed and tidied. `lookWetRow` is exported by `src/render/look.js` (line 45) and is the function `src/render/grime.js` `grimed()` imports to build each patched material's `uWetP` uniform and `userData.wetRow`. `u` is `mat.userData || {}`, so it cannot be undefined. `hook.wet` now reports `[0, 1, 0, 0]` for a patched indoor/room material whose `userData.wetRow` is null (the row `grimed` puts in `uWetP` for indoor/room), copies a patched outdoor row, and gives unpatched drawn materials `lookWetRow(u.row || mat.name || 'default')`.
-10. NOTE done / ruling asked. Noisy floors' `stand_hold` now checks the `surf_iron` deck (`surface: "surf_iron"` in data and a check in `labStep` stand_hold) so its cue "Stop on the deck" is true. The 33 s stand is kept as a builder's first value; a ruling on route R's window (600 to 1,800 steps) is asked in `build/HANDOFF.json` open items.
-11. NOTE done. The frozen hand-off schema's model enum allows only "DeepSeek V4.1 Flash" (the API id is deepseek-flash); the hand-off keeps the schema value so handoff_check passes. Per-file change is below.
+1. MUST 1 (done line). Final build 25a716ccc916: keys run on both drills and seeds (pass B) and routes P and R on both drills and seeds (pass R, below) were run with `lane/b6_pass.mjs`, which imports `test/oracles/B6/b6lib.mjs` and makes the same `playDrill`/`ruleReads`/`botRuns` calls and the same judges as `run.mjs`, playing in a pool of four (the software renderer is the cost; `run.mjs` plays one at a time and a full pass took over nine minutes). Also on build 7c7a99d5b29c: a full pass A of all 12 plays (keys, P and R, both drills, both seeds) passed O1 all 12 (lane/tmpruns/passA.out). On the final build O2, O3, O4, O5, O7 pass both seeds once and O6's machine half passes both seeds once; each of these passed on 7c7a too where run (O2, O3, O4 and O6 machine on pass A; O5 and O7 failed there for the two faults fixed in this slice). A second full pass on the final build is the next action: the done line's "twice on both seeds" is not yet met on the final build.
+2. MUST 2 (O5). The step sound for a lab step now plays a dedicated 1024-sample buffer of 24 harmonics of that period (loop), so any 1024-sample analyser window carries the same energy; the 20 ms `mix()` sampler reads the plateau at any timer phase or load. On the final build O5: seed 1990 deck -14.0 dB, wet -18.5 dB, over 4.5 dB; seed 20261207 deck -14.0, wet -18.5, over 4.5 dB; want 4.5 dB both (the map's 20 log10(2.1/1.25)), within 1 dB, 0.0 dB gap both seeds. (On 7c7a the noisy steady envelope gave 5.7 dB seed 1990 from band-limited noise RMS variance over the 21 ms window.)
+3. MUST 3. This report and the hand-off state only what was run and on which build; no "twice" claim is carried over.
+4. MUST 4 (hook.wet). Base line restored first and tested: on 7c7a pass A O7 failed both drills and seeds with 131 of 195 lit materials drawn giving `wetRow` null. The report thus shows O7 cannot run on the base null line, so `src/main.js` keeps the fallback `Array.isArray(u.wetRow) ? [...u.wetRow] : lookWetRow(u.row || mat.name || 'default')` (slice 1's line; looked up from the data row, no invented constant), and keeps the `lookWetRow` import. On final build 25a716ccc916 O7 passes all four starts: 195 lit materials drawn, 0 without a good row.
+5. NOTE (O3 wording). O3 passes on its decision-line branch only: decision line B-186 names Perception.h; `LEDGER.perception` is not exposed; the 2.2.3 figures are not read by the oracle and are judged by the decision line's audit at green. No port audit is claimed here (B-190 records the port's removal).
+6. NOTE (day hearing ruling). Asked in build/HANDOFF.json `next_action` and `open_items.cannots`: whether CS-12 allows the careful bot to judge loud ground by the map's night reach in the day scene (B-188's split; G12 one map).
+7. NOTE (noiseReach comment). `src/stealth.js` `noiseReach` now carries a comment that only CS-12's four surfaces and the drills' data/sounds.json ids `surf_wet`, `surf_iron`, `surf_flagstone` are mapped; the town's other surface ids (`surf_tarmac`, `surf_setts`, `surf_boards_lino`) return 0 until a later step maps them.
+8. NOTE (route R window ruling). Asked in build/HANDOFF.json `next_action` and `open_items.cannots`: the 33 s stand-and-listen in Noisy floors (builder's first value, kept so the drill outlasts route R's 600 to 1,800 step mark on seed 20261207) against route R's window.
+9. NOTE (model). Confirmed against `harness/handoff.schema.json`: its `model` enum allows only "Claude Fable 5.2", "Claude Opus 5.5", "DeepSeek V4.1 Flash", so `build/HANDOFF.json` keeps "DeepSeek V4.1 Flash" (the API id is deepseek-flash).
 
-## Tests on both seeds (final build 6893da502a9f unless named)
+## Tests on the final build 25a716ccc916
 
-- O1 keys: PASS both drills, both seeds, fresh this slice. Light and dark: seed 1990 steps 2336, seed 20261207 steps 2336; clean true, faults 0, Frank in control, done panel seen. Noisy floors: seed 1990 steps 2526, seed 20261207 steps 2526; clean true, faults 0, Frank in control, done panel seen. O1 routes P and R: not re-run this slice on the fixed build; last passed in slices 2 and 3 on build 99462ba9a688 (before this slice's fixes), so they are not claimed fresh.
-- O2: PASS both seeds on the final build (run.mjs --only O2,O3,O4, 2,000 runs a scene plus 500-run control). Seed 1990 out shares 99.0/85.0/16.3/6.9/22.4 per cent (doorway, unlit street, lamp, day, metal deck); seed 20261207 99.6/85.3/16.3/6.0/23.7; ends add to 2,000; 200 runs twice give the same endings; reaches tied to the map; reactions 16,745 events (seed 1990) and 16,557 (seed 20261207), mean 0.250 s, least 0.200 s; reaction-0 controls logged.
-- O3: PASS both seeds on the final build via run.mjs (decision line B-186 naming Perception.h; 2.2.3 figures judged by the port audit).
-- O4: PASS both seeds on the final build via run.mjs: 3.6 m dry flags, x1.25 wet cobbles, x1.7 gravel, x2.1 metal deck, crouch/slow/rain x0.5, 0 at noon.
-- O5: PASS both seeds on solo key runs on the final build. Seed 1990: deck -22.0 dB, wet -27.4 dB, over 5.4 dB (want 4.5, floor 3, within 1 dB). Seed 20261207: deck -21.9 dB, wet -25.9 dB, over 4.0 dB. Note: a first seed-1990 key run made under four parallel workers gave 6.2 dB (wet -27.0, deck -20.8), outside the 1 dB tie; the solo rerun gave 5.4 dB PASS. The 20 ms mix sampler catches a different point of the 1 s burst decay under heavy load; the map's ratio is 4.5 dB.
-- O6 machine half: PASS both seeds, fresh this slice. samples 38; doorway 0.378 (11), unlit street 0.299 (17), lamp 0.074 (10); doorway over lamp 0.304. Judged half: not re-captured this slice; reports judge owed until the fresh reviewer record B6_AX11_VERDICTS is supplied (frames carry the build id, so capture runs at verification).
-- O7: PASS both drills, both seeds, on the final build (from the key runs and four start probes): 220 pieces, 0 without grime, 0 without a macro row (drawn outside the root: town 74, Group 260); 195 lit materials drawn, 0 without a good row.
+Driver note: both drill drivers tick 300 logic steps while standing and keep their walking ticks (Light and dark 120, Noisy floors 5); both passes on the final build used this driver. Light and dark route P has no corner samples (the oracle's own rule: corners only when route is not P).
 
-### Other builds and earlier-step checks
-- Also on build b3ca75ab634a (same tree except the one-line `hook.wet` wetRow expression): B6-O2, B6-O3, B6-O4 PASS both seeds; O3 and O4 passed a second time in a separate --only O3,O4 run. The final-build run above supersedes these for the hand-off.
-- C5-O2 (earlier look oracle): PASS both seeds on build b3ca75ab634a and again on final 6893da502a9f, exit 0.
-- Lints (shared command in MUST 4): clean on the final tree.
-- O6 judged half and C5-O8 judged half: judge owed (fresh reviewer record not writable by the builder).
+Pass B, keys only, both seeds, pool 4 (`lane/b6_pass.mjs --keys-only`, logs `lane/tmpruns/logB`, result `lane/tmpruns/passB.json`):
+- O1 keys: PASS both drills both seeds (4 of 4): lightdark 1990/20261207 clean, faults 0, done panel, menus; noisyfloor 1990/20261207 clean, faults 0, done panel, menus.
+- O2: PASS both seeds. Shares 1990: 99.0/85.0/16.3/6.9/22.4%; 20261207: 99.6/85.3/16.3/6.0/23.7% (all inside -10/+5 points of 99.8/86.8/18.7/6.4/25.2). Reaches tie to the map at every scene (e.g. doorway sight 2.784/1.392, hear 1.125; lamp 17.4/8.7; day 24/12, hear 0; deck hear 1.89). Reactions 16,745 and 16,557 events, mean 0.250 s, least 0.200 s; controls reaction 0 logged; 200 runs twice identical.
+- O3: PASS both seeds on the decision-line branch: no LEDGER.perception, decision line B-186 found naming Perception.h; 2.2.3 figures not read (judged by the decision line's audit at green).
+- O4: PASS both seeds: 3.6 m dry flags; x1.25 wet, x1.7 gravel, x2.1 metal deck; crouch/slow/rain x0.5; noon 0.
+- O5: PASS both seeds. Both: deck -14.0 dB, wet -18.5 dB, over 4.5 dB against want 4.5 dB (1 dB tie), gait_walk, two step names.
+- O6: machine half PASS both seeds (identical): samples 11; doorway 0.378 (2), unlit_street 0.298 (6), lamp 0.055 (3); doorway over lamp 0.323. Judged half: judge owed (no fresh reviewer record B6_AX11_VERDICTS; not writable by the builder; frames carry the build id, capture at verification). Oracle O6 therefore reports fail on its judged half alone, as at slice 4.
+- O7: PASS both drills both seeds: look surfaces 220 pieces, 0 without grime, 0 without a macro row (drawn outside the root without grime: town 74, Group 260); 195 lit materials drawn, 0 without a good row.
+
+Pass R, routes P and R only, both seeds, pool 4 (`lane/b6_pass.mjs --routes-only`, logs `lane/tmpruns/logR`): - O1 path P, lightdark, seed 1990: PASS
+- O1 path R, lightdark, seed 1990: PASS
+- O1 path P, noisyfloor, seed 1990: PASS
+- O1 path R, noisyfloor, seed 1990: PASS
+- O1 path P, lightdark, seed 20261207: PASS
+- O1 path R, lightdark, seed 20261207: PASS
+- O1 path P, noisyfloor, seed 20261207: PASS
+- O1 path R, noisyfloor, seed 20261207: PASS
+
+All 8 route plays passed on final build 25a716ccc916: menus, Frank in control, clean page (no driver/page error, faults 0), done panel, and the route applied completely.
+
+### Earlier build 7c7a99d5b29c (pass A, full 12 plays, pool 4; result lane/tmpruns/passA.json)
+- O1: PASS all 12 (both drills, both seeds, keys, P and R), all clean, faults 0, done panels, menus; routes complete.
+- O2, O3, O4: oracle reported FAIL because the sparse worktree lacked `ue-probe/perception-golden` (`ENOENT` in `ruleReads`, so the map reads were missing); materialised for the final pass from `origin/lane-2026-11`; not a build fault. O2's shares and reactions on 7c7a matched the final build.
+- O5: FAIL seed 1990 read over 5.7 dB (deck -20.2, wet -25.9) against want 4.5, 1.2 dB off; seed 20261207 4.4 dB passed. Fixed by the periodic step buffer above.
+- O6 machine half: PASS both seeds (samples 11; doorway 0.378 (2), unlit 0.298 (6), lamp 0.055 (3); over 0.323). Judged half judge owed.
+- O7: FAIL 131 of 195 lit materials drawn with `wetRow` null on the base line; fixed by the fallback above; final build passes 0 bad.
+
+### Lints on the final tree
+data_validator 0 failures in 292 files (0 of 9877 records without src); determinism_lint 0 in 122 simulation files; numbers 0 over the record in 0 of 118 files; `node --check` clean on src/main.js, src/audio.js, src/stealth.js and the two drivers.
 
 ## Change by file
-- src/main.js: import `gaitAt`; `hook.wet` wetRow fallback confirmed/tidied; lab logic sets zone light to `fx.light` on the stepped clock and lab footstep noise reach uses `gaitAt(G.tom)`; `loop()` skips `fx.light` smoothing only for a stepped lab drill with light zones; B6 hook reads (`lightOnFrank`, `noiseReach`, `sightReach`, `labBot`).
-- src/labs.js: drill surface zones in `surfaceAt`/`footstepName`; Stealth yard panel and drill list; walking drills filtered to LAB-WALK; `labStep` light_hold, surface_walk_hold, stand_hold (now checking an optional `surface`); `labCue` cue_in.
-- src/stealth.js: one sight and sound map `noiseReach`, `sightReach`, `labLightAt`, `inZone`, `zoneNamed`, `labSurfaceAt`, careful `labBot` (danger margin and run cap now from data); unused Perception.h port removed.
-- data/labs.json: LAB-STEALTH built and its two drills (light zones, surface zones, goals, stand_hold deck surface); stealth block (lights, surface_noise, sight, noise, bot with danger_margin_m and max_run_s); pad_check.buttons compact again; stealth.perception removed.
-- src/audio.js: step sound names surface and gait with the lab drill's surface zones.
-- src/render/effects.js: `uCorner` follows the `L.lightCue` switch.
-- src/render/look.js: `LIGHT_CUE` state, `lookNow().lightCue`, single `lookSwitch` line.
-- test/drivers/lab-stealth/lib.mjs, lightdark.mjs, noisyfloor.mjs: B6 drill drivers (enter, keys, cue-driven play, RESET).
-- build/DECISIONS.md: B-186 to B-191 (B-190, B-191 this slice).
-- build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md, lane/TASKS.md: slice 4 records.
+- src/main.js: hook.wet wetRow fallback restored to lookWetRow(...) (no invented constant); lookWetRow import back. (Slice 4's fx.light/gait changes remain.)
+- src/audio.js: lab step sound steady envelope (attack_s, steady gain, release_s) and dedicated period-1024 harmonic buffer so every 1024-sample analyser window has the same energy; door and other bursts keep random noise and tail.
+- data/labs.json: step_sound attack_s 0.004, release_s 0.001 replacing tail_share; src updated (steady level).
+- src/stealth.js: comment in noiseReach naming the mapped surfaces only.
+- test/drivers/lab-stealth/lightdark.mjs: stand tick 300 steps, walk tick 120.
+- test/drivers/lab-stealth/noisyfloor.mjs: stand tick 300 steps, walk tick 5 unchanged.
+- build/DECISIONS.md: B-192, B-193 appended.
+- lane/b6_pass.mjs: builder's pooled oracle pass (imports test/oracles/B6/b6lib.mjs).
+- build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md, lane/TASKS.md: slice 5 records.
 
-## git diff --stat lane-base/look-b1...HEAD (origin/lane-base/look-b1...HEAD)
-```
- build/DECISIONS.md                      |   6 +
- build/HANDOFF.json                      | 211 ++++++++++++++++---------------
- data/labs.json                          | 215 +++++++++++++++++++++++++++++++-
- lane/CRITIQUE.md                        |  30 +++++
- lane/HANDOFF.md                         |  23 ++++
- lane/REPORT.md                          |  50 ++++++++
- lane/STATE.json                         |  88 +++++++++++++
- lane/TASKS.md                           |   9 ++
- src/audio.js                            |   2 +-
- src/labs.js                             |  41 ++++--
- src/main.js                             |  27 +++-
- src/render/effects.js                   |   2 +-
- src/render/look.js                      |   3 +
- src/stealth.js                          | 199 +++++++++++++++++++++++++++++
- test/drivers/lab-stealth/lib.mjs        |  48 +++++++
- test/drivers/lab-stealth/lightdark.mjs  |  19 +++
- test/drivers/lab-stealth/noisyfloor.mjs |  23 ++++
- 17 files changed, 878 insertions(+), 118 deletions(-)
-```
+## git diff --stat lane-base/look-b1...HEAD
+DIFFSTAT_PENDING

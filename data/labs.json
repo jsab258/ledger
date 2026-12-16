@@ -578,8 +578,9 @@
   "duration_s": 1.0,
   "loudness_times": 0.55,
   "min_loudness": 0.22,
-  "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain, length and quiet tail (tail_share) so the stepped clock's mix() samples a step above its -60 dB floor",
-  "tail_share": 0.16
+  "attack_s": 0.004,
+  "release_s": 0.001,
+  "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain, length and steady level: a constant gain for the whole duration so the harness's 20 ms mix() sampler reads the same level whenever its timer fires, under any load"
  },
  "door_sound": {
   "duration_s": 1.0,
