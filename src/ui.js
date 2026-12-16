@@ -245,7 +245,7 @@ export function hud(dt) {
   if (ui.wait) $('waitbar').textContent = 'Passing the time. ' + hhmm(h);
 }
 // Round 6 (the gate): while a pad is in the hands the prompts name its buttons, not the keys.
-const PAD_NAMES = { E: 'A', T: 'X', F: 'Y', C: 'B', Q: 'LB', G: 'RB', Y: 'D-pad up' };
+const PAD_NAMES = { E: 'A', T: 'X', F: 'Y', C: 'B', Q: 'LB', G: 'RB', Y: 'D-pad up', Tab: 'LB' }; // Tab: the pick (B-188)
 const PROMPT_BOTTOM_PX = 168, // where the prompts stand by the page's own layout
   PROMPT_CLEARS_SUBTITLES_PX = 10;
 export function setPrompts(list) {

@@ -1,0 +1,444 @@
+{
+ "file": "labs.json",
+ "version": "2026-12-15",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "STAGE-1-PROMPT heading 5 B1 (6.11.1 6.11.2 5.5.1 5.5.2 6.1.1 5.8.1)",
+  "production/lane/blueprint/BLUEPRINT-06-interface.md 6.11.1 and 6.11.2",
+  "data/sounds.json (footsteps surfaces and gaits, sound_list doors)",
+  "data/verbs.json (the pad and key bindings)",
+  "data/tune.json (feel.walk_mps, feel.slow_walk_mps, feel.run_mps, feel.input_answer_ms, cam.street.lens_deg, cam.street.back_m)",
+  "data/map.json (roads and their side kinds; plots; doors)"
+ ],
+ "open_points": [
+  "The drills stand on the town's own ground at quiet places (The Quay and Quay Street) rather than in separate built rooms; 6.11.1's small built place is served by the town's map and its own code. A room of each lab's own is for a later slice.",
+  "Labs show in this build (the builder's and his); the friends' build and release hide them by a build flag at B9 (6.11.1 Test S)."
+ ],
+ "settings": {
+  "wetness_surface_at": 0.55,
+  "slow_below_mps": 1.2,
+  "run_above_mps": 2.5,
+  "src": "sounds.json footsteps.wet_rule (smoothstep 0.55 to 0.90); the gait cuts sit between 1.1.1's slow walk 0.9, walk 1.6 and run 5.5; builder's first values"
+ },
+ "reset": {
+  "key": "KeyR",
+  "pad": "PadY",
+  "src": "6.11.1 Reset is one press on the pad and one key; builder's first value (R on the keys, Y on the pad; free in a drill)"
+ },
+ "notes_key_prefix": "ledger.notes.",
+ "door_sounds": {
+  "house_open": "door_creak_house",
+  "house_close": "door_close_house",
+  "shop_open": "door_creak_shop",
+  "shop_close": "door_close_shop",
+  "src": "data/sounds.json sound_list, group doors"
+ },
+ "pad_check": {
+  "title": "Pad button check",
+  "hint": "Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout.",
+  "buttons": [
+   { "index": 0, "glyph": "✕", "name": "Cross" },
+   { "index": 1, "glyph": "○", "name": "Circle" },
+   { "index": 2, "glyph": "□", "name": "Square" },
+   { "index": 3, "glyph": "△", "name": "Triangle" },
+   { "index": 4, "glyph": "L1", "name": "L1" },
+   { "index": 5, "glyph": "R1", "name": "R1" },
+   { "index": 6, "glyph": "L2", "name": "L2" },
+   { "index": 7, "glyph": "R2", "name": "R2" },
+   { "index": 8, "glyph": "CREATE", "name": "Create" },
+   { "index": 9, "glyph": "OPTIONS", "name": "Options" },
+   { "index": 10, "glyph": "L3", "name": "L3" },
+   { "index": 11, "glyph": "R3", "name": "R3" },
+   { "index": 12, "glyph": "▲", "name": "D-pad up" },
+   { "index": 13, "glyph": "▼", "name": "D-pad down" },
+   { "index": 14, "glyph": "◀", "name": "D-pad left" },
+   { "index": 15, "glyph": "▶", "name": "D-pad right" }
+  ],
+  "src": "6.11.2 opening: the walking lab opens with the pad's button check, each button pressed lights its PlayStation glyph; 6.6 PS5 pad in the browser, read through the browser's standard gamepad layout; data/verbs.json pad names (A Cross, B Circle, X Square, Y Triangle, LB L1, RB R1, LT L2, RT R2, View Create, Menu Options); builder's first value for the other labels and their order"
+ },
+ "labs": [
+  {
+   "id": "LAB-WALK",
+   "name": "Walking and camera",
+   "built": true,
+   "src": "6.11.1"
+  },
+  {
+   "id": "LAB-DRIVE",
+   "name": "Driving yard",
+   "built": false,
+   "src": "6.11.1"
+  },
+  {
+   "id": "LAB-FIGHT",
+   "name": "Fight ring",
+   "built": false,
+   "src": "6.11.1"
+  },
+  {
+   "id": "LAB-STEALTH",
+   "name": "Stealth yard",
+   "built": false,
+   "src": "6.11.1"
+  },
+  {
+   "id": "LAB-GUN",
+   "name": "Gun range",
+   "built": false,
+   "src": "6.11.1"
+  }
+ ],
+ "feel_rows": [
+  {
+   "id": "feel.walk_mps",
+   "label": "Walk speed",
+   "value": 1.6,
+   "unit": "m/s",
+   "source": "design value",
+   "src": "1.1.1; data/tune.json feel.walk_mps"
+  },
+  {
+   "id": "feel.slow_walk_mps",
+   "label": "Slow walk speed",
+   "value": 0.9,
+   "unit": "m/s",
+   "source": "design value",
+   "src": "1.1.1; data/tune.json feel.slow_walk_mps"
+  },
+  {
+   "id": "feel.run_mps",
+   "label": "Run speed",
+   "value": 5.5,
+   "unit": "m/s",
+   "source": "design value",
+   "src": "1.1.1; data/tune.json feel.run_mps"
+  },
+  {
+   "id": "feel.input_answer_ms",
+   "label": "Input answer within",
+   "value": 100,
+   "unit": "ms",
+   "source": "design value",
+   "src": "1.1.1 ER-INPUT-01; data/tune.json feel.input_answer_ms"
+  },
+  {
+   "id": "cam.street.lens_deg",
+   "label": "Street camera lens",
+   "value": 86,
+   "unit": "deg",
+   "source": "design value",
+   "src": "5.8.1; data/tune.json cam.street.lens_deg"
+  },
+  {
+   "id": "cam.street.back_m",
+   "label": "Street camera back",
+   "value": 3.1,
+   "unit": "m",
+   "source": "design value",
+   "src": "5.8.1; data/tune.json cam.street.back_m"
+  }
+ ],
+ "drills": [
+  {
+   "id": "LAB-WALK-PACE",
+   "lab": "LAB-WALK",
+   "file": "pace",
+   "name": "Pace",
+   "src": "6.11.2 Pace: walk slowly, walk and run, on dry and wet flags and cobbles; 5.5.1",
+   "start": {
+    "x": 30.0,
+    "y": 5.3,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: The Quay's north pavement, facing east, 04:00, dry"
+   },
+   "wet_zones": [
+    {
+     "x0": 34.5,
+     "y0": 4.6,
+     "x1": 50.0,
+     "y1": 6.6,
+     "src": "builder's first value: a wet strip across the north pavement (x 34.5 to 50.0), clear of the dry walk before it; the puddle-under-foot rule of sounds.json footsteps.wet_rule"
+    }
+   ],
+   "goals": [
+    {
+     "kind": "step",
+     "surface": "surf_flagstone",
+     "gait": "gait_slow_walk",
+     "seconds": 1.8,
+     "cue": "Walk slowly on the dry flags (hold Z and W)",
+     "src": "6.11.2 Pace; builder's first value 1.8 s"
+    },
+    {
+     "kind": "step",
+     "surface": "surf_flagstone",
+     "gait": "gait_walk",
+     "seconds": 1.2,
+     "cue": "Walk on the dry flags (hold W)",
+     "src": "6.11.2 Pace; builder's first value 1.2 s"
+    },
+    {
+     "kind": "step",
+     "surface": "surf_wet",
+     "gait": "gait_run",
+     "seconds": 1.0,
+     "cue": "Wet flags ahead: walk in (hold W)",
+     "cue_alt": "Run now on the wet flags (hold Shift and W)",
+     "alt_surface": "surf_wet",
+     "src": "6.11.2 Pace; builder's first value 1.0 s"
+    },
+    {
+     "kind": "step",
+     "surface": "surf_setts",
+     "gait": "gait_walk",
+     "seconds": 2.0,
+     "cue": "Turn right, re-centre (H), then walk down to the cobbles",
+     "src": "6.11.2 Pace; builder's first value 2.0 s"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "feel.walk_mps",
+    "feel.slow_walk_mps",
+    "feel.run_mps",
+    "feel.input_answer_ms",
+    "cam.street.lens_deg",
+    "cam.street.back_m"
+   ]
+  },
+  {
+   "id": "LAB-WALK-TURNS",
+   "lab": "LAB-WALK",
+   "file": "turns",
+   "name": "Turns",
+   "src": "6.11.2 Turns: by stick and by mouse; 1.1.1",
+   "start": {
+    "x": 75.0,
+    "y": 5.2,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: The Quay pavement, facing east"
+   },
+   "goals": [
+    {
+     "kind": "turn",
+     "dir": -1,
+     "radians": 1.0,
+     "cue": "Turn left: hold A",
+     "src": "1.1.1 turning; builder's first value"
+    },
+    {
+     "kind": "turn",
+     "dir": 1,
+     "radians": 1.0,
+     "cue": "Turn right: hold D",
+     "src": "1.1.1 turning; builder's first value"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "feel.walk_mps",
+    "feel.turn_rate_deg_s",
+    "feel.input_answer_ms",
+    "cam.street.lens_deg",
+    "cam.street.back_m"
+   ]
+  },
+  {
+   "id": "LAB-WALK-ROOMS",
+   "lab": "LAB-WALK",
+   "file": "rooms",
+   "name": "Tight rooms",
+   "src": "6.11.2 Tight rooms: the room camera row, never inside a wall; 5.8.1",
+   "start": {
+    "x": 124.3,
+    "y": 13.9,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: Quay Street pavement at d_qs_3, facing the door"
+   },
+   "goals": [
+    {
+     "kind": "enter",
+     "cue": "At the door: wait for the prompt, then press E to go in",
+     "src": "6.11.2 Tight rooms; builder's first value"
+    },
+    {
+     "kind": "inside_walk",
+     "seconds": 0.6,
+     "cue": "Walk inside the tight room (hold W)",
+     "src": "6.11.2 Tight rooms; builder's first value 0.6 s"
+    },
+    {
+     "kind": "inside_turn",
+     "radians": 1.5,
+     "cue": "Turn left inside the room (hold A)",
+     "src": "6.11.2 Tight rooms; builder's first value 1.5 rad"
+    },
+    {
+     "kind": "inside_walk",
+     "seconds": 0.5,
+     "cue": "Step back toward the door (hold S)",
+     "src": "6.11.2 Tight rooms; builder's first value 0.5 s"
+    },
+    {
+     "kind": "leave",
+     "cue": "Press E to leave by the street door",
+     "src": "6.11.2 Tight rooms; builder's first value"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "cam.room.back_m",
+    "cam.room.lens_deg",
+    "cam.room.blend_s",
+    "cam.keeps_off_walls_m",
+    "feel.input_answer_ms"
+   ]
+  },
+  {
+   "id": "LAB-WALK-DOORS",
+   "lab": "LAB-WALK",
+   "file": "doors",
+   "name": "Doors and prompts",
+   "src": "6.11.2 Doors and prompts: a door, a stair and a person in reach together; 6.1.1; 5.5.2",
+   "start": {
+    "x": 129.3,
+    "y": 12.2,
+    "ang": -2.2455,
+    "hour": 12,
+    "space": "mickeys_office",
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: inside Mickey's office at 12:00 Monday, facing the counter's east end, where a person, the stair-hall door and the back-room door stand in reach together (rooms.json mickeys_office; rules.js schedules at Monday noon: Sheila, June and Pauline at Mickey's)"
+   },
+   "goals": [
+    {
+     "kind": "in_room",
+     "room": "mickeys_stair_hall",
+     "cue": "A person and two doors are in reach under one prompt, the person first: E talks to the person; Tab (pad LB) opens the pick: choose the stair door",
+     "src": "6.11.2 Doors and prompts: a door, a stair and a person in reach together; 6.1.1 one prompt, a person offered before a door; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value"
+    },
+    {
+     "kind": "in_room",
+     "room": "flat_kitchen",
+     "cue": "In the stair hall the door and the stair are in reach together: Tab (pad LB) opens the pick: choose the stair to the flat",
+     "src": "6.11.2 Doors and prompts; 6.1.1; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "feel.input_answer_ms",
+    "cam.street.lens_deg",
+    "cam.street.back_m",
+    "cam.room.back_m"
+   ]
+  },
+  {
+   "id": "LAB-WALK-RECENTRE",
+   "lab": "LAB-WALK",
+   "file": "recentre",
+   "name": "Camera re-centre",
+   "src": "6.11.2 Camera re-centre; 5.8.1; his ruling of 24 Nov",
+   "start": {
+    "x": 85.0,
+    "y": 5.2,
+    "ang": 1.5708,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: The Quay pavement, facing east"
+   },
+   "goals": [
+    {
+     "kind": "camera_away",
+     "radians": 1.0,
+     "cue": "Step right off the camera line: hold D",
+     "src": "6.11.2 Camera re-centre; builder's first value 1.0 rad"
+    },
+    {
+     "kind": "recentred",
+     "radians": 0.02,
+     "cue": "Press H to re-centre",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
+    },
+    {
+     "kind": "walk",
+     "seconds": 0.4,
+     "cue": "Walk on along the pavement (hold W)",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.4 s"
+    },
+    {
+     "kind": "camera_away",
+     "radians": 0.6,
+     "cue": "Turn left off the camera line while walking (hold W and A)",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.6 rad (a walking slant is 45 degrees)"
+    },
+    {
+     "kind": "recentred",
+     "radians": 0.02,
+     "cue": "Press H to re-centre while walking",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
+    },
+    {
+     "kind": "walk",
+     "seconds": 0.4,
+     "cue": "Walk on along the pavement again (hold W)",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.4 s"
+    },
+    {
+     "kind": "camera_away",
+     "radians": 0.6,
+     "cue": "Turn right off the camera line while walking (hold W and D)",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.6 rad (a walking slant is 45 degrees)"
+    },
+    {
+     "kind": "recentred",
+     "radians": 0.02,
+     "cue": "Press H to re-centre again",
+     "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "cam.street.lens_deg",
+    "cam.street.back_m",
+    "feel.turn_rate_deg_s",
+    "feel.input_answer_ms"
+   ]
+  }
+ ],
+ "step_sound": {
+  "duration_s": 1.0,
+  "loudness_times": 0.55,
+  "min_loudness": 0.22,
+  "src": "5.5.1 loudness function reach_m/10 kept in audio.js; builder's first value for the synthesiser's gain, length and quiet tail (tail_share) so the stepped clock's mix() samples a step above its -60 dB floor",
+  "tail_share": 0.16
+ },
+ "door_sound": {
+  "duration_s": 1.5,
+  "gain": 0.35,
+  "burst_gain": 0.14,
+  "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears its whole length on the stepped clock through the blocking draws after a crossing (B-188: 1.5 s, the length an old house door's opening creak takes, in place of B-186's 3.0 s; B-186 part 1 removed the cause, the look's measure picture drawn inside a lab step)",
+  "tail_share": 0.18
+ }
+}
