@@ -1,9 +1,9 @@
 status: continue
 
-What I did: finished slice 1's wet() merge fix (shared indoor/outdoor materials, glass row, kind fallback), built, and ran C6-O1, C6-O3, C6-O7 and C5b-O6. Tuned look.spell_exposure to 2.7 (spell sky light 2.6 was tried and eye adaptation cancels it) so C6-O3 passes both seeds (landing 1.458, Quay Street 1.011, Mickey's front 0.898). Took the five view frames at 1,700 steps beside F01's under test/builder/SC6/.
+What I did: rebuilt dist-SC6 from slice 2's source and re-ran the official C6-O1 and C6-O3 on both seeds (both pass; O3 1.458 / 1.011 / 0.898 on both). Wrote test/builder/SC6/probe.mjs (eye, exposure and O3 ratio on the three stands in 90 s). Probed seven bright-spell settings to cure the washed-out spell without losing O3; every trial was reverted, so src/ and data/ are as slice 2 left them.
 
-What is next: the bright spell at 2.7 is washed out beside F01 on the landing and Mickey's front; find a lever that lifts the shade without washing the spell (eye adaptation on sunlit brick) and retune, then run C6-O2, O4, O5, the full C6 set twice, C6-O7 with pictures, and C5b-O1/O4.
+What is next: the bright spell still reads washed out beside F01's bright frames. Measurements in lane/REPORT.md: exposure is the only strong lever on the shaded mean; sky light share barely moves it (eye measure rises and shade is mostly wet-ground sky reflection); darkening the visible sky lowers the O3 ratio because the sunlit view (grime.js VIEW_F) leaves sky/water pixels as drawn, so dark sky pixels join the shade set (Mickey's shaded mean 0.544 to 0.442 at visible gain 0.55). Decide how that view should treat sky/water, or find a highlight-shoulder lever, then retake the five frames and run C6-O4, O6 and C5b-O1/O4.
 
-Files that matter: src/main.js, data/look.json, test/builder/SC6/, lane/REPORT.md, build/HANDOFF.json.
+Files that matter: test/builder/SC6/probe.mjs, data/look.json (look.spell_exposure 2.7), src/render/grime.js VIEW_F and effects.js (bright spell), lane/REPORT.md.
 
-Checks ran: C6-O1 pass both seeds; C6-O3 pass both seeds; C6-O7 pass both seeds on a no-render copy (logic only); C5b-O6 pass both seeds; C6-O2 timed out at 240 s; O4/O5 not run; data validator 0 failures; build built.
+Checks ran: C6-O1, O2, O3 and O5 official pass both seeds; data validator 0 failures; build built e17372b1ed45; probe seed 1990 matches O3; not run: O4, O6, earlier steps' tests.
