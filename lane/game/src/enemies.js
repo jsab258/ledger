@@ -184,7 +184,12 @@ export class EnemyManager {
           const ml = Math.hypot(mx, mz) || 1;
           mx = mx / ml * speed; mz = mz / ml * speed;
         } else {
-          mx = Math.cos(time * 0.4 + e.phase) * 0.25; mz = Math.sin(time * 0.4 + e.phase) * 0.25;
+          // idle: slow wandering orbit around the home point, pulled gently back home
+          const ang = time * 0.42 + e.phase;
+          mx = Math.cos(ang) * 0.5 + (e.home[0] - e.pos[0]) * 0.7;
+          mz = Math.sin(ang) * 0.5 + (e.home[2] - e.pos[2]) * 0.7;
+          const ml = Math.hypot(mx, mz);
+          if (ml > 1) { mx /= ml; mz /= ml; }
         }
         // separation from other drones
         for (const o of this.list) {

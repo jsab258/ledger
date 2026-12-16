@@ -1,4 +1,5 @@
-// End-to-end play-through with an aim-bot: deploy, fight all drones, reach the lift, win.
+// End-to-end play-through with an aim-bot: deploy via a real click, then drive the simulation
+// synchronously through window.__game.simulate(dt) (no rendering) until victory or death.
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,100 +17,98 @@ page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 await page.goto('file://' + gamePath);
 await page.waitForFunction(() => window.__game && window.__game.ready, null, { timeout: 90000 });
-// real click on the overlay to deploy
-await page.evaluate(() => document.getElementById('overlay').dispatchEvent(new MouseEvent('mousedown', { bubbles: true })));
-await page.waitForTimeout(300);
-// small internal render size so software WebGL can advance enough frames quickly
-await page.evaluate(() => window.__game.renderer.resize(192, 108));
 
 const started = Date.now();
-await page.evaluate(() => {
+// real click on the overlay to deploy (starts audio and pointer lock)
+await page.evaluate(() => document.getElementById('overlay').dispatchEvent(new MouseEvent('mousedown', { bubbles: true })));
+await page.waitForTimeout(250);
+
+const result = await page.evaluate(() => {
   const g = window.__game;
+  const p = g.player, w = g.weapon, en = g.enemies;
+  const DT = 1 / 30;
+  // route: airlock -> corridor -> hall -> around the barrel -> doorway -> control room -> lift
   const route = [[0, 0], [0, -3], [6, -9.5], [9.2, -10.6], [11.0, -11.7], [13.0, -11.7], [15.2, -12.6], [16.2, -13.7]];
-  let wp = 2; // straight to the control room doorway, then the lift
+  let wp = 1;
   const colliders = g.level.colliders;
   const blocked = (x, z) => {
-    const r = 0.36, y0 = g.player.pos[1] + 0.4, y1 = g.player.pos[1] + 1.7;
+    const r = 0.36, y0 = p.pos[1] + 0.4, y1 = p.pos[1] + 1.7;
     return colliders.some((c) => x + r > c.min[0] && x - r < c.max[0] && z + r > c.min[2] && z - r < c.max[2] && y1 > c.min[1] && y0 < c.max[1]);
   };
-  window.__botStats = { ticks: 0, log: [], lastKills: 0, stale: 0, target: null };
-  const step = () => {
-    if (g.gameState !== 'playing') { window.__botDone = true; return; }
-    const p = g.player, w = g.weapon, en = g.enemies;
-    window.__botStats.ticks++;
+  const moveTo = (tx, tz, stepLen = 0.12) => {
+    const dx = tx - p.pos[0], dz = tz - p.pos[2];
+    const d = Math.hypot(dx, dz);
+    if (d < 1e-4) return true;
+    const sx = (dx / d) * stepLen, sz = (dz / d) * stepLen;
+    if (!blocked(p.pos[0] + sx, p.pos[2] + sz)) { p.pos[0] += sx; p.pos[2] += sz; }
+    else if (!blocked(p.pos[0] + sx, p.pos[2])) p.pos[0] += sx;
+    else if (!blocked(p.pos[0], p.pos[2] + sz)) p.pos[2] += sz;
+    else {
+      const px = -sz, pz = sx;
+      if (!blocked(p.pos[0] + px, p.pos[2] + pz)) { p.pos[0] += px; p.pos[2] += pz; }
+      else if (!blocked(p.pos[0] - px, p.pos[2] - pz)) { p.pos[0] -= px; p.pos[2] -= pz; }
+    }
+    return d < 0.3;
+  };
+  const walkRoute = () => {
+    if (p.pos[2] > 3.4 && p.pos[0] < 3) wp = 1;
+    else if (p.pos[2] > -5 && p.pos[0] < 9 && wp < 2) wp = 2;
+    const tx = route[wp][0], tz = route[wp][1];
+    if (moveTo(tx, tz, 0.12) && wp < route.length - 1) wp++;
+    p.yaw = Math.atan2(-(tx - p.pos[0]), -(tz - p.pos[2]));
+    p.pitch = 0;
+  };
+  let ticks = 0, lastKills = 0, lastHits = 0, stale = 0;
+  const trace = [];
+  while ((g.gameState === 'playing' || g.gameState === 'victory-pending') && ticks < 12000) {
+    ticks++;
     const alive = en.list.filter((e) => e.alive);
     g.state.keys.delete('MouseLeft');
+    if (en.kills !== lastKills || w.hits !== lastHits) { lastKills = en.kills; lastHits = w.hits; stale = 0; } else if (alive.length > 0) stale++;
+    if (ticks % 150 === 0) trace.push({ t: +(ticks * DT).toFixed(1), st: g.gameState, kills: en.kills, hp: Math.round(p.health), pos: p.pos.map((v) => +v.toFixed(1)) });
+    if (g.gameState !== 'playing') { g.simulate(DT); continue; }
+    const inCorridor = p.pos[2] > -2.5 && p.pos[0] < 3;
+    alive.sort((a, b) => Math.hypot(a.pos[0] - p.pos[0], a.pos[2] - p.pos[2]) - Math.hypot(b.pos[0] - p.pos[0], b.pos[2] - p.pos[2]));
+    const t = alive[0];
     if (alive.length > 0) {
-      // aim at the nearest drone, walk toward the hall centre if still in the corridor
-      alive.sort((a, b) => Math.hypot(a.pos[0] - p.pos[0], a.pos[2] - p.pos[2]) - Math.hypot(b.pos[0] - p.pos[0], b.pos[2] - p.pos[2]));
-      const t = alive[0];
+      // always aim at and fire at the nearest drone
       const eye = p.eye;
       const dx = t.pos[0] - eye[0], dy = t.pos[1] - eye[1], dz = t.pos[2] - eye[2];
       p.yaw = Math.atan2(-dx, -dz);
       p.pitch = Math.atan2(dy, Math.hypot(dx, dz)) + 0.012 * w.heat; // compensate recoil climb
       g.state.keys.add('MouseLeft');
       if (w.ammo === 0 && w.reserve > 0) g.state.reloadQueued = true;
-      // wander a little to make drones chase and keep line of sight
-      if (p.pos[2] > -3) { p.pos[2] -= 0.04; }
-      // if a target stays alive too long (occluded), walk toward it
-      const bs = window.__botStats;
-      if (en.kills !== bs.lastKills) { bs.lastKills = en.kills; bs.stale = 0; } else bs.stale++;
-      if (bs.stale > 30) {
-        const ddx = t.pos[0] - p.pos[0], ddz = t.pos[2] - p.pos[2];
-        const dd = Math.hypot(ddx, ddz) || 1;
-        const sx = (ddx / dd) * 0.07, sz = (ddz / dd) * 0.07;
-        if (!blocked(p.pos[0] + sx, p.pos[2] + sz)) { p.pos[0] += sx; p.pos[2] += sz; }
-        else if (!blocked(p.pos[0] + sx, p.pos[2])) p.pos[0] += sx;
-        else if (!blocked(p.pos[0], p.pos[2] + sz)) p.pos[2] += sz;
-        else { p.pos[0] -= sz; p.pos[2] += sx; }
+      if (inCorridor) {
+        // advance out of the airlock / corridor along its centre line while fighting
+        if (p.pos[2] > 3.6) { if (!blocked(p.pos[0], p.pos[2] - 0.06)) p.pos[2] -= 0.06; }
+        else {
+          const sx = Math.max(-0.05, Math.min(0.05, -p.pos[0]));
+          if (!blocked(p.pos[0] + sx, p.pos[2])) p.pos[0] += sx;
+          if (!blocked(p.pos[0], p.pos[2] - 0.06)) p.pos[2] -= 0.06;
+        }
+      } else if (stale > 45) {
+        // target stays unhit (occluded): move. In the control room take the doorway route; otherwise walk at it.
+        if (t.pos[0] > 12.3 && p.pos[0] < 12.6) walkRoute();
+        else moveTo(t.pos[0], t.pos[2], 0.12);
       }
     } else {
-      g.state.keys.delete('MouseLeft');
-      // go to the extraction lift via the control-room doorway
-      const tx = route[wp][0], tz = route[wp][1];
-      const dx = tx - p.pos[0], dz = tz - p.pos[2];
-      const d = Math.hypot(dx, dz);
-      if (d < 0.35) { if (wp < route.length - 1) wp++; }
-      else {
-        const sx = (dx / d) * 0.09, sz = (dz / d) * 0.09;
-        if (!blocked(p.pos[0] + sx, p.pos[2] + sz)) { p.pos[0] += sx; p.pos[2] += sz; }
-        else if (!blocked(p.pos[0] + sx, p.pos[2])) p.pos[0] += sx;
-        else if (!blocked(p.pos[0], p.pos[2] + sz)) p.pos[2] += sz;
-      }
-      p.yaw = Math.atan2(-dx, -dz);
-      p.pitch = 0;
+      // all clear: walk the route to the extraction lift
+      walkRoute();
     }
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-});
-
-let ok = false;
-const t0 = Date.now();
-const timer = setInterval(async () => {
-  try {
-    const p = await page.evaluate(() => ({ st: window.__game.gameState, k: window.__game.enemies.kills, hp: Math.round(window.__game.player.health), pos: window.__game.player.pos.map((v) => +v.toFixed(1)), ticks: window.__botStats.ticks }));
-    console.log(`  t=${((Date.now() - t0) / 1000).toFixed(0)}s`, JSON.stringify(p));
-  } catch (e) {}
-}, 8000);
-try {
-  await page.waitForFunction(() => window.__game.gameState === 'victory', null, { timeout: 170000 });
-  ok = true;
-} catch (e) { /* timed out */ }
-clearInterval(timer);
-const result = await page.evaluate(() => {
-  const g = window.__game;
+    g.simulate(DT);
+  }
   return {
-    gameState: g.gameState,
-    kills: g.enemies.kills, total: g.enemies.total,
-    health: Math.round(g.player.health), dead: g.player.dead,
-    shots: g.weapon.shotsFired, hits: g.weapon.hits,
-    runTime: +g.state.runTime.toFixed(1),
-    pos: g.player.pos.map((v) => +v.toFixed(1)),
-    overlay: document.getElementById('menu').textContent.replace(/\s+/g, ' ').slice(0, 120),
+    gameState: g.gameState, ticks, simSeconds: +(ticks * DT).toFixed(1),
+    kills: en.kills, total: en.total,
+    health: Math.round(p.health), dead: p.dead,
+    shots: w.shotsFired, hits: w.hits,
+    pos: p.pos.map((v) => +v.toFixed(1)),
+    overlay: document.getElementById('menu').textContent.replace(/\s+/g, ' ').slice(0, 140),
     audioReady: g.audio.ready,
+    trace,
   };
 });
+const ok = result.gameState === 'victory';
 console.log(JSON.stringify({ ok, seconds: ((Date.now() - started) / 1000).toFixed(1), ...result }));
 if (errors.length) console.log('errors:', errors.slice(0, 5));
 await browser.close();

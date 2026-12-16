@@ -33,7 +33,7 @@ let victoryTimer = -1;
 
 const hud = {
   root: null, ammoN: null, ammoR: null, hitmarker: null, crosshair: null,
-  hpFill: null, hpNum: null, objText: null, toast: null, dmgdir: null,
+  hpFill: null, hpNum: null, objText: null, toast: null, dmgdir: null, bossbar: null, bossFill: null,
 };
 
 const KEY_LINE = '<b>WASD</b> move &nbsp;&middot;&nbsp; <b>Mouse</b> aim &nbsp;&middot;&nbsp; <b>Left click</b> fire &nbsp;&middot;&nbsp; <b>Right click</b> aim down sights &nbsp;&middot;&nbsp; <b>R</b> reload &nbsp;&middot;&nbsp; <b>Shift</b> sprint &nbsp;&middot;&nbsp; <b>Space</b> jump';
@@ -165,9 +165,8 @@ function bindInput() {
 let lastT = 0;
 let frames = 0, fpsT = 0, fps = 0;
 
-function frame(now) {
-  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000 || 0.016));
-  lastT = now;
+// One step of game simulation (no rendering). Returns whether player input is active.
+function simulate(dt) {
   state.time += dt;
   renderer.time = state.time;
 
@@ -189,6 +188,7 @@ function frame(now) {
   enemies.update(dt, state.time);
   pickups.update(dt, state.time);
   effects.ambientDust(level.shafts, dt);
+  effects.ambientRain(level.shafts, dt);
   effects.ambientSteam(dt);
   effects.update(dt);
 
@@ -238,6 +238,13 @@ function frame(now) {
 
   renderer.damageFlash = clamp(player.hurtFlash * 0.9, 0, 1);
   renderer.desaturate = player.dead ? 0.85 : (player.health < 35 ? ((35 - player.health) / 35) * 0.35 : 0);
+  return active;
+}
+
+function frame(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000 || 0.016));
+  lastT = now;
+  const active = simulate(dt);
 
   renderer.beginDynamic();
   weapon.build(player.camera, renderer);
@@ -306,6 +313,12 @@ function updateHud(active) {
       hud.dmgdir.style.opacity = '0';
     }
   }
+  if (hud.bossbar) {
+    const heavy = enemies.list.find((e) => e.heavy);
+    const show = heavy && heavy.alive && (heavy.state !== 'idle' || heavy.hp < heavy.maxHp);
+    hud.bossbar.style.opacity = show ? '1' : '0';
+    if (heavy) hud.bossFill.style.width = Math.max(0, (heavy.hp / heavy.maxHp) * 100) + '%';
+  }
   if (hud.toast) {
     hud.toast.textContent = pickups.message;
     hud.toast.style.opacity = String(Math.min(1, pickups.messageT / 0.5));
@@ -335,6 +348,8 @@ function boot() {
   hud.objText = document.getElementById('obj-text');
   hud.toast = document.getElementById('toast');
   hud.dmgdir = document.getElementById('dmgdir');
+  hud.bossbar = document.getElementById('bossbar');
+  hud.bossFill = document.getElementById('boss-fill');
   hud.crosshair = document.getElementById('crosshair');
   hud.crossParts = {
     t: hud.crosshair.querySelector('.t'), b: hud.crosshair.querySelector('.b'),
@@ -352,7 +367,10 @@ function boot() {
   weapon.onHit = (enemyHit) => { if (enemyHit) audio.hitMarker(false); };
   enemies.onDroneShot = (e) => audio.droneCharge(e);
   enemies.onDroneFired = (e) => audio.droneShot(e);
-  enemies.onDroneKilled = (e) => { audio.explosion(e.pos, 1.15); audio.hitMarker(true); };
+  enemies.onDroneKilled = (e) => {
+    audio.explosion(e.pos, 1.15); audio.hitMarker(true);
+    pickups.notify(e.heavy ? 'WARDEN DESTROYED' : 'DRONE DESTROYED', e.heavy ? '#ffd27f' : '#ffb070');
+  };
   enemies.onPlayerHit = () => audio.playerHurt();
 
   loadingEl.style.display = 'none';
@@ -368,6 +386,7 @@ function boot() {
       if (pitch !== undefined) player.pitch = pitch;
     },
     get fps() { return fps; },
+    simulate(dt) { return simulate(dt); },
     ready: true,
   };
   lastT = performance.now();

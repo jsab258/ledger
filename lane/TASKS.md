@@ -35,3 +35,11 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 24. [x] Pickups: medkit (+40 hp) and ammo box (+60 reserve), 4 placed (2 hall, 1 control room, 1 hall south), bob/spin/emissive strips, proximity pickup, HUD toast, audio cue. Check: `tools/pickup_test.mjs`: ammo 150 -> 210, medkit 50 -> 90, full-health medkit not consumed, reset restores 4.
 25. [x] Full scripted play-through test `lane/tools/playthrough_test.mjs` (aim-bot deploys, fights, reaches lift). Found and fixed: 2 drone spawns overlapped crates and stuck the drones (new spawns + free-spot nudge); balance: alert radius 26 -> 15 m, drone dmg 6 -> 5, cooldown 2.2-3.4 s, wider spread, player health regen after 4 s (13 hp/s). Check: victory in 29.1 s sim, 12/12 kills, 123 shots / 36 hits, 100 hp, overlay shown.
 26. [x] Extra: heavy warden drone variant, health regen, audio muffle, steam leak, resolution cap. Performance notes: 19 static lights + torch + fill = 21 (< 24 cap), render capped at 1080p pixels, dynamic mesh pool reused. 13 fresh frames, NOTES/HANDOFF updated. — done.
+
+## Slice 3 (12:39 to 13:18)
+27. [x] Reinstall esbuild, rebuild. Check: built 127.3 -> 129.6 KB, tests ran.
+28. [x] Control room ambush: 2 spawns at (15.3,-9.3) and (14.4,-13.1), total 14; window glass now a solid collider; idle drones orbit their home point. Check: spawn check returns []; playthrough test wins 14/14.
+29. [x] Rain falling through the two skylights into the light shafts (additive streak ribbons, die at floor, 34/s). Check: frame 12 shows streaks in the shaft.
+30. [x] Warden health bar (`#bossbar`, shows when heavy is awake or damaged) and kill toast (DRONE DESTROYED / WARDEN DESTROYED). Check: frames 12/13 show the bar; flow + playthrough pass. Also refactored the main loop into `simulate(dt)` + render so headless tests can step the game synchronously (`window.__game.simulate`), and rewrote `playthrough_test.mjs` on it: victory in 2.5 s real (22.8 s sim), 14/14 kills, 125 shots / 46 hits, 77 hp. — done.
+31. [ ] Polish pass with remaining time (floor markings or equal) and final checks.
+32. [ ] Regenerate final frames, update NOTES/TASKS/HANDOFF, commit.

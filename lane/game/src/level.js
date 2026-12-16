@@ -310,7 +310,7 @@ export function buildLevel() {
   addBox('metal_panel_dark', [H.x1 - 0.19, 0.9, -8.4], [H.x1 + 0.19, 2.4, -8.34], { collider: false });
   addBox('metal_panel_dark', [H.x1 - 0.19, 0.9, -10.06], [H.x1 + 0.19, 0.95, -8.34], { collider: false });
   addBox('metal_panel_dark', [H.x1 - 0.19, 2.35, -10.06], [H.x1 + 0.19, 2.4, -8.34], { collider: false });
-  addBox('glass', [H.x1 - 0.02, 0.95, -10.0], [H.x1 + 0.02, 2.35, -8.4], { collider: false, noCull: true });
+  addBox('glass', [H.x1 - 0.02, 0.95, -10.0], [H.x1 + 0.02, 2.35, -8.4], { collider: true, noCull: true });
 
   // lower metal wainscot around the hall walls (12 cm band)
   const wains = 1.25, wt = 0.05;
@@ -594,6 +594,7 @@ export function buildLevel() {
       [-8.5, -12.0], [8.5, -9.5], [-7.0, -17.5], [7.5, -17.0], [0, -9.0],
       [-8.2, -18.4], [9.5, -20.0], [-2.5, -18.5], [10.0, -12.5], [-10.4, -10.6],
       [3.5, -8.0], [-5.0, -4.0],
+      [15.3, -9.3], [14.4, -13.1], // control room ambush pair
     ],
     extraction: { min: [15.3, 0, -14.5], max: [17.1, 2.4, -12.9], center: [16.2, 1.0, -13.7] },
     bounds: { min: [-13, -1, -23], max: [19.5, 9, 11] },

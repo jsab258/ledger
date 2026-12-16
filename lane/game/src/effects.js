@@ -17,6 +17,7 @@ export class Effects {
     this.time = 0;
     this.dustAcc = 0;
     this.steamAcc = 0;
+    this.rainAcc = 0;
   }
 
   // Floating dust motes inside a light shaft (frustum from top rect to a wider bottom rect).
@@ -42,6 +43,23 @@ export class Effects {
       this.particles.push({
         type: 'steam', pos, vel: [rand(-0.35, 0.35), rand(1.3, 2.3), rand(-0.35, 0.35)],
         life: rand(1.5, 2.6), maxLife: 2.6, size: rand(0.045, 0.08), grav: -0.3, drag: 1.15, grow: 2.4, rot: rand(0, 6.28),
+      });
+    }
+  }
+
+  // Rain falling through the broken skylights into the light shafts.
+  ambientRain(shafts, dt) {
+    if (!shafts) return;
+    this.rainAcc += dt * 34;
+    while (this.rainAcc >= 1) {
+      this.rainAcc -= 1;
+      if (this.particles.length >= this.maxParticles) return;
+      const s = shafts[Math.floor(rng() * shafts.length)];
+      const hw = s.w0 * 0.46, hd = s.d0 * 0.46;
+      this.particles.push({
+        type: 'rain', pos: [s.top[0] + rand(-hw, hw), s.top[1] - rand(0, 0.7), s.top[2] + rand(-hd, hd)],
+        vel: [rand(-0.08, 0.08), -rand(8.5, 10.5), rand(-0.08, 0.08)], life: 1.1, maxLife: 1.1,
+        size: rand(0.006, 0.011), grav: 0, drag: 0, len: rand(0.22, 0.4),
       });
     }
   }
@@ -144,6 +162,7 @@ export class Effects {
       p.pos[0] += p.vel[0] * dt; p.pos[1] += p.vel[1] * dt; p.pos[2] += p.vel[2] * dt;
       if (p.grow) p.size += p.size * p.grow * dt * 0.4;
       // bounce sparks and casings on the floor so they do not sink
+      if (p.type === 'rain' && p.pos[1] < 0.03) { p.life = 0; }
       if ((p.type === 'spark' || p.type === 'casing') && p.pos[1] < 0.02) {
         p.pos[1] = 0.02; p.vel[1] = Math.abs(p.vel[1]) * 0.35; p.vel[0] *= 0.6; p.vel[2] *= 0.6;
         if (p.type === 'casing' && p.vel[1] < 0.6 && !p.settled) { p.settled = true; p.vel = [0, 0, 0]; p.grav = 0; p.drag = 0; p.life = Math.min(p.life, 0.8); }
@@ -226,6 +245,21 @@ export class Effects {
       } else if (p.type === 'steam') {
         const env = Math.min(1, k * 2.5) * Math.min(1, (1 - k) * 3.0);
         billboard(getB('steam'), p.pos, right, up, p.size, p.rot || 0, env * 0.85, 1);
+      } else if (p.type === 'rain') {
+        // streak along the velocity, camera facing ribbon
+        const dir = [0, -1, 0];
+        let side = v3.cross(dir, viewDir);
+        side = v3.len(side) < 1e-4 ? right : v3.norm(side);
+        const w = p.size;
+        const tip = [p.pos[0], p.pos[1] + p.len, p.pos[2]];
+        const n = v3.scale(viewDir, -1);
+        const b = getB('rain');
+        const base = b.n;
+        b.vert([p.pos[0] - side[0] * w, p.pos[1] - side[1] * w, p.pos[2] - side[2] * w], n, right, 1, 0, 0, k * 0.9);
+        b.vert([p.pos[0] + side[0] * w, p.pos[1] + side[1] * w, p.pos[2] + side[2] * w], n, right, 1, 1, 0, k * 0.9);
+        b.vert([tip[0] + side[0] * w * 0.3, tip[1] + side[1] * w * 0.3, tip[2] + side[2] * w * 0.3], n, right, 1, 1, 1, 0.05);
+        b.vert([tip[0] - side[0] * w * 0.3, tip[1] - side[1] * w * 0.3, tip[2] - side[2] * w * 0.3], n, right, 1, 0, 1, 0.05);
+        b.i.push(base, base + 1, base + 2, base, base + 2, base + 3);
       } else if (p.type === 'dust') {
         const env = Math.sin(Math.min(1, k) * Math.PI);
         const tw = 0.55 + 0.45 * Math.sin(this.time * 1.8 + p.phase);

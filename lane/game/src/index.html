@@ -50,6 +50,10 @@
   #ammo .label { font-size: 11px; letter-spacing: 4px; color: #8fa0b0; margin-bottom: 4px; }
   #dmgdir { position: absolute; left: 50%; top: 50%; width: 0; height: 0; opacity: 0; }
   #dmgdir .arc { position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; border: 5px solid transparent; border-top-color: rgba(255, 72, 50, 0.95); filter: drop-shadow(0 0 7px rgba(255, 50, 30, 0.9)); box-sizing: border-box; }
+  #bossbar { position: absolute; left: 50%; top: 78px; transform: translateX(-50%); width: 340px; text-align: center; opacity: 0; transition: opacity 0.3s ease; }
+  #bossbar .bname { font-size: 11px; letter-spacing: 5px; color: #ffc46b; text-shadow: 0 1px 3px rgba(0,0,0,0.9); margin-bottom: 5px; }
+  #bossbar .bbar { height: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,180,100,0.45); }
+  #bossbar .bfill { height: 100%; width: 100%; background: linear-gradient(90deg, #ff5a2a, #ffc46b); }
   #toast { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); font-size: 18px; font-weight: 700; letter-spacing: 3px; opacity: 0; text-shadow: 0 1px 4px rgba(0,0,0,0.9); transition: opacity 0.15s linear; }
   #vitals { position: absolute; left: 44px; bottom: 36px; color: #e8eef4; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
   #vitals .label { font-size: 11px; letter-spacing: 4px; color: #8fa0b0; margin-bottom: 6px; }
@@ -70,6 +74,7 @@
   <div id="ammo"><div class="label">PULSE CARBINE</div><span class="n" id="ammo-n">30</span><span class="r" id="ammo-r">/ 150</span></div>
   <div id="vitals"><div class="label">VITALS</div><div class="bar"><div class="fill" id="hp-fill"></div></div><div class="num" id="hp-num">100</div></div>
   <div id="dmgdir"><div class="arc"></div></div>
+  <div id="bossbar"><div class="bname">WARDEN &mdash; HEAVY SECURITY UNIT</div><div class="bbar"><div class="bfill" id="boss-fill"></div></div></div>
   <div id="toast"></div>
   <div id="objective"><div class="ot">OBJECTIVE</div><div class="od" id="obj-text">Eliminate hostile drones &amp; reach the extraction lift</div></div>
 </div>

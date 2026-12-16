@@ -56,6 +56,7 @@ export const MATERIALS = {
   // --- particles (ao channel carries fade/alpha via uAOAffectsAlpha)
   spark: { map: 'grunge', tint: [1.0, 0.7, 0.35], emissive: [1.0, 0.62, 0.22], emissiveStrength: 9.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   muzzle: { map: 'grunge', tint: [1.0, 0.85, 0.6], emissive: [1.0, 0.72, 0.38], emissiveStrength: 16.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
+  rain: { map: 'grunge', tint: [0.8, 0.9, 1.0], emissive: [0.62, 0.78, 1.0], emissiveStrength: 2.6, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   dust: { map: 'grunge', tint: [0.85, 0.92, 1.0], emissive: [0.75, 0.88, 1.0], emissiveStrength: 3.4, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   medkit_white: { map: 'grunge', tint: [0.92, 0.94, 0.92], roughMul: 0.8, metalMul: 0.0, normalStrength: 0.6 },
   medkit_red: { map: 'grunge', tint: [0.85, 0.1, 0.08], emissive: [1.0, 0.12, 0.08], emissiveStrength: 0.9, roughMul: 0.8, metalMul: 0.0, normalStrength: 0.4 },
