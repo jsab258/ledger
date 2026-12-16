@@ -37,6 +37,33 @@
     "test/oracles/B6/cue_judged.mjs",
     "test/oracles/B6/run.mjs"
    ]
+  },
+  {
+   "run": "lane-20261216-1050",
+   "slice": 2,
+   "exit": "0",
+   "minutes": 39.4,
+   "dollars": 0.3131,
+   "tokens": {
+    "fresh_input": 183435,
+    "cache_read": 22793856,
+    "cache_write": 0,
+    "output": 101098
+   },
+   "window": "mixed",
+   "status": "continue",
+   "note": "",
+   "outside_scope": [
+    "production/lane/openings/B6/OPENING.md",
+    "production/lane/openings/B6/test/oracles/B6/README.md",
+    "production/lane/openings/B6/test/oracles/B6/b6lib.mjs",
+    "production/lane/openings/B6/test/oracles/B6/cue_judged.mjs",
+    "production/lane/openings/B6/test/oracles/B6/run.mjs",
+    "test/oracles/B6/README.md",
+    "test/oracles/B6/b6lib.mjs",
+    "test/oracles/B6/cue_judged.mjs",
+    "test/oracles/B6/run.mjs"
+   ]
   }
  ],
  "minutes": 68.9,
