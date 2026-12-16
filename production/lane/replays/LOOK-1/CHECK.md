@@ -54,3 +54,21 @@ Judged by a fresh subagent (the blind judge exited 3: no key in this environment
 | Mickey's front, rain | 7 | 7.5 | at least as good |
 
 Five of nine worse: check 8 fails. My own look agrees with the landing in the bright spell (the frame reads overcast; F01's has the sun's glare on the water and long shadows), and a second capture with the spell lit through LEDGER.wet (brightSpell, wetness 1, puddles 1), the hand-off's own setting, shows the same faint-shadowed landing, so it is not the way the spell was set. Note against the judge: F01's grey frames are F01's rain profile, so the game's grey day (drizzle at 0.8) is judged against wetter frames, as the hand-off says; but the rain frames at the same profile still lose at the landing.
+
+## Check 3: C6's oracles O1 to O7, twice on both seeds
+
+Runs: runs/C6-p1 and runs/C6-p2 (`node test/oracles/C6/run.mjs DIST`, each run both seeds, C6_KEYFRAMES kept per run). The two seeds read alike to the fourth figure in every oracle, in both runs.
+
+| Oracle | Run 1 (1990, 20261207) | Run 2 (1990, 20261207) | Reading |
+|---|---|---|---|
+| O1 every lit outdoor material has a wet row | fail, fail | fail, fail | 198 lit materials drawn and listed; kinds asphalt, paving, kerbstone, glass, metal, paint, default all present with rows; but 131 materials listed outdoor true are drawn outside map.json's footprint (the old far town), and 33 outdoor materials have no wet row (the people's, the old rooms' floor, ceiling and screen, the harbour) |
+| O2 wet albedo | pass, pass | pass, pass | asphalt 0.104 x 0.72 = 0.0749; paving 0.25 x 0.57 = 0.1425; kerb factor 0.57 |
+| O3 bright-spell shade keeps 0.8 | fail, fail | fail, fail | landing 1.323, Quay Street from the quay 0.804, Mickey's front 0.660 (0.8 wanted); the yard too little shade to count |
+| O4 dry under cover | fail, fail | fail, fail | no sheltered box holds the map's bus shelter point (116.4, 34.5): the box is built at the bus stop's own point set back to the pavement (src/render/maptown.js, the bus_stop branch), not at map.json's shelters row; and under shelter_landing 11,663 floor readings over the 0.15 allowed (0.20 to 0.37 at full rain, the control ground 0.874): the floor under the roof is drier than the open ground but not dry |
+| O5 nothing under the ground in a reflection | pass, pass | pass, pass | sunk probe in no frame (worst 0); laid probe 6.8% to 11.9% |
+| O6 bright spell after rain, the rubric | judged fail (12 of 12 frames) | judged fail (12 of 12 frames) | machine screens pass on all 12 frames a run. Two fresh blind judges (one a run): action_matches_state fails at every stand, the pictures read as overcast and stormy with no low sun, no glare on wet ground or brick and little mirroring; frame 01 in both shows the game's camera behind Frank, not the fixed landing stand (stale picture, see C5-O6 below: the head does the same); judge 2 also fails frame 05's scene (flat untextured counter and block in the office). keyframe_rubric.py: 0 problems, 12 rubric fails a run. Records: verdicts/c6-p1.json, c6-p2.json |
+| O7 coat dries indoors | no output | no output | C6's runner stops each oracle at 25 minutes and the S01 walk with pictures does not finish in that on this software renderer. Run again without the runner's cap: below |
+
+My own look at C6's frames: the spell's sun does reach the fronts on Quay Street faintly (warm walls, soft shadows), so "no sun at all" is harsher than I would put it; but every judge in this check (here, C5b-O2's, check 8's) finds the bright spell weak, and the verdicts stand.
+
+Check 3: fails (O1, O3, O4, O6; O7 by the hand-off's own word not built).
