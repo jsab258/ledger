@@ -31,7 +31,7 @@ JOBS = os.path.join(HOME, "jobs")
 TRUSTED = os.path.join(HOME, "trusted")
 PREFIX = os.environ.get("LANE_PREFIX", "flash-lane/")   # LANE_PREFIX only for the advisor's tests
 LOCK = PREFIX + "lock"
-STALE_MIN = 65            # a lock older than this is dead (85 until 16 Dec 2026: a held round then cost the lane two hours; rounds end by about 52 minutes)
+STALE_MIN = 75            # a lock older than this is dead (85 until 16 Dec 2026, when a held round cost the lane two hours; normal rounds end by about 50 minutes, rounds with judges later)
 WAIT_MAX_S = 540          # one wait call: nine minutes at most
 GIT_ENV = {"GIT_AUTHOR_NAME": "LEDGER Flash lane", "GIT_AUTHOR_EMAIL": "flash-lane@ledger.invalid",
            "GIT_COMMITTER_NAME": "LEDGER Flash lane", "GIT_COMMITTER_EMAIL": "flash-lane@ledger.invalid"}
@@ -188,11 +188,12 @@ def deepseek(q, spend, build_dollars):
     ds = q["deepseek"]
     since = ts(ds["credit_at"])
     lane = 0.0
+    fix = {(c.get("run"), c.get("job")): float(c.get("count") or 0) for c in ds.get("corrections", [])}
     for f in spend.get("firings", []):
         for j in f.get("jobs", []):
             try:
                 if ts(f["start"]) >= since:
-                    lane += float(j.get("dollars") or 0)
+                    lane += fix.get((f.get("run"), j.get("id")), float(j.get("dollars") or 0))
             except (KeyError, ValueError):
                 continue
     return float(ds["credit"]) - lane - build_dollars, lane

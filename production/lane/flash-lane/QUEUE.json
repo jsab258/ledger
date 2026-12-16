@@ -14,7 +14,16 @@
   "warn_left": 3,
   "stop_left": 1,
   "source": "his reading, 14 Dec 08:51: 'I actually have 11.81 left' (the lane had booked about US$4 too much: flat US$1 for rounds with no token counts)",
-  "why": "his answer 14 Dec 08:13: warn at US$3 left; the lane stops at US$1 so no round dies mid-slice when the credit runs out"
+  "why": "his answer 14 Dec 08:13: warn at US$3 left; the lane stops at US$1 so no round dies mid-slice when the credit runs out",
+  "corrections": [
+   {
+    "run": "lane-20261216-0245",
+    "job": "SC6",
+    "booked": 2.7099,
+    "count": 0.56,
+    "why": "advisor, 16 Dec 09:20 (the fairness audit): booked by wall clock (238 minutes, no token counts) while the round was held; the worker's own time limit was 47 minutes, so it is counted as one ordinary slice at the largest real slice cost seen (US$0.56), not 2.71"
+   }
+  ]
  },
  "workers": 6,
  "browser_workers": 2,
