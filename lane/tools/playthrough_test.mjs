@@ -54,7 +54,7 @@ await page.evaluate(() => {
       // if a target stays alive too long (occluded), walk toward it
       const bs = window.__botStats;
       if (en.kills !== bs.lastKills) { bs.lastKills = en.kills; bs.stale = 0; } else bs.stale++;
-      if (bs.stale > 70) {
+      if (bs.stale > 30) {
         const ddx = t.pos[0] - p.pos[0], ddz = t.pos[2] - p.pos[2];
         const dd = Math.hypot(ddx, ddz) || 1;
         const sx = (ddx / dd) * 0.07, sz = (ddz / dd) * 0.07;
@@ -93,7 +93,7 @@ const timer = setInterval(async () => {
   } catch (e) {}
 }, 8000);
 try {
-  await page.waitForFunction(() => window.__game.gameState === 'victory', null, { timeout: 105000 });
+  await page.waitForFunction(() => window.__game.gameState === 'victory', null, { timeout: 170000 });
   ok = true;
 } catch (e) { /* timed out */ }
 clearInterval(timer);

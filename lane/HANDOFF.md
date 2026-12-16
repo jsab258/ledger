@@ -1,31 +1,30 @@
 status: continue
 
-## What I did (slice 1)
-- Built the complete playable game "SECTOR 7 — Pump Station": vanilla JS + WebGL2 renderer written from scratch (forward PBR, 24 lights, spot shadow map, 4-level bloom, ACES, vignette/grain/chroma, additive light shafts, glass, alpha/add particle blends), esbuild single-file build -> `lane/game/game.html` (119 KB, well under 3 MB).
-- Procedural textures (concrete wall/floor, painted metal panels, diamond plate, hazard, pipe, rust, grunge, lamp, bullet hole) with height-derived normals/AO; full level (airlock, corridor, 24 x 21 x 7 m main hall with pillars, crates, barrels, pump/turbine with cyan ring, crane beam, skylights + shafts, hanging lamps, beacons; control room with consoles, server rack, extraction lift) with AABB colliders, 19 static lights, spawns, extraction zone.
-- Player controller, Pulse Carbine rifle view model (sway, bob, recoil, ADS, reload with magazine drop, holo sight), hitscan with spread, muzzle flash light, tracers, sparks, smoke, bullet-hole decals, HUD (crosshair, hit marker, vitals, ammo, objective).
-- 12 hostile security drones: procedural model, AI (idle/chase/strafe/charge/shoot), projectiles, damage, death explosions, global alert on gunfire.
-- Fully procedural WebAudio: reverb, ambience bed, drone hum, gunshot/reload/hit/drone/explosion/footstep/hurt/UI/stingers; wired to every game event.
-- Game flow: title menu, pause on pointer lock loss, death and victory overlays with stats, reset/restart, extraction trigger. Camera torch spotlight with shadow map.
-- 10 fresh frames in `lane/frames/` (01_deploy_airlock ... 10_aim_down_sights, 111-142 KB each, all from the final build).
+## What I did (slice 2)
+- Weapon art pass: new procedural maps (`gunmetal`, `polymer`, `fabric`), rebuilt rifle geometry (octagonal handguard with rings/slots, slim toothed top rail, slotted muzzle brake, buffer-tube stock, curved two-part magazine, holo sight hood + reticle, left-side torch, smaller dark woven gloves with angled forearms), short-range view-model fill light. Crates now use the panelled metal map (olive/tan tints).
+- Pickups (`src/pickups.js`): 2 ammo boxes (+60 reserve) and 2 medkits (+40 hp), bob/spin/emissive, proximity pickup, HUD toast, audio cue.
+- Gameplay/balance: heavy "warden" drone (spawn 7: 1.38x scale, amber eye, 160 hp, 3-round bursts, slower); player health regen after 4 s (13 hp/s); drone damage 5, cooldown 2.2-3.4 s, wider spread; gunfire alert radius 15 m. Fixed 2 drone spawns that overlapped crates and stuck drones (+ `freeSpawn()` nudge).
+- Atmosphere: steam leak jet beside the pump plinth, low-health audio low-pass muffle, internal render resolution capped at 1080p worth of pixels (DPR <= 1.25).
+- Tests added in `lane/tools/`: `pickup_test.mjs`, `playthrough_test.mjs` (aim-bot deploys via real click, fights all drones, walks the doorway route, wins). 13 fresh frames in `lane/frames/` (01_deploy_airlock ... 13_warden_drone, 117-144 KB).
 
-## What is next (slice 2)
-- QA the full play-through as a scripted run; tune balance and feel (movement, recoil, drone lethality).
-- Visual polish still open: optional light SSAO/contact shadows, steam leak, animated flicker on ceiling lamps, finer crate/prop detail.
-- Extend `tools/test.mjs`; `tools/combat_test.mjs` and `tools/flow_test.mjs` now persist in lane/tools.
-- Sound check by ear on real hardware; consider low-pass muffling when hurt.
-- Performance sanity on real GPU assumptions; keep light count <= 24 (torch is pushed first in the list).
+## What is next (slice 3)
+- Optional depth: idle patrol paths, a control-room ambush beat; HUD directional damage indicator; warden health bar.
+- Visual polish: SSAO/contact shadows, better hand shapes, floor decals (oil trails / hazard arrows), lamp sway, rain/dust outside skylights.
+- Audio check by ear; level tweaks; performance sanity on a real GPU.
+- Re-run all `lane/tools/*.mjs` after any gameplay change (`test`, `combat_test`, `pickup_test`, `flow_test`, `playthrough_test`).
 
 ## Files that matter
-- `lane/game/src/`: `main.js` (loop, input, flow, `window.__game`), `renderer.js`, `shaders.js`, `level.js`, `textures.js`, `materials.js`, `geometry.js`, `gl.js`, `math.js`, `player.js`, `weapon.js`, `effects.js`, `enemies.js`, `audio.js`, `index.html`.
-- `lane/game/build.mjs` -> `lane/game/game.html` (`node build.mjs`, add `--dev` for unminified). esbuild in `lane/game/node_modules` (gitignored).
-- `lane/tools/shot.mjs` (JSON poses -> lane/frames JPEGs), `lane/tools/test.mjs` (controller smoke test), `lane/tools/combat_test.mjs`, `lane/tools/flow_test.mjs`.
-- `lane/NOTES.md` (design doc, conventions, lessons), `lane/frames/` (10 views).
+- `lane/game/src/`: `main.js`, `renderer.js`, `shaders.js`, `level.js`, `textures.js`, `materials.js`, `geometry.js`, `gl.js`, `math.js`, `player.js`, `weapon.js`, `effects.js`, `enemies.js`, `pickups.js`, `audio.js`, `index.html`.
+- `lane/game/build.mjs` -> `lane/game/game.html` (126.5 KB). Run `npm install` in `lane/game` first after resume (node_modules is gitignored and not restored).
+- `lane/tools/`: `shot.mjs`, `test.mjs`, `combat_test.mjs`, `flow_test.mjs`, `pickup_test.mjs`, `playthrough_test.mjs`.
+- `lane/NOTES.md` (design doc, conventions, lessons), `lane/TASKS.md`, `lane/frames/` (13 views).
 
 ## Checks run and results
-- `node build.mjs`: built game.html 118.5 KB. OK.
-- `tools/test.mjs`: all controller assertions pass (z 8.2 -> -5.35 in 3 s, blocked at machine plinth z -12.16, never inside colliders, strafe blocked by pillar, jump lands, crate blocks at z -2.96, wall stops at x 2.51). OK.
-- Combat script: aiming at a drone and firing 90 frames kills it (hp -12 after 3 hits, kills 1); drone swarm alerts and damages player (28 hp left after 8 s standing still after tuning); reload 5 -> 30. OK.
-- Flow script: menu shown -> overlay click -> gameState playing, pointer lock acquired, audio context running -> kill all + enter extraction -> victory overlay with stats -> click restarts (hp 100, 12 drones, ammo 30, spawn) -> player.hurt(200) -> dead overlay. OK. No page errors.
-- `tools/shot.mjs`: 10 frames captured at 1280x720; only console note is the benign "missing uniform uTime" (unused in scene shader).
-- Environment: run tools with `NODE_PATH=/opt/node-tools/node_modules node tools/shot.mjs ...`.
+- `node build.mjs`: game.html 126.5 KB. OK.
+- `tools/test.mjs`: controller assertions unchanged, all pass.
+- `tools/combat_test.mjs`: drone killed (3 hits), reload 5 -> 30, player at 55 hp after 8 s standing still with the swarm. OK.
+- `tools/pickup_test.mjs`: ammo 150 -> 210, medkit 50 -> 90, full-health medkit not consumed, reset restores 4. OK.
+- `tools/flow_test.mjs`: menu -> deploy (pointer lock, audio running) -> victory overlay -> restart (100 hp, 12 drones, ammo 30) -> death overlay. OK.
+- `tools/playthrough_test.mjs`: aim-bot victory in 41.9 s real (24.4 s sim), 12/12 kills, 109 shots / 40 hits, 100 hp, victory overlay "EXTRACTION COMPLETE ... 24.4 s ... 37 %". OK.
+- `tools/shot.mjs`: 13 frames at 1280x720, 117-144 KB each; only console note is the benign "missing uniform uTime".
+- Environment: run tools with `NODE_PATH=/opt/node-tools/node_modules node tools/<name>.mjs`.

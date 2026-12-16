@@ -111,10 +111,12 @@ export class EnemyManager {
     this.shots = [];
     this.level.botSpawns.forEach(([sx, sz], i) => {
       const [x, z] = this.freeSpawn(sx, sz);
+      const heavy = i === 7; // the far north unit is a heavy "warden" variant
       const e = {
-        id: i, pos: [x, 1.55, z], home: [x, 1.55, z], yaw: rand(0, Math.PI * 2),
-        hp: 60, maxHp: 60, alive: true, radius: 0.48, hitCenter: [x, 1.55, z],
-        state: 'idle', fireT: rand(0.8, 2.2), charge: 0, strafeT: rand(1, 3), strafeDir: rng() > 0.5 ? 1 : -1,
+        id: i, pos: [x, heavy ? 1.7 : 1.55, z], home: [x, heavy ? 1.7 : 1.55, z], yaw: rand(0, Math.PI * 2),
+        hp: heavy ? 160 : 60, maxHp: heavy ? 160 : 60, alive: true, radius: heavy ? 0.64 : 0.48, hitCenter: [x, 1.55, z],
+        heavy, scale: heavy ? 1.38 : 1.0,
+        state: 'idle', fireT: rand(0.8, 2.2), charge: 0, burst: 0, strafeT: rand(1, 3), strafeDir: rng() > 0.5 ? 1 : -1,
         tiltX: 0, tiltZ: 0, phase: rand(0, 6.28), vel: [0, 0, 0], hitFlash: 0, spawnT: 0,
       };
       e.takeHit = (dmg, point, dir) => this.damage(e, dmg, point, dir);
@@ -166,7 +168,7 @@ export class EnemyManager {
       }
       if (e.state === 'chase' || e.state === 'idle') {
         let mx = 0, mz = 0;
-        const speed = e.state === 'chase' ? 3.4 : 0.5;
+        const speed = e.state === 'chase' ? (e.heavy ? 2.3 : 3.4) : 0.5;
         if (e.state === 'chase') {
           const px = e.pos[0] - eye[0], pz = e.pos[2] - eye[2];
           const hd = Math.hypot(px, pz) || 1;
@@ -193,7 +195,7 @@ export class EnemyManager {
         }
         this.moveDrone(e, mx * dt, mz * dt);
         // hover height
-        e.pos[1] = 1.55 + Math.sin(time * 2.1 + e.phase) * 0.09;
+        e.pos[1] = (e.heavy ? 1.7 : 1.55) + Math.sin(time * 2.1 + e.phase) * 0.09;
         // face the player
         const wantYaw = Math.atan2(-(eye[0] - e.pos[0]), -(eye[2] - e.pos[2]));
         let dy = wantYaw - e.yaw;
@@ -209,10 +211,12 @@ export class EnemyManager {
             e.charge -= dt;
             if (e.charge <= 0) {
               this.fireAt(e, chest);
-              e.fireT = rand(2.2, 3.4);
+              if (e.heavy && e.burst > 0) { e.burst--; e.charge = 0.17; }
+              else { e.fireT = e.heavy ? rand(2.8, 3.9) : rand(2.2, 3.4); }
             }
           } else if (e.fireT <= 0 && los && dist < 24) {
-            e.charge = 0.42;
+            e.charge = e.heavy ? 0.55 : 0.42;
+            if (e.heavy) e.burst = 2;
             if (this.onDroneShot) this.onDroneShot(e);
           }
         }
@@ -299,14 +303,16 @@ export class EnemyManager {
       if (!e.alive) continue;
       const bobY = Math.sin(time * 2.1 + e.phase) * 0.09;
       const shake = e.hitFlash > 0 ? Math.sin(time * 90) * 0.02 : 0;
+      const sc = e.scale || 1;
       const m = m4.multiply(
-        m4.translate(e.pos[0] + shake, e.pos[1] + bobY * 0.0, e.pos[2]),
-        m4.multiply(m4.rotY(e.yaw), m4.multiply(m4.rotX(e.tiltX + shake), m4.rotZ(e.tiltZ))),
+        m4.translate(e.pos[0] + shake, e.pos[1], e.pos[2]),
+        m4.multiply(m4.rotY(e.yaw), m4.multiply(m4.rotX(e.tiltX + shake), m4.multiply(m4.rotZ(e.tiltZ), m4.scale(sc, sc, sc)))),
       );
       for (const part of this.parts) {
         const b = part.builder.clone();
         b.transform(m);
-        renderer.addDynamic(part.mat, b);
+        const mat = (e.heavy && part.mat === 'drone_eye') ? 'drone_eye_amber' : part.mat;
+        renderer.addDynamic(mat, b);
       }
       // charge glow at the eye when about to shoot
       if (e.charge > 0) {

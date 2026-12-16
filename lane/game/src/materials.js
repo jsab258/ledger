@@ -43,6 +43,7 @@ export const MATERIALS = {
   sight_glow: { map: 'grunge', tint: [1.0, 0.35, 0.2], emissive: [1.0, 0.15, 0.08], emissiveStrength: 10.0, roughMul: 0.5, metalMul: 0.0, noShadow: true },
   drone_dark: { map: 'grunge', tint: [0.09, 0.1, 0.11], roughMul: 0.6, metalMul: 0.4 },
   drone_eye: { map: 'grunge', tint: [1.0, 0.3, 0.2], emissive: [1.0, 0.12, 0.06], emissiveStrength: 14.0, roughMul: 0.6, metalMul: 0.0 },
+  drone_eye_amber: { map: 'grunge', tint: [1.0, 0.6, 0.2], emissive: [1.0, 0.42, 0.08], emissiveStrength: 16.0, roughMul: 0.6, metalMul: 0.0 },
   drone_eye_blue: { map: 'grunge', tint: [0.3, 0.7, 1.0], emissive: [0.25, 0.7, 1.0], emissiveStrength: 14.0, roughMul: 0.6, metalMul: 0.0 },
   sign_pump: { map: 'sign_pump', tint: [1, 1, 1], emissive: [1.0, 0.95, 0.85], emissiveStrength: 0.35, roughMul: 1.0, metalMul: 0.0, noShadow: true },
   sign_danger: { map: 'sign_danger', tint: [1, 1, 1], emissive: [1.0, 0.85, 0.4], emissiveStrength: 0.3, roughMul: 1.0, metalMul: 0.0, noShadow: true },
