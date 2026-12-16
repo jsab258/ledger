@@ -25,21 +25,25 @@ async function byThePick(door, K, want) {
 
 export default async function (door, { seed } = {}) {
   const K = makeKeys(door);
-  let pickedStairDoor = false, pickedStair = false;
+  // steered by the drill's cue each time round, never by what the driver did before, so a reload under it (route R)
+  // that puts Frank back in an earlier room is met by doing that room's pick again
   for (let n = 0; n < 900; n++) {
     const t = await panelText(door);
     if (/\b(complete|completed|done|finished)\b/.test(t)) { await K.none(); await settle(); return; }
     const sc = await door.screen();
     const prompts = sc.prompts || [];
     const combined = prompts.find((p) => (p.text || '').includes(' / '));
-    if (!pickedStairDoor && t.includes('stair door') && combined) {
+    if (t.includes('pick which')) {
+      await K.tap('Tab'); // a pick left up (by a reload under the driver): shut it and read the cue again
+      await door.tick({ steps: 2 });
+    } else if (t.includes('stair door') && combined) {
       const parts = combined.text.split(' / ');
       const want = parts.findIndex((x) => /stair hall/i.test(x));
-      if (want >= 0) pickedStairDoor = await byThePick(door, K, want);
-    } else if (!pickedStair && t.includes('stair hall') && !t.includes('pick which') && combined) {
+      if (want >= 0) await byThePick(door, K, want);
+    } else if (t.includes('stair hall') && combined) {
       const parts = combined.text.split(' / ');
       const want = parts.findIndex((x) => /stair/i.test(x) && !/door/i.test(x));
-      if (want >= 0) pickedStair = await byThePick(door, K, want);
+      if (want >= 0) await byThePick(door, K, want);
     }
     await door.tick({ steps: 2 });
     await rest(60);
