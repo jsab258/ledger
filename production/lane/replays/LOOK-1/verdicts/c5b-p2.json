@@ -1,0 +1,396 @@
+{
+ "build": "f59bebd86254",
+ "keyframes": [
+  {
+   "set": "C5b-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Ferry landing from the quay road, whole and lit: deck, rails, ferry, sign, grit bins, quay setts."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck mid-landing with his case, feet on the planks, right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line at top and the WASD/Shift/L line at bottom both sit fully inside their boxes, large and clear."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at the landing stand: cool, flat light, drizzle on the water; the run logged no subtitles or prompts, yet the game draws tutorial text here (a logging gap, not a picture fault)."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay looking east: terraces, Mickey's corner, wet road, quay edge, docks beyond."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody close enough to judge; no one floating or clipped in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day: cool, dark, wet road glistening, rain streaks; the run logged no subtitles or prompts, yet the game draws tutorial text here (a logging gap, not a picture fault)."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front, the rank bays and the side street drawn whole; signs legible."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person in view at this stand; parked cars sit on the road."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No game text drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at Mickey's front and rank: overcast, wet road, muted colour."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Same landing stand, whole, drying deck with wet patches and glare."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck, grounded, with a shadow."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint line (E, N, M, comma, full stop) fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell: low sun sheen on water and deck, shadows cast, glare not blown; the run logged no subtitles or prompts, yet the game draws tutorial text here (a logging gap, not a picture fault)."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street stand, whole: sunlit terraces, wet road, docks at the far end."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody close enough to judge; no one floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell: sunlit fronts against dark cloud, road drying with wet sheen; the run logged no subtitles or prompts, yet the game draws tutorial text here (a logging gap, not a picture fault)."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front and rank in sun, drawn whole."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person in view; cars sit on the road."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No game text drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell at Mickey's: sun on the brick, shadow of the lamp post, dark cloud behind; wet-ground glare is weak here."
+    }
+   }
+  },
+  {
+   "set": "C5b-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing looking back to the quay buildings; Frank plain to find."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck, feet down, shadow cast, right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No game text drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game's own camera behind Frank, control back, matching the note."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Ferry landing from the quay road, whole and lit: deck, rails, ferry, sign, grit bins, quay setts."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck mid-landing with his case, feet on the planks, right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line at top and the WASD/Shift/L line at bottom both sit fully inside their boxes, large and clear."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at the landing stand: cool, flat light, drizzle on the water; the run logged no subtitles or prompts, yet the game draws tutorial text here (a logging gap, not a picture fault)."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay looking east: terraces, Mickey's corner, wet road, quay edge, docks beyond."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody close enough to judge; no one floating or clipped in view."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day: cool, dark, wet road glistening, rain streaks; the run logged no subtitles or prompts, yet the game draws tutorial text here (a logging gap, not a picture fault)."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front, the rank bays and the side street drawn whole; signs legible."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person in view at this stand; parked cars sit on the road."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No game text drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at Mickey's front and rank: overcast, wet road, muted colour."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Same landing stand, whole, drying deck with wet patches and glare."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck, grounded, with a shadow."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint line (E, N, M, comma, full stop) fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell: low sun sheen on water and deck, shadows cast, glare not blown; the run logged no subtitles or prompts, yet the game draws tutorial text here (a logging gap, not a picture fault)."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street stand, whole: sunlit terraces, wet road, docks at the far end."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody close enough to judge; no one floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bottom hint line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell: sunlit fronts against dark cloud, road drying with wet sheen; the run logged no subtitles or prompts, yet the game draws tutorial text here (a logging gap, not a picture fault)."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front and rank in sun, drawn whole."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person in view; cars sit on the road."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No game text drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Bright spell at Mickey's: sun on the brick, shadow of the lamp post, dark cloud behind; wet-ground glare is weak here."
+    }
+   }
+  },
+  {
+   "set": "C5b-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing looking back to the quay buildings; Frank plain to find."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck, feet down, shadow cast, right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "No game text drawn."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game's own camera behind Frank, control back, matching the note."
+    }
+   }
+  }
+ ],
+ "judges": [
+  {
+   "id": "J2",
+   "model": "Claude Opus 5.5",
+   "fresh": true,
+   "blind": true,
+   "order": "RUBRIC.txt, C5b-STANDARD.txt, ref/saltline-berth4.jpg, ref/f01 (landing-grey, landing-bright, quay_street_from_quay-grey, quay_street_from_quay-bright, mickeys_front-grey, mickeys_front-bright), ref/hook-sheet.jpg, C5b-20261207 NOTES.txt, C5b-1990 NOTES.txt, C5b-20261207 01-07, C5b-1990 01-07; then C5-STANDARD.txt, C5-1990 NOTES.txt, C5-20261207 NOTES.txt, C5-1990 01-06, C5-20261207 01-06",
+   "shown": [
+    "production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "production/previews/look-F01/ (six frames, renamed by stand and weather)",
+    "production/reference/hook-sheet.png",
+    "C5b-1990 and C5b-20261207 (labels only)"
+   ],
+   "note": "a fresh subagent of the LOOK-1 check (the blind judge exited 3, no key), given only the frames, the rubric, the standard and the references, never told who built the work; the second run's sets",
+   "scores": {
+    "grey": 7,
+    "bright": 6
+   },
+   "faults": {
+    "cars": {
+     "pass": true,
+     "why": "The parked dark blue saloon at the rank and the distant white saloons read as ordinary late-1980s cars with lamps, grille and number plate, not blocks; they are only partly in view."
+    },
+    "colour": {
+     "pass": true,
+     "why": "Brick reads a muted brown-red on the grey day and warms to orange-tan in the sun without going crimson or salmon; flags are grey with gentle variation, no pink or beige patchwork. The bright spell at Mickey's is the warmest and nearest the line."
+    },
+    "far_haze": {
+     "pass": true,
+     "why": "The far end of Quay Street shows docks, a silo, a crane and sheds clearly, and the middle distance carries terraces, cars and quay clutter; the mist on the grey day is weather, not a blank haze."
+    },
+    "deck_planks": {
+     "pass": true,
+     "why": "Close up behind Frank the planks vary in tone with worn and wet patches and a puddle; in the bright spell the deck dries unevenly. From the quay road on the grey day the deck is still a fairly even, regular plank field with even gloss, so this is a narrow pass."
+    },
+    "sun_glare": {
+     "pass": true,
+     "why": "The sun's sheen on the water and the right side of the landing deck is bright but keeps plank and wave detail; nothing blows out to white."
+    }
+   },
+   "placeholder": {
+    "pass": true,
+    "why": "No grey boxes or untextured stand-ins where finished art belongs. The far industrial buildings are simple shapes and the back of the ferry sign is a plain blue board, both acceptable at their distance."
+   }
+  }
+ ],
+ "cars": [
+  {
+   "id": "pc_01",
+   "model": "dunmere_tarn-042222fb",
+   "pass": true,
+   "why": "a blue three-door small hatch of the mid 1980s class: wheels with plain trims, lamps, grille, rubbing strip, mirrors, front and rear plates (E655 WJT), no badge, no real make's face; simple flat panels but a car, never a box (carried from the record of 15 Dec at the same model hash; LOOK-1 left the cars' code unchanged)",
+   "judged_by": "J1, Claude Opus 5.5"
+  },
+  {
+   "id": "pc_02",
+   "model": "dunmere_tarn-8ec53df3",
+   "pass": true,
+   "why": "the same small hatch body in pale silver, F218 CVR, white front plate; reads as an ordinary late 1980s hatch, no badge, no look-alike (carried from the record of 15 Dec at the same model hash; LOOK-1 left the cars' code unchanged)",
+   "judged_by": "J1, Claude Opus 5.5"
+  },
+  {
+   "id": "pc_03",
+   "model": "harwick_carrow-61c028e8",
+   "pass": true,
+   "why": "a red five-door family hatch of Sierra or Cavalier size, sloped nose, twin lamps and slatted grille, D617 PNK, no badge; resembles the class, no one make (carried from the record of 15 Dec at the same model hash; LOOK-1 left the cars' code unchanged)",
+   "judged_by": "J1, Claude Opus 5.5"
+  },
+  {
+   "id": "pc_04",
+   "model": "orsett_vale-032c4709",
+   "pass": true,
+   "why": "a white four-door saloon with a square boot, rear lamps and yellow rear plate C283 TLB, wheel arches and trims; boxy as the class was, an ordinary saloon, no badge; the roof reads a touch flat (carried from the record of 15 Dec at the same model hash; LOOK-1 left the cars' code unchanged)",
+   "judged_by": "J1, Claude Opus 5.5"
+  },
+  {
+   "id": "pc_05",
+   "model": "dunmere_fenn-85e2845b",
+   "pass": true,
+   "why": "a beige three-door small hatch of the early 1980s class, B540 DHW on a yellow rear plate, rear lamps and bumper, aerial; plain, period, no badge, no real make (carried from the record of 15 Dec at the same model hash; LOOK-1 left the cars' code unchanged)",
+   "judged_by": "J1, Claude Opus 5.5"
+  }
+ ]
+}

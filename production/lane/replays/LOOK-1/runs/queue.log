@@ -14,3 +14,8 @@
 23:22 end C5b-p1 exit 1 7483s
 23:22 start C5b-p2
 23:23 copied C5 frames for p1
+00:12 machine restarted; C5b-p2 cut off, started again
+00:12 start C5b-p2
+02:16 end C5b-p2 exit 1 7472s
+02:16 start C6-p1
+02:17 copied C5 frames for p2

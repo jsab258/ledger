@@ -1,0 +1,270 @@
+{
+ "build": "f59bebd86254",
+ "judge": "a fresh blind subagent of the LOOK-1 check, given only the frames, the rubric, the standard (5.12.2's grey-day line) and the Hook sheet",
+ "keyframes": [
+  {
+   "set": "C5-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Landing deck and quay buildings readable, lit, Frank in centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at the right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box, readable."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Note says the fixed stand of the ferry landing from the quay road; the picture is the game's own camera behind Frank on the deck looking back at the quay, the same view as the end frame."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay, whole: terraces, wet road, quay, docks beyond."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody close enough to judge; no one floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day: cool, desaturated, darker; wet road glistens; no brightening."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front and rank drawn whole; the save box covers the top of the painted wall sign but the place is plain."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person in view; cars sit on the road."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box; it sits over the painted MICKEY'S on the gable but is itself readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at Mickey's front and rank, cool and flat."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "The walled yard behind Mickey's from above: parking bays, shed, gate, grimy setts and cracked flags."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person in view at this stand."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day yard behind Mickey's: flat light, damp stains, as the note says."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Inside Mickey's office from behind the counter looking out through the reversed window lettering to the street; walls and counter rather plain, a dark chair back in front."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "A small figure outside on the quay sits plausibly; no one clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Inside Mickey's front room looking back from the counter, grey day outside, as the note says."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing; place and Frank clear."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at the right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game's own camera behind Frank, control back, matching the note."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Landing deck and quay buildings readable, lit, Frank in centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at the right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box, readable."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Note says the fixed stand of the ferry landing from the quay road; the picture is the game's own camera behind Frank on the deck looking back at the quay, the same view as the end frame."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from the quay, whole: terraces, wet road, quay, docks beyond."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody close enough to judge; no one floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day: cool, desaturated, darker; wet road glistens; no brightening."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front and rank drawn whole; the save box covers the top of the painted wall sign but the place is plain."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person in view; cars sit on the road."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box; it sits over the painted MICKEY'S on the gable but is itself readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day at Mickey's front and rank, cool and flat."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "The walled yard behind Mickey's from above: parking bays, shed, gate, grimy setts and cracked flags."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person in view at this stand."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Grey day yard behind Mickey's: flat light, damp stains, as the note says."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Inside Mickey's office from behind the counter looking out through the reversed window lettering to the street; walls and counter rather plain, a dark chair back in front."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "A small figure outside on the quay sits plausibly; no one clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Inside Mickey's front room looking back from the counter, grey day outside, as the note says."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the landing; place and Frank clear."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at the right size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Save line fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game's own camera behind Frank, control back, matching the note."
+    }
+   }
+  }
+ ]
+}
