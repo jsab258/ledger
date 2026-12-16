@@ -1,7 +1,7 @@
 {
  "id": "SC6",
- "slices": 9,
- "status": "continue",
+ "slices": 10,
+ "status": "set aside",
  "runs": [
   {
    "run": "lane-20261216-0245",
@@ -161,8 +161,8 @@
    "note": ""
   }
  ],
- "minutes": 253.0,
- "dollars": 1.2636,
+ "minutes": 287.0,
+ "dollars": 1.3836,
  "reopened": [
   {
    "at": "2026-12-16T13:40:00+01:00",
