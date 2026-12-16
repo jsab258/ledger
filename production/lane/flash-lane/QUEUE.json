@@ -9,11 +9,11 @@
  "lane_rate_why": "measured 12 Dec 11:55: readings 87% at 16:14 and 90% at 08:13 (11 Dec to 12 Dec) against about 12 lane session hours, advisor included: about 0.25 a lane hour; 0.3 kept as the margin. The guessed 1.0 stopped the lane at 11:40 with the week at 90%.",
  "reading_max_hours": 30,
  "deepseek": {
-  "credit": 11.81,
-  "credit_at": "2026-12-14T08:51:00+01:00",
+  "credit": 4.68,
+  "credit_at": "2026-12-16T11:22:00+01:00",
   "warn_left": 3,
   "stop_left": 1,
-  "source": "his reading, 14 Dec 08:51: 'I actually have 11.81 left' (the lane had booked about US$4 too much: flat US$1 for rounds with no token counts)",
+  "source": "his reading, 16 Dec 11:22: 'deepseek has 4.68 left' (the lane's books said about 4.18; the round running then, started 10:49, books its later minutes outside this reading, about US$0.2)",
   "why": "his answer 14 Dec 08:13: warn at US$3 left; the lane stops at US$1 so no round dies mid-slice when the credit runs out",
   "corrections": [
    {
@@ -1694,7 +1694,8 @@
    ],
    "npm_any": true,
    "max_file": 3000000,
-   "why": "his A of 16 Dec 11:08: Flash gets Felix Rieseberg's exact one-shot prompt, about eight hours, from scratch, no feedback, judged blind against Fable 5.2's one-shot Saltline. Parity with that run: sub-agents (Saltline was built by several agents), npm libraries (Saltline bundles three.js r180), a page up to 3 MB (Saltline's is 1.42 MB), no human or Claude feedback, no LEDGER in its copy or brief, an audit of every file it opens. Known differences, his to weigh: Flash works in 45-minute slices with notes between them where Fable worked in one stretch, and sees its game through a software renderer. Order: after SC6 (the look, his 1A), taking the second game slot, so SB6, SB2 and SB3 wait for SC6 to finish."
+   "why": "his A of 16 Dec 11:08: Flash gets Felix Rieseberg's exact one-shot prompt, about eight hours, from scratch, no feedback, judged blind against Fable 5.2's one-shot Saltline. Parity with that run: sub-agents (Saltline was built by several agents), npm libraries (Saltline bundles three.js r180), a page up to 3 MB (Saltline's is 1.42 MB), no human or Claude feedback, no LEDGER in its copy or brief, an audit of every file it opens. Known differences, his to weigh: Flash works in 45-minute slices with notes between them where Fable worked in one stretch, and sees its game through a software renderer. Order: after SC6 (the look, his 1A), taking the second game slot, so SB6, SB2 and SB3 wait for SC6 to finish.",
+   "hold": "advisor, 16 Dec 11:30, his question at 11:22 (\"can't we run them the same way\"): held one round while the lane learns to give Flash its whole conversation back each round, so SF1 runs as one continuous session like Fable's; released when that lands"
   },
   {
    "id": "SB4",
