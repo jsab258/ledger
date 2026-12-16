@@ -698,10 +698,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "verifying",
-   "attempts": 2,
+   "status": "attempt failed",
+   "attempts": 3,
    "slices": 1,
-   "slices_left": 3,
+   "slices_left": 4,
    "builder_minutes": 240,
    "need": 6,
    "builder": "fable",
@@ -719,12 +719,12 @@
     "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$6.39 + one slice US$1.00 within the cap US$15; reading 75% at 2026-12-16T06:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 5 intervals)"
    },
    "last_failure": {
-    "attempt": 1,
-    "at": "2026-12-15T23:14+01:00",
-    "by": "hb-20261215-2241-verify",
-    "check": "2 oracles twice (B1-O6, the door heard by mix())",
-    "commit": "931ab5ce6",
-    "what": "build 1e4c0cd96af3 (B1 attempt 1, after slice 4): B1-O1 to O5 pass on both seeds in two full runs; B1-O6 red in three runs (two full, one alone), both seeds: footsteps named and valid, a prompt drawn, but no door row heard by mix() in Doors and prompts. A read taken by hand after the stair-door crossing heard door_creak_house at -19.6 dB for 46 ms only: the creak is cut short at the room change. Ruling: O6 stands. Guard clean, dead rules 0, determinism and numbers lints 0, data validator 0, cover check 0, HANDOFF valid; route, regression, audits and check 8 not run. Failure note on stage-1-wip/B1 with build/diag/B1-a1-doors-stair-hall.jpg."
+    "attempt": 2,
+    "at": "2026-12-16T09:37+01:00",
+    "by": "hb-20261216-0837-verify",
+    "check": "4 targeted regression (A5-O1, O2, O4 red, both seeds)",
+    "commit": "06a46d77f",
+    "what": "build 8bf595938f8a (B1 attempt 2 merged with stage-1-build 58e92e54d): B1-O1 to O6 pass twice on both seeds and on the second route, but A5 fails: in Mickey's office the use key at Sheila opens B-184's 'Which?' choice (talk to Sheila, leave by the street door, neither) instead of the talk, and the choice is not marked data-door, so screen() reads no panel. Guards, static checks, HANDOFF, A2, A3, A4, A6 and the monitors pass; C5b and part of A1 not run. Failure note on stage-1-wip/B1 with build/diag/B1-a2-A5-sheila-choice.jpg. Second failure: the escalation is owed (RECOVERY/B1.md, oracles against their sources, red commit's files restored) before attempt 3."
    },
    "slices_given_back": {
     "at": "2026-12-16",
@@ -3751,6 +3751,31 @@
    },
    "session_ms": "not reported",
    "note": "Checked B1 attempt 2 (ready). Ready-made start assembled and matched; no replay for B1 on lane-2026-11. Checks 1, 2, 3 and 7 and the static invariants done (see in_hand); checks 4 to 6 left for the next verify session, which goes on from in_hand if neither commit has moved. No pictures judged (B1's oracles judge none; check 8 has no floor); a commit subject naming the builder was seen before the checks, which judge nothing by eye."
+  },
+  {
+   "run": "hb-20261216-0837-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T08:37+01:00",
+   "end": "2026-12-16T09:37+01:00",
+   "minutes": 60,
+   "status": "attempt failed",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 242,
+     "cache_read": 16380435,
+     "cache_write": 152548,
+     "output": 38369
+    },
+    "total": 16571594,
+    "messages": 126,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/e990464f-5399-59ec-9416-831923ab3307.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Second role of this session, continuing the B1 check from in_hand (neither commit moved). Check 4: A2 O1 to O3, A3 O1 to O4, A4 O1 to O4 (S01 from New game), A6 O1 to O5 pass; A1 O1, O4, O5 (passes with LEDGER_NODE_MODULES set), O6, O8 pass, the rest not seen; A5 O1, O2, O4 red on both seeds, the use key at Sheila opening B-184's Which? choice; C5b not run. Check 5: runtime monitors over 6,000 ticks twice, no kind new against the head (head 11 kinds, B1 10), no page errors. Failure note and picture pushed to stage-1-wip/B1 (06a46d77f). session_tokens are the whole session's. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4050,6 +4075,10 @@
   {
    "at": "2026-12-15T23:50:00+01:00",
    "what": "review 10: three findings, one against A4 (on the quay a tall blue board stands between the camera and Frank, hiding him, by day and at night), one against A1 (the hero called Tom in words a player reads: scenes, notes and the kinds of act read out in talk) and one against A3 (data/rooms.json room names call him Tom); review 4's, 6's and 8's findings against A5, A4a and A3 seen again, still open"
+  },
+  {
+   "at": "2026-12-16T09:37+01:00",
+   "what": "B1 attempt 2 failed verification: A5 regression (the use key at Sheila opens a Which? choice instead of talk, from B-184); escalation owed before the third and last attempt"
   }
  ],
  "progress": [
@@ -4389,32 +4418,16 @@
  ],
  "in_hand": {
   "step": "B1",
-  "check": "verification of attempt 2 (status ready)",
-  "by": "hb-20261216-0743-verify",
-  "at": "2026-12-16T08:37+01:00",
-  "commits": {
-   "wip": "de89566bed12c94daf9035767b3f60de6b8b2b66",
-   "build": "58e92e54d",
-   "merge_base": "f1beed486686fa4cf1343375702456093dfafe40",
-   "dist_build": "8bf595938f8a"
-  },
-  "seeds": [
-   1990,
-   20261207
+  "check": "escalation after the second failure (BUILD-METHOD 4.5 Attempts; verify.md 'A check fails')",
+  "by": "hb-20261216-0837-verify",
+  "at": "2026-12-16T09:37+01:00",
+  "owed": [
+   "build/RECOVERY/B1.md from both failure notes (attempt 1: B1-O6 door not heard; attempt 2: A5 regression from B-184) and the code",
+   "each failing oracle checked against its source line (B1-O6 passed in attempt 2; A5-O1, O2, O4 rest on A5 Finish and S01 Must happen)",
+   "the red commit b73b4f0fc's files restored on stage-1-wip/B1 by one new commit (never a force-push)",
+   "status red for attempt 3, slices_left 4"
   ],
-  "done": {
-   "1_guards": "clean (readonly_guard from the trusted copy, base the merge-base: one guarded path, build/diag/B1-a1-doors-stair-hall.jpg, the verifier's own failure-note picture of attempt 1; no file over 500 KB; DECISIONS.md and PROGRESS.md only added to)",
-   "2_oracles_twice": "pass: B1-O1 to O6 all pass on both seeds in two full runs on the branch merged with stage-1-build 58e92e54d (build 8bf595938f8a); records identical on every stepped-clock field (drills' positions, panels, prompts, Reset, first 10 s, note); only the sound names the real-time mix() sampler caught differ in order and coverage (Pace by keys seed 1990 run 2 missed step.surf_flagstone.gait_walk, O6 still covered by surf_wet.gait_walk); door_creak_house heard in Doors and prompts in both runs, both seeds",
-   "3_route": "pass: --route pick, seed 1990 route R (reload inside each drill: Pace mark 27 to 412, replay 193; Turns replay 47; Tight rooms 21; Doors 26; Re-centre 20), seed 20261207 route P (pad, untold); all five drills whole with done panels, O1 to O6 pass",
-   "static": "dead rules 0; determinism lint 0 in 122 files; numbers lint 0; data validator 0 failures in 292 files; cover check 0 failures; HANDOFF.json VALID (slice, B1, attempt 2); B1's seven rows homed in src/labs.js's Builds line"
-  },
-  "left": [
-   "4 targeted regression: S01 from New game (A4's oracles), C5b (the green just before) and A1 to A6 (their code homes src/main.js, audio.js, player.js, ui.js, rules.js are edited), once each",
-   "5 invariants over those runs (monitors, door outputs, position guard; B-184 adds inner doors in map rooms to the town)",
-   "6 audits of B-175 to B-187 (draft: all acceptable; B-186's door creak lengthened 1.0 to 3.0 s for the sampler to be read against the sound's real length; B-180's stepped-clock-only deferral noted)",
-   "8 nothing to compare (QR-WALK and FEEL-NUMBERS have no floor)",
-   "then green or failure note"
-  ]
+  "notes": "Audits of B-175 to B-187 drafted, none overturned so far except that B-184's shared prompt must not stand between a person and talk; B-186's 3.0 s door creak was lengthened for the harness's sampler and should be judged by ear against a real door's length. Picture seen in Mickey's office: two black cubes with white pips on the shelf behind the counter read as dice (content rule: no gambling shown); not B1's, for the advisor or the next review."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
