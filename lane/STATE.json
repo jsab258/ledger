@@ -2,7 +2,26 @@
  "id": "SF1",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261216-1135",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 27.0,
+   "dollars": 0.2094,
+   "tokens": {
+    "fresh_input": 89029,
+    "cache_read": 24406784,
+    "cache_write": 0,
+    "output": 204693
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": "conversation kept (10719197 bytes packed); clean room: nothing opened outside its copy",
+   "session": "ce22b6ef-8802-4afb-a671-b01b44b79db1",
+   "clean_room": []
+  }
+ ],
  "frames_at": "lane-20261216-1135",
  "minutes": 27.0,
  "dollars": 0.2094
