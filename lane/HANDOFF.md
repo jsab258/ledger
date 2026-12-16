@@ -5,17 +5,18 @@ status: continue
 - Pickups (`src/pickups.js`): 2 ammo boxes (+60 reserve) and 2 medkits (+40 hp), bob/spin/emissive, proximity pickup, HUD toast, audio cue.
 - Gameplay/balance: heavy "warden" drone (spawn 7: 1.38x scale, amber eye, 160 hp, 3-round bursts, slower); player health regen after 4 s (13 hp/s); drone damage 5, cooldown 2.2-3.4 s, wider spread; gunfire alert radius 15 m. Fixed 2 drone spawns that overlapped crates and stuck drones (+ `freeSpawn()` nudge).
 - Atmosphere: steam leak jet beside the pump plinth, low-health audio low-pass muffle, internal render resolution capped at 1080p worth of pixels (DPR <= 1.25).
+- HUD: red ring arc around the crosshair rotates toward the attacker on damage (`#dmgdir`).
 - Tests added in `lane/tools/`: `pickup_test.mjs`, `playthrough_test.mjs` (aim-bot deploys via real click, fights all drones, walks the doorway route, wins). 13 fresh frames in `lane/frames/` (01_deploy_airlock ... 13_warden_drone, 117-144 KB).
 
 ## What is next (slice 3)
-- Optional depth: idle patrol paths, a control-room ambush beat; HUD directional damage indicator; warden health bar.
+- Optional depth: idle patrol paths, a control-room ambush beat; warden health bar; kill feed.
 - Visual polish: SSAO/contact shadows, better hand shapes, floor decals (oil trails / hazard arrows), lamp sway, rain/dust outside skylights.
 - Audio check by ear; level tweaks; performance sanity on a real GPU.
 - Re-run all `lane/tools/*.mjs` after any gameplay change (`test`, `combat_test`, `pickup_test`, `flow_test`, `playthrough_test`).
 
 ## Files that matter
 - `lane/game/src/`: `main.js`, `renderer.js`, `shaders.js`, `level.js`, `textures.js`, `materials.js`, `geometry.js`, `gl.js`, `math.js`, `player.js`, `weapon.js`, `effects.js`, `enemies.js`, `pickups.js`, `audio.js`, `index.html`.
-- `lane/game/build.mjs` -> `lane/game/game.html` (126.5 KB). Run `npm install` in `lane/game` first after resume (node_modules is gitignored and not restored).
+- `lane/game/build.mjs` -> `lane/game/game.html` (127.3 KB). Run `npm install` in `lane/game` first after resume (node_modules is gitignored and not restored).
 - `lane/tools/`: `shot.mjs`, `test.mjs`, `combat_test.mjs`, `flow_test.mjs`, `pickup_test.mjs`, `playthrough_test.mjs`.
 - `lane/NOTES.md` (design doc, conventions, lessons), `lane/TASKS.md`, `lane/frames/` (13 views).
 

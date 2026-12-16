@@ -33,7 +33,7 @@ let victoryTimer = -1;
 
 const hud = {
   root: null, ammoN: null, ammoR: null, hitmarker: null, crosshair: null,
-  hpFill: null, hpNum: null, objText: null, toast: null,
+  hpFill: null, hpNum: null, objText: null, toast: null, dmgdir: null,
 };
 
 const KEY_LINE = '<b>WASD</b> move &nbsp;&middot;&nbsp; <b>Mouse</b> aim &nbsp;&middot;&nbsp; <b>Left click</b> fire &nbsp;&middot;&nbsp; <b>Right click</b> aim down sights &nbsp;&middot;&nbsp; <b>R</b> reload &nbsp;&middot;&nbsp; <b>Shift</b> sprint &nbsp;&middot;&nbsp; <b>Space</b> jump';
@@ -292,6 +292,20 @@ function updateHud(active) {
   hud.crosshair.style.opacity = String(1 - weapon.adsBlend * 0.85);
   hud.hpFill.style.width = Math.max(0, player.health) + '%';
   hud.hpNum.textContent = String(Math.ceil(Math.max(0, player.health)));
+  if (hud.dmgdir) {
+    // arc pointing toward the attacker, relative to the view direction
+    if (player.hurtDir && player.hurtFlash > 0.04) {
+      const f = player.forward;
+      let r = v3.cross(f, [0, 1, 0]);
+      r = v3.len(r) < 1e-4 ? [1, 0, 0] : v3.norm(r);
+      const dx = v3.dot(player.hurtDir, r), dz = v3.dot(player.hurtDir, f);
+      const ang = Math.atan2(dx, dz) * 180 / Math.PI;
+      hud.dmgdir.style.transform = `rotate(${ang.toFixed(1)}deg)`;
+      hud.dmgdir.style.opacity = String(Math.min(1, player.hurtFlash * 1.8));
+    } else {
+      hud.dmgdir.style.opacity = '0';
+    }
+  }
   if (hud.toast) {
     hud.toast.textContent = pickups.message;
     hud.toast.style.opacity = String(Math.min(1, pickups.messageT / 0.5));
@@ -320,6 +334,7 @@ function boot() {
   hud.hpNum = document.getElementById('hp-num');
   hud.objText = document.getElementById('obj-text');
   hud.toast = document.getElementById('toast');
+  hud.dmgdir = document.getElementById('dmgdir');
   hud.crosshair = document.getElementById('crosshair');
   hud.crossParts = {
     t: hud.crosshair.querySelector('.t'), b: hud.crosshair.querySelector('.b'),
