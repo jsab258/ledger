@@ -777,11 +777,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "ready",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 45.3,
    "need": 10,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -791,6 +791,19 @@
     "oracles": "test/oracles/B2/ (O1 to O7), run by node test/oracles/B2/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
     "mark": "\"first, Fable\": checked and right. The cab as the driving study's car, in the Labs' Driving yard, drawn, on the study's chase camera, the same saved state at three frame rates and the door's frames call kept to its contract are a capability the build has not made. On the head the game's one cab drives on the study's physics (src/qr/cab.js) but in the prototype's frame, with no cab drawn where it stands; src/qr/camera.js is in the game unused; B1's Labs menu (not yet green) lists the Driving yard as not built. Reuse: EARLIER-WORK.json serves B2 with QR-CAR (floor of four corner pictures), QR-CAM and QR-GATE; the step block names all three; QR-CAR's floor is O5's comparison and check 8's.",
     "note": "Opened ahead of the build by the opening job (cse_018cXTcGcLKsR62wVmpL9HAc, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B2)."
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$1.76 + one slice US$0.42 within the cap US$15; reading 75% at 2026-12-16T16:14+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)"
+   },
+   "last_slice": {
+    "run": "hb-20261216-1654-build",
+    "n": 1,
+    "attempt": 1,
+    "status": "ready to verify",
+    "checkpoint": "e96cab186",
+    "note": "the cab in the Labs' Driving yard on the study's physics and chase camera, drawn by the parked cars' code (build 4e6ad00635ae); B-190, B-191 (an optional saved field in save version 5); the builder reports O1 to O7 run on both seeds and routes P and R, with O5 and O6's judged halves owed"
    }
   },
   {
@@ -4018,6 +4031,44 @@
    },
    "session_ms": "not reported",
    "note": "review 11 at 2327.1 builder minutes: three green parts of S01 played off their routes (walk P 1990, street N 20261207, core S 20261207 with a save and Continue at step 1,761), 21 keyframes judged (keyframe_rubric.py: 0 problems), five code pieces read (all real); two findings (A1: rise.js's greeting \"Morning.\" at 18:14; A5: Frank's own talk line at about 1.9 to 1 contrast); carried findings seen again. Second role of this session (first: hb-20261216-1544-verify, B1 green), so B1's lab and code were left out of the draw. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-1654-build",
+   "role": "build",
+   "step": "B2",
+   "start": "2026-12-16T16:54+01:00",
+   "end": "2026-12-16T17:50+01:00",
+   "minutes": 56,
+   "status": "ready",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "flash, DeepSeek V4.1 Flash (deepseek-flash), attempt flash (first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$1.76 + one slice US$0.42 within the cap US$15; reading 75% at 2026-12-16T16:14+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "e96cab186",
+   "builder_tokens": {
+    "fresh_input": 346240,
+    "cache_read": 42096000,
+    "cache_write": 0,
+    "output": 125095
+   },
+   "builder_ms": 2719498,
+   "builder_dollars": 0.2533,
+   "price_window": "off-peak",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 377,
+     "cache_read": 33183837,
+     "cache_write": 248523,
+     "output": 71568
+    },
+    "total": 33504305,
+    "messages": 198,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 1 slice 1 on Flash (16:59:48 to 17:45:08, 45 minutes, 203 turns, exit 0, is_error false), run with --effort max and thinking on (MAX_THINKING_TOKENS 63999); preflight OK (7 of 7 oracles red); returned ready to verify with HANDOFF.json valid (B-190, B-191); read-only guard clean on the copy and on the pushed branch (merge-base to origin/stage-1-wip/B2); commit guard clean. Third role of this session (after hb-20261216-1544-verify, B1 green, and hb-20261216-1618-review, review 11). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4887,10 +4938,23 @@
      "output": 131454
     },
     "dollars": 0.3715
+   },
+   {
+    "run": "hb-20261216-1654-build",
+    "step": "B2",
+    "at": "2026-12-16T16:59:48+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 346240,
+     "cache_read": 42096000,
+     "cache_write": 0,
+     "output": 125095
+    },
+    "dollars": 0.2533
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 1.7649,
+  "week_dollars": 2.0182,
   "look_steps": [
    "C5",
    "C5b",
