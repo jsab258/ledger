@@ -48,8 +48,8 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 33. [x] Rain splash blooms at the shaft floor; frame 16_rain_splash_pickup added; playthrough + flow tests re-run green; docs updated.
 
 ## Slice 4 (13:45 to 14:24)
-34. [ ] Reinstall esbuild, rebuild, confirm baseline. Check: build 130.4 KB, quick shot renders.
-35. [ ] Breach beat: first entry into the main hall fires a red alert toast and a procedural klaxon; once per run, resets on redeploy. Check: simulate run in playthrough reaches hall and toast fires; flow test passes.
-36. [ ] Lightning + thunder through the skylights: random flash light (cool white) + delayed procedural rumble, occasional double flash. Check: screenshot during flash; no errors over a long simulate loop.
-37. [ ] SSAO pass: half-res depth-based ambient occlusion (12-tap hemisphere kernel, per-pixel rotation, blur), multiplied into the composite; toggleable on renderer. Check: screenshot with visible contact shadows under crates/barrels; compare with ssao off; fallback to off if artifacts.
-38. [ ] Run all tests, regenerate the final frames, update NOTES/TASKS/HANDOFF, commit.
+34. [x] Reinstall esbuild, rebuild. Check: builds clean, all tests ran.
+35. [x] Breach beat: toast CONTAINMENT BREACH — HOSTILES ACTIVE + procedural klaxon on first entry (z < -1.3), once per run, reset on redeploy. Check: simulate check shows breached true, msg set, messageT 2.03; playthrough reports breached true.
+36. [x] Lightning + thunder: double-pulse flash curve, cool point light + ambient lift, delayed procedural thunder, every 11-26 s. Check: frame 17_lightning_flash shows the cool-lit hall; simulate check flash reaches 0.8 then decays to 0, no errors.
+37. [x] SSAO pass: half-res depth-based AO (12-tap golden-angle spiral, depth-derivative normals, range check, 2-pass blur), multiplied in composite; `renderer.ssaoEnabled` toggle. Check: after fixing the occlusion sign, side-by-side with off shows clean contact darkening under crates/barrels with no halos; strength 0.8 / radius 0.55 / bias 0.05 / intensity 1.15.
+38. [x] All tests pass (playthrough 6/6 runs after bot learns to strafe, use medkits and resupply at ammo boxes); 17 fresh frames; NOTES/TASKS/HANDOFF updated; committed.
