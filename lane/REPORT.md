@@ -53,4 +53,24 @@
 - B4-O6 seed 20261207: PASS (same counts, unheard all 0; behind fist and choke pass; no music).
 
 ## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
-PLACEHOLDER_DIFFSTAT
+```
+ build/DECISIONS.md                |   4 +
+ build/HANDOFF.json                | 202 ++++++---------
+ build/PROGRESS.md                 |   2 +
+ data/labs.json                    | 303 ++++++++++++++++++++--
+ lane/HANDOFF.md                   |   3 +
+ lane/REPORT.md                    |  56 ++++
+ lane/STATE.json                   |  34 +++
+ lane/TASKS.md                     |   9 +
+ src/audio.js                      |  28 ++
+ src/door.js                       |  14 +
+ src/fightcore.js                  | 519 ++++++++++++++++++++++++++++++++++++++
+ src/labs.js                       |  15 +-
+ src/main.js                       |  22 +-
+ src/player.js                     |   5 +
+ test/drivers/lab-fight/behind.mjs |  13 +
+ test/drivers/lab-fight/ladder.mjs |  27 ++
+ test/drivers/lab-fight/lib.mjs    |  39 +++
+ test/drivers/lab-fight/one.mjs    |   5 +
+ 18 files changed, 1152 insertions(+), 148 deletions(-)
+```
