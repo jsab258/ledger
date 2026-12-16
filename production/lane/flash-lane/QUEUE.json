@@ -9,11 +9,11 @@
  "lane_rate_why": "measured 12 Dec 11:55: readings 87% at 16:14 and 90% at 08:13 (11 Dec to 12 Dec) against about 12 lane session hours, advisor included: about 0.25 a lane hour; 0.3 kept as the margin. The guessed 1.0 stopped the lane at 11:40 with the week at 90%.",
  "reading_max_hours": 30,
  "deepseek": {
-  "credit": 4.68,
-  "credit_at": "2026-12-16T11:22:00+01:00",
+  "credit": 22,
+  "credit_at": "2026-12-16T18:01:00+01:00",
   "warn_left": 3,
   "stop_left": 1,
-  "source": "his reading, 16 Dec 11:22: 'deepseek has 4.68 left' (the lane's books said about 4.18; the round running then, started 10:49, books its later minutes outside this reading, about US$0.2)",
+  "source": "his reading, 16 Dec 18:01: 'Topped up, 22 balance now'",
   "why": "his answer 14 Dec 08:13: warn at US$3 left; the lane stops at US$1 so no round dies mid-slice when the credit runs out",
   "corrections": [
    {
@@ -1640,8 +1640,7 @@
     "production/lane/flash-vision"
    ],
    "max_slices": 1,
-   "check": false,
-   "hold": "advisor, 16 Dec 16:35: held so the last of the DeepSeek credit (about US$1.85, the lane stops at US$1) goes to B2's Flash attempt in the build, the main line; released when he tops up"
+   "check": false
   },
   {
    "id": "SC6",
@@ -1732,6 +1731,39 @@
    "check": true
   },
   {
+   "id": "SB5",
+   "title": "Build B5 The fight ring ahead of the build, on the lane's B4 draft",
+   "brief": "jobs/SB5-build-B5.md",
+   "base": "origin/flash-lane/SB4",
+   "fetch": [
+    "flash-lane/SB4",
+    "lane-2026-11"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content",
+    "production/previews/look-quay-run-car",
+    "production/previews/look-F01"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "data",
+    "test/drivers",
+    "test/builder",
+    "build",
+    "lane"
+   ],
+   "max_slices": 6,
+   "check": true
+  },
+  {
    "id": "SB6",
    "title": "Build B6 Sight and sound ahead of the build (his A, 15 Dec 20:36)",
    "brief": "jobs/SB6-build-B6.md",
@@ -1762,8 +1794,7 @@
     "lane"
    ],
    "max_slices": 6,
-   "check": true,
-   "hold": "advisor, 16 Dec 16:35: held so the last of the DeepSeek credit (about US$1.85, the lane stops at US$1) goes to B2's Flash attempt in the build, the main line; released when he tops up"
+   "check": true
   },
   {
    "id": "SB2",
@@ -1797,7 +1828,7 @@
    ],
    "max_slices": 6,
    "check": true,
-   "hold": "advisor, 16 Dec 16:35: held so the last of the DeepSeek credit (about US$1.85, the lane stops at US$1) goes to B2's Flash attempt in the build, the main line; released when he tops up"
+   "hold": "the build took B2 at 16:54 (its own Flash builder), as planned: SB2 leaves the queue (advisor, 16 Dec 18:05)"
   },
   {
    "id": "SB3",
@@ -1832,7 +1863,7 @@
    ],
    "max_slices": 6,
    "check": true,
-   "hold": "advisor, 16 Dec 16:35: held so the last of the DeepSeek credit (about US$1.85, the lane stops at US$1) goes to B2's Flash attempt in the build, the main line; released when he tops up"
+   "hold": "waits for B2's cab in the build (advisor, 16 Dec 18:05)"
   }
  ],
  "review_slots": 4,
