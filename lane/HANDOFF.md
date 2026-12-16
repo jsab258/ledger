@@ -26,7 +26,7 @@ status: continue
 - `tools/combat_test.mjs`: drone killed in 3 hits, reload 5 -> 30, player at 55 hp after 8 s standing still. OK (needed a solo rerun; chained batch hit the 110 s bash timeout under shared CPU load).
 - `tools/pickup_test.mjs`: ammo 150 -> 210, medkit 50 -> 90, full-health medkit not consumed, reset restores 4. OK.
 - `tools/flow_test.mjs`: menu -> deploy (pointer lock, audio running) -> victory overlay -> restart -> death overlay. OK.
-- `tools/playthrough_test.mjs` (sync simulate): ok true, 683 ticks (22.8 s sim), 14/14 kills, 125 shots / 46 hits, 77 hp, "EXTRACTION COMPLETE ... 14 / 14 ... Time: 21.1 s ... Accuracy: 37 %". OK.
+- `tools/playthrough_test.mjs` (sync simulate, ran 4x with varied real-time pre-wait): ok true every run, 683-839 ticks (22.8-28 s sim), 14/14 kills, 77-90 hp, victory overlay "EXTRACTION COMPLETE ... 14 / 14". A one-off run before the bot got a strafe-when-stuck fallback stalled at 13/14 behind the server rack; fixed in the bot.
 - Spawn overlap check: no drone spawn overlaps geometry ([]).
 - `tools/shot.mjs` / menu capture: 16 frames at 1280x720, 76-149 KB each; only console note is the benign "missing uniform uTime".
 - Environment: run tools with `NODE_PATH=/opt/node-tools/node_modules node tools/<name>.mjs`.

@@ -21,7 +21,8 @@ await page.waitForFunction(() => window.__game && window.__game.ready, null, { t
 const started = Date.now();
 // real click on the overlay to deploy (starts audio and pointer lock)
 await page.evaluate(() => document.getElementById('overlay').dispatchEvent(new MouseEvent('mousedown', { bubbles: true })));
-await page.waitForTimeout(250);
+// vary the real-time wait so the idle frames before the bot starts differ between runs
+await page.waitForTimeout(200 + Math.floor(Math.random() * 600));
 
 const result = await page.evaluate(() => {
   const g = window.__game;
@@ -87,9 +88,22 @@ const result = await page.evaluate(() => {
           if (!blocked(p.pos[0], p.pos[2] - 0.06)) p.pos[2] -= 0.06;
         }
       } else if (stale > 45) {
-        // target stays unhit (occluded): move. In the control room take the doorway route; otherwise walk at it.
-        if (t.pos[0] > 12.3 && p.pos[0] < 12.6) walkRoute();
-        else moveTo(t.pos[0], t.pos[2], 0.12);
+        // target stays unhit (occluded): move. In the control room take the doorway route; otherwise walk at it,
+        // strafing sideways in alternating spells whenever the direct approach makes no progress.
+        if (t.pos[0] > 12.3 && p.pos[0] < 12.6) { walkRoute(); }
+        else {
+          const bx = p.pos[0], bz = p.pos[2];
+          moveTo(t.pos[0], t.pos[2], 0.12);
+          const moved = Math.hypot(p.pos[0] - bx, p.pos[2] - bz);
+          if (moved < 0.04) {
+            const ddx = t.pos[0] - p.pos[0], ddz = t.pos[2] - p.pos[2];
+            const dd = Math.hypot(ddx, ddz) || 1;
+            const side = (Math.floor(ticks / 24) % 2) ? 1 : -1;
+            const px = (-ddz / dd) * side * 0.12, pz = (ddx / dd) * side * 0.12;
+            if (!blocked(p.pos[0] + px, p.pos[2] + pz)) { p.pos[0] += px; p.pos[2] += pz; }
+            else if (!blocked(p.pos[0] - px, p.pos[2] - pz)) { p.pos[0] -= px; p.pos[2] -= pz; }
+          }
+        }
       }
     } else {
       // all clear: walk the route to the extraction lift
