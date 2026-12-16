@@ -31,7 +31,7 @@ JOBS = os.path.join(HOME, "jobs")
 TRUSTED = os.path.join(HOME, "trusted")
 PREFIX = os.environ.get("LANE_PREFIX", "flash-lane/")   # LANE_PREFIX only for the advisor's tests
 LOCK = PREFIX + "lock"
-STALE_MIN = 85            # a lock older than this is dead
+STALE_MIN = 65            # a lock older than this is dead (85 until 16 Dec 2026: a held round then cost the lane two hours; rounds end by about 52 minutes)
 WAIT_MAX_S = 540          # one wait call: nine minutes at most
 GIT_ENV = {"GIT_AUTHOR_NAME": "LEDGER Flash lane", "GIT_AUTHOR_EMAIL": "flash-lane@ledger.invalid",
            "GIT_COMMITTER_NAME": "LEDGER Flash lane", "GIT_COMMITTER_EMAIL": "flash-lane@ledger.invalid"}
