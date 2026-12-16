@@ -280,10 +280,15 @@ async function o5Seed(seed) {
     if (!body.length) rec.misses.push(`${seed}: no shown mesh of a car's size drawn at the cab's place (${p.car.x.toFixed(1)}, ${p.car.y.toFixed(1)})`);
     const kf = openKeyframes(g.page, g.door, { dir: KF_DIR, set: `B2-look-${seed}`, seed });
     const vs = viewsRound(p, LOOK_VIEWS);
+    // amended 16 Dec 2026 by hb-20261216-2024-verify: a set's first capture shows the game's own camera whatever
+    // fixed view is in place (seen on two builds and with the views reordered), so the start is the game's camera
+    // and the four corners follow as checkpoints (six frames, inside the rubric's five to eight)
+    await steps(g, 2);
+    await kf.capture('start', { note: "the game's own camera behind the cab at rest, Frank at the wheel", expect: { control: { movesFrank: true } } });
     for (let i = 0; i < vs.length; i++) {
       await g.page.evaluate((v) => window.__ledgerReads.view({ eye: v.eye, look: v.look, fovDeg: v.fovDeg }), vs[i]);
       await steps(g, 2);
-      await kf.capture(i === 0 ? 'start' : 'checkpoint', { note: `fixed camera: ${vs[i].note}` });
+      await kf.capture('checkpoint', { note: `fixed camera: ${vs[i].note}` });
     }
     await g.page.evaluate(() => window.__ledgerReads.view(null));
     await steps(g, 2);
