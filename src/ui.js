@@ -475,11 +475,11 @@ export function dialogTick(dt) {
 function finishLine() {
   dlg.done = true;
   $('dtxt').textContent = dlg.text;
-  if (dlg.opts) {
+  if (dlg.opts)
     $('dopts').innerHTML = dlg.opts
-      .map((o, i) => `<button class="opt${i === 0 ? ' on' : ''}" data-i="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`)
+      .map((o, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`)
       .join('');
-  } else $('dmore').style.visibility = 'visible';
+  else $('dmore').style.visibility = 'visible';
   $('dopts').onclick = (e) => {
     const b = e.target.closest('.opt');
     if (b) pickOpt(+b.dataset.i);
@@ -700,19 +700,8 @@ export function key(code) {
   }
   if (ui.modal === 'dialog') {
     if (code === 'KeyL' && ui.hooks.ledger) ui.hooks.ledger('keyboard');
-    else if (dlg && dlg.opts && (code === 'ArrowUp' || code === 'ArrowDown')) {
-      const opts = [...document.querySelectorAll('#dopts .opt')];
-      if (opts.length) {
-        let cur = opts.findIndex((o) => o.classList.contains('on'));
-        cur = cur < 0 ? 0 : (cur + (code === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length;
-        opts.forEach((o, i) => o.classList.toggle('on', i === cur));
-      }
-    } else if (code === 'KeyE' || code === 'Space' || code === 'Enter') {
-      const opts = dlg && dlg.opts ? [...document.querySelectorAll('#dopts .opt')] : [];
-      const cur = opts.findIndex((o) => o.classList.contains('on'));
-      if (cur >= 0) pickOpt(cur);
-      else advance();
-    } else if (/^Digit[1-9]$/.test(code)) pickOpt(+code.slice(5) - 1);
+    else if (code === 'KeyE' || code === 'Space' || code === 'Enter') advance();
+    else if (/^Digit[1-9]$/.test(code)) pickOpt(+code.slice(5) - 1);
     return true;
   }
   if (ui.modal === 'talk') {

@@ -35,7 +35,6 @@ import {
   polyDist,
   cameraBlocked,
   DOORS,
-  ROOM,
 } from './game/mapwalk.js';
 import { standInRoom, unstandRoom } from './game/mapstand.js';
 const WALK_MPS = num('feel.walk_mps');
@@ -173,7 +172,7 @@ const touch = { x: 0, y: 0, on: false, run: false };
 // Round 6 (the gate): what a pad is holding now. The frame loop reads the pad (main.js padStep) and writes it here;
 // its buttons come through onKey like keys. x, y: the left stick (y forward). cx, cy: the right stick. gas, brake:
 // the triggers, 0 to 1.
-export const pad = { x: 0, y: 0, cx: 0, cy: 0, gas: 0, brake: 0, hb: false, run: false };
+export const pad = { x: 0, y: 0, cx: 0, cy: 0, gas: 0, brake: 0, hb: false };
 // what the hands are doing that a save does not hold: how far Tom is into his stride, a press made a moment early,
 // how long he has pushed at something without moving
 const feel = { stride: 0, wx: 0, wz: 0, sp: 0, early: null, stuck: 0 };
@@ -305,14 +304,6 @@ export const unlock = () => {
 export function onKey(code) {
   if (G.story.phase !== 'play' || ui.shot) return; // nothing is his to do while the ferry comes in (Escape there ends the shot: main.js)
   if (uiKey(code)) return;
-  if (ui.hooks.labKey && ui.hooks.labKey(code)) return;
-  if (code === 'KeyH') {
-    cam.yaw = G.tom.ang;
-    cam.idle = 0;
-    cam.yawV = 0;
-    snapCam();
-    return;
-  }
   if (code === 'Escape' || code === 'KeyP') {
     unlock();
     if (ui.hooks.pause) ui.hooks.pause();
@@ -441,51 +432,6 @@ export function leaveMapRoom() {
   if (G.hooks.sfx) G.hooks.sfx('door');
   return true;
 }
-// 6.1.1 (B1, Doors and prompts): an inner door or stair connects the map's rooms, at its connection point.
-export function crossRoom(c, fromId) {
-  const t = G.tom,
-    to = c.to;
-  if (!roomExists(to) || !roomExists(fromId)) return false;
-  const centre = roomCentre(to) || { x: c.x, y: c.y };
-  let vx = centre.x - c.x,
-    vz = centre.y - c.y;
-  const l = Math.hypot(vx, vz) || 1;
-  vx /= l;
-  vz /= l;
-  let x = null,
-    z = null;
-  for (let d = 0.4; d <= 3; d += 0.1) {
-    const nx = c.x + vx * d,
-      nz = c.y + vz * d;
-    if (!blockedInRoom(to, nx, nz, TOMS.bodyRadiusMetres)) {
-      x = nx;
-      z = nz;
-      break;
-    }
-  }
-  if (x == null) {
-    x = centre.x;
-    z = centre.y;
-  }
-  unstandRoom(fromId);
-  t.space = to;
-  t.x = x;
-  t.z = z;
-  t.y = 0;
-  t.ang = Math.atan2(vx, vz);
-  t.inCar = false;
-  t.v = 0;
-  const cc = roomCentre(to);
-  setInside({ k: cc ? cc.k : 'office', ox: cc ? cc.x : x, oz: cc ? -cc.y - OLD.z : -z - OLD.z });
-  ui.roomName = roomName(to);
-  cam.yaw = t.ang;
-  cam.pitch = N_PITCH_0P62;
-  cam.dist = N_DIST_6P4;
-  snapCam();
-  standInRoom(to);
-  if (G.hooks.sfx) G.hooks.sfx(c.kind === 'stair' ? 'stair' : 'door');
-  return true;
-}
 export function enterRoom(id, quiet) {
   const t = G.tom,
     r = ROOMS[id];
@@ -601,22 +547,11 @@ export function buildPrompts() {
     // A4: in one of the map's rooms, the street door is the way out (the door itself, from inside).
     // A5: a person within talking distance is offered instead: in a small room the use key goes to the
     // person he stands at, and the door behind him is not put in the same press.
-    // 6.1.1 (B1, Doors and prompts): every inner door and stair of the room's own connections has its prompt.
     const d = doorOfRoom(t.space);
     if (d) {
       const e = doorRoomOf(d.id);
-      if (hyp(t.x, t.z, e.x, e.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
+      if (hyp(t.x, t.z, e.x, e.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E'))
         out.push({ k: 'E', t: 'Leave ' + roomName(t.space) + ' by the street door', run: () => leaveMapRoom() });
-    }
-    const rm = ROOM.get(t.space);
-    for (const c of (rm && rm.connections) || []) {
-      if (c.locked || !roomExists(c.to)) continue;
-      if (hyp(t.x, t.z, c.x, c.y) < TOMS.doorWithinMetres)
-        out.push({
-          k: 'E',
-          t: (c.kind === 'stair' ? 'Up the stair to ' : 'Through the door to ') + roomName(c.to),
-          run: () => crossRoom(c, t.space),
-        });
     }
   } else {
     const r = ROOMS[t.space];
@@ -779,15 +714,13 @@ export function stepPlayer(dt) {
     my += pad.y;
     const l = Math.hypot(mx, my),
       pressing = l > N_L,
-      fighting = F.on && F.rung >= LAD.strikeRung,
-      padMag = Math.hypot(pad.x, pad.y),
-      lightTouch = !keys.KeyZ && padMag > 0 && padMag < PADS.lightTouchBelow;
+      fighting = F.on && F.rung >= LAD.strikeRung;
     let sp = 0,
       wx = feel.wx,
       wz = feel.wz;
     if (pressing && !(F.on && F.rung < LAD.strikeRung && F.rung > 0 && false)) {
-      mx /= l;
-      my /= l;
+      mx /= Math.max(1, l);
+      my /= Math.max(1, l);
       const fx = Math.sin(cam.yaw),
         fz = Math.cos(cam.yaw),
         rx = Math.cos(cam.yaw),
@@ -795,7 +728,7 @@ export function stepPlayer(dt) {
       wx = fx * my + rx * mx;
       wz = fz * my + rz * mx;
       const run =
-        (keys.ShiftLeft || keys.ShiftRight || touch.run || pad.run || pad.gas > PADS.runsAboveTrigger) &&
+        (keys.ShiftLeft || keys.ShiftRight || touch.run || pad.gas > PADS.runsAboveTrigger) &&
         !fighting &&
         t.hurt < TOMS.cannotRunAboveHurt &&
         !t.carry;
@@ -804,19 +737,17 @@ export function stepPlayer(dt) {
           ? TOMS.fightingMetresPerSecond
           : run
             ? (t.carry ? HOLDALL_RUN_MPS : RUN_MPS) * (G.hooks.limp ? G.hooks.limp() : 1)
-            : lightTouch
-              ? SLOW_WALK_MPS
-              : WALK_MPS) *
+            : WALK_MPS) *
         (1 - t.hurt * TOMS.hurtSlowsByShare) *
-        (lightTouch ? 1 : Math.min(1, l)) *
+        Math.min(1, l) *
         (F.st === 'block' ? TOMS.blockingSlowsToShare : 1);
       t.run = run;
       // the one-shot: he no longer reverses his way in one frame while his body takes its time to turn
       if (!fighting) {
         const off = Math.abs(angDiff(t.ang, Math.atan2(wx, wz)));
         if (off > FEELT.turnSlowsAboveRadians) sp *= clamp(1 - (off - FEELT.turnSlowsAboveRadians) / (Math.PI - FEELT.turnSlowsAboveRadians), FEELT.turnSlowestShare, 1);
-        if (keys.KeyZ || lightTouch) sp = Math.min(sp, SLOW_WALK_MPS); // Z held or a light stick touch: walking slowly (1.1.1, G4)
-        t.slow = !!(keys.KeyZ || lightTouch);
+        if (keys.KeyZ) sp = Math.min(sp, SLOW_WALK_MPS); // Z held while moving: walking slowly (1.1.1, G4)
+        t.slow = !!keys.KeyZ;
       }
       if (!fighting)
         t.ang += clamp(

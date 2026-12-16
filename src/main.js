@@ -30,9 +30,7 @@ import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
 import { initEnv, simStep, neverLeftAway, simStopwatch, setWeatherTo } from './clock.js';
-import { tomTarget } from './seeing.js';
 import { initPeople, placeAll } from './routines.js';
-import { standInRoom, unstandRoom } from './game/mapstand.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
 import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES } from './game/mapwalk.js';
@@ -115,12 +113,11 @@ import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
-import { initAudio, audioStep, sfx, voice, MIX, footsteps, resetFootsteps, heard, holdSounds, makeHeldSounds, applySoundOptions } from './audio.js';
+import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds, applySoundOptions } from './audio.js';
 import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrate.js';
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
 import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
-import { LAB, labsMenuHTML, walkingLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue } from './labs.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
 // nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
@@ -134,8 +131,6 @@ on('acts.beat', ({ id }) => {
   tell('He has people now. The digits give an order to whoever is with him or nearest: 1 with me, 2 wait here, 3 watch that, 4 fetch him, 5 take this there, 6 drive, 7 lean on him.', '', 10);
 });
 
-let lab = null,
-  labEl = null;
 let scene,
   camera,
   last = 0,
@@ -254,24 +249,9 @@ async function boot() {
     sfx,
     voice: (who, text, loud) => (loud === 0 ? null : voice(who, text, loud == null ? RULES.game.hour1.voiceLoudness : loud)),
     pause: () => {
-      if (lab && lab.drill) return openLabPause();
       prevPanel = null;
       panel(pauseHTML(), 'pause');
     },
-    labKey: (code) => {
-      if (!(lab && lab.drill)) return false;
-      if (code === LAB.reset.key) { resetLabDrill(); return true; }
-      return false;
-    },
-    labs: () => {
-      prevPanel = null;
-      panel(labsMenuHTML(), 'labs');
-    },
-    labwalk: () => panel(walkingLabHTML(), 'labs'),
-    labwalkback: () => panel(labsMenuHTML(), 'labs'),
-    labstart: (arg) => startLabDrill(arg),
-    labresume: () => closePanel(),
-    labquit: () => toTitle(),
     ledger: (device) => {
       if (ui.modal === 'ledger') return closeLedger();
       if (ui.modal === 'pause') closePanel();
@@ -403,7 +383,6 @@ async function boot() {
     },
   });
   addEventListener('resize', () => resize(false));
-  addEventListener('keydown', labNoteTyped);
   // The title works by keys alone (and so through the door's press, whose keys are not a person's own and
   // never set off a button by themselves): the arrows move along the menu, Enter takes the one in focus,
   // or the first when none is.
@@ -702,7 +681,7 @@ function showAsk() {
 //   a talk: Y suggested lines (Tab), D-pad up and down choose, A says it (Enter), B leaves (Esc)
 //   Menu pauses and carries on; B closes any other box
 const padWas = { block: false, wait: false };
-const PAD_FOOT = { 0: 'KeyE', 2: 'KeyT', 3: 'KeyF', 1: 'KeyC', 4: 'KeyQ', 5: 'KeyG', 12: 'KeyY', 11: 'KeyH' },
+const PAD_FOOT = { 0: 'KeyE', 2: 'KeyT', 3: 'KeyF', 1: 'KeyC', 4: 'KeyQ', 5: 'KeyG', 12: 'KeyY' },
   PAD_CAB = { 3: 'KeyF', 12: 'KeyY' },
   PAD_FIGHT = { 2: 'KeyJ', 3: 'KeyU', 0: 'Space', 5: 'KeyG', 4: 'KeyR', 13: 'KeyX', 11: 'KeyV' },
   PAD_FRONT = { 4: 'KeyR', 13: 'KeyX', 1: 'KeyX' },
@@ -722,46 +701,6 @@ function doorPadSet(o) {
     doorPad.axes[o.axis + 1] = -unit(o.y); // the door's y is up; a pad's own axis reads down
   }
   padStep();
-}
-// 6.11.2 opening: the walking lab's pad button check. Each button held on a connected pad lights its PlayStation
-// glyph on the page; the most recent press stays named in the status line so a quick tap still shows it was seen.
-let padCheckRoot = null,
-  padCheckLast = '';
-function padCheckSync(pads) {
-  const root = document.querySelector('[data-door="padcheck"]');
-  if (!root) {
-    padCheckRoot = null;
-    return;
-  }
-  if (root !== padCheckRoot) {
-    padCheckRoot = root;
-    padCheckLast = '';
-  }
-  const live = (pads || []).filter((g) => g && g.connected);
-  const lit = [];
-  for (const el of root.querySelectorAll('[data-pad-button]')) {
-    const i = Number(el.dataset.padButton);
-    const on = live.some((g) => {
-      const b = g.buttons && g.buttons[i];
-      return !!(b && (b.pressed || (b.value || 0) > 0.5));
-    });
-    const label = el.dataset.glyph + (el.dataset.name && el.dataset.name !== el.dataset.glyph ? ' (' + el.dataset.name + ')' : '');
-    if (on && !el.classList.contains('lit')) padCheckLast = label;
-    if (el.classList.contains('lit') !== on) {
-      el.classList.toggle('lit', on);
-      el.setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    if (on) lit.push(label);
-  }
-  const status = root.querySelector('[data-pad-status]');
-  if (status) {
-    const text = lit.length
-      ? 'Lit now: ' + lit.join(' ')
-      : padCheckLast
-        ? 'Last pressed: ' + padCheckLast + '. Press any button.'
-        : 'Press a button on the pad.';
-    if (status.textContent !== text) status.textContent = text;
-  }
 }
 function padStep() {
   const pads = [...(navigator.getGamepads ? navigator.getGamepads() : []), doorPad];
@@ -806,10 +745,7 @@ function padStep() {
       // Before play the pad works the title and its boxes as the keys do (heading 2: every menu and box by
       // keys alone, and the pad for keys): the D-pad moves along the menu, A takes it, B or Start shuts a box.
       const code = press[12] ? 'ArrowUp' : press[13] ? 'ArrowDown' : press[0] ? 'Enter' : press[1] || press[9] ? 'Escape' : null;
-      // 6.11.2 opening: on the walking lab's pad check Circle (B) and Options (Start) light their own glyphs rather
-      // than close the page, so every button can be checked there; the Back button and the Escape key still leave.
-      const checkOn = !!document.querySelector('[data-door="padcheck"]');
-      if (code && G.story.phase === 'title' && !(checkOn && code === 'Escape')) {
+      if (code && G.story.phase === 'title') {
         const init = { code, key: code, bubbles: true, cancelable: true };
         window.dispatchEvent(new KeyboardEvent('keydown', init));
         window.dispatchEvent(new KeyboardEvent('keyup', init));
@@ -850,11 +786,6 @@ function padStep() {
       if (press[1] || press[9]) onKey('Escape');
       continue;
     }
-    if (press[10]) pad.run = !pad.run;
-    if (lab && lab.drill && press[3]) {
-      onKey(LAB.reset.key);
-      continue;
-    }
     if (press[9]) {
       onKey('Escape');
       continue;
@@ -868,7 +799,6 @@ function padStep() {
         : PAD_FOOT;
     for (const i in map) if (press[i]) onKey(map[i]);
   }
-  padCheckSync(pads);
   if (!seen && (pad.x || pad.y || pad.cx || pad.cy || pad.gas || pad.brake || pad.hb)) {
     // the pad has gone: nothing is held
     pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0;
@@ -1013,117 +943,6 @@ async function copyReport() {
     if (msg) msg.textContent = 'Select all in the box above and copy it by hand.';
   }
 }
-
-// ---------- labs (6.11.1, 6.11.2; the walking lab's five drills) ----------
-const LAB_VISIBLE = true; // his builds show the Labs entry; the friends' build and release hide it (6.11.1 Test S, at B9)
-const LAB_FEEL = (drill) => (drill.feel_rows || []).map((id) => LAB.feel_rows.find((r) => r.id === id)).filter(Boolean);
-function labBar() {
-  if (!labEl) {
-    labEl = document.getElementById('labbar');
-    if (!labEl) {
-      labEl = document.createElement('div');
-      labEl.id = 'labbar';
-      labEl.setAttribute('data-door', 'panel');
-      labEl.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(18,14,10,.86);color:#f2ead6;font:16px/1.35 sans-serif;padding:6px 14px;border:1px solid #b9a57a;border-radius:3px;max-width:90vw;text-align:center;display:none';
-      document.body.appendChild(labEl);
-    }
-  }
-  return labEl;
-}
-function labDraw() {
-  const el = labBar();
-  if (!lab || !lab.drill) { el.style.display = 'none'; return; }
-  const html = labBarHTML(lab.drill, labCue(lab, G.tom, G.weather.wet), lab.done);
-  if (el.dataset.html === html && el.style.display !== 'none') return;
-  el.dataset.html = html;
-  el.innerHTML = html;
-  el.style.display = 'block';
-}
-function placeLabStart(drill) {
-  G.story.phase = 'play';
-  G.t = drill.start.hour * 60;
-  clock().set(tickOfMinute(G.t));
-  Object.assign(G.weather, { kind: drill.start.kind || 'dry', rain: 0, mist: 0, wet: drill.start.wet || 0, next: 1e9, bright: false, brightUntil: null, brightFrom: null });
-  const prevSpace = G.tom.space;
-  if (prevSpace !== 'street' && roomExists(prevSpace)) unstandRoom(prevSpace);
-  placeAll();
-  const t = G.tom;
-  const sp = drill.start.space && roomExists(drill.start.space) ? drill.start.space : 'street';
-  t.x = drill.start.x; t.z = drill.start.y;
-  t.ang = drill.start.ang; t.space = sp; t.inCar = false; t.v = 0; t.run = false; t.slow = false;
-  t.carry = null; t.hurt = 0; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
-  G.played = 0;
-  resetFootsteps(); // B-187: the same start gives the same footsteps (the step clock begins afresh)
-  restoreHands(null);
-  cam.yaw = drill.start.ang; cam.pitch = drill.start.pitch != null ? drill.start.pitch : 0.24; cam.dist = drill.start.dist != null ? drill.start.dist : 5.4; cam.idle = 0; cam.yawV = 0;
-  snapCam();
-  if (sp === 'street') { t.y = groundAt(drill.start.x, drill.start.y); setInside(null); ui.roomName = null; }
-  else {
-    t.y = 0;
-    const c = roomCentre(sp);
-    setInside({ k: c ? c.k : 'office', ox: c ? c.x : t.x, oz: c ? -c.y - OLD.z : -t.z - OLD.z });
-    ui.roomName = roomName(sp);
-    standInRoom(sp);
-  }
-  for (const k in keys) keys[k] = false;
-  pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0; pad.run = false;
-  setPaused(false, 'a lab drill');
-  ui.shot = false; ui.inScene = false; ui.sceneEndedAt = null;
-  if (rooms.lockDoor) rooms.lockDoor.visible = false;
-  show('hud', true); show('touch', G.settings.touch); show('title', false);
-  lab = newLabRun(drill);
-  G.lab = lab;
-  labDraw();
-}
-function startLabDrill(id) {
-  const drill = LAB.drills.find((d) => d.id === id);
-  if (!drill) return;
-  initAudio();
-  titleMenu([], false);
-  if (ui.modal) closePanel();
-  clearTraffic();
-  newWeek();
-  gameLoaded();
-  placeLabStart(drill);
-}
-function resetLabDrill() {
-  if (!lab || !lab.drill) return false;
-  const drill = lab.drill;
-  newWeek();
-  gameLoaded();
-  clearTraffic();
-  placeLabStart(drill);
-  return true;
-}
-function openLabPause() {
-  if (!lab || !lab.drill) return;
-  const drill = lab.drill;
-  let noteText = '';
-  try {
-    const raw = localStorage.getItem(LAB.notes_key_prefix + drill.id);
-    if (raw) { const r = JSON.parse(raw); if (r && typeof r.text === 'string') noteText = r.text; }
-  } catch (e) { /* no storage */ }
-  panel(drillPauseHTML(drill, noteText), 'labpause');
-}
-function labNoteTyped(e) {
-  if (ui.modal !== 'labpause' || !lab || !lab.drill) return;
-  const box = document.querySelector('[data-door="notes"]');
-  if (!box || document.activeElement !== box) return;
-  let ch = null;
-  if (/^Key[A-Z]$/.test(e.code)) ch = e.code.slice(3).toLowerCase();
-  else if (e.code === 'Space') ch = ' ';
-  else if (e.code === 'Backspace') ch = 'back';
-  if (ch === null) return;
-  if (ch === 'back') box.value = box.value.slice(0, -1);
-  else box.value += ch;
-  const rec = {
-    drill: lab.drill.id, build: BUILD_ID, date: new Date().toISOString(),
-    feelRows: LAB_FEEL(lab.drill).map((r) => ({ key: r.id, label: r.label, value: r.value, unit: r.unit, source: r.source })),
-    text: box.value,
-  };
-  try { localStorage.setItem(LAB.notes_key_prefix + lab.drill.id, JSON.stringify(rec)); } catch (err) { /* no storage */ }
-  e.preventDefault();
-}
 function showTitle() {
   const items = [];
   if (saveInfo)
@@ -1135,7 +954,6 @@ function showTitle() {
     });
   items.push(
     { t: 'New game', act: 'new', alt: !!saveInfo },
-    ...(LAB_VISIBLE ? [{ t: 'Labs', act: 'labs', alt: 1 }] : []),
     ...(saveInfo ? [{ t: LOAD_GAME, act: 'saves', arg: 'load', alt: 1 }] : []),
     { t: 'How the town watches', act: 'titlehow', alt: 1 },
     { t: 'Subtitles', act: 'titlesettings', alt: 1 },
@@ -1259,10 +1077,6 @@ async function loadSaved(text) {
 let titleKey = null; // the key press during which the title last came up (see the title's key handler)
 function toTitle() {
   unlock();
-  if (G.tom.space !== 'street' && roomExists(G.tom.space)) unstandRoom(G.tom.space);
-  lab = null;
-  G.lab = null;
-  if (labEl) labEl.style.display = 'none';
   closePanel();
   titleKey = ui.keyNow || null;
   G.story.phase = 'title';
@@ -1619,7 +1433,7 @@ function fixedStep() {
   } finally {
     // the page's work after the step, timed apart and kept in the trace: the frame pays for it, the logic step does not
     const s0 = stopwatch(),
-      made = makeHeldSounds(stepped);
+      made = makeHeldSounds();
     if (made) TICKLOG.noteAfter('sounds', stopwatch() - s0, made, G.t);
     const b0 = stopwatch(),
       bodies = makeSpareBodies(); // the next car's body, made ready outside the step (drive.js)
@@ -1628,18 +1442,11 @@ function fixedStep() {
     // is of the place left; on the stepped clock, where frames rest, the picture is drawn now so the new place is
     // measured at once (on the real clock the frame after this step does it).
     const k0 = stopwatch();
-    const lookWants = lookStep();
-    // B-186: in a lab drill the eye measures at the ordinary stepped rate (look.stepped_measure_s, drawn when the
-    // steps are presented); the room-flip burst of measure pictures inside the step is not drawn there. The drill's
-    // own light and place are fixed by its start, and each such picture held the page's thread long enough to starve
-    // the harness's 20 ms mix() sampler during the drill's door sound.
-    if (lookWants && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play' && !(lab && lab.drill)) {
+    if (lookStep() && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play') {
       lookMeasureFrame(() => {
         syncActors(0, camera);
         frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
       });
-      stepsSinceDraw = 0;
-      lastDrawEnd = performance.now();
       TICKLOG.noteAfter('look', stopwatch() - k0, 1, G.t);
     }
   }
@@ -1659,8 +1466,6 @@ function lookAfterSteps() {
     frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);
   };
   if (lookMeasureFrame(draw)) draw();
-  stepsSinceDraw = 0;
-  lastDrawEnd = performance.now();
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
@@ -1715,9 +1520,6 @@ function sizeTo(w, h) {
 }
 // The world as the page first shows it: the title, the street going about its evening behind it.
 function freshTitle() {
-  lab = null;
-  G.lab = null;
-  if (labEl) labEl.style.display = 'none';
   // whatever ran on the page before this world is dropped, as a load drops it, and no line said before it is
   // remembered: the launch's world starts the same whatever the title did while it waited (B-025)
   if (ui.modal === 'ledger') closeLedger();
@@ -1777,21 +1579,6 @@ function logic(dt) {
     lap(P_PEOPLE);
     stepTraffic(dt);
     lap(P_TRAFFIC);
-    return;
-  }
-  // A lab drill (6.11.1, 6.11.2): outside the story and the town's clock; the game's own step, prompts, camera and sounds run.
-  if (lab && lab.drill) {
-    if (!G.paused) {
-      G.played += dt;
-      stepPlayer(dt);
-      tomTarget();
-      footsteps(dt);
-      labStep(lab, G.tom, cam, dt, G.weather.wet);
-      labDraw();
-    } else dialogTick(dt);
-    lap(P_PAGE);
-    if (!held) stepCamera(dt);
-    lap(P_CAMERA);
     return;
   }
   dialogTick(dt);
