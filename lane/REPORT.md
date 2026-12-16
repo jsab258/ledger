@@ -59,12 +59,12 @@ O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seed
 ## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
 ```
  build/DECISIONS.md                          |    6 +
- build/HANDOFF.json                          |  220 +-
+ build/HANDOFF.json                          |  226 +-
  build/PROGRESS.md                           |    4 +
  data/labs.json                              |  207 +-
  lane/CRITIQUE.md                            |   26 +
  lane/HANDOFF.md                             |    9 +
- lane/REPORT.md                              |   93 +
+ lane/REPORT.md                              |  102 +
  lane/STATE.json                             |   73 +
  lane/TASKS.md                               |    8 +
  lane/sub-B4/b1-base.exit                    |    1 +
@@ -79,6 +79,8 @@ O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seed
  lane/sub-B4/out3p1-20261207.json            | 5542 +++++++++++++++++++++++++++
  lane/sub-B4/out3p2-1990.json                | 5542 +++++++++++++++++++++++++++
  lane/sub-B4/out3p2-20261207.json            | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out4-O5-1990.json               |   26 +
+ lane/sub-B4/out4-O5-20261207.json           |   26 +
  lane/sub-B4/out4p1-1990.exit                |    1 +
  lane/sub-B4/out4p1-1990.json                | 5540 ++++++++++++++++++++++++++
  lane/sub-B4/out4p1-20261207.exit            |    1 +
@@ -87,7 +89,7 @@ O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seed
  lane/sub-B4/padcheck-SB4-20261207.exit      |    1 +
  lane/sub-B4/padcheck-SB4-base-1990.exit     |    1 +
  lane/sub-B4/padcheck-SB4-base-20261207.exit |    1 +
- lane/sub-B4/slice4-checks.txt               |   32 +
+ lane/sub-B4/slice4-checks.txt               |   34 +
  src/audio.js                                |   28 +
  src/door.js                                 |   14 +
  src/fightcore.js                            |  519 +++
@@ -98,5 +100,5 @@ O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seed
  test/drivers/lab-fight/ladder.mjs           |   27 +
  test/drivers/lab-fight/lib.mjs              |   39 +
  test/drivers/lab-fight/one.mjs              |    5 +
- 40 files changed, 35117 insertions(+), 130 deletions(-)
+ 42 files changed, 35186 insertions(+), 130 deletions(-)
 ```
