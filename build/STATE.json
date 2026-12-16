@@ -698,11 +698,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 3,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 306,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 368,
    "need": 6,
    "builder": "fable",
    "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
@@ -3849,8 +3849,49 @@
     "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
    },
    "session_ms": "not reported",
-   "guard_faults": "read-only guard flagged build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg (the verifiers' failure-note pictures on stage-1-wip/B1, absent from stage-1-build); restore commit b2b8323c9 removed them from the branch and the guard over the pushed branch still names them; they remain in the history at 931ab5ce6 and 06a46d77f; noted in HANDOFF.json faults",
+   "guard_faults": "read-only guard names build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg: the verifiers' own failure-note pictures (931ab5ce6, 06a46d77f), on stage-1-wip/B1 and not on stage-1-build, not the builder's changes; they stay on the branch. Correction to hb-20261216-0956-build's line: its restore commit did not remove them, and the HANDOFF.json faults entries for them (both slices) are this false flag, not builder faults.",
    "note": "Attempt 3 slice 1 from build/RECOVERY/B1.md. Builder restored attempt 2's lab, B-188 person first with the use key and doors by the pick (Tab, pad LB, data-door panel), B-189 door creak kept 3.0 s. Builder reports A5 O1 to O4 pass both seeds; B1 O1 to O6 pass both seeds; second route O6 passes at 3.0 s; A1 to A4 pass; owed: B1 twice on the final build, A6 and C5b's machine oracles."
+  },
+  {
+   "run": "hb-20261216-1104-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-16T11:04+01:00",
+   "end": "2026-12-16T12:08+01:00",
+   "minutes": 64,
+   "status": "ready",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-16T10:14+01:00 + 0.00 Fable builder hours x f 21.8 (one interval measured (21.8), the higher of it and 7.0)",
+   "checkpoint": "e86d51dbd",
+   "builder_tokens": {
+    "total": 209769,
+    "tool_uses": 106
+   },
+   "builder_ms": 3685613,
+   "builder_tokens_split": {
+    "fresh_input": 202,
+    "cache_read": 15478959,
+    "cache_write": 184598,
+    "output": 74290
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 155,
+     "cache_read": 9096079,
+     "cache_write": 249227,
+     "output": 36054
+    },
+    "total": 9381515,
+    "messages": 79,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
+   },
+   "session_ms": "not reported",
+   "guard_faults": "read-only guard names build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg: the verifiers' own failure-note pictures (931ab5ce6, 06a46d77f), on stage-1-wip/B1 and not on stage-1-build, not the builder's changes; they stay on the branch. Correction to hb-20261216-0956-build's line: its restore commit did not remove them, and the HANDOFF.json faults entries for them (both slices) are this false flag, not builder faults.",
+   "note": "Attempt 3 slice 2: no game change (build 7c8d34a92e7c); the regression slice 1 owed. Builder reports B1 O1 to O6 both seeds and the second route pass, A5 O1 to O4, A6 O1 to O5, C5b O1, O3 to O6, C5 O1 to O3, O5, O7, A1-O10 pass; not run: C5-O4, C5-O8, a second plain B1 run, A2-O3; some runs shared the machine against the brief's one browser at a time."
   }
  ],
  "reviews": [
