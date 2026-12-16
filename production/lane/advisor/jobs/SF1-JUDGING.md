@@ -10,7 +10,8 @@ This file is never read by the SF1 worker (its brief names neither Saltline nor 
 - Up to 11 lane slices of about 45 minutes. No Claude check, no critique, no reviewer, no answers.
 - Its copy is an empty base (origin/lane-base/empty): nothing of LEDGER in it, no CLAUDE.md.
 - Parity with Saltline's run: sub-agents allowed (the Agent tool, on Flash), npm allowed (Saltline bundles three.js r180), the same model all through, maximum effort and thinking on as every lane worker.
-- Known differences, stated before the result so nobody finds them later: Flash works in slices with written notes between them where Fable ran in one stretch; Flash sees its game through a software renderer on two cores, Fable presumably on a real graphics card; Flash's run costs about US$5 of DeepSeek against Saltline's about US$550 of Fable at API prices.
+- One session, like Fable's (his question 11:22, "can't we run them the same way"): every slice resumes Flash's own whole conversation, kept in lane/session/ between slices and compacted by the CLI as it grows, as a long Claude Code session's is.
+- What still differs, stated before the result so nobody finds it later: a pause of about 15 minutes each hour between slices (no work is lost, only clock time); the lane's machine draws WebGL in software on two cores (Saltline's own code picks a lower setting for software renderers, a hint that Fable's run may have drawn in software too; unknown); Flash's run costs about US$5 of DeepSeek against Saltline's about US$550 of Fable at API prices.
 - The clean-room audit: after every slice the lane lists every tool call of the worker and its sub-agents that names Saltline, another branch or a path outside its copy (lane.py clean_room_audit, from the CLI's own transcripts). A run with an unexplained look outside does not count.
 
 ## The judging, after the run ends (done or 11 slices)

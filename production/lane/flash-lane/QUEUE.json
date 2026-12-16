@@ -1688,14 +1688,14 @@
    "max_slices": 11,
    "check": false,
    "clean_room": true,
+   "continuous": true,
    "tools": [
     "Agent",
     "Task"
    ],
    "npm_any": true,
    "max_file": 3000000,
-   "why": "his A of 16 Dec 11:08: Flash gets Felix Rieseberg's exact one-shot prompt, about eight hours, from scratch, no feedback, judged blind against Fable 5.2's one-shot Saltline. Parity with that run: sub-agents (Saltline was built by several agents), npm libraries (Saltline bundles three.js r180), a page up to 3 MB (Saltline's is 1.42 MB), no human or Claude feedback, no LEDGER in its copy or brief, an audit of every file it opens. Known differences, his to weigh: Flash works in 45-minute slices with notes between them where Fable worked in one stretch, and sees its game through a software renderer. Order: after SC6 (the look, his 1A), taking the second game slot, so SB6, SB2 and SB3 wait for SC6 to finish.",
-   "hold": "advisor, 16 Dec 11:30, his question at 11:22 (\"can't we run them the same way\"): held one round while the lane learns to give Flash its whole conversation back each round, so SF1 runs as one continuous session like Fable's; released when that lands"
+   "why": "his A of 16 Dec 11:08: Flash gets Felix Rieseberg's exact one-shot prompt, about eight hours, from scratch, no feedback, judged blind against Fable 5.2's one-shot Saltline. Parity with that run: sub-agents (Saltline was built by several agents), npm libraries (Saltline bundles three.js r180), a page up to 3 MB (Saltline's is 1.42 MB), no human or Claude feedback, no LEDGER in its copy or brief, an audit of every file it opens. One session like Fable's (his question 11:22, \"can't we run them the same way\"): continuous, so each slice resumes Flash's own whole conversation (kept in lane/session/ between slices; the CLI compacts it as it grows), not a fresh start from notes. What stays different: a 15-minute pause each hour between slices, and the lane's machine draws WebGL in software (Saltline's own code expects software drawing, so Fable's may have too); both games are judged on the same machine. Order: after SC6 (the look, his 1A), taking the second game slot, so SB6, SB2 and SB3 wait for SC6 to finish."
   },
   {
    "id": "SB4",

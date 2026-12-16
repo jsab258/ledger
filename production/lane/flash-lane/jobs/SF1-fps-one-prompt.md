@@ -18,7 +18,7 @@ That is the whole request. Nobody will look at your work or answer questions bef
 
 Up to eleven slices of about 45 minutes each: about eight hours of work. Quality is the goal, so use the time. Hand off done only when you judge it finished.
 
-Between slices you lose your memory. Keep `lane/NOTES.md` as your design document (what the game is, how it is built, what is done, what is next, what you learned), so each slice starts where the last stopped. `lane/HANDOFF.md` is the short hand-off the lane asks for.
+It is one session: each slice resumes your own conversation where the last one stopped, after a pause of about 15 minutes. Still keep `lane/NOTES.md` as your design document (what the game is, how it is built, what is done, what is next, what you learned): if a conversation ever cannot be resumed, the next slice starts from it. `lane/HANDOFF.md` is the short hand-off the lane asks for. Leave `lane/session/` alone: the lane keeps your conversation there.
 
 ## Seeing your game
 

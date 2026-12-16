@@ -351,6 +351,8 @@ def slice_brief(q, job, st, claim, d):
         ("You are DeepSeek V4.1 Flash, one worker of a lane of side jobs. You do one job, from scratch." if clean else
          "You are DeepSeek V4.1 Flash, one worker of LEDGER's Flash lane. LEDGER is Jafar's game, a 1990 British port-town "
          "crime RPG built by AI sessions. You do one bounded side job; you never touch the real build."),
+        ("This slice continues your own session: the conversation above is yours, from the slices before. Leave "
+         "lane/session/ alone (the lane keeps your conversation there)." if job.get("continuous") and st.get("slices") else ""),
         ("Clean room: read nothing on this machine outside your copy (its node_modules included), your brief and this "
          "file. Never open another folder, repository, branch or game, and never look for anyone else's code, notes or "
          "pictures. Every file your session opens is listed and checked after the slice." if clean else ""),
@@ -416,8 +418,11 @@ def clean_room_audit(jid, d, job, since):
                 continue
             for line in open(fp, errors="replace"):
                 try:
-                    msg = json.loads(line).get("message") or {}
-                except ValueError:
+                    row = json.loads(line)
+                    msg = row.get("message") or {}
+                    if row.get("timestamp") and dt.datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")) < since:
+                        continue  # an earlier slice's call, in a resumed conversation
+                except (ValueError, AttributeError, TypeError):
                     continue
                 for c in msg.get("content") or [] if isinstance(msg.get("content"), list) else []:
                     if not isinstance(c, dict) or c.get("type") != "tool_use":
@@ -429,6 +434,67 @@ def clean_room_audit(jid, d, job, since):
                             continue
                         found.append("%s: %s" % (c.get("name"), hit[:160]))
     return found
+
+
+SESSION_PART = 2_900_000  # bytes per stored piece of a continuous job's conversation (under the 3 MB a job may commit)
+
+
+def session_dir(jid):
+    """The CLI's own record of the worker's conversations for this job's copy (its folder is named after the copy's path)."""
+    root = os.path.expanduser("~/.claude/projects")
+    hits = [os.path.join(root, x) for x in (os.listdir(root) if os.path.isdir(root) else []) if x.endswith("jobs-" + jid)]
+    return hits[0] if hits else os.path.join(root, re.sub(r"[^A-Za-z0-9]", "-", os.path.join(JOBS, jid)))
+
+
+def save_session(jid, d):
+    """A continuous job (SF1, 16 Dec 2026, his "can't we run them the same way"): the worker's whole conversation,
+    sub-agents included, packed into lane/session/ so the next slice resumes it where it stopped, as one session.
+    Returns (session id or None, note)."""
+    sd = session_dir(jid)
+    tops = sorted((f for f in (os.listdir(sd) if os.path.isdir(sd) else []) if f.endswith(".jsonl")),
+                  key=lambda f: os.path.getmtime(os.path.join(sd, f)))
+    out = os.path.join(d, "lane", "session")
+    if not tops:
+        return None, "no conversation to keep"
+    sid = tops[-1][:-len(".jsonl")]
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    buf = io.BytesIO()
+    import tarfile
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        tf.add(sd, arcname=os.path.basename(sd))
+    data = buf.getvalue()
+    if len(data) > 25_000_000:
+        return None, "conversation too large to keep (%d bytes packed)" % len(data)
+    for k in range(0, len(data), SESSION_PART):
+        open(os.path.join(out, "part-%03d" % (k // SESSION_PART)), "wb").write(data[k:k + SESSION_PART])
+    open(os.path.join(out, "ID"), "w").write(sid + "\n")
+    return sid, "conversation kept (%d bytes packed)" % len(data)
+
+
+def restore_session(jid, d):
+    """Unpack lane/session/ into the CLI's record; the session id to resume, or None (a first slice, or nothing kept)."""
+    src = os.path.join(d, "lane", "session")
+    idf = os.path.join(src, "ID")
+    if not os.path.exists(idf):
+        return None
+    sid = open(idf).read().strip()
+    if not re.fullmatch(r"[0-9a-fA-F-]{8,64}", sid):
+        return None
+    parts = sorted(f for f in os.listdir(src) if f.startswith("part-"))
+    import tarfile
+    try:
+        data = b"".join(open(os.path.join(src, f), "rb").read() for f in parts)
+        root = os.path.expanduser("~/.claude/projects")
+        os.makedirs(root, exist_ok=True)
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
+            names = tf.getnames()
+            if any(n.startswith("/") or ".." in n.split("/") for n in names):
+                return None
+            tf.extractall(root)
+    except (OSError, tarfile.TarError, EOFError):
+        return None
+    return sid if os.path.exists(os.path.join(session_dir(jid), sid + ".jsonl")) else None
 
 
 def size_words(n):
@@ -457,10 +523,15 @@ def start_script(q, workers, claim):
         if os.environ.get("LANE_FAKE"):
             cmd = "%s %s" % (os.environ["LANE_FAKE"], i)
         else:
-            cmd = ("env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN -u LEDGER_CLAUDE_KEY %s timeout --kill-after=60 %s claude -p "
-                   "\"Read %s and do what it says.\" --output-format json --max-turns 2000 $EFFORT "
-                   "--allowedTools \"%s\" --permission-mode acceptEdits") % (
-                       FLASH_VARS, "$SECS", os.path.join(HOME, "slice-%s.md" % i), worker_tools(job))
+            one = ("env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN -u LEDGER_CLAUDE_KEY %s timeout --kill-after=60 %s claude -p "
+                   "\"Read %s and do what it says.\" --output-format json --max-turns 2000 $EFFORT%s "
+                   "--allowedTools \"%s\" --permission-mode acceptEdits")
+            fresh = one % (FLASH_VARS, "$SECS", os.path.join(HOME, "slice-%s.md" % i), "", worker_tools(job))
+            cmd = fresh
+            if job.get("resume_id"):  # a conversation the CLI cannot find starts fresh from the notes, never a lost slice
+                cmd = "{ %s || { grep -q 'No conversation found' %s && %s; }; }" % (
+                    one % (FLASH_VARS, "$SECS", os.path.join(HOME, "slice-%s.md" % i), " --resume %s" % job["resume_id"],
+                           worker_tools(job)), e, fresh)
         # never build the game on stand-in art, nor study Saltline without its source (the 11 to 12 Dec sprint did both, all night)
         need = [("late", "late")]
         if job.get("browser") and not job.get("clean_room"):  # a clean-room job builds its own game from nothing
@@ -737,6 +808,9 @@ def begin(a):
                     else:
                         os.remove(f)
         head = git(d, "rev-parse", "HEAD")
+        if job.get("continuous"):  # one session across slices, as the run it is measured against (SF1, 16 Dec 2026)
+            job["resume_id"] = restore_session(job["id"], d)
+            say("session: %s %s" % (job["id"], "resumes " + job["resume_id"] if job["resume_id"] else "starts fresh"))
         open(os.path.join(HOME, "slice-%s.md" % job["id"]), "w", encoding="utf-8").write(slice_brief(q, job, st, t, d))
         for n in ("out-%s.json", "err-%s.txt", "exit-%s", "start-%s"):
             p = os.path.join(HOME, n % job["id"])
@@ -949,6 +1023,10 @@ def end(a):
             entry = {"run": run["run"], "slice": st["slices"], "exit": code, "minutes": minutes, "dollars": round(dollars, 4),
                      "tokens": tokens, "window": window, "status": status, "note": note}
             write_state(d, st)
+            if job.get("continuous"):
+                sid, why = save_session(jid, d)
+                entry["session"] = sid
+                entry["note"] = note = (note + "; " if note else "") + why
             if job.get("clean_room"):  # what the worker's session opened outside its copy (SF1, 16 Dec 2026)
                 outside_reads = clean_room_audit(jid, d, job, ts(s0))
                 entry["clean_room"] = outside_reads[:50]
@@ -1365,6 +1443,33 @@ def selftest():
         os.environ["HOME"] = saved_home or ""
     check("the clean-room audit finds Saltline and another branch, in a sub-agent too, and passes the copy, npm and the brief",
           len(hits) == 2 and "saltline" in hits[0] and "origin/" in hits[1] and late == [], str(hits))
+    # a continuous job (16 Dec 2026): the conversation is kept in its copy and resumed by the next slice, on a fresh machine
+    sid = "0b7c2e9a-1111-4222-8333-444455556666"
+    proj = os.path.join(root, "claude-home", ".claude", "projects", "-x-jobs-CR")
+    old_row = {"timestamp": "2026-12-16T09:00:00Z", "message": {"content": [{"type": "tool_use", "name": "Bash",
+               "input": {"command": "cat /home/claude/saltline/saltline.html"}}]}}
+    shutil.rmtree(os.path.join(proj, "s1"))  # the audit test's rows above, which carry no times
+    open(os.path.join(proj, sid + ".jsonl"), "w").write(json.dumps(old_row) + "\n" + "x" * 7_000_000 + "\n")
+    cd = os.path.join(root, "copyCR")
+    os.makedirs(os.path.join(cd, "lane"))
+    os.environ["HOME"] = os.path.join(root, "claude-home")
+    try:
+        got, why = save_session("CR", cd)
+        parts = sorted(os.listdir(os.path.join(cd, "lane", "session")))
+        sizes_ok = all(os.path.getsize(os.path.join(cd, "lane", "session", f)) <= SESSION_PART for f in parts)
+        shutil.rmtree(os.path.join(root, "claude-home", ".claude"))  # the next slice's machine starts empty
+        back = restore_session("CR", cd)
+        restored = os.path.getsize(os.path.join(proj, sid + ".jsonl")) if back else 0
+        audit_now = clean_room_audit("CR", cd, cj, dt.datetime(2026, 12, 16, 10, 0, tzinfo=dt.timezone.utc))
+        open(os.path.join(cd, "lane", "session", "ID"), "w").write("../../etc\n")
+        bad_id = restore_session("CR", cd)
+    finally:
+        os.environ["HOME"] = saved_home or ""
+    txt = start_script({"slice": {"worker_end": 47}}, [{"id": "CR", "resume_id": sid}, {"id": "N"}], now_z())
+    check("a continuous job keeps its conversation in pieces under 3 MB, the next machine resumes it, the audit skips "
+          "earlier slices, a bad id is refused",
+          got == sid and "ID" in parts and sizes_ok and back == sid and restored > 7_000_000 and audit_now == [] and
+          bad_id is None and ("--resume %s" % sid) in txt and txt.count("--resume") == 1, why + str(parts))
     shutil.rmtree(root, ignore_errors=True)
     print("%d fault%s" % (bad, "" if bad == 1 else "s"))
     return 1 if bad else 0
