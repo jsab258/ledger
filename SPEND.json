@@ -3450,6 +3450,45 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/741cf833-addf-5218-8583-914e124f58f5.jsonl"
    }
+  },
+  {
+   "run": "lane-20261216-0042",
+   "start": "2026-12-16T00:43:31+01:00",
+   "end": "2026-12-16T06:42:15+01:00",
+   "jobs": [
+    {
+     "id": "SB2",
+     "dollars": 0.02,
+     "minutes": 0.2,
+     "status": "continue"
+    },
+    {
+     "id": "SB6",
+     "dollars": 0.02,
+     "minutes": 0.3,
+     "status": "continue"
+    },
+    {
+     "id": "SC6",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "not run: no Saltline source"
+    }
+   ],
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 23,
+     "cache_read": 664657,
+     "cache_write": 82543,
+     "output": 3024
+    },
+    "total": 750247,
+    "messages": 11,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/3f61aa5d-ebde-5f9f-b725-16f99301749d.jsonl"
+   }
   }
  ],
  "warned": []
