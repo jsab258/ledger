@@ -1,8 +1,9 @@
-# SC6 slice 8 tasks
+# SC6 slice 9 tasks
 
-1. Read slice 7 hand-off, state, report, the five game frames beside F01's and check8 verdicts. DONE: bright frames flat and pale; grey and rain frames keep lower spread than F01; O3 margin at Mickey's front 0.821.
-2. Probe wet state at the frame settings (wetness 0.89 drizzle, 1 rain, 1 bright spell, puddles 0.75 to 1). DONE: grey day is wet enough; the gap is contrast and ground brightness.
-3. Trial 1: extra damp-ground darkening in grime.js GROUND_A (look.wet_ground_dark 0.72) and a day-wide grade contrast gain 1.08 with a spell gain 1.07. DONE: spreads rose (landing-grey 42.2, bright 52.2, rain 39.4, Mickey's grey 46.3, bright 47.0) but official C6-O1 and O5 failed both seeds: the oracle's magenta probe read 0.24% (O1) and 0.19 to 0.24% (O5 control), under 0.5%, under the raised day contrast (AgX desaturates the bright probe); rebuilt with contrast 1.0, O1 passed both seeds.
-4. Reverted the day-wide contrast gain; kept look.wet_ground_dark 0.72 and look.spell_contrast_gain 1.12 applied only in a bright spell outdoors. Rebuilt build 477cd419f9d3; frames retaken. CHECK: landing-bright spread 51.2 (was 46.4; F01 52.9), mickeys_front-bright 46.0 (was 42.0; F01 58.2); grey and rain as slice 7 with the ground slightly darker.
-5. Official C6 tests on final build 477cd419f9d3 both seeds (O1, O2, O5, O3; O7 no-render). CHECK: lane/o125-final.json, lane/o3-final.json, lane/o7-final.txt.
-6. Write DECISIONS B-192, build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md; commit. CHECK: clean tree, committed.
+1. Read slice 8 hand-off, state, report, look parameters and the five game frames beside F01's. DONE: bright frames ~20% too bright with weak shadows; grey Mickey's front bottom strip 101 against F01 69 (pale flags); grey landing deck 78 against F01 64 with lower spread.
+2. Rebuild baseline, time a single-view frame run, and check the frame script works on this slice's clock. DONE: build 477cd419f9d3 reproduces slice 8 (landing-bright std 51.2).
+3. Experiment: damp-ground darkening 0.55 (was 0.72), rain film roughness 0.11 (was 0.16), rain film mirror multiple 1.65 (was 1.9), puddle ladder exponent 3.5 (was 1.5). CHECK: grey landing spread 39.7 to 43.3 (F01 45.7), rain 37.1 to 39.5, bright mickeys_front std 46.0 to 46.7.
+4. Experiment: bright-spell exposure 0.95, sky gain 1.55, sky light share 2.05, spell sky mirror row 1.43, spell contrast 1.16, and a Fresnel-weighted rain film mirror in grime.js. CHECK: bright means fell to 123.2 and 88.1 (F01 108.2 and 86.5), but official C6-O3 failed both seeds: shaded street 0.750 at Quay Street and 0.684 at Mickey's front (under 0.8). Reverted effects.js, grime.js and the spell rows to slice 8; kept the grey day and wet ground rows.
+5. Rebuild final build 84dfc18cf126; five views retaken at 1600 by 900 JPEG under 500 KB. CHECK: game-landing-grey 102.4 / 43.3 (F01 101.7 / 45.7), landing-bright 132.0 / 51.8 (F01 108.2 / 52.9), landing-rain 103.4 / 39.5, mickeys_front-grey 97.8 / 43.2 (F01 85.1 / 43.6), mickeys_front-bright 97.6 / 46.7 (F01 86.5 / 58.2).
+6. Official tests on final build 84dfc18cf126, both seeds: O1, O2, O3, O5 (lane/c6-final.json); O7 no-render; data validator. CHECK: results in lane/REPORT.md.
+7. Write DECISIONS B-193, build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md; commit. CHECK: clean tree, committed.

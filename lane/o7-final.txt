@@ -1,2 +1,1 @@
 {"oracle":"C6-O7 (no render) Frank's coat dries 0.1 a game minute indoors","pass":true,"source":"5.12.1","detail":{"misses":[],"measured":{"1990":{"stepsToInside":1,"space":"mickeys_office","minuteIn":995.5583333333333,"coat":{"door":1,"oneMinute":0.8991666666666678,"tenMinutes":0}},"20261207":{"stepsToInside":1,"space":"mickeys_office","minuteIn":995.5583333333333,"coat":{"door":1,"oneMinute":0.8991666666666678,"tenMinutes":0}}}}}
-O7 exit 0

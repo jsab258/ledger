@@ -1,0 +1,236 @@
+[
+ {
+  "oracle": "C6-O1 every lit outdoor material has a wet row",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 C6 Finish (every lit outdoor material has a wet row); 5.12.1 (the wet row; Standard; S line material audit; LEDGER materials)",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": {
+     "drawnLit": 198,
+     "outdoor": 96,
+     "listed": 198,
+     "kinds": [
+      "default",
+      "paving",
+      "asphalt",
+      "kerbstone",
+      "paint",
+      "glass",
+      "metal"
+     ]
+    },
+    "20261207": {
+     "drawnLit": 198,
+     "outdoor": 96,
+     "listed": 198,
+     "kinds": [
+      "default",
+      "paving",
+      "asphalt",
+      "kerbstone",
+      "paint",
+      "glass",
+      "metal"
+     ]
+    }
+   },
+   "footprint": {
+    "x0": -100,
+    "x1": 575.125,
+    "y0": -48,
+    "y1": 560
+   }
+  }
+ },
+ {
+  "oracle": "C6-O2 wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22",
+  "pass": true,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.3.2 prior research (wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22); 5.12.1 (darkening 0.28 and 0.43 from wet_street_table); light-weather.json wet_street_rain",
+  "detail": {
+   "misses": [],
+   "measured": {
+    "1990": [
+     {
+      "kind": "paving",
+      "name": "paving",
+      "dry": 0.25,
+      "factor": 0.5700000000000001,
+      "wet": 0.1425
+     },
+     {
+      "kind": "asphalt",
+      "name": "asphalt",
+      "dry": 0.104,
+      "factor": 0.72,
+      "wet": 0.0749
+     },
+     {
+      "kind": "kerbstone",
+      "name": "kerbstone",
+      "dry": 0.203,
+      "factor": 0.5700000000000001,
+      "wet": 0.1157
+     }
+    ],
+    "20261207": [
+     {
+      "kind": "paving",
+      "name": "paving",
+      "dry": 0.25,
+      "factor": 0.5700000000000001,
+      "wet": 0.1425
+     },
+     {
+      "kind": "asphalt",
+      "name": "asphalt",
+      "dry": 0.104,
+      "factor": 0.72,
+      "wet": 0.0749
+     },
+     {
+      "kind": "kerbstone",
+      "name": "kerbstone",
+      "dry": 0.203,
+      "factor": 0.5700000000000001,
+      "wet": 0.1157
+     }
+    ]
+   },
+   "share": {
+    "asphalt": 0.72,
+    "paving": 0.57,
+    "kerbstone": 0.57
+   },
+   "range": {
+    "asphalt": [
+     0.07,
+     0.08
+    ],
+    "paving": [
+     0.13,
+     0.22
+    ]
+   }
+  }
+ },
+ {
+  "oracle": "C6-O3 the shaded street keeps 0.8 of the grey day in a bright spell",
+  "pass": false,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.12.2 step 2 (bright spell: shaded street at least 0.8 of the grey day, tested not assumed); 5.3.3; light-weather.json bright_spell",
+  "detail": {
+   "misses": [
+    "1990 quay_street_from_quay: shaded street 0.3889 in the spell against 0.5188 grey (0.750, under 0.8)",
+    "1990 mickeys_front: shaded street 0.4102 in the spell against 0.5999 grey (0.684, under 0.8)",
+    "20261207 quay_street_from_quay: shaded street 0.3890 in the spell against 0.5189 grey (0.750, under 0.8)",
+    "20261207 mickeys_front: shaded street 0.4102 in the spell against 0.6000 grey (0.684, under 0.8)"
+   ],
+   "measured": {
+    "1990": [
+     {
+      "stand": "landing",
+      "shadeShare": 0.577,
+      "litShare": 0.423,
+      "grey": 0.4011,
+      "spell": 0.4909,
+      "ratio": 1.224
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "shadeShare": 0.49,
+      "litShare": 0.51,
+      "grey": 0.5188,
+      "spell": 0.3889,
+      "ratio": 0.75
+     },
+     {
+      "stand": "mickeys_front",
+      "shadeShare": 0.119,
+      "litShare": 0.881,
+      "grey": 0.5999,
+      "spell": 0.4102,
+      "ratio": 0.684
+     },
+     {
+      "stand": "mickeys_yard",
+      "shadeShare": 0.097,
+      "litShare": 0.903
+     }
+    ],
+    "20261207": [
+     {
+      "stand": "landing",
+      "shadeShare": 0.577,
+      "litShare": 0.423,
+      "grey": 0.4011,
+      "spell": 0.491,
+      "ratio": 1.224
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "shadeShare": 0.49,
+      "litShare": 0.51,
+      "grey": 0.5189,
+      "spell": 0.389,
+      "ratio": 0.75
+     },
+     {
+      "stand": "mickeys_front",
+      "shadeShare": 0.119,
+      "litShare": 0.881,
+      "grey": 0.6,
+      "spell": 0.4102,
+      "ratio": 0.684
+     },
+     {
+      "stand": "mickeys_yard",
+      "shadeShare": 0.097,
+      "litShare": 0.903
+     }
+    ]
+   },
+   "keep": 0.8
+  }
+ },
+ {
+  "oracle": "C6-O5 nothing under the ground in a reflection",
+  "pass": false,
+  "source": "STAGE-1-PROMPT 5 C6 Finish; 5.12.3 (the mirror below the road plane, oblique clipping; S line 50 frames)",
+  "detail": {
+   "misses": [
+    "1990 quay_street_from_quay: the probe laid on the road shows in 0.26% of the picture, under 0.5%, so the reading cannot see it",
+    "20261207 quay_street_from_quay: the probe laid on the road shows in 0.27% of the picture, under 0.5%, so the reading cannot see it"
+   ],
+   "measured": {
+    "1990": [
+     {
+      "stand": "landing",
+      "control": 0.0051,
+      "worst": 0,
+      "framesOver": 0
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "control": 0.0026,
+      "worst": 0,
+      "framesOver": 0
+     }
+    ],
+    "20261207": [
+     {
+      "stand": "landing",
+      "control": 0.0056,
+      "worst": 0,
+      "framesOver": 0
+     },
+     {
+      "stand": "quay_street_from_quay",
+      "control": 0.0027,
+      "worst": 0,
+      "framesOver": 0
+     }
+    ]
+   }
+  }
+ }
+]
