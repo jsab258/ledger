@@ -1,7 +1,7 @@
 {
  "id": "SC6",
- "slices": 5,
- "status": "continue",
+ "slices": 6,
+ "status": "set aside",
  "runs": [
   {
    "run": "lane-20261216-0245",
@@ -97,6 +97,6 @@
    "note": ""
   }
  ],
- "minutes": 128.7,
- "dollars": 0.7573
+ "minutes": 154.0,
+ "dollars": 0.9115
 }
