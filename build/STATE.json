@@ -5172,6 +5172,11 @@
    "at": "2026-12-16T09:49:48+01:00",
    "by": "advisor",
    "why": "Review 9's finding (C5b, the picture not redrawn at control) is owned by the look job, whose mend is checked and waits to land with the look; review 10's three findings (A4 the board hiding Frank on the quay; A1 and A3 the hero still called Tom) are faults in green steps for the side list, not mending that keeps failing; B1 attempt 2 failed once on a regression (A5, B-184's choice at Sheila) and its escalation and third attempt are the normal course. No step's work is churning: B1 is two attempts in, the night of 15 to 16 Dec stalled the build for its own reasons (investigated, guarded). The build goes on: B1's escalation."
+  },
+  {
+   "at": "2026-12-16T21:36:00+01:00",
+   "by": "advisor",
+   "why": "Review 11's two findings (A1's street greeting says Morning at any hour; A5, Frank's talk line hard to read) are faults in green steps for the side list; B2's two failed attempts were Flash's two first tries under his rule (the cab in the harbour basin, then Frank in the passenger seat), each found by its check and escalated properly (RECOVERY/B2.md, O5's start frame amended with an audit line); the third and last attempt goes to Opus as the rule says. No step's work is churning. The build goes on: B2's third attempt."
   }
  ]
 }
