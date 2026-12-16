@@ -700,8 +700,8 @@
    "mark": "first, Fable",
    "status": "red",
    "attempts": 2,
-   "slices": 0,
-   "slices_left": 4,
+   "slices": 1,
+   "slices_left": 3,
    "builder_minutes": 190,
    "need": 6,
    "builder": "fable",
@@ -4118,6 +4118,25 @@
     }
    ],
    "note": "C6 attempt 2's first Flash slice, claimed by go-on after review 9 before his answer of 15:48; no session line or hand-off pushed. Recorded by the advisor taking the expired lease to set C6 and C7 aside for the look job; slices not counted, C6 held."
+  },
+  {
+   "run": "hb-20261216-0144-build",
+   "role": "build",
+   "step": "B1",
+   "claimed": "2026-12-16T00:44:23+00:00",
+   "lease": "expired (claimed 01:44, 119 minutes before; last refreshed 02:00:48 UTC)",
+   "found": "2026-12-16T03:43+01:00",
+   "by": "hb-20261216-0343-build",
+   "checkpoints_since_handoff": [
+    {
+     "commit": "ca620fcdc",
+     "at": "2026-12-16T00:55:10+00:00",
+     "files": [
+      "build/DECISIONS.md"
+     ]
+    }
+   ],
+   "console_errors": "none found (the earlier session's console is not reachable from here)"
   }
  ],
  "blocks_cleared": [
