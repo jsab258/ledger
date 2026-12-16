@@ -27,11 +27,16 @@
 
 ## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
 ```
- data/labs.json                    | 301 ++++++++++++++++++++--
+ build/DECISIONS.md                |   3 +
+ build/HANDOFF.json                | 199 ++++++---------
+ build/PROGRESS.md                 |   2 +
+ data/labs.json                    | 303 ++++++++++++++++++++--
+ lane/HANDOFF.md                   |   3 +
+ lane/REPORT.md                    |  43 ++++
  lane/TASKS.md                     |  12 +
- src/audio.js                      |  26 ++
- src/door.js                       |  14 ++
- src/fightcore.js                  | 517 ++++++++++++++++++++++++++++++++++++++
+ src/audio.js                      |  28 ++
+ src/door.js                       |  14 +
+ src/fightcore.js                  | 519 ++++++++++++++++++++++++++++++++++++++
  src/labs.js                       |  15 +-
  src/main.js                       |  22 +-
  src/player.js                     |   5 +
@@ -39,5 +44,5 @@
  test/drivers/lab-fight/ladder.mjs |  27 ++
  test/drivers/lab-fight/lib.mjs    |  39 +++
  test/drivers/lab-fight/one.mjs    |   5 +
- 12 files changed, 969 insertions(+), 27 deletions(-)
+ 17 files changed, 1107 insertions(+), 145 deletions(-)
 ```
