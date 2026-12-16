@@ -1,8 +1,8 @@
 {
- "run": "hb-20261216-0837-verify",
- "role": "verify",
- "step": "B1",
- "claimed": "2026-12-16T07:37:41+00:00",
- "refreshed": "2026-12-16T08:30:30+00:00",
- "state": "stopped"
+ "run": "advisor-20261216-0930-guards",
+ "role": "advisor",
+ "step": "lost-night-guards",
+ "claimed": "2026-12-16T08:30:35+00:00",
+ "refreshed": "2026-12-16T08:30:35+00:00",
+ "state": "claimed"
 }
