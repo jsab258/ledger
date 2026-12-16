@@ -325,6 +325,7 @@ function makeBurst(freq, q, dur, vol, o) {
     f = c.createBiquadFilter(),
     g = c.createGain();
   s.buffer = noiseBuf;
+  s.loop = true; // B-193: the noise buffer is 3 s, shorter than a 5 s hold; loop it so a held noise layer never ends on buffer exhaustion
   s.loopStart = Math.random() * 2;
   f.type = o.type || 'bandpass';
   f.frequency.value = freq;
