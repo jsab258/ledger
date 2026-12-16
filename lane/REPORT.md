@@ -14,7 +14,7 @@
 | B5-O5 | not run | not run | two men's blows and Ron: not run |
 | B5-O6 | not run | not run | wind and states: not run |
 | B5-O7 | PASS (build 515edea89969, o7-test.json; and build f21aa8ad108d, o7-both.json exit 0) | PASS (build f21aa8ad108d, o7-both.json exit 0) | kinds 5, weapons 9, knife row edge, fields and values right, no drink word, knife man carries knife |
-| B5-O8 | PASS (build 21aa8ad108d, o8-1990.json, exit 0: heavy ends 60 steps; jab at E-5 lands at [60]; jabs 20/15/12 early none; two presses in the window one blow at [60]) | running at the slice end: lane/sub-B5/o8-20261207.* | first attempt on build 515edea89969 hit the 240 s wall timeout; fixed build passes seed 1990 |
+| B5-O8 | PASS (build f21aa8ad108d, o8-1990.json, exit 0: heavy ends 60 steps; jab at E-5 lands at [60]; jabs 20/15/12 early none; two presses in the window one blow at [60]) | PASS (build f21aa8ad108d, o8-20261207.json, exit 0: the same) | one pass on both seeds; the second pass is owed. First attempt on build 515edea89969 hit the 240 s wall timeout |
 | B5-O9 | not completed | not run | seed 1990 opened ring-fists and played it; the driver's default play lost the fight in the first build (lab bar "Beaten."), found and fixed (down threshold, rest, play after done); rerun not reached |
 
 B4's suite was not rerun this slice. The B4 path is unchanged except that its record now also writes recovery_end for Frank's actions and a target on the man's blows (the two events the B5 opening README says B5 reads); this must be rerun before B4 is called still passing.
@@ -34,21 +34,27 @@ B4's suite was not rerun this slice. The B4 path is unchanged except that its re
 - build/DECISIONS.md (B-194 to B-196), build/PROGRESS.md, build/HANDOFF.json.
 - lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md, lane/sub-B5/ (o7-test.json, o7-both.*).
 
-## git diff --stat origin/flash-lane/SB4...HEAD (three dots, before this report's stat line)
+## git diff --stat origin/flash-lane/SB4...HEAD (three dots)
 ```
  build/DECISIONS.md                       |   3 +
- build/HANDOFF.json                       | 247 ++++++-----
+ build/HANDOFF.json                       | 245 ++++++-----
  build/PROGRESS.md                        |   1 +
- data/labs.json                           | 635 ++++++++++++++++++++++++++++-
+ data/labs.json                           | 635 +++++++++++++++++++++++++++-
  lane/HANDOFF.md                          |  10 +-
- lane/REPORT.md                           | 241 ++---------
+ lane/REPORT.md                           | 260 +++---------
  lane/TASKS.md                            |  15 +-
+ lane/sub-B5/o7-both.exit                 |   1 +
+ lane/sub-B5/o7-both.json                 |  38 ++
+ lane/sub-B5/o7-both.log                  |   1 +
  lane/sub-B5/o7-test.json                 |  29 ++
+ lane/sub-B5/o8-1990.exit                 |   1 +
+ lane/sub-B5/o8-1990.json                 |  29 ++
+ lane/sub-B5/o8-1990.log                  |   1 +
  src/fightcore.js                         |  23 +-
  src/hook.js                              |   6 +
  src/labs.js                              |  17 +-
  src/main.js                              |  21 +-
- src/ring.js                              | 680 +++++++++++++++++++++++++++++++
+ src/ring.js                              | 682 +++++++++++++++++++++++++++++++
  test/drivers/lab-fight/lib.mjs           |  61 ++-
  test/drivers/lab-fight/ring-1v1.mjs      |  11 +
  test/drivers/lab-fight/ring-2v1.mjs      |  11 +
@@ -56,5 +62,5 @@ B4's suite was not rerun this slice. The B4 path is unchanged except that its re
  test/drivers/lab-fight/ring-knife.mjs    |  11 +
  test/drivers/lab-fight/ring-ron.mjs      |  11 +
  test/drivers/lab-fight/ring-takedown.mjs |  11 +
- 20 files changed, 1671 insertions(+), 384 deletions(-)
+ 26 files changed, 1765 insertions(+), 380 deletions(-)
 ```

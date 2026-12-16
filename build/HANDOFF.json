@@ -16,7 +16,8 @@
   "src/hook.js exposes LEDGER.fighters, labDrill, fighterKinds, weapons, labBot.",
   "B5-O7 seed 1990 PASS on build 515edea89969 (lane/sub-B5/o7-test.json); first attempt at O8 and O9 did not complete in the slice clock; O9 seed 1990 showed the driver's default play losing the first build (lab bar Beaten), fixed by down threshold 8, a rest after the heavy in the driver and allowing presses after done.",
   "B5-O7 PASS on both seeds on build f21aa8ad108d (lane/sub-B5/o7-both.json, exit 0).",
-  "B5-O8 PASS on seed 1990 on build f21aa8ad108d, exit 0 (lane/sub-B5/o8-1990.json): heavy ends 60 steps, 5 early one blow at step 60, 20/15/12 early none, twice one blow at 60."
+  "B5-O8 PASS on seed 1990 on build f21aa8ad108d, exit 0 (lane/sub-B5/o8-1990.json): heavy ends 60 steps, 5 early one blow at step 60, 20/15/12 early none, twice one blow at 60.",
+  "B5-O8 PASS on seed 20261207 too (lane/sub-B5/o8-20261207.json, exit 0): one pass on both seeds; the second pass is owed."
  ],
  "files_touched": [
   "data/labs.json",
@@ -41,7 +42,13 @@
   "lane/sub-B5/o7-test.json",
   "lane/sub-B5/o7-both.log",
   "lane/sub-B5/o7-both.json",
-  "lane/sub-B5/o7-both.exit"
+  "lane/sub-B5/o7-both.exit",
+  "lane/sub-B5/o8-1990.json",
+  "lane/sub-B5/o8-1990.log",
+  "lane/sub-B5/o8-1990.exit",
+  "lane/sub-B5/o8-20261207.json",
+  "lane/sub-B5/o8-20261207.log",
+  "lane/sub-B5/o8-20261207.exit"
  ],
  "failing_oracles": [
   {
@@ -128,7 +135,7 @@
  ],
  "minutes": 21,
  "faults": [],
- "next_action": "Slice 2: finish B5-O8 (running on seed 1990 at the slice end), O9, O1 (keys first, one seed), O5, O6 and O2 one at a time on the rebuilt dist; fix what fails; calibrate labBot for O3/O4; rerun B4's suite.",
+ "next_action": "Slice 2: run B5-O9, O1 (keys first, one seed), O5, O6 and O2 one at a time on build f21aa8ad108d; a second O8 pass on both seeds; fix what fails; calibrate labBot for O3/O4; rerun B4's suite.",
  "working_note": {
   "built": [
    "Slice 1: fight ring foundation as listed in what_changed: data rows, src/ring.js core and reads, Fight ring page and drivers, B-194 to B-196. O7 passed seed 1990 on build 515edea89969; build f21aa8ad108d has the later fixes (wind cap, down threshold 8, driver rest 110 steps, play after done)."
@@ -171,6 +178,10 @@
    {
     "test": "B5-O8 seed 1990, build f21aa8ad108d",
     "result": "PASS, exit 0 (lane/sub-B5/o8-1990.json, .log, .exit): heavy ends 60 steps; jabs at E-5 and E-3 one blow [60]; jabs 20/15/12 early none"
+   },
+   {
+    "test": "B5-O8 seed 20261207, build f21aa8ad108d",
+    "result": "PASS, exit 0 (lane/sub-B5/o8-20261207.json): the same as seed 1990"
    }
   ]
  },
