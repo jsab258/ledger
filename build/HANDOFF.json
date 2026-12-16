@@ -15,7 +15,8 @@
   "test/drivers/lab-fight/lib.mjs updated (B4 scenes at their same indices 0 to 2; RING_SCENES, RESET { key: KeyT, pad: PadLB }, enterRingDrill, playRingDrill); six new ring drivers ring-fists, ring-1v1, ring-2v1, ring-ron, ring-knife, ring-takedown.",
   "src/hook.js exposes LEDGER.fighters, labDrill, fighterKinds, weapons, labBot.",
   "B5-O7 seed 1990 PASS on build 515edea89969 (lane/sub-B5/o7-test.json); first attempt at O8 and O9 did not complete in the slice clock; O9 seed 1990 showed the driver's default play losing the first build (lab bar Beaten), fixed by down threshold 8, a rest after the heavy in the driver and allowing presses after done.",
-  "B5-O7 PASS on both seeds on build f21aa8ad108d (lane/sub-B5/o7-both.json, exit 0)."
+  "B5-O7 PASS on both seeds on build f21aa8ad108d (lane/sub-B5/o7-both.json, exit 0).",
+  "B5-O8 PASS on seed 1990 on build f21aa8ad108d, exit 0 (lane/sub-B5/o8-1990.json): heavy ends 60 steps, 5 early one blow at step 60, 20/15/12 early none, twice one blow at 60."
  ],
  "files_touched": [
   "data/labs.json",
@@ -66,10 +67,6 @@
   {
    "oracle": "B5-O6",
    "last_error": "not run this slice"
-  },
-  {
-   "oracle": "B5-O8",
-   "last_error": "first attempt on build 515edea89969 was killed by the 240 s wall timeout at about 765 ticks of the held-press passes: page.evaluate Target page, context or browser has been closed (lane/sub-B5/o8-test.json)"
   },
   {
    "oracle": "B5-O9",
@@ -170,6 +167,10 @@
    {
     "test": "B5-O9 seed 1990, build 515edea89969",
     "result": "did not complete: ring-fists default play lost the fight on the old build; killed; fixes applied"
+   },
+   {
+    "test": "B5-O8 seed 1990, build f21aa8ad108d",
+    "result": "PASS, exit 0 (lane/sub-B5/o8-1990.json, .log, .exit): heavy ends 60 steps; jabs at E-5 and E-3 one blow [60]; jabs 20/15/12 early none"
    }
   ]
  },

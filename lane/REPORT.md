@@ -14,7 +14,7 @@
 | B5-O5 | not run | not run | two men's blows and Ron: not run |
 | B5-O6 | not run | not run | wind and states: not run |
 | B5-O7 | PASS (build 515edea89969, o7-test.json; and build f21aa8ad108d, o7-both.json exit 0) | PASS (build f21aa8ad108d, o7-both.json exit 0) | kinds 5, weapons 9, knife row edge, fields and values right, no drink word, knife man carries knife |
-| B5-O8 | not completed | not run | first attempt ran out of the 240 s wall timeout during the oracle's own held-press passes (page closed by the timeout); no verdict |
+| B5-O8 | PASS (build 21aa8ad108d, o8-1990.json, exit 0: heavy ends 60 steps; jab at E-5 lands at [60]; jabs 20/15/12 early none; two presses in the window one blow at [60]) | running at the slice end: lane/sub-B5/o8-20261207.* | first attempt on build 515edea89969 hit the 240 s wall timeout; fixed build passes seed 1990 |
 | B5-O9 | not completed | not run | seed 1990 opened ring-fists and played it; the driver's default play lost the fight in the first build (lab bar "Beaten."), found and fixed (down threshold, rest, play after done); rerun not reached |
 
 B4's suite was not rerun this slice. The B4 path is unchanged except that its record now also writes recovery_end for Frank's actions and a target on the man's blows (the two events the B5 opening README says B5 reads); this must be rerun before B4 is called still passing.
