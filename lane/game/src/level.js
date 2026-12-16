@@ -410,6 +410,12 @@ export function buildLevel() {
   addBox('emit_orange', [mx - 2.3, 1.45, mz + 3.5], [mx - 2.0, 1.65, mz + 3.52], { collider: false });
   addBox('emit_red', [mx - 1.75, 1.45, mz + 3.5], [mx - 1.5, 1.65, mz + 3.52], { collider: false });
 
+  // --- Painted floor hazard strips (thin, no collision)
+  addBox('hazard', [11.84, 0, -12.42], [12.16, 0.008, -10.98], { collider: false, uvScale: 1.6 });
+  addBox('hazard', [15.0, 0, -12.78], [17.4, 0.008, -12.46], { collider: false, uvScale: 1.6 });
+  addBox('hazard', [-1.7, 0, -1.32], [1.7, 0.008, -0.92], { collider: false, uvScale: 1.6 });
+  addBox('hazard', [H.x0 + 0.35, 0, -16.4], [H.x0 + 1.15, 0.008, -10.6], { collider: false, uvScale: 1.6, skip: ['ny'] });
+
   // --- Roller shutter on west wall
   addBox('metal_panel_dark', [H.x0 + 0.05, 0, -16.5], [H.x0 + 0.16, 4.4, -10.5], { collider: false });
   for (let y = 0.4; y < 4.4; y += 0.4) addBox('metal_panel_dark', [H.x0 + 0.16, y - 0.04, -16.45], [H.x0 + 0.2, y + 0.04, -10.55], { collider: false });

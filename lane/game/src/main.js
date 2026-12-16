@@ -36,7 +36,7 @@ const hud = {
   hpFill: null, hpNum: null, objText: null, toast: null, dmgdir: null, bossbar: null, bossFill: null,
 };
 
-const KEY_LINE = '<b>WASD</b> move &nbsp;&middot;&nbsp; <b>Mouse</b> aim &nbsp;&middot;&nbsp; <b>Left click</b> fire &nbsp;&middot;&nbsp; <b>Right click</b> aim down sights &nbsp;&middot;&nbsp; <b>R</b> reload &nbsp;&middot;&nbsp; <b>Shift</b> sprint &nbsp;&middot;&nbsp; <b>Space</b> jump';
+const KEY_LINE = '<b>WASD</b> move &nbsp;&middot;&nbsp; <b>Mouse</b> aim &nbsp;&middot;&nbsp; <b>Left click</b> fire &nbsp;&middot;&nbsp; <b>Right click</b> aim down sights &nbsp;&middot;&nbsp; <b>R</b> reload &nbsp;&middot;&nbsp; <b>Shift</b> sprint &nbsp;&middot;&nbsp; <b>Space</b> jump &nbsp;&middot;&nbsp; <b>F</b> torch &nbsp;&middot;&nbsp; <b>Esc</b> pause';
 
 function showOverlay(mode) {
   gameState = mode;
@@ -81,6 +81,12 @@ function resetRun() {
 
 function startPlaying() {
   if (audio) { audio.start(); audio.resume(); audio.uiClick(); }
+  if (gameState === 'menu') {
+    // leave the title-screen camera pan and start at the deployment pose
+    player.pos = [...level.playerSpawn.pos];
+    player.yaw = level.playerSpawn.yaw || 0;
+    player.pitch = level.playerSpawn.pitch || 0;
+  }
   if (gameState === 'dead' || gameState === 'victory') resetRun();
   gameState = 'playing';
   overlay.classList.add('hidden');
@@ -169,6 +175,12 @@ let frames = 0, fpsT = 0, fps = 0;
 function simulate(dt) {
   state.time += dt;
   renderer.time = state.time;
+
+  // living title screen: the camera slowly pans around the airlock while the menu is up
+  if (gameState === 'menu' && !state.forceActive) {
+    player.yaw = Math.sin(state.time * 0.17) * 0.24;
+    player.pitch = 0.02 + Math.sin(state.time * 0.11) * 0.02;
+  }
 
   updateInput();
   const active = state.forceActive || gameState === 'playing';
