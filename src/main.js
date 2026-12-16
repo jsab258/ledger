@@ -115,7 +115,7 @@ import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
-import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds, applySoundOptions } from './audio.js';
+import { initAudio, audioStep, sfx, voice, MIX, footsteps, resetFootsteps, heard, holdSounds, makeHeldSounds, applySoundOptions } from './audio.js';
 import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrate.js';
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
@@ -1053,6 +1053,7 @@ function placeLabStart(drill) {
   t.ang = drill.start.ang; t.space = sp; t.inCar = false; t.v = 0; t.run = false; t.slow = false;
   t.carry = null; t.hurt = 0; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
   G.played = 0;
+  resetFootsteps(); // B-187: the same start gives the same footsteps (the step clock begins afresh)
   restoreHands(null);
   cam.yaw = drill.start.ang; cam.pitch = drill.start.pitch != null ? drill.start.pitch : 0.24; cam.dist = drill.start.dist != null ? drill.start.dist : 5.4; cam.idle = 0; cam.yawV = 0;
   snapCam();
@@ -1627,7 +1628,12 @@ function fixedStep() {
     // is of the place left; on the stepped clock, where frames rest, the picture is drawn now so the new place is
     // measured at once (on the real clock the frame after this step does it).
     const k0 = stopwatch();
-    if (lookStep() && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play') {
+    const lookWants = lookStep();
+    // B-186: in a lab drill the eye measures at the ordinary stepped rate (look.stepped_measure_s, drawn when the
+    // steps are presented); the room-flip burst of measure pictures inside the step is not drawn there. The drill's
+    // own light and place are fixed by its start, and each such picture held the page's thread long enough to starve
+    // the harness's 20 ms mix() sampler during the drill's door sound.
+    if (lookWants && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play' && !(lab && lab.drill)) {
       lookMeasureFrame(() => {
         syncActors(0, camera);
         frame(0, pictureTime(), drawCostS > 0 ? drawCostS : undefined);

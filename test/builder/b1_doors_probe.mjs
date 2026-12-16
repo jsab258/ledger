@@ -18,12 +18,13 @@ await g.page.evaluate(() => {
     if (!last || last.key !== key) window.__probe.push({ t: Math.round(performance.now()), key });
   }, 15);
 });
-const t0 = Math.round(await g.page.evaluate(() => performance.now()));
+const t0 = Math.round(await g.page.evaluate(() => { window.__wrapDoor(); return performance.now(); }));
+if (process.argv[4] === 'norender') await g.page.evaluate(() => { window.LEDGER_NORENDER = true; });
 await doors.start(g.door, { seed });
 const t1 = Math.round(await g.page.evaluate(() => performance.now()));
 await doors.default(g.door, { seed });
 const t2 = Math.round(await g.page.evaluate(() => performance.now()));
-const out = await g.page.evaluate(() => ({ aud: window.__aud, probe: window.__probe }));
+const out = await g.page.evaluate(() => ({ aud: window.__aud, probe: window.__probe, marks: window.__marks, long: window.__long }));
 console.log('start at', t1, 'play done at', t2, 'interval set at', t0);
 console.log('aud events with a ledger:');
 const led = new Set(out.aud.filter((e) => e.ledger).map((e) => e.wall + ':' + (e.ctxT || '')));
@@ -39,7 +40,20 @@ if (ends.length) {
   console.log('gaps > 60ms:', within.slice(1).map((x, i) => x - within[i]).filter((d) => d > 60));
   const longs = await g.page.evaluate(([a, b]) => window.__long.filter((x) => x.s + x.d >= a && x.s <= b + 300), [s.wall, eW]);
   console.log('long tasks around sound:', JSON.stringify(longs));
+  const marks = await g.page.evaluate(([a, b]) => window.__marks.filter((x) => x.s + x.d >= a && x.s <= b + 300), [s.wall, eW]);
+  console.log('door ticks/presses around sound:', JSON.stringify(marks));
 }
+console.log('all door tick/press marks:', JSON.stringify(out.marks));
+// idle windows during the play: timer firings close together
+const playInts = ints.filter((x) => x >= t1 && x <= t2);
+const runs = [];
+let cur = [playInts[0]];
+for (let i = 1; i < playInts.length; i++) {
+  if (playInts[i] - playInts[i - 1] <= 45) cur.push(playInts[i]);
+  else { if (cur.length >= 3) runs.push([cur[0], cur[cur.length - 1], cur.length]); cur = [playInts[i]]; }
+}
+if (cur.length >= 3) runs.push([cur[0], cur[cur.length - 1], cur.length]);
+console.log('idle runs (>=3 firings within 45ms):', JSON.stringify(runs), 'play', t1, t2);
 console.log('page errors', g.errors);
 await g.close();
 process.exit(0);

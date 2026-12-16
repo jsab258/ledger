@@ -22,9 +22,23 @@
   window.__long = [];
   try {
     new PerformanceObserver((list) => {
-      for (const e of list.getEntries()) window.__long.push({ s: Math.round(e.startTime), d: Math.round(e.duration) });
+      for (const e of list.getEntries()) window.__long.push({ s: Math.round(e.startTime), d: Math.round(e.duration), n: e.name, att: (e.attribution || []).map((a) => a.name + ':' + a.containerType) });
     }).observe({ entryTypes: ['longtask'] });
   } catch (e) { /* none */ }
+  window.__marks = [];
+  window.__wrapDoor = () => {
+    const d = window.LEDGER && window.LEDGER.door;
+    if (!d || d.__wrapped) return;
+    d.__wrapped = 1;
+    for (const c of ['tick', 'press']) {
+      const f = d[c];
+      d[c] = function (a) {
+        const s = Math.round(performance.now());
+        try { return Promise.resolve(f.call(d, a)).then((r) => { window.__marks.push({ c, s, d: Math.round(performance.now()) - s, a: a && a.steps }); return r; }); }
+        catch (e) { window.__marks.push({ c, s, d: Math.round(performance.now()) - s, err: 1 }); throw e; }
+      };
+    }
+  };
   // rAF callbacks timed
   const raf0 = window.requestAnimationFrame;
   window.requestAnimationFrame = function (cb) {

@@ -459,6 +459,11 @@ function radio() {
   burst(2200, 2, 0.06, 0.1, { at: 1.1, bus: radioBus });
 }
 const SCALE = [146.83, 174.61, 196, 220, 261.63, 293.66, 349.23, 392, 440]; // D minor, mostly
+// B-187: a lab drill's footstep clock starts afresh at its start (one start, Reset too), so the same seed and input
+// name the same steps in the same order whatever ran before the drill.
+export function resetFootsteps() {
+  stepT = 0;
+}
 // Footsteps: his own are as loud as their reach (listen at three in the morning and you will hear the rule). Stepped
 // with the game, not with the picture, so the mix is the same with the screen off.
 export function footsteps(dt) {
