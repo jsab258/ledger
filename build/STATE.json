@@ -700,8 +700,8 @@
    "mark": "first, Fable",
    "status": "ready",
    "attempts": 2,
-   "slices": 3,
-   "slices_left": 1,
+   "slices": 1,
+   "slices_left": 3,
    "builder_minutes": 240,
    "need": 6,
    "builder": "fable",
@@ -725,6 +725,12 @@
     "check": "2 oracles twice (B1-O6, the door heard by mix())",
     "commit": "931ab5ce6",
     "what": "build 1e4c0cd96af3 (B1 attempt 1, after slice 4): B1-O1 to O5 pass on both seeds in two full runs; B1-O6 red in three runs (two full, one alone), both seeds: footsteps named and valid, a prompt drawn, but no door row heard by mix() in Doors and prompts. A read taken by hand after the stair-door crossing heard door_creak_house at -19.6 dB for 46 ms only: the creak is cut short at the room change. Ruling: O6 stands. Guard clean, dead rules 0, determinism and numbers lints 0, data validator 0, cover check 0, HANDOFF valid; route, regression, audits and check 8 not run. Failure note on stage-1-wip/B1 with build/diag/B1-a1-doors-stair-hall.jpg."
+   },
+   "slices_given_back": {
+    "at": "2026-12-16",
+    "n": 2,
+    "by": "advisor",
+    "why": "hb-20261216-0144-build and hb-20261216-0343-build were held on the Saltline page read before any builder started (build.md step 3, narrowed)"
    }
   },
   {
