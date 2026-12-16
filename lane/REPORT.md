@@ -18,15 +18,15 @@ No source, data or driver changes in slice 3.
 - build/HANDOFF.json: slice 3 hand-off (status ready to verify; O6 judged half owed to the fresh reviewer).
 - lane/REPORT.md, lane/HANDOFF.md, lane/TASKS.md: slice 3 records.
 
-## git diff --stat lane-base/look-b1...HEAD
+## git diff --stat lane-base/look-b1...HEAD (origin/lane-base/look-b1...HEAD)
 ```
  build/DECISIONS.md                      |   4 +
  build/HANDOFF.json                      | 190 ++++++++----------
  data/labs.json                          | 346 ++++++++++++++++++++++++++++++--
- lane/HANDOFF.md                         |  19 ++
- lane/REPORT.md                          |  37 ++++
+ lane/HANDOFF.md                         |  23 +++
+ lane/REPORT.md                          |  40 ++++
  lane/STATE.json                         |  71 +++++++
- lane/TASKS.md                           |  10 +
+ lane/TASKS.md                           |   8 +
  src/audio.js                            |   2 +-
  src/labs.js                             |  41 +++-
  src/main.js                             |  26 ++-
@@ -36,5 +36,5 @@ No source, data or driver changes in slice 3.
  test/drivers/lab-stealth/lib.mjs        |  48 +++++
  test/drivers/lab-stealth/lightdark.mjs  |  19 ++
  test/drivers/lab-stealth/noisyfloor.mjs |  23 +++
- 16 files changed, 961 insertions(+), 140 deletions(-)
+ 16 files changed, 968 insertions(+), 138 deletions(-)
 ```
