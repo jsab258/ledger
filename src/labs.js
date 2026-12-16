@@ -104,7 +104,7 @@ export function labStep(run, t, cam, dt, wetness) {
   if (run.done) return run;
   const g = run.goals[run.goalIndex];
   let ok = false;
-  if (!g) { run.done = true; return run; }
+  if (!g) { if (run.goals.length) run.done = true; return run; }
   if (g.kind === 'walk') {
     if (t.v > 0.2) { g.t += dt; if (g.t >= g.seconds) ok = true; }
   } else if (g.kind === 'step') {

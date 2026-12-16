@@ -20697,6 +20697,9 @@
       },
       "feel_rows": {
        "type": "array"
+      },
+      "yard": {
+       "type": "object"
       }
      }
     },

@@ -41,22 +41,22 @@
   "buttons": [
    {
     "index": 0,
-    "glyph": "\u2715",
+    "glyph": "✕",
     "name": "Cross"
    },
    {
     "index": 1,
-    "glyph": "\u25cb",
+    "glyph": "○",
     "name": "Circle"
    },
    {
     "index": 2,
-    "glyph": "\u25a1",
+    "glyph": "□",
     "name": "Square"
    },
    {
     "index": 3,
-    "glyph": "\u25b3",
+    "glyph": "△",
     "name": "Triangle"
    },
    {
@@ -101,22 +101,22 @@
    },
    {
     "index": 12,
-    "glyph": "\u25b2",
+    "glyph": "▲",
     "name": "D-pad up"
    },
    {
     "index": 13,
-    "glyph": "\u25bc",
+    "glyph": "▼",
     "name": "D-pad down"
    },
    {
     "index": 14,
-    "glyph": "\u25c0",
+    "glyph": "◀",
     "name": "D-pad left"
    },
    {
     "index": 15,
-    "glyph": "\u25b6",
+    "glyph": "▶",
     "name": "D-pad right"
    }
   ],
@@ -520,18 +520,28 @@
   "name": "Driving yard",
   "src": "6.11.1; B2 (1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the driving study's car as the game's one cab in the Labs' Driving yard",
   "start": {
-   "x": 42.0,
-   "y": -50.0,
-   "ang": 1.5708,
+   "x": 23.0,
+   "y": 42.0,
+   "ang": 0.0,
    "hour": 12,
    "wet": 0,
    "kind": "dry",
-   "src": "builder's first value: open level ground south of the Hook's harbour, heading east; 80 m clear ahead and 40 m each side of the map's buildings and posts (B2 O1's owed open ground), 12:00 dry"
+   "src": "builder's first value (B-192): the Driving yard's open hardstanding on empty land north-west of the Hook (data/labs.json drive_yard.yard), heading north; 80 m clear ahead (to y 122) and 40 m each side (x -17 to 63), no plot, lamp, bollard, prop or water; 12:00 dry"
   },
   "goals": [],
   "done": "complete",
   "feel_rows": [
    "cam.cab_view_across_at_rest_degrees"
-  ]
+  ],
+  "yard": {
+   "x0": -20.0,
+   "y0": 26.0,
+   "x1": 75.0,
+   "y1": 122.0,
+   "level": 0.01,
+   "under": -0.06,
+   "blend_m": 26.0,
+   "src": "builder's first values (B-192): the Driving yard's open hardstanding, level at the street's own height (0.01 m) on the map's empty land north-west of the Hook; 95 m by 96 m so the cab's 80 m ahead and 40 m each side is clear; under is where the drawn land is eased beneath it, blend_m the distance over which the land returns to its own height"
+  }
  }
 }

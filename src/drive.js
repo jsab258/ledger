@@ -3,6 +3,7 @@
 import { G, hour } from './state.js';
 import { hyp, clamp, rnd, pick, chance, angDiff } from './util.js';
 import { blocked, ROUTES, BUS_STOPS, POSTS, whatBlocks , ROADS } from './map.js';
+import { labBlocked, LAB_POSTS } from './game/mapwalk.js';
 import { act } from './events.js';
 import { sub, tomName } from './ui.js';
 import { AT_ONCE, atOnce } from './talk_lines.js';
@@ -116,8 +117,12 @@ export function makeSpareBodies() {
   return made;
 }
 // round 6: a lamp post (the column, not a wall bracket) stands in the way of the cab
+// B2: in the Driving yard (lab.drive) the cab's world is map.json's own frame: the map's plots, water and things.
+const inLabDrive = () => !!(G.lab && G.lab.drive);
+const blockedAt = (x, z, r) => (inLabDrive() ? labBlocked(x, z, r) : blocked(x, z, r));
+const postsNow = () => (inLabDrive() ? LAB_POSTS : POSTS);
 const postAt = (x, z, r) => {
-  for (const l of POSTS) if (hyp(x, z, l.x, l.z) < r + DRIVING.lampPostRadiusMetres) return true;
+  for (const l of postsNow()) if (hyp(x, z, l.x, l.z) < r + DRIVING.lampPostRadiusMetres) return true;
   return false;
 };
 // the car, van or bus standing at this spot, if one is (round 6: split out of solidAt so a crash can name it)
@@ -138,7 +143,7 @@ function trafficAt(x, z, r, self, parkedOnly) {
   return null;
 }
 function solidAt(x, z, r, self, parkedOnly) {
-  if (blocked(x, z, r)) return true;
+  if (blockedAt(x, z, r)) return true;
   if (postAt(x, z, r)) return true;
   return !!trafficAt(x, z, r, self, parkedOnly);
 }
@@ -423,7 +428,7 @@ export function stepCar(dt, inp) {
         out = Math.max(N_MAX_ARG_0, DRIVING.cabHalfWidthMetres + N_CAB_HALF_WIDTH_METRES_0P45 - Math.abs(pl));
       const px = P.x + fz * side * out,
         pz = P.z - fx * side * out;
-      if (!blocked(px, pz)) {
+      if (!blockedAt(px, pz)) {
         P.x = px;
         P.z = pz;
       }
@@ -440,7 +445,7 @@ export function stepCar(dt, inp) {
 function deepIn(c) {
   const fx = Math.sin(c.ang),
     fz = Math.cos(c.ang);
-  for (const k of AXLES) if (blocked(c.x + fx * k, c.z + fz * k, N_BLOCKED_ARG_2)) return true;
+  for (const k of AXLES) if (blockedAt(c.x + fx * k, c.z + fz * k, N_BLOCKED_ARG_2)) return true;
   return false;
 }
 export function nearCar(d = DRIVING.nearTheCabWithinMetres) {
@@ -461,7 +466,7 @@ const carDepth = (v, x, z, rad) => {
   );
 };
 export function footSolid(x, z, ox, oz, rad) {
-  for (const l of POSTS) {
+  for (const l of postsNow()) {
     const d = hyp(x, z, l.x, l.z);
     if (d < rad + DRIVING.lampPostRadiusMetres && d < hyp(ox, oz, l.x, l.z)) return true;
   }
@@ -474,8 +479,8 @@ export function footSolid(x, z, ox, oz, rad) {
 }
 // is this spot clear ground for a man: not in the map's solids, a post or a car
 export function footClear(x, z, rad) {
-  if (blocked(x, z, rad)) return false;
-  for (const l of POSTS) if (hyp(x, z, l.x, l.z) < rad + DRIVING.lampPostRadiusMetres) return false;
+  if (blockedAt(x, z, rad)) return false;
+  for (const l of postsNow()) if (hyp(x, z, l.x, l.z) < rad + DRIVING.lampPostRadiusMetres) return false;
   for (const v of S.traffic) if (v.car.g.visible && carDepth(v, x, z, rad) > 0) return false;
   return true;
 }

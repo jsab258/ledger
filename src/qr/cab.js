@@ -7,6 +7,7 @@
 import { G } from '../state.js';
 import { RULES } from '../rules.js';
 import { BLD, WALLS, PROPS, POSTS } from '../map.js';
+import { LAB_SOLIDS, LAB_POSTS } from '../game/mapwalk.js';
 import { Vehicle } from './vehicle.js';
 import { defaultParams } from './params.js';
 import { boxBox, boxCircle, resolve, M, HIT, CarProxy } from './collide.js';
@@ -109,7 +110,9 @@ function collide(dt, traffic) {
   let b = px.sync();
   px.yc = 0.46;
   const reb = (k) => (CAB.crushV > 2 ? REST[k] * CAB.crushV : 0);
-  for (const s of SOLID) {
+  // B2: in the Driving yard the cab drives in map.json's frame, against the map's own plots, water edge and things
+  const lab = !!(G.lab && G.lab.drive);
+  for (const s of lab ? LAB_SOLIDS : SOLID) {
     if (s.x1 < b.x - 2.6 || s.x0 > b.x + 2.6 || s.z1 < b.z - 2.6 || s.z0 > b.z + 2.6) continue;
     sbox.x = s.cx;
     sbox.z = s.cz;
@@ -120,14 +123,14 @@ function collide(dt, traffic) {
     note('wall');
     b = px.sync();
   }
-  for (const l of POSTS) {
+  for (const l of lab ? LAB_POSTS : POSTS) {
     if (Math.abs(l.x - b.x) > 3 || Math.abs(l.z - b.z) > 3) continue;
     if (!boxCircle(b, l.x, l.z, DRIVING.lampPostRadiusMetres)) continue;
     resolve(px, null, REST.post, FRIC.post, move, null, cap, 0.012, reb('post'));
     note('post');
     b = px.sync();
   }
-  for (const p of PROPS) {
+  for (const p of lab ? [] : PROPS) {
     if (!p.r || Math.abs(p.x - b.x) > 5 || Math.abs(p.z - b.z) > 5) continue;
     let n;
     if (p.w) {
