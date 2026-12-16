@@ -530,7 +530,7 @@ async function boot() {
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.
   hook.everyStepPassTimed = (on) => everyStepPassTimed(on);
-  hook.door = makeDoor({
+  const doorBase = makeDoor({
     G,
     build: BUILD_ID,
     freshTitle,
@@ -565,6 +565,32 @@ async function boot() {
       cutScene: !!ui.inScene || !!ui.shot,
       paused: !!G.paused,
     }),
+  });
+  // B2 door check (B2 Finish; harness/door-contract.schema.json tickArgs and tickAnswer; src/door.js is guarded for the
+  // builder through harness/tests, so the contract's two refusals stand here on the installed door): a frames call
+  // that also carries steps is refused and runs nothing; a frames call whose untilSteps is already met runs no step,
+  // banks nothing and is refused (a frames answer must report at least one frame).
+  let doorSteps = 0;
+  const doorTick = doorBase.tick;
+  hook.door = Object.freeze({
+    ...doorBase,
+    async launch(a = {}) {
+      const r = await doorBase.launch(a);
+      if (r && r.ok === true) doorSteps = 0;
+      return r;
+    },
+    async tick(a = {}) {
+      if (Number.isInteger(a.frames) && a.frames >= 1) {
+        if (a.steps !== undefined) return { ok: false, error: 'a frames call may not also carry steps' };
+        if (Number.isInteger(a.untilSteps) && doorSteps >= a.untilSteps) return { ok: false, error: 'untilSteps is already met: no frame is shown and nothing is banked' };
+        const r = await doorTick(a);
+        if (r && r.ok === true && Number.isInteger(r.steps)) doorSteps = r.steps;
+        return r;
+      }
+      const r = await doorTick(a);
+      if (r && r.ok === true && Number.isInteger(a.steps)) doorSteps += a.steps;
+      return r;
+    },
   });
 }
 // Round 6 (ER-SAVE-02, ER-CORE-03): no choice that cannot be undone is one press from Carry on. The first press

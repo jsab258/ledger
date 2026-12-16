@@ -534,7 +534,11 @@ function cabMats() {
   return CAB_MATS;
 }
 // The cab in its own group at the origin: local x forward (nose), y up, z minus left, the wheels on y = 0.
-export function buildCab({ colour = '#e9e5d4', plate = 'E412 TKL' } = {}) {
+export function buildCab(o = {}) {
+  // the firm's first cab from data/vehicles.json (make, colour, plate, roof sign: the one home of each fact)
+  const fleet = VEH.firm_fleet || {}, first = (fleet.cars || []).find((c) => c.id === 'firm_car_one') || (fleet.cars || [])[0] || {};
+  const col = (VEH.colours || []).find((c) => c.id === first.colour);
+  const colour = o.colour || (col && col.hex) || '#e9e9e4', plate = o.plate || first.plate || 'E412 TKL', signText = o.sign || (fleet.roof_sign && fleet.roof_sign.text) || "MICKEY'S CARS";
   const M = cabMats(), S = rule('car_family_saloon'), k = S.halfW / 0.82, B = new Dresser();
   const look = { paint: hex(colour) }, base = topAt(S, -0.15) + 0.015, signY = [1.0, 0.84, 0.16];
   B.at(0, 0, 0, 0, () =>
@@ -557,7 +561,7 @@ export function buildCab({ colour = '#e9e5d4', plate = 'E412 TKL' } = {}) {
     if (name === 'glass') mesh.renderOrder = 2;
     group.add(mesh);
   }
-  const faceMat = new THREE.MeshBasicMaterial({ map: textTex(["MICKEY'S CARS"], { w: 256, h: 64, bg: '#e8d24a', fg: '#14182a', font: 'slab' }) });
+  const faceMat = new THREE.MeshBasicMaterial({ map: textTex([signText], { w: 256, h: 64, bg: '#e8d24a', fg: '#14182a', font: 'slab' }) });
   for (const s of [1, -1]) {
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.56 * k, 0.13), faceMat);
     pl.position.set(-0.15 + s * 0.092, base + 0.075, 0);

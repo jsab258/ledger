@@ -342,7 +342,7 @@ export function syncActors(dt, camera) {
   // B2: the cab at its place in the map's frame, drawn by the study's car code (parkedcars.js buildCab)
   if (labDrive) {
     if (!S.yardCab) {
-      S.yardCab = buildCab({ colour: '#e9e5d4', plate: 'E412 TKL' });
+      S.yardCab = buildCab();
       if (mapTown.root) { mapTown.root.add(S.yardCab); S.yardCabUnder = 'root'; }
       else if (S.scene) { S.scene.add(S.yardCab); S.yardCabUnder = 'scene'; }
     }
