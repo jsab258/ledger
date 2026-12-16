@@ -99,11 +99,23 @@ def _ts(x):
     return datetime.datetime.fromisoformat(x)
 
 
+def reading_files(rows_dir):
+    """The reading rows under rows_dir, at any depth (the build's ArtifactData query writes them under reports/;
+    16 Dec 2026: the page said "No reading from your PC" because only the top level was searched)."""
+    return glob.glob(os.path.join(rows_dir or "", "**", "*reading*.json"), recursive=True)
+
+
+def row_of(f):
+    """A row's fields, whether saved bare or as the database document ({"data": {...}})."""
+    d = json.load(open(f, encoding="utf-8"))
+    return d.get("data") if isinstance(d.get("data"), dict) else d
+
+
 def readings_from(rows_dir):
     """The PC's reading rows ("Allowance: 71% at 08:14"), as (time, percent), oldest first."""
     out = []
-    for f in glob.glob(os.path.join(rows_dir, "*reading*.json")):
-        d = json.load(open(f, encoding="utf-8"))
+    for f in reading_files(rows_dir):
+        d = row_of(f)
         m = re.search(r"Allowance: (\d+)%", d.get("text", ""))
         if m and d.get("at"):
             out.append((_ts(d["at"]), int(m.group(1))))
@@ -182,8 +194,8 @@ def allowance_text(st, rows_dir, now, waiting):
     """The allowance line from the newest PC reading and the flash block's dollars since the reset."""
     rd = readings_from(rows_dir) if rows_dir else []
     fable = []
-    for f in glob.glob(os.path.join(rows_dir or "", "*reading*.json")):
-        d = json.load(open(f, encoding="utf-8"))
+    for f in reading_files(rows_dir):
+        d = row_of(f)
         m = re.search(r"Fable: (\d+)%", d.get("text", ""))
         if m and d.get("at"):
             fable.append((_ts(d["at"]), int(m.group(1))))
@@ -220,11 +232,12 @@ def auto_text(st, tr, rows_dir=None):
         len(green), len(steps), tr.get("done"), last.get("step", "-"), title.get(last.get("step"), ""), when or "-")
     cur = next((x for x in steps if x.get("status") in WORDS), None)
     if cur:
-        ab = (cur.get("attempt_builder") or {}).get("builder")
+        abd = cur.get("attempt_builder") or {}
+        ab = abd.get("builder") if int(abd.get("attempt") or 0) == int(cur.get("attempts") or 1) else None  # never the last try's builder for a new try
         tr["now"] = "%s, %s: %s (try %s%s, %s building sessions so far)." % (cur["id"], cur.get("title", ""), WORDS[cur["status"]],
                      cur.get("attempts") or 1, (" on " + {"fable": "Fable", "opus": "Opus", "flash": "Flash"}.get(ab, ab)) if ab else "",
                      cur.get("slices") or 0)
-    after = [x for x in steps if x.get("status") not in ("green",) and x is not cur][:3]
+    after = [x for x in steps if x.get("status") not in ("green", "set aside") and not x.get("held_for") and x is not cur][:3]
     if after:
         tr["next"] = "Then " + ", ".join("%s %s" % (x["id"], x.get("title", "")) for x in after) + ". Your first test: the labs page after B9."
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
