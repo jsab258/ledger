@@ -698,7 +698,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "green",
    "attempts": 3,
    "slices": 2,
    "slices_left": 2,
@@ -740,6 +740,16 @@
     "restore_commit": "66378c668",
     "attempt2_last": "de89566be",
     "oracles_amended": "none (A5-O1, O2, O4 checked against A5 Finish, S01 Must happen, 6.1.1 and VERB-BOOK the pick, and kept; B1-O6 stands as ruled)"
+   },
+   "verified": {
+    "at": "2026-12-16T16:20+01:00",
+    "by": "hb-20261216-1544-verify",
+    "attempt": 3,
+    "result": "green",
+    "checks": "begun by hb-20261216-1243-verify and carried by hb-20261216-1351-verify, finished here with the game code unmoved (build 7c8d34a92e7c, the builder's; branch e86d51dbd merged with stage-1-build 466bfb1df, whose only change since 193f97716 is build/STATE.json). 1 read-only guard clean but the earlier verifiers' own diag pictures; append-only logs; hand-off valid. 2 B1-O1 to O6 twice on both seeds with the same record. 3 second route by pick (R on 1990, P on 20261207), O1 to O6 pass. 4 A2 to A6 pass, C5b machine oracles O1, O4, O5 pass; A1 O1 and O3 to O9 pass, and A1-O2 re-run alone here: pass, p999 3.5 and 3.6 ms, town worst 1.7 and 1.6 ms. 5 monitors over 6,000 ticks of New game walking, both seeds, on the B1 build and on the head build (5f6a5d317194) side by side: the same nine kinds with the same counts on both, none new against the head, page errors 0; door outputs valid (36,040 lines); lints and validator clean. 6 B-175 to B-189 accepted (audit line 16 Dec 16:20). 7 seven rows homed in src/labs.js, hand-off valid.",
+    "build": "7c8d34a92e7c",
+    "merged_from": "stage-1-wip/B1 at e86d51dbd, brought up to date with stage-1-build, one merge commit",
+    "carried": "B-189: the 3.0 s door creak is a stand-in, judged by ear when the recorded door files come; the tick budget monitor kind reads over 4 ms when two browsers share the machine (alone it passes); no save to pin (a lab leaves none)"
    }
   },
   {
@@ -4326,6 +4336,13 @@
    "by": "hb-20261215-1116-verify",
    "share": 1.7,
    "note": "first green, attempt 3, built on Claude Fable 5.2, three slices on attempt 3"
+  },
+  {
+   "step": "B1",
+   "at": "2026-12-16T16:20+01:00",
+   "by": "hb-20261216-1544-verify",
+   "share": 1.7,
+   "note": "first green, attempt 3, built on Claude Opus 5.5, two slices on attempt 3"
   }
  ],
  "side_list": [],
@@ -4583,36 +4600,8 @@
   }
  ],
  "in_hand": {
-  "step": "B1",
-  "check": "verification of attempt 3 (status ready)",
-  "by": "hb-20261216-1243-verify, continued by hb-20261216-1351-verify",
-  "at": "2026-12-16T14:52+01:00",
-  "commits": {
-   "wip": "e86d51dbdffc",
-   "build": "193f9771694e",
-   "merge_base": "7f7e1787654f64f8c7162a36adf29214cff71923",
-   "up_to_date_merge_local": "5e11f0a0ad70 (not pushed; remake it: merge origin/stage-1-build into stage-1-wip/B1)",
-   "dist_build": "7c8d34a92e7c"
-  },
-  "seeds": [
-   1990,
-   20261207
-  ],
-  "done": {
-   "1_guards": "clean (readonly_guard from the trusted copy, base the merge-base 7f7e17876, head origin/stage-1-wip/B1: the two guarded paths are build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg, added only by the verifiers' failure-note commits 931ab5ce6 and 06a46d77f, not by the builder; HANDOFF.json's two faults name the same verifier pictures, no builder change, so they fail nothing; DECISIONS.md and PROGRESS.md only added to against the merge-base (from the restore commit 66378c668 the guard sees the advisor's lines moved by the append-log merge, same text); no file over 500 KB; no image outside build/diag/)",
-   "2_oracles_twice": "pass: B1-O1 to O6 all pass on both seeds in two full runs (21.5 and 22.6 minutes) on the branch merged with stage-1-build 193f97716 (build 7c8d34a92e7c, the builder's B-189 build); records identical on every stepped-clock field; the only differences are the real-time mix() sampler's sound lists (5 drill entries) and the note's stored date",
-   "3_route": "pass: --route pick (24.4 minutes), seed 1990 route R (a reload inside each drill: windows from the drills' own plays, e.g. Pace mark 27 to 412, replay 193), seed 20261207 route P (pad, untold); B1-O1 to O6 all pass",
-   "static": "dead rules 0; determinism lint 0 in 122 files; numbers lint 0 in 118 files; data validator 0 failures in 292 files (0 of 9800 records without src); cover check 0 failures; HANDOFF.json VALID (slice, B1, attempt 3); B1's seven rows homed in src/labs.js's Builds line",
-   "6_audits_draft": "B-188 accepted (carries RECOVERY/B1.md changes 1 and 2: the person first on the use key, doors by the pick drawn as a data-door panel; B-184 parts 1 and 3 withdrawn). B-189 accepted with a note: the 3.0 s door creak is a stand-in kept so B1-O6 passes under load; judged by ear when the PC's door files come (RECOVERY change 3 asked to prefer a real length, not required). B-175 to B-187 as drafted by hb-20261216-0743-verify.",
-   "8": "nothing to compare (QR-WALK and FEEL-NUMBERS have no floor)",
-   "4_regression": "A2 O1 to O3 pass; A3 O1 to O4 pass; A4 O1 to O4 pass (S01 from New game); A5 O1 to O4 pass on both seeds (the one attempt 2 failed); A6 O1 to O5 pass; C5b's machine oracles O1, O4, O5 pass (O2 and O3 are its judged halves, red only for the absent verdicts record C5B_VERDICTS; B1 changes neither the street picture nor its cars); A1 O1 and O3 to O9 pass, A1-O2 (tick budget, a timing oracle) failed once in a run made while two other test browsers shared this four-core machine: it must be re-run alone before it can fail the step, and if it fails again, run on stage-1-build's head build 5f6a5d317194 the same way (a failure that shows on the head is not B1's)"
-  },
-  "left": [
-   "4: re-run A1-O2 alone on the B1 build (node test/oracles/A1/run.mjs DIST --ready-start /home/claude/ready-start --only O2), no other browser running; on a second fail, the same on the head build",
-   "5 runtime monitors (harness/monitors/run_base.mjs on the B1 build and on the head build, 6,000 ticks, no kind new against the head), door outputs, position guard",
-   "6 audits as drafted (B-188 accepted; B-189 accepted with the by-ear note; B-175 to B-187 as hb-20261216-0743-verify drafted)",
-   "then green (merge as one commit 'B1 green', saves, frozen drivers, codebase map, COVERAGE-1.csv, STATE.json) or the failure note"
-  ]
+  "step": null,
+  "note": "B1 green at 16:20 by hb-20261216-1544-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
