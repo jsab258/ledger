@@ -1,0 +1,45 @@
+// Material table: links geometry bucket names to texture sets and shading params.
+
+export const MATERIALS = {
+  // --- structural, direct matches with texture map names
+  concrete_wall: { map: 'concrete_wall', tint: [1.0, 1.0, 1.0] },
+  concrete_floor: { map: 'concrete_floor', tint: [1.0, 1.0, 1.0] },
+  metal_panel: { map: 'metal_panel', tint: [1.0, 1.0, 1.0] },
+  metal_panel_dark: { map: 'metal_panel_dark', tint: [1.0, 1.0, 1.0] },
+  metal_red: { map: 'metal_red', tint: [1.0, 1.0, 1.0] },
+  metal_plate: { map: 'metal_plate', tint: [1.0, 1.0, 1.0] },
+  hazard: { map: 'hazard', tint: [1.0, 1.0, 1.0] },
+  pipe: { map: 'pipe', tint: [1.0, 1.0, 1.0] },
+  rust: { map: 'rust', tint: [1.0, 1.0, 1.0] },
+  grunge: { map: 'grunge', tint: [0.45, 0.46, 0.48], roughMul: 0.9, metalMul: 0.6 },
+
+  // --- tinted props
+  grunge_olive: { map: 'grunge', tint: [0.33, 0.38, 0.22], roughMul: 1.0, metalMul: 0.0, normalStrength: 1.2 },
+  grunge_tan: { map: 'grunge', tint: [0.55, 0.45, 0.31], roughMul: 1.0, metalMul: 0.0, normalStrength: 1.2 },
+  grunge_dark: { map: 'grunge', tint: [0.12, 0.13, 0.15], roughMul: 0.9, metalMul: 0.3 },
+
+  // --- emissive
+  lamp_warm: { map: 'lamp', tint: [1.0, 0.88, 0.7], emissive: [1.0, 0.78, 0.5], emissiveStrength: 10.0, roughMul: 1.0, metalMul: 0.0 },
+  lamp_cool: { map: 'lamp', tint: [0.88, 0.94, 1.0], emissive: [0.72, 0.86, 1.0], emissiveStrength: 9.0, roughMul: 1.0, metalMul: 0.0 },
+  emit_red: { map: 'grunge', tint: [0.9, 0.2, 0.15], emissive: [1.0, 0.07, 0.04], emissiveStrength: 7.0, roughMul: 0.8, metalMul: 0.0 },
+  emit_cyan: { map: 'grunge', tint: [0.25, 0.65, 0.8], emissive: [0.12, 0.72, 1.0], emissiveStrength: 4.2, roughMul: 0.8, metalMul: 0.0 },
+  emit_green: { map: 'grunge', tint: [0.25, 0.8, 0.35], emissive: [0.2, 1.0, 0.38], emissiveStrength: 4.0, roughMul: 0.8, metalMul: 0.0 },
+  emit_orange: { map: 'grunge', tint: [0.9, 0.5, 0.2], emissive: [1.0, 0.45, 0.1], emissiveStrength: 4.5, roughMul: 0.8, metalMul: 0.0 },
+
+  // --- see-through
+  glass: { map: 'grunge', tint: [0.12, 0.18, 0.2], opacity: 0.16, roughMul: 0.08, metalMul: 0.0, normalStrength: 0.2, blend: 'alpha' },
+
+  // --- night sky seen through the skylights
+  sky_night: { map: 'grunge', tint: [0.05, 0.08, 0.15], emissive: [0.1, 0.16, 0.34], emissiveStrength: 1.4, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0 },
+
+  // --- dynamic object colours (enemies, weapon, effects)
+  gun_metal: { map: 'metal_panel_dark', tint: [0.55, 0.57, 0.6], roughMul: 0.8, metalMul: 1.0 },
+  gun_polymer: { map: 'grunge', tint: [0.10, 0.11, 0.12], roughMul: 0.85, metalMul: 0.0 },
+  drone_shell: { map: 'metal_panel_dark', tint: [0.9, 0.92, 0.95], roughMul: 0.8 },
+  drone_dark: { map: 'grunge', tint: [0.09, 0.1, 0.11], roughMul: 0.6, metalMul: 0.4 },
+  drone_eye: { map: 'grunge', tint: [1.0, 0.3, 0.2], emissive: [1.0, 0.12, 0.06], emissiveStrength: 14.0, roughMul: 0.6, metalMul: 0.0 },
+  drone_eye_blue: { map: 'grunge', tint: [0.3, 0.7, 1.0], emissive: [0.25, 0.7, 1.0], emissiveStrength: 14.0, roughMul: 0.6, metalMul: 0.0 },
+  tracer: { map: 'grunge', tint: [1.0, 0.8, 0.5], emissive: [1.0, 0.7, 0.3], emissiveStrength: 18.0, roughMul: 1.0, metalMul: 0.0 },
+  flash: { map: 'grunge', tint: [1.0, 0.85, 0.6], emissive: [1.0, 0.75, 0.4], emissiveStrength: 22.0, roughMul: 1.0, metalMul: 0.0 },
+  decal_hole: { map: 'grunge', tint: [0.02, 0.02, 0.02], roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, decal: true },
+};
