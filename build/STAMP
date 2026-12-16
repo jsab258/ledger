@@ -3,6 +3,6 @@
  "role": "advisor",
  "step": "B1-salt-fix",
  "claimed": "2026-12-16T06:32:40+00:00",
- "refreshed": "2026-12-16T06:32:40+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-16T06:32:46+00:00",
+ "state": "stopped"
 }
