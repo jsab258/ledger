@@ -413,9 +413,11 @@ export function stopRingFight() {
 export function ringStep(dt) {
   const st = S;
   if (!st || !st.active) return false;
-  if (st.done) return true;
   step(st, dt, st, true);
-  if (st.done) st.cue = st.end === 'won' ? 'complete' : 'Beaten.';
+  if (st.done && !st.cued) {
+    st.cued = true;
+    st.cue = st.end === 'won' ? 'complete' : 'Beaten.';
+  }
   return true;
 }
 
@@ -440,7 +442,7 @@ export function ringMouse(phase, button) {
 
 function ringPress(action) {
   const st = S;
-  if (!st || !st.active || st.done) return;
+  if (!st || !st.active) return;
   const f = frank(st);
   st.emit('input', { actor: 'player', action }, st.t);
   if (f.state !== 'fresh' && f.state !== 'hurt') return;
