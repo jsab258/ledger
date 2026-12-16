@@ -529,7 +529,7 @@
    "src": "builder's first value: open level ground south of the Hook's harbour, heading east; 80 m clear ahead and 40 m each side of the map's buildings and posts (B2 O1's owed open ground), 12:00 dry"
   },
   "goals": [],
-  "done": "Driving yard",
+  "done": "complete",
   "feel_rows": [
    "cam.cab_view_across_at_rest_degrees"
   ]

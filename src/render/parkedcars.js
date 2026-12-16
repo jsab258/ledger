@@ -540,7 +540,7 @@ export function buildCab({ colour = '#e9e5d4', plate = 'E412 TKL' } = {}) {
   B.at(0, 0, 0, 0, () =>
     B.piece(() => {
       carBody(B, 'family_saloon', look);
-      B.box('sign', -0.24, -0.06, -0.29, 0.29, base, base + 0.15, signY);
+      B.box('sign', -0.24, -0.29, base, -0.06, 0.29, base + 0.15, signY);
     }),
   );
   const group = new THREE.Group();
