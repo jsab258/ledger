@@ -46,5 +46,22 @@ Final build 6893da502a9f (rebuilt from this tree with `node build.mjs --out /hom
 
 ## git diff --stat lane-base/look-b1...HEAD (origin/lane-base/look-b1...HEAD)
 ```
-PLACEHOLDER_STAT
+ build/DECISIONS.md                      |   6 +
+ build/HANDOFF.json                      | 211 ++++++++++++++++---------------
+ data/labs.json                          | 215 +++++++++++++++++++++++++++++++-
+ lane/CRITIQUE.md                        |  30 +++++
+ lane/HANDOFF.md                         |  23 ++++
+ lane/REPORT.md                          |  50 ++++++++
+ lane/STATE.json                         |  88 +++++++++++++
+ lane/TASKS.md                           |   9 ++
+ src/audio.js                            |   2 +-
+ src/labs.js                             |  41 ++++--
+ src/main.js                             |  27 +++-
+ src/render/effects.js                   |   2 +-
+ src/render/look.js                      |   3 +
+ src/stealth.js                          | 199 +++++++++++++++++++++++++++++
+ test/drivers/lab-stealth/lib.mjs        |  48 +++++++
+ test/drivers/lab-stealth/lightdark.mjs  |  19 +++
+ test/drivers/lab-stealth/noisyfloor.mjs |  23 ++++
+ 17 files changed, 878 insertions(+), 118 deletions(-)
 ```
