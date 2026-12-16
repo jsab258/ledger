@@ -2,7 +2,19 @@
  "id": "SC6",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261216-0245",
+   "slice": 1,
+   "exit": "still running at the end",
+   "minutes": 238.3,
+   "dollars": 2.7099,
+   "tokens": "not reported",
+   "window": null,
+   "status": "continue",
+   "note": "no lane/HANDOFF.md"
+  }
+ ],
  "minutes": 238.3,
  "dollars": 2.7099
 }
