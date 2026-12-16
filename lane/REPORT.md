@@ -64,37 +64,41 @@
 
 ## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
 ```
-build/DECISIONS.md                                 |    5 +
- build/HANDOFF.json                                 |  202 +-
- build/PROGRESS.md                                  |    2 +
- data/labs.json                                     |  303 +-
- lane/HANDOFF.md                                    |    3 +
- lane/REPORT.md                                     |   76 +
- lane/STATE.json                                    |   56 +
- lane/TASKS.md                                      |    9 +
- lane/sub-B4/out-1990.json                          | 5541 ++++++++++++++++++++
- lane/sub-B4/out-20261207.json                      | 5541 ++++++++++++++++++++
- lane/sub-B4/out-P-1990.json                        |   26 +
- lane/sub-B4/out-P-20261207.json                    |   26 +
- lane/sub-B4/out-R-1990.json                        |   26 +
- lane/sub-B4/out-R-20261207.json                    |   26 +
- lane/sub-B4/out-fix-1990.json                      | 3498 ++++++++++++
- lane/sub-B4/out-fix-20261207.json                  | 3499 ++++++++++++
- lane/sub-B4/out2-1990.json                         | 5541 ++++++++++++++++++++
- lane/sub-B4/out2-20261207.json                     | 5541 ++++++++++++++++++++
- production/lane/openings/B4/OPENING.md             |   73 +
- .../lane/openings/B4/test/oracles/B4/README.md     |  141 +
- .../lane/openings/B4/test/oracles/B4/b4lib.mjs     |  461 ++
- .../lane/openings/B4/test/oracles/B4/run.mjs       |  111 +
- src/audio.js                                       |   28 +
- src/door.js                                        |   14 +
- src/fightcore.js                                   |  519 ++
- src/labs.js                                        |   15 +-
- src/main.js                                        |   22 +-
- src/player.js                                      |    5 +
- test/drivers/lab-fight/behind.mjs                  |   13 +
- test/drivers/lab-fight/ladder.mjs                  |   27 +
- test/drivers/lab-fight/lib.mjs                     |   39 +
- test/drivers/lab-fight/one.mjs                     |    5 +
- 32 files changed, 31246 insertions(+), 148 deletions(-)
+build/DECISIONS.md                |    5 +
+ build/HANDOFF.json                |  210 +-
+ build/PROGRESS.md                 |    3 +
+ data/labs.json                    |  303 +-
+ lane/HANDOFF.md                   |    7 +
+ lane/REPORT.md                    |  100 +
+ lane/STATE.json                   |   56 +
+ lane/TASKS.md                     |    9 +
+ lane/sub-B4/out-1990.json         | 5541 ++++++++++++++++++++++++++++++++++++
+ lane/sub-B4/out-20261207.json     | 5541 ++++++++++++++++++++++++++++++++++++
+ lane/sub-B4/out-P-1990.json       |   26 +
+ lane/sub-B4/out-P-20261207.json   |   26 +
+ lane/sub-B4/out-R-1990.json       |   26 +
+ lane/sub-B4/out-R-20261207.json   |   26 +
+ lane/sub-B4/out-fix-1990.json     | 3498 +++++++++++++++++++++++
+ lane/sub-B4/out-fix-20261207.json | 3499 +++++++++++++++++++++++
+ lane/sub-B4/out2-1990.json        | 5541 ++++++++++++++++++++++++++++++++++++
+ lane/sub-B4/out2-20261207.json    | 5541 ++++++++++++++++++++++++++++++++++++
+ lane/sub-B4/out3-P-1990.json      |   26 +
+ lane/sub-B4/out3-P-20261207.json  |   26 +
+ lane/sub-B4/out3-R-1990.json      |   26 +
+ lane/sub-B4/out3-R-20261207.json  |   26 +
+ lane/sub-B4/out3p1-1990.json      | 5542 +++++++++++++++++++++++++++++++++++++
+ lane/sub-B4/out3p1-20261207.json  | 5542 +++++++++++++++++++++++++++++++++++++
+ lane/sub-B4/out3p2-1990.json      | 5542 +++++++++++++++++++++++++++++++++++++
+ lane/sub-B4/out3p2-20261207.json  | 5541 ++++++++++++++++++++++++++++++++++++
+ src/audio.js                      |   28 +
+ src/door.js                       |   14 +
+ src/fightcore.js                  |  519 ++++
+ src/labs.js                       |   15 +-
+ src/main.js                       |   22 +-
+ src/player.js                     |    5 +
+ test/drivers/lab-fight/behind.mjs |   13 +
+ test/drivers/lab-fight/ladder.mjs |   27 +
+ test/drivers/lab-fight/lib.mjs    |   39 +
+ test/drivers/lab-fight/one.mjs    |    5 +
+ 36 files changed, 52766 insertions(+), 150 deletions(-)
 ```
