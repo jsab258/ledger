@@ -19,6 +19,7 @@
 import { THREE, textTex, canvas, tex } from './core.js';
 import { Dresser, hex, clamp, lerp } from './dressbuilder.js';
 import { listCar } from './towncars.js';
+import { num } from '../game/data.js';
 import DRESS from '../../data/street-dress.json' with { type: 'json' };
 import VEH_TEXT from '../../data/vehicles.json' with { type: 'text' };
 
@@ -515,6 +516,68 @@ function carBody(B, kind, look, lean = 0) {
     B.bar('trim', G([cx, cy, cz]), G([cx, cy - 0.1, cz + 0.26]), 0.04, 0.04, DARK);
     B.bar('trim', G([cx - 0.17, cy, cz]), G([cx + 0.17, cy, cz]), 0.03, 0.02, DARK);
   }
+}
+
+// B2: the firm's cab, the game's one cab (INV-26; 4.6.1), built by the same carBody as every parked car (one car
+// code), with the firm's roof sign (data/vehicles.json firm_fleet.roof_sign: MICKEY'S CARS, no roof light) and plate.
+let CAB_MATS = null;
+function cabMats() {
+  if (CAB_MATS) return CAB_MATS;
+  const std = (r, m) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: r, metalness: m, side: THREE.DoubleSide });
+  CAB_MATS = {
+    paint: new THREE.MeshStandardMaterial({ map: liveryOf('family_saloon', 4), vertexColors: true, roughness: 0.34, metalness: 0.05, side: THREE.DoubleSide }),
+    trim: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
+    wheel: new THREE.MeshLambertMaterial({ map: wheelTex(), side: THREE.DoubleSide }),
+    bright: std(0.35, 0.12),
+    glass: new THREE.MeshStandardMaterial({ color: 0x9fb7c4, transparent: true, opacity: 0.42, roughness: 0.12, metalness: 0.1, depthWrite: false, side: THREE.DoubleSide }),
+    sign: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
+  };
+  return CAB_MATS;
+}
+// B2 (B-194): the driver's seat of the cab buildCab draws, in its own frame: [metres forward of its middle, metres to
+// its right]. Right-hand drive, so the seat is on the car's right, behind the wheel carBody draws there; its home is
+// data/tune.json (car.driver_seat_forward_m and car.driver_seat_right_m, the study's own car), scaled with the
+// class's half width as carBody scales the seats.
+export function cabSeat() {
+  const S = rule('car_family_saloon');
+  return [num('car.driver_seat_forward_m'), num('car.driver_seat_right_m') * (S.halfW / 0.82)];
+}
+// The cab in its own group at the origin: local x forward (nose), y up, z minus left, the wheels on y = 0.
+export function buildCab(o = {}) {
+  // the firm's first cab from data/vehicles.json (make, colour, plate, roof sign: the one home of each fact)
+  const fleet = VEH.firm_fleet || {}, first = (fleet.cars || []).find((c) => c.id === 'firm_car_one') || (fleet.cars || [])[0] || {};
+  const col = (VEH.colours || []).find((c) => c.id === first.colour);
+  const colour = o.colour || (col && col.hex) || '#e9e9e4', plate = o.plate || first.plate || 'E412 TKL', signText = o.sign || (fleet.roof_sign && fleet.roof_sign.text) || "MICKEY'S CARS";
+  const M = cabMats(), S = rule('car_family_saloon'), k = S.halfW / 0.82, B = new Dresser();
+  const look = { paint: hex(colour) }, base = topAt(S, -0.15) + 0.015, signY = [1.0, 0.84, 0.16];
+  B.at(0, 0, 0, 0, () =>
+    B.piece(() => {
+      carBody(B, 'family_saloon', look);
+      B.box('sign', -0.24, -0.29, base, -0.06, 0.29, base + 0.15, signY);
+    }),
+  );
+  const group = new THREE.Group();
+  group.name = 'cab';
+  const mats = Object.assign({}, M, {
+    plateF: new THREE.MeshLambertMaterial({ map: textTex([plate], { w: 256, h: 54, bg: '#e6e4d8', fg: '#101010' }) }),
+    plateR: new THREE.MeshLambertMaterial({ map: textTex([plate], { w: 256, h: 54, bg: '#d9a81c', fg: '#101010' }) }),
+  });
+  for (const [name, geo] of B.geometries()) {
+    const m = mats[name] || mats.trim;
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.name = 'cab ' + name;
+    mesh.castShadow = mesh.receiveShadow = !m.transparent;
+    if (name === 'glass') mesh.renderOrder = 2;
+    group.add(mesh);
+  }
+  const faceMat = new THREE.MeshBasicMaterial({ map: textTex([signText], { w: 256, h: 64, bg: '#e8d24a', fg: '#14182a', font: 'slab' }) });
+  for (const s of [1, -1]) {
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.56 * k, 0.13), faceMat);
+    pl.position.set(-0.15 + s * 0.092, base + 0.075, 0);
+    pl.rotation.y = (s * Math.PI) / 2;
+    group.add(pl);
+  }
+  return group;
 }
 
 // A small hash of what was built (places, colours, which materials), so the model's name changes whenever the car does.

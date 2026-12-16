@@ -11,6 +11,7 @@ import { districtStates } from './game/mapwalk.js';
 import TUNE from '../data/tune.json' with { type: 'json' };
 import FARES from '../data/fares.json' with { type: 'json' };
 import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
+import { cabSnapshot } from './qr/cab.js';
 
 const KEYS = [
   'v',
@@ -59,6 +60,8 @@ export function serialize() {
   if (G.hooks.beforeSave) G.hooks.beforeSave(); // the real town goes into the save as it stands now (game/town.js)
   const o = {};
   for (const k of KEYS) o[k] = G[k];
+  // B2: the cab is carried whole (the study Vehicle's own state beside G.car), so a restore mid-drive is the drive
+  if (o.car && typeof o.car === 'object') o.car = Object.assign({}, o.car, { qr: cabSnapshot() });
   o.minds = {};
   for (const id in G.minds) {
     const m = G.minds[id];

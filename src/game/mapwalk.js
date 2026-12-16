@@ -234,6 +234,24 @@ for (const p of MAP.plots) {
 }
 export const PLATES = MAP.name_plates.map((q) => ({ text: q.text, x: q.x, y: q.y }));
 
+// ---------- B2: the driving lab's solid world in the map's own frame ----------
+// The Driving yard drives in map.json's frame (x east, y north): its solids are every plot's outline box, the map's
+// water (the sea and the Old Basin), the map's edge, and the street's things (lamp columns, bollards, boxes, bins,
+// benches, stops). Pure readers of the same map.json and tune rows the walk uses; the story's own driving keeps its
+// own town in src/map.js.
+export const LAB_SOLIDS = MAP.plots.map((p) => {
+  const b = bbox(p.outline);
+  return { cx: (b.x0 + b.x1) / 2, cz: (b.y0 + b.y1) / 2, hx: (b.x1 - b.x0) / 2, hz: (b.y1 - b.y0) / 2, x0: b.x0, x1: b.x1, z0: b.y0, z1: b.y1 };
+});
+export const LAB_POSTS = THINGS.map((t) => ({ x: t.x, z: t.y }));
+export function labBlocked(x, y, rad = K('walk.lamp_m')) {
+  const fp = MAP.footprint;
+  if (x < fp.x[0] || x > fp.x[1] || y > fp.y[1] || y < MAP.quay_edges[0].pts[0][1]) return true;
+  for (const w of MAP.water) if (inPoly(x, y, w.poly) && !onLanding(x, y)) return true;
+  for (const b of LAB_SOLIDS) if (x > b.x0 - rad && x < b.x1 + rad && y > b.z0 - rad && y < b.z1 + rad) return true;
+  for (const t of THINGS) if (Math.hypot(x - t.x, y - t.y) < t.r + rad) return true;
+  return false;
+}
 // ---------- the walk ----------
 export function blocked(x, y, rad) {
   if (!inZone(x, y)) return true;

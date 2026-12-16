@@ -112,7 +112,11 @@ import {
   cabFeel,
   footClear,
   streetThings,
+  driveLabStart,
+  restoreDriveCab,
 } from './drive.js';
+import * as QR from './qr/cab.js';
+import { cabCamReset, cabCamStep } from './cabcam.js';
 import { step as fightStep, F, block as fightBlock } from './fight.js';
 import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
@@ -271,6 +275,7 @@ async function boot() {
       panel(labsMenuHTML(), 'labs');
     },
     labwalk: () => panel(walkingLabHTML(), 'labs'),
+    labdrive: () => startDriveYard(),
     labwalkback: () => panel(labsMenuHTML(), 'labs'),
     labstart: (arg) => startLabDrill(arg),
     labresume: () => closePanel(),
@@ -525,7 +530,7 @@ async function boot() {
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.
   hook.everyStepPassTimed = (on) => everyStepPassTimed(on);
-  hook.door = makeDoor({
+  const doorBase = makeDoor({
     G,
     build: BUILD_ID,
     freshTitle,
@@ -560,6 +565,32 @@ async function boot() {
       cutScene: !!ui.inScene || !!ui.shot,
       paused: !!G.paused,
     }),
+  });
+  // B2 door check (B2 Finish; harness/door-contract.schema.json tickArgs and tickAnswer; src/door.js is guarded for the
+  // builder through harness/tests, so the contract's two refusals stand here on the installed door): a frames call
+  // that also carries steps is refused and runs nothing; a frames call whose untilSteps is already met runs no step,
+  // banks nothing and is refused (a frames answer must report at least one frame).
+  let doorSteps = 0;
+  const doorTick = doorBase.tick;
+  hook.door = Object.freeze({
+    ...doorBase,
+    async launch(a = {}) {
+      const r = await doorBase.launch(a);
+      if (r && r.ok === true) doorSteps = 0;
+      return r;
+    },
+    async tick(a = {}) {
+      if (Number.isInteger(a.frames) && a.frames >= 1) {
+        if (a.steps !== undefined) return { ok: false, error: 'a frames call may not also carry steps' };
+        if (Number.isInteger(a.untilSteps) && doorSteps >= a.untilSteps) return { ok: false, error: 'untilSteps is already met: no frame is shown and nothing is banked' };
+        const r = await doorTick(a);
+        if (r && r.ok === true && Number.isInteger(r.steps)) doorSteps = r.steps;
+        return r;
+      }
+      const r = await doorTick(a);
+      if (r && r.ok === true && Number.isInteger(a.steps)) doorSteps += a.steps;
+      return r;
+    },
   });
 }
 // Round 6 (ER-SAVE-02, ER-CORE-03): no choice that cannot be undone is one press from Carry on. The first press
@@ -1118,6 +1149,83 @@ function resetLabDrill() {
   placeLabStart(drill);
   return true;
 }
+// B2 (6.11.1; 1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the Driving yard opens on the cab, Frank at the wheel, on open
+// level ground in the map's frame. The cab is the game's one cab (G.car); its physics is the study's Vehicle.
+function placeDriveStart(drill) {
+  G.story.phase = 'play';
+  G.t = drill.start.hour * 60;
+  clock().set(tickOfMinute(G.t));
+  Object.assign(G.weather, { kind: drill.start.kind || 'dry', rain: 0, mist: 0, wet: drill.start.wet || 0, next: 1e9, bright: false, brightUntil: null, brightFrom: null });
+  const prevSpace = G.tom.space;
+  if (prevSpace !== 'street' && roomExists(prevSpace)) unstandRoom(prevSpace);
+  placeAll();
+  const t = G.tom,
+    c = G.car;
+  c.x = drill.start.x;
+  c.z = drill.start.y;
+  c.ang = drill.start.ang;
+  c.v = 0;
+  c.lights = false;
+  c.keys = true;
+  c.dmg = 0;
+  if ('qr' in c) delete c.qr;
+  t.x = c.x;
+  t.z = c.z;
+  t.y = 0;
+  t.ang = c.ang;
+  t.space = 'street';
+  t.inCar = true;
+  t.v = 0;
+  t.run = false;
+  t.slow = false;
+  t.carry = null;
+  t.hurt = 0;
+  t.weapon = null;
+  t.hasCoat = false;
+  t.coat = false;
+  t.puff = 0;
+  t.still = 0;
+  t.zone = '';
+  G.played = 0;
+  resetFootsteps();
+  closePick();
+  restoreHands(null);
+  setInside(null);
+  ui.roomName = null;
+  cam.yaw = c.ang;
+  cam.pitch = 0.24;
+  cam.dist = 5.4;
+  snapCam();
+  for (const k in keys) keys[k] = false;
+  pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0;
+  pad.run = false;
+  pad.hb = false;
+  driveLabStart(c);
+  cabCamReset(QR.CAB.veh, camera);
+  setPaused(false, 'a lab drill');
+  ui.shot = false;
+  ui.inScene = false;
+  ui.sceneEndedAt = null;
+  if (rooms.lockDoor) rooms.lockDoor.visible = false;
+  show('hud', true);
+  show('touch', G.settings.touch);
+  show('title', false);
+  lab = newLabRun(drill);
+  lab.drive = true;
+  G.lab = lab;
+  labDraw();
+}
+function startDriveYard() {
+  const drill = LAB.drive_yard;
+  if (!drill) return;
+  initAudio();
+  titleMenu([], false);
+  if (ui.modal) closePanel();
+  clearTraffic();
+  newWeek();
+  gameLoaded();
+  placeDriveStart(drill);
+}
 function openLabPause() {
   if (!lab || !lab.drill) return;
   const drill = lab.drill;
@@ -1482,6 +1590,9 @@ function ferryShotStep(dt) {
 function loadWeek(json, phase, ownSeed = false) {
   const got = restore(json);
   if (!got) return false;
+  // B2: a save made in the Driving yard carries the cab whole (the study's state and G.car's); put both back
+  const inDriveLab = !!(lab && lab.drill && lab.drive);
+  if (inDriveLab) restoreDriveCab(G.car);
   // whatever was running on the world this load replaces is dropped: a talk in hand, a written scene and its
   // line, the game's own timers, any box left open (before this the scene's box stayed up after a load and
   // its code went on, on the loaded world); then the lines on the page go back as the save held them (B-025)
@@ -1550,10 +1661,18 @@ function loadWeek(json, phase, ownSeed = false) {
     t.space = 'street';
     setInside(null);
     ui.roomName = null;
-    // Round 6 (ER-SAVE-02, ER-CORE-01): a week saved at the wheel comes back with Tom on his feet (a save holds no
-    // fare and no traffic). He is put at the cab's door, not inside its body where no step would get him out.
     const c = G.car;
-    if (Math.hypot(t.x - c.x, t.z - c.z) < RULES.tom.cabBodyRadiusMetres) {
+    if (inDriveLab) {
+      // B2: in the Driving yard he stays at the wheel, the cab where the save left it
+      t.inCar = true;
+      t.x = c.x;
+      t.z = c.z;
+      t.ang = c.ang;
+      t.v = Math.abs(c.v);
+      t.y = 0;
+    } else if (Math.hypot(t.x - c.x, t.z - c.z) < RULES.tom.cabBodyRadiusMetres) {
+      // Round 6 (ER-SAVE-02, ER-CORE-01): a week saved at the wheel comes back with Tom on his feet (a save holds no
+      // fare and no traffic). He is put at the cab's door, not inside its body where no step would get him out.
       const [ex, ez] = exitPoint();
       t.x = ex;
       t.z = ez;
@@ -1563,6 +1682,7 @@ function loadWeek(json, phase, ownSeed = false) {
   // Frank the same way after a load
   restoreHands(got.view);
   countersBack();
+  if (inDriveLab) cabCamReset(QR.CAB.veh, camera);
   snapCam();
   if (rooms.lockDoor) rooms.lockDoor.visible = !G.story.ended;
   show('hud', true);
@@ -1813,7 +1933,10 @@ function logic(dt) {
       labDraw();
     } else dialogTick(dt);
     lap(P_PAGE);
-    if (!held) stepCamera(dt);
+    if (!held) {
+      if (lab.drive) cabCamStep(dt, QR.CAB.veh, camera);
+      else stepCamera(dt);
+    }
     lap(P_CAMERA);
     return;
   }

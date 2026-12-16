@@ -8978,6 +8978,26 @@
    "status": "working"
   },
   {
+   "key": "car.driver_seat_right_m",
+   "value": 0.36,
+   "unit": "m",
+   "group": "car",
+   "src": "production/lane/blueprint/quay-run/source/src/gfx/carmodel.js buildPlayerCar (the study's own car, CAR.md's floor): the front seats at x 0.36 m either side of the centre line and the steering wheel at x -0.36 m, the driver's side ('right-hand drive: the right, x < 0'); CAR.md 'seats and a steering wheel behind it (on the right)'. How far right of the car's centre line the driver sits, in the study's 0.82 m half-width body; src/render/parkedcars.js scales the seats with the class's half width, and so does the cab's seat (B2, B-194)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "car.driver_seat_forward_m",
+   "value": 0.02,
+   "unit": "m",
+   "group": "car",
+   "src": "production/lane/blueprint/quay-run/source/src/gfx/carmodel.js buildPlayerCar: the front seat cushion's middle 0.02 m ahead of the car's middle (z 0.02), the steering wheel ahead of it; where the driver sits along the car (B2, B-194)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
    "key": "dial.gun_from_rung",
    "value": 3,
    "unit": "number",

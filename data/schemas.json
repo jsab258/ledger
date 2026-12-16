@@ -20661,6 +20661,48 @@
       }
      }
     },
+    "drive_yard": {
+     "type": "object",
+     "required": [
+      "id",
+      "name",
+      "lab",
+      "src",
+      "start"
+     ],
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "lab": {
+       "type": "string"
+      },
+      "file": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "src": {
+       "type": "string"
+      },
+      "start": {
+       "type": "object"
+      },
+      "goals": {
+       "type": "array"
+      },
+      "done": {
+       "type": "string"
+      },
+      "feel_rows": {
+       "type": "array"
+      },
+      "yard": {
+       "type": "object"
+      }
+     }
+    },
     "drills": {
      "type": "array",
      "items": {
