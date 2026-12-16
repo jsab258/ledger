@@ -60,4 +60,24 @@ data_validator 0 failures in 292 files (0 of 9877 records without src); determin
 - build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md, lane/TASKS.md: slice 5 records.
 
 ## git diff --stat lane-base/look-b1...HEAD
-DIFFSTAT_PENDING
+```
+ build/DECISIONS.md                      |   8 ++
+ build/HANDOFF.json                      | 205 ++++++++++++++---------------
+ data/labs.json                          | 220 +++++++++++++++++++++++++++++++-
+ lane/CRITIQUE.md                        |  41 ++++++
+ lane/HANDOFF.md                         |  22 ++++
+ lane/REPORT.md                          |  63 +++++++++
+ lane/STATE.json                         | 104 +++++++++++++++
+ lane/TASKS.md                           |   8 ++
+ lane/b6_pass.mjs                        |  86 +++++++++++++
+ src/audio.js                            |  45 +++++--
+ src/labs.js                             |  41 ++++--
+ src/main.js                             |  27 +++-
+ src/render/effects.js                   |   2 +-
+ src/render/look.js                      |   3 +
+ src/stealth.js                          | 201 +++++++++++++++++++++++++++++
+ test/drivers/lab-stealth/lib.mjs        |  48 +++++++
+ test/drivers/lab-stealth/lightdark.mjs  |  20 +++
+ test/drivers/lab-stealth/noisyfloor.mjs |  23 ++++
+ 18 files changed, 1039 insertions(+), 128 deletions(-)
+```
