@@ -435,10 +435,10 @@
   "tail_share": 0.16
  },
  "door_sound": {
-  "duration_s": 1.5,
+  "duration_s": 3.0,
   "gain": 0.35,
   "burst_gain": 0.14,
-  "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears its whole length on the stepped clock through the blocking draws after a crossing (B-188: 1.5 s, the length an old house door's opening creak takes, in place of B-186's 3.0 s; B-186 part 1 removed the cause, the look's measure picture drawn inside a lab step)",
+  "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears its whole length on the stepped clock through the blocking draws after a crossing (B-186: 3.0 s, a long creak of an old house door; B-189 keeps it: 1.5 s, nearer a real door, was missed by mix() on the second route's pad runs on a loaded machine)",
   "tail_share": 0.18
  }
 }
