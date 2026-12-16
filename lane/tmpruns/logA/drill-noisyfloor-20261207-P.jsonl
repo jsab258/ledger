@@ -1,0 +1,15 @@
+{"call":"launch","args":{"seed":20261207,"clock":"stepped","width":1280,"height":720},"answer":{"ok":true,"seed":20261207,"build":"7c7a99d5b29c"},"ms":10516.786}
+{"call":"press","args":{"device":"pad","control":"PadDown","action":"tap"},"answer":{"ok":true},"ms":46.395}
+{"call":"press","args":{"device":"pad","control":"PadDown","action":"tap"},"answer":{"ok":true},"ms":15.194}
+{"call":"press","args":{"device":"pad","control":"PadA","action":"tap"},"answer":{"ok":true},"ms":37.947}
+{"call":"tick","args":{"steps":12},"answer":{"ok":true,"steps":12},"ms":66.537}
+{"call":"screen","args":{},"answer":{"frame":43,"subtitles":[],"prompts":[],"panels":[{"title":"LABS","text":"Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) Fight ring (not built yet) STEALTH YARD Gun range (not built yet) BACK"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1107},"ms":9.255}
+{"call":"mix","args":{},"answer":{"frame":43,"sounds":[]},"ms":1.336}
+{"call":"press","args":{"device":"pad","control":"PadDown","action":"tap"},"answer":{"ok":true},"ms":2.129}
+{"call":"press","args":{"device":"pad","control":"PadA","action":"tap"},"answer":{"ok":true},"ms":2.845}
+{"call":"tick","args":{"steps":12},"answer":{"ok":true,"steps":12},"ms":5.051}
+{"call":"screen","args":{},"answer":{"frame":44,"subtitles":[],"prompts":[],"panels":[{"title":"STEALTH YARD","text":"Stealth yard: the game's own sight and sound rules. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS LIGHT AND DARK NOISY FLOORS BACK"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1107},"ms":3.54}
+{"call":"mix","args":{},"answer":{"frame":44,"sounds":[]},"ms":5.534}
+{"call":"press","args":{"device":"pad","control":"PadDown","action":"tap"},"answer":{"ok":true},"ms":1.31}
+{"call":"press","args":{"device":"pad","control":"PadA","action":"tap"},"answer":{"ok":true},"ms":128.994}
+{"call":"tick","args":{"steps":2},"answer":{"ok":true,"steps":2},"ms":8312.833}

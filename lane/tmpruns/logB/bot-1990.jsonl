@@ -1,0 +1,15 @@
+{"call":"launch","args":{"seed":1990,"clock":"stepped","width":1280,"height":720},"answer":{"ok":true,"seed":1990,"build":"25a716ccc916"},"ms":7437.241}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":10638.363}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":3.156}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":13.53}
+{"call":"tick","args":{"steps":12},"answer":{"ok":true,"steps":12},"ms":24.241}
+{"call":"screen","args":{},"answer":{"frame":33,"subtitles":[],"prompts":[],"panels":[{"title":"LABS","text":"Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) Fight ring (not built yet) STEALTH YARD Gun range (not built yet) BACK"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1107},"ms":10.616}
+{"call":"mix","args":{},"answer":{"frame":33,"sounds":[]},"ms":1.337}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":3.359}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":3.542}
+{"call":"tick","args":{"steps":12},"answer":{"ok":true,"steps":12},"ms":11.586}
+{"call":"screen","args":{},"answer":{"frame":35,"subtitles":[],"prompts":[],"panels":[{"title":"STEALTH YARD","text":"Stealth yard: the game's own sight and sound rules. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS LIGHT AND DARK NOISY FLOORS BACK"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1107},"ms":4.746}
+{"call":"mix","args":{},"answer":{"frame":35,"sounds":[]},"ms":5.49}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":153.983}
+{"call":"tick","args":{"steps":2},"answer":{"ok":true,"steps":2},"ms":6915.291}
+{"call":"control","args":{},"answer":{"movesFrank":true,"picksLine":false,"cutScene":false,"paused":false},"ms":15835.022}

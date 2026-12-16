@@ -1,0 +1,96 @@
+{"call":"launch","args":{"seed":20261207,"clock":"stepped","width":1280,"height":720},"answer":{"ok":true,"seed":20261207,"build":"7c7a99d5b29c"},"ms":10616.445}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":23.907}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":27.793}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":46.747}
+{"call":"tick","args":{"steps":12},"answer":{"ok":true,"steps":12},"ms":65.454}
+{"call":"screen","args":{},"answer":{"frame":52,"subtitles":[],"prompts":[],"panels":[{"title":"LABS","text":"Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) Fight ring (not built yet) STEALTH YARD Gun range (not built yet) BACK"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1107},"ms":78.492}
+{"call":"mix","args":{},"answer":{"frame":53,"sounds":[]},"ms":980.008}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":14.193}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":22.893}
+{"call":"tick","args":{"steps":12},"answer":{"ok":true,"steps":12},"ms":19.689}
+{"call":"screen","args":{},"answer":{"frame":58,"subtitles":[],"prompts":[],"panels":[{"title":"STEALTH YARD","text":"Stealth yard: the game's own sight and sound rules. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS LIGHT AND DARK NOISY FLOORS BACK"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1111},"ms":22.066}
+{"call":"mix","args":{},"answer":{"frame":59,"sounds":[]},"ms":6.1}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":340.823}
+{"call":"tick","args":{"steps":2},"answer":{"ok":true,"steps":2},"ms":26678.153}
+{"call":"control","args":{},"answer":{"movesFrank":true,"picksLine":false,"cutScene":false,"paused":false},"ms":2069.512}
+{"call":"control","args":{},"answer":{"movesFrank":true,"picksLine":false,"cutScene":false,"paused":false},"ms":2181.75}
+{"call":"screen","args":{},"answer":{"frame":63,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Stand in the dark doorway (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.6168},"ms":12.758}
+{"call":"mix","args":{},"answer":{"frame":65,"sounds":[{"name":"unnamed","levelDb":-40.7,"heardMs":27},{"name":"unnamed","levelDb":-39.8,"heardMs":27}]},"ms":20.41}
+{"call":"screen","args":{},"answer":{"frame":73,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Stand in the dark doorway (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.6168},"ms":26.248}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":2236.332}
+{"call":"screen","args":{},"answer":{"frame":74,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Stand in the dark doorway (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5655},"ms":17.672}
+{"call":"mix","args":{},"answer":{"frame":76,"sounds":[{"name":"unnamed","levelDb":-43.7,"heardMs":0},{"name":"unnamed","levelDb":-42.7,"heardMs":0}]},"ms":1.522}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":2240.794}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1865.082}
+{"call":"screen","args":{},"answer":{"frame":123,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Stand in the dark doorway (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.566},"ms":1773.974}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":1218.67}
+{"call":"screen","args":{},"answer":{"frame":126,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.566},"ms":731.379}
+{"call":"mix","args":{},"answer":{"frame":128,"sounds":[{"name":"unnamed","levelDb":-43.2,"heardMs":0},{"name":"unnamed","levelDb":-39.9,"heardMs":0}]},"ms":1.323}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1912.652}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1749.134}
+{"call":"screen","args":{},"answer":{"frame":163,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5651},"ms":1520.719}
+{"call":"press","args":{"device":"keyboard","control":"KeyW","action":"down"},"answer":{"ok":true},"ms":5.845}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1073.757}
+{"call":"screen","args":{},"answer":{"frame":166,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5651},"ms":721.034}
+{"call":"mix","args":{},"answer":{"frame":168,"sounds":[{"name":"unnamed","levelDb":-41.5,"heardMs":8},{"name":"unnamed","levelDb":-40.7,"heardMs":8}]},"ms":9.168}
+{"call":"screen","args":{},"answer":{"frame":172,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5651},"ms":1.635}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1601.401}
+{"call":"screen","args":{},"answer":{"frame":173,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5846},"ms":16.601}
+{"call":"mix","args":{},"answer":{"frame":175,"sounds":[{"name":"unnamed","levelDb":-42.4,"heardMs":0},{"name":"unnamed","levelDb":-39.2,"heardMs":0}]},"ms":3.371}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1734.795}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1760.246}
+{"call":"screen","args":{},"answer":{"frame":219,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5829},"ms":1836.672}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1370.527}
+{"call":"screen","args":{},"answer":{"frame":221,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5829},"ms":622.528}
+{"call":"mix","args":{},"answer":{"frame":222,"sounds":[{"name":"unnamed","levelDb":-43.5,"heardMs":0},{"name":"unnamed","levelDb":-41.7,"heardMs":0}]},"ms":2.3}
+{"call":"screen","args":{},"answer":{"frame":227,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5829},"ms":5.695}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1750.831}
+{"call":"screen","args":{},"answer":{"frame":228,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5556},"ms":9.079}
+{"call":"mix","args":{},"answer":{"frame":229,"sounds":[{"name":"unnamed","levelDb":-44.3,"heardMs":0},{"name":"unnamed","levelDb":-40.7,"heardMs":0}]},"ms":7.484}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1781.447}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":2166.346}
+{"call":"screen","args":{},"answer":{"frame":276,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5694},"ms":1714.875}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1260.691}
+{"call":"screen","args":{},"answer":{"frame":278,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5694},"ms":714.606}
+{"call":"mix","args":{},"answer":{"frame":280,"sounds":[{"name":"unnamed","levelDb":-46.7,"heardMs":0},{"name":"unnamed","levelDb":-41.4,"heardMs":0}]},"ms":4.753}
+{"call":"screen","args":{},"answer":{"frame":284,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5694},"ms":1.979}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1972.88}
+{"call":"screen","args":{},"answer":{"frame":285,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5582},"ms":25.159}
+{"call":"mix","args":{},"answer":{"frame":286,"sounds":[{"name":"unnamed","levelDb":-47.7,"heardMs":0},{"name":"unnamed","levelDb":-40.7,"heardMs":0}]},"ms":1.772}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1806.386}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1851.03}
+{"call":"screen","args":{},"answer":{"frame":332,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.559},"ms":1626.936}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1397.457}
+{"call":"screen","args":{},"answer":{"frame":334,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.559},"ms":723.961}
+{"call":"mix","args":{},"answer":{"frame":335,"sounds":[{"name":"unnamed","levelDb":-49.1,"heardMs":0},{"name":"unnamed","levelDb":-44.3,"heardMs":0}]},"ms":6.115}
+{"call":"screen","args":{},"answer":{"frame":340,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.559},"ms":7.215}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1756.948}
+{"call":"screen","args":{},"answer":{"frame":341,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5399},"ms":9.66}
+{"call":"mix","args":{},"answer":{"frame":343,"sounds":[{"name":"unnamed","levelDb":-46.7,"heardMs":0},{"name":"unnamed","levelDb":-39.5,"heardMs":0}]},"ms":4.578}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":18.326}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1642.063}
+{"call":"screen","args":{},"answer":{"frame":379,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5412},"ms":1944.97}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1131.563}
+{"call":"screen","args":{},"answer":{"frame":382,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.5412},"ms":809.004}
+{"call":"mix","args":{},"answer":{"frame":383,"sounds":[{"name":"unnamed","levelDb":-44.9,"heardMs":0},{"name":"unnamed","levelDb":-38.6,"heardMs":0}]},"ms":1.927}
+{"call":"screen","args":{},"answer":{"frame":384,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.52},"ms":1653.725}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":1148.74}
+{"call":"screen","args":{},"answer":{"frame":386,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.52},"ms":561.168}
+{"call":"mix","args":{},"answer":{"frame":387,"sounds":[{"name":"unnamed","levelDb":-44,"heardMs":0},{"name":"unnamed","levelDb":-44.2,"heardMs":0}]},"ms":2.646}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1895.057}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":39.853}
+{"call":"screen","args":{},"answer":{"frame":443,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on to the unlit street (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.428},"ms":1734.913}
+{"call":"tick","args":{"steps":30},"answer":{"ok":true,"steps":30},"ms":2894.705}
+{"call":"screen","args":{},"answer":{"frame":445,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Stand in the unlit street (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.428},"ms":978.416}
+{"call":"mix","args":{},"answer":{"frame":446,"sounds":[{"name":"unnamed","levelDb":-42.9,"heardMs":0},{"name":"unnamed","levelDb":-43.3,"heardMs":0}]},"ms":1829.037}
+{"call":"screen","args":{},"answer":{"frame":451,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Stand in the unlit street (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4444},"ms":2.457}
+{"call":"press","args":{"device":"keyboard","control":"KeyW","action":"up"},"answer":{"ok":true},"ms":5.114}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":1896.684}
+{"call":"screen","args":{},"answer":{"frame":453,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Stand in the unlit street (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.431},"ms":12.768}
+{"call":"mix","args":{},"answer":{"frame":454,"sounds":[{"name":"unnamed","levelDb":-46.8,"heardMs":2},{"name":"unnamed","levelDb":-40.5,"heardMs":2}]},"ms":2.748}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1999.473}
+{"call":"tick","args":{"steps":1},"answer":{"ok":true,"steps":1},"ms":1830.859}
+{"call":"screen","args":{},"answer":{"frame":507,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Stand in the unlit street (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.431},"ms":1685.086}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":1072.409}
+{"call":"screen","args":{},"answer":{"frame":509,"subtitles":[],"prompts":[],"panels":[{"title":"Light and dark","text":"Walk on under the lamp (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.431},"ms":675.706}
+{"call":"mix","args":{},"answer":{"frame":510,"sounds":[{"name":"unnamed","levelDb":-48.1,"heardMs":6},{"name":"unnamed","levelDb":-41.1,"heardMs":6},{"name":"unnamed","levelDb":-41.1,"heardMs":6},{"name":"unnamed","levelDb":-39.8,"heardMs":6},{"name":"unnamed","levelDb":-40.3,"heardMs":6}]},"ms":1.56}

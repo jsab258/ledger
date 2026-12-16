@@ -1,0 +1,346 @@
+{"call":"launch","args":{"seed":1990,"clock":"stepped","width":1280,"height":720},"answer":{"ok":true,"seed":1990,"build":"7c7a99d5b29c"},"ms":11186.12}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":45.438}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":11.896}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":44.542}
+{"call":"tick","args":{"steps":12},"answer":{"ok":true,"steps":12},"ms":190.993}
+{"call":"screen","args":{},"answer":{"frame":48,"subtitles":[],"prompts":[],"panels":[{"title":"LABS","text":"Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it. WALKING AND CAMERA Driving yard (not built yet) Fight ring (not built yet) STEALTH YARD Gun range (not built yet) BACK"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1115},"ms":1550.679}
+{"call":"mix","args":{},"answer":{"frame":49,"sounds":[]},"ms":13.53}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":7.199}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":4.043}
+{"call":"tick","args":{"steps":12},"answer":{"ok":true,"steps":12},"ms":10.188}
+{"call":"screen","args":{},"answer":{"frame":51,"subtitles":[],"prompts":[],"panels":[{"title":"STEALTH YARD","text":"Stealth yard: the game's own sight and sound rules. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once. DRILLS LIGHT AND DARK NOISY FLOORS BACK"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1115},"ms":11.106}
+{"call":"mix","args":{},"answer":{"frame":52,"sounds":[]},"ms":2.358}
+{"call":"press","args":{"device":"keyboard","control":"ArrowDown","action":"tap"},"answer":{"ok":true},"ms":6.612}
+{"call":"press","args":{"device":"keyboard","control":"Enter","action":"tap"},"answer":{"ok":true},"ms":215.985}
+{"call":"tick","args":{"steps":2},"answer":{"ok":true,"steps":2},"ms":9374.184}
+{"call":"control","args":{},"answer":{"movesFrank":true,"picksLine":false,"cutScene":false,"paused":false},"ms":13657.898}
+{"call":"control","args":{},"answer":{"movesFrank":true,"picksLine":false,"cutScene":false,"paused":false},"ms":12.096}
+{"call":"screen","args":{},"answer":{"frame":56,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0547},"ms":14.162}
+{"call":"mix","args":{},"answer":{"frame":58,"sounds":[{"name":"unnamed","levelDb":-46.9,"heardMs":32},{"name":"unnamed","levelDb":-41.1,"heardMs":32}]},"ms":20.68}
+{"call":"screen","args":{},"answer":{"frame":64,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0547},"ms":52.219}
+{"call":"press","args":{"device":"keyboard","control":"KeyW","action":"down"},"answer":{"ok":true},"ms":19.27}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":3826.447}
+{"call":"screen","args":{},"answer":{"frame":70,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0516},"ms":1795.821}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.349}
+{"call":"screen","args":{},"answer":{"frame":72,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0516},"ms":3.676}
+{"call":"mix","args":{},"answer":{"frame":72,"sounds":[{"name":"unnamed","levelDb":-43.3,"heardMs":9},{"name":"unnamed","levelDb":-42.1,"heardMs":9}]},"ms":6.728}
+{"call":"screen","args":{},"answer":{"frame":77,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0516},"ms":2.914}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":4.777}
+{"call":"screen","args":{},"answer":{"frame":83,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0516},"ms":3.332}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":13.711}
+{"call":"screen","args":{},"answer":{"frame":84,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0516},"ms":2.829}
+{"call":"mix","args":{},"answer":{"frame":85,"sounds":[{"name":"unnamed","levelDb":-43.3,"heardMs":225},{"name":"unnamed","levelDb":-40.6,"heardMs":225}]},"ms":2.666}
+{"call":"screen","args":{},"answer":{"frame":87,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0703},"ms":1736.627}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":8.983}
+{"call":"screen","args":{},"answer":{"frame":94,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0703},"ms":5.368}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":8.06}
+{"call":"screen","args":{},"answer":{"frame":95,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0703},"ms":4.068}
+{"call":"mix","args":{},"answer":{"frame":96,"sounds":[{"name":"unnamed","levelDb":-41.8,"heardMs":113},{"name":"unnamed","levelDb":-40.8,"heardMs":113}]},"ms":2.868}
+{"call":"screen","args":{},"answer":{"frame":101,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0703},"ms":6.744}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":1787.311}
+{"call":"screen","args":{},"answer":{"frame":108,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0699},"ms":7.486}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":8.349}
+{"call":"screen","args":{},"answer":{"frame":109,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0699},"ms":4.733}
+{"call":"mix","args":{},"answer":{"frame":109,"sounds":[{"name":"unnamed","levelDb":-41.9,"heardMs":92},{"name":"unnamed","levelDb":-38.7,"heardMs":92},{"name":"step.surf_wet.gait_walk","levelDb":-24.2,"heardMs":81}]},"ms":3.317}
+{"call":"screen","args":{},"answer":{"frame":110,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0703},"ms":2067.217}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":3.661}
+{"call":"screen","args":{},"answer":{"frame":117,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0703},"ms":7.588}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":3.506}
+{"call":"screen","args":{},"answer":{"frame":118,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0703},"ms":5.522}
+{"call":"mix","args":{},"answer":{"frame":118,"sounds":[{"name":"unnamed","levelDb":-45.7,"heardMs":109},{"name":"unnamed","levelDb":-39.2,"heardMs":109}]},"ms":2.482}
+{"call":"screen","args":{},"answer":{"frame":123,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0703},"ms":2.337}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.029}
+{"call":"screen","args":{},"answer":{"frame":126,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0885},"ms":1858.012}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":8.942}
+{"call":"screen","args":{},"answer":{"frame":128,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0885},"ms":3.568}
+{"call":"mix","args":{},"answer":{"frame":129,"sounds":[{"name":"unnamed","levelDb":-48.5,"heardMs":13},{"name":"unnamed","levelDb":-42.4,"heardMs":13}]},"ms":4.353}
+{"call":"screen","args":{},"answer":{"frame":134,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0885},"ms":4.681}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":1854.921}
+{"call":"screen","args":{},"answer":{"frame":141,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0938},"ms":1934.557}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":8.51}
+{"call":"screen","args":{},"answer":{"frame":143,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0938},"ms":4.036}
+{"call":"mix","args":{},"answer":{"frame":143,"sounds":[{"name":"unnamed","levelDb":-43.4,"heardMs":0},{"name":"unnamed","levelDb":-43.7,"heardMs":0}]},"ms":1.503}
+{"call":"screen","args":{},"answer":{"frame":149,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0938},"ms":3.304}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":4.519}
+{"call":"screen","args":{},"answer":{"frame":155,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0938},"ms":4.561}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.41}
+{"call":"screen","args":{},"answer":{"frame":155,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.0938},"ms":2.516}
+{"call":"mix","args":{},"answer":{"frame":155,"sounds":[{"name":"unnamed","levelDb":-42.7,"heardMs":197},{"name":"unnamed","levelDb":-41,"heardMs":197}]},"ms":3.24}
+{"call":"screen","args":{},"answer":{"frame":157,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1189},"ms":1945.613}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.601}
+{"call":"screen","args":{},"answer":{"frame":165,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1189},"ms":2.29}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":9.15}
+{"call":"screen","args":{},"answer":{"frame":165,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1189},"ms":3.898}
+{"call":"mix","args":{},"answer":{"frame":166,"sounds":[{"name":"unnamed","levelDb":-43.6,"heardMs":100},{"name":"unnamed","levelDb":-41.3,"heardMs":100}]},"ms":5.816}
+{"call":"screen","args":{},"answer":{"frame":171,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1189},"ms":2.631}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2591.555}
+{"call":"screen","args":{},"answer":{"frame":177,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1315},"ms":1744.349}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.979}
+{"call":"screen","args":{},"answer":{"frame":178,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1315},"ms":2.392}
+{"call":"mix","args":{},"answer":{"frame":179,"sounds":[{"name":"unnamed","levelDb":-48.7,"heardMs":12},{"name":"unnamed","levelDb":-40.5,"heardMs":12}]},"ms":4.249}
+{"call":"screen","args":{},"answer":{"frame":184,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1315},"ms":6.467}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.309}
+{"call":"screen","args":{},"answer":{"frame":191,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1315},"ms":4.466}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":7.896}
+{"call":"screen","args":{},"answer":{"frame":191,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1315},"ms":1.84}
+{"call":"mix","args":{},"answer":{"frame":191,"sounds":[{"name":"unnamed","levelDb":-47.4,"heardMs":208},{"name":"unnamed","levelDb":-40.6,"heardMs":208}]},"ms":2.491}
+{"call":"screen","args":{},"answer":{"frame":193,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1775},"ms":10102.613}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":9.092}
+{"call":"screen","args":{},"answer":{"frame":200,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1775},"ms":7.174}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":12.772}
+{"call":"screen","args":{},"answer":{"frame":201,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1775},"ms":2.264}
+{"call":"mix","args":{},"answer":{"frame":202,"sounds":[{"name":"unnamed","levelDb":-44.7,"heardMs":107},{"name":"unnamed","levelDb":-39.4,"heardMs":107}]},"ms":7.189}
+{"call":"screen","args":{},"answer":{"frame":207,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1775},"ms":8.137}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":3951.274}
+{"call":"screen","args":{},"answer":{"frame":210,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1953},"ms":2364.324}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":14.048}
+{"call":"screen","args":{},"answer":{"frame":213,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1953},"ms":3.284}
+{"call":"mix","args":{},"answer":{"frame":213,"sounds":[{"name":"unnamed","levelDb":-42.9,"heardMs":14},{"name":"unnamed","levelDb":-39.2,"heardMs":14}]},"ms":1.273}
+{"call":"screen","args":{},"answer":{"frame":219,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.1953},"ms":5.176}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":16.968}
+{"call":"screen","args":{},"answer":{"frame":226,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2066},"ms":2186.817}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":12.828}
+{"call":"screen","args":{},"answer":{"frame":229,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2066},"ms":4.177}
+{"call":"mix","args":{},"answer":{"frame":229,"sounds":[{"name":"unnamed","levelDb":-43.3,"heardMs":4},{"name":"unnamed","levelDb":-41.4,"heardMs":4}]},"ms":6.946}
+{"call":"screen","args":{},"answer":{"frame":235,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2066},"ms":4.657}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.41}
+{"call":"screen","args":{},"answer":{"frame":241,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2066},"ms":4.742}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.828}
+{"call":"screen","args":{},"answer":{"frame":242,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2014},"ms":2387.949}
+{"call":"mix","args":{},"answer":{"frame":244,"sounds":[{"name":"unnamed","levelDb":-43.8,"heardMs":0},{"name":"unnamed","levelDb":-42.8,"heardMs":0}]},"ms":5.646}
+{"call":"screen","args":{},"answer":{"frame":250,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2014},"ms":11.472}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2573.334}
+{"call":"screen","args":{},"answer":{"frame":252,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2092},"ms":2294.069}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":16.194}
+{"call":"screen","args":{},"answer":{"frame":255,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2092},"ms":18.693}
+{"call":"mix","args":{},"answer":{"frame":256,"sounds":[{"name":"unnamed","levelDb":-47.4,"heardMs":33},{"name":"unnamed","levelDb":-39.9,"heardMs":33},{"name":"step.surf_wet.gait_walk","levelDb":-27.2,"heardMs":0}]},"ms":3.503}
+{"call":"screen","args":{},"answer":{"frame":261,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2092},"ms":5.371}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2.461}
+{"call":"screen","args":{},"answer":{"frame":267,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2092},"ms":4.524}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2558.531}
+{"call":"screen","args":{},"answer":{"frame":270,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2365},"ms":16.992}
+{"call":"mix","args":{},"answer":{"frame":271,"sounds":[{"name":"unnamed","levelDb":-44.2,"heardMs":12},{"name":"unnamed","levelDb":-38.8,"heardMs":12}]},"ms":12.302}
+{"call":"screen","args":{},"answer":{"frame":276,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2365},"ms":9.23}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":10.659}
+{"call":"screen","args":{},"answer":{"frame":283,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2426},"ms":3291.132}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":22.094}
+{"call":"screen","args":{},"answer":{"frame":287,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2426},"ms":17.309}
+{"call":"mix","args":{},"answer":{"frame":288,"sounds":[{"name":"unnamed","levelDb":-44.2,"heardMs":40},{"name":"unnamed","levelDb":-40.8,"heardMs":40}]},"ms":40.545}
+{"call":"screen","args":{},"answer":{"frame":295,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2426},"ms":6.733}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2121.959}
+{"call":"screen","args":{},"answer":{"frame":302,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2661},"ms":2.445}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":9.488}
+{"call":"screen","args":{},"answer":{"frame":303,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2661},"ms":4.822}
+{"call":"mix","args":{},"answer":{"frame":303,"sounds":[{"name":"unnamed","levelDb":-45.5,"heardMs":99},{"name":"unnamed","levelDb":-43.6,"heardMs":99}]},"ms":2.915}
+{"call":"screen","args":{},"answer":{"frame":304,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2786},"ms":2463.718}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.182}
+{"call":"screen","args":{},"answer":{"frame":312,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2786},"ms":2.612}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":3.142}
+{"call":"screen","args":{},"answer":{"frame":312,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2786},"ms":3.031}
+{"call":"mix","args":{},"answer":{"frame":312,"sounds":[{"name":"unnamed","levelDb":-49.3,"heardMs":95},{"name":"unnamed","levelDb":-43.5,"heardMs":95}]},"ms":1.125}
+{"call":"screen","args":{},"answer":{"frame":318,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2786},"ms":4.655}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.235}
+{"call":"screen","args":{},"answer":{"frame":320,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3112},"ms":1987.008}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.261}
+{"call":"screen","args":{},"answer":{"frame":321,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3112},"ms":2.191}
+{"call":"mix","args":{},"answer":{"frame":321,"sounds":[{"name":"unnamed","levelDb":-44.4,"heardMs":6},{"name":"unnamed","levelDb":-38,"heardMs":6}]},"ms":1.185}
+{"call":"screen","args":{},"answer":{"frame":327,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3112},"ms":5.816}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2528.713}
+{"call":"screen","args":{},"answer":{"frame":330,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.355},"ms":2211.005}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":16.117}
+{"call":"screen","args":{},"answer":{"frame":332,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.355},"ms":13.042}
+{"call":"mix","args":{},"answer":{"frame":333,"sounds":[{"name":"unnamed","levelDb":-41.9,"heardMs":40},{"name":"unnamed","levelDb":-42.1,"heardMs":40},{"name":"step.surf_wet.gait_walk","levelDb":-31.7,"heardMs":0}]},"ms":6.342}
+{"call":"screen","args":{},"answer":{"frame":339,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.355},"ms":5.614}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":9.376}
+{"call":"screen","args":{},"answer":{"frame":345,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.355},"ms":6.261}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2799.853}
+{"call":"screen","args":{},"answer":{"frame":347,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4093},"ms":8.563}
+{"call":"mix","args":{},"answer":{"frame":348,"sounds":[{"name":"unnamed","levelDb":-42.3,"heardMs":0},{"name":"unnamed","levelDb":-41.5,"heardMs":0}]},"ms":3.972}
+{"call":"screen","args":{},"answer":{"frame":354,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4093},"ms":3.658}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":7.405}
+{"call":"screen","args":{},"answer":{"frame":360,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4093},"ms":6.307}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2.943}
+{"call":"screen","args":{},"answer":{"frame":360,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4093},"ms":1.945}
+{"call":"mix","args":{},"answer":{"frame":361,"sounds":[{"name":"unnamed","levelDb":-45.8,"heardMs":211},{"name":"unnamed","levelDb":-40.6,"heardMs":211}]},"ms":3.01}
+{"call":"screen","args":{},"answer":{"frame":363,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk across the wet cobbles at a walk (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4627},"ms":2508.311}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":1546.065}
+{"call":"screen","args":{},"answer":{"frame":366,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4627},"ms":773.691}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2267.141}
+{"call":"screen","args":{},"answer":{"frame":369,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4627},"ms":28.315}
+{"call":"mix","args":{},"answer":{"frame":370,"sounds":[{"name":"unnamed","levelDb":-43.1,"heardMs":30},{"name":"unnamed","levelDb":-41.3,"heardMs":30},{"name":"step.surf_iron.gait_walk","levelDb":-20.4,"heardMs":0}]},"ms":7.2}
+{"call":"screen","args":{},"answer":{"frame":376,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4627},"ms":4.097}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":7.694}
+{"call":"screen","args":{},"answer":{"frame":382,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4779},"ms":2144.998}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":20.398}
+{"call":"screen","args":{},"answer":{"frame":385,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4779},"ms":3.492}
+{"call":"mix","args":{},"answer":{"frame":385,"sounds":[{"name":"unnamed","levelDb":-42.9,"heardMs":30},{"name":"unnamed","levelDb":-43.4,"heardMs":30}]},"ms":5.047}
+{"call":"screen","args":{},"answer":{"frame":391,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4779},"ms":2.435}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.749}
+{"call":"screen","args":{},"answer":{"frame":397,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4779},"ms":5.614}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.03}
+{"call":"screen","args":{},"answer":{"frame":398,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.474},"ms":2322.844}
+{"call":"mix","args":{},"answer":{"frame":399,"sounds":[{"name":"unnamed","levelDb":-45.3,"heardMs":0},{"name":"unnamed","levelDb":-42.4,"heardMs":0}]},"ms":1.556}
+{"call":"screen","args":{},"answer":{"frame":405,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.474},"ms":4.045}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2125.284}
+{"call":"screen","args":{},"answer":{"frame":412,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4709},"ms":5.144}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.153}
+{"call":"screen","args":{},"answer":{"frame":413,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4683},"ms":2129.19}
+{"call":"mix","args":{},"answer":{"frame":414,"sounds":[{"name":"unnamed","levelDb":-47,"heardMs":0},{"name":"unnamed","levelDb":-41.4,"heardMs":0}]},"ms":6.43}
+{"call":"screen","args":{},"answer":{"frame":420,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4683},"ms":5.598}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":17.101}
+{"call":"screen","args":{},"answer":{"frame":427,"subtitles":[],"prompts":[{"control":"E","text":"Go into Rinaldi's"}],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4683},"ms":4.781}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":12.794}
+{"call":"screen","args":{},"answer":{"frame":428,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4683},"ms":7.886}
+{"call":"mix","args":{},"answer":{"frame":429,"sounds":[{"name":"unnamed","levelDb":-45.8,"heardMs":229},{"name":"unnamed","levelDb":-39.4,"heardMs":229}]},"ms":5.448}
+{"call":"screen","args":{},"answer":{"frame":430,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4727},"ms":1905.003}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.229}
+{"call":"screen","args":{},"answer":{"frame":437,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4727},"ms":5.028}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.498}
+{"call":"screen","args":{},"answer":{"frame":438,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4727},"ms":1.614}
+{"call":"mix","args":{},"answer":{"frame":438,"sounds":[{"name":"unnamed","levelDb":-44.8,"heardMs":97},{"name":"unnamed","levelDb":-43.1,"heardMs":97}]},"ms":2.503}
+{"call":"screen","args":{},"answer":{"frame":444,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4727},"ms":6.714}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2405.632}
+{"call":"screen","args":{},"answer":{"frame":446,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4657},"ms":2448.312}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":9.758}
+{"call":"screen","args":{},"answer":{"frame":449,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4657},"ms":9.116}
+{"call":"mix","args":{},"answer":{"frame":449,"sounds":[{"name":"unnamed","levelDb":-44.7,"heardMs":15},{"name":"unnamed","levelDb":-41.5,"heardMs":15}]},"ms":2.979}
+{"call":"screen","args":{},"answer":{"frame":455,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4657},"ms":6.456}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2.775}
+{"call":"screen","args":{},"answer":{"frame":461,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4657},"ms":5.251}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.39}
+{"call":"screen","args":{},"answer":{"frame":461,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4657},"ms":1.839}
+{"call":"mix","args":{},"answer":{"frame":461,"sounds":[{"name":"unnamed","levelDb":-42.6,"heardMs":225},{"name":"unnamed","levelDb":-40.9,"heardMs":225},{"name":"step.surf_iron.gait_walk","levelDb":-20.4,"heardMs":101}]},"ms":2.811}
+{"call":"screen","args":{},"answer":{"frame":462,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4631},"ms":2503.29}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2.964}
+{"call":"screen","args":{},"answer":{"frame":469,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4631},"ms":4.204}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.104}
+{"call":"screen","args":{},"answer":{"frame":470,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4631},"ms":4.89}
+{"call":"mix","args":{},"answer":{"frame":470,"sounds":[{"name":"unnamed","levelDb":-49.8,"heardMs":109},{"name":"unnamed","levelDb":-42,"heardMs":109}]},"ms":4.053}
+{"call":"screen","args":{},"answer":{"frame":476,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4631},"ms":7.178}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2328.834}
+{"call":"screen","args":{},"answer":{"frame":483,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4661},"ms":5.945}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.545}
+{"call":"screen","args":{},"answer":{"frame":484,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4631},"ms":2466.843}
+{"call":"mix","args":{},"answer":{"frame":486,"sounds":[{"name":"unnamed","levelDb":-42.9,"heardMs":0},{"name":"unnamed","levelDb":-42.5,"heardMs":0}]},"ms":6.034}
+{"call":"screen","args":{},"answer":{"frame":492,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4631},"ms":5.115}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":8.307}
+{"call":"screen","args":{},"answer":{"frame":498,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4631},"ms":5.51}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":9.359}
+{"call":"screen","args":{},"answer":{"frame":499,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4631},"ms":6.22}
+{"call":"mix","args":{},"answer":{"frame":499,"sounds":[{"name":"unnamed","levelDb":-44.4,"heardMs":218},{"name":"unnamed","levelDb":-43.8,"heardMs":218},{"name":"step.surf_iron.gait_walk","levelDb":-20.4,"heardMs":80}]},"ms":1.536}
+{"call":"screen","args":{},"answer":{"frame":500,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4531},"ms":2370.221}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":19.997}
+{"call":"screen","args":{},"answer":{"frame":508,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4531},"ms":2.599}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":7.26}
+{"call":"screen","args":{},"answer":{"frame":508,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4531},"ms":1.691}
+{"call":"mix","args":{},"answer":{"frame":509,"sounds":[{"name":"unnamed","levelDb":-42.5,"heardMs":109},{"name":"unnamed","levelDb":-43.5,"heardMs":109}]},"ms":3.575}
+{"call":"screen","args":{},"answer":{"frame":514,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4531},"ms":3.074}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2054.059}
+{"call":"screen","args":{},"answer":{"frame":521,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4336},"ms":2.719}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":8.626}
+{"call":"screen","args":{},"answer":{"frame":522,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.431},"ms":2622.274}
+{"call":"mix","args":{},"answer":{"frame":523,"sounds":[{"name":"unnamed","levelDb":-47.7,"heardMs":5},{"name":"unnamed","levelDb":-43.3,"heardMs":5}]},"ms":5.617}
+{"call":"screen","args":{},"answer":{"frame":529,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.431},"ms":3.295}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":4.008}
+{"call":"screen","args":{},"answer":{"frame":535,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.431},"ms":7.433}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":9.687}
+{"call":"screen","args":{},"answer":{"frame":536,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.431},"ms":5.269}
+{"call":"mix","args":{},"answer":{"frame":536,"sounds":[{"name":"unnamed","levelDb":-45.7,"heardMs":209},{"name":"unnamed","levelDb":-38,"heardMs":209},{"name":"step.surf_iron.gait_walk","levelDb":-20.4,"heardMs":85}]},"ms":1.459}
+{"call":"screen","args":{},"answer":{"frame":539,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4388},"ms":2328.909}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":3.614}
+{"call":"screen","args":{},"answer":{"frame":546,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4388},"ms":5.452}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":15.913}
+{"call":"screen","args":{},"answer":{"frame":547,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4388},"ms":1.777}
+{"call":"mix","args":{},"answer":{"frame":548,"sounds":[{"name":"unnamed","levelDb":-45.2,"heardMs":113},{"name":"unnamed","levelDb":-41.7,"heardMs":113}]},"ms":5.803}
+{"call":"screen","args":{},"answer":{"frame":553,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4388},"ms":4.745}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":1986.741}
+{"call":"screen","args":{},"answer":{"frame":562,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4206},"ms":3.616}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":3.807}
+{"call":"screen","args":{},"answer":{"frame":563,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4214},"ms":2987.879}
+{"call":"mix","args":{},"answer":{"frame":565,"sounds":[{"name":"unnamed","levelDb":-44.4,"heardMs":0},{"name":"unnamed","levelDb":-41.6,"heardMs":0}]},"ms":2.375}
+{"call":"screen","args":{},"answer":{"frame":571,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4214},"ms":6.074}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":3.853}
+{"call":"screen","args":{},"answer":{"frame":577,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4214},"ms":9.395}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.801}
+{"call":"screen","args":{},"answer":{"frame":577,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4214},"ms":7.117}
+{"call":"mix","args":{},"answer":{"frame":578,"sounds":[{"name":"unnamed","levelDb":-43.3,"heardMs":216},{"name":"unnamed","levelDb":-42.3,"heardMs":216},{"name":"step.surf_iron.gait_walk","levelDb":-20.7,"heardMs":102}]},"ms":1.088}
+{"call":"screen","args":{},"answer":{"frame":580,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4214},"ms":1876.857}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":19.113}
+{"call":"screen","args":{},"answer":{"frame":588,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4214},"ms":2.655}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":10.56}
+{"call":"screen","args":{},"answer":{"frame":588,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4214},"ms":3.945}
+{"call":"mix","args":{},"answer":{"frame":589,"sounds":[{"name":"unnamed","levelDb":-45.5,"heardMs":109},{"name":"unnamed","levelDb":-40,"heardMs":109}]},"ms":1.887}
+{"call":"screen","args":{},"answer":{"frame":594,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4214},"ms":2.687}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2314.557}
+{"call":"screen","args":{},"answer":{"frame":596,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4067},"ms":2464.179}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2.382}
+{"call":"screen","args":{},"answer":{"frame":598,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4067},"ms":3.474}
+{"call":"mix","args":{},"answer":{"frame":598,"sounds":[{"name":"unnamed","levelDb":-44.2,"heardMs":0},{"name":"unnamed","levelDb":-38,"heardMs":0}]},"ms":5.051}
+{"call":"screen","args":{},"answer":{"frame":604,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4067},"ms":4.91}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.584}
+{"call":"screen","args":{},"answer":{"frame":610,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4067},"ms":5.886}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.364}
+{"call":"screen","args":{},"answer":{"frame":610,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.4067},"ms":2.573}
+{"call":"mix","args":{},"answer":{"frame":611,"sounds":[{"name":"unnamed","levelDb":-47.7,"heardMs":219},{"name":"unnamed","levelDb":-46.2,"heardMs":219},{"name":"step.surf_iron.gait_walk","levelDb":-20.4,"heardMs":102}]},"ms":5.446}
+{"call":"screen","args":{},"answer":{"frame":612,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3867},"ms":2700.258}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":11.291}
+{"call":"screen","args":{},"answer":{"frame":620,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3867},"ms":3.023}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":6.642}
+{"call":"screen","args":{},"answer":{"frame":621,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3867},"ms":10.497}
+{"call":"mix","args":{},"answer":{"frame":622,"sounds":[{"name":"unnamed","levelDb":-44.5,"heardMs":105},{"name":"unnamed","levelDb":-43.8,"heardMs":105}]},"ms":6.735}
+{"call":"screen","args":{},"answer":{"frame":627,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3867},"ms":5.283}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":2472.364}
+{"call":"screen","args":{},"answer":{"frame":635,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3698},"ms":2699.074}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":23.239}
+{"call":"screen","args":{},"answer":{"frame":638,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3698},"ms":7.395}
+{"call":"mix","args":{},"answer":{"frame":638,"sounds":[{"name":"unnamed","levelDb":-44.2,"heardMs":35},{"name":"unnamed","levelDb":-36.8,"heardMs":35}]},"ms":1.767}
+{"call":"screen","args":{},"answer":{"frame":644,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3698},"ms":5.261}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":7.154}
+{"call":"screen","args":{},"answer":{"frame":650,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3698},"ms":6.419}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":4.269}
+{"call":"screen","args":{},"answer":{"frame":651,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3503},"ms":2370.607}
+{"call":"mix","args":{},"answer":{"frame":652,"sounds":[{"name":"unnamed","levelDb":-49.4,"heardMs":0},{"name":"unnamed","levelDb":-43.4,"heardMs":0}]},"ms":3.289}
+{"call":"screen","args":{},"answer":{"frame":658,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3503},"ms":3.025}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":5.882}
+{"call":"screen","args":{},"answer":{"frame":664,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3503},"ms":4.681}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":4.838}
+{"call":"screen","args":{},"answer":{"frame":664,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3503},"ms":5.274}
+{"call":"mix","args":{},"answer":{"frame":665,"sounds":[{"name":"unnamed","levelDb":-47.4,"heardMs":210},{"name":"unnamed","levelDb":-42.4,"heardMs":210},{"name":"step.surf_iron.gait_walk","levelDb":-21.3,"heardMs":201}]},"ms":2.436}
+{"call":"screen","args":{},"answer":{"frame":667,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3234},"ms":2485.14}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":1316.177}
+{"call":"screen","args":{},"answer":{"frame":669,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Walk on across the metal deck at the same gait (hold W) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3234},"ms":586.198}
+{"call":"tick","args":{"steps":5},"answer":{"ok":true,"steps":5},"ms":16.397}
+{"call":"screen","args":{},"answer":{"frame":672,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3234},"ms":2488.388}
+{"call":"mix","args":{},"answer":{"frame":673,"sounds":[{"name":"unnamed","levelDb":-44,"heardMs":0},{"name":"unnamed","levelDb":-40.6,"heardMs":0}]},"ms":5.381}
+{"call":"screen","args":{},"answer":{"frame":679,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.3234},"ms":2.208}
+{"call":"press","args":{"device":"keyboard","control":"KeyW","action":"up"},"answer":{"ok":true},"ms":7.659}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":1823.633}
+{"call":"screen","args":{},"answer":{"frame":681,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2899},"ms":11.984}
+{"call":"mix","args":{},"answer":{"frame":683,"sounds":[{"name":"unnamed","levelDb":-43.2,"heardMs":4},{"name":"unnamed","levelDb":-42.5,"heardMs":4}]},"ms":7.452}
+{"call":"screen","args":{},"answer":{"frame":687,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2899},"ms":2.817}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":2413.779}
+{"call":"screen","args":{},"answer":{"frame":688,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2925},"ms":18.185}
+{"call":"mix","args":{},"answer":{"frame":689,"sounds":[{"name":"unnamed","levelDb":-43.1,"heardMs":3},{"name":"unnamed","levelDb":-42,"heardMs":3}]},"ms":4.985}
+{"call":"screen","args":{},"answer":{"frame":690,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2925},"ms":1779.216}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":1469.105}
+{"call":"screen","args":{},"answer":{"frame":693,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2925},"ms":730.751}
+{"call":"mix","args":{},"answer":{"frame":694,"sounds":[{"name":"unnamed","levelDb":-47.2,"heardMs":0},{"name":"unnamed","levelDb":-43.1,"heardMs":0}]},"ms":9.128}
+{"call":"screen","args":{},"answer":{"frame":699,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2925},"ms":4.116}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":2233.831}
+{"call":"screen","args":{},"answer":{"frame":700,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2925},"ms":11.697}
+{"call":"mix","args":{},"answer":{"frame":701,"sounds":[{"name":"unnamed","levelDb":-46.6,"heardMs":0},{"name":"unnamed","levelDb":-41.7,"heardMs":0}]},"ms":4.118}
+{"call":"screen","args":{},"answer":{"frame":706,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2925},"ms":2.505}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":1958.435}
+{"call":"screen","args":{},"answer":{"frame":707,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2921},"ms":13.917}
+{"call":"mix","args":{},"answer":{"frame":709,"sounds":[{"name":"unnamed","levelDb":-46.9,"heardMs":0},{"name":"unnamed","levelDb":-40.5,"heardMs":0}]},"ms":7.424}
+{"call":"screen","args":{},"answer":{"frame":712,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2921},"ms":3.986}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":2270.108}
+{"call":"screen","args":{},"answer":{"frame":714,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2921},"ms":10.063}
+{"call":"mix","args":{},"answer":{"frame":715,"sounds":[{"name":"unnamed","levelDb":-46.4,"heardMs":0},{"name":"unnamed","levelDb":-40.6,"heardMs":0}]},"ms":12.135}
+{"call":"screen","args":{},"answer":{"frame":720,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"Stop on the deck and listen (let go) — Reset [R] / pad Y"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2921},"ms":2.484}
+{"call":"tick","args":{"steps":300},"answer":{"ok":true,"steps":300},"ms":1949.277}
+{"call":"screen","args":{},"answer":{"frame":721,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"complete"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.293},"ms":6.737}
+{"call":"mix","args":{},"answer":{"frame":722,"sounds":[{"name":"unnamed","levelDb":-45,"heardMs":0},{"name":"unnamed","levelDb":-40.1,"heardMs":0}]},"ms":1.319}
+{"call":"screen","args":{},"answer":{"frame":726,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"complete"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.293},"ms":2.217}
+{"call":"screen","args":{},"answer":{"frame":736,"subtitles":[],"prompts":[],"panels":[{"title":"Noisy floors","text":"complete"}],"ledgerOpen":false,"people":[],"nearBlackShare":0.2934},"ms":1498.688}
+{"call":"mix","args":{},"answer":{"frame":737,"sounds":[{"name":"unnamed","levelDb":-45.1,"heardMs":0},{"name":"unnamed","levelDb":-39.4,"heardMs":0}]},"ms":2.806}
