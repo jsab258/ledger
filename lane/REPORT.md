@@ -16,3 +16,22 @@ Build 99462ba9a688 (final). Whole-drill runs were made with the oracle's own b6l
 - test/drivers/lab-stealth/noisyfloor.mjs: ticks 5 logic steps and rests 90 ms while the cue says hold W (30 steps and 60 ms while it says let go), so a 1.0 s footstep is still sounding when the oracle reads mix() after a tick.
 - build/DECISIONS.md: B-189 appended (driver tick cadence and deck zone, with the oracle levels and gaps).
 - lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md; build/HANDOFF.json.
+
+## git diff --stat lane-base/look-b1...HEAD
+ build/DECISIONS.md                      |   4 +
+ build/HANDOFF.json                      | 190 ++++++++----------
+ data/labs.json                          | 346 ++++++++++++++++++++++++++++++--
+ lane/HANDOFF.md                         |  19 ++
+ lane/REPORT.md                          |  18 ++
+ lane/STATE.json                         |  44 ++++
+ lane/TASKS.md                           |  10 +
+ src/audio.js                            |   2 +-
+ src/labs.js                             |  41 +++-
+ src/main.js                             |  26 ++-
+ src/render/effects.js                   |   2 +-
+ src/render/look.js                      |   4 +
+ src/stealth.js                          | 259 ++++++++++++++++++++++++
+ test/drivers/lab-stealth/lib.mjs        |  48 +++++
+ test/drivers/lab-stealth/lightdark.mjs  |  19 ++
+ test/drivers/lab-stealth/noisyfloor.mjs |  23 +++
+ 16 files changed, 915 insertions(+), 140 deletions(-)
