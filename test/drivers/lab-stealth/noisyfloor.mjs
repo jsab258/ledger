@@ -8,10 +8,15 @@ export default async function (door, { seed } = {}) {
   for (let n = 0; n < 2000; n++) {
     const t = await panelText(door);
     if (/\b(complete|completed|done|finished)\b/.test(t)) { await K.none(); await settle(); return; }
-    if (t.includes('hold w')) await K.only('KeyW');
-    else await K.none();
-    await door.tick({ steps: 30 });
-    await rest(60);
+    if (t.includes('hold w')) {
+      await K.only('KeyW');
+      await door.tick({ steps: 5 });
+      await rest(90);
+    } else {
+      await K.none();
+      await door.tick({ steps: 30 });
+      await rest(60);
+    }
   }
   await K.none();
   throw new Error('Noisy floors did not complete');

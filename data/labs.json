@@ -600,7 +600,7 @@
      "surface": "surf_iron",
      "x0": 52.5,
      "y0": 4.0,
-     "x1": 59.0,
+     "x1": 60.5,
      "y1": 6.6,
      "src": "1.4.3 metal deck (data/sounds.json surf_iron, CS-12 metal_deck); builder's first value for the zone"
     }

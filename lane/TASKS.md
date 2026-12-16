@@ -1,13 +1,10 @@
-# SB6 slice 1 tasks (B6 Sight and sound)
+# SB6 slice 2 tasks (B6 Sight and sound)
 
-1. Read the brief, oracle README/run/b6lib, B6 part lines and the existing labs, look, audio and main hooks. (done, read).
+1. Read slice 1 hand-off, oracle README/run/b6lib/cue_judged, drivers and current records. (done)
 2. Write lane/TASKS.md. (done)
-3. Data: add the B6 sight and sound map rows and the Stealth yard's two drills to data/. CHECK: labs.json parses; stealth block and two drills in place (done).
-4. Rules module: noiseReach, sightReach, Perception.h port, labBot, decision line. CHECK: 1766/1766 golden rows agree; O2/O3/O4 PASS both seeds (O3 via B-186) (done).
-5. Stealth yard menu, panel, drills and drivers. CHECK: quick no-render probes both drivers reach complete panel with Frank in control (done; full O1 owed).
-6. Light on Frank and light cue. CHECK: lightOnFrank gives 0.12, 0.25, 0.7 in the drill; look({ lightCue }) switch wired; full O6 owed (partial).
-7. Page reads wired: lightOnFrank, noiseReach, sightReach, labBot; perception kept unexposed per B-186; scene already exposed (done).
-8. Sound: wet step name step.surf_wet.gait_walk seen with levels; deck name and O5 levels owed a full oracle run (partial).
-9. Grime and wet rows: scene probe 220 pieces none missing grime/macro; wet 195 materials 0 without row after default row for unpatched materials (done; full O7 owed).
-10. Build and oracle runs: built a6cecbca1c7c; O2/O3/O4 seed 1990 pass; full O1/O5/O6/O7 and seed 20261207 next slice (partial).
-11. Decision lines B-186 to B-188, build/HANDOFF.json, lane/HANDOFF.md and lane/REPORT.md (done this slice).
+3. O7 seed 1990 by oracle on build a6cecbca1c7c. CHECK: PASS (220 pieces, 0 without grime/macro, 195 wet rows ok). (done)
+4. Diagnose O5: noisyfloor key run heard no step.* because 30-step ticks blocked the page past the 1.0 s step sound; fix driver ticks and extend metal deck zone past the post. CHECK: oracle key runs hear step.surf_wet.gait_walk and step.surf_iron.gait_walk with heardMs > 0 on both seeds (done; B-189).
+5. Rebuild/run O5 both seeds, O7 both seeds both drills, O6 machine both seeds, O3/O4 both seeds. CHECK: O3 PASS, O4 PASS, O5 PASS both seeds (gaps 5.1 and 4.0 dB), O6 machine PASS both seeds, O7 PASS both seeds (done).
+6. Run O1 key runs both seeds both drills. CHECK: judgeWhole true for all four key runs (done). Light and dark route P passes both seeds (pad only, applied complete, 2396 steps); Noisy floors P/R and Light and dark R owed next slice (partial).
+7. O6 judged half: owed to fresh reviewer (B6_AX11_VERDICTS); not run by builder (owed).
+8. Update lane/REPORT.md, build/HANDOFF.json, lane/HANDOFF.md, commit. (done)

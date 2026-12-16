@@ -1,41 +1,18 @@
-# SB6 slice 1 report: B6 Sight and sound
+# SB6 slice 2 report: B6 Sight and sound
+
+Build 99462ba9a688 (final). Whole-drill runs were made with the oracle's own b6lib.mjs playDrill and judges on four parallel workers because software rendering is slow; O3 and O4 were run with test/oracles/B6/run.mjs itself.
 
 ## Tests on both seeds
-- O1: not run by the oracle this slice (software rendering slow). Quick no-render probes: lightdark and noisyfloor both reach the complete panel with Frank in control; lightdark shows light 0.12, 0.25, 0.7. Owed on both seeds.
-- O2: PASS both seeds on final build a6cecbca1c7c. Seed 1990: out 99.0, 85.0, 16.3, 6.9, 22.4% of 2,000 (figures 99.8, 86.8, 18.7, 6.4, 25.2), 16,745 reaction events, mean 0.250 s, least 0.200 s, controls logged. Seed 20261207: out 99.6, 85.3, 16.3, 6.0, 23.7% of 2,000, 16,557 reaction events, mean 0.250 s, least 0.200 s, controls logged; reaches tied on both.
-- O3: PASS both seeds on the decision-line branch (B-186; no LEDGER.perception). Scratch port agreed with 1766 of 1766 golden rows and 2.2.3's six figures.
-- O4: PASS both seeds (3.6 m dry flags; x1.25 wet; x1.7 gravel; x2.1 metal; x0.5 crouch, slow, rain; 0 at noon).
-- O5: not run by the oracle; quick no-render probe on build b8d3aeb3b2f0 after mapping data/sounds.json surface ids to CS-12 surfaces: step.surf_wet.gait_walk max -29.8 dB, step.surf_iron.gait_walk max -25.5 dB, gap 4.3 dB (owed 3 dB or more and within 1 dB of 20 log10(2.1/1.25) = 4.5 dB). Full oracle run owed.
-- O6: not run by the oracle; full-render probe at the doorway (seed 1990, build a6cecbca1c7c): lightOnFrank 0.12, look({ lightCue: false }) answers false, corner brightness 0.024 with cue and 0.038 without (darkening 0.378), centre unchanged at 0.132. Full machine and judged halves owed.
-- O7: not run by the oracle; scene probe at Light and dark start: look({ surfaces: true }) 220 pieces, none without grime or a macro row; wet() 195 materials, 0 without a wet row after giving unpatched lit materials the default row.
+- O1: key runs pass for both drills on both seeds on the final build (Light and dark 2,336 steps, Noisy floors 2,526 steps; keyboard only; Labs and Stealth yard panels seen; Frank in control at start; done panel seen; no faults or page errors). Light and dark route P passes both seeds (pad only, 2,396 steps, applied complete true, done panel seen). Noisy floors route P and route R and Light and dark route R are owed the next slice.
+- O2: not rerun this slice; passed both seeds in slice 1 on build a6cecbca1c7c; labBot, its scenes and the stealth map rows it reads were not changed this slice.
+- O3: PASS both seeds on the final build (decision-line branch B-186 naming Perception.h; 2.2.3 figures by the port audit; slice 1 port agreed with 1,766 of 1,766 golden rows).
+- O4: PASS both seeds on the final build: 3.6 m dry flags at 03:00, x1.25 wet cobbles, x1.7 gravel, x2.1 metal deck, x0.5 crouched, slow walking and rain, 0 at noon.
+- O5: PASS both seeds on the final build. Seed 1990: step.surf_wet.gait_walk -26.9 dB, step.surf_iron.gait_walk -21.8 dB, deck over wet 5.1 dB. Seed 20261207: wet -26.1 dB, iron -22.1 dB, over 4.0 dB. The map's ratio wants 4.5 dB; both gaps are at least 3 dB and within 1 dB of 4.5 dB.
+- O6: machine half PASS both seeds on the final build: samples 38; darkening doorway 0.378 (11 samples), unlit street 0.299 (17), lamp 0.074 (10); doorway over lamp 0.304 (owed 0.05 or more); order holds. Judged half is owed to the fresh reviewer (no B6_AX11_VERDICTS record exists for the builder); the oracle as a whole therefore does not pass yet.
+- O7: PASS both seeds on the final build for both drills: look({ surfaces: true }) 220 pieces, 0 without grime, 0 without a macro row (drawn outside the root reported: town 74, Group 260); wet() 195 lit materials drawn, 0 without a good row.
 
 ## Change by file
-- data/labs.json: LAB-STEALTH marked built; two stealth drills (lightdark, noisyfloor) with light/surface zones and goals; stealth block with map numbers, bot values and Perception.h constants, each with src.
-- src/stealth.js (new): noiseReach, sightReach, labLightAt/labSurfaceAt/inZone/zoneNamed, Perception.h port (unexposed), careful labBot on the 1/60 s step.
-- src/labs.js: Stealth yard menu button and stealthLabHTML; surfaceAt drill zones and footstepName drill arg; light_hold, surface_walk_hold and stand_hold goals; cue_in text.
-- src/main.js: imports; labstealth panel; lab light and noiseReach overrides per step; fx.light snapped on the stepped clock; hook.look lightCue forces a redraw; hook.lightOnFrank/noiseReach/sightReach/labBot; wet() default row for unpatched materials.
-- src/audio.js: footstepName receives the active drill for surface zones.
-- src/render/look.js: LIGHT_CUE state and look({ lightCue }) in lookSwitch/lookNow.
-- src/render/effects.js: uCorner drops the light term when the cue is off.
-- test/drivers/lab-stealth/lib.mjs, lightdark.mjs, noisyfloor.mjs: drivers from title through Labs, Stealth yard and drills by cues; RESET export.
-- build/DECISIONS.md: B-186, B-187, B-188 appended.
-- build/HANDOFF.json, lane/HANDOFF.md, lane/REPORT.md, lane/TASKS.md.
-
-## git diff --stat origin/lane-base/look-b1...HEAD
- build/DECISIONS.md                      |   3 +
- build/HANDOFF.json                      | 203 +++++++++----------
- data/labs.json                          | 346 ++++++++++++++++++++++++++++++--
- lane/HANDOFF.md                         |  28 +++
- lane/REPORT.md                          |  40 ++++
- lane/STATE.json                         |  22 ++
- lane/TASKS.md                           |  13 ++
- src/audio.js                            |   2 +-
- src/labs.js                             |  41 +++-
- src/main.js                             |  26 ++-
- src/render/effects.js                   |   2 +-
- src/render/look.js                      |   4 +
- src/stealth.js                          | 259 ++++++++++++++++++++++++
- test/drivers/lab-stealth/lib.mjs        |  48 +++++
- test/drivers/lab-stealth/lightdark.mjs  |  19 ++
- test/drivers/lab-stealth/noisyfloor.mjs |  18 ++
- 16 files changed, 937 insertions(+), 137 deletions(-)
+- data/labs.json: Noisy floors metal deck surface zone x1 59.0 to 60.5 so a walk stopped by the post at 59.3 stays on surf_iron.
+- test/drivers/lab-stealth/noisyfloor.mjs: ticks 5 logic steps and rests 90 ms while the cue says hold W (30 steps and 60 ms while it says let go), so a 1.0 s footstep is still sounding when the oracle reads mix() after a tick.
+- build/DECISIONS.md: B-189 appended (driver tick cadence and deck zone, with the oracle levels and gaps).
+- lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md; build/HANDOFF.json.
