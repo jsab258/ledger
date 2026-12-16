@@ -2,16 +2,17 @@
  "kind": "slice",
  "step": "B4",
  "attempt": 1,
- "slice": 3,
+ "slice": 4,
  "run": "lane-SB4",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T08:39",
+ "written": "2026-12-16T09:54",
  "status": "ready to verify",
  "what_changed": [
-  "Slice 1 and 2: fight core in src/fightcore.js, Fight ring lab scenes one/behind/ladder, mouse door, fight sound rows; B-186 to B-189 (sound hold 1.0 s tail 0.12, lead 0.015 s in src/audio.js rowSound and data/labs.json fight_lab).",
-  "Slice 3: full B4 oracle suite O1 to O6 passed twice on both seeds on build de44de8c1675 (pass 1 and pass 2, exit 0 each; every verdict pass true). O6 all unheard counts 0, no music; O1 same record twice both seeds; O2 ties 45/45 off 0 and all timing checks true; O3 13 reads 0.5 s, 6 blocks in guard, 0 floored, slip 0 s / 0.30 s; O4 fist knockdown 0.70 s no ko nobody dead, choke out 7.6 s out 12 s nobody dead; O5 five rungs in order.",
-  "Slice 3: O5 route P passes both seeds on de44de8c1675 (pad presses); O5 route R passes both seeds but perturb applied complete false because the driver's start ticks 24 (41 with ladder default) and route R's mark is 156 (seed 1990) or 215 (seed 20261207) plus replay 120 (B-190). No game or driver change; verifier asked to pick route P or amend the B4 oracle mark window.",
-  "Slice 3 checks: data validator 0 failures in 292 files (0 of 9885 records without src); determinism lint not runnable (acorn missing in sparse copy); B1 walking tests not run (base B1 in progress)."
+  "Slice 1 and 2: fight core in src/fightcore.js, Fight ring lab scenes one/behind/ladder, mouse door, fight sound rows; B-186 to B-189.",
+  "Slice 3: full B4 oracle suite O1 to O6 passed twice on both seeds on build de44de8c1675 (out3p1, out3p2); O5 route P passes both seeds; route R not applied (B-190).",
+  "Slice 4 (fix round 1 after Claude check 1): data/labs.json pad_check restored byte for byte to origin/lane-base/look-b1, so the labs.json change is only the LAB-FIGHT additions plus one open_points line; sound_lead_s 0.015 trial: added to fight_lab and built 1ae47e550a59, where pass 1 gave O1 to O5 PASS on both seeds but O6 FAIL on both seeds (choke blow_whoosh unheard on both seeds; one pain_cry unseen on seed 20261207), so the key is removed and rowSound's lead stays 0 (src/audio.js comment corrected; B-189 corrected, B-191 added).",
+  "Slice 4 checks: determinism lint clean on src/fightcore.js (0 in 1) and root (0 in 122); data validator 0 failures in 292 files; B1 padcheck all passed on base and change, both seeds; B1 walking drivers (--only O1 --seed 1990) PASS on base and change with identical detail; final build 817acff23ba3 has the same parsed labs.json data and code as de44de8c1675 (only B1's pad_check text differs), so slice 3's two full passes on both seeds apply to its B4 runtime.",
+  "Slice 4 NOTE fixes: HANDOFF model string set to DeepSeek V4.1 Flash (deepseek-flash) with trailing newline; superseded slice 1 and 2 oracle outputs removed from lane/sub-B4; feel rows source label stays design value, the label B1's rows carry in the same file and one of 6.11.1's three labels; the door save/restore gap stays the open item B-190 names for B5 and the wiring slice."
  ],
  "files_touched": [
   "src/fightcore.js",
@@ -38,7 +39,12 @@
   "lane/sub-B4/out3-P-1990.json",
   "lane/sub-B4/out3-P-20261207.json",
   "lane/sub-B4/out3-R-1990.json",
-  "lane/sub-B4/out3-R-20261207.json"
+  "lane/sub-B4/out3-R-20261207.json",
+  "lane/sub-B4/out4p1-1990.json",
+  "lane/sub-B4/out4p1-20261207.json",
+  "lane/sub-B4/b1-base.json",
+  "lane/sub-B4/b1-change.json",
+  "lane/sub-B4/slice4-checks.txt"
  ],
  "failing_oracles": [],
  "open_items": {
@@ -66,8 +72,12 @@
     "source": "builder's first values (data/labs.json fight_lab)"
    },
    {
-    "row": "sound hold 1.0 s, tail share 0.12, sound lead 0.015 s",
-    "source": "builder's first values in data/labs.json fight_lab (B-188, B-189)"
+    "row": "sound hold 1.0 s and tail share 0.12",
+    "source": "builder's first values in data/labs.json fight_lab (B-188)"
+   },
+   {
+    "row": "sound lead",
+    "source": "0 (no sound_lead_s key in data/labs.json; rowSound in src/audio.js falls back to 0). 0.015 was tried in slice 4 and failed O6 on both seeds (B-189 corrected, B-191)"
    },
    {
     "row": "scene starts distance 1.25 m and 2.2 m at x 90 y 0, hour 4",
@@ -87,15 +97,17 @@
   "B-187",
   "B-188",
   "B-189",
-  "B-190"
+  "B-190",
+  "B-191"
  ],
  "minutes": 40,
  "faults": [],
- "next_action": "B4 is ready to verify on build de44de8c1675 with all six oracles passing twice on both seeds. For the second route pick route P (O5 passes on both seeds) or amend the B4 oracle's mark window for route R (B-190); if the window is amended, also relink the core after loadWeek rebuilds G.people. After green, wire the town's ladder fights to src/fightcore.js (CS-01) and open B5.",
+ "next_action": "B4 final build is 817acff23ba3; its parsed labs.json data and code equal de44de8c1675 (only B1 pad_check text differs), whose full oracle suite passed twice on both seeds in slice 3 (out3p1, out3p2); slice 4 pass 1 on 1ae47e550a59 with sound_lead_s 0.015 passed O1 to O5 both seeds and failed O6 both seeds, so the key was removed. For the second route pick route P (O5 passes both seeds) or amend the B4 oracle's mark window for route R (B-190); if amended, relink the core after loadWeek rebuilds G.people. After green, wire the town's ladder fights to src/fightcore.js (CS-01) and open B5.",
  "working_note": {
   "built": [
    "Slices 1 and 2: fight core in src/fightcore.js, Fight ring lab scenes (one, behind, ladder), mouse door, fight sound rows, B-186 to B-189.",
-   "Slice 3: full suite O1 to O6 passed twice on both seeds on de44de8c1675 (pass 1 and pass 2, exit 0); O6 unheard all 0, no music; data validator 0 failures in 292 files; O5 route P passes both seeds; O5 route R passes both seeds but route not applied (B-190: driver start 24 ticks, mark 156/215 plus replay 120)."
+   "Slice 3: full suite O1 to O6 passed twice on both seeds on de44de8c1675 (out3p1, out3p2, exit 0); data validator 0 failures in 292 files.",
+   "Slice 4: pad_check restored byte for byte; sound_lead_s 0.015 tried and removed (build 1ae47e550a59: O1-O5 pass both seeds, O6 fail both seeds); final build 817acff23ba3 has the same parsed data and code as de44de8c1675; determinism lint 0; B1 padcheck passed both builds, both seeds."
   ],
   "next": [
    "Verifier: second route pick P or amend the B4 oracle mark window for R (B-190); if amended, relink core after loadWeek people rebuild.",
@@ -103,44 +115,50 @@
   ],
   "files": [
    "src/fightcore.js: the fight core, scenes, events, sounds, ladder, grab/choke, pad mapping",
-   "src/audio.js: rowSound recipe player, hold 1.0 s tail 0.12 lead 0.015 s (B-188, B-189)",
+   "src/audio.js: rowSound recipe player, hold 1.0 s tail 0.12, lead 0 in src/audio.js (no fight_lab key)",
    "src/door.js: mouse button presses through the door",
    "src/player.js: core key/mouse routing",
    "src/main.js: lab wiring and coreStep",
    "src/labs.js: Fight ring menu and page",
-   "data/labs.json: fight_lab timing, sound_lead_s, scenes, LAB-FIGHT drills",
+   "data/labs.json: fight_lab timing, sound_hold_s/sound_tail_share, scenes, LAB-FIGHT drills; pad_check restored",
    "test/drivers/lab-fight/: lib, one, behind (CHOKE), ladder (default)",
-   "build/DECISIONS.md: B-186 to B-190",
-   "lane/sub-B4/out3p1-*.json, out3p2-*.json, out3-P/R-*.json: slice 3 oracle outputs"
+   "build/DECISIONS.md: B-186 to B-191 (B-189 corrected in slice 4)",
+   "lane/sub-B4/out3p1-*.json, out3p2-*.json, out3-P/R-*.json: slice 3 outputs (de44de8c1675)",
+   "lane/sub-B4/out4p1-*.json: slice 4 pass 1 on 1ae47e550a59 (O1-O5 pass both seeds, O6 fail both seeds with sound_lead_s 0.015)",
+   "lane/sub-B4/padcheck-*.log: B1 padcheck on base and change, both seeds"
   ],
   "tests_ran": [
    {
-    "test": "B4-O1..O6 pass 1, build de44de8c1675, both seeds",
-    "result": "all six PASS on 1990 and 20261207 (exit 0 each)"
+    "test": "B4 full suite pass 1 and pass 2, build de44de8c1675, seeds 1990 and 20261207",
+    "result": "all six PASS on both seeds in both passes (slice 3; out3p1/out3p2); final build 817acff23ba3 has identical parsed data and code to de44de8c1675 for B4"
    },
    {
-    "test": "B4-O1..O6 pass 2, build de44de8c1675, both seeds",
-    "result": "all six PASS on 1990 and 20261207 (exit 0 each)"
+    "test": "B4 full suite pass 1, build 1ae47e550a59 (with sound_lead_s 0.015), seeds 1990 and 20261207",
+    "result": "O1 to O5 PASS both seeds; O6 FAIL both seeds (choke whoosh unheard both; one pain_cry unseen seed 20261207); out4p1"
    },
    {
     "test": "B4-O5 --route P, build de44de8c1675, both seeds",
-    "result": "PASS both seeds"
+    "result": "PASS both seeds (slice 3)"
    },
    {
     "test": "B4-O5 --route R, build de44de8c1675, both seeds",
-    "result": "PASS both seeds, route not applied (B-190)"
+    "result": "PASS both seeds, route not applied (B-190, slice 3)"
+   },
+   {
+    "test": "determinism lint, src/fightcore.js and root",
+    "result": "0 in 1 simulation file and 0 in 122 simulation files"
    },
    {
     "test": "data validator",
     "result": "0 failures in 292 files"
    },
    {
-    "test": "determinism lint",
-    "result": "not runnable: acorn missing in sparse copy"
+    "test": "B1 padcheck (test/builder/b1_padcheck.mjs), base and change, seeds 1990 and 20261207",
+    "result": "all four runs PAD CHECK: all passed"
    },
    {
-    "test": "B1 walking tests",
-    "result": "not run: base lane-base/look-b1 has B1 in progress"
+    "test": "B1 walking drivers (test/oracles/B1 run --only O1 --seed 1990), base and change",
+    "result": "B1-O1 PASS on base and change, identical detail (all five walking drills, why null)"
    }
   ]
  },

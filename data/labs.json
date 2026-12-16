@@ -640,7 +640,6 @@
    }
   },
   "sound_hold_s": 1.0,
-  "sound_tail_share": 0.12,
-  "sound_lead_s": 0.015
+  "sound_tail_share": 0.12
  }
 }

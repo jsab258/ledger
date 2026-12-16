@@ -1,0 +1,32 @@
+B4 slice 4 evidence summary (text; raw logs were ignored by git)
+
+Builds:
+- base origin/lane-base/look-b1: 50c0478b51c1 (/home/claude/dist-SB4-base)
+- slice 3 source 1144967ba rebuilt: de44de8c1675 (/home/claude/dist-SB4-s3)
+- trial with sound_lead_s 0.015: 1ae47e550a59 (/home/claude/dist-SB4 before removal)
+- final: 817acff23ba3 (/home/claude/dist-SB4), parsed labs.json equal to de44de8c1675
+
+Determinism lint:
+LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/determinism_lint.mjs --files src/fightcore.js
+  DETERMINISM LINT: 0 in 1 simulation files (exit 0)
+LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/determinism_lint.mjs --root .
+  DETERMINISM LINT: 0 in 122 simulation files (exit 0)
+
+Data validator:
+python3 harness/data_validator.py --data data
+  DATA VALIDATOR: 0 failures in 292 files (0 of 9885 records without src) (exit 0)
+
+B1 padcheck (test/builder/b1_padcheck.mjs): all four runs exit 0, last line "PAD CHECK: all passed"
+- change dist-SB4 seed 1990
+- change dist-SB4 seed 20261207
+- base dist-SB4-base seed 1990
+- base dist-SB4-base seed 20261207
+
+B1 walking drivers (node test/oracles/B1/run.mjs DIST --only O1 --seed 1990):
+- base dist-SB4-base: B1-O1 PASS, detail five drills pace/turns/rooms/doors/recentre all why null titleLabs true
+- change dist-SB4: B1-O1 PASS, identical detail
+
+B4 pass 1 on trial build 1ae47e550a59 (sound_lead_s 0.015), seeds 1990 and 20261207:
+- O1 PASS, O2 PASS, O3 PASS, O4 PASS, O5 PASS on both seeds
+- O6 FAIL on both seeds: choke blow_whoosh unheard both seeds; one pain_cry unseen seed 20261207 (detail in out4p1-1990.json and out4p1-20261207.json)
+B4 full suite passes 1 and 2 on de44de8c1675, both seeds: all six PASS (out3p1-*.json, out3p2-*.json)

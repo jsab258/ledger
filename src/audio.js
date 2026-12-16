@@ -370,9 +370,9 @@ export function rowSound(id, loud) {
   const rec = row.recipe;
   if (!rec || !Array.isArray(rec.layers)) return true;
   const fl = LAB.fight_lab || {};
-  const hold = fl.sound_hold_s || 0, tail = fl.sound_tail_share || 0, lead = fl.sound_lead_s || 0;
+  const hold = fl.sound_hold_s || 0, tail = fl.sound_tail_share || 0, lead = fl.sound_lead_s || 0; // B-191: no sound_lead_s key in data/labs.json; lead is 0 (0.015 made O6 miss sounds)
   for (const l of rec.layers) {
-    const at = (l.start_s || 0) + lead; // B-189: a short lead puts the first sampled read at heardMs 0, so a same-row sound started the step before cannot tie it
+    const at = (l.start_s || 0) + lead;
     const a = l.attack_s || 0.001;
     const d = Math.max(l.decay_s || 0.1, hold);
     const vol = Math.pow(10, (l.gain_db || -12) / 20);

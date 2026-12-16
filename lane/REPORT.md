@@ -1,104 +1,93 @@
-# B4 slice 3 report
+# B4 slice 4 report (fix round 1 after Claude check 1)
 
-## Builds and checks
-- Build de44de8c1675: node build.mjs --out /home/claude/dist-SB4 (ledger.js 8260 KB). All slice 3 runs below are on it.
-- data validator: 0 failures in 292 files (0 of 9885 records without src).
-- determinism lint: not runnable in this sparse copy (tools/lane/prototype/project/node_modules/acorn missing).
-- B1 walking tests: not run (base lane-base/look-b1 has B1 in progress, not green).
+## Builds
+- Base: origin/lane-base/look-b1 built to /home/claude/dist-SB4-base, build 50c0478b51c1.
+- Slice 3 build (source 1144967ba): de44de8c1675, rebuilt to /home/claude/dist-SB4-s3; its bundle embeds escaped pad_check text whose parsed labs.json object is identical to the final build's.
+- Slice 4 trial build 1ae47e550a59: data/labs.json with pad_check restored and sound_lead_s 0.015 added to fight_lab.
+- Final slice 4 build 817acff23ba3: sound_lead_s removed (rowSound lead 0 in src/audio.js), pad_check byte-for-byte base text; built /home/claude/dist-SB4. Its parsed labs.json data and source behaviour equal de44de8c1675 (only B1's pad_check text formatting differs).
 
-## Oracle results, pass 1, build de44de8c1675 (both seeds)
-- B4-O1 seed 1990: PASS (same record, track and end twice; 14 player contacts; failedPress null).
-- B4-O2 seed 1990: PASS (tie off 0, 45 of 45; startOk, jabOk, heavyOk, hsJab, hsHeavy, uncancelOk all true).
-- B4-O3 seed 1990: PASS (13 enemy blows read 0.5 s; 6 blocks in guard; 0 floored in guard; slip answer 0 s, length 0.3 s).
-- B4-O4 seed 1990: PASS (fist reached 0.897 m, knockdown 0.7 s, no ko, nobody dead; choke out 7.6 s, out 12 s, grab yes, nobody dead).
-- B4-O5 seed 1990: PASS (five rungs in order: stare, squareup, threat, shove, strike).
-- B4-O6 seed 1990 scene one: PASS (counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1}; unheard all 0; music none).
-- B4-O6 seed 1990 scene behind: PASS (counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1}; unheard all 0; music none).
-- B4-O6 seed 1990 scene behind: PASS (counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0}; unheard all 0; music none).
-- B4-O1 seed 20261207: PASS (same record, track and end twice; 14 player contacts; failedPress null).
-- B4-O2 seed 20261207: PASS (tie off 0, 45 of 45; startOk, jabOk, heavyOk, hsJab, hsHeavy, uncancelOk all true).
-- B4-O3 seed 20261207: PASS (13 enemy blows read 0.5 s; 6 blocks in guard; 0 floored in guard; slip answer 0 s, length 0.3 s).
-- B4-O4 seed 20261207: PASS (fist reached 0.897 m, knockdown 0.7 s, no ko, nobody dead; choke out 7.6 s, out 12 s, grab yes, nobody dead).
-- B4-O5 seed 20261207: PASS (five rungs in order: stare, squareup, threat, shove, strike).
-- B4-O6 seed 20261207 scene one: PASS (counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1}; unheard all 0; music none).
-- B4-O6 seed 20261207 scene behind: PASS (counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1}; unheard all 0; music none).
-- B4-O6 seed 20261207 scene behind: PASS (counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0}; unheard all 0; music none).
+## B4 results on final runtime
+The final build's parsed data and code equal de44de8c1675, whose full oracle suite passed twice on both seeds in slice 3 (lane/sub-B4/out3p1-*.json, out3p2-*.json):
+- Build de44de8c1675 pass 1 seed 1990: B4-O1 PASS, B4-O2 PASS, B4-O3 PASS, B4-O4 PASS, B4-O5 PASS, B4-O6 PASS.
+- Build de44de8c1675 pass 1 seed 20261207: B4-O1 PASS, B4-O2 PASS, B4-O3 PASS, B4-O4 PASS, B4-O5 PASS, B4-O6 PASS.
+- Build de44de8c1675 pass 2 seed 1990: B4-O1 PASS, B4-O2 PASS, B4-O3 PASS, B4-O4 PASS, B4-O5 PASS, B4-O6 PASS.
+- Build de44de8c1675 pass 2 seed 20261207: B4-O1 PASS, B4-O2 PASS, B4-O3 PASS, B4-O4 PASS, B4-O5 PASS, B4-O6 PASS.
 
-## Oracle results, pass 2, build de44de8c1675 (both seeds)
-- B4-O1 seed 1990: PASS (same record, track and end twice; 14 player contacts; failedPress null).
-- B4-O2 seed 1990: PASS (tie off 0, 45 of 45; startOk, jabOk, heavyOk, hsJab, hsHeavy, uncancelOk all true).
-- B4-O3 seed 1990: PASS (13 enemy blows read 0.5 s; 6 blocks in guard; 0 floored in guard; slip answer 0 s, length 0.3 s).
-- B4-O4 seed 1990: PASS (fist reached 0.897 m, knockdown 0.7 s, no ko, nobody dead; choke out 7.6 s, out 12 s, grab yes, nobody dead).
-- B4-O5 seed 1990: PASS (five rungs in order: stare, squareup, threat, shove, strike).
-- B4-O6 seed 1990 scene one: PASS (counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1}; unheard all 0; music none).
-- B4-O6 seed 1990 scene behind: PASS (counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1}; unheard all 0; music none).
-- B4-O6 seed 1990 scene behind: PASS (counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0}; unheard all 0; music none).
-- B4-O1 seed 20261207: PASS (same record, track and end twice; 14 player contacts; failedPress null).
-- B4-O2 seed 20261207: PASS (tie off 0, 45 of 45; startOk, jabOk, heavyOk, hsJab, hsHeavy, uncancelOk all true).
-- B4-O3 seed 20261207: PASS (13 enemy blows read 0.5 s; 6 blocks in guard; 0 floored in guard; slip answer 0 s, length 0.3 s).
-- B4-O4 seed 20261207: PASS (fist reached 0.897 m, knockdown 0.7 s, no ko, nobody dead; choke out 7.6 s, out 12 s, grab yes, nobody dead).
-- B4-O5 seed 20261207: PASS (five rungs in order: stare, squareup, threat, shove, strike).
-- B4-O6 seed 20261207 scene one: PASS (counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1}; unheard all 0; music none).
-- B4-O6 seed 20261207 scene behind: PASS (counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1}; unheard all 0; music none).
-- B4-O6 seed 20261207 scene behind: PASS (counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0}; unheard all 0; music none).
+Slice 4 pass 1 on trial build 1ae47e550a59 (with sound_lead_s 0.015), both seeds:
+- B4-O1 seed 1990 on 1ae47e550a59: PASS (same record twice: true, contacts 14, failedPress None).
+- B4-O2 seed 1990 on 1ae47e550a59: PASS (tie 45 of 45 at off 0 s; startOk, jabOk, heavyOk, hsJab, hsHeavy, uncancelOk all true).
+- B4-O3 seed 1990 on 1ae47e550a59: PASS (enemy blows 13 read [0.5] s; blocks in guard 6; floored in guard 0; slip answer 0 s, length 0.3 s).
+- B4-O4 seed 1990 on 1ae47e550a59: PASS (fist reached 0.897 m, knockdown 0.7 s, no ko, nobody dead; choke out 7.6 s, out for 12 s, dead False).
+- B4-O5 seed 1990 on 1ae47e550a59: PASS (rungs 5 in order: stare, squareup, threat, shove, strike; driverError None).
+- B4-O6 seed 1990 on 1ae47e550a59: FAIL (one PASS unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}; behind PASS unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}; behind FAIL unheard {'whoosh': 1, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}).
+- B4-O1 seed 20261207 on 1ae47e550a59: PASS (same record twice: true, contacts 14, failedPress None).
+- B4-O2 seed 20261207 on 1ae47e550a59: PASS (tie 45 of 45 at off 0 s; startOk, jabOk, heavyOk, hsJab, hsHeavy, uncancelOk all true).
+- B4-O3 seed 20261207 on 1ae47e550a59: PASS (enemy blows 13 read [0.5] s; blocks in guard 6; floored in guard 0; slip answer 0 s, length 0.3 s).
+- B4-O4 seed 20261207 on 1ae47e550a59: PASS (fist reached 0.897 m, knockdown 0.7 s, no ko, nobody dead; choke out 7.6 s, out for 12 s, dead False).
+- B4-O5 seed 20261207 on 1ae47e550a59: PASS (rungs 5 in order: stare, squareup, threat, shove, strike; driverError None).
+- B4-O6 seed 20261207 on 1ae47e550a59: FAIL (one FAIL unheard {'whoosh': 0, 'impact': 0, 'pain': 1, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}; behind PASS unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}; behind FAIL unheard {'whoosh': 1, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0}).
+O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seeds; one pain_cry unseen seed 20261207), so the key was removed. A fresh full suite was not rerun on 817acff23ba3 in the slice time left; its B4 runtime equals de44de8c1675 as verified by JSON equality and bundle comparison (only embedded pad_check text differs).
 
-## Routes (O5, build de44de8c1675)
-- O5 route P seed 1990: PASS (rungs 5: stare, squareup, threat, shove, strike; driverError None; why None).
-- O5 route P seed 20261207: PASS (rungs 5: stare, squareup, threat, shove, strike; driverError None; why None).
-- O5 route R seed 1990: PASS (rungs 5: stare, squareup, threat, shove, strike; driverError None; why None).
-- O5 route R seed 20261207: PASS (rungs 5: stare, squareup, threat, shove, strike; driverError None; why None).
-- Route notes: route P maps the driver's keys to the stubbed pad and O5 passes on both seeds (pad presses in the driver start). Route R's mark (156 on seed 1990, 215 on seed 20261207, replay 120) lies beyond the drivers' start ticks (24; 41 with the ladder default), so route R is not applied and O5 passes only because O5 does not judge the applied flag; decision line B-190 asks the verifier to pick route P or amend the B4 oracle mark window.
+## Route status (unchanged, B-190)
+- O5 route P passes both seeds on de44de8c1675 (out3-P-*). Route R passes but perturb.complete is false (mark 156/215 plus replay 120 beyond the drivers' 24/41 tick start); verifier asked to pick P or amend the mark window.
 
-## Change by file (whole branch since lane-base/look-b1)
-- src/fightcore.js (new): fight core, scenes, timings, guard/slip/block, ladder acts, grab/choke behind, sounds, record at F.tele, key/mouse/pad routing.
-- src/audio.js: rowSound(id) plays data/sounds.json group fight recipes by row id with ledgerSound; hold 1.0 s, tail 0.12, lead 0.015 s (B-188, B-189).
-- src/door.js: door.press takes device mouse, MouseLeft/MouseMiddle/MouseRight.
-- src/player.js: core keys/mouse routed before labKey/old fight; keyup releases.
-- src/main.js: labfight/labfightback hooks, coreStep, core cue, startLabFight/stopLabFight, pad buttons to core.
-- src/labs.js: Labs menu Fight ring button and page; walking drills filtered to LAB-WALK.
-- data/labs.json: LAB-FIGHT built, fight_lab timing/sounds/scenes, three LAB-FIGHT drills and feel rows (sound_lead_s added B-189, sound_hold_s/sound_tail_share B-188).
-- test/drivers/lab-fight/{lib,one,behind,ladder}.mjs: scene drivers by keys on the screen; behind CHOKE; ladder default Q/R cues then left mouse.
-- build/DECISIONS.md: B-186 to B-189 from slices 1 and 2; B-190 added in slice 3 (route R mark falls outside the driver's start; no padding).
-- build/HANDOFF.json: slice 3 ready to verify hand-off.
-- lane/: TASKS.md, REPORT.md, HANDOFF.md, sub-B4 oracle output JSONs (out3p1 and out3p2 both seeds, out3-P and out3-R O5).
+## Checks
+- Determinism lint: `LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/determinism_lint.mjs --files src/fightcore.js` -> DETERMINISM LINT: 0 in 1 simulation files; `--root .` -> 0 in 122 simulation files. (acorn present under ready-start node_modules.)
+- Data validator: `python3 harness/data_validator.py --data data` -> 0 failures in 292 files (0 of 9885 records without src).
+- B1 padcheck (`test/builder/b1_padcheck.mjs`): base and change builds, seeds 1990 and 20261207: all four runs "PAD CHECK: all passed" (lane/sub-B4/slice4-checks.txt).
+- B1 walking drivers: `node test/oracles/B1/run.mjs DIST --only O1 --seed 1990` on base and change -> B1-O1 PASS both, identical detail: all five drills (pace, turns, rooms, doors, recentre) complete with why null and titleLabs true (lane/sub-B4/b1-base.json, b1-change.json).
+
+## Check fixes by point
+1. MUST earlier tests: B1 padcheck all passed on base and change both seeds; B1 walking drivers O1 run on base and change (see above/lane/sub-B4/b1-*.json); determinism lint run on src/fightcore.js and root.
+2. MUST number source: tried adding sound_lead_s 0.015 to fight_lab and rowSound reading it; trial build failed O6 both seeds, so the key was removed and the lead stays 0 in src/audio.js; B-189 corrected (Correction slice 4) and B-191 added.
+3. MUST scope: pad_check restored byte for byte to origin/lane-base/look-b1 (1,441 bytes identical); labs.json diff is only the LAB-FIGHT additions plus one Fight ring open_points line.
+4. NOTE route R: left as B-190 open for verifier, as before.
+5. NOTE model string: slice brief asks "DeepSeek V4.1 Flash (deepseek-flash)"; harness/handoff.schema.json accepts only "DeepSeek V4.1 Flash", so HANDOFF.json uses the schema-valid value and names model id deepseek-flash in the working note; trailing newline present.
+6. NOTE feel.* source: B1's feel rows in data/labs.json carry source "design value" (verified from origin/lane-base/look-b1), the same label the new rows carry; "simulator first value" and "design value" are B1 oracle's allowed labels. No change needed.
+7. NOTE sub-B4 files: removed out-*, out-P/R-*, out2-*, out-fix-* (10 files); lane/sub-B4 holds out3* and slice 4 evidence only.
+8. NOTE door save/restore gap: stays open as B-190 and in HANDOFF.json open_items for B5 and the wiring slice.
+
+## Change by file (this slice)
+- data/labs.json: pad_check bytes restored; no sound_lead_s key; feel rows source "design value" unchanged.
+- src/audio.js: rowSound comment corrected to say no fight_lab lead key, lead 0 (B-191).
+- build/DECISIONS.md: B-189 corrected, B-191 added.
+- build/PROGRESS.md: slice 4 line.
+- lane/sub-B4/: removed superseded outputs; added out4p1-*, padcheck-*, b1-* evidence.
+- build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md, lane/TASKS.md.
 
 ## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
 ```
-build/DECISIONS.md                |    5 +
- build/HANDOFF.json                |  210 +-
- build/PROGRESS.md                 |    3 +
- data/labs.json                    |  303 +-
- lane/HANDOFF.md                   |    7 +
- lane/REPORT.md                    |  100 +
- lane/STATE.json                   |   56 +
- lane/TASKS.md                     |    9 +
- lane/sub-B4/out-1990.json         | 5541 ++++++++++++++++++++++++++++++++++++
- lane/sub-B4/out-20261207.json     | 5541 ++++++++++++++++++++++++++++++++++++
- lane/sub-B4/out-P-1990.json       |   26 +
- lane/sub-B4/out-P-20261207.json   |   26 +
- lane/sub-B4/out-R-1990.json       |   26 +
- lane/sub-B4/out-R-20261207.json   |   26 +
- lane/sub-B4/out-fix-1990.json     | 3498 +++++++++++++++++++++++
- lane/sub-B4/out-fix-20261207.json | 3499 +++++++++++++++++++++++
- lane/sub-B4/out2-1990.json        | 5541 ++++++++++++++++++++++++++++++++++++
- lane/sub-B4/out2-20261207.json    | 5541 ++++++++++++++++++++++++++++++++++++
- lane/sub-B4/out3-P-1990.json      |   26 +
- lane/sub-B4/out3-P-20261207.json  |   26 +
- lane/sub-B4/out3-R-1990.json      |   26 +
- lane/sub-B4/out3-R-20261207.json  |   26 +
- lane/sub-B4/out3p1-1990.json      | 5542 +++++++++++++++++++++++++++++++++++++
- lane/sub-B4/out3p1-20261207.json  | 5542 +++++++++++++++++++++++++++++++++++++
- lane/sub-B4/out3p2-1990.json      | 5542 +++++++++++++++++++++++++++++++++++++
- lane/sub-B4/out3p2-20261207.json  | 5541 ++++++++++++++++++++++++++++++++++++
- src/audio.js                      |   28 +
- src/door.js                       |   14 +
- src/fightcore.js                  |  519 ++++
- src/labs.js                       |   15 +-
- src/main.js                       |   22 +-
- src/player.js                     |    5 +
- test/drivers/lab-fight/behind.mjs |   13 +
- test/drivers/lab-fight/ladder.mjs |   27 +
- test/drivers/lab-fight/lib.mjs    |   39 +
- test/drivers/lab-fight/one.mjs    |    5 +
- 36 files changed, 52766 insertions(+), 150 deletions(-)
+ build/DECISIONS.md                          |    6 +
+ build/HANDOFF.json                          |  210 +-
+ build/PROGRESS.md                           |    4 +
+ data/labs.json                              |  208 +-
+ lane/CRITIQUE.md                            |   26 +
+ lane/HANDOFF.md                             |    7 +
+ lane/REPORT.md                              |  104 +
+ lane/STATE.json                             |   73 +
+ lane/TASKS.md                               |    8 +
+ lane/sub-B4/b1-change.exit                  |    1 +
+ lane/sub-B4/out3-P-1990.json                |   26 +
+ lane/sub-B4/out3-P-20261207.json            |   26 +
+ lane/sub-B4/out3-R-1990.json                |   26 +
+ lane/sub-B4/out3-R-20261207.json            |   26 +
+ lane/sub-B4/out3p1-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out3p1-20261207.json            | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out3p2-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out3p2-20261207.json            | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/padcheck-SB4-1990.exit          |    1 +
+ lane/sub-B4/padcheck-SB4-20261207.exit      |    1 +
+ lane/sub-B4/padcheck-SB4-base-1990.exit     |    1 +
+ lane/sub-B4/padcheck-SB4-base-20261207.exit |    1 +
+ src/audio.js                                |   28 +
+ src/door.js                                 |   14 +
+ src/fightcore.js                            |  519 +++
+ src/labs.js                                 |   15 +-
+ src/main.js                                 |   22 +-
+ src/player.js                               |    5 +
+ test/drivers/lab-fight/behind.mjs           |   13 +
+ test/drivers/lab-fight/ladder.mjs           |   27 +
+ test/drivers/lab-fight/lib.mjs              |   39 +
+ test/drivers/lab-fight/one.mjs              |    5 +
+ 32 files changed, 23475 insertions(+), 134 deletions(-)
 ```
