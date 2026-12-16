@@ -2,18 +2,27 @@
  "kind": "slice",
  "step": "C6",
  "attempt": 3,
- "slice": 3,
+ "slice": 4,
  "run": "lane-20261216-1014",
  "model": "DeepSeek V4.1 Flash (deepseek-flash)",
- "written": "2026-12-16T10:56",
+ "written": "2026-12-16T11:25",
  "status": "continue",
  "what_changed": [
-  "No source or data change: the bright-spell tuning trials were all reverted (git checkout src/render/effects.js data/look.json), so src/ and data/ stand as slice 2 left them (look.spell_exposure 2.7).",
-  "test/builder/SC6/probe.mjs added: prints eye adaptation, measured scene, exposure and the C6-O3 shade ratio at the three stands in O3 order on one seed, for tuning in about 90 s.",
-  "Official C6-O1 and C6-O3 re-run on the rebuilt dist-SC6; results in lane/REPORT.md."
+  "data/look.json: look.spell_exposure 2.7 -> 2.15, look.spell_sky_light_share 1.3 -> 1.6 (src notes updated).",
+  "src/render/effects.js: in a bright spell the wet ground's mirror stands at look.rain_film's 1.9 multiple by day (U.uSkyMir = RAIN_FILM[7]); comment updated.",
+  "Five frames retaken on final build 2e1c938bca3f (test/builder/SC6/game-*.jpg); test/builder/SC6/maskshot.mjs debug script added; build/DECISIONS.md B-188.",
+  "Official C6-O3 passes both seeds (landing 1.391, quay 0.888, mickeys_front 0.810). White sunlit-view clear trial reverted (failed O3 shade count)."
  ],
  "files_touched": [
-  "test/builder/SC6/probe.mjs",
+  "data/look.json",
+  "src/render/effects.js",
+  "test/builder/SC6/game-landing-grey.jpg",
+  "test/builder/SC6/game-landing-bright.jpg",
+  "test/builder/SC6/game-landing-rain.jpg",
+  "test/builder/SC6/game-mickeys_front-grey.jpg",
+  "test/builder/SC6/game-mickeys_front-bright.jpg",
+  "test/builder/SC6/maskshot.mjs",
+  "build/DECISIONS.md",
   "build/HANDOFF.json",
   "lane/TASKS.md",
   "lane/REPORT.md",
@@ -21,21 +30,22 @@
  ],
  "failing_oracles": [
   {
-   "oracle": "C6-O4 dry under cover, C6-O6 judge",
-   "last_error": "not run this slice (time); O6 needs the verifier's judge record"
-  },
-  {
-   "oracle": "C6-O7 as it stands (with pictures)",
-   "last_error": "passed on the no-render copy both seeds in slice 2; the with-pictures walk is over 20 minutes a seed here"
-  },
-  {
    "oracle": "The five views beside F01",
-   "last_error": "bright spell at exposure 2.7 still reads washed out against F01's bright frames (landing and Mickey's front); no lever tried so far kept C6-O3 and lowered it"
+   "last_error": "bright spell still reads washed and flat (pale sky, faint shadows) beside F01 bright frames; grey day and rain landing deck still gives back little sky"
+  },
+  {
+   "oracle": "C6-O4 dry under cover, C6-O6 judge",
+   "last_error": "not run this slice (time); O6 needs the verifier judge record"
+  },
+  {
+   "oracle": "C6-O7 with pictures",
+   "last_error": "passed on no-render copy both seeds in slice 2; full with-picture walk over 20 minutes a seed here"
   }
  ],
  "open_items": {
   "not_designed": [
-   "The bright spell look beside F01: C6-O3 forces high spell exposure (2.65 to 2.7) because shaded pixels darken almost linearly with exposure and the grey day's half-stop lift raised the bar; at that exposure the sunlit brick and sky read pale. Next: understand the O3 sunlit view mask (sky/water pixels are left as drawn and join the shade set when darker than 128, which blocked darkening the visible sky), or find another highlight-shoulder lever."
+   "A highlight-shoulder or sun/sky balance lever for the bright spell that cuts pale sky and brick without lowering C6-O3 Mickey's front below 0.8 (now 0.810 at exposure 2.15).",
+   "Grey day and rain landing deck sky reflection beside F01's."
   ],
   "cannots": [
    {
@@ -46,7 +56,15 @@
   "number_sources": [
    {
     "row": "look.spell_exposure",
-    "source": "unchanged 2.7 (slice 2, fitted to C6-O3 both seeds); probe numbers for seven alternatives are in lane/REPORT.md"
+    "source": "2.15, fitted to C6-O3 both seeds (0.810 Mickey's front) with mirror lift and sky share 1.6; probe table in lane/REPORT.md"
+   },
+   {
+    "row": "look.spell_sky_light_share",
+    "source": "1.6, paired with exposure 2.15 (was 1.3)"
+   },
+   {
+    "row": "U.uSkyMir in a bright spell",
+    "source": "RAIN_FILM[7] = 1.9 (look.rain_film share), measured by probe and official O3"
    }
   ],
   "proxies": [],
@@ -54,40 +72,39 @@
  },
  "working_note": {
   "built": [
-   "No game change this slice; src/ and data/ identical to slice 2 (build e17372b1ed45).",
-   "probe.mjs measures eye/exposure and the O3 shade ratio on the three stands.",
-   "Seven bright-spell settings probed and reverted; the cause of the O3/washout tension is measured and recorded in lane/REPORT.md: exposure is the only strong lever on the shaded mean, sky light share barely moves shade, and darkening the visible sky lowers the O3 ratio because sky pixels left as drawn in the sunlit view count as shade."
+   "Bright spell tuned: look.spell_exposure 2.15 (was 2.7), look.spell_sky_light_share 1.6 (was 1.3), spell wet-ground mirror lifted to look.rain_film[7] 1.9 (effects.js uSkyMir).",
+   "Official C6-O3 passes both seeds on build 2e1c938bca3f: landing 1.391, quay 0.888, mickeys_front 0.810.",
+   "Five frames retaken; bright frames still read paler and flatter than F01's; grey and rain views unchanged."
   ],
   "next": [
-   "Decide how the sunlit view should treat sky/water pixels (it is the game's own LEDGER.wet view, grime.js VIEW_F), or find a highlight shoulder for the bright spell, so the spell can sit darker without losing C6-O3.",
-   "Retake the five frames after any change and judge them beside F01's; then run C6-O4, O6 and C5b-O1/O4 (O1, O2, O3, O5 pass both seeds)."
+   "Find a highlight-shoulder or sun/sky balance lever so the bright spell can sit darker without dropping Mickey's front below 0.8 (margin 0.810 is thin).",
+   "Address the grey day and rain landing deck giving back little sky; then retake frames and run C6-O4, O6 and the earlier steps' tests."
   ],
   "files": [
-   "test/builder/SC6/probe.mjs: one-seed three-stand eye and O3 probe",
-   "test/builder/SC6/frames.mjs: five-view frames",
-   "data/look.json: look.spell_exposure 2.7, look.spell_sky_light_share 1.3"
+   "data/look.json: look.spell_exposure 2.15, look.spell_sky_light_share 1.6",
+   "src/render/effects.js: uSkyMir spell branch 1.9, comment",
+   "test/builder/SC6/frames.mjs, probe.mjs, maskshot.mjs",
+   "test/builder/SC6/game-*.jpg"
   ],
   "tests_ran": [
    {
-    "test": "C6-O1 official run.mjs both seeds",
-    "result": "pass (198 lit, 96 outdoor, all listed; kinds default, paving, asphalt, kerbstone, paint, glass, metal)"
+    "test": "C6-O3 official run.mjs --only O3",
+    "result": "PASS both seeds: landing 1.391, quay 0.888, mickeys_front 0.810; mickeys_yard shadeShare 0.095 not counted"
    },
    {
-    "test": "C6-O3 official run.mjs both seeds",
-    "result": "pass both seeds (1.458 / 1.011 / 0.898, both seeds identical)"
-   },
-   {
-    "test": "probe.mjs seed 1990 slice-2 settings",
-    "result": "ratios 1.458 / 1.011 / 0.898; means 0.583 / 0.532 / 0.540"
-   },
-   {
-    "test": "data_validator",
+    "test": "python3 harness/data_validator.py --data data",
     "result": "0 failures in 292 files"
    },
    {
-    "test": "build.mjs --out /home/claude/dist-SC6",
-    "result": "built e17372b1ed45"
+    "test": "node build.mjs --out /home/claude/dist-SC6",
+    "result": "built 2e1c938bca3f"
+   },
+   {
+    "test": "probe.mjs (seed 1990)",
+    "result": "exposure 2.0: 1.360 / 0.858 / 0.780; 1.75: 1.301 / 0.801 / 0.725; 1.25 sky 2.6: 1.325 / 0.519 / 1.314"
    }
   ]
- }
+ },
+ "slice_no": 4,
+ "next_action": "Tune the bright spell highlight shoulder / sun-sky balance to cure the washed frames while keeping C6-O3 >= 0.8; then the grey/rain deck sky reflection."
 }

@@ -589,9 +589,9 @@
   },
   {
    "id": "look.spell_sky_light_share",
-   "value": 1.3,
+   "value": 1.6,
    "unit": "x",
-   "src": "the sky light kept in a bright spell, as a multiple of the old grey day's sky light (C5b's first value was 0.72, so shadows are not black). LOOK-1: raised so that what stands in shade in a spell keeps about the grey day's own light (C6's Finish and 5.12.2 step 2: the shaded street keeps 0.8 of the grey day's luminance; after rain the sky is no darker for the sun coming out), now that the grey day's own sky light stands at 1.5 (look.grey_key)"
+   "src": "the sky light kept in a bright spell, as a multiple of the old grey day's sky light (C5b's first value was 0.72, so shadows are not black). LOOK-1: raised to 1.3 so that what stands in shade in a spell keeps about the grey day's own light (C6's Finish and 5.12.2 step 2: the shaded street keeps 0.8 of the grey day's luminance). C6 follow-up (slice 4): 1.6, paired with lower look.spell_exposure 2.15 and the spell's wet-ground mirror lift so the bright spell reads less pale beside F01's bright frames"
   },
   {
    "id": "look.noise_aa",
@@ -619,9 +619,9 @@
   },
   {
    "id": "look.spell_exposure",
-   "value": 2.7,
+   "value": 2.15,
    "unit": "",
-   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b 1.2): the spell's exposure over what the eye settles at, set by the blown-pixel measure at the three stands and by F01's brighter spell. C6 follow-up: raised to 1.46 (1.2 times 0.8/0.66) so the shaded street at Mickey's front keeps 0.8 of the grey day's luminance (C6-O3; LOOK-1 read 0.66 at this row 1.2)"
+   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b 1.2). C6 follow-up (slice 4): 2.15 with look.spell_sky_light_share 1.6 and the spell's wet-ground mirror lifted (effects.js uSkyMir, look.rain_film share 1.9): the shaded street at Mickey's front keeps 0.8 of the grey day's luminance (C6-O3; the eye sits at its 0.6 floor at two stands, so exposure is the remaining lever on shade; 2.0 read 0.780 at Mickey's front, 2.7 read washed out beside F01)"
   },
   {
    "id": "look.air_density_share",

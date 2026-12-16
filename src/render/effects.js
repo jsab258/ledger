@@ -1074,9 +1074,10 @@ export function frame(dt, t, cost) {
   // LOOK-1b (the grey day): the picture's sky is drawn darker than the light it gives the street (the sky light
   // stands at look.grey_key's gain over it), so wet ground that mirrored the picture's sky read matte and dead. While
   // rain falls by day, what the ground mirrors stands at look.rain_film's multiple of its picture, toward the level
-  // the sky lights the street by (grime.js GROUND_REFL eases it off where the eye looks along the ground). Not in a
-  // bright spell, not by night, not once the rain is off.
-  U.uSkyMir.value = ins || spell ? 1 : 1 + (RAIN_FILM[7] - 1) * clamp(w.rain / RAIN_FILM[1], 0, 1) * (1 - n);
+  // the sky lights the street by (grime.js GROUND_REFL eases it off where the eye looks along the ground). In a
+  // bright spell the same multiple lifts the wet ground's mirror by day (C6 follow-up: the deck and setts gave back
+  // little sky and the shaded wet road sat dark against the grey day, C6-O3); not by night.
+  U.uSkyMir.value = ins ? 1 : spell ? RAIN_FILM[7] : 1 + (RAIN_FILM[7] - 1) * clamp(w.rain / RAIN_FILM[1], 0, 1) * (1 - n);
   fill.intensity = ins ? 0 : n * 5;
   fill.position.copy(camera.position);
   fill.position.y += 1.5;
