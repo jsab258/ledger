@@ -29,3 +29,31 @@ Status: continue. Slice 6 tried the bright spell's contrast levers and the grey 
 - build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md, lane/TASKS.md.
 
 ## git diff --stat origin/lane-base/look-b1...HEAD
+ build/DECISIONS.md                              |   5 +
+ build/HANDOFF.json                              | 203 +++++++-----------------
+ data/look.json                                  |  20 ++-
+ lane/HANDOFF.md                                 |   9 ++
+ lane/REPORT.md                                  |  31 ++++
+ lane/STATE.json                                 | 102 ++++++++++++
+ lane/TASKS.md                                   |   8 +
+ src/main.js                                     |  62 ++++++--
+ src/render/effects.js                           |  11 +-
+ test/builder/SC6/fable-landing-bright.jpg       | Bin 0 -> 356226 bytes
+ test/builder/SC6/fable-landing-grey.jpg         | Bin 0 -> 300543 bytes
+ test/builder/SC6/fable-mickeys_front-bright.jpg | Bin 0 -> 341544 bytes
+ test/builder/SC6/fable-mickeys_front-grey.jpg   | Bin 0 -> 336519 bytes
+ test/builder/SC6/frames.mjs                     |  31 ++++
+ test/builder/SC6/game-landing-bright.jpg        | Bin 0 -> 245740 bytes
+ test/builder/SC6/game-landing-grey.jpg          | Bin 0 -> 237665 bytes
+ test/builder/SC6/game-landing-rain.jpg          | Bin 0 -> 217645 bytes
+ test/builder/SC6/game-mickeys_front-bright.jpg  | Bin 0 -> 275642 bytes
+ test/builder/SC6/game-mickeys_front-grey.jpg    | Bin 0 -> 265798 bytes
+ test/builder/SC6/maskshot.mjs                   |  15 ++
+ test/builder/SC6/norender.js                    |   1 +
+ test/builder/SC6/o3one.mjs                      |  59 +++++++
+ test/builder/SC6/o3probe.mjs                    |  24 +++
+ test/builder/SC6/o7fast.mjs                     |  48 ++++++
+ test/builder/SC6/probe.mjs                      |  28 ++++
+ test/builder/SC6/probe2.mjs                     |  26 +++
+ test/builder/SC6/probe3.mjs                     |  30 ++++
+ 27 files changed, 540 insertions(+), 173 deletions(-)
