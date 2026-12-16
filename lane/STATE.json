@@ -15,6 +15,28 @@
    "note": "no lane/HANDOFF.md",
    "void": "not Flash's doing: the night of 15 to 16 Dec, when the lane runner was held on a page read that waited for an approval nobody could give (advisor investigation production/lane/advisor/postmortems/2026-12-16-LOST-NIGHT.md); nothing kept, so the slice is given back and its booked dollars (an estimate by wall clock, tokens not reported) are not Flash's cost",
    "void_dollars_estimate": 0.02
+  },
+  {
+   "run": "lane-20261216-0938",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 29.5,
+   "dollars": 0.3514,
+   "tokens": {
+    "fresh_input": 241119,
+    "cache_read": 23221376,
+    "cache_write": 0,
+    "output": 116416
+   },
+   "window": "peak",
+   "status": "continue",
+   "note": "",
+   "outside_scope": [
+    "test/oracles/B6/README.md",
+    "test/oracles/B6/b6lib.mjs",
+    "test/oracles/B6/cue_judged.mjs",
+    "test/oracles/B6/run.mjs"
+   ]
   }
  ],
  "minutes": 29.5,
