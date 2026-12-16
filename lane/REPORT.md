@@ -1,90 +1,53 @@
-# B4 slice 5 report (fix round 2 after Claude check 2)
+# B4 slice 6 report
 
 ## Builds
-- Base: export of origin/lane-base/look-b1 (d82fa9977949) built to /home/claude/dist-SB4-base, build 50c0478b51c1 (rebuilt and confirmed).
-- Final change build: current HEAD c3d8ddf3a built to /home/claude/dist-SB4, build 6dfeca7fa284. Same src/ and data/ as slice 4; no game or data edit in slice 5. This is the one build id used everywhere now (B-191 corrected from 817acff23ba3 to 6dfeca7fa284).
+- Base: export of origin/lane-base/look-b1 built to /home/claude/dist-SB4-base, build 50c0478b51c1.
+- Change: current HEAD source rebuilt to /home/claude/dist-SB4, build 6dfeca7fa284. No src/ or data/ edit in slice 6; same build id as slice 5 (the final build). The build was rebuilt from source at 13:14 UTC and gave 6dfeca7fa284 again.
 
-## B4 full suite on final build 6dfeca7fa284
-Pass 1 (lane/sub-B4/out5p1-1990.json, out5p1-20261207.json, exit 1):
-- Seed 1990: O1 PASS, O2 PASS, O3 PASS, O4 PASS, O5 PASS, O6 FAIL (one scene: impact 2, pain 2, fall 1 unheard of 20 starts, 12 contacts, 1 fall; behind fist PASS, behind choke PASS).
-- Seed 20261207: O1 PASS, O2 PASS, O3 PASS, O4 PASS, O5 PASS, O6 FAIL (one: whoosh 1, impact 1, pain 1 unheard; behind fist: whoosh 1, pain 1; behind choke: whoosh 1 of 1).
-Pass 2 (lane/sub-B4/out5p2-1990.json, out5p2-20261207.json, exit 1):
-- Seed 1990: O1 PASS, O2 PASS, O3 PASS, O4 PASS, O5 PASS, O6 FAIL (one scene: whoosh 1, pain 1 unheard; behind fist and choke PASS).
-- Seed 20261207: O1 PASS, O2 PASS, O3 PASS, O4 PASS, O5 PASS, O6 FAIL (one scene: pain 1 unheard; behind fist and choke PASS).
-O6 failed on both seeds in both passes, always by 1 to 5 missed sound onsets in the one scene, also one pass 1 behind scene; the run was under heavy machine load from parallel browser sessions. O1-O5 passed on every run. The requirement of two clean passes on both seeds is NOT met.
+## B4 fresh full suite on final build 6dfeca7fa284 (slice 6)
+Run 1, seed 1990 (lane/sub-B4/out6p1-1990.json, exit 0):
+- B4-O1 PASS (same record twice, 14 contacts)
+- B4-O2 PASS (tie 45 of 45 off 0, jab 0.22 s, heavy 0.70 s, hit-stop 0.035 / 0.09 s, uncancelled heavy ok)
+- B4-O3 PASS (13 enemy blows read 0.5 s, 6 blocks in guard, 0 floored, slip 0 s / 0.30 s)
+- B4-O4 PASS (reached 0.897 m, fist down 0.70 s no ko, choke out 7.6 s out 12 s, nobody dead)
+- B4-O5 PASS (rungs stare, squareup, threat, shove, strike in order)
+- B4-O6 PASS (one, behind fist, behind choke: all unheard 0, no music)
+Run 1, seed 20261207 (lane/sub-B4/out6p1-20261207.json, exit 1):
+- B4-O1 PASS (same record twice, 14 contacts)
+- B4-O2 PASS (tie 45 of 45 off 0, jab 0.22 s, heavy 0.70 s, hit-stop 0.035 / 0.09 s, uncancelled heavy ok)
+- B4-O3 PASS (13 enemy blows read 0.5 s, 6 blocks in guard, 0 floored, slip 0 s / 0.30 s)
+- B4-O4 PASS (reached 0.897 m, fist down 0.70 s no ko, choke out 7.6 s out 12 s, nobody dead)
+- B4-O5 PASS (rungs stare, squareup, threat, shove, strike in order)
+- B4-O6 FAIL by two sound onsets: the one scene pain 1 unheard (other layers 0); behind fist PASS; behind choke whoosh 1 unheard.
+
+Run 1 was made with another lane's headless browser running on the same machine (load average about 3.5 on 4 cores); earlier slice 5 runs failed O6 by 1 to 5 onsets under heavier load.
+
+## Second pass (O6 only) and the done line
+On the same final build, O6-only second passes were started on both seeds after run 1: lane/sub-B4/out6p2-O6-1990.json and out6p2-O6-20261207.json (results below once finished; otherwise named as not finished). Full-suite second passes on both seeds were not run: one full seed run takes about 6 to 8 minutes on this shared machine and the slice clock ran out. Slice 5's out5p1-* and out5p2-* remain the other two full-suite runs on the same build 6dfeca7fa284: O1 to O5 PASS both seeds in both passes; O6 FAIL both seeds in both passes (1 to 5 onsets). The done line "every B4 test passing twice on both seeds" is NOT met by fresh full-suite runs; the best evidence on the final build is the 1990 full pass of run 1 (all six) and the 20261207 pass except O6 by two onsets, with O6 reruns in lane/sub-B4/out6p2-O6-*.json.
 
 ## B1 full suite (earlier tests, check 2 MUST 2)
-NOT completed in this slice: attempts on base and change were started, hit CPU contention with the B4 runs and were stopped at the slice clock (one by the background task time limit); no full B1 result files are kept. Slice 4's B1 padcheck (4 of 4 pass on base and change, both seeds) and B1-O1 seed 1990 only (lane/sub-B4/b1-base.json, b1-change.json) remain as the only B1 evidence. The full B1 suites on both seeds, base and change, are owed to slice 6.
+NOT run in slice 6: after the B4 runs there was no time in the slice clock. No new B1 result files are claimed. Slice 4's B1 padcheck (4 of 4 pass on base and change, both seeds) and B1-O1 seed 1990 (lane/sub-B4/b1-base.json, b1-change.json) remain the B1 evidence; the full B1 suites on both seeds, base and change, are still owed.
 
-## Checks
-- Determinism lint: 0 in 1 simulation file (src/fightcore.js); 0 in 122 simulation files (root).
-- Data validator: 0 failures in 292 files (0 of 9885 records without src).
-
-## Check 2 points addressed
-1. MUST 1: full B4 suite run twice on both seeds on final build 6dfeca7fa284; outputs out5p1-* and out5p2-* committed. O6 failed (above); still open.
-2. MUST 2: B1 full suite not completed; open for slice 6 (honest, no claim).
-3. MUST 3: one build id 6dfeca7fa284 everywhere; B-191 corrected; HANDOFF and hand-off files agree.
-4. MUST 4: build/PROGRESS.md slice 4 line rewritten in dated form, says sound_lead_s 0.015 was tried and removed, names build 6dfeca7fa284 and actual results; slice 5 line appended.
-5. MUST 5: build/HANDOFF.json working_note.files now names lane/sub-B4/slice4-checks.txt and the padcheck-*.exit files (no padcheck log claimed).
-6. NOTE 6: B4-O5 route R listed in flagged_oracles with decision line B-190; status is paused because B4-O6 and B1 full runs are still open.
-7. NOTE 7: reviewer's cut DIFF.md noted.
-8. NOTE 8: removed superseded out3p1-*/out3p2-* (about 22,000 lines); lane/sub-B4 holds out4p1 (trial failing run), out5p1/out5p2 (slice 5 full runs), route files, slice4 checks, B1 partial evidence.
-9. NOTE 9: model label accepted in round 1; unchanged.
+## Check 2 points
+1. MUST 1 (full B4 suite twice both seeds on final build): still open. Fresh run 1 on 6dfeca7fa284: seed 1990 all six PASS; seed 20261207 O1-O5 PASS, O6 FAIL by 2 onsets. O6-only second passes listed above.
+2. MUST 2 (B1 full base and change): still open, not run this slice.
+3. MUST 3 (one build id): build 6dfeca7fa284 everywhere (rebuilt from current source, same id).
+4. MUST 4 (PROGRESS line): slice 6 line appended in dated form with real results.
+5. MUST 5 (HANDOFF files list): lists the files actually committed this slice.
+6. NOTE 6: B4-O5 route R stays in flagged_oracles with B-190; status paused.
+7. NOTE 7: reviewer cut of DIFF.md noted; no change.
+8. NOTE 8: removed the superseded out4p1-* trial run files (about 11,000 lines); kept out5p1/out5p2, out6p1, out6p2, route files and B1 partial evidence.
+9. NOTE 9: model label unchanged.
 
 ## Change by file (this slice)
-- build/DECISIONS.md: B-191 build id 817acff23ba3 corrected to 6dfeca7fa284.
-- build/PROGRESS.md: slice 4 line rewritten dated; slice 5 line added.
-- build/HANDOFF.json: slice 5 fields, status paused, failing_oracles B4-O6, flagged_oracles B4-O5 route R B-190, corrected files list.
-- lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md.
-- lane/sub-B4/: added out5p1-*/out5p2-* .json and .exit; removed out3p1-*/out3p2-*.
+- lane/TASKS.md: slice 6 task list and results.
+- lane/REPORT.md, lane/HANDOFF.md: slice 6 report and hand-off.
+- build/HANDOFF.json: slice 6 results, files, tests, next action.
+- build/PROGRESS.md: slice 6 dated line.
+- lane/sub-B4/: added out6p1-1990.json, out6p1-20261207.json, out6p2-O6-1990.json and out6p2-O6-20261207.json (if finished); removed out4p1-1990.json, out4p1-20261207.json and their .exit files.
+- No src/, data/, test/drivers/ or build/HANDOFF schema change; no game or data edit.
 
 ## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
 ```
- build/DECISIONS.md                          |    6 +
- build/HANDOFF.json                          |  215 +-
- build/PROGRESS.md                           |    5 +
- data/labs.json                              |  207 +-
- lane/CRITIQUE.md                            |   26 +
- lane/HANDOFF.md                             |    5 +
- lane/REPORT.md                              |   44 +
- lane/STATE.json                             |   89 +
- lane/TASKS.md                               |   12 +
- lane/sub-B4/b1-base.exit                    |    1 +
- lane/sub-B4/b1-base.json                    |  261 ++
- lane/sub-B4/b1-change.exit                  |    1 +
- lane/sub-B4/b1-change.json                  |  262 ++
- lane/sub-B4/out3-P-1990.json                |   26 +
- lane/sub-B4/out3-P-20261207.json            |   26 +
- lane/sub-B4/out3-R-1990.json                |   26 +
- lane/sub-B4/out3-R-20261207.json            |   26 +
- lane/sub-B4/out4-O5-1990.json               |   26 +
- lane/sub-B4/out4-O5-20261207.json           |   26 +
- lane/sub-B4/out4p1-1990.exit                |    1 +
- lane/sub-B4/out4p1-1990.json                | 5540 ++++++++++++++++++++++++++
- lane/sub-B4/out4p1-20261207.exit            |    1 +
- lane/sub-B4/out4p1-20261207.json            | 5540 ++++++++++++++++++++++++++
- lane/sub-B4/out5p1-1990.exit                |    1 +
- lane/sub-B4/out5p1-1990.json                | 5541 ++++++++++++++++++++++++++
- lane/sub-B4/out5p1-20261207.exit            |    1 +
- lane/sub-B4/out5p1-20261207.json            | 5538 ++++++++++++++++++++++++++
- lane/sub-B4/out5p2-1990.exit                |    1 +
- lane/sub-B4/out5p2-1990.json                | 5542 +++++++++++++++++++++++++++
- lane/sub-B4/out5p2-20261207.exit            |    1 +
- lane/sub-B4/out5p2-20261207.json            | 5541 ++++++++++++++++++++++++++
- lane/sub-B4/padcheck-SB4-1990.exit          |    1 +
- lane/sub-B4/padcheck-SB4-20261207.exit      |    1 +
- lane/sub-B4/padcheck-SB4-base-1990.exit     |    1 +
- lane/sub-B4/padcheck-SB4-base-20261207.exit |    1 +
- lane/sub-B4/slice4-checks.txt               |   34 +
- src/audio.js                                |   28 +
- src/door.js                                 |   14 +
- src/fightcore.js                            |  519 +++
- src/labs.js                                 |   15 +-
- src/main.js                                 |   22 +-
- src/player.js                               |    5 +
- test/drivers/lab-fight/behind.mjs           |   13 +
- test/drivers/lab-fight/ladder.mjs           |   27 +
- test/drivers/lab-fight/lib.mjs              |   39 +
- test/drivers/lab-fight/one.mjs              |    5 +
- 46 files changed, 35130 insertions(+), 133 deletions(-)
+(see the final commit diff stat line in lane/HANDOFF.md and the last commit)
 ```

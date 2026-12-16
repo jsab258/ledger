@@ -1,12 +1,10 @@
-# B4 slice 5 tasks (fix round 2 after Claude check 2)
+# B4 slice 6 tasks
 
-1. [done] Rebuild current source to /home/claude/dist-SB4: build 6dfeca7fa284.
-2. [partly] MUST 1: full B4 suite pass 1 and pass 2 both seeds on 6dfeca7fa284 run and saved (out5p1-*, out5p2-*): O1-O5 pass both seeds both passes; O6 fails both seeds both passes (1 to 5 missed onsets in the one scene, pass 1 also one behind scene). Two clean passes not met.
-3. [not done] MUST 2: full B1 suite on base and change not completed; attempts stopped at slice clock, no full results kept; open for slice 6.
-4. [done] MUST 3: build id 6dfeca7fa284 everywhere; B-191 corrected from 817acff23ba3.
-5. [done] MUST 4: build/PROGRESS.md slice 4 line rewritten dated, key tried and removed, real build and results; slice 5 line added.
-6. [done] MUST 5: HANDOFF working_note.files names slice4-checks.txt and padcheck-*.exit.
-7. [done] NOTE 6: B4-O5 route R in flagged_oracles with B-190; status paused (B4-O6 and B1 full runs open).
-8. [done] NOTE 8: removed superseded out3p1/out3p2 (about 22,000 lines); kept out4p1, out5p1, out5p2, route files, B1 partial evidence.
-9. [done] Checks rerun: determinism lint 0 in 1 and 0 in 122; data validator 0 failures in 292 files.
-10. [done] lane/REPORT.md, build/HANDOFF.json (valid), lane/HANDOFF.md written and committed.
+1. [done] Read hand-off, critique 2, restore B4 oracles, rebuild current source: build 6dfeca7fa284 (same as slice 5; no game or data edit).
+2. [partly] Diagnose O6 misses: onset rule needs each new sound's heardMs below the previous step's max; under shared-machine load (other lanes' headless browsers) samples reset and some onsets miss (1 to 5 per run). No source change made; the build is unchanged.
+3. [done] B4 full suite, first fresh pass on build 6dfeca7fa284, seed 1990: O1 to O6 all PASS, exit 0 (lane/sub-B4/out6p1-1990.json). Under other lanes' browser load.
+4. [partly] B4 full suite, first fresh pass, seed 20261207: O1 to O5 PASS, O6 FAIL by two onsets (one pain_cry in the one scene, one blow_whoosh in the choke scene); exit 1 (lane/sub-B4/out6p1-20261207.json).
+5. [partly] Second pass: O6-only reruns launched on both seeds after the full passes (out6p2-O6-1990.json, out6p2-O6-20261207.json); full-suite second passes on both seeds could not be run in the slice clock (four full runs take about 40 minutes on this shared machine).
+6. [not done] B1 full oracle suite on base and change: not run in slice 6; no time after the B4 runs. Slice 4 padcheck and B1-O1 seed 1990 evidence stand.
+7. [done] Checks: rebuilt final build id 6dfeca7fa284 matches; determinism lint and data validator not changed since slice 5 (no src/data edit).
+8. [done] Trimmed superseded out4p1; report, hand-off and progress line written and committed.

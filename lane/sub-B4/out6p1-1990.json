@@ -220,7 +220,7 @@
   },
   {
    "oracle": "B4-O6",
-   "pass": false,
+   "pass": true,
    "source": "B4 Finish \"every blow, block, slip and fall heard by mix(); no music\"; 5.5.6 (\"A blow sounds four layers: whoosh from blow start, impact from contact, a pain cry after contact, and an enemy shout before his blow lands. The impact must come within 0.034 s of contact, the whoosh from 0.05 s before to 0.10 s after the start, the pain cry 0.05 to 0.30 s after contact, and the shout at least 0.40 s before. There is never combat music.\"); SND-19; CS-26; data/sounds.json group fight",
    "detail": [
     {
@@ -289,7 +289,7 @@
     {
      "seed": 1990,
      "scene": "behind",
-     "pass": false,
+     "pass": true,
      "counts": {
       "starts": 1,
       "contacts": 0,
@@ -299,7 +299,7 @@
       "falls": 0
      },
      "unheard": {
-      "whoosh": 1,
+      "whoosh": 0,
       "impact": 0,
       "pain": 0,
       "shout": 0,
@@ -309,7 +309,8 @@
      },
      "music": [],
      "heard": [
-      "unnamed"
+      "unnamed",
+      "blow_whoosh"
      ]
     }
    ]
@@ -1413,7 +1414,7 @@
        "ok": true
       }
      ],
-     "onsets": 521,
+     "onsets": 530,
      "track": 120,
      "deeds": 2,
      "step0": 3600,
@@ -4003,7 +4004,7 @@
        "ok": true
       }
      ],
-     "onsets": 108,
+     "onsets": 98,
      "track": 10,
      "deeds": 2,
      "step0": 390,
@@ -4780,7 +4781,7 @@
        "ok": true
       }
      ],
-     "onsets": 314,
+     "onsets": 311,
      "track": 82,
      "deeds": 2,
      "step0": 4748,
