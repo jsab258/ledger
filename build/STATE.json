@@ -698,11 +698,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "ready",
    "attempts": 2,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 190,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 240,
    "need": 6,
    "builder": "fable",
    "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
@@ -714,9 +714,9 @@
     "note": "red on build 5f6a5d317194, both seeds, each on its missing capability (O1 no Labs on the title, O2 no drill done, O3 Reset leaves Frank 6.384 m off the start, O5 no notes box, O6 every sound unnamed); O4 passes and is kept as a regression guard. Calibrated with scratch drivers outside the commit (README). Oracles written by hb-20261215-1727-verify, calibration finished by hb-20261215-1828-verify."
    },
    "attempt_builder": {
-    "attempt": 1,
+    "attempt": 2,
     "builder": "flash",
-    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.51 + one slice US$1.00 within the cap US$15"
+    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$6.39 + one slice US$1.00 within the cap US$15; reading 75% at 2026-12-16T06:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 5 intervals)"
    },
    "last_failure": {
     "attempt": 1,
@@ -3681,6 +3681,45 @@
    },
    "session_ms": "not reported",
    "note": "No slice run, no slice counted for this session (the slice added at 05:43 is hb-20261216-0343-build's unclean one). Ready-made start assembled and matched; builder's copy made and merged clean; preflight OK. The look step's Saltline read (Artifact read of the Saltline page, the brief's step 3) did not return for 55 minutes (called 04:45 UTC, answered 05:40 UTC), leaving too little of the slice for a builder (the timeout would fall at 05:59 UTC, the wrap-up at 05:51). Likely the cause of the two unclean stops before (hb-20261216-0144-build and hb-20261216-0343-build, both silent from about 17 minutes after the claim, at the same point of the brief). For the advisor: the Saltline read can hang a build session; the page's HTML was saved this time. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-0641-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-16T06:40+01:00",
+   "end": "2026-12-16T07:35+01:00",
+   "minutes": 55,
+   "status": "ready",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$6.39 + one slice US$1.00 within the cap US$15; reading 75% at 2026-12-16T06:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 5 intervals)",
+   "builder_tokens": {
+    "fresh_input": 175781,
+    "cache_read": 26840960,
+    "cache_write": 0,
+    "output": 131454
+   },
+   "builder_ms": 3006664,
+   "builder_dollars": 0.3715,
+   "price_window": "mixed, priced at peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
+   "checkpoint": "de89566be",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 102,
+     "cache_read": 4826178,
+     "cache_write": 88942,
+     "output": 20487
+    },
+    "total": 4935709,
+    "messages": 53,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/c887e3e9-6c3e-5e02-a5bf-a800ea214f96.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "B1 attempt 2, third slice counted (the first two were the unclean stops), on Flash: 173 turns, exit 0, 06:41 to 07:31, returned ready to verify (by the builder's report the door creak now survives the crossing and mix() hears it; the footstep clock resets at a drill's start; B-186, B-187). Handoff valid. Commit guard clean. Read-only guard: one hit, build/diag/B1-a1-doors-stair-hall.jpg, the verifier's own failure-note picture from attempt 1 (931ab5ce6), which lies between the merge-base and the branch head; not the builder's change, so not restored. The Saltline page's HTML was the copy this session saved at 06:40 (the read hung 55 minutes in the role before). Second role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4356,8 +4395,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-15T04:14+01:00",
-   "percent": 41
+   "at": "2026-12-16T06:14+01:00",
+   "percent": 75
   }
  },
  "flash": {
@@ -4496,10 +4535,23 @@
      "output": 169865
     },
     "dollars": 0.2822
+   },
+   {
+    "run": "hb-20261216-0641-build",
+    "step": "B1",
+    "at": "2026-12-16T05:41:33+00:00",
+    "window": "mixed",
+    "tokens": {
+     "fresh_input": 175781,
+     "cache_read": 26840960,
+     "cache_write": 0,
+     "output": 131454
+    },
+    "dollars": 0.3715
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 1.3934,
+  "week_dollars": 1.7649,
   "look_steps": [
    "C5",
    "C5b",
