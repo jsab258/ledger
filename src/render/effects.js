@@ -1183,7 +1183,7 @@ export function frame(dt, t, cost) {
   gu.uLift.value.set(g.lift_rgb[0], g.lift_rgb[1], g.lift_rgb[2] + L.weather.lift_blue_add);
   gu.uInvGamma.value.set(1 / g.gamma_rgb[0], 1 / g.gamma_rgb[1], 1 / g.gamma_rgb[2]);
   gu.uGain.value.set(g.gain_rgb[0], g.gain_rgb[1], g.gain_rgb[2]);
-  gu.uContrast.value = g.contrast * L.weather.contrast_mult;
+  gu.uContrast.value = g.contrast * L.weather.contrast_mult * (L.spell && !L.indoor ? lookNum('look.spell_contrast_gain') : 1);
   gu.uSat.value = g.saturation * L.weather.saturation_mult * (L.spell ? lookNum('look.spell_saturation') : 1);
   // AX-11's light cue: corner darkness = the state's base + the light term x (1 - the light at Frank), clamped
   gu.uCorner.value = clamp(L.vignette + LOOK.vignetteLight * (1 - fx.light), 0, LOOK.vignetteClamp);

@@ -141,6 +141,7 @@ uniform vec4 uGnd2;  // grit in the normal, crown drying, plane lift for the mir
 uniform vec4 uFilmK; // the rain's film (look.rain_film): its share, the rain at which it is whole, its roughness, what it gives back looking straight down
 uniform vec4 uFilmK2; // its thinnest on the crowns, the share of the surface's relief it takes, how much sharper it reads the mirror, how far it takes the darkening to the full wet figure
 uniform float uSkyMir;
+uniform float uGndDark; // SC6 slice 8: extra darkening of damp ground (look.wet_ground_dark)
 float gRough, gPud, gSoak, gFilm, gDist, gRainF; vec2 gN;
 vec3 gH3(vec2 p){ vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }
 vec2 gRing(vec2 p, float t, float cell, float seed){
@@ -178,6 +179,7 @@ const GROUND_A = `vec2 gx = vec2(vGp.x, -vGp.z); gDist = length(cameraPosition -
   { float gL = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = max(mix(vec3(gL), diffuseColor.rgb, 1.0 + 0.5 * damp * (1.0 - uGnd.z)), 0.0); }
   diffuseColor.rgb *= mix(1.0, uGnd.z, mix(damp * 0.85 + 0.15 * damp * fringe, 1.0, gRainF * gRainF * uFilmK2.w));
   diffuseColor.rgb *= mix(1.0, 0.62, gSoak);
+  diffuseColor.rgb *= mix(1.0, uGndDark, clamp(damp * (0.85 + 0.15 * gRainF), 0.0, 1.0));
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * mix(0.7, 0.35, deep) + vec3(0.004, 0.006, 0.0065) * deep, gPud);
   gRough = mix(uGnd.x, uGnd.y, smoothstep(0.15, 0.85, damp)) + (gGrain - 0.5) * 0.2 * (1.0 - damp * 0.5) + (gMac - 0.5) * 0.14 - gOil * 0.12;
   gRough = mix(gRough, 0.16 + (gGrain - 0.5) * 0.1, gSoak * 0.9);
@@ -287,6 +289,7 @@ export function grimed(mat, name = 'default', o = {}) {
     own.uGnd2 = { value: new THREE.Vector4(...gnd.b) };
     own.uReflY = { value: lookNum('look.wet_mirror')[0] };
     own.uMirK = { value: new THREE.Vector4(...lookNum('look.mirror_read')) };
+    own.uGndDark = { value: lookNum('look.wet_ground_dark') };
     const film = lookNum('look.rain_film');
     own.uFilmK = { value: new THREE.Vector4(film[0], film[1], film[2], film[3]) };
     own.uFilmK2 = { value: new THREE.Vector4(film[4], film[5], film[6], film[8]) };
