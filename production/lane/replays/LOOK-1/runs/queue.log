@@ -63,3 +63,13 @@
 20:19 start A4-o2-p2
 20:59 end A4-o2-p2 exit 0 2407s
 20:59 start A4-o4-p2
+21:39 end A4-o4-p2 exit 0 2387s
+21:39 queue3 finished
+21:39 start C5b-o3-p1
+21:41 end C5b-o3-p1 exit 0 108s
+21:41 start C5b-o3-p2
+21:43 end C5b-o3-p2 exit 0 103s
+21:43 queue4 finished
+21:44 start A1-o2-rerun
+22:13 end A1-o2-rerun exit 0 1741s
+22:13 queue5 finished

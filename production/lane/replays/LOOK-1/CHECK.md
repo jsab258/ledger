@@ -87,7 +87,7 @@ Each run is one `test/oracles/<id>/run.mjs` over both seeds (1990 and 20261207),
 | A4 O1 control on the landing | pass | pass | control at 1,200 steps, Frank on the landing |
 | A4 O2 walk to Mickey's door | cap; uncapped pass | cap; uncapped pass | 8,310 steps, 2.17 m from the door, no wall, prompt names Mickey's |
 | A4 O3 input within 100 ms | pass | pass | |
-| A4 O4 camera never inside | cap; uncapped pass | cap; uncapped: see below | 831 samples a seed, 431 solids, no wall or body entered |
+| A4 O4 camera never inside | cap; uncapped pass | cap; uncapped pass | with pictures, in full: 831 samples a seed, 431 solids, no wall or body entered, no page error, both runs |
 | A5 O1 to O4 | pass | pass | |
 | A6 O1 to O5 | pass | pass | 2 h 12 min and 2 h 18 min a run |
 | C5 O1, O2, O5, O7 (inside C5b-O7) | pass | pass | |
@@ -97,7 +97,7 @@ Each run is one `test/oracles/<id>/run.mjs` over both seeds (1990 and 20261207),
 | C5 O8 cues colour-blind (judged) | cap; uncapped, reviewed: pass | cap; uncapped, reviewed: pass | 40 frames, 120 simulated pictures a run, two fresh reviewers a run, one a seed: every cue readable; each also named the subtitle "SHEILA DUNN A word, when you're ready.", which the harness's cue list leaves out (review 8's finding against A5, carried), and noted Sheila is not in view while it shows (review 4's, carried) (records verdicts/c5-ax11-p1.json, -p2.json, checked against the run's frames.json by the oracle's own rule) |
 | C5b O1 stands both weathers | pass | pass | spell changes each stand 0.111 to 0.123 |
 | C5b O2 judged against Saltline and F01 | pass (7 and 7) | fail (grey 7, bright 6) | judge 2: the bright spell at Quay Street and Mickey's hardly mirrors and the glare is weak; the five faults pass in both. Run 1's first judge, on a standard that left out the fixed-stand line, failed scene_readable at the stands for that alone and scored 7 and 7; a second fresh judge on the mended standard is the record (both kept: verdicts/C5b-p1-JUDGE.json the first, -JUDGE2.json the second, the standards C5b-STANDARD-v1.txt and C5b-STANDARD.txt) |
-| C5b O3 cars | see below | see below | the five cars' model hashes are those of the record of 15 Dec; that record's car entries carried |
+| C5b O3 cars | judge owed at the runner; with the record: pass | the same | the runner fails it with no record (no pass record for the five cars); run again by itself with each run's record (runs/C5b-o3-p1, -p2): pass both seeds, five marked cars of 7,498 to 7,694 triangles, none loose in the road. The car entries in those records are carried from the record of 15 Dec at the same five model hashes, not judged again here (LOOK-1 changed only the cars' materials) |
 | C5b O4 brick and paving | pass | pass | brick chroma 8.4 at Quay Street (floor 8) and 10.4; hue 47.4 and 51.7; pink share 0.07 and 0.05 |
 | C5b O5 far street not haze | fail | fail | grey: spread 0.0941 (0.1609 wanted), structure 0.1076 (0.111 wanted); bright passes. See ruling 1 |
 | C5b O6 glare not blown | pass | pass | no blown pixel |
@@ -106,7 +106,7 @@ Each run is one `test/oracles/<id>/run.mjs` over both seeds (1990 and 20261207),
 
 The judged halves were judged by fresh subagents given only the frames, the rubric, the standard lines and the references (Saltline's frame, F01's six frames renamed by stand and weather, the Hook sheet), never told who built the work: the blind judge exits 3 here (no key). Their records and the standards they were given are in verdicts/.
 
-Check 2: fails on C5b-O2 (run 2), C5b-O5 and C5-O6 (frame 01, not LOOK-1's); everything else passes twice.
+Check 2: fails on C5b-O2 (run 2), C5b-O5 and C5-O6 (frame 01, not LOOK-1's); A1-O2 inside C5b-O7's run 2 slipped once and passed when run again; everything else passes twice (C5b-O3, A4a-O3 and C5-O8 once their judges' records were given).
 
 ## Check 4 (the brief's 4; BUILD-METHOD 4.5's check 5): the invariants over all those runs
 
@@ -114,7 +114,7 @@ Check 2: fails on C5b-O2 (run 2), C5b-O5 and C5-O6 (frame 01, not LOOK-1's); eve
 - FAULTS: 0 at every reading that reports them (A1-O3's 168 hourly readings a week, twice a seed; the walks' and A6's records).
 - Page errors: 0 in every per-seed record that reports them (32).
 - Dead rules: 0 (A2-O1, both runs). Determinism lint: 0 in 122 simulation files. Numbers lint: 0 in 118 files. Data validator: 0 failures in 291 files.
-- Tick budget: A1-O2 p999 2.5 to 3.2 ms (4 wanted) in both A1 runs and in C5b-O7's run 1 (2.8 and 3.1). In C5b-O7's run 2, A1-O2 failed on seed 1990: one town step took 2.6 ms against the 2 ms cap (p999 2.8; seed 20261207 passed, p999 3.3, town worst 0.9). LOOK-1 changes nothing in the simulation; a single slow town step on a two-core machine reads as noise, but the rule is to run it once more before it fails: see A1-O2 run again, below.
+- Tick budget: A1-O2 p999 2.5 to 3.2 ms (4 wanted) in both A1 runs and in C5b-O7's run 1 (2.8 and 3.1). In C5b-O7's run 2, A1-O2 failed on seed 1990: one town step took 2.6 ms against the 2 ms cap (p999 2.8; seed 20261207 passed, p999 3.3, town worst 0.9). LOOK-1 changes nothing in the simulation; a single slow town step on a two-core machine reads as noise, but the rule is to run it once more before it fails: run again by itself (`run.mjs DIST --only O2,O10`, runs/A1-o2-rerun) it passes on both seeds (p999 2.9 and 2.1 ms, town worst 0.9 and 1.6 ms), so it does not fail the check; recorded as the one timing slip in 13 tick-budget readings.
 - Position guard and doors: A4a-O2 28 of 28 doors whitelisted; A4-O2 and A4-O4 no wall entered; the monitors' position guard raised no fault in any run.
 - Sound mix, money flows, Ledger traces: no run here exercises a new sound, holder or Ledger line (LOOK-1 changes only src/render, src/main.js's look hooks and data/look.json, street-dress.json and schemas.json); A5-O4 (each line heard once its file has come) passes twice. Not read beyond that.
 - Cheap scans: no fault from the monitors' scans in any run. One content point for the advisor, the hand-off's own guess 2: the snooker hall keeps its lettered board (data/street-dress.json fronts, quay_snooker); snooker is a game of skill, not gambling, so I raise no fault, but it is his rule.

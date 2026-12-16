@@ -1,0 +1,127 @@
+{
+ "step": "A1",
+ "results": [
+  {
+   "oracle": "A1-O2 tick budget",
+   "pass": true,
+   "source": "STAGE-1-PROMPT 5 A1 Finish (logic 99.9th under 4 ms over 6,000 ticks; town at most 2 ms a frame); FINISH-1 \"Logic step\"; blueprint 8.11.1, 8.11.2; TP-06.2; amended on the O2 ruling (a1_carry)",
+   "detail": [
+    {
+     "seed": 1990,
+     "toControl": 0,
+     "atControl": 936,
+     "hourMinute": 960,
+     "settle": 0,
+     "window": [
+      936,
+      986
+     ],
+     "ticksLogged": 6000,
+     "p999": 2.8999999910593033,
+     "townRead": 6000,
+     "townAbove0": 139,
+     "townWorst": 0.8999999910593033,
+     "townMissing": 0,
+     "underReported": false,
+     "perfP999": 2.8999999910593033,
+     "pageErrors": 0,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "toControl": 0,
+     "atControl": 936,
+     "hourMinute": 960,
+     "settle": 0,
+     "window": [
+      936,
+      986
+     ],
+     "ticksLogged": 6000,
+     "p999": 2.1000000089406967,
+     "townRead": 6000,
+     "townAbove0": 138,
+     "townWorst": 1.6000000089406967,
+     "townMissing": 0,
+     "underReported": false,
+     "perfP999": 2.1000000089406967,
+     "pageErrors": 0,
+     "pass": true
+    }
+   ],
+   "id": "O2"
+  },
+  {
+   "oracle": "A1-O10 real frames step the game",
+   "pass": true,
+   "source": "blueprint 8.11.2 (fixed 1/60 s step, accumulator, at most 5 steps a frame; walking independent of the frame rate); STAGE-1-PROMPT 5 A1 Builds and Finish (120 real seconds a game hour); 9.13.3 the door tick; A1 oracle hardening (advisor, 8 Dec)",
+   "detail": [
+    {
+     "seed": 1990,
+     "tick": {
+      "answer": {
+       "ok": true,
+       "steps": 50
+      },
+      "counted": 50,
+      "minutes": 0.4167
+     },
+     "tickPass": true,
+     "control": true,
+     "toControlMs": 1946,
+     "window": {
+      "frames": 7,
+      "stepsCounted": 35,
+      "stepsInFrames": 35,
+      "owed": 31,
+      "worstFrame": 5,
+      "minutes": 0.2917,
+      "moved": 0.65
+     },
+     "realPass": true,
+     "afterStall": [
+      5,
+      5,
+      5
+     ],
+     "stallPass": true,
+     "pageErrors": 0,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "tick": {
+      "answer": {
+       "ok": true,
+       "steps": 50
+      },
+      "counted": 50,
+      "minutes": 0.4167
+     },
+     "tickPass": true,
+     "control": true,
+     "toControlMs": 2031,
+     "window": {
+      "frames": 7,
+      "stepsCounted": 35,
+      "stepsInFrames": 35,
+      "owed": 31,
+      "worstFrame": 5,
+      "minutes": 0.2917,
+      "moved": 0.65
+     },
+     "realPass": true,
+     "afterStall": [
+      5,
+      5,
+      5
+     ],
+     "stallPass": true,
+     "pageErrors": 0,
+     "pass": true
+    }
+   ],
+   "id": "O10"
+  }
+ ]
+}
