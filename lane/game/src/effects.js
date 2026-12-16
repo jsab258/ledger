@@ -162,7 +162,13 @@ export class Effects {
       p.pos[0] += p.vel[0] * dt; p.pos[1] += p.vel[1] * dt; p.pos[2] += p.vel[2] * dt;
       if (p.grow) p.size += p.size * p.grow * dt * 0.4;
       // bounce sparks and casings on the floor so they do not sink
-      if (p.type === 'rain' && p.pos[1] < 0.03) { p.life = 0; }
+      if (p.type === 'rain' && p.pos[1] < 0.03) {
+        p.life = 0;
+        // small splash bloom where the drop meets the floor (capped)
+        if (this.particles.length < this.maxParticles) {
+          this.particles.push({ type: 'splash', pos: [p.pos[0], 0.035, p.pos[2]], vel: [0, 0.15, 0], life: 0.24, maxLife: 0.24, size: 0.016, grav: 0, drag: 2.5 });
+        }
+      }
       if ((p.type === 'spark' || p.type === 'casing') && p.pos[1] < 0.02) {
         p.pos[1] = 0.02; p.vel[1] = Math.abs(p.vel[1]) * 0.35; p.vel[0] *= 0.6; p.vel[2] *= 0.6;
         if (p.type === 'casing' && p.vel[1] < 0.6 && !p.settled) { p.settled = true; p.vel = [0, 0, 0]; p.grav = 0; p.drag = 0; p.life = Math.min(p.life, 0.8); }
@@ -260,6 +266,8 @@ export class Effects {
         b.vert([tip[0] + side[0] * w * 0.3, tip[1] + side[1] * w * 0.3, tip[2] + side[2] * w * 0.3], n, right, 1, 1, 1, 0.05);
         b.vert([tip[0] - side[0] * w * 0.3, tip[1] - side[1] * w * 0.3, tip[2] - side[2] * w * 0.3], n, right, 1, 0, 1, 0.05);
         b.i.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      } else if (p.type === 'splash') {
+        billboard(getB('rain'), p.pos, right, up, p.size * (1 + (1 - k) * 2.6), p.phase || 0, k * 0.55, 1);
       } else if (p.type === 'dust') {
         const env = Math.sin(Math.min(1, k) * Math.PI);
         const tw = 0.55 + 0.45 * Math.sin(this.time * 1.8 + p.phase);

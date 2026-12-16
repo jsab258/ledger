@@ -43,3 +43,6 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 30. [x] Warden health bar (`#bossbar`, shows when heavy is awake or damaged) and kill toast (DRONE DESTROYED / WARDEN DESTROYED). Check: frames 12/13 show the bar; flow + playthrough pass. Also refactored the main loop into `simulate(dt)` + render so headless tests can step the game synchronously (`window.__game.simulate`), and rewrote `playthrough_test.mjs` on it: victory in 2.5 s real (22.8 s sim), 14/14 kills, 125 shots / 46 hits, 77 hp. — done.
 31. [x] Polish: painted floor hazard strips (doorway threshold, lift approach, corridor mouth, shutter), living title-screen camera pan, key hints (F torch, Esc pause). Check: frames 06/14/15 show floor strips, ambush pair and the menu.
 32. [x] Regenerate 15 final frames from the final build, update NOTES/TASKS/HANDOFF, run all five tests (all pass; two needed a solo rerun because the shared CPU timed a chained batch out), commit.
+
+## Slice 3 wrap
+33. [x] Rain splash blooms at the shaft floor; frame 16_rain_splash_pickup added; playthrough + flow tests re-run green; docs updated.
