@@ -39,86 +39,22 @@
   "title": "Pad button check",
   "hint": "Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout.",
   "buttons": [
-   {
-    "index": 0,
-    "glyph": "✕",
-    "name": "Cross"
-   },
-   {
-    "index": 1,
-    "glyph": "○",
-    "name": "Circle"
-   },
-   {
-    "index": 2,
-    "glyph": "□",
-    "name": "Square"
-   },
-   {
-    "index": 3,
-    "glyph": "△",
-    "name": "Triangle"
-   },
-   {
-    "index": 4,
-    "glyph": "L1",
-    "name": "L1"
-   },
-   {
-    "index": 5,
-    "glyph": "R1",
-    "name": "R1"
-   },
-   {
-    "index": 6,
-    "glyph": "L2",
-    "name": "L2"
-   },
-   {
-    "index": 7,
-    "glyph": "R2",
-    "name": "R2"
-   },
-   {
-    "index": 8,
-    "glyph": "CREATE",
-    "name": "Create"
-   },
-   {
-    "index": 9,
-    "glyph": "OPTIONS",
-    "name": "Options"
-   },
-   {
-    "index": 10,
-    "glyph": "L3",
-    "name": "L3"
-   },
-   {
-    "index": 11,
-    "glyph": "R3",
-    "name": "R3"
-   },
-   {
-    "index": 12,
-    "glyph": "▲",
-    "name": "D-pad up"
-   },
-   {
-    "index": 13,
-    "glyph": "▼",
-    "name": "D-pad down"
-   },
-   {
-    "index": 14,
-    "glyph": "◀",
-    "name": "D-pad left"
-   },
-   {
-    "index": 15,
-    "glyph": "▶",
-    "name": "D-pad right"
-   }
+   { "index": 0, "glyph": "✕", "name": "Cross" },
+   { "index": 1, "glyph": "○", "name": "Circle" },
+   { "index": 2, "glyph": "□", "name": "Square" },
+   { "index": 3, "glyph": "△", "name": "Triangle" },
+   { "index": 4, "glyph": "L1", "name": "L1" },
+   { "index": 5, "glyph": "R1", "name": "R1" },
+   { "index": 6, "glyph": "L2", "name": "L2" },
+   { "index": 7, "glyph": "R2", "name": "R2" },
+   { "index": 8, "glyph": "CREATE", "name": "Create" },
+   { "index": 9, "glyph": "OPTIONS", "name": "Options" },
+   { "index": 10, "glyph": "L3", "name": "L3" },
+   { "index": 11, "glyph": "R3", "name": "R3" },
+   { "index": 12, "glyph": "▲", "name": "D-pad up" },
+   { "index": 13, "glyph": "▼", "name": "D-pad down" },
+   { "index": 14, "glyph": "◀", "name": "D-pad left" },
+   { "index": 15, "glyph": "▶", "name": "D-pad right" }
   ],
   "src": "6.11.2 opening: the walking lab opens with the pad's button check, each button pressed lights its PlayStation glyph; 6.6 PS5 pad in the browser, read through the browser's standard gamepad layout; data/verbs.json pad names (A Cross, B Circle, X Square, Y Triangle, LB L1, RB R1, LT L2, RT R2, View Create, Menu Options); builder's first value for the other labels and their order"
  },
@@ -502,7 +438,7 @@
   "duration_s": 3.0,
   "gain": 0.35,
   "burst_gain": 0.14,
-  "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears it on the stepped clock",
+  "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears its whole length on the stepped clock through the blocking draws after a crossing (B-186: 3.0 s, a long creak of an old house door)",
   "tail_share": 0.18
  }
 }
