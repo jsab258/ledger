@@ -589,7 +589,7 @@
   },
   {
    "id": "look.spell_sky_light_share",
-   "value": 1.6,
+   "value": 1.72,
    "unit": "x",
    "src": "the sky light kept in a bright spell, as a multiple of the old grey day's sky light (C5b's first value was 0.72, so shadows are not black). LOOK-1: raised to 1.3 so that what stands in shade in a spell keeps about the grey day's own light (C6's Finish and 5.12.2 step 2: the shaded street keeps 0.8 of the grey day's luminance). C6 follow-up (slice 4): 1.6, paired with lower look.spell_exposure 2.15 and the spell's wet-ground mirror lift so the bright spell reads less pale beside F01's bright frames"
   },
@@ -618,10 +618,16 @@
    "src": "LOOK-1c: the exposure pin the browser scene's light share is set against, the day pin of his ruling of 29 Oct (one stop darker; light-weather.json exposure_pin's day key before 15 Dec). By his ruling of 15 Dec 21:18 the day stands half a stop over it: where the pin's curve stands over this the share lifts the picture after the eye (look.js dayLift); under it (dusk, night) the picture is as before; a bright spell is not lifted"
   },
   {
+   "id": "look.spell_saturation",
+   "value": 1.1,
+   "unit": "x",
+   "src": "F01 70-render.js LOOKS.bright: the spell's saturation is the day grade's times 1.1 (SC6 slice 5; the bright spell's brick read pale beside F01's)"
+  },
+  {
    "id": "look.spell_exposure",
-   "value": 2.15,
+   "value": 1.15,
    "unit": "",
-   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b 1.2). C6 follow-up (slice 4): 2.15 with look.spell_sky_light_share 1.6 and the spell's wet-ground mirror lifted (effects.js uSkyMir, look.rain_film share 1.9): the shaded street at Mickey's front keeps 0.8 of the grey day's luminance (C6-O3; the eye sits at its 0.6 floor at two stands, so exposure is the remaining lever on shade; 2.0 read 0.780 at Mickey's front, 2.7 read washed out beside F01)"
+   "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b 1.2). C6 follow-up (slice 4): 2.15 with look.spell_sky_light_share 1.6 and the spell's wet-ground mirror lifted (effects.js uSkyMir, look.rain_film share 1.9): the shaded street at Mickey's front keeps 0.8 of the grey day's luminance (C6-O3; the eye sits at its 0.6 floor at two stands, so exposure is the remaining lever on shade; 2.0 read 0.780 at Mickey's front, 2.7 read washed out beside F01). SC6 slice 5: lowered to 1.15 with look.spell_sky_gain 1.68 so the spell's street sits in the tone map's mid range (the shoulder had washed the frames flat) while the sky and sea keep their display level; the spell's wet-ground mirror lift is likewise back to 1 (effects.js uSkyMir)"
   },
   {
    "id": "look.air_density_share",
@@ -668,9 +674,9 @@
   },
   {
    "id": "look.spell_sky_gain",
-   "value": 0.9,
+   "value": 1.78,
    "unit": "",
-   "src": "builder's first value: F01's bright spell sky in the game's scene units (F01's sky stands near 1 where the game's overcast stands near 0.4)"
+   "src": "builder's first value: F01's bright spell sky in the game's scene units (F01's sky stands near 1 where the game's overcast stands near 0.4); SC6 slice 5: 1.68, paired with look.spell_exposure 1.15 (0.9 x 2.15 / 1.15) so the spell sky and harbour keep their level while the street drops"
   },
   {
    "id": "look.spell_cloud",

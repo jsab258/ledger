@@ -1077,7 +1077,7 @@ export function frame(dt, t, cost) {
   // the sky lights the street by (grime.js GROUND_REFL eases it off where the eye looks along the ground). In a
   // bright spell the same multiple lifts the wet ground's mirror by day (C6 follow-up: the deck and setts gave back
   // little sky and the shaded wet road sat dark against the grey day, C6-O3); not by night.
-  U.uSkyMir.value = ins ? 1 : spell ? RAIN_FILM[7] : 1 + (RAIN_FILM[7] - 1) * clamp(w.rain / RAIN_FILM[1], 0, 1) * (1 - n);
+  U.uSkyMir.value = ins ? 1 : spell ? 1 : 1 + (RAIN_FILM[7] - 1) * clamp(w.rain / RAIN_FILM[1], 0, 1) * (1 - n);
   fill.intensity = ins ? 0 : n * 5;
   fill.position.copy(camera.position);
   fill.position.y += 1.5;
@@ -1181,7 +1181,7 @@ export function frame(dt, t, cost) {
   gu.uInvGamma.value.set(1 / g.gamma_rgb[0], 1 / g.gamma_rgb[1], 1 / g.gamma_rgb[2]);
   gu.uGain.value.set(g.gain_rgb[0], g.gain_rgb[1], g.gain_rgb[2]);
   gu.uContrast.value = g.contrast * L.weather.contrast_mult;
-  gu.uSat.value = g.saturation * L.weather.saturation_mult;
+  gu.uSat.value = g.saturation * L.weather.saturation_mult * (L.spell ? lookNum('look.spell_saturation') : 1);
   // AX-11's light cue: corner darkness = the state's base + the light term x (1 - the light at Frank), clamped
   gu.uCorner.value = clamp(L.vignette + LOOK.vignetteLight * (1 - fx.light), 0, LOOK.vignetteClamp);
   gu.uLight.value = fx.light;
