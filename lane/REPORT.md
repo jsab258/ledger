@@ -34,5 +34,44 @@ Status: continue. Slice 10 of at most 10 tried four more levers toward F01 and k
 
 ## git diff --stat origin/lane-base/look-b1...HEAD
 ```
-PENDING_STAT
+ build/DECISIONS.md                              |  12 ++
+ build/HANDOFF.json                              | 212 +++++++--------------
+ data/look.json                                  |  36 +++-
+ lane/HANDOFF.md                                 |   9 +
+ lane/REPORT.md                                  |  38 ++++
+ lane/STATE.json                                 | 173 +++++++++++++++++
+ lane/TASKS.md                                   |   8 +
+ lane/c6-new.json                                | 236 ++++++++++++++++++++++++
+ lane/c6-s10-o3.json                             |   1 +
+ lane/c6-s10-o5.json                             |   1 +
+ lane/c6-trial-84dfc18cf126.json                 | 231 +++++++++++++++++++++++
+ lane/o125-final.json                            | 155 ++++++++++++++++
+ lane/o125-new.json                              | 155 ++++++++++++++++
+ lane/o3-final.json                              |  75 ++++++++
+ lane/o3-new.json                                |  75 ++++++++
+ lane/o7-final.txt                               |   1 +
+ lane/o7-s10.txt                                 |   1 +
+ src/main.js                                     |  62 +++++--
+ src/render/core.js                              |   1 +
+ src/render/effects.js                           |  18 +-
+ src/render/grime.js                             |  11 +-
+ test/builder/SC6/fable-landing-bright.jpg       | Bin 0 -> 356226 bytes
+ test/builder/SC6/fable-landing-grey.jpg         | Bin 0 -> 300543 bytes
+ test/builder/SC6/fable-mickeys_front-bright.jpg | Bin 0 -> 341544 bytes
+ test/builder/SC6/fable-mickeys_front-grey.jpg   | Bin 0 -> 336519 bytes
+ test/builder/SC6/frames.mjs                     |  31 ++++
+ test/builder/SC6/game-landing-bright.jpg        | Bin 0 -> 278949 bytes
+ test/builder/SC6/game-landing-grey.jpg          | Bin 0 -> 263684 bytes
+ test/builder/SC6/game-landing-rain.jpg          | Bin 0 -> 242129 bytes
+ test/builder/SC6/game-mickeys_front-bright.jpg  | Bin 0 -> 308076 bytes
+ test/builder/SC6/game-mickeys_front-grey.jpg    | Bin 0 -> 281077 bytes
+ test/builder/SC6/maskshot.mjs                   |  15 ++
+ test/builder/SC6/norender.js                    |   1 +
+ test/builder/SC6/o3one.mjs                      |  59 ++++++
+ test/builder/SC6/o3probe.mjs                    |  24 +++
+ test/builder/SC6/o7fast.mjs                     |  48 +++++
+ test/builder/SC6/probe.mjs                      |  28 +++
+ test/builder/SC6/probe2.mjs                     |  26 +++
+ test/builder/SC6/probe3.mjs                     |  30 +++
+ 39 files changed, 1592 insertions(+), 181 deletions(-)
 ```
