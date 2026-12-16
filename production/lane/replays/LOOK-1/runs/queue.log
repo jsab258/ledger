@@ -31,3 +31,12 @@
 06:07 start A4-p2
 06:53 end A4-p2 exit 1 2803s
 06:53 start A5-p1
+07:35 end A5-p1 exit 0 2485s
+07:35 start A5-p2
+08:16 end A5-p2 exit 0 2493s
+08:16 start A6-p1
+10:28 end A6-p1 exit 0 7909s
+10:28 start A6-p2
+12:46 end A6-p2 exit 0 8298s
+12:46 queue finished
+12:47 start C5-o3-street-to-shop-settles-p1
