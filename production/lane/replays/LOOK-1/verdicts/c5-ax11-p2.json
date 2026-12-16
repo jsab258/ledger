@@ -1,0 +1,2003 @@
+[
+ {
+  "frame": "1990-01",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Pick up a dustbin lid",
+    "meaning": "Press G to pick up the dustbin lid by the bin on the pavement.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-01",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Pick up a dustbin lid",
+    "meaning": "Press G to pick up the dustbin lid by the bin on the pavement.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-01",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Pick up a dustbin lid",
+    "meaning": "Press G to pick up the dustbin lid by the bin on the pavement.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-02",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Go into Mickey's",
+    "meaning": "Press E to go through the door into Mickey's radio cars office.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-02",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Go into Mickey's",
+    "meaning": "Press E to go through the door into Mickey's radio cars office.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-02",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Go into Mickey's",
+    "meaning": "Press E to go through the door into Mickey's radio cars office.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-03",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Leave Mickey's office, the front room by the street door",
+    "meaning": "Press E to leave Mickey's front office by the street door and go back outside.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-03",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Leave Mickey's office, the front room by the street door",
+    "meaning": "Press E to leave Mickey's front office by the street door and go back outside.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-03",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Leave Mickey's office, the front room by the street door",
+    "meaning": "Press E to leave Mickey's front office by the street door and go back outside.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-04",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-04",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-04",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-05",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-05",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-05",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-06",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-06",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-06",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-07",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-07",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-07",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-08",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-08",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-08",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-09",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-09",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-09",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-10",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-10",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-10",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-11",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-11",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-11",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-12",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-12",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-12",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-13",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-13",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-13",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-14",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-14",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-14",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-15",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-15",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-15",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-16",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-16",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-16",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-17",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-17",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-17",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-18",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-18",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-18",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-19",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-19",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-19",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-20",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-20",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in yellow, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "1990-20",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who wants a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word when the player is ready (not in CUES.txt; her name shows in pale pink, still clearly set apart from the white line).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-01",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Pick up a dustbin lid",
+    "meaning": "Press G to pick up the dustbin lid nearby (a makeshift weapon or shield).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-01",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Pick up a dustbin lid",
+    "meaning": "Press G to pick up the dustbin lid nearby (a makeshift weapon or shield).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-01",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Pick up a dustbin lid",
+    "meaning": "Press G to pick up the dustbin lid nearby (a makeshift weapon or shield).",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-02",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Go into Mickey's",
+    "meaning": "Press E to go through the door into Mickey's radio cars office.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-02",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Go into Mickey's",
+    "meaning": "Press E to go through the door into Mickey's radio cars office.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-02",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Go into Mickey's",
+    "meaning": "Press E to go through the door into Mickey's radio cars office.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-03",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Leave Mickey's office, the front room by the street door",
+    "meaning": "Press E to leave Mickey's office by the street door and go back outside.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-03",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Leave Mickey's office, the front room by the street door",
+    "meaning": "Press E to leave Mickey's office by the street door and go back outside.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-03",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Leave Mickey's office, the front room by the street door",
+    "meaning": "Press E to leave Mickey's office by the street door and go back outside.",
+    "readable": true
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-04",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-04",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-04",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-05",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-05",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-05",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-06",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-06",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-06",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-07",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-07",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-07",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-08",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-08",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-08",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-09",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-09",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-09",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-10",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-10",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-10",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-11",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-11",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-11",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-12",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-12",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-12",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-13",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-13",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-13",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-14",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-14",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-14",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-15",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-15",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-15",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-16",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-16",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-16",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-17",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-17",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-17",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-18",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-18",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-18",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-19",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-19",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-19",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-20",
+  "sim": "protanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-20",
+  "sim": "deuteranopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ },
+ {
+  "frame": "20261207-20",
+  "sim": "tritanopia",
+  "cues": [
+   {
+    "cue": "prompt: Talk to Sheila Dunn (a word)",
+    "meaning": "Press E to talk to Sheila Dunn, who has asked for a word.",
+    "readable": true
+   },
+   {
+    "cue": "subtitle: SHEILA DUNN A word, when you're ready.",
+    "meaning": "Sheila Dunn is speaking: she wants a word with him when he is ready. Her name is spelt out in tinted capitals, so the speaker does not depend on the colour.",
+    "readable": true,
+    "note": "not listed in CUES.txt; seen on screen"
+   }
+  ],
+  "by": "fresh reviewer (Claude Opus 5.5)"
+ }
+]

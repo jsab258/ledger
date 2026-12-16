@@ -40,3 +40,16 @@
 12:46 end A6-p2 exit 0 8298s
 12:46 queue finished
 12:47 start C5-o3-street-to-shop-settles-p1
+13:33 end C5-o3-street-to-shop-settles-p1 exit 0 2749s
+13:33 start C5-o4-no-black-frame-s01-p1
+14:30 end C5-o4-no-black-frame-s01-p1 exit 0 3423s
+14:30 start C5-o8-cues-colour-blind-p1
+15:13 end C5-o8-cues-colour-blind-p1 exit 0 2607s
+15:13 start C5-o3-street-to-shop-settles-p2
+16:00 end C5-o3-street-to-shop-settles-p2 exit 0 2802s
+16:00 start C5-o4-no-black-frame-s01-p2
+16:55 end C5-o4-no-black-frame-s01-p2 exit 0 3331s
+16:55 start C5-o8-cues-colour-blind-p2
+17:41 end C5-o8-cues-colour-blind-p2 exit 0 2727s
+17:41 queue2 finished
+17:42 start C6-o7-p1
