@@ -53,3 +53,6 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 36. [x] Lightning + thunder: double-pulse flash curve, cool point light + ambient lift, delayed procedural thunder, every 11-26 s. Check: frame 17_lightning_flash shows the cool-lit hall; simulate check flash reaches 0.8 then decays to 0, no errors.
 37. [x] SSAO pass: half-res depth-based AO (12-tap golden-angle spiral, depth-derivative normals, range check, 2-pass blur), multiplied in composite; `renderer.ssaoEnabled` toggle. Check: after fixing the occlusion sign, side-by-side with off shows clean contact darkening under crates/barrels with no halos; strength 0.8 / radius 0.55 / bias 0.05 / intensity 1.15.
 38. [x] All tests pass (playthrough 6/6 runs after bot learns to strafe, use medkits and resupply at ammo boxes); 17 fresh frames; NOTES/TASKS/HANDOFF updated; committed.
+
+## Slice 4 wrap
+39. [x] Real DOM input test `tools/input_test.mjs`: real click deploy (pointer lock + audio), W walks, LMB fires, R reloads, F toggles torch, Space jumps, exit pointer lock shows PAUSED, click resumes. All pass. Final state: game complete, handoff done.
