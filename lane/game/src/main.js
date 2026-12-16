@@ -24,6 +24,10 @@ const state = {
   reloadQueued: false,
   flashlight: true,
   heartbeatT: 0,
+  breached: false,
+  lightningT: 7 + Math.random() * 8,
+  flashT: 0,
+  flash: 0,
 };
 
 let renderer, level, player, effects, weapon, enemies, audio, pickups;
@@ -73,6 +77,9 @@ function resetRun() {
   effects.reset();
   if (pickups) pickups.reset();
   state.runTime = 0;
+  state.breached = false;
+  state.lightningT = 7 + Math.random() * 8;
+  state.flashT = 0; state.flash = 0;
   deathTimer = 0;
   victoryTimer = -1;
   renderer.damageFlash = 0;
@@ -223,6 +230,26 @@ function simulate(dt) {
     }
   } else state.heartbeatT = 0;
 
+  // breach beat: first time the player steps into the main hall
+  if (gameState === 'playing' && !state.breached && player.pos[2] < -1.3) {
+    state.breached = true;
+    if (pickups) pickups.notify('CONTAINMENT BREACH — HOSTILES ACTIVE', '#ff9a5c');
+    if (audio) audio.klaxon();
+  }
+
+  // lightning through the skylights: a quick double flash in the ambient light, thunder follows
+  if (state.flashT > 0) {
+    state.flashT = Math.max(0, state.flashT - dt);
+    const e = 0.55 - state.flashT;
+    state.flash = e < 0.07 ? 1 : e < 0.13 ? 0.2 : e < 0.2 ? 0.8 : 0.82 * Math.exp(-(e - 0.2) * 11);
+  } else state.flash = 0;
+  state.lightningT -= dt;
+  if (state.lightningT <= 0) {
+    state.lightningT = 11 + Math.random() * 15;
+    state.flashT = 0.55;
+    if (audio) audio.thunder(0.65 + Math.random() * 0.35, 400 + Math.random() * 900);
+  }
+
   // game flow transitions
   if (gameState === 'playing' && !state.forceActive) {
     if (player.dead) {
@@ -283,6 +310,12 @@ function frame(now) {
     const u = v3.cross(r, f);
     lights.push({ pos: [cam.pos[0] - r[0] * 0.10 - u[0] * 0.24 + f[0] * 0.36, cam.pos[1] - r[1] * 0.10 - u[1] * 0.24 + f[1] * 0.36, cam.pos[2] - r[2] * 0.10 - u[2] * 0.24 + f[2] * 0.36], color: [0.78, 0.84, 0.96], intensity: 0.62, range: 2.6, type: "point" });
   }
+  // lightning flash (cool white burst through the skylights) and matching ambient lift
+  if (state.flash > 0.01) {
+    lights.push({ pos: [0, 7.4, -11], color: [0.72, 0.82, 1.0], intensity: 55 * state.flash, range: 48, type: 'point' });
+  }
+  renderer.ambientSky = [0.035 + state.flash * 0.28, 0.045 + state.flash * 0.34, 0.065 + state.flash * 0.48];
+  renderer.ambientGround = [0.015 + state.flash * 0.07, 0.013 + state.flash * 0.08, 0.012 + state.flash * 0.1];
   // transient effect lights (muzzle flashes, explosions), most recent first, capped
   const fxLights = effects.getLights();
   for (let i = fxLights.length - 1; i >= 0 && lights.length < 24; i--) lights.push(fxLights[i]);

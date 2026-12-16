@@ -46,3 +46,10 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 
 ## Slice 3 wrap
 33. [x] Rain splash blooms at the shaft floor; frame 16_rain_splash_pickup added; playthrough + flow tests re-run green; docs updated.
+
+## Slice 4 (13:45 to 14:24)
+34. [ ] Reinstall esbuild, rebuild, confirm baseline. Check: build 130.4 KB, quick shot renders.
+35. [ ] Breach beat: first entry into the main hall fires a red alert toast and a procedural klaxon; once per run, resets on redeploy. Check: simulate run in playthrough reaches hall and toast fires; flow test passes.
+36. [ ] Lightning + thunder through the skylights: random flash light (cool white) + delayed procedural rumble, occasional double flash. Check: screenshot during flash; no errors over a long simulate loop.
+37. [ ] SSAO pass: half-res depth-based ambient occlusion (12-tap hemisphere kernel, per-pixel rotation, blur), multiplied into the composite; toggleable on renderer. Check: screenshot with visible contact shadows under crates/barrels; compare with ssao off; fallback to off if artifacts.
+38. [ ] Run all tests, regenerate the final frames, update NOTES/TASKS/HANDOFF, commit.

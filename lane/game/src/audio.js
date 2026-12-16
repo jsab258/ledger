@@ -335,6 +335,27 @@ export class AudioEngine {
     }
   }
 
+  klaxon() {
+    if (!this.ready) return;
+    // three descending two-tone wails
+    for (let i = 0; i < 3; i++) {
+      const when = i * 0.56;
+      this.tone({ type: 'square', f0: 392, dur: 0.27, gain: 0.075, when, lp: 1500, wet: 0.55, attack: 0.012 });
+      this.tone({ type: 'sawtooth', f0: 294, dur: 0.27, gain: 0.06, when: when + 0.28, lp: 1150, wet: 0.55, attack: 0.012 });
+    }
+  }
+
+  thunder(power = 1, delayMs = 0) {
+    if (!this.ready) return;
+    setTimeout(() => {
+      if (!this.ready) return;
+      this.noiseBurst({ type: 'lowpass', freq: 190, freqTo: 55, sweep: 2.2, q: 0.5, dur: 2.9, gain: 0.5 * power, attack: 0.25, wet: 0.6 });
+      this.noiseBurst({ type: 'lowpass', freq: 420, freqTo: 90, sweep: 0.6, q: 0.6, dur: 0.7, gain: 0.28 * power, attack: 0.02, wet: 0.5 });
+      this.noiseBurst({ type: 'bandpass', freq: 900, freqTo: 300, sweep: 0.35, q: 0.8, dur: 0.4, gain: 0.12 * power, attack: 0.005, wet: 0.5 });
+      this.tone({ type: 'sine', f0: 52, f1: 28, sweep: 1.4, dur: 2.0, gain: 0.28 * power, attack: 0.05, wet: 0.3 });
+    }, delayMs);
+  }
+
   uiClick() {
     this.noiseBurst({ type: 'bandpass', freq: 2200, q: 3, dur: 0.03, gain: 0.14, wet: 0.05 });
     this.tone({ type: 'triangle', f0: 720, f1: 520, dur: 0.06, gain: 0.08, wet: 0.1 });

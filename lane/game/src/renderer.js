@@ -74,6 +74,12 @@ export class Renderer {
     this.progBright = createProgram(gl, SH.fullscreenVS, SH.brightFS, 'bright');
     this.progBlur = createProgram(gl, SH.fullscreenVS, SH.blurFS, 'blur');
     this.progComposite = createProgram(gl, SH.fullscreenVS, SH.compositeFS, 'composite');
+    this.progSSAO = createProgram(gl, SH.fullscreenVS, SH.ssaoFS, 'ssao');
+    this.ssaoEnabled = true;
+    this.ssaoStrength = 0.8;
+    this.ssaoRadius = 0.55;
+    this.ssaoBias = 0.05;
+    this.ssaoIntensity = 1.15;
     this.progShaft = createProgram(gl, SH.shaftVS, SH.shaftFS, 'shaft');
 
     // --- textures for each material map set
@@ -166,6 +172,7 @@ export class Renderer {
       const t = this.targets;
       for (const k of ['scene']) { gl.deleteFramebuffer(t[k].fbo); gl.deleteTexture(t[k].color); if (t[k].depth) gl.deleteTexture(t[k].depth); }
       for (const lv of t.bloom) for (const k of ['a', 'b']) { gl.deleteFramebuffer(lv[k].fbo); gl.deleteTexture(lv[k].color); }
+      for (const k of ['ssaoA', 'ssaoB']) { gl.deleteFramebuffer(t[k].fbo); gl.deleteTexture(t[k].color); }
     }
     const scene = createTarget(gl, w, h, { format: gl.RGBA16F, type: gl.HALF_FLOAT, filter: gl.LINEAR, depthTexture: true });
     const bloom = [];
@@ -178,7 +185,10 @@ export class Renderer {
         b: createTarget(gl, bw, bh, { format: gl.RGBA16F, type: gl.HALF_FLOAT, filter: gl.LINEAR }),
       });
     }
-    this.targets = { scene, bloom };
+    const aw = Math.max(2, Math.floor(w / 2)), ah = Math.max(2, Math.floor(h / 2));
+    const ssaoA = createTarget(gl, aw, ah, { format: gl.RGBA8, type: gl.UNSIGNED_BYTE, filter: gl.LINEAR });
+    const ssaoB = createTarget(gl, aw, ah, { format: gl.RGBA8, type: gl.UNSIGNED_BYTE, filter: gl.LINEAR });
+    this.targets = { scene, bloom, ssaoA, ssaoB };
   }
 
   // ---- per-frame dynamic geometry submission
@@ -422,10 +432,39 @@ export class Renderer {
     gl.depthMask(true);
     gl.disable(gl.BLEND);
 
-    // ============ post: bloom
+    // ============ post: SSAO (half-res, depth based) then bloom
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.CULL_FACE);
     gl.bindVertexArray(this.fsVAO);
+    let aoTex = t.scene.color; // dummy when SSAO is off
+    if (this.ssaoEnabled) {
+      gl.useProgram(this.progSSAO.program);
+      const AU = this.progSSAO.uniforms;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, t.ssaoA.fbo);
+      gl.viewport(0, 0, t.ssaoA.w, t.ssaoA.h);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.scene.depth);
+      gl.uniform1i(AU.uDepth, 0);
+      gl.uniformMatrix4fv(AU.uProj, false, proj);
+      gl.uniformMatrix4fv(AU.uInvProj, false, m4.invert(proj));
+      gl.uniform2f(AU.uTexel, 1 / t.ssaoA.w, 1 / t.ssaoA.h);
+      gl.uniform1f(AU.uRadius, this.ssaoRadius);
+      gl.uniform1f(AU.uBias, this.ssaoBias);
+      gl.uniform1f(AU.uIntensity, this.ssaoIntensity);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const aoBlur = (src, dst, dx, dy) => {
+        gl.useProgram(this.progBlur.program);
+        const U2 = this.progBlur.uniforms;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
+        gl.viewport(0, 0, dst.w, dst.h);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src.color);
+        gl.uniform1i(U2.uTex, 0);
+        gl.uniform2f(U2.uDir, dx / src.w, dy / src.h);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      aoBlur(t.ssaoA, t.ssaoB, 1, 0);
+      aoBlur(t.ssaoB, t.ssaoA, 0, 1);
+      aoTex = t.ssaoA.color;
+    }
     const bloom = t.bloom;
     // bright pass from scene
     gl.useProgram(this.progBright.program);
@@ -474,6 +513,9 @@ export class Renderer {
     gl.uniform1i(CU.uScene, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, bloom[0].a.color);
     gl.uniform1i(CU.uBloom, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, aoTex);
+    gl.uniform1i(CU.uAO, 2);
+    gl.uniform1f(CU.uAOStrength, this.ssaoEnabled ? this.ssaoStrength : 0.0);
     gl.uniform1f(CU.uExposure, this.exposure);
     gl.uniform1f(CU.uBloomStrength, this.bloomStrength);
     gl.uniform1f(CU.uTime, this.time);

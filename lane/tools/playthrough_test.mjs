@@ -79,6 +79,9 @@ const result = await page.evaluate(() => {
       p.pitch = Math.atan2(dy, Math.hypot(dx, dz)) + 0.012 * w.heat; // compensate recoil climb
       g.state.keys.add('MouseLeft');
       if (w.ammo === 0 && w.reserve > 0) g.state.reloadQueued = true;
+      const med = g.pickups.items.find((it) => it.type === 'medkit' && !it.taken);
+      const ammoBox = g.pickups.items.find((it) => it.type === 'ammo' && !it.taken);
+      const ammoLow = w.ammo + w.reserve < 40;
       if (inCorridor) {
         // advance out of the airlock / corridor along its centre line while fighting
         if (p.pos[2] > 3.6) { if (!blocked(p.pos[0], p.pos[2] - 0.06)) p.pos[2] -= 0.06; }
@@ -87,6 +90,20 @@ const result = await page.evaluate(() => {
           if (!blocked(p.pos[0] + sx, p.pos[2])) p.pos[0] += sx;
           if (!blocked(p.pos[0], p.pos[2] - 0.06)) p.pos[2] -= 0.06;
         }
+      } else if (ammoLow && ammoBox) {
+        // low on rounds: resupply (control room box via the doorway route, hall box directly)
+        if (ammoBox.pos[0] > 12.3 && p.pos[0] < 12.6) walkRoute();
+        else moveTo(ammoBox.pos[0], ammoBox.pos[2], 0.12);
+      } else if (p.health < 45 && med && Math.hypot(med.pos[0] - p.pos[0], med.pos[2] - p.pos[2]) < 14) {
+        // hurt: fall back to the nearest medkit while still shooting
+        moveTo(med.pos[0], med.pos[2], 0.12);
+      } else if (stale <= 45) {
+        // keep moving: strafe sideways in alternating spells to dodge incoming fire
+        const ddx = t.pos[0] - p.pos[0], ddz = t.pos[2] - p.pos[2];
+        const dd = Math.hypot(ddx, ddz) || 1;
+        const side = (Math.floor(ticks / 14) % 2) ? 1 : -1;
+        const px = (-ddz / dd) * side * 0.055, pz = (ddx / dd) * side * 0.055;
+        if (!blocked(p.pos[0] + px, p.pos[2] + pz)) { p.pos[0] += px; p.pos[2] += pz; }
       } else if (stale > 45) {
         // target stays unhit (occluded): move. In the control room take the doorway route; otherwise walk at it,
         // strafing sideways in alternating spells whenever the direct approach makes no progress.
@@ -118,7 +135,7 @@ const result = await page.evaluate(() => {
     shots: w.shotsFired, hits: w.hits,
     pos: p.pos.map((v) => +v.toFixed(1)),
     overlay: document.getElementById('menu').textContent.replace(/\s+/g, ' ').slice(0, 140),
-    audioReady: g.audio.ready,
+    audioReady: g.audio.ready, breached: g.state.breached,
     trace,
   };
 });

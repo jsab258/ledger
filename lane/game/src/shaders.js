@@ -257,6 +257,8 @@ in vec2 vUV;
 out vec4 outColor;
 uniform sampler2D uScene;
 uniform sampler2D uBloom;
+uniform sampler2D uAO;
+uniform float uAOStrength;
 uniform float uExposure;
 uniform float uBloomStrength;
 uniform float uTime;
@@ -283,6 +285,9 @@ void main() {
   col.r = texture(uScene, uv - ca).r;
   col.g = texture(uScene, uv).g;
   col.b = texture(uScene, uv + ca).b;
+  // ambient occlusion from the SSAO pass darkens the lit scene (not emissive highlights)
+  float ao = texture(uAO, uv).r;
+  col *= mix(1.0, ao, uAOStrength);
   vec3 bloom = texture(uBloom, uv).rgb;
   col += bloom * uBloomStrength;
   // exposure and filmic tone map
@@ -301,6 +306,65 @@ void main() {
   float g = hash(uv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5;
   col += g * uGrain;
   outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+
+
+// Screen-space ambient occlusion from the scene depth buffer (half resolution, 12 taps,
+// golden-angle spiral rotated per pixel, view-space hemisphere).
+export const ssaoFS = `#version 300 es
+precision highp float;
+in vec2 vUV;
+out vec4 outColor;
+uniform sampler2D uDepth;
+uniform mat4 uProj;
+uniform mat4 uInvProj;
+uniform vec2 uTexel;
+uniform float uRadius;
+uniform float uBias;
+uniform float uIntensity;
+
+vec3 viewPos(vec2 uv) {
+  float d = texture(uDepth, uv).x;
+  vec4 ndc = vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
+  vec4 v = uInvProj * ndc;
+  return v.xyz / v.w;
+}
+
+void main() {
+  float d0 = texture(uDepth, vUV).x;
+  if (d0 > 0.9999) { outColor = vec4(1.0); return; }
+  vec3 p = viewPos(vUV);
+  vec3 pR = viewPos(vUV + vec2(uTexel.x, 0.0));
+  vec3 pU = viewPos(vUV + vec2(0.0, uTexel.y));
+  vec3 n = normalize(cross(pR - p, pU - p));
+  float ang = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.28318;
+  float occ = 0.0;
+  const int N = 12;
+  for (int i = 0; i < N; i++) {
+    float fi = float(i);
+    float a = fi * 2.39996 + ang;
+    float r = sqrt((fi + 0.5) / float(N)) * uRadius;
+    vec3 dirLocal = vec3(cos(a), sin(a), 0.0);
+    // tilt the sample toward the normal hemisphere (z toward camera is positive)
+    float z = 0.35 + 0.65 * fract(fi * 0.6180339 + 0.17);
+    vec3 offs = normalize(dirLocal + vec3(0.0, 0.0, z)) * r;
+    vec3 sp = p + offs;
+    vec4 clip = uProj * vec4(sp, 1.0);
+    vec2 suv = clip.xy / clip.w * 0.5 + 0.5;
+    if (suv.x < 0.0 || suv.x > 1.0 || suv.y < 0.0 || suv.y > 1.0) continue;
+    float sd = texture(uDepth, suv).x;
+    if (sd > 0.9999) continue;
+    vec3 samplePos = viewPos(suv);
+    // view-space z is negative in front of the camera: geometry at this pixel that is
+    // farther from the camera than the sample point (samplePos.z < sp.z) occludes it
+    float dz = sp.z - samplePos.z;
+    float rangeCheck = smoothstep(0.0, 1.0, uRadius / (abs(samplePos.z - p.z) + 1e-4));
+    occ += (dz >= uBias ? 1.0 : 0.0) * rangeCheck;
+  }
+  float ao = 1.0 - (occ / float(N)) * uIntensity;
+  float distFade = 1.0 - smoothstep(18.0, 45.0, -p.z);
+  ao = mix(1.0, clamp(ao, 0.0, 1.0), distFade);
+  outColor = vec4(ao, ao, ao, 1.0);
 }`;
 
 // Additive light shaft material (volumetric cone): soft edges facing the camera.
