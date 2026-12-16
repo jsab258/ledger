@@ -1,0 +1,14 @@
+{
+ "about": "Runs left out of every Flash against Claude comparison (cost, minutes, slices, first-try passes), each with its reason. Infrastructure failures that are not the builder's doing never count against the builder, whichever model it is. Advisor, 16 Dec 2026, after his words at 08:59 (anti-Flash bias suspected). The lane's credit books (SPEND.json) keep their estimates, so his DeepSeek balance is never overstated.",
+ "runs": [
+  {"run": "lane-20261216-0042", "jobs": ["SB2", "SB6"], "why": "the runner was held on Saltline's page read, awaiting an approval nobody could give; workers started at the round's end and ran under a minute; nothing kept", "booked": 0.04},
+  {"run": "lane-20261216-0245", "jobs": ["SC6"], "why": "the round stayed open three hours after its worker started, cause unknown; no hand-off; US$2.71 booked by wall clock with no token counts", "booked": 2.71},
+  {"run": "lane-20261216-0443", "jobs": ["SC6"], "why": "not run: Saltline's page read held", "booked": 0},
+  {"run": "lane-20261216-0642", "jobs": ["SC6"], "why": "not run: Saltline's page read held", "booked": 0},
+  {"run": "lane-20261215-2243", "jobs": ["SB2", "SB6", "SC6"], "why": "the round never ended and pushed nothing, cause unknown", "booked": 0},
+  {"run": "hb-20261215-2344-build", "step": "B1", "why": "held before its builder (keeper alive to the hard limit, no builder commit); never recorded", "booked": 0},
+  {"run": "hb-20261216-0144-build", "step": "B1", "why": "held before its builder; slice given back 16 Dec 07:32", "booked": 0},
+  {"run": "hb-20261216-0343-build", "step": "B1", "why": "held before its builder; slice given back 16 Dec 07:32", "booked": 0},
+  {"run": "hb-20261216-0542-build", "step": "B1", "why": "Saltline read held 55 minutes; no builder started; no slice counted", "booked": 0}
+ ]
+}
