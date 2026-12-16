@@ -386,8 +386,11 @@ def slice_brief(q, job, st, claim, d):
 
 def start_script(q, workers, claim):
     end = claim + dt.timedelta(minutes=q["slice"]["worker_end"])
-    secs = max(60, int((end - now_z()).total_seconds())) if not os.environ.get("LANE_NOW") else 60
+    # the time left is read when the script runs, not when begin wrote it (advisor, 16 Dec 2026: on the night of 15 to 16
+    # Dec runners started their workers hours after begin, behind a hung page read, and the workers ran past the round)
+    end_epoch = int(end.timestamp())
     out = ["#!/bin/bash", "# The Flash lane's workers (lane.py begin wrote this). Run it with the shell's background option.",
+           ("SECS=600" if os.environ.get("LANE_NOW") else "SECS=$(( %d - $(date +%%s) ))" % end_epoch),
            # Flash on the build's terms (advisor, 15 Dec 2026, his words "I swear to god if I found youve been handicapping
            # flash again"): maximum effort when the CLI offers it, thinking on, the 2000-turn cap; the slice's timeout bounds it
            "EFFORT=\"\"; claude --help 2>/dev/null | grep -q -- '--effort' && EFFORT=\"--effort max\""]
@@ -397,19 +400,20 @@ def start_script(q, workers, claim):
         if os.environ.get("LANE_FAKE"):
             cmd = "%s %s" % (os.environ["LANE_FAKE"], i)
         else:
-            cmd = ("env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN -u LEDGER_CLAUDE_KEY %s timeout --kill-after=60 %d claude -p "
+            cmd = ("env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN -u LEDGER_CLAUDE_KEY %s timeout --kill-after=60 %s claude -p "
                    "\"Read %s and do what it says.\" --output-format json --max-turns 2000 $EFFORT "
                    "--allowedTools \"Bash,Read,Write,Edit,Glob,Grep\" --permission-mode acceptEdits") % (
-                       FLASH_VARS, secs, os.path.join(HOME, "slice-%s.md" % i))
+                       FLASH_VARS, "$SECS", os.path.join(HOME, "slice-%s.md" % i))
         # never build the game on stand-in art, nor study Saltline without its source (the 11 to 12 Dec sprint did both, all night)
-        need = []
+        need = [("late", "late")]
         if job.get("browser"):
             need.append((os.path.join(HOME, "ready-start", "art", "people.jpg"), "noready"))
         if job.get("saltline_source"):
             need.append((os.path.join(HOME, "saltline", "saltline.html"), "nosaltline"))
         if need:
             # the source must be the real page (about 1.4 MB), never a few KB of summary written in its place
-            test = " elif ".join(('[ -z "$(find %s -size +500k 2>/dev/null)" ]' % f if why == "nosaltline" else "[ ! -f %s ]" % f)
+            test = " elif ".join(('[ "$SECS" -lt 300 ]' if why == "late" else
+                                  '[ -z "$(find %s -size +500k 2>/dev/null)" ]' % f if why == "nosaltline" else "[ ! -f %s ]" % f)
                                  + "; then date -Iseconds > %s; echo %s > %s;" % (s, why, x) for f, why in need)
             out.append("if %s else" % test)
             out.append("( cd %s && date -Iseconds > %s && %s > %s 2> %s; echo $? > %s ) & fi" % (d, s, cmd, o, e, x))
@@ -865,8 +869,9 @@ def end(a):
             st = job_state(repo, job)
             x = os.path.join(HOME, "exit-%s" % jid)
             code = open(x).read().strip() if os.path.exists(x) else "still running at the end"
-            if code in ("noready", "nosaltline"):  # not run: no slice counted, nothing booked
-                why = "no ready-made start" if code == "noready" else "no Saltline source"
+            if code in ("noready", "nosaltline", "late"):  # not run: no slice counted, nothing booked
+                why = {"noready": "no ready-made start", "nosaltline": "no Saltline source",
+                       "late": "started under five minutes before the slice's end"}[code]
                 rows.append("%s not run (%s)" % (jid, why))
                 firing["jobs"].append({"id": jid, "dollars": 0, "minutes": 0, "status": "not run: " + why})
                 run.setdefault("ended", []).append(jid)
@@ -1273,6 +1278,15 @@ def selftest():
     out, _ = lanec("2026-12-11T23:00:00+01:00", "end")
     out2, _ = lanec("2026-12-11T23:30:00+01:00", "begin", "--repo", repo, "--rows", os.path.join(home, "rows"), "--run", "c-5")
     check("a PASS ends it: no more checks or slices", "W3-C2" in out and "PASS" in out and "stop: no job ready" in out2, out + out2)
+    # the time left is read when lane-start.sh runs (16 Dec 2026): a script run two hours after its begin starts no worker
+    saved = os.environ.pop("LANE_NOW", None)
+    try:
+        txt = start_script({"slice": {"worker_end": 47}}, [{"id": "LT", "browser": False}], now_z() - dt.timedelta(hours=2))
+    finally:
+        if saved is not None: os.environ["LANE_NOW"] = saved
+    secs = subprocess.run(["bash", "-c", txt.split("\n")[2] + '; echo "$SECS"'], capture_output=True, text=True).stdout.strip()
+    check("a late lane-start.sh reads its time when it runs and starts no worker",
+          secs.lstrip("-").isdigit() and int(secs) < -3000 and '[ "$SECS" -lt 300 ]; then' in txt and "late" in txt, secs + txt[:300])
     shutil.rmtree(root, ignore_errors=True)
     print("%d fault%s" % (bad, "" if bad == 1 else "s"))
     return 1 if bad else 0
