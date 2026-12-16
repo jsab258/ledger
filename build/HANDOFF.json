@@ -4,7 +4,7 @@
  "attempt": 1,
  "slice": 1,
  "run": "lane-20261216-0042",
- "model": "DeepSeek V4.1 Flash (deepseek-flash)",
+ "model": "DeepSeek V4.1 Flash",
  "written": "2026-12-16T10:12",
  "status": "paused",
  "what_changed": [
