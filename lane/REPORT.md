@@ -21,4 +21,30 @@ Status: continue. C6-O1, C6-O3, C6-O7 and C5b-O6 pass on both seeds (one run eac
 - test/builder/SC6/: frames.mjs, o3one.mjs, o3probe.mjs, o7fast.mjs, norender.js, game-*.jpg, fable-*.jpg.
 - lane/TASKS.md, lane/REPORT.md, build/HANDOFF.json.
 
-## git diff --stat origin/lane-base/look-b1...HEAD (source and data only; full stat in the hand-off)
+## git diff --stat origin/lane-base/look-b1...HEAD
+```
+ build/DECISIONS.md                              |   2 +
+ build/HANDOFF.json                              | 209 +++++++++---------------
+ data/look.json                                  |   6 +-
+ lane/HANDOFF.md                                 |   9 +
+ lane/REPORT.md                                  |  24 +++
+ lane/STATE.json                                 |  38 +++++
+ lane/TASKS.md                                   |   7 +
+ src/main.js                                     |  62 +++++--
+ src/render/effects.js                           |   2 +-
+ test/builder/SC6/fable-landing-bright.jpg       | Bin 0 -> 356226 bytes
+ test/builder/SC6/fable-landing-grey.jpg         | Bin 0 -> 300543 bytes
+ test/builder/SC6/fable-mickeys_front-bright.jpg | Bin 0 -> 341544 bytes
+ test/builder/SC6/fable-mickeys_front-grey.jpg   | Bin 0 -> 336519 bytes
+ test/builder/SC6/frames.mjs                     |  31 ++++
+ test/builder/SC6/game-landing-bright.jpg        | Bin 0 -> 271444 bytes
+ test/builder/SC6/game-landing-grey.jpg          | Bin 0 -> 259945 bytes
+ test/builder/SC6/game-landing-rain.jpg          | Bin 0 -> 238273 bytes
+ test/builder/SC6/game-mickeys_front-bright.jpg  | Bin 0 -> 312908 bytes
+ test/builder/SC6/game-mickeys_front-grey.jpg    | Bin 0 -> 290993 bytes
+ test/builder/SC6/norender.js                    |   1 +
+ test/builder/SC6/o3one.mjs                      |  59 +++++++
+ test/builder/SC6/o3probe.mjs                    |  24 +++
+ test/builder/SC6/o7fast.mjs                     |  48 ++++++
+ 23 files changed, 370 insertions(+), 152 deletions(-)
+```
