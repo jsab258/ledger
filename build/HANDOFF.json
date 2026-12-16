@@ -1,92 +1,31 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "B1",
  "attempt": 2,
- "slice": 3,
- "run": "hb-20261216-0641-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T07:33:00+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "B1-O6 diagnosed: door_creak_house was never cut at the room crossing; it played its whole 1.31 s (audio-context start/stop/ended times). The harness mix() sampler (20 ms page timer) adds heardMs only when two samples fall within 60 ms, and the look's room-flip window after placeLabStart put Frank inside Mickey's office drew measure pictures synchronously inside fixedStep, each blocking the software-rendered page 0.2 to 2.7 s, so every read saw heardMs 0.",
-  "src/main.js fixedStep (B-186): in a lab drill the look's room-flip measure picture is not drawn inside the step; lookStep still steps the eye and aim, and the eye measures when the steps are presented at look.stepped_measure_s (0.5 s step time), so the first presented frame after a drill start or room change measures at once. The town's play is unchanged.",
-  "data/labs.json door_sound duration_s 3.0 (was 1.0; gain 0.35 and tail_share 0.18 unchanged) (B-186): the door creak and its quiet tail stay above mix()'s -60 dB floor through the draws and screen reads after a crossing, so mix() hears door_creak_house with heardMs > 0 at the reads in the following steps on both seeds.",
-  "src/audio.js resetFootsteps + src/main.js placeLabStart (B-187): the footstep phase stepT resets to 0 at a drill's start and Reset, so footsteps and their names begin the same whatever ran before.",
-  "Added builder probes test/builder/b1_doors_probe.mjs and b1_audio_probe_init.js (log door source start/stop/ended times, in-page mix() samples, long tasks and timer gaps)."
- ],
- "files_touched": [
-  "src/main.js",
-  "src/audio.js",
-  "data/labs.json",
-  "test/builder/b1_doors_probe.mjs",
-  "test/builder/b1_audio_probe_init.js",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
- ],
- "failing_oracles": [],
- "open_items": {
-  "not_designed": [
-   "The other four labs (Driving yard, Fight ring, Stealth yard, Gun range) are listed in the Labs menu as not built yet (6.11.1 allows this until B3, B5, B7, B8).",
-   "No lab measures and fills feel rows as 'measured' yet; the pause page shows each row's data source label (later labs steps)."
-  ],
-  "cannots": [
-   {
-    "what": "The frozen harness mix() sampler (20 ms page timer) reports heardMs > 0 only when two samples land within 60 ms while a source is above the floor; on the software renderer a drawn picture holds the page's thread for 0.2 to 2.7 s.",
-    "workaround_tried": "B-180 already defers held sounds to the next task; B-186 stops drawing the look's room-flip measure pictures inside lab steps (the eye measures when steps are presented at the ordinary stepped rate) and lengthens the door creak's quiet tail to 3.0 s in data/labs.json. B1-O6 passes on both seeds, twice in a row and in the full run."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "data/labs.json door_sound: duration_s 3.0, gain 0.35, burst_gain 0.14, tail_share 0.18",
-    "source": "builder's first value (5.5.2 has no reference figure; 3.0 s is tuned so mix() hears the whole creak on the stepped clock, B-186)"
-   },
-   {
-    "row": "data/labs.json reset: key KeyR, pad PadY",
-    "source": "builder's first value (6.11.1 asks one key and one pad press; B-176)"
-   },
-   {
-    "row": "data/labs.json drill start, goals, wet_zones values",
-    "source": "builder's first values with src per row (B-175, B-181, B-185)"
-   }
-  ],
-  "proxies": [],
-  "player_moments": [
-   "The door creak the game plays at a door is now 3.0 s (a long old-house-door creak), so a player hears a slower creak than the 1.0 s first value.",
-   "In Doors and prompts the stair from the stair hall to the flat plays the stair thump (not a doors row); the inner door's creak is the one mix() hears."
-  ]
- },
- "owed_art": [],
- "decision_lines": ["B-186", "B-187"],
- "minutes": 52,
+ "run": "hb-20261216-0837-verify",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-16T09:33:00+01:00",
+ "check": "4 targeted regression (A5, Talking to Sheila: O1, O2 and O4 red on both seeds)",
+ "seed": 1990,
+ "game_time": "S01 on the stepped clock, Monday morning in Mickey's office, after test/drivers/S01/to-sheila.mjs stops Frank beside Sheila (8,324 steps from launch), then the use key and 36 steps",
  "faults": [],
- "next_action": "All B1 oracles O1 to O6 pass on both seeds on build 8bf595938f8a in the full run (node test/oracles/B1/run.mjs dist, EXIT=0). Ready to verify: run the verifier's two passes, route pick and the remaining checks 3 to 8.",
- "working_note": {
-  "built": [
-   "B1-O6 fixed: the door creak was never cut; the look's room-flip measure pictures drawn inside fixedStep in lab drills starved the harness's 20 ms mix() sampler. src/main.js fixedStep (B-186) skips those in-step draws in a lab drill; the eye still measures when the steps are presented at look.stepped_measure_s.",
-   "data/labs.json door_sound duration_s 3.0 (B-186) so door_creak_house stays above mix()'s -60 dB floor through the blocking draws and reads after a crossing; heard on both seeds.",
-   "src/audio.js resetFootsteps called from placeLabStart (B-187): the footstep phase stepT resets at a drill's start and Reset.",
-   "Full B1 oracle on build 8bf595938f8a: O1, O2, O3, O4, O5, O6 all pass on seeds 1990 and 20261207."
-  ],
-  "next": [
-   "Verifier: confirm on build 8bf595938f8a (two passes, route pick, checks 3 to 8). No game changes open.",
-   "If a heavily loaded machine still misses the door, the margin is door_sound duration_s 3.0 against blocking draws of 0.2 to 2.7 s."
-  ],
-  "files": [
-   "src/main.js: fixedStep lab look gate (B-186, around line 1630); placeLabStart calls resetFootsteps (B-187, around line 1056); lab branch and drills.",
-   "src/audio.js: resetFootsteps (B-187, above footsteps); door and step synthesisers with tail_share; makeHeldSounds deferral (B-180).",
-   "data/labs.json: door_sound duration_s 3.0; drills, wet_zones, goals, reset key/pad, pad_check.",
-   "src/labs.js: surfaceAt/gaitAt/footstepName, doorSoundId, labStep, drill and pause pages.",
-   "test/drivers/lab-walking/: five drill drivers and lib.mjs; doors.mjs picks the stair door then the stair to the flat.",
-   "test/builder/b1_doors_probe.mjs and b1_audio_probe_init.js: probe of door sound times, in-page mix() samples and long tasks.",
-   "build/DECISIONS.md: B-186 and B-187 at the end."
-  ],
-  "tests_ran": [
-   {"test": "node test/oracles/B1/run.mjs dist (both seeds, O1 to O6)", "result": "all pass on build 8bf595938f8a (EXIT=0): O1, O2, O3, O4, O5, O6; O6 steps all six and doors door_creak_house on both seeds"},
-   {"test": "node test/oracles/B1/run.mjs dist --only O6 (twice, both seeds)", "result": "pass both times, door_creak_house on both seeds"},
-   {"test": "python3 harness/data_validator.py --data data --max 0", "result": "0 failures in 292 files"},
-   {"test": "LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/numbers.mjs --root .", "result": "0 numbers over the record in 0 of 118 files"},
-   {"test": "LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/determinism_lint.mjs --root .", "result": "0 in 122 simulation files"}
-  ]
- }
+ "console_errors": [],
+ "invariant": "4: an earlier story that now fails fails this step (A5 green at fc8b6909c, passed on both seeds in C5b's check on 15 Dec)",
+ "last_screen": "prompt 'Talk to Sheila Dunn / Leave Mickey's office, the front room by the street door'; after E a written choice 'Which? 1 Talk to Sheila Dunn. 2 Leave Mickey's office, the front room by the street door. 3 Neither.' is drawn but screen() lists no panel (the choice carries no data-door mark); control() picksLine true, cutScene true, paused true",
+ "screenshot": "build/diag/B1-a2-A5-sheila-choice.jpg",
+ "failing_oracles": [
+  {
+   "oracle": "A5-O1",
+   "last_error": "both seeds: the use key at Sheila opens no talk panel naming Sheila within 6 steps; it opens the 'Which?' choice of B-184 (a person and doors in reach share one prompt that asks which), because the street door of Mickey's office is in reach where Sheila stands"
+  },
+  {
+   "oracle": "A5-O2",
+   "last_error": "both seeds: no talk panel, so no suggested lines and no Leave"
+  },
+  {
+   "oracle": "A5-O4",
+   "last_error": "both seeds: no line said, so no subtitles"
+  }
+ ],
+ "next_action": "Attempt 3 is the last; this is the second failure, so a verifier first writes build/RECOVERY/B1.md and restores the red commit's files (BUILD-METHOD 4.5). For the builder: the use key at a person must open talk with that person as before B1 (A5, S01 'the use key at Sheila opens talk'); a door in reach must not turn the person's prompt into a question. Keep the town's talk and door prompts as A5 expects, and keep B1-O1 to O6 passing. If a choice is ever drawn, it must be a page element marked data-door so screen() reads it. Passed in this verification (build 8bf595938f8a, the branch merged with stage-1-build 58e92e54d): B1-O1 to O6 twice on both seeds (records the same on every stepped-clock field; only the mix() sampler's catch of sound names varies), the second route (R on 1990, P on 20261207); read-only guard clean; dead rules 0; determinism, numbers, data and cover checks 0; HANDOFF valid; regression A1 (O1, O4 to O6, O8 seen), A2 O1 to O3, A3 O1 to O4, A4 O1 to O4 and A6 O1 to O5 pass; runtime monitors over 6,000 ticks twice show no kind new against the head and no page errors. C5b and the rest of A1 not run (time)."
 }
