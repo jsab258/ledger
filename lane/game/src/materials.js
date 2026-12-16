@@ -55,6 +55,7 @@ export const MATERIALS = {
   spark: { map: 'grunge', tint: [1.0, 0.7, 0.35], emissive: [1.0, 0.62, 0.22], emissiveStrength: 9.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   muzzle: { map: 'grunge', tint: [1.0, 0.85, 0.6], emissive: [1.0, 0.72, 0.38], emissiveStrength: 16.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   dust: { map: 'grunge', tint: [0.85, 0.92, 1.0], emissive: [0.75, 0.88, 1.0], emissiveStrength: 3.4, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
+  casing: { map: 'grunge', tint: [0.85, 0.62, 0.28], roughMul: 0.45, metalMul: 0.8, normalStrength: 0.2, noShadow: true, noCull: true },
   smoke: { map: 'grunge', tint: [0.32, 0.32, 0.33], roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, opacity: 0.42, blend: 'alpha', aoAffectsAlpha: true, noCull: true, noShadow: true },
   tracer: { map: 'grunge', tint: [1.0, 0.8, 0.5], emissive: [1.0, 0.72, 0.35], emissiveStrength: 12.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   drone_shot: { map: 'grunge', tint: [1.0, 0.3, 0.2], emissive: [1.0, 0.2, 0.1], emissiveStrength: 10.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },

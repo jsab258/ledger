@@ -369,6 +369,15 @@ export class Weapon {
 
     // tracer from muzzle to impact
     this.effects.tracer(muzzle, endPoint);
+    // shell casing kicked out of the ejection port to the right
+    {
+      const cw = cameraWorldMatrix(camera);
+      const gm = this.gunMatrix(camera);
+      const ej = m4.transformPoint(m4.multiply(cw, gm), [0.05, 0.065, -0.05]);
+      const f = camera.forward;
+      let r = v3.cross(f, [0, 1, 0]); r = v3.len(r) < 1e-4 ? [1, 0, 0] : v3.norm(r);
+      this.effects.casing(ej, r);
+    }
     // muzzle flash: glow particles + brief light
     const fwd = v3.norm(v3.sub(endPoint, muzzle));
     this.effects.glow(muzzle, v3.scale(fwd, 0.5), 0.05, 0.16, 'glow');

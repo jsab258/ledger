@@ -75,8 +75,23 @@ export class Effects {
     this.particles.push({ type: 'glow', pos: [...pos], vel: [...vel], life, maxLife: life, size, grav: 0, drag: 0.5 });
   }
 
+  casing(pos, dir) {
+    if (this.particles.length >= this.maxParticles) return;
+    const side = [rand(-0.2, 0.2), 0, rand(-0.2, 0.2)];
+    this.particles.push({
+      type: 'casing', pos: [...pos],
+      vel: [dir[0] * rand(1.0, 1.8) + side[0], rand(1.0, 1.7), dir[2] * rand(1.0, 1.8) + side[2]],
+      life: 2.4, maxLife: 2.4, size: rand(0.007, 0.011), grav: 9.5, drag: 0.7, spin0: rand(0, 6.28), settled: false,
+    });
+  }
+
   explosion(pos, scale = 1) {
     this.glow(pos, [0, 0, 0], 0.12, 0.55 * scale, 'glow');
+    // debris chunks
+    for (let i = 0; i < 7; i++) {
+      const d = v3.norm([rand(-1, 1), rand(0.0, 1), rand(-1, 1)]);
+      this.particles.push({ type: 'spark', pos: [pos[0], pos[1], pos[2]], vel: v3.scale(d, rand(2.2, 6.0) * scale), life: rand(0.6, 1.2), maxLife: 1.2, size: rand(0.03, 0.06) * scale, grav: 9.5, drag: 0.8, stretch: false });
+    }
     this.glow(pos, [0, 0.4, 0], 0.22, 0.35 * scale, 'glow');
     this.sparks(pos, [0, 1, 0], Math.round(26 * scale), 7.5 * scale, 1);
     this.smoke(pos, [0, 1, 0], Math.round(7 * scale), 1.6 * scale);
@@ -113,8 +128,11 @@ export class Effects {
       p.vel[0] *= drag; p.vel[1] *= drag; p.vel[2] *= drag;
       p.pos[0] += p.vel[0] * dt; p.pos[1] += p.vel[1] * dt; p.pos[2] += p.vel[2] * dt;
       if (p.grow) p.size += p.size * p.grow * dt * 0.4;
-      // bounce sparks on the floor so they do not sink
-      if (p.type === 'spark' && p.pos[1] < 0.02) { p.pos[1] = 0.02; p.vel[1] = Math.abs(p.vel[1]) * 0.35; p.vel[0] *= 0.6; p.vel[2] *= 0.6; }
+      // bounce sparks and casings on the floor so they do not sink
+      if ((p.type === 'spark' || p.type === 'casing') && p.pos[1] < 0.02) {
+        p.pos[1] = 0.02; p.vel[1] = Math.abs(p.vel[1]) * 0.35; p.vel[0] *= 0.6; p.vel[2] *= 0.6;
+        if (p.type === 'casing' && p.vel[1] < 0.6 && !p.settled) { p.settled = true; p.vel = [0, 0, 0]; p.grav = 0; p.drag = 0; p.life = Math.min(p.life, 0.8); }
+      }
     }
     for (let i = this.tracers.length - 1; i >= 0; i--) {
       const t = this.tracers[i];
@@ -188,6 +206,8 @@ export class Effects {
       } else if (p.type === 'smoke') {
         const alpha = Math.min(1, k * 1.6) * 0.9;
         billboard(getB('smoke'), p.pos, right, up, p.size, p.rot || 0, alpha, 1);
+      } else if (p.type === 'casing') {
+        billboard(getB('casing'), p.pos, right, up, p.size, p.settled ? p.spin0 : p.spin0 + this.time * 19, 1, 1);
       } else if (p.type === 'dust') {
         const env = Math.sin(Math.min(1, k) * Math.PI);
         const tw = 0.55 + 0.45 * Math.sin(this.time * 1.8 + p.phase);
