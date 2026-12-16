@@ -1,0 +1,268 @@
+{
+ "keyframes": [
+  {
+   "set": "C6-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Wet timber ferry landing with shelter, crates and quay buildings; Frank clear in the centre"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards at the right size, feet planted; no one else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Grey overcast sky and flat light, no low sun, no glare on the wet boards or brick, so not a bright spell; also a behind-Frank view identical to the end frame rather than a fixed stand from the quay road"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street and the quayside looking along to the silos and the water, Mickey's visible; drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at a fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Dark stormy cloud and flat grey light; the road has a wet sheen but no low sun, no glare on ground or brick, so it reads as overcast, not a bright spell"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's Radio Cars front with its painted gable sign, neighbouring shops and the rank road; drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at a fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Grey sky and soft diffuse light; pavement mildly damp, no low sun or glare on the wet brick and street; not a bright spell"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Walled yard behind Mickey's with two marked bays, shed and gate, seen from above; drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at a fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Some soft cast shadows, but the light is dim and flat with no low-sun glare and only a faint wet sheen on the setts; does not read as a bright spell"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Inside Mickey's office looking past the counter through the window (lettering reversed correctly); readable, though walls and a green block before the counter are plain and untextured"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at a fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes inside the frame and readable; the lower box sits over the counter but stays legible; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Outside the window the sky is white-grey and the street flat and dull; no low sun or glare, so not a bright spell"
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the wet ferry landing; place and Frank both clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank standing on the boards at the right size; no one else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Control is back behind Frank as expected, but the weather is grey overcast with no low sun or glare, contradicting the bright spell; the tutorial prompt and panel are drawn though the note lists none"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Wet timber ferry landing with shelter, crates and quay buildings; Frank clear in the centre"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards at the right size, feet planted; no one else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Grey overcast sky and flat light, no low sun, no glare on the wet boards or brick, so not a bright spell; also a behind-Frank view identical to the end frame rather than a fixed stand from the quay road"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street and the quayside looking along to the silos and the water, Mickey's visible; drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at a fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Dark stormy cloud and flat grey light; the road has a wet sheen but no low sun, no glare on ground or brick, so it reads as overcast, not a bright spell"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's Radio Cars front with its painted gable sign, neighbouring shops and the rank road; drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at a fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Grey sky and soft diffuse light; pavement mildly damp, no low sun or glare on the wet brick and street; not a bright spell"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Walled yard behind Mickey's with two marked bays, shed and gate, seen from above; drawn whole"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at a fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Some soft cast shadows, but the light is dim and flat with no low-sun glare and only a faint wet sheen on the setts; does not read as a bright spell"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Inside Mickey's office looking past the counter through the window (lettering reversed correctly); readable, though walls and a green block before the counter are plain and untextured"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at a fixed stand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes inside the frame and readable; the lower box sits over the counter but stays legible; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Outside the window the sky is white-grey and the street flat and dull; no low sun or glare, so not a bright spell"
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Game camera behind Frank on the wet ferry landing; place and Frank both clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank standing on the boards at the right size; no one else in view"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both text boxes (save notice and WASD/Shift/L help) are inside the frame and their boxes, period-neutral English, readable; note lists no prompts or panels yet they are drawn"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Control is back behind Frank as expected, but the weather is grey overcast with no low sun or glare, contradicting the bright spell; the tutorial prompt and panel are drawn though the note lists none"
+    }
+   }
+  }
+ ]
+}

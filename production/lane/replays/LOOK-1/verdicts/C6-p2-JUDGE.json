@@ -1,0 +1,268 @@
+{
+ "keyframes": [
+  {
+   "set": "C6-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit, whole picture: wet timber ferry landing with crates, gates and quayside buildings; Frank plainly in the middle."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards, feet down, right size, holding a case; no clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Note says the fixed camera on the ferry landing from the quay road; this is the follow camera behind Frank looking inland, the same view as the end frame, and the sky is flat heavy grey with no low sun or glare, so no bright spell."
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street along the quay with Mickey's, terraces, road and water clearly drawn and lit."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at this fixed stand; nothing floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Right stand, but the sky is dark and stormy and the light flat: no low sun, no glare on the wet road or brick, only a faint sheen; reads as overcast after rain, not a bright spell."
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's corner front with its sign, neighbouring shops and the side street are clear and fully drawn."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at this fixed stand; nothing floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Mickey's front is right (the rank is not clearly marked), but under a charcoal sky with only weak side light and a dull sheen on the pavement; no glare on wet ground or brick, so not a bright spell."
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Walled yard with two painted bays, gate and shed seen from above; place clear and drawn whole."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at this fixed stand; nothing floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The yard is right and there are some sun shadows, but the ground is matt and dull with no glistening, no puddles mirroring the sky, no glare; the bright spell does not read."
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "The room reads, but the counter top, red bench and the bare dark block in the middle are flat, untextured blockout shapes standing in for finished art."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at this fixed stand; nothing floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "View back from the counter to the window and door is right, but outside is a flat white-grey sky over a dull wet street; no low sun or glare comes through."
+    }
+   }
+  },
+  {
+   "set": "C6-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit, whole picture of the landing with Frank plainly in the middle."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards, feet down, right size; no clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game camera behind Frank with no cut scene or menu, so control is back as expected."
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit, whole picture: wet timber ferry landing with crates, gates and quayside buildings; Frank plainly in the middle."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards, feet down, right size, holding a case; no clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Note says the fixed camera on the ferry landing from the quay road; this is the follow camera behind Frank looking inland, the same view as the end frame, and the sky is flat heavy grey with no low sun or glare, so no bright spell."
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street along the quay with Mickey's, terraces, road and water clearly drawn and lit."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at this fixed stand; nothing floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Right stand, but the sky is dark and stormy and the light flat: no low sun, no glare on the wet road or brick, only a faint sheen; reads as overcast after rain, not a bright spell."
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's corner front with its sign, neighbouring shops and the side street are clear and fully drawn."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at this fixed stand; nothing floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Mickey's front is right (the rank is not clearly marked), but under a charcoal sky with only weak side light and a dull sheen on the pavement; no glare on wet ground or brick, so not a bright spell."
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Walled yard with two painted bays, gate and shed seen from above; place clear and drawn whole."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at this fixed stand; nothing floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The yard is right and there are some sun shadows, but the ground is matt and dull with no glistening, no puddles mirroring the sky, no glare; the bright spell does not read."
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "The room reads, but the counter top, red bench and the bare dark block in the middle are flat, untextured blockout shapes standing in for finished art."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody in view at this fixed stand; nothing floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "View back from the counter to the window and door is right, but outside is a flat white-grey sky over a dull wet street; no low sun or glare comes through."
+    }
+   }
+  },
+  {
+   "set": "C6-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit, whole picture of the landing with Frank plainly in the middle."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards, feet down, right size; no clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Both hint boxes are fully inside the frame and their boxes, large, light on dark, easy to read (though the run lists no prompts or subtitles)."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game camera behind Frank with no cut scene or menu, so control is back as expected."
+    }
+   }
+  }
+ ]
+}
