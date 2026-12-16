@@ -34,6 +34,7 @@ O6 failed on both seeds with the 0.015 lead (choke blow_whoosh unheard both seed
 ## Checks
 - Determinism lint: `LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/determinism_lint.mjs --files src/fightcore.js` -> DETERMINISM LINT: 0 in 1 simulation files; `--root .` -> 0 in 122 simulation files. (acorn present under ready-start node_modules.)
 - Data validator: `python3 harness/data_validator.py --data data` -> 0 failures in 292 files (0 of 9885 records without src).
+- Final build 817acff23ba3 smoke: B4-O5 PASS both seeds (five rungs in order: stare, squareup, threat, shove, strike; out4-O5-*.json).
 - B1 padcheck (`test/builder/b1_padcheck.mjs`): base and change builds, seeds 1990 and 20261207: all four runs "PAD CHECK: all passed" (lane/sub-B4/slice4-checks.txt).
 - B1 walking drivers: `node test/oracles/B1/run.mjs DIST --only O1 --seed 1990` on base and change -> B1-O1 PASS both, identical detail: all five drills (pace, turns, rooms, doors, recentre) complete with why null and titleLabs true (lane/sub-B4/b1-base.json, b1-change.json).
 

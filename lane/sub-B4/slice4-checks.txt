@@ -30,3 +30,5 @@ B4 pass 1 on trial build 1ae47e550a59 (sound_lead_s 0.015), seeds 1990 and 20261
 - O1 PASS, O2 PASS, O3 PASS, O4 PASS, O5 PASS on both seeds
 - O6 FAIL on both seeds: choke blow_whoosh unheard both seeds; one pain_cry unseen seed 20261207 (detail in out4p1-1990.json and out4p1-20261207.json)
 B4 full suite passes 1 and 2 on de44de8c1675, both seeds: all six PASS (out3p1-*.json, out3p2-*.json)
+
+Final build 817acff23ba3 O5 smoke (both seeds): PASS, five rungs in order stare, squareup, threat, shove, strike (out4-O5-1990.json, out4-O5-20261207.json)

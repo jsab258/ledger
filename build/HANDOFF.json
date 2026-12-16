@@ -44,7 +44,9 @@
   "lane/sub-B4/out4p1-20261207.json",
   "lane/sub-B4/b1-base.json",
   "lane/sub-B4/b1-change.json",
-  "lane/sub-B4/slice4-checks.txt"
+  "lane/sub-B4/slice4-checks.txt",
+  "lane/sub-B4/out4-O5-1990.json",
+  "lane/sub-B4/out4-O5-20261207.json"
  ],
  "failing_oracles": [],
  "open_items": {
@@ -133,7 +135,7 @@
     "result": "all six PASS on both seeds in both passes (slice 3; out3p1/out3p2); final build 817acff23ba3 has identical parsed data and code to de44de8c1675 for B4"
    },
    {
-    "test": "B4 full suite pass 1, build 1ae47e550a59 (with sound_lead_s 0.015), seeds 1990 and 20261207",
+    "test": "B4 full suite pass 1, build 1ae47e550a59 (with sound_lead_s 0.015)",
     "result": "O1 to O5 PASS both seeds; O6 FAIL both seeds (choke whoosh unheard both; one pain_cry unseen seed 20261207); out4p1"
    },
    {
@@ -159,6 +161,10 @@
    {
     "test": "B1 walking drivers (test/oracles/B1 run --only O1 --seed 1990), base and change",
     "result": "B1-O1 PASS on base and change, identical detail (all five walking drills, why null)"
+   },
+   {
+    "test": "B4-O5 on final build 817acff23ba3, seeds 1990 and 20261207",
+    "result": "PASS both seeds (five rungs in order)"
    }
   ]
  },
