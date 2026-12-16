@@ -63,6 +63,22 @@
    "window": "peak",
    "status": "continue",
    "note": ""
+  },
+  {
+   "run": "lane-20261216-1050",
+   "slice": 4,
+   "exit": "0",
+   "minutes": 29.0,
+   "dollars": 0.1351,
+   "tokens": {
+    "fresh_input": 121851,
+    "cache_read": 7692672,
+    "cache_write": 0,
+    "output": 43621
+   },
+   "window": "mixed",
+   "status": "continue",
+   "note": ""
   }
  ],
  "minutes": 96.2,
