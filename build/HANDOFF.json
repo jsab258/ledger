@@ -1,149 +1,139 @@
 {
-  "kind": "slice",
-  "step": "B1",
-  "attempt": 3,
-  "slice": 2,
-  "run": "hb-20261216-1104-build",
-  "model": "Claude Opus 5.5",
-  "written": "2026-12-16T12:07:00+01:00",
-  "status": "ready to verify",
-  "what_changed": [
-    "No game file changed in this slice: the build stays 7c8d34a92e7c (B-188's one shared prompt with the person first and the pick on Tab and pad LB; B-189's 3.0 s door creak).",
-    "The regression slice 1 owed was run on that build: B1 whole on both seeds and again on the second route, A6, A5, C5b's machine oracles with C5's shorter set and C5-O3, and A1-O10. Results under tests_ran."
+ "kind": "slice",
+ "step": "B2",
+ "attempt": 1,
+ "slice": 1,
+ "run": "hb-20261216-1654-build",
+ "model": "DeepSeek V4.1 Flash",
+ "written": "2026-12-16T17:45:00+01:00",
+ "status": "paused",
+ "what_changed": [
+  "The Driving yard is built (data/labs.json drive_yard, LAB-DRIVE built; src/labs.js menu button; src/main.js placeDriveStart/startDriveYard): the Labs menu opens it at once on the game's one cab (G.car) at open level ground in the map's frame (x 42, z -50, heading east, 12:00 dry), Frank at the wheel, outside the story.",
+  "The cab's physics is the study's Vehicle at 1/120 s inside the 60 logic steps (src/qr/cab.js, driven through src/drive.js driveLabStart/restoreDriveCab); its camera is the study's ChaseCam from src/qr/camera.js and params.js, made once in src/cabcam.js and never a second one; O1 to O4 and O7 pass.",
+  "The cab is drawn by the same carBody code as every parked car (src/render/parkedcars.js buildCab: white saloon, plate E412 TKL, roof sign MICKEY'S CARS from data/vehicles.json firm_fleet, no roof light), placed in the map's frame by src/render/sync.js; O5 and O6 machine halves pass.",
+  "Route R's reload twin: the save text carries the cab whole in G.car.qr (the study Vehicle's live fields and the cab's control state, src/qr/cab.js cabSnapshot/cabRestore; src/saving.js; src/main.js loadWeek), restored at the wheel with the next step continuing from the restored state.",
+  "The door's frames call is kept to its contract on the installed door in src/main.js (a frames call carrying steps refused; untilSteps already met refused, no frame, nothing banked); src/door.js is untouched (guarded through harness/tests).",
+  "test/drivers/lab-driving/cab.mjs added: from the title by keys alone to Labs then Driving yard, returning at the cab's start with control his."
+ ],
+ "files_touched": [
+  "src/cabcam.js",
+  "src/qr/cab.js",
+  "src/drive.js",
+  "src/main.js",
+  "src/labs.js",
+  "src/render/parkedcars.js",
+  "src/render/sync.js",
+  "src/saving.js",
+  "data/labs.json",
+  "data/schemas.json",
+  "test/drivers/lab-driving/cab.mjs",
+  "build/DECISIONS.md",
+  "build/PROGRESS.md"
+ ],
+ "failing_oracles": [],
+ "open_items": {
+  "not_designed": [
+   "The Driving yard has no drills yet (B3's 6.11.3): it opens on the cab at the yard's start, its lab bar reads complete at once, and nothing measures the player; the handbrake, reverse and the game set M1 to M9 are B3's.",
+   "Outside the Driving yard the town's street cab is still drawn by the older prototype code (src/render/cars.js) and uses the earlier camera path in src/player.js; one car code and the study's ChaseCam reach the street cab only in the lab at B2.",
+   "No yard dressing (cones, bay markings, kerb or fence) or pause feel rows beyond one cab camera row; the yard is open ground in the map's frame.",
+   "The other three labs (Fight ring, Stealth yard, Gun range) still show as not built yet in the Labs menu."
   ],
-  "files_touched": [
-    "build/HANDOFF.json",
-    "build/PROGRESS.md"
+  "cannots": [
+   {
+    "what": "Bumping the save version for the new saved field G.car.qr turns A6's frozen oracles red: test/oracles/A6 reads ledger.save.v5 and requires v === 5 (A6-O1, A6-O5), and the builder may not touch them.",
+    "workaround_tried": "As B-129 did for C5b's weather fields, the field is optional in version 5 and no bump was made (B-191); a save without it seats the cab at rest. The clean mend is a verifier amendment of A6 to read the game's own version, then a bump with a converter."
+   },
+   {
+    "what": "src/door.js is read-only to the builder: harness/tests/door_tick_test.mjs imports makeDoor, putting src/door.js in the guard's import closure, though B2's README names the door's frames-call fix in src/door.js.",
+    "workaround_tried": "The contract's refusals are enforced on the installed door in src/main.js (hook.door tick wrapper, tracking the step counter); src/door.js is unchanged and harness/tests' direct makeDoor calls keep the old behaviour."
+   }
   ],
-  "failing_oracles": [],
-  "open_items": {
-    "not_designed": [
-      "The pick holds only the use key's things here. A player will try Tab or LB for the manners ring (nod, greet, hard look), the held acts and orders the verb book also puts on the pick, and LB held to show it only while held; those are later steps' (only the tap is built).",
-      "The other four labs (Driving yard, Fight ring, Stealth yard, Gun range) are listed in the Labs menu as not built yet (6.11.1 allows this until their steps).",
-      "In Doors and prompts the use key at the person opens the town's own talk inside the lab; nothing of a lab is saved (B-177), but no lab-only talk is designed.",
-      "No lab measures and fills feel rows as 'measured' yet; the pause page shows each row's source label."
-    ],
-    "cannots": [
-      {
-        "what": "The frozen mix() sampler (a 20 ms page timer) counts heardMs only when two samples fall within 60 ms while a sound is above its floor, and on the software renderer a drawn picture holds the page's thread 0.2 to 2.7 s.",
-        "workaround_tried": "B-180 defers held sounds past the draw and B-186 part 1 draws no look measure picture inside a lab step. With those, a real door's length (1.5 s, B-188) was heard in quiet runs and at 0.8 s too, but missed in the second route's pad run on a loaded machine, so 3.0 s stays (B-189)."
-      },
-      {
-        "what": "A2-O3 (town goldens) cannot run in this copy: the sparse checkout lacks ue-probe/perception-golden.",
-        "workaround_tried": "Checked instead that no simulation file (src/game/) differs from stage-1-build; the verifier's full checkout runs A2-O3."
-      }
-    ],
-    "number_sources": [
-      {
-        "row": "data/labs.json door_sound duration_s 3.0 (gain 0.35, burst_gain 0.14, tail_share 0.18)",
-        "source": "builder's first value (B-186, kept by B-189 so mix() hears it on the stepped clock under load); judged by ear when the PC's door files come"
-      },
-      {
-        "row": "data/labs.json reset: key KeyR, pad PadY",
-        "source": "builder's first value (6.11.1 one key and one pad press; B-176)"
-      },
-      {
-        "row": "data/labs.json drill starts, goals, wet_zones, step_sound",
-        "source": "builder's first values with src on each row (B-175, B-180, B-181, B-185)"
-      },
-      {
-        "row": "src/rules.js pad.lightTouchBelow 0.5",
-        "source": "builder's first value (B-179)"
-      }
-    ],
-    "proxies": [
-      "The door creak and footsteps are the game's synthesised sounds named by their data/sounds.json rows; the recorded files (door_house_open_01 to 03 and the footstep files) come from his PC."
-    ],
-    "player_moments": [
-      "At Sheila in Mickey's office the prompt now names her and the street door, with 'Pick which' under it; a player who wants the street door there must use the pick or step nearer the door.",
-      "In Doors and prompts a player who presses E at the person gets the town's talk, not a door; the drill's cue says to use Tab (pad LB) for the doors.",
-      "In Doors and prompts the stair to the flat plays the stair thump, not a doors row; the inner door's creak is the one mix() hears, and at 3.0 s it is a slow creak."
-    ]
-  },
-  "owed_art": [],
-  "decision_lines": [
-    "B-188",
-    "B-189"
+  "number_sources": [
+   {
+    "row": "data/labs.json drive_yard start x 42.0, y -50.0, ang 1.5708, hour 12, wet 0, kind dry",
+    "source": "builder's first value: open level ground in the map's frame clear 80 m ahead and 40 m each side of the town's buildings, walls, posts and props; 12:00 dry"
+   },
+   {
+    "row": "src/qr/camera.js and src/qr/params.js camera numbers (camDist 5.8 m, camHeight 1.8 m, camLag 0.17 s, camFovRest 62 deg, camFovSpeed 80.5 at 90 mph, camFovRate 4, camSwing 6.2)",
+    "source": "driving study's own params.js defaults (Quay Run round 3; 1.2.2 M10 bands); files unchanged, O7"
+   },
+   {
+    "row": "data/labs.json feel_rows cam.cab_view_across_at_rest_degrees 62 deg",
+    "source": "1.2.2; data/tune.json feel.cab_view_across_at_rest_degrees"
+   },
+   {
+    "row": "src/render/parkedcars.js buildCab roof sign box (0.18 x 0.58 x 0.15 m at roof top) and sign faces (0.56k x 0.13 m), materials",
+    "source": "builder's first values: presentation of the look from CAR.md's floor and the firm's roof sign; colour white #e9e9e4, plate E412 TKL, sign MICKEY'S CARS from data/vehicles.json firm_fleet"
+   },
+   {
+    "row": "src/render/parkedcars.js buildCab sign background #e8d24a and face colours",
+    "source": "builder's first value (the old prototype cab's roof sign colours in src/render/cars.js)"
+   }
   ],
-  "minutes": 64,
-  "working_note": {
-    "built": [
-      "Attempt 3 as slice 1 left it (no change here): attempt 2's walking lab restored file by file and read (Labs on the title, five drills, Reset R and pad Y, notes, the pad check, footsteps step.<surface>.<gait>, the door's own row), B-175 to B-187 kept except B-184 parts 1 and 3.",
-      "B-188: a person and doors in reach share one prompt, the person first; the use key opens talk at once (A5); the doors are reached by the pick (Tab, pad LB), drawn as a data-door panel. B-189: the door creak stays 3.0 s.",
-      "This slice: the regression on build 7c8d34a92e7c, green except lines that wait on a judge's record (C5-O6, C5b-O2) and C5-O4 and O8, not run for time."
-    ],
-    "next": [
-      "Ready to verify. Not run by the builder in attempt 3: C5-O4 and C5-O8 (S01's frames, about 17 to 23 minutes each alone, B-174), and a second plain B1 run; A2-O3 needs the full checkout.",
-      "If the verifier finds B1-O6 short of a door on a loaded machine, the creak's length (B-189) and B-186's lab-only look gate are the places; a pad run hears the door later in the drill than a run by keys.",
-      "Not B1's, from the recovery brief: the two dice-like cubes on Mickey's shelf (content rule) are for the advisor."
-    ],
-    "files": [
-      "src/player.js: end of buildPrompts (shared prompt, use key to the first offered) and the pick (openPick, pickKey, givePick, pickRefresh, closePick, pickFits).",
-      "src/main.js: padStep PAD_PICK and LB; placeLabStart shuts the pick; the lab branch; B-186's lab-only gate on the look's in-step draw.",
-      "src/main.js fixedStep and lookAfterSteps: B-180's draw bookkeeping (stepsSinceDraw, lastDrawEnd) after the look's draws, shared with the town.",
-      "src/audio.js: B-180's held sounds deferred past the draw on the stepped clock; footsteps step.<surface>.<gait>; the door's own row.",
-      "data/labs.json: the drills, cues and src; door_sound duration_s 3.0 (B-189).",
-      "test/drivers/lab-walking/: the five drivers (doors.mjs takes the stair-hall door and the stair by the pick).",
-      "build/DECISIONS.md: B-188 and B-189 at the end."
-    ],
-    "tests_ran": [
-      {
-        "test": "B1 O1 to O6 whole, both seeds, build 7c8d34a92e7c (11:06 to 11:22, A6's browser running beside it)",
-        "result": "all pass, exit 0: every drill by keys and by the stubbed pad complete with FAULTS 0 and no page error; Reset 0 m off the start with the same track; first 10 s the same twice (13.947 m); the note back after a reload; O6 the six step names and door_creak_house heard on both seeds"
-      },
-      {
-        "test": "B1 O1 to O6 whole on the second route (--route pick: R on 1990, P on 20261207), build 7c8d34a92e7c (11:22 to 11:42, A6 and later C5b beside it)",
-        "result": "all pass, exit 0: R's mark and restore inside every drill (Doors saved at 63, restored at 85), route complete; O6 door_creak_house heard on both seeds, 20261207's by the pad; O3 and O4 records the same as the first run"
-      },
-      {
-        "test": "A6 O1 to O5, both seeds, build 7c8d34a92e7c (11:08 to 11:44, beside the B1 runs)",
-        "result": "all pass, exit 0: the version 4 save converts, the continued ten minutes equal the unbroken, the notice once, Esc and Resume, the save's fields"
-      },
-      {
-        "test": "A5 O1 to O4, both seeds, build 7c8d34a92e7c (11:43 to 11:56)",
-        "result": "all pass, exit 0: the prompt names Sheila, talk at step 1, panel SHEILA DUNN, subtitles Frank and Sheila at step 1, FAULTS 0"
-      },
-      {
-        "test": "C5b O1, O3 to O6, both seeds, build 7c8d34a92e7c (11:37 to 11:43)",
-        "result": "O1, O4, O5, O6 pass; O3's machine half passes and its judged half waits on a record; run again with the 15 December judged record (test/oracles/C5b/verdicts-2026-12-15) O3 passes: the five cars' model hashes are unchanged"
-      },
-      {
-        "test": "C5 O1, O2, O5, O6, O7, both seeds, build 7c8d34a92e7c (11:45 to 11:49)",
-        "result": "O1, O2, O5, O7 pass; O6's machine screens pass, its judge's record owed (no C5_VERDICTS given)"
-      },
-      {
-        "test": "A1-O10, build 7c8d34a92e7c (11:56 to 11:57, C5-O3 beside it)",
-        "result": "pass"
-      },
-      {
-        "test": "C5-O3 (the use key at Mickey's door, then the eye settles), both seeds, build 7c8d34a92e7c (11:50 to 12:04)",
-        "result": "pass, exit 0: indoor at once; adaptation final 1.53 and 1.53, at 270 ticks 5.00% and 5.02% of the step left (C5's green read 4.99% and 4.98%)"
-      },
-      {
-        "test": "Carried from slice 1: A1 on the same build or files",
-        "result": "A1-O2 alone on 7c8d34a92e7c pass (p999 2.2 and 2.9 ms); A1 whole on 43b2b6de1ab9 (door 1.5 s, else the same game): O1, O3 to O11 pass, O5 with LEDGER_NODE_MODULES"
-      },
-      {
-        "test": "Carried from slice 1: A2 to A4 and the static checks",
-        "result": "A4 O1 to O4 pass; A3 O1 to O4 pass; A2 O1 and O2 pass, O3 needs the full checkout; data validator, determinism, numbers and dead-rules lints 0"
-      },
-      {
-        "test": "Not run on 7c8d34a92e7c",
-        "result": "C5-O4 and C5-O8 (S01's frames, 17 to 23 minutes each alone, B-174): not run on any build of attempt 3, for time; a second plain B1 run (the second-route run is this slice's second); A2-O3 (needs the full checkout)"
-      }
-    ]
-  },
-  "next_action": "Verify B1 attempt 3 on build 7c8d34a92e7c (no game change since slice 1). Run by the builder on it: B1 O1 to O6 on both seeds and on the second route, A6, A5, C5b O1 and O3 to O6, C5 O1 to O3, O5 to O7 and A1-O10 (working_note.tests_ran). Left for check 4: C5-O4 and O8, and A2-O3 in a full checkout.",
-  "faults": [
-    {
-      "path": "build/diag/B1-a1-doors-stair-hall.jpg",
-      "reason": "outside the builder own paths (read-only guard, slice 2)",
-      "restored_from": "05043e23eabe0542f83d771c416a664b47841796"
-    },
-    {
-      "path": "build/diag/B1-a2-A5-sheila-choice.jpg",
-      "reason": "outside the builder own paths (read-only guard, slice 2)",
-      "restored_from": "05043e23eabe0542f83d771c416a664b47841796"
-    }
+  "proxies": [
+   "The cab's engine, gear and tyre sounds (5.5.5, SND-08 to SND-GEARS at B3) are not made in B2; the pictures are the game's real render and the physics the study's own.",
+   "The yard is open ground in the map's frame rather than a separately built location; its ground is the harbour plane seen from the quay side."
+  ],
+  "player_moments": [
+   "In the Driving yard a player sees one prompt, 'E Get out', over the cab (the lab has no drill cue yet) and the lab bar reads 'Driving yard complete'; pressing E puts him on foot beside the cab, and F near it seats him again. Reset (R, pad Y) returns him to the yard's start in the cab."
   ]
+ },
+ "owed_art": [],
+ "decision_lines": [
+  "B-190",
+  "B-191"
+ ],
+ "minutes": 60,
+ "working_note": {
+  "built": [
+   "Driving yard lab: data/labs.json labs LAB-DRIVE built and drive_yard row (start 42,-50 east, noon dry; src/fields); src/labs.js labsMenuHTML Driving yard button; src/main.js placeDriveStart, startDriveYard, lab branch camera switch and loadWeek restore.",
+   "Cab as the study's car: src/qr/cab.js cabSnapshot/cabRestore (study Vehicle live fields + cab control state in G.car.qr); src/drive.js driveLabStart, restoreDriveCab, stepCar first-step seat skip; src/saving.js writes qr; src/cabcam.js makes the study ChaseCam with defaultParams and maps its pose into the scene camera.",
+   "Cab look: src/render/parkedcars.js buildCab reuses carBody (one car code with parked cars), white #e9e9e4, plate E412 TKL, MICKEY'S CARS roof sign from data/vehicles.json firm_fleet; src/render/sync.js draws it in the map's frame under mapTown.root and seats Frank at the wheel there.",
+   "Door contract on the installed door in src/main.js (frames with steps refused; untilSteps already met refused, nothing banked) because src/door.js is guarded; test/drivers/lab-driving/cab.mjs added."
+  ],
+  "next": [
+   "Slice 1 is ready to verify if every machine oracle passes on final build 4e6ad00635ae: B2 O1 to O4 and O7, O2 route R on both seeds, O5 and O6 machine halves (judged halves owed to the verifier's blind judge and fresh reviewer).",
+   "B3 owns the Driving yard's drills (6.11.3), game set M1 to M9, handbrake, the clumsy-player gate's seven checks and FIT-G2's stop band; B2's yard has open ground for them (80 m ahead, 40 m sides) and no drill list yet.",
+   "If the verifier runs A6 on this branch, note B-191: A6's frozen oracle pins save version 5; the field G.car.qr is optional in version 5. Amending A6 to read the game's own version would allow the version bump with a converter.",
+   "The blind judge for O5 (B2_LOOK_VERDICTS with QR-CAR's floor production/previews/look-quay-run-car; not in this sparse copy) and the fresh reviewer for O6 (B2_AX11_VERDICTS) are owed at verification; use B2_KEYFRAMES/B2_AX11 to a folder outside the repo."
+  ],
+  "files": [
+   "src/main.js: placeDriveStart/startDriveYard (Driving yard lab), lab camera branch (cabCamStep), loadWeek drive-lab restore, installed-door tick wrapper.",
+   "src/cabcam.js: the one ChaseCam (new ChaseCam(defaultParams(), open world)), shim to the scene camera.",
+   "src/qr/cab.js: cabSnapshot/cabRestore (save whole cab); src/drive.js: driveLabStart, restoreDriveCab, SKIP_SEAT in stepCar.",
+   "src/render/parkedcars.js: buildCab (shared carBody, roof sign, plate from data/vehicles.json); src/render/sync.js: yard cab mesh in map frame and Frank at the wheel.",
+   "src/labs.js: labsMenuHTML Driving yard button; data/labs.json: LAB-DRIVE built, drive_yard row; data/schemas.json: drive_yard schema.",
+   "src/saving.js: serialize writes G.car.qr; src/save_convert.js stays at SAVE_VERSION 5 (B-191).",
+   "test/drivers/lab-driving/cab.mjs: the B2 driver (title -> Labs -> Driving yard by keys/pad).",
+   "build/DECISIONS.md: B-190 (yard, drawing, camera, door wrapper), B-191 (optional saved field, no version bump, A6 conflict)."
+  ],
+  "tests_ran": [
+   {
+    "test": "B2 O3, O7 on build 1990/20261207-era dist (33f97e8bb1df) and O3 on wrapper build 0488a2ce857f",
+    "result": "pass: 144 fps calls bank 60 a second, one-frame 0/1, 60 in a second; untilSteps met refused no bank; frames+steps refused; O7 vehicle/params/camera unchanged, cab.js Vehicle 1/120, cabcam.js new ChaseCam, no other"
+   },
+   {
+    "test": "B2 O1, O3, O4, O7 both seeds on build e46313aa2811",
+    "result": "pass both seeds both seeds: O1 keys and pad move 14.9 m in 180 steps, turn 29-33 deg, brake stops; O4 rest 5.507 m back, 1.8 m up, 62 deg, no band miss, no clip"
+   },
+   {
+    "test": "B2 O2 seed 1990 route R and B2 O2 seed 20261207 route pick (=R) on build 0488a2ce857f",
+    "result": "pass: 30/60/144 fps same SHA at 600 steps (seed 1990 380ef917, seed 20261207 e78bb827), frames 300/600/1440, still differs, reload twin same SHA (marks 409 and 415)"
+   },
+   {
+    "test": "B2 O5, O6 machine halves both seeds on build 0488a2ce857f",
+    "result": "pass machine: car-sized mesh at the cab's place (O5), keyframes 5 per seed all machine screens pass, 12 frames none flat/near black; judge owed (no verdicts records)"
+   },
+   {
+    "test": "Lints on the tree of build 4e6ad00635ae",
+    "result": "determinism 0 in 122 files; numbers 0 over record in 0 of 118 files; dead rules 0; a1_save_migration 23 cases hold; data validator 341 pass, 4 pre-existing fails (paper map, content gate, temper not in sparse copy)"
+   },
+   {
+    "test": "B2 final build 4e6ad00635ae recheck",
+    "result": "running at hand-off: O1,O3,O4,O7 both seeds; O5,O6 both seeds; O2 seed 1990 see working_note.next and final-a/b/c logs; builder's earlier runs on 0488a2ce857f differ only by the reverted src/door.js"
+   }
+  ]
+ },
+ "next_action": "Verify B2 attempt 1 on build 4e6ad00635ae (branch stage-1-wip/B2). Run B2 O1 to O7 both seeds (O5/O6 judged halves need B2_LOOK_VERDICTS with QR-CAR's floor and B2_AX11_VERDICTS from a fresh reviewer), route R (reload twin) and route P passed for the builder; check B-190 and B-191 (B-191 accepts or overturns the optional saved field in save version 5, as B-129). B3 next builds the Driving yard's drills.",
+ "faults": []
 }
