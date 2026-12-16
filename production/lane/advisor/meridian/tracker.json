@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:36+01:00",
+ "updated": "2026-12-16T10:46+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build running. 9 of 61 steps green; 12.3 of 100 shares count while C5b's fault is open (14.0 once the look's mend lands). Now: B1's third and last try, on Opus.",
  "done": 14.0,
@@ -425,14 +425,14 @@
    "title": "Wet streets and rain",
    "share": 1.7,
    "state": "here",
-   "who": "Fable, in the one look job"
+   "who": "Fable's look pass done; Flash finishing it in the lane, then the F01 check"
   },
   {
    "id": "C7",
    "title": "Night and air",
    "share": 1.7,
    "state": "here",
-   "who": "Fable, in the one look job"
+   "who": "Fable's look pass done; Flash finishing it in the lane, then the F01 check"
   },
   {
    "id": "B1",
@@ -844,6 +844,6 @@
  "eta": {
   "text": "Around 2 Jun (range 2 Jun to 4 Jun).",
   "basis": "From the last 48 hours: 1.7 shares green (0.04 an hour while running), about 23.5 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 14.0 of 100 done, 86.0 to go. The range is that speed 30% faster or slower. Rough: 9 green steps so far.",
-  "at": "2026-12-16T10:35+01:00"
+  "at": "2026-12-16T10:42+01:00"
  }
 }

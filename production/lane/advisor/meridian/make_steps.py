@@ -68,7 +68,8 @@ HERE = ("red", "building", "ready", "verifying", "oracle flagged", "attempt fail
 
 def who(step, flash_on, flash_from_seen, skip=(), look_last="Fable"):
     if step.get("held_for") == "the look job":
-        return "Fable, in the one look job"
+        # 16 Dec: Fable's look pass is done (15 Dec); Flash finishes it in the lane (SC6), then the F01 check (his 1A)
+        return "Fable's look pass done; Flash finishing it in the lane, then the F01 check"
     b = str(step.get("builder") or "").lower()
     ab = (step.get("attempt_builder") or {}).get("builder")
     if step.get("status") == "green":
