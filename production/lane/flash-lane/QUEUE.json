@@ -1676,6 +1676,27 @@
    "check": true
   },
   {
+   "id": "SF1",
+   "title": "A small first-person shooter from one prompt",
+   "brief": "jobs/SF1-fps-one-prompt.md",
+   "base": "origin/lane-base/empty",
+   "paths": [],
+   "browser": true,
+   "scope": [
+    "lane"
+   ],
+   "max_slices": 11,
+   "check": false,
+   "clean_room": true,
+   "tools": [
+    "Agent",
+    "Task"
+   ],
+   "npm_any": true,
+   "max_file": 3000000,
+   "why": "his A of 16 Dec 11:08: Flash gets Felix Rieseberg's exact one-shot prompt, about eight hours, from scratch, no feedback, judged blind against Fable 5.2's one-shot Saltline. Parity with that run: sub-agents (Saltline was built by several agents), npm libraries (Saltline bundles three.js r180), a page up to 3 MB (Saltline's is 1.42 MB), no human or Claude feedback, no LEDGER in its copy or brief, an audit of every file it opens. Known differences, his to weigh: Flash works in 45-minute slices with notes between them where Fable worked in one stretch, and sees its game through a software renderer. Order: after SC6 (the look, his 1A), taking the second game slot, so SB6, SB2 and SB3 wait for SC6 to finish."
+  },
+  {
    "id": "SB4",
    "title": "Build B4 The fight core ahead of the build (his A, 15 Dec 20:36)",
    "brief": "jobs/SB4-build-B4.md",
