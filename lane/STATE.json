@@ -1,0 +1,16 @@
+{
+ "id": "SB4-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261216-1050",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the data scope and the `sound_lead_s` claim are now mended, but the build should not take B4 in until the final build has run the suite twice on both seeds, B1's wider oracles are shown to match, an"
+ }
+}
