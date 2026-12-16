@@ -1,189 +1,176 @@
 {
  "kind": "slice",
- "step": "B4",
+ "step": "B5",
  "attempt": 1,
- "slice": 4,
- "run": "lane-SB4",
+ "slice": 1,
+ "run": "lane-SB5",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T16:18",
- "status": "ready to verify",
+ "written": "2026-12-16T19:07",
+ "status": "paused",
  "what_changed": [
-  "Slice 7 note: schema caps slice at 4, so the slice field stays 4; this is slice 7 of the job.",
-  "data/labs.json fight_lab sound_hold_s 1.0 to 5.0 (B-192): a software-drawn frame or slow mix read blocks the page about 1 s; the harness sampler does not run during the block and the 1.0 s hold layer was already below the -60 dB floor at the next sample, so O6 saw no onset (no entry in mix at all). The 5.0 s hold keeps each layer at least -38 dB at the end of the hold.",
-  "src/audio.js makeBurst loops the 3 s noise buffer (B-193): with a 5 s hold a noise burst started at a random offset had 1 to 3 s of buffer left and the source ended early inside a blocked read; the trial build d29ab022e695 failed O6 on seed 20261207 by one whoosh that way (step 721).",
-  "Build 545c0a63a4f5: full B4 suite pass 1 on both seeds O1 to O6 all PASS (exit 0; out7p2-1990, out7p2-20261207). Second full pass on this build not run in the slice clock.",
-  "Trial build d29ab022e695 (hold 5.0 only): pass 1 seed 1990 O1 to O6 all PASS; seed 20261207 O1 to O5 PASS, O6 FAIL by one blow_whoosh onset (out7p1-*).",
-  "B1 full suite on base and change not run (started, stopped for the B4 runs; about 25 minutes per dist); no new B1 result claimed. Superseded outputs out5p1/out5p2/out6p1/out6p2 removed.",
-  "Slice 8: no source change; final build 545c0a63a4f5 rebuilt to a scratch folder gave the same build id and byte-identical ledger.js (sha256 73cbbb749c196688e50efe7befe1964d0cf9994d5a995453b68f3e142e388c3b). Full B4 suite pass 2 on 545c0a63a4f5 both seeds: O1 to O6 all PASS, exit 0 (out7p3-1990, out7p3-20261207); pass 1 is out7p2-*. Done line met: every B4 test passes twice on both seeds.",
-  "Slice 8: full B1 oracle suite on both seeds on base 50c0478b51c1 (/home/claude/dist-SB4-base) and change 545c0a63a4f5: O1 to O5 PASS and O6 FAIL on both dists (exit 1); O6 also fails on the base (clean base lacks the full surface and gait coverage and any door sound), so the change matches the base on every B1 oracle (b1-full-base, b1-full-change).",
-  "Slice 8: trimmed superseded outputs out3-P/R-*.json, out4-O5-*.json and the slice 4 partial B1 JSONs (b1-base.json, b1-change.json and their .exit files); kept out7p1 (trial failure), out7p2 (pass 1), out7p3 (pass 2) and the full B1 results."
+  "data/labs.json fight_lab: kinds (boxer 15, brawler 14, big 21, knife 12, wiry 12), weapons (nine rows: fists, knuckleduster, cosh, bat, brick, chair, dustbin_lid, wheel_brace, knife), tempers (careful and wild with CS-09 dials and nerve shift), ring timing rows, ring_reset KeyT/PadLB (B-194), six ring drills LAB-RING-FISTS, LAB-RING-1V1, LAB-RING-2V1, LAB-RING-RON, LAB-RING-KNIFE, LAB-RING-TAKEDOWN (B-195, B-196); foe_down_harm 8 (builder's first value).",
+  "src/ring.js new: the fight ring's multi-man core on the F.tele record (Frank, foes drawn from the drill's kinds, Ron ally id ron, knife man, temper, wind and emptied, 0.4 s swing token, one held action CS-30, recovery_end for every action, target on every blow, done cue) and the LEDGER reads fighters, labDrill, fighterKinds, weapons, labBot.",
+  "src/fightcore.js delegates to the ring for ring drills; the B4 path also writes recovery_end for Frank's actions and target on the man's blows (the two events the B5 opening README says B5 reads).",
+  "src/labs.js and src/main.js: the Fight ring page offers careful and wild opponent buttons and lists B4's three scenes then the six ring drills; ring reset by KeyT and pad LB (PadLB) and walking lab by R and pad Y; lab bar shows Reset note and complete when won.",
+  "test/drivers/lab-fight/lib.mjs updated (B4 scenes at their same indices 0 to 2; RING_SCENES, RESET { key: KeyT, pad: PadLB }, enterRingDrill, playRingDrill); six new ring drivers ring-fists, ring-1v1, ring-2v1, ring-ron, ring-knife, ring-takedown.",
+  "src/hook.js exposes LEDGER.fighters, labDrill, fighterKinds, weapons, labBot.",
+  "B5-O7 seed 1990 PASS on build 515edea89969 (lane/sub-B5/o7-test.json); first attempt at O8 and O9 did not complete in the slice clock; O9 seed 1990 showed the driver's default play losing the first build (lab bar Beaten), fixed by down threshold 8, a rest after the heavy in the driver and allowing presses after done."
  ],
  "files_touched": [
   "data/labs.json",
-  "src/audio.js",
+  "src/ring.js",
+  "src/fightcore.js",
+  "src/labs.js",
+  "src/main.js",
+  "src/hook.js",
+  "test/drivers/lab-fight/lib.mjs",
+  "test/drivers/lab-fight/ring-fists.mjs",
+  "test/drivers/lab-fight/ring-1v1.mjs",
+  "test/drivers/lab-fight/ring-2v1.mjs",
+  "test/drivers/lab-fight/ring-ron.mjs",
+  "test/drivers/lab-fight/ring-knife.mjs",
+  "test/drivers/lab-fight/ring-takedown.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json",
   "lane/TASKS.md",
   "lane/REPORT.md",
   "lane/HANDOFF.md",
-  "lane/sub-B4/out7p1-1990.json",
-  "lane/sub-B4/out7p1-1990.exit",
-  "lane/sub-B4/out7p1-1990.log",
-  "lane/sub-B4/out7p1-20261207.json",
-  "lane/sub-B4/out7p1-20261207.exit",
-  "lane/sub-B4/out7p1-20261207.log",
-  "lane/sub-B4/out7p2-1990.json",
-  "lane/sub-B4/out7p2-1990.exit",
-  "lane/sub-B4/out7p2-1990.log",
-  "lane/sub-B4/out7p2-20261207.json",
-  "lane/sub-B4/out7p2-20261207.exit",
-  "lane/sub-B4/out7p2-20261207.log",
-  "lane/sub-B4/out7p3-1990.json",
-  "lane/sub-B4/out7p3-1990.exit",
-  "lane/sub-B4/out7p3-1990.log",
-  "lane/sub-B4/out7p3-20261207.json",
-  "lane/sub-B4/out7p3-20261207.exit",
-  "lane/sub-B4/out7p3-20261207.log",
-  "lane/sub-B4/b1-full-base.json",
-  "lane/sub-B4/b1-full-base.exit",
-  "lane/sub-B4/b1-full-base.log",
-  "lane/sub-B4/b1-full-change.json",
-  "lane/sub-B4/b1-full-change.exit",
-  "lane/sub-B4/b1-full-change.log",
-  "removed: lane/sub-B4/out3-P-1990.json, out3-P-20261207.json, out3-R-1990.json, out3-R-20261207.json, out4-O5-1990.json, out4-O5-20261207.json, b1-base.json, b1-base.exit, b1-change.json, b1-change.exit"
+  "lane/sub-B5/o7-test.json",
+  "lane/sub-B5/o7-both.log",
+  "lane/sub-B5/o7-both.json",
+  "lane/sub-B5/o7-both.exit"
  ],
- "failing_oracles": [],
+ "failing_oracles": [
+  {
+   "oracle": "B5-O1",
+   "last_error": "not run this slice (drivers start and give control; the whole drill default play was not completed before the slice clock on the shared slow machine)"
+  },
+  {
+   "oracle": "B5-O2",
+   "last_error": "not run this slice"
+  },
+  {
+   "oracle": "B5-O3",
+   "last_error": "not run this slice; labBot returns the report shape but shares and reactions are not yet measured against results.json"
+  },
+  {
+   "oracle": "B5-O4",
+   "last_error": "not run this slice"
+  },
+  {
+   "oracle": "B5-O5",
+   "last_error": "not run this slice"
+  },
+  {
+   "oracle": "B5-O6",
+   "last_error": "not run this slice"
+  },
+  {
+   "oracle": "B5-O8",
+   "last_error": "first attempt on build 515edea89969 was killed by the 240 s wall timeout at about 765 ticks of the held-press passes: page.evaluate Target page, context or browser has been closed (lane/sub-B5/o8-test.json)"
+  },
+  {
+   "oracle": "B5-O9",
+   "last_error": "first attempt on build 515edea89969 was still on ring-fists after about 4 minutes: the driver's default play lost the fight (lab bar Beaten.) because of the wind cap and low hits before the fixes; rerun not reached"
+  },
+  {
+   "oracle": "B4-O1 to B4-O6",
+   "last_error": "not rerun this slice after the record gained recovery_end and target events"
+  }
+ ],
  "open_items": {
   "not_designed": [
-   "The town's own fights still run on the prototype src/fight.js, not on the new core: wiring the town's ladder fights to src/fightcore.js is next (CS-01 one model everywhere).",
-   "The man never guards or blocks and never uses a weapon; disarms, two-on-one, weapons and the ring's drills are B5 (1.3.8, CS-11, 6.11.4).",
-   "The Fight ring has one anonymous man (pax0); fighters by kind, the careful and masher shares and the choke's 87% are B5.",
-   "Fight animation and falls (5.2.2, 5.2.8) are visual-rubric parts; the lab draws the existing figures, no clips.",
-   "5.5.6's struggle of a choke heard 6 m off is left to C25; only the four layers, block, slip and fall rows are played here.",
-   "A door save and restore inside a running lab fight is not handled: loadWeek rebuilds G.people while src/fightcore.js keeps the old opponent object; current routes never reach a save inside a lab (B-190)."
+   "Second route R inside a ring drill (reload mid-drill): the ring state is not in the save text; the live state survives loadWeek because lab and S stay, but this is not yet tested by O1 route R.",
+   "The bots' shares and reaction bands against results.json (B5-O3) and the temper yield and run lead (O4) are not calibrated yet.",
+   "The masher on the takedown, the knife and Ron are logged, not judged; the takedown's robots use the first-value reaction source (as the oracle requires).",
+   "The ring draws no weapon in the hand (figures unchanged); weapon rows are data only.",
+   "B4's O4-style choke from behind and the ring's takedown uses the CS-13 heavy from behind floor."
   ],
-  "cannots": [
-   {
-    "what": "Route R (reload with its mark 60 to 600 of the driver's start, replay 120) never applies to B4: the lab-fight drivers finish their start in 24 ticks (41 with the ladder default) while the marks are 156 and 215, and padding ticks would break BUILD-METHOD 4.4 'drivers navigate by cues, never tick counts'.",
-    "workaround_tried": "No game or driver change; recorded in B-190; route P (stubbed pad) applies and passes O5 on both seeds, and the verifier is asked to pick route P or amend the B4 oracle mark window."
-   }
-  ],
+  "cannots": [],
   "number_sources": [
    {
-    "row": "fight_lab timing (jab 0.22 s, heavy 0.70 s, hit-stop 0.035/0.09 s, slip 0.30 s, read 0.5 s, choke 7.5 s, out 12 s)",
-    "source": "bands from 1.3.1, 1.3.2, CS-02, CS-03, CS-13 rev 1; values inside them are builder's first values in data/labs.json"
+    "row": "kinds capacities 15/14/21/12/12, defence, aggr, nerve ranges",
+    "source": "1.3.12, CS-04, CS-11; combat_sim.py TYPES"
    },
    {
-    "row": "reach 1.75 m, grab 1.3 m, behind 1.7 m, harm 1/3/12, foe cycle 1.5 s, pain delay 0.08 s, down 3 s, getup 0.8 s",
-    "source": "builder's first values (data/labs.json fight_lab)"
+    "row": "weapon force, menace, breaks",
+    "source": "CS-06, 1.3.6, CS-11, RT-11; reach, wind cost, noise, evidence builder's first values"
    },
    {
-    "row": "sound hold 5.0 s and tail share 0.12; noise bursts loop the 3 s noise buffer",
-    "source": "builder's first values in data/labs.json fight_lab (B-192 hold 5.0 because 1.0 faded below the floor inside a ~1 s blocked frame; B-193 loop so a held noise layer outlasts the buffer)"
+    "row": "tempers nerve_shift 0.12/-0.12 and dials",
+    "source": "builder's first values on CS-09 dials"
    },
    {
-    "row": "sound lead",
-    "source": "0 (no sound_lead_s key in data/labs.json; rowSound in src/audio.js falls back to 0). 0.015 was tried in slice 4 and failed O6 on both seeds (B-189 corrected, B-191)"
+    "row": "ring: foe_down_harm 8, swing gap 0.4 s, max two swingers, wind costs and regain, emptied under 0.18 for 1.5 s, reaction values",
+    "source": "CS-03, CS-04, CS-11, CS-30, 6.11.1; foe_down_harm builder's first value"
    },
    {
-    "row": "scene starts distance 1.25 m and 2.2 m at x 90 y 0, hour 4",
-    "source": "builder's first values in data/labs.json scenes and drills; oracle README distances"
+    "row": "ring_reset KeyT / PadLB",
+    "source": "B-194 (builder's first value; free in a fight)"
+   },
+   {
+    "row": "takedowns bot out share 0.869 and steps 8.75+7.5 s",
+    "source": "CS-13 revision 1, SIM/results.json takedowns choke|careful"
    }
   ],
   "proxies": [
-   "The lab's man is the town's own pax0 placed on open carriageway; other people are set off the street for the drill's repeatable start (no crowd within 4 m)."
+   "Ron in the ring is a lab-only person keyed ron in G.people for the monitor's positions, never saved and deleted when leaving the ring; foes are the town's own pax0 and pax1.",
+   "The labBot's takedown runs are a modelled approach and choke duration (CS-13 figures), not the live grab code."
   ],
   "player_moments": [
-   "None observed in the drivers' full runs on both seeds."
+   "On the first build the driver's default play lost ring-fists (Frank emptied and beaten) before the down threshold and driver rest fixes; not re-observed after the fix because no full replay completed in the slice clock."
   ]
  },
  "owed_art": [],
  "decision_lines": [
-  "B-186",
-  "B-187",
-  "B-188",
-  "B-189",
-  "B-190",
-  "B-191",
-  "B-192",
-  "B-193"
+  "B-194",
+  "B-195",
+  "B-196"
  ],
- "minutes": 42,
+ "minutes": 21,
  "faults": [],
- "next_action": "Verify B4 attempt 1 on build 545c0a63a4f5: all six B4 oracles pass twice on both seeds (out7p2-*, out7p3-*); B1 full suite O1 to O5 pass and O6 fail identically on base and change. Verifier: pick route P for B4-O5 or amend the oracle mark window (B-190). After B4 is green: wire the town's ladder fights (src/fight.js) to src/fightcore.js (CS-01); B5 is the fight ring.",
+ "next_action": "Slice 2: run B5-O9, O1 (keys first, one seed), O8, O5, O6 one at a time on the rebuilt dist; fix what fails; calibrate labBot for O3/O4; rerun B4's suite.",
  "working_note": {
   "built": [
-   "Slices 1 and 2: fight core in src/fightcore.js, Fight ring lab scenes (one, behind, ladder), mouse door, fight sound rows, B-186 to B-189.",
-   "Slice 3: full suite O1 to O6 passed twice on both seeds on de44de8c1675.",
-   "Slices 4 to 6: pad_check restored byte for byte; sound_lead_s 0.015 tried and removed; O6 missed sounds under blocked frames on 6dfeca7fa284.",
-   "Slice 7: B-192 hold 5.0 s; B-193 makeBurst loops the noise buffer; final build 545c0a63a4f5 pass 1 O1 to O6 PASS both seeds (out7p2-*).",
-   "Slice 8: final build 545c0a63a4f5 pass 2 O1 to O6 PASS both seeds (out7p3-*), so every B4 test passes twice on both seeds; full B1 suite both seeds on base and change: O1 to O5 pass, O6 fails on both (base too); rebuilt source gives the same build id 545c0a63a4f5."
+   "Slice 1: fight ring foundation as listed in what_changed: data rows, src/ring.js core and reads, Fight ring page and drivers, B-194 to B-196. O7 passed seed 1990 on build 515edea89969; build f21aa8ad108d has the later fixes (wind cap, down threshold 8, driver rest 110 steps, play after done)."
   ],
   "next": [
-   "Verifier: check B4 attempt 1 on build 545c0a63a4f5; pick route P or amend the B4 oracle mark window for route R (B-190).",
-   "After B4 green: wire the town's ladder fights (src/fight.js) to src/fightcore.js (CS-01); B5 the fight ring.",
-   "B1-O6 fails on the base as well (B1 is in progress, not green); no B4 change made it worse."
+   "Run B5-O9 and O1 keys one seed on f21aa8ad108d (one browser at a time; the shared machine takes about 40 s a launch and up to 0.5 s a tick).",
+   "Check O8 held press (E expected 59 steps: heavy 0.70 + hitstop 0.09 + recover 0.20 after press at t0), O6 wind and emptied, O5 token and Ron, O2 reset.",
+   "Calibrate labBot shares for O3 (careful 1v1 95.4%, 2v1 39.6%, Ron 94.7%, knife 60.1%, choke out 86.9%; masher 1v1 13.4%, 2v1 under 10%) and temper dials for O4.",
+   "Rerun B4 suite: its record now also has recovery_end and target events."
   ],
   "files": [
-   "src/fightcore.js: fight core, scenes, events, sounds, ladder, grab/choke, pad mapping",
-   "src/audio.js: rowSound recipe player (hold 5.0 s tail 0.12, lead 0); makeBurst loops the 3 s noise buffer (B-193)",
-   "src/door.js: mouse button presses through the door",
-   "src/player.js: core key/mouse routing",
-   "src/main.js: lab wiring and coreStep",
-   "src/labs.js: Fight ring menu and page",
-   "data/labs.json: fight_lab timing, scenes, sound_hold_s 5.0, sound_tail_share 0.12, LAB-FIGHT drills; pad_check base text",
-   "test/drivers/lab-fight/: lib, one, behind (CHOKE), ladder (default)",
-   "build/DECISIONS.md: B-186 to B-193 (B-192 hold 5.0, B-193 noise loop)",
-   "lane/sub-B4/out7p1-*.json, .exit, .log: trial build d29ab022e695 pass 1 (seed 1990 all pass; seed 20261207 O6 one whoosh)",
-   "lane/sub-B4/out7p2-*.json, .exit, .log: final build 545c0a63a4f5 pass 1 (both seeds O1 to O6 PASS)",
-   "lane/sub-B4/out7p3-*.json, .exit, .log: final build 545c0a63a4f5 pass 2 (both seeds O1 to O6 PASS)",
-   "lane/sub-B4/b1-full-base.json and b1-full-change.json (+ .exit, .log): full B1 suite both seeds, O1 to O5 PASS, O6 FAIL both dists",
-   "lane/sub-B4/slice4-checks.txt, lane/sub-B4/padcheck-*.exit: slice 4 B1 padcheck runs on base and change, both seeds"
+   "src/ring.js: ring core, reads, bots",
+   "src/fightcore.js: delegation to the ring; B4 record events",
+   "src/labs.js, src/main.js, src/hook.js: Fight ring page, temper, reset, LEDGER reads",
+   "data/labs.json: kinds, weapons, tempers, ring, ring_reset, six ring drills",
+   "test/drivers/lab-fight/lib.mjs and ring-*.mjs (six)",
+   "build/DECISIONS.md B-194 to B-196"
   ],
   "tests_ran": [
    {
-    "test": "B4 full suite pass 1, build 545c0a63a4f5, seed 1990",
-    "result": "O1 to O6 all PASS, exit 0; out7p2-1990.json"
+    "test": "B5-O7 seed 1990, build 515edea89969",
+    "result": "PASS (lane/sub-B5/o7-test.json)"
    },
    {
-    "test": "B4 full suite pass 1, build 545c0a63a4f5, seed 20261207",
-    "result": "O1 to O6 all PASS, exit 0; out7p2-20261207.json"
+    "test": "B5-O7 both seeds, build f21aa8ad108d",
+    "result": "see lane/sub-B5/o7-both.json and .exit"
    },
    {
-    "test": "B4 full suite pass 2, build 545c0a63a4f5, seed 1990",
-    "result": "O1 to O6 all PASS, exit 0; out7p3-1990.json"
+    "test": "probe ring-1v1 start on f21aa8ad108d",
+    "result": "launched ok, start gave control, fighters() player and pax0 kind big capacity 21, labDrill LAB-RING-1V1 careful hour 4 light 0.7 dry_flags wet false"
    },
    {
-    "test": "B4 full suite pass 2, build 545c0a63a4f5, seed 20261207",
-    "result": "O1 to O6 all PASS, exit 0; out7p3-20261207.json"
+    "test": "B5-O8 seed 1990, build 515edea89969",
+    "result": "did not complete: killed by the 240 s timeout at about 765 ticks"
    },
    {
-    "test": "B1 full oracle suite, base 50c0478b51c1, both seeds",
-    "result": "O1 to O5 PASS, O6 FAIL on both seeds, exit 1; b1-full-base.json"
-   },
-   {
-    "test": "B1 full oracle suite, change 545c0a63a4f5, both seeds",
-    "result": "O1 to O5 PASS, O6 FAIL on both seeds, exit 1; b1-full-change.json"
-   },
-   {
-    "test": "B4 full suite pass 1, trial build d29ab022e695, seeds 1990 and 20261207",
-    "result": "seed 1990 O1 to O6 PASS; seed 20261207 O1 to O5 PASS, O6 FAIL by 1 whoosh; out7p1-*"
-   },
-   {
-    "test": "rebuild current source to scratch dir",
-    "result": "built build 545c0a63a4f5, byte-identical ledger.js to dist-SB4"
-   },
-   {
-    "test": "determinism lint and data validator (slice 7, no source change since)",
-    "result": "root lint 0 in 122 simulation files; data validator 0 failures in 292 files"
+    "test": "B5-O9 seed 1990, build 515edea89969",
+    "result": "did not complete: ring-fists default play lost the fight on the old build; killed; fixes applied"
    }
   ]
  },
- "flagged_oracles": [
-  {
-   "oracle": "B4-O5 under --route R (route not applied; route P passes both seeds)",
-   "decision_line": "B-190"
-  }
- ]
+ "flagged_oracles": []
 }
