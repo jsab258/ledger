@@ -1,0 +1,9 @@
+fb18ca612 2026-12-16 06:11:13 +0000 Checkpoint of B1 by lease.sh (the builder's own paths)
+3e7d2d94b 2026-12-16 06:01:05 +0000 Checkpoint of B1 by lease.sh (the builder's own paths)
+8088e41de 2026-12-16 05:50:58 +0000 Checkpoint of B1 by lease.sh (the builder's own paths)
+ca620fcdc 2026-12-16 00:55:10 +0000 Checkpoint of B1 by lease.sh (the builder's own paths)
+931ab5ce6 2026-12-15 22:12:03 +0000 B1 attempt 1 failed verification: no door heard by mix() in Doors and prompts (B1-O6, three runs, both seeds); failure note with the ruling that O6 stands, and a diagnostic picture
+6539e5bdd 2026-12-15 21:42:20 +0000 Merge remote-tracking branch 'origin/stage-1-build' into vB1
+f1beed486 2026-12-15 21:31:22 +0000 B1 slice 4 on Flash: paused, last slice of attempt 1, checkpoint 87d604cfd; STATE.json and the slice's cost
+87d604cfd 2026-12-15 21:31:05 +0000 B1 slice 4: paused
+ad90150ae 2026-12-15 21:27:26 +0000 Checkpoint of B1 by lease.sh (the builder's own paths)

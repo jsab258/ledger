@@ -1,0 +1,19 @@
+The advisor's own session, night of 15 to 16 Dec 2026 (Swiss time), from its transcript.
+
+00:37 to 00:55  Checked: lane round lane-20261215-2243 running 117 minutes with no end; build lease hb-20261215-2344-build
+                alive. Concluded the lane had run out of memory (three game-running workers); did not check either run's
+                progress (B1's step branch had no checkpoint after 23:12, see b1-checkpoints.txt). Measured one game on the
+                new look at about 2.2 GB of about 7.5 GB, two cores. Lane set to one game at a time (078a28a0d).
+01:13           Landed B2, B3, B4 and B6's tests under an advisor lease (12d6302ec, 5afcd130a). The claim reported
+                hb-20261215-2344-build stopped uncleanly.
+01:13           Called fire_trigger for the build heartbeat, in a turn started by a background-task notification, not by
+                Jafar. The result came back at 06:40 ("5 hours and 26 minutes passed between your tool call and these
+                results"); the heartbeat's last_fired_at reads 2026-12-16T05:40:14Z (06:40:14). The session could do
+                nothing else while it waited. The system also reported the container restarted; the lane watcher and the
+                stall watcher were stopped.
+06:40 to 07:20  Found the lost night; fixed the lane's Saltline read (507447d93), the lane's worker clock (4a688f899),
+                the lane order (0e0cec1d4); prepared the build.md fix.
+07:28           Morning summary task fired. Its first call (update_trigger, to set the evening run) returned at 07:58
+                (updated_at 2026-12-16T06:58:30Z). The system again reported a container restart. Summary sent 08:00.
+07:32           build.md narrowed to C5, C5b, C6 and C7 and B1's two held slices given back (58e92e54d), landed by the
+                watcher script, which runs as a shell command and needs no approval.

@@ -1,0 +1,90 @@
+{
+ "unclean": [
+  {
+   "run": "hb-20261216-0144-build",
+   "role": "build",
+   "step": "B1",
+   "claimed": "2026-12-16T00:44:23+00:00",
+   "lease": "expired (claimed 01:44, 119 minutes before; last refreshed 02:00:48 UTC)",
+   "found": "2026-12-16T03:43+01:00",
+   "by": "hb-20261216-0343-build",
+   "checkpoints_since_handoff": [
+    {
+     "commit": "ca620fcdc",
+     "at": "2026-12-16T00:55:10+00:00",
+     "files": [
+      "build/DECISIONS.md"
+     ]
+    }
+   ],
+   "console_errors": "none found (the earlier session's console is not reachable from here)"
+  },
+  {
+   "run": "hb-20261216-0343-build",
+   "role": "build",
+   "step": "B1",
+   "claimed": "2026-12-16T02:43:54+00:00",
+   "lease": "expired (claimed 03:43, 119 minutes before; last refreshed 04:00:28 UTC)",
+   "found": "2026-12-16T05:43+01:00",
+   "by": "hb-20261216-0542-build",
+   "checkpoints_since_handoff": [
+    {
+     "commit": "ca620fcdc",
+     "at": "2026-12-16T00:55:10+00:00",
+     "files": [
+      "build/DECISIONS.md"
+     ],
+     "note": "from hb-20261216-0144-build; none from hb-20261216-0343-build"
+    }
+   ],
+   "console_errors": "none found (the earlier session's console is not reachable from here); second unclean stop in a row on B1, both with the last lease refresh about 17 minutes after the claim and no checkpoint of their own"
+  }
+ ],
+ "sessions": [
+  {
+   "run": "hb-20261215-2241-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-15T22:41+01:00",
+   "end": "2026-12-15T23:16+01:00",
+   "status": "attempt failed",
+   "note": "B1 check of attempt 1 (slices ran out): guard clean; B1-O1 to O5 pass twice on both seeds on build 1e4c0cd96af3; B1-O6 fails three times (no door heard by mix(); the creak sounds about 50 ms). O6 kept as written, the builder's question answered in the failure note. No pictures judged, so the blind judge was not needed; not blind all the same: STATE.json's builder line and commit messages naming the builder were read before the check by the order of reading; the bar applied was the oracles alone. Attempt 2 opens red with four slices. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261215-2313-review",
+   "role": "review",
+   "step": "review-10",
+   "start": "2026-12-15T23:13+01:00",
+   "end": "2026-12-15T23:43+01:00",
+   "status": "done",
+   "note": "Review 10 at 2,149.1 builder minutes: three green parts of S01 played off their routes (C5 look N, A4 walk N, A5 talk P), 20 keyframes judged, five code files all real; three findings: A4 (a blue board on the quay between the camera and Frank, hiding him), A1 (the hero called Tom in words a player reads), A3 (room names call him Tom); A5's, A4a's and A3's earlier findings seen again; review 9's C5b finding not seen this time; the night's near black is C7's, held. Not wholly fresh: second role of this session after verifying B1 (its hand-off read). session_tokens are this role's share of the session's count. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-0542-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-16T05:43+01:00",
+   "end": "2026-12-16T06:41+01:00",
+   "status": "builder not started",
+   "note": "No slice run, no slice counted for this session (the slice added at 05:43 is hb-20261216-0343-build's unclean one). Ready-made start assembled and matched; builder's copy made and merged clean; preflight OK. The look step's Saltline read (Artifact read of the Saltline page, the brief's step 3) did not return for 55 minutes (called 04:45 UTC, answered 05:40 UTC), leaving too little of the slice for a builder (the timeout would fall at 05:59 UTC, the wrap-up at 05:51). Likely the cause of the two unclean stops before (hb-20261216-0144-build and hb-20261216-0343-build, both silent from about 17 minutes after the claim, at the same point of the brief). For the advisor: the Saltline read can hang a build session; the page's HTML was saved this time. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-0641-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-16T06:40+01:00",
+   "end": "2026-12-16T07:35+01:00",
+   "status": "ready",
+   "note": "B1 attempt 2, third slice counted (the first two were the unclean stops), on Flash: 173 turns, exit 0, 06:41 to 07:31, returned ready to verify (by the builder's report the door creak now survives the crossing and mix() hears it; the footstep clock resets at a drill's start; B-186, B-187). Handoff valid. Commit guard clean. Read-only guard: one hit, build/diag/B1-a1-doors-stair-hall.jpg, the verifier's own failure-note picture from attempt 1 (931ab5ce6), which lies between the merge-base and the branch head; not the builder's change, so not restored. The Saltline page's HTML was the copy this session saved at 06:40 (the read hung 55 minutes in the role before). Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-0743-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T07:43+01:00",
+   "end": "2026-12-16T08:37+01:00",
+   "status": "in hand",
+   "note": "Checked B1 attempt 2 (ready). Ready-made start assembled and matched; no replay for B1 on lane-2026-11. Checks 1, 2, 3 and 7 and the static invariants done (see in_hand); checks 4 to 6 left for the next verify session, which goes on from in_hand if neither commit has moved. No pictures judged (B1's oracles judge none; check 8 has no floor); a commit subject naming the builder was seen before the checks, which judge nothing by eye."
+  }
+ ]
+}
