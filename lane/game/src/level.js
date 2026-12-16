@@ -232,7 +232,7 @@ export function buildLevel() {
   // ceiling light fixture
   addBox('metal_panel_dark', [-0.75, A.h - 0.12, 6.0], [0.75, A.h, 6.5], { collider: false });
   addBox('lamp_warm', [-0.65, A.h - 0.15, 6.08], [0.65, A.h - 0.12, 6.42], { collider: false });
-  lights.push({ pos: [0, A.h - 0.45, 6.25], color: [1.0, 0.82, 0.62], intensity: 5.0, range: 10, type: 'point', flicker: 0 });
+  lights.push({ pos: [0, A.h - 0.45, 6.25], color: [1.0, 0.82, 0.62], intensity: 3.2, range: 10, type: 'point', flicker: 0 });
   // blast door at the far end (closed, you came through it)
   addBox('metal_panel_dark', [-1.6, 0, A.z1 - 0.14], [1.6, 2.7, A.z1 - 0.04], { collider: false });
   addBox('hazard', [-1.6, 0, A.z1 - 0.15], [1.6, 0.4, A.z1 - 0.13], { collider: false });
@@ -268,7 +268,7 @@ export function buildLevel() {
   // fluorescent fixture mid corridor
   addBox('metal_panel_dark', [-0.16, C.h - 0.1, 0.5], [0.16, C.h, 2.0], { collider: false });
   addBox('lamp_cool', [-0.11, C.h - 0.125, 0.58], [0.11, C.h - 0.1, 1.92], { collider: false });
-  lights.push({ pos: [0, C.h - 0.32, 1.25], color: [0.72, 0.86, 1.0], intensity: 3.6, range: 8.5, type: 'point', flicker: 1 });
+  lights.push({ pos: [0, C.h - 0.32, 1.25], color: [0.72, 0.86, 1.0], intensity: 2.2, range: 8.5, type: 'point', flicker: 1 });
   // red emergency lamp above the hall portal
   addBox('metal_panel_dark', [-0.18, 2.79, C.z0 - 0.12], [0.18, 3.05, C.z0 - 0.0], { collider: false });
   addBox('emit_red', [-0.12, 2.83, C.z0 - 0.14], [0.12, 3.0, C.z0 - 0.12], { collider: false });
@@ -407,7 +407,7 @@ export function buildLevel() {
   const crate = (x, z, w, h, d, mat = 'grunge_olive', rot = 0) => {
     addBox(mat, [x - w / 2, 0, z - d / 2], [x + w / 2, h, z + d / 2], { collider: true });
     // corner/belt trim
-    addBox('metal_panel_dark', [x - w / 2 - 0.02, h - 0.1, z - d / 2 - 0.02], [x + w / 2 + 0.02, h, z + d / 2 + 0.02], { collider: false });
+    addBox('metal_panel_dark', [x - w / 2 - 0.02, h - 0.1, z - d / 2 - 0.02], [x + w / 2 + 0.02, h + 0.012, z + d / 2 + 0.02], { collider: false });
     addBox('metal_panel_dark', [x - w / 2 - 0.02, 0, z - d / 2 - 0.02], [x + w / 2 + 0.02, 0.1, z + d / 2 + 0.02], { collider: false });
   };
   crate(-9.3, -8.2, 1.8, 1.4, 1.4, 'grunge_olive');
@@ -472,7 +472,7 @@ export function buildLevel() {
   // ceiling light
   addBox('metal_panel_dark', [14.2, R.h - 0.1, -11.8], [16.2, R.h, -11.0], { collider: false });
   addBox('lamp_cool', [14.3, R.h - 0.125, -11.72], [16.1, R.h - 0.1, -11.08], { collider: false });
-  lights.push({ pos: [15.2, R.h - 0.35, -11.4], color: [0.78, 0.9, 1.0], intensity: 4.5, range: 9, type: 'point', flicker: 0 });
+  lights.push({ pos: [15.2, R.h - 0.35, -11.4], color: [0.78, 0.9, 1.0], intensity: 2.6, range: 9, type: 'point', flicker: 0 });
 
   // consoles along the east wall (x near R.x1) facing west
   const consoleAt = (z, w, screenMat, screenCol) => {
@@ -486,9 +486,9 @@ export function buildLevel() {
     addBox('grunge', [x - 1.15, 0.74, z - w / 2 + 0.1], [x - 0.95, 0.82, z + w / 2 - 0.1], { collider: false });
     lights.push({ pos: [x - 0.8, 1.35, z], color: screenCol, intensity: 1.8, range: 5, type: 'point', flicker: 0 });
   };
-  consoleAt(-9.2, 1.8, 'emit_cyan', [0.2, 0.75, 1.0]);
-  consoleAt(-11.4, 1.9, 'emit_cyan', [0.2, 0.85, 0.9]);
-  consoleAt(-13.4, 1.5, 'emit_orange', [1.0, 0.5, 0.15]);
+  consoleAt(-9.2, 1.8, 'screen_cyan', [0.2, 0.75, 1.0]);
+  consoleAt(-11.4, 1.9, 'screen_cyan', [0.2, 0.85, 0.9]);
+  consoleAt(-13.4, 1.5, 'screen_orange', [1.0, 0.5, 0.15]);
   // server rack on the north wall (z=R.z0)
   addBox('metal_panel_dark', [12.7, 0, R.z0 + 0.15], [13.7, 2.3, R.z0 + 0.95], { collider: true });
   for (let i = 0; i < 9; i++) {
@@ -502,16 +502,15 @@ export function buildLevel() {
   addBox('metal_panel_dark', [15.45, 0.5, -11.65], [15.55, 1.05, -11.25], { collider: false });
   addBox('pipe', [15.15, 0, -11.55], [15.23, 0.42, -11.47], { collider: false });
   addBox('pipe', [15.32, 0, -11.45], [15.4, 0.42, -11.37], { collider: false });
-  // extraction lift on east wall: recessed dark door with green frame
-  const lz0 = -10.9, lz1 = -9.3, lh = 2.45;
-  addBox('metal_panel_dark', [R.x1 - 0.14, 0, lz0 - 0.25], [R.x1 - 0.02, lh + 0.25, lz1 + 0.25], { collider: false });
-  // overcome consoles: place lift between console gaps (consoles at -9.2..: overlaps? -9.2 console w1.8 -> -10.1..-8.3 overlaps lift -10.9..-9.3). We shift: lift is a wall panel above/behind; keep visual only.
-  addBox('metal_plate', [R.x1 - 0.18, 0, lz0], [R.x1 - 0.14, lh, lz1], { collider: false });
-  addBox('hazard', [R.x1 - 0.19, 0, lz0], [R.x1 - 0.14, 0.3, lz1], { collider: false });
-  addBox('emit_green', [R.x1 - 0.2, lh, lz0 - 0.1], [R.x1 - 0.14, lh + 0.15, lz1 + 0.1], { collider: false });
-  addBox('emit_green', [R.x1 - 0.2, 0, lz0 - 0.1], [R.x1 - 0.14, lh, lz0], { collider: false });
-  addBox('emit_green', [R.x1 - 0.2, 0, lz1], [R.x1 - 0.14, lh, lz1 + 0.1], { collider: false });
-  lights.push({ pos: [R.x1 - 0.9, 1.6, (lz0 + lz1) / 2], color: [0.25, 1.0, 0.45], intensity: 2.2, range: 5, type: 'point', flicker: 0 });
+  // extraction lift on the north wall of the control room (z = R.z0), open doorway look
+  const lx0 = 15.3, lx1 = 17.1, lh = 2.45;
+  addBox('metal_panel_dark', [lx0 - 0.25, 0, R.z0 + 0.16], [lx1 + 0.25, lh + 0.25, R.z0 + 0.24], { collider: false });
+  addBox('metal_plate', [lx0, 0, R.z0 + 0.24], [lx1, lh, R.z0 + 0.28], { collider: false });
+  addBox('hazard', [lx0, 0, R.z0 + 0.28], [lx1, 0.3, R.z0 + 0.3], { collider: false });
+  addBox('emit_green', [lx0 - 0.1, lh, R.z0 + 0.24], [lx1 + 0.1, lh + 0.15, R.z0 + 0.3], { collider: false });
+  addBox('emit_green', [lx0 - 0.1, 0, R.z0 + 0.24], [lx0, lh, R.z0 + 0.3], { collider: false });
+  addBox('emit_green', [lx1, 0, R.z0 + 0.24], [lx1 + 0.1, lh, R.z0 + 0.3], { collider: false });
+  lights.push({ pos: [(lx0 + lx1) / 2, 1.6, R.z0 + 1.0], color: [0.25, 1.0, 0.45], intensity: 1.8, range: 5, type: 'point', flicker: 0 });
   // extra control-room ceiling pipe and vent
   addPipeRun([R.x0 + 0.2, R.h - 0.25, R.z0 + 0.4], [R.x1 - 0.2, R.h - 0.25, R.z0 + 0.4], 0.08, 'pipe');
 
@@ -581,7 +580,7 @@ export function buildLevel() {
       [-9.5, -19.0], [9.5, -20.0], [-2.5, -18.5], [10.0, -12.5], [-10.0, -9.0],
       [3.5, -8.0], [-5.0, -4.0],
     ],
-    extraction: { min: [17.1, 0, -10.9], max: [18.5, 2.4, -9.3], center: [17.3, 1.0, -10.1] },
+    extraction: { min: [15.3, 0, -14.5], max: [17.1, 2.4, -12.9], center: [16.2, 1.0, -13.7] },
     bounds: { min: [-13, -1, -23], max: [19.5, 9, 11] },
     rooms: { A, C, H, R },
   };

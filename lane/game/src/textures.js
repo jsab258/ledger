@@ -175,7 +175,7 @@ function materialMetalPanel(noise, tint = [1, 1, 1]) {
     const big = fbm(u * 4 + 1, v * 4 + 2, 4, 4);
     const med = fbm(u * 20 + 7, v * 20 + 3, 4, 20);
     const fine = fbm(u * 90, v * 90, 3, 90);
-    const paint = [0.47 * tint[0], 0.50 * tint[1], 0.47 * tint[2]];
+    const paint = [0.40 * tint[0], 0.43 * tint[1], 0.40 * tint[2]];
     const shade = 1 + (big - 0.5) * 0.22 + (med - 0.5) * 0.10;
     let r = paint[0] * shade, g = paint[1] * shade, b = paint[2] * shade;
     // panel seams: horizontal rows every 1/2 tile, vertical joints staggered
@@ -193,7 +193,7 @@ function materialMetalPanel(noise, tint = [1, 1, 1]) {
     }
     // paint chips: small sparse flakes that expose rust
     const chipN = fbm(u * 34 + 31, v * 34 + 17, 4, 34);
-    const chipEdge = 0.735 - seam * 0.1;
+    const chipEdge = 0.765 - seam * 0.08;
     const chip = smoothstep(chipEdge, chipEdge + 0.018, chipN);
     const rustN = fbm(u * 60, v * 60, 3, 60);
     const rustCol = [0.23 + rustN * 0.1, 0.11 + rustN * 0.05, 0.06 + rustN * 0.03];
@@ -303,12 +303,12 @@ function materialGrunge(noise) {
   const n = noise; const fbm = n.fbm;
   return buildMaps(256, (u, v) => {
     const big = fbm(u * 4 + 3, v * 4 + 7, 4, 4);
-    const med = fbm(u * 20 + 1, v * 20 + 4, 4, 20);
+    const med = fbm(u * 20 + 1, v * 20 + 4, 16, 20);
     const fine = n.vnoise(u * 128, v * 128, 128);
-    const b = 0.80 + (big - 0.5) * 0.25 + (med - 0.5) * 0.14 + (fine - 0.5) * 0.05;
-    const wear = smoothstep(0.6, 0.75, fbm(u * 12 + 40, v * 12 + 8, 3, 12));
-    return [b, b, b, 0.5 + (med - 0.5) * 0.2 + (fine - 0.5) * 0.1, clamp(0.5 + wear * 0.3 + (med - 0.5) * 0.2, 0.15, 1), 0];
-  }, { normalStrength: 2.5, ao: false });
+    const b = 0.82 + (big - 0.5) * 0.14 + (med - 0.5) * 0.08 + (fine - 0.5) * 0.03;
+    const wear = smoothstep(0.6, 0.8, fbm(u * 12 + 40, v * 12 + 8, 3, 12));
+    return [b, b, b, 0.5 + (med - 0.5) * 0.06 + (fine - 0.5) * 0.04, clamp(0.55 + wear * 0.15 + (med - 0.5) * 0.15, 0.25, 1), 0];
+  }, { normalStrength: 1.2, ao: false });
 }
 
 // Emissive diffuser: frosted plastic with faint bright tubes.

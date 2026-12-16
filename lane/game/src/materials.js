@@ -14,17 +14,19 @@ export const MATERIALS = {
   grunge: { map: 'grunge', tint: [0.45, 0.46, 0.48], roughMul: 0.9, metalMul: 0.6 },
 
   // --- tinted props
-  grunge_olive: { map: 'grunge', tint: [0.33, 0.38, 0.22], roughMul: 1.0, metalMul: 0.0, normalStrength: 1.2 },
-  grunge_tan: { map: 'grunge', tint: [0.55, 0.45, 0.31], roughMul: 1.0, metalMul: 0.0, normalStrength: 1.2 },
-  grunge_dark: { map: 'grunge', tint: [0.12, 0.13, 0.15], roughMul: 0.9, metalMul: 0.3 },
+  grunge_olive: { map: 'grunge', tint: [0.33, 0.38, 0.22], roughMul: 1.0, metalMul: 0.0, normalStrength: 0.5 },
+  grunge_tan: { map: 'grunge', tint: [0.55, 0.45, 0.31], roughMul: 1.0, metalMul: 0.0, normalStrength: 0.5 },
+  grunge_dark: { map: 'grunge', tint: [0.12, 0.13, 0.15], roughMul: 0.9, metalMul: 0.3, normalStrength: 0.5 },
 
   // --- emissive
   lamp_warm: { map: 'lamp', tint: [1.0, 0.88, 0.7], emissive: [1.0, 0.78, 0.5], emissiveStrength: 10.0, roughMul: 1.0, metalMul: 0.0 },
   lamp_cool: { map: 'lamp', tint: [0.88, 0.94, 1.0], emissive: [0.72, 0.86, 1.0], emissiveStrength: 9.0, roughMul: 1.0, metalMul: 0.0 },
   emit_red: { map: 'grunge', tint: [0.9, 0.2, 0.15], emissive: [1.0, 0.07, 0.04], emissiveStrength: 7.0, roughMul: 0.8, metalMul: 0.0 },
-  emit_cyan: { map: 'grunge', tint: [0.25, 0.65, 0.8], emissive: [0.12, 0.72, 1.0], emissiveStrength: 4.2, roughMul: 0.8, metalMul: 0.0 },
-  emit_green: { map: 'grunge', tint: [0.25, 0.8, 0.35], emissive: [0.2, 1.0, 0.38], emissiveStrength: 4.0, roughMul: 0.8, metalMul: 0.0 },
-  emit_orange: { map: 'grunge', tint: [0.9, 0.5, 0.2], emissive: [1.0, 0.45, 0.1], emissiveStrength: 4.5, roughMul: 0.8, metalMul: 0.0 },
+  emit_cyan: { map: 'grunge', tint: [0.25, 0.65, 0.8], emissive: [0.12, 0.72, 1.0], emissiveStrength: 2.0, roughMul: 0.8, metalMul: 0.0 },
+  emit_green: { map: 'grunge', tint: [0.25, 0.8, 0.35], emissive: [0.2, 1.0, 0.38], emissiveStrength: 2.0, roughMul: 0.8, metalMul: 0.0 },
+  emit_orange: { map: 'grunge', tint: [0.9, 0.5, 0.2], emissive: [1.0, 0.45, 0.1], emissiveStrength: 2.2, roughMul: 0.8, metalMul: 0.0 },
+  screen_cyan: { map: 'grunge', tint: [0.15, 0.55, 0.65], emissive: [0.12, 0.6, 0.85], emissiveStrength: 1.3, roughMul: 0.6, metalMul: 0.0, normalStrength: 0.4 },
+  screen_orange: { map: 'grunge', tint: [0.6, 0.35, 0.15], emissive: [0.95, 0.42, 0.1], emissiveStrength: 1.3, roughMul: 0.6, metalMul: 0.0, normalStrength: 0.4 },
 
   // --- see-through
   glass: { map: 'grunge', tint: [0.12, 0.18, 0.2], opacity: 0.16, roughMul: 0.08, metalMul: 0.0, normalStrength: 0.2, blend: 'alpha' },

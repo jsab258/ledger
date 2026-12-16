@@ -409,7 +409,7 @@ export class Renderer {
       for (const s of this.shafts) {
         const f = flickerFactor(0, 0, 0);
         gl.uniformMatrix4fv(SU.uModel, false, s.mesh.model);
-        gl.uniform3fv(SU.uColor, [s.color[0] * s.strength * 0.22, s.color[1] * s.strength * 0.22, s.color[2] * s.strength * 0.22]);
+        gl.uniform3fv(SU.uColor, [s.color[0] * s.strength * 0.14, s.color[1] * s.strength * 0.14, s.color[2] * s.strength * 0.14]);
         gl.bindVertexArray(s.mesh.vao);
         gl.drawElements(gl.TRIANGLES, s.mesh.count, gl.UNSIGNED_INT, 0);
       }

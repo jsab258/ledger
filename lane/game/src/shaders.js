@@ -334,9 +334,9 @@ float noise(vec2 p) {
 void main() {
   vec3 V = normalize(uCamPos - vWorldPos);
   // cones built around the vertical: fade when the view ray is near tangent to the shaft
-  float facing = pow(abs(dot(normalize(vNormal), V)), 1.6);
-  float along = smoothstep(0.0, 0.12, vUV.y) * smoothstep(1.0, 0.35, vUV.y);
-  float around = 0.75 + 0.25 * sin(vUV.x * 6.28318 * 3.0);
+  float facing = pow(abs(dot(normalize(vNormal), V)), 2.4);
+  float along = smoothstep(0.0, 0.18, vUV.y) * smoothstep(1.0, 0.45, vUV.y);
+  float around = 0.7 + 0.3 * sin(vUV.x * 6.28318 * 3.0);
   float n = noise(vec2(vUV.x * 10.0, vUV.y * 3.0 - uTime * 0.15)) * 0.45 + 0.55;
   float a = facing * along * around * n;
   outColor = vec4(uColor * a, 1.0);

@@ -4,22 +4,20 @@ Brief: a tiny-level first-person shooter, one self-contained `lane/game/game.htm
 (under 3 MB), everything made from scratch, photorealistic-leaning look aimed at
 1920 x 1080 on a Radeon RX 6700 class card in Chrome.
 
-## Slice 1 (11:35 to 12:18)
-1. [ ] Write TASKS.md and NOTES.md skeleton (design pillar, level layout, tech stack). Check: files exist.
-2. [ ] Set up build: `lane/game/package.json`, esbuild, build script that inlines JS/CSS into `lane/game/game.html`. Check: build runs, page opens in headless Chromium with no console errors.
-3. [ ] Screenshot harness: `lane/tools/shot.mjs` using Playwright + installed Chromium, 1280x720, route-less file:// load, saves JPEG to lane/frames. Check: produces a JPEG.
-4. [ ] WebGL2 core: context, HDR framebuffer, resize, camera, input, game loop. Check: clear colour renders.
-5. [ ] Renderer v1: forward PBR (Cook-Torrance), point/spot lights, normal/roughness/metal maps, fog, ACES tonemap + bloom post chain. Check: test scene renders with visible shading.
-6. [ ] Procedural texture library: concrete, painted metal panels, floor panels, hazard stripes, grime noise (albedo + normal + roughness). Check: in-game screenshot shows materials.
-7. [ ] Level geometry builder: brush system (box rooms, bevels, pillars, crates, pipes, light fixtures), UV world scaling, tangents. Check: level renders from a camera.
-8. [ ] Level layout: small industrial bay ("SECTOR 7 maintenance bay") with entry alcove, corridor, main hall, side room. Check: walk-through screenshot.
-9. [ ] Player controller: pointer lock, WASD, jump, sprint, capsule vs AABB collision, step-up. Check: scripted move changes position, no wall clipping.
-10. [ ] Commit, fresh frames, HANDOFF.md and NOTES.md. Check: `git log`, frames under 500 KB.
+## Slice 1 (11:35 to 12:18) — done
+1. [x] Write TASKS.md and NOTES.md (design pillar, level layout, tech stack). Check: files exist. — done.
+2. [x] Set up build: `lane/game/package.json`, esbuild, build script that inlines JS/CSS into `lane/game/game.html`. Check: `node build.mjs` gives 66.9 KB, page opens with no page errors. — done.
+3. [x] Screenshot harness: `lane/tools/shot.mjs` (Playwright + Chromium, 1280x720, file:// load, JPEG to lane/frames). Check: wrote 8 JPEGs 99-143 KB. — done.
+4. [x] WebGL2 core: context, HDR framebuffers, resize, camera, loop. Check: renders. — done.
+5. [x] Renderer v1: forward PBR, 24 point/spot lights, spot shadow map (PCF 3x3), fog, ACES tonemap + 4-level bloom, vignette/grain/chromatic aberration, additive light shafts, alpha glass. Check: frames 01-08 show shading and bloom. — done.
+6. [x] Procedural texture library: concrete wall/floor, painted metal panels, diamond plate, hazard stripes, pipe, rust, grunge, lamp diffuser (albedo + height-derived normal + ORM). Check: visible in frames; tuned down normal strength after first pass looked cratered. — done.
+7. [x] Level geometry + colliders: airlock, corridor, main hall with pillars/beams/machine/crates/barrels/crane/skylights/lamps, control room with consoles/server rack/extraction lift. Check: frames show all rooms. — done.
+8. [x] Player controller: WASD + sprint + jump + step-up + AABB collision, view bob, landing dip, head bob. Check: `tools/test.mjs` passed: walks airlock->corridor->hall (z 8.2 -> -5.35 in 3 s, -> -12.16 blocked by machine plinth), never inside a collider, strafe blocked at pillar, jump off ground then lands, crate blocks at z -2.96, airlock wall stops at x 2.51. — done.
+9. [x] Commit, fresh frames (8 views), NOTES.md + HANDOFF.md. — done.
 
-## Later slices (planned)
-- Weapon view model (procedural rifle), ADS, recoil, reload, muzzle flash, projectile/hitscan, decals, tracers, shell casings.
-- Enemies: hovering combat drones, AI states, projectile attack, hit feedback, death explosions.
-- Dynamic lighting: flashlight shadow map, flickering fixtures, emissive strips, volumetric shafts, dust motes.
-- Audio: WebAudio procedural ambience, gunshots with convolution reverb, footsteps, drone sounds, music drone.
-- Game flow: menu, HUD, objectives, win/lose screens, pause.
-- Polish: SSAO, reflections/wet floor, screen shake, damage flash, FOV kick, particles, performance settings.
+## Slice 2 plan (next)
+11. [ ] Weapon module: procedural rifle assembled from boxes/cylinders in camera space, view-model sway + bob + recoil kick, ADS lerp, reload animation, muzzle flash quad + dynamic point light, hitscan raycast vs colliders and enemy hit spheres, tracers, impact sparks/smoke particles, bullet hole decals, shell casings. Check: screenshot with weapon visible, firing shows flash/tracer/decal; test ray hits wall.
+12. [ ] Floating combat drone mesh + enemy manager: idle/alert/chase/strafe/attack states, shots at player, damage feedback, death explosion. Check: scripted test kills a drone; screenshot shows drones.
+13. [ ] Player flashlight spotlight with shadow map; tighten shadow bias. Check: frame in dark corner.
+14. [ ] HUD + game flow: menu, crosshair, ammo/health, objective, death/victory, extraction trigger.
+15. [ ] Audio module: WebAudio procedural sfx + ambience + reverb.
