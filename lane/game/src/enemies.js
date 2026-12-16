@@ -108,6 +108,13 @@ export class EnemyManager {
 
   reset() { this.spawnAll(); }
 
+  alertNear(pos, radius) {
+    for (const e of this.list) {
+      if (!e.alive || e.state !== 'idle') continue;
+      if (v3.dist(e.pos, pos) < radius) e.state = 'chase';
+    }
+  }
+
   aliveCount() { return this.list.reduce((n, e) => n + (e.alive ? 1 : 0), 0); }
 
   overlapXZ(c, x, z, r, y) {
@@ -186,7 +193,7 @@ export class EnemyManager {
             e.charge -= dt;
             if (e.charge <= 0) {
               this.fireAt(e, chest);
-              e.fireT = rand(1.35, 2.1);
+              e.fireT = rand(1.9, 2.9);
             }
           } else if (e.fireT <= 0 && los && dist < 24) {
             e.charge = 0.42;
@@ -219,7 +226,7 @@ export class EnemyManager {
       }
       const wallHit = raycastAABBs(s.pos, dir, len + 0.05, colliders);
       if (hitPlayer && (!wallHit || wallHit.t >= len * 0.5)) {
-        const dmg = 9;
+        const dmg = 6;
         if (p.hurt) p.hurt(dmg, eDir(s));
         this.effects.sparks(v3.add(s.pos, v3.scale(dir, len * 0.5)), v3.scale(dir, -1), 6, 3.0, 1);
         if (this.onPlayerHit) this.onPlayerHit(dmg);
@@ -245,7 +252,7 @@ export class EnemyManager {
     const d = Math.hypot(dx, dy, dz) || 1;
     const speed = 17.0;
     // slight inaccuracy so strafing the player can dodge
-    const sx = dx / d + rand(-0.045, 0.045), sy = dy / d + rand(-0.03, 0.03), sz = dz / d + rand(-0.045, 0.045);
+    const sx = dx / d + rand(-0.06, 0.06), sy = dy / d + rand(-0.04, 0.04), sz = dz / d + rand(-0.06, 0.06);
     const sl = Math.hypot(sx, sy, sz);
     this.shots.push({
       pos: [muzzle[0] + (sx / sl) * 0.4, muzzle[1] + (sy / sl) * 0.4, muzzle[2] + (sz / sl) * 0.4],
@@ -254,6 +261,7 @@ export class EnemyManager {
       life: 3.0,
     });
     this.effects.glow(muzzle, [0, 0, 0], 0.08, 0.16, 'glow');
+    if (this.onDroneFired) this.onDroneFired(e);
   }
 
   // called by weapon hitscan

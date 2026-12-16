@@ -170,6 +170,7 @@ export class Weapon {
     this.heat = 0;
     this.hitMarker = 0;
     this.shotsFired = 0;
+    this.hits = 0;
     this.reloading = false;
     this.time = 0;
     this.lastShotEmpty = 0;
@@ -180,6 +181,19 @@ export class Weapon {
     this.onReloadEnd = null;
     this.onEmpty = null;
     this.onHit = null;
+  }
+
+  reset() {
+    this.ammo = this.magazine;
+    this.reserve = 150;
+    this.fireTimer = 0;
+    this.reloadT = 0;
+    this.reloading = false;
+    this.adsBlend = 0; this.adsTarget = 0;
+    this.kick = { z: 0, vz: 0, rx: 0, vrx: 0, ry: 0, vry: 0 };
+    this.sway = { x: 0, y: 0, rx: 0, ry: 0 };
+    this.prevYaw = this.player.yaw; this.prevPitch = this.player.pitch;
+    this.heat = 0; this.hitMarker = 0; this.shotsFired = 0; this.hits = 0;
   }
 
   get muzzleWorld() {
@@ -339,6 +353,7 @@ export class Weapon {
     if (bestEnemy) {
       const e = bestEnemy;
       this.hitMarker = 0.14;
+      this.hits++;
       if (e.takeHit) e.takeHit(24, endPoint, dir, "player");
       this.effects.sparks(endPoint, v3.scale(dir, -1), 14, 5.5, 1);
       this.effects.glow(endPoint, [0, 0, 0], 0.09, 0.14, 'glow');

@@ -68,6 +68,8 @@ uniform vec4 uLightCone[MAX_LIGHTS]; // x: type (0 point, 1 spot), y: cosOuter, 
 uniform mat4 uShadowVP;
 uniform sampler2DShadow uShadowMap;
 uniform float uShadowStrength;
+uniform int uShadowLightIdx;
+uniform float uSkipMainLight;
 
 uniform vec3 uAmbSky;
 uniform vec3 uAmbGround;
@@ -132,6 +134,7 @@ void main() {
   vec3 Lo = vec3(0.0);
   for (int i = 0; i < MAX_LIGHTS; i++) {
     if (i >= uNumLights) break;
+    if (i == uShadowLightIdx && uSkipMainLight > 0.5) continue;
     vec3 Lvec = uLightPos[i] - vWorldPos;
     float dist = length(Lvec);
     float range = uLightRange[i];

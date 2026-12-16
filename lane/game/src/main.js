@@ -1,4 +1,4 @@
-// Sector 7: entry point, input, main loop.
+// Sector 7: entry point, input, game flow, main loop.
 import { Renderer } from './renderer.js';
 import { buildLevel } from './level.js';
 import { buildMaterialMaps } from './textures.js';
@@ -6,25 +6,87 @@ import { Player } from './player.js';
 import { Effects } from './effects.js';
 import { Weapon } from './weapon.js';
 import { EnemyManager } from './enemies.js';
+import { AudioEngine } from './audio.js';
 import { v3, clamp, lerp } from './math.js';
 
 const canvas = document.getElementById('gl');
 const overlay = document.getElementById('overlay');
+const menuEl = document.getElementById('menu');
 const loadingEl = document.getElementById('loading');
 
 const state = {
   started: false,
   time: 0,
+  runTime: 0,
   input: { forward: false, back: false, left: false, right: false, jump: false, sprint: false, ads: false, lookX: 0, lookY: 0, fire: false, reload: false },
   keys: new Set(),
   reloadQueued: false,
+  flashlight: true,
 };
 
-let renderer, level, player, effects, weapon, enemies;
+let renderer, level, player, effects, weapon, enemies, audio;
+let gameState = 'menu'; // menu | playing | paused | dead | victory
+let deathTimer = 0;
+let victoryTimer = -1;
+
 const hud = {
   root: null, ammoN: null, ammoR: null, hitmarker: null, crosshair: null,
   hpFill: null, hpNum: null, objText: null,
 };
+
+const KEY_LINE = '<b>WASD</b> move &nbsp;&middot;&nbsp; <b>Mouse</b> aim &nbsp;&middot;&nbsp; <b>Left click</b> fire &nbsp;&middot;&nbsp; <b>Right click</b> aim down sights &nbsp;&middot;&nbsp; <b>R</b> reload &nbsp;&middot;&nbsp; <b>Shift</b> sprint &nbsp;&middot;&nbsp; <b>Space</b> jump';
+
+function showOverlay(mode) {
+  gameState = mode;
+  let html = '';
+  if (mode === 'menu') {
+    html = `<h1>SECTOR 7</h1><h2>Pump Station &mdash; Containment Breach</h2>
+      <p>Security drones in the pump station have gone hostile. Get in, clear the bay and reach the extraction lift.</p>
+      <div class="play" id="play-btn">Click to deploy</div>
+      <div class="keys">${KEY_LINE}</div>`;
+  } else if (mode === 'paused') {
+    html = `<h1 class="small">PAUSED</h1><h2>Pump Station &mdash; Containment Breach</h2>
+      <div class="play" id="play-btn">Click to resume</div>
+      <div class="keys">${KEY_LINE}</div>`;
+  } else if (mode === 'dead') {
+    html = `<h1 class="small red">SIGNAL LOST</h1><h2>You were terminated by station security</h2>
+      <p>Drones destroyed: <b>${enemies.kills} / ${enemies.total}</b></p>
+      <div class="play" id="play-btn">Click to redeploy</div>`;
+  } else if (mode === 'victory') {
+    const acc = weapon.shotsFired ? Math.round((weapon.hits / weapon.shotsFired) * 100) : 0;
+    html = `<h1 class="small green">EXTRACTION COMPLETE</h1><h2>Pump station cleared</h2>
+      <p>Drones destroyed: <b>${enemies.total} / ${enemies.total}</b> &nbsp;&middot;&nbsp; Time: <b>${state.runTime.toFixed(1)} s</b> &nbsp;&middot;&nbsp; Accuracy: <b>${acc} %</b></p>
+      <div class="play" id="play-btn">Click to play again</div>`;
+  }
+  menuEl.innerHTML = html;
+  overlay.classList.remove('hidden');
+  if (hud.root) hud.root.classList.add('hidden');
+  if (mode === 'playing') overlay.classList.add('hidden');
+}
+
+function resetRun() {
+  player.reset();
+  weapon.reset();
+  enemies.reset();
+  effects.reset();
+  state.runTime = 0;
+  deathTimer = 0;
+  victoryTimer = -1;
+  renderer.damageFlash = 0;
+  renderer.desaturate = 0;
+}
+
+function startPlaying() {
+  if (audio) { audio.start(); audio.resume(); audio.uiClick(); }
+  if (gameState === 'dead' || gameState === 'victory') resetRun();
+  gameState = 'playing';
+  overlay.classList.add('hidden');
+  if (hud.root) hud.root.classList.remove('hidden');
+  try {
+    const p = canvas.requestPointerLock();
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) { /* pointer lock unavailable: keep playing without mouse capture */ }
+}
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -51,14 +113,23 @@ function updateInput() {
 function bindInput() {
   window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyR' && !e.repeat) state.reloadQueued = true;
+    if (e.code === 'KeyF' && !e.repeat) state.flashlight = !state.flashlight;
     state.keys.add(e.code);
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   });
   window.addEventListener('keyup', (e) => state.keys.delete(e.code));
   window.addEventListener('blur', () => state.keys.clear());
+  overlay.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    if (gameState === 'menu' || gameState === 'paused') startPlaying();
+    else if (gameState === 'dead' || gameState === 'victory') { resetRun(); startPlaying(); }
+  });
   canvas.addEventListener('mousedown', (e) => {
-    if (!state.started) { startGame(); return; }
-    if (document.pointerLockElement !== canvas) { canvas.requestPointerLock(); return; }
+    if (gameState !== 'playing') return;
+    if (document.pointerLockElement !== canvas) {
+      try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (err) {}
+      return;
+    }
     if (e.button === 0) state.keys.add('MouseLeft');
     if (e.button === 2) state.keys.add('MouseRight');
   });
@@ -68,22 +139,21 @@ function bindInput() {
   });
   window.addEventListener('contextmenu', (e) => e.preventDefault());
   window.addEventListener('mousemove', (e) => {
-    if (document.pointerLockElement === canvas) {
+    if (document.pointerLockElement === canvas && gameState === 'playing') {
       const sens = 0.0022;
       state.input.lookX += e.movementX * sens;
       state.input.lookY += e.movementY * sens;
     }
   });
   document.addEventListener('pointerlockchange', () => {
-    if (document.pointerLockElement === canvas) overlay.classList.add('hidden');
-    else if (state.started) overlay.classList.remove('hidden');
+    if (document.pointerLockElement === canvas) {
+      if (gameState === 'paused' || gameState === 'menu') { gameState = 'playing'; overlay.classList.add('hidden'); if (hud.root) hud.root.classList.remove('hidden'); }
+    } else if (gameState === 'playing') {
+      state.keys.clear();
+      showOverlay('paused');
+    }
   });
   window.addEventListener('resize', resize);
-}
-
-function startGame() {
-  state.started = true;
-  canvas.requestPointerLock();
 }
 
 let lastT = 0;
@@ -96,18 +166,55 @@ function frame(now) {
   renderer.time = state.time;
 
   updateInput();
-  const active = state.forceActive || (state.started && document.pointerLockElement === canvas);
-  const inp = active ? state.input : { ...state.input, forward: false, back: false, left: false, right: false, jump: false, sprint: false, ads: false, fire: false, reload: false };
+  const active = state.forceActive || gameState === 'playing';
+  const inp = active && !player.dead
+    ? state.input
+    : { ...state.input, forward: false, back: false, left: false, right: false, jump: false, sprint: false, ads: false, fire: false, reload: false };
+
+  if (active) state.runTime += dt;
   player.update(dt, inp);
   state.input.lookX = 0; state.input.lookY = 0;
+
   if (active && !player.dead) {
     weapon.update(dt, inp, player.camera, enemies.list);
-    enemies.update(dt, state.time);
   } else {
     weapon.update(dt, { ...inp, fire: false, reload: false, ads: false }, player.camera, enemies.list);
-    enemies.update(dt, state.time);
   }
+  enemies.update(dt, state.time);
   effects.update(dt);
+
+  // audio listener & drone hum bed
+  if (audio) {
+    audio.setListener(player.eye, player.forward);
+    const alerted = enemies.list.reduce((n, e) => n + (e.alive && e.state === 'chase' ? 1 : 0), 0);
+    audio.setDroneHum(alerted / 4);
+  }
+
+  // game flow transitions
+  if (gameState === 'playing' && !state.forceActive) {
+    if (player.dead) {
+      deathTimer += dt;
+      if (deathTimer > 1.1) {
+        if (audio) audio.stinger(false);
+        try { document.exitPointerLock(); } catch (e) {}
+        showOverlay('dead');
+      }
+    } else if (enemies.aliveCount() === 0) {
+      const ex = level.extraction;
+      const p = player.pos;
+      if (p[0] > ex.min[0] - 0.5 && p[0] < ex.max[0] + 0.8 && p[2] > ex.min[2] - 0.5 && p[2] < ex.max[2] + 0.5) {
+        victoryTimer = 0;
+        gameState = 'victory-pending';
+        if (audio) { audio.extraction(); setTimeout(() => audio.stinger(true), 900); }
+        try { document.exitPointerLock(); } catch (e) {}
+      }
+    }
+  }
+  if (gameState === 'victory-pending') {
+    victoryTimer += dt;
+    if (victoryTimer > 1.8) showOverlay('victory');
+  }
+
   renderer.damageFlash = clamp(player.hurtFlash * 0.9, 0, 1);
   renderer.desaturate = player.dead ? 0.85 : 0;
 
@@ -115,9 +222,22 @@ function frame(now) {
   weapon.build(player.camera, renderer);
   enemies.build(player.camera, renderer, state.time);
   effects.build(player.camera, renderer);
-  const lights = [...effects.getLights()];
+  const lights = [];
+  // weapon-mounted torch attached to the camera (casts the scene shadow map); first so it is never cut
+  if (state.flashlight) {
+    const cam = player.camera;
+    const f = cam.forward;
+    let r = v3.cross(f, [0, 1, 0]);
+    r = v3.len(r) < 1e-4 ? [1, 0, 0] : v3.norm(r);
+    const u = v3.cross(r, f);
+    const fp = [cam.pos[0] + r[0] * 0.16 - u[0] * 0.13 + f[0] * 0.25, cam.pos[1] + r[1] * 0.16 - u[1] * 0.13 + f[1] * 0.25, cam.pos[2] + r[2] * 0.16 - u[2] * 0.13 + f[2] * 0.25];
+    lights.push({ pos: fp, color: [1.0, 0.93, 0.82], intensity: 3.6, range: 26, type: 'spot', dir: f, cone: [0.74, 0.92], shadow: true });
+  }
+  // transient effect lights (muzzle flashes, explosions), most recent first, capped
+  const fxLights = effects.getLights();
+  for (let i = fxLights.length - 1; i >= 0 && lights.length < 24; i--) lights.push(fxLights[i]);
   renderer.render(player.camera, { lights });
-  updateHud(active);
+  updateHud(active && (gameState === 'playing' || state.forceActive));
   frames++; fpsT += dt;
   if (fpsT >= 0.5) { fps = frames / fpsT; frames = 0; fpsT = 0; }
   requestAnimationFrame(frame);
@@ -130,7 +250,6 @@ function updateHud(active) {
   hud.ammoR.textContent = '/ ' + weapon.reserve;
   hud.ammoN.style.color = weapon.ammo <= 5 ? '#ff6a55' : '#e8eef4';
   hud.hitmarker.style.opacity = weapon.hitMarker > 0 ? String(Math.min(1, weapon.hitMarker / 0.1)) : '0';
-  // crosshair spread follows weapon state
   const spread = lerp(0.014, 0.0025, weapon.adsBlend) + clamp(player.bobAmount, 0, 1.3) * 0.012 + weapon.heat * 0.011;
   const px = Math.round(spread * 900);
   if (hud.crossParts) {
@@ -153,6 +272,7 @@ function boot() {
   renderer = new Renderer(canvas, level, maps);
   player = new Player(level);
   effects = new Effects();
+  audio = new AudioEngine();
   weapon = new Weapon(player, effects);
   enemies = new EnemyManager(level, effects, player);
   hud.root = document.getElementById('hud');
@@ -169,13 +289,26 @@ function boot() {
   };
   resize();
   bindInput();
-  renderer.resize(Math.max(320, window.innerWidth), Math.max(200, window.innerHeight));
+
+  // --- wire game events to sound
+  player.onFootstep = (sprinting) => audio.footstep(sprinting);
+  weapon.onShot = () => { audio.gunshot(); enemies.alertNear(player.pos, 26); };
+  weapon.onReloadStart = () => audio.reloadStart();
+  weapon.onReloadEnd = () => audio.reloadEnd();
+  weapon.onEmpty = () => audio.dryFire();
+  weapon.onHit = (enemyHit) => { if (enemyHit) audio.hitMarker(false); };
+  enemies.onDroneShot = (e) => audio.droneCharge(e);
+  enemies.onDroneFired = (e) => audio.droneShot(e);
+  enemies.onDroneKilled = (e) => { audio.explosion(e.pos, 1.15); audio.hitMarker(true); };
+  enemies.onPlayerHit = () => audio.playerHurt();
+
   loadingEl.style.display = 'none';
-  overlay.classList.remove('hidden');
+  showOverlay('menu');
 
   // debug / screenshot API
   window.__game = {
-    renderer, level, player, state, effects, weapon, enemies,
+    renderer, level, player, state, effects, weapon, enemies, audio,
+    get gameState() { return gameState; },
     setPose(pos, yaw, pitch) {
       if (pos) player.pos = [...pos];
       if (yaw !== undefined) player.yaw = yaw;

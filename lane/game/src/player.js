@@ -37,6 +37,18 @@ export class Player {
     this.lastPos = [...this.pos];
   }
 
+  reset() {
+    const sp = this.level.playerSpawn;
+    this.pos = [...sp.pos];
+    this.vel = [0, 0, 0];
+    this.yaw = sp.yaw || 0; this.pitch = sp.pitch || 0;
+    this.onGround = true;
+    this.bobPhase = 0; this.bobAmount = 0; this.landDip = 0; this.stepSmooth = 0;
+    this.health = this.maxHealth; this.dead = false; this.hurtFlash = 0; this.hurtDir = null;
+    this.fovCurrent = this.fovBase;
+    this.stepCounter = 0;
+  }
+
   hurt(dmg, dir) {
     if (this.dead) return;
     this.health = Math.max(0, this.health - dmg);

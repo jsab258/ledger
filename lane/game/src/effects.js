@@ -16,6 +16,13 @@ export class Effects {
     this.maxParticles = 600;
   }
 
+  reset() {
+    this.particles.length = 0;
+    this.decals.length = 0;
+    this.tracers.length = 0;
+    this.lights.length = 0;
+  }
+
   // ---- spawners
   sparks(pos, normal, count = 10, speed = 4.5, color = 0) {
     for (let i = 0; i < count && this.particles.length < this.maxParticles; i++) {

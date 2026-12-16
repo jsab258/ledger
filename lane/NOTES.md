@@ -10,66 +10,75 @@ turned hostile. One tiny level, four connected spaces:
 - **Main hall** ("the bay", 24 x 21 m, 7 m high): concrete pillars with hazard-striped feet, crates, barrels, a big central pump/turbine with a cyan light ring, overhead crane beam, hanging high-bay lamps (one failing), red wall beacons, two skylights letting in cold blue moonlight with volumetric shafts.
 - **Control room** (6.5 x 6.5 m, attached to the hall's east wall, door + window): consoles with glowing monitors, server rack, and the green-framed extraction lift on its north wall.
 
-Goal (planned, see "not yet built"): clear the hostile drones, then reach the extraction lift.
+Goal: destroy all 12 hostile drones (Eliminate hostile drones 0/12), then reach the extraction lift in the control room. Death or victory shows an overlay with stats and a redeploy / play again click.
 
-Controls: WASD move, mouse look (pointer lock), Shift sprint, Space jump, LMB fire, RMB aim down sights, R reload, Esc pause.
+Controls: WASD move, mouse look (pointer lock), Shift sprint, Space jump, LMB fire, RMB (or Q) aim down sights, R reload, F toggle weapon torch, Esc pause, click to deploy/resume.
+
+## Gameplay systems
+- **Player** (`player.js`): AABB collision (axis-separated move, step-up 0.38 m, gravity, jump), sprint, ADS FOV, view bob, landing dip, health 100, hurt flash, footstep callback.
+- **Weapon** (`weapon.js`): "Pulse Carbine" rifle built from boxes/cylinders in gun space (receiver, handguard with vents, barrel + muzzle brake, stock, grip, magazine that drops during reload, top rail with teeth, holographic sight with glowing reticle, torches strip). Procedural view model transform: hip/ADS lerp, look sway lag, movement bob, idle breathing, spring recoil kick, reload dip animation. Firing: 10.5 rounds/s, 30-round mag, hitscan with spread (heat + movement + ADS), ray vs AABB colliders + ray vs enemy spheres, damage 24, tracer, muzzle glow/sparks + transient light, wall decals + sparks + smoke, enemy hit sparks, hit marker. Reserve 150.
+- **Enemies** (`enemies.js`): hovering security drones (sphere hull, brow armour, dark eye socket with glowing red lens, side pods with thruster glow discs and gun barrels, antenna). States: idle (hover at spawn), chase (keeps 5.5-11 m range, strafes, avoids walls/pillars, separates from other drones, faces player), charge (0.42 s telegraph), fires glowing projectile (17 m/s, 6 dmg, 1.9-2.9 s cooldown, slight spread). 60 hp, 3 hits. Death explosion (glow, sparks, smoke, fire ring, light, sound). Global alert on gunfire within 26 m (`alertNear`).
+- **Effects** (`effects.js`): CPU particle system rebuilt into dynamic geometry each frame: sparks (camera-facing stretched quads, gravity, bounce on floor), glows, smoke (alpha, grows), tracers, decal ring buffer (70 bullet holes, procedural 'hole' texture), transient lights. Per-particle fade is carried by the vertex AO channel (`aoAffectsAlpha` materials).
+- **Audio** (`audio.js`): fully procedural WebAudio: convolution reverb from generated impulse, ambience bed (filtered noise, 49/98/147 Hz room hums, 6.2 kHz whine, random metallic creaks and water drips), drone hum rising when drones are alerted, spatially attenuated/panned sfx: gunshot (noise + thump layers), dry fire, reload start/end, hit marker/kill chime, drone charge whine, drone shot, explosion, footstep, player hurt, UI click, extraction chime, win/lose stinger.
+- **Game flow** (`main.js`): states menu -> playing -> paused (pointer lock lost) / dead (after 1.1 s) / victory-pending (1.8 s cinematic pause) -> victory; overlay HTML regenerated per state; resetRun() restores player, weapon, enemies, effects, run timer.
 
 ## Tech stack
 - **Vanilla JavaScript ES modules**, bundled by **esbuild** into one inline `<script>` in `lane/game/game.html`. No runtime dependencies, no network, no external assets.
-- **Raw WebGL2** renderer, written from scratch (no three.js).
-- Everything procedural: textures (2D noise + height-derived normal/AO maps), geometry (box/cylinder/quad builders), audio (planned WebAudio synthesis).
+- **Raw WebGL2** renderer, written from scratch (no three.js). Everything procedural: textures (2D noise + height-derived normal/AO maps), geometry, audio.
 
 ## Build and test
 ```
 cd lane/game
 npm install            # esbuild only (devDependency, node_modules not committed)
-node build.mjs         # writes lane/game/game.html (print size)
+node build.mjs         # writes lane/game/game.html (prints size; currently ~110 KB)
 node build.mjs --dev   # unminified for debugging
 
 # Screenshots (headless Chromium via Playwright, software WebGL; 1280x720):
 cd lane
-NODE_PATH=/opt/node-tools/node_modules node tools/shot.mjs '[{"name":"hall","pos":[0,0,-2],"yaw":0,"pitch":0.05,"frames":3}]'
-# pos = player feet position (metres), yaw/pitch in radians; yaw 0 looks along -Z.
+NODE_PATH=/opt/node-tools/node_modules node tools/shot.mjs '{"..."}'   # or pass a JSON file path as argv[2], optional name filter argv[3]
+# Each shot: {"name","pos":[x,y,z feet],"yaw":rad,"pitch":rad,"frames":n,"pre":"JS with g=__game","eval":"page JS (use window.__game)"}
 NODE_PATH=/opt/node-tools/node_modules node tools/test.mjs   # player controller logic smoke test
 ```
-`window.__game` is the debug API (renderer, level, player, state, setPose(pos,yaw,pitch)).
+`window.__game` is the debug API: renderer, level, player, state, effects, weapon, enemies, audio, gameState, setPose(pos,yaw,pitch), fps, ready.
+`state.forceActive = true` makes the loop treat input as active for screenshots without pointer lock.
 
 ## Files (lane/game/src)
-- `math.js` — vec3/mat4 helpers, seeded RNG (mulberry32), tileable value noise/fbm.
-- `gl.js` — program compile with uniform cache (+ Proxy warning for missing uniforms), texture, mesh (static + dynamic), framebuffers, shadow target.
-- `shaders.js` — GLSL: forward PBR scene shader (Cook-Torrance GGX, up to 24 point/spot lights, 1 shadowed spot with 3x3 PCF, hemisphere ambient + cheap env specular, exponential fog, emissive), depth pass, bright/blur/composite post chain (ACES, bloom, vignette, grain, chromatic aberration, damage vignette), additive light-shaft shader.
-- `textures.js` — procedural material maps: concrete wall, concrete floor, painted metal panel (tinted variants), diamond floor plate, hazard stripes, pipe, rust, neutral grunge, lamp diffuser. Each returns albedo/normal/ORM ImageData (512 or 256 px), height-derived normals and AO.
-- `materials.js` — material table: bucket name -> map set, tint, rough/metal multipliers, emissive, opacity/blend.
-- `geometry.js` — `MeshBuilder` / `WorldBuilder` (not used by level.js yet; level.js has its own compact builder clones; both use the 13-float vertex layout: pos3 normal3 tangent4 uv2 ao1).
-- `level.js` — the whole level: walls with openings, slabs with holes, door frames, props, lights (with flicker type), shafts, colliders (AABBs), spawns, extraction zone.
-- `renderer.js` — draws shadow map, forward scene, shafts, glass, bloom + composite; light flicker model; dynamic geometry pool (`beginDynamic` / `addDynamic` / `uploadDyn`).
-- `player.js` — FPS controller: AABB collision with axis-separated move, step-up (0.38 m), gravity, jump, sprint, ADS FOV, view bob, landing dip, footstep callback.
-- `main.js` — boot, input, pointer lock, main loop, `window.__game`.
-- `src/index.html` — page template with menu overlay + loading screen; build inlines JS into it.
+- `math.js` — vec3/mat4 helpers, seeded RNG, tileable value noise/fbm.
+- `gl.js` — program compile with uniform cache (Proxy warns once on missing uniforms), textures, static/dynamic meshes, framebuffers, shadow target.
+- `shaders.js` — GLSL: forward PBR scene shader (Cook-Torrance GGX, up to 24 point/spot lights, 1 shadowed spot with 3x3 PCF, hemisphere ambient + cheap env specular, exponential fog, emissive, per-vertex AO, `aoAffectsAlpha` for particles, `uSkipMainLight` for view-model/noShadow materials), depth pass, bright/blur/composite post chain (ACES, 4-level bloom, vignette, grain, chromatic aberration, damage vignette, desaturate), additive light-shaft shader.
+- `textures.js` — procedural material maps: concrete wall, concrete floor, painted metal panel (tinted variants), diamond floor plate, hazard stripes, pipe, rust, neutral grunge, lamp diffuser, bullet hole decal. Each returns albedo/normal/ORM ImageData (512 or 256 px, hole 64 px).
+- `materials.js` — material table: bucket name -> map set, tint, rough/metal multipliers, emissive, opacity, blend mode ('alpha' / 'add'), flags (noCull, noShadow, aoAffectsAlpha, decal).
+- `geometry.js` — `MeshBuilder` (quad, tri, box, cylinder, disc, sphere, transform, clone, append) and `WorldBuilder`. Same 13-float vertex layout as level.js: pos3 normal3 tangent4 uv2 ao1.
+- `level.js` — the whole level: walls with openings, slabs with holes, door frames, props, lights (flicker type per light), shafts, colliders (AABBs), spawns, extraction zone.
+- `renderer.js` — shadow pass, forward scene pass (static + dynamic geometry pools, shafts additive, alpha then additive transparent passes), bloom downsample/blur chain, composite; light flicker model; dynamic lights via `opts.lights` (shadowed light = first with `shadow: true`); `LIGHT_SCALE = 8`.
+- `player.js`, `weapon.js`, `effects.js`, `enemies.js`, `audio.js`, `main.js`, `index.html` as described above.
 
 ## Renderer conventions
-- Column-major mat4; camera yaw 0 faces -Z, forward = (-sin(yaw)cos(pitch), sin(pitch), -cos(yaw)cos(pitch)).
-- Light colours in level.js are multiplied by intensity and a global `LIGHT_SCALE = 8` in renderer.js.
+- Column-major mat4; yaw 0 faces -Z, forward = (-sin(yaw)cos(pitch), sin(pitch), -cos(yaw)cos(pitch)).
+- Dynamic geometry is world space (weapon geometry is built in gun space and transformed by `cameraWorldMatrix(camera) * gunMatrix`).
+- Camera-attached torch (`main.js`): spot light with `shadow: true`, cone [0.74, 0.92], intensity 3.6, range 26; materials with `noShadow` (gun, particles, decals) skip its direct light via `uSkipMainLight` so the view model is not blown out.
+- Light colours in level.js are multiplied by intensity and global `LIGHT_SCALE = 8`.
 - Flicker types: 0 steady, 1 tired fluorescent, 2 red beacon pulse, 3 breathing sodium, 4 failing lamp.
-- Shadow: first light with `shadow: true` gets the 1024² spot shadow map.
-- Static meshes are drawn with identity model matrix (geometry is world space). Dynamic objects will be built into world space each frame and submitted via `renderer.addDynamic(matName, meshBuilder)`.
 
 ## Open items for the next slices
-1. Weapon: procedural rifle view model (built from boxes/cylinders in camera space), sway/bob/recoil/ADS/reload animation, hitscan with spread, muzzle flash + dynamic light, tracers, impact sparks/smoke, bullet-hole decals, shell casings. Audio: gunshot etc.
-2. Enemies: hovering combat drones (sphere/hex shell, glowing eye, thruster glow), AI states (idle patrol, alert, chase, strafe, fire), hitscan/projectile shots at player, hit flash, death explosion + debris. Spawns already listed in `level.botSpawns`.
-3. Flashlight: spot light attached to camera with `shadow: true`, cone ~0.86/0.95, adds to `opts.lights`.
-4. Game flow: HUD (crosshair, health, ammo, hit marker, objective, damage vignette), menu/pause/death/victory, waves or all-at-once, extraction zone check.
-5. Audio: WebAudio procedural everything (ambience drones, reverb impulse, gunshots, footsteps, drone hum, UI).
-6. Polish: SSAO maybe, wet floor reflection improvements, screen shake, particle systems (dust motes in shafts), performance toggles.
+1. Polish & QA: run the full play-through script again after tuning; check balance (drone damage 6, cooldown 1.9-2.9 s); run/walk speed feel; crosshair alignment; maybe add subtle screen shake on player damage.
+2. Visual upgrades still worth it: SSAO or contact shadows, better crate/prop detail, wall signs/decals/text labels (drawn procedurally), dust motes in skylight shafts, casing ejection, drone death debris chunks, weapon hand/glove, animated steam leak.
+3. AI depth: drones should patrol when idle, alert each other, maybe a heavy variant; muzzle light on drones during charge.
+4. Audio: verify all sounds trigger in a real click-through; optional filter on low health / muffled heartbeat; music layer maybe.
+5. Performance pass on real GPU assumptions: cap DPR, optional quality toggle (shadow size, bloom levels), make sure light count stays <= 24 (static ~27 defined? check! renderer clamps at 24 - count level lights).
+6. Testing: extend tools/test.mjs into a full combat/flow script stored in lane/tools.
 
-## Lessons learned so far
-- Software WebGL in this sandbox works with flags `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`. Playwright resolves through `NODE_PATH=/opt/node-tools/node_modules` only via `createRequire` (ESM `import` ignores NODE_PATH).
-- Procedural normal maps need restraint: high-octave noise in height with strong normal strength gives a cratered/pebbled look. Keep height influenced by mid-frequency noise (2-3 octaves), normal strength ~2-2.5 for concrete, and much less for smooth painted metal / crates.
-- Coplanar boxes z-fight (crate trim on top of crate); offset trim by ~1 cm.
-- `gl.uniform1f` on a vec3 uniform and missing uniforms silently break rendering: the uniform Proxy in `gl.js` logs missing names.
-- Light intensities need `LIGHT_SCALE ~8` because physical 1/(d²) falloff plus albedo/π makes "1.0" lights nearly invisible.
-- Emissive values above ~2-4 blow out to white under ACES; lamps ~9-10, indicators ~1.3-2.2.
-- OpenGL row: the level builds in about 0.4 s; texture generation is most of the ~2.4 s load.
+## Lessons learned
+- Software WebGL in this sandbox works with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`. Playwright resolves through `NODE_PATH=/opt/node-tools/node_modules` only via `createRequire` (ESM `import` ignores NODE_PATH).
+- Procedural normal maps need restraint (mid-frequency height, normal strength ~2-2.5 concrete, much less for painted metal/crates). Avoid high-octave "pebbled" noise.
+- Coplanar boxes z-fight; offset trim ~1 cm.
+- GLSL uniform type mismatches / missing uniforms silently break rendering; the uniform Proxy logs missing names once. `gl.uniformMatrix4fv` with `undefined` throws ("cannot be converted to a sequence").
+- Dynamic geometry for blend materials must be uploaded before the transparent pass (upload all `dynBuilders` once per frame at the start of `render`).
+- `gl.uniform1f` on a vec3 uniform raises GL_INVALID_OPERATION each call.
+- Light intensities need `LIGHT_SCALE ~8`; emissive 2-4 reads as glow, lamps ~9-10, indicators ~1.3-2.2. A camera-mounted spot light at 11 blew out nearby walls; 3.6 is right.
+- Headless Chromium grants pointer lock on synthetic overlay mousedown, so the real click flow can be tested.
+- The main loop clamps dt to 0.05 s, so in slow software rendering the game simulates slower than wall-clock.
 
 ## Status log
-- **Slice 1**: build pipeline, WebGL2 PBR renderer with shadows/bloom/tonemap/shafts, procedural texture library, full level geometry + colliders + lights, player controller verified with `tools/test.mjs`, first screenshot set in `lane/frames/`. No weapon, enemies, audio or game flow yet — the page currently shows the level and lets you walk around.
+- **Slice 1**: build pipeline, WebGL2 PBR renderer with shadows/bloom/tonemap/shafts, procedural texture library, full level geometry + colliders + lights, player controller verified with `tools/test.mjs`, first screenshot set.
+- **Slice 2**: weapon view model + firing/effects/decals, drone enemies with AI and projectiles, player health + HUD (crosshair, hit marker, vitals, objective, ammo), procedural audio engine wired to all events, game flow (menu/pause/death/victory/restart), camera torch with shadow map. Verified with `tools/test.mjs`, combat script (drone killed in 3 hits, reload 5 -> 30, player survives 8 s standing still at 28 hp after tuning) and flow script (menu -> playing with audio running -> victory overlay -> restart -> death overlay).

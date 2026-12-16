@@ -334,6 +334,7 @@ export class Renderer {
     gl.uniform1fv(U.uLightRange, lrange);
     gl.uniform3fv(U.uLightDir, ldir);
     gl.uniform4fv(U.uLightCone, lcone);
+    gl.uniform1i(U.uShadowLightIdx, shadowIndex);
 
     const setupMat = (matName) => {
       const m = MATERIALS[matName];
@@ -348,6 +349,7 @@ export class Renderer {
       gl.uniform1f(U.uMetalMul, m.metalMul ?? 1.0);
       gl.uniform1f(U.uOpacity, m.opacity ?? 1.0);
       gl.uniform1f(U.uAOAffectsAlpha, m.aoAffectsAlpha ? 1.0 : 0.0);
+      gl.uniform1f(U.uSkipMainLight, m.noShadow ? 1.0 : 0.0);
       gl.uniform1f(U.uUVScale, m.uvScale ?? 1.0);
       gl.uniform2fv(U.uUVOffset, m.uvOffset || [0, 0]);
       gl.uniform1f(U.uEmissive, m.emissiveStrength ?? 0);
