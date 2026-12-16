@@ -1,0 +1,14 @@
+{
+  "coin_flip": "tails",
+  "rule": "heads: A = Game P, B = Game Q; tails: A = Game Q, B = Game P",
+  "A": {
+    "game": "Q",
+    "source": "origin/flash-lane/SF1:lane/game/game.html"
+  },
+  "B": {
+    "game": "P",
+    "source": "/home/claude/ledger-reading/saltline/saltline.html"
+  },
+  "flipped_at": "2026-12-16T15:37:50+01:00",
+  "method": "python secrets.randbelow(2)"
+}
