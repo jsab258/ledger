@@ -251,6 +251,9 @@ def main(state_path, tracker_path):
             state = "here"
         elif status == "green":
             state = "done"
+        elif status == "red" and not s.get("slices") and not s.get("builder_minutes") and not s.get("attempt_builder"):
+            # tests written ahead of the build, nothing built yet (B2, B3, B4, B6 opened 16 Dec 01:13): not "here"
+            state, nxt = ("next", True) if not nxt else ("ahead", nxt)
         elif status in HERE:
             state = "here"
         elif status == "set aside":
