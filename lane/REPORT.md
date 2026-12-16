@@ -34,3 +34,37 @@ Status: continue. Slice 7 made the wet-ground mirror reach the ground above its 
 - qSky dome reflection added to wet ground under all surfaces (smooth dome sky reflection): landing-grey std fell 38.7 to 36.8, no visible gain on flags; reverted.
 - Wet-ground specular boost (gDamp mixes specularColor toward look.mirror_read[3]=0.18 by 0.7): flags at Mickey's front unchanged (mean 98.4 to 99.0, std 44.3 to 45.0); reverted.
 - Spell exposure 1.46 with sky gain 1.40 (compensated shade for more sun contrast): landing-bright mean 130.6 to 135.9, std 47.3 to 46.2 (no more spread); reverted. Slice 6's spell sun gain, grade contrast, sky gain and sky light share trials stay reverted.
+
+## git diff --stat origin/lane-base/look-b1...HEAD
+ build/DECISIONS.md                              |   7 +
+ build/HANDOFF.json                              | 219 ++++++++----------------
+ data/look.json                                  |  24 ++-
+ lane/HANDOFF.md                                 |   9 +
+ lane/REPORT.md                                  |  36 ++++
+ lane/STATE.json                                 | 125 ++++++++++++++
+ lane/TASKS.md                                   |   8 +
+ lane/o125-new.json                              | 155 +++++++++++++++++
+ lane/o3-new.json                                |  75 ++++++++
+ src/main.js                                     |  62 +++++--
+ src/render/core.js                              |   1 +
+ src/render/effects.js                           |  16 +-
+ src/render/grime.js                             |   8 +-
+ test/builder/SC6/fable-landing-bright.jpg       | Bin 0 -> 356226 bytes
+ test/builder/SC6/fable-landing-grey.jpg         | Bin 0 -> 300543 bytes
+ test/builder/SC6/fable-mickeys_front-bright.jpg | Bin 0 -> 341544 bytes
+ test/builder/SC6/fable-mickeys_front-grey.jpg   | Bin 0 -> 336519 bytes
+ test/builder/SC6/frames.mjs                     |  31 ++++
+ test/builder/SC6/game-landing-bright.jpg        | Bin 0 -> 235337 bytes
+ test/builder/SC6/game-landing-grey.jpg          | Bin 0 -> 229349 bytes
+ test/builder/SC6/game-landing-rain.jpg          | Bin 0 -> 210918 bytes
+ test/builder/SC6/game-mickeys_front-bright.jpg  | Bin 0 -> 260040 bytes
+ test/builder/SC6/game-mickeys_front-grey.jpg    | Bin 0 -> 243955 bytes
+ test/builder/SC6/maskshot.mjs                   |  15 ++
+ test/builder/SC6/norender.js                    |   1 +
+ test/builder/SC6/o3one.mjs                      |  59 +++++++
+ test/builder/SC6/o3probe.mjs                    |  24 +++
+ test/builder/SC6/o7fast.mjs                     |  48 ++++++
+ test/builder/SC6/probe.mjs                      |  28 +++
+ test/builder/SC6/probe2.mjs                     |  26 +++
+ test/builder/SC6/probe3.mjs                     |  30 ++++
+ 31 files changed, 827 insertions(+), 180 deletions(-)
