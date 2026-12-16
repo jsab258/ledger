@@ -736,13 +736,21 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
+   "opened": {
+    "at": "2026-12-16T01:13+01:00",
+    "by": "the opening job cse_018cXTcGcLKsR62wVmpL9HAc (lane-2026-11 production/lane/openings/B2), landed by advisor-20261216-0113-open",
+    "oracles": "test/oracles/B2/ (O1 to O7), run by node test/oracles/B2/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
+    "mark": "\"first, Fable\": checked and right. The cab as the driving study's car, in the Labs' Driving yard, drawn, on the study's chase camera, the same saved state at three frame rates and the door's frames call kept to its contract are a capability the build has not made. On the head the game's one cab drives on the study's physics (src/qr/cab.js) but in the prototype's frame, with no cab drawn where it stands; src/qr/camera.js is in the game unused; B1's Labs menu (not yet green) lists the Driving yard as not built. Reuse: EARLIER-WORK.json serves B2 with QR-CAR (floor of four corner pictures), QR-CAM and QR-GATE; the step block names all three; QR-CAR's floor is O5's comparison and check 8's.",
+    "note": "Opened ahead of the build by the opening job (cse_018cXTcGcLKsR62wVmpL9HAc, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B2)."
+   }
   },
   {
    "id": "B3",
@@ -753,13 +761,21 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 9,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
+   "opened": {
+    "at": "2026-12-16T01:13+01:00",
+    "by": "the opening job cse_018cXTcHAnThFqtPuDZzSaYx (lane-2026-11 production/lane/openings/B3), landed by advisor-20261216-0113-open",
+    "oracles": "test/oracles/B3/ (O1 to O7), run by node test/oracles/B3/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
+    "mark": "\"first, Fable\": checked and right. The Driving yard's six drills, grip following the one wetness value, gear changes heard, getting in and out timed and a yard Reset are a capability the build has not made. On the head with B1's branch merged, B1's Labs menu lists the Driving yard as \"(not built yet)\"; getting in is instant (player.js carKey sets inCar on the press); the cab's grip follows the study's three weather steps (src/qr/world.js: grip 1.0 at wetness 0.4, the study's wetGrip 0.72 at 1.0); the engine is heard but unnamed and no gear change is named. Reuse: EARLIER-WORK.json serves B3 with QR-GATE, QR-DRIVES, QR-SOUND and QR-CHASE, none with a floor (check 8 has nothing to compare); the step block names all four (reuse_check.py: REUSE OK).",
+    "note": "Opened ahead of the build by the opening job (cse_018cXTcHAnThFqtPuDZzSaYx, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B3)."
+   }
   },
   {
    "id": "B4",
@@ -770,13 +786,21 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 12,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
+   "opened": {
+    "at": "2026-12-16T01:13+01:00",
+    "by": "the opening job cse_018cXTcED8GoZYkfRkVSTdQr (lane-2026-11 production/lane/openings/B4), landed by advisor-20261216-0113-open",
+    "oracles": "test/oracles/B4/ (O1 to O6), run by node test/oracles/B4/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
+    "mark": "\"first, Fable\": checked and right. The fight core as the blueprint sets it (one fight model with no combat mode, the verb book's strike, guard and grab, the blow timings, the takedown from behind, the four named sound layers) is a capability the build has not made. On the head the prototype's street ladder (src/fight.js) runs on its own keys (Q, R, J, U, K, Space) inside a fight state that drops presses outside it; the door wires no mouse, though the verb book binds strike and guard to it; every fight sound is unnamed; F with a man ahead is the cab key; B1's Labs menu (not yet green) lists the Fight ring as not built. Reuse: EARLIER-WORK.json serves B4 with MELEE-DRILLS (melee_drills.py and FEEL-TARGETS-MELEE), no floor; the step block names both; the oracles read the fight through melee_drills.py's event format, so check 8 has nothing to compare and the same record later scores Unreal.",
+    "note": "Opened ahead of the build by the opening job (cse_018cXTcED8GoZYkfRkVSTdQr, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B4)."
+   }
   },
   {
    "id": "B5",
@@ -804,13 +828,21 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
+   "opened": {
+    "at": "2026-12-16T01:13+01:00",
+    "by": "the opening job cse_018cXTcFr4Yoe69Kf2odzZy6 (lane-2026-11 production/lane/openings/B6), landed by advisor-20261216-0113-open",
+    "oracles": "test/oracles/B6/ (O1 to O7), run by node test/oracles/B6/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
+    "mark": "first, Fable: checked. The build has not made this capability. On stage-1-build's head with stage-1-wip/B1 merged locally (build f9eaf2e668c4) the Labs menu shows the Stealth yard as not built; there is no stealth drill, no lab bot, no read of the sight and sound map (no light value on Frank, no noise reach by surface, no port of the town code's perception) and no light cue at the picture's corners. src/seeing.js and src/game/pieces/eyes.js are the prototype's own seeing (its own multipliers): earlier work, not the capability. Reuse: EARLIER-WORK.json serves B6 with TOWN-PERCEPTION (no floor); the block's Reads names its paths, and O3 holds \"the lab follows them, or a decision line says why not\".",
+    "note": "Opened ahead of the build by the opening job (cse_018cXTcFr4Yoe69Kf2odzZy6, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B6). Before B6 is built: the advisor's rulings on OPENING.md's open points (the sight reach, town code against CS-12; hearing by day, 2.2.4 against CS-12), and O7's wet half reads the look's LEDGER.wet()."
+   }
   },
   {
    "id": "B7",
