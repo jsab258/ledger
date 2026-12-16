@@ -1,0 +1,38 @@
+{
+ "dist": "/home/claude/dist-SB5",
+ "seeds": [
+  1990,
+  20261207
+ ],
+ "route": null,
+ "runs": 2000,
+ "results": [
+  {
+   "oracle": "B5-O7",
+   "pass": true,
+   "source": "1.3.12 and FIT-P17 (\"At least five kinds in the data\": boxer, brawler, big man, knife man, wiry; capacities); CS-06 and 1.3.6 (\"A weapon is a row of data, never a special case: kind, force, wind-up, reach, wind cost, blows before it breaks, whether it hides under the coat, the menace it carries when shown, its noise and the evidence it leaves\"; \"Never a bottle, a glass or anything to do with drink\"; breaks chair 2, brick 3, lid 4, wheel brace never); 1.3.8 (menace knuckleduster 0.35, cosh 0.45, bat 0.55, knife 0.75); RT-11 (force); COVERAGE-1.csv CS-06 and 1.3.6 (\"a knife row\", lab only)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true,
+     "lines": [
+      "kinds 5: boxer 15, brawler 14, big 21, knife 12, wiry 12",
+      "weapons 9: fists, knuckleduster, cosh, bat, brick, chair, dustbin_lid, wheel_brace, knife; knife rows 1; fields missing on none; values off: none; drink none; the knife drill's man carries knife"
+     ]
+    },
+    {
+     "seed": 20261207,
+     "pass": true,
+     "lines": [
+      "kinds 5: boxer 15, brawler 14, big 21, knife 12, wiry 12",
+      "weapons 9: fists, knuckleduster, cosh, bat, brick, chair, dustbin_lid, wheel_brace, knife; knife rows 1; fields missing on none; values off: none; drink none; the knife drill's man carries knife"
+     ]
+    }
+   ]
+  }
+ ],
+ "records": {
+  "drills": [],
+  "bots": {}
+ }
+}

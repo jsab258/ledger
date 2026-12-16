@@ -6,4 +6,4 @@ What is next: run B5-O1, O2, O5, O6, O8 and O9 (O9 must be rerun after the fixes
 
 Files that matter: src/ring.js, src/fightcore.js, src/labs.js, src/main.js, src/hook.js, data/labs.json, test/drivers/lab-fight/lib.mjs and ring-*.mjs (six new), build/DECISIONS.md (B-194 to B-196), build/HANDOFF.json, lane/REPORT.md, lane/sub-B5/o7-test.json.
 
-Checks: B5-O7 PASS seed 1990 on build 515edea89969 (lane/sub-B5/o7-test.json); O7 both seeds on f21aa8ad108d: lane/sub-B5/o7-both.*; a probe of ring-1v1 on f21aa8ad108d: launch ok, driver start gives control, fighters() shows player and pax0 (kind big, capacity 21), labDrill LAB-RING-1V1 careful hour 4 light 0.7 dry_flags wet false. B5-O1 to O6, O8, O9 not passed yet; B4 suite not rerun.
+Checks: B5-O7 PASS seed 1990 on build 515edea89969 (lane/sub-B5/o7-test.json); O7 both seeds on f21aa8ad108d PASS exit 0 (lane/sub-B5/o7-both.json, .log, .exit); a probe of ring-1v1 on f21aa8ad108d: launch ok, driver start gives control, fighters() shows player and pax0 (kind big, capacity 21), labDrill LAB-RING-1V1 careful hour 4 light 0.7 dry_flags wet false. B5-O1 to O6, O8, O9 not passed yet; B4 suite not rerun.

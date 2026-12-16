@@ -13,7 +13,7 @@
 | B5-O4 | not run | not run | tempers: rows in data with dials; not run |
 | B5-O5 | not run | not run | two men's blows and Ron: not run |
 | B5-O6 | not run | not run | wind and states: not run |
-| B5-O7 | PASS (build 515edea89969, o7-test.json) | see o7-both.json | kinds 5, weapons 9, knife row edge, fields and values right, no drink word, knife man carries knife |
+| B5-O7 | PASS (build 515edea89969, o7-test.json; and build f21aa8ad108d, o7-both.json exit 0) | PASS (build f21aa8ad108d, o7-both.json exit 0) | kinds 5, weapons 9, knife row edge, fields and values right, no drink word, knife man carries knife |
 | B5-O8 | not completed | not run | first attempt ran out of the 240 s wall timeout during the oracle's own held-press passes (page closed by the timeout); no verdict |
 | B5-O9 | not completed | not run | seed 1990 opened ring-fists and played it; the driver's default play lost the fight in the first build (lab bar "Beaten."), found and fixed (down threshold, rest, play after done); rerun not reached |
 

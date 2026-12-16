@@ -14,7 +14,8 @@
   "src/labs.js and src/main.js: the Fight ring page offers careful and wild opponent buttons and lists B4's three scenes then the six ring drills; ring reset by KeyT and pad LB (PadLB) and walking lab by R and pad Y; lab bar shows Reset note and complete when won.",
   "test/drivers/lab-fight/lib.mjs updated (B4 scenes at their same indices 0 to 2; RING_SCENES, RESET { key: KeyT, pad: PadLB }, enterRingDrill, playRingDrill); six new ring drivers ring-fists, ring-1v1, ring-2v1, ring-ron, ring-knife, ring-takedown.",
   "src/hook.js exposes LEDGER.fighters, labDrill, fighterKinds, weapons, labBot.",
-  "B5-O7 seed 1990 PASS on build 515edea89969 (lane/sub-B5/o7-test.json); first attempt at O8 and O9 did not complete in the slice clock; O9 seed 1990 showed the driver's default play losing the first build (lab bar Beaten), fixed by down threshold 8, a rest after the heavy in the driver and allowing presses after done."
+  "B5-O7 seed 1990 PASS on build 515edea89969 (lane/sub-B5/o7-test.json); first attempt at O8 and O9 did not complete in the slice clock; O9 seed 1990 showed the driver's default play losing the first build (lab bar Beaten), fixed by down threshold 8, a rest after the heavy in the driver and allowing presses after done.",
+  "B5-O7 PASS on both seeds on build f21aa8ad108d (lane/sub-B5/o7-both.json, exit 0)."
  ],
  "files_touched": [
   "data/labs.json",
@@ -130,7 +131,7 @@
  ],
  "minutes": 21,
  "faults": [],
- "next_action": "Slice 2: run B5-O9, O1 (keys first, one seed), O8, O5, O6 one at a time on the rebuilt dist; fix what fails; calibrate labBot for O3/O4; rerun B4's suite.",
+ "next_action": "Slice 2: finish B5-O8 (running on seed 1990 at the slice end), O9, O1 (keys first, one seed), O5, O6 and O2 one at a time on the rebuilt dist; fix what fails; calibrate labBot for O3/O4; rerun B4's suite.",
  "working_note": {
   "built": [
    "Slice 1: fight ring foundation as listed in what_changed: data rows, src/ring.js core and reads, Fight ring page and drivers, B-194 to B-196. O7 passed seed 1990 on build 515edea89969; build f21aa8ad108d has the later fixes (wind cap, down threshold 8, driver rest 110 steps, play after done)."
@@ -156,7 +157,7 @@
    },
    {
     "test": "B5-O7 both seeds, build f21aa8ad108d",
-    "result": "see lane/sub-B5/o7-both.json and .exit"
+    "result": "PASS on both seeds, exit 0 (lane/sub-B5/o7-both.json, .log, .exit)"
    },
    {
     "test": "probe ring-1v1 start on f21aa8ad108d",
