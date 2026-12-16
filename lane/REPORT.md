@@ -2,7 +2,7 @@
 
 ## Builds
 - Build 515edea89969: first cut of the ring foundation (before the wind cap, down threshold and driver rest changes). B5-O7 seed 1990 ran on it and passed (lane/sub-B5/o7-test.json).
-- Build f21aa8ad108d: current HEAD (adds wind cap 1, ring foe_down_harm 8, play allowed after the done panel, driver rest 110 steps). B5-O7 both seeds on this build: lane/sub-B5/o7-both.json, .log, .exit.
+- Build f21aa8ad108d: current HEAD (adds wind cap 1, ring foe_down_harm 8, play allowed after the done panel, driver rest 110 steps, and the ring keeps stepping after the done cue so O6's wind readings continue). B5-O7 both seeds PASS, exit 0 (lane/sub-B5/o7-both.json, .log, .exit).
 
 ## Test results (B5, both seeds, 1990 and 20261207)
 | Oracle | Seed 1990 | Seed 20261207 | Note |
