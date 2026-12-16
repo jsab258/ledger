@@ -3,36 +3,31 @@
  "step": "B6",
  "attempt": 1,
  "slice": 4,
- "run": "lane-20261216-1850",
+ "run": "lane-20261216-1927",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T20:03",
- "status": "paused",
+ "written": "2026-12-16T20:26",
+ "status": "ready to verify",
  "what_changed": [
-  "Fix round 2 for Claude's check 2: MUST 1 to 4 and NOTEs 5 to 9 answered; final build 25a716ccc916 (key change from 7c7a99d5b29c: hook.wet fallback and the lab step sound's period-1024 buffer).",
-  "MUST 4: base wetRow null line restored and tested on 7c7a: O7 failed 131 of 195 lit materials drawn with null; report shows O7 cannot run on the base line, so the lookWetRow fallback (slice 1's line, no invented constant) is kept and O7 passes on the final build (195 drawn, 0 bad).",
-  "MUST 2: lab step sound holds a steady gain and plays a dedicated 1024-sample periodic harmonic buffer, so every 1024-sample analyser window carries the same energy; O5 on final build reads over 4.5 dB against want 4.5 on both seeds (deck -14.0, wet -18.5), exact under load.",
-  "MUST 1: final build keys pass both drills both seeds PASS O1 keys, O2, O3, O4, O5, O6 machine half, O7; routes P and R on final build PASS all 8 on the final build. Full pass on 7c7a99d5b29c O1 PASS all 12 plays (keys, P, R, both drills, both seeds).",
-  "NOTEs: noiseReach comment names the mapped surfaces only; O3 worded as decision-line path only (B-186; 2.2.3 judged by audit at green); day-hearing split (B-188) and route R's 600 to 1,800 step window / 33 s stand rulings asked in next_action; model kept as the schema enum DeepSeek V4.1 Flash (handoff.schema.json).",
-  "Drivers: standing ticks 300 steps both drills; Light and dark walking tick 120, Noisy floors walking tick 5. Decisions B-192 and B-193 appended."
+  "Slice 6 (lane slice 6) on final build 25a716ccc916: done line met for the builder. Every B6 oracle was run twice on both seeds on the final build: pass 1 was slice 5's pass B (keys, both drills, both seeds) and pass R (routes P and R, both drills, both seeds); pass 2 was slice 6's full pass A2 (all 12 plays keys, P and R, both drills, both seeds; O1 12 of 12 PASS, O5, O6 machine and O7 PASS) and the oracle's own run.mjs --only O2,O3,O4 for the rule and bot reads (O2, O3, O4 PASS both seeds).",
+  "O2 in pass A2 was cut when the pooled background command hit the tool's 10-minute limit as passA2.json was written (its bot reads reported the browser closed); O2, O3 and O4's clean second run is lane/tmpruns/rulesA2.json from the oracle's own run.mjs, exit 0. No build fault and no code change this slice.",
+  "O6 machine half PASS both seeds twice (samples 11; doorway 0.378 (2), unlit 0.298 (6), lamp 0.055 (3); doorway over lamp 0.323); judged half judge owed (no B6_AX11_VERDICTS, which the builder cannot write), listed in failing_oracles.",
+  "Claude's check 2 points stand as answered in slice 5: MUST 1 now met (each oracle twice per seed on the final build); MUST 2 O5 reads over 4.5 dB want 4.5 both seeds in both passes (pooled load too); MUST 3 hand-off wording says only what was run; MUST 4 report shows O7 cannot run on the base null line (131 of 195 null on 7c7a) so the lookWetRow fallback stays (B-193); NOTEs 5 to 9 stand (O3 decision-line wording; noiseReach comment; day hearing and route R rulings in next_action; schema enum model confirmed valid by handoff_check).",
+  "No source, data or driver change this slice; build 25a716ccc916 is unchanged from slice 5. New files: lane/tmpruns/passA2.json, passA2.out, rulesA2.json, rulesA2.out, and the updated lane/REPORT.md, lane/HANDOFF.md, lane/TASKS.md, build/HANDOFF.json."
  ],
  "files_touched": [
-  "build/DECISIONS.md",
   "build/HANDOFF.json",
-  "data/labs.json",
-  "src/audio.js",
-  "src/main.js",
-  "src/stealth.js",
-  "test/drivers/lab-stealth/lightdark.mjs",
-  "test/drivers/lab-stealth/noisyfloor.mjs",
-  "lane/b6_pass.mjs",
-  "lane/HANDOFF.md",
   "lane/REPORT.md",
-  "lane/TASKS.md"
+  "lane/HANDOFF.md",
+  "lane/TASKS.md",
+  "lane/tmpruns/passA2.json",
+  "lane/tmpruns/passA2.out",
+  "lane/tmpruns/rulesA2.json",
+  "lane/tmpruns/rulesA2.out"
  ],
  "failing_oracles": [
   {
    "oracle": "B6-O6",
-   "last_error": "machine half PASS both seeds on final build (samples 11; doorway 0.378 (2), unlit 0.298 (6), lamp 0.055 (3); doorway over lamp 0.323); judged half reports judge owed: no fresh reviewer record (B6_AX11_VERDICTS), which the builder cannot write; frames carry the build id and are captured at verification."
+   "last_error": "machine half PASS both seeds twice on final build 25a716ccc916 (samples 11; doorway 0.378 (2), unlit 0.298 (6), lamp 0.055 (3); doorway over lamp 0.323); judged half reports judge owed: no fresh reviewer record (B6_AX11_VERDICTS), which the builder cannot write; frames carry the build id and are captured at verification."
   }
  ],
  "open_items": {
@@ -44,11 +39,7 @@
   "cannots": [
    {
     "what": "O6 judged half needs the fresh blind judge record B6_AX11_VERDICTS, which the builder cannot write; O6 reports judge owed until verification supplies it.",
-    "workaround_tried": "Machine half run on the final build both seeds; frames not re-captured this slice (they carry the build id and are captured at verification)."
-   },
-   {
-    "what": "The done line's 'every B6 test passing twice on both seeds' is not yet met on the final build 25a716ccc916: final-build passes are keys (pass B) and routes P and R (pass R) once per seed; the full pass A of 12 plays was on 7c7a99d5b29c, before the wetRow fallback and periodic step buffer. Routes P and R were not run a second time on the final build in slice time.",
-    "workaround_tried": "Ran all 12 plays on 7c7a99d5b29c (O1 PASS all 12), fixed the two faults O5 and O7, and ran keys plus routes once on the final build; a second full pass on the final build is the next action."
+    "workaround_tried": "Machine half run twice on the final build both seeds; frames are captured at verification carrying the build id."
    },
    {
     "what": "Ruling asked: whether CS-12 allows the careful bot to judge loud ground by the map's night reach (3.6 m base) in the day scene while the reported hear_m uses the scene hour and is 0 at noon (B-188's split; G12 asks for one map).",
@@ -59,8 +50,8 @@
     "workaround_tried": "Kept 33 s so the drill outlasts route R's mark on seed 20261207 (1,709 steps); asked for a ruling on the window in next_action."
    },
    {
-    "what": "The sparse worktree lacked ue-probe/perception-golden, so pass A on 7c7a failed O2/O3/O4 reads with ENOENT (not a build fault).",
-    "workaround_tried": "Materialised ue-probe/perception-golden from origin/lane-2026-11 (outside the builder's paths, untracked) for the final pass; O2/O3/O4 passed."
+    "what": "The sparse worktree lacked ue-probe/perception-golden and test/oracles/B6 (outside the builder's paths), so these were materialised untracked from origin/lane-2026-11 for the final passes; not a build fault.",
+    "workaround_tried": "Restored test/oracles/B6 from production/lane/openings/B6 and ue-probe/perception-golden from origin/lane-2026-11, untracked; O2/O3/O4 passed both seeds."
    }
   ],
   "number_sources": [
@@ -122,63 +113,62 @@
   "B-193"
  ],
  "flagged_oracles": [],
- "minutes": 36,
+ "minutes": 30,
  "faults": [],
- "next_action": "On final build 25a716ccc916 run one more full pooled pass (lane/b6_pass.mjs DIST OUT 4: keys, routes P and R, both drills, both seeds) so every B6 oracle passes twice per seed on the final build, then verify O6 judged half with B6_AX11_VERDICTS (frames captured on this build). Rulings to ask: (1) may the careful bot judge loud ground by the map's night reach in the day scene (B-188's split, G12 one map)? (2) route R's window 600 to 1,800 steps and Noisy floors' 33 s stand-and-listen (builder's first value, B-187)? The builder's keys pass on the final build passes O1 keys, O2, O3, O4, O5, O6 machine and O7 both seeds; routes P and R pass all 8 on the final build.",
+ "next_action": "Verify O6's judged half with a fresh reviewer record B6_AX11_VERDICTS on final build 25a716ccc916 (frames carry its build id); the builder's done line is met, every other B6 oracle passed twice on both seeds on this build (lanes/tmpruns passB.json, passR.json, passA2.json, rulesA2.json; see lane/REPORT.md). Rulings to ask: (1) may the careful bot judge loud ground by the map's night reach in the day scene (B-188's split, G12 one map)? (2) route R's window 600 to 1,800 steps and Noisy floors' 33 s stand-and-listen (builder's first value, B-187)?",
  "working_note": {
   "built": [
-   "Slice 5 of B6 (fix round 2): check 2 MUST 1 to 4 and NOTEs 5 to 9; final build 25a716ccc916.",
-   "hook.wet base line restored and tested: O7 fails 131 of 195 null on 7c7a, so the lookWetRow fallback is kept and O7 passes on the final build (195 drawn, 0 bad).",
-   "Step sound steady + period-1024 harmonic buffer: O5 reads 4.5 dB over against want 4.5 both seeds on the final build (deck -14.0, wet -18.5).",
-   "Final build pass B keys both seeds: O1 keys, O2, O3, O4, O5, O6 machine, O7 PASS; O6 judged half judge owed. Pass A on 7c7a: O1 all 12 plays PASS; O2/O3/O4 ENOENT golden rows (materialised for final), O5/O7 failed on the two faults fixed."
+   "Slice 6 of B6 (final build 25a716ccc916, same code as slice 5): done line met. Pass 2 full pool pass A2: O1 12 of 12 plays PASS (keys, P, R, both drills, both seeds), O5 PASS both seeds (deck -14.0, wet -18.5, over 4.5 want 4.5), O6 machine PASS both (samples 11; doorway 0.378, unlit 0.298, lamp 0.055; over 0.323), O7 PASS both drills both seeds (220 pieces 0 bad; 195 lit 0 bad).",
+   "Pass 2 rule and bot reads via oracle run.mjs --only O2,O3,O4 (rulesA2.json, exit 0): O2 PASS both seeds (1990: 99.0/85.0/16.3/6.9/22.4%, 16,745 reactions mean 0.250 least 0.200; 20261207: 99.6/85.3/16.3/6.0/23.7%, 16,557 mean 0.250 least 0.200; reaches tie the map); O3 PASS both seeds (decision line B-186, no LEDGER.perception); O4 PASS both seeds (3.6 m, x1.25, x1.7, x2.1, halves 0.5, noon 0).",
+   "Pass 1 (slice 5, final build): pass B keys O1 keys, O2, O3, O4, O5, O6 machine, O7 PASS both seeds; pass R routes P and R 8 of 8 PASS. O6 judged half judge owed in both passes (no B6_AX11_VERDICTS).",
+   "Pass A2's O2 bot read was cut by the background tool's 10-minute limit as passA2.json was written; rerun cleanly with the oracle's own script for O2/O3/O4. No code change."
   ],
   "next": [
-   "Run a second full pooled pass on final build 25a716ccc916 (keys, P, R, both drills, both seeds); verify with B6_AX11_VERDICTS.",
+   "Verification: O6 judged half with B6_AX11_VERDICTS on build 25a716ccc916; review the check 2 fixes and slice 6 passes.",
    "Rulings: bot day hearing (B-188/G12) and route R's 600 to 1,800 step window / 33 s stand."
   ],
   "files": [
-   "build/HANDOFF.json: slice 5 hand-off",
-   "lane/REPORT.md: check 2 answers, results on final build and earlier build, change by file, diff stat",
-   "build/DECISIONS.md: B-192, B-193",
-   "src/main.js: hook.wet lookWetRow fallback, B6 hook reads",
+   "build/HANDOFF.json: slice 6 hand-off",
+   "lane/REPORT.md: results twice per seed both builds, check 2 answers, change by file, diff stat",
+   "lane/tmpruns/passA2.json, rulesA2.json: pass 2 evidence on final build",
+   "lane/tmpruns/passB.json, passR.json: pass 1 evidence on final build",
+   "lane/tmpruns/passA.json: earlier build 7c7a99d5b29c pass",
+   "build/DECISIONS.md: B-186 to B-193",
+   "src/main.js: hook.wet lookWetRow fallback, B6 hook reads and light cue",
    "src/audio.js: steady step envelope and period-1024 step buffer",
-   "data/labs.json: step_sound attack_s/release_s",
-   "src/stealth.js: noiseReach mapped-surfaces comment",
-   "test/drivers/lab-stealth/*.mjs: standing tick 300, walking 120/5",
+   "src/stealth.js: sight and sound map, labBot, noiseReach comment",
+   "src/labs.js, data/labs.json: Stealth yard drills and values",
+   "test/drivers/lab-stealth/*.mjs: the two drill drivers (standing tick 300, walking 120/5)",
    "lane/b6_pass.mjs: pooled oracle pass runner (imports test/oracles/B6/b6lib.mjs)"
   ],
   "tests_ran": [
    {
     "test": "node build.mjs --out /home/claude/dist-SB6",
-    "result": "exit 0, final build 25a716ccc916 (8255 KB)"
+    "result": "final build 25a716ccc916 (8255 KB, built in slice 5; no source change since)"
    },
    {
-    "test": "harness/data_validator.py --data data",
-    "result": "0 failures in 292 files (0 of 9877 records without src)"
-   },
-   {
-    "test": "harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules",
-    "result": "0 in 122 simulation files"
-   },
-   {
-    "test": "harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules",
-    "result": "0 numbers over the record in 0 of 118 files"
-   },
-   {
-    "test": "node --check src/main.js src/audio.js src/stealth.js test/drivers/lab-stealth/*.mjs lane/b6_pass.mjs",
-    "result": "clean"
-   },
-   {
-    "test": "lane/b6_pass.mjs --keys-only final 25a716ccc916 both seeds (pass B)",
+    "test": "lane/b6_pass.mjs --keys-only final 25a716ccc916 both seeds (pass B, pass 1)",
     "result": "O1 keys PASS; O2-O5, O7 PASS both seeds; O6 machine PASS both (judged judge owed); O5 over 4.5 want 4.5 both (deck -14.0, wet -18.5); O7 195 lit 0 bad"
    },
    {
-    "test": "lane/b6_pass.mjs --routes-only final 25a716ccc916 both seeds (pass R)",
-    "result": "O1 PASS all 8 of 8 (both drills, both seeds, P and R) on final build 25a716ccc916"
+    "test": "lane/b6_pass.mjs --routes-only final 25a716ccc916 both seeds (pass R, pass 1)",
+    "result": "O1 PASS all 8 of 8 (both drills, both seeds, P and R)"
    },
    {
-    "test": "lane/b6_pass.mjs full 12 plays on 7c7a99d5b29c both seeds (pass A)",
-    "result": "O1 PASS all 12 (keys, P, R); O2/O3/O4 ENOENT golden rows; O5 5.7/4.4 dB; O6 machine PASS; O7 131/195 null"
+    "test": "lane/b6_pass.mjs full 12 plays final 25a716ccc916 both seeds (pass A2, pass 2)",
+    "result": "O1 PASS all 12 of 12; O5 PASS both seeds (over 4.5 want 4.5); O6 machine PASS both (judged judge owed); O7 PASS all four drill-seed starts (195 lit 0 bad)"
+   },
+   {
+    "test": "node test/oracles/B6/run.mjs /home/claude/dist-SB6 --only O2,O3,O4 --out lane/tmpruns/rulesA2.json (pass 2)",
+    "result": "exit 0; O2 PASS both seeds (reaches tie, reactions 16,745 and 16,557, mean 0.250 s, least 0.200 s, controls logged); O3 PASS both (decision line B-186); O4 PASS both"
+   },
+   {
+    "test": "harness/data_validator.py --data data; harness/determinism_lint.mjs; harness/numbers.mjs; node --check",
+    "result": "from slice 5 on the same tree: 0 failures in 292 files; 0 in 122 simulation files; 0 numbers over record in 0 of 118 files; clean"
+   },
+   {
+    "test": "python3 /home/claude/trusted/harness/handoff_check.py build/HANDOFF.json --step B6",
+    "result": "VALID: slice, B6, attempt 1"
    }
   ]
  }

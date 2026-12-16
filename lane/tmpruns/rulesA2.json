@@ -1,0 +1,982 @@
+{
+ "verdicts": [
+  {
+   "oracle": "B6-O2",
+   "pass": true,
+   "source": "B6 Finish \"over 2,000 runs a scene the careful bot is within 5 points of CS-12, or within 6.11.1's stated allowance where the simulator's bot had none (dark doorway 99.8%, unlit street 86.8%, under a lamp 18.7%, by day 6.4%, metal deck 25.2%)\"; 6.11.5 Test B; 6.11.1 (lab bots: reaction 0.25 s plus or minus 0.05; S: logged reaction times over 1,000 events, mean 0.2 to 0.3 s, none under 0.15 s, a control run with reaction 0 logged beside them; up to 10 points below where the simulator's bot had none); CS-12 Test B (approach from 12 m, careful play); SIM/results.json stealth_approach",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true,
+     "lines": [
+      "doorway_dark|wet_cobbles: bot's reaches sight 2.784/1.392 m, hearing 1.125 m at 3:00; the map's 2.784/1.392 m, 1.125 m",
+      "doorway_dark|wet_cobbles: out 99.0% of 2000 (figure 99.8%, gap -0.8 points, window -10 to +5)",
+      "doorway_dark|wet_cobbles control (reaction 0): out 100.0% of 500, logged",
+      "unlit_street|wet_cobbles: bot's reaches sight 4.5/2.25 m, hearing 1.125 m at 3:00; the map's 4.5/2.25 m, 1.125 m",
+      "unlit_street|wet_cobbles: out 85.0% of 2000 (figure 86.8%, gap -1.8 points, window -10 to +5)",
+      "unlit_street|wet_cobbles control (reaction 0): out 84.4% of 500, logged",
+      "lamp|wet_cobbles: bot's reaches sight 17.4/8.7 m, hearing 1.125 m at 3:00; the map's 17.4/8.7 m, 1.125 m",
+      "lamp|wet_cobbles: out 16.3% of 2000 (figure 18.7%, gap -2.4 points, window -10 to +5)",
+      "lamp|wet_cobbles control (reaction 0): out 18.2% of 500, logged",
+      "day|wet_cobbles: bot's reaches sight 24/12 m, hearing 0 m at 12:00; the map's 24/12 m, 0 m",
+      "day|wet_cobbles: out 6.9% of 2000 (figure 6.4%, gap 0.5 points, window -10 to +5)",
+      "day|wet_cobbles control (reaction 0): out 8.2% of 500, logged",
+      "unlit_street|metal_deck: bot's reaches sight 4.5/2.25 m, hearing 1.89 m at 3:00; the map's 4.5/2.25 m, 1.89 m",
+      "unlit_street|metal_deck: out 22.4% of 2000 (figure 25.2%, gap -2.8 points, window -10 to +5)",
+      "unlit_street|metal_deck control (reaction 0): out 19.6% of 500, logged",
+      "reaction times: 16745 events, mean 0.250 s, least 0.200 s (owed: 1,000 or more, mean 0.2 to 0.3 s, none under 0.15 s)"
+     ]
+    },
+    {
+     "seed": 20261207,
+     "pass": true,
+     "lines": [
+      "doorway_dark|wet_cobbles: bot's reaches sight 2.784/1.392 m, hearing 1.125 m at 3:00; the map's 2.784/1.392 m, 1.125 m",
+      "doorway_dark|wet_cobbles: out 99.6% of 2000 (figure 99.8%, gap -0.2 points, window -10 to +5)",
+      "doorway_dark|wet_cobbles control (reaction 0): out 100.0% of 500, logged",
+      "unlit_street|wet_cobbles: bot's reaches sight 4.5/2.25 m, hearing 1.125 m at 3:00; the map's 4.5/2.25 m, 1.125 m",
+      "unlit_street|wet_cobbles: out 85.3% of 2000 (figure 86.8%, gap -1.5 points, window -10 to +5)",
+      "unlit_street|wet_cobbles control (reaction 0): out 86.2% of 500, logged",
+      "lamp|wet_cobbles: bot's reaches sight 17.4/8.7 m, hearing 1.125 m at 3:00; the map's 17.4/8.7 m, 1.125 m",
+      "lamp|wet_cobbles: out 16.3% of 2000 (figure 18.7%, gap -2.4 points, window -10 to +5)",
+      "lamp|wet_cobbles control (reaction 0): out 17.0% of 500, logged",
+      "day|wet_cobbles: bot's reaches sight 24/12 m, hearing 0 m at 12:00; the map's 24/12 m, 0 m",
+      "day|wet_cobbles: out 6.0% of 2000 (figure 6.4%, gap -0.4 points, window -10 to +5)",
+      "day|wet_cobbles control (reaction 0): out 7.2% of 500, logged",
+      "unlit_street|metal_deck: bot's reaches sight 4.5/2.25 m, hearing 1.89 m at 3:00; the map's 4.5/2.25 m, 1.89 m",
+      "unlit_street|metal_deck: out 23.7% of 2000 (figure 25.2%, gap -1.5 points, window -10 to +5)",
+      "unlit_street|metal_deck control (reaction 0): out 22.8% of 500, logged",
+      "reaction times: 16557 events, mean 0.250 s, least 0.200 s (owed: 1,000 or more, mean 0.2 to 0.3 s, none under 0.15 s)"
+     ]
+    }
+   ]
+  },
+  {
+   "oracle": "B6-O3",
+   "pass": true,
+   "source": "B6 Reads \"Perception.h, Perception.cpp, Sighting.h and ue-probe/perception-golden/ (the town code's own sight and hearing rules and golden rows ...: the lab follows them, or a decision line says why not)\"; EARLIER-WORK.json TOWN-PERCEPTION; 2.2.3 Standard and Test S (\"figures at 8, 18, 35 m\"; shape 35, mark 18, face 8, recognised 25 m only if they know him); B6 Records \"the sight and sound map (G12)\"",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true,
+     "lines": [
+      "no LEDGER.perception; decision line found: B-186 | 2026-12-16 09:52 | B6 | B6 Reads (Perception.h, Perception.cpp, Sighting.h, perception-golden); TOWN-PERCEPTION; 1.4.2; CS-12; 6.11.5 Test B; test/oracles/B6/b6lib.mjs judgeTownCode and judgeS",
+      "2.2.3 figures: not readable without LEDGER.perception (judged by the decision line's audit at green)"
+     ]
+    },
+    {
+     "seed": 20261207,
+     "pass": true,
+     "lines": [
+      "no LEDGER.perception; decision line found: B-186 | 2026-12-16 09:52 | B6 | B6 Reads (Perception.h, Perception.cpp, Sighting.h, perception-golden); TOWN-PERCEPTION; 1.4.2; CS-12; 6.11.5 Test B; test/oracles/B6/b6lib.mjs judgeTownCode and judgeS",
+      "2.2.3 figures: not readable without LEDGER.perception (judged by the decision line's audit at green)"
+     ]
+    }
+   ]
+  },
+  {
+   "oracle": "B6-O4",
+   "pass": true,
+   "source": "1.4.3 How it works and Standard (\"a walking footstep at night about 3.6 m on dry flags, a quarter more on wet cobbles, 1.7 times on gravel, about twice on a metal deck ... rain halves it ... crouched or slow walking halves it\"; S: reach by surface matches the table); 2.2.4 Standard (\"Footstep at 3 am about 3.6 m\"; \"at noon nothing\"); CS-12 Noise; G12",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true,
+     "lines": [
+      "ok: walking footstep at 03:00 on dry flags about 3.6 m (3.6)",
+      "ok: wet cobbles a quarter more (x1.25) (1.25)",
+      "ok: gravel 1.7 times (1.7)",
+      "ok: a metal deck about twice (1.8 to 2.2) (2.1)",
+      "ok: crouched halves it (0.5)",
+      "ok: slow walking halves it (0.5)",
+      "ok: rain halves it (0.5)",
+      "ok: at noon nothing (0)"
+     ]
+    },
+    {
+     "seed": 20261207,
+     "pass": true,
+     "lines": [
+      "ok: walking footstep at 03:00 on dry flags about 3.6 m (3.6)",
+      "ok: wet cobbles a quarter more (x1.25) (1.25)",
+      "ok: gravel 1.7 times (1.7)",
+      "ok: a metal deck about twice (1.8 to 2.2) (2.1)",
+      "ok: crouched halves it (0.5)",
+      "ok: slow walking halves it (0.5)",
+      "ok: rain halves it (0.5)",
+      "ok: at noon nothing (0)"
+     ]
+    }
+   ]
+  }
+ ],
+ "records": {
+  "drills": [],
+  "rules": [
+   {
+    "seed": 1990,
+    "driver": true,
+    "launched": true,
+    "golden": {
+     "missing": true
+    },
+    "reach": {
+     "dry": 3.6,
+     "wet": 4.5,
+     "gravel": 6.12,
+     "metal": 7.5600000000000005,
+     "crouch": 1.8,
+     "slow": 1.8,
+     "rain": 1.8,
+     "noon": 0
+    },
+    "sight": {
+     "1|upright|moving": 24,
+     "1|upright|still": 12,
+     "1|crouch|moving": 24,
+     "1|crouch|still": 12,
+     "0.7|upright|moving": 17.4,
+     "0.7|upright|still": 8.7,
+     "0.7|crouch|moving": 17.4,
+     "0.7|crouch|still": 8.7,
+     "0.25|upright|moving": 7.5,
+     "0.25|upright|still": 3.75,
+     "0.25|crouch|moving": 4.5,
+     "0.25|crouch|still": 2.25,
+     "0.12|upright|moving": 4.64,
+     "0.12|upright|still": 2.32,
+     "0.12|crouch|moving": 2.784,
+     "0.12|crouch|still": 1.392
+    },
+    "hearFor": {
+     "wet_cobbles|walk|0": 2.25,
+     "wet_cobbles|walk|1": 2.25,
+     "wet_cobbles|walk|2": 2.25,
+     "wet_cobbles|walk|3": 2.25,
+     "wet_cobbles|walk|4": 2.25,
+     "wet_cobbles|walk|5": 2.25,
+     "wet_cobbles|walk|6": 2.25,
+     "wet_cobbles|walk|7": 2.25,
+     "wet_cobbles|walk|8": 2.25,
+     "wet_cobbles|walk|9": 2.25,
+     "wet_cobbles|walk|10": 2.25,
+     "wet_cobbles|walk|11": 0,
+     "wet_cobbles|walk|12": 0,
+     "wet_cobbles|walk|13": 0,
+     "wet_cobbles|walk|14": 2.25,
+     "wet_cobbles|walk|15": 2.25,
+     "wet_cobbles|walk|16": 2.25,
+     "wet_cobbles|walk|17": 2.25,
+     "wet_cobbles|walk|18": 2.25,
+     "wet_cobbles|walk|19": 2.25,
+     "wet_cobbles|walk|20": 2.25,
+     "wet_cobbles|walk|21": 2.25,
+     "wet_cobbles|walk|22": 2.25,
+     "wet_cobbles|walk|23": 2.25,
+     "wet_cobbles|slow_walk|0": 1.125,
+     "wet_cobbles|slow_walk|1": 1.125,
+     "wet_cobbles|slow_walk|2": 1.125,
+     "wet_cobbles|slow_walk|3": 1.125,
+     "wet_cobbles|slow_walk|4": 1.125,
+     "wet_cobbles|slow_walk|5": 1.125,
+     "wet_cobbles|slow_walk|6": 1.125,
+     "wet_cobbles|slow_walk|7": 1.125,
+     "wet_cobbles|slow_walk|8": 1.125,
+     "wet_cobbles|slow_walk|9": 1.125,
+     "wet_cobbles|slow_walk|10": 1.125,
+     "wet_cobbles|slow_walk|11": 0,
+     "wet_cobbles|slow_walk|12": 0,
+     "wet_cobbles|slow_walk|13": 0,
+     "wet_cobbles|slow_walk|14": 1.125,
+     "wet_cobbles|slow_walk|15": 1.125,
+     "wet_cobbles|slow_walk|16": 1.125,
+     "wet_cobbles|slow_walk|17": 1.125,
+     "wet_cobbles|slow_walk|18": 1.125,
+     "wet_cobbles|slow_walk|19": 1.125,
+     "wet_cobbles|slow_walk|20": 1.125,
+     "wet_cobbles|slow_walk|21": 1.125,
+     "wet_cobbles|slow_walk|22": 1.125,
+     "wet_cobbles|slow_walk|23": 1.125,
+     "metal_deck|walk|0": 3.7800000000000002,
+     "metal_deck|walk|1": 3.7800000000000002,
+     "metal_deck|walk|2": 3.7800000000000002,
+     "metal_deck|walk|3": 3.7800000000000002,
+     "metal_deck|walk|4": 3.7800000000000002,
+     "metal_deck|walk|5": 3.7800000000000002,
+     "metal_deck|walk|6": 3.7800000000000002,
+     "metal_deck|walk|7": 3.7800000000000002,
+     "metal_deck|walk|8": 3.7800000000000002,
+     "metal_deck|walk|9": 3.7800000000000002,
+     "metal_deck|walk|10": 3.7800000000000002,
+     "metal_deck|walk|11": 0,
+     "metal_deck|walk|12": 0,
+     "metal_deck|walk|13": 0,
+     "metal_deck|walk|14": 3.7800000000000002,
+     "metal_deck|walk|15": 3.7800000000000002,
+     "metal_deck|walk|16": 3.7800000000000002,
+     "metal_deck|walk|17": 3.7800000000000002,
+     "metal_deck|walk|18": 3.7800000000000002,
+     "metal_deck|walk|19": 3.7800000000000002,
+     "metal_deck|walk|20": 3.7800000000000002,
+     "metal_deck|walk|21": 3.7800000000000002,
+     "metal_deck|walk|22": 3.7800000000000002,
+     "metal_deck|walk|23": 3.7800000000000002,
+     "metal_deck|slow_walk|0": 1.8900000000000001,
+     "metal_deck|slow_walk|1": 1.8900000000000001,
+     "metal_deck|slow_walk|2": 1.8900000000000001,
+     "metal_deck|slow_walk|3": 1.8900000000000001,
+     "metal_deck|slow_walk|4": 1.8900000000000001,
+     "metal_deck|slow_walk|5": 1.8900000000000001,
+     "metal_deck|slow_walk|6": 1.8900000000000001,
+     "metal_deck|slow_walk|7": 1.8900000000000001,
+     "metal_deck|slow_walk|8": 1.8900000000000001,
+     "metal_deck|slow_walk|9": 1.8900000000000001,
+     "metal_deck|slow_walk|10": 1.8900000000000001,
+     "metal_deck|slow_walk|11": 0,
+     "metal_deck|slow_walk|12": 0,
+     "metal_deck|slow_walk|13": 0,
+     "metal_deck|slow_walk|14": 1.8900000000000001,
+     "metal_deck|slow_walk|15": 1.8900000000000001,
+     "metal_deck|slow_walk|16": 1.8900000000000001,
+     "metal_deck|slow_walk|17": 1.8900000000000001,
+     "metal_deck|slow_walk|18": 1.8900000000000001,
+     "metal_deck|slow_walk|19": 1.8900000000000001,
+     "metal_deck|slow_walk|20": 1.8900000000000001,
+     "metal_deck|slow_walk|21": 1.8900000000000001,
+     "metal_deck|slow_walk|22": 1.8900000000000001,
+     "metal_deck|slow_walk|23": 1.8900000000000001
+    },
+    "portReach": null,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "driver": true,
+    "launched": true,
+    "golden": {
+     "missing": true
+    },
+    "reach": {
+     "dry": 3.6,
+     "wet": 4.5,
+     "gravel": 6.12,
+     "metal": 7.5600000000000005,
+     "crouch": 1.8,
+     "slow": 1.8,
+     "rain": 1.8,
+     "noon": 0
+    },
+    "sight": {
+     "1|upright|moving": 24,
+     "1|upright|still": 12,
+     "1|crouch|moving": 24,
+     "1|crouch|still": 12,
+     "0.7|upright|moving": 17.4,
+     "0.7|upright|still": 8.7,
+     "0.7|crouch|moving": 17.4,
+     "0.7|crouch|still": 8.7,
+     "0.25|upright|moving": 7.5,
+     "0.25|upright|still": 3.75,
+     "0.25|crouch|moving": 4.5,
+     "0.25|crouch|still": 2.25,
+     "0.12|upright|moving": 4.64,
+     "0.12|upright|still": 2.32,
+     "0.12|crouch|moving": 2.784,
+     "0.12|crouch|still": 1.392
+    },
+    "hearFor": {
+     "wet_cobbles|walk|0": 2.25,
+     "wet_cobbles|walk|1": 2.25,
+     "wet_cobbles|walk|2": 2.25,
+     "wet_cobbles|walk|3": 2.25,
+     "wet_cobbles|walk|4": 2.25,
+     "wet_cobbles|walk|5": 2.25,
+     "wet_cobbles|walk|6": 2.25,
+     "wet_cobbles|walk|7": 2.25,
+     "wet_cobbles|walk|8": 2.25,
+     "wet_cobbles|walk|9": 2.25,
+     "wet_cobbles|walk|10": 2.25,
+     "wet_cobbles|walk|11": 0,
+     "wet_cobbles|walk|12": 0,
+     "wet_cobbles|walk|13": 0,
+     "wet_cobbles|walk|14": 2.25,
+     "wet_cobbles|walk|15": 2.25,
+     "wet_cobbles|walk|16": 2.25,
+     "wet_cobbles|walk|17": 2.25,
+     "wet_cobbles|walk|18": 2.25,
+     "wet_cobbles|walk|19": 2.25,
+     "wet_cobbles|walk|20": 2.25,
+     "wet_cobbles|walk|21": 2.25,
+     "wet_cobbles|walk|22": 2.25,
+     "wet_cobbles|walk|23": 2.25,
+     "wet_cobbles|slow_walk|0": 1.125,
+     "wet_cobbles|slow_walk|1": 1.125,
+     "wet_cobbles|slow_walk|2": 1.125,
+     "wet_cobbles|slow_walk|3": 1.125,
+     "wet_cobbles|slow_walk|4": 1.125,
+     "wet_cobbles|slow_walk|5": 1.125,
+     "wet_cobbles|slow_walk|6": 1.125,
+     "wet_cobbles|slow_walk|7": 1.125,
+     "wet_cobbles|slow_walk|8": 1.125,
+     "wet_cobbles|slow_walk|9": 1.125,
+     "wet_cobbles|slow_walk|10": 1.125,
+     "wet_cobbles|slow_walk|11": 0,
+     "wet_cobbles|slow_walk|12": 0,
+     "wet_cobbles|slow_walk|13": 0,
+     "wet_cobbles|slow_walk|14": 1.125,
+     "wet_cobbles|slow_walk|15": 1.125,
+     "wet_cobbles|slow_walk|16": 1.125,
+     "wet_cobbles|slow_walk|17": 1.125,
+     "wet_cobbles|slow_walk|18": 1.125,
+     "wet_cobbles|slow_walk|19": 1.125,
+     "wet_cobbles|slow_walk|20": 1.125,
+     "wet_cobbles|slow_walk|21": 1.125,
+     "wet_cobbles|slow_walk|22": 1.125,
+     "wet_cobbles|slow_walk|23": 1.125,
+     "metal_deck|walk|0": 3.7800000000000002,
+     "metal_deck|walk|1": 3.7800000000000002,
+     "metal_deck|walk|2": 3.7800000000000002,
+     "metal_deck|walk|3": 3.7800000000000002,
+     "metal_deck|walk|4": 3.7800000000000002,
+     "metal_deck|walk|5": 3.7800000000000002,
+     "metal_deck|walk|6": 3.7800000000000002,
+     "metal_deck|walk|7": 3.7800000000000002,
+     "metal_deck|walk|8": 3.7800000000000002,
+     "metal_deck|walk|9": 3.7800000000000002,
+     "metal_deck|walk|10": 3.7800000000000002,
+     "metal_deck|walk|11": 0,
+     "metal_deck|walk|12": 0,
+     "metal_deck|walk|13": 0,
+     "metal_deck|walk|14": 3.7800000000000002,
+     "metal_deck|walk|15": 3.7800000000000002,
+     "metal_deck|walk|16": 3.7800000000000002,
+     "metal_deck|walk|17": 3.7800000000000002,
+     "metal_deck|walk|18": 3.7800000000000002,
+     "metal_deck|walk|19": 3.7800000000000002,
+     "metal_deck|walk|20": 3.7800000000000002,
+     "metal_deck|walk|21": 3.7800000000000002,
+     "metal_deck|walk|22": 3.7800000000000002,
+     "metal_deck|walk|23": 3.7800000000000002,
+     "metal_deck|slow_walk|0": 1.8900000000000001,
+     "metal_deck|slow_walk|1": 1.8900000000000001,
+     "metal_deck|slow_walk|2": 1.8900000000000001,
+     "metal_deck|slow_walk|3": 1.8900000000000001,
+     "metal_deck|slow_walk|4": 1.8900000000000001,
+     "metal_deck|slow_walk|5": 1.8900000000000001,
+     "metal_deck|slow_walk|6": 1.8900000000000001,
+     "metal_deck|slow_walk|7": 1.8900000000000001,
+     "metal_deck|slow_walk|8": 1.8900000000000001,
+     "metal_deck|slow_walk|9": 1.8900000000000001,
+     "metal_deck|slow_walk|10": 1.8900000000000001,
+     "metal_deck|slow_walk|11": 0,
+     "metal_deck|slow_walk|12": 0,
+     "metal_deck|slow_walk|13": 0,
+     "metal_deck|slow_walk|14": 1.8900000000000001,
+     "metal_deck|slow_walk|15": 1.8900000000000001,
+     "metal_deck|slow_walk|16": 1.8900000000000001,
+     "metal_deck|slow_walk|17": 1.8900000000000001,
+     "metal_deck|slow_walk|18": 1.8900000000000001,
+     "metal_deck|slow_walk|19": 1.8900000000000001,
+     "metal_deck|slow_walk|20": 1.8900000000000001,
+     "metal_deck|slow_walk|21": 1.8900000000000001,
+     "metal_deck|slow_walk|22": 1.8900000000000001,
+     "metal_deck|slow_walk|23": 1.8900000000000001
+    },
+    "portReach": null,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   }
+  ],
+  "bot": [
+   {
+    "seed": 1990,
+    "driver": true,
+    "scenes": {
+     "doorway_dark|wet_cobbles": {
+      "runs": 2000,
+      "endings": {
+       "out": 1980,
+       "held_back": 20
+      },
+      "steps": 2236600,
+      "reactions": {
+       "count": 3361,
+       "mean_s": 0.2506,
+       "min_s": 0.2,
+       "max_s": 0.3,
+       "source": "6.11.1 first values: 0.25 s plus or minus 0.05 s a glance event, drawn from the seed"
+      },
+      "reaches": {
+       "sight_moving_m": 2.784,
+       "sight_still_m": 1.392,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      },
+      "ms": 186,
+      "again": {
+       "a": {
+        "out": 199,
+        "held_back": 1
+       },
+       "b": {
+        "out": 199,
+        "held_back": 1
+       }
+      }
+     },
+     "unlit_street|wet_cobbles": {
+      "runs": 2000,
+      "endings": {
+       "out": 1700,
+       "held_back": 300
+      },
+      "steps": 2686844,
+      "reactions": {
+       "count": 4166,
+       "mean_s": 0.2499,
+       "min_s": 0.2,
+       "max_s": 0.3,
+       "source": "6.11.1 first values: 0.25 s plus or minus 0.05 s a glance event, drawn from the seed"
+      },
+      "reaches": {
+       "sight_moving_m": 4.5,
+       "sight_still_m": 2.25,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      },
+      "ms": 120,
+      "again": {
+       "a": {
+        "out": 164,
+        "held_back": 36
+       },
+       "b": {
+        "out": 164,
+        "held_back": 36
+       }
+      }
+     },
+     "lamp|wet_cobbles": {
+      "runs": 2000,
+      "endings": {
+       "held_back": 1122,
+       "spotted": 552,
+       "out": 326
+      },
+      "steps": 3359549,
+      "reactions": {
+       "count": 4228,
+       "mean_s": 0.2504,
+       "min_s": 0.2,
+       "max_s": 0.3,
+       "source": "6.11.1 first values: 0.25 s plus or minus 0.05 s a glance event, drawn from the seed"
+      },
+      "reaches": {
+       "sight_moving_m": 17.4,
+       "sight_still_m": 8.7,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      },
+      "ms": 130,
+      "again": {
+       "a": {
+        "held_back": 119,
+        "spotted": 47,
+        "out": 34
+       },
+       "b": {
+        "held_back": 119,
+        "spotted": 47,
+        "out": 34
+       }
+      }
+     },
+     "day|wet_cobbles": {
+      "runs": 2000,
+      "endings": {
+       "spotted": 1863,
+       "out": 137
+      },
+      "steps": 613947,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 24,
+       "sight_still_m": 12,
+       "hear_m": 0,
+       "gait": "slow_walk",
+       "hour": 12
+      },
+      "ms": 36,
+      "again": {
+       "a": {
+        "spotted": 180,
+        "out": 20
+       },
+       "b": {
+        "spotted": 180,
+        "out": 20
+       }
+      }
+     },
+     "unlit_street|metal_deck": {
+      "runs": 2000,
+      "endings": {
+       "heard_turned": 1144,
+       "held_back": 409,
+       "out": 447
+      },
+      "steps": 3218463,
+      "reactions": {
+       "count": 4990,
+       "mean_s": 0.2505,
+       "min_s": 0.2,
+       "max_s": 0.3,
+       "source": "6.11.1 first values: 0.25 s plus or minus 0.05 s a glance event, drawn from the seed"
+      },
+      "reaches": {
+       "sight_moving_m": 4.5,
+       "sight_still_m": 2.25,
+       "hear_m": 1.8900000000000001,
+       "gait": "slow_walk",
+       "hour": 3
+      },
+      "ms": 359,
+      "again": {
+       "a": {
+        "heard_turned": 124,
+        "held_back": 45,
+        "out": 31
+       },
+       "b": {
+        "heard_turned": 124,
+        "held_back": 45,
+        "out": 31
+       }
+      }
+     }
+    },
+    "control": {
+     "doorway_dark|wet_cobbles": {
+      "runs": 500,
+      "endings": {
+       "out": 500
+      },
+      "steps": 539273,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 2.784,
+       "sight_still_m": 1.392,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      }
+     },
+     "unlit_street|wet_cobbles": {
+      "runs": 500,
+      "endings": {
+       "out": 422,
+       "held_back": 78
+      },
+      "steps": 653889,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 4.5,
+       "sight_still_m": 2.25,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      }
+     },
+     "lamp|wet_cobbles": {
+      "runs": 500,
+      "endings": {
+       "held_back": 264,
+       "spotted": 145,
+       "out": 91
+      },
+      "steps": 791148,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 17.4,
+       "sight_still_m": 8.7,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      }
+     },
+     "day|wet_cobbles": {
+      "runs": 500,
+      "endings": {
+       "spotted": 459,
+       "out": 41
+      },
+      "steps": 153288,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 24,
+       "sight_still_m": 12,
+       "hear_m": 0,
+       "gait": "slow_walk",
+       "hour": 12
+      }
+     },
+     "unlit_street|metal_deck": {
+      "runs": 500,
+      "endings": {
+       "heard_turned": 307,
+       "held_back": 95,
+       "out": 98
+      },
+      "steps": 768673,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 4.5,
+       "sight_still_m": 2.25,
+       "hear_m": 1.8900000000000001,
+       "gait": "slow_walk",
+       "hour": 3
+      }
+     }
+    },
+    "launched": true,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   {
+    "seed": 20261207,
+    "driver": true,
+    "scenes": {
+     "doorway_dark|wet_cobbles": {
+      "runs": 2000,
+      "endings": {
+       "out": 1992,
+       "held_back": 8
+      },
+      "steps": 2219024,
+      "reactions": {
+       "count": 3371,
+       "mean_s": 0.2492,
+       "min_s": 0.2,
+       "max_s": 0.3,
+       "source": "6.11.1 first values: 0.25 s plus or minus 0.05 s a glance event, drawn from the seed"
+      },
+      "reaches": {
+       "sight_moving_m": 2.784,
+       "sight_still_m": 1.392,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      },
+      "ms": 196,
+      "again": {
+       "a": {
+        "out": 200
+       },
+       "b": {
+        "out": 200
+       }
+      }
+     },
+     "unlit_street|wet_cobbles": {
+      "runs": 2000,
+      "endings": {
+       "out": 1705,
+       "held_back": 295
+      },
+      "steps": 2651275,
+      "reactions": {
+       "count": 4091,
+       "mean_s": 0.2499,
+       "min_s": 0.2,
+       "max_s": 0.3,
+       "source": "6.11.1 first values: 0.25 s plus or minus 0.05 s a glance event, drawn from the seed"
+      },
+      "reaches": {
+       "sight_moving_m": 4.5,
+       "sight_still_m": 2.25,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      },
+      "ms": 114,
+      "again": {
+       "a": {
+        "out": 174,
+        "held_back": 26
+       },
+       "b": {
+        "out": 174,
+        "held_back": 26
+       }
+      }
+     },
+     "lamp|wet_cobbles": {
+      "runs": 2000,
+      "endings": {
+       "held_back": 1091,
+       "out": 325,
+       "spotted": 584
+      },
+      "steps": 3214520,
+      "reactions": {
+       "count": 4197,
+       "mean_s": 0.2503,
+       "min_s": 0.2,
+       "max_s": 0.3,
+       "source": "6.11.1 first values: 0.25 s plus or minus 0.05 s a glance event, drawn from the seed"
+      },
+      "reaches": {
+       "sight_moving_m": 17.4,
+       "sight_still_m": 8.7,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      },
+      "ms": 124,
+      "again": {
+       "a": {
+        "held_back": 110,
+        "out": 35,
+        "spotted": 55
+       },
+       "b": {
+        "held_back": 110,
+        "out": 35,
+        "spotted": 55
+       }
+      }
+     },
+     "day|wet_cobbles": {
+      "runs": 2000,
+      "endings": {
+       "spotted": 1880,
+       "out": 120
+      },
+      "steps": 595700,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 24,
+       "sight_still_m": 12,
+       "hear_m": 0,
+       "gait": "slow_walk",
+       "hour": 12
+      },
+      "ms": 22,
+      "again": {
+       "a": {
+        "spotted": 186,
+        "out": 14
+       },
+       "b": {
+        "spotted": 186,
+        "out": 14
+       }
+      }
+     },
+     "unlit_street|metal_deck": {
+      "runs": 2000,
+      "endings": {
+       "heard_turned": 1134,
+       "held_back": 392,
+       "out": 474
+      },
+      "steps": 3200802,
+      "reactions": {
+       "count": 4898,
+       "mean_s": 0.2496,
+       "min_s": 0.2,
+       "max_s": 0.3,
+       "source": "6.11.1 first values: 0.25 s plus or minus 0.05 s a glance event, drawn from the seed"
+      },
+      "reaches": {
+       "sight_moving_m": 4.5,
+       "sight_still_m": 2.25,
+       "hear_m": 1.8900000000000001,
+       "gait": "slow_walk",
+       "hour": 3
+      },
+      "ms": 357,
+      "again": {
+       "a": {
+        "heard_turned": 119,
+        "held_back": 45,
+        "out": 36
+       },
+       "b": {
+        "heard_turned": 119,
+        "held_back": 45,
+        "out": 36
+       }
+      }
+     }
+    },
+    "control": {
+     "doorway_dark|wet_cobbles": {
+      "runs": 500,
+      "endings": {
+       "out": 500
+      },
+      "steps": 547866,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 2.784,
+       "sight_still_m": 1.392,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      }
+     },
+     "unlit_street|wet_cobbles": {
+      "runs": 500,
+      "endings": {
+       "out": 431,
+       "held_back": 69
+      },
+      "steps": 636113,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 4.5,
+       "sight_still_m": 2.25,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      }
+     },
+     "lamp|wet_cobbles": {
+      "runs": 500,
+      "endings": {
+       "held_back": 262,
+       "out": 85,
+       "spotted": 153
+      },
+      "steps": 755199,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 17.4,
+       "sight_still_m": 8.7,
+       "hear_m": 1.125,
+       "gait": "slow_walk",
+       "hour": 3
+      }
+     },
+     "day|wet_cobbles": {
+      "runs": 500,
+      "endings": {
+       "spotted": 464,
+       "out": 36
+      },
+      "steps": 158514,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 24,
+       "sight_still_m": 12,
+       "hear_m": 0,
+       "gait": "slow_walk",
+       "hour": 12
+      }
+     },
+     "unlit_street|metal_deck": {
+      "runs": 500,
+      "endings": {
+       "heard_turned": 291,
+       "held_back": 95,
+       "out": 114
+      },
+      "steps": 771054,
+      "reactions": {
+       "count": 0,
+       "mean_s": 0,
+       "min_s": 0,
+       "max_s": 0,
+       "source": "6.11.1 first values: reaction 0 (control run)"
+      },
+      "reaches": {
+       "sight_moving_m": 4.5,
+       "sight_still_m": 2.25,
+       "hear_m": 1.8900000000000001,
+       "gait": "slow_walk",
+       "hour": 3
+      }
+     }
+    },
+    "launched": true,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   }
+  ]
+ }
+}

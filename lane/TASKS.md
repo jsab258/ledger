@@ -1,8 +1,7 @@
-# SB6 slice 5 tasks (fix round 2 on Claude's check 2)
+# SB6 slice 6 tasks (finish the done line)
 
-1. MUST 4: restore base wetRow line, test O7; O7 failed 131 of 195 null on 7c7a (report shows O7 cannot run on base), so keep lookWetRow fallback (no invented constant); O7 PASS final build 195 drawn 0 bad. CHECK: pass
-2. MUST 2: steady step envelope and dedicated 1024-sample periodic harmonic buffer; O5 PASS both seeds over 4.5 want 4.5 (deck -14.0, wet -18.5). CHECK: pass
-3. NOTE 7 noiseReach comment; NOTE 5 O3 worded decision-line only; NOTE 6/8 ruling requests in next_action; NOTE 9 model schema enum confirmed; B-192, B-193 appended. CHECK: pass
-4. Build final 25a716ccc916; node --check; data_validator 0/292; determinism_lint 0/122; numbers 0/118. CHECK: pass
-5. Full pass A on 7c7a (12 plays): O1 PASS all 12; O2-O4 ENOENT golden rows (materialised); O5/O7 faults fixed. Final build pass B keys both seeds: O1 keys, O2, O3, O4, O5, O6 machine, O7 PASS. Final build pass R routes P/R both seeds: pass 8 of 8
-6. Rewrite build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md; handoff_check; commit. CHECK: done
+1. Restore test/oracles/B6 from production/lane/openings/B6 and ue-probe/perception-golden from origin/lane-2026-11 (untracked test inputs). CHECK: pass
+2. Run full pooled pass A2 on final build 25a716ccc916, both seeds, pool 4 (lane/b6_pass.mjs: 12 plays keys/P/R, rules, bots); store lane/tmpruns/passA2.json. CHECK: pass on O1 (12 of 12), O5, O6 machine, O7; O2 bot read cut by the background tool's 10-minute limit
+3. Clean second run of O2, O3, O4 on final build via the oracle's own run.mjs --only O2,O3,O4; store lane/tmpruns/rulesA2.json. CHECK: pass, exit 0, all three PASS both seeds
+4. Write lane/REPORT.md: every B6 test twice on both seeds on the final build, change by file, git diff --stat lane-base/look-b1...HEAD. CHECK: pass
+5. Write build/HANDOFF.json (slice 6) and lane/HANDOFF.md (done); run handoff_check; commit. CHECK: handoff_check VALID, commit
