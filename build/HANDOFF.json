@@ -2,55 +2,66 @@
  "kind": "slice",
  "step": "C6",
  "attempt": 3,
- "slice": 6,
- "run": "lane-20261216-1135",
+ "slice": 7,
+ "run": "lane-20261216-1345",
  "model": "DeepSeek V4.1 Flash (deepseek-flash)",
- "written": "2026-12-16T12:34",
+ "written": "2026-12-16T14:15",
  "status": "continue",
  "what_changed": [
-  "Tried and reverted bright-spell contrast levers: spell sun gain (2.5, 1.8, 1.5), grade contrast 1.15 in a spell, sky gain 1.35, sky light share 1.8 and 2.05. All broke C6-O3 at Mickey's front (0.724 to 0.729) or brightened the frames without raising contrast; src/render/effects.js and data/look.json restored to slice 5's state (build a534fcc4d8b9).",
-  "New probes test/builder/SC6/probe2.mjs (shadow map state and sun) and probe3.mjs (ground heights): the spell sun is the real 15:50 afternoon sun (bearing 227.7, elevation 16.7), the landing deck is at mirror level 0, the masked shade at Mickey's front is wet ground mirroring sky (spell_sky_gain-driven, not hemisphere-light-driven).",
-  "Official C6 tests rerun on final build a534fcc4d8b9 both seeds: O1, O2, O3, O5 PASS; O7 no-render PASS both seeds; data validator 0 failures.",
-  "build/DECISIONS.md B-190 appended; lane/REPORT.md, lane/HANDOFF.md, lane/TASKS.md updated."
+  "Wet ground now reads the street mirror by its own point set on the mirror plane through the mirrored camera's view-projection (new shared uniform uReflVP, set in effects.js renderReflection; grime.js GROUND_REFL), F01's own method, and the height fade lvl stands at 1 for ground: the hill's flags and road at Mickey's front, which gave back no reflection at all, now reflect the street and sky (visible sheen and reflected fronts on the road in mickeys_front-grey and mickeys_front-bright).",
+  "The high-quality mirror picture is drawn at full size (effects.js QUAL.high refl 0.5 to 1) and the rain film reads it at mirror level 0.35 instead of 1.2 (data/look.json look.rain_film), so film reflections of railings, lamps and walls stay sharp.",
+  "Official C6-O3 on final build a9810f23626d, both seeds (lane/o3-new.json): landing 1.294 and 1.293, Quay Street from the quay 0.875, Mickey's front 0.821 (slice 6: 1.291, 0.861, 0.801); pass with wider margins. Official C6-O1, O2, O5 pass both seeds; C6-O7 no-render passes both seeds (lane/o125-new.json); data validator 0 failures.",
+  "Trials reverted: qSky dome reflection added to ground under every surface (landing-grey std 38.7 to 36.8, no visible gain); wet-ground specular boost gDamp (flags unchanged); spell exposure 1.46 with sky gain 1.40 (bright frames brighter, std unchanged: landing 135.9 and 46.2); spell sun gain and grade contrast in slice 6 already reverted.",
+  "Five views retaken on final build a9810f23626d (1600 by 900 JPEG): landing-grey 103.6 / 38.3 (F01 101.7 / 45.7), landing-bright 132.2 / 46.4 (F01 108.2 / 52.9), landing-rain 104.0 / 36.2, mickeys_front-grey 98.9 / 44.7 (F01 85.1 / 43.6), mickeys_front-bright 101.2 / 42.0 (F01 86.5 / 58.2)."
  ],
  "files_touched": [
-  "test/builder/SC6/probe2.mjs",
-  "test/builder/SC6/probe3.mjs",
+  "src/render/grime.js",
+  "src/render/effects.js",
+  "src/render/core.js",
+  "data/look.json",
   "build/DECISIONS.md",
   "build/HANDOFF.json",
+  "test/builder/SC6/game-landing-grey.jpg",
+  "test/builder/SC6/game-landing-bright.jpg",
+  "test/builder/SC6/game-landing-rain.jpg",
+  "test/builder/SC6/game-mickeys_front-grey.jpg",
+  "test/builder/SC6/game-mickeys_front-bright.jpg",
   "lane/TASKS.md",
   "lane/REPORT.md",
-  "lane/HANDOFF.md"
+  "lane/HANDOFF.md",
+  "lane/o3-new.json",
+  "lane/o125-new.json"
  ],
  "failing_oracles": [
   {
    "oracle": "The five views beside F01",
-   "last_error": "bright frames remain brighter and flatter than F01 (landing-bright mean 134.7, std 46.9 against 108.2, 52.9; mickeys_front-bright 110.1, 44.4 against 86.5, 58.2, measured on a trial build; reverted frames are slice 5's 130.6, 47.3 and 102.1, 42.4); the bright spell's real afternoon sun (bearing 227.7, elevation 16.7) casts its shadows away from the eye at the two stands against F01's fixed morning sun (140, 20); grey and rain frames keep slice 5's values (landing-grey 103.2, 38.7 against 101.7, 45.7; landing-rain 103.4, 36.8; mickeys_front-grey 95.8, 43.2 against 85.1, 43.6)"
+   "last_error": "Not yet at F01's floor: bright frames remain brighter and flatter than F01 (landing-bright mean 132.2, std 46.4 against 108.2, 52.9; mickeys_front-bright 101.2, 42.0 against 86.5, 58.2) with no low sun read, no glare on the water or deck and weak shadows; the bright spell's real afternoon sun (bearing 227.7, elevation 16.7 at 15:50) lies just outside the landing frame and behind the camera at Mickey's front, against F01's fixed morning sun (140, 20); grey and rain frames keep lower spread than F01 (landing-grey 103.6, 38.3 against 101.7, 45.7; landing-rain 104.0, 36.2; mickeys_front-grey 98.9, 44.7 against 85.1, 43.6) and the flags there still read pale beside F01's; the road at Mickey's front now reflects."
   },
   {
    "oracle": "C6-O4 dry under cover, C6-O6 judge",
-   "last_error": "not run (O4 is 100 frames a seed, hours here; O6 needs the verifier judge record)"
+   "last_error": "not run (O4 is 100 frames a seed, hours here; O6 needs the verifier's judge record)"
   }
  ],
  "open_items": {
   "not_designed": [
-   "Bright spell contrast while holding C6-O3 at Mickey's front: the masked shade there is wet pavement mirroring the sky, driven by spell_sky_gain 1.78 and spell_exposure 1.15; grade contrast 1.15 and sky gain 1.35 cost about 0.07 of the ratio and failed O3. A wider margin first needs a lever on the wet ground mirror share in a spell.",
-   "Grey-day local contrast and sheen: the landing deck is ground at mirror level 0; hill pavement loses the street mirror by look.wet_mirror's F01 fade; flags sheen rests on the sky dome reflection qSky."
+   "Bright spell contrast (low sun, glare, hard shadows) while holding C6-O3: with the wider O3 margin (Mickey's front 0.821) grade contrast in a spell can now be tried again; the spell's sun bearing against F01's is for the advisor to rule on.",
+   "The flags at Mickey's front pale in both grey and bright: they are viewed at steep angles where Fresnel is low, and neither the qSky dome term nor a wet-ground specular boost moved them visibly; a stronger wet film darkening or a sheen term of their own may be needed.",
+   "Grey-day local contrast on the landing deck and railings (spread 38.3 and 36.2 against F01's 45.7) and the milky veil in rain."
   ],
   "cannots": [
    {
-    "what": "Official C6-O3 takes 3 minutes both seeds; the five-view frame script takes 64 s; each look trial needs a rebuild and frames; two trials plus O3 fit a slice with little room for a second O3 cycle.",
-    "workaround_tried": "One-sided frame runs (frames.mjs ... landing-bright,mickeys_front-bright) and luma statistics against F01's frames between trials; frame-level probes take 12 to 25 s."
+    "what": "Official C6-O3 takes 3 minutes 20 both seeds on the full-size mirror; O1, O2, O5 together 6 minutes 40; the five-view frame script 66 s.",
+    "workaround_tried": "One-sided frame runs (frames.mjs DIST OUT seed view list) for trials; probe.mjs for eye, exposure and shade ratios."
    }
   ],
   "number_sources": [
    {
-    "row": "look.spell_sun_gain (removed)",
-    "source": "tried 2.5, 1.8, 1.5 and removed: O3 unaffected by sun on shade pixels, frames brighter not deeper (landing-bright mean 144.2, 133.5, 134.7 against slice 5 130.6)"
+    "row": "look.rain_film (7th number, film mirror level)",
+    "source": "lowered 1.2 to 0.35 on build a9810f23626d; frames and O3 measured (lane/o3-new.json, test/builder/SC6/game-*.jpg)"
    },
    {
-    "row": "look.spell_contrast (removed)",
-    "source": "tried 1.15: O3 failed at Mickey's front 0.729 and 0.724; removed"
+    "row": "effects.js QUAL.high refl",
+    "source": "raised 0.5 to 1 (F01 70-render.js draws its mirror at full size W by H); frame script time 53 s to 66 s"
    }
   ],
   "proxies": [],
@@ -58,19 +69,24 @@
  },
  "working_note": {
   "built": [
-   "No source or data change kept: slice 6 tested bright-spell contrast levers (sun gain, grade contrast, sky gain, sky light share) and reverted them all; final build a534fcc4d8b9 equals slice 5's.",
-   "Probes added: test/builder/SC6/probe2.mjs (shadow state, sun elevation/bearing), probe3.mjs (ground material heights).",
-   "Official C6-O1, O2, O3, O5 pass both seeds on final build; O7 no-render passes both seeds (coat 0.8992 at one minute, 0 at ten)."
+   "Ground mirror projected onto its plane (uReflVP, F01's method) and no height fade for ground: hill flags and road reflect; full-size mirror; sharper rain film read.",
+   "Five views retaken on final build a9810f23626d; DECISIONS B-191 appended."
   ],
   "next": [
-   "Find a lever on the wet ground mirror share in a bright spell to widen C6-O3 margin at Mickey's front, then add bright-spell contrast.",
-   "Grey-day local contrast/sheen on landing deck and hill flags, and C6-O4/O6 when the machine and judge record allow."
+   "With C6-O3 margin at Mickey's front 0.821 and Quay Street 0.875, try bright-spell grade contrast and sun intensity again to answer the flat bright frames beside F01.",
+   "Find a wet sheen for the flags at Mickey's front at steep viewing angles (Fresnel low); grey-day contrast on the landing deck; run C6-O4 and O6.",
+   "Advisor ruling on the real afternoon sun (bearing 227.7) against F01's fixed morning sun (140)."
   ],
   "files": [
-   "test/builder/SC6/probe2.mjs",
-   "test/builder/SC6/probe3.mjs",
+   "src/render/grime.js",
+   "src/render/effects.js",
+   "src/render/core.js",
+   "data/look.json",
    "build/DECISIONS.md",
    "build/HANDOFF.json",
+   "test/builder/SC6/game-*.jpg",
+   "lane/o3-new.json",
+   "lane/o125-new.json",
    "lane/REPORT.md",
    "lane/HANDOFF.md",
    "lane/TASKS.md"
@@ -78,12 +94,12 @@
   "tests_ran": [
    "C6-O1 PASS both seeds (drawnLit 198, outdoor 96, listed 198)",
    "C6-O2 PASS both seeds (paving 0.1425, asphalt 0.0749, kerbstone 0.1157)",
-   "C6-O3 PASS both seeds (landing 1.291, quay 0.861, mickeys_front 0.801)",
-   "C6-O5 PASS both seeds (control 0.0095/0.0118, worst 0, framesOver 0)",
+   "C6-O3 PASS both seeds (landing 1.294/1.293, quay 0.875, mickeys_front 0.821)",
+   "C6-O5 PASS both seeds (landing control 0.0098, quay 0.0096, worst 0, framesOver 0)",
    "C6-O7 no-render PASS both seeds (coat 0.8992 one minute, 0 ten minutes)",
    "data validator 0 failures in 292 files"
   ]
  },
- "slice_no": 6,
- "next_action": "Widen C6-O3's margin at Mickey's front by a wet-ground mirror-share lever in a spell, then add bright-spell contrast; address grey-day deck and hill-flag sheen; run C6-O4 and O6; the spell sun bearing (227.7 degrees at 15:50) against F01's 140 is for the advisor to rule on."
+ "next_action": "With the wider C6-O3 margin (Mickey's front 0.821, Quay Street 0.875) try bright-spell grade contrast and sun intensity again; seek a wet sheen for the hill flags at steep angles and grey-day contrast on the landing deck; run C6-O4 and O6; the spell sun bearing is for the advisor to rule on.",
+ "slice_no": 7
 }
