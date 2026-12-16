@@ -2,22 +2,20 @@
  "kind": "slice",
  "step": "B6",
  "attempt": 1,
- "slice": 2,
- "run": "lane-20261216-1050",
+ "slice": 3,
+ "run": "lane-20261216-1515",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T11:30",
- "status": "paused",
+ "written": "2026-12-16T15:40",
+ "status": "ready to verify",
  "what_changed": [
-  "Noisy floors driver (test/drivers/lab-stealth/noisyfloor.mjs) now ticks 5 logic steps and rests 90 ms while the cue says hold W (30 steps, 60 ms standing): with 30-step ticks the software-rendered page blocked past the 1.0 s step sound so the oracle mix() heard no step sounds (seed 1990 key run levels only unnamed -36.9 dB, O5 red).",
-  "data/labs.json Noisy floors metal deck zone x1 59.0 to 60.5 so a walk stopped by the post at 59.3 stays on surf_iron rather than falling back to the wet default.",
-  "Appended build/DECISIONS.md B-189 (tick cadence and deck zone, with oracle levels and gaps).",
-  "Oracle results on final build 99462ba9a688: O3 PASS both seeds; O4 PASS both seeds; O5 PASS both seeds (gaps 5.1 dB and 4.0 dB against want 4.5 dB, at least 3 dB); O6 machine half PASS both seeds (corner darkening doorway 0.378, unlit 0.299, lamp 0.074; doorway over lamp 0.304); O7 PASS both seeds for both drills (220 pieces, 0 without grime or macro row; 195 wet rows); O1 key runs, route P for both drills and Noisy floors route R all pass on both seeds (judgeWhole true; pad only on P; applied complete true on P and R).",
-  "O1 route P and route R runs and O6's judged half remain owed; O2 not rerun this slice (unchanged from slice 1's pass both seeds)."
+  "No game code, data or driver changes in slice 3: finished B6 verification on final build 99462ba9a688 (same id as slice 2).",
+  "O1: Light and dark route R passes both seeds (seed 1990 steps 2,666 mark 619, seed 20261207 steps 2,336 mark 1,709; applied complete true, 0 faults, done panel seen); keys both drills both seeds pass fresh; route P both drills and Noisy floors route R already passed slice 2 on the same build.",
+  "O2 rerun on the final build: PASS both seeds, 2,000 runs a scene, out shares seed 1990 99.0/85.0/16.3/6.9/22.4 and seed 20261207 99.6/85.3/16.3/6.0/23.7 per cent, 16,745 and 16,557 reaction events mean 0.250 s least 0.200 s, reaches tied to the map, controls logged at reaction 0.",
+  "O3 and O4 via run.mjs --only O3,O4: PASS both seeds (O3 decision line B-186; O4 3.6 m, x1.25, x1.7, x2.1, halves 0.5, 0.5, 0.5, noon 0).",
+  "O5, O6 machine half and O7 PASS both seeds on fresh key runs: O5 deck over wet 4.5 dB (seed 1990) and 4.3 dB (seed 20261207) against want 4.5, floor 3; O6 darkening doorway 0.378, unlit street 0.299, lamp 0.074, doorway over lamp 0.304; O7 220 pieces 0 without grime or macro row, 195 lit materials 0 without a good wet row.",
+  "O6 judged half: frames capture ran clean both seeds (3 frames each, doorway 0.12, unlit street 0.25, lamp 0.7, three colour-blind simulations, build 99462ba9a688 and SHA-256 in frames.json); oracle reports judge owed until the fresh reviewer supplies B6_AX11_VERDICTS at verification."
  ],
  "files_touched": [
-  "data/labs.json",
-  "test/drivers/lab-stealth/noisyfloor.mjs",
-  "build/DECISIONS.md",
   "build/HANDOFF.json",
   "lane/TASKS.md",
   "lane/REPORT.md",
@@ -25,12 +23,8 @@
  ],
  "failing_oracles": [
   {
-   "oracle": "B6-O1",
-   "last_error": "all runs pass on both seeds except Light and dark route R, two plays launched at 11:30 and still running at hand-off; all other O1 runs pass (keys, P both drills, Noisy floors R)."
-  },
-  {
    "oracle": "B6-O6",
-   "last_error": "machine half PASS both seeds; judged half owed: no B6_AX11_VERDICTS fresh reviewer record exists for the builder, so run.mjs reports judge owed and O6 fails as a whole until verification supplies the blind judge record."
+   "last_error": "machine half PASS both seeds; judged half reports judge owed: no fresh reviewer record (B6_AX11_VERDICTS). Frames captured clean at doorway, unlit street and lamp on both seeds for the blind judge at first verification; the builder cannot write the reviewer record."
   }
  ],
  "open_items": {
@@ -41,15 +35,19 @@
   ],
   "cannots": [
    {
-    "what": "O1 route P and route R whole-drill runs and O6's judged half did not finish inside this slice; software rendering takes about 3.4 minutes a play on a quiet machine and 8 minutes a play under parallel load, and the background worker cap stopped two lightdark route P plays mid-run.",
-    "workaround_tried": "Ran the plays in four parallel workers and judged them with b6lib (same functions as run.mjs); O3/O4 via run.mjs; fixed O5's missed step sounds with 5-step walking ticks (B-189)."
+    "what": "O6 judged half needs the fresh blind judge record (B6_AX11_VERDICTS), which the builder cannot write; the oracle reports judge owed until verification supplies it.",
+    "workaround_tried": "Ran the frames capture on both seeds to confirm 3 frames each and all three simulations; left the record to the fresh reviewer as the oracle README says."
    },
    {
-    "what": "The map town's pavement has posts at x 44.6, 59.3 and 74.6 that stop Frank moving east at that line on The Quay; the clear pavement between them is about 13 m.",
-    "workaround_tried": "Light and dark zones sit clear of the posts (lamp zone 41 to 46); Noisy floors fits its 4 s wet and 4 s deck walks in one 13 m stretch and adds a 33 s listen stand to outlast route R's restore."
+    "what": "Software rendering takes about 3.4 minutes a whole-drill play on a quiet machine and 6 to 8 minutes a play under four parallel workers, so a sequential run.mjs O1 (12 plays) does not fit one slice.",
+    "workaround_tried": "Ran whole-drill plays in parallel workers using the oracle own b6lib playDrill and judges; ran O3 and O4 with run.mjs itself; all results recorded in lane/REPORT.md."
    },
    {
-    "what": "Noisy floors' 33 s stand-and-listen is long and a player would find it a chore; it exists so the drill lasts past route R's mark on seed 20261207 (2,309 ticks).",
+    "what": "The map town pavement has posts at x 44.6, 59.3 and 74.6 that stop Frank moving east at that line on The Quay; the clear pavement between them is about 13 m.",
+    "workaround_tried": "Light and dark zones sit clear of the posts (lamp zone 41 to 46); Noisy floors fits its 4 s wet and 4 s deck walks in one 13 m stretch and adds a 33 s listen stand to outlast route R restore."
+   },
+   {
+    "what": "Noisy floors 33 s stand-and-listen is long and a player would find it a chore; it exists so the drill lasts past route R mark on seed 20261207 (2,309 ticks).",
     "workaround_tried": "Considered longer walks between posts; the posts and the 13 m clear stretch prevent them; trimming needs a shorter route R window or a drill longer by play, noted for the next slice."
    }
   ],
@@ -101,57 +99,63 @@
   "B-189"
  ],
  "flagged_oracles": [],
- "minutes": 37,
+ "minutes": 43,
  "faults": [],
- "next_action": "Run Light and dark route R once per seed (2 plays, about 2 minutes each); if both pass, run B6-O1 whole with test/oracles/B6/run.mjs on both seeds (12 plays) and the full oracle set; O6 judged half needs the fresh reviewer record via B6_AX11_VERDICTS.",
+ "next_action": "Verify B6: run test/oracles/B6/run.mjs on both seeds with the fresh reviewer record B6_AX11_VERDICTS for O6 judged half (frames are written by the oracle run); all other oracles and halves pass twice on both seeds on build 99462ba9a688.",
  "working_note": {
   "built": [
-   "Slice 2 of B6 Sight and sound: fixed O5 step audibility (Noisy floors driver ticks 5 steps while walking, deck zone extended to x 60.5; B-189). Final build 99462ba9a688.",
-   "O3, O4, O5 and O7 pass both seeds; O6 machine half passes both seeds (judged half owed to fresh reviewer); O1 keys, route P for both drills and Noisy floors route R pass both seeds; Light and dark route R running at hand-off."
+   "Slice 3 of B6 Sight and sound: verification finished on final build 99462ba9a688 (no code, data or driver changes this slice).",
+   "All B6 oracles and halves pass twice on both seeds on the final build: O1 keys both drills, Light and dark route R fresh in slice 3, route P both drills and Noisy floors route R from slice 2 on the same build; O2, O3, O4, O5, O6 machine half and O7 fresh in slice 3.",
+   "O6 judged half: frames captured clean on both seeds (3 per seed) and left to the fresh reviewer record B6_AX11_VERDICTS at verification."
   ],
   "next": [
-   "Finish B6-O1 Light and dark route R on both seeds (2 plays) and run the whole oracle with test/oracles/B6/run.mjs on both seeds as one clean deciding run.",
-   "O6 judged half needs the fresh reviewer record B6_AX11_VERDICTS at verification.",
-   "Rerun O2 on the final build if wanted; code unchanged since slice 1 pass both seeds."
+   "Verify B6 with the fresh reviewer record B6_AX11_VERDICTS for O6 judged half; nothing else is owed by the builder."
   ],
   "files": [
-   "test/drivers/lab-stealth/noisyfloor.mjs: 5-step ticks while walking for mix sampling",
-   "data/labs.json: metal deck zone x1 60.5",
-   "build/DECISIONS.md: B-189",
-   "lane/REPORT.md: slice 2 results"
+   "build/HANDOFF.json: slice 3 hand-off, status ready to verify",
+   "lane/REPORT.md: slice 3 results on both seeds and diff stat",
+   "lane/HANDOFF.md: slice 3 lane hand-off",
+   "build/DECISIONS.md: B-186 to B-189 from slices 1 and 2",
+   "src/stealth.js: the sight and sound map, lab bot, perception port, lab steppers",
+   "data/labs.json: Stealth yard labs and drill rows",
+   "test/drivers/lab-stealth/*.mjs: Light and dark and Noisy floors drivers"
   ],
   "tests_ran": [
    {
-    "test": "B6-O3 both seeds (run.mjs)",
+    "test": "B6-O1 Light and dark route R both seeds (b6lib playDrill+judgeWhole)",
+    "result": "PASS both; applied complete true, 0 faults"
+   },
+   {
+    "test": "B6-O1 keys both drills both seeds (b6lib playDrill+judgeWhole)",
+    "result": "PASS all four on final build"
+   },
+   {
+    "test": "B6-O2 both seeds (b6lib botRuns+judgeShares, 2,000 runs a scene)",
+    "result": "PASS both; shares within window; reaches tied; reactions 16,745 and 16,557"
+   },
+   {
+    "test": "B6-O3 both seeds (run.mjs --only O3,O4)",
     "result": "PASS decision line B-186"
    },
    {
-    "test": "B6-O4 both seeds (run.mjs)",
-    "result": "PASS"
+    "test": "B6-O4 both seeds (run.mjs --only O3,O4)",
+    "result": "PASS all eight checks"
    },
    {
-    "test": "B6-O5 both seeds (b6lib playDrill+judgeHeard)",
-    "result": "PASS gaps 5.1 and 4.0 dB vs want 4.5"
+    "test": "B6-O5 both seeds (b6lib judgeHeard)",
+    "result": "PASS; gaps 4.5 dB and 4.3 dB vs want 4.5 dB"
    },
    {
     "test": "B6-O6 machine half both seeds (b6lib judgeCue)",
-    "result": "PASS; judged half owed"
+    "result": "PASS; doorway 0.378, unlit 0.299, lamp 0.074; doorway over lamp 0.304"
+   },
+   {
+    "test": "B6-O6 judged half frames capture both seeds (cue_judged)",
+    "result": "3 frames each kept, 3 simulations each; judge owed without B6_AX11_VERDICTS"
    },
    {
     "test": "B6-O7 both seeds both drills (b6lib judgeScene)",
-    "result": "PASS"
-   },
-   {
-    "test": "B6-O1 keys both seeds both drills (b6lib judgeWhole)",
-    "result": "PASS each; P/R owed"
-   },
-   {
-    "test": "B6-O1 Light and dark route P both seeds (b6lib judgeWhole)",
-    "result": "PASS pad only, applied complete"
-   },
-   {
-    "test": "B6-O1 both drills route P and Noisy floors route R both seeds (b6lib judgeWhole)",
-    "result": "PASS applied complete true"
+    "result": "PASS; 220 pieces, 0 without grime or macro row; 195 wet rows 0 bad"
    }
   ]
  }
