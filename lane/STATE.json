@@ -1,0 +1,17 @@
+{
+ "id": "SB4-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261216-1618",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the B4 suite now passes twice on both seeds, but the build should not take the work in until B-192 and the hand-off claims are corrected and the B1-O6 failure on the change is shown to be load noise",
+  "escalated": true
+ }
+}
