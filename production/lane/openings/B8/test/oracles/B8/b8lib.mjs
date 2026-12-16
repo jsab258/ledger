@@ -670,5 +670,5 @@ export function judgeBothGuns(r, rows) {
   const shotIds = [...new Set((r.seen.onsets || []).map((o) => o.name).filter((n) => rows.ids.has(n) && /shot/.test(n) && !/echo/.test(n)))];
   const keyed = shotIds.filter((n) => /gun\.sound\.(near|middle|far)_day_m/.test(JSON.stringify(rows.byId[n])));
   const ok = clean(r) && shotIds.length >= 2 && keyed.length === shotIds.length;
-  return { pass: !!ok, lines: [`Revolver and sawn-off drill: shot rows heard ${shotIds.join(', ') || 'none'} (owed two, one a gun), naming the band keys ${keyed.length}${clean(r) ? '' : '; ' + why(r)}`] };
+  return { pass: !!ok, lines: [`Revolver and sawn-off drill: shot rows heard ${shotIds.join(', ') || 'none'} (owed two, one for each gun), naming the band keys ${keyed.length}${clean(r) ? '' : '; ' + why(r)}`] };
 }
