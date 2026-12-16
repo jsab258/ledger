@@ -8,6 +8,8 @@ import { VOLUMES, volumeShare } from './ax_options.js';
 import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
 import { LAB, footstepName, doorSoundId } from './labs.js';
+import SOUNDS_TEXT from '../data/sounds.json' with { type: 'text' };
+const SOUND_ROWS = new Map((JSON.parse(SOUNDS_TEXT).sound_list || []).map((r) => [r.id, r]));
 
 const A = { ctx: null, room: null };
 // AX-04: the buses. Every sound goes out through exactly one of four (voices, effects, the street, music), dry by
@@ -356,6 +358,30 @@ export function voice(who, text, loud = 0.6) {
   for (let i = 0; i < n; i++) tone('sawtooth', base + rnd(-14, 26), base + rnd(-20, 20), 0.09, 0.05 * loud, { at: i * 0.11, bus: voiceIn, a: 0.01 });
 }
 const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
+
+// B4 (5.5.6; SND-19; CS-26): the fight sounds, named by their data/sounds.json row id (the node's ledgerSound is
+// the row id itself, as B1's footsteps and doors). The recipe's layers are played through the same buses and the
+// same held-sound path as every other sound in the page.
+export function rowSound(id, loud) {
+  const row = SOUND_ROWS.get(id);
+  if (!row) return false;
+  heard(id, loud == null ? 0.5 : loud);
+  if (!A.ctx) return true;
+  const rec = row.recipe;
+  if (!rec || !Array.isArray(rec.layers)) return true;
+  for (const l of rec.layers) {
+    const at = l.start_s || 0;
+    const a = l.attack_s || 0.001;
+    const d = l.decay_s || 0.1;
+    const vol = Math.pow(10, (l.gain_db || -12) / 20);
+    if (l.layer === 'osc') {
+      tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, d, vol, { at, a, bus: world, ledger: id });
+    } else if (l.layer === 'noise') {
+      burst(l.freq_hz || 1200, l.q || 1, d, vol, { at, a, bus: world, type: l.filter || 'bandpass', ledger: id });
+    }
+  }
+  return true;
+}
 export function sfx(name, loud) {
   if (name !== 'tick') heard(name, loud == null ? LOUD[name] || 0.2 : loud);
   if (!A.ctx) return;

@@ -120,7 +120,8 @@ import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrat
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
 import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
-import { LAB, labsMenuHTML, walkingLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue } from './labs.js';
+import { LAB, labsMenuHTML, walkingLabHTML, fightLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue } from './labs.js';
+import { startLabFight, coreStep, coreActive, coreCue, stopLabFight, corePadButton } from './fightcore.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
 // nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
@@ -269,6 +270,8 @@ async function boot() {
     },
     labwalk: () => panel(walkingLabHTML(), 'labs'),
     labwalkback: () => panel(labsMenuHTML(), 'labs'),
+    labfight: () => panel(fightLabHTML(), 'labs'),
+    labfightback: () => panel(labsMenuHTML(), 'labs'),
     labstart: (arg) => startLabDrill(arg),
     labresume: () => closePanel(),
     labquit: () => toTitle(),
@@ -905,12 +908,18 @@ function padStep() {
       continue;
     }
     if (press[10]) pad.run = !pad.run;
-    if (lab && lab.drill && press[3]) {
+    if (lab && lab.drill && press[3] && !coreActive()) {
       onKey(LAB.reset.key);
       continue;
     }
     if (press[9]) {
       onKey('Escape');
+      continue;
+    }
+    if (coreActive()) {
+      for (const [i, nm] of [[2, 'PadX'], [7, 'PadRT'], [6, 'PadLT'], [3, 'PadY']]) if (press[i]) corePadButton(nm, true);
+      const rg = held(5);
+      if (padWas.coreGuard !== rg) { padWas.coreGuard = rg; corePadButton('PadRB', rg); }
       continue;
     }
     const map = G.tom.inCar
@@ -1087,7 +1096,7 @@ function labBar() {
 function labDraw() {
   const el = labBar();
   if (!lab || !lab.drill) { el.style.display = 'none'; return; }
-  const html = labBarHTML(lab.drill, labCue(lab, G.tom, G.weather.wet), lab.done);
+  const html = labBarHTML(lab.drill, coreActive() ? coreCue() : labCue(lab, G.tom, G.weather.wet), lab.done);
   if (el.dataset.html === html && el.style.display !== 'none') return;
   el.dataset.html = html;
   el.innerHTML = html;
@@ -1126,6 +1135,8 @@ function placeLabStart(drill) {
   show('hud', true); show('touch', G.settings.touch); show('title', false);
   lab = newLabRun(drill);
   G.lab = lab;
+  if (drill.lab === 'LAB-FIGHT') startLabFight(drill);
+  else stopLabFight();
   labDraw();
 }
 function startLabDrill(id) {
@@ -1312,6 +1323,7 @@ async function loadSaved(text) {
 let titleKey = null; // the key press during which the title last came up (see the title's key handler)
 function toTitle() {
   unlock();
+  stopLabFight();
   if (G.tom.space !== 'street' && roomExists(G.tom.space)) unstandRoom(G.tom.space);
   lab = null;
   G.lab = null;
@@ -1777,6 +1789,7 @@ function sizeTo(w, h) {
 }
 // The world as the page first shows it: the title, the street going about its evening behind it.
 function freshTitle() {
+  stopLabFight();
   lab = null;
   G.lab = null;
   if (labEl) labEl.style.display = 'none';
@@ -1848,7 +1861,8 @@ function logic(dt) {
       stepPlayer(dt);
       tomTarget();
       footsteps(dt);
-      labStep(lab, G.tom, cam, dt, G.weather.wet);
+      if (coreActive()) coreStep(dt);
+      else labStep(lab, G.tom, cam, dt, G.weather.wet);
       labDraw();
     } else dialogTick(dt);
     lap(P_PAGE);

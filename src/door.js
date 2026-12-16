@@ -94,6 +94,20 @@ export function makeDoor(x) {
         if (a.action === 'up' || a.action === 'tap') x.padSet(stick >= 0 ? { axis: stick, x: 0, y: 0 } : { button: PAD_BUTTON[a.control], down: false });
         return { ok: true };
       }
+      if (a.device === 'mouse') {
+        // B4 (verb:strike, verb:guard): the verb book's mouse bindings reach the door as the game's own mouse
+        // buttons, pressed on the canvas the player clicks (mousedown) and released on the window (mouseup).
+        const M = { MouseLeft: 0, MouseMiddle: 1, MouseRight: 2 };
+        if (!(a.control in M)) return failed('no such mouse control: ' + a.control);
+        const btn = M[a.control];
+        const init = { button: btn, buttons: 1 << btn, bubbles: true, cancelable: true };
+        const cv = document.getElementById('c') || window;
+        if (a.action === 'down' || a.action === 'tap') {
+          if ((a.action === 'down' || a.action === 'tap')) cv.dispatchEvent(new MouseEvent('mousedown', init));
+        }
+        if (a.action === 'up' || a.action === 'tap') window.dispatchEvent(new MouseEvent('mouseup', init));
+        return { ok: true };
+      }
       if (a.device !== 'keyboard') return failed('only the keyboard and the pad are wired to the door yet (' + a.device + ')');
       const init = { code: a.control, key: KEY_TEXT[a.control] || (/^Key[A-Z]$/.test(a.control) ? a.control.slice(3).toLowerCase() : /^Digit[0-9]$/.test(a.control) ? a.control.slice(5) : a.control), bubbles: true, cancelable: true };
       if (a.action === 'down' || a.action === 'tap') window.dispatchEvent(new KeyboardEvent('keydown', init));

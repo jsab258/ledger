@@ -62,9 +62,11 @@ export const doorSoundId = () => LAB.door_sounds.house_open;
 
 // ---------- the pages (6.11.1) ----------
 export function labsMenuHTML() {
-  const rows = LAB.labs.map((l, i) => l.id === 'LAB-WALK'
-    ? `<button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>`
-    : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
+  const rows = LAB.labs.map((l) => {
+    if (l.id === 'LAB-WALK') return `<button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>`;
+    if (l.id === 'LAB-FIGHT' && l.built) return `<button class="btn" data-act="labfight">${esc(l.name)}</button>`;
+    return `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`;
+  }).join('');
   return `<div data-door="panel"><h1 data-door="title">Labs</h1><p>Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
 }
 // 6.11.2 opening: the walking lab opens with the pad's button check. Each button pressed on the pad lights its
@@ -81,8 +83,13 @@ export function padCheckHTML() {
   return `<section class="padcheck" data-door="padcheck" aria-label="${esc(pc.title)}"><div class="padmain"><h2>${esc(pc.title)}</h2><p class="padhint">${esc(pc.hint)}</p><div class="padgrid">${buttons}</div></div><div class="padside"><p class="padstat" data-pad-status>Press a button on the pad.</p></div></section>`;
 }
 export function walkingLabHTML() {
-  const rows = LAB.drills.map((d) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button>`).join('');
+  const rows = LAB.drills.filter((d) => d.lab === 'LAB-WALK').map((d) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button>`).join('');
   return `<div data-door="panel"><h1 data-door="title">Walking and camera</h1>${padCheckHTML()}<p>Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
+}
+export function fightLabHTML() {
+  const rows = LAB.drills.filter((d) => d.lab === 'LAB-FIGHT')
+    .map((d, i) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button>`).join('');
+  return `<div data-door="panel"><h1 data-door="title">Fight ring</h1><p>B4: the fight core, run on the game's own rules and data. Each scene fixes a repeatable start; Reset (R, or pad Y) puts it back there at once.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labfightback">Back</button></div></div>`;
 }
 export function drillPauseHTML(drill, noteText) {
   const rows = drillRows(drill)

@@ -14,7 +14,8 @@
  ],
  "open_points": [
   "The drills stand on the town's own ground at quiet places (The Quay and Quay Street) rather than in separate built rooms; 6.11.1's small built place is served by the town's map and its own code. A room of each lab's own is for a later slice.",
-  "Labs show in this build (the builder's and his); the friends' build and release hide them by a build flag at B9 (6.11.1 Test S)."
+  "Labs show in this build (the builder's and his); the friends' build and release hide them by a build flag at B9 (6.11.1 Test S).",
+  "The Fight ring lab's three scenes (one on one, from behind, the ladder) stand on the open carriageway of The Quay at 04:00, nobody else within 4 m; the man is the town's own pax0 (a man with a bag) and fights back by the ladder's nerve rule once struck (CS-01, CS-13). A room of the ring's own is for B5."
  ],
  "settings": {
   "wetness_surface_at": 0.55,
@@ -39,22 +40,86 @@
   "title": "Pad button check",
   "hint": "Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout.",
   "buttons": [
-   { "index": 0, "glyph": "✕", "name": "Cross" },
-   { "index": 1, "glyph": "○", "name": "Circle" },
-   { "index": 2, "glyph": "□", "name": "Square" },
-   { "index": 3, "glyph": "△", "name": "Triangle" },
-   { "index": 4, "glyph": "L1", "name": "L1" },
-   { "index": 5, "glyph": "R1", "name": "R1" },
-   { "index": 6, "glyph": "L2", "name": "L2" },
-   { "index": 7, "glyph": "R2", "name": "R2" },
-   { "index": 8, "glyph": "CREATE", "name": "Create" },
-   { "index": 9, "glyph": "OPTIONS", "name": "Options" },
-   { "index": 10, "glyph": "L3", "name": "L3" },
-   { "index": 11, "glyph": "R3", "name": "R3" },
-   { "index": 12, "glyph": "▲", "name": "D-pad up" },
-   { "index": 13, "glyph": "▼", "name": "D-pad down" },
-   { "index": 14, "glyph": "◀", "name": "D-pad left" },
-   { "index": 15, "glyph": "▶", "name": "D-pad right" }
+   {
+    "index": 0,
+    "glyph": "\u2715",
+    "name": "Cross"
+   },
+   {
+    "index": 1,
+    "glyph": "\u25cb",
+    "name": "Circle"
+   },
+   {
+    "index": 2,
+    "glyph": "\u25a1",
+    "name": "Square"
+   },
+   {
+    "index": 3,
+    "glyph": "\u25b3",
+    "name": "Triangle"
+   },
+   {
+    "index": 4,
+    "glyph": "L1",
+    "name": "L1"
+   },
+   {
+    "index": 5,
+    "glyph": "R1",
+    "name": "R1"
+   },
+   {
+    "index": 6,
+    "glyph": "L2",
+    "name": "L2"
+   },
+   {
+    "index": 7,
+    "glyph": "R2",
+    "name": "R2"
+   },
+   {
+    "index": 8,
+    "glyph": "CREATE",
+    "name": "Create"
+   },
+   {
+    "index": 9,
+    "glyph": "OPTIONS",
+    "name": "Options"
+   },
+   {
+    "index": 10,
+    "glyph": "L3",
+    "name": "L3"
+   },
+   {
+    "index": 11,
+    "glyph": "R3",
+    "name": "R3"
+   },
+   {
+    "index": 12,
+    "glyph": "\u25b2",
+    "name": "D-pad up"
+   },
+   {
+    "index": 13,
+    "glyph": "\u25bc",
+    "name": "D-pad down"
+   },
+   {
+    "index": 14,
+    "glyph": "\u25c0",
+    "name": "D-pad left"
+   },
+   {
+    "index": 15,
+    "glyph": "\u25b6",
+    "name": "D-pad right"
+   }
   ],
   "src": "6.11.2 opening: the walking lab opens with the pad's button check, each button pressed lights its PlayStation glyph; 6.6 PS5 pad in the browser, read through the browser's standard gamepad layout; data/verbs.json pad names (A Cross, B Circle, X Square, Y Triangle, LB L1, RB R1, LT L2, RT R2, View Create, Menu Options); builder's first value for the other labels and their order"
  },
@@ -74,8 +139,8 @@
   {
    "id": "LAB-FIGHT",
    "name": "Fight ring",
-   "built": false,
-   "src": "6.11.1"
+   "built": true,
+   "src": "6.11.1; B4 the fight core (built this slice)"
   },
   {
    "id": "LAB-STEALTH",
@@ -138,6 +203,62 @@
    "unit": "m",
    "source": "design value",
    "src": "5.8.1; data/tune.json cam.street.back_m"
+  },
+  {
+   "id": "feel.jab_lands_s",
+   "label": "Jab lands after",
+   "value": 0.22,
+   "unit": "s",
+   "source": "design value",
+   "src": "1.3.1; CS-03; blueprints' 0.16 to 0.27 band; builder's first value 0.22"
+  },
+  {
+   "id": "feel.heavy_lands_s",
+   "label": "Heavy lands after",
+   "value": 0.7,
+   "unit": "s",
+   "source": "design value",
+   "src": "1.3.1; CS-03; 0.63 to 0.85 band; builder's first value 0.70"
+  },
+  {
+   "id": "feel.jab_hitstop_s",
+   "label": "Jab hit-stop",
+   "value": 0.035,
+   "unit": "s",
+   "source": "design value",
+   "src": "1.3.1; CS-03; 0.025 to 0.05 band; builder's first value 0.035"
+  },
+  {
+   "id": "feel.heavy_hitstop_s",
+   "label": "Heavy hit-stop",
+   "value": 0.09,
+   "unit": "s",
+   "source": "design value",
+   "src": "1.3.1; CS-03; 0.06 to 0.12 band; builder's first value 0.09"
+  },
+  {
+   "id": "feel.foe_read_s",
+   "label": "Incoming blow readable before it lands",
+   "value": 0.5,
+   "unit": "s",
+   "source": "design value",
+   "src": "1.3.2; CS-03; 0.45 to 0.80 band; builder's first value 0.5"
+  },
+  {
+   "id": "feel.slip_s",
+   "label": "Slip lasts",
+   "value": 0.3,
+   "unit": "s",
+   "source": "design value",
+   "src": "1.3.2; CS-02; builder's first value 0.3"
+  },
+  {
+   "id": "feel.choke_out_s",
+   "label": "Choke from behind puts out in",
+   "value": 7.5,
+   "unit": "s",
+   "source": "design value",
+   "src": "CS-13 revision 1; 6.5 to 10 band; builder's first value 7.5"
   }
  ],
  "drills": [
@@ -425,6 +546,93 @@
     "feel.turn_rate_deg_s",
     "feel.input_answer_ms"
    ]
+  },
+  {
+   "id": "LAB-FIGHT-ONE",
+   "lab": "LAB-FIGHT",
+   "file": "one",
+   "name": "One on one",
+   "src": "B4 oracle README one.mjs; 1.3.1 1.3.2 1.3.3 1.3.4 CS-01 CS-02 CS-03 5.5.6; builder's first value for the name",
+   "start": {
+    "x": 90.0,
+    "y": 0.0,
+    "ang": 0.0,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: the open carriageway of The Quay at 04:00, facing north, no wall, kerb or step within 3 m; the scene's man is placed by data/labs.json fight_lab scenes and nobody else stands within 4 m"
+   },
+   "goals": [],
+   "done": "complete",
+   "feel_rows": [
+    "feel.jab_lands_s",
+    "feel.heavy_lands_s",
+    "feel.jab_hitstop_s",
+    "feel.heavy_hitstop_s",
+    "feel.foe_read_s",
+    "feel.slip_s",
+    "feel.choke_out_s"
+   ]
+  },
+  {
+   "id": "LAB-FIGHT-BEHIND",
+   "lab": "LAB-FIGHT",
+   "file": "behind",
+   "name": "From behind",
+   "src": "B4 oracle README behind.mjs; CS-13 revision 1; CS-08; 1.3.7; verb:grab; builder's first value for the name",
+   "start": {
+    "x": 90.0,
+    "y": 0.0,
+    "ang": 0.0,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: the open carriageway of The Quay at 04:00, facing north, no wall, kerb or step within 3 m; the scene's man is placed by data/labs.json fight_lab scenes and nobody else stands within 4 m"
+   },
+   "goals": [],
+   "done": "complete",
+   "feel_rows": [
+    "feel.jab_lands_s",
+    "feel.heavy_lands_s",
+    "feel.jab_hitstop_s",
+    "feel.heavy_hitstop_s",
+    "feel.foe_read_s",
+    "feel.slip_s",
+    "feel.choke_out_s"
+   ]
+  },
+  {
+   "id": "LAB-FIGHT-LADDER",
+   "lab": "LAB-FIGHT",
+   "file": "ladder",
+   "name": "The ladder",
+   "src": "B4 oracle README ladder.mjs; 1.3.4 the ladder's rungs; CS-01; builder's first value for the name",
+   "start": {
+    "x": 90.0,
+    "y": 0.0,
+    "ang": 0.0,
+    "hour": 4,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: the open carriageway of The Quay at 04:00, facing north, no wall, kerb or step within 3 m; the scene's man is placed by data/labs.json fight_lab scenes and nobody else stands within 4 m"
+   },
+   "goals": [],
+   "done": "complete",
+   "feel_rows": [
+    "feel.jab_lands_s",
+    "feel.heavy_lands_s",
+    "feel.jab_hitstop_s",
+    "feel.heavy_hitstop_s",
+    "feel.foe_read_s",
+    "feel.slip_s",
+    "feel.choke_out_s"
+   ]
   }
  ],
  "step_sound": {
@@ -440,5 +648,60 @@
   "burst_gain": 0.14,
   "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears it on the stepped clock",
   "tail_share": 0.18
+ },
+ "fight_lab": {
+  "src": "B4 the fight core (1.3.1 to 1.3.4, CS-01 to CS-03, CS-08, CS-13 revision 1, CS-26, 5.5.6); every value a builder's first value inside the part's band unless a source is named",
+  "timing": {
+   "jab_lands_s": 0.22,
+   "heavy_lands_s": 0.7,
+   "jab_hitstop_s": 0.035,
+   "heavy_hitstop_s": 0.09,
+   "jab_recover_s": 0.12,
+   "heavy_recover_s": 0.2,
+   "slip_s": 0.3,
+   "foe_windup_s": 0.5,
+   "foe_cycle_s": 1.5,
+   "foe_first_swing_s": 0.8,
+   "choke_out_s": 7.5,
+   "out_after_release_s": 12.0,
+   "down_time_s": 3.0,
+   "getup_s": 0.8,
+   "pain_delay_s": 0.08,
+   "heavy_hold_ms": 320,
+   "strike_reach_m": 1.75,
+   "grab_reach_m": 1.3,
+   "behind_reach_m": 1.7,
+   "jab_harm": 1,
+   "heavy_harm": 3,
+   "down_harm": 12,
+   "foe_hit_harm": 0.05,
+   "src": "1.3.1 bands 0.16 to 0.27 (jab) and 0.63 to 0.85 (heavy), hit-stop 0.025 to 0.05 and 0.06 to 0.12; 1.3.2 read 0.45 to 0.80, slip about 0.3; CS-13 revision 1 choke 6.5 to 10 s and out 10 to 60 s; CS-05 foe hit harm and down threshold 12 (Frank's capacity); the rest builder's first values"
+  },
+  "scenes": {
+   "one": {
+    "name": "One on one",
+    "opponent": "pax0",
+    "distance_m": 1.25,
+    "behind": false,
+    "unaware": false,
+    "src": "B4 oracle README: one unarmed man, fresh and calm, facing Frank 1.0 to 1.5 m away on open ground, nobody else within 4 m; builder's first value 1.25 m"
+   },
+   "behind": {
+    "name": "From behind",
+    "opponent": "pax0",
+    "distance_m": 2.2,
+    "behind": true,
+    "unaware": true,
+    "src": "B4 oracle README: one unaware man standing with his back to Frank, 1.5 to 3 m ahead, Frank facing his back; builder's first value 2.2 m"
+   },
+   "ladder": {
+    "name": "The ladder",
+    "opponent": "pax0",
+    "distance_m": 1.25,
+    "behind": false,
+    "unaware": false,
+    "src": "B4 oracle README: the same calm man as one.mjs; 1.3.4 the eight rungs, each an act; builder's first value 1.25 m"
+   }
+  }
  }
 }

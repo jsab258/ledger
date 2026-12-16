@@ -9,6 +9,7 @@ import { nightF } from './seeing.js';
 import { BARKS } from './cast.js';
 import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show , choose, scene } from './ui.js';
 import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried } from './fight.js';
+import { coreActive, coreMouse, coreKey, coreRelease } from './fightcore.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
@@ -246,6 +247,7 @@ export function initPlayer(cv, cameraObj) {
   });
   addEventListener('keyup', (e) => {
     keys[e.code] = false;
+    if (coreActive()) { coreRelease(e.code); return; }
     if (e.code === 'KeyK') fightBlock(false);
   });
   addEventListener('blur', () => {
@@ -253,6 +255,7 @@ export function initPlayer(cv, cameraObj) {
   });
   cv.addEventListener('mousedown', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
+    if (coreActive()) { coreMouse('down', e.button); return; }
     mdown = worldClock().tick; // L5: how long the button is held is counted in the game's own steps
     mbtn = e.button;
     if (F.on && F.rung >= LAD.strikeRung) {
@@ -268,6 +271,7 @@ export function initPlayer(cv, cameraObj) {
     }
   });
   addEventListener('mouseup', (e) => {
+    if (coreActive()) { coreMouse('up', e.button); return; }
     if (mbtn === 2) fightBlock(false);
     if (mbtn === 0 && F.on && F.rung >= LAD.strikeRung && !ui.modal)
       fightInput((worldClock().tick - mdown) * STEP_SECONDS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
@@ -326,6 +330,7 @@ export function onKey(code) {
   }
   if (G.paused) return;
   if (gameKey(code)) return; // the whole game's systems may take a key first (game/core.js)
+  if (coreActive() && coreKey(code)) return; // B4: the fight core takes its verb book keys and mouse
   // the hands-on run's fault: E moves a talk on and E goes through a door, so the press that ended a talk at a
   // doorway took him in and out. The use key rests for a moment after a written scene ends.
   if (code === 'KeyE' && ui.sceneEndedAt != null && G.played - ui.sceneEndedAt >= 0 && G.played - ui.sceneEndedAt < RULES.game.feel.useKeyRestsAfterASceneRealSeconds) return;
