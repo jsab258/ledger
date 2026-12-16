@@ -372,7 +372,7 @@ export function buildLevel() {
     makeMB(b).cylinder(x, z, y + 0.12, y + 0.6, 0.92, 0.22, 18, { uvScale: uvS(shade), capTop: true, capBottom: false });
     makeMB(bucket('metal_panel_dark')).cylinder(x, z, y + 0.56, y + 0.66, 0.24, 0.24, 12, { uvScale: uvS('metal_panel_dark'), capTop: true });
     makeMB(bucket('lamp_warm')).cylinder(x, z, y + 0.09, y + 0.13, 0.55, 0.55, 16, { uvScale: 1, capTop: false, capBottom: true });
-    lights.push({ pos: [x, y, z], color, intensity, range: 15, type: 'spot', dir: [0, -1, 0], cone: [0.45, 0.72], flicker });
+    lights.push({ pos: [x, y, z], color, intensity, range: 15, type: 'spot', dir: [0, -1, 0], cone: [0.45, 0.72], flicker, swing: true });
   };
   hangLamp(-8.5, -4.6, [1.0, 0.74, 0.44], 26.0, 0);
   hangLamp(8.5, -4.6, [1.0, 0.74, 0.44], 26.0, 3);

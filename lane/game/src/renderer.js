@@ -236,7 +236,12 @@ export class Renderer {
     const allLights = [];
     const flick = opts.effectsEnabled === false ? 0 : 0;
     (this.level.lights || []).forEach((L, i) => {
-      allLights.push({ ...L, factor: flickerFactor(L.flicker, this.time, i + 1) });
+      let pos = L.pos;
+      if (L.swing) {
+        // hanging high-bay lamps sway gently on their rods
+        pos = [L.pos[0] + Math.sin(this.time * 0.8 + i * 1.7) * 0.15, L.pos[1], L.pos[2] + Math.cos(this.time * 0.61 + i * 2.3) * 0.11];
+      }
+      allLights.push({ ...L, pos, factor: flickerFactor(L.flicker, this.time, i + 1) });
     });
     if (opts.lights) for (const L of opts.lights) allLights.push(L);
 

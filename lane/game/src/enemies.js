@@ -326,7 +326,7 @@ export class EnemyManager {
         const glow = new MeshBuilder();
         glow.sphere(eye[0], eye[1], eye[2], 0.06 + k * 0.1, 0.06 + k * 0.1, 0.06 + k * 0.1, 10, 6, { uvScale: 1 });
         // fake glow via additive material with alpha through ao not set -> keep opaque bright
-        renderer.addDynamic('drone_eye', glow);
+        renderer.addDynamic(e.heavy ? 'drone_eye_amber' : 'drone_eye', glow);
       }
     }
     // projectiles as glowing cores with a tail
