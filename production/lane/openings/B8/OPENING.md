@@ -58,8 +58,12 @@ and synthetic gun and listener records.
 | O8 | head, scratch drivers | 1990 | grime: 754 pieces, none without grime or a macro row (drawn outside the root: town 75, a group 90, reported); no LEDGER.wet() | pieces above 0, none without; every lit material with a wet row | C6's wet() read alone (as at B6) |
 | O9 | head, scratch drivers | 1990 | the Pace pause page: 6 source labels, none of draw, sway, reload | each named, each its own label | no gun feel rows |
 
-The second seed's runs on the head (every oracle, O2 at 200 shots for speed) are in the run record named below if
-they finished before the push; any not finished are owed.
+Seed 20261207, every oracle on the head with the scratch drivers and the mended files (O2 asked for 200 shots): the
+same reds on the same capabilities. O1: 8 runs (keys, route R) clean, no Gun range drills; O2: no LEDGER.labBot; O3:
+13 of 15 presses refused (the mouse), no shot or click row, no shot log, no shot row in the Revolver and sawn-off
+drill; O4: pad presses accepted, no shot or click; O5: no LEDGER.shotBand; O6: no listeners; O7: data and keyboard and
+pad halves pass, 4 mouse presses refused; O8: 754 pieces, none without grime, no wet(); O9: none of draw, sway,
+reload named. About 55 minutes for the seed on one browser.
 
 ## Open points for the advisor
 
@@ -96,7 +100,7 @@ they finished before the push; any not finished are owed.
   steps, shots counted inside the pulls' windows, multi-segment shot lines allowed, the sawn-off's shot row checked in
   the Revolver and sawn-off drill, O5's rows narrowed to shot rows, a near listener behind a wall beyond 30 m allowed
   to stay in or look, O9's labels row by row, route P off by default. The head runs on seed 1990 came before them; the
-  seed 20261207 run used the mended files.
+  seed 20261207 run used the mended files and gave the same reds.
 
 ## Audit line for build/DECISIONS.md
 
