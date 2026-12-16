@@ -348,7 +348,9 @@ def slice_brief(q, job, st, claim, d):
     lines = [
         "The repository's CLAUDE.md files describe other sessions (the production session on Jafar's PC); they do not apply to you.",
         "",
-        ("You are DeepSeek V4.1 Flash, one worker of a lane of side jobs. You do one job, from scratch." if clean else
+        ("You are %s, one worker of a lane of side jobs. You do one job, from scratch." % WORKER_MODELS.get(job.get("model"), "DeepSeek V4.1 Flash") if clean else
+         "You are %s, one worker of LEDGER's lane. LEDGER is Jafar's game, a 1990 British port-town crime RPG built by AI "
+         "sessions. You do one bounded side job; you never touch the real build." % WORKER_MODELS[job["model"]] if job.get("model") in WORKER_MODELS else
          "You are DeepSeek V4.1 Flash, one worker of LEDGER's Flash lane. LEDGER is Jafar's game, a 1990 British port-town "
          "crime RPG built by AI sessions. You do one bounded side job; you never touch the real build."),
         ("This slice continues your own session: the conversation above is yours, from the slices before. Leave "
@@ -511,6 +513,18 @@ def size_words(n):
     return "%g MB" % (n / 1_000_000.0)
 
 
+WORKER_MODELS = {"deepseek-v4-pro": "DeepSeek V4 Pro"}  # a job's own model, where a rule names one (the Flash week's reader)
+
+
+def worker_vars(job):
+    """The worker's DeepSeek settings: Flash, or the job's own model where its rule names one (FLASH-WEEK-RULE: the
+    DeepSeek reader is V4 Pro). Helpers stay on Flash."""
+    m = job.get("model")
+    if m in WORKER_MODELS:
+        return FLASH_VARS.replace("ANTHROPIC_MODEL=deepseek-flash", "ANTHROPIC_MODEL=" + m, 1)
+    return FLASH_VARS
+
+
 def worker_tools(job):
     """The worker's tools: the six every worker has, and a job's own extra ones (SF1, 16 Dec 2026: sub-agents, as the
     Fable run it is measured against had)."""
@@ -536,11 +550,12 @@ def start_script(q, workers, claim):
             one = ("env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN -u LEDGER_CLAUDE_KEY %s timeout --kill-after=60 %s claude -p "
                    "\"Read %s and do what it says.\" --output-format json --max-turns 2000 $EFFORT%s "
                    "--allowedTools \"%s\" --permission-mode acceptEdits")
-            fresh = one % (FLASH_VARS, "$SECS", os.path.join(HOME, "slice-%s.md" % i), "", worker_tools(job))
+            fv = worker_vars(job)
+            fresh = one % (fv, "$SECS", os.path.join(HOME, "slice-%s.md" % i), "", worker_tools(job))
             cmd = fresh
             if job.get("resume_id"):  # a conversation the CLI cannot find starts fresh from the notes, never a lost slice
                 cmd = "{ %s || { grep -q 'No conversation found' %s && %s; }; }" % (
-                    one % (FLASH_VARS, "$SECS", os.path.join(HOME, "slice-%s.md" % i), " --resume %s" % job["resume_id"],
+                    one % (fv, "$SECS", os.path.join(HOME, "slice-%s.md" % i), " --resume %s" % job["resume_id"],
                            worker_tools(job)), e, fresh)
         # never build the game on stand-in art, nor study Saltline without its source (the 11 to 12 Dec sprint did both, all night)
         need = [("late", "late")]
@@ -1435,6 +1450,13 @@ def selftest():
           "LEDGER" in nb and "never start a sub-agent" in nb and "1 MB" in nb and "ready-made start" in nb and
           '"Bash,Read,Write,Edit,Glob,Grep,Agent,Task"' in txt and '"Bash,Read,Write,Edit,Glob,Grep"' in txt and
           "CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash" in txt, sb[:400])
+    txt_m = start_script({"slice": {"worker_end": 47}}, [{"id": "RD", "model": "deepseek-v4-pro"}, {"id": "N"}], now_z())
+    sb_m = slice_brief({"slice": {"wrap": 40, "handoff": 44, "worker_end": 47}}, {"id": "RD", "title": "t", "brief": "b",
+                       "model": "deepseek-v4-pro"}, {"slices": 0}, now_z(), "/x/jobs/RD")
+    check("a job's own model (the week's DeepSeek reader) runs on it, helpers and other jobs stay on Flash, an unknown one is ignored",
+          txt_m.count("ANTHROPIC_MODEL=deepseek-v4-pro") == 1 and txt_m.count("ANTHROPIC_MODEL=deepseek-flash") == 1 and
+          "CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash" in txt_m and "You are DeepSeek V4 Pro" in sb_m and
+          worker_vars({"model": "gpt-9"}) == FLASH_VARS, txt_m[:300])
     tdir = os.path.join(root, "claude-home", ".claude", "projects", "-x-jobs-CR", "s1", "subagents")
     os.makedirs(tdir)
     rows_t = [{"message": {"content": [{"type": "tool_use", "name": "Read", "input": {"file_path": "/x/jobs/CR/lane/game/a.js"}}]}},
