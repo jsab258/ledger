@@ -1146,7 +1146,9 @@ function resetLabDrill() {
   newWeek();
   gameLoaded();
   clearTraffic();
-  placeLabStart(drill);
+  // B2 (B-197): the Driving yard's Reset is its own start, the cab back at the yard's start with Frank at the wheel
+  if (lab.drive) placeDriveStart(drill);
+  else placeLabStart(drill);
   return true;
 }
 // B2 (6.11.1; 1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the Driving yard opens on the cab, Frank at the wheel, on open
