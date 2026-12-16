@@ -698,11 +698,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "attempt failed",
+   "status": "ready",
    "attempts": 3,
-   "slices": 1,
-   "slices_left": 4,
-   "builder_minutes": 240,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 368,
    "need": 6,
    "builder": "fable",
    "red_commit": "b73b4f0fc80afb8ff8c9eb3e44f5d8b4ec1075b5",
@@ -714,9 +714,9 @@
     "note": "red on build 5f6a5d317194, both seeds, each on its missing capability (O1 no Labs on the title, O2 no drill done, O3 Reset leaves Frank 6.384 m off the start, O5 no notes box, O6 every sound unnamed); O4 passes and is kept as a regression guard. Calibrated with scratch drivers outside the commit (README). Oracles written by hb-20261215-1727-verify, calibration finished by hb-20261215-1828-verify."
    },
    "attempt_builder": {
-    "attempt": 2,
-    "builder": "flash",
-    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$6.39 + one slice US$1.00 within the cap US$15; reading 75% at 2026-12-16T06:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 5 intervals)"
+    "attempt": 3,
+    "builder": "opus",
+    "why": "after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-16T08:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 4 intervals)"
    },
    "last_failure": {
     "attempt": 2,
@@ -731,6 +731,15 @@
     "n": 2,
     "by": "advisor",
     "why": "hb-20261216-0144-build and hb-20261216-0343-build were held on the Saltline page read before any builder started (build.md step 3, narrowed)"
+   },
+   "escalation": {
+    "at": "2026-12-16T09:55+01:00",
+    "by": "hb-20261216-0952-verify",
+    "recovery": "build/RECOVERY/B1.md",
+    "merge_commit": "f5f47c389",
+    "restore_commit": "66378c668",
+    "attempt2_last": "de89566be",
+    "oracles_amended": "none (A5-O1, O2, O4 checked against A5 Finish, S01 Must happen, 6.1.1 and VERB-BOOK the pick, and kept; B1-O6 stands as ruled)"
    }
   },
   {
@@ -3776,6 +3785,163 @@
    },
    "session_ms": "not reported",
    "note": "Second role of this session, continuing the B1 check from in_hand (neither commit moved). Check 4: A2 O1 to O3, A3 O1 to O4, A4 O1 to O4 (S01 from New game), A6 O1 to O5 pass; A1 O1, O4, O5 (passes with LEDGER_NODE_MODULES set), O6, O8 pass, the rest not seen; A5 O1, O2, O4 red on both seeds, the use key at Sheila opening B-184's Which? choice; C5b not run. Check 5: runtime monitors over 6,000 ticks twice, no kind new against the head (head 11 kinds, B1 10), no page errors. Failure note and picture pushed to stage-1-wip/B1 (06a46d77f). session_tokens are the whole session's. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-0952-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T09:52+01:00",
+   "end": "2026-12-16T09:56+01:00",
+   "minutes": 4,
+   "status": "red",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 76,
+     "cache_read": 3397383,
+     "cache_write": 88790,
+     "output": 15705
+    },
+    "total": 3501954,
+    "messages": 38,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "B1 escalation after the second failure, from in_hand: build/RECOVERY/B1.md written; A5-O1, O2, O4 checked against their sources and kept (6.1.1 and VERB-BOOK: the person offered first takes the use key, a door in the same reach goes to the pick; B-184's written question overturned); B1-O6 stands. stage-1-wip/B1 merged with stage-1-build (f5f47c389) and restored to stage-1-build's game by one commit (66378c668), pushed. B1 red for attempt 3, slices 0, slices_left 4. No pictures judged; nothing played. For the advisor: the dice-like cubes on Mickey's office shelf noted by the attempt 2 verifier (content rule) are named in the recovery brief, not B1's to mend."
+  },
+  {
+   "run": "hb-20261216-0956-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-16T09:56+01:00",
+   "end": "2026-12-16T11:05+01:00",
+   "minutes": 69,
+   "status": "building (paused)",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-16T08:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 4 intervals)",
+   "checkpoint": "e0f14b7df",
+   "builder_tokens": {
+    "total": 252812,
+    "tool_uses": 148
+   },
+   "builder_ms": 3951023,
+   "builder_tokens_split": {
+    "fresh_input": 275,
+    "cache_read": 23160443,
+    "cache_write": 251047,
+    "output": 97355
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 129,
+     "cache_read": 6909419,
+     "cache_write": 233609,
+     "output": 27170
+    },
+    "total": 7170327,
+    "messages": 65,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
+   },
+   "session_ms": "not reported",
+   "guard_faults": "read-only guard names build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg: the verifiers' own failure-note pictures (931ab5ce6, 06a46d77f), on stage-1-wip/B1 and not on stage-1-build, not the builder's changes; they stay on the branch. Correction to hb-20261216-0956-build's line: its restore commit did not remove them, and the HANDOFF.json faults entries for them (both slices) are this false flag, not builder faults.",
+   "note": "Attempt 3 slice 1 from build/RECOVERY/B1.md. Builder restored attempt 2's lab, B-188 person first with the use key and doors by the pick (Tab, pad LB, data-door panel), B-189 door creak kept 3.0 s. Builder reports A5 O1 to O4 pass both seeds; B1 O1 to O6 pass both seeds; second route O6 passes at 3.0 s; A1 to A4 pass; owed: B1 twice on the final build, A6 and C5b's machine oracles."
+  },
+  {
+   "run": "hb-20261216-1104-build",
+   "role": "build",
+   "step": "B1",
+   "start": "2026-12-16T11:04+01:00",
+   "end": "2026-12-16T12:08+01:00",
+   "minutes": 64,
+   "status": "ready",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-16T10:14+01:00 + 0.00 Fable builder hours x f 21.8 (one interval measured (21.8), the higher of it and 7.0)",
+   "checkpoint": "e86d51dbd",
+   "builder_tokens": {
+    "total": 209769,
+    "tool_uses": 106
+   },
+   "builder_ms": 3685613,
+   "builder_tokens_split": {
+    "fresh_input": 202,
+    "cache_read": 15478959,
+    "cache_write": 184598,
+    "output": 74290
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 155,
+     "cache_read": 9096079,
+     "cache_write": 249227,
+     "output": 36054
+    },
+    "total": 9381515,
+    "messages": 79,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
+   },
+   "session_ms": "not reported",
+   "guard_faults": "read-only guard names build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg: the verifiers' own failure-note pictures (931ab5ce6, 06a46d77f), on stage-1-wip/B1 and not on stage-1-build, not the builder's changes; they stay on the branch. Correction to hb-20261216-0956-build's line: its restore commit did not remove them, and the HANDOFF.json faults entries for them (both slices) are this false flag, not builder faults.",
+   "note": "Attempt 3 slice 2: no game change (build 7c8d34a92e7c); the regression slice 1 owed. Builder reports B1 O1 to O6 both seeds and the second route pass, A5 O1 to O4, A6 O1 to O5, C5b O1, O3 to O6, C5 O1 to O3, O5, O7, A1-O10 pass; not run: C5-O4, C5-O8, a second plain B1 run, A2-O3; some runs shared the machine against the brief's one browser at a time."
+  },
+  {
+   "run": "hb-20261216-1243-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T12:43+01:00",
+   "end": "2026-12-16T13:53+01:00",
+   "minutes": 70,
+   "status": "in hand",
+   "note": "Checked B1 attempt 3 (ready). Ready-made start assembled and matched; no replay for B1 on lane-2026-11. Checks 1 and 2 pass (B1-O1 to O6 twice on both seeds, same record), route as in in_hand; regression A2, A3, A5 (the attempt 2 failure) pass; static invariants clean; audits drafted. Owed to the next verify session from in_hand: the rest of check 4 (A6, A1, C5b, C5), check 5's monitors, then green or failure. Pictures: none judged (B1's oracles judge none; check 8 has no floor); not blind: a commit subject naming the builder was seen before the checks, which judge nothing by eye. Model: Claude Opus 5.5.",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 131,
+     "cache_read": 7054591,
+     "cache_write": 110689,
+     "output": 20277
+    },
+    "total": 7185688,
+    "messages": 67,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/6162773a-fe8e-5a81-9a20-782cb370a197.jsonl"
+   },
+   "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261216-1351-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T13:51+01:00",
+   "end": "2026-12-16T14:53+01:00",
+   "minutes": 62,
+   "status": "in hand",
+   "note": "Second role of this session, continuing the B1 check from in_hand (neither commit moved). Check 3 passes (route pick: R on 1990, P on 20261207, O1 to O6). Check 4: A6 O1 to O5 and C5b's machine oracles pass; A1 all but O2 pass, A1-O2's tick budget failed once under the load of three browsers and is owed a re-run alone. Check 5's monitors not reached. Pictures: none judged. session_tokens are the whole session's. Model: Claude Opus 5.5.",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 187,
+     "cache_read": 11577314,
+     "cache_write": 132949,
+     "output": 29354
+    },
+    "total": 11739804,
+    "messages": 97,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/6162773a-fe8e-5a81-9a20-782cb370a197.jsonl"
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -4418,16 +4584,35 @@
  ],
  "in_hand": {
   "step": "B1",
-  "check": "escalation after the second failure (BUILD-METHOD 4.5 Attempts; verify.md 'A check fails')",
-  "by": "hb-20261216-0837-verify",
-  "at": "2026-12-16T09:37+01:00",
-  "owed": [
-   "build/RECOVERY/B1.md from both failure notes (attempt 1: B1-O6 door not heard; attempt 2: A5 regression from B-184) and the code",
-   "each failing oracle checked against its source line (B1-O6 passed in attempt 2; A5-O1, O2, O4 rest on A5 Finish and S01 Must happen)",
-   "the red commit b73b4f0fc's files restored on stage-1-wip/B1 by one new commit (never a force-push)",
-   "status red for attempt 3, slices_left 4"
+  "check": "verification of attempt 3 (status ready)",
+  "by": "hb-20261216-1243-verify, continued by hb-20261216-1351-verify",
+  "at": "2026-12-16T14:52+01:00",
+  "commits": {
+   "wip": "e86d51dbdffc",
+   "build": "193f9771694e",
+   "merge_base": "7f7e1787654f64f8c7162a36adf29214cff71923",
+   "up_to_date_merge_local": "5e11f0a0ad70 (not pushed; remake it: merge origin/stage-1-build into stage-1-wip/B1)",
+   "dist_build": "7c8d34a92e7c"
+  },
+  "seeds": [
+   1990,
+   20261207
   ],
-  "notes": "Audits of B-175 to B-187 drafted, none overturned so far except that B-184's shared prompt must not stand between a person and talk; B-186's 3.0 s door creak was lengthened for the harness's sampler and should be judged by ear against a real door's length. Picture seen in Mickey's office: two black cubes with white pips on the shelf behind the counter read as dice (content rule: no gambling shown); not B1's, for the advisor or the next review."
+  "done": {
+   "1_guards": "clean (readonly_guard from the trusted copy, base the merge-base 7f7e17876, head origin/stage-1-wip/B1: the two guarded paths are build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg, added only by the verifiers' failure-note commits 931ab5ce6 and 06a46d77f, not by the builder; HANDOFF.json's two faults name the same verifier pictures, no builder change, so they fail nothing; DECISIONS.md and PROGRESS.md only added to against the merge-base (from the restore commit 66378c668 the guard sees the advisor's lines moved by the append-log merge, same text); no file over 500 KB; no image outside build/diag/)",
+   "2_oracles_twice": "pass: B1-O1 to O6 all pass on both seeds in two full runs (21.5 and 22.6 minutes) on the branch merged with stage-1-build 193f97716 (build 7c8d34a92e7c, the builder's B-189 build); records identical on every stepped-clock field; the only differences are the real-time mix() sampler's sound lists (5 drill entries) and the note's stored date",
+   "3_route": "pass: --route pick (24.4 minutes), seed 1990 route R (a reload inside each drill: windows from the drills' own plays, e.g. Pace mark 27 to 412, replay 193), seed 20261207 route P (pad, untold); B1-O1 to O6 all pass",
+   "static": "dead rules 0; determinism lint 0 in 122 files; numbers lint 0 in 118 files; data validator 0 failures in 292 files (0 of 9800 records without src); cover check 0 failures; HANDOFF.json VALID (slice, B1, attempt 3); B1's seven rows homed in src/labs.js's Builds line",
+   "6_audits_draft": "B-188 accepted (carries RECOVERY/B1.md changes 1 and 2: the person first on the use key, doors by the pick drawn as a data-door panel; B-184 parts 1 and 3 withdrawn). B-189 accepted with a note: the 3.0 s door creak is a stand-in kept so B1-O6 passes under load; judged by ear when the PC's door files come (RECOVERY change 3 asked to prefer a real length, not required). B-175 to B-187 as drafted by hb-20261216-0743-verify.",
+   "8": "nothing to compare (QR-WALK and FEEL-NUMBERS have no floor)",
+   "4_regression": "A2 O1 to O3 pass; A3 O1 to O4 pass; A4 O1 to O4 pass (S01 from New game); A5 O1 to O4 pass on both seeds (the one attempt 2 failed); A6 O1 to O5 pass; C5b's machine oracles O1, O4, O5 pass (O2 and O3 are its judged halves, red only for the absent verdicts record C5B_VERDICTS; B1 changes neither the street picture nor its cars); A1 O1 and O3 to O9 pass, A1-O2 (tick budget, a timing oracle) failed once in a run made while two other test browsers shared this four-core machine: it must be re-run alone before it can fail the step, and if it fails again, run on stage-1-build's head build 5f6a5d317194 the same way (a failure that shows on the head is not B1's)"
+  },
+  "left": [
+   "4: re-run A1-O2 alone on the B1 build (node test/oracles/A1/run.mjs DIST --ready-start /home/claude/ready-start --only O2), no other browser running; on a second fail, the same on the head build",
+   "5 runtime monitors (harness/monitors/run_base.mjs on the B1 build and on the head build, 6,000 ticks, no kind new against the head), door outputs, position guard",
+   "6 audits as drafted (B-188 accepted; B-189 accepted with the by-ear note; B-175 to B-187 as hb-20261216-0743-verify drafted)",
+   "then green (merge as one commit 'B1 green', saves, frozen drivers, codebase map, COVERAGE-1.csv, STATE.json) or the failure note"
+  ]
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
