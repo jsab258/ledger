@@ -13,6 +13,11 @@ Status: continue. C6-O1, C6-O3, C6-O7 and C5b-O6 pass on both seeds (one run eac
 - node build.mjs --out /home/claude/dist-SC6: built.
 - Frames (seed 1990, 1,700 steps to clear the opening hints, 270-step settle, 1600x900 JPEG under 500 KB): test/builder/SC6/game-{landing-grey,landing-bright,landing-rain,mickeys_front-grey,mickeys_front-bright}.jpg beside fable-{landing-grey,landing-bright,mickeys_front-grey,mickeys_front-bright}.jpg. His eye state: grey landing 0.848, grey Mickey's 0.930; both bright stands at the 0.6 floor.
 
+## Frames read beside F01's
+- landing bright: washed out beside F01 (sky and water near white, deck pale, shadows faint).
+- Mickey's front bright: brick reads warmer and shadows show under the car and crates, but the flags stay pale and grey, the sky is dark storm-cloud and there is no low sun glare like F01's; below F01.
+- landing grey, landing rain, Mickey's front grey: not yet compared in this slice.
+
 ## What changed, by file
 - src/main.js: hook.wet() material merge fixed for a material drawn both indoors and outdoors (outdoor flips true and the row/wetness update), glass row forced to 0,1,0,0 whenever kind is glass; kind falls back to default. (Plus slice 1's wet() footprint rule, coat wetness and coatStep.)
 - src/render/effects.js: wetLook coat fields (slice 1).
