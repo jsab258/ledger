@@ -1,0 +1,289 @@
+{
+ "keyframes": [
+  {
+   "set": "B2-look-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit open asphalt yard with a terrace backdrop; the white cab with the MICKEY'S CARS sign is centred and a head shows through the rear glass."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The figure sits upright inside the cab at normal scale, with no float or clipping visible."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The top bar 'Driving yard \u2014 Reset [R] / pad Y' and 'E Get out' are inside their boxes with high contrast; the prompt sits over the top of the plate but the plate stays readable."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The occupant's head is on the cab's left (nearside) seat, not at a right-hand wheel, so Frank does not read as at the wheel of a British cab."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Cab front corner on a level dark yard with brick terraces behind; plate, sign, mirrors and wheel through the glass are all clear."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated inside the cab; nobody is floating or clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are fully inside their boxes and legible."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The steering wheel is on the right and empty, while the occupant sits behind the left A-pillar in the passenger seat, contradicting 'Frank at the wheel'."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Front corner of the cab on the yard, brick buildings left and open ground right; clearly drawn."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "A head shows behind the wheel inside the cab, seated, at normal scale."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is legible and unclipped."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Cab at rest, front corner as labelled, occupant appears behind the wheel; at 12:00 in the dry, the scene is overcast and dim but not night."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Rear corner of the cab with plate, lamps and sign on the open yard; port terraces in the distance."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated inside; the cab sits on its wheels with a contact shadow."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is legible and inside its boxes."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The occupant sits on the near (left) front seat beside the window, not on the right-hand driver's side, so he is not at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Rear corner view, cab clear on wide level hardstanding."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated inside at normal scale."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is legible and unclipped."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Through the rear glass the head is on the cab's left side, away from the driver's seat."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Same clear chase view of the cab on the yard."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated inside the cab."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are legible; the prompt overlaps the plate's upper edge only."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Control is said to be Frank's at the wheel, but his head shows in the left (passenger) seat."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit yard, cab and sign clear, head visible through the rear glass."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated, at normal scale."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is fully legible and inside its boxes."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The occupant sits on the cab's left seat, not at a right-hand wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Front corner of the cab before brick terraces; well drawn."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated inside the cab."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is legible."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The right-hand wheel is empty; the occupant is behind the left A-pillar."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Front corner on the yard, clearly drawn."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "A head is seated behind the wheel."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is legible."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Cab at rest, front corner, occupant appears behind the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Rear corner on open hardstanding, clear."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated; the cab is grounded with a shadow."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is legible."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The occupant sits on the near-left front seat, not the right-hand driver's seat."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Rear corner view of the cab on the yard."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated inside."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is legible."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The head shows on the cab's left side through the rear glass, not at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Clear chase view of the cab on the yard."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "The occupant is seated inside."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Text is legible and inside its boxes."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Frank should be at the wheel with control, but his head is in the left seat."
+    }
+   }
+  }
+ ],
+ "floor": {
+  "pass": true,
+  "why": "The cab model matches or beats the floor cars: lofted saloon, glass through to seats and wheel, mirrors, wipers, a readable invented plate and a roof sign, set on level drawn ground. It is weaker in that the yard is dim and near-black, the far backdrop is low-detail flat terraces, and the open yard lacks the floor streets' kerbs and markings, but it reads at least as good overall. Separately, Frank appears seated on the left while the wheel is on the right."
+ },
+ "judge": "blind judge (claude-opus-5-5 through the API), given only the frames, the rubric, the standard and the floor",
+ "usage": {
+  "input_tokens": 30902,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 5915,
+  "output_tokens_details": {
+   "thinking_tokens": 3265
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ }
+}

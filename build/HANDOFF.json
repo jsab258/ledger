@@ -1,113 +1,23 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "B2",
  "attempt": 2,
- "slice": 1,
- "run": "hb-20261216-1853-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T19:20+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "Driving yard start moved onto land: level asphalt hardstanding at the street's height drawn on the map's empty land north-west of the Hook (data/labs.json drive_yard.yard, x -20..75, y 26..122), with the drawn land eased down under it and back over 26 m (src/render/maptown.js); start x 23, y 42, heading north, 80 m ahead and 40 m each side clear of plots, roads, lamps, bollards, props and water.",
-  "In lab.drive only the cab's collision world is map.json's own frame: plot outline boxes, map posts, map water and footprint (src/game/mapwalk.js LAB_SOLIDS, LAB_POSTS, labBlocked; src/qr/cab.js collide; src/drive.js postAt, blockedAt, postsNow); the story's driving in src/map.js is unchanged.",
-  "A lab drill with no goals (the Driving yard's drills are B3's) no longer shows 'complete'; its bar reads 'Driving yard — Reset [R] / pad Y' (src/labs.js labStep)."
- ],
- "files_touched": [
-  "src/render/maptown.js",
-  "data/labs.json",
-  "data/schemas.json",
-  "src/game/mapwalk.js",
-  "src/qr/cab.js",
-  "src/drive.js",
-  "src/labs.js",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md"
- ],
- "failing_oracles": [],
- "open_items": {
-  "not_designed": [
-   "The Driving yard's six drills (corners, handbrake, wet and dry, chase, fare stop, quay edge) and their goals are B3's; the B2 yard is open ground with no drill list yet, so a player entering it can drive freely and Reset."
-  ],
-  "cannots": [
-   {
-    "what": "No existing flat open land in data/map.json gives an 80 m by 40 m (each side) clear box at height 0: the Hook's open field rises 0.3 to 2.7 m and holds old prototype boxes, while the quay road is only about 14 m wide between the sea and the buildings; the only flat 80x40 rectangles found on land overlapped drawn plots or water.",
-    "workaround_tried": "Scanned the map's terrain height, plots, water, lamps, bollards and props at 1 m resolution for axis-aligned 80x40 and 80x80 clear boxes; none on land at height 0. Chose an empty plot-free area north-west of the Hook (x -20..75, y 26..122), drew the lab's own level hardstanding there from data/labs.json drive_yard.yard, and eased the drawn land down under it and back over 26 m."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "data/labs.json drive_yard.start.x/y/ang/hour/wet/kind",
-    "source": "builder's first values (B-192; 12:00 dry)"
-   },
-   {
-    "row": "data/labs.json drive_yard.yard x0,y0,x1,y1,level,under,blend_m",
-    "source": "builder's first values (B-192)"
-   },
-   {
-    "row": "src/game/mapwalk.js labBlocked default radius",
-    "source": "data/tune.json kit.walk.lamp_m"
-   }
-  ],
-  "proxies": [],
-  "player_moments": [
-   "Entering the Driving yard has no drill or goal yet (B3's): the player finds open level asphalt, the cab at rest and the Reset hint, and may wonder what to do; the drills are listed for B3."
-  ]
- },
- "owed_art": [],
- "decision_lines": [
-  "B-190",
-  "B-191",
-  "B-192",
-  "B-193"
- ],
- "minutes": 29,
+ "run": "hb-20261216-2024-verify",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-16T20:45+01:00",
+ "check": "2 oracles twice: O5's judged half (the keyframe rubric, by the blind judge)",
+ "seed": "1990 and 20261207 (both the same)",
+ "game_time": "the yard's start, 12:00 dry, the cab at rest",
  "faults": [],
- "next_action": "Run the verifier's deciding run on this build: both seeds B2 O1 to O7 and the second route (P or R), with the blind judge for O5 against QR-CAR's floor and the fresh reviewer for O6. B3 can then build the six Driving yard drills on the yard rect (data/labs.json drive_yard.yard); B-192 puts the lab's collision in map.json's frame and B-193 keeps the empty yard from reading complete.",
- "working_note": {
-  "built": [
-   "Driving yard on a drawn level asphalt hardstanding at the street's height on empty map land north-west of the Hook (data/labs.json drive_yard.yard, x -20..75, y 26..122), land eased down under it and back over 26 m (src/render/maptown.js).",
-   "Cab start at x 23, y 42 heading north with 80 m ahead and 40 m each side clear; lab.drive collision uses map.json's plots, posts, water and footprint (src/game/mapwalk.js LAB_SOLIDS/LAB_POSTS/labBlocked, src/qr/cab.js, src/drive.js).",
-   "Empty-goal lab drill no longer shows 'complete'; bar reads 'Driving yard — Reset [R] / pad Y' (src/labs.js labStep)."
-  ],
-  "next": [
-   "B2 attempt 2 slice 1 ready to verify on build 01c8eb506067: O1 and O4 seed 1990 pass, O2 both seeds pass at 30/60/144 fps, route R seed 20261207 passes, O3 seed 20261207 passes, O7 passes, O5/O6 machine halves pass both seeds (12 O6 frames, none flat or near black); O5 blind judge and O6 fresh reviewer are owed at verification.",
-   "B3 owns the Driving yard's drills (6.11.3) and can build them inside the yard rect; the lab collision is now map.json's own frame."
-  ],
-  "files": [
-   "data/labs.json: drive_yard.start (23,42,north) and drive_yard.yard (hardstanding rect, level 0.01, under -0.06, blend 26 m).",
-   "data/schemas.json: labs.json drive_yard.yard property.",
-   "src/render/maptown.js: reads labs.json yard, eases the land mesh under it, draws the asphalt hardstanding.",
-   "src/game/mapwalk.js: LAB_SOLIDS, LAB_POSTS, labBlocked in map.json's frame.",
-   "src/qr/cab.js: collide uses LAB_SOLIDS/LAB_POSTS and no PROPS in lab.drive.",
-   "src/drive.js: blockedAt/postsNow lab branches for postAt, solidAt, deepIn, footClear, exit.",
-   "src/labs.js: labStep leaves done false for an empty goals list.",
-   "build/DECISIONS.md: B-192 (yard place, hardstanding, map-frame lab collision), B-193 (no complete bar for an empty-goal lab)."
-  ],
-  "tests_ran": [
-   {
-    "test": "B2 O1,O4 seed 1990 on build cbe7708f5909 and O1 on 01c8eb506067",
-    "result": "pass both devices: moved 14.729 m in 180 steps, turn 28.4/31.1 deg, fast 12.5/12.4 m/s, stop 0.001; O4 rest 5.507 m back, 1.8 m up, 62 deg, no clip"
-   },
-   {
-    "test": "B2 O2 both seeds (30/60/144 fps + still) and route R seed 20261207 on build cbe7708f5909",
-    "result": "pass: seed 1990 840b1a877a654bdd all fps, moved 56.973 m; seed 20261207 db3789f2e995bdec all fps; reload mark 415 same sha"
-   },
-   {
-    "test": "B2 O3 seed 20261207 on build cbe7708f5909",
-    "result": "pass: 144 fps calls 60..600, one-frame 0/1, one second 60, refusals keep contract and bank nothing"
-   },
-   {
-    "test": "B2 O5,O6 machine halves both seeds on build cbe7708f5909; O5 seed 1990 on 01c8eb506067",
-    "result": "machine pass: 10 keyframes, 12 O6 frames none flat/near black; judge owed for O5 and O6"
-   },
-   {
-    "test": "B2 O7 on build 01c8eb506067",
-    "result": "pass: vehicle/params/camera unchanged, cab.js Vehicle 120, cabcam.js ChaseCam, no other chase camera"
-   },
-   {
-    "test": "Lints and data validator on final tree",
-    "result": "numbers 0 over record in 118 files; determinism 0 in 122 files; data validator 0 failures in 292 files / 9801 records"
-   }
-  ]
- }
+ "console_errors": [],
+ "invariant": null,
+ "last_screen": "the bar 'Driving yard — Reset [R] / pad Y'; 'E Get out' over the cab",
+ "screenshot": "build/diag/B2/b2-attempt2-frank-in-left-seat.jpg",
+ "failing_oracles": [
+  {
+   "oracle": "B2-O5",
+   "last_error": "judged by the blind judge: Frank sits in the cab's left (nearside, passenger) front seat while the steering wheel is on the right and empty, so 'Frank at the wheel' fails action_matches_state in 10 of 12 frames on both seeds (every frame where the cabin shows: from behind his head is on the left, from the front corner the right-hand wheel has nobody at it). Everything else the judge passed: the yard now reads as open drawn hardstanding on land, the bar no longer says complete, and the cab is at least as good as QR-CAR's floor. Verdicts: build/diag/B2/B2_LOOK_VERDICTS-attempt2.json"
+  }
+ ],
+ "next_action": "Seat Frank in the cab's driving seat, on the right of a British right-hand-drive car, at the wheel, in the drawn cabin (src/render/sync.js where Frank is placed at the wheel, and the cab's seat offsets in its data with their src); check by looking at O5's frames that his head is behind the right-hand wheel from the front corner and on the right through the rear glass. All machine checks passed on attempt 2: O1 to O4 and O7 twice on both seeds with the same save texts, the second route (P and R), the lints, and regression A2, A3, A6 and B1. B2-O5's start frame is now the game's own camera (an oracle amendment of 16 Dec 20:35, its audit line in build/DECISIONS.md)."
 }
