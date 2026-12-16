@@ -15,6 +15,13 @@ PY="python3 $HERE/lease.py"
 REFRESH_S=${LEASE_REFRESH_S:-300}
 CHECKPOINT_S=${LEASE_CHECKPOINT_S:-600}
 HARD_S=${LEASE_HARD_S:-4800}
+# A build slice whose session has not started its builder 25 minutes after the keeper started stops being kept alive
+# (advisor, 16 Dec 2026: on the night of 15 to 16 Dec four sessions held the lease for 76 minutes each, waiting on a
+# call before their builder, and the build lost two hours a time). The session writes its stage to the stage file
+# (build.md); with no "4" or later there by then, refreshing stops, the stamp goes dead 12 minutes later and the next
+# hourly start takes over and records the stop with its stage.
+NOBUILDER_S=${LEASE_NOBUILDER_S:-1500}
+STAGE_FILE=${LEDGER_STAGE_FILE:-/home/claude/stage}
 
 stop_runs() {  # the browsers and test runs this session started
   pkill -f 'chrom(e|ium).*--headless' 2>/dev/null; pkill -f headless_shell 2>/dev/null
@@ -25,6 +32,7 @@ stop_runs() {  # the browsers and test runs this session started
 keep() {
   local run=$1 step=${2:-} start now last_cp
   local REFRESH_S=${LEASE_REFRESH_S:-$REFRESH_S} HARD_S=${LEASE_HARD_S:-$HARD_S} CHECKPOINT_S=${LEASE_CHECKPOINT_S:-$CHECKPOINT_S}
+  local NOBUILDER_S=${LEASE_NOBUILDER_S:-$NOBUILDER_S} STAGE_FILE=${LEDGER_STAGE_FILE:-$STAGE_FILE}
   start=$(date +%s); last_cp=$start
   while :; do
     sleep "$REFRESH_S"
@@ -33,6 +41,13 @@ keep() {
       echo "lease.sh: the hard limit; refreshing stops and the session's runs are stopped"
       stop_runs
       exit 0
+    fi
+    if [ -n "$step" ] && [ $((now - start)) -ge "$NOBUILDER_S" ]; then
+      local stg; stg=$(head -c 1 "$STAGE_FILE" 2>/dev/null)
+      case "$stg" in [4-9]) ;; *)
+        echo "lease.sh: no builder $(( (now - start) / 60 )) minutes after the keeper started (stage: $(head -n 1 "$STAGE_FILE" 2>/dev/null || echo none)); refreshing stops so the next start can take over"
+        exit 3 ;;
+      esac
     fi
     $PY refresh "$run" >/dev/null || { echo "lease.sh: the lease is no longer this run's; stopping"; stop_runs; exit 1; }
     if [ -n "$step" ] && [ $((now - last_cp)) -ge "$CHECKPOINT_S" ]; then
@@ -56,8 +71,26 @@ selftest() {
   refreshed=$(git log --oneline origin/stage-1-lease 2>/dev/null | grep -c alive)
   kill -0 $fake 2>/dev/null && alive=1
   cd / && rm -rf "$t"
-  if [ "$refreshed" -ge 1 ] && [ "$alive" = 0 ]; then echo "ok   the loop refreshed ($refreshed) and at the hard limit stopped refreshing and stopped the planted browser"; return 0; fi
-  echo "FAIL the loop: refreshed $refreshed, planted browser still alive: $alive"; kill $fake 2>/dev/null; return 1
+  if [ "$refreshed" -ge 1 ] && [ "$alive" = 0 ]; then echo "ok   the loop refreshed ($refreshed) and at the hard limit stopped refreshing and stopped the planted browser"; else
+    echo "FAIL the loop: refreshed $refreshed, planted browser still alive: $alive"; kill $fake 2>/dev/null; return 1; fi
+  # 16 Dec 2026: a build keeper whose session never reaches its builder stops refreshing; one that does keeps going
+  local t2 sf rc1 rc2; t2=$(mktemp -d); sf="$t2/stage"
+  git init -q --bare -b main "$t2/o.git"; git clone -q "$t2/o.git" "$t2/c" 2>/dev/null
+  cd "$t2/c" && git config user.email t@example.invalid && git config user.name t
+  echo x > R && git add R && git commit -q -m base && git push -q origin HEAD:main 2>/dev/null
+  $PY claim run-nb build A1 >/dev/null
+  echo "3 slice brief" > "$sf"
+  ( LEASE_REFRESH_S=1 LEASE_HARD_S=8 LEASE_NOBUILDER_S=2 LEASE_CHECKPOINT_S=600 LEDGER_STAGE_FILE="$sf" keep run-nb A1 ) > "$t2/o1" 2>&1; rc1=$?
+  $PY stop run-nb >/dev/null; $PY claim run-nb2 build A1 >/dev/null
+  echo "4 builder running" > "$sf"
+  ( LEASE_REFRESH_S=1 LEASE_HARD_S=4 LEASE_NOBUILDER_S=2 LEASE_CHECKPOINT_S=600 LEDGER_STAGE_FILE="$sf" keep run-nb2 A1 ) > "$t2/o2" 2>&1; rc2=$?
+  local said said2; said=$(cat "$t2/o1"); said2=$(cat "$t2/o2")
+  cd / && rm -rf "$t2"
+  # the second keeper ends at the (test) hard limit, exit 0, or when lease.py's own hard limit refuses a refresh, exit 1;
+  # never by the no-builder rule
+  if [ "$rc1" = 3 ] && echo "$said" | grep -q "no builder" && [ "$rc2" != 3 ] && ! echo "$said2" | grep -q "no builder"; then
+    echo "ok   a build keeper with no builder stage stops refreshing (exit 3); with stage 4 it keeps going to the hard limit"; return 0; fi
+  echo "FAIL no-builder rule: first exit $rc1 ($said), second exit $rc2 ($said2)"; return 1
 }
 
 case "${1:-}" in

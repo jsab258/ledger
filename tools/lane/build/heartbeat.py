@@ -127,6 +127,11 @@ WORK_ROLES = ("build", "verify", "review", "gate")
 REAL_BUILD, REAL_LEASE = "stage-1-build", "stage-1-lease"
 _COUNT_UNCLEAN = True  # the selftest turns it off once, as its planted fault
 _COUNT_UNCLEAN_FABLE = True  # likewise for the unclean builds in the Fable meter
+# Builder progress (advisor, 16 Dec 2026, after the lost night of 15 to 16 Dec: four build sessions held their lease all
+# night and never reached their builder): main sets this to f(step, since_iso, until_iso) -> the number of commits on
+# the step's branch touching the builder's code (src, data, test, content) in that span, or None when unknown.
+_BUILDER_COMMITS = None
+BUILDER_PATHS = ["src", "data", "test", "content"]
 _HONOUR_WEEK_CEILING = True  # the selftest turns it off once, as its planted fault
 
 
@@ -442,7 +447,10 @@ def unpriced_flash_runs(state, since, until, priced):
         if x.get("role") != "build" or not x.get("start") or not (since <= t(x["start"]) <= until):
             continue
         flashy = session_builder(x) == "flash" or str(x.get("did") or "").strip().lower().startswith("flash builder not available")
-        if flashy and x.get("run") not in priced:
+        # 16 Dec 2026 (the fairness audit): a session whose builder never started spent nothing at DeepSeek
+        never = str(x.get("status") or "").strip().lower() in ("builder not started",) or \
+            str(x.get("note") or "").strip().lower().startswith(("preflight failed", "no slice run"))
+        if flashy and not never and x.get("run") not in priced:
             out.append(x.get("run")); seen.add(x.get("run"))
     for u in state.get("unclean_stops", []):
         if u.get("role") != "build" or not u.get("claimed") or u.get("run") in priced or u.get("run") in seen:
@@ -452,6 +460,13 @@ def unpriced_flash_runs(state, since, until, priced):
         entry = step_entry(state, u.get("step")) or {}
         ab = entry.get("attempt_builder") or {}
         if ab.get("builder") == "flash":
+            # 16 Dec 2026 (the fairness audit): a stop that never reached its builder spent nothing at DeepSeek
+            n = u.get("builder_commits")
+            if n is None and u.get("count_slice") is not False and _BUILDER_COMMITS:
+                upto = (t(u["claimed"]) + dt.timedelta(minutes=EXPIRE_MIN)).isoformat()
+                n = _BUILDER_COMMITS(u.get("step"), u["claimed"], upto)
+            if u.get("count_slice") is False or n == 0:
+                continue
             out.append(u.get("run"))
     return out
 
@@ -689,8 +704,20 @@ def pending_unclean(state, stamp, now):
         how = "expired (marked so)"
     else:
         how = "dead (last refresh %s, not refreshed for %d minutes)" % (refreshed.astimezone(ZURICH).strftime("%H:%M"), LIVE_REFRESH_MIN)
-    return {"run": stamp.get("run"), "role": stamp.get("role"), "step": stamp.get("step"), "claimed": stamp["claimed"],
-            "refreshed": stamp.get("refreshed") or stamp["claimed"], "lease": how}
+    p = {"run": stamp.get("run"), "role": stamp.get("role"), "step": stamp.get("step"), "claimed": stamp["claimed"],
+         "refreshed": stamp.get("refreshed") or stamp["claimed"], "lease": how}
+    if stamp.get("stage"):
+        p["stage"] = stamp["stage"]  # how far the session got through its brief (lease.py reads the session's stage file)
+    if p["role"] == "build" and _BUILDER_COMMITS:
+        n = _BUILDER_COMMITS(p["step"], p["claimed"], p["refreshed"])
+        if n is not None:
+            p["builder_commits"] = n
+            if n == 0:
+                # it held the lease but never reached its builder: no slice was used (16 Dec 2026)
+                p["count_slice"] = False
+                p["note"] = ("no commit to the builder's code on the step's branch between its claim and its last refresh: "
+                             "it never reached its builder, so the slice is not counted")
+    return p
 
 
 def with_pending(state, p):
@@ -698,7 +725,7 @@ def with_pending(state, p):
     in unclean_stops and, for a build, one more slice of its attempt used."""
     eff = json.loads(json.dumps(state))
     eff.setdefault("unclean_stops", []).append(dict(p, pending=True))
-    if p.get("role") == "build":
+    if p.get("role") == "build" and p.get("count_slice", True):
         for s in eff.get("steps", []) + eff.get("side_list", []):
             if s.get("id") == p.get("step"):
                 s["slices"] = s.get("slices", 0) + 1
@@ -734,6 +761,26 @@ def unclean_block(state):
     return None
 
 
+def stuck_rows(state):
+    """A row when the last two unclean build stops on a step both reached no builder (builder_commits 0, recorded or
+    pending): the build is held somewhere before its builder, the same way, hour after hour (16 Dec 2026)."""
+    rows = []
+    steps = []
+    for u in state.get("unclean_stops", []):
+        if u.get("step") and u["step"] not in steps:
+            steps.append(u["step"])
+    for step in steps:
+        builds = [u for u in unclean_run(state, step) if u.get("role") == "build"]
+        last = builds[-2:]
+        if len(last) == 2 and all(u.get("builder_commits") == 0 for u in last):
+            stages = ", ".join("%s at %s" % (u.get("run"), u.get("stage") or "an unknown stage") for u in last)
+            rows.append(("stuck-%s-%s" % (step, last[-1].get("run")),
+                         "Build row. Stuck: the last two build sessions on %s never reached their builder (%s); no slice "
+                         "counted. Something before the builder is held the same way each time. The advisor looks first."
+                         % (step, stages)))
+    return rows
+
+
 def side_word(state, rows):
     for s in state.get("side_list", []):
         if s.get("status") in ("red", "building") and s.get("slices_left", 1) > 0:
@@ -755,12 +802,13 @@ def decide(state, stamp, readings, now):
     pend = pending_unclean(state, stamp, now) if _COUNT_UNCLEAN else None
     if pend:
         state = with_pending(state, pend)
+    rows += stuck_rows(state)
     block = unclean_block(state)
     if block:
         step, run = block
         errs = next((u.get("console_errors") for u in reversed(run) if u.get("console_errors")), None)
         errs = "; ".join(errs) if isinstance(errs, list) else errs
-        rows = [("blocked-unclean-%s-%s" % (step, run[-1].get("run")), "Build row. Blocked: %d unclean stops in a row on %s (%s). Last console errors: %s. The advisor clears it."
+        rows = rows + [("blocked-unclean-%s-%s" % (step, run[-1].get("run")), "Build row. Blocked: %d unclean stops in a row on %s (%s). Last console errors: %s. The advisor clears it."
                  % (len(run), step, ", ".join(str(u.get("role")) for u in run), errs or "none recorded"))]
         why = "blocked: %d unclean stops in a row on %s" % (len(run), step)
         if not side_word(state, rows):
@@ -1077,6 +1125,39 @@ def unclean_selftest(now, S, stopped, fresh):
     pend = pending_unclean(S(unclean_stops=three[:2]), dead, now)
     out.append(("unclean: the pending stop is named for the session to record (run, role, step)",
                 bool(pend) and (pend["run"], pend["role"], pend["step"]) == ("hb-c", "build", "A2") and focus("build", "A2: building, 3 slices left", None) == "A2", str(pend)))
+    # builder progress (16 Dec 2026): a dead build with no builder commit is not a slice; two in a row give a stuck row
+    global _BUILDER_COMMITS
+    last = S(steps=[{"id": "A1", "status": "green"}, {"id": "A2", "status": "building", "slices": 3, "slices_left": 1}])
+    held = dict(U("hb-b", "A2", "2026-12-09T08:40:00+01:00"), claimed="2026-12-09T07:40:00+01:00", builder_commits=0, stage="brief")
+    saved = _BUILDER_COMMITS
+    try:
+        _BUILDER_COMMITS = lambda step, since, until: 0
+        word0, why0, _ = decide(last, dead, fresh, now)
+        pend0 = pending_unclean(last, dead, now)
+        out.append(("unclean: a dead build with no builder commit uses no slice (the last slice is still there: build)",
+                    word0 == "build" and pend0.get("count_slice") is False and pend0.get("builder_commits") == 0, "%s %s %s" % (word0, why0, pend0)))
+        w1, _, rows1 = decide(S(unclean_stops=[held]), dead, fresh, now)
+        out.append(("unclean: two builds in a row that never reached their builder give a stuck row",
+                    any(k.startswith("stuck-A2-hb-c") for k, _ in rows1), "%s %s" % (w1, rows1)))
+        _BUILDER_COMMITS = lambda step, since, until: 2
+        word2, _, _ = decide(last, dead, fresh, now)
+        w3, _, rows3 = decide(S(unclean_stops=[held]), dead, fresh, now)
+        out.append(("unclean: a dead build that committed builder work still counts as its slice (verify), and gives no stuck row",
+                    word2 == "verify" and not any(k.startswith("stuck-") for k, _ in rows3), "%s %s" % (word2, rows3)))
+    finally:
+        _BUILDER_COMMITS = saved
+    # 16 Dec 2026 (the fairness audit): runs whose builder never started book no DeepSeek dollar against Flash
+    now2 = t("2026-12-16T09:00:00+01:00")
+    fs = {"step": [{"id": "B1", "status": "red", "attempts": 2, "attempt_builder": {"attempt": 2, "builder": "flash"}}],
+          "sessions": [{"run": "hb-ns", "role": "build", "step": "B1", "start": "2026-12-16T05:43+01:00", "builder": "flash", "status": "builder not started"},
+                       {"run": "hb-pf", "role": "build", "step": "B1", "start": "2026-12-16T04:43+01:00", "builder": "flash", "status": "building", "note": "preflight failed: merge"},
+                       {"run": "hb-ok", "role": "build", "step": "B1", "start": "2026-12-16T06:41+01:00", "builder": "flash", "status": "ready"}],
+          "unclean": [{"run": "hb-u0", "role": "build", "step": "B1", "claimed": "2026-12-16T01:44:00+01:00", "builder_commits": 0, "count_slice": False},
+                      {"run": "hb-u1", "role": "build", "step": "B1", "claimed": "2026-12-16T02:44:00+01:00", "builder_commits": 3}]}
+    st2 = {"steps": fs["step"], "sessions": fs["sessions"], "unclean_stops": fs["unclean"], "flash": {"slices": []}}
+    got = unpriced_flash_runs(st2, last_reset(now2), now2, set())
+    out.append(("flash dollars: a session whose builder never started and a stop with no builder commit book nothing; real ones still do",
+                sorted(got) == ["hb-ok", "hb-u1"], str(got)))
     # the planted fault: the counting turned off; the block, pending and last-slice cases must now fail
     _COUNT_UNCLEAN = False
     try:
@@ -1377,6 +1458,7 @@ def waited_row(word, why, now):
 
 
 def main():
+    global _BUILDER_COMMITS
     a = sys.argv[1:]
     arg = lambda n: a[a.index(n) + 1] if n in a else None
     if "--selftest" in a:
@@ -1408,6 +1490,16 @@ def main():
     else:
         state = git_json(repo, "origin/" + build_ref, "build/STATE.json") if fetch_ref(repo, build_ref) else None
         stamp = git_json(repo, "origin/" + lease_ref, "build/STAMP") if fetch_ref(repo, lease_ref) else None
+        wip = os.environ.get("LEDGER_WIP_PREFIX", "stage-1-wip/")
+
+        def _commits(step, since, until):
+            ref = wip + str(step)
+            if not fetch_ref(repo, ref):
+                return None
+            r = subprocess.run(["git", "-C", repo, "log", "origin/" + ref, "--since=" + since, "--until=" + until, "--format=%h", "--"]
+                               + BUILDER_PATHS, capture_output=True, text=True)
+            return len([x for x in r.stdout.splitlines() if x.strip()]) if r.returncode == 0 else None
+        _BUILDER_COMMITS = _commits
     rows = json.load(open(arg("--readings"))) if arg("--readings") else []
     if isinstance(rows, dict):
         rows = rows.get("rows") or rows.get("documents") or []

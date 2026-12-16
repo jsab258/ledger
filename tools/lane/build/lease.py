@@ -18,7 +18,7 @@ checkpoint branches' prefix (default stage-1-wip/; for a trial lease X-lease, X-
 stage-1-lease, stage-1-build or stage-1-wip/ (exit 2).
 lease.sh keeps it alive (a shell loop); push.sh asks "own" before every push.
 """
-import datetime as dt, json, os, shutil, subprocess, sys, tempfile
+import datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
 
 REAL_LEASE, REAL_BUILD, REAL_WIP = "stage-1-lease", "stage-1-build", "stage-1-wip/"
 BRANCH = os.environ.get("LEDGER_LEASE_REF") or REAL_LEASE
@@ -107,11 +107,27 @@ def own(run, quiet=False):
     return (0 if ok else 1), head, s
 
 
+def stage_now():
+    """The session's stage file (LEDGER_STAGE_FILE, default /home/claude/stage): one short line naming how far the
+    session has got through its brief, carried in the stamp so the next session sees where a stopped one stopped
+    (advisor, 16 Dec 2026, after the night the build sessions held their leases and never reached their builder)."""
+    f = os.environ.get("LEDGER_STAGE_FILE", "/home/claude/stage")
+    try:
+        line = open(f).readline().strip()
+    except OSError:
+        return None
+    line = re.sub(r"[^A-Za-z0-9 ._-]", "", line)[:60]
+    return line or None
+
+
 def refresh(run):
     code, head, s = own(run)
     if code:
         return 1
     s = dict(s, refreshed=iso(now()), state="alive")
+    st = stage_now()
+    if st:
+        s["stage"] = st
     return 0 if write(s, head, "Lease: alive, %s" % run) else 1
 
 
@@ -287,6 +303,15 @@ def selftest():
         results.append(("trial planted: a trial lease with the real wip prefix is refused", r.returncode == 2, r.stdout))
         r = run(b, "claim", "run-t3", "build", "T0", env={"LEDGER_LEASE_REF": "stage-1-build"})
         results.append(("trial planted: a lease ref naming stage-1-build is refused", r.returncode == 2, r.stdout))
+        # the stage (16 Dec 2026): a refresh carries the session's stage file into the stamp
+        sf = os.path.join(tmp, "stage")
+        open(sf, "w").write("brief: the Saltline read\n")
+        tr = {"LEDGER_LEASE_REF": "stage-1-stg-lease", "LEDGER_WIP_PREFIX": "stage-1-stg-wip/", "LEDGER_STAGE_FILE": sf}
+        r = run(b, "claim", "run-s1", "build", "T1", env=tr)
+        r2 = run(b, "refresh", "run-s1", env=tr)
+        r3 = run(b, "status", env=tr)
+        results.append(("stage: a refresh carries the session's stage file into the stamp",
+                        r.returncode == 0 and r2.returncode == 0 and '"stage": "brief the Saltline read"' in r3.stdout, r.stdout + r2.stdout + r3.stdout))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     bad = 0
