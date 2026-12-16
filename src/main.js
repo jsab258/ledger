@@ -20,7 +20,8 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx, holdScale, wetLook, wetState } from './render/effects.js';
-import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut } from './render/look.js';
+import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut, lookWetRow } from './render/look.js';
+import MAP_TEXT from '../data/map.json' with { type: 'text' };
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
@@ -496,6 +497,7 @@ async function boot() {
   if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
   hook.stepBy = hook.step;
   hook.step = fixedStep;
+  hook._map = JSON.parse(MAP_TEXT);
   // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
@@ -541,23 +543,43 @@ async function boot() {
       }
       if ('puddles' in o) wetLook.puddles = Number.isFinite(o.puddles) ? Math.max(0, Math.min(1, o.puddles)) : null;
       if ('view' in o) wetLook.view = o.view === 'wetness' || o.view === 'sunlit' ? o.view : null;
+      if (Number.isFinite(o.coat)) { wetLook.coat = Math.max(0, Math.min(1, o.coat)); wetLook.coatT = G.t; }
     }
     const now = wetState(),
       seen = new Map(),
-      patched = new Set(surfaces());
-    gfx().scene.traverseVisible((m) => {
-      if (!m.isMesh) return;
+      patched = new Set(surfaces()),
+      scene = gfx().scene;
+    scene.updateMatrixWorld(true);
+    // C6-O1: outdoor by the mesh's place in the map's footprint (data/map.json, 20 m margin), as the oracle reads it
+    if (!hook._fp) {
+      const pts = [], walk = (v) => { if (Array.isArray(v)) { if (v.length >= 2 && v.every((n) => typeof n === 'number')) pts.push(v); else v.forEach(walk); } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+      walk(hook._map.footprint);
+      for (const p of hook._map.plots || []) walk(p.outline || p.polygon || []);
+      const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      hook._fp = { x0: Math.min(...xs) - 20, x1: Math.max(...xs) + 20, y0: Math.min(...ys) - 20, y1: Math.max(...ys) + 20 };
+    }
+    const FP = hook._fp, centre = new THREE.Vector3();
+    scene.traverseVisible((m) => {
+      if (!m.isMesh || !m.geometry || !m.material) return;
+      const g = m.geometry;
+      if (!g.boundingBox) g.computeBoundingBox();
+      if (!g.boundingBox) return;
+      g.boundingBox.getCenter(centre).applyMatrix4(m.matrixWorld);
+      const out = centre.x >= FP.x0 && centre.x <= FP.x1 && -centre.z >= FP.y0 && -centre.z <= FP.y1;
       for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
-        if (!mat || seen.has(mat.uuid) || !(mat.isMeshStandardMaterial || mat.isMeshLambertMaterial || mat.isMeshPhongMaterial)) continue;
+        if (!mat || !(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial || mat.isMeshLambertMaterial || mat.isMeshPhongMaterial)) continue;
         const u = mat.userData || {},
-          under = patched.has(mat);
+          under = patched.has(mat),
+          cur = seen.get(mat.uuid);
+        if (cur) { if (out) cur.outdoor = true; continue; }
+        const row = under && u.wetRow ? [...u.wetRow] : under && u.wetKind === 'glass' ? [0, 1, 0, 0] : [...lookWetRow(under ? u.row : 'default')];
         seen.set(mat.uuid, {
           uuid: mat.uuid,
-          name: under ? u.row : mat.name || 'unnamed',
+          name: under ? u.row : mat.name || m.name || 'unnamed',
           kind: under ? u.wetKind : 'default',
-          outdoor: under ? !!u.outdoor : true,
-          wetRow: under && u.wetRow ? [...u.wetRow] : null,
-          wetness: under && u.outdoor && !fx.inside ? now.wetness : 0,
+          outdoor: out,
+          wetRow: out ? row : null,
+          wetness: out && under && u.outdoor !== false && !fx.inside ? now.wetness : 0,
         });
       }
     });
@@ -567,7 +589,7 @@ async function boot() {
       puddles: now.puddles,
       rainLevel: w.rain,
       brightSpell: w.bright === true && w.brightUntil > G.t,
-      coat: 0,
+      coat: wetLook.coat,
       materials: [...seen.values()],
       sheltered: mapTown.sheltered.map((b) => ({ id: b.id, kind: b.kind, min: [...b.min], max: [...b.max] })),
     };
@@ -1826,6 +1848,17 @@ const UNHELD_PAUSE_FAULT_S = num('tech.unheld_pause_fault_real_s');
 // length further on). A written line's box, a talk and the Ledger are not paper pages: their timers run as before.
 const NOT_PAPER = new Set(['dialog', 'talk', 'ledger']);
 const heldUnderPaper = () => G.story.phase === 'play' && G.paused && !!ui.modal && !NOT_PAPER.has(ui.modal) && !ui.inScene;
+// C6-O7 (5.12.1): Frank's coat carries its wetness in and dries at 0.1 a game minute indoors (first value)
+function coatStep() {
+  const t = G.t;
+  if (wetLook.coatT == null) wetLook.coatT = t;
+  const dm = t - wetLook.coatT;
+  if (!(dm > 0)) { wetLook.coatT = t; return; }
+  wetLook.coatT = t;
+  const sp = (G.tom && G.tom.space) || 'street';
+  if (sp !== 'street' && sp !== 'away') wetLook.coat = Math.max(0, wetLook.coat - 0.1 * dm);
+  else wetLook.coat = Math.min(Math.max(0, Math.min(1, G.weather.wet || 0)), wetLook.coat + 0.1 * dm);
+}
 function logic(dt) {
   const ph = G.story.phase;
   const held = heldUnderPaper();
@@ -1904,6 +1937,7 @@ function logic(dt) {
       if (w1 - w0 > worstWorldMs) worstWorldMs = w1 - w0; // the slowest world step of this logic step, for the trace
       if (G.paused) break;
     }
+    coatStep();
     fightStep(dt);
     lap(P_FIGHT);
     stepTraffic(dt);

@@ -807,7 +807,7 @@ function renderReflection() {
 // LOOK-1 (5.12.1, 5.3.3): the street's wet state as the picture draws it: the game's one wetness; the standing water
 // it implies (the game keeps no puddle level of its own yet: look.puddle_from_wet; a test's switch may set one); and
 // how far the crowns have dried once the rain is off. wetLook holds the test's switches (LEDGER.wet): never saved.
-export const wetLook = { puddles: null, view: null };
+export const wetLook = { puddles: null, view: null, coat: 0, coatT: null };
 export function wetState() {
   const w = G.weather,
     wet = clamp(w.wet, 0, 1);
