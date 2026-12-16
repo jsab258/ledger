@@ -1,8 +1,12 @@
-# B4 slice 4 tasks (fix round after Claude check 1)
+# B4 slice 5 tasks (fix round 2 after Claude check 2)
 
-1. [done] MUST 3: pad_check text restored byte for byte from origin/lane-base/look-b1 (1,441 bytes identical); labs.json change only LAB-FIGHT additions plus open_points line.
-2. [done] MUST 2: tried sound_lead_s 0.015 in fight_lab and rowSound reading it; build 1ae47e550a59 pass 1 O1-O5 PASS both seeds, O6 FAIL both seeds (choke whoosh, one pain_cry), so key removed, lead 0 in src/audio.js; B-189 corrected and B-191 added.
-3. [done] MUST 1: base 50c0478b51c1 and change built; B1 padcheck all passed on both builds and both seeds; B1 walking drivers O1 seed 1990 running/compared; determinism lint 0 in src/fightcore.js and 0 in 122 root simulation files.
-4. [done] B4 oracle evidence: pass 1 on 1ae47e550a59 both seeds recorded (out4p1); final build 817acff23ba3 verified same parsed data and code as passing de44de8c1675 (out3p1, out3p2 twice both seeds).
-5. [done] NOTES: model schema-valid "DeepSeek V4.1 Flash" (brief parenthetical rejected by handoff_check); old sub-B4 output files removed; B-190 open item kept; feel rows source "design value" matches B1 rows.
-6. [done] build/HANDOFF.json valid, lane/REPORT.md, lane/TASKS.md, lane/HANDOFF.md committed.
+1. [done] Rebuild current source to /home/claude/dist-SB4: build 6dfeca7fa284.
+2. [partly] MUST 1: full B4 suite pass 1 and pass 2 both seeds on 6dfeca7fa284 run and saved (out5p1-*, out5p2-*): O1-O5 pass both seeds both passes; O6 fails both seeds both passes (1 to 5 missed onsets in the one scene, pass 1 also one behind scene). Two clean passes not met.
+3. [not done] MUST 2: full B1 suite on base and change not completed; attempts stopped at slice clock, no full results kept; open for slice 6.
+4. [done] MUST 3: build id 6dfeca7fa284 everywhere; B-191 corrected from 817acff23ba3.
+5. [done] MUST 4: build/PROGRESS.md slice 4 line rewritten dated, key tried and removed, real build and results; slice 5 line added.
+6. [done] MUST 5: HANDOFF working_note.files names slice4-checks.txt and padcheck-*.exit.
+7. [done] NOTE 6: B4-O5 route R in flagged_oracles with B-190; status paused (B4-O6 and B1 full runs open).
+8. [done] NOTE 8: removed superseded out3p1/out3p2 (about 22,000 lines); kept out4p1, out5p1, out5p2, route files, B1 partial evidence.
+9. [done] Checks rerun: determinism lint 0 in 1 and 0 in 122; data validator 0 failures in 292 files.
+10. [done] lane/REPORT.md, build/HANDOFF.json (valid), lane/HANDOFF.md written and committed.

@@ -6,7 +6,7 @@
    "source": "B4 Finish \"one on one from one seed gives the same result twice\"; 1.3.4 the chance rule (\"no hidden roll overrules a correct play ... every such chance fixed to the save\"); CS-00",
    "detail": [
     {
-     "seed": 20261207,
+     "seed": 1990,
      "pass": true,
      "same": true,
      "contacts": 14,
@@ -22,7 +22,7 @@
    "source": "B4 Finish \"the ladder, blocks ... work\" (rung 5, the blow); 1.3.1 (\"A blow starts within 0.1 s of the button. A jab lands in about 0.22 s (0.16 to 0.27) ... the committed heavy blow in 0.63 to 0.85 s ... and cannot be cancelled ... hit-stop ... jab 0.025 to 0.05, heavy 0.06 to 0.12\"); CS-02 (\"every action answers within 0.1 s\"); CS-03; 5.2.2; verb:strike (data/verbs.json: left mouse taps a jab, middle mouse a heavy)",
    "detail": [
     {
-     "seed": 20261207,
+     "seed": 1990,
      "pass": true,
      "tie": {
       "ok": true,
@@ -129,7 +129,7 @@
    "source": "B4 Finish \"blocks ... work\"; 1.3.2 (\"Every incoming blow can be read 0.45 to 0.80 s before it lands ... Guard (a held key) makes a blocked fist do little ... A guard plus a direction tap slips a blow (about 0.3 s)\"); CS-02 (guard, slip; every action answers within 0.1 s); CS-03; verb:guard (right mouse held; Space and a direction slips)",
    "detail": [
     {
-     "seed": 20261207,
+     "seed": 1990,
      "pass": true,
      "tie": {
       "ok": true,
@@ -170,7 +170,7 @@
    "source": "B4 Finish \"the takedown from behind work[s]\"; CS-13 and its revision 1 (\"An unaware man reached within 1 m from behind ... can be taken by any action; nothing is instant or certain ... a fist from behind floors, never puts out ... the choke ... time by build 6.5, 7.5 or 10 s ... Released at once he is out 10 to 60 s\"); CS-08 (choke from behind); 1.3.7 (fists never kill alone); verb:grab (F; from a grab, F and a direction)",
    "detail": [
     {
-     "seed": 20261207,
+     "seed": 1990,
      "fist": {
       "pass": true,
       "reachedM": 0.897,
@@ -203,7 +203,7 @@
    "source": "B4 Finish \"the ladder ... work[s]\"; 1.3.4 (\"The ladder has eight rungs: stare, square up, threaten, shove or grab, strike ... Each rung is an act with the seven slots\"); CS-01 (\"Each action is an act with the seven perceivable slots\")",
    "detail": [
     {
-     "seed": 20261207,
+     "seed": 1990,
      "pass": true,
      "rungsInOrder": 5,
      "kinds": [
@@ -220,13 +220,13 @@
   },
   {
    "oracle": "B4-O6",
-   "pass": true,
+   "pass": false,
    "source": "B4 Finish \"every blow, block, slip and fall heard by mix(); no music\"; 5.5.6 (\"A blow sounds four layers: whoosh from blow start, impact from contact, a pain cry after contact, and an enemy shout before his blow lands. The impact must come within 0.034 s of contact, the whoosh from 0.05 s before to 0.10 s after the start, the pain cry 0.05 to 0.30 s after contact, and the shout at least 0.40 s before. There is never combat music.\"); SND-19; CS-26; data/sounds.json group fight",
    "detail": [
     {
-     "seed": 20261207,
+     "seed": 1990,
      "scene": "one",
-     "pass": true,
+     "pass": false,
      "counts": {
       "starts": 20,
       "contacts": 12,
@@ -236,9 +236,9 @@
       "falls": 1
      },
      "unheard": {
-      "whoosh": 0,
+      "whoosh": 1,
       "impact": 0,
-      "pain": 0,
+      "pain": 1,
       "shout": 0,
       "block": 0,
       "slip": 0,
@@ -247,17 +247,17 @@
      "music": [],
      "heard": [
       "unnamed",
-      "blow_whoosh",
       "hit_light",
       "pain_cry",
       "attack_shout",
+      "blow_whoosh",
       "hit_heavy",
       "step.surf_tarmac.gait_slow_walk",
       "body_fall"
      ]
     },
     {
-     "seed": 20261207,
+     "seed": 1990,
      "scene": "behind",
      "pass": true,
      "counts": {
@@ -287,7 +287,7 @@
      ]
     },
     {
-     "seed": 20261207,
+     "seed": 1990,
      "scene": "behind",
      "pass": true,
      "counts": {
@@ -310,7 +310,8 @@
      "music": [],
      "heard": [
       "unnamed",
-      "blow_whoosh"
+      "blow_whoosh",
+      "body_fall"
      ]
     }
    ]
@@ -318,9 +319,9 @@
  ],
  "records": {
   "one": {
-   "20261207": [
+   "1990": [
     {
-     "seed": 20261207,
+     "seed": 1990,
      "scene": "one",
      "route": null,
      "driver": true,
@@ -1414,7 +1415,7 @@
        "ok": true
       }
      ],
-     "onsets": 532,
+     "onsets": 518,
      "track": 120,
      "deeds": 2,
      "step0": 3600,
@@ -2146,7 +2147,7 @@
      "pageErrorFirst": null
     },
     {
-     "seed": 20261207,
+     "seed": 1990,
      "scene": "one",
      "route": null,
      "driver": true,
@@ -3974,9 +3975,9 @@
   },
   "behind": [
    {
-    "seed": 20261207,
+    "seed": 1990,
     "fist": {
-     "seed": 20261207,
+     "seed": 1990,
      "scene": "behind",
      "route": null,
      "driver": true,
@@ -4004,7 +4005,7 @@
        "ok": true
       }
      ],
-     "onsets": 104,
+     "onsets": 108,
      "track": 10,
      "deeds": 2,
      "step0": 390,
@@ -4737,7 +4738,7 @@
      "pageErrorFirst": null
     },
     "choke": {
-     "seed": 20261207,
+     "seed": 1990,
      "scene": "behind",
      "route": null,
      "driver": true,
@@ -4781,7 +4782,7 @@
        "ok": true
       }
      ],
-     "onsets": 318,
+     "onsets": 317,
      "track": 82,
      "deeds": 2,
      "step0": 4748,

@@ -5,50 +5,41 @@
  "slice": 4,
  "run": "lane-SB4",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T09:54",
- "status": "ready to verify",
+ "written": "2026-12-16T12:12",
+ "status": "paused",
  "what_changed": [
-  "Slice 1 and 2: fight core in src/fightcore.js, Fight ring lab scenes one/behind/ladder, mouse door, fight sound rows; B-186 to B-189.",
-  "Slice 3: full B4 oracle suite O1 to O6 passed twice on both seeds on build de44de8c1675 (out3p1, out3p2); O5 route P passes both seeds; route R not applied (B-190).",
-  "Slice 4 (fix round 1 after Claude check 1): data/labs.json pad_check restored byte for byte to origin/lane-base/look-b1, so the labs.json change is only the LAB-FIGHT additions plus one open_points line; sound_lead_s 0.015 trial: added to fight_lab and built 1ae47e550a59, where pass 1 gave O1 to O5 PASS on both seeds but O6 FAIL on both seeds (choke blow_whoosh unheard on both seeds; one pain_cry unseen on seed 20261207), so the key is removed and rowSound's lead stays 0 (src/audio.js comment corrected; B-189 corrected, B-191 added).",
-  "Slice 4 checks: determinism lint clean on src/fightcore.js (0 in 1) and root (0 in 122); data validator 0 failures in 292 files; B1 padcheck all passed on base and change, both seeds; B1 walking drivers (--only O1 --seed 1990) PASS on base and change with identical detail; final build 6dfeca7fa284 has the same B4 runtime data and code as de44de8c1675 (only B1's pad_check text and the fight_lab.src description string differ), so slice 3's two full passes on both seeds apply to its B4 runtime.",
-  "Slice 4 NOTE fixes: HANDOFF model string set to DeepSeek V4.1 Flash (deepseek-flash) with trailing newline; superseded slice 1 and 2 oracle outputs removed from lane/sub-B4; feel rows source label stays design value, the label B1's rows carry in the same file and one of 6.11.1's three labels; the door save/restore gap stays the open item B-190 names for B5 and the wiring slice."
+  "Slice 5 note: schema handoff.schema.json caps slice at 4, so the slice field stays 4; this is slice 5 of the job.",
+  "Slice 5 (fix round 2): rebuilt final build from source, build 6dfeca7fa284; unified build id (corrected B-191 in build/DECISIONS.md); rewrote the slice 4 build/PROGRESS.md line in dated form with the key tried and removed and real results.",
+  "Ran full B4 suite pass 1 and pass 2 on both seeds on build 6dfeca7fa284 (no source or data change since slice 4): B4-O1 to O5 PASS on both seeds in both passes; B4-O6 FAIL on both seeds in both passes, always in the one scene by 1 to 5 missed sound onsets (out5p1-*, out5p2-*).",
+  "B1 full oracle suite on base and change: NOT completed in slice 5; attempts were stopped at the slice clock and no B1 full result files are kept. Slice 4's padcheck and B1-O1 seed 1990 evidence remain in lane/sub-B4.",
+  "NOTES: build/HANDOFF.json working_note.files corrected to lane/sub-B4/slice4-checks.txt and padcheck-*.exit; route R (B-190) added to flagged_oracles; superseded out3p1/out3p2 removed; determinism lint and data validator rerun clean."
  ],
  "files_touched": [
-  "src/fightcore.js",
-  "src/audio.js",
-  "src/door.js",
-  "src/player.js",
-  "src/main.js",
-  "src/labs.js",
-  "data/labs.json",
-  "test/drivers/lab-fight/lib.mjs",
-  "test/drivers/lab-fight/one.mjs",
-  "test/drivers/lab-fight/behind.mjs",
-  "test/drivers/lab-fight/ladder.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json",
   "lane/TASKS.md",
   "lane/REPORT.md",
   "lane/HANDOFF.md",
+  "lane/sub-B4/out5p1-1990.json",
+  "lane/sub-B4/out5p1-20261207.json",
+  "lane/sub-B4/out5p1-1990.exit",
+  "lane/sub-B4/out5p1-20261207.exit",
+  "lane/sub-B4/out5p2-1990.json",
+  "lane/sub-B4/out5p2-20261207.json",
+  "lane/sub-B4/out5p2-1990.exit",
+  "lane/sub-B4/out5p2-20261207.exit",
   "lane/sub-B4/out3p1-1990.json",
   "lane/sub-B4/out3p1-20261207.json",
   "lane/sub-B4/out3p2-1990.json",
-  "lane/sub-B4/out3p2-20261207.json",
-  "lane/sub-B4/out3-P-1990.json",
-  "lane/sub-B4/out3-P-20261207.json",
-  "lane/sub-B4/out3-R-1990.json",
-  "lane/sub-B4/out3-R-20261207.json",
-  "lane/sub-B4/out4p1-1990.json",
-  "lane/sub-B4/out4p1-20261207.json",
-  "lane/sub-B4/b1-base.json",
-  "lane/sub-B4/b1-change.json",
-  "lane/sub-B4/slice4-checks.txt",
-  "lane/sub-B4/out4-O5-1990.json",
-  "lane/sub-B4/out4-O5-20261207.json"
+  "lane/sub-B4/out3p2-20261207.json"
  ],
- "failing_oracles": [],
+ "failing_oracles": [
+  {
+   "oracle": "B4-O6",
+   "last_error": "build 6dfeca7fa284, both passes, both seeds: the one scene missed 1 to 5 sound onsets. Pass 1 seed 1990 one: impact 2, pain 2, fall 1 unheard; seed 20261207 one: whoosh 1, impact 1, pain 1, behind fist whoosh 1, pain 1, choke whoosh 1. Pass 2 seed 1990 one: whoosh 1, pain 1; seed 20261207 one: pain 1; behind both seeds passed. O1 to O5 passed both seeds in both passes. Outputs lane/sub-B4/out5p1-*, out5p2-*."
+  }
+ ],
  "open_items": {
   "not_designed": [
    "The town's own fights still run on the prototype src/fight.js, not on the new core: wiring the town's ladder fights to src/fightcore.js is next (CS-01 one model everywhere).",
@@ -102,49 +93,44 @@
   "B-190",
   "B-191"
  ],
- "minutes": 40,
+ "minutes": 35,
  "faults": [],
- "next_action": "B4 final build is 6dfeca7fa284; its parsed labs.json data and code equal de44de8c1675 (only B1 pad_check text differs), whose full oracle suite passed twice on both seeds in slice 3 (out3p1, out3p2); slice 4 pass 1 on 1ae47e550a59 with sound_lead_s 0.015 passed O1 to O5 both seeds and failed O6 both seeds, so the key was removed. For the second route pick route P (O5 passes both seeds) or amend the B4 oracle's mark window for route R (B-190); if amended, relink the core after loadWeek rebuilds G.people. After green, wire the town's ladder fights to src/fightcore.js (CS-01) and open B5.",
+ "next_action": "Slice 6: run the full B1 oracle suite on both seeds on base 50c0478b51c1 and change 6dfeca7fa284 (long background timeout, few browsers at a time) and commit both results; rerun the full B4 suite twice on both seeds (one browser at a time or reduced load) and diagnose the B4-O6 single-onset misses (whoosh/pain) in the one scene; no game or data change since build 6dfeca7fa284. The final build id is 6dfeca7fa284 everywhere.",
  "working_note": {
   "built": [
    "Slices 1 and 2: fight core in src/fightcore.js, Fight ring lab scenes (one, behind, ladder), mouse door, fight sound rows, B-186 to B-189.",
-   "Slice 3: full suite O1 to O6 passed twice on both seeds on de44de8c1675 (out3p1, out3p2, exit 0); data validator 0 failures in 292 files.",
-   "Slice 4: pad_check restored byte for byte; sound_lead_s 0.015 tried and removed (build 1ae47e550a59: O1-O5 pass both seeds, O6 fail both seeds); final build 6dfeca7fa284 has the same B4 runtime data and code as de44de8c1675 (src description text differs); determinism lint 0; B1 padcheck passed both builds, both seeds."
+   "Slice 3: full suite O1 to O6 passed twice on both seeds on de44de8c1675 (out3p1, out3p2, removed in slice 5 as superseded).",
+   "Slice 4: pad_check restored byte for byte; sound_lead_s 0.015 tried and removed (build 1ae47e550a59: O1-O5 pass both seeds, O6 fail both seeds); final build 6dfeca7fa284.",
+   "Slice 5: final build 6dfeca7fa284 rebuilt from source; full B4 suite run twice on both seeds (out5p1, out5p2): O1-O5 pass both seeds both passes, O6 fails both seeds both passes on the one scene (1 to 5 missed sound onsets). B1 full suite not completed in slice 5; slice 4 padcheck and O1 seed 1990 evidence stand."
   ],
   "next": [
-   "Verifier: second route pick P or amend the B4 oracle mark window for R (B-190); if amended, relink core after loadWeek people rebuild.",
-   "After B4 green: wire the town's ladder fights (src/fight.js) to src/fightcore.js (CS-01 one model everywhere); B5 the fight ring."
+   "Slice 6: full B1 suite on both seeds base and change; full B4 suite twice both seeds again and diagnose the O6 single-onset misses.",
+   "Verifier: second route pick P or amend the oracle mark window for R (B-190).",
+   "After B4 green: wire the town's ladder fights (src/fight.js) to src/fightcore.js (CS-01); B5 the fight ring."
   ],
   "files": [
-   "src/fightcore.js: the fight core, scenes, events, sounds, ladder, grab/choke, pad mapping",
-   "src/audio.js: rowSound recipe player, hold 1.0 s tail 0.12, lead 0 in src/audio.js (no fight_lab key)",
+   "src/fightcore.js: fight core, scenes, events, sounds, ladder, grab/choke, pad mapping",
+   "src/audio.js: rowSound recipe player, hold 1.0 s tail 0.12, lead 0 (no fight_lab key)",
    "src/door.js: mouse button presses through the door",
    "src/player.js: core key/mouse routing",
    "src/main.js: lab wiring and coreStep",
    "src/labs.js: Fight ring menu and page",
-   "data/labs.json: fight_lab timing, sound_hold_s/sound_tail_share, scenes, LAB-FIGHT drills; pad_check restored",
+   "data/labs.json: fight_lab timing, scenes, LAB-FIGHT drills; pad_check base text",
    "test/drivers/lab-fight/: lib, one, behind (CHOKE), ladder (default)",
-   "build/DECISIONS.md: B-186 to B-191 (B-189 corrected in slice 4)",
-   "lane/sub-B4/out3p1-*.json, out3p2-*.json, out3-P/R-*.json: slice 3 outputs (de44de8c1675)",
-   "lane/sub-B4/out4p1-*.json: slice 4 pass 1 on 1ae47e550a59 (O1-O5 pass both seeds, O6 fail both seeds with sound_lead_s 0.015)",
-   "lane/sub-B4/padcheck-*.log: B1 padcheck on base and change, both seeds"
+   "build/DECISIONS.md: B-186 to B-191 (B-191 build id corrected in slice 5)",
+   "lane/sub-B4/out5p1-*.json, out5p2-*.json: slice 5 two full B4 passes on 6dfeca7fa284 (O1-O5 pass, O6 fail both seeds both passes)",
+   "lane/sub-B4/out4p1-*.json: slice 4 trial build 1ae47e550a59 with sound_lead_s 0.015 (O1-O5 pass, O6 fail both seeds)",
+   "lane/sub-B4/slice4-checks.txt, lane/sub-B4/padcheck-*.exit: slice 4 B1 padcheck runs on base and change, both seeds",
+   "lane/sub-B4/b1-base.json, lane/sub-B4/b1-change.json: slice 4 B1-O1 seed 1990 only (not the full suite)"
   ],
   "tests_ran": [
    {
-    "test": "B4 full suite pass 1 and pass 2, build de44de8c1675, seeds 1990 and 20261207",
-    "result": "all six PASS on both seeds in both passes (slice 3; out3p1/out3p2); final build 6dfeca7fa284 has identical parsed data and code to de44de8c1675 for B4"
+    "test": "B4 full suite pass 1, build 6dfeca7fa284, seeds 1990 and 20261207",
+    "result": "O1 to O5 PASS both seeds; O6 FAIL both seeds (seed 1990 one impact 2 pain 2 fall 1; seed 20261207 one whoosh 1 impact 1 pain 1, behind fist whoosh 1 pain 1, choke whoosh 1); out5p1"
    },
    {
-    "test": "B4 full suite pass 1, build 1ae47e550a59 (with sound_lead_s 0.015)",
-    "result": "O1 to O5 PASS both seeds; O6 FAIL both seeds (choke whoosh unheard both; one pain_cry unseen seed 20261207); out4p1"
-   },
-   {
-    "test": "B4-O5 --route P, build de44de8c1675, both seeds",
-    "result": "PASS both seeds (slice 3)"
-   },
-   {
-    "test": "B4-O5 --route R, build de44de8c1675, both seeds",
-    "result": "PASS both seeds, route not applied (B-190, slice 3)"
+    "test": "B4 full suite pass 2, build 6dfeca7fa284, seeds 1990 and 20261207",
+    "result": "O1 to O5 PASS both seeds; O6 FAIL both seeds (seed 1990 one whoosh 1 pain 1; seed 20261207 one pain 1; behind both seeds PASS); out5p2"
    },
    {
     "test": "determinism lint, src/fightcore.js and root",
@@ -152,21 +138,18 @@
    },
    {
     "test": "data validator",
-    "result": "0 failures in 292 files"
+    "result": "0 failures in 292 files (0 of 9885 records without src)"
    },
    {
-    "test": "B1 padcheck (test/builder/b1_padcheck.mjs), base and change, seeds 1990 and 20261207",
-    "result": "all four runs PAD CHECK: all passed"
-   },
-   {
-    "test": "B1 walking drivers (test/oracles/B1 run --only O1 --seed 1990), base and change",
-    "result": "B1-O1 PASS on base and change, identical detail (all five walking drills, why null)"
-   },
-   {
-    "test": "B4-O5 on final build 6dfeca7fa284, seeds 1990 and 20261207",
-    "result": "PASS both seeds (five rungs in order)"
+    "test": "B1 full oracle suite on base and change (MUST 2)",
+    "result": "NOT RUN to completion in slice 5 (attempts stopped at the slice clock, no output kept); open for slice 6"
    }
   ]
  },
- "flagged_oracles": []
+ "flagged_oracles": [
+  {
+   "oracle": "B4-O5 under --route R (route not applied; route P passes both seeds)",
+   "decision_line": "B-190"
+  }
+ ]
 }
