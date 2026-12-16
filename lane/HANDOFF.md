@@ -6,4 +6,4 @@ What is next: add contrast in the bright spell (grade contrast or cloud shade) w
 
 Files that matter: data/look.json (look.spell_exposure 1.15, look.spell_sky_gain 1.78, look.spell_sky_light_share 1.72, look.spell_saturation 1.1), src/render/effects.js (uSkyMir spell 1, spell saturation), test/builder/SC6/game-*.jpg, lane/REPORT.md, build/DECISIONS.md B-189.
 
-Checks ran: official C6-O3 PASS both seeds (1.291 / 0.861 / 0.801); official C6-O1 and C6-O2 launched on the final build, result in lane/REPORT.md; data validator 0 failures; build a534fcc4d8b9; frames seed 1990 retaken. Not rerun: C6-O4, O5, O6, O7 and earlier steps' tests.
+Checks ran: official C6-O3 PASS both seeds (1.291 / 0.861 / 0.801); official C6-O1 PASS and C6-O2 PASS both seeds on the final build; data validator 0 failures; build a534fcc4d8b9; frames seed 1990 retaken. Not rerun before wrap-up: C6-O4, O6, O7 and earlier steps' tests; C6-O5 launched on the final build, result in lane/REPORT.md.

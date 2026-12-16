@@ -5,7 +5,7 @@
  "slice": 5,
  "run": "lane-20261216-1135",
  "model": "DeepSeek V4.1 Flash (deepseek-flash)",
- "written": "2026-12-16T12:00",
+ "written": "2026-12-16T12:03",
  "status": "continue",
  "what_changed": [
   "data/look.json: look.spell_exposure 2.15 -> 1.15, look.spell_sky_gain 0.9 -> 1.78, look.spell_sky_light_share 1.6 -> 1.72, new look.spell_saturation 1.1 (F01 LOOKS.bright saturation); notes updated.",
@@ -38,7 +38,7 @@
   },
   {
    "oracle": "C6-O5, C6-O7 and earlier steps' tests",
-   "last_error": "not rerun this slice; last recorded O5 pass (LOOK-1b/L1c), O7 pass on no-render copy both seeds (slice 2) on unchanged code paths"
+   "last_error": "not rerun before wrap-up this slice; last recorded O7 pass on no-render copy both seeds (slice 2) on unchanged code paths; O5 was launched on the final build and its result is in lane/REPORT.md"
   }
  ],
  "open_items": {
@@ -93,6 +93,14 @@
    {
     "test": "C6-O3 official run.mjs --only O3 (both seeds)",
     "result": "PASS both seeds: landing 1.291, quay_street_from_quay 0.861, mickeys_front 0.801; mickeys_yard shadeShare 0.095 not counted"
+   },
+   {
+    "test": "C6-O1 official run.mjs --only O1,O2 (both seeds)",
+    "result": "PASS both seeds: drawn lit 198, outdoor 96, listed 198; kinds default, paving, asphalt, kerbstone, paint, glass, metal"
+   },
+   {
+    "test": "C6-O2 official run.mjs --only O1,O2 (both seeds)",
+    "result": "PASS both seeds: paving wet 0.1425 (dry 0.25 x 0.57), asphalt 0.0749 (0.104 x 0.72), kerbstone 0.1157 (0.203 x 0.57)"
    },
    {
     "test": "python3 harness/data_validator.py --data data",

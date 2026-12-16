@@ -4,8 +4,9 @@ Status: continue. The bright spell is moved out of the tone map's shoulder: look
 
 ## Tests
 - C6-O3 official run.mjs --only O3, build a534fcc4d8b9, both seeds identical: landing shadeShare 0.574, grey 0.4048, spell 0.5227, ratio 1.291; quay_street_from_quay 0.490, 0.5248, 0.4520, ratio 0.861; mickeys_front 0.119, 0.6053, 0.4850, ratio 0.801; mickeys_yard 0.095 (under the 0.10 count, not read). PASS.
-- C6-O1 and C6-O2 official run.mjs --only O1,O2 on build a534fcc4d8b9: see below (run launched at 11:58, result recorded before wrap-up).
-- C6-O5, C6-O7 and earlier steps' tests: not rerun this slice; code paths they read (mirror probe and coat wetness, wet rows) are unchanged. Slice 3 reported O1, O2, O3, O5 passing both seeds; slice 2 O7 on the no-render copy.
+- C6-O1 official run.mjs --only O1,O2 on build a534fcc4d8b9, both seeds identical: PASS (drawn lit 198, outdoor 96, listed 198; kinds default, paving, asphalt, kerbstone, paint, glass, metal).
+- C6-O2 official run.mjs --only O1,O2 on build a534fcc4d8b9, both seeds identical: PASS (paving dry 0.25 x 0.57 = wet 0.1425; asphalt 0.104 x 0.72 = 0.0749; kerbstone 0.203 x 0.57 = 0.1157).
+- C6-O5, C6-O7 and earlier steps' tests: not rerun before wrap-up this slice; code paths they read (mirror probe in rain, coat wetness) are unchanged (the spell branch of uSkyMir is not reached in rain). Slice 3 reported O5 passing both seeds on the head before this slice; slice 2 O7 on the no-render copy.
 - C6-O4, C6-O6: not run (O6 needs the verifier judge record; O4 slow here).
 - python3 harness/data_validator.py --data data: 0 failures in 292 files.
 - node build.mjs --out /home/claude/dist-SC6: built, build a534fcc4d8b9.
@@ -27,3 +28,39 @@ Status: continue. The bright spell is moved out of the tone map's shoulder: look
 1. Bright spell: still brighter and less contrasty than F01's frames (means 130.6 and 102.1 against 108.2 and 86.5; F01's p5 14 to 26 against the game's 34 to 50). A grade contrast lift in a spell, or a stronger cloud-shade contrast, with sky_gain kept above the O3 margin, is the next lever.
 2. Grey day and rain landing deck and setts still give back little sky beside F01's; Mickey's front flags still read pale and dry-looking with weak shadows. The rain film's lift alone did not raise contrast; the mirror's reflected sky is flat grey and the film's roughness and lod changes had no measurable effect, so check whether the film branch is active on the deck and setts before tuning further.
 3. Run C6-O4, O6 and the earlier steps' tests when the look is final.
+
+## Change by file
+- data/look.json: look.spell_exposure 2.15 to 1.15; look.spell_sky_gain 0.9 to 1.78; look.spell_sky_light_share 1.6 to 1.72; new look.spell_saturation 1.1 (F01 70-render.js LOOKS.bright); notes for the exposure and gain rows extended.
+- src/render/effects.js: U.uSkyMir in a spell is 1 (was RAIN_FILM[7], 1.9); gu.uSat multiplies by look.spell_saturation in a spell.
+- test/builder/SC6/game-{landing-grey,landing-bright,landing-rain,mickeys_front-grey,mickeys_front-bright}.jpg retaken on build a534fcc4d8b9 (1600x900, under 500 KB).
+- build/DECISIONS.md B-189; build/HANDOFF.json; lane/TASKS.md; lane/REPORT.md; lane/HANDOFF.md.
+
+## git diff --stat origin/lane-base/look-b1...HEAD
+```
+ build/DECISIONS.md                              |   4 +
+ build/HANDOFF.json                              | 203 ++++++++----------------
+ data/look.json                                  |  20 ++-
+ lane/HANDOFF.md                                 |   9 ++
+ lane/REPORT.md                                  |  29 ++++
+ lane/STATE.json                                 |  86 ++++++++++
+ lane/TASKS.md                                   |   8 +
+ src/main.js                                     |  62 ++++++--
+ src/render/effects.js                           |  11 +-
+ test/builder/SC6/fable-landing-bright.jpg       | Bin 0 -> 356226 bytes
+ test/builder/SC6/fable-landing-grey.jpg         | Bin 0 -> 300543 bytes
+ test/builder/SC6/fable-mickeys_front-bright.jpg | Bin 0 -> 341544 bytes
+ test/builder/SC6/fable-mickeys_front-grey.jpg   | Bin 0 -> 336519 bytes
+ test/builder/SC6/frames.mjs                     |  31 ++++
+ test/builder/SC6/game-landing-bright.jpg        | Bin 0 -> 245740 bytes
+ test/builder/SC6/game-landing-grey.jpg          | Bin 0 -> 237665 bytes
+ test/builder/SC6/game-landing-rain.jpg          | Bin 0 -> 217645 bytes
+ test/builder/SC6/game-mickeys_front-bright.jpg  | Bin 0 -> 275642 bytes
+ test/builder/SC6/game-mickeys_front-grey.jpg    | Bin 0 -> 265798 bytes
+ test/builder/SC6/maskshot.mjs                   |  15 ++
+ test/builder/SC6/norender.js                    |   1 +
+ test/builder/SC6/o3one.mjs                      |  59 +++++++
+ test/builder/SC6/o3probe.mjs                    |  24 +++
+ test/builder/SC6/o7fast.mjs                     |  48 ++++++
+ test/builder/SC6/probe.mjs                      |  28 ++++
+ 25 files changed, 475 insertions(+), 163 deletions(-)
+```
