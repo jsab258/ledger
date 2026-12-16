@@ -1,0 +1,16 @@
+{
+ "id": "SB6-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261216-1920",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the done line is unmet (routes P and R unrun, nothing run twice, O5 passing only on a solo rerun) and the `hook.wet` change must come out, so a fix round is needed before the build takes B6 in."
+ }
+}
