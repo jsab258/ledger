@@ -1,6 +1,6 @@
 {
  "id": "SC6",
- "slices": 4,
+ "slices": 5,
  "status": "continue",
  "runs": [
   {
@@ -81,6 +81,6 @@
    "note": ""
   }
  ],
- "minutes": 96.2,
- "dollars": 0.6119
+ "minutes": 128.7,
+ "dollars": 0.7573
 }
