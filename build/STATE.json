@@ -792,18 +792,11 @@
     "mark": "\"first, Fable\": checked and right. The cab as the driving study's car, in the Labs' Driving yard, drawn, on the study's chase camera, the same saved state at three frame rates and the door's frames call kept to its contract are a capability the build has not made. On the head the game's one cab drives on the study's physics (src/qr/cab.js) but in the prototype's frame, with no cab drawn where it stands; src/qr/camera.js is in the game unused; B1's Labs menu (not yet green) lists the Driving yard as not built. Reuse: EARLIER-WORK.json serves B2 with QR-CAR (floor of four corner pictures), QR-CAM and QR-GATE; the step block names all three; QR-CAR's floor is O5's comparison and check 8's.",
     "note": "Opened ahead of the build by the opening job (cse_018cXTcGcLKsR62wVmpL9HAc, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B2)."
    },
-   "attempt_builder": [
-    {
-     "attempt": 1,
-     "builder": "flash",
-     "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$1.76 + one slice US$0.42 within the cap US$15; reading 75% at 2026-12-16T16:14+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)"
-    },
-    {
-     "attempt": 2,
-     "builder": "flash",
-     "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.02 + one slice US$0.42 within the cap US$15"
-    }
-   ],
+   "attempt_builder": {
+    "attempt": 2,
+    "builder": "flash",
+    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.02 + one slice US$0.42 within the cap US$15"
+   },
    "last_slice": {
     "run": "hb-20261216-1654-build",
     "n": 1,
