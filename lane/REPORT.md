@@ -55,7 +55,7 @@ data_validator 0 failures in 292 files; determinism_lint 0 in 122 simulation fil
  data/labs.json                                     |   220 +-
  lane/CRITIQUE.md                                   |    41 +
  lane/HANDOFF.md                                    |    19 +
- lane/REPORT.md                                     |    54 +
+ lane/REPORT.md                                     |   127 +
  lane/STATE.json                                    |   131 +
  lane/TASKS.md                                      |     7 +
  lane/b6_pass.mjs                                   |    86 +
@@ -123,5 +123,5 @@ data_validator 0 failures in 292 files; determinism_lint 0 in 122 simulation fil
  test/drivers/lab-stealth/lib.mjs                   |    48 +
  test/drivers/lab-stealth/lightdark.mjs             |    20 +
  test/drivers/lab-stealth/noisyfloor.mjs            |    23 +
- 73 files changed, 90895 insertions(+), 134 deletions(-)
+ 73 files changed, 90968 insertions(+), 134 deletions(-)
 ```
