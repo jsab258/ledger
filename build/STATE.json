@@ -777,11 +777,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 3,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 195.4,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 231.9,
    "need": 10,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -798,12 +798,12 @@
     "why": "third attempt on Opus after 2 failed Flash attempts (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); Fable reading 75% at 2026-12-16T20:13+01:00"
    },
    "last_slice": {
-    "run": "hb-20261216-2247-build",
-    "n": 2,
+    "run": "hb-20261216-2351-build",
+    "n": 3,
     "attempt": 3,
-    "status": "paused",
-    "checkpoint": "50b42ead5",
-    "note": "no game file changed (build dbcf9c758fbb); check 4's regression run: A4 O1 to O4, A6 O1 to O5, A4a O1 O2 O4 (O3 machine half), A2 O1 O3, B1 O1 to O6, C5 O1 O2 O5 O7 (O6 machine half), A1-O2 alone, all pass on both seeds; owed: C5 O3, O4, O8's machine half and A2-O2, then ready to verify"
+    "status": "ready to verify",
+    "checkpoint": "174dd7c40",
+    "note": "no game file changed (build dbcf9c758fbb); check 4 finished: C5 O3, O4 (run from its oracle file, the runner's 25-minute cap being near its 23 minutes) and O8's machine half, A2-O2, and C5b-O3 as an extra all pass on both seeds; B-198: B2-O5's fixed views come out one capture late on every capture and its +35 degree corner is the cab's left in map.json's frame, so frames 2, 4 and 6 do not show what their labels say (harness and oracle, not the game; for the verifier). Owed at verification: B2-O5 blind judge, B2-O6 fresh reviewer, A4a-O3, C5-O6, C5-O8 judged halves"
    }
   },
   {
@@ -4284,6 +4284,44 @@
    "session_ms": "not reported",
    "guards": "read-only guard over the builder's commits clean; over the merge-base only the verifier's six build/diag/B2 files, as before; commit guard clean; HANDOFF.json valid",
    "note": "second slice of B2's third attempt, builder Claude Opus 5.5 at maximum effort (subagent), 62 minutes, 97 tool calls, regression only, paused with a valid hand-off; the builder widened its sparse copy to read ue-probe/perception-golden and production/specs for A2-O3, nothing there changed. Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-2351-build",
+   "role": "build",
+   "step": "B2",
+   "start": "2026-12-16T23:51+01:00",
+   "end": "2026-12-17T00:28+01:00",
+   "minutes": 37,
+   "status": "ready to verify",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "this attempt began on Opus; an attempt's model is fixed when it starts; Fable reading 75% at 2026-12-16T22:13+01:00",
+   "checkpoint": "174dd7c40",
+   "builder_tokens": 188887,
+   "builder_ms": 2188104,
+   "builder_tokens_split": {
+    "fresh_input": 156,
+    "cache_read": 9355319,
+    "cache_write": 417640,
+    "output": 69528
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 142,
+     "cache_read": 7631020,
+     "cache_write": 212362,
+     "output": 32151
+    },
+    "total": 7875675,
+    "messages": 74,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/03df6963-a7b0-5f25-b933-2bed7961f465.jsonl"
+   },
+   "session_ms": "not reported",
+   "guards": "read-only guard over the builder's commits clean; over the merge-base only the verifier's six build/diag/B2 files, as before; commit guard clean; HANDOFF.json valid",
+   "note": "third slice of B2's third attempt, builder Claude Opus 5.5 at maximum effort (subagent), 36 minutes, 82 tool calls, returned ready to verify with a valid hand-off. B-198 for the verifier: O5's view labels and capture lag. Third role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
