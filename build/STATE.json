@@ -80,6 +80,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The game calls its hero Tom in words a player reads, though canon renamed him Frank on 24 Nov 2026 (canon.md: 'Frank, then Frankie ... was Tom, then Tommy'): src/scenes.js (\"You're Tom. June Suddaby...\", \"Go home, Tom. It'll keep till Monday.\", \"Right then, Tom.\", notes such as \"She knew Tom by his walk.\"), and the kinds of act whose truth() words are read out in talk (src/talk_lines.js line 652), the street's sightings and the police statements: src/game/kinds/fightx.js ('Tom went a few rounds with the gloves on at the boxing club', 'Tom struck ... from behind') and its fellows under src/game/kinds/. About 180 code lines outside comments name Tom. Heading 3's 'Tom reads Frank' is how a builder reads old sources, never leave to show Tom on screen."
+    },
+    {
+     "n": 4,
+     "from": "review 11",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The street greeting of rise.js says \"Morning.\" whatever the hour: GREET.neutral's second line is a fixed '\"Morning.\"', picked by day and name length, with no hour check, while foot.js and talk_lines.js put a greeting right by the hour. Seen at 18:14 in the dusk on seed 20261207: WAYNE HARRISON \"Morning.\" as a subtitle, with no one in the picture. Rubric fail: action matching state.",
+     "seen": "street-N-20261207 4; picture build/diag/review-11-f1.jpg"
     }
    ]
   },
@@ -416,6 +424,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "Lines spoken in the street and the game's own notices are drawn as subtitles that the harness cannot read. src/ui.js sub(), which draws every bark, hint and notice (Sheila's 'A word, when you're ready.', the first save notice, the dark hint 'In the dark, standing still is the hiding...'), sets no data-door marks; A5 marked only the talk panel's lines (talkLine). So screen().subtitles reads empty in every frame where such a line is drawn: walk-H-1990 frames 2 and 6, core-N-20261207 frames 2 and 4, core-N-20261207-b frames 2 and 3, look-R-1990 frame 6. A hidden twin, a bot or a gate's machine screen cannot hear Sheila call Frank over, nor check that a spoken line names its speaker. Rubric fail: action matching state (machine)."
+    },
+    {
+     "n": 4,
+     "from": "review 11",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "In the talk panel Frank's own said line is drawn dark blue (#3a4a7a) on the log's grey subtitle box at the default box setting: measured about 1.9 to 1 contrast, so 'Hello there.' is hard to read, while Sheila's answer beside it is dark on light. Rubric fail: interface legible.",
+     "seen": "core-S-20261207 6; picture build/diag/review-11-f2.jpg"
     }
    ]
   },
@@ -3977,6 +3993,31 @@
    },
    "session_ms": "not reported",
    "note": "finished B1's verification from the in-hand entry (neither commit moved but stage-1-build's own state commits): A1-O2 re-run alone on build 7c8d34a92e7c, pass (p999 3.5 and 3.6 ms, town worst 1.7 and 1.6 ms); check 5 monitors over 6,000 ticks walking on the B1 and head builds side by side (test/builder/a4a_monitors.mjs from the head copy), the same nine kinds with the same counts, none new, page errors 0; door outputs valid; audits B-175 to B-189 accepted. B1 green at 75fa00f78. Nothing judged by pictures (check 8 had no floor). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-1618-review",
+   "role": "review",
+   "step": "review-11",
+   "start": "2026-12-16T16:18+01:00",
+   "end": "2026-12-16T16:54+01:00",
+   "minutes": 36,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 295,
+     "cache_read": 21932775,
+     "cache_write": 210830,
+     "output": 54059
+    },
+    "total": 22197959,
+    "messages": 155,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "review 11 at 2327.1 builder minutes: three green parts of S01 played off their routes (walk P 1990, street N 20261207, core S 20261207 with a save and Continue at step 1,761), 21 keyframes judged (keyframe_rubric.py: 0 problems), five code pieces read (all real); two findings (A1: rise.js's greeting \"Morning.\" at 18:14; A5: Frank's own talk line at about 1.9 to 1 contrast); carried findings seen again. Second role of this session (first: hb-20261216-1544-verify, B1 green), so B1's lab and code were left out of the draw. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4222,6 +4263,32 @@
      "what": "Room names a player reads in the use prompt still call the hero Tom: data/rooms.json 'The flat: bedroom (Tom's)' (seen in the prompt 'Through the door to The flat: bedroom (Tom's)' in Mickey's stair hall) and the label \"Tom's things in\"; canon renamed him Frank on 24 Nov 2026."
     }
    ]
+  },
+  {
+   "n": 11,
+   "at": "2026-12-16T16:53+01:00",
+   "by": "hb-20261216-1618-review",
+   "at_builder_minutes": 2327.1,
+   "played": "A4's walk by pad (route P, seed 1990), C5b's street at night (route N, seed 20261207), A6's core with a save and Continue mid-way (route S, seed 20261207); 21 keyframes judged",
+   "code": "src/game/cast/rise.js, acts.js, life.js, src/render/cars.js, src/game/sim/one-sim.mjs (A1) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A1",
+     "kind": "rubric",
+     "rows": "src/game/rise.js GREET (lifted at A1); the town's greetings follow the hour (src/talk_lines.js line 559, src/game/foot.js line 81)",
+     "what": "The street greeting of rise.js says \"Morning.\" whatever the hour: GREET.neutral's second line is a fixed '\"Morning.\"', picked by day and name length, with no hour check, while foot.js and talk_lines.js put a greeting right by the hour. Seen at 18:14 in the dusk on seed 20261207: WAYNE HARRISON \"Morning.\" as a subtitle, with no one in the picture. Rubric fail: action matching state.",
+     "seen": "street-N-20261207 4; picture build/diag/review-11-f1.jpg"
+    },
+    {
+     "n": 2,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "6.1.2 and AX-01 (a spoken line is a subtitle, its speaker named); src/index.html '#talk .log .me' and the log's subtitle box (A5)",
+     "what": "In the talk panel Frank's own said line is drawn dark blue (#3a4a7a) on the log's grey subtitle box at the default box setting: measured about 1.9 to 1 contrast, so 'Hello there.' is hard to read, while Sheila's answer beside it is dark on light. Rubric fail: interface legible.",
+     "seen": "core-S-20261207 6; picture build/diag/review-11-f2.jpg"
+    }
+   ]
   }
  ],
  "failure_events": [
@@ -4280,6 +4347,10 @@
   {
    "at": "2026-12-16T09:37+01:00",
    "what": "B1 attempt 2 failed verification: A5 regression (the use key at Sheila opens a Which? choice instead of talk, from B-184); escalation owed before the third and last attempt"
+  },
+  {
+   "at": "2026-12-16T16:53+01:00",
+   "what": "review 11: two findings, one against A1 (rise.js's street greeting says \"Morning.\" at any hour: seen at 18:14 in the dusk) and one against A5 (Frank's own line in the talk log is dark blue on the grey subtitle box, about 1.9 to 1); review 4's, 6's, 8's and 10's findings against A4, A5, A4a and A1 seen again, still open"
   }
  ],
  "progress": [
