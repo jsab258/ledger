@@ -12,14 +12,16 @@ import { rowSound } from './audio.js';
 import { act } from './events.js';
 import { RULES } from './rules.js';
 import { angDiff, hyp } from './util.js';
+import { ringActive, ringCue, ringStep, ringMouse, ringKey as ringKeyIn, ringRelease as ringReleaseIn, ringPadButton, startRingFight, stopRingFight } from './ring.js';
 
 const FL = LAB.fight_lab;
 const T = FL.timing;
 let C = null;
 
-export const coreActive = () => !!(C && C.active);
-export const coreCue = () => (C && C.active ? C.cue || '' : '');
+export const coreActive = () => ringActive() || !!(C && C.active);
+export const coreCue = () => (ringActive() ? ringCue() : C && C.active ? C.cue || '' : '');
 export function stopLabFight() {
+  stopRingFight();
   if (C) C.active = false;
   C = null;
   F.core = null;
@@ -45,7 +47,12 @@ function manInFront(C, facing) {
 }
 
 // ---------- scene start ----------
-export function startLabFight(drill) {
+export function startLabFight(drill, temper) {
+  if (drill && drill.ring) {
+    if (C) { C.active = false; C = null; F.core = null; }
+    startRingFight(drill, temper);
+    return;
+  }
   const scene = FL.scenes[drill.file];
   const P = G.people[scene.opponent];
   const t = G.tom;
@@ -128,6 +135,7 @@ export function startLabFight(drill) {
 
 // ---------- one logic step ----------
 export function coreStep(dt) {
+  if (ringActive()) return ringStep(dt);
   const c = C;
   if (!c || !c.active) return false;
   const now = F.clock + dt;
@@ -211,6 +219,7 @@ function endFrankBlow(c, action, t, landed) {
   const hs = landed ? (action === 'heavy' ? T.heavy_hitstop_s : T.jab_hitstop_s) : 0;
   const rec = action === 'heavy' ? T.heavy_recover_s : T.jab_recover_s;
   f.state = 'recover';
+  emit('recovery_end', { actor: 'player', action }, t + hs + rec);
   at(c, t + hs + rec, (tt) => {
     if (f.state !== 'recover') return;
     if (f.guardHeld) {
@@ -309,7 +318,7 @@ function scheduleManSwing(c, t) {
     m.windupStart = tt;
     m.contactAt = tt + T.foe_windup_s;
     emit('telegraph_start', { actor: c.oppId, action: 'jab' }, tt);
-    emit('hit_start', { actor: c.oppId, action: 'jab', weapon: c.opp.weapon || 'fists' }, tt);
+    emit('hit_start', { actor: c.oppId, target: 'player', action: 'jab', weapon: c.opp.weapon || 'fists' }, tt);
     snd('blow_whoosh');
     snd('attack_shout');
     at(c, m.contactAt, (ct) => resolveManHit(c, ct));
@@ -321,7 +330,7 @@ function resolveManHit(c, ct) {
   if (m.state !== 'windup' || m.down || m.ko || m.out) return;
   m.state = 'guard';
   if (f.state === 'dodge' && ct <= f.dodgeUntil + 1e-9) {
-    emit('miss', { actor: c.oppId, action: 'jab' }, ct);
+    emit('miss', { actor: c.oppId, target: 'player', action: 'jab' }, ct);
     return;
   }
   const facing = Math.abs(angDiff(G.tom.ang, Math.atan2(P.x - G.tom.x, P.z - G.tom.z))) < RULES.ladder.blockWorksWithinFacingRadians;
@@ -417,6 +426,7 @@ function startChoke(c) {
 
 // ---------- doors: mouse and keys ----------
 export function coreMouse(phase, button) {
+  if (ringActive()) { ringMouse(phase, button); return; }
   const c = C;
   if (!c || !c.active) return;
   const now = F.clock;
@@ -435,6 +445,7 @@ export function coreMouse(phase, button) {
   }
 }
 export function coreKey(code) {
+  if (ringActive()) return ringKeyIn(code);
   const c = C;
   if (!c || !c.active) return false;
   const f = c.f;
@@ -474,6 +485,7 @@ export function coreKey(code) {
   return false;
 }
 export function coreRelease(code) {
+  if (ringActive()) { ringReleaseIn(code); return; }
   const c = C;
   if (!c || !c.active) return;
   if (code === 'KeyK') coreGuard(false);
@@ -492,6 +504,7 @@ export function coreRelease(code) {
   }
 }
 export function corePadButton(btn, down) {
+  if (ringActive()) return ringPadButton(btn, down);
   const c = C;
   if (!c || !c.active) return false;
   if (btn === 'PadX') {

@@ -42,6 +42,7 @@ import { serialize } from './saving.js';
 import { soundDesk } from './audio.js';
 import { SPOKEN } from './narrate.js';
 import { makeChecks } from './checks.js';
+import { fightersRead, labDrillRead, fighterKindsRead, weaponsRead, labBotRun } from './ring.js';
 import { frontUp as fightFrontUp, setOn as fightSetOn, input as fightInput, block as fightBlock, climb as fightClimb, end as fightEnd, grab as fightGrab, faceOf as fightFaceOf, handProps as fightHandProps, carried as fightCarried } from './fight.js';
 
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -579,6 +580,11 @@ export function installHook(x) {
     streetThings: x.streetThings, // the lamp posts and the cars standing or moving on the street
     cabExitPoint: x.exitPoint,
     padStep: x.padStep,
+    fighters: fightersRead,
+    labDrill: labDrillRead,
+    fighterKinds: fighterKindsRead,
+    weapons: weaponsRead,
+    labBot: labBotRun,
     fight: { frontUp: fightFrontUp, setOn: fightSetOn, input: fightInput, block: fightBlock, climb: fightClimb, end: fightEnd, grab: fightGrab, faceOf: fightFaceOf, handProps: fightHandProps, carried: fightCarried }, // round 3: the melee drills drive the fight directly
     startNew: x.startNew,
     simStep: x.simStep,

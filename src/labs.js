@@ -86,10 +86,15 @@ export function walkingLabHTML() {
   const rows = LAB.drills.filter((d) => d.lab === 'LAB-WALK').map((d) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button>`).join('');
   return `<div data-door="panel"><h1 data-door="title">Walking and camera</h1>${padCheckHTML()}<p>Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
 }
-export function fightLabHTML() {
-  const rows = LAB.drills.filter((d) => d.lab === 'LAB-FIGHT')
-    .map((d, i) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button>`).join('');
-  return `<div data-door="panel"><h1 data-door="title">Fight ring</h1><p>B4: the fight core, run on the game's own rules and data. Each scene fixes a repeatable start; Reset (R, or pad Y) puts it back there at once.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labfightback">Back</button></div></div>`;
+export function fightLabHTML(temper) {
+  const t = LAB.fight_lab.tempers;
+  const cur = temper === 'wild' ? 'wild' : t.default || 'careful';
+  const b4 = LAB.drills.filter((d) => d.lab === 'LAB-FIGHT' && !d.ring);
+  const ring = LAB.drills.filter((d) => d.lab === 'LAB-FIGHT' && d.ring);
+  const b4rows = b4.map((d, i) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button>`).join('');
+  const ringRows = ring.map((d) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button>`).join('');
+  const temperRow = `<div class="row"><button class="btn${cur === 'careful' ? ' on' : ' alt'}" data-act="labtemper" data-arg="careful">Careful opponent</button><button class="btn${cur === 'wild' ? ' on' : ' alt'}" data-act="labtemper" data-arg="wild">Wild opponent</button></div>`;
+  return `<div data-door="panel"><h1 data-door="title">Fight ring</h1><p>Opponent: choose careful or wild. Each drill fixes a repeatable start; Reset (T, or pad L1) puts it back there at once.</p>${temperRow}<h2>B4 scenes</h2><div class="drillrows">${b4rows}</div><h2>Ring drills</h2><div class="drillrows">${ringRows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labfightback">Back</button></div></div>`;
 }
 export function drillPauseHTML(drill, noteText) {
   const rows = drillRows(drill)
@@ -97,8 +102,8 @@ export function drillPauseHTML(drill, noteText) {
     .join('');
   return `<div data-door="panel"><h1 data-door="title">${esc(drill.name)} paused</h1><p>${esc(drill.name)}: its feel rows, each with its source label.</p><table class="feelrows"><tbody><tr><th>Row</th><th>Value</th><th>Source</th></tr>${rows}</tbody></table><p>Notes: what did you feel? (kept for this drill under ${esc(LAB.notes_key_prefix + drill.id)})</p><textarea data-door="notes" rows="4" style="width:100%;box-sizing:border-box;font:inherit">${esc(noteText || '')}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="labresume" data-focus>Back to the drill</button><button class="btn alt" data-act="labquit">Leave the lab</button></div></div>`;
 }
-export const labBarHTML = (drill, text, done) =>
-  `<span data-door="title">${esc(drill.name)}</span><span> ${done ? esc(text || drill.done || 'complete') : esc(text) + ' — Reset [R] / pad Y'}</span>`;
+export const labBarHTML = (drill, text, done, resetNote) =>
+  `<span data-door="title">${esc(drill.name)}</span><span> ${done ? esc(text || drill.done || 'complete') : esc(text) + ' — ' + esc(resetNote || 'Reset [R] / pad Y')}</span>`;
 
 // ---------- a drill run and its goals ----------
 export function newLabRun(drill) {

@@ -1,7 +1,10 @@
-# B4 slice 8 tasks
+# B5 slice 1 tasks
 
-1. [done] Restore B4 oracles from origin/lane-2026-11; read hand-off and critique 2.
-2. [done] B4 full suite pass 2 on final build 545c0a63a4f5, both seeds, no source change: O1 to O6 all PASS exit 0 (out7p3-1990, out7p3-20261207); rebuild to scratch gave the same build id 545c0a63a4f5 and byte-identical ledger.js.
-3. [done] B1 full oracle suite both seeds on base 50c0478b51c1 (/home/claude/dist-SB4-base) and change 545c0a63a4f5: O1 to O5 PASS and O6 FAIL on both seeds on both dists (exit 1); O6 also fails on the base (b1-full-base, b1-full-change).
-4. [done] Trimmed superseded out3-P/R, out4-O5 and slice 4 partial b1-base/change JSONs; kept out7p1 trial failure, out7p2 pass 1, out7p3 pass 2 and the full B1 results.
-5. [done] Updated build/HANDOFF.json, build/PROGRESS.md, lane/REPORT.md, lane/HANDOFF.md; handoff_check; diff stat.
+1. Read brief, B5 and B4 oracles, B4 hand-off and source; copy B4 and B5 oracles into test/oracles for local runs.
+2. Read the combat blueprint rows B5 builds (CS-03, CS-04, CS-06, CS-09, CS-11, CS-30, 1.3.6, 1.3.8, 1.3.12, 6.11.4) and the simulator (combat_sim.py, results.json) for the bot and temper rules.
+3. Data: fighter kinds, weapons, tempers and the six ring drills in data (with src), six drills listed in the Fight ring page, careful/wild temper offered; B4 scenes still reachable.
+4. Fight core: multi-fighter ring (foes, Ron ally, knife man), wind/capacity/states, 0.4 s swing token, temper, recovery_end and target in the record, Reset buttons free in a ring, done panel.
+5. LEDGER reads: fighters(), labDrill(), fighterKinds(), weapons(), labBot() (careful/masher bots, reactions, replays into F.tele).
+6. Six ring drivers in test/drivers/lab-fight/ (ring-fists, ring-1v1, ring-2v1, ring-ron, ring-knife, ring-takedown) and B4 drivers still working.
+7. Build and run B5 oracles on both seeds (O1 to O9) and B4's; fix what fails; record outputs in lane/.
+8. Decision lines, PROGRESS line, build/HANDOFF.json, lane/REPORT.md, lane/HANDOFF.md; commit.

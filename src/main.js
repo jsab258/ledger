@@ -135,7 +135,8 @@ on('acts.beat', ({ id }) => {
   tell('He has people now. The digits give an order to whoever is with him or nearest: 1 with me, 2 wait here, 3 watch that, 4 fetch him, 5 take this there, 6 drive, 7 lean on him.', '', 10);
 });
 
-let lab = null,
+let labTemper = (LAB.fight_lab.tempers && LAB.fight_lab.tempers.default) || 'careful',
+  lab = null,
   labEl = null;
 let scene,
   camera,
@@ -261,7 +262,8 @@ async function boot() {
     },
     labKey: (code) => {
       if (!(lab && lab.drill)) return false;
-      if (code === LAB.reset.key) { resetLabDrill(); return true; }
+      const R = lab.drill.lab === 'LAB-FIGHT' ? LAB.fight_lab.ring_reset : LAB.reset;
+      if (code === R.key) { resetLabDrill(); return true; }
       return false;
     },
     labs: () => {
@@ -270,7 +272,8 @@ async function boot() {
     },
     labwalk: () => panel(walkingLabHTML(), 'labs'),
     labwalkback: () => panel(labsMenuHTML(), 'labs'),
-    labfight: () => panel(fightLabHTML(), 'labs'),
+    labfight: () => panel(fightLabHTML(labTemper), 'labs'),
+    labtemper: (arg) => { labTemper = arg === 'wild' ? 'wild' : 'careful'; panel(fightLabHTML(labTemper), 'labs'); },
     labfightback: () => panel(labsMenuHTML(), 'labs'),
     labstart: (arg) => startLabDrill(arg),
     labresume: () => closePanel(),
@@ -908,7 +911,11 @@ function padStep() {
       continue;
     }
     if (press[10]) pad.run = !pad.run;
-    if (lab && lab.drill && press[3] && !coreActive()) {
+    if (lab && lab.drill && lab.drill.ring && press[4]) {
+      onKey(LAB.fight_lab.ring_reset.key);
+      continue;
+    }
+    if (lab && lab.drill && !lab.drill.ring && press[3] && !coreActive()) {
       onKey(LAB.reset.key);
       continue;
     }
@@ -1096,7 +1103,9 @@ function labBar() {
 function labDraw() {
   const el = labBar();
   if (!lab || !lab.drill) { el.style.display = 'none'; return; }
-  const html = labBarHTML(lab.drill, coreActive() ? coreCue() : labCue(lab, G.tom, G.weather.wet), lab.done);
+  const resetNote = lab.drill.lab === 'LAB-FIGHT' ? 'Reset [T] / pad L1' : 'Reset [R] / pad Y';
+  const doneNow = lab.done || (lab.drill.ring && coreActive() && coreCue() === 'complete');
+  const html = labBarHTML(lab.drill, coreActive() ? coreCue() : labCue(lab, G.tom, G.weather.wet), doneNow, resetNote);
   if (el.dataset.html === html && el.style.display !== 'none') return;
   el.dataset.html = html;
   el.innerHTML = html;
@@ -1135,7 +1144,7 @@ function placeLabStart(drill) {
   show('hud', true); show('touch', G.settings.touch); show('title', false);
   lab = newLabRun(drill);
   G.lab = lab;
-  if (drill.lab === 'LAB-FIGHT') startLabFight(drill);
+  if (drill.lab === 'LAB-FIGHT') startLabFight(drill, labTemper);
   else stopLabFight();
   labDraw();
 }

@@ -569,6 +569,84 @@
     "feel.slip_s",
     "feel.choke_out_s"
    ]
+  },
+  {
+   "id": "LAB-RING-FISTS",
+   "lab": "LAB-FIGHT",
+   "ring": true,
+   "file": "ring-fists",
+   "name": "Fists, guard, slip and counter",
+   "src": "6.11.4; B5 Builds 1.3.8 CS-11 6.11.4 LAB-RING-FISTS; builder's first value for the scene",
+   "start": { "x": 90.0, "y": 0.0, "ang": 0.0, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "surface": "dry_flags", "light": 0.7 },
+   "foes": [{ "slot": "foe0", "kinds": ["boxer", "brawler", "big", "wiry"], "weapon": "fists", "at_m": 1.25, "side_deg": 0 }],
+   "allies": [],
+   "done": "complete",
+   "feel_rows": ["feel.jab_lands_s", "feel.heavy_lands_s", "feel.jab_hitstop_s", "feel.heavy_hitstop_s", "feel.foe_read_s", "feel.slip_s"]
+  },
+  {
+   "id": "LAB-RING-1V1",
+   "lab": "LAB-FIGHT",
+   "ring": true,
+   "file": "ring-1v1",
+   "name": "One on one",
+   "src": "6.11.4; B5 Builds LAB-RING-1V1; builder's first value for the scene",
+   "start": { "x": 90.0, "y": 0.0, "ang": 0.0, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "surface": "dry_flags", "light": 0.7 },
+   "foes": [{ "slot": "foe0", "kinds": ["boxer", "brawler", "big", "wiry"], "weapon": "fists", "at_m": 1.25, "side_deg": 0 }],
+   "allies": [],
+   "done": "complete",
+   "feel_rows": ["feel.jab_lands_s", "feel.heavy_lands_s", "feel.jab_hitstop_s", "feel.heavy_hitstop_s", "feel.foe_read_s", "feel.slip_s"]
+  },
+  {
+   "id": "LAB-RING-2V1",
+   "lab": "LAB-FIGHT",
+   "ring": true,
+   "file": "ring-2v1",
+   "name": "Two on one",
+   "src": "6.11.4; B5 Builds CS-11 1.3.8 LAB-RING-2V1; builder's first value for the scene",
+   "start": { "x": 90.0, "y": 0.0, "ang": 0.0, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "surface": "dry_flags", "light": 0.7 },
+   "foes": [{ "slot": "foe0", "kinds": ["boxer", "brawler", "big", "wiry"], "weapon": "fists", "at_m": 1.35, "side_deg": -24 }, { "slot": "foe1", "kinds": ["boxer", "brawler", "big", "wiry"], "weapon": "fists", "at_m": 1.45, "side_deg": 26 }],
+   "allies": [],
+   "done": "complete",
+   "feel_rows": ["feel.jab_lands_s", "feel.heavy_lands_s", "feel.foe_read_s", "feel.slip_s"]
+  },
+  {
+   "id": "LAB-RING-RON",
+   "lab": "LAB-FIGHT",
+   "ring": true,
+   "file": "ring-ron",
+   "name": "Two on two, with Ron",
+   "src": "6.11.4; CS-11; B5 Builds LAB-RING-RON; builder's first value for the scene",
+   "start": { "x": 90.0, "y": 0.0, "ang": 0.0, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "surface": "dry_flags", "light": 0.7 },
+   "foes": [{ "slot": "foe0", "kinds": ["boxer", "brawler", "big", "wiry"], "weapon": "fists", "at_m": 1.6, "side_deg": -18 }, { "slot": "foe1", "kinds": ["boxer", "brawler", "big", "wiry"], "weapon": "fists", "at_m": 1.7, "side_deg": 22 }],
+   "allies": [{ "slot": "ron", "kind": "boxer", "weapon": "fists", "at_m": 1.4, "side_deg": -60, "nerve_min": 0.6 }],
+   "done": "complete",
+   "feel_rows": ["feel.jab_lands_s", "feel.heavy_lands_s", "feel.foe_read_s", "feel.slip_s"]
+  },
+  {
+   "id": "LAB-RING-KNIFE",
+   "lab": "LAB-FIGHT",
+   "ring": true,
+   "file": "ring-knife",
+   "name": "A knife",
+   "src": "6.11.4; CS-06; 1.3.6; B5 Builds LAB-RING-KNIFE; lab only in stage 1; builder's first value for the scene",
+   "start": { "x": 90.0, "y": 0.0, "ang": 0.0, "hour": 4, "wet": 0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "surface": "dry_flags", "light": 0.7 },
+   "foes": [{ "slot": "foe0", "kinds": ["knife"], "weapon": "knife", "at_m": 1.25, "side_deg": 0 }],
+   "allies": [],
+   "done": "complete",
+   "feel_rows": ["feel.jab_lands_s", "feel.heavy_lands_s", "feel.foe_read_s", "feel.slip_s"]
+  },
+  {
+   "id": "LAB-RING-TAKEDOWN",
+   "lab": "LAB-FIGHT",
+   "ring": true,
+   "file": "ring-takedown",
+   "name": "A takedown from behind",
+   "src": "6.11.4; CS-13 revision 1; B5 Builds LAB-RING-TAKEDOWN; CS-13's scene: an unlit street, wet cobbles; builder's first value for the scene's place",
+   "start": { "x": 90.0, "y": 0.0, "ang": 0.0, "hour": 23, "wet": 1.0, "kind": "dry", "pitch": 0.24, "dist": 5.4, "surface": "wet_cobbles", "light": 0.25 },
+   "foes": [{ "slot": "foe0", "kinds": ["boxer", "brawler", "big", "wiry"], "weapon": "fists", "at_m": 2.2, "side_deg": 0, "unaware": true, "behind": true }],
+   "allies": [],
+   "done": "complete",
+   "feel_rows": ["feel.choke_out_s"]
   }
  ],
  "step_sound": {
@@ -640,6 +718,55 @@
    }
   },
   "sound_hold_s": 5.0,
-  "sound_tail_share": 0.12
+  "sound_tail_share": 0.12,
+  "ring_reset": {
+   "key": "KeyT",
+   "pad": "PadLB",
+   "src": "6.11.1 Reset is one press on the pad and one key; 6.11.4 the Fight ring's buttons are taken by strike, guard, grab and the slip, so B1's R and pad Y are not free in a ring; builder's first value T and L1 (decision line B-194)"
+  },
+  "kinds": [
+   { "kind": "boxer", "name": "Boxer", "capacity": 15, "defence": 0.55, "aggr": 0.55, "nerve_min": 0.5, "nerve_max": 0.8, "weapon": "fists", "size": "middling", "src": "1.3.12; CS-04; CS-11; combat_sim.py TYPES" },
+   { "kind": "brawler", "name": "Brawler", "capacity": 14, "defence": 0.28, "aggr": 0.85, "nerve_min": 0.5, "nerve_max": 0.85, "weapon": "fists", "size": "middling", "src": "1.3.12; CS-04; CS-11; combat_sim.py TYPES" },
+   { "kind": "big", "name": "Big man", "capacity": 21, "defence": 0.3, "aggr": 0.6, "nerve_min": 0.55, "nerve_max": 0.9, "weapon": "fists", "size": "big", "src": "1.3.12; CS-04; CS-11; combat_sim.py TYPES" },
+   { "kind": "knife", "name": "Knife man", "capacity": 12, "defence": 0.4, "aggr": 0.45, "nerve_min": 0.35, "nerve_max": 0.7, "weapon": "knife", "size": "middling", "src": "1.3.12; CS-04; CS-11; combat_sim.py TYPES" },
+   { "kind": "wiry", "name": "Wiry man", "capacity": 12, "defence": 0.5, "aggr": 0.45, "nerve_min": 0.2, "nerve_max": 0.5, "weapon": "fists", "size": "small", "src": "1.3.12; CS-04; CS-11; combat_sim.py TYPES" }
+  ],
+  "weapons": [
+   { "id": "fists", "name": "Fists", "kind": "blunt", "force": 1.0, "windup_s": 0.0, "reach_m": 1.75, "wind_cost": 0.12, "breaks_after": null, "hides": true, "menace": 0.0, "noise": 0.0, "evidence": "none", "src": "CS-06; combat_sim.py TUNE weapon; builder's first value for noise and evidence text" },
+   { "id": "knuckleduster", "name": "Knuckleduster", "kind": "blunt", "force": 1.35, "windup_s": 0.0, "reach_m": 1.6, "wind_cost": 0.12, "breaks_after": null, "hides": true, "menace": 0.35, "noise": 0.1, "evidence": "prints on smooth handles", "src": "CS-06; CS-11; RT-11 force; builder's first values for reach, wind cost, noise" },
+   { "id": "cosh", "name": "Cosh", "kind": "blunt", "force": 1.9, "windup_s": 0.1, "reach_m": 1.6, "wind_cost": 0.12, "breaks_after": null, "hides": true, "menace": 0.45, "noise": 0.1, "evidence": "prints, a dent", "src": "CS-06; CS-11; RT-11 force; builder's first values for reach, wind cost, noise" },
+   { "id": "bat", "name": "Bat", "kind": "blunt", "force": 2.3, "windup_s": 0.25, "reach_m": 1.8, "wind_cost": 0.12, "breaks_after": null, "hides": false, "menace": 0.55, "noise": 0.2, "evidence": "prints, fibres", "src": "CS-06; CS-11; RT-11 force; builder's first values for reach, wind cost, noise" },
+   { "id": "brick", "name": "Brick", "kind": "blunt", "force": 2.0, "windup_s": 0.15, "reach_m": 1.5, "wind_cost": 0.12, "breaks_after": 3, "hides": false, "menace": 0.4, "noise": 0.2, "evidence": "dust, fibres", "src": "CS-06; 1.3.6 breaks 3; RT-11 force; builder's first values for reach, wind cost, menace, noise" },
+   { "id": "chair", "name": "Chair", "kind": "blunt", "force": 1.7, "windup_s": 0.3, "reach_m": 1.8, "wind_cost": 0.12, "breaks_after": 2, "hides": false, "menace": 0.3, "noise": 0.3, "evidence": "splinters", "src": "CS-06; 1.3.6 breaks 2; RT-11 force; builder's first values for reach, wind cost, menace, noise" },
+   { "id": "dustbin_lid", "name": "Dustbin lid", "kind": "blunt", "force": 1.6, "windup_s": 0.2, "reach_m": 1.6, "wind_cost": 0.12, "breaks_after": 4, "hides": false, "menace": 0.3, "noise": 0.35, "evidence": "prints, a dent", "src": "CS-06; 1.3.6 breaks 4; builder's first values for force, reach, wind cost, menace, noise" },
+   { "id": "wheel_brace", "name": "Wheel brace", "kind": "blunt", "force": 2.1, "windup_s": 0.2, "reach_m": 1.8, "wind_cost": 0.12, "breaks_after": null, "hides": false, "menace": 0.5, "noise": 0.2, "evidence": "prints, a dent", "src": "CS-06; 1.3.6 breaks never (null); builder's first values for force, reach, wind cost, menace, noise" },
+   { "id": "knife", "name": "Knife", "kind": "edge", "force": 1.6, "windup_s": 0.35, "reach_m": 1.2, "wind_cost": 0.09, "breaks_after": null, "hides": true, "menace": 0.75, "noise": 0.1, "evidence": "prints, blood", "src": "CS-06; 1.3.8; 1.3.12; labs only in stage 1; builder's first values for force, windup, reach, wind cost, noise" }
+  ],
+  "tempers": {
+   "careful": { "name": "careful", "nerve_shift": 0.12, "dials": { "greed": 0.3, "mouth": 0.3, "law": 0.7, "grudge": 0.2 }, "src": "6.11.4 careful or wild opponent read from temper (CS-09); builder's first values" },
+   "wild": { "name": "wild", "nerve_shift": -0.12, "dials": { "greed": 0.7, "mouth": 0.75, "law": 0.3, "grudge": 0.8 }, "src": "6.11.4 careful or wild opponent read from temper (CS-09); builder's first values" },
+   "default": "careful"
+  },
+  "ring": {
+   "foe_reach_m": 1.75,
+   "swing_gap_s": 0.4,
+   "max_swingers_per_target": 2,
+   "foe_down_harm": 12,
+   "jab_harm": 1,
+   "heavy_harm": 3,
+   "strike_harm_by_weapon": false,
+   "wind_emptied_s": 1.5,
+   "wind_regain_idle": 0.12,
+   "wind_regain_guard": 0.24,
+   "wind_jab": 0.12,
+   "wind_heavy": 0.2,
+   "wind_emptied_below": 0.18,
+   "reaction_careful_s": 0.25,
+   "reaction_masher_s": 0.2,
+   "reaction_spread_s": 0.05,
+   "token_s": 0.4,
+   "wall_ms": 0,
+   "src": "CS-03; CS-04; CS-11; CS-30; 6.11.1; combat_sim.py TUNE; values from the parts, builder's first values where the part names none"
+  }
  }
 }
