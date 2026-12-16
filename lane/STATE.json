@@ -27,6 +27,28 @@
     "test/oracles/B4/b4lib.mjs",
     "test/oracles/B4/run.mjs"
    ]
+  },
+  {
+   "run": "lane-20261216-0824",
+   "slice": 2,
+   "exit": "0",
+   "minutes": 40.4,
+   "dollars": 0.2842,
+   "tokens": {
+    "fresh_input": 172638,
+    "cache_read": 20634112,
+    "cache_write": 0,
+    "output": 90516
+   },
+   "window": "peak",
+   "status": "continue",
+   "note": "",
+   "outside_scope": [
+    "test/oracles/B4/OPENING.md",
+    "test/oracles/B4/README.md",
+    "test/oracles/B4/b4lib.mjs",
+    "test/oracles/B4/run.mjs"
+   ]
   }
  ],
  "minutes": 78.5,
