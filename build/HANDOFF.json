@@ -2,17 +2,19 @@
  "kind": "slice",
  "step": "C6",
  "attempt": 3,
- "slice": 9,
- "slice_no": 9,
- "run": "lane-20261216-1413",
+ "slice": 10,
+ "slice_no": 10,
+ "run": "lane-20261216-1536",
  "model": "DeepSeek V4.1 Flash (deepseek-flash)",
- "written": "2026-12-16T15:34",
+ "written": "2026-12-16T16:05",
  "status": "continue",
  "what_changed": [
-  "No source, data or frame change kept: two trials were reverted and the tree rebuilds to slice 8's build 477cd419f9d3.",
-  "Trial 1 (build 84dfc18cf126, data only: look.wet_ground_dark 0.55, look.rain_film roughness 0.11 and mirror multiple 1.65, look.puddle_from_wet exponent 3.5): frames landing-grey 102.4 / 43.3, landing-bright 132.0 / 51.8, landing-rain 103.4 / 39.5, mickeys_front-grey 97.8 / 43.2, mickeys_front-bright 97.6 / 46.7; C6-O1, O2, O3 PASS both seeds; C6-O5 FAIL both seeds at quay_street_from_quay (laid magenta probe 0.27% of picture, under 0.5%, landing 0.56%).",
-  "Trial 2 (build 0dc7ba168838, spell exposure 0.95, sky light share 2.05, sky gain 1.55, new spell sky mirror 1.43, spell contrast 1.16, Fresnel-weighted rain film mirror in grime.js): bright frames landing-bright 123.2 / 48.7 against F01 108.2 / 52.9, mickeys_front-bright 88.1 / 45.1 against F01 86.5 / 58.2; C6-O3 FAIL both seeds (quay_street_from_quay 0.750, mickeys_front 0.684).",
-  "Both reverted; rebuild reproduces build 477cd419f9d3; DECISIONS B-193 records both trials and the reversion."
+  "No source, data or frame change kept: four trials were reverted and the tree rebuilds to slice 8's build 477cd419f9d3.",
+  "Bright trial A (build 4fa8296aa232, look.spell_sky_gain 1.78 to 1.25, look.spell_sky_light_share 1.72 to 2.05): seed 1990 frames landing-bright 121.3 / 48.9 (slice 8 133.1 / 51.1, F01 108.2 / 52.9), mickeys_front-bright 95.5 / 46.4 (slice 8 99.0 / 46.1, F01 86.5 / 58.2); single-seed C6-O3 probe FAILED (quay_street_from_quay 0.748, mickeys_front 0.687).",
+  "Bright trial B (sky gain 1.25, sky light share 2.45, new row look.spell_sky_mir 1.25 in effects.js uSkyMir): C6-O3 probe still FAILED (quay 0.754, mickeys_front 0.691, landing 1.248); masked shade is wet ground mirroring spell sky, so share and mirror barely move it.",
+  "Grey trial C (look.puddle_from_wet exponent 1.5 to 1.0, build 044b929cf574): landing-grey 103.5 / 39.3, mickeys_front-grey 98.1 / 43.9, no visible change.",
+  "Grey trial D (look.rain_film roughness 0.16 to 0.11, build 4e02e3ed968f): landing-rain 103.6 / 37.1, landing-grey 103.3 / 39.7, mickeys_front-grey 98.6 / 44.2, no material change.",
+  "All reverted; final build 477cd419f9d3 rebuilt from restored slice 8 source and data; DECISIONS B-194 records the trials."
  ],
  "files_touched": [
   "build/DECISIONS.md",
@@ -20,12 +22,15 @@
   "lane/TASKS.md",
   "lane/REPORT.md",
   "lane/HANDOFF.md",
-  "lane/c6-trial-84dfc18cf126.json"
+  "lane/c6-s10-o125.log",
+  "lane/c6-s10-o5.json",
+  "lane/c6-s10-o3.json",
+  "lane/o7-s10.txt"
  ],
  "failing_oracles": [
   {
    "oracle": "The five views beside F01",
-   "last_error": "Unchanged from slice 8: landing-bright mean 133.1 against F01 108.2 with no low sun read or glare on the water; mickeys_front-bright spread 46.0 against 58.2; Mickey's front grey flags pale (bottom third ~99 against F01 71); landing-grey spread 39.7 against 45.7; landing-rain spread 37.1. Darkening the day and the spell each broke an oracle this slice (C6-O5 probe 0.27%; C6-O3 shade ratio 0.684)."
+   "last_error": "Unchanged from slice 8: landing-bright mean 133.1 against F01 108.2 (sky/water pale, weak shadows and glare); mickeys_front-bright 99.0 / 46.1 against F01 86.5 / 58.2; mickeys_front-grey flags pale (bottom band 103 against F01 68); landing-grey 103.2 / 39.8 against F01 101.7 / 45.7; landing-rain 103.7 / 37.2. Lowering spell sky gain toward F01's bright mean broke C6-O3 (0.687 to 0.754); grey-ground changes tried here were either visually nil (puddle exponent, rain film roughness) or previously broke C6-O5 (B-193)."
   },
   {
    "oracle": "C6-O4 dry under cover, C6-O6 judge",
@@ -34,20 +39,28 @@
  ],
  "open_items": {
   "not_designed": [
-   "The bright spell's open sky and water are ~20% brighter than F01's; lowering exposure/sky gain drops C6-O3's shaded street ratio (0.825 at Mickey's front, 0.890 at Quay Street from the quay): raise the shaded street's ratio first (shadow-side sky light or shadow-weighted tone curve) before darkening the spell.",
-   "Darkening wet ground in the day raises the eye's exposure and AgX desaturates C6-O5's laid unlit magenta probe (0.27% at Quay Street, under 0.5%); any day darkening must be checked against both C6-O5 and C6-O3.",
-   "Mickey's front flags still read pale beside F01's grey frame; the landing deck and rain frame still read duller and milkier than F01's.",
+   "The bright spell's open sky and water are ~20% brighter than F01's; lowering look.spell_sky_gain darkens the masked shade via the sky picture reflected on wet ground, and neither look.spell_sky_light_share (1.72 to 2.45) nor a spell sky mirror multiple (1.25) compensated: C6-O3 fell to 0.748 to 0.754 at Quay Street and 0.687 to 0.691 at Mickey's front. A wider O3 margin needs a different shade lever (shadow-weighted tone curve, or separating the sky's display gain from what the ground mirror reads) before the spell can darken.",
+   "Darkening wet ground in the day raises the eye's exposure and AgX desaturates C6-O5's laid unlit magenta probe (B-193, 0.27% at Quay Street against 0.5% wanted; slice 8 baseline 0.96% and 0.98%). Any day ground darkening must be checked against C6-O5 and C6-O3.",
+   "Mickey's front grey flags still read pale (bottom band 103 against F01 68) and the landing deck and rain frame still read duller and milkier than F01's; look.puddle_from_wet exponent and look.rain_film roughness alone were visually nil here.",
    "The real afternoon sun's bearing (B-190) leaves no low sun read or glare on the water at the landing and Mickey's front against F01's fixed morning sun."
   ],
   "cannots": [],
   "number_sources": [
    {
-    "row": "trial 1 look.wet_ground_dark 0.55, look.rain_film [0.11, 1.65], look.puddle_from_wet 3.5",
-    "source": "frames seed 1990 in lane/REPORT.md; trial build 84dfc18cf126; reverted"
+    "row": "trial A look.spell_sky_gain 1.25, look.spell_sky_light_share 2.05",
+    "source": "seed 1990 frames and O3 probe in lane/REPORT.md; build 4fa8296aa232; reverted"
    },
    {
-    "row": "trial 2 look.spell_exposure 0.95, look.spell_sky_light_share 2.05, look.spell_sky_gain 1.55, look.spell_sky_mir 1.43, look.spell_contrast_gain 1.16",
-    "source": "frames seed 1990 and C6-O3 failure in lane/REPORT.md; trial build 0dc7ba168838; reverted"
+    "row": "trial B look.spell_sky_gain 1.25, look.spell_sky_light_share 2.45, look.spell_sky_mir 1.25",
+    "source": "O3 probe in lane/REPORT.md; reverted"
+   },
+   {
+    "row": "trial C look.puddle_from_wet exponent 1.0",
+    "source": "seed 1990 frames in lane/REPORT.md; build 044b929cf574; reverted"
+   },
+   {
+    "row": "trial D look.rain_film roughness 0.11",
+    "source": "seed 1990 frames in lane/REPORT.md; build 4e02e3ed968f; reverted"
    }
   ],
   "proxies": [],
@@ -55,14 +68,14 @@
  },
  "working_note": {
   "built": [
-   "Trial 1 improved grey/rain spread and passed O1, O2, O3 but failed C6-O5 (probe 0.27%).",
-   "Trial 2 approached F01's bright means but failed C6-O3 (0.750 / 0.684).",
-   "Reverted all changes; build 477cd419f9d3 restored."
+   "Bright sky-gain darkening moved F01 means closer (landing 133.1 to 121.3) but broke C6-O3; sky light share and spell mirror compensation barely moved the masked shade.",
+   "Grey puddle exponent and rain film roughness trials were visually nil.",
+   "Reverted all four trials; final build 477cd419f9d3 retested this slice: O1, O2, O3, O5, O7 no-render PASS both seeds."
   ],
   "next": [
-   "Raise the bright spell's shaded street ratio margin above 0.8 before darkening the spell.",
-   "Check any day ground darkening against C6-O5's laid probe (AgX desaturation) as well as C6-O3.",
-   "Find a sheen and darker wet flags for Mickey's front grey without moving the day probe."
+   "Lift the bright spell's shaded-street ratio above 0.8 independently of the sky picture and wet-ground mirror (shadow-weighted tone curve or separate display/mirror sky gain) before darkening the spell toward F01.",
+   "Darken Mickey's front flags and lift landing deck sheen without lowering the day's overall scene luminance enough to desaturate C6-O5's laid probe.",
+   "Run C6-O4 and C6-O6, and settle the spell sun bearing (B-190)."
   ],
   "files": [
    "build/DECISIONS.md",
@@ -70,13 +83,16 @@
    "lane/REPORT.md",
    "lane/HANDOFF.md",
    "lane/TASKS.md",
-   "lane/c6-trial-84dfc18cf126.json"
+   "lane/c6-s10-o125.log",
+   "lane/c6-s10-o5.json",
+   "lane/c6-s10-o3.json",
+   "lane/o7-s10.txt"
   ],
   "tests_ran": [
-   "Trial build 84dfc18cf126 both seeds: C6-O1 PASS, C6-O2 PASS, C6-O3 PASS (landing 1.333, quay 0.890, mickey 0.825), C6-O5 FAIL (control quay 0.0027, landing 0.0056), C6-O7 no-render PASS",
+   "Final build 477cd419f9d3 both seeds: C6-O1 PASS, C6-O2 PASS, C6-O3 PASS (landing 1.333/1.332, quay_street_from_quay 0.893/0.893, mickeys_front 0.831/0.831), C6-O5 PASS, C6-O7 no-render PASS (coat 0.8992 at one minute, 0 at ten)",
    "Data validator: 0 failures in 292 files",
-   "Reverted build 477cd419f9d3: matches slice 8's verified build; tests not rerun this slice"
+   "Trial builds: bright A and B failed single-seed C6-O3 probe; grey C and D reverted after frames showed no change"
   ]
  },
- "next_action": "Raise the bright spell's shaded street ratio above 0.8 (shadow-side sky light or shadow-weighted tone curve that leaves the AgX magenta probe intact), then darken the spell toward F01's mean; test any day ground darkening against C6-O5's laid probe and C6-O3; run C6-O4 and C6-O6."
+ "next_action": "The job's done line is not met: five views remain worse than F01 and slice 10 of at most 10 is used. The recorded blocks are C6-O3's shade floor against any lower spell sky gain and C6-O5's probe threshold against day ground darkening; a future pass needs a shade lever independent of the sky picture/mirror or a ruling on the spell sun bearing, plus C6-O4 and C6-O6."
 }
