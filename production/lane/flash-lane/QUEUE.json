@@ -1676,25 +1676,6 @@
    "check": true
   },
   {
-   "id": "SS1",
-   "title": "Saltline's four graphics levels: what each changes and costs (his question, 16 Dec 10:57)",
-   "brief": "jobs/SS1-saltline-quality.md",
-   "base": "origin/lane-2026-11",
-   "fetch": [
-    "lane-2026-11"
-   ],
-   "paths": [
-    "production/lane/blueprint/look",
-    "lane"
-   ],
-   "browser": true,
-   "scope": [
-    "lane"
-   ],
-   "max_slices": 2,
-   "check": false
-  },
-  {
    "id": "SB4",
    "title": "Build B4 The fight core ahead of the build (his A, 15 Dec 20:36)",
    "brief": "jobs/SB4-build-B4.md",
