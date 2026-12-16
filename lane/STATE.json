@@ -1,7 +1,7 @@
 {
  "id": "SC6",
  "slices": 6,
- "status": "set aside",
+ "status": "continue",
  "runs": [
   {
    "run": "lane-20261216-0245",
@@ -114,5 +114,12 @@
   }
  ],
  "minutes": 154.0,
- "dollars": 0.9115
+ "dollars": 0.9115,
+ "reopened": [
+  {
+   "at": "2026-12-16T13:40:00+01:00",
+   "by": "advisor",
+   "why": "out of its 6 slices with C6-O1, O2, O3, O5 and O7 passing and the F01 comparison not reached; four more slices on its own next list (his 1A of 09:52: making the look pass check 8 is this job's)"
+  }
+ ]
 }
