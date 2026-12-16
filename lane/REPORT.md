@@ -38,7 +38,7 @@ Seed 20261207 (out7p2-20261207.json, exit 0):
 - B4-O6 PASS (one PASS counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music [])
 
 ## Done line and what is next
-Final build 545c0a63a4f5: full B4 suite pass 1: O1 to O6 PASS on both seeds (exit 0 each). One clean pass on the final build so far. The done line asks for every B4 test passing twice on both seeds; the second full pass on 545c0a63a4f5 was not run in this slice clock (one pass of both seeds takes about 7 to 8 minutes on this shared machine). Done line NOT met yet; next slice runs the full B4 suite a second time on 545c0a63a4f5, both seeds, with no source change.
+Final build 545c0a63a4f5: full B4 suite pass 1: O1 to O6 PASS on both seeds (exit 0 each). One clean pass on the final build so far. The done line asks for every B4 test passing twice on both seeds; the second full pass on 545c0a63a4f5 was not run in this slice clock (one pass of both seeds took about 14 minutes on this shared machine). Done line NOT met yet; next slice runs the full B4 suite a second time on 545c0a63a4f5, both seeds, with no source change.
 Cause of the O6 misses found this slice: the oracle's door log showed the harness sound sampler did not run while the software renderer blocked the page for about 1 s (a drawn frame or a slow mix read). With the 1.0 s sound hold the fight layer had faded below the -60 dB floor before the next sample, so no onset was seen (no layer of that name in mix at all). B-192 raised the hold to 5.0 s so the layer stays at least -38 dB at the end of the hold; B-193 looped the 3 s noise buffer because a held noise burst started at a random offset had only 1 to 3 s of buffer left and ended early inside a blocked read (the one remaining whoosh miss on the trial build d29ab022e695, seed 20261207 step 721).
 
 ## B1 full suite (check 2 MUST 2)
@@ -67,12 +67,12 @@ NOT run in slice 7. The oracle README puts a full B1 run at about 25 minutes per
 ## git diff --stat lane-base/look-b1...HEAD (three dots)
 ```
  build/DECISIONS.md                          |    8 +
- build/HANDOFF.json                          |  210 +-
- build/PROGRESS.md                           |    6 +
+ build/HANDOFF.json                          |  223 +-
+ build/PROGRESS.md                           |    7 +
  data/labs.json                              |  207 +-
  lane/CRITIQUE.md                            |   26 +
  lane/HANDOFF.md                             |    9 +
- lane/REPORT.md                              |  102 +
+ lane/REPORT.md                              |  108 +
  lane/STATE.json                             |  140 +
  lane/TASKS.md                               |   11 +
  lane/sub-B4/b1-base.exit                    |    1 +
@@ -87,8 +87,16 @@ NOT run in slice 7. The oracle README puts a full B1 run at about 25 minutes per
  lane/sub-B4/out4-O5-20261207.json           |   26 +
  lane/sub-B4/out7p1-1990.exit                |    1 +
  lane/sub-B4/out7p1-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out7p1-1990.log                 |    6 +
  lane/sub-B4/out7p1-20261207.exit            |    1 +
  lane/sub-B4/out7p1-20261207.json            | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out7p1-20261207.log             |    6 +
+ lane/sub-B4/out7p2-1990.exit                |    1 +
+ lane/sub-B4/out7p2-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out7p2-1990.log                 |    6 +
+ lane/sub-B4/out7p2-20261207.exit            |    1 +
+ lane/sub-B4/out7p2-20261207.json            | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out7p2-20261207.log             |    6 +
  lane/sub-B4/padcheck-SB4-1990.exit          |    1 +
  lane/sub-B4/padcheck-SB4-20261207.exit      |    1 +
  lane/sub-B4/padcheck-SB4-base-1990.exit     |    1 +
@@ -104,5 +112,5 @@ NOT run in slice 7. The oracle README puts a full B1 run at about 25 minutes per
  test/drivers/lab-fight/ladder.mjs           |   27 +
  test/drivers/lab-fight/lib.mjs              |   39 +
  test/drivers/lab-fight/one.mjs              |    5 +
- 38 files changed, 13077 insertions(+), 134 deletions(-)
+ 46 files changed, 24206 insertions(+), 134 deletions(-)
 ```
