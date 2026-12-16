@@ -139,6 +139,11 @@ export function buildLevel() {
     pipe: { tile: 1.0 },
     rust: { tile: 1.2 },
     grunge: { tile: 1.0 },
+    sign_pump: { tile: 0.8 },
+    sign_danger: { tile: 0.8 },
+    sign_airlock: { tile: 0.8 },
+    sign_extract: { tile: 0.8 },
+    sign_control: { tile: 0.8 },
   };
   const uvS = (m) => 1 / (MATS[m]?.tile ?? 1);
 
@@ -226,9 +231,12 @@ export function buildLevel() {
   wall('concrete_wall', 'z', A.z1, A.x0, A.x1, 0, A.h);
   doorFrame('z', A.z0, -1.1, 1.1, 2.5);
   // wainscot metal panels on the three closed walls (outside the door wall)
-  addBox('metal_panel', [A.x0 + 0.0, 0, A.z0 + 0.16], [A.x0 + 0.04, 1.15, A.z1], { collider: false });
-  addBox('metal_panel', [A.x1 - 0.04, 0, A.z0 + 0.16], [A.x1, 1.15, A.z1], { collider: false });
-  addBox('metal_panel', [A.x0, 0, A.z1 - 0.04], [A.x1, 1.15, A.z1], { collider: false });
+  const aix0 = A.x0 + 0.15, aix1 = A.x1 - 0.15, aiz0 = A.z0 + 0.15, aiz1 = A.z1 - 0.15;
+  addBox('metal_panel', [aix0, 0, aiz0], [aix0 + 0.04, 1.15, aiz1], { collider: false });
+  addBox('metal_panel', [aix1 - 0.04, 0, aiz0], [aix1, 1.15, aiz1], { collider: false });
+  addBox('metal_panel', [aix0, 0, aiz1 - 0.04], [aix1, 1.15, aiz1], { collider: false });
+  // sign on the west wall
+  addBox('sign_airlock', [aix0, 1.85, 5.75], [aix0 + 0.05, 2.65, 6.55], { collider: false });
   // ceiling light fixture
   addBox('metal_panel_dark', [-0.75, A.h - 0.12, 6.0], [0.75, A.h, 6.5], { collider: false });
   addBox('lamp_warm', [-0.65, A.h - 0.15, 6.08], [0.65, A.h - 0.12, 6.42], { collider: false });
@@ -239,9 +247,9 @@ export function buildLevel() {
   addBox('metal_panel_dark', [-1.8, 2.7, A.z1 - 0.16], [1.8, 2.85, A.z1 - 0.02], { collider: false });
   addBox('emit_red', [-0.12, 2.15, A.z1 - 0.16], [0.12, 2.4, A.z1 - 0.14], { collider: false });
   // locker on the west wall
-  addBox('metal_panel_dark', [A.x0 + 0.04, 0, 7.6], [A.x0 + 0.6, 2.1, 8.8], { collider: true });
-  addBox('grunge_olive', [A.x0 + 0.6, 0.05, 7.66], [A.x0 + 0.63, 2.05, 8.18], { collider: false });
-  addBox('grunge_olive', [A.x0 + 0.6, 0.05, 8.24], [A.x0 + 0.63, 2.05, 8.74], { collider: false });
+  addBox('metal_panel_dark', [aix0, 0, 7.9], [aix0 + 0.56, 2.1, 9.1], { collider: true });
+  addBox('grunge_olive', [aix0 + 0.56, 0.05, 7.96], [aix0 + 0.59, 2.05, 8.48], { collider: false });
+  addBox('grunge_olive', [aix0 + 0.56, 0.05, 8.54], [aix0 + 0.59, 2.05, 9.04], { collider: false });
   // pipes in airlock ceiling corner
   addCylinder('pipe', A.x1 - 0.35, 4.2, 2.72, 2.72, 0.09, 0.09, 12, { capTop: false });
   // (a horizontal run along the east wall)
@@ -306,10 +314,15 @@ export function buildLevel() {
 
   // lower metal wainscot around the hall walls (12 cm band)
   const wains = 1.25, wt = 0.05;
-  addBox('metal_panel', [H.x0 + 0.0, 0, H.z0 + 0.16], [H.x0 + wt, wains, H.z1 - 0.16], { collider: false });
-  addBox('metal_panel', [H.x1 - wt, 0, H.z0 + 0.16], [H.x1, wains, H.z1 - 0.16], { collider: false });
-  addBox('metal_panel', [H.x0 + 0.16, 0, H.z0 + 0.0], [H.x1 - 0.16, wains, H.z0 + wt], { collider: false });
-  addBox('metal_panel', [H.x0 + 0.16, 0, H.z1 - wt], [H.x1 - 0.16, wains, H.z1], { collider: false });
+  const hix0 = H.x0 + 0.15, hix1 = H.x1 - 0.15, hiz0 = H.z0 + 0.15, hiz1 = H.z1 - 0.15;
+  addBox('metal_panel', [hix0, 0, hiz0], [hix0 + wt, wains, hiz1], { collider: false });
+  addBox('metal_panel', [hix1 - wt, 0, hiz0], [hix1, wains, hiz1], { collider: false });
+  addBox('metal_panel', [hix0 + wt, 0, hiz0], [hix1 - wt, wains, hiz0 + wt], { collider: false });
+  addBox('metal_panel', [hix0 + wt, 0, hiz1 - wt], [hix1 - wt, wains, hiz1], { collider: false });
+  // wall signage (0.8 m square plates, 5 cm proud of the wall)
+  addBox('sign_pump', [hix1 - 0.05, 2.85, -9.65], [hix1, 3.65, -8.85], { collider: false });
+  addBox('sign_control', [hix1 - 0.05, 2.95, -13.1], [hix1, 3.75, -12.3], { collider: false });
+  addBox('sign_danger', [hix0, 4.9, -14.0], [hix0 + 0.05, 5.7, -13.2], { collider: false });
 
   // pillar grid
   const pillarPos = [[-5.5, -6.5], [5.5, -6.5], [-5.5, -13], [5.5, -13], [-5.5, -18.5], [5.5, -18.5]];
@@ -465,10 +478,12 @@ export function buildLevel() {
   wall('concrete_wall', 'x', R.x1, R.z0, R.z1, 0, R.h);
   wall('concrete_wall', 'z', R.z0, R.x0, R.x1, 0, R.h);
   wall('concrete_wall', 'z', R.z1, R.x0, R.x1, 0, R.h);
-  // interior wall lining: metal panel upper, concrete shows
-  addBox('metal_panel', [R.x0 + 0.15, 0, R.z0 + 0.02], [R.x1 - 0.02, 1.1, R.z0 + 0.06], { collider: false });
-  addBox('metal_panel', [R.x0 + 0.15, 0, R.z1 - 0.06], [R.x1 - 0.02, 1.1, R.z1 - 0.02], { collider: false });
-  addBox('metal_panel', [R.x1 - 0.06, 0, R.z0 + 0.02], [R.x1 - 0.02, 1.1, R.z1 - 0.02], { collider: false });
+  // interior wall lining on the inner faces (walls are +-0.15 around nominal lines)
+  const rix0 = R.x0 + 0.15, rix1 = R.x1 - 0.15, riz0 = R.z0 + 0.15, riz1 = R.z1 - 0.15;
+  addBox('metal_panel', [rix0, 0, riz0], [rix1, 1.1, riz0 + 0.04], { collider: false });
+  addBox('metal_panel', [rix0, 0, riz1 - 0.04], [rix1, 1.1, riz1], { collider: false });
+  addBox('metal_panel', [rix1 - 0.04, 0, riz0 + 0.04], [rix1, 1.1, riz1 - 0.04], { collider: false });
+  addBox('sign_extract', [rix1 - 0.05, 2.15, -11.6], [rix1, 2.95, -10.8], { collider: false });
   // ceiling light
   addBox('metal_panel_dark', [14.2, R.h - 0.1, -11.8], [16.2, R.h, -11.0], { collider: false });
   addBox('lamp_cool', [14.3, R.h - 0.125, -11.72], [16.1, R.h - 0.1, -11.08], { collider: false });

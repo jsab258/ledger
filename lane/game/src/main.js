@@ -181,6 +181,7 @@ function frame(now) {
     weapon.update(dt, { ...inp, fire: false, reload: false, ads: false }, player.camera, enemies.list);
   }
   enemies.update(dt, state.time);
+  effects.ambientDust(level.shafts, dt);
   effects.update(dt);
 
   // audio listener & drone hum bed

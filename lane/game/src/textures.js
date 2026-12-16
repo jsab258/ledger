@@ -348,8 +348,112 @@ function materialHole() {
   return { albedo, normal, orm };
 }
 
+// 5x7 stencil bitmap font for wall signage (drawn from scratch, no fonts).
+const FONT5 = {
+  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+  B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+  C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
+  D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+  E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+  G: ["01110", "10001", "10000", "10111", "10001", "10001", "01110"],
+  H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+  I: ["01110", "00100", "00100", "00100", "00100", "00100", "01110"],
+  J: ["00111", "00010", "00010", "00010", "00010", "10010", "01100"],
+  K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+  L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+  M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+  N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+  O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+  P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+  Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
+  R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+  T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+  V: ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+  W: ["10001", "10001", "10001", "10101", "10101", "10101", "01010"],
+  X: ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+  Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+  Z: ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+  0: ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+  1: ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+  2: ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+  3: ["11111", "00010", "00100", "00010", "00001", "10001", "01110"],
+  4: ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+  5: ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+  6: ["00110", "01000", "10000", "11110", "10001", "10001", "01110"],
+  7: ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+  8: ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+  9: ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
+  '-': ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+  ' ': ["00000", "00000", "00000", "00000", "00000", "00000", "00000"],
+  '.': ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
+  '/': ["00001", "00010", "00010", "00100", "01000", "01000", "10000"],
+};
+
+function materialSign(noise, lines, opts) {
+  const w = 128, h = 128;
+  const albedo = new ImageData(w, h), normal = new ImageData(w, h), orm = new ImageData(w, h);
+  const bg = opts.bg, fg = opts.fg, border = opts.border || fg;
+  // rasterise text into a mask
+  const mask = new Uint8Array(w * h);
+  const lineH = 10; // 7 rows + 3 gap
+  const totalH = lines.length * lineH - 3;
+  let maxW = 0;
+  for (const ln of lines) maxW = Math.max(maxW, ln.length * 6 - 1);
+  const scale = Math.max(1, Math.min(4, Math.floor(92 / maxW), Math.floor(84 / totalH)));
+  const startY = Math.floor((h - totalH * scale) / 2);
+  lines.forEach((ln, li) => {
+    const lw = ln.length * 6 * scale - scale;
+    let x0 = Math.floor((w - lw) / 2);
+    const y0 = startY + li * lineH * scale;
+    for (const ch of ln) {
+      const g = FONT5[ch] || FONT5[' '];
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) {
+        if (g[r][c] !== '1') continue;
+        for (let dy = 0; dy < scale; dy++) for (let dx = 0; dx < scale; dx++) {
+          const px = x0 + c * scale + dx, py = y0 + r * scale + dy;
+          if (px >= 0 && px < w && py >= 0 && py < h) mask[py * w + px] = 1;
+        }
+      }
+      x0 += 6 * scale;
+    }
+  });
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const u = x / w, v = y / h;
+    const n1 = noise.fbm(u * 14 + 3, v * 14 + 9, 3, 14);
+    const wear = smoothstep(0.56, 0.8, noise.fbm(u * 26 + 11, v * 26 + 2, 3, 26));
+    const edge = (x < 4 || y < 4 || x > w - 5 || y > h - 5) ? 1 : 0;
+    const inner = (x < 7 || y < 7 || x > w - 8 || y > h - 8) ? 1 : 0;
+    const frame = inner && !edge ? (opts.frame !== false ? 1 : 0) : 0;
+    const inText = mask[(h - 1 - y) * w + x] && wear < 0.72; // flip vertically: image row 0 maps to v=0 (quad bottom)
+    const base = [bg[0], bg[1], bg[2]];
+    const bv = 0.85 + (n1 - 0.5) * 0.35;
+    let r = base[0] * bv, g = base[1] * bv, b = base[2] * bv;
+    const tc = inText ? fg : (frame ? border : null);
+    if (tc) { r = tc[0]; g = tc[1]; b = tc[2]; }
+    if (wear > 0.5) { const k = (wear - 0.5) * 0.6; r = lerp(r, base[0] * 0.5, k); g = lerp(g, base[1] * 0.5, k); b = lerp(b, base[2] * 0.5, k); }
+    const i = (y * w + x) * 4;
+    albedo.data[i] = clamp(r, 0, 1) * 255; albedo.data[i + 1] = clamp(g, 0, 1) * 255; albedo.data[i + 2] = clamp(b, 0, 1) * 255; albedo.data[i + 3] = 255;
+    const hgt = 0.5 + (inText ? 0.08 : 0) + (n1 - 0.5) * 0.05;
+    normal.data[i] = 128; normal.data[i + 1] = 128; normal.data[i + 2] = 255; normal.data[i + 3] = 255;
+    orm.data[i] = 255; orm.data[i + 1] = (0.55 + (n1 - 0.5) * 0.2) * 255; orm.data[i + 2] = 0; orm.data[i + 3] = 255;
+  }
+  return { albedo, normal, orm };
+}
+
+const SIGN_DEFS = {
+  sign_pump: { lines: ['PUMP BAY 7', 'SECTOR 7'], bg: [0.07, 0.10, 0.12], fg: [0.86, 0.86, 0.82], border: [0.75, 0.55, 0.15] },
+  sign_danger: { lines: ['DANGER', 'HIGH PRESSURE'], bg: [0.62, 0.47, 0.07], fg: [0.05, 0.05, 0.05], border: [0.05, 0.05, 0.05] },
+  sign_airlock: { lines: ['AIRLOCK A'], bg: [0.08, 0.10, 0.12], fg: [0.86, 0.86, 0.82], border: [0.75, 0.55, 0.15] },
+  sign_extract: { lines: ['EXTRACTION'], bg: [0.05, 0.10, 0.07], fg: [0.25, 0.85, 0.42], border: [0.25, 0.85, 0.42] },
+  sign_control: { lines: ['CONTROL', 'ROOM'], bg: [0.08, 0.10, 0.12], fg: [0.86, 0.86, 0.82], border: [0.2, 0.55, 0.65] },
+};
+
 const MATERIAL_FNS = {
   hole: materialHole,
+  ...Object.fromEntries(Object.entries(SIGN_DEFS).map(([k, v]) => [k, (n) => materialSign(n, v.lines, v)])),
   concrete_wall: materialConcreteWall,
   concrete_floor: materialConcreteFloor,
   metal_panel: (n) => materialMetalPanel(n, [0.86, 1.0, 0.92]),

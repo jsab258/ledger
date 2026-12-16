@@ -14,6 +14,31 @@ export class Effects {
     this.lights = [];
     this.maxDecals = 70;
     this.maxParticles = 600;
+    this.time = 0;
+    this.dustAcc = 0;
+  }
+
+  // Floating dust motes inside a light shaft (frustum from top rect to a wider bottom rect).
+  spawnDust(shaft) {
+    if (this.particles.length >= this.maxParticles) return;
+    const f = Math.pow(rng(), 0.8); // 0 at top .. 1 at bottom
+    const hw = lerp(shaft.w0 / 2, shaft.w1 / 2, f) * 0.9;
+    const hd = lerp(shaft.d0 / 2, shaft.d1 / 2, f) * 0.9;
+    const pos = [shaft.top[0] + rand(-hw, hw), shaft.top[1] - f * shaft.h, shaft.top[2] + rand(-hd, hd)];
+    this.particles.push({
+      type: 'dust', pos, vel: [rand(-0.05, 0.05), rand(-0.03, 0.02), rand(-0.05, 0.05)],
+      life: rand(4, 9), maxLife: 9, size: rand(0.008, 0.02), grav: -0.004, drag: 0.3, phase: rand(0, 6.28),
+    });
+  }
+
+  ambientDust(shafts, dt) {
+    if (!shafts) return;
+    this.dustAcc += dt * 8;
+    while (this.dustAcc >= 1) {
+      this.dustAcc -= 1;
+      const s = shafts[Math.floor(rng() * shafts.length)];
+      if (s) this.spawnDust(s);
+    }
   }
 
   reset() {
@@ -78,6 +103,7 @@ export class Effects {
 
   // ---- simulation
   update(dt) {
+    this.time += dt;
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
       p.life -= dt;
@@ -162,6 +188,10 @@ export class Effects {
       } else if (p.type === 'smoke') {
         const alpha = Math.min(1, k * 1.6) * 0.9;
         billboard(getB('smoke'), p.pos, right, up, p.size, p.rot || 0, alpha, 1);
+      } else if (p.type === 'dust') {
+        const env = Math.sin(Math.min(1, k) * Math.PI);
+        const tw = 0.55 + 0.45 * Math.sin(this.time * 1.8 + p.phase);
+        billboard(getB('dust'), p.pos, right, up, p.size, p.phase, env * tw * 0.65, 1);
       }
     }
     for (const [mat, b] of Object.entries(builders)) renderer.addDynamic(mat, b);

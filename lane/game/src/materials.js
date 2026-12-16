@@ -43,11 +43,18 @@ export const MATERIALS = {
   drone_dark: { map: 'grunge', tint: [0.09, 0.1, 0.11], roughMul: 0.6, metalMul: 0.4 },
   drone_eye: { map: 'grunge', tint: [1.0, 0.3, 0.2], emissive: [1.0, 0.12, 0.06], emissiveStrength: 14.0, roughMul: 0.6, metalMul: 0.0 },
   drone_eye_blue: { map: 'grunge', tint: [0.3, 0.7, 1.0], emissive: [0.25, 0.7, 1.0], emissiveStrength: 14.0, roughMul: 0.6, metalMul: 0.0 },
+  sign_pump: { map: 'sign_pump', tint: [1, 1, 1], emissive: [1.0, 0.95, 0.85], emissiveStrength: 0.35, roughMul: 1.0, metalMul: 0.0, noShadow: true },
+  sign_danger: { map: 'sign_danger', tint: [1, 1, 1], emissive: [1.0, 0.85, 0.4], emissiveStrength: 0.3, roughMul: 1.0, metalMul: 0.0, noShadow: true },
+  sign_airlock: { map: 'sign_airlock', tint: [1, 1, 1], emissive: [1.0, 0.95, 0.85], emissiveStrength: 0.35, roughMul: 1.0, metalMul: 0.0, noShadow: true },
+  sign_extract: { map: 'sign_extract', tint: [1, 1, 1], emissive: [0.45, 1.0, 0.6], emissiveStrength: 0.6, roughMul: 1.0, metalMul: 0.0, noShadow: true },
+  sign_control: { map: 'sign_control', tint: [1, 1, 1], emissive: [0.9, 0.95, 1.0], emissiveStrength: 0.35, roughMul: 1.0, metalMul: 0.0, noShadow: true },
+
   decal_hole: { map: 'hole', tint: [0.9, 0.85, 0.8], roughMul: 1.0, metalMul: 0.0, normalStrength: 0.7, decal: true, noCull: true, noShadow: true },
 
   // --- particles (ao channel carries fade/alpha via uAOAffectsAlpha)
   spark: { map: 'grunge', tint: [1.0, 0.7, 0.35], emissive: [1.0, 0.62, 0.22], emissiveStrength: 9.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   muzzle: { map: 'grunge', tint: [1.0, 0.85, 0.6], emissive: [1.0, 0.72, 0.38], emissiveStrength: 16.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
+  dust: { map: 'grunge', tint: [0.85, 0.92, 1.0], emissive: [0.75, 0.88, 1.0], emissiveStrength: 3.4, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   smoke: { map: 'grunge', tint: [0.32, 0.32, 0.33], roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, opacity: 0.42, blend: 'alpha', aoAffectsAlpha: true, noCull: true, noShadow: true },
   tracer: { map: 'grunge', tint: [1.0, 0.8, 0.5], emissive: [1.0, 0.72, 0.35], emissiveStrength: 12.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
   drone_shot: { map: 'grunge', tint: [1.0, 0.3, 0.2], emissive: [1.0, 0.2, 0.1], emissiveStrength: 10.0, roughMul: 1.0, metalMul: 0.0, normalStrength: 0.0, blend: 'add', aoAffectsAlpha: true, noCull: true, noShadow: true },
