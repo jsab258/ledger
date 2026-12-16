@@ -34,4 +34,27 @@ B4's suite was not rerun this slice. The B4 path is unchanged except that its re
 - build/DECISIONS.md (B-194 to B-196), build/PROGRESS.md, build/HANDOFF.json.
 - lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md, lane/sub-B5/ (o7-test.json, o7-both.*).
 
-## git diff --stat origin/flash-lane/SB4...HEAD
+## git diff --stat origin/flash-lane/SB4...HEAD (three dots, before this report's stat line)
+```
+ build/DECISIONS.md                       |   3 +
+ build/HANDOFF.json                       | 247 ++++++-----
+ build/PROGRESS.md                        |   1 +
+ data/labs.json                           | 635 ++++++++++++++++++++++++++++-
+ lane/HANDOFF.md                          |  10 +-
+ lane/REPORT.md                           | 241 ++---------
+ lane/TASKS.md                            |  15 +-
+ lane/sub-B5/o7-test.json                 |  29 ++
+ src/fightcore.js                         |  23 +-
+ src/hook.js                              |   6 +
+ src/labs.js                              |  17 +-
+ src/main.js                              |  21 +-
+ src/ring.js                              | 680 +++++++++++++++++++++++++++++++
+ test/drivers/lab-fight/lib.mjs           |  61 ++-
+ test/drivers/lab-fight/ring-1v1.mjs      |  11 +
+ test/drivers/lab-fight/ring-2v1.mjs      |  11 +
+ test/drivers/lab-fight/ring-fists.mjs    |  11 +
+ test/drivers/lab-fight/ring-knife.mjs    |  11 +
+ test/drivers/lab-fight/ring-ron.mjs      |  11 +
+ test/drivers/lab-fight/ring-takedown.mjs |  11 +
+ 20 files changed, 1671 insertions(+), 384 deletions(-)
+```
