@@ -2,7 +2,36 @@
  "id": "SB5",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261216-1846",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 32.7,
+   "dollars": 0.2452,
+   "tokens": {
+    "fresh_input": 262743,
+    "cache_read": 43251328,
+    "cache_write": 0,
+    "output": 126715
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": "",
+   "outside_scope": [
+    "production/lane/openings/B5/OPENING.md",
+    "production/lane/openings/B5/test/oracles/B5/README.md",
+    "production/lane/openings/B5/test/oracles/B5/b5lib.mjs",
+    "production/lane/openings/B5/test/oracles/B5/run.mjs",
+    "test/oracles/B4/README.md",
+    "test/oracles/B4/b4lib.mjs",
+    "test/oracles/B4/run.mjs",
+    "test/oracles/B5/README.md",
+    "test/oracles/B5/b5lib.mjs",
+    "test/oracles/B5/run.mjs"
+   ]
+  }
+ ],
  "minutes": 32.7,
  "dollars": 0.2452
 }
