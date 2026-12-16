@@ -2,7 +2,33 @@
  "id": "SB4",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261216-0743",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 38.1,
+   "dollars": 0.56,
+   "tokens": {
+    "fresh_input": 324396,
+    "cache_read": 45440512,
+    "cache_write": 0,
+    "output": 158384
+   },
+   "window": "peak",
+   "status": "continue",
+   "note": "",
+   "outside_scope": [
+    "production/lane/openings/B4/OPENING.md",
+    "production/lane/openings/B4/test/oracles/B4/README.md",
+    "production/lane/openings/B4/test/oracles/B4/b4lib.mjs",
+    "production/lane/openings/B4/test/oracles/B4/run.mjs",
+    "test/oracles/B4/README.md",
+    "test/oracles/B4/b4lib.mjs",
+    "test/oracles/B4/run.mjs"
+   ]
+  }
+ ],
  "minutes": 38.1,
  "dollars": 0.56
 }
