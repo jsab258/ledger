@@ -6,7 +6,8 @@ Status: continue. The bright spell is moved out of the tone map's shoulder: look
 - C6-O3 official run.mjs --only O3, build a534fcc4d8b9, both seeds identical: landing shadeShare 0.574, grey 0.4048, spell 0.5227, ratio 1.291; quay_street_from_quay 0.490, 0.5248, 0.4520, ratio 0.861; mickeys_front 0.119, 0.6053, 0.4850, ratio 0.801; mickeys_yard 0.095 (under the 0.10 count, not read). PASS.
 - C6-O1 official run.mjs --only O1,O2 on build a534fcc4d8b9, both seeds identical: PASS (drawn lit 198, outdoor 96, listed 198; kinds default, paving, asphalt, kerbstone, paint, glass, metal).
 - C6-O2 official run.mjs --only O1,O2 on build a534fcc4d8b9, both seeds identical: PASS (paving dry 0.25 x 0.57 = wet 0.1425; asphalt 0.104 x 0.72 = 0.0749; kerbstone 0.203 x 0.57 = 0.1157).
-- C6-O5, C6-O7 and earlier steps' tests: not rerun before wrap-up this slice; code paths they read (mirror probe in rain, coat wetness) are unchanged (the spell branch of uSkyMir is not reached in rain). Slice 3 reported O5 passing both seeds on the head before this slice; slice 2 O7 on the no-render copy.
+- C6-O5 official run.mjs --only O5 on build a534fcc4d8b9, both seeds: PASS (1990 landing control 0.0096, worst 0, framesOver 0; quay_street_from_quay control 0.0118, worst 0, framesOver 0; 20261207 landing control 0.0095, worst 0, framesOver 0; quay 0.0118, worst 0, framesOver 0).
+- C6-O7 and earlier steps' tests: not rerun this slice; the code paths they read (coat wetness, wet rows, grade at the grey day) are unchanged. Slice 2 reported O7 passing on the no-render copy both seeds.
 - C6-O4, C6-O6: not run (O6 needs the verifier judge record; O4 slow here).
 - python3 harness/data_validator.py --data data: 0 failures in 292 files.
 - node build.mjs --out /home/claude/dist-SC6: built, build a534fcc4d8b9.
@@ -38,13 +39,13 @@ Status: continue. The bright spell is moved out of the tone map's shoulder: look
 ## git diff --stat origin/lane-base/look-b1...HEAD
 ```
  build/DECISIONS.md                              |   4 +
- build/HANDOFF.json                              | 203 ++++++++----------------
+ build/HANDOFF.json                              | 205 ++++++++----------------
  data/look.json                                  |  20 ++-
  lane/HANDOFF.md                                 |   9 ++
- lane/REPORT.md                                  |  29 ++++
+ lane/REPORT.md                                  |  67 ++++++++
  lane/STATE.json                                 |  86 ++++++++++
  lane/TASKS.md                                   |   8 +
- src/main.js                                     |  62 ++++++--
+ src/main.js                                     |  62 +++++--
  src/render/effects.js                           |  11 +-
  test/builder/SC6/fable-landing-bright.jpg       | Bin 0 -> 356226 bytes
  test/builder/SC6/fable-landing-grey.jpg         | Bin 0 -> 300543 bytes
@@ -62,5 +63,5 @@ Status: continue. The bright spell is moved out of the tone map's shoulder: look
  test/builder/SC6/o3probe.mjs                    |  24 +++
  test/builder/SC6/o7fast.mjs                     |  48 ++++++
  test/builder/SC6/probe.mjs                      |  28 ++++
- 25 files changed, 475 insertions(+), 163 deletions(-)
+ 25 files changed, 520 insertions(+), 158 deletions(-)
 ```
