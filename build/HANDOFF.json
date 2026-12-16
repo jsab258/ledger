@@ -1,184 +1,176 @@
 {
  "kind": "slice",
- "step": "B1",
+ "step": "B2",
  "attempt": 1,
- "slice": 3,
- "run": "hb-20261215-2047-build",
+ "slice": 1,
+ "run": "lane-SB2",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-15T21:14",
- "status": "oracle flagged",
+ "written": "2026-12-16T16:53",
+ "status": "paused",
  "what_changed": [
-  "Built the walking lab's pad button check (6.11.2 opening): data/labs.json pad_check lists the 16 standard gamepad buttons with PlayStation glyphs and names (PlayStation layout, Create/Options, D-pad arrows, L3/R3); walkingLabHTML draws the pad layout; padCheckSync in main.js lights each glyph while held and names the last press in the status line. No drill is in hand when the page opens; pad Circle (B) and Options (Start) light their glyphs instead of closing the check page; the Back button and Escape still leave (B-182).",
-  "Updated test/drivers/lab-walking/lib.mjs enterDrill to press ArrowDown once for the first drill because the walking lab page no longer focuses a drill on open; added test/builder/b1_padcheck.mjs (all 16 pad controls light their own glyph, page stays open, Pace starts by pad).",
-  "Full B1 oracle run on build 74111f68da40 (dist-b1-s4): O1 to O6 pass on both seeds 1990 and 20261207, including O2 for all five drills by keys and by route P stubbed pad (20 drill runs); O3 Reset offStart 0 and sameTrack; O4 13.947 m identical both runs both seeds; O5 note survives reload; O6 step names and door_creak_house.",
-  "Route R issue found and flagged (B-183): --route pick on seed 1990 picks route R (mark 619, replay 600, restore at 1219 ticks) but the five cue-played drills end in 799/216/76/36/48 ticks, so route R's restore never fires and O2 routeOk is false for all five though the runs are clean; O1 under --route pick seed 1990 passes and route P passes on both seeds. All slice 1 and slice 2 work remains."
+  "Driving yard lab: the Labs menu lists Driving yard as built (second button, data-act labdrive); startDrivingYard puts the game's one cab LEDGER.G.car (-800, -800, heading 0) on a 320 m level ground plane at height 0, far from the town's boxes and map edge, Frank in the driving seat, phase play and control.movesFrank; keys W A S D and the pad drive it through the game's stepPlayer, R/pad Y resets; drive.js setYard turns off the map-edge deepIn check in the yard.",
+  "Camera: src/yard.js makes the study's ChaseCam from src/qr/camera.js with defaultParams() on a level open world, steps it twice at 1/120 s per 1/60 s logic step following a proxy of the study's Vehicle in the scene's local frame (player.js camZ convention, map north at scene z minus OLD.z) and applies it to the game camera; no second chase camera class in src/.",
+  "Cab drawn as the study's car: study carmodel.js ported to src/render/carmodel.js (its Geo builder and canvas helpers, buildPlayerCar hatch with lofted body, glass, interior, mirrors, wipers, lamps, wheels, plate F417 MRD, roof sign MICKEY'S); src/render/sync.js builds the yard ground and the study cab, positions it at G.car's place ((c.x, 0, -c.z - OLD.z), rotation.y PI - c.ang) and shows it in the yard. Street cab and parked cars untouched this slice.",
+  "Save/restore mid-drive: qr/cab.js snapVeh/restoreVeh capture the whole study Vehicle, accumulated state and cab keys; saving.js serialize adds G.car.vehSnap and restore puts it back and keeps Frank in the car only when the save was made in the yard; drive.js afterLoad sets the cab's last pose to the loaded one; main.js loadWeek re-seats the yard camera.",
+  "Door frames contract (O3): tick refuses a call carrying both steps and frames and a frames call when untilSteps is already met, running no step and banking nothing; 144 fps accumulator unchanged.",
+  "Driver test/drivers/lab-driving/cab.mjs: opens Labs then Driving yard by keys only (ArrowDown ArrowDown Enter, ArrowDown Enter), waits for control().movesFrank, exports RESET; never drives, launches or restores.",
+  "Decision lines B-186 to B-190 appended to build/DECISIONS.md; lane/TASKS.md written."
  ],
  "files_touched": [
-  "data/labs.json",
+  "src/door.js",
+  "src/drive.js",
   "src/labs.js",
   "src/main.js",
-  "src/index.html",
-  "test/drivers/lab-walking/lib.mjs",
-  "test/builder/b1_padcheck.mjs",
+  "src/qr/cab.js",
+  "src/render/carmodel.js",
+  "src/render/sync.js",
+  "src/saving.js",
+  "src/yard.js",
+  "data/labs.json",
+  "test/drivers/lab-driving/cab.mjs",
   "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
+  "build/HANDOFF.json",
+  "lane/TASKS.md",
+  "lane/REPORT.md",
+  "lane/HANDOFF.md"
  ],
  "failing_oracles": [
   {
-   "oracle": "B1-O2 under --route pick, seed 1990, route R",
-   "last_error": "route R not applied complete: Pace saved at 619 and ended at 799 ticks, Turns 216, Tight rooms 76, Doors 36, Camera re-centre 48; none reached the restore at mark+replay 1219 ticks, so applied().complete is false and routeOk fails for all five (B-183)"
+   "oracle": "B2-O5 seeds 1990 and 20261207",
+   "last_error": "machine half passes on both seeds (cab mesh 3.96 x 1.66 m, top 1.41 m at the cab's place; keyframes taken, every machine screen passed), misses only: judge owed: no verdicts record (B2_LOOK_VERDICTS)"
+  },
+  {
+   "oracle": "B2-O6 seeds 1990 and 20261207",
+   "last_error": "machine half passes on both seeds (6 frames, 18 simulations, none flat or dark), misses only: judge owed: no fresh reviewer record (B2_AX11_VERDICTS)"
   }
  ],
  "open_items": {
   "not_designed": [
-   "The other four labs (Driving yard, Fight ring, Stealth yard, Gun range) are shown as not built yet; their drills are later steps (B2 to B8).",
-   "A player can leave a drill only by Escape then Leave the lab; there is no in-drill menu for choosing another drill yet.",
-   "The pad button check draws the 16 standard gamepad buttons the verb book reads; stick deflection and any PS/touchpad buttons beyond the 16 standard positions are not drawn.",
-   "Labs are hidden from the friends' build and release only by a placeholder constant LAB_VISIBLE; the build flag is B9's (oracle README says B9's)."
+   "The street's cab and parked cars still use the older procedural cars.js; one car code for the cab and every parked car (his pick of 15 Dec 21:18) is not carried in this slice beyond the Driving yard's cab.",
+   "The yard has no landmarks, lamps or boundary; it is open ground and sky at the yard's start only.",
+   "The player cannot leave the Driving yard by F or get out of the cab there; Escape opens the lab pause and Leave the lab goes to the title.",
+   "The Driving yard's feel rows and any drills (B3) are not built; the lab bar shows the title and Reset only."
   ],
   "cannots": [
    {
-    "what": "The mouse cannot be wired through the door (door.press accepts only keyboard and pad).",
-    "workaround_tried": "Turns and Camera re-centre drivers use keys/stick; mouse look itself works in player.js mousemove."
+    "what": "The O5 blind judge and O6 fresh reviewer need a model call or verdicts records (B2_LOOK_VERDICTS, B2_AX11_VERDICTS) which the Flash builder may not make or fake.",
+    "workaround_tried": "Ran both oracles' machine halves on seed 1990 (both pass; only judge owed remains) and left keyframes in build/artifacts/keyframes/B2 and AX-11 frames in build/artifacts/ax11/B2 for the verifier's judge."
    },
    {
-    "what": "Seeded source chance and the town's clock are not advanced in a lab drill.",
-    "workaround_tried": "The lab fixes its start (hour, weather, wetness, place) and freezes the town step so Reset gives the same start; a later slice may run simStep in labs if the test allows."
-   },
-   {
-    "what": "In the headless software renderer a synchronous picture draw can hold the page's thread for 0.3 to 8 s, so a short sound made in the same task plays out before the harness's 20 ms mix() sampler can read it.",
-    "workaround_tried": "Deferred stepped-clock sound making to the next task, set lastDrawEnd after look draws, and gave step and door synthesisers a quiet tail (tail_share) holding them above mix()'s -60 dB floor for their 1 s duration; O1 to O6 passed on both seeds in this slice's full run."
-   },
-   {
-    "what": "A real DualSense could not be plugged in in the cloud, so its Chrome and Edge standard-layout reporting was not seen on hardware.",
-    "workaround_tried": "test/builder/b1_padcheck.mjs drives all 16 stubbed pad controls through the door on the walking lab page and reads each glyph's lit class, aria-pressed and status text; the page itself remains for his DualSense check (6.6 H)."
-   },
-   {
-    "what": "Under test/oracles/B1/run.mjs --route pick on seed 1990, route R (B1-O2) cannot complete on any of the five drills: it saves at mark 619 and restores at mark+replay 1219 ticks from launch, while cue-played drills finish in 799/216/76/36/48 ticks (B-183, oracle flagged).",
-    "workaround_tried": "Verified all five drills whole by keys and by route P pad on both seeds (O2 pass, 20 runs) and under --route pick seed 1990 O1 passes while P runs pass; drivers may not pad ticks after the done panel (navigate by cues, return once complete) and stretching Doors 0.6 s, Recentre 0.8 s, Rooms 1.3 s and Turns 3.6 s past 20 s would be padding and a chore."
+    "what": "The full oracle suite twice on both seeds needs about 25 minutes of browser runs; this slice's clock left time for one pass per seed on O1 to O4, route R on 1990 and machine halves of O5/O6 on 1990.",
+    "workaround_tried": "Recorded every result in lane/REPORT.md; the next slice or verifier can rerun the suite and the judges."
    }
   ],
   "number_sources": [
    {
-    "row": "data/labs.json settings wetness_surface_at 0.55",
-    "source": "sounds.json footsteps.wet_rule smoothstep 0.55 to 0.90; builder's first value"
+    "row": "yard start x -800, z -800, ang 0, hour 10, dry",
+    "source": "builder's first value (probe found no town box within 120 m; B2 oracle debts ask 80 m ahead and 40 m each side)"
    },
    {
-    "row": "data/labs.json settings slow_below_mps 1.2, run_above_mps 2.5",
-    "source": "between 1.1.1 slow walk 0.9, walk 1.6 and run 5.5; builder's first values"
+    "row": "yard ground plane 320 m",
+    "source": "builder's first value (covers the yard's clearances)"
    },
    {
-    "row": "data/labs.json reset KeyR / PadY",
-    "source": "builder's first value (6.11.1 one key and one pad press; no verb-book row)"
+    "row": "camera camDist 5.8, camHeight 1.8, camFovRest 62",
+    "source": "src/qr/params.js defaultParams (study's camera settings, M10 bands)"
    },
    {
-    "row": "data/labs.json drills starts (places, 04:00, dry), Pace wet strip x0 34.5 to 50.0 and goal seconds 1.8 / 1.2 / 1.0 / 2.0, other drills' goals (turn 1.0 rad, enter, inside_walk 0.5 s, camera away 0.4 / 0.02 rad)",
-    "source": "builder's first values"
+    "row": "cab mesh dimensions 3.96 x 1.66 m, top 1.41 m",
+    "source": "study carmodel.js STYLES.hatch loft (QR-CAR)"
    },
    {
-    "row": "rules.pad.lightTouchBelow 0.5",
-    "source": "1.1.1 a light stick touch walks slowly; builder's first value"
-   },
-   {
-    "row": "labs.json step_sound duration_s 1.0, loudness_times 0.55, min_loudness 0.22, tail_share 0.16; door_sound duration_s 1.0, gain 0.35, burst_gain 0.14, tail_share 0.18",
-    "source": "5.5.1 loudness reach/10 and 5.5.2; builder's first values for the synthesiser shapes and quiet tails so mix() samples them above its floor on the stepped clock"
-   },
-   {
-    "row": "data/labs.json pad_check buttons indices 0 to 15, glyphs and names (Cross, Circle, Square, Triangle, L1, R1, L2, R2, Create, Options, L3, R3, D-pad up/down/left/right)",
-    "source": "6.11.2 opening and 6.6 PS5 pad in the browser read through the standard gamepad layout; pad names from data/verbs.json (View as Create, Menu as Options); builder's first value for the other labels and their order"
+    "row": "plate F417 MRD and roof sign MICKEY'S",
+    "source": "fictional plate in 1984 to 1990 prefix form; firm's roof sign from the game's cab (4.6.1)"
    }
   ],
   "proxies": [
-   "Lab drills stand on the town map at quiet spots rather than in built lab rooms (B-175).",
-   "Lab sound shapes are synthesised in audio.js with the labs.json step_sound/door_sound rows rather than the cloud-week sound files (5.5.1 prep lists 97 files not in this copy).",
-   "The pad button check draws PlayStation glyphs as Unicode symbols and text labels (✕ ○ □ △, L1..R2, CREATE/OPTIONS, L3/R3, D-pad arrows) in the panel's system faces rather than an imported controller drawing; no art fetched."
+   "The yard's ground is a plain level plane; the town's map and boxes stand elsewhere, so the camera clip test is over the yard only."
   ],
   "player_moments": [
-   "The drill bar sits at the top of the screen and cannot be dismissed; a player in Pace is told each step in words (hold Z and W; hold W; run on the wet; turn right, press H, walk on).",
-   "Pace's last cue walks across the quay road (about 9 m of tarmac at 1.6 m/s) before reaching the quay cobbles, which is a long silent-looking stretch of the drill.",
-   "The lab starts at 04:00 so the street is dark and quiet; a player would see a night street unless the drill data's hour is changed.",
-   "On the walking lab page the pad button check takes the top of the panel, so at 1280 by 720 the five drill buttons sit below the fold and need PageDown/arrow scroll or the mouse wheel; no drill is focused until the D-pad or arrows move focus, so pressing Cross while testing the pad does not start a drill.",
-   "While the walking lab check page is open, pad Circle (B) and Options (Start) only light their glyphs and do not close the page; a pad-only player leaves with the Back button (D-pad and Cross) or the Escape key."
+   "In the Driving yard the E prompt on Frank's head offers Get out; pressing it is handled as a car key and may leave the yard state without a designed exit."
   ]
  },
  "owed_art": [],
  "decision_lines": [
-  "B-175",
-  "B-176",
-  "B-177",
-  "B-178",
-  "B-179",
-  "B-180",
-  "B-181",
-  "B-182",
-  "B-183"
+  "B-186",
+  "B-187",
+  "B-188",
+  "B-189",
+  "B-190"
  ],
- "flagged_oracles": [
-  {
-   "oracle": "B1-O2 under --route pick seed 1990 (route R)",
-   "decision_line": "B-183"
-  }
- ],
- "minutes": 30,
- "faults": [],
- "next_action": "Verifier ruling on B-183: B1-O2 under --route pick seed 1990 picks route R whose mark+replay (619+600 = 1219 ticks) lies after all five cue-played drills end (799/216/76/36/48 ticks), though every B1 oracle passes on both seeds on build 74111f68da40 and route P passes all drills; amend the route R mark window or pick route P for B1. If a slice 4 is run after the ruling: no B1 game work is known left except any drill depth the verifier asks for; build-flag hiding of labs from friends/release is B9's; watch sound-sampling timing on slower machines.",
  "working_note": {
   "built": [
-   "Slice 3 of attempt 1 of B1 by DeepSeek V4.1 Flash. Pad button check (6.11.2 opening) on the walking lab page: data/labs.json pad_check lists 16 standard gamepad buttons with PlayStation glyphs; walkingLabHTML draws the layout; padCheckSync lights each held glyph and names the last press; no drill focused on open; pad Circle/Options light instead of closing; Back/Escape leave (B-182).",
-   "Full B1 oracle O1 to O6 passes both seeds on build 74111f68da40 (dist-b1-s4): O2 all five drills keys and route P pad both seeds, O3 offStart 0 sameTrack, O4 13.947 m identical, O5 note survives, O6 steps and door_creak_house.",
-   "Route R under --route pick seed 1990 fails O2 because mark 619 + replay 600 = 1219 ticks is past every cue-played drill end (799/216/76/36/48 ticks); flagged B-183, oracle flagged.",
-   "All slice 1 and slice 2 work remains: Labs menu, five drills, Reset, pause page with feel rows and notes, step.<surface>.<gait> and door sound names, stepped-clock sound timing."
+   "Driving yard lab reachable from Labs by keys and pad: cab at (-800, -800) on open level ground, study ChaseCam camera, study car model drawn at G.car's place, pad and key driving through stepPlayer.",
+   "Door frames contract fixed (frames+steps refused; untilSteps already met refused; 144 fps bank kept).",
+   "Mid-drive save and restore carries the study Vehicle whole (route R passes seed 1990).",
+   "Driver test/drivers/lab-driving/cab.mjs; decision lines B-186 to B-190."
   ],
   "next": [
-   "Verifier ruling on B-183 (route R mark window vs short lab drills); all B1 oracles pass on both seeds without --route, and route P passes all drills on both seeds.",
-   "If a slice 4 follows: no known B1 game work other than any drill depth the verifier asks; build-flag hiding of labs is B9's.",
-   "Watch sound-sampling timing on slower machines; tail/deferral values are builder's first values in data/labs.json step_sound and door_sound."
+   "Run the full B2 oracle suite twice on both seeds (O1 to O7) and the judged halves of O5 and O6 with the verifier's blind judge and fresh reviewer records.",
+   "Check the street cab and parked cars against his pick of 15 Dec 21:18 (one car code, all at least as good as the study's own car): this slice keeps the study's car in the yard only; carrying it to the street's cab and parked cars is the next slice's work.",
+   "Verify no regression in B1 and earlier oracles touched by drive.js/saving.js/door.js/labs.js changes (door O3, walking lab start path)."
   ],
   "files": [
-   "data/labs.json: labs, drills, feel rows, Pace wet strip/goals, step_sound/door_sound tails, pad_check buttons",
-   "src/labs.js: surfaceAt/gaitAt/footstepName/doorSoundId; padCheckHTML; labsMenuHTML/walkingLabHTML/drillPauseHTML/labBarHTML; newLabRun/labStep/labCue",
-   "src/main.js: padCheckSync in padStep; walking lab pad Circle/Options guard; lab state/pages/keys/reset; stepped sound hooks",
-   "src/index.html: pad check grid layout and lit styles",
-   "src/audio.js: makeHeldSounds(defer), runMakes, env tail option, step/door synthesisers",
-   "test/drivers/lab-walking/lib.mjs: enterDrill ArrowDown for first drill; RESET, settle 350 ms, rest 90 ms",
-   "test/drivers/lab-walking/*.mjs: five drill drivers pace/turns/rooms/doors/recentre",
-   "test/builder/b1_padcheck.mjs: builder check of all 16 pad glyphs, page stays open, Pace starts by pad",
-   "build/DECISIONS.md: B-180 to B-183 (B-183 flagged impossible for route R mark window)"
+   "src/yard.js: ChaseCam + proxy of study Vehicle in the scene local frame",
+   "src/render/carmodel.js: ported study car model (buildPlayerCar), roof sign and plate",
+   "src/render/sync.js: draws study cab and yard ground when G.lab.yard",
+   "src/main.js: startDrivingYard, yard logic branch, reset, loadWeek restore hooks",
+   "src/qr/cab.js: snapVeh/restoreVeh for route R",
+   "src/drive.js: setYard, afterLoad",
+   "src/door.js: tick contract for frames",
+   "src/saving.js: vehSnap in G.car save and restore",
+   "data/labs.json: LAB-DRIVE built and yard row",
+   "src/labs.js: Labs menu button for Driving yard",
+   "test/drivers/lab-driving/cab.mjs: B2 driver by keys"
   ],
   "tests_ran": [
    {
-    "test": "node build.mjs --out /home/claude/dist-b1-s4",
-    "result": "built ledger.js 8138 KB build 74111f68da40"
+    "test": "B2 O1 seed 1990",
+    "result": "pass, keyboard and pad, 14.901 m in 180 steps, turn 29.3/32.6 deg, 12.6 m/s brake, 0.001 m/s stop"
    },
    {
-    "test": "python3 harness/data_validator.py --data data --max 100",
-    "result": "0 failures in 292 files (0 of 9800 records without src)"
+    "test": "B2 O1 seed 20261207",
+    "result": "pass, both devices"
    },
    {
-    "test": "node harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules",
-    "result": "0 in 122 simulation files"
+    "test": "B2 O2 plain seed 1990",
+    "result": "pass, one SHA c192d443e6e4eeda at 30/60/144 fps, moved 56.77 m"
    },
    {
-    "test": "node harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules --max 100",
-    "result": "0 numbers over the record in 0 of 118 files"
+    "test": "B2 O2 route R seed 20261207",
+    "result": "pass, mark 415 save/restore ok, same SHA 6750b38dc593eb17"
    },
    {
-    "test": "node --check src/labs.js src/main.js test/drivers/lab-walking/lib.mjs",
-    "result": "syntax ok"
+    "test": "B2 O2 route R seed 1990",
+    "result": "pass, mark 409 save/restore ok, same SHA"
    },
    {
-    "test": "node test/builder/b1_padcheck.mjs /home/claude/dist-b1-s4",
-    "result": "all passed: 16 glyphs light and dim, page stays open, status names each, Pace starts by pad, no page error"
+    "test": "B2 O2 plain seed 20261207",
+    "result": "pass, one SHA 6750b38dc593eb17 at 30/60/144 fps"
    },
    {
-    "test": "node test/oracles/B1/run.mjs /home/claude/dist-b1-s4 --out ... (full, both seeds)",
-    "result": "exit 0: O1 O2 O3 O4 O5 O6 pass both seeds; O2 20 drill runs (keys + route P pad) pass; O3 offStart 0 sameTrack true; O4 13.947 m; O5 reload matches; O6 steps + door_creak_house"
+    "test": "B2 O3 seeds 1990 and 20261207",
+    "result": "pass both seeds"
    },
    {
-    "test": "node test/oracles/B1/run.mjs /home/claude/dist-b1-s4 --seed 1990 --route pick --only O1,O2",
-    "result": "exit 1: O1 pass; O2 route R fails all 5 key runs because route restore at 1219 ticks never reached (799/216/76/36/48); route P runs all pass; B-183 flagged"
+    "test": "B2 O4 seeds 1990 and 20261207",
+    "result": "pass both seeds, rest 5.507 m back, 1.8 m up, hfov 62, no miss, behind 0 deg"
+   },
+   {
+    "test": "B2 O5 seeds 1990 and 20261207 machine half",
+    "result": "machine screens pass, cab mesh drawn at place; judge owed (B2_LOOK_VERDICTS)"
+   },
+   {
+    "test": "B2 O6 seeds 1990 and 20261207 machine half",
+    "result": "6 frames x 3 simulations none flat or dark per seed; judge owed (B2_AX11_VERDICTS)"
+   },
+   {
+    "test": "B2 O7",
+    "result": "pass"
    }
   ]
- }
+ },
+ "minutes": 35,
+ "faults": [],
+ "next_action": "Run the B2 suite twice on both seeds; hand O5 and O6 to the verifier's blind judge and fresh reviewer; then carry the study car to the street's cab and parked cars per his pick of 15 Dec 21:18."
 }

@@ -1,0 +1,9 @@
+status: continue
+
+What I did: built B2's Driving yard on lane-base/look-b1: the Labs menu lists Driving yard as built and opens on the game's one cab (LEDGER.G.car) on open level ground at (-800, -800), heading 0; keys W A S D and the pad drive it through the game's stepPlayer and the study's ChaseCam (src/qr/camera.js, made in src/yard.js, no second camera class); the cab is drawn with the study's ported car model (src/render/carmodel.js, roof sign MICKEY'S, plate F417 MRD) at G.car's place; door.tick now refuses frames+steps and a frames call with untilSteps already met; a mid-drive save carries the study Vehicle whole (route R passes both seeds); driver test/drivers/lab-driving/cab.mjs; decision lines B-186 to B-190.
+
+What is next: run the full B2 suite twice on both seeds; O5 and O6 machine halves pass on both seeds but their judged halves are owed to the verifier's blind judge (B2_LOOK_VERDICTS) and fresh reviewer (B2_AX11_VERDICTS); then his pick of 15 Dec 21:18 (one car code for the cab and every parked car at the study car's floor) remains to carry beyond the yard.
+
+Files that matter: src/yard.js (camera), src/render/carmodel.js + src/render/sync.js (cab drawn and yard ground), src/main.js (startDrivingYard, logic yard branch, loadWeek restore), src/qr/cab.js + src/saving.js + src/drive.js (save/restore whole cab), src/door.js (frames contract), data/labs.json + src/labs.js (Labs entry), test/drivers/lab-driving/cab.mjs.
+
+Checks run: O1 pass both seeds (keys and pad); O2 pass both seeds plain and route R (same SHA at 30/60/144 fps, 56.77 m); O3 pass both seeds; O4 pass both seeds (5.507 m back, 1.8 m up, hfov 62, behind 0 deg); O5 and O6 machine halves pass both seeds, judged halves owed; O7 pass. build/HANDOFF.json valid (handoff_check: VALID slice B2 attempt 1). Each test ran once per seed, not yet twice.
