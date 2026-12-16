@@ -238,6 +238,7 @@ const STEPPED_MEASURE_S = lookNum('look.stepped_measure_s'),
 // post chain bypassed (effects.js drawKinds), for the oracles' colour and car measures. A presentation switch, never
 // saved.
 let VIEW = null;
+let LIGHT_CUE = true; // 1.4.2 AX-11 light cue at the picture's corners: on unless look({ lightCue: false })
 const K_STEP = 1 - Math.exp(-STEP_S / TAU_S);
 const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [OUT_MIN, OUT_MAX]);
 
@@ -268,6 +269,7 @@ export function lookNow() {
   return {
     state,
     view: VIEW,
+    lightCue: LIGHT_CUE,
     spell,
     indoor: A.inside,
     adaptation: A.value,
@@ -410,6 +412,8 @@ export function lookMeasured(cells, eye, own) {
 // frame, look({ adaptation: true }) puts adaptation back. Never saved.
 export function lookSwitch(o) {
   if (o && typeof o === 'object' && typeof o.adaptation === 'boolean') A.on = o.adaptation;
+  if (o && typeof o === 'object' && typeof o.lightCue === 'boolean') LIGHT_CUE = o.lightCue;
+  if (o && typeof o === 'object' && 'lightCue' in o && typeof o.lightCue !== 'boolean' && o.lightCue !== undefined) LIGHT_CUE = o.lightCue !== false;
   if (o && typeof o === 'object' && 'view' in o) VIEW = o.view === 'kinds' ? 'kinds' : null;
   return lookNow();
 }

@@ -1182,7 +1182,7 @@ export function frame(dt, t, cost) {
   gu.uContrast.value = g.contrast * L.weather.contrast_mult;
   gu.uSat.value = g.saturation * L.weather.saturation_mult;
   // AX-11's light cue: corner darkness = the state's base + the light term x (1 - the light at Frank), clamped
-  gu.uCorner.value = clamp(L.vignette + LOOK.vignetteLight * (1 - fx.light), 0, LOOK.vignetteClamp);
+  gu.uCorner.value = L.lightCue ? clamp(L.vignette + LOOK.vignetteLight * (1 - fx.light), 0, LOOK.vignetteClamp) : clamp(L.vignette, 0, LOOK.vignetteClamp);
   gu.uLight.value = fx.light;
   fu.uGrain.value = L.grainAmount;
   fu.uSeed.value = L.grainFrame;

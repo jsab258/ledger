@@ -446,7 +446,7 @@ function sfxParts(name, loud) {
       break;
     case 'step': {
       const ss = LAB.step_sound;
-      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, ss.duration_s, Math.max(ss.min_loudness, (loud == null ? 0.5 : loud) * ss.loudness_times), { bus: world, type: 'bandpass', tail: ss.tail_share || 0, ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet) });
+      burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, ss.duration_s, Math.max(ss.min_loudness, (loud == null ? 0.5 : loud) * ss.loudness_times), { bus: world, type: 'bandpass', tail: ss.tail_share || 0, ledger: footstepName(G.tom, G.lab && G.lab.wetZones, G.weather.wet, G.lab && G.lab.drill) });
       break;
     }
   }

@@ -4,6 +4,7 @@
 import LAB_TEXT from '../data/labs.json' with { type: 'text' };
 import MAP_TEXT from '../data/map.json' with { type: 'text' };
 import { esc, angDiff } from './util.js';
+import { labSurfaceAt, inZone, zoneNamed } from './stealth.js';
 
 export const LAB = JSON.parse(LAB_TEXT);
 const MAP = JSON.parse(MAP_TEXT);
@@ -27,8 +28,12 @@ function nearestOn(r, x, y) {
 // A surface id from data/sounds.json footsteps.surfaces, by where the foot is: carriageway tarmac; a foot-only way
 // or a quay edge setts; a pavement flagstone; indoors boards and lino; wetness at the wettest rule's floor or a
 // puddle under the foot is surf_wet.
-export function surfaceAt(x, y, wetZones, wetness, indoor) {
+export function surfaceAt(x, y, wetZones, wetness, indoor, drill) {
   if (indoor) return 'surf_boards_lino';
+  if (drill) {
+    const zs = labSurfaceAt(drill, x, y);
+    if (zs) return zs;
+  }
   let best = null;
   for (const r of ROADS) {
     const at = nearestOn(r, x, y);
@@ -57,15 +62,25 @@ export function gaitAt(t) {
   if (t.slow || t.v <= LAB.settings.slow_below_mps) return 'gait_slow_walk';
   return 'gait_walk';
 }
-export const footstepName = (t, wetZones, wetness) => 'step.' + surfaceAt(t.x, t.z, wetZones, wetness, t.space !== 'street') + '.' + gaitAt(t);
+export const footstepName = (t, wetZones, wetness, drill) => 'step.' + surfaceAt(t.x, t.z, wetZones, wetness, t.space !== 'street', drill) + '.' + gaitAt(t);
 export const doorSoundId = () => LAB.door_sounds.house_open;
 
 // ---------- the pages (6.11.1) ----------
 export function labsMenuHTML() {
-  const rows = LAB.labs.map((l, i) => l.id === 'LAB-WALK'
-    ? `<button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>`
-    : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
+  const rows = LAB.labs.map((l) =>
+    l.id === 'LAB-WALK'
+      ? `<button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>`
+      : l.id === 'LAB-STEALTH'
+        ? `<button class="btn" data-act="labstealth">${esc(l.name)}</button>`
+        : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
   return `<div data-door="panel"><h1 data-door="title">Labs</h1><p>Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
+}
+export function stealthLabHTML() {
+  const rows = LAB.drills
+    .filter((d) => d.lab === 'LAB-STEALTH')
+    .map((d, i) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button>`)
+    .join('');
+  return `<div data-door="panel"><h1 data-door="title">Stealth yard</h1><p>Stealth yard: the game's own sight and sound rules. Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
 }
 // 6.11.2 opening: the walking lab opens with the pad's button check. Each button pressed on the pad lights its
 // PlayStation glyph (6.6: the PS5 pad read through the browser's standard gamepad layout). The buttons are plain
@@ -81,7 +96,7 @@ export function padCheckHTML() {
   return `<section class="padcheck" data-door="padcheck" aria-label="${esc(pc.title)}"><div class="padmain"><h2>${esc(pc.title)}</h2><p class="padhint">${esc(pc.hint)}</p><div class="padgrid">${buttons}</div></div><div class="padside"><p class="padstat" data-pad-status>Press a button on the pad.</p></div></section>`;
 }
 export function walkingLabHTML() {
-  const rows = LAB.drills.map((d) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button>`).join('');
+  const rows = LAB.drills.filter((d) => d.lab === 'LAB-WALK').map((d) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button>`).join('');
   return `<div data-door="panel"><h1 data-door="title">Walking and camera</h1>${padCheckHTML()}<p>Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
 }
 export function drillPauseHTML(drill, noteText) {
@@ -95,7 +110,7 @@ export const labBarHTML = (drill, text, done) =>
 
 // ---------- a drill run and its goals ----------
 export function newLabRun(drill) {
-  return { drill, wetZones: drill.wet_zones || [], goals: (drill.goals || []).map((g) => ({ ...g, t: 0 })), goalIndex: 0, done: false, prevAng: drill.start.ang, runs: 0 };
+  return { drill, wetZones: drill.wet_zones || [], surfaceZones: drill.surface_zones || [], lightZones: drill.light_zones || [], goals: (drill.goals || []).map((g) => ({ ...g, t: 0 })), goalIndex: 0, done: false, prevAng: drill.start.ang, runs: 0 };
 }
 // One logic step for the running drill. wetness comes from G.weather.wet.
 export function labStep(run, t, cam, dt, wetness) {
@@ -106,7 +121,7 @@ export function labStep(run, t, cam, dt, wetness) {
   if (g.kind === 'walk') {
     if (t.v > 0.2) { g.t += dt; if (g.t >= g.seconds) ok = true; }
   } else if (g.kind === 'step') {
-    if (t.v > 0.25 && footstepName(t, run.wetZones, wetness) === 'step.' + g.surface + '.' + g.gait) { g.t += dt; if (g.t >= g.seconds) ok = true; }
+    if (t.v > 0.25 && footstepName(t, run.wetZones, wetness, run.drill) === 'step.' + g.surface + '.' + g.gait) { g.t += dt; if (g.t >= g.seconds) ok = true; }
   } else if (g.kind === 'turn') {
     const d = angDiff(run.prevAng, t.ang);
     if (t.v > 0.2 && d * g.dir > 0) { g.t += Math.abs(d); if (g.t >= g.radians) ok = true; }
@@ -123,6 +138,13 @@ export function labStep(run, t, cam, dt, wetness) {
     }
   } else if (g.kind === 'camera_away') ok = Math.abs(angDiff(cam.yaw, t.ang)) > g.radians;
   else if (g.kind === 'recentred') ok = Math.abs(angDiff(cam.yaw, t.ang)) <= g.radians;
+  else if (g.kind === 'light_hold') {
+    if (inZone(zoneNamed(run.drill, g.zone), t.x, t.z)) { g.t += dt; if (g.t >= g.seconds) ok = true; }
+  } else if (g.kind === 'surface_walk_hold') {
+    if (t.v > 0.2 && surfaceAt(t.x, t.z, run.wetZones, wetness, t.space !== 'street', run.drill) === g.surface && gaitAt(t) === g.gait) { g.t += dt; if (g.t >= g.seconds) ok = true; }
+  } else if (g.kind === 'stand_hold') {
+    if (t.v < 0.2) { g.t += dt; if (g.t >= g.seconds) ok = true; }
+  }
   run.prevAng = t.ang;
   if (ok) {
     run.goalIndex++;
@@ -135,8 +157,9 @@ export function labCue(run, t, wetness) {
   const g = run.goals[run.goalIndex];
   if (!g) return '';
   if (g.cue_alt) {
-    const s = surfaceAt(t.x, t.z, run.wetZones, wetness, t.space !== 'street');
+    const s = surfaceAt(t.x, t.z, run.wetZones, wetness, t.space !== 'street', run.drill);
     if (s === g.alt_surface) return g.cue_alt;
   }
+  if (g.kind === 'light_hold' && g.cue_in && inZone(zoneNamed(run.drill, g.zone), t.x, t.z)) return g.cue_in;
   return g.cue || '';
 }

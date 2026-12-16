@@ -39,22 +39,86 @@
   "title": "Pad button check",
   "hint": "Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout.",
   "buttons": [
-   { "index": 0, "glyph": "✕", "name": "Cross" },
-   { "index": 1, "glyph": "○", "name": "Circle" },
-   { "index": 2, "glyph": "□", "name": "Square" },
-   { "index": 3, "glyph": "△", "name": "Triangle" },
-   { "index": 4, "glyph": "L1", "name": "L1" },
-   { "index": 5, "glyph": "R1", "name": "R1" },
-   { "index": 6, "glyph": "L2", "name": "L2" },
-   { "index": 7, "glyph": "R2", "name": "R2" },
-   { "index": 8, "glyph": "CREATE", "name": "Create" },
-   { "index": 9, "glyph": "OPTIONS", "name": "Options" },
-   { "index": 10, "glyph": "L3", "name": "L3" },
-   { "index": 11, "glyph": "R3", "name": "R3" },
-   { "index": 12, "glyph": "▲", "name": "D-pad up" },
-   { "index": 13, "glyph": "▼", "name": "D-pad down" },
-   { "index": 14, "glyph": "◀", "name": "D-pad left" },
-   { "index": 15, "glyph": "▶", "name": "D-pad right" }
+   {
+    "index": 0,
+    "glyph": "✕",
+    "name": "Cross"
+   },
+   {
+    "index": 1,
+    "glyph": "○",
+    "name": "Circle"
+   },
+   {
+    "index": 2,
+    "glyph": "□",
+    "name": "Square"
+   },
+   {
+    "index": 3,
+    "glyph": "△",
+    "name": "Triangle"
+   },
+   {
+    "index": 4,
+    "glyph": "L1",
+    "name": "L1"
+   },
+   {
+    "index": 5,
+    "glyph": "R1",
+    "name": "R1"
+   },
+   {
+    "index": 6,
+    "glyph": "L2",
+    "name": "L2"
+   },
+   {
+    "index": 7,
+    "glyph": "R2",
+    "name": "R2"
+   },
+   {
+    "index": 8,
+    "glyph": "CREATE",
+    "name": "Create"
+   },
+   {
+    "index": 9,
+    "glyph": "OPTIONS",
+    "name": "Options"
+   },
+   {
+    "index": 10,
+    "glyph": "L3",
+    "name": "L3"
+   },
+   {
+    "index": 11,
+    "glyph": "R3",
+    "name": "R3"
+   },
+   {
+    "index": 12,
+    "glyph": "▲",
+    "name": "D-pad up"
+   },
+   {
+    "index": 13,
+    "glyph": "▼",
+    "name": "D-pad down"
+   },
+   {
+    "index": 14,
+    "glyph": "◀",
+    "name": "D-pad left"
+   },
+   {
+    "index": 15,
+    "glyph": "▶",
+    "name": "D-pad right"
+   }
   ],
   "src": "6.11.2 opening: the walking lab opens with the pad's button check, each button pressed lights its PlayStation glyph; 6.6 PS5 pad in the browser, read through the browser's standard gamepad layout; data/verbs.json pad names (A Cross, B Circle, X Square, Y Triangle, LB L1, RB R1, LT L2, RT R2, View Create, Menu Options); builder's first value for the other labels and their order"
  },
@@ -80,7 +144,7 @@
   {
    "id": "LAB-STEALTH",
    "name": "Stealth yard",
-   "built": false,
+   "built": true,
    "src": "6.11.1"
   },
   {
@@ -425,6 +489,152 @@
     "feel.turn_rate_deg_s",
     "feel.input_answer_ms"
    ]
+  },
+  {
+   "id": "LAB-STEALTH-LIGHTDARK",
+   "lab": "LAB-STEALTH",
+   "file": "lightdark",
+   "name": "Light and dark",
+   "src": "6.11.5; 1.4.2; CS-12 scenes: a dark doorway (light 0.12), an unlit street (0.25), under a lamp (0.7) at night",
+   "start": {
+    "x": 26.5,
+    "y": 5.3,
+    "ang": 1.5708,
+    "hour": 3,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: The Quay's north pavement at 03:00, dry, facing east"
+   },
+   "light_zones": [
+    {
+     "id": "doorway",
+     "x0": 25.0,
+     "y0": 4.2,
+     "x1": 29.0,
+     "y1": 6.4,
+     "light": 0.12,
+     "src": "1.4.2 light values (doorway 0.12); builder's first value for the zone on the quay pavement"
+    },
+    {
+     "id": "unlit_street",
+     "x0": 35.0,
+     "y0": 4.2,
+     "x1": 39.5,
+     "y1": 6.4,
+     "light": 0.25,
+     "src": "1.4.2 light values (unlit street 0.25); builder's first value for the zone"
+    },
+    {
+     "id": "lamp",
+     "x0": 41.0,
+     "y0": 4.2,
+     "x1": 46.0,
+     "y1": 6.4,
+     "light": 0.7,
+     "src": "1.4.2 light values (lamp 0.7); builder's first value for the zone"
+    }
+   ],
+   "light_default": 0.25,
+   "goals": [
+    {
+     "kind": "light_hold",
+     "zone": "doorway",
+     "seconds": 10.0,
+     "cue": "Stand in the dark doorway (let go)",
+     "src": "1.4.2; builder's first value 10 s (long enough for the 60-step samples and the route R mark)"
+    },
+    {
+     "kind": "light_hold",
+     "zone": "unlit_street",
+     "seconds": 10.0,
+     "cue": "Walk on to the unlit street (hold W)",
+     "cue_in": "Stand in the unlit street (let go)",
+     "src": "1.4.2; builder's first value 10 s"
+    },
+    {
+     "kind": "light_hold",
+     "zone": "lamp",
+     "seconds": 10.0,
+     "cue": "Walk on under the lamp (hold W)",
+     "cue_in": "Stand under the lamp (let go)",
+     "src": "1.4.2; builder's first value 10 s"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "feel.walk_mps",
+    "feel.slow_walk_mps",
+    "feel.input_answer_ms"
+   ],
+   "light_src": "1.4.2 values doorway 0.12, unlit street 0.25, lamp 0.7"
+  },
+  {
+   "id": "LAB-STEALTH-NOISYFLOOR",
+   "lab": "LAB-STEALTH",
+   "file": "noisyfloor",
+   "name": "Noisy floors",
+   "src": "6.11.5; 1.4.3; 2.2.4; CS-12: wet cobbles (surf_wet) and a metal deck (surf_iron) at night, one gait (walk) and one weather (dry)",
+   "start": {
+    "x": 46.0,
+    "y": 5.2,
+    "ang": 1.5708,
+    "hour": 3,
+    "wet": 0,
+    "kind": "dry",
+    "pitch": 0.24,
+    "dist": 5.4,
+    "src": "builder's first value: The Quay's north pavement just past the post at x 44.6, 03:00, dry, facing east"
+   },
+   "surface_zones": [
+    {
+     "surface": "surf_wet",
+     "x0": 44.0,
+     "y0": 4.0,
+     "x1": 52.5,
+     "y1": 6.6,
+     "src": "1.4.3 wet cobbles (CS-12 wet_cobbles); builder's first value for the zone between the posts"
+    },
+    {
+     "surface": "surf_iron",
+     "x0": 52.5,
+     "y0": 4.0,
+     "x1": 59.0,
+     "y1": 6.6,
+     "src": "1.4.3 metal deck (data/sounds.json surf_iron, CS-12 metal_deck); builder's first value for the zone"
+    }
+   ],
+   "surface_default": "surf_wet",
+   "goals": [
+    {
+     "kind": "surface_walk_hold",
+     "surface": "surf_wet",
+     "gait": "gait_walk",
+     "seconds": 4.0,
+     "cue": "Walk across the wet cobbles at a walk (hold W)",
+     "src": "6.11.5 noisy floors; 1.4.3; builder's first value 4 s (the clear pavement between posts is about 13 m)"
+    },
+    {
+     "kind": "surface_walk_hold",
+     "surface": "surf_iron",
+     "gait": "gait_walk",
+     "seconds": 4.0,
+     "cue": "Walk on across the metal deck at the same gait (hold W)",
+     "src": "6.11.5 noisy floors; 1.4.3; builder's first value 4 s"
+    },
+    {
+     "kind": "stand_hold",
+     "seconds": 33.0,
+     "cue": "Stop on the deck and listen (let go)",
+     "src": "6.11.5 noisy floors; builder's first value 33 s (so the drill reaches past route R's mark on seed 20261207)"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "feel.walk_mps",
+    "feel.input_answer_ms"
+   ]
   }
  ],
  "step_sound": {
@@ -440,5 +650,107 @@
   "burst_gain": 0.14,
   "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears it on the stepped clock",
   "tail_share": 0.18
+ },
+ "stealth": {
+  "lights": {
+   "day": 1.0,
+   "lamp": 0.7,
+   "unlit_street": 0.25,
+   "doorway": 0.12,
+   "src": "1.4.2 and CS-12 light values"
+  },
+  "footstep_base_m": 3.6,
+  "surface_noise": {
+   "dry_flags": 1.0,
+   "wet_cobbles": 1.25,
+   "gravel": 1.7,
+   "metal_deck": 2.1,
+   "src": "1.4.3 and 2.2.4 (walking footstep at night about 3.6 m on dry flags, wet cobbles a quarter more, gravel 1.7 times, metal deck about twice); CS-12 Noise / combat_sim.py SURFACE_NOISE revision 1 (2.1)"
+  },
+  "sight": {
+   "base_m": 2.0,
+   "per_light_m": 22.0,
+   "still_factor": 0.5,
+   "crouch_dark_factor": 0.6,
+   "crouch_dark_below_light": 0.5,
+   "src": "CS-12 How it turns revision 1 / combat_sim.py sight_reach: 2 + 22 x light, half still, crouched 0.6 in the dark below 0.5"
+  },
+  "noise": {
+   "crouch_factor": 0.5,
+   "slow_walk_factor": 0.5,
+   "rain_factor": 0.5,
+   "noon_from_hour": 11,
+   "noon_until_hour": 14,
+   "src": "1.4.3 (crouched, slow walking and rain each half); 2.2.4 (at noon nothing); builder's first value noon 11:00 to 14:00"
+  },
+  "bot": {
+   "reaction_mean_s": 0.25,
+   "reaction_spread_s": 0.05,
+   "takedown_reach_m": 1.5,
+   "crouch_speed_mps": 1.2,
+   "walk_speed_mps": 1.6,
+   "slow_speed_share": 0.5,
+   "unaware_turn_s": 0.8,
+   "commit_step_s": 0.45,
+   "glance_every_s": [
+    6.0,
+    20.0
+   ],
+   "glance_len_s": [
+    1.0,
+    2.0
+   ],
+   "glance_phase_s": [
+    0.0,
+    20.0
+   ],
+   "rain_chance": 0.3,
+   "shadow_chance": 0.7,
+   "start_m": 12.0,
+   "held_back_waits": 3.0,
+   "shadow_freeze_light": 0.5,
+   "shadow_freeze_factor": 0.7,
+   "ctl_runs": 500,
+   "src": "6.11.5 Test B and 6.11.1 (reaction 0.25 s plus or minus 0.05 s, control 0); CS-12 Test B and combat_sim.py approach() revision 1 (12 m start, 1.5 m takedown reach, 1.2 m/s crouch, glance 6 to 20 s for 1 to 2 s, rain 3 in 10, shadow 7 in 10, turn 0.8 s after a heard step)"
+  },
+  "perception": {
+   "constants": {
+    "FovDegrees": 120.0,
+    "AcuityDegrees": 60.0,
+    "DetectRangeMetres": 40.0,
+    "Rung1SilhouetteMetres": 35.0,
+    "Rung2MarkMetres": 18.0,
+    "Rung3FaceMetres": 8.0,
+    "Rung4RecogniseMetres": 25.0,
+    "RecognitionFamiliarity": 0.35,
+    "StillBelow": 0.35,
+    "FacingReadableMetres": 18.0,
+    "NoticeSeconds": 0.35,
+    "AmbientNight3am": 15.0,
+    "AmbientDaytimeStreet": 45.0,
+    "LoudShout": 65.0,
+    "LoudBottleSmash": 70.0,
+    "WallAttenuation": 22.0,
+    "LoudRemark": 58.0,
+    "AudibleBaseMetres": 1.5,
+    "AudibleDivisor": 8.0,
+    "AudibleCapMetres": 250.0,
+    "AlertFloorDrop": 8.0,
+    "AmbientMarketNoon": 58.0,
+    "AmbientBarBusy": 68.0,
+    "AmbientRainAdds": 12.0,
+    "LoudFootstepWalk": 25.0,
+    "LoudFootstepRun": 38.0,
+    "LoudDoorSlam": 55.0,
+    "LoudSuppressed22": 62.0,
+    "LoudSnub38": 100.0,
+    "LoudConversation": 42.0,
+    "WalkSpeed": 4.0,
+    "RunSpeed": 7.0,
+    "src": "ue-probe/Source/LedgerProbe/Public/Perception.h"
+   },
+   "src": "ue-probe/Source/LedgerProbe/Public/Perception.h and Private/Perception.cpp (TOWN-PERCEPTION)"
+  },
+  "src": "STAGE-1-PROMPT B6 Reads: FOUNDATION B.4, CS-12, 1.4.2, 1.4.3, 2.2.3, 2.2.4, 6.11.5, G12; data/sounds.json footsteps surfaces"
  }
 }

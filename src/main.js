@@ -20,7 +20,7 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx, holdScale, wetLook, wetState } from './render/effects.js';
-import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut } from './render/look.js';
+import { lookStep, lookSwitch, lookClock, lookStepDue, lookMeasureFrame, lookCut, lookWetRow } from './render/look.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
@@ -120,7 +120,8 @@ import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrat
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
 import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
-import { LAB, labsMenuHTML, walkingLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue } from './labs.js';
+import { LAB, labsMenuHTML, walkingLabHTML, stealthLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue, surfaceAt } from './labs.js';
+import { labLightAt, noiseReach, sightReach, labBot } from './stealth.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
 // nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
@@ -268,6 +269,7 @@ async function boot() {
       panel(labsMenuHTML(), 'labs');
     },
     labwalk: () => panel(walkingLabHTML(), 'labs'),
+    labstealth: () => panel(stealthLabHTML(), 'labs'),
     labwalkback: () => panel(labsMenuHTML(), 'labs'),
     labstart: (arg) => startLabDrill(arg),
     labresume: () => closePanel(),
@@ -508,9 +510,15 @@ async function boot() {
   // game made for the town (render/towncars.js), each its own marked object or absent.
   hook.look = (o) => {
     let r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
+    if (o && 'lightCue' in o) turnDrawn = '';
     if (o && o.cars) r = { ...r, cars: carList() };
     return o && o.motion ? { ...r, motion: fx.motion ? { on: true, drawn: fx.drawn, ...fx.motion } : { on: false, drawn: fx.drawn } } : r;
   };
+  // B6 (1.4.2, 1.4.3, 2.2.3, 2.2.4, G12, 6.11.5): the one sight and sound map's reads and the careful lab bot.
+  hook.lightOnFrank = () => (G.tom.light == null ? 1 : Math.min(1, Math.max(0, G.tom.light)));
+  hook.noiseReach = (spec) => noiseReach(spec);
+  hook.sightReach = (spec) => sightReach(spec);
+  hook.labBot = (opts) => labBot(opts);
   // C5b: the weather set whole, for the oracles (test/oracles/C5b/README.md): kind, rain, mist, wet, and with bright
   // true a bright spell until the game minute brightUntil. A switch like C6's wet(): no driver calls it.
   hook.setWeather = (o) => {
@@ -556,7 +564,7 @@ async function boot() {
           name: under ? u.row : mat.name || 'unnamed',
           kind: under ? u.wetKind : 'default',
           outdoor: under ? !!u.outdoor : true,
-          wetRow: under && u.wetRow ? [...u.wetRow] : null,
+          wetRow: under && u.wetRow ? [...u.wetRow] : Array.isArray(u.wetRow) ? [...u.wetRow] : lookWetRow(u.row || mat.name || 'default'),
           wetness: under && u.outdoor && !fx.inside ? now.wetness : 0,
         });
       }
@@ -1847,6 +1855,16 @@ function logic(dt) {
       G.played += dt;
       stepPlayer(dt);
       tomTarget();
+      {
+        const lz = labLightAt(lab.drill, G.tom.x, G.tom.z);
+        if (lz != null) G.tom.light = lz;
+        if (Array.isArray(lab.drill.surface_zones)) {
+          const surf = surfaceAt(G.tom.x, G.tom.z, lab.wetZones, G.weather.wet, G.tom.space !== 'street', lab.drill);
+          const hour = Math.floor(G.t / 60) % 24;
+          G.tom.noiseR = noiseReach({ act: 'footstep', surface: surf, gait: G.tom.slow ? 'slow_walk' : 'walk', crouch: false, hour, rain: G.weather.rain > 0 });
+        }
+        if (stepped) fx.light = Math.min(1, Math.max(0, G.tom.light == null ? 1 : G.tom.light));
+      }
       footsteps(dt);
       labStep(lab, G.tom, cam, dt, G.weather.wet);
       labDraw();
@@ -1984,7 +2002,7 @@ function loop(now) {
       camera.updateProjectionMatrix();
     }
   }
-  {
+  if (!stepped) {
     const want =
       ph === 'play' && !G.tom.inCar ? Math.min(1, Math.max(0, G.tom.light == null ? 1 : G.tom.light)) : 0.8;
     fx.light += (want - fx.light) * Math.min(1, dt * 2.2);
