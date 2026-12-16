@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261216-2135-breaker",
- "role": "advisor",
- "step": "-",
- "claimed": "2026-12-16T20:31:17+00:00",
- "refreshed": "2026-12-16T20:31:51+00:00",
- "state": "stopped"
+ "run": "hb-20261216-2143-build",
+ "role": "build",
+ "step": "B2",
+ "claimed": "2026-12-16T20:43:38+00:00",
+ "refreshed": "2026-12-16T20:43:38+00:00",
+ "state": "claimed"
 }
