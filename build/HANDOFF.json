@@ -12,7 +12,8 @@
   "Added src/stealth.js: noiseReach, sightReach, labLightAt/labSurfaceAt/inZone/zoneNamed, the Perception.h port (10 functions and constants; 1766/1766 golden rows agree, 2.2.3 figures right) and labBot (careful CS-12 bot at 1/60 s step, reaction 0.25 s +/- 0.05 s per glance logged, control reaction 0, reaches tied to sightReach/noiseReach at the scene's hour).",
   "Extended src/labs.js and src/main.js: Stealth yard menu and drill panel, labstart/reuse of startLabDrill, light_hold/surface_walk_hold/stand_hold goals, cue_in text, lab light override and noiseReach override in the lab step, LEDGER.lightOnFrank/noiseReach/sightReach/labBot reads; hook.look lightCue switch forces a redraw; fx.light snapped per step on the stepped clock; hook.wet gives unpatched lit materials the default wet row for O7.",
   "Added test/drivers/lab-stealth/lib.mjs, lightdark.mjs and noisyfloor.mjs (keys from title through Labs, Stealth yard, drills; cues drive W or let go; RESET export).",
-  "Added B-186 (Perception.h InSight vs CS-12 sight reach; CS-12 model used, O3 decision-line branch, LEDGER.perception not exposed), B-187 (drill scenes/zones/durations) and B-188 (bot reaction and by-day hearing tie) at the end of build/DECISIONS.md."
+  "Added B-186 (Perception.h InSight vs CS-12 sight reach; CS-12 model used, O3 decision-line branch, LEDGER.perception not exposed), B-187 (drill scenes/zones/durations) and B-188 (bot reaction and by-day hearing tie) at the end of build/DECISIONS.md.",
+  "noiseReach maps data/sounds.json surface ids to CS-12 surfaces (surf_wet wet_cobbles, surf_iron metal_deck, surf_flagstone dry_flags) so the lab footstep loudness follows the map; quick probe gap 4.3 dB."
  ],
  "files_touched": [
   "data/labs.json",
@@ -135,7 +136,8 @@
    "src/audio.js: footstepName gets the drill for surface zones",
    "data/labs.json: LAB-STEALTH built, two stealth drills, stealth block",
    "test/drivers/lab-stealth/: lib, lightdark, noisyfloor",
-   "build/DECISIONS.md: B-186, B-187, B-188"
+   "build/DECISIONS.md: B-186, B-187, B-188",
+   "src/stealth.js noiseReach surface alias"
   ],
   "tests_ran": [
    {
@@ -160,11 +162,15 @@
    },
    {
     "test": "node test/oracles/B6/run.mjs /home/claude/dist-SB6 --only O2,O3,O4 --seed 20261207 (build a6cecbca1c7c)",
-    "result": "PASS all three: O2 out 99.6, 85.3, 16.3, 6.0, 23.7% of 2000; 16557 reactions mean 0.250 s least 0.200 s; O3 decision line B-186; O4 all eight checks ok"
+    "result": "PASS all three: O2 out 99.6, 85.3, 16.3, 6.0, 23.7% of 2000; 16557 reactions mean 0.250 s least 0.200 s; O3 decision line B-186; O4 all eight checks ok (build a6cecbca1c7c; alias fix since does not change these inputs)"
    },
    {
     "test": "full-render quick probe of the light cue at Light and dark start (seed 1990, build a6cecbca1c7c, scratch script)",
     "result": "lightOnFrank 0.12; look({ lightCue: false }) lightCue false; corner 0.024 on vs 0.038 off (darkening 0.378); centre 0.132 both"
+   },
+   {
+    "test": "quick no-render probe of noisyfloor step sounds and levels (seed 1990, build b8d3aeb3b2f0)",
+    "result": "step.surf_wet.gait_walk max -29.8 dB, step.surf_iron.gait_walk max -25.5 dB, gap 4.3 dB (owed >=3 and within 1 dB of 4.5)"
    }
   ]
  }

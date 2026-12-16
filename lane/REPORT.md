@@ -5,7 +5,7 @@
 - O2: PASS both seeds on final build a6cecbca1c7c. Seed 1990: out 99.0, 85.0, 16.3, 6.9, 22.4% of 2,000 (figures 99.8, 86.8, 18.7, 6.4, 25.2), 16,745 reaction events, mean 0.250 s, least 0.200 s, controls logged. Seed 20261207: out 99.6, 85.3, 16.3, 6.0, 23.7% of 2,000, 16,557 reaction events, mean 0.250 s, least 0.200 s, controls logged; reaches tied on both.
 - O3: PASS both seeds on the decision-line branch (B-186; no LEDGER.perception). Scratch port agreed with 1766 of 1766 golden rows and 2.2.3's six figures.
 - O4: PASS both seeds (3.6 m dry flags; x1.25 wet; x1.7 gravel; x2.1 metal; x0.5 crouch, slow, rain; 0 at noon).
-- O5: not run by the oracle; quick check saw step.surf_wet.gait_walk named from data/sounds.json with levels; deck name and 3 dB tie owed.
+- O5: not run by the oracle; quick no-render probe on build b8d3aeb3b2f0 after mapping data/sounds.json surface ids to CS-12 surfaces: step.surf_wet.gait_walk max -29.8 dB, step.surf_iron.gait_walk max -25.5 dB, gap 4.3 dB (owed 3 dB or more and within 1 dB of 20 log10(2.1/1.25) = 4.5 dB). Full oracle run owed.
 - O6: not run by the oracle; full-render probe at the doorway (seed 1990, build a6cecbca1c7c): lightOnFrank 0.12, look({ lightCue: false }) answers false, corner brightness 0.024 with cue and 0.038 without (darkening 0.378), centre unchanged at 0.132. Full machine and judged halves owed.
 - O7: not run by the oracle; scene probe at Light and dark start: look({ surfaces: true }) 220 pieces, none without grime or a macro row; wet() 195 materials, 0 without a wet row after giving unpatched lit materials the default row.
 

@@ -24,4 +24,5 @@ Checks run:
 - Scene probe at Light and dark start: look({ surfaces: true }) 220 pieces, none without grime or a macro row; wet() 195 materials, 0 without a wet row.
 - Light cue probe at the doorway: lightOnFrank 0.12, look({ lightCue: false }) answers false, corner darkening 0.378 (0.024 on vs 0.038 off), centre unchanged 0.132.
 - Seed 20261207 on final build a6cecbca1c7c: O2 PASS (out 99.6, 85.3, 16.3, 6.0, 23.7% of 2,000; 16,557 reaction events, mean 0.250 s, least 0.200 s), O3 PASS (decision line), O4 PASS.
+- Noisy floors step-level probe on build b8d3aeb3b2f0 (after mapping data/sounds.json surface ids to CS-12 surfaces in noiseReach): step.surf_wet.gait_walk -29.8 dB, step.surf_iron.gait_walk -25.5 dB, gap 4.3 dB (owed 3 dB or more, within 1 dB of 4.5).
 - Not yet run by the oracle: O1, O5, O6, O7 (software rendering very slow in this session; full O1/O6 runs exceeded the slice clock).

@@ -14,7 +14,9 @@ const BOT = STEALTH.bot;
 
 export function noiseReach(spec = {}) {
   if (spec.act !== 'footstep') return 0;
-  const surf = STEALTH.surface_noise[spec.surface];
+  // data/sounds.json surface ids map to CS-12's surface names (surf_wet is wet_cobbles and surf_iron is metal_deck)
+  const alias = { surf_wet: 'wet_cobbles', surf_iron: 'metal_deck', surf_flagstone: 'dry_flags' };
+  const surf = STEALTH.surface_noise[spec.surface] != null ? STEALTH.surface_noise[spec.surface] : STEALTH.surface_noise[alias[spec.surface]];
   if (!Number.isFinite(surf)) return 0;
   const hour = Number.isFinite(spec.hour) ? spec.hour : 3;
   if (hour >= NOISE.noon_from_hour && hour < NOISE.noon_until_hour) return 0;
