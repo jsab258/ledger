@@ -180,11 +180,7 @@ function applyHit(st, fx, att, action, tgt) {
     return;
   }
   emitEv(st, fx, 'hit_contact', { actor: att.id, target: tgt.id, action, weapon: att.weapon }, st.t);
-  if (fx) {
-    snd('hit_light');
-    const d = T.pain_delay_s;
-    setTimeout0(d);
-  }
+  if (fx) snd(action === 'heavy' ? 'hit_heavy' : 'hit_light');
   const base = action === 'heavy' ? RG.heavy_harm : RG.jab_harm;
   const harm = base * (w.force || 1) * (0.5 + 0.5 * Math.max(0, att.wind));
   tgt.condition += harm;
@@ -202,7 +198,6 @@ function applyHit(st, fx, att, action, tgt) {
     if (fx) snd('body_fall');
   }
 }
-const setTimeout0 = () => {};
 
 function finishAction(st, fx, m) {
   m.act = null;
@@ -275,8 +270,7 @@ function step(st, dt, fx, live) {
     if (!standing(m)) continue;
     if (!m.act) {
       const rate = m.emptied ? RG.wind_regain_idle : guardUp(m) ? RG.wind_regain_guard : RG.wind_regain_idle;
-      const cap = Math.max(0, 1 - 0.4 * hurtFrac(m));
-      m.wind = Math.min(cap, m.wind + rate * dt);
+      m.wind = Math.min(1, m.wind + rate * dt);
     }
     if (m.wind < RG.wind_emptied_below && !m.emptied) { m.emptied = true; m.emptiedUntil = st.t + RG.wind_emptied_s; m.held = null; }
     else if (m.emptied && st.t >= m.emptiedUntil && m.wind >= RG.wind_emptied_below) m.emptied = false;
@@ -617,8 +611,7 @@ function stepBot(s, botName) {
     if (!standing(m)) continue;
     if (!m.act) {
       const rate = m.emptied ? RG.wind_regain_idle : guardUp(m) ? RG.wind_regain_guard : RG.wind_regain_idle;
-      const cap = Math.max(0, 1 - 0.4 * hurtFrac(m));
-      m.wind = Math.min(cap, m.wind + rate * DT);
+      m.wind = Math.min(1, m.wind + rate * DT);
     }
     if (m.wind < RG.wind_emptied_below && !m.emptied) { m.emptied = true; m.emptiedUntil = s.t + RG.wind_emptied_s; m.held = null; }
     else if (m.emptied && s.t >= m.emptiedUntil && m.wind >= RG.wind_emptied_below) m.emptied = false;

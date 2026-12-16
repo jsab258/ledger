@@ -89,7 +89,7 @@ export async function playRingDrill(door, index) {
     await door.press(L);
     await door.tick({ steps: 17 }); // a heavy pressed 0.283 s in is held and starts when the jab ends (CS-30)
     await door.press(H);
-    await door.tick({ steps: 80 });
+    await door.tick({ steps: 110 }); // rest after the heavy: wind returns only while he is not mid-blow (CS-04)
     if (done(await panelText(door))) return;
   }
   throw new Error('the ring drill ' + RING_SCENES[index] + ' never showed its done panel: ' + (await panelText(door)).slice(0, 200));
