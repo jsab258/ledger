@@ -619,7 +619,7 @@
   },
   {
    "id": "look.spell_exposure",
-   "value": 1.46,
+   "value": 2.7,
    "unit": "",
    "src": "light-weather.json bright_spell exposure_note (its own exposure so glare reads as glare); builder's first value (C5b 1.2): the spell's exposure over what the eye settles at, set by the blown-pixel measure at the three stands and by F01's brighter spell. C6 follow-up: raised to 1.46 (1.2 times 0.8/0.66) so the shaded street at Mickey's front keeps 0.8 of the grey day's luminance (C6-O3; LOOK-1 read 0.66 at this row 1.2)"
   },
