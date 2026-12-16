@@ -1,23 +1,149 @@
 {
- "kind": "failure note",
+ "kind": "slice",
  "step": "B2",
- "attempt": 2,
- "run": "hb-20261216-2024-verify",
+ "attempt": 3,
+ "slice": 1,
+ "run": "hb-20261216-2143-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-16T20:45+01:00",
- "check": "2 oracles twice: O5's judged half (the keyframe rubric, by the blind judge)",
- "seed": "1990 and 20261207 (both the same)",
- "game_time": "the yard's start, 12:00 dry, the cab at rest",
- "faults": [],
- "console_errors": [],
- "invariant": null,
- "last_screen": "the bar 'Driving yard — Reset [R] / pad Y'; 'E Get out' over the cab",
- "screenshot": "build/diag/B2/b2-attempt2-frank-in-left-seat.jpg",
+ "written": "2026-12-16T22:29+01:00",
+ "status": "paused",
+ "what_changed": [
+  "Rebuilt attempt 2's passing work file by file from 199a5d1a6 (no stage-1-build change touched those files since): the cab as G.car on the study's Vehicle at 1/120 s; the study's ChaseCam made once in src/cabcam.js; the cab drawn by the parked cars' carBody (parkedcars.js buildCab, one car code); G.car.qr optional in save version 5 (B-191); the yard as drawn hardstanding on land with map-frame collision (B-192); no 'complete' bar for an empty-goal drill (B-193); the installed door's frames-call refusals; the driver test/drivers/lab-driving/cab.mjs. data/labs.json carries attempt 2's content in the file's own formatting.",
+  "Frank sits in the right-hand driving seat (B-194): the seat is one data fact, data/vehicles.json firm_fleet.driver_seat (right_m 0.36, forward_m 0.02, from the study's own car), put on the car's right in the frame each branch draws in (src/render/sync.js; parkedcars.js driverSeat and cabSeat). Attempt 2's fault was the street's side offset mirrored with the place into the map's frame. The street branch keeps the same numbers on the car's right.",
+  "The yard's steering the right way round (B-195): the yard runs the study's car with the map's frame as its own, which is a mirror, so D turned the drawn cab left (attempt 2 too). In lab.drive the wheel is read the other way round (src/qr/cab.js stepCab, src/drive.js) and the camera's small lean follows (src/cabcam.js). The study's files are unchanged.",
+  "Frank's shins fold away at the wheel (B-196, src/render/rig.js): his driving pose reached below the cab's floor and his trousers showed under the sill from the corners (attempt 2's frames too). The study's own driver has no lower legs either.",
+  "Reset [R] / pad Y in the yard now runs the yard's own start (B-197, src/main.js resetLabDrill): before, it ran the walking lab's start, which put Frank on foot and dropped the yard's driving state."
+ ],
+ "files_touched": [
+  "data/labs.json",
+  "data/schemas.json",
+  "data/vehicles.json",
+  "src/cabcam.js",
+  "src/drive.js",
+  "src/game/mapwalk.js",
+  "src/labs.js",
+  "src/main.js",
+  "src/qr/cab.js",
+  "src/render/maptown.js",
+  "src/render/parkedcars.js",
+  "src/render/rig.js",
+  "src/render/sync.js",
+  "src/saving.js",
+  "test/drivers/lab-driving/cab.mjs",
+  "build/DECISIONS.md",
+  "build/PROGRESS.md",
+  "build/HANDOFF.json"
+ ],
  "failing_oracles": [
   {
    "oracle": "B2-O5",
-   "last_error": "judged by the blind judge: Frank sits in the cab's left (nearside, passenger) front seat while the steering wheel is on the right and empty, so 'Frank at the wheel' fails action_matches_state in 10 of 12 frames on both seeds (every frame where the cabin shows: from behind his head is on the left, from the front corner the right-hand wheel has nobody at it). Everything else the judge passed: the yard now reads as open drawn hardstanding on land, the bar no longer says complete, and the cab is at least as good as QR-CAR's floor. Verdicts: build/diag/B2/B2_LOOK_VERDICTS-attempt2.json"
+   "last_error": "only its judged half is open: on the final build dbcf9c758fbb its machine half passes on both seeds, twice (a car-sized mesh at the cab's place, six keyframes, every machine screen); 'judge owed: no verdicts record (B2_LOOK_VERDICTS)', the blind judge's or the verifier's"
+  },
+  {
+   "oracle": "B2-O6",
+   "last_error": "only its judged half is open: six frames per seed through the three simulations, none flat or near black, twice on both seeds; 'judge owed: no fresh reviewer record (B2_AX11_VERDICTS)'"
   }
  ],
- "next_action": "Seat Frank in the cab's driving seat, on the right of a British right-hand-drive car, at the wheel, in the drawn cabin (src/render/sync.js where Frank is placed at the wheel, and the cab's seat offsets in its data with their src); check by looking at O5's frames that his head is behind the right-hand wheel from the front corner and on the right through the rear glass. All machine checks passed on attempt 2: O1 to O4 and O7 twice on both seeds with the same save texts, the second route (P and R), the lints, and regression A2, A3, A6 and B1. B2-O5's start frame is now the game's own camera (an oracle amendment of 16 Dec 20:35, its audit line in build/DECISIONS.md)."
+ "open_items": {
+  "not_designed": [
+   "The yard's drills and goals, the handbrake (Space, pad B) and the cab's sound are B3's; the yard is open asphalt with the cab, Reset and nothing to do yet.",
+   "Getting out in the yard ('E Get out' shows over the cab) leaves Frank on foot on the hardstanding; walking there and getting back in were not tried in this slice.",
+   "The street's cab still stands in the prototype's town (its frame 3 km off the drawn map, unreachable on foot since A4); the cab among the Hook's traffic is C1b's and C4's."
+  ],
+  "cannots": [
+   {
+    "what": "Seeing the street branch's seat in a picture: the street cab stands in the prototype's frame, 3 km off the drawn map, and nothing in the story reaches it on foot now.",
+    "workaround_tried": "A scratch run put Frank in it through the page and aimed the harness's fixed view at it; the screenshots kept the game's own camera on the map (the harness's view lag), so the check stands on the code: the street branch's numbers are the head's own (0.36 m on the car's right, (-cos, sin) in the unmirrored prototype frame, the side cars.js seats its drivers on), now read from the same data row."
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "data/vehicles.json firm_fleet.driver_seat.right_m 0.36",
+    "source": "the study's own car: quay-run carmodel.js buildPlayerCar, front seats at x 0.36 m either side, the wheel at x -0.36 m on the right; CAR.md 'steering wheel behind it (on the right)'"
+   },
+   {
+    "row": "data/vehicles.json firm_fleet.driver_seat.forward_m 0.02",
+    "source": "the study's own car: carmodel.js, the front seat cushion at z 0.02 m"
+   },
+   {
+    "row": "src/render/rig.js calf fold 0.001 at the wheel",
+    "source": "builder's first value (presentation: small enough to vanish, not zero, so the bone matrix stays invertible)"
+   },
+   {
+    "row": "data/labs.json drive_yard.start and drive_yard.yard",
+    "source": "builder's first values (B-192), kept from attempt 2"
+   }
+  ],
+  "proxies": [
+   "O5's and O6's judged halves were looked at by the builder's own eyes (the six O5 frames per seed, O6's six), not by the blind judge or a fresh reviewer, which the builder may not start; they are owed at verification."
+  ],
+  "player_moments": [
+   "In the yard there is no drill yet (B3's): open asphalt, the cab at rest and the Reset hint; a player may wonder what to do.",
+   "Before this slice, D steered the drawn cab left in the yard (B-195) and Reset threw Frank out of the cab (B-197); both mended, neither seen by any oracle."
+  ]
+ },
+ "owed_art": [],
+ "decision_lines": [
+  "B-190",
+  "B-191",
+  "B-192",
+  "B-193",
+  "B-194",
+  "B-195",
+  "B-196",
+  "B-197"
+ ],
+ "minutes": 70,
+ "faults": [],
+ "next_action": "Finish check 4's regression on the final build dbcf9c758fbb (branch head; rebuild with node build.mjs --out DIR and the ready-made start), each run alone or two at a time: C5b (running: O1 and O4 passed so far); A1's O2 (alone on a quiet machine: its tick budget is real time); A2 (O3 needs the full checkout); A4; A4a; C5's machine oracles; B1 O1 to O6 (about 25 minutes). Already passed on it: B2 O1 to O7 twice on both seeds (O5 and O6 judged halves owed), routes P and R on both seeds, A3 O1 to O4. If they pass, hand off ready to verify: nothing else of B2 is known to be open. If one fails, mend it here; B-194 to B-197 name this slice's changes. O5's frames are worth a look at verification: from the front-left corner, parallax puts his head nearer the windscreen's middle than the wheel, as it does for any driver sat 0.6 m behind the wheel; from the rear and the front-right corner he is plainly in the right-hand seat.",
+ "working_note": {
+  "built": [
+   "The cab in the Labs' Driving yard (B-190 to B-193 kept): the study's Vehicle at 1/120 s as G.car, ChaseCam from src/qr/camera.js via src/cabcam.js, drawn by parkedcars.js buildCab on asphalt hardstanding at x -20..75, y 26..122, start x 23, y 42 heading north.",
+   "Frank in the right-hand seat behind the drawn wheel (B-194), shins folded at the wheel (B-196); D steers right in the yard (B-195); Reset in the yard is the yard's start (B-197)."
+  ],
+  "next": [
+   "Run the rest of check 4 on build dbcf9c758fbb: C5b (running: O1 and O4 passed so far); A1's O2 (alone on a quiet machine: its tick budget is real time); A2 (O3 needs the full checkout); A4; A4a; C5's machine oracles; B1 O1 to O6 (about 25 minutes).",
+   "Then hand off ready to verify (O5's and O6's judged halves are the verifier's: the blind judge with QR-CAR's floor, and a fresh reviewer for O6).",
+   "If the verifier's judge still faults the seat from the front-left corner, data/vehicles.json firm_fleet.driver_seat.forward_m moves him along the car (the study's driver's head is 0.57 m behind the wheel)."
+  ],
+  "files": [
+   "src/render/sync.js: Frank at the wheel; yard branch right = (cos, -sin) in the map frame, street right = (-cos, sin); the yard cab.",
+   "src/render/parkedcars.js: buildCab (one car code), driverSeat and cabSeat (data/vehicles.json firm_fleet.driver_seat).",
+   "src/qr/cab.js: stepCab's hand (-1 in the yard), map-frame collision, cabSnapshot/cabRestore for route R.",
+   "src/main.js: placeDriveStart, startDriveYard, resetLabDrill, loadWeek's yard branch, the door's frames-call refusals.",
+   "src/render/rig.js: the calf fold at the wheel.",
+   "src/cabcam.js: the study's ChaseCam and its map-frame shim (rotateZ turned over).",
+   "test/drivers/lab-driving/cab.mjs: the driver (title, Labs, Driving yard by keys)."
+  ],
+  "tests_ran": [
+   {
+    "test": "B2 O1 to O7, both seeds, twice on the final build dbcf9c758fbb (and once on 8b121f9e81ed, the same but for the shin fold and Reset)",
+    "result": "O1 to O4 and O7 pass every time; O2 save texts eccbc4e4f8dd8385 (1990) and 7627b3739adc4bf5 (20261207) at 30, 60 and 144 fps in every run, still runs differ; O5 and O6 machine halves pass, judges owed"
+   },
+   {
+    "test": "B2 O1 and O2 by route P, both seeds; O2 by route R, both seeds (final build)",
+    "result": "pass: P's start by the pad, the same save texts; R's reload twins at marks 409 (1990) and 415 (20261207) end in the same save texts"
+   },
+   {
+    "test": "B2-O5's six frames looked at, both seeds (final build and the build before)",
+    "result": "his head on the right through the rear glass; in the right-hand seat by the driver's window from the front-right corner, behind the windscreen with the wheel ahead from the front-left; left front seat empty; nothing under the sills"
+   },
+   {
+    "test": "O1 and O4 values, seed 1990",
+    "result": "moved 14.729 m in 180 steps, turn 28.4 deg (pad 31.1), 12.5 m/s at the brake, 0.001 after; camera at rest 5.507 m back, 1.8 m up, 62 deg; fastest 31.0 mph, no field-of-view miss, never inside a box"
+   },
+   {
+    "test": "Scratch probes (not committed): D from the start heading north; Reset after a drive",
+    "result": "D takes the cab to bearing +82 deg (east) in 120 steps, the exact mirror of before; R puts the cab back at 23, 42, bearing 0, at rest, Frank in it, control his, and the next drive matches the first start's"
+   },
+   {
+    "test": "A3 O1 to O4; numbers lint, determinism lint, dead rules, data validator, cover check, a1_save_migration",
+    "result": "all pass or clean: numbers 0 over record in 118 files, determinism 0 in 122, dead rules 0, validator 0 failures in 292 files, cover 0 failures, 23 migration cases hold"
+   },
+   {
+    "test": "Regression C5b on the final build",
+    "result": "running: O1 and O4 passed so far"
+   }
+  ]
+ }
 }
