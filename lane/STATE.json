@@ -1,7 +1,7 @@
 {
  "id": "SB4",
- "slices": 2,
- "status": "continue",
+ "slices": 3,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261216-0743",
@@ -51,6 +51,6 @@
    ]
   }
  ],
- "minutes": 78.5,
- "dollars": 0.8442
+ "minutes": 110.6,
+ "dollars": 1.0965
 }
