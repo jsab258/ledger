@@ -16,7 +16,7 @@ function shim(cam) {
     position: { set(x, y, z) { cam.position.set(x, y, -z - OLD.z); } },
     up: { set(x, y, z) { cam.up.set(x, y, z); } },
     lookAt(x, y, z) { cam.lookAt(x, y, -z - OLD.z); },
-    rotateZ(a) { cam.rotateZ(a); },
+    rotateZ(a) { cam.rotateZ(-a); }, // B-195: the map's frame mirrors the study's, so its lean into a corner turns over too
     updateProjectionMatrix() { cam.updateProjectionMatrix(); },
   };
 }

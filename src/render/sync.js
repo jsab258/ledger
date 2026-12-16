@@ -2,8 +2,7 @@
 import { THREE, OLD } from './core.js';
 import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
-import { buildCab, cabSeat } from './parkedcars.js';
-import { num } from '../game/data.js';
+import { buildCab, cabSeat, driverSeat } from './parkedcars.js';
 import { mapTown } from './maptown.js';
 import { setBlobs } from './effects.js';
 import { rooms } from './rooms.js';
@@ -282,7 +281,7 @@ export function syncActors(dt, camera) {
   tc.mesh.visible = t.space !== 'away' && (!t.inCar || !!tc.rigged);
   if (tc.mesh.visible && t.inCar) {
     // at the wheel of his cab: the driver's seat of a right-hand-drive car, on the car's right behind its wheel
-    // (B2, B-194: data/tune.json car.driver_seat_forward_m and car.driver_seat_right_m, the study's own car).
+    // (B2, B-194: data/vehicles.json firm_fleet.driver_seat, the study's own car).
     // Each frame keeps its own sense of right: the side offset is put on the car's right in the frame it is drawn
     // in, never mirrored with the place.
     const c = G.car,
@@ -301,8 +300,7 @@ export function syncActors(dt, camera) {
     } else {
       // the prototype's frame, drawn as it stands (cars.js): forward is (sin, cos) in x and z, the car's right
       // (-cos, sin), where cars.js seats its drivers
-      const fw = num('car.driver_seat_forward_m'),
-        rt = num('car.driver_seat_right_m');
+      const [fw, rt] = driverSeat();
       tc.mesh.position.set(c.x + fw * s - rt * co, SEAT.drive, c.z + fw * co + rt * s);
       tc.mesh.rotation.y = c.ang;
     }

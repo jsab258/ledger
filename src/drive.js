@@ -331,7 +331,7 @@ export function stepCar(dt, inp) {
     x0 = c.x,
     z0 = c.z,
     a0 = c.ang;
-  CAB.steer = -QR.CAB.k.steer; // the eased wheel, for the picture and the tests (positive to the right, as before)
+  CAB.steer = (inLabDrive() ? 1 : -1) * QR.CAB.k.steer; // the eased wheel, for the picture and the tests (positive to the right, as before; B-195: the yard's frame is the study's mirror)
   c.braking = (thr < 0 && c.v > DRIVING.brakeLightsAboveMetresPerSecond) || hb;
   const near = [];
   for (const v of S.traffic) if (v.car.g.visible && hyp(v.x, v.z, c.x, c.z) < N_HYP_12) near.push(v);

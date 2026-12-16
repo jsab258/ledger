@@ -19,7 +19,6 @@
 import { THREE, textTex, canvas, tex } from './core.js';
 import { Dresser, hex, clamp, lerp } from './dressbuilder.js';
 import { listCar } from './towncars.js';
-import { num } from '../game/data.js';
 import DRESS from '../../data/street-dress.json' with { type: 'json' };
 import VEH_TEXT from '../../data/vehicles.json' with { type: 'text' };
 
@@ -534,13 +533,18 @@ function cabMats() {
   };
   return CAB_MATS;
 }
-// B2 (B-194): the driver's seat of the cab buildCab draws, in its own frame: [metres forward of its middle, metres to
-// its right]. Right-hand drive, so the seat is on the car's right, behind the wheel carBody draws there; its home is
-// data/tune.json (car.driver_seat_forward_m and car.driver_seat_right_m, the study's own car), scaled with the
-// class's half width as carBody scales the seats.
+// B2 (B-194): the driver's seat of the firm's cars, [metres forward of the car's middle, metres to its right].
+// Right-hand drive, so the seat is on the car's right; its one home is data/vehicles.json firm_fleet.driver_seat
+// (the study's own car). driverSeat() is the seat as given; cabSeat() the seat of the cab buildCab draws, scaled
+// with the class's half width as carBody scales the seats and the wheel it draws in front of the driver's.
+export function driverSeat() {
+  const d = (VEH.firm_fleet && VEH.firm_fleet.driver_seat) || null;
+  if (!d || !Number.isFinite(d.right_m) || !Number.isFinite(d.forward_m)) throw new Error('data/vehicles.json firm_fleet holds no driver_seat');
+  return [d.forward_m, d.right_m];
+}
 export function cabSeat() {
-  const S = rule('car_family_saloon');
-  return [num('car.driver_seat_forward_m'), num('car.driver_seat_right_m') * (S.halfW / 0.82)];
+  const S = rule('car_family_saloon'), [fw, rt] = driverSeat();
+  return [fw, rt * (S.halfW / 0.82)];
 }
 // The cab in its own group at the origin: local x forward (nose), y up, z minus left, the wheels on y = 0.
 export function buildCab(o = {}) {
