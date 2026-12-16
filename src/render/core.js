@@ -32,6 +32,7 @@ export const U = {
   // the turned-over street is drawn, and the height over which a turned-over piece is left out (it stood under the
   // mirror's level, so it has no place in it)
   uReflPx: { value: new THREE.Vector2(1 / 1280, 1 / 720) },
+  uReflVP: { value: new THREE.Matrix4() },
   // LOOK-1: on while the mirror is drawn; the height over which a turned-over piece is left out; twice the level
   uMirrorCut: { value: new THREE.Vector3(0, 0, 0) },
   // LOOK-1 (grime.js): the street's puddle level and how far a bright spell has dried it; the plain random picture the

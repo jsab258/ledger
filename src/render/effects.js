@@ -52,7 +52,7 @@ const RAIN = lookNum('look.rain_streaks'),
 const QUAL = {
   low: { refl: 0, bloom: false, rain: Math.round(RAIN[15] * RAIN_DENSITY[0]), cap: 1, msaa: 0, contact: false },
   medium: { refl: 0.4, bloom: true, rain: Math.round(RAIN[15] * RAIN_DENSITY[1]), cap: 1.25, msaa: 0, contact: true },
-  high: { refl: 0.5, bloom: true, rain: Math.round(RAIN[15] * RAIN_DENSITY[2]), cap: 1.5, msaa: 4, contact: true },
+  high: { refl: 1, bloom: true, rain: Math.round(RAIN[15] * RAIN_DENSITY[2]), cap: 1.5, msaa: 4, contact: true },
 };
 const col = (h) => new THREE.Color(h);
 const C = {
@@ -720,6 +720,9 @@ function renderReflection() {
   reflCam.updateProjectionMatrix();
   camera.matrixWorld.decompose(reflCam.position, reflCam.quaternion, reflCam.scale);
   reflCam.updateMatrixWorld();
+  // SC6 slice 7: the wet ground reads the mirror by its own point set on the plane (F01's method), so ground above
+  // the plane (the hill's flags and road) reflects too
+  U.uReflVP.value.multiplyMatrices(reflCam.projectionMatrix, reflCam.matrixWorldInverse);
   // the old town's ground reads the same picture by the place of its own point on the level
   U.uReflMat.value
     .copy(bias)

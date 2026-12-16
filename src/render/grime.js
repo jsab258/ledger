@@ -134,7 +134,7 @@ const BEADS = `{ float qd = length(cameraPosition - vGp); float qb = uWetP.w * q
       float bead = smoothstep(0.86, 0.95, b1 * 0.6 + b2 * 0.4); roughnessFactor = mix(roughnessFactor, 0.05, bead * qb); } }`;
 // ground: a height of hollows says where water stands; from dry through damp, soaked and a film to a mirror, each
 // step smoother and darker (the ladder), with rain rings in it
-const GROUND_PARS = `uniform sampler2D tRefl; uniform vec2 uReflPx; uniform float uReflOn; uniform float uReflY; uniform vec4 uMirK;
+const GROUND_PARS = `uniform sampler2D tRefl; uniform vec2 uReflPx; uniform mat4 uReflVP; uniform float uReflOn; uniform float uReflY; uniform vec4 uMirK;
 uniform vec4 uGlintP[6]; uniform vec3 uGlintCol; uniform vec2 uGlintCone;
 uniform vec4 uGnd;   // dry roughness, wet roughness, wet share of dry colour, how deep the hollows run
 uniform vec4 uGnd2;  // grit in the normal, crown drying, plane lift for the mirror, how much the kerb gutter fills
@@ -202,7 +202,7 @@ const GROUND_A = `vec2 gx = vec2(vGp.x, -vGp.z); gDist = length(cameraPosition -
 // its own pixel of that picture; read wider by roughness, sharper at grazing angles, and pushed by the water's tilt
 const GROUND_REFL = `{
     vec3 gV = normalize(cameraPosition - vGp);
-    vec2 ruv = gl_FragCoord.xy * uReflPx;
+    vec4 rclip = uReflVP * vec4(vGp.x, uReflY + uGnd2.z, vGp.z, 1.0); vec2 ruv = rclip.xy / max(rclip.w, 1e-4) * 0.5 + 0.5;
     vec3 gWn = inverseTransformDirection(normal, viewMatrix);
     float dk = uMirK.x / (1.0 + gDist * 0.07);
     ruv += clamp(vec2(dot(gWn, cameraRight()), dot(gWn.xz, normalize(-gV.xz + vec2(1e-5)))) * dk, vec2(-0.12), vec2(0.12));
@@ -217,7 +217,7 @@ const GROUND_REFL = `{
     vec2 st = vec2(0.0, r * 0.11 + (1.0 - gPud) * 0.04), lo = vec2(0.002), hi = vec2(0.998);
     vec3 pr = textureLod(tRefl, clamp(ruv, lo, hi), lod).rgb * 0.5 + textureLod(tRefl, clamp(ruv + st, lo, hi), lod + 0.6).rgb * 0.25 + textureLod(tRefl, clamp(ruv - st * 0.6, lo, hi), lod + 0.6).rgb * 0.25;
     pr = min(pr * gSk, vec3(uMirK.z));
-    float lvl = 1.0 - smoothstep(0.18, 0.5, abs(vGp.y - uReflY - uGnd2.z));
+    float lvl = 1.0; // SC6 slice 7: the ground anywhere above the plane reflects (F01's flags and road on the hill)
     // wet road metal between the puddles gives the street back broken by its own grain and by a share; standing
     // water gives it back whole
     float still = max(max(gPud, gSoak), gRainF); // LOOK-1b: the rain's film gives the mirror back whole too
@@ -254,7 +254,7 @@ const VIEW_F = `if (uView > 0.5) { float qv = qWetOut;
 const SKY_R = '\n#ifndef USE_ENVMAP\n  { vec3 qR = reflect(-geometryViewDir, geometryNormal); qR = inverseTransformDirection(normalize(mix(qR, geometryNormal, material.roughness * material.roughness)), viewMatrix); if (uMirrorCut.x > 0.5) qR.y = -qR.y; radiance = qSky(qR, material.roughness) * uEnvK; }\n#endif';
 const ALL = []; // every patched material, for the look's switches and the wet read
 export const surfaces = () => ALL;
-const SHARED = ['uSkyMir', 'uGlareCap', 'uSkyA', 'uSkyB', 'uSkyT', 'uSkyG', 'uSkyDir', 'uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflOn'];
+const SHARED = ['uSkyMir', 'uGlareCap', 'uSkyA', 'uSkyB', 'uSkyT', 'uSkyG', 'uSkyDir', 'uGlintP', 'uGlintCol', 'uGlintCone', 'uWet', 'uPuddle', 'uRain', 'uDry', 'uTime', 'uInside', 'uSpecK', 'uView', 'tRand', 'uMirrorCut', 'uTownLamp', 'uTownLampBox', 'uTownLampOn', 'uSodiumNow', 'uShopCol', 'uSheltLo', 'uSheltHi', 'uCloudShade', 'uCloudK', 'uSunDirW', 'tRefl', 'uReflPx', 'uReflVP', 'uReflOn'];
 
 // A material with its rows (by name; the default rows where the data names none for it). o: ground (a ground kind:
 // the row's ground numbers), glass (a see-through pane: its share), room (a room behind glass: lit by its own light,
