@@ -3952,6 +3952,31 @@
     "source": "/root/.claude/projects/-home-user-ledger/6162773a-fe8e-5a81-9a20-782cb370a197.jsonl"
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261216-1544-verify",
+   "role": "verify",
+   "step": "B1",
+   "start": "2026-12-16T15:44+01:00",
+   "end": "2026-12-16T16:18+01:00",
+   "minutes": 34,
+   "status": "green",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 159,
+     "cache_read": 8364136,
+     "cache_write": 108962,
+     "output": 21152
+    },
+    "total": 8494409,
+    "messages": 82,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "finished B1's verification from the in-hand entry (neither commit moved but stage-1-build's own state commits): A1-O2 re-run alone on build 7c8d34a92e7c, pass (p999 3.5 and 3.6 ms, town worst 1.7 and 1.6 ms); check 5 monitors over 6,000 ticks walking on the B1 and head builds side by side (test/builder/a4a_monitors.mjs from the head copy), the same nine kinds with the same counts, none new, page errors 0; door outputs valid; audits B-175 to B-189 accepted. B1 green at 75fa00f78. Nothing judged by pictures (check 8 had no floor). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
