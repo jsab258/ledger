@@ -1,0 +1,16 @@
+{
+ "id": "SB4-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261216-0938",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the build should not take B4 in until the touched B1 paths are re-run, the `sound_lead_s` claim matches the data, and the `pad_check` reformatting is reverted."
+ }
+}
