@@ -1,6 +1,6 @@
 {
  "id": "SB4",
- "slices": 4,
+ "slices": 5,
  "status": "continue",
  "runs": [
   {
@@ -83,7 +83,7 @@
    "note": ""
   }
  ],
- "minutes": 145.2,
- "dollars": 1.4104,
+ "minutes": 178.0,
+ "dollars": 1.5338,
  "fix_rounds": 2
 }
