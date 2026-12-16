@@ -1,14 +1,90 @@
 {
- "about": "Runs left out of every Flash against Claude comparison (cost, minutes, slices, first-try passes), each with its reason. Infrastructure failures that are not the builder's doing never count against the builder, whichever model it is. Advisor, 16 Dec 2026, after his words at 08:59 (anti-Flash bias suspected). The lane's credit books (SPEND.json) keep their estimates, so his DeepSeek balance is never overstated.",
+ "about": "Runs left out of every Flash against Claude comparison (cost, minutes, slices, first-try passes), each with its reason. Infrastructure failures that are not the builder's doing never count against the builder, whichever model it is. Advisor, 16 Dec 2026, after his words at 08:59 (anti-Flash bias suspected). The lane's credit count replaces the night's wall-clock booking with one ordinary slice (QUEUE.json deepseek.corrections); the build's weekly Flash dollars no longer book runs whose builder never started (heartbeat.py, 16 Dec). The same test applies to Claude runs: an infrastructure failure that is not the builder's doing is left out whichever model built.",
  "runs": [
-  {"run": "lane-20261216-0042", "jobs": ["SB2", "SB6"], "why": "the runner was held on Saltline's page read, awaiting an approval nobody could give; workers started at the round's end and ran under a minute; nothing kept", "booked": 0.04},
-  {"run": "lane-20261216-0245", "jobs": ["SC6"], "why": "the round stayed open three hours after its worker started, cause unknown; no hand-off; US$2.71 booked by wall clock with no token counts", "booked": 2.71},
-  {"run": "lane-20261216-0443", "jobs": ["SC6"], "why": "not run: Saltline's page read held", "booked": 0},
-  {"run": "lane-20261216-0642", "jobs": ["SC6"], "why": "not run: Saltline's page read held", "booked": 0},
-  {"run": "lane-20261215-2243", "jobs": ["SB2", "SB6", "SC6"], "why": "the round never ended and pushed nothing, cause unknown", "booked": 0},
-  {"run": "hb-20261215-2344-build", "step": "B1", "why": "held before its builder (keeper alive to the hard limit, no builder commit); never recorded", "booked": 0},
-  {"run": "hb-20261216-0144-build", "step": "B1", "why": "held before its builder; slice given back 16 Dec 07:32", "booked": 0},
-  {"run": "hb-20261216-0343-build", "step": "B1", "why": "held before its builder; slice given back 16 Dec 07:32", "booked": 0},
-  {"run": "hb-20261216-0542-build", "step": "B1", "why": "Saltline read held 55 minutes; no builder started; no slice counted", "booked": 0}
+  {
+   "run": "lane-20261216-0042",
+   "jobs": [
+    "SB2",
+    "SB6"
+   ],
+   "why": "the runner was held on Saltline's page read, awaiting an approval nobody could give; workers started at the round's end and ran under a minute; nothing kept",
+   "booked": 0.04
+  },
+  {
+   "run": "lane-20261216-0245",
+   "jobs": [
+    "SC6"
+   ],
+   "why": "the round stayed open three hours after its worker started, cause unknown; no hand-off; US$2.71 booked by wall clock with no token counts",
+   "booked": 2.71
+  },
+  {
+   "run": "lane-20261216-0443",
+   "jobs": [
+    "SC6"
+   ],
+   "why": "not run: Saltline's page read held",
+   "booked": 0
+  },
+  {
+   "run": "lane-20261216-0642",
+   "jobs": [
+    "SC6"
+   ],
+   "why": "not run: Saltline's page read held",
+   "booked": 0
+  },
+  {
+   "run": "lane-20261215-2243",
+   "jobs": [
+    "SB2",
+    "SB6",
+    "SC6"
+   ],
+   "why": "the round never ended and pushed nothing, cause unknown",
+   "booked": 0
+  },
+  {
+   "run": "hb-20261215-2344-build",
+   "step": "B1",
+   "why": "held before its builder (keeper alive to the hard limit, no builder commit); never recorded",
+   "booked": 0
+  },
+  {
+   "run": "hb-20261216-0144-build",
+   "step": "B1",
+   "why": "held before its builder; slice given back 16 Dec 07:32",
+   "booked": 0
+  },
+  {
+   "run": "hb-20261216-0343-build",
+   "step": "B1",
+   "why": "held before its builder; slice given back 16 Dec 07:32",
+   "booked": 0
+  },
+  {
+   "run": "hb-20261216-0542-build",
+   "step": "B1",
+   "why": "Saltline read held 55 minutes; no builder started; no slice counted",
+   "booked": 0
+  },
+  {
+   "run": "hb-20261215-1143-build",
+   "step": "C6",
+   "why": "preflight failed on the advisor's merge conflict (C5b had built C6's methods early); no builder ran",
+   "booked": 1.0
+  },
+  {
+   "run": "hb-20261215-1544-build",
+   "step": "C6",
+   "why": "a go-on session claimed C6 before his answer of 15:48 and expired; its one checkpoint touched no builder code",
+   "booked": 1.0
+  }
+ ],
+ "notes_for_the_table": [
+  "Use each attempt's attempt_builder and the session lines for who built, never a step's planned builder field (B1's reads fable though both attempts ran on Flash).",
+  "B1-O2 was amended during Flash's first attempt (b4531bb6f, flag B-183); the slice spent on it is noted beside B1.",
+  "Check 8 against F01's floor: C6 attempt 1 (Flash) failed it and was failed; LOOK-1c (Fable, then Opus) failed it at 5 of 9 views and was taken into the build with a follow-up (his A of 15 Dec 22:10, on the advisor's recommendation). The table shows both, side by side.",
+  "The night of 15 to 16 Dec is not a quiet stretch: the Opus LOOK-1 check and the advisor ran through it."
  ]
 }
