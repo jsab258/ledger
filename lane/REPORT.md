@@ -155,3 +155,54 @@ Earlier slice 4 partial evidence (padcheck 4 of 4 pass, slice4-checks.txt and pa
 - build/HANDOFF.json: slice 8 hand-off, status ready to verify, flagged_oracles keeps B4-O5 route R (B-190).
 - build/PROGRESS.md: slice 8 dated line appended.
 - lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md: slice 8.
+
+## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
+```
+ build/DECISIONS.md                          |    8 +
+ build/HANDOFF.json                          |  243 +-
+ build/PROGRESS.md                           |    8 +
+ data/labs.json                              |  207 +-
+ lane/CRITIQUE.md                            |   26 +
+ lane/HANDOFF.md                             |    9 +
+ lane/REPORT.md                              |  157 +
+ lane/STATE.json                             |  161 +
+ lane/TASKS.md                               |    7 +
+ lane/sub-B4/b1-full-base.exit               |    1 +
+ lane/sub-B4/b1-full-base.json               | 2806 ++++++++++++++
+ lane/sub-B4/b1-full-change.exit             |    1 +
+ lane/sub-B4/b1-full-change.json             | 2790 ++++++++++++++
+ lane/sub-B4/out7p1-1990.exit                |    1 +
+ lane/sub-B4/out7p1-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out7p1-1990.log                 |    6 +
+ lane/sub-B4/out7p1-20261207.exit            |    1 +
+ lane/sub-B4/out7p1-20261207.json            | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out7p1-20261207.log             |    6 +
+ lane/sub-B4/out7p2-1990.exit                |    1 +
+ lane/sub-B4/out7p2-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out7p2-1990.log                 |    6 +
+ lane/sub-B4/out7p2-20261207.exit            |    1 +
+ lane/sub-B4/out7p2-20261207.json            | 5541 ++++++++++++++++++++++++++
+ lane/sub-B4/out7p2-20261207.log             |    6 +
+ lane/sub-B4/out7p3-1990.exit                |    1 +
+ lane/sub-B4/out7p3-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out7p3-1990.log                 |    6 +
+ lane/sub-B4/out7p3-20261207.exit            |    1 +
+ lane/sub-B4/out7p3-20261207.json            | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out7p3-20261207.log             |    6 +
+ lane/sub-B4/padcheck-SB4-1990.exit          |    1 +
+ lane/sub-B4/padcheck-SB4-20261207.exit      |    1 +
+ lane/sub-B4/padcheck-SB4-base-1990.exit     |    1 +
+ lane/sub-B4/padcheck-SB4-base-20261207.exit |    1 +
+ lane/sub-B4/slice4-checks.txt               |   34 +
+ src/audio.js                                |   29 +
+ src/door.js                                 |   14 +
+ src/fightcore.js                            |  519 +++
+ src/labs.js                                 |   15 +-
+ src/main.js                                 |   22 +-
+ src/player.js                               |    5 +
+ test/drivers/lab-fight/behind.mjs           |   13 +
+ test/drivers/lab-fight/ladder.mjs           |   27 +
+ test/drivers/lab-fight/lib.mjs              |   39 +
+ test/drivers/lab-fight/one.mjs              |    5 +
+ 46 files changed, 40312 insertions(+), 130 deletions(-)
+```
