@@ -139,6 +139,14 @@ function buildRifleParts() {
   mag.box([-0.017, -0.21, -0.055], [0.017, -0.02, 0.03], { uvScale: 4.5 });
   mag.transform(m4.multiply(m4.translate(0, -0.02, 0.0), m4.multiply(m4.rotX(0.22), m4.translate(0, 0.02, -0.01))));
   parts.push({ mat: 'gun_metal', builder: mag, mag: true });
+  // gloved hands (dark tactical gloves): right hand on the grip, left under the handguard
+  box('glove', [-0.031, -0.115, 0.07], [0.031, -0.028, 0.17], 6.0);
+  box('glove', [-0.014, -0.08, 0.02], [0.012, -0.052, 0.095], 6.0);
+  box('glove', [-0.032, -0.14, 0.15], [0.036, -0.05, 0.36], 6.0, 0.18, [0, -0.1, 0.25]);
+  box('glove', [-0.036, -0.075, -0.52], [0.036, 0.01, -0.39], 6.0);
+  box('glove', [-0.042, -0.05, -0.50], [-0.024, 0.035, -0.40], 6.0);
+  box('glove', [0.024, -0.05, -0.49], [0.042, 0.02, -0.41], 6.0);
+  box('glove', [-0.06, -0.17, -0.40], [0.03, -0.05, -0.19], 6.0, 0.38, [-0.015, -0.11, -0.3]);
   // scale the whole rifle to a realistic carbine length (~0.95 m)
   const S = 0.82;
   for (const p of parts) p.builder.transform(m4.scale(S, S, S));
