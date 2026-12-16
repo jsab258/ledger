@@ -4023,6 +4023,68 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/37bb1f2c-d76a-5473-bc6e-d7df45baa135.jsonl"
    }
+  },
+  {
+   "run": "lane-20261216-1618",
+   "start": "2026-12-16T16:18:19+01:00",
+   "end": "2026-12-16T16:52:54+01:00",
+   "jobs": [
+    {
+     "id": "SB6",
+     "dollars": 0.0623,
+     "minutes": 17.2,
+     "status": "done"
+    },
+    {
+     "id": "SB2",
+     "dollars": 0.1493,
+     "minutes": 33.1,
+     "status": "continue"
+    },
+    {
+     "id": "SB4-C3",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "done",
+     "review": true,
+     "musts": 3,
+     "shadows": {
+      "claude-opus-5-5": {
+       "verdict": "PARTLY",
+       "musts": 4
+      },
+      "claude-haiku-5-5": {
+       "verdict": "PARTLY",
+       "musts": 3
+      },
+      "claude-fable-5-2": {
+       "verdict": "PARTLY",
+       "musts": 2
+      }
+     },
+     "check_of": "SB4",
+     "round": 3,
+     "verdict": "PARTLY"
+    }
+   ],
+   "api": {
+    "calls": 5,
+    "dollars": 2.0655
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 108,
+     "cache_read": 4405959,
+     "cache_write": 67056,
+     "output": 10428
+    },
+    "total": 4483551,
+    "messages": 55,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/37bb1f2c-d76a-5473-bc6e-d7df45baa135.jsonl"
+   }
   }
  ],
  "warned": [
