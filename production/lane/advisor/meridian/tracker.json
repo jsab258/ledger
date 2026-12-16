@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-16T11:31:15+01:00",
+ "updated": "2026-12-16T17:06:37+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build running. 9 of 61 steps green; 12.3 of 100 shares count while C5b's fault is open (14.0 once the look's mend lands). Now: B1's third and last try, on Opus.",
- "done": 14.0,
+ "done": 15.7,
  "parts": [
   {
    "key": "A",
@@ -425,21 +425,21 @@
    "title": "Wet streets and rain",
    "share": 1.7,
    "state": "here",
-   "who": "Fable's look pass done; Flash finishing it in the lane, then the F01 check"
+   "who": "Parked until next week's Fable run (after the 21 Dec reset), then the F01 check (his pick A, 16 Dec 17:06)"
   },
   {
    "id": "C7",
    "title": "Night and air",
    "share": 1.7,
    "state": "here",
-   "who": "Fable's look pass done; Flash finishing it in the lane, then the F01 check"
+   "who": "Parked until next week's Fable run (after the 21 Dec reset), then the F01 check (his pick A, 16 Dec 17:06)"
   },
   {
    "id": "B1",
    "title": "The Labs menu and the walking lab",
    "share": 1.7,
-   "state": "here",
-   "who": "Opus (this try)"
+   "state": "done",
+   "who": "built by Opus"
   },
   {
    "id": "B2",
@@ -795,7 +795,7 @@
   {
    "id": "labs",
    "name": "The feel labs",
-   "done": 0,
+   "done": 3,
    "total": 29
   },
   {
@@ -819,13 +819,13 @@
   {
    "id": "look",
    "name": "Look and sound",
-   "done": 23,
+   "done": 25,
    "total": 66
   },
   {
    "id": "ui",
    "name": "Interface and the Ledger",
-   "done": 9,
+   "done": 11,
    "total": 27
   },
   {
