@@ -777,10 +777,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 2,
-   "slices": 1,
-   "slices_left": 3,
+   "status": "red",
+   "attempts": 3,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 72.3,
    "need": 10,
    "builder": "fable",
@@ -4183,6 +4183,31 @@
    },
    "session_ms": "not reported",
    "note": "began B2's verification of attempt 2 (build 01c8eb506067): guards clean (the only flags are the verifier's own diag files); O1 to O4 and O7 twice on both seeds and on the second route (P and R), O2's save texts the same in three runs; O5 and O6 machine halves pass, judged halves left: the blind judge's check answered empty, and this session started B2's build slice (hb-20261216-1853-build), so it judged no picture. Static checks clean; regression A2, A3, A6 and B1 pass. In hand for the next verify: judged halves, the rest of the regression, monitors, FIT-G2's home. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-2024-verify",
+   "role": "verify",
+   "step": "B2",
+   "start": "2026-12-16T20:23+01:00",
+   "end": "2026-12-16T20:33+01:00",
+   "minutes": 9,
+   "status": "attempt failed, escalated",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 344,
+     "cache_read": 29741182,
+     "cache_write": 229934,
+     "output": 84285
+    },
+    "total": 30055745,
+    "messages": 180,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "went on from the in-hand entry of B2's attempt 2 verification. The blind judge answered this time, so the pictures were judged blind (this session had started B2's builder). First judgement: floor pass, frame 1 of both sets not the labelled corner; tests showed a set's first capture is the game's camera whatever view is set (a warm-up view did not help; swapping the first two views moved the fault with the slot), so O5 was amended with an audit line (the start frame is the game's camera). Second judgement on the amended O5: floor pass, corners right, but Frank in the left seat in 10 of 12 frames: O5 fails. I agree with it from the pictures; I had missed the seat in attempt 1 when judging myself. Failure note 9324e5db2; escalation done: build/RECOVERY/B2.md, restore commit 776dafe06, status red, attempts 3, slices_left 4. O6's judged half not reached. Fourth role of this session. Model: Claude Opus 5.5; blind judge claude-opus-5-5."
   }
  ],
  "reviews": [
@@ -4520,6 +4545,10 @@
   {
    "at": "2026-12-16T18:52+01:00",
    "what": "B2 attempt 1 failed verification, check 2: O5's judged half (the verifier judged, the blind judge answering empty): the Driving yard's cab stands in the harbour basin on the water, beside a rowing boat and buoys below the quay wall, on all ten frames, so scene readable and action matches state fail and the frames are worse than QR-CAR's floor; 'Driving yard complete' also shows before any drill. O1 to O4, O6 (the cab named in all 48 frames and simulations) and O7 passed, the second route passed. Failure note on stage-1-wip/B2 (37ac04c97)."
+  },
+  {
+   "at": "2026-12-16T20:33+01:00",
+   "what": "B2 attempt 2 failed verification, check 2: O5's judged half by the blind judge, Frank sits in the cab's left (passenger) seat while the right-hand wheel is empty, in 10 of 12 frames on both seeds; the yard on land, the bar and QR-CAR's floor now pass. Machine checks, the second route and regression A2, A3, A6 and B1 passed. Escalation done in the same session: build/RECOVERY/B2.md written, O5's start frame amended (a harness first-capture fault, audit line), the attempts' game files restored on stage-1-wip/B2 by one commit (776dafe06); status red for the third and last attempt."
   }
  ],
  "progress": [
@@ -4864,37 +4893,7 @@
    "why": "the builder's flag B-183: the fixed window (600 to 1,800 steps from launch, replay 600) assumed drills of 30 s and more, which no blueprint line sets; calibrated on 74111f68da40, O2 route pick seed 1990 passes with every reload inside its drill"
   }
  ],
- "in_hand": {
-  "step": "B2",
-  "check": "verification of attempt 2 (status ready)",
-  "by": "hb-20261216-1923-verify",
-  "at": "2026-12-16T20:23+01:00",
-  "commits": {
-   "wip": "199a5d1a6b23",
-   "build": "056f7cc5868c",
-   "up_to_date_merge_local": "not pushed; remake it: merge origin/stage-1-build into stage-1-wip/B2",
-   "dist_build": "01c8eb506067"
-  },
-  "seeds": [
-   1990,
-   20261207
-  ],
-  "done": {
-   "1_guards": "clean: read-only guard from the trusted copy, base the merge-base to origin/stage-1-wip/B2 199a5d1a6; the only three flags are the verifier's own failure-note files in build/diag/B2/ (37ac04c97, a verifier's addition, deleted at green); commit guard clean; hand-off VALID (slice, B2, attempt 2), faults empty",
-   "2_oracles_twice": "machine halves: O1, O2, O3, O4 and O7 pass twice on both seeds with the same verdicts (build 01c8eb506067); O2's save texts the same in all three runs (208d79ce5c0d9c5c, 840b1a877a654bdd, 8c062f1da1afcb90, db3789f2e995bdec); O5 and O6 pass their machine halves and fail only as judge owed (B2_LOOK_VERDICTS, B2_AX11_VERDICTS). Note: O7 and A2-O3 read production/lane/blueprint/, ue-probe/ and production/specs/, so the sparse set needs them",
-   "3_route": "pass: --route pick (P and R, mark 415); O1 to O4 and O7 pass, O5 and O6 judge owed only",
-   "static": "determinism lint 0 in 122 files; numbers lint 0 in 118; data validator 0 failures in 292 files (0 of 9,801 without src); dead rules 0 (--src src --modules the ready-made start's); cover check 0 failures",
-   "4_regression_part": "A2 O1 to O3 pass (O3 the town goldens, one-sim tests all passed); A3 O1 to O4 pass; A6 O1 to O5 pass; B1 O1 to O6 pass, all on the B2 build 01c8eb506067",
-   "6_audits_draft": "B-192 accepted: the yard moved onto an open drawn hardstanding on the map's land north-west of the Hook (data/labs.json drive_yard.yard, every number with its src), the lab's cab colliding with map.json's own plots, water, edge and street things (src/game/mapwalk.js labBlocked). B-193 accepted: an empty-goal drill no longer reads complete (src/labs.js). B-190 and B-191 as drafted before."
-  },
-  "left": [
-   "O5 and O6's judged halves, by the blind judge (blind_judge.py check answered 'no: empty answer' at 19:23) or, if it is still down, by a verify session that has read nothing naming the builder: O5 with --floor production/previews/look-quay-run-car; check above all that the cab now stands on drawn land, not water, and that the bar no longer says 'complete'. This session started B2's builder, so it judged nothing",
-   "4 regression left: A1 (O2 alone), A4, A4a, A5, C5 and C5b's machine oracles on the B2 build",
-   "5 runtime monitors over 6,000 ticks on the B2 build and the head build side by side",
-   "7 FIT-G2's home (named only in data/vehicles.json and data/police.json: confirm the cab reads its speed cap from there or record why not)",
-   "then green (merge as one commit 'B2 green', saves, frozen drivers test/drivers/lab-driving/cab.mjs, codebase map, COVERAGE-1.csv, STATE.json) or the failure note"
-  ]
- },
+ "in_hand": null,
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
