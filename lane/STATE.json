@@ -38,6 +38,24 @@
    "note": "conversation kept (17718651 bytes packed); clean room: nothing opened outside its copy",
    "session": "ce22b6ef-8802-4afb-a671-b01b44b79db1",
    "clean_room": []
+  },
+  {
+   "run": "lane-20261216-1239",
+   "slice": 3,
+   "exit": "0",
+   "minutes": 21.3,
+   "dollars": 0.4452,
+   "tokens": {
+    "fresh_input": 149156,
+    "cache_read": 75136128,
+    "cache_write": 0,
+    "output": 329033
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": "conversation kept (20239146 bytes packed); clean room: nothing opened outside its copy",
+   "session": "ce22b6ef-8802-4afb-a671-b01b44b79db1",
+   "clean_room": []
   }
  ],
  "frames_at": "lane-20261216-1239",
