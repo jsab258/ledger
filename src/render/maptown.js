@@ -17,7 +17,6 @@ import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, ca
 // is parsed when the town is built.
 import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
-import LAB_TEXT from '../../data/labs.json' with { type: 'text' };
 import { num } from '../game/data.js';
 import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
@@ -349,7 +348,6 @@ function fadeGlassByNight(mesh, glass) {
 export function buildMapTown(scene, offset, renderer) {
   const MAP = JSON.parse(MAP_TEXT);
   const ROOMS = JSON.parse(ROOMS_TEXT);
-  const YARD = JSON.parse(LAB_TEXT).drive_yard.yard;
   const root = new THREE.Group();
   root.name = 'map town';
   if (offset) root.position.set(-offset.x, 0, -offset.z);
@@ -1192,13 +1190,6 @@ export function buildMapTown(scene, offset, renderer) {
       let z = (sw ? sz / sw : 0) - 0.09;
       // within a cell of a plot the land keeps under that plot's floor, so no slope shows through a yard or a room
       for (const f of floors) if (x > f.b.x0 - near && x < f.b.x1 + near && y > f.b.y0 - near && y < f.b.y1 + near) z = Math.min(z, f.z - 0.08);
-      // B2: the Driving yard's hardstanding (data/labs.json drive_yard.yard) lies level at the street's height; the
-      // drawn land is eased down under it and back to its own height over blend_m so nothing pokes through it
-      const yd = Math.max(YARD.x0 - x, x - YARD.x1, YARD.y0 - y, y - YARD.y1);
-      if (yd < YARD.blend_m) {
-        const t = clamp(yd / YARD.blend_m, 0, 1), e = t * t * (3 - 2 * t);
-        z = YARD.under + (z - YARD.under) * e;
-      }
       return z;
     };
     const run = (a, b, before, after) => {
@@ -1221,8 +1212,6 @@ export function buildMapTown(scene, offset, renderer) {
         idx.push(a, a + 1, c, a + 1, c + 1, c);
       }
     put(G, [shape(pos, uv, idx)], M.setts, 'the land');
-    // B2: the Driving yard's open hardstanding, level asphalt at the street's own height (data/labs.json drive_yard.yard)
-    put(G, [flat(YARD.x0, YARD.y0, YARD.x1, YARD.y1, YARD.level, 2)], M.asphalt, 'the driving yard');
     landAt = (x, y) => groundAt(x, y) - 0.02; // a thing off the ways stands a touch into the land, never over it
   }
 

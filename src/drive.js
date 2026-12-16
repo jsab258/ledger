@@ -3,7 +3,6 @@
 import { G, hour } from './state.js';
 import { hyp, clamp, rnd, pick, chance, angDiff } from './util.js';
 import { blocked, ROUTES, BUS_STOPS, POSTS, whatBlocks , ROADS } from './map.js';
-import { labBlocked, LAB_POSTS } from './game/mapwalk.js';
 import { act } from './events.js';
 import { sub, tomName } from './ui.js';
 import { AT_ONCE, atOnce } from './talk_lines.js';
@@ -117,12 +116,8 @@ export function makeSpareBodies() {
   return made;
 }
 // round 6: a lamp post (the column, not a wall bracket) stands in the way of the cab
-// B2: in the Driving yard (lab.drive) the cab's world is map.json's own frame: the map's plots, water and things.
-const inLabDrive = () => !!(G.lab && G.lab.drive);
-const blockedAt = (x, z, r) => (inLabDrive() ? labBlocked(x, z, r) : blocked(x, z, r));
-const postsNow = () => (inLabDrive() ? LAB_POSTS : POSTS);
 const postAt = (x, z, r) => {
-  for (const l of postsNow()) if (hyp(x, z, l.x, l.z) < r + DRIVING.lampPostRadiusMetres) return true;
+  for (const l of POSTS) if (hyp(x, z, l.x, l.z) < r + DRIVING.lampPostRadiusMetres) return true;
   return false;
 };
 // the car, van or bus standing at this spot, if one is (round 6: split out of solidAt so a crash can name it)
@@ -143,35 +138,13 @@ function trafficAt(x, z, r, self, parkedOnly) {
   return null;
 }
 function solidAt(x, z, r, self, parkedOnly) {
-  if (blockedAt(x, z, r)) return true;
+  if (blocked(x, z, r)) return true;
   if (postAt(x, z, r)) return true;
   return !!trafficAt(x, z, r, self, parkedOnly);
 }
 // The cab Tom drives.
 // Round 6 (the gate): what the cab is doing that a save does not hold: the eased steering, a jam being timed.
 const CAB = { steer: 0, jam: 0, wedged: false, boxed: null, last: null };
-// B2: the driving yard (lab-driving). Its start seats the study's cab at the yard's place; a restore puts the cab's
-// saved state back and lets the next step go on from it (the study's state was restored whole, never seated again).
-let SKIP_SEAT = false;
-export function driveLabStart(c) {
-  CAB.steer = 0;
-  CAB.jam = 0;
-  CAB.wedged = false;
-  CAB.boxed = null;
-  CAB.last = null;
-  T.crashCool = 0;
-  QR.seat(c);
-}
-export function restoreDriveCab(car) {
-  const saved = car && car.qr;
-  CAB.steer = 0;
-  CAB.jam = 0;
-  CAB.boxed = null;
-  CAB.last = null;
-  if (saved && QR.cabRestore(saved)) SKIP_SEAT = true;
-  else QR.seat(car);
-  if (car && 'qr' in car) delete car.qr;
-}
 // for the test hook: the eased steering, whether the cab is wedged, and whether it stands clear of everything solid
 export const cabFeel = () => ({
   steerMinusOneToOne: CAB.steer,
@@ -321,8 +294,7 @@ export function stepCar(dt, inp) {
   }
   // The car is the driving study's (qr/cab.js). It is sat where the game's car stands whenever the game has moved
   // the car itself (getting in, a load, a car fetched back or worked clear).
-  if (SKIP_SEAT) { SKIP_SEAT = false; CAB.last = [c.x, c.z, c.ang, c.v]; }
-  else if (!QR.CAB.live || !CAB.last || hyp(c.x, c.z, CAB.last[0], CAB.last[1]) > N_HYP_0P02 || Math.abs(c.ang - CAB.last[2]) > N_ABS_0P001) QR.seat(c);
+  if (!QR.CAB.live || !CAB.last || hyp(c.x, c.z, CAB.last[0], CAB.last[1]) > N_HYP_0P02 || Math.abs(c.ang - CAB.last[2]) > N_ABS_0P001) QR.seat(c);
   else if (Math.abs(c.v - CAB.last[N_LAST_INDEX]) > N_ABS_1EM6) QR.setSpeed(c, c.v); // the game itself has changed its speed (a wreck rolling to rest, a test's own run-up)
   const thr = inp.y,
     hb = inp.hb,
@@ -428,7 +400,7 @@ export function stepCar(dt, inp) {
         out = Math.max(N_MAX_ARG_0, DRIVING.cabHalfWidthMetres + N_CAB_HALF_WIDTH_METRES_0P45 - Math.abs(pl));
       const px = P.x + fz * side * out,
         pz = P.z - fx * side * out;
-      if (!blockedAt(px, pz)) {
+      if (!blocked(px, pz)) {
         P.x = px;
         P.z = pz;
       }
@@ -445,7 +417,7 @@ export function stepCar(dt, inp) {
 function deepIn(c) {
   const fx = Math.sin(c.ang),
     fz = Math.cos(c.ang);
-  for (const k of AXLES) if (blockedAt(c.x + fx * k, c.z + fz * k, N_BLOCKED_ARG_2)) return true;
+  for (const k of AXLES) if (blocked(c.x + fx * k, c.z + fz * k, N_BLOCKED_ARG_2)) return true;
   return false;
 }
 export function nearCar(d = DRIVING.nearTheCabWithinMetres) {
@@ -466,7 +438,7 @@ const carDepth = (v, x, z, rad) => {
   );
 };
 export function footSolid(x, z, ox, oz, rad) {
-  for (const l of postsNow()) {
+  for (const l of POSTS) {
     const d = hyp(x, z, l.x, l.z);
     if (d < rad + DRIVING.lampPostRadiusMetres && d < hyp(ox, oz, l.x, l.z)) return true;
   }
@@ -479,8 +451,8 @@ export function footSolid(x, z, ox, oz, rad) {
 }
 // is this spot clear ground for a man: not in the map's solids, a post or a car
 export function footClear(x, z, rad) {
-  if (blockedAt(x, z, rad)) return false;
-  for (const l of postsNow()) if (hyp(x, z, l.x, l.z) < rad + DRIVING.lampPostRadiusMetres) return false;
+  if (blocked(x, z, rad)) return false;
+  for (const l of POSTS) if (hyp(x, z, l.x, l.z) < rad + DRIVING.lampPostRadiusMetres) return false;
   for (const v of S.traffic) if (v.car.g.visible && carDepth(v, x, z, rad) > 0) return false;
   return true;
 }
