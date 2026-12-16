@@ -461,17 +461,71 @@ def save_session(jid, d):
     sid = tops[-1][:-len(".jsonl")]
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
-    buf = io.BytesIO()
     import tarfile
-    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
-        tf.add(sd, arcname=os.path.basename(sd))
-    data = buf.getvalue()
-    if len(data) > 25_000_000:
+    note = ""
+    for keep_images in (None, 24, 8):  # every screenshot first; the oldest ones only if the record grows too large
+        data, thinned = pack_session(sd, keep_images)
+        if len(data) <= 25_000_000:
+            break
+    else:
         return None, "conversation too large to keep (%d bytes packed)" % len(data)
+    if thinned:
+        note = "; %d older screenshots replaced by a note" % thinned
     for k in range(0, len(data), SESSION_PART):
         open(os.path.join(out, "part-%03d" % (k // SESSION_PART)), "wb").write(data[k:k + SESSION_PART])
     open(os.path.join(out, "ID"), "w").write(sid + "\n")
-    return sid, "conversation kept (%d bytes packed)" % len(data)
+    return sid, "conversation kept (%d bytes packed%s)" % (len(data), note)
+
+
+def pack_session(sd, keep_images=None):
+    """The CLI's record packed as .tar.gz: every line without its toolUseResult (the CLI's own copy of the tool result
+    for display; what is sent to the model is in the message, tested 16 Dec 2026: the resumed request is byte for byte
+    the same). With keep_images, every screenshot but the newest keep_images becomes a short note. (bytes, thinned)."""
+    import tarfile
+    buf, thinned = io.BytesIO(), 0
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        for top, _dirs, files in os.walk(sd):
+            for f in sorted(files):
+                fp = os.path.join(top, f)
+                arc = os.path.join(os.path.basename(sd), os.path.relpath(fp, sd))
+                if not f.endswith(".jsonl"):
+                    tf.add(fp, arcname=arc)
+                    continue
+                rows = []
+                for line in open(fp, encoding="utf-8", errors="replace"):
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        rows.append(line.rstrip("\n"))  # kept as it was
+                        continue
+                    if isinstance(r, dict):
+                        r.pop("toolUseResult", None)
+                    rows.append(r)
+                if keep_images is not None:
+                    spots = []
+                    def find(o, path):
+                        if isinstance(o, dict):
+                            if o.get("type") == "image" and isinstance(o.get("source"), dict):
+                                spots.append(path)
+                            for k, v in o.items():
+                                find(v, path + [k])
+                        elif isinstance(o, list):
+                            for k, v in enumerate(o):
+                                find(v, path + [k])
+                    for n, r in enumerate(rows):
+                        if isinstance(r, dict):
+                            find(r.get("message"), [n, "message"])
+                    for path in spots[:max(0, len(spots) - keep_images)]:
+                        o = rows[path[0]]
+                        for k in path[1:-1]:
+                            o = o[k]
+                        o[path[-1]] = {"type": "text", "text": "[an earlier screenshot, left out between slices to keep the saved conversation small]"}
+                        thinned += 1
+                raw = "".join((r if isinstance(r, str) else json.dumps(r, ensure_ascii=False)) + "\n" for r in rows).encode("utf-8")
+                ti = tarfile.TarInfo(arc)
+                ti.size, ti.mtime = len(raw), int(os.path.getmtime(fp))
+                tf.addfile(ti, io.BytesIO(raw))
+    return buf.getvalue(), thinned
 
 
 def restore_session(jid, d):
@@ -1497,6 +1551,22 @@ def selftest():
         bad_id = restore_session("CR", cd)
     finally:
         os.environ["HOME"] = saved_home or ""
+    os.environ["HOME"] = os.path.join(root, "claude-home")
+    try:
+        img = {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": "QUJD" * 10}}
+        rows_i = [{"type": "user", "toolUseResult": {"big": "y" * 1000}, "message": {"role": "user", "content": [
+                  {"type": "tool_result", "tool_use_id": "t%d" % k, "content": [img]}]}} for k in range(5)]
+        open(os.path.join(proj, sid + ".jsonl"), "w").write("".join(json.dumps(r) + "\n" for r in rows_i))
+        packed, thin = pack_session(proj, 2)
+        import tarfile
+        with tarfile.open(fileobj=io.BytesIO(packed), mode="r:gz") as tf:
+            back_rows = [json.loads(l) for l in tf.extractfile(tf.getmember("-x-jobs-CR/" + sid + ".jsonl")).read().decode().splitlines()]
+        kinds = [r["message"]["content"][0]["content"][0]["type"] for r in back_rows]
+    finally:
+        os.environ["HOME"] = saved_home or ""
+    check("a kept conversation drops the CLI's display copies and, only when asked, all but the newest screenshots",
+          thin == 3 and kinds == ["text", "text", "text", "image", "image"] and not any("toolUseResult" in r for r in back_rows),
+          str(kinds) + str(thin))
     txt = start_script({"slice": {"worker_end": 47}}, [{"id": "CR", "resume_id": sid}, {"id": "N"}], now_z())
     check("a continuous job keeps its conversation in pieces under 3 MB, the next machine resumes it, the audit skips "
           "earlier slices, a bad id is refused",
