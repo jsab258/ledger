@@ -777,10 +777,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
+   "status": "building",
+   "attempts": 2,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 45.3,
    "need": 10,
    "builder": "fable",
@@ -4094,6 +4094,31 @@
    },
    "session_ms": "not reported",
    "note": "began B2's verification (attempt 1, build 4e6ad00635ae): guards clean; O1 to O4 and O7 twice on both seeds and on the second route (P 1990, R 20261207), O2's save text the same in five kept runs; O5 and O6 machine halves pass, judged halves left: the blind judge's check answered 'no: empty answer', and this session ran B2's build slice (hb-20261216-1654-build), so it knew the builder and judged no picture; a fresh session judges them. Static checks clean, door outputs valid. In hand for the next verify: judged halves, regression, monitors. Fourth role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261216-1842-verify",
+   "role": "verify",
+   "step": "B2",
+   "start": "2026-12-16T18:43+01:00",
+   "end": "2026-12-16T18:52+01:00",
+   "minutes": 9,
+   "status": "attempt failed",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 102,
+     "cache_read": 4926865,
+     "cache_write": 105874,
+     "output": 21060
+    },
+    "total": 5053901,
+    "messages": 51,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "finished B2's verification of attempt 1 from the in-hand entry (stage-1-build moved only by STATE.json, the B2 branch not at all). Judged O5 and O6 myself: blind_judge.py check answered 'no: empty answer'; nothing naming the builder was read before the verdicts were written. O5 fails: the cab stands in the harbour basin on the water on all ten keyframes, worse than QR-CAR's floor; the car itself is up to the floor. O6 passes (the cab named in all 48 frames and simulations). A note on the oracle side: in O5's and O6's fixed views the first view shows the previous camera (O5 frame 1 is the game's camera, not the front corner; O6 frames 2 and 3 alike), so the capture takes a view one frame late; to be looked at by the next verifier opening B2's check. Regression and monitors not run: check 2 already fails. Failure note pushed; attempts 2, slices_left 4, status building. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4427,6 +4452,10 @@
   {
    "at": "2026-12-16T16:53+01:00",
    "what": "review 11: two findings, one against A1 (rise.js's street greeting says \"Morning.\" at any hour: seen at 18:14 in the dusk) and one against A5 (Frank's own line in the talk log is dark blue on the grey subtitle box, about 1.9 to 1); review 4's, 6's, 8's and 10's findings against A4, A5, A4a and A1 seen again, still open"
+  },
+  {
+   "at": "2026-12-16T18:52+01:00",
+   "what": "B2 attempt 1 failed verification, check 2: O5's judged half (the verifier judged, the blind judge answering empty): the Driving yard's cab stands in the harbour basin on the water, beside a rowing boat and buoys below the quay wall, on all ten frames, so scene readable and action matches state fail and the frames are worse than QR-CAR's floor; 'Driving yard complete' also shows before any drill. O1 to O4, O6 (the cab named in all 48 frames and simulations) and O7 passed, the second route passed. Failure note on stage-1-wip/B2 (37ac04c97)."
   }
  ],
  "progress": [
@@ -4771,40 +4800,7 @@
    "why": "the builder's flag B-183: the fixed window (600 to 1,800 steps from launch, replay 600) assumed drills of 30 s and more, which no blueprint line sets; calibrated on 74111f68da40, O2 route pick seed 1990 passes with every reload inside its drill"
   }
  ],
- "in_hand": {
-  "step": "B2",
-  "check": "verification of attempt 1 (status ready)",
-  "by": "hb-20261216-1749-verify",
-  "at": "2026-12-16T18:41+01:00",
-  "commits": {
-   "wip": "e96cab186c06",
-   "build": "c313fa1a9218",
-   "merge_base": "4a24def83c6b3e19355157cf91d00df968d5115f",
-   "up_to_date_merge_local": "c3931f9c9 (not pushed; remake it: merge origin/stage-1-build into stage-1-wip/B2)",
-   "dist_build": "4e6ad00635ae"
-  },
-  "seeds": [
-   1990,
-   20261207
-  ],
-  "done": {
-   "1_guards": "clean: read-only guard from the trusted copy, base the merge-base 4a24def83 to origin/stage-1-wip/B2 e96cab186; commit guard clean; hand-off VALID (slice, B2, attempt 1), faults empty",
-   "2_oracles_twice": "O1, O2, O3, O4 and O7 pass twice on both seeds with the same verdicts (build 4e6ad00635ae, the builder's); O2's save text the same at 30, 60 and 144 fps and in both runs: 1990 380ef917dc852b58, 20261207 e78bb82744f54dff; O5 and O6 pass their machine halves (O5 a car-sized mesh at the cab's place and its keyframes; O6 12 frames, none flat or black) and fail only as judge owed (B2_LOOK_VERDICTS, B2_AX11_VERDICTS)",
-   "3_route": "pass: --route pick, P on 1990 and R on 20261207 (mark 415, save and restore ok, the same save text e78bb82744f54dff after the reload); O1 to O4 and O7 pass, O5 and O6 judge owed only",
-   "o2_five_kept": "the opening's owed five runs of O2 with every save text kept: runs 1, 2, route, 4 and 5 all end 380ef917dc852b58 (1990) and e78bb82744f54dff (20261207) at all three rates; the still runs differ as they must (0d3fb295dda8, 73886c871a0d); no divergence seen in 30 saves",
-   "static": "determinism lint 0 in 122 files; numbers lint 0 in 118; data validator 0 failures in 292 files (0 of 9,801 records without src); dead rules 0; cover check 0 failures",
-   "5_door_outputs": "valid over 872 lines of O1, O2 and O4 to O6 logs; the only two failing lines are O3 (c)'s own probe, a frames call carrying steps that the oracle sends on purpose to see it refused (o3-*.jsonl line 166), not a game output",
-   "7_homes": "1.2.1 (src/game/cars.js, src/main.js), 1.2.2 (src/cabcam.js), 4.6.1 and INV-26 (src/render/parkedcars.js), verb:drive (src/main.js) homed in src; FIT-G2 named only in data/vehicles.json and data/police.json: confirm the cab reads its speed cap from there or record why not",
-   "6_audits_draft": "B-190 accepted (the Driving yard as a lab drill at open ground x 42, z -50, the cab as G.car on the study's Vehicle at 1/120 s, the study's ChaseCam made once in src/cabcam.js, drawn by the parked cars' carBody: one car code). B-191 accepted as B-129 was (G.car.qr an optional field in save version 5, no bump, so A6's frozen oracles stay green), the clean mend carried: a verifier's amendment of A6 to read the game's own version, then a bump with a converter."
-  },
-  "left": [
-   "O5 and O6's judged halves, by the blind judge (blind_judge.py judge --sets <O5's keyframe set> --standard <a standard naming no model or builder> --floor production/previews/look-quay-run-car, which needs production/previews added to the sparse set; and O6's 12 frames for the fresh reviewer's naming of the cab), then B2_LOOK_VERDICTS and B2_AX11_VERDICTS and O5, O6 run again. blind_judge.py check answered 'no: empty answer' here; and this session ran B2's slice, so it knew the builder and judged nothing. If the judge is still down, a verify session that has read nothing naming the builder judges, as verify.md's exit 3 says.",
-   "4 regression: A1 (O2 alone), A2 to A6, C5 and C5b's machine oracles, B1 O1 to O6 on the B2 build",
-   "5 runtime monitors over 6,000 ticks on the B2 build and the head build side by side (test/builder/a4a_monitors.mjs --walk from the head copy), no kind new",
-   "6 audits as drafted; 7 FIT-G2's home",
-   "then green (merge as one commit 'B2 green', saves, frozen drivers test/drivers/lab-driving/cab.mjs, codebase map, COVERAGE-1.csv, STATE.json) or the failure note"
-  ]
- },
+ "in_hand": null,
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
