@@ -1,0 +1,5 @@
+logs: 121
+door outputs pass the contract: 241549 lines
+DETERMINISM LINT: 0 in 122 simulation files
+NUMBERS LINT: 0 numbers over the record in 0 of 118 files
+DATA VALIDATOR: 0 failures in 291 files (0 of 9856 records without src)

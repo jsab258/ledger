@@ -1,0 +1,3 @@
+GUARDED production/lane/blueprint/look/LOOK-1/HANDOFF.md: outside the builder's own paths
+READ-ONLY GUARD: 1 guarded change(s)
+exit 1
