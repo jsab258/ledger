@@ -1,183 +1,89 @@
 {
  "kind": "slice",
- "step": "B1",
- "attempt": 1,
- "slice": 3,
- "run": "hb-20261215-2047-build",
+ "step": "C6",
+ "attempt": 3,
+ "slice": 1,
+ "run": "lane-20261216-0245",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-15T21:14",
- "status": "oracle flagged",
+ "written": "2026-12-16T09:47",
+ "status": "paused",
  "what_changed": [
-  "Built the walking lab's pad button check (6.11.2 opening): data/labs.json pad_check lists the 16 standard gamepad buttons with PlayStation glyphs and names (PlayStation layout, Create/Options, D-pad arrows, L3/R3); walkingLabHTML draws the pad layout; padCheckSync in main.js lights each glyph while held and names the last press in the status line. No drill is in hand when the page opens; pad Circle (B) and Options (Start) light their glyphs instead of closing the check page; the Back button and Escape still leave (B-182).",
-  "Updated test/drivers/lab-walking/lib.mjs enterDrill to press ArrowDown once for the first drill because the walking lab page no longer focuses a drill on open; added test/builder/b1_padcheck.mjs (all 16 pad controls light their own glyph, page stays open, Pace starts by pad).",
-  "Full B1 oracle run on build 74111f68da40 (dist-b1-s4): O1 to O6 pass on both seeds 1990 and 20261207, including O2 for all five drills by keys and by route P stubbed pad (20 drill runs); O3 Reset offStart 0 and sameTrack; O4 13.947 m identical both runs both seeds; O5 note survives reload; O6 step names and door_creak_house.",
-  "Route R issue found and flagged (B-183): --route pick on seed 1990 picks route R (mark 619, replay 600, restore at 1219 ticks) but the five cue-played drills end in 799/216/76/36/48 ticks, so route R's restore never fires and O2 routeOk is false for all five though the runs are clean; O1 under --route pick seed 1990 passes and route P passes on both seeds. All slice 1 and slice 2 work remains."
+  "src/main.js hook.wet: outdoor decided per mesh by world box centre against data/map.json footprint (20 m margin), matching C6-O1's own rule; MeshPhysicalMaterial listed; every outdoor material without a patched wet row gets the default row (glass 0,1,0,0); wetLook.coat reported.",
+  "src/main.js coatStep and src/render/effects.js wetLook.coat: wet({coat}) sets Frank's coat wetness; it dries at 0.1 a game minute indoors (any room space) and wets outdoors toward the weather's wetness (C6-O7).",
+  "data/look.json look.spell_exposure raised 1.2 to 1.46 with src note, aiming at C6-O3's 0.8 shade ratio at Mickey's front (was 0.66).",
+  "build/DECISIONS.md B-186; lane/TASKS.md; lane/REPORT.md."
  ],
  "files_touched": [
-  "data/labs.json",
-  "src/labs.js",
   "src/main.js",
-  "src/index.html",
-  "test/drivers/lab-walking/lib.mjs",
-  "test/builder/b1_padcheck.mjs",
+  "src/render/effects.js",
+  "data/look.json",
   "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
+  "build/HANDOFF.json",
+  "lane/TASKS.md",
+  "lane/REPORT.md"
  ],
  "failing_oracles": [
   {
-   "oracle": "B1-O2 under --route pick, seed 1990, route R",
-   "last_error": "route R not applied complete: Pace saved at 619 and ended at 799 ticks, Turns 216, Tight rooms 76, Doors 36, Camera re-centre 48; none reached the restore at mark+replay 1219 ticks, so applied().complete is false and routeOk fails for all five (B-183)"
+   "oracle": "C6-O1 every lit outdoor material has a wet row",
+   "last_error": "not rerun to completion this slice; LOOK-1 read 33 rowless materials and 131 outdoor disagreements"
+  },
+  {
+   "oracle": "C6-O3 bright-spell shade",
+   "last_error": "not rerun; LOOK-1 read Mickey's front 0.66 against 0.8"
+  },
+  {
+   "oracle": "C6-O7 coat dries indoors",
+   "last_error": "not rerun; no coat wetness before this slice"
   }
  ],
  "open_items": {
   "not_designed": [
-   "The other four labs (Driving yard, Fight ring, Stealth yard, Gun range) are shown as not built yet; their drills are later steps (B2 to B8).",
-   "A player can leave a drill only by Escape then Leave the lab; there is no in-drill menu for choosing another drill yet.",
-   "The pad button check draws the 16 standard gamepad buttons the verb book reads; stick deflection and any PS/touchpad buttons beyond the 16 standard positions are not drawn.",
-   "Labs are hidden from the friends' build and release only by a placeholder constant LAB_VISIBLE; the build flag is B9's (oracle README says B9's)."
+   "The five views found worse than F01's floor (landing grey/bright/rain, Mickey's front grey/bright) have not yet been worked or framed."
   ],
   "cannots": [
    {
-    "what": "The mouse cannot be wired through the door (door.press accepts only keyboard and pad).",
-    "workaround_tried": "Turns and Camera re-centre drivers use keys/stick; mouse look itself works in player.js mousemove."
-   },
-   {
-    "what": "Seeded source chance and the town's clock are not advanced in a lab drill.",
-    "workaround_tried": "The lab fixes its start (hour, weather, wetness, place) and freezes the town step so Reset gives the same start; a later slice may run simStep in labs if the test allows."
-   },
-   {
-    "what": "In the headless software renderer a synchronous picture draw can hold the page's thread for 0.3 to 8 s, so a short sound made in the same task plays out before the harness's 20 ms mix() sampler can read it.",
-    "workaround_tried": "Deferred stepped-clock sound making to the next task, set lastDrawEnd after look draws, and gave step and door synthesisers a quiet tail (tail_share) holding them above mix()'s -60 dB floor for their 1 s duration; O1 to O6 passed on both seeds in this slice's full run."
-   },
-   {
-    "what": "A real DualSense could not be plugged in in the cloud, so its Chrome and Edge standard-layout reporting was not seen on hardware.",
-    "workaround_tried": "test/builder/b1_padcheck.mjs drives all 16 stubbed pad controls through the door on the walking lab page and reads each glyph's lit class, aria-pressed and status text; the page itself remains for his DualSense check (6.6 H)."
-   },
-   {
-    "what": "Under test/oracles/B1/run.mjs --route pick on seed 1990, route R (B1-O2) cannot complete on any of the five drills: it saves at mark 619 and restores at mark+replay 1219 ticks from launch, while cue-played drills finish in 799/216/76/36/48 ticks (B-183, oracle flagged).",
-    "workaround_tried": "Verified all five drills whole by keys and by route P pad on both seeds (O2 pass, 20 runs) and under --route pick seed 1990 O1 passes while P runs pass; drivers may not pad ticks after the done panel (navigate by cues, return once complete) and stretching Doors 0.6 s, Recentre 0.8 s, Rooms 1.3 s and Turns 3.6 s past 20 s would be padding and a chore."
+    "what": "Oracle runs on the software renderer take longer than this slice allowed after reading the brief.",
+    "workaround_tried": "Built the game and started C6-O1; it did not finish in the slice."
    }
   ],
   "number_sources": [
    {
-    "row": "data/labs.json settings wetness_surface_at 0.55",
-    "source": "sounds.json footsteps.wet_rule smoothstep 0.55 to 0.90; builder's first value"
-   },
-   {
-    "row": "data/labs.json settings slow_below_mps 1.2, run_above_mps 2.5",
-    "source": "between 1.1.1 slow walk 0.9, walk 1.6 and run 5.5; builder's first values"
-   },
-   {
-    "row": "data/labs.json reset KeyR / PadY",
-    "source": "builder's first value (6.11.1 one key and one pad press; no verb-book row)"
-   },
-   {
-    "row": "data/labs.json drills starts (places, 04:00, dry), Pace wet strip x0 34.5 to 50.0 and goal seconds 1.8 / 1.2 / 1.0 / 2.0, other drills' goals (turn 1.0 rad, enter, inside_walk 0.5 s, camera away 0.4 / 0.02 rad)",
-    "source": "builder's first values"
-   },
-   {
-    "row": "rules.pad.lightTouchBelow 0.5",
-    "source": "1.1.1 a light stick touch walks slowly; builder's first value"
-   },
-   {
-    "row": "labs.json step_sound duration_s 1.0, loudness_times 0.55, min_loudness 0.22, tail_share 0.16; door_sound duration_s 1.0, gain 0.35, burst_gain 0.14, tail_share 0.18",
-    "source": "5.5.1 loudness reach/10 and 5.5.2; builder's first values for the synthesiser shapes and quiet tails so mix() samples them above its floor on the stepped clock"
-   },
-   {
-    "row": "data/labs.json pad_check buttons indices 0 to 15, glyphs and names (Cross, Circle, Square, Triangle, L1, R1, L2, R2, Create, Options, L3, R3, D-pad up/down/left/right)",
-    "source": "6.11.2 opening and 6.6 PS5 pad in the browser read through the standard gamepad layout; pad names from data/verbs.json (View as Create, Menu as Options); builder's first value for the other labels and their order"
+    "row": "look.spell_exposure",
+    "source": "builder's first value: previous 1.2 times 0.8/0.66 from C6-O3's measured ratio"
    }
   ],
-  "proxies": [
-   "Lab drills stand on the town map at quiet spots rather than in built lab rooms (B-175).",
-   "Lab sound shapes are synthesised in audio.js with the labs.json step_sound/door_sound rows rather than the cloud-week sound files (5.5.1 prep lists 97 files not in this copy).",
-   "The pad button check draws PlayStation glyphs as Unicode symbols and text labels (✕ ○ □ △, L1..R2, CREATE/OPTIONS, L3/R3, D-pad arrows) in the panel's system faces rather than an imported controller drawing; no art fetched."
-  ],
-  "player_moments": [
-   "The drill bar sits at the top of the screen and cannot be dismissed; a player in Pace is told each step in words (hold Z and W; hold W; run on the wet; turn right, press H, walk on).",
-   "Pace's last cue walks across the quay road (about 9 m of tarmac at 1.6 m/s) before reaching the quay cobbles, which is a long silent-looking stretch of the drill.",
-   "The lab starts at 04:00 so the street is dark and quiet; a player would see a night street unless the drill data's hour is changed.",
-   "On the walking lab page the pad button check takes the top of the panel, so at 1280 by 720 the five drill buttons sit below the fold and need PageDown/arrow scroll or the mouse wheel; no drill is focused until the D-pad or arrows move focus, so pressing Cross while testing the pad does not start a drill.",
-   "While the walking lab check page is open, pad Circle (B) and Options (Start) only light their glyphs and do not close the page; a pad-only player leaves with the Back button (D-pad and Cross) or the Escape key."
-  ]
+  "proxies": [],
+  "player_moments": []
  },
- "owed_art": [],
- "decision_lines": [
-  "B-175",
-  "B-176",
-  "B-177",
-  "B-178",
-  "B-179",
-  "B-180",
-  "B-181",
-  "B-182",
-  "B-183"
- ],
- "flagged_oracles": [
-  {
-   "oracle": "B1-O2 under --route pick seed 1990 (route R)",
-   "decision_line": "B-183"
-  }
- ],
- "minutes": 30,
- "faults": [],
- "next_action": "Verifier ruling on B-183: B1-O2 under --route pick seed 1990 picks route R whose mark+replay (619+600 = 1219 ticks) lies after all five cue-played drills end (799/216/76/36/48 ticks), though every B1 oracle passes on both seeds on build 74111f68da40 and route P passes all drills; amend the route R mark window or pick route P for B1. If a slice 4 is run after the ruling: no B1 game work is known left except any drill depth the verifier asks for; build-flag hiding of labs from friends/release is B9's; watch sound-sampling timing on slower machines.",
  "working_note": {
   "built": [
-   "Slice 3 of attempt 1 of B1 by DeepSeek V4.1 Flash. Pad button check (6.11.2 opening) on the walking lab page: data/labs.json pad_check lists 16 standard gamepad buttons with PlayStation glyphs; walkingLabHTML draws the layout; padCheckSync lights each held glyph and names the last press; no drill focused on open; pad Circle/Options light instead of closing; Back/Escape leave (B-182).",
-   "Full B1 oracle O1 to O6 passes both seeds on build 74111f68da40 (dist-b1-s4): O2 all five drills keys and route P pad both seeds, O3 offStart 0 sameTrack, O4 13.947 m identical, O5 note survives, O6 steps and door_creak_house.",
-   "Route R under --route pick seed 1990 fails O2 because mark 619 + replay 600 = 1219 ticks is past every cue-played drill end (799/216/76/36/48 ticks); flagged B-183, oracle flagged.",
-   "All slice 1 and slice 2 work remains: Labs menu, five drills, Reset, pause page with feel rows and notes, step.<surface>.<gait> and door sound names, stepped-clock sound timing."
+   "wet() outdoor flag now matches C6-O1's per-mesh footprint rule; unpatched outdoor materials get the default wet row; MeshPhysicalMaterial listed.",
+   "Coat wetness state and drying (0.1 a game minute indoors) wired through wet({coat}) and wet().coat.",
+   "look.spell_exposure raised to 1.46 to lift the bright spell's shaded luminance."
   ],
   "next": [
-   "Verifier ruling on B-183 (route R mark window vs short lab drills); all B1 oracles pass on both seeds without --route, and route P passes all drills on both seeds.",
-   "If a slice 4 follows: no known B1 game work other than any drill depth the verifier asks; build-flag hiding of labs is B9's.",
-   "Watch sound-sampling timing on slower machines; tail/deferral values are builder's first values in data/labs.json step_sound and door_sound."
+   "Run C6-O1, C6-O3, C6-O7 on both seeds against the built dist; adjust look.spell_exposure (or look.spell_sky_light_share) from measured O3 ratios and check C5b-O6 glare and C5b-O1 still pass.",
+   "Check whether the old rooms' floor/ceiling/screen and harbour now pass O1 or need real wet rows; check indoor materials still report wetness 0 for O7.",
+   "Work the five views beside F01's frames and take the frames under test/builder/SC6/; run O2, O4, O5, O6 and the earlier C5/C5b tests touched."
   ],
   "files": [
-   "data/labs.json: labs, drills, feel rows, Pace wet strip/goals, step_sound/door_sound tails, pad_check buttons",
-   "src/labs.js: surfaceAt/gaitAt/footstepName/doorSoundId; padCheckHTML; labsMenuHTML/walkingLabHTML/drillPauseHTML/labBarHTML; newLabRun/labStep/labCue",
-   "src/main.js: padCheckSync in padStep; walking lab pad Circle/Options guard; lab state/pages/keys/reset; stepped sound hooks",
-   "src/index.html: pad check grid layout and lit styles",
-   "src/audio.js: makeHeldSounds(defer), runMakes, env tail option, step/door synthesisers",
-   "test/drivers/lab-walking/lib.mjs: enterDrill ArrowDown for first drill; RESET, settle 350 ms, rest 90 ms",
-   "test/drivers/lab-walking/*.mjs: five drill drivers pace/turns/rooms/doors/recentre",
-   "test/builder/b1_padcheck.mjs: builder check of all 16 pad glyphs, page stays open, Pace starts by pad",
-   "build/DECISIONS.md: B-180 to B-183 (B-183 flagged impossible for route R mark window)"
+   "src/main.js: hook.wet outdoor/rows/coat, coatStep",
+   "src/render/effects.js: wetLook coat fields",
+   "data/look.json: look.spell_exposure 1.46",
+   "build/DECISIONS.md: B-186"
   ],
   "tests_ran": [
    {
-    "test": "node build.mjs --out /home/claude/dist-b1-s4",
-    "result": "built ledger.js 8138 KB build 74111f68da40"
+    "test": "python3 harness/data_validator.py --data data",
+    "result": "0 failures in 292 files"
    },
    {
-    "test": "python3 harness/data_validator.py --data data --max 100",
-    "result": "0 failures in 292 files (0 of 9800 records without src)"
+    "test": "node build.mjs --out /home/claude/dist-SC6",
+    "result": "built, build fd2ce7c37955"
    },
    {
-    "test": "node harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules",
-    "result": "0 in 122 simulation files"
-   },
-   {
-    "test": "node harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules --max 100",
-    "result": "0 numbers over the record in 0 of 118 files"
-   },
-   {
-    "test": "node --check src/labs.js src/main.js test/drivers/lab-walking/lib.mjs",
-    "result": "syntax ok"
-   },
-   {
-    "test": "node test/builder/b1_padcheck.mjs /home/claude/dist-b1-s4",
-    "result": "all passed: 16 glyphs light and dim, page stays open, status names each, Pace starts by pad, no page error"
-   },
-   {
-    "test": "node test/oracles/B1/run.mjs /home/claude/dist-b1-s4 --out ... (full, both seeds)",
-    "result": "exit 0: O1 O2 O3 O4 O5 O6 pass both seeds; O2 20 drill runs (keys + route P pad) pass; O3 offStart 0 sameTrack true; O4 13.947 m; O5 reload matches; O6 steps + door_creak_house"
-   },
-   {
-    "test": "node test/oracles/B1/run.mjs /home/claude/dist-b1-s4 --seed 1990 --route pick --only O1,O2",
-    "result": "exit 1: O1 pass; O2 route R fails all 5 key runs because route restore at 1219 ticks never reached (799/216/76/36/48); route P runs all pass; B-183 flagged"
+    "test": "C6-O1 both seeds",
+    "result": "started, did not finish in the slice"
    }
   ]
  }
