@@ -388,6 +388,8 @@ function grabKey(c) {
 function startChoke(c) {
   const now = F.clock, f = c.f, m = c.m;
   emit('input', { actor: 'player', action: 'choke' }, now);
+  emit('hit_start', { actor: 'player', action: 'choke', weapon: 'hands' }, now);
+  snd('blow_whoosh');
   f.choking = true;
   f.state = 'choke';
   c.cue = 'Choking him.';

@@ -369,15 +369,17 @@ export function rowSound(id, loud) {
   if (!A.ctx) return true;
   const rec = row.recipe;
   if (!rec || !Array.isArray(rec.layers)) return true;
+  const fl = LAB.fight_lab || {};
+  const hold = fl.sound_hold_s || 0, tail = fl.sound_tail_share || 0;
   for (const l of rec.layers) {
     const at = l.start_s || 0;
     const a = l.attack_s || 0.001;
-    const d = l.decay_s || 0.1;
+    const d = Math.max(l.decay_s || 0.1, hold);
     const vol = Math.pow(10, (l.gain_db || -12) / 20);
     if (l.layer === 'osc') {
-      tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, d, vol, { at, a, bus: world, ledger: id });
+      tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, d, vol, { at, a, tail, bus: world, ledger: id });
     } else if (l.layer === 'noise') {
-      burst(l.freq_hz || 1200, l.q || 1, d, vol, { at, a, bus: world, type: l.filter || 'bandpass', ledger: id });
+      burst(l.freq_hz || 1200, l.q || 1, d, vol, { at, a, tail, bus: world, type: l.filter || 'bandpass', ledger: id });
     }
   }
   return true;

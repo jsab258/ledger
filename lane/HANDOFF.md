@@ -1,0 +1,3 @@
+status: continue
+
+Slice 1 of B4: the fight core and the Fight ring lab built, tested on seed 1990. O1, O2, O3, O5 pass seed 1990; O4 passed seed 1990 standalone earlier; O6 failed seed 1990 on build 1d36ddfa465f (one scene missed 2 impacts, 3 pain cries and 1 fall; choke run had no event in fineT) and is patched in build b6e81eae34f1 (sound hold 1.0 s with tail 0.12; choke start emits hit_start and whoosh) but not rerun. Next slice: rerun O6 both seeds, run seed 20261207 for O1-O6, rerun O1 twice and O4 both seeds, route P and route R. Files that matter: src/fightcore.js, src/audio.js, src/door.js, src/player.js, src/main.js, src/labs.js, data/labs.json, test/drivers/lab-fight/.
