@@ -207,3 +207,38 @@ export function setSpeed(c, speed) {
   }
   v.speed = speed;
 }
+
+// A whole copy of the study car's state and LEDGER's cab keys, for a save made mid-drive (route R): the drive
+// after a restore is the drive without one. Only plain numbers and arrays; never the tuning or the world.
+function cloneVal(v) {
+  if (v == null || typeof v !== 'object') return v;
+  if (ArrayBuffer.isView(v)) return Array.from(v);
+  if (Array.isArray(v)) return v.map(cloneVal);
+  const o = {};
+  for (const k of Object.keys(v)) o[k] = cloneVal(v[k]);
+  return o;
+}
+function assignVal(d, v) {
+  if (v == null || typeof v !== 'object') return v;
+  if (ArrayBuffer.isView(d)) { for (let i = 0; i < v.length; i++) d[i] = v[i]; return d; }
+  if (Array.isArray(v)) { if (!Array.isArray(d) || d.length !== v.length) return cloneVal(v); for (let i = 0; i < v.length; i++) d[i] = typeof v[i] === 'object' && v[i] !== null ? assignVal(d[i], v[i]) : v[i]; return d; }
+  for (const k of Object.keys(v)) { const cur = d && typeof d === 'object' ? d[k] : undefined; d[k] = typeof v[k] === 'object' && v[k] !== null && cur !== undefined ? assignVal(cur, v[k]) : cloneVal(v[k]); }
+  return d;
+}
+export function snapVeh() {
+  const v = CAB.veh, veh = {};
+  for (const k of Object.keys(v)) {
+    if (k === 'p' || k === 'g' || k === 'd') continue;
+    veh[k] = cloneVal(v[k]);
+  }
+  return { veh, k: cloneVal(CAB.k), acc: CAB.acc, revT: CAB.revT, touch: CAB.touch, crushV: CAB.crushV, live: CAB.live };
+}
+export function restoreVeh(s) {
+  if (!s || !s.veh) return false;
+  const v = CAB.veh;
+  for (const k of Object.keys(s.veh)) if (k in v && k !== 'p' && k !== 'g' && k !== 'd') v[k] = assignVal(v[k], s.veh[k]);
+  CAB.k = Object.assign(CAB.k, cloneVal(s.k || {}));
+  CAB.acc = s.acc; CAB.revT = s.revT; CAB.touch = s.touch; CAB.crushV = s.crushV; CAB.live = !!s.live;
+  v.updateAxes();
+  return true;
+}

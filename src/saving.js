@@ -8,6 +8,7 @@ import { packPeople, unsavable } from './people_save.js';
 import { hasClock, clockState, seedNow } from './game/time.js';
 import { contentVersions } from './game/spine.js';
 import { districtStates } from './game/mapwalk.js';
+import { snapVeh, restoreVeh } from './qr/cab.js';
 import TUNE from '../data/tune.json' with { type: 'json' };
 import FARES from '../data/fares.json' with { type: 'json' };
 import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
@@ -59,6 +60,7 @@ export function serialize() {
   if (G.hooks.beforeSave) G.hooks.beforeSave(); // the real town goes into the save as it stands now (game/town.js)
   const o = {};
   for (const k of KEYS) o[k] = G[k];
+  if (G.car) o.car = Object.assign({}, G.car, { vehSnap: G.paused || G.story.phase === 'title' ? null : snapVeh() });
   o.minds = {};
   for (const id in G.minds) {
     const m = G.minds[id];
@@ -112,7 +114,10 @@ export function restore(json) {
   if (o.measures === undefined) G.measures = null; // an older save: the measures start from here
   G.ev = {};
   for (const E of G.events) G.ev[E.id] = E;
-  G.tom.inCar = false;
+  // the driving yard keeps Frank at the wheel across a save and restore (B2 route R); elsewhere a load puts him out
+  const yardSave = !!(G.lab && G.lab.yard && o.car && o.car.vehSnap);
+  if (yardSave && G.car) restoreVeh(o.car.vehSnap);
+  G.tom.inCar = yardSave ? !!G.tom.inCar : false;
   G.tom.armed = false;
   setPaused(false, 'a saved week was loaded');
   G.fast = 1;

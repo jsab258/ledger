@@ -58,6 +58,16 @@
   ],
   "src": "6.11.2 opening: the walking lab opens with the pad's button check, each button pressed lights its PlayStation glyph; 6.6 PS5 pad in the browser, read through the browser's standard gamepad layout; data/verbs.json pad names (A Cross, B Circle, X Square, Y Triangle, LB L1, RB R1, LT L2, RT R2, View Create, Menu Options); builder's first value for the other labels and their order"
  },
+ "yard": {
+  "x": -800,
+  "z": -800,
+  "ang": 0,
+  "hour": 10,
+  "kind": "dry",
+  "clear_ahead_m": 120,
+  "clear_side_m": 80,
+  "src": "B2 oracle debts: open, level road at height 0 with at least 80 m clear ahead and 40 m each side; builder's first values for the place and its clearances"
+ },
  "labs": [
   {
    "id": "LAB-WALK",
@@ -68,8 +78,8 @@
   {
    "id": "LAB-DRIVE",
    "name": "Driving yard",
-   "built": false,
-   "src": "6.11.1"
+   "built": true,
+   "src": "6.11.1; B2 the cab"
   },
   {
    "id": "LAB-FIGHT",

@@ -1,7 +1,9 @@
 // Puts the simulation on screen: one figure per person, Tom's two coats, the cabs, ground markers, speech bubbles.
-import { THREE, OLD } from './core.js';
+import { THREE, OLD, lit } from './core.js';
 import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
+import { buildStudyCab } from './carmodel.js';
+import { YARD } from '../yard.js';
 import { setBlobs } from './effects.js';
 import { rooms } from './rooms.js';
 import { town } from './town.js';
@@ -58,6 +60,19 @@ export function buildActors(scene) {
   } // everyone is dressed before the curtain goes up, so nobody hitches into view
   S.cab = buildCar('saloon', '#1d2a5c', { cab: true, beams: true });
   scene.add(S.cab.g);
+  // B2: the cab drawn as the driving study's own car (QR-CAR's floor), shown in the Driving yard; and the yard's
+  // own open level ground at height 0, far from the town.
+  S.studyCab = buildStudyCab();
+  S.studyCab.group.visible = false;
+  scene.add(S.studyCab.group);
+  const yg = new THREE.Mesh(
+    new THREE.PlaneGeometry(320, 320).rotateX(-Math.PI / 2),
+    lit(new THREE.MeshStandardMaterial({ color: new THREE.Color('#46494b'), roughness: 0.88, metalness: 0 }), { ground: true }),
+  );
+  yg.position.set(YARD.x, 0, -YARD.z - OLD.z);
+  yg.visible = false;
+  scene.add(yg);
+  S.yardGround = yg;
   // a head and shoulders at the glass for everyone who has a window on the street: this is how a window watcher shows now
   S.busts = {};
   for (const P of G.named) {
@@ -320,12 +335,25 @@ export function syncActors(dt, camera) {
     n = nightF();
   setCarEnv(1 - n);
   LOD.far = G.settings.quality === 'low' ? 11 : G.settings.quality === 'medium' ? 20 : 28;
-  S.cab.g.position.set(c.x, 0, c.z);
-  S.cab.g.rotation.y = c.ang;
-  S.cab.g.visible = t.space === 'street' || t.inCar;
-  for (const w of S.cab.wheels) w.rotation.x += (c.v * dt) / 0.3;
-  carLights(S.cab, t.inCar ? n > 0.25 : false, t.inCar && c.braking);
-  blobs.push([c.x, 0, c.z, 2.6, 5, c.ang]);
+  const yardOn = !!(G.lab && G.lab.yard);
+  if (S.yardGround) S.yardGround.visible = yardOn;
+  if (yardOn) {
+    S.cab.g.visible = false;
+    const sg = S.studyCab.group;
+    sg.visible = true;
+    sg.position.set(c.x, 0, -c.z - OLD.z);
+    sg.rotation.y = Math.PI - c.ang;
+    for (const w of S.studyCab.wheels) w.sp.rotation.x += (c.v * dt) / 0.283;
+    blobs.push([c.x, 0, -c.z - OLD.z, 2.4, 4.6, Math.PI - c.ang]);
+  } else {
+    if (S.studyCab) S.studyCab.group.visible = false;
+    S.cab.g.position.set(c.x, 0, c.z);
+    S.cab.g.rotation.y = c.ang;
+    S.cab.g.visible = t.space === 'street' || t.inCar;
+    for (const w of S.cab.wheels) w.rotation.x += (c.v * dt) / 0.3;
+    carLights(S.cab, t.inCar ? n > 0.25 : false, t.inCar && c.braking);
+    blobs.push([c.x, 0, c.z, 2.6, 5, c.ang]);
+  }
   const kev = G.people.kevin,
     ter = G.people.terry,
     h = hour();

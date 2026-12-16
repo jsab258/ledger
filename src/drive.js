@@ -145,6 +145,13 @@ function solidAt(x, z, r, self, parkedOnly) {
 // The cab Tom drives.
 // Round 6 (the gate): what the cab is doing that a save does not hold: the eased steering, a jam being timed.
 const CAB = { steer: 0, jam: 0, wedged: false, boxed: null, last: null };
+let YARD = false; // the driving yard lab: open level ground, away from the town's walls and map edge
+export function setYard(on) { YARD = !!on; }
+// after a restore of the study car's whole state: the cab's own last pose is the loaded one, nothing is reseated
+export function afterLoad() {
+  CAB.steer = -QR.CAB.k.steer; CAB.jam = 0; CAB.wedged = false; CAB.boxed = null;
+  CAB.last = [G.car.x, G.car.z, G.car.ang, G.car.v];
+}
 // for the test hook: the eased steering, whether the cab is wedged, and whether it stands clear of everything solid
 export const cabFeel = () => ({
   steerMinusOneToOne: CAB.steer,
@@ -310,7 +317,7 @@ export function stepCar(dt, inp) {
   QR.stepCab(dt, dead ? { kx: inp.kx, x: inp.x, y: -N_Y, hb: false } : inp, dead ? 0 : 1 - c.dmg * DRIVING.damageSlowsByShare, near);
   QR.read(c);
   // never inside the town: water, the edge of the map, anything the solver did not hold (a rare deep overlap)
-  if (deepIn(c)) {
+  if (!YARD && deepIn(c)) {
     c.x = x0;
     c.z = z0;
     c.ang = a0;

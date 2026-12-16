@@ -109,7 +109,11 @@ import {
   cabFeel,
   footClear,
   streetThings,
+  setYard,
+  afterLoad,
 } from './drive.js';
+import * as QR from './qr/cab.js';
+import { YARD, yardReset, yardStep } from './yard.js';
 import { step as fightStep, F, block as fightBlock } from './fight.js';
 import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
@@ -268,6 +272,7 @@ async function boot() {
       panel(labsMenuHTML(), 'labs');
     },
     labwalk: () => panel(walkingLabHTML(), 'labs'),
+    labdrive: () => startDrivingYard(),
     labwalkback: () => panel(labsMenuHTML(), 'labs'),
     labstart: (arg) => startLabDrill(arg),
     labresume: () => closePanel(),
@@ -1139,8 +1144,44 @@ function startLabDrill(id) {
   gameLoaded();
   placeLabStart(drill);
 }
+// B2: the Driving yard opens on the cab, the game's one cab (LEDGER.G.car), on open level ground at the yard's
+// start; the study's ChaseCam follows it and keys W A S D and the pad drive it (verb:drive).
+function startDrivingYard() {
+  initAudio();
+  titleMenu([], false);
+  if (ui.modal) closePanel();
+  clearTraffic();
+  newWeek();
+  gameLoaded();
+  setYard(true);
+  G.story.phase = 'play';
+  G.t = YARD.hour * 60;
+  clock().set(tickOfMinute(G.t));
+  Object.assign(G.weather, { kind: YARD.kind || 'dry', rain: 0, mist: 0, wet: 0, next: 1e9, bright: false, brightUntil: null, brightFrom: null });
+  placeAll();
+  const t = G.tom;
+  t.space = 'street'; t.inCar = true; t.v = 0; t.run = false; t.slow = false;
+  t.carry = null; t.hurt = 0; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
+  Object.assign(G.car, { x: YARD.x, z: YARD.z, ang: YARD.ang, v: 0, dmg: 0, braking: false });
+  t.x = G.car.x; t.z = G.car.z; t.ang = G.car.ang; t.y = 0;
+  G.played = 0;
+  restoreHands(null);
+  QR.seat(G.car);
+  afterLoad();
+  yardReset();
+  for (const k in keys) keys[k] = false;
+  pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0; pad.run = false;
+  setPaused(false, 'the Driving yard');
+  ui.shot = false; ui.inScene = false; ui.sceneEndedAt = null;
+  if (rooms.lockDoor) rooms.lockDoor.visible = false;
+  show('hud', true); show('touch', G.settings.touch); show('title', false);
+  lab = { yard: true, drill: LAB.labs.find((l) => l.id === 'LAB-DRIVE'), goals: [], goalIndex: 0, done: false, prevAng: YARD.ang, runs: 0 };
+  G.lab = lab;
+  labDraw();
+}
 function resetLabDrill() {
   if (!lab || !lab.drill) return false;
+  if (lab.yard) { startDrivingYard(); return true; }
   const drill = lab.drill;
   newWeek();
   gameLoaded();
@@ -1512,6 +1553,13 @@ function ferryShotStep(dt) {
 function loadWeek(json, phase, ownSeed = false) {
   const got = restore(json);
   if (!got) return false;
+  if (G.lab && G.lab.yard) {
+    // B2 route R: the save carried the study car whole and Frank is at the wheel; keep the cab's last pose the loaded one
+    setYard(true);
+    afterLoad();
+    yardReset();
+    lab = G.lab;
+  }
   // whatever was running on the world this load replaces is dropped: a talk in hand, a written scene and its
   // line, the game's own timers, any box left open (before this the scene's box stayed up after a load and
   // its code went on, on the loaded world); then the lines on the page go back as the save held them (B-025)
@@ -1779,6 +1827,7 @@ function sizeTo(w, h) {
 function freshTitle() {
   lab = null;
   G.lab = null;
+  setYard(false);
   if (labEl) labEl.style.display = 'none';
   // whatever ran on the page before this world is dropped, as a load drops it, and no line said before it is
   // remembered: the launch's world starts the same whatever the title did while it waited (B-025)
@@ -1839,6 +1888,19 @@ function logic(dt) {
     lap(P_PEOPLE);
     stepTraffic(dt);
     lap(P_TRAFFIC);
+    return;
+  }
+  // The Driving yard lab (B2): the cab's own step through the game's stepPlayer (keys and pad), the study's
+  // ChaseCam as its camera. Outside the story and the town's clock.
+  if (lab && lab.yard) {
+    if (!G.paused) {
+      G.played += dt;
+      stepPlayer(dt);
+      yardStep(camera, dt);
+      labDraw();
+    } else dialogTick(dt);
+    lap(P_PAGE);
+    lap(P_CAMERA);
     return;
   }
   // A lab drill (6.11.1, 6.11.2): outside the story and the town's clock; the game's own step, prompts, camera and sounds run.

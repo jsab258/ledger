@@ -64,6 +64,8 @@ export const doorSoundId = () => LAB.door_sounds.house_open;
 export function labsMenuHTML() {
   const rows = LAB.labs.map((l, i) => l.id === 'LAB-WALK'
     ? `<button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>`
+    : l.id === 'LAB-DRIVE'
+    ? `<button class="btn" data-act="labdrive"${l.built ? '' : ' data-todo="1"'}>${esc(l.name)}${l.built ? '' : ' (not built yet)'}</button>`
     : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
   return `<div data-door="panel"><h1 data-door="title">Labs</h1><p>Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
 }
