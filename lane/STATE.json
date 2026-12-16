@@ -95,6 +95,22 @@
    "window": "off-peak",
    "status": "continue",
    "note": ""
+  },
+  {
+   "run": "lane-20261216-1209",
+   "slice": 6,
+   "exit": "0",
+   "minutes": 25.3,
+   "dollars": 0.1542,
+   "tokens": {
+    "fresh_input": 173952,
+    "cache_read": 22377472,
+    "cache_write": 0,
+    "output": 101675
+   },
+   "window": "off-peak",
+   "status": "set aside",
+   "note": "out of slices (6)"
   }
  ],
  "minutes": 154.0,
