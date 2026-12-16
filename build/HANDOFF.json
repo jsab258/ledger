@@ -5,31 +5,39 @@
  "slice": 4,
  "run": "lane-SB4",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-16T13:55",
+ "written": "2026-12-16T15:38",
  "status": "paused",
  "what_changed": [
-  "Slice 6 note: schema caps slice at 4, so the slice field stays 4; this is slice 6 of the job. No game or data change: source rebuilt to build 6dfeca7fa284 (same id as slice 5).",
-  "Fresh full B4 suite run 1 on build 6dfeca7fa284: seed 1990 O1 to O6 all PASS (exit 0); seed 20261207 O1 to O5 PASS, O6 FAIL by two sound onsets (one pain_cry in the one scene, one blow_whoosh in the choke scene), exit 1. Outputs lane/sub-B4/out6p1-1990.json and out6p1-20261207.json.",
-  "O6-only second passes on the same build, both seeds: FAIL on the one scene pain_cry only (seed 1990 pain 1; seed 20261207 pain 2); behind fist and choke PASS both seeds. Outputs lane/sub-B4/out6p2-O6-1990.json and out6p2-O6-20261207.json.",
-  "Full-suite second passes on both seeds and the full B1 suite on base and change were not run in the slice clock. Removed superseded out4p1 trial-run outputs; determinism lint and data validator unchanged since slice 5 (no src or data edit)."
+  "Slice 7 note: schema caps slice at 4, so the slice field stays 4; this is slice 7 of the job.",
+  "data/labs.json fight_lab sound_hold_s 1.0 to 5.0 (B-192): a software-drawn frame or slow mix read blocks the page about 1 s; the harness sampler does not run during the block and the 1.0 s hold layer was already below the -60 dB floor at the next sample, so O6 saw no onset (no entry in mix at all). The 5.0 s hold keeps each layer at least -38 dB at the end of the hold.",
+  "src/audio.js makeBurst loops the 3 s noise buffer (B-193): with a 5 s hold a noise burst started at a random offset had 1 to 3 s of buffer left and the source ended early inside a blocked read; the trial build d29ab022e695 failed O6 on seed 20261207 by one whoosh that way (step 721).",
+  "Build 545c0a63a4f5: full B4 suite pass 1 on both seeds O1 to O6 all PASS (exit 0; out7p2-1990, out7p2-20261207). Second full pass on this build not run in the slice clock.",
+  "Trial build d29ab022e695 (hold 5.0 only): pass 1 seed 1990 O1 to O6 all PASS; seed 20261207 O1 to O5 PASS, O6 FAIL by one blow_whoosh onset (out7p1-*).",
+  "B1 full suite on base and change not run (started, stopped for the B4 runs; about 25 minutes per dist); no new B1 result claimed. Superseded outputs out5p1/out5p2/out6p1/out6p2 removed."
  ],
  "files_touched": [
-  "build/HANDOFF.json",
+  "data/labs.json",
+  "src/audio.js",
+  "build/DECISIONS.md",
   "build/PROGRESS.md",
+  "build/HANDOFF.json",
   "lane/TASKS.md",
   "lane/REPORT.md",
   "lane/HANDOFF.md",
-  "lane/sub-B4/out6p1-1990.json",
-  "lane/sub-B4/out6p1-20261207.json",
-  "lane/sub-B4/out6p2-O6-1990.json",
-  "lane/sub-B4/out6p2-O6-20261207.json"
+  "lane/sub-B4/out7p1-1990.json",
+  "lane/sub-B4/out7p1-1990.exit",
+  "lane/sub-B4/out7p1-1990.log",
+  "lane/sub-B4/out7p1-20261207.json",
+  "lane/sub-B4/out7p1-20261207.exit",
+  "lane/sub-B4/out7p1-20261207.log",
+  "lane/sub-B4/out7p2-1990.json",
+  "lane/sub-B4/out7p2-1990.exit",
+  "lane/sub-B4/out7p2-1990.log",
+  "lane/sub-B4/out7p2-20261207.json",
+  "lane/sub-B4/out7p2-20261207.exit",
+  "lane/sub-B4/out7p2-20261207.log"
  ],
- "failing_oracles": [
-  {
-   "oracle": "B4-O6",
-   "last_error": "Build 6dfeca7fa284: fresh full run 1 seed 1990 PASS (all unheard 0); fresh full run 1 seed 20261207 FAIL by 2 onsets (one scene pain 1; behind choke whoosh 1). O6-only second passes both FAIL on the one scene pain only (seed 1990 pain 1; seed 20261207 pain 2); behind scenes PASS both. Outputs out6p1-*, out6p2-O6-*."
-  }
- ],
+ "failing_oracles": [],
  "open_items": {
   "not_designed": [
    "The town's own fights still run on the prototype src/fight.js, not on the new core: wiring the town's ladder fights to src/fightcore.js is next (CS-01 one model everywhere).",
@@ -55,8 +63,8 @@
     "source": "builder's first values (data/labs.json fight_lab)"
    },
    {
-    "row": "sound hold 1.0 s and tail share 0.12",
-    "source": "builder's first values in data/labs.json fight_lab (B-188)"
+    "row": "sound hold 5.0 s and tail share 0.12; noise bursts loop the 3 s noise buffer",
+    "source": "builder's first values in data/labs.json fight_lab (B-192 hold 5.0 because 1.0 faded below the floor inside a ~1 s blocked frame; B-193 loop so a held noise layer outlasts the buffer)"
    },
    {
     "row": "sound lead",
@@ -81,61 +89,66 @@
   "B-188",
   "B-189",
   "B-190",
-  "B-191"
+  "B-191",
+  "B-192",
+  "B-193"
  ],
- "minutes": 40,
+ "minutes": 48,
  "faults": [],
- "next_action": "Slice 7 (if granted): diagnose and fix the repeated pain_cry onset miss in the one scene (same-row overlap: Frank's and the man's pain_cry close together; make each playback produce an unambiguous onset under the harness's heardMs rule), then run the full B4 suite twice both seeds on the new build, and run the full B1 oracle suite both seeds on base 50c0478b51c1 and change, committing both results.",
+ "next_action": "Run the full B4 suite a second time on final build 545c0a63a4f5, both seeds, with no source change (out7p3-*); if clean the done line is met. Then run the full B1 oracle suite on both seeds on base 50c0478b51c1 (/home/claude/dist-SB4-base) and change 545c0a63a4f5, both seeds, committing both results.",
  "working_note": {
   "built": [
    "Slices 1 and 2: fight core in src/fightcore.js, Fight ring lab scenes (one, behind, ladder), mouse door, fight sound rows, B-186 to B-189.",
    "Slice 3: full suite O1 to O6 passed twice on both seeds on de44de8c1675.",
    "Slices 4 and 5: pad_check restored byte for byte; sound_lead_s 0.015 tried and removed (build 1ae47e550a59); final build 6dfeca7fa284; slice 5 full suite twice both seeds (O1-O5 pass both, O6 fails both seeds by 1 to 5 onsets).",
-   "Slice 6: build 6dfeca7fa284 rebuilt (same id); fresh full run 1 seed 1990 all six PASS (out6p1-1990), seed 20261207 O1-O5 PASS O6 FAIL by 2 onsets (out6p1-20261207); O6-only second passes both seeds FAIL on one scene pain_cry only (out6p2-O6-*); B1 full suite not run (slice clock)."
+   "Slices 4 and 5: pad_check restored byte for byte; sound_lead_s 0.015 tried and removed (build 1ae47e550a59); build 6dfeca7fa284; slice 6 O6 still failed under blocked frames.",
+   "Slice 7: B-192 hold 5.0 s (trial build d29ab022e695: seed 1990 all pass, seed 20261207 O6 one whoosh miss from the 3 s noise buffer ending inside a block); B-193 makeBurst loop true; final build 545c0a63a4f5 pass 1 O1 to O6 PASS both seeds (out7p2-*). Second pass not run."
   ],
   "next": [
-   "Get seed 20261207 full pass with O6 green and full-suite second passes on both seeds on build 6dfeca7fa284 (O6 shows load-dependent misses under other lanes' headless browsers).",
-   "Run full B1 oracle suite both seeds on base 50c0478b51c1 and change 6dfeca7fa284.",
+   "Run B4 full suite pass 2 on 545c0a63a4f5, both seeds (out7p3-*) with no source change.",
+   "Run full B1 oracle suite both seeds on base 50c0478b51c1 and change 545c0a63a4f5 (about 25 minutes per dist).",
    "Verifier: second route pick P or amend the oracle mark window for R (B-190).",
    "After B4 green: wire the town's ladder fights (src/fight.js) to src/fightcore.js (CS-01); B5 the fight ring."
   ],
   "files": [
    "src/fightcore.js: fight core, scenes, events, sounds, ladder, grab/choke, pad mapping",
-   "src/audio.js: rowSound recipe player, hold 1.0 s tail 0.12, lead 0 (no fight_lab key)",
+   "src/audio.js: rowSound recipe player (hold 5.0 s tail 0.12, lead 0); makeBurst loops the 3 s noise buffer (B-193)",
    "src/door.js: mouse button presses through the door",
    "src/player.js: core key/mouse routing",
    "src/main.js: lab wiring and coreStep",
    "src/labs.js: Fight ring menu and page",
-   "data/labs.json: fight_lab timing, scenes, LAB-FIGHT drills; pad_check base text",
+   "data/labs.json: fight_lab timing, scenes, sound_hold_s 5.0, sound_tail_share 0.12, LAB-FIGHT drills; pad_check base text",
    "test/drivers/lab-fight/: lib, one, behind (CHOKE), ladder (default)",
-   "build/DECISIONS.md: B-186 to B-191 (B-191 build id corrected in slice 5)",
-   "lane/sub-B4/out6p1-1990.json: slice 6 fresh full suite seed 1990 on 6dfeca7fa284, all six PASS",
-   "lane/sub-B4/out6p1-20261207.json: slice 6 fresh full suite seed 20261207 on 6dfeca7fa284, O1-O5 PASS, O6 FAIL by 2 onsets",
-   "lane/sub-B4/out6p2-O6-1990.json, out6p2-O6-20261207.json: slice 6 O6-only second-pass reruns on 6dfeca7fa284 (results in tests_ran)",
-   "lane/sub-B4/out5p1-*.json, out5p2-*.json: slice 5 two full B4 passes on 6dfeca7fa284 (O1-O5 pass, O6 fail both seeds)",
+   "build/DECISIONS.md: B-186 to B-193 (B-192 hold 5.0, B-193 noise loop)",
+   "lane/sub-B4/out7p1-*.json, .exit, .log: trial build d29ab022e695 pass 1 (seed 1990 all pass; seed 20261207 O6 one whoosh)",
+   "lane/sub-B4/out7p2-*.json, .exit, .log: final build 545c0a63a4f5 pass 1 (both seeds O1 to O6 PASS)",
    "lane/sub-B4/slice4-checks.txt, lane/sub-B4/padcheck-*.exit: slice 4 B1 padcheck runs on base and change, both seeds",
    "lane/sub-B4/b1-base.json, lane/sub-B4/b1-change.json: slice 4 B1-O1 seed 1990 only (not the full suite)"
   ],
   "tests_ran": [
    {
-    "test": "B4 full suite fresh run 1, build 6dfeca7fa284, seed 1990",
-    "result": "O1 to O6 all PASS, exit 0; out6p1-1990.json"
+    "test": "B4 full suite pass 1, build 545c0a63a4f5, seed 1990",
+    "result": "O1 to O6 all PASS, exit 0; out7p2-1990.json"
    },
    {
-    "test": "B4 full suite fresh run 1, build 6dfeca7fa284, seed 20261207",
-    "result": "O1 to O5 PASS; O6 FAIL by 2 onsets (one pain_cry, choke blow_whoosh); exit 1; out6p1-20261207.json"
+    "test": "B4 full suite pass 1, build 545c0a63a4f5, seed 20261207",
+    "result": "O1 to O6 all PASS, exit 0; out7p2-20261207.json"
    },
    {
-    "test": "B4 O6-only second pass, build 6dfeca7fa284, seeds 1990 and 20261207",
-    "result": "both FAIL: one scene pain 1 (1990) and pain 2 (20261207) unheard; behind fist and choke PASS both; out6p2-O6-*.json"
+    "test": "B4 full suite pass 1, trial build d29ab022e695, seeds 1990 and 20261207",
+    "result": "seed 1990 O1 to O6 PASS; seed 20261207 O1 to O5 PASS, O6 FAIL by 1 whoosh; out7p1-*"
+   },
+   {
+    "test": "B4 full suite pass 2, build 545c0a63a4f5",
+    "result": "NOT RUN in slice 7 (slice clock)"
    },
    {
     "test": "B1 full oracle suite on base and change",
-    "result": "NOT RUN in slice 6 (no time left after the B4 runs); open"
+    "result": "NOT RUN in slice 7 (started at 14:04, stopped for the B4 runs; about 25 minutes per dist); still owed"
    },
    {
     "test": "determinism lint and data validator",
-    "result": "unchanged since slice 5 (no src or data edit): 0 in 1 and 0 in 122 files; 0 failures in 292 data files"
+    "result": "root lint 0 in 122 simulation files; data validator 0 failures in 292 files"
    }
   ]
  },

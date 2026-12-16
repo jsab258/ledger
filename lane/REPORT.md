@@ -1,66 +1,80 @@
-# B4 slice 6 report
+# B4 slice 7 report
 
 ## Builds
-- Base: export of origin/lane-base/look-b1 built to /home/claude/dist-SB4-base, build 50c0478b51c1.
-- Change: current HEAD source rebuilt to /home/claude/dist-SB4, build 6dfeca7fa284. No src/ or data/ edit in slice 6; same build id as slice 5 (the final build). The build was rebuilt from source at 13:14 UTC and gave 6dfeca7fa284 again.
+- Base (unchanged): origin/lane-base/look-b1 as /home/claude/dist-SB4-base, build 50c0478b51c1.
+- Trial build d29ab022e695: current source with data/labs.json fight_lab sound_hold_s 1.0 to 5.0 (B-192). Superseded by the loop fix below; its pass 1 is kept as evidence (lane/sub-B4/out7p1-*).
+- Final build 545c0a63a4f5: the same plus src/audio.js makeBurst looping the 3 s noise buffer so a held noise layer outlasts the buffer (B-193). Built with node build.mjs --out /home/claude/dist-SB4 from HEAD at commit a8d7c65e0; no src or data change after it.
 
-## B4 fresh full suite on final build 6dfeca7fa284 (slice 6)
-Run 1, seed 1990 (lane/sub-B4/out6p1-1990.json, exit 0):
-- B4-O1 PASS (same record twice, 14 contacts)
-- B4-O2 PASS (tie 45 of 45 off 0, jab 0.22 s, heavy 0.70 s, hit-stop 0.035 / 0.09 s, uncancelled heavy ok)
-- B4-O3 PASS (13 enemy blows read 0.5 s, 6 blocks in guard, 0 floored, slip 0 s / 0.30 s)
-- B4-O4 PASS (reached 0.897 m, fist down 0.70 s no ko, choke out 7.6 s out 12 s, nobody dead)
-- B4-O5 PASS (rungs stare, squareup, threat, shove, strike in order)
-- B4-O6 PASS (one, behind fist, behind choke: all unheard 0, no music)
-Run 1, seed 20261207 (lane/sub-B4/out6p1-20261207.json, exit 1):
-- B4-O1 PASS (same record twice, 14 contacts)
-- B4-O2 PASS (tie 45 of 45 off 0, jab 0.22 s, heavy 0.70 s, hit-stop 0.035 / 0.09 s, uncancelled heavy ok)
-- B4-O3 PASS (13 enemy blows read 0.5 s, 6 blocks in guard, 0 floored, slip 0 s / 0.30 s)
-- B4-O4 PASS (reached 0.897 m, fist down 0.70 s no ko, choke out 7.6 s out 12 s, nobody dead)
-- B4-O5 PASS (rungs stare, squareup, threat, shove, strike in order)
-- B4-O6 FAIL by two sound onsets: the one scene pain 1 unheard (other layers 0); behind fist PASS; behind choke whoosh 1 unheard.
+## Trial build d29ab022e695: B4 full suite pass 1 (two seeds, run in parallel)
+Seed 1990 (out7p1-1990.json, exit 0):
+- B4-O1 PASS (same record twice: True, contacts 14)
+- B4-O2 PASS (tie 45 of 45 off 0, worst 0; jabs [['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035]]; heavies [['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09]]; uncancelled heavy ok True)
+- B4-O3 PASS (enemy blows 13, read [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], readOk True, blocks in guard 6, floored 0, slip answer 0 s, slip length 0.3 s)
+- B4-O4 PASS (fist: reached 0.897 m, knockdown 0.7 s, ko False, dead False; choke: out after 7.6 s, out for 12 s, dead False, keys True; why None, None)
+- B4-O5 PASS (rungs 5 of 5: stare, squareup, threat, shove, strike; why None)
+- B4-O6 PASS (one PASS counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music [])
+Seed 20261207 (out7p1-20261207.json, exit 1):
+- B4-O1 PASS (same record twice: True, contacts 14)
+- B4-O2 PASS (tie 45 of 45 off 0, worst 0; jabs [['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035]]; heavies [['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09]]; uncancelled heavy ok True)
+- B4-O3 PASS (enemy blows 13, read [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], readOk True, blocks in guard 6, floored 0, slip answer 0 s, slip length 0.3 s)
+- B4-O4 PASS (fist: reached 0.897 m, knockdown 0.7 s, ko False, dead False; choke: out after 7.6 s, out for 12 s, dead False, keys True; why None, None)
+- B4-O5 PASS (rungs 5 of 5: stare, squareup, threat, shove, strike; why None)
+- B4-O6 FAIL (one FAIL counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1} unheard {'whoosh': 1, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music [])
 
-Run 1 was made with another lane's headless browser running on the same machine (load average about 3.5 on 4 cores); earlier slice 5 runs failed O6 by 1 to 5 onsets under heavier load.
+## Final build 545c0a63a4f5: B4 full suite pass 1 (two seeds, run in parallel)
+Seed 1990 (out7p2-1990.json, exit 0):
+- B4-O1 PASS (same record twice: True, contacts 14)
+- B4-O2 PASS (tie 45 of 45 off 0, worst 0; jabs [['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035]]; heavies [['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09]]; uncancelled heavy ok True)
+- B4-O3 PASS (enemy blows 13, read [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], readOk True, blocks in guard 6, floored 0, slip answer 0 s, slip length 0.3 s)
+- B4-O4 PASS (fist: reached 0.897 m, knockdown 0.7 s, ko False, dead False; choke: out after 7.6 s, out for 12 s, dead False, keys True; why None, None)
+- B4-O5 PASS (rungs 5 of 5: stare, squareup, threat, shove, strike; why None)
+- B4-O6 PASS (one PASS counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music [])
+Seed 20261207 (out7p2-20261207.json, exit 0):
+- B4-O1 PASS (same record twice: True, contacts 14)
+- B4-O2 PASS (tie 45 of 45 off 0, worst 0; jabs [['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035], ['hit_contact', 0.22, 0.035]]; heavies [['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09], ['hit_contact', 0.7, 0.09]]; uncancelled heavy ok True)
+- B4-O3 PASS (enemy blows 13, read [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], readOk True, blocks in guard 6, floored 0, slip answer 0 s, slip length 0.3 s)
+- B4-O4 PASS (fist: reached 0.897 m, knockdown 0.7 s, ko False, dead False; choke: out after 7.6 s, out for 12 s, dead False, keys True; why None, None)
+- B4-O5 PASS (rungs 5 of 5: stare, squareup, threat, shove, strike; why None)
+- B4-O6 PASS (one PASS counts {'starts': 20, 'contacts': 12, 'enemyBlows': 13, 'blocks': 7, 'slips': 1, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 1, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 1} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music []; behind PASS counts {'starts': 1, 'contacts': 0, 'enemyBlows': 0, 'blocks': 0, 'slips': 0, 'falls': 0} unheard {'whoosh': 0, 'impact': 0, 'pain': 0, 'shout': 0, 'block': 0, 'slip': 0, 'fall': 0} music [])
 
-## Second pass (O6 only) and the done line
-On the same final build, O6-only second passes were run on both seeds after run 1 (lane/sub-B4/out6p2-O6-1990.json, out6p2-O6-20261207.json):
-- Seed 1990: B4-O6 FAIL by one onset: the one scene pain 1 unheard; behind fist PASS and behind choke PASS (all unheard 0).
-- Seed 20261207: B4-O6 FAIL by two onsets: the one scene pain 2 unheard; behind fist PASS and behind choke PASS (all unheard 0).
-Full-suite second passes on both seeds were not run: one full seed run takes about 6 to 8 minutes on this shared machine and the slice clock ran out. Slice 5's out5p1-* and out5p2-* remain the other two full-suite runs on the same build 6dfeca7fa284: O1 to O5 PASS both seeds in both passes; O6 FAIL both seeds in both passes (1 to 5 onsets). The done line "every B4 test passing twice on both seeds" is NOT met. Best evidence on the final build: run 1 seed 1990 all six PASS (exit 0); run 1 seed 20261207 O1-O5 PASS and O6 FAIL by two onsets; O6-only reruns miss only pain_cry in the one scene (1 and 2), behind scenes pass.
+## Done line and what is next
+Final build 545c0a63a4f5: full B4 suite pass 1: O1 to O6 PASS on both seeds (exit 0 each). One clean pass on the final build so far. The done line asks for every B4 test passing twice on both seeds; the second full pass on 545c0a63a4f5 was not run in this slice clock (one pass of both seeds takes about 7 to 8 minutes on this shared machine). Done line NOT met yet; next slice runs the full B4 suite a second time on 545c0a63a4f5, both seeds, with no source change.
+Cause of the O6 misses found this slice: the oracle's door log showed the harness sound sampler did not run while the software renderer blocked the page for about 1 s (a drawn frame or a slow mix read). With the 1.0 s sound hold the fight layer had faded below the -60 dB floor before the next sample, so no onset was seen (no layer of that name in mix at all). B-192 raised the hold to 5.0 s so the layer stays at least -38 dB at the end of the hold; B-193 looped the 3 s noise buffer because a held noise burst started at a random offset had only 1 to 3 s of buffer left and ended early inside a blocked read (the one remaining whoosh miss on the trial build d29ab022e695, seed 20261207 step 721).
 
-## B1 full suite (earlier tests, check 2 MUST 2)
-NOT run in slice 6: after the B4 runs there was no time in the slice clock. No new B1 result files are claimed. Slice 4's B1 padcheck (4 of 4 pass on base and change, both seeds) and B1-O1 seed 1990 (lane/sub-B4/b1-base.json, b1-change.json) remain the B1 evidence; the full B1 suites on both seeds, base and change, are still owed.
+## B1 full suite (check 2 MUST 2)
+NOT run in slice 7. The oracle README puts a full B1 run at about 25 minutes per dist. Both dists (base 50c0478b51c1 and change) were started at 14:04 UTC and stopped five minutes later because the B4 runs had to finish inside the slice clock; nothing was written by those stopped runs and no new B1 result is claimed. Earlier B1 evidence stands and is partial only: slice 4 padcheck 4 of 4 pass (lane/sub-B4/padcheck-*.exit, slice4-checks.txt) and B1-O1 seed 1990 only (lane/sub-B4/b1-base.json, b1-change.json). The full B1 suite on both seeds, base and change, is still owed.
 
 ## Check 2 points
-1. MUST 1 (full B4 suite twice both seeds on final build): still open. Fresh run 1 on 6dfeca7fa284: seed 1990 all six PASS; seed 20261207 O1-O5 PASS, O6 FAIL by 2 onsets. O6-only second passes listed above.
-2. MUST 2 (B1 full base and change): still open, not run this slice.
-3. MUST 3 (one build id): build 6dfeca7fa284 everywhere (rebuilt from current source, same id).
-4. MUST 4 (PROGRESS line): slice 6 line appended in dated form with real results.
-5. MUST 5 (HANDOFF files list): lists the files actually committed this slice.
-6. NOTE 6: B4-O5 route R stays in flagged_oracles with B-190; status paused.
-7. NOTE 7: reviewer cut of DIFF.md noted; no change.
-8. NOTE 8: removed the superseded out4p1-* trial run files (about 11,000 lines); kept out5p1/out5p2, out6p1, out6p2, route files and B1 partial evidence.
+1. MUST 1 (full B4 suite twice both seeds on final build): one clean full pass both seeds on final build 545c0a63a4f5 (out7p2-*); second pass not yet run. The trial build d29ab022e695 ran pass 1 once (seed 1990 all pass; seed 20261207 O6 failed by 1 whoosh) and is kept as out7p1-*.
+2. MUST 2 (B1 full base and change): still owed; see above.
+3. MUST 3 (one build id): final build 545c0a63a4f5 everywhere in this slice (B-193, PROGRESS line, HANDOFF.json, this report); d29ab022e695 named only as the superseded trial build; 6dfeca7fa284 named only as the slice 5/6 build.
+4. MUST 4 (PROGRESS line): slice 6 line was already dated; slice 7 line appended in the same dated form with the real results.
+5. MUST 5 (HANDOFF files list): updated to files that exist in this slice.
+6. NOTE 6: B4-O5 route R stays in flagged_oracles with B-190; status paused until the done line is met.
+7. NOTE 7: reviewer cut of DIFF.md noted.
+8. NOTE 8: removed out5p1, out5p2, out6p1, out6p2 (about 26,000 lines); kept out3-P/R, out4-O5, padcheck, slice4-checks, b1-base/change (partial, labelled) and the slice 7 outputs.
 9. NOTE 9: model label unchanged.
 
 ## Change by file (this slice)
-- lane/TASKS.md: slice 6 task list and results.
-- lane/REPORT.md, lane/HANDOFF.md: slice 6 report and hand-off.
-- build/HANDOFF.json: slice 6 results, files, tests, next action.
-- build/PROGRESS.md: slice 6 dated line.
-- lane/sub-B4/: added out6p1-1990.json, out6p1-20261207.json, out6p2-O6-1990.json and out6p2-O6-20261207.json; removed out4p1-1990.json, out4p1-20261207.json and their .exit files.
-- No src/, data/, test/drivers/ or build/HANDOFF schema change; no game or data edit.
+- data/labs.json: fight_lab sound_hold_s 1.0 to 5.0 (B-192); fight_lab src text notes 5.0 and why.
+- src/audio.js: makeBurst sets loop true on the noise buffer source (B-193), with comment.
+- build/DECISIONS.md: B-192, B-193 appended.
+- build/PROGRESS.md: slice 7 dated line appended.
+- build/HANDOFF.json: slice 7 hand-off.
+- lane/TASKS.md, lane/REPORT.md, lane/HANDOFF.md: slice 7.
+- lane/sub-B4/: added out7p1-* (trial build d29ab022e695), out7p2-* (final build 545c0a63a4f5); removed out5p1, out5p2, out6p1, out6p2.
 
-## git diff --stat origin/lane-base/look-b1...HEAD (three dots)
+## git diff --stat lane-base/look-b1...HEAD (three dots)
 ```
- build/DECISIONS.md                          |    6 +
+ build/DECISIONS.md                          |    8 +
  build/HANDOFF.json                          |  210 +-
  build/PROGRESS.md                           |    6 +
  data/labs.json                              |  207 +-
  lane/CRITIQUE.md                            |   26 +
  lane/HANDOFF.md                             |    9 +
- lane/REPORT.md                              |   56 +
- lane/STATE.json                             |  114 +
- lane/TASKS.md                               |   10 +
+ lane/REPORT.md                              |  102 +
+ lane/STATE.json                             |  140 +
+ lane/TASKS.md                               |   11 +
  lane/sub-B4/b1-base.exit                    |    1 +
  lane/sub-B4/b1-base.json                    |  261 ++
  lane/sub-B4/b1-change.exit                  |    1 +
@@ -71,24 +85,16 @@ NOT run in slice 6: after the B4 runs there was no time in the slice clock. No n
  lane/sub-B4/out3-R-20261207.json            |   26 +
  lane/sub-B4/out4-O5-1990.json               |   26 +
  lane/sub-B4/out4-O5-20261207.json           |   26 +
- lane/sub-B4/out5p1-1990.exit                |    1 +
- lane/sub-B4/out5p1-1990.json                | 5541 ++++++++++++++++++++++++++
- lane/sub-B4/out5p1-20261207.exit            |    1 +
- lane/sub-B4/out5p1-20261207.json            | 5538 ++++++++++++++++++++++++++
- lane/sub-B4/out5p2-1990.exit                |    1 +
- lane/sub-B4/out5p2-1990.json                | 5542 +++++++++++++++++++++++++++
- lane/sub-B4/out5p2-20261207.exit            |    1 +
- lane/sub-B4/out5p2-20261207.json            | 5541 ++++++++++++++++++++++++++
- lane/sub-B4/out6p1-1990.json                | 5541 ++++++++++++++++++++++++++
- lane/sub-B4/out6p1-20261207.json            | 5541 ++++++++++++++++++++++++++
- lane/sub-B4/out6p2-O6-1990.json             | 3499 +++++++++++++++++
- lane/sub-B4/out6p2-O6-20261207.json         | 3499 +++++++++++++++++
+ lane/sub-B4/out7p1-1990.exit                |    1 +
+ lane/sub-B4/out7p1-1990.json                | 5542 +++++++++++++++++++++++++++
+ lane/sub-B4/out7p1-20261207.exit            |    1 +
+ lane/sub-B4/out7p1-20261207.json            | 5541 ++++++++++++++++++++++++++
  lane/sub-B4/padcheck-SB4-1990.exit          |    1 +
  lane/sub-B4/padcheck-SB4-20261207.exit      |    1 +
  lane/sub-B4/padcheck-SB4-base-1990.exit     |    1 +
  lane/sub-B4/padcheck-SB4-base-20261207.exit |    1 +
  lane/sub-B4/slice4-checks.txt               |   34 +
- src/audio.js                                |   28 +
+ src/audio.js                                |   29 +
  src/door.js                                 |   14 +
  src/fightcore.js                            |  519 +++
  src/labs.js                                 |   15 +-
@@ -98,5 +104,5 @@ NOT run in slice 6: after the B4 runs there was no time in the slice clock. No n
  test/drivers/lab-fight/ladder.mjs           |   27 +
  test/drivers/lab-fight/lib.mjs              |   39 +
  test/drivers/lab-fight/one.mjs              |    5 +
- 46 files changed, 42162 insertions(+), 134 deletions(-)
+ 38 files changed, 13077 insertions(+), 134 deletions(-)
 ```
