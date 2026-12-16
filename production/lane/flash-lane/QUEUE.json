@@ -18,7 +18,7 @@
  },
  "workers": 6,
  "browser_workers": 1,
- "browser_workers_why": "advisor, 16 Dec 00:55: one game in a browser at a time. The lane's machine has about 7.5 GB and two cores, drawing in software; one game on the new look takes about 2.2 GB (measured 16 Dec 00:52, A1's openGame on LOOK-1c), and the B4 opening found two at once ran out of memory. The round of 15 Dec 22:43 ran three (SB2, SB6, SC6) and never ended. Each worker now has the machine to itself, as the build's own Flash builder does. Order (advisor, 16 Dec 01:00): the look's follow-up first, then B4 and B6; B2 goes to the build's own Flash builder as soon as B1 is green (its container is the second game at a time), so SB2 waits behind them and leaves the queue when the build takes B2; SB3 waits for B2's cab.",
+ "browser_workers_why": "advisor, 16 Dec 00:55: one game in a browser at a time. The lane's machine has about 7.5 GB and two cores, drawing in software; one game on the new look takes about 2.2 GB (measured 16 Dec 00:52, A1's openGame on LOOK-1c), and the B4 opening found two at once ran out of memory. The round of 15 Dec 22:43 ran three (SB2, SB6, SC6) and never ended. Each worker now has the machine to itself, as the build's own Flash builder does. Order (advisor, 16 Dec 01:00): the look's follow-up first, then B4 and B6; B2 goes to the build's own Flash builder as soon as B1 is green (its container is the second game at a time), so SB2 waits behind them and leaves the queue when the build takes B2; SB3 waits for B2's cab. 16 Dec 07:10: B4 first, since the look's follow-up needs Saltline's page, whose read was held overnight for a question the lane may not answer (three rounds ran nothing); SC6 runs next, when the read goes through.",
  "slice": {
   "wrap": 40,
   "handoff": 44,
@@ -1647,6 +1647,39 @@
    "check": false
   },
   {
+   "id": "SB4",
+   "title": "Build B4 The fight core ahead of the build (his A, 15 Dec 20:36)",
+   "brief": "jobs/SB4-build-B4.md",
+   "base": "origin/lane-base/look-b1",
+   "fetch": [
+    "lane-base/look-b1",
+    "lane-2026-11"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content",
+    "production/previews/look-quay-run-car",
+    "production/previews/look-F01"
+   ],
+   "browser": true,
+   "scope": [
+    "src",
+    "data",
+    "test/drivers",
+    "test/builder",
+    "build",
+    "lane"
+   ],
+   "max_slices": 6,
+   "check": true
+  },
+  {
    "id": "SC6",
    "title": "The look's follow-up: C6 finished on the new look, five views to F01 (his A, 15 Dec 22:10)",
    "brief": "jobs/SC6-look-followup.md",
@@ -1669,39 +1702,6 @@
    ],
    "browser": true,
    "saltline_source": true,
-   "scope": [
-    "src",
-    "data",
-    "test/drivers",
-    "test/builder",
-    "build",
-    "lane"
-   ],
-   "max_slices": 6,
-   "check": true
-  },
-  {
-   "id": "SB4",
-   "title": "Build B4 The fight core ahead of the build (his A, 15 Dec 20:36)",
-   "brief": "jobs/SB4-build-B4.md",
-   "base": "origin/lane-base/look-b1",
-   "fetch": [
-    "lane-base/look-b1",
-    "lane-2026-11"
-   ],
-   "paths": [
-    "src",
-    "data",
-    "test",
-    "harness",
-    "build",
-    "tools/lane",
-    "production/lane",
-    "content",
-    "production/previews/look-quay-run-car",
-    "production/previews/look-F01"
-   ],
-   "browser": true,
    "scope": [
     "src",
     "data",
