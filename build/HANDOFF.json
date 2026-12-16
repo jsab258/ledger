@@ -5,7 +5,7 @@
   "slice": 2,
   "run": "hb-20261216-1104-build",
   "model": "Claude Opus 5.5",
-  "written": "2026-12-16T12:10:00+01:00",
+  "written": "2026-12-16T12:07:00+01:00",
   "status": "ready to verify",
   "what_changed": [
     "No game file changed in this slice: the build stays 7c8d34a92e7c (B-188's one shared prompt with the person first and the pick on Tab and pad LB; B-189's 3.0 s door creak).",
@@ -65,15 +65,15 @@
     "B-188",
     "B-189"
   ],
-  "minutes": 68,
+  "minutes": 64,
   "working_note": {
     "built": [
       "Attempt 3 as slice 1 left it (no change here): attempt 2's walking lab restored file by file and read (Labs on the title, five drills, Reset R and pad Y, notes, the pad check, footsteps step.<surface>.<gait>, the door's own row), B-175 to B-187 kept except B-184 parts 1 and 3.",
       "B-188: a person and doors in reach share one prompt, the person first; the use key opens talk at once (A5); the doors are reached by the pick (Tab, pad LB), drawn as a data-door panel. B-189: the door creak stays 3.0 s.",
-      "This slice: the regression on build 7c8d34a92e7c, all green except lines that wait on a judge's record (C5-O6, C5b-O2) and three not run for time (below)."
+      "This slice: the regression on build 7c8d34a92e7c, green except lines that wait on a judge's record (C5-O6, C5b-O2) and C5-O4 and O8, not run for time."
     ],
     "next": [
-      "Ready to verify. Not run by the builder on 7c8d34a92e7c: C5-O4 and C5-O8 (about 17 to 23 minutes each alone, B-174) and a second plain B1 run (the second-route run is the second here); A2-O3 needs the full checkout.",
+      "Ready to verify. Not run by the builder in attempt 3: C5-O4 and C5-O8 (S01's frames, about 17 to 23 minutes each alone, B-174), and a second plain B1 run; A2-O3 needs the full checkout.",
       "If the verifier finds B1-O6 short of a door on a loaded machine, the creak's length (B-189) and B-186's lab-only look gate are the places; a pad run hears the door later in the drill than a run by keys.",
       "Not B1's, from the recovery brief: the two dice-like cubes on Mickey's shelf (content rule) are for the advisor."
     ],
@@ -116,8 +116,8 @@
         "result": "pass"
       },
       {
-        "test": "C5-O3 (the use key at Mickey's door, the eye settles), both seeds, build 7c8d34a92e7c",
-        "result": "PENDING"
+        "test": "C5-O3 (the use key at Mickey's door, then the eye settles), both seeds, build 7c8d34a92e7c (11:50 to 12:04)",
+        "result": "pass, exit 0: indoor at once; adaptation final 1.53 and 1.53, at 270 ticks 5.00% and 5.02% of the step left (C5's green read 4.99% and 4.98%)"
       },
       {
         "test": "Carried from slice 1: A1 on the same build or files",
@@ -133,6 +133,6 @@
       }
     ]
   },
-  "next_action": "Verify B1 attempt 3 on build 7c8d34a92e7c (no game change since slice 1). The builder ran on it: B1 O1 to O6 on both seeds and again on the second route, A6, A5, C5b O1 and O3 to O6, C5 O1 to O3, O5 to O7 and A1-O10 (results in working_note.tests_ran). Still for the verifier's check 4: C5-O4 and O8, and A2-O3 in a full checkout.",
+  "next_action": "Verify B1 attempt 3 on build 7c8d34a92e7c (no game change since slice 1). Run by the builder on it: B1 O1 to O6 on both seeds and on the second route, A6, A5, C5b O1 and O3 to O6, C5 O1 to O3, O5 to O7 and A1-O10 (working_note.tests_ran). Left for check 4: C5-O4 and O8, and A2-O3 in a full checkout.",
   "faults": []
 }
