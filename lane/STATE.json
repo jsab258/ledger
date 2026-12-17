@@ -2,7 +2,24 @@
  "id": "SG1",
  "slices": 1,
  "status": "done",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261217-1142",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 5.1,
+   "dollars": 0.1146,
+   "tokens": {
+    "fresh_input": 336303,
+    "cache_read": 8350976,
+    "cache_write": 0,
+    "output": 65113
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
+  }
+ ],
  "minutes": 5.1,
  "dollars": 0.1146
 }
