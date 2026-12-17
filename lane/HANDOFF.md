@@ -15,9 +15,9 @@ Files that matter:
 - Commits: 970184d33 (first full draft), 97f6fd368 (audit-sourced waste and lessons, tighter phases), plus the hand-off commit.
 
 Checks I ran and their results:
-- Commit counts: git rev-list --count origin/main 4,354; origin/wip 6,544; origin/lane-2026-11 7,347; origin/stage-1-build 7,354; --all 11,039. Per month by author date: 602, 1,829, 1,752, 1,357, 1,497, 4,002 (sum 11,039). Per phase recomputed by script (2428, 96, 1990, 619, 665, 197, 489, 332, 255, 274; sum 7,347).
+- Commit counts: git rev-list --count origin/main 4,354; origin/wip 6,544; origin/lane-2026-11 7,347; origin/stage-1-build 7,354; --all 11,039. Per month by author date: 602, 1,829, 1,752, 1,357, 1,497, 4,002 (sum 11,039). Per phase recomputed by script: 2428, 96, 1990, 619, 665, 197, 489, 332, 255, 274 (sum 7,345), plus the 9 July pre-LEDGER commit and one commit on 18 October between phases (nightly build of wip), giving 7,347.
 - Days: 147 days from 24 July to 17 December; 130 with a commit; 17 without (list in TIMELINE.md).
-- Cited commits: 34 checked with git cat-file; 2 hashes corrected during checking (newsagent PASS 2ac8585d2; the build id dbcf9c758fbb is an artifact build, not a commit, and is marked as such).
+- Cited commit hashes: 33 checked with git cat-file; 31 were valid commits; one bad hash was replaced (newsagent PASS 2ac8585d2, after a typo 2ac648f3a failed the check); the build id dbcf9c758fbb was confirmed not to be a commit and is marked in TIMELINE.md as the published artifact build.
 - Decision log: parsed with Python (889 archive entries 24 Sep to 9 Nov; 628 lane entries 9 Nov to 17 Dec; who-field counts by month).
 - No em dashes in any lane file (grep -c '—' = 0); British spelling; no files over 1 MB; no pictures.
 - Working tree clean after the final commit; nothing outside lane/ changed.

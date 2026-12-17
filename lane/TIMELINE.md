@@ -14,7 +14,7 @@ Quick size table (commits by month):
 | December (to 17th) | 4,002 | 597 | 13 (no 2-5) |
 | Total | 11,039 | 7,347 | 130 days with a commit |
 
-Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on the main line: 9, 27-30 August; 27 September; 10, 16, 17, 19, 20 October; 22, 27 November; 2-5 December. The longest quiet stretches are 30 August to 1 September (replan), 18-21 October (move to his PC), 2-5 December (no commits while story rounds 2 and 3 were read), each four days.
+Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on the main line: 9, 27-30 August; 27 September; 10, 16, 17, 19, 20 October; 22, 27 November; 2-5 December. One commit on 18 October (a nightly build of wip, `ee08a85f5`) sits in the gap between the cloud week and 21 October and belongs to no phase block below; the phase sums (7,345) plus that commit and the 9 July pre-LEDGER commit give the 7,347 total.
 
 ---
 
