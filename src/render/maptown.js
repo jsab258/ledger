@@ -10,6 +10,7 @@ import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
 import { dressStreet } from './dress.js';
 import { parkCars } from './parkedcars.js';
+import { setDrawnGround } from '../qr/world.js';
 import { lookNum, lookHex, lookTones } from './look.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
@@ -1404,6 +1405,27 @@ export function buildMapTown(scene, offset, renderer) {
       m.needsUpdate = true;
     }
     target.dispose();
+  }
+  // PC2 fix 1: the cab's wheels ride on this same drawn ground (qr/world.js): every upward face of every mesh marked as
+  // ground, in the map's frame (root-local x, minus z, y)
+  {
+    root.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), m = new THREE.Matrix4(), v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], faces = [];
+    root.traverse((o) => {
+      if (!o.isMesh || o.isSkinnedMesh || !o.geometry || !o.material || !(o.material.userData && o.material.userData.ground)) return;
+      const p = o.geometry.attributes.position;
+      if (!p) return;
+      const idx = o.geometry.index ? o.geometry.index.array : null, n = idx ? idx.length : p.count;
+      m.multiplyMatrices(inv, o.matrixWorld);
+      for (let i = 0; i + 2 < n; i += 3) {
+        for (let k = 0; k < 3; k++) v[k].fromBufferAttribute(p, idx ? idx[i + k] : i + k).applyMatrix4(m);
+        const ux = v[1].x - v[0].x, uy = v[1].y - v[0].y, uz = v[1].z - v[0].z, wx = v[2].x - v[0].x, wy = v[2].y - v[0].y, wz = v[2].z - v[0].z;
+        const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, nl = Math.hypot(nx, ny, nz) || 1;
+        if (Math.abs(ny / nl) < 0.3) continue; // a wall face, not ground
+        faces.push([v[0].x, -v[0].z, v[0].y, v[1].x, -v[1].z, v[1].y, v[2].x, -v[2].z, v[2].y]);
+      }
+    });
+    setDrawnGround(faces);
   }
   return root;
 }

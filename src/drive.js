@@ -394,7 +394,7 @@ export function stepCar(dt, inp) {
     c.z = z0;
     c.ang = a0;
     c.v = 0;
-    QR.seat(c);
+    QR.seat(c, true);
   }
   // a crash, said in words at once with what it has done to the car (ER-CORE-02, ER-DRIVE-08)
   for (const h of QR.CAB.hits) {
@@ -420,7 +420,7 @@ export function stepCar(dt, inp) {
     } else if (CAB.jam > DRIVING.workedClearAfterRealSeconds * N_WORKED_CLEAR_AFTER_REAL_SECONDS && playAlong(c, 1, DRIVING.boxedInLooksMetres) + playAlong(c, -1, DRIVING.boxedInLooksMetres) < DRIVING.boxedInBelowMetresOfPlay && workClear(c)) {
       CAB.boxed = null;
       CAB.jam = 0;
-      QR.seat(c);
+      QR.seat(c, true); // PC2: on the ground beside where it was jammed, not on top of the edge it met
       sub(AT_ONCE.jam.clear, '', 'over', DRIVING.crashLineShowsRealSeconds);
     }
   } else if (Math.abs(c.v) > N_ABS_0P6) {
@@ -430,8 +430,9 @@ export function stepCar(dt, inp) {
   const fx = Math.sin(c.ang),
     fz = Math.cos(c.ang),
     vWas = c.v;
-  // people in the road
-  for (const P of G.named.concat(G.crowd)) {
+  // people in the road (PC2 item 16, 17 Dec: none in the Driving yard: the town's people stand in the old town's
+  // frame, drawn elsewhere, and the yard has no people of its own, so the cab "clipped" men nobody could see)
+  for (const P of inLabDrive() ? [] : G.named.concat(G.crowd)) {
     if (P.gone || P.down || P.dead || P.space !== 'street' || P.inCar) continue;
     // against the whole car, nose, tail and flanks (the study's car turns in its own length: a flank can meet a man too)
     const pdx = P.x - c.x,

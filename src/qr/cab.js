@@ -11,7 +11,7 @@ import { LAB_SOLIDS, LAB_POSTS } from '../game/mapwalk.js';
 import { Vehicle } from './vehicle.js';
 import { defaultParams } from './params.js';
 import { boxBox, boxCircle, resolve, M, HIT, CarProxy } from './collide.js';
-import { weatherNow, env } from './world.js';
+import { weatherNow, env, setGroundReach } from './world.js';
 import { clamp, approach, MPH } from './util.js';
 import LABS from '../../data/labs.json' with { type: 'json' };
 import SOUNDS from '../../data/sounds.json' with { type: 'json' };
@@ -79,8 +79,13 @@ const move = (dx, dz) => {
 };
 
 // Put the study's car where the game's car stands (getting in, a load, a car put down somewhere by the game).
-export function seat(c) {
+// PC2 (17 Dec): a car moved a little (worked clear, or put back a step) is put down on the ground found from where
+// it stood, a step above it at most, as a character put back on the ground is (a cab worked clear beside a raised
+// edge was set on top of it, 1.8 m up, and fell); getting in, a Reset or a load take the drawn ground there
+const SEAT_REACH_M = 0.6, _o = [0, 0, 0];
+export function seat(c, near = false) {
   const v = CAB.veh;
+  setGroundReach(near && CAB.live ? v.origin(_o)[1] + SEAT_REACH_M : Infinity);
   v.hardReset(c.x, c.z, c.ang);
   v.auto = true;
   v.assists = 1;
@@ -229,6 +234,7 @@ export function stepCab(dt, inp, power, traffic) {
     k.brk = analogPedals ? brk : approach(k.brk, brk, STEP * (brk > k.brk ? P.keyBrakeIn : P.keyBrakeOut));
     k.hb = approach(k.hb, inp.hb ? 1 : 0, STEP * 9);
     drive({ steer: stick ? clamp(-hand * (inp.x || 0), -1, 1) : k.steer, analog: stick, throttle: k.thr, brake: k.brk, handbrake: k.hb }, STEP);
+    setGroundReach(v.pos[1] + 0.3); // PC2 fix 1: the drawn ground under the car, never a face above its sills
     v.step(STEP);
     CAB.touch += STEP;
     if (!CAB.touching) CAB.crushV *= 0.85;
