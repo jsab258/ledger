@@ -1,9 +1,8 @@
 {
- "run": "hb-20261217-0545-build",
- "role": "build",
+ "run": "hb-20261217-0643-verify",
+ "role": "verify",
  "step": "B3",
- "claimed": "2026-12-17T04:45:50+00:00",
- "refreshed": "2026-12-17T05:40:33+00:00",
- "state": "stopped",
- "stage": "4 builder running"
+ "claimed": "2026-12-17T05:43:41+00:00",
+ "refreshed": "2026-12-17T05:43:41+00:00",
+ "state": "claimed"
 }
