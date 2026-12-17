@@ -12,7 +12,7 @@ import { dressStreet } from './dress.js';
 import { parkCars } from './parkedcars.js';
 import { setDrawnGround } from '../qr/world.js';
 import { lookNum, lookHex, lookTones } from './look.js';
-import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
+import { THREE, U, OLD, ROOM_LAMPS, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -20,6 +20,7 @@ import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
 import LAB_TEXT from '../../data/labs.json' with { type: 'text' };
 import { num } from '../game/data.js';
+import { yardBarriers } from '../game/mapwalk.js';
 import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
@@ -882,6 +883,8 @@ export function buildMapTown(scene, offset, renderer) {
     counter: [1.05, 'boards'], bench: [0.45, '#6a2f27'], desk: [0.75, 'boards'], table: [0.72, 'boards'], cabinet: [1.32, '#6f7673'], cupboard: [0.9, 'boards'], furniture: [0.6, '#b3ab97'], chair: [0.46, '#3a3a36'],
     safe: [0.6, '#2b2f2e'], bed: [0.4, '#6f6a55'], shelf: [0.05, '#5a4630'], book: [0.05, '#7a2a24'], telephone: [0.12, '#d6d0bc'], ashtray: [0.04, '#9aa3a6'], spike: [0.2, '#b9b2a0'], radio: [0.24, 'radio'], lamp: [0.45, '#3f4a44'],
     tin: [0.12, '#4a5a48'], shed: [2.0, '#4a3b28'], bin: [0.75, '#7f8684'], stand: [1.7, '#3b2a1c'], mat: [0.02, '#5a4a36'],
+    // PC2-2 (17 Dec): the pieces the entry halls and the snooker hall name in rooms.json that were drawn as nothing
+    snooker: [0.86, '#1e4a2c'], case: [0.95, '#5b4630'], till: [0.28, '#2f302c'], wardrobe: [1.8, 'boards'], sofa: [0.42, '#5a3a2e'], cooker: [0.9, '#d8d2c0'],
   };
   const TOPS = new Set(['counter', 'desk', 'table', 'shelf', 'cabinet', 'furniture']);
   const FLATS = new Set(['noticeboard', 'board', 'photograph']);
@@ -906,6 +909,23 @@ export function buildMapTown(scene, offset, renderer) {
         put(g, [tbox(sx, sy, 1.9, o.x, o.y, Lv, 1.2, true)], M.planks, 'shed');
         col('#2a2c2b').push(bbox(sx + 0.24, sy + 0.24, 0.07, o.x, o.y, Lv + 1.9));
         col('#3b3327').push(box(Math.min(0.8, sx - 0.3), 0.03, 1.7, o.x, o.y - sy / 2 - 0.01, Lv));
+        continue;
+      }
+      if (o.kind === 'stair') {
+        // PC2-2: a flight of plain treads going up inward from the room, a newel post at its foot
+        const n = 8, run = Math.max(sx, sy), w2 = Math.min(sx, sy), alongX = sx >= sy;
+        for (let k = 0; k < n; k++) {
+          const off = -run / 2 + (run * (k + 0.5)) / n;
+          col('boards').push(box(alongX ? run / n : w2, alongX ? w2 : run / n, 0.2 * (k + 1), o.x + (alongX ? off : 0), o.y + (alongX ? 0 : off), Lv));
+        }
+        col('#3b2a1c').push(box(0.09, 0.09, 1.05, o.x + (alongX ? -run / 2 : w2 / 2), o.y + (alongX ? w2 / 2 : -run / 2), Lv));
+        continue;
+      }
+      if (o.kind === 'hook') {
+        // PC2-2: a row of coat pegs on a board at shoulder height, a coat hanging from one
+        const thin = Math.min(sx, sy) === sx, len = Math.max(0.6, Math.max(sx, sy));
+        col('#4a3824').push(box(thin ? 0.03 : len, thin ? len : 0.03, 0.1, o.x, o.y, Lv + 1.62));
+        col('#2c2a26').push(box(thin ? 0.16 : 0.42, thin ? 0.42 : 0.16, 0.95, o.x, o.y, Lv + 0.72));
         continue;
       }
       const look = LOOKS[o.kind];
@@ -1000,6 +1020,33 @@ export function buildMapTown(scene, offset, renderer) {
     put(g, panes, M.glass, 'screen glass');
     put(g, leaves, plain('#4a3824'), 'inner doors');
     for (const q of rooms) furnish(g, q, Lv);
+    // PC2-2 (17 Dec): each room's own lamps (rooms.json light.lamps, metres from its outline's low corner), hung where
+    // they are and remembered for the room's light: a pendant on its flex under a cream shade, a snooker lamp's long
+    // green shade over its table; the tubes stay as they were
+    const flexes = [], shades = [], greens = [], bulbs = [];
+    for (const q of rooms) {
+      const qb = bb(q), list = [];
+      for (const l of (q.light && q.light.lamps) || []) {
+        const lx = qb.x0 + l.x, ly = qb.y0 + l.y, top = Lv + (q.height_m || ceil);
+        if (lx < qb.x0 || lx > qb.x1 || ly < qb.y0 || ly > qb.y1) continue;
+        if (/pendant|bulb/.test(l.kind)) {
+          flexes.push(box(0.015, 0.015, 0.55, lx, ly, top - 0.55));
+          shades.push(cyl(0.07, 0.2, 0.16, lx, ly, top - 0.72, 14));
+          bulbs.push(cyl(0.05, 0.05, 0.08, lx, ly, top - 0.8, 10));
+          list.push({ x: lx, y: top - 0.85, z: -ly - OLD.z });
+        } else if (/table lamp/.test(l.kind)) {
+          flexes.push(box(0.015, 0.015, top - Lv - 1.75, lx - 0.4, ly, Lv + 1.75), box(0.015, 0.015, top - Lv - 1.75, lx + 0.4, ly, Lv + 1.75));
+          greens.push(box(1.3, 0.42, 0.14, lx, ly, Lv + 1.62));
+          bulbs.push(box(1.1, 0.3, 0.02, lx, ly, Lv + 1.6));
+          list.push({ x: lx, y: Lv + 1.55, z: -ly - OLD.z });
+        } else if (/tube/.test(l.kind)) list.push({ x: lx, y: top - 0.2, z: -ly - OLD.z });
+      }
+      if (list.length) ROOM_LAMPS.set(q.id, list);
+    }
+    put(g, flexes, plain('#1c1c1a'), 'lamp flex');
+    put(g, shades, plain('#d9cfb0'), 'lamp shades');
+    put(g, greens, plain('#24563a'), 'snooker lamp shades');
+    put(g, bulbs, M.tube, 'lamp bulbs');
     // the tubes over the room (rooms.json light: fluorescent tubes)
     const fr = bb(front);
     put(g, [box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.35, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08), box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.75, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08)], M.tube, 'tubes');
@@ -1195,8 +1242,13 @@ export function buildMapTown(scene, offset, renderer) {
       for (const f of floors) if (x > f.b.x0 - near && x < f.b.x1 + near && y > f.b.y0 - near && y < f.b.y1 + near) z = Math.min(z, f.z - 0.08);
       // B2: the Driving yard's hardstanding (data/labs.json drive_yard.yard) lies level at the street's height; the
       // drawn land is eased down under it and back to its own height over blend_m so nothing pokes through it
+      // PC2-2 (17 Dec): but never beside a plot or a way, which stay at their own levels: eased down there, the land
+      // left the back yards' walls and paving standing over daylight east of the yard (a wall floating, a bicycle and a
+      // grit bin seemingly on its top) and a 1.3 m step at their edge; there the land keeps its own height and rises
+      // from the yard as a bank
       const yd = Math.max(YARD.x0 - x, x - YARD.x1, YARD.y0 - y, y - YARD.y1);
-      if (yd < YARD.blend_m) {
+      const built = yd > 0 && (floors.some((f) => x > f.b.x0 - near && x < f.b.x1 + near && y > f.b.y0 - near && y < f.b.y1 + near) || MAP.roads.some((r) => distTo(r, x, y) < r.carriageway_m / 2 + Math.max((r.left && r.left.width_m) || 0, (r.right && r.right.width_m) || 0) + near));
+      if (yd < YARD.blend_m && !built) {
         const t = clamp(yd / YARD.blend_m, 0, 1), e = t * t * (3 - 2 * t);
         z = YARD.under + (z - YARD.under) * e;
       }
@@ -1224,6 +1276,10 @@ export function buildMapTown(scene, offset, renderer) {
     put(G, [shape(pos, uv, idx)], M.setts, 'the land');
     // B2: the Driving yard's open hardstanding, level asphalt at the street's own height (data/labs.json drive_yard.yard)
     put(G, [flat(YARD.x0, YARD.y0, YARD.x1, YARD.y1, YARD.level, 2)], M.asphalt, 'the driving yard');
+    // PC2-2: its barrier walls where the land beyond climbs (labs.json drive_yard.yard.barrier), cast concrete with a cope
+    const bh = YARD.barrier ? YARD.barrier.height_m : 0;
+    put(G, yardBarriers(YARD).map((w) => tbox(w.x1 - w.x0, w.y1 - w.y0, bh, (w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2, YARD.level, 1.2, false)), M.concrete, 'the yard barrier');
+    put(G, yardBarriers(YARD).map((w) => box(w.x1 - w.x0 + 0.06, w.y1 - w.y0 + 0.06, 0.06, (w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2, YARD.level + bh)), plain('#8f8c84'), 'the yard barrier cope');
     landAt = (x, y) => groundAt(x, y) - 0.02; // a thing off the ways stands a touch into the land, never over it
   }
 

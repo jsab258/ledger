@@ -9,6 +9,7 @@ import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
 import UI_TEXT from '../../data/ui-text.json' with { type: 'text' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
+import LABS from '../../data/labs.json' with { type: 'json' };
 import { num } from './data.js';
 
 const MAP = JSON.parse(MAP_TEXT);
@@ -194,6 +195,12 @@ export function doorRoomOf(id) {
   return e ? { room: e.room, x: doorById.get(id).x + e.nx * K('door.inside_m'), y: doorById.get(id).y + e.ny * K('door.inside_m') } : null;
 }
 export const roomExists = (id) => ROOM.has(id);
+// PC2-2: the way into a room from its frame door (rooms.json frame_door), as [x, y] on the map; the room's furniture
+// is laid out in that frame (w along the entry wall, d inward), as the renderer draws it
+export function roomInward(roomId) {
+  const r = ROOM.get(roomId), e = r && doorRoom.get(r.frame_door);
+  return e ? [e.nx, e.ny] : [0, 1];
+}
 const roomToDoor = new Map();
 for (const [id, e] of doorRoom) if (!roomToDoor.has(e.room)) roomToDoor.set(e.room, id);
 export function doorOfRoom(roomId) {
@@ -243,6 +250,20 @@ export const LAB_SOLIDS = MAP.plots.map((p) => {
   const b = bbox(p.outline);
   return { cx: (b.x0 + b.x1) / 2, cz: (b.y0 + b.y1) / 2, hx: (b.x1 - b.x0) / 2, hz: (b.y1 - b.y0) / 2, x0: b.x0, x1: b.x1, z0: b.y0, z1: b.y1 };
 });
+// PC2-2: the Driving yard's barrier walls (labs.json drive_yard.yard.barrier), on the yard's own edge, inside it
+export function yardBarriers(Y = LABS.drive_yard.yard) {
+  const b = Y.barrier, out = [];
+  if (!b) return out;
+  for (const side of b.sides.split(' ')) {
+    const t = b.thick_m;
+    if (side === 'east') out.push({ x0: Y.x1 - t, x1: Y.x1, y0: Y.y0, y1: Y.y1 });
+    else if (side === 'west') out.push({ x0: Y.x0, x1: Y.x0 + t, y0: Y.y0, y1: Y.y1 });
+    else if (side === 'north') out.push({ x0: Y.x0, x1: Y.x1, y0: Y.y1 - t, y1: Y.y1 });
+    else if (side === 'south') out.push({ x0: Y.x0, x1: Y.x1, y0: Y.y0, y1: Y.y0 + t });
+  }
+  return out;
+}
+for (const w of yardBarriers()) LAB_SOLIDS.push({ cx: (w.x0 + w.x1) / 2, cz: (w.y0 + w.y1) / 2, hx: (w.x1 - w.x0) / 2, hz: (w.y1 - w.y0) / 2, x0: w.x0, x1: w.x1, z0: w.y0, z1: w.y1 });
 export const LAB_POSTS = THINGS.map((t) => ({ x: t.x, z: t.y }));
 export function labBlocked(x, y, rad = K('walk.lamp_m')) {
   const fp = MAP.footprint;
@@ -341,8 +362,38 @@ export function roadAhead(x, y, yaw, screenOf) {
 }
 
 // the camera keeps clear of the same walls and posts (1.1.2: never inside a wall, body or car)
+// PC2-2 (17 Dec): the yards' walls (every plot that is not a building or the landing is walled on its outline, a gap
+// at each of its gates; render/maptown.js yard) keep the camera out too: it stood behind them, looking at a wall
+const GATE_HALF = K('yard.gate_m') / 2;
+const yardEdges = new Map();
+for (const p of MAP.plots) {
+  if (p.building || p.use === 'landing' || !Array.isArray(p.outline)) continue;
+  const gates = MAP.doors.filter((d) => d.plot === p.id);
+  p.outline.forEach((a, i) => {
+    const c = p.outline[(i + 1) % p.outline.length], e = { a, c, gates };
+    const x0 = Math.min(a[0], c[0]), x1 = Math.max(a[0], c[0]), y0 = Math.min(a[1], c[1]), y1 = Math.max(a[1], c[1]);
+    for (let cx = Math.floor((x0 - CELL) / CELL); cx <= Math.floor((x1 + CELL) / CELL); cx++)
+      for (let cy = Math.floor((y0 - CELL) / CELL); cy <= Math.floor((y1 + CELL) / CELL); cy++) {
+        const k = gkey(cx, cy);
+        if (!yardEdges.has(k)) yardEdges.set(k, []);
+        yardEdges.get(k).push(e);
+      }
+  });
+}
+function nearYardWall(x, y, margin) {
+  for (const { a, c, gates } of yardEdges.get(gkey(Math.floor(x / CELL), Math.floor(y / CELL))) || EMPTY) {
+    const dx = c[0] - a[0], dy = c[1] - a[1], l2 = dx * dx + dy * dy;
+    if (!l2) continue;
+    const f = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)), qx = a[0] + dx * f, qy = a[1] + dy * f;
+    if (Math.hypot(x - qx, y - qy) >= margin) continue;
+    if (gates.some((g) => Math.hypot(g.x - qx, g.y - qy) < GATE_HALF)) continue;
+    return true;
+  }
+  return false;
+}
 export function cameraBlocked(x, y, margin) {
   for (const b of nearBuildings(x, y)) if (polyDist(x, y, b.outline) < margin) return true;
+  if (nearYardWall(x, y, margin)) return true;
   for (const t of nearThings(x, y)) if (t.tall && Math.hypot(x - t.x, y - t.y) < t.r + margin) return true;
   return false;
 }

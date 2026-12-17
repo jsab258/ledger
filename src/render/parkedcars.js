@@ -124,8 +124,10 @@ const widthAt = (S, z) => {
   const fr = clamp01((z - (S.zF - 0.5)) / 0.5), rr = clamp01((S.zR + 0.46 - z) / 0.46);
   return S.halfW * (1 - 0.075 * fr * fr - 0.19 * Math.pow(fr, 6)) * (1 - 0.05 * rr * rr - 0.2 * Math.pow(rr, 6));
 };
+// PC2-2: the underside rises over the rear overhang, from the sill behind the rear arch to tail_lift_m at the tail
+const tailLift = (S, F, z) => (F.tail_lift_m || 0) * smoothstep(-S.axle - S.arch - 0.04, S.zR, z);
 function ringAt(S, F, z) {
-  const SILL = F.sill_m, TUMBLE = Math.tan(F.tumble_deg * D2R);
+  const SILL = F.sill_m + tailLift(S, F, z), TUMBLE = Math.tan(F.tumble_deg * D2R);
   const T = topAt(S, z), W = widthAt(S, z), yb = Math.min(S.belt, T - 0.03), g = smoothstep(0.07, 0.2, T - yb), Wl = W - 0.03, p = [];
   p[0] = [0, SILL];
   p[1] = [Wl * 0.55, SILL];
@@ -250,7 +252,7 @@ function shell(S, F) {
 }
 
 // A bumper with its valance: a C-section swept round one end of the car.
-function bumper(S, front) {
+function bumper(S, F, front) {
   const g = new Geo(), pts = [], zEnd = front ? S.zF : S.zR, sgn = front ? 1 : -1, z0 = sgn * (S.axle + S.arch + 0.03);
   const n = 12;
   for (let i = 0; i <= n; i++) {
@@ -262,6 +264,8 @@ function bumper(S, front) {
   // PC2 fix 2: the bumper's face carries a grey rubbing strip along its middle, as a 1990 saloon's moulded bumper did
   const prof = [[0.0, 0.262], [0.05, 0.3], [0.052, 0.355], [0.064, 0.362], [0.066, 0.4], [0.064, 0.418], [0.054, 0.425], [0.056, 0.47], [0.012, 0.52], [-0.02, 0.525]];
   const segCol = [BUMP, BUMP, STRIP, STRIP, STRIP, STRIP, BUMP, BUMP, BUMP];
+  const lift = front ? 0 : F.rear_bumper_lift_m || 0;
+  if (lift) for (const q of prof) q[1] += lift;
   const nrm = (i) => {
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1;
     return [(-tz / l) * sgn, (tx / l) * sgn]; // outward in (x, z)
@@ -444,10 +448,9 @@ function carBody(B, kind, look, lean = 0) {
   sh.flat.into(B, 'trim', DARK);
   sh.caps.into(B, 'paint', paint);
   sh.glass.into(B, 'glass', WHITE);
-  bumper(S, true).into(B, 'trim');
-  bumper(S, false).into(B, 'trim');
-  valance(S, true).into(B, 'paint', paint);
-  valance(S, false).into(B, 'paint', paint);
+  bumper(S, F, true).into(B, 'trim');
+  bumper(S, F, false).into(B, 'trim');
+  valance(S, true).into(B, 'paint', paint); // PC2-2: the front only; the tail rises behind the rear wheels (car_fit.tail_lift_m)
   const R = F.wheel_radius_m, Wd = F.wheel_width_m, wg = new Geo();
   for (const z of [S.axle, -S.axle]) for (const f of [1, -1]) wheel(wg, f * (widthAt(S, z) - 0.032 - Wd / 2), R, z, f, R, Wd);
   wg.smooth().into(B, 'wheel');

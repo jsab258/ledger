@@ -6,7 +6,7 @@
 // rest of the town's systems read them. Nothing is invented and no one is moved for the story: it is one
 // room seen in the frame that is on the screen.
 import { G } from '../state.js';
-import { ROOM, roomCentre } from './mapwalk.js';
+import { ROOM, roomCentre, roomInward } from './mapwalk.js';
 import { ROOMS as PROTO_ROOMS } from '../map.js';
 import { knownNames, heardNames, note } from '../ledger.js';
 import { num } from './data.js';
@@ -16,12 +16,15 @@ const COUNTER_SHARE = num('code.mapstand.counter_share');
 const BACK = new Map(); // person id -> the prototype record they had before they stood in the map room
 
 const counterOf = (room) => (room.objects || []).find((o) => o.kind === 'counter' && o.w && o.d) || null;
-// The first person at the counter's west end (the side the book is kept), the next either side of the middle.
-function spotAt(c, i) {
+// The first person at the counter's low end (the side the book is kept), the next either side of the middle.
+// PC2-2 (17 Dec): the counter is read in the room's own frame, as it is drawn: its length w runs along the entry
+// wall and the staff stand behind it, on the side away from the street door. Read in the map's x and y it stood
+// across the drawn counter in Mickey's office, and the middle one stood inside it.
+function spotAt(c, i, n) {
   const side = i === 0 ? -1 : i === 1 ? 0 : 1;
-  const x = c.x + side * c.w * COUNTER_SHARE;
-  const y = c.y + c.d / 2 + STAND_OFF;
-  return { x, y };
+  const across = Math.abs(n[0]) > Math.abs(n[1]), back = c.d / 2 + STAND_OFF;
+  const u = side * c.w * COUNTER_SHARE;
+  return across ? { x: c.x + Math.sign(n[0]) * back, y: c.y + u } : { x: c.x + u, y: c.y + Math.sign(n[1] || 1) * back };
 }
 // Mickey's letter, which Frank carries, names Sheila and says she knows the book (data/letters-and-print.json,
 // letter_mickey_will). It is the one name the room gives him before anyone speaks; it keeps the prompt true.
@@ -45,7 +48,7 @@ export function standInRoom(roomId) {
     if (P.dead || P.gone || P.busy || P.space !== r.place) continue;
     if (!BACK.has(P.id))
       BACK.set(P.id, { space: P.space, x: P.x, z: P.z, ang: P.ang, goalKey: P.goalKey, route: P.route, moving: P.moving, state: P.state });
-    const s = spotAt(c, i);
+    const s = spotAt(c, i, roomInward(roomId));
     P.mapRoom = roomId;
     P.space = roomId;
     P.x = s.x;
