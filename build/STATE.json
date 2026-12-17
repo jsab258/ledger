@@ -4958,8 +4958,8 @@
    "role": "verify",
    "step": "B3",
    "start": "2026-12-17T12:43+01:00",
-   "end": "2026-12-17T13:42+01:00",
-   "minutes": 59,
+   "end": "2026-12-17T13:50+01:00",
+   "minutes": 67,
    "status": "in hand",
    "session_tokens": {
     "builder_tokens": {
@@ -4976,7 +4976,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/386032f0-8683-5afc-b381-e60b27bc566a.jsonl"
    },
    "session_ms": "not reported",
-   "note": "Checked B3 attempt 3 (ready). Checks 1, 2, 3, 5 and 7 pass, check 6 drafted with B-210 to B-212 accepted, check 4 part run: A3-O1's probe could not hear data/sounds.json once it was imported with two import attributes (esbuild keys the input with them); amended on stage-1-build af5944bbf with an audit line and a planted fault, A3 then passes twice. Owed in in_hand: A4-O2 alone, A6, B2-O5 and O6's judged halves, A1, A2, A4a, B1, C5, C5b. Pictures: B2-O5 by the blind judge (12 frames, 0 fails); not blind otherwise: commit subjects naming the builder were seen before the checks. Tracker: see below. First role of this session. Model: Claude Opus 5.5."
+   "note": "Checked B3 attempt 3 (ready). Checks 1, 2, 3, 5 and 7 pass, check 6 drafted with B-210 to B-212 accepted, check 4 part run: A3-O1's probe could not hear data/sounds.json once it was imported with two import attributes (esbuild keys the input with them); amended on stage-1-build af5944bbf with an audit line and a planted fault, A3 then passes twice. Owed in in_hand: A4-O2 alone, A6, B2-O5 and O6's judged halves, A1, A2, A4a, B1, C5, C5b. Pictures: B2-O5 by the blind judge (12 frames, 0 fails); not blind otherwise: commit subjects naming the builder were seen before the checks. Tracker: updated, document u-202612171339. A4-O2 (alone) and A6 still running at the end, unfinished. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
