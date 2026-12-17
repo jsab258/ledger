@@ -648,6 +648,14 @@
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state.",
      "owner": "the look job (his pick A, 15 Dec 15:48): its pass redraws the picture at control after New game"
+    },
+    {
+     "n": 2,
+     "from": "review 14",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "On The Quay in the grey day the water beside the quay is drawn as a flat near-white sheet. Seed 1990, route H, minute 1031 (17:11, overcast, no sun): over rows 450 to 600 at the frame's right the water's mean is (204, 202, 200) against the sky's (139, 134, 133), with no ripple or reflection in it; water seen steeply down from the quay brighter than the sky it reflects reads as fog or glare. Rubric fail: scene readable.",
+     "seen": "build/diag/review-14-f1.jpg"
     }
    ]
   },
@@ -809,6 +817,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "Played by pad, the drill's instruction names keyboard keys only ('Turn left: hold A', 'Turn right: hold D'); on a pad A is the face button, not a turn. Only Reset names the pad (Y). Rubric fail: action matching state."
+    },
+    {
+     "n": 3,
+     "from": "review 14",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The Camera re-centre drill starts at 04:00 and is drawn almost black: seed 1990, route R, frames 3 to 6 are 74 to 77% near black (mean luma 12 to 13), the pavement, wall and Frank one dark mass; Frank is not visible in frame 4. A drill about the camera behind Frank cannot be read. Extends review 12's finding against the Turns drill to a second drill. Rubric fail: scene readable, people grounded.",
+     "seen": "build/diag/review-14-f3.jpg"
     }
    ]
   },
@@ -926,7 +942,16 @@
     "build": "a8eaf200814a",
     "checks": "1 guard clean (only the attempt 2 verifier's own failure picture); 2 O1 to O7 twice on both seeds, the same record but the real-time list of sounds heard; 3 route P on seed 20261207 (route R not valid for the labs, amendment owed); 4 A1 (O2 alone), A2 twice, A3 twice (after the probe amendment af5944bbf), A4, A5, A6, A4a O1, O2 and O4, B1, B2 (O5 by the blind judge, O6 by this verifier's reviewer record), C5 O1 to O5 and O7, C5b O1 and O4 to O6, all pass; A4a-O3's judged fails show on the head or come from the first-slot capture fault under load (audit line); 5 lints, dead rules, validator, frozen copies, cover check, door contract (49,478 lines) clean, monitors over 6,000 ticks the same ten kinds as the head; 6 B-210 to B-212 accepted; 7 the 13 rows homed, hand-off valid, no save bump; 8 no floor."
    },
-   "green_commit": "0356dafa6"
+   "green_commit": "0356dafa6",
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 14",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Thin: two engines sound in the cab. B3's car_engine (cabAudio, by rpm) plays, and A1's unnamed stand-in sawtooth (engO, gain 0.055 while G.tom.inCar, pitched 48 + 9 x speed) still plays under it, on the effects bus with no ledgerSound, so mix() never hears it."
+    }
+   ]
   },
   {
    "id": "B2f",
@@ -5102,6 +5127,26 @@
    },
    "session_ms": "not reported",
    "note": "Finished B3's check from in_hand (neither commit moved). A1-O2 alone passes; A4a-O3 settled: on an idle machine branch and head drew frame 1 right on both seeds twice, so the earlier fails were the harness's first-slot capture fault under load; frame 5's office fails pixel-alike on the head (A4a's open findings 1 and 2). C5 O4, O5 and O7 pass. B3 green at 0356dafa6: merged, six yard drivers frozen, codebase map regenerated, 13 coverage rows homed and green, diagnostics deleted, no save to pin. B3b not opened (no time for its calibration). Pictures: A4a-O3 by the blind judge; not blind otherwise (the builder's model seen in commit subjects earlier in this session). Tracker: updated, document u-202612171534. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1542-review",
+   "role": "review",
+   "step": "review-14",
+   "start": "2026-12-17T15:44+01:00",
+   "end": "2026-12-17T16:03+01:00",
+   "minutes": 19,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 145,
+     "cache_read": 8973439,
+     "cache_write": 149374,
+     "output": 35898
+    },
+    "total": 9158856
+   },
+   "session_ms": "not reported",
+   "note": "Review 14 at 2,916.2 builder minutes: C5b's street by H on 1990, A6's core by R on 20261207 with Save and quit and Continue, B1's Camera re-centre drill by R on 1990; 20 keyframes judged (keyframe_rubric.py check: 0 problems, 9 rubric fails); five code pieces (four real, src/audio.js thin). Three findings: C5b, B3, B1. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5450,6 +5495,41 @@
     }
    ],
    "record": "build/REVIEWS/review-13.json"
+  },
+  {
+   "n": 14,
+   "at": "2026-12-17T16:08+01:00",
+   "by": "hb-20261217-1542-review",
+   "at_builder_minutes": 2916.2,
+   "played": "C5b's street along S01's walk after an hour waited (route H, seed 1990), A6's core with a reload before Mickey's door, then Save and quit and Continue on a fresh page (route R, seed 20261207), B1's Camera re-centre drill with a reload inside it (route R, seed 1990); 20 keyframes judged",
+   "code": "src/render/parkedcars.js, src/main.js, src/saving.js, src/render/sync.js real; src/audio.js thin",
+   "findings": [
+    {
+     "n": 1,
+     "step": "C5b",
+     "kind": "rubric",
+     "rows": "C5b Finish (far haze, sun glare; the grey day); LOOK-F01-GROUND, LOOK-F01-POST",
+     "what": "On The Quay in the grey day the water beside the quay is drawn as a flat near-white sheet. Seed 1990, route H, minute 1031 (17:11, overcast, no sun): over rows 450 to 600 at the frame's right the water's mean is (204, 202, 200) against the sky's (139, 134, 133), with no ripple or reflection in it; water seen steeply down from the quay brighter than the sky it reflects reads as fog or glare. Rubric fail: scene readable.",
+     "review": "build/REVIEWS/review-14.json"
+    },
+    {
+     "n": 2,
+     "step": "B3",
+     "kind": "code",
+     "rows": "5.5.5; SND-08 (data/sounds.json car_engine); src/audio.js audioStep lines 519 to 521 and cabAudio",
+     "what": "Thin: two engines sound in the cab. B3's car_engine (cabAudio, by rpm) plays, and A1's unnamed stand-in sawtooth (engO, gain 0.055 while G.tom.inCar, pitched 48 + 9 x speed) still plays under it, on the effects bus with no ledgerSound, so mix() never hears it.",
+     "review": "build/REVIEWS/review-14.json"
+    },
+    {
+     "n": 3,
+     "step": "B1",
+     "kind": "rubric",
+     "rows": "6.11.2 Camera re-centre; LAB-WALK; data/labs.json LAB-WALK-RECENTRE start.hour 4 ('builder's first value')",
+     "what": "The Camera re-centre drill starts at 04:00 and is drawn almost black: seed 1990, route R, frames 3 to 6 are 74 to 77% near black (mean luma 12 to 13), the pavement, wall and Frank one dark mass; Frank is not visible in frame 4. A drill about the camera behind Frank cannot be read. Extends review 12's finding against the Turns drill to a second drill. Rubric fail: scene readable, people grounded.",
+     "review": "build/REVIEWS/review-14.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-14.json"
   }
  ],
  "failure_events": [
@@ -5536,6 +5616,10 @@
   {
    "at": "2026-12-17T09:04+01:00",
    "what": "review 13: two findings against B2: by pad, the Driving yard's in-cab prompt draws the keyboard's E for Get out; the yard's cab shows no brake light when braking. B2's share out of the green count until a verifier writes its oracle and it is mended."
+  },
+  {
+   "at": "2026-12-17T16:08+01:00",
+   "what": "review 14: three findings: C5b (the water by the quay a flat near-white sheet brighter than the overcast sky in the grey day), B3 (two engines in the cab: A1's unnamed stand-in still plays under car_engine), B1 (the Camera re-centre drill drawn almost black at its 04:00 start, Frank hidden). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
   }
  ],
  "progress": [
