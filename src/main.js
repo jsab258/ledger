@@ -1247,6 +1247,7 @@ function placeDriveStart(drill) {
   initYardBoot(); // GV-01: the boot shut and empty, the box on the ground
   driveLabStart(c);
   cabCamReset(QR.CAB.veh, camera);
+  yardCam = t.inCar ? c : null; // the chase camera is on the cab he sits in (on foot at Fare stop: his own camera)
   setPaused(false, 'a lab drill');
   ui.shot = false;
   ui.inScene = false;
@@ -1743,7 +1744,10 @@ function loadWeek(json, phase, ownSeed = false) {
   // Frank the same way after a load
   restoreHands(got.view);
   countersBack();
-  if (inDriveLab) cabCamReset(QR.CAB.veh, camera);
+  if (inDriveLab) {
+    cabCamReset(QR.CAB.veh, camera);
+    yardCam = drivenCar();
+  }
   snapCam();
   if (rooms.lockDoor) rooms.lockDoor.visible = !G.story.ended;
   show('hud', true);
@@ -1803,6 +1807,7 @@ passStopwatch(stopwatch);
 simStopwatch((which) => lap(SIM_LAP[which]));
 let stepped = false,
   frames = 0;
+let yardCam = null; // B3: the car the Driving yard's chase camera was last set behind (null while he is on foot)
 let LOGIC_STEPS = 0; // logic steps since launch (B3: the drive log's step and the door's counter read the same number)
 let stepsSinceDraw = 0; // logic steps since the last drawn frame: with none, the picture drawn is still the true one
 function fixedStep() {
@@ -2012,8 +2017,18 @@ function logic(dt) {
     } else dialogTick(dt);
     lap(P_PAGE);
     if (!held) {
-      if (lab.drive) cabCamStep(dt, QR.CAB.veh, camera);
-      else stepCamera(dt);
+      // B2's chase camera at the wheel, on the car he drives (B3: re-set behind a car when he is seated in it, the
+      // cab or a parked car he took); on foot in the yard, his own camera follows him, as in the walking lab
+      if (lab.drive && G.tom.inCar && QR.CAB.live) {
+        if (yardCam !== drivenCar()) {
+          cabCamReset(QR.CAB.veh, camera);
+          yardCam = drivenCar();
+        }
+        cabCamStep(dt, QR.CAB.veh, camera);
+      } else {
+        if (lab.drive) yardCam = null;
+        stepCamera(dt);
+      }
     }
     lap(P_CAMERA);
     return;

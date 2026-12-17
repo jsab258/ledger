@@ -46,6 +46,7 @@ const state = () =>
       boot: G.car.boot ? { open: !!G.car.boot.open, contents: G.car.boot.contents.map((i) => i.kind) } : null,
       cars: ((G.lab && G.lab.yardCars) || []).map((c) => ({ id: c.id, x: c.x, z: c.z, ang: c.ang, v: c.v, locked: !!c.locked })),
       driving: G.lab && G.lab.driving ? G.lab.driving.id : null,
+      yaw: G.env.camYaw(),
       noiseP: t.noiseP || 0,
       faults: (window.LEDGER.game && window.LEDGER.game.faults) || [],
     };
@@ -75,7 +76,8 @@ let st = await state();
 check('the Driving yard opens at the yard start, Frank at the wheel', st.drive && st.drill === 'LAB-DRIVE-YARD' && st.inCar && st.cx === 23 && st.cz === 42, { drill: st.drill, inCar: st.inCar, car: [st.cx, st.cz] });
 check('the yard holds two parked cars (one open, one locked) and the boot starts shut and empty', st.cars.length === 2 && st.cars.some((c) => !c.locked) && st.cars.some((c) => c.locked) && st.boot && !st.boot.open && st.boot.contents.length === 0, { cars: st.cars, boot: st.boot });
 
-// walking in the yard: W A S D in the map's frame (cam.yaw 0: W north +y, S south, D east +x, A west)
+// walking in the yard: W A S D against the camera's yaw in the map's frame (yaw 0: W north +y, D east +x); on foot
+// the yard's camera is his own (it swings behind him as he walks), so each step reads it afresh
 const held = new Set();
 const setKeys = async (wantIn) => {
   const want = new Set(wantIn);
@@ -87,9 +89,10 @@ const walkTo = async (tx, tz, tol = 0.28, max = 700) => {
     const s = await state();
     const dx = tx - s.fx, dz = tz - s.fz;
     if (Math.hypot(dx, dz) <= tol) { await setKeys([]); return s; }
+    const a = s.yaw, f = dx * Math.sin(a) + dz * Math.cos(a), r = dx * Math.cos(a) - dz * Math.sin(a);
     const want = new Set();
-    if (dx > 0.1) want.add('KeyD'); else if (dx < -0.1) want.add('KeyA');
-    if (dz > 0.1) want.add('KeyW'); else if (dz < -0.1) want.add('KeyS');
+    if (r > 0.1) want.add('KeyD'); else if (r < -0.1) want.add('KeyA');
+    if (f > 0.1) want.add('KeyW'); else if (f < -0.1) want.add('KeyS');
     await setKeys(want);
     await door.tick({ steps: 4 });
   }
@@ -171,19 +174,28 @@ const bootHeard = (mix.sounds || []).some((s) => s.name === 'car_boot');
 check('the boot lid shutting is heard by mix() as car_boot', bootHeard, { sounds: (mix.sounds || []).map((s) => s.name) });
 
 // ================= Reset: the yard back at its start =================
+const START = { cab: [23, 42], yard_parked_open: [14.5, 43], yard_parked_locked: [10.5, 43] };
+const carOf = (s, id) => s.cars.find((c) => c.id === id);
+const at = (p, q, tol = 1e-6) => Math.abs(p[0] - q[0]) <= tol && Math.abs(p[1] - q[1]) <= tol;
+const allAtStart = (s) => at([s.cx, s.cz], START.cab) && s.cars.every((c) => at([c.x, c.z], START[c.id]) && c.ang === 0);
 await tap('KeyR');
 await door.tick({ steps: 6 });
 st = await state();
-check('Reset puts the cab back at the yard start, boot shut and empty, parked cars fresh', st.inCar && st.cx === 23 && st.cz === 42 && st.boot.open === false && st.boot.contents.length === 0 && st.cars.every((c) => !c.taken), { car: [st.cx, st.cz], boot: st.boot, cars: st.cars });
+check('Reset puts the cab back at the yard start, boot shut and empty, parked cars at their starts', st.inCar && allAtStart(st) && st.boot.open === false && st.boot.contents.length === 0 && st.driving === null && st.cars.find((c) => c.id === 'yard_parked_locked').locked, { car: [st.cx, st.cz], boot: st.boot, cars: st.cars, driving: st.driving });
 
-// ================= (a) 1.2.10: a parked car by its door, timed getin =================
+const SHOTS = process.env.SHOTS || null;
+const shot = async (name) => { if (SHOTS) await g.page.screenshot({ path: join(SHOTS, seed + '-' + name + '.jpg'), type: 'jpeg', quality: 80 }); };
+
+// ================= (a) 1.2.10: a parked car by its door, timed getin, driven as itself =================
 outSteps = await getOut();
 check('out of the cab again on foot', outSteps !== null && outSteps <= 120, { steps: outSteps });
+const cabLeft = [(await state()).cx, (await state()).cz];
 // the open parked car stands at (14.5, 43), heading north; its driver's door point is (15.4, 43.3)
 await walkTo(16.5, 43.3, 0.25);
 await settle();
 pr = await prompts();
 check('at the open parked car\'s door the prompt offers to get in', pr.some((p) => /^E:/i.test(p) && /get in the parked car/i.test(p)), pr);
+await shot('open-before');
 await tap('KeyE');
 await door.tick({ steps: 60 });
 const midEnter = await state();
@@ -192,18 +204,72 @@ const enterSteps = enterRemainder === null ? null : 60 + enterRemainder;
 check('the parked car is not yet entered halfway through the timed move', midEnter.inCar === false, { inCar: midEnter.inCar });
 check('the parked car is entered by its door in 120 logic steps (2.0 s, within 1.5 to 2.5 s)', enterSteps === 120, { steps: enterSteps });
 st = await state();
-check('seated in the parked car: Frank at the wheel of the car at its place, the car his to drive', st.inCar && Math.abs(st.cx - 14.5) < 1e-6 && Math.abs(st.cz - 43.0) < 1e-6 && st.keys && st.cars.find((c) => c.id === 'yard_parked_open').taken === true, { car: [st.cx, st.cz], keys: st.keys, cars: st.cars });
+let oc = carOf(st, 'yard_parked_open');
+check('seated in the parked car: he sits in that car where it stands; the car and the cab have not moved', st.inCar && st.driving === 'yard_parked_open' && at([oc.x, oc.z], START.yard_parked_open) && at([st.fx, st.fz], START.yard_parked_open) && at([st.cx, st.cz], cabLeft), { driving: st.driving, frank: [st.fx, st.fz], taken: [oc.x, oc.z], cab: [st.cx, st.cz], cabLeft });
+await door.tick({ steps: 30 });
+await shot('open-after');
+// drive it: W, then S to a stop; its own record moves, the cab stays, the log reads the car he drives
+const logFrom = await g.page.evaluate(() => window.LEDGER.driveLog(0).length);
+await key('KeyW', 'down');
+await door.tick({ steps: 90 });
+const mid = await state();
+const midLog = await g.page.evaluate((f) => window.LEDGER.driveLog(f), logFrom);
+await key('KeyW', 'up');
+await key('KeyS', 'down');
+const stopN = await stepsUntil((s) => Math.abs(carOf(s, 'yard_parked_open').v) < 0.3, 300);
+await key('KeyS', 'up');
+await door.tick({ steps: 20 });
+st = await state();
+oc = carOf(st, 'yard_parked_open');
+const lastRow = midLog[midLog.length - 1] || {};
+const midCar = carOf(mid, 'yard_parked_open');
+check('driving the taken car moves that car (more than 2 m), Frank with it; the cab stays where he left it', Math.hypot(oc.x - START.yard_parked_open[0], oc.z - START.yard_parked_open[1]) > 2 && at([st.fx, st.fz], [oc.x, oc.z]) && at([st.cx, st.cz], cabLeft), { taken: [oc.x, oc.z], frank: [st.fx, st.fz], cab: [st.cx, st.cz], stopN });
+check('the drive log reads the car he drives (its speed in that step), a row a step', midLog.length === 90 && Math.abs(lastRow.mph - Math.abs(midCar.v) * 2.2369362920544) < 0.01 && midLog.some((r) => r.mph > 1), { rows: midLog.length, lastMph: lastRow.mph, carMph: Math.abs(midCar.v) * 2.2369362920544 });
+const stopped = [oc.x, oc.z, oc.ang];
+outSteps = await getOut();
+st = await state();
+oc = carOf(st, 'yard_parked_open');
+check('out of the taken car on foot; it is left where it stopped', outSteps !== null && outSteps <= 120 && !st.inCar && st.driving === null && at([oc.x, oc.z], [stopped[0], stopped[1]], 0.02), { steps: outSteps, stopped, now: [oc.x, oc.z] });
+const leftAt = [oc.x, oc.z, oc.ang];
+await door.tick({ steps: 60 });
+st = await state();
+oc = carOf(st, 'yard_parked_open');
+check('standing left, the taken car does not move again, nor the cab', oc.x === leftAt[0] && oc.z === leftAt[1] && oc.ang === leftAt[2] && at([st.cx, st.cz], cabLeft), { leftAt, now: [oc.x, oc.z, oc.ang], cab: [st.cx, st.cz] });
+// back to the cab and in again, as before: south down the taken car's left side, then east behind where it stood
+await walkTo(12.9, 40.0, 0.4);
+await walkTo(19.0, 40.0, 0.4);
+await walkTo(21.45, 42.0, 0.3);
+await settle();
+pr = await prompts();
+check('at the cab the prompt offers to get in car two', pr.some((p) => /get in car two/i.test(p)), pr);
+await tap('KeyE');
+const cabIn = await stepsUntil((s) => s.inCar, 200);
+st = await state();
+check('back in the cab in 120 steps, the cab where he left it, Frank in it', cabIn === 120 && st.driving === null && at([st.cx, st.cz], cabLeft) && at([st.fx, st.fz], cabLeft), { steps: cabIn, cab: [st.cx, st.cz], frank: [st.fx, st.fz], driving: st.driving });
+await key('KeyW', 'down');
+await door.tick({ steps: 60 });
+await key('KeyW', 'up');
+await door.tick({ steps: 10 });
+st = await state();
+oc = carOf(st, 'yard_parked_open');
+check('the cab drives again; the taken car stays where it was left', Math.hypot(st.cx - cabLeft[0], st.cz - cabLeft[1]) > 0.5 && oc.x === leftAt[0] && oc.z === leftAt[1], { cab: [st.cx, st.cz], taken: [oc.x, oc.z] });
+await tap('KeyR');
+await door.tick({ steps: 6 });
+st = await state();
+check('Reset puts every car back at its start: the cab and both parked cars', st.inCar && allAtStart(st) && st.driving === null, { cab: [st.cx, st.cz], cars: st.cars, driving: st.driving });
 
 // ================= (b) 1.2.10: a locked car forced in about 6 s, heard by mix() =================
 outSteps = await getOut();
-check('out of the taken car on foot at its left side', outSteps !== null && outSteps <= 120 && Math.abs((await state()).cx - 14.5) < 1e-6, { steps: outSteps });
-// the locked car stands 4 m north at (14.5, 47); its driver's door point is (15.4, 47.3)
-// north along the taken car's left side, clear of it, then east to the door
-await walkTo(12.95, 46.8, 0.35);
-await walkTo(16.5, 47.3, 0.25);
+check('out of the cab on foot for the locked car', outSteps !== null && outSteps <= 120, { steps: outSteps });
+// the locked car stands at (10.5, 43) beside the open one; its driver's door point is (11.4, 43.3): round the
+// open car's tail, then up the gap between the two
+await walkTo(18.0, 39.3, 0.4);
+await walkTo(12.5, 39.3, 0.3);
+await walkTo(12.5, 43.3, 0.25);
 await settle();
 pr = await prompts();
 check('at the locked car\'s door the prompt offers to force it, E held', pr.some((p) => /^E:/i.test(p) && /force the door/i.test(p)), pr);
+await shot('locked-before');
 await key('KeyE', 'down'); // verb:force: E held
 await door.tick({ steps: 300 });
 const midForce = await state();
@@ -213,7 +279,8 @@ const forceSteps = forceRemainder === null ? null : 300 + forceRemainder;
 await key('KeyE', 'up');
 check('the locked car is forced in 360 logic steps (6 s, about 6 s)', forceSteps === 360, { steps: forceSteps });
 st = await state();
-check('after forcing Frank is seated in the locked car at its place', st.inCar && Math.abs(st.cx - 14.5) < 1e-6 && Math.abs(st.cz - 47.0) < 1e-6 && st.cars.find((c) => c.id === 'yard_parked_locked').taken === true, { car: [st.cx, st.cz], cars: st.cars });
+const lc = carOf(st, 'yard_parked_locked');
+check('after forcing Frank is seated in the locked car where it stands; the cab and the open car where they were', st.inCar && st.driving === 'yard_parked_locked' && !lc.locked && at([lc.x, lc.z], START.yard_parked_locked) && at([st.fx, st.fz], START.yard_parked_locked) && at([st.cx, st.cz], START.cab) && at([carOf(st, 'yard_parked_open').x, carOf(st, 'yard_parked_open').z], START.yard_parked_open), { driving: st.driving, frank: [st.fx, st.fz], cars: st.cars, cab: [st.cx, st.cz] });
 check('the force carries at the force reach (noise radius set > 0)', st.noiseP > 0, { noiseP: st.noiseP });
 // mix(): door_forced heard within 6 steps after the force, read after 25-60 ms as the oracle does
 let forceHeard = false,
@@ -226,6 +293,8 @@ for (let n = 0; n < 6 && !forceHeard; n++) {
   if (!forceHeard) await door.tick({ steps: 1 });
 }
 check('the forced entry is heard by mix() as door_forced within 6 steps', forceHeard, { sounds: forceSounds.slice(0, 8) });
+await door.tick({ steps: 30 });
+await shot('locked-after');
 
 check('no game fault was logged in any run', st.faults.length === 0 && g.errors.length === 0, { faults: st.faults, errors: g.errors });
 const bad = results.filter((r) => !r.ok);
