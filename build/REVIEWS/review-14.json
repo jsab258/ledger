@@ -1,0 +1,582 @@
+{
+ "n": 14,
+ "run": "hb-20261217-1542-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-17T16:08+01:00",
+ "head": "stage-1-build 35aae7e93 (B3 green at 0356dafa6; B3b, B2f next); game built from it with the ready-made start (build a8eaf200814a)",
+ "at_builder_minutes": 2916.2,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3"
+ ],
+ "independence": "Fresh: the first role of its session. It read no hand-off, PROGRESS.md or DECISIONS.md, and no step's attempt_builder line. Judged by this reviewer, not by the blind judge (the review brief does not send it there).",
+ "played_note": "Three green parts by seed 20261231 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look, C5b's street, B1's walking lab, B2's cab and B3's driving yard, then a route from each part's own Routes line (C5b's none: all five) and a seed for each by the same generator; B1's drill by random.Random(seed+1).choice of its five): C5b's street by H on 1990, A6's core by R on 20261207, B1's Camera re-centre drill by R on 1990. One browser at a time, the frozen drivers under harness/perturb.mjs, keyframes by harness/keyframes.mjs from a capture script outside the repository. A6's play spans two pages (the quit closes the first), captured as two sets and judged as one, core-R-20261207-whole (frames 1 to 5 the first page, 6 to 8 the fresh page after Continue).",
+ "played": [
+  {
+   "set": "street-H-1990",
+   "part": "C5b's street along S01's walk",
+   "seed": 1990,
+   "route": "H",
+   "how": "New game; route H held the wait key from minute 936 until an hour on (1,801 steps), then the frozen S01 walk driver to Mickey's door; keyframes at steps 1,500, 3,000, 4,500 and 6,000 and at the end",
+   "result": "walked from the landing to Mickey's door, 16:36 to 17:35 by the game clock after the hour; faults 0; no page error",
+   "applied": {
+    "route": "H",
+    "from": 936,
+    "to": 996.0,
+    "steps": 1801,
+    "complete": true
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "part": "A6's core saved and continued",
+   "seed": 20261207,
+   "route": "R",
+   "how": "New game; the frozen S01 walk under route R (mark 1,499 by pickMark in A6's window 1,300 to 2,000, replay 600); at Mickey's door Esc, 'Save and quit to the title', the page closed with its storage kept, a fresh page on the same seed, 'Continue: Monday', 30 s of play and W held 4 s",
+   "result": "after the restore the walk reached Mickey's door; Save and quit gave the title with Continue; Continue gave control in 45 steps with Frank at Mickey's door, minute 1010; no page error on either page",
+   "applied": {
+    "route": "R",
+    "mark": 1499,
+    "replay": 600,
+    "saved": true,
+    "restored": true,
+    "complete": true
+   }
+  },
+  {
+   "set": "lab-R-1990",
+   "part": "B1's walking lab, the Camera re-centre drill",
+   "seed": 1990,
+   "route": "R",
+   "how": "the drill first by keys (26 start steps, 107 in all) for B1's own routeWindow (lo 27, hi 66, replay 20); then the frozen recentre driver's start and play under route R (mark 55, restored at 75); keyframes at the title, steps 29, 54, 82 and 107, and the end",
+   "result": "the drill completed after the reload; faults 0; no page error",
+   "applied": {
+    "route": "R",
+    "mark": 55,
+    "replay": 20,
+    "saved": true,
+    "restored": true,
+    "complete": true
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-14 (outside git); pictures kept: build/diag/review-14-f1.jpg (finding 1), build/diag/review-14-f3.jpg (finding 3)",
+ "keyframes": [
+  {
+   "set": "street-H-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title's backdrop street, wet tarmac, terraces and lamps clearly drawn"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the autosave notice whole and legible at the top"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the picture is still the title's backdrop street (another street, its sign 'MICKY'S CARS') at the moment control reads true, captured with no step after the last input; the same hand-over lag of a few steps review 13 measured, not counted"
+    }
+   }
+  },
+  {
+   "set": "street-H-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing deck, the quay, crates and the brick terrace readable in grey light"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck boards with his case, feet on the planks"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "route H's wait: Frank standing still while the hour passes (minute 986 of 936 to 996)"
+    }
+   }
+  },
+  {
+   "set": "street-H-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty, the quay wall, terraces, harbour and cranes readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards at the rail, grounded"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the jetty after the hour handed over, minute 1006"
+    }
+   }
+  },
+  {
+   "set": "street-H-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty and quay readable; a dark blue board fills the left quarter of the frame (review 10's board, seen again, not hiding Frank here)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank grounded on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking on along the jetty, minute 1018.5"
+    }
+   }
+  },
+  {
+   "set": "street-H-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "The Quay at minute 1031 (17:11, the grey day, no sun): the water beside the quay is a flat near-white sheet with no detail, mean (204, 202, 200) over rows 450 to 600 at the right against the overcast sky's (139, 134, 133): water seen steeply down from the quay brighter than the sky it reflects, reading as fog or glare, not water"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the setts of the quay pavement, his shadow-side grounded"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking north along The Quay toward Mickey's"
+    }
+   }
+  },
+  {
+   "set": "street-H-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office and Laverack's, the taxi bay and the wet road, clearly drawn"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the pavement at Mickey's window"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt 'E Go into Mickey's' whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at Mickey's door played by keys, the prompt draws E: matches"
+    }
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title's backdrop street, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the autosave notice whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the picture is still the title's backdrop street (another street, its sign 'MICKY'S CARS') at the moment control reads true, captured with no step after the last input; the same hand-over lag of a few steps review 13 measured, not counted"
+    }
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty, quay wall, terraces and harbour readable in grey rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards at the rail, grounded"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk at step 1,200, before the mark at 1,499"
+    }
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty and quay readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank grounded on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk at step 2,600 after the save at 1,499 and the restore at 2,099; the walk went on from the restored place"
+    }
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the pause menu over the dimmed street, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in view behind the menu"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nine menu items whole and legible, Resume focused"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Esc at Mickey's door: paused, Resume holds the focus"
+    }
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Mickey's corner, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the menu legible; the strap line 'A design testbed for one week on Quay' cut at the bottom edge (review 4's finding against A4, seen again)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "after Save and quit to the title: the title offers 'Continue: Monday'"
+    }
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title's backdrop street with two cabs and passers-by, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the passers-by stand on the pavement"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the picture is still the title's backdrop street (another street, its sign 'MICKY'S CARS') at the moment control reads true, 45 steps after Continue, captured on the step control came back; the same hand-over lag of a few steps review 13 measured, not counted"
+    }
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's corner, the taxi bay and the quay readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the pavement at Mickey's window, grounded"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt 'E Go into Mickey's' whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "30 s after Continue on a fresh page: Frank where the save left him, at Mickey's door, minute 1010"
+    }
+   }
+  },
+  {
+   "set": "core-R-20261207-whole",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's window close, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank grounded on the pavement"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "W held four seconds: Frank walked up against the shop front, as the keys asked"
+    }
+   }
+  },
+  {
+   "set": "lab-R-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the dusk street, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title menu legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before the Labs menu"
+    }
+   }
+  },
+  {
+   "set": "lab-R-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title's backdrop street, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill's banner 'Camera re-centre Step right off the camera line: hold D' whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the picture is still the title's backdrop street (another street, its sign 'MICKY'S CARS') three steps after the drill's start gave control; the same hand-over lag of a few steps review 13 measured, not counted"
+    }
+   }
+  },
+  {
+   "set": "lab-R-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the Camera re-centre drill at its start hour 4 (data/labs.json LAB-WALK-RECENTRE start.hour 4, 'builder's first value'): 77% of the frame near black (mean luma 12.3), the pavement, the walls and Frank one dark mass below a dark horizon; a drill about where the camera sits behind Frank cannot be read"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank (the harness reads one person at the centre) cannot be told from the ground and the wall's dark mass"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking on along the pavement as the cue says"
+    }
+   }
+  },
+  {
+   "set": "lab-R-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the Camera re-centre drill at its start hour 4 (data/labs.json LAB-WALK-RECENTRE start.hour 4, 'builder's first value'): 76% of the frame near black (mean luma 12.6), the pavement, the walls and Frank one dark mass below a dark horizon; a drill about where the camera sits behind Frank cannot be read"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank not visible at all in the dark"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the reload's mark (step 55) past; walking on"
+    }
+   }
+  },
+  {
+   "set": "lab-R-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the Camera re-centre drill at its start hour 4 (data/labs.json LAB-WALK-RECENTRE start.hour 4, 'builder's first value'): 76% of the frame near black (mean luma 12.4), the pavement, the walls and Frank one dark mass below a dark horizon; a drill about where the camera sits behind Frank cannot be read"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank a faint shape at the centre, not grounded to anything the eye can see"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner 'Camera re-centre complete' whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "after the restore (back to step 55 at 75), the drill completes"
+    }
+   }
+  },
+  {
+   "set": "lab-R-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the Camera re-centre drill at its start hour 4 (data/labs.json LAB-WALK-RECENTRE start.hour 4, 'builder's first value'): 74% of the frame near black (mean luma 13.2), the pavement, the walls and Frank one dark mass below a dark horizon; a drill about where the camera sits behind Frank cannot be read"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank a dark silhouette against a darker pavement"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill done: complete"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/render/parkedcars.js",
+   "step": "B3 (buildYardCar, carSeat)",
+   "call": "real",
+   "why": "the yard's parked cars built by the same carBody as the cab and the street's parked cars, each from its own row's model, colour and plate, with its own driver's seat scaled by class; meshes named and shadowed"
+  },
+  {
+   "file": "src/main.js",
+   "step": "B3 (the yard's drills, the pad in panels, Reset by pad)",
+   "call": "real",
+   "why": "the yard's drill list on Tab and pad LB, each drill's own start hour, weather and place from data, the pad's D-pad and A in panels, Reset bound per lab from data; wired to takecar.js, boot.js and the cab's drive log"
+  },
+  {
+   "file": "src/saving.js",
+   "step": "B3 (the yard's cars in the save)",
+   "call": "real",
+   "why": "yardSnapshot() of the yard's parked cars rides with the cab's own state in the save, as the lab's state does"
+  },
+  {
+   "file": "src/render/sync.js",
+   "step": "B3 (the driven car, the chase car, the yard's cars)",
+   "call": "real",
+   "why": "the car he sits in drawn with its own seat, the yard's parked cars placed and turned from their records each frame, the chase car from G.lab.chase. Noted, not counted: the chase car alone is drawn by the older render/cars.js buildCar, not the carBody every other yard car and the cab use"
+  },
+  {
+   "file": "src/audio.js",
+   "step": "B3 (cabAudio, cabGearDip, door_forced, car_boot)",
+   "call": "thin",
+   "why": "B3's engine (cabAudio, named car_engine, pitched by rpm from data/sounds.json) is real, but A1's stand-in engine still plays beside it whenever Frank is in a car: audioStep sets engG's gain to 0.055 while G.tom.inCar and pitches its sawtooth by speed (48 + 9 x speed), on the effects bus with no ledgerSound name. In the cab two engine notes sound at once, one of them unheard by mix() and following speed, not the gears"
+  }
+ ],
+ "seen_again": [
+  "review 4 finding against A4: the title strap line cut at the bottom ('A design testbed for one week on Quay', core frame 5)",
+  "review 10's blue board on the quay, filling the left quarter of the frame (street frame 4), not hiding Frank here",
+  "review 12 finding against B1: a walking lab drill drawn almost black with Frank hidden; now also the Camera re-centre drill (finding 3)"
+ ],
+ "not_seen": "No page error and no fault on any of the three plays; R's reload before Mickey's door and inside the drill both carried on cleanly; Continue on a fresh page put Frank back at Mickey's door.",
+ "findings": [
+  {
+   "n": 1,
+   "step": "C5b",
+   "kind": "rubric",
+   "rows": "C5b Finish (far haze, sun glare; the grey day); LOOK-F01-GROUND, LOOK-F01-POST",
+   "what": "On The Quay in the grey day the water beside the quay is drawn as a flat near-white sheet. Seed 1990, route H, minute 1031 (17:11, overcast, no sun): over rows 450 to 600 at the frame's right the water's mean is (204, 202, 200) against the sky's (139, 134, 133), with no ripple or reflection in it; water seen steeply down from the quay brighter than the sky it reflects reads as fog or glare. Rubric fail: scene readable.",
+   "review": "build/REVIEWS/review-14.json",
+   "picture": "build/diag/review-14-f1.jpg"
+  },
+  {
+   "n": 2,
+   "step": "B3",
+   "kind": "code",
+   "rows": "5.5.5; SND-08 (data/sounds.json car_engine); src/audio.js audioStep lines 519 to 521 and cabAudio",
+   "what": "Thin: two engines sound in the cab. B3's car_engine (cabAudio, by rpm) plays, and A1's unnamed stand-in sawtooth (engO, gain 0.055 while G.tom.inCar, pitched 48 + 9 x speed) still plays under it, on the effects bus with no ledgerSound, so mix() never hears it.",
+   "review": "build/REVIEWS/review-14.json"
+  },
+  {
+   "n": 3,
+   "step": "B1",
+   "kind": "rubric",
+   "rows": "6.11.2 Camera re-centre; LAB-WALK; data/labs.json LAB-WALK-RECENTRE start.hour 4 ('builder's first value')",
+   "what": "The Camera re-centre drill starts at 04:00 and is drawn almost black: seed 1990, route R, frames 3 to 6 are 74 to 77% near black (mean luma 12 to 13), the pavement, wall and Frank one dark mass; Frank is not visible in frame 4. A drill about the camera behind Frank cannot be read. Extends review 12's finding against the Turns drill to a second drill. Rubric fail: scene readable, people grounded.",
+   "review": "build/REVIEWS/review-14.json",
+   "picture": "build/diag/review-14-f3.jpg"
+  }
+ ]
+}

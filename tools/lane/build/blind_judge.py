@@ -120,7 +120,22 @@ def call(content, max_tokens=16000):
         "x-api-key": k, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as r:
         d = json.loads(r.read())
-    return "".join(b.get("text", "") for b in d.get("content", []) if b.get("type") == "text"), d.get("usage", {})
+    return answer_text(d, max_tokens), d.get("usage", {})
+
+
+def answer_text(d, max_tokens):
+    """The reply's text, or why there is none (advisor, 17 Dec 2026: Opus 5.5 always thinks, and its thinking counts
+    against max_tokens; the one-word check at 10 tokens was cut off while thinking and read as 'empty answer', so B2's
+    verifiers judged pictures themselves on 16 Dec)."""
+    text = "".join(b.get("text", "") for b in d.get("content", []) if b.get("type") == "text")
+    sr = d.get("stop_reason")
+    if sr == "refusal":
+        raise RuntimeError("the judge declined (%s)" % json.dumps(d.get("stop_details"))[:160])
+    if sr == "max_tokens":
+        raise RuntimeError("cut off at %d tokens%s" % (max_tokens, "" if text.strip() else " while thinking, before any answer"))
+    if not text.strip():
+        raise RuntimeError("empty answer (stop_reason %s)" % sr)
+    return text
 
 
 def parse(text, rb, floor):
@@ -226,6 +241,18 @@ def selftest():
         check("a failed call exits 3, so the verifier judges itself", rc == 3)
     finally:
         rubric = real
+    think = {"type": "thinking", "thinking": ""}
+    check("a reply of text after thinking is read", answer_text(
+        {"content": [think, {"type": "text", "text": "ok"}], "stop_reason": "end_turn"}, 4000) == "ok")
+    for name, d, want in (("a reply cut off while thinking says so", {"content": [think], "stop_reason": "max_tokens"}, "while thinking"),
+                          ("a declined reply says so", {"content": [], "stop_reason": "refusal", "stop_details": {"category": "x"}}, "declined"),
+                          ("a cut-off answer is not taken", {"content": [{"type": "text", "text": "{"}], "stop_reason": "max_tokens"}, "cut off"),
+                          ("an empty reply names its stop reason", {"content": [think], "stop_reason": "end_turn"}, "end_turn")):
+        try:
+            answer_text(d, 10)
+            check(name, False)
+        except RuntimeError as e:
+            check(name, want in str(e))
     print("selftest: %s" % ("all pass" if ok else "FAILED"))
     return 0 if ok else 1
 
@@ -235,8 +262,8 @@ def main(a):
         return selftest()
     if a[0] == "check":
         try:
-            text, _ = call([{"type": "text", "text": "Answer with one word: ok"}], max_tokens=10)
-            print("ok" if text.strip() else "no: empty answer")
+            text, _ = call([{"type": "text", "text": "Answer with one word: ok"}], max_tokens=4000)  # room to think
+            print("ok")
             return 0
         except Exception as e:
             print("no: %s" % str(e)[:200])

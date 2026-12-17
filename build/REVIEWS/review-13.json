@@ -1,0 +1,572 @@
+{
+ "n": 13,
+ "run": "hb-20261217-0843-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-17T09:04+01:00",
+ "head": "stage-1-build de6f94567 (B2 green; B3 red, its work on its own branch, not in this build); game built from it with the ready-made start (build dbcf9c758fbb, the same build as review 12)",
+ "at_builder_minutes": 2709.0,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2"
+ ],
+ "independence": "Fresh: the first role of its session. It read no hand-off, PROGRESS.md or DECISIONS.md. Reading A5's state entry for its findings list it also saw A5's attempt_builder line, after these verdicts were formed. Judged by this reviewer, not by the blind judge (the review brief does not send it there).",
+ "played_note": "Three green parts by seed 20261230 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look, C5b's street, B1's walking lab and B2's cab, then a route from each part's own Routes line (C5b's none: all five) and a seed for each by the same generator): C5's look by H on 1990, A5's talk by R on 20261207, B2's cab by P on 1990. C5's H was refused by the harness (RouteError: 'an hour from minute 1053.0 ends past the window's 1085'; not against the game), so C5's other route, P, was played. One browser at a time, the frozen drivers under harness/perturb.mjs, keyframes by harness/keyframes.mjs from a capture script outside the repository.",
+ "played": [
+  {
+   "set": "cab-P-1990",
+   "part": "B2's cab in the Driving yard",
+   "seed": 1990,
+   "route": "P",
+   "how": "the frozen lab-driving driver's start carried by the stubbed pad (B2 oracle library openCab, route P); then B2's recorded input (throttle, right, brake, throttle and left) by the pad for 600 steps (playInput, device pad), keyframes at steps 101, 201, 351 and 471, and 30 steps after",
+   "result": "control in the cab; the cab drove 51 m and turned both ways; faults 0; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true,
+    "devices": {
+     "pad": 5
+    }
+   }
+  },
+  {
+   "set": "look-P-1990",
+   "part": "C5's look along S01's walk",
+   "seed": 1990,
+   "route": "P",
+   "how": "the frozen S01 walk driver handed C5's routed door with LEDGER_ROUTE P (every key carried as its pad press); a keyframe every 1,500 steps of the walk, up to five, and at the end",
+   "result": "walked from the ferry to Mickey's door, 15:36 to 16:43 by the game clock; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   },
+   "refused_first": "route H: an hour from minute 1053.0 ends past the window's 1085 (C5's lib reads the clock on the title, where it stands at 17:33, before the driver's New game sets 15:36, so H's window is never wide enough on this start: an oracle note for C5's verifier, not a game finding)"
+  },
+  {
+   "set": "talk-R-20261207",
+   "part": "A5's talk with Sheila",
+   "seed": 20261207,
+   "route": "R",
+   "how": "the frozen to-sheila driver through harness/perturb.mjs route R (mark 1,499 by pickMark in A5's window 1,300 to 2,000, replay 600: saved at 1,499, restored at 2,099 and replayed); then by keys E at Sheila, Enter on the first suggested line, Escape",
+   "result": "after the restore the walk reached Sheila; 'Hello there.' answered 'Yes?'; out of the talk; no page error",
+   "applied": {
+    "route": "R",
+    "mark": 1499,
+    "replay": 600,
+    "saved": true,
+    "restored": true,
+    "complete": true
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-13 (outside git); pictures kept: build/diag/review-13-f1.jpg (finding 1), build/diag/review-13-f2.jpg (finding 2)",
+ "keyframes": [
+  {
+   "set": "cab-P-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "a wet street, lamp posts and shopfronts clearly drawn"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard banner and the prompt are whole and legible"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "played by pad (route P, five pad presses and no key), the in-cab prompt draws the keyboard's E for Get out; the pad player is shown a key that is not on the pad. The picture is still the title's Quay Street two steps after control (the yard and cab are drawn by step 6; a probe by keys took pictures at 0, 2, 6, 20 and 60 steps), a hand-over lag of under a tenth of a second, not counted"
+    }
+   }
+  },
+  {
+   "set": "cab-P-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's tarmac, a distant row of terraces and the cab from behind, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab sits on the tarmac with its shadow under it; Frank seen at the wheel through the rear screen"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard banner whole and legible; no prompt while driving"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "pad RT held from rest at step 101: the cab has moved 3.2 m up the yard, the camera behind it"
+    }
+   }
+  },
+  {
+   "set": "cab-P-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard and the terraces, the cab three-quarter from behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab grounded, its wheels on the tarmac and its shadow under it"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard banner whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "RT held with the left stick right at step 201: the cab is turning right, the camera swinging behind it"
+    }
+   }
+  },
+  {
+   "set": "cab-P-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, its kerb and the terraces readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab grounded, its shadow under it"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard banner whole and legible"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "LT held since step 300, the cab braking from about 13 mph at step 351, yet its tail lamps are the same dull red as at rest: measured mean (126, 61, 54) here against (123, 32, 37) and (129, 34, 38) in the frames before and after, no brake light on. src/render/sync.js line 347 holds the cab's lamps off whenever the Driving yard is running, and the yard's cab (src/render/parkedcars.js, line 9) says 'Not ported: ... lit lamps'"
+    }
+   }
+  },
+  {
+   "set": "cab-P-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the terraces and a brick end house at the right, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab grounded, Frank at the wheel seen through the rear screen"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard banner whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "RT and the stick left at step 471: the cab turning left, the camera off its right rear quarter"
+    }
+   }
+  },
+  {
+   "set": "cab-P-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard and terraces readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab grounded with its shadow"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard banner whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the input over, pedals released and 30 steps on: the cab nearly at rest, the camera settled behind it"
+    }
+   }
+  },
+  {
+   "set": "look-P-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Quay Street at dusk, the LEDGER plate and the menu"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the paragraph under Quit is cut by the bottom edge, its last word half off the page (carried: review 4's finding against A4)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title after launch, New game in focus (its paragraph says 'Keyboard and mouse.' to a pad player: carried with review 12's pad findings)"
+    }
+   }
+  },
+  {
+   "set": "look-P-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing stage in drizzle, the quay, the terraces and the river, grey daylight, everything readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards, feet on the planks, his case in hand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save notice whole and legible at the top"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk under way by the pad's stick at 15:47; the first save notice shown as he steps off"
+    }
+   }
+  },
+  {
+   "set": "look-P-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay, the wall and the river readable in the drizzle"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the stage by the rail, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking on toward the quay at 15:59; stacked fish boxes pass close under the camera at the bottom, not hiding him"
+    }
+   }
+  },
+  {
+   "set": "look-P-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street's quay side, the wet road, a glass telephone box, the river at the right"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the cobbles beside the box, feet down, a wet reflection under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up the quay at 16:12"
+    }
+   }
+  },
+  {
+   "set": "look-P-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the long quay road, the terraces, lamp columns and the river in the drizzle, grey light, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank walking the road's middle, his reflection in the wet tarmac under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up the road at 16:24; the street empty of others (the crowd is C1's, not yet built)"
+    }
+   }
+  },
+  {
+   "set": "look-P-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the corner by a gable end, Mickey's cab office down the street, double yellow lines, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the pavement beside the bins, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "turning the corner toward Mickey's at 16:37"
+    }
+   }
+  },
+  {
+   "set": "look-P-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office and Laverack's fishmonger's front, the taxi bay, the quay road beyond"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the door on the pavement, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at Mickey's door at 16:43, played by pad, the prompt draws the pad's A for Go into Mickey's: the right control for the device in hand"
+    }
+   }
+  },
+  {
+   "set": "talk-R-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Quay Street at dusk, the LEDGER plate and the menu"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the paragraph under Quit is cut by the bottom edge, its last word half off the page (carried: review 4's finding against A4)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title after launch, New game in focus"
+    }
+   }
+  },
+  {
+   "set": "talk-R-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry shot: the boat at the landing stage, the quay and the terraces behind, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person in view (the opening shot from the water)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the opening ferry shot at 15:43, 920 steps in"
+    }
+   }
+  },
+  {
+   "set": "talk-R-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing stage and quay in drizzle, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards by the rail, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk to Mickey's at 15:47, before route R's mark (save at step 1,499, restored after 600 more)"
+    }
+   }
+  },
+  {
+   "set": "talk-R-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the front office: the counter, the bench, the cabinet readable; the two radio sets on the back desk read as a pair of large dice (carried: review 6's finding against A4a, seen again)"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "the prompt names Sheila Dunn, but she is out of the picture: the camera sits close over Frank's head and shows the counter, with only the edge of her sleeve at the left (carried: review 4's finding against A5, seen again)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt and Pick which whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "after route R's save, replay and restore, Frank stands at Sheila in the office at 16:43 with Talk to Sheila Dunn offered, by keys"
+    }
+   }
+  },
+  {
+   "set": "talk-R-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office behind the talk panel readable; the radios as dice again (review 6)"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "the talk is with Sheila, but she is not in the picture: the panel and the counter fill it, only her sleeve at the left edge (review 4's finding, seen again)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the talk panel whole and legible: the AI note, three suggested lines, the own-words box, Say, Leave, Report a line and the key help"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "E at Sheila opened the talk; control picks a line and Frank stands still"
+    }
+   }
+  },
+  {
+   "set": "talk-R-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office and the talk panel readable"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Sheila still out of the picture while she answers (review 4's finding, seen again)"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "Frank's own said line 'Hello there.' drawn dark blue on the grey subtitle box, hard to read beside Sheila's dark-on-light answer (carried: review 11's finding against A5, seen again)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Enter said the first suggested line 'Hello there.', and Sheila answered 'Yes?', both as named subtitles"
+    }
+   }
+  },
+  {
+   "set": "talk-R-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office readable"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Sheila is out of the picture though her line is up as a subtitle (review 4's finding, seen again)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt, Pick which and Sheila's subtitle whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Escape left the talk: control back, the use prompt offered again, Sheila's bark 'A word, when you're ready.' as a subtitle"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/qr/cab.js",
+   "step": "A1 (carried), B2 (the yard frame and its wheel)",
+   "call": "real",
+   "why": "the study's vehicle stepped at 120 a second with a true accumulator and whole steps only, keys easing to lock and pedals ramping at the study's rates, reverse on a held brake at a standstill, and collision against the town's boxes, posts, props and traffic or, in the yard, the map's own solids; B2's mirror of the wheel for the map's frame is explained and used"
+  },
+  {
+   "file": "src/qr/collide.js",
+   "step": "A1 (carried; serves B2)",
+   "call": "real",
+   "why": "oriented box against box by separating axes with an incident-edge clip for contacts, box against circle, and an impulse response with restitution and friction; read by cab.js on every step"
+  },
+  {
+   "file": "src/game/hour1.js",
+   "step": "A1 (carried), A3 (its numbers moved to data)",
+   "call": "real",
+   "why": "the first hour staged: Sheila's walk-round of six lines said at the things themselves, the doorway path across the office, Pauline's fare; its places read from data/tune.json, each key with a src line, though the keys are named by their values (code.hour1.at_0p6) and carry no meaning of their own"
+  },
+  {
+   "file": "src/state.js",
+   "step": "A1",
+   "call": "real",
+   "why": "the one mutable state with a fresh week from the rules, the gossip tally, and every pause and resume logged with its reason so a pause that never ends can be found"
+  },
+  {
+   "file": "src/game/kinds/jobsx.js",
+   "step": "A1",
+   "call": "real",
+   "why": "three kinds of act with their weights from the tune table and their truth and mine lines; its truth() words, read out in talk, still say 'Tom' (review 10's finding 2 against A1, seen again)"
+  }
+ ],
+ "seen_again": [
+  "review 4 finding against A5: Sheila out of the picture all through the talk (talk-R-20261207 4 to 7)",
+  "review 6 finding against A4a: the office radios read as dice (talk-R-20261207 4 to 7); hour1.js has Sheila point at 'The radio' among them",
+  "review 11 finding against A5: Frank's own talk line hard to read (talk-R-20261207 6)",
+  "review 4 finding against A4: the title paragraph cut at the bottom (look and talk frame 1)",
+  "review 10 finding 2 against A1: 'Tom' in act words (src/game/kinds/jobsx.js)"
+ ],
+ "not_seen": "review 10's blue board on the quay did not hide Frank in this walk's quay frames (look-P-1990 2 to 4, seed 1990 by day).",
+ "findings": [
+  {
+   "n": 1,
+   "step": "B2",
+   "kind": "rubric",
+   "rows": "verb:drive (VERB-BOOK the pad); 1.1.1; B2 Proves lab-driving; B3b's Finish (every prompt names the control in his hands, not yet built)",
+   "what": "Played by pad, the Driving yard's in-cab prompt draws the keyboard's E for Get out. Seed 1990, route P: Labs and the Driving yard reached by five pad presses and no key, control given in the cab, and the one prompt on the page is 'E Get out'. Outside the yard the street's prompts already draw the pad's A for a pad player (look-P-1990 frame 7). Rubric fail: action matching state.",
+   "seen": "cab-P-1990 1; picture build/diag/review-13-f1.jpg",
+   "review": "build/REVIEWS/review-13.json"
+  },
+  {
+   "n": 2,
+   "step": "B2",
+   "kind": "rubric",
+   "rows": "verb:drive; 1.2.1 (the cab's handling); B2 Reads CAR.md (the cab's look from the study's car); src/render/sync.js line 347, src/render/parkedcars.js line 9",
+   "what": "In the Driving yard the cab's brake lamps never light. With the pad's LT held from step 300 and the cab slowing from about 13 mph, its tail lamps at step 351 are the same dull red as at rest (measured mean (126, 61, 54) against (123, 32, 37) and (129, 34, 38) in the frames before and after). sync.js holds the street cab's lamps off whenever the yard runs (carLights(S.cab, ... !labDrive ...)), and the yard's own cab, parkedcars.js buildCab, says 'Not ported: ... lit lamps'. A car braking with no brake light does not match its state. Rubric fail: action matching state.",
+   "seen": "cab-P-1990 4; picture build/diag/review-13-f2.jpg",
+   "review": "build/REVIEWS/review-13.json"
+  }
+ ]
+}

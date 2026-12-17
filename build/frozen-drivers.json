@@ -7,5 +7,12 @@
  "test/drivers/lab-walking/recentre.mjs",
  "test/drivers/lab-walking/rooms.mjs",
  "test/drivers/lab-walking/turns.mjs",
- "test/drivers/lab-driving/cab.mjs"
+ "test/drivers/lab-driving/cab.mjs",
+ "test/drivers/lab-driving/corners.mjs",
+ "test/drivers/lab-driving/handbrake.mjs",
+ "test/drivers/lab-driving/wetdry.mjs",
+ "test/drivers/lab-driving/chase.mjs",
+ "test/drivers/lab-driving/farestop.mjs",
+ "test/drivers/lab-driving/quayedge.mjs",
+ "test/drivers/lab-driving/drive-lib.mjs"
 ]

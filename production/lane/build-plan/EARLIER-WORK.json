@@ -15,6 +15,8 @@
   "B1": "2026-12-14 production/lane/build-plan/reuse-sweeps/2026-12-14-C5b-to-B9.md",
   "B2": "2026-12-14 production/lane/build-plan/reuse-sweeps/2026-12-14-C5b-to-B9.md",
   "B3": "2026-12-14 production/lane/build-plan/reuse-sweeps/2026-12-14-C5b-to-B9.md",
+  "B2f": "2026-12-17 production/lane/build-plan/reuse-sweeps/2026-12-17-B2f-B3b.md",
+  "B3b": "2026-12-17 production/lane/build-plan/reuse-sweeps/2026-12-17-B2f-B3b.md",
   "B4": "2026-12-14 production/lane/build-plan/reuse-sweeps/2026-12-14-C5b-to-B9.md",
   "B5": "2026-12-14 production/lane/build-plan/reuse-sweeps/2026-12-14-C5b-to-B9.md",
   "B6": "2026-12-14 production/lane/build-plan/reuse-sweeps/2026-12-14-C5b-to-B9.md",
@@ -1311,6 +1313,18 @@
    ],
    "serves": [
     "D3"
+   ],
+   "floor": []
+  },
+  {
+   "id": "CONTROLS-1",
+   "what": "The controls research and proposal of 7 Dec 2026: each reference game's default pad and keyboard layout side by side, PlayStation names first with Xbox by position, holds and toggles, and LEDGER's layout proposed from them.",
+   "where": [
+    "production/lane/blueprint/controls/CONTROLS-RESEARCH-2026-12-07.md",
+    "production/lane/blueprint/controls/CONTROLS-PROPOSAL-2026-12-07.md"
+   ],
+   "serves": [
+    "B3b"
    ],
    "floor": []
   }

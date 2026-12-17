@@ -1,0 +1,5 @@
+# B2f's own list for the frozen playtester (pt/), the walking lab: the owner's list without the lines on words naming
+# keys and buttons, dots and dashes (B3b's, "Not in this step") and without the judged looks (machine checks only).
+ground frank 0.15 -- B2f Finish: Frank's feet on the drawn ground
+camera-stick foot 3 full -- the right stick turns the camera all the way round on foot (B1, kept as a guard)
+camera-mouse foot -- the mouse turns the camera on foot (B1, kept as a guard)

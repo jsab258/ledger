@@ -648,6 +648,14 @@
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state.",
      "owner": "the look job (his pick A, 15 Dec 15:48): its pass redraws the picture at control after New game"
+    },
+    {
+     "n": 2,
+     "from": "review 14",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "On The Quay in the grey day the water beside the quay is drawn as a flat near-white sheet. Seed 1990, route H, minute 1031 (17:11, overcast, no sun): over rows 450 to 600 at the frame's right the water's mean is (204, 202, 200) against the sky's (139, 134, 133), with no ripple or reflection in it; water seen steeply down from the quay brighter than the sky it reflects reads as fog or glare. Rubric fail: scene readable.",
+     "seen": "build/diag/review-14-f1.jpg"
     }
    ]
   },
@@ -809,6 +817,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "Played by pad, the drill's instruction names keyboard keys only ('Turn left: hold A', 'Turn right: hold D'); on a pad A is the face button, not a turn. Only Reset names the pad (Y). Rubric fail: action matching state."
+    },
+    {
+     "n": 3,
+     "from": "review 14",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The Camera re-centre drill starts at 04:00 and is drawn almost black: seed 1990, route R, frames 3 to 6 are 74 to 77% near black (mean luma 12 to 13), the pavement, wall and Frank one dark mass; Frank is not visible in frame 4. A drill about the camera behind Frank cannot be read. Extends review 12's finding against the Turns drill to a second drill. Rubric fail: scene readable, people grounded.",
+     "seen": "build/diag/review-14-f3.jpg"
     }
    ]
   },
@@ -858,7 +874,23 @@
     "build": "dbcf9c758fbb",
     "merged_from": "stage-1-wip/B2 at 174dd7c40, brought up to date with stage-1-build 6e18aa241, one merge commit",
     "carried": "B-198: B2-O5's LOOK_VIEWS labels are turned left for right and the first fixed view can lag under load (an oracle mend for a later verifier, not the game's); C5-O6's first stand is captured before the fixed view takes; C5b-O2 owed at the next judged look; no save to pin (a lab leaves none)"
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 13",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Played by pad, the Driving yard's in-cab prompt draws the keyboard's E for Get out. Seed 1990, route P: Labs and the Driving yard reached by five pad presses and no key, control given in the cab, and the one prompt on the page is 'E Get out'. Outside the yard the street's prompts already draw the pad's A for a pad player (look-P-1990 frame 7). Rubric fail: action matching state."
+    },
+    {
+     "n": 2,
+     "from": "review 13",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "In the Driving yard the cab's brake lamps never light. With the pad's LT held from step 300 and the cab slowing from about 13 mph, its tail lamps at step 351 are the same dull red as at rest (measured mean (126, 61, 54) against (123, 32, 37) and (129, 34, 38) in the frames before and after). sync.js holds the street cab's lamps off whenever the yard runs (carLights(S.cab, ... !labDrive ...)), and the yard's own cab, parkedcars.js buildCab, says 'Not ported: ... lit lamps'. A car braking with no brake light does not match its state. Rubric fail: action matching state."
+    }
+   ]
   },
   {
    "id": "B3",
@@ -869,11 +901,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 2,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 150,
+   "status": "green",
+   "attempts": 3,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 357.2,
    "need": 9,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -885,9 +917,116 @@
     "note": "Opened ahead of the build by the opening job (cse_018cXTcHAnThFqtPuDZzSaYx, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B3)."
    },
    "attempt_builder": {
+    "attempt": 3,
+    "builder": "opus",
+    "why": "attempt opus (after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-17T08:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))"
+   },
+   "last_attempt": {
     "attempt": 2,
-    "builder": "flash",
-    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.97 + one slice US$0.65 within the cap US$15"
+    "failed": "2026-12-17T08:03+01:00",
+    "by": "hb-20261217-0743-verify",
+    "check": "6 (B-207 overturned)",
+    "failure_note": "9f3658443 on stage-1-wip/B3",
+    "restore": "303744cc0",
+    "recovery": "build/RECOVERY/B3.md"
+   },
+   "last_slice": {
+    "run": "hb-20261217-1205-build",
+    "at": "2026-12-17T12:36+01:00",
+    "status": "ready to verify",
+    "checkpoint": "16e4db22d"
+   },
+   "verified": {
+    "at": "2026-12-17T15:35+01:00",
+    "by": "hb-20261217-1447-verify (with hb-20261217-1243-verify and hb-20261217-1349-verify)",
+    "build": "a8eaf200814a",
+    "checks": "1 guard clean (only the attempt 2 verifier's own failure picture); 2 O1 to O7 twice on both seeds, the same record but the real-time list of sounds heard; 3 route P on seed 20261207 (route R not valid for the labs, amendment owed); 4 A1 (O2 alone), A2 twice, A3 twice (after the probe amendment af5944bbf), A4, A5, A6, A4a O1, O2 and O4, B1, B2 (O5 by the blind judge, O6 by this verifier's reviewer record), C5 O1 to O5 and O7, C5b O1 and O4 to O6, all pass; A4a-O3's judged fails show on the head or come from the first-slot capture fault under load (audit line); 5 lints, dead rules, validator, frozen copies, cover check, door contract (49,478 lines) clean, monitors over 6,000 ticks the same ten kinds as the head; 6 B-210 to B-212 accepted; 7 the 13 rows homed, hand-off valid, no save bump; 8 no floor."
+   },
+   "green_commit": "0356dafa6",
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 14",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Thin: two engines sound in the cab. B3's car_engine (cabAudio, by rpm) plays, and A1's unnamed stand-in sawtooth (engO, gain 0.055 while G.tom.inCar, pitched 48 + 9 x speed) still plays under it, on the effects bus with no ledgerSound, so mix() never hears it."
+    }
+   ]
+  },
+  {
+   "id": "B2f",
+   "title": "The labs mended from the AI playtest",
+   "share": 0,
+   "planned_hours": [
+    0.5,
+    1.0
+   ],
+   "mark": "first, Opus",
+   "status": "building",
+   "attempts": 1,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 58.1,
+   "need": 0,
+   "builder": "opus, trial",
+   "added": {
+    "at": "2026-12-17T15:15:00+01:00",
+    "by": "advisor",
+    "why": "the second account's fixes of B1 and B2 (pc2/fix-b1b2, 7 commits, hand-off build/HANDOFF-PC2.md) checked as a step before B3b; Opus (his pick A of 11:57: fixes by Opus); the builder finds the work on stage-1-wip/B2f"
+   },
+   "red_commit": "813e6c9eeb9bb98081be15f59d2d809523380e3b",
+   "opened": {
+    "at": "2026-12-17T18:28+01:00",
+    "by": "hb-20261217-1605-verify, hb-20261217-1658-verify and hb-20261217-1753-verify",
+    "oracles": "test/oracles/B2f/ (O1 to O13, with O4b, O5b, O5c and O8b), run by node test/oracles/B2f/run.mjs DIST [--only O1,O7] [--seed N] [--quick] [--own]; the playtester's machine run from its frozen copy test/oracles/B2f/pt with B2f's lists in test/oracles/B2f/checks",
+    "mark": "\"first, Opus\": checked and right (share 0; the fixes on stage-1-wip/B2f checked as a step)",
+    "calibration": "test/oracles/B2f/README.md: every oracle but O6 red on the head on both seeds; own plays pass on the branch; the branch's quick driving run on seed 1990 still fails O1, O4 and O5 (cannot-get-out by pad on flat), each the game's as far as read",
+    "note": "the branch changes the frozen test/drivers/lab-driving/drive-lib.mjs; the read-only guard will name it at the check"
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "opus",
+    "why": "trial: Opus for every attempt, no rescue (4.8)"
+   },
+   "flagged": {
+    "at": "2026-12-17T20:44+01:00",
+    "by": "hb-20261217-1944-build",
+    "oracle": "O1",
+    "decision_line": "B-215",
+    "why": "its logic-step reading sets all four wheels at one height (the last drawn frame's mean), so a cab drawn right on the yard's east bank trips it (builder's measure, test/builder/b2f-bank.mjs)"
+   },
+   "amended": [
+    {
+     "at": "2026-12-17T21:15+01:00",
+     "by": "hb-20261217-2045-verify",
+     "oracle": "O1",
+     "flag": "B-215",
+     "change": "the frozen playtester's logic-step cab trips renamed -logic and read by no oracle; cab-floating and cab-off-ground read at the drawn frame, each drawn wheel against its own ground",
+     "calibrated": "branch slice 1 build f551f4f1f88f, seed 1990, quick: FAIL on 8 drawn trips, worst 0.159 m (the east bank); 519 logic trips unread",
+     "owed": "the amended O1 on stage-1-build's head, both seeds, before the check"
+    }
+   ]
+  },
+  {
+   "id": "B3b",
+   "title": "Every prompt names the control in his hands",
+   "share": 0,
+   "planned_hours": [
+    0.8,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "need": 0,
+   "builder": "fable",
+   "added": {
+    "at": "2026-12-17T08:50:00+01:00",
+    "by": "advisor",
+    "why": "his play of 08:32 with his DualSense: control names on screen are keyboard keys or Xbox names ('pad Y', 'Press E'); mends A4's 6.6 for the whole game before B4 (his 'fix', told to him at 08:4x with B4 after it)"
    }
   },
   {
@@ -905,7 +1044,7 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 12,
-   "builder": "fable",
+   "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
    "opened": {
     "at": "2026-12-16T01:13+01:00",
@@ -913,7 +1052,15 @@
     "oracles": "test/oracles/B4/ (O1 to O6), run by node test/oracles/B4/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
     "mark": "\"first, Fable\": checked and right. The fight core as the blueprint sets it (one fight model with no combat mode, the verb book's strike, guard and grab, the blow timings, the takedown from behind, the four named sound layers) is a capability the build has not made. On the head the prototype's street ladder (src/fight.js) runs on its own keys (Q, R, J, U, K, Space) inside a fight state that drops presses outside it; the door wires no mouse, though the verb book binds strike and guard to it; every fight sound is unnamed; F with a man ahead is the cab key; B1's Labs menu (not yet green) lists the Fight ring as not built. Reuse: EARLIER-WORK.json serves B4 with MELEE-DRILLS (melee_drills.py and FEEL-TARGETS-MELEE), no floor; the step block names both; the oracles read the fight through melee_drills.py's event format, so check 8 has nothing to compare and the same record later scores Unreal.",
     "note": "Opened ahead of the build by the opening job (cse_018cXTcED8GoZYkfRkVSTdQr, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B4)."
-   }
+   },
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B5",
@@ -930,7 +1077,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 9,
-   "builder": "fable"
+   "builder": "opus, trial",
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B6",
@@ -947,7 +1102,7 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable",
+   "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
    "opened": {
     "at": "2026-12-16T01:13+01:00",
@@ -955,7 +1110,15 @@
     "oracles": "test/oracles/B6/ (O1 to O7), run by node test/oracles/B6/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
     "mark": "first, Fable: checked. The build has not made this capability. On stage-1-build's head with stage-1-wip/B1 merged locally (build f9eaf2e668c4) the Labs menu shows the Stealth yard as not built; there is no stealth drill, no lab bot, no read of the sight and sound map (no light value on Frank, no noise reach by surface, no port of the town code's perception) and no light cue at the picture's corners. src/seeing.js and src/game/pieces/eyes.js are the prototype's own seeing (its own multipliers): earlier work, not the capability. Reuse: EARLIER-WORK.json serves B6 with TOWN-PERCEPTION (no floor); the block's Reads names its paths, and O3 holds \"the lab follows them, or a decision line says why not\".",
     "note": "Opened ahead of the build by the opening job (cse_018cXTcFr4Yoe69Kf2odzZy6, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B6). Before B6 is built: the advisor's rulings on OPENING.md's open points (the sight reach, town code against CS-12; hearing by day, 2.2.4 against CS-12), and O7's wet half reads the look's LEDGER.wet()."
-   }
+   },
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B7",
@@ -989,7 +1152,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 9,
-   "builder": "fable"
+   "builder": "opus, trial",
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B8b",
@@ -1006,7 +1177,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "opus, trial",
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B8c",
@@ -1023,7 +1202,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "opus, trial",
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B9",
@@ -1040,7 +1227,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 1,
-   "builder": "opus, fable rescue"
+   "builder": "opus, trial",
+   "builder_before": "opus, fable rescue",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "C1",
@@ -4688,6 +4883,464 @@
    "session_ms": "not reported",
    "note": "attempt 2, slice 1 of B3 on Flash, after the verifier's check 7 failure (1.2.10 and GV-01 with no code home). Ready-made start and preflight ok. The builder exited 0 after 38 minutes and 177 turns with HANDOFF.json valid, status ready to verify: src/takecar.js (1.2.10: parked cars got into by the door on the timed move, a locked one forced in about 6 s and heard) and src/boot.js (GV-01: the cab's boot as an act, its box kept in the save, B-209 an optional field without a bump); its own test/builder/b3_take_boot.mjs 33 of 33 on both seeds; B3 O1 to O7 on seed 1990 and B2 O1 on both seeds by its report. Read-only and commit guards clean. Second role of this session (the first was B3's verification, attempt 1 failed). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash.",
    "tracker": "updated: document u-202612170742 (61 steps, 11 done)"
+  },
+  {
+   "run": "hb-20261217-0743-verify",
+   "role": "verify",
+   "step": "B3",
+   "start": "2026-12-17T07:43+01:00",
+   "end": "2026-12-17T08:03+01:00",
+   "minutes": 20,
+   "status": "attempt failed, escalated",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 181,
+     "cache_read": 11867134,
+     "cache_write": 162625,
+     "output": 35431
+    },
+    "total": 12065371,
+    "messages": 94,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/315c13e4-9b06-58cb-8d93-b5bcf441422f.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "verified B3 attempt 2 (wip ad447eeed, merged up to date with stage-1-build 0f4225ae6 as 8e9dd666e, build 1fdaea59c036); no replay on lane-2026-11. Check 1 clean (read-only guard base 6f990a962, hand-off valid, faults empty). Check 2: O1 to O7 pass twice on both seeds, records the same apart from the real-time list of sounds heard (four browsers). Check 3: route P on seed 20261207 applied whole and passing; R still not a valid route for these drills (mark window owed). Static: determinism lint 0 in 122, numbers lint 0, dead rules 0, data validator 0 in 292 files, frozen copies match, cover check 0. Check 7 now holds (1.2.10 in src/takecar.js, GV-01 in src/boot.js). Check 6 fails: B-207 overturned, taking a parked car moves the cab 8.5 m into the saloon's place and draws the saloon as the cab (seen on seed 1990 by this verifier's own run; picture build/diag/B3-attempt2-taken-car.jpg). Check 4 and the runtime monitors not finished (stopped once the attempt failed). Escalation: failure note 9f3658443, restore 303744cc0, build/RECOVERY/B3.md, status red, attempts 3. Pictures: none judged by rubric; the one picture is this verifier's own evidence of a code fault, after it had seen the builder named in commit subjects. Tracker: updated, document u-202612170804. First role of this session. Model: Claude Opus 5.5.",
+   "tracker": "updated: document u-202612170804 (61 steps, 11 done)"
+  },
+  {
+   "run": "hb-20261217-0843-review",
+   "role": "review",
+   "step": "review-13",
+   "start": "2026-12-17T08:43+01:00",
+   "end": "2026-12-17T09:04+01:00",
+   "minutes": 21,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 138,
+     "cache_read": 9558265,
+     "cache_write": 165513,
+     "output": 34120
+    },
+    "total": 9758036,
+    "messages": 72,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "review 13 at 2709.0 builder minutes: C5's look by pad (P, 1990; route H refused by the harness, C5's lib reading the clock on the title), A5's talk with a reload before the consequence (R, 20261207) and B2's cab in the Driving yard by pad (P, 1990); 20 keyframes judged by this reviewer (keyframe_rubric.py: 0 problems, 9 rubric fails, 7 of them carried findings seen again); five code pieces read, all real. Two findings against B2: by pad the in-cab prompt draws the keyboard's E for Get out; the yard's cab shows no brake light when braking. First role of this session, fresh. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-0904-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T09:04+01:00",
+   "end": "2026-12-17T10:03+01:00",
+   "minutes": 59,
+   "status": "building (paused)",
+   "checkpoint": "f26011a4b",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "attempt opus (after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-17T08:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_tokens": {
+    "total": 308891,
+    "tool_uses": 146
+   },
+   "builder_ms": 3273354,
+   "builder_tokens_split": {
+    "fresh_input": 265,
+    "cache_read": 27884827,
+    "cache_write": 306947,
+    "output": 114373
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 194,
+     "cache_read": 15713009,
+     "cache_write": 201873,
+     "output": 47382
+    },
+    "total": 15962458,
+    "messages": 101,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3, slice 1 of B3 on Opus (subagent at maximum effort). Ready-made start and preflight ok. The builder returned paused after 55 minutes and 146 tool calls, hand-off valid: attempt 2's accepted work restored file by file; the taken parked car now driven as its own record and body with the cab left in place, Frank in its right-hand seat, Reset of all three cars (B-210, replacing B-207); the camera follows Frank on foot in the yard (B-211); the seated pose without the head through the roof (B-212). B3 O1 to O7 pass twice on seed 1990 and once on 20261207; its take-and-boot test 41 of 41 on both seeds. Owed next slice: the second run on 20261207, route P and the targeted regression (B2, B1, A4, A5, A6, C6). Read-only guard: one guarded path, build/diag/B3-attempt2-taken-car.jpg, the verifier's own failure picture committed on the branch before this slice (9f3658443), not touched by the builder, so not restored; commit guard clean. Second role of this session (the first was review 13). Model: Claude Opus 5.5; builder Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1001-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T10:01+01:00",
+   "end": "2026-12-17T11:10+01:00",
+   "minutes": 69,
+   "status": "building (paused)",
+   "checkpoint": "e5f7b32a3",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "attempt opus (this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-17T08:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_tokens": {
+    "total": 261969,
+    "tool_uses": 133
+   },
+   "builder_ms": 4015811,
+   "builder_tokens_split": {
+    "fresh_input": 231,
+    "cache_read": 20191870,
+    "cache_write": 798439,
+    "output": 105893
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 222,
+     "cache_read": 19079724,
+     "cache_write": 431737,
+     "output": 53771
+    },
+    "total": 19565454,
+    "messages": 116,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3, slice 2 of B3 on Opus (subagent at maximum effort). Preflight ok. Returned paused after 67 minutes and 133 tool calls, hand-off valid; no game file changed (build a8eaf200814a). B3 O1 to O7 now pass twice on both seeds with the same record, route P passes; take-and-boot 41 of 41; regression so far: B2 O1 to O4 and O7 pass both seeds (O5, O6 machine halves clean, judged halves the verifier's), A4 O1 to O4 pass both seeds, B1 O1 and O2 pass (run stopped in O3). Owed next slice: B1 whole, A6, A5, C6, the take-and-boot pictures; then ready to verify. The builder reports that B2-O5's keyframe set runs one picture behind on B2's own green build too (stepped clock draws at most every 250 ms), a risk for check 4's judged half. Read-only guard: only the verifier's own build/diag/B3-attempt2-taken-car.jpg, as in slice 1, not restored; commit guard clean. Third role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1110-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T11:10+01:00",
+   "end": "2026-12-17T12:06+01:00",
+   "minutes": 56,
+   "status": "building (paused)",
+   "checkpoint": "e1f4d3176",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "attempt opus (this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-17T10:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_tokens": {
+    "total": 235281,
+    "tool_uses": 145
+   },
+   "builder_ms": 3279178,
+   "builder_tokens_split": {
+    "fresh_input": 267,
+    "cache_read": 20750568,
+    "cache_write": 210168,
+    "output": 94770
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 244,
+     "cache_read": 22120208,
+     "cache_write": 444831,
+     "output": 59272
+    },
+    "total": 22624555,
+    "messages": 128,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3, slice 3 of B3 on Opus (subagent at maximum effort). Preflight ok. Returned paused after 55 minutes and 145 tool calls, hand-off valid; no game file changed (build a8eaf200814a, confirmed byte for byte). Regression on that build, both seeds: B1 O1 to O6 pass, A5 O1 to O4 pass, A6 O1 and O3 to O5 pass; C6 O1 to O7 fail only for the missing LEDGER.wet() read, the same on stage-1-build where C6 is set aside, so not a regression. Take-and-boot 41 of 41 twice, its eight pictures looked at (cab unmoved, Frank in each saloon's own seat). Owed in the last slice: A6-O2 on both seeds (the builder lost its run by stopping its own shell), then ready to verify. Read-only guard: only the verifier's own failure picture, as before, not restored; commit guard clean. Fourth role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1205-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T12:05+01:00",
+   "end": "2026-12-17T12:38+01:00",
+   "minutes": 33,
+   "status": "ready to verify",
+   "checkpoint": "16e4db22d",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "attempt opus (this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-17T10:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_tokens": {
+    "total": 150355,
+    "tool_uses": 58
+   },
+   "builder_ms": 1858138,
+   "builder_tokens_split": {
+    "fresh_input": 98,
+    "cache_read": 4996931,
+    "cache_write": 393071,
+    "output": 46501
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 266,
+     "cache_read": 25312920,
+     "cache_write": 457532,
+     "output": 64640
+    },
+    "total": 25835358,
+    "messages": 140,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3, slice 4 (the last) of B3 on Opus (subagent at maximum effort). Preflight ok. Returned ready to verify after 31 minutes and 58 tool calls, hand-off valid; no game file changed (build a8eaf200814a). A6-O2 passes on both seeds (the same record unbroken and continued). Everything RECOVERY/B3.md asks is now run on that build, except: B2 O5 and O6 judged halves (the verifier's), C6 failing only for the missing LEDGER.wet() read as on stage-1-build, route R not valid for the labs until b3lib's mark window is amended. The builder notes that slice 3's named local commit hashes are not on the branch; the work is in the checkpoints c2e252a2c, 77e014bc3, 83629d138, 11c5fe486, 225b20887 and 4e4a7c7a0. Attempt 3 used about 3.55 h of its 3.6 h cap. Read-only guard: only the verifier's own failure picture, as before, not restored; commit guard clean. Fifth role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1243-verify",
+   "role": "verify",
+   "step": "B3",
+   "start": "2026-12-17T12:43+01:00",
+   "end": "2026-12-17T13:50+01:00",
+   "minutes": 67,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 181,
+     "cache_read": 11643376,
+     "cache_write": 148454,
+     "output": 34807
+    },
+    "total": 11826818,
+    "messages": 92,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/386032f0-8683-5afc-b381-e60b27bc566a.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Checked B3 attempt 3 (ready). Checks 1, 2, 3, 5 and 7 pass, check 6 drafted with B-210 to B-212 accepted, check 4 part run: A3-O1's probe could not hear data/sounds.json once it was imported with two import attributes (esbuild keys the input with them); amended on stage-1-build af5944bbf with an audit line and a planted fault, A3 then passes twice. Owed in in_hand: A4-O2 alone, A6, B2-O5 and O6's judged halves, A1, A2, A4a, B1, C5, C5b. Pictures: B2-O5 by the blind judge (12 frames, 0 fails); not blind otherwise: commit subjects naming the builder were seen before the checks. Tracker: updated, document u-202612171339. A4-O2 (alone) and A6 still running at the end, unfinished. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1349-verify",
+   "role": "verify",
+   "step": "B3",
+   "start": "2026-12-17T13:49+01:00",
+   "end": "2026-12-17T14:48+01:00",
+   "minutes": 59,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 115,
+     "cache_read": 12291358,
+     "cache_write": 53559,
+     "output": 24099
+    },
+    "note": "this role's share: the session's token_split.py --self less the first role's"
+   },
+   "session_ms": "not reported",
+   "note": "Went on with B3's check from in_hand (neither commit moved). Regression: A2, A4, A5, A6, B1 and B2 pass whole; A1 all but O2 (owed alone), A1-O5 only an environment miss; C5 and C5b machine oracles pass as far as run; A4a-O3's judged half unsettled (frame 1, the fixed landing view, drawn by the follow camera on the branch's sets, not on the head's), owed with the rest in in_hand. Pictures: B2-O5 and A4a-O3 by the blind judge, B2-O6 by this verifier (the judge's form does not fit it), after the builder's model had been seen in commit subjects. Tracker: updated, document u-202612171447. Second role of this session (first: hb-20261217-1243-verify). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1447-verify",
+   "role": "verify",
+   "step": "B3",
+   "start": "2026-12-17T14:47+01:00",
+   "end": "2026-12-17T15:37+01:00",
+   "minutes": 50,
+   "status": "green",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 68,
+     "cache_read": 8567048,
+     "cache_write": 26417,
+     "output": 17579
+    },
+    "note": "this role's share: the session's token_split.py --self less the first two roles'"
+   },
+   "session_ms": "not reported",
+   "note": "Finished B3's check from in_hand (neither commit moved). A1-O2 alone passes; A4a-O3 settled: on an idle machine branch and head drew frame 1 right on both seeds twice, so the earlier fails were the harness's first-slot capture fault under load; frame 5's office fails pixel-alike on the head (A4a's open findings 1 and 2). C5 O4, O5 and O7 pass. B3 green at 0356dafa6: merged, six yard drivers frozen, codebase map regenerated, 13 coverage rows homed and green, diagnostics deleted, no save to pin. B3b not opened (no time for its calibration). Pictures: A4a-O3 by the blind judge; not blind otherwise (the builder's model seen in commit subjects earlier in this session). Tracker: updated, document u-202612171534. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1542-review",
+   "role": "review",
+   "step": "review-14",
+   "start": "2026-12-17T15:44+01:00",
+   "end": "2026-12-17T16:03+01:00",
+   "minutes": 19,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 145,
+     "cache_read": 8973439,
+     "cache_write": 149374,
+     "output": 35898
+    },
+    "total": 9158856
+   },
+   "session_ms": "not reported",
+   "note": "Review 14 at 2,916.2 builder minutes: C5b's street by H on 1990, A6's core by R on 20261207 with Save and quit and Continue, B1's Camera re-centre drill by R on 1990; 20 keyframes judged (keyframe_rubric.py check: 0 problems, 9 rubric fails); five code pieces (four real, src/audio.js thin). Three findings: C5b, B3, B1. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1605-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T16:04+01:00",
+   "end": "2026-12-17T16:57+01:00",
+   "minutes": 53,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 160,
+     "cache_read": 20311201,
+     "cache_write": 107969,
+     "output": 48266
+    },
+    "note": "this role's share: the session's token_split.py --self less the first role's"
+   },
+   "session_ms": "not reported",
+   "note": "Opening B2f: mark checked (first, Opus, share 0); oracles O1 to O13 written from the B2f block and its Finish, reading the frozen AI playtester's machine run and five own plays; own plays calibrated on both seeds (head red, branch pass: O4b, O5b, O7, O8b, O13); the playtester --quick on the head, seed 1990, both labs (O1 to O5 and O8 to O11 red; O6 and O12 not seen in the quick run). The full and second-seed runs and the branch's playtester runs are owed (in_hand). Pictures: none judged. Second role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1658-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T16:58+01:00",
+   "end": "2026-12-17T17:52+01:00",
+   "minutes": 54,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 85,
+     "cache_read": 13402357,
+     "cache_write": 20296,
+     "output": 11128
+    },
+    "note": "this role's share: the session's token_split.py --self less the first two roles'"
+   },
+   "session_ms": "not reported",
+   "note": "Went on with B2f's opening from in_hand: the playtester's full driving run on the head, seed 1990 (O12 red, 42 crash lines; O6 not reproduced, kept as a regression guard) and its quick driving run on the branch (O2, O3, O6, O11, O12 pass; O1, O4 and O5 still fail there, to be settled). README calibration written. Pictures: none judged. Third role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1753-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T17:53+01:00",
+   "end": "2026-12-17T18:28+01:00",
+   "minutes": 35,
+   "status": "opened",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 57,
+     "cache_read": 9599032,
+     "cache_write": 20818,
+     "output": 12738
+    },
+    "note": "this role's share: the session's token_split.py --self less the first three roles'"
+   },
+   "session_ms": "not reported",
+   "note": "Finished B2f's opening from in_hand: the yard's Reset read by the oracle's own play (O5c; the playtester's reset step presses Triangle whatever the lab says), O1, O4 and O5's reds on the branch judged the game's; the playtester's quick runs on the head on seed 20261207, both labs; 'B2f tests red' at 813e6c9ee; B2f red, attempt 1, slices_left 4. Pictures: none judged. Fourth role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1844-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T18:44+01:00",
+   "end": "2026-12-17T18:47+01:00",
+   "minutes": 3,
+   "status": "preflight failed",
+   "builder": "opus",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T18:13+01:00",
+   "session_tokens": {
+    "fresh_input": 29,
+    "cache_read": 963933,
+    "cache_write": 52866,
+    "output": 4320
+   },
+   "session_ms": "not reported",
+   "note": "preflight failed: reuse: B2f: not swept for earlier work; sweep it and add it to production/lane/build-plan/EARLIER-WORK.json before it starts. Ready-made start matched; merge of stage-1-build clean; no slice run, no attempt counted, builder not started. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1944-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T19:44+01:00",
+   "end": "2026-12-17T20:46+01:00",
+   "minutes": 62,
+   "status": "oracle flagged",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T18:13+01:00",
+   "checkpoint": "01e0d3d17",
+   "builder_tokens": 344356,
+   "builder_ms": 3485456,
+   "builder_tokens_split": {
+    "fresh_input": 319,
+    "cache_read": 36446098,
+    "cache_write": 342719,
+    "output": 150205
+   },
+   "session_tokens": {
+    "fresh_input": 74,
+    "cache_read": 3190936,
+    "cache_write": 79071,
+    "output": 13501
+   },
+   "session_ms": "not reported",
+   "guard_faults": [
+    {
+     "path": "build/HANDOFF-PC2.md",
+     "reason": "outside the builder's own paths",
+     "by": "the second account's commits 71e004293 and 1e15a432c, on the branch before slice 1",
+     "restored": false
+    },
+    {
+     "path": "data/tune.json",
+     "reason": "imported by harness/ or test/oracles/",
+     "by": "the second account's commit 86aa02018 (fault 10), on the branch before slice 1",
+     "restored": false
+    },
+    {
+     "path": "test/drivers/lab-driving/drive-lib.mjs",
+     "reason": "a frozen driver (named by the guard on the builder's copy, not on the pushed head)",
+     "by": "the second account's commit 5b1f71484 (Reset off Triangle), kept by the builder at B-216",
+     "restored": false
+    }
+   ],
+   "note": "Slice 1 of attempt 1. Builder returned oracle flagged: O1 flagged at B-215 (its logic-step reading trips on a cab drawn right on the east bank). Fixed: get out by pad while rolling (B-213, O5), the mouse turning the cab camera (B-214, O4). Left red: O8 (d_quay_2's entry hall too dark in the Pace drill), the cab running into drawn ground ledges, the on-foot camera under the bank, a 1.7 m camera step in the drag. Its runs were quick runs, not the whole playtester on both seeds. Read-only guard: the builder's own slice clean (base e98533ee2); the three guarded changes it names on the branch are all the second account's work the step checks, present before this slice, and were not restored, since restoring would undo the work B2f exists to check (the verifier's opening note foresaw drive-lib.mjs); left for the verifier. Commit guard clean. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2045-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T20:45+01:00",
+   "end": "2026-12-17T21:17+01:00",
+   "minutes": 32,
+   "status": "building",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 85,
+     "cache_read": 6216176,
+     "cache_write": 58357,
+     "output": 17920
+    },
+    "note": "this role's share: the session's token_split.py --self less the first role's"
+   },
+   "session_ms": "not reported",
+   "note": "Oracle flagged (B-215): O1 amended in the frozen playtester copy (logic-step cab trips renamed -logic and unread; floating and no-ground read at the drawn frame), audit line in build/DECISIONS.md, README amended. Calibrated on the branch's slice 1 build, seed 1990, quick: O1 still red on 8 drawn trips, worst 0.159 m on the east bank. Owed: the amended O1 on the head, both seeds. Pictures: none judged. Second role of this session (first: hb-20261217-1944-build). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2113-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T21:13+01:00",
+   "end": "2026-12-17T21:16+01:00",
+   "minutes": 3,
+   "status": "preflight failed",
+   "builder": "opus",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T20:14+01:00",
+   "session_tokens": "not reported",
+   "session_ms": "not reported",
+   "note": "preflight failed: merge: the merge of origin/stage-1-build into the builder's copy conflicted on build/HANDOFF.json, so it was aborted. Cause: stage-1-wip/B2f's checkpoints (lease.sh and the end-of-slice checkpoint of hb-20261217-1944-build) are snapshots of the builder's paths on the old branch head and do not carry slice 1's merge commit e98533ee2, so the merge base falls back to 4e4a7c7a0, and stage-1-build's own B3 hand-offs since then (e1f4d3176, 16e4db22d) meet B2f's slice 1 hand-off. Mend: an up-to-date merge of stage-1-build into stage-1-wip/B2f keeping the branch's build/HANDOFF.json (B2f slice 1), as a verify session or the advisor may push; until then every build session of B2f stops here. No slice run, no attempt counted, builder not started. Third role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5009,6 +5662,68 @@
      "review": "build/REVIEWS/review-12.json"
     }
    ]
+  },
+  {
+   "n": 13,
+   "at": "2026-12-17T09:04+01:00",
+   "by": "hb-20261217-0843-review",
+   "at_builder_minutes": 2709.0,
+   "played": "C5's look by pad (route P, seed 1990; H refused by the harness on this start), A5's talk with a reload before the consequence (route R, seed 20261207), B2's cab in the Driving yard by pad (route P, seed 1990); 20 keyframes judged",
+   "code": "src/qr/cab.js, src/qr/collide.js, src/game/hour1.js, src/state.js, src/game/kinds/jobsx.js real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "B2",
+     "kind": "rubric",
+     "rows": "verb:drive (VERB-BOOK the pad); 1.1.1; B2 Proves lab-driving; B3b's Finish (every prompt names the control in his hands, not yet built)",
+     "what": "Played by pad, the Driving yard's in-cab prompt draws the keyboard's E for Get out. Seed 1990, route P: Labs and the Driving yard reached by five pad presses and no key, control given in the cab, and the one prompt on the page is 'E Get out'. Outside the yard the street's prompts already draw the pad's A for a pad player (look-P-1990 frame 7). Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-13.json"
+    },
+    {
+     "n": 2,
+     "step": "B2",
+     "kind": "rubric",
+     "rows": "verb:drive; 1.2.1 (the cab's handling); B2 Reads CAR.md (the cab's look from the study's car); src/render/sync.js line 347, src/render/parkedcars.js line 9",
+     "what": "In the Driving yard the cab's brake lamps never light. With the pad's LT held from step 300 and the cab slowing from about 13 mph, its tail lamps at step 351 are the same dull red as at rest (measured mean (126, 61, 54) against (123, 32, 37) and (129, 34, 38) in the frames before and after). sync.js holds the street cab's lamps off whenever the yard runs (carLights(S.cab, ... !labDrive ...)), and the yard's own cab, parkedcars.js buildCab, says 'Not ported: ... lit lamps'. A car braking with no brake light does not match its state. Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-13.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-13.json"
+  },
+  {
+   "n": 14,
+   "at": "2026-12-17T16:08+01:00",
+   "by": "hb-20261217-1542-review",
+   "at_builder_minutes": 2916.2,
+   "played": "C5b's street along S01's walk after an hour waited (route H, seed 1990), A6's core with a reload before Mickey's door, then Save and quit and Continue on a fresh page (route R, seed 20261207), B1's Camera re-centre drill with a reload inside it (route R, seed 1990); 20 keyframes judged",
+   "code": "src/render/parkedcars.js, src/main.js, src/saving.js, src/render/sync.js real; src/audio.js thin",
+   "findings": [
+    {
+     "n": 1,
+     "step": "C5b",
+     "kind": "rubric",
+     "rows": "C5b Finish (far haze, sun glare; the grey day); LOOK-F01-GROUND, LOOK-F01-POST",
+     "what": "On The Quay in the grey day the water beside the quay is drawn as a flat near-white sheet. Seed 1990, route H, minute 1031 (17:11, overcast, no sun): over rows 450 to 600 at the frame's right the water's mean is (204, 202, 200) against the sky's (139, 134, 133), with no ripple or reflection in it; water seen steeply down from the quay brighter than the sky it reflects reads as fog or glare. Rubric fail: scene readable.",
+     "review": "build/REVIEWS/review-14.json"
+    },
+    {
+     "n": 2,
+     "step": "B3",
+     "kind": "code",
+     "rows": "5.5.5; SND-08 (data/sounds.json car_engine); src/audio.js audioStep lines 519 to 521 and cabAudio",
+     "what": "Thin: two engines sound in the cab. B3's car_engine (cabAudio, by rpm) plays, and A1's unnamed stand-in sawtooth (engO, gain 0.055 while G.tom.inCar, pitched 48 + 9 x speed) still plays under it, on the effects bus with no ledgerSound, so mix() never hears it.",
+     "review": "build/REVIEWS/review-14.json"
+    },
+    {
+     "n": 3,
+     "step": "B1",
+     "kind": "rubric",
+     "rows": "6.11.2 Camera re-centre; LAB-WALK; data/labs.json LAB-WALK-RECENTRE start.hour 4 ('builder's first value')",
+     "what": "The Camera re-centre drill starts at 04:00 and is drawn almost black: seed 1990, route R, frames 3 to 6 are 74 to 77% near black (mean luma 12 to 13), the pavement, wall and Frank one dark mass; Frank is not visible in frame 4. A drill about the camera behind Frank cannot be read. Extends review 12's finding against the Turns drill to a second drill. Rubric fail: scene readable, people grounded.",
+     "review": "build/REVIEWS/review-14.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-14.json"
   }
  ],
  "failure_events": [
@@ -5087,6 +5802,18 @@
   {
    "at": "2026-12-17T07:02+01:00",
    "what": "B3 attempt 1 failed verification, check 7 (code homes): 1.2.10 (getting into a parked car by its door, forcing a locked one in about 6 s, heard) and GV-01 (the cab's boot opened as an act seen like any act, its box kept across save and load) are in B3's Builds and homed in B3 by COVERAGE-1.csv, light in stage 1, and have no code in the build. Every other check run passed: guards, O1 to O7 twice on both seeds, the pad route, lints and static checks; regression not run. Failure note on stage-1-wip/B3."
+  },
+  {
+   "at": "2026-12-17T08:03+01:00",
+   "what": "B3 attempt 2 failed verification, check 6 (the audits): B-207 overturned. Taking a parked car in the Driving yard moved the cab: the game's one car record was put at the parked car's place and the parked car hidden, so the cab vanished from where it stood and reappeared 8.5 m away, and the saloon was drawn as Mickey's cab. Checks 1 to 3 passed (guards, O1 to O7 twice on both seeds, the pad route, lints and static checks); regression not reached. Second failure: escalation done, build/RECOVERY/B3.md, the red commit's files restored on stage-1-wip/B3 by 303744cc0, status red for the third and last attempt."
+  },
+  {
+   "at": "2026-12-17T09:04+01:00",
+   "what": "review 13: two findings against B2: by pad, the Driving yard's in-cab prompt draws the keyboard's E for Get out; the yard's cab shows no brake light when braking. B2's share out of the green count until a verifier writes its oracle and it is mended."
+  },
+  {
+   "at": "2026-12-17T16:08+01:00",
+   "what": "review 14: three findings: C5b (the water by the quay a flat near-white sheet brighter than the overcast sky in the grey day), B3 (two engines in the cab: A1's unnamed stand-in still plays under car_engine), B1 (the Camera re-centre drill drawn almost black at its 04:00 start, Frank hidden). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
   }
  ],
  "progress": [
@@ -5182,6 +5909,13 @@
    "by": "hb-20261217-0343-verify",
    "share": 1.7,
    "note": "first green, attempt 3, built on Claude Opus 5.5, three slices on attempt 3"
+  },
+  {
+   "step": "B3",
+   "at": "2026-12-17T15:35+01:00",
+   "by": "hb-20261217-1447-verify",
+   "share": 2.0,
+   "note": "first green, attempt 3, three verify roles"
   }
  ],
  "side_list": [],
@@ -5440,7 +6174,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "B3 attempt 1 failed at 07:02 on 17 Dec by hb-20261217-0643-verify (check 7); nothing in hand"
+  "note": "B2f opened red at 813e6c9ee (17 Dec, hb-20261217-1753-verify) after three sessions; nothing in hand."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
@@ -5477,7 +6211,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-17T04:13+01:00",
+   "at": "2026-12-17T10:13+01:00",
    "percent": 75
   }
  },
@@ -5718,6 +6452,20 @@
    "builder": "opus",
    "until": "2026-12-21T13:00:00+01:00",
    "why": "his pick A of 15 Dec 08:17: this week, after two failed Flash attempts, a look step falls back to Opus, not Fable (the weekly limit)"
+  },
+  "labs_claude_first": {
+   "steps": [
+    "B4",
+    "B5",
+    "B6",
+    "B8",
+    "B8b",
+    "B8c",
+    "B9",
+    "B7"
+   ],
+   "at": "2026-12-17T14:26:00+01:00",
+   "why": "his pick A: Opus first on the labs; find where Flash works best, use it fully, assess fairly"
   }
  },
  "trial": {
@@ -5764,6 +6512,11 @@
    "at": "2026-12-16T21:36:00+01:00",
    "by": "advisor",
    "why": "Review 11's two findings (A1's street greeting says Morning at any hour; A5, Frank's talk line hard to read) are faults in green steps for the side list; B2's two failed attempts were Flash's two first tries under his rule (the cab in the harbour basin, then Frank in the passenger seat), each found by its check and escalated properly (RECOVERY/B2.md, O5's start frame amended with an audit line); the third and last attempt goes to Opus as the rule says. No step's work is churning. The build goes on: B2's third attempt."
+  },
+  {
+   "at": "2026-12-17T08:12:00+01:00",
+   "by": "advisor",
+   "why": "Cleared ahead of the 08:42 start, which would pause on three failure events since B2's green: review 12's five findings are faults in green steps for the side list; B3's two failed attempts were Flash's two first tries under his rule (no code home for 1.2.10 and GV-01, then taking a parked car moved the cab), each found by its check and escalated properly; the third attempt goes to Opus as the rule says. No step's work is churning. The build goes on: B3's third attempt."
   }
  ]
 }
