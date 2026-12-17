@@ -1,0 +1,285 @@
+{
+ "keyframes": [
+  {
+   "set": "A4a-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit, textured ferry landing seen from the quay road; Frank is visible small in the middle of the deck."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck boards at a sensible scale; the figure aboard the ferry sits in place."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save help line sits fully inside its dark box at the top in clear, high-contrast text."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Fixed camera on the landing with Frank alone on the deck and nobody talking to him, as stated."
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street is clearly drawn looking east along the quay, with Mickey's corner shop and the water; no one in view is allowed for this frame."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is drawn, which the state allows for this frame."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is fully inside its box and readable against the sky."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Shows Quay Street from the quay looking east, as the checkpoint says."
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office front and the painted TAXIS rank bay are clearly drawn and lit."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is in view, which matches the state."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is unclipped and legible in its box."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Shows Mickey's front and its rank, as noted."
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "A walled yard with parking bays, a shed and a gate is clearly drawn from above."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is in view, which the state allows."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Shows the yard behind Mickey's from above, as stated."
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Interior of the cab office with the counter, bench, window and glazed door onto a wet Quay Street is clearly drawn."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is in view, which the state allows."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line sits in its box and is readable over the window."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Looks back from the counter towards the front window and door, as the checkpoint says."
+    }
+   }
+  },
+  {
+   "set": "A4a-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Third-person view behind Frank on the wet landing deck, with the quay buildings ahead; clearly lit and readable."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck with his case at his side, at the right size and not clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is fully inside its box and legible."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game camera behind Frank at the landing, consistent with control being back with him."
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit ferry landing from the quay road with Frank visible on the deck."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at the right scale."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is unclipped and readable in its box."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Fixed landing view with Frank alone, as stated."
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street is clearly drawn looking east, with Mickey's and the water."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is in view, which the state allows."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is legible inside its box."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Matches the Quay Street east view."
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office front and the TAXIS rank are clearly drawn."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is in view, which the state allows."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is legible and unclipped."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Shows Mickey's front and rank, as stated."
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "The walled yard with bays and a shed is clearly drawn from above."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is in view, which the state allows."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is legible in its box."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Shows the yard behind Mickey's from above, as stated."
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "A readable, lit picture, though the place shown is the back yard seen from above, not an interior."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is in view, which the state allows."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is legible inside its box."
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "The note says inside Mickey's front office looking back from the counter, but the frame repeats the yard-from-above view."
+    }
+   }
+  },
+  {
+   "set": "A4a-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Behind-Frank view on the wet landing with the quay buildings ahead; clear and lit."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the deck at the right scale with his case, not clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The help line is legible and unclipped."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Game camera behind Frank at the landing, consistent with control being his."
+    }
+   }
+  }
+ ],
+ "judge": "blind judge (claude-opus-5-5 through the API), given only the frames, the rubric, the standard",
+ "usage": {
+  "input_tokens": 16094,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 3271,
+  "output_tokens_details": {
+   "thinking_tokens": 903
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ }
+}

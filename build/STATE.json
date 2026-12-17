@@ -4977,6 +4977,26 @@
    },
    "session_ms": "not reported",
    "note": "Checked B3 attempt 3 (ready). Checks 1, 2, 3, 5 and 7 pass, check 6 drafted with B-210 to B-212 accepted, check 4 part run: A3-O1's probe could not hear data/sounds.json once it was imported with two import attributes (esbuild keys the input with them); amended on stage-1-build af5944bbf with an audit line and a planted fault, A3 then passes twice. Owed in in_hand: A4-O2 alone, A6, B2-O5 and O6's judged halves, A1, A2, A4a, B1, C5, C5b. Pictures: B2-O5 by the blind judge (12 frames, 0 fails); not blind otherwise: commit subjects naming the builder were seen before the checks. Tracker: updated, document u-202612171339. A4-O2 (alone) and A6 still running at the end, unfinished. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1349-verify",
+   "role": "verify",
+   "step": "B3",
+   "start": "2026-12-17T13:49+01:00",
+   "end": "2026-12-17T14:52+01:00",
+   "minutes": 63,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 115,
+     "cache_read": 12291358,
+     "cache_write": 53559,
+     "output": 24099
+    },
+    "note": "this role's share: the session's token_split.py --self less the first role's"
+   },
+   "session_ms": "not reported",
+   "note": "Went on with B3's check from in_hand (neither commit moved). Regression: A2, A4, A5, A6, B1 and B2 pass whole; A1 all but O2 (owed alone), A1-O5 only an environment miss; C5 and C5b machine oracles pass as far as run; A4a-O3's judged half unsettled (frame 1, the fixed landing view, drawn by the follow camera on the branch's sets, not on the head's), owed with the rest in in_hand. Pictures: B2-O5 and A4a-O3 by the blind judge, B2-O6 by this verifier (the judge's form does not fit it), after the builder's model had been seen in commit subjects. Tracker: see the next line. Second role of this session (first: hb-20261217-1243-verify). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5764,20 +5784,20 @@
  ],
  "in_hand": {
   "step": "B3",
-  "run": "hb-20261217-1243-verify",
-  "at": "2026-12-17T13:40+01:00",
+  "run": "hb-20261217-1349-verify",
+  "at": "2026-12-17T14:50+01:00",
   "kind": "check of attempt 3 (ready)",
   "commits": {
    "wip": "16e4db22d (stage-1-wip/B3 before the up-to-date merge)",
-   "build": "af5944bbf (stage-1-build, with the A3-O1 probe amendment)",
+   "build": "8b53347a5 (stage-1-build; the game files unchanged since af5944bbf)",
    "game_build": "a8eaf200814a"
   },
   "seeds": [
    1990,
    20261207
   ],
-  "done": "Ready-made start matched; no replay for B3 on lane-2026-11. Check 1 clean: read-only guard on base 0f4225ae6 flags only build/diag/B3-attempt2-taken-car.jpg, the attempt 2 verifier's own failure picture (9f3658443); hand-off valid, faults empty. Check 2: B3 O1 to O7 pass twice on both seeds, the records the same but the real-time list of sounds heard. Check 3: route P on seed 20261207 (O2, O3, O6) passes; route R not valid for the labs (its mark falls after every drill ends; amendment still owed, as in RECOVERY/B3.md). Check 5 static: determinism lint 0 in 122, numbers lint 0 in 118, dead rules 0, data validator 0 in 292, frozen copies match, cover check 0, door outputs pass the contract (49,478 lines). Check 5 monitors: 6,000 ticks walking on this build and the head side by side, the same ten kinds, none new (only tick-budget counts differ, run under load). Check 6 drafted: B-210, B-211 and B-212 accepted (builder's take-and-boot test 41 of 41 on seed 1990; pictures looked at: the cab stays at 23, 42, Frank in the grey saloon's right-hand seat, nothing jumps). Check 7: the 13 rows homed as attempt 1's verifier read them; no save bump (car.yard optional, as B-209 and B-191). Check 4 so far: A3 O1 to O4 pass twice (after the probe amendment af5944bbf, audit line in DECISIONS.md); A5 O1 to O4 pass; A4 O1 and O3 pass; B2 O1 to O4 and O7 pass; B2-O5 judged by the blind judge: 12 frames, 0 fails, floor pass (record and standard in build/diag/B3/in-hand/).",
-  "owed": "A4-O2 (timed out at 20 minutes under five browsers: 'no output'; re-run alone), A6 (S01 from New game; running when this session ended), B2-O5 re-run with B2_LOOK_VERDICTS set to the stored record, B2-O6's judged half (B2_AX11_VERDICTS), then A1 (A1-O2 alone), A2, A4a, B1, C5 and C5b's machine oracles; then green or failure. Check 8: no floor (QR-GATE, QR-DRIVES, QR-SOUND and QR-CHASE carry none)."
+  "done": "Ready-made start matched; no replay for B3 on lane-2026-11. Check 1 clean: read-only guard on base 0f4225ae6 flags only build/diag/B3-attempt2-taken-car.jpg, the attempt 2 verifier's own failure picture (9f3658443); hand-off valid, faults empty. Check 2: B3 O1 to O7 pass twice on both seeds, the records the same but the real-time list of sounds heard. Check 3: route P on seed 20261207 (O2, O3, O6) passes; route R not valid for the labs (its mark falls after every drill ends; amendment still owed, as in RECOVERY/B3.md). Check 5 static: determinism lint 0 in 122, numbers lint 0 in 118, dead rules 0, data validator 0 in 292, frozen copies match, cover check 0, door outputs pass the contract (49,478 lines). Check 5 monitors: 6,000 ticks walking on this build and the head side by side, the same ten kinds, none new (only tick-budget counts differ, run under load). Check 6 drafted: B-210, B-211 and B-212 accepted (builder's take-and-boot test 41 of 41 on seed 1990; pictures looked at: the cab stays at 23, 42, Frank in the grey saloon's right-hand seat, nothing jumps). Check 7: the 13 rows homed as attempt 1's verifier read them; no save bump (car.yard optional, as B-209 and B-191). Check 4 so far: A3 O1 to O4 pass twice (after the probe amendment af5944bbf, audit line in DECISIONS.md); A5 O1 to O4 pass; A4 O1 and O3 pass; B2 O1 to O4 and O7 pass; B2-O5 judged by the blind judge: 12 frames, 0 fails, floor pass (record and standard in build/diag/B3/in-hand/). Second session (hb-20261217-1349-verify, the same commits, build a8eaf200814a): A4-O2 alone passes; A6 O1 to O5 pass; B1 O1 to O6 pass; A2 O1 and O2 pass twice and O3 twice once the golden folders were in the sparse copy; B2-O5 passes with the blind judge's record and B2-O6 with this verifier's reviewer record (48 entries, the cab named in every frame and simulation; not blind: the builder's model had been seen in commit subjects); A1 O1, O3, O4 and O6 to O11 pass, A1-O5 red only for the lint run without LEDGER_NODE_MODULES (with it: 0 in 122); C5 O1 to O3 pass; C5b O1, O4, O5 and O6 pass (O2 and O3 judged halves left, as at B1 and B2's checks); A4a O1, O2 and O4 pass. A4a-O3's judged half: the blind judge failed frame 1 (the fixed view of the landing drawn by the follow camera) on both seeds of the first branch set under six browsers and on seed 20261207 of a second set, and passed it on both seeds of the head's set; frame 5 (the office's placeholder shapes) failed on the first branch set and frame 5 of the head's set failed once too, A4a's open office finding. B3's own camera change (B-211) runs only inside a lab; this reads as the first-slot capture fault the audit of 16 Dec 20:35 found in B2-O5 and named in B2-O6, but it is not settled: records and pictures in build/diag/B3/in-hand/.",
+  "owed": "A1-O2 alone on an idle machine; C5 O4 onward and C5b-O7 (running when this session ended); A4a-O3 settled: capture branch and head alone, twice each, judge both blind; if frame 1 fails on the branch only, find why before green (a first-slot capture fault in the harness is the verifier's to amend, as B2-O5's was), if on both or neither, it is not B3's. Then green (merge, frozen drivers test/drivers/lab-driving/*.mjs, codebase map, coverage, state, diagnostics including build/diag/B3-attempt2-taken-car.jpg) or failure. Check 8: no floor."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
