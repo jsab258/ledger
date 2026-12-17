@@ -925,7 +925,8 @@
     "by": "hb-20261217-1447-verify (with hb-20261217-1243-verify and hb-20261217-1349-verify)",
     "build": "a8eaf200814a",
     "checks": "1 guard clean (only the attempt 2 verifier's own failure picture); 2 O1 to O7 twice on both seeds, the same record but the real-time list of sounds heard; 3 route P on seed 20261207 (route R not valid for the labs, amendment owed); 4 A1 (O2 alone), A2 twice, A3 twice (after the probe amendment af5944bbf), A4, A5, A6, A4a O1, O2 and O4, B1, B2 (O5 by the blind judge, O6 by this verifier's reviewer record), C5 O1 to O5 and O7, C5b O1 and O4 to O6, all pass; A4a-O3's judged fails show on the head or come from the first-slot capture fault under load (audit line); 5 lints, dead rules, validator, frozen copies, cover check, door contract (49,478 lines) clean, monitors over 6,000 ticks the same ten kinds as the head; 6 B-210 to B-212 accepted; 7 the 13 rows homed, hand-off valid, no save bump; 8 no floor."
-   }
+   },
+   "green_commit": "0356dafa6"
   },
   {
    "id": "B3b",
@@ -5003,6 +5004,26 @@
    },
    "session_ms": "not reported",
    "note": "Went on with B3's check from in_hand (neither commit moved). Regression: A2, A4, A5, A6, B1 and B2 pass whole; A1 all but O2 (owed alone), A1-O5 only an environment miss; C5 and C5b machine oracles pass as far as run; A4a-O3's judged half unsettled (frame 1, the fixed landing view, drawn by the follow camera on the branch's sets, not on the head's), owed with the rest in in_hand. Pictures: B2-O5 and A4a-O3 by the blind judge, B2-O6 by this verifier (the judge's form does not fit it), after the builder's model had been seen in commit subjects. Tracker: updated, document u-202612171447. Second role of this session (first: hb-20261217-1243-verify). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1447-verify",
+   "role": "verify",
+   "step": "B3",
+   "start": "2026-12-17T14:47+01:00",
+   "end": "2026-12-17T15:37+01:00",
+   "minutes": 50,
+   "status": "green",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 68,
+     "cache_read": 8567048,
+     "cache_write": 26417,
+     "output": 17579
+    },
+    "note": "this role's share: the session's token_split.py --self less the first two roles'"
+   },
+   "session_ms": "not reported",
+   "note": "Finished B3's check from in_hand (neither commit moved). A1-O2 alone passes; A4a-O3 settled: on an idle machine branch and head drew frame 1 right on both seeds twice, so the earlier fails were the harness's first-slot capture fault under load; frame 5's office fails pixel-alike on the head (A4a's open findings 1 and 2). C5 O4, O5 and O7 pass. B3 green at 0356dafa6: merged, six yard drivers frozen, codebase map regenerated, 13 coverage rows homed and green, diagnostics deleted, no save to pin. B3b not opened (no time for its calibration). Pictures: A4a-O3 by the blind judge; not blind otherwise (the builder's model seen in commit subjects earlier in this session). Tracker: see the next line. Third role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5797,7 +5818,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "B3 green at 15:35 on 17 Dec by hb-20261217-1447-verify; nothing in hand"
+  "note": "B3 green at 0356dafa6 (17 Dec 15:35, hb-20261217-1447-verify). The next step, B3b, has no oracles and no opening job; its opening was not started here, with 33 minutes of the lease left and an opening's calibration needing more. Nothing in hand."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
