@@ -887,9 +887,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 3,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 271.5,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 326.2,
    "need": 9,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -915,10 +915,10 @@
     "recovery": "build/RECOVERY/B3.md"
    },
    "last_slice": {
-    "run": "hb-20261217-1001-build",
-    "at": "2026-12-17T11:09+01:00",
+    "run": "hb-20261217-1110-build",
+    "at": "2026-12-17T12:04+01:00",
     "status": "paused",
-    "checkpoint": "e5f7b32a3"
+    "checkpoint": "e1f4d3176"
    }
   },
   {
@@ -4872,6 +4872,46 @@
    },
    "session_ms": "not reported",
    "note": "attempt 3, slice 2 of B3 on Opus (subagent at maximum effort). Preflight ok. Returned paused after 67 minutes and 133 tool calls, hand-off valid; no game file changed (build a8eaf200814a). B3 O1 to O7 now pass twice on both seeds with the same record, route P passes; take-and-boot 41 of 41; regression so far: B2 O1 to O4 and O7 pass both seeds (O5, O6 machine halves clean, judged halves the verifier's), A4 O1 to O4 pass both seeds, B1 O1 and O2 pass (run stopped in O3). Owed next slice: B1 whole, A6, A5, C6, the take-and-boot pictures; then ready to verify. The builder reports that B2-O5's keyframe set runs one picture behind on B2's own green build too (stepped clock draws at most every 250 ms), a risk for check 4's judged half. Read-only guard: only the verifier's own build/diag/B3-attempt2-taken-car.jpg, as in slice 1, not restored; commit guard clean. Third role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1110-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T11:10+01:00",
+   "end": "2026-12-17T12:06+01:00",
+   "minutes": 56,
+   "status": "building (paused)",
+   "checkpoint": "e1f4d3176",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "attempt opus (this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-17T10:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_tokens": {
+    "total": 235281,
+    "tool_uses": 145
+   },
+   "builder_ms": 3279178,
+   "builder_tokens_split": {
+    "fresh_input": 267,
+    "cache_read": 20750568,
+    "cache_write": 210168,
+    "output": 94770
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 244,
+     "cache_read": 22120208,
+     "cache_write": 444831,
+     "output": 59272
+    },
+    "total": 22624555,
+    "messages": 128,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3, slice 3 of B3 on Opus (subagent at maximum effort). Preflight ok. Returned paused after 55 minutes and 145 tool calls, hand-off valid; no game file changed (build a8eaf200814a, confirmed byte for byte). Regression on that build, both seeds: B1 O1 to O6 pass, A5 O1 to O4 pass, A6 O1 and O3 to O5 pass; C6 O1 to O7 fail only for the missing LEDGER.wet() read, the same on stage-1-build where C6 is set aside, so not a regression. Take-and-boot 41 of 41 twice, its eight pictures looked at (cab unmoved, Frank in each saloon's own seat). Owed in the last slice: A6-O2 on both seeds (the builder lost its run by stopping its own shell), then ready to verify. Read-only guard: only the verifier's own failure picture, as before, not restored; commit guard clean. Fourth role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5696,7 +5736,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-17T08:13+01:00",
+   "at": "2026-12-17T10:13+01:00",
    "percent": 75
   }
  },
