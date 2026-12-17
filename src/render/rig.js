@@ -738,6 +738,11 @@ export function poseCharR(c, a, dt) {
   }
   for (let i = 0; i < NB; i++) c.bones[i].quaternion.set(Q[i * 4], Q[i * 4 + 1], Q[i * 4 + 2], Q[i * 4 + 3]);
   c.bones[1].position.set(P[0], P[1], P[2]);
+  // B2 (B-196): at the wheel the shins and feet fold away below the knee, as the study's own driver is drawn
+  // (quay-run carmodel.js: jacket, head, arms and thighs), so nothing of him shows below the car's sill
+  const fold = mode === 'drive' ? 0.001 : 1;
+  c.bones[BN.calfL].scale.setScalar(fold);
+  c.bones[BN.calfR].scale.setScalar(fold);
   if (c.props.cig) c.props.cig.visible = mode === 'smoke';
 }
 // tests and the frame-time panel

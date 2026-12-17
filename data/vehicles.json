@@ -280,6 +280,11 @@
   "start_rung": 1,
   "board_lines_max": 9,
   "board_lines_src": "production/art/mickeys-cars drew the office for nine cars (2.15.1 prior research)",
+  "driver_seat": {
+   "right_m": 0.36,
+   "forward_m": 0.02,
+   "src": "B2 (B-194): the driver's seat of the firm's cars, right-hand drive. production/lane/blueprint/quay-run/source/src/gfx/carmodel.js buildPlayerCar (the study's own car, CAR.md's floor): the front seats 0.36 m either side of the centre line, the steering wheel at x -0.36 m, the driver's side ('right-hand drive: the right, x < 0'), the seat cushion's middle 0.02 m ahead of the car's middle; CAR.md 'seats and a steering wheel behind it (on the right)'. right_m is how far right of the centre line the driver sits in the study's 0.82 m half-width body (src/render/parkedcars.js scales the seats with each class's half width, and the cab's seat with them); forward_m where he sits along the car"
+  },
   "roof_sign": {
    "text": "MICKEY'S CARS",
    "text_chosen": true,

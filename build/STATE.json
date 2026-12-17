@@ -290,6 +290,13 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The two radio sets on the desk behind Mickey's counter read as a pair of large dice. src/render/maptown.js draws a radio's texture as a dark face with four cream circles in a square, on every face of a near-cube (0.2 to 0.4 m), so each shows four pips. The canon's content rule bars gambling shown, and the cab office's radio, the town's working link to the cabs, cannot be read as a radio. Rubric fail: scene readable, in every office frame of all three sets."
+    },
+    {
+     "n": 2,
+     "from": "hb-20261217-0343-verify, B2's check 4 (C5-O6's judged office frame, blind judge 17 Dec 03:00)",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The anglepoise lamp on the dispatcher's desk in Mickey's office is drawn as a plain green box (src/render/maptown.js furnish(), lamp: 0.15 by 0.15 by 0.45 m in #3f4a44), read by the judge as an untextured placeholder prism in the office's foreground; the same frame on stage-1-build's head. Rubric fail: scene readable. Finding 1 (the radio sets read as dice) is the same frame's other shape."
     }
    ]
   },
@@ -777,7 +784,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "green",
    "attempts": 3,
    "slices": 3,
    "slices_left": 1,
@@ -804,6 +811,16 @@
     "status": "ready to verify",
     "checkpoint": "174dd7c40",
     "note": "no game file changed (build dbcf9c758fbb); check 4 finished: C5 O3, O4 (run from its oracle file, the runner's 25-minute cap being near its 23 minutes) and O8's machine half, A2-O2, and C5b-O3 as an extra all pass on both seeds; B-198: B2-O5's fixed views come out one capture late on every capture and its +35 degree corner is the cab's left in map.json's frame, so frames 2, 4 and 6 do not show what their labels say (harness and oracle, not the game; for the verifier). Owed at verification: B2-O5 blind judge, B2-O6 fresh reviewer, A4a-O3, C5-O6, C5-O8 judged halves"
+   },
+   "verified": {
+    "at": "2026-12-17T04:25+01:00",
+    "by": "hb-20261217-0343-verify",
+    "attempt": 3,
+    "result": "green",
+    "checks": "begun by hb-20261217-0043-verify and carried by hb-20261217-0143, 0246, 0314 and 0316-verify, finished here with the game code unmoved (build dbcf9c758fbb; stage-1-wip/B2 at 174dd7c40 merged with stage-1-build 6e18aa241, whose changes since 373b69186 are build/ only). 1 read-only guard clean but the earlier verifiers' own diag files; append-only logs; hand-off valid, faults empty. 2 B2-O1 to O7 twice on both seeds with the same record; O5 judged by the blind judge with QR-CAR's floor (floor pass), O6 judged by a verifier. 3 second route by pick (P on 1990, R on 20261207): pass. 4 A1 to A6, A4a and B1 pass (A1-O2 alone: pass); C5b machine oracles O1, O3 to O6 pass (O2, the multi-judge Saltline score, not run: the API judge did not answer; B1's check left it the same way); C5 O1 to O5, O7 and O8 pass on build dbcf9c758fbb (O8's reviewer record written by this verifier: every cue named and readable under the three simulations in all 40 frames); C5-O6's judged office frame fails on placeholder shapes, the radio set and the anglepoise lamp drawn as plain boxes since A4a, pixel-equal on the head: it shows on the head, so by 4.5 it is A4a's open finding 1 (the radios) and its new finding 2 (the lamp), not B2's failure. 5 monitors over 6,000 ticks on B2 and the head side by side: the same kinds, none new; door outputs valid; lints, dead rules, validator, cover check clean. 6 B-190 to B-198 accepted (audit line 17 Dec 04:25). 7 the six rows homed (src/qr/cab.js, src/cabcam.js, src/render/parkedcars.js, data/vehicles.json), hand-off valid.",
+    "build": "dbcf9c758fbb",
+    "merged_from": "stage-1-wip/B2 at 174dd7c40, brought up to date with stage-1-build 6e18aa241, one merge commit",
+    "carried": "B-198: B2-O5's LOOK_VIEWS labels are turned left for right and the first fixed view can lag under load (an oracle mend for a later verifier, not the game's); C5-O6's first stand is captured before the fixed view takes; C5b-O2 owed at the next judged look; no save to pin (a lab leaves none)"
    }
   },
   {
@@ -4876,6 +4893,13 @@
    "by": "hb-20261216-1544-verify",
    "share": 1.7,
    "note": "first green, attempt 3, built on Claude Opus 5.5, two slices on attempt 3"
+  },
+  {
+   "step": "B2",
+   "at": "2026-12-17T04:25+01:00",
+   "by": "hb-20261217-0343-verify",
+   "share": 1.7,
+   "note": "first green, attempt 3, built on Claude Opus 5.5, three slices on attempt 3"
   }
  ],
  "side_list": [],
@@ -5133,44 +5157,8 @@
   }
  ],
  "in_hand": {
-  "step": "B2",
-  "check": "verification of attempt 3 (status ready)",
-  "by": "hb-20261217-0316-verify",
-  "at": "2026-12-17T03:30+01:00",
-  "commits": {
-   "wip": "174dd7c40",
-   "build": "373b69186",
-   "up_to_date_merge_local": "not pushed; remake it: merge origin/stage-1-build into stage-1-wip/B2 (only build/STATE.json and build/RECOVERY/B2.md come in)",
-   "dist_build": "dbcf9c758fbb",
-   "head_dist_build": "7c8d34a92e7c",
-   "build_head_at_resume": "fe8310752 (only STATE.json and build/diag/B2/in-hand/ since 373b69186)"
-  },
-  "seeds": [
-   1990,
-   20261207
-  ],
-  "done": {
-   "1_guards": "clean: read-only guard from the trusted copy (base the merge-base 7465de541, head origin/stage-1-wip/B2): the only six flags are the verifiers' own failure-note files in build/diag/B2/ (37ac04c97 and 9324e5db2), to be deleted at green; DECISIONS.md and PROGRESS.md only appended; no file over 500 KB in the diff, images only in build/diag; HANDOFF.json VALID (slice, B2, attempt 3), faults empty",
-   "2_oracles_twice": "O1 to O4 and O7 pass twice on both seeds with the same records (sha 426fa691d79484fe both runs); O2's save texts eccbc4e4f8dd8385 (1990) and 7627b3739adc4bf5 (20261207) at 30, 60 and 144 fps in every run, still runs differ. O5 and O6 judged and passed: O5 by the blind judge (claude-opus-5-5) with QR-CAR's floor, 12 frames 0 fails, floor pass; O6 judged by this verifier (48 frame-simulation entries, the cab named in each); B2-O5 and B2-O6 then pass whole with the records (run with B2_LOOK_VERDICTS and B2_AX11_VERDICTS; the re-captured frames match the judged ones pixel for pixel). Records in build/diag/B2/in-hand/ on stage-1-build",
-   "3_route": "pass: --route pick (P on 1990, R on 20261207), O1 and O2 pass, the same save texts",
-   "static": "determinism lint 0 in 122 files; numbers lint 0 in 118; dead rules 0 (--src src --modules the ready-made start's node_modules); data validator: the same output on B2 and on the head (this sparse copy's count differs from earlier sessions' 0, identical on both builds); make_frozen --check matches; cover check 0 failures",
-   "4_regression_part": "A3 O1 to O4 pass; A2 O1 to O3 pass (O3 needs ue-probe/perception-golden and production/specs in the sparse set); A1 O1, O3, O4, O6 to O11 pass, O5 passes with LEDGER_NODE_MODULES set to the ready-made start's node_modules (fails only on the copy's missing acorn), O2 (tick budget) failed under the load of three browsers, owed a re-run alone (as at B1's check); A4a O1 and O2 pass, O3 judged blind and passes (rubric check 0 problems, 0 fails) on a re-run set whose first frame is the landing view",
-   "5_monitors": "test/builder/a4a_monitors.mjs from the head copy, 6,000 ticks walking, both seeds, on B2 (dbcf9c758fbb) and head (7c8d34a92e7c) side by side: the same 10 kinds, none new on B2; only the tick-budget count differs (load); door outputs valid in the oracle runs",
-   "6_audits_draft": "B-190 to B-197 accepted (the yard on the drawn hardstanding, B-191's optional save field without a bump, the empty-goal drill, Frank in the right-hand seat from data/vehicles.json firm_fleet.driver_seat, the yard's mirrored wheel reading in lab.drive only, the calf fold at the wheel, Reset to the yard's start). B-198 accepted in part: the corner labels are turned left for right, but the capture lag is not the game's or fixed: it is a race of the harness's view against load. On this run B2-O5's frames 2 to 5 are the four corners (2 front-left, 3 front-right, 4 rear-left, 5 rear-right) and 1 and 6 the game's camera; A4a-O3's first frame showed the game's camera in one run under load and the landing view in a re-run on the same build, pixel-equal to the head's. No new doors, spawn points, money holders, triggers or routine overrides. FIT-G2's home is data/vehicles.json's src lines (no part by part.py).",
-   "4_regression_rest": "on build dbcf9c758fbb (stage-1-wip/B2 174dd7c40 brought up to date with stage-1-build fe8310752; only build/ came in), no replay on lane-2026-11: A1-O2 (tick budget) re-run alone, nothing else running: pass. A6 O1 to O5 pass, both seeds. B1 O1 to O6 pass, both seeds (O2 by keys and by route P pad). A5 O1 to O4 pass. A4 O1 to O4 pass (O2 S01 from New game to Mickey's door). C5b machine oracles O1, O4, O5, O6 pass; O3 (the cars) passes with C5B_VERDICTS set to test/oracles/C5b/verdicts-2026-12-15/c5b-verdicts.json, whose car passes are keyed by model hash and every car on the street has the same hash (dunmere_tarn-042222fb and the rest). C5: O3 passes on both seeds; O4 (no black frame over the S01 walk) was still running at the session's end, unfinished, owed a run. Run three at a time (A6, B1, A5), then A4, C5b and C5.",
-   "4_c5_o4": "C5-O4 (no black frame over the S01 walk) passes on both seeds, on build dbcf9c758fbb, run alone.",
-   "4_c5_o6": "C5-O6 machine half passes (both seeds, every stand). Judged half by the blind judge (claude-opus-5-5), records in build/diag/B2/in-hand/c5-o6/: first record (C5_VERDICTS-wrong-standard.json) failed frame 1 on both seeds for action_matches_state, because this verifier's standard called frame 1 the fixed view from the quay road; on B2, on a re-run of B2 and on the head (build 7c8d34a92e7c) frame 1 is the game's own camera behind Frank on the landing every time (the harness's first fixed view does not take; the same lag B-198 notes), so the standard was wrong, not the game. Second record (C5_VERDICTS.json, standard c5-o6-standard2.txt naming frame 1 as it is): frame 1 passes; frame 5 (inside Mickey's office) fails scene_readable on both seeds: 'the foreground green prism and flat black box with white ovals are untextured placeholder shapes'. The same standard on the head's own set (C5_VERDICTS-head.json): 0 fails. B2's office frame is pixel-equal to the head's (mean difference 0.00, max 24 and 12 of 255 on the two seeds; b2-1990-05-office.jpg). So one picture, identical on B2 and the head, judged once fail and once pass. The fail verdict stands as written; this verifier disagrees that it can be B2's regression (the picture is the head's), and did not judge again to get a pass.",
-   "4_c5_o6_shapes": "What the two shapes are, from the code on the head (no picture judged): src/render/maptown.js furnish() draws every room object of data/rooms.json as a plain bevelled box by LOOKS kind; in Mickey's office the 'black box with white ovals' is the radio set (radio, 0.24 m box with a painted face: grille bars and four dials) on the dispatcher's desk, and the 'green prism' is the anglepoise lamp (lamp: a 0.15 by 0.15 by 0.45 m box in #3f4a44). They came in with A4a (checkpoints 8bf8fb6ce and a81e1200b, 9 Dec) and are the same on the head; B2 does not touch them. A4a-O3 and C5-O6 passed them before (A4a's and C5's judged records, and the head's set this morning). So the judge's fail names a real stand-in on the head, not anything B2 made: by 4.5 it reads as a candidate finding against A4a (the office's foreground furniture as stand-in boxes), not a failure of B2.",
-   "4_c5_o8_machine": "C5-O8's machine half passes on build dbcf9c758fbb, run alone: 40 frames with cues (20 a seed), each through the three simulations, none flat or near black; the only miss is the owed reviewer record (C5_AX11_VERDICTS). The frames are not kept in the repository; the judging verifier captures them again with C5 --only O8."
-  },
-  "left": [
-   "Decide C5-O6 for B2's check 4: the office frame's judged fail names the radio set and the anglepoise lamp drawn as plain boxes since A4a (see done 4_c5_o6_shapes); the picture is pixel-equal to the head's. This verifier's view: not B2's failure; if the verifier agrees the boxes are stand-ins, a finding against A4a (an oracle that reproduces it, red on the head, 'A4a finding N tests red'), and B2's check 4 counts C5-O6 as showing on the head. Not decided in this session.",
-   "C5-O8's judged half only (AX-11, a fresh reviewer's record for the 40 frames through three simulations; the machine half passes): by a verifier that has not read the builder's name, capturing with C5 --only O8",
-   "C5b-O2 (judged against Saltline) and C5b-O7 (C5 and A1 still pass) if the verifier counts them in check 4: O7 needs C5's verdict records",
-   "Then green: merge, pin saves, freeze test/drivers/lab-driving/, codebase map, COVERAGE-1.csv, STATE.json, delete build/diag/B2/ (with in-hand/)",
-   "Optional oracle mends for a later verifier: B2-O5's LOOK_VIEWS labels turned left for right (B-198); C5-O6's first stand captured before the fixed view takes (frame 1 equals the end frame on B2 and the head)"
-  ],
-  "note": "An earlier A4a-O3 verdict record (A4A_VERDICTS-wrong-standard.json) failed frames on weather because this verifier's first standards wrongly called the day dry, then all ground wet; the judged record that stands is A4A_VERDICTS2.json, written with a standard that states no weather, on the re-run set. Kept for anyone to see."
+  "step": null,
+  "note": "B2 green at 04:25 on 17 Dec by hb-20261217-0343-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",

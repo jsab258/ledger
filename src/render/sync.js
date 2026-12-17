@@ -2,6 +2,8 @@
 import { THREE, OLD } from './core.js';
 import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
+import { buildCab, cabSeat, driverSeat } from './parkedcars.js';
+import { mapTown } from './maptown.js';
 import { setBlobs } from './effects.js';
 import { rooms } from './rooms.js';
 import { town } from './town.js';
@@ -35,6 +37,7 @@ const TOM_LOOK = {
 const TOM_COAT = Object.assign({}, TOM_LOOK, { top: ['runner', '#17181c', '#17181c'] });
 
 export function buildActors(scene) {
+  S.scene = scene;
   for (const P of G.named.concat(G.crowd)) {
     const c = buildChar(P.def.look, {
       sex: P.def.sex,
@@ -277,14 +280,30 @@ export function syncActors(dt, camera) {
   other.mesh.visible = false;
   tc.mesh.visible = t.space !== 'away' && (!t.inCar || !!tc.rigged);
   if (tc.mesh.visible && t.inCar) {
-    // at the wheel of his cab
+    // at the wheel of his cab: the driver's seat of a right-hand-drive car, on the car's right behind its wheel
+    // (B2, B-194: data/vehicles.json firm_fleet.driver_seat, the study's own car).
+    // Each frame keeps its own sense of right: the side offset is put on the car's right in the frame it is drawn
+    // in, never mirrored with the place.
     const c = G.car,
-      sx = -0.36,
-      sz = 0.02,
       s = Math.sin(c.ang),
-      co = Math.cos(c.ang);
-    tc.mesh.position.set(c.x + sx * co + sz * s, SEAT.drive, c.z - sx * s + sz * co);
-    tc.mesh.rotation.y = c.ang;
+      co = Math.cos(c.ang),
+      labDrive = !!(G.lab && G.lab.drill && G.lab.drill.lab === 'LAB-DRIVE');
+    if (labDrive) {
+      // B2: the Driving yard is drawn in the map's own frame (x east, y north, c.ang a bearing): forward is
+      // (sin, cos) and the car's right (cos, -sin), the seat as buildCab draws it (parkedcars.js cabSeat); the
+      // drawing keeps world z = minus map y, so his scene-local z is minus that less OLD.z, as the cab's
+      const [fw, rt] = cabSeat(),
+        mx = c.x + fw * s + rt * co,
+        my = c.z + fw * co - rt * s;
+      tc.mesh.position.set(mx, SEAT.drive, -my - OLD.z);
+      tc.mesh.rotation.y = Math.PI - c.ang;
+    } else {
+      // the prototype's frame, drawn as it stands (cars.js): forward is (sin, cos) in x and z, the car's right
+      // (-cos, sin), where cars.js seats its drivers
+      const [fw, rt] = driverSeat();
+      tc.mesh.position.set(c.x + fw * s - rt * co, SEAT.drive, c.z + fw * co + rt * s);
+      tc.mesh.rotation.y = c.ang;
+    }
     tc.lodFar = false;
     poseChar(tc, { mode: 'drive', v: 0, ang: c.ang }, dt);
     if (tc.held) {
@@ -320,12 +339,27 @@ export function syncActors(dt, camera) {
     n = nightF();
   setCarEnv(1 - n);
   LOD.far = G.settings.quality === 'low' ? 11 : G.settings.quality === 'medium' ? 20 : 28;
+  const labDrive = !!(G.lab && G.lab.drill && G.lab.drill.lab === 'LAB-DRIVE');
   S.cab.g.position.set(c.x, 0, c.z);
   S.cab.g.rotation.y = c.ang;
-  S.cab.g.visible = t.space === 'street' || t.inCar;
+  S.cab.g.visible = (t.space === 'street' || t.inCar) && !labDrive;
   for (const w of S.cab.wheels) w.rotation.x += (c.v * dt) / 0.3;
-  carLights(S.cab, t.inCar ? n > 0.25 : false, t.inCar && c.braking);
+  carLights(S.cab, t.inCar && !labDrive ? n > 0.25 : false, t.inCar && !labDrive && c.braking);
   blobs.push([c.x, 0, c.z, 2.6, 5, c.ang]);
+  // B2: the cab at its place in the map's frame, drawn by the study's car code (parkedcars.js buildCab)
+  if (labDrive) {
+    if (!S.yardCab) {
+      S.yardCab = buildCab();
+      if (mapTown.root) { mapTown.root.add(S.yardCab); S.yardCabUnder = 'root'; }
+      else if (S.scene) { S.scene.add(S.yardCab); S.yardCabUnder = 'scene'; }
+    }
+    if (S.yardCab) {
+      S.yardCab.visible = !room;
+      if (S.yardCabUnder === 'root') S.yardCab.position.set(c.x, 0, -c.z);
+      else S.yardCab.position.set(c.x, 0, -c.z - OLD.z);
+      S.yardCab.rotation.y = Math.PI / 2 - c.ang;
+    }
+  } else if (S.yardCab) S.yardCab.visible = false;
   const kev = G.people.kevin,
     ter = G.people.terry,
     h = hour();

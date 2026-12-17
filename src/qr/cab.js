@@ -7,6 +7,7 @@
 import { G } from '../state.js';
 import { RULES } from '../rules.js';
 import { BLD, WALLS, PROPS, POSTS } from '../map.js';
+import { LAB_SOLIDS, LAB_POSTS } from '../game/mapwalk.js';
 import { Vehicle } from './vehicle.js';
 import { defaultParams } from './params.js';
 import { boxBox, boxCircle, resolve, M, HIT, CarProxy } from './collide.js';
@@ -109,7 +110,9 @@ function collide(dt, traffic) {
   let b = px.sync();
   px.yc = 0.46;
   const reb = (k) => (CAB.crushV > 2 ? REST[k] * CAB.crushV : 0);
-  for (const s of SOLID) {
+  // B2: in the Driving yard the cab drives in map.json's frame, against the map's own plots, water edge and things
+  const lab = !!(G.lab && G.lab.drive);
+  for (const s of lab ? LAB_SOLIDS : SOLID) {
     if (s.x1 < b.x - 2.6 || s.x0 > b.x + 2.6 || s.z1 < b.z - 2.6 || s.z0 > b.z + 2.6) continue;
     sbox.x = s.cx;
     sbox.z = s.cz;
@@ -120,14 +123,14 @@ function collide(dt, traffic) {
     note('wall');
     b = px.sync();
   }
-  for (const l of POSTS) {
+  for (const l of lab ? LAB_POSTS : POSTS) {
     if (Math.abs(l.x - b.x) > 3 || Math.abs(l.z - b.z) > 3) continue;
     if (!boxCircle(b, l.x, l.z, DRIVING.lampPostRadiusMetres)) continue;
     resolve(px, null, REST.post, FRIC.post, move, null, cap, 0.012, reb('post'));
     note('post');
     b = px.sync();
   }
-  for (const p of PROPS) {
+  for (const p of lab ? [] : PROPS) {
     if (!p.r || Math.abs(p.x - b.x) > 5 || Math.abs(p.z - b.z) > 5) continue;
     let n;
     if (p.w) {
@@ -163,6 +166,10 @@ export function stepCab(dt, inp, power, traffic) {
     thrIn = Math.max(0, inp.y || 0),
     brkIn = Math.max(0, -(inp.y || 0)),
     analogPedals = inp.analogPedals;
+  // B2 (B-195): the Driving yard runs the study's car in map.json's frame (x east, y north as its x and z), the
+  // mirror of the study's own frame, where a turn to its left is a turn to the map's right; there the wheel is read
+  // the other way round, so the cab turns the way the key or the stick says on the drawn yard
+  const hand = G.lab && G.lab.drive ? -1 : 1;
   // whole steps only, and the same count whatever the last bits of the frame time are (a 60th is two steps, always)
   let owed = Math.floor(CAB.acc / STEP + 1e-6);
   CAB.acc -= owed * STEP;
@@ -170,7 +177,7 @@ export function stepCab(dt, inp, power, traffic) {
   while (owed-- > 0) {
     // keys are not a wheel: they ease to full lock and centre themselves, at LEDGER's rates (the cab fix of 20 Nov);
     // a stick is used as it is. In the study's frame, steering is positive to the left.
-    const want = -(inp.kx || 0);
+    const want = -hand * (inp.kx || 0);
     k.steer = approach(k.steer, want, STEP / (want === 0 || k.steer * want < 0 ? DRIVING.keysCentreRealSeconds : DRIVING.keysTurnToFullLockRealSeconds));
     // keys are not pedals either (the study's rates): they ramp, and a held brake key stops short of locking
     const thr = analogPedals ? thrIn : thrIn > 0 ? 1 : 0,
@@ -178,7 +185,7 @@ export function stepCab(dt, inp, power, traffic) {
     k.thr = analogPedals ? thr : approach(k.thr, thr, STEP * (thr > k.thr ? P.keyThrottleIn : P.keyThrottleOut));
     k.brk = analogPedals ? brk : approach(k.brk, brk, STEP * (brk > k.brk ? P.keyBrakeIn : P.keyBrakeOut));
     k.hb = approach(k.hb, inp.hb ? 1 : 0, STEP * 9);
-    drive({ steer: stick ? clamp(-(inp.x || 0), -1, 1) : k.steer, analog: stick, throttle: k.thr, brake: k.brk, handbrake: k.hb }, STEP);
+    drive({ steer: stick ? clamp(-hand * (inp.x || 0), -1, 1) : k.steer, analog: stick, throttle: k.thr, brake: k.brk, handbrake: k.hb }, STEP);
     v.step(STEP);
     CAB.touch += STEP;
     if (!CAB.touching) CAB.crushV *= 0.85;
@@ -206,4 +213,71 @@ export function setSpeed(c, speed) {
     v.vel[2] = Math.cos(c.ang) * speed;
   }
   v.speed = speed;
+}
+// B2: the cab carried whole in a save (O2 route R): the study Vehicle's every live field and the cab's own
+// control state (keys easing, reverse timer, substep bank), so a drive after a restore is the drive without one.
+function packVal(v) {
+  if (typeof Float64Array !== 'undefined' && v instanceof Float64Array) return { __f64: Array.from(v) };
+  if (Array.isArray(v)) return v.map(packVal);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k of Object.keys(v)) o[k] = packVal(v[k]);
+    return o;
+  }
+  return v;
+}
+function unpackInto(cur, s) {
+  if (s && typeof s === 'object' && Array.isArray(s.__f64)) {
+    const a = new Float64Array(s.__f64);
+    if (cur instanceof Float64Array && cur.length === a.length) { cur.set(a); return cur; }
+    return a;
+  }
+  if (Array.isArray(s)) {
+    if (Array.isArray(cur)) { for (let i = 0; i < s.length; i++) cur[i] = unpackInto(cur[i], s[i]); return cur; }
+    return s.map((x) => unpackInto(undefined, x));
+  }
+  if (s && typeof s === 'object') {
+    if (cur && typeof cur === 'object' && !(cur instanceof Float64Array)) {
+      for (const k of Object.keys(s)) cur[k] = unpackInto(cur[k], s[k]);
+      return cur;
+    }
+    const o = {};
+    for (const k of Object.keys(s)) o[k] = unpackInto(undefined, s[k]);
+    return o;
+  }
+  return s;
+}
+export function cabSnapshot() {
+  const v = CAB.veh, veh = {};
+  for (const k of Object.keys(v)) {
+    if (k === 'p' || k === 'g' || k === 'd') continue;
+    veh[k] = packVal(v[k]);
+  }
+  return {
+    veh,
+    ctl: { steer: CAB.k.steer, thr: CAB.k.thr, brk: CAB.k.brk, hb: CAB.k.hb, revT: CAB.revT, touch: CAB.touch, crushV: CAB.crushV, acc: CAB.acc, live: CAB.live, touching: !!CAB.touching },
+  };
+}
+export function cabRestore(s) {
+  if (!s || typeof s !== 'object' || !s.veh || !s.ctl) return false;
+  const v = CAB.veh;
+  for (const k of Object.keys(s.veh)) {
+    if (k === 'p' || k === 'g' || k === 'd') continue;
+    v[k] = unpackInto(v[k], s.veh[k]);
+  }
+  const c = s.ctl;
+  if (Number.isFinite(c.steer)) CAB.k.steer = c.steer;
+  if (Number.isFinite(c.thr)) CAB.k.thr = c.thr;
+  if (Number.isFinite(c.brk)) CAB.k.brk = c.brk;
+  if (Number.isFinite(c.hb)) CAB.k.hb = c.hb;
+  if (Number.isFinite(c.revT)) CAB.revT = c.revT;
+  if (Number.isFinite(c.touch)) CAB.touch = c.touch;
+  if (Number.isFinite(c.crushV)) CAB.crushV = c.crushV;
+  if (Number.isFinite(c.acc)) CAB.acc = c.acc;
+  CAB.live = !!c.live;
+  CAB.touching = !!c.touching;
+  v.auto = true;
+  v.assists = 1;
+  CAB.proxy = CAB.proxy || new CarProxy(v);
+  return true;
 }

@@ -68,8 +68,8 @@
   {
    "id": "LAB-DRIVE",
    "name": "Driving yard",
-   "built": false,
-   "src": "6.11.1"
+   "built": true,
+   "src": "6.11.1; B2"
   },
   {
    "id": "LAB-FIGHT",
@@ -138,6 +138,14 @@
    "unit": "m",
    "source": "design value",
    "src": "5.8.1; data/tune.json cam.street.back_m"
+  },
+  {
+   "id": "cam.cab_view_across_at_rest_degrees",
+   "label": "Cab camera view across at rest",
+   "value": 62,
+   "unit": "deg",
+   "source": "design value",
+   "src": "1.2.2; data/tune.json feel.cab_view_across_at_rest_degrees"
   }
  ],
  "drills": [
@@ -440,5 +448,36 @@
   "burst_gain": 0.14,
   "src": "5.5.2 door sound; builder's first value for the synth door's length, gain and quiet tail (tail_share) so mix() hears its whole length on the stepped clock through the blocking draws after a crossing (B-186: 3.0 s, a long creak of an old house door; B-189 keeps it: 1.5 s, nearer a real door, was missed by mix() on the second route's pad runs on a loaded machine)",
   "tail_share": 0.18
+ },
+ "drive_yard": {
+  "id": "LAB-DRIVE-YARD",
+  "lab": "LAB-DRIVE",
+  "file": "yard",
+  "name": "Driving yard",
+  "src": "6.11.1; B2 (1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the driving study's car as the game's one cab in the Labs' Driving yard",
+  "start": {
+   "x": 23.0,
+   "y": 42.0,
+   "ang": 0.0,
+   "hour": 12,
+   "wet": 0,
+   "kind": "dry",
+   "src": "builder's first value (B-192): the Driving yard's open hardstanding on empty land north-west of the Hook (data/labs.json drive_yard.yard), heading north; 80 m clear ahead (to y 122) and 40 m each side (x -17 to 63), no plot, lamp, bollard, prop or water; 12:00 dry"
+  },
+  "goals": [],
+  "done": "complete",
+  "feel_rows": [
+   "cam.cab_view_across_at_rest_degrees"
+  ],
+  "yard": {
+   "x0": -20.0,
+   "y0": 26.0,
+   "x1": 75.0,
+   "y1": 122.0,
+   "level": 0.01,
+   "under": -0.06,
+   "blend_m": 26.0,
+   "src": "builder's first values (B-192): the Driving yard's open hardstanding, level at the street's own height (0.01 m) on the map's empty land north-west of the Hook; 95 m by 96 m so the cab's 80 m ahead and 40 m each side is clear; under is where the drawn land is eased beneath it, blend_m the distance over which the land returns to its own height"
+  }
  }
 }

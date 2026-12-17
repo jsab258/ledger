@@ -6,5 +6,6 @@
  "test/drivers/lab-walking/pace.mjs",
  "test/drivers/lab-walking/recentre.mjs",
  "test/drivers/lab-walking/rooms.mjs",
- "test/drivers/lab-walking/turns.mjs"
+ "test/drivers/lab-walking/turns.mjs",
+ "test/drivers/lab-driving/cab.mjs"
 ]
