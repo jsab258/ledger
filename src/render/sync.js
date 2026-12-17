@@ -108,6 +108,11 @@ function carBasis(c, driven) {
   l = Math.hypot(ux, uy, uz);
   B.u[0] = ux / l; B.u[1] = uy / l; B.u[2] = uz / l;
   B.r[0] = B.u[1] * B.f[2] - B.u[2] * B.f[1]; B.r[1] = B.u[2] * B.f[0] - B.u[0] * B.f[2]; B.r[2] = B.u[0] * B.f[1] - B.u[1] * B.f[0];
+  // the study's car not yet stepped where it stands keeps its right on its own side (the seat rides on it; B-195)
+  if (driven && CAB.live) {
+    const R = CAB.veh.R;
+    if (B.r[0] * R[0] + B.r[1] * R[1] + B.r[2] * R[2] < 0) { B.r[0] = -B.r[0]; B.r[1] = -B.r[1]; B.r[2] = -B.r[2]; }
+  }
   B.o[0] = c.x; B.o[1] = (hF + hB + hR + hL) / 4; B.o[2] = c.z;
   return B;
 }

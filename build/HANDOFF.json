@@ -2,155 +2,162 @@
  "kind": "slice",
  "step": "B2f",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261217-1944-build",
+ "slice": 2,
+ "run": "hb-20261217-2143-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-17T20:40",
+ "written": "2026-12-17T22:45",
  "status": "oracle flagged",
  "what_changed": [
-  "src/player.js (B-213): a get-out press at the wheel is never lost. It starts the get-out at once and his own feet hold the cab, the footbrake against its roll while it is over 1.5 m/s, then the handbrake, and he steps out after the 60 exit steps once it is slow enough. Mends O5's cannot-get-out: the cab rolled back down the yard's east bank at over 1.5 m/s and every press was refused.",
-  "src/cabcam.js and src/qr/params.js camHandSwing (B-214): the player's own look (mouse or right stick) swings the cab camera's place round the car by the same angle, not through the arm's 0.17 s lag, at up to 12 rad/s (builder's first value, so a synthetic flick never throws it over the playtester's 1.5 m camera-jump bar). Mends O4's camera-ignores-mouse (16 and 19 degrees six steps after the drag, bar 20).",
-  "build/DECISIONS.md B-215: O1 flagged impossible for its logic-step reading (one mean height of the last drawn frame put under all four wheels): a cab drawn exactly on the yard's east bank trips it on every step; the drawn-frame check is the reading to keep. B-216: the branch's change to the frozen drive-lib.mjs (Reset read from data, F4 and RB) is needed.",
-  "test/builder/: four probes (b2f-mouse, b2f-getout, b2f-ground, b2f-bank with the frozen probe.js in the page)."
+  "src/render/sync.js carBasis, footPlane (B-217): the driven cab is drawn on the least-squares plane through its four tyre feet (each lifted onto a kerb under the tyre's width), the body's own sway added only as far as the bump travel at the farthest wheel; its right kept on the study's side (the seat). Mends O1's bank trips from the body's lagging pitch.",
+  "src/render/sync.js carBasis (B-217): a cab not yet stepped where it stands (put down level by a get-in or Reset, held still at rest) is drawn as a standing car, and a standing car sits on the plane through its four corner wheels, not the middles of its sides. Mends the playtester's last 7 O1 trips (0.16 m at 83.2, 64.6): its own replay, 6 drawn trips before, none after.",
+  "src/qr/world.js feetPlane, feetPlaneAt, ledgeHits; src/qr/cab.js collide (B-218): a drawn step of the ground over a tyre's radius (0.283 m) is a wall to the car, touched round its box and pushed back along the ledge's own face; the wall contact height is now 0.46 m over the ground it stands on, not over level 0 (on the bank every knock tipped the cab). The cab driven at the raised setts past the bank stops against them (7 drawn trips, worst 1.61 m, before; none after).",
+  "src/player.js stepCamera (B-219): on foot in the street the camera aims at Frank's drawn feet (the drawn ground, as the drawing stands him) and keeps its 0.5 m clearance over the drawn ground under itself. Out of the cab on the bank: 16.7% near black before, 8.5% after.",
+  "build/DECISIONS.md B-217 to B-220; B-220 flags O8: the dark halls have no drawn inside (data/tune.json kit.interiors lists qs_mickeys alone; guarded).",
+  "test/builder/: b2f-ledge.mjs, b2f-footbank.mjs, b2f-hall.mjs (probes)."
  ],
  "files_touched": [
+  "src/render/sync.js",
+  "src/qr/world.js",
+  "src/qr/cab.js",
   "src/player.js",
-  "src/cabcam.js",
-  "src/qr/params.js",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json",
-  "test/builder/b2f-mouse.mjs",
-  "test/builder/b2f-getout.mjs",
-  "test/builder/b2f-ground.mjs",
-  "test/builder/b2f-bank.mjs"
+  "test/builder/b2f-ledge.mjs",
+  "test/builder/b2f-footbank.mjs",
+  "test/builder/b2f-hall.mjs"
  ],
  "failing_oracles": [
   {
    "oracle": "O1",
-   "last_error": "Flagged (B-215). Final build f551f4f1f88f, seed 1990 --quick: cab-under-ground at the logic step on the yard's east bank (first 0.15 m at 79.4, 66.0), the one-stale-height reading. Real drawn-frame trips seen only in probes, where the cab runs into ground ledges above its reach (1.42 m into raised setts 75; 0.18 m on flags 64)."
+   "last_error": "Playtester --quick, driving, seed 1990, build d0d1db5b2f7f (before the last mend): 7 drawn cab-under-ground trips, worst 0.159 m, the cab at 83.2, 64.6 after the owner list's get-in on the bank (line 12). Mended after it (B-217: an unstepped cab drawn as a standing car on its four corner wheels); the playtester's own replay of that trip on the final build 4892f613d453 shows none. Not yet rerun whole."
   },
   {
    "oracle": "O8",
-   "last_error": "Walk run, seed 1990 --quick (build 5542c5cfa75f, walk code untouched since): one too-dark trip inside d_quay_2's entry hall in the Pace drill, 66% near black, mean brightness 20 of 255. O8b (the five drills 120 steps in) passes."
+   "last_error": "Flagged (B-220). Slice 1's walk run: too-dark in d_quay_2's hall (the snooker hall). Probe b2f-hall.mjs on this slice's build: 47% near black, mean 24.8 thirty steps inside, 27%, 35.6 walked in (bar: mean 40). The hall has no drawn inside: data/tune.json kit.interiors (guarded) lists qs_mickeys alone. With quay_snooker added in a scratch copy: 14%, 45.4, then 73.5."
   }
  ],
  "open_items": {
   "not_designed": [
-   "Bailing out of a moving cab (a dive out at speed): a get-out press now brakes the cab to a stand first; nothing else is designed.",
-   "A drawn ledge of the town's ground taller than a wheel can climb (the raised setts past the yard's east bank, a pavement's flags) is not a wall to the cab: its collision knows the map's solids, not the drawn ground's steps."
+   "Bailing out of a moving cab (a dive out at speed): a get-out press brakes the cab to a stand first; nothing else is designed.",
+   "Driving the cab off a drawn drop (the yard's land ending in a step, a terrace's edge going down): only a step up is a wall; a drop is driven off and fallen down, with no designed landing or damage.",
+   "Twenty-five plots have unlocked doors into ground-floor rooms, but only Mickey's office has a drawn inside (kit.interiors): a player walking into the snooker hall, Regent House, Rita's and the rest finds an unbuilt plot."
   ],
   "cannots": [
    {
-    "what": "O1's logic-step reading cannot pass for a cab drawn exactly on a slope steeper than about 1 in 9, nor on gentler slopes at speed: it sets all four wheels at one height, the mean of the last drawn frame (one a second in the playtester's run).",
-    "workaround_tried": "Measured with the frozen probe.js itself in the page (test/builder/b2f-bank.mjs): held at rest on the east bank, 180 trips in 180 steps (worst 0.28 m) and no drawn-frame trip; up the bank at full throttle, 104 trips (worst 1.73 and 2.23 m). Passing it needs the cab drawn level and raised on slopes or kept off them: flagged B-215."
+    "what": "O8 cannot pass by the builder's hand: the too-dark trips are rooms with no drawn inside, and which plots have one is data/tune.json kit.interiors, guarded by the brief.",
+    "workaround_tried": "Read the hall's picture (probe b2f-hall.mjs: an empty cobbled plot, one lamp at its middle); measured the snooker hall with quay_snooker added to kit.interiors in a scratch copy outside the repository (14% near black, mean 45.4 thirty steps in, 73.5 walked in: passes the bar). Rejected: drawing insides in code for plots the row leaves out (a second owner of that fact), shutting the doors in code (contradicts data/map.json, and 'shut places that look open'), and brightening the unbuilt plot to clear the check (passes the reading, not the fault). Flagged B-220; asked: widen the row, or a ruling that those doors stay shut."
    }
   ],
   "number_sources": [
    {
-    "row": "src/qr/params.js camHandSwing = 12 rad/s",
-    "source": "builder's first value (B-214)"
+    "row": "the ledge's climb limit, a tyre's radius 0.283 m (B-218)",
+    "source": "data row: src/qr/params.js tyreRadius (the study's own)"
    },
    {
-    "row": "the get-out speed 1.5 m/s and exit 60 steps (rules cabLeftBelowMetresPerSecond; data/labs.json drive_yard.getin.exit_steps)",
-    "source": "existing rows, reused (B-213)"
+    "row": "the drawn sway's bound, the bump travel 0.085 m at the farthest wheel (B-217)",
+    "source": "data row: src/qr/params.js bumpTravel (the study's own)"
+   },
+   {
+    "row": "a drawn tyre's width for the kerb lift, 0.165 m (B-217)",
+    "source": "data row: src/qr/params.js tyreWidth (the study's own)"
+   },
+   {
+    "row": "the standing car's wheel corners, 1.3 m along and 0.75 m across (B-217)",
+    "source": "existing figures of render/sync.js's standing-car pose (the drawn model's axle and track), reused"
+   },
+   {
+    "row": "the ledge walk's spacing (half a metre along the box's edge, 2 cm outside it, a ring of eight a third of a metre out) and contact depth 0.03 m (B-218)",
+    "source": "builder's first value: sampling steps of the check, not a tuning; named in B-218"
+   },
+   {
+    "row": "the wall contact height 0.46 m, now over the ground under the car (B-218)",
+    "source": "existing row in src/qr/cab.js collide, reused"
+   },
+   {
+    "row": "the on-foot camera's 0.5 m floor, now over the drawn ground under it (B-219)",
+    "source": "existing row code.top.player.max_arg_0_0p5, reused"
    }
   ],
   "proxies": [
-   "The playtester was run --quick (one pass at each edge) on one seed at a time, not whole; scripts lost to the sandbox's memory limit (Target crashed: the walk's re-centre drill, a first pair of drive runs) are named in tests_ran and were re-run where it mattered."
+   "O1's last mend is shown by the playtester's own replay of the trip (pt/playtest.mjs --replay), not by a fresh run: the quick driving run takes 20 minutes and the slice ran out.",
+   "Only one playtester run this slice (driving, --quick, seed 1990) and the own plays on seed 1990; the walking lab's playtester run was not repeated on the camera change (B-219), and no whole run on either seed.",
+   "O8's fix was measured in a scratch copy of src and data with one data row changed (never in the repository)."
   ],
   "player_moments": [
-   "The yard's east bank rises 2.9 m at up to 17 in 100 to the quay's raised setts; driven at, the cab climbs it and runs into the setts' ledge (drawn 1.42 m under it), and backing away from there the baseline's cab stuck for 3 s.",
-   "Inside a door's entry hall at noon the picture is too dark to play (d_quay_2 in the Pace drill: 66% near black, mean 20 of 255), O8's one trip.",
-   "Getting back in: the playtester waits 1.5 s where getting in takes 2.0 s (cannot-get-in, the tester's own wait, not a B2f oracle)."
+   "Walking into the snooker hall (or any of 24 other open doors but Mickey's) he stands in a dark, empty cobbled plot with no walls or ceiling: lost and nothing to do.",
+   "Driving at the raised setts past the yard's east bank the cab now stops dead against them, as at a wall: a player expecting to drive up them is blocked (they stand 1.3 to 1.6 m over the land)."
   ]
  },
  "owed_art": [],
  "faults": [],
  "decision_lines": [
-  "B-213",
-  "B-214",
-  "B-215",
-  "B-216"
+  "B-217",
+  "B-218",
+  "B-219",
+  "B-220"
  ],
  "flagged_oracles": [
   {
-   "oracle": "O1",
-   "decision_line": "B-215"
+   "oracle": "O8",
+   "decision_line": "B-220"
   }
  ],
  "working_note": {
   "built": [
-   "Get out while rolling (B-213, src/player.js carKey, carLeaving, stepCarMove): the press always counts; the cab is braked by his feet to a stand, then he steps out. Probe: pressed at 5.6 m/s on the bank, out after 64 steps (the branch: never).",
-   "Cab camera (B-214, src/cabcam.js cabCamStep SWING, src/qr/params.js camHandSwing 12 rad/s): the hand's look turns it round the car at once; 48 degrees six steps after the playtester's mouse drag (19.8 before). O4b turned 150 degrees, back to 0 after 4 s.",
-   "O1 flagged (B-215) with the bank probe's numbers; drive-lib.mjs change kept (B-216)."
+   "Drawn cab (B-217, src/render/sync.js carBasis/footPlane, qr/world.js feetPlane): driven, on the plane through its four tyre feet with the springs' sway within the bump travel; unstepped (put down level, held at rest) or standing, on its four corner wheels on the drawn ground.",
+   "Ledges (B-218, qr/world.js ledgeHits, qr/cab.js collide): a drawn step over the tyre radius is a wall, by the ledge's own face; wall contacts at 0.46 m over the car's own ground.",
+   "On-foot camera (B-219, player.js stepCamera): aims at the drawn feet, 0.5 m over the drawn ground under it.",
+   "O8 diagnosed and flagged (B-220): the dark halls are plots with no drawn inside; data/tune.json kit.interiors (guarded) lists qs_mickeys alone."
   ],
   "next": [
-   "Verifier: rule on B-215 (O1's logic-step reading; asked: read O1 from the drawn-frame check) and B-216 (the frozen drive-lib.mjs change is needed: the frozen B3 drivers name R and X).",
-   "O8: entry halls too dark at noon (d_quay_2 66% near black, mean 20; PC2 also named Regent House, d_quay_3, d_qs_5 at 20 to 35). The room has one lamp at its centre (src/render/effects.js setInside, look.room_light_share in data/look.json, which is guarded): mend in code, then the walk run on both seeds.",
-   "O1's drawn half: the cab runs into ground ledges above its reach (raised setts past the east bank, drawn 1.42 m under; a pavement's flags 0.18 m). A drawn ledge taller than a wheel can climb should stop the cab as a wall does (qr/cab.js collide beside LAB_SOLIDS; qr/world.js), as a general rule, not a yard one.",
-   "New with B-213: out of the cab on the east bank the picture is too dark (drive run, 70% near black, mean 15): the on-foot camera's height comes from the map's made surface (mapwalk groundAt, 0 off the ways), under the bank's drawn land. Lift it over the drawn ground beneath it (player.js stepCamera py; qr/world.js drawnGroundAt with its own reach).",
-   "Then the playtester whole (not --quick) on both labs and both seeds, one run at a time: the sandbox's memory limit killed a page (Target crashed) with three runs and a probe at once.",
-   "Optional: the bounded swing still moved the cab camera 1.7 m in one step of the playtester's drag (camera-jump bar 1.5, read by no B2f oracle in the yard); about 8 rad/s would clear it."
+   "Read the verifier's ruling on B-220 (kit.interiors widened, or doors shut); if widened, the walking run decides O8.",
+   "The playtester on the final build (4892f613d453 or later), one run at a time: driving whole, seed 1990 then 20261207 (O1 to O6, O12); then walking whole, both seeds (O8 to O11, O13), which also checks B-219's camera change (O10 camera-jump, O8).",
+   "If O1 still trips: replay its picture's recording with pt/playtest.mjs --replay REPLAY --dist DIST --src /home/claude/builder (2 minutes) on the old and new build, as this slice did.",
+   "Optional: B-214's camera-jump note (camHandSwing 12 to about 8 rad/s), only if O4's mouse still turns over 20 degrees."
   ],
   "files": [
-   "src/player.js: carKey, carLeaving, stepCarMove (the get-out)",
-   "src/cabcam.js: cabCamStep, the hand's swing (SWING)",
-   "src/qr/params.js: camHandSwing row beside camLag",
-   "src/qr/world.js: the drawn ground the cab rides (setGroundReach: no face over body height plus 0.3 m), where a ledge fix starts",
-   "src/qr/cab.js: collide (LAB_SOLIDS), where a ledge would become a wall",
-   "src/render/effects.js setInside: the room's one lamp (34 x look.room_light_share), the entry halls' darkness (O8)",
-   "test/builder/b2f-bank.mjs: the frozen probe.js in the page; drive to a point at the playtester's cadence, read logic and drawn trips (B2F_ROLL_OUT=1: a get-out while rolling)",
-   "test/builder/b2f-ground.mjs: the drawn ground round the yard as the playtester reads it (the east bank: 0.01 at x 72 to 2.9 at x 100)",
-   "test/oracles/B2f/pt/lib/probe.js: afterStep (logic-step check) and afterDraw (drawn check)"
+   "src/render/sync.js: carBasis (the driven, unstepped and standing poses), footPlane, poseYardCar",
+   "src/qr/world.js: drawnGroundAt, feetPlane, feetPlaneAt, ledgeHits (the ledge wall)",
+   "src/qr/cab.js: collide (walls, ledges, contact height px.yc)",
+   "src/player.js: stepCamera (drawnFoot, camGround)",
+   "src/render/maptown.js interior() and data/tune.json kit.interiors (guarded): which plots have a drawn inside (O8)",
+   "test/builder/b2f-hall.mjs: walk from the Pace drill into a door (default d_quay_2) and read the picture",
+   "test/builder/b2f-ledge.mjs: the cab driven at the setts past the bank, drawn trips",
+   "test/builder/b2f-footbank.mjs: get out on the bank, drawn trips and the picture",
+   "test/builder/b2f-bank.mjs: slice 1's bank probe with the frozen probe.js in the page"
   ],
   "tests_ran": [
    {
-    "test": "run.mjs --quick --seed 1990 --only O1,O4,O5,O6,O12, the branch as it came (build 635e2067f611)",
-    "result": "O1 FAIL (408 under, worst 1.84 m; 139 floating), O4 FAIL (mouse 16 and 19 degrees), O5 FAIL (cannot-get-out, pad, the cab rolling on the bank); O6, O12, O4b, O5b, O5c PASS: the verifier's calibration reproduced"
+    "test": "test/builder/b2f-bank.mjs, up the bank to 98,66 then 80,58, drawn every 5 steps, build 1b131dff8068 (driven pose on the feet plane)",
+    "result": "no small drawn trips on the bank; 1 and 3 drawn trips 1.1 to 1.6 m into raised setts 74/76 (the ledge, then unmended)"
    },
    {
-    "test": "run.mjs --own --only O4,O5,O7 --seed 1990, build 5542c5cfa75f (B-213 and B-214)",
-    "result": "O4b PASS (turned 150.4 degrees, back to 0), O5b PASS, O5c PASS (back within 10 steps by RB and F4), O7 PASS (3,349 red pixels braking)"
+    "test": "test/builder/b2f-ledge.mjs to 98,66, before and after the ledge wall (builds 0cd1e2cbf901, d0d1db5b2f7f)",
+    "result": "before: 7 drawn trips, worst 1.61 m (setts 74/75); after: the cab stops against the setts, 0 drawn trips"
    },
    {
-    "test": "run.mjs --quick --seed 1990 --only O8,O10,O13 (walking lab), build 5542c5cfa75f",
-    "result": "O8 FAIL (one too-dark trip, d_quay_2's hall); O10 PASS but the re-centre drill's script was lost to the memory limit (Target crashed); O8b PASS (worst rooms); O13 PASS ('Pace: Walk slowly ...')"
+    "test": "playtester run.mjs --quick --seed 1990 --only O1,O2,O3,O4,O5,O6,O12, build d0d1db5b2f7f",
+    "result": "O2, O3, O4, O5, O5b, O5c, O6, O12, O4b PASS; O1 FAIL, 7 drawn cab-under-ground, worst 0.159 m at 83.2, 64.6 (owner list line 12, get-in on the bank)"
    },
    {
-    "test": "run.mjs --quick --only O1..O6,O12 on the final build f551f4f1f88f, seed 1990 (seed 20261207 stopped after its owner list, which matched 1990's, to let 1990 run)",
-    "result": "owner list, basics, camera and out-and-in scripts done: no camera-ignores-stick, -mouse or -no-full-turn and no cannot-get-out (pad and keys; flat, bank, 7 in 100 slope, snooker hall wall). Edges still running at hand-off"
+    "test": "pt/playtest.mjs --replay of that O1 trip (P10), on build d0d1db5b2f7f, on the corner-wheel build without the unstepped fallthrough, and on 4892f613d453",
+    "result": "6, 6, then 0 drawn cab-under-ground (the last with the unstepped cab drawn as a standing car)"
    },
    {
-    "test": "the same run's other trips (not B2f oracles in the yard)",
-    "result": "camera-jump 1.5 to 1.8 m on the mouse checks (B-214 note) and 6.7 m on foot on a slope; too-dark on foot beside the cab on the bank (70% near black, mean 15) and close to walls (mean 36, 37); cannot-get-in (the tester waits 1.5 s, getting in takes 2.0)"
+    "test": "test/builder/b2f-footbank.mjs, get out on the bank at 86,66 (builds d0d1db5b2f7f, 11ca6931e571)",
+    "result": "picture 16.7% near black, mean 76.8 before B-219; 8.5%, 81.2 after; at 85,65 no drawn trips on either"
    },
    {
-    "test": "test/builder/b2f-bank.mjs, frozen probe.js in the page: cab held at rest on the east bank (87.3, 67.3) for 180 steps",
-    "result": "logic-step cab-under-ground on 180 of 180 steps, worst 0.28 m (uphill ground 1.512 and 1.605 against one mean 1.346); drawn-frame trips 0"
+    "test": "test/builder/b2f-hall.mjs, Pace drill start to d_quay_2 and in (build 11ca6931e571; and a scratch copy with quay_snooker in kit.interiors)",
+    "result": "repository build: 47% near black, mean 24.8 at 30 steps, 27%/35.6 walked in (too dark); scratch copy: 14%/45.4, then 4%/73.5"
    },
    {
-    "test": "b2f-bank.mjs up the bank at full throttle at the playtester's cadence, twice (build 5542c5cfa75f)",
-    "result": "104 logic-step trips, worst 2.23 and 1.73 m; drawn trips 0, then 1 (1.42 m into setts 75 past the top); driving on, 15 drawn trips worst 0.18 m (flags 64)"
-   },
-   {
-    "test": "b2f-bank.mjs with B2F_ROLL_OUT=1: Triangle pressed while the cab rolls at 5.6 m/s on the bank",
-    "result": "branch 635e2067f611: never out in 300 steps; final f551f4f1f88f: out after 64 steps, the cab at a stand"
-   },
-   {
-    "test": "test/builder/b2f-mouse.mjs: the playtester's 700 px drag in the cab at rest, the camera's bearing round the cab 6 steps on",
-    "result": "branch 19.8 degrees; unbounded swing 105.5; final (12 rad/s) 48"
-   },
-   {
-    "test": "test/builder/b2f-getout.mjs: drive, 1.5 s of pad brake, then Triangle; again with E",
-    "result": "out on both builds (on the flat the cab stops in that sequence)"
-   },
-   {
-    "test": "test/builder/b2f-ground.mjs: the drawn ground east of the yard as the playtester reads it",
-    "result": "level 0.01 to x 72, then the bank: 0.23 at x 80, 1.47 at 88, 2.9 at 100 (up to 17 in 100); terraces 1.27, 1.77, 2.27 m at x 84 to 104, y 30 to 46"
+    "test": "run.mjs --own --seed 1990 on the final build 4892f613d453 (the oracle's own plays)",
+    "result": "O4b, O5b, O5c, O7 (3,351 red pixels braking), O8b (worst rooms 22.9%/51.5, doors 39.9%/65.4; pace 4.0%/71.4), O13 PASS; exit 0. Determinism lint: 0 in 122 simulation files."
    }
   ]
  },
  "minutes": 60,
- "next_action": "Read the verifier's ruling on B-215; then mend O8's entry halls, the cab's ground ledges and the on-foot camera on the bank, and run the whole oracle set on both seeds, one run at a time."
+ "next_action": "Read the verifier's ruling on B-220 (O8: kit.interiors widened or the doors shut); then the playtester on the final build, one run at a time: driving whole on seeds 1990 and 20261207 (O1 first), then walking whole on both seeds (O8 to O11, O13, which also check B-219's camera change)."
 }
