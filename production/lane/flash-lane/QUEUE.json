@@ -1865,6 +1865,27 @@
    "max_slices": 6,
    "check": true,
    "hold": "waits for B2's cab in the build (advisor, 16 Dec 18:05)"
+  },
+  {
+   "id": "SG1",
+   "title": "The special-case sweep of the whole design (his words of 17 Dec 10:42)",
+   "brief": "jobs/SG1-special-case-sweep.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "lane-2026-11"
+   ],
+   "paths": [
+    "canon.md",
+    "production/lane/blueprint",
+    "production/lane/build-plan"
+   ],
+   "browser": false,
+   "scope": [
+    "lane"
+   ],
+   "max_slices": 4,
+   "check": true
   }
  ],
  "review_slots": 4,
