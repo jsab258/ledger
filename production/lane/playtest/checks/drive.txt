@@ -16,3 +16,6 @@ look cab-rear-low "Is anything dark or slab-like hanging under the rear bumper, 
 look cab-backseat "Look through the side windows at the seats. Is anything on or by the back seat a plain grey box or a placeholder rather than a real seat, cushion or object?" -- 17 Dec: grey placeholder boxes on the back seat
 look cab-side "Look at the whole cab from the side. Is anything broken, floating, sunk, missing, or obviously a placeholder?" -- the cab as a player walks round it
 look scene-light "Is this picture bright enough for a player to see Frank, the ground and what the yard asks, without straining?" -- 17 Dec, his play: the walking lab "very dark and hard to see stuff"; the machine check too-dark goes with it
+never-say always /·/ -- 17 Dec, his play: dots between words ("MERIDIAN · ON THE HUMBER · OCTOBER 1990") are an AI tell; never anywhere on screen
+never-say always /[—–]| -- / -- AI tell (the humanizer skill, section 8): no em or en dashes on screen
+never-say always /\b(?:delve|tapestry|testament|pivotal|vibrant|nestled|showcas\w*|meticulous\w*|intricate|bolstered|garner\w*|underscor\w*|interplay|quietly)\b/i -- AI words (the humanizer skill, section 12), his rule of 17 Dec: no AI tells anywhere

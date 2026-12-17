@@ -8,3 +8,6 @@ camera-stick foot 3 full -- the right stick turns the camera all the way round o
 camera-mouse foot -- the mouse turns the camera on foot
 look frank-close "Look at Frank close up. Is anything broken, sunk into the ground, floating, missing, or obviously a placeholder?" -- the player's own man, close up
 look scene-light "Is this picture bright enough for a player to see Frank, the ground and what each drill asks, without straining?" -- 17 Dec, his play: the walking lab "very dark and hard to see stuff"; the machine check too-dark goes with it
+never-say always /·/ -- 17 Dec, his play: dots between words ("MERIDIAN · ON THE HUMBER · OCTOBER 1990") are an AI tell; never anywhere on screen
+never-say always /[—–]| -- / -- AI tell (the humanizer skill, section 8): no em or en dashes on screen
+never-say always /\b(?:delve|tapestry|testament|pivotal|vibrant|nestled|showcas\w*|meticulous\w*|intricate|bolstered|garner\w*|underscor\w*|interplay|quietly)\b/i -- AI words (the humanizer skill, section 12), his rule of 17 Dec: no AI tells anywhere
