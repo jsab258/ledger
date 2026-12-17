@@ -1,0 +1,285 @@
+{
+ "keyframes": [
+  {
+   "set": "C5-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "A wet timber ferry landing with brick quay buildings under a grey, desaturated sky; Frank stands clearly in the centre."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the landing boards at believable scale, feet planted, holding a case; no clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice sits fully inside its dark box at the top, in large, high-contrast period-neutral English."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "This is the game's camera behind Frank on the landing looking at the quay buildings in a drizzly daytime, as the note says."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street runs east between brick terraces and the quayside, with Mickey's and the misty docks beyond; cool overcast grade."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person is in view, which fits a fixed street camera while Frank is on the landing."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is fully boxed, unclipped and readable over the sky."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "A fixed view up Quay Street on a wet grey afternoon matches the checkpoint."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's Cab Office front with its signage and the TAXIS rank bay is clear; the street is grey and wet."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person is drawn, consistent with a fixed camera away from Frank."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is fully inside its box, legible and not overlapping other text."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Shows Mickey's front and the cab rank on an overcast afternoon as stated."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "A walled back yard with marked parking bays, a shed and a gate is readable, under a dull grey light."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is in view, which fits this fixed yard camera."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is boxed, complete and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "The yard behind Mickey's in daylight matches the checkpoint."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "The room reads as an office counter, but the foreground green prism and flat black box with white ovals are untextured placeholder shapes standing in for finished art."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person is drawn, which fits an empty front room seen from the counter."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is fully inside its box and readable against the window."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "An indoor view from the counter out to a grey Quay Street, brighter but not blown out, matches the note."
+    }
+   }
+  },
+  {
+   "set": "C5-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank is plainly seen on the wet landing facing the quay buildings under a cool grey sky."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards at correct scale with no float or clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is fully inside its box and legible; no menu is shown."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "The game camera is behind Frank with no cutscene or dialogue, consistent with control back."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "A wet ferry landing and brick quay buildings under a grey, desaturated sky; Frank is clearly centred."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the landing boards at proper scale, no floating or clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is fully within its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "The game camera is behind Frank on the landing on a drizzly afternoon, as the note describes."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street looking east, with terraces, Mickey's and the misty quay, reads at a glance in a cool grade."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person is in view, appropriate for this fixed camera."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is boxed, unclipped and legible."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "A fixed street view on a wet overcast afternoon matches the state."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's Cab Office frontage and its TAXIS bay are clear in grey light."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Nobody is drawn, fitting a fixed shopfront camera."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is complete inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Shows Mickey's front and rank in daylight drizzle as stated."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "A walled rear yard with parking bays, a shed and a gate is readable in a dull grey grade."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person is in view, consistent with the yard camera."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is fully boxed and legible."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "The yard behind Mickey's in daytime matches the checkpoint."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "The office counter reads, but the green prism and flat black box in the foreground are untextured placeholder shapes, not finished art."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "No person is drawn, consistent with an empty front room."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "The save notice is fully inside its box and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "An indoor view from the counter out to a grey street, not blown white, matches the note."
+    }
+   }
+  },
+  {
+   "set": "C5-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank is clearly on the wet landing facing the quay buildings under a grey sky."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards at correct size, no float or clip."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Only the save notice is shown, fully boxed and legible."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "The game camera is behind Frank with no dialogue or cutscene, matching control back."
+    }
+   }
+  }
+ ],
+ "judge": "blind judge (claude-opus-5-5 through the API), given only the frames, the rubric, the standard",
+ "usage": {
+  "input_tokens": 16263,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 3518,
+  "output_tokens_details": {
+   "thinking_tokens": 930
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ }
+}
