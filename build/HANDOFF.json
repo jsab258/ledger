@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261217-0443-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-17T05:40+01:00",
+ "written": "2026-12-17T05:45+01:00",
  "status": "paused",
  "what_changed": [
   "The driving yard's six drills: data/labs.json drive_drills (Corners, Handbrake, Wet and dry, Chase, Fare stop, Quay edge) with starts, goals, cues and builder's first values; Labs menu keeps Driving yard (B2's frozen cab.mjs) and adds Driving yard: the six drills, a drill-list panel naming the yard and its six drills (also Tab/pad LB in the yard); a chosen drill starts with its own cue, done panel and Reset in the lab bar (B-199).",
@@ -99,9 +99,9 @@
   "B-204",
   "B-205"
  ],
- "minutes": 47,
+ "minutes": 51,
  "faults": [],
- "next_action": "Slice 1 leaves the step paused with B3-O1 (seed 1990, all six key runs) and B3-O7 (seed 1990, keys and pad) passing as full oracle runs on dist6 (build 0cde922b17bd), O2+O3 seed 20261207 running at hand-off, and every other oracle passed in seed 1990 probes on dist2 to dist6 (see tests_ran). Next slice: run the full B3 oracle both seeds with --route P and R (`node test/oracles/B3/run.mjs DIST --out RESULT.json`), watch O2's Wet and dry / Chase pad runs and O4's gear-dip hearing across all six key runs on both seeds (quiet tail + ctx.resume added in B-201), then mend any finding. Optional: a bar hint for Tab in the neutral yard.",
+ "next_action": "Slice 1 leaves the step paused. On dist6 (build 0cde922b17bd) full oracle runs pass: B3-O1 seed 1990 (six key runs), B3-O2 and B3-O3 seed 20261207 (12 key+pad runs; grip 0.876 at 0.4 with 121 rows and 0.69 at 1.0 with 122 rows, 0 bad, 0 mismatched), B3-O4 seed 1990 (own drive + six key runs' gear dips heard), B3-O5 seed 20261207 (30/60/144 fps identical save and gears), B3-O7 seed 1990 (keys and pad). Seed 1990 probes pass O5 (30/60/144 fps, judgeFrames true) and O6 fares stop keys and pad (entries 120 steps across +1.6/-1.55, exit 60, moving 38). Not yet run as full oracle: O2 seed 1990, O6 both seeds, O5 seed 1990 (probe only), and --route pick/R (route P is the pad run already passing; R's mark 600-1800 is past the drills' 230-440 steps, so R may be recorded invalid rather than failing the step). Next slice: run `node test/oracles/B3/run.mjs DIST --out RESULT.json` on both seeds with routes, mend any finding, then the step can go to the verifier.",
  "working_note": {
   "built": [
    "Six driving-yard drills in data/labs.json drive_drills over B2's cab, started from the Labs menu's new 'Driving yard: the six drills' panel (title-phase, keys and pad) or Tab/PadLB in the yard; each drill has cues, a done panel and Reset (R / PadX). Neutral Driving yard entry stays as B2 built it for frozen cab.mjs (B-199).",
@@ -163,6 +163,18 @@
    {
     "test": "B2-O1 regression oracle, seed 1990, dist6, keys and pad (frozen cab.mjs)",
     "result": "pass: the Labs Driving yard entry still opens the cab; moved180 14.901 m, turn 29.3/32.6 deg, fastBeforeBrake 12.6 m/s, slowestAfterBrake 0.001"
+   },
+   {
+    "test": "B3-O2 and B3-O3 oracle, seed 20261207, dist6, all six drills by keys and by pad (12 runs)",
+    "result": "pass, exit 0: every drill whole by keys and pad (done panel, movesFrank, faults 0); grip 0.876 at 0.4 (121 rows) and 0.69 at 1.0 (122 rows), 0 bad, 0 mismatched, keys and pad"
+   },
+   {
+    "test": "B3-O4 oracle, seed 1990, dist6, own drive + all six key runs",
+    "result": "pass: own drive change step 257 gear 2 30.18 mph heard within 6 steps, no false dips, car_engine at every read, rock present, moved 44.7 m; every key run's changes heard (corners 1, handbrake 1, wetdry 1, chase 1, farestop 0, quayedge 2)"
+   },
+   {
+    "test": "B3-O5 oracle, seed 20261207, dist6, recorded input at 30, 60 and 144 fps",
+    "result": "pass: 600 steps each (frames 300/600/1440 in 10 segments), save 79842 bytes identical across fps and changed over the run, end (70.8335, 97.5242, 0.0338), changes identical [[261,2],[363,3],[419,2],[468,1]], moved 73.287 m, Frank in car, faults 0"
    }
   ]
  }
