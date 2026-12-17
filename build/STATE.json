@@ -4983,8 +4983,8 @@
    "role": "verify",
    "step": "B3",
    "start": "2026-12-17T13:49+01:00",
-   "end": "2026-12-17T14:52+01:00",
-   "minutes": 63,
+   "end": "2026-12-17T14:48+01:00",
+   "minutes": 59,
    "status": "in hand",
    "session_tokens": {
     "builder_tokens": {
@@ -4996,7 +4996,7 @@
     "note": "this role's share: the session's token_split.py --self less the first role's"
    },
    "session_ms": "not reported",
-   "note": "Went on with B3's check from in_hand (neither commit moved). Regression: A2, A4, A5, A6, B1 and B2 pass whole; A1 all but O2 (owed alone), A1-O5 only an environment miss; C5 and C5b machine oracles pass as far as run; A4a-O3's judged half unsettled (frame 1, the fixed landing view, drawn by the follow camera on the branch's sets, not on the head's), owed with the rest in in_hand. Pictures: B2-O5 and A4a-O3 by the blind judge, B2-O6 by this verifier (the judge's form does not fit it), after the builder's model had been seen in commit subjects. Tracker: see the next line. Second role of this session (first: hb-20261217-1243-verify). Model: Claude Opus 5.5."
+   "note": "Went on with B3's check from in_hand (neither commit moved). Regression: A2, A4, A5, A6, B1 and B2 pass whole; A1 all but O2 (owed alone), A1-O5 only an environment miss; C5 and C5b machine oracles pass as far as run; A4a-O3's judged half unsettled (frame 1, the fixed landing view, drawn by the follow camera on the branch's sets, not on the head's), owed with the rest in in_hand. Pictures: B2-O5 and A4a-O3 by the blind judge, B2-O6 by this verifier (the judge's form does not fit it), after the builder's model had been seen in commit subjects. Tracker: updated, document u-202612171447. Second role of this session (first: hb-20261217-1243-verify). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
