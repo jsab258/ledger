@@ -4347,6 +4347,31 @@
    },
    "session_ms": "not reported",
    "note": "began B2's verification of attempt 3 (build dbcf9c758fbb); no replay on lane-2026-11. Checks 1 to 3 pass; B2-O5 judged by the blind judge (floor pass), B2-O6 judged by this verifier; static invariants and the runtime monitors (none new against the head) pass; audits drafted; check 4 part done (A1, A2, A3, A4a pass but A1-O2 owed alone), the rest in in_hand. Pictures: B2-O5 and A4a-O3 by the blind judge; O6 by this session, which had read the builder's name in STATE.json's sessions and commit subjects before judging. Tracker: see below. First role of this session. Model: Claude Opus 5.5; blind judge claude-opus-5-5."
+  },
+  {
+   "run": "hb-20261217-0143-verify",
+   "role": "verify",
+   "step": "B2",
+   "start": "2026-12-17T01:43+01:00",
+   "end": "2026-12-17T02:46+01:00",
+   "minutes": 63,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 99,
+     "cache_read": 4699207,
+     "cache_write": 87669,
+     "output": 16711
+    },
+    "total": 4803686,
+    "messages": 51,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "went on with B2's verification of attempt 3 from the in-hand entry (neither commit had moved); the up-to-date merge remade locally, not pushed. Check 4's rest: A1-O2 alone, A6, B1, A5, A4 and C5b's machine oracles pass; C5 O3 passes on both seeds; O4 (no black frame over the S01 walk) was still running at the session's end, unfinished, owed a run. Pictures: none judged this session (blind judge unavailable: 'no: empty answer'); left in in_hand. Tracker: TRACKER. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5035,14 +5060,15 @@
  "in_hand": {
   "step": "B2",
   "check": "verification of attempt 3 (status ready)",
-  "by": "hb-20261217-0043-verify",
-  "at": "2026-12-17T01:41+01:00",
+  "by": "hb-20261217-0143-verify",
+  "at": "2026-12-17T02:46+01:00",
   "commits": {
    "wip": "174dd7c40",
    "build": "373b69186",
    "up_to_date_merge_local": "not pushed; remake it: merge origin/stage-1-build into stage-1-wip/B2 (only build/STATE.json and build/RECOVERY/B2.md come in)",
    "dist_build": "dbcf9c758fbb",
-   "head_dist_build": "7c8d34a92e7c"
+   "head_dist_build": "7c8d34a92e7c",
+   "build_head_at_resume": "fe8310752 (only STATE.json and build/diag/B2/in-hand/ since 373b69186)"
   },
   "seeds": [
    1990,
@@ -5055,10 +5081,12 @@
    "static": "determinism lint 0 in 122 files; numbers lint 0 in 118; dead rules 0 (--src src --modules the ready-made start's node_modules); data validator: the same output on B2 and on the head (this sparse copy's count differs from earlier sessions' 0, identical on both builds); make_frozen --check matches; cover check 0 failures",
    "4_regression_part": "A3 O1 to O4 pass; A2 O1 to O3 pass (O3 needs ue-probe/perception-golden and production/specs in the sparse set); A1 O1, O3, O4, O6 to O11 pass, O5 passes with LEDGER_NODE_MODULES set to the ready-made start's node_modules (fails only on the copy's missing acorn), O2 (tick budget) failed under the load of three browsers, owed a re-run alone (as at B1's check); A4a O1 and O2 pass, O3 judged blind and passes (rubric check 0 problems, 0 fails) on a re-run set whose first frame is the landing view",
    "5_monitors": "test/builder/a4a_monitors.mjs from the head copy, 6,000 ticks walking, both seeds, on B2 (dbcf9c758fbb) and head (7c8d34a92e7c) side by side: the same 10 kinds, none new on B2; only the tick-budget count differs (load); door outputs valid in the oracle runs",
-   "6_audits_draft": "B-190 to B-197 accepted (the yard on the drawn hardstanding, B-191's optional save field without a bump, the empty-goal drill, Frank in the right-hand seat from data/vehicles.json firm_fleet.driver_seat, the yard's mirrored wheel reading in lab.drive only, the calf fold at the wheel, Reset to the yard's start). B-198 accepted in part: the corner labels are turned left for right, but the capture lag is not the game's or fixed: it is a race of the harness's view against load. On this run B2-O5's frames 2 to 5 are the four corners (2 front-left, 3 front-right, 4 rear-left, 5 rear-right) and 1 and 6 the game's camera; A4a-O3's first frame showed the game's camera in one run under load and the landing view in a re-run on the same build, pixel-equal to the head's. No new doors, spawn points, money holders, triggers or routine overrides. FIT-G2's home is data/vehicles.json's src lines (no part by part.py)."
+   "6_audits_draft": "B-190 to B-197 accepted (the yard on the drawn hardstanding, B-191's optional save field without a bump, the empty-goal drill, Frank in the right-hand seat from data/vehicles.json firm_fleet.driver_seat, the yard's mirrored wheel reading in lab.drive only, the calf fold at the wheel, Reset to the yard's start). B-198 accepted in part: the corner labels are turned left for right, but the capture lag is not the game's or fixed: it is a race of the harness's view against load. On this run B2-O5's frames 2 to 5 are the four corners (2 front-left, 3 front-right, 4 rear-left, 5 rear-right) and 1 and 6 the game's camera; A4a-O3's first frame showed the game's camera in one run under load and the landing view in a re-run on the same build, pixel-equal to the head's. No new doors, spawn points, money holders, triggers or routine overrides. FIT-G2's home is data/vehicles.json's src lines (no part by part.py).",
+   "4_regression_rest": "on build dbcf9c758fbb (stage-1-wip/B2 174dd7c40 brought up to date with stage-1-build fe8310752; only build/ came in), no replay on lane-2026-11: A1-O2 (tick budget) re-run alone, nothing else running: pass. A6 O1 to O5 pass, both seeds. B1 O1 to O6 pass, both seeds (O2 by keys and by route P pad). A5 O1 to O4 pass. A4 O1 to O4 pass (O2 S01 from New game to Mickey's door). C5b machine oracles O1, O4, O5, O6 pass; O3 (the cars) passes with C5B_VERDICTS set to test/oracles/C5b/verdicts-2026-12-15/c5b-verdicts.json, whose car passes are keyed by model hash and every car on the street has the same hash (dunmere_tarn-042222fb and the rest). C5: O3 passes on both seeds; O4 (no black frame over the S01 walk) was still running at the session's end, unfinished, owed a run. Run three at a time (A6, B1, A5), then A4, C5b and C5."
   },
   "left": [
-   "Check 4: A6 O1 to O5 (cut at the role's end), B1 O1 to O6, A4 O1 to O4 (S01 from New game), A5 O1 to O4, C5b machine oracles, C5 (O3, O4, O6 and O8's judged halves by the blind judge), and A1-O2 re-run alone with nothing else running",
+   "C5-O6 and C5-O8 judged halves by the blind judge on this build's frames (C5_KEYFRAMES and C5_AX11 re-captured by running C5 --only O6,O8); the blind judge's check answered 'no: empty answer' at 02:30 in this session, and this session had read commit subjects naming the builder, so it did not judge them itself; C5-O4 machine half",
+   "C5b-O2 (judged against Saltline) and C5b-O7 (C5 and A1 still pass) if the verifier counts them in check 4: O7 needs C5's verdict records",
    "Then green: merge, pin saves, freeze test/drivers/lab-driving/, codebase map, COVERAGE-1.csv, STATE.json, delete build/diag/B2/ (with in-hand/)",
    "Optional oracle mend for a later verifier: B2-O5's LOOK_VIEWS labels turned left for right (B-198)"
   ],
