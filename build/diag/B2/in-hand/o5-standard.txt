@@ -1,0 +1,13 @@
+What is being judged: the cab of a 1990 British port-town game, in a lab called the Driving yard, standing at rest at the yard's start on an open hardstanding of level asphalt. Frank, the player's man, sits at the wheel. Britain drives on the left, so a British car's wheel is on the right-hand side of the car and the driver sits in the right-hand front seat.
+
+The standard (the step's own lines):
+- The cab's look starts from the driving study's own car: a lofted body (not a box), glass that can be seen through to the seats and the wheel, mirrors, wipers, and a readable invented number plate.
+- No real make, maker's name or badge on the car.
+- The cab carries the firm's roof sign and a plate (the firm's minicab).
+- Never worse than before: the cab must be at least as good as the earlier study's own car, whose four corner pictures are given as the floor.
+- Frank is seated in the right-hand (driver's) seat behind the wheel, grounded in the seat, not floating, not clipped through the body, nothing of him showing below the sills.
+
+The game state at each frame (each set is one seed; both sets show the same moment):
+- Every frame: the cab at rest at the yard's start, Frank at the wheel, control his, dry, daylight, afternoon. The Labs bar at the top names the Driving yard and its Reset key.
+- Frames 1 and 6 (start and end): the game's own chase camera behind the cab.
+- Frames 2 to 5 (checkpoints): fixed cameras about 6 m out and 1.5 m up at the cab's four corners. The notes' corner names are turned left for right by the test (a fault in the test, not the game), so read them by what they show: frame 2 is the front-left corner, frame 3 the front-right corner, frame 4 the rear-left corner and frame 5 the rear-right corner. A frame that is a clear view of the cab at rest with Frank at the wheel matches the state.

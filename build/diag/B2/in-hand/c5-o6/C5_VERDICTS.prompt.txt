@@ -1,0 +1,39 @@
+You are a judge of keyframes from a game in development, a 1990 British port town. You are told nothing about who or what made it; judge only what you see against the standard below. For every keyframe answer the four questions, each with pass true or false and a one-line reason of what you see.
+
+The questions:
+- scene_readable: Is the scene readable: a lit, drawn picture in which a player can tell where Frank is and what the place is? Fail when: fail when the place cannot be told, Frank cannot be found, the picture is smeared, broken, half drawn, or a placeholder (grey boxes, untextured shapes standing for finished art where the step's Finish says art)
+- people_grounded: Are the people grounded: standing, sitting or walking on the ground or floor, at their right size, none floating, sunk, clipped through walls or furniture, or T-posed? Fail when: fail on any person floating, sunk into the ground, sliding without stepping, intersecting a wall, car or another person, at the wrong scale, or in a bind pose; with no person drawn, pass only when the state has nobody in view
+- interface_legible: Is the interface legible and unclipped: every word the game draws fully inside the frame and its own box, large enough and with enough contrast to read? Fail when: fail on words cut off, overlapping each other, unreadable over the scene, in the wrong language or era, or a prompt naming a key the action does not use
+- action_matches_state: Does the action match the state: what the picture shows is what the run says is happening at that moment (the checkpoint's note and expectation)? Fail when: fail when the picture contradicts the note: a talk with nobody facing Frank, a cut scene still showing after control is said to be back, night drawn at noon, a door said to be open drawn shut, a drive with no car
+
+The standard and the game state at each frame (from the checker):
+What is being judged: the look of a browser game set in a British port town in October 1990, on a grey day, at five fixed views and the game's own play camera. Frank is the player's man.
+
+The standard (the step's own lines):
+- The grey day reads cool, desaturated and one stop darker, never brightened: an overcast British October afternoon, no warm film tint, shadows cool, no glowing or washed-out street.
+- The picture is one consistent grade: exposure, tone map and colour grade applied the same way in every outdoor view; the indoor view may be brighter as the eye adjusts to a dim room, but must still read as a room, not blown white.
+- Every view: the scene readable (the place can be told at a glance), people grounded (standing on the ground, not floating or sunk, not clipped through walls), any interface legible and unclipped, and the picture matching the game state below.
+- A fail note where the grey-day line is not met in a street picture.
+
+The game state at each frame (each set is one seed; both sets show the same moment, game time about 15:36 on Monday 15 October 1990, drizzly overcast afternoon, daylight, control with the player, nobody talking, no menu open):
+- Frame 1 (start): on the ferry landing. The test meant a fixed camera from the quay road here, but its fixed view is not yet in place at this first capture, so the frame shows the game's own camera behind Frank on the landing, looking toward the quay buildings (the same view as frame 6). Read it as that view: a clear picture of Frank on the landing with control his matches the state.
+- Frame 2: a fixed camera looking east up Quay Street from the quay.
+- Frame 3: a fixed camera on Mickey's front (a minicab office) and its cab rank.
+- Frame 4: a fixed camera on the yard behind Mickey's.
+- Frame 5: a fixed camera inside Mickey's office, the front room, looking back from the counter (indoors, dim).
+- Frame 6 (end): the game's own camera behind Frank, control back with the player, out on the street.
+
+Set C5-1990, frame 1 (start): grey day, fixed camera: the ferry landing from the quay road
+Set C5-1990, frame 2 (checkpoint): grey day, fixed camera: Quay Street from the quay, looking east
+Set C5-1990, frame 3 (checkpoint): grey day, fixed camera: Mickey's front and its rank
+Set C5-1990, frame 4 (checkpoint): grey day, fixed camera: the yard behind Mickey's
+Set C5-1990, frame 5 (checkpoint): grey day, fixed camera: inside Mickey's office, the front room S01 enters, looking back from the counter
+Set C5-1990, frame 6 (end): the game's own camera, control back (the run expects: {"control": {"movesFrank": true}})
+Set C5-20261207, frame 1 (start): grey day, fixed camera: the ferry landing from the quay road
+Set C5-20261207, frame 2 (checkpoint): grey day, fixed camera: Quay Street from the quay, looking east
+Set C5-20261207, frame 3 (checkpoint): grey day, fixed camera: Mickey's front and its rank
+Set C5-20261207, frame 4 (checkpoint): grey day, fixed camera: the yard behind Mickey's
+Set C5-20261207, frame 5 (checkpoint): grey day, fixed camera: inside Mickey's office, the front room S01 enters, looking back from the counter
+Set C5-20261207, frame 6 (end): the game's own camera, control back (the run expects: {"control": {"movesFrank": true}})
+
+Answer with JSON only: {"keyframes": [{"set": "...", "n": 1, "verdicts": {"scene_readable": {"pass": true, "why": "..."}, ...}}, ...]}

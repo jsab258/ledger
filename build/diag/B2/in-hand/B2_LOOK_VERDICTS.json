@@ -1,0 +1,289 @@
+{
+ "keyframes": [
+  {
+   "set": "B2-look-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit chase view of the white cab on dark asphalt with a terraced town skyline; Frank's head shows through the rear glass on the right-hand side."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank sits upright in the right front seat at believable size, with nothing clipping through the body."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Labs bar 'Driving yard \u2014 Reset [R] / pad Y' and the 'E Get out' prompt are fully in frame and high contrast; the prompt sits just above the plate without hiding it."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Chase camera behind the cab at rest with Frank at the wheel and an exit prompt, consistent with control being his."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Clear front-left view of the lofted cab with grille, lamps, mirror, wipers, 'MICKEY'S CARS' roof sign and front plate before brick terraces; Frank is seen behind the wheel."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank sits behind the right-hand wheel inside the cabin, not floating and not below the sills."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are fully inside their boxes and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Front-left corner view of the cab at rest with Frank at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Clear front-right view of the cab beside a brick house with roof sign, plate, mirror and wipers; Frank is visible at the near-side driver's window."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank sits in the right-hand seat behind the mirror and wheel, with no clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are fully legible; the front plate is small at this distance but the reading is a plate."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Front-right corner view of the cab at rest, Frank seated at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Rear-left view of the cab on the yard with tail lamps, rear plate and roof sign; Frank's figure shows through the glass on the far (right) side."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank is seated in the right front seat at correct scale, with nothing poking through the body."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are fully in frame and readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Rear-left corner view of the cab at rest with Frank at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Rear-right view of the cab with plate, tail lamps and roof sign; Frank is visible through the right front window."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank sits in the right front seat with his hand at the wheel, grounded and unclipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are fully legible."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Rear-right corner view of the cab at rest, Frank at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "The same lit chase view as the start: the cab, the town skyline, and Frank on the right behind the rear glass."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank is seated in the right front seat, not floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and 'E Get out' prompt are fully readable and inside their boxes."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Chase camera behind the cab at rest, Frank at the wheel, exit prompt showing control is his."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Lit chase view of the cab on the yard with the town behind; Frank is visible on the right through the rear glass."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank sits upright in the driver's seat at correct size."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are fully in frame and high contrast."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Cab at rest seen from the game camera with Frank at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Front-left view of the cab with grille, wipers, mirror, roof sign and plate before brick terraces; the wheel and Frank are visible."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank sits behind the right-hand wheel, unclipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are readable and unclipped."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Front-left corner of the cab at rest, Frank at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Front-right view of the cab beside a brick house; Frank is visible at the driver's window."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank is seated in the right front seat with no clipping."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are fully legible."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Front-right corner of the cab at rest with Frank at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Rear-left view of the cab with plate and lamps; Frank shows through the glass on the right side."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank is seated at correct scale in the driver's seat."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are readable."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Rear-left corner of the cab at rest, Frank at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Rear-right view of the cab; Frank is visible through the right front window."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank is seated with his hand at the wheel, grounded and unclipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are fully legible."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Rear-right corner of the cab at rest, Frank at the wheel."
+    }
+   }
+  },
+  {
+   "set": "B2-look-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Chase view of the cab and town identical to the start; Frank is visible on the right."
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank is seated in the driver's seat, not floating or clipped."
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Bar and prompt are readable and inside their boxes."
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Cab at rest from the game camera, Frank at the wheel with control."
+    }
+   }
+  }
+ ],
+ "floor": {
+  "pass": true,
+  "why": "The cab keeps the study car's lofted shape, see-through glass to seats and wheel, mirrors, wipers and plate, and adds more detail (ribbed grille, framed lamps, hub detail), the MICKEY'S CARS roof sign, a readable E412 TKL plate, no badges, and Frank seated in the right-hand seat. Differences from the floor: the red side stripe is dropped, lighting is dimmer and greyer with near-black asphalt, and the lab yard is sparser than the floor's quay street, but the car itself is at least as good."
+ },
+ "judge": "blind judge (claude-opus-5-5 through the API), given only the frames, the rubric, the standard and the floor",
+ "usage": {
+  "input_tokens": 21295,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 3928,
+  "output_tokens_details": {
+   "thinking_tokens": 1117
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ }
+}
