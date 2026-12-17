@@ -194,6 +194,8 @@ check('seated in the parked car: Frank at the wheel of the car at its place, the
 outSteps = await getOut();
 check('out of the taken car on foot at its left side', outSteps !== null && outSteps <= 120 && Math.abs((await state()).cx - 14.5) < 1e-6, { steps: outSteps });
 // the locked car stands 4 m north at (14.5, 47); its driver's door point is (15.4, 47.3)
+// north along the taken car's left side, clear of it, then east to the door
+await walkTo(12.95, 46.8, 0.35);
 await walkTo(16.5, 47.3, 0.25);
 await settle();
 pr = await prompts();

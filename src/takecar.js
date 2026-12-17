@@ -31,7 +31,7 @@ export function doorPoint(c) {
   const k = yard().take_car,
     s = Math.sin(c.ang),
     co = Math.cos(c.ang);
-  return [c.x + co * k.door_side_m + s * k.door_forward_m, c.z - s * k.door_side_m + co * k.door_forward_m];
+  return [c.x + co * k.door_side_m + s * k.door_forward_m, c.y - s * k.door_side_m + co * k.door_forward_m];
 }
 function nearDoor(c) {
   const t = G.tom,
