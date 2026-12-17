@@ -2,23 +2,19 @@
  "kind": "slice",
  "step": "B3",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261217-0443-build",
+ "slice": 2,
+ "run": "hb-20261217-0545-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-17T05:45+01:00",
- "status": "paused",
+ "written": "2026-12-17T06:41+01:00",
+ "status": "ready to verify",
  "what_changed": [
-  "The driving yard's six drills: data/labs.json drive_drills (Corners, Handbrake, Wet and dry, Chase, Fare stop, Quay edge) with starts, goals, cues and builder's first values; Labs menu keeps Driving yard (B2's frozen cab.mjs) and adds Driving yard: the six drills, a drill-list panel naming the yard and its six drills (also Tab/pad LB in the yard); a chosen drill starts with its own cue, done panel and Reset in the lab bar (B-199).",
-  "Grip follows the one wetness value with the study's files untouched: world.js env.wetness/env.wet and TARMAC in the yard; cab.js P.wetGrip/heavyGrip getters = 1 - 0.31 x wetness (data/labs.json drive_yard.grip_per_wetness), and LEDGER.driveLog reads the same getter (B-200).",
-  "LEDGER.driveLog(from): one row a logic step while Frank is at the wheel from launch (Reset keeps it): step (the door's own logic-step counter), drill id or null, wetness, grip, gear, mph, change (between two forward gears), rock (sounds.json car_gear_dip curve, 0.6 deg over 0.5 s); audio.js voices car_engine (rpm/30 sawtooth, sounds.json rules) and car_gear_dip (engine_rpm_multiplier curve, quiet tail for mix sampling), resumes a suspended AudioContext (B-201).",
-  "Getting in takes 120 logic steps (2.0 s) and out 60 (1.0 s) from data/labs.json drive_yard.getin (1.2.3); Fare stop starts Frank on foot on the cab's right side and exits on the left so both sides are entered; E/F press during a move is ignored (B-202).",
-  "The six drill goals, the chasing saloon (drive.js stepChase, drawn in sync.js, data drive_yard.chase_car) and the pad's panel keys (A click, D-pad move, B/Options shut; LB opens the drill list; yard Reset PadX and car handbrake B) (B-203, B-205).",
-  "The stationary cab in the yard holds still with no input so Reset gives the same track to the millimetre (B-204).",
-  "Six drivers test/drivers/lab-driving/{corners,handbrake,wetdry,chase,farestop,quayedge}.mjs with shared drive-lib.mjs (RESET {key KeyR, pad PadX})."
+  "Slice 2 mended the one oracle finding of the full B3 run: car_gear_dip's quiet tail (src/audio.js cabGearDip, B-206) had a below-floor notch at 0.55 s and ended at 1.3 s, so under load (two oracle processes at once) a 0.5 s drawn frame right after the Handbrake change (step 198) hid it from the mix sampler and B3-O4 seed 20261207 failed. The audible dip is unchanged (0.12 for GEAR_CHANGE_S 0.45 s, then a 0.1 s fall per car_gear_dip change_s); it now falls to a quiet 0.006 tail at engine pitch (about -50.6 dB at the harness meter, 26 dB under the engine) held 2.5 s, faded and stopped at 3.1 s. No other game file changed; final build 25412c9c3006 (head df3567b02).",
+  "Full B3 oracle on final build 25412c9c3006: seed 20261207 O1 to O7 all pass with --route pick (P), O2 18/18 runs; seed 1990 O1, O3, O4, O5, O6, O7 pass and O2/O3/O6 pass with --route P (18/18). Route R (seed 1990's pick) is invalid for the labs as the oracle README anticipates: pickMark 619 is past every drill's 234-436 driver steps, so its six runs play whole by keys (done panel, faults 0) with applied complete false, never saved or restored.",
+  "Data validator 0 failures in 292 files; determinism lint 0 in 122; numbers lint 0 over record in 118; B2-O1 regression seed 1990 keys and pad pass on final build 25412c9c3006."
  ],
  "files_touched": [
-  "data/labs.json",
   "src/audio.js",
+  "data/labs.json",
   "src/drive.js",
   "src/labs.js",
   "src/main.js",
@@ -97,84 +93,59 @@
   "B-202",
   "B-203",
   "B-204",
-  "B-205"
+  "B-205",
+  "B-206"
  ],
- "minutes": 51,
+ "minutes": 56,
  "faults": [],
- "next_action": "Slice 1 leaves the step paused. On dist6 (build 0cde922b17bd) full oracle runs pass: B3-O1 seed 1990 (six key runs), B3-O2 and B3-O3 seed 20261207 (12 key+pad runs; grip 0.876 at 0.4 with 121 rows and 0.69 at 1.0 with 122 rows, 0 bad, 0 mismatched), B3-O4 seed 1990 (own drive + six key runs' gear dips heard), B3-O5 seed 20261207 (30/60/144 fps identical save and gears), B3-O7 seed 1990 (keys and pad). Seed 1990 probes pass O5 (30/60/144 fps, judgeFrames true) and O6 fares stop keys and pad (entries 120 steps across +1.6/-1.55, exit 60, moving 38). Not yet run as full oracle: O2 seed 1990, O6 both seeds, O5 seed 1990 (probe only), and --route pick/R (route P is the pad run already passing; R's mark 600-1800 is past the drills' 230-440 steps, so R may be recorded invalid rather than failing the step). Next slice: run `node test/oracles/B3/run.mjs DIST --out RESULT.json` on both seeds with routes, mend any finding, then the step can go to the verifier.",
+ "next_action": "Slice 2 leaves the step ready to verify. Final build 25412c9c3006 (head df3567b02); only src/audio.js changed since slice 1's build 0cde922b17bd (B-206). On the final build, full B3 oracle: seed 20261207 O1-O7 pass with --route pick (P, exit 0); seed 1990 O1, O3, O4, O5, O6, O7 pass and O2/O3/O6 pass with --route P; with --route pick (R) O2 flags only the six route R runs because perturb's mark 619 (pickMark(1990,600,1800)) is past every drill's 234-436 driver ticks, so applied complete is false and the route never saves or restores; each R run still plays whole by keys (done panel, faults 0). The oracle README says an invalid R for the labs is recorded at check 3 rather than failing the step. B2-O1 regression passes seed 1990 keys and pad. No open findings.",
  "working_note": {
   "built": [
    "Six driving-yard drills in data/labs.json drive_drills over B2's cab, started from the Labs menu's new 'Driving yard: the six drills' panel (title-phase, keys and pad) or Tab/PadLB in the yard; each drill has cues, a done panel and Reset (R / PadX). Neutral Driving yard entry stays as B2 built it for frozen cab.mjs (B-199).",
-   "Drive log LEDGER.driveLog(from) and gear/rock/engine/dip sound (B-200, B-201); get-in 120 steps and out 60 steps with Fare stop starting on foot right and exiting left (B-202); chase car (B-203); idle-cab freeze for a repeatable Reset track (B-204); pad panel nav, PadX yard Reset, B handbrake (B-205)."
+   "Drive log LEDGER.driveLog(from), gear/rock/engine/dip sound (B-200, B-201); car_gear_dip quiet tail 0.006 held 2.5 s so a slow frame's mix read hears the change (B-206); get-in 120 and out 60 steps, Fare stop right side in, left out (B-202); chase car (B-203); idle freeze (B-204); pad panels, PadX Reset, B handbrake (B-205).",
+   "Final build 25412c9c3006 verified with the full oracle: seed 20261207 all O1-O7 pass (route P); seed 1990 all pass with route P, and route R is invalid by mark (619 > 234-436 driver ticks) as the oracle README anticipates."
   ],
   "next": [
-   "Full B3 oracle both seeds and routes; record results in the next slice.",
-   "Add a bar hint for Tab in the neutral yard if wanted; judge SND-08/SND-09 by ear at the gate."
+   "Step is ready to verify; no build findings open.",
+   "Verifier: route R is not valid for the labs (pickMark 619 is past every drill's 234-436 driver ticks, applied complete false; oracle README check 3 note); route P passes both seeds. At check 3 pick for seed 20261207 is P (passes); seed 1990 picks R (record invalid).",
+   "Optional polish only: a bar hint for Tab in the neutral yard; SND-08/SND-09 and the dip by ear at the gate."
   ],
   "files": [
    "data/labs.json: drive_yard.reset/grip_per_wetness/getin/chase_car and drive_drills (six goals, cues, starts).",
    "src/qr/world.js + src/qr/cab.js: wetness grip getters on the study's P without editing vehicle.js; DRIVE_LOG/noteDriveStep; idle freeze; drive log exposed by main.js hook.driveLog.",
-   "src/audio.js: cabAudio (car_engine) and cabGearDip (car_gear_dip, sounds.json curves).",
+   "src/audio.js: cabAudio (car_engine) and cabGearDip (car_gear_dip, sounds.json curves; B-206 quiet tail 0.006 held 2.5 s, loud dip 0.45 s).",
    "src/labs.js: drivingYardHTML, newDriveRun/stepDriveRun/driveCue, labBarHTML reset label; src/main.js: drivedrills/drivestart hooks, placeDriveStart (on_foot), pendingWet, stepChase, padStep.",
    "src/player.js: carKey/stepCarMove timing; src/drive.js: noteDriveStep, stepChase; src/render/sync.js: chase saloon.",
    "test/drivers/lab-driving/: drive-lib.mjs + six drill drivers (RESET KeyR/PadX; Fare stop has sides())."
   ],
   "tests_ran": [
    {
-    "test": "Scratch probes via b3lib (not committed) on dist2-dist6, seed 1990, by keys and pad",
-    "result": "all six drills whole (done panel, faults 0, no page errors); pad runs clean for Corners, Handbrake, Quayedge and Fare stop; key runs clean for all six"
+    "test": "B3 full oracle, seed 20261207, final build 25412c9c3006 (dist8), --route pick (P)",
+    "result": "pass, exit 0: O1-O7 all pass; O2 18/18 runs (keys, pad, route P) done panel, faults 0; O3 0.876/0.69 (121/122 rows); O4 all dips heard; O5 save 79842 B same at 30/60/144 fps, 600 steps, moved 73.287 m; O6 120/120/38; O7 sameTrack true."
    },
    {
-    "test": "O3 Grip probe wetdry seed 1990 (dist2)",
-    "result": "pass: 0.876 at 0.4 (121 rows) and 0.69 at 1.0 (122 rows), bad 0, mismatched 0"
+    "test": "B3 full oracle, seed 1990, final build 25412c9c3006 (dist8), --route pick (R)",
+    "result": "O1,O3,O4,O5,O6,O7 pass; O2 keys+pad 12 runs pass; six route R runs whole by keys (done true, faults 0) but R never applied (mark 619, ticked 234-436, complete false); exit 1 on R only. O5 save 80755 B same 3 fps; O4 all dips heard."
    },
    {
-    "test": "O4 own gearRun seed 1990 (dist3) and key-run changes (dist4/5/6)",
-    "result": "pass: change step 257 gear 2 30.2 mph, dip heard, no false dips, engine at every read, rock 0.6; key runs' changes heard (after quiet tail + ctx.resume: quayedge keys pass twice; before tail quayedge flaked unheard)"
+    "test": "B3-O2/O3/O6, seed 1990, final build 25412c9c3006, --route P",
+    "result": "pass, exit 0: all 18 runs (keys, pad, route P) whole with done panel and faults 0; O3 0.876/0.69; O6 entries 120 steps across 1.6/-1.55, exit 60, moving 38."
    },
    {
-    "test": "O5 framesRun 30/60/144 fps seed 1990 (dist4)",
-    "result": "judgeFrames true on dist4: 600 steps each at 30, 60 and 144 fps (frames 300/600/1440 in 10 segments), save 78628 bytes identical, end (70.8335, 97.5242, 0.0338), 4 gears/changes identical, moved 73.3 m, save changed, Frank in car, faults 0"
+    "test": "B3-O4 seed 20261207 alone on slice-1 build 0cde922b17bd (dist7)",
+    "result": "pass alone; the same run in parallel with seed 1990 missed Handbrake change step 198 (dip at -58.9 dB, tail notch/hitch), which led to B-206; final build reads the tail at about -50.6 dB."
    },
    {
-    "test": "O6 getinVerdict fares stop seed 1990 (dist3 keys, dist5 pad)",
-    "result": "pass: entries 120 steps across +1.6 and -1.55, exit 60, moving 38"
+    "test": "Route R probe seed 1990 on dist7, all six drills",
+    "result": "all six played whole by keys (done true, faults 0, page errors 0), applied complete false (mark 619 never reached); consistent with the oracle README's invalid-R note."
    },
    {
-    "test": "O7 resetRun seed 1990 (dist4 keys, dist3 pad)",
-    "result": "pass on dist6 seed 1990 keys and pad: resetShown true, offStart 0, turnOff 0, sameTrack true (movedBeforeReset 24.83 m)"
+    "test": "B2-O1 regression, seed 1990, keys and pad, final build 25412c9c3006",
+    "result": "pass: Labs Driving yard opens the cab; moved180 14.901, turn 29.305/32.5 deg, fastBeforeBrake 12.642, slowestAfterBrake 0.002, faults 0."
    },
    {
-    "test": "B2-O1 regression on dist6, seed 1990, keys and pad",
-    "result": "pass: frozen cab.mjs still starts the cab from Driving yard; moved180 14.901, turn 29.3/32.6 deg, brake 12.6 m/s to 0.001"
-   },
-   {
-    "test": "Data validator, determinism lint, numbers lint on the branch source",
-    "result": "data validator 0 failures in 292 files; determinism 0 in 122; numbers lint 0 over record in 118 files"
-   },
-   {
-    "test": "B3-O1 oracle, seed 1990, dist6 (build 0cde922b17bd), all six key runs",
-    "result": "pass: the Labs panel and the Driving yard six-drill list panel seen in every run, no pad presses, no page errors, faults 0"
-   },
-   {
-    "test": "B3-O7 oracle, seed 1990, dist6, keys and pad",
-    "result": "pass: resetShown true, offStart 0, turnOff 0, sameTrack true both devices"
-   },
-   {
-    "test": "B2-O1 regression oracle, seed 1990, dist6, keys and pad (frozen cab.mjs)",
-    "result": "pass: the Labs Driving yard entry still opens the cab; moved180 14.901 m, turn 29.3/32.6 deg, fastBeforeBrake 12.6 m/s, slowestAfterBrake 0.001"
-   },
-   {
-    "test": "B3-O2 and B3-O3 oracle, seed 20261207, dist6, all six drills by keys and by pad (12 runs)",
-    "result": "pass, exit 0: every drill whole by keys and pad (done panel, movesFrank, faults 0); grip 0.876 at 0.4 (121 rows) and 0.69 at 1.0 (122 rows), 0 bad, 0 mismatched, keys and pad"
-   },
-   {
-    "test": "B3-O4 oracle, seed 1990, dist6, own drive + all six key runs",
-    "result": "pass: own drive change step 257 gear 2 30.18 mph heard within 6 steps, no false dips, car_engine at every read, rock present, moved 44.7 m; every key run's changes heard (corners 1, handbrake 1, wetdry 1, chase 1, farestop 0, quayedge 2)"
-   },
-   {
-    "test": "B3-O5 oracle, seed 20261207, dist6, recorded input at 30, 60 and 144 fps",
-    "result": "pass: 600 steps each (frames 300/600/1440 in 10 segments), save 79842 bytes identical across fps and changed over the run, end (70.8335, 97.5242, 0.0338), changes identical [[261,2],[363,3],[419,2],[468,1]], moved 73.287 m, Frank in car, faults 0"
+    "test": "Data validator, determinism lint, numbers lint on branch source",
+    "result": "data validator 0 failures in 292 files; determinism 0 in 122 simulation files; numbers lint 0 numbers over record in 0 of 118 files."
    }
   ]
  }
