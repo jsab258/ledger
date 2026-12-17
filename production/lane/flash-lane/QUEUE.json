@@ -1886,6 +1886,31 @@
    ],
    "max_slices": 4,
    "check": true
+  },
+  {
+   "id": "RT1",
+   "title": "Five months of LEDGER: the timeline, the waste, the lessons and his role from the records (his ask of 17 Dec 12:10)",
+   "brief": "jobs/RT1-retrospective-timeline.md",
+   "base": "origin/lane-2026-11",
+   "fetch": [
+    "lane-2026-11",
+    "main",
+    "stage-1-build"
+   ],
+   "paths": [
+    "*.md",
+    "ledger-v2",
+    "legacy",
+    "production/lane/advisor",
+    "game-design",
+    "build"
+   ],
+   "browser": false,
+   "scope": [
+    "lane"
+   ],
+   "max_slices": 4,
+   "check": true
   }
  ],
  "review_slots": 4,
