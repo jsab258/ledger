@@ -1,0 +1,16 @@
+{
+ "id": "SG1-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261217-1150",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". The two files are well formed and meet the brief's shape, but BLUEPRINT-11 was not read, the sweep is shallow, and there are labelling and claim errors, so the build should not take the sweep in unt"
+ }
+}
