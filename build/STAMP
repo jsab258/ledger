@@ -3,6 +3,6 @@
  "role": "build",
  "step": "B2f",
  "claimed": "2026-12-17T20:13:04+00:00",
- "refreshed": "2026-12-17T20:13:04+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-17T20:13:59+00:00",
+ "state": "stopped"
 }
