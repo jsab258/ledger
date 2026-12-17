@@ -264,22 +264,11 @@
       if (v !== undefined && v !== null && !fin(v)) trip('nan', `${n} is not a number (${v})`);
     if (c && fin(c.v) && Math.abs(c.v) > PT.cfg.runawayMps) trip('runaway', `the cab's speed reads ${c.v.toFixed(1)} m/s`, { value: c.v });
     const inCar = !!t.inCar;
-    // the cab's wheels against the drawn ground (logic pose, the drawn height of the last frame)
+    // the cab's wheels against the drawn ground are checked at each drawn frame (afterDraw), the wheels where the
+    // cab is drawn and the ground drawn in that same frame. (Till 18 Dec this ran each logic step with the car's
+    // logic place and the last drawn frame's height: on a slope at speed the height lagged up to a second behind,
+    // which read as sinking where the cab sat on the ground.)
     if (inCar && G.lab && G.lab.drive) {
-      const ws = cabWheelsLogic();
-      if (ws) {
-        let worst = null, above = 0, over = 0;
-        for (const w of ws) {
-          const g = PT.groundAtMap(w.x, w.y, w.up + 2.5);
-          if (!g) { over++; continue; }
-          const under = g.z - w.up;
-          if (!worst || under > worst.under) worst = { under, x: w.x, y: w.y, mesh: g.mesh, water: g.water };
-          if (w.up - g.z > PT.cfg.floatTolM) above++;
-        }
-        if (worst && worst.under > PT.cfg.groundTolM) trip('cab-under-ground', `a wheel of the cab is ${worst.under.toFixed(2)} m under the drawn ground (${worst.mesh})`, { value: worst.under, x: worst.x, y: worst.y });
-        if (above === 4) trip('cab-floating', `all four wheels of the cab are over ${PT.cfg.floatTolM} m above the drawn ground`, { x: c.x, y: c.z });
-        if (over === 4) trip('cab-off-ground', 'no drawn ground at all under the cab', { x: c.x, y: c.z });
-      }
       // the cab's inset footprint inside a solid of the map (a wall, a building)
       if (PT.cabBox) {
         const s = Math.sin(c.ang), co = Math.cos(c.ang), inset = 0.35;
@@ -305,8 +294,11 @@
     orbitStep();
     // the camera jumping: more than camJumpM in one logic step while what it follows moved under a metre
     const cam = cameraNow(), tgt = inCar ? [c.x, c.z] : [t.x, t.z], lc = PT.lastCam;
-    if (cam && lc && Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z) > 1.5 && Math.hypot(tgt[0] - lc.tx, tgt[1] - lc.ty) < 1) trip('camera-jump', `the camera jumped ${Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z).toFixed(1)} m in one step while ${inCar ? 'the cab' : 'Frank'} hardly moved`, { x: tgt[0], y: tgt[1] });
+    if (cam && lc && !(PT.steps <= (PT.cutUntil || -1)) && Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z) > 1.5 && Math.hypot(tgt[0] - lc.tx, tgt[1] - lc.ty) < 1) trip('camera-jump', `the camera jumped ${Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z).toFixed(1)} m in one step while ${inCar ? 'the cab' : 'Frank'} hardly moved`, { x: tgt[0], y: tgt[1] });
     if (cam) PT.lastCam = { x: cam.x, y: cam.y, z: cam.z, tx: tgt[0], ty: tgt[1] };
+    // test setup for the fist drills (lib/feel.mjs, as feel_numbers.py): the man struck stands still unless staggered
+    if (PT.keepStill && lg.F && lg.F.foes) for (const f of lg.F.foes) if (f.st !== 'stagger' && f.st !== 'still') f.st = 'still';
+    if (PT.feelOn && PT.feelRec.length < 20000) PT.feelRec.push(feelSample());
   }
   function wrapStep() {
     const lg = L(); if (!lg || lg.__ptWrapped) return false;
@@ -315,6 +307,56 @@
     lg.__ptWrapped = true;
     return true;
   }
+  // ---------- feel: one sample a logic step while a feel drill records (lib/feel.mjs measures them; the
+  // measures are tools/lane/gate/feel_numbers.py's, read from positions step to step, never from a speed variable) ----------
+  PT.feelOn = false; PT.feelRec = [];
+  function feelSample() {
+    const lg = L(), G = lg.G, t = G.tom, c = G.car, F = lg.F || {}, k = lg.cam || {}, cam = lg.camera, T = lg.THREE;
+    const cn = cameraNow();
+    const P = F.on && F.T ? F.T : null, foe = P && F.foes ? F.foes.find((f) => f.P === P) : null;
+    let inF = null, feetF = null;
+    if (P && cam && T) {
+      const v = new T.Vector3(P.x, 1.2, wz(P.z)).project(cam), w = new T.Vector3(P.x, 0.05, wz(P.z)).project(cam);
+      inF = Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1 && v.z < 1; feetF = Math.abs(w.x) <= 1 && Math.abs(w.y) <= 1 && w.z < 1;
+    }
+    let foot = null;
+    if (!t.inCar) { const g = groundAtWorld(t.x, wz(t.z), (t.y || 0) + 1.5); foot = g ? g.y : null; }
+    return { step: PT.steps, tx: t.x, tz: t.z, tang: t.ang, inCar: !!t.inCar, run: !!t.run, slow: !!t.slow, space: t.space,
+      cx: c.x, cz: c.z, cang: c.ang, cv: c.v,
+      camx: cn ? cn.x : null, camy: cn ? cn.y : null, camz: cn ? -(cn.z - PT.offZ) : null, foot,
+      lookx: k.tx, looky: k.ty, lookz: k.tz, yaw: k.yaw, pitch: k.pitch, vfov: cam ? cam.fov : null, aspect: cam ? cam.aspect : null,
+      fight: !!F.on, st: F.st || null, stop: F.stop || 0, foeHurt: P ? P.hurt : null, foeSt: foe ? foe.st : null, inFrame: inF, feetInFrame: feetF,
+      eng: PT.sound.engHz, engOn: PT.sound.engOn, dips: PT.sound.dips.length };
+  }
+  PT.feelStart = () => { PT.feelRec = []; PT.feelOn = true; return true; };
+  PT.feelTake = () => { const r = PT.feelRec; PT.feelRec = []; return r; };
+  PT.feelStop = () => { PT.feelOn = false; return PT.feelTake(); };
+  // ---------- the sound the game asks for: its oscillators named by ledgerSound (car_engine, car_gear_dip) and
+  // the frequencies set on them. A read of what the game sends to the mix, so it works with the audio context
+  // suspended too (the page's own analyser read is the harness's reads.js, not installed: see README) ----------
+  PT.sound = { engHz: null, engOn: false, dips: [], oscs: [] };
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      const mk = AC.prototype.createOscillator;
+      AC.prototype.createOscillator = function () {
+        const o = mk.apply(this, arguments);
+        PT.sound.oscs.push(o);
+        if (PT.sound.oscs.length > 400) PT.sound.oscs.splice(0, 200);
+        const f = o.frequency, set = (v) => {
+          if (o.ledgerSound === 'car_engine') PT.sound.engHz = v;
+          return v;
+        };
+        for (const m of ['setTargetAtTime', 'setValueAtTime']) {
+          const g = f[m].bind(f);
+          f[m] = function (v) { set(v); return g.apply(null, arguments); };
+        }
+        const st = o.start.bind(o);
+        o.start = function () { if (o.ledgerSound === 'car_gear_dip') PT.sound.dips.push({ step: PT.steps, hz: o.frequency.value }); if (o.ledgerSound === 'car_engine') PT.sound.engOn = true; return st.apply(null, arguments); };
+        return o;
+      };
+    }
+  } catch (e) { /* no audio in this page */ }
   PT.install = () => {
     wrapStep();
     PT.ground = null;
@@ -420,9 +462,17 @@
     const ws = G.tom.inCar ? cabWheelsDrawn() : null;
     if (ws) {
       d.cabY = ws.reduce((a, w) => a + w.y, 0) / 4;
-      if (G.lab && G.lab.drive) for (const w of ws) {
-        const g = groundAtWorld(w.x, w.z, w.y + 2.5);
-        if (g && g.y - w.y > PT.cfg.groundTolM) { trip('cab-under-ground', `drawn: a wheel of the cab is ${(g.y - w.y).toFixed(2)} m under the drawn ground (${g.mesh})`, { value: g.y - w.y, x: w.x, y: -(w.z - PT.offZ), drawn: true }); break; }
+      if (G.lab && G.lab.drive) {
+        let worst = null, above = 0, none = 0;
+        for (const w of ws) {
+          const g = groundAtWorld(w.x, w.z, w.y + 2.5);
+          if (!g) { none++; continue; }
+          if (!worst || g.y - w.y > worst.under) worst = { under: g.y - w.y, mesh: g.mesh, x: w.x, z: w.z };
+          if (w.y - g.y > PT.cfg.floatTolM) above++;
+        }
+        if (worst && worst.under > PT.cfg.groundTolM) trip('cab-under-ground', `a wheel of the cab is ${worst.under.toFixed(2)} m under the drawn ground (${worst.mesh})`, { value: worst.under, x: worst.x, y: -(worst.z - PT.offZ), drawn: true });
+        if (above === 4) trip('cab-floating', `all four wheels of the cab are over ${PT.cfg.floatTolM} m above the drawn ground`, { x: G.car.x, y: G.car.z });
+        if (none === 4) trip('cab-off-ground', 'no drawn ground at all under the cab', { x: G.car.x, y: G.car.z });
       }
     }
     if (!G.tom.inCar && G.tom.space === 'street') {
