@@ -366,12 +366,7 @@
      "kind": "inside_walk",
      "seconds": 0.5,
      "cue": "Step back toward the door (hold S)",
-     "src": "6.11.2 Tight rooms; builder's first value 0.5 s"
-    },
-    {
-     "kind": "leave",
-     "cue": "Press E to leave by the street door",
-     "src": "6.11.2 Tight rooms; builder's first value"
+     "src": "6.11.2 Tight rooms; builder's first value 0.5 s. B-221 (B2f, 17 Dec): the drill ends here, in Mickey's office; its 'leave by the street door' goal went with the move from Laverack's, since at noon Sheila stands in reach at the counter and the use key offers her first (6.1.1, B-188), the door by the pick"
     }
    ],
    "done": "complete",
