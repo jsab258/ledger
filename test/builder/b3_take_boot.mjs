@@ -195,6 +195,10 @@ const overview = async (name) => {
   const mx = (Math.min(...xs) + Math.max(...xs)) / 2, mz = (Math.min(...zs) + Math.max(...zs)) / 2;
   await g.page.evaluate((v) => window.__ledgerReads.view(v), { eye: [mx, mz - 15, 10], look: [mx, mz, 0.5], fovDeg: 55 });
   await door.tick({ steps: 2 });
+  // taken twice, the second kept: a page's first capture under a fixed view shows the game's own camera (as B2's
+  // verifier found for keyframe sets, amended 16 Dec in test/oracles/B2/run.mjs)
+  await shot(name + '-over');
+  await door.tick({ steps: 2 });
   await shot(name + '-over');
   await g.page.evaluate(() => window.__ledgerReads.view(null));
   await door.tick({ steps: 2 });
