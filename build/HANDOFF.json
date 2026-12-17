@@ -1,154 +1,18 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "B3",
  "attempt": 2,
- "slice": 1,
- "run": "hb-20261217-0702-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-17T07:55+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "1.2.10 light form in the Driving yard (src/takecar.js, opening with 1.2.10): two parked cars on the hardstanding west of the cab's start (data/labs.json drive_yard.parked_cars, one open at 14.5,43 and one locked at 14.5,47 heading north). On foot within 1.6 m of a driver's door point, E enters the open one by the same timed getin move as the cab (120 logic steps, 2.0 s, data/labs.json drive_yard.getin.enter_steps, reused not copied); E held forces the locked one in 360 logic steps (6 s, no minigame); letting go abandons it. At the timed finish the game's one car record G.car takes the car's place and heading (keys true), the parked car is taken and hidden, and the study's Vehicle drives it. The force plays sounds.json door_forced (source.ledgerSound = door_forced, src/audio.js sfx 'force') and sets noiseP = noiseRadius(40 m, data/tune.json noise.reach_day_m.forced_door) at the force reach. Reset puts both cars back fresh.",
-  "GV-01 light form in the Driving yard (src/boot.js, opening with GV-01): the cab's boot at the tail (2.35 m behind the cab's centre, within 1.6 m) opens and shuts as a timed act in 90 logic steps each way (data/vehicles.json boot.open_real_s 1.5 s at 60 steps a second; data/labs.json drive_yard.boot.open_steps/shut_steps). It holds its one box (vehicles.json boot.item_slots 1, item_kinds_allowed box); one box stands on the hardstanding behind the cab (data/labs.json drive_yard.boot.box at 25.2,38.5); E takes the box, puts it in when open, takes it out, and shuts; with the box in hand the pick (Tab) offers Put or Shut. G.car.boot = {open, contents} rides on the saved car, an optional field in save version 5 with no bump (B-191 precedent; B-209); a save without it reads shut and empty. Shutting plays sounds.json car_boot (ledgerSound car_boot, sfx 'boot').",
-  "Wiring: src/player.js buildPrompts puts the yard prompts first on E and hides the cab 'Get in' prompt at the tail; src/main.js placeDriveStart calls initYardTake/initYardBoot and the driving-lab logic branch calls stepTakeCar(!!keys.KeyE) and stepBoot(); src/render/sync.js draws the yard's parked cars and the box; src/audio.js sfxParts gains 'force' (door_forced) and 'boot' (car_boot); data/labs.json drive_yard.take_car, parked_cars and boot carry every number with its src.",
-  "test/builder/b3_take_boot.mjs: 33 of 33 hold on seed 1990: (a) parked car entered in 120 logic steps and Frank at the wheel of it; (b) locked car forced in 360 logic steps, noiseP 20, door_forced heard by mix() within 6 steps; (c) boot opens in 90, box put in, saveText() carries car.boot, door restore keeps it, box taken out, pick shuts in 90 steps, car_boot heard by mix().",
-  "B3 oracles on the new build 1fdaea59c036, seed 1990: all seven pass (O1; O2 all 12 runs keys and pad; O3 logged grip; O4 gear dips heard; O5 same save at 30, 60 and 144 fps; O6 entries 120 and 120, exit 60; O7 sameTrack true). B2 oracles on the same build, seed 1990: O1 (both seeds, keys and pad), O2, O3, O7 pass (exit 0). Builder test 33 of 33 hold on both seeds 1990 and 20261207."
- ],
- "files_touched": [
-  "src/takecar.js",
-  "src/boot.js",
-  "src/player.js",
-  "src/main.js",
-  "src/audio.js",
-  "src/render/sync.js",
-  "data/labs.json",
-  "test/builder/b3_take_boot.mjs",
-  "build/DECISIONS.md",
-  "build/HANDOFF.json"
- ],
- "failing_oracles": [],
- "open_items": {
-  "not_designed": [
-   "Pulling a driver out of a car, the steering lock's extra 6 s and snap, and alarms (1.2.10 follow-up 10b; GV8): not built; the locked yard car has steering_lock false.",
-   "A body in the boot (GV-01 body_slot, 4 s, G17) and a stop with cause searching the boot: later steps (C11/C15).",
-   "A watcher's seven-slot record of the boot opened or shut in the town (G13, G17; COVERAGE-1 gives verb:put at C11 and verb:boot at C15): not here; a lab has no one to hold it (6.11.1).",
-   "Taking parked cars on the town's streets (the prototype's instant 'Break into' hotspot in src/game/cars.js, A27, is left as it was) and the envelope or spare coat in the boot."
-  ],
-  "cannots": [
-   {
-    "what": "The boot's opening 'seen like any act' by a watcher in the yard lab: no person is in a lab (6.11.1) and adding one would be a new person outside the brief.",
-    "workaround_tried": "Timed open and shut at the boot's own data length (vehicles.json boot.open_real_s 1.5 s, 90 logic steps) and kept the state in G.car.boot; the watcher record and stop search are COVERAGE-1's C11/C15."
-   },
-   {
-    "what": "An authored forcing clip and a boot lid that lifts: the game's car meshes have no boot lid part or force animation.",
-    "workaround_tried": "Timed hold-E for 6 s and played sounds.json door_forced at the force reach; the boot's open state is kept in G.car.boot and drawn as the box leaving the ground; clips are owed in owed_art."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "drive_yard.take_car.force_steps 360",
-    "source": "1.2.10 Standard: forced entry about 6 s (design pass 4, 1.2.3); 6 s at 60 logic steps a second (A1 fixed step)"
-   },
-   {
-    "row": "drive_yard.take_car.force_reach_m 40",
-    "source": "data/tune.json noise.reach_day_m.forced_door (prototype foot.js reachMetres.forced_door); data/sounds.json door_forced reach_key tune:sound.reach.door_forced"
-   },
-   {
-    "row": "drive_yard.take_car.door_within_m 1.6, door_side_m 0.9, door_forward_m 0.3",
-    "source": "builder's first value"
-   },
-   {
-    "row": "drive_yard.parked_cars (14.5,43) and (14.5,47), heading north",
-    "source": "builder's first value"
-   },
-   {
-    "row": "drive_yard.getin.enter_steps 120",
-    "source": "data/labs.json drive_yard.getin (1.2.3: 1.5 to 2.5 s door to seated), existing row reused"
-   },
-   {
-    "row": "drive_yard.boot.open_steps 90, shut_steps 90",
-    "source": "data/vehicles.json boot.open_real_s 1.5 s at 60 logic steps a second; builder's first value that shutting takes the same"
-   },
-   {
-    "row": "drive_yard.boot.within_m 1.6, back_m 2.35, box_within_m 1.5, box at 25.2,38.5",
-    "source": "builder's first value (back_m: the study car's tail 1.94 m behind its centre, src/qr/vehicle.js BODY.zRear, + 0.41 m)"
-   },
-   {
-    "row": "boot item_slots 1, item_kinds_allowed box",
-    "source": "data/vehicles.json boot"
-   }
-  ],
-  "proxies": [],
-  "player_moments": [
-   "In the yard a player on foot walks 5 to 10 m across blank asphalt to unmarked parked cars and a box; nothing names them until the prompt shows within 1.6 m of a door or the tail, or 1.5 m of the box.",
-   "Shutting the boot while still carrying the box needs the pick (Tab, ArrowDown, E): E alone puts the box back in; the merged prompt 'Put the box in the boot / Shut the boot' and 'Tab Pick which' is the only hint."
-  ]
- },
- "owed_art": [
-  {
-   "what": "boot lid open/shut pose or mesh for the cab (buildCab has no separate boot lid to lift)",
-   "why": "GV-01's boot opens and shuts in state and timing; the drawn car's lid stays shut"
-  },
-  {
-   "what": "a forcing clip (shoulder or kick on a car door) for 1.2.10",
-   "why": "the force is timed and heard at the force reach but no authored animation plays"
-  }
- ],
- "decision_lines": [
-  "B-207",
-  "B-208",
-  "B-209"
- ],
- "next_action": "Verify on the branch brought up to date: check 7 code homes now hold: src/takecar.js opens with 'Builds: 1.2.10' and src/boot.js with 'Builds: GV-01'; test/builder/b3_take_boot.mjs passes 33/33 on both seeds. This slice ran on build 1fdaea59c036: B3 O1-O7 on seed 1990 (all pass), B2 O1 on both seeds and B2 O2, O3, O7 on seed 1990 (pass); rerun the full B3 oracle both seeds with route P and all of B2's as the verifier does. B-209 records the optional G.car.boot field in save v5 with no bump (B-191 precedent); if the verifier reads the bump rule in its letter, accept or overturn as at B-191.",
- "minutes": 53,
+ "run": "hb-20261217-0743-verify",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-17T08:12+01:00",
+ "check": "6 the audits: decision line B-207 overturned. Taking a parked car in the Driving yard moves the cab: at the timed finish the game's one car record G.car (Mickey's cab) is put at the parked car's place and heading and the parked car is hidden, so the cab vanishes from where it stood and reappears 8.5 m away as the taken car, and the parked saloon is drawn as the cab. A thing moved with no act (law 2; heading 2 'Played, never set. No teleport and no pin'), and the player sees the wrong car.",
+ "seed": "1990 (not seed-dependent: src/takecar.js seatFrom)",
+ "game_time": "Driving yard, about 9 s after the yard opened (walk from the cab to the open parked car's door, E, 140 steps)",
  "faults": [],
- "working_note": {
-  "built": [
-   "1.2.10 light: src/takecar.js in the Driving yard: two parked cars (data/labs.json drive_yard.parked_cars, open at 14.5,43 and locked at 14.5,47); E at the door enters the open one in 120 steps (drive_yard.getin.enter_steps); E held forces the locked one in 360 steps (take_car.force_steps), plays door_forced and sets noiseP = noiseRadius(40 m); G.car takes the taken car's place and drives.",
-   "GV-01 light: src/boot.js: the cab's boot at the tail (data/labs.json drive_yard.boot: back 2.35 m, within 1.6 m) opens/shuts in 90 steps each way (vehicles.json boot.open_real_s 1.5 s); holds its one box (vehicles.json boot item_slots 1, kinds box); the box stands at 25.2,38.5; E takes/puts/takes out; pick offers Put/Shut; G.car.boot {open, contents} saves and loads in save v5 (no bump, B-209).",
-   "Hooks: player.js buildPrompts puts yard prompts first on E and hides the cab 'Get in' prompt at the tail; main.js placeDriveStart calls initYardTake/initYardBoot and logic calls stepTakeCar/stepBoot; sync.js draws yardCars and yardBox; audio.js sfx 'force' (door_forced) and 'boot' (car_boot).",
-   "Decision lines B-207, B-208, B-209 appended to build/DECISIONS.md; data validator, determinism and numbers lints and dead rules clean."
-  ],
-  "next": [
-   "Verifier: run the full B3 oracle both seeds and route P, and B2's oracles; the change touches the driving-lab logic branch, buildPrompts, sfxParts and sync.js only.",
-   "If faster: O5 save text holds car.boot {open:false,contents:[]} inside G.car; it is identical across fps runs as the rest of G.car.",
-   "Owed art: boot lid open/shut mesh and a forcing clip (listed in owed_art)."
-  ],
-  "files": [
-   "src/takecar.js: 1.2.10 light form (parked cars, timed enter, held-E force, door_forced sound and noiseP).",
-   "src/boot.js: GV-01 light form (timed boot open/shut, one box, G.car.boot state, car_boot sound).",
-   "data/labs.json: drive_yard.take_car, parked_cars, boot (every number with src).",
-   "src/player.js: buildPrompts adds takeCarPrompts/bootPrompts first; hides cab get-in prompt at the boot.",
-   "src/main.js: imports and calls initYardTake/initYardBoot in placeDriveStart; stepTakeCar/stepBoot in the lab logic branch.",
-   "src/audio.js: sfxParts 'force' (ledger door_forced) and 'boot' (ledger car_boot).",
-   "src/render/sync.js: draws G.lab.yardCars and G.lab.yardBox in the yard.",
-   "test/builder/b3_take_boot.mjs: the builder test; 33 of 33 hold seed 1990."
-  ],
-  "tests_ran": [
-   {
-    "test": "node test/builder/b3_take_boot.mjs /home/claude/dist-b3a2 1990 and 20261207",
-    "result": "pass both seeds: 33 of 33 hold (enter 120 steps; force 360 steps, noiseP 20, door_forced heard; boot open 90, box across saveText and restore, pick shut 90, car_boot heard)"
-   },
-   {
-    "test": "B3 oracle --seed 1990 --only O1,O2,O6,O7 on build 1fdaea59c036",
-    "result": "pass exit 0: O1, O2 12/12 runs keys+pad, O6 entries 120/120 exit 60, O7 sameTrack true"
-   },
-   {
-    "test": "B3 oracle --seed 1990 --only O3,O4,O5 on build 1fdaea59c036",
-    "result": "pass exit 0: O3 rows 243 bad 0; O4 own and drill runs heard; O5 same save at 30, 60, 144 fps"
-   },
-   {
-    "test": "B2 oracle --seed 1990 --only O2,O3,O7 (and O1 both seeds) on build 1fdaea59c036",
-    "result": "pass exit 0: O1 four runs, O2 save SHA-256 same at 30/60/144 fps, O3 frames counter, O7 study files as the study's"
-   },
-   {
-    "test": "B2 oracle --seed 1990 --only O1 (both seeds) on build 1fdaea59c036",
-    "result": "pass: O1 all four runs (two seeds, keys and pad), faults 0, page errors 0"
-   },
-   {
-    "test": "python3 harness/data_validator.py --data data; determinism_lint; numbers; dead_rules",
-    "result": "0 failures in 292 files (0 of 9809 without src); 0 in 122 files; 0 over record in 0 of 118; dead rules 0"
-   }
-  ]
- }
+ "console_errors": [],
+ "invariant": "law 2 (every thing moves only by an act someone could have seen); heading 2 build rule 'no teleport and no pin for anyone'",
+ "last_screen": "Driving yard, Reset [R] / pad X. Prompt: E Get out. State before E: Frank on foot at 15.72, 43.21, the cab at 23, 42 heading 0, parked cars yard_parked_open at 14.5, 43 and yard_parked_locked at 14.5, 47. After 140 steps: Frank at the wheel at 14.5, 43; G.car at 14.5, 43; yard_parked_open taken and hidden; no car left at 23, 42. Screenshot, left: at the open parked car's door, the prompt Get in the parked car; right: 140 steps after E, the cab, plate E412 TKL and Mickey's Cars roof sign, standing where the saloon stood, Frank's head above its roof line.",
+ "screenshot": "build/diag/B3-attempt2-taken-car.jpg",
+ "failing_oracles": [],
+ "next_action": "Third and last attempt, from build/RECOVERY/B3.md on stage-1-build. Keep everything attempt 2 proved (B3 O1 to O7 pass twice on both seeds with the same record, the pad route passes, the lints are clean, B-199 to B-206, B-208 and B-209 accepted) and mend 1.2.10's light form: the taken car is driven as itself, its own record and its own drawn body (model and colour from data/labs.json drive_yard.parked_cars), while the cab stays exactly where Frank left it, drawn there; Frank seated in the taken car's own driving seat, his head inside its roof. Getting back out leaves the taken car where it stopped. Reset puts every car back at its start. The branch's game files were restored to stage-1-build's by one commit; attempt 2's tree is at ad447eeed for reuse file by file."
 }
