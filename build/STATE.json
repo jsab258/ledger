@@ -5147,6 +5147,26 @@
    },
    "session_ms": "not reported",
    "note": "Review 14 at 2,916.2 builder minutes: C5b's street by H on 1990, A6's core by R on 20261207 with Save and quit and Continue, B1's Camera re-centre drill by R on 1990; 20 keyframes judged (keyframe_rubric.py check: 0 problems, 9 rubric fails); five code pieces (four real, src/audio.js thin). Three findings: C5b, B3, B1. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1605-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T16:04+01:00",
+   "end": "2026-12-17T16:57+01:00",
+   "minutes": 53,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 160,
+     "cache_read": 20311201,
+     "cache_write": 107969,
+     "output": 48266
+    },
+    "note": "this role's share: the session's token_split.py --self less the first role's"
+   },
+   "session_ms": "not reported",
+   "note": "Opening B2f: mark checked (first, Opus, share 0); oracles O1 to O13 written from the B2f block and its Finish, reading the frozen AI playtester's machine run and five own plays; own plays calibrated on both seeds (head red, branch pass: O4b, O5b, O7, O8b, O13); the playtester --quick on the head, seed 1990, both labs (O1 to O5 and O8 to O11 red; O6 and O12 not seen in the quick run). The full and second-seed runs and the branch's playtester runs are owed (in_hand). Pictures: none judged. Second role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5979,8 +5999,12 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "B3 green at 0356dafa6 (17 Dec 15:35, hb-20261217-1447-verify). The next step, B3b, has no oracles and no opening job; its opening was not started here, with 33 minutes of the lease left and an opening's calibration needing more. Nothing in hand."
+  "step": "B2f",
+  "job": "opening",
+  "by": "hb-20261217-1605-verify",
+  "at": "2026-12-17T16:57+01:00",
+  "commit": "stage-1-build 61f499df2 plus test/oracles/B2f (this session's commit); branch stage-1-wip/B2f 1e15a432c",
+  "note": "B2f opening in hand. Oracles written in test/oracles/B2f (README, b2flib.mjs, run.mjs, checks/, and pt/, a frozen copy of the AI playtester from lane-2026-11): O1 to O13 from the Finish line, read from the playtester's machine run on both labs plus the oracle's own plays (O4b, O5b, O7, O8b, O13). Calibrated: own plays on both seeds, red on the head and passing on the branch; the playtester --quick on the head, seed 1990, both labs: O1, O2, O3, O4, O5, O8, O9, O10, O11 red. Owed before 'B2f tests red': the full driving runs on the head for O6 (camera in a solid) and O12 (the crash line), not seen in the quick run (keep each as a regression guard, marked so, if the full runs do not show it); the playtester on seed 20261207; the playtester's runs on the branch, both labs, to see each pass. Then commit 'B2f tests red' and set B2f red, attempt 1, slices 0, slices_left 4. Note for the check: the branch changes test/drivers/lab-driving/drive-lib.mjs, a frozen driver (the read-only guard will name it)."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",

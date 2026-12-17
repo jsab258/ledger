@@ -1,0 +1,17 @@
+# B2f's own list for the frozen playtester (pt/), the Driving yard. One check a line: a verb, its words, then " -- " and why.
+# The owner's list (pt/checks/drive.txt) without the lines on words naming keys and buttons, dots and dashes (B3b's,
+# "Not in this step"), with one line added for the crash line about people out of sight (B2f Finish).
+ground cab 0.15 -- B2f Finish: the cab's wheels within 0.15 m of the drawn ground on every slope and rise of the yard
+ground frank 0.15 -- B2f Finish: Frank's feet on the drawn ground, in the yard too
+drive-at slope -- B2f Finish: every slope of the yard
+drive-at rise -- B2f Finish: every rise of the yard
+camera-stick cab-rest 2 -- B2f Finish: the right stick turns the camera round the cab
+camera-stick cab-driving 4 full -- B2f Finish: all the way round the cab
+camera-mouse cab-driving -- B2f Finish: the mouse turns the camera round the cab too
+get-out pad flat -- B2f Finish: getting out by pad on flat ground
+get-out keyboard flat -- B2f Finish: getting out by keys on flat ground
+get-out pad slope -- B2f Finish: by pad on a slope
+get-out keyboard slope -- B2f Finish: by keys on a slope
+get-out pad wall -- B2f Finish: by pad against a wall
+get-out keyboard wall -- B2f Finish: by keys against a wall
+never-say always /\bis (?:clipped|knocked down) by the cab\b/ -- B2f Finish: no crash line about people out of sight in the yard (the yard has no people; src/talk_lines.js AT_ONCE.knocked)
