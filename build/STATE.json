@@ -964,9 +964,9 @@
    "mark": "first, Opus",
    "status": "building",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 173.1,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 236.2,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -5475,6 +5475,56 @@
     }
    ],
    "note": "Slice 3 of attempt 1. Builder returned paused. O8 mended by the ruling on B-220 (B-221): doors into ground-floor rooms of plots kit.interiors leaves out are locked for stage 1 (53 doors on 39 plots, read from the kit row in src/game/mapwalk.js; Mickey's doors unchanged), answering 'locked'; the Tight rooms drill moved to Mickey's door. Quick walking run, seed 1990: O8, O8b, O13 pass; O10 red (two 7.0 m camera jumps after the drill Reset in the playtester's done-badly scripts). B1 O1 and O2 pass. Not run: O1 afresh, the whole playtester on either seed, A4 O2 (over its 500 s limit). Read-only guard: the builder's slice clean; the three it names on the branch are the second account's, as before. Commit guard clean. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2345-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T23:45+01:00",
+   "end": "2026-12-18T00:51+01:00",
+   "minutes": 66,
+   "status": "paused",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T22:14+01:00",
+   "checkpoint": "0f9bfda68",
+   "builder_tokens": 224425,
+   "builder_ms": 3785977,
+   "builder_tokens_split": {
+    "fresh_input": 239,
+    "cache_read": 17656214,
+    "cache_write": 199159,
+    "output": 89084
+   },
+   "session_tokens": {
+    "fresh_input": 25,
+    "cache_read": 2021753,
+    "cache_write": 155151,
+    "output": 6858
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first three roles'",
+   "session_ms": "not reported",
+   "guard_faults": [
+    {
+     "path": "build/HANDOFF-PC2.md",
+     "reason": "outside the builder's own paths",
+     "by": "the second account's work, before slice 1",
+     "restored": false
+    },
+    {
+     "path": "data/tune.json",
+     "reason": "imported by harness/ or test/oracles/",
+     "by": "the second account's commit 86aa02018, before slice 1",
+     "restored": false
+    },
+    {
+     "path": "test/drivers/lab-driving/drive-lib.mjs",
+     "reason": "a frozen driver",
+     "by": "the second account's commit 5b1f71484, kept at B-216",
+     "restored": false
+    }
+   ],
+   "note": "Slice 4, the attempt's last; slices out, so the step goes to the verifier as it stands. Builder returned paused. O10 mended (B-222, B-223): a drill Reset that leaves Frank in the same space swings the camera behind him by the re-centre ease instead of cutting, and the on-foot camera is drawn in before a building; probe worst step 1.2 m (was 5.3 to 9.7). Whole walking run, seed 1990 (before B-223): O8, O8b, O13 pass; O10 one trip at the indoor Doors Reset, then mended; O11 red: Frank's drawn feet 0.50 m under the back-yard ground at the wall behind 6 Quay Street (x 106, y 20), 4 trips, not mended. Quick walking run, seed 20261207, final build 7f6ef36b8594: O10 passes. Not run: the driving playtester (O1 not rerun since slice 2), A4 O2, B1 O3, the whole walking run on the final build. Read-only guard: the builder's slice clean; the three it names are the second account's, as before. Commit guard clean. Fourth role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
