@@ -12,7 +12,18 @@
 // Pictures (SHOTS=dir): before and after getting into each parked car, each with an overview of the cab and both
 // parked cars from a fixed eye above (the harness view), for the builder's own look.
 import { openGame, SEEDS } from '../oracles/A1/lib.mjs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+// the stepped clock's draw gap, read from the game's data (pictures only)
+const TUNE = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'tune.json'), 'utf8'));
+const DRAW_GAP_MS = (function find(o) {
+  if (!o || typeof o !== 'object') return null;
+  if (o.key === 'tech.stepped_clock_draw_gap_ms') return o.value;
+  for (const v of Object.values(o)) { const r = find(v); if (r != null) return r; }
+  return null;
+})(TUNE) || 250;
 
 const dist = process.argv[2];
 const seed = Number(process.argv[3] || SEEDS[0]);
@@ -195,10 +206,10 @@ const overview = async (name) => {
   const mx = (Math.min(...xs) + Math.max(...xs)) / 2, mz = (Math.min(...zs) + Math.max(...zs)) / 2;
   await g.page.evaluate((v) => window.__ledgerReads.view(v), { eye: [mx, mz - 15, 10], look: [mx, mz, 0.5], fovDeg: 55 });
   await door.tick({ steps: 2 });
-  // taken twice, the second kept: a page's first capture under a fixed view shows the game's own camera (as B2's
-  // verifier found for keyframe sets, amended 16 Dec in test/oracles/B2/run.mjs)
-  await shot(name + '-over');
-  await door.tick({ steps: 2 });
+  // On the stepped clock a frame is drawn at most once a draw gap after the last (tech.stepped_clock_draw_gap_ms),
+  // so a capture straight after the view is set can show the last frame drawn by the game's own camera (slice 3:
+  // the open car's first overview did, even taken twice). Wait out two gaps in real time so the fixed view is drawn.
+  await sleep(2 * DRAW_GAP_MS);
   await shot(name + '-over');
   await g.page.evaluate(() => window.__ledgerReads.view(null));
   await door.tick({ steps: 2 });
