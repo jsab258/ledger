@@ -1132,9 +1132,9 @@ function clearStart(t) {
       }
     }
 }
-function placeLabStart(drill, again = false) {
-  // B2f (O10, B-222): where he stood before a Reset, so a Reset that hardly moves him need not cut the camera
-  const was = { x: G.tom.x, z: G.tom.z, space: G.tom.space, inCar: G.tom.inCar };
+function placeLabStart(drill, was = null) {
+  // B2f (O10, B-222): was, for a Reset, is where he stood before it (read before newWeek renews him), so a Reset that
+  // hardly moves him need not cut the camera
   G.story.phase = 'play';
   G.t = drill.start.hour * 60;
   clock().set(tickOfMinute(G.t));
@@ -1157,7 +1157,7 @@ function placeLabStart(drill, again = false) {
   // does not cut the camera round him (a cut moved it 5.8 to 7.0 m in one step while he hardly moved): it swings
   // onto the start's heading by the re-centre's own ease (PC2 fix 10) while it eases in to the start's arm. A fresh
   // start, a Reset from indoors or from the wheel, or one carrying him further than the arm, cuts as before.
-  const swing = again && was.space === 'street' && sp === 'street' && !was.inCar && Math.hypot(t.x - was.x, t.z - was.z) <= cam.dist;
+  const swing = !!was && was.space === 'street' && sp === 'street' && !was.inCar && Math.hypot(t.x - was.x, t.z - was.z) <= cam.dist;
   if (swing) cam.recentre = true;
   else {
     cam.recentre = false;
@@ -1198,12 +1198,13 @@ function startLabDrill(id) {
 function resetLabDrill() {
   if (!lab || !lab.drill) return false;
   const drill = lab.drill;
+  const was = { x: G.tom.x, z: G.tom.z, space: G.tom.space, inCar: G.tom.inCar }; // B2f (B-222): before newWeek renews him
   newWeek();
   gameLoaded();
   clearTraffic();
   // B2 (B-197): the Driving yard's Reset is its own start, the cab back at the yard's start with Frank at the wheel
   if (lab.drive) placeDriveStart(drill);
-  else placeLabStart(drill, true);
+  else placeLabStart(drill, was);
   return true;
 }
 // B2 (6.11.1; 1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the Driving yard opens on the cab, Frank at the wheel, on open

@@ -1224,6 +1224,22 @@ export function stepCamera(dt) {
   // the one-shot: the easing never leaves it inside something that has come up behind (a following car, a post passed
   // on a bend): it goes at once to the clear place the arm found
   const insideNow = () => (mapRoom ? false : cameraBlocked(cam.px, cam.pz, 0));
+  if (!room && !mapRoom && !t.inCar && insideNow()) {
+    // B2f (O10, B-222): on foot, an ease that cut across a building's corner (the swing round him at Mickey's door
+    // after a Reset) is first drawn in toward him along its own line, the arm's own sample step at a time, to the
+    // first clear place, so it slides along the wall; the cut to the arm's end below moved it 4.2 m in one step
+    const ox = cam.px - tx,
+      oz = cam.pz - tz,
+      len = Math.hypot(ox, oz);
+    for (let s = len - N_S_0P35; s >= N_MAX_ARG_0_0P9; s -= N_S_0P35) {
+      if (!cameraBlocked(tx + (ox * s) / len, tz + (oz * s) / len, 0)) {
+        cam.px = tx + (ox * s) / len;
+        cam.pz = tz + (oz * s) / len;
+        camera.position.set(cam.px, cam.py, camZ(cam.pz));
+        break;
+      }
+    }
+  }
   if (!room && !mapRoom && insideNow()) {
     cam.px = px;
     cam.py = py;
