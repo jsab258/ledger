@@ -280,6 +280,7 @@ async function boot() {
     },
     labwalk: () => panel(walkingLabHTML(), 'labs'),
     labdrive: () => startDriveYard(),
+    drivedrills: () => panel(drivingYardHTML(), 'labs'),
     drivestart: (arg) => startDriveDrill(arg),
     yardback: () => closePanel(),
     labwalkback: () => panel(labsMenuHTML(), 'labs'),

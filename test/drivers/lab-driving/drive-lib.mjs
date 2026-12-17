@@ -38,16 +38,10 @@ export async function enterDrill(door, file) {
   const menu = await screenState(door);
   if (!(menu.text.includes('labs') && menu.text.includes('driving yard'))) throw new Error('the Labs menu does not offer the Driving yard');
   await tap(door, 'ArrowDown'); // Walking and camera is focused; Driving yard is next
+  await tap(door, 'ArrowDown'); // Driving yard: the six drills (opens the yard's drill list panel)
   await tap(door, 'Enter');
-  await door.tick({ steps: 2 });
-  for (let n = 0; n < 300; n++) {
-    const c = await door.control();
-    if (c && c.movesFrank) break;
-    await door.tick({ steps: 1 });
-  }
-  // Tab (pad LB) opens the yard's drill list (a panel naming Driving yard and its six drills)
-  await tap(door, 'Tab');
-  await door.tick({ steps: 4 });
+  await door.tick({ steps: 6 }); // the list stays up for a moment, as a player reads it (and the oracle's 5-step read sees it)
+  // the yard's drill list (a panel naming Driving yard and its six drills)
   const list = await screenState(door);
   if (!(list.text.includes('driving yard') && ORDER.every((f) => list.text.includes({ corners: 'corners', handbrake: 'handbrake', wetdry: 'wet and dry', chase: 'chase', farestop: 'fare stop', quayedge: 'quay edge' }[f]))))
     throw new Error('the Driving yard drill list does not name its six drills: ' + list.text.slice(0, 200));

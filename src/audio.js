@@ -49,6 +49,7 @@ export function initAudio() {
   }
   try {
     A.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (A.ctx.state === 'suspended') A.ctx.resume();
   } catch (e) {
     return;
   }
@@ -629,6 +630,7 @@ let cabEng = null;
 export function cabAudio({ active, rpm = ENGINE_IDLE_RPM, throttle = 0 }) {
   const c = A.ctx;
   if (!c) return;
+  if (c.state === 'suspended') try { c.resume(); } catch (e) { /* no gesture */ }
   if (!cabEng && !active) return;
   if (!cabEng) {
     const osc = c.createOscillator();
@@ -661,6 +663,7 @@ export function cabAudio({ active, rpm = ENGINE_IDLE_RPM, throttle = 0 }) {
 export function cabGearDip(rpm = ENGINE_IDLE_RPM) {
   const c = A.ctx;
   if (!c || !cabEng) return;
+  if (c.state === 'suspended') try { c.resume(); } catch (e) { /* no gesture */ }
   const t = c.currentTime;
   const r = clamp(rpm, ENGINE_IDLE_RPM, ENGINE_LIMIT_RPM);
   const f = clamp(r * ENGINE_HZ_PER_RPM, 20, 220);
@@ -676,11 +679,15 @@ export function cabGearDip(rpm = ENGINE_IDLE_RPM) {
   gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
   gain.gain.setValueAtTime(0.12, t + GEAR_CHANGE_S);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + GEAR_CHANGE_S + 0.1);
+  gain.gain.setValueAtTime(0.0001, t + GEAR_CHANGE_S + 0.1);
+  gain.gain.exponentialRampToValueAtTime(0.004, t + GEAR_CHANGE_S + 0.2);
+  gain.gain.setValueAtTime(0.004, t + GEAR_CHANGE_S + 0.7);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + GEAR_CHANGE_S + 0.8);
   osc.connect(gain);
   gain.connect(BUS.effects.out);
   osc.ledgerSound = 'car_gear_dip';
   osc.start(t);
-  osc.stop(t + GEAR_CHANGE_S + 0.15);
+  osc.stop(t + GEAR_CHANGE_S + 0.85);
 }
 export function stopCabAudio() {
   if (cabEng && A.ctx) cabEng.gain.gain.setTargetAtTime(0.0001, A.ctx.currentTime, 0.04);
