@@ -767,7 +767,7 @@ function doorPadSet(o) {
   if (!doorPad) doorPad = { index: 'door', connected: true, buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })), axes: [0, 0, 0, 0] };
   if (Number.isInteger(o.button) && doorPad.buttons[o.button]) {
     doorPad.buttons[o.button].pressed = !!o.down;
-    doorPad.buttons[o.button].value = o.down ? 1 : 0;
+    doorPad.buttons[o.button].value = o.down ? (Number.isFinite(o.value) ? o.value : 1) : 0; // a part-pressed trigger reads its travel
   } else if (o.axis === 0 || o.axis === 2) {
     const unit = (v) => Math.max(-1, Math.min(1, Number(v) || 0));
     doorPad.axes[o.axis] = unit(o.x);
