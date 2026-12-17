@@ -360,6 +360,23 @@ export function syncActors(dt, camera) {
       S.yardCab.rotation.y = Math.PI / 2 - c.ang;
     }
   } else if (S.yardCab) S.yardCab.visible = false;
+  // B3 (6.11.3 Chase drill): the chasing car behind the cab, drawn from G.lab.chase (a plain police-coloured saloon)
+  {
+    const ch = labDrive && G.lab && G.lab.chase ? G.lab.chase : null;
+    if (ch) {
+      if (!S.yardChase) {
+        S.yardChase = buildCar('saloon', '#e2e5e8', { driver: true });
+        if (mapTown.root) { mapTown.root.add(S.yardChase.g); S.yardChaseUnder = 'root'; }
+        else if (S.scene) { S.scene.add(S.yardChase.g); S.yardChaseUnder = 'scene'; }
+      }
+      if (S.yardChase) {
+        S.yardChase.g.visible = !room;
+        if (S.yardChaseUnder === 'root') S.yardChase.g.position.set(ch.x, 0, -ch.z);
+        else S.yardChase.g.position.set(ch.x, 0, -ch.z - OLD.z);
+        S.yardChase.g.rotation.y = Math.PI - ch.ang;
+      }
+    } else if (S.yardChase) S.yardChase.g.visible = false;
+  }
   const kev = G.people.kevin,
     ter = G.people.terry,
     h = hour();

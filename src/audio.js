@@ -8,6 +8,7 @@ import { VOLUMES, volumeShare } from './ax_options.js';
 import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
 import { LAB, footstepName, doorSoundId } from './labs.js';
+import SOUNDS_DATA from '../data/sounds.json' with { type: 'json' };
 
 const A = { ctx: null, room: null };
 // AX-04: the buses. Every sound goes out through exactly one of four (voices, effects, the street, music), dry by
@@ -600,4 +601,87 @@ export function audioStep(dt) {
         tone('sine', f * 1.5, 0, 1.8, 0.03, { bus: mus, wet: 0.9, at: rnd(0.4, 0.9) });
     }
   }
+}
+
+// ---------- the cab's engine and its gear change (5.5.5; SND-08, SND-09; data/sounds.json car_engine, car_gear_dip) ----------
+// The engine note is a live sawtooth at the four-cylinder firing rate rpm / 30 (28 Hz idle to 208 Hz at the limit),
+// low-passed, carrying source.ledgerSound = car_engine (so the mix hears the engine's own row). Each gear change
+// asks the change's own sound, car_gear_dip, a short voiced dip on the engine's note for its sounds.json length.
+const findSound = (id) => {
+  const walk = (o) => {
+    if (!o || typeof o !== 'object') return null;
+    if (o.id === id) return o;
+    for (const k in o) {
+      const r = walk(o[k]);
+      if (r) return r;
+    }
+    return null;
+  };
+  return walk(SOUNDS_DATA);
+};
+const ENGINE_ROW = findSound('car_engine');
+const GEAR_ROW = findSound('car_gear_dip');
+const ENGINE_IDLE_RPM = ENGINE_ROW.rules.idle_rpm;
+const ENGINE_LIMIT_RPM = ENGINE_ROW.rules.limit_rpm;
+const GEAR_CHANGE_S = GEAR_ROW.rules.change_s || GEAR_ROW.recipe.length_s;
+const ENGINE_HZ_PER_RPM = ENGINE_ROW.rules.idle_hz / ENGINE_ROW.rules.idle_rpm;
+let cabEng = null;
+export function cabAudio({ active, rpm = ENGINE_IDLE_RPM, throttle = 0 }) {
+  const c = A.ctx;
+  if (!c) return;
+  if (!cabEng && !active) return;
+  if (!cabEng) {
+    const osc = c.createOscillator();
+    osc.type = 'sawtooth';
+    const filt = c.createBiquadFilter();
+    filt.type = 'lowpass';
+    filt.Q.value = 1;
+    const gain = c.createGain();
+    gain.gain.value = 0.0001;
+    osc.connect(filt);
+    filt.connect(gain);
+    gain.connect(BUS.effects.out);
+    osc.ledgerSound = 'car_engine';
+    osc.start();
+    cabEng = { osc, filt, gain };
+  }
+  const t = c.currentTime;
+  if (!active) {
+    cabEng.gain.gain.setTargetAtTime(0.0001, t, 0.04);
+    return;
+  }
+  const r = clamp(rpm, ENGINE_IDLE_RPM, ENGINE_LIMIT_RPM);
+  const f = clamp(r * ENGINE_HZ_PER_RPM, 20, 220);
+  cabEng.osc.frequency.setTargetAtTime(f, t, 0.03);
+  cabEng.filt.frequency.setTargetAtTime(600 + 2 * f, t, 0.03);
+  const g = 0.06 + 0.1 * clamp(throttle || 0, 0, 1);
+  cabEng.gain.gain.setTargetAtTime(g, t, 0.03);
+}
+// A gear change heard on the engine's own note as car_gear_dip (SND-09: a quick lift and drop, 0.45 s in all, no gap)
+export function cabGearDip(rpm = ENGINE_IDLE_RPM) {
+  const c = A.ctx;
+  if (!c || !cabEng) return;
+  const t = c.currentTime;
+  const r = clamp(rpm, ENGINE_IDLE_RPM, ENGINE_LIMIT_RPM);
+  const f = clamp(r * ENGINE_HZ_PER_RPM, 20, 220);
+  const curve = GEAR_ROW.recipe.layers.find((l) => l.target === 'engine_rpm_multiplier');
+  const osc = c.createOscillator();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(f, t);
+  if (curve && Array.isArray(curve.curve)) {
+    for (const [at, mult] of curve.curve) osc.frequency.linearRampToValueAtTime(clamp(f * mult, 20, 220), t + at);
+  }
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+  gain.gain.setValueAtTime(0.12, t + GEAR_CHANGE_S);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + GEAR_CHANGE_S + 0.1);
+  osc.connect(gain);
+  gain.connect(BUS.effects.out);
+  osc.ledgerSound = 'car_gear_dip';
+  osc.start(t);
+  osc.stop(t + GEAR_CHANGE_S + 0.15);
+}
+export function stopCabAudio() {
+  if (cabEng && A.ctx) cabEng.gain.gain.setTargetAtTime(0.0001, A.ctx.currentTime, 0.04);
 }

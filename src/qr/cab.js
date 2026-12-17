@@ -11,12 +11,48 @@ import { LAB_SOLIDS, LAB_POSTS } from '../game/mapwalk.js';
 import { Vehicle } from './vehicle.js';
 import { defaultParams } from './params.js';
 import { boxBox, boxCircle, resolve, M, HIT, CarProxy } from './collide.js';
-import { weatherNow } from './world.js';
-import { clamp, approach } from './util.js';
+import { weatherNow, env } from './world.js';
+import { clamp, approach, MPH } from './util.js';
+import LABS from '../../data/labs.json' with { type: 'json' };
+import SOUNDS from '../../data/sounds.json' with { type: 'json' };
+import { cabAudio, cabGearDip } from '../audio.js';
 
 const DRIVING = RULES.driving;
 export const STEP = 1 / 120;
 const P = defaultParams();
+// B3 (6.11.3; light-weather.json weather.wet_road): the tyre model's wet-road grip factor follows the one wetness
+// value: grip = 1 - 0.31 x wetness. The study's Vehicle reads p.wetGrip (its wet branch) and p.heavyGrip on every
+// substep; these getters answer from the wetness world.js read this step, so the model and the drive log read one value.
+const GRIP_PER_WETNESS = LABS.drive_yard.grip_per_wetness;
+const wetGripNow = () => 1 - GRIP_PER_WETNESS * (env.wetness || 0);
+Object.defineProperty(P, 'wetGrip', { get: wetGripNow, configurable: true });
+Object.defineProperty(P, 'heavyGrip', { get: wetGripNow, configurable: true });
+const findSound = (id) => {
+  const walk = (o) => {
+    if (!o || typeof o !== 'object') return null;
+    if (o.id === id) return o;
+    for (const k in o) {
+      const r = walk(o[k]);
+      if (r) return r;
+    }
+    return null;
+  };
+  return walk(SOUNDS);
+};
+const ROCK_LAYER = findSound('car_gear_dip').recipe.layers.find((l) => l.target === 'car_body_pitch_deg');
+const ROCK_CURVE = ROCK_LAYER.curve;
+const ROCK_END = ROCK_CURVE[ROCK_CURVE.length - 1][0];
+const STEP_S = 1 / 60;
+const curveAt = (c, t) => {
+  if (t <= c[0][0]) return c[0][1];
+  for (let i = 1; i < c.length; i++) {
+    if (t <= c[i][0]) {
+      const [t0, v0] = c[i - 1], [t1, v1] = c[i];
+      return v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+    }
+  }
+  return c[c.length - 1][1];
+};
 const REST = { wall: 0.14, post: 0.08, car: 0.12 },
   FRIC = { wall: 0.42, post: 0.45, car: 0.45 };
 const SOLID = BLD.concat(WALLS).map((b) => ({ cx: (b.x0 + b.x1) / 2, cz: (b.z0 + b.z1) / 2, hx: (b.x1 - b.x0) / 2, hz: (b.z1 - b.z0) / 2, x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1 }));
@@ -54,6 +90,8 @@ export function seat(c) {
   CAB.touch = 9;
   CAB.crushV = 0;
   CAB.live = true;
+  prevGearSel = v.gearSel;
+  rockT = -1;
 }
 // The game's car from the study's: where the middle of the wheelbase is, the heading, the speed along the car.
 export function read(c) {
@@ -279,5 +317,58 @@ export function cabRestore(s) {
   v.auto = true;
   v.assists = 1;
   CAB.proxy = CAB.proxy || new CarProxy(v);
+  prevGearSel = v.gearSel;
+  rockT = -1;
   return true;
+}
+
+// ---------- B3: the drive log (LEDGER.driveLog(from); 6.11.3, B3 README) ----------
+// One row a logic step while Frank is at the wheel, kept from launch; Reset does not clear it.
+const DRIVE_LOG = [];
+let prevGearSel = 1,
+  rockT = -1,
+  logicStepNo = 0;
+export function setLogicStep(n) {
+  logicStepNo = n;
+}
+export function clearDriveLog() {
+  DRIVE_LOG.length = 0;
+  prevGearSel = CAB.veh.gearSel;
+  rockT = -1;
+}
+export function driveLog(from = 0) {
+  const f = Math.max(0, Math.floor(from) || 0);
+  return DRIVE_LOG.slice(f);
+}
+export function gripNow() {
+  return wetGripNow();
+}
+// called once a logic step while Frank sits at the wheel (drive.js stepCar)
+export function noteDriveStep() {
+  const v = CAB.veh,
+    g = v.gearSel,
+    change = prevGearSel >= 1 && g >= 1 && g !== prevGearSel;
+  prevGearSel = g;
+  if (change) rockT = 0;
+  else if (rockT >= 0) {
+    rockT += STEP_S;
+    if (rockT > ROCK_END) rockT = -1;
+  }
+  const rock = rockT >= 0 ? curveAt(ROCK_CURVE, rockT) : 0;
+  const wetness = G.weather && Number.isFinite(G.weather.wet) ? G.weather.wet : 0;
+  DRIVE_LOG.push({
+    step: logicStepNo,
+    drill: G.lab && G.lab.drive && G.lab.drill ? G.lab.drill.id : null,
+    wetness,
+    grip: wetGripNow(),
+    gear: g,
+    mph: Math.abs(v.speed) * MPH,
+    change: !!change,
+    rock,
+  });
+  if (change) cabGearDip(v.rpm);
+  cabAudio({ active: true, rpm: v.rpm, throttle: v.ctl ? v.ctl.throttle : 0 });
+}
+export function stopCabSound() {
+  cabAudio({ active: false });
 }

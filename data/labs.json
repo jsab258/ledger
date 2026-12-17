@@ -39,22 +39,86 @@
   "title": "Pad button check",
   "hint": "Press each button on the pad: its glyph lights. With a DualSense in Chrome or Edge this shows the browser reports the standard layout.",
   "buttons": [
-   { "index": 0, "glyph": "✕", "name": "Cross" },
-   { "index": 1, "glyph": "○", "name": "Circle" },
-   { "index": 2, "glyph": "□", "name": "Square" },
-   { "index": 3, "glyph": "△", "name": "Triangle" },
-   { "index": 4, "glyph": "L1", "name": "L1" },
-   { "index": 5, "glyph": "R1", "name": "R1" },
-   { "index": 6, "glyph": "L2", "name": "L2" },
-   { "index": 7, "glyph": "R2", "name": "R2" },
-   { "index": 8, "glyph": "CREATE", "name": "Create" },
-   { "index": 9, "glyph": "OPTIONS", "name": "Options" },
-   { "index": 10, "glyph": "L3", "name": "L3" },
-   { "index": 11, "glyph": "R3", "name": "R3" },
-   { "index": 12, "glyph": "▲", "name": "D-pad up" },
-   { "index": 13, "glyph": "▼", "name": "D-pad down" },
-   { "index": 14, "glyph": "◀", "name": "D-pad left" },
-   { "index": 15, "glyph": "▶", "name": "D-pad right" }
+   {
+    "index": 0,
+    "glyph": "✕",
+    "name": "Cross"
+   },
+   {
+    "index": 1,
+    "glyph": "○",
+    "name": "Circle"
+   },
+   {
+    "index": 2,
+    "glyph": "□",
+    "name": "Square"
+   },
+   {
+    "index": 3,
+    "glyph": "△",
+    "name": "Triangle"
+   },
+   {
+    "index": 4,
+    "glyph": "L1",
+    "name": "L1"
+   },
+   {
+    "index": 5,
+    "glyph": "R1",
+    "name": "R1"
+   },
+   {
+    "index": 6,
+    "glyph": "L2",
+    "name": "L2"
+   },
+   {
+    "index": 7,
+    "glyph": "R2",
+    "name": "R2"
+   },
+   {
+    "index": 8,
+    "glyph": "CREATE",
+    "name": "Create"
+   },
+   {
+    "index": 9,
+    "glyph": "OPTIONS",
+    "name": "Options"
+   },
+   {
+    "index": 10,
+    "glyph": "L3",
+    "name": "L3"
+   },
+   {
+    "index": 11,
+    "glyph": "R3",
+    "name": "R3"
+   },
+   {
+    "index": 12,
+    "glyph": "▲",
+    "name": "D-pad up"
+   },
+   {
+    "index": 13,
+    "glyph": "▼",
+    "name": "D-pad down"
+   },
+   {
+    "index": 14,
+    "glyph": "◀",
+    "name": "D-pad left"
+   },
+   {
+    "index": 15,
+    "glyph": "▶",
+    "name": "D-pad right"
+   }
   ],
   "src": "6.11.2 opening: the walking lab opens with the pad's button check, each button pressed lights its PlayStation glyph; 6.6 PS5 pad in the browser, read through the browser's standard gamepad layout; data/verbs.json pad names (A Cross, B Circle, X Square, Y Triangle, LB L1, RB R1, LT L2, RT R2, View Create, Menu Options); builder's first value for the other labels and their order"
  },
@@ -478,6 +542,262 @@
    "under": -0.06,
    "blend_m": 26.0,
    "src": "builder's first values (B-192): the Driving yard's open hardstanding, level at the street's own height (0.01 m) on the map's empty land north-west of the Hook; 95 m by 96 m so the cab's 80 m ahead and 40 m each side is clear; under is where the drawn land is eased beneath it, blend_m the distance over which the land returns to its own height"
+  },
+  "reset": {
+   "key": "KeyR",
+   "pad": "PadX",
+   "src": "6.11.1 Reset is one press on the pad and one key; builder's first value for the driving yard: R on the keys, Cross/Square pad X (PadX is free at the wheel and on foot, where PadY is get out by verb:getin)"
+  },
+  "grip_per_wetness": 0.31,
+  "grip_src": "6.11.3; data/light-weather.json weather.wet_road.rule: grip = 1 - 0.31 * wetness",
+  "getin": {
+   "enter_steps": 120,
+   "exit_steps": 60,
+   "src": "1.2.3 Standard: door to seated 1.5 to 2.5 s (2.0 s chosen, 120 logic steps at 60 a second); out under 2 s (1.0 s chosen, 60 steps); builder's first values"
+  },
+  "chase_car": {
+   "behind_m": 12.0,
+   "side_m": 2.2,
+   "top_mph": 55.0,
+   "src": "builder's first values: the chasing car follows 12 m behind and 2.2 m to the side, up to 55 mph, as quay-run police.js chases from behind"
   }
- }
+ },
+ "drive_drills": [
+  {
+   "id": "LAB-DRIVE-CORNERS",
+   "lab": "LAB-DRIVE",
+   "file": "corners",
+   "name": "Corners",
+   "src": "6.11.3 Drills: corners; 1.2.1; tools/lane/driving_drives.py D3 (turn) and D5 (steer response) controllers",
+   "start": {
+    "x": 23.0,
+    "y": 42.0,
+    "ang": 0.0,
+    "hour": 12,
+    "wet": 0,
+    "kind": "dry",
+    "src": "builder's first value (B-192 yard start): the yard's hardstanding x -20 to 75, y 26 to 122, facing north (+y), 80 m clear ahead"
+   },
+   "goals": [
+    {
+     "kind": "drive",
+     "mph_min": 10,
+     "seconds": 0.8,
+     "cue": "Accelerate: hold W",
+     "src": "6.11.3 corners; builder's first value 10 mph for 0.8 s (D1 launch)"
+    },
+    {
+     "kind": "turn",
+     "dir": 1,
+     "radians": 0.8,
+     "mph_min": 2,
+     "cue": "Turn right: hold W and D",
+     "src": "6.11.3 corners; builder's first value 0.8 rad right (D3/D5 steering controllers)"
+    },
+    {
+     "kind": "turn",
+     "dir": -1,
+     "radians": 0.8,
+     "mph_min": 2,
+     "cue": "Turn left: hold W and A",
+     "src": "6.11.3 corners; builder's first value 0.8 rad left"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "cam.cab_view_across_at_rest_degrees"
+   ]
+  },
+  {
+   "id": "LAB-DRIVE-HANDBRAKE",
+   "lab": "LAB-DRIVE",
+   "file": "handbrake",
+   "name": "Handbrake",
+   "src": "6.11.3 Drills: the handbrake; 6.11.3 Pad: B handbrake; tools/lane/driving_drives.py D7",
+   "start": {
+    "x": 23.0,
+    "y": 42.0,
+    "ang": 0.0,
+    "hour": 12,
+    "wet": 0,
+    "kind": "dry",
+    "src": "builder's first value (B-192 yard start): the yard's hardstanding x -20 to 75, y 26 to 122, facing north (+y), 80 m clear ahead"
+   },
+   "goals": [
+    {
+     "kind": "drive",
+     "mph_min": 20,
+     "seconds": 0.4,
+     "cue": "Accelerate: hold W",
+     "src": "6.11.3 handbrake; tools/lane/driving_drives.py D7 holds 30 mph; builder's first value 20 mph"
+    },
+    {
+     "kind": "handbrake",
+     "radians": 0.7,
+     "mph_min": 2,
+     "cue": "Handbrake turn: hold Space and D",
+     "src": "6.11.3 handbrake; D7 handbrake turn 0.6 s; builder's first value 0.7 rad"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "cam.cab_view_across_at_rest_degrees"
+   ]
+  },
+  {
+   "id": "LAB-DRIVE-WETDRY",
+   "lab": "LAB-DRIVE",
+   "file": "wetdry",
+   "name": "Wet and dry",
+   "src": "6.11.3 Drills: wet and dry; grip = 1 - 0.31 x wetness at 0.4 and 1.0; light-weather.json wet_road",
+   "start": {
+    "x": 23.0,
+    "y": 42.0,
+    "ang": 0.0,
+    "hour": 12,
+    "wet": 0.4,
+    "kind": "dry",
+    "src": "builder's first value (B-192 yard start): the yard's hardstanding x -20 to 75, y 26 to 122, facing north (+y), 80 m clear ahead"
+   },
+   "goals": [
+    {
+     "kind": "wet_drive",
+     "wet": 0.4,
+     "mph_min": 1,
+     "seconds": 2.0,
+     "cue": "Damp road: drive on (hold W)",
+     "src": "6.11.3 wet and dry at wetness 0.4 (the damp floor); builder's first value 2.0 s moving"
+    },
+    {
+     "kind": "wet_drive",
+     "wet": 1.0,
+     "mph_min": 1,
+     "seconds": 2.0,
+     "cue": "Wet road: drive on (hold W)",
+     "src": "6.11.3 wet and dry at wetness 1.0; builder's first value 2.0 s moving"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "cam.cab_view_across_at_rest_degrees"
+   ]
+  },
+  {
+   "id": "LAB-DRIVE-CHASE",
+   "lab": "LAB-DRIVE",
+   "file": "chase",
+   "name": "Chase",
+   "src": "6.11.3 Drills: a chase; quay-run police.js, traffic.js, signals.js",
+   "start": {
+    "x": 23.0,
+    "y": 42.0,
+    "ang": 0.0,
+    "hour": 12,
+    "wet": 0,
+    "kind": "dry",
+    "src": "builder's first value (B-192 yard start): the yard's hardstanding x -20 to 75, y 26 to 122, facing north (+y), 80 m clear ahead"
+   },
+   "goals": [
+    {
+     "kind": "drive",
+     "mph_min": 12,
+     "seconds": 1.0,
+     "cue": "Drive off, the police car behind: hold W",
+     "src": "6.11.3 chase; builder's first value 12 mph for 1.0 s"
+    },
+    {
+     "kind": "drive",
+     "mph_min": 18,
+     "seconds": 2.0,
+     "cue": "Keep ahead: hold W",
+     "src": "6.11.3 chase; builder's first value 18 mph for 2.0 s"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "cam.cab_view_across_at_rest_degrees"
+   ]
+  },
+  {
+   "id": "LAB-DRIVE-FARESTOP",
+   "lab": "LAB-DRIVE",
+   "file": "farestop",
+   "name": "Fare stop",
+   "src": "6.11.3 Drills: a fare stop; 1.2.3 getting in and out; verb:getin",
+   "start": {
+    "x": 23.0,
+    "y": 42.0,
+    "ang": 0.0,
+    "hour": 12,
+    "wet": 0,
+    "kind": "dry",
+    "src": "builder's first value (B-192 yard start): the yard's hardstanding x -20 to 75, y 26 to 122, facing north (+y), 80 m clear ahead",
+    "on_foot": {
+     "x": 24.6,
+     "y": 42.0,
+     "ang": 0.0,
+     "src": "builder's first value: Frank on the cab's right side at 1.6 m, across the centre line, facing the cab's way"
+    }
+   },
+   "goals": [
+    {
+     "kind": "seated",
+     "cue": "Get in: press E at the door",
+     "src": "1.2.3 door to seated 1.5 to 2.5 s; verb:getin E at the door (pad A)"
+    },
+    {
+     "kind": "drive",
+     "mph_min": 1,
+     "seconds": 0.3,
+     "cue": "Drive off: hold W",
+     "src": "1.2.3 moving within 1 s after seated; builder's first value 0.3 s"
+    },
+    {
+     "kind": "out",
+     "cue": "Stop, then get out: hold S, then press F",
+     "src": "1.2.3 out under 2 s; verb:getin F gets out (pad Y)"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "cam.cab_view_across_at_rest_degrees"
+   ]
+  },
+  {
+   "id": "LAB-DRIVE-QUAYEDGE",
+   "lab": "LAB-DRIVE",
+   "file": "quayedge",
+   "name": "Quay edge",
+   "src": "6.11.3 Drills: the quay edge; 1.2.1 braking (tools/lane/driving_drives.py D2)",
+   "start": {
+    "x": 23.0,
+    "y": 42.0,
+    "ang": 0.0,
+    "hour": 12,
+    "wet": 0,
+    "kind": "dry",
+    "src": "builder's first value (B-192 yard start): the yard's hardstanding x -20 to 75, y 26 to 122, facing north (+y), 80 m clear ahead"
+   },
+   "goals": [
+    {
+     "kind": "drive",
+     "mph_min": 15,
+     "seconds": 0.8,
+     "cue": "Drive toward the quay edge: hold W",
+     "src": "6.11.3 quay edge; builder's first value 15 mph for 0.8 s"
+    },
+    {
+     "kind": "stop",
+     "mph_max": 1.0,
+     "seconds": 0.4,
+     "cue": "Brake before the water: hold S",
+     "src": "6.11.3 quay edge; D2 braking controller; builder's first value"
+    }
+   ],
+   "done": "complete",
+   "feel_rows": [
+    "cam.cab_view_across_at_rest_degrees"
+   ]
+  }
+ ]
 }
