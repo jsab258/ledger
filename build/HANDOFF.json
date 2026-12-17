@@ -1,11 +1,11 @@
 {
- "kind": "slice",
+ "kind": "oracle ruling",
  "step": "B2f",
  "attempt": 1,
  "slice": 2,
- "run": "hb-20261217-2143-build",
+ "run": "hb-20261217-2244-verify",
  "model": "Claude Opus 5.5",
- "written": "2026-12-17T22:45",
+ "written": "2026-12-17T22:50+01:00",
  "status": "oracle flagged",
  "what_changed": [
   "src/render/sync.js carBasis, footPlane (B-217): the driven cab is drawn on the least-squares plane through its four tyre feet (each lifted onto a kerb under the tyre's width), the body's own sway added only as far as the bump travel at the farthest wheel; its right kept on the study's side (the seat). Mends O1's bank trips from the body's lagging pitch.",
@@ -159,5 +159,9 @@
   ]
  },
  "minutes": 60,
- "next_action": "Read the verifier's ruling on B-220 (O8: kit.interiors widened or the doors shut); then the playtester on the final build, one run at a time: driving whole on seeds 1990 and 20261207 (O1 first), then walking whole on both seeds (O8 to O11, O13, which also check B-219's camera change)."
+ "next_action": "Mend O8 by locking, for stage 1, the doors into ground-floor rooms of plots with no built inside (the ruling's why), with a decision line; check that no drill starts or ends behind such a door and that the walking lab's drills and S01 to Mickey's door still pass. Then, as slice 2 left it: Read the verifier's ruling on B-220 (O8: kit.interiors widened or the doors shut); then the playtester on the final build, one run at a time: driving whole on seeds 1990 and 20261207 (O1 first), then walking whole on both seeds (O8 to O11, O13, which also check B-219's camera change).",
+ "oracle": "O8",
+ "kept": true,
+ "decision_line": "B-220",
+ "why": "O8 kept. It rests on B2f's Finish ('every street drill readable (the playtester's too-dark check passes)'), B1 finding 1 (review 12) and heading 2's faults that must not return ('shut places that look open'). B-220 shows the trips are real: an unlocked door (data/map.json) lets Frank into a plot with no inside drawn, so a player meets the same black room; the oracle reads that correctly and is not impossible. Of B-220's two asks: data/tune.json is guarded (in the oracles' import closure), so neither the builder nor this verifier may widen kit.interiors; that widening is left to the advisor as a later choice, not a condition of this step. The mend within the builder's own paths, the smallest playable reading: INV-24 gives stage 1 one enterable room (S01 Mickey's office; S12's break-in rooms later), so every door into a ground-floor room whose plot has no built inside (kit.interiors) is locked for stage 1 in data/map.json (or the game's door data it is built from; data/map.json and data/rooms.json are not guarded), drawn shut and answering as a locked door when tried, never opening onto an unbuilt plot; Mickey's office and any plot kit.interiors lists stay as they are. A door that looks shut and is shut is not 'a shut place that looks open'. No code that draws insides for plots the kit row leaves out (a second owner, as B-220 says). Write a decision line for it; the read-only guard must stay clean on the builder's own slice."
 }
