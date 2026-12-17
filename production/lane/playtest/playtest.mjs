@@ -46,7 +46,9 @@ async function doReplay() {
     const rs = rec.lab === 'walk' ? LABS.reset : LABS.drive_yard.reset;
     const r = await replay(rec, { browser, server, src, logDir: join(dirname(file), 'logs'), out, solids: solids(MAP), cutControls: new Set([rs.pad, rs.key]) });
     const kinds = {}; for (const t of r.trips) if (!t.perf) kinds[t.kind] = (kinds[t.kind] || 0) + 1;
-    console.log(JSON.stringify({ replayed: file, stopStep: rec.stopStep, picture: out, trips: kinds, readout: r.readout }, null, 1));
+    // each trip's step and words too (wrong-button words left out: they come every step), so a fix can be told apart from a moved fault
+    const seen = r.trips.filter((t) => !t.perf && t.kind !== 'prompt-wrong-buttons').slice(0, 20).map((t) => ({ kind: t.kind, step: t.step, detail: t.detail, label: t.label }));
+    console.log(JSON.stringify({ replayed: file, stopStep: rec.stopStep, tripStep: rec.trip && rec.trip.step, picture: out, trips: kinds, seen, readout: r.readout }, null, 1));
   } finally { await browser.close(); await server.close(); }
 }
 
