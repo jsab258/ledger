@@ -52,7 +52,7 @@ Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on
 
 **Turning point.** 24 September outside audit (recorded at DECISIONS archive, 2026-09-24: "An outside audit found the premise's encounter untested while visual stages advanced"; `production/audits/2026-09-24-effort-audit.md`: repeated reporting and document rereading were the recoverable cost; 154 records-only commits). Then the 4 October adversarial audit (`production/audits/2026-10-04-adversarial-audit.md`: "The visual method remains unproved... seven shop windows were multiplied before their goods passed; all seven failed... wetness was set aside; the hill consumed three builds and remains failed"; orders replaced six times in four days; eleven empty minutes; first sound 4.6 s), whose disposition (`2026-10-04-disposition.md`) became 5 October's CHARTER.md and PLAN.md "replace every list" (RULINGS.md:18), with Monday-only orders and the 8 to 12 week friends estimate.
 
-**Size.** 1,990 commits (2 September to 7 October); 1,739 in September, the rest in October's first week; 36 days.
+**Size.** 1,990 commits (2 September to 7 October): 1,645 on 2 to 30 September and 345 on 1 to 7 October (git count by author date; the September total of 1,739 includes 94 on 1 September, which belong to Phase 2); 35 days with a commit in 36 elapsed days.
 
 ## Phase 4. The cloud studio, "Cloud week 42" (8 October to 15 October)
 
@@ -66,9 +66,9 @@ Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on
 
 **Size.** 8 days; 619 main-line commits in the 8 days (1,353 in all of October); 558 October commit subjects across branches say "cloud".
 
-## Phase 5. Local PC session, phase 1 proves the bottlenecks (21 October to 8 November)
+## Phase 5. Local PC session, phase 1 proves the bottlenecks (21 October to 9 November)
 
-**Dates.** 21 October (first commits after the cloud week, `7f9745b83`) to 9 November (the last daily summary is 9 November, `FOR-JAFAR.md:1`).
+**Dates.** 21 October (first commits after the cloud week, `7f9745b83`) to 9 November (the records change of 9 November, `fcf14636e`; the last daily summary is 9 November, `FOR-JAFAR.md:1`).
 
 **What was attempted.** On Jafar's PC and drive F:, under PLAN phase 1 (ceiling 1.00W, "$1 a day measuring"): the Hook street in Unreal with day and night views, wet surfaces and wear, shop rooms and props, lamp light, MetaHuman faces and hair, clothes in Marvelous Designer, motion matching and seats, the speech bench, the packaged nightly walk and AI tester, design reviews and an open approval page. Daily summaries to `FOR-JAFAR.md`; the morning pictures continued (began 6 October, `9a2ba6afe`, planned 5 Oct `e2b47fd0f`); the nightly packaged build of wip ran (began 7 October, `a32eeebf1`); the records began as `RECIPE.md` (13 Oct, `f0a37986f`).
 
@@ -76,7 +76,7 @@ Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on
 
 **Turning point.** 9 November records change: `RECIPE.md` renamed `NOTEBOOK.md`, the old decision log archived (`production/archive/DECISIONS-to-2026-11-09.md`, 1,329 lines, 889 entries 24 Sep to 9 Nov), `FOR-JAFAR.md` stopped, morning pictures moved to the progress page; RULINGS.md records lines (9 Nov). Commit `fcf14636e`; DECISIONS 9 Nov 09:57.
 
-**Size.** 20 days; 665 main-line commits in the phase (1,353 in all of October); 889 decisions logged 24 Sep to 9 Nov. First weekly orders on disk: 25 October, 2, 9 and 16 November (`production/orders/`).
+**Size.** 20 days (21 October to 9 November); 665 main-line commits 21 October to 8 November (the phase's commits before the records change; 1,353 in all of October); 889 decisions logged 24 Sep to 9 Nov. First weekly orders on disk: 25 October, 2, 9 and 16 November (`production/orders/`).
 
 ## Phase 6. The lean session, records and the gate rules (9 November to 15 November)
 
@@ -90,9 +90,9 @@ Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on
 
 **Size.** 7 days, 197 main-line commits; DECISIONS.md restarts at 9 Nov (628 entries from 9 Nov to 17 Dec on lane-2026-11).
 
-## Phase 7. Phase 2 order, Kiln and the turn to the browser prototype (16 November to 22 November)
+## Phase 7. Phase 2 order, Kiln and the turn to the browser prototype (16 November to 21 November)
 
-**Dates.** 16 November to 21 November (the 17-20 November burst: 96, 108, 103, 126 commits on the main line).
+**Dates.** 16 November to 21 November, with no commits on 22 November (the 17-20 November burst: 96, 108, 103, 126 commits on the main line).
 
 **What was attempted.** Order of 16 November (NOW.md): Kiln clothing (breadth set, held-back jobs, M5, M6), Ron as one complete person, the street budget and scale test, the rough street and Flemish bond checks, talk provider-neutral and bake-off, people alive, hair, parked cars, efficiency and safety, the games' numbers. In parallel the lane prototype: "prototype scope draft, sim-in-browser study with golden JSON harness" (17 Nov, `f273597bd`); the car rulings (17 Nov, `33894c0ff`; RULINGS.md:10) and combat ruling (18 Nov, RULINGS.md:11).
 
@@ -128,9 +128,9 @@ Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on
 
 ## Phase 10. Flash lane, Fable look test, B steps, labs and the AI playtester (11 December to 17 December)
 
-**Dates.** 11 December to 17 December (today). No commits 2-5 December; the lane paused on 12 December 21:48 until Monday 14 December 12:40 (his pick A, `d10a2d586`).
+**Dates.** 11 December to 17 December (today); the lane paused on 12 December 21:48 until Monday 14 December 12:40 (his pick A, `d10a2d586`).
 
-**What was attempted.** The Flash lane: his asks 11 Dec 13:41 to 13:58 ("your list of suggestions is very thin... other non-fable work we can pull ahead and/or testing new things", "all of them now", "I have $21 credit remaining"); `production/lane/flash-lane/`, lane.py (selftest 18 of 18), 26 jobs; first firing 14:19-14:50; by 22:02 all jobs done (J01-J56). J06a was void (it copied Fable's green C5 from stage-1-build) and set aside, replaced by J06d. C5 looks page published 11 Dec 22:55 (four C5 builds blind as A to D). On 12 Dec his note 07:40 ("no Fable test now, too expensive"), his answer 07:47 "A but can we try w flash today": L04 materials, fronts and signs made in code, the Saltline way. Fable look test F01 started 14 Dec 12:05 (his ask 12:02 "pick up the pace"), done in 88 minutes; blind judges rated Fable 7/7 grey and 8/8 bright, Flash L04n 5/4 and 5/4, C5 3/2; his pick A 13:39: Fable's page becomes the look's target; C7 pinned to Fable. Then C5b, C6, C7, SC6, the B steps, SF1 (a Saltline replica by Flash in 4 continuous slices, 91 minutes, US$1.54), the fairness audit (15 Dec), the lost night of 16 Dec (Saltline page read known since 12 Dec, `99f243e25`), the picture pre-check (about US$0.27) and the lean Flash route (his ok 16 Dec 18:32). The labs page (the town, the walking lab's five drills, the driving yard) published 17 Dec 08:25 (`https://claude.ai/artifact/UBfMZNrVreD3QhW1AhKDM3`), his play 08:32-08:37, the AI playtester proven 11:10, his police ruling 10:42, his idea 11:46 for fixes on the second account, and his ask 12:10 for this retrospective.
+**What was attempted.** The Flash lane: his asks 11 Dec 13:41 to 13:58 ("your list of suggestions is very thin... other non-fable work we can pull ahead and/or testing new things", "all of them now", "I have $21 credit remaining"); `production/lane/flash-lane/`, lane.py (selftest 18 of 18), 26 jobs; first firing 14:19-14:50; by 22:02 all jobs done (J01-J56). J06a was void (it copied Fable's green C5 from stage-1-build) and set aside, replaced by J06d. C5 looks page published 11 Dec 22:55 (four C5 builds blind as A to D). On 12 Dec his note 07:40 ("no Fable test now, too expensive"), his answer 07:47 "A but can we try w flash today": L04 materials, fronts and signs made in code, the Saltline way. Fable look test F01 started 14 Dec 12:05 (his ask 12:02 "pick up the pace"), done in 88 minutes; blind judges rated Fable 7/7 grey and 8/8 bright, Flash L04n 5/4 and 5/4, C5 3/2; his pick A 13:39: Fable's page becomes the look's target; C7 pinned to Fable. Then C5b, C6, C7, SC6, the B steps, SF1 (a Saltline replica by Flash in 4 continuous slices, 91 minutes, US$1.54), the fairness audit (15 Dec), the lost night of 16 Dec (Saltline page read known since 12 Dec, `99f243e25`), the picture pre-check (about US$0.27) and the lean Flash route (his ok 16 Dec 18:32). The labs page (the town, the walking lab's five drills, the driving yard) published 17 Dec 08:25 (`https://claude.ai/artifact/UBfMZNrVreD3QhW1AhKDM3`; the build id `dbcf9c758fbb` named in the advisor register for 17 Dec 08:25 is the published artifact build, not a git commit), his play 08:32-08:37, the AI playtester proven 11:10, his police ruling 10:42, his idea 11:46 for fixes on the second account, and his ask 12:10 for this retrospective.
 
 **Outcome.** By 17 Dec: B1 green 16 Dec 16:17 (Opus attempt 3); B2 attempt 1 (Flash) failed 18:52, attempt 2 failed, attempt 3 on Opus green 17 Dec 04:15; B3 attempt 1 (Flash) ready 06:40, failed 07:02 on check 7 (1.2.10 and GV-01 have no code home), attempt 2 on Flash building; SC6 set aside at 10 slices 16 Dec 16:38 (F01 not reached; advisor 16 Dec 16:38); the look parked until next week's Fable run (his pick A 16 Dec 17:06); "Flash 0 of 4 in the build's B tries, both lane drafts escalated" (advisor 16 Dec 22:45). The AI playtester with machine checks alone found all five faults of his five-minute play (cab under sloped ground at 13 places, worst 2.5 m; black slab; six plain boxes in the cab; key and Xbox names; cab camera; advisor 17 Dec 11:10; commits `5ad3d7f6e`, `bab80cf69`). The stage-1-build tip 17 Dec is `421f9b5e8` ("B3 check in hand: checks 1, 2, 3, 5 and 7 pass, regression part run").
 
@@ -148,7 +148,7 @@ Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on
 
 ## Files read for this timeline
 
-Read whole: RULINGS.md; NOW.md; PLAN.md; CHARTER.md; FOR-JAFAR.md (overview and sampled summaries); `ledger-v2/research/waste-lessons.md`; RECIPE.md chapters 0-14 and lessons 30 Nov to 8 Dec (sampled rest).
+Read whole: CLAUDE.md; RULINGS.md; NOW.md; PLAN.md; CHARTER.md; FOR-JAFAR.md (overview and sampled summaries); `ledger-v2/research/waste-lessons.md`; `legacy/INDEX.md` (the archive list, 589 lines, sections read); RECIPE.md chapters 0-14 and lessons 30 Nov to 8 Dec (sampled rest).
 Read in parts or by query: `git log --all` and `git log origin/lane-2026-11` subject lists (11,039 and 7,347 lines), sampled by month and grepped; DECISIONS.md (lane copy, 641 lines, first 40 and sampled December); `production/archive/DECISIONS-to-2026-11-09.md` (1,329 lines, format and counts); `production/lane/advisor/ADVISOR-COMMITMENTS.md` (308 lines, December, head and tail); `build/DECISIONS.md` on stage-1-build (295 lines, first 25); canon.md first version and its git log; branch list with tips and counts; `git merge-base` of lane against wip, stage-1-build and main; RECIPE.md headings (51) and NOTEBOOK.md headings (279, dates by month).
 
-Could not read within this slice: NOTEBOOK.md whole (502 KB; 279 entries, only headings and a few entries sampled); DECISIONS.md whole (308 KB, 628 entries, sampled; the archive 889 entries sampled); RECIPE.md entries after 8 Dec (none found in headings; last dated entry 8 Dec); ROADMAP.md (not present in the tree; only the archive mentions it); the earlier ledger-v2 package outside `research/` (only `research/` is in the tree today); per-day token and money logs in `production/token-audit/` (not read); the contents of the cloud-week commit bodies (subjects only).
+Could not read within this slice: the DECISIONS.md copy on every branch (the brief asked for every branch's; only the lane-2026-11 copy, 641 lines, was sampled, the archive `production/archive/DECISIONS-to-2026-11-09.md` sampled, and `build/DECISIONS.md` on stage-1-build first 25 lines read; origin/wip's DECISIONS.md checked for a 15 October line and found none; DECISIONS.md entries before 24 September in `production/archive/DECISIONS-to-2026-09-24.md` not read); NOTEBOOK.md whole (502 KB; 279 entries, only headings and a few entries sampled); DECISIONS.md whole (308 KB, 628 entries, sampled; the archive 889 entries sampled); RECIPE.md entries after 8 Dec (none found in headings; last dated entry 8 Dec); ROADMAP.md (not present in the tree; only the archive mentions it); the earlier ledger-v2 package outside `research/` (only `research/` is in the tree today); per-day token and money logs in `production/token-audit/` (not read); the contents of the cloud-week commit bodies (subjects only).

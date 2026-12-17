@@ -32,11 +32,15 @@ Facts only, each with its source. Times are the record's.
 19. 7 December: release by the end of 2027, not 2028 ("2029 is not happening and even 2028 is too late. goal is eoy 2027"); efficiency first, scope last; story judged next in play ("Judge next in play"); look before the labs; Fable weekly meter; his PC runs only while stage 1 has work. DECISIONS 7 Dec 16:20, 16:16, 18:30, 21:35; RULINGS.md:8, 104-108.
 20. 8 December to 17 December: AI spend at Ultra's price or under, DeepSeek only to do the same for less; efficiency loop one change at a time; the Flash route and the top-up (16 Dec 17:06, 18:32, 22:42); the police general rule (17 Dec 10:42). RULINGS.md:41-42; advisor register 17 Dec 10:50.
 
+## Audits he ordered, and AI failures the records name (not his catches)
+
+- 24 September: the outside audit (his order) found the premise's encounter untested while visual stages advanced (DECISIONS archive 2026-09-24).
+- 7 September: "the request that used him as a test rig is withdrawn, and his five rulings are recorded" (`a445203f9`).
+- 16 December: the Saltline page read, known since 12 Dec (`99f243e25`) and recorded, was not fixed before it caused the lost night; his 08:33-08:34 words came after it was found (advisor 16 Dec 09:45).
+
 ## Things he caught that the AI missed
 
 - 13 August: both faults Jafar heard were the bench misrepresenting the game (`e9f950dbc`).
-- 7 September: "the request that used him as a test rig is withdrawn, and his five rulings are recorded" (`a445203f9`).
-- 24 September: the outside audit found the premise's encounter untested while visual stages advanced (DECISIONS archive 2026-09-24).
 - 16 December: his "why should I trust this?" (the tracker behind; advisor 16 Dec 10:42) and his question 11:22 "why is flash different from fables run? can't we run them the same way", leading to SF1 made continuous (advisor 16 Dec 11:31).
 - 16 December: his words 08:33-08:34 "this can not ever happen again" after the lost night; 08:59 suspected anti-Flash bias, answered by the fairness audit (advisor 16 Dec 09:45, 15 Dec fairness audit).
 - 16 December: his correction 12:08 "Thats not what wr agreed re flash, no decidion today", after the advisor followed an old rule text instead of his 14 Dec ok (advisor 16 Dec 12:10).
@@ -44,11 +48,10 @@ Facts only, each with its source. Times are the record's.
 - 16 December: his words 22:34 "I was hoping for a lot more progress w cheap flash and less claude, as we discussed" (advisor 16 Dec 22:45).
 - 17 December: his ask 08:07 "anything to play? the point of the labs" exposed that there was no play link at all (advisor 17 Dec 08:25).
 - 17 December: his play 08:32-08:37 found five faults in five minutes that machine checks missed (prompts naming keys and Xbox buttons, cab sinking through sloped ground, black slab under the rear bumper, grey boxes on the back seat, right stick not turning the camera while driving); the AI playtester then reproduced all five (advisor 17 Dec 08:45, 11:10).
-- 16 December: the Saltline page read, known since 12 Dec (`99f243e25`) and recorded, was not fixed before it caused the lost night; his 08:33-08:34 words came after it was found (advisor 16 Dec 09:45).
 
 ## The thirty-three points he had to raise himself (19 November audit, section 4)
 
-`production/audits/full-2026-11/AUDIT-REPORT.md` section 4 lists "Thirty-three points, each with the date and the check that should have caught it first". Two (27 and 33) came from him or his advisor; the rest from him. In order, with dates:
+`production/audits/full-2026-11/AUDIT-REPORT.md` section 4 lists "Thirty-three points, each with the date and the check that should have caught it first". The audit says two (27 and 33) came from him or his advisor; the records point to the advisor for both: point 27 is advisor 225, order item 23 (`production/orders/2026-11-16.md:60`), and point 33 is advisor 237, the full audit order (`production/audits/full-2026-11/DECISIONS-TRACE.md:162`). The remaining 31 came from him. In order, with dates:
 
 1. 25 Sep: faces "nothing like concept art". 2. 29 Sep: Darren's "woman's haircut". 3. 31 Oct: he wrote Study 17 himself. 4. 1 Nov: cost of each finished piece. 5. 1 Nov: mid-week work never saying what it displaced. 6. 1 Nov: the API credit lost unused. 7. 4 Nov: nobody in a white base layer in any frame. 8. 9-11 Nov, four times: sessions idle at night. 9. 9 Nov: never film or perform, "said many times". 10. 9 Nov: "research was sloppy" on a negative finding. 11. 9 Nov: the phase 2 re-estimate, "an absolute must". 12. 11 Nov: boots like rubber slippers, no cloth texture, no denim. 13. 14 Nov: no special cases, held-back jobs for Kiln. 14. 14 Nov: a Kiln finish line drawn from the game's garment list. 15. 14 Nov: the session on Fable all day. 16. 16 Nov: Kiln "must turn into game progress soon". 17. 16 Nov: page items on deletions settled on 29 Oct. 18. 16 Nov: the Marvelous bridge, "Clicked that many times". 19. 17 Nov: "running out of space all the time". 20. 17 Nov: rules not enforced. 21. 17 Nov: the loop prototype, to find the fun. 22. 17 Nov: Kiln's cost per garment. 23. 17 Nov: other games from the outside only. 24. 18 Nov: licence items about his own tool. 25. 18 Nov: the prototype's wrong-person prompt and repeats. 26. 18 Nov: "Seems like we drifted"; "we don't want a gossip simulator". 27. 18 Nov: the meter from 97% to 100% unwarned. 28. 18 Nov: Mafia is not the measuring stick. 29. 18 Nov: the cab stuck on a pole, jerky keys. 30. 18 Nov: three.js never reached his page. 31. 18 Nov: "We got distracted". 32. 18 Nov: a car hurts and never kills, his July answer. 33. 19 Nov: one pace ceiling for both sessions.
 
@@ -69,8 +72,8 @@ Earlier audit catch: 24 September audit (his order) found the premise's encounte
 
 ## Files read for this file
 
-RULINGS.md whole; DECISIONS archive (format, counts by month, sample entries) and lane DECISIONS.md (counts, sample December entries); advisor register (December entries by date, read head, tail and date-sampled lines); FOR-JAFAR.md overview and "Act on" lines; commit subjects for the named commits; `ledger-v2/research/waste-lessons.md` (his checked negative 16 Sep).
+CLAUDE.md whole; RULINGS.md whole; DECISIONS archive (format, counts by month, sample entries) and lane DECISIONS.md (counts, sample December entries); advisor register (December entries by date, read head, tail and date-sampled lines); FOR-JAFAR.md overview and "Act on" lines; commit subjects for the named commits; `ledger-v2/research/waste-lessons.md` (his checked negative 16 Sep); `legacy/INDEX.md` (first 60 lines and section headings).
 
-Also read: `production/audits/full-2026-11/AUDIT-REPORT.md` section 4 (the 33 points, quoted above), section 1 (the ten findings) and H1-H21; `production/audits/2026-10-04-disposition.md` (ten edits by him to charter and plan).
+Also read: `production/audits/full-2026-11/AUDIT-REPORT.md` section 4 (the 33 points, quoted above), section 1 (the ten findings) and H1-H21; `production/audits/2026-10-04-disposition.md` (ten edits by him to charter and plan); `production/audits/full-2026-11/DECISIONS-TRACE.md` lines 160-165; `production/orders/2026-11-16.md` line 60.
 
-Could not read: the full 889 archive entries and 628 lane entries one by one (counts and samples only, by grep/awk); his page's stored picks file itself (`production/approvals/needs-you/items.json` not read); his exact monthly pick counts before 24 September; `production/token-audit/` logs.
+Could not read: the DECISIONS.md copy on every branch (only the lane copy and archive were sampled, plus `build/DECISIONS.md` first 25 lines on stage-1-build; see TIMELINE.md); the full 889 archive entries and 628 lane entries one by one (counts and samples only, by grep/awk); his page's stored picks file itself (`production/approvals/needs-you/items.json` not read); his exact monthly pick counts before 24 September; `production/token-audit/` logs.

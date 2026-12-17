@@ -1,23 +1,25 @@
 status: done
 
-What I did (slice 1 of RT1, the five-month retrospective reading, 24 July to 17 December 2026):
-- Read the records in this copy and by git show on origin/lane-2026-11, origin/main, origin/stage-1-build: RULINGS.md whole; PLAN.md, CHARTER.md, NOW.md; FOR-JAFAR.md; DECISIONS.md (lane copy) and production/archive/DECISIONS-to-2026-11-09.md; RECIPE.md chapters 0-14 and lessons; NOTEBOOK.md headings (279); canon.md history; ledger-v2/research/waste-lessons.md; production/audits full-2026-11/AUDIT-REPORT.md, 2026-10-04 audits, 2026-09-24 effort audit; production/lane/advisor/ADVISOR-COMMITMENTS.md (December); build/DECISIONS.md on stage-1-build; the commit history (11,039 all-branch commits, 7,347 on lane-2026-11), branch tips, merge bases and daily counts.
-- Wrote the four deliverables: lane/TIMELINE.md (10 phases, 147 days, size table, money and allowance notes), lane/WASTE.md (21 items, biggest first), lane/LESSONS-RAW.md (tagged lessons A-D plus E for lessons since NOTEBOOK.md and RECIPE.md's last updates), lane/HIS-ROLE.md (decision counts by month, 20 rulings, catches, the 33 points he raised, hands-on work). Each ends with files read and files not read.
-- Every claim carries a commit hash, a file:line or a dated register entry from the record; all counts were recomputed with git and scripts (not copied from the brief).
+What I did (slice 2 of RT1, fix round 1 after Claude check 1):
+- Fixed all four MUST points and all five NOTE points from lane/CRITIQUE.md in the four deliverables.
+- MUST 1: TIMELINE.md Phase 10 now names the published build id `dbcf9c758fbb` (advisor register 17 Dec 08:25) as the artifact build, not a git commit.
+- MUST 2: WASTE.md is reordered on one stated measure, commits on the main line where the records count them: item 1 Unity 2,430, item 2 Unreal paused 1,353+, item 3 process before product 827 of 1,069, item 4 cloud studio 619. The other 17 items are marked `size not known in commits`, ordered by days spanned (longest first), with the three without dates last.
+- MUST 3: HIS-ROLE.md has a new section "Audits he ordered, and AI failures the records name (not his catches)" holding the 24 Sep audit, the 7 Sep withdrawn request and the 16 Dec Saltline page read; the catches list keeps only his catches.
+- MUST 4: TIMELINE.md Phase 3 reads 1,990 commits: 1,645 on 2 to 30 September and 345 on 1 to 7 October (git author-date count), 35 days with a commit in 36 days.
+- NOTEs: all cited hashes rechecked with git cat-file; CLAUDE.md and legacy/INDEX.md added to the read lists; the 33-points paragraph names points 27 (advisor 225, order item 23) and 33 (advisor 237, full audit order) as the advisor's; WASTE items 2, 5 and 12 (now 2, 7 and 4) sourced or marked; layout and date fixes made; the every-branch DECISIONS.md gap written into all four read lists.
 
-What is next (for a later slice or the advisor reading):
-- The unread bulk named at the foot of each file: NOTEBOOK.md's 279 entries in full (only headings and named entries read); DECISIONS.md whole (counts and samples read); the advisor jobs files and the fairness audit and lost-night postmortem (named only); production/archive/DECISIONS-to-2026-09-24.md; production/token-audit logs; the cloud-week commit bodies.
+What is next (for the advisor reading):
+- The unread bulk named at the foot of each file: NOTEBOOK.md's 279 entries in full (headings and named entries read); DECISIONS.md whole (counts and samples read); the DECISIONS.md copy on every branch (only the lane copy, the archive and 25 lines of build/DECISIONS.md read); the advisor jobs files, fairness audit, lost-night postmortem, token-audit logs and 2026-10-04 audit beyond its first 28 lines.
 - A project-wide money total does not exist in the files read; per-day numbers sit in production/token-audit/ and the register.
-- The brief's dates for NOTEBOOK.md (30 Nov) and RECIPE.md (8 Dec) do not match lane-2026-11 (NOTEBOOK last edited 20 Nov; RECIPE last edited 8 Dec); on origin/wip NOTEBOOK was edited to 8 Dec and RECIPE to 30 Nov. Noted in LESSONS-RAW.md section E.
+- The reason for Jafar's 15 October stop of the cloud week is not stated in the stop commit `549e6bcd2`, `production/cloud-week/HANDOVER.md` or the archive DECISIONS entries dated 15 October (lines 612-617); marked so in WASTE item 4.
+- NOTEBOOK.md and RECIPE.md last-edit dates differ between lane-2026-11 and origin/wip; noted in LESSONS-RAW.md section E.
 
 Files that matter:
-- lane/TIMELINE.md, lane/WASTE.md, lane/LESSONS-RAW.md, lane/HIS-ROLE.md, lane/TASKS.md.
-- Commits: 970184d33 (first full draft), 97f6fd368 (audit-sourced waste and lessons, tighter phases), plus the hand-off commit.
+- lane/TIMELINE.md, lane/WASTE.md, lane/LESSONS-RAW.md, lane/HIS-ROLE.md, lane/TASKS.md, lane/CRITIQUE.md.
+- Slice 1 commits: 970184d33, 97f6fd368, a60699a23, 46f38c8f4, e12eeed78; this fix round is the commit carrying this file.
 
 Checks I ran and their results:
-- Commit counts: git rev-list --count origin/main 4,354; origin/wip 6,544; origin/lane-2026-11 7,347; origin/stage-1-build 7,354; --all 11,039. Per month by author date: 602, 1,829, 1,752, 1,357, 1,497, 4,002 (sum 11,039). Per phase recomputed by script: 2428, 96, 1990, 619, 665, 197, 489, 332, 255, 274 (sum 7,345), plus the 9 July pre-LEDGER commit and one commit on 18 October between phases (nightly build of wip), giving 7,347.
-- Days: 147 days from 24 July to 17 December; 130 with a commit; 17 without (list in TIMELINE.md).
-- Cited commit hashes: 33 checked with git cat-file; 31 were valid commits; one bad hash was replaced (newsagent PASS 2ac8585d2, after a typo 2ac648f3a failed the check); the build id dbcf9c758fbb was confirmed not to be a commit and is marked in TIMELINE.md as the published artifact build.
-- Decision log: parsed with Python (889 archive entries 24 Sep to 9 Nov; 628 lane entries 9 Nov to 17 Dec; who-field counts by month).
-- No em dashes in any lane file (Unicode U+2014 count 0 in each of TASKS, TIMELINE, WASTE, LESSONS-RAW, HIS-ROLE); British spelling; no files over 1 MB; no pictures.
-- Working tree clean after the final commit; nothing outside lane/ changed.
+- Hash check: every backticked 7 to 12 hex token in the four files (64 distinct) tested with `git cat-file -t`: 64 of 64 are valid commits; the only other hash-like token is `dbcf9c758fbb` (not a git object; build id, now marked in TIMELINE.md Phase 10).
+- Phase 3 count by author date on origin/lane-2026-11: 2 to 30 Sep 1,645; 1 to 7 Oct 345; total 1,990; 35 days with commits. Phase sums unchanged: 2428, 96, 1990, 619, 665, 197, 489, 332, 255, 274 = 7,345, plus 1 on 18 Oct and 1 on 9 Jul = 7,347.
+- Cloth set-aside grep: 115 "set aside" subjects on lane-2026-11 in all; 50 between 26 Oct and 26 Nov; 28 of the 115 match a cloth or garment word.
+- No em dashes (U+2014 count 0) in TASKS, TIMELINE, WASTE, LESSONS-RAW, HIS-ROLE; British spelling; no files over 1 MB; no pictures; only lane/ changed; working tree clean after the commit.
