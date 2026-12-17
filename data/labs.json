@@ -747,10 +747,10 @@
     },
     {
      "kind": "drive",
-     "mph_min": 1,
+     "mph_min": 5.0,
      "seconds": 0.3,
      "cue": "Drive off: hold W",
-     "src": "1.2.3 moving within 1 s after seated; builder's first value 0.3 s"
+     "src": "1.2.3 moving within 1 s after seated; builder's first value: 5 mph for 0.3 s (clearly moving, above the Get out prompt's 1.5 m/s)"
     },
     {
      "kind": "out",

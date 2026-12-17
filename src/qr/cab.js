@@ -212,7 +212,12 @@ export function stepCab(dt, inp, power, traffic) {
   let owed = Math.floor(CAB.acc / STEP + 1e-6);
   CAB.acc -= owed * STEP;
   if (Math.abs(CAB.acc) < 1e-7) CAB.acc = 0;
+  // B3: at rest in the Driving yard with no input the study's car is held still, so idle steps before a drive (the
+  // door's own steps, a drill's start and a Reset) leave the same state whichever way they fall: the same input then
+  // gives the same track (6.11.3 Test S; O7).
+  const idle = !!(G.lab && G.lab.drive) && !stick && Math.abs(inp.kx || 0) < 1e-9 && Math.abs(inp.x || 0) <= 0.02 && Math.abs(inp.y || 0) < 1e-9 && !inp.hb;
   while (owed-- > 0) {
+    if (idle && Math.abs(v.speed) < 0.05) continue;
     // keys are not a wheel: they ease to full lock and centre themselves, at LEDGER's rates (the cab fix of 20 Nov);
     // a stick is used as it is. In the study's frame, steering is positive to the left.
     const want = -hand * (inp.kx || 0);
