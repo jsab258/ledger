@@ -1,0 +1,16 @@
+{
+ "id": "SG1-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261217-1200",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". The two files are well formed and the earlier fixes mostly landed, but the hand-off overclaims the split of the second list, the sweep is still shallow, and a CSV kind is mislabelled, so the build s"
+ }
+}
