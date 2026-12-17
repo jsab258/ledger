@@ -887,9 +887,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 3,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 204.6,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 271.5,
    "need": 9,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -915,10 +915,10 @@
     "recovery": "build/RECOVERY/B3.md"
    },
    "last_slice": {
-    "run": "hb-20261217-0904-build",
-    "at": "2026-12-17T10:02+01:00",
+    "run": "hb-20261217-1001-build",
+    "at": "2026-12-17T11:09+01:00",
     "status": "paused",
-    "checkpoint": "f26011a4b"
+    "checkpoint": "e5f7b32a3"
    }
   },
   {
@@ -4832,6 +4832,46 @@
    },
    "session_ms": "not reported",
    "note": "attempt 3, slice 1 of B3 on Opus (subagent at maximum effort). Ready-made start and preflight ok. The builder returned paused after 55 minutes and 146 tool calls, hand-off valid: attempt 2's accepted work restored file by file; the taken parked car now driven as its own record and body with the cab left in place, Frank in its right-hand seat, Reset of all three cars (B-210, replacing B-207); the camera follows Frank on foot in the yard (B-211); the seated pose without the head through the roof (B-212). B3 O1 to O7 pass twice on seed 1990 and once on 20261207; its take-and-boot test 41 of 41 on both seeds. Owed next slice: the second run on 20261207, route P and the targeted regression (B2, B1, A4, A5, A6, C6). Read-only guard: one guarded path, build/diag/B3-attempt2-taken-car.jpg, the verifier's own failure picture committed on the branch before this slice (9f3658443), not touched by the builder, so not restored; commit guard clean. Second role of this session (the first was review 13). Model: Claude Opus 5.5; builder Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1001-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T10:01+01:00",
+   "end": "2026-12-17T11:10+01:00",
+   "minutes": 69,
+   "status": "building (paused)",
+   "checkpoint": "e5f7b32a3",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "attempt opus (this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-17T08:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_tokens": {
+    "total": 261969,
+    "tool_uses": 133
+   },
+   "builder_ms": 4015811,
+   "builder_tokens_split": {
+    "fresh_input": 231,
+    "cache_read": 20191870,
+    "cache_write": 798439,
+    "output": 105893
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 222,
+     "cache_read": 19079724,
+     "cache_write": 431737,
+     "output": 53771
+    },
+    "total": 19565454,
+    "messages": 116,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3, slice 2 of B3 on Opus (subagent at maximum effort). Preflight ok. Returned paused after 67 minutes and 133 tool calls, hand-off valid; no game file changed (build a8eaf200814a). B3 O1 to O7 now pass twice on both seeds with the same record, route P passes; take-and-boot 41 of 41; regression so far: B2 O1 to O4 and O7 pass both seeds (O5, O6 machine halves clean, judged halves the verifier's), A4 O1 to O4 pass both seeds, B1 O1 and O2 pass (run stopped in O3). Owed next slice: B1 whole, A6, A5, C6, the take-and-boot pictures; then ready to verify. The builder reports that B2-O5's keyframe set runs one picture behind on B2's own green build too (stepped clock draws at most every 250 ms), a risk for check 4's judged half. Read-only guard: only the verifier's own build/diag/B3-attempt2-taken-car.jpg, as in slice 1, not restored; commit guard clean. Third role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
   }
  ],
  "reviews": [
