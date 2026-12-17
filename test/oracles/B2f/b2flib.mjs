@@ -164,3 +164,35 @@ export async function cabCamera(dist, seed) {
   } catch (e) { rec.error = errText(e); } finally { await g.close(); }
   return rec;
 }
+
+// O5c: in the yard by the frozen cab driver's start (keys): the cab driven 120 steps, then the yard's own Reset
+// (data/labs.json drive_yard.reset) pressed on the pad, then on the keys after another 120 steps: each time the cab
+// back within 1 m of where control was given within 120 steps. The playtester's own reset step presses Triangle
+// whatever the lab says, so its reset-wrong is not read for the yard.
+const RESET_BACK_M = 1;
+export async function yardReset(dist, seed) {
+  const labs = JSON.parse(readFileSync(join(REPO, 'data', 'labs.json'), 'utf8'));
+  const r = labs.drive_yard && labs.drive_yard.reset;
+  const g = await openGame(dist, { seed, log: join(LOGS, `reset-${seed}.jsonl`) });
+  const rec = { seed, reset: r || null };
+  const carNow = () => g.page.evaluate(() => { const s = window.__mon.snapshot(); const v = s.vehicles && s.vehicles.car; return v ? { x: v.x, y: v.y } : null; });
+  try {
+    const mod = await import(pathToFileURL(join(REPO, 'test', 'drivers', 'lab-driving', 'cab.mjs')).href);
+    const watched = {}; for (const c of Object.keys(g.door)) if (typeof g.door[c] === 'function' && c !== 'logFrame') watched[c] = (a) => g.door[c](a);
+    await mod.start(Object.freeze(watched), { seed });
+    const home = await carNow(); rec.home = home;
+    const trial = async (device, control) => {
+      await press(g, 'KeyW', 'down'); await tick(g, 120); await press(g, 'KeyW', 'up');
+      const away = await carNow();
+      await g.door.press({ device, control, action: 'tap' });
+      let back = null;
+      for (let n = 0; n < 120; n += 10) { await tick(g, 10); const c = await carNow(); if (c && home && Math.hypot(c.x - home.x, c.y - home.y) <= RESET_BACK_M) { back = n + 10; break; } }
+      const end = await carNow();
+      return { device, control, awayM: away && home ? +Math.hypot(away.x - home.x, away.y - home.y).toFixed(2) : null, backSteps: back, endM: end && home ? +Math.hypot(end.x - home.x, end.y - home.y).toFixed(2) : null };
+    };
+    if (r) { rec.pad = await trial('pad', r.pad); await tick(g, 60); rec.keys = await trial('keyboard', r.key); }
+    rec.pageErrors = g.errors.length;
+  } catch (e) { rec.error = errText(e); } finally { await g.close(); }
+  rec.pass = !!(!rec.error && rec.pageErrors === 0 && rec.pad && rec.keys && rec.pad.awayM > 3 && rec.keys.awayM > 3 && rec.pad.backSteps !== null && rec.keys.backSteps !== null);
+  return rec;
+}

@@ -1,7 +1,7 @@
 // B2f oracles: node test/oracles/B2f/run.mjs DIST [--out RESULT.json] [--seed N] [--only O1,O7] [--quick] [--own]
 // Each oracle names its source line (STAGE-1-PROMPT heading 5 B2f, its Finish). README.md has the table.
 import { writeFileSync } from 'node:fs';
-import { SEEDS, playtest, faultsOf, walkDrills, bannerSeparated, brakeLamps, resetClash, cabCamera } from './b2flib.mjs';
+import { SEEDS, playtest, faultsOf, walkDrills, bannerSeparated, brakeLamps, resetClash, cabCamera, yardReset } from './b2flib.mjs';
 const args = process.argv.slice(2);
 const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const dist = args[0];
@@ -22,7 +22,7 @@ const PT_ORACLES = [
   { id: 'O2', lab: 'drive', kinds: ['placeholder-slab'], src: "B2f Finish: 'no flat near-black face low at the cab's ends'" },
   { id: 'O3', lab: 'drive', kinds: ['placeholder-boxes'], src: "B2f Finish: 'no plain eight-corner box seen through the cab's glass'" },
   { id: 'O4', lab: 'drive', kinds: ['camera-ignores-stick', 'camera-ignores-mouse', 'camera-no-full-turn'], src: "B2f Finish: 'the right stick and the mouse turn the camera all the way round the cab' (1.2.2)" },
-  { id: 'O5', lab: 'drive', kinds: ['cannot-get-out', 'reset-wrong'], src: "B2f Finish: 'getting out by pad and by keys on flat ground, a slope and against a wall, Reset on a button that clashes with nothing' (6.11.1)" },
+  { id: 'O5', lab: 'drive', kinds: ['cannot-get-out'], src: "B2f Finish: 'getting out by pad and by keys on flat ground, a slope and against a wall, Reset on a button that clashes with nothing' (6.11.1)" },
   { id: 'O6', lab: 'drive', kinds: ['camera-in-solid'], src: "B2f Finish: 'the camera never inside a solid when the cab reverses into a wall' (1.2.2)" },
   { id: 'O8', lab: 'walk', kinds: ['too-dark', 'black-frame'], src: "B2f Finish: 'every street drill readable (the playtester's too-dark check passes)'; B1 finding 1 (review 12)" },
   { id: 'O9', lab: 'both', kinds: ['frank-in-solid', 'cab-in-solid'], src: "B2f Finish: 'no drill start inside a solid'" },
@@ -41,7 +41,8 @@ for (const seed of seeds) {
 }
 for (const o of PT_ORACLES) {
   if (!want(o.id)) continue;
-  if (ownOnly) { if (o.id === 'O5') { const x = resetClash(); report('O5b', o.src, x.padKnown && x.clashes.length === 0, x); } continue; }
+  if (o.id === 'O5') { const x = resetClash(); report('O5b', o.src, x.padKnown && x.clashes.length === 0, x); const y = []; for (const seed of seeds) y.push(await yardReset(dist, seed)); report('O5c', o.src, y.every((r) => r.pass), y); }
+  if (ownOnly) continue;
   const per = [];
   for (const seed of seeds) for (const lab of o.lab === 'both' ? ['drive', 'walk'] : [o.lab]) {
     const r = runs[`${lab}-${seed}`];
@@ -49,7 +50,6 @@ for (const o of PT_ORACLES) {
     per.push({ seed, lab, ran: !!(r && r.ran), why: r && !r.ran ? r.why : undefined, testerErrors: r && r.testerErrors, faults: f });
   }
   let extra = null, extraOk = true;
-  if (o.id === 'O5') { extra = resetClash(); extraOk = extra.padKnown && extra.clashes.length === 0; }
   if (o.id === 'O4') { extra = per.map((p) => runs[`drive-${p.seed}`] && runs[`drive-${p.seed}`].camera); }
   report(o.id, o.src, per.every((p) => p.ran && p.faults && p.faults.length === 0) && extraOk, { per, extra });
 }

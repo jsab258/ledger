@@ -30,7 +30,7 @@ Run: `node test/oracles/B2f/run.mjs DIST [--out RESULT.json] [--seed N] [--only 
 | O2 | no placeholder-slab (flat near-black faces over 0.2 m2 low at either end of the drawn cab) | B2f Finish "no flat near-black face low at the cab's ends" |
 | O3 | no placeholder-boxes (three or more plain eight-corner boxes inside the glass line) | B2f Finish "no plain eight-corner box seen through the cab's glass" |
 | O4 | no camera-ignores-stick, camera-ignores-mouse or camera-no-full-turn in the driving run (stick at rest and driving, all the way round; the mouse) | B2f Finish "the right stick and the mouse turn the camera all the way round the cab"; 1.2.2. O4b (own play): in the cab at rest the right stick up and down 1.5 s each moves the camera's height by at least 0.3 m, opposite ways; the stick right 1 s turns it at least 45 degrees, and 4 s after letting go it is back within 25 degrees of where it rested behind the cab |
-| O5 | no cannot-get-out (pad and keys, flat, slope, wall) or reset-wrong; and the yard's Reset (data/labs.json drive_yard.reset) bound to no act at the wheel, on foot or always in data/verbs.json controls, by its key or its pad button | B2f Finish "getting out by pad and by keys on flat ground, a slope and against a wall, Reset on a button that clashes with nothing"; 6.11.1 |
+| O5 | no cannot-get-out in the driving run (pad and keys, flat, slope, wall); O5b: the yard's Reset (data/labs.json drive_yard.reset) bound to no act at the wheel, on foot or always in data/verbs.json controls, by its key or its pad button; O5c (own play, a guard): the cab driven 5.8 m, then the yard's Reset by its pad button and by its key each puts it back within 1 m of where control was given within 120 steps. The playtester's own reset-wrong is not read for the yard: its reset step presses Triangle whatever the lab says (pt/lib/checklist.mjs reset) | B2f Finish "getting out by pad and by keys on flat ground, a slope and against a wall, Reset on a button that clashes with nothing"; 6.11.1 |
 | O6 (regression guard) | no camera-in-solid in the driving run (the edges script backs away from every wall and building); passes already on the head (the full run, seed 1990), kept as a guard | B2f Finish "the camera never inside a solid when the cab reverses into a wall"; 1.2.2 |
 | O7 | the yard by the frozen cab driver's start; at rest after 120 steps, then W 150 steps and S held 24: the picture while braking holds at least 150 more saturated red pixels (R 150 or over, G and B 90 or under, R at least twice G) than at rest | B2f Finish "the brake lamps lit while braking"; B2 finding 2 (review 13) |
 | O8 | no too-dark or black-frame in the walking run (the playtester's own thresholds: 55% near black or mean brightness under 40 for three drawn frames); and O8b: each of the five drills 120 steps after its start, the picture at most 55% near black and mean luma at least 40 | B2f Finish "every street drill readable (the playtester's too-dark check passes)"; B1 finding 1 (review 12) |
@@ -90,5 +90,18 @@ passes); O5, cannot-get-out by pad on flat ground (Cross moved the cab, then Tri
 (Triangle) left the cab 45.4 m off": the tester's reset in the drive-basics script, to be read against the branch's
 Reset on R1 and F4).
 
-Owed before "B2f tests red": the questions above; seed 20261207 for the playtester's runs; the playtester's runs on the branch (both labs)
-to see each pass.
+Settled by hb-20261217-1753-verify: reset-wrong on the branch is the playtester's own Triangle (O5 reads O5c instead, which
+passes on the branch: RB and F4 bring the cab back from 5.8 m within 10 steps; and on the head, by X and R, as a guard);
+O1's worst trip on the branch is 1.84 m and its floating trips stand at the yard's east edge (the hand-off's own open
+point), so its red there is the game's, not the reading's; O4's mouse at 16 and 19 degrees falls short of the
+tester's bar and stays red; cannot-get-out by pad on flat ground on the branch is left to the builder to show either
+way (its replay is in the run's replays).
+
+The playtester, head, seed 20261207, --quick, driving (18 minutes, hb-20261217-1753-verify): NOT YET with
+cab-under-ground (1,230 trips), placeholder-slab and placeholder-boxes, camera-ignores-stick and -mouse,
+camera-no-full-turn, frank-under-ground (0.27 m) and the crash line 12 times: O1, O2, O3, O4, O11 and O12 red on the
+second seed too; no camera-in-solid (O6, the guard). The walking lab, seed 20261207, --quick (15 minutes): too-dark (9) and black-frame,
+frank-in-solid (the lamp post, 7) and camera-jump (7.3 m, 3): O8, O9 and O10 red.
+
+Every oracle but O6 is red on the head on both seeds, each from the fault it names; O6 and O5c are guards. Left for the
+check, not the opening: the playtester's runs on the branch brought up to date, both labs, both seeds, whole.
