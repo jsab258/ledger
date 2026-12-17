@@ -2,10 +2,10 @@
  "kind": "slice",
  "step": "B3",
  "attempt": 3,
- "slice": 1,
- "run": "hb-20261217-0904-build",
+ "slice": 2,
+ "run": "hb-20261217-1001-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-17T09:59+01:00",
+ "written": "2026-12-17T11:08+01:00",
  "status": "paused",
  "what_changed": [
   "Attempt 2's passing work restored file by file from ad447eeed (stage-1-build changed none of those files since its base): the six drills, list and Reset (B-199, B-203 to B-205), the one wetness value and grip getter (B-200), the drive log, gear change, rock and sounds (B-201, B-206), the timed getin (B-202), the cab's boot and its optional save field (B-208, B-209), the six drivers in test/drivers/lab-driving/ and drive-lib.mjs.",
@@ -15,7 +15,8 @@
   "B-211: on foot in the Driving yard his own camera follows him (player.js stepCamera, as in the walking lab); at the wheel B2's chase camera runs, set again behind a car when he is seated in a different one. Before this, walking to a parked car showed only the cab from behind (the left frame of the attempt 2 failure picture).",
   "B-212: render/rig.js changes into and out of Driving_Loop at once, so his head no longer shows through the roof while a standing pose cross-fades into the seat (the right frame of the attempt 2 failure picture).",
   "data/labs.json: the locked car moved to 10.5, 43, side by side with the open one (4 m north overlapped the open car's 4.24 m body); both carry invented plates (F318 KVN, C771 RDW), builder's first values with src.",
-  "test/builder/b3_take_boot.mjs rewritten for the mend: seated with the cab unmoved, the taken car driven and stopped with the cab unmoved and the log reading that car, left where it stopped, back into the cab, Reset of all three, the locked car forced; it walks against the camera's yaw; SHOTS=dir saves the four pictures."
+  "test/builder/b3_take_boot.mjs rewritten for the mend: seated with the cab unmoved, the taken car driven and stopped with the cab unmoved and the log reading that car, left where it stopped, back into the cab, Reset of all three, the locked car forced; it walks against the camera's yaw; SHOTS=dir saves the four pictures.",
+  "Slice 2: no game file changed (build a8eaf200814a, as slice 1's; the merge of stage-1-build at ecae9b49f changed only build/ records). test/builder/b3_take_boot.mjs takes, with SHOTS set, an overview of the cab and both parked cars from a fixed eye above (the harness view) before and after each take, each captured twice and the second kept (a page's first capture under a fixed view shows the game's own camera)."
  ],
  "files_touched": [
   "src/takecar.js",
@@ -124,12 +125,16 @@
    "Taken car: takecar.js records and G.lab.driving; state.js drivenCar(); drive.js, player.js, main.js, audio.js, seeing.js, ui.js read the car through it; the cab is never moved by taking a car.",
    "Drawing: parkedcars.js buildYardCar and carSeat; sync.js draws each parked car from its record always and seats Frank in the car he drives; rig.js snaps into and out of the driving pose.",
    "Yard camera: chase camera at the wheel (re-set behind a newly entered car), his own camera on foot (main.js yardCam).",
-   "Pictures looked at (seed 1990, scratch only): at the open car's door Frank beside the grey saloon; seated in F318 KVN, head inside the roof, cab not in view and unmoved by the record; between the two cars at the brown car's door; seated in C771 RDW, head inside, the grey car beside."
+   "Pictures looked at (seed 1990, scratch only): at the open car's door Frank beside the grey saloon; seated in F318 KVN, head inside the roof, cab not in view and unmoved by the record; between the two cars at the brown car's door; seated in C771 RDW, head inside, the grey car beside.",
+   "Slice 2 (build a8eaf200814a): B3 O1 to O7 now twice on both seeds with the same record, and route P on seed 20261207, all pass. Regression: B2 O1 to O4 and O7 pass on both seeds (O5, O6: judge owed, the verifier's); A4 O1 to O4 pass on both seeds; B1 O1 and O2 pass on both seeds (keys and pad), its run stopped in O3 at the slice's end. Lints clean.",
+   "Overviews looked at (seed 1990, scratch only): the white cab with its roof sign stands where he left it while he sits in the grey saloon F318 KVN, and again while he forces and sits in the brown C771 RDW; neither saloon carries a roof sign.",
+   "For the verifier: B2-O5's keyframe set runs one capture behind on this machine on B2's own green build (dbcf9c758fbb, built in scratch) as on B3's: frame 2 shows the game's camera, the corners fall in 3 to 6. The stepped clock draws at most every 250 ms (tune.json tech.stepped_clock_draw_gap_ms) and the capture does not wait: not B3's."
   ],
   "next": [
-   "Run B3 O1 to O7 a second time on seed 20261207 (seed 1990 is done twice with the same record) and with --route P on seed 20261207; rebuild first only if the code changes.",
-   "Targeted regression on the same build: test/oracles/B2 (about 40 min), B1 (about 25 min), A4, A5, A6 (S01 from New game) and C6 runners; LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules for the lints if run again.",
-   "If all pass, write the hand-off as ready to verify (attempt 3) with the results; if a regression fails, mend it with a decision line."
+   "Rest of the targeted regression on build a8eaf200814a (rebuild only if the code changes; confirm the id), one browser at a time: B1, A6, A5 and C6. A6 is the longest (S01 from New game, two ten-minute core runs a seed): start it first. C6: set C6_KEYFRAMES to a scratch folder (O6's judged half is the verifier's).",
+   "Then node test/builder/b3_take_boot.mjs /home/claude/dist-b3 1990 once more with SHOTS set (the double capture is not yet run) and look at the four overviews; if all pass, hand off ready to verify (attempt 3). If a regression fails, mend it with a decision line.",
+   "Attempt hours: slice 1 56 min, slice 2 about 68 min; twice the planned hours caps the attempt at 3.6 h, so slice 3 should finish and hand off.",
+   "Lints on this tree are clean; dead rules needs: node harness/dead_rules.mjs --src src --modules /home/claude/ready-start/node_modules. Stopping a runner: never pkill -f a pattern that a queued shell's own command line also holds (it stopped this slice's queue once)."
   ],
   "files": [
    "src/takecar.js: the yard's parked car records, the timed entry and force, G.lab.driving, the yard save snapshot",
@@ -142,31 +147,59 @@
   ],
   "tests_ran": [
    {
-    "test": "node test/builder/b3_take_boot.mjs /home/claude/dist-b3 1990 (build a8eaf200814a)",
+    "test": "slice 1: node test/builder/b3_take_boot.mjs /home/claude/dist-b3 1990 (build a8eaf200814a)",
     "result": "41 of 41 hold"
    },
    {
-    "test": "node test/builder/b3_take_boot.mjs /home/claude/dist-b3 20261207",
+    "test": "slice 1: node test/builder/b3_take_boot.mjs /home/claude/dist-b3 20261207",
     "result": "41 of 41 hold; the four pictures match seed 1990's"
    },
    {
-    "test": "node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 1990 (build a8eaf200814a)",
+    "test": "slice 1: node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 1990 (build a8eaf200814a)",
     "result": "O1 to O7 pass, exit 0: O3 121 rows at 0.876 and 122 at 0.69 by keys and pad; O4 change at 257 heard; O5 one save of 81,179 bytes at 30, 60 and 144 fps, moved 73.3 m; O6 entries 120 and 120 steps across +1.6 and -1.55, exit 60; O7 offStart 0, sameTrack true keys and pad"
    },
    {
-    "test": "node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 20261207",
+    "test": "slice 1: node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 20261207",
     "result": "O1 to O7 pass, exit 0: O3 121 rows at 0.876 and 122 at 0.69 by keys and pad; O5 one save of 80,266 bytes at 30, 60 and 144 fps, moved 73.3 m; O6 entries 120 and 120 steps from both sides, exit 60; O7 offStart 0, sameTrack true keys and pad"
    },
    {
-    "test": "node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 1990, second run (same build)",
+    "test": "slice 1: node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 1990, second run (same build)",
     "result": "O1 to O7 pass, exit 0; every verdict's record identical to the first seed 1990 run"
    },
    {
-    "test": "lints on the tree: determinism_lint --root ., numbers.mjs, dead_rules --src src, data_validator --data data, make_frozen --check, cover_check",
+    "test": "slice 1: lints on the tree: determinism_lint --root ., numbers.mjs, dead_rules --src src, data_validator --data data, make_frozen --check, cover_check",
     "result": "determinism 0 in 122 files, numbers 0, dead rules 0, data validator 0 failures in 292 files, frozen copies match, cover check 0 failures"
+   },
+   {
+    "test": "slice 2: node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 20261207 --route P (build a8eaf200814a)",
+    "result": "O1 to O7 pass, exit 0; O2 18 of 18 (keys, pad, route P); same record as slice 1's seed 20261207 run plus route P's runs: O3 121 rows at 0.876, 122 at 0.69; O4 change heard; O5 one save, 80,266 bytes, at 30, 60, 144 fps; O6 entries 120 steps both sides; O7 same track"
+   },
+   {
+    "test": "slice 2: SHOTS=dir node test/builder/b3_take_boot.mjs /home/claude/dist-b3 1990",
+    "result": "41 of 41 hold; the eight pictures looked at (the first overview showed the game's camera, mended by the double capture, not yet rerun)"
+   },
+   {
+    "test": "slice 2: node test/oracles/B2/run.mjs /home/claude/dist-b3 --seed 1990, then --seed 20261207 (regression; B2_KEYFRAMES and B2_AX11 in scratch)",
+    "result": "both seeds O1 to O4 and O7 pass; O5 and O6 false only for 'judge owed' (no B2_LOOK_VERDICTS or B2_AX11_VERDICTS record), their machine halves clean; 4.5 min a seed"
+   },
+   {
+    "test": "slice 2: node test/oracles/B2/run.mjs DIST --seed 1990 --only O5 on stage-1-build's tree built in scratch (dbcf9c758fbb, B2 green) and on a8eaf200814a",
+    "result": "both: machine half clean, judge owed; both sets one capture behind (frames 1 and 2 the game's camera, corners in 3 to 6)"
+   },
+   {
+    "test": "slice 2: node test/oracles/A4/run.mjs /home/claude/dist-b3 (stopped by me after O3), then --only O4",
+    "result": "O1 to O4 pass on both seeds: control on the landing at 20 s; the walk to Mickey's door (8,310 steps on 1990); input within 100 ms; camera never inside (831 samples, 0 in a wall or body). The first run's O4 line ('browser has been closed') was my stop, not a verdict"
+   },
+   {
+    "test": "slice 2: node test/oracles/B1/run.mjs /home/claude/dist-b3 (stopped at the slice's end)",
+    "result": "O1 and O2 pass on both seeds (the Labs menu with the five labs; every walking drill whole by keys and by pad); O3 onward not reached: rerun whole"
+   },
+   {
+    "test": "slice 2: lints on the tree: determinism_lint --root ., numbers.mjs, dead_rules --src src --modules ready-start, data_validator --data data, make_frozen --check, cover_check",
+    "result": "determinism 0 in 122 files, numbers 0 in 118, dead rules 0, data validator 0 failures in 292 files, frozen copies match, cover check 0 failures"
    }
   ]
  },
- "minutes": 56.0,
- "next_action": "Slice 2 of attempt 3: run B3 O1 to O7 a second time on seed 20261207 and with --route P, then the targeted regression (B2, B1, A4, A5, A6, C6) on one build of this head; mend anything red with a decision line, then hand off ready to verify."
+ "minutes": 68.0,
+ "next_action": "Slice 3 of attempt 3: the rest of the targeted regression on build a8eaf200814a (B1, A6, A5 and C6), then the take-and-boot test with pictures; if all pass, hand off ready to verify; mend anything red with a decision line."
 }
