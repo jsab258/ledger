@@ -1,0 +1,17 @@
+# The Driving yard: the owner's permanent checks. One check a line: a verb, its words, then " -- " and why.
+# Every fault he finds that the tester missed is added here as a line and stays. Verbs: see ../README.md.
+ground cab 0.15 -- 17 Dec: driving the cab onto a sloped area made it sink into the ground
+drive-at slope -- 17 Dec: drive onto every slope near the yard
+drive-at rise -- 17 Dec: drive onto ground that stands above the yard
+never-say pad /\b(?:press|hold|tap)\s+[A-Z]\b/ -- 17 Dec: "Press E" on screen while he plays on the DualSense
+never-say always /\bpad\s+[ABXY]\b/ -- 17 Dec: "pad Y" is an Xbox name; his pad is a PS5 DualSense
+never-say always /\b(?:RT|LT|RB|LB)\b/ -- Xbox trigger and bumper names; the DualSense says R2, L2, R1, L1
+camera-stick cab-rest 2 -- 17 Dec: the right stick did not move the camera in the cab
+camera-stick cab-driving 4 full -- 17 Dec: he expects a full 360 degree orbit round the car with the right stick
+camera-mouse cab-driving -- 17 Dec: the mouse on the keyboard must turn the camera round the car too
+camera-stick foot 3 full -- the right stick turns the camera all the way round on foot
+get-out pad flat -- getting out of the cab by the pad, as the prompt shows
+get-out keyboard slope -- getting out on a slope
+look cab-rear-low "Is anything dark or slab-like hanging under the rear bumper, down to the ground? Describe what is under the rear bumper." -- 17 Dec: a black slab under the cab's rear bumper
+look cab-backseat "Look through the side windows at the seats. Is anything on or by the back seat a plain grey box or a placeholder rather than a real seat, cushion or object?" -- 17 Dec: grey placeholder boxes on the back seat
+look cab-side "Look at the whole cab from the side. Is anything broken, floating, sunk, missing, or obviously a placeholder?" -- the cab as a player walks round it

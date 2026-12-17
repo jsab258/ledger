@@ -1,0 +1,9 @@
+# The walking lab: the owner's permanent checks. One check a line: a verb, its words, then " -- " and why.
+# Every fault he finds that the tester missed is added here as a line and stays. Verbs: see ../README.md.
+ground frank 0.15 -- Frank's feet never under the drawn ground
+never-say pad /\b(?:press|hold|tap)\s+[A-Z]\b/ -- 17 Dec: "Press E" on screen while he plays on the DualSense
+never-say always /\bpad\s+[ABXY]\b/ -- 17 Dec: "pad Y" is an Xbox name; his pad is a PS5 DualSense
+never-say always /\b(?:RT|LT|RB|LB)\b/ -- Xbox trigger and bumper names; the DualSense says R2, L2, R1, L1
+camera-stick foot 3 full -- the right stick turns the camera all the way round on foot
+camera-mouse foot -- the mouse turns the camera on foot
+look frank-close "Look at Frank close up. Is anything broken, sunk into the ground, floating, missing, or obviously a placeholder?" -- the player's own man, close up
