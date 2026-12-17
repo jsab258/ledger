@@ -5,7 +5,7 @@
  "slice": 4,
  "run": "hb-20261217-2345-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T00:45+01:00",
+ "written": "2026-12-18T00:46+01:00",
  "status": "paused",
  "what_changed": [
   "src/main.js (B-222, B-223): resetLabDrill reads where Frank stood before newWeek renews him and passes it to placeLabStart(drill, was). A Reset that leaves him in the space he stood in (the street, or the same built room), not from the wheel, within the camera's arm (cam.dist) of that place no longer cuts the camera: it swings onto the start's heading by the re-centre's own ease (cam.recentre, PC2 fix 10) while easing to the start's arm and pitch. A fresh start, a Reset into another space or from the wheel, or a longer one cuts as before.",
@@ -26,11 +26,11 @@
  "failing_oracles": [
   {
    "oracle": "O11",
-   "last_error": "Whole walking playtester, seed 1990, build 187f7581bbc6: frank-under-ground, 4 trips, 'Frank's feet are 0.50 m under the drawn ground (yard ground)', around x 106, y 20 (the back yards behind 6 Quay Street), script walk-drill-recentre, 'Camera re-centre: the wall of 6 Quay Street (wall)', first step 2097; recording test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json. Not diagnosed or mended: the picture shows him pressed to the coped wall between two back yards. First reading, unproven: the yards' 'yard ground' boxes stand at each plot's own level (render/maptown.js), and the probe's ray from 1.2 m over his drawn feet finds the neighbour's ground, 0.5 m higher, at the wall's line, while render/sync.js streetFootY draws him on his own. The quick walking runs never reached it. The driving half not rerun this slice."
+   "last_error": "Whole walking playtester, seed 1990, build 187f7581bbc6: frank-under-ground, 4 trips, 'Frank's feet are 0.50 m under the drawn ground (yard ground)', around x 106, y 20 (the back yards behind 6 Quay Street), script walk-drill-recentre, 'Camera re-centre: the wall of 6 Quay Street (wall)', first step 2097; recording test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json. Not diagnosed or mended: the picture shows him pressed to the coped wall between two back yards. First reading, unproven: each back yard's 'yard ground' stands flat at its own plot's hill level (render/maptown.js yard, Lv), so two yards can meet 0.5 m apart under their dividing wall, which the picture shows him standing in; and render/sync.js climbs his drawn feet at most 2.5 m/s times the drawn frame's dt (capped 0.05 s) when he moved under a metre, so a 0.5 m rise lags 4 drawn frames (4 trips). The quick walking runs never reached it. The driving half not rerun this slice."
   },
   {
    "oracle": "O10",
-   "last_error": "Whole walking playtester, seed 1990, build 187f7581bbc6 (B-222 only): 1 trip, 5.6 m at the Doors and prompts drill's Reset inside Mickey's office (the Pace and Tight rooms Reset trips gone). Mended by B-223; the probe on 7f6ef36b8594 shows none (Doors, the camera spun 40, 75 and 110 steps: worst 0.36 m). Quick walking run, seed 20261207, build 7f6ef36b8594: not finished inside the slice. The whole walking run not repeated on the final build."
+   "last_error": "Whole walking playtester, seed 1990, build 187f7581bbc6 (B-222 only): 1 trip, 5.6 m at the Doors and prompts drill's Reset inside Mickey's office (the Pace and Tight rooms Reset trips gone). Mended by B-223; the probe on 7f6ef36b8594 shows none (Doors, the camera spun 40, 75 and 110 steps: worst 0.36 m). Quick walking run, seed 20261207, build 7f6ef36b8594: O10 PASS, no camera-jump; its faults.json also clean of too-dark, black-frame, frank-in-solid, frank-under-ground, frank-floating and camera-in-solid (the quick pass never reaches the back yards); only prompt-wrong-buttons (B3b) and 2 drill-not-done by pad cues. The whole walking run not repeated on the final build."
   },
   {
    "oracle": "O1",
@@ -139,7 +139,7 @@
    },
    {
     "test": "test/oracles/B2f/run.mjs --seed 20261207 --only O10 --quick, build 7f6ef36b8594 (final)",
-    "result": "not finished inside the slice"
+    "result": "O10 PASS, no camera-jump; its faults.json also clean of too-dark, black-frame, frank-in-solid, frank-under-ground, frank-floating and camera-in-solid (the quick pass never reaches the back yards); only prompt-wrong-buttons (B3b) and 2 drill-not-done by pad cues"
    },
    {
     "test": "harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules",
@@ -147,7 +147,7 @@
    }
   ]
  },
- "minutes": 60,
+ "minutes": 59,
  "faults": [],
  "next_action": "Mend O11 (Frank's drawn feet 0.50 m under the 'yard ground' at the wall between the back yards behind 6 Quay Street, around x 106, y 20; replay test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json). Then the whole walking run on both seeds on the final build (O8 to O11, O13), the whole driving run on both seeds (O1 first; O2 to O6, O12), A4 O2 with about 15 minutes and B1 O3; then the full oracle set and, if all pass, ready to verify."
 }
