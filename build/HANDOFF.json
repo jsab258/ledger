@@ -1,18 +1,169 @@
 {
- "kind": "failure note",
+ "kind": "slice",
  "step": "B3",
- "attempt": 2,
- "run": "hb-20261217-0743-verify",
+ "attempt": 3,
+ "slice": 1,
+ "run": "hb-20261217-0904-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-17T08:12+01:00",
- "check": "6 the audits: decision line B-207 overturned. Taking a parked car in the Driving yard moves the cab: at the timed finish the game's one car record G.car (Mickey's cab) is put at the parked car's place and heading and the parked car is hidden, so the cab vanishes from where it stood and reappears 8.5 m away as the taken car, and the parked saloon is drawn as the cab. A thing moved with no act (law 2; heading 2 'Played, never set. No teleport and no pin'), and the player sees the wrong car.",
- "seed": "1990 (not seed-dependent: src/takecar.js seatFrom)",
- "game_time": "Driving yard, about 9 s after the yard opened (walk from the cab to the open parked car's door, E, 140 steps)",
- "faults": [],
- "console_errors": [],
- "invariant": "law 2 (every thing moves only by an act someone could have seen); heading 2 build rule 'no teleport and no pin for anyone'",
- "last_screen": "Driving yard, Reset [R] / pad X. Prompt: E Get out. State before E: Frank on foot at 15.72, 43.21, the cab at 23, 42 heading 0, parked cars yard_parked_open at 14.5, 43 and yard_parked_locked at 14.5, 47. After 140 steps: Frank at the wheel at 14.5, 43; G.car at 14.5, 43; yard_parked_open taken and hidden; no car left at 23, 42. Screenshot, left: at the open parked car's door, the prompt Get in the parked car; right: 140 steps after E, the cab, plate E412 TKL and Mickey's Cars roof sign, standing where the saloon stood, Frank's head above its roof line.",
- "screenshot": "build/diag/B3-attempt2-taken-car.jpg",
+ "written": "2026-12-17T09:52+01:00",
+ "status": "paused",
+ "what_changed": [
+  "Attempt 2's passing work restored file by file from ad447eeed (stage-1-build changed none of those files since its base): the six drills, list and Reset (B-199, B-203 to B-205), the one wetness value and grip getter (B-200), the drive log, gear change, rock and sounds (B-201, B-206), the timed getin (B-202), the cab's boot and its optional save field (B-208, B-209), the six drivers in test/drivers/lab-driving/ and drive-lib.mjs.",
+  "1.2.10 mended (B-210, replacing overturned B-207): each yard parked car is its own record in src/takecar.js (x, z, ang, v, dmg, keys, lights, braking, locked; model, colour, plate from data/labs.json drive_yard.parked_cars); G.lab.driving names the one Frank sits in; src/state.js drivenCar() answers it while he is seated, else G.car. drive.js stepCar and exitPoint, player.js carKey, the Get out prompt and the camera, main.js's drill run and stepChase, audio.js's engine, seeing.js and ui.js read the car through it, so the study's one Vehicle is seated at the taken car and the drive log, grip and gear rows are that car's. G.car (the cab) is never written by taking a car: it stays where he left it, drawn there.",
+  "The taken car is drawn as itself wherever it stands (render/parkedcars.js buildYardCar: the cab's carBody, no roof sign, its own colour and plate), never hidden; Frank sits in its own right-hand seat (parkedcars.js carSeat). Getting out leaves it where it stopped (v 0). Reset and every drill start put the cab and both parked cars back at their starts.",
+  "In the yard the standing cars are solid to the car he drives (drive.js yardBodies, three round bodies on the cab's AXLES and half width) and to his feet and exit point (player.js solidFor, drive.js footClear). A save in the yard carries the parked cars and the one he sits in (saving.js car.yard beside B2's car.qr, removed on load; main.js loadWeek seats him in that car; drive.js restoreDriveCab takes the saved study state for it).",
+  "B-211: on foot in the Driving yard his own camera follows him (player.js stepCamera, as in the walking lab); at the wheel B2's chase camera runs, set again behind a car when he is seated in a different one. Before this, walking to a parked car showed only the cab from behind (the left frame of the attempt 2 failure picture).",
+  "B-212: render/rig.js changes into and out of Driving_Loop at once, so his head no longer shows through the roof while a standing pose cross-fades into the seat (the right frame of the attempt 2 failure picture).",
+  "data/labs.json: the locked car moved to 10.5, 43, side by side with the open one (4 m north overlapped the open car's 4.24 m body); both carry invented plates (F318 KVN, C771 RDW), builder's first values with src.",
+  "test/builder/b3_take_boot.mjs rewritten for the mend: seated with the cab unmoved, the taken car driven and stopped with the cab unmoved and the log reading that car, left where it stopped, back into the cab, Reset of all three, the locked car forced; it walks against the camera's yaw; SHOTS=dir saves the four pictures."
+ ],
+ "files_touched": [
+  "src/takecar.js",
+  "src/state.js",
+  "src/drive.js",
+  "src/player.js",
+  "src/main.js",
+  "src/saving.js",
+  "src/audio.js",
+  "src/seeing.js",
+  "src/ui.js",
+  "src/render/sync.js",
+  "src/render/parkedcars.js",
+  "src/render/rig.js",
+  "src/boot.js",
+  "src/labs.js",
+  "src/qr/cab.js",
+  "src/qr/world.js",
+  "data/labs.json",
+  "test/builder/b3_take_boot.mjs",
+  "test/drivers/lab-driving/corners.mjs",
+  "test/drivers/lab-driving/handbrake.mjs",
+  "test/drivers/lab-driving/wetdry.mjs",
+  "test/drivers/lab-driving/chase.mjs",
+  "test/drivers/lab-driving/farestop.mjs",
+  "test/drivers/lab-driving/quayedge.mjs",
+  "test/drivers/lab-driving/drive-lib.mjs",
+  "build/DECISIONS.md",
+  "build/HANDOFF.json"
+ ],
  "failing_oracles": [],
- "next_action": "Third and last attempt, from build/RECOVERY/B3.md on stage-1-build. Keep everything attempt 2 proved (B3 O1 to O7 pass twice on both seeds with the same record, the pad route passes, the lints are clean, B-199 to B-206, B-208 and B-209 accepted) and mend 1.2.10's light form: the taken car is driven as itself, its own record and its own drawn body (model and colour from data/labs.json drive_yard.parked_cars), while the cab stays exactly where Frank left it, drawn there; Frank seated in the taken car's own driving seat, his head inside its roof. Getting back out leaves the taken car where it stopped. Reset puts every car back at its start. The branch's game files were restored to stage-1-build's by one commit; attempt 2's tree is at ad447eeed for reuse file by file."
+ "faults": [],
+ "open_items": {
+  "not_designed": [
+   "Taking parked cars on the town's streets: the prototype's instant 'Break into' hotspot (src/game/cars.js, A27) is left as it was; 1.2.10's light form lives in the Driving yard only.",
+   "Pulling a driver out, the steering lock's extra time and alarms (1.2.10 follow-ups; GV8): the locked yard car has no steering lock.",
+   "A taken car's own handling: every car is driven by the study's one Vehicle with the cab's params (vehicles.json holds no per-model handling); a saloon drives as the cab does.",
+   "A body in the boot, a stop searching it, and a watcher's record of the boot (GV-01 body slot, G13, G17): C11 and C15 per COVERAGE-1.",
+   "Parked cars knocked or pushed by the car he drives: they stand as solid bodies that do not give, as the study's other cars do."
+  ],
+  "cannots": [
+   {
+    "what": "The boot opened 'seen like any act' by a watcher in the yard: no person is in a lab (6.11.1).",
+    "workaround_tried": "Timed open and shut from vehicles.json boot.open_real_s; state on the saved car; the watcher's record is C11/C15's."
+   },
+   {
+    "what": "An authored climb-in, forcing or boot-lid clip: the car code has no hung doors or lid and the rig has no such clip.",
+    "workaround_tried": "Timed moves (120, 360 and 90 logic steps) with their sounds, and the seated pose put on at once at the timed end (B-212); clips owed in owed_art."
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "drive_yard.parked_cars yard_parked_open 14.5, 43 heading north",
+    "source": "builder's first value"
+   },
+   {
+    "row": "drive_yard.parked_cars yard_parked_locked 10.5, 43 heading north (moved from 14.5, 47)",
+    "source": "builder's first value; 4 m north overlapped the open car's body (data/street-dress.json car_family_saloon zF 2.14, zR -2.1)"
+   },
+   {
+    "row": "drive_yard.parked_cars plates F318 KVN, C771 RDW",
+    "source": "builder's first value (invented, the prefix form data/vehicles.json uses)"
+   },
+   {
+    "row": "yard cars as solid bodies: radius 0.82 m at 0 and plus or minus 1.55 m (driving); 1.15 m at 0 and plus or minus 1.3 m (on foot)",
+    "source": "existing rows reused: RULES.driving.cabHalfWidthMetres, data/tune.json code.top.drive.axles, RULES.tom.cabBodyRadiusMetres, code.top.player.n"
+   },
+   {
+    "row": "drive_yard.take_car.force_steps 360, force_reach_m 40, door_within_m 1.6, door_side_m 0.9, door_forward_m 0.3",
+    "source": "1.2.10 Standard (about 6 s); data/tune.json noise.reach_day_m.forced_door; builder's first values (door point), kept from attempt 2"
+   },
+   {
+    "row": "drive_yard.getin.enter_steps 120, exit_steps 60; boot open_steps and shut_steps 90",
+    "source": "1.2.3 Standard; data/vehicles.json boot.open_real_s 1.5 s; kept from attempt 2"
+   }
+  ],
+  "proxies": [],
+  "player_moments": [
+   "In the yard a player on foot walks across blank asphalt to unmarked parked cars and a box; nothing names them until a prompt shows within 1.6 m of a door or the tail, or 1.5 m of the box.",
+   "Getting into a car is a 2 s wait standing at the door, then he is seated at once: no climb-in is drawn.",
+   "Shutting the boot while carrying the box needs the pick (Tab, ArrowDown, E); E alone puts the box back in."
+  ]
+ },
+ "owed_art": [
+  {
+   "what": "a climb-in and climb-out clip for the driver's door (and the door swinging on the car)",
+   "why": "the timed getin of 1.2.3 and 1.2.10 shows Frank standing at the door for 2 s, then seated"
+  },
+  {
+   "what": "a forcing clip (shoulder or tool on a car door) for 1.2.10",
+   "why": "the force is timed (6 s) and heard at the force reach, with no animation"
+  },
+  {
+   "what": "a boot lid that lifts on the cab (carBody has no separate lid)",
+   "why": "GV-01's boot opens and shuts in state and timing; the drawn lid stays shut"
+  }
+ ],
+ "decision_lines": [
+  "B-210",
+  "B-211",
+  "B-212"
+ ],
+ "working_note": {
+  "built": [
+   "Attempt 2's accepted work restored whole (daf15c810). The mend is 8f695009e; decision lines B-210 to B-212 are 387e017a9.",
+   "Taken car: takecar.js records and G.lab.driving; state.js drivenCar(); drive.js, player.js, main.js, audio.js, seeing.js, ui.js read the car through it; the cab is never moved by taking a car.",
+   "Drawing: parkedcars.js buildYardCar and carSeat; sync.js draws each parked car from its record always and seats Frank in the car he drives; rig.js snaps into and out of the driving pose.",
+   "Yard camera: chase camera at the wheel (re-set behind a newly entered car), his own camera on foot (main.js yardCam).",
+   "Pictures looked at (seed 1990, scratch only): at the open car's door Frank beside the grey saloon; seated in F318 KVN, head inside the roof, cab not in view and unmoved by the record; between the two cars at the brown car's door; seated in C771 RDW, head inside, the grey car beside."
+  ],
+  "next": [
+   "Run B3 O1 to O7 a second time on both seeds (same record as the first), and with --route P on seed 20261207.",
+   "Run the take-and-boot test on seed 20261207 if not yet run, and look at its four pictures (SHOTS=dir).",
+   "Targeted regression on the same build: test/oracles/B2 (about 40 min), B1 (about 25 min), A4, A5, A6 (S01 from New game) and C6 runners; LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules for the lints if run again.",
+   "If all pass, write the hand-off as ready to verify (attempt 3) with the results; if a regression fails, mend it with a decision line."
+  ],
+  "files": [
+   "src/takecar.js: the yard's parked car records, the timed entry and force, G.lab.driving, the yard save snapshot",
+   "src/state.js: drivenCar(), the one reader of the car Frank drives",
+   "src/drive.js: stepCar and exitPoint on drivenCar(); yardBodies and footClear make the yard cars solid; restoreDriveCab takes the saved study state",
+   "src/main.js: the yard camera (yardCam), placeDriveStart (initYardTake), loadWeek (yardRestore)",
+   "src/render/sync.js and src/render/parkedcars.js: the parked cars drawn as themselves, Frank's seat in the car he drives",
+   "src/render/rig.js: the driving pose put on at once",
+   "test/builder/b3_take_boot.mjs: the builder's own test of the mend (node test/builder/b3_take_boot.mjs DIST SEED)"
+  ],
+  "tests_ran": [
+   {
+    "test": "node test/builder/b3_take_boot.mjs /home/claude/dist-b3 1990 (build a8eaf200814a)",
+    "result": "41 of 41 hold"
+   },
+   {
+    "test": "node test/builder/b3_take_boot.mjs /home/claude/dist-b3 20261207",
+    "result": "41 of 41 hold; the four pictures match seed 1990's"
+   },
+   {
+    "test": "node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 1990 (build a8eaf200814a)",
+    "result": "O1 to O7 pass, exit 0: O3 121 rows at 0.876 and 122 at 0.69 by keys and pad; O4 change at 257 heard; O5 one save of 81,179 bytes at 30, 60 and 144 fps, moved 73.3 m; O6 entries 120 and 120 steps across +1.6 and -1.55, exit 60; O7 offStart 0, sameTrack true keys and pad"
+   },
+   {
+    "test": "node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 20261207",
+    "result": "O1 to O7 pass, exit 0: O3 121 rows at 0.876 and 122 at 0.69 by keys and pad; O5 one save of 80,266 bytes at 30, 60 and 144 fps, moved 73.3 m; O6 entries 120 and 120 steps from both sides, exit 60; O7 offStart 0, sameTrack true keys and pad"
+   },
+   {
+    "test": "lints on the tree: determinism_lint --root ., numbers.mjs, dead_rules --src src, data_validator --data data, make_frozen --check, cover_check",
+    "result": "determinism 0 in 122 files, numbers 0, dead rules 0, data validator 0 failures in 292 files, frozen copies match, cover check 0 failures"
+   }
+  ]
+ },
+ "minutes": 48.0,
+ "next_action": "Slice 2 of attempt 3: run B3 O1 to O7 a second time on both seeds and with --route P, the take-and-boot test on seed 20261207, then the targeted regression (B2, B1, A4, A5, A6, C6) on one build of this head; mend anything red with a decision line, then hand off ready to verify."
 }
