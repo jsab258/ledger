@@ -22,6 +22,8 @@
       stuckMoveM: 0.15,
       runawayMps: 60,
       blackShare: 0.985,
+      darkShare: 0.55, // 17 Dec, his play: the walking lab 'very dark and hard to see'; review 12 measured 81% near black in Turns
+      darkMeanLum: 40, // a picture whose mean brightness (0 to 255) stays under this is too dark to play
       stepSpikeMs: 50,
     },
     trips: [],
@@ -339,7 +341,7 @@
     const prompts = allSeen('[data-door="prompt"]').map((el) => { const k = el.querySelector('[data-door="key"]'); const control = wordsOf(k); let text = wordsOf(el); if (control && text.startsWith(control)) text = text.slice(control.length).trim(); return { control, text }; }).filter((p) => p.text);
     const panels = allSeen('[data-door="panel"]').map((el) => { const t = el.querySelector('[data-door="title"]'); const title = wordsOf(t); let text = wordsOf(el); if (title && text.startsWith(title)) text = text.slice(title.length).trim(); return { title, text: text.slice(0, 4000) }; }).filter((p) => p.text || p.title);
     const subtitles = allSeen('[data-door="subtitle"]').map((el) => ({ text: wordsOf(el).slice(0, 400) })).filter((x) => x.text);
-    return { prompts, panels, subtitles, nearBlackShare: PT.black };
+    return { prompts, panels, subtitles, nearBlackShare: PT.black, meanLum: PT.meanLum };
   };
   let smallCv = null;
   function readBlack() {
@@ -348,8 +350,10 @@
       if (!smallCv) { smallCv = document.createElement('canvas'); smallCv.width = 64; smallCv.height = 36; }
       const g = smallCv.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0, 64, 36);
       const d = g.getImageData(0, 0, 64, 36).data; let dark = 0;
-      for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) <= 24) dark++;
+      let lum = 0;
+      for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) <= 24) dark++; lum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; }
       PT.black = dark / (64 * 36);
+      PT.meanLum = lum / (64 * 36);
     } catch (e) { /* a canvas that cannot be read: leave the last reading */ }
   }
   // a fixed view for a picture, by the game's own camera override (window.LEDGER_CAM, read when a frame is drawn)
@@ -401,6 +405,9 @@
     for (const n of PT.never || []) { const re = new RegExp(n.re, 'i'); if (n.when !== 'always' && n.when !== PT.device) continue; for (const x of texts) if (re.test(x.text)) trip('list-never-say', `${n.why}: the screen says "${x.text.slice(0, 90)}"`, { words: x.text.slice(0, 120), rule: n.line }); }
     // a black picture: three drawn frames in a row at least 98.5% near-black (one dark frame can be the eye still adapting)
     PT.blackRun = s.nearBlackShare >= PT.cfg.blackShare ? (PT.blackRun || 0) + 1 : 0;
+    // too dark to play (not black): most of the picture near black, or a dim picture overall, for three drawn frames in a row
+    PT.darkRun = (s.nearBlackShare >= PT.cfg.darkShare || (s.meanLum != null && s.meanLum < PT.cfg.darkMeanLum)) && s.nearBlackShare < PT.cfg.blackShare ? (PT.darkRun || 0) + 1 : 0;
+    if (PT.darkRun === 3 && PT.draws > 5) trip('too-dark', `the picture stayed too dark to play for three drawn frames: ${Math.round(s.nearBlackShare * 100)}% near black, mean brightness ${Math.round(s.meanLum || 0)} of 255`, { value: s.nearBlackShare, meanLum: s.meanLum });
     if (PT.blackRun >= 3 && PT.draws > 5) trip('black-frame', `the picture stayed ${Math.round(s.nearBlackShare * 100)}% black for three drawn frames`, { value: s.nearBlackShare });
   }
   function afterDraw(ms) {

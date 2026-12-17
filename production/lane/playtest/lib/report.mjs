@@ -27,6 +27,7 @@ export const KIND_WORDS = {
   nan: 'A value in the game broke (not a number)',
   runaway: 'The cab runs away at an impossible speed',
   'black-frame': 'The picture goes black',
+  'too-dark': 'The picture is too dark to see what to do',
   'console-error': 'The page reported an error',
   'page-crash': "The game's page crashed",
   'cannot-get-out': 'Frank cannot get out of the cab',

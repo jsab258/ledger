@@ -7,3 +7,4 @@ never-say always /\b(?:RT|LT|RB|LB)\b/ -- Xbox trigger and bumper names; the Dua
 camera-stick foot 3 full -- the right stick turns the camera all the way round on foot
 camera-mouse foot -- the mouse turns the camera on foot
 look frank-close "Look at Frank close up. Is anything broken, sunk into the ground, floating, missing, or obviously a placeholder?" -- the player's own man, close up
+look scene-light "Is this picture bright enough for a player to see Frank, the ground and what each drill asks, without straining?" -- 17 Dec, his play: the walking lab "very dark and hard to see stuff"; the machine check too-dark goes with it

@@ -15,3 +15,4 @@ get-out keyboard slope -- getting out on a slope
 look cab-rear-low "Is anything dark or slab-like hanging under the rear bumper, down to the ground? Describe what is under the rear bumper." -- 17 Dec: a black slab under the cab's rear bumper
 look cab-backseat "Look through the side windows at the seats. Is anything on or by the back seat a plain grey box or a placeholder rather than a real seat, cushion or object?" -- 17 Dec: grey placeholder boxes on the back seat
 look cab-side "Look at the whole cab from the side. Is anything broken, floating, sunk, missing, or obviously a placeholder?" -- the cab as a player walks round it
+look scene-light "Is this picture bright enough for a player to see Frank, the ground and what the yard asks, without straining?" -- 17 Dec, his play: the walking lab "very dark and hard to see stuff"; the machine check too-dark goes with it
