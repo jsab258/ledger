@@ -1,0 +1,17 @@
+{
+ "id": "SG1-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261217-1344",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". The two files are well formed and the earlier rounds' points are mended, but F20 relies on a source the document does not list as read and the entry counts do not match the ids listed, so one more s",
+  "escalated": true
+ }
+}
