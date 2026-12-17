@@ -271,7 +271,7 @@ async function boot() {
       if (!(lab && lab.drill)) return false;
       if (code === LAB.reset.key) { resetLabDrill(); return true; }
       // B3 (6.11.3): in the driving yard, Tab (pad LB) opens the yard's list of six drills
-      if (lab.drive && code === 'KeyTab') { panel(drivingYardHTML(), 'labs'); return true; }
+      if (lab.drive && code === 'Tab') { panel(drivingYardHTML(), 'labs'); return true; }
       return false;
     },
     labs: () => {
@@ -926,7 +926,7 @@ function padStep() {
       continue;
     }
     if (lab && lab.drive && press[4]) {
-      onKey('KeyTab');
+      onKey('Tab');
       continue;
     }
     if (press[9]) {
