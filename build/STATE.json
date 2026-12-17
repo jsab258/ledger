@@ -5167,6 +5167,26 @@
    },
    "session_ms": "not reported",
    "note": "Opening B2f: mark checked (first, Opus, share 0); oracles O1 to O13 written from the B2f block and its Finish, reading the frozen AI playtester's machine run and five own plays; own plays calibrated on both seeds (head red, branch pass: O4b, O5b, O7, O8b, O13); the playtester --quick on the head, seed 1990, both labs (O1 to O5 and O8 to O11 red; O6 and O12 not seen in the quick run). The full and second-seed runs and the branch's playtester runs are owed (in_hand). Pictures: none judged. Second role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1658-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T16:58+01:00",
+   "end": "2026-12-17T17:52+01:00",
+   "minutes": 54,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 85,
+     "cache_read": 13402357,
+     "cache_write": 20296,
+     "output": 11128
+    },
+    "note": "this role's share: the session's token_split.py --self less the first two roles'"
+   },
+   "session_ms": "not reported",
+   "note": "Went on with B2f's opening from in_hand: the playtester's full driving run on the head, seed 1990 (O12 red, 42 crash lines; O6 not reproduced, kept as a regression guard) and its quick driving run on the branch (O2, O3, O6, O11, O12 pass; O1, O4 and O5 still fail there, to be settled). README calibration written. Pictures: none judged. Third role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6001,10 +6021,10 @@
  "in_hand": {
   "step": "B2f",
   "job": "opening",
-  "by": "hb-20261217-1605-verify",
-  "at": "2026-12-17T16:57+01:00",
-  "commit": "stage-1-build 61f499df2 plus test/oracles/B2f (this session's commit); branch stage-1-wip/B2f 1e15a432c",
-  "note": "B2f opening in hand. Oracles written in test/oracles/B2f (README, b2flib.mjs, run.mjs, checks/, and pt/, a frozen copy of the AI playtester from lane-2026-11): O1 to O13 from the Finish line, read from the playtester's machine run on both labs plus the oracle's own plays (O4b, O5b, O7, O8b, O13). Calibrated: own plays on both seeds, red on the head and passing on the branch; the playtester --quick on the head, seed 1990, both labs: O1, O2, O3, O4, O5, O8, O9, O10, O11 red. Owed before 'B2f tests red': the full driving runs on the head for O6 (camera in a solid) and O12 (the crash line), not seen in the quick run (keep each as a regression guard, marked so, if the full runs do not show it); the playtester on seed 20261207; the playtester's runs on the branch, both labs, to see each pass. Then commit 'B2f tests red' and set B2f red, attempt 1, slices 0, slices_left 4. Note for the check: the branch changes test/drivers/lab-driving/drive-lib.mjs, a frozen driver (the read-only guard will name it)."
+  "by": "hb-20261217-1658-verify",
+  "at": "2026-12-17T17:52+01:00",
+  "commit": "stage-1-build (this session's commit) with test/oracles/B2f; branch stage-1-wip/B2f 1e15a432c",
+  "note": "B2f opening in hand, second session. Oracles O1 to O13 in test/oracles/B2f (README has every measured value). Head, seed 1990: every oracle but O6 red (own plays on both seeds; the playtester quick on both labs and full on the driving lab, where the crash line showed 42 times); O6 passes on the head in the full run and is kept as a regression guard. Branch, seed 1990, driving quick: O2, O3, O6, O11, O12 pass, but O1 (cab-under-ground 404 trips from 0.15 m, cab-floating 124), O4 (mouse 16 and 19 degrees against the tester's 20) and O5 (cannot-get-out by pad on flat; reset-wrong from the tester's own reset step) still fail: settle each as a fault of the branch or an oracle reading wrong before 'B2f tests red' (a red that stays red on the branch is still a valid red; what matters is that each red comes from the missing capability). Owed: that judgement; the branch's walking run; seed 20261207 for the playtester's runs. Then 'B2f tests red', B2f red, attempt 1, slices 0, slices_left 4. The check will find the branch changes the frozen test/drivers/lab-driving/drive-lib.mjs."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
