@@ -10,9 +10,6 @@ import { BARKS } from './cast.js';
 import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show } from './ui.js';
 import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
-import { LAB } from './labs.js';
-import { takeCarPrompts } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
-import { bootPrompts, bootAtBoot } from './boot.js'; // B3: GV-01, the cab's boot
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
 import { startTalk } from './talk.js';
@@ -374,59 +371,29 @@ function coat() {
   );
   if (G.hooks.sfx) G.hooks.sfx('paper');
 }
-// B3 (1.2.3; verb:getin): getting in takes 1.5 to 2.5 s from door to seated (data/labs.json drive_yard.getin:
-// 120 logic steps), getting out under 2 s (60 steps); counted in the game's own logic steps, never wall time.
-let carMove = null; // { kind: 'in' | 'out', steps }
-export function resetCarMove() {
-  carMove = null;
-}
-function stepCarMove() {
-  if (!carMove) return;
-  carMove.steps += 1;
+function carKey(again) {
   const t = G.tom,
-    c = G.car,
-    G_ = LAB.drive_yard.getin;
-  if (carMove.kind === 'in') {
-    if (carMove.steps >= G_.enter_steps) {
-      carMove = null;
-      t.inCar = true;
-      t.x = c.x;
-      t.z = c.z;
-      t.ang = c.ang;
-      t.v = 0;
-      c.v = 0;
-      cam.idle = N_IDLE_9;
-      feel.early = null;
-    }
-  } else if (carMove.steps >= G_.exit_steps) {
-    carMove = null;
+    c = G.car;
+  if (F.on) return;
+  const early = () => {
+    if (!again) feel.early = { k: 'F', t: TOMS.earlyPressCountsRealSeconds }; // round 6: a press a moment early still counts
+  };
+  if (t.inCar) {
+    if (Math.abs(c.v) > TOMS.cabLeftBelowMetresPerSecond) return early();
     const [x, z] = exitPoint();
     t.inCar = false;
     t.x = x;
     t.z = z;
     t.v = 0;
     feel.early = null;
-  }
-}
-function carKey(again) {
-  const t = G.tom,
-    c = G.car;
-  if (F.on) return;
-  if (carMove) return; // already at the door, getting in or out
-  const early = () => {
-    if (!again) feel.early = { k: 'F', t: TOMS.earlyPressCountsRealSeconds }; // round 6: a press a moment early still counts
-  };
-  if (t.inCar) {
-    if (Math.abs(c.v) > TOMS.cabLeftBelowMetresPerSecond) return early();
-    carMove = { kind: 'out', steps: 0 };
-    feel.early = null;
     if (G.hooks.sfx) G.hooks.sfx('cardoor');
     return;
   }
   if (t.space !== 'street' || !nearCar(TOMS.cabWithinMetres)) return early();
   if (!c.keys) return again ? null : sub('Locked. The keys will be in the office.', '', 'over');
-  carMove = { kind: 'in', steps: 0 };
+  t.inCar = true;
   c.v = 0;
+  cam.idle = N_IDLE_9;
   feel.early = null;
   if (G.hooks.sfx) G.hooks.sfx('cardoor');
 }
@@ -619,10 +586,7 @@ export function buildPrompts() {
       if (hyp(t.x, t.z, d.x, d.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
         out.push({ k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
     }
-    if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
-    // B3 (1.2.10; GV-01): the driving yard's parked cars and the cab's boot come first on the use key (takecar.js, boot.js)
-    const yp = [...takeCarPrompts(), ...bootPrompts()];
-    if (yp.length) out.unshift(...yp);
+    if (nearCar(TOMS.cabWithinMetres)) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
     for (const p of PROPS)
       if (p.hand && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && t.weapon !== p.hand) {
         out.push({
@@ -860,7 +824,6 @@ export function stopWaiting() {
   waitBroken = true;
 }
 export function stepPlayer(dt) {
-  stepCarMove();
   const t = G.tom;
   // keys are on or off; a stick (touch, pad) is analogue
   const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0),

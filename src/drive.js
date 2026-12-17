@@ -13,7 +13,6 @@ import { S } from './render/sync.js';
 import { RULES } from './rules.js';
 import * as QR from './qr/cab.js';
 import { num } from './game/data.js';
-import { LAB } from './labs.js';
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_ABS_0P001 = num('code.top.drive.abs_0p001');
 const N_ABS_0P05 = num('code.top.drive.abs_0p05');
@@ -161,40 +160,7 @@ export function driveLabStart(c) {
   CAB.boxed = null;
   CAB.last = null;
   T.crashCool = 0;
-  if (G.lab && G.lab.drive) G.lab.chase = null;
   QR.seat(c);
-}
-// B3 (6.11.3, Chase drill): the chasing car, from quay-run police.js and traffic.js: it follows behind the cab.
-// Its state rides on G.lab.chase (a lab is outside every save) for sync.js to draw; stepped once a logic step.
-export function stepChase(dt) {
-  const c = G.car;
-  if (!G.lab || !G.lab.drive || !G.lab.drill || G.lab.drill.id !== 'LAB-DRIVE-CHASE') {
-    if (G.lab) G.lab.chase = null;
-    return;
-  }
-  const cfg = LAB.drive_yard.chase_car;
-  if (!G.lab.chase) {
-    G.lab.chase = {
-      x: c.x - Math.sin(c.ang) * cfg.behind_m + Math.cos(c.ang) * cfg.side_m,
-      z: c.z - Math.cos(c.ang) * cfg.behind_m - Math.sin(c.ang) * cfg.side_m,
-      ang: c.ang,
-    };
-    return;
-  }
-  const ch = G.lab.chase,
-    weave = Math.sin(G.played * 1.6) * 0.5,
-    tx = c.x - Math.sin(c.ang) * cfg.behind_m + Math.cos(c.ang) * (cfg.side_m + weave),
-    tz = c.z - Math.cos(c.ang) * cfg.behind_m - Math.sin(c.ang) * (cfg.side_m + weave),
-    dx = tx - ch.x,
-    dz = tz - ch.z,
-    d = hyp(dx, dz),
-    cap = (cfg.top_mph / 2.2369362920544) * dt;
-  if (d > 1e-6) {
-    const k = Math.min(1, Math.min(d, cap) / d);
-    ch.x += dx * k;
-    ch.z += dz * k;
-  }
-  ch.ang = Math.atan2(c.x - ch.x, c.z - ch.z);
 }
 export function restoreDriveCab(car) {
   const saved = car && car.qr;
@@ -351,7 +317,6 @@ export function stepCar(dt, inp) {
     CAB.wedged = false;
     CAB.boxed = null;
     QR.park();
-    QR.stopCabSound();
     return;
   }
   // The car is the driving study's (qr/cab.js). It is sat where the game's car stands whenever the game has moved
@@ -372,7 +337,6 @@ export function stepCar(dt, inp) {
   for (const v of S.traffic) if (v.car.g.visible && hyp(v.x, v.z, c.x, c.z) < N_HYP_12) near.push(v);
   QR.stepCab(dt, dead ? { kx: inp.kx, x: inp.x, y: -N_Y, hb: false } : inp, dead ? 0 : 1 - c.dmg * DRIVING.damageSlowsByShare, near);
   QR.read(c);
-  QR.noteDriveStep(); // B3: one drive-log row a logic step while Frank is at the wheel (LEDGER.driveLog)
   // never inside the town: water, the edge of the map, anything the solver did not hold (a rare deep overlap)
   if (deepIn(c)) {
     c.x = x0;

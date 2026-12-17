@@ -65,16 +65,9 @@ export function labsMenuHTML() {
   const rows = LAB.labs.map((l, i) => l.id === 'LAB-WALK'
     ? `<button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>`
     : l.id === 'LAB-DRIVE' && l.built
-      ? `<button class="btn" data-act="labdrive">${esc(l.name)}</button><button class="btn alt" data-act="drivedrills">${esc(l.name)}: the six drills</button>`
+      ? `<button class="btn" data-act="labdrive">${esc(l.name)}</button>`
       : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
   return `<div data-door="panel"><h1 data-door="title">Labs</h1><p>Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
-}
-// 6.11.3 (B3): the Driving yard's six drills, named in one panel (the Labs menu opens it from its Driving yard entry)
-export function drivingYardHTML() {
-  const rows = (LAB.drive_drills || [])
-    .map((d, i) => `<button class="btn" data-act="drivestart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button>`)
-    .join('');
-  return `<div data-door="panel"><h1 data-door="title">Driving yard</h1><p>Six drills in the driving study's car on the yard's hardstanding. Each fixes a repeatable start: Reset (${esc(keyLabel(LAB.drive_yard.reset.key))}, or pad ${esc(padLabel(LAB.drive_yard.reset.pad))}) puts the cab back there at once. Nothing here is a deed.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="yardback">Back</button></div></div>`;
 }
 // 6.11.2 opening: the walking lab opens with the pad's button check. Each button pressed on the pad lights its
 // PlayStation glyph (6.6: the PS5 pad read through the browser's standard gamepad layout). The buttons are plain
@@ -99,11 +92,8 @@ export function drillPauseHTML(drill, noteText) {
     .join('');
   return `<div data-door="panel"><h1 data-door="title">${esc(drill.name)} paused</h1><p>${esc(drill.name)}: its feel rows, each with its source label.</p><table class="feelrows"><tbody><tr><th>Row</th><th>Value</th><th>Source</th></tr>${rows}</tbody></table><p>Notes: what did you feel? (kept for this drill under ${esc(LAB.notes_key_prefix + drill.id)})</p><textarea data-door="notes" rows="4" style="width:100%;box-sizing:border-box;font:inherit">${esc(noteText || '')}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="labresume" data-focus>Back to the drill</button><button class="btn alt" data-act="labquit">Leave the lab</button></div></div>`;
 }
-const PAD_LABEL = { PadA: 'A', PadB: 'B', PadX: 'X', PadY: 'Y', PadLB: 'LB', PadRB: 'RB', PadLT: 'LT', PadRT: 'RT', PadBack: 'Create', PadStart: 'Options', PadUp: 'D-pad up', PadDown: 'D-pad down' };
-export const padLabel = (p) => PAD_LABEL[p] || String(p || '').replace(/^Pad/, '');
-export const keyLabel = (k) => String(k || '').replace(/^Key/, '');
-export const labBarHTML = (drill, text, done, reset = LAB.reset) =>
-  `<span data-door="title">${esc(drill.name)}</span><span> ${done ? esc(text || drill.done || 'complete') : esc(text) + ' — Reset [' + esc(keyLabel(reset.key)) + '] / pad ' + esc(padLabel(reset.pad))}</span>`;
+export const labBarHTML = (drill, text, done) =>
+  `<span data-door="title">${esc(drill.name)}</span><span> ${done ? esc(text || drill.done || 'complete') : esc(text) + ' — Reset [R] / pad Y'}</span>`;
 
 // ---------- a drill run and its goals ----------
 export function newLabRun(drill) {
@@ -151,65 +141,4 @@ export function labCue(run, t, wetness) {
     if (s === g.alt_surface) return g.cue_alt;
   }
   return g.cue || '';
-}
-
-// ---------- B3: the driving yard's drills (6.11.3) ----------
-// The drills reuse the driving study's controllers and gains (tools/lane/driving_drives.py D1 to D8): each goal is a
-// short stage with a cue, played with the cab's own keys and pad and the game's own physics.
-export function newDriveRun(drill) {
-  return { drill, drive: true, goals: (drill.goals || []).map((g) => ({ ...g, t: 0 })), goalIndex: 0, done: false, prevAng: drill.start.ang, pendingWet: null, chase: null };
-}
-// One logic step of a driving drill. ctx: { tom, car, hb } (hb: keys.Space or the pad's B held). G.weather.wet is
-// switched by the run's pendingWet at the start of the step (main.js) so the drive log and the trace agree.
-export function stepDriveRun(run, ctx, dt) {
-  if (run.done) return run;
-  const g = run.goals[run.goalIndex];
-  if (!g) {
-    if (run.goals.length) run.done = true;
-    return run;
-  }
-  const car = ctx.car,
-    tom = ctx.tom,
-    mph = Math.abs(car.v) * 2.2369362920544,
-    d = angDiff(run.prevAng, car.ang);
-  let ok = false;
-  if (g.kind === 'drive') {
-    if (mph >= g.mph_min) {
-      g.t += dt;
-      if (g.t >= g.seconds) ok = true;
-    }
-  } else if (g.kind === 'wet_drive') {
-    if (mph >= g.mph_min) {
-      g.t += dt;
-      if (g.t >= g.seconds) ok = true;
-    }
-  } else if (g.kind === 'turn') {
-    if (mph >= (g.mph_min || 0) && d * g.dir > 0) {
-      g.t += Math.abs(d);
-      if (g.t >= g.radians) ok = true;
-    }
-  } else if (g.kind === 'handbrake') {
-    if (ctx.hb && mph >= (g.mph_min || 0)) {
-      g.t += Math.abs(d);
-      if (g.t >= g.radians) ok = true;
-    }
-  } else if (g.kind === 'stop') {
-    if (mph <= g.mph_max) {
-      g.t += dt;
-      if (g.t >= g.seconds) ok = true;
-    }
-  } else if (g.kind === 'seated') ok = !!tom.inCar;
-  else if (g.kind === 'out') ok = !tom.inCar;
-  run.prevAng = car.ang;
-  if (ok) {
-    run.goalIndex++;
-    if (run.goalIndex >= run.goals.length) run.done = true;
-    else if (run.goals[run.goalIndex].wet != null) run.pendingWet = run.goals[run.goalIndex].wet;
-  }
-  return run;
-}
-export function driveCue(run) {
-  if (run.done) return run.drill.done || 'complete';
-  const g = run.goals[run.goalIndex];
-  return g ? g.cue || '' : '';
 }
