@@ -1153,11 +1153,12 @@ function placeLabStart(drill, was = null) {
   closePick(); // B-188: a drill's start and its Reset begin with the pick shut
   restoreHands(null);
   cam.pitch = drill.start.pitch != null ? drill.start.pitch : 0.24; cam.dist = drill.start.dist != null ? drill.start.dist : 5.4; cam.idle = 0; cam.yawV = 0;
-  // B2f (O10, B-222; 6.11.2): a Reset that leaves him on the street within the camera's own arm of where he stood
-  // does not cut the camera round him (a cut moved it 5.8 to 7.0 m in one step while he hardly moved): it swings
-  // onto the start's heading by the re-centre's own ease (PC2 fix 10) while it eases in to the start's arm. A fresh
-  // start, a Reset from indoors or from the wheel, or one carrying him further than the arm, cuts as before.
-  const swing = !!was && was.space === 'street' && sp === 'street' && !was.inCar && Math.hypot(t.x - was.x, t.z - was.z) <= cam.dist;
+  // B2f (O10, B-222; 6.11.2): a Reset that leaves him in the space he stood in (the street, or the same built room)
+  // within the camera's own arm of where he stood does not cut the camera round him (a cut moved it 5.6 to 7.0 m in
+  // one step while he hardly moved): it swings onto the start's heading by the re-centre's own ease (PC2 fix 10)
+  // while it eases in to the start's arm. A fresh start, a Reset into another space or from the wheel, or one
+  // carrying him further than the arm, cuts as before.
+  const swing = !!was && was.space === sp && !was.inCar && Math.hypot(t.x - was.x, t.z - was.z) <= cam.dist;
   if (swing) cam.recentre = true;
   else {
     cam.recentre = false;
