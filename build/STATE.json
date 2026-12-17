@@ -869,11 +869,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 59,
    "need": 9,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -883,6 +883,11 @@
     "oracles": "test/oracles/B3/ (O1 to O7), run by node test/oracles/B3/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
     "mark": "\"first, Fable\": checked and right. The Driving yard's six drills, grip following the one wetness value, gear changes heard, getting in and out timed and a yard Reset are a capability the build has not made. On the head with B1's branch merged, B1's Labs menu lists the Driving yard as \"(not built yet)\"; getting in is instant (player.js carKey sets inCar on the press); the cab's grip follows the study's three weather steps (src/qr/world.js: grip 1.0 at wetness 0.4, the study's wetGrip 0.72 at 1.0); the engine is heard but unnamed and no gear change is named. Reuse: EARLIER-WORK.json serves B3 with QR-GATE, QR-DRIVES, QR-SOUND and QR-CHASE, none with a floor (check 8 has nothing to compare); the step block names all four (reuse_check.py: REUSE OK).",
     "note": "Opened ahead of the build by the opening job (cse_018cXTcHAnThFqtPuDZzSaYx, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B3)."
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.21 + one slice US$0.42 within the cap US$15"
    }
   },
   {
@@ -4538,6 +4543,45 @@
    },
    "session_ms": "not reported",
    "note": "review 12 at 2559.0 builder minutes: B1's Turns drill, A5's talk and A6's core played by pad (route P), 20 keyframes judged by this reviewer (keyframe_rubric.py: 0 problems), five code pieces read (four real, src/audio.js voice() thin). Five findings: A6 (by pad, Save and quit to the title did not keep the week: Continue came back 2,541 steps earlier), B1 (the Turns drill near black with Frank hidden; keyboard-only instructions to a pad player), A5 (the talk help keyboard-only to a pad player; voice() thin). Second role of this session (first: hb-20261217-0343-verify, B2 green), so B2 was left out of the draw. Tracker: updated, document u-202612170434. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-0443-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T04:43+01:00",
+   "end": "2026-12-17T05:50+01:00",
+   "minutes": 67,
+   "status": "building (paused)",
+   "checkpoint": "7c7172ddb",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.21 + one slice US$0.42 within the cap US$15",
+   "builder_tokens": {
+    "fresh_input": 295396,
+    "cache_read": 56473728,
+    "cache_write": 0,
+    "output": 182017
+   },
+   "builder_ms": 3541399,
+   "builder_dollars": 0.6459,
+   "price_window": "mixed",
+   "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 79,
+     "cache_read": 3210198,
+     "cache_write": 75691,
+     "output": 15171
+    },
+    "total": 3301139,
+    "messages": 39,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/f0861fdc-7b1e-5236-8fc9-a0a249b9be69.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 1, slice 1 of B3 on Flash (first slice; no wip branch before). Ready-made start and preflight ok. The builder exited 0 after 59 minutes and 206 turns with HANDOFF.json valid, status paused: six drills, drive log, wet grip, gear sounds, get-in timing and six drivers built; it reports full oracle passes for O1, O4 and O7 on seed 1990 and O2, O3 and O5 on seed 20261207, with O6 and the rest of the seed runs still owed (its next_action). Read-only and commit guards clean. Tracker: see tracker field. Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash."
   }
  ],
  "reviews": [
@@ -5323,7 +5367,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-16T22:13+01:00",
+   "at": "2026-12-17T04:13+01:00",
    "percent": 75
   }
  },
@@ -5502,10 +5546,23 @@
      "output": 133400
     },
     "dollars": 0.189
+   },
+   {
+    "run": "hb-20261217-0443-build",
+    "step": "B3",
+    "at": "2026-12-17T04:45:11+01:00",
+    "window": "mixed",
+    "tokens": {
+     "fresh_input": 295396,
+     "cache_read": 56473728,
+     "cache_write": 0,
+     "output": 182017
+    },
+    "dollars": 0.6459
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 2.2072,
+  "week_dollars": 2.8531,
   "look_steps": [
    "C5",
    "C5b",
