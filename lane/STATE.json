@@ -1,12 +1,21 @@
 {
  "id": "RT1-C3",
- "slices": 1,
- "status": "continue",
+ "slices": 2,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261217-1418",
    "slice": 1,
    "status": "continue"
+  },
+  {
+   "run": "lane-20261217-1418",
+   "slice": 2,
+   "status": "done"
   }
- ]
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": "(no MUST finding), the four files can be taken in as raw material for the advisor, with the notes above as optional tidying."
+ }
 }
