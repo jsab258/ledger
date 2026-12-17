@@ -5803,6 +5803,11 @@
    "at": "2026-12-16T21:36:00+01:00",
    "by": "advisor",
    "why": "Review 11's two findings (A1's street greeting says Morning at any hour; A5, Frank's talk line hard to read) are faults in green steps for the side list; B2's two failed attempts were Flash's two first tries under his rule (the cab in the harbour basin, then Frank in the passenger seat), each found by its check and escalated properly (RECOVERY/B2.md, O5's start frame amended with an audit line); the third and last attempt goes to Opus as the rule says. No step's work is churning. The build goes on: B2's third attempt."
+  },
+  {
+   "at": "2026-12-17T08:12:00+01:00",
+   "by": "advisor",
+   "why": "Cleared ahead of the 08:42 start, which would pause on three failure events since B2's green: review 12's five findings are faults in green steps for the side list; B3's two failed attempts were Flash's two first tries under his rule (no code home for 1.2.10 and GV-01, then taking a parked car moved the cab), each found by its check and escalated properly; the third attempt goes to Opus as the rule says. No step's work is churning. The build goes on: B3's third attempt."
   }
  ]
 }
