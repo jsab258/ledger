@@ -17898,16 +17898,6 @@
    "basis": "none",
    "chosen": true,
    "status": "working"
-  },
-  {
-   "key": "cam.cab.hand_swing_most_radians_per_second",
-   "value": 12,
-   "unit": "rad/s",
-   "group": "cam",
-   "src": "builder's first value (B-214): the fastest the cab camera swings round the car after the player's own look (mouse or right stick), about 690 degrees a second; a flick a human makes over several frames is followed at once, and the camera never moves more than about 1.1 m round its 5.5 m arm in one logic step",
-   "basis": "none",
-   "chosen": true,
-   "status": "working"
   }
  ]
 }

@@ -36,6 +36,14 @@ try {
     console.log('while driving to', X, Y, JSON.stringify(await summary()));
   }
   for (const k of [...held]) await hold(k, false);
+  if (process.env.B2F_ROLL_OUT) {
+    // left to roll back down the bank with no pedal, then the get-out pressed while it rolls (pad Triangle)
+    await tick(30);
+    const a = await car(); const pressAt = step;
+    await g.door.press({ device: 'pad', control: 'PadY', action: 'down' }); await tick(4); await g.door.press({ device: 'pad', control: 'PadY', action: 'up' });
+    let outAt = null; for (let n = 0; n < 300 && outAt === null; n += 10) { await tick(10); if (!(await g.page.evaluate(() => window.LEDGER.G.tom.inCar))) outAt = step - pressAt; }
+    console.log('rolling get-out: speed at the press', a.v.toFixed(2), 'm/s; out after', outAt, 'steps; cab now', JSON.stringify(await car()), 'page errors', g.errors.length);
+  }
   await hold('KeyS', true); await tick(45); await hold('KeyS', false); await hold('Space', true);
   await g.page.evaluate(() => { window.__mine = []; });
   await tick(180);

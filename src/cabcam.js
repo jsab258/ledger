@@ -14,7 +14,6 @@ import { defaultParams } from './qr/params.js';
 import { OLD } from './render/core.js';
 import { drawnGroundAt } from './qr/world.js';
 import { cameraBlocked } from './game/mapwalk.js';
-import { num } from './game/data.js';
 
 const MARGIN = 0.35; // metres the camera keeps from a wall or post
 const SAMPLE = 0.12; // metres between the arm's tests
@@ -45,7 +44,7 @@ export const CAB_CAM = new ChaseCam(defaultParams(), yard);
 const LOOK = { yaw: null, pitch: null };
 // B2f (1.2.2, B-214): the hand's turn not yet given to the camera's place round the car, and the fastest it is given
 const SWING = { left: 0 };
-const HAND_SWING_MOST = num('cam.cab.hand_swing_most_radians_per_second');
+const HAND_SWING_MOST = CAB_CAM.p.camHandSwing;
 const TAU = Math.PI * 2;
 const wrap = (a) => a - TAU * Math.floor((a + Math.PI) / TAU);
 
