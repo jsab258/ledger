@@ -1,19 +1,27 @@
 entry,title,kind,impact,general_law_home
 2.6.8 (with 2.6.2 and 4.3.7),Bought men and squaring the law,conflicts,1,G16 (with G04 and 1.7.2)
 2.6.4 (system pass),Custody as hours: the station as a place,conflicts,1,G14 (with G13 and G15)
-2.7.5,Purses tills and shops: the haggle,missing general law,1,G04 (with 1.7.2)
+2.7.5,Purses tills and shops: the three-offer haggle,missing general law,1,new (extending G04 and 1.7.2)
 2.5.2,Stopping a witness: bribe and word-yield formulas,conflicts,1,G04 (with 1.7.2 and G16)
 1.4.1 (with 4.3.4),Reading watchers: Ada in her dark front room,conflicts,1,G12 (with G09)
+RT2-13,Robbed when beaten: named beaters and named exclusions,redundant,1,1.3.9 (with G16 G04 and Q13)
 WI-P14 (with WI-P01 and RT2-06),Ron and Sheila cannot be dismissed in Act I,conflicts,2,G10 and RT2-06
 2.18 (follow-up),Casualty and the police,conflicts,2,G16
-2.2.2 / RT2-03,The fourth knowing trigger at the office,missing general law,2,new (with 2.2.2 and G11)
+2.2.2 / RT2-03,The fourth knowing trigger at the office,missing general law,2,new (with G11 and the moat gate)
 2.6.10 (follow-up),The officers there: Ellis's calls and fire list,redundant,2,G15 and G16
 2.10.4 (with 3.5.5),The Fixer's three products,redundant,2,G04 and G10
-2.13 / RT-12,War trigger counts only Frank's men,missing general law,2,new (with G12 and G26)
+2.13 / RT-12,War trigger counts only Frank's men,missing general law,2,new (with G12 for perception)
 WI-P15,Beaten again and again: Ron comes to fetch him,redundant,2,G08
+2.6.6 / RT2-17,War stop and search at two fixed points,missing general law,2,new (with G14 and G15)
+1.3.12,Fighter types: each outfit has a way,redundant,2,G10 (with 1.3.12 rows)
+2.10.3,Pressures and answers: named rivals fixed styles,redundant,2,G10 and RT2-08
+CS-32,Where weapons come from: Rita and Wayne stock,redundant,2,G04 and G13 (with G07)
+3.2.7 (system pass),Calling on people: Ron and Sheila named for work talk,redundant,2,G07 and G08 (with call rule)
+2.17.2 / 2.7.9,Agar and Co only agent serves Agar first,redundant,3,G01 G07 G08 and G20
 FIT-G10,Opening hours: the newsagent every day,redundant,3,G20
 LH-08,The bribe: rare costly risky,conflicts,3,G16 and G04
 LH-01 (system pass),Any officer killed on duty,redundant,3,CS-27 system pass and G15 and G16
 LH-13,Women officers and Ellis,redundant,3,G15 and G22
-LH-03,Door to door men stopped: routes to Mickey's,missing general law,3,G15 (with G14)
+LH-03,Door to door men stopped: routes to Mickey's,redundant,3,G15 (with G14)
 4.2.3 (system pass),Customs as a power: the officer who never reports by trade,conflicts,3,G16
+RT2-06,The firm failing for good: Pauline leaving and office phone,redundant,3,2.11.4 (with G22)
