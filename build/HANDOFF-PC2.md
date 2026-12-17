@@ -123,3 +123,27 @@ What it found, and what was done:
   woman sunk in the counter. Left: town art and people, not these labs' listed faults.
 - Words: mixed pad and key names, prompts that wrap or cover Frank, "car two", stale bar text (wet flags on dry
   flags, dry flags indoors). Not mine (B3b), or the drills' cue words, left as they are.
+
+## 5. Build oracles, both seeds (1990 and 20261207), on the final build
+
+Run as the READMEs say (`node test/oracles/Bn/run.mjs DIST`), with playwright taken from the tester's folder.
+
+- B1: O1 to O6 all pass, on both seeds, by keys and by pad (Tight rooms and Doors finish by pad here, by the
+  game's own drivers: the tester's two "drill not done" are its cue follower).
+- B2: O1, O2, O3, O4 and O7 pass (O7: camera.js, vehicle.js and params.js still the study's own). O5 and O6 have
+  a judged half owed to the blind judge or the verifier (no verdict records on this Mac, which has no API key);
+  their machine halves found nothing.
+- B3: O1, O2, O3, O5, O6 and O7 pass (O7: Reset by F4 and by R1 puts the cab back at its start). O4 fails, the
+  same way on the build before any fix (run apart with --only O4): in its own gear run the engine sound is never
+  seen at the gear change ("engine": false). Not caused here; left for B3's builder.
+- The numbers lint (harness/numbers.mjs): 0 numbers over the record in 0 of 118 files.
+
+## 6. The final tester reports' verdict lines
+
+- Driving yard: "The Driving yard: NOT YET", 10 machine-check faults (before: 22). Build 5244d69ba917, seed 1990.
+- Walking lab: "The walking lab (Walking and camera): NOT YET", 6 machine-check faults (before: 21).
+
+NOT YET is still the verdict on both: what holds it is listed in section 3 (the tester's lagging wheel height,
+its Triangle Reset and 1.5 s get-in wait, its cue follower; the camera at the yard's east edge; three dim
+entry halls; B3b's words). The reports, fault pictures and look views, before and after, are in
+ledger-reading, playtest-runs/2026-12-17-pc2-fix.
