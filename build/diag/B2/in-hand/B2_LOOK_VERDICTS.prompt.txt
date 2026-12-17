@@ -1,0 +1,38 @@
+You are a judge of keyframes from a game in development, a 1990 British port town. You are told nothing about who or what made it; judge only what you see against the standard below. For every keyframe answer the four questions, each with pass true or false and a one-line reason of what you see.
+
+The questions:
+- scene_readable: Is the scene readable: a lit, drawn picture in which a player can tell where Frank is and what the place is? Fail when: fail when the place cannot be told, Frank cannot be found, the picture is smeared, broken, half drawn, or a placeholder (grey boxes, untextured shapes standing for finished art where the step's Finish says art)
+- people_grounded: Are the people grounded: standing, sitting or walking on the ground or floor, at their right size, none floating, sunk, clipped through walls or furniture, or T-posed? Fail when: fail on any person floating, sunk into the ground, sliding without stepping, intersecting a wall, car or another person, at the wrong scale, or in a bind pose; with no person drawn, pass only when the state has nobody in view
+- interface_legible: Is the interface legible and unclipped: every word the game draws fully inside the frame and its own box, large enough and with enough contrast to read? Fail when: fail on words cut off, overlapping each other, unreadable over the scene, in the wrong language or era, or a prompt naming a key the action does not use
+- action_matches_state: Does the action match the state: what the picture shows is what the run says is happening at that moment (the checkpoint's note and expectation)? Fail when: fail when the picture contradicts the note: a talk with nobody facing Frank, a cut scene still showing after control is said to be back, night drawn at noon, a door said to be open drawn shut, a drive with no car
+
+The standard and the game state at each frame (from the checker):
+What is being judged: the cab of a 1990 British port-town game, in a lab called the Driving yard, standing at rest at the yard's start on an open hardstanding of level asphalt. Frank, the player's man, sits at the wheel. Britain drives on the left, so a British car's wheel is on the right-hand side of the car and the driver sits in the right-hand front seat.
+
+The standard (the step's own lines):
+- The cab's look starts from the driving study's own car: a lofted body (not a box), glass that can be seen through to the seats and the wheel, mirrors, wipers, and a readable invented number plate.
+- No real make, maker's name or badge on the car.
+- The cab carries the firm's roof sign and a plate (the firm's minicab).
+- Never worse than before: the cab must be at least as good as the earlier study's own car, whose four corner pictures are given as the floor.
+- Frank is seated in the right-hand (driver's) seat behind the wheel, grounded in the seat, not floating, not clipped through the body, nothing of him showing below the sills.
+
+The game state at each frame (each set is one seed; both sets show the same moment):
+- Every frame: the cab at rest at the yard's start, Frank at the wheel, control his, dry, daylight, afternoon. The Labs bar at the top names the Driving yard and its Reset key.
+- Frames 1 and 6 (start and end): the game's own chase camera behind the cab.
+- Frames 2 to 5 (checkpoints): fixed cameras about 6 m out and 1.5 m up at the cab's four corners. The notes' corner names are turned left for right by the test (a fault in the test, not the game), so read them by what they show: frame 2 is the front-left corner, frame 3 the front-right corner, frame 4 the rear-left corner and frame 5 the rear-right corner. A frame that is a clear view of the cab at rest with Frank at the wheel matches the state.
+
+Set B2-look-1990, frame 1 (start): the game's own camera behind the cab at rest, Frank at the wheel (the run expects: {"control": {"movesFrank": true}})
+Set B2-look-1990, frame 2 (checkpoint): fixed camera: the cab at rest, front corner (right)
+Set B2-look-1990, frame 3 (checkpoint): fixed camera: the cab at rest, front corner (left)
+Set B2-look-1990, frame 4 (checkpoint): fixed camera: the cab at rest, rear corner (right)
+Set B2-look-1990, frame 5 (checkpoint): fixed camera: the cab at rest, rear corner (left)
+Set B2-look-1990, frame 6 (end): the game's own camera behind the cab, Frank at the wheel, control his (the run expects: {"control": {"movesFrank": true}})
+Set B2-look-20261207, frame 1 (start): the game's own camera behind the cab at rest, Frank at the wheel (the run expects: {"control": {"movesFrank": true}})
+Set B2-look-20261207, frame 2 (checkpoint): fixed camera: the cab at rest, front corner (right)
+Set B2-look-20261207, frame 3 (checkpoint): fixed camera: the cab at rest, front corner (left)
+Set B2-look-20261207, frame 4 (checkpoint): fixed camera: the cab at rest, rear corner (right)
+Set B2-look-20261207, frame 5 (checkpoint): fixed camera: the cab at rest, rear corner (left)
+Set B2-look-20261207, frame 6 (end): the game's own camera behind the cab, Frank at the wheel, control his (the run expects: {"control": {"movesFrank": true}})
+The floor: the agreed earlier work these frames must be at least as good as, at the same places. Compare and give one floor verdict: pass true when the game's frames are at least as good, with the main differences you see. quay-run-car-own-front-corner-2-2026-12-14.jpg, quay-run-car-own-front-corner-2026-12-14.jpg, quay-run-car-own-rear-corner-2-2026-12-14.jpg, quay-run-car-own-rear-corner-2026-12-14.jpg
+
+Answer with JSON only: {"keyframes": [{"set": "...", "n": 1, "verdicts": {"scene_readable": {"pass": true, "why": "..."}, ...}}, ...], "floor": {"pass": true, "why": "..."}}
