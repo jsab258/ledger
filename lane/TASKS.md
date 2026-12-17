@@ -1,6 +1,6 @@
 # RT1 tasks (slice 1) - all done
 
-1. [x] Branch dates, first commit, commits per month and per branch (137 days, 11,039 all-branch commits, 7,347 main line). Result in TIMELINE.md size table.
+1. [x] Branch dates, first commit, commits per month and per branch (147 days, 11,039 all-branch commits, 7,347 main line). Result in TIMELINE.md size table.
 2. [x] Read RULINGS.md whole (80 top-level lines, 8 sub-lines). Used in TIMELINE, LESSONS-RAW, HIS-ROLE.
 3. [x] Read FOR-JAFAR.md overview and sample; DECISIONS archive (889 entries) and lane copy (628 entries) by count and sample. Used in all four files.
 4. [x] Read NOTEBOOK.md and RECIPE.md headings (279 and 51) and RECIPE chapters 0-14 and lessons. Used in LESSONS-RAW.
