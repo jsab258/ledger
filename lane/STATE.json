@@ -1,7 +1,7 @@
 {
  "id": "RT1",
- "slices": 1,
- "status": "continue",
+ "slices": 2,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261217-1344",
@@ -20,7 +20,7 @@
    "note": ""
   }
  ],
- "minutes": 7.0,
- "dollars": 0.1098,
+ "minutes": 10.1,
+ "dollars": 0.1688,
  "fix_rounds": 1
 }
