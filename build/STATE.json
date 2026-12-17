@@ -929,6 +929,28 @@
    "green_commit": "0356dafa6"
   },
   {
+   "id": "B2f",
+   "title": "The labs mended from the AI playtest",
+   "share": 0,
+   "planned_hours": [
+    0.5,
+    1.0
+   ],
+   "mark": "first, Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "need": 0,
+   "builder": "opus, trial",
+   "added": {
+    "at": "2026-12-17T15:15:00+01:00",
+    "by": "advisor",
+    "why": "the second account's fixes of B1 and B2 (pc2/fix-b1b2, 7 commits, hand-off build/HANDOFF-PC2.md) checked as a step before B3b; Opus (his pick A of 11:57: fixes by Opus); the builder finds the work on stage-1-wip/B2f"
+   }
+  },
+  {
    "id": "B3b",
    "title": "Every prompt names the control in his hands",
    "share": 0,
@@ -965,7 +987,7 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 12,
-   "builder": "fable",
+   "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
    "opened": {
     "at": "2026-12-16T01:13+01:00",
@@ -973,7 +995,15 @@
     "oracles": "test/oracles/B4/ (O1 to O6), run by node test/oracles/B4/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
     "mark": "\"first, Fable\": checked and right. The fight core as the blueprint sets it (one fight model with no combat mode, the verb book's strike, guard and grab, the blow timings, the takedown from behind, the four named sound layers) is a capability the build has not made. On the head the prototype's street ladder (src/fight.js) runs on its own keys (Q, R, J, U, K, Space) inside a fight state that drops presses outside it; the door wires no mouse, though the verb book binds strike and guard to it; every fight sound is unnamed; F with a man ahead is the cab key; B1's Labs menu (not yet green) lists the Fight ring as not built. Reuse: EARLIER-WORK.json serves B4 with MELEE-DRILLS (melee_drills.py and FEEL-TARGETS-MELEE), no floor; the step block names both; the oracles read the fight through melee_drills.py's event format, so check 8 has nothing to compare and the same record later scores Unreal.",
     "note": "Opened ahead of the build by the opening job (cse_018cXTcED8GoZYkfRkVSTdQr, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B4)."
-   }
+   },
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B5",
@@ -990,7 +1020,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 9,
-   "builder": "fable"
+   "builder": "opus, trial",
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B6",
@@ -1007,7 +1045,7 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable",
+   "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
    "opened": {
     "at": "2026-12-16T01:13+01:00",
@@ -1015,7 +1053,15 @@
     "oracles": "test/oracles/B6/ (O1 to O7), run by node test/oracles/B6/run.mjs DIST [--only O1,O3] [--route P|R|pick] [--seed N]; drivers owed as its README says",
     "mark": "first, Fable: checked. The build has not made this capability. On stage-1-build's head with stage-1-wip/B1 merged locally (build f9eaf2e668c4) the Labs menu shows the Stealth yard as not built; there is no stealth drill, no lab bot, no read of the sight and sound map (no light value on Frank, no noise reach by surface, no port of the town code's perception) and no light cue at the picture's corners. src/seeing.js and src/game/pieces/eyes.js are the prototype's own seeing (its own multipliers): earlier work, not the capability. Reuse: EARLIER-WORK.json serves B6 with TOWN-PERCEPTION (no floor); the block's Reads names its paths, and O3 holds \"the lab follows them, or a decision line says why not\".",
     "note": "Opened ahead of the build by the opening job (cse_018cXTcFr4Yoe69Kf2odzZy6, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B6). Before B6 is built: the advisor's rulings on OPENING.md's open points (the sight reach, town code against CS-12; hearing by day, 2.2.4 against CS-12), and O7's wet half reads the look's LEDGER.wet()."
-   }
+   },
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B7",
@@ -1049,7 +1095,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 9,
-   "builder": "fable"
+   "builder": "opus, trial",
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B8b",
@@ -1066,7 +1120,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "opus, trial",
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B8c",
@@ -1083,7 +1145,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "opus, trial",
+   "builder_before": "fable",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "B9",
@@ -1100,7 +1170,15 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 1,
-   "builder": "opus, fable rescue"
+   "builder": "opus, trial",
+   "builder_before": "opus, fable rescue",
+   "amended": [
+    {
+     "at": "2026-12-17T14:30:00+01:00",
+     "by": "advisor",
+     "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
+    }
+   ]
   },
   {
    "id": "C1",
@@ -6096,6 +6174,20 @@
    "builder": "opus",
    "until": "2026-12-21T13:00:00+01:00",
    "why": "his pick A of 15 Dec 08:17: this week, after two failed Flash attempts, a look step falls back to Opus, not Fable (the weekly limit)"
+  },
+  "labs_claude_first": {
+   "steps": [
+    "B4",
+    "B5",
+    "B6",
+    "B8",
+    "B8b",
+    "B8c",
+    "B9",
+    "B7"
+   ],
+   "at": "2026-12-17T14:26:00+01:00",
+   "why": "his pick A: Opus first on the labs; find where Flash works best, use it fully, assess fairly"
   }
  },
  "trial": {
