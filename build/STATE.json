@@ -4952,6 +4952,31 @@
    },
    "session_ms": "not reported",
    "note": "attempt 3, slice 4 (the last) of B3 on Opus (subagent at maximum effort). Preflight ok. Returned ready to verify after 31 minutes and 58 tool calls, hand-off valid; no game file changed (build a8eaf200814a). A6-O2 passes on both seeds (the same record unbroken and continued). Everything RECOVERY/B3.md asks is now run on that build, except: B2 O5 and O6 judged halves (the verifier's), C6 failing only for the missing LEDGER.wet() read as on stage-1-build, route R not valid for the labs until b3lib's mark window is amended. The builder notes that slice 3's named local commit hashes are not on the branch; the work is in the checkpoints c2e252a2c, 77e014bc3, 83629d138, 11c5fe486, 225b20887 and 4e4a7c7a0. Attempt 3 used about 3.55 h of its 3.6 h cap. Read-only guard: only the verifier's own failure picture, as before, not restored; commit guard clean. Fifth role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1243-verify",
+   "role": "verify",
+   "step": "B3",
+   "start": "2026-12-17T12:43+01:00",
+   "end": "2026-12-17T13:42+01:00",
+   "minutes": 59,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 181,
+     "cache_read": 11643376,
+     "cache_write": 148454,
+     "output": 34807
+    },
+    "total": 11826818,
+    "messages": 92,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/386032f0-8683-5afc-b381-e60b27bc566a.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Checked B3 attempt 3 (ready). Checks 1, 2, 3, 5 and 7 pass, check 6 drafted with B-210 to B-212 accepted, check 4 part run: A3-O1's probe could not hear data/sounds.json once it was imported with two import attributes (esbuild keys the input with them); amended on stage-1-build af5944bbf with an audit line and a planted fault, A3 then passes twice. Owed in in_hand: A4-O2 alone, A6, B2-O5 and O6's judged halves, A1, A2, A4a, B1, C5, C5b. Pictures: B2-O5 by the blind judge (12 frames, 0 fails); not blind otherwise: commit subjects naming the builder were seen before the checks. Tracker: see below. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5738,8 +5763,21 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "B3 attempt 2 failed at 08:03 on 17 Dec by hb-20261217-0743-verify (check 6, B-207); escalated, attempt 3 red; nothing in hand"
+  "step": "B3",
+  "run": "hb-20261217-1243-verify",
+  "at": "2026-12-17T13:40+01:00",
+  "kind": "check of attempt 3 (ready)",
+  "commits": {
+   "wip": "16e4db22d (stage-1-wip/B3 before the up-to-date merge)",
+   "build": "af5944bbf (stage-1-build, with the A3-O1 probe amendment)",
+   "game_build": "a8eaf200814a"
+  },
+  "seeds": [
+   1990,
+   20261207
+  ],
+  "done": "Ready-made start matched; no replay for B3 on lane-2026-11. Check 1 clean: read-only guard on base 0f4225ae6 flags only build/diag/B3-attempt2-taken-car.jpg, the attempt 2 verifier's own failure picture (9f3658443); hand-off valid, faults empty. Check 2: B3 O1 to O7 pass twice on both seeds, the records the same but the real-time list of sounds heard. Check 3: route P on seed 20261207 (O2, O3, O6) passes; route R not valid for the labs (its mark falls after every drill ends; amendment still owed, as in RECOVERY/B3.md). Check 5 static: determinism lint 0 in 122, numbers lint 0 in 118, dead rules 0, data validator 0 in 292, frozen copies match, cover check 0, door outputs pass the contract (49,478 lines). Check 5 monitors: 6,000 ticks walking on this build and the head side by side, the same ten kinds, none new (only tick-budget counts differ, run under load). Check 6 drafted: B-210, B-211 and B-212 accepted (builder's take-and-boot test 41 of 41 on seed 1990; pictures looked at: the cab stays at 23, 42, Frank in the grey saloon's right-hand seat, nothing jumps). Check 7: the 13 rows homed as attempt 1's verifier read them; no save bump (car.yard optional, as B-209 and B-191). Check 4 so far: A3 O1 to O4 pass twice (after the probe amendment af5944bbf, audit line in DECISIONS.md); A5 O1 to O4 pass; A4 O1 and O3 pass; B2 O1 to O4 and O7 pass; B2-O5 judged by the blind judge: 12 frames, 0 fails, floor pass (record and standard in build/diag/B3/in-hand/).",
+  "owed": "A4-O2 (timed out at 20 minutes under five browsers: 'no output'; re-run alone), A6 (S01 from New game; running when this session ended), B2-O5 re-run with B2_LOOK_VERDICTS set to the stored record, B2-O6's judged half (B2_AX11_VERDICTS), then A1 (A1-O2 alone), A2, A4a, B1, C5 and C5b's machine oracles; then green or failure. Check 8: no floor (QR-GATE, QR-DRIVES, QR-SOUND and QR-CHASE carry none)."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
