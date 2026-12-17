@@ -869,11 +869,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 2,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 112,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 150,
    "need": 9,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -885,9 +885,9 @@
     "note": "Opened ahead of the build by the opening job (cse_018cXTcHAnThFqtPuDZzSaYx, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B3)."
    },
    "attempt_builder": {
-    "attempt": 1,
+    "attempt": 2,
     "builder": "flash",
-    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.21 + one slice US$0.42 within the cap US$15"
+    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.97 + one slice US$0.65 within the cap US$15"
    }
   },
   {
@@ -4648,6 +4648,45 @@
    },
    "session_ms": "not reported",
    "note": "verified B3 attempt 1 (wip e05b6fa99, merged up to date with stage-1-build 6f990a962, build 25412c9c3006). Check 1 clean (read-only guard base 036778f0d, hand-off valid, faults empty). Check 2: O1 to O7 pass twice on both seeds; save texts, frames, resets and drive logs the same in both runs, only the real-time list of sounds heard differing under four browsers. Check 3: route P (seed 20261207) passes; route R (seed 1990) never applied, its mark 600 to 1,800 steps falling after every drill ends (the B1 window problem B-183 mended for B1-O2, not carried to B3's run.mjs): recorded as not a valid second route here, an amendment owed. Static: determinism lint 0 in 122, numbers lint 0 in 118, dead rules 0, data validator 0 in 292 files, frozen copies match, cover check 0. Check 7 fails: 1.2.10 and GV-01 have no code home (the builder listed them as not designed; the opening's README only left their testing to S02's twins, C11, C15 and C33, it did not drop them from Builds). Check 4 and 5 not run (the attempt already failed). Audit notes for the next check: B-206's car_gear_dip tail held 2.5 s past the 0.45 s change to stay above the meter's floor deserves a look at green. No pictures judged, so the blind judge was not needed; this verifier saw the builder's model in commit subjects. Tracker: updated, document u-202612170702. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-0702-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T07:02+01:00",
+   "end": "2026-12-17T07:42+01:00",
+   "minutes": 40,
+   "status": "ready to verify",
+   "checkpoint": "ad447eeed",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.97 + one slice US$0.65 within the cap US$15",
+   "builder_tokens": {
+    "fresh_input": 247040,
+    "cache_read": 29072896,
+    "cache_write": 0,
+    "output": 110326
+   },
+   "builder_ms": 2148566,
+   "builder_dollars": 0.3809,
+   "price_window": "peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 200,
+     "cache_read": 13868845,
+     "cache_write": 171831,
+     "output": 41689
+    },
+    "total": 14082565,
+    "messages": 103,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/df939716-109f-55c1-8efe-de6ef35b64ea.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 2, slice 1 of B3 on Flash, after the verifier's check 7 failure (1.2.10 and GV-01 with no code home). Ready-made start and preflight ok. The builder exited 0 after 38 minutes and 177 turns with HANDOFF.json valid, status ready to verify: src/takecar.js (1.2.10: parked cars got into by the door on the timed move, a locked one forced in about 6 s and heard) and src/boot.js (GV-01: the cab's boot as an act, its box kept in the save, B-209 an optional field without a bump); its own test/builder/b3_take_boot.mjs 33 of 33 on both seeds; B3 O1 to O7 on seed 1990 and B2 O1 on both seeds by its report. Read-only and commit guards clean. Second role of this session (the first was B3's verification, attempt 1 failed). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash."
   }
  ],
  "reviews": [
@@ -5642,10 +5681,23 @@
      "output": 63958
     },
     "dollars": 0.1157
+   },
+   {
+    "run": "hb-20261217-0702-build",
+    "step": "B3",
+    "at": "2026-12-17T07:03:56+01:00",
+    "window": "peak",
+    "tokens": {
+     "fresh_input": 247040,
+     "cache_read": 29072896,
+     "cache_write": 0,
+     "output": 110326
+    },
+    "dollars": 0.3809
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 2.9688,
+  "week_dollars": 3.3497,
   "look_steps": [
    "C5",
    "C5b",
