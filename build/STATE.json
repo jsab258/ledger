@@ -962,8 +962,8 @@
     1.0
    ],
    "mark": "first, Opus",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
@@ -973,6 +973,15 @@
     "at": "2026-12-17T15:15:00+01:00",
     "by": "advisor",
     "why": "the second account's fixes of B1 and B2 (pc2/fix-b1b2, 7 commits, hand-off build/HANDOFF-PC2.md) checked as a step before B3b; Opus (his pick A of 11:57: fixes by Opus); the builder finds the work on stage-1-wip/B2f"
+   },
+   "red_commit": "813e6c9eeb9bb98081be15f59d2d809523380e3b",
+   "opened": {
+    "at": "2026-12-17T18:28+01:00",
+    "by": "hb-20261217-1605-verify, hb-20261217-1658-verify and hb-20261217-1753-verify",
+    "oracles": "test/oracles/B2f/ (O1 to O13, with O4b, O5b, O5c and O8b), run by node test/oracles/B2f/run.mjs DIST [--only O1,O7] [--seed N] [--quick] [--own]; the playtester's machine run from its frozen copy test/oracles/B2f/pt with B2f's lists in test/oracles/B2f/checks",
+    "mark": "\"first, Opus\": checked and right (share 0; the fixes on stage-1-wip/B2f checked as a step)",
+    "calibration": "test/oracles/B2f/README.md: every oracle but O6 red on the head on both seeds; own plays pass on the branch; the branch's quick driving run on seed 1990 still fails O1, O4 and O5 (cannot-get-out by pad on flat), each the game's as far as read",
+    "note": "the branch changes the frozen test/drivers/lab-driving/drive-lib.mjs; the read-only guard will name it at the check"
    }
   },
   {
@@ -5187,6 +5196,26 @@
    },
    "session_ms": "not reported",
    "note": "Went on with B2f's opening from in_hand: the playtester's full driving run on the head, seed 1990 (O12 red, 42 crash lines; O6 not reproduced, kept as a regression guard) and its quick driving run on the branch (O2, O3, O6, O11, O12 pass; O1, O4 and O5 still fail there, to be settled). README calibration written. Pictures: none judged. Third role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1753-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T17:53+01:00",
+   "end": "2026-12-17T18:28+01:00",
+   "minutes": 35,
+   "status": "opened",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 57,
+     "cache_read": 9599032,
+     "cache_write": 20818,
+     "output": 12738
+    },
+    "note": "this role's share: the session's token_split.py --self less the first three roles'"
+   },
+   "session_ms": "not reported",
+   "note": "Finished B2f's opening from in_hand: the yard's Reset read by the oracle's own play (O5c; the playtester's reset step presses Triangle whatever the lab says), O1, O4 and O5's reds on the branch judged the game's; the playtester's quick runs on the head on seed 20261207, both labs; 'B2f tests red' at 813e6c9ee; B2f red, attempt 1, slices_left 4. Pictures: none judged. Fourth role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6019,12 +6048,8 @@
   }
  ],
  "in_hand": {
-  "step": "B2f",
-  "job": "opening",
-  "by": "hb-20261217-1658-verify",
-  "at": "2026-12-17T17:52+01:00",
-  "commit": "stage-1-build (this session's commit) with test/oracles/B2f; branch stage-1-wip/B2f 1e15a432c",
-  "note": "B2f opening in hand, second session. Oracles O1 to O13 in test/oracles/B2f (README has every measured value). Head, seed 1990: every oracle but O6 red (own plays on both seeds; the playtester quick on both labs and full on the driving lab, where the crash line showed 42 times); O6 passes on the head in the full run and is kept as a regression guard. Branch, seed 1990, driving quick: O2, O3, O6, O11, O12 pass, but O1 (cab-under-ground 404 trips from 0.15 m, cab-floating 124), O4 (mouse 16 and 19 degrees against the tester's 20) and O5 (cannot-get-out by pad on flat; reset-wrong from the tester's own reset step) still fail: settle each as a fault of the branch or an oracle reading wrong before 'B2f tests red' (a red that stays red on the branch is still a valid red; what matters is that each red comes from the missing capability). Owed: that judgement; the branch's walking run; seed 20261207 for the playtester's runs. Then 'B2f tests red', B2f red, attempt 1, slices 0, slices_left 4. The check will find the branch changes the frozen test/drivers/lab-driving/drive-lib.mjs."
+  "step": null,
+  "note": "B2f opened red at 813e6c9ee (17 Dec, hb-20261217-1753-verify) after three sessions; nothing in hand."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
