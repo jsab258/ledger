@@ -962,7 +962,7 @@
     1.0
    ],
    "mark": "first, Opus",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 2,
    "slices_left": 2,
@@ -1004,6 +1004,17 @@
      "change": "the frozen playtester's logic-step cab trips renamed -logic and read by no oracle; cab-floating and cab-off-ground read at the drawn frame, each drawn wheel against its own ground",
      "calibrated": "branch slice 1 build f551f4f1f88f, seed 1990, quick: FAIL on 8 drawn trips, worst 0.159 m (the east bank); 519 logic trips unread",
      "owed": "the amended O1 on stage-1-build's head, both seeds, before the check"
+    }
+   ],
+   "rulings": [
+    {
+     "at": "2026-12-17T22:50+01:00",
+     "by": "hb-20261217-2244-verify",
+     "oracle": "O8",
+     "flag": "B-220",
+     "kept": true,
+     "why": "the dark halls are real: unlocked doors open onto plots with no inside drawn; the mend within the builder's paths is to lock those doors for stage 1 (INV-24, data/map.json), not the guarded kit.interiors, whose widening is the advisor's later choice",
+     "ruling_commit": "1e419a835"
     }
    ]
   },
@@ -5347,8 +5358,8 @@
    "role": "build",
    "step": "B2f",
    "start": "2026-12-17T21:44+01:00",
-   "end": "2026-12-17T22:47+01:00",
-   "minutes": 63,
+   "end": "2026-12-17T22:44+01:00",
+   "minutes": 60,
    "status": "oracle flagged",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
@@ -5396,6 +5407,24 @@
     }
    ],
    "note": "Slice 2 of attempt 1. Builder returned oracle flagged: O8 flagged at B-220 (the dark entry halls have no inside drawn; data/tune.json kit.interiors, guarded, lists only qs_mickeys; a scratch copy with quay_snooker added read mean 45.4 against the bar of 40). Mended: the drawn cab laid on its four tyre feet and a standing cab on its corner wheels (B-217, O1's last drawn trips gone in the playtester's own replay), a drawn ledge over a tyre's radius stops the cab as a wall (B-218), the on-foot camera over the drawn ground (B-219). Passing on the final build 4892f613d453, seed 1990: O4b, O5b, O5c, O7, O8b, O13 own plays; quick driving run (build d0d1db5b2f7f) O2 to O6, O12 pass. Not run: the whole playtester on either seed, the walking run since the camera change. Read-only guard: no restore; the four it names are earlier work (see guard_faults). Commit guard clean. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2244-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T22:44+01:00",
+   "end": "2026-12-17T22:52+01:00",
+   "minutes": 8,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 63,
+    "cache_read": 4096736,
+    "cache_write": 39488,
+    "output": 16031
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_ms": "not reported",
+   "note": "Oracle flagged (O8, B-220): O8 kept, ruling in build/HANDOFF.json on stage-1-wip/B2f (kind oracle ruling, commit 1e419a835). The too-dark trips are real (unlocked doors open onto plots with no inside drawn); data/tune.json kit.interiors is guarded, so the builder mends within its own paths by locking those doors for stage 1 (INV-24: one enterable room), drawn shut and answering as locked. For the advisor: widening kit.interiors (the builder's recommendation) is a later choice only the advisor can make. Nothing run, no pictures judged. Second role of this session (first: hb-20261217-2143-build). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
