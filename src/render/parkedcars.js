@@ -543,8 +543,40 @@ export function driverSeat() {
   return [d.forward_m, d.right_m];
 }
 export function cabSeat() {
-  const S = rule('car_family_saloon'), [fw, rt] = driverSeat();
+  return carSeat('saloon');
+}
+// B3 (1.2.10): the driver's seat of a car of this model (data/labs.json drive_yard.parked_cars model: saloon, estate,
+// hatch, small, van), scaled with its class's half width as cabSeat scales the cab's; the cab is a family saloon.
+export function carSeat(model) {
+  const S = rule('car_' + (KIND_OF[model] || 'family_saloon')), [fw, rt] = driverSeat();
   return [fw, rt * (S.halfW / 0.82)];
+}
+// B3 (1.2.10): a parked car of the Driving yard, built by the same carBody as the cab and every parked car of the
+// street (one car code, B-159), unscaled as the cab is: its class from its model, its colour and its plate from its
+// own row (data/labs.json drive_yard.parked_cars); no roof sign. The same local frame as buildCab's.
+const YARD_PAINT = new Map();
+export function buildYardCar(o = {}) {
+  const kind = KIND_OF[o.model] || 'family_saloon', doors = Number.isInteger(o.doors) ? o.doors : 4, plate = o.plate || '';
+  const M = cabMats(), B = new Dresser(), look = { paint: hex(o.colour || '#6a6f66') };
+  B.at(0, 0, 0, 0, () => B.piece(() => carBody(B, kind, look)));
+  const key = kind + '/' + doors;
+  if (!YARD_PAINT.has(key)) YARD_PAINT.set(key, new THREE.MeshStandardMaterial({ map: liveryOf(kind, doors), vertexColors: true, roughness: 0.34, metalness: 0.05, side: THREE.DoubleSide }));
+  const mats = Object.assign({}, M, {
+    paint: YARD_PAINT.get(key),
+    plateF: new THREE.MeshLambertMaterial({ map: textTex([plate], { w: 256, h: 54, bg: '#e6e4d8', fg: '#101010' }) }),
+    plateR: new THREE.MeshLambertMaterial({ map: textTex([plate], { w: 256, h: 54, bg: '#d9a81c', fg: '#101010' }) }),
+  });
+  const group = new THREE.Group();
+  group.name = 'yard car ' + (o.id || kind);
+  for (const [name, geo] of B.geometries()) {
+    const m = mats[name] || mats.trim;
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.name = group.name + ' ' + name;
+    mesh.castShadow = mesh.receiveShadow = !m.transparent;
+    if (name === 'glass') mesh.renderOrder = 2;
+    group.add(mesh);
+  }
+  return group;
 }
 // The cab in its own group at the origin: local x forward (nose), y up, z minus left, the wheels on y = 0.
 export function buildCab(o = {}) {

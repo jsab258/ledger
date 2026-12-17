@@ -143,6 +143,10 @@ export function resetState() {
   for (const k of Object.keys(f)) G[k] = f[k];
   TALLY.days = [];
 }
+// B3 (1.2.10, light): the car Frank is driving. In the Driving yard he may sit in a parked car he took (G.lab.driving,
+// that car's own record, src/takecar.js); everywhere else, and whenever he is not seated in one, it is the cab (G.car).
+// The driving code, the camera, his seat in the picture and the engine read the car through this, never a copy.
+export const drivenCar = () => (G.lab && G.lab.driving && G.tom && G.tom.inCar ? G.lab.driving : G.car);
 
 // ---------- the gossip table ----------
 // Counts for LEDGER.gossip(): per day, how often someone saw Tom do a thing, how often he was only heard, and

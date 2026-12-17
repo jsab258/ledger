@@ -1,6 +1,6 @@
 // LEDGER. Seeing: who can see Tom, how well, and what they make of him. Light, facing, distance and noise.
 import { clamp, hyp, angDiff, smooth } from './util.js';
-import { G, day, hour, tally } from './state.js';
+import { G, day, hour, tally, drivenCar } from './state.js';
 import { KINDS } from './kinds.js';
 import { NONE, mkEvent, logLine, link, remember } from './events.js';
 import { ledgerSelf, ledgerSeen } from './ledger.js';
@@ -50,12 +50,12 @@ export function noiseRadius(base) {
 
 export function tomTarget() {
   const t = G.tom;
-  const sx = t.inCar ? G.car.x : t.x,
-    sz = t.inCar ? G.car.z : t.z;
+  const sx = t.inCar ? drivenCar().x : t.x, // the car he drives (B3: the cab or a parked car he took)
+    sz = t.inCar ? drivenCar().z : t.z;
   const L = G.env.lightAt(sx, sz, t.space);
   let base = t.inCar
     ? NOISE.cabIdlingMetres +
-      NOISE.cabAddedAtSpeedMetres * Math.min(1, Math.abs(G.car.v) / NOISE.cabFullNoiseAtMetresPerSecond)
+      NOISE.cabAddedAtSpeedMetres * Math.min(1, Math.abs(drivenCar().v) / NOISE.cabFullNoiseAtMetresPerSecond)
     : t.v < NOISE.stillBelowMetresPerSecond
       ? NOISE.standingMetres
       : t.run
@@ -72,7 +72,7 @@ export function tomTarget() {
     noiseR: t.noiseR,
     coat: t.coat,
     inCar: t.inCar,
-    lights: t.inCar && G.car.lights,
+    lights: t.inCar && drivenCar().lights,
   };
   if (G.hooks.target) G.hooks.target(T); // the whole game: a torch lights him, a slow walk quietens him (game/foot.js)
   t.noiseR = T.noiseR;
@@ -165,8 +165,8 @@ export function tomNotices(P) {
   const t = G.tom,
     e = eye(P);
   if (!e || e.space !== t.space) return false;
-  const tx = t.inCar ? G.car.x : t.x,
-    tz = t.inCar ? G.car.z : t.z;
+  const tx = t.inCar ? drivenCar().x : t.x,
+    tz = t.inCar ? drivenCar().z : t.z;
   const d = hyp(e.x, e.z, tx, tz);
   if (d > NOTICE.furthestMetres) return false;
   const facing = Math.abs(angDiff(G.env.camYaw(), Math.atan2(e.x - tx, e.z - tz)));
