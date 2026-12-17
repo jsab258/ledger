@@ -869,11 +869,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 59,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 112,
    "need": 9,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -4583,6 +4583,46 @@
    "session_ms": "not reported",
    "note": "attempt 1, slice 1 of B3 on Flash (first slice; no wip branch before). Ready-made start and preflight ok. The builder exited 0 after 59 minutes and 206 turns with HANDOFF.json valid, status paused: six drills, drive log, wet grip, gear sounds, get-in timing and six drivers built; it reports full oracle passes for O1, O4 and O7 on seed 1990 and O2, O3 and O5 on seed 20261207, with O6 and the rest of the seed runs still owed (its next_action). Read-only and commit guards clean. Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash.",
    "tracker": "updated: document u-202612170545 (61 steps, 11 done)"
+  },
+  {
+   "run": "hb-20261217-0545-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T05:45+01:00",
+   "end": "2026-12-17T06:41+01:00",
+   "minutes": 56,
+   "status": "ready to verify",
+   "checkpoint": "e05b6fa99",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "this attempt began on Flash; the week's DeepSeek US$2.85 + one slice US$0.65 within the cap US$15",
+   "builder_tokens": {
+    "fresh_input": 162044,
+    "cache_read": 17688960,
+    "cache_write": 0,
+    "output": 63958
+   },
+   "builder_ms": 3197802,
+   "builder_dollars": 0.1157,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 133,
+     "cache_read": 6511998,
+     "cache_write": 100931,
+     "output": 27012
+    },
+    "total": 6640074,
+    "messages": 67,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/f0861fdc-7b1e-5236-8fc9-a0a249b9be69.jsonl"
+   },
+   "session_ms": "not reported",
+   "tracker": "see below",
+   "note": "attempt 1, slice 2 of B3 on Flash. Ready-made start and preflight ok. The builder exited 0 after 53 minutes and 136 turns with HANDOFF.json valid, status ready to verify: it held the gear dip's quiet tail for mix reads (B-206) and reports every B3 oracle passing on both seeds by keys and pad with route P; with route pick, seed 1990's six route R runs fail only their route check because perturb's mark (619 steps) falls after every drill ends, which the oracle README says the verifier records as R not valid for the labs. Read-only and commit guards clean. Second role of this session (the first was B3 slice 1). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash."
   }
  ],
  "reviews": [
@@ -5560,10 +5600,23 @@
      "output": 182017
     },
     "dollars": 0.6459
+   },
+   {
+    "run": "hb-20261217-0545-build",
+    "step": "B3",
+    "at": "2026-12-17T05:46:28+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 162044,
+     "cache_read": 17688960,
+     "cache_write": 0,
+     "output": 63958
+    },
+    "dollars": 0.1157
    }
   ],
   "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 2.8531,
+  "week_dollars": 2.9688,
   "look_steps": [
    "C5",
    "C5b",
