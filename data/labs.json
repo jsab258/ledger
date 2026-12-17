@@ -335,14 +335,14 @@
    "src": "6.11.2 Tight rooms: the room camera row, never inside a wall; 5.8.1",
    "start": {
     "x": 124.3,
-    "y": 13.9,
+    "y": 9.15,
     "ang": 1.5708,
     "hour": 12,
     "wet": 0,
     "kind": "dry",
     "pitch": 0.24,
     "dist": 5.4,
-    "src": "builder's first value: Quay Street pavement at d_qs_3, facing the door; PC2 fix 8 (17 Dec): at 12:00, in daylight"
+    "src": "builder's first value: Quay Street pavement at d_qs_1, Mickey's front door, facing it; B-221 (B2f, 17 Dec): moved from d_qs_3 (Laverack's), whose plot has no built inside and whose door is locked for stage 1 (INV-24: the one enterable room is Mickey's office; data/tune.json kit.interiors); PC2 fix 8 (17 Dec): at 12:00, in daylight"
    },
    "goals": [
     {

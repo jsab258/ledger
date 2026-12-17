@@ -31,6 +31,9 @@ import {
   doorById,
   doorRoomOf,
   doorOfRoom,
+  doorLocked,
+  lockedPrompt,
+  LOCKED_SAID,
   roomExists,
   roomOutline,
   roomName,
@@ -447,7 +450,7 @@ function carKey(again) {
 export function enterMapRoom(doorId, quiet) {
   const t = G.tom,
     e = doorRoomOf(doorId);
-  if (!e) return false;
+  if (!e || doorLocked(doorId)) return false; // B-221: a door onto a plot with no built inside stays shut
   const d = doorById.get(doorId);
   t.space = e.room;
   t.x = e.x;
@@ -629,8 +632,9 @@ export function buildPrompts() {
   if (t.space === 'street') {
     for (const d of DOORS) {
       if (!doorRoomOf(d.id)) continue;
+      // B-221 (INV-24): a locked door answers as one: its prompt names it locked and pressing says so, he stays out
       if (hyp(t.x, t.z, d.x, d.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
-        out.push({ k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
+        out.push(doorLocked(d.id) ? { k: 'E', t: lockedPrompt(d.id), run: () => sub(LOCKED_SAID, '', 'over') } : { k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
     }
     if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
     // B3 (1.2.10; GV-01): the driving yard's parked cars and the cab's boot come first on the use key (takecar.js, boot.js)
