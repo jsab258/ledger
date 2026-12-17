@@ -4,10 +4,11 @@ Facts only, each with its source. Times are the record's.
 
 ## Decisions and rulings: counts by month
 
-- DECISIONS archive (`production/archive/DECISIONS-to-2026-11-09.md`, 1,329 lines): 889 entries from 24 September to 9 November: 177 in September, 474 in October, 238 in November to the 9th. Counting the 'who' field (the field before the link; the field layout varies, 1 to 5 fields an entry): 110 September, 124 October, 3 November read Jafar or "His ...". Lines that mention Jafar anywhere: 127 September, 76 October, 1 November. Entries before 24 September sit in `production/archive/DECISIONS-to-2026-09-24.md` (56 dated lines by grep; not read).
+- DECISIONS archive (`production/archive/DECISIONS-to-2026-11-09.md`, 1,329 lines): 889 entries from 24 September to 9 November: 177 in September, 474 in October, 238 in November to the 9th. Counting the 'who' field (the field before the link; the field layout varies, 1 to 5 fields an entry): 110 September, 124 October, 3 November read Jafar or "His ...". Lines that mention Jafar anywhere: 127 September, 76 October, 1 November. Entries before 24 September: `production/archive/DECISIONS-to-2026-09-24.md` is a thematic register reconciled on 22 September (its header: 58 D-records and 111 dated rulings from `legacy/studio-v2/`), not a dated log; its head and 12 section headings were read.
 - DECISIONS.md from 9 November (lane-2026-11 copy, 641 lines): 628 entries: 567 in November, 61 in December. With Jafar in the who field: 11 November, 19 December; lines mentioning him at all: 11 November, 24 December. The rest are the session's or advisor's own calls under RULINGS.md:27 ("decide it yourself") and the advisor channel (RULINGS.md:29).
 - RULINGS.md is rewritten as he rules: its git history shows edits on 39 distinct days from 3 October to 9 December (most on 7 December, 9 commits that day). Today it holds 80 top-level dated lines and 8 sub-lines (3 Oct to 8 Dec).
 - His page "LEDGER: Needs you" carries one-line decisions; picks are stored (CLAUDE.md; RULINGS.md:2 Nov, one permanent link). The register alone records 20+ of his picks and answers in December (advisor register, 6-17 Dec).
+- Not counted: July to 23 September. There was no dated decision log in the archive's format before 24 September; DECISIONS.md's history begins on 22 September, and the earlier decisions were reconciled on 22 September into `production/archive/DECISIONS-to-2026-09-24.md` (its header: 58 D-records in `legacy/studio-v2/respec/decision-register/` and 111 dated rulings in `legacy/studio-v2/game-design/`), kept as a thematic list, not a dated log.
 
 ## The twenty rulings that changed the most (judged from RULINGS.md and DECISIONS.md, with dates and sources)
 
@@ -42,14 +43,13 @@ Facts only, each with its source. Times are the record's.
 
 - 13 August: both faults Jafar heard were the bench misrepresenting the game (`e9f950dbc`).
 - 16 December: his "why should I trust this?" (the tracker behind; advisor 16 Dec 10:42) and his question 11:22 "why is flash different from fables run? can't we run them the same way", leading to SF1 made continuous (advisor 16 Dec 11:31).
-- 16 December: his words 08:33-08:34 "this can not ever happen again" after the lost night; 08:59 suspected anti-Flash bias, answered by the fairness audit (advisor 16 Dec 09:45, 15 Dec fairness audit).
+- 16 December: his suspicion 08:59 of anti-Flash bias, answered by the fairness audit (advisor 16 Dec 09:45, 15 Dec fairness audit).
 - 16 December: his correction 12:08 "Thats not what wr agreed re flash, no decidion today", after the advisor followed an old rule text instead of his 14 Dec ok (advisor 16 Dec 12:10).
 - 16 December: his question 20:35 "tracker current?" exposed a tracker refreshed wrongly and a wrong "try 3 on Flash" for B2 (advisor 16 Dec 20:40).
-- 16 December: his words 22:34 "I was hoping for a lot more progress w cheap flash and less claude, as we discussed" (advisor 16 Dec 22:45).
 - 17 December: his ask 08:07 "anything to play? the point of the labs" exposed that there was no play link at all (advisor 17 Dec 08:25).
 - 17 December: his play 08:32-08:37 found five faults in five minutes that machine checks missed (prompts naming keys and Xbox buttons, cab sinking through sloped ground, black slab under the rear bumper, grey boxes on the back seat, right stick not turning the camera while driving); the AI playtester then reproduced all five (advisor 17 Dec 08:45, 11:10).
 
-## The thirty-three points he had to raise himself (19 November audit, section 4)
+## Thirty-three points in the audit (31 from him, 2 from the advisor)
 
 `production/audits/full-2026-11/AUDIT-REPORT.md` section 4 lists "Thirty-three points, each with the date and the check that should have caught it first". The audit says two (27 and 33) came from him or his advisor; the records point to the advisor for both: point 27 is advisor 225, order item 23 (`production/orders/2026-11-16.md:60`), and point 33 is advisor 237, the full audit order (`production/audits/full-2026-11/DECISIONS-TRACE.md:162`). The remaining 31 came from him. In order, with dates:
 
@@ -66,13 +66,13 @@ Earlier audit catch: 24 September audit (his order) found the premise's encounte
 - Playing: the only player whose hands pass the gate on look and identity (RULINGS.md:48: "yes only for 2026-grade work"); his play 17 Dec 08:32-08:37 (5 minutes) found 5 faults (advisor 17 Dec 08:45). Other plays: his 1 Dec picks, his page answers; his play sessions listed in the register (e.g. "his play 08:32 to 08:37").
 - His machine: he runs the cloud work built on his PC (builds, voices, radio, music, measuring) and reads the meter; the weekly allowance keeps 20% for him (CHARTER.md; RULINGS.md:108).
 - Tasks and tokens: on 10 December he created his own scheduled task for the Flash arm of the C5 comparison (agents can neither fire nor change a task a person created, so it ran hourly until it switched itself off; on 11 Dec it still fired with nothing to do and the advisor asked him to switch it off) and deleted his API token (advisor 10 Dec 10:45, 11 Dec 07:45). On 11 December he gave the Flash lane his go ("all of them now", 13:55) with "$21 credit remaining" (13:58); on 16 December he topped up the DeepSeek credit on the advisor's figure of about US$30 to 35 for the rest of the B group (advisor 16 Dec 17:10).
-- His words that set the week: "pick up the pace" (14 Dec 12:02), "no Fable test now (too expensive)" (12 Dec 07:40), "A but can we try w flash today" (12 Dec 07:47), "I was hoping for a lot more progress w cheap flash and less claude" (16 Dec 22:34), "anything to play? the point of the labs" (17 Dec 08:07). (advisor register, those dates.)
+- His words that set the week: "pick up the pace" (14 Dec 12:02), "no Fable test now (too expensive)" (12 Dec 07:40), "A but can we try w flash today" (12 Dec 07:47), "this can not ever happen again" (16 Dec 08:33-08:34, after the lost night; advisor 16 Dec 09:45), "I was hoping for a lot more progress w cheap flash and less claude" (16 Dec 22:34), "anything to play? the point of the labs" (17 Dec 08:07). (advisor register, those dates.)
 - His PC: it does the jobs the cloud cannot (voices, music, local measurements) and is kept on only while stage 1 has work for it (RULINGS.md:108, 8 Dec); its reading rows stop when it sleeps (advisor 11 Dec 07:45: readings stopped after 20:14).
 - Money: buys, subscriptions and top-ups are his alone (RULINGS.md:40, 42, 16 Dec top-up advisory).
 
 ## Files read for this file
 
-CLAUDE.md whole; RULINGS.md whole; DECISIONS archive (format, counts by month, sample entries) and lane DECISIONS.md (counts, sample December entries); advisor register (December entries by date, read head, tail and date-sampled lines); FOR-JAFAR.md overview and "Act on" lines; commit subjects for the named commits; `ledger-v2/research/waste-lessons.md` (his checked negative 16 Sep); `legacy/INDEX.md` (first 60 lines and section headings).
+CLAUDE.md whole; RULINGS.md whole; DECISIONS archive (format, counts by month, sample entries) and lane DECISIONS.md (counts, sample December entries); `production/archive/DECISIONS-to-2026-09-24.md` (head and 12 section headings, via `git show origin/lane-2026-11:...`); advisor register (December entries by date, read head, tail and date-sampled lines); FOR-JAFAR.md overview and "Act on" lines; commit subjects for the named commits; `ledger-v2/research/waste-lessons.md` (his checked negative 16 Sep); `legacy/INDEX.md` (first 60 lines and section headings).
 
 Also read: `production/audits/full-2026-11/AUDIT-REPORT.md` section 4 (the 33 points, quoted above), section 1 (the ten findings) and H1-H21; `production/audits/2026-10-04-disposition.md` (ten edits by him to charter and plan); `production/audits/full-2026-11/DECISIONS-TRACE.md` lines 160-165; `production/orders/2026-11-16.md` line 60.
 

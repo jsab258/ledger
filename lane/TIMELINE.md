@@ -6,21 +6,21 @@ Quick size table (commits by month):
 
 | Month | All branches (`git log --all`) | Main line (lane-2026-11) | Days with commits (lane) |
 |---|---|---|---|
-| July (from 24th) | 602 | 602 | 9 (includes 9 July, a commit before LEDGER) |
+| July (from 24th) | 601 (+ 1 on 9 July, pre-LEDGER) | 601 (+ 1 on 9 July, pre-LEDGER) | 8 (+ 9 July) |
 | August | 1,829 | 1,829 | 26 (no 9, 27-30) |
 | September | 1,752 | 1,739 | 29 (no 27) |
 | October | 1,357 | 1,353 | 26 (no 10, 16, 17, 19, 20) |
 | November | 1,497 | 1,227 | 28 (no 22, 27) |
 | December (to 17th) | 4,002 | 597 | 13 (no 2-5) |
-| Total | 11,039 | 7,347 | 130 days with a commit |
+| Total | 11,039 (11,038 from 24 July) | 7,347 (7,346 from 24 July) | 130 days with a commit from 24 July |
 
-Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on the main line: 9, 27-30 August; 27 September; 10, 16, 17, 19, 20 October; 22, 27 November; 2-5 December. One commit on 18 October (a nightly build of wip, `ee08a85f5`) sits in the gap between the cloud week and 21 October and belongs to no phase block below; the phase sums (7,345) plus that commit and the 9 July pre-LEDGER commit give the 7,347 total.
+Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on the main line: 9, 27-30 August; 27 September; 10, 16, 17, 19, 20 October; 22, 27 November; 2-5 December. One commit on 18 October (a nightly build of wip, `ee08a85f5`) sits in the gap between the cloud week and 21 October and belongs to no phase block below; the phase sums (7,345) plus that commit give 7,346 commits from 24 July, and the 9 July pre-LEDGER commit gives the 7,347 total (11,039 all branches; the all-branch figure is the count at first read and grows as today's lane branches commit).
 
 ---
 
 ## Phase 1. Founding and the Unity prototype (24 July to 30 August)
 
-**Dates.** 24 July (first commit `b06826e72`, "Add mechanics research for game design doc") to 30 August; the respec lands 31 August (Phase 2, `0eff178d7`). 602 commits in July, about 1,800 in August.
+**Dates.** 24 July (first commit `b06826e72`, "Add mechanics research for game design doc") to 30 August; the respec lands 31 August (Phase 2, `0eff178d7`). 601 commits from 24 to 31 July, 1,827 from 1 to 30 August.
 
 **What was attempted.** The founding design doc (`eab54b97c`, 24 Jul), M0 plan, and a Unity 6 project (`efc053dfd`) with a C# `Core` library (memory, retrieval, suspicion, conversation engine) tested in CI (`e8afa7c98`). Through August: M0 to M17 milestones, a self-testing sim harness and AI playtest harness (`75382a269`), a code-built graybox street with textured block and night windows, a gossip / double-life engine (M1, `4629b7a31`), consequence and violence layers, crowd and voice selection from CI (VCTK, accent fields), balance labs. The premise: an open-city crime and life sim, Meridian, late 1980s and early 1990s.
 
@@ -28,7 +28,7 @@ Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on
 
 **Turning point.** 31 August: "LEDGER v2 respec package, committed verbatim from the planning session" (`0eff178d7`); "Canon drafted, legacy documents moved, CLAUDE.md points at v2" (`d320ad347`). Code itself: 1 September, "UE5 will not install, so the Unity half of D1 runs first" (`20dad9d36`), then "The port is proven inside Unreal: 1221 rows, 0 mismatches" (`2146648f5`).
 
-**Size.** About 2,430 commits (602 in July, about 1,800 in August plus 2 on 31 August), 38 days (24 July to 30 August). One earlier commit, 9 July `d00eae4b6` ("WC26 phone picks page"), belongs to another project and is not part of LEDGER.
+**Size.** 2,428 commits (601 from 24 to 31 July, 1,827 from 1 to 30 August, by author date), 38 days (24 July to 30 August). The 2 commits of 31 August belong to Phase 2. One earlier commit, 9 July `d00eae4b6` ("WC26 phone picks page"), belongs to another project and is not part of LEDGER.
 
 ## Phase 2. The August respec and canon (31 August to 1 September)
 
@@ -60,7 +60,7 @@ Total elapsed: 24 July to 17 December 2026 = 147 days; 17 days with no commit on
 
 **What was attempted.** A week of cloud helpers working a queue of units in parallel: research notes, the Hook's buildings and shopfronts (the newsagent, tea room, ironmonger, chandler bays), windows, doors, printed goods, the pillar box, town content (authored people files), each with a fresh review gate. "cloud" appears in 558 commit subjects in October.
 
-**Outcome.** Some units passed their gate (newsagent street view PASS 14 Oct, `2ac8585d2`; pillar box 62 of 62 checks, `3983fedcc`; many "try 2" and FAIL rounds). The studio stopped on 15 October at Jafar's order (`549e6bcd2`); no main-line commits 16-20 October. Work resumed on 21 October on his PC and the wip branch (his order of 21 October, `7f9745b83`, "Epic's Unreal plugin enabled for this project"; `8a0c2b238`, nightly packaged build of wip). RULINGS 4 Oct: "his PC and account, shortcut, his key capped $5 an evening".
+**Outcome.** Some units passed their gate (newsagent street view PASS 14 Oct, `2ac8585d2`; pillar box 62 of 62 checks, `3983fedcc`; many "try 2" and FAIL rounds). The studio stopped on 15 October at Jafar's order (`549e6bcd2`); no main-line commits on 16, 17, 19 and 20 October (one on 18 October, `ee08a85f5`). Work resumed on 21 October on his PC and the wip branch (his order of 21 October, `7f9745b83`, "Epic's Unreal plugin enabled for this project"; `8a0c2b238`, nightly packaged build of wip). RULINGS 4 Oct: "his PC and account, shortcut, his key capped $5 an evening".
 
 **Turning point.** His order, 15 October, commit `549e6bcd2`.
 

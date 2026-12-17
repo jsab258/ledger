@@ -1,12 +1,11 @@
-# RT1 tasks (slice 2, fix round 1 after Claude check 1)
+# RT1 tasks (slice 3, fix round 2 after Claude check 2)
 
-1. [x] Fix MUST 1: add the build id note to TIMELINE.md Phase 10 (or drop the hand-off claim). Result: `dbcf9c758fbb` noted in Phase 10 as the published artifact build, not a git commit.
-2. [x] Fix MUST 2: reorder WASTE.md biggest first on one stated measure (commits where recorded), size-not-known items marked and ordered after. Result: 2,430; 1,353+; 827; 619 commits for items 1-4; 17 marked size not known in commits, longest span first.
-3. [x] Fix MUST 3: HIS-ROLE.md catches: remove the three non-catches, move them to audits he ordered / AI failures. Result: new section above the catches.
-4. [x] Fix MUST 4: recompute Phase 3 commit count from git and correct TIMELINE.md. Result: 1,645 on 2-30 September, 345 on 1-7 October, 1,990 total; 35 days with commits in 36 days.
-5. [x] NOTE 5: run git cat-file over every cited hash in the four files and report exact counts. Result: 64 of 64 backticked hashes are valid commits; `dbcf9c758fbb` is not a git object (build id).
-6. [x] NOTE 6: add CLAUDE.md and legacy/ to the read lists where cited. Result: CLAUDE.md and `legacy/INDEX.md` added in all four files.
-7. [x] NOTE 7: fix the 33-points paragraph in HIS-ROLE.md. Result: points 27 (advisor 225) and 33 (advisor 237) named; 31 from him.
-8. [x] NOTE 8: source or mark WASTE items 2, 5 and 12 (now 4, 7 and 2). Result: 15 October stop reason stated as not recorded in the stop commit, HANDOVER.md or 15 Oct archive entries; cloth count replaced by a git subject grep (28 of 115, 50 in window); Unreal browser-reuse claim marked an estimate.
-9. [x] NOTE 9: layout and coverage fixes. Result: blank line added between items 20 and 21; Phase 5 to 9 Nov, Phase 7 to 21 Nov; 2-5 Dec note left in Phase 8 only; the every-branch DECISIONS.md gap written into all four read lists.
-10. [x] Update lane/HANDOFF.md with exact check results; commit; hand off done.
+1. [x] Fix MUST 1: count commits touching the Unreal and Kiln paths from 1 October to 20 November on the main line and rebuild WASTE.md item 2 (now item 4) on that measured number; reorder items 1-4; state that items 1-4 overlap. Check: `git log --format=%ad --date=short origin/lane-2026-11 -- ue-probe tools/ue tools/art-recipes production/art tools/meshgen tools/md tools/blender-live tools/kiln_to_game.py` gives 618 commits dated 1 Oct to 20 Nov (406 in October, 212 in November, 37 days); order becomes 2,428, 827, 619, 618; overlap stated: 29 in the cloud week and 76 also change a markdown file.
+2. [x] Fix NOTE 2: WASTE.md top note says the day spans in items 5 to 21 are durations of exposure, gap or calendar window, not sizes of wasted work, with examples. Check: text read (items 5, 6, 9 match 47, 46, 21 days).
+3. [x] Fix NOTE 3: 2,428 (601 from 24 to 31 July, 1,827 from 1 to 30 August) in TIMELINE.md Phase 1 and WASTE.md item 1; table July row and total note fixed. Check: git author-date counts 24-31 July 601, 1-30 August 1,827, 31 August 2, 9 July 1; no "2,430" or "602" left.
+4. [x] Fix NOTE 4: "16, 17, 19 and 20 October" with the 18 October commit (`ee08a85f5`) in TIMELINE.md Phase 4 and WASTE.md item 3 (cloud studio). Check: grep finds no "16-20".
+5. [x] Fix NOTE 5: two reaction entries removed from HIS-ROLE.md catches (16 Dec 08:33-08:34 and 22:34); the 08:33-08:34 words sit in "his words that set the week" (22:34 was already there); the 08:59 anti-Flash suspicion stays as a catch. Check: section read.
+6. [x] Fix NOTE 6: HIS-ROLE.md heading now "Thirty-three points in the audit (31 from him, 2 from the advisor)". Check: grep.
+7. [x] Fix NOTE 7: HIS-ROLE.md counts section now has "Not counted: July to 23 September" with the source (`DECISIONS-to-2026-09-24.md` header read via `git show`: thematic register, 58 D-records, 111 dated rulings; DECISIONS.md history starts 22 September). Check: text read.
+8. [x] Recheck every backticked hash with git cat-file -t: 65 distinct tokens, 64 valid commits, the only non-object is `dbcf9c758fbb` (build id, marked in TIMELINE Phase 10); no em dashes in TASKS, TIMELINE, WASTE, LESSONS-RAW, HIS-ROLE; only lane/ changed; no file over 1 MB.
+9. [x] Update lane/HANDOFF.md with exact results, commit, hand off done.
