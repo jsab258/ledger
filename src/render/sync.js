@@ -64,7 +64,9 @@ function carBasis(c, driven) {
     // it is laid on the plane through the four feet (pitched and rolled with the ground under them), and the body's
     // own sway on its springs (the rock at a gear change, the dip under the brakes, the lean in a bend) is added to
     // that plane only as far as the springs could carry it: a corner moves at most the bump travel. Until the wheels
-    // have been stepped where the car now stands (just put down) the body's point and the body's own axes.
+    // have been stepped where the car now stands (just put down by a get-in or a Reset, and held still at rest, so
+    // never stepped) it is drawn as a standing car is, below: the study's body is put down level, and a level cab on
+    // the yard's bank stood a wheel 0.16 m under it (O1, the owner list's get-in on the bank).
     if (footPlane(v, B.o)) {
       const nx = FP.n[0], ny = FP.n[1], nz = FP.n[2];
       // the body's tilt off the ground's plane (its up less the part along the plane's normal), kept within the springs
@@ -85,11 +87,17 @@ function carBasis(c, driven) {
       B.f[0] = fx; B.f[1] = fy; B.f[2] = fz;
       B.r[0] = rx; B.r[1] = ry; B.r[2] = rz;
       B.o[1] = FP.y;
+      return B;
     }
-    return B;
   }
   const s = Math.sin(c.ang), co = Math.cos(c.ang), HL = 1.3, HW = 0.75;
-  const hF = gh(c.x + s * HL, c.z + co * HL), hB = gh(c.x - s * HL, c.z - co * HL), hR = gh(c.x + co * HW, c.z - s * HW), hL = gh(c.x - co * HW, c.z + s * HW);
+  // B2f (B-217): a standing car (the cab too, held while he gets out) on the drawn ground under its four wheels
+  // themselves, the corners at HL along and HW across, and the plane through them (least squares: the front's mean
+  // less the back's, the right's less the left's), not under the middles of its four sides, which left a corner
+  // wheel 0.16 m under a bank that twists
+  const at = (a, b) => gh(c.x + s * a + co * b, c.z + co * a - s * b);
+  const hFR = at(HL, HW), hFL = at(HL, -HW), hBR = at(-HL, HW), hBL = at(-HL, -HW);
+  const hF = (hFR + hFL) / 2, hB = (hBR + hBL) / 2, hR = (hFR + hBR) / 2, hL = (hFL + hBL) / 2;
   let fx = s * 2 * HL, fy = hF - hB, fz = co * 2 * HL, l = Math.hypot(fx, fy, fz);
   B.f[0] = fx / l; B.f[1] = fy / l; B.f[2] = fz / l;
   let rx = co * 2 * HW, ry = hR - hL, rz = -s * 2 * HW;

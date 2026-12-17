@@ -2,6 +2,7 @@
 // on-foot picture 120 steps later read as the harness reads one (near-black share, mean luma; B-219).
 //   node test/builder/b2f-footbank.mjs DIST [targetX targetY]
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { openGame, REPO } from '../oracles/A1/lib.mjs';
 const dist = process.argv[2], TX = Number(process.argv[3] || 86), TY = Number(process.argv[4] || 66);
@@ -22,6 +23,9 @@ try {
   const mod = await import(pathToFileURL(join(REPO, 'test', 'drivers', 'lab-driving', 'cab.mjs')).href);
   const watched = {}; for (const c of Object.keys(g.door)) if (typeof g.door[c] === 'function' && c !== 'logFrame') watched[c] = (a) => g.door[c](a);
   await mod.start(Object.freeze(watched), { seed: 1990 });
+  await g.page.evaluate(readFileSync(join(REPO, 'test', 'oracles', 'B2f', 'pt', 'lib', 'probe.js'), 'utf8'));
+  await g.door.tick({ steps: 2 }); await g.page.evaluate(() => window.__pt.install());
+  const T = async (n) => { for (let k = 0; k < n; k += 5) { await g.door.tick({ steps: 5 }); await g.page.evaluate(() => { (window.__mine = window.__mine || []).push(...window.__pt.afterTick().filter((x) => x.drawn)); }); } };
   const held = new Set(); const hold = async (k, on) => { if (on && !held.has(k)) { held.add(k); await key(k, 'down'); } if (!on && held.has(k)) { held.delete(k); await key(k, 'up'); } };
   for (let i = 0; i < 120; i++) {
     const c = await g.page.evaluate(() => { const c = window.LEDGER.G.car; return { x: c.x, y: c.z, ang: c.ang, v: c.v }; });
@@ -31,9 +35,10 @@ try {
     await g.door.tick({ steps: 15 });
   }
   for (const k of [...held]) await hold(k, false);
-  await hold('Space', true); await g.door.tick({ steps: 90 });
-  await key('KeyE', 'tap'); await g.door.tick({ steps: 30 }); await hold('Space', false);
-  await g.door.tick({ steps: 150 });
+  await hold('Space', true); await T(90);
+  await key('KeyE', 'tap'); await T(30); await hold('Space', false);
+  await T(150);
+  console.log('drawn trips', JSON.stringify(await g.page.evaluate(() => (window.__mine || []).map((x) => x.kind + ' ' + (x.value || 0).toFixed(3)))));
   const s = await g.page.evaluate(() => { const t = window.LEDGER.G.tom; return { inCar: t.inCar, x: +t.x.toFixed(2), y: +t.z.toFixed(2), ty: t.y }; });
   console.log('frank', JSON.stringify(s), 'picture', JSON.stringify(await pixels(g.page)));
   await hold('KeyW', true); await g.door.tick({ steps: 60 }); await hold('KeyW', false); await g.door.tick({ steps: 60 });
