@@ -11,7 +11,7 @@ import { LAB_SOLIDS, LAB_POSTS } from '../game/mapwalk.js';
 import { Vehicle } from './vehicle.js';
 import { defaultParams } from './params.js';
 import { boxBox, boxCircle, resolve, M, HIT, CarProxy } from './collide.js';
-import { weatherNow, env, setGroundReach } from './world.js';
+import { weatherNow, env, setGroundReach, ledgeHit } from './world.js';
 import { clamp, approach, MPH } from './util.js';
 import LABS from '../../data/labs.json' with { type: 'json' };
 import SOUNDS from '../../data/sounds.json' with { type: 'json' };
@@ -57,6 +57,7 @@ const REST = { wall: 0.14, post: 0.08, car: 0.12 },
   FRIC = { wall: 0.42, post: 0.45, car: 0.45 };
 const SOLID = BLD.concat(WALLS).map((b) => ({ cx: (b.x0 + b.x1) / 2, cz: (b.z0 + b.z1) / 2, hx: (b.x1 - b.x0) / 2, hz: (b.z1 - b.z0) / 2, x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1 }));
 const sbox = { x: 0, z: 0, ux: 1, uz: 0, hu: 0, vx: 0, vz: 1, hv: 0 };
+const LEDGE = { n: 0, nx: 0, nz: 0, px: 0, pz: 0, depth: 0 };
 
 export const CAB = {
   veh: new Vehicle(P),
@@ -162,6 +163,19 @@ function collide(dt, traffic) {
     sbox.hu = s.hx;
     sbox.hv = s.hz;
     if (!boxBox(b, sbox)) continue;
+    resolve(px, null, REST.wall, FRIC.wall, move, null, cap, 0.012, reb('wall'));
+    note('wall');
+    b = px.sync();
+  }
+  // B2f (B-218): a drawn ledge of the ground taller than a tyre's radius (raised setts, a terrace's step) stops the
+  // car as a wall does: qr/world.js ledgeHit, wherever the ground is drawn, by the tyres' own radius
+  if (lab && ledgeHit(CAB.veh, b, LEDGE)) {
+    M.n = 1;
+    M.nx = LEDGE.nx;
+    M.nz = LEDGE.nz;
+    M.px[0] = LEDGE.px;
+    M.pz[0] = LEDGE.pz;
+    M.depth[0] = LEDGE.depth;
     resolve(px, null, REST.wall, FRIC.wall, move, null, cap, 0.012, reb('wall'));
     note('wall');
     b = px.sync();

@@ -63,6 +63,82 @@ export function drawnGroundAt(x, y, below = refY) {
   }
   return best;
 }
+// B2f (B-217): the plane through a car's four tyre feet (least squares; height y over x and z in the study's frame,
+// the map's in the yard): y = my + a (x - mx) + b (z - mz). Each foot is the tyre's centre, suspension and all, less
+// its radius, plus its squash. With `drawn`, a foot is also lifted onto the highest drawn face under the tyre's
+// width (a tyre half on a kerb is on the kerb), within a tyre's radius of where it rides: the drawn wheels are as
+// wide as the tyres, where the study's wheel reads one line down its middle. False when nothing is drawn there or
+// the feet stand in a line.
+export const FEET = { a: 0, b: 0, mx: 0, my: 0, mz: 0, n: 0 };
+const _fy = [0, 0, 0, 0, 0, 0, 0, 0];
+export function feetPlane(v, out = FEET, drawn = false) {
+  const ws = v.wheels, k = ws.length, p = v.p, R = v.R;
+  if (!k || k > _fy.length) return false;
+  let mx = 0, my = 0, mz = 0;
+  for (let i = 0; i < k; i++) {
+    const W = ws[i];
+    let y = W.cy - p.tyreRadius + W.defl;
+    if (drawn && CELLS)
+      for (const s of [-0.5, 0.5]) {
+        const g = drawnGroundAt(W.cx + R[0] * s * p.tyreWidth, W.cz + R[2] * s * p.tyreWidth, y + p.tyreRadius);
+        if (g !== null && g > y) y = g;
+      }
+    _fy[i] = y;
+    mx += W.cx; my += y; mz += W.cz;
+  }
+  mx /= k; my /= k; mz /= k;
+  let sxx = 0, sxz = 0, szz = 0, sxy = 0, szy = 0;
+  for (let i = 0; i < k; i++) {
+    const dx = ws[i].cx - mx, dz = ws[i].cz - mz, dy = _fy[i] - my;
+    sxx += dx * dx; sxz += dx * dz; szz += dz * dz; sxy += dx * dy; szy += dz * dy;
+  }
+  const det = sxx * szz - sxz * sxz;
+  if (!(Math.abs(det) > 1e-9)) return false;
+  out.a = (sxy * szz - szy * sxz) / det;
+  out.b = (szy * sxx - sxy * sxz) / det;
+  out.mx = mx; out.my = my; out.mz = mz; out.n = k;
+  return true;
+}
+export const feetPlaneAt = (P, x, z) => P.my + P.a * (x - P.mx) + P.b * (z - P.mz);
+// B2f (B-218): a drawn step of the ground taller than a tyre's radius is a wall to a car, as a building's is: a tyre
+// rolls up an edge lower than its own radius and never one higher (where the edge meets the tyre at its axle's
+// height or above, it pushes the wheel back, not up). The car's box is walked round just outside its edge; where
+// the drawn ground there stands over a tyre's radius above the plane of its four feet, that side has met a ledge.
+// Writes the contact into hit (n 0 or 1, the outward normal nx nz, the point px pz and how far the ledge reaches in)
+// for the deepest such side. Only where the ground is drawn (the yard); elsewhere nothing.
+const LEDGE_IN = [0.04, 0.12, 0.25, 0.45];
+export function ledgeHit(v, box, hit) {
+  hit.n = 0;
+  if (!inYard() || !feetPlane(v, FEET)) return 0;
+  const climb = v.p.tyreRadius;
+  const high = (x, z) => {
+    const g = drawnGroundAt(x, z, Infinity);
+    return g !== null && g - feetPlaneAt(FEET, x, z) > climb;
+  };
+  let best = 0;
+  // each side: its outward axis (along u, the car's right, or v, its nose) and its half length along the other
+  for (const [ax, az, h, ox, oz, ho] of [
+    [box.ux, box.uz, box.hu, box.vx, box.vz, box.hv],
+    [-box.ux, -box.uz, box.hu, box.vx, box.vz, box.hv],
+    [box.vx, box.vz, box.hv, box.ux, box.uz, box.hu],
+    [-box.vx, -box.vz, box.hv, box.ux, box.uz, box.hu],
+  ]) {
+    const nAlong = Math.max(2, Math.ceil((2 * ho) / 0.5));
+    for (let j = 0; j <= nAlong; j++) {
+      const t = -ho + (2 * ho * j) / nAlong;
+      const ex = box.x + ax * h + ox * t, ez = box.z + az * h + oz * t;
+      if (!high(ex + ax * 0.02, ez + az * 0.02)) continue;
+      // how far in from the edge the ledge's top still stands over the climb
+      let d = 0.02;
+      for (const q of LEDGE_IN) if (high(ex - ax * q, ez - az * q)) d = q + 0.02;
+      if (d > best) {
+        best = d;
+        hit.n = 1; hit.nx = ax; hit.nz = az; hit.px = ex; hit.pz = ez; hit.depth = d;
+      }
+    }
+  }
+  return hit.n;
+}
 const inYard = () => !!(G.lab && G.lab.drive && CELLS);
 export const groundY = (x, z) => {
   lastX = x;

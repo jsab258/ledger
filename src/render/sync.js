@@ -13,7 +13,7 @@ import { groundAt, roomExists } from '../game/mapwalk.js';
 import { hyp, clamp, angDiff } from '../util.js';
 import { nightF } from '../seeing.js';
 import { CAB } from '../qr/cab.js';
-import { drawnGroundAt } from '../qr/world.js';
+import { drawnGroundAt, feetPlane, feetPlaneAt } from '../qr/world.js';
 
 // PC2 (17 Dec): on the street he stands on the ground as it is drawn, as the cars do (a yard on the hill is drawn
 // at the hill's height and the Driving yard's land rises over a metre, where the roads' own level read 0 and left
@@ -33,19 +33,59 @@ const gh = (x, y) => {
   const g = drawnGroundAt(x, y, Infinity);
   return g === null ? 0 : g;
 };
+// B2f (B-217): the plane through the study car's four tyre feet, each lifted onto what is drawn under the tyre's
+// width (qr/world.js feetPlane), as its up normal, its height under the body's origin o and the farthest foot from o
+// on the level (the lever a tilt of the body turns a corner by). False until every wheel has been stepped near
+// where the car is (just put down).
+const FP = { n: [0, 1, 0], y: 0, lever: 0 }, FEET_DRAWN = { a: 0, b: 0, mx: 0, my: 0, mz: 0, n: 0 };
+function footPlane(v, o) {
+  let lever = 0;
+  for (const W of v.wheels) {
+    const d = Math.hypot(W.cx - o[0], W.cz - o[2]);
+    if (d >= WHEEL_NEAR_M) return false;
+    lever = Math.max(lever, d);
+  }
+  if (!feetPlane(v, FEET_DRAWN, true)) return false;
+  const a = FEET_DRAWN.a, b = FEET_DRAWN.b, l = Math.hypot(a, 1, b);
+  FP.n[0] = -a / l; FP.n[1] = 1 / l; FP.n[2] = -b / l;
+  FP.y = feetPlaneAt(FEET_DRAWN, o[0], o[2]);
+  FP.lever = lever;
+  return true;
+}
 function carBasis(c, driven) {
   if (driven && CAB.live) {
     const v = CAB.veh, R = v.R;
     v.origin(B.o);
-    // its drawn wheels where the study's wheels ride (each tyre's foot: its centre, suspension travel and all, less
-    // the radius, plus the tyre's squash), not the body's point, which squats under load while the wheels stay on
-    // the ground; until the wheels have been stepped where the car now stands (just put down) the body's point
-    let wy = 0, n = 0;
-    for (const W of v.wheels) if (Math.hypot(W.cx - B.o[0], W.cz - B.o[2]) < WHEEL_NEAR_M) { wy += W.cy - v.p.tyreRadius + W.defl; n++; }
-    if (n === v.wheels.length && n) B.o[1] = wy / n;
     B.f[0] = R[6]; B.f[1] = R[7]; B.f[2] = R[8];
     B.u[0] = R[3]; B.u[1] = R[4]; B.u[2] = R[5];
     B.r[0] = R[0]; B.r[1] = R[1]; B.r[2] = R[2];
+    // B2f (B-217): its drawn wheels where the study's wheels ride (each tyre's foot: its centre, suspension travel and
+    // all, less the radius, plus the tyre's squash). The drawn cab is one rigid piece, wheels and body together, so
+    // it is laid on the plane through the four feet (pitched and rolled with the ground under them), and the body's
+    // own sway on its springs (the rock at a gear change, the dip under the brakes, the lean in a bend) is added to
+    // that plane only as far as the springs could carry it: a corner moves at most the bump travel. Until the wheels
+    // have been stepped where the car now stands (just put down) the body's point and the body's own axes.
+    if (footPlane(v, B.o)) {
+      const nx = FP.n[0], ny = FP.n[1], nz = FP.n[2];
+      // the body's tilt off the ground's plane (its up less the part along the plane's normal), kept within the springs
+      let d = B.u[0] * nx + B.u[1] * ny + B.u[2] * nz, tx = B.u[0] - d * nx, ty = B.u[1] - d * ny, tz = B.u[2] - d * nz;
+      const t = Math.hypot(tx, ty, tz), most = FP.lever > 0 ? v.p.bumpTravel / FP.lever : 0;
+      if (t > most) { const k = t > 0 ? most / t : 0; tx *= k; ty *= k; tz *= k; }
+      let ux = nx + tx, uy = ny + ty, uz = nz + tz, l = Math.hypot(ux, uy, uz);
+      ux /= l; uy /= l; uz /= l;
+      // forward: the body's own, made square to that up; right square to both, on the side the body's own right is
+      // (the yard runs the study's car mirrored, B-195, so its right is not always up x forward)
+      d = B.f[0] * ux + B.f[1] * uy + B.f[2] * uz;
+      let fx = B.f[0] - d * ux, fy = B.f[1] - d * uy, fz = B.f[2] - d * uz;
+      l = Math.hypot(fx, fy, fz);
+      fx /= l; fy /= l; fz /= l;
+      let rx = uy * fz - uz * fy, ry = uz * fx - ux * fz, rz = ux * fy - uy * fx;
+      if (rx * B.r[0] + ry * B.r[1] + rz * B.r[2] < 0) { rx = -rx; ry = -ry; rz = -rz; }
+      B.u[0] = ux; B.u[1] = uy; B.u[2] = uz;
+      B.f[0] = fx; B.f[1] = fy; B.f[2] = fz;
+      B.r[0] = rx; B.r[1] = ry; B.r[2] = rz;
+      B.o[1] = FP.y;
+    }
     return B;
   }
   const s = Math.sin(c.ang), co = Math.cos(c.ang), HL = 1.3, HW = 0.75;
