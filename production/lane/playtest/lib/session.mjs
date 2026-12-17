@@ -41,7 +41,7 @@ export class Session {
     s.seed = opts.seed;
     const { openDoor, installReads } = await import(pathToFileURL(join(opts.src, 'harness', 'door-record.mjs')).href);
     s.context = await opts.browser.newContext({ viewport: { width: 1280, height: 720 } });
-    await installReads(s.context);
+    if (opts.harnessReads) await installReads(s.context); // off by default: see README
     await s.context.addInitScript({ path: join(here, 'probe.js') });
     s.page = await s.context.newPage();
     s.consoleErrors = [];
@@ -179,8 +179,10 @@ export class Session {
 
 // Replays a recording on a fresh page: every press at the step it was made, then up to stopStep; a picture there.
 export async function replay(rec, { browser, server, src, logDir, out, solids = null }) {
-  const s = await Session.open({ browser, server, src, seed: rec.seed, logDir, name: 'replay-' + rec.script, lab: rec.lab, solids });
+  const s = await Session.open({ browser, server, src, seed: rec.seed, logDir, name: 'replay-' + rec.script, lab: rec.lab, solids, renderEvery: 15 });
   try {
+    // a replay draws after every batch of steps (the run itself drew about once a game second), so a fault that
+    // depends on the picture (a black frame, the eye's exposure) is seen again as a player would see it
     for (const e of rec.events) {
       if (e.step > s.step) await s.ticks(e.step - s.step);
       if (e.call === 'press') await s.press(e.args);

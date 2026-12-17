@@ -63,10 +63,10 @@ export function listScript(list, lab, helpers) {
       if (c.verb === 'look') {
         const v = viewFor(c.words[0], st);
         if (!v) { s.notes.push(`list line ${c.line}: no such view "${c.words[0]}"`); continue; }
-        await s.page.evaluate((x) => window.__ledgerReads.view(x), v);
+        await s.page.evaluate((x) => window.__pt.view(x), v);
         await s.ticks(2);
         const k = await s.keyframe(`look ${c.words[0]}`, { force: true });
-        await s.page.evaluate(() => window.__ledgerReads.view(null));
+        await s.page.evaluate(() => window.__pt.view(null));
         await s.ticks(2);
         if (k) { k.question = c.question; k.listLine = c.line; k.why = c.why; s.looks.push(k); }
       } else if (c.verb === 'camera-stick' || c.verb === 'camera-mouse') {

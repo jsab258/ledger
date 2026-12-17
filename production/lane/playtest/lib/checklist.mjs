@@ -345,11 +345,11 @@ async function walkTo(s, tgt, { maxS = 12, within = 0.6, run = false } = {}) {
 }
 // follows a drill's goals as its cues say, by the pad: walks the way the drill faces (or into its wet strip when the
 // goal is the wet ground), runs by L3 when the cue says run, slow by a light stick when it says slowly
-async function doDrill(s, drill, MAP) {
+async function doDrill(s, drill, MAP, limitS = 45) {
   const t0 = s.step; let running = false;
   const wet = (drill.wet_zones || [])[0];
   const setRun = async (on) => { if (on !== running) { await s.padTap('PadLS'); running = on; } };
-  while (s.step - t0 < 45 * 60) {
+  while (s.step - t0 < limitS * 60) {
     const st = await s.state(); if (!st.lab || st.lab.done) break;
     const g = (drill.goals || [])[st.lab.goal]; if (!g) break;
     const cue = (g.cue || '').toLowerCase();
@@ -375,7 +375,7 @@ async function doDrill(s, drill, MAP) {
   await s.releaseAll(); await s.ticks(10);
   return (await s.state()).lab;
 }
-export function walkScripts({ MAP, LABS }) {
+export function walkScripts({ MAP, LABS, quick = false }) {
   const S = [];
   S.push({ name: 'walk-pad-check', device: 'pad', run: async (s) => {
     await enterWalkLab(s, 'pad');
@@ -396,9 +396,9 @@ export function walkScripts({ MAP, LABS }) {
       if (!(await enterDrill(s, i, 'pad'))) return;
       s.label = `${d.name}: done properly`;
       await s.keyframe(`${d.name} at its start`);
-      const lab = await doDrill(s, d, MAP);
+      const lab = await doDrill(s, d, MAP, quick ? 35 : 45);
       await s.keyframe(`${d.name} after doing it properly`);
-      if (lab && !lab.done) await fail(s, 'drill-not-done', `${d.name}: followed every cue on the pad for 45 s and the drill never said complete (stuck at goal ${lab.goal + 1}: "${(d.goals[lab.goal] || {}).cue || ''}")`);
+      if (lab && !lab.done) await fail(s, 'drill-not-done', `${d.name}: followed every cue on the pad for ${quick ? 35 : 45} s and the drill never said complete (stuck at goal ${lab.goal + 1}: "${(d.goals[lab.goal] || {}).cue || ''}")`);
       s.label = `${d.name}: camera all round`;
       await cameraCheck(s, `on foot in ${d.name}`, { device: 'pad', seconds: 3, full: true });
       await cameraCheck(s, `on foot in ${d.name}`, { device: 'mouse' });
@@ -411,7 +411,7 @@ export function walkScripts({ MAP, LABS }) {
       if (st.tom.space === 'street' && (!d.start.space || d.start.space === 'street') && off > 0.8) await fail(s, 'reset-wrong', `${d.name}: Reset (Triangle) left Frank ${off.toFixed(1)} m from the drill's start`);
       // the edges near this drill's start (street drills only)
       if (d.start.space && d.start.space !== 'street') return;
-      const T = walkTargets(MAP, d.start, ctx.scanFor(d.start), { per: 2 });
+      const T = walkTargets(MAP, d.start, ctx.scanFor(d.start), { per: quick ? 1 : 2 }).slice(0, quick ? 4 : 99);
       for (const t of T) {
         s.label = `${d.name}: ${t.name} (${t.kind})`;
         await reset(s, 'pad');

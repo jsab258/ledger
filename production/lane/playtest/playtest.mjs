@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { Session, serve, openBrowser, replay } from './lib/session.mjs';
 import { loadData, solids, driveTargets } from './lib/edges.mjs';
 import { driveScripts, walkScripts, cameraCheck, cameraState, getOutAt, enterYard, enterDrill } from './lib/checklist.mjs';
@@ -17,9 +17,12 @@ import { writeReport, KIND_WORDS } from './lib/report.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 // Node's own fetch goes through the proxy only when asked; ask once, at the start, before anything else runs.
-if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY && !process.env.PT_CHILD) {
-  const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: Object.assign({}, process.env, { NODE_USE_ENV_PROXY: '1', PT_CHILD: '1' }) });
-  process.exit(r.status == null ? 1 : r.status);
+const PARENT = !!((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY && !process.env.PT_CHILD);
+if (PARENT) {
+  // the run itself goes on in a child; a stop sent to this process is passed on, so nothing is left running
+  const child = spawn(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: Object.assign({}, process.env, { NODE_USE_ENV_PROXY: '1', PT_CHILD: '1' }) });
+  for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => child.kill(sig));
+  child.on('exit', (code) => process.exit(code == null ? 1 : code));
 }
 const args = process.argv.slice(2);
 const arg = (n, d = null) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
@@ -46,6 +49,8 @@ async function doReplay() {
 
 // one fault for each kind of wrong words: every text it was seen in listed, the first picture kept
 export function mergeWords(run) {
+  // the page itself crashing under play is a fault a player would meet, not the tester's script breaking
+  for (const g of run.groups) if (g.kind === 'tester-error' && /Target crashed|Page crashed/i.test(g.first.detail || '')) { g.kind = 'page-crash'; g.first.detail = `the game's page crashed (${g.first.detail.replace(/^the script [\w-]+ stopped: /, '')}) while the player was ${g.first.label || 'playing'}; seen on the software renderer, so replay it on a real graphics card before blaming the game`; }
   for (const kind of ['prompt-wrong-buttons', 'list-never-say', 'words-overlap', 'words-off-screen', 'words-spill']) {
     const gs = run.groups.filter((g) => g.kind === kind);
     if (gs.length < 2) continue;
@@ -85,7 +90,11 @@ async function main() {
   const never = neverSay(list), tol = groundTol(list);
   const call = stub ? stubModel(plant) : callClaude;
   const purse = new Purse(budget, stub);
-  const browser = await openBrowser(), server = await serve(dist);
+  // a fresh browser for each script: the software renderer's memory grows over a long script, and one browser kept
+  // across scripts ran out of memory on an 8 GB machine
+  let browser = await openBrowser();
+  const server = await serve(dist);
+  const freshBrowser = async () => { try { await browser.close(); } catch {} browser = await openBrowser(); };
   const run = { lab, labName: lab === 'drive' ? 'The Driving yard' : 'The walking lab (Walking and camera)', seed, when: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', scripts: [], groups: [], judged: [], looks: [], camera: [], perf: [], steps: 0, model: { on: modelOn, stub, budget, usd: 0, calls: 0, errors: [] } };
   const groups = new Map();
   let pictures = 0;
@@ -136,12 +145,13 @@ async function main() {
       await s.close();
     }
     // ---------- the checklist ----------
-    let scripts = lab === 'drive' ? driveScripts({ MAP, LABS, quick }) : walkScripts({ MAP, LABS });
+    let scripts = lab === 'drive' ? driveScripts({ MAP, LABS, quick }) : walkScripts({ MAP, LABS, quick });
     const own = listScript(list, lab, { cameraCheck, cameraState, getOutAt });
     if (own) scripts.unshift(own);
     if (only) scripts = scripts.filter((x) => only.has(x.name));
     for (const sc of scripts) {
       log(`script ${sc.name}`);
+      await freshBrowser();
       const s = await Session.open({ browser, server, src, seed, logDir: join(out, 'logs'), name: sc.name, lab, solids: solids(MAP), keyDir: join(out, 'keyframes') });
       s.keyAll = modelOn; s.keyEvery = modelOn ? 60 : 0;
       await s.page.evaluate(([nv, t]) => { window.__pt.never = nv; if (t.cab) window.__pt.cfg.groundTolM = t.cab; if (t.frank) window.__pt.cfg.groundTolM = Math.min(window.__pt.cfg.groundTolM, t.frank); }, [never, tol]);
@@ -164,6 +174,7 @@ async function main() {
     }
     // ---------- the free player ----------
     if (modelOn && minutes > 0 && purse.allows(0.05)) {
+      await freshBrowser();
       const s = await Session.open({ browser, server, src, seed: seed + 1, logDir: join(out, 'logs'), name: 'free-play', lab, solids: solids(MAP), keyDir: join(out, 'keyframes') });
       await s.page.evaluate(([nv]) => { window.__pt.never = nv; }, [never]);
       if (plant) await s.page.evaluate((p) => window.__pt.plantFault(p), plant);
@@ -268,4 +279,4 @@ async function main() {
     log(`${fj.verdict}: ${fj.faults.length} faults; report at ${join(out, 'REPORT.md')}`);
   } finally { await browser.close(); await server.close(); }
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+if (!PARENT) main().catch((e) => { console.error(e); process.exit(1); });

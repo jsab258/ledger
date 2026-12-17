@@ -321,12 +321,52 @@
     return { ground: PT.ground ? PT.ground.tris : 0, offZ: PT.offZ };
   };
 
+  // ---------- the words as drawn, and the picture's darkness (the playtester's own reads, so the harness's reads.js
+  // need not be installed: it taps every sound node and its sampler walks them all every 20 ms; see README) ----------
+  const seen = (el) => {
+    if (!el || !el.isConnected) return false;
+    if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+    let op = 1;
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false; op *= parseFloat(cs.opacity || '1'); }
+    if (op < 0.05) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= 1 && r.height >= 1 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
+  };
+  const wordsOf = (el) => (el && seen(el) ? (el.innerText || '').replace(/\s+/g, ' ').trim() : '');
+  const allSeen = (sel) => Array.from(document.querySelectorAll(sel)).filter(seen);
+  PT.black = 0;
+  PT.screen = () => {
+    const prompts = allSeen('[data-door="prompt"]').map((el) => { const k = el.querySelector('[data-door="key"]'); const control = wordsOf(k); let text = wordsOf(el); if (control && text.startsWith(control)) text = text.slice(control.length).trim(); return { control, text }; }).filter((p) => p.text);
+    const panels = allSeen('[data-door="panel"]').map((el) => { const t = el.querySelector('[data-door="title"]'); const title = wordsOf(t); let text = wordsOf(el); if (title && text.startsWith(title)) text = text.slice(title.length).trim(); return { title, text: text.slice(0, 4000) }; }).filter((p) => p.text || p.title);
+    const subtitles = allSeen('[data-door="subtitle"]').map((el) => ({ text: wordsOf(el).slice(0, 400) })).filter((x) => x.text);
+    return { prompts, panels, subtitles, nearBlackShare: PT.black };
+  };
+  let smallCv = null;
+  function readBlack() {
+    const c = document.querySelector('canvas'); if (!c || !c.width) return;
+    try {
+      if (!smallCv) { smallCv = document.createElement('canvas'); smallCv.width = 64; smallCv.height = 36; }
+      const g = smallCv.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0, 64, 36);
+      const d = g.getImageData(0, 0, 64, 36).data; let dark = 0;
+      for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) <= 24) dark++;
+      PT.black = dark / (64 * 36);
+    } catch (e) { /* a canvas that cannot be read: leave the last reading */ }
+  }
+  // a fixed view for a picture, by the game's own camera override (window.LEDGER_CAM, read when a frame is drawn)
+  PT.view = (v) => {
+    if (!v) { window.LEDGER_CAM = null; return { ok: true }; }
+    // LEDGER_CAM is in the camera's own parent's frame (main.js: scene-local z is minus the map's y less OLD.z)
+    const lg = L(), T = lg.THREE, cam = lg.camera;
+    const loc = (x, y, up) => { const p = new T.Vector3(x, up, -y + PT.offZ); if (cam && cam.parent) { cam.parent.updateMatrixWorld(true); cam.parent.worldToLocal(p); } return p; };
+    const e = loc(v.eye[0], v.eye[1], v.eye[2]), l = loc(v.look[0], v.look[1], v.look[2]);
+    window.LEDGER_CAM = [e.x, e.y, e.z, l.x, l.y, l.z, v.fovDeg || 50];
+    return { ok: true };
+  };
   // ---------- the checks after each drawn frame ----------
   const KEYBOARD_WORDS = /\b(?:press|hold|tap)\s+(?:[A-Z]|space|shift|enter|esc|escape|tab|ctrl)\b|\[[A-Z0-9]\]|\bpad\s+[ABXY]\b|\b(?:RT|LT|RB|LB)\b|\bxbox\b|\b[ABXY] button\b/i;
   const PAD_GLYPHS = /[\u2715\u25cb\u25a1\u25b3]|\b(?:L1|R1|L2|R2|L3|R3|cross|circle|square|triangle|options|create)\b/i;
   function wordsCheck() {
-    const r = window.__ledgerReads; if (!r) return;
-    const s = r.screen();
+    const s = PT.screen();
     PT.lastScreen = s;
     const texts = [];
     for (const p of s.prompts || []) texts.push({ where: 'prompt', control: p.control, text: (p.control ? p.control + ' ' : '') + p.text });
@@ -405,9 +445,7 @@
       const t0 = now();
       const r = cb(ts);
       const ms = now() - t0;
-      // a frame that drew the world (the harness's frame counter moved)
-      const fr = window.__ledgerReads ? window.__ledgerReads.screen : null;
-      try { const f = PT.gl; if (PT.frameSeen === undefined) PT.frameSeen = f; else if (f - PT.frameSeen > 20) { PT.frameSeen = f; afterDraw(ms); } } catch (err) { trip('probe-error', String(err && err.message || err).slice(0, 200)); }
+      try { const f = PT.gl; if (PT.frameSeen === undefined) PT.frameSeen = f; else if (f - PT.frameSeen > 20) { PT.frameSeen = f; readBlack(); afterDraw(ms); } } catch (err) { trip('probe-error', String(err && err.message || err).slice(0, 200)); }
       return r;
     });
   };
@@ -417,7 +455,7 @@
   // ---------- the readout a judge sees beside a picture ----------
   PT.readout = () => {
     const lg = L(), G = lg && lg.G; if (!G) return {};
-    const t = G.tom, c = G.car, s = PT.lastScreen || (window.__ledgerReads ? window.__ledgerReads.screen() : {});
+    const t = G.tom, c = G.car, s = PT.screen();
     const r = (v, n = 1) => (fin(v) ? +v.toFixed(n) : v);
     return {
       step: PT.steps, inCar: !!t.inCar, space: t.space,

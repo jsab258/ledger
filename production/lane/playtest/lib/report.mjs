@@ -28,6 +28,7 @@ export const KIND_WORDS = {
   runaway: 'The cab runs away at an impossible speed',
   'black-frame': 'The picture goes black',
   'console-error': 'The page reported an error',
+  'page-crash': "The game's page crashed",
   'cannot-get-out': 'Frank cannot get out of the cab',
   'cannot-get-in': 'Frank cannot get back into the cab',
   'reset-wrong': 'Reset does not put him back at the start',
