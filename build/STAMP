@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261217-0839-b3b",
- "role": "advisor",
- "step": "-",
- "claimed": "2026-12-17T07:38:53+00:00",
- "refreshed": "2026-12-17T07:39:02+00:00",
- "state": "stopped"
+ "run": "hb-20261217-0843-review",
+ "role": "review",
+ "step": "review-13",
+ "claimed": "2026-12-17T07:43:48+00:00",
+ "refreshed": "2026-12-17T07:43:48+00:00",
+ "state": "claimed"
 }
