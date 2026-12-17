@@ -1,0 +1,16 @@
+{
+ "id": "RT1-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261217-1353",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the four files are usable raw material, but the false hand-off claim, the unsorted waste list, the misattributed catches and the wrong Phase 3 count must be fixed before the advisor builds on them."
+ }
+}
