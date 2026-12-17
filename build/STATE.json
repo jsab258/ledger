@@ -900,6 +900,28 @@
    }
   },
   {
+   "id": "B3b",
+   "title": "Every prompt names the control in his hands",
+   "share": 0,
+   "planned_hours": [
+    0.8,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "need": 0,
+   "builder": "fable",
+   "added": {
+    "at": "2026-12-17T08:50:00+01:00",
+    "by": "advisor",
+    "why": "his play of 08:32 with his DualSense: control names on screen are keyboard keys or Xbox names ('pad Y', 'Press E'); mends A4's 6.6 for the whole game before B4 (his 'fix', told to him at 08:4x with B4 after it)"
+   }
+  },
+  {
    "id": "B4",
    "title": "The fight core",
    "share": 2.0,
