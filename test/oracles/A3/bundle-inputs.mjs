@@ -19,4 +19,7 @@ const r = await build({
   outfile: path.join(REPO, '.a3-bundle-unused.js'), logLevel: 'silent', nodePaths: mods, loader: { '.txt': 'text', '.svg': 'text' },
   define: { __LEDGER_BUILD__: '"a3"', __LEDGER_NO_TOWN__: 'false' }, plugins: [town],
 });
-console.log(JSON.stringify({ inputs: Object.keys(r.metafile.inputs).map((p) => path.relative(REPO, path.resolve(REPO, p))) }));
+// esbuild keys an input by its path plus its import attributes (" with { type: 'json' }") when one file is imported
+// with more than one; the file read is the path alone (verifier amendment, 17 Dec 2026, B3's check 4).
+const bare = (p) => p.replace(/ with \{.*\}$/, '');
+console.log(JSON.stringify({ inputs: [...new Set(Object.keys(r.metafile.inputs).map((p) => path.relative(REPO, path.resolve(REPO, bare(p)))))] }));

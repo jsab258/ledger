@@ -71,6 +71,19 @@ def check_merge(copy, base, runner=run):
     return True, "%s merged cleanly" % base
 
 
+# The oracles load the builder's driver code, so they run with no credential in reach (advisor, 17 Dec 2026: they ran
+# with the heartbeat's whole environment, LEDGER_CLAUDE_KEY included).
+SECRET_VARS = ("LEDGER_CLAUDE_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN")
+
+
+def keyless(base=None, **extra):
+    env = dict(os.environ if base is None else base)
+    for k in SECRET_VARS:
+        env.pop(k, None)
+    env.update(extra)
+    return env
+
+
 def check_oracles(step, copy, ready_start, out, minutes, only=None, extra=(), node="node", runner=run):
     script = os.path.join(copy, "test", "oracles", step, "run.mjs")
     if not os.path.exists(script):
@@ -87,7 +100,7 @@ def check_oracles(step, copy, ready_start, out, minutes, only=None, extra=(), no
     if os.path.exists(out):
         os.remove(out)
     cmd = [node, script] + list(extra) + ["--out", out] + (["--only", only] if only else [])
-    env = dict(os.environ, LEDGER_READY_START=ready_start, LEDGER_NODE_MODULES=os.path.join(ready_start, "node_modules"))
+    env = keyless(LEDGER_READY_START=ready_start, LEDGER_NODE_MODULES=os.path.join(ready_start, "node_modules"))
     code, text = runner(cmd, cwd=copy, timeout=minutes * 60, env=env)
     if code == "timeout":
         return False, "the oracles did not finish within %g minutes" % minutes, None
@@ -215,6 +228,19 @@ def selftest():
     chk("oracles planted: an oracle that crashed (no result line) fails", r[0] is False and "O1" in r[1], r[1])
     oracle_set([])
     chk("oracles planted: an empty result set fails", check_oracles("A4", copy, "/rs", res_out, 1, node=py)[0] is False)
+    seen = {}
+    def spy(cmd, cwd=None, timeout=None, env=None):
+        seen.update(env or {})
+        return 9, "x"
+    saved = {k: os.environ.get(k) for k in SECRET_VARS}
+    os.environ.update({k: "planted-not-a-key" for k in SECRET_VARS})
+    try:
+        check_oracles("A4", copy, "/rs", res_out, 1, node=py, runner=spy)
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    chk("oracles: the builder's code runs with no credential in its environment",
+        bool(seen) and not any(k in seen for k in SECRET_VARS) and seen.get("LEDGER_READY_START") == "/rs")
     open(os.path.join(copy, "test", "oracles", "A4", "run.mjs"), "w").write("import json,sys\na=sys.argv\nopen(a[a.index('--out')+1],'w').write(json.dumps([{'oracle':'O1','pass':False,'detail':'x'},{'oracle':'O2','pass':True,'detail':'y'}]))\nsys.exit(1)\n")
     r = check_oracles("A4", copy, "/rs", res_out, 1, node=py)
     chk("oracles: a runner that writes a bare list of results (A4's form) is read: 1 of 2 red", r[0] is True and "1 of 2" in r[1], r[1])
