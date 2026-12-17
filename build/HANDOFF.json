@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261217-0904-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-17T09:52+01:00",
+ "written": "2026-12-17T09:59+01:00",
  "status": "paused",
  "what_changed": [
   "Attempt 2's passing work restored file by file from ad447eeed (stage-1-build changed none of those files since its base): the six drills, list and Reset (B-199, B-203 to B-205), the one wetness value and grip getter (B-200), the drive log, gear change, rock and sounds (B-201, B-206), the timed getin (B-202), the cab's boot and its optional save field (B-208, B-209), the six drivers in test/drivers/lab-driving/ and drive-lib.mjs.",
@@ -127,8 +127,7 @@
    "Pictures looked at (seed 1990, scratch only): at the open car's door Frank beside the grey saloon; seated in F318 KVN, head inside the roof, cab not in view and unmoved by the record; between the two cars at the brown car's door; seated in C771 RDW, head inside, the grey car beside."
   ],
   "next": [
-   "Run B3 O1 to O7 a second time on both seeds (same record as the first), and with --route P on seed 20261207.",
-   "Run the take-and-boot test on seed 20261207 if not yet run, and look at its four pictures (SHOTS=dir).",
+   "Run B3 O1 to O7 a second time on seed 20261207 (seed 1990 is done twice with the same record) and with --route P on seed 20261207; rebuild first only if the code changes.",
    "Targeted regression on the same build: test/oracles/B2 (about 40 min), B1 (about 25 min), A4, A5, A6 (S01 from New game) and C6 runners; LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules for the lints if run again.",
    "If all pass, write the hand-off as ready to verify (attempt 3) with the results; if a regression fails, mend it with a decision line."
   ],
@@ -159,11 +158,15 @@
     "result": "O1 to O7 pass, exit 0: O3 121 rows at 0.876 and 122 at 0.69 by keys and pad; O5 one save of 80,266 bytes at 30, 60 and 144 fps, moved 73.3 m; O6 entries 120 and 120 steps from both sides, exit 60; O7 offStart 0, sameTrack true keys and pad"
    },
    {
+    "test": "node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 1990, second run (same build)",
+    "result": "O1 to O7 pass, exit 0; every verdict's record identical to the first seed 1990 run"
+   },
+   {
     "test": "lints on the tree: determinism_lint --root ., numbers.mjs, dead_rules --src src, data_validator --data data, make_frozen --check, cover_check",
     "result": "determinism 0 in 122 files, numbers 0, dead rules 0, data validator 0 failures in 292 files, frozen copies match, cover check 0 failures"
    }
   ]
  },
- "minutes": 48.0,
- "next_action": "Slice 2 of attempt 3: run B3 O1 to O7 a second time on both seeds and with --route P, the take-and-boot test on seed 20261207, then the targeted regression (B2, B1, A4, A5, A6, C6) on one build of this head; mend anything red with a decision line, then hand off ready to verify."
+ "minutes": 56.0,
+ "next_action": "Slice 2 of attempt 3: run B3 O1 to O7 a second time on seed 20261207 and with --route P, then the targeted regression (B2, B1, A4, A5, A6, C6) on one build of this head; mend anything red with a decision line, then hand off ready to verify."
 }
