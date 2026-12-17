@@ -439,6 +439,20 @@
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "In the talk panel Frank's own said line is drawn dark blue (#3a4a7a) on the log's grey subtitle box at the default box setting: measured about 1.9 to 1 contrast, so 'Hello there.' is hard to read, while Sheila's answer beside it is dark on light. Rubric fail: interface legible.",
      "seen": "core-S-20261207 6; picture build/diag/review-11-f2.jpg"
+    },
+    {
+     "n": 5,
+     "from": "review 12",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Played by pad, the talk panel's help line says 'Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger': keyboard keys only, while outside the talk the prompts draw the pad's A and LB. Rubric fail: action matching state."
+    },
+    {
+     "n": 6,
+     "from": "review 12",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Thin: voice() says 'every subtitle comes with its audio (a voice in the mix, as long as the line)' but plays 2 to 14 sawtooth blips 0.11 s apart, at most about 1.5 s whatever the line's length, pitched by the length of the speaker's name; 5.6.1's row says the subtitle alone until the prepared voice file comes from his PC. A stand-in sound under every line, and shorter than the line it claims to match."
     }
    ]
   },
@@ -503,6 +517,13 @@
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The pause page carries no data-door marks. Escape at night in the office brings the page up plainly (Mickey's Cars, Paused., Resume focused, eight more items), but none of its words are marked, so the harness's screen() reads no panel while control() says paused; the menus built in src/design_notes.js and the save and load pages are unmarked the same way (only prompts, subtitles and the talk panel carry marks). A hidden twin or a gate's machine screen judging the pause, its Resume or a save page by screen() cannot see them. Rubric fail: action matching state (machine), on core-N-20261207 frame 6.",
      "seen": "core-N-20261207 frame 6 (route N, seed 20261207); picture build/diag/review-5-pause-unread.jpg"
+    },
+    {
+     "n": 2,
+     "from": "review 12",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "By pad, Save and quit to the title does not keep the week as it stood. Seed 20261207, the frozen S01 walk under route P to Mickey's door (16:44, minute 1004.2, tick 8,182); Start, the pause's 'Save and quit to the title' by the pad's down and A; the storage carried to a fresh page; Continue: Monday. Frank came back on the quay road near the landing at 16:23 (minute 983.0, tick 5,641), 2,541 steps before the quit, so Continue loaded an older save. A6-O2 passes the same flow by keys. Rubric fail: action matching state."
     }
    ]
   },
@@ -773,7 +794,23 @@
     "build": "7c8d34a92e7c",
     "merged_from": "stage-1-wip/B1 at e86d51dbd, brought up to date with stage-1-build, one merge commit",
     "carried": "B-189: the 3.0 s door creak is a stand-in, judged by ear when the recorded door files come; the tick budget monitor kind reads over 4 ms when two browsers share the machine (alone it passes); no save to pin (a lab leaves none)"
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 12",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The walking lab's Turns drill is drawn almost black: 81% of each drill frame near black at the lab clock's 15:36, the terrace a silhouette against a dusk sky, and the camera puts a lamp post between it and Frank, so he is a dark shape with no feet seen. Rubric fail: scene readable and people grounded, in frames 2 to 5."
+    },
+    {
+     "n": 2,
+     "from": "review 12",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Played by pad, the drill's instruction names keyboard keys only ('Turn left: hold A', 'Turn right: hold D'); on a pad A is the face button, not a turn. Only Reset names the pad (Y). Rubric fail: action matching state."
+    }
+   ]
   },
   {
    "id": "B2",
@@ -4482,6 +4519,25 @@
    },
    "session_ms": "not reported",
    "note": "finished B2's verification of attempt 3 from the in-hand entry (game code unmoved, build dbcf9c758fbb). C5 O1, O2, O5 and O7 run here: pass. C5-O8's judged half: the blind judge did not answer ('no: empty answer') and its form does not fit O8's cue record, so this verifier wrote the record itself (40 frames by three simulations, every cue named and readable), after it had read the builder's name in STATE.json's session lines; O8 then passes whole on a re-capture with the same cues. C5-O6's office fail decided: it shows on the head (pixel-equal frame), so it is A4a's open finding 1 (the radios) and new A4a finding 2 (the lamp), not B2's. C5b-O2 not run (judge down), as at B1's check. B2 green at 12aacfaae. Tracker: updated, document u-202612170415. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-0416-review",
+   "role": "review",
+   "step": "review-12",
+   "start": "2026-12-17T04:16+01:00",
+   "end": "2026-12-17T04:36+01:00",
+   "minutes": 20,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 104,
+    "cache_read": 11238664,
+    "cache_write": 91263,
+    "output": 33549,
+    "total": 11363580,
+    "note": "this role's share: the session's token_split.py --self less the first role's"
+   },
+   "session_ms": "not reported",
+   "note": "review 12 at 2559.0 builder minutes: B1's Turns drill, A5's talk and A6's core played by pad (route P), 20 keyframes judged by this reviewer (keyframe_rubric.py: 0 problems), five code pieces read (four real, src/audio.js voice() thin). Five findings: A6 (by pad, Save and quit to the title did not keep the week: Continue came back 2,541 steps earlier), B1 (the Turns drill near black with Frank hidden; keyboard-only instructions to a pad player), A5 (the talk help keyboard-only to a pad player; voice() thin). Second role of this session (first: hb-20261217-0343-verify, B2 green), so B2 was left out of the draw. Tracker: updated, document u-202612170434. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -4753,6 +4809,56 @@
      "seen": "core-S-20261207 6; picture build/diag/review-11-f2.jpg"
     }
    ]
+  },
+  {
+   "n": 12,
+   "at": "2026-12-17T04:45+01:00",
+   "by": "hb-20261217-0416-review",
+   "at_builder_minutes": 2559.0,
+   "played": "B1's Turns drill by pad (route P, seed 20261207), A5's talk by pad (P, 1990), A6's core by pad with Save and quit and Continue (P, 20261207); 20 keyframes judged",
+   "code": "src/save_screen.js, src/render/rig.js, src/game/spine.js twice real; src/audio.js voice() thin",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A6",
+     "kind": "rubric",
+     "rows": "AX-07 (quitting saves); 1.1.1; A6 Routes P; src/main.js the pause's 'Save and quit to the title' and the title's Continue",
+     "what": "By pad, Save and quit to the title does not keep the week as it stood. Seed 20261207, the frozen S01 walk under route P to Mickey's door (16:44, minute 1004.2, tick 8,182); Start, the pause's 'Save and quit to the title' by the pad's down and A; the storage carried to a fresh page; Continue: Monday. Frank came back on the quay road near the landing at 16:23 (minute 983.0, tick 5,641), 2,541 steps before the quit, so Continue loaded an older save. A6-O2 passes the same flow by keys. Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-12.json"
+    },
+    {
+     "n": 2,
+     "step": "B1",
+     "kind": "rubric",
+     "rows": "6.11.1, 6.11.2 (the walking lab, LAB-WALK-TURNS); src/labs.js",
+     "what": "The walking lab's Turns drill is drawn almost black: 81% of each drill frame near black at the lab clock's 15:36, the terrace a silhouette against a dusk sky, and the camera puts a lamp post between it and Frank, so he is a dark shape with no feet seen. Rubric fail: scene readable and people grounded, in frames 2 to 5.",
+     "review": "build/REVIEWS/review-12.json"
+    },
+    {
+     "n": 3,
+     "step": "B1",
+     "kind": "rubric",
+     "rows": "6.11.2 (drills by pad and keys); VERB-BOOK the pad; src/labs.js drill instructions",
+     "what": "Played by pad, the drill's instruction names keyboard keys only ('Turn left: hold A', 'Turn right: hold D'); on a pad A is the face button, not a turn. Only Reset names the pad (Y). Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-12.json"
+    },
+    {
+     "n": 4,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "6.1.2 (the talk panel); 1.1.1 and VERB-BOOK the pad; src/ui.js openTalk, src/index.html",
+     "what": "Played by pad, the talk panel's help line says 'Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger': keyboard keys only, while outside the talk the prompts draw the pad's A and LB. Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-12.json"
+    },
+    {
+     "n": 5,
+     "step": "A5",
+     "kind": "code",
+     "rows": "5.6.1 (COVERAGE-1: 'the subtitle alone until a file arrives'); src/audio.js voice()",
+     "what": "Thin: voice() says 'every subtitle comes with its audio (a voice in the mix, as long as the line)' but plays 2 to 14 sawtooth blips 0.11 s apart, at most about 1.5 s whatever the line's length, pitched by the length of the speaker's name; 5.6.1's row says the subtitle alone until the prepared voice file comes from his PC. A stand-in sound under every line, and shorter than the line it claims to match.",
+     "review": "build/REVIEWS/review-12.json"
+    }
+   ]
   }
  ],
  "failure_events": [
@@ -4823,6 +4929,10 @@
   {
    "at": "2026-12-16T20:33+01:00",
    "what": "B2 attempt 2 failed verification, check 2: O5's judged half by the blind judge, Frank sits in the cab's left (passenger) seat while the right-hand wheel is empty, in 10 of 12 frames on both seeds; the yard on land, the bar and QR-CAR's floor now pass. Machine checks, the second route and regression A2, A3, A6 and B1 passed. Escalation done in the same session: build/RECOVERY/B2.md written, O5's start frame amended (a harness first-capture fault, audit line), the attempts' game files restored on stage-1-wip/B2 by one commit (776dafe06); status red for the third and last attempt."
+  },
+  {
+   "at": "2026-12-17T04:45+01:00",
+   "what": "review 12: five findings: A6 (by pad, Save and quit to the title did not keep the week; Continue came back 2,541 steps earlier), B1 (the Turns drill drawn almost black with Frank hidden; its instructions keyboard-only to a pad player), A5 (the talk's help line keyboard-only to a pad player; voice() a thin stand-in). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
   }
  ],
  "progress": [

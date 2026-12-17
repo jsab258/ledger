@@ -1,0 +1,574 @@
+{
+ "n": 12,
+ "run": "hb-20261217-0416-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-17T04:45+01:00",
+ "head": "stage-1-build f329599be (B2 green at 12aacfaae); game built from it with the ready-made start (build dbcf9c758fbb)",
+ "at_builder_minutes": 2559.0,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2"
+ ],
+ "independence": "Not wholly fresh: this review is the second role of its session. The first role (hb-20261217-0343-verify) finished B2's verification, so it read B2's in-hand entry, B2's session lines and decision lines and the audit lines for B1 and C5b; B2's cab and code were left out of the draw. It read no hand-off or PROGRESS.md of the steps played or read here, and of build/DECISIONS.md only B1's audit line and C5b's, seen while checking B2.",
+ "played_note": "Three green parts by seed 20261229 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look, C5b's street and B1's walking lab, then a route from each part's own Routes line and a seed for each by the same generator; a first draw from all five routes gave routes the blocks do not allow and was redrawn): B1's lab by pad (route P, seed 20261207, the Turns drill by seed), A5's talk by pad (P, 1990), A6's core by pad (P, 20261207). One browser at a time, the frozen drivers under harness/perturb.mjs, keyframes by harness/keyframes.mjs from a capture script outside the repository.",
+ "played": [
+  {
+   "set": "lab-turns-P-20261207",
+   "part": "B1's walking lab, Turns",
+   "seed": 20261207,
+   "route": "P",
+   "how": "Labs from the title, Walking and camera, Turns, all by the pad's down and A; the frozen turns driver by the pad stick",
+   "result": "Turns complete; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  },
+  {
+   "set": "talk-P-1990",
+   "part": "A5's talk with Sheila",
+   "seed": 1990,
+   "route": "P",
+   "how": "the frozen to-sheila driver by pad; at her prompt the pad's A, four seconds, A on the first suggested line, four seconds, then Escape by the keyboard",
+   "result": "'Hello there.' answered 'Yes?'; out of the talk; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "part": "A6's core: the walk, Save and quit to the title, Continue on a fresh page",
+   "seed": 20261207,
+   "route": "P",
+   "how": "the frozen walk driver by pad to Mickey's door; Start; 'Save and quit to the title' by the pad; the storage carried to a fresh page; Continue by the pad; ten seconds",
+   "result": "Continue gave control, but at minute 983.0, not at the quit's 1004.2 (finding 1); no page error. The two pages' keyframes joined in order as one set",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-12 (outside git); pictures kept: build/diag/review-12-f1.jpg (finding 1), build/diag/review-12-f2.jpg (finding 2)",
+ "keyframes": [
+  {
+   "set": "lab-turns-P-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Quay Street at dusk, the LEDGER plate and the menu"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the paragraph under Quit is cut by the bottom edge, its last word half off the page (carried: review 4's finding against A4)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title after launch, New game in focus"
+    }
+   }
+  },
+  {
+   "set": "lab-turns-P-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "81% of the picture near black (machine 0.81, under its 0.9 bar): Quay Street's lab at the lab clock's 15:36 is drawn as night, the terrace a silhouette, the street and Frank hardly made out"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank is a dark shape mostly behind the lamp post in the middle of the frame; his feet and the ground under him cannot be seen"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill's panel is whole and legible at the top"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "played by pad, the panel says 'Turn left: hold A': keyboard keys only, and on a pad A is the face button, not a turn; only Reset names the pad (Y)"
+    }
+   }
+  },
+  {
+   "set": "lab-turns-P-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "81% of the picture near black (machine 0.81, under its 0.9 bar): Quay Street's lab at the lab clock's 15:36 is drawn as night, the terrace a silhouette, the street and Frank hardly made out"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank is a dark shape mostly behind the lamp post in the middle of the frame; his feet and the ground under him cannot be seen"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill's panel is whole and legible at the top"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "played by pad, the panel says 'Turn right: hold D': keyboard keys only, and on a pad A is the face button, not a turn; only Reset names the pad (Y)"
+    }
+   }
+  },
+  {
+   "set": "lab-turns-P-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "81% of the picture near black (machine 0.81, under its 0.9 bar): Quay Street's lab at the lab clock's 15:36 is drawn as night, the terrace a silhouette, the street and Frank hardly made out"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank is a dark shape mostly behind the lamp post in the middle of the frame; his feet and the ground under him cannot be seen"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill's panel is whole and legible at the top"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "played by pad, the panel says 'Turn right: hold D': keyboard keys only, and on a pad A is the face button, not a turn; only Reset names the pad (Y)"
+    }
+   }
+  },
+  {
+   "set": "lab-turns-P-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "81% of the picture near black (machine 0.81, under its 0.9 bar): Quay Street's lab at the lab clock's 15:36 is drawn as night, the terrace a silhouette, the street and Frank hardly made out"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank is a dark shape mostly behind the lamp post in the middle of the frame; his feet and the ground under him cannot be seen"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Turns complete' whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill done, the panel says so"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Quay Street at dusk, the LEDGER plate and the menu"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the paragraph under Quit is cut by the bottom edge, its last word half off the page (carried: review 4's finding against A4)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title after launch, New game in focus"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry landing's boards, rail, the terrace and the river in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards, feet down, bag in hand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn over the play"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking off the ferry by the pad stick"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street in the wet, the quay edge, bins and boxes, the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank mid-stride on the road, his reflection under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn over the play"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the street by pad at 16:24"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the office reads, but the two radio sets behind the counter read as a pair of dice (carried: A4a finding 1)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank in the office, standing"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt and 'Pick which' whole; drawn with the pad's A and LB"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the prompt names Sheila and the way out, in pad glyphs while the pad is in hand"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the office reads, but the two radio sets behind the counter read as a pair of dice (carried: A4a finding 1)"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Sheila is not in the picture: only a pink arm at the left edge while the panel names her (carried: review 4's finding 1 against A5)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the talk panel whole and legible, three suggested lines, the own-words field and its buttons"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "played by pad, the panel's help says 'Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger': keyboard keys only, while outside the talk the prompt shows the pad's A and LB"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the office reads, but the two radio sets behind the counter read as a pair of dice (carried: A4a finding 1)"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Sheila is not in the picture: only a pink arm at the left edge while the panel names her (carried: review 4's finding 1 against A5)"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "Frank's said line 'Hello there.' dark blue on the grey box, hard to read beside Sheila's 'Yes?' (carried: review 11's finding 2 against A5)"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the same keyboard-only help to a pad player"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the office reads, but the two radio sets behind the counter read as a pair of dice (carried: A4a finding 1)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank standing in the office"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt, 'Pick which' and Sheila's subtitle whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "out of the talk by the keyboard's Escape, so the prompt rightly shows E and Tab again"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Quay Street at dusk, the LEDGER plate and the menu"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the paragraph under Quit is cut by the bottom edge, its last word half off the page (carried: review 4's finding against A4)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title after launch, New game in focus"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing, the quay rail, the terrace and the river"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the rail on the boards, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn over the play"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking by pad"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office and Laverack's, the taxi bay, the wet pavement"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the door, feet on the pavement"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Go into Mickey's' whole, the pad's A"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at the door at 16:44 (minute 1004.2), the prompt to go in"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the pause page over the darkened street"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person to ground; the page covers the play"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "every item whole: Resume to Save and quit to the title"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "paused by the pad's Start, Resume in focus"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Quay Street, Continue: Monday first"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the paragraph under the menu is cut by the bottom edge after 'A design testbed for one week on Quay' (the carried title cut, A4, longer with Continue and Load game added)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "a fresh page with the storage: the title offers Continue"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street from behind Frank, the quay edge and bollards"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank walking on the road, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn over the play"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "after Continue Frank is on the quay road near the landing at 16:23 (minute 983.0, tick 5,641), not at Mickey's door where the week was quit by pad at 16:44 (minute 1004.2, tick 8,182): Continue gave back an older save, 2,541 steps short of where he quit, so 'Save and quit to the title' by pad did not keep the week as it stood"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the street and quay"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn over the play"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "a step forward by the pad stick, he moves"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-all",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the street and quay"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the hint 'W A S D to walk...' whole in its box"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "standing ten seconds after Continue; the hint names keyboard keys, as the walking hint does on New game"
+    }
+   }
+  }
+ ],
+ "code_seed": "20261229: random.Random(seed).sample of five code homes of green COVERAGE-1 rows, B2's left out",
+ "code": [
+  {
+   "piece": "src/save_screen.js gameDate, rungWords, savesHTML (A6)",
+   "call": "real",
+   "why": "the slot lines are built from data/ui-text.json's formats and tune.json's calendar (Monday 15 Oct 1990 on), the rung in words, every text escaped; nothing hard-coded but the month abbreviations of the real-time line"
+  },
+  {
+   "piece": "src/render/rig.js sample, mix, fk (the people's rig)",
+   "call": "real",
+   "why": "clip sampling by normalised quaternion lerp with the hemisphere check, bone blends by weight on named bones, forward kinematics up the parent chain; sample lacks mix's divide-by-zero guard, harmless for unit clips"
+  },
+  {
+   "piece": "src/game/spine.js readData, spineFaults (A3, the data homes incl. data/side-stories/)",
+   "call": "real",
+   "why": "every bundled data file parsed once, a file off the game hour or a person without src a fault at start; it reads no side story's content, as its header says the first system to use a home adds its reader"
+  },
+  {
+   "piece": "src/audio.js voice (A5, 5.6.1's placeholder voice)",
+   "call": "thin",
+   "why": "finding 5: blips at most about 1.5 s, not as long as the line as its comment says, where the row asks for the subtitle alone until a file comes"
+  },
+  {
+   "piece": "src/game/spine.js contentVersions (A6, data/places.json and every home's version in a save)",
+   "call": "real",
+   "why": "each file's own version where it states one, else the pack's; a file that will not parse is left to spineFaults"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "A6",
+   "kind": "rubric",
+   "rows": "AX-07 (quitting saves); 1.1.1; A6 Routes P; src/main.js the pause's 'Save and quit to the title' and the title's Continue",
+   "what": "By pad, Save and quit to the title does not keep the week as it stood. Seed 20261207, the frozen S01 walk under route P to Mickey's door (16:44, minute 1004.2, tick 8,182); Start, the pause's 'Save and quit to the title' by the pad's down and A; the storage carried to a fresh page; Continue: Monday. Frank came back on the quay road near the landing at 16:23 (minute 983.0, tick 5,641), 2,541 steps before the quit, so Continue loaded an older save. A6-O2 passes the same flow by keys. Rubric fail: action matching state.",
+   "seen": "core-P-20261207-all 6; picture build/diag/review-12-f1.jpg"
+  },
+  {
+   "n": 2,
+   "step": "B1",
+   "kind": "rubric",
+   "rows": "6.11.1, 6.11.2 (the walking lab, LAB-WALK-TURNS); src/labs.js",
+   "what": "The walking lab's Turns drill is drawn almost black: 81% of each drill frame near black at the lab clock's 15:36, the terrace a silhouette against a dusk sky, and the camera puts a lamp post between it and Frank, so he is a dark shape with no feet seen. Rubric fail: scene readable and people grounded, in frames 2 to 5.",
+   "seen": "lab-turns-P-20261207 2 to 5; picture build/diag/review-12-f2.jpg"
+  },
+  {
+   "n": 3,
+   "step": "B1",
+   "kind": "rubric",
+   "rows": "6.11.2 (drills by pad and keys); VERB-BOOK the pad; src/labs.js drill instructions",
+   "what": "Played by pad, the drill's instruction names keyboard keys only ('Turn left: hold A', 'Turn right: hold D'); on a pad A is the face button, not a turn. Only Reset names the pad (Y). Rubric fail: action matching state.",
+   "seen": "lab-turns-P-20261207 2 to 4"
+  },
+  {
+   "n": 4,
+   "step": "A5",
+   "kind": "rubric",
+   "rows": "6.1.2 (the talk panel); 1.1.1 and VERB-BOOK the pad; src/ui.js openTalk, src/index.html",
+   "what": "Played by pad, the talk panel's help line says 'Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger': keyboard keys only, while outside the talk the prompts draw the pad's A and LB. Rubric fail: action matching state.",
+   "seen": "talk-P-1990 5 and 6"
+  },
+  {
+   "n": 5,
+   "step": "A5",
+   "kind": "code",
+   "rows": "5.6.1 (COVERAGE-1: 'the subtitle alone until a file arrives'); src/audio.js voice()",
+   "what": "Thin: voice() says 'every subtitle comes with its audio (a voice in the mix, as long as the line)' but plays 2 to 14 sawtooth blips 0.11 s apart, at most about 1.5 s whatever the line's length, pitched by the length of the speaker's name; 5.6.1's row says the subtitle alone until the prepared voice file comes from his PC. A stand-in sound under every line, and shorter than the line it claims to match."
+  }
+ ],
+ "carried": "seen again: review 4's against A4 (the title's paragraph cut, now longer with Continue and Load game), review 4's against A5 (Sheila not seen in the talk), review 11's finding 2 against A5 (Frank's own line at low contrast), A4a finding 1 (the radios read as dice)"
+}
