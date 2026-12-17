@@ -964,9 +964,9 @@
    "mark": "first, Opus",
    "status": "building",
    "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 115.9,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 173.1,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -5413,8 +5413,8 @@
    "role": "verify",
    "step": "B2f",
    "start": "2026-12-17T22:44+01:00",
-   "end": "2026-12-17T22:52+01:00",
-   "minutes": 8,
+   "end": "2026-12-17T22:47+01:00",
+   "minutes": 3,
    "status": "building",
    "session_tokens": {
     "fresh_input": 63,
@@ -5425,6 +5425,56 @@
    "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
    "session_ms": "not reported",
    "note": "Oracle flagged (O8, B-220): O8 kept, ruling in build/HANDOFF.json on stage-1-wip/B2f (kind oracle ruling, commit 1e419a835). The too-dark trips are real (unlocked doors open onto plots with no inside drawn); data/tune.json kit.interiors is guarded, so the builder mends within its own paths by locking those doors for stage 1 (INV-24: one enterable room), drawn shut and answering as locked. For the advisor: widening kit.interiors (the builder's recommendation) is a later choice only the advisor can make. Nothing run, no pictures judged. Second role of this session (first: hb-20261217-2143-build). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2247-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T22:47+01:00",
+   "end": "2026-12-17T23:47+01:00",
+   "minutes": 60,
+   "status": "paused",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T22:14+01:00",
+   "checkpoint": "c19e59c04",
+   "builder_tokens": 259938,
+   "builder_ms": 3433410,
+   "builder_tokens_split": {
+    "fresh_input": 274,
+    "cache_read": 23670238,
+    "cache_write": 658821,
+    "output": 88158
+   },
+   "session_tokens": {
+    "fresh_input": 30,
+    "cache_read": 2436210,
+    "cache_write": 14402,
+    "output": 6331
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first two roles'",
+   "session_ms": "not reported",
+   "guard_faults": [
+    {
+     "path": "build/HANDOFF-PC2.md",
+     "reason": "outside the builder's own paths",
+     "by": "the second account's work, before slice 1",
+     "restored": false
+    },
+    {
+     "path": "data/tune.json",
+     "reason": "imported by harness/ or test/oracles/",
+     "by": "the second account's commit 86aa02018, before slice 1",
+     "restored": false
+    },
+    {
+     "path": "test/drivers/lab-driving/drive-lib.mjs",
+     "reason": "a frozen driver",
+     "by": "the second account's commit 5b1f71484, kept at B-216",
+     "restored": false
+    }
+   ],
+   "note": "Slice 3 of attempt 1. Builder returned paused. O8 mended by the ruling on B-220 (B-221): doors into ground-floor rooms of plots kit.interiors leaves out are locked for stage 1 (53 doors on 39 plots, read from the kit row in src/game/mapwalk.js; Mickey's doors unchanged), answering 'locked'; the Tight rooms drill moved to Mickey's door. Quick walking run, seed 1990: O8, O8b, O13 pass; O10 red (two 7.0 m camera jumps after the drill Reset in the playtester's done-badly scripts). B1 O1 and O2 pass. Not run: O1 afresh, the whole playtester on either seed, A4 O2 (over its 500 s limit). Read-only guard: the builder's slice clean; the three it names on the branch are the second account's, as before. Commit guard clean. Third role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6295,7 +6345,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-17T20:14+01:00",
+   "at": "2026-12-17T22:14+01:00",
    "percent": 75
   }
  },
