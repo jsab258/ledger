@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261217-1852-reuse",
- "role": "advisor",
- "step": "-",
- "claimed": "2026-12-17T17:52:44+00:00",
- "refreshed": "2026-12-17T17:52:49+00:00",
- "state": "stopped"
+ "run": "hb-20261217-1944-build",
+ "role": "build",
+ "step": "B2f",
+ "claimed": "2026-12-17T18:44:01+00:00",
+ "refreshed": "2026-12-17T18:44:01+00:00",
+ "state": "claimed"
 }
