@@ -962,11 +962,11 @@
     1.0
    ],
    "mark": "first, Opus",
-   "status": "building",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 58.1,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 115.9,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -989,11 +989,11 @@
     "why": "trial: Opus for every attempt, no rescue (4.8)"
    },
    "flagged": {
-    "at": "2026-12-17T20:44+01:00",
-    "by": "hb-20261217-1944-build",
-    "oracle": "O1",
-    "decision_line": "B-215",
-    "why": "its logic-step reading sets all four wheels at one height (the last drawn frame's mean), so a cab drawn right on the yard's east bank trips it (builder's measure, test/builder/b2f-bank.mjs)"
+    "at": "2026-12-17T22:25+01:00",
+    "by": "hb-20261217-2143-build",
+    "oracle": "O8",
+    "decision_line": "B-220",
+    "why": "the halls behind the unlocked doors O8 reads (the snooker hall by d_quay_2, Regent House by d_quay_3, Rita's by d_qs_5) have no inside drawn at all: which plots get one is data/tune.json kit.interiors, guarded, listing only qs_mickeys; asked: widen kit.interiors (builder's recommendation) or rule those doors shut"
    },
    "amended": [
     {
@@ -5341,6 +5341,61 @@
    "session_tokens": "not reported",
    "session_ms": "not reported",
    "note": "preflight failed: merge: the merge of origin/stage-1-build into the builder's copy conflicted on build/HANDOFF.json, so it was aborted. Cause: stage-1-wip/B2f's checkpoints (lease.sh and the end-of-slice checkpoint of hb-20261217-1944-build) are snapshots of the builder's paths on the old branch head and do not carry slice 1's merge commit e98533ee2, so the merge base falls back to 4e4a7c7a0, and stage-1-build's own B3 hand-offs since then (e1f4d3176, 16e4db22d) meet B2f's slice 1 hand-off. Mend: an up-to-date merge of stage-1-build into stage-1-wip/B2f keeping the branch's build/HANDOFF.json (B2f slice 1), as a verify session or the advisor may push; until then every build session of B2f stops here. No slice run, no attempt counted, builder not started. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2143-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T21:44+01:00",
+   "end": "2026-12-17T22:47+01:00",
+   "minutes": 63,
+   "status": "oracle flagged",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T20:14+01:00",
+   "checkpoint": "f4a8844bc",
+   "builder_tokens": 297913,
+   "builder_ms": 3469286,
+   "builder_tokens_split": {
+    "fresh_input": 312,
+    "cache_read": 30625798,
+    "cache_write": 296249,
+    "output": 136715
+   },
+   "session_tokens": {
+    "fresh_input": 67,
+    "cache_read": 2823373,
+    "cache_write": 77424,
+    "output": 11104
+   },
+   "session_ms": "not reported",
+   "guard_faults": [
+    {
+     "path": "build/DECISIONS.md",
+     "reason": "an existing line changed or removed (only new lines at the end)",
+     "by": "not this slice: slice 1's lines B-213 to B-216 sit before stage-1-build's audit line of 21:15 since the advisor's merge 41541801e; nothing removed, the slice's own B-217 to B-220 are at the end",
+     "restored": false
+    },
+    {
+     "path": "build/HANDOFF-PC2.md",
+     "reason": "outside the builder's own paths",
+     "by": "the second account's work, on the branch before slice 1",
+     "restored": false
+    },
+    {
+     "path": "data/tune.json",
+     "reason": "imported by harness/ or test/oracles/",
+     "by": "the second account's commit 86aa02018, on the branch before slice 1",
+     "restored": false
+    },
+    {
+     "path": "test/drivers/lab-driving/drive-lib.mjs",
+     "reason": "a frozen driver",
+     "by": "the second account's commit 5b1f71484, kept at B-216",
+     "restored": false
+    }
+   ],
+   "note": "Slice 2 of attempt 1. Builder returned oracle flagged: O8 flagged at B-220 (the dark entry halls have no inside drawn; data/tune.json kit.interiors, guarded, lists only qs_mickeys; a scratch copy with quay_snooker added read mean 45.4 against the bar of 40). Mended: the drawn cab laid on its four tyre feet and a standing cab on its corner wheels (B-217, O1's last drawn trips gone in the playtester's own replay), a drawn ledge over a tyre's radius stops the cab as a wall (B-218), the on-foot camera over the drawn ground (B-219). Passing on the final build 4892f613d453, seed 1990: O4b, O5b, O5c, O7, O8b, O13 own plays; quick driving run (build d0d1db5b2f7f) O2 to O6, O12 pass. Not run: the whole playtester on either seed, the walking run since the camera change. Read-only guard: no restore; the four it names are earlier work (see guard_faults). Commit guard clean. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6211,7 +6266,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-17T10:13+01:00",
+   "at": "2026-12-17T20:14+01:00",
    "percent": 75
   }
  },
