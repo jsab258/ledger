@@ -1,6 +1,6 @@
 // Arcade driving and light traffic. Britain drives on the left.
 // Also holds, for 8.11.1 and TP-06.2 (TP-05): the next car's body is made ready outside the logic step (bodyFor, makeSpareBodies).
-import { G, hour } from './state.js';
+import { G, hour, drivenCar } from './state.js';
 import { hyp, clamp, rnd, pick, chance, angDiff } from './util.js';
 import { blocked, ROUTES, BUS_STOPS, POSTS, whatBlocks , ROADS } from './map.js';
 import { labBlocked, LAB_POSTS } from './game/mapwalk.js';
@@ -13,6 +13,8 @@ import { S } from './render/sync.js';
 import { RULES } from './rules.js';
 import * as QR from './qr/cab.js';
 import { num } from './game/data.js';
+import { LAB } from './labs.js';
+import { yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars, each its own record
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_ABS_0P001 = num('code.top.drive.abs_0p001');
 const N_ABS_0P05 = num('code.top.drive.abs_0p05');
@@ -160,10 +162,45 @@ export function driveLabStart(c) {
   CAB.boxed = null;
   CAB.last = null;
   T.crashCool = 0;
+  if (G.lab && G.lab.drive) G.lab.chase = null;
   QR.seat(c);
 }
-export function restoreDriveCab(car) {
-  const saved = car && car.qr;
+// B3 (6.11.3, Chase drill): the chasing car, from quay-run police.js and traffic.js: it follows behind the cab.
+// Its state rides on G.lab.chase (a lab is outside every save) for sync.js to draw; stepped once a logic step.
+export function stepChase(dt) {
+  const c = drivenCar(); // the car Frank drives: the cab, or a parked car he took (1.2.10)
+  if (!G.lab || !G.lab.drive || !G.lab.drill || G.lab.drill.id !== 'LAB-DRIVE-CHASE') {
+    if (G.lab) G.lab.chase = null;
+    return;
+  }
+  const cfg = LAB.drive_yard.chase_car;
+  if (!G.lab.chase) {
+    G.lab.chase = {
+      x: c.x - Math.sin(c.ang) * cfg.behind_m + Math.cos(c.ang) * cfg.side_m,
+      z: c.z - Math.cos(c.ang) * cfg.behind_m - Math.sin(c.ang) * cfg.side_m,
+      ang: c.ang,
+    };
+    return;
+  }
+  const ch = G.lab.chase,
+    weave = Math.sin(G.played * 1.6) * 0.5,
+    tx = c.x - Math.sin(c.ang) * cfg.behind_m + Math.cos(c.ang) * (cfg.side_m + weave),
+    tz = c.z - Math.cos(c.ang) * cfg.behind_m - Math.sin(c.ang) * (cfg.side_m + weave),
+    dx = tx - ch.x,
+    dz = tz - ch.z,
+    d = hyp(dx, dz),
+    cap = (cfg.top_mph / 2.2369362920544) * dt;
+  if (d > 1e-6) {
+    const k = Math.min(1, Math.min(d, cap) / d);
+    ch.x += dx * k;
+    ch.z += dz * k;
+  }
+  ch.ang = Math.atan2(c.x - ch.x, c.z - ch.z);
+}
+// B3: the study's state is saved with the cab's record (saving.js) whichever car he drove; it goes back to the car
+// he was driving at the save (main.js loadWeek passes it, from the cab's record, beside that car).
+export function restoreDriveCab(car, qr) {
+  const saved = qr || (car && car.qr);
   CAB.steer = 0;
   CAB.jam = 0;
   CAB.boxed = null;
@@ -220,6 +257,16 @@ export function vehicleAt(x, z, y) {
   return false;
 }
 const AXLES = [N_AXLES, 0, -N_AXLES];
+// B3 (1.2.10): in the Driving yard the cars standing there are solid to the car he drives, each as three round bodies
+// along its length (the cab's own AXLES and half width): the cab when he drives a parked car he took, and every
+// parked car he is not in. They stand, so a knock never moves them (the study's other cars do not give either).
+function yardBodies(c, out) {
+  if (!inLabDrive()) return;
+  for (const o of [G.car, ...yardCars()]) {
+    if (o === c || hyp(o.x, o.z, c.x, c.z) > N_HYP_12) continue;
+    for (const k of AXLES) out.push({ x: o.x + Math.sin(o.ang) * k, z: o.z + Math.cos(o.ang) * k, r: DRIVING.cabHalfWidthMetres, parked: true });
+  }
+}
 // would the cab, standing here at this heading, be in something solid?
 function poseHit(x, z, ang, fixedOnly) {
   const fx = Math.sin(ang),
@@ -305,7 +352,8 @@ function hitWhat(c, dt) {
   return 'something';
 }
 export function stepCar(dt, inp) {
-  const c = G.car,
+  // B3 (1.2.10): the car he sits in, the cab or a parked car he took in the Driving yard, each driven as itself
+  const c = drivenCar(),
     t = G.tom;
   T.crashCool -= dt;
   if (!t.inCar) {
@@ -317,6 +365,7 @@ export function stepCar(dt, inp) {
     CAB.wedged = false;
     CAB.boxed = null;
     QR.park();
+    QR.stopCabSound();
     return;
   }
   // The car is the driving study's (qr/cab.js). It is sat where the game's car stands whenever the game has moved
@@ -335,8 +384,10 @@ export function stepCar(dt, inp) {
   c.braking = (thr < 0 && c.v > DRIVING.brakeLightsAboveMetresPerSecond) || hb;
   const near = [];
   for (const v of S.traffic) if (v.car.g.visible && hyp(v.x, v.z, c.x, c.z) < N_HYP_12) near.push(v);
+  yardBodies(c, near);
   QR.stepCab(dt, dead ? { kx: inp.kx, x: inp.x, y: -N_Y, hb: false } : inp, dead ? 0 : 1 - c.dmg * DRIVING.damageSlowsByShare, near);
   QR.read(c);
+  QR.noteDriveStep(); // B3: one drive-log row a logic step while Frank is at the wheel (LEDGER.driveLog)
   // never inside the town: water, the edge of the map, anything the solver did not hold (a rare deep overlap)
   if (deepIn(c)) {
     c.x = x0;
@@ -482,6 +533,14 @@ export function footClear(x, z, rad) {
   if (blockedAt(x, z, rad)) return false;
   for (const l of postsNow()) if (hyp(x, z, l.x, l.z) < rad + DRIVING.lampPostRadiusMetres) return false;
   for (const v of S.traffic) if (v.car.g.visible && carDepth(v, x, z, rad) > 0) return false;
+  // B3 (1.2.10): in the Driving yard the cars standing there, other than the one he is in, are not clear ground
+  if (inLabDrive()) {
+    const own = G.tom.inCar ? drivenCar() : null;
+    for (const o of [G.car, ...yardCars()]) {
+      if (o === own) continue;
+      for (const k of AXLES) if (hyp(x, z, o.x + Math.sin(o.ang) * k, o.z + Math.cos(o.ang) * k) < DRIVING.cabHalfWidthMetres + rad) return false;
+    }
+  }
   return true;
 }
 // the nearest clear ground to a spot, looked for in widening rings (null when there is none in reach)
@@ -508,7 +567,7 @@ function nearerKerb(c) {
   return d(1) <= d(-1) ? 1 : -1;
 }
 export function exitPoint() {
-  const c = G.car,
+  const c = drivenCar(), // the car he is getting out of (B3: a taken parked car in the Driving yard, else the cab)
     R = DRIVING.exitBodyRadiusMetres;
   // the one-shot: he gets out on the kerb side when that door is clear, by the road side when it is not
   const sideX = (s) => c.x + -Math.cos(c.ang) * s * N_X_1P55,

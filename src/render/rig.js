@@ -619,7 +619,9 @@ export function poseCharR(c, a, dt) {
           ? c.seed * now.dur
           : 0;
     A.base = base;
-    A.fade = A.prev ? 0 : 1;
+    // B3 (1.2.3; 1.2.10): into the driving seat and out of it the pose changes at once, at the timed getin's end, as
+    // his place does: a standing body blended into the seat put his head through the car's roof for a moment
+    A.fade = A.prev && A.prev !== 'Driving_Loop' && base !== 'Driving_Loop' ? 0 : 1;
   }
   A.t += dt * rate;
   A.fade = Math.min(1, A.fade + dt / 0.24);

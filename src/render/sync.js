@@ -2,12 +2,12 @@
 import { THREE, OLD } from './core.js';
 import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
-import { buildCab, cabSeat, driverSeat } from './parkedcars.js';
+import { buildCab, cabSeat, carSeat, driverSeat, buildYardCar } from './parkedcars.js';
 import { mapTown } from './maptown.js';
 import { setBlobs } from './effects.js';
 import { rooms } from './rooms.js';
 import { town } from './town.js';
-import { G, hour } from '../state.js';
+import { G, hour, drivenCar } from '../state.js';
 import { groundY } from '../map.js';
 import { groundAt, roomExists } from '../game/mapwalk.js';
 import { hyp, clamp, angDiff } from '../util.js';
@@ -284,7 +284,8 @@ export function syncActors(dt, camera) {
     // (B2, B-194: data/vehicles.json firm_fleet.driver_seat, the study's own car).
     // Each frame keeps its own sense of right: the side offset is put on the car's right in the frame it is drawn
     // in, never mirrored with the place.
-    const c = G.car,
+    // B3 (1.2.10): the car he sits in, the cab or a parked car he took in the Driving yard (its own seat, its own body)
+    const c = drivenCar(),
       s = Math.sin(c.ang),
       co = Math.cos(c.ang),
       labDrive = !!(G.lab && G.lab.drill && G.lab.drill.lab === 'LAB-DRIVE');
@@ -292,7 +293,7 @@ export function syncActors(dt, camera) {
       // B2: the Driving yard is drawn in the map's own frame (x east, y north, c.ang a bearing): forward is
       // (sin, cos) and the car's right (cos, -sin), the seat as buildCab draws it (parkedcars.js cabSeat); the
       // drawing keeps world z = minus map y, so his scene-local z is minus that less OLD.z, as the cab's
-      const [fw, rt] = cabSeat(),
+      const [fw, rt] = c === G.car ? cabSeat() : carSeat(c.model),
         mx = c.x + fw * s + rt * co,
         my = c.z + fw * co - rt * s;
       tc.mesh.position.set(mx, SEAT.drive, -my - OLD.z);
@@ -360,6 +361,57 @@ export function syncActors(dt, camera) {
       S.yardCab.rotation.y = Math.PI / 2 - c.ang;
     }
   } else if (S.yardCab) S.yardCab.visible = false;
+  // B3 (6.11.3 Chase drill): the chasing car behind the cab, drawn from G.lab.chase (a plain police-coloured saloon)
+  {
+    const ch = labDrive && G.lab && G.lab.chase ? G.lab.chase : null;
+    if (ch) {
+      if (!S.yardChase) {
+        S.yardChase = buildCar('saloon', '#e2e5e8', { driver: true });
+        if (mapTown.root) { mapTown.root.add(S.yardChase.g); S.yardChaseUnder = 'root'; }
+        else if (S.scene) { S.scene.add(S.yardChase.g); S.yardChaseUnder = 'scene'; }
+      }
+      if (S.yardChase) {
+        S.yardChase.g.visible = !room;
+        if (S.yardChaseUnder === 'root') S.yardChase.g.position.set(ch.x, 0, -ch.z);
+        else S.yardChase.g.position.set(ch.x, 0, -ch.z - OLD.z);
+        S.yardChase.g.rotation.y = Math.PI - ch.ang;
+      }
+    } else if (S.yardChase) S.yardChase.g.visible = false;
+  }
+  // B3 (1.2.10; GV-01): the yard's parked cars (G.lab.yardCars) and the box behind the cab (G.lab.yardBox). Each parked
+  // car is drawn as itself from its own record wherever it stands, taken or not (parkedcars.js buildYardCar, the cab's
+  // own car code), placed and turned as the cab is drawn: the map's frame, world z = minus map y.
+  if (S.yardCars) for (const id in S.yardCars) S.yardCars[id].visible = false;
+  if (labDrive && G.lab) {
+    if (G.lab.yardCars) {
+      if (!S.yardCars) S.yardCars = {};
+      for (const pc of G.lab.yardCars) {
+        let m = S.yardCars[pc.id];
+        if (!m) {
+          m = buildYardCar({ id: pc.id, model: pc.model, colour: pc.colour, plate: pc.plate });
+          if (mapTown.root) { mapTown.root.add(m); m.userData.yardUnder = 'root'; }
+          else if (S.scene) { S.scene.add(m); m.userData.yardUnder = 'scene'; }
+          S.yardCars[pc.id] = m;
+        }
+        m.visible = !room;
+        if (m.userData.yardUnder === 'root') m.position.set(pc.x, 0, -pc.z);
+        else m.position.set(pc.x, 0, -pc.z - OLD.z);
+        m.rotation.y = Math.PI / 2 - pc.ang;
+      }
+    }
+    const yb = G.lab.yardBox;
+    if (yb) {
+      if (!S.yardBox) {
+        S.yardBox = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.42, 0.55), new THREE.MeshLambertMaterial({ color: '#8a6a3a' }));
+        if (mapTown.root) { mapTown.root.add(S.yardBox); S.yardBox.userData.yardUnder = 'root'; }
+        else if (S.scene) { S.scene.add(S.yardBox); S.yardBox.userData.yardUnder = 'scene'; }
+      }
+      const bs = G.car.boot || { contents: [] };
+      S.yardBox.visible = !room && !bs.contents.some((i) => i.id === yb.id) && G.tom.carry !== yb.kind;
+      if (S.yardBox.userData.yardUnder === 'root') S.yardBox.position.set(yb.x, 0.21, -yb.y);
+      else S.yardBox.position.set(yb.x, 0.21, -yb.y - OLD.z);
+    }
+  }
   const kev = G.people.kevin,
     ter = G.people.terry,
     h = hour();

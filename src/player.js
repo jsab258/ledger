@@ -1,5 +1,5 @@
 // Tom: keyboard, mouse and touch; walking, doors, the cab, the coat; the third-person camera.
-import { G, hour } from './state.js';
+import { G, hour, drivenCar } from './state.js';
 import { clock as worldClock, STEP_SECONDS } from './game/time.js';
 import { hyp, clamp, angDiff, pick } from './util.js';
 import { blocked, ROOMS, roomPos, PROPS, BLD, WALLS, groundY, roomSightBlocked, bigThingAt, thinThingAt } from './map.js';
@@ -10,6 +10,9 @@ import { BARKS } from './cast.js';
 import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show } from './ui.js';
 import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
+import { LAB } from './labs.js';
+import { takeCarPrompts, yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
+import { bootPrompts, bootAtBoot } from './boot.js'; // B3: GV-01, the cab's boot
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
 import { startTalk } from './talk.js';
@@ -371,29 +374,59 @@ function coat() {
   );
   if (G.hooks.sfx) G.hooks.sfx('paper');
 }
-function carKey(again) {
+// B3 (1.2.3; verb:getin): getting in takes 1.5 to 2.5 s from door to seated (data/labs.json drive_yard.getin:
+// 120 logic steps), getting out under 2 s (60 steps); counted in the game's own logic steps, never wall time.
+let carMove = null; // { kind: 'in' | 'out', steps }
+export function resetCarMove() {
+  carMove = null;
+}
+function stepCarMove() {
+  if (!carMove) return;
+  carMove.steps += 1;
   const t = G.tom,
-    c = G.car;
-  if (F.on) return;
-  const early = () => {
-    if (!again) feel.early = { k: 'F', t: TOMS.earlyPressCountsRealSeconds }; // round 6: a press a moment early still counts
-  };
-  if (t.inCar) {
-    if (Math.abs(c.v) > TOMS.cabLeftBelowMetresPerSecond) return early();
+    c = G.car,
+    G_ = LAB.drive_yard.getin;
+  if (carMove.kind === 'in') {
+    if (carMove.steps >= G_.enter_steps) {
+      carMove = null;
+      t.inCar = true;
+      t.x = c.x;
+      t.z = c.z;
+      t.ang = c.ang;
+      t.v = 0;
+      c.v = 0;
+      cam.idle = N_IDLE_9;
+      feel.early = null;
+    }
+  } else if (carMove.steps >= G_.exit_steps) {
+    carMove = null;
     const [x, z] = exitPoint();
     t.inCar = false;
     t.x = x;
     t.z = z;
     t.v = 0;
     feel.early = null;
+  }
+}
+function carKey(again) {
+  const t = G.tom,
+    c = t.inCar ? drivenCar() : G.car; // at the wheel, the car he sits in (B3: a taken parked car or the cab); on foot, the cab
+  if (F.on) return;
+  if (carMove) return; // already at the door, getting in or out
+  const early = () => {
+    if (!again) feel.early = { k: 'F', t: TOMS.earlyPressCountsRealSeconds }; // round 6: a press a moment early still counts
+  };
+  if (t.inCar) {
+    if (Math.abs(c.v) > TOMS.cabLeftBelowMetresPerSecond) return early();
+    carMove = { kind: 'out', steps: 0 };
+    feel.early = null;
     if (G.hooks.sfx) G.hooks.sfx('cardoor');
     return;
   }
   if (t.space !== 'street' || !nearCar(TOMS.cabWithinMetres)) return early();
   if (!c.keys) return again ? null : sub('Locked. The keys will be in the office.', '', 'over');
-  t.inCar = true;
+  carMove = { kind: 'in', steps: 0 };
   c.v = 0;
-  cam.idle = N_IDLE_9;
   feel.early = null;
   if (G.hooks.sfx) G.hooks.sfx('cardoor');
 }
@@ -549,7 +582,7 @@ export function buildPrompts() {
     out = [];
   if (ui.modal || G.paused) return out;
   if (t.inCar) {
-    if (Math.abs(G.car.v) < TOMS.cabLeftBelowMetresPerSecond) out.push({ k: 'E', t: 'Get out', run: () => carKey() });
+    if (Math.abs(drivenCar().v) < TOMS.cabLeftBelowMetresPerSecond) out.push({ k: 'E', t: 'Get out', run: () => carKey() });
     if (G.story.fare && G.story.fare.st === 'offer')
       out.push({ k: 'Y', t: 'Take the fare', run: fareAccept });
     gameCarPrompts(out);
@@ -586,7 +619,10 @@ export function buildPrompts() {
       if (hyp(t.x, t.z, d.x, d.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
         out.push({ k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
     }
-    if (nearCar(TOMS.cabWithinMetres)) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
+    if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
+    // B3 (1.2.10; GV-01): the driving yard's parked cars and the cab's boot come first on the use key (takecar.js, boot.js)
+    const yp = [...takeCarPrompts(), ...bootPrompts()];
+    if (yp.length) out.unshift(...yp);
     for (const p of PROPS)
       if (p.hand && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && t.weapon !== p.hand) {
         out.push({
@@ -775,6 +811,8 @@ function solidFor(x, z) {
         return d < TOMS.cabBodyRadiusMetres && d < hyp(t.x, t.z, cx, cz);
       };
     for (const k of [N_N, 0, -N_N]) if (deeper(c.x + Math.sin(c.ang) * k, c.z + Math.cos(c.ang) * k)) return true;
+    // B3 (1.2.10): the Driving yard's parked cars stand as solid as the cab
+    for (const o of yardCars()) for (const k of [N_N, 0, -N_N]) if (deeper(o.x + Math.sin(o.ang) * k, o.z + Math.cos(o.ang) * k)) return true;
     if (!G.people.kevin?.gone || hour() < TOMS.kevinsCabOutFromHour || hour() > TOMS.kevinsCabBackAtHour) {
       for (const k of [N_N, 0, -N_N]) if (deeper(N_DEEPER_ARG_0, N_K_32P2 + k)) return true;
     }
@@ -824,6 +862,7 @@ export function stopWaiting() {
   waitBroken = true;
 }
 export function stepPlayer(dt) {
+  stepCarMove();
   const t = G.tom;
   // keys are on or off; a stick (touch, pad) is analogue
   const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0),
@@ -1034,13 +1073,14 @@ export function stepCamera(dt) {
     mapRoom = t.space !== 'street' && roomExists(t.space) ? t.space : null;
   cam.idle += dt;
   if (t.inCar && keys.KeyB) {
-    cam.yaw = G.car.ang + Math.PI; // the one-shot: B held at the wheel looks back through the rear window (A24)
+    cam.yaw = drivenCar().ang + Math.PI; // the one-shot: B held at the wheel looks back through the rear window (A24)
     cam.idle = 0;
   } else if (t.inCar) {
     // the study's sprung arm: it swings to sit behind the car, a little late in a turn, never bolted to it
     if (cam.idle > N_IDLE_1P2) {
-      const w = FEELT.cabArmSwingPerSecond * (N_CAB_ARM_SWING_PER_SECOND + N_CLAMP * clamp(Math.abs(G.car.v) / FEELT.cabArmSwingFullAtMetresPerSecond, 0, 1)),
-        err = angDiff(cam.yaw, G.car.ang),
+      const dc = drivenCar(), // the car he drives (B3: the cab or a parked car he took)
+        w = FEELT.cabArmSwingPerSecond * (N_CAB_ARM_SWING_PER_SECOND + N_CLAMP * clamp(Math.abs(dc.v) / FEELT.cabArmSwingFullAtMetresPerSecond, 0, 1)),
+        err = angDiff(cam.yaw, dc.ang),
         h = Math.min(dt, N_MIN_ARG_1);
       cam.yawV = (cam.yawV || 0) + (w * w * err - 2 * w * (cam.yawV || 0)) * h;
       cam.yaw += cam.yawV * h;
@@ -1067,7 +1107,7 @@ export function stepCamera(dt) {
     pitch = t.inCar ? cabPitch : cam.pitch;
   // the view at the wheel: 60 to 65 degrees across at rest, widening to 64 to 70 at 30 mph; on foot the street lens
   {
-    const across = FEELT.cabViewAcrossAtRestDegrees + (FEELT.cabViewAcrossAt30MphDegrees - FEELT.cabViewAcrossAtRestDegrees) * clamp(Math.abs(G.car.v) / FEELT.cabViewWidensUpToMetresPerSecond, 0, 1);
+    const across = FEELT.cabViewAcrossAtRestDegrees + (FEELT.cabViewAcrossAt30MphDegrees - FEELT.cabViewAcrossAtRestDegrees) * clamp(Math.abs(drivenCar().v) / FEELT.cabViewWidensUpToMetresPerSecond, 0, 1);
     const want = t.inCar ? (Math.atan(Math.tan((across * Math.PI) / N_TAN_ARG_0) / (camera.aspect || 1)) * N_ATAN) / Math.PI : FEELT.onFootViewUpDownDegrees;
     const now = camera.fov + (want - camera.fov) * (cam.snap ? 1 : clamp(dt * (t.inCar ? FEELT.cabViewEasesPerSecond : FEELT.viewEasesPerSecond), 0, 1));
     if (Math.abs(now - camera.fov) > N_ABS_1EM3 && !window.LEDGER_CAM) {

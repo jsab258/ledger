@@ -885,7 +885,7 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "green",
    "attempts": 3,
    "slices": 4,
    "slices_left": 0,
@@ -919,6 +919,12 @@
     "at": "2026-12-17T12:36+01:00",
     "status": "ready to verify",
     "checkpoint": "16e4db22d"
+   },
+   "verified": {
+    "at": "2026-12-17T15:35+01:00",
+    "by": "hb-20261217-1447-verify (with hb-20261217-1243-verify and hb-20261217-1349-verify)",
+    "build": "a8eaf200814a",
+    "checks": "1 guard clean (only the attempt 2 verifier's own failure picture); 2 O1 to O7 twice on both seeds, the same record but the real-time list of sounds heard; 3 route P on seed 20261207 (route R not valid for the labs, amendment owed); 4 A1 (O2 alone), A2 twice, A3 twice (after the probe amendment af5944bbf), A4, A5, A6, A4a O1, O2 and O4, B1, B2 (O5 by the blind judge, O6 by this verifier's reviewer record), C5 O1 to O5 and O7, C5b O1 and O4 to O6, all pass; A4a-O3's judged fails show on the head or come from the first-slot capture fault under load (audit line); 5 lints, dead rules, validator, frozen copies, cover check, door contract (49,478 lines) clean, monitors over 6,000 ticks the same ten kinds as the head; 6 B-210 to B-212 accepted; 7 the 13 rows homed, hand-off valid, no save bump; 8 no floor."
    }
   },
   {
@@ -5526,6 +5532,13 @@
    "by": "hb-20261217-0343-verify",
    "share": 1.7,
    "note": "first green, attempt 3, built on Claude Opus 5.5, three slices on attempt 3"
+  },
+  {
+   "step": "B3",
+   "at": "2026-12-17T15:35+01:00",
+   "by": "hb-20261217-1447-verify",
+   "share": 2.0,
+   "note": "first green, attempt 3, three verify roles"
   }
  ],
  "side_list": [],
@@ -5783,21 +5796,8 @@
   }
  ],
  "in_hand": {
-  "step": "B3",
-  "run": "hb-20261217-1349-verify",
-  "at": "2026-12-17T14:50+01:00",
-  "kind": "check of attempt 3 (ready)",
-  "commits": {
-   "wip": "16e4db22d (stage-1-wip/B3 before the up-to-date merge)",
-   "build": "8b53347a5 (stage-1-build; the game files unchanged since af5944bbf)",
-   "game_build": "a8eaf200814a"
-  },
-  "seeds": [
-   1990,
-   20261207
-  ],
-  "done": "Ready-made start matched; no replay for B3 on lane-2026-11. Check 1 clean: read-only guard on base 0f4225ae6 flags only build/diag/B3-attempt2-taken-car.jpg, the attempt 2 verifier's own failure picture (9f3658443); hand-off valid, faults empty. Check 2: B3 O1 to O7 pass twice on both seeds, the records the same but the real-time list of sounds heard. Check 3: route P on seed 20261207 (O2, O3, O6) passes; route R not valid for the labs (its mark falls after every drill ends; amendment still owed, as in RECOVERY/B3.md). Check 5 static: determinism lint 0 in 122, numbers lint 0 in 118, dead rules 0, data validator 0 in 292, frozen copies match, cover check 0, door outputs pass the contract (49,478 lines). Check 5 monitors: 6,000 ticks walking on this build and the head side by side, the same ten kinds, none new (only tick-budget counts differ, run under load). Check 6 drafted: B-210, B-211 and B-212 accepted (builder's take-and-boot test 41 of 41 on seed 1990; pictures looked at: the cab stays at 23, 42, Frank in the grey saloon's right-hand seat, nothing jumps). Check 7: the 13 rows homed as attempt 1's verifier read them; no save bump (car.yard optional, as B-209 and B-191). Check 4 so far: A3 O1 to O4 pass twice (after the probe amendment af5944bbf, audit line in DECISIONS.md); A5 O1 to O4 pass; A4 O1 and O3 pass; B2 O1 to O4 and O7 pass; B2-O5 judged by the blind judge: 12 frames, 0 fails, floor pass (record and standard in build/diag/B3/in-hand/). Second session (hb-20261217-1349-verify, the same commits, build a8eaf200814a): A4-O2 alone passes; A6 O1 to O5 pass; B1 O1 to O6 pass; A2 O1 and O2 pass twice and O3 twice once the golden folders were in the sparse copy; B2-O5 passes with the blind judge's record and B2-O6 with this verifier's reviewer record (48 entries, the cab named in every frame and simulation; not blind: the builder's model had been seen in commit subjects); A1 O1, O3, O4 and O6 to O11 pass, A1-O5 red only for the lint run without LEDGER_NODE_MODULES (with it: 0 in 122); C5 O1 to O3 pass; C5b O1, O4, O5 and O6 pass (O2 and O3 judged halves left, as at B1 and B2's checks); A4a O1, O2 and O4 pass. A4a-O3's judged half: the blind judge failed frame 1 (the fixed view of the landing drawn by the follow camera) on both seeds of the first branch set under six browsers and on seed 20261207 of a second set, and passed it on both seeds of the head's set; frame 5 (the office's placeholder shapes) failed on the first branch set and frame 5 of the head's set failed once too, A4a's open office finding. B3's own camera change (B-211) runs only inside a lab; this reads as the first-slot capture fault the audit of 16 Dec 20:35 found in B2-O5 and named in B2-O6, but it is not settled: records and pictures in build/diag/B3/in-hand/.",
-  "owed": "A1-O2 alone on an idle machine; C5 O4 onward and C5b-O7 (running when this session ended); A4a-O3 settled: capture branch and head alone, twice each, judge both blind; if frame 1 fails on the branch only, find why before green (a first-slot capture fault in the harness is the verifier's to amend, as B2-O5's was), if on both or neither, it is not B3's. Then green (merge, frozen drivers test/drivers/lab-driving/*.mjs, codebase map, coverage, state, diagnostics including build/diag/B3-attempt2-taken-car.jpg) or failure. Check 8: no floor."
+  "step": null,
+  "note": "B3 green at 15:35 on 17 Dec by hb-20261217-1447-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",

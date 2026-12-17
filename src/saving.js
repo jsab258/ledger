@@ -12,6 +12,7 @@ import TUNE from '../data/tune.json' with { type: 'json' };
 import FARES from '../data/fares.json' with { type: 'json' };
 import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
 import { cabSnapshot } from './qr/cab.js';
+import { yardSnapshot } from './takecar.js'; // B3: 1.2.10, the Driving yard's parked cars
 
 const KEYS = [
   'v',
@@ -62,6 +63,10 @@ export function serialize() {
   for (const k of KEYS) o[k] = G[k];
   // B2: the cab is carried whole (the study Vehicle's own state beside G.car), so a restore mid-drive is the drive
   if (o.car && typeof o.car === 'object') o.car = Object.assign({}, o.car, { qr: cabSnapshot() });
+  // B3 (1.2.10): in the Driving yard, the yard's parked cars and the one he sits in beside it (the study's state above
+  // is that car's while he drives it); a lab is outside every save's story, so this rides with the cab as qr does
+  const yard = yardSnapshot();
+  if (yard && o.car && typeof o.car === 'object') o.car.yard = yard;
   o.minds = {};
   for (const id in G.minds) {
     const m = G.minds[id];

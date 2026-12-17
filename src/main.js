@@ -28,7 +28,7 @@ import { surfacesWithout } from './render/grime.js';
 import { carList } from './render/towncars.js';
 import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
-import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
+import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile, drivenCar } from './state.js';
 import { initEnv, simStep, neverLeftAway, simStopwatch, setWeatherTo } from './clock.js';
 import { tomTarget } from './seeing.js';
 import { initPeople, placeAll } from './routines.js';
@@ -98,6 +98,7 @@ import {
   pickOpen,
   pickFits,
   closePick,
+  resetCarMove,
 } from './player.js';
 import {
   initTraffic,
@@ -114,7 +115,10 @@ import {
   streetThings,
   driveLabStart,
   restoreDriveCab,
+  stepChase,
 } from './drive.js';
+import { initYardTake, stepTakeCar, yardRestore } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
+import { initYardBoot, stepBoot } from './boot.js'; // B3: GV-01, the cab's boot
 import * as QR from './qr/cab.js';
 import { cabCamReset, cabCamStep } from './cabcam.js';
 import { step as fightStep, F, block as fightBlock } from './fight.js';
@@ -127,7 +131,7 @@ import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrat
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
 import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
-import { LAB, labsMenuHTML, walkingLabHTML, drillPauseHTML, labBarHTML, newLabRun, labStep, labCue } from './labs.js';
+import { LAB, labsMenuHTML, walkingLabHTML, drivingYardHTML, drillPauseHTML, labBarHTML, newLabRun, newDriveRun, labStep, labCue, stepDriveRun, driveCue } from './labs.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
 // nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
@@ -268,6 +272,8 @@ async function boot() {
     labKey: (code) => {
       if (!(lab && lab.drill)) return false;
       if (code === LAB.reset.key) { resetLabDrill(); return true; }
+      // B3 (6.11.3): in the driving yard, Tab (pad LB) opens the yard's list of six drills
+      if (lab.drive && code === 'Tab') { panel(drivingYardHTML(), 'labs'); return true; }
       return false;
     },
     labs: () => {
@@ -276,6 +282,9 @@ async function boot() {
     },
     labwalk: () => panel(walkingLabHTML(), 'labs'),
     labdrive: () => startDriveYard(),
+    drivedrills: () => panel(drivingYardHTML(), 'labs'),
+    drivestart: (arg) => startDriveDrill(arg),
+    yardback: () => closePanel(),
     labwalkback: () => panel(labsMenuHTML(), 'labs'),
     labstart: (arg) => startLabDrill(arg),
     labresume: () => closePanel(),
@@ -504,6 +513,7 @@ async function boot() {
   if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
   hook.stepBy = hook.step;
   hook.step = fixedStep;
+  hook.driveLog = (from = 0) => QR.driveLog(from); // B3: the cab's drive log (LEDGER.driveLog, 6.11.3)
   // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
@@ -830,7 +840,7 @@ function padStep() {
       pad.cy = dz(gp.axes[3], Z.stickDeadZone);
       pad.gas = dz(value(7), Z.triggerDeadZone);
       pad.brake = dz(value(6), Z.triggerDeadZone);
-      pad.hb = G.tom.inCar && held(0);
+      pad.hb = G.tom.inCar && held(1); // verb:getin/drive: B (Circle) is the handbrake
       const any = pad.x || pad.y || pad.cx || pad.cy || pad.gas || pad.brake || gp.buttons.some((b) => b && b.pressed);
       if (any && !ui.pad) {
         ui.pad = true; // the prompts are drawn again with the pad's own button names (a key press turns them back)
@@ -889,13 +899,23 @@ function padStep() {
       continue;
     }
     if (ui.modal) {
-      if (press[1] || press[9]) onKey('Escape');
+      // a panel in play: D-pad moves along its buttons, A presses the one in hand, B or Options shuts it
+      if (press[12]) onKey('ArrowUp');
+      else if (press[13]) onKey('ArrowDown');
+      else if (press[0]) onKey('Enter');
+      else if (press[1] || press[9]) onKey('Escape');
       continue;
     }
     if (press[10]) pad.run = !pad.run;
-    if (lab && lab.drill && press[3]) {
-      onKey(LAB.reset.key);
-      continue;
+    {
+      // 6.11.1 Reset: one press on the pad; the lab's own binding (walking lab PadY; driving yard PadX, where PadY is get out)
+      const rst = lab && lab.drill ? (lab.drive ? LAB.drive_yard.reset : LAB.reset) : null;
+      const RST_BTN = { PadA: 0, PadB: 1, PadX: 2, PadY: 3, PadLB: 4, PadRB: 5, PadLT: 6, PadRT: 7, PadBack: 8, PadStart: 9, PadLS: 10, PadRS: 11, PadUp: 12, PadDown: 13, PadLeft: 14, PadRight: 15 };
+      const ri = rst ? RST_BTN[rst.pad] : undefined;
+      if (rst && Number.isInteger(ri) && press[ri]) {
+        onKey(rst.key);
+        continue;
+      }
     }
     // B-188, the pick (VERB-BOOK: "LB the pick ... tapped, it stays until a choice or B"; "D-pad up and down step
     // its list, A giving the choice"): while it is up the pad works it as the keys do; LB opens it where several
@@ -905,6 +925,10 @@ function padStep() {
       continue;
     }
     if (press[4] && pickFits()) {
+      onKey('Tab');
+      continue;
+    }
+    if (lab && lab.drive && press[4]) {
       onKey('Tab');
       continue;
     }
@@ -1086,7 +1110,8 @@ function labBar() {
 function labDraw() {
   const el = labBar();
   if (!lab || !lab.drill) { el.style.display = 'none'; return; }
-  const html = labBarHTML(lab.drill, labCue(lab, G.tom, G.weather.wet), lab.done);
+  const cue = lab.drive ? driveCue(lab) : labCue(lab, G.tom, G.weather.wet);
+  const html = labBarHTML(lab.drill, cue, lab.done, lab.drive ? LAB.drive_yard.reset : LAB.reset);
   if (el.dataset.html === html && el.style.display !== 'none') return;
   el.dataset.html = html;
   el.innerHTML = html;
@@ -1121,6 +1146,8 @@ function placeLabStart(drill) {
   }
   for (const k in keys) keys[k] = false;
   pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0; pad.run = false;
+  resetCarMove();
+  QR.stopCabSound();
   setPaused(false, 'a lab drill');
   ui.shot = false; ui.inScene = false; ui.sceneEndedAt = null;
   if (rooms.lockDoor) rooms.lockDoor.visible = false;
@@ -1153,30 +1180,40 @@ function resetLabDrill() {
 }
 // B2 (6.11.1; 1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the Driving yard opens on the cab, Frank at the wheel, on open
 // level ground in the map's frame. The cab is the game's one cab (G.car); its physics is the study's Vehicle.
+// B3 (6.11.3): a drill's own start; Fare stop starts Frank on foot at the cab's door (start.on_foot).
 function placeDriveStart(drill) {
+  const st = drill.start;
   G.story.phase = 'play';
-  G.t = drill.start.hour * 60;
+  G.t = st.hour * 60;
   clock().set(tickOfMinute(G.t));
-  Object.assign(G.weather, { kind: drill.start.kind || 'dry', rain: 0, mist: 0, wet: drill.start.wet || 0, next: 1e9, bright: false, brightUntil: null, brightFrom: null });
+  Object.assign(G.weather, { kind: st.kind || 'dry', rain: 0, mist: 0, wet: st.wet || 0, next: 1e9, bright: false, brightUntil: null, brightFrom: null });
   const prevSpace = G.tom.space;
   if (prevSpace !== 'street' && roomExists(prevSpace)) unstandRoom(prevSpace);
   placeAll();
   const t = G.tom,
-    c = G.car;
-  c.x = drill.start.x;
-  c.z = drill.start.y;
-  c.ang = drill.start.ang;
+    c = G.car,
+    foot = st.on_foot || null;
+  c.x = st.x;
+  c.z = st.y;
+  c.ang = st.ang;
   c.v = 0;
   c.lights = false;
   c.keys = true;
   c.dmg = 0;
   if ('qr' in c) delete c.qr;
-  t.x = c.x;
-  t.z = c.z;
   t.y = 0;
-  t.ang = c.ang;
   t.space = 'street';
-  t.inCar = true;
+  if (foot) {
+    t.x = foot.x;
+    t.z = foot.y;
+    t.ang = foot.ang != null ? foot.ang : st.ang;
+    t.inCar = false;
+  } else {
+    t.x = c.x;
+    t.z = c.z;
+    t.ang = c.ang;
+    t.inCar = true;
+  }
   t.v = 0;
   t.run = false;
   t.slow = false;
@@ -1191,10 +1228,11 @@ function placeDriveStart(drill) {
   G.played = 0;
   resetFootsteps();
   closePick();
+  resetCarMove();
   restoreHands(null);
   setInside(null);
   ui.roomName = null;
-  cam.yaw = c.ang;
+  cam.yaw = foot ? t.ang : c.ang;
   cam.pitch = 0.24;
   cam.dist = 5.4;
   snapCam();
@@ -1202,8 +1240,14 @@ function placeDriveStart(drill) {
   pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0;
   pad.run = false;
   pad.hb = false;
+  lab = newDriveRun(drill);
+  lab.drive = true;
+  G.lab = lab;
+  initYardTake(); // 1.2.10: the yard's parked cars, fresh at every start and Reset
+  initYardBoot(); // GV-01: the boot shut and empty, the box on the ground
   driveLabStart(c);
   cabCamReset(QR.CAB.veh, camera);
+  yardCam = t.inCar ? c : null; // the chase camera is on the cab he sits in (on foot at Fare stop: his own camera)
   setPaused(false, 'a lab drill');
   ui.shot = false;
   ui.inScene = false;
@@ -1212,11 +1256,20 @@ function placeDriveStart(drill) {
   show('hud', true);
   show('touch', G.settings.touch);
   show('title', false);
-  lab = newLabRun(drill);
-  lab.drive = true;
-  G.lab = lab;
   labDraw();
 }
+function startDriveDrill(id) {
+  const drill = (LAB.drive_drills || []).find((d) => d.id === id);
+  if (!drill) return;
+  initAudio();
+  titleMenu([], false);
+  if (ui.modal) closePanel();
+  clearTraffic();
+  newWeek();
+  gameLoaded();
+  placeDriveStart(drill);
+}
+// B2's Driving yard entry (frozen cab.mjs): opens on the cab at the yard's start; Tab opens the six drills list
 function startDriveYard() {
   const drill = LAB.drive_yard;
   if (!drill) return;
@@ -1393,6 +1446,8 @@ let titleKey = null; // the key press during which the title last came up (see t
 function toTitle() {
   unlock();
   if (G.tom.space !== 'street' && roomExists(G.tom.space)) unstandRoom(G.tom.space);
+  QR.stopCabSound();
+  resetCarMove();
   lab = null;
   G.lab = null;
   if (labEl) labEl.style.display = 'none';
@@ -1594,7 +1649,12 @@ function loadWeek(json, phase, ownSeed = false) {
   if (!got) return false;
   // B2: a save made in the Driving yard carries the cab whole (the study's state and G.car's); put both back
   const inDriveLab = !!(lab && lab.drill && lab.drive);
-  if (inDriveLab) restoreDriveCab(G.car);
+  // B3 (1.2.10): and the yard's parked cars as the save left them, with the one he sat in, before the study's car
+  // state goes back to the car he was driving
+  if (inDriveLab) yardRestore(G.car && G.car.yard);
+  if (G.car && 'yard' in G.car) delete G.car.yard;
+  if (inDriveLab) restoreDriveCab(drivenCar(), G.car && G.car.qr);
+  if (inDriveLab && G.car && 'qr' in G.car) delete G.car.qr;
   // whatever was running on the world this load replaces is dropped: a talk in hand, a written scene and its
   // line, the game's own timers, any box left open (before this the scene's box stayed up after a load and
   // its code went on, on the loaded world); then the lines on the page go back as the save held them (B-025)
@@ -1663,9 +1723,9 @@ function loadWeek(json, phase, ownSeed = false) {
     t.space = 'street';
     setInside(null);
     ui.roomName = null;
-    const c = G.car;
+    const c = inDriveLab ? drivenCar() : G.car;
     if (inDriveLab) {
-      // B2: in the Driving yard he stays at the wheel, the cab where the save left it
+      // B2: in the Driving yard he stays at the wheel, the car where the save left it (B3: the cab or the one he took)
       t.inCar = true;
       t.x = c.x;
       t.z = c.z;
@@ -1684,7 +1744,10 @@ function loadWeek(json, phase, ownSeed = false) {
   // Frank the same way after a load
   restoreHands(got.view);
   countersBack();
-  if (inDriveLab) cabCamReset(QR.CAB.veh, camera);
+  if (inDriveLab) {
+    cabCamReset(QR.CAB.veh, camera);
+    yardCam = drivenCar();
+  }
   snapCam();
   if (rooms.lockDoor) rooms.lockDoor.visible = !G.story.ended;
   show('hud', true);
@@ -1744,9 +1807,13 @@ passStopwatch(stopwatch);
 simStopwatch((which) => lap(SIM_LAP[which]));
 let stepped = false,
   frames = 0;
+let yardCam = null; // B3: the car the Driving yard's chase camera was last set behind (null while he is on foot)
+let LOGIC_STEPS = 0; // logic steps since launch (B3: the drive log's step and the door's counter read the same number)
 let stepsSinceDraw = 0; // logic steps since the last drawn frame: with none, the picture drawn is still the true one
 function fixedStep() {
   stepsSinceDraw++;
+  LOGIC_STEPS += 1;
+  QR.setLogicStep(LOGIC_STEPS);
   const t0 = stopwatch();
   LAPS.fill(0);
   lapAt = t0;
@@ -1860,6 +1927,11 @@ function sizeTo(w, h) {
 }
 // The world as the page first shows it: the title, the street going about its evening behind it.
 function freshTitle() {
+  LOGIC_STEPS = 0;
+  QR.setLogicStep(0);
+  QR.clearDriveLog();
+  QR.stopCabSound();
+  resetCarMove();
   lab = null;
   G.lab = null;
   if (labEl) labEl.style.display = 'none';
@@ -1927,17 +1999,36 @@ function logic(dt) {
   // A lab drill (6.11.1, 6.11.2): outside the story and the town's clock; the game's own step, prompts, camera and sounds run.
   if (lab && lab.drill) {
     if (!G.paused) {
+      if (lab.drive && lab.pendingWet != null) {
+        G.weather.wet = lab.pendingWet;
+        lab.pendingWet = null;
+      }
       G.played += dt;
       stepPlayer(dt);
       tomTarget();
       footsteps(dt);
-      labStep(lab, G.tom, cam, dt, G.weather.wet);
+      if (lab.drive) {
+        stepDriveRun(lab, { tom: G.tom, car: drivenCar(), hb: !!keys.Space || !!pad.hb }, dt); // the car he drives (1.2.10: a parked car he took, else the cab)
+        stepChase(dt);
+        stepTakeCar(!!keys.KeyE); // 1.2.10: the parked car's timed entry and held-E force
+        stepBoot(); // GV-01: the boot's timed opening and shutting
+      } else labStep(lab, G.tom, cam, dt, G.weather.wet);
       labDraw();
     } else dialogTick(dt);
     lap(P_PAGE);
     if (!held) {
-      if (lab.drive) cabCamStep(dt, QR.CAB.veh, camera);
-      else stepCamera(dt);
+      // B2's chase camera at the wheel, on the car he drives (B3: re-set behind a car when he is seated in it, the
+      // cab or a parked car he took); on foot in the yard, his own camera follows him, as in the walking lab
+      if (lab.drive && G.tom.inCar && QR.CAB.live) {
+        if (yardCam !== drivenCar()) {
+          cabCamReset(QR.CAB.veh, camera);
+          yardCam = drivenCar();
+        }
+        cabCamStep(dt, QR.CAB.veh, camera);
+      } else {
+        if (lab.drive) yardCam = null;
+        stepCamera(dt);
+      }
     }
     lap(P_CAMERA);
     return;

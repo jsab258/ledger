@@ -1,6 +1,6 @@
 // The interface: carbon dockets, a street nameplate, typewritten slips. HUD, dialogue, talk panel, menus.
 import { RULES } from './rules.js';
-import { G, day, hour, setPaused, PAUSE } from './state.js';
+import { G, day, hour, setPaused, PAUSE, drivenCar } from './state.js';
 import { money, hhmm, DAYS3, esc, cap, clamp } from './util.js';
 import { NAMES } from './kinds.js';
 import { townLevel } from './gossip.js';
@@ -294,8 +294,8 @@ function inEarshot(P) {
     home = P.space === 'home' && P.win,
     x = home ? P.win.x : P.x,
     z = home ? P.win.z : P.z,
-    tx = t.inCar && G.car ? G.car.x : t.x,
-    tz = t.inCar && G.car ? G.car.z : t.z;
+    tx = t.inCar && G.car ? drivenCar().x : t.x,
+    tz = t.inCar && G.car ? drivenCar().z : t.z;
   if (Math.hypot(x - tx, z - tz) > TALK_RULES.bubbleHeardWithinMetres) return false;
   return G.tom.space !== 'street' || !G.env || !G.env.los || G.env.los(tx, tz, x, z);
 }

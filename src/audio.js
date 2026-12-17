@@ -2,12 +2,13 @@
 // voices clear; soften loud noises; a level meter on every bus for the check at 0 and 100: soundDesk).
 // Sound made in the page: rain, the river, gulls, a ship's horn far off, the office radio, footsteps that carry at night, a sparse score.
 // Also holds, for 8.11.1 and TP-06.2 (TP-05): a sound asked for inside a logic step is made when the step has ended (holdSounds, makeHeldSounds).
-import { G } from './state.js';
+import { G, drivenCar } from './state.js';
 import { num } from './game/data.js';
 import { VOLUMES, volumeShare } from './ax_options.js';
 import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
 import { LAB, footstepName, doorSoundId } from './labs.js';
+import SOUNDS_DATA from '../data/sounds.json' with { type: 'json' };
 
 const A = { ctx: null, room: null };
 // AX-04: the buses. Every sound goes out through exactly one of four (voices, effects, the street, music), dry by
@@ -48,6 +49,7 @@ export function initAudio() {
   }
   try {
     A.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (A.ctx.state === 'suspended') A.ctx.resume();
   } catch (e) {
     return;
   }
@@ -355,7 +357,7 @@ export function voice(who, text, loud = 0.6) {
   const base = 110 + ((String(who).length * 37) % 90);
   for (let i = 0; i < n; i++) tone('sawtooth', base + rnd(-14, 26), base + rnd(-20, 20), 0.09, 0.05 * loud, { at: i * 0.11, bus: voiceIn, a: 0.01 });
 }
-const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
+const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, force: 0.7, boot: 0.45, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
 export function sfx(name, loud) {
   if (name !== 'tick') heard(name, loud == null ? LOUD[name] || 0.2 : loud);
   if (!A.ctx) return;
@@ -416,6 +418,18 @@ function sfxParts(name, loud) {
       tone('sine', 120, 58, 0.11, 0.5, { bus: world });
       burst(380, 1.4, 0.07, 0.3, { bus: world });
       burst(2600, 2, 0.02, 0.08, { at: 0.05, bus: world });
+      break;
+    // B3 (1.2.10): a locked car forced open, the sounds.json row door_forced (SND-18), named on its sources so mix() hears it
+    case 'force':
+      tone('sine', 62, 30, 0.5, 0.55, { bus: world, ledger: 'door_forced' });
+      burst(350, 1, 0.35, 0.4, { bus: world, type: 'lowpass', ledger: 'door_forced' });
+      burst(2200, 1, 0.1, 0.28, { at: 0.04, bus: world, ledger: 'door_forced' });
+      burst(900, 2, 0.4, 0.25, { at: 0.06, bus: world, ledger: 'door_forced' });
+      break;
+    // B3 (GV-01): the boot lid shut, the sounds.json row car_boot, named on its sources so mix() hears it
+    case 'boot':
+      tone('sine', 90, 60, 0.22, 0.5, { bus: world, ledger: 'car_boot' });
+      burst(1400, 1, 0.08, 0.3, { bus: world, ledger: 'car_boot' });
       break;
     case 'shout':
       tone('sawtooth', 250, 170, 0.26, 0.2, { bus: world, a: 0.02 });
@@ -497,14 +511,14 @@ export function audioStep(dt) {
     voiceIn.gain.setTargetAtTime(0.34 + 0.62 * k, now, 0.4); // a voice carries as any sound of the world does
     voiceWet.gain.setTargetAtTime(inside ? 0.05 : 0.07 * k * k, now, 0.4);
   }
-  const quay = clamp(1 - Math.abs((t.inCar ? G.car.z : inside ? 0 : t.z) - 62) / 60, 0, 1);
+  const quay = clamp(1 - Math.abs((t.inCar ? drivenCar().z : inside ? 0 : t.z) - 62) / 60, 0, 1);
   rainG.gain.setTargetAtTime(w.rain * 0.5 * (inside ? 0.5 : 1), now, 0.5);
   rainF.frequency.setTargetAtTime(3600 + w.rain * 3000, now, 0.5);
   seaG.gain.setTargetAtTime((0.05 + quay * 0.16) * (1 + Math.sin(now * 0.5) * 0.3), now, 0.4);
   humG.gain.setTargetAtTime(0.1 + n * 0.05 + (inside ? 0 : (2 - hourNoise()) * 0.035), now, 1);
   engG.gain.setTargetAtTime(t.inCar ? 0.055 : 0, now, 0.1);
-  engO.frequency.setTargetAtTime(48 + Math.abs(G.car.v) * 9, now, 0.08);
-  engF.frequency.setTargetAtTime(220 + Math.abs(G.car.v) * 50, now, 0.1);
+  engO.frequency.setTargetAtTime(48 + Math.abs(drivenCar().v) * 9, now, 0.08);
+  engF.frequency.setTargetAtTime(220 + Math.abs(drivenCar().v) * 50, now, 0.1);
   // gulls: a long falling cry answered now and then by a laughing run; thick on the quay, thin up the street, quiet after dark
   nextGull -= dt;
   if (nextGull <= 0) {
@@ -600,4 +614,95 @@ export function audioStep(dt) {
         tone('sine', f * 1.5, 0, 1.8, 0.03, { bus: mus, wet: 0.9, at: rnd(0.4, 0.9) });
     }
   }
+}
+
+// ---------- the cab's engine and its gear change (5.5.5; SND-08, SND-09; data/sounds.json car_engine, car_gear_dip) ----------
+// The engine note is a live sawtooth at the four-cylinder firing rate rpm / 30 (28 Hz idle to 208 Hz at the limit),
+// low-passed, carrying source.ledgerSound = car_engine (so the mix hears the engine's own row). Each gear change
+// asks the change's own sound, car_gear_dip, a short voiced dip on the engine's note for its sounds.json length.
+const findSound = (id) => {
+  const walk = (o) => {
+    if (!o || typeof o !== 'object') return null;
+    if (o.id === id) return o;
+    for (const k in o) {
+      const r = walk(o[k]);
+      if (r) return r;
+    }
+    return null;
+  };
+  return walk(SOUNDS_DATA);
+};
+const ENGINE_ROW = findSound('car_engine');
+const GEAR_ROW = findSound('car_gear_dip');
+const ENGINE_IDLE_RPM = ENGINE_ROW.rules.idle_rpm;
+const ENGINE_LIMIT_RPM = ENGINE_ROW.rules.limit_rpm;
+const GEAR_CHANGE_S = GEAR_ROW.rules.change_s || GEAR_ROW.recipe.length_s;
+const ENGINE_HZ_PER_RPM = ENGINE_ROW.rules.idle_hz / ENGINE_ROW.rules.idle_rpm;
+let cabEng = null;
+export function cabAudio({ active, rpm = ENGINE_IDLE_RPM, throttle = 0 }) {
+  const c = A.ctx;
+  if (!c) return;
+  if (c.state === 'suspended') try { c.resume(); } catch (e) { /* no gesture */ }
+  if (!cabEng && !active) return;
+  if (!cabEng) {
+    const osc = c.createOscillator();
+    osc.type = 'sawtooth';
+    const filt = c.createBiquadFilter();
+    filt.type = 'lowpass';
+    filt.Q.value = 1;
+    const gain = c.createGain();
+    gain.gain.value = 0.0001;
+    osc.connect(filt);
+    filt.connect(gain);
+    gain.connect(BUS.effects.out);
+    osc.ledgerSound = 'car_engine';
+    osc.start();
+    cabEng = { osc, filt, gain };
+  }
+  const t = c.currentTime;
+  if (!active) {
+    cabEng.gain.gain.setTargetAtTime(0.0001, t, 0.04);
+    return;
+  }
+  const r = clamp(rpm, ENGINE_IDLE_RPM, ENGINE_LIMIT_RPM);
+  const f = clamp(r * ENGINE_HZ_PER_RPM, 20, 220);
+  cabEng.osc.frequency.setTargetAtTime(f, t, 0.03);
+  cabEng.filt.frequency.setTargetAtTime(600 + 2 * f, t, 0.03);
+  const g = 0.06 + 0.1 * clamp(throttle || 0, 0, 1);
+  cabEng.gain.gain.setTargetAtTime(g, t, 0.03);
+}
+// A gear change heard on the engine's own note as car_gear_dip (SND-09: a quick lift and drop, 0.45 s in all, no gap)
+export function cabGearDip(rpm = ENGINE_IDLE_RPM) {
+  const c = A.ctx;
+  if (!c || !cabEng) return;
+  if (c.state === 'suspended') try { c.resume(); } catch (e) { /* no gesture */ }
+  const t = c.currentTime;
+  const r = clamp(rpm, ENGINE_IDLE_RPM, ENGINE_LIMIT_RPM);
+  const f = clamp(r * ENGINE_HZ_PER_RPM, 20, 220);
+  const curve = GEAR_ROW.recipe.layers.find((l) => l.target === 'engine_rpm_multiplier');
+  const osc = c.createOscillator();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(f, t);
+  if (curve && Array.isArray(curve.curve)) {
+    for (const [at, mult] of curve.curve) osc.frequency.linearRampToValueAtTime(clamp(f * mult, 20, 220), t + at);
+  }
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+  gain.gain.setValueAtTime(0.12, t + GEAR_CHANGE_S);
+  // B-206: the audible dip stays GEAR_CHANGE_S (0.45 s) and falls over 0.1 s to a quiet tail at engine pitch, 26 dB
+  // under the engine (0.006 against its 0.06 to 0.16), held 2.5 s so a mix read after a slow drawn frame still
+  // hears the change (the first tail had a below-floor notch at 0.55 s and ended at 1.3 s, and a 0.5 s drawing
+  // right after the change hid it from the sampler)
+  gain.gain.exponentialRampToValueAtTime(0.006, t + GEAR_CHANGE_S + 0.1);
+  gain.gain.setValueAtTime(0.006, t + GEAR_CHANGE_S + 2.5);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + GEAR_CHANGE_S + 2.6);
+  osc.connect(gain);
+  gain.connect(BUS.effects.out);
+  osc.ledgerSound = 'car_gear_dip';
+  osc.start(t);
+  osc.stop(t + GEAR_CHANGE_S + 2.65);
+}
+export function stopCabAudio() {
+  if (cabEng && A.ctx) cabEng.gain.gain.setTargetAtTime(0.0001, A.ctx.currentTime, 0.04);
 }
