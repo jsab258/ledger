@@ -678,16 +678,18 @@ export function cabGearDip(rpm = ENGINE_IDLE_RPM) {
   gain.gain.setValueAtTime(0.0001, t);
   gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
   gain.gain.setValueAtTime(0.12, t + GEAR_CHANGE_S);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + GEAR_CHANGE_S + 0.1);
-  gain.gain.setValueAtTime(0.0001, t + GEAR_CHANGE_S + 0.1);
-  gain.gain.exponentialRampToValueAtTime(0.004, t + GEAR_CHANGE_S + 0.2);
-  gain.gain.setValueAtTime(0.004, t + GEAR_CHANGE_S + 0.7);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + GEAR_CHANGE_S + 0.8);
+  // B-206: the audible dip stays GEAR_CHANGE_S (0.45 s) and falls over 0.1 s to a quiet tail at engine pitch, 26 dB
+  // under the engine (0.006 against its 0.06 to 0.16), held 2.5 s so a mix read after a slow drawn frame still
+  // hears the change (the first tail had a below-floor notch at 0.55 s and ended at 1.3 s, and a 0.5 s drawing
+  // right after the change hid it from the sampler)
+  gain.gain.exponentialRampToValueAtTime(0.006, t + GEAR_CHANGE_S + 0.1);
+  gain.gain.setValueAtTime(0.006, t + GEAR_CHANGE_S + 2.5);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + GEAR_CHANGE_S + 2.6);
   osc.connect(gain);
   gain.connect(BUS.effects.out);
   osc.ledgerSound = 'car_gear_dip';
   osc.start(t);
-  osc.stop(t + GEAR_CHANGE_S + 0.85);
+  osc.stop(t + GEAR_CHANGE_S + 2.65);
 }
 export function stopCabAudio() {
   if (cabEng && A.ctx) cabEng.gain.gain.setTargetAtTime(0.0001, A.ctx.currentTime, 0.04);
