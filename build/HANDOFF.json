@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261217-1944-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-17T20:45",
+ "written": "2026-12-17T20:40",
  "status": "oracle flagged",
  "what_changed": [
   "src/player.js (B-213): a get-out press at the wheel is never lost. It starts the get-out at once and his own feet hold the cab, the footbrake against its roll while it is over 1.5 m/s, then the handbrake, and he steps out after the 60 exit steps once it is slow enough. Mends O5's cannot-get-out: the cab rolled back down the yard's east bank at over 1.5 m/s and every press was refused.",
@@ -118,6 +118,14 @@
     "result": "O8 FAIL (one too-dark trip, d_quay_2's hall); O10 PASS but the re-centre drill's script was lost to the memory limit (Target crashed); O8b PASS (worst rooms); O13 PASS ('Pace: Walk slowly ...')"
    },
    {
+    "test": "run.mjs --quick --only O1..O6,O12 on the final build f551f4f1f88f, seed 1990 (seed 20261207 stopped after its owner list, which matched 1990's, to let 1990 run)",
+    "result": "owner list, basics, camera and out-and-in scripts done: no camera-ignores-stick, -mouse or -no-full-turn and no cannot-get-out (pad and keys; flat, bank, 7 in 100 slope, snooker hall wall). Edges still running at hand-off"
+   },
+   {
+    "test": "the same run's other trips (not B2f oracles in the yard)",
+    "result": "camera-jump 1.5 to 1.8 m on the mouse checks (B-214 note) and 6.7 m on foot on a slope; too-dark on foot beside the cab on the bank (70% near black, mean 15) and close to walls (mean 36, 37); cannot-get-in (the tester waits 1.5 s, getting in takes 2.0)"
+   },
+   {
     "test": "test/builder/b2f-bank.mjs, frozen probe.js in the page: cab held at rest on the east bank (87.3, 67.3) for 180 steps",
     "result": "logic-step cab-under-ground on 180 of 180 steps, worst 0.28 m (uphill ground 1.512 and 1.605 against one mean 1.346); drawn-frame trips 0"
    },
@@ -143,6 +151,6 @@
    }
   ]
  },
- "minutes": 66,
+ "minutes": 60,
  "next_action": "Read the verifier's ruling on B-215; then mend O8's entry halls, the cab's ground ledges and the on-foot camera on the bank, and run the whole oracle set on both seeds, one run at a time."
 }
