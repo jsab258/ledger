@@ -9,7 +9,8 @@
 //     door_forced (the harness reads sounds named by source.ledgerSound);
 // (c) GV-01: the cab's boot opens and shuts as a timed act (90 steps, vehicles.json boot.open_real_s 1.5 s), holds
 //     its one box, and the box is kept across saveText() and a load.
-// Pictures (SHOTS=dir): before and after getting into each parked car, for the builder's own look.
+// Pictures (SHOTS=dir): before and after getting into each parked car, each with an overview of the cab and both
+// parked cars from a fixed eye above (the harness view), for the builder's own look.
 import { openGame, SEEDS } from '../oracles/A1/lib.mjs';
 import { join } from 'node:path';
 
@@ -185,6 +186,19 @@ check('Reset puts the cab back at the yard start, boot shut and empty, parked ca
 
 const SHOTS = process.env.SHOTS || null;
 const shot = async (name) => { if (SHOTS) await g.page.screenshot({ path: join(SHOTS, seed + '-' + name + '.jpg'), type: 'jpeg', quality: 80 }); };
+// an overview from a fixed eye (the harness's view, map frame: x east, y north = the game's z) above and south of the
+// cab and both parked cars, so one picture shows the cab where he left it beside the car he takes; pictures only
+const overview = async (name) => {
+  if (!SHOTS) return;
+  const s = await state();
+  const xs = [s.cx, ...s.cars.map((c) => c.x)], zs = [s.cz, ...s.cars.map((c) => c.z)];
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2, mz = (Math.min(...zs) + Math.max(...zs)) / 2;
+  await g.page.evaluate((v) => window.__ledgerReads.view(v), { eye: [mx, mz - 15, 10], look: [mx, mz, 0.5], fovDeg: 55 });
+  await door.tick({ steps: 2 });
+  await shot(name + '-over');
+  await g.page.evaluate(() => window.__ledgerReads.view(null));
+  await door.tick({ steps: 2 });
+};
 
 // ================= (a) 1.2.10: a parked car by its door, timed getin, driven as itself =================
 outSteps = await getOut();
@@ -196,6 +210,7 @@ await settle();
 pr = await prompts();
 check('at the open parked car\'s door the prompt offers to get in', pr.some((p) => /^E:/i.test(p) && /get in the parked car/i.test(p)), pr);
 await shot('open-before');
+await overview('open-before');
 await tap('KeyE');
 await door.tick({ steps: 60 });
 const midEnter = await state();
@@ -208,6 +223,7 @@ let oc = carOf(st, 'yard_parked_open');
 check('seated in the parked car: he sits in that car where it stands; the car and the cab have not moved', st.inCar && st.driving === 'yard_parked_open' && at([oc.x, oc.z], START.yard_parked_open) && at([st.fx, st.fz], START.yard_parked_open) && at([st.cx, st.cz], cabLeft), { driving: st.driving, frank: [st.fx, st.fz], taken: [oc.x, oc.z], cab: [st.cx, st.cz], cabLeft });
 await door.tick({ steps: 30 });
 await shot('open-after');
+await overview('open-after');
 // drive it: W, then S to a stop; its own record moves, the cab stays, the log reads the car he drives
 const logFrom = await g.page.evaluate(() => window.LEDGER.driveLog(0).length);
 await key('KeyW', 'down');
@@ -270,6 +286,7 @@ await settle();
 pr = await prompts();
 check('at the locked car\'s door the prompt offers to force it, E held', pr.some((p) => /^E:/i.test(p) && /force the door/i.test(p)), pr);
 await shot('locked-before');
+await overview('locked-before');
 await key('KeyE', 'down'); // verb:force: E held
 await door.tick({ steps: 300 });
 const midForce = await state();
@@ -295,6 +312,7 @@ for (let n = 0; n < 6 && !forceHeard; n++) {
 check('the forced entry is heard by mix() as door_forced within 6 steps', forceHeard, { sounds: forceSounds.slice(0, 8) });
 await door.tick({ steps: 30 });
 await shot('locked-after');
+await overview('locked-after');
 
 check('no game fault was logged in any run', st.faults.length === 0 && g.errors.length === 0, { faults: st.faults, errors: g.errors });
 const bad = results.filter((r) => !r.ok);
