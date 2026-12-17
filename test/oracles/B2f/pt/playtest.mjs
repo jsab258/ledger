@@ -245,7 +245,7 @@ async function main() {
     }
     // one fault for each kind of place fault (sinking, floating, inside a solid, jumps, stuck): every place it happened
     // listed, the picture of the worst one kept
-    const MERGE = new Set(['cab-under-ground', 'cab-floating', 'cab-off-ground', 'cab-in-solid', 'frank-in-solid', 'frank-under-ground', 'frank-floating', 'height-jump', 'camera-in-solid', 'camera-jump', 'stuck']);
+    const MERGE = new Set(['cab-under-ground', 'cab-floating', 'cab-off-ground', 'cab-under-ground-logic', 'cab-floating-logic', 'cab-off-ground-logic', 'cab-in-solid', 'frank-in-solid', 'frank-under-ground', 'frank-floating', 'height-jump', 'camera-in-solid', 'camera-jump', 'stuck']);
     for (const kind of MERGE) {
       const gs = run.groups.filter((g) => g.kind === kind);
       if (gs.length < 2) continue;

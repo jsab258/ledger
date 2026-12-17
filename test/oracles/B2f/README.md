@@ -26,7 +26,7 @@ Run: `node test/oracles/B2f/run.mjs DIST [--out RESULT.json] [--seed N] [--only 
 
 | Id | Checks | Source line |
 |---|---|---|
-| O1 | the driving run: no cab-under-ground (a wheel over 0.15 m under the drawn ground, at the logic step and at the drawn frame), cab-floating or cab-off-ground, on both seeds | B2f Finish "the cab's wheels within 0.15 m of the drawn ground on every slope and rise of the yard ... never floating"; 1.2.1 |
+| O1 | the driving run: no cab-under-ground (a wheel over 0.15 m under the drawn ground, each drawn wheel against its own ground at every drawn frame), cab-floating (all four drawn wheels over 0.6 m above it) or cab-off-ground (no drawn ground under any of the four), on both seeds; amended 17 Dec 2026 (B-215), below | B2f Finish "the cab's wheels within 0.15 m of the drawn ground on every slope and rise of the yard ... never floating"; 1.2.1 |
 | O2 | no placeholder-slab (flat near-black faces over 0.2 m2 low at either end of the drawn cab) | B2f Finish "no flat near-black face low at the cab's ends" |
 | O3 | no placeholder-boxes (three or more plain eight-corner boxes inside the glass line) | B2f Finish "no plain eight-corner box seen through the cab's glass" |
 | O4 | no camera-ignores-stick, camera-ignores-mouse or camera-no-full-turn in the driving run (stick at rest and driving, all the way round; the mouse) | B2f Finish "the right stick and the mouse turn the camera all the way round the cab"; 1.2.2. O4b (own play): in the cab at rest the right stick up and down 1.5 s each moves the camera's height by at least 0.3 m, opposite ways; the stick right 1 s turns it at least 45 degrees, and 4 s after letting go it is back within 25 degrees of where it rested behind the cab |
@@ -105,3 +105,37 @@ frank-in-solid (the lamp post, 7) and camera-jump (7.3 m, 3): O8, O9 and O10 red
 
 Every oracle but O6 is red on the head on both seeds, each from the fault it names; O6 and O5c are guards. Left for the
 check, not the opening: the playtester's runs on the branch brought up to date, both labs, both seeds, whole.
+
+## Amendment of O1 (hb-20261217-2045-verify, 17 Dec 2026, on the flag B-215)
+
+Flag: B2f slice 1 (B-215) flagged O1's logic-step reading. Checked against its source lines (B2f Finish "the cab's
+wheels within 0.15 m of the drawn ground on every slope and rise of the yard, the body pitched and rolled with it,
+never floating"; 1.2.1) and against the frozen probe itself (pt/lib/probe.js cabWheelsLogic): between drawn frames it
+set all four wheels at one height, the mean of the four drawn wheels at the last drawn frame (one frame a second in the
+playtester's run). On a slope the uphill wheels' ground stands half the wheelbase times the grade over that mean, so a
+cab drawn exactly as the Finish asks, pitched with the ground, trips it once the grade passes about 1 in 9 (the
+builder's probe on the east bank: 180 trips in 180 steps at rest, worst 0.28 m, no drawn-frame trip), and at speed
+the height is up to a second stale (worst 1.73 and 2.23 m up the bank). The reading tested something the Finish does
+not ask (a level, one-height cab) and failed what it does ask. Amended, in the frozen copy only:
+
+- pt/lib/probe.js: the logic-step trips are now kinds cab-under-ground-logic, cab-floating-logic and
+  cab-off-ground-logic, listed in the report and read by no oracle. The drawn-frame check, unchanged for
+  cab-under-ground, now also trips cab-floating (all four drawn wheels over floatTolM, 0.6 m, above their own drawn
+  ground) and cab-off-ground (no drawn ground under any of the four), each detail starting "drawn:".
+- pt/lib/report.mjs and pt/playtest.mjs: the three new kinds named and grouped like the others.
+- run.mjs is unchanged: O1 reads cab-under-ground, cab-floating and cab-off-ground, now the drawn-frame trips alone.
+
+The pitch and roll ("Not checked apart" above) are still read through the four drawn wheels, each against its own
+ground. The faults the flag named as the game's stay red: the drawn check saw the cab run 1.42 m into raised setts
+past the bank's top and 0.18 m onto a pavement's flags.
+
+Calibration of the amended O1: the branch's final slice 1 build (f551f4f1f88f, stage-1-wip/B2f 18af55629), the
+playtester --quick, driving, seed 1990, O1 alone (21 minutes): FAIL on 8 drawn-frame cab-under-ground trips, worst
+0.159 m on the land round x 85, y 65 (the east bank), all in the owner list; no drawn cab-floating or cab-off-ground.
+The same run's logic-step reading, now cab-under-ground-logic and read by nothing, tripped 519 times, worst 0.86 m,
+in the same place. Against the branch as it came (1.84 m worst, 408 under and 139 floating trips, the slice's own
+run), the false trips are gone and a real drawn fault still shows: O1 stays red on the branch for the game's own
+reason. Not run on the head under the amendment (time): whether the head is red on the drawn-frame reading alone is not yet
+measured. The opening's head runs saw the head's cab drawn sunk (cab-under-ground first 0.16 m, 1,318 trips, logic and
+drawn together) and its placeholder slab and boxes; owed: the amended O1 on the head on both seeds, by the next verify
+session before the check, recorded here.

@@ -962,7 +962,7 @@
     1.0
    ],
    "mark": "first, Opus",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -994,7 +994,18 @@
     "oracle": "O1",
     "decision_line": "B-215",
     "why": "its logic-step reading sets all four wheels at one height (the last drawn frame's mean), so a cab drawn right on the yard's east bank trips it (builder's measure, test/builder/b2f-bank.mjs)"
-   }
+   },
+   "amended": [
+    {
+     "at": "2026-12-17T21:15+01:00",
+     "by": "hb-20261217-2045-verify",
+     "oracle": "O1",
+     "flag": "B-215",
+     "change": "the frozen playtester's logic-step cab trips renamed -logic and read by no oracle; cab-floating and cab-off-ground read at the drawn frame, each drawn wheel against its own ground",
+     "calibrated": "branch slice 1 build f551f4f1f88f, seed 1990, quick: FAIL on 8 drawn trips, worst 0.159 m (the east bank); 519 logic trips unread",
+     "owed": "the amended O1 on stage-1-build's head, both seeds, before the check"
+    }
+   ]
   },
   {
    "id": "B3b",
@@ -5296,6 +5307,26 @@
     }
    ],
    "note": "Slice 1 of attempt 1. Builder returned oracle flagged: O1 flagged at B-215 (its logic-step reading trips on a cab drawn right on the east bank). Fixed: get out by pad while rolling (B-213, O5), the mouse turning the cab camera (B-214, O4). Left red: O8 (d_quay_2's entry hall too dark in the Pace drill), the cab running into drawn ground ledges, the on-foot camera under the bank, a 1.7 m camera step in the drag. Its runs were quick runs, not the whole playtester on both seeds. Read-only guard: the builder's own slice clean (base e98533ee2); the three guarded changes it names on the branch are all the second account's work the step checks, present before this slice, and were not restored, since restoring would undo the work B2f exists to check (the verifier's opening note foresaw drive-lib.mjs); left for the verifier. Commit guard clean. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2045-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T20:45+01:00",
+   "end": "2026-12-17T21:17+01:00",
+   "minutes": 32,
+   "status": "building",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 85,
+     "cache_read": 6216176,
+     "cache_write": 58357,
+     "output": 17920
+    },
+    "note": "this role's share: the session's token_split.py --self less the first role's"
+   },
+   "session_ms": "not reported",
+   "note": "Oracle flagged (B-215): O1 amended in the frozen playtester copy (logic-step cab trips renamed -logic and unread; floating and no-ground read at the drawn frame), audit line in build/DECISIONS.md, README amended. Calibrated on the branch's slice 1 build, seed 1990, quick: O1 still red on 8 drawn trips, worst 0.159 m on the east bank. Owed: the amended O1 on the head, both seeds. Pictures: none judged. Second role of this session (first: hb-20261217-1944-build). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [

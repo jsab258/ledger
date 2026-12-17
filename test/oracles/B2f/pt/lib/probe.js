@@ -276,9 +276,11 @@
           if (!worst || under > worst.under) worst = { under, x: w.x, y: w.y, mesh: g.mesh, water: g.water };
           if (w.up - g.z > PT.cfg.floatTolM) above++;
         }
-        if (worst && worst.under > PT.cfg.groundTolM) trip('cab-under-ground', `a wheel of the cab is ${worst.under.toFixed(2)} m under the drawn ground (${worst.mesh})`, { value: worst.under, x: worst.x, y: worst.y });
-        if (above === 4) trip('cab-floating', `all four wheels of the cab are over ${PT.cfg.floatTolM} m above the drawn ground`, { x: c.x, y: c.z });
-        if (over === 4) trip('cab-off-ground', 'no drawn ground at all under the cab', { x: c.x, y: c.z });
+        // B2f O1 amendment (B-215, 17 Dec 2026): this reading puts all four wheels at one stale height, so its trips are
+        // kept as '-logic' kinds for the report only; O1 reads the drawn-frame check below, each wheel at its own height
+        if (worst && worst.under > PT.cfg.groundTolM) trip('cab-under-ground-logic', `a wheel of the cab is ${worst.under.toFixed(2)} m under the drawn ground (${worst.mesh})`, { value: worst.under, x: worst.x, y: worst.y });
+        if (above === 4) trip('cab-floating-logic', `all four wheels of the cab are over ${PT.cfg.floatTolM} m above the drawn ground`, { x: c.x, y: c.z });
+        if (over === 4) trip('cab-off-ground-logic', 'no drawn ground at all under the cab', { x: c.x, y: c.z });
       }
       // the cab's inset footprint inside a solid of the map (a wall, a building)
       if (PT.cabBox) {
@@ -423,6 +425,14 @@
       if (G.lab && G.lab.drive) for (const w of ws) {
         const g = groundAtWorld(w.x, w.z, w.y + 2.5);
         if (g && g.y - w.y > PT.cfg.groundTolM) { trip('cab-under-ground', `drawn: a wheel of the cab is ${(g.y - w.y).toFixed(2)} m under the drawn ground (${g.mesh})`, { value: g.y - w.y, x: w.x, y: -(w.z - PT.offZ), drawn: true }); break; }
+      }
+      // B2f O1 amendment (B-215): floating and no ground read at the drawn frame, each drawn wheel against its own ground
+      if (G.lab && G.lab.drive) {
+        let dAbove = 0, dOver = 0;
+        for (const w of ws) { const g = groundAtWorld(w.x, w.z, w.y + 2.5); if (!g) { dOver++; continue; } if (w.y - g.y > PT.cfg.floatTolM) dAbove++; }
+        const cx = ws.reduce((a, w) => a + w.x, 0) / 4, cz = ws.reduce((a, w) => a + w.z, 0) / 4;
+        if (dAbove === 4) trip('cab-floating', `drawn: all four wheels of the cab are over ${PT.cfg.floatTolM} m above the drawn ground`, { x: cx, y: -(cz - PT.offZ), drawn: true });
+        if (dOver === 4) trip('cab-off-ground', 'drawn: no drawn ground at all under the cab', { x: cx, y: -(cz - PT.offZ), drawn: true });
       }
     }
     if (!G.tom.inCar && G.tom.space === 'street') {
