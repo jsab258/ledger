@@ -4371,7 +4371,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
    },
    "session_ms": "not reported",
-   "note": "went on with B2's verification of attempt 3 from the in-hand entry (neither commit had moved); the up-to-date merge remade locally, not pushed. Check 4's rest: A1-O2 alone, A6, B1, A5, A4 and C5b's machine oracles pass; C5 O3 passes on both seeds; O4 (no black frame over the S01 walk) was still running at the session's end, unfinished, owed a run. Pictures: none judged this session (blind judge unavailable: 'no: empty answer'); left in in_hand. Tracker: TRACKER. First role of this session. Model: Claude Opus 5.5."
+   "note": "went on with B2's verification of attempt 3 from the in-hand entry (neither commit had moved); the up-to-date merge remade locally, not pushed. Check 4's rest: A1-O2 alone, A6, B1, A5, A4 and C5b's machine oracles pass; C5 O3 passes on both seeds; O4 (no black frame over the S01 walk) was still running at the session's end, unfinished, owed a run. Pictures: none judged this session (blind judge unavailable: 'no: empty answer'); left in in_hand. Tracker: updated, document u-202612170246. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
