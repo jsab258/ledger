@@ -19,5 +19,5 @@ Checks I ran and their results:
 - Days: 147 days from 24 July to 17 December; 130 with a commit; 17 without (list in TIMELINE.md).
 - Cited commit hashes: 33 checked with git cat-file; 31 were valid commits; one bad hash was replaced (newsagent PASS 2ac8585d2, after a typo 2ac648f3a failed the check); the build id dbcf9c758fbb was confirmed not to be a commit and is marked in TIMELINE.md as the published artifact build.
 - Decision log: parsed with Python (889 archive entries 24 Sep to 9 Nov; 628 lane entries 9 Nov to 17 Dec; who-field counts by month).
-- No em dashes in any lane file (grep -c '—' = 0); British spelling; no files over 1 MB; no pictures.
+- No em dashes in any lane file (Unicode U+2014 count 0 in each of TASKS, TIMELINE, WASTE, LESSONS-RAW, HIS-ROLE); British spelling; no files over 1 MB; no pictures.
 - Working tree clean after the final commit; nothing outside lane/ changed.
