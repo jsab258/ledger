@@ -14,6 +14,7 @@ import { defaultParams } from './qr/params.js';
 import { OLD } from './render/core.js';
 import { drawnGroundAt } from './qr/world.js';
 import { cameraBlocked } from './game/mapwalk.js';
+import { num } from './game/data.js';
 
 const MARGIN = 0.35; // metres the camera keeps from a wall or post
 const SAMPLE = 0.12; // metres between the arm's tests
@@ -42,6 +43,9 @@ const yard = {
 };
 export const CAB_CAM = new ChaseCam(defaultParams(), yard);
 const LOOK = { yaw: null, pitch: null };
+// B2f (1.2.2, B-214): the hand's turn not yet given to the camera's place round the car, and the fastest it is given
+const SWING = { left: 0 };
+const HAND_SWING_MOST = num('cam.cab.hand_swing_most_radians_per_second');
 const TAU = Math.PI * 2;
 const wrap = (a) => a - TAU * Math.floor((a + Math.PI) / TAU);
 
@@ -62,6 +66,7 @@ export function cabCamReset(veh, camera, look) {
   CAB_CAM.mode = 0;
   CAB_CAM.footK = 0;
   CAB_CAM.reset(veh);
+  SWING.left = 0;
   LOOK.yaw = look ? look.yaw : null;
   LOOK.pitch = look ? look.pitch : null;
   CAB_CAM.apply(shim(camera), 1, 0, [veh.pos[0], 0, veh.pos[2]], veh);
@@ -74,18 +79,20 @@ export function cabCamStep(dt, veh, camera, look) {
     if (dYaw !== 0 || dPitch !== 0) {
       const was = CAB_CAM.free;
       CAB_CAM.free = wrap(CAB_CAM.free + dYaw); // all the way round: the free look is an angle, kept in -pi..pi
-      // B2f (1.2.2): the hand's own turn moves the camera at once, round the car by the same angle; the arm's lag is
-      // for the car's moves (it trails a turn), so a mouse flick no longer waits on it. The step below still pulls
-      // the arm in front of anything solid before the picture is drawn.
-      const d = wrap(CAB_CAM.free - was);
-      if (d !== 0) {
-        const ox = CAB_CAM.px - veh.pos[0], oz = CAB_CAM.pz - veh.pos[2], cs = Math.cos(d), sn = Math.sin(d);
-        CAB_CAM.px = veh.pos[0] + ox * cs + oz * sn;
-        CAB_CAM.pz = veh.pos[2] + oz * cs - ox * sn;
-      }
+      // B2f (1.2.2, B-214): the hand's own turn moves the camera round the car by the same angle, not through the
+      // arm's lag (which is for the car's moves: it trails a turn), at up to HAND_SWING_MOST a second
+      SWING.left = wrap(SWING.left + wrap(CAB_CAM.free - was));
       CAB_CAM.freeP = Math.min(0.5, Math.max(-0.35, CAB_CAM.freeP + dPitch));
       CAB_CAM.idle = 0; // the study's hold before it swings back behind the car starts again
     }
+  }
+  if (SWING.left !== 0) {
+    // the camera's place turned about the car; the step below still pulls the arm in front of anything solid
+    const most = HAND_SWING_MOST * dt, d = Math.max(-most, Math.min(most, SWING.left));
+    SWING.left = Math.abs(SWING.left - d) < 1e-9 ? 0 : SWING.left - d;
+    const ox = CAB_CAM.px - veh.pos[0], oz = CAB_CAM.pz - veh.pos[2], cs = Math.cos(d), sn = Math.sin(d);
+    CAB_CAM.px = veh.pos[0] + ox * cs + oz * sn;
+    CAB_CAM.pz = veh.pos[2] + oz * cs - ox * sn;
   }
   CAB_CAM.step(dt, veh, false, 0, 0);
   CAB_CAM.apply(shim(camera), 1, dt, [veh.pos[0], 0, veh.pos[2]], veh);

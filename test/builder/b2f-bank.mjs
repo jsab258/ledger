@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { openGame, REPO } from '../oracles/A1/lib.mjs';
-const dist = process.argv[2], TX = Number(process.argv[3] || 86), TY = Number(process.argv[4] || 66), EVERY = Number(process.argv[5] || 60);
+const dist = process.argv[2], TX = Number(process.argv[3] || 86), TY = Number(process.argv[4] || 66), EVERY = Number(process.argv[5] || 60), SPEED = Number(process.argv[6] || 5);
 const g = await openGame(dist, { seed: 1990, log: '/dev/null' });
 const key = (control, action) => g.door.press({ device: 'keyboard', control, action });
 let step = 0, nextDraw = 0;
@@ -22,12 +22,18 @@ try {
   await tick(2); await g.page.evaluate(() => window.__pt.install());
   let held = new Set();
   const hold = async (k, on) => { if (on && !held.has(k)) { held.add(k); await key(k, 'down'); } if (!on && held.has(k)) { held.delete(k); await key(k, 'up'); } };
-  for (let i = 0; i < 120; i++) {
-    const c = await car();
-    if (Math.hypot(TX - c.x, TY - c.y) < 2.5) break;
-    const b = Math.atan2(TX - c.x, TY - c.y); let e = b - c.ang; e = Math.atan2(Math.sin(e), Math.cos(e));
-    await hold('KeyD', e > 0.08); await hold('KeyA', e < -0.08); await hold('KeyW', Math.abs(c.v) < 5);
-    await tick(15);
+  const summary = () => g.page.evaluate(() => { const kinds = {}; for (const t of window.__mine || []) { const k = t.kind + (t.drawn ? ' (drawn)' : ''); kinds[k] = kinds[k] || { n: 0, worst: 0, first: t.detail }; kinds[k].n++; kinds[k].worst = Math.max(kinds[k].worst, t.value || 0); } return kinds; });
+  const targets = [[TX, TY]]; if (process.argv[7]) targets.push([Number(process.argv[7]), Number(process.argv[8])]);
+  for (const [X, Y] of targets) {
+    await g.page.evaluate(() => { window.__mine = []; });
+    for (let i = 0; i < 120; i++) {
+      const c = await car();
+      if (Math.hypot(X - c.x, Y - c.y) < 2.5) break;
+      const b = Math.atan2(X - c.x, Y - c.y); let e = b - c.ang; e = Math.atan2(Math.sin(e), Math.cos(e));
+      await hold('KeyD', e > 0.08); await hold('KeyA', e < -0.08); await hold('KeyW', Math.abs(c.v) < SPEED);
+      await tick(15);
+    }
+    console.log('while driving to', X, Y, JSON.stringify(await summary()));
   }
   for (const k of [...held]) await hold(k, false);
   await hold('KeyS', true); await tick(45); await hold('KeyS', false); await hold('Space', true);
