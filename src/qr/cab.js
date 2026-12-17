@@ -190,7 +190,14 @@ function collide(dt, traffic) {
   }
   for (const t of traffic) {
     if (Math.abs(t.x - b.x) > 6 || Math.abs(t.z - b.z) > 6) continue;
-    if (!boxCircle(b, t.x, t.z, t.r)) continue;
+    if (t.box) {
+      // PC2-2: a standing car of the yard as a turned box (drive.js yardBodies); the solids above keep the box square
+      const s0 = Math.sin(t.ang), c0 = Math.cos(t.ang);
+      Object.assign(sbox, { x: t.x, z: t.z, ux: c0, uz: -s0, hu: t.hw, vx: s0, vz: c0, hv: t.hl }); // right-handed, as CarProxy's
+      const n = boxBox(b, sbox);
+      Object.assign(sbox, { ux: 1, uz: 0, vx: 0, vz: 1 });
+      if (!n) continue;
+    } else if (!boxCircle(b, t.x, t.z, t.r)) continue;
     resolve(px, null, REST.car, FRIC.car, move, null, cap, 0.02, CAB.crushV > 2 ? 0.1 * CAB.crushV : 0);
     note(t.parked ? 'parked' : 'car');
     b = px.sync();

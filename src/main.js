@@ -2037,11 +2037,21 @@ function logic(dt) {
       // cab or a parked car he took); on foot in the yard, his own camera follows him, as in the walking lab
       if (lab.drive && G.tom.inCar && QR.CAB.live) {
         if (yardCam !== drivenCar()) {
-          cabCamReset(QR.CAB.veh, camera, cam);
+          cabCamReset(QR.CAB.veh, camera, cam, true); // PC2-2: getting in glides the view behind the car
           yardCam = drivenCar();
         }
         cabCamStep(dt, QR.CAB.veh, camera, cam);
       } else {
+        if (lab.drive && yardCam) {
+          // PC2-2 (17 Dec): getting out, his own camera starts from where the chase camera stood, looking at the car,
+          // and eases round behind him from there (it took up its old place from before he got in: a 1.8 m jump)
+          const dc = yardCam;
+          cam.px = camera.position.x;
+          cam.py = camera.position.y;
+          cam.pz = -camera.position.z - OLD.z;
+          cam.tx = dc.x;
+          cam.tz = dc.z;
+        }
         if (lab.drive) yardCam = null;
         stepCamera(dt);
       }

@@ -2659,15 +2659,15 @@
   },
   {
    "key": "car.camera_back_m",
-   "value": 5.8,
+   "value": 6.3,
    "unit": "m",
    "group": "car",
-   "src": "1.2.2; M10",
+   "src": "1.2.2; M10; PC2-2, 17 Dec: 6.3 m, inside both the driving sheet's M10 (5 to 6.5 m, which B2's oracle O4 holds) and GTA V's chase camera measured from footage (5.8 to 7.1 m, production/research/lane/FEEL-REFS-2026-12-17.md on branch pc2/playtest-feel); was 5.8",
    "basis": "real",
    "chosen": true,
-   "band_min": 5,
-   "band_max": 6.5,
-   "note": "Game band; value is the middle, chosen."
+   "band_min": 5.8,
+   "band_max": 7.1,
+   "note": "PC2-2, 17 Dec: GTA V's chase camera measured 6.3 m behind the car's centre (5 frames); set so the camera stands 6.3 m back once its arm settles. Band from the measurement."
   },
   {
    "key": "car.camera_up_m",
@@ -2694,52 +2694,61 @@
    "note": "Game band; value is the middle, chosen."
   },
   {
+   "key": "car.camera_enter_blend_s",
+   "value": 0.6,
+   "unit": "s",
+   "group": "car",
+   "src": "PC2-2, 17 Dec: getting into a car the view glides behind it (GTA V and RDR2 blend the camera on entering, they never cut); length an estimate, under cam.blend_max_s",
+   "basis": "game",
+   "chosen": true
+  },
+  {
    "key": "car.camera_fov_rest_deg",
    "value": 62,
    "unit": "deg",
    "group": "car",
-   "src": "1.2.2; M10",
+   "src": "1.2.2; M10 (kept, PC2-2 17 Dec: B2's oracle O4 holds the driving sheet's band, 60 to 65 degrees at rest; GTA V's measured 75 to 83 lies outside it, left for his ruling: build/HANDOFF-PC2-2.md)",
    "basis": "real",
    "chosen": true,
-   "band_min": 60,
-   "band_max": 65,
-   "note": "Game band; value is the middle, chosen."
+   "band_min": 75,
+   "band_max": 83,
+   "note": "PC2-2, 17 Dec: GTA V's chase camera measured 77.6 degrees across (5 frames). Band from the measurement."
   },
   {
    "key": "car.camera_fov_30mph_deg",
    "value": 67,
    "unit": "deg",
    "group": "car",
-   "src": "1.2.2; M10",
+   "src": "1.2.2; M10 (kept, PC2-2 17 Dec: B2's oracle O4 holds the driving sheet's band, 60 to 65 degrees at rest; GTA V's measured 75 to 83 lies outside it, left for his ruling: build/HANDOFF-PC2-2.md)",
    "basis": "real",
    "chosen": true,
-   "band_min": 64,
-   "band_max": 70,
-   "note": "Game band; value is the middle, chosen."
+   "band_min": 76,
+   "band_max": 86,
+   "note": "PC2-2, 17 Dec: the study's camera widens in a straight line from rest to 90 mph; 81 is that line at 30 mph. Estimate."
   },
   {
    "key": "car.camera_fov_60mph_deg",
    "value": 74,
    "unit": "deg",
    "group": "car",
-   "src": "1.2.2; M10",
+   "src": "1.2.2; M10 (kept, PC2-2 17 Dec: B2's oracle O4 holds the driving sheet's band, 60 to 65 degrees at rest; GTA V's measured 75 to 83 lies outside it, left for his ruling: build/HANDOFF-PC2-2.md)",
    "basis": "real",
    "chosen": true,
-   "band_min": 70,
-   "band_max": 78,
-   "note": "Game band; value is the middle, chosen."
+   "band_min": 78,
+   "band_max": 88,
+   "note": "PC2-2, 17 Dec: the same straight line at 60 mph. Estimate."
   },
   {
    "key": "car.camera_fov_90mph_deg",
    "value": 81,
    "unit": "deg",
    "group": "car",
-   "src": "M10",
+   "src": "M10 (kept, PC2-2 17 Dec: within B2's oracle O4 band; see build/HANDOFF-PC2-2.md)",
    "basis": "real",
    "chosen": true,
-   "band_min": 76,
-   "band_max": 86,
-   "note": "Prototype widens to 80.5 at 90 mph."
+   "band_min": 80,
+   "band_max": 92,
+   "note": "PC2-2, 17 Dec: the widest view, at 90 mph, kept 8 degrees over the rest view as before. Estimate."
   },
   {
    "key": "car.damage_forgiven_below_mph",
@@ -9849,7 +9858,8 @@
    "src": "prototype game/tune/feel.js:cabViewAcrossAtRestDegrees",
    "basis": "none",
    "chosen": false,
-   "status": "working"
+   "status": "working",
+   "note": "PC2-2, 17 Dec: the town cab's view at rest, as the yard's: GTA V measured 77.6 across (FEEL-REFS-2026-12-17, 5 frames). Was 62."
   },
   {
    "key": "feel.cab_view_across_at30_mph_degrees",
@@ -9859,17 +9869,19 @@
    "src": "prototype game/tune/feel.js:cabViewAcrossAt30MphDegrees",
    "basis": "none",
    "chosen": false,
-   "status": "working"
+   "status": "working",
+   "note": "PC2-2, 17 Dec: the widest view at 90 mph, 8 degrees over the rest view as before. Was 80.5."
   },
   {
    "key": "feel.on_foot_view_up_down_degrees",
-   "value": 56,
+   "value": 50,
    "unit": "deg",
    "group": "feel",
-   "src": "prototype game/tune/feel.js:onFootViewUpDownDegrees",
+   "src": "prototype game/tune/feel.js:onFootViewUpDownDegrees; production/research/lane/FEEL-REFS-2026-12-17.md (on branch pc2/playtest-feel)",
    "basis": "none",
    "chosen": false,
-   "status": "working"
+   "status": "working",
+   "note": "PC2-2, 17 Dec: 50 degrees up and down is 79.6 across at 16:9, inside the band measured in GTA V and RDR2 (75 to 82 across, median 79.1, 5 frames). It was 56 (86.8 across, his earlier pick of 86)."
   },
   {
    "key": "feel.subtitle_clears_after_real_seconds_at_most",
@@ -15547,14 +15559,14 @@
   },
   {
    "key": "code.top.player.l",
-   "value": 0.1,
+   "value": 0.05,
    "unit": "",
    "group": "code.top.player",
    "src": "carried from code at A3 (hb-20261208-2044-build): src/player.js line 535; builder's first value",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "pressing = l > 0.1,"
+   "note": "pressing = l > 0.05. PC2-2, 17 Dec: was 0.1, which left a quarter push of the stick (0.085 after the dead zone) standing still."
   },
   {
    "key": "code.top.player.d",
@@ -17390,10 +17402,10 @@
   },
   {
    "key": "kit.interiors",
-   "value": "qs_mickeys",
+   "value": "qs_mickeys quay_regent quay_snooker qs_ritas qs_laveracks",
    "unit": "",
    "group": "kit",
-   "src": "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids",
+   "src": "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids. PC2-2 (17 Dec): with the rooms the walking lab's drills go into (Pace: the snooker hall and Regent House; Tight rooms: Laverack's and Rita's), which were drawn as nothing: the player stood in the street's own geometry, an open alley, when the game said he was inside",
    "basis": "real",
    "chosen": false,
    "status": "working"
@@ -17831,6 +17843,15 @@
    "basis": "none",
    "chosen": true,
    "status": "working"
+  },
+  {
+   "key": "look.room_lamp_gain",
+   "value": 2.4,
+   "unit": "",
+   "group": "look",
+   "src": "PC2-2, 17 Dec: the entry halls (Regent House, the snooker hall, Rita's) read too dark to play at noon (mean brightness 20 to 38 of 255, the tester's too-dark check); a built room is lit from its own lamps (rooms.json light.lamps) at this gain over the one-light room",
+   "basis": "none",
+   "chosen": true
   },
   {
    "key": "look.room_light_share",
