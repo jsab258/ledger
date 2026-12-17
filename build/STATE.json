@@ -885,11 +885,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 3,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 150,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 204.6,
    "need": 9,
    "builder": "fable",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -901,9 +901,9 @@
     "note": "Opened ahead of the build by the opening job (cse_018cXTcHAnThFqtPuDZzSaYx, claude-opus-5-5, 15 Dec, OPENING-BRIEF.md), calibrated on stage-1-build with stage-1-wip/B1 merged locally on both seeds; landed by the advisor. Owed runs and what is not checked here: its README and OPENING.md (lane-2026-11 production/lane/openings/B3)."
    },
    "attempt_builder": {
-    "attempt": 2,
-    "builder": "flash",
-    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.97 + one slice US$0.65 within the cap US$15"
+    "attempt": 3,
+    "builder": "opus",
+    "why": "attempt opus (after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-17T08:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))"
    },
    "last_attempt": {
     "attempt": 2,
@@ -913,6 +913,12 @@
     "failure_note": "9f3658443 on stage-1-wip/B3",
     "restore": "303744cc0",
     "recovery": "build/RECOVERY/B3.md"
+   },
+   "last_slice": {
+    "run": "hb-20261217-0904-build",
+    "at": "2026-12-17T10:02+01:00",
+    "status": "paused",
+    "checkpoint": "f26011a4b"
    }
   },
   {
@@ -4786,6 +4792,46 @@
    },
    "session_ms": "not reported",
    "note": "review 13 at 2709.0 builder minutes: C5's look by pad (P, 1990; route H refused by the harness, C5's lib reading the clock on the title), A5's talk with a reload before the consequence (R, 20261207) and B2's cab in the Driving yard by pad (P, 1990); 20 keyframes judged by this reviewer (keyframe_rubric.py: 0 problems, 9 rubric fails, 7 of them carried findings seen again); five code pieces read, all real. Two findings against B2: by pad the in-cab prompt draws the keyboard's E for Get out; the yard's cab shows no brake light when braking. First role of this session, fresh. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-0904-build",
+   "role": "build",
+   "step": "B3",
+   "start": "2026-12-17T09:04+01:00",
+   "end": "2026-12-17T10:03+01:00",
+   "minutes": 59,
+   "status": "building (paused)",
+   "checkpoint": "f26011a4b",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "attempt opus (after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-17T08:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_tokens": {
+    "total": 308891,
+    "tool_uses": 146
+   },
+   "builder_ms": 3273354,
+   "builder_tokens_split": {
+    "fresh_input": 265,
+    "cache_read": 27884827,
+    "cache_write": 306947,
+    "output": 114373
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 194,
+     "cache_read": 15713009,
+     "cache_write": 201873,
+     "output": 47382
+    },
+    "total": 15962458,
+    "messages": 101,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 3, slice 1 of B3 on Opus (subagent at maximum effort). Ready-made start and preflight ok. The builder returned paused after 55 minutes and 146 tool calls, hand-off valid: attempt 2's accepted work restored file by file; the taken parked car now driven as its own record and body with the cab left in place, Frank in its right-hand seat, Reset of all three cars (B-210, replacing B-207); the camera follows Frank on foot in the yard (B-211); the seated pose without the head through the roof (B-212). B3 O1 to O7 pass twice on seed 1990 and once on 20261207; its take-and-boot test 41 of 41 on both seeds. Owed next slice: the second run on 20261207, route P and the targeted regression (B2, B1, A4, A5, A6, C6). Read-only guard: one guarded path, build/diag/B3-attempt2-taken-car.jpg, the verifier's own failure picture committed on the branch before this slice (9f3658443), not touched by the builder, so not restored; commit guard clean. Second role of this session (the first was review 13). Model: Claude Opus 5.5; builder Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5610,7 +5656,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-17T04:13+01:00",
+   "at": "2026-12-17T08:13+01:00",
    "percent": 75
   }
  },
