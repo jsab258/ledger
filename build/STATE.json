@@ -4396,7 +4396,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
    },
    "session_ms": "not reported",
-   "note": "second role of this session, on B2's verification of attempt 3 from the in-hand entry. C5-O4 passes. C5-O6 judged by the blind judge (claude-opus-5-5), which answered again at 03:00: with a corrected standard for frame 1, the office frame fails on placeholder shapes, while the head's pixel-equal frame passes under the same standard; the fail stands as written, this verifier disagrees that it is B2's regression and leaves the call in in_hand rather than set B2 aside or green it. C5-O8's judged half not done (this session had read the builder's name). Tracker: TRACKER. Model: Claude Opus 5.5; blind judge claude-opus-5-5."
+   "note": "second role of this session, on B2's verification of attempt 3 from the in-hand entry. C5-O4 passes. C5-O6 judged by the blind judge (claude-opus-5-5), which answered again at 03:00: with a corrected standard for frame 1, the office frame fails on placeholder shapes, while the head's pixel-equal frame passes under the same standard; the fail stands as written, this verifier disagrees that it is B2's regression and leaves the call in in_hand rather than set B2 aside or green it. C5-O8's judged half not done (this session had read the builder's name). Tracker: updated, document u-202612170314. Model: Claude Opus 5.5; blind judge claude-opus-5-5."
   }
  ],
  "reviews": [
