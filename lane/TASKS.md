@@ -1,11 +1,8 @@
-# SG1 tasks, slice 1
+# SG1 tasks, slice 2 (fix round 1)
 
-1. Read canon.md, BLUEPRINT.md reading rules and BLUEPRINT-12's general rules list. Done: canon read whole; G01 to G32 read whole.
-2. Read BLUEPRINT-02 entries in digest form, whole. Done: 135 entries, 72 follow-ups, 106 system passes.
-3. Write findings for BLUEPRINT-02 into lane/SPECIAL-CASES.md and lane/special-cases.csv. Done: 16 initial findings, later re-sorted and widened.
-4. Read BLUEPRINT-01 entries, whole; write its findings. Done: 123 entries, 27 follow-ups, 19 system passes; 2 findings (Ada's window, Ron at third beating) and CS-27 generalising LH-01.
-5. Read BLUEPRINT-03 and 04, whole; write findings. Done: 48 and 33 entries; one finding (4.2.3 customs officer).
-6. Read BLUEPRINT-05 to 08. Done: 48, 28, 50, 31 entries; no rule of play by name found (presentation and technical).
-7. Read BLUEPRINT-09 and 10 and BLUEPRINT-12. Done: 26 and 13 entries; G01 to G32 with 82 follow-ups/system passes.
-8. Compile the second list, count entries read, list unread files. Done: 535 entries, 211 follow-ups, 188 system passes; 20 findings plus second list; BLUEPRINT-11, CHANGELOG and index noted as not design entries.
-9. Commit lane/ work and write lane/HANDOFF.md. Done: commits show the files; checks run: heading count 20, CSV rows 20, no em dashes, no quote over 30 words.
+1. Read BLUEPRINT-11-conflicts-and-gaps.md whole and the rest of BLUEPRINT.md; list any named exception it logs. Done: BLUEPRINT-11 1,270 lines read (408 conflicts, 755 gap lines), index 158 lines read whole; no new named exception logged; C-282, C-285, C-500, C-566, C-567 checked; BLUEPRINT-CHANGELOG scanned and noted in the read list.
+2. Re-read BLUEPRINT-01 and BLUEPRINT-03 entries that name one person, place or thing; add missed findings. Done: all 123 entries of 01 and all 48 of 03 re-read by name; no further missed named exception found beyond the 18 findings; RT2-15, 3.2.3, 3.4.3 and 3.5.2 judged story or cast data in the second list.
+3. Split the lumped lines of the second list so each rule or small group is judged on its own; fix WI-P15 duplicate and remove "pubs". Done: every blueprint entry now sits in a line of one rule or a small group with its reason; WI-P15 appears only as F12; "pubs" removed.
+4. Fix the "Where" lines to one quote of 30 words or fewer each; fold F06 and F07 into F01 and cut F16 to what is new; justify F10 and F14 or move them. Done: script shows one quote per Where, longest 28 words; F06 and F07 folded into F01; old F16 is new F14 trimmed to the long heat's own market; F08 and F12 state why they are not story facts.
+5. Review every CSV kind against the finding's own text. Done: 18 rows match 18 headings; F09, F10, F12, F15, F16 set redundant, F04, F14 set conflicts, F15 drafted text kept only for what CS-27 does not cover.
+6. Update read counts and unread list in SPECIAL-CASES.md and HANDOFF.md; rerun checks; commit. Done: checks clean (18 headings, 18 CSV rows, 0 em dashes, 0 quote over 30 words, only pound sign non-ASCII).

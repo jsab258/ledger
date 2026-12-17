@@ -1,21 +1,24 @@
 status: done
 
-What I did: swept the whole design for special cases as the brief asks.
-- Read canon.md whole; FOUNDATION.md's eight laws (A.1) and placement table (A.3); all 32 general rules of BLUEPRINT-12 with their follow-ups and system passes; every How it works entry, follow-up and system pass of BLUEPRINT-01 to 10 and 12. Counts: 535 How it works entries (123 in 01, 135 in 02, 48 in 03, 33 in 04, 48 in 05, 28 in 06, 50 in 07, 31 in 08, 26 in 09, 13 in 10), 211 follow-ups, 188 system passes.
-- Not swept: BLUEPRINT-11-conflicts-and-gaps.md (a conflict and gap register, no How it works entries), BLUEPRINT-CHANGELOG.md (a change log), BLUEPRINT.md beyond its opening (index), the other foundation notes (RANKING, TESTS, REVIEW, REANSWER). No design file failed to read.
-- Wrote 20 findings sorted by impact (5 at impact 1, 9 at 2, 6 at 3), each with where and a short quote, why it is a special case, the general law that should produce it (quoted where it exists, drafted where not), what must stay with his rulings and canon dates, and what could break. Includes the three calibration cases (2.6.8 bought men, 2.6.4 the station, 2.7.5 the haggle). Also a second list, one line each, of rules looked at that are rightly specific, and the read counts and unread files at the top of SPECIAL-CASES.md.
+What I did: fix round 1 of the SG1 sweep, acting on every point in lane/CRITIQUE.md.
+- Read BLUEPRINT-11-conflicts-and-gaps.md whole (1,270 lines: 408 settled conflicts, 755 gap lines) and the rest of BLUEPRINT.md (158 lines); scanned BLUEPRINT-CHANGELOG.md as a dated log. No new named exception is logged in them; C-282, C-285, C-500, C-566 and C-567 were checked against the findings and the second list.
+- Re-read all 123 entries of BLUEPRINT-01 and all 48 of BLUEPRINT-03 by name. No further missed named exception turned up; RT2-15 (Julie as successor), 3.2.3 (shared lines for Sheila, Alison, Ada), 3.4.3 (Pauline's landmark way) and 3.5.2 (Wayne's goods) are judged cast or story data in the second list.
+- Split every lumped second-list line into one rule or a small group of two to five rules, each with its reason; removed "pubs"; WI-P15 now appears only as F12.
+- Folded the old F06 and F07 into F01 (Ellis's price and terms, and the bought officer's case effects); trimmed the old F16 into new F14, keeping only the long heat's own market beyond F01; F08 and F12 now say why they are not story facts about one place or character.
+- Cut every "Where" line to one quote of 30 words or fewer (longest 28) and named other entries by number only.
+- Reviewed every CSV kind: 18 findings and 18 rows, sorted by impact; F09, F10, F12, F15, F16 redundant; F04, F14, F18 conflicts; F15's drafted text covers only what CS-27's pass does not.
+- Read counts in SPECIAL-CASES.md updated: 535 How it works entries, 211 follow-ups, 188 system passes, BLUEPRINT-11 whole, index whole; no design file unread.
 
-What is next: nothing for SG1. If later slices run, useful next passes: read BLUEPRINT-11 for any conflict row that is itself a named exception, and a fresh reviewer check of the 20 findings against the quoted entries.
+What is next: nothing for SG1. If a later slice runs, a fresh reviewer can check the 18 findings against their quoted entries.
 
 Files that matter:
-- lane/SPECIAL-CASES.md (findings, second list, read counts)
-- lane/special-cases.csv (20 rows: entry, title, kind, impact 1 to 3, general law's home or new)
-- lane/TASKS.md (the task list, ticked with checks)
-- Commits: 5e2eef992 (first 16 findings, BLUEPRINT-02), then the whole-sweep commit and the tick commit.
+- lane/SPECIAL-CASES.md (18 findings, split second list, read counts)
+- lane/special-cases.csv (18 rows: entry, title, kind, impact, general law's home or new)
+- lane/TASKS.md (slice 2 task list, ticked with checks)
 
 Checks run and results:
-- Heading count in SPECIAL-CASES.md against CSV rows: 20 and 20, match.
-- Script count of blueprint entries read: 535 How it works entries, 211 follow-ups, 188 system passes, matching the brief's about 535 entries.
-- Em dashes in the two deliverables: 0 in each; non-ASCII only the pound sign.
-- No quoted "where" phrase over 30 words (short quotes used with ellipses).
+- Headings in SPECIAL-CASES.md: 18; CSV data rows: 18; match.
+- Em dashes and en dashes in both deliverables: 0; non-ASCII only the pound sign.
+- One quoted phrase per Where line, word counts 8 to 28, none over 30.
+- "pubs" absent; WI-P15 appears only in F12, not in the second list.
 - No code tests exist for this job; deliverables are documents.
