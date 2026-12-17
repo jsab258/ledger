@@ -4686,7 +4686,8 @@
     "source": "/root/.claude/projects/-home-user-ledger/df939716-109f-55c1-8efe-de6ef35b64ea.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 2, slice 1 of B3 on Flash, after the verifier's check 7 failure (1.2.10 and GV-01 with no code home). Ready-made start and preflight ok. The builder exited 0 after 38 minutes and 177 turns with HANDOFF.json valid, status ready to verify: src/takecar.js (1.2.10: parked cars got into by the door on the timed move, a locked one forced in about 6 s and heard) and src/boot.js (GV-01: the cab's boot as an act, its box kept in the save, B-209 an optional field without a bump); its own test/builder/b3_take_boot.mjs 33 of 33 on both seeds; B3 O1 to O7 on seed 1990 and B2 O1 on both seeds by its report. Read-only and commit guards clean. Second role of this session (the first was B3's verification, attempt 1 failed). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash."
+   "note": "attempt 2, slice 1 of B3 on Flash, after the verifier's check 7 failure (1.2.10 and GV-01 with no code home). Ready-made start and preflight ok. The builder exited 0 after 38 minutes and 177 turns with HANDOFF.json valid, status ready to verify: src/takecar.js (1.2.10: parked cars got into by the door on the timed move, a locked one forced in about 6 s and heard) and src/boot.js (GV-01: the cab's boot as an act, its box kept in the save, B-209 an optional field without a bump); its own test/builder/b3_take_boot.mjs 33 of 33 on both seeds; B3 O1 to O7 on seed 1990 and B2 O1 on both seeds by its report. Read-only and commit guards clean. Second role of this session (the first was B3's verification, attempt 1 failed). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash.",
+   "tracker": "updated: document u-202612170742 (61 steps, 11 done)"
   }
  ],
  "reviews": [
