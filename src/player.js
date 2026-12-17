@@ -79,6 +79,7 @@ const N_DX_60 = num('code.top.player.dx_60');
 const N_DY_50 = num('code.top.player.dy_50');
 const N_DY_60 = num('code.top.player.dy_60');
 const N_EXP_ARG_0 = num('code.top.player.exp_arg_0');
+const N_RECENTRE_PER_SECOND = num('code.top.player.recentre_per_second'), N_RECENTRE_DONE = num('code.top.player.recentre_done_radians'), N_RECENTRE_MOST = num('code.top.player.recentre_most_radians_per_second');
 const N_FX = num('code.top.player.fx');
 const N_FZ = num('code.top.player.fz');
 const N_HEAVY_WHEN_HELD_REAL_MILLISECONDS = num('code.top.player.heavy_when_held_real_milliseconds');
@@ -279,6 +280,7 @@ export function initPlayer(cv, cameraObj) {
   addEventListener('mousemove', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
     if (locked || mbtn >= 0) {
+      cam.recentre = false;
       cam.yaw += e.movementX * N_MOVEMENT_X * G.settings.sens; // A4: map frame, yaw grows to the right
       cam.pitch = clamp(
         cam.pitch + e.movementY * N_MOVEMENT_Y * G.settings.sens * (G.settings.invertY ? -1 : 1),
@@ -313,10 +315,11 @@ export function onKey(code) {
   if (code === 'Tab' && !G.paused && !ui.modal && openPick()) return;
   if (ui.hooks.labKey && ui.hooks.labKey(code)) return;
   if (code === 'KeyH') {
-    cam.yaw = G.tom.ang;
+    // PC2 fix 10: the re-centre swings the camera round behind him (stepCamera), never a cut: a cut moved the camera
+    // metres in one step
+    cam.recentre = true;
     cam.idle = 0;
     cam.yawV = 0;
-    snapCam();
     return;
   }
   if (code === 'Escape' || code === 'KeyP') {
@@ -875,6 +878,7 @@ export function stepPlayer(dt) {
   G.fast = waiting ? TOMS.waitingTimeRunsTimes : 1;
   // round 6: the pad's right stick looks about, as the mouse does
   if (pad.cx || pad.cy) {
+    cam.recentre = false;
     cam.yaw += pad.cx * PADS.lookRadiansPerSecond * dt;
     cam.pitch = clamp(
       cam.pitch + pad.cy * PADS.pitchRadiansPerSecond * dt * (G.settings.invertY ? -1 : 1),
@@ -1072,6 +1076,15 @@ export function stepCamera(dt) {
     room = t.space !== 'street' ? ROOMS[t.space] : null,
     mapRoom = t.space !== 'street' && roomExists(t.space) ? t.space : null;
   cam.idle += dt;
+  if (cam.recentre) {
+    // PC2 fix 10: the re-centre's swing, a quick ease onto his heading (it follows him if he turns meanwhile)
+    const e = angDiff(cam.yaw, t.ang);
+    if (Math.abs(e) <= N_RECENTRE_DONE || t.inCar) {
+      if (!t.inCar) cam.yaw = t.ang;
+      cam.recentre = false;
+    } else cam.yaw += Math.sign(e) * Math.min(Math.abs(e) * Math.min(1, dt * N_RECENTRE_PER_SECOND), dt * N_RECENTRE_MOST);
+    cam.idle = 0;
+  }
   if (t.inCar && keys.KeyB) {
     cam.yaw = drivenCar().ang + Math.PI; // the one-shot: B held at the wheel looks back through the rear window (A24)
     cam.idle = 0;
