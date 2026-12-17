@@ -1,7 +1,7 @@
 {
  "id": "SG1",
- "slices": 2,
- "status": "continue",
+ "slices": 3,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261217-1142",
@@ -36,7 +36,7 @@
    "note": ""
   }
  ],
- "minutes": 7.8,
- "dollars": 0.1682,
+ "minutes": 16.6,
+ "dollars": 0.2768,
  "fix_rounds": 2
 }
