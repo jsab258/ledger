@@ -812,6 +812,24 @@ def prepare_critique(repo, job, d):
 # ---------------------------------------------------------------- begin
 
 def begin(a):
+    """begin, releasing the lock if anything fails after this run claimed it (advisor, 17 Dec 2026: the 12:16 round
+    failed in a job's sparse checkout after its claim, the lock stayed 'running' and the 12:41 round was lost)."""
+    try:
+        return _begin(a)
+    except BaseException:
+        try:
+            repo = a.repo
+            sha, lock, spend = lock_read(repo)
+            if lock.get("run") == a.run and lock.get("state") == "running":
+                lock_write(repo, sha, dict(lock, state="stopped", ended=iso(now_z(None)), why="begin failed"), spend,
+                           "Flash lane: %s begin failed, lock released" % a.run)
+                say("stop: begin failed after the claim; the lock is released")
+        except Exception as e:
+            say("stop: begin failed and the lock could not be released: %s" % str(e)[:200])
+        raise
+
+
+def _begin(a):
     t = now_z(os.environ.get("LANE_NOW"))
     q = load_queue(a.queue)
     repo = a.repo
