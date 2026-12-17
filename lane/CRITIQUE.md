@@ -1,47 +1,41 @@
-# Claude's check 1 of your done hand-off (fix round 1 of 2)
+# Claude's check 2 of your done hand-off (fix round 2 of 2)
 
 Your job is open again: fix every MUST point below, commit, and hand off done again. A NOTE is yours to judge.
 
-1. MUST: HANDOFF.md, "Checks I ran", says the build id `dbcf9c758fbb` "is marked in TIMELINE.md as the published artifact build". No such mark or id appears in lane/TIMELINE.md; the Phase 10 labs-page line gives only the artifact URL. Fix: add the one-line note to TIMELINE.md Phase 10, or delete the claim from the hand-off.
+1. MUST: `lane/WASTE.md` item 2 ("at least 1,353 commits; 30 days of October and November work") is not a measured size, and the order of items 1 to 4 rests on it.
+   - 1,353 is the whole main-line count for October. It includes the 619 commits of item 4 (the cloud week) and most of the 827 process commits of item 3.
+   - It also takes in "much of November's 1,227", which is mostly design-blueprint work, not paused Unreal work.
+   - The item itself says the work is "not formally thrown away" and that reuse is an estimate.
+   - Fix: count commits that touched the Unreal and Kiln paths up to 20 November (`git log -- <paths>`) and use that number. If no path count is run, mark item 2 "size not known in commits" and move it into the days-ordered group. Either way, state that items 1 to 4 overlap.
 
-2. MUST: lane/WASTE.md is not "biggest first", which JOB-BRIEF.md asks for. The file's own figures contradict the order.
-   - Item 3 (Flash tries: about 5 days and US$17.81) ranks above item 7 (827 of 1,069 commits touching process files) and above item 12 (the paused Unreal work, with 1,353 October commits).
-   - Item 12 is ranked 12th although the commit counts it cites are among the largest in the file.
-   - Fix: pick one stated measure (commits, days or allowance share), say which at the top, and reorder. Where no size is known, say so.
+2. NOTE: `lane/WASTE.md` mixes two measures that cannot be compared.
+   - Items 1 to 4 are ordered by commits. Items 5 to 21 are ordered by calendar span.
+   - Several of those spans are durations of a gap, not work thrown away: item 6 (46 days of no fun measure), item 9 (21 days of a red check) and item 5 (47 days of licence exposure).
+   - Add a line at the top saying the spans are not sizes of wasted work, or label them "span" in each head.
 
-3. MUST: lane/HIS-ROLE.md, "Things he caught that the AI missed", lists three entries that are not his catches.
-   - 7 Sep: a request of his own was withdrawn.
-   - 24 Sep: the outside audit found the fault, and the timeline calls it his order.
-   - 16 Dec: the Saltline page read was an AI failure, and the bullet itself says his words came after it was found.
-   - Fix: remove these three bullets, or move them to a separate "audits he ordered" or "AI failures" line.
+3. NOTE: `lane/TIMELINE.md` Phase 1 and `lane/WASTE.md` item 1 give 2,430 commits, including the 2 commits of 31 August.
+   - Phase 2 counts those same 2 commits in its 96, while the phase-sum line uses 2,428.
+   - The table row "July (from 24th) 602" includes the 9 July pre-LEDGER commit. The total only adds up that way, yet Phase 1 says that commit is not part of LEDGER.
+   - Fix: use 2,428 (601 in July from the 24th, 1,827 to 30 August) in both files.
 
-4. MUST: lane/TIMELINE.md, Phase 3 "Size", says "1,990 commits ... 1,739 in September, the rest in October's first week". That does not add up.
-   - The 1,739 September commits include 94 on 1 September, which belong to Phase 2.
-   - 1,739 + 251 ≠ the 345 first-week October commits that the 1,990 implies.
-   - Fix: write "1,645 on 2 to 30 September and 345 on 1 to 7 October", or recompute from the script.
+4. NOTE: `lane/TIMELINE.md` Phase 4 Outcome and `lane/WASTE.md` item 4 say "no main-line commits 16-20 October". The table's own note records one commit on 18 October (`ee08a85f5`). Write "16, 17, 19 and 20 October".
 
-5. NOTE: The hand-off says 33 hashes were checked with `git cat-file`, but the four files cite roughly 65 distinct hashes. Run the check over all of them, or state that only 33 were checked.
+5. NOTE: `lane/HIS-ROLE.md`, "Things he caught that the AI missed", still holds two entries that are reactions, not catches.
+   - 16 Dec 08:33-08:34 ("this can not ever happen again") and 16 Dec 22:34 ("I was hoping for a lot more progress") are his words after events, not faults he found.
+   - The hand-off says the list "keeps only his catches". Move the two entries to "What he had to do by hand" (his words that set the week) or drop them.
 
-6. NOTE: The "Files read" lists omit sources the text cites.
-   - CLAUDE.md is quoted in HIS-ROLE rulings 7 and 11 and in LESSONS-RAW A ("Research method", "Two tries means two", "One home per fact"), but it is in no read-list.
-   - The brief's `legacy/` is never listed, only mentioned in passing.
-   - Add both to the lists, or mark them as second-hand.
+6. NOTE: `lane/HIS-ROLE.md`, "The thirty-three points he had to raise himself", is headed as his own raising. The paragraph beneath says points 27 and 33 came from the advisor and then lists all 33. Retitle it "Thirty-three points in the audit (31 from him, 2 from the advisor)".
 
-7. NOTE: lane/HIS-ROLE.md, the 33-points paragraph, reads "Two (27 and 33) came from him or his advisor; the rest from him". That is self-contradictory. Say which two came from the advisor.
+7. NOTE: `lane/HIS-ROLE.md`, "Decisions and rulings: counts by month", gives nothing for July, August or 1 to 23 September. The brief asks for a count by month, and the gap is only stated at the foot. Add a one-line "not counted: July to 23 September" under the counts, or grep the earlier archive for those months.
 
-8. NOTE: Several WASTE claims are asserted without a source.
-   - Item 5: "Roughly 20 of the 115 'set aside' commits".
-   - Item 12: Unreal work "has not been used in the browser prototype since".
-   - Item 2: the reason for his 15 October stop is "not in the files read", yet the archive DECISIONS entry for 15 October is greppable. Grep it and cite it, or mark these as estimates.
+The worker's other three fixes from the earlier round hold in the diff.
+- The build-id claim is now in `lane/TIMELINE.md`, Phase 10.
+- The Phase 3 count now adds up: 1,645 plus 345 equals 1,990, over 36 days.
+- The three non-catches have moved to a separate section.
 
-9. NOTE: Smaller faults in layout and coverage.
-   - WASTE.md items 20 and 21 have no blank line between them.
-   - TIMELINE.md Phase 5 is headed "to 8 November" but its Dates line says "to 9 November".
-   - TIMELINE.md Phase 7 is headed "to 22 November" but its Dates line says "to 21 November".
-   - TIMELINE.md Phase 10 Dates carries the "No commits 2-5 December" note, which belongs to Phase 8.
-   - The brief asked for "every branch's" DECISIONS.md. Only the lane copy and the archive were sampled, plus 25 lines of build/DECISIONS.md. The files' own "could not read" lists say so; keep that gap visible to the advisor.
+The earlier MUST 2 (biggest first) is only partly mended, because of finding 1.
 
-VERDICT: PARTLY: the four files are usable raw material, but the false hand-off claim, the unsorted waste list, the misattributed catches and the wrong Phase 3 count must be fixed before the advisor builds on them.
+VERDICT: PARTLY: the four files are usable raw material, but the top-ranked waste item rests on an overlapping, unsupported commit count, and a fix round needs to correct it before the advisor builds on the ordering.
 
 (Reviewed by claude-sonnet-5-5 through the Claude API.)
 
