@@ -4422,6 +4422,31 @@
    },
    "session_ms": "not reported",
    "note": "third role of this session, short: traced the C5-O6 office fail to the code (the radio set and the anglepoise lamp drawn as plain boxes since A4a, the same on the head), recorded in in_hand as a candidate finding against A4a rather than B2's failure; nothing judged, nothing run. C5-O8's judged half still left for a verifier that has not read the builder's name. Tracker: updated, document u-202612170315. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-0316-verify",
+   "role": "verify",
+   "step": "B2",
+   "start": "2026-12-17T03:16+01:00",
+   "end": "2026-12-17T03:30+01:00",
+   "minutes": 14,
+   "status": "in hand",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 214,
+     "cache_read": 13833105,
+     "cache_write": 155393,
+     "output": 46685
+    },
+    "total": 14035397,
+    "messages": 112,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "fourth role of this session: C5-O8's machine half run alone on B2 and passes; its judged half and the C5-O6 call stay in in_hand. Ends here: the next hourly start is under 15 minutes away. Tracker: TRACKER. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5110,8 +5135,8 @@
  "in_hand": {
   "step": "B2",
   "check": "verification of attempt 3 (status ready)",
-  "by": "hb-20261217-0314-verify",
-  "at": "2026-12-17T03:15+01:00",
+  "by": "hb-20261217-0316-verify",
+  "at": "2026-12-17T03:30+01:00",
   "commits": {
    "wip": "174dd7c40",
    "build": "373b69186",
@@ -5135,11 +5160,12 @@
    "4_regression_rest": "on build dbcf9c758fbb (stage-1-wip/B2 174dd7c40 brought up to date with stage-1-build fe8310752; only build/ came in), no replay on lane-2026-11: A1-O2 (tick budget) re-run alone, nothing else running: pass. A6 O1 to O5 pass, both seeds. B1 O1 to O6 pass, both seeds (O2 by keys and by route P pad). A5 O1 to O4 pass. A4 O1 to O4 pass (O2 S01 from New game to Mickey's door). C5b machine oracles O1, O4, O5, O6 pass; O3 (the cars) passes with C5B_VERDICTS set to test/oracles/C5b/verdicts-2026-12-15/c5b-verdicts.json, whose car passes are keyed by model hash and every car on the street has the same hash (dunmere_tarn-042222fb and the rest). C5: O3 passes on both seeds; O4 (no black frame over the S01 walk) was still running at the session's end, unfinished, owed a run. Run three at a time (A6, B1, A5), then A4, C5b and C5.",
    "4_c5_o4": "C5-O4 (no black frame over the S01 walk) passes on both seeds, on build dbcf9c758fbb, run alone.",
    "4_c5_o6": "C5-O6 machine half passes (both seeds, every stand). Judged half by the blind judge (claude-opus-5-5), records in build/diag/B2/in-hand/c5-o6/: first record (C5_VERDICTS-wrong-standard.json) failed frame 1 on both seeds for action_matches_state, because this verifier's standard called frame 1 the fixed view from the quay road; on B2, on a re-run of B2 and on the head (build 7c8d34a92e7c) frame 1 is the game's own camera behind Frank on the landing every time (the harness's first fixed view does not take; the same lag B-198 notes), so the standard was wrong, not the game. Second record (C5_VERDICTS.json, standard c5-o6-standard2.txt naming frame 1 as it is): frame 1 passes; frame 5 (inside Mickey's office) fails scene_readable on both seeds: 'the foreground green prism and flat black box with white ovals are untextured placeholder shapes'. The same standard on the head's own set (C5_VERDICTS-head.json): 0 fails. B2's office frame is pixel-equal to the head's (mean difference 0.00, max 24 and 12 of 255 on the two seeds; b2-1990-05-office.jpg). So one picture, identical on B2 and the head, judged once fail and once pass. The fail verdict stands as written; this verifier disagrees that it can be B2's regression (the picture is the head's), and did not judge again to get a pass.",
-   "4_c5_o6_shapes": "What the two shapes are, from the code on the head (no picture judged): src/render/maptown.js furnish() draws every room object of data/rooms.json as a plain bevelled box by LOOKS kind; in Mickey's office the 'black box with white ovals' is the radio set (radio, 0.24 m box with a painted face: grille bars and four dials) on the dispatcher's desk, and the 'green prism' is the anglepoise lamp (lamp: a 0.15 by 0.15 by 0.45 m box in #3f4a44). They came in with A4a (checkpoints 8bf8fb6ce and a81e1200b, 9 Dec) and are the same on the head; B2 does not touch them. A4a-O3 and C5-O6 passed them before (A4a's and C5's judged records, and the head's set this morning). So the judge's fail names a real stand-in on the head, not anything B2 made: by 4.5 it reads as a candidate finding against A4a (the office's foreground furniture as stand-in boxes), not a failure of B2."
+   "4_c5_o6_shapes": "What the two shapes are, from the code on the head (no picture judged): src/render/maptown.js furnish() draws every room object of data/rooms.json as a plain bevelled box by LOOKS kind; in Mickey's office the 'black box with white ovals' is the radio set (radio, 0.24 m box with a painted face: grille bars and four dials) on the dispatcher's desk, and the 'green prism' is the anglepoise lamp (lamp: a 0.15 by 0.15 by 0.45 m box in #3f4a44). They came in with A4a (checkpoints 8bf8fb6ce and a81e1200b, 9 Dec) and are the same on the head; B2 does not touch them. A4a-O3 and C5-O6 passed them before (A4a's and C5's judged records, and the head's set this morning). So the judge's fail names a real stand-in on the head, not anything B2 made: by 4.5 it reads as a candidate finding against A4a (the office's foreground furniture as stand-in boxes), not a failure of B2.",
+   "4_c5_o8_machine": "C5-O8's machine half passes on build dbcf9c758fbb, run alone: 40 frames with cues (20 a seed), each through the three simulations, none flat or near black; the only miss is the owed reviewer record (C5_AX11_VERDICTS). The frames are not kept in the repository; the judging verifier captures them again with C5 --only O8."
   },
   "left": [
    "Decide C5-O6 for B2's check 4: the office frame's judged fail names the radio set and the anglepoise lamp drawn as plain boxes since A4a (see done 4_c5_o6_shapes); the picture is pixel-equal to the head's. This verifier's view: not B2's failure; if the verifier agrees the boxes are stand-ins, a finding against A4a (an oracle that reproduces it, red on the head, 'A4a finding N tests red'), and B2's check 4 counts C5-O6 as showing on the head. Not decided in this session.",
-   "C5-O8's judged half (AX-11, 40 frames through three simulations, a fresh reviewer's record): this session had read commit subjects naming the builder, so it did not judge; the next verifier, reading nothing that names the builder first, captures with C5 --only O8 and judges",
+   "C5-O8's judged half only (AX-11, a fresh reviewer's record for the 40 frames through three simulations; the machine half passes): by a verifier that has not read the builder's name, capturing with C5 --only O8",
    "C5b-O2 (judged against Saltline) and C5b-O7 (C5 and A1 still pass) if the verifier counts them in check 4: O7 needs C5's verdict records",
    "Then green: merge, pin saves, freeze test/drivers/lab-driving/, codebase map, COVERAGE-1.csv, STATE.json, delete build/diag/B2/ (with in-hand/)",
    "Optional oracle mends for a later verifier: B2-O5's LOOK_VIEWS labels turned left for right (B-198); C5-O6's first stand captured before the fixed view takes (frame 1 equals the end frame on B2 and the head)"
