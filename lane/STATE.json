@@ -1,0 +1,16 @@
+{
+ "id": "RT1-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261217-1405",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the four files are usable raw material, but the top-ranked waste item rests on an overlapping, unsupported commit count, and a fix round needs to correct it before the advisor builds on the ordering"
+ }
+}
