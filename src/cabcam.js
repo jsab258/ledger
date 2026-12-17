@@ -72,7 +72,17 @@ export function cabCamStep(dt, veh, camera, look) {
     LOOK.yaw = look.yaw;
     LOOK.pitch = look.pitch;
     if (dYaw !== 0 || dPitch !== 0) {
+      const was = CAB_CAM.free;
       CAB_CAM.free = wrap(CAB_CAM.free + dYaw); // all the way round: the free look is an angle, kept in -pi..pi
+      // B2f (1.2.2): the hand's own turn moves the camera at once, round the car by the same angle; the arm's lag is
+      // for the car's moves (it trails a turn), so a mouse flick no longer waits on it. The step below still pulls
+      // the arm in front of anything solid before the picture is drawn.
+      const d = wrap(CAB_CAM.free - was);
+      if (d !== 0) {
+        const ox = CAB_CAM.px - veh.pos[0], oz = CAB_CAM.pz - veh.pos[2], cs = Math.cos(d), sn = Math.sin(d);
+        CAB_CAM.px = veh.pos[0] + ox * cs + oz * sn;
+        CAB_CAM.pz = veh.pos[2] + oz * cs - ox * sn;
+      }
       CAB_CAM.freeP = Math.min(0.5, Math.max(-0.35, CAB_CAM.freeP + dPitch));
       CAB_CAM.idle = 0; // the study's hold before it swings back behind the car starts again
     }

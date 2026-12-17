@@ -383,6 +383,13 @@ let carMove = null; // { kind: 'in' | 'out', steps }
 export function resetCarMove() {
   carMove = null;
 }
+// B2f (6.11.1): while he gets out the cab is held by his own feet, never set: the footbrake against its roll while it
+// is faster than he can leave it, then the handbrake (a footbrake held at a stand puts the automatic into reverse)
+function carLeaving() {
+  if (!carMove || carMove.kind !== 'out') return null;
+  const v = drivenCar().v;
+  return Math.abs(v) > TOMS.cabLeftBelowMetresPerSecond ? { kx: 0, x: 0, y: -Math.sign(v), hb: false } : { kx: 0, x: 0, y: 0, hb: true };
+}
 function stepCarMove() {
   if (!carMove) return;
   carMove.steps += 1;
@@ -401,7 +408,8 @@ function stepCarMove() {
       cam.idle = N_IDLE_9;
       feel.early = null;
     }
-  } else if (carMove.steps >= G_.exit_steps) {
+  } else if (carMove.steps >= G_.exit_steps && Math.abs(drivenCar().v) <= TOMS.cabLeftBelowMetresPerSecond) {
+    // B2f (6.11.1): he steps out once the cab is slow enough to leave (carLeaving holds it meanwhile)
     carMove = null;
     const [x, z] = exitPoint();
     t.inCar = false;
@@ -420,7 +428,8 @@ function carKey(again) {
     if (!again) feel.early = { k: 'F', t: TOMS.earlyPressCountsRealSeconds }; // round 6: a press a moment early still counts
   };
   if (t.inCar) {
-    if (Math.abs(c.v) > TOMS.cabLeftBelowMetresPerSecond) return early();
+    // B2f (6.11.1; PC2 item 5): pressed while the cab still rolls, the press is never lost: his foot goes on the
+    // brake (carLeaving) and he gets out once it is slow enough to leave, as a player expects of a get-out button
     carMove = { kind: 'out', steps: 0 };
     feel.early = null;
     if (G.hooks.sfx) G.hooks.sfx('cardoor');
@@ -889,12 +898,15 @@ export function stepPlayer(dt) {
   }
   if (t.inCar) {
     // round 6: steering from keys (kx) is eased in the cab; a stick is used as it is. The pad's triggers drive.
-    stepCar(dt, {
-      kx,
-      x: clamp(ax, -1, 1),
-      y: clamp(my + pad.gas - pad.brake, -1, 1),
-      hb: !!keys.Space || pad.hb,
-    });
+    stepCar(
+      dt,
+      carLeaving() || {
+        kx,
+        x: clamp(ax, -1, 1),
+        y: clamp(my + pad.gas - pad.brake, -1, 1),
+        hb: !!keys.Space || pad.hb,
+      },
+    );
     t.run = false;
     feel.stride = 0;
     feel.stuck = 0;
