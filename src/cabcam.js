@@ -1,12 +1,49 @@
 // Builds: 1.2.2 car camera (B2). The cab's camera is the driving study's chase camera (src/qr/camera.js), the study's
 // tuning from src/qr/params.js, made by the game's own code: no second chase camera. It works in the map frame
 // (x east, z north, y up); the shim turns its pose into the scene-local place the game's camera stands in.
+//
+// PC2 fixes 4 and 6 (17 Dec): the study's camera already has a free look round the car that eases back behind it
+// after a pause, and an arm that shortens in front of anything solid; the game handed it neither. Its world is now
+// the yard's own: the drawn ground (qr/world.js) for its height, and the map's buildings and tall street things
+// (game/mapwalk.js cameraBlocked, the same walls the on-foot camera keeps out of) for its arm. The look: the right
+// stick and the mouse already turn the game's own look (player.js cam.yaw and cam.pitch, the same rates as on foot);
+// what they turned since the last step swings the chase camera's free look by the same angle, so the camera goes all
+// the way round the car and up and down, and the study's own hold and ease bring it back behind the car.
 import { ChaseCam } from './qr/camera.js';
 import { defaultParams } from './qr/params.js';
 import { OLD } from './render/core.js';
+import { drawnGroundAt } from './qr/world.js';
+import { cameraBlocked } from './game/mapwalk.js';
 
-const open = { base: () => 0, ground: () => 0, blocked: () => -1, over: () => 0, push: (x, z, out) => { out[0] = x; out[1] = z; return out; } };
-export const CAB_CAM = new ChaseCam(defaultParams(), open);
+const MARGIN = 0.35; // metres the camera keeps from a wall or post
+const SAMPLE = 0.12; // metres between the arm's tests
+const gy = (x, z) => {
+  const g = drawnGroundAt(x, z, Infinity);
+  return g === null ? 0 : g;
+};
+const yard = {
+  base: gy,
+  ground: gy,
+  // how far along the line from a to b something solid starts, 0..1, or -1 when the line is clear
+  blocked(ax, az, bx, bz) {
+    const len = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.ceil(len / SAMPLE));
+    for (let i = 1; i <= n; i++) {
+      const t = i / n;
+      if (cameraBlocked(ax + (bx - ax) * t, az + (bz - az) * t, MARGIN)) return Math.max(0, (i - 1) / n);
+    }
+    return -1;
+  },
+  over: () => 0,
+  push: (x, z, out) => {
+    out[0] = x;
+    out[1] = z;
+    return out;
+  },
+};
+export const CAB_CAM = new ChaseCam(defaultParams(), yard);
+const LOOK = { yaw: null, pitch: null };
+const TAU = Math.PI * 2;
+const wrap = (a) => a - TAU * Math.floor((a + Math.PI) / TAU);
 
 function shim(cam) {
   return {
@@ -20,13 +57,26 @@ function shim(cam) {
     updateProjectionMatrix() { cam.updateProjectionMatrix(); },
   };
 }
-export function cabCamReset(veh, camera) {
+// look: the game's own look (player.js cam), read for what the stick and mouse turned
+export function cabCamReset(veh, camera, look) {
   CAB_CAM.mode = 0;
   CAB_CAM.footK = 0;
   CAB_CAM.reset(veh);
+  LOOK.yaw = look ? look.yaw : null;
+  LOOK.pitch = look ? look.pitch : null;
   CAB_CAM.apply(shim(camera), 1, 0, [veh.pos[0], 0, veh.pos[2]], veh);
 }
-export function cabCamStep(dt, veh, camera) {
+export function cabCamStep(dt, veh, camera, look) {
+  if (look) {
+    const dYaw = LOOK.yaw == null ? 0 : wrap(look.yaw - LOOK.yaw), dPitch = LOOK.pitch == null ? 0 : look.pitch - LOOK.pitch;
+    LOOK.yaw = look.yaw;
+    LOOK.pitch = look.pitch;
+    if (dYaw !== 0 || dPitch !== 0) {
+      CAB_CAM.free = wrap(CAB_CAM.free + dYaw); // all the way round: the free look is an angle, kept in -pi..pi
+      CAB_CAM.freeP = Math.min(0.5, Math.max(-0.35, CAB_CAM.freeP + dPitch));
+      CAB_CAM.idle = 0; // the study's hold before it swings back behind the car starts again
+    }
+  }
   CAB_CAM.step(dt, veh, false, 0, 0);
   CAB_CAM.apply(shim(camera), 1, dt, [veh.pos[0], 0, veh.pos[2]], veh);
 }

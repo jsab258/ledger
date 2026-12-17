@@ -223,12 +223,12 @@
     "x": 30.0,
     "y": 5.3,
     "ang": 1.5708,
-    "hour": 4,
+    "hour": 12,
     "wet": 0,
     "kind": "dry",
     "pitch": 0.24,
     "dist": 5.4,
-    "src": "builder's first value: The Quay's north pavement, facing east, 04:00, dry"
+    "src": "builder's first value: The Quay's north pavement, facing east, dry; PC2 fix 8 (17 Dec): at 12:00, not 04:00, so the drill is played in daylight (the labs are outside the story; at 04:00 the picture was 1 to 6 of 255 bright)"
    },
    "wet_zones": [
     {
@@ -292,15 +292,15 @@
    "name": "Turns",
    "src": "6.11.2 Turns: by stick and by mouse; 1.1.1",
    "start": {
-    "x": 75.0,
+    "x": 82.0,
     "y": 5.2,
     "ang": 1.5708,
-    "hour": 4,
+    "hour": 12,
     "wet": 0,
     "kind": "dry",
     "pitch": 0.24,
     "dist": 5.4,
-    "src": "builder's first value: The Quay pavement, facing east"
+    "src": "builder's first value: The Quay pavement, facing east; PC2 fix 9 (17 Dec): 7 m east of the lamp column at x 75 (the start stood 2.5 cm from its centre, inside it) and 7 m on, so the camera's arm behind him is clear of it too; PC2 fix 8: at 12:00"
    },
    "goals": [
     {
@@ -337,12 +337,12 @@
     "x": 124.3,
     "y": 13.9,
     "ang": 1.5708,
-    "hour": 4,
+    "hour": 12,
     "wet": 0,
     "kind": "dry",
     "pitch": 0.24,
     "dist": 5.4,
-    "src": "builder's first value: Quay Street pavement at d_qs_3, facing the door"
+    "src": "builder's first value: Quay Street pavement at d_qs_3, facing the door; PC2 fix 8 (17 Dec): at 12:00, in daylight"
    },
    "goals": [
     {
@@ -433,12 +433,12 @@
     "x": 85.0,
     "y": 5.2,
     "ang": 1.5708,
-    "hour": 4,
+    "hour": 12,
     "wet": 0,
     "kind": "dry",
     "pitch": 0.24,
     "dist": 5.4,
-    "src": "builder's first value: The Quay pavement, facing east"
+    "src": "builder's first value: The Quay pavement, facing east; PC2 fix 8 (17 Dec): at 12:00, in daylight"
    },
    "goals": [
     {
@@ -544,9 +544,9 @@
    "src": "builder's first values (B-192): the Driving yard's open hardstanding, level at the street's own height (0.01 m) on the map's empty land north-west of the Hook; 95 m by 96 m so the cab's 80 m ahead and 40 m each side is clear; under is where the drawn land is eased beneath it, blend_m the distance over which the land returns to its own height"
   },
   "reset": {
-   "key": "KeyR",
-   "pad": "PadX",
-   "src": "6.11.1 Reset is one press on the pad and one key; builder's first value for the driving yard: R on the keys, Cross/Square pad X (PadX is free at the wheel and on foot, where PadY is get out by verb:getin)"
+   "key": "F4",
+   "pad": "PadRB",
+   "src": "6.11.1 Reset is one press on the pad and one key. PC2 fix 5 (17 Dec): moved to a button and a key no act of the verb book uses at the wheel or on foot (data/verbs.json controls: pad X is on foot's strike and R is the car's 'Pauline repeats the way' and in-hand's reload; RB and F4 are bound to nothing in either), so Reset never takes a press meant for another act; Triangle (pad Y) and F get out by verb:getin"
   },
   "grip_per_wetness": 0.31,
   "grip_src": "6.11.3; data/light-weather.json weather.wet_road.rule: grip = 1 - 0.31 * wetness",
