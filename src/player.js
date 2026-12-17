@@ -11,6 +11,8 @@ import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show 
 import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
+import { takeCarPrompts } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
+import { bootPrompts, bootAtBoot } from './boot.js'; // B3: GV-01, the cab's boot
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
 import { startTalk } from './talk.js';
@@ -617,7 +619,10 @@ export function buildPrompts() {
       if (hyp(t.x, t.z, d.x, d.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
         out.push({ k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
     }
-    if (nearCar(TOMS.cabWithinMetres)) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
+    if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
+    // B3 (1.2.10; GV-01): the driving yard's parked cars and the cab's boot come first on the use key (takecar.js, boot.js)
+    const yp = [...takeCarPrompts(), ...bootPrompts()];
+    if (yp.length) out.unshift(...yp);
     for (const p of PROPS)
       if (p.hand && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && t.weapon !== p.hand) {
         out.push({

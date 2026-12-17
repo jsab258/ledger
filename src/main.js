@@ -117,6 +117,8 @@ import {
   restoreDriveCab,
   stepChase,
 } from './drive.js';
+import { initYardTake, stepTakeCar } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
+import { initYardBoot, stepBoot } from './boot.js'; // B3: GV-01, the cab's boot
 import * as QR from './qr/cab.js';
 import { cabCamReset, cabCamStep } from './cabcam.js';
 import { step as fightStep, F, block as fightBlock } from './fight.js';
@@ -1241,6 +1243,8 @@ function placeDriveStart(drill) {
   lab = newDriveRun(drill);
   lab.drive = true;
   G.lab = lab;
+  initYardTake(); // 1.2.10: the yard's parked cars, fresh at every start and Reset
+  initYardBoot(); // GV-01: the boot shut and empty, the box on the ground
   driveLabStart(c);
   cabCamReset(QR.CAB.veh, camera);
   setPaused(false, 'a lab drill');
@@ -1996,6 +2000,8 @@ function logic(dt) {
       if (lab.drive) {
         stepDriveRun(lab, { tom: G.tom, car: G.car, hb: !!keys.Space || !!pad.hb }, dt);
         stepChase(dt);
+        stepTakeCar(!!keys.KeyE); // 1.2.10: the parked car's timed entry and held-E force
+        stepBoot(); // GV-01: the boot's timed opening and shutting
       } else labStep(lab, G.tom, cam, dt, G.weather.wet);
       labDraw();
     } else dialogTick(dt);

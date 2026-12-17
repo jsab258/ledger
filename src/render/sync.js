@@ -377,6 +377,37 @@ export function syncActors(dt, camera) {
       }
     } else if (S.yardChase) S.yardChase.g.visible = false;
   }
+  // B3 (1.2.10; GV-01): the yard's parked cars (G.lab.yardCars) and the box behind the cab (G.lab.yardBox)
+  if (labDrive && G.lab) {
+    if (G.lab.yardCars) {
+      if (!S.yardCars) S.yardCars = {};
+      for (const pc of G.lab.yardCars) {
+        let m = S.yardCars[pc.id];
+        if (!m) {
+          m = buildCar(pc.model || 'saloon', pc.colour || '#6a6f66', {});
+          if (mapTown.root) { mapTown.root.add(m.g); m.g.userData.yardUnder = 'root'; }
+          else if (S.scene) { S.scene.add(m.g); m.g.userData.yardUnder = 'scene'; }
+          S.yardCars[pc.id] = m;
+        }
+        m.g.visible = !room && !pc.taken;
+        if (m.g.userData.yardUnder === 'root') m.g.position.set(pc.x, 0, -pc.y);
+        else m.g.position.set(pc.x, 0, -pc.y - OLD.z);
+        m.g.rotation.y = Math.PI - pc.ang;
+      }
+    }
+    const yb = G.lab.yardBox;
+    if (yb) {
+      if (!S.yardBox) {
+        S.yardBox = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.42, 0.55), new THREE.MeshLambertMaterial({ color: '#8a6a3a' }));
+        if (mapTown.root) { mapTown.root.add(S.yardBox); S.yardBox.userData.yardUnder = 'root'; }
+        else if (S.scene) { S.scene.add(S.yardBox); S.yardBox.userData.yardUnder = 'scene'; }
+      }
+      const bs = G.car.boot || { contents: [] };
+      S.yardBox.visible = !room && !bs.contents.some((i) => i.id === yb.id) && G.tom.carry !== yb.kind;
+      if (S.yardBox.userData.yardUnder === 'root') S.yardBox.position.set(yb.x, 0.21, -yb.y);
+      else S.yardBox.position.set(yb.x, 0.21, -yb.y - OLD.z);
+    }
+  }
   const kev = G.people.kevin,
     ter = G.people.terry,
     h = hour();

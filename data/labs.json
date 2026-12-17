@@ -1,6 +1,6 @@
 {
  "file": "labs.json",
- "version": "2026-12-15",
+ "version": "2026-12-17",
  "clock": {
   "realSecondsPerGameHour": 120
  },
@@ -560,6 +560,72 @@
    "side_m": 2.2,
    "top_mph": 55.0,
    "src": "builder's first values: the chasing car follows 12 m behind and 2.2 m to the side, up to 55 mph, as quay-run police.js chases from behind"
+  },
+  "take_car": {
+   "force_steps": 360,
+   "force_steps_src": "1.2.10 Standard: forced entry about 6 s (design pass 4, 1.2.3); 6 s at 60 logic steps a second (A1 fixed step)",
+   "force_reach_m": 40,
+   "force_reach_src": "data/tune.json noise.reach_day_m.forced_door = 40 (prototype foot.js reachMetres.forced_door); data/sounds.json door_forced reach_key tune:sound.reach.door_forced",
+   "force_sound": "door_forced",
+   "force_sound_src": "data/sounds.json door_forced (5.5.2; SND-18: a forced door, splintering and a thud)",
+   "door_sound": "car_door",
+   "door_sound_src": "data/sounds.json car_door (5.5.5)",
+   "door_within_m": 1.6,
+   "door_within_src": "builder's first value: reach from a parked car's driver's door point at which the door prompt shows",
+   "door_side_m": 0.9,
+   "door_side_src": "builder's first value: the driver's door on a right-hand-drive car's right side, the study car's BODY.halfW 0.82 m + 0.08 m (src/qr/vehicle.js)",
+   "door_forward_m": 0.3,
+   "door_forward_src": "builder's first value: the driver's door a little forward of the car's centre",
+   "enter_steps_src": "data/labs.json drive_yard.getin.enter_steps: 120 logic steps (2.0 s), the same timed getin move as the cab (1.2.3; verb:getin)",
+   "prompt_open": "Get in the parked car",
+   "prompt_locked": "Force the door, holding E",
+   "prompt_src": "builder's first values: functional prompts of at most seven words (1.2.10; verb:getin, verb:force)"
+  },
+  "parked_cars": [
+   {
+    "id": "yard_parked_open",
+    "model": "saloon",
+    "colour": "#6a6f66",
+    "x": 14.5,
+    "y": 43.0,
+    "ang": 0.0,
+    "locked": false,
+    "src": "builder's first values: a parked car on the Driving yard's hardstanding west of the cab's start, its driver's door clear to walk to; unlocked (1.2.10: a parked car Frank may open)"
+   },
+   {
+    "id": "yard_parked_locked",
+    "model": "saloon",
+    "colour": "#4a3f38",
+    "x": 14.5,
+    "y": 47.0,
+    "ang": 0.0,
+    "locked": true,
+    "src": "builder's first values: a locked parked car on the Driving yard's hardstanding 4 m north of the open one; steering_lock false (1.2.10 Standard: forced in about 6 s; GV8 steering lock not built here)"
+   }
+  ],
+  "boot": {
+   "open_steps": 90,
+   "shut_steps": 90,
+   "steps_src": "data/vehicles.json boot.open_real_s = 1.5 s: 90 logic steps at 60 steps a second (A1 fixed step); builder's first value that shutting takes the same",
+   "within_m": 1.6,
+   "within_src": "builder's first value: reach from the point behind the cab's tail at which the boot prompt shows",
+   "back_m": 2.35,
+   "back_src": "builder's first value: the boot point behind the cab's centre: the study car's tail 1.94 m behind its centre (src/qr/vehicle.js BODY.zRear) plus 0.41 m",
+   "box_within_m": 1.5,
+   "box_within_src": "builder's first value: reach from the box on the ground at which the take prompt shows",
+   "box": {
+    "id": "box",
+    "kind": "box",
+    "x": 25.2,
+    "y": 38.5,
+    "src": "builder's first values: one box (data/vehicles.json boot.item_kinds_allowed box; item_slots 1) standing on the yard's hardstanding behind the cab for GV-01's boot; placed clear of the cab and the boot prompt"
+   },
+   "prompt_open": "Open the boot",
+   "prompt_shut": "Shut the boot",
+   "prompt_put": "Put the box in the boot",
+   "prompt_take": "Take the box from the boot",
+   "prompt_box": "Take the box",
+   "prompt_src": "builder's first values: functional prompts of at most seven words (data/verbs.json boot and getin rows; GV-01)"
   }
  },
  "drive_drills": [

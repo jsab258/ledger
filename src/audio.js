@@ -357,7 +357,7 @@ export function voice(who, text, loud = 0.6) {
   const base = 110 + ((String(who).length * 37) % 90);
   for (let i = 0; i < n; i++) tone('sawtooth', base + rnd(-14, 26), base + rnd(-20, 20), 0.09, 0.05 * loud, { at: i * 0.11, bus: voiceIn, a: 0.01 });
 }
-const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
+const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, force: 0.7, boot: 0.45, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
 export function sfx(name, loud) {
   if (name !== 'tick') heard(name, loud == null ? LOUD[name] || 0.2 : loud);
   if (!A.ctx) return;
@@ -418,6 +418,18 @@ function sfxParts(name, loud) {
       tone('sine', 120, 58, 0.11, 0.5, { bus: world });
       burst(380, 1.4, 0.07, 0.3, { bus: world });
       burst(2600, 2, 0.02, 0.08, { at: 0.05, bus: world });
+      break;
+    // B3 (1.2.10): a locked car forced open, the sounds.json row door_forced (SND-18), named on its sources so mix() hears it
+    case 'force':
+      tone('sine', 62, 30, 0.5, 0.55, { bus: world, ledger: 'door_forced' });
+      burst(350, 1, 0.35, 0.4, { bus: world, type: 'lowpass', ledger: 'door_forced' });
+      burst(2200, 1, 0.1, 0.28, { at: 0.04, bus: world, ledger: 'door_forced' });
+      burst(900, 2, 0.4, 0.25, { at: 0.06, bus: world, ledger: 'door_forced' });
+      break;
+    // B3 (GV-01): the boot lid shut, the sounds.json row car_boot, named on its sources so mix() hears it
+    case 'boot':
+      tone('sine', 90, 60, 0.22, 0.5, { bus: world, ledger: 'car_boot' });
+      burst(1400, 1, 0.08, 0.3, { bus: world, ledger: 'car_boot' });
       break;
     case 'shout':
       tone('sawtooth', 250, 170, 0.26, 0.2, { bus: world, a: 0.02 });
