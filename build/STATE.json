@@ -5327,6 +5327,20 @@
    },
    "session_ms": "not reported",
    "note": "Oracle flagged (B-215): O1 amended in the frozen playtester copy (logic-step cab trips renamed -logic and unread; floating and no-ground read at the drawn frame), audit line in build/DECISIONS.md, README amended. Calibrated on the branch's slice 1 build, seed 1990, quick: O1 still red on 8 drawn trips, worst 0.159 m on the east bank. Owed: the amended O1 on the head, both seeds. Pictures: none judged. Second role of this session (first: hb-20261217-1944-build). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2113-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T21:13+01:00",
+   "end": "2026-12-17T21:16+01:00",
+   "minutes": 3,
+   "status": "preflight failed",
+   "builder": "opus",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T20:14+01:00",
+   "session_tokens": "not reported",
+   "session_ms": "not reported",
+   "note": "preflight failed: merge: the merge of origin/stage-1-build into the builder's copy conflicted on build/HANDOFF.json, so it was aborted. Cause: stage-1-wip/B2f's checkpoints (lease.sh and the end-of-slice checkpoint of hb-20261217-1944-build) are snapshots of the builder's paths on the old branch head and do not carry slice 1's merge commit e98533ee2, so the merge base falls back to 4e4a7c7a0, and stage-1-build's own B3 hand-offs since then (e1f4d3176, 16e4db22d) meet B2f's slice 1 hand-off. Mend: an up-to-date merge of stage-1-build into stage-1-wip/B2f keeping the branch's build/HANDOFF.json (B2f slice 1), as a verify session or the advisor may push; until then every build session of B2f stops here. No slice run, no attempt counted, builder not started. Third role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
