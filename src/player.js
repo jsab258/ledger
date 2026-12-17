@@ -41,6 +41,7 @@ import {
   ROOM,
 } from './game/mapwalk.js';
 import { standInRoom, unstandRoom } from './game/mapstand.js';
+import { drawnGroundAt } from './qr/world.js';
 const WALK_MPS = num('feel.walk_mps');
 const SLOW_WALK_MPS = num('feel.slow_walk_mps');
 const RUN_MPS = num('feel.run_mps');
@@ -1122,9 +1123,13 @@ export function stepCamera(dt) {
     cam.pitch = clamp(cam.pitch, N_CLAMP_ARG_1_0P42, N_CLAMP_ARG_2_1P0);
   }
   if (mapRoom) cam.pitch = clamp(cam.pitch, N_CLAMP_ARG_1_0P42, N_CLAMP_ARG_2_1P0);
+  // B2f (B-219): on foot in the street the camera looks at him where he is drawn: on the drawn ground under him (the
+  // drawing's own rule, render/sync.js streetFootY), where the map's made surface reads 0 off the ways (the Driving
+  // yard's bank stands up to 2.9 m over it, and the camera looked at a point inside the land)
+  const drawnFoot = !t.inCar && t.space === 'street' ? drawnGroundAt(t.x, t.z, Infinity) : null;
   const tx = t.x,
     tz = t.z,
-    ty = (t.inCar ? N_TY_1P35 : N_TY_1P5) + (t.y || 0);
+    ty = (t.inCar ? N_TY_1P35 : N_TY_1P5) + (drawnFoot !== null ? drawnFoot : t.y || 0);
   // the one-shot: the cab's camera sits in its band (5 to 6.5 m back, 1.6 to 2.0 m up) and the fight's in its own (3.5 to 5.0 m)
   const cabPitch = Math.asin(clamp((FEELT.cabCameraUpMetres - FEELT.cabCameraTargetHeightMetres) / FEELT.cabCameraBackMetres, 0, 1));
   const fightCam = F.on && F.rung >= LAD.strikeRung && !room && !mapRoom;
@@ -1191,7 +1196,10 @@ export function stepCamera(dt) {
     pz = tz - fz * cp * d,
     // the one-shot: pulled in close by a wall, a post or a shelter, the camera rises and looks down, so his feet stay in frame
     squeeze = !room && !mapRoom && !t.inCar ? clamp((dist - d) / Math.max(1, dist), 0, 1) : 0,
-    py = Math.max(N_MAX_ARG_0_0P5, ty + spn * d + (d < 2 ? N_MAX_ARG_1_0P25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres;
+    // B2f (B-219): and never lower than that same clearance over the drawn ground under the camera itself (a face up
+    // to the height he looks from counts as ground there; one higher is a roof or an overhang, for the arm to meet)
+    camGround = drawnFoot !== null ? drawnGroundAt(px, pz, ty) : null,
+    py = Math.max(N_MAX_ARG_0_0P5 + (camGround !== null ? Math.max(0, camGround) : 0), ty + spn * d + (d < 2 ? N_MAX_ARG_1_0P25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres;
   const k = cam.snap ? 1 : 1 - Math.exp(-dt * N_EXP_ARG_0);
   cam.snap = false;
   cam.px += (px - cam.px) * k;
