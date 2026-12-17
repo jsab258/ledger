@@ -5,7 +5,7 @@
  "slice": 4,
  "run": "hb-20261217-2345-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T00:46+01:00",
+ "written": "2026-12-18T00:50+01:00",
  "status": "paused",
  "what_changed": [
   "src/main.js (B-222, B-223): resetLabDrill reads where Frank stood before newWeek renews him and passes it to placeLabStart(drill, was). A Reset that leaves him in the space he stood in (the street, or the same built room), not from the wheel, within the camera's arm (cam.dist) of that place no longer cuts the camera: it swings onto the start's heading by the re-centre's own ease (cam.recentre, PC2 fix 10) while easing to the start's arm and pitch. A fresh start, a Reset into another space or from the wheel, or a longer one cuts as before.",
@@ -144,10 +144,14 @@
    {
     "test": "harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules",
     "result": "0 in 122 simulation files"
+   },
+   {
+    "test": "pt/playtest.mjs --replay test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json, build 7f6ef36b8594 (final)",
+    "result": "no verdict: stopped at my 240 s limit before it printed (the replay runs to step 2100; allow about 5 minutes)"
    }
   ]
  },
- "minutes": 59,
+ "minutes": 63,
  "faults": [],
  "next_action": "Mend O11 (Frank's drawn feet 0.50 m under the 'yard ground' at the wall between the back yards behind 6 Quay Street, around x 106, y 20; replay test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json). Then the whole walking run on both seeds on the final build (O8 to O11, O13), the whole driving run on both seeds (O1 first; O2 to O6, O12), A4 O2 with about 15 minutes and B1 O3; then the full oracle set and, if all pass, ready to verify."
 }
