@@ -1898,7 +1898,6 @@
     "stage-1-build"
    ],
    "paths": [
-    "*.md",
     "ledger-v2",
     "legacy",
     "production/lane/advisor",
