@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261217-2119-b2fmerge",
- "role": "advisor",
- "step": "-",
- "claimed": "2026-12-17T20:19:40+00:00",
- "refreshed": "2026-12-17T20:19:46+00:00",
- "state": "stopped"
+ "run": "hb-20261217-2143-build",
+ "role": "build",
+ "step": "B2f",
+ "claimed": "2026-12-17T20:44:01+00:00",
+ "refreshed": "2026-12-17T20:44:01+00:00",
+ "state": "claimed"
 }
