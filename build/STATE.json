@@ -869,10 +869,10 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
+   "status": "building",
+   "attempts": 2,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 112,
    "need": 9,
    "builder": "fable",
@@ -4623,6 +4623,31 @@
    "session_ms": "not reported",
    "tracker": "updated: document u-202612170640 (61 steps, 11 done)",
    "note": "attempt 1, slice 2 of B3 on Flash. Ready-made start and preflight ok. The builder exited 0 after 53 minutes and 136 turns with HANDOFF.json valid, status ready to verify: it held the gear dip's quiet tail for mix reads (B-206) and reports every B3 oracle passing on both seeds by keys and pad with route P; with route pick, seed 1990's six route R runs fail only their route check because perturb's mark (619 steps) falls after every drill ends, which the oracle README says the verifier records as R not valid for the labs. Read-only and commit guards clean. Second role of this session (the first was B3 slice 1). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash."
+  },
+  {
+   "run": "hb-20261217-0643-verify",
+   "role": "verify",
+   "step": "B3",
+   "start": "2026-12-17T06:43+01:00",
+   "end": "2026-12-17T07:02+01:00",
+   "minutes": 19,
+   "status": "attempt failed",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 139,
+     "cache_read": 8173829,
+     "cache_write": 137853,
+     "output": 27186
+    },
+    "total": 8339007,
+    "messages": 72,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/df939716-109f-55c1-8efe-de6ef35b64ea.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "verified B3 attempt 1 (wip e05b6fa99, merged up to date with stage-1-build 6f990a962, build 25412c9c3006). Check 1 clean (read-only guard base 036778f0d, hand-off valid, faults empty). Check 2: O1 to O7 pass twice on both seeds; save texts, frames, resets and drive logs the same in both runs, only the real-time list of sounds heard differing under four browsers. Check 3: route P (seed 20261207) passes; route R (seed 1990) never applied, its mark 600 to 1,800 steps falling after every drill ends (the B1 window problem B-183 mended for B1-O2, not carried to B3's run.mjs): recorded as not a valid second route here, an amendment owed. Static: determinism lint 0 in 122, numbers lint 0 in 118, dead rules 0, data validator 0 in 292 files, frozen copies match, cover check 0. Check 7 fails: 1.2.10 and GV-01 have no code home (the builder listed them as not designed; the opening's README only left their testing to S02's twins, C11, C15 and C33, it did not drop them from Builds). Check 4 and 5 not run (the attempt already failed). Audit notes for the next check: B-206's car_gear_dip tail held 2.5 s past the 0.45 s change to stay above the meter's floor deserves a look at green. No pictures judged, so the blind judge was not needed; this verifier saw the builder's model in commit subjects. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5018,6 +5043,10 @@
   {
    "at": "2026-12-17T04:45+01:00",
    "what": "review 12: five findings: A6 (by pad, Save and quit to the title did not keep the week; Continue came back 2,541 steps earlier), B1 (the Turns drill drawn almost black with Frank hidden; its instructions keyboard-only to a pad player), A5 (the talk's help line keyboard-only to a pad player; voice() a thin stand-in). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
+  },
+  {
+   "at": "2026-12-17T07:02+01:00",
+   "what": "B3 attempt 1 failed verification, check 7 (code homes): 1.2.10 (getting into a parked car by its door, forcing a locked one in about 6 s, heard) and GV-01 (the cab's boot opened as an act seen like any act, its box kept across save and load) are in B3's Builds and homed in B3 by COVERAGE-1.csv, light in stage 1, and have no code in the build. Every other check run passed: guards, O1 to O7 twice on both seeds, the pad route, lints and static checks; regression not run. Failure note on stage-1-wip/B3."
   }
  ],
  "progress": [
@@ -5371,7 +5400,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "B2 green at 04:25 on 17 Dec by hb-20261217-0343-verify; nothing in hand"
+  "note": "B3 attempt 1 failed at 07:02 on 17 Dec by hb-20261217-0643-verify (check 7); nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
