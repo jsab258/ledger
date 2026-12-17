@@ -2,7 +2,24 @@
  "id": "RT1",
  "slices": 1,
  "status": "done",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261217-1344",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 7.0,
+   "dollars": 0.1098,
+   "tokens": {
+    "fresh_input": 142859,
+    "cache_read": 11931904,
+    "cache_write": 0,
+    "output": 87544
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
+  }
+ ],
  "minutes": 7.0,
  "dollars": 0.1098
 }
