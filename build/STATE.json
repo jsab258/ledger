@@ -5216,6 +5216,25 @@
    },
    "session_ms": "not reported",
    "note": "Finished B2f's opening from in_hand: the yard's Reset read by the oracle's own play (O5c; the playtester's reset step presses Triangle whatever the lab says), O1, O4 and O5's reds on the branch judged the game's; the playtester's quick runs on the head on seed 20261207, both labs; 'B2f tests red' at 813e6c9ee; B2f red, attempt 1, slices_left 4. Pictures: none judged. Fourth role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-1844-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T18:44+01:00",
+   "end": "2026-12-17T18:47+01:00",
+   "minutes": 3,
+   "status": "preflight failed",
+   "builder": "opus",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T18:13+01:00",
+   "session_tokens": {
+    "fresh_input": 29,
+    "cache_read": 963933,
+    "cache_write": 52866,
+    "output": 4320
+   },
+   "session_ms": "not reported",
+   "note": "preflight failed: reuse: B2f: not swept for earlier work; sweep it and add it to production/lane/build-plan/EARLIER-WORK.json before it starts. Ready-made start matched; merge of stage-1-build clean; no slice run, no attempt counted, builder not started. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
