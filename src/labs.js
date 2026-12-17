@@ -103,7 +103,7 @@ const PAD_LABEL = { PadA: 'A', PadB: 'B', PadX: 'X', PadY: 'Y', PadLB: 'LB', Pad
 export const padLabel = (p) => PAD_LABEL[p] || String(p || '').replace(/^Pad/, '');
 export const keyLabel = (k) => String(k || '').replace(/^Key/, '');
 export const labBarHTML = (drill, text, done, reset = LAB.reset) =>
-  `<span data-door="title">${esc(drill.name)}</span><span>: ${done ? esc(text || drill.done || 'complete') : esc(text) + ' — Reset [' + esc(keyLabel(reset.key)) + '] / pad ' + esc(padLabel(reset.pad))}</span>`;
+  `<span data-door="title">${esc(drill.name)}</span><span>${done || text ? ': ' : ' '}${done ? esc(text || drill.done || 'complete') : esc(text || '') + (text ? ' — ' : '— ') + 'Reset [' + esc(keyLabel(reset.key)) + '] / pad ' + esc(padLabel(reset.pad))}</span>`;
 
 // ---------- a drill run and its goals ----------
 export function newLabRun(drill) {
