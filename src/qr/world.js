@@ -102,21 +102,22 @@ export function feetPlane(v, out = FEET, drawn = false) {
 export const feetPlaneAt = (P, x, z) => P.my + P.a * (x - P.mx) + P.b * (z - P.mz);
 // B2f (B-218): a drawn step of the ground taller than a tyre's radius is a wall to a car, as a building's is: a tyre
 // rolls up an edge lower than its own radius and never one higher (where the edge meets the tyre at its axle's
-// height or above, it pushes the wheel back, not up). The car's box is walked round just outside its edge; where
-// the drawn ground there stands over a tyre's radius above the plane of its four feet, that side has met a ledge.
-// Writes the contact into hit (n 0 or 1, the outward normal nx nz, the point px pz and how far the ledge reaches in)
-// for the deepest such side. Only where the ground is drawn (the yard); elsewhere nothing.
-const LEDGE_IN = [0.04, 0.12, 0.25, 0.45];
-export function ledgeHit(v, box, hit) {
-  hit.n = 0;
+// height or above, it pushes the wheel back, not up). The car's box is walked round just outside its edge; each
+// point where the drawn ground stands over a tyre's radius above the plane of its four feet is a touch of a ledge,
+// its face turned the way the ground falls away round that point (the ledge's own face, not the box's side, so a
+// car meeting a ledge on the slant is stopped by it, not slid along into it). Writes up to hits.length touches
+// ({ nx, nz } from the car into the ledge, the point px pz, a depth) and returns how many. Only where the ground is
+// drawn (the yard); elsewhere none. The steps below are the walk's spacing, not a tuning: the box's edge every half
+// metre or less, the ring round a touch a third of a metre out in eight directions.
+const RING = Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)]);
+export function ledgeHits(v, box, hits) {
   if (!inYard() || !feetPlane(v, FEET)) return 0;
   const climb = v.p.tyreRadius;
   const high = (x, z) => {
     const g = drawnGroundAt(x, z, Infinity);
     return g !== null && g - feetPlaneAt(FEET, x, z) > climb;
   };
-  let best = 0;
-  // each side: its outward axis (along u, the car's right, or v, its nose) and its half length along the other
+  let n = 0;
   for (const [ax, az, h, ox, oz, ho] of [
     [box.ux, box.uz, box.hu, box.vx, box.vz, box.hv],
     [-box.ux, -box.uz, box.hu, box.vx, box.vz, box.hv],
@@ -124,20 +125,24 @@ export function ledgeHit(v, box, hit) {
     [-box.vx, -box.vz, box.hv, box.ux, box.uz, box.hu],
   ]) {
     const nAlong = Math.max(2, Math.ceil((2 * ho) / 0.5));
-    for (let j = 0; j <= nAlong; j++) {
+    for (let j = 0; j <= nAlong && n < hits.length; j++) {
       const t = -ho + (2 * ho * j) / nAlong;
-      const ex = box.x + ax * h + ox * t, ez = box.z + az * h + oz * t;
-      if (!high(ex + ax * 0.02, ez + az * 0.02)) continue;
-      // how far in from the edge the ledge's top still stands over the climb
-      let d = 0.02;
-      for (const q of LEDGE_IN) if (high(ex - ax * q, ez - az * q)) d = q + 0.02;
-      if (d > best) {
-        best = d;
-        hit.n = 1; hit.nx = ax; hit.nz = az; hit.px = ex; hit.pz = ez; hit.depth = d;
-      }
+      const qx = box.x + ax * (h + 0.02) + ox * t, qz = box.z + az * (h + 0.02) + oz * t;
+      if (!high(qx, qz)) continue;
+      // the ledge's face: the way the ground falls away round the touch (toward the low ring points)
+      let mx = 0, mz = 0;
+      for (const [cx, cz] of RING) if (!high(qx + cx * 0.33, qz + cz * 0.33)) { mx += cx; mz += cz; }
+      let l = Math.hypot(mx, mz);
+      if (l < 1e-6) { mx = box.x - qx; mz = box.z - qz; l = Math.hypot(mx, mz) || 1; }
+      mx /= l; mz /= l;
+      // only a face the car is against (the box on its low side); a touch whose face looks away is the box's own
+      // overhang past a ledge already behind it
+      if (mx * (box.x - qx) + mz * (box.z - qz) <= 0) continue;
+      const H = hits[n++];
+      H.nx = -mx; H.nz = -mz; H.px = qx; H.pz = qz; H.depth = 0.03;
     }
   }
-  return hit.n;
+  return n;
 }
 const inYard = () => !!(G.lab && G.lab.drive && CELLS);
 export const groundY = (x, z) => {
