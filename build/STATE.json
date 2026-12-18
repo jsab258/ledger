@@ -964,9 +964,9 @@
    "mark": "first, Opus",
    "status": "building",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 58.1,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 236.2,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -989,11 +989,11 @@
     "why": "trial: Opus for every attempt, no rescue (4.8)"
    },
    "flagged": {
-    "at": "2026-12-17T20:44+01:00",
-    "by": "hb-20261217-1944-build",
-    "oracle": "O1",
-    "decision_line": "B-215",
-    "why": "its logic-step reading sets all four wheels at one height (the last drawn frame's mean), so a cab drawn right on the yard's east bank trips it (builder's measure, test/builder/b2f-bank.mjs)"
+    "at": "2026-12-17T22:25+01:00",
+    "by": "hb-20261217-2143-build",
+    "oracle": "O8",
+    "decision_line": "B-220",
+    "why": "the halls behind the unlocked doors O8 reads (the snooker hall by d_quay_2, Regent House by d_quay_3, Rita's by d_qs_5) have no inside drawn at all: which plots get one is data/tune.json kit.interiors, guarded, listing only qs_mickeys; asked: widen kit.interiors (builder's recommendation) or rule those doors shut"
    },
    "amended": [
     {
@@ -1004,6 +1004,17 @@
      "change": "the frozen playtester's logic-step cab trips renamed -logic and read by no oracle; cab-floating and cab-off-ground read at the drawn frame, each drawn wheel against its own ground",
      "calibrated": "branch slice 1 build f551f4f1f88f, seed 1990, quick: FAIL on 8 drawn trips, worst 0.159 m (the east bank); 519 logic trips unread",
      "owed": "the amended O1 on stage-1-build's head, both seeds, before the check"
+    }
+   ],
+   "rulings": [
+    {
+     "at": "2026-12-17T22:50+01:00",
+     "by": "hb-20261217-2244-verify",
+     "oracle": "O8",
+     "flag": "B-220",
+     "kept": true,
+     "why": "the dark halls are real: unlocked doors open onto plots with no inside drawn; the mend within the builder's paths is to lock those doors for stage 1 (INV-24, data/map.json), not the guarded kit.interiors, whose widening is the advisor's later choice",
+     "ruling_commit": "1e419a835"
     }
    ]
   },
@@ -5341,6 +5352,197 @@
    "session_tokens": "not reported",
    "session_ms": "not reported",
    "note": "preflight failed: merge: the merge of origin/stage-1-build into the builder's copy conflicted on build/HANDOFF.json, so it was aborted. Cause: stage-1-wip/B2f's checkpoints (lease.sh and the end-of-slice checkpoint of hb-20261217-1944-build) are snapshots of the builder's paths on the old branch head and do not carry slice 1's merge commit e98533ee2, so the merge base falls back to 4e4a7c7a0, and stage-1-build's own B3 hand-offs since then (e1f4d3176, 16e4db22d) meet B2f's slice 1 hand-off. Mend: an up-to-date merge of stage-1-build into stage-1-wip/B2f keeping the branch's build/HANDOFF.json (B2f slice 1), as a verify session or the advisor may push; until then every build session of B2f stops here. No slice run, no attempt counted, builder not started. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2143-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T21:44+01:00",
+   "end": "2026-12-17T22:44+01:00",
+   "minutes": 60,
+   "status": "oracle flagged",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T20:14+01:00",
+   "checkpoint": "f4a8844bc",
+   "builder_tokens": 297913,
+   "builder_ms": 3469286,
+   "builder_tokens_split": {
+    "fresh_input": 312,
+    "cache_read": 30625798,
+    "cache_write": 296249,
+    "output": 136715
+   },
+   "session_tokens": {
+    "fresh_input": 67,
+    "cache_read": 2823373,
+    "cache_write": 77424,
+    "output": 11104
+   },
+   "session_ms": "not reported",
+   "guard_faults": [
+    {
+     "path": "build/DECISIONS.md",
+     "reason": "an existing line changed or removed (only new lines at the end)",
+     "by": "not this slice: slice 1's lines B-213 to B-216 sit before stage-1-build's audit line of 21:15 since the advisor's merge 41541801e; nothing removed, the slice's own B-217 to B-220 are at the end",
+     "restored": false
+    },
+    {
+     "path": "build/HANDOFF-PC2.md",
+     "reason": "outside the builder's own paths",
+     "by": "the second account's work, on the branch before slice 1",
+     "restored": false
+    },
+    {
+     "path": "data/tune.json",
+     "reason": "imported by harness/ or test/oracles/",
+     "by": "the second account's commit 86aa02018, on the branch before slice 1",
+     "restored": false
+    },
+    {
+     "path": "test/drivers/lab-driving/drive-lib.mjs",
+     "reason": "a frozen driver",
+     "by": "the second account's commit 5b1f71484, kept at B-216",
+     "restored": false
+    }
+   ],
+   "note": "Slice 2 of attempt 1. Builder returned oracle flagged: O8 flagged at B-220 (the dark entry halls have no inside drawn; data/tune.json kit.interiors, guarded, lists only qs_mickeys; a scratch copy with quay_snooker added read mean 45.4 against the bar of 40). Mended: the drawn cab laid on its four tyre feet and a standing cab on its corner wheels (B-217, O1's last drawn trips gone in the playtester's own replay), a drawn ledge over a tyre's radius stops the cab as a wall (B-218), the on-foot camera over the drawn ground (B-219). Passing on the final build 4892f613d453, seed 1990: O4b, O5b, O5c, O7, O8b, O13 own plays; quick driving run (build d0d1db5b2f7f) O2 to O6, O12 pass. Not run: the whole playtester on either seed, the walking run since the camera change. Read-only guard: no restore; the four it names are earlier work (see guard_faults). Commit guard clean. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2244-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-17T22:44+01:00",
+   "end": "2026-12-17T22:47+01:00",
+   "minutes": 3,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 63,
+    "cache_read": 4096736,
+    "cache_write": 39488,
+    "output": 16031
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_ms": "not reported",
+   "note": "Oracle flagged (O8, B-220): O8 kept, ruling in build/HANDOFF.json on stage-1-wip/B2f (kind oracle ruling, commit 1e419a835). The too-dark trips are real (unlocked doors open onto plots with no inside drawn); data/tune.json kit.interiors is guarded, so the builder mends within its own paths by locking those doors for stage 1 (INV-24: one enterable room), drawn shut and answering as locked. For the advisor: widening kit.interiors (the builder's recommendation) is a later choice only the advisor can make. Nothing run, no pictures judged. Second role of this session (first: hb-20261217-2143-build). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2247-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T22:47+01:00",
+   "end": "2026-12-17T23:47+01:00",
+   "minutes": 60,
+   "status": "paused",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T22:14+01:00",
+   "checkpoint": "c19e59c04",
+   "builder_tokens": 259938,
+   "builder_ms": 3433410,
+   "builder_tokens_split": {
+    "fresh_input": 274,
+    "cache_read": 23670238,
+    "cache_write": 658821,
+    "output": 88158
+   },
+   "session_tokens": {
+    "fresh_input": 30,
+    "cache_read": 2436210,
+    "cache_write": 14402,
+    "output": 6331
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first two roles'",
+   "session_ms": "not reported",
+   "guard_faults": [
+    {
+     "path": "build/HANDOFF-PC2.md",
+     "reason": "outside the builder's own paths",
+     "by": "the second account's work, before slice 1",
+     "restored": false
+    },
+    {
+     "path": "data/tune.json",
+     "reason": "imported by harness/ or test/oracles/",
+     "by": "the second account's commit 86aa02018, before slice 1",
+     "restored": false
+    },
+    {
+     "path": "test/drivers/lab-driving/drive-lib.mjs",
+     "reason": "a frozen driver",
+     "by": "the second account's commit 5b1f71484, kept at B-216",
+     "restored": false
+    }
+   ],
+   "note": "Slice 3 of attempt 1. Builder returned paused. O8 mended by the ruling on B-220 (B-221): doors into ground-floor rooms of plots kit.interiors leaves out are locked for stage 1 (53 doors on 39 plots, read from the kit row in src/game/mapwalk.js; Mickey's doors unchanged), answering 'locked'; the Tight rooms drill moved to Mickey's door. Quick walking run, seed 1990: O8, O8b, O13 pass; O10 red (two 7.0 m camera jumps after the drill Reset in the playtester's done-badly scripts). B1 O1 and O2 pass. Not run: O1 afresh, the whole playtester on either seed, A4 O2 (over its 500 s limit). Read-only guard: the builder's slice clean; the three it names on the branch are the second account's, as before. Commit guard clean. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261217-2345-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-17T23:45+01:00",
+   "end": "2026-12-18T00:51+01:00",
+   "minutes": 66,
+   "status": "paused",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T22:14+01:00",
+   "checkpoint": "0f9bfda68",
+   "builder_tokens": 224425,
+   "builder_ms": 3785977,
+   "builder_tokens_split": {
+    "fresh_input": 239,
+    "cache_read": 17656214,
+    "cache_write": 199159,
+    "output": 89084
+   },
+   "session_tokens": {
+    "fresh_input": 25,
+    "cache_read": 2021753,
+    "cache_write": 155151,
+    "output": 6858
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first three roles'",
+   "session_ms": "not reported",
+   "guard_faults": [
+    {
+     "path": "build/HANDOFF-PC2.md",
+     "reason": "outside the builder's own paths",
+     "by": "the second account's work, before slice 1",
+     "restored": false
+    },
+    {
+     "path": "data/tune.json",
+     "reason": "imported by harness/ or test/oracles/",
+     "by": "the second account's commit 86aa02018, before slice 1",
+     "restored": false
+    },
+    {
+     "path": "test/drivers/lab-driving/drive-lib.mjs",
+     "reason": "a frozen driver",
+     "by": "the second account's commit 5b1f71484, kept at B-216",
+     "restored": false
+    }
+   ],
+   "note": "Slice 4, the attempt's last; slices out, so the step goes to the verifier as it stands. Builder returned paused. O10 mended (B-222, B-223): a drill Reset that leaves Frank in the same space swings the camera behind him by the re-centre ease instead of cutting, and the on-foot camera is drawn in before a building; probe worst step 1.2 m (was 5.3 to 9.7). Whole walking run, seed 1990 (before B-223): O8, O8b, O13 pass; O10 one trip at the indoor Doors Reset, then mended; O11 red: Frank's drawn feet 0.50 m under the back-yard ground at the wall behind 6 Quay Street (x 106, y 20), 4 trips, not mended. Quick walking run, seed 20261207, final build 7f6ef36b8594: O10 passes. Not run: the driving playtester (O1 not rerun since slice 2), A4 O2, B1 O3, the whole walking run on the final build. Read-only guard: the builder's slice clean; the three it names are the second account's, as before. Commit guard clean. Fourth role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-0050-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-18T00:50+01:00",
+   "end": "2026-12-18T01:38+01:00",
+   "minutes": 48,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 67,
+    "cache_read": 6672876,
+    "cache_write": 31292,
+    "output": 10918
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first four roles'",
+   "session_ms": "not reported",
+   "note": "Check of B2f begun, not finished (in_hand). Check 1 judged; the driving playtester whole on seed 1990 clean for O1 to O6 and O12; the walking run lost twice (a container restart, then the lease's limit). The slice 4 hand-off already names O11 red on the walking run. No pictures judged, no attempt counted. Fifth role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6173,8 +6375,25 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "B2f opened red at 813e6c9ee (17 Dec, hb-20261217-1753-verify) after three sessions; nothing in hand."
+  "step": "B2f",
+  "job": "check (attempt 1, slices out)",
+  "by": "hb-20261218-0050-verify",
+  "at": "2026-12-18T01:36+01:00",
+  "commits": {
+   "wip": "0f9bfda68",
+   "stage_1_build": "911daa4d5",
+   "build": "7f6ef36b8594 (the wip merged with stage-1-build; same build as the builder's final)"
+  },
+  "done": [
+   "check 1, read-only guard from the merge-base: three guarded changes, all the second account's work present before slice 1 (build/HANDOFF-PC2.md, which the step's Reads line names; data/tune.json, three new rows code.top.player.recentre_* only, no existing row changed; test/drivers/lab-driving/drive-lib.mjs, the Reset read from data/labs.json, B-216). Judged acceptable as the step's own subject; the audit lines still to write at the check's end. Commit guard clean.",
+   "check 2, the driving playtester whole, seed 1990, build 7f6ef36b8594 (finished 01:04): none of the kinds O1 to O6 and O12 read, and no cab-in-solid, frank-in-solid or frank-under-ground in it; its other trips (cannot-get-in 5, too-dark 2, camera-jump 1, prompt-wrong-buttons 1, words-overlap 1, reset-wrong 1, cab-under-ground-logic 1) are read by no B2f oracle in the driving run"
+  ],
+  "left": [
+   "the walking playtester whole on seed 1990 (O8 to O11, O13): two starts lost, the first to a container restart at about 01:00, the second stopped at 01:34 for the lease's limit while it was still replaying the driving run first (run.mjs plays both labs for O9 and O11; it took over 29 minutes this time against 14 the first)",
+   "the slice 4 hand-off names O11 red on the whole walking run, seed 1990: frank-under-ground 0.50 m at the back-yard wall behind 6 Quay Street (around x 106, y 20), 4 trips; its recording is test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json on the branch. Reproduce that first: a red there fails check 2",
+   "seed 20261207, both labs; the own plays (--own); checks 3 to 7"
+  ],
+  "note": "The next verify session goes on from this if neither commit has moved. Run one playtester at a time; a whole run of both labs takes 30 to 45 minutes."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
@@ -6211,7 +6430,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-17T10:13+01:00",
+   "at": "2026-12-17T22:14+01:00",
    "percent": 75
   }
  },
