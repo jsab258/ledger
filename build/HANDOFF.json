@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261218-0743-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T08:47+01:00",
+ "written": "2026-12-18T08:49+01:00",
  "status": "paused",
  "what_changed": [
   "src/qr/world.js (B-224): setDrawnWalls and drawnWallDepth, the walls a man cannot walk through, handed over by the drawing as it draws them (each a line and half its drawn thickness, kept by the drawn ground's cells).",
@@ -80,7 +80,7 @@
  "decision_lines": [
   "B-224"
  ],
- "minutes": 66,
+ "minutes": 68,
  "faults": [],
  "working_note": {
   "built": [
@@ -91,7 +91,7 @@
    "The whole walking run on seed 20261207 (run.mjs dist --seed 20261207 --only O8,O10,O13, then O9 and O11's walking kinds from its faults.json; about 27 minutes with the own plays).",
    "The whole driving run on seed 1990, then 20261207 (--only O1,O2,O3,O4,O5,O6,O12, with O9 and O11's driving kinds from faults.json), one at a time; the own plays O4b, O5b, O5c, O7 by --own.",
    "Watch at the gates: a yard gate on the hill may be a 0.27 to 0.44 m step up from the ginnel's land (estimate from the levels, not measured); the feet's 2.5 m/s climb (render/sync.js) would leave him over 0.15 m under for a drawn frame. If O11 trips there, keep the drawn feet within a kerb's height (map.json kerb_upstand_m) of the drawn ground while climbing.",
-   "B1 O3 (Reset by key and pad) and A4 O2/O4 if not passed in this slice (see tests_ran); then the full set, and if all pass on both seeds, ready to verify."
+   "B1 O3 (Reset by key and pad) and A4 O4 (camera over S01's walk; A4 O2 passed on ed1c215fa54a); then the full set, and if all pass on both seeds, ready to verify."
   ],
   "files": [
    "src/qr/world.js: drawnGroundAt (the drawn ground) and, since B-224, setDrawnWalls/drawnWallDepth (the drawn yard walls)",
@@ -120,8 +120,12 @@
    {
     "test": "harness/determinism_lint.mjs and harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules",
     "result": "0 in 122 simulation files; 0 numbers over the record in 118 files"
+   },
+   {
+    "test": "test/oracles/A4/run.mjs dist --only O2,O4, build ed1c215fa54a (regression for B-224: S01's walk from the ferry)",
+    "result": "A4 O2 PASS (8,310 steps, at Mickey's door 2.17 m with 'Go into Mickey's', no wall entered, fastest 10 steps 0.267 m); O4 no verdict yet when the slice wrapped up (stopped by its own process id)"
    }
   ]
  },
- "next_action": "Run the whole walking run on seed 20261207, then the whole driving run on seed 1990 and on 20261207 with the own plays (O1 to O7, O12, both halves of O9 and O11), on build ed1c215fa54a or later; mend what trips (watch the yard gates for O11); then B1 O3 and A4 O2/O4, and if the full set passes on both seeds, ready to verify."
+ "next_action": "Run the whole walking run on seed 20261207, then the whole driving run on seed 1990 and on 20261207 with the own plays (O1 to O7, O12, both halves of O9 and O11), on build ed1c215fa54a or later; mend what trips (watch the yard gates for O11); then B1 O3 and A4 O4, and if the full set passes on both seeds, ready to verify."
 }
