@@ -1,8 +1,8 @@
 # B3f oracles: the labs mended from the second AI playtest
 
 Opened by the verifiers hb-20261218-1743-verify and hb-20261218-1854-verify (18 December 2026), from STAGE-1-PROMPT heading 5 B3f (share 0; first,
-Opus, trial; its Why, his picks of 18 Dec 15:10, and its Finish). In hand: not yet "B3f tests red". The oracles below
-are written; their red on the head on seed 20261207 and part of their calibration are owed (below). Read-only to the builder from "B3f tests red" on (BUILD-METHOD 4.4).
+Opus, trial; its Why, his picks of 18 Dec 15:10, and its Finish), and made red by hb-20261218-1956-verify (seed
+20261207's three tester runs, below). Read-only to the builder from "B3f tests red" on (BUILD-METHOD 4.4).
 
 Run: `node test/oracles/B3f/run.mjs DIST [--out RESULT.json] [--seed N] [--only O1,O7] [--quick] [--from DIR]`. Two
 seeds, 1990 and 20261207. Every command that runs it starts with the key-clearing env -u of the verify brief.
@@ -74,7 +74,7 @@ quarter, no slower at a half, faster at three quarters and at full. The head's 0
 quarter (Frank stands still).
 
 The tester's runs (O1 to O15), seed 1990, full (not --quick), on build ed1c215fa54a: the b3 lab by
-hb-20261218-1743-verify (NOT YET, 5 machine faults; figures in build/STATE.json's in_hand); the drive and walk labs by
+hb-20261218-1743-verify (NOT YET, 5 machine faults; its figures in build/STATE.json's in_hand as of fc2b22e13); the drive and walk labs by
 hb-20261218-1854-verify, two at once on 4 cores (load about 9), about 50 minutes each:
 
 | Oracle | Drive | Walk | Red from |
@@ -91,6 +91,30 @@ hb-20261218-1854-verify, two at once on 4 cores (load about 9), about 50 minutes
 | O15 | | 0, 0.9, 1.112, 1.6 m/s | Frank stands still at a quarter |
 
 Not read by any oracle (B3b's, "Not in this step"): prompt-wrong-buttons (2,159 drive, 1,662 walk) and words-overlap
-(18, 8). Seed 20261207's three labs are owed before "B3f tests red". WALK_FOV_TOL (1 degree): the walk's W8 reads
+(18, 8). WALK_FOV_TOL (1 degree): the walk's W8 reads
 86.776 to three places on both runs and the b3 lab, the drawn camera's own field of view and aspect with no
 run-to-run noise, so 1 degree stands.
+
+The tester's runs, seed 20261207, full, on the same build ed1c215fa54a, by hb-20261218-1956-verify: the drive and b3
+labs started together, the walk lab ten minutes later (three at once on 4 cores, load under 5; drive 29 minutes, b3 10,
+walk 26). Read by `run.mjs DIST --from DIR --seed 20261207`:
+
+| Oracle | Drive | Walk | B3 | Verdict |
+|---|---|---|---|---|
+| O1 | camera-jump 20 (6.8 m, worst near x 46, y 24) | | camera-jump 1 (8.7 m, the cab hardly moving) | red, both seeds |
+| O2 | cab-in-solid 1 (the snooker hall, x 24, y 25) | | clean | red, both seeds |
+| O3 | | | clean | a guard (clean on both seeds) |
+| O4 | too-dark 1 (36% near black, mean 32 of 255, the camera against the yard's brick wall in drive-owner-list; picture P07 of the run) | clean | clean | red on this seed from the missing capability ("no dark picture against the south edge's brick"); clean on seed 1990 |
+| O5, O6, O9, O10 | clean | clean (O6, O10) | clean | guards (clean on both seeds) |
+| O7 | | camera-jump 1 (1.7 m, x 132, y 12, walk-drill-doors) | camera-jump 1 (8.7 m) | red, both seeds |
+| O8 | | clean | clean | a guard (clean on both seeds) |
+| O11 | height-jump 12 (1.26 m) | | clean | red, both seeds |
+| O12 | W8 86.776, M10_behind_m 5.507, M10_hfov0_deg 62 | the same three | the same three | red, both seeds |
+| O13 | car 62, walk 86.776 | | | red, both seeds |
+| O14 | every R2 and L2 share 1 | | | red, both seeds |
+| O15 | 0, 0.9, 1.112, 1.6 m/s | | | red, both seeds |
+
+Guards, marked: O3, O5, O6, O8, O9, O10 and O19 pass on the head on both seeds and are kept as regression guards for
+the merge of pc2/fix-b3 (round 2 saw each fail in its own runs). Every other oracle is red on the head from the missing
+capability, on both seeds (O4 on seed 20261207 alone). Not read: prompt-wrong-buttons (2,153 drive, 1,625 walk, 659 b3)
+and words-overlap (20 drive, 8 walk), B3b's.

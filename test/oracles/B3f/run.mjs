@@ -1,6 +1,6 @@
 // B3f oracles: node test/oracles/B3f/run.mjs DIST [--out RESULT.json] [--seed N] [--only O1,O7] [--quick] [--from DIR]
 // Each oracle names its source line (STAGE-1-PROMPT heading 5 B3f, its Finish). README.md has the table.
-// Opened by hb-20261218-1743-verify (18 Dec 2026), in hand: not yet "B3f tests red"; O16 to O19 (own.mjs) and O15's
+// Opened by hb-20261218-1743-verify (18 Dec 2026), made red by hb-20261218-1956-verify; O16 to O19 (own.mjs) and O15's
 // amendment by hb-20261218-1854-verify. Read-only to the builder once red.
 // The frozen AI playtester (pt/, production/lane/playtest from origin/pc2/playtest-feel at c2b7ccbf2: the tester the
 // Finish names, with the feel table) runs with no model on all three labs (drive, walk, b3) and each seed, at its feel
