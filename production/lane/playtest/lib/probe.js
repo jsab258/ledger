@@ -294,7 +294,11 @@
     orbitStep();
     // the camera jumping: more than camJumpM in one logic step while what it follows moved under a metre
     const cam = cameraNow(), tgt = inCar ? [c.x, c.z] : [t.x, t.z], lc = PT.lastCam;
-    if (cam && lc && !(PT.steps <= (PT.cutUntil || -1)) && Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z) > 1.5 && Math.hypot(tgt[0] - lc.tx, tgt[1] - lc.ty) < 1) trip('camera-jump', `the camera jumped ${Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z).toFixed(1)} m in one step while ${inCar ? 'the cab' : 'Frank'} hardly moved`, { x: tgt[0], y: tgt[1] });
+    // a cut the game itself makes (through a door into another room, a reset: player.js snapCam counts them in
+    // LEDGER.cam.cuts) is not a jump
+    const cuts = lg && lg.cam ? lg.cam.cuts || 0 : 0, cutNow = cuts !== (PT.lastCuts || 0);
+    PT.lastCuts = cuts;
+    if (cam && lc && !cutNow && !(PT.steps <= (PT.cutUntil || -1)) && Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z) > 1.5 && Math.hypot(tgt[0] - lc.tx, tgt[1] - lc.ty) < 1) trip('camera-jump', `the camera jumped ${Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z).toFixed(1)} m in one step while ${inCar ? 'the cab' : 'Frank'} hardly moved`, { x: tgt[0], y: tgt[1] });
     if (cam) PT.lastCam = { x: cam.x, y: cam.y, z: cam.z, tx: tgt[0], ty: tgt[1] };
     // test setup for the fist drills (lib/feel.mjs, as feel_numbers.py): the man struck stands still unless staggered
     if (PT.keepStill && lg.F && lg.F.foes) for (const f of lg.F.foes) if (f.st !== 'stagger' && f.st !== 'still') f.st = 'still';
