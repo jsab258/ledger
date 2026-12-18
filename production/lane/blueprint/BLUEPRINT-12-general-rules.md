@@ -458,7 +458,7 @@ G33 to G36 were added on 18 Dec 2026 by the generalising pass (production/resear
 - Questions it must answer: none counted; drafted by the special-case sweep of 18 Dec (SC08: one named neighbour took him in and one named man came on the third beating by count).
 - Designed by: the generalising pass of 18 Dec (production/research/lane/GENERALISE-2026-12.md).
 - Parts that cite it (6): BLUEPRINT-01 1.3.9, WI-P15; BLUEPRINT-02 2.16; BLUEPRINT-04 4.3.8; BLUEPRINT-07 7.9; G08 (its step-in and who-gathers rows read for a man down)
-- Law 3, with law 7 (every role two deep: whoever holds the tie, not one named man). Rules: G08, G12, G22; R15. Stage 1 (Frank beaten, S08), the rest of the town stage 2.
+- Law 3, with law 7 (every role two deep: whoever holds the tie, not one named man). Rules: G08, G12, G22; R15. Built in the first build stage through 1.3.9's own coverage line (step C25, proved by S08, Frank beaten), which this rule's Frank case is; the rest of the town stage 2. A pointer rule with no coverage line of its own (the build may add G34 to 1.3.9's line).
 - Status: proposed; DECIDED within canon for him to overturn. Cost: one weighing when a man down is first seen, and a fetch errand for the tie holders who hear.
 
 ### G35 Every named vehicle keeps a driving name
