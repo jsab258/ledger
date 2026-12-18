@@ -1,12 +1,77 @@
 {
- "kind": "slice",
+ "kind": "oracle ruling",
  "step": "B3f",
  "attempt": 1,
  "slice": 2,
- "run": "hb-20261218-2154-build",
+ "run": "hb-20261218-2256-verify",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T22:55+01:00",
- "status": "oracle flagged",
+ "written": "2026-12-18T23:00+01:00",
+ "oracle": "O16 a (B-230), O18 (B-231)",
+ "kept": true,
+ "decision_line": "B-231",
+ "why": "O16 a amended (B-230): own.mjs read data/tune.json's rows under rows, the file keeps them under numbers, so it could never pass; it reads numbers now (stage-1-build 3f1128fc9), red on the head, the four built on this branch. O18 kept (B-231): his walking pick of 79 is the step's own and the game has nothing to mend; the S01 walk driver is what was tuned to the old 86 lens. It is unfrozen for B3f (build/frozen-drivers.json, as at B-085), so the builder may mend its cue, still by what the door shows (plates, signs, the road cue), never by positions (test/oracles/A4/README.md); it is read and frozen again at B3f's green. The audit line of 18 Dec 2026 23:05 in build/DECISIONS.md on stage-1-build records both.",
+ "next_action": "Merge origin/stage-1-build (3f1128fc9 or later). Mend test/drivers/S01/walk.mjs's turn into Quay Street for the 79 lens by what the door shows (never positions); run A4's oracles and O18 on both seeds. Then the slice 2 list: O4 (dark pictures against the yard's brick and backing away), O1 (two 1.6 m camera jumps at the south edge), O11 (0.74 m height jump at the north edge), O14 (throttle share 0.01 at 25% and 0.288 at 50%); then the walk and b3 labs and seed 20261207 whole, two at a time; O16 to O19 and B1-O2.",
+ "working_note": {
+  "built": [
+   "His two fields of view and fix-b3's tune rows in data/tune.json (B-229): car 78 at rest, the speed rows in proportion and the yard camera straight between them; walking 79; camera back 6.3; quarter tilt walks; the four rooms open.",
+   "The cab camera's hand swing in its tune row at 8 rad/s (B-214 moved back).",
+   "The Doors drill's last goal by the pick (in_room with tried); the stair named 'The stair to the flat: locked'.",
+   "O16 a flagged (B-230): the oracle reads t.rows; tune.json's rows are 'numbers'.",
+   "The jammed cab's two lines name Frank, not the stale Tom (src/talk_lines.js)."
+  ],
+  "next": [
+   "Wait for the rulings on B-230 (O16 a reads t.rows) and B-231 (his 79 across leaves the frozen S01 walk driver short of the Quay Street corner on both seeds: O18 and S01's regression).",
+   "O4: the yard reads too dark at noon from the cab and on foot (mean 34 to 40 of 255, the bar 40): against the brick wall (P06, P07), at the south edge backing away (P13) and on the 4 in 100 slope backing away (P14), drive lab seed 1990; the head had it on seed 20261207 only, so the wider car view (78) and the camera at 6.3 m take in more dark tarmac: light the yard's ground or walls, not the lens.",
+   "O1: one camera-jump of 1.6 m (bar 1.5) in drive-edges, full throttle into the yard's south edge with a light left steer, in the step the cab stops (x 31.7, y 27.6; the run's replay P12); its cause not yet looked at. The head's 6.9 m jumps did not come back.",
+   "O11: the cab's drawn height jumps 0.74 m at the north edge at low speed from 45 degrees (the head's 1.26 m): the cab's wheels over the edge.",
+   "O14: the throttle's thrust at part travel is low (A_thr_share 0.01 at 25%, 0.288 at 50%; the brake is proportional): src/qr/cab.js passes the trigger's travel as thr, so the engine's own curve or gears flatten it; make the drive at 25 and 50% follow the travel.",
+   "Then the tester's walk and b3 labs on seed 1990 and all three on 20261207, two at a time with nothing else beside them (with a third browser they ran at about half speed); read with run.mjs DIST --from DIR --seed N; then B1 run.mjs --only O2,O6 (O19).",
+   "Owed to their owners (B-229): the driving sheet's M10 row (78 at rest, the speed rows in proportion), B2's O4 (60 to 65 now fails by design), BLUEPRINT-01 and 05's camera lines (79), the camera ruling's 86 in STAGE-1-PROMPT heading 2. The town cab's two feel rows repeat the yard's car rows (two owners, older than this step).",
+   "data/tune.json is about 200 bytes under the 512,000 cap: shorten a row's text before adding one."
+  ],
+  "files": [
+   "data/tune.json: the camera rows (car.camera_*), feel.on_foot_view_up_down_degrees, code.top.player.l, kit.interiors; at the 500 KB cap (about 200 bytes left)",
+   "src/qr/camera.js fovAlong and src/cabcam.js camFovAt: the cab camera's field of view straight between the rest, 30, 60 and 90 mph rows",
+   "src/labs.js goal check: in_room with tried (B-229); data/labs.json LAB-WALK-DOORS goal 2",
+   "src/player.js the locked way's prompt (B-227, B-229)",
+   "test/builder/b3f_stairhall_probe.mjs: plays the Doors drill and takes the stair hall's pictures",
+   "test/oracles/B3f/own.mjs (read-only): O16 a's t.rows read (B-230); O18 runs the frozen S01 walk driver first"
+  ],
+  "tests_ran": [
+   {
+    "test": "node build.mjs; harness/numbers.mjs; harness/determinism_lint.mjs (LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules)",
+    "result": "build 3a536806f702 (commit cca554e12); both lints clean"
+   },
+   {
+    "test": "test/builder/b3f_stairhall_probe.mjs dist 1990",
+    "result": "the B1 frozen Doors driver finishes ('doors and prompts: complete'); the stair hall at the pick mean 174 to 186 of 255, 1% near black; the pick reads 'Through the door to Mickey's office, the front room / The stair to the flat: locked'"
+   },
+   {
+    "test": "B3f run.mjs --seed 1990 --only O16 (build 3a536806f702)",
+    "result": "FAIL on a alone: all four read built false although kit.interiors holds them (B-230); b passes (32 rays, 2.427 to 3.125 m); c passes (no upstairs room, the driver finished)"
+   },
+   {
+    "test": "B3f run.mjs --seed 1990 --only O17,O18 (build 3a536806f702)",
+    "result": "O17 PASS (place 'the yard', no gap). O18 FAIL: the frozen S01 walk driver never came to Mickey's door (places 12, near 0); after Rinaldi's the Quay Street plate never came near (B-231); on 9f8f890c667f the same walk reached the door"
+   },
+   {
+    "test": "the frozen S01 walk driver alone (scratch probe), seed 1990, the build with feel.on_foot_view_up_down_degrees at 56, all else equal",
+    "result": "reaches Mickey's door ('Go into Mickey's', x 123, y 9.5): the lens alone turns the walk (B-231)"
+   },
+   {
+    "test": "the frozen S01 walk driver alone, seed 20261207, build 3a536806f702 (79 across)",
+    "result": "FAIL: never came to Mickey's door (places 12, near 0), stopped at x 99.7, y 4.5"
+   },
+   {
+    "test": "the frozen tester, walk lab, seed 1990, whole (build 3a536806f702)",
+    "result": "cut off at 22:37 (stopped by the builder so the drive lab could finish): walk-owner-list 9 trips, walk-pad-check 0, walk-drill-pace 263 trips whose pictures are all prompt-wrong-buttons (B3b's); not a result"
+   },
+   {
+    "test": "the frozen tester, drive lab, seed 1990, whole (build 3a536806f702), read by run.mjs --from",
+    "result": "NOT YET, 8 machine faults: camera-jump 2 (1.6 m, south edge), height-jump 1 (0.74 m, north edge), too-dark 4 (mean 34 to 40), A_thr shares low; no cab-in-solid, ground, get-in or feel-outside fault; O13 PASS (car 78, walk 78.996)"
+   }
+  ]
+ },
  "what_changed": [
   "B-229: data/tune.json takes the ruling's list: pc2/fix-b3's rows less the three in data/look.json (car.camera_back_m 6.3, code.top.player.l 0.05, kit.interiors with the four opened buildings); his car pick car.camera_fov_rest_deg 78, the 30, 60 and 90 mph rows times 78/62 (84.3, 93.1, 101.9), the yard's camera straight between the four rows (src/qr/camera.js fovAlong via src/cabcam.js camFovAt); the town cab's two feel rows the same; his walking pick feel.on_foot_view_up_down_degrees 49.75 (79.0 across), cam.street.lens_deg, cam.fov_default_deg and data/labs.json's lens row 79.",
   "B-229: B-214's second owner moved back: camHandSwing leaves src/qr/params.js for car.camera_hand_swing_rad_s, at 8 rad/s (B-214's note: under the tester's 1.5 m camera-jump bar). B-128 and B-194 not touched by this step (B-194 has no tune row).",
@@ -120,7 +185,6 @@
   ]
  },
  "owed_art": [],
- "faults": [],
  "decision_lines": [
   "B-229",
   "B-230",
@@ -135,68 +199,5 @@
    "oracle": "O18 (and S01's walk as regression: the frozen test/drivers/S01/walk.mjs)",
    "decision_line": "B-231"
   }
- ],
- "working_note": {
-  "built": [
-   "His two fields of view and fix-b3's tune rows in data/tune.json (B-229): car 78 at rest, the speed rows in proportion and the yard camera straight between them; walking 79; camera back 6.3; quarter tilt walks; the four rooms open.",
-   "The cab camera's hand swing in its tune row at 8 rad/s (B-214 moved back).",
-   "The Doors drill's last goal by the pick (in_room with tried); the stair named 'The stair to the flat: locked'.",
-   "O16 a flagged (B-230): the oracle reads t.rows; tune.json's rows are 'numbers'.",
-   "The jammed cab's two lines name Frank, not the stale Tom (src/talk_lines.js)."
-  ],
-  "next": [
-   "Wait for the rulings on B-230 (O16 a reads t.rows) and B-231 (his 79 across leaves the frozen S01 walk driver short of the Quay Street corner on both seeds: O18 and S01's regression).",
-   "O4: the yard reads too dark at noon from the cab and on foot (mean 34 to 40 of 255, the bar 40): against the brick wall (P06, P07), at the south edge backing away (P13) and on the 4 in 100 slope backing away (P14), drive lab seed 1990; the head had it on seed 20261207 only, so the wider car view (78) and the camera at 6.3 m take in more dark tarmac: light the yard's ground or walls, not the lens.",
-   "O1: one camera-jump of 1.6 m (bar 1.5) in drive-edges, full throttle into the yard's south edge with a light left steer, in the step the cab stops (x 31.7, y 27.6; the run's replay P12); its cause not yet looked at. The head's 6.9 m jumps did not come back.",
-   "O11: the cab's drawn height jumps 0.74 m at the north edge at low speed from 45 degrees (the head's 1.26 m): the cab's wheels over the edge.",
-   "O14: the throttle's thrust at part travel is low (A_thr_share 0.01 at 25%, 0.288 at 50%; the brake is proportional): src/qr/cab.js passes the trigger's travel as thr, so the engine's own curve or gears flatten it; make the drive at 25 and 50% follow the travel.",
-   "Then the tester's walk and b3 labs on seed 1990 and all three on 20261207, two at a time with nothing else beside them (with a third browser they ran at about half speed); read with run.mjs DIST --from DIR --seed N; then B1 run.mjs --only O2,O6 (O19).",
-   "Owed to their owners (B-229): the driving sheet's M10 row (78 at rest, the speed rows in proportion), B2's O4 (60 to 65 now fails by design), BLUEPRINT-01 and 05's camera lines (79), the camera ruling's 86 in STAGE-1-PROMPT heading 2. The town cab's two feel rows repeat the yard's car rows (two owners, older than this step).",
-   "data/tune.json is about 200 bytes under the 512,000 cap: shorten a row's text before adding one."
-  ],
-  "files": [
-   "data/tune.json: the camera rows (car.camera_*), feel.on_foot_view_up_down_degrees, code.top.player.l, kit.interiors; at the 500 KB cap (about 200 bytes left)",
-   "src/qr/camera.js fovAlong and src/cabcam.js camFovAt: the cab camera's field of view straight between the rest, 30, 60 and 90 mph rows",
-   "src/labs.js goal check: in_room with tried (B-229); data/labs.json LAB-WALK-DOORS goal 2",
-   "src/player.js the locked way's prompt (B-227, B-229)",
-   "test/builder/b3f_stairhall_probe.mjs: plays the Doors drill and takes the stair hall's pictures",
-   "test/oracles/B3f/own.mjs (read-only): O16 a's t.rows read (B-230); O18 runs the frozen S01 walk driver first"
-  ],
-  "tests_ran": [
-   {
-    "test": "node build.mjs; harness/numbers.mjs; harness/determinism_lint.mjs (LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules)",
-    "result": "build 3a536806f702 (commit cca554e12); both lints clean"
-   },
-   {
-    "test": "test/builder/b3f_stairhall_probe.mjs dist 1990",
-    "result": "the B1 frozen Doors driver finishes ('doors and prompts: complete'); the stair hall at the pick mean 174 to 186 of 255, 1% near black; the pick reads 'Through the door to Mickey's office, the front room / The stair to the flat: locked'"
-   },
-   {
-    "test": "B3f run.mjs --seed 1990 --only O16 (build 3a536806f702)",
-    "result": "FAIL on a alone: all four read built false although kit.interiors holds them (B-230); b passes (32 rays, 2.427 to 3.125 m); c passes (no upstairs room, the driver finished)"
-   },
-   {
-    "test": "B3f run.mjs --seed 1990 --only O17,O18 (build 3a536806f702)",
-    "result": "O17 PASS (place 'the yard', no gap). O18 FAIL: the frozen S01 walk driver never came to Mickey's door (places 12, near 0); after Rinaldi's the Quay Street plate never came near (B-231); on 9f8f890c667f the same walk reached the door"
-   },
-   {
-    "test": "the frozen S01 walk driver alone (scratch probe), seed 1990, the build with feel.on_foot_view_up_down_degrees at 56, all else equal",
-    "result": "reaches Mickey's door ('Go into Mickey's', x 123, y 9.5): the lens alone turns the walk (B-231)"
-   },
-   {
-    "test": "the frozen S01 walk driver alone, seed 20261207, build 3a536806f702 (79 across)",
-    "result": "FAIL: never came to Mickey's door (places 12, near 0), stopped at x 99.7, y 4.5"
-   },
-   {
-    "test": "the frozen tester, walk lab, seed 1990, whole (build 3a536806f702)",
-    "result": "cut off at 22:37 (stopped by the builder so the drive lab could finish): walk-owner-list 9 trips, walk-pad-check 0, walk-drill-pace 263 trips whose pictures are all prompt-wrong-buttons (B3b's); not a result"
-   },
-   {
-    "test": "the frozen tester, drive lab, seed 1990, whole (build 3a536806f702), read by run.mjs --from",
-    "result": "NOT YET, 8 machine faults: camera-jump 2 (1.6 m, south edge), height-jump 1 (0.74 m, north edge), too-dark 4 (mean 34 to 40), A_thr shares low; no cab-in-solid, ground, get-in or feel-outside fault; O13 PASS (car 78, walk 78.996)"
-   }
-  ]
- },
- "minutes": 61,
- "next_action": "The verifier rules on B-230 (O16 a reads data/tune.json's rows as t.rows; the file keeps them under 'numbers') and B-231 (his walking lens of 79 leaves the frozen S01 walk driver short of the Quay Street corner on both seeds; at 56 it reaches the door). Then the builder mends the drive lab's faults on seed 1990: O4 the yard too dark at noon (mean 34 to 40), O1 a 1.6 m camera jump at the south edge, O11 a 0.74 m height jump at the north edge, O14 the throttle at 25 and 50% travel; runs the walk and b3 labs and seed 20261207 whole, two at a time; then O16 to O19 and B1-O2."
+ ]
 }
