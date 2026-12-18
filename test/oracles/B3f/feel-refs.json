@@ -1,0 +1,11 @@
+{
+  "M10_hfov0_deg": [75.0, 83.0, "deg", "GTA V chase camera, field of view across the frame at low speed in town; 5 frames by the two vanishing points (FEEL-REFS-2026-12-17.md, readings R1 to R5)", "measured: 5 frames, one game, median 77.6"],
+  "M10_behind_m": [5.8, 7.1, "m", "GTA V chase camera, camera behind the car's centre, from the car's width on screen (Bravado Buffalo, about 1.905 m wide); 5 frames (readings R6 to R10)", "measured: 5 frames, one game, median 6.3"],
+  "M10_height_m": [1.65, 2.0, "m", "GTA V chase camera, camera height over the road, from the roof's place below the horizon; 5 frames (readings R6 to R10)", "measured: 5 frames, one game, median 1.82"],
+  "M10_hfov30_deg": [76.0, 86.0, "deg", "GTA V chase camera while moving; the speed of each frame is not known, so this is the low-speed band, never narrower, widened upward", "estimate: no frame at a known 30 mph"],
+  "W8_hfov_walk_deg": [75.0, 82.0, "deg", "GTA V and RDR2 on-foot camera, field of view across the frame; 5 frames by the two vanishing points (readings R11 to R15)", "measured: 5 frames, two games, median 79.1"],
+  "W5_cam_straight_m": [4.2, 5.6, "m", "GTA V on foot, camera to the walking man, from his height on screen (1.75 m taken) and the focal length; 2 frames (readings R16, R17)", "estimate: 2 frames, below the method's five"],
+  "W6_cam_up_m": [1.8, 2.4, "m", "GTA V on foot, camera height over the man's feet, from the horizon and his height on screen; 1 frame (reading R16)", "estimate: 1 frame"],
+  "W4_walk_mps": [1.4, 2.2, "m/s", "GTA V on foot, ground speed from the paving's flow under the camera over 0.05 to 0.1 s, before he stops; 1 stretch (reading R18); walk or jog not certain", "estimate: 1 stretch"],
+  "W2_walk_stop_s": [0.6, 1.2, "s", "GTA V on foot, from steady speed to standing, by the same ground flow; 1 stop (reading R18); the player's own easing of the stick is inside this number", "estimate: 1 stop"]
+}

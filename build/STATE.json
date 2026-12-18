@@ -5837,6 +5837,30 @@
    },
    "session_ms": "not reported",
    "note": "Went on from the in-hand entry (neither commit's code moved; build ed1c215fa54a remade the same). Ready-made start matched; no replay for B2f on lane-2026-11. Second pass of both driving runs, run side by side: every oracle passes on both seeds with the first pass's verdicts and fault counts, so check 2 is done. Owed: checks 3 to 7. Fifth session on the check, past the three-session line; not failed, as nothing has failed: for the advisor to rule. No pictures judged, no attempt counted. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-1743-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-18T17:43+01:00",
+   "end": "2026-12-18T18:42+01:00",
+   "minutes": 59,
+   "status": "green",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 184,
+     "cache_read": 12332442,
+     "cache_write": 168945,
+     "output": 37462
+    },
+    "total": 12539033,
+    "messages": 95,
+    "models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "session_ms": "not reported",
+   "note": "Finished B2f's check from in_hand (sixth verify role on it): check 3 route R on seed 20261207 (B2-O2 with its reload twin) pass; check 4 A4-O4 and B1-O3 pass on both seeds; check 5 lints, dead rules, validator, cover check clean, faults 0; check 6 B-213 to B-224 accepted; check 7 hand-off valid, rows homed; check 8 no floor. B2f green (17f0c98b5), closing B1 finding 1 and B2 finding 2; B1 finding 3 left open. Then opened B3f: oracles written, b3 lab red on seed 1990, the rest in in_hand. Pictures: none judged. Not wholly blind: this session read other steps' session lines naming their builders before the check, which judged nothing by eye. Tracker: see below. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6686,8 +6710,13 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "B2f green at 18:01 on 18 Dec by hb-20261218-1743-verify; nothing in hand"
+  "step": "B3f",
+  "job": "opening",
+  "by": "hb-20261218-1743-verify",
+  "at": "2026-12-18T18:41+01:00",
+  "build": "stage-1-build 17f0c98b5 (B2f green), game build ed1c215fa54a",
+  "done": "test/oracles/B3f/ written (not frozen, not yet red-committed): pt/ the frozen tester from origin/pc2/playtest-feel c2b7ccbf2, feel-refs.json from the same commit, checks/ from B2f's lists, run.mjs with O1 to O15, README.md with the table and the owed O16 to O19. Head runs, seed 1990, three at once on 4 cores (load 7 to 10): the b3 lab finished (NOT YET, 5 machine faults: camera-jump 8.7 m walking to the parked saloon's door, prompt-wrong-buttons 682 (B3b's, read by no oracle), feel-outside W8_hfov_walk_deg 86.776 (75 to 82), M10_behind_m 5.507 (5.8 to 7.1), M10_hfov0_deg 62 (75 to 83)); on it O1 and O7 FAIL (the camera jump), O12, O13 (car 62, walk 86.776), O14 (every R2 and L2 share 1) and O15 (0, 0.9, 1.112, 1.6 m/s) FAIL, each from the missing capability; O3, O5, O6, O8, O9, O10, O11 clean on the b3 lab alone. The drive and walk runs were still going at 18:40 (drive at drive-edges, walk at feel-foot) and end with this session.",
+  "next": "Owed before 'B3f tests red': the head runs of drive and walk on seed 1990 and of all three labs on seed 20261207, at most two at once; each oracle's red named against the fault it shows, or kept as a guard if it passes (O3, O5, O6, O8 to O11 may be guards: the round-2 faults they name were seen in q1-drive and q1-walk, build 1ce4410b2a41); the replays of jsab258/ledger-reading playtest-runs/2026-12-18-pc2-b3 (not reachable from this session) added as oracles if a verifier can reach them; O16 to O19 written (README); WALK_FOV_TOL calibrated; then commit 'B3f tests red', STATE B3f status red, attempts 1, slices 0, slices_left 4."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
