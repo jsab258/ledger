@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261218-1948-b3bopus",
- "role": "advisor",
- "step": "-",
- "claimed": "2026-12-18T18:48:17+00:00",
- "refreshed": "2026-12-18T18:48:23+00:00",
- "state": "stopped"
+ "run": "hb-20261218-1956-verify",
+ "role": "verify",
+ "step": "B3f",
+ "claimed": "2026-12-18T18:56:54+00:00",
+ "refreshed": "2026-12-18T18:56:54+00:00",
+ "state": "claimed"
 }
