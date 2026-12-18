@@ -3,7 +3,7 @@
  "role": "verify",
  "step": "B2f",
  "claimed": "2026-12-18T12:46:18+00:00",
- "refreshed": "2026-12-18T13:11:36+00:00",
+ "refreshed": "2026-12-18T13:16:38+00:00",
  "state": "alive",
  "stage": "5 after the builder"
 }
