@@ -1304,11 +1304,13 @@ export function stepCamera(dt) {
   // PC2-2 (17 Dec): with his back right against a shop front even the shortest arm ends inside it; the camera then
   // makes for the clear place over him (below) and eases there, instead of easing into the wall and being thrown
   // out of it every few steps (the tester: 2.4 m camera jumps outside Laverack's and Regent House)
-  if (!room && !mapRoom && !t.inCar && cameraBlocked(px, pz, 0)) {
-    // B3f (B-228; its Finish: "the camera with his back to a building at its door not looking down onto the road"):
-    // with his back to a front the camera first comes in over a shoulder, at the height it looks from, as far behind
-    // him as is clear (at the nearest, beside him), and looks past him along his way; only when neither shoulder is
-    // clear does it make for the clear place over him, which looked down onto the road (53 degrees at Mickey's door)
+  // B3f (B-228; its Finish: "the camera with his back to a building at its door not looking down onto the road"):
+  // with his back right against a front (the arm at its shortest and no shoulder clear of it by the arm's margin) the
+  // camera comes in over a shoulder at the height it looks from, as far behind him as is clear (at the nearest, beside
+  // him), and looks past him along his way; it no longer rises over him and looks down onto the road (53 to 74 degrees
+  // at Mickey's door). Only when neither shoulder is clear does it make for the clear place over him, as before.
+  const backToFront = !room && !mapRoom && !t.inCar && !F.on && !shoulder && d < dist && d <= N_MAX_ARG_0_0P9;
+  if (backToFront || (!room && !mapRoom && !t.inCar && cameraBlocked(px, pz, 0))) {
     let wall = null;
     for (const sd of cam.side === -1 ? [-1, 1] : [1, -1]) {
       for (let s = d; s >= 0 && !wall; s -= N_S_0P35) {
@@ -1324,7 +1326,7 @@ export function stepCamera(dt) {
       squeeze *= FEELT.shoulderKeepsOfRiseShare;
       ax = fx * FEELT.roomSqueezeAheadMetres;
       az = fz * FEELT.roomSqueezeAheadMetres;
-    } else {
+    } else if (cameraBlocked(px, pz, 0)) {
       const ups = [
         [tx - fx * cp * N_TX, tz - fz * cp * N_TZ, ty + N_TY_2P6],
         [tx - fx * N_FX, tz - fz * N_FZ, ty + N_TY_3P4],
