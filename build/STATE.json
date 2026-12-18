@@ -962,10 +962,10 @@
     1.0
    ],
    "mark": "first, Opus",
-   "status": "building",
-   "attempts": 1,
-   "slices": 4,
-   "slices_left": 0,
+   "status": "red",
+   "attempts": 2,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 236.2,
    "need": 0,
    "builder": "opus, trial",
@@ -1016,7 +1016,15 @@
      "why": "the dark halls are real: unlocked doors open onto plots with no inside drawn; the mend within the builder's paths is to lock those doors for stage 1 (INV-24, data/map.json), not the guarded kit.interiors, whose widening is the advisor's later choice",
      "ruling_commit": "1e419a835"
     }
-   ]
+   ],
+   "last_failure": {
+    "attempt": 1,
+    "at": "2026-12-18T01:50+01:00",
+    "by": "hb-20261218-0050-verify and hb-20261218-0143-verify",
+    "check": "2 oracles (O11)",
+    "commit": "b714fd1c5",
+    "what": "build 7f6ef36b8594 (stage-1-wip/B2f 0f9bfda68 merged with stage-1-build 911daa4d5): check 1 guard judged acceptable (the three guarded changes are the second account's, before slice 1); the driving playtester whole, seed 1990, clean for every B2f oracle; the slice 4 hand-off's own recording replayed on the walking lab, seed 1990: O11 frank-under-ground 4 trips, 0.50 m under the drawn yard ground by the wall behind 6 Quay Street (x 106, y 20). Not run: the rest of the walking run, seed 20261207, own plays, checks 3 to 7. Failure note and picture on stage-1-wip/B2f"
+   }
   },
   {
    "id": "B3b",
@@ -5543,6 +5551,24 @@
    "session_tokens_note": "this role's share: the session's token_split.py --self less the first four roles'",
    "session_ms": "not reported",
    "note": "Check of B2f begun, not finished (in_hand). Check 1 judged; the driving playtester whole on seed 1990 clean for O1 to O6 and O12; the walking run lost twice (a container restart, then the lease's limit). The slice 4 hand-off already names O11 red on the walking run. No pictures judged, no attempt counted. Fifth role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-0143-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-18T01:43+01:00",
+   "end": "2026-12-18T01:50+01:00",
+   "minutes": 7,
+   "status": "red",
+   "result": "attempt 1 failed at check 2 (O11)",
+   "session_tokens": {
+    "fresh_input": 71,
+    "cache_read": 2962010,
+    "cache_write": 80795,
+    "output": 12069
+   },
+   "session_ms": "not reported",
+   "note": "Went on from the in-hand entry (neither commit moved). Ready-made start assembled; build 7f6ef36b8594 rebuilt the same. Replayed the slice 4 hand-off's own O11 recording on the walking lab, seed 1990: frank-under-ground 4 trips, 0.50 m under the drawn yard ground by the wall behind 6 Quay Street, reproduced, so check 2 fails and attempt 1 fails. No pictures judged (a machine fail), so no blind judge run. Failure note and picture pushed to stage-1-wip/B2f (b714fd1c5) with the branch brought up to date. Status red for attempt 2, slices_left 4. The note asks the builder to flag O11 if the probe there reads the wall's top as the ground. Seen in passing: the re-centre drill's panel reads 'Camera re-centre: : Press H' (a doubled colon), for O13 at the next check. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6374,27 +6400,7 @@
    "why": "the builder's flag B-183: the fixed window (600 to 1,800 steps from launch, replay 600) assumed drills of 30 s and more, which no blueprint line sets; calibrated on 74111f68da40, O2 route pick seed 1990 passes with every reload inside its drill"
   }
  ],
- "in_hand": {
-  "step": "B2f",
-  "job": "check (attempt 1, slices out)",
-  "by": "hb-20261218-0050-verify",
-  "at": "2026-12-18T01:36+01:00",
-  "commits": {
-   "wip": "0f9bfda68",
-   "stage_1_build": "911daa4d5",
-   "build": "7f6ef36b8594 (the wip merged with stage-1-build; same build as the builder's final)"
-  },
-  "done": [
-   "check 1, read-only guard from the merge-base: three guarded changes, all the second account's work present before slice 1 (build/HANDOFF-PC2.md, which the step's Reads line names; data/tune.json, three new rows code.top.player.recentre_* only, no existing row changed; test/drivers/lab-driving/drive-lib.mjs, the Reset read from data/labs.json, B-216). Judged acceptable as the step's own subject; the audit lines still to write at the check's end. Commit guard clean.",
-   "check 2, the driving playtester whole, seed 1990, build 7f6ef36b8594 (finished 01:04): none of the kinds O1 to O6 and O12 read, and no cab-in-solid, frank-in-solid or frank-under-ground in it; its other trips (cannot-get-in 5, too-dark 2, camera-jump 1, prompt-wrong-buttons 1, words-overlap 1, reset-wrong 1, cab-under-ground-logic 1) are read by no B2f oracle in the driving run"
-  ],
-  "left": [
-   "the walking playtester whole on seed 1990 (O8 to O11, O13): two starts lost, the first to a container restart at about 01:00, the second stopped at 01:34 for the lease's limit while it was still replaying the driving run first (run.mjs plays both labs for O9 and O11; it took over 29 minutes this time against 14 the first)",
-   "the slice 4 hand-off names O11 red on the whole walking run, seed 1990: frank-under-ground 0.50 m at the back-yard wall behind 6 Quay Street (around x 106, y 20), 4 trips; its recording is test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json on the branch. Reproduce that first: a red there fails check 2",
-   "seed 20261207, both labs; the own plays (--own); checks 3 to 7"
-  ],
-  "note": "The next verify session goes on from this if neither commit has moved. Run one playtester at a time; a whole run of both labs takes 30 to 45 minutes."
- },
+ "in_hand": null,
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
