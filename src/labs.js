@@ -69,7 +69,7 @@ export function labsMenuHTML() {
     : l.id === 'LAB-DRIVE' && l.built
       ? `<div class="labopt"><button class="btn" data-act="labdrive">${esc(l.name)}</button>${why(l)}</div><div class="labopt"><button class="btn alt" data-act="drivedrills">${esc(l.name)}: the six drills</button><span class="why">Six set drills on the yard, each from the same start.</span></div>`
       : `<div class="labopt labrow"><span class="btn off">${esc(l.name)}</span><span class="why">Not built yet.</span></div>`).join('');
-  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Labs</h1><p>Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Labs</h1><p>Each lab is a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
 }
 // 6.11.3 (B3): the Driving yard's six drills, named in one panel (the Labs menu opens it from its Driving yard entry)
 export function drivingYardHTML() {

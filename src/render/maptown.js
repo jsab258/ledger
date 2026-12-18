@@ -745,6 +745,7 @@ export function buildMapTown(scene, offset, renderer) {
     };
     const brick = M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
     const inside = interiors.has(p.id);
+    const fu = fd ? clamp(uOf(fd), -hw + doorW / 2 + 0.1, hw - doorW / 2 - 0.1) : null;
     const stone = [], sashes = [], trims = [];
     // the carcass (5.3.1 terrace carcass kit): solid, or walls round a room where the story goes in
     const shell = [];
@@ -757,7 +758,19 @@ export function buildMapTown(scene, offset, renderer) {
         return tbox(along ? an : ar, along ? ar : an, h, x, y, Lv + z);
       };
       shell.push(wallPiece(w, wallT, gh, 0, -hd + wallT / 2, 0), wallPiece(wallT, d, gh, -hw + wallT / 2, 0, 0), wallPiece(wallT, d, gh, hw - wallT / 2, 0, 0));
-      shell.push(wallPiece(pier, wallT, gh, -hw + pier / 2, hd - wallT / 2, 0), wallPiece(pier, wallT, gh, hw - pier / 2, hd - wallT / 2, 0), wallPiece(w, wallT, gh - head, 0, hd - wallT / 2, head));
+      if (kind === 'shop') shell.push(wallPiece(pier, wallT, gh, -hw + pier / 2, hd - wallT / 2, 0), wallPiece(pier, wallT, gh, hw - pier / 2, hd - wallT / 2, 0), wallPiece(w, wallT, gh - head, 0, hd - wallT / 2, head));
+      else {
+        // a house or a hall with a room inside has no shop glass: its front is brick all across, with only its door
+        // let into it (PC2-2: the rooms opened this round stood open to the street, the second judge's "no front wall")
+        const fv = hd - wallT / 2;
+        if (fu == null) shell.push(wallPiece(w, wallT, gh, 0, fv, 0));
+        else {
+          const l0 = -hw, l1 = fu - doorW / 2, r0 = fu + doorW / 2, r1 = hw;
+          if (l1 - l0 > 0) shell.push(wallPiece(l1 - l0, wallT, gh, (l0 + l1) / 2, fv, 0));
+          if (r1 - r0 > 0) shell.push(wallPiece(r1 - r0, wallT, gh, (r0 + r1) / 2, fv, 0));
+          shell.push(wallPiece(doorW, wallT, gh - doorH, fu, fv, doorH));
+        }
+      }
     }
     put(g, shell, brick, 'carcass');
     // the roof: slate, ridge along the street, a stack on the party wall
@@ -783,7 +796,6 @@ export function buildMapTown(scene, offset, renderer) {
       sashes.push(fq(sash[0], sash[1], u, z + sash[1] / 2, 0.03, face));
       stone.push(block(sash[0] + 0.3, 0.16, u, z - 0.08, 0.045, face), block(sash[0] + 0.3, 0.2, u, z + sash[1] + 0.1, 0.045, face));
     };
-    const fu = fd ? clamp(uOf(fd), -hw + doorW / 2 + 0.1, hw - doorW / 2 - 0.1) : null;
     const slots = (count, avoid) => {
       const out = [];
       for (let i = 0; i < count; i++) {

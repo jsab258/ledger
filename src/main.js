@@ -1240,7 +1240,7 @@ function placeDriveStart(drill) {
   t.coat = false;
   t.puff = 0;
   t.still = 0;
-  t.zone = '';
+  t.zone = 'the yard'; // PC2-2: a knock in the yard is told as on the yard (empty, the notice read "something on .")
   G.played = 0;
   resetFootsteps();
   closePick();
