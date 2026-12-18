@@ -82,7 +82,7 @@ export class Session {
     this.events.push({ step: this.step, call: 'press', args });
     if (args.device === 'pad' || args.device === 'keyboard') await this.setDevice(args.device);
     // a Reset is a cut by design (the drill's start, the camera put behind): the camera's jump check rests for it
-    if (this.cutControls && this.cutControls.has(args.control) && args.action !== 'up') await this.page.evaluate(() => { window.__pt.cutUntil = window.__pt.steps + 8; });
+    if (this.cutControls && this.cutControls.has(args.control) && args.action !== 'up') await this.page.evaluate(() => { window.__pt.cutUntil = window.__pt.steps + 8; window.__pt.cutAt = window.__pt.steps; }); // cutAt: amended 18 Dec 2026 on flag B-238 (O11), the Reset's own step
     const r = await this.door.press(args);
     if (!r || r.ok !== true) this.notes.push(`the door refused a press ${JSON.stringify(args)}: ${JSON.stringify(r)}`);
     return r;

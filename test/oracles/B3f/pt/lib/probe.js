@@ -490,7 +490,7 @@
     }
     const l = PT.lastDraw;
     if (l && l.step !== d.step) {
-      if (d.cabY != null && l.cabY != null && Math.abs(d.cabY - l.cabY) > PT.cfg.jumpM) trip('height-jump', `the cab's drawn height jumped ${(d.cabY - l.cabY).toFixed(2)} m between two frames`, { value: d.cabY - l.cabY });
+      if (d.cabY != null && l.cabY != null && Math.abs(d.cabY - l.cabY) > PT.cfg.jumpM && !(PT.cutAt != null && PT.cutAt >= l.step)) trip('height-jump', `the cab's drawn height jumped ${(d.cabY - l.cabY).toFixed(2)} m between two frames`, { value: d.cabY - l.cabY });
       if (d.frankY != null && l.frankY != null && Math.abs(d.frankY - l.frankY) > PT.cfg.jumpM && Math.abs(d.frankY - l.frankY) > 0.5 * Math.hypot(G.tom.x - (l.fx || 0), G.tom.z - (l.fy || 0))) trip('height-jump', `Frank's drawn height jumped ${(d.frankY - l.frankY).toFixed(2)} m between two frames`, { value: d.frankY - l.frankY, x: G.tom.x, y: G.tom.z });
 
     }
