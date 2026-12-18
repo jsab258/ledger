@@ -55,10 +55,18 @@
   },
   {
    "oracle": "O16",
-   "last_error": "seed 1990, build cb7cf8236ca7: a fails (kit.interiors is qs_mickeys alone, guarded, B-226); b passes (32 rays, 2.427 to 3.125 m); c passes (the Doors drill stays in mickeys_stair_hall, its driver finishes)"
+   "last_error": "both seeds (1990 on cb7cf8236ca7, 20261207 on 9f8f890c667f): a fails (kit.interiors is qs_mickeys alone, guarded, B-226); b passes (32 rays, 2.427 to 3.125 m); c passes (the Doors drill stays in mickeys_stair_hall, its driver finishes)"
   },
   {
-   "oracle": "O1, O2, O4, O5, O6, O7, O8, O9, O10, O11",
+   "oracle": "O8",
+   "last_error": "walk lab quick, seed 1990, build 9f8f890c667f: drill-not-done, Doors and prompts stuck at goal 2 (the tester on the pad for 35 s, x 132 y 13): B-227's tried_locked goal; the locked stair reads 'The stair: locked', not the cue's 'the stair to the flat'"
+  },
+  {
+   "oracle": "O4",
+   "last_error": "walk lab quick, seed 1990, build 9f8f890c667f: too-dark 1 in walk-drill-doors (40% near black, mean 29 of 255), the tester held in Mickey's stair hall by the locked stair"
+  },
+  {
+   "oracle": "O1, O2, O5, O6, O7, O9, O10, O11",
    "last_error": "b3 lab seed 1990 clean on the merge build 4ef123bf524e; the drive and walk labs not run whole this slice (the drive run was stopped at 21:09 with the other test runs, after drive-basics-keys); not yet passing on both seeds"
   }
  ],
@@ -95,9 +103,10 @@
   ],
   "proxies": [
    "The tester's whole runs this slice: the b3 lab on seed 1990 on the merge build 4ef123bf524e only (before B-227 and B-228); the drive lab was stopped after drive-basics-keys when every test run of the session was stopped at 21:09; the walk lab not run. O1 to O11 rest on the b3 lab alone here.",
-   "O18 and O16 read on seed 1990 alone."
+   "O16 to O18 read on both seeds; the tester's walk lab only in its quick form on build 9f8f890c667f (B-228), started late in the slice."
   ],
   "player_moments": [
+   "Walk lab quick, seed 1990: in the Doors drill the tester on the pad was stuck 35 s at the locked stair (the cue says the stair to the flat; the prompt says The stair: locked) in a stair hall too dark to play (mean 29 of 255).",
    "At the foot of Mickey's stair a player who wants his flat is told 'The stair: locked' with no other way named (B-227).",
    "b3 lab seed 1990 (merge build): the pad's cues still name F4 and RB (prompt-wrong-buttons 668 in 20 texts), B3b's words.",
    "b3 lab seed 1990: the cab's pedals are on or off by the door (every share 1), so a driving lab player on a real pad gets the game's pressure pedals but no test can see them until src/door.js passes the trigger's travel (B-226)."
@@ -145,7 +154,8 @@
    "Wait for the ruling on B-226. With data/tune.json free: car.camera_fov_rest_deg and feel.cab_view_across_at_rest_degrees 78, the widening rows in proportion, feel.on_foot_view_up_down_degrees 49.75, car.camera_back_m 6.3, code.top.player.l 0.05, kit.interiors with the four plots.",
    "With src/door.js free: its pad value (a trigger part-pressed) from 266338242. The driving sheet's M10 row and BLUEPRINT-01/05's camera lines are outside the builder's paths: owed in a decision line when the rows change.",
    "Run the tester whole: drive and walk labs on seed 1990, all three on 20261207 (about 30, 30 and 10 minutes; one at a time or two at once on 4 cores). Mend the drive lab's faults (O1 camera jumps near x 46 y 24 and the south edge, O2 the snooker hall, O11 the north edge, O4 the dark south edge) if the merge did not.",
-   "Check B-228 against O7 in the walk lab (shop fronts). O16 b and c, O17, O18 pass on seed 1990 and O19 on both: run O16 to O18 on seed 20261207 (each about 2 to 7 minutes)."
+   "First mend B-227's two regressions in the Doors drill: the tester never finishes goal 2 (name the locked stair with the cue's words, 'The stair to the flat: locked', or reword the cue) and Mickey's stair hall reads too dark while he stands there (its lamps or the room bounce); then rerun the walk lab and B1-O2.",
+   "O16 b and c, O17, O18 and O19 pass on both seeds on build 9f8f890c667f (O16 a is flagged); the walk lab quick showed no camera-jump or camera-in-solid after B-228."
   ],
   "files": [
    "src/player.js stepCamera: the merged camera (B-219 floor, PC2-2 shoulder, B-228 back-to-a-front); the car's stepCar call (carLeaving with analogPedals)",
@@ -169,7 +179,7 @@
    },
    {
     "test": "B3f O18 seed 1990 (build 9f8f890c667f)",
-    "result": "O18 PASS on seed 1990, build 9f8f890c667f: 4.52 degrees down at Mickey's door through 120 steps against the street's steepest 12.23 (was 53.37 after the merge, 73.75 on the head); seed 20261207 not run"
+    "result": "O18 PASS on seed 1990, build 9f8f890c667f: 4.52 degrees down at Mickey's door through 120 steps against the street's steepest 12.23 (was 53.37 after the merge, 73.75 on the head)"
    },
    {
     "test": "the frozen tester, b3 lab, seed 1990, whole (build 4ef123bf524e)",
@@ -178,6 +188,14 @@
    {
     "test": "B1 run.mjs --only O2,O6 (build 9f8f890c667f)",
     "result": "B1-O2 PASS (every walking drill whole on both seeds, with and without the route; the Doors drill finishes with its tried_locked goal) and B1-O6 PASS on both seeds (six footstep sounds, door_creak_house heard): O19 passes on build 9f8f890c667f"
+   },
+   {
+    "test": "the frozen tester, walk lab --quick, seed 1990 (build 9f8f890c667f)",
+    "result": "NOT YET, 7 machine faults: drill-not-done 1 (Doors goal 2), too-dark 1 (Doors drill), the three guarded feel rows, prompt-wrong-buttons 1,345 and words-overlap 90 (B3b's); no camera-jump, camera-in-solid, frank-in-solid or ground fault"
+   },
+   {
+    "test": "B3f run.mjs --seed 20261207 --only O16,O17,O18 (build 9f8f890c667f)",
+    "result": "O16 FAIL on a alone (b and c pass); O17 PASS (place 'the yard', no gap); O18 PASS (4.52 degrees at the door against the street's 12.23)"
    }
   ]
  }
