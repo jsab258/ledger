@@ -1,0 +1,167 @@
+{
+ "step": "B2f",
+ "dist": "dist",
+ "seeds": [
+  1990
+ ],
+ "quick": false,
+ "results": [
+  {
+   "id": "O8",
+   "source": "B2f Finish: 'every street drill readable (the playtester's too-dark check passes)'; B1 finding 1 (review 12)",
+   "pass": false,
+   "detail": {
+    "per": [
+     {
+      "seed": 1990,
+      "lab": "walk",
+      "ran": true,
+      "testerErrors": 0,
+      "faults": [
+       {
+        "kind": "too-dark",
+        "count": 1,
+        "detail": "the picture stayed too dark to play for three drawn frames: 59% near black, mean brightness 24 of 255",
+        "scripts": [
+         "walk-drill-rooms"
+        ]
+       }
+      ]
+     }
+    ],
+    "extra": null
+   }
+  },
+  {
+   "id": "O10",
+   "source": "B2f Finish: 'the re-centre drill without a camera jump' (6.11.2)",
+   "pass": true,
+   "detail": {
+    "per": [
+     {
+      "seed": 1990,
+      "lab": "walk",
+      "ran": true,
+      "testerErrors": 0,
+      "faults": []
+     }
+    ],
+    "extra": null
+   }
+  },
+  {
+   "id": "O8b",
+   "source": "B2f Finish: 'every street drill readable'; B1 finding 1 (review 12): each drill's picture 120 steps after its start",
+   "pass": true,
+   "detail": [
+    {
+     "seed": 1990,
+     "drills": [
+      {
+       "drill": "pace",
+       "pixels": {
+        "nearBlack": 0.0396,
+        "lumaMean": 71.37,
+        "red": 8,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "drill": "turns",
+       "pixels": {
+        "nearBlack": 0.0277,
+        "lumaMean": 78.94,
+        "red": 13,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "drill": "rooms",
+       "pixels": {
+        "nearBlack": 0.1896,
+        "lumaMean": 67.31,
+        "red": 4,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "drill": "doors",
+       "pixels": {
+        "nearBlack": 0.3976,
+        "lumaMean": 65.32,
+        "red": 553,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "drill": "recentre",
+       "pixels": {
+        "nearBlack": 0.0253,
+        "lumaMean": 78.11,
+        "red": 22,
+        "w": 1280,
+        "h": 720
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "O13",
+   "source": "B2f Finish: 'the drill banner's name and cue separated'",
+   "pass": true,
+   "detail": [
+    {
+     "seed": 1990,
+     "banners": [
+      {
+       "drill": "pace",
+       "banner": {
+        "text": "Pace: Walk slowly on the dry flags (hold Z and W) — Reset [R] / pad Y",
+        "raw": "Pace: Walk slowly on the dry flags (hold Z and W) — Reset [R] / pad Y",
+        "nameOwnElement": true
+       }
+      },
+      {
+       "drill": "turns",
+       "banner": {
+        "text": "Turns: Turn left: hold A — Reset [R] / pad Y",
+        "raw": "Turns: Turn left: hold A — Reset [R] / pad Y",
+        "nameOwnElement": true
+       }
+      },
+      {
+       "drill": "rooms",
+       "banner": {
+        "text": "Tight rooms: At the door: wait for the prompt, then press E to go in — Reset [R] / pad Y",
+        "raw": "Tight rooms: At the door: wait for the prompt, then press E to go in — Reset [R] / pad Y",
+        "nameOwnElement": true
+       }
+      },
+      {
+       "drill": "doors",
+       "banner": {
+        "text": "Doors and prompts: A person and two doors are in reach under one prompt, the person first: E talks to the person; Tab (pad LB) opens the pick: choose the stair door — Reset [R] / pad Y",
+        "raw": "Doors and prompts: A person and two doors are in reach under one prompt, the person first: E talks to the person; Tab (pad LB) opens the pick: choose the stair door — Reset [R] / pad Y",
+        "nameOwnElement": true
+       }
+      },
+      {
+       "drill": "recentre",
+       "banner": {
+        "text": "Camera re-centre: Step right off the camera line: hold D — Reset [R] / pad Y",
+        "raw": "Camera re-centre: Step right off the camera line: hold D — Reset [R] / pad Y",
+        "nameOwnElement": true
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

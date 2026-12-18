@@ -5711,6 +5711,24 @@
    "guard_faults": "read-only guard names the same 4 guarded changes as slices 1 to 3, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
    "note": "Attempt 2, slice 4 (last of the four). Ready-made start and preflight OK. Ready to verify on build ed1c215fa54a, no game code changed: seed 1990's whole driving run passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so every B2f oracle passes on both seeds from whole runs; A4 O4 passes on both seeds (16 minutes each, near run.mjs's 20-minute limit), B1 O3 and A4 O2 passed earlier. For the verifier: the frozen tester's edges script resets with Triangle, which at the wheel is Get out, so on both seeds no edge pass reached a run-up (O6 never saw a reverse into a wall); in the driving lab the camera jumps 8.7 m in one step with Frank on foot near the yard's south edge, read by no B2f oracle. Hand-off valid.",
    "tracker": "written u-202612181249 (63 steps, 12 done)"
+  },
+  {
+   "run": "hb-20261218-1250-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-18T12:50+01:00",
+   "end": "2026-12-18T13:48+01:00",
+   "minutes": 58,
+   "status": "in hand",
+   "session_tokens": {
+    "fresh_input": 62,
+    "cache_read": 4528945,
+    "cache_write": 36169,
+    "output": 11945
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first two roles'",
+   "session_ms": "not reported",
+   "note": "Check of B2f attempt 2 begun, not finished (in_hand). Check 1 judged acceptable. Seed 1990 driving run whole: every oracle passes. Seed 1990 walking run whole: O8 one too-dark trip in Tight rooms (59% near black, mean 24), run beside the driving run, so to be re-run alone before it fails the attempt. No pictures judged, no attempt counted. Third role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6552,7 +6570,21 @@
    "why": "the builder's flag B-183: the fixed window (600 to 1,800 steps from launch, replay 600) assumed drills of 30 s and more, which no blueprint line sets; calibrated on 74111f68da40, O2 route pick seed 1990 passes with every reload inside its drill"
   }
  ],
- "in_hand": null,
+ "in_hand": {
+  "step": "B2f",
+  "job": "check, attempt 2",
+  "by": "hb-20261218-1250-verify",
+  "at": "2026-12-18T13:47+01:00",
+  "wip": "993571019",
+  "base": "c3baf0be8 (stage-1-build), merged clean in the verifier's copy; build ed1c215fa54a",
+  "check1": "done: read-only guard names the same 4 guarded changes as attempt 1's check 1 (build/HANDOFF-PC2.md, build/diag/B2f-a1-frank-under-ground.jpg, data/tune.json, the frozen drive-lib.mjs), judged acceptable there; commit guard clean; DECISIONS.md and PROGRESS.md only added at the end",
+  "check2_runs": {
+   "walk seed 1990 (--only O8,O10,O13, whole, 12:51 to 13:38, run beside the driving run on 4 cores, load about 6)": "FAIL O8: one too-dark trip, 59% near black, mean 24, script walk-drill-rooms, 'Tight rooms: camera all round', first step 2843 (picture and replay in build/diag/B2f-a2-v1-P23-too-dark.*); O8b, O10, O13 PASS; O9 and O11 walking halves clean (faults: too-dark 1, drill-not-done 2, prompt-wrong-buttons 1)",
+   "drive seed 1990 (--only O1,O2,O3,O4,O5,O6,O7,O12, whole, 12:51 to 13:45, beside the walking run)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean (no frank-in-solid, cab-in-solid, frank-under-ground or frank-floating)"
+  },
+  "next": "Re-run the walking run on seed 1990 alone (nothing beside it), or replay build/diag/B2f-a2-v1-P23-too-dark.json, to settle whether O8's trip is the game's or the shared machine's; the builder's own whole walking run on seed 1990 (slice 1) passed O8. If it reproduces, check 2 fails (O8). If not, go on: both seeds' walking and driving runs a second time for check 2's same record, then checks 3 to 7; the audits of B-213 to B-224 are not yet written.",
+  "pictures": "none judged"
+ },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
