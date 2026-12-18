@@ -5525,6 +5525,24 @@
     }
    ],
    "note": "Slice 4, the attempt's last; slices out, so the step goes to the verifier as it stands. Builder returned paused. O10 mended (B-222, B-223): a drill Reset that leaves Frank in the same space swings the camera behind him by the re-centre ease instead of cutting, and the on-foot camera is drawn in before a building; probe worst step 1.2 m (was 5.3 to 9.7). Whole walking run, seed 1990 (before B-223): O8, O8b, O13 pass; O10 one trip at the indoor Doors Reset, then mended; O11 red: Frank's drawn feet 0.50 m under the back-yard ground at the wall behind 6 Quay Street (x 106, y 20), 4 trips, not mended. Quick walking run, seed 20261207, final build 7f6ef36b8594: O10 passes. Not run: the driving playtester (O1 not rerun since slice 2), A4 O2, B1 O3, the whole walking run on the final build. Read-only guard: the builder's slice clean; the three it names are the second account's, as before. Commit guard clean. Fourth role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-0050-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-18T00:50+01:00",
+   "end": "2026-12-18T01:38+01:00",
+   "minutes": 48,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 67,
+    "cache_read": 6672876,
+    "cache_write": 31292,
+    "output": 10918
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first four roles'",
+   "session_ms": "not reported",
+   "note": "Check of B2f begun, not finished (in_hand). Check 1 judged; the driving playtester whole on seed 1990 clean for O1 to O6 and O12; the walking run lost twice (a container restart, then the lease's limit). The slice 4 hand-off already names O11 red on the walking run. No pictures judged, no attempt counted. Fifth role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6357,8 +6375,25 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "B2f opened red at 813e6c9ee (17 Dec, hb-20261217-1753-verify) after three sessions; nothing in hand."
+  "step": "B2f",
+  "job": "check (attempt 1, slices out)",
+  "by": "hb-20261218-0050-verify",
+  "at": "2026-12-18T01:36+01:00",
+  "commits": {
+   "wip": "0f9bfda68",
+   "stage_1_build": "911daa4d5",
+   "build": "7f6ef36b8594 (the wip merged with stage-1-build; same build as the builder's final)"
+  },
+  "done": [
+   "check 1, read-only guard from the merge-base: three guarded changes, all the second account's work present before slice 1 (build/HANDOFF-PC2.md, which the step's Reads line names; data/tune.json, three new rows code.top.player.recentre_* only, no existing row changed; test/drivers/lab-driving/drive-lib.mjs, the Reset read from data/labs.json, B-216). Judged acceptable as the step's own subject; the audit lines still to write at the check's end. Commit guard clean.",
+   "check 2, the driving playtester whole, seed 1990, build 7f6ef36b8594 (finished 01:04): none of the kinds O1 to O6 and O12 read, and no cab-in-solid, frank-in-solid or frank-under-ground in it; its other trips (cannot-get-in 5, too-dark 2, camera-jump 1, prompt-wrong-buttons 1, words-overlap 1, reset-wrong 1, cab-under-ground-logic 1) are read by no B2f oracle in the driving run"
+  ],
+  "left": [
+   "the walking playtester whole on seed 1990 (O8 to O11, O13): two starts lost, the first to a container restart at about 01:00, the second stopped at 01:34 for the lease's limit while it was still replaying the driving run first (run.mjs plays both labs for O9 and O11; it took over 29 minutes this time against 14 the first)",
+   "the slice 4 hand-off names O11 red on the whole walking run, seed 1990: frank-under-ground 0.50 m at the back-yard wall behind 6 Quay Street (around x 106, y 20), 4 trips; its recording is test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json on the branch. Reproduce that first: a red there fails check 2",
+   "seed 20261207, both labs; the own plays (--own); checks 3 to 7"
+  ],
+  "note": "The next verify session goes on from this if neither commit has moved. Run one playtester at a time; a whole run of both labs takes 30 to 45 minutes."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
