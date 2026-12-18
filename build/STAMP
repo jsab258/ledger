@@ -1,8 +1,8 @@
 {
- "run": "hb-20261218-0150-review",
- "role": "review",
- "step": "review-15",
- "claimed": "2026-12-18T00:50:44+00:00",
- "refreshed": "2026-12-18T01:07:21+00:00",
- "state": "stopped"
+ "run": "advisor-20261218-0646-costok",
+ "role": "advisor",
+ "step": "-",
+ "claimed": "2026-12-18T05:46:48+00:00",
+ "refreshed": "2026-12-18T05:46:48+00:00",
+ "state": "claimed"
 }
