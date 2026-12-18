@@ -1305,6 +1305,7 @@ export function buildMapTown(scene, offset, renderer) {
     // Its tone is the Hook sheet's paving (data/look.json look.colour.paving_*: the flags are concrete too): the kit's
     // concrete tile, tinted from its own mean to the flags' mean (no new tile, so no seeded draw is taken)
     const yardGround = ground(M.concrete.map);
+    yardGround.userData.kind = 'paving'; // C5b's kinds view: concrete at the flags' tone reads as paving, not asphalt
     {
       const img = M.concrete.map.image, px = img.getContext('2d').getImageData(0, 0, img.width, img.height).data;
       const tile = [0, 0, 0];
