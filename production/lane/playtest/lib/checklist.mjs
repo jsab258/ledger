@@ -201,7 +201,7 @@ export function driveScripts({ MAP, LABS, quick = false }) {
     s.label = 'pad: reverse on a held L2';
     await s.expectMoves(true, 'L2 at a standstill (reverse)'); await brake(s, true, 'pad'); await s.seconds(3); await brake(s, false, 'pad'); await s.expectMoves(false);
     s.label = 'pad: handbrake turn';
-    await gas(s, true, 'pad'); await s.seconds(2.5); await s.stick('L', -1, 0); await s.padDown('PadB'); await s.seconds(1.2); await s.padUp('PadB'); // verb:drive: Circle is the handbrake at the wheel await s.stick('L', 0, 0); await gas(s, false, 'pad'); await s.seconds(1.5);
+    await gas(s, true, 'pad'); await s.seconds(2.5); await s.stick('L', -1, 0); await s.padDown('PadB'); await s.seconds(1.2); await s.padUp('PadB'); /* verb:drive: Circle is the handbrake at the wheel */ await s.stick('L', 0, 0); await gas(s, false, 'pad'); await s.seconds(1.5);
     await s.keyframe('after a handbrake turn');
     s.label = 'pad: reset';
     await reset(s, 'pad', 'drive');
