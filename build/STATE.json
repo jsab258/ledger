@@ -1027,6 +1027,28 @@
    }
   },
   {
+   "id": "B3f",
+   "title": "The labs mended from the second AI playtest",
+   "share": 0,
+   "planned_hours": [
+    1.0,
+    2.0
+   ],
+   "mark": "first, Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "need": 0,
+   "builder": "opus, trial",
+   "added": {
+    "at": "2026-12-18T15:30:00+01:00",
+    "by": "advisor",
+    "why": "his second account's round 2 (pc2/fix-b3, hand-off build/HANDOFF-PC2-2.md, tester on pc2/playtest-feel) checked as a step before B3b; his picks of 18 Dec 15:10 (car field of view at rest from the footage, about 78, the driving sheet and its test changed together; walking field of view 79 in place of 86); no more second-account jobs this week (his word of 15:10), so the builder brings the work in itself"
+   }
+  },
+  {
    "id": "B3b",
    "title": "Every prompt names the control in his hands",
    "share": 0,
