@@ -5893,6 +5893,24 @@
    },
    "session_ms": "not reported",
    "note": "Review 16 on stage-1-build fc2b22e13 (build ed1c215fa54a, ready-made start matched). Played by seed 20261234, all by pad: B3's Fare stop (1990), A4's walk (20261207), B2f's Driving yard with own input (20261207); 18 keyframes, rubric check 0 problems. Code: five B2f pieces, all real. One finding against B3: getting in is a 120-step frozen wait then a jump into the seat (picture build/diag/review-16-f1.jpg). Four open findings seen again (A4 twice, C5b, B2). The in_hand entry is B3f's verify work, left as it stood."
+  },
+  {
+   "run": "hb-20261218-1854-verify",
+   "role": "verify",
+   "step": "B3f",
+   "start": "2026-12-18T18:54+01:00",
+   "end": "2026-12-18T19:51+01:00",
+   "minutes": 57,
+   "status": "in hand",
+   "session_tokens": {
+    "fresh_input": 158,
+    "cache_read": 20775139,
+    "cache_write": 107147,
+    "output": 46265
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the review role's before it",
+   "session_ms": "not reported",
+   "note": "Second role of its session (after review 16). Went on with B3f's opening from the in_hand entry (the commit had not moved; its seed 1990 runs had died with their session). Wrote O16 to O19 (own.mjs) and amended O15; own plays red on both seeds except O19 (a guard); the tester's seed 1990 drive and walk runs finished; the reds and guards named in the README. Seed 20261207's three tester runs owed (in_hand). No pictures judged, so no blind judge call."
   }
  ],
  "reviews": [
@@ -6769,11 +6787,11 @@
  "in_hand": {
   "step": "B3f",
   "job": "opening",
-  "by": "hb-20261218-1743-verify",
-  "at": "2026-12-18T18:41+01:00",
-  "build": "stage-1-build 17f0c98b5 (B2f green), game build ed1c215fa54a",
-  "done": "test/oracles/B3f/ written (not frozen, not yet red-committed): pt/ the frozen tester from origin/pc2/playtest-feel c2b7ccbf2, feel-refs.json from the same commit, checks/ from B2f's lists, run.mjs with O1 to O15, README.md with the table and the owed O16 to O19. Head runs, seed 1990, three at once on 4 cores (load 7 to 10): the b3 lab finished (NOT YET, 5 machine faults: camera-jump 8.7 m walking to the parked saloon's door, prompt-wrong-buttons 682 (B3b's, read by no oracle), feel-outside W8_hfov_walk_deg 86.776 (75 to 82), M10_behind_m 5.507 (5.8 to 7.1), M10_hfov0_deg 62 (75 to 83)); on it O1 and O7 FAIL (the camera jump), O12, O13 (car 62, walk 86.776), O14 (every R2 and L2 share 1) and O15 (0, 0.9, 1.112, 1.6 m/s) FAIL, each from the missing capability; O3, O5, O6, O8, O9, O10, O11 clean on the b3 lab alone. The drive and walk runs were still going at 18:40 (drive at drive-edges, walk at feel-foot) and end with this session.",
-  "next": "Owed before 'B3f tests red': the head runs of drive and walk on seed 1990 and of all three labs on seed 20261207, at most two at once; each oracle's red named against the fault it shows, or kept as a guard if it passes (O3, O5, O6, O8 to O11 may be guards: the round-2 faults they name were seen in q1-drive and q1-walk, build 1ce4410b2a41); the replays of jsab258/ledger-reading playtest-runs/2026-12-18-pc2-b3 (not reachable from this session) added as oracles if a verifier can reach them; O16 to O19 written (README); WALK_FOV_TOL calibrated; then commit 'B3f tests red', STATE B3f status red, attempts 1, slices 0, slices_left 4."
+  "by": "hb-20261218-1854-verify",
+  "at": "2026-12-18T19:50+01:00",
+  "build": "stage-1-build 003e9677f (no game code changed since 17f0c98b5, B2f green), game build ed1c215fa54a",
+  "done": "Second session of the opening. O16 to O19 written in test/oracles/B3f/own.mjs and wired into run.mjs; O15 amended (a quarter may walk as slowly as a half: round 2's own mend reads 0.9, 0.9, 1.17, 1.6). Own plays on both seeds, same figures on each: O16 red (none of the four plots in kit.interiors; the Doors drill takes him up to flat_kitchen; the fronts' 32 rays all met, a guard), O17 red (the yard's place line empty, so deed lines read 'on .'), O18 red (at Mickey's door with his back to it the camera looks 73.75 degrees down against the street's 12.2), O19 passes on both seeds (a guard for the merge). The tester's full runs on seed 1990, drive and walk (two at once, about 50 minutes each): O1 red (camera-jump 19), O2 red (cab-in-solid 1, the snooker hall), O7 red (camera-jump 1.7 m walking), O11 red (height-jump 11), O12 to O15 red (W8 86.776, M10_behind_m 5.507, M10_hfov0_deg 62; shares 1; 0, 0.9, 1.112, 1.6 m/s); O4, O5, O6, O8, O9, O10 clean on drive and walk, as O3, O5, O6, O8 to O11 were on seed 1990's b3 lab: guards. Every figure in the oracle's README calibration.",
+  "next": "Owed before 'B3f tests red': the tester's full runs on seed 20261207 of all three labs (drive, walk, b3), at most two at once (pt/playtest.mjs as run.mjs's playtest() starts it, about 50 minutes each under load, so start them at the session's start), each oracle's red or guard named as on seed 1990; then mark the guards in the README's table, commit 'B3f tests red', STATE B3f status red, attempts 1, slices 0, slices_left 4. The replays in jsab258/ledger-reading stay unreachable from this environment (README). This is the opening's third session: unfinished after it, the opening is blocked."
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",

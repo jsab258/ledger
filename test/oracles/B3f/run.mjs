@@ -1,6 +1,7 @@
 // B3f oracles: node test/oracles/B3f/run.mjs DIST [--out RESULT.json] [--seed N] [--only O1,O7] [--quick] [--from DIR]
 // Each oracle names its source line (STAGE-1-PROMPT heading 5 B3f, its Finish). README.md has the table.
-// Opened by hb-20261218-1743-verify (18 Dec 2026), in hand: not yet "B3f tests red". Read-only to the builder once red.
+// Opened by hb-20261218-1743-verify (18 Dec 2026), in hand: not yet "B3f tests red"; O16 to O19 (own.mjs) and O15's
+// amendment by hb-20261218-1854-verify. Read-only to the builder once red.
 // The frozen AI playtester (pt/, production/lane/playtest from origin/pc2/playtest-feel at c2b7ccbf2: the tester the
 // Finish names, with the feel table) runs with no model on all three labs (drive, walk, b3) and each seed, at its feel
 // bands (feel-refs.json, production/research/lane/FEEL-REFS-2026-12-17.json from the same commit), with B3f's lists
@@ -106,10 +107,26 @@ if (want('O14')) {
 if (want('O15')) {
   const per = seeds.map((seed) => {
     const v = [25, 50, 75, 100].map((a) => { const r = feelAny(seed, `A_walk_${a}_mps`, ['walk', 'drive', 'b3']); return r ? r.value : null; });
-    const ok = v.every((x) => x != null) && v[0] > 0.1 && v[0] < v[1] && v[1] < v[2] && v[2] < v[3];
+    const ok = v.every((x) => x != null) && v[0] > 0.1 && v[0] <= v[1] && v[1] < v[2] && v[2] < v[3]; // amended at calibration (README): a quarter may walk as slowly as a half
     return { seed, mps: v, ok };
   });
   report('O15', "B3f Finish: 'walking speed with the stick's tilt' (A_walk at 25, 50, 75 and 100% of the left stick: moving at a quarter, faster at each larger tilt)", per.every((p) => p.ok), per);
+}
+// O16 to O19: the Finish clauses the tester does not measure, by B3f's own plays (own.mjs; README)
+const OWN = [
+  ['O16', 'o16', "B3f Finish: 'brick fronts with their doors on the four opened buildings'; 'Mickey's stair not leading into an unbuilt dark flat (locked like B2f's doors)'"],
+  ['O17', 'o17', "B3f Finish: 'no sentence ending in a gap on a notice'"],
+  ['O18', 'o18', "B3f Finish: 'the camera with his back to a building at its door not looking down onto the road'"],
+  ['O19', 'o19', "B3f Finish: 'B1's door sound (O6) heard again'"],
+];
+if (OWN.some(([id]) => want(id))) {
+  const own = await import('./own.mjs');
+  for (const [id, fn, src] of OWN) {
+    if (!want(id)) continue;
+    const per = [];
+    for (const seed of seeds) { try { per.push({ seed, ...(await own[fn](dist, seed)) }); } catch (e) { per.push({ seed, pass: false, why: String(e && e.message || e).slice(0, 200) }); } }
+    report(id, src, per.every((p) => p.pass), per);
+  }
 }
 const out = arg('--out');
 if (out) writeFileSync(out, JSON.stringify({ step: 'B3f', dist, seeds, quick, results }, null, 1));

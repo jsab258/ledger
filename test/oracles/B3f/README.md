@@ -1,9 +1,8 @@
 # B3f oracles: the labs mended from the second AI playtest
 
-Opened by the verifier hb-20261218-1743-verify (18 December 2026), from STAGE-1-PROMPT heading 5 B3f (share 0; first,
+Opened by the verifiers hb-20261218-1743-verify and hb-20261218-1854-verify (18 December 2026), from STAGE-1-PROMPT heading 5 B3f (share 0; first,
 Opus, trial; its Why, his picks of 18 Dec 15:10, and its Finish). In hand: not yet "B3f tests red". The oracles below
-are written; their red on the head (both seeds) and their calibration are owed, then the four clauses the tester does
-not measure (O16 to O19 below). Read-only to the builder from "B3f tests red" on (BUILD-METHOD 4.4).
+are written; their red on the head on seed 20261207 and part of their calibration are owed (below). Read-only to the builder from "B3f tests red" on (BUILD-METHOD 4.4).
 
 Run: `node test/oracles/B3f/run.mjs DIST [--out RESULT.json] [--seed N] [--only O1,O7] [--quick] [--from DIR]`. Two
 seeds, 1990 and 20261207. Every command that runs it starts with the key-clearing env -u of the verify brief.
@@ -40,19 +39,58 @@ where the next verifier can reach the replay files, each replay goes in as its o
 | O12 | no feel-outside (a feel number outside a measured band) in any lab | B3f Finish "The tester's machine run on all three labs, at its feel bands, finds none of these" |
 | O13 | the car's field of view at rest (M10_hfov0_deg) 75 to 83; walking (W8_hfov_walk_deg) 79, within 1 degree | B3f Why, his picks of 18 Dec 15:10: "the car's field of view at rest from the footage band (75 to 83 degrees, about 78)"; "the walking field of view 79 degrees in place of 86" |
 | O14 | A_thr_share and A_brk_share at 25, 50 and 75% of R2 and L2 inside the tester's bands (0.1 to 0.4, 0.35 to 0.65, 0.6 to 0.9) | B3f Finish "R2 and L2 proportional to how far they are pressed"; the bands from his brief of 17 Dec (pt/lib/feel.mjs) |
-| O15 | walking speed by the left stick at 25, 50, 75 and 100%: over 0.1 m/s at a quarter, faster at each larger tilt | B3f Finish "walking speed with the stick's tilt" |
+| O15 | walking speed by the left stick at 25, 50, 75 and 100%: over 0.1 m/s at a quarter, no slower at a half, faster at three quarters and at full (amended at calibration, below) | B3f Finish "walking speed with the stick's tilt" |
 
-Owed by the next verifier before "tests red", for what the tester does not measure:
-- O16: brick fronts with their doors on the four opened buildings, and Mickey's stair not leading into an unbuilt
-  dark flat (locked like B2f's doors): read from the drawn town and data/rooms.json's locked doors rule;
-- O17: no sentence ending in a gap on a notice (the drawn notices' words);
-- O18: the camera with his back to a building at its door not looking down onto the road (the camera's pitch at
-  each opened door, from the monitor channel);
-- O19: B1's door sound (B1-O6) heard again: `node test/oracles/B1/run.mjs DIST --only O6`, read as this step's.
+| O16 (own play) | a. the four opened buildings (quay_regent, quay_snooker, qs_ritas, qs_laveracks) each have a built inside, so their front doors open (data/tune.json kit.interiors, the one owner of that fact, B-221); b. a closed front beside each one's front door: rays from 3 m out, square to the front, at 1.2 and 2.0 m either side of the door and 1.0 and 2.2 m up, each meet something drawn within 0.8 m behind the door's line (LEDGER.scene's 'map town'); c. the walking lab's Doors drill by its frozen driver never puts Frank in a room above the ground floor (data/rooms.json floor over 0, or the prototype's 'flat') | B3f Finish "brick fronts with their doors on the four opened buildings"; "Mickey's stair not leading into an unbuilt dark flat (locked like B2f's doors)" |
+| O17 (own play) | in the Driving yard (the frozen cab driver's start, then 300 steps of W and 120 of S): the place the game names for him (the page's place line, #zone, filled by src/ui.js from the same G.tom.zone the deed lines say "on {zone}" with, data/ledger-texts.json) is not empty; and no words on screen (subtitles, panels, prompts) end a sentence in a gap (a word, white space, then the stop) | B3f Finish "no sentence ending in a gap on a notice" (round 2's yard notice read "something on .") |
+| O18 (own play) | New game by the frozen S01 walk driver to Mickey's door; in by the use key and out by the street door's own prompt (the pick when it shares the key with Sheila), so he stands at the door with his back to the building; standing 120 steps, the drawn camera's look below the level (LEDGER.camera's world direction) never more than 10 degrees steeper than the steepest the open street's camera took on the walk (read every 200 steps) | B3f Finish "the camera with his back to a building at its door not looking down onto the road" |
+| O19 | B1's own oracle O6 (`node test/oracles/B1/run.mjs DIST --only O6`, footsteps by surface and gait and the door sounds), read as this step's | B3f Finish "B1's door sound (O6) heard again" |
+
+Not measured apart: the four buildings' fronts are read as drawn geometry, not as brick: what they are drawn in is the
+look, judged at the gate. O16 c and B1's Doors drill: the drill's last goal goes up Mickey's stair today, and its
+frozen driver picks the stair from the pick; a stair locked as the Finish asks leaves that drill unfinishable unless
+its goal changes (data/labs.json LAB-WALK-DOORS), so the builder changes the goal with the lock (B1-O2 holds the drill
+whole).
 
 ## Calibration
 
-Owed: head runs of all three labs on both seeds (seed 1990 started by hb-20261218-1743-verify on stage-1-build
-17f0c98b5, build ed1c215fa54a, three at once on 4 cores; figures in build/STATE.json's in_hand), each red named
-against the fault it shows; the field-of-view tolerance and the walking speeds written here beside their measured
-values.
+Head: stage-1-build 003e9677f (no game code changed since 17f0c98b5), game build ed1c215fa54a, the ready-made start.
+
+Own plays (hb-20261218-1854-verify), both seeds, the same figures on each:
+
+| Oracle | Threshold | Head | Red from |
+|---|---|---|---|
+| O16 a | the four in kit.interiors | none (kit.interiors "qs_mickeys" only): red | the missing capability: the four doors stay locked (B2f's B-221) |
+| O16 b | first thing drawn within 0.8 m of the door's line, 32 rays | all 32 met, 0.57 m before to 0.13 m behind the line (2.427 to 3.125 m from 3 m out); a first version that took any nearer hit read 0.54 m (a prop in front), mended before the opening to pass things nearer than the band | passes on the head (the fronts are whole while the doors stay shut): a regression guard for the opening of the four, the round-2 fault was the front gone once opened |
+| O16 c | no room above the ground floor | the Doors drill's driver took him from mickeys_stair_hall to flat_kitchen (floor 1): red | the missing capability: the stair is not locked |
+| O17 | the place line not empty; no gap | place "" (empty), no gap seen in the texts on screen (no crash line drawn in 450 steps): red | the missing capability: G.tom.zone is never set in the yard (the labs' clock does not run, so src/clock.js never fills it), so every deed line there reads "on ." |
+| O18 | door look at most 10 degrees steeper than the street's steepest | street 12.20 to 12.23 degrees down (36 reads); at Mickey's door, back to the building, 73.75 degrees down throughout (stood at 124.22, 9.15 facing west): red | the missing capability: the camera looks straight down onto the road |
+| O19 | B1-O6 passes | passes on both seeds (six footstep sounds, door_creak_house heard): kept as a regression guard | round 2 found B1-O6 failing on its own branch after stage-1-build was merged in (HANDOFF-PC2-2 section 5), so the merge of pc2/fix-b3 is what it guards |
+
+O15 amended before the opening: round 2's own after-values (HANDOFF-PC2-2 section 3: 0.9, 0.9, 1.17, 1.6 m/s) walk as
+fast at a quarter as at a half; the first version asked strictly faster at each tilt, which that mend fails although
+it gives the capability the Finish names (moving at a quarter, the walk following the stick). Now: over 0.1 m/s at a
+quarter, no slower at a half, faster at three quarters and at full. The head's 0, 0.9, 1.11, 1.6 fails it at a
+quarter (Frank stands still).
+
+The tester's runs (O1 to O15), seed 1990, full (not --quick), on build ed1c215fa54a: the b3 lab by
+hb-20261218-1743-verify (NOT YET, 5 machine faults; figures in build/STATE.json's in_hand); the drive and walk labs by
+hb-20261218-1854-verify, two at once on 4 cores (load about 9), about 50 minutes each:
+
+| Oracle | Drive | Walk | Red from |
+|---|---|---|---|
+| O1 | camera-jump 19 (6.9 m in one step, Frank hardly moving) | | the missing capability (round 2's camera easing) |
+| O2 | cab-in-solid 1 (the cab in the snooker hall) | | the missing capability (the yard's edges walled) |
+| O4, O5, O6, O9, O10 | clean | clean (O4, O6, O10) | none seen on the head: regression guards for the merge (round 2 saw each in its own runs: the halls dark once opened, the cab under the ground east of the yard, get-in on the slope, the feet at the caff corner) |
+| O7 | | camera-jump 1 (1.7 m) | the missing capability (the shoulder camera) |
+| O8 | | clean | a guard (Tight rooms unfinishable came with round 2's drill move into Laverack's) |
+| O11 | height-jump 11 (1.26 m between two frames) | | the missing capability |
+| O12 | feel-outside: W8 86.776 (75 to 82), M10_behind_m 5.507 (5.8 to 7.1), M10_hfov0_deg 62 (75 to 83) | the same three | the missing capability; the same three as the b3 lab |
+| O13 | car 62, walk 86.776 | | his picks not yet made |
+| O14 | every R2 and L2 share 1 | | pedals on or off |
+| O15 | | 0, 0.9, 1.112, 1.6 m/s | Frank stands still at a quarter |
+
+Not read by any oracle (B3b's, "Not in this step"): prompt-wrong-buttons (2,159 drive, 1,662 walk) and words-overlap
+(18, 8). Seed 20261207's three labs are owed before "B3f tests red". WALK_FOV_TOL (1 degree): the walk's W8 reads
+86.776 to three places on both runs and the b3 lab, the drawn camera's own field of view and aspect with no
+run-to-run noise, so 1 degree stands.
