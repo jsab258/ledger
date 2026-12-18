@@ -1059,11 +1059,11 @@
     2.0
    ],
    "mark": "first, Opus",
-   "status": "red",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 63,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -1079,6 +1079,11 @@
     "mark": "\"first, Opus\": checked and right (share 0; the second account's round 2, pc2/fix-b3, brought in by the builder as a step)",
     "calibration": "test/oracles/B3f/README.md: red on the head (stage-1-build 003e9677f, game build ed1c215fa54a) on both seeds from the missing capability, O4 on seed 20261207 alone; O3, O5, O6, O8, O9, O10 and O19 pass on both seeds, kept as regression guards for the merge; O15 amended before the opening (a quarter may walk as slowly as a half)",
     "note": "the replays of round 2 in jsab258/ledger-reading are unreachable from the cloud, so each fault kind is read over every lab's whole run (README)"
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "opus",
+    "why": "trial: Opus for every attempt, no rescue (4.8)"
    }
   },
   {
@@ -5950,6 +5955,34 @@
    },
    "session_ms": "not reported",
    "note": "Third and last session of B3f's opening, from the in_hand entry (stage-1-build had moved only by the advisor's B3b builder change, no game code). Ready-made start matched; build ed1c215fa54a. The tester's full runs on seed 20261207 of all three labs (drive and b3 together, walk ten minutes later: three at once, load under 5, 10 to 29 minutes each): O1, O2, O7, O11 to O15 red as on seed 1990; O4 red on this seed alone (too-dark, the camera against the yard's brick wall, the Finish's own clause); O3, O5, O6, O8, O9, O10 clean on both seeds, guards with O19. README tables written; 'B3f tests red' 5c4de1abf; status red, attempts 1, slices 0, slices_left 4. No pictures judged, so no blind judge call (the too-dark picture was read only to place its red against the Finish). First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-2043-build",
+   "role": "build",
+   "step": "B3f",
+   "start": "2026-12-18T20:43+01:00",
+   "end": "2026-12-18T21:52+01:00",
+   "minutes": 69,
+   "status": "oracle flagged",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T20:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)",
+   "checkpoint": "579220172b65d0f819e3dca4bf80add0bf4fbe25",
+   "builder_tokens": 237368,
+   "builder_ms": 3773243,
+   "builder_tokens_split": {
+    "fresh_input": 226,
+    "cache_read": 16669981,
+    "cache_write": 966518,
+    "output": 101782
+   },
+   "session_tokens": {
+    "fresh_input": 62,
+    "cache_read": 2325111,
+    "cache_write": 66504,
+    "output": 10577
+   },
+   "note": "First slice of B3f, Opus builder 20:45 to 21:48. Ready-made start matched; preflight OK. Merged origin/pc2/fix-b3 (B-225: B2f's locks kept; data/tune.json and src/door.js kept stage-1-build's side, the hook refusing them as read-only through harness/tests/door_tick_test.mjs's imports); Mickey's stair locked while the flat is undrawn (B-227); door camera over the shoulder with his back to a front (B-228). Oracle flagged (B-226): O12 (M10 rows), O13, O14, O15 and O16 a need data/tune.json or src/door.js, both read-only to the builder; the builder recommends freeing them for B3f. O17, O18, O19, O16 b and c pass on both seeds. B-227 brought two walk-lab faults (O8 the Doors drill cue against 'The stair: locked', O4 the stair hall too dark), owed to the next slice. The keeper's refresh failed at 21:09 on GitHub 502 and 503 errors and it stopped every test run then (the drive lab among them); keeper restarted at once, the lease held. Guards clean (read-only and commit) on the pushed branch."
   }
  ],
  "reviews": [
@@ -6862,7 +6895,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-17T22:14+01:00",
+   "at": "2026-12-18T20:13+01:00",
    "percent": 75
   }
  },
