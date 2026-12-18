@@ -5,7 +5,7 @@
  "slice": 2,
  "run": "hb-20261218-2043-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T22:42+01:00",
+ "written": "2026-12-18T22:55+01:00",
  "status": "oracle flagged",
  "what_changed": [
   "B-229: data/tune.json takes the ruling's list: pc2/fix-b3's rows less the three in data/look.json (car.camera_back_m 6.3, code.top.player.l 0.05, kit.interiors with the four opened buildings); his car pick car.camera_fov_rest_deg 78, the 30, 60 and 90 mph rows times 78/62 (84.3, 93.1, 101.9), the yard's camera straight between the four rows (src/qr/camera.js fovAlong via src/cabcam.js camFovAt); the town cab's two feel rows the same; his walking pick feel.on_foot_view_up_down_degrees 49.75 (79.0 across), cam.street.lens_deg, cam.fov_default_deg and data/labs.json's lens row 79.",
@@ -39,27 +39,31 @@
   },
   {
    "oracle": "O4",
-   "last_error": "drive lab, seed 1990, build 3a536806f702: too-dark in drive-owner-list twice, mean 34 of 255 (list line 14 'by keys on a slope', the cab against the yard's brick wall, P06; 'on foot beside the cab' against a wall, P07), and in drive-edges at the south edge backing away (mean 39.8, P13)"
-  },
-  {
-   "oracle": "O1",
-   "last_error": "drive lab, seed 1990, build 3a536806f702, drive-edges: camera-jump 1.6 m in one step while the cab hardly moved, the yard's south edge head-on at full throttle (x 31.7, y 27.6; P12); none in drive-camera or drive-out-and-in"
-  },
-  {
-   "oracle": "O11",
-   "last_error": "drive lab, seed 1990, build 3a536806f702, drive-edges: height-jump, the cab's drawn height -0.74 m between two frames at the yard's north edge at low speed from 45 degrees (P11)"
-  },
-  {
-   "oracle": "O12, O13, O14, O15",
-   "last_error": "not read this slice: the drive lab's feel table comes at its end (see tests_ran); the walk lab was stopped at 22:37 after walk-drill-pace and part of walk-drill-turns, a run cut off, not a result"
-  },
-  {
-   "oracle": "O2, O3, O5, O6, O7, O8, O9, O10",
-   "last_error": "not passing on both seeds yet: the drive lab on seed 1990 shows none of their kinds so far; the walk lab cut off (pace clean of them); the b3 lab and seed 20261207 not run this slice"
+   "last_error": "drive lab, seed 1990, build 3a536806f702: too-dark 4 times, mean 34 to 40 of 255: drive-owner-list against the yard's brick wall by keys on a slope (P06) and on foot beside the cab (P07); drive-edges at the south edge backing away (P13) and on the 4 in 100 slope backing away (P14)"
   },
   {
    "oracle": "O19",
    "last_error": "not run this slice on the new build (B1 run.mjs --only O2,O6); the B1 frozen Doors driver finishes the drill in the probe"
+  },
+  {
+   "oracle": "O1",
+   "last_error": "drive lab seed 1990 (whole, build 3a536806f702): camera-jump 2, 1.6 m in one step while the cab hardly moved, around x 32, y 28 (drive-edges, full throttle into the south edge; P12). None in drive-camera or drive-out-and-in."
+  },
+  {
+   "oracle": "O11",
+   "last_error": "drive lab seed 1990 (whole): height-jump 1, the cab's drawn height -0.74 m between two frames at the yard's north edge at low speed from 45 degrees (P11)"
+  },
+  {
+   "oracle": "O14",
+   "last_error": "drive lab seed 1990 (whole): A_thr_share 0.01 at 25% (band 0.1 to 0.4) and 0.288 at 50% (0.35 to 0.65), 0.652 at 75% inside; A_brk_share 0.185, 0.502, 0.777 all inside: the brake is proportional, the throttle's thrust is not at part travel"
+  },
+  {
+   "oracle": "O12, O13, O15",
+   "last_error": "drive lab seed 1990: no feel-outside (M10_behind_m and M10_hfov0_deg now inside) and O13 PASS (car 78, walk 78.996); the walk and b3 labs and seed 20261207 not run whole, so O12, O13 and O15 not yet on both seeds and all labs"
+  },
+  {
+   "oracle": "O2, O3, O5, O6, O7, O8, O9, O10",
+   "last_error": "drive lab seed 1990 (whole): none of their kinds (no cab-in-solid, ground, get-in or frank fault); the walk lab cut off, the b3 lab and seed 20261207 not run: not yet passing on both seeds"
   }
  ],
  "open_items": {
@@ -142,10 +146,11 @@
   ],
   "next": [
    "Wait for the rulings on B-230 (O16 a reads t.rows) and B-231 (his 79 across leaves the frozen S01 walk driver short of the Quay Street corner on both seeds: O18 and S01's regression).",
-   "O4: the yard's brick wall reads too dark from the cab and on foot (mean 34 to 40 of 255, P06, P07, P13 in the drive lab, seed 1990); the head had it on seed 20261207 only, so the wider car view (78) and camera back (6.3) take in more of the dark tarmac: light the yard's wall or ground, not the lens.",
-   "O1: one camera-jump of 1.6 m (bar 1.5) at the south edge head-on at full throttle (x 31.7, y 27.6): the arm's pull-in against the wall in one step; ease it (the head's 6.9 m jumps are gone).",
+   "O4: the yard reads too dark at noon from the cab and on foot (mean 34 to 40 of 255, the bar 40): against the brick wall (P06, P07), at the south edge backing away (P13) and on the 4 in 100 slope backing away (P14), drive lab seed 1990; the head had it on seed 20261207 only, so the wider car view (78) and the camera at 6.3 m take in more dark tarmac: light the yard's ground or walls, not the lens.",
+   "O1: one camera-jump of 1.6 m (bar 1.5) in drive-edges, full throttle into the yard's south edge with a light left steer, in the step the cab stops (x 31.7, y 27.6; the run's replay P12); its cause not yet looked at. The head's 6.9 m jumps did not come back.",
    "O11: the cab's drawn height jumps 0.74 m at the north edge at low speed from 45 degrees (the head's 1.26 m): the cab's wheels over the edge.",
-   "Then the tester's three labs whole, two at a time and nothing else beside them (with a third browser they ran at about half speed): walk and drive on both seeds, b3 on both; read with run.mjs DIST --from DIR --seed N. Then B1 run.mjs --only O2,O6 (O19).",
+   "O14: the throttle's thrust at part travel is low (A_thr_share 0.01 at 25%, 0.288 at 50%; the brake is proportional): src/qr/cab.js passes the trigger's travel as thr, so the engine's own curve or gears flatten it; make the drive at 25 and 50% follow the travel.",
+   "Then the tester's walk and b3 labs on seed 1990 and all three on 20261207, two at a time with nothing else beside them (with a third browser they ran at about half speed); read with run.mjs DIST --from DIR --seed N; then B1 run.mjs --only O2,O6 (O19).",
    "Owed to their owners (B-229): the driving sheet's M10 row (78 at rest, the speed rows in proportion), B2's O4 (60 to 65 now fails by design), BLUEPRINT-01 and 05's camera lines (79), the camera ruling's 86 in STAGE-1-PROMPT heading 2. The town cab's two feel rows repeat the yard's car rows (two owners, older than this step).",
    "data/tune.json is about 200 bytes under the 512,000 cap: shorten a row's text before adding one."
   ],
@@ -185,9 +190,13 @@
    {
     "test": "the frozen tester, walk lab, seed 1990, whole (build 3a536806f702)",
     "result": "cut off at 22:37 (stopped by the builder so the drive lab could finish): walk-owner-list 9 trips, walk-pad-check 0, walk-drill-pace 263 trips whose pictures are all prompt-wrong-buttons (B3b's); not a result"
+   },
+   {
+    "test": "the frozen tester, drive lab, seed 1990, whole (build 3a536806f702), read by run.mjs --from",
+    "result": "NOT YET, 8 machine faults: camera-jump 2 (1.6 m, south edge), height-jump 1 (0.74 m, north edge), too-dark 4 (mean 34 to 40), A_thr shares low; no cab-in-solid, ground, get-in or feel-outside fault; O13 PASS (car 78, walk 78.996)"
    }
   ]
  },
- "minutes": 68,
- "next_action": "The verifier rules on B-230 (O16 a reads data/tune.json's rows as t.rows; the file keeps them under 'numbers') and B-231 (his walking lens of 79 leaves the frozen S01 walk driver short of the Quay Street corner on both seeds, so O18 and S01's walk fail; at 56 it reaches the door). Then the builder mends the drive lab's edge faults on seed 1990 (O4 the yard's brick wall too dark from the cab and on foot, mean 34 to 40; O1 a 1.6 m camera jump at the south edge head-on; O11 a 0.74 m height jump at the north edge), runs the tester's three labs whole on both seeds two at a time with nothing beside them, then O16 to O19 and B1-O2."
+ "minutes": 61,
+ "next_action": "The verifier rules on B-230 (O16 a reads data/tune.json's rows as t.rows; the file keeps them under 'numbers') and B-231 (his walking lens of 79 leaves the frozen S01 walk driver short of the Quay Street corner on both seeds; at 56 it reaches the door). Then the builder mends the drive lab's faults on seed 1990: O4 the yard too dark at noon (mean 34 to 40), O1 a 1.6 m camera jump at the south edge, O11 a 0.74 m height jump at the north edge, O14 the throttle at 25 and 50% travel; runs the walk and b3 labs and seed 20261207 whole, two at a time; then O16 to O19 and B1-O2."
 }
