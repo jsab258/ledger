@@ -962,11 +962,11 @@
     1.0
    ],
    "mark": "first, Opus",
-   "status": "building",
+   "status": "ready",
    "attempts": 2,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 425.8,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 485.8,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -5679,6 +5679,37 @@
    "guard_faults": "read-only guard names the same 4 guarded changes as slices 1 and 2, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
    "note": "Attempt 2, slice 3. Ready-made start and preflight OK. Paused, no game code changed (build ed1c215fa54a). Whole driving run on seed 20261207 passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so seed 20261207 is clean on both labs. B1 O3 passes on both seeds. A4 O4 no verdict (stopped at wrap-up). Owed: the whole driving run on seed 1990, then ready to verify. For the verifier: the frozen tester's edges script resets with Triangle, which in the cab is Get out, so it never drove the cab at an edge (O6 passed without a reverse into a wall). Hand-off valid. Tracker: see tracker field.",
    "tracker": "written u-202612181148 at 11:48 (63 steps, 12 done)"
+  },
+  {
+   "run": "hb-20261218-1148-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-18T11:48+01:00",
+   "end": "2026-12-18T12:51+01:00",
+   "minutes": 63,
+   "status": "ready",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T10:13+01:00",
+   "checkpoint": "993571019",
+   "builder_tokens": 161281,
+   "builder_ms": 3596295,
+   "builder_tokens_split": {
+    "fresh_input": 118,
+    "cache_read": 5560867,
+    "cache_write": 825026,
+    "output": 45609
+   },
+   "session_tokens": {
+    "fresh_input": 45,
+    "cache_read": 2602103,
+    "cache_write": 19805,
+    "output": 8435
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_ms": "not reported",
+   "guard_faults": "read-only guard names the same 4 guarded changes as slices 1 to 3, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
+   "note": "Attempt 2, slice 4 (last of the four). Ready-made start and preflight OK. Ready to verify on build ed1c215fa54a, no game code changed: seed 1990's whole driving run passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so every B2f oracle passes on both seeds from whole runs; A4 O4 passes on both seeds (16 minutes each, near run.mjs's 20-minute limit), B1 O3 and A4 O2 passed earlier. For the verifier: the frozen tester's edges script resets with Triangle, which at the wheel is Get out, so on both seeds no edge pass reached a run-up (O6 never saw a reverse into a wall); in the driving lab the camera jumps 8.7 m in one step with Frank on foot near the yard's south edge, read by no B2f oracle. Hand-off valid."
   }
  ],
  "reviews": [
