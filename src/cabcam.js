@@ -51,6 +51,15 @@ const CAM_P = Object.assign(defaultParams(), {
   camLag: num('car.camera_lag_s'),
   camFovRest: num('car.camera_fov_rest_deg'),
   camFovSpeed: num('car.camera_fov_90mph_deg'),
+  // B3f (B-229): straight between the sheet's rows at rest, 30, 60 and 90 mph (his pick of 18 Dec, in proportion)
+  camFovAt: [
+    [0, num('car.camera_fov_rest_deg')],
+    [30, num('car.camera_fov_30mph_deg')],
+    [60, num('car.camera_fov_60mph_deg')],
+    [90, num('car.camera_fov_90mph_deg')],
+  ],
+  // B-214's swing round the car after the hand's look, moved from qr/params.js to its row (B3f, B-229)
+  camHandSwing: num('car.camera_hand_swing_rad_s'),
 });
 export const CAB_CAM = new ChaseCam(CAM_P, yard);
 const LOOK = { yaw: null, pitch: null };

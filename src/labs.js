@@ -127,7 +127,8 @@ export function labStep(run, t, cam, dt, wetness) {
     const d = angDiff(run.prevAng, t.ang);
     if (t.v > 0.2 && d * g.dir > 0) { g.t += Math.abs(d); if (g.t >= g.radians) ok = true; }
   } else if (g.kind === 'enter') ok = t.space !== 'street';
-  else if (g.kind === 'in_room') ok = t.space === g.room;
+  // B3f (B-229): an in_room goal naming a locked way (tried) is met in that room once he has tried the way there
+  else if (g.kind === 'in_room') ok = t.space === g.room && (!g.tried || lastTriedLocked() === g.tried);
   else if (g.kind === 'leave') ok = t.space === 'street';
   else if (g.kind === 'inside_walk') {
     if (t.space !== 'street' && t.v > 0.2) { g.t += dt; if (g.t >= g.seconds) ok = true; }

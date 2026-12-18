@@ -195,7 +195,7 @@
   {
    "id": "cam.street.lens_deg",
    "label": "Street camera lens",
-   "value": 86,
+   "value": 79,
    "unit": "deg",
    "source": "design value",
    "src": "5.8.1; data/tune.json cam.street.lens_deg"
@@ -413,10 +413,11 @@
      "src": "6.11.2 Doors and prompts: a door, a stair and a person in reach together; 6.1.1 one prompt, a person offered before a door; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value"
     },
     {
-     "kind": "tried_locked",
-     "room": "flat_kitchen",
+     "kind": "in_room",
+     "room": "mickeys_stair_hall",
+     "tried": "flat_kitchen",
      "cue": "In the stair hall the door and the stair are in reach together: Tab (pad LB) opens the pick: choose the stair to the flat, locked for now",
-     "src": "6.11.2 Doors and prompts; 6.1.1; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value. B3f (B-227): the flat above is not drawn, so the stair is locked like B2f's doors and the goal is trying it (was: into flat_kitchen)"
+     "src": "6.11.2 Doors and prompts; 6.1.1; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value. B3f (B-227): the flat above is not drawn, so the stair is locked like B2f's doors and the goal is trying it (was: into flat_kitchen). B3f (B-229): a goal met in the stair hall by the pick (in_room, the locked way tried), so a player on the pad works it by the pick as goal 1"
     }
    ],
    "done": "complete",

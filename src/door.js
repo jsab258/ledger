@@ -90,7 +90,10 @@ export function makeDoor(x) {
         const stick = a.control === 'PadStickL' ? 0 : a.control === 'PadStickR' ? 2 : -1;
         if (stick < 0 && !(a.control in PAD_BUTTON)) return failed('no such pad control: ' + a.control);
         const at = a.stick && Number.isFinite(a.stick.x) && Number.isFinite(a.stick.y) ? a.stick : { x: 0, y: 0 };
-        if (a.action === 'down' || a.action === 'tap') x.padSet(stick >= 0 ? { axis: stick, x: at.x, y: at.y } : { button: PAD_BUTTON[a.control], down: true });
+        // a button's own travel (0 to 1, the triggers' analog pull) may be given as value: down at that value, as a real
+        // pad reports a part-pressed trigger; without it, down is fully pressed (test only: the playtester's analog drills)
+        const val = Number.isFinite(a.value) ? Math.max(0, Math.min(1, a.value)) : 1;
+        if (a.action === 'down' || a.action === 'tap') x.padSet(stick >= 0 ? { axis: stick, x: at.x, y: at.y } : { button: PAD_BUTTON[a.control], down: val > 0, value: val });
         if (a.action === 'up' || a.action === 'tap') x.padSet(stick >= 0 ? { axis: stick, x: 0, y: 0 } : { button: PAD_BUTTON[a.control], down: false });
         return { ok: true };
       }

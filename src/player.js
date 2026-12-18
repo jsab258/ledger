@@ -682,7 +682,8 @@ export function buildPrompts() {
             : // B-227: a way into a room the town does not draw (the flat above Mickey's) is locked, as B-221's doors are
               {
                 k: 'E',
-                t: lockedWayPrompt(c.kind === 'stair' ? 'The stair' : roomName(c.to)),
+                // B3f (B-229): a stair names where it leads (the room's name to its colon: 'The stair to the flat')
+                t: lockedWayPrompt(c.kind === 'stair' ? 'The stair to ' + String(roomName(c.to)).split(':')[0].replace(/^The /, 'the ') : roomName(c.to)),
                 run: () => {
                   triedLocked(c.to);
                   sub(LOCKED_SAID, '', 'over');
