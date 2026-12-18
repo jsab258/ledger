@@ -5782,6 +5782,23 @@
    },
    "session_ms": "not reported",
    "note": "Went on from the in-hand entry (neither commit's code moved; build ed1c215fa54a remade the same). Ready-made start matched; no replay for B2f on lane-2026-11. Second pass of both walking runs, each alone: every oracle passes (O8, O8b, O10, O13; O9 and O11 walking halves clean), same verdicts as the first pass. Owed: the two driving runs' second pass, checks 3 to 7. This is the check's fourth session, past the three-session line; carried on, not failed, as at C5b and B2, because nothing has failed and the runs alone need about five sessions: for the advisor to rule. No pictures judged, no attempt counted. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-1643-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-18T16:43+01:00",
+   "end": "2026-12-18T17:36+01:00",
+   "minutes": 53,
+   "status": "in hand",
+   "session_tokens": {
+    "fresh_input": 75,
+    "cache_read": 3206930,
+    "cache_write": 84488,
+    "output": 9697
+   },
+   "session_ms": "not reported",
+   "note": "Went on from the in-hand entry (neither commit's code moved; build ed1c215fa54a remade the same). Ready-made start matched; no replay for B2f on lane-2026-11. Second pass of both driving runs, run side by side: every oracle passes on both seeds with the first pass's verdicts and fault counts, so check 2 is done. Owed: checks 3 to 7. Fifth session on the check, past the three-session line; not failed, as nothing has failed: for the advisor to rule. No pictures judged, no attempt counted. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6626,8 +6643,8 @@
  "in_hand": {
   "step": "B2f",
   "job": "check, attempt 2",
-  "by": "hb-20261218-1250-verify, hb-20261218-1346-verify, hb-20261218-1453-verify and hb-20261218-1543-verify",
-  "at": "2026-12-18T16:44+01:00",
+  "by": "hb-20261218-1250-verify, hb-20261218-1346-verify, hb-20261218-1453-verify, hb-20261218-1543-verify and hb-20261218-1643-verify",
+  "at": "2026-12-18T17:34+01:00",
   "wip": "993571019",
   "base": "c3baf0be8 (stage-1-build), merged clean in the verifier's copy; build ed1c215fa54a",
   "check1": "done: read-only guard names the same 4 guarded changes as attempt 1's check 1 (build/HANDOFF-PC2.md, build/diag/B2f-a1-frank-under-ground.jpg, data/tune.json, the frozen drive-lib.mjs), judged acceptable there; commit guard clean; DECISIONS.md and PROGRESS.md only added at the end",
@@ -6638,9 +6655,11 @@
    "walk seed 20261207, alone (14:20 to 14:52)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean (faults: drill-not-done 2, prompt-wrong-buttons 1)",
    "drive seed 20261207, alone (14:53 to 15:40)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean (kinds no B2f oracle reads: cannot-get-in 5, too-dark 2, camera-jump 1, words-overlap 1, reset-wrong 1, prompt-wrong-buttons 1, cab-under-ground-logic 1)",
    "walk seed 1990, second pass, alone (15:46 to 16:15)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean; no fault the B2f oracles read. Same verdicts as the first pass's solo run; O8b's pictures the same to within render noise (the doors drill 0.3986 near black against 0.3976)",
-   "walk seed 20261207, second pass, alone (16:16 to 16:42)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean; same verdicts as the first pass"
+   "walk seed 20261207, second pass, alone (16:16 to 16:42)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean; same verdicts as the first pass",
+   "drive seed 1990, second pass (16:44 to 17:31, run beside the seed 20261207 driving run on 4 cores)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean; machine faults no B2f oracle reads the same kinds and counts as the first pass (cannot-get-in 5, too-dark 2, camera-jump 1, words-overlap 1, reset-wrong 1, prompt-wrong-buttons 1, cab-under-ground-logic 1); O4b and O7 figures the same (turned 150.4, braking red 3351)",
+   "drive seed 20261207, second pass (16:44 to 17:31, beside the seed 1990 driving run)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean; machine faults the same kinds and counts as its first pass"
   },
-  "next": "Check 2: both walking runs now pass twice with the same verdicts on build ed1c215fa54a (no code moved; the build remade the same). Owed: the second pass of the two driving runs (seed 1990 and 20261207, one at a time, about 45 to 55 minutes each), then checks 3 to 7 (second route, targeted regression with A4 O4 and B1 O3, invariants, the audits drafted below, rows and hand-off). Fourth session on this check: the three-session line of BUILD-METHOD 4.6 was passed, as at C5b's and B2's checks (six sessions each, both went green); not failed as not finished because every run so far passes and the check's runs alone need about five sessions; named for the advisor.",
+  "next": "Check 2 done. Owed: checks 3 to 7: check 3, a second route (Routes P R: a perturbation by seed from harness/perturb.mjs on one lab); check 4, the targeted regression (A4 O4 and B1 O3, once each); check 5, the invariants over those runs; check 6, the audits drafted below; check 7, handoff_check (VALID at 17:00 on the up-to-date copy) and the rows. Fifth session on this check, past the three-session line as at C5b and B2; carried on, not failed, since every run so far passes: for the advisor to rule.",
   "pictures": "none judged",
   "audits_draft": {
    "B-213": "accept: played, never set; no new number",
@@ -6651,7 +6670,8 @@
    "B-220, B-221": "accept, per the O8 ruling of 22:50: doors onto plots kit.interiors leaves out are locked, read from the row",
    "B-222, B-223": "accept",
    "B-224": "accept; the vault places (1.1.8) and yard gates not designed, carried in the hand-off's not_designed"
-  }
+  },
+  "check2": "done: every B2f oracle passes twice with the same verdicts on both labs and both seeds, build ed1c215fa54a (stage-1-wip/B2f 993571019 brought up to date with stage-1-build 6fdfac6ce, no code moved)"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
