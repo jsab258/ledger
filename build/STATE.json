@@ -1059,11 +1059,11 @@
     2.0
    ],
    "mark": "first, Opus",
-   "status": "building",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 63,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 124,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -6001,6 +6001,29 @@
    "session_tokens_note": "this role's share: the session's token_split.py --self less the build role's before it",
    "session_ms": "not reported",
    "note": "Second role of its session (after B3f's first build slice). Oracle flag B-226 ruled: O12 (W8, M10_hfov0, M10_behind_m), O13, O14, O15 and O16 a kept; the impossibility was the read-only guard, not the oracles. Harness amended on stage-1-build b49f1e9f5 with an audit line: a data/ JSON file reached only through a src/ import leaves the closure (data/tune.json had been guarded by accident since 14 Dec through door_tick_test's import of src/door.js), selftest 15 of 15; src/door.js takes a pad press's value (round 2's change, taken whole) and the door contract's pressArgs take value, door_tick_test and door_check selftest pass. Ruling as build/HANDOFF.json (kind oracle ruling, valid) on stage-1-wip/B3f d60d2fea6, keeping the builder's working note and lists. That push went by git push, not push.sh, by this session's slip; the commit had passed commit_guard.sh. No oracle run, no picture judged. Ready-made start not needed (nothing played)."
+  },
+  {
+   "run": "hb-20261218-2154-build",
+   "role": "build",
+   "step": "B3f",
+   "start": "2026-12-18T21:54+01:00",
+   "end": "2026-12-18T22:57+01:00",
+   "minutes": 63,
+   "status": "oracle flagged",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T20:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)",
+   "checkpoint": "d17a73ec7",
+   "builder_tokens": 287510,
+   "builder_ms": 3628783,
+   "builder_tokens_split": {
+    "fresh_input": 338,
+    "cache_read": 32028000,
+    "cache_write": 462668,
+    "output": 124248
+   },
+   "session_tokens": "see the session's last line",
+   "note": "Third role of its session; B3f slice 2, Opus builder 21:54 to 22:55, after the B-226 ruling. Built (B-229): data/tune.json's side of pc2/fix-b3 (camera_back 6.3, player.l 0.05, kit.interiors with the four buildings), his car pick 78 at rest with the 30, 60, 90 mph rows scaled in proportion, walking 49.75 up and down (79 across), the hand swing moved to a tune row; the Doors drill's last goal and the locked stair's words mended; data/tune.json 511,795 of 512,000 bytes. Two oracles flagged: O16 a (B-230: own.mjs reads tune rows under t.rows, the file keeps them under numbers, so it can never pass) and O18 (B-231: the frozen S01 walk driver finds Quay Street's name plate only with a wider lens; at 79 across it walks past on both seeds, and S01's walk regresses with it; at 56 it reaches Mickey's door). Drive lab seed 1990 whole: O13 passes (car 78, walk 79.0), O12 clean in that lab, no cab-in-solid, ground, get-in or chase fault; still red O1 (two 1.6 m jumps at the south edge), O11 (0.74 m at the north edge), O4 (four dark pictures), O14 (throttle share 0.01 at 25%, 0.288 at 50%). Walk lab cut off at 22:37; b3 lab, seed 20261207, B1-O2 and O19 not run. The builder wrote slice 1's run id in HANDOFF.json; corrected by the session. Guards: commit guard clean; the read-only guard names src/door.js from the old merge-base 47a3110bb because the checkpoints do not carry the merge of stage-1-build, and the file is identical to stage-1-build's (the verifier's own amendment b49f1e9f5): no builder fault. Owed outside the builder's paths: the driving sheet's M10 row, B2-O4's 60 to 65 band, BLUEPRINT-01 and 05's camera lines, the 86 in STAGE-1-PROMPT heading 2."
   }
  ],
  "reviews": [
