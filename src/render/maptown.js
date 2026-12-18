@@ -1299,8 +1299,10 @@ export function buildMapTown(scene, offset, renderer) {
         idx.push(a, a + 1, c, a + 1, c + 1, c);
       }
     put(G, [shape(pos, uv, idx)], M.setts, 'the land');
-    // B2: the Driving yard's open hardstanding, level asphalt at the street's own height (data/labs.json drive_yard.yard)
-    put(G, [flat(YARD.x0, YARD.y0, YARD.x1, YARD.y1, YARD.level, 2)], M.asphalt, 'the driving yard');
+    // B2: the Driving yard's open hardstanding, level at the street's own height (data/labs.json drive_yard.yard).
+    // B3f (B-233): poured concrete, as a yard's hardstanding is, not the roads' asphalt: at noon with the cab backed
+    // to the south edge the picture was the snooker hall's shaded brick over near-black asphalt (mean 34 to 40 of 255)
+    put(G, [flat(YARD.x0, YARD.y0, YARD.x1, YARD.y1, YARD.level, 2)], M.concrete, 'the driving yard');
     // PC2-2: its barrier walls where the land beyond climbs (labs.json drive_yard.yard.barrier), cast concrete with a cope
     const bh = YARD.barrier ? YARD.barrier.height_m : 0;
     put(G, yardBarriers(YARD).map((w) => tbox(w.x1 - w.x0, w.y1 - w.y0, bh, (w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2, YARD.level, 1.2, false)), M.concrete, 'the yard barrier');

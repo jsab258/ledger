@@ -42,21 +42,25 @@ export default async function (door, { seed } = {}) {
     const places = (pl && pl.places) || [];
     seen = { places: places.length, near: places.filter((p) => p.band === 'near').length };
     const mick = places.find((p) => TARGET.test(p.text || ''));
-    const near = places.filter((p) => p.band === 'near');
-    const plate = places.find((p) => /quay street/i.test(p.text || ''));
-    if (mick && (mick.band === 'near' || !near.length)) {
-      await steerTo(mick.at.x); // the sign over the door, once it is near or nothing else is
-    } else if (plate && plate.band === 'near' && plate.at.y < 0.9) {
+    // B3f (B-231): the street's own name plate (kind name_plate), not a house's sign that carries the street's name
+    // ('4 QUAY STREET'). At the 79 lens fewer signs beside the way are in the picture, so 'nothing else near' no
+    // longer means he is close: Mickey's sign is made for only once it is near (or when no way is drawn ahead);
+    // from afar he follows The Quay as it is drawn, which keeps him off the bench on its pavement.
+    const plate = places.find((p) => p.kind === 'name_plate' && /^\s*quay street\s*$/i.test(p.text || '') && p.band === 'near' && p.at.y < 0.9);
+    const rd = mick && mick.band === 'near' ? null : await door.road();
+    const edges = (rd && rd.edges) || [];
+    if (mick && mick.band === 'near') {
+      await steerTo(mick.at.x); // the sign over the door, once it is near
+    } else if (plate) {
       await steerTo(plate.at.x); // the street's name plate at the corner: walk to it, then up the street
+    } else if (edges.length) {
+      await steerTo(edges[edges.length - 1].to.x); // follow the way ahead as it is drawn
+    } else if (mick) {
+      await steerTo(mick.at.x); // no way drawn ahead: the sign over the door
     } else {
-      const rd = await door.road();
-      const edges = (rd && rd.edges) || [];
-      if (edges.length) await steerTo(edges[edges.length - 1].to.x); // follow the way ahead as it is drawn
-      else {
-        const br = (rd && rd.branches) || [];
-        const b = br.length ? br[0].screenAngleDeg : 0;
-        await steerTo(0.5 + Math.max(-0.5, Math.min(0.5, b / 360)));
-      }
+      const br = (rd && rd.branches) || [];
+      const b = br.length ? br[0].screenAngleDeg : 0;
+      await steerTo(0.5 + Math.max(-0.5, Math.min(0.5, b / 360)));
     }
     if (n === 1999) throw new Error('the walk driver never came to Mickey\'s door (' + JSON.stringify(seen) + ')');
   }
