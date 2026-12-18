@@ -5677,7 +5677,8 @@
    },
    "session_ms": "not reported",
    "guard_faults": "read-only guard names the same 4 guarded changes as slices 1 and 2, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
-   "note": "Attempt 2, slice 3. Ready-made start and preflight OK. Paused, no game code changed (build ed1c215fa54a). Whole driving run on seed 20261207 passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so seed 20261207 is clean on both labs. B1 O3 passes on both seeds. A4 O4 no verdict (stopped at wrap-up). Owed: the whole driving run on seed 1990, then ready to verify. For the verifier: the frozen tester's edges script resets with Triangle, which in the cab is Get out, so it never drove the cab at an edge (O6 passed without a reverse into a wall). Hand-off valid. Tracker: see tracker field."
+   "note": "Attempt 2, slice 3. Ready-made start and preflight OK. Paused, no game code changed (build ed1c215fa54a). Whole driving run on seed 20261207 passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so seed 20261207 is clean on both labs. B1 O3 passes on both seeds. A4 O4 no verdict (stopped at wrap-up). Owed: the whole driving run on seed 1990, then ready to verify. For the verifier: the frozen tester's edges script resets with Triangle, which in the cab is Get out, so it never drove the cab at an edge (O6 passed without a reverse into a wall). Hand-off valid. Tracker: see tracker field.",
+   "tracker": "written u-202612181148 at 11:48 (63 steps, 12 done)"
   }
  ],
  "reviews": [
