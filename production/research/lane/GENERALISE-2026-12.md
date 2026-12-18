@@ -13,14 +13,14 @@ The sweep of 18 Dec (SPECIAL-CASES-2026-12.md on pc2/special-cases) found 43 rul
 
 | Id | What changed, where |
 |---|---|
-| SC01 | Any officer can be bought: he weighs an offer by the one ask rule (1.7.2). 2.6.8 (how it works, standard, economy line), 2.6.2, WI-P08, LH-05, 4.3.7. Garton's £50 and Wardell's £200 are now their own prices from their dials; Ellis's ruled yes and LH-05's "bought constables drop him" kept. |
+| SC01 | Any officer can be bought: he weighs an offer by the one ask rule (1.7.2). 2.6.8 (how it works, standard, economy line), 2.6.2, WI-P08, LH-05, 4.3.7. Garton's £50 and Wardell's £200 are their own prices, held as data until 4b sets dials the ask rule gives them at; Ellis's ruled yes and LH-05's "bought constables drop him" kept. |
 | SC02 | 2.6.4: the station is met at its counter and its other doors by the general door kinds (1.6.1, G14), the cabinet reached through any officer who takes the ask. Not made enterable from the back: decision 14 fixes the inside (listed for Jafar). |
 | SC03 | New G33, one haggle for every offer of money. 2.7.5, 2.7.6 (twice), 1.6.3 and 1.7.2 point to it. Decisions 16 and 17 and the buyback kept; Ellis is not haggled (ruling). |
-| SC04 | 2.5.2 (how it works and system pass), RT2-08, 1.7.2, G10: any owner's people (a firm, a family, a gang) keep quiet for their own by CR-12's stance. His 1 Oct ruling on Mickey's people kept word for word as the first case; LH-04, 2.6.9, 2.11.2, WI-P01 keep their Mickey's-people lines as that case. |
+| SC04 | 2.5.2 (how it works and system pass), RT2-08, 1.7.2, G10, 2.11.2 (twice): any owner's people (a firm, a family, a gang) keep quiet for their own by CR-12's stance. His 1 Oct ruling on Mickey's people kept word for word as the first case; LH-04, 2.6.9, 2.11.2, WI-P01 keep their Mickey's-people lines as that case. |
 | SC05 | RT-13's justice line: every suspect the case table names has his own stage by the same rules and signs (G15); 2.6.9 and 2.6.5 follow. The four stages, the hour's warning before an arrest and the justice line kept. |
 | SC06 | 2.13: "Fired" no longer lifts Ellis by itself; the shot is a recorded deed read by RT-13. WI-P12 and WI-P05: robberies move her only through records. His 25 Nov robbery ruling kept. |
-| SC07 | A rung is a record, not a key: each door is opened by its keeper's own reading of Frank. 2.12.2 (with its standard), 2.7.6, WI-P06, CS-32, RT2-14, 1.6.3, 3.5.4, 3.5.2 (twice), RT-03, 4.2.3, 4.3.3, 7.7 (twice). Kept: the rung table, the honest firm stopping at rung 2, Sheila's trust, side stories "not before rung 2". Guns stay rare and late through Rita's vouching, first value "usually by rung 3". |
-| SC08 | New G34, a man down is helped, fetched or left by those who find him and those who hear. 1.3.9, WI-P15, 2.16, 4.3.8, 7.9 and G08 point to it; Grace and Ron are first cases. Kept: Frank cannot die, WI-P15's floor, the doctor's £20. Changed: Ron comes when he hears, not on the third beating. |
+| SC07 | A rung is a record, not a key: each door is opened by its keeper's own reading of Frank. 2.12.2 (with its standard), 2.7.6, 2.7.9, WI-P06, CS-32, RT2-14, RT2-05, 1.6.3, 3.5.4, 3.5.2 (twice), 3.5.8, RT-03, 4.2.3, 4.3.3, 6.5, 7.7 (twice), G25, 2.10.1, RT2-07, 2.15.2. Kept: the rung table, the honest firm stopping at rung 2, Sheila's trust, side stories "not before rung 2". Guns stay rare and late through Rita's vouching, first value "usually by rung 3". |
+| SC08 | New G34, a man down is helped, fetched or left by those who find him and those who hear. 1.3.9, WI-P15, 2.16, 4.3.8, 7.9 and G08 point to it; Grace and Ron are first cases (Ron comes by his regard, 0.7). Kept: Frank cannot die, WI-P15's floor, the doctor's £20. Changed: Ron comes when he hears, not on the third beating. |
 | SC09 | New G35, every named vehicle keeps a driving name. DRV-REP rule 3, its standard and test, and 2.6.7 point to it, Mickey's cars the first case. His yes of 6 Dec (a note never a stop, 50 mph) and the fade numbers kept. |
 | SC10 | 2.5.2's report term gains 0.25 x closeness (his ruling of 18 Dec, below). The fixed window line is gone. |
 | SC11 | 2.5.3 in place: stepping in covers any seen deed against a person of weight 0.5 or more, indoors or out, the bar 0.1 higher when a weapon is shown (first value). The 0.75, the bystander's -0.05 and at most four kept. |
@@ -32,7 +32,7 @@ The sweep of 18 Dec (SPECIAL-CASES-2026-12.md on pc2/special-cases) found 43 rul
 | SC17 | RT-13: the day world is whoever holds a tie row to Frank at the time; his named list kept as the start. |
 | SC18 | LH-10: a constable holds a cause against Frank's men only if he was told (the squad's word, station talk), per officer. |
 | SC19 | 2.13 and RT-12: more than two of any one firm's men seen carrying moves Fired to War. C-566 left open for stage 3. |
-| SC20 | 2.10.4 (how it works, standard, system pass), RT-06, WI-P13, RT2-05, CS-29, 3.5.5: a truce is a settlement term (B.8) through any broker. Garbutt's two weeks and once a game kept as his own term, so story frame S9 still holds. |
+| SC20 | 2.10.4 (how it works, standard, system pass), RT-06, WI-P13, RT2-05, CS-29, 3.5.5, 2.10.5: a truce is a settlement term (B.8) through any broker. Garbutt's two weeks and once a game kept as his own term, so story frame S9 still holds. |
 | SC21 | 2.10.3 in place: heads press by their means, wants and holdings (RT2-08, G10); each head's style is data giving first pressures; paying is a hold whose terms say what it buys. RT2-18 left as Agar's own procedure. |
 | SC22 | LH-08: any officer on a case weighs an offer by the ask rule within his post; refused asks raise the bar; any go-between who knows him. His 24 Nov ruling (rare, costly, risky) and LH-06 kept. |
 | SC23 | WI-P14: Ron and Sheila can be sent away at any time; their Act I roles pass to stand-ins by G22, WI-P02, RT2-05. Decision 11's Act I needs met through the stand-ins. |
@@ -60,7 +60,7 @@ The sweep of 18 Dec (SPECIAL-CASES-2026-12.md on pc2/special-cases) found 43 rul
 ## The new general rules (BLUEPRINT-12)
 
 - G33 One haggle for every offer of money (law 4): every offer of money for goods, a deed, a silence, a man's time or a fact runs the same haggle, three offers at most and a walk-out remembered; the last price is decided by the rule for its kind (shop, ask rule, bribe line, join rule), each refusal raising the bar.
-- G34 A man down is helped, fetched or left by those who find him and those who hear (law 3): whoever finds him helps if he holds a warm tie (0.3) or regard (0.5, for Frank), rings for an ambulance if he has law 0.5 or is on duty, else walks on and tells it; those who hear later come by their own ties.
+- G34 A man down is helped, fetched or left by those who find him and those who hear (law 3): whoever finds him helps if he holds a warm tie (0.3) or regard (0.5, for Frank), rings for an ambulance if he has law 0.5 or is on duty, else walks on and tells it; those who hear later come by their own ties or, for Frank, their regard.
 - G35 Every named vehicle keeps a driving name (law 1): any car a witness can name collects talk of how it is driven, by DRV-REP's points and fades; fewer bookings, its owner hears, and a patrol notes the plates (a note, never a stop).
 - G36 A public body or firm answers harm and loss through its head, by what he holds (law 3): its head learns harm only as told and acts within its powers by his temper; thresholds are his first values.
 
@@ -236,7 +236,18 @@ Per finding (steps from cov_map.txt and the prompt's own words):
 
 ## The fresh helper's check
 
-Not done yet: the fresh helper stopped at the account's usage limit before reporting. It is re-run when the limit resets, and this section then holds its result.
+One fresh helper, not the one that made the lists above, checked ten rewrites against their findings (SC01, SC04, SC07, SC08, SC11, SC20, SC22, SC25, SC33, SC40) and recomputed SC10 from the data itself. All of what it found was corrected on this branch, with a change log line ("GENERALISE (fresh check)").
+
+- Clean: SC11, SC25, SC33, SC40 (SC40's data still calls Fenwick "the officer who never reports"; added to the data pass list).
+- SC01: the text said Garton's and Wardell's dials give a yes at £50 and £200; worked by the ask rule they refuse. Now said plainly: the two prices are data on each man until 4b sets dials the ask rule gives them at, with a worked check. WI-P08's "a third reported" count replaced by the wear of an ask taken and a refusal being a crime seen.
+- SC04: two Mickey-only lines were left in 2.11.2; both now read the owner stance, Mickey's people the first case.
+- SC07: rung gates the first pass missed, now each the keeper's own reading, usually by a rung: 2.7.6's economy line, 2.7.9's solicitor, RT2-05, RT2-14, 3.5.8, G25, 6.5's first-use rows. A wider search then found the same in 2.10.1 and RT2-07 (a rival climbs on Frank's rung as he holds it) and 2.15.2 (accounts), also corrected.
+- SC08: G34's fetch test read only tie rows, so Ron (regard 0.7, no row) would not come; it now reads regard 0.5 for Frank too, Ron the first case. A wrong pointer to R15 dropped.
+- SC20: 2.10.5 still said a truce came only through Garbutt; now any broker, Garbutt the first case.
+- SC22: LH-08 stated that only the exhibits officer's ask passes, but no squad detective has dials yet; now said as data owed with a check.
+- SC10: numbers confirmed (61 of 86, 71%; 47 of 68, 69%; 35% off his street; 52% threatened; the 81% step needs a weight above a victim's own). No window-only line is left. One wording fault fixed: regard above the middle lowers a report and stops it only for a lower-law neighbour (Ada, law 0.9, still reports a stranger's damage).
+
+After the fixes: cover_check and order_check still 0 failures; headings unchanged but for G33 to G36.
 
 ## For Jafar
 
@@ -248,6 +259,6 @@ Not done yet: the fresh helper stopped at the account's usage limit before repor
 ## For the build and the advisor (no decision needed)
 
 - RULINGS.md on stage-1-build still has 1 Oct's window line; lane-2026-11 has his 18 Dec line. The advisor changes it on landing.
-- Data pass items (no data was changed here): rival firms' sworn men to carry the "owner" stance (SC04); Fenwick's role text "never reports, by trade" to go (SC40); a week's means for each band (SC34); the squad's dials so only the exhibits officer takes an offer at first values (SC22); a routine flag for people who sit at dark windows (SC14); Garton's and Wardell's dials to give yes at £50 and £200 (SC01); stand-ins for Ron's door and rank in Act I (SC23).
+- Data pass items (no data was changed here): rival firms' sworn men to carry the "owner" stance (SC04); Fenwick's role text "never reports, by trade" to go (SC40); a week's means for each band (SC34); a routine flag for people who sit at dark windows (SC14); Garton's and Wardell's dials to give yes at £50 and £200, which today they refuse (SC01); Fenwick's "called" and role text and tempers.json's note (SC40); squad detectives' dials, none in data/people yet (SC22); stand-ins for Ron's door and rank in Act I (SC23).
 - Balance runs to re-do: robbery (SC11, indoor robberies harder), case speed (SC17), repeated truces through other brokers (SC20), fare flow with Pauline's stand-in (SC43).
 - G33 to G36 to be ranked in RANKING.md; G34 may be added to 1.3.9's coverage line.
