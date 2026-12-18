@@ -5729,6 +5729,24 @@
    "session_tokens_note": "this role's share: the session's token_split.py --self less the first two roles'",
    "session_ms": "not reported",
    "note": "Check of B2f attempt 2 begun, not finished (in_hand). Check 1 judged acceptable. Seed 1990 driving run whole: every oracle passes. Seed 1990 walking run whole: O8 one too-dark trip in Tight rooms (59% near black, mean 24), run beside the driving run, so to be re-run alone before it fails the attempt. No pictures judged, no attempt counted. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-1346-verify",
+   "role": "verify",
+   "step": "B2f",
+   "start": "2026-12-18T13:46+01:00",
+   "end": "2026-12-18T14:56+01:00",
+   "minutes": 70,
+   "status": "in hand",
+   "session_tokens": {
+    "fresh_input": 40,
+    "cache_read": 3468752,
+    "cache_write": 19626,
+    "output": 7306
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first three roles'",
+   "session_ms": "not reported",
+   "note": "Went on from the in-hand entry (neither commit's code moved). Walking run on seed 1990 re-run alone: every oracle passes, so the first run's O8 trip was the shared machine's load. Walking run on seed 20261207 alone: every oracle passes. Owed: the driving run on seed 20261207, the second pass of each run, checks 3 to 7. Audits of B-213 to B-224 drafted in in_hand. No pictures judged, no attempt counted. Fourth role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6573,17 +6591,29 @@
  "in_hand": {
   "step": "B2f",
   "job": "check, attempt 2",
-  "by": "hb-20261218-1250-verify",
-  "at": "2026-12-18T13:47+01:00",
+  "by": "hb-20261218-1250-verify and hb-20261218-1346-verify",
+  "at": "2026-12-18T14:54+01:00",
   "wip": "993571019",
   "base": "c3baf0be8 (stage-1-build), merged clean in the verifier's copy; build ed1c215fa54a",
   "check1": "done: read-only guard names the same 4 guarded changes as attempt 1's check 1 (build/HANDOFF-PC2.md, build/diag/B2f-a1-frank-under-ground.jpg, data/tune.json, the frozen drive-lib.mjs), judged acceptable there; commit guard clean; DECISIONS.md and PROGRESS.md only added at the end",
   "check2_runs": {
    "walk seed 1990 (--only O8,O10,O13, whole, 12:51 to 13:38, run beside the driving run on 4 cores, load about 6)": "FAIL O8: one too-dark trip, 59% near black, mean 24, script walk-drill-rooms, 'Tight rooms: camera all round', first step 2843 (picture and replay in build/diag/B2f-a2-v1-P23-too-dark.*); O8b, O10, O13 PASS; O9 and O11 walking halves clean (faults: too-dark 1, drill-not-done 2, prompt-wrong-buttons 1)",
-   "drive seed 1990 (--only O1,O2,O3,O4,O5,O6,O7,O12, whole, 12:51 to 13:45, beside the walking run)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean (no frank-in-solid, cab-in-solid, frank-under-ground or frank-floating)"
+   "drive seed 1990 (--only O1,O2,O3,O4,O5,O6,O7,O12, whole, 12:51 to 13:45, beside the walking run)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean (no frank-in-solid, cab-in-solid, frank-under-ground or frank-floating)",
+   "walk seed 1990 again, alone (13:47 to 14:20)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean (faults: drill-not-done 2, prompt-wrong-buttons 1). The first run's one too-dark trip did not come back alone: read as the shared machine's load on the drawn frames, not the game's; named for the advisor as a load-sensitive reading of O8",
+   "walk seed 20261207, alone (14:20 to 14:52)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean (faults: drill-not-done 2, prompt-wrong-buttons 1)"
   },
-  "next": "Re-run the walking run on seed 1990 alone (nothing beside it), or replay build/diag/B2f-a2-v1-P23-too-dark.json, to settle whether O8's trip is the game's or the shared machine's; the builder's own whole walking run on seed 1990 (slice 1) passed O8. If it reproduces, check 2 fails (O8). If not, go on: both seeds' walking and driving runs a second time for check 2's same record, then checks 3 to 7; the audits of B-213 to B-224 are not yet written.",
-  "pictures": "none judged"
+  "next": "Every B2f oracle has now passed once on seed 1990 (walk alone, drive) and the walk on seed 20261207, all on build ed1c215fa54a. Still owed for check 2: the driving run on seed 20261207 (the builder's slice 3 passed it; the verifier has not run it), then each run's second pass for the same record (run one at a time: O8 trips under load). Then checks 3 to 7. Audits drafted below, to be written into build/DECISIONS.md at green.",
+  "pictures": "none judged",
+  "audits_draft": {
+   "B-213": "accept: played, never set; no new number",
+   "B-214 and its note": "accept: camHandSwing sits in src/qr/params.js, the study camera's own tuning table beside camLag, because data/tune.json is guarded; carry its move into data when the row is free; the driving lab's camera jumps (1.7 m in the drag, 8.7 m on foot near the yard's south edge) are read by no B2f oracle: named for the advisor",
+   "B-215": "the verifier's own amendment, accepted at the time",
+   "B-216": "accept the branch's drive-lib.mjs (reads the Reset from data/labs.json); refreeze it in build/frozen-drivers.json at green",
+   "B-217, B-218, B-219": "accept",
+   "B-220, B-221": "accept, per the O8 ruling of 22:50: doors onto plots kit.interiors leaves out are locked, read from the row",
+   "B-222, B-223": "accept",
+   "B-224": "accept; the vault places (1.1.8) and yard gates not designed, carried in the hand-off's not_designed"
+  }
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
