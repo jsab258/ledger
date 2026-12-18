@@ -62,19 +62,21 @@ export const doorSoundId = () => LAB.door_sounds.house_open;
 
 // ---------- the pages (6.11.1) ----------
 export function labsMenuHTML() {
+  // PC2-2 (17 Dec): one font, buttons of one width, and beside each a line saying what it is for (labs.json purpose)
+  const why = (x) => `<span class="why">${esc(x.purpose || '')}</span>`;
   const rows = LAB.labs.map((l, i) => l.id === 'LAB-WALK'
-    ? `<button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>`
+    ? `<div class="labopt"><button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>${why(l)}</div>`
     : l.id === 'LAB-DRIVE' && l.built
-      ? `<button class="btn" data-act="labdrive">${esc(l.name)}</button><button class="btn alt" data-act="drivedrills">${esc(l.name)}: the six drills</button>`
-      : `<div class="labrow">${esc(l.name)} <span style="opacity:.7">(not built yet)</span></div>`).join('');
-  return `<div data-door="panel"><h1 data-door="title">Labs</h1><p>Five labs, each a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
+      ? `<div class="labopt"><button class="btn" data-act="labdrive">${esc(l.name)}</button>${why(l)}</div><div class="labopt"><button class="btn alt" data-act="drivedrills">${esc(l.name)}: the six drills</button><span class="why">Six set drills on the yard, each from the same start.</span></div>`
+      : `<div class="labopt labrow"><span class="btn off">${esc(l.name)}</span><span class="why">Not built yet.</span></div>`).join('');
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Labs</h1><p>Each lab is a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
 }
 // 6.11.3 (B3): the Driving yard's six drills, named in one panel (the Labs menu opens it from its Driving yard entry)
 export function drivingYardHTML() {
   const rows = (LAB.drive_drills || [])
-    .map((d, i) => `<button class="btn" data-act="drivestart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button>`)
+    .map((d, i) => `<div class="labopt"><button class="btn" data-act="drivestart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button><span class="why">${esc(d.purpose || '')}</span></div>`)
     .join('');
-  return `<div data-door="panel"><h1 data-door="title">Driving yard</h1><p>Six drills in the driving study's car on the yard's hardstanding. Each fixes a repeatable start: Reset (${esc(keyLabel(LAB.drive_yard.reset.key))}, or pad ${esc(padLabel(LAB.drive_yard.reset.pad))}) puts the cab back there at once. Nothing here is a deed.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="yardback">Back</button></div></div>`;
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Driving yard</h1><p>Six drills in the driving study's car on the yard's hardstanding. Each fixes a repeatable start: Reset (${esc(keyLabel(LAB.drive_yard.reset.key))}, or pad ${esc(padLabel(LAB.drive_yard.reset.pad))}) puts the cab back there at once. Nothing here is a deed.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="yardback">Back</button></div></div>`;
 }
 // 6.11.2 opening: the walking lab opens with the pad's button check. Each button pressed on the pad lights its
 // PlayStation glyph (6.6: the PS5 pad read through the browser's standard gamepad layout). The buttons are plain
@@ -90,8 +92,8 @@ export function padCheckHTML() {
   return `<section class="padcheck" data-door="padcheck" aria-label="${esc(pc.title)}"><div class="padmain"><h2>${esc(pc.title)}</h2><p class="padhint">${esc(pc.hint)}</p><div class="padgrid">${buttons}</div></div><div class="padside"><p class="padstat" data-pad-status>Press a button on the pad.</p></div></section>`;
 }
 export function walkingLabHTML() {
-  const rows = LAB.drills.map((d) => `<button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button>`).join('');
-  return `<div data-door="panel"><h1 data-door="title">Walking and camera</h1>${padCheckHTML()}<p>Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
+  const rows = LAB.drills.map((d) => `<div class="labopt"><button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button><span class="why">${esc(d.purpose || '')}</span></div>`).join('');
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Walking and camera</h1>${padCheckHTML()}<p>Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
 }
 export function drillPauseHTML(drill, noteText) {
   const rows = drillRows(drill)

@@ -14,6 +14,8 @@ import { defaultParams } from './qr/params.js';
 import { OLD } from './render/core.js';
 import { drawnGroundAt } from './qr/world.js';
 import { cameraBlocked } from './game/mapwalk.js';
+import { num } from './game/data.js';
+import { lookNum } from './render/look.js';
 
 const MARGIN = 0.35; // metres the camera keeps from a wall or post
 const SAMPLE = 0.12; // metres between the arm's tests
@@ -40,7 +42,17 @@ const yard = {
     return out;
   },
 };
-export const CAB_CAM = new ChaseCam(defaultParams(), yard);
+// PC2-2 (17 Dec, the feel references): the camera's distance, height, lag and field of view come from their one home,
+// data/tune.json (car.camera_*), measured from GTA V's chase camera (production/research/lane/FEEL-REFS-2026-12-17.md);
+// the study's own table (qr/params.js) stays as the study left it, as B2 asks.
+const CAM_P = Object.assign(defaultParams(), {
+  camDist: num('car.camera_back_m'),
+  camHeight: num('car.camera_up_m'),
+  camLag: num('car.camera_lag_s'),
+  camFovRest: num('car.camera_fov_rest_deg'),
+  camFovSpeed: num('car.camera_fov_90mph_deg'),
+});
+export const CAB_CAM = new ChaseCam(CAM_P, yard);
 const LOOK = { yaw: null, pitch: null };
 // B2f (1.2.2, B-214): the hand's turn not yet given to the camera's place round the car, and the fastest it is given
 const SWING = { left: 0 };
@@ -61,7 +73,28 @@ function shim(cam) {
   };
 }
 // look: the game's own look (player.js cam), read for what the stick and mouse turned
-export function cabCamReset(veh, camera, look) {
+// PC2-2 (17 Dec): getting into a car, the view glides from where his own camera stood to behind the car over a
+// moment, as GTA's does, instead of cutting there in one frame (an 8.7 m jump at the parked saloon's door). A drill's
+// start, a Reset and a load are cuts and keep the cut.
+const ENTER_BLEND_S = lookNum('look.cab_camera_enter_blend_s'); // B-225: data/look.json (data/tune.json is guarded to the builder)
+const BLEND = { t: -1, pos: null, quat: null, fov: 0 };
+function blendFrom(camera, dt) {
+  if (BLEND.t < 0) return;
+  BLEND.t += dt;
+  const u = Math.min(1, BLEND.t / ENTER_BLEND_S), k = u * u * (3 - 2 * u);
+  if (u >= 1) { BLEND.t = -1; return; }
+  camera.position.lerpVectors(BLEND.pos, camera.position.clone(), k);
+  camera.quaternion.copy(BLEND.quat.clone().slerp(camera.quaternion, k));
+  camera.fov = BLEND.fov + (camera.fov - BLEND.fov) * k;
+  camera.updateProjectionMatrix();
+}
+export function cabCamReset(veh, camera, look, glide = false) {
+  if (glide && camera.position && camera.quaternion) {
+    BLEND.t = 0;
+    BLEND.pos = camera.position.clone();
+    BLEND.quat = camera.quaternion.clone();
+    BLEND.fov = camera.fov;
+  } else BLEND.t = -1;
   CAB_CAM.mode = 0;
   CAB_CAM.footK = 0;
   CAB_CAM.reset(veh);
@@ -69,6 +102,7 @@ export function cabCamReset(veh, camera, look) {
   LOOK.yaw = look ? look.yaw : null;
   LOOK.pitch = look ? look.pitch : null;
   CAB_CAM.apply(shim(camera), 1, 0, [veh.pos[0], 0, veh.pos[2]], veh);
+  blendFrom(camera, 0);
 }
 export function cabCamStep(dt, veh, camera, look) {
   if (look) {
@@ -95,4 +129,5 @@ export function cabCamStep(dt, veh, camera, look) {
   }
   CAB_CAM.step(dt, veh, false, 0, 0);
   CAB_CAM.apply(shim(camera), 1, dt, [veh.pos[0], 0, veh.pos[2]], veh);
+  blendFrom(camera, dt);
 }

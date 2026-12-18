@@ -3,7 +3,7 @@
 // the bright spell's sun with its shadows fitted to the view, the spell's sky as F01 draws it, the air by the data
 // with its ceiling in place of fog, and the kinds view).
 // Renderer, weather and time of day: overcast sky, real dusk, sodium lamps striking, rain, mist, gulls, the Humber.
-import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex } from './core.js';
+import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex, ROOM_LAMPS } from './core.js';
 import { stepExtras } from './extras.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -629,8 +629,22 @@ export function setInside(room) {
   U.uInside.value = room ? 1 : 0;
   if (motion) motion.cut(); // indoors and out are a cut: nothing moved across the screen
   if (room) {
-    roomLight.position.set(room.ox, 2.9, room.oz + 0.6);
-    roomLight.intensity = 34 * LOOK.roomLight; // the room's lamp in the pin's units (look.room_light_share; B-104)
+    // PC2-2 (17 Dec): a room drawn from rooms.json is lit brighter, by look.room_lamp_gain, from its lamps' height;
+    // any other room keeps its one lamp over the middle
+    const lamps = room.id ? ROOM_LAMPS.get(room.id) : null;
+    fx.lampRoom = !!(lamps && lamps.length);
+    if (lamps && lamps.length) {
+      // over the room's middle, where its one light always hung, at its lamps' height: lit from the lamps' far
+      // corner the near end by the street door fell dark (try 2); the eye adapts slowly from bright to dark, so a room
+      // must read at the street's exposure (Unreal's auto exposure: bright to dark slower than dark to bright)
+      let y = 0;
+      for (const l of lamps) y += l.y;
+      roomLight.position.set(room.ox, y / lamps.length, room.oz + 0.6);
+      roomLight.intensity = 34 * LOOK.roomLight * LOOK.roomLampGain;
+    } else {
+      roomLight.position.set(room.ox, 2.9, room.oz + 0.6);
+      roomLight.intensity = 34 * LOOK.roomLight; // the room's lamp in the pin's units (look.room_light_share; B-104)
+    }
     roomLight.color.set(
       room.k === 'chapel' ? '#ffe2b0' : room.k === 'fish' || room.k === 'laund' ? '#e8f0ff' : '#ffd9a0',
     );
@@ -849,7 +863,9 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1, 0.62, n);
+  // PC2-2 (18 Dec): a room lit by its own lamps also gets their light back off its pale walls and ceiling (the
+  // bounce), so a wall turned from the one lamp is not near black (the tester: Mickey's stair hall, 28% near black)
+  hemi.intensity = ins ? 2.3 * LOOK.roomLight * (fx.lampRoom ? LOOK.roomBounceGain : 1) : lerp(3.1, 0.62, n);
   if (spell) {
     hemi.color.setRGB(SPELL_SKY[0], SPELL_SKY[1], SPELL_SKY[2]);
     hemi.intensity *= SPELL_SKY_SHARE;

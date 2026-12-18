@@ -195,6 +195,14 @@ export function stepChase(dt) {
     ch.x += dx * k;
     ch.z += dz * k;
   }
+  // PC2-2: never through the car he drives
+  const gx = ch.x - c.x,
+    gz = ch.z - c.z,
+    g = hyp(gx, gz);
+  if (g < cfg.keep_m && g > 0) {
+    ch.x = c.x + (gx / g) * cfg.keep_m;
+    ch.z = c.z + (gz / g) * cfg.keep_m;
+  }
   ch.ang = Math.atan2(c.x - ch.x, c.z - ch.z);
 }
 // B3: the study's state is saved with the cab's record (saving.js) whichever car he drove; it goes back to the car
@@ -257,14 +265,16 @@ export function vehicleAt(x, z, y) {
   return false;
 }
 const AXLES = [N_AXLES, 0, -N_AXLES];
-// B3 (1.2.10): in the Driving yard the cars standing there are solid to the car he drives, each as three round bodies
-// along its length (the cab's own AXLES and half width): the cab when he drives a parked car he took, and every
-// parked car he is not in. They stand, so a knock never moves them (the study's other cars do not give either).
+// B3 (1.2.10): in the Driving yard the cars standing there are solid to the car he drives, each as a box as long and
+// wide as a car, turned as it stands (PC2-2): the cab when he drives a parked car he took, and every parked car he
+// is not in. They stand, so a knock never moves them (the study's other cars do not give either).
 function yardBodies(c, out) {
   if (!inLabDrive()) return;
   for (const o of [G.car, ...yardCars()]) {
     if (o === c || hyp(o.x, o.z, c.x, c.z) > N_HYP_12) continue;
-    for (const k of AXLES) out.push({ x: o.x + Math.sin(o.ang) * k, z: o.z + Math.cos(o.ang) * k, r: DRIVING.cabHalfWidthMetres, parked: true });
+    // PC2-2 (17 Dec): each as its own box, long and wide as the car, turned as it stands (three round bodies let the
+    // cab's corner into a parked car's corner and flank; the first judge saw the cab's nose merged into the saloon)
+    out.push({ x: o.x, z: o.z, ang: o.ang, hl: RULES.game.feel.cameraAndVehicles.carLengthMetres / 2, hw: DRIVING.cabHalfWidthMetres, r: DRIVING.cabHalfWidthMetres, box: true, parked: true });
   }
 }
 // would the cab, standing here at this heading, be in something solid?

@@ -4,12 +4,12 @@
 import { num } from '../data.js';
 export const TUNE = {
   fightCameraMetres: 4.4, // band 3.5 to 5.0 (measured 5.2)
-  cabCameraBackMetres: 5.8, // band 5 to 6.5 (measured 8.5)
+  cabCameraBackMetres: 6.3, // PC2-2, 17 Dec: GTA V's chase camera stands 6.3 m behind the car (FEEL-REFS-2026-12-17, band 5.8 to 7.1); was 5.8
   cabCameraUpMetres: 1.8, // band 1.6 to 2.0 (measured 3.4)
   cabCameraTargetHeightMetres: 1.35,
   // the driving study's camera (round 3): 62 degrees across at rest, a straight line up to 80.5 at 90 mph (68 at 30),
   // answering at 4 a second; the arm swings behind the car as a sprung arm (6.2 a second at speed, half that crawling)
-  cabViewAcrossAtRestDegrees: num('feel.cab_view_across_at_rest_degrees'), // band 60 to 65
+  cabViewAcrossAtRestDegrees: num('feel.cab_view_across_at_rest_degrees'), // the sheet's 60 to 65 (B2's O4); GTA V measured 75 to 83 (FEEL-REFS-2026-12-17), left for his ruling
   cabViewAcrossAt30MphDegrees: num('feel.cab_view_across_at30_mph_degrees'), // (the name is kept: it is the width at the speed below, the study's 90 mph)
   cabViewWidensUpToMetresPerSecond: 40.2, // 90 mph
   cabViewEasesPerSecond: 4,
@@ -18,6 +18,19 @@ export const TUNE = {
   viewEasesPerSecond: 3,
   squeezedCameraRisesMetres: 2.4, // pulled in close on the street, the camera rises and looks down: his feet stay in frame
   squeezedCameraLooksDownMetres: 0.7,
+  // PC2-2 (17 Dec): pulled in close indoors (his back to the wall by the door, the hall's camera 0.7 m behind him) the
+  // camera goes over his right shoulder and looks past him into the room, as GTA's and RDR2's on-foot cameras do in a
+  // tight space, instead of filling the screen with his coat (36% of the picture near black at Regent House's door)
+  roomSqueezeSideMetres: 0.6,
+  roomSqueezeAheadMetres: 1.6,
+  roomCeilingClearMetres: 0.25,
+  // and in the street, gone over his shoulder, it keeps this share of its rise (the rise alone put it over his head,
+  // looking straight down at his hair: 22 of the first judge's pictures)
+  shoulderKeepsOfRiseShare: 0, // PC2-2: over his shoulder the camera stays at shoulder height and looks past him (risen and looking down it filled the frame with dark road: the tester, too dark at 39 of 255); an estimate
+  shoulderEasesPerSecond: 4, // it eases over to the shoulder and back (a quarter second to most of the way)
+  shoulderShowsAboveMetres: 0.05,
+  shoulderWallSlackMetres: 0.05, // indoors a shoulder may come this much nearer a wall than the arm's end
+  shoulderAboveLookMetres: 0.35, // over his shoulder the camera is at most this far above the point it looks at (about his eyes: 1.85 m), not up under the ceiling looking down on his hair; an estimate
   onFootViewUpDownDegrees: num('feel.on_foot_view_up_down_degrees'), // the street lens as built (his 86 degrees across at 16:9)
   // Tom no longer reverses his way in one frame while his body takes 0.28 s to turn: his pace falls while he turns
   turnSlowsAboveRadians: 1.2,

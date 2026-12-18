@@ -459,7 +459,7 @@ export function enterMapRoom(doorId, quiet) {
   t.ang = Math.atan2(e.x - d.x, e.y - d.y);
   t.inCar = false;
   const c = roomCentre(e.room),
-    light = { k: c ? c.k : 'office', ox: c ? c.x : e.x, oz: c ? -c.y - OLD.z : -e.y - OLD.z };
+    light = { id: e.room, k: c ? c.k : 'office', ox: c ? c.x : e.x, oz: c ? -c.y - OLD.z : -e.y - OLD.z };
   setInside(light);
   ui.roomName = roomName(e.room);
   cam.yaw = t.ang;
@@ -528,7 +528,7 @@ export function crossRoom(c, fromId) {
   t.inCar = false;
   t.v = 0;
   const cc = roomCentre(to);
-  setInside({ k: cc ? cc.k : 'office', ox: cc ? cc.x : x, oz: cc ? -cc.y - OLD.z : -z - OLD.z });
+  setInside({ id: to, k: cc ? cc.k : 'office', ox: cc ? cc.x : x, oz: cc ? -cc.y - OLD.z : -z - OLD.z });
   ui.roomName = roomName(to);
   cam.yaw = t.ang;
   cam.pitch = N_PITCH_0P62;
@@ -830,10 +830,24 @@ function solidFor(x, z) {
       deeper = (cx, cz) => {
         const d = hyp(x, z, cx, cz);
         return d < TOMS.cabBodyRadiusMetres && d < hyp(t.x, t.z, cx, cz);
+      },
+      // PC2-2 (17 Dec): a car is a box on the ground, its own length and width, not three rings along it: the rings
+      // left gaps at its sides and corners where he walked into the body on his way to the door. Distance from the
+      // box's edge (negative inside); a step is stopped only when it takes him deeper in, as before.
+      HL = RULES.game.feel.cameraAndVehicles.carLengthMetres / 2,
+      HW = RULES.driving.cabHalfWidthMetres,
+      boxGap = (o, px, pz) => {
+        const sn = Math.sin(o.ang), cs = Math.cos(o.ang), dx = px - o.x, dz = pz - o.z;
+        const u = Math.abs(dx * sn + dz * cs) - HL, v = Math.abs(dx * cs - dz * sn) - HW;
+        return u > 0 && v > 0 ? Math.hypot(u, v) : Math.max(u, v);
+      },
+      carDeeper = (o) => {
+        const dn = boxGap(o, x, z);
+        return dn < TOMS.bodyRadiusMetres && dn < boxGap(o, t.x, t.z);
       };
-    for (const k of [N_N, 0, -N_N]) if (deeper(c.x + Math.sin(c.ang) * k, c.z + Math.cos(c.ang) * k)) return true;
+    if (carDeeper(c)) return true;
     // B3 (1.2.10): the Driving yard's parked cars stand as solid as the cab
-    for (const o of yardCars()) for (const k of [N_N, 0, -N_N]) if (deeper(o.x + Math.sin(o.ang) * k, o.z + Math.cos(o.ang) * k)) return true;
+    for (const o of yardCars()) if (carDeeper(o)) return true;
     if (!G.people.kevin?.gone || hour() < TOMS.kevinsCabOutFromHour || hour() > TOMS.kevinsCabBackAtHour) {
       for (const k of [N_N, 0, -N_N]) if (deeper(N_DEEPER_ARG_0, N_K_32P2 + k)) return true;
     }
@@ -907,6 +921,9 @@ export function stepPlayer(dt) {
   }
   if (t.inCar) {
     // round 6: steering from keys (kx) is eased in the cab; a stick is used as it is. The pad's triggers drive.
+    // PC2-2 (his brief of 17 Dec): R2 and L2 are pedals, as in GTA: half a press is about half the throttle or the
+    // brake. A key held with them keeps the keys' own ramps. B2f: a get-out press brakes the cab first (carLeaving).
+    const padPedals = (pad.gas > 0 || pad.brake > 0) && !keys.KeyW && !keys.KeyS && !keys.ArrowUp && !keys.ArrowDown;
     stepCar(
       dt,
       carLeaving() || {
@@ -914,6 +931,7 @@ export function stepPlayer(dt) {
         x: clamp(ax, -1, 1),
         y: clamp(my + pad.gas - pad.brake, -1, 1),
         hb: !!keys.Space || pad.hb,
+        analogPedals: padPedals,
       },
     );
     t.run = false;
@@ -926,7 +944,11 @@ export function stepPlayer(dt) {
       pressing = l > N_L,
       fighting = F.on && F.rung >= LAD.strikeRung,
       padMag = Math.hypot(pad.x, pad.y),
-      lightTouch = !keys.KeyZ && padMag > 0 && padMag < PADS.lightTouchBelow;
+      lightTouch = !keys.KeyZ && padMag > 0 && padMag < PADS.lightTouchBelow,
+      // PC2-2: the stick alone walks him faster the further it is pushed, from the slow walk at a light touch up to the
+      // full walk at the rim, with no step down on the way (a quarter push walks him slowly; it used to leave him standing)
+      padOnly = padMag > 0 && !kx && !keys.KeyW && !keys.KeyS && !keys.ArrowUp && !keys.ArrowDown && !touch.x && !touch.y,
+      padWalkMps = SLOW_WALK_MPS + (WALK_MPS - SLOW_WALK_MPS) * clamp((padMag - PADS.lightTouchBelow) / (1 - PADS.lightTouchBelow), 0, 1);
     let sp = 0,
       wx = feel.wx,
       wz = feel.wz;
@@ -951,9 +973,11 @@ export function stepPlayer(dt) {
             ? (t.carry ? HOLDALL_RUN_MPS : RUN_MPS) * (G.hooks.limp ? G.hooks.limp() : 1)
             : lightTouch
               ? SLOW_WALK_MPS
-              : WALK_MPS) *
+              : padOnly
+                ? padWalkMps
+                : WALK_MPS) *
         (1 - t.hurt * TOMS.hurtSlowsByShare) *
-        (lightTouch ? 1 : Math.min(1, l)) *
+        (lightTouch || (padOnly && !run && !fighting) ? 1 : Math.min(1, l)) *
         (F.st === 'block' ? TOMS.blockingSlowsToShare : 1);
       t.run = run;
       // the one-shot: he no longer reverses his way in one frame while his body takes its time to turn
@@ -1090,6 +1114,7 @@ export function cameraInside() {
 }
 export function snapCam() {
   cam.snap = true;
+  cam.cuts = (cam.cuts || 0) + 1; // PC2-2: a deliberate cut (a door to another room, a reset), counted for the tester
 }
 const FEELT = RULES.game.feel; // the camera and turn faults measured on 20 Nov, mended (game/tune/feel.js)
 export function stepCamera(dt) {
@@ -1119,7 +1144,9 @@ export function stepCamera(dt) {
       cam.yawV = (cam.yawV || 0) + (w * w * err - 2 * w * (cam.yawV || 0)) * h;
       cam.yaw += cam.yawV * h;
     } else cam.yawV = 0;
-  } else if (!room && !mapRoom && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on)
+  } else if (!room && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on)
+    // PC2-2 (18 Dec): in the map's rooms too the camera comes round behind him as he walks (it stayed put indoors,
+    // so holding left only turned him to the camera's left and the Tight rooms drill's turn could never be done)
     cam.yaw +=
       clamp(angDiff(cam.yaw, t.ang), -N_DT_0P7 * dt, N_DT_0P7 * dt) * (Math.abs(angDiff(cam.yaw, t.ang)) > N_ABS_2P4 ? 0 : 1);
   if (F.on && F.T && !room && cam.idle > N_IDLE_0P8) {
@@ -1200,22 +1227,83 @@ export function stepCamera(dt) {
       }
     }
   }
-  const px = tx - fx * cp * d,
-    pz = tz - fz * cp * d,
+  // PC2-2: indoors, pulled in close, over his shoulder and looking past him into the room (feel.js roomSqueeze*)
+  let ox = 0,
+    oz = 0,
+    ax = 0,
+    az = 0,
+    roof = Infinity;
+  let shoulder = false;
+  if ((mapRoom || !room) && !t.inCar && !F.on) {
+    // indoors in a map room, or in the street with his back to a wall, a yard wall or a post
+    const tight = clamp((dist - d) / Math.max(1, dist), 0, 1),
+      out = mapRoom ? roomOutline(mapRoom) : null,
+      rr = mapRoom ? ROOM.get(mapRoom) : null,
+      // indoors a shoulder is clear when it is no nearer a wall than the arm's own end already is (at a door the
+      // shortest arm ends close to the wall behind him, and then no shoulder was ever clear)
+      base = mapRoom && out ? Math.max(-TOMS.roomCameraKeepsOffWallsMetres, polyDist(tx - fx * cp * d, tz - fz * cp * d, out)) + FEELT.shoulderWallSlackMetres : 0,
+      clear = (x, z) => (mapRoom ? !!out && polyDist(x, z, out) <= base : !cameraBlocked(x, z, CAMERA_CLEAR_M));
+    // the shoulder it went over is kept while it stays clear (no flipping side to side), and the camera eases
+    // across to it and back
+    let want = 0;
+    if (tight > 0)
+      for (const sd of cam.side === -1 ? [-1, 1] : [1, -1]) {
+        const w = FEELT.roomSqueezeSideMetres * tight;
+        if (clear(tx - fx * cp * d + fz * sd * w, tz - fz * cp * d - fx * sd * w)) {
+          want = sd * w;
+          cam.side = sd;
+          break;
+        }
+      }
+    cam.ots = (cam.ots || 0) + (want - (cam.ots || 0)) * (cam.snap ? 1 : 1 - Math.exp(-dt * FEELT.shoulderEasesPerSecond));
+    if (Math.abs(cam.ots) > FEELT.shoulderShowsAboveMetres) {
+      ox = fz * cam.ots;
+      oz = -fx * cam.ots;
+      shoulder = true;
+    }
+    ax = fx * FEELT.roomSqueezeAheadMetres * tight + ox / 2;
+    az = fz * FEELT.roomSqueezeAheadMetres * tight + oz / 2;
+    if (rr && rr.height_m) roof = (t.y || 0) + rr.height_m - FEELT.roomCeilingClearMetres;
+  }
+  // the shoulder offset never puts the camera inside a post or a wall (the arm was tested on the centre line)
+  if (shoulder && !mapRoom && cameraBlocked(tx - fx * cp * d + ox, tz - fz * cp * d + oz, 0)) {
+    ax -= ox / 2;
+    az -= oz / 2;
+    ox = oz = 0;
+    shoulder = false;
+  }
+  let px = tx - fx * cp * d + ox,
+    pz = tz - fz * cp * d + oz,
     // the one-shot: pulled in close by a wall, a post or a shelter, the camera rises and looks down, so his feet stay in frame
-    squeeze = !room && !mapRoom && !t.inCar ? clamp((dist - d) / Math.max(1, dist), 0, 1) : 0,
+    // PC2-2: over his shoulder the camera rises only a little (straight down on his head it showed only his hair)
+    squeeze = !room && !mapRoom && !t.inCar ? clamp((dist - d) / Math.max(1, dist), 0, 1) * (shoulder ? FEELT.shoulderKeepsOfRiseShare : 1) : 0,
     // B2f (B-219): and never lower than that same clearance over the drawn ground under the camera itself (a face up
     // to the height he looks from counts as ground there; one higher is a roof or an overhang, for the arm to meet)
-    camGround = drawnFoot !== null ? drawnGroundAt(px, pz, ty) : null,
-    py = Math.max(N_MAX_ARG_0_0P5 + (camGround !== null ? Math.max(0, camGround) : 0), ty + spn * d + (d < 2 ? N_MAX_ARG_1_0P25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres;
+    camGround = drawnFoot !== null ? drawnGroundAt(px, pz, ty) : null;
+  let py = Math.min(
+    roof,
+    shoulder ? ty + FEELT.shoulderAboveLookMetres : Infinity,
+    Math.max(N_MAX_ARG_0_0P5 + (camGround !== null ? Math.max(0, camGround) : 0), ty + spn * d + (d < 2 ? N_MAX_ARG_1_0P25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres,
+  );
+  // PC2-2 (17 Dec): with his back right against a shop front even the shortest arm ends inside it; the camera then
+  // makes for the clear place over him (below) and eases there, instead of easing into the wall and being thrown
+  // out of it every few steps (the tester: 2.4 m camera jumps outside Laverack's and Regent House)
+  if (!room && !mapRoom && !t.inCar && cameraBlocked(px, pz, 0)) {
+    const ups = [
+      [tx - fx * cp * N_TX, tz - fz * cp * N_TZ, ty + N_TY_2P6],
+      [tx - fx * N_FX, tz - fz * N_FZ, ty + N_TY_3P4],
+    ];
+    const clearUp = ups.find(([x, z]) => !cameraBlocked(x, z, 0)) || ups[1];
+    [px, pz, py] = clearUp;
+  }
   const k = cam.snap ? 1 : 1 - Math.exp(-dt * N_EXP_ARG_0);
   cam.snap = false;
   cam.px += (px - cam.px) * k;
   cam.py += (py - cam.py) * k;
   cam.pz += (pz - cam.pz) * k;
-  cam.tx += (tx - cam.tx) * k;
+  cam.tx += (tx + ax - cam.tx) * k;
   cam.ty += (ty - squeeze * FEELT.squeezedCameraLooksDownMetres - cam.ty) * k;
-  cam.tz += (tz - cam.tz) * k;
+  cam.tz += (tz + az - cam.tz) * k;
   cam.shake = Math.max(0, cam.shake - dt * 2);
   // map frame to the drawn world (A4): world x = map x, world y = up, world z = minus map y; the camera rides in
   // the scene, which carries the prototype's town 3,000 m away, so its scene-local z is 3,000 minus the map's y

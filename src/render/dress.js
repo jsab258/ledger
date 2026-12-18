@@ -430,9 +430,12 @@ export function dressStreet(c) {
     }
     if (best) boardOf.set(best.id, sp);
   }
+  // PC2-2: a door's way in is kept clear (litter may lie anywhere)
+  const doorClear = rule('door_clear_m'), byDoor = (p) => p.kind !== 'litter' && MAP.doors.some((d) => Math.hypot(d.x - p.x, d.y - p.y) < doorClear);
   for (const p of MAP.props.items) {
     const { x, y } = p, far = onFarPavement(p);
     if (!far && (!inZone(x, y) || x < ZONE.x0 + edge || x > ZONE.x1 - edge || onCarriageway(x, y))) continue;
+    if (byDoor(p)) continue;
     const ground = far ? () => QRD.kerb_upstand_m : surface;
     const seed = (MAP.props.seed + strSeed(p.id)) >>> 0, q = rng(seed), z = ground(x, y), t = toward(x, y, p.road);
     const face = Math.atan2(t[0], -t[1]), along = Math.atan2(t[1], t[0]) + Math.PI / 2, ax = Math.cos(along), ay = Math.sin(along), onQuay = p.road === 'quay_road' && y < 0;
