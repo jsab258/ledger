@@ -118,3 +118,9 @@ Guards, marked: O3, O5, O6, O8, O9, O10 and O19 pass on the head on both seeds a
 the merge of pc2/fix-b3 (round 2 saw each fail in its own runs). Every other oracle is red on the head from the missing
 capability, on both seeds (O4 on seed 20261207 alone). Not read: prompt-wrong-buttons (2,153 drive, 1,625 walk, 659 b3)
 and words-overlap (20 drive, 8 walk), B3b's.
+
+## Amendments
+
+18 Dec 2026, hb-20261218-2256-verify, flag B-230: O16 a read data/tune.json's rows under `rows`, but the file keeps them under `numbers` (its schema since A1), so kit.interiors always read empty and O16 a could never pass. own.mjs's tuneText now reads `numbers` first. Recalibrated by the data alone (O16 a reads only the file): stage-1-build's head kit.interiors "qs_mickeys", red as before (the four not built); stage-1-wip/B3f d17a73ec7 "qs_mickeys quay_regent quay_snooker qs_ritas qs_laveracks", the four built. O16 b and c unchanged.
+
+18 Dec 2026, hb-20261218-2256-verify, flag B-231: O18 kept. Its walk to Mickey's door is the S01 walk driver, which steers by what is in view and was tuned at the old 86 degree lens; his pick of 79 is the step's own. The driver is unfrozen for B3f (build/frozen-drivers.json) so the builder may mend its cue, still by what the door shows and never by positions (A4's README); it is frozen again at B3f's green, and the check reads its diff.

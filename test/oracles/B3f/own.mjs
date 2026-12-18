@@ -24,7 +24,7 @@ const KEYLESS = () => { const e = { ...process.env }; for (const k of ['LEDGER_C
 
 function tuneText(key) {
   const t = data('tune.json');
-  const rows = Array.isArray(t) ? t : t.rows || [];
+  const rows = Array.isArray(t) ? t : t.numbers || t.rows || []; // data/tune.json keeps its rows under numbers (amended 18 Dec 2026 on flag B-230)
   const r = rows.find((x) => x.key === key);
   return r ? String(r.value) : null;
 }
