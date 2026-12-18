@@ -1059,7 +1059,7 @@
     2.0
    ],
    "mark": "first, Opus",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 2,
    "slices_left": 2,
@@ -6024,6 +6024,20 @@
    },
    "session_tokens": "see the session's last line",
    "note": "Third role of its session; B3f slice 2, Opus builder 21:54 to 22:55, after the B-226 ruling. Built (B-229): data/tune.json's side of pc2/fix-b3 (camera_back 6.3, player.l 0.05, kit.interiors with the four buildings), his car pick 78 at rest with the 30, 60, 90 mph rows scaled in proportion, walking 49.75 up and down (79 across), the hand swing moved to a tune row; the Doors drill's last goal and the locked stair's words mended; data/tune.json 511,795 of 512,000 bytes. Two oracles flagged: O16 a (B-230: own.mjs reads tune rows under t.rows, the file keeps them under numbers, so it can never pass) and O18 (B-231: the frozen S01 walk driver finds Quay Street's name plate only with a wider lens; at 79 across it walks past on both seeds, and S01's walk regresses with it; at 56 it reaches Mickey's door). Drive lab seed 1990 whole: O13 passes (car 78, walk 79.0), O12 clean in that lab, no cab-in-solid, ground, get-in or chase fault; still red O1 (two 1.6 m jumps at the south edge), O11 (0.74 m at the north edge), O4 (four dark pictures), O14 (throttle share 0.01 at 25%, 0.288 at 50%). Walk lab cut off at 22:37; b3 lab, seed 20261207, B1-O2 and O19 not run. The builder wrote slice 1's run id in HANDOFF.json; corrected by the session. Guards: commit guard clean; the read-only guard names src/door.js from the old merge-base 47a3110bb because the checkpoints do not carry the merge of stage-1-build, and the file is identical to stage-1-build's (the verifier's own amendment b49f1e9f5): no builder fault. Owed outside the builder's paths: the driving sheet's M10 row, B2-O4's 60 to 65 band, BLUEPRINT-01 and 05's camera lines, the 86 in STAGE-1-PROMPT heading 2."
+  },
+  {
+   "run": "hb-20261218-2256-verify",
+   "role": "verify",
+   "step": "B3f",
+   "start": "2026-12-18T22:56+01:00",
+   "end": "2026-12-18T23:00+01:00",
+   "minutes": 4,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": "see the session's token_split.py --self less the earlier roles' shares"
+   },
+   "session_ms": "not reported",
+   "note": "Fourth role of its session. Flags B-230 and B-231 ruled. O16 a amended: it read tune rows under rows, the file keeps them under numbers; red on the head by the data, passing on the branch's d17a73ec7 (stage-1-build 3f1128fc9, README and audit line). O18 kept; test/drivers/S01/walk.mjs taken out of build/frozen-drivers.json for B3f (as at B-085) so the builder can mend its cue for his 79 lens, by what the door shows; to be read and frozen again at green. Ruling as HANDOFF.json (kind oracle ruling, valid) on stage-1-wip/B3f 374e32023, pushed by push.sh. No game run, no picture judged."
   }
  ],
  "reviews": [
