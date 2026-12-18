@@ -1,12 +1,71 @@
 {
- "kind": "slice",
+ "kind": "oracle ruling",
  "step": "B3f",
  "attempt": 1,
  "slice": 1,
- "run": "hb-20261218-2043-build",
+ "run": "hb-20261218-2150-verify",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T21:45+01:00",
- "status": "oracle flagged",
+ "written": "2026-12-18T21:58+01:00",
+ "oracle": "O12 (rows W8_hfov_walk_deg, M10_hfov0_deg, M10_behind_m), O13, O14, O15, O16 a",
+ "kept": true,
+ "why": "Each rests on its own line (his picks of 18 Dec 15:10 in B3f's Why; the Finish's R2 and L2 proportional, walking speed with the stick's tilt, the four opened buildings) and none is wrong. What made them impossible was the read-only guard: since 14 Dec data/tune.json had been guarded by accident through harness/tests/door_tick_test.mjs's import of src/door.js, and the door pressed every pad button fully. Both mended on stage-1-build b49f1e9f5: a data/ file reached only through a src/ import is no longer guarded, so data/tune.json is the builder's again; the door takes a press's value (0 to 1), as round 2's did. src/door.js stays guarded and needs nothing more from the builder. The audit line of 18 Dec 2026 21:55 in build/DECISIONS.md on stage-1-build records it.",
+ "decision_line": "B-226",
+ "next_action": "Merge origin/stage-1-build (b49f1e9f5 or later) into the copy. Then in data/tune.json, now the builder's: take pc2/fix-b3's side of the merge (266338242, less its three rows already moved to data/look.json, B-225); set his picks (car at rest 78 within 75 to 83, the widening with speed in proportion, the driving sheet's M10 row and its test with it; walking 79 across, feel.on_foot_view_up_down_degrees 49.75 at 16:9); car.camera_back_m inside 5.8 to 7.1; code.top.player.l low enough that a quarter tilt walks; kit.interiors widened to quay_regent, quay_snooker, qs_ritas and qs_laveracks with their insides lit; move back into data/tune.json the second owners B-128, B-194 and B-214 made where the step touches them. Fix B-227's two faults (the Doors drill cue against the locked stair's words; the stair hall too dark). Then the tester's three labs whole on both seeds, and O16 to O19.",
+ "working_note": {
+  "built": [
+   "pc2/fix-b3 merged on own paths (B-225); B2f's locks kept; three new rows in data/look.json.",
+   "Mickey's stair locked while the flat is undrawn, the Doors drill's goal tried_locked (B-227): O16 c passes.",
+   "Back-to-a-front shoulder camera (B-228) for O18."
+  ],
+  "next": [
+   "Wait for the ruling on B-226. With data/tune.json free: car.camera_fov_rest_deg and feel.cab_view_across_at_rest_degrees 78, the widening rows in proportion, feel.on_foot_view_up_down_degrees 49.75, car.camera_back_m 6.3, code.top.player.l 0.05, kit.interiors with the four plots.",
+   "With src/door.js free: its pad value (a trigger part-pressed) from 266338242. The driving sheet's M10 row and BLUEPRINT-01/05's camera lines are outside the builder's paths: owed in a decision line when the rows change.",
+   "Run the tester whole: drive and walk labs on seed 1990, all three on 20261207 (about 30, 30 and 10 minutes; one at a time or two at once on 4 cores). Mend the drive lab's faults (O1 camera jumps near x 46 y 24 and the south edge, O2 the snooker hall, O11 the north edge, O4 the dark south edge) if the merge did not.",
+   "First mend B-227's two regressions in the Doors drill: the tester never finishes goal 2 (name the locked stair with the cue's words, 'The stair to the flat: locked', or reword the cue) and Mickey's stair hall reads too dark while he stands there (its lamps or the room bounce); then rerun the walk lab and B1-O2.",
+   "O16 b and c, O17, O18 and O19 pass on both seeds on build 9f8f890c667f (O16 a is flagged); the walk lab quick showed no camera-jump or camera-in-solid after B-228."
+  ],
+  "files": [
+   "src/player.js stepCamera: the merged camera (B-219 floor, PC2-2 shoulder, B-228 back-to-a-front); the car's stepCar call (carLeaving with analogPedals)",
+   "src/game/mapwalk.js: roomBuilt, lockedWayPrompt, triedLocked (B-227) beside B-221's door locks",
+   "src/labs.js: the tried_locked goal; data/labs.json LAB-WALK-DOORS's last goal",
+   "data/look.json: the three rows moved from the branch's tune.json (B-225)",
+   "test/oracles/B3f/README.md and run.mjs (read-only): the oracles; own.mjs reads data/tune.json kit.interiors directly"
+  ],
+  "tests_ran": [
+   {
+    "test": "node build.mjs; harness/numbers.mjs; harness/determinism_lint.mjs",
+    "result": "builds 4ef123bf524e (merge), cb7cf8236ca7 (B-227), 9f8f890c667f (B-228); both lints clean on each"
+   },
+   {
+    "test": "B3f run.mjs dist --seed 1990 --only O16,O17,O18 (build 4ef123bf524e)",
+    "result": "O17 PASS (place 'the yard', no gap); O16 FAIL (a, c); O18 FAIL (53.37 degrees at the door against the street's 12.23)"
+   },
+   {
+    "test": "B3f O16 seed 1990 (build cb7cf8236ca7)",
+    "result": "FAIL on a alone: b passes, c passes (no upstairs room, driver finished)"
+   },
+   {
+    "test": "B3f O18 seed 1990 (build 9f8f890c667f)",
+    "result": "O18 PASS on seed 1990, build 9f8f890c667f: 4.52 degrees down at Mickey's door through 120 steps against the street's steepest 12.23 (was 53.37 after the merge, 73.75 on the head)"
+   },
+   {
+    "test": "the frozen tester, b3 lab, seed 1990, whole (build 4ef123bf524e)",
+    "result": "NOT YET, 4 machine faults: prompt-wrong-buttons 668 (B3b's), feel-outside W8 86.776, M10_behind_m 5.507, M10_hfov0 62; no camera-jump, cab-in-solid, chase-car, too-dark, ground, get-in or drill fault; A_thr and A_brk shares all 1"
+   },
+   {
+    "test": "B1 run.mjs --only O2,O6 (build 9f8f890c667f)",
+    "result": "B1-O2 PASS (every walking drill whole on both seeds, with and without the route; the Doors drill finishes with its tried_locked goal) and B1-O6 PASS on both seeds (six footstep sounds, door_creak_house heard): O19 passes on build 9f8f890c667f"
+   },
+   {
+    "test": "the frozen tester, walk lab --quick, seed 1990 (build 9f8f890c667f)",
+    "result": "NOT YET, 7 machine faults: drill-not-done 1 (Doors goal 2), too-dark 1 (Doors drill), the three guarded feel rows, prompt-wrong-buttons 1,345 and words-overlap 90 (B3b's); no camera-jump, camera-in-solid, frank-in-solid or ground fault"
+   },
+   {
+    "test": "B3f run.mjs --seed 20261207 --only O16,O17,O18 (build 9f8f890c667f)",
+    "result": "O16 FAIL on a alone (b and c pass); O17 PASS (place 'the yard', no gap); O18 PASS (4.52 degrees at the door against the street's 12.23)"
+   }
+  ]
+ },
  "what_changed": [
   "origin/pc2/fix-b3 (266338242) merged (B-225): its own-path fixes in whole (camera glide in and out of a car, yard cars solid, chase car kept off, the east bank walled, lit rooms, tyres from behind, no props at doors, the shoulder camera, pedals by pressure and walk by tilt in the game's code, brick fronts on the four rooms, the yard's place name). Where it met B2f both sides kept (src/player.js: B2f's get-out brake with the pad pedals; B-219's camera floor with the shoulder; src/game/mapwalk.js imports). data/tune.json, src/door.js and build/HANDOFF-PC2*.md keep stage-1-build's side (guarded); the branch's three new rows live in data/look.json.",
   "B-226: flagged impossible for the builder: O13, O14, O15, O16 a and O12's W8, M10_hfov0 and M10_behind_m need rows of data/tune.json or src/door.js's pad value, both guarded by the import closure.",
@@ -140,63 +199,5 @@
    "oracle": "O12 (W8_hfov_walk_deg, M10_hfov0_deg, M10_behind_m)",
    "decision_line": "B-226"
   }
- ],
- "minutes": 62,
- "faults": [],
- "next_action": "The verifier rules on B-226: free data/tune.json and src/door.js to the builder for B3f (recommended), or bring in B-225's owed side from 266338242 (less its three new rows, now in data/look.json) and set his picks. Then the builder sets the fields of view (car at rest 78 with the widening in proportion; walking 79, feel.on_foot_view_up_down_degrees 49.75 at 16:9), runs the tester's three labs whole on both seeds and mends what they find (the drive lab's camera jumps, cab-in-solid, height jump and the dark south-edge picture were red on the head).",
- "working_note": {
-  "built": [
-   "pc2/fix-b3 merged on own paths (B-225); B2f's locks kept; three new rows in data/look.json.",
-   "Mickey's stair locked while the flat is undrawn, the Doors drill's goal tried_locked (B-227): O16 c passes.",
-   "Back-to-a-front shoulder camera (B-228) for O18."
-  ],
-  "next": [
-   "Wait for the ruling on B-226. With data/tune.json free: car.camera_fov_rest_deg and feel.cab_view_across_at_rest_degrees 78, the widening rows in proportion, feel.on_foot_view_up_down_degrees 49.75, car.camera_back_m 6.3, code.top.player.l 0.05, kit.interiors with the four plots.",
-   "With src/door.js free: its pad value (a trigger part-pressed) from 266338242. The driving sheet's M10 row and BLUEPRINT-01/05's camera lines are outside the builder's paths: owed in a decision line when the rows change.",
-   "Run the tester whole: drive and walk labs on seed 1990, all three on 20261207 (about 30, 30 and 10 minutes; one at a time or two at once on 4 cores). Mend the drive lab's faults (O1 camera jumps near x 46 y 24 and the south edge, O2 the snooker hall, O11 the north edge, O4 the dark south edge) if the merge did not.",
-   "First mend B-227's two regressions in the Doors drill: the tester never finishes goal 2 (name the locked stair with the cue's words, 'The stair to the flat: locked', or reword the cue) and Mickey's stair hall reads too dark while he stands there (its lamps or the room bounce); then rerun the walk lab and B1-O2.",
-   "O16 b and c, O17, O18 and O19 pass on both seeds on build 9f8f890c667f (O16 a is flagged); the walk lab quick showed no camera-jump or camera-in-solid after B-228."
-  ],
-  "files": [
-   "src/player.js stepCamera: the merged camera (B-219 floor, PC2-2 shoulder, B-228 back-to-a-front); the car's stepCar call (carLeaving with analogPedals)",
-   "src/game/mapwalk.js: roomBuilt, lockedWayPrompt, triedLocked (B-227) beside B-221's door locks",
-   "src/labs.js: the tried_locked goal; data/labs.json LAB-WALK-DOORS's last goal",
-   "data/look.json: the three rows moved from the branch's tune.json (B-225)",
-   "test/oracles/B3f/README.md and run.mjs (read-only): the oracles; own.mjs reads data/tune.json kit.interiors directly"
-  ],
-  "tests_ran": [
-   {
-    "test": "node build.mjs; harness/numbers.mjs; harness/determinism_lint.mjs",
-    "result": "builds 4ef123bf524e (merge), cb7cf8236ca7 (B-227), 9f8f890c667f (B-228); both lints clean on each"
-   },
-   {
-    "test": "B3f run.mjs dist --seed 1990 --only O16,O17,O18 (build 4ef123bf524e)",
-    "result": "O17 PASS (place 'the yard', no gap); O16 FAIL (a, c); O18 FAIL (53.37 degrees at the door against the street's 12.23)"
-   },
-   {
-    "test": "B3f O16 seed 1990 (build cb7cf8236ca7)",
-    "result": "FAIL on a alone: b passes, c passes (no upstairs room, driver finished)"
-   },
-   {
-    "test": "B3f O18 seed 1990 (build 9f8f890c667f)",
-    "result": "O18 PASS on seed 1990, build 9f8f890c667f: 4.52 degrees down at Mickey's door through 120 steps against the street's steepest 12.23 (was 53.37 after the merge, 73.75 on the head)"
-   },
-   {
-    "test": "the frozen tester, b3 lab, seed 1990, whole (build 4ef123bf524e)",
-    "result": "NOT YET, 4 machine faults: prompt-wrong-buttons 668 (B3b's), feel-outside W8 86.776, M10_behind_m 5.507, M10_hfov0 62; no camera-jump, cab-in-solid, chase-car, too-dark, ground, get-in or drill fault; A_thr and A_brk shares all 1"
-   },
-   {
-    "test": "B1 run.mjs --only O2,O6 (build 9f8f890c667f)",
-    "result": "B1-O2 PASS (every walking drill whole on both seeds, with and without the route; the Doors drill finishes with its tried_locked goal) and B1-O6 PASS on both seeds (six footstep sounds, door_creak_house heard): O19 passes on build 9f8f890c667f"
-   },
-   {
-    "test": "the frozen tester, walk lab --quick, seed 1990 (build 9f8f890c667f)",
-    "result": "NOT YET, 7 machine faults: drill-not-done 1 (Doors goal 2), too-dark 1 (Doors drill), the three guarded feel rows, prompt-wrong-buttons 1,345 and words-overlap 90 (B3b's); no camera-jump, camera-in-solid, frank-in-solid or ground fault"
-   },
-   {
-    "test": "B3f run.mjs --seed 20261207 --only O16,O17,O18 (build 9f8f890c667f)",
-    "result": "O16 FAIL on a alone (b and c pass); O17 PASS (place 'the yard', no gap); O18 PASS (4.52 degrees at the door against the street's 12.23)"
-   }
-  ]
- }
+ ]
 }
