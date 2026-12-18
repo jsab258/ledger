@@ -964,9 +964,9 @@
    "mark": "first, Opus",
    "status": "building",
    "attempts": 2,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 362.8,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 425.8,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -5648,6 +5648,36 @@
    "session_ms": "not reported",
    "guard_faults": "read-only guard names the same 4 guarded changes as slice 1, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
    "note": "Attempt 2, slice 2. Paused, no game code changed (build ed1c215fa54a, the B-224 build). Walking run on seed 20261207 whole: O8, O8b, O10, O13 pass, O9 and O11 walking halves clean; so the walking lab passes on both seeds. The driving run on seed 20261207 ran over 34 minutes and was stopped at the wrap-up with no verdict (trips so far only kinds no B2f oracle reads). New probe test/builder/b2f-faults.mjs. Owed: the whole driving run on both seeds (about 36 minutes each), B1 O3, A4 O4; two slices left, no room for a mend if anything trips. Hand-off valid at dd4655b9b."
+  },
+  {
+   "run": "hb-20261218-1043-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-18T10:43+01:00",
+   "end": "2026-12-18T11:52+01:00",
+   "minutes": 69,
+   "status": "paused",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T10:13+01:00",
+   "checkpoint": "4865c8536",
+   "builder_tokens": 173953,
+   "builder_ms": 3759469,
+   "builder_tokens_split": {
+    "fresh_input": 134,
+    "cache_read": 6982381,
+    "cache_write": 1024363,
+    "output": 58435
+   },
+   "session_tokens": {
+    "fresh_input": 67,
+    "cache_read": 2753913,
+    "cache_write": 69298,
+    "output": 10529
+   },
+   "session_ms": "not reported",
+   "guard_faults": "read-only guard names the same 4 guarded changes as slices 1 and 2, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
+   "note": "Attempt 2, slice 3. Ready-made start and preflight OK. Paused, no game code changed (build ed1c215fa54a). Whole driving run on seed 20261207 passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so seed 20261207 is clean on both labs. B1 O3 passes on both seeds. A4 O4 no verdict (stopped at wrap-up). Owed: the whole driving run on seed 1990, then ready to verify. For the verifier: the frozen tester's edges script resets with Triangle, which in the cab is Get out, so it never drove the cab at an edge (O6 passed without a reverse into a wall). Hand-off valid. Tracker: see tracker field."
   }
  ],
  "reviews": [
