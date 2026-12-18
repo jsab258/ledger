@@ -962,11 +962,11 @@
     1.0
    ],
    "mark": "first, Opus",
-   "status": "red",
+   "status": "building",
    "attempts": 2,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 236.2,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 298.8,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -984,7 +984,7 @@
     "note": "the branch changes the frozen test/drivers/lab-driving/drive-lib.mjs; the read-only guard will name it at the check"
    },
    "attempt_builder": {
-    "attempt": 1,
+    "attempt": 2,
     "builder": "opus",
     "why": "trial: Opus for every attempt, no rescue (4.8)"
    },
@@ -5587,6 +5587,36 @@
    "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
    "session_ms": "not reported",
    "note": "Review 15 on stage-1-build 7a5570c06 (build a8eaf200814a, no game code changed since review 14). Played by seed 20261233: A4's walk R on 1990, B2's cab R on 20261207, B3's Chase P on 1990; 18 keyframes judged by this reviewer, all pass (keyframe_rubric.py check: 0 problems); code: bloom.js, time.js, pieces/crew.js, tune/feel.js real, rivals.js thin under review 8's open A3 finding. No new finding. A first Chase capture with perturb's on-foot P map at the wheel never moved the cab (the script's map, not the game; redone with B3's pad map). Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-0743-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-18T07:43+01:00",
+   "end": "2026-12-18T08:50+01:00",
+   "minutes": 67,
+   "status": "paused",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T06:13+01:00",
+   "checkpoint": "4d873feee",
+   "builder_tokens": 241171,
+   "builder_ms": 3754804,
+   "builder_tokens_split": {
+    "fresh_input": 239,
+    "cache_read": 20698539,
+    "cache_write": 239451,
+    "output": 94709
+   },
+   "session_tokens": {
+    "fresh_input": 65,
+    "cache_read": 2594322,
+    "cache_write": 73213,
+    "output": 9392
+   },
+   "session_ms": "not reported",
+   "guard_faults": "read-only guard names 4 guarded changes, all before this slice and judged acceptable at attempt 1's check 1 (build/HANDOFF-PC2.md, data/tune.json, the frozen drive-lib.mjs: the second account's work; build/diag/B2f-a1-frank-under-ground.jpg: the verifier's own picture); the builder touched none; nothing restored; commit guard clean",
+   "note": "Attempt 2, slice 1 (first of the four his cost cap allows). Ready-made start and preflight OK. Paused: O11 mended (B-224): the back yards' drawn brick walls are now solid to Frank's walk (src/qr/world.js setDrawnWalls, maptown.js, player.js, main.js); the cause was Frank walking through a 2 m yard wall between yards at different levels, not the wall's top read as ground. On build ed1c215fa54a: P40 replay no frank-under-ground; the whole walking run on seed 1990 passes O8, O8b, O10, O13 with O9 and O11 walking halves clean; A4 O2 passes; A4 O4 no verdict. Next: the walking run on seed 20261207, the driving run on both seeds with --own, B1 O3, A4 O4. Hand-off valid, committed at 43369f780."
   }
  ],
  "reviews": [
