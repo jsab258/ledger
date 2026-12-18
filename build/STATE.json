@@ -5569,6 +5569,24 @@
    },
    "session_ms": "not reported",
    "note": "Went on from the in-hand entry (neither commit moved). Ready-made start assembled; build 7f6ef36b8594 rebuilt the same. Replayed the slice 4 hand-off's own O11 recording on the walking lab, seed 1990: frank-under-ground 4 trips, 0.50 m under the drawn yard ground by the wall behind 6 Quay Street, reproduced, so check 2 fails and attempt 1 fails. No pictures judged (a machine fail), so no blind judge run. Failure note and picture pushed to stage-1-wip/B2f (b714fd1c5) with the branch brought up to date. Status red for attempt 2, slices_left 4. The note asks the builder to flag O11 if the probe there reads the wall's top as the ground. Seen in passing: the re-centre drill's panel reads 'Camera re-centre: : Press H' (a doubled colon), for O13 at the next check. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-0150-review",
+   "role": "review",
+   "step": "review-15",
+   "start": "2026-12-18T01:50+01:00",
+   "end": "2026-12-18T02:07+01:00",
+   "minutes": 17,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 128,
+    "cache_read": 10728785,
+    "cache_write": 96111,
+    "output": 32422
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_ms": "not reported",
+   "note": "Review 15 on stage-1-build 7a5570c06 (build a8eaf200814a, no game code changed since review 14). Played by seed 20261233: A4's walk R on 1990, B2's cab R on 20261207, B3's Chase P on 1990; 18 keyframes judged by this reviewer, all pass (keyframe_rubric.py check: 0 problems); code: bloom.js, time.js, pieces/crew.js, tune/feel.js real, rivals.js thin under review 8's open A3 finding. No new finding. A first Chase capture with perturb's on-foot P map at the wheel never moved the cab (the script's map, not the game; redone with B3's pad map). Second role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -5952,6 +5970,16 @@
     }
    ],
    "record": "build/REVIEWS/review-14.json"
+  },
+  {
+   "n": 15,
+   "at": "2026-12-18T02:10+01:00",
+   "by": "hb-20261218-0150-review",
+   "at_builder_minutes": 3152.4,
+   "played": "A4's walk from New game to Mickey's door with a reload inside it (route R, seed 1990); B2's cab driven through its recorded input with a reload inside it (route R, seed 20261207); B3's Chase drill by the pad (route P, seed 1990); 18 keyframes judged, no rubric fail",
+   "code": "src/render/bloom.js, src/game/time.js, src/game/pieces/crew.js, src/game/tune/feel.js real; src/game/rivals.js thin (review 8's open finding against A3, seen again)",
+   "findings": [],
+   "review": "build/REVIEWS/review-15.json"
   }
  ],
  "failure_events": [

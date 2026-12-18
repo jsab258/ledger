@@ -1,0 +1,503 @@
+{
+ "n": 15,
+ "run": "hb-20261218-0150-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-18T02:10+01:00",
+ "head": "stage-1-build 7a5570c06 (no game code changed since review 14's head 35aae7e93; B2f red for attempt 2); game built from it with the ready-made start (build a8eaf200814a, the same build review 14 played)",
+ "at_builder_minutes": 3152.4,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3"
+ ],
+ "independence": "Fresh: the second role of its session, after a verify role on B2f that read B2f's hand-off; this review read no PROGRESS.md or DECISIONS.md and judged only what it played. Judged by this reviewer, not by the blind judge (the review brief does not send it there).",
+ "played_note": "Three green parts by seed 20261233 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look, C5b's street, B1's walking lab, B2's cab and B3's driving yard, then from the same generator a route from each part's Routes line and a seed from 1990 and 20261207; B3's drill by random.Random(seed+1).choice of its six): A4's walk by R on 1990, B2's cab by R on 20261207, B3's Chase drill by P on 1990. One browser at a time, the frozen drivers under harness/perturb.mjs, keyframes by harness/keyframes.mjs from a capture script outside the repository. Route P at the wheel as B3's own pad run carries it (W to the right trigger, S to the left, A and D the left stick, the Reset key to its pad press; perturb's P map on foot): a first try with perturb's on-foot P map alone sent W as the left stick, the cab never moved in 3,000 steps and the driver gave up; that was the capture script's map, not the game, and is not counted.",
+ "played": [
+  {
+   "set": "walk-R-1990",
+   "part": "A4's walk (S01) from New game to Mickey's door",
+   "seed": 1990,
+   "route": "R",
+   "how": "New game by the frozen S01 walk driver, keys alone, under route R (mark by pickMark(1990, 1300, 2000), replay 600, as A4's own oracle); keyframes at the title and at walk steps 600, 1,500, 2,600 and 3,400, and at the end",
+   "result": "reached Mickey's door with the prompt 'Go into Mickey's' after 8,913 steps (game tick 8,132, 16:43); route R applied whole; faults 0; no page error",
+   "applied": {
+    "route": "R",
+    "complete": true
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "part": "B2's cab in the Driving yard",
+   "seed": 20261207,
+   "route": "R",
+   "how": "the frozen cab driver's start, then B2's recorded input (throttle, a right turn, the brake, away again turning left) through route R (mark by pickMark(20261207, 200, 400), replay 150); keyframes at the start and at steps 150, 320, 470 and 580 of the drive, and at rest at the end",
+   "result": "the cab drove the input and stopped with control his; route R applied whole; the yard's banner throughout; faults 0; no page error",
+   "applied": {
+    "route": "R",
+    "complete": true
+   }
+  },
+  {
+   "set": "chase-P-1990",
+   "part": "B3's driving yard, the Chase drill",
+   "seed": 1990,
+   "route": "P",
+   "how": "the frozen chase driver's start and play, every key carried by the pad (B3's pad map at the wheel, perturb's P on foot); keyframes at the start and at steps 50, 110, 170 and 230, and at the end",
+   "result": "Chase complete in 276 steps by the pad; the banner moved from 'Drive off, the police car behind' to 'Keep ahead' to 'complete'; faults 0; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-15 (outside git); no picture kept (no finding)",
+ "keyframes": [
+  {
+   "set": "walk-R-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet street, terraces, lamps and shop fronts clearly drawn"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title's words and buttons whole and legible; the lower line 'Sound on.' sits flush with the bottom edge but whole (the title is B3b's, not yet built; seen, not counted)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before New game, as captured"
+    }
+   }
+  },
+  {
+   "set": "walk-R-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry's approach to the landing in grey light: the deck, the quay wall, the terrace and the boats readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "figures on the landing too small to judge, none floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the arrival shot after New game, step 600 of the walk, before control"
+    }
+   }
+  },
+  {
+   "set": "walk-R-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing's boards, the quay, the terrace and the river readable in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the planks with his case, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the autosave notice whole and legible at the top"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank walking up the landing toward The Quay, after the route's mark"
+    }
+   }
+  },
+  {
+   "set": "walk-R-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay, the river and the boats readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards at the landing's rail, feet on the planks"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "route R restored the save at step 2,099 and the driver walked on; Frank pressed against the rail at the landing's edge (x 26), held there by the rail as a solid should hold him: the driver's road-following cue pointing over the water, not the game"
+    }
+   }
+  },
+  {
+   "set": "walk-R-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the same view a few metres on, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank grounded on the boards at the rail"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank still against the rail, edging along it (y -15.5 to -12.8 in 800 steps): the driver steering into the rail, the rail holding; he reached Mickey's door afterwards"
+    }
+   }
+  },
+  {
+   "set": "walk-R-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office front, the fishmonger beside it, the taxi bay and the wet street clearly readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the pavement at the door, feet on the flags"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt 'E Go into Mickey's' whole and legible on its plate"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk's end: Frank at Mickey's door with the prompt to go in, as the walk asks"
+    }
+   }
+  },
+  {
+   "set": "chase-P-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the street drawn with wet road, terraces and shop fronts readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "a figure far down the street too small to judge"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill banner and the 'E Get out' prompt whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the picture is still the title's backdrop street (Quay Street with Mickey's Cars) at the moment control reads true two steps after the driver's start: the same hand-over lag of a few steps reviews 13 and 14 measured, not counted"
+    }
+   }
+  },
+  {
+   "set": "chase-P-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's flat tarmac, the cab and the low terrace behind readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated at the wheel, seen through the rear glass"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner whole; the pad's 'A Get out' prompt legible over the cab's plate (route P: the pad's own button named)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the cab at rest at the drill's start, the pad holding the throttle by the right trigger"
+    }
+   }
+  },
+  {
+   "set": "chase-P-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab moving off across the yard, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the cab driven forward by the right trigger (y 42.4 to 46.7)"
+    }
+   }
+  },
+  {
+   "set": "chase-P-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab further across the yard, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner 'Keep ahead: hold W' whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill moved to its second cue as the cab drew away (y 55.1)"
+    }
+   }
+  },
+  {
+   "set": "chase-P-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab well ahead, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "still holding ahead (y 67.1); the police car is behind the camera, out of the picture, as the banner says"
+    }
+   }
+  },
+  {
+   "set": "chase-P-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab at the end of its run, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner 'Chase complete' whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill complete in 276 steps by the pad; control his"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the street drawn with wet road, terraces and shop fronts readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "a figure far down the street too small to judge"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard's banner and the 'E Get out' prompt whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the picture is still the title's backdrop street (Quay Street with Mickey's Cars) at the moment control reads true two steps after the driver's start: the same hand-over lag of a few steps reviews 13 and 14 measured, not counted"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab and the terrace behind readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard's banner whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the recorded input's throttle: the cab away from rest (step 150)"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard with the raised setts and the brick houses at its edge readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "after the right turn and onto the brake, then route R's restore at its mark: the cab back where it was saved and driven on"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab close by the camera at an angle, the yard and houses readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel, seen through the side glass"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the cab turning left under throttle (step 470), the camera swinging behind it"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's tarmac and setts readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "off the throttle near the input's end (step 580)"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the cab at rest after the input, control his"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/render/bloom.js",
+   "step": "C5 (5.12.2, the bloom step of the post chain)",
+   "call": "real",
+   "why": "a six-level downsample and tent upsample chain with a Karis average on the first level against flicker, the scene clamped before it, mixed energy-conserving into the picture with a red halation share; every number from data/look.json and light-weather.json; render targets sized from the frame and disposed"
+  },
+  {
+   "file": "src/game/time.js",
+   "step": "A3 (one clock, every draw of chance from the run's seed)",
+   "call": "real",
+   "why": "the simulation's only read of time and chance, from the harness's installed stepped clock and seeded source; named streams that never shift each other; a save holds the seed, the tick and each stream's draw count, and a restore rebuilds each stream from the seed and runs its draws off, so a reload never rerolls; a save from another seed gets its tick back with fresh streams"
+  },
+  {
+   "file": "src/game/pieces/crew.js",
+   "step": "A2 and A3 (a pure rule piece; dead rules to zero; numbers to data)",
+   "call": "real",
+   "why": "order, send, recruit, strain, atSide and fate are each called from src/game/crew.js through CREW.fns; strain breaks a man only after his sign has been shown, and every fate is reached by state, never a roll, as its comment says; its two numbers come from data/tune.json"
+  },
+  {
+   "file": "src/game/tune/feel.js",
+   "step": "A3 (the feel table's numbers read from data/tune.json where it carries them)",
+   "call": "real",
+   "why": "a tune table read by player.js, feel.js and the camera (cabCameraBackMetres, turnSlowestShare and the rest); the numbers data/tune.json carries are read from there by num(), the rest kept in this table with their measured bands, a home the numbers lint leaves to tune tables. Noted, not counted: about thirty numbers still live here rather than in data"
+  },
+  {
+   "file": "src/game/rivals.js",
+   "step": "A2 and A3 (dead rules to zero; numbers to data)",
+   "call": "thin",
+   "why": "the rivals' climb, shown rungs and counters are wired through pieces/rivals.js and called each hour; but A3's lift of its numbers is the mechanical one reviews 6 and 8 named against A3: code.rivals.hour_now_14, h_12, h_9, tell_arg_2_7 and tell_arg_2_8, named by value or by the call they sat in, saying nothing of what they tune. Seen again under review 8's open finding against A3, not raised anew"
+  }
+ ],
+ "seen_again": [
+  "the hand-over lag at a lab's start (reviews 13 and 14): the first picture after control is still the title's backdrop street, both labs; not counted",
+  "the dark slab low at the cab's rear (B2f's O2, being mended on stage-1-wip/B2f): visible below the bumper in every cab frame",
+  "the drill banner's name run into its cue ('Chase Drive off ...', B2f's O13, being mended)",
+  "A3's mechanical number lift (review 8), in src/game/rivals.js"
+ ],
+ "not_seen": [
+  "review 14's water sheet (C5b): the walk's frames saw the river grey and darker than the sky, with boats and reflections, in rain at 16:00 to 16:43; the grey day of finding 1 was not played"
+ ],
+ "findings": []
+}
