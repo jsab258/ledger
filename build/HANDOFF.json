@@ -5,7 +5,7 @@
  "slice": 2,
  "run": "hb-20261218-0850-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T09:24+01:00",
+ "written": "2026-12-18T09:56+01:00",
  "status": "paused",
  "what_changed": [
   "No game code changed in this slice: the branch rebuilt gives the same build, ed1c215fa54a (B-224), which every run here used.",
@@ -20,7 +20,7 @@
  "failing_oracles": [
   {
    "oracle": "O1 to O7, O12 and the driving halves of O9 and O11, seed 20261207",
-   "last_error": "running at this interim hand-off (started 09:20 on build ed1c215fa54a); never run whole on the branch before"
+   "last_error": "no verdict: the whole driving run (started 09:20, build ed1c215fa54a) was still in its edges script at the wrap-up and was stopped by its own process id at 09:54, before faults.json; its recorded trips to then were only kinds no B2f oracle reads (cab-under-ground-logic 2, camera-jump 6, cannot-get-in 5, prompt-wrong-buttons 8, reset-wrong 1, too-dark 2, words-overlap 2)"
   },
   {
    "oracle": "O1 to O7, O12 and the driving halves of O9 and O11, seed 1990",
@@ -57,33 +57,43 @@
   ],
   "proxies": [
    "The P40 replay stands in for the walk into the wall between yards 4 and 6: its recorded presses now stop at the first yard wall, on The Quay's pavement (qs_ada_yard), so the old trip's place is not reached at all; no probe walked him from inside yard 4 into that wall to see him stopped there.",
-   "Seed 20261207 (both labs) and the driving lab on seed 1990 were not run on build ed1c215fa54a; the driving run on seed 1990 stands on the verifier's run on 7f6ef36b8594.",
-   "The first P40 replay showed one too-dark trip that the second replay of the same recording (b2f-replay-trips.mjs, the same 15-step drawing) did not; the whole run (drawing about once a game second) had none. Read as the eye's adaptation at the margin, not traced to a place."
+   "The first P40 replay showed one too-dark trip that the second replay of the same recording (b2f-replay-trips.mjs, the same 15-step drawing) did not; the whole run (drawing about once a game second) had none. Read as the eye's adaptation at the margin, not traced to a place.",
+   "The driving lab on build ed1c215fa54a has no verdict on either seed: seed 1990 stands on the verifier's whole run on 7f6ef36b8594 (before B-224) and seed 20261207's run was stopped unfinished; its replays to then are the only reading."
   ],
   "player_moments": [
    "The back yards behind The Quay and Quay Street are now walled as drawn: from the Quay drills the playtester could not reach the walls of Ada's, Rinaldi's or 6 Quay Street (best 8.2 to 17.1 m); a player who walked into the yards through their walls before now meets a 2 m wall with no prompt, vault or way round named, and gets in only by a gate from the ginnel.",
-   "On the pad, the playtester following the cues still could not finish Tight rooms (stuck at 'Turn left inside the room (hold A)') or Doors and prompts (stuck at the pick) in 45 s each: the cues name keys, not pad controls (B3b's words)."
+   "On the pad, the playtester following the cues still could not finish Tight rooms (stuck at 'Turn left inside the room (hold A)') or Doors and prompts (stuck at the pick) in 45 s each: the cues name keys, not pad controls (B3b's words).",
+   "In the driving lab on seed 20261207 (unfinished run) the playtester tripped kinds B2f does not read: cannot-get-in 5 times, camera-jump 6, too-dark 2 and words-overlap 2; named for the advisor, not traced this slice."
   ]
  },
  "owed_art": [],
  "decision_lines": [],
- "minutes": 34,
+ "minutes": 66,
  "faults": [],
- "next_action": "Read the driving run on seed 20261207 (/tmp/ledger-oracles-B2f/drive-20261207.log if it is still there, else rerun it); run the whole driving run on seed 1990 (--only O1,O2,O3,O4,O5,O6,O7,O12, then O9 and O11's driving halves by test/builder/b2f-faults.mjs); mend what trips; then B1 O3 and A4 O4; ready to verify if all pass on both seeds.",
+ "next_action": "Run the whole driving run on seed 20261207 again from the start (run.mjs dist --seed 20261207 --only O1,O2,O3,O4,O5,O6,O7,O12, over 34 minutes, then the driving halves of O9 and O11 by test/builder/b2f-faults.mjs), then the same on seed 1990, on build ed1c215fa54a; mend what trips; then B1 O3 and A4 O4; ready to verify if all pass on both seeds.",
  "working_note": {
   "built": [
-   "Nothing new in the game this slice: build ed1c215fa54a (B-224, the back yards' walls solid to the walk) is still the branch's build.",
+   "Nothing new in the game this slice: build ed1c215fa54a (B-224, the back yards' walls solid to the walk) is still the branch's build; the walking lab is now clean on both seeds on it.",
    "test/builder/b2f-faults.mjs reads any run's faults.json by the oracles' kinds: node test/builder/b2f-faults.mjs DIR/faults.json walk|drive."
   ],
   "next": [
-   "The driving run on seed 20261207 was running at this interim hand-off; see the final hand-off."
+   "The whole driving run on seed 20261207 from the start: node test/oracles/B2f/run.mjs dist --seed 20261207 --only O1,O2,O3,O4,O5,O6,O7,O12 (the playtester alone ran over 34 minutes and had not finished its edges script; the own plays O5c, O4b, O7 follow it). Start it first thing, in the background; nothing else fits beside it.",
+   "Then O9 and O11's driving halves: node test/builder/b2f-faults.mjs /tmp/ledger-oracles-B2f/pt-drive-20261207/faults.json drive.",
+   "Then the same on seed 1990 (likely the next slice after: two driving runs do not fit one slice with anything else).",
+   "Then B1 O3 (Reset by key and pad) and A4 O4 (camera over S01's walk; A4 O2 passed on ed1c215fa54a); ready to verify only if the full set passes on both seeds.",
+   "Still unobserved, keep watching: a yard gate on the hill as a step of 0.27 to 0.44 m (render/sync.js climbs the drawn feet at 2.5 m/s); neither walking run tripped O11."
   ],
   "files": [
    "test/builder/b2f-faults.mjs: the oracles' fault kinds applied to one faults.json (O9, O11 and the --only halves)",
    "src/render/sync.js: Frank's drawn feet climb at most 2.5 m/s (the yard-gate watch item if O11 ever trips at a gate)",
-   "src/qr/world.js, src/render/maptown.js, src/player.js, src/main.js: B-224 (the drawn yard walls), unchanged this slice"
+   "src/qr/world.js, src/render/maptown.js, src/player.js, src/main.js: B-224 (the drawn yard walls), unchanged this slice",
+   "test/oracles/B2f/README.md: the oracles; run.mjs writes its playtester runs under /tmp/ledger-oracles-B2f/pt-LAB-SEED"
   ],
   "tests_ran": [
+   {
+    "test": "node build.mjs on the branch as merged (stage-1-build's review 15 merged in, no src change)",
+    "result": "build ed1c215fa54a, the same id as the last slice's: dist current"
+   },
    {
     "test": "test/oracles/B2f/run.mjs dist --seed 20261207 --only O8,O10,O13, whole, build ed1c215fa54a (08:52 to 09:20)",
     "result": "O8, O8b (worst rooms 19.0%/67.3, doors 39.9%/65.2), O10, O13 PASS; exit 0"
@@ -91,6 +101,10 @@
    {
     "test": "test/builder/b2f-faults.mjs on that run's faults.json (walk)",
     "result": "O9 and O11 walking halves clean; other kinds only prompt-wrong-buttons 1599 (B3b) and drill-not-done 2 (pad cues)"
+   },
+   {
+    "test": "test/oracles/B2f/run.mjs dist --seed 20261207 --only O1,O2,O3,O4,O5,O6,O7,O12, build ed1c215fa54a (09:20 to 09:54)",
+    "result": "no verdict: stopped by its own process id at the wrap-up, still in the edges script; trips recorded to then: no kind any B2f oracle reads (see failing_oracles)"
    }
   ]
  }
