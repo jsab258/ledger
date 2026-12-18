@@ -1,0 +1,507 @@
+{
+ "n": 16,
+ "run": "hb-20261218-1843-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-18T19:00+01:00",
+ "head": "stage-1-build fc2b22e13 (B2f green at 17f0c98b5; B3f's oracles in hand, not committed); game built from it with the ready-made start (build ed1c215fa54a, the build B2f's verification played)",
+ "at_builder_minutes": 3402.0,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3",
+  "B2f"
+ ],
+ "independence": "Fresh: the first role of its session; read no HANDOFF.json, PROGRESS.md or DECISIONS.md, judged only what it played. Judged by this reviewer, not the blind judge.",
+ "played_note": "Three green parts by seed 20261234 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look, C5b's street, B1's walking lab, B2's cab, B3's driving yard and B2f's mended labs, then from the same generator a route from each part's Routes line and a seed from 1990 and 20261207; B3's drill and B2f's lab by random.Random(seed+1)): B3 by P on 1990 (the Fare stop drill), A4's walk by P on 20261207, B2f's driving yard by P on 20261207. One browser at a time; the frozen drivers through harness/perturb.mjs route P on foot and B3's oracle pad map at the wheel (test/oracles/B3/b3lib.mjs CAB_PAD); keyframes by harness/keyframes.mjs from a capture script outside the repository. All three by the pad: the seed chose P each time.",
+ "played": [
+  {
+   "set": "fare-P-1990",
+   "part": "B3's driving yard, the Fare stop drill",
+   "seed": 1990,
+   "route": "P",
+   "how": "Labs and the Driving yard by the pad from the title, the frozen farestop driver's start and play with every key carried by the pad (A to get in, RT, LT, Y to get out); keyframes at the title, the drill's start and 120 and 260 steps on, and the end",
+   "result": "Fare stop complete in 291 steps of the drill by the pad; faults 0; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  },
+  {
+   "set": "walk-P-20261207",
+   "part": "A4's walk (S01) from New game to Mickey's door",
+   "seed": 20261207,
+   "route": "P",
+   "how": "New game by the pad, the frozen S01 walk driver with every key as its pad press; keyframes at the title and at walk steps 700, 2,000, 4,000, 6,500 and 8,000, and the end",
+   "result": "reached Mickey's door with the prompt 'A Go into Mickey's' after 8,363 steps (tick 8,183, 16:44); faults 0; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "part": "B2f's mended Driving yard (the cab by the pad)",
+   "seed": 20261207,
+   "route": "P",
+   "how": "the frozen cab driver's start by the pad, then the reviewer's own pad input on B2f's Finish lines: RT 150 steps, LT 24 steps (the brake lamps), at rest the right stick held right 90 steps (the camera round the cab), Y (get out); keyframes at the title, seated, after RT, braking, after the stick, and the end",
+   "result": "the cab drove 9.9 m and braked; the lamps lit; the camera swung to the cab's flank; Y put Frank out at the driver's door with control his; faults 0; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-16 (outside git); picture kept: build/diag/review-16-f1.jpg",
+ "keyframes": [
+  {
+   "set": "fare-P-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet terrace and Mickey's Cars' front, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title's words and buttons whole; its last line 'Sound on.' meets the bottom edge (review 4's open finding against A4, seen again, not counted twice)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play, as captured"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "a wet street readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill banner and the prompt whole and legible; the banner names keys, E and W, to a pad player (B3b's, not yet built; seen, not counted)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "two steps after the drill was chosen the picture is still the title's backdrop street, not the yard: review 9's open finding against C5b (the picture not redrawn when control comes back) seen again in a lab; not counted twice"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's hardstanding, the cab and the far terraces readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the tarmac beside the cab's right rear, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompt whole and legible"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the banner says 'Drive off' and the game holds Frank seated (inCar true, his place the cab's), yet he is drawn standing outside beside the rear wheel with the 'Get in' prompt still offered: getting in is a 120-step wait with Frank frozen at the door, then a jump into the seat (finding 1, B3)"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab from behind on the yard, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seen seated through the rear glass"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompt whole and legible; the prompt names A for Get out while the pad's Get out is Y (B3b's, not yet built; seen, not counted)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "braking to stop as the cue asks, the brake lamps lit"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, cab and far terraces readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the tarmac at the cab's left, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner 'Fare stop: complete' and the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "out of the cab and the drill complete, as the state says"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet street, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "as fare-P-1990 1: whole; the last line at the bottom edge is review 4's open finding"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab from behind on the hardstanding, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank seated, seen through the rear glass"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompt whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "seated at rest; the prompt draws the keyboard's E to a player whose every press was the pad: review 13's open finding 1 against B2, seen again, not counted twice"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab moving away up the yard, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels on the tarmac"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen beyond the yard's banner, whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "RT held 150 steps, the cab 9.9 m on, lamps unlit"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab ahead, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab on the tarmac"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen beyond the yard's banner, whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "LT held 24 steps, braking: both brake lamps lit bright (review 13's finding 2, closed by B2f, holds)"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab side on beside the building and two parked cars, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's four wheels on the tarmac, Frank seen at the wheel"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen beyond the yard's banner, whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the right stick held right 90 steps at rest: the camera has swung round to the cab's flank, as B2f asked"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the building, the parked cars and the cab readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank standing by the driver's door, feet on the tarmac"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and 'A Get in' prompt whole and legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Y pressed at rest: out of the cab beside its door, control his"
+    }
+   }
+  },
+  {
+   "set": "walk-P-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet street, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "as above: whole; the last line at the bottom edge is review 4's open finding; 'Keyboard and mouse.' to a pad player is B3b's"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before New game"
+    }
+   }
+  },
+  {
+   "set": "walk-P-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry nearing the landing in grey light: deck, landing, quay and terraces readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "figures on the landing too small to judge, none floating"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the arrival shot after New game, before control"
+    }
+   }
+  },
+  {
+   "set": "walk-P-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing's boards, rail, quay and river readable in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards at the rail, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up the landing; the frozen driver presses him along the rail, the rail holding, as review 15 saw"
+    }
+   }
+  },
+  {
+   "set": "walk-P-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing, rail and quay readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank grounded on the boards, the left third of the page a blue board between the camera and the quay"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking on the landing; the board in the camera's way is review 10's open finding 1 against A4, seen again, not counted twice"
+    }
+   }
+  },
+  {
+   "set": "walk-P-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "The Quay's wet road, the terrace, the quay edge and the river readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank walking on the road, feet on it"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up The Quay toward Quay Street"
+    }
+   }
+  },
+  {
+   "set": "walk-P-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the pavement beside a brick end wall, the road and the far quay readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the paving, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking on into Quay Street"
+    }
+   }
+  },
+  {
+   "set": "walk-P-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office and Laverack's, the taxi bay and the wet street clearly readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the pavement at Mickey's door, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'A Go into Mickey's' whole and legible, the pad's button for a pad player"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at Mickey's door with the prompt to go in, the walk's end (game 16:44, tick 8,183)"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/qr/world.js",
+   "step": "B2f",
+   "call": "real",
+   "why": "the yard's ground is the drawn mesh's upward faces bucketed by 2 m cells and read by barycentric height under each tyre's width; the feet plane is a real least-squares fit; ledges taller than a tyre's radius push the car back; walls from the drawn yard walls; outside the yard the old level ground stands, as its comment says"
+  },
+  {
+   "file": "src/render/sync.js",
+   "step": "B2f",
+   "call": "real",
+   "why": "the driven cab is laid on the plane through its four tyre feet with the body's sway clamped to the spring travel; a standing car takes its pose from the drawn ground under its four wheel corners; the lamps come from parkedcars.js carLamps; Frank's feet on the drawn ground on the street"
+  },
+  {
+   "file": "src/game/mapwalk.js",
+   "step": "B2f",
+   "call": "real",
+   "why": "doors onto ground-floor rooms whose plot has no built inside (data/tune.json kit.interiors, one owner) are locked with their prompt built from data/ui-text.json; enterMapRoom refuses them"
+  },
+  {
+   "file": "src/drive.js",
+   "step": "B2f",
+   "call": "real",
+   "why": "small and real: the reseat after a jam or a stall puts the cab on the drawn ground (QR.seat(c, true)), and the town's people, who stand in another frame, are left out of the yard's collisions, which ended the crash lines about men no one could see"
+  },
+  {
+   "file": "src/qr/params.js",
+   "step": "B2f",
+   "call": "real",
+   "why": "one study row, camHandSwing 12 rad/s, marked as the builder's first value with its reason and limits, read by the cab camera"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "B3",
+   "kind": "rubric",
+   "rows": "1.2.3 (door to seated 1.5 to 2.5 s; the reference's get-in is seen, not waited); verb:getin; B3 Builds 1.2.3 and verb:getin; src/player.js carKey and stepCarMove (lines 384 to 450); data/labs.json drive_yard.getin enter_steps 120",
+   "what": "Getting into the cab is a wait, not a get-in. From the press, Frank stands frozen where he was (by seed 1990, by keys and by pad: his place unchanged at 1.6 m off the cab's centre by its right rear wheel, not at the driver's door), the 'Get in' prompt still offered, for the whole 120 logic steps of data/labs.json drive_yard.getin; on the 120th step stepCarMove sets inCar and moves him into the seat at once, while the Fare stop banner already says 'Drive off'. Nothing in player.js tells the picture a get-in is under way (carMove is private to it), so no door opens and he never moves to it or sits. The 1.5 to 2.5 s of 1.2.3 is met by a timer with a still picture, the same as an unresponsive game. Rubric fail: action matching state (fare-P-1990 frame 3; picture build/diag/review-16-f1.jpg: step 60 and step 160 after the press).",
+   "seen": "fare-P-1990 3; a probe by keys on seed 1990 read every 5 steps: inCar false and Frank at (24.60, 42.00) from the press to step 115, inCar true at (23.00, 42.00) at step 120, the prompt turning to Get out at step 125; the drawn Frank in the same pose at steps 60 and 120",
+   "review": "build/REVIEWS/review-16.json"
+  }
+ ],
+ "carried": "review 4's finding 1 against A4 (the title's last line at the bottom edge), review 10's finding 1 against A4 (the blue board between the camera and Frank on the landing), review 9's finding 1 against C5b (the picture not redrawn when control comes back, seen again at a drill's start) and review 13's finding 1 against B2 (the in-cab prompt drawing E for a pad player) seen again, still open. Seen, not counted (B3b's, not yet built): the drill banners naming keys (press E, hold W, hold S then press F) to a pad player, the cab's prompt naming A for Get out where the pad's Get out is Y, and the title's 'Keyboard and mouse.'",
+ "rubric_check": "python3 harness/keyframe_rubric.py check on each set"
+}

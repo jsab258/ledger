@@ -960,6 +960,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "Thin: two engines sound in the cab. B3's car_engine (cabAudio, by rpm) plays, and A1's unnamed stand-in sawtooth (engO, gain 0.055 while G.tom.inCar, pitched 48 + 9 x speed) still plays under it, on the effects bus with no ledgerSound, so mix() never hears it."
+    },
+    {
+     "n": 2,
+     "from": "review 16",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Getting into the cab is a wait, not a get-in. From the press, Frank stands frozen where he was (by seed 1990, by keys and by pad: his place unchanged at 1.6 m off the cab's centre by its right rear wheel, not at the driver's door), the 'Get in' prompt still offered, for the whole 120 logic steps of data/labs.json drive_yard.getin; on the 120th step stepCarMove sets inCar and moves him into the seat at once, while the Fare stop banner already says 'Drive off'. Nothing in player.js tells the picture a get-in is under way (carMove is private to it), so no door opens and he never moves to it or sits. The 1.5 to 2.5 s of 1.2.3 is met by a timer with a still picture, the same as an unresponsive game. Rubric fail: action matching state (fare-P-1990 frame 3; picture build/diag/review-16-f1.jpg: step 60 and step 160 after the press).",
+     "review": "build/REVIEWS/review-16.json"
     }
    ]
   },
@@ -5861,6 +5869,30 @@
    },
    "session_ms": "not reported",
    "note": "Finished B2f's check from in_hand (sixth verify role on it): check 3 route R on seed 20261207 (B2-O2 with its reload twin) pass; check 4 A4-O4 and B1-O3 pass on both seeds; check 5 lints, dead rules, validator, cover check clean, faults 0; check 6 B-213 to B-224 accepted; check 7 hand-off valid, rows homed; check 8 no floor. B2f green (17f0c98b5), closing B1 finding 1 and B2 finding 2; B1 finding 3 left open. Then opened B3f: oracles written, b3 lab red on seed 1990, the rest in in_hand. Pictures: none judged. Not wholly blind: this session read other steps' session lines naming their builders before the check, which judged nothing by eye. Tracker: see below. First role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261218-1843-review",
+   "role": "review",
+   "step": "review-16",
+   "start": "2026-12-18T18:43+01:00",
+   "end": "2026-12-18T18:54+01:00",
+   "minutes": 11,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 121,
+     "cache_read": 8028020,
+     "cache_write": 165895,
+     "output": 30491
+    },
+    "total": 8224527,
+    "messages": 62,
+    "models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "session_ms": "not reported",
+   "note": "Review 16 on stage-1-build fc2b22e13 (build ed1c215fa54a, ready-made start matched). Played by seed 20261234, all by pad: B3's Fare stop (1990), A4's walk (20261207), B2f's Driving yard with own input (20261207); 18 keyframes, rubric check 0 problems. Code: five B2f pieces, all real. One finding against B3: getting in is a 120-step frozen wait then a jump into the seat (picture build/diag/review-16-f1.jpg). Four open findings seen again (A4 twice, C5b, B2). The in_hand entry is B3f's verify work, left as it stood."
   }
  ],
  "reviews": [
@@ -6254,6 +6286,27 @@
    "code": "src/render/bloom.js, src/game/time.js, src/game/pieces/crew.js, src/game/tune/feel.js real; src/game/rivals.js thin (review 8's open finding against A3, seen again)",
    "findings": [],
    "review": "build/REVIEWS/review-15.json"
+  },
+  {
+   "n": 16,
+   "at": "2026-12-18T19:00+01:00",
+   "by": "hb-20261218-1843-review",
+   "at_builder_minutes": 3402.0,
+   "played": "B3's Fare stop drill by pad (route P, seed 1990), A4's walk by pad (P, 20261207), B2f's mended Driving yard by pad with the reviewer's own input on its Finish lines (P, 20261207); 18 keyframes judged",
+   "code": "src/qr/world.js, src/render/sync.js, src/game/mapwalk.js, src/drive.js, src/qr/params.js (B2f) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "B3",
+     "kind": "rubric",
+     "rows": "1.2.3 (door to seated 1.5 to 2.5 s; the reference's get-in is seen, not waited); verb:getin; B3 Builds 1.2.3 and verb:getin; src/player.js carKey and stepCarMove (lines 384 to 450); data/labs.json drive_yard.getin enter_steps 120",
+     "what": "Getting into the cab is a wait, not a get-in. From the press, Frank stands frozen where he was (by seed 1990, by keys and by pad: his place unchanged at 1.6 m off the cab's centre by its right rear wheel, not at the driver's door), the 'Get in' prompt still offered, for the whole 120 logic steps of data/labs.json drive_yard.getin; on the 120th step stepCarMove sets inCar and moves him into the seat at once, while the Fare stop banner already says 'Drive off'. Nothing in player.js tells the picture a get-in is under way (carMove is private to it), so no door opens and he never moves to it or sits. The 1.5 to 2.5 s of 1.2.3 is met by a timer with a still picture, the same as an unresponsive game. Rubric fail: action matching state (fare-P-1990 frame 3; picture build/diag/review-16-f1.jpg: step 60 and step 160 after the press).",
+     "seen": "fare-P-1990 3; a probe by keys on seed 1990 read every 5 steps: inCar false and Frank at (24.60, 42.00) from the press to step 115, inCar true at (23.00, 42.00) at step 120, the prompt turning to Get out at step 125; the drawn Frank in the same pose at steps 60 and 120",
+     "review": "build/REVIEWS/review-16.json"
+    }
+   ],
+   "carried": "review 4's finding 1 against A4 (the title's last line at the bottom edge), review 10's finding 1 against A4 (the blue board between the camera and Frank on the landing), review 9's finding 1 against C5b (the picture not redrawn when control comes back, seen again at a drill's start) and review 13's finding 1 against B2 (the in-cab prompt drawing E for a pad player) seen again, still open. Seen, not counted (B3b's, not yet built): the drill banners naming keys (press E, hold W, hold S then press F) to a pad player, the cab's prompt naming A for Get out where the pad's Get out is Y, and the title's 'Keyboard and mouse.'",
+   "record": "build/REVIEWS/review-16.json"
   }
  ],
  "failure_events": [
@@ -6344,6 +6397,10 @@
   {
    "at": "2026-12-17T16:08+01:00",
    "what": "review 14: three findings: C5b (the water by the quay a flat near-white sheet brighter than the overcast sky in the grey day), B3 (two engines in the cab: A1's unnamed stand-in still plays under car_engine), B1 (the Camera re-centre drill drawn almost black at its 04:00 start, Frank hidden). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
+  },
+  {
+   "at": "2026-12-18T19:00+01:00",
+   "what": "review 16: one finding: B3 (getting into the cab is a 120-step wait with Frank frozen by the rear wheel and the Get in prompt still up, then a jump into the seat; no get-in seen). The step's share out of the green count until a verifier writes its oracle and it is mended."
   }
  ],
  "progress": [
