@@ -1,157 +1,32 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "B2f",
  "attempt": 1,
- "slice": 4,
- "run": "hb-20261217-2345-build",
+ "run": "hb-20261218-0143-verify",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T00:50+01:00",
- "status": "paused",
- "what_changed": [
-  "src/main.js (B-222, B-223): resetLabDrill reads where Frank stood before newWeek renews him and passes it to placeLabStart(drill, was). A Reset that leaves him in the space he stood in (the street, or the same built room), not from the wheel, within the camera's arm (cam.dist) of that place no longer cuts the camera: it swings onto the start's heading by the re-centre's own ease (cam.recentre, PC2 fix 10) while easing to the start's arm and pitch. A fresh start, a Reset into another space or from the wheel, or a longer one cuts as before.",
-  "src/player.js stepCamera (B-222): on foot, when the camera's ease would leave it inside a building or wall, it is first drawn in toward him along its own line (the arm's 0.35 m sample step, down to its 0.9 m least length) to the first clear place; the old cut to the arm's end runs only if none is clear. The cab's camera and the indoor camera are untouched.",
-  "build/DECISIONS.md B-222 (the Reset's swing and the draw-in; the trade: a direction held during the quarter-second swing walks by the swinging camera) and B-223 (the swing widened to the same built room after the whole run's Doors trip).",
-  "test/builder/b2f-resetcam.mjs (probe: each drill's start, the camera spun by the right stick, Frank still or walked back, then Reset by pad Y; the playtester's jump reading after every logic step) and test/builder/b2f-replays/ (the whole run's P34 camera-jump and P40 frank-under-ground recordings, kept since /tmp is not)."
- ],
- "files_touched": [
-  "src/main.js",
-  "src/player.js",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json",
-  "test/builder/b2f-resetcam.mjs",
-  "test/builder/b2f-replays/walk-1990-P34-camera-jump.json",
-  "test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json"
- ],
+ "written": "2026-12-18T01:58+01:00",
+ "check": "2 oracles (O11, frank-under-ground in the walking run, seed 1990)",
+ "seed": 1990,
+ "build": "7f6ef36b8594 (stage-1-wip/B2f 0f9bfda68 merged with stage-1-build 911daa4d5, the builder's final build)",
+ "game_time": "logic step 2097, drawn frame 83, about 101.5 s into the walking lab's Camera re-centre drill",
+ "faults": [],
+ "console_errors": [],
+ "invariant": null,
+ "last_screen": "the Camera re-centre drill, Frank at x 105.8, y 19.6 by the low wall in the back yard behind 6 Quay Street, banner 'Camera re-centre: Press H to re-centre, Reset [R] / pad Y' (the page's panel text reads 'Camera re-centre: : Press H ...', a doubled colon), no prompts or subtitles",
+ "screenshot": "build/diag/B2f-a1-frank-under-ground.jpg",
  "failing_oracles": [
   {
    "oracle": "O11",
-   "last_error": "Whole walking playtester, seed 1990, build 187f7581bbc6: frank-under-ground, 4 trips, 'Frank's feet are 0.50 m under the drawn ground (yard ground)', around x 106, y 20 (the back yards behind 6 Quay Street), script walk-drill-recentre, 'Camera re-centre: the wall of 6 Quay Street (wall)', first step 2097; recording test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json. Not diagnosed or mended: the picture shows him pressed to the coped wall between two back yards. First reading, unproven: each back yard's 'yard ground' stands flat at its own plot's hill level (render/maptown.js yard, Lv), so two yards can meet 0.5 m apart under their dividing wall, which the picture shows him standing in; and render/sync.js climbs his drawn feet at most 2.5 m/s times the drawn frame's dt (capped 0.05 s) when he moved under a metre, so a 0.5 m rise lags 4 drawn frames (4 trips). The quick walking runs never reached it. The driving half not rerun this slice."
-  },
-  {
-   "oracle": "O10",
-   "last_error": "Whole walking playtester, seed 1990, build 187f7581bbc6 (B-222 only): 1 trip, 5.6 m at the Doors and prompts drill's Reset inside Mickey's office (the Pace and Tight rooms Reset trips gone). Mended by B-223; the probe on 7f6ef36b8594 shows none (Doors, the camera spun 40, 75 and 110 steps: worst 0.36 m). Quick walking run, seed 20261207, build 7f6ef36b8594: O10 PASS, no camera-jump; its faults.json also clean of too-dark, black-frame, frank-in-solid, frank-under-ground, frank-floating and camera-in-solid (the quick pass never reaches the back yards); only prompt-wrong-buttons (B3b) and 2 drill-not-done by pad cues. The whole walking run not repeated on the final build."
-  },
-  {
-   "oracle": "O1",
-   "last_error": "Not rerun this slice or slice 3. Last whole-lab reading: playtester --quick, driving, seed 1990, build d0d1db5b2f7f: 7 drawn cab-under-ground trips, worst 0.159 m at 83.2, 64.6 (get-in on the bank); the replay of that trip on 4892f613d453 and later shows none (B-217). Owed: the whole driving run on both seeds."
+   "last_error": "replayed the slice 4 hand-off's own recording (test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json) on build 7f6ef36b8594 with the frozen playtester: frank-under-ground 4 trips, 'Frank's feet are 0.50 m under the drawn ground (yard ground)' at x 105.9, y 19.6 (the wall of 6 Quay Street), the same as the hand-off named. The picture shows him on the yard's setts beside the wall's pale cap; if the drawn ground the probe reads there is the wall's own top rather than the yard, that is a reading to flag against O11 with its source line (B2f Finish 'Frank's feet on the drawn ground'), not to mend round"
   }
  ],
- "open_items": {
-  "not_designed": [
-   "Bailing out of a moving cab (a dive out at speed): a get-out press brakes the cab to a stand first; nothing else is designed.",
-   "Driving the cab off a drawn drop (the yard's land ending in a step): only a step up is a wall; a drop is driven off and fallen down, with no designed landing or damage.",
-   "Trying a locked door has no way past it yet (a knock, a key, forcing, the back way): S12's break-ins and FIT-P34's hours and 'Locked. {way}' when cased are later steps; a locked door only says 'Locked.'.",
-   "A town person who stands in reach inside a small room takes the use key before the door (6.1.1, B-188): leaving Mickey's office at noon needs the pick (Tab, pad LB); the Tight rooms drill now ends inside rather than teach that.",
-   "Holding a direction during the Reset's camera swing (a quarter to half a second when the camera was turned away): walking is camera-relative, so he walks by the swinging camera; nothing holds the walk's frame to the start's heading during the swing (B-222)."
-  ],
-  "cannots": [
-   {
-    "what": "The Tight rooms drill cannot end by 'Press E to leave by the street door' in Mickey's office at noon: Sheila stands in reach at the counter and E opens her talk (the frozen driver taps E once and stopped there).",
-    "workaround_tried": "Moved the drill from Laverack's (locked now) to Mickey's front door, the one built room; checked the back door d_qs_1_back (flagged locked in data/map.json, so not used) and data/routines.json for a daylight hour with nobody at Mickey's (Pauline there 07:00 to 19:00 but 12:00 to 12:20, when Sheila is; Sheila 08:30 to 17:30 but her caff break, when Pauline is: none). Accepted: the leave goal dropped, the drill ends inside after the step back; the frozen driver completes it by keys and by pad (B1 O1, O2)."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "the Tight rooms drill's start, 124.3, 9.15, facing east (B-221)",
-    "source": "builder's first value: Quay Street pavement 0.8 m before Mickey's front door d_qs_1 (data/map.json 125.125, 9.15), as the old start stood before d_qs_3"
-   },
-   {
-    "row": "which doors are locked for stage 1 (B-221)",
-    "source": "data row: data/tune.json kit.interiors (INV-24), read, not copied"
-   },
-   {
-    "row": "the Reset's swing reach (B-222): the camera's arm, cam.dist",
-    "source": "data/labs.json drill start.dist where given, else the existing 5.4 m in src/main.js placeLabStart (not new)"
-   },
-   {
-    "row": "the Reset's swing rates (B-222)",
-    "source": "data rows data/tune.json code.top.player.recentre_per_second, recentre_most_radians_per_second, recentre_done_radians (PC2 fix 10), read, not copied"
-   },
-   {
-    "row": "the camera's draw-in step and least length (B-222)",
-    "source": "data rows data/tune.json code.top.player.s_0p35 and max_arg_0_0p9 (the arm's own sample step and least length), read, not copied"
-   }
-  ],
-  "proxies": [
-   "The whole walking run ran on seed 1990 only, on build 187f7581bbc6, before B-223; the final build 7f6ef36b8594 has the probe and a --quick walking run on seed 20261207, not a whole run on either seed.",
-   "The driving playtester was not rerun in slices 3 or 4: O1 to O6, O12 and the driving halves of O9 and O11 still stand on slice 2's quick run, seed 1990 (build d0d1db5b2f7f).",
-   "The recorded P07 trip did not reproduce on build cd909fda9fbe (its spin ended near the start's own bearing); the probe test/builder/b2f-resetcam.mjs, which turns the camera first and keeps Frank still, stands in for it, and showed 5.3 to 9.7 m jumps there.",
-   "A4 O2 (S01 to Mickey's door) and B1 O3 (Reset by key and pad) were not run on the final build; B1 O3's Reset runs Frank about 9 m off first, past the arm, so it takes the unchanged cut (judged from the code)."
-  ],
-  "player_moments": [
-   "Walking The Quay and Quay Street, every shop and hall door but Mickey's now says '<name>: locked' and 'Locked.' when tried: a player curious about the snooker hall or the caff meets a shut town at noon, with no hours card or reason given.",
-   "The Tight rooms drill ends inside Mickey's office with Sheila's prompt over the door's; a player told nothing about the pick may press E to leave and find himself talking to her.",
-   "On the pad, the playtester following the cues could not finish Tight rooms (stuck at 'Turn left inside the room (hold A)') or Doors and prompts (stuck at the pick's 'choose the stair door') in 45 s each: the cues name keys, not pad controls (B3b's words); a pad player reading them is lost there."
-  ]
- },
- "owed_art": [],
- "decision_lines": [
-  "B-222",
-  "B-223"
+ "passed_so_far": [
+  "check 1, read-only guard from the merge-base: the three guarded changes are the second account's work before slice 1 (build/HANDOFF-PC2.md; data/tune.json, three new code.top.player.recentre_* rows; test/drivers/lab-driving/drive-lib.mjs, B-216), judged acceptable as the step's own subject; commit guard clean",
+  "check 2, the driving playtester whole, seed 1990: none of O1 to O6 and O12, no cab-in-solid, frank-in-solid or frank-under-ground"
  ],
- "flagged_oracles": [],
- "working_note": {
-  "built": [
-   "O10 (B-222, B-223): a drill's Reset that leaves Frank in the space he stood in (street or the same built room), within the camera's arm, swings the camera round behind him by the re-centre's ease instead of a 5 to 10 m cut; on foot an ease cutting across a building's corner is drawn in toward him along its own line before any cut.",
-   "From slice 3: the stage-1 door lock (B-221) and Tight rooms at Mickey's door. From slice 2: the cab on its tyre feet (B-217), ledges as walls (B-218), the on-foot camera over the drawn ground (B-219)."
-  ],
-  "next": [
-   "O11 first: replay test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json (pt/playtest.mjs --replay FILE --dist DIST --src /home/claude/builder); find why his drawn feet are 0.50 m under the 'yard ground' at the wall between the back yards behind 6 Quay Street (x 106, y 20); mend in the game (render/sync.js, render/maptown.js) or flag it.",
-   "Then the whole walking run on both seeds on the final build (O8 to O11, O13), one run at a time; the whole run takes about 21 minutes plus 2 for the drills' own plays.",
-   "The whole driving run on both seeds (O1 first; O2 to O6, O12), A4 O2 with about 15 minutes, B1 O3; then the full oracle set and, if all pass, ready to verify."
-  ],
-  "files": [
-   "src/main.js: placeLabStart(drill, was), resetLabDrill: the Reset's camera swing (B-222, B-223)",
-   "src/player.js: stepCamera, the on-foot draw-in before the inside cut (B-222); cam.recentre's ease",
-   "src/render/sync.js: streetFootY and Frank's drawn feet with their climb (O11's first place to look)",
-   "src/render/maptown.js: the back yards' 'yard ground' box at each plot's level, 'yard walls' (O11)",
-   "src/qr/world.js: drawnGroundAt, the drawn ground index (setDrawnGround from maptown's ground materials)",
-   "src/game/mapwalk.js: the stage-1 door lock (B-221); cameraBlocked",
-   "test/builder/b2f-resetcam.mjs: the Reset camera probe (DIST [drills] [spins] [still])",
-   "test/builder/b2f-replays/: the whole run's P34 (camera-jump, mended) and P40 (frank-under-ground, open) recordings",
-   "test/builder/b2f-locked.mjs, b2f-rooms.mjs, b2f-hall.mjs, b2f-ledge.mjs, b2f-footbank.mjs, b2f-bank.mjs: earlier slices' probes"
-  ],
-  "tests_ran": [
-   {
-    "test": "pt/playtest.mjs --replay P07-camera-jump.json (slice 3's walking trip), build cd909fda9fbe",
-    "result": "did not reproduce: only prompt-wrong-buttons (B3b); its spin ended near the start's own bearing"
-   },
-   {
-    "test": "test/builder/b2f-resetcam.mjs pace,rooms 40,75 still, build cd909fda9fbe (before)",
-    "result": "one jump each: 5.29, 9.73 m (Pace), 6.56, 5.82 m (Tight rooms) at the Reset while Frank stood still"
-   },
-   {
-    "test": "test/builder/b2f-resetcam.mjs pace,rooms,recentre 40,75,110 still, builds 2f467d535fbb and 187f7581bbc6",
-    "result": "no jump: worst at the Reset 0.68 m, 1.2 m in all (one Tight rooms case 4.23 m before the draw-in, gone after it)"
-   },
-   {
-    "test": "test/oracles/B2f/run.mjs --seed 1990 --only O8,O10,O13, whole (not quick), build 187f7581bbc6",
-    "result": "O8 PASS, O8b PASS (worst rooms 19.0%/67.3, doors 39.7%/65.6), O13 PASS; O10 FAIL, 1 trip, 5.6 m at the Doors drill's Reset indoors (mended by B-223)"
-   },
-   {
-    "test": "same run, kinds read from its faults.json for O9 and O11's walking halves",
-    "result": "no frank-in-solid (O9 walking clean); frank-under-ground 4 trips, 0.50 m, yard ground behind 6 Quay Street (O11 red)"
-   },
-   {
-    "test": "test/builder/b2f-resetcam.mjs doors 40,75,110 still, build 7f6ef36b8594 (final)",
-    "result": "no jump: worst 0.36 m at the Reset inside Mickey's office"
-   },
-   {
-    "test": "test/oracles/B2f/run.mjs --seed 20261207 --only O10 --quick, build 7f6ef36b8594 (final)",
-    "result": "O10 PASS, no camera-jump; its faults.json also clean of too-dark, black-frame, frank-in-solid, frank-under-ground, frank-floating and camera-in-solid (the quick pass never reaches the back yards); only prompt-wrong-buttons (B3b) and 2 drill-not-done by pad cues"
-   },
-   {
-    "test": "harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules",
-    "result": "0 in 122 simulation files"
-   },
-   {
-    "test": "pt/playtest.mjs --replay test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json, build 7f6ef36b8594 (final)",
-    "result": "no verdict: stopped at my 240 s limit before it printed (the replay runs to step 2100; allow about 5 minutes)"
-   }
-  ]
- },
- "minutes": 63,
- "faults": [],
- "next_action": "Mend O11 (Frank's drawn feet 0.50 m under the 'yard ground' at the wall between the back yards behind 6 Quay Street, around x 106, y 20; replay test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json). Then the whole walking run on both seeds on the final build (O8 to O11, O13), the whole driving run on both seeds (O1 first; O2 to O6, O12), A4 O2 with about 15 minutes and B1 O3; then the full oracle set and, if all pass, ready to verify."
+ "not_run": [
+  "the walking playtester whole on seed 1990 beyond the replay (O8 to O10, O13)",
+  "seed 20261207, both labs; the own plays (--own); checks 3 to 7"
+ ],
+ "note": "Attempt 1 fails at check 2 on the red the builder's own last hand-off named. Attempt 2 starts from this branch (brought up to date with stage-1-build in this commit's parent)."
 }
