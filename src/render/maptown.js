@@ -1301,8 +1301,20 @@ export function buildMapTown(scene, offset, renderer) {
     put(G, [shape(pos, uv, idx)], M.setts, 'the land');
     // B2: the Driving yard's open hardstanding, level at the street's own height (data/labs.json drive_yard.yard).
     // B3f (B-233): poured concrete, as a yard's hardstanding is, not the roads' asphalt: at noon with the cab backed
-    // to the south edge the picture was the snooker hall's shaded brick over near-black asphalt (mean 34 to 40 of 255)
-    put(G, [flat(YARD.x0, YARD.y0, YARD.x1, YARD.y1, YARD.level, 2)], M.concrete, 'the driving yard');
+    // to the south edge the picture was the snooker hall's shaded brick over near-black asphalt (mean 34 to 40 of 255).
+    // Its tone is the Hook sheet's paving (data/look.json look.colour.paving_*: the flags are concrete too): the kit's
+    // concrete tile, tinted from its own mean to the flags' mean (no new tile, so no seeded draw is taken)
+    const yardGround = ground(M.concrete.map);
+    {
+      const img = M.concrete.map.image, px = img.getContext('2d').getImageData(0, 0, img.width, img.height).data;
+      const tile = [0, 0, 0];
+      for (let i = 0; i < px.length; i += 4) for (let c = 0; c < 3; c++) tile[c] += px[i + c] / 255;
+      const n = px.length / 4, mean = new THREE.Color().setRGB(tile[0] / n, tile[1] / n, tile[2] / n, THREE.SRGBColorSpace);
+      const tones = lookTones('paving').map((h) => new THREE.Color(h)), want = [0, 0, 0];
+      for (const t of tones) { want[0] += t.r / tones.length; want[1] += t.g / tones.length; want[2] += t.b / tones.length; }
+      yardGround.color.setRGB(want[0] / mean.r, want[1] / mean.g, want[2] / mean.b, THREE.LinearSRGBColorSpace);
+    }
+    put(G, [flat(YARD.x0, YARD.y0, YARD.x1, YARD.y1, YARD.level, 2)], yardGround, 'the driving yard');
     // PC2-2: its barrier walls where the land beyond climbs (labs.json drive_yard.yard.barrier), cast concrete with a cope
     const bh = YARD.barrier ? YARD.barrier.height_m : 0;
     put(G, yardBarriers(YARD).map((w) => tbox(w.x1 - w.x0, w.y1 - w.y0, bh, (w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2, YARD.level, 1.2, false)), M.concrete, 'the yard barrier');

@@ -119,11 +119,12 @@ export function cabCamStep(dt, veh, camera, look) {
     LOOK.yaw = look.yaw;
     LOOK.pitch = look.pitch;
     if (dYaw !== 0 || dPitch !== 0) {
-      const was = CAB_CAM.free;
-      CAB_CAM.free = wrap(CAB_CAM.free + dYaw); // all the way round: the free look is an angle, kept in -pi..pi
       // B2f (1.2.2, B-214): the hand's own turn moves the camera round the car by the same angle, not through the
-      // arm's lag (which is for the car's moves: it trails a turn), at up to HAND_SWING_MOST a second
-      SWING.left = wrap(SWING.left + wrap(CAB_CAM.free - was));
+      // arm's lag (which is for the car's moves: it trails a turn), at up to HAND_SWING_MOST a second.
+      // B3f (B-237): the free look itself turns at that pace too (below), with the camera's place: taken whole at
+      // once, the arm's end ran ahead of a camera held to the swing's pace and the lag's pull then added to the
+      // swing (1.6 m in one step as the right stick let go, drive lab seed 1990, 'camera: the mouse in the cab')
+      SWING.left = wrap(SWING.left + dYaw);
       CAB_CAM.freeP = Math.min(0.5, Math.max(-0.35, CAB_CAM.freeP + dPitch));
       CAB_CAM.idle = 0; // the study's hold before it swings back behind the car starts again
     }
@@ -132,6 +133,7 @@ export function cabCamStep(dt, veh, camera, look) {
     // the camera's place turned about the car; the step below still pulls the arm in front of anything solid
     const most = HAND_SWING_MOST * dt, d = Math.max(-most, Math.min(most, SWING.left));
     SWING.left = Math.abs(SWING.left - d) < 1e-9 ? 0 : SWING.left - d;
+    CAB_CAM.free = wrap(CAB_CAM.free + d); // all the way round: the free look is an angle, kept in -pi..pi
     const ox = CAB_CAM.px - veh.pos[0], oz = CAB_CAM.pz - veh.pos[2], cs = Math.cos(d), sn = Math.sin(d);
     CAB_CAM.px = veh.pos[0] + ox * cs + oz * sn;
     CAB_CAM.pz = veh.pos[2] + oz * cs - ox * sn;
