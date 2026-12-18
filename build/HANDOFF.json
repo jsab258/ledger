@@ -1,96 +1,12 @@
 {
- "kind": "oracle ruling",
+ "kind": "slice",
  "step": "B3f",
  "attempt": 1,
  "slice": 3,
- "run": "hb-20261218-2356-verify",
+ "run": "hb-20261218-2258-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-19T00:03+01:00",
- "oracle": "O11 (B-238)",
- "kept": false,
- "decision_line": "B-238",
- "why": "O11 amended, not kept (stage-1-build 864ad0292): the last height-jump is the drawn frame after the yard's Reset, which 6.11.1 asks to put the cab back at once; the frozen tester now keeps a Reset's step and does not trip the cab's height across two drawn frames that span it, as its camera-jump check already rested. The north edge is not to be walled for the measure. The audit line of 19 Dec 2026 00:02 in build/DECISIONS.md records it.",
- "next_action": "This is the last slice. Merge origin/stage-1-build (864ad0292 or later). On the final build: the drive lab whole (drive-edges included), the walk lab, and everything on seed 20261207, two labs at a time; A4-O4; B1 O2 and O6 (O19); B3f O16 and O17. Mend what they find; hand off ready to verify when O1 to O19 pass on both seeds.",
- "working_note": {
-  "built": [
-   "S01 walk driver mended for 79 (B-234): Mickey's sign only when near, the Quay Street name plate (kind name_plate) near turns him, else the road cue; seed 1990 reaches 'Go into Mickey's' at step 8,240 (probe).",
-   "R2 pedal curve (B-232): car.pad_throttle_curve 0.6 in data/tune.json, src/qr/cab.js stepCab (analog pedals only).",
-   "The yard's hardstanding in concrete at the Hook sheet's paving tone (B-233, B-236), src/render/maptown.js: drive-owner-list clean of too-dark on c7ec1012dc46.",
-   "The chase camera's look-ahead left out when the car's own way is blocked (B-235, src/qr/camera.js) and the cab's free look turned at the swing's pace (B-237, src/cabcam.js): drive-camera clean on c7ec1012dc46.",
-   "O11 flagged (B-238): the tester's height-jump counts the yard's own Reset.",
-   "From slice 2, unchanged: his two fields of view (car 78, walking 79), fix-b3's tune rows, the hand swing at 8 rad/s, the Doors drill's last goal by the pick, the stair named locked, Frank in the jammed cab's lines.",
-   "Final build 5e6597ead00f (commit 1f48c5e2c): c7ec1012dc46 plus the yard's concrete marked 'paving' in C5b's kinds view; the tester runs above were on c7ec1012dc46."
-  ],
-  "next": [
-   "Wait for the ruling on B-238 (O11: the tester's height-jump counts the yard's own Reset; RB at step 982, trip at 1030, -0.74 m from the slope north of the yard).",
-   "Run the tester whole on the final build (c7ec1012dc46 or later): the drive and b3 labs on seed 1990 together, then the walk lab and the drive lab on seed 20261207, two at a time; read with run.mjs DIST --from DIR --seed N. Check O1 (B-235 at the south edge, B-237 in drive-camera), O4 (B-236), O14 (B-232).",
-   "B1's run.mjs --only O2,O6 (O19) and B3f run.mjs --only O16,O17 on the final build.",
-   "Owed to their owners (B-229): the driving sheet's M10 row (78 at rest, the speed rows in proportion), B2's O4 (60 to 65 now fails by design), BLUEPRINT-01 and 05's camera lines (79), the camera ruling's 86 in STAGE-1-PROMPT heading 2. The town cab's two feel rows repeat the yard's car rows (two owners, older than this step).",
-   "data/tune.json is about 120 bytes under the 512,000 cap: shorten a row's text before adding one."
-  ],
-  "files": [
-   "test/drivers/S01/walk.mjs: the S01 walk driver (unfrozen for B3f; the verifier freezes it again at green); its cue order is B-234's",
-   "test/builder/b3f_s01walk_probe.mjs: node test/builder/b3f_s01walk_probe.mjs DIST SEED OUTDIR (NODE_PATH=/opt/node-tools/node_modules for playwright)",
-   "src/qr/cab.js stepCab: the pad's throttle by car.pad_throttle_curve; src/qr/camera.js step: the chase camera's arm, lag and clip (O1's 1.6 m jump lives here or in src/cabcam.js's blocked test)",
-   "src/render/maptown.js: the yard's ground (B-233) and the yard barrier",
-   "data/tune.json: at the 500 KB cap (about 120 bytes left)",
-   "test/oracles/B3f/pt/playtest.mjs --dist D --src REPO --lab L --out DIR/pt-L-SEED --seed N --no-model --refs and --list as run.mjs; --only scripts; NODE_PATH=/opt/node-tools/node_modules"
-  ],
-  "tests_ran": [
-   {
-    "test": "node build.mjs; harness/numbers.mjs; harness/determinism_lint.mjs (LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules)",
-    "result": "builds 81b745bdea26 (B-232, B-233, B-234), b39ab9f5deb7 (B-235, B-236), c7ec1012dc46 (B-237, commit be2b43229); both lints clean (0 numbers over the record in 118 files; 0 in 122 simulation files)"
-   },
-   {
-    "test": "test/builder/b3f_s01walk_probe.mjs, the frozen S01 walk driver, seed 1990, build 7fe24d445a5c (79 across)",
-    "result": "the old cue walks straight at Mickey's sign from x 77 (no place near at 79) and sticks on The Quay's bench at x 99.7, y 4.5 (killed at step 7,400)"
-   },
-   {
-    "test": "test/builder/b3f_s01walk_probe.mjs, the mended driver (B-234), seed 1990, build 81b745bdea26",
-    "result": "reaches 'Go into Mickey's' at step 8,240 (x 122.1, y 9.5): The Quay by the road cue to x 103.6, the Quay Street name plate near at 0.274 across, the corner, then Mickey's sign near"
-   },
-   {
-    "test": "B3f run.mjs --only O18 --seed 1990 and --seed 20261207 (build 81b745bdea26)",
-    "result": "O18 PASS on both seeds: the street's steepest look 12.22 degrees, at the door 4.52 (margin 10), 36 street reads, stood x 124.22, y 9.15"
-   },
-   {
-    "test": "the study car alone in node (src/qr/vehicle.js, flat ground), 2 s from rest at 25, 50, 75, 100% throttle",
-    "result": "straight map: shares 0.067, 0.344, 0.686 (clutch 0.05 at 25%); travel to the power 0.6: 0.265, 0.557, 0.801"
-   },
-   {
-    "test": "test/builder/b3f_camwall_sim.mjs (the chase camera at a plane wall, node)",
-    "result": "before B-235: largest step 2.98 m at 15 m/s, 2.68 m at 12 m/s with a light steer; after: 0.25 m and 0.20 m; backing into a wall at 3 and 5 m/s the same before and after (0.16, 0.27 m), never inside the margin"
-   },
-   {
-    "test": "the frozen tester, drive lab, seed 1990, build 81b745bdea26 (B-232, B-233, B-234), two at once with O18 and A4",
-    "result": "CUT OFF by a container restart in its feel scripts, after drive-edges: not a result. Trips: too-dark 2 (drive-owner-list, mean 38 and 36), camera-jump 2 (1.6 m: drive-camera as the stick let go; south edge), height-jump 1 (-0.74 m, the Reset, B-238); slice 2's drive-edges too-dark gone"
-   },
-   {
-    "test": "A4 run.mjs --only O2,O4 (build 81b745bdea26)",
-    "result": "CUT OFF by the same container restart before its first line: not a result; rerun on c7ec1012dc46 below"
-   },
-   {
-    "test": "load check of build b39ab9f5deb7 (scratch, openGame and 30 steps)",
-    "result": "no page error, no FAULTS; the driving yard's material tinted (linear 3.23, 2.99, 2.77 over the tile)"
-   },
-   {
-    "test": "the frozen tester, drive lab, seed 1990, only drive-owner-list, drive-camera and feel-cab-analog, build c7ec1012dc46",
-    "result": "Whole (exit 0): machine faults only prompt-wrong-buttons 517 (B3b's); no too-dark, camera-jump or height-jump. run.mjs --from: O14 PASS (A_thr_share 0.181, 0.505, 0.783; A_brk_share 0.185, 0.502, 0.777); O1, O4 fail only for labs not run"
-   },
-   {
-    "test": "A4 run.mjs --only O2,O4, both seeds, build c7ec1012dc46",
-    "result": "A4-O2 PASS on both seeds (8,240 steps, no wall entered, fastest 10 steps 0.267 m, ends 2.14 m from d_qs_1 with 'Go into Mickey's', E in at once, no fault or page error); A4-O4 still running at hand-off"
-   },
-   {
-    "test": "the frozen tester, b3 lab, seed 1990, whole, build c7ec1012dc46 (beside A4-O4)",
-    "result": "whole (exit 0): machine faults only prompt-wrong-buttons 659 (B3b's); no camera-jump, height-jump, too-dark, cab-in-solid, ground or get-in fault"
-   },
-   {
-    "test": "B3f run.mjs --from (b3 lab whole + the drive lab's three scripts), seed 1990, build c7ec1012dc46",
-    "result": "PASS O1, O2, O3, O5, O9, O13 (car 78, walk 78.996), O14; O11 passes only because drive-edges was not run on this build; O4, O8, O10, O12 need the walk lab"
-   }
-  ]
- },
+ "written": "2026-12-18T23:56+01:00",
+ "status": "oracle flagged",
  "what_changed": [
   "B-234: the S01 walk driver (test/drivers/S01/walk.mjs, unfrozen for B3f by the ruling on B-231) mended for the 79 lens, by cues alone: it made for Mickey's sign from afar whenever no other place was near, and at 79 nothing beside The Quay is in the picture, so it walked straight at the sign and stuck on The Quay's bench (x 100, y 5.6); its plate test also took a house sign ('4 QUAY STREET'). Now: Mickey's sign only once near (or when no way is drawn ahead), the street's own name plate (kind name_plate) near turns him at the corner, else he follows The Quay as the road cue draws it.",
   "B-232: R2's travel opens the cab's throttle by a power curve (data/tune.json car.pad_throttle_curve 0.6, read in src/qr/cab.js stepCab, analog pedals only), so the pull follows the trigger; keys unchanged, the brake unchanged. Room in data/tune.json made by shortening three rows' src texts (numbers unchanged).",
@@ -191,6 +107,89 @@
   "B-237",
   "B-238"
  ],
+ "minutes": 58,
+ "faults": [],
+ "next_action": "Verifier's ruling on B-238 (hb-20261218-2356-verify, 19 Dec 00:02): O11 amended on stage-1-build 864ad0292, the frozen tester no longer trips the cab's height across two drawn frames that span the lab's Reset; the north edge is not to be walled. This is the last slice. Merge origin/stage-1-build (864ad0292 or later). On the final build: the drive lab whole (drive-edges included), the walk lab and everything on seed 20261207, two labs at a time; A4-O4; B1 O2 and O6 (O19); B3f O16 and O17. Mend what they find; hand off ready to verify when O1 to O19 pass on both seeds. The builder's own next action was: Wait for the verifier's ruling on B-238 (O11 reads the yard's own Reset as a height jump). Then on the final build run the tester whole: drive and b3 labs on seed 1990 together, then walk on 1990 and drive on 20261207 (two at a time), read with run.mjs --from; confirm O1 (B-235, B-237), O4 (B-236) and O14 (B-232); then B1 run.mjs --only O2,O6 (O19) and B3f --only O16,O17.",
+ "working_note": {
+  "built": [
+   "S01 walk driver mended for 79 (B-234): Mickey's sign only when near, the Quay Street name plate (kind name_plate) near turns him, else the road cue; seed 1990 reaches 'Go into Mickey's' at step 8,240 (probe).",
+   "R2 pedal curve (B-232): car.pad_throttle_curve 0.6 in data/tune.json, src/qr/cab.js stepCab (analog pedals only).",
+   "The yard's hardstanding in concrete at the Hook sheet's paving tone (B-233, B-236), src/render/maptown.js: drive-owner-list clean of too-dark on c7ec1012dc46.",
+   "The chase camera's look-ahead left out when the car's own way is blocked (B-235, src/qr/camera.js) and the cab's free look turned at the swing's pace (B-237, src/cabcam.js): drive-camera clean on c7ec1012dc46.",
+   "O11 flagged (B-238): the tester's height-jump counts the yard's own Reset.",
+   "From slice 2, unchanged: his two fields of view (car 78, walking 79), fix-b3's tune rows, the hand swing at 8 rad/s, the Doors drill's last goal by the pick, the stair named locked, Frank in the jammed cab's lines.",
+   "Final build 5e6597ead00f (commit 1f48c5e2c): c7ec1012dc46 plus the yard's concrete marked 'paving' in C5b's kinds view; the tester runs above were on c7ec1012dc46."
+  ],
+  "next": [
+   "Wait for the ruling on B-238 (O11: the tester's height-jump counts the yard's own Reset; RB at step 982, trip at 1030, -0.74 m from the slope north of the yard).",
+   "Run the tester whole on the final build (c7ec1012dc46 or later): the drive and b3 labs on seed 1990 together, then the walk lab and the drive lab on seed 20261207, two at a time; read with run.mjs DIST --from DIR --seed N. Check O1 (B-235 at the south edge, B-237 in drive-camera), O4 (B-236), O14 (B-232).",
+   "B1's run.mjs --only O2,O6 (O19) and B3f run.mjs --only O16,O17 on the final build.",
+   "Owed to their owners (B-229): the driving sheet's M10 row (78 at rest, the speed rows in proportion), B2's O4 (60 to 65 now fails by design), BLUEPRINT-01 and 05's camera lines (79), the camera ruling's 86 in STAGE-1-PROMPT heading 2. The town cab's two feel rows repeat the yard's car rows (two owners, older than this step).",
+   "data/tune.json is about 120 bytes under the 512,000 cap: shorten a row's text before adding one."
+  ],
+  "files": [
+   "test/drivers/S01/walk.mjs: the S01 walk driver (unfrozen for B3f; the verifier freezes it again at green); its cue order is B-234's",
+   "test/builder/b3f_s01walk_probe.mjs: node test/builder/b3f_s01walk_probe.mjs DIST SEED OUTDIR (NODE_PATH=/opt/node-tools/node_modules for playwright)",
+   "src/qr/cab.js stepCab: the pad's throttle by car.pad_throttle_curve; src/qr/camera.js step: the chase camera's arm, lag and clip (O1's 1.6 m jump lives here or in src/cabcam.js's blocked test)",
+   "src/render/maptown.js: the yard's ground (B-233) and the yard barrier",
+   "data/tune.json: at the 500 KB cap (about 120 bytes left)",
+   "test/oracles/B3f/pt/playtest.mjs --dist D --src REPO --lab L --out DIR/pt-L-SEED --seed N --no-model --refs and --list as run.mjs; --only scripts; NODE_PATH=/opt/node-tools/node_modules"
+  ],
+  "tests_ran": [
+   {
+    "test": "node build.mjs; harness/numbers.mjs; harness/determinism_lint.mjs (LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules)",
+    "result": "builds 81b745bdea26 (B-232, B-233, B-234), b39ab9f5deb7 (B-235, B-236), c7ec1012dc46 (B-237, commit be2b43229); both lints clean (0 numbers over the record in 118 files; 0 in 122 simulation files)"
+   },
+   {
+    "test": "test/builder/b3f_s01walk_probe.mjs, the frozen S01 walk driver, seed 1990, build 7fe24d445a5c (79 across)",
+    "result": "the old cue walks straight at Mickey's sign from x 77 (no place near at 79) and sticks on The Quay's bench at x 99.7, y 4.5 (killed at step 7,400)"
+   },
+   {
+    "test": "test/builder/b3f_s01walk_probe.mjs, the mended driver (B-234), seed 1990, build 81b745bdea26",
+    "result": "reaches 'Go into Mickey's' at step 8,240 (x 122.1, y 9.5): The Quay by the road cue to x 103.6, the Quay Street name plate near at 0.274 across, the corner, then Mickey's sign near"
+   },
+   {
+    "test": "B3f run.mjs --only O18 --seed 1990 and --seed 20261207 (build 81b745bdea26)",
+    "result": "O18 PASS on both seeds: the street's steepest look 12.22 degrees, at the door 4.52 (margin 10), 36 street reads, stood x 124.22, y 9.15"
+   },
+   {
+    "test": "the study car alone in node (src/qr/vehicle.js, flat ground), 2 s from rest at 25, 50, 75, 100% throttle",
+    "result": "straight map: shares 0.067, 0.344, 0.686 (clutch 0.05 at 25%); travel to the power 0.6: 0.265, 0.557, 0.801"
+   },
+   {
+    "test": "test/builder/b3f_camwall_sim.mjs (the chase camera at a plane wall, node)",
+    "result": "before B-235: largest step 2.98 m at 15 m/s, 2.68 m at 12 m/s with a light steer; after: 0.25 m and 0.20 m; backing into a wall at 3 and 5 m/s the same before and after (0.16, 0.27 m), never inside the margin"
+   },
+   {
+    "test": "the frozen tester, drive lab, seed 1990, build 81b745bdea26 (B-232, B-233, B-234), two at once with O18 and A4",
+    "result": "CUT OFF by a container restart in its feel scripts, after drive-edges: not a result. Trips: too-dark 2 (drive-owner-list, mean 38 and 36), camera-jump 2 (1.6 m: drive-camera as the stick let go; south edge), height-jump 1 (-0.74 m, the Reset, B-238); slice 2's drive-edges too-dark gone"
+   },
+   {
+    "test": "A4 run.mjs --only O2,O4 (build 81b745bdea26)",
+    "result": "CUT OFF by the same container restart before its first line: not a result; rerun on c7ec1012dc46 below"
+   },
+   {
+    "test": "load check of build b39ab9f5deb7 (scratch, openGame and 30 steps)",
+    "result": "no page error, no FAULTS; the driving yard's material tinted (linear 3.23, 2.99, 2.77 over the tile)"
+   },
+   {
+    "test": "the frozen tester, drive lab, seed 1990, only drive-owner-list, drive-camera and feel-cab-analog, build c7ec1012dc46",
+    "result": "Whole (exit 0): machine faults only prompt-wrong-buttons 517 (B3b's); no too-dark, camera-jump or height-jump. run.mjs --from: O14 PASS (A_thr_share 0.181, 0.505, 0.783; A_brk_share 0.185, 0.502, 0.777); O1, O4 fail only for labs not run"
+   },
+   {
+    "test": "A4 run.mjs --only O2,O4, both seeds, build c7ec1012dc46",
+    "result": "A4-O2 PASS on both seeds (8,240 steps, no wall entered, fastest 10 steps 0.267 m, ends 2.14 m from d_qs_1 with 'Go into Mickey's', E in at once, no fault or page error); A4-O4 still running at hand-off"
+   },
+   {
+    "test": "the frozen tester, b3 lab, seed 1990, whole, build c7ec1012dc46 (beside A4-O4)",
+    "result": "whole (exit 0): machine faults only prompt-wrong-buttons 659 (B3b's); no camera-jump, height-jump, too-dark, cab-in-solid, ground or get-in fault"
+   },
+   {
+    "test": "B3f run.mjs --from (b3 lab whole + the drive lab's three scripts), seed 1990, build c7ec1012dc46",
+    "result": "PASS O1, O2, O3, O5, O9, O13 (car 78, walk 78.996), O14; O11 passes only because drive-edges was not run on this build; O4, O8, O10, O12 need the walk lab"
+   }
+  ]
+ },
  "flagged_oracles": [
   {
    "oracle": "O11",
