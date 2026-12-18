@@ -1059,11 +1059,11 @@
     2.0
    ],
    "mark": "first, Opus",
-   "status": "building",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 124,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 180,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -6038,6 +6038,29 @@
    },
    "session_ms": "not reported",
    "note": "Fourth role of its session. Flags B-230 and B-231 ruled. O16 a amended: it read tune rows under rows, the file keeps them under numbers; red on the head by the data, passing on the branch's d17a73ec7 (stage-1-build 3f1128fc9, README and audit line). O18 kept; test/drivers/S01/walk.mjs taken out of build/frozen-drivers.json for B3f (as at B-085) so the builder can mend its cue for his 79 lens, by what the door shows; to be read and frozen again at green. Ruling as HANDOFF.json (kind oracle ruling, valid) on stage-1-wip/B3f 374e32023, pushed by push.sh. No game run, no picture judged."
+  },
+  {
+   "run": "hb-20261218-2258-build",
+   "role": "build",
+   "step": "B3f",
+   "start": "2026-12-18T22:58+01:00",
+   "end": "2026-12-18T23:57+01:00",
+   "minutes": 59,
+   "status": "oracle flagged",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T22:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)",
+   "checkpoint": "c7f1cc100",
+   "builder_tokens": 328369,
+   "builder_ms": 3391759,
+   "builder_tokens_split": {
+    "fresh_input": 415,
+    "cache_read": 42612312,
+    "cache_write": 301891,
+    "output": 146467
+   },
+   "session_tokens": "see the session's last role",
+   "note": "Fifth role of its session; B3f slice 3, Opus builder 22:59 to 23:55. Built: the S01 walk driver mended for the 79 lens by cues alone (B-234); R2's pull by a power curve, car.pad_throttle_curve 0.6 (B-232); the yard in concrete at the Hook sheet's paving tone (B-233, B-236); the chase camera's look-ahead not run when the car's own way is blocked (B-235); the cab's free look at the hand swing's pace (B-237). Flagged O11 (B-238): the one height jump left (-0.74 m) is the yard's own Reset after backing down the north slope; asked to excuse the Reset's steps or rule the north edge walled. Results: O18 passes both seeds; A4-O2 passes both seeds; b3 lab whole and three drive-lab lists on seed 1990: only B3b's prompt-wrong-buttons; run.mjs --from passes O1, O2, O3, O5, O9, O13 (car 78, walk 79.0), O14 (0.181, 0.505, 0.783). Owed: drive-edges, the walk lab, all of seed 20261207, A4-O4, B1 O2 and O19, O16, O17. A container restart at about 23:25 stopped the keeper and cut the builder's whole drive lab and first A4 run; the keeper restarted at once, the lease held (refreshed 23:23). data/tune.json about 120 bytes under its cap. Guards: commit guard clean; the read-only guard names src/door.js (identical to stage-1-build's, the verifier's amendment) and test/drivers/S01/walk.mjs (unfrozen for B3f by the B-231 ruling) from the old merge-base 47a3110bb, the checkpoints not carrying the merge: no builder fault."
   }
  ],
  "reviews": [
@@ -6950,7 +6973,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-18T20:13+01:00",
+   "at": "2026-12-18T22:13+01:00",
    "percent": 75
   }
  },
