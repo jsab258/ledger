@@ -1,32 +1,127 @@
 {
- "kind": "failure note",
+ "kind": "slice",
  "step": "B2f",
- "attempt": 1,
- "run": "hb-20261218-0143-verify",
+ "attempt": 2,
+ "slice": 1,
+ "run": "hb-20261218-0743-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T01:58+01:00",
- "check": "2 oracles (O11, frank-under-ground in the walking run, seed 1990)",
- "seed": 1990,
- "build": "7f6ef36b8594 (stage-1-wip/B2f 0f9bfda68 merged with stage-1-build 911daa4d5, the builder's final build)",
- "game_time": "logic step 2097, drawn frame 83, about 101.5 s into the walking lab's Camera re-centre drill",
- "faults": [],
- "console_errors": [],
- "invariant": null,
- "last_screen": "the Camera re-centre drill, Frank at x 105.8, y 19.6 by the low wall in the back yard behind 6 Quay Street, banner 'Camera re-centre: Press H to re-centre, Reset [R] / pad Y' (the page's panel text reads 'Camera re-centre: : Press H ...', a doubled colon), no prompts or subtitles",
- "screenshot": "build/diag/B2f-a1-frank-under-ground.jpg",
+ "written": "2026-12-18T08:47+01:00",
+ "status": "paused",
+ "what_changed": [
+  "src/qr/world.js (B-224): setDrawnWalls and drawnWallDepth, the walls a man cannot walk through, handed over by the drawing as it draws them (each a line and half its drawn thickness, kept by the drawn ground's cells).",
+  "src/render/maptown.js yard() (B-224): each brick wall piece of a back yard it draws (both the shaped and the square yards, gates left open as drawn, a vault place's fence left out) goes into a list handed to qr/world.js beside the drawn ground; the wall's 0.22 m thickness is now one constant there (WALL_T), drawn as before.",
+  "src/player.js solidFor (B-224): on the street a step is refused when it takes his body (TOMS.bodyRadiusMetres) deeper into a drawn wall, the round 6 rule the cab and posts keep, so he can always walk out.",
+  "src/main.js clearStart (B-224): a lab start inside a drawn wall moves to the nearest clear place, as one inside a building already did.",
+  "build/DECISIONS.md B-224; test/builder/b2f-replay-trips.mjs (probe: a playtester recording replayed with the frozen playtester, every trip printed with its step, place and words)."
+ ],
+ "files_touched": [
+  "src/qr/world.js",
+  "src/render/maptown.js",
+  "src/player.js",
+  "src/main.js",
+  "build/DECISIONS.md",
+  "build/PROGRESS.md",
+  "build/HANDOFF.json",
+  "test/builder/b2f-replay-trips.mjs"
+ ],
  "failing_oracles": [
   {
-   "oracle": "O11",
-   "last_error": "replayed the slice 4 hand-off's own recording (test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json) on build 7f6ef36b8594 with the frozen playtester: frank-under-ground 4 trips, 'Frank's feet are 0.50 m under the drawn ground (yard ground)' at x 105.9, y 19.6 (the wall of 6 Quay Street), the same as the hand-off named. The picture shows him on the yard's setts beside the wall's pale cap; if the drawn ground the probe reads there is the wall's own top rather than the yard, that is a reading to flag against O11 with its source line (B2f Finish 'Frank's feet on the drawn ground'), not to mend round"
+   "oracle": "O1 to O6, O12 (driving)",
+   "last_error": "not run on build ed1c215fa54a: the verifier's whole driving run, seed 1990, was clean on 7f6ef36b8594 (before B-224, which touches Frank's walk alone); seed 20261207 never run whole; the own plays O4b, O5b, O5c, O7 not rerun since slice 2"
+  },
+  {
+   "oracle": "O8 to O11, O13 on seed 20261207",
+   "last_error": "not run on build ed1c215fa54a; seed 1990's whole walking run passes them all on it"
+  },
+  {
+   "oracle": "O9, O11 (driving halves)",
+   "last_error": "not run on build ed1c215fa54a: Frank on foot in the Driving yard (the get-outs) now meets the drawn yard walls too"
   }
  ],
- "passed_so_far": [
-  "check 1, read-only guard from the merge-base: the three guarded changes are the second account's work before slice 1 (build/HANDOFF-PC2.md; data/tune.json, three new code.top.player.recentre_* rows; test/drivers/lab-driving/drive-lib.mjs, B-216), judged acceptable as the step's own subject; commit guard clean",
-  "check 2, the driving playtester whole, seed 1990: none of O1 to O6 and O12, no cab-in-solid, frank-in-solid or frank-under-ground"
+ "open_items": {
+  "not_designed": [
+   "Vaulting a yard's low fence or wall at a vault place (1.1.8, Q19): not built; the vault places' fences are still walked through, and every other yard wall now stops him with no way over (B-224).",
+   "Opening a yard's gate: the gates are drawn shut (planks) and walked through as before; no open, shut or locked gate is designed in the walk.",
+   "Climbing onto or over a yard wall from a bin or the cab's roof: not designed.",
+   "Bailing out of a moving cab (a dive out at speed): a get-out press brakes the cab to a stand first; nothing else is designed.",
+   "Trying a locked door has no way past it yet (a knock, a key, forcing, the back way): S12's break-ins and FIT-P34's hours are later steps; a locked door only says 'Locked.'."
+  ],
+  "cannots": [
+   {
+    "what": "The yard walls cannot be made solid inside src/game/mapwalk.js (the walk's own solids) without new number literals there (the shared-edge pick, the gate gaps' tolerances), which harness/numbers.mjs refuses, and without a second owner of which yard edges are walled.",
+    "workaround_tried": "Read the walls from the drawing instead, as the cab reads the drawn ground (PC2 fix 1): the drawing hands each wall it draws to qr/world.js and the walk asks there; the numbers and determinism lints are clean. The trade (named in B-224): a page that does not draw the map's town has no yard walls."
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "the drawn yard wall's half thickness (B-224)",
+    "source": "the drawing's own 0.22 m wall (render/maptown.js, unchanged, now one constant WALL_T), halved; not new"
+   },
+   {
+    "row": "how near a wall his body may come (B-224)",
+    "source": "src/rules.js TOMS.bodyRadiusMetres (0.32 m), the walk's own body radius; not new"
+   },
+   {
+    "row": "the gate gaps in the walls (B-224)",
+    "source": "data/tune.json kit.yard.gate_m (1.6 m), as drawn; read, not copied"
+   }
+  ],
+  "proxies": [
+   "The P40 replay stands in for the walk into the wall between yards 4 and 6: its recorded presses now stop at the first yard wall, on The Quay's pavement (qs_ada_yard), so the old trip's place is not reached at all; no probe walked him from inside yard 4 into that wall to see him stopped there.",
+   "Seed 20261207 (both labs) and the driving lab on seed 1990 were not run on build ed1c215fa54a; the driving run on seed 1990 stands on the verifier's run on 7f6ef36b8594.",
+   "The first P40 replay showed one too-dark trip that the second replay of the same recording (b2f-replay-trips.mjs, the same 15-step drawing) did not; the whole run (drawing about once a game second) had none. Read as the eye's adaptation at the margin, not traced to a place."
+  ],
+  "player_moments": [
+   "The back yards behind The Quay and Quay Street are now walled as drawn: from the Quay drills the playtester could not reach the walls of Ada's, Rinaldi's or 6 Quay Street (best 8.2 to 17.1 m); a player who walked into the yards through their walls before now meets a 2 m wall with no prompt, vault or way round named, and gets in only by a gate from the ginnel.",
+   "On the pad, the playtester following the cues still could not finish Tight rooms (stuck at 'Turn left inside the room (hold A)') or Doors and prompts (stuck at the pick) in 45 s each: the cues name keys, not pad controls (B3b's words)."
+  ]
+ },
+ "owed_art": [],
+ "decision_lines": [
+  "B-224"
  ],
- "not_run": [
-  "the walking playtester whole on seed 1990 beyond the replay (O8 to O10, O13)",
-  "seed 20261207, both labs; the own plays (--own); checks 3 to 7"
- ],
- "note": "Attempt 1 fails at check 2 on the red the builder's own last hand-off named. Attempt 2 starts from this branch (brought up to date with stage-1-build in this commit's parent)."
+ "minutes": 66,
+ "faults": [],
+ "working_note": {
+  "built": [
+   "B-224 (O11): the back yards' brick walls, drawn 2 m tall on every yard edge no building stands on, now stop Frank's walk as drawn: render/maptown.js yard() hands each wall piece it draws (line, half its 0.22 m thickness; gates open, vault fences left out) to qr/world.js setDrawnWalls; player.js solidFor refuses a step deeper into one (round 6 rule); main.js clearStart keeps lab starts out of them.",
+   "Earlier in attempt 1: the Reset's camera swing (B-222, B-223), the stage-1 door lock (B-221), the cab on its tyre feet (B-217), ledges as walls (B-218), the on-foot camera over the drawn ground (B-219)."
+  ],
+  "next": [
+   "The whole walking run on seed 20261207 (run.mjs dist --seed 20261207 --only O8,O10,O13, then O9 and O11's walking kinds from its faults.json; about 27 minutes with the own plays).",
+   "The whole driving run on seed 1990, then 20261207 (--only O1,O2,O3,O4,O5,O6,O12, with O9 and O11's driving kinds from faults.json), one at a time; the own plays O4b, O5b, O5c, O7 by --own.",
+   "Watch at the gates: a yard gate on the hill may be a 0.27 to 0.44 m step up from the ginnel's land (estimate from the levels, not measured); the feet's 2.5 m/s climb (render/sync.js) would leave him over 0.15 m under for a drawn frame. If O11 trips there, keep the drawn feet within a kerb's height (map.json kerb_upstand_m) of the drawn ground while climbing.",
+   "B1 O3 (Reset by key and pad) and A4 O2/O4 if not passed in this slice (see tests_ran); then the full set, and if all pass on both seeds, ready to verify."
+  ],
+  "files": [
+   "src/qr/world.js: drawnGroundAt (the drawn ground) and, since B-224, setDrawnWalls/drawnWallDepth (the drawn yard walls)",
+   "src/render/maptown.js: yard() draws the back yards' ground, walls (wallLines, B-224) and gates; the end of buildMapTown hands both over",
+   "src/player.js: solidFor (the walk's solids, the drawn walls by the deeper-in rule); stepCamera (B-222)",
+   "src/render/sync.js: streetFootY and Frank's drawn feet, climbing at most 2.5 m/s (a step over about 0.28 m climbed in view trips O11)",
+   "src/main.js: clearStart, placeLabStart, resetLabDrill (B-222, B-223, B-224)",
+   "src/game/mapwalk.js: blocked (buildings, things, the sea), cameraBlocked, the stage-1 door lock (B-221)",
+   "test/builder/b2f-replay-trips.mjs: replays a recording with the frozen playtester and prints every trip (REC DIST --src . --pics DIR --shoot kinds)",
+   "test/builder/b2f-replays/: P34 (camera-jump, mended) and P40 (frank-under-ground, mended by B-224) recordings",
+   "test/builder/b2f-resetcam.mjs, b2f-locked.mjs, b2f-rooms.mjs, b2f-hall.mjs, b2f-ledge.mjs, b2f-footbank.mjs, b2f-bank.mjs: earlier slices' probes"
+  ],
+  "tests_ran": [
+   {
+    "test": "pt/playtest.mjs --replay test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json, build ed1c215fa54a (B-224)",
+    "result": "no frank-under-ground (4 trips, 0.50 m, on 7f6ef36b8594); he is stopped by qs_ada_yard's wall on The Quay and ends at x 108, y 7.2; 1 too-dark, 213 prompt-wrong-buttons (B3b)"
+   },
+   {
+    "test": "test/builder/b2f-replay-trips.mjs on the same recording and build (every trip printed)",
+    "result": "no trip but prompt-wrong-buttons: the first replay's one too-dark did not come again"
+   },
+   {
+    "test": "test/oracles/B2f/run.mjs dist --seed 1990 --only O8,O10,O13, whole, build ed1c215fa54a",
+    "result": "O8, O8b (worst rooms 19.0%/67.3, doors 39.8%/65.4), O10, O13 PASS; faults.json: prompt-wrong-buttons 1605 and drill-not-done 2 (pad cues) only, so O9 and O11 walking halves clean"
+   },
+   {
+    "test": "harness/determinism_lint.mjs and harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules",
+    "result": "0 in 122 simulation files; 0 numbers over the record in 118 files"
+   }
+  ]
+ },
+ "next_action": "Run the whole walking run on seed 20261207, then the whole driving run on seed 1990 and on 20261207 with the own plays (O1 to O7, O12, both halves of O9 and O11), on build ed1c215fa54a or later; mend what trips (watch the yard gates for O11); then B1 O3 and A4 O2/O4, and if the full set passes on both seeds, ready to verify."
 }
