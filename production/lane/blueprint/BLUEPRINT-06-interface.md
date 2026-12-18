@@ -325,7 +325,7 @@ Things to read: the paper, Agar's solicitor's letters, the VAT letter, notes, po
 
 ### 6.10 Letters and papers in hand
 
-- How it works: The local paper comes out twice a week and carries what Alison Sedman knows and chose to write; a story about Frank is only as sure as what she was told. Letters (the solicitor's from Agar's side, the VAT letter in Act III, notes left at the office) open on screen as a page and go into the Ledger; no real people, events or brands are in print, and every printed line traces to what Alison saw or was told.
+- How it works: The local paper comes out twice a week and carries what its reporters hold and chose to write (2.4.5): Alison Sedman is its reporter (canon), and if she is gone her role passes to its fallback, a Pilot staff reporter (G22, two deep; WI-P02) (generalised 18 Dec, special-case sweep SC36); a story about Frank is only as sure as what its reporter was told. Letters (the solicitor's from Agar's side, the VAT letter in Act III, notes left at the office) open on screen as a page and go into the Ledger; no real people, events or brands are in print, and every printed line traces to what its reporter saw or was told.
 - Standard: Nothing Frank could not know on screen (ER-SCREEN-01) Test: S: each letter opens and goes in the Ledger
 - Source: DESIGN §17 (DECIDED by the design proof, for him to overturn). Designed in: ADDENDUM §A19 ER-PAPER-01; DESCRIPTION-2 §5; DESIGN §17 ER-SCREEN-01
 - Status: decided. Coverage row: 6.10.

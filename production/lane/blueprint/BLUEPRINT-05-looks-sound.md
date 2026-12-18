@@ -164,7 +164,7 @@ Buildings and ground.
 
 ### 5.3.4 Shop glass and windows
 
-- How it works: Windows have white frames with some surrounds painted (his ruling of 24 Nov, R6), sash bars and sky in the glass; shop glass shows the street (real glass, ruling 4 Oct, for Mickey's front room). A window is a watcher only when a figure shows at it, head and shoulders at the glass; the pawnbroker's window is lit at night; a broken window shows scattered glass and an empty frame, which stays until mended.
+- How it works: Windows have white frames with some surrounds painted (his ruling of 24 Nov, R6), sash bars and sky in the glass; shop glass shows the street (real glass, ruling 4 Oct, for Mickey's front room). A window shows a watcher only when a figure shows at it, head and shoulders at the glass (one sitting in a dark room sees out unseen and shows nothing: a kept dark window, learned once, 1.4.1); the pawnbroker's window is lit at night; a broken window shows scattered glass and an empty frame, which stays until mended.
 - Standard: Ruling 3 Oct (windows); ruling 4 Oct (real glass); ruling 24 Nov (white frames, some surrounds painted) Test: the gate
 - Source: his ruling of 24 Nov (RULINGS on wip, his decisions page); RULINGS 3, 4 Oct (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 3 Oct, 4 Oct, 1 Oct; DESIGN §6 ER-NIGHT-02; ONE-SHOT-PROMPT S12; PARTS-TREE 5.3.4
 - Status: outside (Unreal work; his rulings bind it, as noted above). Coverage row: 5.3.4. Conflicts settled: C-304.
