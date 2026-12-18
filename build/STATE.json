@@ -1059,7 +1059,7 @@
     2.0
    ],
    "mark": "first, Opus",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -5983,6 +5983,24 @@
     "output": 10577
    },
    "note": "First slice of B3f, Opus builder 20:45 to 21:48. Ready-made start matched; preflight OK. Merged origin/pc2/fix-b3 (B-225: B2f's locks kept; data/tune.json and src/door.js kept stage-1-build's side, the hook refusing them as read-only through harness/tests/door_tick_test.mjs's imports); Mickey's stair locked while the flat is undrawn (B-227); door camera over the shoulder with his back to a front (B-228). Oracle flagged (B-226): O12 (M10 rows), O13, O14, O15 and O16 a need data/tune.json or src/door.js, both read-only to the builder; the builder recommends freeing them for B3f. O17, O18, O19, O16 b and c pass on both seeds. B-227 brought two walk-lab faults (O8 the Doors drill cue against 'The stair: locked', O4 the stair hall too dark), owed to the next slice. The keeper's refresh failed at 21:09 on GitHub 502 and 503 errors and it stopped every test run then (the drive lab among them); keeper restarted at once, the lease held. Guards clean (read-only and commit) on the pushed branch."
+  },
+  {
+   "run": "hb-20261218-2150-verify",
+   "role": "verify",
+   "step": "B3f",
+   "start": "2026-12-18T21:50+01:00",
+   "end": "2026-12-18T21:54+01:00",
+   "minutes": 4,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 74,
+    "cache_read": 4840622,
+    "cache_write": 56384,
+    "output": 17568
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the build role's before it",
+   "session_ms": "not reported",
+   "note": "Second role of its session (after B3f's first build slice). Oracle flag B-226 ruled: O12 (W8, M10_hfov0, M10_behind_m), O13, O14, O15 and O16 a kept; the impossibility was the read-only guard, not the oracles. Harness amended on stage-1-build b49f1e9f5 with an audit line: a data/ JSON file reached only through a src/ import leaves the closure (data/tune.json had been guarded by accident since 14 Dec through door_tick_test's import of src/door.js), selftest 15 of 15; src/door.js takes a pad press's value (round 2's change, taken whole) and the door contract's pressArgs take value, door_tick_test and door_check selftest pass. Ruling as build/HANDOFF.json (kind oracle ruling, valid) on stage-1-wip/B3f d60d2fea6, keeping the builder's working note and lists. That push went by git push, not push.sh, by this session's slip; the commit had passed commit_guard.sh. No oracle run, no picture judged. Ready-made start not needed (nothing played)."
   }
  ],
  "reviews": [
