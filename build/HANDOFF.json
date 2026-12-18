@@ -2,40 +2,29 @@
  "kind": "slice",
  "step": "B2f",
  "attempt": 2,
- "slice": 1,
- "run": "hb-20261218-0743-build",
+ "slice": 2,
+ "run": "hb-20261218-0850-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T08:49+01:00",
+ "written": "2026-12-18T09:24+01:00",
  "status": "paused",
  "what_changed": [
-  "src/qr/world.js (B-224): setDrawnWalls and drawnWallDepth, the walls a man cannot walk through, handed over by the drawing as it draws them (each a line and half its drawn thickness, kept by the drawn ground's cells).",
-  "src/render/maptown.js yard() (B-224): each brick wall piece of a back yard it draws (both the shaped and the square yards, gates left open as drawn, a vault place's fence left out) goes into a list handed to qr/world.js beside the drawn ground; the wall's 0.22 m thickness is now one constant there (WALL_T), drawn as before.",
-  "src/player.js solidFor (B-224): on the street a step is refused when it takes his body (TOMS.bodyRadiusMetres) deeper into a drawn wall, the round 6 rule the cab and posts keep, so he can always walk out.",
-  "src/main.js clearStart (B-224): a lab start inside a drawn wall moves to the nearest clear place, as one inside a building already did.",
-  "build/DECISIONS.md B-224; test/builder/b2f-replay-trips.mjs (probe: a playtester recording replayed with the frozen playtester, every trip printed with its step, place and words)."
+  "No game code changed in this slice: the branch rebuilt gives the same build, ed1c215fa54a (B-224), which every run here used.",
+  "test/builder/b2f-faults.mjs (new probe): reads a frozen-playtester run's faults.json by the B2f oracles' own fault kinds, for the halves a run made with --only leaves out (O9 and O11 per lab, O4 and O5's playtester halves).",
+  "build/PROGRESS.md: the slice's results, one line each."
  ],
  "files_touched": [
-  "src/qr/world.js",
-  "src/render/maptown.js",
-  "src/player.js",
-  "src/main.js",
-  "build/DECISIONS.md",
+  "test/builder/b2f-faults.mjs",
   "build/PROGRESS.md",
-  "build/HANDOFF.json",
-  "test/builder/b2f-replay-trips.mjs"
+  "build/HANDOFF.json"
  ],
  "failing_oracles": [
   {
-   "oracle": "O1 to O6, O12 (driving)",
-   "last_error": "not run on build ed1c215fa54a: the verifier's whole driving run, seed 1990, was clean on 7f6ef36b8594 (before B-224, which touches Frank's walk alone); seed 20261207 never run whole; the own plays O4b, O5b, O5c, O7 not rerun since slice 2"
+   "oracle": "O1 to O7, O12 and the driving halves of O9 and O11, seed 20261207",
+   "last_error": "running at this interim hand-off (started 09:20 on build ed1c215fa54a); never run whole on the branch before"
   },
   {
-   "oracle": "O8 to O11, O13 on seed 20261207",
-   "last_error": "not run on build ed1c215fa54a; seed 1990's whole walking run passes them all on it"
-  },
-  {
-   "oracle": "O9, O11 (driving halves)",
-   "last_error": "not run on build ed1c215fa54a: Frank on foot in the Driving yard (the get-outs) now meets the drawn yard walls too"
+   "oracle": "O1 to O7, O12 and the driving halves of O9 and O11, seed 1990",
+   "last_error": "not run on build ed1c215fa54a: the verifier's whole driving run on seed 1990 was clean on 7f6ef36b8594, before B-224 (which changed Frank's walk only)"
   }
  ],
  "open_items": {
@@ -77,55 +66,32 @@
   ]
  },
  "owed_art": [],
- "decision_lines": [
-  "B-224"
- ],
- "minutes": 68,
+ "decision_lines": [],
+ "minutes": 34,
  "faults": [],
+ "next_action": "Read the driving run on seed 20261207 (/tmp/ledger-oracles-B2f/drive-20261207.log if it is still there, else rerun it); run the whole driving run on seed 1990 (--only O1,O2,O3,O4,O5,O6,O7,O12, then O9 and O11's driving halves by test/builder/b2f-faults.mjs); mend what trips; then B1 O3 and A4 O4; ready to verify if all pass on both seeds.",
  "working_note": {
   "built": [
-   "B-224 (O11): the back yards' brick walls, drawn 2 m tall on every yard edge no building stands on, now stop Frank's walk as drawn: render/maptown.js yard() hands each wall piece it draws (line, half its 0.22 m thickness; gates open, vault fences left out) to qr/world.js setDrawnWalls; player.js solidFor refuses a step deeper into one (round 6 rule); main.js clearStart keeps lab starts out of them.",
-   "Earlier in attempt 1: the Reset's camera swing (B-222, B-223), the stage-1 door lock (B-221), the cab on its tyre feet (B-217), ledges as walls (B-218), the on-foot camera over the drawn ground (B-219)."
+   "Nothing new in the game this slice: build ed1c215fa54a (B-224, the back yards' walls solid to the walk) is still the branch's build.",
+   "test/builder/b2f-faults.mjs reads any run's faults.json by the oracles' kinds: node test/builder/b2f-faults.mjs DIR/faults.json walk|drive."
   ],
   "next": [
-   "The whole walking run on seed 20261207 (run.mjs dist --seed 20261207 --only O8,O10,O13, then O9 and O11's walking kinds from its faults.json; about 27 minutes with the own plays).",
-   "The whole driving run on seed 1990, then 20261207 (--only O1,O2,O3,O4,O5,O6,O12, with O9 and O11's driving kinds from faults.json), one at a time; the own plays O4b, O5b, O5c, O7 by --own.",
-   "Watch at the gates: a yard gate on the hill may be a 0.27 to 0.44 m step up from the ginnel's land (estimate from the levels, not measured); the feet's 2.5 m/s climb (render/sync.js) would leave him over 0.15 m under for a drawn frame. If O11 trips there, keep the drawn feet within a kerb's height (map.json kerb_upstand_m) of the drawn ground while climbing.",
-   "B1 O3 (Reset by key and pad) and A4 O4 (camera over S01's walk; A4 O2 passed on ed1c215fa54a); then the full set, and if all pass on both seeds, ready to verify."
+   "The driving run on seed 20261207 was running at this interim hand-off; see the final hand-off."
   ],
   "files": [
-   "src/qr/world.js: drawnGroundAt (the drawn ground) and, since B-224, setDrawnWalls/drawnWallDepth (the drawn yard walls)",
-   "src/render/maptown.js: yard() draws the back yards' ground, walls (wallLines, B-224) and gates; the end of buildMapTown hands both over",
-   "src/player.js: solidFor (the walk's solids, the drawn walls by the deeper-in rule); stepCamera (B-222)",
-   "src/render/sync.js: streetFootY and Frank's drawn feet, climbing at most 2.5 m/s (a step over about 0.28 m climbed in view trips O11)",
-   "src/main.js: clearStart, placeLabStart, resetLabDrill (B-222, B-223, B-224)",
-   "src/game/mapwalk.js: blocked (buildings, things, the sea), cameraBlocked, the stage-1 door lock (B-221)",
-   "test/builder/b2f-replay-trips.mjs: replays a recording with the frozen playtester and prints every trip (REC DIST --src . --pics DIR --shoot kinds)",
-   "test/builder/b2f-replays/: P34 (camera-jump, mended) and P40 (frank-under-ground, mended by B-224) recordings",
-   "test/builder/b2f-resetcam.mjs, b2f-locked.mjs, b2f-rooms.mjs, b2f-hall.mjs, b2f-ledge.mjs, b2f-footbank.mjs, b2f-bank.mjs: earlier slices' probes"
+   "test/builder/b2f-faults.mjs: the oracles' fault kinds applied to one faults.json (O9, O11 and the --only halves)",
+   "src/render/sync.js: Frank's drawn feet climb at most 2.5 m/s (the yard-gate watch item if O11 ever trips at a gate)",
+   "src/qr/world.js, src/render/maptown.js, src/player.js, src/main.js: B-224 (the drawn yard walls), unchanged this slice"
   ],
   "tests_ran": [
    {
-    "test": "pt/playtest.mjs --replay test/builder/b2f-replays/walk-1990-P40-frank-under-ground.json, build ed1c215fa54a (B-224)",
-    "result": "no frank-under-ground (4 trips, 0.50 m, on 7f6ef36b8594); he is stopped by qs_ada_yard's wall on The Quay and ends at x 108, y 7.2; 1 too-dark, 213 prompt-wrong-buttons (B3b)"
+    "test": "test/oracles/B2f/run.mjs dist --seed 20261207 --only O8,O10,O13, whole, build ed1c215fa54a (08:52 to 09:20)",
+    "result": "O8, O8b (worst rooms 19.0%/67.3, doors 39.9%/65.2), O10, O13 PASS; exit 0"
    },
    {
-    "test": "test/builder/b2f-replay-trips.mjs on the same recording and build (every trip printed)",
-    "result": "no trip but prompt-wrong-buttons: the first replay's one too-dark did not come again"
-   },
-   {
-    "test": "test/oracles/B2f/run.mjs dist --seed 1990 --only O8,O10,O13, whole, build ed1c215fa54a",
-    "result": "O8, O8b (worst rooms 19.0%/67.3, doors 39.8%/65.4), O10, O13 PASS; faults.json: prompt-wrong-buttons 1605 and drill-not-done 2 (pad cues) only, so O9 and O11 walking halves clean"
-   },
-   {
-    "test": "harness/determinism_lint.mjs and harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules",
-    "result": "0 in 122 simulation files; 0 numbers over the record in 118 files"
-   },
-   {
-    "test": "test/oracles/A4/run.mjs dist --only O2,O4, build ed1c215fa54a (regression for B-224: S01's walk from the ferry)",
-    "result": "A4 O2 PASS (8,310 steps, at Mickey's door 2.17 m with 'Go into Mickey's', no wall entered, fastest 10 steps 0.267 m); O4 no verdict yet when the slice wrapped up (stopped by its own process id)"
+    "test": "test/builder/b2f-faults.mjs on that run's faults.json (walk)",
+    "result": "O9 and O11 walking halves clean; other kinds only prompt-wrong-buttons 1599 (B3b) and drill-not-done 2 (pad cues)"
    }
   ]
- },
- "next_action": "Run the whole walking run on seed 20261207, then the whole driving run on seed 1990 and on 20261207 with the own plays (O1 to O7, O12, both halves of O9 and O11), on build ed1c215fa54a or later; mend what trips (watch the yard gates for O11); then B1 O3 and A4 O4, and if the full set passes on both seeds, ready to verify."
+ }
 }
