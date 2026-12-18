@@ -20,7 +20,7 @@ import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
 import LAB_TEXT from '../../data/labs.json' with { type: 'text' };
 import { num } from '../game/data.js';
-import { yardBarriers } from '../game/mapwalk.js';
+import { yardBarriers, roomBuilt } from '../game/mapwalk.js';
 import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
@@ -954,7 +954,7 @@ export function buildMapTown(scene, offset, renderer) {
     for (const [c, list] of by) put(g, list, c === 'boards' ? M.boards : c[0] === '#' ? plain(c) : texMat('face ' + c, () => faceTex(c)), 'things ' + c);
   }
   function interior(g, p, Lv, F) {
-    const rooms = ROOMS.rooms.filter((q) => q.plot === p.id && q.floor === 0 && Array.isArray(q.outline));
+    const rooms = ROOMS.rooms.filter((q) => q.plot === p.id && roomBuilt(q.id)); // B-227: the walk locks the ways into any other room
     if (!rooms.length) return;
     const { x0, x1, y0, y1 } = p.bb, t = F.wallT, along = Math.abs(F.n[0]) > 0.5;
     const ceil = Math.max(...rooms.map((q) => q.height_m || 0));

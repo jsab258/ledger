@@ -34,6 +34,9 @@ import {
   doorLocked,
   lockedPrompt,
   LOCKED_SAID,
+  roomBuilt,
+  lockedWayPrompt,
+  triedLocked,
   roomExists,
   roomOutline,
   roomName,
@@ -495,6 +498,7 @@ export function leaveMapRoom() {
 }
 // 6.1.1 (B1, Doors and prompts): an inner door or stair connects the map's rooms, at its connection point.
 export function crossRoom(c, fromId) {
+  if (!roomBuilt(c.to)) return false; // B-227: never into a room the town does not draw
   const t = G.tom,
     to = c.to;
   if (!roomExists(to) || !roomExists(fromId)) return false;
@@ -668,11 +672,23 @@ export function buildPrompts() {
     for (const c of (rm && rm.connections) || []) {
       if (c.locked || !roomExists(c.to)) continue;
       if (hyp(t.x, t.z, c.x, c.y) < TOMS.doorWithinMetres)
-        out.push({
-          k: 'E',
-          t: (c.kind === 'stair' ? 'Up the stair to ' : 'Through the door to ') + roomName(c.to),
-          run: () => crossRoom(c, t.space),
-        });
+        out.push(
+          roomBuilt(c.to)
+            ? {
+                k: 'E',
+                t: (c.kind === 'stair' ? 'Up the stair to ' : 'Through the door to ') + roomName(c.to),
+                run: () => crossRoom(c, t.space),
+              }
+            : // B-227: a way into a room the town does not draw (the flat above Mickey's) is locked, as B-221's doors are
+              {
+                k: 'E',
+                t: lockedWayPrompt(c.kind === 'stair' ? 'The stair' : roomName(c.to)),
+                run: () => {
+                  triedLocked(c.to);
+                  sub(LOCKED_SAID, '', 'over');
+                },
+              },
+        );
     }
   } else {
     const r = ROOMS[t.space];
@@ -1289,12 +1305,33 @@ export function stepCamera(dt) {
   // makes for the clear place over him (below) and eases there, instead of easing into the wall and being thrown
   // out of it every few steps (the tester: 2.4 m camera jumps outside Laverack's and Regent House)
   if (!room && !mapRoom && !t.inCar && cameraBlocked(px, pz, 0)) {
-    const ups = [
-      [tx - fx * cp * N_TX, tz - fz * cp * N_TZ, ty + N_TY_2P6],
-      [tx - fx * N_FX, tz - fz * N_FZ, ty + N_TY_3P4],
-    ];
-    const clearUp = ups.find(([x, z]) => !cameraBlocked(x, z, 0)) || ups[1];
-    [px, pz, py] = clearUp;
+    // B3f (B-228; its Finish: "the camera with his back to a building at its door not looking down onto the road"):
+    // with his back to a front the camera first comes in over a shoulder, at the height it looks from, as far behind
+    // him as is clear (at the nearest, beside him), and looks past him along his way; only when neither shoulder is
+    // clear does it make for the clear place over him, which looked down onto the road (53 degrees at Mickey's door)
+    let wall = null;
+    for (const sd of cam.side === -1 ? [-1, 1] : [1, -1]) {
+      for (let s = d; s >= 0 && !wall; s -= N_S_0P35) {
+        const wx = tx - fx * cp * s + fz * sd * FEELT.roomSqueezeSideMetres,
+          wz = tz - fz * cp * s - fx * sd * FEELT.roomSqueezeSideMetres;
+        if (!cameraBlocked(wx, wz, 0)) wall = [wx, wz, sd];
+      }
+      if (wall) break;
+    }
+    if (wall) {
+      [px, pz, cam.side] = wall;
+      py = Math.min(py, ty + FEELT.shoulderAboveLookMetres);
+      squeeze *= FEELT.shoulderKeepsOfRiseShare;
+      ax = fx * FEELT.roomSqueezeAheadMetres;
+      az = fz * FEELT.roomSqueezeAheadMetres;
+    } else {
+      const ups = [
+        [tx - fx * cp * N_TX, tz - fz * cp * N_TZ, ty + N_TY_2P6],
+        [tx - fx * N_FX, tz - fz * N_FZ, ty + N_TY_3P4],
+      ];
+      const clearUp = ups.find(([x, z]) => !cameraBlocked(x, z, 0)) || ups[1];
+      [px, pz, py] = clearUp;
+    }
   }
   const k = cam.snap ? 1 : 1 - Math.exp(-dt * N_EXP_ARG_0);
   cam.snap = false;

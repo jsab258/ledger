@@ -4,6 +4,7 @@
 import LAB_TEXT from '../data/labs.json' with { type: 'text' };
 import MAP_TEXT from '../data/map.json' with { type: 'text' };
 import { esc, angDiff } from './util.js';
+import { lastTriedLocked, triedLocked } from './game/mapwalk.js';
 
 export const LAB = JSON.parse(LAB_TEXT);
 const MAP = JSON.parse(MAP_TEXT);
@@ -109,6 +110,7 @@ export const labBarHTML = (drill, text, done, reset = LAB.reset) =>
 
 // ---------- a drill run and its goals ----------
 export function newLabRun(drill) {
+  triedLocked(null);
   return { drill, wetZones: drill.wet_zones || [], goals: (drill.goals || []).map((g) => ({ ...g, t: 0 })), goalIndex: 0, done: false, prevAng: drill.start.ang, runs: 0 };
 }
 // One logic step for the running drill. wetness comes from G.weather.wet.
@@ -137,8 +139,11 @@ export function labStep(run, t, cam, dt, wetness) {
     }
   } else if (g.kind === 'camera_away') ok = Math.abs(angDiff(cam.yaw, t.ang)) > g.radians;
   else if (g.kind === 'recentred') ok = Math.abs(angDiff(cam.yaw, t.ang)) <= g.radians;
+  // B-227: the way into a room the town does not draw was tried and answered locked
+  else if (g.kind === 'tried_locked') ok = lastTriedLocked() === g.room;
   run.prevAng = t.ang;
   if (ok) {
+    triedLocked(null);
     run.goalIndex++;
     if (run.goalIndex >= run.goals.length) run.done = true;
   }

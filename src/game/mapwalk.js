@@ -208,6 +208,24 @@ for (const [id, e] of doorRoom) {
 }
 export const doorLocked = (id) => lockedDoor.has(id);
 export const lockedPrompt = (id) => lockedDoor.get(id) || null;
+// B3f (B-227; its Finish: "Mickey's stair not leading into an unbuilt dark flat (locked like B2f's doors)"): the town
+// draws the ground-floor rooms of the plots kit.interiors lists and no other room (render/maptown.js interior() asks
+// here). An inner door or a stair into any other room leads into nothing drawn, so it is locked as B-221's street doors
+// are: its prompt names it locked, pressing says so, and it never takes him through. A room drawn later opens by itself.
+export const roomBuilt = (id) => {
+  const r = ROOM.get(id);
+  return !!r && BUILT_INSIDE.has(r.plot) && r.floor === 0 && Array.isArray(r.outline);
+};
+export function lockedWayPrompt(name) {
+  const said = LOCKED_TPL.text.replace('{name}', name);
+  return said.charAt(0).toUpperCase() + said.slice(1);
+}
+// the last locked way he tried (the room it would have led into), for the walking lab's tried_locked goal; never saved
+let lockedTried = null;
+export function triedLocked(id) {
+  lockedTried = id;
+}
+export const lastTriedLocked = () => lockedTried;
 export function doorRoomOf(id) {
   const e = doorRoom.get(id);
   return e ? { room: e.room, x: doorById.get(id).x + e.nx * K('door.inside_m'), y: doorById.get(id).y + e.ny * K('door.inside_m') } : null;

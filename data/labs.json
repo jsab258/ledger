@@ -413,10 +413,10 @@
      "src": "6.11.2 Doors and prompts: a door, a stair and a person in reach together; 6.1.1 one prompt, a person offered before a door; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value"
     },
     {
-     "kind": "in_room",
+     "kind": "tried_locked",
      "room": "flat_kitchen",
-     "cue": "In the stair hall the door and the stair are in reach together: Tab (pad LB) opens the pick: choose the stair to the flat",
-     "src": "6.11.2 Doors and prompts; 6.1.1; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value"
+     "cue": "In the stair hall the door and the stair are in reach together: Tab (pad LB) opens the pick: choose the stair to the flat, locked for now",
+     "src": "6.11.2 Doors and prompts; 6.1.1; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value. B3f (B-227): the flat above is not drawn, so the stair is locked like B2f's doors and the goal is trying it (was: into flat_kitchen)"
     }
    ],
    "done": "complete",
