@@ -1,7 +1,12 @@
 // B3 shared plumbing for the six driving-yard drivers (6.11.3; 1.2.3; verb:getin). Drivers speak only through the
 // door, navigate by cues, press only mapped keys, and tick by { steps } (never by a frames call).
 const ORDER = ['corners', 'handbrake', 'wetdry', 'chase', 'farestop', 'quayedge'];
-export const RESET = { key: 'KeyR', pad: 'PadX' };
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+// the yard's Reset as the game's data names it (data/labs.json drive_yard.reset; PC2 fix 5 moved it to RB and F4)
+const YARD = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'labs.json'), 'utf8')).drive_yard;
+export const RESET = { key: YARD.reset.key, pad: YARD.reset.pad };
 const rest = (ms = 25) => new Promise((r) => setTimeout(r, ms));
 const tap = (door, control) => door.press({ device: 'keyboard', control, action: 'tap' });
 

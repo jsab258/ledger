@@ -11,7 +11,7 @@ import { LAB_SOLIDS, LAB_POSTS } from '../game/mapwalk.js';
 import { Vehicle } from './vehicle.js';
 import { defaultParams } from './params.js';
 import { boxBox, boxCircle, resolve, M, HIT, CarProxy } from './collide.js';
-import { weatherNow, env } from './world.js';
+import { weatherNow, env, setGroundReach, ledgeHits } from './world.js';
 import { clamp, approach, MPH } from './util.js';
 import LABS from '../../data/labs.json' with { type: 'json' };
 import SOUNDS from '../../data/sounds.json' with { type: 'json' };
@@ -57,6 +57,7 @@ const REST = { wall: 0.14, post: 0.08, car: 0.12 },
   FRIC = { wall: 0.42, post: 0.45, car: 0.45 };
 const SOLID = BLD.concat(WALLS).map((b) => ({ cx: (b.x0 + b.x1) / 2, cz: (b.z0 + b.z1) / 2, hx: (b.x1 - b.x0) / 2, hz: (b.z1 - b.z0) / 2, x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1 }));
 const sbox = { x: 0, z: 0, ux: 1, uz: 0, hu: 0, vx: 0, vz: 1, hv: 0 };
+const LEDGES = Array.from({ length: 12 }, () => ({ nx: 0, nz: 0, px: 0, pz: 0, depth: 0 }));
 
 export const CAB = {
   veh: new Vehicle(P),
@@ -79,8 +80,13 @@ const move = (dx, dz) => {
 };
 
 // Put the study's car where the game's car stands (getting in, a load, a car put down somewhere by the game).
-export function seat(c) {
+// PC2 (17 Dec): a car moved a little (worked clear, or put back a step) is put down on the ground found from where
+// it stood, a step above it at most, as a character put back on the ground is (a cab worked clear beside a raised
+// edge was set on top of it, 1.8 m up, and fell); getting in, a Reset or a load take the drawn ground there
+const SEAT_REACH_M = 0.6, _o = [0, 0, 0];
+export function seat(c, near = false) {
   const v = CAB.veh;
+  setGroundReach(near && CAB.live ? v.origin(_o)[1] + SEAT_REACH_M : Infinity);
   v.hardReset(c.x, c.z, c.ang);
   v.auto = true;
   v.assists = 1;
@@ -146,7 +152,9 @@ function collide(dt, traffic) {
   const px = CAB.proxy,
     cap = CAB.veh.d.m * Math.max(40 * 9.81, (CAB.crushV * CAB.crushV) / 0.9) * dt;
   let b = px.sync();
-  px.yc = 0.46;
+  // B2f (B-218): the contact height is the bumper's over the ground the car stands on (it was 0.46 m over the
+  // street's level 0, under the car's centre by its height on the yard's bank, so a knock there tipped it, not stopped it)
+  px.yc = px.o[1] + 0.46;
   const reb = (k) => (CAB.crushV > 2 ? REST[k] * CAB.crushV : 0);
   // B2: in the Driving yard the cab drives in map.json's frame, against the map's own plots, water edge and things
   const lab = !!(G.lab && G.lab.drive);
@@ -160,6 +168,24 @@ function collide(dt, traffic) {
     resolve(px, null, REST.wall, FRIC.wall, move, null, cap, 0.012, reb('wall'));
     note('wall');
     b = px.sync();
+  }
+  // B2f (B-218): a drawn ledge of the ground taller than a tyre's radius (raised setts, a terrace's step) stops the
+  // car as a wall does: each touch round its box (qr/world.js ledgeHits), by the tyres' own radius, wherever the
+  // ground is drawn
+  if (lab) {
+    const nl = ledgeHits(CAB.veh, b, LEDGES);
+    for (let i = 0; i < nl; i++) {
+      const H = LEDGES[i];
+      M.n = 1;
+      M.nx = H.nx;
+      M.nz = H.nz;
+      M.px[0] = H.px;
+      M.pz[0] = H.pz;
+      M.depth[0] = H.depth;
+      resolve(px, null, REST.wall, FRIC.wall, move, null, cap, 0.012, reb('wall'));
+      note('wall');
+    }
+    if (nl) b = px.sync();
   }
   for (const l of lab ? LAB_POSTS : POSTS) {
     if (Math.abs(l.x - b.x) > 3 || Math.abs(l.z - b.z) > 3) continue;
@@ -229,6 +255,7 @@ export function stepCab(dt, inp, power, traffic) {
     k.brk = analogPedals ? brk : approach(k.brk, brk, STEP * (brk > k.brk ? P.keyBrakeIn : P.keyBrakeOut));
     k.hb = approach(k.hb, inp.hb ? 1 : 0, STEP * 9);
     drive({ steer: stick ? clamp(-hand * (inp.x || 0), -1, 1) : k.steer, analog: stick, throttle: k.thr, brake: k.brk, handbrake: k.hb }, STEP);
+    setGroundReach(v.pos[1] + 0.3); // PC2 fix 1: the drawn ground under the car, never a face above its sills
     v.step(STEP);
     CAB.touch += STEP;
     if (!CAB.touching) CAB.crushV *= 0.85;

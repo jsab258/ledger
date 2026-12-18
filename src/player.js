@@ -31,6 +31,9 @@ import {
   doorById,
   doorRoomOf,
   doorOfRoom,
+  doorLocked,
+  lockedPrompt,
+  LOCKED_SAID,
   roomExists,
   roomOutline,
   roomName,
@@ -41,6 +44,7 @@ import {
   ROOM,
 } from './game/mapwalk.js';
 import { standInRoom, unstandRoom } from './game/mapstand.js';
+import { drawnGroundAt, drawnWallDepth } from './qr/world.js';
 const WALK_MPS = num('feel.walk_mps');
 const SLOW_WALK_MPS = num('feel.slow_walk_mps');
 const RUN_MPS = num('feel.run_mps');
@@ -79,6 +83,7 @@ const N_DX_60 = num('code.top.player.dx_60');
 const N_DY_50 = num('code.top.player.dy_50');
 const N_DY_60 = num('code.top.player.dy_60');
 const N_EXP_ARG_0 = num('code.top.player.exp_arg_0');
+const N_RECENTRE_PER_SECOND = num('code.top.player.recentre_per_second'), N_RECENTRE_DONE = num('code.top.player.recentre_done_radians'), N_RECENTRE_MOST = num('code.top.player.recentre_most_radians_per_second');
 const N_FX = num('code.top.player.fx');
 const N_FZ = num('code.top.player.fz');
 const N_HEAVY_WHEN_HELD_REAL_MILLISECONDS = num('code.top.player.heavy_when_held_real_milliseconds');
@@ -279,6 +284,7 @@ export function initPlayer(cv, cameraObj) {
   addEventListener('mousemove', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
     if (locked || mbtn >= 0) {
+      cam.recentre = false;
       cam.yaw += e.movementX * N_MOVEMENT_X * G.settings.sens; // A4: map frame, yaw grows to the right
       cam.pitch = clamp(
         cam.pitch + e.movementY * N_MOVEMENT_Y * G.settings.sens * (G.settings.invertY ? -1 : 1),
@@ -313,10 +319,11 @@ export function onKey(code) {
   if (code === 'Tab' && !G.paused && !ui.modal && openPick()) return;
   if (ui.hooks.labKey && ui.hooks.labKey(code)) return;
   if (code === 'KeyH') {
-    cam.yaw = G.tom.ang;
+    // PC2 fix 10: the re-centre swings the camera round behind him (stepCamera), never a cut: a cut moved the camera
+    // metres in one step
+    cam.recentre = true;
     cam.idle = 0;
     cam.yawV = 0;
-    snapCam();
     return;
   }
   if (code === 'Escape' || code === 'KeyP') {
@@ -380,6 +387,13 @@ let carMove = null; // { kind: 'in' | 'out', steps }
 export function resetCarMove() {
   carMove = null;
 }
+// B2f (6.11.1): while he gets out the cab is held by his own feet, never set: the footbrake against its roll while it
+// is faster than he can leave it, then the handbrake (a footbrake held at a stand puts the automatic into reverse)
+function carLeaving() {
+  if (!carMove || carMove.kind !== 'out') return null;
+  const v = drivenCar().v;
+  return Math.abs(v) > TOMS.cabLeftBelowMetresPerSecond ? { kx: 0, x: 0, y: -Math.sign(v), hb: false } : { kx: 0, x: 0, y: 0, hb: true };
+}
 function stepCarMove() {
   if (!carMove) return;
   carMove.steps += 1;
@@ -398,7 +412,8 @@ function stepCarMove() {
       cam.idle = N_IDLE_9;
       feel.early = null;
     }
-  } else if (carMove.steps >= G_.exit_steps) {
+  } else if (carMove.steps >= G_.exit_steps && Math.abs(drivenCar().v) <= TOMS.cabLeftBelowMetresPerSecond) {
+    // B2f (6.11.1): he steps out once the cab is slow enough to leave (carLeaving holds it meanwhile)
     carMove = null;
     const [x, z] = exitPoint();
     t.inCar = false;
@@ -417,7 +432,8 @@ function carKey(again) {
     if (!again) feel.early = { k: 'F', t: TOMS.earlyPressCountsRealSeconds }; // round 6: a press a moment early still counts
   };
   if (t.inCar) {
-    if (Math.abs(c.v) > TOMS.cabLeftBelowMetresPerSecond) return early();
+    // B2f (6.11.1; PC2 item 5): pressed while the cab still rolls, the press is never lost: his foot goes on the
+    // brake (carLeaving) and he gets out once it is slow enough to leave, as a player expects of a get-out button
     carMove = { kind: 'out', steps: 0 };
     feel.early = null;
     if (G.hooks.sfx) G.hooks.sfx('cardoor');
@@ -434,7 +450,7 @@ function carKey(again) {
 export function enterMapRoom(doorId, quiet) {
   const t = G.tom,
     e = doorRoomOf(doorId);
-  if (!e) return false;
+  if (!e || doorLocked(doorId)) return false; // B-221: a door onto a plot with no built inside stays shut
   const d = doorById.get(doorId);
   t.space = e.room;
   t.x = e.x;
@@ -616,8 +632,9 @@ export function buildPrompts() {
   if (t.space === 'street') {
     for (const d of DOORS) {
       if (!doorRoomOf(d.id)) continue;
+      // B-221 (INV-24): a locked door answers as one: its prompt names it locked and pressing says so, he stays out
       if (hyp(t.x, t.z, d.x, d.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
-        out.push({ k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
+        out.push(doorLocked(d.id) ? { k: 'E', t: lockedPrompt(d.id), run: () => sub(LOCKED_SAID, '', 'over') } : { k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
     }
     if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
     // B3 (1.2.10; GV-01): the driving yard's parked cars and the cab's boot come first on the use key (takecar.js, boot.js)
@@ -805,6 +822,10 @@ function solidFor(x, z) {
   if (t.space !== 'street' && roomExists(t.space)) return blockedInRoom(t.space, x, z, TOMS.bodyRadiusMetres);
   if (t.space === 'street') {
     if (mapBlocked(x, z, TOMS.bodyRadiusMetres)) return true;
+    // B2f (O11, B-224): the walls drawn round the back yards stop him as they are drawn (qr/world.js, handed over by
+    // the drawing); like the cab and the posts, only a step that takes him deeper in, so he can always walk out
+    const wd = drawnWallDepth(x, z, TOMS.bodyRadiusMetres);
+    if (wd > 0 && wd > drawnWallDepth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
     const c = G.car,
       deeper = (cx, cz) => {
         const d = hyp(x, z, cx, cz);
@@ -875,6 +896,7 @@ export function stepPlayer(dt) {
   G.fast = waiting ? TOMS.waitingTimeRunsTimes : 1;
   // round 6: the pad's right stick looks about, as the mouse does
   if (pad.cx || pad.cy) {
+    cam.recentre = false;
     cam.yaw += pad.cx * PADS.lookRadiansPerSecond * dt;
     cam.pitch = clamp(
       cam.pitch + pad.cy * PADS.pitchRadiansPerSecond * dt * (G.settings.invertY ? -1 : 1),
@@ -885,12 +907,15 @@ export function stepPlayer(dt) {
   }
   if (t.inCar) {
     // round 6: steering from keys (kx) is eased in the cab; a stick is used as it is. The pad's triggers drive.
-    stepCar(dt, {
-      kx,
-      x: clamp(ax, -1, 1),
-      y: clamp(my + pad.gas - pad.brake, -1, 1),
-      hb: !!keys.Space || pad.hb,
-    });
+    stepCar(
+      dt,
+      carLeaving() || {
+        kx,
+        x: clamp(ax, -1, 1),
+        y: clamp(my + pad.gas - pad.brake, -1, 1),
+        hb: !!keys.Space || pad.hb,
+      },
+    );
     t.run = false;
     feel.stride = 0;
     feel.stuck = 0;
@@ -1072,6 +1097,15 @@ export function stepCamera(dt) {
     room = t.space !== 'street' ? ROOMS[t.space] : null,
     mapRoom = t.space !== 'street' && roomExists(t.space) ? t.space : null;
   cam.idle += dt;
+  if (cam.recentre) {
+    // PC2 fix 10: the re-centre's swing, a quick ease onto his heading (it follows him if he turns meanwhile)
+    const e = angDiff(cam.yaw, t.ang);
+    if (Math.abs(e) <= N_RECENTRE_DONE || t.inCar) {
+      if (!t.inCar) cam.yaw = t.ang;
+      cam.recentre = false;
+    } else cam.yaw += Math.sign(e) * Math.min(Math.abs(e) * Math.min(1, dt * N_RECENTRE_PER_SECOND), dt * N_RECENTRE_MOST);
+    cam.idle = 0;
+  }
   if (t.inCar && keys.KeyB) {
     cam.yaw = drivenCar().ang + Math.PI; // the one-shot: B held at the wheel looks back through the rear window (A24)
     cam.idle = 0;
@@ -1097,9 +1131,13 @@ export function stepCamera(dt) {
     cam.pitch = clamp(cam.pitch, N_CLAMP_ARG_1_0P42, N_CLAMP_ARG_2_1P0);
   }
   if (mapRoom) cam.pitch = clamp(cam.pitch, N_CLAMP_ARG_1_0P42, N_CLAMP_ARG_2_1P0);
+  // B2f (B-219): on foot in the street the camera looks at him where he is drawn: on the drawn ground under him (the
+  // drawing's own rule, render/sync.js streetFootY), where the map's made surface reads 0 off the ways (the Driving
+  // yard's bank stands up to 2.9 m over it, and the camera looked at a point inside the land)
+  const drawnFoot = !t.inCar && t.space === 'street' ? drawnGroundAt(t.x, t.z, Infinity) : null;
   const tx = t.x,
     tz = t.z,
-    ty = (t.inCar ? N_TY_1P35 : N_TY_1P5) + (t.y || 0);
+    ty = (t.inCar ? N_TY_1P35 : N_TY_1P5) + (drawnFoot !== null ? drawnFoot : t.y || 0);
   // the one-shot: the cab's camera sits in its band (5 to 6.5 m back, 1.6 to 2.0 m up) and the fight's in its own (3.5 to 5.0 m)
   const cabPitch = Math.asin(clamp((FEELT.cabCameraUpMetres - FEELT.cabCameraTargetHeightMetres) / FEELT.cabCameraBackMetres, 0, 1));
   const fightCam = F.on && F.rung >= LAD.strikeRung && !room && !mapRoom;
@@ -1166,7 +1204,10 @@ export function stepCamera(dt) {
     pz = tz - fz * cp * d,
     // the one-shot: pulled in close by a wall, a post or a shelter, the camera rises and looks down, so his feet stay in frame
     squeeze = !room && !mapRoom && !t.inCar ? clamp((dist - d) / Math.max(1, dist), 0, 1) : 0,
-    py = Math.max(N_MAX_ARG_0_0P5, ty + spn * d + (d < 2 ? N_MAX_ARG_1_0P25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres;
+    // B2f (B-219): and never lower than that same clearance over the drawn ground under the camera itself (a face up
+    // to the height he looks from counts as ground there; one higher is a roof or an overhang, for the arm to meet)
+    camGround = drawnFoot !== null ? drawnGroundAt(px, pz, ty) : null,
+    py = Math.max(N_MAX_ARG_0_0P5 + (camGround !== null ? Math.max(0, camGround) : 0), ty + spn * d + (d < 2 ? N_MAX_ARG_1_0P25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres;
   const k = cam.snap ? 1 : 1 - Math.exp(-dt * N_EXP_ARG_0);
   cam.snap = false;
   cam.px += (px - cam.px) * k;
@@ -1187,6 +1228,22 @@ export function stepCamera(dt) {
   // the one-shot: the easing never leaves it inside something that has come up behind (a following car, a post passed
   // on a bend): it goes at once to the clear place the arm found
   const insideNow = () => (mapRoom ? false : cameraBlocked(cam.px, cam.pz, 0));
+  if (!room && !mapRoom && !t.inCar && insideNow()) {
+    // B2f (O10, B-222): on foot, an ease that cut across a building's corner (the swing round him at Mickey's door
+    // after a Reset) is first drawn in toward him along its own line, the arm's own sample step at a time, to the
+    // first clear place, so it slides along the wall; the cut to the arm's end below moved it 4.2 m in one step
+    const ox = cam.px - tx,
+      oz = cam.pz - tz,
+      len = Math.hypot(ox, oz);
+    for (let s = len - N_S_0P35; s >= N_MAX_ARG_0_0P9; s -= N_S_0P35) {
+      if (!cameraBlocked(tx + (ox * s) / len, tz + (oz * s) / len, 0)) {
+        cam.px = tx + (ox * s) / len;
+        cam.pz = tz + (oz * s) / len;
+        camera.position.set(cam.px, cam.py, camZ(cam.pz));
+        break;
+      }
+    }
+  }
   if (!room && !mapRoom && insideNow()) {
     cam.px = px;
     cam.py = py;

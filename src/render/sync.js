@@ -2,7 +2,7 @@
 import { THREE, OLD } from './core.js';
 import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
-import { buildCab, cabSeat, carSeat, driverSeat, buildYardCar } from './parkedcars.js';
+import { buildCab, cabSeat, carSeat, driverSeat, buildYardCar, carLamps } from './parkedcars.js';
 import { mapTown } from './maptown.js';
 import { setBlobs } from './effects.js';
 import { rooms } from './rooms.js';
@@ -12,6 +12,120 @@ import { groundY } from '../map.js';
 import { groundAt, roomExists } from '../game/mapwalk.js';
 import { hyp, clamp, angDiff } from '../util.js';
 import { nightF } from '../seeing.js';
+import { CAB } from '../qr/cab.js';
+import { drawnGroundAt, feetPlane, feetPlaneAt } from '../qr/world.js';
+
+// PC2 (17 Dec): on the street he stands on the ground as it is drawn, as the cars do (a yard on the hill is drawn
+// at the hill's height and the Driving yard's land rises over a metre, where the roads' own level read 0 and left
+// his feet under the setts and the grass): the drawn ground under him, else the roads' level as before
+const FOOT_SNAP_M = 1, FOOT_CLIMB_MPS = 2.5, WHEEL_NEAR_M = 3;
+function streetFootY(x, y) {
+  const d = drawnGroundAt(x, y, Infinity);
+  return d === null ? groundAt(x, y) : d;
+}
+// PC2 fix 1: a car in the Driving yard is drawn as it rides. The car he drives takes the study's body pose (its
+// ground point under the middle of the wheelbase, its forward and up axes, so it pitches and rolls with the drawn
+// ground and its suspension); a standing car sits on the drawn ground under its four wheels. Study frame: x east,
+// y up, z north; drawn frame: z is minus north. B: { o, f, u, r } in the study frame.
+const B = { o: [0, 0, 0], f: [0, 0, 1], u: [0, 1, 0], r: [1, 0, 0] };
+const _m = new THREE.Matrix4(), _f = new THREE.Vector3(), _u = new THREE.Vector3(), _r = new THREE.Vector3();
+const gh = (x, y) => {
+  const g = drawnGroundAt(x, y, Infinity);
+  return g === null ? 0 : g;
+};
+// B2f (B-217): the plane through the study car's four tyre feet, each lifted onto what is drawn under the tyre's
+// width (qr/world.js feetPlane), as its up normal, its height under the body's origin o and the farthest foot from o
+// on the level (the lever a tilt of the body turns a corner by). False until every wheel has been stepped near
+// where the car is (just put down).
+const FP = { n: [0, 1, 0], y: 0, lever: 0 }, FEET_DRAWN = { a: 0, b: 0, mx: 0, my: 0, mz: 0, n: 0 };
+function footPlane(v, o) {
+  let lever = 0;
+  for (const W of v.wheels) {
+    const d = Math.hypot(W.cx - o[0], W.cz - o[2]);
+    if (d >= WHEEL_NEAR_M) return false;
+    lever = Math.max(lever, d);
+  }
+  if (!feetPlane(v, FEET_DRAWN, true)) return false;
+  const a = FEET_DRAWN.a, b = FEET_DRAWN.b, l = Math.hypot(a, 1, b);
+  FP.n[0] = -a / l; FP.n[1] = 1 / l; FP.n[2] = -b / l;
+  FP.y = feetPlaneAt(FEET_DRAWN, o[0], o[2]);
+  FP.lever = lever;
+  return true;
+}
+function carBasis(c, driven) {
+  if (driven && CAB.live) {
+    const v = CAB.veh, R = v.R;
+    v.origin(B.o);
+    B.f[0] = R[6]; B.f[1] = R[7]; B.f[2] = R[8];
+    B.u[0] = R[3]; B.u[1] = R[4]; B.u[2] = R[5];
+    B.r[0] = R[0]; B.r[1] = R[1]; B.r[2] = R[2];
+    // B2f (B-217): its drawn wheels where the study's wheels ride (each tyre's foot: its centre, suspension travel and
+    // all, less the radius, plus the tyre's squash). The drawn cab is one rigid piece, wheels and body together, so
+    // it is laid on the plane through the four feet (pitched and rolled with the ground under them), and the body's
+    // own sway on its springs (the rock at a gear change, the dip under the brakes, the lean in a bend) is added to
+    // that plane only as far as the springs could carry it: a corner moves at most the bump travel. Until the wheels
+    // have been stepped where the car now stands (just put down by a get-in or a Reset, and held still at rest, so
+    // never stepped) it is drawn as a standing car is, below: the study's body is put down level, and a level cab on
+    // the yard's bank stood a wheel 0.16 m under it (O1, the owner list's get-in on the bank).
+    if (footPlane(v, B.o)) {
+      const nx = FP.n[0], ny = FP.n[1], nz = FP.n[2];
+      // the body's tilt off the ground's plane (its up less the part along the plane's normal), kept within the springs
+      let d = B.u[0] * nx + B.u[1] * ny + B.u[2] * nz, tx = B.u[0] - d * nx, ty = B.u[1] - d * ny, tz = B.u[2] - d * nz;
+      const t = Math.hypot(tx, ty, tz), most = FP.lever > 0 ? v.p.bumpTravel / FP.lever : 0;
+      if (t > most) { const k = t > 0 ? most / t : 0; tx *= k; ty *= k; tz *= k; }
+      let ux = nx + tx, uy = ny + ty, uz = nz + tz, l = Math.hypot(ux, uy, uz);
+      ux /= l; uy /= l; uz /= l;
+      // forward: the body's own, made square to that up; right square to both, on the side the body's own right is
+      // (the yard runs the study's car mirrored, B-195, so its right is not always up x forward)
+      d = B.f[0] * ux + B.f[1] * uy + B.f[2] * uz;
+      let fx = B.f[0] - d * ux, fy = B.f[1] - d * uy, fz = B.f[2] - d * uz;
+      l = Math.hypot(fx, fy, fz);
+      fx /= l; fy /= l; fz /= l;
+      let rx = uy * fz - uz * fy, ry = uz * fx - ux * fz, rz = ux * fy - uy * fx;
+      if (rx * B.r[0] + ry * B.r[1] + rz * B.r[2] < 0) { rx = -rx; ry = -ry; rz = -rz; }
+      B.u[0] = ux; B.u[1] = uy; B.u[2] = uz;
+      B.f[0] = fx; B.f[1] = fy; B.f[2] = fz;
+      B.r[0] = rx; B.r[1] = ry; B.r[2] = rz;
+      B.o[1] = FP.y;
+      return B;
+    }
+  }
+  const s = Math.sin(c.ang), co = Math.cos(c.ang), HL = 1.3, HW = 0.75;
+  // B2f (B-217): a standing car (the cab too, held while he gets out) on the drawn ground under its four wheels
+  // themselves, the corners at HL along and HW across, and the plane through them (least squares: the front's mean
+  // less the back's, the right's less the left's), not under the middles of its four sides, which left a corner
+  // wheel 0.16 m under a bank that twists
+  const at = (a, b) => gh(c.x + s * a + co * b, c.z + co * a - s * b);
+  const hFR = at(HL, HW), hFL = at(HL, -HW), hBR = at(-HL, HW), hBL = at(-HL, -HW);
+  const hF = (hFR + hFL) / 2, hB = (hBR + hBL) / 2, hR = (hFR + hBR) / 2, hL = (hFL + hBL) / 2;
+  let fx = s * 2 * HL, fy = hF - hB, fz = co * 2 * HL, l = Math.hypot(fx, fy, fz);
+  B.f[0] = fx / l; B.f[1] = fy / l; B.f[2] = fz / l;
+  let rx = co * 2 * HW, ry = hR - hL, rz = -s * 2 * HW;
+  l = Math.hypot(rx, ry, rz);
+  rx /= l; ry /= l; rz /= l;
+  // up = forward x right; right made square to forward and up
+  const ux = B.f[1] * rz - B.f[2] * ry, uy = B.f[2] * rx - B.f[0] * rz, uz = B.f[0] * ry - B.f[1] * rx;
+  l = Math.hypot(ux, uy, uz);
+  B.u[0] = ux / l; B.u[1] = uy / l; B.u[2] = uz / l;
+  B.r[0] = B.u[1] * B.f[2] - B.u[2] * B.f[1]; B.r[1] = B.u[2] * B.f[0] - B.u[0] * B.f[2]; B.r[2] = B.u[0] * B.f[1] - B.u[1] * B.f[0];
+  // the study's car not yet stepped where it stands keeps its right on its own side (the seat rides on it; B-195)
+  if (driven && CAB.live) {
+    const R = CAB.veh.R;
+    if (B.r[0] * R[0] + B.r[1] * R[1] + B.r[2] * R[2] < 0) { B.r[0] = -B.r[0]; B.r[1] = -B.r[1]; B.r[2] = -B.r[2]; }
+  }
+  B.o[0] = c.x; B.o[1] = (hF + hB + hR + hL) / 4; B.o[2] = c.z;
+  return B;
+}
+// put a car model (local x forward, y up, z to its right) at its pose; dz is the drawn frame's z shift (0 under the
+// map town's root, minus OLD.z in the scene)
+function poseYardCar(obj, c, driven, dz) {
+  const b = carBasis(c, driven);
+  _f.set(b.f[0], b.f[1], -b.f[2]);
+  _u.set(b.u[0], b.u[1], -b.u[2]);
+  _r.crossVectors(_f, _u);
+  obj.quaternion.setFromRotationMatrix(_m.makeBasis(_f, _u, _r));
+  obj.position.set(b.o[0], b.o[1], -b.o[2] + dz);
+}
 
 export const LOD = { far: 26 };
 export const S = {
@@ -294,9 +408,12 @@ export function syncActors(dt, camera) {
       // (sin, cos) and the car's right (cos, -sin), the seat as buildCab draws it (parkedcars.js cabSeat); the
       // drawing keeps world z = minus map y, so his scene-local z is minus that less OLD.z, as the cab's
       const [fw, rt] = c === G.car ? cabSeat() : carSeat(c.model),
-        mx = c.x + fw * s + rt * co,
-        my = c.z + fw * co - rt * s;
-      tc.mesh.position.set(mx, SEAT.drive, -my - OLD.z);
+        b = carBasis(c, true); // PC2 fix 1: the seat rides with the body
+      tc.mesh.position.set(
+        b.o[0] + b.f[0] * fw + b.r[0] * rt + b.u[0] * SEAT.drive,
+        b.o[1] + b.f[1] * fw + b.r[1] * rt + b.u[1] * SEAT.drive,
+        -(b.o[2] + b.f[2] * fw + b.r[2] * rt + b.u[2] * SEAT.drive) - OLD.z,
+      );
       tc.mesh.rotation.y = Math.PI - c.ang;
     } else {
       // the prototype's frame, drawn as it stands (cars.js): forward is (sin, cos) in x and z, the car's right
@@ -315,7 +432,12 @@ export function syncActors(dt, camera) {
     // A4: on the map's town he stands in map.json's frame; the drawing keeps world z = minus map y, so his
     // scene-local z is 3,000 minus it, and his heading turns the same way (a figure faces local +z)
     const onMap = t.space === 'street' || roomExists(t.space);
-    const y = onMap ? (t.space === 'street' ? groundAt(t.x, t.z) : 0) : groundY(t.x, t.z);
+    let y = onMap ? (t.space === 'street' ? streetFootY(t.x, t.z) : 0) : groundY(t.x, t.z);
+    // a step up or down (a kerb, a yard's gate on the hill) is climbed over a moment, not popped; a move of
+    // more than a stride in one frame (a Reset, a door) puts him straight there
+    const F = S.foot || (S.foot = { x: t.x, z: t.z, y });
+    if (Math.hypot(t.x - F.x, t.z - F.z) < FOOT_SNAP_M && Math.abs(y - F.y) > 0) y = F.y + Math.sign(y - F.y) * Math.min(Math.abs(y - F.y), dt * FOOT_CLIMB_MPS);
+    F.x = t.x; F.z = t.z; F.y = y;
     tc.mesh.position.set(t.x, y, onMap ? -t.z - OLD.z : t.z);
     tc.mesh.rotation.y = onMap ? Math.PI - t.ang : t.ang;
     const a = S.tomAnim;
@@ -356,9 +478,8 @@ export function syncActors(dt, camera) {
     }
     if (S.yardCab) {
       S.yardCab.visible = !room;
-      if (S.yardCabUnder === 'root') S.yardCab.position.set(c.x, 0, -c.z);
-      else S.yardCab.position.set(c.x, 0, -c.z - OLD.z);
-      S.yardCab.rotation.y = Math.PI / 2 - c.ang;
+      poseYardCar(S.yardCab, c, c === drivenCar() && G.tom.inCar, S.yardCabUnder === 'root' ? 0 : -OLD.z);
+      carLamps(S.yardCab, c === drivenCar() && G.tom.inCar && !!c.braking); // PC2 fix 7: lit while it brakes
     }
   } else if (S.yardCab) S.yardCab.visible = false;
   // B3 (6.11.3 Chase drill): the chasing car behind the cab, drawn from G.lab.chase (a plain police-coloured saloon)
@@ -394,9 +515,8 @@ export function syncActors(dt, camera) {
           S.yardCars[pc.id] = m;
         }
         m.visible = !room;
-        if (m.userData.yardUnder === 'root') m.position.set(pc.x, 0, -pc.z);
-        else m.position.set(pc.x, 0, -pc.z - OLD.z);
-        m.rotation.y = Math.PI / 2 - pc.ang;
+        poseYardCar(m, pc, pc === drivenCar() && G.tom.inCar, m.userData.yardUnder === 'root' ? 0 : -OLD.z);
+        carLamps(m, pc === drivenCar() && G.tom.inCar && !!pc.braking);
       }
     }
     const yb = G.lab.yardBox;

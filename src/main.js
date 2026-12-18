@@ -35,7 +35,8 @@ import { initPeople, placeAll } from './routines.js';
 import { standInRoom, unstandRoom } from './game/mapstand.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
-import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES } from './game/mapwalk.js';
+import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES, blocked as walkBlocked } from './game/mapwalk.js';
+import { drawnWallDepth } from './qr/world.js';
 import { buildActors, syncActors } from './render/sync.js';
 import { loadPeople, peopleInfo, buildCharR, poseCharR, poseClip } from './render/rig.js';
 import {
@@ -271,7 +272,7 @@ async function boot() {
     },
     labKey: (code) => {
       if (!(lab && lab.drill)) return false;
-      if (code === LAB.reset.key) { resetLabDrill(); return true; }
+      if (code === (lab.drive ? LAB.drive_yard.reset : LAB.reset).key) { resetLabDrill(); return true; } // each lab's own Reset (PC2 fix 5)
       // B3 (6.11.3): in the driving yard, Tab (pad LB) opens the yard's list of six drills
       if (lab.drive && code === 'Tab') { panel(drivingYardHTML(), 'labs'); return true; }
       return false;
@@ -908,7 +909,7 @@ function padStep() {
     }
     if (press[10]) pad.run = !pad.run;
     {
-      // 6.11.1 Reset: one press on the pad; the lab's own binding (walking lab PadY; driving yard PadX, where PadY is get out)
+      // 6.11.1 Reset: one press on the pad; the lab's own binding (walking lab PadY; driving yard PadRB, where PadY is get out)
       const rst = lab && lab.drill ? (lab.drive ? LAB.drive_yard.reset : LAB.reset) : null;
       const RST_BTN = { PadA: 0, PadB: 1, PadX: 2, PadY: 3, PadLB: 4, PadRB: 5, PadLT: 6, PadRT: 7, PadBack: 8, PadStart: 9, PadLS: 10, PadRS: 11, PadUp: 12, PadDown: 13, PadLeft: 14, PadRight: 15 };
       const ri = rst ? RST_BTN[rst.pad] : undefined;
@@ -1117,7 +1118,26 @@ function labDraw() {
   el.innerHTML = html;
   el.style.display = 'block';
 }
-function placeLabStart(drill) {
+// PC2 fix 9: a start on the street that overlaps something solid (the map's buildings and street things, at his body's
+// radius) moves to the nearest clear place, searched in rings a quarter metre apart out to three metres
+function clearStart(t) {
+  const r = RULES.tom.bodyRadiusMetres;
+  // B2f (B-224): and the yards' drawn walls
+  const solid = (x, z) => walkBlocked(x, z, r) || drawnWallDepth(x, z, r) > 0;
+  if (!solid(t.x, t.z)) return;
+  for (let d = 0.25; d <= 3; d += 0.25)
+    for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * Math.PI * 2, x = t.x + Math.sin(a) * d, z = t.z + Math.cos(a) * d;
+      if (!solid(x, z)) {
+        t.x = x;
+        t.z = z;
+        return;
+      }
+    }
+}
+function placeLabStart(drill, was = null) {
+  // B2f (O10, B-222): was, for a Reset, is where he stood before it (read before newWeek renews him), so a Reset that
+  // hardly moves him need not cut the camera
   G.story.phase = 'play';
   G.t = drill.start.hour * 60;
   clock().set(tickOfMinute(G.t));
@@ -1128,14 +1148,26 @@ function placeLabStart(drill) {
   const t = G.tom;
   const sp = drill.start.space && roomExists(drill.start.space) ? drill.start.space : 'street';
   t.x = drill.start.x; t.z = drill.start.y;
+  if (sp === 'street') clearStart(t); // PC2 fix 9: a drill never starts him inside a post, a wall or a building
   t.ang = drill.start.ang; t.space = sp; t.inCar = false; t.v = 0; t.run = false; t.slow = false;
   t.carry = null; t.hurt = 0; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
   G.played = 0;
   resetFootsteps(); // B-187: the same start gives the same footsteps (the step clock begins afresh)
   closePick(); // B-188: a drill's start and its Reset begin with the pick shut
   restoreHands(null);
-  cam.yaw = drill.start.ang; cam.pitch = drill.start.pitch != null ? drill.start.pitch : 0.24; cam.dist = drill.start.dist != null ? drill.start.dist : 5.4; cam.idle = 0; cam.yawV = 0;
-  snapCam();
+  cam.pitch = drill.start.pitch != null ? drill.start.pitch : 0.24; cam.dist = drill.start.dist != null ? drill.start.dist : 5.4; cam.idle = 0; cam.yawV = 0;
+  // B2f (O10, B-222; 6.11.2): a Reset that leaves him in the space he stood in (the street, or the same built room)
+  // within the camera's own arm of where he stood does not cut the camera round him (a cut moved it 5.6 to 7.0 m in
+  // one step while he hardly moved): it swings onto the start's heading by the re-centre's own ease (PC2 fix 10)
+  // while it eases in to the start's arm. A fresh start, a Reset into another space or from the wheel, or one
+  // carrying him further than the arm, cuts as before.
+  const swing = !!was && was.space === sp && !was.inCar && Math.hypot(t.x - was.x, t.z - was.z) <= cam.dist;
+  if (swing) cam.recentre = true;
+  else {
+    cam.recentre = false;
+    cam.yaw = drill.start.ang;
+    snapCam();
+  }
   if (sp === 'street') { t.y = groundAt(drill.start.x, drill.start.y); setInside(null); ui.roomName = null; }
   else {
     t.y = 0;
@@ -1170,12 +1202,13 @@ function startLabDrill(id) {
 function resetLabDrill() {
   if (!lab || !lab.drill) return false;
   const drill = lab.drill;
+  const was = { x: G.tom.x, z: G.tom.z, space: G.tom.space, inCar: G.tom.inCar }; // B2f (B-222): before newWeek renews him
   newWeek();
   gameLoaded();
   clearTraffic();
   // B2 (B-197): the Driving yard's Reset is its own start, the cab back at the yard's start with Frank at the wheel
   if (lab.drive) placeDriveStart(drill);
-  else placeLabStart(drill);
+  else placeLabStart(drill, was);
   return true;
 }
 // B2 (6.11.1; 1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the Driving yard opens on the cab, Frank at the wheel, on open
@@ -1246,7 +1279,7 @@ function placeDriveStart(drill) {
   initYardTake(); // 1.2.10: the yard's parked cars, fresh at every start and Reset
   initYardBoot(); // GV-01: the boot shut and empty, the box on the ground
   driveLabStart(c);
-  cabCamReset(QR.CAB.veh, camera);
+  cabCamReset(QR.CAB.veh, camera, cam);
   yardCam = t.inCar ? c : null; // the chase camera is on the cab he sits in (on foot at Fare stop: his own camera)
   setPaused(false, 'a lab drill');
   ui.shot = false;
@@ -1745,7 +1778,7 @@ function loadWeek(json, phase, ownSeed = false) {
   restoreHands(got.view);
   countersBack();
   if (inDriveLab) {
-    cabCamReset(QR.CAB.veh, camera);
+    cabCamReset(QR.CAB.veh, camera, cam);
     yardCam = drivenCar();
   }
   snapCam();
@@ -2021,10 +2054,10 @@ function logic(dt) {
       // cab or a parked car he took); on foot in the yard, his own camera follows him, as in the walking lab
       if (lab.drive && G.tom.inCar && QR.CAB.live) {
         if (yardCam !== drivenCar()) {
-          cabCamReset(QR.CAB.veh, camera);
+          cabCamReset(QR.CAB.veh, camera, cam);
           yardCam = drivenCar();
         }
-        cabCamStep(dt, QR.CAB.veh, camera);
+        cabCamStep(dt, QR.CAB.veh, camera, cam);
       } else {
         if (lab.drive) yardCam = null;
         stepCamera(dt);

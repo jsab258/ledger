@@ -120,6 +120,10 @@ add('Camera', 'camFovSpeed', 'Field of view at speed (horizontal)', 'deg', 80.5,
 add('Camera', 'camFovMph', 'Speed for the full field of view', 'mph', 90, 30, 140, 1, 'The speed at which FieldOfView reaches the value above.', 'cam');
 add('Camera', 'camFovRate', 'Field of view response', '1/s', 4, 0.5, 20, 0.5, 'Interp speed of the FieldOfView change.', 'cam');
 add('Camera', 'camSwing', 'Swing behind the direction of travel', '1/s', 6.2, 1, 15, 0.1, 'SpringArm CameraRotationLagSpeed at speed (about half of it when crawling).', 'cam');
+// B2f (B-214), builder's first value: the hand's own turn (mouse or right stick) moves the camera round the car at up
+// to this, never through camLag; a flick made over several frames is followed at once, and the camera moves at most
+// about 1.1 m round its 5.5 m arm in one logic step
+add('Camera', 'camHandSwing', 'Swing round the car after the player\'s own look, at most', 'rad/s', 12, 2, 40, 0.5, "Builder's first value (B2f, B-214): about 690 degrees a second. No Unreal equivalent: the look input turns the SpringArm's rotation directly.", 'cam');
 
 // ---- Controller (standard mapping)
 add('Controller', 'padDeadzone', 'Stick dead zone', '0-1', 0.1, 0, 0.5, 0.01, 'Input dead zone on the steering axis.', 'pad');

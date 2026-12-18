@@ -1,226 +1,100 @@
 {
  "kind": "slice",
- "step": "B3",
- "attempt": 3,
+ "step": "B2f",
+ "attempt": 2,
  "slice": 4,
- "run": "hb-20261217-1205-build",
+ "run": "hb-20261218-1148-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-17T12:35+01:00",
+ "written": "2026-12-18T12:52+01:00",
  "status": "ready to verify",
  "what_changed": [
-  "Attempt 2's passing work restored file by file from ad447eeed (stage-1-build changed none of those files since its base): the six drills, list and Reset (B-199, B-203 to B-205), the one wetness value and grip getter (B-200), the drive log, gear change, rock and sounds (B-201, B-206), the timed getin (B-202), the cab's boot and its optional save field (B-208, B-209), the six drivers in test/drivers/lab-driving/ and drive-lib.mjs.",
-  "1.2.10 mended (B-210, replacing overturned B-207): each yard parked car is its own record in src/takecar.js (x, z, ang, v, dmg, keys, lights, braking, locked; model, colour, plate from data/labs.json drive_yard.parked_cars); G.lab.driving names the one Frank sits in; src/state.js drivenCar() answers it while he is seated, else G.car. drive.js stepCar and exitPoint, player.js carKey, the Get out prompt and the camera, main.js's drill run and stepChase, audio.js's engine, seeing.js and ui.js read the car through it, so the study's one Vehicle is seated at the taken car and the drive log, grip and gear rows are that car's. G.car (the cab) is never written by taking a car: it stays where he left it, drawn there.",
-  "The taken car is drawn as itself wherever it stands (render/parkedcars.js buildYardCar: the cab's carBody, no roof sign, its own colour and plate), never hidden; Frank sits in its own right-hand seat (parkedcars.js carSeat). Getting out leaves it where it stopped (v 0). Reset and every drill start put the cab and both parked cars back at their starts.",
-  "In the yard the standing cars are solid to the car he drives (drive.js yardBodies, three round bodies on the cab's AXLES and half width) and to his feet and exit point (player.js solidFor, drive.js footClear). A save in the yard carries the parked cars and the one he sits in (saving.js car.yard beside B2's car.qr, removed on load; main.js loadWeek seats him in that car; drive.js restoreDriveCab takes the saved study state for it).",
-  "B-211: on foot in the Driving yard his own camera follows him (player.js stepCamera, as in the walking lab); at the wheel B2's chase camera runs, set again behind a car when he is seated in a different one. Before this, walking to a parked car showed only the cab from behind (the left frame of the attempt 2 failure picture).",
-  "B-212: render/rig.js changes into and out of Driving_Loop at once, so his head no longer shows through the roof while a standing pose cross-fades into the seat (the right frame of the attempt 2 failure picture).",
-  "data/labs.json: the locked car moved to 10.5, 43, side by side with the open one (4 m north overlapped the open car's 4.24 m body); both carry invented plates (F318 KVN, C771 RDW), builder's first values with src.",
-  "test/builder/b3_take_boot.mjs rewritten for the mend: seated with the cab unmoved, the taken car driven and stopped with the cab unmoved and the log reading that car, left where it stopped, back into the cab, Reset of all three, the locked car forced; it walks against the camera's yaw; SHOTS=dir saves the four pictures.",
-  "Slices 2 to 4: no game file changed. The build is a8eaf200814a throughout (slice 3 rebuilt the tree into scratch: byte for byte the same bundle, sha256 3a6db1501cba1318...); the merges of stage-1-build (the last ba8d96540) changed only build/ records, tools and the prompt's B3b block.",
-  "test/builder/b3_take_boot.mjs (slice 2, then slice 3): with SHOTS set it takes an overview of the cab and both parked cars from a fixed eye above (the harness view) before and after each take; slice 3 makes it wait two of the stepped clock's draw gaps (data/tune.json tech.stepped_clock_draw_gap_ms, 250 ms) before capturing, since the open car's first overview still showed the game's own camera when taken twice. Pictures only; no check changed.",
-  "Slice 4: A6-O2 (S01's core saved, quit to the title, the page closed and Continued, against the unbroken ten minutes) run on build a8eaf200814a on seed 1990 and seed 20261207, one browser at a time; no file changed outside build/HANDOFF.json and build/PROGRESS.md.",
-  "Where the attempt's work sits on the branch: the restore and the mend in c2e252a2c and 77e014bc3 (main.js, rig.js and the test); decision lines B-210 to B-212 in 83629d138; the take-and-boot test's later mends in 11c5fe486, 225b20887 and 4e4a7c7a0. These are lease.sh checkpoints: the commit hashes slice 3's note gave (daf15c810, 8f695009e, 387e017a9, 5c1076bed) were the builder's local commits and are not on stage-1-wip/B3."
+  "No game code changed in this slice: the branch as merged builds ed1c215fa54a (B-224, the back yards' walls solid to the walk), the same id as slices 1 to 3; every run here used it.",
+  "build/PROGRESS.md: the slice's results, one line each."
  ],
  "files_touched": [
-  "src/takecar.js",
-  "src/state.js",
-  "src/drive.js",
-  "src/player.js",
-  "src/main.js",
-  "src/saving.js",
-  "src/audio.js",
-  "src/seeing.js",
-  "src/ui.js",
-  "src/render/sync.js",
-  "src/render/parkedcars.js",
-  "src/render/rig.js",
-  "src/boot.js",
-  "src/labs.js",
-  "src/qr/cab.js",
-  "src/qr/world.js",
-  "data/labs.json",
-  "test/builder/b3_take_boot.mjs",
-  "test/drivers/lab-driving/corners.mjs",
-  "test/drivers/lab-driving/handbrake.mjs",
-  "test/drivers/lab-driving/wetdry.mjs",
-  "test/drivers/lab-driving/chase.mjs",
-  "test/drivers/lab-driving/farestop.mjs",
-  "test/drivers/lab-driving/quayedge.mjs",
-  "test/drivers/lab-driving/drive-lib.mjs",
-  "build/DECISIONS.md",
-  "build/HANDOFF.json",
-  "build/PROGRESS.md"
+  "build/PROGRESS.md",
+  "build/HANDOFF.json"
  ],
  "failing_oracles": [],
- "faults": [],
  "open_items": {
   "not_designed": [
-   "Taking parked cars on the town's streets: the prototype's instant 'Break into' hotspot (src/game/cars.js, A27) is left as it was; 1.2.10's light form lives in the Driving yard only.",
-   "Pulling a driver out, the steering lock's extra time and alarms (1.2.10 follow-ups; GV8): the locked yard car has no steering lock.",
-   "A taken car's own handling: every car is driven by the study's one Vehicle with the cab's params (vehicles.json holds no per-model handling); a saloon drives as the cab does.",
-   "A body in the boot, a stop searching it, and a watcher's record of the boot (GV-01 body slot, G13, G17): C11 and C15 per COVERAGE-1.",
-   "Parked cars knocked or pushed by the car he drives: they stand as solid bodies that do not give, as the study's other cars do."
+   "Vaulting a yard's low fence or wall at a vault place (1.1.8, Q19): not built; the vault places' fences are still walked through, and every other yard wall now stops him with no way over (B-224).",
+   "Opening a yard's gate: the gates are drawn shut (planks) and walked through as before; no open, shut or locked gate is designed in the walk.",
+   "Climbing onto or over a yard wall from a bin or the cab's roof: not designed.",
+   "Bailing out of a moving cab (a dive out at speed): a get-out press brakes the cab to a stand first; nothing else is designed.",
+   "Trying a locked door has no way past it yet (a knock, a key, forcing, the back way): S12's break-ins and FIT-P34's hours are later steps; a locked door only says 'Locked.'."
   ],
   "cannots": [
    {
-    "what": "The boot opened 'seen like any act' by a watcher in the yard: no person is in a lab (6.11.1).",
-    "workaround_tried": "Timed open and shut from vehicles.json boot.open_real_s; state on the saved car; the watcher's record is C11/C15's."
-   },
-   {
-    "what": "An authored climb-in, forcing or boot-lid clip: the car code has no hung doors or lid and the rig has no such clip.",
-    "workaround_tried": "Timed moves (120, 360 and 90 logic steps) with their sounds, and the seated pose put on at once at the timed end (B-212); clips owed in owed_art."
+    "what": "The yard walls cannot be made solid inside src/game/mapwalk.js (the walk's own solids) without new number literals there (the shared-edge pick, the gate gaps' tolerances), which harness/numbers.mjs refuses, and without a second owner of which yard edges are walled.",
+    "workaround_tried": "Read the walls from the drawing instead, as the cab reads the drawn ground (PC2 fix 1): the drawing hands each wall it draws to qr/world.js and the walk asks there; the numbers and determinism lints are clean. The trade (named in B-224): a page that does not draw the map's town has no yard walls."
    }
   ],
   "number_sources": [
    {
-    "row": "drive_yard.parked_cars yard_parked_open 14.5, 43 heading north",
-    "source": "builder's first value"
+    "row": "the drawn yard wall's half thickness (B-224)",
+    "source": "the drawing's own 0.22 m wall (render/maptown.js, unchanged, now one constant WALL_T), halved; not new"
    },
    {
-    "row": "drive_yard.parked_cars yard_parked_locked 10.5, 43 heading north (moved from 14.5, 47)",
-    "source": "builder's first value; 4 m north overlapped the open car's body (data/street-dress.json car_family_saloon zF 2.14, zR -2.1)"
+    "row": "how near a wall his body may come (B-224)",
+    "source": "src/rules.js TOMS.bodyRadiusMetres (0.32 m), the walk's own body radius; not new"
    },
    {
-    "row": "drive_yard.parked_cars plates F318 KVN, C771 RDW",
-    "source": "builder's first value (invented, the prefix form data/vehicles.json uses)"
-   },
-   {
-    "row": "yard cars as solid bodies: radius 0.82 m at 0 and plus or minus 1.55 m (driving); 1.15 m at 0 and plus or minus 1.3 m (on foot)",
-    "source": "existing rows reused: RULES.driving.cabHalfWidthMetres, data/tune.json code.top.drive.axles, RULES.tom.cabBodyRadiusMetres, code.top.player.n"
-   },
-   {
-    "row": "drive_yard.take_car.force_steps 360, force_reach_m 40, door_within_m 1.6, door_side_m 0.9, door_forward_m 0.3",
-    "source": "1.2.10 Standard (about 6 s); data/tune.json noise.reach_day_m.forced_door; builder's first values (door point), kept from attempt 2"
-   },
-   {
-    "row": "drive_yard.getin.enter_steps 120, exit_steps 60; boot open_steps and shut_steps 90",
-    "source": "1.2.3 Standard; data/vehicles.json boot.open_real_s 1.5 s; kept from attempt 2"
+    "row": "the gate gaps in the walls (B-224)",
+    "source": "data/tune.json kit.yard.gate_m (1.6 m), as drawn; read, not copied"
    }
   ],
-  "proxies": [],
+  "proxies": [
+   "The edges script of both whole driving runs (seed 20261207 in slice 3, seed 1990 here) drove at no edge: its reset presses Triangle, which at the wheel is Get out (data/verbs.json key.car_out), so Frank stood beside a parked cab and all 31 passes on each seed ended 'could not reach the run-up'. O6 ('the camera never inside a solid when the cab reverses into a wall') and O1's slopes and rises were read only on what the other scripts drove (the owner list's drive by the east bank, its get-outs on a slope and against a wall; the out-and-in script's flags at 7 in 100 and the snooker hall's wall); no cab reversed into a wall in either run. Named for the verifier; the oracles are read-only to the builder.",
+   "The P40 replay stands in for the walk into the wall between yards 4 and 6: its recorded presses now stop at the first yard wall, on The Quay's pavement (qs_ada_yard), so the old trip's place is not reached at all; no probe walked him from inside yard 4 into that wall to see him stopped there."
+  ],
   "player_moments": [
-   "In the yard a player on foot walks across blank asphalt to unmarked parked cars and a box; nothing names them until a prompt shows within 1.6 m of a door or the tail, or 1.5 m of the box.",
-   "Getting into a car is a 2 s wait standing at the door, then he is seated at once: no climb-in is drawn.",
-   "Shutting the boot while carrying the box needs the pick (Tab, ArrowDown, E); E alone puts the box back in.",
-   "By pad, the yard's B3 prompts (Get in the parked car, Force the door, the boot's) carry the key E as B2's Get out does (src/takecar.js k 'E'), which review 13 saw drawn as the keyboard's E for a pad player, and the locked car's words say 'Force the door, holding E' (data/labs.json drive_yard.take_car.prompt_locked): a key not in his hands. Left for B3b's one table; no game file changed in slices 2 and 3.",
-   "The taken saloon, drawn by the yard cab's code, shows no brake lamp when he brakes, as review 13's second finding says of the yard cab (render/parkedcars.js does not port lit lamps): a mend there serves both."
+   "The back yards behind The Quay and Quay Street are now walled as drawn: from the Quay drills the playtester could not reach the walls of Ada's, Rinaldi's or 6 Quay Street (best 8.2 to 17.1 m); a player who walked into the yards through their walls before now meets a 2 m wall with no prompt, vault or way round named, and gets in only by a gate from the ginnel.",
+   "On the pad, the playtester following the cues still could not finish Tight rooms (stuck at 'Turn left inside the room (hold A)') or Doors and prompts (stuck at the pick) in 45 s each: the cues name keys, not pad controls (B3b's words).",
+   "Driving lab, both seeds, Frank on foot about the yard (the edges script's wander after Triangle got him out): the camera jumped 8.7 m in one step near the yard's south edge (x 16, y 114) while he hardly moved, the same place and size on both seeds (seed 1990: 37 trips in 5 scripts, also 11 steps at x 47, y 24 getting out by pad on a slope, and at the cab's mouse turn and the snooker hall's wall). O10 reads the walking lab alone; named, not traced.",
+   "Driving lab, both seeds, on foot beside the cab against the snooker hall's wall: the picture was dim twice (3 to 6% near black, mean brightness 33 and 37 of 255 against the tester's 40). O8 reads the walking lab alone; named, not traced.",
+   "cannot-get-in (5 groups on each seed, pad and keys, flat, slope and wall) is not a blocked player: the game seats Frank 2.0 s after the press (data/labs.json drive_yard.getin.enter_steps 120, inside 1.2.3's 1.5 to 2.5 s) and the frozen tester looks at 1.5 s; each time he was seated and the script drove on."
   ]
  },
- "owed_art": [
-  {
-   "what": "a climb-in and climb-out clip for the driver's door (and the door swinging on the car)",
-   "why": "the timed getin of 1.2.3 and 1.2.10 shows Frank standing at the door for 2 s, then seated"
-  },
-  {
-   "what": "a forcing clip (shoulder or tool on a car door) for 1.2.10",
-   "why": "the force is timed (6 s) and heard at the force reach, with no animation"
-  },
-  {
-   "what": "a boot lid that lifts on the cab (carBody has no separate lid)",
-   "why": "GV-01's boot opens and shuts in state and timing; the drawn lid stays shut"
-  }
- ],
- "decision_lines": [
-  "B-210",
-  "B-211",
-  "B-212"
- ],
+ "owed_art": [],
+ "decision_lines": [],
+ "minutes": 65,
+ "faults": [],
+ "next_action": "The verifier's check of B2f on build ed1c215fa54a (attempt 2's last slice): every B2f oracle passed on both seeds from whole runs (driving: seed 1990 here, 11:49 to 12:32, seed 20261207 in slice 3; walking: seed 1990 in slice 1, seed 20261207 in slice 2), and B1 O3, A4 O2 and A4 O4 pass on it. Named for the check: the edges script drove at no edge on either seed (its reset is Triangle, Get out at the wheel), so O6 saw no cab reversed into a wall; the on-foot camera jump in the driving lab (8.7 m at x 16, y 114, both seeds) is read by no B2f oracle; A4 O4 took 16 minutes for both seeds against run.mjs's 20-minute limit (5 minutes on 15 Dec).",
  "working_note": {
   "built": [
-   "Attempt 2's accepted work restored whole and 1.2.10 mended (on the branch: c2e252a2c and 77e014bc3; decision lines B-210 to B-212 in 83629d138; the take-and-boot test in 4e4a7c7a0). Slice 3's note named local hashes that are not on the branch.",
-   "Taken car: takecar.js records and G.lab.driving; state.js drivenCar(); drive.js, player.js, main.js, audio.js, seeing.js, ui.js read the car through it; the cab is never moved by taking a car.",
-   "Drawing: parkedcars.js buildYardCar and carSeat; sync.js draws each parked car from its record always and seats Frank in the car he drives; rig.js snaps into and out of the driving pose. Yard camera: chase camera at the wheel (re-set behind a newly entered car), his own camera on foot (main.js yardCam).",
-   "Build a8eaf200814a in all four slices (no game file changed since slice 1). On it B3 O1 to O7 pass twice on both seeds with the same record and with route P on seed 20261207 (slices 1 and 2); take-and-boot 41 of 41 on both seeds; lints clean (slice 3).",
-   "Regression on a8eaf200814a, one browser at a time: B2 O1 to O4, O7 pass on both seeds (O5, O6 judge owed); A4 O1 to O4, B1 O1 to O6, A5 O1 to O4 and A6 O1, O3, O4, O5 pass on both seeds; A6-O2 passes on seed 1990 and seed 20261207.",
-   "C6 O1 to O7 fail on both seeds only for 'the game has no LEDGER.wet() read': C6 is set aside, held for the look job; stage-1-build's src has no such read either and no B3 change touches one, so C6 gives no regression signal on this branch.",
-   "Pictures looked at (slice 3, seed 1990, scratch; looked at again in slice 4): seated in F318 KVN (grey) and C771 RDW (brown), head inside each roof on its right-hand side; from above, the white cab with its roof sign at the yard start (23, 42) before and after he takes each saloon; neither saloon has a roof sign. The mended test draws the open car's before overview from above too.",
-   "For the verifier: B2-O5's keyframe set runs one capture behind on this machine on B2's own green build (dbcf9c758fbb) as on B3's; the stepped clock draws at most every 250 ms (tune.json tech.stepped_clock_draw_gap_ms) and the capture does not wait: not B3's. The same cause showed in the take-and-boot test's first overview and is mended there (5c1076bed)."
+   "Nothing new in the game this slice: build ed1c215fa54a (B-224, the back yards' walls solid to the walk) is still the branch's build.",
+   "Every B2f oracle passes on both seeds on build ed1c215fa54a, each from a whole run: seed 1990 walking (slice 1) and driving (here); seed 20261207 walking (slice 2) and driving (slice 3). B1 O3 (both seeds, keys and pad), A4 O2 and A4 O4 (both seeds) pass on it too."
   ],
   "next": [
-   "For the verifier: build a8eaf200814a, ready to verify; the recovery brief's 'Before calling it ready' list is run on it and passes (C6 apart, below).",
-   "Route R is no valid second route for the labs until a verifier amends b3lib.mjs's mark window (RECOVERY/B3.md); route P on seed 20261207 passed.",
-   "C6 gives no regression signal here: set aside on stage-1-build, it fails there and here alike only for want of a LEDGER.wet() read, which no B3 change touches.",
-   "Lints need the ready-start modules: node harness/determinism_lint.mjs --root . --modules /home/claude/ready-start/node_modules; LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node harness/numbers.mjs; node harness/dead_rules.mjs --src src --modules /home/claude/ready-start/node_modules.",
-   "Runner hygiene: each oracle in its own background command, stopped only by its own process id with SIGKILL; never stop a queue's shell (in slice 3 that closed A6's browser mid-walk).",
-   "If the verification fails, the attempt is the third and last: the step is set aside in build/DECISIONS.md with what fails (RECOVERY/B3.md 'Limits')."
+   "Ready to verify: the verifier's check of B2f on build ed1c215fa54a. If it fails, mend on this branch from its failure note.",
+   "Named for the verifier: the edges script drove at no edge on either seed (Triangle is Get out at the wheel), so O6 saw no cab reversed into a wall and O1's slopes rest on the other scripts.",
+   "Named, read by no B2f oracle: the camera jumps 8.7 m in one step with Frank on foot near the driving yard's south edge (x 16, y 114), the same on both seeds; O10 reads the walking lab alone.",
+   "A4 O4 now takes 16 minutes for both seeds (8 a seed, about 40 ms a logic step with its drawing on the software renderer) against run.mjs's 20-minute limit per oracle; on 15 Dec it took 5. Not traced."
   ],
   "files": [
-   "src/takecar.js: the yard's parked car records, the timed entry and force, G.lab.driving, the yard save snapshot",
-   "src/state.js: drivenCar(), the one reader of the car Frank drives",
-   "src/drive.js: stepCar and exitPoint on drivenCar(); yardBodies and footClear make the yard cars solid; restoreDriveCab takes the saved study state",
-   "src/main.js: the yard camera (yardCam), placeDriveStart (initYardTake), loadWeek (yardRestore)",
-   "src/render/sync.js and src/render/parkedcars.js: the parked cars drawn as themselves, Frank's seat in the car he drives",
-   "src/render/rig.js: the driving pose put on at once",
-   "test/builder/b3_take_boot.mjs: the builder's own test of the mend (node test/builder/b3_take_boot.mjs DIST SEED; SHOTS=dir for the pictures)",
-   "build/RECOVERY/B3.md: what attempt 3 had to change and the runs owed before ready"
+   "test/builder/b2f-faults.mjs: the oracles' fault kinds applied to one faults.json (O9, O11 and the --only halves)",
+   "test/oracles/B2f/pt/lib/checklist.mjs (read-only): reset() presses Triangle, getIn() looks 1.5 s after the press; why the edges script reaches nothing and why cannot-get-in trips",
+   "data/verbs.json key.car_out (Get out on Y / Triangle) and data/labs.json drive_yard.getin (enter 120 steps, exit 60), the rows those readings meet",
+   "src/qr/world.js, src/render/maptown.js, src/player.js, src/main.js: B-224 (the drawn yard walls), unchanged this slice"
   ],
   "tests_ran": [
    {
-    "test": "slices 1 and 2: node test/oracles/B3/run.mjs /home/claude/dist-b3 --seed 1990 (twice), --seed 20261207 (twice, once with --route P) on build a8eaf200814a",
-    "result": "O1 to O7 pass every run, the same record each time: O3 121 rows at 0.876 and 122 at 0.69 by keys and pad; O4 change heard; O5 one save (81,179 and 80,266 bytes) at 30, 60 and 144 fps, moved 73.3 m; O6 entries 120 steps both sides, exit 60; O7 offStart 0, sameTrack true; route P O2 18 of 18"
+    "test": "node build.mjs on the branch as merged (no src or data change since slice 1)",
+    "result": "build ed1c215fa54a, the same id as slices 1 to 3: dist current"
    },
    {
-    "test": "slices 1 and 2: node test/builder/b3_take_boot.mjs /home/claude/dist-b3 1990 and 20261207",
-    "result": "41 of 41 hold on both seeds"
+    "test": "test/oracles/B2f/run.mjs dist --seed 1990 --only O1,O2,O3,O4,O5,O6,O7,O12, whole, build ed1c215fa54a (11:49 to 12:32)",
+    "result": "O1, O2, O3, O4, O4b (up +1.74 m, down -1.22 m, turned 150.4 degrees, 0 after), O5, O5b (F4, RB, no clash), O5c (back from 5.82 m in 10 steps), O6, O7 (gain 3,351), O12 PASS; exit 0"
    },
    {
-    "test": "slice 2: node test/oracles/B2/run.mjs /home/claude/dist-b3 --seed 1990, then --seed 20261207 (B2_KEYFRAMES and B2_AX11 in scratch)",
-    "result": "both seeds O1 to O4 and O7 pass; O5 and O6 false only for 'judge owed', their machine halves clean"
+    "test": "test/builder/b2f-faults.mjs on that run's faults.json (drive)",
+    "result": "O9 and O11 driving halves clean; kinds read by no B2f oracle: cab-under-ground-logic 526, prompt-wrong-buttons 2,470 (B3b), camera-jump 37, words-overlap 18, too-dark 2, cannot-get-in 5 groups (the tester's 1.5 s look), reset-wrong 1 (the tester's Triangle)"
    },
    {
-    "test": "slice 2: node test/oracles/A4/run.mjs /home/claude/dist-b3 (and --only O4)",
-    "result": "O1 to O4 pass on both seeds (the walk to Mickey's door; input within 100 ms; camera never inside, 831 samples)"
-   },
-   {
-    "test": "slice 2: node test/oracles/B1/run.mjs /home/claude/dist-b3 (stopped at the slice's end)",
-    "result": "O1 and O2 pass on both seeds (the Labs menu with the five labs; every walking drill whole by keys and by pad)"
-   },
-   {
-    "test": "slice 3: node build.mjs --out SCRATCH/dist-check",
-    "result": "build a8eaf200814a, ledger.js the same bytes as /home/claude/dist-b3's (sha256 3a6db1501cba1318...)"
-   },
-   {
-    "test": "slice 3: SHOTS=dir node test/builder/b3_take_boot.mjs /home/claude/dist-b3 1990",
-    "result": "41 of 41 hold (2 min 14 s); eight pictures looked at, the open car's first overview showed the game's camera (test mended, 5c1076bed)"
-   },
-   {
-    "test": "slice 3: lints: determinism_lint --root . --modules ready-start, numbers.mjs, dead_rules --src src, data_validator --data data, make_frozen --check, cover_check",
-    "result": "determinism 0 in 122 files, numbers 0 in 118, dead rules 0, data validator 0 failures in 292 files (0 of 9,809 records without src), frozen copies match, cover check 0 failures"
-   },
-   {
-    "test": "slice 3: node test/oracles/A6/run.mjs /home/claude/dist-b3 (started 11:13)",
-    "result": "no verdict: lost at 11:21 in seed 1990's unbroken core run when the builder paused the queue's shell (the tool ended the task and the runner's browser closed mid-walk); stopped; not a game fault. Pace: about 24 min a seed (the S01 walk about 6 min, the ten minutes about 4.5, twice)"
-   },
-   {
-    "test": "slice 3: node test/oracles/B1/run.mjs /home/claude/dist-b3 --only O3,O4,O5,O6 (O1 and O2 passed on this build in slice 2)",
-    "result": "O3 to O6 pass on both seeds, exit 0, 12 min: O3 Reset offStart 0 and the same track by keys and by pad; O4 the same record twice, moved 13.947 m; O5 the note kept across the reload; O6 footsteps by surface and gait (flagstone, setts, wet, tarmac; slow walk, walk, run) and door_creak_house heard"
-   },
-   {
-    "test": "slice 3: node test/oracles/A5/run.mjs /home/claude/dist-b3",
-    "result": "O1 to O4 pass on both seeds, exit 0, 14 min 22 s"
-   },
-   {
-    "test": "slice 3: node test/oracles/C6/run.mjs /home/claude/dist-b3 (C6_KEYFRAMES in scratch)",
-    "result": "O1 to O7 false on both seeds, each only for 'the game has no LEDGER.wet() read' (O6 also judge owed), 4 min 22 s. C6 is set aside, held for the look job; git grep finds no wet() read on stage-1-build either and B3's diff touches none: not a regression, no signal"
-   },
-   {
-    "test": "slice 3: SHOTS=dir node test/builder/b3_take_boot.mjs /home/claude/dist-b3 1990, the mended test (5c1076bed)",
-    "result": "41 of 41 hold, 2 min 18 s; the eight pictures looked at, both before overviews now drawn from above"
-   },
-   {
-    "test": "slice 3: node test/oracles/A6/run.mjs /home/claude/dist-b3 --only O1,O3,O4,O5",
-    "result": "O1, O3, O4, O5 pass on both seeds, exit 0, 6 min 23 s: v4 save continues (control at 44 steps, 0 m off, next save v5), v3 refused; saves at 0, 8, 83, 158 s, notice one span 0 to 5 s; Esc pauses in 1 step, RESUME focused, resumed in 1; save v5, 78,251 and 78,471 chars, 7 districts"
-   },
-   {
-    "test": "slice 4: node test/oracles/A6/run.mjs /home/claude/dist-b3 --seed 1990 --only O2",
-    "result": "O2 passes, exit 0, 14 min 23 s: the unbroken and the continued ten minutes read the same record (245,665 characters, 60 readings, no first difference); Continue gave control at step 44; faults 0, page errors 0"
-   },
-   {
-    "test": "slice 4: node test/oracles/A6/run.mjs /home/claude/dist-b3 --seed 20261207 --only O2",
-    "result": "O2 passes, exit 0, 14 min 58 s: the unbroken and the continued ten minutes read the same record (245,696 characters, 60 readings, no first difference); Continue gave control at step 44; faults 0, page errors 0"
+    "test": "test/oracles/A4/run.mjs dist --only O4, both seeds (12:32 to 12:48)",
+    "result": "A4-O4 PASS: 831 samples a seed, none in a wall or a body, both walks at Mickey's door ('Go into Mickey's'), no page errors; exit 0"
    }
   ]
- },
- "minutes": 33.0,
- "next_action": "Verify B3 attempt 3 on build a8eaf200814a (ready to verify)."
+ }
 }

@@ -9,7 +9,7 @@ import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
 import UI_TEXT from '../../data/ui-text.json' with { type: 'text' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
-import { num } from './data.js';
+import { num, text as tuneText } from './data.js';
 
 const MAP = JSON.parse(MAP_TEXT);
 const ROOMS = JSON.parse(ROOMS_TEXT).rooms;
@@ -189,6 +189,24 @@ for (const d of DOORS) {
   if (best) doorRoom.set(d.id, { room: best.id, nx: n[0], ny: n[1], plot: plot ? plot.id : null });
 }
 export const doorById = new Map(DOORS.map((d) => [d.id, d]));
+// B-221 (B2f; INV-24 "Enterable rooms: 1 (S01 Mickey's office; break-in rooms S12)"; the verifier's ruling on
+// B-220): a door opens onto its ground-floor room only where that room's plot has a built inside, as data/tune.json
+// kit.interiors lists them (the one owner of that fact). Every other door into a ground-floor room is locked while the
+// kit leaves its plot out: its leaf is drawn shut as every street door's is, its prompt names it locked
+// (data/ui-text.json prompt_tpl.door_locked) and pressing says so (prompts.rules.locked_default); it never puts him in
+// the room. A plot the kit row adds later opens by itself; doors with no room stay as they were.
+const BUILT_INSIDE = new Set(tuneText('kit.interiors').split(' ').filter(Boolean));
+const LOCKED_TPL = ((UI.prompts && UI.prompts.templates) || []).find((q) => q.id === 'prompt_tpl.door_locked');
+export const LOCKED_SAID = UI.prompts.rules.locked_default;
+const lockedDoor = new Map(); // door id -> its prompt
+for (const [id, e] of doorRoom) {
+  if (BUILT_INSIDE.has(e.plot)) continue;
+  const p = MAP.plots.find((q) => q.id === e.plot), name = (p && p.name) || roomName(e.room);
+  const said = LOCKED_TPL.text.replace('{name}', name);
+  lockedDoor.set(id, said.charAt(0).toUpperCase() + said.slice(1));
+}
+export const doorLocked = (id) => lockedDoor.has(id);
+export const lockedPrompt = (id) => lockedDoor.get(id) || null;
 export function doorRoomOf(id) {
   const e = doorRoom.get(id);
   return e ? { room: e.room, x: doorById.get(id).x + e.nx * K('door.inside_m'), y: doorById.get(id).y + e.ny * K('door.inside_m') } : null;

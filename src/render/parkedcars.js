@@ -38,7 +38,7 @@ const smoothstep = (a, b, x) => {
 };
 // colours of the parts that are not paint (linear, as the study's vertex colours)
 const DARK = [0.03, 0.03, 0.035], BUMP = [0.045, 0.045, 0.05], SEAT = [0.07, 0.07, 0.09], FASCIA = [0.045, 0.045, 0.05], SHELF = [0.05, 0.05, 0.055];
-const SLAT = [0.3, 0.3, 0.32], PIPE = [0.4, 0.4, 0.42], ROD = [0.2, 0.2, 0.2], WHITE = [1, 1, 1], DRY = [0.035, 0.036, 0.038];
+const STRIP = [0.2, 0.2, 0.21], SLAT = [0.3, 0.3, 0.32], PIPE = [0.4, 0.4, 0.42], ROD = [0.2, 0.2, 0.2], WHITE = [1, 1, 1], DRY = [0.035, 0.036, 0.038];
 
 // The study's little mesh builder (its gfx/core.js Geo), kept in the study's frame: x to the car's left, y up, z
 // forward, the ground at y = 0. into() hands a finished part to a dresser's bucket in the game's car frame (x
@@ -217,15 +217,18 @@ function shell(S, F) {
         }
       }
   for (const k in G) G[k].smooth();
-  // end caps (mostly hidden by the bumpers) and the arch liners: a dark tunnel behind each cut-out
-  const flat = new Geo();
+  // end caps: the nose and tail panels between the bumper and the lamps, in the body's paint (PC2 fix 2: they were
+  // drawn in black, and below the bumper that read as a flat black slab; the valance now closes the end below the
+  // bumper). uv: a plain white place of the livery sheet, so the paint's own colour comes through. And the arch
+  // liners: a dark tunnel behind each cut-out.
+  const flat = new Geo(), caps = new Geo(), CU = 0.003, CV = (0.75 / 1.9) * 0.5;
   for (const [i, dir] of [[0, -1], [ns - 1, 1]]) {
     const cy = (SILL + rings[i].T) / 2;
     for (const side of [1, -1])
       for (let j = 0; j < 19; j++) {
-        const c = flat.vert(0, cy, zs[i], 0, 0, dir, 0, 0), a = flat.vert(V[i][j][2] * side, V[i][j][1], zs[i], 0, 0, dir, 0, 0), b = flat.vert(V[i][j + 1][2] * side, V[i][j + 1][1], zs[i], 0, 0, dir, 0, 0);
-        if (side * dir > 0) flat.tri(c, a, b);
-        else flat.tri(c, b, a);
+        const c = caps.vert(0, cy, zs[i], 0, 0, dir, CU, CV), a = caps.vert(V[i][j][2] * side, V[i][j][1], zs[i], 0, 0, dir, CU, CV), b = caps.vert(V[i][j + 1][2] * side, V[i][j + 1][1], zs[i], 0, 0, dir, CU, CV);
+        if (side * dir > 0) caps.tri(c, a, b);
+        else caps.tri(c, b, a);
       }
   }
   for (const [az, ay, R] of arches)
@@ -243,7 +246,7 @@ function shell(S, F) {
         else flat.tri(kk, kk + 2, kk + 1);
       }
     }
-  return { paint: G.paint, dark: G.dark, glass: G.glass, flat };
+  return { paint: G.paint, dark: G.dark, glass: G.glass, flat, caps };
 }
 
 // A bumper with its valance: a C-section swept round one end of the car.
@@ -256,7 +259,9 @@ function bumper(S, front) {
   }
   const wE = widthAt(S, zEnd);
   for (let i = 1; i <= 4; i++) pts.push([wE * (1 - i / 4), zEnd]);
-  const prof = [[0.0, 0.262], [0.05, 0.3], [0.056, 0.47], [0.012, 0.52], [-0.02, 0.525]];
+  // PC2 fix 2: the bumper's face carries a grey rubbing strip along its middle, as a 1990 saloon's moulded bumper did
+  const prof = [[0.0, 0.262], [0.05, 0.3], [0.052, 0.355], [0.064, 0.362], [0.066, 0.4], [0.064, 0.418], [0.054, 0.425], [0.056, 0.47], [0.012, 0.52], [-0.02, 0.525]];
+  const segCol = [BUMP, BUMP, STRIP, STRIP, STRIP, STRIP, BUMP, BUMP, BUMP];
   const nrm = (i) => {
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1;
     return [(-tz / l) * sgn, (tx / l) * sgn]; // outward in (x, z)
@@ -267,11 +272,40 @@ function bumper(S, front) {
       for (let k = 0; k < prof.length - 1; k++) {
         const P = (pt, nn, pr) => [side * (pt[0] + nn[0] * pr[0]), pr[1], pt[1] + nn[1] * pr[0]];
         const A = P(pts[i], n0, prof[k]), Bq = P(pts[i + 1], n1, prof[k]), C = P(pts[i + 1], n1, prof[k + 1]), D = P(pts[i], n0, prof[k + 1]);
-        if (side * sgn > 0) g.quad(Bq, A, D, C);
-        else g.quad(A, Bq, C, D);
+        if (side * sgn > 0) g.quad(Bq, A, D, C, segCol[k]);
+        else g.quad(A, Bq, C, D, segCol[k]);
       }
     }
   return g;
+}
+// PC2 fix 2: the valance under a bumper, swept round the end as the bumper is: a body-coloured apron from the
+// bumper's foot down to the sill line, its lip turned in under the car, so nothing flat and dark hangs there.
+function valance(S, front) {
+  const g = new Geo(), pts = [], zEnd = front ? S.zF : S.zR, sgn = front ? 1 : -1, z0 = sgn * (S.axle + S.arch + 0.03);
+  const n = 12;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, z = z0 + (zEnd - z0) * (1 - Math.pow(1 - t, 2.2));
+    pts.push([widthAt(S, z), z]);
+  }
+  const wE = widthAt(S, zEnd);
+  for (let i = 1; i <= 4; i++) pts.push([wE * (1 - i / 4), zEnd]);
+  const prof = [[-0.06, 0.18], [-0.01, 0.185], [0.022, 0.2], [0.03, 0.23], [0.02, 0.265]];
+  const uv = [0.003, (0.75 / 1.9) * 0.5, 0.003, (0.75 / 1.9) * 0.5];
+  const nrm = (i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1;
+    return [(-tz / l) * sgn, (tx / l) * sgn];
+  };
+  for (const side of [1, -1])
+    for (let i = 0; i < pts.length - 1; i++) {
+      const n0 = nrm(i), n1 = nrm(i + 1);
+      for (let k = 0; k < prof.length - 1; k++) {
+        const P = (pt, nn, pr) => [side * (pt[0] + nn[0] * pr[0]), pr[1], pt[1] + nn[1] * pr[0]];
+        const A = P(pts[i], n0, prof[k]), Bq = P(pts[i + 1], n1, prof[k]), C = P(pts[i + 1], n1, prof[k + 1]), D = P(pts[i], n0, prof[k + 1]);
+        if (side * sgn > 0) g.quad(Bq, A, D, C, WHITE, uv);
+        else g.quad(A, Bq, C, D, WHITE, uv);
+      }
+    }
+  return g.smooth();
 }
 
 // One wheel: tyre and steel rim as a lathe with a painted face, at (cx, cy, cz); f is 1 on the car's left and -1 on
@@ -408,9 +442,12 @@ function carBody(B, kind, look, lean = 0) {
   sh.paint.into(B, 'paint', paint);
   sh.dark.into(B, 'trim', DARK);
   sh.flat.into(B, 'trim', DARK);
+  sh.caps.into(B, 'paint', paint);
   sh.glass.into(B, 'glass', WHITE);
-  bumper(S, true).into(B, 'trim', BUMP);
-  bumper(S, false).into(B, 'trim', BUMP);
+  bumper(S, true).into(B, 'trim');
+  bumper(S, false).into(B, 'trim');
+  valance(S, true).into(B, 'paint', paint);
+  valance(S, false).into(B, 'paint', paint);
   const R = F.wheel_radius_m, Wd = F.wheel_width_m, wg = new Geo();
   for (const z of [S.axle, -S.axle]) for (const f of [1, -1]) wheel(wg, f * (widthAt(S, z) - 0.032 - Wd / 2), R, z, f, R, Wd);
   wg.smooth().into(B, 'wheel');
@@ -449,6 +486,16 @@ function carBody(B, kind, look, lean = 0) {
     lens(s * 0.58, s * 0.655, ty[0], ty[1], false, [0.6, 0.28, 0.02]);
   }
   lg.into(B, 'bright');
+  if (look.lamps) {
+    // PC2 fix 7 (the build's review 13): the brake lamps, lit while the car brakes: the red lenses again, a touch
+    // proud of the unlit ones, in their own part that carLamps() shows and hides
+    const bl = new Geo();
+    for (const s of [-1, 1]) {
+      const za = zOn(ty[0], false) - 0.016, zb = zOn(ty[1], false) - 0.016, lo = Math.min(s * 0.36, s * 0.58) * k, hi = Math.max(s * 0.36, s * 0.58) * k;
+      bl.quad([hi, ty[0], za], [lo, ty[0], za], [lo, ty[1], zb], [hi, ty[1], zb], WHITE);
+    }
+    bl.into(B, 'brake', [1, 0.16, 0.1]);
+  }
   const [pw, ph] = F.plate_m, uv4 = [[0, 0], [1, 0], [1, 1], [0, 1]];
   {
     const x = S.zF + 0.062, z0 = 0.39 - ph / 2;
@@ -457,6 +504,7 @@ function carBody(B, kind, look, lean = 0) {
     B.quad('plateR', [xa, pw / 2, py[0]], [xa, -pw / 2, py[0]], [xb, -pw / 2, py[0] + ph], [xb, pw / 2, py[0] + ph], WHITE, uv4);
   }
   // ---- what the study's own car carries: grille slats, door mirrors, mud flaps, the tail pipe, an aerial
+  box('trim', 0, hy[0] + 0.065, zOn(hy[0] + 0.065, true) + 0.004, 0.52 * k, 0.12, 0.012, DARK); // the grille's black mesh behind the slats
   for (let q = 0; q < 4; q++) box('bright', 0, hy[0] + 0.02 + q * 0.03, zOn(hy[0] + 0.02 + q * 0.03, true) + 0.012, 0.5 * k, 0.012, 0.02, SLAT);
   const mz = S.front[1] - 0.19, mw = widthAt(S, mz);
   for (const s of [1, -1]) {
@@ -483,21 +531,33 @@ function carBody(B, kind, look, lean = 0) {
   if (kind === 'small_hatch' || kind === 'estate') wiper(S.rear[0] + 0.032, 0, 0.3, 0.3, true);
   // ---- inside, seen through the glass: the floor tub, the fascia, the seats, door cards, and the wheel on the right
   const tub0 = S.zR + 0.24, tub1 = S.front[1] + 0.07, wI = 1.36 * k;
-  box('trim', 0, 0.42, (tub0 + tub1) / 2, wI, 0.4, tub1 - tub0, DARK);
-  box('trim', 0, 0.86 + up, S.front[1] - 0.21, wI, 0.2, 0.42, FASCIA);
+  // PC2 fix 2 (17 Dec): the cabin's floor tub stops behind the rear seat (a van's at its bulkhead), as a real
+  // shell's does; it used to run on into the boot, where its dark back stood as a slab behind the rear bumper.
+  // Behind the seat a hatch or an estate has a flat load floor, seen through its tailgate glass; a saloon's boot is shut.
+  const seatBack = van ? -0.47 : Math.max(-1.2, S.rear[1] - 0.2) - 0.14, tubR = Math.max(tub0, seatBack);
+  box('trim', 0, 0.42, (tubR + tub1) / 2, wI, 0.4, tub1 - tubR, DARK);
+  if (!van && (kind === 'small_hatch' || kind === 'estate')) {
+    const y = 0.62;
+    B.quad('trim', G([-wI / 2, y, tub0]), G([wI / 2, y, tub0]), G([wI / 2, y, tubR]), G([-wI / 2, y, tubR]), SHELF);
+  }
+  // PC2 fix 3 (17 Dec): the fascia, the seats, their head restraints and the rear bench are shaped parts, not boxes:
+  // a soft loft over rounded rings (soft() below), a moulded fascia with the instrument hood over the wheel
+  // on the right and the centre stack, as a 1990 saloon's cabin reads through its glass.
+  fascia(B, S, k, up, wI);
   for (const x of [-0.36 * k, 0.36 * k]) {
-    box('trim', x, 0.5 + up, 0.02, 0.5, 0.14, 0.5, SEAT);
-    box('trim', x, 0.8 + up, -0.25, 0.48, 0.6, 0.12, SEAT);
-    box('trim', x, 1.14 + up, -0.27, 0.24, 0.16, 0.09, SEAT);
+    soft(B, { x: 0.02, y: x, z: 0.5 + up, sx: 0.5, sy: 0.5, sz: 0.15, dip: 0.025, nose: 0.03 }, SEAT); // the cushion
+    soft(B, { x: -0.25, y: x, z: 0.8 + up, sx: 0.13, sy: 0.49, sz: 0.62, lean: 0.24, bolster: 0.05, lumbar: 0.015 }, SEAT); // the back
+    soft(B, { x: -0.31, y: x, z: 1.2 + up, sx: 0.1, sy: 0.25, sz: 0.15, lean: 0.12, pillow: true }, SEAT); // the head restraint
+    for (const py of [-0.06, 0.06]) B.cyl('trim', -0.31, x + py, 1.08 + up, 1.14 + up, 0.006, 0.006, 6, ROD);
   }
   if (van) {
     // no glass behind the cab: a bulkhead behind the seats
     const bh = topAt(S, -0.45) - 0.1;
     box('trim', 0, (0.22 + bh) / 2, -0.45, 2 * (S.halfW - 0.08), bh - 0.22, 0.04, DARK);
   } else {
-    const bz = Math.max(-1.2, S.rear[1] - 0.2), s0 = S.zR + 0.22;
-    box('trim', 0, 0.52, bz + 0.28, 1.26 * k, 0.14, 0.48, SEAT);
-    box('trim', 0, 0.78, bz, 1.26 * k, 0.5, 0.12, SEAT);
+    const bz = Math.max(-1.2, S.rear[1] - 0.2), s0 = S.zR + 0.22, bw = 1.26 * k;
+    soft(B, { x: bz + 0.28, y: 0, z: 0.52, sx: 0.48, sy: bw, sz: 0.15, dip: 0.02, nose: 0.03, seats: 2 }, SEAT);
+    soft(B, { x: bz, y: 0, z: 0.79, sx: 0.13, sy: bw, sz: 0.52, lean: 0.2, bolster: 0.035, lumbar: 0.012, seats: 2 }, SEAT);
     box('trim', 0, 0.9, (s0 + bz) / 2 - 0.03, 1.3 * k, 0.04, bz - s0 - 0.06, SHELF); // the parcel shelf, or an estate's load cover
   }
   for (const s of [1, -1]) {
@@ -517,6 +577,56 @@ function carBody(B, kind, look, lean = 0) {
   }
 }
 
+// ---- PC2 fix 3: soft furnishings and the fascia, in the game's car frame (x forward, y to the left, z up) ----
+// A padded part as a loft over rounded rings across its width, closed at both ends by rings drawn in to a point, so it
+// has no flat sides and no hard corners. o: centre (x, y, z), size (sx deep, sy wide, sz tall); lean tips its top back
+// (radians); bolster thickens its front at the sides; lumbar swells its front at the lower back; dip hollows the top
+// (a seat's cushion); nose rounds the front edge down; pillow rounds every way; seats: the number of places along it
+// (a bench's two dips).
+function soft(B, o, col) {
+  const N = 18, L = o.lean || 0, cl = Math.cos(L), sl = Math.sin(L), hw = o.sy / 2;
+  const across = [-1, -0.97, -0.88, -0.7, -0.35, 0, 0.35, 0.7, 0.88, 0.97, 1];
+  const shrink = [0.25, 0.72, 0.93, 1, 1, 1, 1, 1, 0.93, 0.72, 0.25];
+  const secs = [];
+  for (let i = 0; i < across.length; i++) {
+    const t = across[i], f = o.pillow ? Math.sqrt(Math.max(0.06, 1 - t * t)) : shrink[i], side = Math.abs(t), ring = [];
+    const seatT = o.seats ? Math.abs(Math.sin(((t + 1) / 2) * Math.PI * o.seats)) : 1 - side;
+    for (let j = 0; j < N; j++) {
+      const a = (j / N) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      // a rounded square (superellipse) in (depth, height)
+      let u = Math.sign(ca) * Math.pow(Math.abs(ca), 0.45) * (o.sx / 2) * f, w = Math.sign(sa) * Math.pow(Math.abs(sa), 0.45) * (o.sz / 2) * f;
+      if (u > 0 && o.bolster) u += o.bolster * smoothstep(0.55, 0.95, side);
+      if (u > 0 && o.lumbar) u += o.lumbar * Math.max(0, 1 - Math.abs(w / (o.sz / 2) + 0.35) * 2.2) * seatT;
+      if (w > 0 && o.dip) w -= o.dip * seatT * Math.max(0, ca * 0.5 + 0.5) * (1 - side * side);
+      if (o.nose && u > 0 && w > 0) w -= o.nose * Math.pow(Math.max(0, ca), 3);
+      ring.push([o.x + u * cl - w * sl, o.y + t * hw, o.z + u * sl + w * cl]);
+    }
+    secs.push(ring);
+  }
+  B.loft('trim', secs, col);
+}
+// The fascia: a moulded profile in (forward, up) swept across the cabin, its top under the screen, the instrument
+// hood standing over the wheel on the right (the car's right is y below 0), the centre stack running down to the
+// tunnel; closed at both doors by rings drawn in.
+function fascia(B, S, k, up, wI) {
+  const x1 = S.front[1], z0 = 0.77 + up;
+  const base = [[x1, 0.2], [x1 - 0.2, 0.21], [x1 - 0.36, 0.205], [x1 - 0.4, 0.18], [x1 - 0.39, 0.1], [x1 - 0.35, 0.03], [x1 - 0.33, -0.03], [x1 - 0.27, -0.05], [x1 - 0.1, -0.02], [x1, 0.06]];
+  const hood = [[0, 0], [0, 0.03], [-0.03, 0.09], [-0.04, 0.1], [-0.02, 0.06], [0, 0.02], [0, 0], [0, 0], [0, 0], [0, 0]];
+  const stack = [[0, 0], [0, 0], [0, 0], [0, 0], [-0.02, 0], [-0.08, -0.06], [-0.14, -0.16], [-0.12, -0.2], [0, -0.1], [0, 0]];
+  const ys = [1, 0.985, 0.94, 0.7, 0.3, 0.12, 0, -0.12, -0.22, -0.3, -0.55, -0.72, -0.8, -0.94, -0.985, -1];
+  const secs = ys.map((t) => {
+    const y = (t * wI) / 2, side = Math.abs(t), f = side > 0.98 ? 0.86 : side > 0.93 ? 0.96 : 1;
+    const h = t < -0.2 && t > -0.8 ? smoothstep(-0.2, -0.32, t) * smoothstep(-0.8, -0.68, t) : 0; // over the wheel
+    const c = smoothstep(0.24, 0.06, side); // the centre stack
+    const cx = x1 - 0.2, cz = z0 + 0.08;
+    return base.map((p, j) => {
+      const px = p[0] + hood[j][0] * h + stack[j][0] * c, pz = z0 + p[1] + hood[j][1] * h + stack[j][1] * c;
+      return [cx + (px - cx) * f, y, cz + (pz - cz) * f];
+    });
+  });
+  B.loft('trim', secs, FASCIA);
+}
+
 // B2: the firm's cab, the game's one cab (INV-26; 4.6.1), built by the same carBody as every parked car (one car
 // code), with the firm's roof sign (data/vehicles.json firm_fleet.roof_sign: MICKEY'S CARS, no roof light) and plate.
 let CAB_MATS = null;
@@ -530,6 +640,7 @@ function cabMats() {
     bright: std(0.35, 0.12),
     glass: new THREE.MeshStandardMaterial({ color: 0x9fb7c4, transparent: true, opacity: 0.42, roughness: 0.12, metalness: 0.1, depthWrite: false, side: THREE.DoubleSide }),
     sign: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
+    brake: new THREE.MeshBasicMaterial({ color: 0xff2a1a, side: THREE.DoubleSide, toneMapped: false }),
   };
   return CAB_MATS;
 }
@@ -557,7 +668,7 @@ export function carSeat(model) {
 const YARD_PAINT = new Map();
 export function buildYardCar(o = {}) {
   const kind = KIND_OF[o.model] || 'family_saloon', doors = Number.isInteger(o.doors) ? o.doors : 4, plate = o.plate || '';
-  const M = cabMats(), B = new Dresser(), look = { paint: hex(o.colour || '#6a6f66') };
+  const M = cabMats(), B = new Dresser(), look = { paint: hex(o.colour || '#6a6f66'), lamps: true };
   B.at(0, 0, 0, 0, () => B.piece(() => carBody(B, kind, look)));
   const key = kind + '/' + doors;
   if (!YARD_PAINT.has(key)) YARD_PAINT.set(key, new THREE.MeshStandardMaterial({ map: liveryOf(kind, doors), vertexColors: true, roughness: 0.34, metalness: 0.05, side: THREE.DoubleSide }));
@@ -585,7 +696,7 @@ export function buildCab(o = {}) {
   const col = (VEH.colours || []).find((c) => c.id === first.colour);
   const colour = o.colour || (col && col.hex) || '#e9e9e4', plate = o.plate || first.plate || 'E412 TKL', signText = o.sign || (fleet.roof_sign && fleet.roof_sign.text) || "MICKEY'S CARS";
   const M = cabMats(), S = rule('car_family_saloon'), k = S.halfW / 0.82, B = new Dresser();
-  const look = { paint: hex(colour) }, base = topAt(S, -0.15) + 0.015, signY = [1.0, 0.84, 0.16];
+  const look = { paint: hex(colour), lamps: true }, base = topAt(S, -0.15) + 0.015, signY = [1.0, 0.84, 0.16];
   B.at(0, 0, 0, 0, () =>
     B.piece(() => {
       carBody(B, 'family_saloon', look);
@@ -614,6 +725,11 @@ export function buildCab(o = {}) {
     group.add(pl);
   }
   return group;
+}
+
+// PC2 fix 7: a yard car's brake lamps on or off (the part named '... brake' that carBody draws when look.lamps is set)
+export function carLamps(group, braking) {
+  for (const m of group.children) if (/ brake$/.test(m.name)) m.visible = !!braking;
 }
 
 // A small hash of what was built (places, colours, which materials), so the model's name changes whenever the car does.

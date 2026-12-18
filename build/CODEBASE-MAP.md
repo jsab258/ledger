@@ -90,7 +90,7 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/qr/params.js: exports GROUPS, PARAM_DEFS, TORQUE_RPMS, affectsDrives, defaultParams
 - src/qr/util.js: exports MPH, PI, angDiff, approach, clamp, clamp01, damp, fbm, hash2, hyp, lerp, rng, sign, smoothstep, sq, table, vnoise
 - src/qr/vehicle.js: exports BODY, SUB, Vehicle, worldGround
-- src/qr/world.js: exports SURF, baseY, env, groundY, hillSlope, puddleAt, surfaceType, weatherNow
+- src/qr/world.js: exports FEET, SURF, baseY, drawnGroundAt, drawnWallDepth, env, feetPlane, feetPlaneAt, groundY, hillSlope, ledgeHits, puddleAt, setDrawnGround, setDrawnWalls, setGroundReach, surfaceType, weatherNow
 - src/render/actors.js: exports buildChar, holdProp, poseChar, realiseChar
 - src/render/bloom.js: exports BloomChain
 - src/render/cars.js: exports buildCar, carLights, setCarEnv
@@ -106,7 +106,7 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/render/look.js: exports LOOK, airNow, colourFilter, lookClock, lookCut, lookHex, lookInside, lookMacro, lookMeasureFrame, lookMeasured, lookNow, lookNum, lookPaint, lookStep, lookStepDue, lookSwitch, lookTones, lookWantsMeasure, lookWet, spellNow, sunAt, whiteBalance
 - src/render/maptown.js: exports buildMapTown, mapTown
 - src/render/motion.js: exports DepthNote, MotionBlur
-- src/render/parkedcars.js: exports buildCab, buildYardCar, cabSeat, carSeat, driverSeat, parkCars
+- src/render/parkedcars.js: exports buildCab, buildYardCar, cabSeat, carLamps, carSeat, driverSeat, parkCars
 - src/render/rig.js: exports buildCharR, holdPropR, loadPeople, peopleInfo, peopleReady, poseCharR, poseClip, realiseChar
 - src/render/rooms.js: exports buildRooms, rooms
 - src/render/sync.js: exports LOD, S, buildActors, charOf, setMarker, syncActors, toScreen

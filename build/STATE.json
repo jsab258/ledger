@@ -807,9 +807,14 @@
     {
      "n": 1,
      "from": "review 12",
-     "status": "open",
+     "status": "closed",
      "green_count": "out until a verifier writes its oracle and it is mended",
-     "what": "The walking lab's Turns drill is drawn almost black: 81% of each drill frame near black at the lab clock's 15:36, the terrace a silhouette against a dusk sky, and the camera puts a lamp post between it and Frank, so he is a dark shape with no feet seen. Rubric fail: scene readable and people grounded, in frames 2 to 5."
+     "what": "The walking lab's Turns drill is drawn almost black: 81% of each drill frame near black at the lab clock's 15:36, the terrace a silhouette against a dusk sky, and the camera puts a lamp post between it and Frank, so he is a dark shape with no feet seen. Rubric fail: scene readable and people grounded, in frames 2 to 5.",
+     "closed": {
+      "at": "2026-12-18T18:01+01:00",
+      "by": "hb-20261218-1743-verify",
+      "how": "B2f green: O8 (every street drill readable, the playtester's too-dark check) passes twice on both seeds"
+     }
     },
     {
      "n": 2,
@@ -886,9 +891,14 @@
     {
      "n": 2,
      "from": "review 13",
-     "status": "open",
+     "status": "closed",
      "green_count": "out until a verifier writes its oracle and it is mended",
-     "what": "In the Driving yard the cab's brake lamps never light. With the pad's LT held from step 300 and the cab slowing from about 13 mph, its tail lamps at step 351 are the same dull red as at rest (measured mean (126, 61, 54) against (123, 32, 37) and (129, 34, 38) in the frames before and after). sync.js holds the street cab's lamps off whenever the yard runs (carLights(S.cab, ... !labDrive ...)), and the yard's own cab, parkedcars.js buildCab, says 'Not ported: ... lit lamps'. A car braking with no brake light does not match its state. Rubric fail: action matching state."
+     "what": "In the Driving yard the cab's brake lamps never light. With the pad's LT held from step 300 and the cab slowing from about 13 mph, its tail lamps at step 351 are the same dull red as at rest (measured mean (126, 61, 54) against (123, 32, 37) and (129, 34, 38) in the frames before and after). sync.js holds the street cab's lamps off whenever the yard runs (carLights(S.cab, ... !labDrive ...)), and the yard's own cab, parkedcars.js buildCab, says 'Not ported: ... lit lamps'. A car braking with no brake light does not match its state. Rubric fail: action matching state.",
+     "closed": {
+      "at": "2026-12-18T18:01+01:00",
+      "by": "hb-20261218-1743-verify",
+      "how": "B2f green: the brake lamps oracle passes twice on both seeds"
+     }
     }
    ]
   },
@@ -962,7 +972,7 @@
     1.0
    ],
    "mark": "first, Opus",
-   "status": "ready",
+   "status": "green",
    "attempts": 2,
    "slices": 4,
    "slices_left": 0,
@@ -1024,6 +1034,12 @@
     "check": "2 oracles (O11)",
     "commit": "b714fd1c5",
     "what": "build 7f6ef36b8594 (stage-1-wip/B2f 0f9bfda68 merged with stage-1-build 911daa4d5): check 1 guard judged acceptable (the three guarded changes are the second account's, before slice 1); the driving playtester whole, seed 1990, clean for every B2f oracle; the slice 4 hand-off's own recording replayed on the walking lab, seed 1990: O11 frank-under-ground 4 trips, 0.50 m under the drawn yard ground by the wall behind 6 Quay Street (x 106, y 20). Not run: the rest of the walking run, seed 20261207, own plays, checks 3 to 7. Failure note and picture on stage-1-wip/B2f"
+   },
+   "verified": {
+    "at": "2026-12-18T18:01+01:00",
+    "by": "hb-20261218-1743-verify (with hb-20261218-1250-verify, hb-20261218-1346-verify, hb-20261218-1453-verify, hb-20261218-1543-verify and hb-20261218-1643-verify)",
+    "build": "ed1c215fa54a",
+    "checks": "1 guard clean (the same four guarded changes as attempt 1's check 1, judged acceptable there); 2 every B2f oracle (O1 to O13) twice on both seeds and both labs, the same verdicts, the walking lab's one too-dark trip under load not seen again alone; 3 route R on seed 20261207 (pickRoute), the driving yard: B2-O2 with its reload twin at mark 415, the same save text at 30, 60 and 144 frames a second and after the reload, faults 0; 4 A4-O4 (camera never inside, both seeds) and B1-O3 (Reset, keys and pad, both seeds) pass; 5 determinism lint 0 in 122 files, numbers lint 0, dead rules 0, data validator 0 failures in 292 files, cover check 0 failures, faults 0 in every run; 6 B-213 to B-224 accepted (lines in DECISIONS.md), no new trigger, routine override, spawn point, money holder or deed; 7 rows 1.2.1 1.2.2 6.11.1 6.11.2 homed, hand-off valid, no save bump; 8 no EARLIER-WORK entry serves B2f, no floor. Pictures: none judged."
    }
   },
   {
@@ -6406,6 +6422,13 @@
    "by": "hb-20261217-1447-verify",
    "share": 2.0,
    "note": "first green, attempt 3, three verify roles"
+  },
+  {
+   "step": "B2f",
+   "at": "2026-12-18T18:01+01:00",
+   "by": "hb-20261218-1743-verify",
+   "share": 0,
+   "note": "first green, attempt 2, six verify roles; closes B1 finding 1 and B2 finding 2"
   }
  ],
  "side_list": [],
@@ -6663,37 +6686,8 @@
   }
  ],
  "in_hand": {
-  "step": "B2f",
-  "job": "check, attempt 2",
-  "by": "hb-20261218-1250-verify, hb-20261218-1346-verify, hb-20261218-1453-verify, hb-20261218-1543-verify and hb-20261218-1643-verify",
-  "at": "2026-12-18T17:34+01:00",
-  "wip": "993571019",
-  "base": "c3baf0be8 (stage-1-build), merged clean in the verifier's copy; build ed1c215fa54a",
-  "check1": "done: read-only guard names the same 4 guarded changes as attempt 1's check 1 (build/HANDOFF-PC2.md, build/diag/B2f-a1-frank-under-ground.jpg, data/tune.json, the frozen drive-lib.mjs), judged acceptable there; commit guard clean; DECISIONS.md and PROGRESS.md only added at the end",
-  "check2_runs": {
-   "walk seed 1990 (--only O8,O10,O13, whole, 12:51 to 13:38, run beside the driving run on 4 cores, load about 6)": "FAIL O8: one too-dark trip, 59% near black, mean 24, script walk-drill-rooms, 'Tight rooms: camera all round', first step 2843 (picture and replay in build/diag/B2f-a2-v1-P23-too-dark.*); O8b, O10, O13 PASS; O9 and O11 walking halves clean (faults: too-dark 1, drill-not-done 2, prompt-wrong-buttons 1)",
-   "drive seed 1990 (--only O1,O2,O3,O4,O5,O6,O7,O12, whole, 12:51 to 13:45, beside the walking run)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean (no frank-in-solid, cab-in-solid, frank-under-ground or frank-floating)",
-   "walk seed 1990 again, alone (13:47 to 14:20)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean (faults: drill-not-done 2, prompt-wrong-buttons 1). The first run's one too-dark trip did not come back alone: read as the shared machine's load on the drawn frames, not the game's; named for the advisor as a load-sensitive reading of O8",
-   "walk seed 20261207, alone (14:20 to 14:52)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean (faults: drill-not-done 2, prompt-wrong-buttons 1)",
-   "drive seed 20261207, alone (14:53 to 15:40)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean (kinds no B2f oracle reads: cannot-get-in 5, too-dark 2, camera-jump 1, words-overlap 1, reset-wrong 1, prompt-wrong-buttons 1, cab-under-ground-logic 1)",
-   "walk seed 1990, second pass, alone (15:46 to 16:15)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean; no fault the B2f oracles read. Same verdicts as the first pass's solo run; O8b's pictures the same to within render noise (the doors drill 0.3986 near black against 0.3976)",
-   "walk seed 20261207, second pass, alone (16:16 to 16:42)": "PASS O8, O8b, O10, O13; O9 and O11 walking halves clean; same verdicts as the first pass",
-   "drive seed 1990, second pass (16:44 to 17:31, run beside the seed 20261207 driving run on 4 cores)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean; machine faults no B2f oracle reads the same kinds and counts as the first pass (cannot-get-in 5, too-dark 2, camera-jump 1, words-overlap 1, reset-wrong 1, prompt-wrong-buttons 1, cab-under-ground-logic 1); O4b and O7 figures the same (turned 150.4, braking red 3351)",
-   "drive seed 20261207, second pass (16:44 to 17:31, beside the seed 1990 driving run)": "PASS all: O1, O2, O3, O4, O4b, O5, O5b, O5c, O6, O7, O12; O9 and O11 driving halves clean; machine faults the same kinds and counts as its first pass"
-  },
-  "next": "Check 2 done. Owed: checks 3 to 7: check 3, a second route (Routes P R: a perturbation by seed from harness/perturb.mjs on one lab); check 4, the targeted regression (A4 O4 and B1 O3, once each); check 5, the invariants over those runs; check 6, the audits drafted below; check 7, handoff_check (VALID at 17:00 on the up-to-date copy) and the rows. Fifth session on this check, past the three-session line as at C5b and B2; carried on, not failed, since every run so far passes: for the advisor to rule.",
-  "pictures": "none judged",
-  "audits_draft": {
-   "B-213": "accept: played, never set; no new number",
-   "B-214 and its note": "accept: camHandSwing sits in src/qr/params.js, the study camera's own tuning table beside camLag, because data/tune.json is guarded; carry its move into data when the row is free; the driving lab's camera jumps (1.7 m in the drag, 8.7 m on foot near the yard's south edge) are read by no B2f oracle: named for the advisor",
-   "B-215": "the verifier's own amendment, accepted at the time",
-   "B-216": "accept the branch's drive-lib.mjs (reads the Reset from data/labs.json); refreeze it in build/frozen-drivers.json at green",
-   "B-217, B-218, B-219": "accept",
-   "B-220, B-221": "accept, per the O8 ruling of 22:50: doors onto plots kit.interiors leaves out are locked, read from the row",
-   "B-222, B-223": "accept",
-   "B-224": "accept; the vault places (1.1.8) and yard gates not designed, carried in the hand-off's not_designed"
-  },
-  "check2": "done: every B2f oracle passes twice with the same verdicts on both labs and both seeds, build ed1c215fa54a (stage-1-wip/B2f 993571019 brought up to date with stage-1-build 6fdfac6ce, no code moved)"
+  "step": null,
+  "note": "B2f green at 18:01 on 18 Dec by hb-20261218-1743-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
