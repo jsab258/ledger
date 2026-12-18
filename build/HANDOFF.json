@@ -2,25 +2,20 @@
  "kind": "slice",
  "step": "B2f",
  "attempt": 2,
- "slice": 3,
- "run": "hb-20261218-1043-build",
+ "slice": 4,
+ "run": "hb-20261218-1148-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-18T11:48+01:00",
- "status": "paused",
+ "written": "2026-12-18T12:52+01:00",
+ "status": "ready to verify",
  "what_changed": [
-  "No game code changed in this slice: the branch as merged (stage-1-build's review 15 and the advisor's line, no src or data change) builds ed1c215fa54a (B-224, the back yards' walls solid to the walk), which every run here used.",
+  "No game code changed in this slice: the branch as merged builds ed1c215fa54a (B-224, the back yards' walls solid to the walk), the same id as slices 1 to 3; every run here used it.",
   "build/PROGRESS.md: the slice's results, one line each."
  ],
  "files_touched": [
   "build/PROGRESS.md",
   "build/HANDOFF.json"
  ],
- "failing_oracles": [
-  {
-   "oracle": "O1 to O7, O12 and the driving halves of O9 and O11, seed 1990",
-   "last_error": "not run on build ed1c215fa54a: one whole driving run takes about 40 minutes and seed 20261207's filled this slice; the verifier's whole driving run on seed 1990 was clean on 7f6ef36b8594, before B-224 (which changed Frank's walk only)"
-  }
- ],
+ "failing_oracles": [],
  "open_items": {
   "not_designed": [
    "Vaulting a yard's low fence or wall at a vault place (1.1.8, Q19): not built; the vault places' fences are still walked through, and every other yard wall now stops him with no way over (B-224).",
@@ -50,34 +45,32 @@
    }
   ],
   "proxies": [
-   "The edges script of the whole driving run (seed 20261207) drove at no edge: its reset presses Triangle, which at the wheel is Get out (data/verbs.json key.car_out, his layout of 7 Dec), so from its first pass Frank stood beside a parked cab and all 31 passes ended 'could not reach the run-up'. O6 ('the camera never inside a solid when the cab reverses into a wall') and O1's slopes and rises were read only on what the other scripts drove (the owner list's drive by the east bank, x 79 to 81, y 65 to 66, and its get-outs on a slope and against a wall; the out-and-in script's flags at 7 in 100 and the snooker hall's wall); no cab reversed into a wall in the run. Named for the verifier; the oracles are read-only to the builder.",
-   "The P40 replay stands in for the walk into the wall between yards 4 and 6: its recorded presses now stop at the first yard wall, on The Quay's pavement (qs_ada_yard), so the old trip's place is not reached at all; no probe walked him from inside yard 4 into that wall to see him stopped there.",
-   "Seed 1990's driving lab on build ed1c215fa54a still stands on the verifier's whole run on 7f6ef36b8594 (before B-224, which changed only Frank's walk) until the next slice's run."
+   "The edges script of both whole driving runs (seed 20261207 in slice 3, seed 1990 here) drove at no edge: its reset presses Triangle, which at the wheel is Get out (data/verbs.json key.car_out), so Frank stood beside a parked cab and all 31 passes on each seed ended 'could not reach the run-up'. O6 ('the camera never inside a solid when the cab reverses into a wall') and O1's slopes and rises were read only on what the other scripts drove (the owner list's drive by the east bank, its get-outs on a slope and against a wall; the out-and-in script's flags at 7 in 100 and the snooker hall's wall); no cab reversed into a wall in either run. Named for the verifier; the oracles are read-only to the builder.",
+   "The P40 replay stands in for the walk into the wall between yards 4 and 6: its recorded presses now stop at the first yard wall, on The Quay's pavement (qs_ada_yard), so the old trip's place is not reached at all; no probe walked him from inside yard 4 into that wall to see him stopped there."
   ],
   "player_moments": [
    "The back yards behind The Quay and Quay Street are now walled as drawn: from the Quay drills the playtester could not reach the walls of Ada's, Rinaldi's or 6 Quay Street (best 8.2 to 17.1 m); a player who walked into the yards through their walls before now meets a 2 m wall with no prompt, vault or way round named, and gets in only by a gate from the ginnel.",
    "On the pad, the playtester following the cues still could not finish Tight rooms (stuck at 'Turn left inside the room (hold A)') or Doors and prompts (stuck at the pick) in 45 s each: the cues name keys, not pad controls (B3b's words).",
-   "Driving lab, seed 20261207, Frank on foot about the yard (the edges script's wander after Triangle got him out): the camera jumped 8.7 m in one step near the yard's south edge (x 15.7, y 114.4) and 3.9 m by the start while he hardly moved; on the cab's mouse turn it moved 1.5 to 1.7 m a step, and on getting out by pad on a slope (x 46.6, y 23.9) 6.7 m. O10 reads the walking lab alone; named, not traced.",
-   "Driving lab, on foot beside the cab against the snooker hall's wall: the picture was dim twice (3 to 6% near black, mean brightness 33 and 37 of 255 against the tester's 40). O8 reads the walking lab alone; named, not traced.",
-   "cannot-get-in (5 trips, pad and keys) is not a blocked player: the game seats Frank 2.0 s after the press (data/labs.json drive_yard.getin.enter_steps 120, inside 1.2.3's 1.5 to 2.5 s) and the frozen tester looks at 1.5 s; each time he was seated and the script drove on."
+   "Driving lab, both seeds, Frank on foot about the yard (the edges script's wander after Triangle got him out): the camera jumped 8.7 m in one step near the yard's south edge (x 16, y 114) while he hardly moved, the same place and size on both seeds (seed 1990: 37 trips in 5 scripts, also 11 steps at x 47, y 24 getting out by pad on a slope, and at the cab's mouse turn and the snooker hall's wall). O10 reads the walking lab alone; named, not traced.",
+   "Driving lab, both seeds, on foot beside the cab against the snooker hall's wall: the picture was dim twice (3 to 6% near black, mean brightness 33 and 37 of 255 against the tester's 40). O8 reads the walking lab alone; named, not traced.",
+   "cannot-get-in (5 groups on each seed, pad and keys, flat, slope and wall) is not a blocked player: the game seats Frank 2.0 s after the press (data/labs.json drive_yard.getin.enter_steps 120, inside 1.2.3's 1.5 to 2.5 s) and the frozen tester looks at 1.5 s; each time he was seated and the script drove on."
   ]
  },
  "owed_art": [],
  "decision_lines": [],
  "minutes": 65,
  "faults": [],
- "next_action": "Run the whole driving run on seed 1990 first thing, in the background (node test/oracles/B2f/run.mjs dist --seed 1990 --only O1,O2,O3,O4,O5,O6,O7,O12, about 40 minutes), then its O9 and O11 driving halves (node test/builder/b2f-faults.mjs /tmp/ledger-oracles-B2f/pt-drive-1990/faults.json drive); if all pass, hand off ready to verify on build ed1c215fa54a: seed 20261207 is clean on both labs, seed 1990's walking lab is clean, B1 O3 passes; A4 O4 had no verdict in 17 minutes (run it after the driving run if time allows, about 20 minutes, else it falls to the verifier's targeted regression).",
+ "next_action": "The verifier's check of B2f on build ed1c215fa54a (attempt 2's last slice): every B2f oracle passed on both seeds from whole runs (driving: seed 1990 here, 11:49 to 12:32, seed 20261207 in slice 3; walking: seed 1990 in slice 1, seed 20261207 in slice 2), and B1 O3, A4 O2 and A4 O4 pass on it. Named for the check: the edges script drove at no edge on either seed (its reset is Triangle, Get out at the wheel), so O6 saw no cab reversed into a wall; the on-foot camera jump in the driving lab (8.7 m at x 16, y 114, both seeds) is read by no B2f oracle; A4 O4 took 16 minutes for both seeds against run.mjs's 20-minute limit (5 minutes on 15 Dec).",
  "working_note": {
   "built": [
    "Nothing new in the game this slice: build ed1c215fa54a (B-224, the back yards' walls solid to the walk) is still the branch's build.",
-   "Clean on build ed1c215fa54a: seed 20261207, both labs (walking in slice 2, driving here); seed 1990's walking lab (slice 1); B1 O3 by keys and pad, both seeds; A4 O2 (slice 1). A4 O4 had no verdict: still walking S01 after 17 minutes, stopped at the wrap-up."
+   "Every B2f oracle passes on both seeds on build ed1c215fa54a, each from a whole run: seed 1990 walking (slice 1) and driving (here); seed 20261207 walking (slice 2) and driving (slice 3). B1 O3 (both seeds, keys and pad), A4 O2 and A4 O4 (both seeds) pass on it too."
   ],
   "next": [
-   "The whole driving run on seed 1990, first thing, in the background: node test/oracles/B2f/run.mjs dist --seed 1990 --only O1,O2,O3,O4,O5,O6,O7,O12 (40 minutes on seed 20261207: playtester 10:46 to 11:24, its edges script 26 minutes of that, then O5c, O4b and O7 two minutes). One browser at a time: nothing else beside it.",
-   "Then node test/builder/b2f-faults.mjs /tmp/ledger-oracles-B2f/pt-drive-1990/faults.json drive for the O9 and O11 driving halves.",
-   "Then A4 O4 if the time allows (node test/oracles/A4/run.mjs dist --only O4; over 17 minutes for both seeds, no verdict this slice): one browser at a time, after the driving run.",
-   "If all pass: ready to verify (the last slice of attempt 2). Name for the verifier that the edges script drove at no edge (Triangle is Get out at the wheel), so O6 saw no cab reversed into a wall.",
-   "Still unobserved, keep watching: a yard gate on the hill as a step of 0.27 to 0.44 m (render/sync.js climbs the drawn feet at 2.5 m/s); no run has tripped O11 on this build."
+   "Ready to verify: the verifier's check of B2f on build ed1c215fa54a. If it fails, mend on this branch from its failure note.",
+   "Named for the verifier: the edges script drove at no edge on either seed (Triangle is Get out at the wheel), so O6 saw no cab reversed into a wall and O1's slopes rest on the other scripts.",
+   "Named, read by no B2f oracle: the camera jumps 8.7 m in one step with Frank on foot near the driving yard's south edge (x 16, y 114), the same on both seeds; O10 reads the walking lab alone.",
+   "A4 O4 now takes 16 minutes for both seeds (8 a seed, about 40 ms a logic step with its drawing on the software renderer) against run.mjs's 20-minute limit per oracle; on 15 Dec it took 5. Not traced."
   ],
   "files": [
    "test/builder/b2f-faults.mjs: the oracles' fault kinds applied to one faults.json (O9, O11 and the --only halves)",
@@ -87,24 +80,20 @@
   ],
   "tests_ran": [
    {
-    "test": "node build.mjs on the branch as merged (stage-1-build's review 15 and the advisor's line merged in, no src change)",
-    "result": "build ed1c215fa54a, the same id as the last two slices': dist current"
+    "test": "node build.mjs on the branch as merged (no src or data change since slice 1)",
+    "result": "build ed1c215fa54a, the same id as slices 1 to 3: dist current"
    },
    {
-    "test": "test/oracles/B2f/run.mjs dist --seed 20261207 --only O1,O2,O3,O4,O5,O6,O7,O12, whole, build ed1c215fa54a (10:46 to 11:26)",
-    "result": "O1, O2, O3, O4, O4b (up +1.74 m, down -1.22 m, turned 150.4 degrees, 0 after), O5, O5b (F4, RB, no clash), O5c, O6, O7 (gain 3,351), O12 PASS; exit 0"
+    "test": "test/oracles/B2f/run.mjs dist --seed 1990 --only O1,O2,O3,O4,O5,O6,O7,O12, whole, build ed1c215fa54a (11:49 to 12:32)",
+    "result": "O1, O2, O3, O4, O4b (up +1.74 m, down -1.22 m, turned 150.4 degrees, 0 after), O5, O5b (F4, RB, no clash), O5c (back from 5.82 m in 10 steps), O6, O7 (gain 3,351), O12 PASS; exit 0"
    },
    {
     "test": "test/builder/b2f-faults.mjs on that run's faults.json (drive)",
-    "result": "O9 and O11 driving halves clean; kinds read by no B2f oracle: cab-under-ground-logic 523, prompt-wrong-buttons 2,446 (B3b), words-overlap 21, cannot-get-in 5 groups (the tester's 1.5 s look), reset-wrong 1 (the tester's Triangle)"
+    "result": "O9 and O11 driving halves clean; kinds read by no B2f oracle: cab-under-ground-logic 526, prompt-wrong-buttons 2,470 (B3b), camera-jump 37, words-overlap 18, too-dark 2, cannot-get-in 5 groups (the tester's 1.5 s look), reset-wrong 1 (the tester's Triangle)"
    },
    {
-    "test": "test/oracles/B1/run.mjs dist --only O3, both seeds (11:26 to 11:30)",
-    "result": "B1-O3 PASS: seeds 1990 and 20261207, keys and pad, 0 m off the start, the same track; exit 0"
-   },
-   {
-    "test": "test/oracles/A4/run.mjs dist --only O4, both seeds",
-    "result": "no verdict: still walking S01 after 17 minutes (11:30 to 11:47), stopped by its own process ids at the wrap-up; no line written"
+    "test": "test/oracles/A4/run.mjs dist --only O4, both seeds (12:32 to 12:48)",
+    "result": "A4-O4 PASS: 831 samples a seed, none in a wall or a body, both walks at Mickey's door ('Go into Mickey's'), no page errors; exit 0"
    }
   ]
  }
