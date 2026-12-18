@@ -6840,5 +6840,12 @@
    "at": "2026-12-18T06:45:00+01:00",
    "why": "His A at 06:45 to the advisor's question of 02:5x: B2f's attempt 2 may run (236 Claude builder minutes used against a planned top of 1.3 h; one oracle left, O11 on the walking lab, seed 1990, Frank 0.50 m under the yard ground behind 6 Quay Street). The cap is the minutes used plus four slices."
   }
+ },
+ "week_ceiling": {
+  "percent": 90,
+  "week_from": "2026-12-14T13:00:00+01:00",
+  "words": "yes I mean I might approve up to 90% today/tomorrow so we can get this done; yes if you think 90% is enough to finish b1-b3b completely until tomorrow using the 2nd account to help",
+  "set_at": "2026-12-18T09:50:00+01:00",
+  "source": "his words in the advisor chat, 18 Dec 09:47 and 09:48 (DECISIONS.md line of 18 Dec, advisor)"
  }
 }
