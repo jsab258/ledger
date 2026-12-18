@@ -964,9 +964,9 @@
    "mark": "first, Opus",
    "status": "building",
    "attempts": 2,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 298.8,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 362.8,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -5617,6 +5617,37 @@
    "session_ms": "not reported",
    "guard_faults": "read-only guard names 4 guarded changes, all before this slice and judged acceptable at attempt 1's check 1 (build/HANDOFF-PC2.md, data/tune.json, the frozen drive-lib.mjs: the second account's work; build/diag/B2f-a1-frank-under-ground.jpg: the verifier's own picture); the builder touched none; nothing restored; commit guard clean",
    "note": "Attempt 2, slice 1 (first of the four his cost cap allows). Ready-made start and preflight OK. Paused: O11 mended (B-224): the back yards' drawn brick walls are now solid to Frank's walk (src/qr/world.js setDrawnWalls, maptown.js, player.js, main.js); the cause was Frank walking through a 2 m yard wall between yards at different levels, not the wall's top read as ground. On build ed1c215fa54a: P40 replay no frank-under-ground; the whole walking run on seed 1990 passes O8, O8b, O10, O13 with O9 and O11 walking halves clean; A4 O2 passes; A4 O4 no verdict. Next: the walking run on seed 20261207, the driving run on both seeds with --own, B1 O3, A4 O4. Hand-off valid, committed at 43369f780."
+  },
+  {
+   "run": "hb-20261218-0850-build",
+   "role": "build",
+   "step": "B2f",
+   "start": "2026-12-18T08:50+01:00",
+   "end": "2026-12-18T09:57+01:00",
+   "minutes": 67,
+   "status": "paused",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T08:13+01:00",
+   "checkpoint": "c3a569670",
+   "builder_tokens": 127322,
+   "builder_ms": 3841525,
+   "builder_tokens_split": {
+    "fresh_input": 98,
+    "cache_read": 3913169,
+    "cache_write": 780950,
+    "output": 33126
+   },
+   "session_tokens": {
+    "fresh_input": 53,
+    "cache_read": 3163774,
+    "cache_write": 21316,
+    "output": 8864
+   },
+   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_ms": "not reported",
+   "guard_faults": "read-only guard names the same 4 guarded changes as slice 1, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
+   "note": "Attempt 2, slice 2. Paused, no game code changed (build ed1c215fa54a, the B-224 build). Walking run on seed 20261207 whole: O8, O8b, O10, O13 pass, O9 and O11 walking halves clean; so the walking lab passes on both seeds. The driving run on seed 20261207 ran over 34 minutes and was stopped at the wrap-up with no verdict (trips so far only kinds no B2f oracle reads). New probe test/builder/b2f-faults.mjs. Owed: the whole driving run on both seeds (about 36 minutes each), B1 O3, A4 O4; two slices left, no room for a mend if anything trips. Hand-off valid at dd4655b9b."
   }
  ],
  "reviews": [
