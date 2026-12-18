@@ -5709,7 +5709,8 @@
    "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
    "session_ms": "not reported",
    "guard_faults": "read-only guard names the same 4 guarded changes as slices 1 to 3, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
-   "note": "Attempt 2, slice 4 (last of the four). Ready-made start and preflight OK. Ready to verify on build ed1c215fa54a, no game code changed: seed 1990's whole driving run passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so every B2f oracle passes on both seeds from whole runs; A4 O4 passes on both seeds (16 minutes each, near run.mjs's 20-minute limit), B1 O3 and A4 O2 passed earlier. For the verifier: the frozen tester's edges script resets with Triangle, which at the wheel is Get out, so on both seeds no edge pass reached a run-up (O6 never saw a reverse into a wall); in the driving lab the camera jumps 8.7 m in one step with Frank on foot near the yard's south edge, read by no B2f oracle. Hand-off valid."
+   "note": "Attempt 2, slice 4 (last of the four). Ready-made start and preflight OK. Ready to verify on build ed1c215fa54a, no game code changed: seed 1990's whole driving run passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so every B2f oracle passes on both seeds from whole runs; A4 O4 passes on both seeds (16 minutes each, near run.mjs's 20-minute limit), B1 O3 and A4 O2 passed earlier. For the verifier: the frozen tester's edges script resets with Triangle, which at the wheel is Get out, so on both seeds no edge pass reached a run-up (O6 never saw a reverse into a wall); in the driving lab the camera jumps 8.7 m in one step with Frank on foot near the yard's south edge, read by no B2f oracle. Hand-off valid.",
+   "tracker": "written u-202612181249 (63 steps, 12 done)"
   }
  ],
  "reviews": [
