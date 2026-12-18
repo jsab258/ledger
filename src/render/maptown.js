@@ -10,7 +10,7 @@ import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
 import { dressStreet } from './dress.js';
 import { parkCars } from './parkedcars.js';
-import { setDrawnGround } from '../qr/world.js';
+import { setDrawnGround, setDrawnWalls } from '../qr/world.js';
 import { lookNum, lookHex, lookTones } from './look.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
@@ -1008,6 +1008,10 @@ export function buildMapTown(scene, offset, renderer) {
   // ---------- open plots: yards, the landing ----------
   const built = plots.filter((p) => p.building);
   const wallsDone = new Set();
+  // B2f (O11, B-224): the yards' brick walls as drawn, each a line and half its thickness, handed to the walk at the
+  // end (qr/world.js setDrawnWalls) so he is stopped where a wall is drawn; a vault place's fence is left out (the
+  // vault, 1.1.8, is not built yet, and it is the designed way over)
+  const WALL_T = 0.22, wallLines = [];
   function yard(p) {
     const g = new THREE.Group();
     g.name = p.id;
@@ -1048,7 +1052,8 @@ export function buildMapTown(scene, offset, renderer) {
         for (const [g0, g1] of [...gaps, [len, len]]) {
           if (g0 - s0 > 0.05) {
             const mid = (s0 + g0) / 2, ang = Math.atan2(uy, ux);
-            walls.push(longBox(g0 - s0, wallH + SKIRT, 0.22).rotateY(ang).translate(a[0] + ux * mid, Lv + (wallH - SKIRT) / 2, -(a[1] + uy * mid)));
+            walls.push(longBox(g0 - s0, wallH + SKIRT, WALL_T).rotateY(ang).translate(a[0] + ux * mid, Lv + (wallH - SKIRT) / 2, -(a[1] + uy * mid)));
+            wallLines.push([a[0] + ux * s0, a[1] + uy * s0, a[0] + ux * g0, a[1] + uy * g0, WALL_T / 2]);
             tops.push((beveled(g0 - s0, 0.07, 0.3) ? bevelBoxG(g0 - s0, 0.07, 0.3, BEVEL_M) : new THREE.BoxGeometry(g0 - s0, 0.07, 0.3)).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH + 0.035, -(a[1] + uy * mid)));
           }
           s0 = g1;
@@ -1073,7 +1078,8 @@ export function buildMapTown(scene, offset, renderer) {
       for (const c of [...gaps.map((m) => [m - gateW / 2, m + gateW / 2]), [len, len]]) {
         if (c[0] - s > 0.05) {
           const m = (s + c[0]) / 2, h = vault ? vault.height_m : wallH;
-          (vault ? fences : bricks).push(tbox(vert ? (vault ? 0.06 : 0.22) : c[0] - s, vert ? c[0] - s : vault ? 0.06 : 0.22, h, vert ? ax : ax + m, vert ? ay + m : ay, Lv));
+          (vault ? fences : bricks).push(tbox(vert ? (vault ? 0.06 : WALL_T) : c[0] - s, vert ? c[0] - s : vault ? 0.06 : WALL_T, h, vert ? ax : ax + m, vert ? ay + m : ay, Lv));
+          if (!vault) wallLines.push(vert ? [ax, ay + s, ax, ay + c[0], WALL_T / 2] : [ax + s, ay, ax + c[0], ay, WALL_T / 2]);
           if (!vault) copes.push(bbox(vert ? 0.3 : c[0] - s, vert ? c[0] - s : 0.3, 0.07, vert ? ax : ax + m, vert ? ay + m : ay, Lv + h));
         }
         s = c[1];
@@ -1426,6 +1432,7 @@ export function buildMapTown(scene, offset, renderer) {
       }
     });
     setDrawnGround(faces);
+    setDrawnWalls(wallLines);
   }
   return root;
 }

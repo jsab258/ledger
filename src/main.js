@@ -36,6 +36,7 @@ import { standInRoom, unstandRoom } from './game/mapstand.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
 import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES, blocked as walkBlocked } from './game/mapwalk.js';
+import { drawnWallDepth } from './qr/world.js';
 import { buildActors, syncActors } from './render/sync.js';
 import { loadPeople, peopleInfo, buildCharR, poseCharR, poseClip } from './render/rig.js';
 import {
@@ -1121,11 +1122,13 @@ function labDraw() {
 // radius) moves to the nearest clear place, searched in rings a quarter metre apart out to three metres
 function clearStart(t) {
   const r = RULES.tom.bodyRadiusMetres;
-  if (!walkBlocked(t.x, t.z, r)) return;
+  // B2f (B-224): and the yards' drawn walls
+  const solid = (x, z) => walkBlocked(x, z, r) || drawnWallDepth(x, z, r) > 0;
+  if (!solid(t.x, t.z)) return;
   for (let d = 0.25; d <= 3; d += 0.25)
     for (let k = 0; k < 16; k++) {
       const a = (k / 16) * Math.PI * 2, x = t.x + Math.sin(a) * d, z = t.z + Math.cos(a) * d;
-      if (!walkBlocked(x, z, r)) {
+      if (!solid(x, z)) {
         t.x = x;
         t.z = z;
         return;

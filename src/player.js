@@ -44,7 +44,7 @@ import {
   ROOM,
 } from './game/mapwalk.js';
 import { standInRoom, unstandRoom } from './game/mapstand.js';
-import { drawnGroundAt } from './qr/world.js';
+import { drawnGroundAt, drawnWallDepth } from './qr/world.js';
 const WALK_MPS = num('feel.walk_mps');
 const SLOW_WALK_MPS = num('feel.slow_walk_mps');
 const RUN_MPS = num('feel.run_mps');
@@ -822,6 +822,10 @@ function solidFor(x, z) {
   if (t.space !== 'street' && roomExists(t.space)) return blockedInRoom(t.space, x, z, TOMS.bodyRadiusMetres);
   if (t.space === 'street') {
     if (mapBlocked(x, z, TOMS.bodyRadiusMetres)) return true;
+    // B2f (O11, B-224): the walls drawn round the back yards stop him as they are drawn (qr/world.js, handed over by
+    // the drawing); like the cab and the posts, only a step that takes him deeper in, so he can always walk out
+    const wd = drawnWallDepth(x, z, TOMS.bodyRadiusMetres);
+    if (wd > 0 && wd > drawnWallDepth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
     const c = G.car,
       deeper = (cx, cz) => {
         const d = hyp(x, z, cx, cz);

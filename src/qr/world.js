@@ -63,6 +63,37 @@ export function drawnGroundAt(x, y, below = refY) {
   }
   return best;
 }
+// B2f (O11, B-224): the walls a man cannot walk through, handed over by buildMapTown as it draws them (the back
+// yards' brick walls, render/maptown.js yard()): each a line from (ax, ay) to (bx, by) of the map's frame and half its
+// drawn thickness, [ax, ay, bx, by, half]. Kept by the same cells as the ground, each wall in every cell within one
+// cell of it, so a body near a cell's edge still meets it.
+let WALLS = null;
+export function setDrawnWalls(walls) {
+  WALLS = new Map();
+  for (const w of walls) {
+    const x0 = Math.floor(Math.min(w[0], w[2]) / CELL) - 1, x1 = Math.floor(Math.max(w[0], w[2]) / CELL) + 1;
+    const y0 = Math.floor(Math.min(w[1], w[3]) / CELL) - 1, y1 = Math.floor(Math.max(w[1], w[3]) / CELL) + 1;
+    for (let a = x0; a <= x1; a++)
+      for (let b = y0; b <= y1; b++) {
+        const k = a * KEY + b;
+        if (!WALLS.has(k)) WALLS.set(k, []);
+        WALLS.get(k).push(w);
+      }
+  }
+  return walls.length;
+}
+// how far a body of radius rad standing at (x, y) of the map reaches into the drawn walls: 0 when clear of them all
+export function drawnWallDepth(x, y, rad) {
+  const l = WALLS && WALLS.get(Math.floor(x / CELL) * KEY + Math.floor(y / CELL));
+  if (!l) return 0;
+  let deep = 0;
+  for (const w of l) {
+    const dx = w[2] - w[0], dy = w[3] - w[1], l2 = dx * dx + dy * dy || 1;
+    const f = Math.max(0, Math.min(1, ((x - w[0]) * dx + (y - w[1]) * dy) / l2));
+    deep = Math.max(deep, rad + w[4] - Math.hypot(x - w[0] - dx * f, y - w[1] - dy * f));
+  }
+  return deep;
+}
 // B2f (B-217): the plane through a car's four tyre feet (least squares; height y over x and z in the study's frame,
 // the map's in the yard): y = my + a (x - mx) + b (z - mz). Each foot is the tyre's centre, suspension and all, less
 // its radius, plus its squash. With `drawn`, a foot is also lifted onto the highest drawn face under the tyre's
