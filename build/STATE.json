@@ -1059,8 +1059,8 @@
     2.0
    ],
    "mark": "first, Opus",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
@@ -1070,6 +1070,15 @@
     "at": "2026-12-18T15:30:00+01:00",
     "by": "advisor",
     "why": "his second account's round 2 (pc2/fix-b3, hand-off build/HANDOFF-PC2-2.md, tester on pc2/playtest-feel) checked as a step before B3b; his picks of 18 Dec 15:10 (car field of view at rest from the footage, about 78, the driving sheet and its test changed together; walking field of view 79 in place of 86); no more second-account jobs this week (his word of 15:10), so the builder brings the work in itself"
+   },
+   "red_commit": "5c4de1abf2cd254de03ad594de69647dcd9bb905",
+   "opened": {
+    "at": "2026-12-18T20:36+01:00",
+    "by": "hb-20261218-1743-verify, hb-20261218-1854-verify and hb-20261218-1956-verify",
+    "oracles": "test/oracles/B3f/ (O1 to O19), run by node test/oracles/B3f/run.mjs DIST [--out R.json] [--seed N] [--only O1,O7] [--quick] [--from DIR]; O1 to O15 from the frozen AI playtester (test/oracles/B3f/pt, from pc2/playtest-feel at c2b7ccbf2) on the drive, walk and b3 labs at its feel bands (feel-refs.json), O16 to O19 by own plays (own.mjs)",
+    "mark": "\"first, Opus\": checked and right (share 0; the second account's round 2, pc2/fix-b3, brought in by the builder as a step)",
+    "calibration": "test/oracles/B3f/README.md: red on the head (stage-1-build 003e9677f, game build ed1c215fa54a) on both seeds from the missing capability, O4 on seed 20261207 alone; O3, O5, O6, O8, O9, O10 and O19 pass on both seeds, kept as regression guards for the merge; O15 amended before the opening (a quarter may walk as slowly as a half)",
+    "note": "the replays of round 2 in jsab258/ledger-reading are unreachable from the cloud, so each fault kind is read over every lab's whole run (README)"
    }
   },
   {
@@ -5917,6 +5926,30 @@
    "session_tokens_note": "this role's share: the session's token_split.py --self less the review role's before it",
    "session_ms": "not reported",
    "note": "Second role of its session (after review 16). Went on with B3f's opening from the in_hand entry (the commit had not moved; its seed 1990 runs had died with their session). Wrote O16 to O19 (own.mjs) and amended O15; own plays red on both seeds except O19 (a guard); the tester's seed 1990 drive and walk runs finished; the reds and guards named in the README. Seed 20261207's three tester runs owed (in_hand). No pictures judged, so no blind judge call."
+  },
+  {
+   "run": "hb-20261218-1956-verify",
+   "role": "verify",
+   "step": "B3f",
+   "start": "2026-12-18T19:56+01:00",
+   "end": "2026-12-18T20:38+01:00",
+   "minutes": 42,
+   "status": "red",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 84,
+     "cache_read": 3977129,
+     "cache_write": 90337,
+     "output": 16403
+    },
+    "total": 4083953,
+    "messages": 43,
+    "models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "session_ms": "not reported",
+   "note": "Third and last session of B3f's opening, from the in_hand entry (stage-1-build had moved only by the advisor's B3b builder change, no game code). Ready-made start matched; build ed1c215fa54a. The tester's full runs on seed 20261207 of all three labs (drive and b3 together, walk ten minutes later: three at once, load under 5, 10 to 29 minutes each): O1, O2, O7, O11 to O15 red as on seed 1990; O4 red on this seed alone (too-dark, the camera against the yard's brick wall, the Finish's own clause); O3, O5, O6, O8, O9, O10 clean on both seeds, guards with O19. README tables written; 'B3f tests red' 5c4de1abf; status red, attempts 1, slices 0, slices_left 4. No pictures judged, so no blind judge call (the too-dark picture was read only to place its red against the Finish). First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6791,13 +6824,8 @@
   }
  ],
  "in_hand": {
-  "step": "B3f",
-  "job": "opening",
-  "by": "hb-20261218-1854-verify",
-  "at": "2026-12-18T19:50+01:00",
-  "build": "stage-1-build 003e9677f (no game code changed since 17f0c98b5, B2f green), game build ed1c215fa54a",
-  "done": "Second session of the opening. O16 to O19 written in test/oracles/B3f/own.mjs and wired into run.mjs; O15 amended (a quarter may walk as slowly as a half: round 2's own mend reads 0.9, 0.9, 1.17, 1.6). Own plays on both seeds, same figures on each: O16 red (none of the four plots in kit.interiors; the Doors drill takes him up to flat_kitchen; the fronts' 32 rays all met, a guard), O17 red (the yard's place line empty, so deed lines read 'on .'), O18 red (at Mickey's door with his back to it the camera looks 73.75 degrees down against the street's 12.2), O19 passes on both seeds (a guard for the merge). The tester's full runs on seed 1990, drive and walk (two at once, about 50 minutes each): O1 red (camera-jump 19), O2 red (cab-in-solid 1, the snooker hall), O7 red (camera-jump 1.7 m walking), O11 red (height-jump 11), O12 to O15 red (W8 86.776, M10_behind_m 5.507, M10_hfov0_deg 62; shares 1; 0, 0.9, 1.112, 1.6 m/s); O4, O5, O6, O8, O9, O10 clean on drive and walk, as O3, O5, O6, O8 to O11 were on seed 1990's b3 lab: guards. Every figure in the oracle's README calibration.",
-  "next": "Owed before 'B3f tests red': the tester's full runs on seed 20261207 of all three labs (drive, walk, b3), at most two at once (pt/playtest.mjs as run.mjs's playtest() starts it, about 50 minutes each under load, so start them at the session's start), each oracle's red or guard named as on seed 1990; then mark the guards in the README's table, commit 'B3f tests red', STATE B3f status red, attempts 1, slices 0, slices_left 4. The replays in jsab258/ledger-reading stay unreachable from this environment (README). This is the opening's third session: unfinished after it, the opening is blocked."
+  "step": null,
+  "note": "B3f tests red at 20:36 on 18 Dec by hb-20261218-1956-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
