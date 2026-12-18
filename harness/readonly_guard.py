@@ -64,6 +64,12 @@ def import_closure(repo, ref):
                 continue
             base = os.path.normpath(os.path.join(os.path.dirname(p), spec)).replace(os.sep, "/")
             for cand in (base, base + ".js", base + ".mjs", base + "/index.js"):
+                # the game's own data read by the game's own code is not part of what an oracle or the harness
+                # checks with: a data file reached only through a src/ import stays the builder's (audit of
+                # 18 Dec 2026, B3f flag B-226: harness/tests/door_tick_test.mjs's import of src/door.js had
+                # guarded all of data/tune.json since 14 Dec through src/game/data.js)
+                if cand.endswith(".json") and cand.startswith("data/") and p.startswith("src/"):
+                    break
                 if cand in names and cand not in seen:
                     seen.add(cand)
                     if cand.endswith((".js", ".mjs", ".cjs")):
