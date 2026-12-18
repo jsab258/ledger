@@ -1059,7 +1059,7 @@
     2.0
    ],
    "mark": "first, Opus",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 3,
    "slices_left": 1,
@@ -6061,6 +6061,24 @@
    },
    "session_tokens": "see the session's last role",
    "note": "Fifth role of its session; B3f slice 3, Opus builder 22:59 to 23:55. Built: the S01 walk driver mended for the 79 lens by cues alone (B-234); R2's pull by a power curve, car.pad_throttle_curve 0.6 (B-232); the yard in concrete at the Hook sheet's paving tone (B-233, B-236); the chase camera's look-ahead not run when the car's own way is blocked (B-235); the cab's free look at the hand swing's pace (B-237). Flagged O11 (B-238): the one height jump left (-0.74 m) is the yard's own Reset after backing down the north slope; asked to excuse the Reset's steps or rule the north edge walled. Results: O18 passes both seeds; A4-O2 passes both seeds; b3 lab whole and three drive-lab lists on seed 1990: only B3b's prompt-wrong-buttons; run.mjs --from passes O1, O2, O3, O5, O9, O13 (car 78, walk 79.0), O14 (0.181, 0.505, 0.783). Owed: drive-edges, the walk lab, all of seed 20261207, A4-O4, B1 O2 and O19, O16, O17. A container restart at about 23:25 stopped the keeper and cut the builder's whole drive lab and first A4 run; the keeper restarted at once, the lease held (refreshed 23:23). data/tune.json about 120 bytes under its cap. Guards: commit guard clean; the read-only guard names src/door.js (identical to stage-1-build's, the verifier's amendment) and test/drivers/S01/walk.mjs (unfrozen for B3f by the B-231 ruling) from the old merge-base 47a3110bb, the checkpoints not carrying the merge: no builder fault."
+  },
+  {
+   "run": "hb-20261218-2356-verify",
+   "role": "verify",
+   "step": "B3f",
+   "start": "2026-12-18T23:56+01:00",
+   "end": "2026-12-19T00:05+01:00",
+   "minutes": 9,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 275,
+    "cache_read": 21286300,
+    "cache_write": 207285,
+    "output": 64634
+   },
+   "session_tokens_note": "the whole session's own tokens over its six roles (hb-20261218-2043-build to this one), from token_split.py --self; the builders' are in their build lines",
+   "session_ms": "not reported",
+   "note": "Sixth and last role of its session. Flag B-238 ruled: O11 amended (stage-1-build 864ad0292): the frozen tester keeps a Reset's step and does not trip the cab's height across two drawn frames that span it, as its camera check already rested; the north edge not to be walled. O11 on stage-1-build's head, both seeds, owed before the check (README). A first ruling written as kind oracle ruling with kept false was pushed to stage-1-wip/B3f (65c9a4110) although handoff_check refused it (the schema takes a ruling only for a kept oracle; the check's exit was hidden by a pipe); replaced at once by the builder's own slice 3 hand-off with the ruling in its next action (c2579d140, valid). No game run, no picture judged."
   }
  ],
  "reviews": [
