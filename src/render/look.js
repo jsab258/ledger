@@ -72,6 +72,7 @@ export const LOOK = {
   curve: GRADE.tone_curve.points_in_out,
   roomLight: num('look.room_light_share'),
   roomLampGain: num('look.room_lamp_gain'), // PC2-2: a built room's own lamps, over the old one-light room
+  roomBounceGain: num('look.room_bounce_gain'), // PC2-2: their light back off the walls, in such a room
   bloom: { levels: lookNum('look.bloom_levels'), blend: lookNum('look.bloom_level_blend'), clamp: lookNum('look.bloom_clamp') },
   bloomDayMix: lookNum('look.bloom_day_mix'),
   halation: GRADE.bloom_halation.halation_red,

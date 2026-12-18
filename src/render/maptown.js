@@ -1027,8 +1027,15 @@ export function buildMapTown(scene, offset, renderer) {
     for (const q of rooms) {
       const qb = bb(q), list = [];
       for (const l of (q.light && q.light.lamps) || []) {
-        const lx = qb.x0 + l.x, ly = qb.y0 + l.y, top = Lv + (q.height_m || ceil);
-        if (lx < qb.x0 || lx > qb.x1 || ly < qb.y0 || ly > qb.y1) continue;
+        let lx = qb.x0 + l.x,
+          ly = qb.y0 + l.y;
+        const top = Lv + (q.height_m || ceil);
+        // PC2-2 (18 Dec): a lamp whose place falls outside its room (some rooms' lamps are given in another frame:
+        // Mickey's stair hall's bulb at 6.5 m in a hall 1.6 m deep) hangs over the room's middle, not nowhere
+        if (lx < qb.x0 || lx > qb.x1 || ly < qb.y0 || ly > qb.y1) {
+          lx = (qb.x0 + qb.x1) / 2;
+          ly = (qb.y0 + qb.y1) / 2;
+        }
         if (/pendant|bulb/.test(l.kind)) {
           flexes.push(box(0.015, 0.015, 0.55, lx, ly, top - 0.55));
           shades.push(cyl(0.07, 0.2, 0.16, lx, ly, top - 0.72, 14));

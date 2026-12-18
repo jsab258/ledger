@@ -17854,6 +17854,15 @@
    "chosen": true
   },
   {
+   "key": "look.room_bounce_gain",
+   "value": 1.6,
+   "unit": "",
+   "group": "look",
+   "src": "PC2-2, 18 Dec: in a room lit by its own lamps the indoor sky light (the bounce off pale walls and ceiling) is raised by this share; with the one lamp alone a wall turned from it read near black at the tester's check (Mickey's stair hall: 28% near black, mean 36 of 255); an estimate, lit rooms only",
+   "basis": "none",
+   "chosen": true
+  },
+  {
    "key": "look.room_light_share",
    "value": 0.31,
    "unit": "",

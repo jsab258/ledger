@@ -1093,6 +1093,7 @@ export function cameraInside() {
 }
 export function snapCam() {
   cam.snap = true;
+  cam.cuts = (cam.cuts || 0) + 1; // PC2-2: a deliberate cut (a door to another room, a reset), counted for the tester
 }
 const FEELT = RULES.game.feel; // the camera and turn faults measured on 20 Nov, mended (game/tune/feel.js)
 export function stepCamera(dt) {
@@ -1122,7 +1123,9 @@ export function stepCamera(dt) {
       cam.yawV = (cam.yawV || 0) + (w * w * err - 2 * w * (cam.yawV || 0)) * h;
       cam.yaw += cam.yawV * h;
     } else cam.yawV = 0;
-  } else if (!room && !mapRoom && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on)
+  } else if (!room && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on)
+    // PC2-2 (18 Dec): in the map's rooms too the camera comes round behind him as he walks (it stayed put indoors,
+    // so holding left only turned him to the camera's left and the Tight rooms drill's turn could never be done)
     cam.yaw +=
       clamp(angDiff(cam.yaw, t.ang), -N_DT_0P7 * dt, N_DT_0P7 * dt) * (Math.abs(angDiff(cam.yaw, t.ang)) > N_ABS_2P4 ? 0 : 1);
   if (F.on && F.T && !room && cam.idle > N_IDLE_0P8) {

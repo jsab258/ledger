@@ -632,6 +632,7 @@ export function setInside(room) {
     // PC2-2 (17 Dec): a room drawn from rooms.json is lit brighter, by look.room_lamp_gain, from its lamps' height;
     // any other room keeps its one lamp over the middle
     const lamps = room.id ? ROOM_LAMPS.get(room.id) : null;
+    fx.lampRoom = !!(lamps && lamps.length);
     if (lamps && lamps.length) {
       // over the room's middle, where its one light always hung, at its lamps' height: lit from the lamps' far
       // corner the near end by the street door fell dark (try 2); the eye adapts slowly from bright to dark, so a room
@@ -862,7 +863,9 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1, 0.62, n);
+  // PC2-2 (18 Dec): a room lit by its own lamps also gets their light back off its pale walls and ceiling (the
+  // bounce), so a wall turned from the one lamp is not near black (the tester: Mickey's stair hall, 28% near black)
+  hemi.intensity = ins ? 2.3 * LOOK.roomLight * (fx.lampRoom ? LOOK.roomBounceGain : 1) : lerp(3.1, 0.62, n);
   if (spell) {
     hemi.color.setRGB(SPELL_SKY[0], SPELL_SKY[1], SPELL_SKY[2]);
     hemi.intensity *= SPELL_SKY_SHARE;
