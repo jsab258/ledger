@@ -6771,5 +6771,13 @@
    "by": "advisor",
    "why": "Cleared ahead of the 08:42 start, which would pause on three failure events since B2's green: review 12's five findings are faults in green steps for the side list; B3's two failed attempts were Flash's two first tries under his rule (no code home for 1.2.10 and GV-01, then taking a parked car moved the cab), each found by its check and escalated properly; the third attempt goes to Opus as the rule says. No step's work is churning. The build goes on: B3's third attempt."
   }
- ]
+ ],
+ "cost_ok": {
+  "B2f": {
+   "minutes": 480,
+   "by": "his yes",
+   "at": "2026-12-18T06:45:00+01:00",
+   "why": "His A at 06:45 to the advisor's question of 02:5x: B2f's attempt 2 may run (236 Claude builder minutes used against a planned top of 1.3 h; one oracle left, O11 on the walking lab, seed 1990, Frank 0.50 m under the yard ground behind 6 Quay Street). The cap is the minutes used plus four slices."
+  }
+ }
 }
