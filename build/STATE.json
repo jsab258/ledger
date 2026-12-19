@@ -1061,9 +1061,9 @@
    "mark": "first, Opus",
    "status": "building",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 180,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 243,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -6079,6 +6079,39 @@
    "session_tokens_note": "the whole session's own tokens over its six roles (hb-20261218-2043-build to this one), from token_split.py --self; the builders' are in their build lines",
    "session_ms": "not reported",
    "note": "Sixth and last role of its session. Flag B-238 ruled: O11 amended (stage-1-build 864ad0292): the frozen tester keeps a Reset's step and does not trip the cab's height across two drawn frames that span it, as its camera check already rested; the north edge not to be walled. O11 on stage-1-build's head, both seeds, owed before the check (README). A first ruling written as kind oracle ruling with kept false was pushed to stage-1-wip/B3f (65c9a4110) although handoff_check refused it (the schema takes a ruling only for a kept oracle; the check's exit was hidden by a pipe); replaced at once by the builder's own slice 3 hand-off with the ruling in its next action (c2579d140, valid). No game run, no picture judged."
+  },
+  {
+   "run": "hb-20261219-0043-build",
+   "role": "build",
+   "step": "B3f",
+   "start": "2026-12-19T00:43+01:00",
+   "end": "2026-12-19T01:50+01:00",
+   "minutes": 67,
+   "status": "building",
+   "slice": 4,
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-19T00:13+01:00",
+   "checkpoint": "0ed74b3cb",
+   "builder_tokens": 190723,
+   "builder_ms": 3764691,
+   "builder_tokens_split": {
+    "fresh_input": 236,
+    "cache_read": 15578245,
+    "cache_write": 189311,
+    "output": 72749
+   },
+   "session_tokens": {
+    "fresh_input": 57,
+    "cache_read": 2195632,
+    "cache_write": 132346,
+    "output": 9621
+   },
+   "guard_faults_left": [
+    "src/door.js: guarded (imported by harness/ or test/oracles/), changed in slice 1 (checkpoint 500f8ffdd), not this slice",
+    "test/drivers/S01/walk.mjs: a frozen driver, unfrozen for B3f by the ruling on B-231 (374e32023), changed in slice 3, not this slice"
+   ],
+   "note": "Slice 4 of 4 (the last): paused. No game code changed (build 5e6597ead00f, slice 3's final). Lints clean. Own plays pass on both seeds: B3f O16, O17, O18; B1 O2 and O6 (O19); A4-O4. The frozen tester run by script (--only) on the drive and walk labs and whole on the b3 lab, both seeds: run.mjs --from reads O1 to O15 PASS on each seed, but whole drive and walk labs take 60 to 75 minutes here and were not run whole; still owed: the drive lab's own list on seed 20261207 and the walk lab's pace, turns and recentre drills. Owed to their owners (B-229) unchanged. Preflight OK; read-only guard on the builder's copy clean; commit guard clean. Slices left 0: the advisor decides the next move (BUILD-METHOD 4.2)."
   }
  ],
  "reviews": [
@@ -6991,7 +7024,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-18T22:13+01:00",
+   "at": "2026-12-19T00:13+01:00",
    "percent": 75
   }
  },
