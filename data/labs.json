@@ -125,30 +125,35 @@
  "labs": [
   {
    "id": "LAB-WALK",
+   "purpose": "How Frank walks, turns and stops, and how the camera follows him outdoors and in.",
    "name": "Walking and camera",
    "built": true,
    "src": "6.11.1"
   },
   {
    "id": "LAB-DRIVE",
+   "purpose": "The cab on open hardstanding: pulling away, steering, braking, getting in and out.",
    "name": "Driving yard",
    "built": true,
    "src": "6.11.1; B2"
   },
   {
    "id": "LAB-FIGHT",
+   "purpose": "Fists and holds, once it is built.",
    "name": "Fight ring",
    "built": false,
    "src": "6.11.1"
   },
   {
    "id": "LAB-STEALTH",
+   "purpose": "Being seen and heard, once it is built.",
    "name": "Stealth yard",
    "built": false,
    "src": "6.11.1"
   },
   {
    "id": "LAB-GUN",
+   "purpose": "Aim and recoil, once it is built.",
    "name": "Gun range",
    "built": false,
    "src": "6.11.1"
@@ -190,7 +195,7 @@
   {
    "id": "cam.street.lens_deg",
    "label": "Street camera lens",
-   "value": 86,
+   "value": 79,
    "unit": "deg",
    "source": "design value",
    "src": "5.8.1; data/tune.json cam.street.lens_deg"
@@ -215,6 +220,7 @@
  "drills": [
   {
    "id": "LAB-WALK-PACE",
+   "purpose": "Slow walk, walk and run on dry and wet ground, and how soon he stops.",
    "lab": "LAB-WALK",
    "file": "pace",
    "name": "Pace",
@@ -287,6 +293,7 @@
   },
   {
    "id": "LAB-WALK-TURNS",
+   "purpose": "Turning on the spot and on the move, and how the camera swings with him.",
    "lab": "LAB-WALK",
    "file": "turns",
    "name": "Turns",
@@ -329,6 +336,7 @@
   },
   {
    "id": "LAB-WALK-ROOMS",
+   "purpose": "Going into a small room: the camera closes in and never enters a wall.",
    "lab": "LAB-WALK",
    "file": "rooms",
    "name": "Tight rooms",
@@ -380,6 +388,7 @@
   },
   {
    "id": "LAB-WALK-DOORS",
+   "purpose": "A person, a door and a stair in reach at once: which one is offered first.",
    "lab": "LAB-WALK",
    "file": "doors",
    "name": "Doors and prompts",
@@ -405,9 +414,10 @@
     },
     {
      "kind": "in_room",
-     "room": "flat_kitchen",
-     "cue": "In the stair hall the door and the stair are in reach together: Tab (pad LB) opens the pick: choose the stair to the flat",
-     "src": "6.11.2 Doors and prompts; 6.1.1; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value"
+     "room": "mickeys_stair_hall",
+     "tried": "flat_kitchen",
+     "cue": "In the stair hall the door and the stair are in reach together: Tab (pad LB) opens the pick: choose the stair to the flat, locked for now",
+     "src": "6.11.2 Doors and prompts; 6.1.1; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value. B3f (B-227): the flat above is not drawn, so the stair is locked like B2f's doors and the goal is trying it (was: into flat_kitchen). B3f (B-229): a goal met in the stair hall by the pick (in_room, the locked way tried), so a player on the pad works it by the pick as goal 1"
     }
    ],
    "done": "complete",
@@ -420,6 +430,7 @@
   },
   {
    "id": "LAB-WALK-RECENTRE",
+   "purpose": "Letting go of the camera: how soon and how smoothly it comes back behind him.",
    "lab": "LAB-WALK",
    "file": "recentre",
    "name": "Camera re-centre",
@@ -536,6 +547,12 @@
    "level": 0.01,
    "under": -0.06,
    "blend_m": 26.0,
+    "barrier": {
+     "sides": "east",
+     "height_m": 0.9,
+     "thick_m": 0.3,
+     "src": "PC2-2 (17 Dec): east of the yard the land rises to the back yards' paving 2.4 to 3.1 m up within 6 to 15 m (it was eased down under them and left them standing on daylight); a cab driven into that bank head-on could tip onto its nose (round 1, recording P35). A yard is fenced where the ground beyond climbs: a low concrete wall along the yard's own east side, on its level ground, stops the cab before the bank (the yard's other sides rise under 0.75 m in 20 m and stay open). 0.9 m: a car park's concrete edge wall, above the cab's bumper and below its waist"
+    },
    "src": "builder's first values (B-192): the Driving yard's open hardstanding, level at the street's own height (0.01 m) on the map's empty land north-west of the Hook; 95 m by 96 m so the cab's 80 m ahead and 40 m each side is clear; under is where the drawn land is eased beneath it, blend_m the distance over which the land returns to its own height"
   },
   "reset": {
@@ -554,6 +571,8 @@
    "behind_m": 12.0,
    "side_m": 2.2,
    "top_mph": 55.0,
+   "keep_m": 5.0,
+   "keep_src": "PC2-2 (17 Dec): the chasing car is moved toward its place behind the car he drives and was never kept out of it: when the cab turned or stopped it drove through it (the first judge: a red car merged into the cab). It keeps this far from the car he drives, centre to centre: a car's length (4.2 m) and 0.8 m between",
    "src": "builder's first values: the chasing car follows 12 m behind and 2.2 m to the side, up to 55 mph, as quay-run police.js chases from behind"
   },
   "take_car": {
@@ -630,6 +649,7 @@
  "drive_drills": [
   {
    "id": "LAB-DRIVE-CORNERS",
+   "purpose": "Bends at speed: grip, lean and how the cab answers the wheel.",
    "lab": "LAB-DRIVE",
    "file": "corners",
    "name": "Corners",
@@ -675,6 +695,7 @@
   },
   {
    "id": "LAB-DRIVE-HANDBRAKE",
+   "purpose": "Locking the back wheels to swing the cab round, and catching the slide.",
    "lab": "LAB-DRIVE",
    "file": "handbrake",
    "name": "Handbrake",
@@ -711,6 +732,7 @@
   },
   {
    "id": "LAB-DRIVE-WETDRY",
+   "purpose": "The same run on a damp and a wet road: how much grip is lost.",
    "lab": "LAB-DRIVE",
    "file": "wetdry",
    "name": "Wet and dry",
@@ -749,6 +771,7 @@
   },
   {
    "id": "LAB-DRIVE-CHASE",
+   "purpose": "Pulling away with a police car close behind.",
    "lab": "LAB-DRIVE",
    "file": "chase",
    "name": "Chase",
@@ -785,6 +808,7 @@
   },
   {
    "id": "LAB-DRIVE-FARESTOP",
+   "purpose": "Getting in, driving off, stopping and getting out, as with a fare.",
    "lab": "LAB-DRIVE",
    "file": "farestop",
    "name": "Fare stop",
@@ -830,6 +854,7 @@
   },
   {
    "id": "LAB-DRIVE-QUAYEDGE",
+   "purpose": "Braking in time before the quay's edge.",
    "lab": "LAB-DRIVE",
    "file": "quayedge",
    "name": "Quay edge",

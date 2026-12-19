@@ -768,7 +768,7 @@ function doorPadSet(o) {
   if (!doorPad) doorPad = { index: 'door', connected: true, buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })), axes: [0, 0, 0, 0] };
   if (Number.isInteger(o.button) && doorPad.buttons[o.button]) {
     doorPad.buttons[o.button].pressed = !!o.down;
-    doorPad.buttons[o.button].value = o.down ? 1 : 0;
+    doorPad.buttons[o.button].value = o.down ? (Number.isFinite(o.value) ? o.value : 1) : 0; // a part-pressed trigger reads its travel
   } else if (o.axis === 0 || o.axis === 2) {
     const unit = (v) => Math.max(-1, Math.min(1, Number(v) || 0));
     doorPad.axes[o.axis] = unit(o.x);
@@ -1257,7 +1257,7 @@ function placeDriveStart(drill) {
   t.coat = false;
   t.puff = 0;
   t.still = 0;
-  t.zone = '';
+  t.zone = 'the yard'; // PC2-2: a knock in the yard is told as on the yard (empty, the notice read "something on .")
   G.played = 0;
   resetFootsteps();
   closePick();
@@ -2054,11 +2054,21 @@ function logic(dt) {
       // cab or a parked car he took); on foot in the yard, his own camera follows him, as in the walking lab
       if (lab.drive && G.tom.inCar && QR.CAB.live) {
         if (yardCam !== drivenCar()) {
-          cabCamReset(QR.CAB.veh, camera, cam);
+          cabCamReset(QR.CAB.veh, camera, cam, true); // PC2-2: getting in glides the view behind the car
           yardCam = drivenCar();
         }
         cabCamStep(dt, QR.CAB.veh, camera, cam);
       } else {
+        if (lab.drive && yardCam) {
+          // PC2-2 (17 Dec): getting out, his own camera starts from where the chase camera stood, looking at the car,
+          // and eases round behind him from there (it took up its old place from before he got in: a 1.8 m jump)
+          const dc = yardCam;
+          cam.px = camera.position.x;
+          cam.py = camera.position.y;
+          cam.pz = -camera.position.z - OLD.z;
+          cam.tx = dc.x;
+          cam.tz = dc.z;
+        }
         if (lab.drive) yardCam = null;
         stepCamera(dt);
       }

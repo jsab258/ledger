@@ -10,6 +10,8 @@ import { num } from '../game/data.js';
 export { THREE };
 // A4a (4.2.1, D19): the prototype's town is kept this far from the map's, which stands in map.json's own frame, until
 // Frank's walk moves onto the map (B-069). Its lamp map, water and rain read places in its own frame (world less this).
+// PC2-2: the lamps of each built room (scene frame), set where the room is drawn, read where its light is lit
+export const ROOM_LAMPS = new Map();
 export const OLD = new THREE.Vector3(0, 0, num('kit.old_town.offset_z_m'));
 export const U = {
   uOld: { value: OLD },

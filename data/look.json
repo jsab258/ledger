@@ -933,6 +933,24 @@
    ],
    "unit": "",
    "src": "5.12.7 (the presets' rain density: 0.5, 0.8, 1, 1 for low, medium, high and ultra; the game has the first three): the share of look.rain_streaks' most drops a preset draws, 4,500, 7,200 and 9,000 (5.12.4). C7 proves the presets"
+  },
+  {
+   "id": "look.cab_camera_enter_blend_s",
+   "value": 0.6,
+   "unit": "s",
+   "src": "PC2-2, 17 Dec: getting into a car the view glides behind it (GTA V and RDR2 blend the camera on entering, they never cut); length an estimate, under cam.blend_max_s (B3f, B-225: moved here from the row car.camera_enter_blend_s of pc2/fix-b3's data/tune.json, which is guarded to the builder)"
+  },
+  {
+   "id": "look.room_lamp_gain",
+   "value": 2.4,
+   "unit": "",
+   "src": "PC2-2, 17 Dec: the entry halls (Regent House, the snooker hall, Rita's) read too dark to play at noon (mean brightness 20 to 38 of 255, the tester's too-dark check); a built room is lit from its own lamps (rooms.json light.lamps) at this gain over the one-light room (B3f, B-225: moved here from the row look.room_lamp_gain of pc2/fix-b3's data/tune.json, which is guarded to the builder)"
+  },
+  {
+   "id": "look.room_bounce_gain",
+   "value": 1.6,
+   "unit": "",
+   "src": "PC2-2, 18 Dec: in a room lit by its own lamps the indoor sky light (the bounce off pale walls and ceiling) is raised by this share; with the one lamp alone a wall turned from it read near black at the tester's check (Mickey's stair hall: 28% near black, mean 36 of 255); an estimate, lit rooms only (B3f, B-225: moved here from the row look.room_bounce_gain of pc2/fix-b3's data/tune.json, which is guarded to the builder)"
   }
  ],
  "materials": [

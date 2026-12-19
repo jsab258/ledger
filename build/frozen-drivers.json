@@ -1,4 +1,5 @@
 [
+ "test/drivers/S01/walk.mjs",
  "test/drivers/S01/to-sheila.mjs",
  "test/drivers/lab-walking/doors.mjs",
  "test/drivers/lab-walking/lib.mjs",

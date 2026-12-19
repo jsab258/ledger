@@ -13,6 +13,8 @@ import { defaultParams } from './params.js';
 import { boxBox, boxCircle, resolve, M, HIT, CarProxy } from './collide.js';
 import { weatherNow, env, setGroundReach, ledgeHits } from './world.js';
 import { clamp, approach, MPH } from './util.js';
+import { pow } from './dmath.js';
+import { num } from '../game/data.js';
 import LABS from '../../data/labs.json' with { type: 'json' };
 import SOUNDS from '../../data/sounds.json' with { type: 'json' };
 import { cabAudio, cabGearDip } from '../audio.js';
@@ -20,6 +22,7 @@ import { cabAudio, cabGearDip } from '../audio.js';
 const DRIVING = RULES.driving;
 export const STEP = 1 / 120;
 const P = defaultParams();
+const PAD_THROTTLE_CURVE = num('car.pad_throttle_curve'); // B-232
 // B3 (6.11.3; light-weather.json weather.wet_road): the tyre model's wet-road grip factor follows the one wetness
 // value: grip = 1 - 0.31 x wetness. The study's Vehicle reads p.wetGrip (its wet branch) and p.heavyGrip on every
 // substep; these getters answer from the wetness world.js read this step, so the model and the drive log read one value.
@@ -211,7 +214,14 @@ function collide(dt, traffic) {
   }
   for (const t of traffic) {
     if (Math.abs(t.x - b.x) > 6 || Math.abs(t.z - b.z) > 6) continue;
-    if (!boxCircle(b, t.x, t.z, t.r)) continue;
+    if (t.box) {
+      // PC2-2: a standing car of the yard as a turned box (drive.js yardBodies); the solids above keep the box square
+      const s0 = Math.sin(t.ang), c0 = Math.cos(t.ang);
+      Object.assign(sbox, { x: t.x, z: t.z, ux: c0, uz: -s0, hu: t.hw, vx: s0, vz: c0, hv: t.hl }); // right-handed, as CarProxy's
+      const n = boxBox(b, sbox);
+      Object.assign(sbox, { ux: 1, uz: 0, vx: 0, vz: 1 });
+      if (!n) continue;
+    } else if (!boxCircle(b, t.x, t.z, t.r)) continue;
     resolve(px, null, REST.car, FRIC.car, move, null, cap, 0.02, CAB.crushV > 2 ? 0.1 * CAB.crushV : 0);
     note(t.parked ? 'parked' : 'car');
     b = px.sync();
@@ -249,7 +259,10 @@ export function stepCab(dt, inp, power, traffic) {
     const want = -hand * (inp.kx || 0);
     k.steer = approach(k.steer, want, STEP / (want === 0 || k.steer * want < 0 ? DRIVING.keysCentreRealSeconds : DRIVING.keysTurnToFullLockRealSeconds));
     // keys are not pedals either (the study's rates): they ramp, and a held brake key stops short of locking
-    const thr = analogPedals ? thrIn : thrIn > 0 ? 1 : 0,
+    // B3f (B-232): R2's travel opens the throttle by the pad's pedal curve, so the pull follows how far it is
+    // pressed (6.11.2; his brief of 17 Dec: a quarter press about a quarter of the pull); a straight map left the
+    // car's clutch slipping at part travel (0.01 of full R2's pull at 25%)
+    const thr = analogPedals ? (thrIn > 0 ? pow(thrIn, PAD_THROTTLE_CURVE) : 0) : thrIn > 0 ? 1 : 0,
       brk = analogPedals ? brkIn : brkIn > 0 ? P.keyBrakeMax : 0;
     k.thr = analogPedals ? thr : approach(k.thr, thr, STEP * (thr > k.thr ? P.keyThrottleIn : P.keyThrottleOut));
     k.brk = analogPedals ? brk : approach(k.brk, brk, STEP * (brk > k.brk ? P.keyBrakeIn : P.keyBrakeOut));

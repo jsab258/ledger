@@ -2659,15 +2659,15 @@
   },
   {
    "key": "car.camera_back_m",
-   "value": 5.8,
+   "value": 6.3,
    "unit": "m",
    "group": "car",
-   "src": "1.2.2; M10",
+   "src": "1.2.2; M10; PC2-2 (17 Dec): GTA V measured 6.3 m (FEEL-REFS-2026-12-17), inside the sheet's 5 to 6.5; was 5.8",
    "basis": "real",
    "chosen": true,
-   "band_min": 5,
-   "band_max": 6.5,
-   "note": "Game band; value is the middle, chosen."
+   "band_min": 5.8,
+   "band_max": 7.1,
+   "note": "Band from the measurement."
   },
   {
    "key": "car.camera_up_m",
@@ -2694,52 +2694,68 @@
    "note": "Game band; value is the middle, chosen."
   },
   {
+   "key": "car.camera_hand_swing_rad_s",
+   "value": 8,
+   "unit": "rad/s",
+   "group": "car",
+   "src": "1.2.2; B-214, B-229: 8, under the tester's 1.5 m camera-jump bar",
+   "basis": "game",
+   "chosen": true
+  },
+  {
+   "key": "car.pad_throttle_curve",
+   "value": 0.6,
+   "unit": "power",
+   "group": "car",
+   "src": "1.2.1; B-232: R2's travel to the throttle by this power, so the pull follows it (A_thr_share bands); builder's first value",
+   "basis": "game",
+   "chosen": true
+  },
+  {
    "key": "car.camera_fov_rest_deg",
-   "value": 62,
+   "value": 78,
    "unit": "deg",
    "group": "car",
-   "src": "1.2.2; M10",
+   "src": "1.2.2; M10; his pick of 18 Dec 15:10: about 78, GTA V measured 75 to 83 (FEEL-REFS-2026-12-17); was 62",
    "basis": "real",
    "chosen": true,
-   "band_min": 60,
-   "band_max": 65,
-   "note": "Game band; value is the middle, chosen."
+   "band_min": 75,
+   "band_max": 83,
+   "note": "B-229; the sheet's M10 and B2-O4 (60 to 65) owed to their owners."
   },
   {
    "key": "car.camera_fov_30mph_deg",
-   "value": 67,
+   "value": 84.3,
    "unit": "deg",
    "group": "car",
-   "src": "1.2.2; M10",
+   "src": "1.2.2; M10; his pick of 18 Dec: in proportion, 67 x 78/62 (B-229)",
    "basis": "real",
    "chosen": true,
-   "band_min": 64,
-   "band_max": 70,
-   "note": "Game band; value is the middle, chosen."
+   "band_min": 80.5,
+   "band_max": 88.1,
+   "note": "B-229: straight between the rest, 30, 60 and 90 mph rows; bands the sheet's x 78/62."
   },
   {
    "key": "car.camera_fov_60mph_deg",
-   "value": 74,
+   "value": 93.1,
    "unit": "deg",
    "group": "car",
-   "src": "1.2.2; M10",
+   "src": "1.2.2; M10; his pick of 18 Dec: in proportion, 74 x 78/62 (B-229)",
    "basis": "real",
    "chosen": true,
-   "band_min": 70,
-   "band_max": 78,
-   "note": "Game band; value is the middle, chosen."
+   "band_min": 88.1,
+   "band_max": 98.1
   },
   {
    "key": "car.camera_fov_90mph_deg",
-   "value": 81,
+   "value": 101.9,
    "unit": "deg",
    "group": "car",
-   "src": "M10",
+   "src": "M10; his pick of 18 Dec: in proportion, 81 x 78/62 (B-229)",
    "basis": "real",
    "chosen": true,
-   "band_min": 76,
-   "band_max": 86,
-   "note": "Prototype widens to 80.5 at 90 mph."
+   "band_min": 95.6,
+   "band_max": 108.2
   },
   {
    "key": "car.damage_forgiven_below_mph",
@@ -3113,10 +3129,10 @@
   },
   {
    "key": "cam.street.lens_deg",
-   "value": 86,
+   "value": 79,
    "unit": "deg",
    "group": "cam",
-   "src": "production/specs/camera.json; 5.8.1",
+   "src": "production/specs/camera.json; 5.8.1; his pick of 18 Dec 15:10: 79 (B-229)",
    "basis": "real",
    "chosen": false
   },
@@ -3373,10 +3389,10 @@
   },
   {
    "key": "cam.fov_default_deg",
-   "value": 86,
+   "value": 79,
    "unit": "deg",
    "group": "cam",
-   "src": "1.1.2",
+   "src": "1.1.2; his pick of 18 Dec 15:10: 79 (B-229)",
    "basis": "none",
    "chosen": false
   },
@@ -9843,33 +9859,36 @@
   },
   {
    "key": "feel.cab_view_across_at_rest_degrees",
-   "value": 62,
+   "value": 78,
    "unit": "deg",
    "group": "feel",
    "src": "prototype game/tune/feel.js:cabViewAcrossAtRestDegrees",
    "basis": "none",
    "chosen": false,
-   "status": "working"
+   "status": "working",
+   "note": "B-229: as car.camera_fov_rest_deg. Was 62."
   },
   {
    "key": "feel.cab_view_across_at30_mph_degrees",
-   "value": 80.5,
+   "value": 101.3,
    "unit": "deg",
    "group": "feel",
    "src": "prototype game/tune/feel.js:cabViewAcrossAt30MphDegrees",
    "basis": "none",
    "chosen": false,
-   "status": "working"
+   "status": "working",
+   "note": "B-229: the width at 90 mph, 80.5 x 78/62."
   },
   {
    "key": "feel.on_foot_view_up_down_degrees",
-   "value": 56,
+   "value": 49.75,
    "unit": "deg",
    "group": "feel",
-   "src": "prototype game/tune/feel.js:onFootViewUpDownDegrees",
+   "src": "prototype game/tune/feel.js:onFootViewUpDownDegrees; his pick of 18 Dec 15:10: walking 79 across",
    "basis": "none",
    "chosen": false,
-   "status": "working"
+   "status": "working",
+   "note": "B-229: 79.0 across at 16:9 (75 to 82 measured). Was 56 (86.8)."
   },
   {
    "key": "feel.subtitle_clears_after_real_seconds_at_most",
@@ -15547,14 +15566,14 @@
   },
   {
    "key": "code.top.player.l",
-   "value": 0.1,
+   "value": 0.05,
    "unit": "",
    "group": "code.top.player",
    "src": "carried from code at A3 (hb-20261208-2044-build): src/player.js line 535; builder's first value",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "pressing = l > 0.1,"
+   "note": "pressing = l > 0.05. PC2-2: 0.1 left a quarter push standing still."
   },
   {
    "key": "code.top.player.d",
@@ -15979,7 +15998,7 @@
    "value": 14,
    "unit": "per s",
    "group": "code.top.player",
-   "src": "PC2 fix 10 (17 Dec): the re-centre (H, pad R3) swings the camera behind him as a quick ease (about a third of a second from straight in front) instead of a cut, so the camera never jumps; builder's first value",
+   "src": "PC2 fix 10 (17 Dec): the re-centre (H, pad R3) eases the camera behind him (about a third of a second), never a cut; builder's first value",
    "basis": "code",
    "chosen": false,
    "status": "working",
@@ -16001,7 +16020,7 @@
    "value": 7,
    "unit": "rad/s",
    "group": "code.top.player",
-   "src": "PC2 fix 10 (17 Dec): the re-centre's swing never turns faster than this, so the camera travels at most about 0.6 m a step on its 5.4 m arm (a cut moved it 7.3 m); builder's first value",
+   "src": "PC2 fix 10 (17 Dec): the re-centre's fastest swing, at most about 0.6 m a step on its 5.4 m arm; builder's first value",
    "basis": "code",
    "chosen": false,
    "status": "working",
@@ -17390,10 +17409,10 @@
   },
   {
    "key": "kit.interiors",
-   "value": "qs_mickeys",
+   "value": "qs_mickeys quay_regent quay_snooker qs_ritas qs_laveracks",
    "unit": "",
    "group": "kit",
-   "src": "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids",
+   "src": "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids; PC2-2 (17 Dec): the four the walking lab's drills go into; B-229",
    "basis": "real",
    "chosen": false,
    "status": "working"

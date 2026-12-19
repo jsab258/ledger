@@ -13,6 +13,11 @@
    "src": "F01 (props within 2 m of the drawn zone's west and east ends are left out)"
   },
   {
+   "id": "door_clear_m",
+   "value": 2.2,
+   "src": "PC2-2 (17 Dec): the map's scatter put crates on the step of Quay Street 3, where the walking lab's Tight rooms drill starts Frank; a door's way in is kept clear of any prop cluster (crates two to four boxes and a spread of 0.75 m reach about 1.3 m from their point; 2.2 m keeps them off a 0.9 m door's step and the player's path to it)"
+  },
+  {
    "id": "crate_stack",
    "value": [
     2,
@@ -497,9 +502,11 @@
      0.48,
      0.11
     ],
-    "dry_patch_lift_m": 0.012
+    "dry_patch_lift_m": 0.012,
+    "tail_lift_m": 0.12,
+    "rear_bumper_lift_m": 0.06
    },
-   "src": "production/lane/blueprint/quay-run/source/src/gfx/carmodel.js (the driving study's shell and wheel, unchanged: SILL, TUMBLE, the 0.085 m station step, the arch centre's height, buildWheel's radius and width), ported by C5b on his words of 14 Dec 22:08 (B-159). How every class is skinned: sill_m the sill's height; tumble_deg how far the side glass leans in; station_m the longest step between the shell's cross-sections; arch_centre_m the wheel arch centre's height; wheel_radius_m and wheel_width_m the wheel; plate_m a number plate's width and height (the study's lamp set: 0.48 by 0.11). kerb_gap_m, the gap between a parked car and its kerb, is the builder's first value (B-153), kept. dry_patch_lift_m is the builder's first value (C5b, B-160): how far over the road the dry patch under a parked car lies."
+   "src": "production/lane/blueprint/quay-run/source/src/gfx/carmodel.js (the driving study's shell and wheel, unchanged: SILL, TUMBLE, the 0.085 m station step, the arch centre's height, buildWheel's radius and width), ported by C5b on his words of 14 Dec 22:08 (B-159). How every class is skinned: sill_m the sill's height; tumble_deg how far the side glass leans in; station_m the longest step between the shell's cross-sections; arch_centre_m the wheel arch centre's height; wheel_radius_m and wheel_width_m the wheel; plate_m a number plate's width and height (the study's lamp set: 0.48 by 0.11). kerb_gap_m, the gap between a parked car and its kerb, is the builder's first value (B-153), kept. dry_patch_lift_m is the builder's first value (C5b, B-160): how far over the road the dry patch under a parked car lies. PC2-2 (17 Dec): seen from straight behind at the chase camera's height (1.8 m, 6.6 m back) the cab's tail and its apron hid the tyres and the car read as sunk; a 1990 saloon's tail panel curves up behind the rear wheels, so tail_lift_m raises the shell's underside over the rear overhang (0.2 m at the sill to 0.32 m at the tail) and rear_bumper_lift_m raises the rear bumper to meet it (its foot 0.32 m, its top 0.585 m), with no apron under it."
   },
   {
    "id": "car_classes_on_street",

@@ -95,7 +95,7 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/render/bloom.js: exports BloomChain
 - src/render/cars.js: exports buildCar, carLights, setCarEnv
 - src/render/contact.js: exports ContactShadow
-- src/render/core.js: exports Batch, CLOUD_PARS, OLD, THREE, U, WALL_TILE_M, bevelBoxG, bevelCylG, blobTex, boxG, brickTex, canvas, cloudLights, font, glowTex, groundTex, lampMapTexture, lit, mat, mergeGeometries, noiseTex, plainTex, planeXZ, shopInsideTex, signTex, slateTex, tex, textTex, wallBox, windowTex, xform
+- src/render/core.js: exports Batch, CLOUD_PARS, OLD, ROOM_LAMPS, THREE, U, WALL_TILE_M, bevelBoxG, bevelCylG, blobTex, boxG, brickTex, canvas, cloudLights, font, glowTex, groundTex, lampMapTexture, lit, mat, mergeGeometries, noiseTex, plainTex, planeXZ, shopInsideTex, signTex, slateTex, tex, textTex, wallBox, windowTex, xform
 - src/render/dress.js: exports dressStreet
 - src/render/dressbuilder.js: exports Dresser, TAU, WHITE, clamp, fbm2, hex, lerp, mixc, mulc, rng, sstep, strSeed, vnoise2, vnoise3
 - src/render/effects.js: exports benchmark, frame, fx, gfx, holdScale, initRenderer, resize, setBlobs, setInside, setQuality

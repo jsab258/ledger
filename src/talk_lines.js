@@ -670,8 +670,8 @@ export const AT_ONCE = {
   },
   jam: {
     wedged: 'The cab is wedged. It will only move the way that is clear.',
-    clear: 'The cab is jammed in. Tom works it clear.',
-    foot: 'Tom squeezes clear.',
+    clear: 'The cab is jammed in. Frank works it clear.',
+    foot: 'Frank squeezes clear.',
   },
 };
 export const atOnce = (line, o = {}) => line.replace(/\{(\w+)\}/g, (m, k) => (o[k] == null ? m : o[k]));

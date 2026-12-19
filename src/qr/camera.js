@@ -25,6 +25,13 @@ const PUSH = [0, 0];
 const FREE_HOLD = 1.5;     // seconds without the right stick before the free look swings back behind the car
 const SHAKE_FROM = 50, SHAKE_FULL = 95;   // mph: the light speed shake starts at the first and is whole at the second
 
+// B3f (B-229): the field of view at a speed, straight between rows of [mph, degrees] (the driving sheet's M10 rows)
+function fovAlong(rows, mph) {
+  if (mph <= rows[0][0]) return rows[0][1];
+  for (let i = 1; i < rows.length; i++) if (mph <= rows[i][0]) return rows[i - 1][1] + ((rows[i][1] - rows[i - 1][1]) * (mph - rows[i - 1][0])) / (rows[i][0] - rows[i - 1][0]);
+  return rows[rows.length - 1][1];
+}
+
 export class ChaseCam {
   // p: the tuning settings (camDist, camHeight, camLag, camFovRest, camFovSpeed, camFovMph, camFovRate, camSwing).
   // world: { base(x, z): road height, ground(x, z): height with kerbs,
@@ -82,7 +89,12 @@ export class ChaseCam {
     // tested where it is now and where it will be a fifth of a second on, so it starts to shorten before anything
     // cuts in; it shortens quickly but as a move, not a jump, and eases back out slowly.
     const AH = 0.2, yawA = yaw + this.yawV * AH - lookX * 2.6 * AH, txA = tx + (veh.vel ? veh.vel[0] : 0) * AH, tzA = tz + (veh.vel ? veh.vel[2] : 0) * AH;
-    const hit = W.blocked(tx, tz, cx, cz), hitA = W.blocked(txA, tzA, txA - sin(yawA) * dist, tzA - cos(yawA) * dist);
+    // B3f (B-235): the test a fifth of a second on starts where the car will be; when the car's own way there is
+    // blocked (it is about to meet something head-on or tail first) the car never gets there, so that test is left
+    // out: a place inside a wall pulled the arm of a camera behind the car in hard (1.6 m in the step the cab stopped
+    // at the yard's south edge), where the arm itself was clear
+    const wayA = txA !== tx || tzA !== tz ? W.blocked(tx, tz, txA, tzA) : -1;
+    const hit = W.blocked(tx, tz, cx, cz), hitA = wayA >= 0 ? -1 : W.blocked(txA, tzA, txA - sin(yawA) * dist, tzA - cos(yawA) * dist);
     const first = hit >= 0 && hitA >= 0 ? Math.min(hit, hitA) : hit >= 0 ? hit : hitA, want = first >= 0 ? clamp(first - 0.02, 0.18, 1) : 1;
     this.clip += (want - this.clip) * Math.min(1, dt * (want < this.clip ? 14 : 3));
     cx = tx - sx * dist * this.clip; cz = tz - sz * dist * this.clip;
@@ -116,7 +128,8 @@ export class ChaseCam {
     this.ty += (tyT - this.ty) * Math.min(1, dt * 3);
     // field of view (horizontal): a straight line from rest to camFovMph, plus a short punch on impacts
     this.kick *= exp(-dt * 6.5);
-    const fT = p.camFovRest + (p.camFovSpeed - p.camFovRest) * clamp01(sp * MPH / p.camFovMph) + V.fov + (this.shake ? this.kick * 30 : 0);
+    // B3f (B-229): with camFovAt ([mph, degrees] rows, rising) the line runs straight between those rows instead
+    const fT = (p.camFovAt ? fovAlong(p.camFovAt, sp * MPH) : p.camFovRest + (p.camFovSpeed - p.camFovRest) * clamp01(sp * MPH / p.camFovMph)) + V.fov + (this.shake ? this.kick * 30 : 0);
     this.fov += (fT - this.fov) * Math.min(1, dt * p.camFovRate);
   }
 
