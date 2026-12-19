@@ -108,8 +108,10 @@ export function drillPauseHTML(drill, noteText) {
 // where the pad does it another way (cue_pad: a light touch of the stick in place of a held key)
 addBinding('lab.reset.walk', LAB.reset);
 addBinding('lab.reset.drive', LAB.drive_yard.reset);
+// with no cue the Reset line stands apart by a space, not a full stop: the reader takes the title off the front and a
+// line opening on ". " reads as a sentence with a gap (B3f O17)
 export const labBarHTML = (drill, text, done, reset = LAB.reset) =>
-  `<span data-door="title">${esc(drill.name)}</span><span>${done || text ? ': ' : '. '}${
+  `<span data-door="title">${esc(drill.name)}</span>${done || text ? '<span>: ' : ' <span style="margin-left:.6em">'}${
     done ? fillHTML(text || drill.done || 'complete') : (text ? fillHTML(String(text).replace(/[.\s]+$/, '')) + '. ' : '') + 'Reset: ' + bindingChip(reset === LAB.drive_yard.reset ? 'lab.reset.drive' : 'lab.reset.walk')
   }</span>`;
 const cueOf = (g, alt) => (alt ? (onPad() && g.cue_alt_pad) || g.cue_alt : (onPad() && g.cue_pad) || g.cue) || '';
