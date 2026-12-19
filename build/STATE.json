@@ -1059,7 +1059,7 @@
     2.0
    ],
    "mark": "first, Opus",
-   "status": "building",
+   "status": "green",
    "attempts": 1,
    "slices": 4,
    "slices_left": 0,
@@ -1084,6 +1084,13 @@
     "attempt": 1,
     "builder": "opus",
     "why": "trial: Opus for every attempt, no rescue (4.8)"
+   },
+   "green_commit": "af219498b",
+   "verified": {
+    "at": "2026-12-19T07:20+01:00",
+    "by": "hb-20261219-0615-verify (with hb-20261219-0310-verify, hb-20261219-0404-verify and hb-20261219-0507-verify)",
+    "build": "5e6597ead00f",
+    "checks": "1 guards clean (two guarded changes, both verifier rulings: src/door.js as B-226 left it on stage-1-build, test/drivers/S01/walk.mjs unfrozen by B-231 and steering by cues alone); 2 the frozen tester whole on drive, walk and b3 and own plays, O1 to O19, twice on both seeds with the same verdicts (the drive lab's own list re-run alone on seed 20261207 after a memory kill in a shared run); 3 route P (seed 1990) and R (seed 20261207, reload twin at mark 415) on B2-O2 pass; 4 A4 O2 and O4, B1 O2, O3 and O6, B2 O2 and O4 (O4 amended for his car pick, afd5e9c4d), B3 O1 to O7, both seeds, pass; 5 determinism lint 0 in 122 files, numbers lint 0, dead rules 0, data validator 0 failures in 292 files, cover check 0 failures, faults 0 in every run; 6 B-225 to B-238 accepted or ruled (audit lines); 7 rows 1.2.1 1.2.2 1.2.3 6.11.1 6.11.2 6.11.3 homed, hand-off valid, no save bump; 8 no EARLIER-WORK entry serves B3f, no floor. Pictures: none judged. Not read (B3b's): prompt-wrong-buttons and words-overlap. Owed to the advisor: the driving sheet's M10 row, BLUEPRINT-01's and -05's camera lines and heading 2's camera ruling of 86 to his picks; data/tune.json 205 bytes under its cap; O11 on stage-1-build's head (a calibration note only)."
    }
   },
   {
@@ -6171,6 +6178,24 @@
    "session_tokens_note": "the whole session's own tokens over its three roles (hb-20261219-0310-verify, hb-20261219-0404-verify and this one), from token_split.py --self",
    "session_ms": "not reported",
    "note": "Went on with B3f's check from in_hand (neither commit moved; build 5e6597ead00f). Check 2's second pass, two labs at a time: drive, walk and b3 on seed 1990, drive and b3 on seed 20261207, all with the first pass's verdicts. Check 6's audit line written (all new decision lines accepted). Owed: the walk lab and own plays on the second pass, the rest of check 4. This is the check's third session; nothing has failed, so it goes on rather than failing as not finished, as at B2f: for the advisor to rule. Pictures: none judged. No attempt counted. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261219-0615-verify",
+   "role": "verify",
+   "step": "B3f",
+   "start": "2026-12-19T06:15+01:00",
+   "end": "2026-12-19T07:22+01:00",
+   "minutes": 67,
+   "status": "green",
+   "session_tokens": {
+    "fresh_input": 317,
+    "cache_read": 25753666,
+    "cache_write": 192005,
+    "output": 57909
+   },
+   "session_tokens_note": "the whole session's own tokens over its four roles (hb-20261219-0310-verify to this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Finished B3f's check from in_hand (fourth verify role on it; neither commit's code moved). Second pass of the walk lab on seed 20261207 and own plays on both seeds: the same verdicts, so check 2 done. Check 4: A4 O2 and O4, B3 O1 to O7 pass on both seeds. B3f green (af219498b), the S01 walk driver frozen again, codebase map regenerated. Not opening the next step: under 15 minutes left. Pictures: none judged. Fourth role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -7045,34 +7070,8 @@
   }
  ],
  "in_hand": {
-  "step": "B3f",
-  "check": "attempt 1 (slices spent, paused): BUILD-METHOD 4.5's checks",
-  "by": "hb-20261219-0310-verify and hb-20261219-0404-verify and hb-20261219-0507-verify",
-  "commits": {
-   "wip": "0ed74b3cb (origin/stage-1-wip/B3f, brought up to date locally with stage-1-build afd5e9c4d, not pushed)",
-   "stage_1_build": "afd5e9c4d (no game code changed since 7a1febc6e; this session's own commit is B2's O4 oracle amendment)",
-   "game_build": "5e6597ead00f, the builder's final build, remade the same"
-  },
-  "done": {
-   "check1": "guards clean: read-only guard from the trusted copy on merge-base 47a3110bb..origin/stage-1-wip/B3f names two guarded changes, both a verifier's: src/door.js identical to stage-1-build's (B-226 ruling b49f1e9f5) and test/drivers/S01/walk.mjs (unfrozen for B3f by B-231; its diff steers by plates, signs and the road cue, no position or tick count, so acceptable; to be frozen again at green); DECISIONS.md and PROGRESS.md lines only added; no file over 500 KB (data/tune.json 511,795 bytes, under the 512,000 cap), no image; the red commit and every ruling commit are in the branch's history",
-   "check2_pass1_seed1990": "the tester whole on all three labs (drive, b3, walk run together, load up to 8.5) and own plays: O1 to O19 all pass. O13 car 78, walk 78.996; O14 R2 0.181, 0.505, 0.783 inside; O15 0.9, 0.9, 1.173, 1.6 m/s; O16 the four built, 32 rays 2.427 to 3.125 m, no room upstairs; O17 place 'the yard', no gap; O18 door 4.52 degrees down against the street's 12.22; O19 six footsteps and door_creak_house. Not read (B3b's): prompt-wrong-buttons 662 b3, 1,931 drive, 1,864 walk; words-overlap 19 drive, 278 walk",
-   "check5_static": "determinism lint 0 in 122 files, numbers lint 0, dead rules 0, data validator 0 failures in 292 files, cover check 0 failures; faults 0 in every run so far",
-   "check6_draft": "B-225 to B-238 read: B-226, B-230, B-231 and B-238 already ruled; B-225, B-227, B-228, B-229, B-232 to B-237 to be accepted (no new trigger, routine override, spawn point, money holder or deed seen); B-229's owed items outside the builder's paths: B2's O4 amended here (afd5e9c4d, audit line), the driving sheet's M10 row, BLUEPRINT-01 and -05's camera lines and heading 2's camera ruling of 86 left to the advisor",
-   "check7": "rows 1.2.1 1.2.2 1.2.3 6.11.1 6.11.2 6.11.3 homed in src; hand-off valid (slice, B3f, attempt 1); no save bump",
-   "check8": "no EARLIER-WORK entry serves B3f: no floor",
-   "check2_pass1_seed20261207": "the tester whole on all three labs (run together; the drive lab's own list crashed at step 939 when the kernel killed a renderer for memory, so that script was run again alone, 7,015 steps) and own plays: O1 to O19 all pass. O13 car 78, walk 78.996; O14 0.181, 0.505, 0.783; O15 0.9, 0.9, 1.173, 1.6; O16, O17 ('the yard'), O18 (4.52 against 12.22) and O19 as on seed 1990. Not read (B3b's): prompt-wrong-buttons, words-overlap. The page-crash in the shared run is the memory kill, not the game: the same script alone is clean",
-   "check3": "route by pickRoute on B2-O2 (B2 Routes P R, the cab lab): seed 1990 route P, seed 20261207 route R (reload twin at mark 415, the same save text after the reload), the same save text at 30, 60 and 144 frames a second, faults 0: pass",
-   "check4_so_far": "B2 O2 and O4 (O4 as amended for his pick: rest 78 at 6.007 m back and 1.81 m up, no field-of-view miss up to 31.4 mph, never inside) pass on both seeds; B1 O2 (every drill by keys and pad, route P), O3 and O6 pass on both seeds; A4-O2 (S01 walk by the unfrozen driver to Mickey's door) passes on seed 1990, its seed 20261207 and A4-O4 not finished in the session",
-   "check2_pass2": "the tester whole, two labs at a time: drive, walk and b3 on seed 1990 and drive and b3 on seed 20261207, every one with the first pass's verdicts (O1 to O15 pass; only B3b's prompt-wrong-buttons and words-overlap seen, no crash)",
-   "check6": "audit line written in build/DECISIONS.md (B-225, B-227 to B-229, B-232 to B-237 accepted; B-226, B-230, B-231, B-238 ruled before)"
-  },
-  "owed": [
-   "check 2's second pass: the walk lab on seed 20261207, and own plays O16 to O19 on both seeds",
-   "check 4: A4 O2 on seed 20261207 and A4 O4 on both seeds; B3's oracles on both seeds; then check 5 over those runs (faults so far 0 in every run)",
-   "then green: merge, freeze test/drivers/S01/walk.mjs again, pin saves, codebase map, COVERAGE-1.csv",
-   "still owed from B-238: O11 on stage-1-build's head, both seeds (a calibration note only)"
-  ],
-  "note": "neither commit moved: go on from here; if either moved, start again. This is the check's third session; nothing has failed"
+  "step": null,
+  "note": "B3f green at 07:20 on 19 Dec by hb-20261219-0615-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
