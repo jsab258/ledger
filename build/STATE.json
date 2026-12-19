@@ -6196,6 +6196,24 @@
    "session_tokens_note": "the whole session's own tokens over its four roles (hb-20261219-0310-verify to this one), from token_split.py --self",
    "session_ms": "not reported",
    "note": "Finished B3f's check from in_hand (fourth verify role on it; neither commit's code moved). Second pass of the walk lab on seed 20261207 and own plays on both seeds: the same verdicts, so check 2 done. Check 4: A4 O2 and O4, B3 O1 to O7 pass on both seeds. B3f green (af219498b), the S01 walk driver frozen again, codebase map regenerated. Not opening the next step: under 15 minutes left. Pictures: none judged. Fourth role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261219-0720-review",
+   "role": "review",
+   "step": "review-17",
+   "start": "2026-12-19T07:20+01:00",
+   "end": "2026-12-19T07:52+01:00",
+   "minutes": 32,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 408,
+    "cache_read": 37946933,
+    "cache_write": 260520,
+    "output": 82686
+   },
+   "session_tokens_note": "the whole session's own tokens over its five roles (hb-20261219-0310-verify to this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Review 17 (build/REVIEWS/review-17.json). Played by seed 20261236: A6's core (Save and quit, Continue) by pad on 20261207, A5's talk by pad on 1990, B3's Fare stop by pad on 1990; 21 keyframes judged by this reviewer (no key for the blind judge); five B3f code pieces read, all real. No new finding: Sheila out of the picture in the talk is review 4's open finding against A5, seen again. Not fresh: this session's four earlier roles verified B3f and read its notes. Fifth role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6610,6 +6628,16 @@
    ],
    "carried": "review 4's finding 1 against A4 (the title's last line at the bottom edge), review 10's finding 1 against A4 (the blue board between the camera and Frank on the landing), review 9's finding 1 against C5b (the picture not redrawn when control comes back, seen again at a drill's start) and review 13's finding 1 against B2 (the in-cab prompt drawing E for a pad player) seen again, still open. Seen, not counted (B3b's, not yet built): the drill banners naming keys (press E, hold W, hold S then press F) to a pad player, the cab's prompt naming A for Get out where the pad's Get out is Y, and the title's 'Keyboard and mouse.'",
    "record": "build/REVIEWS/review-16.json"
+  },
+  {
+   "n": 17,
+   "at": "2026-12-19T07:50+01:00",
+   "by": "hb-20261219-0720-review",
+   "at_builder_minutes": 3645.0,
+   "played": "A6's core by pad with Save and quit and Continue (P, 20261207), A5's talk by pad (P, 1990), B3's Fare stop drill by pad (P, 1990); 21 keyframes judged (6, 7 and 8), plus 3 of the core's first page seen",
+   "code": "src/qr/cab.js, src/render/dress.js, src/render/core.js, src/render/look.js, src/qr/params.js (B3f) real",
+   "findings": [],
+   "note": "no new finding; one rubric fail seen again (Sheila out of the picture in the talk, review 4's open finding against A5), not counted twice; the street near black after dark is C7's, not yet built. Not fresh: this session's earlier roles verified B3f"
   }
  ],
  "failure_events": [

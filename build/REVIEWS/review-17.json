@@ -1,0 +1,563 @@
+{
+ "n": 17,
+ "run": "hb-20261219-0720-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-19T07:50+01:00",
+ "head": "stage-1-build 886859bd3 (B3f green at af219498b); game built from the same code (build 5e6597ead00f, the build B3f's verification played) with the ready-made start",
+ "at_builder_minutes": 3645.0,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3",
+  "B2f",
+  "B3f"
+ ],
+ "independence": "Not fresh: the fifth role of a session whose four verify roles checked B3f, read its decision lines (build/DECISIONS.md) and its hand-off, and turned it green. Judged by this reviewer, not the blind judge (no key in this environment). The three parts the seed chose (A6, A5, B3) were not built in B3f, and the five code pieces are B3f's, read as code.",
+ "played_note": "Three green parts by seed 20261236 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look, C5b's street, B1's walking lab, B2's cab, B3's driving yard, B2f's and B3f's mended labs, then from the same generator a route and a seed for each; B3's drill by random.Random(seed+1)): A6's core by P on 20261207, A5's talk by P on 1990, B3's Fare stop by P on 1990. One browser at a time; the oracles' own plays (a6lib core with the Save and quit to the title and Continue, a5lib talk, b3lib playDrill by the pad) from a copy of the tree outside the repository whose A1 openGame also takes keyframes by harness/keyframes.mjs every so many steps.",
+ "played": [
+  {
+   "set": "fare-P-1990-g1",
+   "part": "B3's driving yard, the Fare stop drill",
+   "seed": 1990,
+   "route": "P",
+   "how": "Labs, the Driving yard and Fare stop by the pad from the title, the frozen farestop driver with every key carried by the pad (b3lib's pad door); keyframes at launch, every 70 steps and the end",
+   "result": "Fare stop complete in about 295 steps by the pad; faults 0",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  },
+  {
+   "set": "talk-P-1990-g1",
+   "part": "A5's talk with Sheila",
+   "seed": 1990,
+   "route": "P",
+   "how": "New game, the frozen to-sheila driver under harness/perturb.mjs route P (8,256 steps), then the oracle's talk: greet, her reply, Leave; keyframes every 1,700 steps and the end",
+   "result": "reached Sheila in Mickey's office, the talk panel up, Frank's greeting and her reply as subtitles, left by Leave; faults 0",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "part": "A6's core: saving, quitting and Continue",
+   "seed": 20261207,
+   "route": "P",
+   "how": "New game, the frozen S01 walk driver under route P to Mickey's door (first page, set core-P-20261207-g1, three frames: the title, the quay at step 4,500, the title after Save and quit), then Continue: Monday and the same ten minutes standing (second page, set g2, eight frames every 4,800 steps)",
+   "result": "walked, Save and quit to the title, Continue: Monday took him back to Mickey's door, ten minutes played; five saves kept; faults 0",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-17 (outside git, in the reviewer's copy); no picture kept",
+ "keyframes": [
+  {
+   "set": "fare-P-1990-g1",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet terrace and Mickey's Cars' front"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title's words and buttons whole; its last paragraph meets or passes the bottom edge (review 4's open finding against A4, seen again, not counted twice)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990-g1",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's hardstanding, the cab and the sheds beyond, readable in the grey"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the yard by the cab, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill banner and the A prompt whole; the banner names keys under the pad (B3b's, not this review's)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Get in, the prompt offered at the cab's door"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990-g1",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab and Frank at the driver's door, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank by the door, feet on the hardstanding"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "still Get in with Frank stood at the door: review 16's finding against B3 (get-in a 120-step wait), seen again, not counted twice"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990-g1",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab driving off across the yard, the sheds beyond"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person outside the cab"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner 'Drive off' whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the cab moving under the pad's throttle, as the drill asks"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990-g1",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab stopped, the brake lamps lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person outside the cab"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and 'A Get out' whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "stopped, then get out, as the banner says"
+    }
+   }
+  },
+  {
+   "set": "fare-P-1990-g1",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab and Frank beside it"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stood at the driver's door, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "'Fare stop: complete' whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill complete with Frank out of the cab"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990-g1",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Quay Street"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title's words and buttons whole; its last paragraph meets or passes the bottom edge (review 4's open finding against A4, seen again, not counted twice)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before New game"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990-g1",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay's boards, the rail, the river and the terraces beyond, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking to Mickey's by the pad"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990-g1",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay with Rinaldi's and the crates, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the quay by the rail"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk going on"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990-g1",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay pavement with bins and boxes, Rinaldi's front"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the setts among the bins, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk going on"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990-g1",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street wet under rain, the terraces, the quay's crates"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no interface drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up the street toward Mickey's"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990-g1",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office behind the talk panel readable"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "the talk is with Sheila, but neither she nor Frank is in the picture: the camera looks at the office's back wall (review 4's finding against A5, seen again, not counted twice)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the panel's words whole; Frank's own line in dark blue on grey, hard beside the rest (review 13's finding, seen again)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the talk panel up with Frank's greeting and her reply"
+    }
+   }
+  },
+  {
+   "set": "talk-P-1990-g1",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the front office, the counter and the two women behind it"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Sheila and a second woman behind the counter, Frank in the near corner"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt and 'Pick which' whole; key names under the pad (B3b's)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "after leaving the talk, the prompt to talk or leave offered again"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over Quay Street, 'Continue: Monday' first"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the title's words and buttons whole; its last paragraph meets or passes the bottom edge (review 4's open finding against A4, seen again, not counted twice)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title after Save and quit, Continue offered"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front, Laverack's beside it, the taxi bay, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at Mickey's door, feet on the pavement"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole (its key names B3b's)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Continued where he was saved, at Mickey's door"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the same front in a later light"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the door, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "standing, as the core's ten minutes ask"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the front at dusk, the lamps not yet lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the door"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "standing"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "near black at night with only the lamp's head and the sky lit; Frank hardly seen. The night's light is C7's (Night and air, not yet built), so not a finding here"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank a dark shape at the door, feet down so far as seen"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "standing after dark"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "near black at night with only the lamp's head and the sky lit; Frank hardly seen. The night's light is C7's (Night and air, not yet built), so not a finding here"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "as before"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt and the night hint whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the hint on hiding in the dark shown after dark"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "near black at night with only the lamp's head and the sky lit; Frank hardly seen. The night's light is C7's (Night and air, not yet built), so not a finding here"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "as before"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "standing"
+    }
+   }
+  },
+  {
+   "set": "core-P-20261207-g2",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "near black at night with only the lamp's head and the sky lit; Frank hardly seen. The night's light is C7's (Night and air, not yet built), so not a finding here"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "as before"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the end of the ten minutes"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/qr/cab.js",
+   "step": "B3f",
+   "call": "real",
+   "why": "the pad's trigger travel goes to the throttle through a power curve read from one data row (car.pad_throttle_curve), keys keep full throttle; standing yard cars collide as turned boxes by a real box-box test, not circles"
+  },
+  {
+   "file": "src/render/dress.js",
+   "step": "B3f",
+   "call": "real",
+   "why": "street dressing keeps a door's way clear by a data rule (data/street-dress.json door_clear_m), litter excepted, checked against every door of the map"
+  },
+  {
+   "file": "src/render/core.js",
+   "step": "B3f",
+   "call": "real",
+   "why": "one map of each built room's lamps, filled where the room is drawn (maptown.js) and read where its light is set (effects.js): small and used"
+  },
+  {
+   "file": "src/render/look.js",
+   "step": "B3f",
+   "call": "real",
+   "why": "two look rows (room lamp gain, room bounce gain) read from data/look.json and used by effects.js for a built room's light and its bounce"
+  },
+  {
+   "file": "src/qr/params.js",
+   "step": "B3f",
+   "call": "real",
+   "why": "the hand-swing row removed from the study's params, its one owner now data/tune.json car.camera_hand_swing_rad_s read by src/cabcam.js: a second owner taken away, nothing left dangling"
+  }
+ ],
+ "findings": [],
+ "carried": "Seen again, not counted twice: review 4's (the title's last paragraph off the bottom edge, A4; Sheila out of the picture in the talk, A5), review 13's (Frank's own line dark blue on grey), review 16's (the cab's get-in a 120-step wait, B3). Not this review's: key names under the pad (B3b); the street near black after dark at Mickey's door (C7, Night and air, not yet built)."
+}
