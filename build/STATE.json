@@ -6117,6 +6117,24 @@
     "test/drivers/S01/walk.mjs: a frozen driver, unfrozen for B3f by the ruling on B-231 (374e32023), changed in slice 3, not this slice"
    ],
    "note": "Slice 4 of 4 (the last): paused. No game code changed (build 5e6597ead00f, slice 3's final). Lints clean. Own plays pass on both seeds: B3f O16, O17, O18; B1 O2 and O6 (O19); A4-O4. The frozen tester run by script (--only) on the drive and walk labs and whole on the b3 lab, both seeds: run.mjs --from reads O1 to O15 PASS on each seed, but whole drive and walk labs take 60 to 75 minutes here and were not run whole; still owed: the drive lab's own list on seed 20261207 and the walk lab's pace, turns and recentre drills. Owed to their owners (B-229) unchanged. Preflight OK; read-only guard on the builder's copy clean; commit guard clean. Slices left 0: the advisor decides the next move (BUILD-METHOD 4.2)."
+  },
+  {
+   "run": "hb-20261219-0310-verify",
+   "role": "verify",
+   "step": "B3f",
+   "start": "2026-12-19T03:10+01:00",
+   "end": "2026-12-19T04:08+01:00",
+   "minutes": 58,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 134,
+    "cache_read": 7675052,
+    "cache_write": 123111,
+    "output": 23682
+   },
+   "session_tokens_note": "this session's own tokens so far, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Check of B3f begun, not finished (in_hand). Ready-made start matched; no replay for B3f; build 5e6597ead00f. Check 1 clean (two guarded changes, both verifier rulings). Seed 1990, first pass: the tester whole on all three labs and own plays, O1 to O19 all pass. Static checks of check 5 clean; check 7 valid; check 8 no floor. B2's O4 amended for his car pick, as B3f's Why asks (afd5e9c4d, audit line). Pictures: none judged (blind judge has no key here; nothing called for a judged verdict). No attempt counted. First role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6991,8 +7009,30 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "B3f tests red at 20:36 on 18 Dec by hb-20261218-1956-verify; nothing in hand"
+  "step": "B3f",
+  "check": "attempt 1 (slices spent, paused): BUILD-METHOD 4.5's checks",
+  "by": "hb-20261219-0310-verify",
+  "commits": {
+   "wip": "0ed74b3cb (origin/stage-1-wip/B3f, brought up to date locally with stage-1-build afd5e9c4d, not pushed)",
+   "stage_1_build": "afd5e9c4d (no game code changed since 7a1febc6e; this session's own commit is B2's O4 oracle amendment)",
+   "game_build": "5e6597ead00f, the builder's final build, remade the same"
+  },
+  "done": {
+   "check1": "guards clean: read-only guard from the trusted copy on merge-base 47a3110bb..origin/stage-1-wip/B3f names two guarded changes, both a verifier's: src/door.js identical to stage-1-build's (B-226 ruling b49f1e9f5) and test/drivers/S01/walk.mjs (unfrozen for B3f by B-231; its diff steers by plates, signs and the road cue, no position or tick count, so acceptable; to be frozen again at green); DECISIONS.md and PROGRESS.md lines only added; no file over 500 KB (data/tune.json 511,795 bytes, under the 512,000 cap), no image; the red commit and every ruling commit are in the branch's history",
+   "check2_pass1_seed1990": "the tester whole on all three labs (drive, b3, walk run together, load up to 8.5) and own plays: O1 to O19 all pass. O13 car 78, walk 78.996; O14 R2 0.181, 0.505, 0.783 inside; O15 0.9, 0.9, 1.173, 1.6 m/s; O16 the four built, 32 rays 2.427 to 3.125 m, no room upstairs; O17 place 'the yard', no gap; O18 door 4.52 degrees down against the street's 12.22; O19 six footsteps and door_creak_house. Not read (B3b's): prompt-wrong-buttons 662 b3, 1,931 drive, 1,864 walk; words-overlap 19 drive, 278 walk",
+   "check5_static": "determinism lint 0 in 122 files, numbers lint 0, dead rules 0, data validator 0 failures in 292 files, cover check 0 failures; faults 0 in every run so far",
+   "check6_draft": "B-225 to B-238 read: B-226, B-230, B-231 and B-238 already ruled; B-225, B-227, B-228, B-229, B-232 to B-237 to be accepted (no new trigger, routine override, spawn point, money holder or deed seen); B-229's owed items outside the builder's paths: B2's O4 amended here (afd5e9c4d, audit line), the driving sheet's M10 row, BLUEPRINT-01 and -05's camera lines and heading 2's camera ruling of 86 left to the advisor",
+   "check7": "rows 1.2.1 1.2.2 1.2.3 6.11.1 6.11.2 6.11.3 homed in src; hand-off valid (slice, B3f, attempt 1); no save bump",
+   "check8": "no EARLIER-WORK entry serves B3f: no floor"
+  },
+  "owed": [
+   "check 2: seed 20261207, the tester whole on all three labs and own plays (O16 to O19), then the second pass of both seeds (the same verdicts)",
+   "check 3: route P or R by pickRoute on a lab oracle (as B2f's check: B2-O2 with its reload twin)",
+   "check 4: A4's S01 walk (O2, O4: the unfrozen walk driver), B1 (O2, O3, O6), B2 (O2, O4 as amended), B3's oracles, both seeds; no replay for B3f on lane-2026-11",
+   "check 5: the invariants over those runs",
+   "still owed from B-238: O11 on stage-1-build's head, both seeds (a calibration note only)"
+  ],
+  "note": "neither commit moved: go on from here; if either moved, start again"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
