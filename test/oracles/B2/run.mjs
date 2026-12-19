@@ -25,7 +25,7 @@ const SOURCES = {
   O1: 'verb:drive (VERB-BOOK: keys "W A S D, Space handbrake"; pad "left stick steers, RT drives, LT brakes"; COVERAGE-1 "reachable by pad and keys"); B2 Proves lab-driving; 6.11.1 (the Labs menu lists the Driving yard); 1.2.1 ("the pad is analogue"); INV-26 (cars: 1, the S02 cab)',
   O2: 'B2 Finish "one seed and one recorded input, applied at the same logic step, end in the same saved state (the game\'s save text) when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (the door\'s frames call, feeding the game\'s own accumulator and stopping at 600 steps)"; 8.11.2 Standard ("identical outcomes at 30, 60 and 144 frames a second on the same seed"; Test "seeded run at three frame rates, state compared")',
   O3: 'B2 Finish "Door check: a 144 fps frames call with a true step accumulator, a frames call when untilSteps is already met, and a frames call that also carries steps"; harness/door-contract.schema.json tickArgs (one of steps or frames) and tickAnswer; 8.11.2 ("a fixed 1/60 s step with an accumulator, at most 5 steps a frame")',
-  O4: '1.2.2 Standard M10 ("5 to 6.5 m back, 1.6 to 2.0 m high ... field of view 60 to 65 deg at rest widening to 70 to 78 at 60 mph"; How it works "64 to 70 at 30 mph ... It never enters a wall, a car or a post"); B2 Reads "src/qr/camera.js (the study\'s chase camera ...: the cab\'s camera is it, never a second one)"',
+  O4: '1.2.2 Standard M10 ("5 to 6.5 m back, 1.6 to 2.0 m high ... field of view 60 to 65 deg at rest widening to 70 to 78 at 60 mph"; How it works "64 to 70 at 30 mph ... It never enters a wall, a car or a post"), its field of view amended by B3f\'s Why (his pick of 18 Dec 15:10: "75 to 83 degrees, about 78 ... the widening with speed kept in proportion"): 75 to 83 at rest, the speed bands times 78/62; B2 Reads "src/qr/camera.js (the study\'s chase camera ...: the cab\'s camera is it, never a second one)"',
   O5: 'B2 Reads "production/lane/blueprint/quay-run/CAR.md (the cab\'s look starts from the study\'s own car, as its physics already did in src/qr/)"; EARLIER-WORK.json QR-CAR (serves B2; its floor pictures); 4.6.1 (no real make; the roof sign and plate make a cab the firm\'s); STAGE-1-PROMPT heading 4 check 8 (never worse than before)',
   O6: 'B2 Finish "From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11\'s three colour-blind simulations, a fresh reviewer naming it"; AX-11 Standard and Test (simulated protanopia, deuteranopia and tritanopia; "a fresh reviewer names each cue\'s meaning")',
   O7: 'B2 Finish "the driving study\'s car is the cab, at the game\'s 60 logic steps a second (the cab\'s own physics at 120 substeps a second inside it)"; B2 Reads "src/qr/camera.js ... the cab\'s camera is it, never a second one"; production/lane/blueprint/quay-run/README.md (which study file serves which step)',
@@ -184,13 +184,17 @@ async function o3Seed(seed) {
 }
 
 // ---------- O4: the cab's camera is the study's chase camera, inside M10 ----------
-export const M10 = { backLo: 5, backHi: 6.5, highLo: 1.6, highHi: 2.0, restLo: 60, restHi: 65 };
-// the field-of-view band at a speed (mph): 60 to 65 at rest, 64 to 70 at 30, 70 to 78 at 60, straight between
+export const M10 = { backLo: 5, backHi: 6.5, highLo: 1.6, highHi: 2.0, restLo: 75, restHi: 83 };
+// the field-of-view band at a speed (mph). Amended 19 Dec 2026 by hb-20261219-0310-verify (B3f Why, his pick of
+// 18 Dec 15:10: "the car's field of view at rest from the footage band (75 to 83 degrees, about 78; the driving
+// sheet's M10 row ... and its test changed together, the widening with speed kept in proportion)"): 75 to 83 at rest;
+// M10's 64 to 70 at 30 mph and 70 to 78 at 60 times FOV_K (his about 78 over M10's 62), straight between.
+export const FOV_K = 78 / 62;
 export function fovBand(mph) {
-  const s = Math.max(0, mph);
-  if (s <= 30) return [60 + (4 * s) / 30, 65 + (5 * s) / 30];
-  if (s <= 60) return [64 + (6 * (s - 30)) / 30, 70 + (8 * (s - 30)) / 30];
-  return [70, 78];
+  const s = Math.max(0, mph), K = FOV_K;
+  if (s <= 30) return [75 + ((64 * K - 75) * s) / 30, 83 + ((70 * K - 83) * s) / 30];
+  if (s <= 60) return [K * (64 + (6 * (s - 30)) / 30), K * (70 + (8 * (s - 30)) / 30)];
+  return [70 * K, 78 * K];
 }
 const ASPECT = 1280 / 720; // the oracles' viewport (A1's openGame)
 export const hfov = (vfovDeg) => (2 * Math.atan(Math.tan((vfovDeg * Math.PI) / 360) * ASPECT) * 180) / Math.PI;
