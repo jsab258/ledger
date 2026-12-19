@@ -12,6 +12,7 @@ import { groundY } from './map.js';
 import { num } from './game/data.js';
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, COLOUR_FILTER, MOTION_BLUR, axRow, axChoice, axDefaults } from './ax_options.js';
 import { narratePrompts } from './narrate.js';
+import { CTL, chip, spoken, fill, fillHTML, onDevice, keyIs } from './controls.js';
 import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
 
 const $ = (id) => document.getElementById(id);
@@ -150,6 +151,9 @@ export function hud(dt) {
       const need = ui.subs.length ? subs.offsetHeight + (parseFloat(getComputedStyle(subs).bottom) || 0) + PROMPT_CLEARS_SUBTITLES_PX : 0;
       const want = need > PROMPT_BOTTOM_PX ? need + 'px' : '';
       if (pr.style.bottom !== want) pr.style.bottom = want;
+      // B3b: the prompts never sit over an open page, a menu or the talk: they stand hidden while one is up
+      const vis = ui.modal ? 'hidden' : '';
+      if (pr.style.visibility !== vis) pr.style.visibility = vis;
     }
   }
   ui.hudT -= dt;
@@ -238,25 +242,28 @@ export function hud(dt) {
   show('hp', G.settings.healthBar);
   if (G.settings.healthBar) $('hp').firstElementChild.style.width = (1 - t.hurt) * 100 + '%';
   $('obj').innerHTML = G.story.objective
-    ? `<b>${DAYS3[day() % 7].toUpperCase()} · TO DO</b>${esc(G.story.objective)}`
+    ? `<b>${DAYS3[day() % 7].toUpperCase()}: TO DO</b>${fillHTML(G.story.objective)}`
     : '';
   show('obj', !!G.story.objective && ui.modal !== 'talk');
   show('waitbar', ui.wait);
   if (ui.wait) $('waitbar').textContent = 'Passing the time. ' + hhmm(h);
 }
-// Round 6 (the gate): while a pad is in the hands the prompts name its buttons, not the keys.
-const PAD_NAMES = { E: 'A', T: 'X', F: 'Y', C: 'B', Q: 'LB', G: 'RB', Y: 'D-pad up', Tab: 'LB' }; // Tab: the pick (B-188)
+// B3b (6.6): a prompt's k is the act's channel; the control it names comes from the one table (src/controls.js) for
+// the device last used. T, G and Y on foot are the second things on offer: they are reached by the pick.
+const PROMPT_ROW = { E: 'key.use', Tab: 'key.pick', T: 'key.pick', G: 'key.pick', Q: 'key.grab', C: 'key.hands', L: 'key.ledger', F: 'key.car_out', Y: 'key.car_fare' };
+export const promptRow = (p) => (G.tom.inCar ? { E: 'key.car_out', Y: 'key.car_fare' }[p.k] : p.k === 'Y' ? 'key.pick' : null) || PROMPT_ROW[p.k] || null;
 const PROMPT_BOTTOM_PX = 168, // where the prompts stand by the page's own layout
   PROMPT_CLEARS_SUBTITLES_PX = 10;
 export function setPrompts(list) {
-  const k = list.map((p) => p.k + p.t).join('|');
+  const k = CTL.device + '|' + list.map((p) => p.k + p.t).join('|');
   if (k === ui.pk) return;
   ui.pk = k;
+  const shown = list.map((p) => ({ ...p, row: promptRow(p) }));
   // A4: a prompt is a page element marked data-door, so the harness's screen() reads the words a player sees
-  $('prompt').innerHTML = list
-    .map((p) => `<div data-door="prompt"><kbd data-door="key">${ui.pad ? PAD_NAMES[p.k] || p.k : p.k}</kbd>${esc(p.t)}</div>`)
+  $('prompt').innerHTML = shown
+    .map((p) => `<div data-door="prompt">${p.row ? chip(p.row) : ''}${esc(p.t)}</div>`)
     .join('');
-  narratePrompts(list.map((p) => ({ k: ui.pad ? PAD_NAMES[p.k] || p.k : p.k, t: p.t }))); // AX-09: the prompts read aloud, when asked for
+  narratePrompts(shown.map((p) => ({ k: p.row ? spoken(p.row) : '', t: p.t }))); // AX-09: the prompts read aloud, when asked for
 }
 // A line heard on the street. cls: 'face' when it is said to him about him, 'over' when overheard.
 export function sub(text, who, cls = '', secs) {
@@ -320,7 +327,7 @@ export function showWatch(hourFloat, words, secs) {
 }
 export function news(headline, sb = '') {
   const el = $('news');
-  el.innerHTML = `<div class="m">Meridian Evening Mail</div><div class="d">${DATE(day())} · Late Final · 20p</div><div class="hl">${esc(headline)}</div>${sb ? `<div class="sb">${esc(sb)}</div>` : ''}`;
+  el.innerHTML = `<div class="m">Meridian Evening Mail</div><div class="d">${DATE(day())}, Late Final, 20p</div><div class="hl">${esc(headline)}</div>${sb ? `<div class="sb">${esc(sb)}</div>` : ''}`;
   el.classList.remove('hidden');
   el.style.opacity = 1;
   clearTimeout(ui.newsT);
@@ -566,7 +573,8 @@ export function openTalk(P, o) {
     if (b && ui.hooks.talkPick) ui.hooks.talkPick(+b.dataset.i);
   };
   $('tslip').onclick = () => ui.hooks.talkKey && ui.hooks.talkKey('F2');
-  $('thint').textContent = G.settings.touch ? '' : 'Tab: suggested lines';
+  ui.talkOpen = false;
+  drawTalkHint();
   setTalkLines([], false, 0);
   setTimeout(() => {
     try {
@@ -577,6 +585,27 @@ export function openTalk(P, o) {
   }, 50);
 }
 // Tom's suggested lines: his exact words, three at most, the one in hand marked
+// B3b: the talk's help line names its controls from the one table, for the device in hand (data/ui-text.json
+// talk.labels, the text carrying the acts)
+const TALK_L = (UI.talk && UI.talk.labels) || {};
+// B3b: the device in hand changes: every control name on screen is drawn again by the next frame (the prompts at
+// once, the talk's help line, and each screen that listens: the lab's banner, the pick, the fight, the Ledger)
+onDevice((d) => {
+  ui.pad = d !== 'keys';
+  ui.pk = null;
+  if (ui.hooks.redrawPrompts) ui.hooks.redrawPrompts();
+  drawTalkHint();
+});
+export function drawTalkHint() {
+  const el = $('thint');
+  if (!el) return;
+  if (G.settings.touch) {
+    el.textContent = '';
+    return;
+  }
+  const t = ui.talkOpen ? (CTL.device === 'keys' ? TALK_L.lines_hint_keys : TALK_L.lines_hint_pad) : CTL.device === 'keys' ? TALK_L.typing_hint : TALK_L.pad_hint + '. ' + TALK_L.leave_hint;
+  el.innerHTML = fillHTML(t || '');
+}
 export function setTalkLines(lines, open, sel) {
   const el = $('tlines');
   el.innerHTML = open
@@ -586,9 +615,8 @@ export function setTalkLines(lines, open, sel) {
     : '';
   el.classList.toggle('hidden', !open || !lines.length);
   if (!G.settings.touch) {
-    $('thint').textContent = open
-      ? 'Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger'
-      : 'Tab: suggested lines';
+    ui.talkOpen = !!open;
+    drawTalkHint();
     if (ui.modal === 'talk') {
       if (open) $('tin').blur();
       else $('tin').focus();
@@ -661,6 +689,9 @@ export function panel(html, name = 'panel') {
   $('book').innerHTML = html;
   $('book').scrollTop = 0;
   show('panel', true);
+  // B3b (Also 1): a page opened from the pause menu (Settings, Save game, Load game, Credits, how things stand)
+  // goes back to the pause menu when it is backed out of, by Circle as by Esc, as its own Back button does
+  ui.fromPause = name === 'pause' ? false : ui.modal === 'pause' ? true : ui.modal ? !!ui.fromPause : false;
   ui.modal = name;
   setPaused(true, 'a panel is open: ' + name);
   if (G.story.phase === 'title') show('title', false);
@@ -677,6 +708,7 @@ export function panel(html, name = 'panel') {
 export function closePanel() {
   show('panel', false);
   ui.modal = null;
+  ui.fromPause = false;
   setPaused(!!ui.inScene, 'the panel is closed');
 }
 // J16: controls that own Home, End, PageUp and PageDown themselves: text boxes, text areas, sliders, selects and
@@ -691,6 +723,26 @@ export function ownsPageKeys(el) {
     return !['checkbox', 'radio', 'button', 'submit', 'reset', 'image'].includes(t);
   }
   return false;
+}
+// one step of a slider or a list, sent on as the page's own change (bindSettings listens)
+export function stepControl(el, dir) {
+  if (!el) return false;
+  if (el.tagName === 'SELECT') {
+    const i = Math.max(0, Math.min(el.options.length - 1, el.selectedIndex + dir));
+    if (i === el.selectedIndex) return true;
+    el.selectedIndex = i;
+  } else if (el.tagName === 'INPUT' && el.type === 'range') {
+    const was = el.value;
+    if (dir > 0) el.stepUp();
+    else el.stepDown();
+    if (el.value === was) return true;
+  } else if (el.tagName === 'INPUT' && el.type === 'checkbox') {
+    if (el.checked === dir > 0) return true;
+    el.checked = dir > 0;
+  } else return false;
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.dispatchEvent(new Event('change', { bubbles: true }));
+  return true;
 }
 export function key(code) {
   // returns true when the interface used the key
@@ -707,6 +759,8 @@ export function key(code) {
   if (ui.modal === 'talk') {
     if (code === 'Enter') $('tsend').click();
     else if (code === 'Escape') $('tbye').click();
+    // B3b (verb book key.talk_leave): Backspace on an empty box steps back out of the talk
+    else if (code === 'Backspace' && !$('tin').value) $('tbye').click();
     else if (code === 'KeyL' && document.activeElement !== $('tin') && ui.hooks.ledger)
       ui.hooks.ledger('keyboard');
     else if (ui.hooks.talkKey) ui.hooks.talkKey(code);
@@ -756,15 +810,18 @@ export function key(code) {
         items[at].click();
         return true;
       }
+      // B3b (Also 1): by pad alone every setting is changed: the D-pad's left and right step the slider or the list
+      // in hand, as the keyboard's own arrows do
+      if ((code === 'PadLeft' || code === 'PadRight') && at >= 0 && stepControl(items[at], code === 'PadRight' ? 1 : -1)) return true;
     }
     // the hands-on run's fault: the key that opened the paper map or the standing page puts it away again
-    if ((ui.modal === 'map' && code === 'Comma') || (ui.modal === 'reading' && code === 'Period')) {
+    if ((ui.modal === 'map' && (code === 'Comma' || keyIs(code, 'key.map_close'))) || (ui.modal === 'reading' && keyIs(code, 'key.reading'))) {
       closePanel();
       return true;
     }
     if (code === 'Escape') {
       if (ui.modal !== 'end') {
-        if ((G.story.phase === 'title' || ui.modal === 'file') && ui.hooks.back) ui.hooks.back();
+        if ((G.story.phase === 'title' || ui.modal === 'file' || ui.fromPause) && ui.hooks.back) ui.hooks.back();
         else closePanel();
       }
     }

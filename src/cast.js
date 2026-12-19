@@ -966,7 +966,7 @@ export const CAST = [
     card: {
       who: 'A police constable from the town station, sent down Quay Street when someone has made a statement.',
       speak: 'Formal, a bit stiff, by the book. Calls Tom "sir".',
-      lines: ["I'd like you to come along to the station, sir. It's better done quietly."],
+      lines: ["I'd like you to come along to the station, sir. It's better done without a fuss."],
       life: 'Three years in uniform.',
       fire: 'It is a CID matter. He would not know.',
       rivals: 'He would not know.',

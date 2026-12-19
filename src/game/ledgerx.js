@@ -1,6 +1,7 @@
 // LEDGER, the whole game: the system "ledgerx". What the one-shot adds to Tom's notebook and to knowing where he
 // stands (DESIGN 10, A5, A19, A31; parts 6.1.5, 6.2.5, 6.10, 6.5): the watch, the chapel bell, what he carries in
 // words, letters and papers in hand, and Tom's reading, built only from signs he was shown.
+import { keyIs } from '../controls.js';
 import { register, X, write, tell, hourNow, dayNow, on } from './core.js';
 import { G } from '../state.js';
 import { esc, hourWords, DAYS } from '../util.js';
@@ -75,13 +76,13 @@ register({
     if (LIFE.fns.time({ hour: h, minute: 0 }).bell && G.hooks.sfx) G.hooks.sfx('bell:' + (h % N_H || N_BELL), G.tom.space === 'street' ? N_SFX_ARG_1_0P5 : N_SFX_ARG_1_0P2);
   },
   key(code) {
-    if (code === 'KeyN') {
+    if (keyIs(code, 'key.watch', 'the watch')) {
       // the watch: a glance at his wrist, the hour for two seconds, no screen clock (ER-TIME-01)
       showWatch(hourNow(), `${hourWords(hourNow())}, ${DAYS[dayNow() % N_DAY_NOW]}`, T.watchShowsRealSeconds);
       if (G.hooks.sfx) G.hooks.sfx('cloth', N_SFX_CLOTH_ARG_1);
       return true;
     }
-    if (code === 'Period') {
+    if (keyIs(code, 'key.reading')) {
       panel(readingHTML(), 'reading');
       return true;
     }

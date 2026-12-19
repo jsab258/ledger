@@ -87,7 +87,7 @@ const B = (id, x0, z0, x1, z1, o = {}) => {
 B('mickeys', 8, 31, 20, 41, {
   k: 'shop',
   sign: "MICKEY'S CARS",
-  sub: 'MINICABS · MERIDIAN 51266',
+  sub: 'MINICABS, MERIDIAN 51266',
   fb: '#1d2a5c',
   ff: '#f3e9c6',
   font: 'cab',
@@ -96,7 +96,7 @@ B('mickeys', 8, 31, 20, 41, {
 B('fish', 8, 22.6, 20, 31, {
   k: 'shop',
   sign: 'LAVERACK',
-  sub: 'WET FISH · CRAB · KIPPERS',
+  sub: 'WET FISH, CRAB, KIPPERS',
   fb: '#e8e2d0',
   ff: '#1f4a6b',
   font: 'slab',
@@ -105,7 +105,7 @@ B('fish', 8, 22.6, 20, 31, {
 B('laund', 8, 14.2, 20, 22.6, {
   k: 'shop',
   sign: 'WASHETERIA',
-  sub: 'SERVICE WASH · OPEN 8 TILL 8',
+  sub: 'SERVICE WASH, OPEN 8 TILL 8',
   fb: '#2b8f9c',
   ff: '#fff6da',
   font: 'round',
@@ -159,7 +159,7 @@ B('iron', -20, -3.7, -8, 3.7, {
   face: 'E',
   k: 'shop',
   sign: 'HOOK IRONMONGERY',
-  sub: 'TOOLS · PARAFFIN · KEYS CUT',
+  sub: 'TOOLS, PARAFFIN, KEYS CUT',
   fb: '#27262b',
   ff: '#d9d2c0',
   font: 'slab',
@@ -169,7 +169,7 @@ B('tearoom', -20, -11, -8, -3.7, {
   face: 'E',
   k: 'shop',
   sign: 'The Copper Kettle',
-  sub: 'TEAS · LIGHT LUNCHES',
+  sub: 'TEAS, LIGHT LUNCHES',
   fb: '#7b3f2a',
   ff: '#f2e3c4',
   font: 'script',
@@ -179,7 +179,7 @@ B('tearoom', -20, -11, -8, -3.7, {
 B('rita', 8, -33, 20, -25, {
   k: 'shop',
   sign: "RITA'S",
-  sub: 'PAWNBROKER · LOANS · UNREDEEMED PLEDGES',
+  sub: 'PAWNBROKER, LOANS, UNREDEEMED PLEDGES',
   fb: '#161616',
   ff: '#d8b24a',
   font: 'serif',
@@ -189,7 +189,7 @@ B('rita', 8, -33, 20, -25, {
 B('chandler', 8, -41, 20, -33, {
   k: 'shop',
   sign: 'CHANDLERY',
-  sub: 'ROPE · PAINT · OILSKINS',
+  sub: 'ROPE, PAINT, OILSKINS',
   fb: '#1e3f66',
   ff: '#efe6cf',
   font: 'slab',
@@ -199,7 +199,7 @@ B('boarding', 8, -52, 20, -41, {
   st: 3,
   k: 'hotel',
   sign: 'REGENT HOUSE',
-  sub: 'BED & BOARD · VACANCIES',
+  sub: 'BED & BOARD, VACANCIES',
   enter: 'boarding',
   brick: 'red',
 });
@@ -209,7 +209,7 @@ B('caff', -20, -33, -8, -25, {
   face: 'E',
   k: 'shop',
   sign: "Rinaldi's",
-  sub: 'CAFE · BREAKFASTS · TEAS',
+  sub: 'CAFE, BREAKFASTS, TEAS',
   fb: '#e6dcc3',
   ff: '#9a1c1c',
   font: 'script',
@@ -248,8 +248,8 @@ B('wh2', 60, 22, 82, 41, { face: 'S', k: 'ware', st: 3, sign: 'No 2' });
 B('wh3', 84, 22, 106, 41, { face: 'S', k: 'ware', st: 3, sign: 'No 3', brick: 'red' });
 B('wh4', 108, 22, 130, 41, { face: 'S', k: 'ware', st: 3, sign: 'No 4', burnt: 1 });
 B('wh5', 132, 22, 154, 41, { face: 'S', k: 'ware', st: 3, sign: 'No 5' });
-B('fishshed', 78, 55.6, 100, 61.6, { face: 'N', k: 'shed', st: 1, sign: 'JENSEN & SON · FISH MERCHANTS' });
-B('ferryhut', -67, 55.6, -59, 60.6, { face: 'N', k: 'cabin', st: 1, sign: 'MERIDIAN FERRY · BOOKINGS' });
+B('fishshed', 78, 55.6, 100, 61.6, { face: 'N', k: 'shed', st: 1, sign: 'JENSEN & SON, FISH MERCHANTS' });
+B('ferryhut', -67, 55.6, -59, 60.6, { face: 'N', k: 'cabin', st: 1, sign: 'MERIDIAN FERRY, BOOKINGS' });
 // Chapel Lane
 B('cl1', -75, -12, -62, -3, { face: 'N' });
 B('cl2', -62, -12, -49, -3, { face: 'N' });
@@ -276,7 +276,7 @@ B('bank', 8, -150, 22, -128, { st: 3, k: 'bank', sign: 'HUMBER & DISTRICT BANK',
 B('video', 8, -164, 22, -150, {
   k: 'shop',
   sign: 'DC VIDEO & SOUND',
-  sub: 'FILMS TO RENT · CAR STEREO',
+  sub: 'FILMS TO RENT, CAR STEREO',
   fb: '#111',
   ff: '#ff4fa3',
   font: 'round',
@@ -285,7 +285,7 @@ B('video', 8, -164, 22, -150, {
 B('cr3', 8, -178, 22, -164, {
   k: 'shop',
   sign: 'COPPER ROW BAKERY',
-  sub: 'BREAD · PIES · FANCIES',
+  sub: 'BREAD, PIES, FANCIES',
   fb: '#e9e2cc',
   ff: '#6a3b1c',
   font: 'serif',
@@ -294,7 +294,7 @@ B('cr4', 8, -196, 22, -178, {
   st: 3,
   k: 'shop',
   sign: 'DRAPERS',
-  sub: 'WOOLS · HABERDASHERY',
+  sub: 'WOOLS, HABERDASHERY',
   fb: '#2d2a4a',
   ff: '#e7dfc8',
   font: 'serif',

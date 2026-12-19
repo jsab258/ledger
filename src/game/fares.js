@@ -2,6 +2,7 @@
 // 3.4.3, 1.2.7): few and chosen, each a person with something going on, about half with one wrinkle (the talker, the
 // parcel, the tail, the runner, the wait, the hurry, the face), each feeding the crime. No meter, no ratings; a fare
 // ends at the door; no two fares in a week alike. Pauline gives the way by landmark and says it again on a key.
+import { keyIs, fill } from '../controls.js';
 import { register, X, write, tell, hourNow, dayNow, P_, on, PLACES } from './core.js';
 import { G } from '../state.js';
 import { hyp, quid } from '../util.js';
@@ -121,7 +122,7 @@ async function drop(f, P, D) {
     P.z = G.car.z + T.runnerBoltsMetres;
     P.anonRunner = true;
     x.runner = { pid: P.id, pay: f.pay };
-    sub('The back door is open and he is gone, running. [F] to get out after him.', '', 'over', N_SUB_ARG_3_6);
+    sub(fill('The back door is open and he is gone, running. Get out after him: {key.car_out}.'), '', 'over', N_SUB_ARG_3_6);
     startChase(P.id, { why: 'runner' });
     return { paid: 0, noFareAct: true };
   }
@@ -186,7 +187,7 @@ register({
   },
   key(code) {
     // Pauline says the way again on a key (ER-DRIVE-09)
-    if (code !== 'KeyR' || !G.tom.inCar || !G.story.fare) return false;
+    if (!keyIs(code, 'key.car_way') || !G.tom.inCar || !G.story.fare) return false;
     const F_ = spec(G.story.fare);
     // before the pick-up it is the way to the fare; after, the way to where the fare is going
     if (F_) sub(G.story.fare.st === 'pickup' && F_.toPickUp ? F_.toPickUp : F_.way, 'Pauline, on the radio', 'face', N_SUB_PAULINE_ON_THE_RADIO_ARG_3);

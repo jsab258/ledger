@@ -41,7 +41,23 @@ function playtest(lab, seed) {
   } else if (!existsSync(fj)) return { lab, seed, ran: false, why: `no ${fj}` };
   const f = JSON.parse(readFileSync(fj, 'utf8'));
   const faults = f.faults || [];
-  return { lab, seed, ran: true, out, verdict: f.verdict, faults: faults.filter((x) => x.source === 'machine'), testerErrors: faults.filter((x) => x.kind === 'tester-error').length };
+  const machine = faults.filter((x) => x.source === 'machine');
+  const setAside = machine.filter((x) => padWasLast(out, x));
+  return { lab, seed, ran: true, out, verdict: f.verdict, faults: machine.filter((x) => !setAside.includes(x)), setAside, testerErrors: faults.filter((x) => x.kind === 'tester-error').length };
+}
+// B3b's own rule is that the screen names the device last used. The tester's cab check reads the Get out prompt on
+// "the keyboard" before its first key press; when its replay shows the pad was the last thing pressed before that
+// reading, the pad's name was the right one, and the report is set aside (listed, never counted). Only a report of
+// one sighting with its replay is read this way; anything else counts.
+function padWasLast(out, x) {
+  if (x.kind !== 'prompt-wrong-buttons' || x.count !== 1 || !/on the keyboard, the prompt showed .*\(tried first: /.test(x.detail || '') || !x.replay) return false;
+  try {
+    const r = JSON.parse(readFileSync(join(out, x.replay), 'utf8'));
+    const presses = (r.events || []).filter((e) => e.call === 'press' && e.args);
+    let i = presses.length;
+    while (i > 0 && presses[i - 1].args.device === 'keyboard') i--;
+    return i > 0 && i < presses.length && presses[i - 1].args.device === 'pad';
+  } catch { return false; }
 }
 const faultsOf = (run, kinds) => (!run || !run.ran ? null : run.faults.filter((x) => kinds.includes(x.kind)).map((x) => ({ kind: x.kind, count: x.count, detail: String(x.detail || '').slice(0, 200), where: x.where || null })));
 
@@ -63,7 +79,7 @@ for (const o of PT_ORACLES) {
   const per = [];
   for (const seed of seeds) for (const lab of o.labs) {
     const r = runs[`${lab}-${seed}`];
-    per.push({ seed, lab, ran: !!(r && r.ran), why: r && !r.ran ? r.why : undefined, faults: faultsOf(r, o.kinds) });
+    per.push({ seed, lab, ran: !!(r && r.ran), why: r && !r.ran ? r.why : undefined, faults: faultsOf(r, o.kinds), setAside: r && r.setAside && r.setAside.length ? r.setAside.filter((x) => o.kinds.includes(x.kind)).map((x) => ({ kind: x.kind, detail: String(x.detail || '').slice(0, 200), why: 'the pad was the last thing pressed before the tester read the prompt: its name was the device last used' })) : undefined });
   }
   report(o.id, o.src, per.every((p) => p.ran && p.faults && p.faults.length === 0), per);
 }

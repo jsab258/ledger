@@ -37,7 +37,7 @@ const kb = (bytes) => (bytes < 1024 ? bytes + ' bytes' : Math.round(bytes / 1024
 export function filesHTML() {
   const L = FILES.list;
   if (!L)
-    return `<h1>Source and files</h1><p>${
+    return `<h1>The game's files</h1><p>${
       FILES.error
         ? 'The list of files could not be read here (' + esc(FILES.error) + ').'
         : 'Reading the list of files...'
@@ -57,7 +57,7 @@ export function filesHTML() {
           .join('')}</table>`,
     )
     .join('');
-  return `<h1>Source and files</h1>
+  return `<h1>The game's files</h1>
   <p>Published beside this page on ${esc(L.published)}. This page is what the source below builds: <b>${esc(L.buildCommand)}</b> gives a ledger.js with the checksum ${esc(L.ledgerJsSha256.slice(0, 16))}... (the whole of it is in BUILD.md). Choose a file to read it here.</p>
   <div class="row"><button class="btn hidden" id="fzip" data-act="fileszip">Save all of it as one zip</button><button class="btn alt" data-act="back">Back</button></div><p id="fmsg" style="font-size:12px"></p>
   ${groups}

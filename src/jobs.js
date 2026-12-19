@@ -1,4 +1,5 @@
 // LEDGER. The night jobs: the bag, the parcel, the scrapyard. Where the drop doors are and what they pay.
+import { fill } from './controls.js';
 import { G, day, hour } from './state.js';
 import { money, quid } from './util.js';
 import { act, seed, logLine } from './events.js';
@@ -209,7 +210,7 @@ export function watchStep(dt) {
       P.mark = '!';
       P.ang = Math.atan2(t.x - P.x, t.z - P.z);
       goToPoint(P, t.x, t.z, W.beatWalkMetresPerSecond);
-      sub('"You. With the bag. Stop there a minute." Stand and let him look, or run [Shift].', 'PC Ibbotson', 'over', W.subtitleRealSeconds);
+      sub(fill('"You. With the bag. Stop there a minute." Stand and let him look, or run ({key.run}).'), 'PC Ibbotson', 'over', W.subtitleRealSeconds);
       logLine('The constable called out to Tom with the bag', 'police');
     }
     return;

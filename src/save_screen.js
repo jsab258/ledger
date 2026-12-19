@@ -49,8 +49,8 @@ function lineOf(meta) {
   if (!meta) return esc(L.empty);
   if (meta.bad) return esc(L.corrupt);
   const line = fill(L.line, { game_date: gameDate(meta.t), place: meta.place || '', rung: meta.rung || '' })
-    .replace(/( · )+$/, '')
-    .replace(/ ·  · /, ' · ');
+    .replace(/(, )+$/, '')
+    .replace(/, , /, ', ');
   return `${esc(line)}<br><small>${esc(fill(L.saved, { real_time: realTime(meta.at) }))}</small>`;
 }
 const pic = (meta) => (meta && meta.pic ? `<img class="savepic" src="${esc(meta.pic)}" alt="">` : '<span class="savepic"></span>');

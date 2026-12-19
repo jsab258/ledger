@@ -1,5 +1,6 @@
 // The street's way: an escalation ladder Tom can stop on at any rung. Most of it ends before a blow.
 // stare, square up, threaten, shove, strike, weapon out, weapon used, kill.
+import { fillHTML, onDevice } from './controls.js';
 import { G } from './state.js';
 import { hyp, clamp, chance, rnd, angDiff, pick } from './util.js';
 import { act, logLine } from './events.js';
@@ -602,6 +603,11 @@ function sideDown(f) {
   tl('knockdown', { actor: who(P) });
   P.fight = null;
 }
+// a man down within reach and a weapon in hand: the finish is open (ladderUI names it)
+export const finishOpen = () => {
+  const t = G.tom;
+  return !!(F.on && t.armed && F.foes.some((x) => x.st === 'down' && hyp(x.P.x, x.P.z, t.x, t.z) < 2));
+};
 function finish() {
   const t = G.tom,
     f = F.foes.find((x) => x.st === 'down' && hyp(x.P.x, x.P.z, t.x, t.z) < 2);
@@ -967,7 +973,12 @@ export function recover() {
     if (P.hurt > 0 && !P.down) P.hurt = Math.max(0, P.hurt - LAD.foeHurtHealsPerTick);
   }
 }
+let ladderFinish = false;
+onDevice(() => {
+  if (F.on) ladderUI(ladderFinish);
+});
 function ladderUI(canFinish) {
+  ladderFinish = !!canFinish;
   const el = $('ladder');
   show('ladder', true);
   const t = G.tom;
@@ -979,5 +990,13 @@ function ladderUI(canFinish) {
           `<div class="r ${i + 1 === F.rung ? 'on' : i + 1 < F.rung ? 'done' : ''}">${i + 1}. ${r}${i === 5 ? (t.weapon ? ' (' + t.weapon + ')' : ' (none carried)') : ''}</div>`,
       )
       .join('') +
-    `<div class="k">${F.rung < LAD.strikeRung ? '[R] step up  ·  [X] walk away' : '[LMB/J] hit, hold for heavy · [RMB/K] block · [Space] step back · [G] grab what is to hand · [X] break off' + (t.weapon && !t.armed ? ' · [R] weapon out' : '') + (canFinish ? '<br><b>[V] use it on a man who is down. This cannot be undone.</b>' : '')}</div>`;
+    // B3b: the controls are named from the one table (src/controls.js), for the device in hand
+    `<div class="k">${
+      F.rung < LAD.strikeRung
+        ? fillHTML('{key.strike} step up. {key.fight_back_off} walk away.')
+        : fillHTML(
+            '{key.strike} hit, hold for a heavy one. {key.fight_heavy} heavy. {key.fight_guard} held: block. {key.fight_slip} step back. {key.grab} grab what is to hand. {key.fight_back_off} break off.' +
+              (t.weapon && !t.armed ? ' {key.weapon_draw} weapon out.' : ''),
+          ) + (canFinish ? '<br><b>' + fillHTML('{key.fight_finish} held: use it on a man who is down. This cannot be undone.') + '</b>' : '')
+    }</div>`;
 }

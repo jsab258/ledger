@@ -1,6 +1,7 @@
 // Builds: 6.11.1 6.11.2 LAB-WALK-PACE LAB-WALK-TURNS LAB-WALK-ROOMS 5.5.1 5.5.2 (the labs menu, the walking lab's
 // drills and their notes page, and the footstep and door sound names). The data is data/labs.json; the ground under
 // a foot is data/map.json's roads and sides; every drill runs the game's own step, camera, prompts and sounds.
+import { addBinding, bindingChip, fillHTML, onPad } from './controls.js';
 import LAB_TEXT from '../data/labs.json' with { type: 'text' };
 import MAP_TEXT from '../data/map.json' with { type: 'text' };
 import { esc, angDiff } from './util.js';
@@ -77,7 +78,7 @@ export function drivingYardHTML() {
   const rows = (LAB.drive_drills || [])
     .map((d, i) => `<div class="labopt"><button class="btn" data-act="drivestart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button><span class="why">${esc(d.purpose || '')}</span></div>`)
     .join('');
-  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Driving yard</h1><p>Six drills in the driving study's car on the yard's hardstanding. Each fixes a repeatable start: Reset (${esc(keyLabel(LAB.drive_yard.reset.key))}, or pad ${esc(padLabel(LAB.drive_yard.reset.pad))}) puts the cab back there at once. Nothing here is a deed.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="yardback">Back</button></div></div>`;
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Driving yard</h1><p>Six drills in the driving study's car on the yard's hardstanding. Each fixes a repeatable start: Reset (${bindingChip('lab.reset.drive')}) puts the cab back there at once. Nothing here is a deed.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="yardback">Back</button></div></div>`;
 }
 // 6.11.2 opening: the walking lab opens with the pad's button check. Each button pressed on the pad lights its
 // PlayStation glyph (6.6: the PS5 pad read through the browser's standard gamepad layout). The buttons are plain
@@ -94,7 +95,7 @@ export function padCheckHTML() {
 }
 export function walkingLabHTML() {
   const rows = LAB.drills.map((d) => `<div class="labopt"><button class="btn" data-act="labstart" data-arg="${esc(d.id)}">${esc(d.name)}</button><span class="why">${esc(d.purpose || '')}</span></div>`).join('');
-  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Walking and camera</h1>${padCheckHTML()}<p>Each drill fixes a repeatable start: Reset (R, or pad Y) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Walking and camera</h1>${padCheckHTML()}<p>Each drill fixes a repeatable start: Reset (${bindingChip('lab.reset.walk')}) puts him back there at once.</p><h2>Drills</h2><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="labwalkback">Back</button></div></div>`;
 }
 export function drillPauseHTML(drill, noteText) {
   const rows = drillRows(drill)
@@ -102,11 +103,16 @@ export function drillPauseHTML(drill, noteText) {
     .join('');
   return `<div data-door="panel"><h1 data-door="title">${esc(drill.name)} paused</h1><p>${esc(drill.name)}: its feel rows, each with its source label.</p><table class="feelrows"><tbody><tr><th>Row</th><th>Value</th><th>Source</th></tr>${rows}</tbody></table><p>Notes: what did you feel? (kept for this drill under ${esc(LAB.notes_key_prefix + drill.id)})</p><textarea data-door="notes" rows="4" style="width:100%;box-sizing:border-box;font:inherit">${esc(noteText || '')}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="labresume" data-focus>Back to the drill</button><button class="btn alt" data-act="labquit">Leave the lab</button></div></div>`;
 }
-const PAD_LABEL = { PadA: 'A', PadB: 'B', PadX: 'X', PadY: 'Y', PadLB: 'LB', PadRB: 'RB', PadLT: 'LT', PadRT: 'RT', PadBack: 'Create', PadStart: 'Options', PadUp: 'D-pad up', PadDown: 'D-pad down' };
-export const padLabel = (p) => PAD_LABEL[p] || String(p || '').replace(/^Pad/, '');
-export const keyLabel = (k) => String(k || '').replace(/^Key/, '');
+// B3b (6.6): the lab's Reset is the lab's own binding (data/labs.json reset, drive_yard.reset), named per device by
+// the one control table; a drill's cue carries the acts as tokens ({key.car_accelerate}), with a pad's own wording
+// where the pad does it another way (cue_pad: a light touch of the stick in place of a held key)
+addBinding('lab.reset.walk', LAB.reset);
+addBinding('lab.reset.drive', LAB.drive_yard.reset);
 export const labBarHTML = (drill, text, done, reset = LAB.reset) =>
-  `<span data-door="title">${esc(drill.name)}</span><span>${done || text ? ': ' : ' '}${done ? esc(text || drill.done || 'complete') : esc(text || '') + (text ? ' — ' : '— ') + 'Reset [' + esc(keyLabel(reset.key)) + '] / pad ' + esc(padLabel(reset.pad))}</span>`;
+  `<span data-door="title">${esc(drill.name)}</span><span>${done || text ? ': ' : '. '}${
+    done ? fillHTML(text || drill.done || 'complete') : (text ? fillHTML(String(text).replace(/[.\s]+$/, '')) + '. ' : '') + 'Reset: ' + bindingChip(reset === LAB.drive_yard.reset ? 'lab.reset.drive' : 'lab.reset.walk')
+  }</span>`;
+const cueOf = (g, alt) => (alt ? (onPad() && g.cue_alt_pad) || g.cue_alt : (onPad() && g.cue_pad) || g.cue) || '';
 
 // ---------- a drill run and its goals ----------
 export function newLabRun(drill) {
@@ -156,9 +162,9 @@ export function labCue(run, t, wetness) {
   if (!g) return '';
   if (g.cue_alt) {
     const s = surfaceAt(t.x, t.z, run.wetZones, wetness, t.space !== 'street');
-    if (s === g.alt_surface) return g.cue_alt;
+    if (s === g.alt_surface) return cueOf(g, true);
   }
-  return g.cue || '';
+  return cueOf(g);
 }
 
 // ---------- B3: the driving yard's drills (6.11.3) ----------
@@ -219,5 +225,5 @@ export function stepDriveRun(run, ctx, dt) {
 export function driveCue(run) {
   if (run.done) return run.drill.done || 'complete';
   const g = run.goals[run.goalIndex];
-  return g ? g.cue || '' : '';
+  return g ? cueOf(g) : '';
 }

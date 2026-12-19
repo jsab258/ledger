@@ -430,7 +430,7 @@ function room(scene, r) {
       2.5,
       2.4,
       0.4,
-      textTex(['PLEDGES TAKEN · NO CHEQUES'], { w: 512, h: 80, bg: '#161616', fg: '#d8b24a', font: 'serif' }),
+      textTex(['PLEDGES TAKEN, NO CHEQUES'], { w: 512, h: 80, bg: '#161616', fg: '#d8b24a', font: 'serif' }),
     );
   } else if (k === 'boarding') {
     B(0.15, 3.1, 4.3, 1.2, 1.55, -1.35, wc, M.wall);

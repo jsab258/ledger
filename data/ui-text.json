@@ -4154,7 +4154,7 @@
    "Settings reachable before play and from pause, all remembered",
    "No destructive choice sits one press from Resume (Resume is first, Quit last, with a gap and a confirm)",
    "New game never overwrites existing slots or autosaves",
-   "Esc pauses everywhere"
+   "{key.pause} pauses everywhere"
   ],
   "title": {
    "name": "LEDGER",
@@ -4503,7 +4503,7 @@
    "autosave": "Autosave {n}",
    "newest": "Newest",
    "saved": "Saved {real_time}",
-   "line": "{game_date} · {place} · {rung}",
+   "line": "{game_date}, {place}, {rung}",
    "corrupt": "This save cannot be read. The one before it is kept.",
    "saving": "Saving.",
    "saving_sign": "Saving",
@@ -4861,9 +4861,11 @@
    "keyboard": "Keyboard"
   },
   "labels": {
-   "typing_hint": "Tab: suggested lines",
-   "pad_hint": "Y: keyboard",
-   "leave_hint": "Backspace: leave"
+   "typing_hint": "{key.talk_suggested}: suggested lines",
+      "lines_hint_keys": "{key.talk_choose}: choose. {key.talk_say}: say it. {key.talk_suggested}: your own words. {key.talk_leave}: leave. {key.ledger}: the Ledger",
+      "lines_hint_pad": "{key.talk_choose}: choose. {key.talk_say}: say it. {key.talk_type}: your own words. {key.talk_leave}: leave",
+   "pad_hint": "{key.talk_type}: keyboard",
+   "leave_hint": "{key.talk_leave}: leave"
   },
   "typing_never_moves_tom": true,
   "confirm_twice": {
@@ -4884,7 +4886,7 @@
    "src": "6.7, 3.6.8, prototype ui.js",
    "when_suggestions_shown": "1 to 9 pick that numbered suggested line",
    "when_box_focused": "1 to 9 type into the box as digits",
-   "focus_rule": "The box is focused when the player clicks it or presses Enter on it; Tab shows the suggestions and takes focus off the box; with suggestions shown and the box not focused, the number keys pick. A pad has no digits.",
+   "focus_rule": "The box is focused when the player clicks it or presses {key.talk_say} on it; {key.talk_suggested} shows the suggestions and takes focus off the box; with suggestions shown and the box not focused, the number keys pick. A pad has no digits.",
    "chosen": true
   }
  },
@@ -6207,7 +6209,7 @@
     "unreal_only": true,
     "lines": [
      {
-      "credit_line": "Unreal® Engine, Copyright 1998–2026, Epic Games, Inc. All rights reserved.",
+      "credit_line": "Unreal® Engine, Copyright 1998-2026, Epic Games, Inc. All rights reserved.",
       "maker": "Epic Games, Inc.",
       "licence": "Unreal Engine EULA"
      },

@@ -245,7 +245,7 @@ ${P.def.name} replies:`;
 function clean(s) {
   s = String(s || '')
     .replace(/[*_"“”]/g, '')
-    .replace(/\s*[—–]\s*/g, ', ')
+    .replace(/\s*[\u2014\u2013]\s*/g, ', ')
     .replace(/\([^)]*\)/g, '')
     .replace(/^\s*[\w .']{2,24}:\s*/, '')
     .replace(/\s+/g, ' ')

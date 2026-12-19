@@ -140,7 +140,7 @@
       "INSERT COINS BEFORE DIALLING",
       "LOCAL CALLS 10p",
       "EMERGENCY: DIAL 999, NO COIN NEEDED",
-      "TIDEWIRE TELEPHONES · FAULTS: DIAL 151"
+      "TIDEWIRE TELEPHONES, FAULTS: DIAL 151"
      ]
     },
     "says": "A utility that has never once been on time",
@@ -267,7 +267,7 @@
   "first_issue": "Tuesday 16 October 1990",
   "last_issue": "Friday 30 November 1990",
   "issues_count": 14,
-  "masthead_line": "THE MERIDIAN PILOT · Meridian's own paper since 1871 · 25p · Tuesday and Friday",
+  "masthead_line": "THE MERIDIAN PILOT, Meridian's own paper since 1871, 25p, Tuesday and Friday",
   "rules": [
    "A story prints only what Alison Sedman knows and chose to write (D56, ER-PAPER-01): every item has a source_fact and an alison_knows.",
    "The fixed items of an issue come from events the town can know (the Board's notices, the council's notices, the posters, the court list, the club's result).",
@@ -2025,7 +2025,7 @@
     ],
     "sign_kind": "painted fascia",
     "window_lettering": [
-     "ROPE · PAINT · CHARTS · TWINE"
+     "ROPE, PAINT, CHARTS, TWINE"
     ],
     "other_texts": [
      "13 (fanlight)",
@@ -2098,7 +2098,7 @@
     "sign_kind": "painted fascia",
     "window_lettering": [
      "TOBACCONIST & CONFECTIONER",
-     "NEWSPAPERS · TOBACCO"
+     "NEWSPAPERS, TOBACCO"
     ],
     "other_texts": [
      "8 (fanlight)",
@@ -2214,7 +2214,7 @@
     ],
     "sign_kind": "painted board over a stair door",
     "window_lettering": [
-     "UPSTAIRS · TABLES FREE · ALL WELCOME"
+     "UPSTAIRS, TABLES FREE, ALL WELCOME"
     ],
     "other_texts": [
      "2 The Quay"
@@ -2256,7 +2256,7 @@
     "use": "caff",
     "fascia_text": [
      "RINALDI'S",
-     "Breakfasts · Dinners · Teas"
+     "Breakfasts, Dinners, Teas"
     ],
     "sign_kind": "painted board; a chalkboard on the pavement",
     "window_lettering": [
@@ -2286,7 +2286,7 @@
     ],
     "sign_kind": "painted fascia",
     "window_lettering": [
-     "COINS · MEDALS · BADGES",
+     "COINS, MEDALS, BADGES",
      "BOUGHT AND SOLD"
     ],
     "other_texts": [
@@ -2389,7 +2389,7 @@
     "number": 10,
     "use": "office",
     "fascia_text": [
-     "FISH MERCHANTS · OFFICE"
+     "FISH MERCHANTS, OFFICE"
     ],
     "sign_kind": "painted board",
     "other_texts": [
@@ -2411,7 +2411,7 @@
     ],
     "sign_kind": "painted board over a hall door; a bare bulb",
     "window_lettering": [
-     "MEMBERS · TRAINING NIGHTS"
+     "MEMBERS, TRAINING NIGHTS"
     ],
     "other_texts": [
      "11 The Quay"
@@ -2535,7 +2535,7 @@
     "sign_kind": "large painted board",
     "other_texts": [
      "1 Cold Store Road",
-     "GOODS IN · GOODS OUT",
+     "GOODS IN, GOODS OUT",
      "NO ADMITTANCE EXCEPT ON BUSINESS"
     ],
     "hours_plate": true,
@@ -2554,7 +2554,7 @@
     ],
     "sign_kind": "painted board",
     "window_lettering": [
-     "REPAIRS · SERVICING · RECOVERY"
+     "REPAIRS, SERVICING, RECOVERY"
     ],
     "other_texts": [
      "3 Cold Store Road"
@@ -2576,7 +2576,7 @@
     ],
     "sign_kind": "brass plate and painted fascia",
     "window_lettering": [
-     "PROPERTY · LETTINGS",
+     "PROPERTY, LETTINGS",
      "ENQUIRIES 960 335"
     ],
     "other_texts": [
@@ -2651,7 +2651,7 @@
     "use": "scrap_yard",
     "fascia_text": [
      "IVESON",
-     "SCRAP METALS · BUYERS OF ALL SCRAP"
+     "SCRAP METALS, BUYERS OF ALL SCRAP"
     ],
     "sign_kind": "hand-painted board on a steel gate",
     "other_texts": [
@@ -2780,7 +2780,7 @@
     ],
     "sign_kind": "painted fascia",
     "window_lettering": [
-     "LOANS · WATCHES · JEWELLERY"
+     "LOANS, WATCHES, JEWELLERY"
     ],
     "other_texts": [
      "16 North Road",
@@ -2804,7 +2804,7 @@
     ],
     "sign_kind": "painted board",
     "window_lettering": [
-     "NEWSPAPERS · GROCERIES · TOBACCO"
+     "NEWSPAPERS, GROCERIES, TOBACCO"
     ],
     "other_texts": [
      "36 North Road"
@@ -2927,7 +2927,7 @@
     ],
     "sign_kind": "painted board",
     "other_texts": [
-     "MEETINGS · SALES · DANCES",
+     "MEETINGS, SALES, DANCES",
      "THURSDAYS 7.30 PM POLL TAX MEETINGS (poster)"
     ],
     "note": "where the poll-tax meetings, the jumble sale and the dance are held",
@@ -3105,7 +3105,7 @@
     ],
     "sign_kind": "a painted board on the fish dock",
     "other_texts": [
-     "FISH BOXES · RETURN EMPTY"
+     "FISH BOXES, RETURN EMPTY"
     ],
     "src": "map.json plot name, street and number; cloud-week/targets/fascia-signs/target.json (older texts, reconciled to the frozen map)",
     "chosen": true
@@ -3171,7 +3171,7 @@
      "THE POLL TAX",
      "CAN’T PAY - WON’T PAY",
      "JOIN US EVERY THURSDAY",
-     "7.30 PM · THE CHAPEL HALL",
+     "7.30 PM, THE CHAPEL HALL",
      "MERIDIAN AGAINST THE POLL TAX",
      "Published by Meridian Against the Poll Tax. Printed by Quay Print, Meridian."
     ],
@@ -3269,7 +3269,7 @@
      "THE CHAPEL HALL",
      "SATURDAY 20 OCTOBER",
      "DOORS OPEN 2 PM",
-     "CLOTHING · BOOKS · BRIC-A-BRAC · HOUSEHOLD",
+     "CLOTHING, BOOKS, BRIC-A-BRAC, HOUSEHOLD",
      "Teas and cakes",
      "ADMISSION 20p",
      "IN AID OF THE CHAPEL ROOF FUND",
@@ -3331,7 +3331,7 @@
      "v",
      "THE STEVEDORE",
      "AND SUPPORT BOUTS",
-     "RINGSIDE £4 · UNRESERVED £2.50",
+     "RINGSIDE £4, UNRESERVED £2.50",
      "TICKETS AT THE DOOR",
      "Printed by Quay Print, Meridian."
     ],
@@ -3357,7 +3357,7 @@
      "THE DRILL HALL",
      "FRIDAY 16 NOVEMBER",
      "FIRST BOUT 7.30 PM",
-     "RINGSIDE £3 · UNRESERVED £1.50",
+     "RINGSIDE £3, UNRESERVED £1.50",
      "TICKETS AT THE DOOR",
      "Printed by Quay Print, Meridian."
     ],
@@ -3376,9 +3376,9 @@
     "lines": [
      "COPPER ROW",
      "MARKET",
-     "TUESDAYS · FRIDAYS · SATURDAYS",
+     "TUESDAYS, FRIDAYS, SATURDAYS",
      "8 AM TO 4 PM",
-     "FRUIT · VEG · FISH · HOUSEHOLD · CLOTHING",
+     "FRUIT, VEG, FISH, HOUSEHOLD, CLOTHING",
      "NEW STALLS WELCOME",
      "ENQUIRIES: THE MARKET OFFICE",
      "Printed by Quay Print, Meridian."
@@ -3407,7 +3407,7 @@
      "QUAYSIDE",
      "TEA",
      "A good strong cup",
-     "80 BAGS · £1.35",
+     "80 BAGS, £1.35",
      "Printed by Quay Print, Meridian."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json G02"
@@ -3421,8 +3421,8 @@
      "Somebody saw. Somebody will pay.",
      "THE FOURTH",
      "WITNESS",
-     "A MARSHLAND PICTURES PRODUCTION · SCREENPLAY BY A. VENN",
-     "MUSIC BY R. CORLEY · DIRECTED BY H. MADDOX"
+     "A MARSHLAND PICTURES PRODUCTION, SCREENPLAY BY A. VENN",
+     "MUSIC BY R. CORLEY, DIRECTED BY H. MADDOX"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json T01",
     "notes": [
@@ -3444,7 +3444,7 @@
      "A WEEK AT",
      "GULLWING",
      "The funniest week of their lives.",
-     "A MARSHLAND PICTURES PRODUCTION · DIRECTED BY H. MADDOX"
+     "A MARSHLAND PICTURES PRODUCTION, DIRECTED BY H. MADDOX"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json T02",
     "notes": [
@@ -3546,8 +3546,8 @@
      "until 6.00 PM",
      "9.15 AM and hourly",
      "until 6.15 PM",
-     "FARES · FOOT PASSENGERS",
-     "SINGLE 60p · RETURN £1.00 · CYCLES 30p",
+     "FARES, FOOT PASSENGERS",
+     "SINGLE 60p, RETURN £1.00, CYCLES 30p",
      "O.A.P. HALF FARE",
      "CROSSINGS MAY BE CANCELLED IN FOG OR HIGH WIND",
      "Printed by Quay Print, Meridian."
@@ -4220,7 +4220,7 @@
      "AGAR & CO",
      "ESTATE AGENTS & SURVEYORS",
      "TO LET",
-     "SHOP AND PREMISES · APPROX. 520 SQ. FT.",
+     "SHOP AND PREMISES, APPROX. 520 SQ. FT.",
      "ENQUIRIES 960 335"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json L01",
@@ -4464,7 +4464,7 @@
     "place": "mickeys",
     "title": "Mickey's fare card, on the counter",
     "lines": [
-     "MICKEY'S CARS · FARES",
+     "MICKEY'S CARS, FARES",
      "60p to start, then 80p a mile",
      "Nights 10 pm to 6 am and Sundays: add one quarter",
      "Waiting: 20p a minute after the first five",
@@ -4556,7 +4556,7 @@
     "INSERT COINS BEFORE DIALLING",
     "LOCAL CALLS 10p",
     "EMERGENCY: DIAL 999, NO COIN NEEDED",
-    "TIDEWIRE TELEPHONES · FAULTS: DIAL 151"
+    "TIDEWIRE TELEPHONES, FAULTS: DIAL 151"
    ],
    "boxes": "map.json phone_boxes (landing, by Rita's, dock gate)",
    "chosen": true
@@ -4586,7 +4586,7 @@
     "AGAR & CO",
     "ESTATE AGENTS & SURVEYORS",
     "TO LET",
-    "SHOP AND PREMISES · APPROX. 520 SQ. FT.",
+    "SHOP AND PREMISES, APPROX. 520 SQ. FT.",
     "ENQUIRIES 960 335"
    ],
    "rent_if_asked": "£25 to £35 a week (economy section 3)",

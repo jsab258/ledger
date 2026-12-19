@@ -12,7 +12,8 @@ export default async function (door, { seed } = {}) {
     else if (t.includes('turn left off the camera line while walking')) await K.only('KeyW', 'KeyA');
     else if (t.includes('turn right off the camera line while walking')) await K.only('KeyW', 'KeyD');
     else if (t.includes('walk on along the pavement')) await K.only('KeyW');
-    else if (t.includes('press h')) {
+    // B3b: the cue names the re-centre for the device in hand (H on the keys, R3 on a DualSense, RS on another pad)
+    else if (/\bpress (?:h|r3|rs)\b/.test(t)) {
       await K.none();
       if (t !== lastCue) tapped = false;
       if (!tapped) { await door.tick({ steps: 1 }); await K.tap('KeyH'); tapped = true; }

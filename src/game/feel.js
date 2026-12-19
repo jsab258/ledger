@@ -3,6 +3,7 @@
 // player hesitates, each once, never two within twelve seconds; Ron or Pauline nudge after a minute of standing
 // about; sounds are shown in words for players who cannot hear them (an assist, off by default); assists change
 // only their own thing. The camera and turn faults measured on 20 Nov are mended in player.js from tune/feel.js.
+import { fill, onPad } from '../controls.js';
 import { register, X, tell, hourNow, dayNow, here, P_ } from './core.js';
 import { G } from '../state.js';
 import { sub } from './out.js';
@@ -60,8 +61,8 @@ register({
     // the hands-on run's fault: a newcomer who never stood still was never told the keys. The first hint comes a few
     // seconds after he has control, whatever he is doing; the rest still wait for a pause.
     S.sinceStart = (S.sinceStart || 0) + dt;
-    if (S.idle > 0 && !x.hints.move && (x.hints.way || dayNow() > 0 || G.tom.space !== 'street' || G.tom.z <= N_Z)) hint('move', 'W A S D to walk. The mouse looks about. Shift runs. L opens the Ledger.');
-    else if (S.idle > 0 && !x.hints.keys && x.hints.move) hint('keys', 'E uses what is in front of him. N is his watch. M is street manners. Comma is the paper map. Full stop is how things stand.');
+    if (S.idle > 0 && !x.hints.move && (x.hints.way || dayNow() > 0 || G.tom.space !== 'street' || G.tom.z <= N_Z)) hint('move', fill('Walk: {key.move}. Look about: {key.look}. Run: {key.run}. The Ledger: {key.ledger}.'));
+    else if (S.idle > 0 && !x.hints.keys && x.hints.move) hint('keys', fill('Use what is in front of him: {key.use}. His watch: {key.watch}. Street manners, and more beside: {key.pick}. The paper map: {key.map}. ' + (onPad() ? 'How things stand: the pause menu, {key.pause}.' : 'How things stand: {key.reading}.')));
     // Ron or Pauline nudge after a minute of standing about (DESIGN 15, teaching)
     S.about = t.still > 1 && !t.inCar && G.story.objective ? S.about + dt : 0;
     if (S.about > T.nudgeAfterStandingAboutRealSeconds) {
@@ -73,8 +74,8 @@ register({
       }
     }
     // the first verbs, each named the first time it can mean something
-    if (t.inCar && !x.hints.car) hint('car', 'W and S drive, A and D steer, Space is the handbrake. H is the horn, B looks back, R has Pauline say the way again.');
-    if (!t.inCar && t.light < RULES.game.foot.stillInDoorwayLightAtMost && hourNow() > N_HOUR_NOW && !x.hints.dark) hint('dark', 'In the dark, standing still is the hiding. Z held walks slowly and quietly. B sits or leans, like a man with a reason to be there.');
+    if (t.inCar && !x.hints.car) hint('car', fill('Drive: {key.car_accelerate} and {key.car_brake}. Steer: {key.car_steer}. Handbrake: {key.car_handbrake}. Horn: {key.car_horn}. Look behind: {key.car_rear}. Pauline says the way again: {key.car_way}.'));
+    if (!t.inCar && t.light < RULES.game.foot.stillInDoorwayLightAtMost && hourNow() > N_HOUR_NOW && !x.hints.dark) hint('dark', fill('In the dark, standing still is the hiding. Walk slowly, softer underfoot: {key.slow_walk}. Sit or lean, like a man with a reason to be there: {key.sit}.'));
     if (G.x.crime.pockets.length && !x.hints.pockets) hint('pockets', 'Two things under the coat is all it hides. The rest goes in the locked drawer at the office.');
     // the first hour: once Sheila has shown him round, Pauline has a fare and no car (DESIGN 15, minute 2:30)
     if (G.story.flags.tour && !x.firstFareSaid && dayNow() === 0 && !G.story.fare) {

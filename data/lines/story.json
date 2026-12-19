@@ -6445,7 +6445,7 @@
    "id": "s1.stf.blow_downed.grace_rinaldi.01",
    "who": "grace_rinaldi",
    "situation": "story.said_to_face",
-   "text": "Once he's on the ground it's finished. I'll serve you. Quietly.",
+   "text": "Once he's on the ground it's finished. I'll serve you. No fuss.",
    "once": "week",
    "words": 11,
    "tokens": [],

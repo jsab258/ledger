@@ -2,6 +2,7 @@
 // 1.2.8 to 1.2.11, 1.5.3, 4.1.4): a hit hurts and never kills and the choice is put at once; from about 35 mph in
 // one hit the car will not drive on; the horn; looking back; being driven; repairs and paint; taking a parked car;
 // reckless driving in the patrol car's sight; the soft edge. The rules are pieces/law.js and pieces/life.js.
+import { fill } from '../controls.js';
 import { register, X, write, tell, hourNow, dayNow, P_, emit, on, PLACES, tomXZ } from './core.js';
 import { G } from '../state.js';
 import { hyp } from '../util.js';
@@ -100,7 +101,7 @@ function crash({ speed }) {
     r = LIFE.fns.crash(speed * T.mphPerMetrePerSecond);
   if (!r.drives && !x.wrecked) {
     x.wrecked = { t: G.t, played: G.played, backT: (dayNow() + 1) * N_GAME_MINUTES_PER_DAY + T.carFetchedBackAtHour * N_GAME_MINUTES_PER_HOUR };
-    tell('The front is in. It will not drive on. He can get out [F]; the firm will fetch it, and it is off the road till tomorrow.', '', N_TELL_ARG_2);
+    tell(fill('The front is in. It will not drive on. He can get out ({key.car_out}); the firm will fetch it, and it is off the road till tomorrow.'), '', N_TELL_ARG_2);
     write('Put the cab into something hard enough that it would not drive on. The firm fetched it; a day off the road.', { how: 'Did it' });
   }
 }

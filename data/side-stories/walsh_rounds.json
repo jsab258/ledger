@@ -37,7 +37,7 @@
  "ends": [
   {
    "id": "end_1",
-   "choice": "arrange it quietly",
+   "choice": "arrange it on the quiet",
    "sets": [
     "walsh_guessed"
    ],
