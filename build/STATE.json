@@ -6153,6 +6153,24 @@
    "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261219-0310-verify and this one), from token_split.py --self",
    "session_ms": "not reported",
    "note": "Went on with B3f's check from in_hand (neither commit moved; build 5e6597ead00f). Check 2's first pass now whole on both seeds: O1 to O19 all pass (the drive lab's own list re-run alone on seed 20261207 after a memory kill crashed it in the shared run). Check 3 route P and R on B2-O2: pass. Check 4 so far: B2 O2 and O4 (as amended), B1 O2, O3 and O6 pass on both seeds, A4-O2 on seed 1990. Owed: the second pass, the rest of check 4, the audit line. Pictures: none judged. No attempt counted. Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261219-0507-verify",
+   "role": "verify",
+   "step": "B3f",
+   "start": "2026-12-19T05:07+01:00",
+   "end": "2026-12-19T06:16+01:00",
+   "minutes": 69,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 249,
+    "cache_read": 18371702,
+    "cache_write": 169169,
+    "output": 44750
+   },
+   "session_tokens_note": "the whole session's own tokens over its three roles (hb-20261219-0310-verify, hb-20261219-0404-verify and this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Went on with B3f's check from in_hand (neither commit moved; build 5e6597ead00f). Check 2's second pass, two labs at a time: drive, walk and b3 on seed 1990, drive and b3 on seed 20261207, all with the first pass's verdicts. Check 6's audit line written (all new decision lines accepted). Owed: the walk lab and own plays on the second pass, the rest of check 4. This is the check's third session; nothing has failed, so it goes on rather than failing as not finished, as at B2f: for the advisor to rule. Pictures: none judged. No attempt counted. Third role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -7029,7 +7047,7 @@
  "in_hand": {
   "step": "B3f",
   "check": "attempt 1 (slices spent, paused): BUILD-METHOD 4.5's checks",
-  "by": "hb-20261219-0310-verify and hb-20261219-0404-verify",
+  "by": "hb-20261219-0310-verify and hb-20261219-0404-verify and hb-20261219-0507-verify",
   "commits": {
    "wip": "0ed74b3cb (origin/stage-1-wip/B3f, brought up to date locally with stage-1-build afd5e9c4d, not pushed)",
    "stage_1_build": "afd5e9c4d (no game code changed since 7a1febc6e; this session's own commit is B2's O4 oracle amendment)",
@@ -7044,15 +7062,17 @@
    "check8": "no EARLIER-WORK entry serves B3f: no floor",
    "check2_pass1_seed20261207": "the tester whole on all three labs (run together; the drive lab's own list crashed at step 939 when the kernel killed a renderer for memory, so that script was run again alone, 7,015 steps) and own plays: O1 to O19 all pass. O13 car 78, walk 78.996; O14 0.181, 0.505, 0.783; O15 0.9, 0.9, 1.173, 1.6; O16, O17 ('the yard'), O18 (4.52 against 12.22) and O19 as on seed 1990. Not read (B3b's): prompt-wrong-buttons, words-overlap. The page-crash in the shared run is the memory kill, not the game: the same script alone is clean",
    "check3": "route by pickRoute on B2-O2 (B2 Routes P R, the cab lab): seed 1990 route P, seed 20261207 route R (reload twin at mark 415, the same save text after the reload), the same save text at 30, 60 and 144 frames a second, faults 0: pass",
-   "check4_so_far": "B2 O2 and O4 (O4 as amended for his pick: rest 78 at 6.007 m back and 1.81 m up, no field-of-view miss up to 31.4 mph, never inside) pass on both seeds; B1 O2 (every drill by keys and pad, route P), O3 and O6 pass on both seeds; A4-O2 (S01 walk by the unfrozen driver to Mickey's door) passes on seed 1990, its seed 20261207 and A4-O4 not finished in the session"
+   "check4_so_far": "B2 O2 and O4 (O4 as amended for his pick: rest 78 at 6.007 m back and 1.81 m up, no field-of-view miss up to 31.4 mph, never inside) pass on both seeds; B1 O2 (every drill by keys and pad, route P), O3 and O6 pass on both seeds; A4-O2 (S01 walk by the unfrozen driver to Mickey's door) passes on seed 1990, its seed 20261207 and A4-O4 not finished in the session",
+   "check2_pass2": "the tester whole, two labs at a time: drive, walk and b3 on seed 1990 and drive and b3 on seed 20261207, every one with the first pass's verdicts (O1 to O15 pass; only B3b's prompt-wrong-buttons and words-overlap seen, no crash)",
+   "check6": "audit line written in build/DECISIONS.md (B-225, B-227 to B-229, B-232 to B-237 accepted; B-226, B-230, B-231, B-238 ruled before)"
   },
   "owed": [
-   "check 2's second pass: the tester whole on all three labs and own plays, both seeds, the same verdicts (run at most two labs at once: three together ran out of memory once)",
+   "check 2's second pass: the walk lab on seed 20261207, and own plays O16 to O19 on both seeds",
    "check 4: A4 O2 on seed 20261207 and A4 O4 on both seeds; B3's oracles on both seeds; then check 5 over those runs (faults so far 0 in every run)",
-   "check 6: write the audit line accepting B-225, B-227 to B-229, B-232 to B-237 (draft above)",
+   "then green: merge, freeze test/drivers/S01/walk.mjs again, pin saves, codebase map, COVERAGE-1.csv",
    "still owed from B-238: O11 on stage-1-build's head, both seeds (a calibration note only)"
   ],
-  "note": "neither commit moved: go on from here; if either moved, start again. This is the check's second session"
+  "note": "neither commit moved: go on from here; if either moved, start again. This is the check's third session; nothing has failed"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
