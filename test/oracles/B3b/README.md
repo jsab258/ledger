@@ -76,3 +76,16 @@ scripts, fewer repeats); values are per lab.
   it).
 - O6 passes on the head on both seeds: kept as a regression guard (the keys must keep drawing no pad name when the
   pad names come in).
+
+## Changed after the red commit
+
+- O1 reads the tester's replay for one kind of report. The tester's cab check reads the Get out prompt "on the
+  keyboard" before its first key press. When the replay shows that the last press before that reading was the pad's,
+  the prompt rightly named the pad (B3b: every name is for the device last used), and the report is set aside: listed
+  in the oracle's detail as setAside with that reason, never counted. Only a report of one sighting with its replay
+  is read this way; anything else still counts. On the head no report of this kind exists (the head never draws a pad
+  name), so the red values above are unchanged.
+- O12 and O13 were settled before the red commit (the town simulation's pinned files set apart; only scripts the
+  game is built from read); the values above are measured with them.
+- O5's route can keep a picture of every screen it visits (B3B_SHOTS=DIR, B3B_SIZE=1920x1080) for the fresh helper's
+  look; the pictures are a help and never part of a verdict.
