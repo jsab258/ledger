@@ -1095,7 +1095,7 @@
     1.4
    ],
    "mark": "first, Opus",
-   "status": "todo",
+   "status": "blocked",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
@@ -1112,6 +1112,11 @@
     "at": "2026-12-18T19:47:00+01:00",
     "by": "his pick A",
     "why": "his aim of B1 to B3b ready for him to play this weekend: Opus first on B3b saves Flash's two likely tries and their checks (about 4 to 6 hours); Flash keeps first tries on the next plain-logic step"
+   },
+   "blocked_why": {
+    "at": "2026-12-19T03:08:00+01:00",
+    "by": "his word of 19 Dec 03:05",
+    "why": "finish B3f now; B3b waits for his yes after he sees its expected usage in the 07:28 summary; back to todo on his yes"
    }
   },
   {
@@ -7341,10 +7346,10 @@
   }
  },
  "week_ceiling": {
-  "percent": 90,
+  "percent": 93,
   "week_from": "2026-12-14T13:00:00+01:00",
-  "words": "yes I mean I might approve up to 90% today/tomorrow so we can get this done; yes if you think 90% is enough to finish b1-b3b completely until tomorrow using the 2nd account to help",
-  "set_at": "2026-12-18T09:50:00+01:00",
-  "source": "his words in the advisor chat, 18 Dec 09:47 and 09:48 (DECISIONS.md line of 18 Dec, advisor)"
+  "words": "Lets finish b3f now regaedless of allowance. Gihe me the update in the morning summary w exoected usage for b3b; 93%",
+  "set_at": "2026-12-19T03:08:00+01:00",
+  "source": "his words in the advisor chat, 19 Dec 03:05 and 03:07 (DECISIONS.md line of 19 Dec, advisor)"
  }
 }
