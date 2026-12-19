@@ -1,5 +1,5 @@
 // B3b's own plays (README "The oracles", O4 to O11). Each returns { pass, ... } for one seed.
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -83,8 +83,17 @@ export async function pastOpening(g, device) {
 const fromTitle = async (g, device, ...path) => { for (const p of path) if (!(await choose(g, p, device))) return false; return true; };
 const drillStart = async (g, device, labName, drill) => (await fromTitle(g, device, /^Labs$/, exact(labName))) && (await choose(g, exact(drill), device));
 
-export async function route(dist, seed, device, visit, act) {
-  const g = await open(dist, seed, `route-${device}`);
+export async function route(dist, seed, device, visit0, act) {
+  const size = /^(\d+)x(\d+)$/.exec(process.env.B3B_SIZE || '');
+  const g = await open(dist, seed, `route-${device}`, size ? { width: +size[1], height: +size[2] } : {});
+  // B3B_SHOTS=DIR keeps a picture of every screen the route visits (for the fresh helper's look and his page)
+  let shot = 0;
+  const visit = async (name, rd) => {
+    if (process.env.B3B_SHOTS && !rd.broke) {
+      try { mkdirSync(process.env.B3B_SHOTS, { recursive: true }); await g.page.screenshot({ path: join(process.env.B3B_SHOTS, `${String(++shot).padStart(2, '0')}-${device}-${String(name).replace(/[^A-Za-z0-9]+/g, '-').slice(0, 60)}.png`) }); } catch (e) { /* a picture is a help, never a verdict */ }
+    }
+    return visit0(name, rd);
+  };
   const V = async (name) => { await tick(g, 2); const rd = await readPage(g.page); await visit(name, rd); return rd; };
   const tryStep = async (name, fn) => { try { await fn(); } catch (e) { await visit(name + ' (the route broke here)', { lines: [], chips: [], prompts: [], broke: errText(e) }); } };
   try {

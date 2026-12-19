@@ -152,8 +152,18 @@ export function hud(dt) {
       const want = need > PROMPT_BOTTOM_PX ? need + 'px' : '';
       if (pr.style.bottom !== want) pr.style.bottom = want;
       // B3b: the prompts never sit over an open page, a menu or the talk: they stand hidden while one is up
-      const vis = ui.modal ? 'hidden' : '';
-      if (pr.style.visibility !== vis) pr.style.visibility = vis;
+      const vis = ui.modal ? 'hidden' : '',
+        pk = document.getElementById('pick'),
+        pvis = vis || (pk && pk.style.display !== 'none' && pk.innerHTML ? 'hidden' : ''); // nor behind the pick's list
+      if (pr.style.visibility !== pvis) pr.style.visibility = pvis;
+      // the one-time save line stands where a talk lifts its subtitles: it waits hidden while a page or talk is up
+      const fs = document.getElementById('firstsave');
+      if (fs && fs.style.visibility !== vis) fs.style.visibility = vis;
+      // a lab's banner stands over the top of the page: an open page starts below it
+      const lb = document.getElementById('labbar'),
+        pn = document.getElementById('panel'),
+        pad = lb && lb.style.display !== 'none' && lb.offsetHeight ? lb.offsetHeight + 24 + 'px' : '';
+      if (pn && pn.style.paddingTop !== pad) pn.style.paddingTop = pad;
     }
   }
   ui.hudT -= dt;
@@ -862,8 +872,8 @@ export function settingsHTML() {
     const r = axRow(MOTION_BLUR.id);
     return `<label title="${esc(r.line)}">${esc(r.label)} ${chk(MOTION_BLUR.key)}</label>`;
   })()}
-  <h2>Play</h2><label>Mouse sensitivity ${rng('sens', 0.3, 2.5)}</label><label>Invert vertical look ${chk('invertY')}</label><label>Touch controls ${chk('touch')}</label><label>Show key prompts ${chk('prompts')}</label><label>Show first hints ${chk('hints')}</label>
-  <h2>Assists (each changes only its own thing)</h2><label>Seeing: outline the people he can see who are facing him ${chk('eyes')}</label><label>Slower fights ${chk('slowFights')}</label><label>Driving help ${chk('driveHelp')}</label><label>Longer walks for a witness ${chk('longWalks')}</label><label>Hints again ${chk('hintsAgain')}</label><label>Sound shown in words ${chk('soundShown')}</label>
+  <h2>Play</h2><label>Mouse sensitivity ${rng('sens', 0.3, 2.5)}</label><label>Invert vertical look ${chk('invertY')}</label><label>Touch controls ${chk('touch')}</label><label>Show control prompts ${chk('prompts')}</label><label>Show first hints ${chk('hints')}</label>
+  <h2>Assists</h2><label>Seeing: outline the people he can see who are facing him ${chk('eyes')}</label><label>Slower fights ${chk('slowFights')}</label><label>Driving help ${chk('driveHelp')}</label><label>Longer walks for a witness ${chk('longWalks')}</label><label>Hints again ${chk('hintsAgain')}</label><label>Sound shown in words ${chk('soundShown')}</label>
   <h2>Live talk</h2><label>Let an AI voice what people say when he talks freely ${chk('liveTalk')}</label><p>The game always decides what happens. With this off, people answer in their written lines.</p>
   <h2>Sound</h2>${VOLUMES.map((v) => {
     // AX-04: five sliders, each 0 to 100, each its own bus (the words, ends and defaults are ui-text.json's rows)

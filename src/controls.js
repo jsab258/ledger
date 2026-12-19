@@ -202,7 +202,8 @@ export function fill(text, { html = false, device = CTL.device, said = false } =
   if (html) return fillHTML(text, device);
   return String(text || '').replace(TOKEN, (m, tok) => {
     const t = tokenText(tok, device, said);
-    return t == null ? m : t;
+    // a name with a hyphen ("D-pad up") is never broken across two lines of a subtitle or a hint
+    return t == null ? m : said ? t : t.replace(/-/g, '\u2011');
   });
 }
 // text with tokens, escaped, as html with chips (each chip renamed on a device change)

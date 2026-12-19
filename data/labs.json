@@ -790,7 +790,7 @@
      "kind": "drive",
      "mph_min": 12,
      "seconds": 1.0,
-     "cue": "Drive off, the police car behind: hold {key.car_accelerate}",
+     "cue": "Drive off with the police car behind you: hold {key.car_accelerate}",
      "src": "6.11.3 chase; builder's first value 12 mph for 1.0 s"
     },
     {
@@ -873,7 +873,7 @@
      "kind": "drive",
      "mph_min": 15,
      "seconds": 0.8,
-     "cue": "Drive toward the quay edge: hold {key.car_accelerate}",
+     "cue": "Drive towards the quay edge: hold {key.car_accelerate}",
      "src": "6.11.3 quay edge; builder's first value 15 mph for 0.8 s"
     },
     {

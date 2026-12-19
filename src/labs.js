@@ -71,14 +71,14 @@ export function labsMenuHTML() {
     : l.id === 'LAB-DRIVE' && l.built
       ? `<div class="labopt"><button class="btn" data-act="labdrive">${esc(l.name)}</button>${why(l)}</div><div class="labopt"><button class="btn alt" data-act="drivedrills">${esc(l.name)}: the six drills</button><span class="why">Six set drills on the yard, each from the same start.</span></div>`
       : `<div class="labopt labrow"><span class="btn off">${esc(l.name)}</span><span class="why">Not built yet.</span></div>`).join('');
-  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Labs</h1><p>Each lab is a drill of the game's own rules and tuning data. Nothing done here is a deed, and the town holds none of it.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Labs</h1><p>Each lab tries one part of the game on its own. Nothing done here counts in the town.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
 }
 // 6.11.3 (B3): the Driving yard's six drills, named in one panel (the Labs menu opens it from its Driving yard entry)
 export function drivingYardHTML() {
   const rows = (LAB.drive_drills || [])
     .map((d, i) => `<div class="labopt"><button class="btn" data-act="drivestart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button><span class="why">${esc(d.purpose || '')}</span></div>`)
     .join('');
-  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Driving yard</h1><p>Six drills in the driving study's car on the yard's hardstanding. Each fixes a repeatable start: Reset (${bindingChip('lab.reset.drive')}) puts the cab back there at once. Nothing here is a deed.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="yardback">Back</button></div></div>`;
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">Driving yard</h1><p>Six drills in the cab on the yard. Each starts from the same place: Reset (${bindingChip('lab.reset.drive')}) puts the cab back there at once. Nothing here counts in the town.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="yardback">Back</button></div></div>`;
 }
 // 6.11.2 opening: the walking lab opens with the pad's button check. Each button pressed on the pad lights its
 // PlayStation glyph (6.6: the PS5 pad read through the browser's standard gamepad layout). The buttons are plain
@@ -101,7 +101,7 @@ export function drillPauseHTML(drill, noteText) {
   const rows = drillRows(drill)
     .map((r) => `<tr><td>${esc(r.label)}</td><td>${esc(String(r.value))} ${esc(r.unit || '')}</td><td>${esc(r.source)}</td></tr>`)
     .join('');
-  return `<div data-door="panel"><h1 data-door="title">${esc(drill.name)} paused</h1><p>${esc(drill.name)}: its feel rows, each with its source label.</p><table class="feelrows"><tbody><tr><th>Row</th><th>Value</th><th>Source</th></tr>${rows}</tbody></table><p>Notes: what did you feel? (kept for this drill under ${esc(LAB.notes_key_prefix + drill.id)})</p><textarea data-door="notes" rows="4" style="width:100%;box-sizing:border-box;font:inherit">${esc(noteText || '')}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="labresume" data-focus>Back to the drill</button><button class="btn alt" data-act="labquit">Leave the lab</button></div></div>`;
+  return `<div data-door="panel"><h1 data-door="title">${esc(drill.name)} paused</h1><p>What ${esc(drill.name)} is tuned to, and where each number comes from.</p><table class="feelrows"><tbody><tr><th>Row</th><th>Value</th><th>Source</th></tr>${rows}</tbody></table><p>Notes: what did you feel? (kept with this drill; typed on the keyboard)</p><textarea data-door="notes" rows="4" style="width:100%;box-sizing:border-box;font:inherit">${esc(noteText || '')}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="labresume" data-focus>Back to the drill</button><button class="btn alt" data-act="labquit">Leave the lab</button></div></div>`;
 }
 // B3b (6.6): the lab's Reset is the lab's own binding (data/labs.json reset, drive_yard.reset), named per device by
 // the one control table; a drill's cue carries the acts as tokens ({key.car_accelerate}), with a pad's own wording
