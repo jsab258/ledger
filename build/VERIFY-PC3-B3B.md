@@ -152,3 +152,31 @@ harness's perturbation under the frozen drivers, untold.
 - node test/oracles/B1/run.mjs /home/claude/dist --seed 20261207 --route R --only O2: pass. Each drill reloaded
   before its end inside its window (Pace at 235 of 969 steps, Turns 47 of 216, Tight rooms 20 of 107, Doors 22 of
   114, Camera re-centre 34 of 164) and finished again; the pad runs whole as well.
+
+## Check 4: the targeted regression. Pass
+
+The set, from the row ids of the files B3b edited (COVERAGE-1.csv code homes: src/player.js, src/ui.js, src/main.js,
+src/labs.js, src/fight.js and the rest of the diff) and the method's fixed members: A1 (the start and the step), A4
+(S01 from New game), A5, A6, B1, B2, B3, B2f and B3f (the lab just before). Every run on game build d3e10c0d4e6c, one
+browser at a time, each command beginning with the env -u line, with LEDGER_NODE_MODULES set to the ready-made
+start's node_modules (the lint and acorn's home in a sparse copy). Results kept outside git in /home/claude/runs/reg.
+- A1, node test/oracles/A1/run.mjs DIST: all pass. O2 (tick budget) first failed beside my second pass of the tester
+  (load about 8 on 4 cores: 99.9th percentile 4.4 and 5.4 ms); run again alone with --only O2: pass, 2.4 ms (seed
+  1990) and 1.7 ms (seed 20261207) against under 4 ms, the town step at most 0.8 ms. O5 first failed for want of
+  acorn in the sparse copy; with the ready-made start's modules named: pass, 0 in 122 simulation files.
+- A4, node test/oracles/A4/run.mjs DIST: O1 to O4 pass (S01 from New game).
+- A5 and A6, both seeds: A5 O1 to O4 and A6 O1 to O5 pass.
+- B1, both seeds: O1 to O6 pass.
+- B2, both seeds: O1 to O4 pass. O5, O6 and O7 fail on both seeds, and fail the same way on stage-1-build's head
+  (e99f2f1f0, game build 5e6597ead00f, the same command with --only O5,O6,O7): every detail field identical on both
+  seeds. O5 and O6 owe judge records (B2_LOOK_VERDICTS, B2_AX11_VERDICTS) that need a key or a fresh reviewer; O7
+  finds the cab's camera and numbers not yet the study's own. B2's open failures, carried, not made worse by B3b.
+- B3, both seeds: O1 to O7 pass.
+- B2f, both seeds (its own frozen tester on the drive and walk labs, and its own plays): O1 to O13 with O4b, O5b,
+  O5c and O8b, all pass. Its older tester's raw reports list faults its oracles do not read (get in, stuck), as on
+  seed 1990's B2f green.
+- B3f, both seeds: O1 to O15 read with --from over my first-pass B3b tester runs (B3b's lists hold every line of
+  B3f's plus B3b's own, the same frozen tester, so the reading is at least as strict as B3f's own runs): all pass,
+  car field of view 78, walking 79.0, throttle and brake shares and stick walking speeds inside their bands. O16 to
+  O19 by own plays: all pass (the four opened buildings, the yard's place line, the door camera 4.5 degrees against
+  the street's 12.2, B1's footsteps and door sounds).
