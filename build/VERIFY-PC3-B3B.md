@@ -63,7 +63,7 @@ The 15 guarded changes:
    B1's oracles judge the drill as before. The word boundaries are tighter than the old includes(). Frozen again at
    green.
 
-## Check 2: the oracles twice on both seeds. In hand (first pass whole; own plays twice; the tester's second pass running)
+## Check 2: the oracles twice on both seeds. Pass
 
 Game build d3e10c0d4e6c (node build.mjs --out /home/claude/dist from pc3/b3b 97a31bae5, game files as at 39591cbc8,
 the ready-made start). Each command below began with the env -u line above.
@@ -90,6 +90,36 @@ the ready-made start). Each command below began with the env -u line above.
   seed 20261207: d41c39a04e9a8dc0489ab8429f0cc89521c9b3131d1f4fd868e65ab74cc3c7f9 on both passes.
   First pass whole (O1 to O13): seed 1990 cdc866be12b32c2f644044347e5b52d5af9cc211039d034ebbecfbc48ebd8481; seed
   20261207 35d45d6b4fdb07b4025aa550027131f96b5125c88d376a12671cec7fd24d6c41.
+
+Second pass of the tester (O1 to O3), both seeds, by playtest.mjs with the arguments run.mjs gives it, read by
+node test/oracles/B3b/run.mjs /home/claude/dist --seed S --only O1,O2,O3 --from DIR:
+- The first try of the second pass ran the drive, walk and b3 labs with my regression chain beside it (load about
+  8 on 4 cores). Both seeds' walking-lab runs lost their page in the Camera re-centre drill ("Target page, context
+  or browser has been closed"), no memory kill recorded; the hand-off reports the same loss on the head's tester on
+  software graphics. My own load: set aside, the chain stopped, the walking lab run again alone.
+- Seed 1990: drive and b3 from that try, walk again alone: GOOD TO PLAY. O1, O2, O3 pass; tester records
+  5106908be2584e9fabf7d76e174e8334001cca9df5fa129f158b0043529314b7, the same as pass 1; whole second pass
+  cdc866be12b32c2f644044347e5b52d5af9cc211039d034ebbecfbc48ebd8481, the same as pass 1.
+- Seed 20261207: the walk run alone ended NOT YET with one fault, prompt-wrong-buttons 8 times in
+  walk-drill-recentre from step 451: on the pad, the banner read "Camera re-centre: Press H to re-centre. Reset: R".
+  Looked into before anything else. The drill drags the browser's own mouse at step 427 (the mouse is not on the
+  door), then presses the pad's Triangle at 433 to 436; B3b turns the names to the keys on any mouse move with
+  movement. Its replay, run twice on a quiet machine: no fault, the banner "Press R3 to re-centre. Reset: Triangle".
+  An instrumented copy of the build (outside the repository, every device change and every mouse move logged with
+  its step) replayed once quiet and three times beside six busy loops (load 8): no fault each time; the pad takes
+  the names back at 433 and nothing turns them to the keys after; the browser fires its own mouse moves at steps
+  433, 436 and 451, every one with no movement, so the game rightly ignores them. The fault came at step 451, one of
+  those moments, so the likeliest cause is one such browser move carrying movement in that run; not proven, never
+  seen again in five replays. As the method does with a failing run (re-run once before it fails the step), the
+  whole walking lab for 20261207 ran once more, alone: GOOD TO PLAY, 0 faults, walk-drill-recentre 7,312 steps and
+  0 trips. O1, O2, O3 pass on drive and b3 from the second pass and this walk run; drive's one set-aside again the
+  keyboard get-out read after the pad (replay read by hand: last pad press Cross up at step 204, then only the
+  tester's KeyE at 324 and KeyF at 396). Tester records 35c30be88abf7bdd8a0cc7335f6a8be7c04384139d61e16a856e55ea0bdd6064,
+  the same as pass 1; whole second pass 35d45d6b4fdb07b4025aa550027131f96b5125c88d376a12671cec7fd24d6c41, the same
+  as pass 1. The NOT YET run and its replay are kept outside git; carried as a note for the advisor: any mouse move
+  with movement hands the names to the keys, so a browser's stray move would do the same to a pad player.
+
+So every oracle O1 to O13 passed twice on both seeds with the same records line.
 
 The judged half (the Finish's "judged: the glyphs read at 1280 by 720 and 1920 by 1080"). blind_judge.py has no key
 in this environment (exit 3), so I judged them myself, reading nothing that names the builder until these verdicts
