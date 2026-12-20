@@ -198,3 +198,23 @@ Over every run of checks 2 to 4 on game build d3e10c0d4e6c:
   scan kind (content, 1990 words, children, drink and gambling, marker, Frank's death, guns) in either.
 - Static, from the trusted copy: determinism lint 0 in 122 simulation files; numbers lint 0; dead rules 0; data
   validator 0 failures in 292 files; cover check 0 failures.
+
+## Check 6: the audits. Pass
+
+- New decision lines: none from the builder (git diff of build/DECISIONS.md from the merge base adds only my check 1
+  audit line). Its choices are in HANDOFF-PC3-B3B.md section 2; I read them against B3b's block, the verb book and
+  the code and ruled each in one audit line in build/DECISIONS.md (check 6): accepted, the one control table from
+  data/verbs.json (unchanged) naming every control for the device last used; the book's pad buttons for the foot
+  acts; menus by pad; the title's six items (Subtitles kept in Settings, as the block says); the fight's finish,
+  already in the game on V, moved to the book's held strike; the wording without dots between words, dashes or AI
+  words. Accepted and carried: the reading reached by pad from the pause menu where the book puts it in the Ledger;
+  PAD_HOLD_S 0.4 s a number in code, not a data row; Settings by pad with no row lit until the first press; any mouse
+  move hands the names to the keys. Not B3b's, carried before B4: the fight's ladder box hidden by the old one-shot
+  rule.
+- Data triggers, routine overrides and goal injections: none new. The data changes (data/labs.json, ui-text,
+  letters-and-print, lines, sounds) are cue words, control tokens and rewordings; the src/game changes swap typed
+  keys for the table's keyIs() and fill(), and rewrite three police lines and a told line without "quietly".
+- Doors and spawn points: none new; cover check 0 failures. Money holders and deeds: none new.
+- His rulings of the past week touching B3b: the pad named as his DualSense (17 Dec), the screen pass of 17 Dec 12:20
+  (menus and Settings by pad, the title, no AI tells), his hold of 19 Dec 03:05 lifted by his word of 19 Dec 11:40.
+  All carried in the block and met by O4 to O13.
