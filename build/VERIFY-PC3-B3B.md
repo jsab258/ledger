@@ -218,3 +218,24 @@ Over every run of checks 2 to 4 on game build d3e10c0d4e6c:
 - His rulings of the past week touching B3b: the pad named as his DualSense (17 Dec), the screen pass of 17 Dec 12:20
   (menus and Settings by pad, the title, no AI tells), his hold of 19 Dec 03:05 lifted by his word of 19 Dec 11:40.
   All carried in the block and met by O4 to O13.
+
+## Check 7: code homes, the save, the hand-off. Pass
+
+- Rows: B3b's block reads 6.6 and 6.1.1, and src/controls.js's opening line names 6.6, 6.1.1, AX-05 and AX-09, the
+  rows whose control names it now carries. All four already have code homes (A4's and A6's); src/controls.js is added
+  to each at green in COVERAGE-1.csv with a note that B3b mended them.
+- The save: SAVE_VERSION 5 unchanged (src/save_convert.js and src/state.js untouched); B3b's save change is the save
+  line's separators (dots to commas in src/save_screen.js), no field; A6's O1 to O5 pass on both seeds (check 4). No
+  bump, no converter owed.
+- The hand-off: python3 /home/claude/trusted/harness/handoff_check.py build/HANDOFF.json --step B3b gives "INVALID:
+  step: 'B3f', but this is B3b's branch": build/HANDOFF.json is still B3f's slice 4 hand-off, as merged from
+  stage-1-build. On this account the builder hands over in build/HANDOFF-PC3-B3B.md, the file this check waited for
+  ("B3b built, ready for its check"). I read it by hand against harness/handoff.schema.json's slice hand-off: what
+  changed (section 2), files touched (section 2 and the diff), the oracles before and after and the failing ones
+  (sections 1 and 3), what is left and why (section 6, the lens card's cannots), the next action (its last line),
+  minutes and slices (section 7: 7 slices, 836 minutes); no decision lines; faults none (check 1's guard clean). Its
+  content meets the schema's; I did not write a HANDOFF.json in the builder's name. Ruled valid under this account's
+  arrangement; HANDOFF.json left as stage-1-build has it. For the advisor: 7 slices and 836 builder minutes run past
+  4.6's four slices and twice the planned 1.4 hours; most of it, the hand-off says, the tester's machine time on
+  software graphics; recorded in STATE.json as the hand-off gives them.
+- Check 8: no EARLIER-WORK.json entry with a floor serves B3b (CONTROLS-1 serves it with none), so nothing to compare.
