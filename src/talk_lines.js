@@ -95,7 +95,7 @@ export const SAY = {
   },
   weapon_out: {
     saw: ['I saw what you had in your hand.'],
-    told: ['They say you pulled a {w} on {t}. They say it quietly.'],
+    told: ['They say you pulled a {w} on {t}. They say it under their breath.'],
   },
   weapon_used: {
     saw: ['I saw you use that {w}. I saw the blood.'],

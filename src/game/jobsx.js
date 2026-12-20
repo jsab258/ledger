@@ -2,6 +2,7 @@
 // 3.5.7, 1.6.5, 3.3): every job is offered by a person on a state through a channel that names a place, has three
 // keys, windows instead of minutes, failure that continues, a Ledger line a step, and a tester's skip. The rule is
 // the piece pieces/jobs.js; the jobs themselves are written in tune/jobsx.js and checked against it when loaded.
+import { fill } from '../controls.js';
 import { register, X, write, tell, hourNow, dayNow, here, P_, on, PLACES, tomXZ } from './core.js';
 import { G } from '../state.js';
 import { hyp } from '../util.js';
@@ -123,7 +124,7 @@ function stepWatch(dt) {
     if (timing.st === 'early') {
       if (!job.toldEarly) {
         job.toldEarly = true;
-        tell('Too early. It can be waited for [Z].', '');
+        tell(fill('Too early. It can be waited for ({key.wait}).'), '');
       }
       continue;
     }

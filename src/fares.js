@@ -1,4 +1,5 @@
 // LEDGER. The cab: the radio offer, the pick-up, the drop-off and the fare.
+import { chip } from './controls.js';
 import { G, hour } from './state.js';
 import { hyp, rnd, pick, money, clamp, pounds } from './util.js';
 import { act } from './events.js';
@@ -86,7 +87,7 @@ function fareUI() {
   $('fare').innerHTML =
     `<div class="h">FARE DOCKET</div>FROM ${f.from}<br>TO ${D.n}<br>FARE ${money(f.pay)}<br><br>` +
     (f.st === 'offer'
-      ? '<b>[Y] Take it</b> · ' + Math.ceil(f.t) + 's'
+      ? `<b>${chip('key.car_fare')} Take it</b>, ${Math.ceil(f.t)}s`
       : f.st === 'pickup'
         ? 'Pick up: pull in beside them and stop.'
         : 'Drop off: pull in at the marker and stop.');

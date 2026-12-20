@@ -3,6 +3,7 @@
 // searching and taking, goods with a hot mark and the fence, a hand in a pocket, damage by hand, casing a place, a
 // torch, the yard dog, getting rid of things, the pockets and the office drawer, and holding a place up.
 // No lockpicking, no search game: a press, a time, a noise at its reach, and what the town then holds.
+import { keyIs } from '../controls.js';
 import { register, X, write, tell, hourNow, dayNow, here, P_, emit, PLACES } from './core.js';
 import { G } from '../state.js';
 import { hyp, angDiff, quid } from '../util.js';
@@ -359,7 +360,7 @@ register({
     if (d % N_D === 0) X('crime').purse = { rita: RULES.game.shops.shops.rita.pursePence }; // the weekly restock
   },
   key(code) {
-    if (code !== 'KeyI' || G.tom.inCar) return false;
+    if (!keyIs(code, 'key.torch', 'torch') || G.tom.inCar) return false;
     const x = X('crime');
     if (!has('torch')) return tell('He has no torch. The ironmonger sells them.', ''), true;
     x.torchOn = !x.torchOn;

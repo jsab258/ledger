@@ -1,4 +1,5 @@
 // The week. Beats fire on states, not on the clock, and no single beat can fail the run.
+import { fill } from './controls.js';
 import { G, day, hour, resetState, pausedWhile, setPaused } from './state.js';
 import { clock as worldClock } from './game/time.js';
 import { hyp, pick, rnd, money, pounds, clamp, listAnd } from './util.js';
@@ -174,7 +175,7 @@ const tour = () =>
       how: 'Sheila says',
     });
     G.story.objective =
-      'Learn the street. Drive a fare if you like: sit in car two at the rank [F]. Ron Kirby will want a word before dark.';
+      'Learn the street. Drive a fare if you like: sit in car two at the rank ({key.use}). Ron Kirby will want a word before dark.';
   });
 const ronIntro = () =>
   scene(async () => {
@@ -378,7 +379,7 @@ const ask2 = () =>
           : "He's got a lad up there, big lad. I'm just saying. Nice one.",
       );
       G.story.objective =
-        "Seven o'clock: Iveson's scrapyard, west end of the quay. Eighty pounds. Front him up [Q] and decide how far it goes." +
+        "Seven o'clock: Iveson's scrapyard, west end of the quay. Eighty pounds. Front him up ({key.grab}) and decide how far it goes." +
         (fl().teaInvited ? ' Ada expects you at seven as well.' : '');
     } else if (i === 1) {
       fl().ask2 = 'no';
@@ -1193,7 +1194,7 @@ function mattersFor(P) {
               const amt = collect(P);
               return `Here. ${money(amt)}. That's us square. Tell Sheila to cross it through.`;
             }
-            talkSay('sys', 'He could leave it, strike it out, or front up to them on the street: a hard look, then a shove [M].');
+            talkSay('sys', fill('He could leave it, strike it out, or front up to them on the street: a hard look, then a shove ({key.pick}).'));
             // round 3: each debtor refuses in his own words, with his own reason (the panel's second complaint)
             const REFUSE = {
               dennis: "Eighty quid? Your uncle's dead, son. Dead men don't send bills.",
@@ -1661,8 +1662,8 @@ function marks() {
     if (inOffice && !f.foundOffice) f.foundOffice = 1;
     if (f.foundOffice) {
       const want = here
-        ? "Mickey's Cars. The woman at the desk at the back is Sheila Dunn, who kept his books. Talk to her [E]."
-        : "Mickey's Cars is empty for the night. Sheila Dunn is in again in the morning. The cot at the back will do to sleep on [E].";
+        ? "Mickey's Cars. The woman at the desk at the back is Sheila Dunn, who kept his books. Talk to her ({key.use})."
+        : "Mickey's Cars is empty for the night. Sheila Dunn is in again in the morning. The cot at the back will do to sleep on ({key.use}).";
       if (G.story.objective !== want) G.story.objective = want;
     }
   }

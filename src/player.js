@@ -8,7 +8,7 @@ import { nightF } from './seeing.js';
 
 import { BARKS } from './cast.js';
 import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show } from './ui.js';
-import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried } from './fight.js';
+import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried, finishOpen } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
 import { takeCarPrompts, yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
@@ -16,6 +16,7 @@ import { bootPrompts, bootAtBoot } from './boot.js'; // B3: GV-01, the cab's boo
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
 import { startTalk } from './talk.js';
+import { ACTS, keyIs, setDevice, CTL, FINISH_HELD_S, fillHTML, onDevice, row as ctlRow } from './controls.js';
 import { setInside } from './render/effects.js';
 import { OLD } from './render/core.js';
 import { AT_ONCE } from './talk_lines.js';
@@ -219,6 +220,7 @@ const isOpen = (id) => {
 
 export function initPlayer(cv, cameraObj) {
   camera = cameraObj;
+  ui.hooks.redrawPrompts = () => setPrompts(prompts || []); // B3b: a device change names them again at once
   canvasEl = cv;
   addEventListener('keydown', (e) => {
     const pageKey = ['PageDown', 'PageUp', 'Home', 'End'].includes(e.code);
@@ -231,7 +233,7 @@ export function initPlayer(cv, cameraObj) {
       e.target &&
       e.target.tagName === 'INPUT' &&
       ui.modal &&
-      !['Enter', 'Escape', 'Tab', 'ArrowUp', 'ArrowDown', 'PageDown', 'PageUp', 'Home', 'End', 'F2'].includes(e.code)
+      !['Enter', 'Escape', 'Tab', 'ArrowUp', 'ArrowDown', 'PageDown', 'PageUp', 'Home', 'End', 'F2', 'Backspace'].includes(e.code)
     )
       return;
     if (
@@ -246,10 +248,7 @@ export function initPlayer(cv, cameraObj) {
       return;
     }
     keys[e.code] = true;
-    if (ui.pad) {
-      ui.pad = false; // round 6: back on the keys, the prompts show the keys again
-      ui.pk = null;
-    }
+    if (!ui.padSent) setDevice('keys'); // round 6, B3b: back on the keys, every control name shows the keys again
     ui.keyNow = e; // A6: the press in hand, so a screen this press brings up does not take the same press again (main.js toTitle)
     onKey(e.code);
     if (['Space', 'ArrowUp', 'ArrowDown'].includes(e.code) && e.target.tagName !== 'INPUT')
@@ -262,13 +261,18 @@ export function initPlayer(cv, cameraObj) {
   addEventListener('blur', () => {
     for (const k in keys) keys[k] = false;
   });
+  // B3b: any mouse input turns the names back to the keys, as a key does
+  addEventListener('mousedown', () => setDevice('keys'), true);
+  addEventListener('mousemove', (e) => {
+    if (e.movementX || e.movementY) setDevice('keys');
+  });
   cv.addEventListener('mousedown', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
     mdown = worldClock().tick; // L5: how long the button is held is counted in the game's own steps
     mbtn = e.button;
     if (F.on && F.rung >= LAD.strikeRung) {
       if (e.button === 2) fightBlock(true);
-    }
+    } else if (F.on && e.button === 0) doAct('step it up'); // B3b: the strike's button steps a front-up on (verb book key.strike)
     if (!locked && cv.requestPointerLock && !G.settings.touch) {
       try {
         const p = cv.requestPointerLock();
@@ -280,8 +284,13 @@ export function initPlayer(cv, cameraObj) {
   });
   addEventListener('mouseup', (e) => {
     if (mbtn === 2) fightBlock(false);
-    if (mbtn === 0 && F.on && F.rung >= LAD.strikeRung && !ui.modal)
-      fightInput((worldClock().tick - mdown) * STEP_SECONDS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
+    if (mbtn === 0 && F.on && F.rung >= LAD.strikeRung && !ui.modal) {
+      const heldS = (worldClock().tick - mdown) * STEP_SECONDS;
+      // B3b (verb book key.fight_finish): held the finish's time on a man down, it finishes him
+      if (heldS >= FINISH_HELD_S && finishOpen()) fightInput('finish');
+      else fightInput(heldS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
+    }
+    if (mbtn === 1 && F.on && F.rung >= LAD.strikeRung && !ui.modal) fightInput('heavy'); // key.fight_heavy
     mbtn = -1;
   });
   addEventListener('mousemove', (e) => {
@@ -314,14 +323,50 @@ export const unlock = () => {
   if (locked && document.exitPointerLock) document.exitPointerLock();
 };
 // One key, as the keyboard sends it. The test hook comes through here too, so it takes the same path.
+// B3b (6.6): which act a key reaches comes from the one control table (src/controls.js, built from the verb book),
+// by the context he is in; the pad's buttons reach the same acts through doAct (main.js padStep).
+export const actContext = () => (G.tom.inCar ? 'car' : F.on ? (F.rung >= LAD.strikeRung ? 'fight' : 'fronting') : 'foot');
+const ctxOf = (a, c) => a.context === c || a.context === 'all' || (c === 'fight' && a.context === 'fight, a man down');
+export function actOfKey(code, c = actContext()) {
+  for (const a of ACTS) if (ctxOf(a, c) && keyIs(code, a.row, a.act)) return a.act;
+  return null;
+}
 export function onKey(code) {
   if (G.story.phase !== 'play' || ui.shot) return; // nothing is his to do while the ferry comes in (Escape there ends the shot: main.js)
   if (uiKey(code)) return;
-  // B-188: the pick takes its own keys while it is up; Tab opens it where several things share the use key
+  // B-188, B3b: the pick takes its own keys while it is up; the pick's key opens it where several things share the
+  // use key, or where a second thing is on offer
   if (pickKey(code)) return;
-  if (code === 'Tab' && !G.paused && !ui.modal && openPick()) return;
+  if (!G.paused && !ui.modal && actOfKey(code) === 'pick' && openPick()) return;
   if (ui.hooks.labKey && ui.hooks.labKey(code)) return;
-  if (code === 'KeyH') {
+  const act = actOfKey(code);
+  if (act === 'pause') {
+    unlock();
+    if (ui.hooks.pause) ui.hooks.pause();
+    return;
+  }
+  if (act === 'the Ledger') {
+    unlock();
+    if (ui.hooks.ledger) ui.hooks.ledger('keyboard');
+    return;
+  }
+  if (act === 're-centre the camera') return doAct(act);
+  if (G.paused) return;
+  if (gameKey(code)) return; // the whole game's systems may take a key first (game/core.js)
+  if (act) doAct(act);
+}
+// An act, by its name in the table (src/controls.js ACTS), from a key or a pad button.
+const SYSTEM_ACTS = new Set(['the watch', 'torch', 'the paper map', 'stand about', 'how things stand', 'the way again']);
+export function doAct(act) {
+  if (SYSTEM_ACTS.has(act)) {
+    // the town's own systems take these by their key (game/ledgerx.js, crime.js, way.js, foot.js)
+    if (G.paused) return;
+    const a = ACTS.find((x) => x.act === act),
+      r = a && ctlRow(a.row);
+    if (r && r.codes[0]) gameKey(r.codes[0]);
+    return;
+  }
+  if (act === 're-centre the camera') {
     // PC2 fix 10: the re-centre swings the camera round behind him (stepCamera), never a cut: a cut moved the camera
     // metres in one step
     cam.recentre = true;
@@ -329,46 +374,31 @@ export function onKey(code) {
     cam.yawV = 0;
     return;
   }
-  if (code === 'Escape' || code === 'KeyP') {
-    unlock();
-    if (ui.hooks.pause) ui.hooks.pause();
-    return;
-  }
-  if (code === 'KeyL') {
-    // L, and only L, opens the Ledger. Tab means the suggested lines in a talk and nothing else.
-    unlock();
-    if (ui.hooks.ledger) ui.hooks.ledger('keyboard');
-    return;
-  }
   if (G.paused) return;
-  if (gameKey(code)) return; // the whole game's systems may take a key first (game/core.js)
   // the hands-on run's fault: E moves a talk on and E goes through a door, so the press that ended a talk at a
   // doorway took him in and out. The use key rests for a moment after a written scene ends.
-  if (code === 'KeyE' && ui.sceneEndedAt != null && G.played - ui.sceneEndedAt >= 0 && G.played - ui.sceneEndedAt < RULES.game.feel.useKeyRestsAfterASceneRealSeconds) return;
-  if (code === 'KeyE') useKey('E');
-  else if (code === 'KeyT') useKey('T');
-  else if (code === 'KeyF') carKey();
-  else if (code === 'KeyQ') {
+  if (act === 'use') {
+    if (ui.sceneEndedAt != null && G.played - ui.sceneEndedAt >= 0 && G.played - ui.sceneEndedAt < RULES.game.feel.useKeyRestsAfterASceneRealSeconds) return;
+    return useKey('E');
+  }
+  if (act === 'get out') return carKey();
+  if (act === 'take the fare') return useKey('Y');
+  if (act === 'front up') {
     // B-086: no fronting up in a map room (the act has no staging there; the talk is its act).
     const P = target();
-    if (P && !G.tom.inCar && !roomExists(G.tom.space)) frontUp(P);
-  } else if (code === 'KeyR') {
-    if (F.on) climb();
-  } else if (code === 'KeyX') backDown();
-  else if (code === 'KeyC') coat();
-  else if (code === 'KeyG') {
-    // round 4: in a fight, G snatches up whatever is to hand
-    if (F.on && F.rung >= LAD.strikeRung) fightGrab();
-    else useKey('G');
+    if (P && !G.tom.inCar && !roomExists(G.tom.space) && !G.lab) frontUp(P);
+    return;
   }
-  else if (code === 'KeyY') fareAccept();
-  else if (code === 'KeyJ') fightInput('light');
-  else if (code === 'KeyU') fightInput('heavy');
-  else if (code === 'KeyK') fightBlock(true);
-  else if (code === 'KeyV') fightInput('finish');
-  else if (code === 'Space') {
-    if (F.on && F.rung >= LAD.strikeRung) fightInput('dodge');
-  }
+  if (act === 'coat on or off') return coat();
+  if (act === 'step it up') return climb();
+  if (act === 'walk away') return backDown();
+  if (act === 'grab what is to hand') return fightGrab();
+  if (act === 'weapon out') return climb(); // at the striking rung, with a weapon carried, the step up draws it
+  if (act === 'strike') return fightInput('light');
+  if (act === 'heavy blow') return fightInput('heavy');
+  if (act === 'finish a man who is down') return fightInput('finish');
+  if (act === 'slip') return fightInput('dodge');
+  if (act === 'guard') return fightBlock(true);
 }
 function coat() {
   const t = G.tom;
@@ -602,7 +632,7 @@ export function buildPrompts() {
     out = [];
   if (ui.modal || G.paused) return out;
   if (t.inCar) {
-    if (Math.abs(drivenCar().v) < TOMS.cabLeftBelowMetresPerSecond) out.push({ k: 'E', t: 'Get out', run: () => carKey() });
+    if (Math.abs(drivenCar().v) < TOMS.cabLeftBelowMetresPerSecond) out.push({ k: 'F', t: 'Get out', run: () => carKey() }); // B3b: the verb book's get out (key.car_out)
     if (G.story.fare && G.story.fare.st === 'offer')
       out.push({ k: 'Y', t: 'Take the fare', run: fareAccept });
     gameCarPrompts(out);
@@ -623,7 +653,10 @@ export function buildPrompts() {
     // B-086: the front-up act is staged in the prototype's rooms (the opponent's place in the fight, the
     // camera, the room's props); a map room draws its people from mapstand (B-083) and has no fight staging,
     // so the Q prompt is not offered there. The talk is the map room's act (6.7).
-    if (!P.keeper && !roomExists(t.space)) out.push({ k: 'Q', t: 'Front up' });
+    // B3b: not in a lab, where the fight is not stepped and the walking lab's Reset is on the front-up's button
+    if (!P.keeper && !roomExists(t.space) && !G.lab) out.push({ k: 'Q', t: 'Front up' });
+    // B3b: street manners (a nod, a word, a hard look) are offered in the pick beside a person (game/foot.js)
+    if (!G.lab) out.push({ k: 'T', t: 'Street manners', run: () => gameKey('Manners') });
   }
   // the hands-on run's fault: Ron wanted a word, stood beside Tom at the office door, and E only went through the
   // door. Somebody who has something to say to him and stands within reach is offered before a door, whichever way
@@ -723,13 +756,23 @@ export function buildPrompts() {
 // What it holds here: the things that share the use key in reach, the person first. It is drawn as a page element
 // marked data-door="panel" (screen() reads it); the use key's own prompt is never turned into a question.
 let pickS = null;
+// B3b: the second things on offer (the old prototype's T and G, and a fare on foot) are in the pick too, after the
+// use key's own: the verb book gives T and G other acts (the watch, the throw), and the pick is how a pad reaches them.
+const isSecond = (o) => !!o.run && (o.k === 'T' || o.k === 'G' || (o.k === 'Y' && !G.tom.inCar));
 const pickTargets = (list) => {
   const e = list.find((o) => o.k === 'E' && o.pick);
-  return e ? e.pick : [];
+  const seconds = list.filter(isSecond);
+  if (!seconds.length) return e ? e.pick : [];
+  const firsts = e ? e.pick : list.filter((o) => o.k === 'E' && o.run).slice(0, 1);
+  return [...firsts, ...seconds];
+};
+const pickable = (list) => {
+  const t = pickTargets(list);
+  return t.length > 1 || (t.length === 1 && list.some(isSecond)) ? t : null;
 };
 export const pickOpen = () => !!pickS;
-// Does the pick fit here (several things on the use key in reach)? The pad's LB reads it (main.js padStep).
-export const pickFits = () => !pickS && !G.tom.inCar && !F.on && pickTargets(buildPrompts()).length > 1;
+// Does the pick fit here (several things on the use key in reach, or a second thing)? The pad's L1 reads it.
+export const pickFits = () => !pickS && !G.tom.inCar && !F.on && !!pickable(buildPrompts());
 function drawPick() {
   let el = document.getElementById('pick');
   if (!el) {
@@ -745,21 +788,25 @@ function drawPick() {
   }
   el.setAttribute('data-door', 'panel');
   el.style.display = '';
-  const hint = ui.pad ? 'D-pad up and down, A to choose, B to shut' : 'Arrows or a number, E or Enter to choose, Tab to shut';
+  // B3b: the hint names its controls from the one table; the number keys are the keyboard's alone
+  const keysIn = CTL.device === 'keys';
   el.innerHTML =
     `<b data-door="title">Pick which</b>` +
-    pickS.list.map((e, i) => `<div class="pi${i === pickS.cur ? ' on' : ''}"><kbd>${i + 1}</kbd>${esc(e.t)}</div>`).join('') +
-    `<div class="ph">${esc(hint)}</div>`;
+    pickS.list.map((e, i) => `<div class="pi${i === pickS.cur ? ' on' : ''}">${keysIn ? `<kbd>${i + 1}</kbd>` : ''}${esc(e.t)}</div>`).join('') +
+    `<div class="ph">${fillHTML('{key.menu_move}: move. {key.menu_select}: choose. {key.pick_close}: shut.')}</div>`;
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+onDevice(() => {
+  if (pickS) drawPick();
+});
 export function closePick() {
   if (!pickS) return;
   pickS = null;
   drawPick();
 }
 function openPick() {
-  const list = pickTargets(buildPrompts());
-  if (list.length < 2) return false;
+  const list = pickable(buildPrompts());
+  if (!list) return false;
   pickS = { list, cur: 0 };
   drawPick();
   return true;
@@ -792,8 +839,8 @@ function givePick(i) {
 // the prompts are refreshed: the pick follows what is in reach, and shuts when fewer than two things fit
 function pickRefresh(list) {
   if (!pickS) return;
-  const now = pickTargets(list);
-  if (now.length < 2) return closePick();
+  const now = pickable(list);
+  if (!now) return closePick();
   const was = pickS.list[pickS.cur] && pickS.list[pickS.cur].t;
   pickS.list = now;
   const i = now.findIndex((e) => e.t === was);
@@ -820,6 +867,15 @@ export function talkTo(P) {
   // for the step that stages them in the map's frame (open item in build/HANDOFF.json).
   if (b && !roomExists(G.tom.space)) b();
   else startTalk(P);
+}
+// the test hook's press of an old prompt letter (hook.js press): the prompt of that letter, if one is on offer
+export function takePrompt(k) {
+  const p = buildPrompts().find((x) => x.k === k && x.run);
+  if (k === 'Q' && !p) return doAct('front up'), true;
+  if (k === 'C' && !p) return doAct('coat on or off'), true;
+  if (!p) return false;
+  useKey(k);
+  return true;
 }
 function useKey(k, again) {
   prompts = buildPrompts();
@@ -921,8 +977,8 @@ export function stepPlayer(dt) {
     ax = touch.x + pad.x;
   let mx = kx + ax,
     my = (keys.KeyW || (keys.ArrowUp && !pickS) ? 1 : 0) - (keys.KeyS || (keys.ArrowDown && !pickS) ? 1 : 0) + touch.y; // B-188: the arrows step the pick while it is up
-  if (!keys.KeyZ) waitBroken = false;
-  const waiting = !!keys.KeyZ && !waitBroken && !t.inCar && !F.on && Math.abs(mx) + Math.abs(my + pad.y) < N_WAITING;
+  if (!keys.KeyZ && !keys.KeyB) waitBroken = false;
+  const waiting = !!(keys.KeyZ || keys.KeyB) && !waitBroken && !t.inCar && !F.on && Math.abs(mx) + Math.abs(my + pad.y) < N_WAITING;
   ui.wait = waiting;
   G.fast = waiting ? TOMS.waitingTimeRunsTimes : 1;
   // round 6: the pad's right stick looks about, as the mouse does
@@ -1148,7 +1204,7 @@ export function stepCamera(dt) {
     } else cam.yaw += Math.sign(e) * Math.min(Math.abs(e) * Math.min(1, dt * N_RECENTRE_PER_SECOND), dt * N_RECENTRE_MOST);
     cam.idle = 0;
   }
-  if (t.inCar && keys.KeyB) {
+  if (t.inCar && (keys.KeyC || keys.KeyB || pad.rear)) {
     cam.yaw = drivenCar().ang + Math.PI; // the one-shot: B held at the wheel looks back through the rear window (A24)
     cam.idle = 0;
   } else if (t.inCar) {

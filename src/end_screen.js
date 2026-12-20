@@ -105,7 +105,7 @@ export function endHTML() {
       return `<tr><td>${esc(p.def.name)}${p.dead ? ' (dead)' : ''}</td><td><b>${esc(c || 'nothing: does not know him')}</b></td><td>${mi.regard > 0.3 ? 'warm' : mi.regard < -0.3 ? 'cold' : mi.regard < -0.1 ? 'cooling' : 'undecided'}${mi.fear > 0.45 ? ', afraid' : ''}${mi.bought ? ', paid' : ''}${mi.stmtGiven ? ', went to the police' : ''}</td><td>${((n) => n + (n === 1 ? ' thing' : ' things'))(mi.mem.filter(attached).length)}</td></tr>`;
     })
     .join('');
-  return `<div class="masthead">Meridian Evening Mail</div><p style="text-align:center;font-size:11px;letter-spacing:.1em">SATURDAY 20 OCTOBER 1990 · THE WEEK ON QUAY STREET</p>
+  return `<div class="masthead">Meridian Evening Mail</div><p style="text-align:center;font-size:11px;letter-spacing:.1em">SATURDAY 20 OCTOBER 1990, THE WEEK ON QUAY STREET</p>
   <h1>${esc(CHOICE[f.choice] || CHOICE.silent)}</h1>${
     truth
       ? `<p><b>Playtest view: the truth beside the Ledger.</b> This part shows what Tom could never know. It can be switched off in Settings.</p>
@@ -118,7 +118,7 @@ export function endHTML() {
   <h2>Money</h2><p>Clean, from the fare book: ${money(m.earnedClean)} across ${m.fareCount} fares. Dirty, from the night: ${money(m.earnedDirty)}. Put through the book: ${money(m.washed)}${m.booksOff ? ', of which ' + money(m.booksOff) + ' the book could not hide' : ''}. In his pocket ${money(m.clean)}, in the tin ${money(m.dirty)}.${f.oweAgar ? ' He owes Agar & Co ' + money(f.oweAgar) + '.' : ''}</p>
   <h2>The week in numbers</h2><p>Talks ${G.stats.talks} (voiced live ${G.stats.live}, written lines ${G.stats.fallback}). Things said to his face ${G.stats.comebacks}. Tellings between people ${G.transfers.length}. Loudness at the end ${loudness().toFixed(1)}. Played ${Math.round(G.played / 60)} minutes.</p>
   <h2>Playtest: answer after playing</h2>${playtestFields()}
-  <div class="row"><button class="btn" data-act="copy">Copy the whole report as text</button><button class="btn alt" data-act="measures">Playtest measures</button><button class="btn alt" data-act="notes">Design notes</button><button class="btn alt" data-act="new">New week</button><button class="btn alt" data-act="totitle">Title</button></div><textarea id="report" class="hidden" readonly></textarea><p id="copied" style="font-size:12px"></p>`;
+  <div class="row"><button class="btn" data-act="copy">Copy the whole report as text</button><button class="btn alt" data-act="measures">Playtest measures</button><button class="btn alt" data-act="new">New week</button><button class="btn alt" data-act="totitle">Title</button></div><textarea id="report" class="hidden" readonly></textarea><p id="copied" style="font-size:12px"></p>`;
 }
 
 export const QUESTIONS = [
@@ -152,7 +152,7 @@ export function reportText() {
     `Money: clean earned ${money(m.earnedClean)} (${m.fareCount} fares), dirty earned ${money(m.earnedDirty)}, washed ${money(m.washed)}, book out by ${money(m.booksOff)}, pocket ${money(m.clean)}, tin ${money(m.dirty)}.`,
     `Talks ${G.stats.talks}: live ${G.stats.live}, written ${G.stats.fallback}. Said to face ${G.stats.comebacks}. Tellings ${G.transfers.length}. Loudness ${loudness().toFixed(2)}. Known ${known}, Ledger right ${right}, missed ${blind}.`,
     `Town's eyes (testing only): ${G.settings.eyes ? 'ON' : 'off'} at the end; on for ${((G.stats.eyesSecs || 0) / 60).toFixed(1)} min of play in all.`,
-    `Ledger opened ${G.stats.ledgerOpens || 0} times. Talk slip: shown at the start of ${G.stats.slipShown || 0} talks, folded or opened by key ${G.stats.slipOpened || 0} times. Suggested lines: opened with Tab ${G.stats.linesOpened || 0} times, said ${G.stats.linesSaid || 0}, own words typed ${G.stats.typed || 0}. Model follow-ups offered ${G.stats.sugLive || 0}, dropped by the checks or the six seconds ${G.stats.sugDropped || 0}. Noted lines shown ${G.stats.noted || 0}.`,
+    `Ledger opened ${G.stats.ledgerOpens || 0} times. Talk slip: shown at the start of ${G.stats.slipShown || 0} talks, folded or opened by key ${G.stats.slipOpened || 0} times. Suggested lines: opened ${G.stats.linesOpened || 0} times, said ${G.stats.linesSaid || 0}, own words typed ${G.stats.typed || 0}. Model follow-ups offered ${G.stats.sugLive || 0}, dropped by the checks or the six seconds ${G.stats.sugDropped || 0}. Noted lines shown ${G.stats.noted || 0}.`,
     '',
     'TRUTH vs LEDGER',
   );

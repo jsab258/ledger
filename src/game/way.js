@@ -1,6 +1,7 @@
 // LEDGER, the whole game: the system "way". Finding the way without markers (DESIGN 4 guidance, A9; parts 6.9, 6.3,
 // 2.2.6's labels): every place has an address and a landmark; people asked give it by landmark if they know it;
 // the paper map marks only places he has been or been told of; lost, his own line notes the landmark again, once.
+import { keyIs } from '../controls.js';
 import { register, addPlace, PLACES, X, write, tell, tomXZ, hourNow, here, on } from './core.js';
 import { G } from '../state.js';
 import { hyp, esc } from '../util.js';
@@ -46,7 +47,7 @@ function mapHTML() {
     .sort((a, b) => b.z - a.z)
     .map((p) => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.address)}</td><td>${esc(p.landmark)}</td><td>${esc(x.known[p.id].how)}</td></tr>`)
     .join('');
-  return `<h2>The Hook, on paper</h2><p>Only the places he has been or been told of. The river is to the south; Quay Street runs north from the quay to the bridge and Copper Row.</p><table class="t"><tr><th>Place</th><th>Address</th><th>Look for</th><th>How he knows</th></tr>${rows}</table><p>${STREETS.map((s) => esc(s.name)).join(' · ')}</p><p><button data-act="close">Fold it up</button></p>`;
+  return `<h2>The Hook, on paper</h2><p>Only the places he has been or been told of. The river is to the south; Quay Street runs north from the quay to the bridge and Copper Row.</p><table class="t"><tr><th>Place</th><th>Address</th><th>Look for</th><th>How he knows</th></tr>${rows}</table><p>${STREETS.map((s) => esc(s.name)).join(', ')}</p><p><button data-act="close">Fold it up</button></p>`;
 }
 
 register({
@@ -84,7 +85,7 @@ register({
     }
   },
   key(code) {
-    if (code !== 'Comma' || G.tom.inCar) return false;
+    if (!keyIs(code, 'key.map', 'the paper map') || G.tom.inCar) return false;
     panel(mapHTML(), 'map'); // opening it pauses nothing in the town's rules, but he stands still to read it
     return true;
   },

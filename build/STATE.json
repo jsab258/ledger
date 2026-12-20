@@ -1102,11 +1102,11 @@
     1.4
    ],
    "mark": "first, Opus",
-   "status": "blocked",
-   "attempts": 0,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "status": "green",
+   "attempts": 1,
+   "slices": 7,
+   "slices_left": 0,
+   "builder_minutes": 836,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -1120,10 +1120,17 @@
     "by": "his pick A",
     "why": "his aim of B1 to B3b ready for him to play this weekend: Opus first on B3b saves Flash's two likely tries and their checks (about 4 to 6 hours); Flash keeps first tries on the next plain-logic step"
    },
-   "blocked_why": {
-    "at": "2026-12-19T03:08:00+01:00",
-    "by": "his word of 19 Dec 03:05",
-    "why": "finish B3f now; B3b waits for his yes after he sees its expected usage in the 07:28 summary; back to todo on his yes"
+   "red_commit": "29edc4ed9f390cd1fa028a34274520d21f2520d7",
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "opus",
+    "why": "built on his third account (pc3/b3b), hand-off build/HANDOFF-PC3-B3B.md; his hold of 19 Dec 03:05 lifted by his word of 19 Dec 11:40"
+   },
+   "verified": {
+    "at": "2026-12-20T12:25+01:00",
+    "by": "pc3-verify-B3b",
+    "build": "d3e10c0d4e6c",
+    "checks": "1 guards clean (15 guarded changes, all accounted for: the red commit's own files, the four test changes after the red commit taken as the verifier's amendments with an audit line, the hand-off and its pictures); 2 O1 to O13 twice on both seeds with the same records (1990 cdc866be12b32c2f, 20261207 35d45d6b4fdb07b4), the drive lab's keyboard get-out reading set aside by replay read by hand; one walk run on 20261207 found the keys' names on the pad once at the re-centre drill's Reset, never seen again in five replays (two under load) or a whole re-run; pictures judged by the verifier (no key for the blind judge), 39 screens at 1280 by 720 and 1920 by 1080, pass; 3 route P (1990) and R (20261207) on B1's O2 pass; 4 A1 (O2 alone 2.4 and 1.7 ms), A4, A5, A6, B1, B2 O1 to O4, B3, B2f and B3f O1 to O19 pass on both seeds, B2's O5 to O7 failing identically on the head; 5 faults and page errors 0, door outputs valid (99,743 lines), monitors the same kinds as the head, determinism and numbers lints 0, dead rules 0, data validator 0 in 292 files, cover check 0; 6 no builder decision lines, its choices ruled in one audit line; 7 rows 6.6, 6.1.1, AX-05, AX-09 homed in src/controls.js, no save bump, the hand-off build/HANDOFF-PC3-B3B.md read against the schema (HANDOFF.json still B3f's); 8 no EARLIER-WORK floor. Result file build/VERIFY-PC3-B3B.md."
    }
   },
   {
@@ -6214,6 +6221,18 @@
    "session_tokens_note": "the whole session's own tokens over its five roles (hb-20261219-0310-verify to this one), from token_split.py --self",
    "session_ms": "not reported",
    "note": "Review 17 (build/REVIEWS/review-17.json). Played by seed 20261236: A6's core (Save and quit, Continue) by pad on 20261207, A5's talk by pad on 1990, B3's Fare stop by pad on 1990; 21 keyframes judged by this reviewer (no key for the blind judge); five B3f code pieces read, all real. No new finding: Sheila out of the picture in the talk is review 4's open finding against A5, seen again. Not fresh: this session's four earlier roles verified B3f and read its notes. Fifth role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "pc3-verify-B3b",
+   "role": "verify",
+   "step": "B3b",
+   "start": "2026-12-20T03:21+01:00",
+   "end": "2026-12-20T12:25+01:00",
+   "minutes": 544,
+   "status": "green",
+   "session_tokens": "not reported",
+   "session_ms": "not reported",
+   "note": "B3b checked on his third account from pc3/b3b (build d3e10c0d4e6c): all seven checks pass, results in build/VERIFY-PC3-B3B.md; pictures judged by this verifier (no key for the blind judge). Carried for the advisor: the reading by pad from pause, not the Ledger; PAD_HOLD_S in code; Settings with no lit row on open; any mouse move hands the names to the keys; 7 slices and 836 builder minutes past 4.6's limits; HANDOFF.json still B3f's."
   }
  ],
  "reviews": [
@@ -6841,6 +6860,13 @@
    "by": "hb-20261218-1743-verify",
    "share": 0,
    "note": "first green, attempt 2, six verify roles; closes B1 finding 1 and B2 finding 2"
+  },
+  {
+   "step": "B3b",
+   "at": "2026-12-20T12:25+01:00",
+   "by": "pc3-verify-B3b",
+   "share": 0,
+   "note": "first green, attempt 1, one verify role; built and checked on his third account"
   }
  ],
  "side_list": [],

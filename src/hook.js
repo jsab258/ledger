@@ -29,7 +29,8 @@ import { KINDS } from './kinds.js';
 import { nightF, hourNoise, noiseRadius } from './seeing.js';
 import { SPOTS, DESTS, ROOMS, INSIDE, roomPos, zoneAt, blocked as mapBlocked, NODES, path as mapPath, nearNode, los as mapLos } from './map.js';
 import { ui, tomName, dialogNow, advance, pickOpt } from './ui.js';
-import { buildPrompts, onKey, enterRoom, leaveRoom, talkTo, cameraInside, standable } from './player.js';
+import { buildPrompts, onKey, enterRoom, leaveRoom, talkTo, cameraInside, standable, takePrompt } from './player.js';
+import { ROWS, name, names, bound, CTL, padKind } from './controls.js';
 import { startTalk, endTalk, talkLines, talkState, talkPick, talkType, talkKeyPress } from './talk.js';
 import { fareOffer, fareAccept, farePlaces } from './fares.js';
 import { JOBS } from './jobs.js';
@@ -634,8 +635,14 @@ export function installHook(x) {
       return read().tom;
     },
     prompts: () => buildPrompts().map((p) => ({ key: p.k, text: p.t })),
-    // press a key as the keyboard does: 'E', 'T', 'F', 'C', 'Y', 'G', 'L', or a full code such as 'KeyE'
+    // B3b (6.6): the one control table: its rows, each control's name per device ('keys', 'ps', 'other'), every act
+    // bound with its key and pad control, and the device last used
+    controls: { rows: ROWS.map((r) => ({ id: r.id, act: r.act, contexts: r.contexts, hold: r.hold })), name, names, bound, device: () => CTL.device, padKind },
+    // press a key as the keyboard does: 'E', 'F', 'L', or a full code such as 'KeyE'. B3b: the old prompts' letters
+    // T, G and Y (the second things, now reached by the pick) and Q and C (front up and the coat, now on the verb
+    // book's keys) still take the prompt of that letter here, for the checks written before the table
     press(key) {
+      if (/^[TGYQC]$/.test(key) && takePrompt(key)) return { prompts: hook.prompts(), boxOpen: ui.modal || null, paused: !!G.paused };
       onKey(/^[A-Z]$/.test(key) ? 'Key' + key : key);
       return { prompts: hook.prompts(), boxOpen: ui.modal || null, paused: !!G.paused };
     },

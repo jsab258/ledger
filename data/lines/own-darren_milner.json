@@ -1727,7 +1727,7 @@
    "once": "day",
    "id": "darren.after-deed.05",
    "situation": "after_deed",
-   "text": "I'll ask around. Quietly.",
+   "text": "I'll ask around. On the quiet.",
    "src": "production/cloud-week/lines/lines.json darren.after-deed.05",
    "tokens": [],
    "bank": "deed/after",

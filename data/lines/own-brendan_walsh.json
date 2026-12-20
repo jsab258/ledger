@@ -1913,7 +1913,7 @@
    "once": "day",
    "id": "father_walsh.after-deed.01",
    "situation": "after_deed",
-   "text": "Quietly, now, son. Quietly.",
+   "text": "Easy, now, son. Easy.",
    "src": "production/cloud-week/lines/lines.json father_walsh.after-deed.01",
    "tokens": [],
    "bank": "deed/after",

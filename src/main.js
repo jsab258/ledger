@@ -13,7 +13,7 @@ import { spineFaults } from './game/spine.js';
 import { townStopwatch, townSpentMs, townReady } from './game/town.js';
 import { R, esc } from './util.js';
 import { showFaults } from './ui.js';
-import { gameStep, gameLoaded, gameHook } from './game/index.js';
+import { gameStep, gameLoaded, gameHook, gameKey } from './game/index.js';
 import { passStopwatch, slowestPass, everyStepPassTimed, on, tell } from './game/core.js';
 import { soundShown } from './game/feel.js';
 import { syncOpen } from './ledger.js';
@@ -68,7 +68,7 @@ import {
 } from './ui.js';
 import { believedLine, ledgerHTML, drawMap, ledgerInput, ledgerClick, LS, PARTS } from './ledger_screen.js';
 import { endHTML, reportText, playtestHTML, measuresHTML } from './end_screen.js';
-import { pauseHTML, howHTML, creditsHTML, notesHTML, introLetter } from './design_notes.js';
+import { pauseHTML, creditsHTML, introLetter } from './design_notes.js';
 import {
   FILES,
   hostDownloads,
@@ -100,7 +100,11 @@ import {
   pickFits,
   closePick,
   resetCarMove,
+  doAct,
+  actContext,
 } from './player.js';
+import { ACTS, button, setDevice, padKind, FINISH_HELD_S, CTL, onDevice, fill, fillHTML, chip, row as ctlRow } from './controls.js';
+import { finishOpen } from './fight.js';
 import {
   initTraffic,
   makeSpareBodies,
@@ -298,7 +302,6 @@ async function boot() {
     ledgerKey,
     measures: openMeasures,
     files: openFiles,
-    titlefiles: openFiles,
     file: openFile,
     filecopy: copyFile,
     filesave: saveFile,
@@ -309,16 +312,13 @@ async function boot() {
       panel(settingsHTML(), 'settings');
       bindSettings(onSetting);
     },
-    how: () => panel(howHTML(), 'how'),
     playtest: () => {
       panel(playtestHTML(), 'playtest');
       bindPlaytest();
     },
-    notes: () => {
-      prevPanel = ui.modal === 'end' ? 'end' : null;
-      panel(notesHTML(), 'notes');
-    },
     credits: () => panel(creditsHTML(), 'credits'),
+    // B3b: how things stand, from the pause menu (the pad's road to it; the keys have their own, key.reading)
+    reading: () => gameKey(ctlRow('key.reading').codes[0] || 'Period'),
     save: () => {
       const ok = saveNow(true);
       const el = $('saved');
@@ -395,10 +395,6 @@ async function boot() {
       panel('<h1>Saved.</h1><p>The game is saved. This window can be closed.</p><div class="row"><button class="btn" data-act="back">Back</button></div>', 'quit');
     },
     copy: copyReport,
-    titlehow: () => {
-      panel(howHTML(), 'how');
-    },
-    titlenotes: () => panel(notesHTML(), 'notes'),
     titlecredits: () => panel(creditsHTML(), 'credits'),
     titlesettings: () => {
       panel(settingsHTML(), 'settings');
@@ -717,6 +713,10 @@ function closeLedger() {
   if (ui.modal === 'talk' && !G.settings.touch && !talkState().open) $('tin').focus();
   showAsk();
 }
+// B3b: the open Ledger names its controls again when the device in hand changes
+onDevice(() => {
+  if (ui.modal === 'ledger') drawLedger();
+});
 function ledgerKey(code, device) {
   if (ui.modal !== 'ledger') return;
   const r = ledgerInput(code, device);
@@ -730,42 +730,34 @@ function showAsk() {
   show('ask', !!a && G.story.phase === 'play');
   if (!a) return;
   el.classList.toggle('low', !!G.settings.eyes);
-  el.innerHTML = `<b>PLAYTEST ASK</b>${a.question}<br>Open the Ledger [L] and mark the entry.`;
+  el.innerHTML = `<b>PLAYTEST ASK</b>${a.question}<br>Open the Ledger (${chip('key.ledger')}) and mark the entry.`;
 }
-// Round 6 (the gate, ER-INPUT-03): a pad reaches the same verbs as the keys. The sticks and triggers are analogue
-// and go to player.js; every button comes through onKey, the road the keyboard takes, so a pad can never do what a
-// key cannot. In the Ledger it works as before: View opens and closes it, B closes, LB and RB change part, the
-// D-pad moves, A marks, X strikes out.
-//   on foot   left stick walk, right stick look, right trigger run, A use or talk (E), X the second thing (T),
-//             Y the cab (F), B the coat (C), LB front up (Q), RB pick up (G), D-pad up take the fare (Y),
-//             D-pad down held pass the time (Z)
-//   the cab   left stick steer, right trigger drive, left trigger brake and reverse, A handbrake, Y get out,
-//             D-pad up take the fare
-//   a fight   X light blow (J), Y heavy blow (U), B held block (K), A dodge (Space), RB grab (G), LB step it up (R),
-//             D-pad down back down (X), right stick pressed finish (V)
-//   a written line: A reads on; D-pad up and down move along the choices, A takes the one in hand
-//   a talk: Y suggested lines (Tab), D-pad up and down choose, A says it (Enter), B leaves (Esc)
-//   Menu pauses and carries on; B closes any other box
-const padWas = { block: false, wait: false };
-const PAD_FOOT = { 0: 'KeyE', 2: 'KeyT', 3: 'KeyF', 1: 'KeyC', 4: 'KeyQ', 5: 'KeyG', 12: 'KeyY', 11: 'KeyH' },
-  PAD_CAB = { 3: 'KeyF', 12: 'KeyY' },
-  PAD_FIGHT = { 2: 'KeyJ', 3: 'KeyU', 0: 'Space', 5: 'KeyG', 4: 'KeyR', 13: 'KeyX', 11: 'KeyV' },
-  PAD_FRONT = { 4: 'KeyR', 13: 'KeyX', 1: 'KeyX' },
-  PAD_TALK = { 3: 'Tab', 12: 'ArrowUp', 13: 'ArrowDown', 0: 'Enter', 1: 'Escape' },
-  PAD_PICK = [
-    [12, 'ArrowUp'],
-    [13, 'ArrowDown'],
-    [0, 'Enter'],
-    [1, 'Backspace'],
-    [4, 'Tab'],
-    [9, 'Escape'],
-  ];
+// Round 6 (the gate, ER-INPUT-03), B3b (6.6): a pad reaches the same acts as the keys. The sticks and triggers are
+// analogue and go to player.js; every button reaches its act through the one control table (src/controls.js, built
+// from the verb book): the button a row gives, in the context he is in, does that row's act (doAct, the road the
+// keys take too), so a pad can never do what a key cannot and every button the screen names does what it says.
+// Boxes and menus: the D-pad moves, Cross takes, Circle backs out, the D-pad's left and right change the setting in
+// hand, Options pauses and carries on.
+const padWas = { block: false, wait: false, rear: false, back: false, slip: false, sq: null, r2: false, l2: false, horn: false, lx: 0, ly: 0 };
+const BTN = (id) => button(id);
+// a D-pad press held this long is the held act, not the tapped one (KCD2's held D-pad torch; the verb book's "(held)")
+const PAD_HOLD_S = 0.4;
+// The acts a press reaches by context, from the table: [button, act]
+const padActs = (c) => ACTS.filter((a) => a.context === c || a.context === 'all').map((a) => [BTN(a.row), a.act]).filter(([b]) => Number.isInteger(b));
+const PAD_ACTS = { foot: padActs('foot'), car: padActs('car') };
+// the pad keeps the menu keys the keyboard has (heading 2: every menu and box by keys alone, and the pad for keys)
+const MENU_CODE = (press) =>
+  press[BTN('key.menu_select')] ? 'Enter' : press[BTN('key.menu_back')] || press[BTN('key.pause')] ? 'Escape' : press[12] ? 'ArrowUp' : press[13] ? 'ArrowDown' : press[14] ? 'PadLeft' : press[15] ? 'PadRight' : null;
 // The door's stubbed pad (9.13.3's experience pass): a press through the door is read here exactly as a real
 // pad's is, through the one input layer, and at once, so it lands at a known step and not when a frame comes.
 // Nothing until the door first presses a pad. Standard layout: 16 buttons, two sticks.
+const DOOR_PAD_ID = 'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)';
 let doorPad = null;
 function doorPadSet(o) {
-  if (!doorPad) doorPad = { index: 'door', connected: true, buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })), axes: [0, 0, 0, 0] };
+  // B3b: the door's stubbed pad is a DualSense on the standard layout (the Finish's "stubbed DualSense"), unless
+  // the door names another id
+  if (!doorPad) doorPad = { index: 'door', id: DOOR_PAD_ID, connected: true, mapping: 'standard', buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })), axes: [0, 0, 0, 0] };
+  if (typeof o.id === 'string' && o.id) doorPad.id = o.id;
   if (Number.isInteger(o.button) && doorPad.buttons[o.button]) {
     doorPad.buttons[o.button].pressed = !!o.down;
     doorPad.buttons[o.button].value = o.down ? (Number.isFinite(o.value) ? o.value : 1) : 0; // a part-pressed trigger reads its travel
@@ -821,7 +813,7 @@ function padStep() {
   let seen = false;
   for (const gp of pads) {
     if (!gp || !gp.connected) continue;
-    const held = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed),
+    const held = (i) => !!(Number.isInteger(i) && gp.buttons[i] && gp.buttons[i].pressed),
       value = (i) => (gp.buttons[i] ? gp.buttons[i].value || (gp.buttons[i].pressed ? 1 : 0) : 0),
       hit = (i) => {
         const down = held(i),
@@ -830,6 +822,8 @@ function padStep() {
         padWas[k] = down;
         return edge;
       };
+    const press = {};
+    for (let i = 0; i < 16; i++) press[i] = hit(i);
     if (!seen) {
       // the sticks and triggers of the first pad, with a dead zone so a resting stick is still
       seen = true;
@@ -841,75 +835,143 @@ function padStep() {
       pad.cy = dz(gp.axes[3], Z.stickDeadZone);
       pad.gas = dz(value(7), Z.triggerDeadZone);
       pad.brake = dz(value(6), Z.triggerDeadZone);
-      pad.hb = G.tom.inCar && held(1); // verb:getin/drive: B (Circle) is the handbrake
+      pad.hb = G.tom.inCar && held(BTN('key.car_handbrake')); // verb:getin/drive: Circle is the handbrake
+      pad.rear = G.tom.inCar && held(BTN('key.car_rear')); // R3 held looks back through the rear window
       const any = pad.x || pad.y || pad.cx || pad.cy || pad.gas || pad.brake || gp.buttons.some((b) => b && b.pressed);
-      if (any && !ui.pad) {
-        ui.pad = true; // the prompts are drawn again with the pad's own button names (a key press turns them back)
-        ui.pk = null;
-      }
-      // held things: B blocks in a fight, D-pad down passes the time on foot
+      // B3b (6.6): the pad's own id says whose names to draw: a DualSense, a DualShock, Sony or 054c the
+      // PlayStation's; another pad the verb book's
+      // the pad takes the names back only when it changes (a press, a release, a stick moved): a stick or button
+      // merely held while a key is pressed leaves the keys' names on screen
+      const sig = any ? gp.buttons.map((b) => (b && b.pressed ? 1 : 0)).join('') + [pad.x, pad.y, pad.cx, pad.cy, pad.gas, pad.brake].map((v) => Math.round(v * 4)).join(',') : '';
+      if (any && sig !== padWas.sig) setDevice(padKind(gp.id), gp.id || '');
+      padWas.sig = sig;
+      // held things: R1 guards in a fight, D-pad down passes the time on foot
       const fightOn = F.on && F.rung >= RULES.ladder.strikeRung;
-      if (padWas.block !== (fightOn && held(1))) fightBlock((padWas.block = fightOn && held(1)));
-      const waits = !ui.modal && !F.on && !G.tom.inCar && !pickOpen() && held(13);
+      const guard = fightOn && held(BTN('key.fight_guard'));
+      if (padWas.block !== guard) fightBlock((padWas.block = guard));
+      // B3b: the verb book puts two acts on each of two D-pad buttons, tapped and held: D-pad down tapped stands
+      // about (key.sit), held waits (key.wait); D-pad left tapped looks at the watch (key.watch), held is the torch
+      // (key.torch). A press counts only if it began with him free on foot.
+      const footFree = G.story.phase === 'play' && !ui.modal && !ui.shot && !F.on && !G.tom.inCar && !pickOpen();
+      const tapHold = (b, k) => {
+        const down = held(b),
+          now = clock().tick;
+        if (down && padWas[k] == null) padWas[k] = footFree ? now : -1;
+        const began = padWas[k],
+          s = began != null && began >= 0 ? (now - began) * STEP_SECONDS : 0;
+        let tap = false,
+          long = false;
+        if (!down && began != null) {
+          tap = began >= 0 && s < PAD_HOLD_S && !padWas[k + 'Long'] && footFree;
+          padWas[k] = null;
+          padWas[k + 'Long'] = false;
+        } else if (down && began >= 0 && s >= PAD_HOLD_S && !padWas[k + 'Long']) long = padWas[k + 'Long'] = true;
+        return { down: down && began != null && began >= 0, s, tap, long };
+      };
+      const dd = tapHold(BTN('key.sit'), 'dd'),
+        dl = tapHold(BTN('key.watch'), 'dl');
+      if (dd.tap) doAct('stand about');
+      if (dl.tap) doAct('the watch');
+      if (dl.long && footFree) doAct('torch');
+      const waits = footFree && dd.down && dd.s >= PAD_HOLD_S;
       if (padWas.wait !== waits) keys.KeyZ = padWas.wait = waits;
+      if (G.story.phase === 'play' && !ui.modal && !ui.shot && F.on) {
+        // the left stick pulled away from the man he faces walks away (key.fight_back_off); R1 held and a quick
+        // push of the stick slips a blow (key.fight_slip)
+        const back = pad.y < -0.7,
+          push = Math.hypot(pad.x, pad.y) > 0.7;
+        if (back && !padWas.back && !guard) doAct('walk away');
+        if (guard && push && !padWas.slip) doAct('slip');
+        padWas.back = back;
+        padWas.slip = guard && push;
+      } else padWas.back = padWas.slip = false;
     }
-    const press = {};
-    for (let i = 0; i < 16; i++) press[i] = hit(i);
     if (G.story.phase !== 'play') {
-      // Before play the pad works the title and its boxes as the keys do (heading 2: every menu and box by
-      // keys alone, and the pad for keys): the D-pad moves along the menu, A takes it, B or Start shuts a box.
-      const code = press[12] ? 'ArrowUp' : press[13] ? 'ArrowDown' : press[0] ? 'Enter' : press[1] || press[9] ? 'Escape' : null;
-      // 6.11.2 opening: on the walking lab's pad check Circle (B) and Options (Start) light their own glyphs rather
-      // than close the page, so every button can be checked there; the Back button and the Escape key still leave.
+      // Before play the pad works the title and its boxes as the keys do: the D-pad moves along the menu, Cross
+      // takes it, Circle or Options shuts a box, the D-pad's left and right change a setting.
+      const code = MENU_CODE(press);
+      // 6.11.2 opening: on the walking lab's pad check Circle and Options light their own glyphs rather than close
+      // the page, so every button can be checked there; the Back button there and the Escape key still leave.
       const checkOn = !!document.querySelector('[data-door="padcheck"]');
       if (code && G.story.phase === 'title' && !(checkOn && code === 'Escape')) {
-        const init = { code, key: code, bubbles: true, cancelable: true };
+        if (code === 'PadLeft' || code === 'PadRight') {
+          if (ui.modal) uiKey(code);
+        } else {
+          const init = { code, key: code, bubbles: true, cancelable: true };
+          ui.padSent = true; // the pad's own press, sent on as a key: it does not turn the names to the keys
+          window.dispatchEvent(new KeyboardEvent('keydown', init));
+          window.dispatchEvent(new KeyboardEvent('keyup', init));
+          ui.padSent = false;
+        }
+      }
+      continue;
+    }
+    if (ui.shot) {
+      // the opening shot: Cross or Options skips it, as Enter and Escape do
+      if (press[BTN('key.menu_select')] || press[BTN('key.pause')]) {
+        const init = { code: 'Enter', key: 'Enter', bubbles: true, cancelable: true };
+        ui.padSent = true;
         window.dispatchEvent(new KeyboardEvent('keydown', init));
         window.dispatchEvent(new KeyboardEvent('keyup', init));
+        ui.padSent = false;
       }
       continue;
     }
     if (ui.modal === 'ledger') {
-      if (press[8] || press[1]) ledgerKey('KeyL', 'pad');
-      else if (press[4]) ledgerKey('KeyQ', 'pad');
-      else if (press[5]) ledgerKey('KeyE', 'pad');
-      else if (press[12]) ledgerKey('ArrowUp', 'pad');
-      else if (press[13]) ledgerKey('ArrowDown', 'pad');
-      else if (press[14]) ledgerKey('ArrowLeft', 'pad');
-      else if (press[15]) ledgerKey('ArrowRight', 'pad');
-      else if (press[0]) ledgerKey('Enter', 'pad');
-      else if (press[2]) ledgerKey('Backspace', 'pad');
+      // the verb book's Ledger: D-pad up or Circle closes, L1 and R1 turn the pages, the left stick (and the D-pad's
+      // other arms) move along the lines, Cross marks, Square strikes out
+      const [p1, p2] = [BTN('key.ledger_part'), 5];
+      const sx = Math.abs(pad.x) > 0.6 ? Math.sign(pad.x) : 0,
+        sy = Math.abs(pad.y) > 0.6 ? Math.sign(pad.y) : 0;
+      const stickUp = sy > 0 && padWas.ly <= 0,
+        stickDown = sy < 0 && padWas.ly >= 0,
+        stickL = sx < 0 && padWas.lx >= 0,
+        stickR = sx > 0 && padWas.lx <= 0;
+      padWas.lx = sx;
+      padWas.ly = sy;
+      if (press[BTN('key.ledger_close')] || press[BTN('key.menu_back')]) ledgerKey('KeyL', 'pad');
+      else if (press[p1]) ledgerKey('KeyQ', 'pad');
+      else if (press[p2]) ledgerKey('KeyE', 'pad');
+      else if (stickUp) ledgerKey('ArrowUp', 'pad');
+      else if (press[13] || stickDown) ledgerKey('ArrowDown', 'pad');
+      else if (press[14] || stickL) ledgerKey('ArrowLeft', 'pad');
+      else if (press[15] || stickR) ledgerKey('ArrowRight', 'pad');
+      else if (press[BTN('key.menu_select')]) ledgerKey('Enter', 'pad');
+      else if (press[BTN('key.ledger_find')]) ledgerKey('Backspace', 'pad');
       continue;
     }
-    if (press[8]) {
-      openLedger('pad');
-      continue;
-    }
+    padWas.lx = padWas.ly = 0;
     if (ui.modal === 'dialog') {
-      // a written line: A reads on; with choices up, the D-pad moves along them and A takes the one in hand
+      // a written line: Cross reads on; with choices up, the D-pad moves along them and Cross takes the one in hand
       const opts = [...document.querySelectorAll('#dopts .opt')];
       let cur = opts.findIndex((o) => o.classList.contains('on'));
       if (opts.length && (press[12] || press[13] || cur < 0)) {
         cur = cur < 0 ? 0 : (cur + (press[13] ? 1 : opts.length - 1)) % opts.length;
         opts.forEach((o, i) => o.classList.toggle('on', i === cur));
-      } else if (press[0]) onKey(opts.length ? 'Digit' + (cur + 1) : 'KeyE');
+      } else if (press[BTN('key.menu_select')]) onKey(opts.length ? 'Digit' + (cur + 1) : 'KeyE');
       continue;
     }
     if (ui.modal === 'talk') {
-      for (const i in PAD_TALK) if (press[i]) onKey(PAD_TALK[i]);
+      // the verb book's talk: the D-pad chooses, Cross says it, Circle leaves, Triangle the keyboard (his own words),
+      // L1 and R1 turn to the Ledger's slip beside the talk
+      if (press[BTN('key.talk_say')]) onKey('Enter');
+      else if (press[BTN('key.talk_leave')]) onKey('Escape');
+      else if (press[BTN('key.talk_type')]) onKey('Tab');
+      else if (press[BTN('key.talk_turn')] || press[5]) onKey('F2');
+      else if (press[12]) onKey('ArrowUp');
+      else if (press[13]) onKey('ArrowDown');
       continue;
     }
     if (ui.modal) {
-      // a panel in play: D-pad moves along its buttons, A presses the one in hand, B or Options shuts it
-      if (press[12]) onKey('ArrowUp');
-      else if (press[13]) onKey('ArrowDown');
-      else if (press[0]) onKey('Enter');
-      else if (press[1] || press[9]) onKey('Escape');
+      // a panel in play: D-pad moves along its buttons, Cross presses the one in hand, Circle or Options shuts it,
+      // the D-pad's left and right change the setting in hand
+      // the paper map: Create, which opened it, puts it away (verb book key.map_close)
+      const code = ui.modal === 'map' && press[BTN('key.map')] ? 'KeyM' : MENU_CODE(press);
+      if (code) onKey(code);
       continue;
     }
-    if (press[10]) pad.run = !pad.run;
     {
-      // 6.11.1 Reset: one press on the pad; the lab's own binding (walking lab PadY; driving yard PadRB, where PadY is get out)
+      // 6.11.1 Reset: one press on the pad; the lab's own binding (walking lab Triangle; driving yard R1)
       const rst = lab && lab.drill ? (lab.drive ? LAB.drive_yard.reset : LAB.reset) : null;
       const RST_BTN = { PadA: 0, PadB: 1, PadX: 2, PadY: 3, PadLB: 4, PadRB: 5, PadLT: 6, PadRT: 7, PadBack: 8, PadStart: 9, PadLS: 10, PadRS: 11, PadUp: 12, PadDown: 13, PadLeft: 14, PadRight: 15 };
       const ri = rst ? RST_BTN[rst.pad] : undefined;
@@ -919,38 +981,60 @@ function padStep() {
       }
     }
     // B-188, the pick (VERB-BOOK: "LB the pick ... tapped, it stays until a choice or B"; "D-pad up and down step
-    // its list, A giving the choice"): while it is up the pad works it as the keys do; LB opens it where several
-    // things share the use key (where none do, LB keeps its old act on foot).
+    // its list, A giving the choice"): while it is up the pad works it as the keys do
     if (pickOpen()) {
-      for (const [i, c] of PAD_PICK) if (press[i]) onKey(c);
+      const code = press[12] ? 'ArrowUp' : press[13] ? 'ArrowDown' : press[BTN('key.menu_select')] ? 'Enter' : press[BTN('key.pick_close')] ? 'Backspace' : press[BTN('key.pick')] ? 'Tab' : press[BTN('key.pause')] ? 'Escape' : null;
+      if (code) onKey(code);
       continue;
     }
-    if (press[4] && pickFits()) {
-      onKey('Tab');
+    if (press[BTN('key.pick')] && (pickFits() || G.tom.inCar)) {
+      onKey('Tab'); // the pick, or the pick while driving (the driving yard's drill list)
       continue;
     }
-    if (lab && lab.drive && press[4]) {
-      onKey('Tab');
-      continue;
-    }
-    if (press[9]) {
+    if (press[BTN('key.pause')]) {
       onKey('Escape');
       continue;
     }
-    const map = G.tom.inCar
-      ? PAD_CAB
-      : F.on
-        ? F.rung >= RULES.ladder.strikeRung
-          ? PAD_FIGHT
-          : PAD_FRONT
-        : PAD_FOOT;
-    for (const i in map) if (press[i]) onKey(map[i]);
+    if (press[BTN('key.ledger')]) {
+      onKey('KeyL');
+      continue;
+    }
+    const c = actContext();
+    if (c === 'foot' && press[BTN('key.run')]) pad.run = !pad.run; // L3 a toggle (verb book key.run)
+    if (c === 'car' && press[BTN('key.car_horn')]) onKey('KeyH'); // the horn (game/cars.js)
+    if (c === 'fronting' || c === 'fight') {
+      // the strike's button: in a front-up it steps it on; in blows a tap strikes, held a heavy, held the finish's
+      // time on a man down the finish (verb book key.strike, key.strike_heavy, key.fight_finish)
+      const sq = BTN('key.strike');
+      if (c === 'fronting') {
+        if (press[sq]) doAct('step it up');
+        padWas.sq = null;
+      } else {
+        if (held(sq) && padWas.sq == null) padWas.sq = clock().tick;
+        if (!held(sq) && padWas.sq != null) {
+          const heldS = (clock().tick - padWas.sq) * STEP_SECONDS;
+          padWas.sq = null;
+          if (heldS >= FINISH_HELD_S && finishOpen()) doAct('finish a man who is down');
+          else doAct(heldS * 1000 > RULES.ladder.heavyWhenHeldRealMilliseconds ? 'heavy blow' : 'strike');
+        }
+        const r2 = value(BTN('key.fight_heavy')) > 0.5,
+          l2 = value(BTN('key.weapon_draw')) > 0.5;
+        if (r2 && !padWas.r2) doAct('heavy blow');
+        if (l2 && !padWas.l2) doAct('weapon out');
+        padWas.r2 = r2;
+        padWas.l2 = l2;
+        if (press[BTN('key.grab')]) doAct('grab what is to hand');
+      }
+      if (press[BTN('key.recentre')]) doAct('re-centre the camera');
+      continue;
+    }
+    for (const [b, act] of PAD_ACTS[c] || []) if (press[b] && !['pick', 'pause', 'the Ledger', 'run', 'walk slowly', 'wait', 'stand about', 'the watch', 'torch', 'how things stand', 'handbrake', 'horn', 'look behind', 'the pick while driving'].includes(act)) doAct(act);
   }
   padCheckSync(pads);
-  if (!seen && (pad.x || pad.y || pad.cx || pad.cy || pad.gas || pad.brake || pad.hb)) {
+  if (!seen && (pad.x || pad.y || pad.cx || pad.cy || pad.gas || pad.brake || pad.hb || pad.rear)) {
     // the pad has gone: nothing is held
     pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0;
-    pad.hb = false;
+    pad.hb = pad.rear = false;
   }
 }
 // ---------- the measures screen ----------
@@ -1108,6 +1192,7 @@ function labBar() {
   }
   return labEl;
 }
+onDevice(() => labDraw()); // B3b: the banner's cue in the pad's own words, at the change
 function labDraw() {
   const el = labBar();
   if (!lab || !lab.drill) { el.style.display = 'none'; return; }
@@ -1353,14 +1438,12 @@ function showTitle() {
       act: 'cont',
     });
   items.push(
+    // B3b: the title is New game or Continue, Load, Labs, Settings, Credits, Quit; the old prototype's How the town
+    // watches, Subtitles (Settings holds them), Design notes and Source and files are gone from it
     { t: 'New game', act: 'new', alt: !!saveInfo },
-    ...(LAB_VISIBLE ? [{ t: 'Labs', act: 'labs', alt: 1 }] : []),
     ...(saveInfo ? [{ t: LOAD_GAME, act: 'saves', arg: 'load', alt: 1 }] : []),
-    { t: 'How the town watches', act: 'titlehow', alt: 1 },
-    { t: 'Subtitles', act: 'titlesettings', alt: 1 },
+    ...(LAB_VISIBLE ? [{ t: 'Labs', act: 'labs', alt: 1 }] : []),
     { t: 'Settings', act: 'titlesettings', alt: 1 },
-    { t: 'Design notes', act: 'titlenotes', alt: 1 },
-    { t: 'Source and files', act: 'titlefiles', alt: 1 },
     { t: 'Credits', act: 'titlecredits', alt: 1 },
     { t: 'Quit', act: 'quit', alt: 1 },
   );

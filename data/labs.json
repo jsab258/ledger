@@ -251,7 +251,7 @@
      "surface": "surf_flagstone",
      "gait": "gait_slow_walk",
      "seconds": 1.8,
-     "cue": "Walk slowly on the dry flags (hold Z and W)",
+     "cue": "Walk slowly on the dry flags (hold {key.slow_walk} and {key.move:forward})", "cue_pad": "Walk slowly on the dry flags (a light touch of the {key.move})",
      "src": "6.11.2 Pace; builder's first value 1.8 s"
     },
     {
@@ -259,7 +259,7 @@
      "surface": "surf_flagstone",
      "gait": "gait_walk",
      "seconds": 1.2,
-     "cue": "Walk on the dry flags (hold W)",
+     "cue": "Walk on the dry flags (hold {key.move:forward})", "cue_pad": "Walk on the dry flags ({key.move} forward)",
      "src": "6.11.2 Pace; builder's first value 1.2 s"
     },
     {
@@ -267,8 +267,8 @@
      "surface": "surf_wet",
      "gait": "gait_run",
      "seconds": 1.0,
-     "cue": "Wet flags ahead: walk in (hold W)",
-     "cue_alt": "Run now on the wet flags (hold Shift and W)",
+     "cue": "Wet flags ahead: walk in (hold {key.move:forward})", "cue_pad": "Wet flags ahead: walk in ({key.move} forward)",
+     "cue_alt": "Run now on the wet flags (hold {key.run} and {key.move:forward})", "cue_alt_pad": "Run now on the wet flags (click {key.run} to run)",
      "alt_surface": "surf_wet",
      "src": "6.11.2 Pace; builder's first value 1.0 s"
     },
@@ -277,7 +277,7 @@
      "surface": "surf_setts",
      "gait": "gait_walk",
      "seconds": 2.0,
-     "cue": "Turn right, re-centre (H), then walk down to the cobbles",
+     "cue": "Turn right, re-centre ({key.recentre}), then walk down to the cobbles",
      "src": "6.11.2 Pace; builder's first value 2.0 s"
     }
    ],
@@ -314,14 +314,14 @@
      "kind": "turn",
      "dir": -1,
      "radians": 1.0,
-     "cue": "Turn left: hold A",
+     "cue": "Turn left: hold {key.move:left}", "cue_pad": "Turn left: {key.move} left",
      "src": "1.1.1 turning; builder's first value"
     },
     {
      "kind": "turn",
      "dir": 1,
      "radians": 1.0,
-     "cue": "Turn right: hold D",
+     "cue": "Turn right: hold {key.move:right}", "cue_pad": "Turn right: {key.move} right",
      "src": "1.1.1 turning; builder's first value"
     }
    ],
@@ -355,25 +355,25 @@
    "goals": [
     {
      "kind": "enter",
-     "cue": "At the door: wait for the prompt, then press E to go in",
+     "cue": "At the door: wait for the prompt, then press {key.use} to go in",
      "src": "6.11.2 Tight rooms; builder's first value"
     },
     {
      "kind": "inside_walk",
      "seconds": 0.6,
-     "cue": "Walk inside the tight room (hold W)",
+     "cue": "Walk inside the tight room (hold {key.move:forward})", "cue_pad": "Walk inside the tight room ({key.move} forward)",
      "src": "6.11.2 Tight rooms; builder's first value 0.6 s"
     },
     {
      "kind": "inside_turn",
      "radians": 1.5,
-     "cue": "Turn left inside the room (hold A)",
+     "cue": "Turn left inside the room (hold {key.move:left})", "cue_pad": "Turn left inside the room ({key.move} left)",
      "src": "6.11.2 Tight rooms; builder's first value 1.5 rad"
     },
     {
      "kind": "inside_walk",
      "seconds": 0.5,
-     "cue": "Step back toward the door (hold S)",
+     "cue": "Step back toward the door (hold {key.move:back})", "cue_pad": "Step back toward the door ({key.move} back)",
      "src": "6.11.2 Tight rooms; builder's first value 0.5 s. B-221 (B2f, 17 Dec): the drill ends here, in Mickey's office; its 'leave by the street door' goal went with the move from Laverack's, since at noon Sheila stands in reach at the counter and the use key offers her first (6.1.1, B-188), the door by the pick"
     }
    ],
@@ -409,14 +409,14 @@
     {
      "kind": "in_room",
      "room": "mickeys_stair_hall",
-     "cue": "A person and two doors are in reach under one prompt, the person first: E talks to the person; Tab (pad LB) opens the pick: choose the stair door",
+     "cue": "A person and two doors are in reach under one prompt, the person first: {key.use} talks to the person; {key.pick} opens the pick: choose the stair door",
      "src": "6.11.2 Doors and prompts: a door, a stair and a person in reach together; 6.1.1 one prompt, a person offered before a door; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value"
     },
     {
      "kind": "in_room",
      "room": "mickeys_stair_hall",
      "tried": "flat_kitchen",
-     "cue": "In the stair hall the door and the stair are in reach together: Tab (pad LB) opens the pick: choose the stair to the flat, locked for now",
+     "cue": "In the stair hall the door and the stair are in reach together: {key.pick} opens the pick: choose the stair to the flat, locked for now",
      "src": "6.11.2 Doors and prompts; 6.1.1; VERB-BOOK the pick (Tab, pad LB); B-188; builder's first value. B3f (B-227): the flat above is not drawn, so the stair is locked like B2f's doors and the goal is trying it (was: into flat_kitchen). B3f (B-229): a goal met in the stair hall by the pick (in_room, the locked way tried), so a player on the pad works it by the pick as goal 1"
     }
    ],
@@ -450,49 +450,49 @@
     {
      "kind": "camera_away",
      "radians": 1.0,
-     "cue": "Step right off the camera line: hold D",
+     "cue": "Step right off the camera line: hold {key.move:right}", "cue_pad": "Step right off the camera line: {key.move} right",
      "src": "6.11.2 Camera re-centre; builder's first value 1.0 rad"
     },
     {
      "kind": "recentred",
      "radians": 0.02,
-     "cue": "Press H to re-centre",
+     "cue": "Press {key.recentre} to re-centre",
      "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
     },
     {
      "kind": "walk",
      "seconds": 0.4,
-     "cue": "Walk on along the pavement (hold W)",
+     "cue": "Walk on along the pavement (hold {key.move:forward})", "cue_pad": "Walk on along the pavement ({key.move} forward)",
      "src": "6.11.2 Camera re-centre; builder's first value 0.4 s"
     },
     {
      "kind": "camera_away",
      "radians": 0.6,
-     "cue": "Turn left off the camera line while walking (hold W and A)",
+     "cue": "Turn left off the camera line while walking (hold {key.move:forward} and {key.move:left})", "cue_pad": "Turn left off the camera line while walking ({key.move} forward and left)",
      "src": "6.11.2 Camera re-centre; builder's first value 0.6 rad (a walking slant is 45 degrees)"
     },
     {
      "kind": "recentred",
      "radians": 0.02,
-     "cue": "Press H to re-centre while walking",
+     "cue": "Press {key.recentre} to re-centre while walking",
      "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
     },
     {
      "kind": "walk",
      "seconds": 0.4,
-     "cue": "Walk on along the pavement again (hold W)",
+     "cue": "Walk on along the pavement again (hold {key.move:forward})", "cue_pad": "Walk on along the pavement again ({key.move} forward)",
      "src": "6.11.2 Camera re-centre; builder's first value 0.4 s"
     },
     {
      "kind": "camera_away",
      "radians": 0.6,
-     "cue": "Turn right off the camera line while walking (hold W and D)",
+     "cue": "Turn right off the camera line while walking (hold {key.move:forward} and {key.move:right})", "cue_pad": "Turn right off the camera line while walking ({key.move} forward and right)",
      "src": "6.11.2 Camera re-centre; builder's first value 0.6 rad (a walking slant is 45 degrees)"
     },
     {
      "kind": "recentred",
      "radians": 0.02,
-     "cue": "Press H to re-centre again",
+     "cue": "Press {key.recentre} to re-centre again",
      "src": "6.11.2 Camera re-centre; builder's first value 0.02 rad"
     }
    ],
@@ -668,7 +668,7 @@
      "kind": "drive",
      "mph_min": 10,
      "seconds": 0.8,
-     "cue": "Accelerate: hold W",
+     "cue": "Accelerate: hold {key.car_accelerate}",
      "src": "6.11.3 corners; builder's first value 10 mph for 0.8 s (D1 launch)"
     },
     {
@@ -676,7 +676,7 @@
      "dir": 1,
      "radians": 0.8,
      "mph_min": 2,
-     "cue": "Turn right: hold W and D",
+     "cue": "Turn right: hold {key.car_accelerate} and {key.car_steer:right}", "cue_pad": "Turn right: hold {key.car_accelerate}, {key.car_steer} right",
      "src": "6.11.3 corners; builder's first value 0.8 rad right (D3/D5 steering controllers)"
     },
     {
@@ -684,7 +684,7 @@
      "dir": -1,
      "radians": 0.8,
      "mph_min": 2,
-     "cue": "Turn left: hold W and A",
+     "cue": "Turn left: hold {key.car_accelerate} and {key.car_steer:left}", "cue_pad": "Turn left: hold {key.car_accelerate}, {key.car_steer} left",
      "src": "6.11.3 corners; builder's first value 0.8 rad left"
     }
    ],
@@ -714,14 +714,14 @@
      "kind": "drive",
      "mph_min": 20,
      "seconds": 0.4,
-     "cue": "Accelerate: hold W",
+     "cue": "Accelerate: hold {key.car_accelerate}",
      "src": "6.11.3 handbrake; tools/lane/driving_drives.py D7 holds 30 mph; builder's first value 20 mph"
     },
     {
      "kind": "handbrake",
      "radians": 0.7,
      "mph_min": 2,
-     "cue": "Handbrake turn: hold Space and D",
+     "cue": "Handbrake turn: hold {key.car_handbrake} and {key.car_steer:right}", "cue_pad": "Handbrake turn: hold {key.car_handbrake}, {key.car_steer} right",
      "src": "6.11.3 handbrake; D7 handbrake turn 0.6 s; builder's first value 0.7 rad"
     }
    ],
@@ -752,7 +752,7 @@
      "wet": 0.4,
      "mph_min": 1,
      "seconds": 2.0,
-     "cue": "Damp road: drive on (hold W)",
+     "cue": "Damp road: drive on (hold {key.car_accelerate})",
      "src": "6.11.3 wet and dry at wetness 0.4 (the damp floor); builder's first value 2.0 s moving"
     },
     {
@@ -760,7 +760,7 @@
      "wet": 1.0,
      "mph_min": 1,
      "seconds": 2.0,
-     "cue": "Wet road: drive on (hold W)",
+     "cue": "Wet road: drive on (hold {key.car_accelerate})",
      "src": "6.11.3 wet and dry at wetness 1.0; builder's first value 2.0 s moving"
     }
    ],
@@ -790,14 +790,14 @@
      "kind": "drive",
      "mph_min": 12,
      "seconds": 1.0,
-     "cue": "Drive off, the police car behind: hold W",
+     "cue": "Drive off with the police car behind you: hold {key.car_accelerate}",
      "src": "6.11.3 chase; builder's first value 12 mph for 1.0 s"
     },
     {
      "kind": "drive",
      "mph_min": 18,
      "seconds": 2.0,
-     "cue": "Keep ahead: hold W",
+     "cue": "Keep ahead: hold {key.car_accelerate}",
      "src": "6.11.3 chase; builder's first value 18 mph for 2.0 s"
     }
    ],
@@ -831,19 +831,19 @@
    "goals": [
     {
      "kind": "seated",
-     "cue": "Get in: press E at the door",
+     "cue": "Get in: press {key.use} at the door",
      "src": "1.2.3 door to seated 1.5 to 2.5 s; verb:getin E at the door (pad A)"
     },
     {
      "kind": "drive",
      "mph_min": 5.0,
      "seconds": 0.3,
-     "cue": "Drive off: hold W",
+     "cue": "Drive off: hold {key.car_accelerate}",
      "src": "1.2.3 moving within 1 s after seated; builder's first value: 5 mph for 0.3 s (clearly moving, above the Get out prompt's 1.5 m/s)"
     },
     {
      "kind": "out",
-     "cue": "Stop, then get out: hold S, then press F",
+     "cue": "Stop, then get out: hold {key.car_brake}, then press {key.car_out}",
      "src": "1.2.3 out under 2 s; verb:getin F gets out (pad Y)"
     }
    ],
@@ -873,14 +873,14 @@
      "kind": "drive",
      "mph_min": 15,
      "seconds": 0.8,
-     "cue": "Drive toward the quay edge: hold W",
+     "cue": "Drive towards the quay edge: hold {key.car_accelerate}",
      "src": "6.11.3 quay edge; builder's first value 15 mph for 0.8 s"
     },
     {
      "kind": "stop",
      "mph_max": 1.0,
      "seconds": 0.4,
-     "cue": "Brake before the water: hold S",
+     "cue": "Brake before the water: hold {key.car_brake}",
      "src": "6.11.3 quay edge; D2 braking controller; builder's first value"
     }
    ],

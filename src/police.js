@@ -99,13 +99,13 @@ async function arrestScene(P, a) {
   const i = await scene(async () => {
     if (P.id === 'ellis') {
       await say('ellis', 'Mr Nowak. Carol Ellis, CID. Somebody has told me that ' + what + '.');
-      return choose('ellis', "I'd like you to come up to the station. It's better done quietly.", [
+      return choose('ellis', "I'd like you to come up to the station. It's better done without a fuss.", [
         'Go with her.',
         'Run.',
       ]);
     }
     await say('pc', "Thomas Nowak? We've had a statement, sir. That " + what + '.');
-    return choose('pc', "I'd like you to come along to the station, sir. It's better done quietly.", [
+    return choose('pc', "I'd like you to come along to the station, sir. It's better done without a fuss.", [
       'Go with him.',
       'Run.',
     ]);

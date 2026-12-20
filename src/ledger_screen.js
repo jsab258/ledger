@@ -7,6 +7,7 @@ import { money, hhmm, DAYS3, esc, cap, listAnd, quid, clockText, dateText } from
 import { KINDS, whenTxt } from './kinds.js';
 import { BLD, ROADS, SETTS, WATER, LAMPS } from './map.js';
 import { tomName } from './ui.js';
+import { chip, chipOf, names, fillHTML, CTL } from './controls.js';
 
 const LED = RULES.ledger;
 
@@ -149,7 +150,7 @@ const dot = (x) => String(x).replace(/[.\s]+$/, '') + '.';
 // person knows, and anything open between them. Only his beliefs.
 export function slipHTML(P, unfolded) {
   const id = P.anon ? 'anon' : P.id,
-    head = `<b>FROM THE LEDGER · F2 ${unfolded ? 'FOLDS' : 'UNFOLDS'}</b>`;
+    head = `<b>From the Ledger</b> <span class="slipk">${chipOf(names('key.talk_turn')[0], 'key.talk_turn', 0)} ${unfolded ? 'folds it' : 'unfolds it'}</span>`;
   if (!unfolded) return head;
   const mine = liveOf(id),
     b = mine.filter((e) => e.kind === 'belief' || e.kind === 'call').slice(0, 3),
@@ -240,7 +241,7 @@ function rowHTML(r, i) {
     what = esc(dot(r.what || e.what)) + (e.day ? ' ' + esc(dot(e.day)) : ''),
     cls = (r.sub ? ' sub' : '') + (e.closed ? ' ruled' : '');
   return (
-    `<div class="le${cur}${cls}" data-row="${i}"><div class="lw">${when(e.t)} · ${esc(e.place || '')}</div>` +
+    `<div class="le${cur}${cls}" data-row="${i}"><div class="lw">${when(e.t)}, ${esc(e.place || '')}</div>` +
     `<div class="lt">${e.struck ? '<s>' + what + '</s>' : what}</div>` +
     `<div class="lh">${esc(dot(e.how))}${esc(sureWords(e))} ${esc(sourceText(e))}</div>` +
     (e.struck
@@ -318,7 +319,7 @@ export function ledgerHTML() {
       letters = [...new Set(pages.map((id) => heading(id).sort[0].toUpperCase()))].sort();
     side =
       `<div class="lidx">${letters.map((c) => `<u data-letter="${c}">${c}</u>`).join(' ') || ''}</div>` +
-      (letters.length ? '<div class="was">/ then a letter jumps there</div>' : '') +
+      (letters.length && CTL.device === 'keys' ? '<div class="was">/ then a letter jumps there</div>' : '') +
       pages
         .map(
           (id) =>
@@ -356,14 +357,14 @@ export function ledgerHTML() {
     main +=
       '<h2 style="margin-top:14px">The Hook</h2><canvas id="lmap" width="980" height="620" style="max-width:100%;border:1.5px solid #111"></canvas>';
   const askLine = ask
-    ? `<div class="lask"><b>Playtest ask:</b> ${esc(ask.question)} Put the cursor on the entry and press Enter (pad: A). Backspace gives up.${LS.said ? ' <b>' + esc(LS.said) + '</b>' : ''}</div>`
+    ? `<div class="lask"><b>Playtest ask:</b> ${esc(ask.question)} Put the cursor on the entry and press ${chip('key.menu_select')}.${LS.said ? ' <b>' + esc(LS.said) + '</b>' : ''}</div>`
     : LS.said
       ? `<div class="lask"><b>${esc(LS.said)}</b></div>`
       : '';
   return (
-    `<h1>THE LEDGER</h1><div class="ltabs"><span class="k">Q</span>${tabs}<span class="k">E</span><span style="flex:1"></span><button data-close="1">Close</button></div>${askLine}` +
+    `<h1>THE LEDGER</h1><div class="ltabs">${chipOf(names('key.ledger_part')[0], 'key.ledger_part', 0)}${tabs}${chipOf(names('key.ledger_part')[1] || '', 'key.ledger_part', 1)}<span style="flex:1"></span><button data-close="1">Close</button></div>${askLine}` +
     `<div class="lbody">${side ? `<div class="lside">${side}</div>` : ''}<div class="lmain" id="lmain">${main}</div></div>` +
-    `<div class="lfoot"><span>Only what Tom believes, from what he saw and heard. Eyes he did not notice are not in here.</span><span>Up, Down: entries. Left, Right: page.${LS.part === 'people' ? ' A letter: jump.' : ''} L or Esc: close.</span></div>`
+    `<div class="lfoot"><span>Only what Tom believes, from what he saw and heard. Eyes he did not notice are not in here.</span><span>${fillHTML('{key.ledger_move}: entries and pages. {key.ledger_close}: close.')}</span></div>`
   );
 }
 

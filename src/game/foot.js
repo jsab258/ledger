@@ -2,6 +2,7 @@
 // 1.4.7, 1.4.8, 1.5.2, 2.2.6, 1.3.11): hiding without a stealth mode, walking slowly, street manners, stopping and
 // blending in, a thrown stone, vaulting set places, tails, running a man down, trespass by the ground's label, and
 // the marks a beating leaves. The rules are pieces/eyes.js; nothing on screen says "hidden".
+import { keyIs } from '../controls.js';
 import { register, X, write, tell, hourNow, dayNow, here, P_, emit, on, PLACES } from './core.js';
 import { G } from '../state.js';
 import { hyp, angDiff, clamp } from '../util.js';
@@ -279,8 +280,10 @@ register({
   },
   key(code) {
     if (G.tom.inCar) return false;
-    if (code === 'KeyM') return manners(), true;
-    if (code === 'KeyB') return stop();
+    // B3b: street manners are offered in the pick beside a person (player.js); standing about is the verb book's
+    // sit (key.sit)
+    if (code === 'Manners') return manners(), true;
+    if (keyIs(code, 'key.sit')) return stop();
     if (code === 'KeyO') return stone();
     return false;
   },
