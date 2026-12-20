@@ -180,3 +180,21 @@ start's node_modules (the lint and acorn's home in a sparse copy). Results kept 
   car field of view 78, walking 79.0, throttle and brake shares and stick walking speeds inside their bands. O16 to
   O19 by own plays: all pass (the four opened buildings, the yard's place line, the door camera 4.5 degrees against
   the street's 12.2, B1's footsteps and door sounds).
+
+## Check 5: the invariants. Pass
+
+Over every run of checks 2 to 4 on game build d3e10c0d4e6c:
+- FAULTS empty and no page error in any oracle's result (170 fault counts read 0, 144 page-error counts 0; the only
+  page errors, 5, were in the head's own A1 run, built without its fonts).
+- Every door output valid: python3 /home/claude/trusted/harness/door_check.py over every door log of those runs,
+  "door outputs pass the contract: 99743 lines", exit 0.
+- Sounds: B1's O6 and B3f's O19 hear the footsteps by surface and gait and the door sounds through mix().
+- The monitors, node /home/claude/trusted/harness/monitors/run_base.mjs DIST OUT --whitelist harness/whitelist.json
+  (6,000 ticks of New game, twice), on B3b's build and on the head's (its fonts copied in from the ready-made start
+  so its page loads): the same kinds on both, none new. The base list's Ledger-line trace (counted from C4); six
+  position-guard breaches off the base list (julie, kevin, norman, terry and nora twice), once a run on both
+  builds, A1 finding 2's as earlier verifications recorded, not B3b's; the monitor's own tick reading over the line
+  once in run 2 on B3b and in both runs on the head (A1's O2, the deciding tick budget, passes alone, check 4). No
+  scan kind (content, 1990 words, children, drink and gambling, marker, Frank's death, guns) in either.
+- Static, from the trusted copy: determinism lint 0 in 122 simulation files; numbers lint 0; dead rules 0; data
+  validator 0 failures in 292 files; cover check 0 failures.
