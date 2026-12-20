@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-20T08:10+01:00",
+ "updated": "2026-12-20T13:25+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build waiting until Monday's reset. 14 of 64 steps green (19.4 of 100 shares). B3b built on your third account; its final check there has passed 3 of 7 checks.",
+ "status": "Stage 1: 15 of 64 steps green (19.4 of 100 shares). Latest: B3b, The screen for his pad and his eye, green at 12:26 (built and checked on your third account). The build waits until Monday's reset.",
  "done": 19.4,
  "parts": [
   {
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "B3b: built (build d3e10c0d4e6c). The AI tester: walking lab and drills good to play; the driving yard has one fault left from before B3b (a 0.76 m height jump at the yard's north edge, once). Its final check runs on your third account; it lands here on Monday after 13:00.",
- "next": "You play the labs today. Then B4 The fight core, B5 The fight ring, B6 Sight and sound, from Monday's reset.",
+ "now": "B1 to B3b done. You play the labs. The build waits for the Monday 13:00 reset.",
+ "next": "B4 The fight core, B5 The fight ring, B6 Sight and sound, from Monday's reset. Before B4: one decision on the fight's control box (hidden on the pad today).",
  "gates": [
   {
    "name": "Gate 1",
@@ -68,7 +68,7 @@
  "labs_url": "https://claude.ai/artifact/UBfMZNrVreD3QhW1AhKDM3",
  "needs": [
   {
-   "text": "Play the labs: walking lab, driving yard and drills with B3b's screens (the zip in the advisor chat runs on your PC with the pad).",
+   "text": "Play the labs: walking lab, driving yard and drills, with B3b's screens.",
    "url": "https://claude.ai/artifact/UBfMZNrVreD3QhW1AhKDM3",
    "link_text": "Open the labs"
   }
@@ -479,8 +479,8 @@
    "id": "B3b",
    "title": "The screen for his pad and his eye: control names, menus by pad, the title, no AI tells",
    "share": 0,
-   "state": "here",
-   "who": "Built on your third account; final check there 3 of 7 passed; lands Monday"
+   "state": "done",
+   "who": "Built and checked on your third account (Opus 5.5); green 20 Dec 12:26"
   },
   {
    "id": "B4",
