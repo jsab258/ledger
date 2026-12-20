@@ -62,3 +62,50 @@ The 15 guarded changes:
    only presses KeyH, still steers by the cue alone (no position, no tick count), and still calls only the door;
    B1's oracles judge the drill as before. The word boundaries are tighter than the old includes(). Frozen again at
    green.
+
+## Check 2: the oracles twice on both seeds. In hand (first pass whole; own plays twice; the tester's second pass running)
+
+Game build d3e10c0d4e6c (node build.mjs --out /home/claude/dist from pc3/b3b 97a31bae5, game files as at 39591cbc8,
+the ready-made start). Each command below began with the env -u line above.
+
+- The tester, O1 to O3: node test/oracles/B3b/run.mjs /home/claude/dist --seed S --only O1,O2,O3 (one process per
+  seed, B3B_LOG_DIR apart). First pass, both seeds: O1, O2, O3 pass. The walk and b3 labs end "GOOD TO PLAY" with no
+  fault of any kind; the drive lab's only report on each seed is the one prompt-wrong-buttons sighting at the
+  flat-ground get-out on the keyboard ("the prompt showed [Triangle] Get out ... F did (tried first: E)"), set aside
+  by O1's amendment. Its replay read by hand on both seeds: the last pad press was at step 204 (Cross up), and the
+  only presses after it are the tester's KeyE tap at step 324 and KeyF tap at step 396, the two tries the report
+  lists. So the pad was the device last used when the prompt was read: rightly set aside.
+- Own plays, O4 to O13: node test/oracles/B3b/run.mjs /home/claude/dist --seed S --only O4,...,O13, twice per seed.
+  All pass both times. Seed 1990's first O4 could not start its checker (production/lane/blueprint/verbs was not in
+  this sparse copy; the folder added, O4 re-run: pass); O12 and O13 need node_modules (the ready-made start's,
+  linked, not committed). Measured: O4 the book 0 faults, the table 72 rows, 48 acts, 0 faults; O5 39 screens by the
+  stubbed DualSense, 0 faulty, none broke; O6 39 screens by keys, 0 faulty; O7 13 acts, every one done and named by
+  a PlayStation name; O8 keys to pad to key by the next frame, the open drill list too; O9 DualSense, DualShock 4 and
+  Sony ids draw Triangle and R1, the Xbox id draws Y and RB; O10 Settings 34 controls reached and changed by pad
+  from the title and from pause, pause's nine items, Save game saved, resumed; O11 the title New game, Labs,
+  Settings, Credits, Quit (with a save: Continue, New game, Load game, Labs, Settings, Credits, Quit), nothing left
+  in the menus or the bundle; O12 0; O13 0.
+- Records lines (records.py: every oracle's verdict and detail, keys sorted, one JSON line; its SHA-256):
+  own plays O4 to O13, seed 1990: 7316dc025a6cf5172dac6e30f1620c5c16d025cf2b4ec3bfdf5b7d13ed63907c on both passes;
+  seed 20261207: d41c39a04e9a8dc0489ab8429f0cc89521c9b3131d1f4fd868e65ab74cc3c7f9 on both passes.
+  First pass whole (O1 to O13): seed 1990 cdc866be12b32c2f644044347e5b52d5af9cc211039d034ebbecfbc48ebd8481; seed
+  20261207 35d45d6b4fdb07b4025aa550027131f96b5125c88d376a12671cec7fd24d6c41.
+
+The judged half (the Finish's "judged: the glyphs read at 1280 by 720 and 1920 by 1080"). blind_judge.py has no key
+in this environment (exit 3), so I judged them myself, reading nothing that names the builder until these verdicts
+were written. Pictures: O5's pad route on seed 1990 with B3B_SHOTS, 39 screens at 1280 by 720 and 39 at 1920 by
+1080 (kept outside git). Looked at full size: at 1280 the title, Settings, the walking lab's pad check, the
+Camera re-centre banner, the Doors pick, the cab, Corners ("hold R2"), the six drills page, Fare stop, the street on
+arrival, pause, beside a person, the talk, the Ledger, the front-up and the fight screens; at 1920 the talk, the
+Tight rooms door and the front-up. Verdict: pass. Every glyph and name reads at both sizes (Cross, Circle, Square,
+Triangle, L1, R1, R2, D-pad, left stick, Create and Options), none clipped, no keyboard key or Xbox name anywhere.
+Notes, none of them B3b's fault:
+- At 1280 by 720 the talk box covers the middle of the subtitle bar under it. The head (e99f2f1f0) does the same at
+  1280 (checked by the same route on the head's build): A5's talk layout, not worse.
+- The front-up's own box (the ladder with "Square step up. left stick walk away.") is never shown: src/index.html
+  hides #ladder by the old one-shot rule ("nothing on screen that Tom could not know"), the same on the head. So no
+  fight prompt is drawn to judge, and O7's fight act read its control names from that hidden box (the act itself
+  works: the stick pulled back ends the front-up). For the advisor before B4: how a pad player learns the fight's
+  controls with that box hidden.
+- On the strike screen "No. Not her. Not with your hands." shows twice (four step-up presses on June Suddaby, who
+  will not be fought): subtitles of a repeated refusal, not B3b's.
