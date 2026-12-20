@@ -3,6 +3,6 @@
  "role": "verify",
  "step": "B3b",
  "claimed": "2026-12-20T11:26:28+00:00",
- "refreshed": "2026-12-20T11:26:28+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-20T11:26:42+00:00",
+ "state": "stopped"
 }
