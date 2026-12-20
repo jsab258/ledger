@@ -109,3 +109,16 @@ Notes, none of them B3b's fault:
   controls with that box hidden.
 - On the strike screen "No. Not her. Not with your hands." shows twice (four step-up presses on June Suddaby, who
   will not be fought): subtitles of a repeated refusal, not B3b's.
+
+## Check 3: a second route. Pass
+
+B3b's Routes are P and R ("by pad and by keys"); harness/perturb.mjs pickRoute(['P', 'R'], seed) from the trusted
+copy gives seed 1990 route P and seed 20261207 route R. B3b's own oracles take no route, so the route was applied as
+B3f's check applied it, to a lab oracle the step's screen runs through: B1's O2, every walking drill whole, with the
+harness's perturbation under the frozen drivers, untold.
+- node test/oracles/B1/run.mjs /home/claude/dist --seed 1990 --route P --only O2: pass. Pace, Turns, Tight rooms,
+  Doors and Camera re-centre whole with the harness carrying every key press by the pad (the re-centre cue then
+  names R3, which the amended driver reads), and each again by the stubbed pad.
+- node test/oracles/B1/run.mjs /home/claude/dist --seed 20261207 --route R --only O2: pass. Each drill reloaded
+  before its end inside its window (Pace at 235 of 969 steps, Turns 47 of 216, Tight rooms 20 of 107, Doors 22 of
+  114, Camera re-centre 34 of 164) and finished again; the pad runs whole as well.
