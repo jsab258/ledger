@@ -7,7 +7,6 @@
  "written": "2026-12-21T20:12+01:00",
  "check": "3 second route (route R, seed 1990, O5)",
  "seed": 1990,
- "build": "e9c8be78b093 (stage-1-wip/B4 fedbba6da merged with stage-1-build a1d05af65)",
  "game_time": "the ladder scene: the harness saved at driver step 156 (perturb-R), the driver pressed on, the reload at step 276 put the world back to 156; the driver's last presses (left mouse taps, 45 steps apart) and 30 steps more brought no blow",
  "faults": [],
  "console_errors": [],
@@ -24,14 +23,32 @@
    "last_error": "seed 1990, the full run (check 2): the one on one's fine read left 1 of 15 blow starts with no whoosh heard (impact, pain, shout, block, slip and fall all heard; fist and choke runs pass; no music). Two other oracle processes ran beside it for part of that read (the route R run and its picture), so the page was under load; not re-run in this session. The slice 4 hand-off saw no miss on the same build with one process; the hold still depends on how late the reads come."
   }
  ],
- "passed_so_far": [
-  "check 1: read-only guard from the merge-base clean; commit guard clean; HANDOFF.json valid",
-  "check 2, seed 1990: O1 (same record, track and end twice), O2, O3, O4, O5 pass; O6 as above"
- ],
- "not_run": [
-  "seed 20261207 on this build (the slice 4 hand-off has it passing O1 to O6 by route P)",
-  "checks 4 to 7"
- ],
- "note": "Attempt 1 fails at check 3 on the route the hand-off itself named. Attempt 2 starts from this branch, brought up to date with stage-1-build in this commit's parent. Mend route R (the fight's state across a save and reload), then make O6's one on one hold under a loaded page.",
- "next_action": "Attempt 2: make the fight's state survive a save and reload so route R's ladder reaches the blow (save-version bump, converter and migration test if a field is added); make the one on one's sounds hold under a loaded page; then run run.mjs on both seeds, plain and --route pick, one process at a time."
+ "next_action": "Attempt 2: make the fight's state survive a save and reload so route R's ladder reaches the blow (save-version bump, converter and migration test if a field is added); make the one on one's sounds hold under a loaded page; then run run.mjs on both seeds, plain and --route pick, one process at a time.",
+ "why": "Attempt 1 fails at check 3 on the route the hand-off itself named. Attempt 2 starts from this branch, brought up to date with stage-1-build in this commit's parent. Mend route R (the fight's state across a save and reload), then make O6's one on one hold under a loaded page.",
+ "working_note": {
+  "built": [
+   "Build e9c8be78b093 (stage-1-wip/B4 fedbba6da merged with stage-1-build a1d05af65)",
+   "check 1: read-only guard from the merge-base clean; commit guard clean; HANDOFF.json valid",
+   "check 2, seed 1990: O1 (same record, track and end twice), O2, O3, O4, O5 pass; O6 as above"
+  ],
+  "next": [
+   "Attempt 2: make the fight's state survive a save and reload so route R's ladder reaches the blow (save-version bump, converter and migration test if a field is added); make the one on one's sounds hold under a loaded page; then run run.mjs on both seeds, plain and --route pick, one process at a time.",
+   "Not run this session: seed 20261207 on this build (the slice 4 hand-off has it passing O1 to O6 by route P)",
+   "Not run this session: checks 4 to 7"
+  ],
+  "files": [
+   "build/diag/B4-a1-route-R-ladder.jpg: the route R ladder at its end, seed 1990",
+   "src/fight.js and src/saving.js: the fight state F and what a save holds"
+  ],
+  "tests_ran": [
+   {
+    "test": "node test/oracles/B4/run.mjs DIST --seed 1990",
+    "result": "O1 to O5 pass, O6 fails (1 of 15 whooshes unheard, under load)"
+   },
+   {
+    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 --route pick --only O5",
+    "result": "fails: stare, squareup, threat, shove, set_on, no strike"
+   }
+  ]
+ }
 }
