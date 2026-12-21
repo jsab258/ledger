@@ -912,6 +912,11 @@
   "lab": "LAB-FIGHT",
   "name": "Fight ring",
   "about": "One man of the town on the yard's open ground. Nothing done here counts in the town.",
+  "reset": {
+   "key": "KeyR",
+   "pad": "PadBack",
+   "src": "6.11.1 Reset is one press on the pad and one key. B-249 (B4 slice 2): R on the keys as the walking lab (R reloads only with a gun in hand, and the ring is unarmed); on the pad View (Back), since the walking lab's Y is the verb book's grab and front-up in the ring (VERB-BOOK \"F grab ... Y grab\") and every other button has an act on foot; in the ring the paper map is not wanted"
+  },
   "src": "6.11.1 LAB-FIGHT; B4 (test/oracles/B4/README.md: the three scenes); builder's first values (B-239)",
   "start": {
    "x": 23.0,

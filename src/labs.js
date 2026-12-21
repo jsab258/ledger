@@ -81,7 +81,7 @@ export function fightRingHTML() {
   const rows = FIGHT_RING.scenes
     .map((d, i) => `<div class="labopt"><button class="btn" data-act="fightstart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button><span class="why">${esc(d.purpose || '')}</span></div>`)
     .join('');
-  return `<div data-door="panel" class="labmenu"><h1 data-door="title">${esc(FIGHT_RING.name)}</h1><p>${esc(FIGHT_RING.about || '')} Reset (${bindingChip('lab.reset.walk')}) starts the scene again.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="fightback">Back</button></div></div>`;
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">${esc(FIGHT_RING.name)}</h1><p>${esc(FIGHT_RING.about || '')} Reset (${bindingChip('lab.reset.fight')}) starts the scene again.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="fightback">Back</button></div></div>`;
 }
 // 6.11.3 (B3): the Driving yard's six drills, named in one panel (the Labs menu opens it from its Driving yard entry)
 export function drivingYardHTML() {
@@ -118,11 +118,12 @@ export function drillPauseHTML(drill, noteText) {
 // where the pad does it another way (cue_pad: a light touch of the stick in place of a held key)
 addBinding('lab.reset.walk', LAB.reset);
 addBinding('lab.reset.drive', LAB.drive_yard.reset);
+addBinding('lab.reset.fight', LAB.fight_ring.reset); // B-249: the Fight ring's own (Y is the grab there)
 // with no cue the Reset line stands apart by a space, not a full stop: the reader takes the title off the front and a
 // line opening on ". " reads as a sentence with a gap (B3f O17)
 export const labBarHTML = (drill, text, done, reset = LAB.reset) =>
   `<span data-door="title">${esc(drill.name)}</span>${done || text ? '<span>: ' : ' <span style="margin-left:.6em">'}${
-    done ? fillHTML(text || drill.done || 'complete') : (text ? fillHTML(String(text).replace(/[.\s]+$/, '')) + '. ' : '') + 'Reset: ' + bindingChip(reset === LAB.drive_yard.reset ? 'lab.reset.drive' : 'lab.reset.walk')
+    done ? fillHTML(text || drill.done || 'complete') : (text ? fillHTML(String(text).replace(/[.\s]+$/, '')) + '. ' : '') + 'Reset: ' + bindingChip(reset === LAB.drive_yard.reset ? 'lab.reset.drive' : reset === LAB.fight_ring.reset ? 'lab.reset.fight' : 'lab.reset.walk')
   }</span>`;
 const cueOf = (g, alt) => (alt ? (onPad() && g.cue_alt_pad) || g.cue_alt : (onPad() && g.cue_pad) || g.cue) || '';
 

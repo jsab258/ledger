@@ -276,7 +276,7 @@ async function boot() {
     },
     labKey: (code) => {
       if (!(lab && lab.drill)) return false;
-      if (code === (lab.drive ? LAB.drive_yard.reset : LAB.reset).key) { resetLabDrill(); return true; } // each lab's own Reset (PC2 fix 5)
+      if (code === labResetOf(lab).key) { resetLabDrill(); return true; } // each lab's own Reset (PC2 fix 5)
       // B3 (6.11.3): in the driving yard, Tab (pad LB) opens the yard's list of six drills
       if (lab.drive && code === 'Tab') { panel(drivingYardHTML(), 'labs'); return true; }
       return false;
@@ -988,7 +988,7 @@ function padStep() {
     }
     {
       // 6.11.1 Reset: one press on the pad; the lab's own binding (walking lab Triangle; driving yard R1)
-      const rst = lab && lab.drill ? (lab.drive ? LAB.drive_yard.reset : LAB.reset) : null;
+      const rst = lab && lab.drill ? labResetOf(lab) : null;
       const RST_BTN = { PadA: 0, PadB: 1, PadX: 2, PadY: 3, PadLB: 4, PadRB: 5, PadLT: 6, PadRT: 7, PadBack: 8, PadStart: 9, PadLS: 10, PadRS: 11, PadUp: 12, PadDown: 13, PadLeft: 14, PadRight: 15 };
       const ri = rst ? RST_BTN[rst.pad] : undefined;
       if (rst && Number.isInteger(ri) && press[ri]) {
@@ -1209,11 +1209,13 @@ function labBar() {
   return labEl;
 }
 onDevice(() => labDraw()); // B3b: the banner's cue in the pad's own words, at the change
+// each lab's own Reset (PC2 fix 5): the driving yard's, the Fight ring's (B-249: Y is the grab there) or the walking lab's
+const labResetOf = (l) => (l.drive ? LAB.drive_yard.reset : l.fight ? LAB.fight_ring.reset : LAB.reset);
 function labDraw() {
   const el = labBar();
   if (!lab || !lab.drill) { el.style.display = 'none'; return; }
   const cue = lab.drive ? driveCue(lab) : labCue(lab, G.tom, G.weather.wet);
-  const html = labBarHTML(lab.drill, cue, lab.done, lab.drive ? LAB.drive_yard.reset : LAB.reset);
+  const html = labBarHTML(lab.drill, cue, lab.done, labResetOf(lab));
   if (el.dataset.html === html && el.style.display !== 'none') return;
   el.dataset.html = html;
   el.innerHTML = html;
