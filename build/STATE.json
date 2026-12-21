@@ -1144,9 +1144,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 52.6,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 104.2,
    "need": 12,
    "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -6311,6 +6311,35 @@
    "session_tokens_note": "the whole session's own tokens over its three roles (hb-20261221-1443-review to this one), from token_split.py --self",
    "session_ms": "not reported",
    "note": "B4 oracle flag B-246 ruled: O6 amended (the choke run's step-by-step reading now runs through the release and one second after, so the knock-out's fall lies inside what O6 judges; the release step unchanged, O4 unaffected). Seen on the slice 1 build, seed 1990: the choke run now counts its fall and finds it unheard, the game's to mend. Status building. Not fresh to B4: this session's second role wrote B4's slice brief and ran its builder. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1643-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T16:43+01:00",
+   "end": "2026-12-21T17:39+01:00",
+   "minutes": 56,
+   "status": "building",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 16% at 2026-12-21T16:14+01:00",
+   "checkpoint": "03e65e7ed",
+   "builder_tokens": 309297,
+   "builder_ms": 3093022,
+   "builder_tokens_split": {
+    "fresh_input": 308,
+    "cache_read": 31200137,
+    "cache_write": 307400,
+    "output": 135384
+   },
+   "session_tokens": {
+    "fresh_input": 73,
+    "cache_read": 3056106,
+    "cache_write": 73118,
+    "output": 12246
+   },
+   "session_ms": "not reported",
+   "note": "B4 attempt 1 slice 2 (resumed from slice 1's hand-off; ready-made start and preflight OK). Builder returned paused at 17:37. On seed 1990 O1 to O5 pass (O1 mended: zero-movement mouse moves under the pointer lock reset the camera's idle time, B-248); O6 passes the fist and choke runs, the one-on-one still misses 5 of 37 layers (B-247 gave fight sounds a tail and the stepped picture a 150 ms wait); the ring got its own Reset (B-249). Seed 20261207 and route R not yet judged: a game page was killed for memory with three oracle processes at once, run at most two. Look pass not started. Read-only guard and commit guard clean over the pushed branch. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -7251,8 +7280,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-21T14:14+01:00",
-   "percent": 15
+   "at": "2026-12-21T16:14+01:00",
+   "percent": 16
   }
  },
  "flash": {
