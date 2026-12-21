@@ -1,0 +1,586 @@
+{
+ "n": 18,
+ "run": "hb-20261221-1443-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-21T15:13+01:00",
+ "head": "stage-1-build ce8089fd8 (B3b green); game built from the same code (build d3e10c0d4e6c, the build B3b's verification played) with the ready-made start",
+ "at_builder_minutes": 4481.0,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3",
+  "B2f",
+  "B3f",
+  "B3b"
+ ],
+ "independence": "Fresh: this session's first role; no builder notes read (no HANDOFF.json, build/PROGRESS.md, build/DECISIONS.md, nor the PC3 hand-off). Judged by this reviewer, not the blind judge (the review brief names none). The five code pieces are B3b's, read as its diff from e99f2f1f0 to ce8089fd8.",
+ "played_note": "Three green parts by seed 20261239 (the run's date plus the review's number; Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core, C5's look, C5b's street, B1's walking lab, B2's cab, B3's driving yard, B2f's and B3f's mended labs and B3b's screen by pad, then from the same generator a route from H N P S R and a seed from 1990 and 20261207; B3's drill by random.Random(seed+1)): C5's look by H on 20261207, C5b's street by P on 20261207, B3's Chase drill by R on 20261207. B3's R was not applied (the mark, 1,709 steps by pickMark(seed, 600, 1800), falls past the drill's whole 298 steps, so complete false: not a second route, not against the game); picked again as P. Harness route P alone carries no cab rows (KeyW becomes the left stick in the seat; the drill did not complete in 3,000 steps: not valid for a cab driver, not against the game), so the cab was played by b3lib's pad door as reviews 15 to 17 did. One browser at a time; the oracles' own libraries and the frozen drivers from a copy of the tree outside the repository whose A1 openGame also takes keyframes by harness/keyframes.mjs every so many steps.",
+ "played": [
+  {
+   "set": "look-H-20261207",
+   "part": "C5's look along S01's walk",
+   "seed": 20261207,
+   "route": "H",
+   "how": "New game, the ferry shot to control (minute 944.5), then route H held the wait key an hour (1,801 steps) and handed the game to the frozen S01 walk driver to Mickey's door; keyframes at launch, every 1,500 steps and the end",
+   "result": "walked from the landing to Mickey's door, 16:44 to 17:43 by the game clock after the hour; E Go into Mickey's offered; no page error",
+   "applied": {
+    "route": "H",
+    "from": 944.5,
+    "to": 1004.5,
+    "steps": 1801,
+    "complete": true
+   }
+  },
+  {
+   "set": "street-P-20261207",
+   "part": "C5b's street along S01's walk",
+   "seed": 20261207,
+   "route": "P",
+   "how": "New game by the pad, the frozen S01 walk driver with every key carried as its pad press (harness/perturb.mjs route P); keyframes at launch, every 1,500 steps and the end",
+   "result": "walked from the landing to Mickey's door by the left stick in 8,250 steps; the door prompt names the pad's Cross; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   }
+  },
+  {
+   "set": "chase-P-20261207",
+   "part": "B3's driving yard, the Chase drill",
+   "seed": 20261207,
+   "route": "P",
+   "how": "Labs, the Driving yard and Chase by the pad from the title, the frozen chase driver with every key carried by the pad (b3lib's pad door); keyframes at launch, every 60 steps and the end",
+   "result": "Chase complete in 294 steps by the pad; faults 0; no page error",
+   "applied": {
+    "route": "P",
+    "complete": true
+   },
+   "refused_first": "route R: not applied (mark past the drill's end); harness route P alone: not valid for a cab driver"
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-18 (outside git, in the reviewer's copy); no picture kept",
+ "keyframes": [
+  {
+   "set": "look-H-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet terrace and Mickey's Cars' front"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, six buttons and the closing lines whole and inside the page"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay landing, the sheds and the far terrace readable in the grey"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the first-save line and the controls line by keys whole, keys named for a keys player"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "control his after the waited hour's start, the walk under way"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing and the terrace beyond"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank standing on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "standing as the wait route hands over, an hour on"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay wall, the water and the terrace along The Quay"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank behind the rail on the quay, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up The Quay"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "The Quay readable to the left; the near right half is the blue board"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank hidden behind the blue board between the camera and him (review 10's open finding against A4, seen again, not counted twice); no floating person"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking; the board hides him"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the road, the quay and the terrace, wet in drizzle"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road, feet down, reflection under him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking toward Quay Street"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street with its lamp and the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up Quay Street"
+    }
+   }
+  },
+  {
+   "set": "look-H-20261207",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Laverack's and Mickey's fronts, the taxi bay, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the door, feet on the pavement"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "E Go into Mickey's, whole, by keys"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at Mickey's door, the use prompt offered"
+    }
+   }
+  },
+  {
+   "set": "street-P-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet terrace and Mickey's Cars' front"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, six buttons and the closing lines whole and inside the page"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "street-P-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing, the quay wall and the terrace beyond"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the first-save line whole; no keys line for a pad player"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking by the left stick off the landing"
+    }
+   }
+  },
+  {
+   "set": "street-P-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "The Quay and the water"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank by the rail, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking up The Quay"
+    }
+   }
+  },
+  {
+   "set": "street-P-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay edge and the road, the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the setts of the quay edge, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking"
+    }
+   }
+  },
+  {
+   "set": "street-P-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the road and quay in drizzle"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road, feet down, reflection"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking"
+    }
+   }
+  },
+  {
+   "set": "street-P-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street and the terrace, Mickey's sign far up"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the pavement edge, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "nothing drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking into Quay Street"
+    }
+   }
+  },
+  {
+   "set": "street-P-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Laverack's and Mickey's fronts, the taxi bay"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the door, feet on the pavement"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Cross glyph and Go into Mickey's, whole: the pad's name, not E"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at Mickey's door, the use prompt offered by the pad's button"
+    }
+   }
+  },
+  {
+   "set": "chase-P-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet terrace and Mickey's Cars' front"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, six buttons and the closing lines whole and inside the page"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "chase-P-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab from behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab on its wheels; Frank seated"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner whole with R2 and R1; the Triangle Get out prompt whole over the bumper"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "seated in the cab at the drill's start, Get out offered by the pad's Triangle"
+    }
+   }
+  },
+  {
+   "set": "chase-P-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's hardstanding, the cab and the far sheds, readable in the grey"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab on its wheels on the hardstanding; Frank seated, not drawn outside"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill banner whole at the top with the pad's R2 and R1 glyphs"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "drive off: the cab pulling away"
+    }
+   }
+  },
+  {
+   "set": "chase-P-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's hardstanding, the cab and the far sheds, readable in the grey"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab on its wheels on the hardstanding; Frank seated, not drawn outside"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill banner whole at the top with the pad's R2 and R1 glyphs"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "drive off: the cab further on"
+    }
+   }
+  },
+  {
+   "set": "chase-P-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's hardstanding, the cab and the far sheds, readable in the grey"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab on its wheels on the hardstanding; Frank seated, not drawn outside"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill banner whole at the top with the pad's R2 and R1 glyphs"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "keep ahead: the banner's second line, the cab moving"
+    }
+   }
+  },
+  {
+   "set": "chase-P-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard's hardstanding, the cab and the far sheds, readable in the grey"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab on its wheels on the hardstanding; Frank seated, not drawn outside"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the drill banner whole at the top with the pad's R2 and R1 glyphs"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "keep ahead: the cab moving"
+    }
+   }
+  },
+  {
+   "set": "chase-P-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab stopped"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab on its wheels"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "Chase: complete, whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill done, the banner says so"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/design_notes.js",
+   "call": "real",
+   "why": "the pause menu's hand-typed '[L]' and the old prototype's keys essay and design-notes page removed, the credits' maker lines rewritten without the prototype's AI tells; the pause row now opens How things stand, as B3b's Also (2) and (3) ask"
+  },
+  {
+   "file": "src/ledger_screen.js",
+   "call": "real",
+   "why": "the slip's head, the part tabs and the footer draw their controls through controls.js (chipOf, names, fillHTML) for the device in hand; the '/ then a letter' line shown only by keys; middle dots taken out of the row heads"
+  },
+  {
+   "file": "src/fares.js",
+   "call": "real",
+   "why": "the fare docket's '[Y] Take it' becomes chip('key.car_fare'), the act's own row, and its middle dot a comma"
+  },
+  {
+   "file": "src/talk_lines.js",
+   "call": "real",
+   "why": "one line's wording changed (quietly to under their breath); small, a text pass, nothing faked"
+  },
+  {
+   "file": "src/ui.js",
+   "call": "real",
+   "why": "the prompts take their names from the one table by act row (promptRow, chip, spoken for the read-aloud), redrawn on a device change (onDevice) with the talk hint; prompts hidden under an open page; the D-pad steps sliders and lists in Settings (stepControl); a page opened from pause backs out to pause; Backspace on an empty box leaves a talk"
+  }
+ ],
+ "findings": [],
+ "carried": "review 10's finding 1 against A4 (the blue board between the camera and Frank on The Quay) seen again at look-H-20261207 frame 5, still open, not counted twice. Seen, not a finding: in the Chase drill no police car is in any frame (the camera sits behind the cab and the chaser behind it), and the drill is complete in about five seconds; B3's, judged at its own check.",
+ "note": "No new finding. B3b's work seen in play: the door prompt names Cross by pad and E by keys; the cab's banner and Get out prompt name R2, R1 and Triangle by pad; no keys line shown to a pad player on the landing; the title holds only New game, Labs, Settings, Credits and Quit, the plate without dots."
+}

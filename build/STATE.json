@@ -6233,6 +6233,24 @@
    "session_tokens": "not reported",
    "session_ms": "not reported",
    "note": "B3b checked on his third account from pc3/b3b (build d3e10c0d4e6c): all seven checks pass, results in build/VERIFY-PC3-B3B.md; pictures judged by this verifier (no key for the blind judge). Carried for the advisor: the reading by pad from pause, not the Ledger; PAD_HOLD_S in code; Settings with no lit row on open; any mouse move hands the names to the keys; 7 slices and 836 builder minutes past 4.6's limits; HANDOFF.json still B3f's."
+  },
+  {
+   "run": "hb-20261221-1443-review",
+   "role": "review",
+   "step": "review-18",
+   "start": "2026-12-21T14:43+01:00",
+   "end": "2026-12-21T15:15+01:00",
+   "minutes": 32,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 105,
+    "cache_read": 5564443,
+    "cache_write": 130866,
+    "output": 24604
+   },
+   "session_tokens_note": "this session's own tokens to this point, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Review 18 (build/REVIEWS/review-18.json). Played by seed 20261239: C5's look an hour on (H) on 20261207, C5b's street by pad (P) on 20261207, B3's Chase drill by pad on 20261207 (R not applied, its mark past the drill's end; harness P alone not valid in the cab, so b3lib's pad door); 22 keyframes judged by this reviewer; five B3b code pieces read, all real. No new finding: the blue board hiding Frank on The Quay is review 10's open finding against A4, seen again. Fresh: first role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -6657,6 +6675,17 @@
    "code": "src/qr/cab.js, src/render/dress.js, src/render/core.js, src/render/look.js, src/qr/params.js (B3f) real",
    "findings": [],
    "note": "no new finding; one rubric fail seen again (Sheila out of the picture in the talk, review 4's open finding against A5), not counted twice; the street near black after dark is C7's, not yet built. Not fresh: this session's earlier roles verified B3f"
+  },
+  {
+   "n": 18,
+   "at": "2026-12-21T15:13+01:00",
+   "by": "hb-20261221-1443-review",
+   "at_builder_minutes": 4481.0,
+   "played": "C5's look an hour on (H, 20261207), C5b's street by pad (P, 20261207), B3's Chase drill by pad (P, 20261207; R not applied, past the drill's end); 22 keyframes judged",
+   "code": "src/design_notes.js, src/ledger_screen.js, src/fares.js, src/talk_lines.js, src/ui.js (B3b) real",
+   "findings": [],
+   "note": "no new finding; review 10's open finding against A4 (the blue board hiding Frank on The Quay) seen again, not counted twice",
+   "record": "build/REVIEWS/review-18.json"
   }
  ],
  "failure_events": [
