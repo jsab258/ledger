@@ -1144,9 +1144,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 104.2,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 164.2,
    "need": 12,
    "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -6340,6 +6340,35 @@
    },
    "session_ms": "not reported",
    "note": "B4 attempt 1 slice 2 (resumed from slice 1's hand-off; ready-made start and preflight OK). Builder returned paused at 17:37. On seed 1990 O1 to O5 pass (O1 mended: zero-movement mouse moves under the pointer lock reset the camera's idle time, B-248); O6 passes the fist and choke runs, the one-on-one still misses 5 of 37 layers (B-247 gave fight sounds a tail and the stepped picture a 150 ms wait); the ring got its own Reset (B-249). Seed 20261207 and route R not yet judged: a game page was killed for memory with three oracle processes at once, run at most two. Look pass not started. Read-only guard and commit guard clean over the pushed branch. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1743-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T17:43+01:00",
+   "end": "2026-12-21T18:48+01:00",
+   "minutes": 65,
+   "status": "building",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 16% at 2026-12-21T16:14+01:00",
+   "checkpoint": "6fb705988",
+   "builder_tokens": 273589,
+   "builder_ms": 3598172,
+   "builder_tokens_split": {
+    "fresh_input": 230,
+    "cache_read": 22015954,
+    "cache_write": 271940,
+    "output": 117633
+   },
+   "session_tokens": {
+    "fresh_input": 58,
+    "cache_read": 2301345,
+    "cache_write": 70852,
+    "output": 11340
+   },
+   "session_ms": "not reported",
+   "note": "B4 attempt 1 slice 3 (preflight OK). Paused. The builder found O6's one on one misses came from late mix() reads, not same-named rows (B-250: a fight row's quiet tail now holds by the game's own steps on the stepped clock, the picture rests while a row holds; B-251: the hold's real-time cap raised to 30 s). Its own O6 probe on seed 1990 hears every layer on de214b8cabf5; the oracle itself has not judged that build. Seed 20261207 O1 to O3 pass on ffe010085190, O4 to O6 not judged; route R never judged. Read-only guard, hand-off check and commit guard clean. Tracker updated (u-202612211846). Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
