@@ -139,3 +139,15 @@ one heavy) so the man still fights at step 400; the approach a slow walk to 1 m;
 checked as F then a direction; every strike press tied; deeds counted once, in time order, not the man's own; the
 choke's run read for its fall's sound; the uncancelled heavy moved from step 330 to 360 (after the head's run showed
 the heavy at 240 busy to about step 325). The last change was made after the calibration runs and is not yet run.
+
+Audit line, 21 December 2026, verifier hb-20261221-1610-verify: O6 amended on flag B-246 (the builder's, B4 slice 1).
+On the choke run the oracle read the mix step by step only until the record showed the knock-out (within 0.1 s of it),
+and O6 keeps only events more than 0.5 s before the end of the part read step by step, so the knock-out's fall never
+lay inside what O6 judges and the run could count no blow and no fall whatever the game did: the mend promised above
+("the choke's run read for its fall's sound") had not taken. The release and the first second after it are now read
+step by step as well; the release keeps its step, so O4's timings are unchanged. Source lines unchanged: B4 Finish
+"every ... fall heard by mix()", 5.5.6, SND-19. Seen on the builder's slice 1 build (stage-1-wip/B4 dd9c09dc8, seed
+1990, run from a copy outside the repository): the choke run now counts its knock-out (falls 1) and finds it unheard
+(only an unnamed sound), a fault of the game's, not the oracle's; O4's choke reads the same as the builder's own run
+(out after 7.533 s, out for 20.017 s). On stage-1-build's head every oracle stays red (no drivers). Frozen again from
+this commit; read-only to the builder.

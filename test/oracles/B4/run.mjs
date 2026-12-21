@@ -74,8 +74,11 @@ if (want('O4') || want('O6')) {
         const log = await g.page.evaluate(() => (window.LEDGER && window.LEDGER.F && Array.isArray(window.LEDGER.F.tele) ? window.LEDGER.F.tele.filter((e) => e.ev === 'ko').length : 0));
         out = log > 0;
       }
-      await playScript(g, rec.mod.CHOKE.release.map((p) => ({ ...p, at: 0, what: 'choke-release' })), 1, rec, { readMix: false });
-      await playScript(g, [], 70 * 60, rec, { readMix: false, every: 600 });
+      // (amended 21 Dec 2026, flag B-246) the release and the first second after it are read step by step too, so
+      // the knock-out's fall, at the window's very end, lies inside the part O6 reads (more than 0.5 s before its end);
+      // the release keeps its step, so O4's timings are unchanged
+      await playScript(g, rec.mod.CHOKE.release.map((p) => ({ ...p, at: 0, what: 'choke-release' })), 1, rec);
+      await playScript(g, [], 70 * 60, rec, { every: 600, fineUntil: 60 });
     } });
     behind.push({ seed, fist, choke });
   }
