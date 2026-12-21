@@ -1142,7 +1142,7 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -1174,7 +1174,8 @@
     "oracle": "B4-O6",
     "decision": "B-246",
     "at": "2026-12-21T16:08+01:00",
-    "note": "the builder's flag (build/HANDOFF.json on stage-1-wip/B4): on the choke run the oracle's step-by-step listening stops within 0.1 s of the knock-out (run.mjs line 72) while judgeSound keeps only events from more than 0.5 s before that stop (b4lib.mjs line 439), so starts plus falls is 0 whatever the game does; for the verifier to rule"
+    "note": "the builder's flag (build/HANDOFF.json on stage-1-wip/B4): on the choke run the oracle's step-by-step listening stops within 0.1 s of the knock-out (run.mjs line 72) while judgeSound keeps only events from more than 0.5 s before that stop (b4lib.mjs line 439), so starts plus falls is 0 whatever the game does; for the verifier to rule",
+    "ruling": "amended: O6's choke run now reads the release and the second after it step by step, so the knock-out's fall is judged (test/oracles/B4/README.md audit line of 21 Dec, hb-20261221-1610-verify); B-246 upheld"
    }
   },
   {
@@ -6292,6 +6293,24 @@
    "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261221-1443-review and this one), from token_split.py --self",
    "session_ms": "not reported",
    "note": "B4 attempt 1 slice 1 (first slice, from stage-1-build's head; preflight OK, 6 of 6 red). The builder made the Fight ring's three scenes, the fight core in src/fight.js with its record, the mouse in main.js's door hook, the fight sounds by row, data/fight.json (tune.json at its size cap) and the three lab-fight drivers. On seed 1990 O2, O3, O4 and O5 pass; O1 fails (the watched world parts at step 720 after the slip), O6 fails and is flagged (B-246: the choke run's listening window can hold no blow or fall). Read-only guard and commit guard clean over the pushed branch. Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1610-verify",
+   "role": "verify",
+   "step": "B4",
+   "start": "2026-12-21T16:10+01:00",
+   "end": "2026-12-21T16:33+01:00",
+   "minutes": 23,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 200,
+    "cache_read": 15210326,
+    "cache_write": 192513,
+    "output": 47555
+   },
+   "session_tokens_note": "the whole session's own tokens over its three roles (hb-20261221-1443-review to this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4 oracle flag B-246 ruled: O6 amended (the choke run's step-by-step reading now runs through the release and one second after, so the knock-out's fall lies inside what O6 judges; the release step unchanged, O4 unaffected). Seen on the slice 1 build, seed 1990: the choke run now counts its fall and finds it unheard, the game's to mend. Status building. Not fresh to B4: this session's second role wrote B4's slice brief and ran its builder. Third role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
