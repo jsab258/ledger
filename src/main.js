@@ -1318,7 +1318,7 @@ function resetLabDrill() {
 }
 // B4 (6.11.1 LAB-FIGHT; 1.3.1 1.3.2 1.3.4 CS-13): a Fight ring scene. Frank stands at the scene's start on the yard's
 // open hardstanding and the ring's man (a man of the town, data/labs.json fight_ring.man) stands where the scene puts
-// him, as the walking lab puts Frank at a drill's start (B-301). The fight is the town's own (src/fight.js), stepped
+// him, as the walking lab puts Frank at a drill's start (B-239). The fight is the town's own (src/fight.js), stepped
 // as in the street; its record (F.tele) starts afresh at the scene's start.
 function startFightScene(id) {
   const scene = (FIGHT_RING.scenes || []).find((d) => d.id === id);

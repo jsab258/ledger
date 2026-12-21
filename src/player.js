@@ -8,7 +8,7 @@ import { nightF } from './seeing.js';
 
 import { BARKS } from './cast.js';
 import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show } from './ui.js';
-import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried, finishOpen } from './fight.js';
+import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried, finishOpen, takeHold } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
 import { takeCarPrompts, yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
@@ -270,9 +270,9 @@ export function initPlayer(cv, cameraObj) {
     if (ui.modal || G.story.phase !== 'play') return;
     mdown = worldClock().tick; // L5: how long the button is held is counted in the game's own steps
     mbtn = e.button;
-    if (F.on && F.rung >= LAD.strikeRung) {
-      if (e.button === 2) fightBlock(true);
-    } else if (F.on && e.button === 0) doAct('step it up'); // B3b: the strike's button steps a front-up on (verb book key.strike)
+    // B4 (CS-01: no fight mode; verb:guard): the right mouse held is the guard, fight or none
+    if (e.button === 2) fightBlock(true);
+    else if (F.on && F.rung < LAD.strikeRung && e.button === 0) doAct('step it up'); // B3b: the strike's button steps a front-up on (verb book key.strike)
     if (!locked && cv.requestPointerLock && !G.settings.touch) {
       try {
         const p = cv.requestPointerLock();
@@ -284,13 +284,16 @@ export function initPlayer(cv, cameraObj) {
   });
   addEventListener('mouseup', (e) => {
     if (mbtn === 2) fightBlock(false);
-    if (mbtn === 0 && F.on && F.rung >= LAD.strikeRung && !ui.modal) {
+    // B4 (CS-01, verb:strike): a blow at any time on foot, fight or none; in a front-up the button steps it on instead
+    const fronting = F.on && F.rung < LAD.strikeRung,
+      onFoot = !ui.modal && G.story.phase === 'play' && !G.tom.inCar;
+    if (mbtn === 0 && !fronting && onFoot) {
       const heldS = (worldClock().tick - mdown) * STEP_SECONDS;
       // B3b (verb book key.fight_finish): held the finish's time on a man down, it finishes him
       if (heldS >= FINISH_HELD_S && finishOpen()) fightInput('finish');
       else fightInput(heldS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
     }
-    if (mbtn === 1 && F.on && F.rung >= LAD.strikeRung && !ui.modal) fightInput('heavy'); // key.fight_heavy
+    if (mbtn === 1 && !fronting && onFoot) fightInput('heavy'); // key.fight_heavy
     mbtn = -1;
   });
   addEventListener('mousemove', (e) => {
@@ -325,6 +328,8 @@ export const unlock = () => {
 // One key, as the keyboard sends it. The test hook comes through here too, so it takes the same path.
 // B3b (6.6): which act a key reaches comes from the one control table (src/controls.js, built from the verb book),
 // by the context he is in; the pad's buttons reach the same acts through doAct (main.js padStep).
+// the direction held at a press (verb book: "F and a direction", "Space and a direction")
+const dirHeld = () => (keys.KeyA || keys.ArrowLeft ? 'left' : keys.KeyD || keys.ArrowRight ? 'right' : keys.KeyS || keys.ArrowDown ? 'back' : keys.KeyW || keys.ArrowUp ? 'forward' : null);
 export const actContext = () => (G.tom.inCar ? 'car' : F.on ? (F.rung >= LAD.strikeRung ? 'fight' : 'fronting') : 'foot');
 const ctxOf = (a, c) => a.context === c || a.context === 'all' || (c === 'fight' && a.context === 'fight, a man down');
 export function actOfKey(code, c = actContext()) {
@@ -384,6 +389,9 @@ export function doAct(act) {
   if (act === 'get out') return carKey();
   if (act === 'take the fare') return useKey('Y');
   if (act === 'front up') {
+    // B4 (verb:grab, CS-08, CS-13): behind an unaware man within reach F takes hold; from the hold F and a direction
+    // chokes him and F alone lets go; anywhere else F fronts up
+    if (takeHold(dirHeld())) return;
     // B-086: no fronting up in a map room (the act has no staging there; the talk is its act).
     const P = target();
     if (P && !G.tom.inCar && !roomExists(G.tom.space) && (!G.lab || G.lab.fight)) frontUp(P); // B4: the Fight ring fronts up as the street does
@@ -397,7 +405,7 @@ export function doAct(act) {
   if (act === 'strike') return fightInput('light');
   if (act === 'heavy blow') return fightInput('heavy');
   if (act === 'finish a man who is down') return fightInput('finish');
-  if (act === 'slip') return fightInput('dodge');
+  if (act === 'slip') return fightInput('dodge', dirHeld());
   if (act === 'guard') return fightBlock(true);
 }
 function coat() {
@@ -1014,7 +1022,7 @@ export function stepPlayer(dt) {
     stepCar(dt, { x: 0, y: 0 });
     my += pad.y;
     const l = Math.hypot(mx, my),
-      pressing = l > N_L,
+      pressing = l > N_L && !F.hold, // B4 (CS-08): his feet stay while he holds a man
       fighting = F.on && F.rung >= LAD.strikeRung,
       padMag = Math.hypot(pad.x, pad.y),
       lightTouch = !keys.KeyZ && padMag > 0 && padMag < PADS.lightTouchBelow,

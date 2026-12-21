@@ -1,0 +1,99 @@
+{
+ "file": "fight.json",
+ "version": "2026-12-21",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "about": "B4 (the fight core): the fight's numbers that data/tune.json does not hold, each with its src; tune.json stands at the 500 KB file cap (B-240). Read by src/fight.js beside tune.json's fight rows (jab, heavy, hit-stops, getting up).",
+ "src": "B4 (1.3.1 1.3.2 CS-13 5.5.6); decision lines B-240",
+ "numbers": [
+  {
+   "key": "fight.slip_lasts_s",
+   "value": 0.3,
+   "unit": "s",
+   "group": "fight",
+   "src": "1.3.2 \"A guard plus a direction tap slips a blow (about 0.3 s)\"; CS-02"
+  },
+  {
+   "key": "fight.slip_moves_m",
+   "value": 0.5,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-240): the slip a short step to the side held, under the prototype's 1.6 m step back"
+  },
+  {
+   "key": "fight.pain_cry_after_s",
+   "value": 0.1,
+   "unit": "s",
+   "group": "fight",
+   "src": "5.5.6 \"the pain cry 0.05 to 0.30 s after contact\"; SND-19; builder's first value inside the band (B-240)",
+   "band_min": 0.05,
+   "band_max": 0.3
+  },
+  {
+   "key": "fight.behind_reach_m",
+   "value": 1.0,
+   "unit": "m",
+   "group": "fight",
+   "src": "CS-13 \"An unaware man reached within 1 m from behind\"; data/verbs.json grab preconditions \"within 1 m\""
+  },
+  {
+   "key": "fight.behind_from_radians",
+   "value": 1.75,
+   "unit": "rad",
+   "group": "fight",
+   "src": "builder's first value (B-240): Frank is behind a man when he stands more than about 100 degrees off the man's facing (outside a 200 degree field of view)"
+  },
+  {
+   "key": "fight.choke_out_small_s",
+   "value": 6.5,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 revision 1 (25 Nov; D1 yes): \"time by build 6.5, 7.5 or 10 s\"; blueprint/combat/SIM/combat_sim.py TUNE choke_s small"
+  },
+  {
+   "key": "fight.choke_out_middling_s",
+   "value": 7.5,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 revision 1 (25 Nov; D1 yes): \"time by build 6.5, 7.5 or 10 s\"; blueprint/combat/SIM/combat_sim.py TUNE choke_s middling"
+  },
+  {
+   "key": "fight.choke_out_big_s",
+   "value": 10.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 revision 1 (25 Nov; D1 yes): \"time by build 6.5, 7.5 or 10 s\"; blueprint/combat/SIM/combat_sim.py TUNE choke_s big"
+  },
+  {
+   "key": "fight.choke_released_out_s",
+   "value": 20.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 \"Released at once he is out 10 to 60 s\"; 1.3.7 knock-out 10 to 60 s; builder's first value inside the band (B-240)",
+   "band_min": 10,
+   "band_max": 60
+  },
+  {
+   "key": "fight.floored_from_behind_s",
+   "value": 6.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 revision 1 \"a fist from behind floors, never puts out\"; builder's first value for how long he stays down (B-240)"
+  },
+  {
+   "key": "fight.size_big_build_from",
+   "value": 0.85,
+   "unit": "build 0 to 1",
+   "group": "fight",
+   "src": "builder's first value (B-240): CS-13's big man for one with no fight kind, by his look's build (src/cast.js look.b); the yard lad's 0.9 is big"
+  },
+  {
+   "key": "fight.size_small_build_below",
+   "value": 0.4,
+   "unit": "build 0 to 1",
+   "group": "fight",
+   "src": "builder's first value (B-240): CS-13's small man for one with no fight kind, by his look's build"
+  }
+ ]
+}

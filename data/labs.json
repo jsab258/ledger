@@ -912,7 +912,7 @@
   "lab": "LAB-FIGHT",
   "name": "Fight ring",
   "about": "One man of the town on the yard's open ground. Nothing done here counts in the town.",
-  "src": "6.11.1 LAB-FIGHT; B4 (test/oracles/B4/README.md: the three scenes); builder's first values (B-301)",
+  "src": "6.11.1 LAB-FIGHT; B4 (test/oracles/B4/README.md: the three scenes); builder's first values (B-239)",
   "start": {
    "x": 23.0,
    "y": 70.0,
@@ -922,11 +922,11 @@
    "kind": "dry",
    "pitch": 0.24,
    "dist": 4.2,
-   "src": "builder's first value (B-301): the Driving yard's open hardstanding (data/labs.json drive_yard.yard), 28 m north of the yard's start, facing north; nothing within 30 m (no plot, lamp, bollard, prop or water); 12:00 dry; the camera 4.2 m back, inside 1.3's fight band 3.5 to 5.0 m"
+   "src": "builder's first value (B-239): the Driving yard's open hardstanding (data/labs.json drive_yard.yard), 28 m north of the yard's start, facing north; nothing within 30 m (no plot, lamp, bollard, prop or water); 12:00 dry; the camera 4.2 m back, inside 1.3's fight band 3.5 to 5.0 m"
   },
   "man": {
-   "id": "yardlad",
-   "src": "builder's first value (B-301): Iveson's yard lad (src/routines.js yardlad), a man of the town in the people map, his nerve and build his own (CS-01: no lab-only fighter)"
+   "id": "terry",
+   "src": "builder's first value (B-239): Terry Hodgson, the night driver (src/cast.js terry; data/people/terry_hodgson.json fight_kind boxer), a man of the town in the people map, his nerve (0.6) and build (0.7, middling) his own (CS-01: no lab-only fighter)"
   },
   "scenes": [
    {
