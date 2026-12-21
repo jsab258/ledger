@@ -302,3 +302,56 @@ Checked 14 Dec from 14:15 Swiss time against lane-2026-11 and stage-1-build, eve
 | W42 CLAUDE.md out of date | To add: one text for the lane's real sessions | Adv | none | 21 Dec |
 | W43 Advisor bias on models | Fairness rules (8 Dec). To add: blind tables before any recommendation | Adv | partial | 16 Dec |
 | W44 Lessons not in briefs | Lens card in the build. To add: in the lane's LANE.md and the job runner | Adv | partial | 21 Dec |
+
+## Update of 21 Dec 2026 (weekly pre-mortem, PREMORTEM-2026-12-21.md)
+
+Last week's W ways as of today: W1 and W10 settled by his picks of 14 Dec (route b, look parked) but the date page is still owed (now E1); W6 set (STATE carries his words and date on week_ceiling, cost_ok and the Flash cap); W13 set (no outside reads in the lane and build.md after the lost night of 16 Dec; unattended_lint.py written but run by hand only); W15 set for build steps (EARLIER-WORK.json and reuse_check.py in preflight, 14 Dec); W8 partly (AI playtester built 17 Dec, after his play, in no brief); W2, W7, W9, W11, W12, W34 bare. This week's ways are E1 to E46; state as checked today.
+
+| Way | Guard (in place, or to add) | Owner | State | Date |
+|---|---|---|---|---|
+| E1 End 2027 does not fit | 4 Jan re-forecast (desktop-bound, stale inputs). To add: Monday date sheet from STATE minutes per share; his Q1 | Adv; His | partial | 28 Dec |
+| E2 Estimates never corrected | Cost stop pauses. To add: heartbeat rescales todo steps by the measured ratio, shown on the tracker | Adv | partial | 28 Dec |
+| E3 Green below good | AI tester by hand. To add: tester as a verify check; judges scored against his 17 Dec finds; findings get an owner, a mend step and a cap | Bld, Adv | partial | before B4 |
+| E4 Credit lapses unused | To add: off-allowance job queue; one daytime API-credit build; idle lane row | Adv | none | 24 Dec |
+| E5 Renewal rule unmeetable | To add: rule restated on data to hand; his Q3 | His; Adv | none | 2 Jan |
+| E6 Week spent by Saturday | Lines stop the build. To add: consumer split, build-only mark; his Q2 | His; Adv | partial | 28 Dec |
+| E7 Unreal year unsized | To add: a port spike or costed Unreal slice | Adv | none | January |
+| E8 Off the books accounts | To add: a session line per outside run; no check on the builder's own account | Adv | none | 28 Dec |
+| E9 Fixes on the instance | To add: replay a week's session logs through heartbeat.py; word check on every screen | Bld | none | 28 Dec |
+| E10 Advisor chat a single point | Register in git. To add: summaries as cloud tasks not bound to his desktop; daily ran-or-not row | Adv | partial | 24 Dec |
+| E11 Fun unmeasured | AI tester (labs). To add: activity-mix count; one story evening playable | Bld | partial | before C1 |
+| E12 Software rendering only | To add: a GPU and real-pad run per lab | Adv | none | January |
+| E13 Design source frozen | To add: weekly keeper on the API credit | Adv | none | 28 Dec |
+| E14 Messages never received | Tracker by every role. To add: updates on his page, unread shown | Adv | partial | 28 Dec |
+| E15 Guards never land | To add: lens paragraph in review.md and the opening brief | Adv | none | 28 Dec |
+| E16 His hands | To add: weekly tally; night band for cost stops (his) | Adv; His | none | 28 Dec |
+| E17 Ruling of 17 Dec broken | To add: publish refuses unless GOOD TO PLAY | Adv | none | before B4 |
+| E18 Breaker waits for a person | Stall watcher (advisor chat). To add: breaker routes to a mend role | Bld | partial | 28 Dec |
+| E19 Page drowned | To add: collapse repeated rows | Bld | none | 28 Dec |
+| E20 Retired names in player text | To add: retired-names grep in commit_guard | Bld | none | 28 Dec |
+| E21 Stale rules | doc-caps fails, ignored. To add: in the lane preflight; CLAUDE.md rewrite with his yes | Adv | partial | 28 Dec |
+| E22 Register too long | To add: owed rows with age | Adv | none | 28 Dec |
+| E23 One-off tasks enabled | To add: disable finished ones | Adv | none | 22 Dec |
+| E24 Session-made lines | Source fields (set). To add: this week's ceiling from his words | Adv | set | 22 Dec |
+| E25 Oracles amended mid-attempt | To add: frozen before attempt 1; fresh reviewer | Bld | none | before B4 |
+| E26 Flash failing | Verdict pending. To add: Flash on plain logic and lane only | Adv | partial | 2 Jan |
+| E27 Checking as costly as building | To add: land the mechanical checks off Opus | Adv | none | 28 Dec |
+| E28 Stage 1 grows | To add: step cap (his Q1) | His | none | 28 Dec |
+| E29 Look on a browser bar | His park pick. To add: look budget per stage | Adv | partial | January |
+| E30 Areas unmoved | To add: last-moved line per area | Adv | none | 28 Dec |
+| E31 Next stage unprepared | To add: dated readiness line | Adv | none | 28 Dec |
+| E32 Gate 1 unreachable | To add: dry gate | Adv | none | before B4 |
+| E33 Earlier work unused | Reuse check (build steps, set). To add: question pilot | Adv | partial | January |
+| E34 Special cases | One sweep. To add: verify asks which general law | Bld | partial | 28 Dec |
+| E35 Feel numbers unchecked | To add: two hand measures compared | Adv | none | January |
+| E36 Peak prices | To add: lane skips peak hours | Bld | none | 28 Dec |
+| E37 Jobs on stand-ins | No outside reads in briefs (set); unattended_lint by hand only. To add: refuse to start without the source | Bld | partial | 28 Dec |
+| E38 Fragile stores | To add: art in the repository with digests; nightly row export | Bld, Adv | none | January |
+| E39 Live talk unpriced | To add: cost per playthrough from S01 | Adv | none | January |
+| E40 Wants run out | To add: wants-left line in the numbers run | Cld | none | stage 2 |
+| E41 Untested limits | To add: one costed Unreal person | Adv | none | January |
+| E42 World unscanned | Daily Claude check. To add: per-discipline scan | Adv | partial | January |
+| E43 First hour after reset lost | To add: a 13:05 Monday reading | Adv | none | 28 Dec |
+| E44 Yardstick dried | To add: his words as advisor rows again, or this task reads the register | Adv | none | 28 Dec |
+| E45 Key readable by builder code | Keyless oracle runs (build). To add: the lane's workers checked | Bld | partial | 28 Dec |
+| E46 Vision not in canon | His Q4 | His | his | 28 Dec |

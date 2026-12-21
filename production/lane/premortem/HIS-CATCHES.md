@@ -195,3 +195,44 @@ With lenses 1 to 24, run before he spoke, the passes would have asked about 13 o
 30. Every meter and limit that can stop the work (weekly allowance, the Fable meter, session windows, credits and their expiry, disk): is each read and planned against?
 
 The deeper miss is unchanged from 7 Dec: the passes find the type a week late, and the guard is still not set. Of the 11 partly-first catches, 9 sat on last week's list without a working guard.
+
+## Since the last run (14 Dec 14:35 to 21 Dec 14:15)
+
+Source changed: no advisor row has been written since 8 Dec 09:35, so the his_answer fields hold nothing for this week. His words were taken from the advisor register (production/lane/advisor/ADVISOR-COMMITMENTS.md, 14 to 20 Dec). His picks among offered options and his plain asks (hourly times, the 90% message, the five-month review) are not counted. Types added 21 Dec: T30 a special case where a general law belongs; T31 a fix proven on the instance he saw, not on the class; T32 sent but never received.
+
+| Date | His words or gist | Type | Found first by a session? |
+|---|---|---|---|
+| 14 Dec 19:49 | "why in the morning" (J27 put off without reason); the build idle 18:48 to 19:44 | T10, T28 | Partly: last week's ways 13 and 41 (nobody watching) |
+| 14 Dec 22:08 | C5b's cars "look like shit"; the driving study's own car far better | T12, T2 | Partly: ways 3 and 15 |
+| 15 Dec 09:38 | "You are not even giving flash a fair shot" (Flash without Saltline's source against Fable with it) | T2 | Partly: lens 25 and way 43, no guard set |
+| 15 Dec 10:13 | DeepSeek Flash 1214 released the day before; no session had noticed it (same API name, so the build was on it already) | T12 | Partly: way 15 (field scan, not set) |
+| 15 Dec 15:29 | step back: one look job instead of C5b's rework, C6 and C7 | T22, T16 | Partly: way 10 (his question 2) |
+| 15 Dec 21:14 | "What about the cars?" (his verdict of 22:08 not carried into any step) | T14 | No |
+| 16 Dec 08:33 | the lost night, a refused page read put back into unattended work: "this can not ever happen again" | T21, T28 | Partly: ways 13 and 44 |
+| 16 Dec 08:59 | anti-Flash bias suspected | T2 | Partly: way 43 |
+| 16 Dec 10:42 | "why should I trust this?": tracker behind; three updates written between tool calls never reached him | T32, T9 | Partly: ways 38 and 40 (not the delivery) |
+| 16 Dec 11:22 | "why is flash different from fables run? can't we run them the same way" | T2 | No |
+| 16 Dec 11:31 | "I highly doubt flash will take 11h" | T17, T27 | Partly: way 5 |
+| 16 Dec 12:08 | "Thats not what wr agreed re flash, no decidion today": the 9 Dec reminder's old rule text followed | T14 | Yes: way 19 of 14 Dec named it; its guard (rewrite the reminder) was never set |
+| 16 Dec 13:48 | plan around DeepSeek's peak hours (double price) | T4 | No |
+| 16 Dec 15:39 | "I thought we had fixed this" (the 120-minute stop idled the build twice after the two-role fix) | T31 | No |
+| 16 Dec 20:35 | tracker current? (wrong readings, wrong builders shown) | T9 | Partly: way 40 |
+| 16 Dec 22:34 | "I was hoping for a lot more progress w cheap flash and less claude" (Flash 0 of 4 build tries) | T1, T27 | Partly: ways 5 and 22 |
+| 17 Dec 08:07 | anything to play? (no play link at all) | T32, T20 | Partly: way 8 |
+| 17 Dec 08:32 | five faults in five minutes of play on green steps; his ruling: no more play until an AI tester rates a lab good | T20, T1 | Partly: way 8 named the bot a week earlier; it was built only after his play |
+| 17 Dec 10:42 | police as a special case (his pick of the general rule); why did about 2,000 design questions miss it | T30 | No |
+| 17 Dec 15:12 | feel to be measured against reference bands, not judged | T20 | Partly: way 8 |
+| 19 Dec 07:39 | builders on the plan's API credit should have run all along (his decisions of 11 and 12 Dec) | T14, T4 | Partly: way 21 (credit expires unused) |
+
+Score since the last run: 21 catches; sessions first on 1, partly on 15, he alone on 5. Of the 15 partly-first, 13 sat on last week's list with no working guard.
+
+## Would this week's three passes have found them? (the method tested, 21 Dec)
+
+With lenses 1 to 30, run before he spoke, the passes would have asked about 16 of the 21 (lenses 2, 3, 6, 13, 17, 25, 27, 28 and 30). They would have missed: police as a special case (nothing asked whether a rule is a special case of a general law); "I thought we had fixed this" (nothing asked whether a fix was proven on the whole class); the updates that never arrived (lens 3 asks what he sees, not whether it reached him); the peak price (lens 30 lists meters, not prices by hour); and Flash run differently from Fable (lens 25 asks for the same inputs, not the same way of running). The main miss is unchanged for the fourth week: the type is found, the guard is not set, and he finds the instance. Lenses added 21 Dec, used in this week's passes:
+
+31. Is each rule a special case where a general law of the world belongs, and does any check ask that?
+32. When something is called fixed, is the whole class shown fixed on a fresh case, or only the instance he saw?
+33. Did it reach him: is every message, update, play link and page he is meant to have proven delivered and correct, not just written?
+34. Can he play it now, and has an AI tester played it hard, the way he would, before he does?
+35. Is the price of each resource known by hour, version and plan, and is work placed where it costs least?
+36. What part of the game has not moved in four weeks, and does anything say when it will?
