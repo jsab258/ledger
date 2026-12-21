@@ -28,7 +28,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 URL = "https://api.anthropic.com/v1/messages"
-MODEL = os.environ.get("BLIND_JUDGE_MODEL", "claude-opus-5-5")  # the verifier's own model, the same bar
+MODEL = os.environ.get("BLIND_JUDGE_MODEL", "claude-opus-5-6")  # the verifier's own model, the same bar
 WIDTH = 1280
 NAMES = re.compile(r"\b(flash|deepseek|fable|opus|sonnet|haiku|claude|gpt|gemini|kimi|qwen|builder model|built by)\b", re.I)
 

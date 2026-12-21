@@ -1,0 +1,526 @@
+{
+ "n": 19,
+ "run": "hb-20261221-2043-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-21T21:04+01:00",
+ "head": "stage-1-build d1c6592cb (B4 attempt 1 red); game built from the same code (build d3e10c0d4e6c, the same build review 18 played: no game code changed since) with the ready-made start",
+ "at_builder_minutes": 4706.3,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3",
+  "B2f",
+  "B3f",
+  "B3b"
+ ],
+ "independence": "Fresh: this session's first role; no builder notes read (no HANDOFF.json, build/PROGRESS.md, build/DECISIONS.md, nor the PC hand-offs). Judged by this reviewer. The five code pieces drawn by seed from the src files no earlier review named.",
+ "played_note": "Three green parts by seed 20261240 (the run's date plus the review's number; Python random.Random(seed).sample of three from the same eleven parts as review 18, then a route from H N P S R and a seed from 1990 and 20261207 for each): B2's cab by N on 20261207, C5b's street by S on 1990, B3f's mended labs by S on 1990 (played as the Chase drill, the mended chase car's drill). The cab's N was refused by the harness (the yard's clock stands still: minute 936 to 936 in 12,000 steps of the wait key; not a second route, not against the game, a lab has no hour); its route drawn again from P S R by random.Random(seed+2): R, mark 170 by pickMark(seed, 150, 450), replay 120. The walk's S mark 1936 by pickMark(seed, 1300, 2000) as A4's oracle; the Chase's S mark 79 by pickMark(seed, 30, 280). One browser at a time; the oracles' own libraries, the frozen drivers and harness/keyframes.mjs from the reviewer's copy, driven by a script outside the repository.",
+ "played": [
+  {
+   "set": "cab-R-20261207",
+   "part": "B2's cab in the Driving yard",
+   "seed": 20261207,
+   "route": "R",
+   "how": "Labs, Driving yard by keys (the frozen cab driver's start), then the B2 oracle's recorded input for 600 steps through harness route R: saved at 170, restored at 290",
+   "result": "input played whole; the cab ends at (20.1, 75.8), faults 0; control his; no page error",
+   "applied": {
+    "route": "R",
+    "mark": 170,
+    "replay": 120,
+    "complete": true
+   },
+   "refused_first": "route N: the yard's clock does not run under the wait key"
+  },
+  {
+   "set": "street-S-1990",
+   "part": "C5b's street along S01's walk",
+   "seed": 1990,
+   "route": "S",
+   "how": "New game by Enter, the frozen S01 walk driver through harness route S: saved and restored at step 1936",
+   "result": "walked from the landing to Mickey's door in 8,240 steps, game minute 1003 (16:43); E Go into Mickey's offered; no page error",
+   "applied": {
+    "route": "S",
+    "mark": 1936,
+    "complete": true
+   }
+  },
+  {
+   "set": "chase-S-1990",
+   "part": "B3f's mended labs: the Chase drill",
+   "seed": 1990,
+   "route": "S",
+   "how": "Labs, Driving yard, Chase by the frozen chase driver, its drive through harness route S: saved and restored at step 79",
+   "result": "Chase complete in 274 steps; no page error",
+   "applied": {
+    "route": "S",
+    "mark": 79,
+    "complete": true
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-19 (outside git, in the reviewer's copy); one picture kept, build/diag/review-19-labs-stale.jpg",
+ "keyframes": [
+  {
+   "set": "cab-R-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet terrace and Mickey's Cars' front"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons, the closing lines and the read-aloud box whole and inside the page"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "a readable street, but the wrong place (see action)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard header and F Get out whole and legible, the key named for keys"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Frank is in the cab and the yard's header is up, but the picture is still the title's backdrop street at eye level (Mickey's Cars' fascia, the wet road); neither the cab nor the yard is drawn: review 9's open finding against C5b, seen on the Labs path"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the white cab from behind on the yard's grey tarmac, the far sheds and terrace readable; under throttle"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels and exhaust on the tarmac, a soft shadow under it; Frank seated, not drawn standing"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard header and, at rest, F Get out whole; the prompt sits over the cab's bumper but every word reads"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "what the recorded input asks at that step, after the reload at 290 back to 170"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab turning on the lock, its shadow under it; the input's turn"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels and exhaust on the tarmac, a soft shadow under it; Frank seated, not drawn standing"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard header and, at rest, F Get out whole; the prompt sits over the cab's bumper but every word reads"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "what the recorded input asks at that step, after the reload at 290 back to 170"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab braked to rest after the reload, F Get out offered at rest"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels and exhaust on the tarmac, a soft shadow under it; Frank seated, not drawn standing"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard header and, at rest, F Get out whole; the prompt sits over the cab's bumper but every word reads"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "what the recorded input asks at that step, after the reload at 290 back to 170"
+    }
+   }
+  },
+  {
+   "set": "cab-R-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab at the end of the input, the yard's far edge and sheds behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels and exhaust on the tarmac, a soft shadow under it; Frank seated, not drawn standing"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard header and, at rest, F Get out whole; the prompt sits over the cab's bumper but every word reads"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "what the recorded input asks at that step, after the reload at 290 back to 170"
+    }
+   }
+  },
+  {
+   "set": "street-S-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet terrace and Mickey's Cars' front"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons, the closing lines and the read-aloud box whole and inside the page"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "street-S-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay landing, the boards, the rail, the moored boat, the far terrace and the cranes in the grey"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the boards or the road, in stride, his shadow faint in the overcast; the harness read lists no person in frames 3 and 5 though Frank is drawn (noted, not judged against the game)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no prompt but at the door; the door prompt whole, E named for keys"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank walking the boards towards Quay Street, after the save and restore at step 1936"
+    }
+   }
+  },
+  {
+   "set": "street-S-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay with the rail, the fish boxes, the terrace and the water; review 10's blue board at the left edge, not over Frank here"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the boards or the road, in stride, his shadow faint in the overcast; the harness read lists no person in frames 3 and 5 though Frank is drawn (noted, not judged against the game)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no prompt but at the door; the door prompt whole, E named for keys"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank at the rail turning along the quay, the walk under way"
+    }
+   }
+  },
+  {
+   "set": "street-S-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cobbled quay edge and the wet road, the lamp posts and the bins; the water at the right a flat pale sheet (review 14's open finding, seen again)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the boards or the road, in stride, his shadow faint in the overcast; the harness read lists no person in frames 3 and 5 though Frank is drawn (noted, not judged against the game)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no prompt but at the door; the door prompt whole, E named for keys"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank walking up Quay Street's road"
+    }
+   }
+  },
+  {
+   "set": "street-S-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Quay Street's wet road between the terrace and the quay, the far mill and cranes"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the boards or the road, in stride, his shadow faint in the overcast; the harness read lists no person in frames 3 and 5 though Frank is drawn (noted, not judged against the game)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no prompt but at the door; the door prompt whole, E named for keys"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank walking on towards the office"
+    }
+   }
+  },
+  {
+   "set": "street-S-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's cab office and Laverack's side by side, the taxi bay marked on the road"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank's feet on the boards or the road, in stride, his shadow faint in the overcast; the harness read lists no person in frames 3 and 5 though Frank is drawn (noted, not judged against the game)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no prompt but at the door; the door prompt whole, E named for keys"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank at Mickey's door, E Go into Mickey's offered as the walk's end asks"
+    }
+   }
+  },
+  {
+   "set": "chase-S-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the wet terrace and Mickey's Cars' front"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons, the closing lines and the read-aloud box whole and inside the page"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "chase-S-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "a readable street, but the wrong place (see action)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no person drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the Chase header (hold W, Reset F4) and F Get out whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Frank is in the cab and the yard's header is up, but the picture is still the title's backdrop street at eye level (Mickey's Cars' fascia, the wet road); neither the cab nor the yard is drawn: review 9's open finding against C5b, seen on the Labs path"
+    }
+   }
+  },
+  {
+   "set": "chase-S-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab pulling away on the yard's tarmac, sheds beyond"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels on the tarmac with its shadow; Frank seated"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the header 'Drive off with the police car behind you' whole and centred; no clipped words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill's stage as the header says; the chasing car behind the camera, not in view, as a chase from behind is"
+    }
+   }
+  },
+  {
+   "set": "chase-S-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab under way, its shadow beneath"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels on the tarmac with its shadow; Frank seated"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the header 'Drive off, after the save and restore at step 79' whole and centred; no clipped words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill's stage as the header says; the chasing car behind the camera, not in view, as a chase from behind is"
+    }
+   }
+  },
+  {
+   "set": "chase-S-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab ahead, the yard's edge and terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels on the tarmac with its shadow; Frank seated"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the header 'Keep ahead' whole and centred; no clipped words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill's stage as the header says; the chasing car behind the camera, not in view, as a chase from behind is"
+    }
+   }
+  },
+  {
+   "set": "chase-S-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab further off, keeping ahead"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels on the tarmac with its shadow; Frank seated"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the header 'Keep ahead' whole and centred; no clipped words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill's stage as the header says; the chasing car behind the camera, not in view, as a chase from behind is"
+    }
+   }
+  },
+  {
+   "set": "chase-S-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab at the drill's end in the yard"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the cab's wheels on the tarmac with its shadow; Frank seated"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the header 'Chase: complete' whole and centred; no clipped words"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the drill's stage as the header says; the chasing car behind the camera, not in view, as a chase from behind is"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/game/pieces/rivals.js",
+   "step": "A2 (A3 moved its numbers)",
+   "call": "real",
+   "why": "a pure rule piece: sightings only from the rival's own eyes, one rung at a time on fresh sightings and never under a truce, each rung shown or said, three answers to a pressure none ending the game, the Fixer's three sales and the sit-down's standing; every number from the tune or data"
+  },
+  {
+   "file": "src/game/count.js",
+   "step": "A1 (A3 its numbers)",
+   "call": "real",
+   "why": "the count with Sheila: the tin and the fare book moved by one flow with its deed, the cap from washRoom(), an over-wash said by Sheila and costing her regard, once a day in her hours; offered only in the office beside her"
+  },
+  {
+   "file": "src/routines.js",
+   "step": "A1",
+   "call": "real",
+   "why": "people's routines, trips by the path graph, the crowd coming and going by hour; every draw through util's R.f, which main.js sets to the run's seeded stream, so the walkers are the seed's"
+  },
+  {
+   "file": "src/talk.js",
+   "step": "A1 (A5, B3b)",
+   "call": "real",
+   "why": "free talk: a local intent read, the reply decided from what the person's memories hold (regard, fear, a bought man names his source), the model's line screened by the content rules and a banned-word filter, a written fallback when the model is slow or absent"
+  },
+  {
+   "file": "src/game/cast/fightx.js",
+   "step": "A1",
+   "call": "real",
+   "why": "an empty slot of the cast registry (CAST_ADD = []), read by cast_all.js; the fight people come with B4 to B8c, none green, so empty is honest, not faked; noted so a later review reads it again once B4 is green"
+  }
+ ],
+ "findings": [],
+ "carried": "Review 9's open finding against C5b (the picture not redrawn when control comes) seen again on a second path: entering the Driving yard from Labs, in the cab set (frame 2) and the Chase set (frame 2), the yard's header and F Get out are up over the title's backdrop street; the cab and the yard come only once the drive moves. Not counted twice; its mend should cover the Labs path as well as New game. Review 14's open finding (the water a flat pale sheet in the grey day) seen again in the street set, frame 4. The harness's screen() listed no person in street frames 3 and 5 though Frank is drawn walking; noted for the verifier, not judged against the game.",
+ "note": "No new finding. No game code changed since review 18 (both played build d3e10c0d4e6c); B4 is red and not played."
+}

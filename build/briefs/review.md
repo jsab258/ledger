@@ -1,6 +1,6 @@
 # Role brief: review
 
-For the heartbeat session (Claude Opus 5.5) whose word is review: the two-hourly reviewer, fresh each time. It does the work itself and starts no subagent. Drawn from STAGE-1-PROMPT headings 0 and 7 and BUILD-METHOD 4.5; where they say more, they win. The heartbeat prompt has claimed the lease and taken the trusted tools into /home/claude/trusted. RUN is the lease's run id.
+For the heartbeat session (Claude Opus 5.6) whose word is review: the two-hourly reviewer, fresh each time. It does the work itself and starts no subagent. Drawn from STAGE-1-PROMPT headings 0 and 7 and BUILD-METHOD 4.5; where they say more, they win. The heartbeat prompt has claimed the lease and taken the trusted tools into /home/claude/trusted. RUN is the lease's run id.
 
 Read first: STATE.json (the steps green so far, the reviews so far, the in-hand entry); STAGE-1-PROMPT heading 7 and the rubric; the stories and labs proved so far (their block lines and story prose) and the build. Never the builder's notes: no HANDOFF.json, build/PROGRESS.md or build/DECISIONS.md.
 

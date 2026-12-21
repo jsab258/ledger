@@ -1142,11 +1142,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "building",
-   "attempts": 1,
-   "slices": 4,
-   "slices_left": 0,
-   "builder_minutes": 225.3,
+   "status": "ready",
+   "attempts": 2,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 292.3,
    "need": 12,
    "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -1166,7 +1166,7 @@
     }
    ],
    "attempt_builder": {
-    "attempt": 1,
+    "attempt": 2,
     "builder": "opus",
     "why": "trial: Opus for every attempt, no rescue (4.8)"
    },
@@ -1176,6 +1176,36 @@
     "at": "2026-12-21T16:08+01:00",
     "note": "the builder's flag (build/HANDOFF.json on stage-1-wip/B4): on the choke run the oracle's step-by-step listening stops within 0.1 s of the knock-out (run.mjs line 72) while judgeSound keeps only events from more than 0.5 s before that stop (b4lib.mjs line 439), so starts plus falls is 0 whatever the game does; for the verifier to rule",
     "ruling": "amended: O6's choke run now reads the release and the second after it step by step, so the knock-out's fall is judged (test/oracles/B4/README.md audit line of 21 Dec, hb-20261221-1610-verify); B-246 upheld"
+   },
+   "last_failure": {
+    "attempt": 1,
+    "at": "2026-12-21T20:10+01:00",
+    "by": "hb-20261221-1949-verify",
+    "check": "3 second route (route R, O5)",
+    "commit": "35aa9a670",
+    "what": "build e9c8be78b093 (stage-1-wip/B4 fedbba6da merged with stage-1-build a1d05af65): check 1 clean; check 2 seed 1990 O1 to O5 pass, O6 one whoosh of 15 unheard in the one on one (under load, not re-run); check 3 route R seed 1990: the ladder stops at set on after the reload, no strike (twice). Failure note and picture on stage-1-wip/B4."
+   }
+  },
+  {
+   "id": "B4f",
+   "title": "The labs mended from his own play",
+   "share": 0,
+   "planned_hours": [
+    1.0,
+    1.8
+   ],
+   "mark": "first, Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "need": 0,
+   "builder": "opus, trial",
+   "added": {
+    "at": "2026-12-21T22:30:00+01:00",
+    "by": "advisor",
+    "why": "his play of the Driving yard on 21 Dec 22:04 (ten faults in five minutes) and his pick A of 22:16: after the fight core, the sprint, the box and walking through things are fixed before any new lab; the faults two judges saw in the trial of 21 Dec go with them. The car itself is rebuilt by his driving run on his PC and comes in as its own step"
    }
   },
   {
@@ -6399,6 +6429,72 @@
    "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261221-1743-build and this one), from token_split.py --self",
    "session_ms": "not reported",
    "note": "B4 attempt 1 slice 4, the attempt's last (preflight OK). Paused. B-252: the ring's man was drawn in the old prototype town, 3,000 m off, so never on screen; now drawn in the map's frame (src/render/sync.js), seen 2.2 m ahead. On build e9c8be78b093: seed 1990 O1 to O6 pass; seed 20261207 by route P O1 to O6 pass; route R fails O5 on seed 1990 (the ladder reaches set on but no strike after the reload; the builder suspects src/fight.js's state F is not saved with the world). Read-only guard, hand-off check and commit guard clean. Tracker updated (u-202612211948). Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1949-verify",
+   "role": "verify",
+   "step": "B4",
+   "start": "2026-12-21T19:49+01:00",
+   "end": "2026-12-21T20:12+01:00",
+   "minutes": 23,
+   "status": "red",
+   "result": "attempt 1 failed at check 3 (route R, O5)",
+   "session_tokens": {
+    "fresh_input": 154,
+    "cache_read": 8849588,
+    "cache_write": 128887,
+    "output": 34850
+   },
+   "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Checked B4 after its four slices. Ready-made start in hand; build e9c8be78b093 made from stage-1-wip/B4 merged with stage-1-build. Check 1 clean. Check 2 seed 1990: O1 to O5 pass; O6 failed once (1 of 15 blow starts with no whoosh in the one on one) while two other oracle processes ran beside it, not re-run. Check 3 by --route pick: route R on seed 1990 fails O5 (stare, square up, threat, shove, set on, no strike after the reload), reproduced twice; the attempt fails there. No pictures judged (a machine fail), so the blind judge was not called; the failure picture is a record only. Not fresh to B4: this session's earlier roles wrote slices 3 and 4's briefs and ran their builder. Tracker updated (u-202612212010). Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-2043-review",
+   "role": "review",
+   "step": "review-19",
+   "start": "2026-12-21T20:43+01:00",
+   "end": "2026-12-21T21:06+01:00",
+   "minutes": 23,
+   "status": "done",
+   "model": "Claude Opus 5.5",
+   "did": "review 19: three green parts played off their routes (cab R, street S, Chase S), 19 keyframes judged, five code pieces real; no new finding",
+   "session_tokens": {
+    "fresh_input": 117,
+    "cache_read": 6926867,
+    "cache_write": 135346,
+    "output": 23912
+   },
+   "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261221-2248-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T22:48+01:00",
+   "end": "2026-12-21T23:59+01:00",
+   "minutes": 71,
+   "status": "ready",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.6 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-21T22:13+01:00",
+   "checkpoint": "0b779968b",
+   "builder_tokens": 473447,
+   "builder_ms": 4020180,
+   "builder_tokens_split": {
+    "fresh_input": 111,
+    "cache_read": 18568686,
+    "cache_write": 2039005,
+    "output": 143349
+   },
+   "session_tokens": {
+    "fresh_input": 43,
+    "cache_read": 2152096,
+    "cache_write": 106221,
+    "output": 15858
+   },
+   "session_ms": "not reported",
+   "note": "B4 attempt 2 slice 1 (preflight OK, its oracles not run there for want of a built game). The builder reports ready to verify on build a1c09327db15; this session ran no oracle itself. B-253: the fight was in no save and held people by reference, so after a load blows landed on a man no longer in the world; it is now saved (save version 6, converter, migration test). B-254, B-255: a fight sound's noise ran out 1 to 3 s after it began, so a held page lost the whoosh; it now goes round until the sound's stop. Builder's runs: seed 1990 by keys O1 to O6 pass and seed 20261207 --route pick (P) O1 to O6 pass, the two side by side; route R O5 passes on both seeds; seed 20261207 by keys O2 to O5 pass; O6's one on one alone (the builder's probe, seed 1990) nothing unheard. Not run: seed 20261207 by keys O1 and O6; seed 1990 --route pick other than O5; the takedowns' sounds alone. For the verifier: A6-O1 and A6-O5 read the save's version as the literal 5 and by the builder's reading will now fail (B-253 flags both for amendment); a6_saves_check.mjs fails 1 of 19 (dots against commas in a slot's line), by the builder's account not from this slice. The builder says a history search of its own probably fetched old file contents from this repository's remote; no branch or file changed. Read-only guard: only the verifier's own build/diag/B4-a1-route-R-ladder.jpg (d8c689188, before this slice), not touched by the builder, so not restored; hand-off check and commit guard clean. The Agent tool ran the builder in the background, so the session waited on its hand-off and return. Model: Claude Opus 5.6; builder Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -6834,6 +6930,17 @@
    "findings": [],
    "note": "no new finding; review 10's open finding against A4 (the blue board hiding Frank on The Quay) seen again, not counted twice",
    "record": "build/REVIEWS/review-18.json"
+  },
+  {
+   "n": 19,
+   "at": "2026-12-21T21:04+01:00",
+   "by": "hb-20261221-2043-review",
+   "at_builder_minutes": 4706.3,
+   "played": "B2's cab by its recorded input with a reload inside it (route R, seed 20261207; N refused, the yard's clock stands still), C5b's street along S01's walk with a save and restore (S, 1990), B3f's mended Chase drill with a save and restore (S, 1990); 19 keyframes judged",
+   "code": "src/game/pieces/rivals.js, src/game/count.js, src/routines.js, src/talk.js, src/game/cast/fightx.js (an empty slot until the fight steps) real",
+   "findings": [],
+   "note": "no new finding; review 9's open finding against C5b (the picture not redrawn when control comes) seen again on the Labs path (the Driving yard and the Chase drill open on the title's street), not counted twice, its mend should cover that path; review 14's (the pale water) seen again; no game code changed since review 18",
+   "record": "build/REVIEWS/review-19.json"
   }
  ],
  "failure_events": [
@@ -7339,7 +7446,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-21T18:14+01:00",
+   "at": "2026-12-21T22:13+01:00",
    "percent": 19
   }
  },
@@ -7653,6 +7760,12 @@
    "by": "his yes",
    "at": "2026-12-18T06:45:00+01:00",
    "why": "His A at 06:45 to the advisor's question of 02:5x: B2f's attempt 2 may run (236 Claude builder minutes used against a planned top of 1.3 h; one oracle left, O11 on the walking lab, seed 1990, Frank 0.50 m under the yard ground behind 6 Quay Street). The cap is the minutes used plus four slices."
+  },
+  "B4": {
+   "minutes": 470,
+   "by": "his yes",
+   "at": "2026-12-21T22:16:00+01:00",
+   "why": "His A at 22:16 to the advisor's question of 22:10 (\"let it finish, with at most four more builder sessions. Then the sprint, box and walking-through-things faults are fixed before any new lab\"): B4's attempt 2 may run (225 Claude builder minutes used against a planned top of 1.8 h; one fault left: after a save and reload route R's ladder stops at set on and the other man never strikes, seed 1990). The cap is the minutes used plus four slices."
   }
  },
  "week_ceiling": {
