@@ -82,7 +82,7 @@ async function main() {
   if (!['drive', 'walk', 'b3'].includes(lab)) throw new Error('--lab is drive, walk or b3');
   const out = resolve(arg('--out', `playtest-${lab}`));
   mkdirSync(out, { recursive: true });
-  for (const d of ['pictures', 'replays', 'keyframes', 'logs']) mkdirSync(join(out, d), { recursive: true });
+  for (const d of ['pictures', 'replays', 'recordings', 'keyframes', 'logs']) mkdirSync(join(out, d), { recursive: true });
   const seed = Number(arg('--seed', '1990'));
   const modelOn = !flag('--no-model');
   const stub = flag('--stub-model');
@@ -187,6 +187,8 @@ async function main() {
       keyframes.push(...s.keyframes);
       if (s.feel && s.feel.recs) { mkdirSync(join(out, 'feel'), { recursive: true }); for (const [k, fr] of Object.entries(s.feel.recs)) writeFileSync(join(out, 'feel', `${sc.name}-${k.replace(/[^a-z0-9]+/gi, '-')}.jsonl`), fr.map((f) => JSON.stringify(f)).join('\n') + '\n'); delete s.feel.recs; }
       if (s.feel) { run.feel.rows.push(...s.feel.rows.map((r) => Object.assign(r, { script: sc.name }))); run.feel.notes.push(...s.feel.notes); run.feel.drills.push(...s.feel.drills); }
+      // the whole script as a recording, so film.mjs can film any stretch of it for a judge
+      writeFileSync(join(out, 'recordings', `${sc.name}.json`), JSON.stringify(s.recording()));
       if (s.hisplay) run.hisplay = (run.hisplay || []).concat(s.hisplay);
       if (s.engine) run.engine = s.engine;
       await s.close();
