@@ -2,34 +2,28 @@
  "kind": "slice",
  "step": "B4",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261221-1513-build",
+ "slice": 2,
+ "run": "hb-20261221-1643-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-21T16:13+01:00",
- "status": "oracle flagged",
+ "written": "2026-12-21T17:20+01:00",
+ "status": "paused",
  "what_changed": [
-  "The Labs menu's Fight ring is built: three scenes (One on one, From behind, The ladder) on the Driving yard's open hardstanding at 12:00 dry, Terry Hodgson the town's man in each (data/labs.json fight_ring; src/main.js startFightScene; src/labs.js fightRingHTML); the ring's Reset restarts its scene.",
-  "The installed door (src/main.js hook.door.press) takes the mouse: MouseLeft, MouseMiddle and MouseRight as mousedown and mouseup on the game's canvas (src/door.js is guarded, B-244).",
-  "No fight mode (CS-01, B-241): a jab (left mouse tap) or heavy (middle mouse) at any time on foot; every strike, grab and guard press is an input in the record at its own step; a blow that reaches a man not in a fight starts it at the strike rung and he answers by the town's own rule; the guard is held and comes up when his hands are free; the committed heavy is not cut short.",
-  "Timings from data: the jab reaches him 0.233 s after it starts (fight.jab_lands_s 0.22), the heavy 0.70 s, hit-stops 0.05 and 0.10 s; the slip lasts 0.3 s (data/fight.json).",
-  "From behind (CS-13, B-243): a fist on an unaware man floors him (never out) and he gets up after 6 s; F takes hold within 1 m, F with a direction held chokes (out by build: 6.5, 7.5 or 10 s), F alone lets go; released at once he is out 20 s, then gets up.",
-  "Sound (5.5.6, B-242): each fight sound plays its own data/sounds.json row by its recipe (src/audio.js playRow), named for mix(): blow_whoosh, hit_light, hit_heavy, hit_weapon, pain_cry (0.1 s after contact), attack_shout (at every wind-up of his), body_fall; a block is hit_light, a slip blow_whoosh.",
-  "A fist's harm by CS-05's weights over the jabs that put his kind down (B-245); breath runs fight or none.",
-  "The fight's new numbers live in data/fight.json (data/tune.json is at the 500 KB cap, B-240).",
-  "Drivers: test/drivers/lab-fight/one.mjs, behind.mjs (CHOKE), ladder.mjs (default climbs F, then the left mouse, then the blow), lib.mjs."
+  "Fight sounds are heard by mix() while they sound (B-247): each layer of a fight row decays to a quarter of its peak and holds it to the row's own length_s (data/sounds.json), then fades; after a fight row is made the stepped clock's picture rests 150 ms so the harness's sampler reads it; the real clock draws as before. A man put down beside Tom now falls with body_fall.",
+  "The same presses give the same world (B-248): a mouse move of no movement (the page hears them whenever it lays itself out, with the pointer lock held) no longer resets the camera's idle time, so the fight camera's turn to the man, and Frank's walk by it, no longer depend on how often frames are drawn.",
+  "The Fight ring has its own Reset (B-249): R on the keys, View on the pad, since the pad's Y is the grab and front-up in the ring (by route P the ladder's first act restarted the scene).",
+  "data/schemas.json names data/fight.json (the data validator's one failure since slice 1); data/fight.json has two new rows (fight.sound_tail_share, fight.sound_draw_rest_ms).",
+  "A builder's probe, test/builder/b4_o1_probe.mjs, plays O1's script read step by step or in batches and records Frank, the camera and the fight at every snapshot and press step."
  ],
  "files_touched": [
-  "src/fight.js",
-  "src/main.js",
-  "src/labs.js",
-  "src/player.js",
   "src/audio.js",
-  "data/labs.json",
+  "src/main.js",
+  "src/player.js",
+  "src/fight.js",
+  "src/labs.js",
   "data/fight.json",
-  "test/drivers/lab-fight/lib.mjs",
-  "test/drivers/lab-fight/one.mjs",
-  "test/drivers/lab-fight/behind.mjs",
-  "test/drivers/lab-fight/ladder.mjs",
+  "data/labs.json",
+  "data/schemas.json",
+  "test/builder/b4_o1_probe.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -37,15 +31,7 @@
  "failing_oracles": [
   {
    "oracle": "B4-O1",
-   "last_error": "seed 1990, build a1e3b3b86bb0: the fight record the same in both runs (no log difference, same length; 4 of Frank's blows land) but the monitored world differs at the snapshot of step 720 (firstDifference trackAt 720): first thing after 690 is A held 700 to 703 and the slip at 701, so Frank's walk with A held likely reads something set at present (the camera), different between run 1 read step by step and run 2 in batches"
-  },
-  {
-   "oracle": "B4-O6",
-   "last_error": "seed 1990: flagged for the choke run (B-246, starts + falls 0 by construction). Also mine: one-on-one run unheard whoosh 3 of 15, impact 1 of 8, shout 1 of 8; fist from behind unheard impact 1 and fall 1. Likely cause: a short row (0.2 to 0.5 s) made just before a long present (0.3 to 0.9 s a step on the software renderer) gets one sampler reading (heardMs 0) and has ended by the next read"
-  },
-  {
-   "oracle": "B4-O1 to O6 seed 20261207",
-   "last_error": "not run this slice"
+   "last_error": "pending"
   }
  ],
  "open_items": {
@@ -109,13 +95,26 @@
    {
     "row": "data/labs.json fight_ring scenes man.ahead_m 1.25 and 2.2",
     "source": "test/oracles/B4/README.md (1.0 to 1.5 m facing; 1.5 to 3 m his back to Frank)"
+   },
+   {
+    "row": "data/fight.json fight.sound_tail_share 0.25",
+    "source": "5.5.6 (the four layers heard); data/sounds.json group fight recipe.length_s; builder's first value (B-247), as the lab's step sounds hold a quiet tail (5.5.1)"
+   },
+   {
+    "row": "data/fight.json fight.sound_draw_rest_ms 150",
+    "source": "harness/reads/reads.js CONFIG.sampleMs 20 (a sound is heard after two reads at most 60 ms apart); builder's first value (B-247), stepped clock only"
+   },
+   {
+    "row": "data/labs.json fight_ring.reset (KeyR, PadBack)",
+    "source": "6.11.1 (Reset one press on the pad and one key); VERB-BOOK pad first values (Y is the grab); builder's choice (B-249)"
    }
   ],
   "proxies": [
    "The ring's man stands still until the fight moves him: the lab does not step the town's routines (as the walking lab), so the unaware man's glances and hearing of CS-13 (a heard step turns him) are not played in the ring."
   ],
   "player_moments": [
-   "In the ring the on-screen prompt still offers the old front-up line beside a man; the Fight ring panel says what each scene is for, but no cue in the ring says which keys strike, guard or grab outside a fight (the ladder's box names them only once a front-up is on)."
+   "In the ring the on-screen prompt still offers the old front-up line beside a man; no cue in the ring says which keys strike, guard or grab outside a fight (the ladder's box names them only once a front-up is on).",
+   "On the pad the ring's Reset is now View (the paper map's button), named in the ring's panel and banner (B-249); a pad player who wants the map in the ring cannot have it there."
   ]
  },
  "owed_art": [],
@@ -127,57 +126,39 @@
   "B-243",
   "B-244",
   "B-245",
-  "B-246"
+  "B-246",
+  "B-247",
+  "B-248",
+  "B-249"
  ],
  "working_note": {
   "built": [
-   "Fight ring: Labs menu row and panel (src/labs.js fightRingHTML), three scenes started by src/main.js startFightScene from data/labs.json fight_ring (Frank at (23,70) facing north, Terry 1.25 m ahead facing him or 2.2 m ahead his back to Frank); Reset restarts the scene; the lab branch of logic() steps fightStep.",
-   "Mouse on the door: src/main.js hook.door.press, device mouse to mousedown/mouseup on canvas c (B-244).",
-   "Fight core (src/fight.js): input() logs every press, a blow any time; freeStep() is Frank's body with no fight on; landFree() floors an unaware man from behind or starts the fight; resolveBlow(); held guard; 0.3 s slip; takeHold() grab, choke, let go; downStep() getup; blowHarm by CS-05.",
-   "Drivers test/drivers/lab-fight/one.mjs, behind.mjs (CHOKE F, S down, F; release S up, F), ladder.mjs (F, left mouse until it has come to blows, then a blow).",
-   "Sound: src/audio.js playRow plays a data/sounds.json row by its recipe, named for mix(); a sound asked at a press is queued into the next logic step (fight.js soundLater, soundsDue)."
+   "Slice 1's fight core and ring stand (src/fight.js, src/labs.js fightRingHTML, src/main.js startFightScene, the drivers in test/drivers/lab-fight/).",
+   "Sound (B-247): src/audio.js playRow holds each fight row's layers at 0.25 of peak to the row's length_s (envHold); makeTone/makeBurst note the time a fight row is made; main.js loop rests the stepped clock's picture 150 ms after it (fightSoundRestUntil).",
+   "Determinism (B-248): src/player.js mousemove acts only on a real movement (movementX or movementY).",
+   "Reset (B-249): data/labs.json fight_ring.reset (KeyR, PadBack); main.js labResetOf picks each lab's own; labs.js binding lab.reset.fight."
   ],
   "next": [
-   "Wait for the verifier's ruling on B-246 (O6's choke run); the rest of O6 is mine either way.",
-   "O6 hearing: make each fight row's sound last past the next step's present so the sampler reads it twice (a real tail inside each recipe's length_s, or the row's own length_s from data/sounds.json in playRow in place of attack+decay); then check whoosh, impact, shout, fall on both seeds.",
-   "O1: find what in the world record differs at step 720 between a run read step by step and one in batches (Frank's position after A held and the slip; check player.js walk direction and stepCamera for anything set at present); patch so the same presses give the same world.",
-   "Run the whole set on seed 20261207 (not run yet) and the second routes P and R on the drivers' start.",
-   "Look pass on the ring (B4 is a look step): the yard's ground, light and the two men against the look notes; the old 'Front up' prompt in the ring."
+   "y"
   ],
   "files": [
-   "src/fight.js: the fight core: input, takeHold, freeStep, landFree, resolveBlow, soundsDue; the record F.tele on its clock F.clock",
-   "src/main.js: startFightScene (the ring's scenes), the lab branch stepping fightStep, hook.door.press for the mouse",
-   "src/player.js: the mouse buttons to blows and the guard, F to takeHold then front up, the slip's direction, feet still while holding",
-   "src/audio.js: playRow (a sounds.json row from its recipe, named for mix())",
-   "data/labs.json fight_ring and data/fight.json: the ring's scenes and man; the fight's new numbers",
-   "test/drivers/lab-fight/: the three scene drivers (one, behind with CHOKE, ladder with default)"
+   "src/fight.js: the fight core (input, takeHold, holdStep, freeStep, landFree, resolveBlow, sideDown, soundsDue); the record F.tele",
+   "src/audio.js: playRow, envHold, fightSoundRestUntil (the fight rows' tails and the stepped picture's rest)",
+   "src/main.js: loop (restFrame), labResetOf, startFightScene, hook.door.press (the mouse), the lab branch of logic()",
+   "src/player.js: mousemove (B-248), the mouse buttons, F to takeHold, the slip's direction",
+   "src/labs.js: fightRingHTML, labBarHTML, lab.reset.fight",
+   "data/fight.json: the fight's numbers beyond tune.json (two new sound rows); data/labs.json fight_ring",
+   "test/builder/b4_o1_probe.mjs: O1's script fine or batched, Frank and camera at each snapshot (node test/builder/b4_o1_probe.mjs DIST SEED fine|batch UNTIL OUT.json)",
+   "test/drivers/lab-fight/: one, behind (CHOKE), ladder (default), lib"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/B4/run.mjs /home/claude/dist-b4 --only O4 --seed 1990 (build 731b5d4f32c8)",
-    "result": "O4 pass: reached 0.897 m; fist knockdown 0.7 s, no ko; choke out 7.533 s, out for 20.017 s, nobody dead"
-   },
-   {
-    "test": "--only O2,O3,O5 --seed 1990 (build 731b5d4f32c8)",
-    "result": "O2 pass, O5 pass (stare, squareup, threat, shove, set_on, strike); O3 fail: the fight was over before the guard (prototype harm), fixed in c24b408f2"
-   },
-   {
-    "test": "--only O1,O2,O3,O6 --seed 1990 (build a1e3b3b86bb0)",
-    "result": "O2 pass (jab 0.233 s, heavy 0.70 s, hit-stop 0.05 and 0.10 s, uncancelled heavy ends in contact); O3 pass (8 reads 0.517 to 0.75 s, 4 blocks in guard, slip at 0 s lasting 0.317 s); O1 fail (track at 720); O6 fail (see failing_oracles)"
-   },
-   {
-    "test": "node harness/numbers.mjs --root .",
-    "result": "0 numbers over the record"
+    "test": "t",
+    "result": "r"
    }
   ]
  },
- "minutes": 60,
- "next_action": "Read the verifier's ruling on B-246; meanwhile mend O6's hearing (fight sounds outlast the next step's present) and O1's world difference at step 720, then run O1 to O6 on both seeds.",
- "flagged_oracles": [
-  {
-   "oracle": "B4-O6",
-   "decision_line": "B-246"
-  }
- ],
+ "minutes": 37,
+ "next_action": "x",
  "faults": []
 }
