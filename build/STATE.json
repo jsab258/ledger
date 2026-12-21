@@ -7408,8 +7408,19 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "B3f green at 07:20 on 19 Dec by hb-20261219-0615-verify; nothing in hand"
+  "step": "B4",
+  "by": "hb-20261221-2357-verify",
+  "at": "2026-12-22T00:35+01:00",
+  "wip": "0b779968b",
+  "base": "stage-1-build with the A6 amendment (test/oracles/A6)",
+  "build": "a1c09327db15",
+  "check_1": "passes: read-only guard flags only the verifier's own build/diag/B4-a1-route-R-ladder.jpg; commit guard clean; no line of DECISIONS.md or PROGRESS.md removed; hand-off valid",
+  "check_2": "passes: O1 to O6 twice on seeds 1990 and 20261207, the printed records byte for byte the same (the result files differ only in the count of sound onsets sampled in real time)",
+  "check_3": "running: 1990 --route pick O5; 20261207 --route R O5; 20261207 --route pick O4 O5",
+  "check_4": "queued: A6, A5, A4 O2 O4, B3, B1",
+  "check_5": "lints so far: numbers 0, determinism 0, dead rules 0, data validator 0 failures",
+  "check_6": "A6-O1 and A6-O5 amended (B-253 upheld); decision lines read, verdicts not yet written",
+  "check_7": "b4_save_fight.mjs and a1_save_migration.mjs pass; hand-off valid"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
