@@ -2,28 +2,22 @@
  "kind": "slice",
  "step": "B4",
  "attempt": 1,
- "slice": 2,
- "run": "hb-20261221-1643-build",
+ "slice": 3,
+ "run": "hb-20261221-1743-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-21T17:38+01:00",
+ "written": "2026-12-21T18:47+01:00",
  "status": "paused",
  "what_changed": [
-  "Fight sounds are heard by mix() while they sound (B-247): each layer of a fight row decays to a quarter of its peak and holds it to the row's own length_s (data/sounds.json), then fades; after a fight row is made the stepped clock's picture rests 150 ms so the harness's sampler reads it; the real clock draws as before. A man put down beside Tom now falls with body_fall.",
-  "The same presses give the same world (B-248): a mouse move of no movement (the page hears them whenever it lays itself out, with the pointer lock held) no longer resets the camera's idle time, so the fight camera's turn to the man, and Frank's walk by it, no longer depend on how often frames are drawn.",
-  "The Fight ring has its own Reset (B-249): R on the keys, View on the pad, since the pad's Y is the grab and front-up in the ring (by route P the ladder's first act restarted the scene).",
-  "data/schemas.json names data/fight.json (the data validator's one failure since slice 1); data/fight.json has two new rows (fight.sound_tail_share, fight.sound_draw_rest_ms).",
-  "A builder's probe, test/builder/b4_o1_probe.mjs, plays O1's script read step by step or in batches and records Frank, the camera and the fight at every snapshot and press step."
+  "On the stepped clock a fight row now sounds through the steps it belongs to (B-250): its quiet tail (B-247's quarter of peak) holds until the row's own length_s has passed on the game's clock as well as the audio's, never longer than 30 s of real time; the picture rests from the row's asking (no longer only from its making, which waits for the step's end) and while a row holds, at most 1.5 s after the last drawn picture. The real clock, the player's game, is unchanged.",
+  "data/fight.json: two new rows, fight.sound_step_hold_cap_s (30 s; a first 4 s lost three layers when the page held up to 11.5 s between reads) and fight.sound_draw_rest_cap_ms (1500 ms), each with its src.",
+  "Two builder's probes: test/builder/b4_o6_probe.mjs plays O1's run 1 read step by step, keeps every mix() read and the fight's record, and judges each event by O6's own windows and onset rule, naming each unheard layer with the reads around it; test/builder/b4_ring_look.mjs saves the ring's picture at a scene's start and in a heavy's wind-up, with the prompts on screen, for the look pass."
  ],
  "files_touched": [
   "src/audio.js",
   "src/main.js",
-  "src/player.js",
-  "src/fight.js",
-  "src/labs.js",
   "data/fight.json",
-  "data/labs.json",
-  "data/schemas.json",
-  "test/builder/b4_o1_probe.mjs",
+  "test/builder/b4_o6_probe.mjs",
+  "test/builder/b4_ring_look.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -31,15 +25,19 @@
  "failing_oracles": [
   {
    "oracle": "B4-O6",
-   "last_error": "seed 1990, build 2f265ca3e974: the fist and choke runs pass (every blow, impact, pain cry and fall heard, the choke's knock-out heard as body_fall); the one on one fails on 5 of 37 layers: whoosh 2 of 15 starts, pain 1 of 8 contacts, shout 1 of 8 of his blows, block 1 of 5 (impact 0, slip 0, fall 0; no music). Slice 1 missed whoosh 3, impact 1, shout 1 and the fist's impact and fall. Which events are missed is not yet known (the run's out file keeps counts only). Rebuilt from the run's door log (/tmp/ledger-oracles-B4/one-1990-keys-1.jsonl, script step = door step - 22): no blow_whoosh onset for Frank's heavy at script step 240 (the man's whoosh and shout at 223, 17 steps before) nor his blows at 1120 and 1180 (the man's at 1154): the missed rows follow a row of the same name closely"
+   "last_error": "Not yet run by the oracle on the final build de214b8cabf5. The builder's probe (O6's own windows and onset rule) passes the one on one on seed 1990 there: 0 unheard of 15 blow starts, 8 contacts (impact and pain), 8 of the man's blows (shout), 5 blocks, 1 slip, 1 fall, no music, with the page holding up to 6.1 s between reads. Before: on 0f24c9f5e9a5 the man's whoosh and shout at step 601 went unheard (a read 2.97 s late); on ffe010085190 (4 s cap) the man's whoosh and shout at step 101 and Frank's whoosh at 240 (the page held 2 to 11.5 s between reads and the cap ended the rows unread). The fist and choke runs were not rerun this slice (they passed on seed 1990 on 2f265ca3e974)."
   },
   {
-   "oracle": "B4-O1 to O6 seed 20261207",
-   "last_error": "not judged this slice: the first run's page was killed by the machine's 16 GB memory limit with three oracle processes at once (a renderer reaches 3 to 4 GB over the fine-read one on one), the rerun on build 0f24c9f5e9a5 was stopped at 17:24 so seed 1990 could finish in the slice; O5 passes there by route P"
+   "oracle": "B4-O4, O5, O6 seed 20261207",
+   "last_error": "not judged: the run on ffe010085190 passed O1 to O3 and was stopped at 18:38 in O4's fist run so the probe of the raised cap could run alone (two oracle processes at once slowed batched ticks to 1.5 to 5 s each)"
+  },
+  {
+   "oracle": "B4-O1 to O5 seed 1990",
+   "last_error": "not rerun on this slice's builds (the run on ffe010085190 was stopped at 18:21 in run 2 to let seed 20261207 finish); last judged on 2f265ca3e974 (slice 2): all pass"
   },
   {
    "oracle": "B4 routes P and R",
-   "last_error": "route P: O5 seed 20261207 passes on 0f24c9f5e9a5 (5 of 5) after B-249; route R: O5 seed 1990 stopped after its save and restore (memory). Route R's mark (60 to 600 driver steps, replay 120) lies past the drivers' start (about 22 steps), so it applies only in the ladder's climb; the one on one and from behind take the oracle's own presses"
+   "last_error": "route P: O5 seed 20261207 passes on 0f24c9f5e9a5 (slice 2); route R not yet judged. Route R's mark (60 to 600 driver steps, replay 120) lies past the scene drivers' start, so it applies only in the ladder's climb"
   }
  ],
  "open_items": {
@@ -115,10 +113,19 @@
    {
     "row": "data/labs.json fight_ring.reset (KeyR, PadBack)",
     "source": "6.11.1 (Reset one press on the pad and one key); VERB-BOOK pad first values (Y is the grab); builder's choice (B-249)"
+   },
+   {
+    "row": "data/fight.json fight.sound_step_hold_cap_s 30",
+    "source": "data/sounds.json group fight recipe.length_s (the longest fist row 0.5 s); 5.5.6; the O6 probe of seed 1990 on ffe010085190 (the page held up to 11.5 s between two reads; a first 4 s cap lost three layers); builder's first value (B-250)"
+   },
+   {
+    "row": "data/fight.json fight.sound_draw_rest_cap_ms 1500",
+    "source": "harness/reads/reads.js sampleMs 20 and keepMs 500; the O6 probe of seed 1990 (a 0.5 s row, 30 steps, read step by step in about 1 s); builder's first value (B-250)"
    }
   ],
   "proxies": [
-   "The ring's man stands still until the fight moves him: the lab does not step the town's routines (as the walking lab), so the unaware man's glances and hearing of CS-13 (a heard step turns him) are not played in the ring."
+   "The ring's man stands still until the fight moves him: the lab does not step the town's routines (as the walking lab), so the unaware man's glances and hearing of CS-13 (a heard step turns him) are not played in the ring.",
+   "The stepped clock's fight rows hold on the game's steps (B-250): read step by step a 0.2 s whoosh sounds for its 12 steps, however long they take in real time; the player's real clock is unchanged."
   ],
   "player_moments": [
    "In the ring the on-screen prompt still offers the old front-up line beside a man; no cue in the ring says which keys strike, guard or grab outside a fight (the ladder's box names them only once a front-up is on).",
@@ -137,55 +144,59 @@
   "B-246",
   "B-247",
   "B-248",
-  "B-249"
+  "B-249",
+  "B-250",
+  "B-251"
  ],
  "working_note": {
   "built": [
-   "Slice 1's fight core and ring stand (src/fight.js, src/labs.js fightRingHTML, src/main.js startFightScene, the drivers in test/drivers/lab-fight/).",
-   "Sound (B-247): src/audio.js playRow holds each fight row's layers at 0.25 of peak to the row's length_s (envHold); makeTone/makeBurst note the time a fight row is made; main.js loop rests the stepped clock's picture 150 ms after it (fightSoundRestUntil).",
-   "Determinism (B-248): src/player.js mousemove acts only on a real movement (movementX or movementY).",
-   "Reset (B-249): data/labs.json fight_ring.reset (KeyR, PadBack); main.js labResetOf picks each lab's own; labs.js binding lab.reset.fight."
+   "Slices 1 and 2: the fight core and ring (src/fight.js, src/labs.js fightRingHTML, src/main.js startFightScene, test/drivers/lab-fight/), sound by row with B-247's held tail and the 150 ms picture rest, B-248's mouse, B-249's ring Reset (R, pad View).",
+   "B-250: src/audio.js heldRows (each fight row asked on the stepped clock), envOpen (the tail held open, capped), fightSoundsStep (once a logic step from main.js fixedStep: ends rows whose length has passed), fightSoundRests (the loop's rest test); main.js setStepped calls fightSoundsOnSteps."
   ],
   "next": [
-   "O6 one on one, seed 1990: the misses follow a same-named row closely (Frank's whoosh at script steps 240, 1120, 1180 after the man's at 223 and 1154). Confirm with a probe keeping LEDGER.F.tele and every mix read of O1's run 1, judged by judgeSound's rules event by event.",
-   "Suspect the onset rule: a row counts only when its heardMs is below the last read's for its name, so a second row of one name made while the first still sounds or is listed (500 ms) may never count. If so: shorter tails, a longer rest, or a flag if the oracle cannot tell two rows of one name apart.",
-   "Run O1 to O6 on seed 20261207 and the routes (P and R) on build 0f24c9f5e9a5 or later; never more than two oracle processes at once (16 GB: a renderer reaches 3 to 4 GB).",
-   "Look pass on the ring (B4 is a look step): the yard's ground, light and the two men against the look notes; the old 'Front up' prompt in the ring."
+   "Run node test/oracles/B4/run.mjs DIST --seed 1990, then --seed 20261207, on build de214b8cabf5 or later, ONE PROCESS AT A TIME (two at once roughly doubled every tick; alone the probe read 1300 steps in about 6 minutes). Expect O1 to O6 to pass; O6's one on one passes the builder's probe on seed 1990.",
+   "Then route R on one seed (--route R; the ladder's climb takes the reload) and route P on the other; if all pass, status ready to verify.",
+   "If O6 still misses a layer: node test/builder/b4_o6_probe.mjs DIST SEED 1300 OUT.json names each unheard layer with the reads around it (OUT.json keeps every read with its real time). Check whether the page held longer than fight.sound_step_hold_cap_s (30 s) or whether a same-named row was young or broken in the read before (the onset rule needs heardMs below the last read's for its name).",
+   "Look pass on the ring (B4 is a look step): node test/builder/b4_ring_look.mjs DIST SEED one|behind OUTDIR saves the start and a heavy's wind-up with the prompts (images only to a scratch folder: build/diag is not the builder's path). Judge the yard's ground, light and the two men against the look notes.",
+   "The front-up prompt: behind an unaware man F takes the hold, but the prompt still says 'Front up' (player.js prompt list); a new line of at most seven words needs data/lines/builder-owed.json (it does not exist yet). Not built."
   ],
   "files": [
-   "src/fight.js: the fight core (input, takeHold, holdStep, freeStep, landFree, resolveBlow, sideDown, soundsDue); the record F.tele",
-   "src/audio.js: playRow, envHold, fightSoundRestUntil (the fight rows' tails and the stepped picture's rest)",
-   "src/main.js: loop (restFrame), labResetOf, startFightScene, hook.door.press (the mouse), the lab branch of logic()",
-   "src/player.js: mousemove (B-248), the mouse buttons, F to takeHold, the slip's direction",
-   "src/labs.js: fightRingHTML, labBarHTML, lab.reset.fight",
-   "data/fight.json: the fight's numbers beyond tune.json (two new sound rows); data/labs.json fight_ring",
-   "test/builder/b4_o1_probe.mjs: O1's script fine or batched, Frank and camera at each snapshot (node test/builder/b4_o1_probe.mjs DIST SEED fine|batch UNTIL OUT.json)",
+   "src/audio.js: playRow (fight rows: rest from the asking, heldRows on the stepped clock), envOpen, envHold, fightSoundsStep, fightSoundRests, makeTone and makeBurst (the held node)",
+   "src/main.js: setStepped (fightSoundsOnSteps), fixedStep (fightSoundsStep after logic), loop (restFrame by fightSoundRests)",
+   "src/fight.js: the fight core and every fight row's asking (contactSounds, soundLater and soundsDue, the man's wind-up, the block, the slip, sideDown's fall)",
+   "data/fight.json: the fight's numbers beyond tune.json (four sound rows now); data/sounds.json group fight: the rows and their length_s",
+   "test/builder/b4_o6_probe.mjs: node test/builder/b4_o6_probe.mjs DIST SEED 1300 OUT.json (about 7 minutes alone); prints the unheard layers, OUT.json keeps every read",
+   "test/builder/b4_ring_look.mjs: node test/builder/b4_ring_look.mjs DIST SEED one|behind OUTDIR",
    "test/drivers/lab-fight/: one, behind (CHOKE), ladder (default), lib"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/B4/run.mjs /home/claude/dist-b4s2 --seed 1990 (build 2f265ca3e974: B-247, B-248)",
-    "result": "O1 pass (same record, track and end; 4 of Frank's blows land); O2 pass (jab 0.233 s, heavy 0.70 s, hit-stops 0.05 and 0.10 s, uncancelled heavy lands); O3 pass (8 reads 0.517 to 0.75 s, 4 blocks, slip 0.317 s); O4 pass (fist floors 0.7 s, choke out 7.533 s, out 20.017 s); O5 pass"
+    "test": "node test/builder/b4_o6_probe.mjs /home/claude/dist-b4s3 1990 1300 (build 0f24c9f5e9a5, slice 2's last)",
+    "result": "30 events to step 1270; only the man's jab at step 601 unheard (whoosh and shout): the read after that step took 2.97 s and the 0.2 and 0.5 s rows had played out; every other layer heard 0 to 2 steps after its event"
    },
    {
-    "test": "same run, O6",
-    "result": "fail on the one on one only: unheard whoosh 2 of 15, pain 1 of 8, shout 1 of 8, block 1 of 5; fist run and choke run pass (choke's fall heard)"
+    "test": "node test/oracles/B4/run.mjs /home/claude/dist-b4s3 --seed 20261207 (build ffe010085190: B-250, 4 s cap)",
+    "result": "O1 pass (same record, track, end; 4 contacts); O2 pass (45 of 45 tied, jab 0.233 s, heavy 0.70 s, hit-stops 0.05, 0.10 s, uncancelled heavy lands); O3 pass (11 reads 0.517 to 0.75 s, 5 blocks, slip 0.317 s); stopped in O4"
    },
    {
-    "test": "--seed 20261207 --route P --only O5 on 2f265ca3e974, then on 0f24c9f5e9a5 (B-249)",
-    "result": "0 of 5 rungs (pad Y reset the ring), then pass: stare, squareup, threat, shove, set_on, strike"
+    "test": "same build, --seed 1990 (all)",
+    "result": "stopped at 18:21 in run 2, not judged (two processes at once: batched ticks 1.5 to 5 s)"
    },
    {
-    "test": "node test/builder/b4_o1_probe.mjs on a1e3b3b86bb0, seed 1990, fine and batch to 760",
-    "result": "camera yaw 0 read step by step against 0.3 to 0.5 in batches from step 60, idle reset by the machine's clock; Frank apart from step 701 (A held): the cause of slice 1's O1 track difference (B-248)"
+    "test": "node test/builder/b4_o6_probe.mjs on ffe010085190, seed 1990",
+    "result": "3 unheard: the man's heavy at step 101 (whoosh and shout) and Frank's heavy at 240 (whoosh); the page held 2 to 11.5 s between reads and the 4 s cap ended the rows before any read; the cap raised to 30 s"
+   },
+   {
+    "test": "node test/builder/b4_o6_probe.mjs /home/claude/dist-b4s3b 1990 1300 (build de214b8cabf5, the final)",
+    "result": "0 unheard: 15 blow starts, 8 contacts, 8 of the man's blows, 5 blocks, 1 slip, 1 fall; clock tie 7 of 7 at -0.033 s; the largest gaps between reads 4.5, 4.8 and 6.1 s"
    },
    {
     "test": "harness/numbers.mjs, harness/determinism_lint.mjs (LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules); trusted data_validator.py --data data",
-    "result": "0 numbers over the record; 0 in 122 simulation files; 0 failures in 293 files (fight.json now named)"
+    "result": "0 numbers over the record in 118 files; 0 in 122 simulation files; 0 failures in 293 files"
    }
   ]
  },
- "minutes": 55,
- "next_action": "Find which five layers O6 misses in the one on one on seed 1990 (keep the run's fight record and mix reads, judge them with b4lib's judgeSound) and mend them, then run O1 to O6 on seed 20261207 and route R, at most two oracle processes at once.",
+ "minutes": 64,
+ "next_action": "Run B4's oracles on build de214b8cabf5 or later, one seed at a time (1990, then 20261207; never two oracle processes together this time), then route R on one seed and route P on the other; if all pass, return ready to verify after a look at the ring (test/builder/b4_ring_look.mjs).",
  "faults": []
 }

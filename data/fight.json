@@ -111,10 +111,10 @@
   },
   {
    "key": "fight.sound_step_hold_cap_s",
-   "value": 4,
+   "value": 30,
    "unit": "s",
    "group": "fight",
-   "src": "data/sounds.json group fight recipe.length_s (the longest fist row 0.5 s); 5.5.6; builder's first value (B-250): on the stepped clock a fight row's quiet tail holds until its length has passed on the game's clock, never longer than this in real time (a clock that stops stepping); the real clock is not touched"
+   "src": "data/sounds.json group fight recipe.length_s (the longest fist row 0.5 s); 5.5.6; the O6 probe of seed 1990 on build ffe010085190 (the page held for up to 11.5 s between two reads, and a 4 s cap ended the man's whoosh and shout at step 101 and Frank's whoosh at step 240 before any read); builder's first value (B-250): on the stepped clock a fight row's quiet tail holds until its length has passed on the game's clock, never longer than this in real time (a clock that stops stepping); the real clock is not touched"
   },
   {
    "key": "fight.sound_draw_rest_cap_ms",
