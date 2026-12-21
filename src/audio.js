@@ -406,6 +406,10 @@ function makeBurst(freq, q, dur, vol, o) {
     f = c.createBiquadFilter(),
     g = c.createGain();
   s.buffer = noiseBuf;
+  // B4 (5.5.6): the noise goes round until the sound's own stop. One pass of the 3 s of noise, begun up to 2 s in, ended a
+  // held row's noise 1 to 3 s after it began: the whoosh, a fight row of noise alone, was gone from a slow page's mix
+  // while its steps still had it sounding, and a long row's noise could stop short on the real clock too
+  s.loop = true;
   s.loopStart = Math.random() * 2;
   f.type = o.type || 'bandpass';
   f.frequency.value = freq;
