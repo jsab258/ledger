@@ -30,7 +30,7 @@ harness/perturb.mjs under the walk alone (P pad for keys; R a reload inside the 
   (paused false, movesFrank true) within 6 steps, and W then moves Frank.
 - The first save after New game shows the words "The game saves itself after every deed." (permanence.autosave),
   once: shown at or after the first save, gone before the second, never shown again in 200 s.
-- The game's own save, in the browser's storage under ledger.save.v5 (src/saving.js's key at the opening): v 5; a
+- The game's own save, in the browser's storage under ledger.save.v5 (src/saving.js's key at the opening): v the game's own version, 5 or later; a
   field content, an object naming each data file with its version (a non-empty string or number each); a field
   districts with the districts present (keys, non-empty); a field seed equal to the launch seed; under 200,000
   characters.
@@ -45,7 +45,7 @@ harness/perturb.mjs under the walk alone (P pad for keys; R a reload inside the 
 | O2 (regression guard) | the unbroken and the continued run (quit to the title, page closed, reopened with the storage) read the same world record (A1's worldRecord, every 600 steps over 36,000 steps, ten real minutes) from the moment of the save; Continue gives control; FAULTS and page errors 0 | A6 Finish "S01's core saved mid-way, quit and Continued gives the same next ten minutes as an unbroken run"; 8.11.3 ("the same next 10 minutes"); R18; AX-07 (quitting saves) |
 | O3 | over 200 s from New game read each second: at least two saves; the notice shown in one unbroken span, from the first save, gone before the second | A6 Finish "the first save says once that the game saves itself"; permanence.autosave (AX-07, 7.8); 8.11.3 (autosave every 75 s) |
 | O4 | Esc pauses within 6 steps; the focused item reads Resume; one Enter resumes within 6 steps; W moves Frank more than 0.005 m in 6 steps | A6 Finish "Esc pauses, Resume is one press"; menu.pause.resume (default focus); AX-06; 1.1.1 ER-INPUT-01 |
-| O5 | the save after 200 s: v 5, content non-empty with every value a version, districts non-empty, seed the launch seed, under 200,000 characters | A6 Records; 8.11.3 depth audit (each data file's version, the districts present) and standard (200,000); R18 (the run's one seed held in the save) |
+| O5 | the save after 200 s: v the game's own version (5 or later), content non-empty with every value a version, districts non-empty, seed the launch seed, under 200,000 characters | A6 Records; 8.11.3 depth audit (each data file's version, the districts present) and standard (200,000); R18 (the run's one seed held in the save) |
 
 The fixture: fixtures/save-v4.json is the head's own version 5 save (build 68db394671b9, seed 1990, after control at
 game minute 936, Frank at the landing) with what version 5 added taken out (people, clock, traffic; src/save_convert.js
@@ -81,3 +81,10 @@ seeds alike:
 Each red comes from a capability the build has not made (no notice, no menu focus or Resume by Enter, no content
 versions, district keys or seed in the save), not from a threshold: the stepped clock gives the same counts on every
 run.
+
+Audit, 22 Dec 2026, hb-20261221-2357-verify (Claude Opus 5.6), on the builder's flag B-253 (B4): O1 and O5 read the save's
+version as the literal 5. A6's Records line set version 5 as that step's own; STAGE-1-PROMPT heading 4 and 8.11.3 have a
+step that adds a saved field bump the version and ship its converter, so a literal 5 fails every right bump (B-129, B-191
+and B-209 kept an optional field at version 5 to avoid it). Both now ask that the save carry the game's own version
+(src/save_convert.js SAVE_VERSION) and that it be 5 or later. Everything else they judge is as it was: a version 4 save
+converts, a version 3 save is refused.
