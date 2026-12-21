@@ -1142,11 +1142,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "ready",
    "attempts": 2,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 225.3,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 292.3,
    "need": 12,
    "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -1166,7 +1166,7 @@
     }
    ],
    "attempt_builder": {
-    "attempt": 1,
+    "attempt": 2,
     "builder": "opus",
     "why": "trial: Opus for every attempt, no rescue (4.8)"
    },
@@ -6466,6 +6466,35 @@
     "output": 23912
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261221-2248-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T22:48+01:00",
+   "end": "2026-12-21T23:59+01:00",
+   "minutes": 71,
+   "status": "ready",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.6 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-21T22:13+01:00",
+   "checkpoint": "0b779968b",
+   "builder_tokens": 473447,
+   "builder_ms": 4020180,
+   "builder_tokens_split": {
+    "fresh_input": 111,
+    "cache_read": 18568686,
+    "cache_write": 2039005,
+    "output": 143349
+   },
+   "session_tokens": {
+    "fresh_input": 43,
+    "cache_read": 2152096,
+    "cache_write": 106221,
+    "output": 15858
+   },
+   "session_ms": "not reported",
+   "note": "B4 attempt 2 slice 1 (preflight OK, its oracles not run there for want of a built game). The builder reports ready to verify on build a1c09327db15; this session ran no oracle itself. B-253: the fight was in no save and held people by reference, so after a load blows landed on a man no longer in the world; it is now saved (save version 6, converter, migration test). B-254, B-255: a fight sound's noise ran out 1 to 3 s after it began, so a held page lost the whoosh; it now goes round until the sound's stop. Builder's runs: seed 1990 by keys O1 to O6 pass and seed 20261207 --route pick (P) O1 to O6 pass, the two side by side; route R O5 passes on both seeds; seed 20261207 by keys O2 to O5 pass; O6's one on one alone (the builder's probe, seed 1990) nothing unheard. Not run: seed 20261207 by keys O1 and O6; seed 1990 --route pick other than O5; the takedowns' sounds alone. For the verifier: A6-O1 and A6-O5 read the save's version as the literal 5 and by the builder's reading will now fail (B-253 flags both for amendment); a6_saves_check.mjs fails 1 of 19 (dots against commas in a slot's line), by the builder's account not from this slice. The builder says a history search of its own probably fetched old file contents from this repository's remote; no branch or file changed. Read-only guard: only the verifier's own build/diag/B4-a1-route-R-ladder.jpg (d8c689188, before this slice), not touched by the builder, so not restored; hand-off check and commit guard clean. The Agent tool ran the builder in the background, so the session waited on its hand-off and return. Model: Claude Opus 5.6; builder Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7417,7 +7446,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-21T18:14+01:00",
+   "at": "2026-12-21T22:13+01:00",
    "percent": 19
   }
  },
