@@ -1,6 +1,6 @@
 // Builds: 1.3.1 1.3.2 1.3.4 CS-00 CS-01 CS-02 CS-03 CS-08 CS-13 5.5.6 verb:strike verb:guard verb:grab (B4: the fight core:
 // a blow at any time with no fight mode, the guard held, the slip, the takedown from behind, the four sound layers, and
-// the melee drills' record on the stepped clock).
+// the melee drills' record on the stepped clock); L5 8.11.3 (the fight in the save: fightState, restoreFight).
 // The street's way: an escalation ladder Tom can stop on at any rung. Most of it ends before a blow.
 // stare, square up, threaten, shove, strike, weapon out, weapon used, kill.
 import { fillHTML, onDevice } from './controls.js';
@@ -16,6 +16,7 @@ import { RULES } from './rules.js';
 import { num as tuneNum } from './game/data.js';
 import { playRow } from './audio.js';
 import { STEP_SECONDS } from './game/time.js';
+import { packFight, unpackFight } from './fight_save.js';
 import FIGHT_TEXT from '../data/fight.json' with { type: 'text' };
 const LAD = RULES.ladder;
 // a fight number: data/fight.json's row (B-240), else data/tune.json's
@@ -70,23 +71,14 @@ function unaware(P) {
   const t = G.tom;
   return Math.abs(angDiff(P.ang || 0, Math.atan2(t.x - P.x, t.z - P.z))) > BEHIND_RAD;
 }
-// B4: the Fight ring's scene start: the record afresh, nobody held, no fight on
-export function fightLabStart(P) {
-  if (F.on) end();
-  F.tele = [];
-  F.clock = 0;
-  F.st = 'idle';
-  F.t = 0;
-  F.stop = 0;
+// B4: the Fight ring's scene start: nobody held, no fight on, and the record kept from here
+export function fightLabStart() {
+  restoreFight(null);
   F.guardHeld = false;
-  F.hold = null;
-  F.stam = 1;
-  F.cool = 0;
-  DUE.length = 0;
-  void P;
+  F.tele = [];
 }
 
-export const F = {
+const freshFight = () => ({
   on: false,
   T: null,
   rung: 0,
@@ -104,7 +96,8 @@ export const F = {
   lastFoeStart: -Infinity,
   tele: null, // set to [] to record the melee drills' events (tools/lane/melee_drills.py's format)
   watch: [],
-};
+});
+export const F = freshFight();
 // The melee drills' record: one event a moment, in the format tools/lane/melee_drills.py scores.
 // a man's attack is over whenever he is no longer winding up or striking, for whatever reason (struck, fled, down)
 function attackEnds() {
@@ -207,7 +200,8 @@ const soft = (P) =>
 // within about 30 degrees of his facing, it is the one most nearly straight ahead; distance only settles a near
 // tie, and a named or marked person wins over a stranger about as far off his facing. A choice once made is held a
 // moment (targetHeldRealSeconds) unless another is clearly better, so the prompt does not flicker between two.
-const HELD = { P: null, cand: null, since: 0, x: 0, z: 0, ang: 0 };
+const freshHeld = () => ({ P: null, cand: null, since: 0, x: 0, z: 0, ang: 0 });
+const HELD = freshHeld();
 export function target() {
   const t = G.tom;
   const score = (P) => {
@@ -1242,6 +1236,44 @@ export function recover() {
     }
     if (P.hurt > 0 && !P.down) P.hurt = Math.max(0, P.hurt - LAD.foeHurtHealsPerTick);
   }
+}
+// ---------- the fight in the save (L5, 8.11.3; save version 6) ----------
+// Saved whole, fight or none: the fight's clock runs with no fight on (a man floored from behind gets up by it), and so
+// do Frank's breath and a blow of his in the air. With it go the sounds due, the man the prompt holds, Frank's stance
+// and the wear on the street's things. The guard's button is his hand on the mouse now, as the move keys are: it is
+// neither saved nor put back, and the next step takes his guard up or down by it.
+const thingMark = (v) => (PROPS.includes(v) ? [v.t, v.x, v.z] : undefined),
+  thingOf = ([t, x, z]) => PROPS.find((p) => p.t === t && p.x === x && p.z === z);
+export function fightState() {
+  const f = Object.assign({}, F);
+  delete f.guardHeld;
+  const worn = PROPS.filter((p) => p.broken || p.wHits).map((p) => ({ p, broken: !!p.broken, wHits: p.wHits || 0 }));
+  return packFight({ f, due: DUE, held: HELD, stance: S.tomAnim.mode, worn }, thingMark);
+}
+// Puts the fight back as the save held it, once the people are the loaded ones (saved null: a new week, or a save that
+// holds none): whatever fight ran on the world before is dropped, not ended, for ending it is an act on the world.
+export function restoreFight(saved) {
+  const people = new Map([...G.named, ...G.crowd].map((P) => [P.id, P])),
+    got = saved ? unpackFight(saved, (id) => people.get(id), thingOf) : {},
+    guardHeld = !!F.guardHeld;
+  for (const k of Object.keys(F)) delete F[k];
+  Object.assign(F, freshFight(), got.f, { guardHeld });
+  F.foes = F.foes.filter((f) => f.P);
+  F.watch = F.watch.filter((P) => P);
+  if (F.hold && !F.hold.P) F.hold = null;
+  if (F.on && !F.T) {
+    // the man is no longer in the town's cast: there is no fight to go on with
+    for (const f of F.foes) Object.assign(f.P, { fight: null, hold: false });
+    Object.assign(F, { on: false, rung: 0, foes: [], st: 'idle' });
+  }
+  DUE.splice(0, DUE.length, ...(got.due || []));
+  Object.assign(HELD, freshHeld(), got.held);
+  for (const p of PROPS) if (p.broken || p.wHits) Object.assign(p, { broken: false, wHits: 0 });
+  for (const w of got.worn || []) if (w.p) Object.assign(w.p, { broken: w.broken, wHits: w.wHits });
+  if (!F.on) G.tom.armed = false; // a weapon is out only in a fight
+  S.tomAnim.mode = got.stance || 'stand';
+  if (F.on) ladderUI(finishOpen());
+  else show('ladder', false);
 }
 let ladderFinish = false;
 onDevice(() => {

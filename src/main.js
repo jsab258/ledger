@@ -126,7 +126,7 @@ import { initYardTake, stepTakeCar, yardRestore } from './takecar.js'; // B3: 1.
 import { initYardBoot, stepBoot } from './boot.js'; // B3: GV-01, the cab's boot
 import * as QR from './qr/cab.js';
 import { cabCamReset, cabCamStep } from './cabcam.js';
-import { step as fightStep, F, block as fightBlock, fightLabStart } from './fight.js';
+import { step as fightStep, F, block as fightBlock, fightLabStart, fightState, restoreFight } from './fight.js';
 import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
@@ -214,6 +214,7 @@ async function boot() {
   // the save asks where the camera looks and how Frank's feet are carrying him: his keys are read against
   // the one and his next step follows the other, so both are state (L5; player.js handsState)
   G.hooks.viewState = handsState;
+  G.hooks.fightState = fightState; // B4: and for the fight, on or not
   // and the counters kept beside the world: the story's (when the street next speaks) and the shell's own
   // (sceneEnded: when the last written scene ended, by the seconds played; the use key rests a moment after it)
   G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, deed: deedDue, unheld: unheldPause, sceneEnded: Number.isFinite(ui.sceneEndedAt) ? ui.sceneEndedAt : null, words: wordsState() });
@@ -1359,7 +1360,7 @@ function startFightScene(id) {
     P.ring = true;
   }
   lab.fight = scene;
-  fightLabStart(P || null);
+  fightLabStart();
 }
 // B2 (6.11.1; 1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the Driving yard opens on the cab, Frank at the wheel, on open
 // level ground in the map's frame. The cab is the game's one cab (G.car); its physics is the study's Vehicle.
@@ -1849,6 +1850,7 @@ function loadWeek(json, phase, ownSeed = false) {
   restoreTraffic(got.traffic); // the cars and buses back on their routes, the timers where they stood
   initPeople();
   unpackPeople(got.people, [...G.named, ...G.crowd]); // everyone back where the save left them, mid-walk and all
+  restoreFight(got.fight); // B4: and the fight they were in, or none, with these people and never the old ones
   gameLoaded();
   // the clock and every stream of chance go back last: whatever the load drew while making people is undone
   if (hasClock()) {
