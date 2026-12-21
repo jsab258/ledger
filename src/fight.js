@@ -38,6 +38,19 @@ const JAB_S = num('fight.jab_lands_s'),
 // CS-13: the size of a man by his fight kind (data/people fight_kind; cast.json fighter_kinds), else by his build
 const SIZE_OF_KIND = { big_man: 'big', wiry: 'small' };
 const sizeOf = (P) => SIZE_OF_KIND[P.def.fight_kind] || (P.def.fight_kind ? 'middling' : (P.def.look && P.def.look.b >= num('fight.size_big_build_from') ? 'big' : P.def.look && P.def.look.b < num('fight.size_small_build_below') ? 'small' : 'middling'));
+// CS-05 (data/tune.json fight.weight_jab, fight.weight_heavy, fight.jabs_to_down_*): a fist's harm to a man is its weight
+// over the jabs that put a man of his kind down (a wiry man as a brawler; with no kind, by his size)
+const KIND_ROW = { boxer: 'boxer', brawler: 'brawler', big_man: 'big_man', knife_man: 'knife', wiry: 'brawler' };
+const jabsToDown = (P) => num('fight.jabs_to_down_' + (KIND_ROW[P.def.fight_kind] || (sizeOf(P) === 'big' ? 'big_man' : 'boxer')));
+const blowHarm = (P, heavy) => num(heavy ? 'fight.weight_heavy' : 'fight.weight_jab') / jabsToDown(P);
+// Frank's breath (the prototype's rows): spent by blows and the guard, back after a rest, fight or none
+function staminaStep(dt) {
+  F.rest = Math.max(0, (F.rest || 0) - dt);
+  const was0 = F.stam;
+  F.stam = clamp(F.stam + dt * (F.st === 'block' ? -LAD.blockStaminaCostPerRealSecond : F.rest > 0 ? 0 : LAD.staminaBackPerRealSecond), 0, 1);
+  if (was0 < 1 && F.stam >= 1) tl('stamina', { actor: 'player', value: 1 });
+  G.tom.puff = Math.max(G.tom.puff || 0, 1 - F.stam);
+}
 // sounds due a moment after their cause (the pain cry after a contact), counted on the fight's own clock
 const DUE = [];
 function soundLater(id, after) {
@@ -662,7 +675,7 @@ function landFree() {
     contactSounds(P, F.heavy, 'player', who(P));
     tl('hitstop_start', { actor: 'player' });
     P.down = true;
-    P.hurt = clamp((P.hurt || 0) + (F.heavy ? LAD.heavyBlowHurts : LAD.lightBlowHurts), 0, LAD.foeHurtAtMost);
+    P.hurt = clamp((P.hurt || 0) + blowHarm(P, F.heavy), 0, LAD.foeHurtAtMost);
     P.upAt = F.clock + FLOORED_BEHIND_S;
     tl('knockdown', { actor: who(P) });
     playRow('body_fall');
@@ -707,7 +720,7 @@ function resolveBlow(near, hit) {
     tl('hitstop_start', { actor: 'player' });
     hurtFoe(
       near,
-      (F.heavy ? LAD.heavyBlowHurts : LAD.lightBlowHurts) *
+      blowHarm(near.P, F.heavy) *
         (t.armed ? WDMG[t.weapon] || LAD.unknownWeaponDamageTimes : 1) *
         (1 - t.hurt * LAD.hurtWeakensBlowsByShare),
       F.heavy,
@@ -730,6 +743,8 @@ function resolveBlow(near, hit) {
 }
 // Frank's own body when no fight is on: the blow, the slip and the guard (CS-01: no fight mode)
 function freeStep(dt) {
+  staminaStep(dt);
+  F.cool -= dt;
   guardStep();
   if (F.st === 'windup' || F.st === 'heavyUp') {
     S.tomAnim.mode = F.heavy ? 'heavy' : 'windup';
@@ -944,16 +959,7 @@ export function step(dt) {
     if (dT > LAD.ladderEndsBeyondMetres || T.gone) end();
     return;
   }
-  F.rest = Math.max(0, (F.rest || 0) - dt);
-  const was0 = F.stam;
-  F.stam = clamp(
-    F.stam +
-      dt * (F.st === 'block' ? -LAD.blockStaminaCostPerRealSecond : F.rest > 0 ? 0 : LAD.staminaBackPerRealSecond),
-    0,
-    1,
-  );
-  if (was0 < 1 && F.stam >= 1) tl('stamina', { actor: 'player', value: 1 });
-  G.tom.puff = Math.max(G.tom.puff || 0, 1 - F.stam);
+  staminaStep(dt);
   F.cool -= dt;
   F.open = Math.max(0, F.open - dt);
   const live = F.foes.filter((f) => f.st !== 'down' && f.st !== 'flee');
