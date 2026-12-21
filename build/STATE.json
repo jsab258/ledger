@@ -6426,6 +6426,24 @@
    "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "Checked B4 after its four slices. Ready-made start in hand; build e9c8be78b093 made from stage-1-wip/B4 merged with stage-1-build. Check 1 clean. Check 2 seed 1990: O1 to O5 pass; O6 failed once (1 of 15 blow starts with no whoosh in the one on one) while two other oracle processes ran beside it, not re-run. Check 3 by --route pick: route R on seed 1990 fails O5 (stare, square up, threat, shove, set on, no strike after the reload), reproduced twice; the attempt fails there. No pictures judged (a machine fail), so the blind judge was not called; the failure picture is a record only. Not fresh to B4: this session's earlier roles wrote slices 3 and 4's briefs and ran their builder. Tracker updated (u-202612212010). Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-2043-review",
+   "role": "review",
+   "step": "review-19",
+   "start": "2026-12-21T20:43+01:00",
+   "end": "2026-12-21T21:06+01:00",
+   "minutes": 23,
+   "status": "done",
+   "model": "Claude Opus 5.5",
+   "did": "review 19: three green parts played off their routes (cab R, street S, Chase S), 19 keyframes judged, five code pieces real; no new finding",
+   "session_tokens": {
+    "fresh_input": 117,
+    "cache_read": 6926867,
+    "cache_write": 135346,
+    "output": 23912
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -6861,6 +6879,17 @@
    "findings": [],
    "note": "no new finding; review 10's open finding against A4 (the blue board hiding Frank on The Quay) seen again, not counted twice",
    "record": "build/REVIEWS/review-18.json"
+  },
+  {
+   "n": 19,
+   "at": "2026-12-21T21:04+01:00",
+   "by": "hb-20261221-2043-review",
+   "at_builder_minutes": 4706.3,
+   "played": "B2's cab by its recorded input with a reload inside it (route R, seed 20261207; N refused, the yard's clock stands still), C5b's street along S01's walk with a save and restore (S, 1990), B3f's mended Chase drill with a save and restore (S, 1990); 19 keyframes judged",
+   "code": "src/game/pieces/rivals.js, src/game/count.js, src/routines.js, src/talk.js, src/game/cast/fightx.js (an empty slot until the fight steps) real",
+   "findings": [],
+   "note": "no new finding; review 9's open finding against C5b (the picture not redrawn when control comes) seen again on the Labs path (the Driving yard and the Chase drill open on the title's street), not counted twice, its mend should cover that path; review 14's (the pale water) seen again; no game code changed since review 18",
+   "record": "build/REVIEWS/review-19.json"
   }
  ],
  "failure_events": [
