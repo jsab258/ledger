@@ -1,7 +1,7 @@
 // B4 builder's test for O6 on a page that is held (5.5.6; B4 Finish "every blow, block, slip and fall heard by mix()"):
 // the one on one as O6 reads it, step by step with a mix() read after each, but after every step in which the fight's
-// record gained an event the page's thread is held HOLD ms (a slow drawing on a loaded machine: 3.7 and 6.4 s were seen
-// beside other processes), before the harness's 20 ms sampler can measure the new sound twice. Each layer must still be
+// record gained an event the page's thread is held HOLD ms (a slow drawing on a loaded machine: single holds of up to
+// 4.8 s were measured under six busy loops), before the harness's 20 ms sampler can measure the new sound twice. Each layer must still be
 // heard inside O6's own window, which is counted in the game's steps.
 //   node test/builder/b4_held_page.mjs DIST SEED [UNTIL 480] [HOLD 3500]        exit 0 when nothing goes unheard
 import { openGame } from '../oracles/A1/lib.mjs';
