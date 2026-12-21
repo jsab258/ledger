@@ -4,6 +4,7 @@
 // verifier's second route at check 3). Written by the verifier hb-20261209-1743-verify, opening A6. Read-only to the builder.
 import { writeFileSync } from 'node:fs';
 import { distOf } from '../A1/lib.mjs';
+import { SAVE_VERSION } from '../../../src/save_convert.js'; // the game's own version (amended 22 Dec 2026, B-253)
 import { SEEDS, oldSave, first, core, ANSWER, TEN_MINUTES, READ_EVERY, MAX_SAVE_CHARS } from './a6lib.mjs';
 const args = process.argv.slice(2);
 const argOf = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
@@ -30,13 +31,13 @@ for (const seed of seeds) {
 const clean = (x) => x && !x.error && x.pageErrors === 0 && (x.faults === undefined || x.faults === 0);
 const judge = {
   O1: (r) => clean(r.v4) && r.v4.titleOffersContinue && r.v4.chose && r.v4.chose.ok && r.v4.toControl !== null && r.v4.atSave !== null && r.v4.atSave <= 0.5
-    && r.v4.after && r.v4.after.v === 5 && r.v4.after.t >= r.v4.after.fixtureT && r.v3 && !r.v3.error && r.v3.pageErrors === 0 && !r.v3.titleOffersContinue,
+    && r.v4.after && SAVE_VERSION >= 5 && r.v4.after.v === SAVE_VERSION && r.v4.after.t >= r.v4.after.fixtureT && r.v3 && !r.v3.error && r.v3.pageErrors === 0 && !r.v3.titleOffersContinue,
   O2: (r) => clean(r.unbroken) && clean(r.continued) && r.continued.toControl !== null && r.unbroken.readings === TEN_MINUTES / READ_EVERY
     && r.continued.readings === r.unbroken.readings && r.continued.record === r.unbroken.record,
   O3: (r) => clean(r.first) && r.first.saveSeconds.length >= 2 && r.first.noticeRuns === 1 && r.first.noticeSeconds[0] >= r.first.saveSeconds[0]
     && r.first.noticeSeconds[r.first.noticeSeconds.length - 1] < r.first.saveSeconds[1],
   O4: (r) => clean(r.first) && r.first.pausedAt !== null && /^\s*resume\s*$/i.test(r.first.pauseFocus || '') && r.first.resumedAt !== null && r.first.resumedAt <= ANSWER && r.first.walkAfter > 0.005,
-  O5: (r) => clean(r.first) && r.first.save && r.first.save.v === 5 && r.first.save.content > 0 && r.first.save.contentBad && r.first.save.contentBad.length === 0
+  O5: (r) => clean(r.first) && r.first.save && SAVE_VERSION >= 5 && r.first.save.v === SAVE_VERSION && r.first.save.content > 0 && r.first.save.contentBad && r.first.save.contentBad.length === 0
     && r.first.save.districts > 0 && r.first.save.seed === r.seed && r.first.save.chars < MAX_SAVE_CHARS,
 };
 const out = [];
