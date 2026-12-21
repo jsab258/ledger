@@ -1,0 +1,8 @@
+{
+  "about": "Bounds from his playtest of 21 Dec 2026: the build he turned down (d3e10c0d4e6c) fails every one. Stand-ins until the driving study's TARGETS.md (GTA VI measured, set for LEDGER) replaces them. The turned-down car: 68, 74 and 64 degrees a second at 10, 15 and 20 mph; 27.7 s and 93 m to stop from 20 mph; 37 mph after 5 s.",
+  "turn_dps": { "10": 45, "15": 42, "20": 38 },
+  "coast": { "from_mph": 20, "most_s": 14 },
+  "pull": { "after_s": 5, "most_mph": 30 },
+  "hands": { "most_m": 0.08 },
+  "sprint": { "most_after_s": 0.4 }
+}

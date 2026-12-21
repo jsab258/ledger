@@ -27,7 +27,7 @@ export function serve(dist) {
 
 export async function openBrowser() {
   const { chromium } = require('playwright');
-  return chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  return chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -62,6 +62,7 @@ export class Session {
     s.keyDir = opts.keyDir || null;
     s.held = { keys: new Set(), pad: new Map() };
     s.device = 'keyboard';
+    s.cutControls = opts.cutControls || null;
     const r = await s.door.launch({ seed: opts.seed, clock: 'stepped', width: 1280, height: 720 });
     if (!r || r.ok !== true) throw new Error('launch failed: ' + JSON.stringify(r));
     s.build = r.build || null;
@@ -80,6 +81,8 @@ export class Session {
   async press(args) {
     this.events.push({ step: this.step, call: 'press', args });
     if (args.device === 'pad' || args.device === 'keyboard') await this.setDevice(args.device);
+    // a Reset is a cut by design (the drill's start, the camera put behind): the camera's jump check rests for it
+    if (this.cutControls && this.cutControls.has(args.control) && args.action !== 'up') await this.page.evaluate(() => { window.__pt.cutUntil = window.__pt.steps + 8; });
     const r = await this.door.press(args);
     if (!r || r.ok !== true) this.notes.push(`the door refused a press ${JSON.stringify(args)}: ${JSON.stringify(r)}`);
     return r;
@@ -89,6 +92,8 @@ export class Session {
   tap(control) { return this.press({ device: 'keyboard', control, action: 'tap' }); }
   padTap(control) { return this.press({ device: 'pad', control, action: 'tap' }); }
   padDown(control) { this.held.pad.set(control, true); return this.press({ device: 'pad', control, action: 'down' }); }
+  // a button pressed part of its travel (the triggers' analog pull, 0 to 1): the game's door takes it as value
+  padValue(control, value) { this.held.pad.set(control, true); return this.press({ device: 'pad', control, action: 'down', value }); }
   padUp(control) { this.held.pad.delete(control); return this.press({ device: 'pad', control, action: 'up' }); }
   stick(which, x, y) {
     const control = which === 'R' ? 'PadStickR' : 'PadStickL';
@@ -127,7 +132,7 @@ export class Session {
       left -= k;
       if (this.step >= this.nextDraw) { this.nextDraw = this.step + this.renderEvery; await this.drawNow(); }
       await this.gather();
-      if (this.keyEvery && this.keyAll && this.step >= (this.nextKey || 0)) { this.nextKey = this.step + this.keyEvery; await this.keyframe('about one a second'); }
+      if (this.keyEvery && this.keyAll && this.step >= (this.nextKey || 0)) { this.nextKey = this.step + this.keyEvery; await this.keyframe('every 3 s of game time'); }
       if (onBatch && (await onBatch(this)) === 'stop') break;
     }
   }
@@ -178,8 +183,8 @@ export class Session {
 }
 
 // Replays a recording on a fresh page: every press at the step it was made, then up to stopStep; a picture there.
-export async function replay(rec, { browser, server, src, logDir, out, solids = null }) {
-  const s = await Session.open({ browser, server, src, seed: rec.seed, logDir, name: 'replay-' + rec.script, lab: rec.lab, solids, renderEvery: 15 });
+export async function replay(rec, { browser, server, src, logDir, out, solids = null, cutControls = null }) {
+  const s = await Session.open({ browser, server, src, seed: rec.seed, logDir, name: 'replay-' + rec.script, lab: rec.lab, solids, renderEvery: 15, cutControls });
   try {
     // a replay draws after every batch of steps (the run itself drew about once a game second), so a fault that
     // depends on the picture (a black frame, the eye's exposure) is seen again as a player would see it

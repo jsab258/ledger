@@ -11,7 +11,7 @@
 //   get-out <pad|keyboard> <flat|slope|wall>      the button or key the prompt shows gets Frank out (and back in)
 //   drive-at <edge kind>                          the edges script must drive at this kind of edge (slope, rise,
 //                                                 kerb, building, water edge, thing, yard edge)
-//   look <view> "<question>"                      a fixed view (cab-rear-low, cab-side, cab-backseat, cab-front,
+//   look <view> "<question>"                      a fixed view (cab-rear-low, cab-side, cab-backseat, cab-driver, cab-front,
 //                                                 frank-close) put to the judge with this question
 import { readFileSync, existsSync } from 'node:fs';
 import { enterYard, enterDrill } from './checklist.mjs';
@@ -38,13 +38,16 @@ export const driveAtKinds = (list) => list.filter((c) => c.verb === 'drive-at').
 
 // The fixed views of the "look" checks, in the map frame (x east, y north, z up), from where the cab or Frank stands.
 export function viewFor(name, st) {
-  const inCar = st.tom.inCar, p = inCar ? st.car : st.tom, a = p.ang;
+  // a view of the cab looks at the cab, wherever Frank stands (until 21 Dec it looked at him once he was out of it,
+  // so the judge's picture of "the whole cab from the side" had no cab in it)
+  const inCar = st.tom.inCar, p = inCar || /^cab/.test(name) ? st.car : st.tom, a = p.ang;
   const f = [Math.sin(a), Math.cos(a)], r = [Math.cos(a), -Math.sin(a)];
   const at = (fw, rt, up) => [p.x + f[0] * fw + r[0] * rt, p.y + f[1] * fw + r[1] * rt, up];
   switch (name) {
     case 'cab-rear-low': return { eye: at(-5.5, 0.3, 0.55), look: at(-2, 0, 0.3), fovDeg: 50 };
     case 'cab-side': return { eye: at(0, 6.5, 1.2), look: at(0, 0, 0.7), fovDeg: 50 };
     case 'cab-backseat': return { eye: at(-0.7, 2.1, 1.45), look: at(-0.6, 0, 0.75), fovDeg: 55 };
+    case 'cab-driver': return { eye: at(1.6, 1.9, 1.35), look: at(0.1, 0.3, 0.95), fovDeg: 45 };
     case 'cab-front': return { eye: at(6, 0.4, 1.1), look: at(0, 0, 0.7), fovDeg: 50 };
     case 'frank-close': return { eye: at(2.2, 0.3, 1.6), look: at(0, 0, 1.2), fovDeg: 50 };
     default: return null;

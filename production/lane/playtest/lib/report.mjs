@@ -1,6 +1,8 @@
 // The run's report: REPORT.md in plain words (verdict first), faults.json, pictures as JPEGs under 300 KB.
+import { hisPlayLines } from './hisplay.mjs';
 import { writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { feelReport } from './feel.mjs';
 
 export const KIND_WORDS = {
   'cab-under-ground': 'The cab sinks into the ground',
@@ -30,6 +32,15 @@ export const KIND_WORDS = {
   'too-dark': 'The picture is too dark to see what to do',
   'console-error': 'The page reported an error',
   'page-crash': "The game's page crashed",
+  'car-whips': 'The car whips round when he steers',
+  'car-rolls-on': 'Off the gas the car rolls on for ages',
+  'car-too-fast': 'The car is far too fast',
+  'wheels-dont-turn': "The car's wheels do not turn",
+  'wheels-dont-steer': "The car's front wheels do not steer",
+  'hands-off-wheel': 'His hands are not on the steering wheel',
+  'sprint-not-held': 'Sprint is not tied to holding L3',
+  'carried-not-seen': 'A thing he carries is not in his hands',
+  'walks-through': 'He walks through things',
   'cannot-get-out': 'Frank cannot get out of the cab',
   'cannot-get-in': 'Frank cannot get back into the cab',
   'reset-wrong': 'Reset does not put him back at the start',
@@ -38,6 +49,15 @@ export const KIND_WORDS = {
   'pause-stuck': 'The game will not come back from the pause',
   'reload-wrong': 'A reload does not put things back as saved',
   'drill-not-done': 'A drill cannot be completed by following its cues',
+  'feel-outside': 'A feel number is outside the band measured from the reference games',
+  'grip-wrong': "The cab's grip does not follow the wet road's rule",
+  'chase-car-missing': 'The chase has no chasing car',
+  'chase-car-hits': 'The chasing car drives into the cab',
+  'take-car-failed': 'Frank cannot take a parked car and drive it',
+  'engine-silent': 'The engine is not heard',
+  'engine-flat': "The engine's note does not rise with the revs",
+  'gear-change-missing': 'The cab never changes gear',
+  'gear-dip-missing': 'A gear change is not heard',
   'pad-check-dead': 'Pad buttons that do not light on the pad check',
   'no-control': 'The player never gets control',
   'tester-error': "The tester's own script broke here",
@@ -51,7 +71,7 @@ export function writeReport(out, run) {
   const judged = run.judged.filter((j) => j.real);
   const testerBroke = run.groups.filter((g) => g.kind === 'tester-error');
   const notYet = machine.length > 0 || judged.length > 0;
-  const verdict = notYet ? 'NOT YET' : run.model.on ? 'GOOD TO PLAY' : 'GOOD TO PLAY (machine checks only; no judge ran)';
+  const verdict = notYet ? 'NOT YET' : run.model.on || run.judgedOutside ? 'GOOD TO PLAY' : 'NOT JUDGED: nobody has looked at it yet, so it does not go to him';
   const L = [];
   L.push(`# ${run.labName}: ${verdict}`, '');
   L.push(`Build ${run.build || 'unknown'}, seed ${run.seed}, ${run.when}. ${run.scripts.length} checklist scripts played through the game's test door${run.free ? `, then ${run.free.minutes} minutes of free play` : ''}; ${run.steps} logic steps (${(run.steps / 3600).toFixed(1)} minutes of game time).`, '');
@@ -59,6 +79,7 @@ export function writeReport(out, run) {
   else L.push('No machine check tripped' + (run.model.on ? ' and the judge found nothing a player would mind.' : '.'), '');
   if (run.model.verdict) L.push(`The judge's verdict: ${run.model.verdict.verdict || '(none)'}. ${plain(run.model.verdict.reason || run.model.verdict.error || '')}`, '');
   if (!run.model.on) L.push('The model judge did not run (--no-model): how the game looks (placeholder parts, ugly or confusing pictures) is not judged in this report. The pictures it would judge are listed under "Left to the judge".', '');
+  L.push(...hisPlayLines(run.hisplay));
   let n = 0;
   if (machine.length) {
     L.push('## Faults found by the machine checks', '');
@@ -97,6 +118,8 @@ export function writeReport(out, run) {
     for (const k of looks) L.push(`- ${plain(k.why)} (list line ${k.listLine}): "${plain(k.question)}" ![look](${relative(out, k.path)})`);
     L.push('');
   }
+  if (run.feel && run.feel.rows.length) L.push(...feelReport(run.feel).lines);
+  if (run.engine) L.push('## The engine, heard', '', `R2 held from rest: ${run.engine.changes} gear changes; the note climbed ${run.engine.rise ? Math.round((run.engine.rise - 1) * 100) + '%' : '(not measured)'} in first gear; silent on ${run.engine.silent} of ${run.engine.steps} steps; at each change: ${run.engine.perChange.map((p) => `into ${p.gear}, dip ${p.dip ? 'heard' : 'not heard'}, note down ${p.drop == null ? '?' : Math.round(p.drop * 100) + '%'}`).join('; ') || 'none'}. Read from what the game sends its mix (the frequency it sets on car_engine, each car_gear_dip it starts), each logic step.`, '');
   L.push('## The camera, measured', '');
   for (const c of run.camera) L.push(`- ${plain(c.where)}, ${c.device}: ${c.turnedDeg != null ? `turned ${c.turnedDeg} degrees (expected ${c.expectedDeg})` : `camera heights ${c.heights.join(', ')} m`}.`);
   L.push('');
@@ -116,7 +139,7 @@ export function writeReport(out, run) {
   // what the model layer costs for a run this long (per-call sizes measured as pictures of 1280 by 720, about 1,230
   // tokens each; thinking counted as output): screening four pictures a call on Sonnet, up to 25 candidates and the
   // verdict on Opus, and the free player's choices every two seconds on Sonnet
-  const frames = Math.round(run.steps / 60) + (run.looks || []).length;
+  const frames = Math.round(run.steps / 180) + (run.looks || []).length;
   const est = { frames, screenUsd: +(Math.ceil(frames / 4) * ((6320 * 3 + 2000 * 15) / 1e6)).toFixed(2), confirmUsd: +(25 * ((1830 * 4 + 2000 * 20) / 1e6)).toFixed(2), verdictUsd: +((3000 * 4 + 1500 * 20) / 1e6).toFixed(2), freeUsdPerMinute: +(30 * ((1930 * 3 + 1200 * 15) / 1e6)).toFixed(2) };
   est.totalWith3MinFreePlay = +(est.screenUsd + est.confirmUsd + est.verdictUsd + 3 * est.freeUsdPerMinute).toFixed(2);
   run.estimate = est;
@@ -125,7 +148,7 @@ export function writeReport(out, run) {
   const fj = { lab: run.lab, labName: run.labName, verdict: notYet ? 'NOT YET' : 'GOOD TO PLAY', judged: run.model.on, build: run.build, seed: run.seed, when: run.when,
     faults: [...machine.map((g) => ({ id: g.id, source: 'machine', kind: g.kind, title: KIND_WORDS[g.kind] || g.kind, detail: g.first.detail, where: g.where, count: g.count, scripts: g.scripts, firstStep: g.first.step, label: g.first.label, worst: g.worst, picture: g.picture ? relative(out, g.picture) : null, replay: g.replay ? relative(out, g.replay) : null })),
       ...judged.map((j) => ({ id: j.id, source: 'judge', kind: 'judged', title: j.title, detail: j.reason, severity: j.severity, script: j.script, label: j.label, count: j.count || 1, picture: j.picture ? relative(out, j.picture) : null }))],
-    looks: looks.map((k) => ({ listLine: k.listLine, question: k.question, picture: relative(out, k.path) })), camera: run.camera, perf: run.perf, model: run.model, estimate: run.estimate, scripts: run.scripts };
+    looks: looks.map((k) => ({ listLine: k.listLine, question: k.question, picture: relative(out, k.path) })), feel: run.feel, engine: run.engine || null, camera: run.camera, perf: run.perf, model: run.model, estimate: run.estimate, scripts: run.scripts };
   writeFileSync(join(out, 'faults.json'), JSON.stringify(fj, null, 1));
   return fj;
 }

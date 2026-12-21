@@ -64,7 +64,12 @@ async function steer(s, v, device) {
 }
 async function gas(s, on, device) { if (device === 'pad') return on ? s.padDown('PadRT') : s.padUp('PadRT'); return s.key('KeyW', on ? 'down' : 'up'); }
 async function brake(s, on, device) { if (device === 'pad') return on ? s.padDown('PadLT') : s.padUp('PadLT'); return s.key('KeyS', on ? 'down' : 'up'); }
-async function stopCab(s, device, secs = 1.5) { await gas(s, false, device); await steer(s, 0, device); await brake(s, true, device); await s.seconds(secs); await brake(s, false, device); }
+// brakes until the cab stands (at most secs), then lets go: the brake held on at a standstill is the automatic's reverse
+async function stopCab(s, device, secs = 1.5) {
+  await gas(s, false, device); await steer(s, 0, device); await brake(s, true, device);
+  for (let n = 0; n < secs * 20 && Math.abs((await s.state()).car.v) > 0.3; n++) await s.ticks(3);
+  await brake(s, false, device);
+}
 // Drives toward a point: speed in m/s (Infinity: the throttle held), reverse: the cab's tail first. Stops on arrival,
 // on contact (the speed falls away while the throttle is held) or after maxS seconds.
 async function driveTo(s, tgt, { speed = 8, device = 'pad', maxS = 14, within = 3, reverse = false, through = 0 } = {}) {
@@ -117,6 +122,14 @@ async function cameraCheck(s, where, { device = 'pad', seconds: secs = 2, full =
 // ---------- the Driving yard ----------
 const XBOX = { A: 'PadA', B: 'PadB', X: 'PadX', Y: 'PadY', LB: 'PadLB', RB: 'PadRB', LT: 'PadLT', RT: 'PadRT' };
 async function getOut(s, device) {
+  // a player stops the cab before getting out (the prompt shows only once it stands): brake until it stands, up to 4 s
+  // (the brake is let go the moment it stands: held on at a standstill it is the automatic's reverse)
+  const dv = device === 'pad' ? 'pad' : 'keyboard';
+  if (Math.abs((await s.state()).car.v) > 0.3) {
+    await gas(s, false, dv); await steer(s, 0, dv); await brake(s, true, dv);
+    for (let n = 0; n < 80 && Math.abs((await s.state()).car.v) > 0.3; n++) await s.ticks(3);
+    await brake(s, false, dv); await s.ticks(6);
+  }
   const rd = await s.readout();
   const p = (rd.prompts || []).find((x) => /get out|leave|exit/i.test(x));
   const g = p && p.match(/^\[(.+?)\]/), shown = g ? g[1] : null;
@@ -153,8 +166,9 @@ async function getIn(s, device) {
   const p = (rd.prompts || []).find((x) => /get in|drive|cab/i.test(x));
   if (device === 'pad') { const g = p && p.match(/^\[(.+?)\]/); const c = (g && (GLYPH[g[1].toUpperCase()] || GLYPH[g[1]])) || 'PadY'; await s.padDown(c); await s.ticks(4); await s.padUp(c); }
   else { const g = p && p.match(/^\[([A-Z])\]/); await s.tap(g ? 'Key' + g[1] : 'KeyE'); }
-  await s.seconds(1.5);
-  return { in: (await s.state()).tom.inCar, prompt: p || null };
+  // getting in walks him to the door and seats him (about 2 s): wait up to 3 s, as a player would
+  for (let t = 0; t < 3; t += 0.25) { await s.seconds(0.25); if ((await s.state()).tom.inCar) return { in: true, prompt: p || null }; }
+  return { in: false, prompt: p || null };
 }
 async function outAndIn(s, device, where) {
   const r = await getOut(s, device);
@@ -166,9 +180,15 @@ async function outAndIn(s, device, where) {
   const b = await getIn(s, device);
   if (!b.in) await fail(s, 'cannot-get-in', `${where}: on the ${device}, Frank could not get back into the cab (prompt: ${b.prompt || 'none'})`);
 }
-async function reset(s, device) { if (device === 'pad') { await s.padDown('PadY'); await s.ticks(3); await s.padUp('PadY'); } else await s.tap('KeyR'); await s.seconds(1); }
+// Reset as the lab's own data names it (data/labs.json: the walking lab's reset, the yard's drive_yard.reset); the
+// yard's moved off Triangle on 17 Dec, so a Reset is never assumed to be one button
+let RESET = { walk: { key: 'KeyR', pad: 'PadY' }, drive: { key: 'KeyR', pad: 'PadY' } };
+export function setResets(LABS) { RESET = { walk: LABS.reset || RESET.walk, drive: (LABS.drive_yard && LABS.drive_yard.reset) || LABS.reset || RESET.drive }; }
+const resetName = (lab) => `${PAD_NAME[RESET[lab].pad] || RESET[lab].pad} or ${String(RESET[lab].key).replace(/^Key/, '')}`;
+async function reset(s, device, lab = 'walk') { const r = RESET[lab]; if (device === 'pad') { await s.padDown(r.pad); await s.ticks(3); await s.padUp(r.pad); } else await s.tap(r.key); await s.seconds(1); }
 
 export function driveScripts({ MAP, LABS, quick = false }) {
+  setResets(LABS);
   const yard = LABS.drive_yard;
   const S = [];
   S.push({ name: 'drive-basics-pad', device: 'pad', run: async (s) => {
@@ -181,12 +201,12 @@ export function driveScripts({ MAP, LABS, quick = false }) {
     s.label = 'pad: reverse on a held L2';
     await s.expectMoves(true, 'L2 at a standstill (reverse)'); await brake(s, true, 'pad'); await s.seconds(3); await brake(s, false, 'pad'); await s.expectMoves(false);
     s.label = 'pad: handbrake turn';
-    await gas(s, true, 'pad'); await s.seconds(2.5); await s.stick('L', -1, 0); await s.padDown('PadA'); await s.seconds(1.2); await s.padUp('PadA'); await s.stick('L', 0, 0); await gas(s, false, 'pad'); await s.seconds(1.5);
+    await gas(s, true, 'pad'); await s.seconds(2.5); await s.stick('L', -1, 0); await s.padDown('PadB'); await s.seconds(1.2); await s.padUp('PadB'); /* verb:drive: Circle is the handbrake at the wheel */ await s.stick('L', 0, 0); await gas(s, false, 'pad'); await s.seconds(1.5);
     await s.keyframe('after a handbrake turn');
     s.label = 'pad: reset';
-    await reset(s, 'pad');
+    await reset(s, 'pad', 'drive');
     const st = await s.state();
-    if (Math.hypot(st.car.x - yard.start.x, st.car.y - yard.start.y) > 1) await fail(s, 'reset-wrong', `Reset (Triangle) left the cab ${Math.hypot(st.car.x - yard.start.x, st.car.y - yard.start.y).toFixed(1)} m from the yard's start`);
+    if (Math.hypot(st.car.x - yard.start.x, st.car.y - yard.start.y) > 1) await fail(s, 'reset-wrong', `Reset (${resetName('drive')}) left the cab ${Math.hypot(st.car.x - yard.start.x, st.car.y - yard.start.y).toFixed(1)} m from the yard's start`);
   } });
   S.push({ name: 'drive-basics-keys', device: 'keyboard', run: async (s) => {
     await enterYard(s, 'keyboard');
@@ -292,7 +312,7 @@ export function driveScripts({ MAP, LABS, quick = false }) {
       if (!quick && ['building', 'thing', 'water edge'].includes(t.kind)) passes.push({ how: 'tail first at low speed', ang: 0, speed: 3, reverse: true });
       for (const p of passes) {
         s.label = `${t.name} (${t.kind}), ${p.how}`;
-        await reset(s, 'pad');
+        await reset(s, 'pad', 'drive');
         const st = await s.state();
         const base = Math.atan2(t.x - st.car.x, t.y - st.car.y) + p.ang;
         const dx = Math.sin(base), dy = Math.cos(base);
@@ -343,6 +363,28 @@ async function walkTo(s, tgt, { maxS = 12, within = 0.6, run = false } = {}) {
   await s.stick('L', 0, 0); if (run) await s.key('ShiftLeft', 'up');
   return best;
 }
+// the pick, as a player reads it: the combined prompt's lines (split at " / "), the one sharing most words with the
+// cue's "choose the ..." phrase; the pick opened by the pad button the cue names in brackets (pad LB), else L1
+async function pickAsCue(s, cue) {
+  const want = (cue.match(/choose (?:the )?(.+)$/) || [])[1] || '';
+  const words = want.split(/[^a-z']+/).filter((w) => w.length > 2 && w !== 'the');
+  const rd = await s.readout();
+  const combined = (rd.prompts || []).find((p) => p.includes(' / '));
+  if (!combined || !words.length) return;
+  const lines = combined.replace(/^\[[^\]]*\]\s*/, '').split(' / ').map((x) => x.toLowerCase());
+  let best = -1, score = 0;
+  lines.forEach((l, i) => { const n = words.filter((w) => l.includes(w)).length; if (n > score) { score = n; best = i; } });
+  if (best < 0) return;
+  const named = (cue.match(/\(pad (\w+)\)/) || [])[1];
+  const open = named && GLYPH[named.toUpperCase()] ? GLYPH[named.toUpperCase()] : named && XBOX[named.toUpperCase()] ? XBOX[named.toUpperCase()] : 'PadLB';
+  await s.padTap(open);
+  let up = false;
+  for (let n = 0; n < 30 && !up; n++) { await s.ticks(1); up = ((await s.readout()).panels || []).some((x) => /pick which/i.test(x)); }
+  if (!up) return;
+  for (let i = 0; i < best; i++) { await s.padTap('PadDown'); await s.ticks(2); }
+  await s.padTap('PadA');
+  await s.ticks(40);
+}
 // follows a drill's goals as its cues say, by the pad: walks the way the drill faces (or into its wet strip when the
 // goal is the wet ground), runs by L3 when the cue says run, slow by a light stick when it says slowly
 async function doDrill(s, drill, MAP, limitS = 45) {
@@ -364,7 +406,12 @@ async function doDrill(s, drill, MAP, limitS = 45) {
       } else if (wet && /wet/.test(String(g.surface || '') + cue)) { const cx = (wet.x0 + wet.x1) / 2, cy = (wet.y0 + wet.y1) / 2; if (st.tom.x < wet.x0 || st.tom.x > wet.x1 || st.tom.y < wet.y0 || st.tom.y > wet.y1) bearing = Math.atan2(cx - st.tom.x, cy - st.tom.y); }
       else if (wet && /dry/.test(cue) && st.tom.x >= wet.x0 - 1 && st.tom.x <= wet.x1 && st.tom.y >= wet.y0 && st.tom.y <= wet.y1) bearing = drill.start.ang + PI;
       await walkDir(s, bearing, g.gait === 'gait_slow_walk' || /slow/.test(cue) ? 0.35 : 1);
-    } else if (g.kind === 'turn' || g.kind === 'inside_turn') { await setRun(false); await s.stick('L', g.dir > 0 ? 0.8 : -0.8, 0.6); }
+    } else if (g.kind === 'turn') { await setRun(false); await s.stick('L', g.dir > 0 ? 0.8 : -0.8, 0.6); }
+    // in a room the camera stands still: a player turns by pushing the stick the way the cue says, all the way
+    else if (g.kind === 'inside_turn') { await setRun(false); await s.stick('L', (g.dir || (/right/.test(cue) ? 1 : -1)) > 0 ? 1 : -1, 0); }
+    // a choice under one prompt ("... opens the pick: choose the stair door"): open the pick with the button the cue
+    // names, step down to the line that best matches what the cue says to choose, and give it (Cross)
+    else if (g.kind === 'in_room') { await setRun(false); await s.stick('L', 0, 0); await pickAsCue(s, cue); }
     else if (g.kind === 'enter' || g.kind === 'leave') { await setRun(false); await walkDir(s, drill.start.ang, 0.6); await s.ticks(10); await s.stick('L', 0, 0); await s.padTap('PadA'); }
     else if (g.kind === 'camera_away') await s.stick('L', 1, 0);
     else if (g.kind === 'recentred') { await s.stick('L', 0, 0); await s.padTap('PadRS'); }
@@ -376,6 +423,7 @@ async function doDrill(s, drill, MAP, limitS = 45) {
   return (await s.state()).lab;
 }
 export function walkScripts({ MAP, LABS, quick = false }) {
+  setResets(LABS);
   const S = [];
   S.push({ name: 'walk-pad-check', device: 'pad', run: async (s) => {
     await enterWalkLab(s, 'pad');
@@ -408,7 +456,7 @@ export function walkScripts({ MAP, LABS, quick = false }) {
       await reset(s, 'pad');
       const st = await s.state();
       const off = Math.hypot(st.tom.x - d.start.x, st.tom.y - d.start.y);
-      if (st.tom.space === 'street' && (!d.start.space || d.start.space === 'street') && off > 0.8) await fail(s, 'reset-wrong', `${d.name}: Reset (Triangle) left Frank ${off.toFixed(1)} m from the drill's start`);
+      if (st.tom.space === 'street' && (!d.start.space || d.start.space === 'street') && off > 0.8) await fail(s, 'reset-wrong', `${d.name}: Reset (${resetName('walk')}) left Frank ${off.toFixed(1)} m from the drill's start`);
       // the edges near this drill's start (street drills only)
       if (d.start.space && d.start.space !== 'street') return;
       const T = walkTargets(MAP, d.start, ctx.scanFor(d.start), { per: quick ? 1 : 2 }).slice(0, quick ? 4 : 99);
@@ -446,4 +494,4 @@ export async function getOutAt(s, device, where, ctx) {
   }
   await outAndIn(s, device, `on ${where === 'flat' ? 'flat ground' : where === 'wall' ? 'ground against a wall' : 'a slope'}`);
 }
-export { driveTargets, cameraCheck };
+export { driveTargets, cameraCheck, getOut, getIn, walkTo, walkDir, reset, fail, gas, brake, stopCab, waitControl, menu, GLYPH, PAD_NAME };

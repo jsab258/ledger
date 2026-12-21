@@ -13,7 +13,7 @@ His words, 22:04, after five minutes in the Driving yard: "I dont like it at all
 7. L3: built as a toggle because the verb book says so (data/verbs.json key.run). His word now: sprint only while held.
 8. Animations: his eye; stock clips.
 9. The box: true. src/render/sync.js hides it once picked up and nothing is drawn in his hands.
-10. Walks through things: to be pinned by the new check below.
+10. Walks through things: true. The tester's new sweep finds the end of the yard's low concrete wall and an open yard gate he can stand inside; the box is swept too.
 
 ## Why the tester let it through
 
@@ -26,3 +26,5 @@ His words, 22:04, after five minutes in the Driving yard: "I dont like it at all
 ## The run
 
 PROMPT.txt (a /goal, 3,912 characters). His idea with these changes: film measured against film by one tool; targets fixed before building; GTA VI sets weight, response, animation and camera while the period sets speed and consequences; his ten faults are the first rows; a second measurer works blind; the result is kept separate enough to move into our game. After the Night Landing, so that Frank's export is reused and the graphics card is not shared.
+
+His word of 21 Dec 22:16: "Driving first". It starts before the Night Landing.

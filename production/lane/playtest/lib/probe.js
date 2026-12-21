@@ -264,22 +264,11 @@
       if (v !== undefined && v !== null && !fin(v)) trip('nan', `${n} is not a number (${v})`);
     if (c && fin(c.v) && Math.abs(c.v) > PT.cfg.runawayMps) trip('runaway', `the cab's speed reads ${c.v.toFixed(1)} m/s`, { value: c.v });
     const inCar = !!t.inCar;
-    // the cab's wheels against the drawn ground (logic pose, the drawn height of the last frame)
+    // the cab's wheels against the drawn ground are checked at each drawn frame (afterDraw), the wheels where the
+    // cab is drawn and the ground drawn in that same frame. (Till 18 Dec this ran each logic step with the car's
+    // logic place and the last drawn frame's height: on a slope at speed the height lagged up to a second behind,
+    // which read as sinking where the cab sat on the ground.)
     if (inCar && G.lab && G.lab.drive) {
-      const ws = cabWheelsLogic();
-      if (ws) {
-        let worst = null, above = 0, over = 0;
-        for (const w of ws) {
-          const g = PT.groundAtMap(w.x, w.y, w.up + 2.5);
-          if (!g) { over++; continue; }
-          const under = g.z - w.up;
-          if (!worst || under > worst.under) worst = { under, x: w.x, y: w.y, mesh: g.mesh, water: g.water };
-          if (w.up - g.z > PT.cfg.floatTolM) above++;
-        }
-        if (worst && worst.under > PT.cfg.groundTolM) trip('cab-under-ground', `a wheel of the cab is ${worst.under.toFixed(2)} m under the drawn ground (${worst.mesh})`, { value: worst.under, x: worst.x, y: worst.y });
-        if (above === 4) trip('cab-floating', `all four wheels of the cab are over ${PT.cfg.floatTolM} m above the drawn ground`, { x: c.x, y: c.z });
-        if (over === 4) trip('cab-off-ground', 'no drawn ground at all under the cab', { x: c.x, y: c.z });
-      }
       // the cab's inset footprint inside a solid of the map (a wall, a building)
       if (PT.cabBox) {
         const s = Math.sin(c.ang), co = Math.cos(c.ang), inset = 0.35;
@@ -305,8 +294,15 @@
     orbitStep();
     // the camera jumping: more than camJumpM in one logic step while what it follows moved under a metre
     const cam = cameraNow(), tgt = inCar ? [c.x, c.z] : [t.x, t.z], lc = PT.lastCam;
-    if (cam && lc && Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z) > 1.5 && Math.hypot(tgt[0] - lc.tx, tgt[1] - lc.ty) < 1) trip('camera-jump', `the camera jumped ${Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z).toFixed(1)} m in one step while ${inCar ? 'the cab' : 'Frank'} hardly moved`, { x: tgt[0], y: tgt[1] });
+    // a cut the game itself makes (through a door into another room, a reset: player.js snapCam counts them in
+    // LEDGER.cam.cuts) is not a jump
+    const cuts = lg && lg.cam ? lg.cam.cuts || 0 : 0, cutNow = cuts !== (PT.lastCuts || 0);
+    PT.lastCuts = cuts;
+    if (cam && lc && !cutNow && !(PT.steps <= (PT.cutUntil || -1)) && Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z) > 1.5 && Math.hypot(tgt[0] - lc.tx, tgt[1] - lc.ty) < 1) trip('camera-jump', `the camera jumped ${Math.hypot(cam.x - lc.x, cam.y - lc.y, cam.z - lc.z).toFixed(1)} m in one step while ${inCar ? 'the cab' : 'Frank'} hardly moved`, { x: tgt[0], y: tgt[1] });
     if (cam) PT.lastCam = { x: cam.x, y: cam.y, z: cam.z, tx: tgt[0], ty: tgt[1] };
+    // test setup for the fist drills (lib/feel.mjs, as feel_numbers.py): the man struck stands still unless staggered
+    if (PT.keepStill && lg.F && lg.F.foes) for (const f of lg.F.foes) if (f.st !== 'stagger' && f.st !== 'still') f.st = 'still';
+    if (PT.feelOn && PT.feelRec.length < 20000) PT.feelRec.push(feelSample());
   }
   function wrapStep() {
     const lg = L(); if (!lg || lg.__ptWrapped) return false;
@@ -315,6 +311,144 @@
     lg.__ptWrapped = true;
     return true;
   }
+  // ---------- his playtest of 21 Dec (lib/hisplay.mjs): what is drawn, part by part ----------
+  const shownObj = (o) => { for (let e = o; e; e = e.parent) if (!e.visible) return false; return true; };
+  const drivenGroup = () => {
+    const lg = L(), c = (lg.G.lab && lg.G.lab.driving) || lg.G.car, T = lg.THREE; let best = null, bd = 4;
+    lg.scene.updateMatrixWorld(true);
+    lg.scene.traverse((o) => { if (!/^(cab|yard car|car)\b/.test(o.name || '') || !o.children || o.children.length < 3 || !shownObj(o)) return; const v = new T.Vector3().setFromMatrixPosition(o.matrixWorld), d = Math.hypot(v.x - c.x, v.z - wz(c.z)); if (d < bd) { bd = d; best = o; } });
+    return best;
+  };
+  // the driver's hands: the hand bones of the figure nearest a point
+  const handsNear = (x, y, z, within) => {
+    const lg = L(), T = lg.THREE, out = []; const v = new T.Vector3(); let best = null, bd = within;
+    lg.scene.traverse((o) => { if (!o.isBone || !/hand[._ ]?(l|r|left|right)$|^(left|right)[._ ]?hand$/i.test(o.name || '') || !shownObj(o)) return; v.setFromMatrixPosition(o.matrixWorld); const d = Math.hypot(v.x - x, v.z - z); if (d < within) out.push({ name: o.name, x: v.x, y: v.y, z: v.z, d }); });
+    return out.sort((a, b) => a.d - b.d).slice(0, 2);
+  };
+  // the car he drives: its wheels and its steering wheel as parts of their own (a mesh or group named so, whose own
+  // place turns it), and how far his hands are from the steering wheel's rim
+  PT.carParts = () => {
+    const lg = L(), T = lg.THREE, g = drivenGroup(); if (!g) return { car: null, wheels: [], steering: null, hands: [] };
+    g.updateMatrixWorld(true); const wheels = []; let st = null;
+    g.traverse((o) => {
+      const n = (o.name || '').toLowerCase();
+      if (/steering/.test(n)) { if (!st) st = o; return; }
+      if (!/wheel/.test(n) || (o.parent && /wheel/.test((o.parent.name || '').toLowerCase()) && o.parent !== g)) return;
+      const b = new T.Box3().setFromObject(o), w = b.max.x - b.min.x, d = b.max.z - b.min.z;
+      if (Math.max(w, d) > 1.1) return; // all the wheels in one piece, not a wheel
+      const e = new T.Euler().setFromQuaternion(o.quaternion, 'YXZ');
+      wheels.push({ name: o.name, q: o.quaternion.toArray().concat(o.children.flatMap((c) => c.quaternion.toArray())).map((x) => +x.toFixed(4)), steer: Math.abs(e.y) });
+    });
+    const c = lg.G.car, res = { car: g.name, wheels, steering: null, hands: [] };
+    if (st) {
+      const b = new T.Box3().setFromObject(st), m = b.getCenter(new T.Vector3()), sz = b.getSize(new T.Vector3()), R = Math.max(sz.x, sz.y, sz.z) / 2;
+      res.steering = { name: st.name, q: st.quaternion.toArray().map((x) => +x.toFixed(4)), radius: R };
+      res.hands = handsNear(m.x, m.y, m.z, 1.2).map((h) => ({ name: h.name, gap: Math.abs(Math.hypot(h.x - m.x, h.y - m.y, h.z - m.z) - R) }));
+    }
+    return res;
+  };
+  // what he carries, and whether anything of a carried thing's size is drawn by his body
+  PT.inHands = () => {
+    const lg = L(), T = lg.THREE, t = lg.G.tom, carry = t.carry || null; let seen = null;
+    lg.scene.updateMatrixWorld(true);
+    const X = t.x, Z = wz(t.z), b = new T.Box3(), m = new T.Vector3(), s = new T.Vector3();
+    lg.scene.traverse((o) => {
+      if (seen || !o.isMesh || o.isSkinnedMesh || !o.geometry || !shownObj(o)) return;
+      b.setFromObject(o); b.getCenter(m); b.getSize(s);
+      const big = Math.max(s.x, s.y, s.z); if (big < 0.12 || big > 1.3 || s.y < 0.05) return;
+      if (Math.hypot(m.x - X, m.z - Z) < 0.75 && m.y > 0.45 && m.y < 1.7) seen = o.name || 'a thing by his body';
+    });
+    return { carry, seen };
+  };
+  // everything drawn standing 0.35 to 2.5 m tall in a box of the map that the game would let him stand inside: the
+  // drawn faces are laid on a 0.2 m grid, and each covered square is asked of the game's own test of where he can stand
+  PT.walkThrough = (x0, y0, x1, y1) => {
+    const lg = L(), T = lg.THREE; if (!lg.standable) return [];
+    const S = 0.2, W = Math.ceil((x1 - x0) / S), H = Math.ceil((y1 - y0) / S), top = new Float32Array(W * H), who = new Array(W * H);
+    const v = [new T.Vector3(), new T.Vector3(), new T.Vector3()], t = lg.G.tom;
+    lg.scene.updateMatrixWorld(true);
+    lg.scene.traverse((o) => {
+      if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || !o.geometry || !o.material || !shownObj(o)) return;
+      const ms = Array.isArray(o.material) ? o.material : [o.material], ud = ms[0].userData || {};
+      if (ud.ground || ud.kind === 'water' || ms.every((m) => m.transparent && m.opacity < 0.2) || /shadow|sky|light|glow|rain|beam/i.test(o.name || '')) return;
+      const p = o.geometry.attributes.position; if (!p) return;
+      const idx = o.geometry.index ? o.geometry.index.array : null, n = idx ? idx.length : p.count;
+      for (let i = 0; i + 2 < n; i += 3) {
+        for (let k = 0; k < 3; k++) v[k].fromBufferAttribute(p, idx ? idx[i + k] : i + k).applyMatrix4(o.matrixWorld);
+        const mx = Math.min(v[0].x, v[1].x, v[2].x), Mx = Math.max(v[0].x, v[1].x, v[2].x), mz = Math.min(v[0].z, v[1].z, v[2].z), Mz = Math.max(v[0].z, v[1].z, v[2].z);
+        if (Mx < x0 || mx > x1 || Mz < wz(y1) || mz > wz(y0) || Mx - mx > 30 || Mz - mz > 30) continue;
+        const e1 = v[0].distanceTo(v[1]), e2 = v[0].distanceTo(v[2]), e3 = v[1].distanceTo(v[2]), N = Math.max(1, Math.min(160, Math.ceil(Math.max(e1, e2, e3) / (S * 0.7))));
+        for (let a = 0; a <= N; a++) for (let c = 0; c <= N - a; c++) {
+          const u = a / N, w = c / N, q = 1 - u - w, x = v[0].x * q + v[1].x * u + v[2].x * w, y = v[0].y * q + v[1].y * u + v[2].y * w, z = v[0].z * q + v[1].z * u + v[2].z * w;
+          const gx = Math.floor((x - x0) / S), my = -(z - PT.offZ), gy = Math.floor((my - y0) / S); if (gx < 0 || gy < 0 || gx >= W || gy >= H) continue;
+          const g = groundAtWorld(x, z, y + 0.05), up = g ? y - g.y : null; if (up == null || up < 0.35 || up > 2.5) continue;
+          const j = gy * W + gx; if (up > top[j]) { top[j] = up; who[j] = o.name || (o.parent && o.parent.name) || ''; }
+        }
+      }
+    });
+    const bad = new Uint8Array(W * H);
+    for (let gy = 0; gy < H; gy++) for (let gx = 0; gx < W; gx++) { const j = gy * W + gx; if (!top[j]) continue; const x = x0 + (gx + 0.5) * S, y = y0 + (gy + 0.5) * S; if (Math.hypot(x - t.x, y - t.z) < 1) continue; if (lg.standable(x, y)) bad[j] = 1; }
+    const out = [], seen = new Uint8Array(W * H);
+    for (let j = 0; j < W * H; j++) {
+      if (!bad[j] || seen[j]) continue;
+      const st = [j]; seen[j] = 1; let a0 = W, a1 = 0, b0 = H, b1 = 0, n = 0, h = 0; const names = {};
+      while (st.length) { const k = st.pop(), gx = k % W, gy = (k / W) | 0; n++; h = Math.max(h, top[k]); names[who[k]] = (names[who[k]] || 0) + 1; a0 = Math.min(a0, gx); a1 = Math.max(a1, gx); b0 = Math.min(b0, gy); b1 = Math.max(b1, gy);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const X = gx + dx, Y = gy + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const m = Y * W + X; if (bad[m] && !seen[m]) { seen[m] = 1; st.push(m); } } }
+      if (n < 3) continue;
+      out.push({ x: x0 + ((a0 + a1 + 1) / 2) * S, y: y0 + ((b0 + b1 + 1) / 2) * S, w: (a1 - a0 + 1) * S, d: (b1 - b0 + 1) * S, h, n, name: Object.entries(names).sort((p, q) => q[1] - p[1])[0][0] });
+    }
+    return out.sort((p, q) => q.n - p.n);
+  };
+  // ---------- feel: one sample a logic step while a feel drill records (lib/feel.mjs measures them; the
+  // measures are tools/lane/gate/feel_numbers.py's, read from positions step to step, never from a speed variable) ----------
+  PT.feelOn = false; PT.feelRec = [];
+  function feelSample() {
+    const lg = L(), G = lg.G, t = G.tom, c = G.car, F = lg.F || {}, k = lg.cam || {}, cam = lg.camera, T = lg.THREE;
+    const cn = cameraNow();
+    const P = F.on && F.T ? F.T : null, foe = P && F.foes ? F.foes.find((f) => f.P === P) : null;
+    let inF = null, feetF = null;
+    if (P && cam && T) {
+      const v = new T.Vector3(P.x, 1.2, wz(P.z)).project(cam), w = new T.Vector3(P.x, 0.05, wz(P.z)).project(cam);
+      inF = Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1 && v.z < 1; feetF = Math.abs(w.x) <= 1 && Math.abs(w.y) <= 1 && w.z < 1;
+    }
+    let foot = null;
+    if (!t.inCar) { const g = groundAtWorld(t.x, wz(t.z), (t.y || 0) + 1.5); foot = g ? g.y : null; }
+    return { step: PT.steps, tx: t.x, tz: t.z, tang: t.ang, inCar: !!t.inCar, run: !!t.run, slow: !!t.slow, space: t.space,
+      cx: c.x, cz: c.z, cang: c.ang, cv: c.v,
+      camx: cn ? cn.x : null, camy: cn ? cn.y : null, camz: cn ? -(cn.z - PT.offZ) : null, foot,
+      lookx: k.tx, looky: k.ty, lookz: k.tz, yaw: k.yaw, pitch: k.pitch, vfov: cam ? cam.fov : null, aspect: cam ? cam.aspect : null,
+      fight: !!F.on, st: F.st || null, stop: F.stop || 0, foeHurt: P ? P.hurt : null, foeSt: foe ? foe.st : null, inFrame: inF, feetInFrame: feetF,
+      eng: PT.sound.engHz, engOn: PT.sound.engOn, dips: PT.sound.dips.length };
+  }
+  PT.feelStart = () => { PT.feelRec = []; PT.feelOn = true; return true; };
+  PT.feelTake = () => { const r = PT.feelRec; PT.feelRec = []; return r; };
+  PT.feelStop = () => { PT.feelOn = false; return PT.feelTake(); };
+  // ---------- the sound the game asks for: its oscillators named by ledgerSound (car_engine, car_gear_dip) and
+  // the frequencies set on them. A read of what the game sends to the mix, so it works with the audio context
+  // suspended too (the page's own analyser read is the harness's reads.js, not installed: see README) ----------
+  PT.sound = { engHz: null, engOn: false, dips: [], oscs: [] };
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      const mk = AC.prototype.createOscillator;
+      AC.prototype.createOscillator = function () {
+        const o = mk.apply(this, arguments);
+        PT.sound.oscs.push(o);
+        if (PT.sound.oscs.length > 400) PT.sound.oscs.splice(0, 200);
+        const f = o.frequency, set = (v) => {
+          if (o.ledgerSound === 'car_engine') PT.sound.engHz = v;
+          return v;
+        };
+        for (const m of ['setTargetAtTime', 'setValueAtTime']) {
+          const g = f[m].bind(f);
+          f[m] = function (v) { set(v); return g.apply(null, arguments); };
+        }
+        const st = o.start.bind(o);
+        o.start = function () { if (o.ledgerSound === 'car_gear_dip') PT.sound.dips.push({ step: PT.steps, hz: o.frequency.value }); if (o.ledgerSound === 'car_engine') PT.sound.engOn = true; return st.apply(null, arguments); };
+        return o;
+      };
+    }
+  } catch (e) { /* no audio in this page */ }
   PT.install = () => {
     wrapStep();
     PT.ground = null;
@@ -420,9 +554,17 @@
     const ws = G.tom.inCar ? cabWheelsDrawn() : null;
     if (ws) {
       d.cabY = ws.reduce((a, w) => a + w.y, 0) / 4;
-      if (G.lab && G.lab.drive) for (const w of ws) {
-        const g = groundAtWorld(w.x, w.z, w.y + 2.5);
-        if (g && g.y - w.y > PT.cfg.groundTolM) { trip('cab-under-ground', `drawn: a wheel of the cab is ${(g.y - w.y).toFixed(2)} m under the drawn ground (${g.mesh})`, { value: g.y - w.y, x: w.x, y: -(w.z - PT.offZ), drawn: true }); break; }
+      if (G.lab && G.lab.drive) {
+        let worst = null, above = 0, none = 0;
+        for (const w of ws) {
+          const g = groundAtWorld(w.x, w.z, w.y + 2.5);
+          if (!g) { none++; continue; }
+          if (!worst || g.y - w.y > worst.under) worst = { under: g.y - w.y, mesh: g.mesh, x: w.x, z: w.z };
+          if (w.y - g.y > PT.cfg.floatTolM) above++;
+        }
+        if (worst && worst.under > PT.cfg.groundTolM) trip('cab-under-ground', `a wheel of the cab is ${worst.under.toFixed(2)} m under the drawn ground (${worst.mesh})`, { value: worst.under, x: worst.x, y: -(worst.z - PT.offZ), drawn: true });
+        if (above === 4) trip('cab-floating', `all four wheels of the cab are over ${PT.cfg.floatTolM} m above the drawn ground`, { x: G.car.x, y: G.car.z });
+        if (none === 4) trip('cab-off-ground', 'no drawn ground at all under the cab', { x: G.car.x, y: G.car.z });
       }
     }
     if (!G.tom.inCar && G.tom.space === 'street') {

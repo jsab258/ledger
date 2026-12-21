@@ -19,3 +19,6 @@ look scene-light "Is this picture bright enough for a player to see Frank, the g
 never-say always /·/ -- 17 Dec, his play: dots between words ("MERIDIAN · ON THE HUMBER · OCTOBER 1990") are an AI tell; never anywhere on screen
 never-say always /[—–]| -- / -- AI tell (the humanizer skill, section 8): no em or en dashes on screen
 never-say always /\b(?:delve|tapestry|testament|pivotal|vibrant|nestled|showcas\w*|meticulous\w*|intricate|bolstered|garner\w*|underscor\w*|interplay|quietly)\b/i -- AI words (the humanizer skill, section 12), his rule of 17 Dec: no AI tells anywhere
+look cab-driver "Look at the driver through the side window. Are both hands on the steering wheel, and does he sit where a driver sits?" -- 21 Dec, his play: Frank's hands do not touch the steering wheel
+look cab-side "Would a player of a 2026 game call this car ugly? Name what gives it away: shape, paint, glass, wheels, lamps." -- 21 Dec, his play: "the car looks like shit"
+look frank-close "Would a player of a 2026 game call this man ugly or stiff? Name what gives it away: face, clothes, pose, feet." -- 21 Dec, his play: "animations look like shit"

@@ -10,7 +10,10 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { Session, serve, openBrowser, replay } from './lib/session.mjs';
 import { loadData, solids, driveTargets } from './lib/edges.mjs';
-import { driveScripts, walkScripts, cameraCheck, cameraState, getOutAt, enterYard, enterDrill } from './lib/checklist.mjs';
+import { driveScripts, walkScripts, cameraCheck, cameraState, getOutAt, enterYard, enterDrill, getOut, walkTo, walkDir, reset as resetFn, setResets, fail } from './lib/checklist.mjs';
+import { feelScripts, allBands, feelReport } from './lib/feel.mjs';
+import { b3Scripts } from './lib/b3.mjs';
+import { hisPlayScripts } from './lib/hisplay.mjs';
 import { parseList, neverSay, groundTol, driveAtKinds, listScript } from './lib/owner.mjs';
 import { callClaude, stubModel, Purse, screen, confirm, verdict, choose, MODELS } from './lib/model.mjs';
 import { writeReport, KIND_WORDS } from './lib/report.mjs';
@@ -39,11 +42,14 @@ async function doReplay() {
   const rec = JSON.parse(readFileSync(file, 'utf8'));
   const browser = await openBrowser(), server = await serve(dist);
   try {
-    const { MAP } = loadData(src);
+    const { MAP, LABS } = loadData(src);
     const out = file.replace(/\.json$/, '-replayed.jpg');
-    const r = await replay(rec, { browser, server, src, logDir: join(dirname(file), 'logs'), out, solids: solids(MAP) });
+    const rs = rec.lab === 'walk' ? LABS.reset : LABS.drive_yard.reset;
+    const r = await replay(rec, { browser, server, src, logDir: join(dirname(file), 'logs'), out, solids: solids(MAP), cutControls: new Set([rs.pad, rs.key]) });
     const kinds = {}; for (const t of r.trips) if (!t.perf) kinds[t.kind] = (kinds[t.kind] || 0) + 1;
-    console.log(JSON.stringify({ replayed: file, stopStep: rec.stopStep, picture: out, trips: kinds, readout: r.readout }, null, 1));
+    // each trip's step and words too (wrong-button words left out: they come every step), so a fix can be told apart from a moved fault
+    const seen = r.trips.filter((t) => !t.perf && t.kind !== 'prompt-wrong-buttons').slice(0, 20).map((t) => ({ kind: t.kind, step: t.step, detail: t.detail, label: t.label }));
+    console.log(JSON.stringify({ replayed: file, stopStep: rec.stopStep, tripStep: rec.trip && rec.trip.step, picture: out, trips: kinds, seen, readout: r.readout }, null, 1));
   } finally { await browser.close(); await server.close(); }
 }
 
@@ -73,7 +79,7 @@ async function main() {
     return log(`${fj.verdict}: ${fj.faults.length} faults; report at ${join(dir, 'REPORT.md')}`);
   }
   const lab = arg('--lab', 'drive');
-  if (!['drive', 'walk'].includes(lab)) throw new Error('--lab is drive or walk');
+  if (!['drive', 'walk', 'b3'].includes(lab)) throw new Error('--lab is drive, walk or b3');
   const out = resolve(arg('--out', `playtest-${lab}`));
   mkdirSync(out, { recursive: true });
   for (const d of ['pictures', 'replays', 'keyframes', 'logs']) mkdirSync(join(out, d), { recursive: true });
@@ -86,7 +92,12 @@ async function main() {
   const quick = flag('--quick');
   const only = arg('--only') ? new Set(arg('--only').split(',')) : null;
   const { MAP, LABS } = loadData(src);
-  const list = parseList(arg('--list') || join(here, 'checks', `${lab}.txt`));
+  const list = parseList(arg('--list') || join(here, 'checks', `${lab === 'b3' ? 'drive' : lab}.txt`));
+  // the feel bands: the sheets' (feel_numbers.py) and our own measurements of the reference games (--refs FILE)
+  const refsFile = arg('--refs') ? resolve(arg('--refs')) : null;
+  const bands = allBands(src, refsFile);
+  // keyframes every 3 s of game time: with the model on, for its judge; with --keyframes, kept for a judge outside
+  const keyOn = modelOn || flag('--keyframes');
   const never = neverSay(list), tol = groundTol(list);
   const call = stub ? stubModel(plant) : callClaude;
   const purse = new Purse(budget, stub);
@@ -95,7 +106,7 @@ async function main() {
   let browser = await openBrowser();
   const server = await serve(dist);
   const freshBrowser = async () => { try { await browser.close(); } catch {} browser = await openBrowser(); };
-  const run = { lab, labName: lab === 'drive' ? 'The Driving yard' : 'The walking lab (Walking and camera)', seed, when: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', scripts: [], groups: [], judged: [], looks: [], camera: [], perf: [], steps: 0, model: { on: modelOn, stub, budget, usd: 0, calls: 0, errors: [] } };
+  const run = { lab, labName: lab === 'drive' ? 'The Driving yard' : lab === 'b3' ? "The Driving yard's six drills (B3)" : 'The walking lab (Walking and camera)', refs: refsFile, feel: { rows: [], notes: [], drills: [] }, seed, when: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', scripts: [], groups: [], judged: [], looks: [], camera: [], perf: [], steps: 0, model: { on: modelOn, stub, budget, usd: 0, calls: 0, errors: [] } };
   const groups = new Map();
   let pictures = 0;
   const keyframes = [];
@@ -125,7 +136,7 @@ async function main() {
     {
       const s = await Session.open({ browser, server, src, seed, logDir: join(out, 'logs'), name: 'survey', lab, solids: solids(MAP) });
       run.build = s.build || null;
-      if (lab === 'drive') {
+      if (lab === 'drive' || lab === 'b3') {
         await enterYard(s, 'keyboard');
         const Y = LABS.drive_yard.yard, R = 120;
         const scan = await s.page.evaluate(([a, b, c, d]) => window.__pt.scanGround(a, b, c, d, 3), [Y.x0 - R, Y.y0 - R, Y.x1 + R, Y.y1 + R]);
@@ -145,17 +156,22 @@ async function main() {
       await s.close();
     }
     // ---------- the checklist ----------
-    let scripts = lab === 'drive' ? driveScripts({ MAP, LABS, quick }) : walkScripts({ MAP, LABS, quick });
-    const own = listScript(list, lab, { cameraCheck, cameraState, getOutAt });
+    let scripts = lab === 'drive' ? driveScripts({ MAP, LABS, quick }) : lab === 'b3' ? b3Scripts({ LABS }) : walkScripts({ MAP, LABS, quick });
+    setResets(LABS);
+    if (!flag('--no-feel')) scripts.push(...feelScripts({ lab, LABS, bands, enterYard, getOut, walkTo, walkDir, resetFn }));
+    // his playtest of 21 Dec, played again on every build of the yard (lib/hisplay.mjs)
+    if (lab === 'drive') scripts.unshift(...hisPlayScripts({ LABS, enterYard, getOut, walkTo, walkDir, resetFn, fail }));
+    const own = lab === 'b3' ? null : listScript(list, lab, { cameraCheck, cameraState, getOutAt }); // the yard's own list runs in the drive lab
     if (own) scripts.unshift(own);
     if (only) scripts = scripts.filter((x) => only.has(x.name));
     for (const sc of scripts) {
       log(`script ${sc.name}`);
       await freshBrowser();
       const s = await Session.open({ browser, server, src, seed, logDir: join(out, 'logs'), name: sc.name, lab, solids: solids(MAP), keyDir: join(out, 'keyframes') });
-      s.keyAll = modelOn; s.keyEvery = modelOn ? 60 : 0;
+      s.keyAll = keyOn; s.keyEvery = keyOn ? 180 : 0;
       await s.page.evaluate(([nv, t]) => { window.__pt.never = nv; if (t.cab) window.__pt.cfg.groundTolM = t.cab; if (t.frank) window.__pt.cfg.groundTolM = Math.min(window.__pt.cfg.groundTolM, t.frank); }, [never, tol]);
       if (plant) await s.page.evaluate((p) => window.__pt.plantFault(p), plant);
+      { const r = lab === 'walk' ? LABS.reset : LABS.drive_yard.reset; s.cutControls = new Set([r.pad, r.key]); }
       s.onTrip = tripper(s);
       const rec = { name: sc.name, device: sc.device, steps: 0, trips: 0, notes: s.notes };
       try { await sc.run(s, ctx); } catch (e) { rec.error = String(e && e.message || e).slice(0, 300); await s.onTrip({ kind: 'tester-error', detail: `the script ${sc.name} stopped: ${rec.error}`, step: s.step, script: sc.name, label: s.label }); }
@@ -169,6 +185,10 @@ async function main() {
       run.camera.push(...s.cameraResults);
       run.looks.push(...s.looks);
       keyframes.push(...s.keyframes);
+      if (s.feel && s.feel.recs) { mkdirSync(join(out, 'feel'), { recursive: true }); for (const [k, fr] of Object.entries(s.feel.recs)) writeFileSync(join(out, 'feel', `${sc.name}-${k.replace(/[^a-z0-9]+/gi, '-')}.jsonl`), fr.map((f) => JSON.stringify(f)).join('\n') + '\n'); delete s.feel.recs; }
+      if (s.feel) { run.feel.rows.push(...s.feel.rows.map((r) => Object.assign(r, { script: sc.name }))); run.feel.notes.push(...s.feel.notes); run.feel.drills.push(...s.feel.drills); }
+      if (s.hisplay) run.hisplay = (run.hisplay || []).concat(s.hisplay);
+      if (s.engine) run.engine = s.engine;
       await s.close();
       log(`  ${sc.name}: ${rec.steps} steps, ${rec.trips} trips${rec.error ? ', broke: ' + rec.error : ''}`);
     }
@@ -182,7 +202,7 @@ async function main() {
       const free = { minutes, decisions: 0, stopped: null };
       run.free = free;
       try {
-        if (lab === 'drive') await enterYard(s, 'pad'); else await enterDrill(s, 0, 'pad');
+        if (lab === 'drive' || lab === 'b3') await enterYard(s, 'pad'); else await enterDrill(s, 0, 'pad');
         s.label = 'free play';
         s.keyAll = true;
         const end = s.step + minutes * 3600;
@@ -257,12 +277,21 @@ async function main() {
       keep.where = `${gs.length} places; the worst ${keep.where.replace(/^around /, 'around ')}`;
       for (const g of gs.slice(1)) run.groups.splice(run.groups.indexOf(g), 1);
     }
+    // his play's own faults: one fault a kind, each speed or thing listed under it
+    for (const kind of ['car-whips', 'walks-through', 'wheels-dont-turn', 'sprint-not-held']) {
+      const gs = run.groups.filter((g) => g.kind === kind);
+      if (gs.length < 2) continue;
+      gs[0].first.detail = gs.map((g) => g.first.detail).join('; '); gs[0].count = gs.reduce((t, g) => t + g.count, 0);
+      for (const g of gs.slice(1)) run.groups.splice(run.groups.indexOf(g), 1);
+    }
     // the owner's never-say lines that tripped on the same words as the built-in button check: one fault, both named
     for (const g of [...run.groups]) {
       if (g.kind !== 'list-never-say') continue;
       const twin = run.groups.find((h) => h !== g && h.kind === 'prompt-wrong-buttons' && h.first.words === g.first.words);
       if (twin) { twin.alsoList = `line ${g.first.rule}: ${g.first.detail.split(':')[0]}`; run.groups.splice(run.groups.indexOf(g), 1); }
     }
+    // a feel number outside a measured band is a fault (outside an estimate it is listed in the feel table only)
+    for (const r of feelReport(run.feel).faults) run.groups.push({ kind: 'feel-outside', first: { detail: `${r.id} measured ${r.value} ${r.unit || ''}, outside the band ${r.band[0]} to ${r.band[1]} measured from the reference games (${r.source})`, step: 0, label: r.drill }, count: 1, scripts: [r.script], where: `the feel table, ${r.drill}`, points: [] });
     mergeWords(run);
     const order = Object.keys(KIND_WORDS);
     run.groups.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || b.count - a.count);
