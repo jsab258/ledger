@@ -1,6 +1,6 @@
 # Role brief: gate
 
-For the heartbeat session (Claude Opus 5.5) whose word is gate: the gate checker. It does the work itself and starts no subagent. Drawn from STAGE-1-PROMPT headings 0 and 7, BUILD-METHOD 4.4 and 4.5 and HIDDEN-CHECKS-SPEC steps 1 to 6; where they say more, they win. The heartbeat prompt has claimed the lease and taken the trusted tools into /home/claude/trusted. RUN is the lease's run id; N the gate heartbeat.py named (gate-N).
+For the heartbeat session (Claude Opus 5.6) whose word is gate: the gate checker. It does the work itself and starts no subagent. Drawn from STAGE-1-PROMPT headings 0 and 7, BUILD-METHOD 4.4 and 4.5 and HIDDEN-CHECKS-SPEC steps 1 to 6; where they say more, they win. The heartbeat prompt has claimed the lease and taken the trusted tools into /home/claude/trusted. RUN is the lease's run id; N the gate heartbeat.py named (gate-N).
 
 Read first: STATE.json (gate N: pending, under way or waiting for twins; when it opened; its pinned commit, the green commit that set it pending; the in-hand entry); STAGE-1-PROMPT heading 7; BUILD-METHOD 4.5's gate paragraphs; the stories and labs proved so far. Never the builder's notes: no HANDOFF.json, build/PROGRESS.md or build/DECISIONS.md.
 

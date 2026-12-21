@@ -53,7 +53,7 @@ DECISIONS.md. Output: the word, then "why:", "step:" (what the session claims th
 "builder:" line, any "unclean:" line and any "row:" lines.
 
 The builder (8 Dec 2026, FABLE-PLAN-1, his yes 1A and 2A). On build, a line "builder: fable, Claude Fable 5.2 (why)"
-or "builder: opus, Claude Opus 5.5 (why)"; the session starts its builder on that model at maximum effort. The
+or "builder: opus, Claude Opus 5.6 (why)"; the session starts its builder on that model at maximum effort. The
 Fable meter never makes the word wait: the line is worked out after the word, and only ever names a model.
 PF, the projected Fable meter = the newest Fable reading since the reset (from the rows, or STATE.json's
 fable.last_reading, which outlives the 40 rows a firing reads) + the Fable builder hours since it x f.
@@ -112,7 +112,7 @@ LIVE_REFRESH_MIN, EXPIRE_MIN = 12, 85  # 8 Dec 2026: the hard limit 80 minutes a
 HARD_MIN = 80
 FABLE_LINE, FABLE_RESERVE, FABLE_F = 95.0, 15.0, 7.0  # his Fable line (RULINGS 8 Dec); the plan's reserve and estimate
 SECOND_TRIAL = ("B7", "C2c")  # his yes 2A, 8 Dec: Opus builds them, each with a Fable rescue
-MODEL = {"fable": "Claude Fable 5.2", "opus": "Claude Opus 5.5", "flash": "DeepSeek V4.1 Flash (deepseek-flash)"}
+MODEL = {"fable": "Claude Fable 5.2", "opus": "Claude Opus 5.6", "flash": "DeepSeek V4.1 Flash (deepseek-flash)"}
 NOBUILD_PREFIXES = ("no ready-made start", "preflight failed", "flash builder not available")  # clean exits that build nothing (REVIEW-LANDING-1 finding 2)
 FLASH_ATTEMPTS = 2  # his pick of 9 Dec 21:29: Flash gets a second attempt with the checker's note, then Opus
 COST_STOP = 2.0  # his word of 15 Dec 07:39 on C5b ("All night on c5b, half the fable allowance and still not done?"): a step past twice its planned top hours starts no new attempt until he says yes (cost_ok)
@@ -1235,7 +1235,7 @@ def flash_selftest():
     finally:
         _FLASH_CAP_CHECK = True
     out.append(("flash planted: with the cap check turned off, the US$14.50 case goes to Flash (caught)", b["builder"] == "flash", str(b)))
-    out.append(("flash: a Flash build session is not Fable time", session_builder({"role": "build", "builder": "flash", "model": "Claude Opus 5.5 (session); builder DeepSeek V4.1 Flash"}) == "flash"
+    out.append(("flash: a Flash build session is not Fable time", session_builder({"role": "build", "builder": "flash", "model": "Claude Opus 5.6 (session); builder DeepSeek V4.1 Flash"}) == "flash"
                 and fable_hours({"sessions": [{"role": "build", "builder": "flash", "start": "2026-12-09T06:00:00+01:00", "end": "2026-12-09T08:00:00+01:00"}]},
                                 t("2026-12-09T05:00:00+01:00"), now) == 0, ""))
     ustop = {"run": "hb-u", "role": "build", "step": "A4a", "claimed": "2026-12-09T08:00:00+01:00", "found": "2026-12-09T09:44:00+01:00", "lease": "dead"}
@@ -1348,9 +1348,9 @@ def builder_selftest():
     b = case("builder: a reading only 30 Fable minutes after the last is not an interval (f 7)", S(sessions=[fsess("02:00", "02:30")]), "A4a", [fr("02:00", 20), fr("02:30", 26)], "fable")
     out.append(("  ... f is 7", b["f"] == 7.0, str(b)))
     out.append(("builder: a session's builder read from its model text (8 Dec lines)",
-                session_builder({"role": "build", "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort"}) == "fable"
+                session_builder({"role": "build", "model": "Claude Opus 5.6 (session); builder Claude Fable 5.2 at maximum effort"}) == "fable"
                 and session_builder({"role": "build", "builder_model": "Claude Fable 5.2, maximum effort"}) == "fable"
-                and session_builder({"role": "build", "builder": "opus"}) == "opus" and session_builder({"role": "verify", "model": "Claude Opus 5.5"}) is None, ""))
+                and session_builder({"role": "build", "builder": "opus"}) == "opus" and session_builder({"role": "verify", "model": "Claude Opus 5.6"}) is None, ""))
     # the plan applied
     st = {"steps": [{"id": i, "mark": "first"} for i in ("A1", "A2", "A4a", "B7", "C2", "C2c")]}
     plan = {"steps": [{"id": "A1", "at7": "Fable", "score": 9, "week": 0}, {"id": "A2", "at7": "Opus (trial)", "score": 3, "week": 0},
@@ -1374,7 +1374,7 @@ def builder_selftest():
         lines = r.stdout.splitlines()
         bl = [x for x in lines if x.startswith("builder: ")]
         out.append(("builder planted: the Fable meter at 94 never prints wait: the word is build and the builder line names Opus",
-                    lines[:1] == ["build"] and len(bl) == 1 and bl[0].startswith("builder: opus, Claude Opus 5.5, attempt fable (Fable projected over its line"), r.stdout + r.stderr))
+                    lines[:1] == ["build"] and len(bl) == 1 and bl[0].startswith("builder: opus, Claude Opus 5.6, attempt fable (Fable projected over its line"), r.stdout + r.stderr))
         r = subprocess.run([sys.executable, here, "--state", stp, "--stamp", sta, "--readings", rws, "--now", now.isoformat(), "--json"], capture_output=True, text=True)
         j = json.loads(r.stdout)
         out.append(("builder: the --json output carries the builder", j["word"] == "build" and j["builder"]["builder"] == "opus", r.stdout[:300]))
@@ -1384,7 +1384,7 @@ def builder_selftest():
         r = subprocess.run([sys.executable, here, "--state", stp, "--stamp", sta, "--readings", rws, "--now", now.isoformat()], capture_output=True, text=True)
         lines = r.stdout.splitlines()
         out.append(("builder planted: an error in the builder line still prints build, with Opus, the safe side",
-                    r.returncode == 0 and lines[:1] == ["build"] and any(x.startswith("builder: opus, Claude Opus 5.5, attempt opus (the builder line failed") for x in lines), r.stdout + r.stderr))
+                    r.returncode == 0 and lines[:1] == ["build"] and any(x.startswith("builder: opus, Claude Opus 5.6, attempt opus (the builder line failed") for x in lines), r.stdout + r.stderr))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     bad = 0
