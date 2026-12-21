@@ -1,6 +1,7 @@
 // B4 slice 3, the builder's own look probe for the Fight ring (not an oracle): a scene from a fresh launch by its
 // driver, then the picture as drawn at the scene's start and in the wind-up of a heavy, saved as JPEG for the look
-// pass (build/diag/ only), with the words on screen beside each (the prompts the ring offers).
+// pass into OUTDIR (a scratch folder outside the copy: no image in the repository), with the words on screen beside
+// each (the prompts the ring offers).
 //   node test/builder/b4_ring_look.mjs DIST SEED one|behind OUTDIR
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -13,7 +14,7 @@ const g = await openGame(dist, { seed, log: join(outDir, `b4-ring-${scene}-${see
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const out = [];
 async function shot(tag) {
-  await sleep(1500); // the stepped clock's picture is drawn once the steps rest
+  await sleep(2600); // the stepped clock's picture is drawn once the steps rest; a held fight row rests it up to 1.5 s more (B-250)
   const s = await g.door.screen();
   const file = join(outDir, `b4-ring-${scene}-${seed}-${tag}.jpg`);
   writeFileSync(file, await g.page.screenshot({ type: 'jpeg', quality: 78 }));
