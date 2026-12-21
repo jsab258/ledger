@@ -5,7 +5,7 @@
  "slice": 2,
  "run": "hb-20261221-1643-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-21T17:20+01:00",
+ "written": "2026-12-21T17:38+01:00",
  "status": "paused",
  "what_changed": [
   "Fight sounds are heard by mix() while they sound (B-247): each layer of a fight row decays to a quarter of its peak and holds it to the row's own length_s (data/sounds.json), then fades; after a fight row is made the stepped clock's picture rests 150 ms so the harness's sampler reads it; the real clock draws as before. A man put down beside Tom now falls with body_fall.",
@@ -30,8 +30,16 @@
  ],
  "failing_oracles": [
   {
-   "oracle": "B4-O1",
-   "last_error": "pending"
+   "oracle": "B4-O6",
+   "last_error": "seed 1990, build 2f265ca3e974: the fist and choke runs pass (every blow, impact, pain cry and fall heard, the choke's knock-out heard as body_fall); the one on one fails on 5 of 37 layers: whoosh 2 of 15 starts, pain 1 of 8 contacts, shout 1 of 8 of his blows, block 1 of 5 (impact 0, slip 0, fall 0; no music). Slice 1 missed whoosh 3, impact 1, shout 1 and the fist's impact and fall. Which events are missed is not yet known (the run's out file keeps counts only). Rebuilt from the run's door log (/tmp/ledger-oracles-B4/one-1990-keys-1.jsonl, script step = door step - 22): no blow_whoosh onset for Frank's heavy at script step 240 (the man's whoosh and shout at 223, 17 steps before) nor his blows at 1120 and 1180 (the man's at 1154): the missed rows follow a row of the same name closely"
+  },
+  {
+   "oracle": "B4-O1 to O6 seed 20261207",
+   "last_error": "not judged this slice: the first run's page was killed by the machine's 16 GB memory limit with three oracle processes at once (a renderer reaches 3 to 4 GB over the fine-read one on one), the rerun on build 0f24c9f5e9a5 was stopped at 17:24 so seed 1990 could finish in the slice; O5 passes there by route P"
+  },
+  {
+   "oracle": "B4 routes P and R",
+   "last_error": "route P: O5 seed 20261207 passes on 0f24c9f5e9a5 (5 of 5) after B-249; route R: O5 seed 1990 stopped after its save and restore (memory). Route R's mark (60 to 600 driver steps, replay 120) lies past the drivers' start (about 22 steps), so it applies only in the ladder's climb; the one on one and from behind take the oracle's own presses"
   }
  ],
  "open_items": {
@@ -139,7 +147,10 @@
    "Reset (B-249): data/labs.json fight_ring.reset (KeyR, PadBack); main.js labResetOf picks each lab's own; labs.js binding lab.reset.fight."
   ],
   "next": [
-   "y"
+   "O6 one on one, seed 1990: the misses follow a same-named row closely (Frank's whoosh at script steps 240, 1120, 1180 after the man's at 223 and 1154). Confirm with a probe keeping LEDGER.F.tele and every mix read of O1's run 1, judged by judgeSound's rules event by event.",
+   "Suspect the onset rule: a row counts only when its heardMs is below the last read's for its name, so a second row of one name made while the first still sounds or is listed (500 ms) may never count. If so: shorter tails, a longer rest, or a flag if the oracle cannot tell two rows of one name apart.",
+   "Run O1 to O6 on seed 20261207 and the routes (P and R) on build 0f24c9f5e9a5 or later; never more than two oracle processes at once (16 GB: a renderer reaches 3 to 4 GB).",
+   "Look pass on the ring (B4 is a look step): the yard's ground, light and the two men against the look notes; the old 'Front up' prompt in the ring."
   ],
   "files": [
    "src/fight.js: the fight core (input, takeHold, holdStep, freeStep, landFree, resolveBlow, sideDown, soundsDue); the record F.tele",
@@ -153,12 +164,28 @@
   ],
   "tests_ran": [
    {
-    "test": "t",
-    "result": "r"
+    "test": "node test/oracles/B4/run.mjs /home/claude/dist-b4s2 --seed 1990 (build 2f265ca3e974: B-247, B-248)",
+    "result": "O1 pass (same record, track and end; 4 of Frank's blows land); O2 pass (jab 0.233 s, heavy 0.70 s, hit-stops 0.05 and 0.10 s, uncancelled heavy lands); O3 pass (8 reads 0.517 to 0.75 s, 4 blocks, slip 0.317 s); O4 pass (fist floors 0.7 s, choke out 7.533 s, out 20.017 s); O5 pass"
+   },
+   {
+    "test": "same run, O6",
+    "result": "fail on the one on one only: unheard whoosh 2 of 15, pain 1 of 8, shout 1 of 8, block 1 of 5; fist run and choke run pass (choke's fall heard)"
+   },
+   {
+    "test": "--seed 20261207 --route P --only O5 on 2f265ca3e974, then on 0f24c9f5e9a5 (B-249)",
+    "result": "0 of 5 rungs (pad Y reset the ring), then pass: stare, squareup, threat, shove, set_on, strike"
+   },
+   {
+    "test": "node test/builder/b4_o1_probe.mjs on a1e3b3b86bb0, seed 1990, fine and batch to 760",
+    "result": "camera yaw 0 read step by step against 0.3 to 0.5 in batches from step 60, idle reset by the machine's clock; Frank apart from step 701 (A held): the cause of slice 1's O1 track difference (B-248)"
+   },
+   {
+    "test": "harness/numbers.mjs, harness/determinism_lint.mjs (LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules); trusted data_validator.py --data data",
+    "result": "0 numbers over the record; 0 in 122 simulation files; 0 failures in 293 files (fight.json now named)"
    }
   ]
  },
- "minutes": 37,
- "next_action": "x",
+ "minutes": 55,
+ "next_action": "Find which five layers O6 misses in the one on one on seed 1990 (keep the run's fight record and mix reads, judge them with b4lib's judgeSound) and mend them, then run O1 to O6 on seed 20261207 and route R, at most two oracle processes at once.",
  "faults": []
 }
