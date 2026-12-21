@@ -1187,6 +1187,28 @@
    }
   },
   {
+   "id": "B4f",
+   "title": "The labs mended from his own play",
+   "share": 0,
+   "planned_hours": [
+    1.0,
+    1.8
+   ],
+   "mark": "first, Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "need": 0,
+   "builder": "opus, trial",
+   "added": {
+    "at": "2026-12-21T22:30:00+01:00",
+    "by": "advisor",
+    "why": "his play of the Driving yard on 21 Dec 22:04 (ten faults in five minutes) and his pick A of 22:16: after the fight core, the sprint, the box and walking through things are fixed before any new lab; the faults two judges saw in the trial of 21 Dec go with them. The car itself is rebuilt by his driving run on his PC and comes in as its own step"
+   }
+  },
+  {
    "id": "B5",
    "title": "The fight ring",
    "share": 1.7,
