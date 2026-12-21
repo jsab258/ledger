@@ -1,0 +1,63 @@
+--- production/lane/playtest/lib/probe.js	2026-12-21 22:21:46.527752695 +0100
++++ /tmp/claude-0/-home-claude/a86be163-abbc-5a28-a1a1-eb2e87deef58/scratchpad/pt21/lib/probe.js	2026-12-21 23:03:38.454582933 +0100
+@@ -45,7 +45,7 @@
+     if (!C) continue;
+     for (const m of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) {
+       const f = C.prototype[m]; if (typeof f !== 'function') continue;
+-      C.prototype[m] = function () { PT.gl++; return f.apply(this, arguments); };
++      C.prototype[m] = function () { if (PT.glSkip) return; PT.gl++; return f.apply(this, arguments); };
+     }
+   }
+   const L = () => window.LEDGER;
+@@ -600,6 +600,28 @@
+   };
+   PT.afterTick = () => { try { const f = PT.gl; if (PT.frameSeen !== undefined && f - PT.frameSeen > 20) { PT.frameSeen = f; afterDraw(0); } } catch (err) { trip('probe-error', String(err && err.message || err).slice(0, 200)); } const x = PT.trips; PT.trips = []; return x; };
+   PT.peekFrame = () => PT.gl;
++  // ---------- film at true speed ----------
++  // The game moves its people by the time since its last drawn frame, 0.05 s at most. Drawn three times a second on a
++  // slow renderer, a man's legs then run at a sixth of their speed: the first two players of 21 Dec, and the clips of
++  // the trial that day, saw him "slide like a statue", which was this tool's doing and not the game's. On film the
++  // page's frame clock is the tool's own: PT.pump(ms) runs one frame of the game that much later, and with `draw`
++  // false every step of the frame is done but the GPU's drawing, so the frames between two pictures cost little.
++  PT.film = null;
++  PT.filmOn = () => {
++    if (PT.film) return true;
++    const real = performance.now.bind(performance);
++    PT.film = { v: real(), q: [], id: 0 };
++    window.LEDGER_NORENDER = false;
++    window.requestAnimationFrame = (cb) => { PT.film.q.push(cb); return ++PT.film.id; };
++    performance.now = () => PT.film.v - 1e5; // far enough back that the stepped clock's rest between drawn frames never holds a frame
++    return new Promise((ok) => rafOrig(() => rafOrig(() => ok(PT.film.q.length))));
++  };
++  PT.pump = (ms, draw) => {
++    const F = PT.film; F.v += ms; const q = F.q; F.q = []; PT.glSkip = !draw;
++    try { for (const cb of q) cb(F.v); } finally { PT.glSkip = false; }
++    if (draw) { try { readBlack(); afterDraw(0); } catch (err) { trip('probe-error', String(err && err.message || err).slice(0, 200)); } }
++    return q.length;
++  };
+ 
+   // ---------- the readout a judge sees beside a picture ----------
+   PT.readout = () => {
+--- production/lane/playtest/lib/session.mjs	2026-12-21 22:21:46.527820451 +0100
++++ /tmp/claude-0/-home-claude/a86be163-abbc-5a28-a1a1-eb2e87deef58/scratchpad/pt21/lib/session.mjs	2026-12-21 23:03:38.455031251 +0100
+@@ -137,6 +137,20 @@
+     }
+   }
+   seconds(s, o) { return this.ticks(Math.round(s * 60), o); }
++  // ---------- film at true speed (probe.js PT.pump): the game's frames run 20 a second of game time, three logic steps
++  // each, and only the frames photographed are drawn ----------
++  async filmOn() { const n = await this.page.evaluate(() => window.__pt.filmOn()); this.film = true; return n; }
++  async filmTicks(n) {
++    let left = n;
++    while (left > 0) {
++      const k = Math.min(3, left);
++      const r = await this.door.tick({ steps: k }); if (!r || r.ok !== true) throw new Error('door.tick failed: ' + JSON.stringify(r).slice(0, 200));
++      await this.page.evaluate((ms) => window.__pt.pump(ms, false), (k * 1000) / 60);
++      this.step += k; left -= k;
++    }
++    await this.gather();
++  }
++  async filmShot(quality = 82) { await this.page.evaluate(() => window.__pt.pump(0.01, true)); return this.page.screenshot({ type: 'jpeg', quality, timeout: 180000 }); }
+   async gather() {
+     const t = await this.page.evaluate(() => window.__pt.afterTick());
+     for (const x of t) { x.script = this.name; x.label = this.label || ''; this.trips.push(x); if (!x.perf && this.onTrip) await this.onTrip(x); }
