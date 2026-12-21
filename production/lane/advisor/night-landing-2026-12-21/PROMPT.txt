@@ -1,6 +1,6 @@
 /goal Build one tiny playable scene in the browser that looks like the best-looking AAA game on the market: photorealistic, insanely detailed, alive. Small in scope, nothing rough. The goal is met only when eight hours of work have passed (print the clock now, and the hours worked at the end of every turn; waiting at a usage limit does not count), PLAY.bat starts the finished scene and the files named at the end exist. Until then keep improving it. Nobody will answer questions; every choice is yours.
 
-First save this text word for word as CLAUDE.md here, and keep NOTES.md current so you can resume after a stop.
+First save this text word for word as CLAUDE.md in your working folder, and keep NOTES.md current so you can resume after a stop.
 
 THE NIGHT LANDING. A British fishing port, October 1990, three in the morning, heavy rain. One quay, 60 metres. A rusting trawler lies alongside, moving on the swell. Six men pass cases of smuggled cigarettes from its deck to a van under sodium lamps. A dark saloon waits, engine running, wipers going. The player is Frank, 32, third person, camera behind the shoulder, DualSense pad or keyboard. He walks the quay, goes aboard, stops by the men, who notice him and react, and talks with Ron, 58, an old docker (subtitles, no voices). After five minutes headlights turn in at the gate and everyone moves. End there.
 
@@ -11,13 +11,13 @@ What matters, in order:
 4. Water, rain, wind and sound.
 
 Our own cast is on this PC. You may read and copy from these folders; change nothing in them:
-- F:\LedgerTools\mh-dress (Unreal 5.8 MetaHumans, not its Fab folder): Frank is MH_TomL1, Ron MH_RoccoP2, Darren MH_SamS6; the other MH_Tom heads can be the dockers. Copy the characters into a new Unreal project in this folder and export faces, hair and textures from there. Build the hair from the strands; cards look cheap close up.
+- F:\LedgerTools\mh-dress (Unreal 5.8 MetaHumans, not its Fab folder): Frank is MH_TomL1, Ron MH_RoccoP2, Darren MH_SamS6; the other MH_Tom heads can be the dockers. Copy the characters into a new Unreal project in your working folder and export faces, hair and textures from there. Build the hair from the strands; cards look cheap close up.
 - F:\LedgerTools\bodies and F:\LedgerTools\garments (tom is Frank, ron, ron_boots, darren): bodies and skinned 1990 clothes.
 - C:\Users\Jafar\ledger-mixamo\MixamoHarvester\animations, F:\LedgerTools\mixamo-raw-2026-11-19: movements.
 - F:\LedgerTools\blender52: Blender.
 If the cast is not standing in your scene within two hours, use the best free people. Open nothing else on this PC.
 
-I allow, in this folder: installing and running npm and pip packages; downloading models, textures, sounds, recorded movement and code from free public libraries whose licence allows a sold game (list each in CREDITS.md); starting and closing your own Unreal, Blender and Chrome. Nothing paid, no new accounts, no system installs.
+I allow, in your working folder: installing and running npm and pip packages; downloading models, textures, sounds, recorded movement and code from free public libraries whose licence allows a sold game (list each in CREDITS.md); starting and closing your own Unreal, Blender and Chrome. Nothing paid, no new accounts, no system installs.
 
 It holds 60 frames a second at 1920 x 1080 in Chrome on this PC's Radeon RX 6700. Check that the page names the Radeon, not a software renderer.
 
