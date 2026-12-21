@@ -1,54 +1,224 @@
 {
- "kind": "failure note",
+ "kind": "slice",
  "step": "B4",
- "attempt": 1,
- "run": "hb-20261221-1949-verify",
- "model": "Claude Opus 5.5",
- "written": "2026-12-21T20:12+01:00",
- "check": "3 second route (route R, seed 1990, O5)",
- "seed": 1990,
- "game_time": "the ladder scene: the harness saved at driver step 156 (perturb-R), the driver pressed on, the reload at step 276 put the world back to 156; the driver's last presses (left mouse taps, 45 steps apart) and 30 steps more brought no blow",
- "faults": [],
- "console_errors": [],
- "invariant": null,
- "last_screen": "panel 'The ladder' with 'Reset: R'; no prompts or subtitles; screen() lists no people, though the picture shows the man about 1 m ahead of Frank, hands at his collar, and a stale Ledger notice 'Noted in the Ledger: the night driver knows that you stared the night driver down' under the panel",
- "screenshot": "build/diag/B4-a1-route-R-ladder.jpg",
- "failing_oracles": [
+ "attempt": 2,
+ "slice": 1,
+ "run": "hb-20261221-2248-build",
+ "model": "Claude Opus 5.6",
+ "written": "2026-12-21T23:49+01:00",
+ "status": "ready to verify",
+ "what_changed": [
+  "The fight goes into the save and comes back with it (B-253). Before, the fight's own state was in no save and held people by reference, so after a load every blow landed on a man no longer in the world and the ladder never reached the blow (route R, reproduced on both seeds). Now a save always holds the fight, on or not; a load puts it back with the loaded people exactly as it stood; a save made with no fight on, loaded in the middle of one, leaves none on; a new week begins with none.",
+  "The save is version 6, with a converter from version 5 that also lets go the people a version 5 save made in the middle of a fight had left held or down for good, and a migration test over every pinned save. The browser's store keeps its key name, so the player's autosaves and slots stay where they are.",
+  "A fight sound's noise now goes round until the sound's own stop (B-254). Before, it ran out 1 to 3 seconds after it began; the whoosh is noise alone, so a page held longer than that by load lost it and nothing else, which is the one whoosh the verifier missed.",
+  "Three builder's tests: the save and its migration (b4_save_fight.mjs), the fight across a reload on the page, both ways (b4_fight_reload.mjs), and O6's rules on a page held after every fight event (b4_held_page.mjs)."
+ ],
+ "files_touched": [
+  "build/DECISIONS.md",
+  "build/HANDOFF.json",
+  "build/PROGRESS.md",
+  "src/audio.js",
+  "src/fight.js",
+  "src/fight_save.js",
+  "src/main.js",
+  "src/save_convert.js",
+  "src/saving.js",
+  "src/scenes.js",
+  "test/builder/a1_save_migration.mjs",
+  "test/builder/a6_saves_check.mjs",
+  "test/builder/b4_fight_reload.mjs",
+  "test/builder/b4_held_page.mjs",
+  "test/builder/b4_save_fight.mjs"
+ ],
+ "failing_oracles": [],
+ "open_items": {
+  "not_designed": [
+   "A man floored from behind gets up and stands where he fell: he neither turns on Frank nor goes (the temper after a takedown is not designed here).",
+   "The grab from the front (collar or arm, then shove, throw down, pin, disarm from the grab row): F in front of a man still fronts up (B-243); only the hold from behind is built.",
+   "A choke held on past the knock-out (CS-13's D1 danger curve) and a big fresh man breaking a choke against a winded Frank: not built (stage 1 ends at hurt, 7.1).",
+   "Kicks, the boot on a man down, the height at the press (W A S D), the counter and the pulled blow (verb book key.fight_kick, key.fight_height, key.fight_counter, key.fight_pull)."
+  ],
+  "cannots": [
+   {
+    "what": "src/door.js cannot be changed by the builder (harness/tests/door_tick_test.mjs imports it, so the read-only guard holds it).",
+    "workaround_tried": "The mouse is taken by the installed door in src/main.js (hook.door.press), the device passed to src/door.js unchanged otherwise (B-244)."
+   },
+   {
+    "what": "data/tune.json takes no row more: 511,879 bytes against the 500 KB file cap.",
+    "workaround_tried": "Ten rows tried in tune.json put it at 514,893 bytes and the commit guard refused it; the fight's new rows went to a new file, data/fight.json, read first by src/fight.js (B-240)."
+   },
+   {
+    "what": "The save's version cannot go up and leave A6 green: A6's frozen oracles read it as the literal 5 (test/oracles/A6/run.mjs lines 33 and 39), so A6-O1 and A6-O5 read red from this step on (by reading; not run).",
+    "workaround_tried": "None taken: earlier steps kept version 5 instead (B-129, B-191, B-209), against heading 4. The store's key keeps its name, so A6 still finds the save; the two lines are flagged for a verifier's amendment to src/save_convert.js SAVE_VERSION (B-253)."
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "data/fight.json fight.slip_lasts_s 0.3",
+    "source": "1.3.2 (about 0.3 s); CS-02"
+   },
+   {
+    "row": "data/fight.json fight.slip_moves_m 0.5",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/fight.json fight.pain_cry_after_s 0.1",
+    "source": "5.5.6 (0.05 to 0.30 s after contact); builder's first value inside it"
+   },
+   {
+    "row": "data/fight.json fight.behind_reach_m 1.0",
+    "source": "CS-13 (within 1 m from behind); verb:grab preconditions"
+   },
+   {
+    "row": "data/fight.json fight.behind_from_radians 1.75",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/fight.json fight.choke_out_small_s, _middling_s, _big_s 6.5, 7.5, 10",
+    "source": "CS-13 revision 1; blueprint/combat/SIM combat_sim.py TUNE choke_s"
+   },
+   {
+    "row": "data/fight.json fight.choke_released_out_s 20",
+    "source": "CS-13 (released at once, out 10 to 60 s); builder's first value inside it"
+   },
+   {
+    "row": "data/fight.json fight.floored_from_behind_s 6",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/fight.json fight.size_big_build_from 0.85, fight.size_small_build_below 0.4",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/labs.json fight_ring.start (23, 70, 12:00 dry, camera 4.2 m back)",
+    "source": "builder's first value; the camera inside 1.3's fight band 3.5 to 5.0 m"
+   },
+   {
+    "row": "data/labs.json fight_ring scenes man.ahead_m 1.25 and 2.2",
+    "source": "test/oracles/B4/README.md (1.0 to 1.5 m facing; 1.5 to 3 m his back to Frank)"
+   },
+   {
+    "row": "data/fight.json fight.sound_tail_share 0.25",
+    "source": "5.5.6 (the four layers heard); data/sounds.json group fight recipe.length_s; builder's first value (B-247), as the lab's step sounds hold a quiet tail (5.5.1)"
+   },
+   {
+    "row": "data/fight.json fight.sound_draw_rest_ms 150",
+    "source": "harness/reads/reads.js CONFIG.sampleMs 20 (a sound is heard after two reads at most 60 ms apart); builder's first value (B-247), stepped clock only"
+   },
+   {
+    "row": "data/labs.json fight_ring.reset (KeyR, PadBack)",
+    "source": "6.11.1 (Reset one press on the pad and one key); VERB-BOOK pad first values (Y is the grab); builder's choice (B-249)"
+   },
+   {
+    "row": "data/fight.json fight.sound_step_hold_cap_s 30",
+    "source": "data/sounds.json group fight recipe.length_s (the longest fist row 0.5 s); 5.5.6; the O6 probe of seed 1990 on ffe010085190 (the page held up to 11.5 s between two reads; a first 4 s cap lost three layers); builder's first value (B-250)"
+   },
+   {
+    "row": "data/fight.json fight.sound_draw_rest_cap_ms 1500",
+    "source": "harness/reads/reads.js sampleMs 20 and keepMs 500; the O6 probe of seed 1990 (a 0.5 s row, 30 steps, read step by step in about 1 s); builder's first value (B-250)"
+   }
+  ],
+  "proxies": [
+   "The ring's man stands still until the fight moves him: the lab does not step the town's routines (as the walking lab), so the unaware man's glances and hearing of CS-13 (a heard step turns him) are not played in the ring.",
+   "The stepped clock's fight rows hold on the game's steps (B-250): read step by step a 0.2 s whoosh sounds for its 12 steps, however long they take in real time; the player's real clock is unchanged.",
+   "test/builder/b4_held_page.mjs holds the page with a busy loop where a loaded machine would hold it with a slow drawing; O6 beside another oracle process is the real thing, and its runs are in tests_ran.",
+   "test/drivers/lab-fight/ladder.mjs looks for the ladder box's words to know it has come to blows, but src/index.html hides that box from every player (the one-shot's rule), so its climb is always nine presses 45 steps apart, not steered by a cue. No other word on the screen says a blow has landed."
+  ],
+  "player_moments": [
+   "In the ring the prompt still offers 'Front up' beside a man, also behind an unaware man, where F takes the hold. Nothing on screen names the keys that strike, guard, slip or grab: the ladder's box, which last slice's note said names them, is hidden by src/index.html (the one-shot's rule), and the ring's panel names only Reset.",
+   "On the pad the ring's Reset is View (the paper map's button), named in the ring's panel and banner (B-249); a pad player who wants the map in the ring cannot have it there.",
+   "In the one on one the man stands straight ahead of Frank, and the camera behind Frank shows his head and shoulders over Frank's while Frank's back hides much of his body and arms: his wind-up may be hard to read on screen (not yet judged from a picture).",
+   "One click can be two rungs: in a front-up the left mouse's press steps it on and its release strikes if that step brought blows, so a player who meant only to shove has also thrown a jab (seen on both seeds at the shove; the pad's X reads the same in src/main.js padStep, not played). Not changed in this slice."
+  ]
+ },
+ "owed_art": [],
+ "decision_lines": [
+  "B-253",
+  "B-254"
+ ],
+ "flagged_oracles": [
   {
-   "oracle": "B4-O5 route R",
-   "last_error": "seed 1990, --route pick (R): rungs in order 4, deeds stare, squareup, threat, shove, set_on, no strike; reproduced twice on e9c8be78b093 (the oracle's run and a second run for the picture). The same failure the slice 4 hand-off named. Its own reading of the code: src/fight.js keeps the fight's state F (on, target, rung, opponents, state) only in the module and src/saving.js saves none of it, so a reload restores the world while F keeps what came after; any new saved field needs its save-version bump, converter and migration test (check 7)."
+   "oracle": "A6-O1",
+   "decision_line": "B-253"
   },
   {
-   "oracle": "B4-O6",
-   "last_error": "seed 1990, the full run (check 2): the one on one's fine read left 1 of 15 blow starts with no whoosh heard (impact, pain, shout, block, slip and fall all heard; fist and choke runs pass; no music). Two other oracle processes ran beside it for part of that read (the route R run and its picture), so the page was under load; not re-run in this session. The slice 4 hand-off saw no miss on the same build with one process; the hold still depends on how late the reads come."
+   "oracle": "A6-O5",
+   "decision_line": "B-253"
   }
  ],
- "next_action": "Attempt 2: make the fight's state survive a save and reload so route R's ladder reaches the blow (save-version bump, converter and migration test if a field is added); make the one on one's sounds hold under a loaded page; then run run.mjs on both seeds, plain and --route pick, one process at a time.",
- "why": "Attempt 1 fails at check 3 on the route the hand-off itself named. Attempt 2 starts from this branch, brought up to date with stage-1-build in this commit's parent. Mend route R (the fight's state across a save and reload), then make O6's one on one hold under a loaded page.",
  "working_note": {
   "built": [
-   "Build e9c8be78b093 (stage-1-wip/B4 fedbba6da merged with stage-1-build a1d05af65)",
-   "check 1: read-only guard from the merge-base clean; commit guard clean; HANDOFF.json valid",
-   "check 2, seed 1990: O1 (same record, track and end twice), O2, O3, O4, O5 pass; O6 as above"
+   "Attempt 1 (all kept): the fight core and the Fight ring's three scenes (src/fight.js, src/labs.js, src/main.js startFightScene, test/drivers/lab-fight/), the mouse on the door, the ring's own Reset, every fight row played from its data row and held on the stepped clock (B-239 to B-252).",
+   "Attempt 2 slice 1, fault 1 (route R): confirmed on e9c8be78b093 by reading F, the ring's man and the deeds at every driver call. After the reload F.T and the opponent were the old objects and F.struck was still true. Mended by saving the fight whole (fightState, restoreFight, src/fight_save.js), save version 6.",
+   "Attempt 2 slice 1, fault 2 (O6 under load): the whoosh's noise source was one pass of a 3 s buffer begun up to 2 s in, so B-250's hold could not keep it. With the page held 3.5 s after every fight event the old build loses 6 of 6 whooshes and hears all else; the new build loses none."
   ],
   "next": [
-   "Attempt 2: make the fight's state survive a save and reload so route R's ladder reaches the blow (save-version bump, converter and migration test if a field is added); make the one on one's sounds hold under a loaded page; then run run.mjs on both seeds, plain and --route pick, one process at a time.",
-   "Not run this session: seed 20261207 on this build (the slice 4 hand-off has it passing O1 to O6 by route P)",
-   "Not run this session: checks 4 to 7"
+   "Verify on build a1c09327db15 (node build.mjs from the head). Not run on it by the builder: seed 20261207 by keys, O1, O2, O3 and O6 (its O4 and O5 are in tests_ran; the same seed by the pad route passed all six).",
+   "Route pick on seed 1990 is R, whose reload mark (step 156) falls after every scene driver's start (about 20 steps), so only O5's climb is reloaded; the builder ran R's O5 alone and not the other five, which are the plain run again.",
+   "Amend A6-O1 and A6-O5 before any regression over A6: test/oracles/A6/run.mjs lines 33 and 39 read the save's version as the literal 5; the game's own is src/save_convert.js SAVE_VERSION, now 6 (B-253). The storage key they read is unchanged.",
+   "A full run of one seed took about 19 minutes beside another; two side by side stayed near 3 GB of memory.",
+   "Carried from attempt 1, not built: the front-up prompt behind an unaware man still says Front up, though F takes the hold there; whether the man's wind-up reads on screen in the one on one is not judged from a picture; a room person's look may turn the wrong way (src/render/sync.js), unchecked."
   ],
   "files": [
-   "build/diag/B4-a1-route-R-ladder.jpg: the route R ladder at its end, seed 1990",
-   "src/fight.js and src/saving.js: the fight state F and what a save holds"
+   "src/fight_save.js: packs and unpacks the fight for the save (a person as his id, a thing by kind and place); pure, runs in Node",
+   "src/fight.js: fightState, restoreFight (after recover()); freshFight is F's whole starting state",
+   "src/save_convert.js: version 6 and the converter from 5; src/saving.js: fight in serialize and restore, the store's fixed key",
+   "src/main.js loadWeek and src/scenes.js newWeek: where the fight is put back, or dropped",
+   "src/audio.js makeBurst: the noise goes round; fightSoundsStep, envOpen: B-250's hold on the stepped clock",
+   "test/builder/b4_save_fight.mjs: node FILE (18 cases, every pinned save; two seconds)",
+   "test/builder/b4_fight_reload.mjs: node FILE DIST SEED (18 cases on the page: twins, a calm save over a fight, a fresh page)",
+   "test/builder/b4_held_page.mjs: node FILE DIST SEED [UNTIL] [HOLD ms] (O6's rules on a page held after every fight event)",
+   "data/fight.json: the fight's numbers; none added in this slice",
+   "build/DECISIONS.md B-253, B-254; B-239 to B-252 from attempt 1"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/B4/run.mjs DIST --seed 1990",
-    "result": "O1 to O5 pass, O6 fails (1 of 15 whooshes unheard, under load)"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 --route R --only O5 (build a1c09327db15)",
+    "result": "passes: stare, squareup, threat, shove, set_on, strike (saved at 156, reloaded at 276; the oracle failed it on e9c8be78b093)"
    },
    {
-    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 --route pick --only O5",
-    "result": "fails: stare, squareup, threat, shove, set_on, no strike"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 --route R --only O5 (build a1c09327db15)",
+    "result": "passes: stare, squareup, threat, shove, set_on, strike (saved at 215, reloaded at 335; on e9c8be78b093 the builder's probe of the same climb brought no strike)"
+   },
+   {
+    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 (a1c09327db15; beside the next run for all but its last 27 s, so under load)",
+    "result": "all six pass: O1 same twice; O2 45 of 45 tied; O3 8 reads 0.517 to 0.75 s, 4 blocks; O4 fist 0.7 s, choke 7.533 s, out 20.017 s; O6 15 blow starts, 0 layers unheard in its three runs"
+   },
+   {
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 --route pick (route P; a1c09327db15; beside the run above)",
+    "result": "all six pass: O1 same twice; O2 45 of 45 tied; O3 11 reads 0.517 to 0.75 s, 5 blocks; O4 fist 0.7 s, choke 7.533 s, out 20.017 s; O6 15 blow starts, 0 layers unheard in its three runs"
+   },
+   {
+    "test": "node test/builder/b4_o6_probe.mjs DIST 1990 1300 (a1c09327db15; the clean run, nothing beside it: the one on one, O6's script and rules)",
+    "result": "0 layers unheard over 1300 reads; the takedowns' sounds were not run alone"
+   },
+   {
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 --only O5 (by keys; a1c09327db15)",
+    "result": "passes: stare, squareup, threat, shove, set_on, strike"
+   },
+   {
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 --only O4 (by keys; a1c09327db15)",
+    "result": "passes: fist 0.7 s, choke out after 7.533 s for 20.017 s"
+   },
+   {
+    "test": "node test/builder/b4_held_page.mjs DIST 1990 480 3500 (the page held 3.5 s after every fight event), on the old and the new build",
+    "result": "e9c8be78b093: 6 of 6 whooshes unheard, every other layer heard; a1c09327db15: none unheard"
+   },
+   {
+    "test": "node test/builder/b4_fight_reload.mjs DIST 1990 (build 1154f1116ab6, the final less the noise line in src/audio.js)",
+    "result": "all 18 cases hold: twins in the blows, in the choke and with a man floored; a calm save over a live fight leaves none on; a mid-fight save continued on a fresh page"
+   },
+   {
+    "test": "node test/builder/b4_save_fight.mjs; node test/builder/a1_save_migration.mjs",
+    "result": "b4_save_fight: all 18 cases hold; a1_save_migration: all 23 cases hold"
+   },
+   {
+    "test": "harness/numbers.mjs; determinism_lint.mjs; dead_rules.mjs --src src; data_validator.py --data data",
+    "result": "0 numbers over the record in 118 files; 0 in 122 simulation files; 0 dead rules; 0 failures in 293 files"
    }
   ]
- }
+ },
+ "minutes": 61,
+ "next_action": "Verify B4 on build a1c09327db15, checks 1 to 7: all six oracles on both seeds, route R's O5 on both, and the save's version 6 with its converter and migration test (test/builder/b4_save_fight.mjs). Amend A6-O1 and A6-O5, which read the save's version as the literal 5 (B-253). Not run by the builder on this build: seed 20261207 by keys, O1, O2, O3 and O6.",
+ "faults": []
 }
