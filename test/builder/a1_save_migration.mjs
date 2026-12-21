@@ -1,7 +1,7 @@
-// A1 builder's test (L5 TP-08.3): the save's version 5, its converter from version 4, and the people save.
+// A1 builder's test (L5 TP-08.3): the save's converter from version 4 (now on to the current version), and the people save.
 //   node test/builder/a1_save_migration.mjs        exit 0 when every case holds
-// Cases: a version 4 save is brought forward to version 5 with nothing else changed; a version 5 save
-// passes through untouched; a save of an unknown version is refused; every pinned save converts (none is
+// Cases: a version 4 save is brought forward to the current version with nothing else changed; a save of the current
+// version passes through untouched; a save of an unknown version is refused; every pinned save converts (none is
 // pinned yet at A1: the case says how many it read); a person saved mid-walk comes back with every live
 // field as it stood and without any field he did not have; a passer-by keeps who he is and what he
 // remembers; a number the save's text cannot carry is named; a save made under another seed gets its tick
@@ -32,7 +32,7 @@ const v4 = () => ({
 {
   const before = v4();
   const after = convertSave(JSON.parse(JSON.stringify(before)));
-  const rest = (o) => { const c = Object.assign({}, o); for (const k of ['v', 'people', 'clock', 'traffic']) delete c[k]; return c; };
+  const rest = (o) => { const c = Object.assign({}, o); for (const k of ['v', 'people', 'clock', 'traffic', 'fight']) delete c[k]; return c; }; // fight: version 6's (B4; test/builder/b4_save_fight.mjs)
   check('a version 4 save becomes version ' + SAVE_VERSION + ' with people, clock and traffic marked as not held', after && after.v === SAVE_VERSION && after.people === null && after.clock === null && after.traffic === null, after && [after.v, after.people, after.clock, after.traffic]);
   check('the conversion changes nothing else in the save', after && same(rest(after), rest(before)), null);
   check('there is a converter for version 4', CONVERTS_FROM.includes(4), CONVERTS_FROM);
