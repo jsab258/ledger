@@ -1,0 +1,3 @@
+# Movement alone, from first principles (offered 21 Dec 2026, 22:50)
+
+His question of 22:45: what would Opus 5.6 at max do with a small goal prompt for AAA animation in the browser, "First principles instead of nudging it towards mixamo". The advisor's guess, untested: strong on the machinery (planted feet, weight, blends, hands on things), weak at inventing movement without recordings, at close contact, and at judging film. Prompt given in the chat: one man in an empty room, the method and sources left open, fresh players every hour, judged by film beside real people. For his Mac (it needs nothing from the PC): tonight on the main account, or from Wednesday on the second. Not started unless he says so.
