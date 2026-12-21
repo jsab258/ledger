@@ -1142,11 +1142,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 52.6,
    "need": 12,
    "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -1164,7 +1164,18 @@
      "by": "advisor",
      "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
     }
-   ]
+   ],
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "opus",
+    "why": "trial: Opus for every attempt, no rescue (4.8)"
+   },
+   "flagged": {
+    "oracle": "B4-O6",
+    "decision": "B-246",
+    "at": "2026-12-21T16:08+01:00",
+    "note": "the builder's flag (build/HANDOFF.json on stage-1-wip/B4): on the choke run the oracle's step-by-step listening stops within 0.1 s of the knock-out (run.mjs line 72) while judgeSound keeps only events from more than 0.5 s before that stop (b4lib.mjs line 439), so starts plus falls is 0 whatever the game does; for the verifier to rule"
+   }
   },
   {
    "id": "B5",
@@ -6251,6 +6262,36 @@
    "session_tokens_note": "this session's own tokens to this point, from token_split.py --self",
    "session_ms": "not reported",
    "note": "Review 18 (build/REVIEWS/review-18.json). Played by seed 20261239: C5's look an hour on (H) on 20261207, C5b's street by pad (P) on 20261207, B3's Chase drill by pad on 20261207 (R not applied, its mark past the drill's end; harness P alone not valid in the cab, so b3lib's pad door); 22 keyframes judged by this reviewer; five B3b code pieces read, all real. No new finding: the blue board hiding Frank on The Quay is review 10's open finding against A4, seen again. Fresh: first role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1513-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T15:13+01:00",
+   "end": "2026-12-21T16:12+01:00",
+   "minutes": 59,
+   "status": "oracle flagged",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 15% at 2026-12-21T14:14+01:00",
+   "checkpoint": "dd9c09dc8",
+   "builder_tokens": 352770,
+   "builder_ms": 3153388,
+   "builder_tokens_split": {
+    "fresh_input": 268,
+    "cache_read": 32274360,
+    "cache_write": 351047,
+    "output": 145766
+   },
+   "session_tokens": {
+    "fresh_input": 166,
+    "cache_read": 11437941,
+    "cache_write": 168586,
+    "output": 39659
+   },
+   "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261221-1443-review and this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4 attempt 1 slice 1 (first slice, from stage-1-build's head; preflight OK, 6 of 6 red). The builder made the Fight ring's three scenes, the fight core in src/fight.js with its record, the mouse in main.js's door hook, the fight sounds by row, data/fight.json (tune.json at its size cap) and the three lab-fight drivers. On seed 1990 O2, O3, O4 and O5 pass; O1 fails (the watched world parts at step 720 after the slip), O6 fails and is flagged (B-246: the choke run's listening window can hold no blow or fall). Read-only guard and commit guard clean over the pushed branch. Second role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -7191,8 +7232,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-19T00:13+01:00",
-   "percent": 75
+   "at": "2026-12-21T14:14+01:00",
+   "percent": 15
   }
  },
  "flash": {
