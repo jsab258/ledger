@@ -9,6 +9,7 @@ import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound dr
 import { nightF, hourNoise } from './seeing.js';
 import { LAB, footstepName, doorSoundId } from './labs.js';
 import SOUNDS_DATA from '../data/sounds.json' with { type: 'json' };
+import FIGHT_TEXT from '../data/fight.json' with { type: 'text' };
 
 const A = { ctx: null, room: null };
 // AX-04: the buses. Every sound goes out through exactly one of four (voices, effects, the street, music), dry by
@@ -279,6 +280,28 @@ function env(g, t, a, peak, d, tail = 0) {
     g.gain.exponentialRampToValueAtTime(0.0001, t + a + d + 0.08);
   } else g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
 }
+// B4 slice 2 (B-247; 5.5.6, data/sounds.json group fight): a fight row's layer decays to a quiet tail (its share of
+// the peak, data/fight.json fight.sound_tail_share) and holds it to the row's own length_s, then a short fade: the row
+// sounds for the length its recipe states, not only for its first decay
+function envHold(g, t, a, peak, d, tail, hold) {
+  const q = Math.max(0.0001, peak * tail),
+    end = Math.max(hold, a + d);
+  g.gain.cancelScheduledValues(t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(peak, t + a);
+  g.gain.exponentialRampToValueAtTime(q, t + a + d);
+  if (end > a + d) g.gain.setValueAtTime(q, t + end);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + end + 0.08);
+}
+// B4 slice 2 (B-247): on the stepped clock a picture drawn by the software renderer holds the page's thread for 0.3 to
+// 0.9 s, and a fight sound made just before it played out unheard by the harness's mix() sampler (its 20 ms reads
+// starve while the drawing holds the thread). After a fight row is made the stepped clock's picture rests this long
+// (data/fight.json fight.sound_draw_rest_ms), so the sound is measured while it sounds; the real clock draws as before.
+const FIGHT_NUM = new Map(JSON.parse(FIGHT_TEXT).numbers.map((r) => [r.key, r.value]));
+const TAIL_SHARE = FIGHT_NUM.get('fight.sound_tail_share'),
+  DRAW_REST_MS = FIGHT_NUM.get('fight.sound_draw_rest_ms');
+let fightSoundMadeAt = -Infinity;
+export const fightSoundRestUntil = () => fightSoundMadeAt + DRAW_REST_MS;
 // AX-04, soften loud noises: a sound whose own loudness (LOUD, below) is over a slammed door's is made at the
 // door's, every part of it by the same share, so a bang keeps its shape and loses its height. softK is that
 // share while sfx() makes one sound's parts, and one otherwise. Only the making changes: what was asked for and
@@ -298,7 +321,9 @@ function makeTone(type, f0, f1, dur, vol, o) {
   os.type = type;
   os.frequency.setValueAtTime(f0, t);
   if (f1) os.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  env(g, t, o.a || 0.01, vol, dur, o.tail || 0);
+  if (o.hold) envHold(g, t, o.a || 0.01, vol, dur, o.tail || 0, o.hold);
+  else env(g, t, o.a || 0.01, vol, dur, o.tail || 0);
+  if (o.fight) fightSoundMadeAt = performance.now();
   os.connect(g);
   const dry = o.bus || sfxBus,
     wet = WET.get(dry) || BUS.effects.wet; // the echo goes out by the same bus as the sound
@@ -311,7 +336,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
   }
   if (o.ledger) os.ledgerSound = o.ledger;
   os.start(t);
-  os.stop(t + dur + (o.a || 0.01) + (o.tail ? 0.3 : 0.1));
+  os.stop(t + Math.max(dur + (o.a || 0.01) + (o.tail ? 0.3 : 0.1), o.hold ? o.hold + 0.12 : 0));
 }
 function burst(freq, q, dur, vol, o = {}) {
   const v = vol * softK;
@@ -329,7 +354,9 @@ function makeBurst(freq, q, dur, vol, o) {
   f.type = o.type || 'bandpass';
   f.frequency.value = freq;
   f.Q.value = q;
-  env(g, t, o.a || 0.004, vol, dur, o.tail || 0);
+  if (o.hold) envHold(g, t, o.a || 0.004, vol, dur, o.tail || 0, o.hold);
+  else env(g, t, o.a || 0.004, vol, dur, o.tail || 0);
+  if (o.fight) fightSoundMadeAt = performance.now();
   s.connect(f);
   f.connect(g);
   const dry = o.bus || sfxBus;
@@ -342,7 +369,7 @@ function makeBurst(freq, q, dur, vol, o) {
   }
   if (o.ledger) s.ledgerSound = o.ledger;
   s.start(t, Math.random() * 2);
-  s.stop(t + dur + (o.tail ? 0.3 : 0.2));
+  s.stop(t + Math.max(dur + (o.tail ? 0.3 : 0.2), o.hold ? o.hold + 0.12 : 0));
 }
 // B4 (5.5.6, SND-19; data/sounds.json group fight): a sounds.json row played from its own recipe, every source named
 // with the row id (source.ledgerSound), so mix() hears the row itself: the whoosh, the impacts, the pain cry, the
@@ -354,10 +381,13 @@ export function playRow(id, loud = 1) {
   if (!r || !r.recipe || !Array.isArray(r.recipe.layers)) return false;
   heard(id, loud);
   if (!A.ctx) return true;
+  const len = Number(r.recipe.length_s) || 0;
   for (const l of r.recipe.layers) {
     const vol = Math.pow(10, (l.gain_db || 0) / 20) * loud,
       dur = (l.attack_s || 0.01) + (l.decay_s || 0.1),
-      o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id };
+      // B-247: the layer's quiet tail held to the row's own length_s (its last 0.08 s the fade), fight rows only
+      hold = r.group === 'fight' ? Math.max(0, len - (l.start_s || 0) - 0.08) : 0,
+      o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id, hold, tail: hold ? TAIL_SHARE : 0, fight: r.group === 'fight' };
     if (l.layer === 'osc') tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, dur, vol, o);
     else if (l.layer === 'noise') burst(l.freq_hz || 800, l.q || 1, dur, vol, { ...o, type: l.filter || 'bandpass' });
   }

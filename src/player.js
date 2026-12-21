@@ -298,7 +298,11 @@ export function initPlayer(cv, cameraObj) {
   });
   addEventListener('mousemove', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
-    if (locked || mbtn >= 0) {
+    // B4 slice 2 (B-248; L5, 8.11.2): only a mouse that moved turns the camera and resets its idle time. With the pointer
+    // locked (a mousedown asks for it) the page also hears moves of no movement whenever it lays itself out, by the
+    // machine's clock: each set cam.idle to 0, so the fight camera's turn to the man (after 0.8 s idle) came at steps
+    // that depended on how often frames were drawn, and the same presses walked Frank a different way (B4-O1)
+    if ((locked || mbtn >= 0) && (e.movementX || e.movementY)) {
       cam.recentre = false;
       cam.yaw += e.movementX * N_MOVEMENT_X * G.settings.sens; // A4: map frame, yaw grows to the right
       cam.pitch = clamp(

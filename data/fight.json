@@ -94,6 +94,20 @@
    "unit": "build 0 to 1",
    "group": "fight",
    "src": "builder's first value (B-240): CS-13's small man for one with no fight kind, by his look's build"
+  },
+  {
+   "key": "fight.sound_tail_share",
+   "value": 0.25,
+   "unit": "share",
+   "group": "fight",
+   "src": "5.5.6 (the four layers heard); data/sounds.json group fight recipe.length_s (each row's own length); builder's first value (B-247): each layer of a fight row decays to a quarter of its peak (12 dB under) and holds there to the row's length_s, as the lab's step sounds hold a quiet tail (src/audio.js env tail, 5.5.1)"
+  },
+  {
+   "key": "fight.sound_draw_rest_ms",
+   "value": 150,
+   "unit": "ms",
+   "group": "fight",
+   "src": "B4 Finish \"every blow, block, slip and fall heard by mix()\"; harness/reads/reads.js CONFIG.sampleMs 20 (a sound is heard after two reads at most 60 ms apart); builder's first value (B-247): after a fight row is made the stepped clock's picture rests 150 ms, seven of the sampler's reads; the real clock is not touched"
   }
  ]
 }

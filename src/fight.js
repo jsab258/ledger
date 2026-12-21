@@ -898,6 +898,7 @@ function sideDown(f) {
   f.st = 'down';
   P.down = true;
   tl('knockdown', { actor: who(P) });
+  playRow('body_fall'); // 5.5.6: every fall heard (B-247)
   P.fight = null;
 }
 // a man down within reach and a weapon in hand: the finish is open (ladderUI names it)
