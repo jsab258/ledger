@@ -1144,9 +1144,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 164.2,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 225.3,
    "need": 12,
    "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -6369,6 +6369,36 @@
    },
    "session_ms": "not reported",
    "note": "B4 attempt 1 slice 3 (preflight OK). Paused. The builder found O6's one on one misses came from late mix() reads, not same-named rows (B-250: a fight row's quiet tail now holds by the game's own steps on the stepped clock, the picture rests while a row holds; B-251: the hold's real-time cap raised to 30 s). Its own O6 probe on seed 1990 hears every layer on de214b8cabf5; the oracle itself has not judged that build. Seed 20261207 O1 to O3 pass on ffe010085190, O4 to O6 not judged; route R never judged. Read-only guard, hand-off check and commit guard clean. Tracker updated (u-202612211846). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1846-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T18:46+01:00",
+   "end": "2026-12-21T19:50+01:00",
+   "minutes": 64,
+   "status": "building",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-21T18:14+01:00",
+   "checkpoint": "fedbba6da",
+   "builder_tokens": 223594,
+   "builder_ms": 3668618,
+   "builder_tokens_split": {
+    "fresh_input": 235,
+    "cache_read": 18424291,
+    "cache_write": 196919,
+    "output": 86794
+   },
+   "session_tokens": {
+    "fresh_input": 90,
+    "cache_read": 4134320,
+    "cache_write": 87248,
+    "output": 18966
+   },
+   "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261221-1743-build and this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4 attempt 1 slice 4, the attempt's last (preflight OK). Paused. B-252: the ring's man was drawn in the old prototype town, 3,000 m off, so never on screen; now drawn in the map's frame (src/render/sync.js), seen 2.2 m ahead. On build e9c8be78b093: seed 1990 O1 to O6 pass; seed 20261207 by route P O1 to O6 pass; route R fails O5 on seed 1990 (the ladder reaches set on but no strike after the reload; the builder suspects src/fight.js's state F is not saved with the world). Read-only guard, hand-off check and commit guard clean. Tracker updated (u-202612211948). Second role of this session. Model: Claude Opus 5.5."
   }
  ],
  "reviews": [
@@ -7309,8 +7339,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-21T16:14+01:00",
-   "percent": 16
+   "at": "2026-12-21T18:14+01:00",
+   "percent": 19
   }
  },
  "flash": {
