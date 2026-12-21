@@ -5,7 +5,7 @@
  "slice": 4,
  "run": "hb-20261221-1846-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-21T19:50+01:00",
+ "written": "2026-12-21T19:49+01:00",
  "status": "paused",
  "what_changed": [
   "The Fight ring's man is drawn where he stands (B-252). The ring places him in Frank's own frame (the map's town, where the yard is), but the people's drawing put everyone on the street in the prototype's town, 3,000 m off, so in every ring scene the picture showed Frank alone while the fight's record, reach and sounds were right. A person flagged as the ring's (P.ring, saved with him) who stands on the street while Frank does is now drawn in the map's frame as Frank is: on the street's own ground, his heading, look and step back turned as that frame turns them. Drawing only; everyone else is drawn as before.",
@@ -142,6 +142,7 @@
   ],
   "next": [
    "Mend route R: after the harness's reload mid-climb (seed 1990: saved at driver step 156, reloaded at 276) the ladder brings no strike (O5: 4 rungs). Check first whether src/fight.js F is in the save; if not, save it with the world (a saved field bumps the save version, with its converter and migration test), then rerun --route R --only O5 on both seeds and the full set on 1990.",
+   "For route R, from reading only: src/fight.js F holds the fight's own state (on, the target, rung, foes with their person objects, st, stamina, cooldowns) in the module alone, and src/saving.js names nothing of it, so a reload puts the world back to the save while F keeps what came after it. Read the reload path in src/saving.js and src/people_save.js unpackPeople first.",
    "The front-up prompt: behind an unaware man F takes the hold, but the prompt still says 'Front up' (player.js prompt list, the k Q entry); a new line of at most seven words needs data/lines/builder-owed.json (it does not exist yet). Not built.",
    "The fight's framing: in the one on one the man stands straight ahead of Frank, so the camera behind Frank (4.2 m) shows his head and shoulders over Frank's and hides much of his body and arms. Whether his wind-up reads on screen (1.3.2): node test/builder/b4_ring_look.mjs DIST SEED one OUTDIR (it now waits 2.6 s, past the picture rest).",
    "Unchecked, from reading only: src/render/sync.js draws room people (A5) with the map frame's turned heading (PI - ang) but hands poseChar their look and heading untouched, so a room person's head may turn the wrong way when he looks at Frank. The ring's man has both turned (B-252); rooms were left as A5 drew them."
@@ -190,7 +191,7 @@
    }
   ]
  },
- "minutes": 66,
+ "minutes": 63,
  "next_action": "Mend route R (O5 fails on seed 1990: no strike after the harness's reload mid-climb; the fight core's state src/fight.js F is probably not in the save), then rerun route R's O5 on both seeds and the full set on seed 1990, one process at a time; the rest passed on build e9c8be78b093 (seed 1990 plain and seed 20261207 under route P, all six).",
  "faults": []
 }
