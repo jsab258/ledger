@@ -11,7 +11,7 @@ What matters, in order:
 4. Water, rain, wind and sound.
 
 Our own cast is on this PC. You may read and copy from these folders; change nothing in them:
-- F:\LedgerTools\mh-dress (Unreal 5.8 MetaHumans, not its Fab folder): Frank is MH_TomL1, Ron MH_RoccoP2, Darren MH_SamS6; the other MH_Tom heads can be the dockers. Copy the characters into a new Unreal project in your working folder and export faces, hair and textures from there. Build the hair from the strands; cards look cheap close up.
+- F:\LedgerTools\mh-dress (Unreal 5.8 MetaHumans, not its Fab folder): Frank is MH_TomL1, Ron MH_RoccoP2, Darren MH_SamS6; the other MH_Tom heads can be the dockers. If C:\Users\Jafar\driving already holds Frank exported, copy that; copy the rest into a new Unreal project in your working folder and export faces, hair and textures from there. Build the hair from the strands; cards look cheap close up.
 - F:\LedgerTools\bodies and F:\LedgerTools\garments (tom is Frank, ron, ron_boots, darren): bodies and skinned 1990 clothes.
 - C:\Users\Jafar\ledger-mixamo\MixamoHarvester\animations, F:\LedgerTools\mixamo-raw-2026-11-19: movements.
 - F:\LedgerTools\blender52: Blender.
