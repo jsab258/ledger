@@ -3,7 +3,7 @@
 // Cases: a version 5 save is brought forward to version 6 with the fight marked as not held and nothing else changed; one
 // made in the middle of a fight lets go the people it held in it, and those put down by it get up; a version 4 save
 // comes forward through both converters; a version 6 save passes through untouched; every pinned save converts (those
-// under test/fixtures, and A6's version 4 fixture); a fight packed, sent through the text and unpacked holds the loaded
+// under test/fixtures, A6's version 4 fixture and a real version 5 one made mid-fight, test/cases/B4); a fight packed, sent through the text and unpacked holds the loaded
 // people and the street's own things, never the old ones, its numbers as they stood; a person no longer in the cast is
 // answered as nobody.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -59,6 +59,7 @@ const v5 = (people) => ({ v: 5, t: 1052.5, played: 312.25, tom: { x: 1, z: 2, hu
   const walk = (d) => { if (!existsSync(d)) return; for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.json$/.test(f)) found.push(p); } };
   walk(join(HERE, '..', 'fixtures'));
   walk(join(HERE, '..', 'oracles', 'A6', 'fixtures'));
+  walk(join(HERE, '..', 'cases', 'B4'));
   let saves = 0;
   const bad = [];
   for (const p of found) {
@@ -71,6 +72,13 @@ const v5 = (people) => ({ v: 5, t: 1052.5, played: 312.25, tom: { x: 1, z: 2, hu
     if (!c || c.v !== SAVE_VERSION || c.fight === undefined) bad.push(p);
   }
   check('every pinned save converts to version ' + SAVE_VERSION + ' (' + saves + ' read)', saves > 0 && bad.length === 0, bad);
+}
+// 4b. a real version 5 save, made in the middle of the ring's one on one by build e9c8be78b093 (seed 1990)
+{
+  const was = JSON.parse(readFileSync(join(HERE, '..', 'cases', 'B4', 'save-v5-midfight.json'), 'utf8'));
+  const inIt = Object.keys(was.people).filter((id) => was.people[id].fight);
+  const now = convertSave(copy(was));
+  check('a real version 5 save made in the middle of a fight held a man in it, and he is let go', was.v === 5 && !('fight' in was) && same(inIt, ['terry']) && now.v === SAVE_VERSION && now.fight === null && now.people.terry.fight === null && now.people.terry.hold === false, [was.v, inIt, now.people.terry.fight, now.people.terry.hold]);
 }
 // 5. the fight itself, through the text
 {

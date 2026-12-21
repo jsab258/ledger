@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261221-2248-build",
  "model": "Claude Opus 5.6",
- "written": "2026-12-21T23:49+01:00",
+ "written": "2026-12-21T23:56+01:00",
  "status": "ready to verify",
  "what_changed": [
   "The fight goes into the save and comes back with it (B-253). Before, the fight's own state was in no save and held people by reference, so after a load every blow landed on a man no longer in the world and the ladder never reached the blow (route R, reproduced on both seeds). Now a save always holds the fight, on or not; a load puts it back with the loaded people exactly as it stood; a save made with no fight on, loaded in the middle of one, leaves none on; a new week begins with none.",
@@ -153,7 +153,7 @@
    "Attempt 2 slice 1, fault 2 (O6 under load): the whoosh's noise source was one pass of a 3 s buffer begun up to 2 s in, so B-250's hold could not keep it. With the page held 3.5 s after every fight event the old build loses 6 of 6 whooshes and hears all else; the new build loses none."
   ],
   "next": [
-   "Verify on build a1c09327db15 (node build.mjs from the head). Not run on it by the builder: seed 20261207 by keys, O1, O2, O3 and O6 (its O4 and O5 are in tests_ran; the same seed by the pad route passed all six).",
+   "Verify on build a1c09327db15 (node build.mjs from the head). Not run on it by the builder: seed 20261207 by keys, O1 and O6 (its O2 to O5 are in tests_ran; the same seed by the pad route passed all six).",
    "Route pick on seed 1990 is R, whose reload mark (step 156) falls after every scene driver's start (about 20 steps), so only O5's climb is reloaded; the builder ran R's O5 alone and not the other five, which are the plain run again.",
    "Amend A6-O1 and A6-O5 before any regression over A6: test/oracles/A6/run.mjs lines 33 and 39 read the save's version as the literal 5; the game's own is src/save_convert.js SAVE_VERSION, now 6 (B-253). The storage key they read is unchanged.",
    "A full run of one seed took about 19 minutes beside another; two side by side stayed near 3 GB of memory.",
@@ -163,9 +163,10 @@
    "src/fight_save.js: packs and unpacks the fight for the save (a person as his id, a thing by kind and place); pure, runs in Node",
    "src/fight.js: fightState, restoreFight (after recover()); freshFight is F's whole starting state",
    "src/save_convert.js: version 6 and the converter from 5; src/saving.js: fight in serialize and restore, the store's fixed key",
+   "test/cases/B4/save-v5-midfight.json: a real version 5 save made mid-fight by e9c8be78b093, read by b4_save_fight.mjs",
    "src/main.js loadWeek and src/scenes.js newWeek: where the fight is put back, or dropped",
    "src/audio.js makeBurst: the noise goes round; fightSoundsStep, envOpen: B-250's hold on the stepped clock",
-   "test/builder/b4_save_fight.mjs: node FILE (18 cases, every pinned save; two seconds)",
+   "test/builder/b4_save_fight.mjs: node FILE (19 cases, every pinned save; two seconds)",
    "test/builder/b4_fight_reload.mjs: node FILE DIST SEED (18 cases on the page: twins, a calm save over a fight, a fresh page)",
    "test/builder/b4_held_page.mjs: node FILE DIST SEED [UNTIL] [HOLD ms] (O6's rules on a page held after every fight event)",
    "data/fight.json: the fight's numbers; none added in this slice",
@@ -201,6 +202,10 @@
     "result": "passes: fist 0.7 s, choke out after 7.533 s for 20.017 s"
    },
    {
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 --only O2,O3 (by keys; a1c09327db15)",
+    "result": "passes: 45 of 45 tied; 11 reads 0.517 to 0.75 s, 5 blocks, slip 0.317 s"
+   },
+   {
     "test": "node test/builder/b4_held_page.mjs DIST 1990 480 3500 (the page held 3.5 s after every fight event), on the old and the new build",
     "result": "e9c8be78b093: 6 of 6 whooshes unheard, every other layer heard; a1c09327db15: none unheard"
    },
@@ -209,8 +214,20 @@
     "result": "all 18 cases hold: twins in the blows, in the choke and with a man floored; a calm save over a live fight leaves none on; a mid-fight save continued on a fresh page"
    },
    {
+    "test": "node test/builder/b4_fight_reload.mjs DIST 20261207 (a1c09327db15)",
+    "result": "all 18 cases hold (seed 20261207)"
+   },
+   {
+    "test": "node test/builder/a6_saves_check.mjs DIST --seed 1990 (a1c09327db15: the slots, autosaves and Continue at save version 6)",
+    "result": "18 of 19 hold: slots, autosaves, load and delete work at version 6. The one that fails looks for middle dots in a slot's line where the game writes commas; neither that line's words nor src/save_screen.js changed in this slice"
+   },
+   {
+    "test": "a real version 5 save made mid-fight by e9c8be78b093, loaded on a fresh page by a1c09327db15 (scratch probe; the save is now test/cases/B4/save-v5-midfight.json)",
+    "result": "loads: no fight on, the man free (fight None, held False, hurt 0 kept), 300 steps on with 0 faults and 0 page errors; it saves as version 6"
+   },
+   {
     "test": "node test/builder/b4_save_fight.mjs; node test/builder/a1_save_migration.mjs",
-    "result": "b4_save_fight: all 18 cases hold; a1_save_migration: all 23 cases hold"
+    "result": "b4_save_fight: all 19 cases hold; a1_save_migration: all 23 cases hold"
    },
    {
     "test": "harness/numbers.mjs; determinism_lint.mjs; dead_rules.mjs --src src; data_validator.py --data data",
@@ -218,7 +235,7 @@
    }
   ]
  },
- "minutes": 61,
- "next_action": "Verify B4 on build a1c09327db15, checks 1 to 7: all six oracles on both seeds, route R's O5 on both, and the save's version 6 with its converter and migration test (test/builder/b4_save_fight.mjs). Amend A6-O1 and A6-O5, which read the save's version as the literal 5 (B-253). Not run by the builder on this build: seed 20261207 by keys, O1, O2, O3 and O6.",
+ "minutes": 68,
+ "next_action": "Verify B4 on build a1c09327db15, checks 1 to 7: all six oracles on both seeds, route R's O5 on both, and the save's version 6 with its converter and migration test (test/builder/b4_save_fight.mjs). Amend A6-O1 and A6-O5, which read the save's version as the literal 5 (B-253). Not run by the builder on this build: seed 20261207 by keys, O1 and O6.",
  "faults": []
 }
