@@ -1,6 +1,6 @@
 /goal Rebuild the driving of LEDGER, a third-person crime game in a British port town in October 1990, from A to Z: measure GTA VI, set our targets, build, play, measure, fix, repeat. The goal is met only when eight hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit), every row of TARGETS.md is met or says why not, and PLAY.bat starts the result. Nobody will answer questions; you decide.
 
-First save this text word for word as CLAUDE.md in your working folder; keep NOTES.md current so you can resume.
+First save this text word for word as BRIEF.md in your working folder and read it again after every summary; keep NOTES.md current so you can resume.
 
 The owner gave up on the last version after five minutes: hands off the steering wheel, a car that whips round at any speed (74 degrees a second at 15 mph), rolls 225 m off the gas from 30 mph and is far too fast, wheels that neither turn nor steer, an ugly car, stiff animations, a box that vanishes when picked up, walking through things. These are examples of a game nobody had played, not the list to fix. The bar: he plays for an hour and meets nothing of the kind.
 
