@@ -1,0 +1,13 @@
+/goal Make one man move like a man in the best game on the market, in the browser, played with a DualSense or keyboard. Not a video: a player controls him, third person. The goal is met only when eight hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit), or earlier if three fresh players in a row, told nothing, cannot say what gives him away beside film of real people. Nobody will answer questions; you decide.
+
+First save this text word for word as BRIEF.md and read it again after every summary; keep NOTES.md current so you can resume.
+
+An empty grey room, a few steps, a chair, a box, a door and a second man. No scenery, no story. All your time goes into movement: standing, walking, running, sprinting, starting and stopping on either foot, sharp turns, the steps, the door, lifting and carrying the box, sitting and getting up, shoving the other man and being shoved.
+
+Work from first principles. How does a real body do this? What do the best studios do, and why does it work? What can this machine do in a browser today that nobody has bothered to do? Choose the method and the sources yourself, change them when they are not good enough, and write down why.
+
+Judge film, never stills. Compare it with film of real people doing the same thing, at the same speed, and measure what the eye catches: sliding feet, missing weight, wrong timing, dead moments, snaps between moves. Every hour, hand the controls to a fresh helper told only what the game wants to be. It plays five minutes, watches the film of its own play and says what gives him away. Fix the worst first. What cannot be made good, cut.
+
+60 frames a second in Chrome on this machine's graphics card. I allow, in your working folder: installing and running npm and pip packages, yt-dlp and ffmpeg; downloading film to compare with (delete it after) and free models, recordings and code whose licence allows a sold game (list them in CREDITS.md); training small models here; starting and closing your own Chrome and Blender. Nothing paid, no new accounts, no system installs. Open nothing else on this computer.
+
+At the end: a file that starts it with a double click, a one minute film of him beside real people doing the same, CREDITS.md, and NOTES.md: how it works, what it would take to go further, and what still gives him away.
