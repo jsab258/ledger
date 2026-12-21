@@ -2,25 +2,15 @@
 
 First save this text word for word as CLAUDE.md in your working folder; keep NOTES.md current so you can resume.
 
-The owner hated the last version after five minutes:
-1. Frank's hands do not touch the steering wheel.
-2. The car whips left and right, even slowly (full stick at 15 mph turned it 74 degrees a second).
-3. Off the gas it rolls for ages (225 m from 30 mph).
-4. The car looks terrible.
-5. Its wheels neither turn nor steer.
-6. It is far too fast (50 mph within 100 m).
-7. Sprint must last only while L3 is held.
-8. The animations look terrible.
-9. A box he picks up vanishes instead of being carried.
-10. He walks through objects.
+The owner gave up on the last version after five minutes. In that time he hit: Frank's hands off the steering wheel, a car that whips round at any speed (74 degrees a second at 15 mph) and rolls 225 m off the gas from 30 mph, wheels that neither turn nor steer, 50 mph within 100 m, an ugly car, stiff animations, a box that vanishes when picked up, sprint that stays on after L3 is let go, walking through things. These are examples of a game nobody had really played, never the list to fix. The bar: he plays for an hour and meets nothing of the kind.
 
 MEASURE, two hours at most. Free-roam driving videos of GTA VI (30 frames a second), read from the picture: turn rate and lean at several speeds, pulling away, slowing off the gas, braking, crashes, camera distance, height and lag, hands and steering wheel, getting in and out, walk to sprint. A second helper measures the same clips blind; redo what differs by over 10%.
 
-TARGETS.md, fixed before you build: each row GTA VI's number, ours, and why. GTA VI sets weight, response, animation and camera. The period sets speed: a tired four-door minicab in 30 mph streets, calm steering when slow, soon stopping off the gas. This is not GTA: a crash dents and cripples the car, people jump clear or are hurt, never killed. Add a row for each of the ten faults.
+TARGETS.md, fixed before you build: each row GTA VI's number, ours, and why. GTA VI sets weight, response, animation and camera. The period sets speed: a tired four-door minicab in 30 mph streets, calm steering when slow, soon stopping off the gas. This is not GTA: a crash dents and cripples the car, people jump clear or are hurt, never killed.
 
 BUILD a yard and one block of terraced streets to drive round, with parked cars, lamp posts and six people walking. Frank walks, sprints, carries the box to the boot, gets in, drives, crashes, gets out. DualSense or keyboard. The car: right-hand drive, an invented make, detailed inside and out, roof sign MICKEY'S CARS. three.js 0.187.0, 120 fixed steps a second, every handling number in handling.json, car and camera code apart from the scene, so it can move into our game. 60 frames a second at 1920 x 1080 in Chrome on this PC's Radeon RX 6700 (check that the page names it).
 
-PLAY AND FIX until the time is up. Record our game and measure it with the same tool as GTA VI. Play impatiently: full stick at every speed, off the gas, hard braking, sprinting into everything. Fresh helpers compare our film with GTA VI's and name what gives ours away. Fix the worst three. Never change a target to pass it.
+PLAY AND FIX until the time is up. Record our game and measure it with the same tool as GTA VI. Then, every hour, hand the pad to a fresh helper told only what the game wants to be, never what was wrong or what you fixed. It plays five minutes by pad input, watching the film of its own play, and says everything a demanding player would hate, beside GTA VI's film. Fix the worst first, whatever it is, and trust its eyes over your own checks. Never change a target to pass it.
 
 You may read and copy from these folders; change nothing in them:
 - F:\LedgerTools\mh-dress (Unreal 5.8 MetaHumans, not its Fab folder): Frank is MH_TomL1. If C:\Users\Jafar\night-landing holds him exported, copy that; else copy him into a new Unreal project in your working folder and export him there.
