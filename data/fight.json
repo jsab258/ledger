@@ -108,6 +108,20 @@
    "unit": "ms",
    "group": "fight",
    "src": "B4 Finish \"every blow, block, slip and fall heard by mix()\"; harness/reads/reads.js CONFIG.sampleMs 20 (a sound is heard after two reads at most 60 ms apart); builder's first value (B-247): after a fight row is made the stepped clock's picture rests 150 ms, seven of the sampler's reads; the real clock is not touched"
+  },
+  {
+   "key": "fight.sound_step_hold_cap_s",
+   "value": 4,
+   "unit": "s",
+   "group": "fight",
+   "src": "data/sounds.json group fight recipe.length_s (the longest fist row 0.5 s); 5.5.6; builder's first value (B-250): on the stepped clock a fight row's quiet tail holds until its length has passed on the game's clock, never longer than this in real time (a clock that stops stepping); the real clock is not touched"
+  },
+  {
+   "key": "fight.sound_draw_rest_cap_ms",
+   "value": 1500,
+   "unit": "ms",
+   "group": "fight",
+   "src": "harness/reads/reads.js CONFIG.sampleMs 20 and keepMs 500 (a break of three reads starts a sound's heard time again); B4-O6 probe seed 1990 (a held row of 0.5 s, 30 steps, read step by step in about 1 s); builder's first value (B-250): while a fight row holds on the stepped clock the picture rests, at most this long after the last drawn picture; the real clock is not touched"
   }
  ]
 }
