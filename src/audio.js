@@ -344,6 +344,25 @@ function makeBurst(freq, q, dur, vol, o) {
   s.start(t, Math.random() * 2);
   s.stop(t + dur + (o.tail ? 0.3 : 0.2));
 }
+// B4 (5.5.6, SND-19; data/sounds.json group fight): a sounds.json row played from its own recipe, every source named
+// with the row id (source.ledgerSound), so mix() hears the row itself: the whoosh, the impacts, the pain cry, the
+// shout and the fall. A recipe layer: osc (wave, freq_hz to freq_end_hz) or noise (filter at freq_hz, q), its gain in
+// dB, attack and decay in seconds, start_s after the call.
+const ROW_OF = new Map((SOUNDS_DATA.sound_list || []).map((r) => [r.id, r]));
+export function playRow(id, loud = 1) {
+  const r = ROW_OF.get(id);
+  if (!r || !r.recipe || !Array.isArray(r.recipe.layers)) return false;
+  heard(id, loud);
+  if (!A.ctx) return true;
+  for (const l of r.recipe.layers) {
+    const vol = Math.pow(10, (l.gain_db || 0) / 20) * loud,
+      dur = (l.attack_s || 0.01) + (l.decay_s || 0.1),
+      o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id };
+    if (l.layer === 'osc') tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, dur, vol, o);
+    else if (l.layer === 'noise') burst(l.freq_hz || 800, l.q || 1, dur, vol, { ...o, type: l.filter || 'bandpass' });
+  }
+  return true;
+}
 export const MIX = []; // every sound asked for: { n: name, loud: 0..1, who?, at: real seconds played }
 export function heard(n, loud = 0.5, who) {
   MIX.push({ n, loud: Math.round(loud * 100) / 100, who: who || '', at: Math.round(G.played * 100) / 100, t: Math.round(G.t * 10) / 10 });

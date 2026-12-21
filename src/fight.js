@@ -1,3 +1,6 @@
+// Builds: 1.3.1 1.3.2 1.3.4 CS-00 CS-01 CS-02 CS-03 CS-08 CS-13 5.5.6 verb:strike verb:guard verb:grab (B4: the fight core:
+// a blow at any time with no fight mode, the guard held, the slip, the takedown from behind, the four sound layers, and
+// the melee drills' record on the stepped clock).
 // The street's way: an escalation ladder Tom can stop on at any rung. Most of it ends before a blow.
 // stare, square up, threaten, shove, strike, weapon out, weapon used, kill.
 import { fillHTML, onDevice } from './controls.js';
@@ -10,7 +13,58 @@ import { blocked, PROPS } from './map.js';
 import { sub, bubble, show, $, tomName } from './ui.js';
 import { S } from './render/sync.js';
 import { RULES } from './rules.js';
+import { num } from './game/data.js';
+import { playRow } from './audio.js';
 const LAD = RULES.ladder;
+// B4: the timings from data/tune.json's fight rows (1.3.1, 1.3.2, CS-13), each with its source there
+const JAB_S = num('fight.jab_lands_s'),
+  HEAVY_S = num('fight.heavy_lands_s'),
+  HS_JAB = num('fight.hitstop_jab_s'),
+  HS_HEAVY = num('fight.hitstop_heavy_s'),
+  SLIP_S = num('fight.slip_lasts_s'),
+  PAIN_AFTER_S = num('fight.pain_cry_after_s'),
+  BEHIND_REACH_M = num('fight.behind_reach_m'),
+  CHOKE_S = { small: num('fight.choke_out_small_s'), middling: num('fight.choke_out_middling_s'), big: num('fight.choke_out_big_s') },
+  RELEASED_OUT_S = num('fight.choke_released_out_s'),
+  FLOORED_BEHIND_S = num('fight.floored_from_behind_s'),
+  GETUP_S = num('fight.down_to_standing_s');
+// CS-13: the size of a man by his fight kind (data/people fight_kind; cast.json fighter_kinds), else by his build
+const SIZE_OF_KIND = { big_man: 'big', wiry: 'small' };
+const sizeOf = (P) => SIZE_OF_KIND[P.def.fight_kind] || (P.def.fight_kind ? 'middling' : (P.def.look && P.def.look.b >= 0.85 ? 'big' : P.def.look && P.def.look.b < 0.4 ? 'small' : 'middling'));
+// sounds due a moment after their cause (the pain cry after a contact), counted on the fight's own clock
+const DUE = [];
+function soundLater(id, after) {
+  DUE.push({ id, at: F.clock + after });
+}
+function soundsDue() {
+  for (let i = DUE.length - 1; i >= 0; i--)
+    if (DUE[i].at <= F.clock + 1e-9) {
+      playRow(DUE[i].id);
+      DUE.splice(i, 1);
+    }
+}
+// a man is unaware of Frank when he is in no fight, not down, and Frank is behind him (CS-13 "from behind")
+function unaware(P) {
+  if (!P || P.fight || P.down || P.dead || P.held) return false;
+  if (F.on && F.foes.some((f) => f.P === P)) return false;
+  const t = G.tom;
+  return Math.abs(angDiff(P.ang || 0, Math.atan2(t.x - P.x, t.z - P.z))) > LAD.behindFromRadians;
+}
+// B4: the Fight ring's scene start: the record afresh, nobody held, no fight on
+export function fightLabStart(P) {
+  if (F.on) end();
+  F.tele = [];
+  F.clock = 0;
+  F.st = 'idle';
+  F.t = 0;
+  F.stop = 0;
+  F.guardHeld = false;
+  F.hold = null;
+  F.stam = 1;
+  F.cool = 0;
+  DUE.length = 0;
+  void P;
+}
 
 export const F = {
   on: false,

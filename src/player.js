@@ -386,7 +386,7 @@ export function doAct(act) {
   if (act === 'front up') {
     // B-086: no fronting up in a map room (the act has no staging there; the talk is its act).
     const P = target();
-    if (P && !G.tom.inCar && !roomExists(G.tom.space) && !G.lab) frontUp(P);
+    if (P && !G.tom.inCar && !roomExists(G.tom.space) && (!G.lab || G.lab.fight)) frontUp(P); // B4: the Fight ring fronts up as the street does
     return;
   }
   if (act === 'coat on or off') return coat();
@@ -654,7 +654,7 @@ export function buildPrompts() {
     // camera, the room's props); a map room draws its people from mapstand (B-083) and has no fight staging,
     // so the Q prompt is not offered there. The talk is the map room's act (6.7).
     // B3b: not in a lab, where the fight is not stepped and the walking lab's Reset is on the front-up's button
-    if (!P.keeper && !roomExists(t.space) && !G.lab) out.push({ k: 'Q', t: 'Front up' });
+    if (!P.keeper && !roomExists(t.space) && (!G.lab || G.lab.fight)) out.push({ k: 'Q', t: 'Front up' });
     // B3b: street manners (a nod, a word, a hard look) are offered in the pick beside a person (game/foot.js)
     if (!G.lab) out.push({ k: 'T', t: 'Street manners', run: () => gameKey('Manners') });
   }

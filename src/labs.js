@@ -70,8 +70,18 @@ export function labsMenuHTML() {
     ? `<div class="labopt"><button class="btn" data-act="labwalk" data-focus>${esc(l.name)}</button>${why(l)}</div>`
     : l.id === 'LAB-DRIVE' && l.built
       ? `<div class="labopt"><button class="btn" data-act="labdrive">${esc(l.name)}</button>${why(l)}</div><div class="labopt"><button class="btn alt" data-act="drivedrills">${esc(l.name)}: the six drills</button><span class="why">Six set drills on the yard, each from the same start.</span></div>`
-      : `<div class="labopt labrow"><span class="btn off">${esc(l.name)}</span><span class="why">Not built yet.</span></div>`).join('');
+      : l.id === 'LAB-FIGHT' && l.built
+        ? `<div class="labopt"><button class="btn" data-act="labfight">${esc(l.name)}</button>${why(l)}</div>`
+        : `<div class="labopt labrow"><span class="btn off">${esc(l.name)}</span><span class="why">Not built yet.</span></div>`).join('');
   return `<div data-door="panel" class="labmenu"><h1 data-door="title">Labs</h1><p>Each lab tries one part of the game on its own. Nothing done here counts in the town.</p>${rows}<div class="row" style="margin-top:8px"><button class="btn alt" data-act="back">Back</button></div></div>`;
+}
+// B4 (6.11.1 LAB-FIGHT): the Fight ring's scenes, one panel (the Labs menu opens it from its Fight ring entry)
+export const FIGHT_RING = LAB.fight_ring || { scenes: [] };
+export function fightRingHTML() {
+  const rows = FIGHT_RING.scenes
+    .map((d, i) => `<div class="labopt"><button class="btn" data-act="fightstart" data-arg="${esc(d.id)}"${i === 0 ? ' data-focus' : ''}>${esc(d.name)}</button><span class="why">${esc(d.purpose || '')}</span></div>`)
+    .join('');
+  return `<div data-door="panel" class="labmenu"><h1 data-door="title">${esc(FIGHT_RING.name)}</h1><p>${esc(FIGHT_RING.about || '')} Reset (${bindingChip('lab.reset.walk')}) starts the scene again.</p><div class="drillrows">${rows}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-act="fightback">Back</button></div></div>`;
 }
 // 6.11.3 (B3): the Driving yard's six drills, named in one panel (the Labs menu opens it from its Driving yard entry)
 export function drivingYardHTML() {

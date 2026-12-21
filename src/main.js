@@ -126,7 +126,7 @@ import { initYardTake, stepTakeCar, yardRestore } from './takecar.js'; // B3: 1.
 import { initYardBoot, stepBoot } from './boot.js'; // B3: GV-01, the cab's boot
 import * as QR from './qr/cab.js';
 import { cabCamReset, cabCamStep } from './cabcam.js';
-import { step as fightStep, F, block as fightBlock } from './fight.js';
+import { step as fightStep, F, block as fightBlock, fightLabStart } from './fight.js';
 import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
@@ -136,7 +136,7 @@ import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrat
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
 import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
-import { LAB, labsMenuHTML, walkingLabHTML, drivingYardHTML, drillPauseHTML, labBarHTML, newLabRun, newDriveRun, labStep, labCue, stepDriveRun, driveCue } from './labs.js';
+import { LAB, labsMenuHTML, walkingLabHTML, drivingYardHTML, fightRingHTML, FIGHT_RING, drillPauseHTML, labBarHTML, newLabRun, newDriveRun, labStep, labCue, stepDriveRun, driveCue } from './labs.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
 // nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
@@ -292,6 +292,10 @@ async function boot() {
     yardback: () => closePanel(),
     labwalkback: () => panel(labsMenuHTML(), 'labs'),
     labstart: (arg) => startLabDrill(arg),
+    // B4 (6.11.1 LAB-FIGHT): the Fight ring's scenes
+    labfight: () => panel(fightRingHTML(), 'labs'),
+    fightstart: (arg) => startFightScene(arg),
+    fightback: () => panel(labsMenuHTML(), 'labs'),
     labresume: () => closePanel(),
     labquit: () => toTitle(),
     ledger: (device) => {
@@ -585,6 +589,18 @@ async function boot() {
       const r = await doorBase.launch(a);
       if (r && r.ok === true) doorSteps = 0;
       return r;
+    },
+    // B4 (the door contract's mouse; verb:strike, verb:guard): the game's own three mouse buttons, pressed as the
+    // mouse presses them, on the game's canvas (player.js reads them there); every other device goes to the door
+    async press(a = {}) {
+      if (a.device !== 'mouse') return doorBase.press(a);
+      const button = { MouseLeft: 0, MouseMiddle: 1, MouseRight: 2 }[a.control];
+      if (button === undefined) return { ok: false, error: 'no such mouse control: ' + a.control };
+      if (!['down', 'up', 'tap'].includes(a.action)) return { ok: false, error: 'a mouse press is down, up or tap' };
+      const init = { button, buttons: [1, 4, 2][button], bubbles: true, cancelable: true, view: window };
+      if (a.action === 'down' || a.action === 'tap') cv.dispatchEvent(new MouseEvent('mousedown', init));
+      if (a.action === 'up' || a.action === 'tap') cv.dispatchEvent(new MouseEvent('mouseup', { ...init, buttons: 0 }));
+      return { ok: true };
     },
     async tick(a = {}) {
       if (Number.isInteger(a.frames) && a.frames >= 1) {
@@ -1288,6 +1304,10 @@ function resetLabDrill() {
   if (!lab || !lab.drill) return false;
   const drill = lab.drill;
   const was = { x: G.tom.x, z: G.tom.z, space: G.tom.space, inCar: G.tom.inCar }; // B2f (B-222): before newWeek renews him
+  if (lab.fight) {
+    startFightScene(lab.fight.id); // B4: the Fight ring's Reset is its scene's own start, the man with it
+    return true;
+  }
   newWeek();
   gameLoaded();
   clearTraffic();
@@ -1295,6 +1315,48 @@ function resetLabDrill() {
   if (lab.drive) placeDriveStart(drill);
   else placeLabStart(drill, was);
   return true;
+}
+// B4 (6.11.1 LAB-FIGHT; 1.3.1 1.3.2 1.3.4 CS-13): a Fight ring scene. Frank stands at the scene's start on the yard's
+// open hardstanding and the ring's man (a man of the town, data/labs.json fight_ring.man) stands where the scene puts
+// him, as the walking lab puts Frank at a drill's start (B-301). The fight is the town's own (src/fight.js), stepped
+// as in the street; its record (F.tele) starts afresh at the scene's start.
+function startFightScene(id) {
+  const scene = (FIGHT_RING.scenes || []).find((d) => d.id === id);
+  if (!scene) return;
+  initAudio();
+  titleMenu([], false);
+  if (ui.modal) closePanel();
+  clearTraffic();
+  newWeek();
+  gameLoaded();
+  const drill = { ...scene, start: { ...FIGHT_RING.start, ...(scene.start || {}) }, goals: [] };
+  placeLabStart(drill);
+  const t = G.tom,
+    m = scene.man,
+    P = G.people[FIGHT_RING.man.id];
+  if (P && m) {
+    // he stands m.ahead_m along Frank's facing, turned to face Frank (calm) or along it (his back to Frank)
+    P.x = t.x + Math.sin(t.ang) * m.ahead_m;
+    P.z = t.z + Math.cos(t.ang) * m.ahead_m;
+    P.ang = m.faces === 'away' ? t.ang : t.ang + Math.PI;
+    P.space = 'street';
+    P.gone = false;
+    P.awake = true;
+    P.down = false;
+    P.dead = false;
+    P.hurt = 0;
+    P.moving = false;
+    P.route = null;
+    P.goalKey = '';
+    P.override = null;
+    P.state = 'idle';
+    P.react = null;
+    P.reactT = 0;
+    P.hold = true; // the ring is outside the town's routines: he stays on his spot until the fight moves him
+    P.ring = true;
+  }
+  lab.fight = scene;
+  fightLabStart(P || null);
 }
 // B2 (6.11.1; 1.2.1 1.2.2 4.6.1 INV-26 verb:drive): the Driving yard opens on the cab, Frank at the wheel, on open
 // level ground in the map's frame. The cab is the game's one cab (G.car); its physics is the study's Vehicle.
@@ -2129,6 +2191,7 @@ function logic(dt) {
         stepTakeCar(!!keys.KeyE); // 1.2.10: the parked car's timed entry and held-E force
         stepBoot(); // GV-01: the boot's timed opening and shutting
       } else labStep(lab, G.tom, cam, dt, G.weather.wet);
+      if (lab.fight) fightStep(dt); // B4: the Fight ring steps the town's own fight
       labDraw();
     } else dialogTick(dt);
     lap(P_PAGE);
