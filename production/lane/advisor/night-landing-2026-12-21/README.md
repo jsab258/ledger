@@ -1,3 +1,5 @@
+DROPPED on 21 Dec 2026, 23:02 (his word: "Forget the night landing"). Kept for the MetaHuman licence note below only.
+
 # The Night Landing: a one-shot visual run
 
 His request of 21 Dec 21:35 to 21:47: one ambitious one-shot on Opus 5.6 at max effort, visual, useful for LEDGER, nothing rough up close. It also settles the offer of 16 Dec 11:25 (a Saltline-style run for the Hook).
