@@ -1,127 +1,133 @@
 {
  "kind": "slice",
- "step": "B3f",
+ "step": "B4",
  "attempt": 1,
- "slice": 4,
- "run": "hb-20261219-0043-build",
+ "slice": 1,
+ "run": "hb-20261221-1513-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-19T01:48+01:00",
+ "written": "2026-12-21T16:15+01:00",
  "status": "paused",
  "what_changed": [
-  "No game code changed this slice: the final build is 5e6597ead00f (the same bundle as slice 3's last, rebuilt from this copy after the merge of stage-1-build 864ad0292, which changed only the frozen tester).",
-  "The tester and the own-play oracles run on 5e6597ead00f, two labs at a time; the drive and walk labs were run by script (--only) where a whole lab could not finish inside the slice (about 280 to 700 steps a minute with two labs and one own-play run on 4 cores)."
+  "The Labs menu's Fight ring is built: three scenes (One on one, From behind, The ladder) on the Driving yard's open hardstanding at 12:00 dry, Terry Hodgson the town's man in each (data/labs.json fight_ring; src/main.js startFightScene; src/labs.js fightRingHTML); the ring's Reset restarts its scene.",
+  "The installed door (src/main.js hook.door.press) takes the mouse: MouseLeft, MouseMiddle and MouseRight as mousedown and mouseup on the game's canvas (src/door.js is guarded, B-244).",
+  "No fight mode (CS-01, B-241): a jab (left mouse tap) or heavy (middle mouse) at any time on foot; every strike, grab and guard press is an input in the record at its own step; a blow that reaches a man not in a fight starts it at the strike rung and he answers by the town's own rule; the guard is held and comes up when his hands are free; the committed heavy is not cut short.",
+  "Timings from data: the jab reaches him 0.233 s after it starts (fight.jab_lands_s 0.22), the heavy 0.70 s, hit-stops 0.05 and 0.10 s; the slip lasts 0.3 s (data/fight.json).",
+  "From behind (CS-13, B-243): a fist on an unaware man floors him (never out) and he gets up after 6 s; F takes hold within 1 m, F with a direction held chokes (out by build: 6.5, 7.5 or 10 s), F alone lets go; released at once he is out 20 s, then gets up.",
+  "Sound (5.5.6, B-242): each fight sound plays its own data/sounds.json row by its recipe (src/audio.js playRow), named for mix(): blow_whoosh, hit_light, hit_heavy, hit_weapon, pain_cry (0.1 s after contact), attack_shout (at every wind-up of his), body_fall; a block is hit_light, a slip blow_whoosh.",
+  "A fist's harm by CS-05's weights over the jabs that put his kind down (B-245); breath runs fight or none.",
+  "The fight's new numbers live in data/fight.json (data/tune.json is at the 500 KB cap, B-240).",
+  "Drivers: test/drivers/lab-fight/one.mjs, behind.mjs (CHOKE), ladder.mjs (default climbs F, then the left mouse, then the blow), lib.mjs."
  ],
  "files_touched": [
+  "src/fight.js",
+  "src/main.js",
+  "src/labs.js",
+  "src/player.js",
+  "src/audio.js",
+  "data/labs.json",
+  "data/fight.json",
+  "test/drivers/lab-fight/lib.mjs",
+  "test/drivers/lab-fight/one.mjs",
+  "test/drivers/lab-fight/behind.mjs",
+  "test/drivers/lab-fight/ladder.mjs",
+  "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
  ],
- "failing_oracles": [
-  {
-   "oracle": "O1 to O12 (both seeds)",
-   "last_error": "Not failing in any run made on build 5e6597ead00f: run.mjs --from reads PASS for O1 to O15 on each seed over drive-edges, the walk lab's rooms, doors and foot feel scripts and the b3 lab whole, and the drive lab's camera, out-and-in, basics and pause-save-mash scripts and the walk lab's own list and pad check found only B3b's prompt-wrong-buttons and words-overlap. Unproven only because the drive and walk labs were run by script, not whole: never run on this build are the drive lab's own list on seed 20261207 (round 2's too-dark on that seed was there; 3,056 of about 7,000 steps clean on 1990 and whole on c7ec1012dc46 clean) and the walk lab's pace, turns and recentre drills (3,964 steps of pace clean on 1990)."
-  }
- ],
+ "failing_oracles": [],
  "open_items": {
   "not_designed": [
-   "Going up to his flat above Mickey's: the stair says 'The stair to the flat: locked'; nothing is drawn above the ground floor (B-227).",
-   "Turning the on-foot camera round to look at a front he stands with his back to (B-228 keeps it on his side of the wall).",
-   "Vaulting a yard wall, opening a yard gate, climbing, bailing out of a moving cab, any way past a locked door: as in B2f's hand-off."
+   "A man floored from behind gets up and stands where he fell: he neither turns on Frank nor goes (the temper after a takedown is not designed here).",
+   "The grab from the front (collar or arm, then shove, throw down, pin, disarm from the grab row): F in front of a man still fronts up (B-243); only the hold from behind is built.",
+   "A choke held on past the knock-out (CS-13's D1 danger curve) and a big fresh man breaking a choke against a winded Frank: not built (stage 1 ends at hurt, 7.1).",
+   "Kicks, the boot on a man down, the height at the press (W A S D), the counter and the pulled blow (verb book key.fight_kick, key.fight_height, key.fight_counter, key.fight_pull)."
   ],
   "cannots": [
    {
-    "what": "data/tune.json stands at 511,879 bytes against the commit guard's 512,000: about 120 bytes for any further row.",
-    "workaround_tried": "Slice 3 shortened three rows' src texts to fit car.pad_throttle_curve; a further row needs another text shortened or a split the verifier allows."
+    "what": "src/door.js cannot be changed by the builder (harness/tests/door_tick_test.mjs imports it, so the read-only guard holds it).",
+    "workaround_tried": "The mouse is taken by the installed door in src/main.js (hook.door.press), the device passed to src/door.js unchanged otherwise (B-244)."
    },
    {
-    "what": "The whole tester runs (three labs on two seeds) cannot all be made in one slice on this machine: the walk lab's street drills walk every edge near their start (pace alone was 3,964 steps and unfinished after 12 minutes), and the drive lab's own list alone runs about 7,000 steps.",
-    "workaround_tried": "Ran the scripts that carry the Finish's faults by --only (drive-edges; the rooms and doors drills and the foot feel scripts; the cab feel scripts) on both seeds where time allowed, and the b3 lab whole; the cut-short whole runs are reported as partial, never as results."
+    "what": "data/tune.json takes no row more: 511,879 bytes against the 500 KB file cap.",
+    "workaround_tried": "Ten rows tried in tune.json put it at 514,893 bytes and the commit guard refused it; the fight's new rows went to a new file, data/fight.json, read first by src/fight.js (B-240)."
    }
   ],
-  "number_sources": [],
+  "number_sources": [
+   {
+    "row": "data/fight.json fight.slip_lasts_s 0.3",
+    "source": "1.3.2 (about 0.3 s); CS-02"
+   },
+   {
+    "row": "data/fight.json fight.slip_moves_m 0.5",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/fight.json fight.pain_cry_after_s 0.1",
+    "source": "5.5.6 (0.05 to 0.30 s after contact); builder's first value inside it"
+   },
+   {
+    "row": "data/fight.json fight.behind_reach_m 1.0",
+    "source": "CS-13 (within 1 m from behind); verb:grab preconditions"
+   },
+   {
+    "row": "data/fight.json fight.behind_from_radians 1.75",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/fight.json fight.choke_out_small_s, _middling_s, _big_s 6.5, 7.5, 10",
+    "source": "CS-13 revision 1; blueprint/combat/SIM combat_sim.py TUNE choke_s"
+   },
+   {
+    "row": "data/fight.json fight.choke_released_out_s 20",
+    "source": "CS-13 (released at once, out 10 to 60 s); builder's first value inside it"
+   },
+   {
+    "row": "data/fight.json fight.floored_from_behind_s 6",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/fight.json fight.size_big_build_from 0.85, fight.size_small_build_below 0.4",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/labs.json fight_ring.start (23, 70, 12:00 dry, camera 4.2 m back)",
+    "source": "builder's first value; the camera inside 1.3's fight band 3.5 to 5.0 m"
+   },
+   {
+    "row": "data/labs.json fight_ring scenes man.ahead_m 1.25 and 2.2",
+    "source": "test/oracles/B4/README.md (1.0 to 1.5 m facing; 1.5 to 3 m his back to Frank)"
+   }
+  ],
   "proxies": [
-   "The drive and walk labs were read by script (the tester's --only) on the final build, not whole: run.mjs --from reads each such run as if it were the lab's whole run, so its PASS lines are for the scripts named, never for the lab."
+   "The ring's man stands still until the fight moves him: the lab does not step the town's routines (as the walking lab), so the unaware man's glances and hearing of CS-13 (a heard step turns him) are not played in the ring."
   ],
   "player_moments": [
-   "Walk lab, rooms drill (both seeds): about 900 words-overlap and prompt-wrong-buttons trips, all B3b's: the prompt box reads 'ATalk to Sheila Dunn / Leave Mickey's' over the AI notice ('Sheila DunnA note, once: ...'); a player sees the two boxes on top of each other.",
-   "S01 walk probe (slice 3), seed 1990: from the ferry the driver presses along the landing's east edge for about 3,000 steps before The Quay opens to it; a player would turn sooner."
+   "In the ring the on-screen prompt still offers the old front-up line beside a man; the Fight ring panel says what each scene is for, but no cue in the ring says which keys strike, guard or grab outside a fight (the ladder's box names them only once a front-up is on)."
   ]
  },
  "owed_art": [],
- "decision_lines": [],
- "minutes": 65,
- "faults": [],
- "next_action": "The attempt's last slice is spent: the step goes to the verifier as it stands (paused, not failed). Every run made on the final build 5e6597ead00f passes (no fault of any kind the oracles read, on either seed); what is owed is the tester's drive and walk labs whole on both seeds, which did not fit in the slice (never run on this build: the drive lab's own list on seed 20261207, the walk lab's pace, turns and recentre drills). Verifier: run node test/oracles/B3f/run.mjs DIST on both seeds whole (two labs at a time; about 60 to 75 minutes a lab here with three browsers on 4 cores), then B1 --only O2,O6 (passed on both seeds this slice) and A4 --only O2,O4 (A4-O4 passed on both seeds this slice). Still owed to their owners (B-229): the driving sheet's M10 row (78 at rest), B2's O4 (60 to 65 now fails by design), BLUEPRINT-01 and 05's camera lines (79), the camera ruling's 86 in STAGE-1-PROMPT heading 2; freeze test/drivers/S01/walk.mjs again at green (B-234's cue).",
+ "decision_lines": [
+  "B-239",
+  "B-240",
+  "B-241",
+  "B-242",
+  "B-243",
+  "B-244",
+  "B-245"
+ ],
  "working_note": {
-  "built": [
-   "Unchanged this slice (no game code touched): the final build 5e6597ead00f is slice 3's, rebuilt after merging stage-1-build 864ad0292 (only the frozen tester changed, B-238's O11 rest across the yard's Reset).",
-   "From slices 1 to 3: pc2/fix-b3 merged; stair locked, Doors drill goal tried_locked (B-227); shoulder camera at a front (B-228); fields of view car 78, walk 79; R2 curve 0.6 (B-232); yard concrete at the paving tone (B-233, B-236); chase camera's blocked look-ahead (B-235); cab free look at the swing's pace (B-237); S01 walk cue (B-234).",
-   "Seed 1990 on 5e6597ead00f: drive-edges, the cab feel scripts, the walk lab's rooms, doors and foot feel scripts clean; O13 car 78 and walk 78.996; O14 and O15 pass; O16, O17, O18 and O19 (B1-O6) pass; B1-O2 and A4-O4 pass.",
-   "Seed 20261207 on 5e6597ead00f: run.mjs --from over drive-edges, the walk lab's rooms, doors and foot feel scripts and the b3 lab whole reads PASS for O1 to O15; O16 to O19 pass."
-  ],
-  "next": [
-   "Nothing left to mend from the runs made: every machine fault in them is B3b's (prompt-wrong-buttons, words-overlap), not read by B3f.",
-   "Owed: the tester whole on both seeds; never run on this build are the drive lab's own list on seed 20261207 (partial clean on 1990) and the walk lab's pace, turns and recentre drills (pace partial clean on 1990). Read with run.mjs DIST --from DIR --seed N.",
-   "Owed to their owners (B-229): the driving sheet's M10 row, B2's O4, BLUEPRINT-01 and 05's camera lines, the camera ruling's 86 in STAGE-1-PROMPT heading 2.",
-   "data/tune.json is 511,879 bytes against 512,000: shorten a row's text before adding one."
-  ],
+  "built": [],
+  "next": [],
   "files": [
-   "test/oracles/B3f/pt/playtest.mjs: the frozen tester; --only a,b runs named scripts; NODE_PATH=/opt/node-tools/node_modules",
-   "build.mjs and package.json: tracked but outside the sparse checkout; git show HEAD:build.mjs > build.mjs to build (identical to HEAD)",
-   "test/drivers/S01/walk.mjs: the S01 walk driver (B-234's cue), unfrozen for B3f; to be frozen again at green",
-   "src/qr/camera.js, src/cabcam.js: the chase camera's blocked test (B-235) and the cab's free look (B-237)",
-   "src/render/maptown.js: the yard's ground (B-233, B-236)",
-   "data/tune.json: 120 bytes under its cap"
+   "src/fight.js: the fight core: input (blows and the slip, any time), takeHold (grab and choke from behind), freeStep (Frank's body with no fight on), resolveBlow, landFree, soundsDue, the record F.tele and its clock F.clock",
+   "src/main.js: startFightScene (the ring's scenes), the lab branch stepping fightStep, hook.door.press for the mouse",
+   "src/player.js: the mouse buttons to blows and the guard, F to takeHold then front up, the slip's direction, feet still while holding",
+   "src/audio.js: playRow (a sounds.json row from its recipe, named for mix())",
+   "data/labs.json fight_ring and data/fight.json: the ring's scenes and man; the fight's new numbers",
+   "test/drivers/lab-fight/: the three scene drivers (one, behind with CHOKE, ladder with default)"
   ],
-  "tests_ran": [
-   {
-    "test": "node build.mjs (LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules); harness/numbers.mjs; harness/determinism_lint.mjs; harness/data_validator.py --data data",
-    "result": "build 5e6597ead00f (slice 3's final); 0 numbers over the record in 118 files; 0 in 122 simulation files; 0 data failures in 292 files"
-   },
-   {
-    "test": "B3f run.mjs --only O16,O17,O18, both seeds, build 5e6597ead00f",
-    "result": "PASS all three on both seeds: the four built, 32 rays 2.427 to 3.125 m, no room upstairs; place 'the yard', no gap; street 12.22 degrees, door 4.52 (stood x 124.22, y 9.15)"
-   },
-   {
-    "test": "B1 run.mjs --only O2,O6 (O19), both seeds, build 5e6597ead00f",
-    "result": "B1-O2 PASS (pace, turns, rooms, doors, recentre on both seeds); B1-O6 PASS (six footstep sounds, door_creak_house heard, both seeds)"
-   },
-   {
-    "test": "A4 run.mjs --only O4, both seeds, build 5e6597ead00f",
-    "result": "PASS: 824 samples a seed, never inside a wall or a body"
-   },
-   {
-    "test": "the tester, drive lab, seed 1990, --only drive-edges, build 5e6597ead00f (12 min)",
-    "result": "only prompt-wrong-buttons 946 (B3b's): no camera-jump at the south edge (B-235), no cab-in-solid at the east edge, no height-jump at the north edge (O11 as amended), no too-dark"
-   },
-   {
-    "test": "the tester, walk lab, seed 1990, --only walk-drill-rooms,walk-drill-doors,feel-foot,feel-foot-analog, build 5e6597ead00f",
-    "result": "only prompt-wrong-buttons 894 and words-overlap 280 (B3b's); W8 78.996 inside 75 to 82; walk by the stick 0.9, 0.9, 1.173, 1.6 m/s (O15 PASS); Tight rooms finished"
-   },
-   {
-    "test": "the tester, drive lab, seed 1990, --only feel-cab,feel-cab-analog, build 5e6597ead00f",
-    "result": "only prompt-wrong-buttons 265; M10_hfov0 78, M10_behind 6.007, M10_height 1.81 inside; O14 PASS (A_thr 0.181, 0.505, 0.783; A_brk 0.185, 0.502, 0.777)"
-   },
-   {
-    "test": "the tester, walk lab whole and drive lab whole, seed 1990, build 5e6597ead00f, started together with O18",
-    "result": "stopped by the builder at 12 min (too slow to finish in the slice): walk own list, pad check and 3,964 steps of pace; drive own list 3,056 steps; only prompt-wrong-buttons in both: partial, not a result"
-   },
-   {
-    "test": "the tester, seed 20261207, build 5e6597ead00f: b3 lab whole (13 min), walk lab --only rooms, doors, feel-foot, feel-foot-analog, drive lab --only drive-edges (19,918 steps); read by run.mjs --from",
-    "result": "PASS O1 to O15 over those runs; machine faults only prompt-wrong-buttons (658 b3, 886 walk, 933 drive) and words-overlap 276 (walk), B3b's"
-   },
-   {
-    "test": "the tester, b3 lab whole, seed 1990, build 5e6597ead00f",
-    "result": "whole (13 min): only prompt-wrong-buttons 663 (B3b's); with drive-edges and the walk scripts, run.mjs --from reads PASS for O1 to O15 on seed 1990 (O13 car 78, walk 78.996)"
-   },
-   {
-    "test": "the tester, drive lab --only drive-camera,drive-out-and-in, both seeds; walk lab --only walk-owner-list,walk-pad-check, seed 20261207; build 5e6597ead00f",
-    "result": "only prompt-wrong-buttons (168 and 167 drive, 9 walk): no camera-jump as the stick lets go (B-237), no cannot-get-in on the slope"
-   },
-   {
-    "test": "the tester, drive lab --only drive-basics-pad,drive-basics-keys,drive-pause-save-mash, both seeds, build 5e6597ead00f",
-    "result": "only prompt-wrong-buttons (195 and 186) and words-overlap (18 and 22), B3b's"
-   }
-  ]
+  "tests_ran": []
  },
- "flagged_oracles": []
+ "minutes": 65,
+ "next_action": ""
 }
