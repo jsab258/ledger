@@ -1,26 +1,21 @@
-# Prepared for the reassessment (22 Dec 2026, 12:45); the reassessment itself waits for his play of the driving build
+# The reassessment: how it is done (22 Dec 2026, rewritten 12:50 on his word)
 
-His words: 12:26 "I need ti playtest it and i want you to analyze it then"; 12:30 "Lines betweek browser prototype and full UE build are blurring. Thats why the reassessment is crucial."; 12:31 "Or maybe the browser prototype takes a few weeks longer but covers more UE stuff".
+His words: 12:26 "I need ti playtest it and i want you to analyze it then". 12:30 "Lines betweek browser prototype and full UE build are blurring. Thats why the reassessment is crucial." 12:31 "Or maybe the browser prototype takes a few weeks longer but covers more UE stuff". 12:37 "the reassessment has to be doneproperly. You're already suggestiing iptions before reassessing. Browser game on steam makes no sense ... the browser game was meant as a light prototype before we buold properly in UE. But that can change."
 
-## The question
-Is the game still built twice (a browser prototype, then all of it again in Unreal in 2027), and if not, which one is the game?
+No option and no recommendation is named to him before steps 1 to 4 are done. The options written here and in UNREAL-IN-THE-BROWSER-2026-12-22.md at 12:45 are withdrawn; selling the browser version on Steam is dropped.
 
-## The ways to weigh (after his play)
-1. Longer browser prototype (his idea of 12:31): a few weeks more, taking in people, clothes, talking faces, movement, fights, day and night. Unreal afterwards starts from finished parts.
-2. The browser version is the game, sold on Steam in a wrapper.
-3. Unreal now, with 5.9.
-4. As planned: small prototype, everything else in Unreal.
+1. The goal, in his own words, and what the next build has to prove.
+2. What we can really do today, area by area: look, light and weather, people, clothes, hair, faces that talk, movement, driving, fights, town life and memory, talk, sound, tools. For each: the best we have shown, where (driving run, our browser build, the autumn's Unreal work, the one-night Saltline page), how good beside the reference and by his eye, what it cost, what failed and why.
+3. What has changed: Opus 5.6 and long runs, MetaHumans outside Unreal, Unreal 5.9, Kimodo, MotionBricks, free scans.
+4. What we do not know and must not guess: each open point gets the smallest test that settles it, with its cost, run before the decision where the answer could change it.
+5. Only then the ways forward, all on the same measures: quality reached, speed, weekly allowance, risk, and what is thrown away. A fresh session that has not seen the advisor's view checks steps 2 to 5.
+6. To him: one page, top down, with pictures, then the question.
 
-## What carries over to Unreal, and what does not
-- Carries: MetaHumans, clothes, movement clips, textures, sounds, voices, the story, the town's plan as numbers, handling and fight numbers, the rules and their tests.
-- Does not: everything that draws (light, water, mirrors, walls' code), the page and its menus; the game's code is written again in C++.
-- So extra weeks in the browser are best spent on what carries over.
+## Inputs still to come
+His play and notes; the driving run's last NOTES.md, TARGETS.md, player report and film; memory and frame times; the run's cost from the readings.
 
-## Findings so far
-- Steam: browser-made games have been sold there: CrossCode (NW.js) and Vampire Survivors (Phaser, moved to Unity in 2023); both 2D (summerengine.com/make-great-games/threejs-game-on-steam). No large 3D one found in one search; not proof that there is none.
-- Memory: a Chrome tab ends at about 4 GB (app.cinevva.com/guides/browser-3d-open-world-tech, a third party's figure). How much the driving build uses is not known yet: to measure.
-- Unreal 5.9: Claude Code works in the editor and sees the viewport; all of it is marked experimental; one author's notes list tools that report success and did nothing, and a restart for every C++ change on a Mac (github.com/chongdashu/unreal-5.9-skill).
-- Our own two streets side by side: scratchpad cmp/unreal-and-browser.jpg (Unreal, 13 Dec, production/previews/morning-hook-day-2026-12-13.jpg on wip; browser, 22 Dec, the driving run's job_g_drive.jpg). Not a fair test of the engines: the Unreal street was made by older models in short pieces, beside other work, before 5.9; the browser block by Opus 5.6 in one long run. The fair test is the same prompt, the same model and one night in Unreal 5.9. It would settle question 3, against his word of 09:03 today, so it is his call in the reassessment.
-
-## To do once he has played
-His notes; the run's last NOTES.md, TARGETS.md, player report and film; memory and frame times; what the join with our systems needs; the run's cost from the readings; close pictures of people; then the four ways with a recommendation.
+## Evidence already gathered
+- MetaHumans, textures, Kimodo, MotionBricks, Unreal in a browser: UNREAL-IN-THE-BROWSER-2026-12-22.md (facts only).
+- Clothes in the driving run (read 22 Dec 12:40: tools/frank/make_people.py, people_garments.py, CREDITS.md, two sheets of pictures, player 10's report): not a new answer to tailoring. It took the autumn's garments (Frank's jacket, jeans, jumper, boots; the suit jacket fitted to Ron and Darren) and in one night, by script, fitted them to the other bodies, turned the suit jacket into long coats and a donkey jacket, made caps, scarf, wool hat and roll-necks, and recoloured them: six outfits, 25 looks. They hold at about four metres. Closer they do not: gaps behind the collars, dark shreds in a roll-neck, a shiny patch for the donkey jacket's shoulders, a jumper that "bulges like a cushion at the hip" (player 10), Frank's jacket "one flat navy colour" (player 10). The autumn's floor for passers-by is eight metres, for main characters talking distance.
+- Our Unreal street of 13 Dec beside the browser block: production/previews/morning-hook-day-2026-12-13.jpg on wip; not a fair test of the engines (older models, short pieces, before 5.9).
+- A Chrome tab ends at about 4 GB (a third party's figure); the driving build's use is to be measured.
