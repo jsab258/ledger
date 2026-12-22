@@ -2198,7 +2198,10 @@ function logic(dt) {
         stepTakeCar(!!keys.KeyE); // 1.2.10: the parked car's timed entry and held-E force
         stepBoot(); // GV-01: the boot's timed opening and shutting
       } else labStep(lab, G.tom, cam, dt, G.weather.wet);
-      if (lab.fight) fightStep(dt); // B4: the Fight ring steps the town's own fight
+      if (lab.fight) {
+        fightStep(dt); // B4: the Fight ring steps the town's own fight
+        if (stepped) syncActors(F.stop > 0 ? 0 : dt, camera); // B-264; held on the blow with the hit-stop (1.3.1)
+      }
       labDraw();
     } else dialogTick(dt);
     lap(P_PAGE);
@@ -2278,6 +2281,7 @@ function logic(dt) {
       if (G.paused) break;
     }
     fightStep(dt);
+    if (stepped && F.on) syncActors(F.stop > 0 ? 0 : dt, camera); // B-264
     lap(P_FIGHT);
     stepTraffic(dt);
     lap(P_TRAFFIC);
@@ -2365,7 +2369,9 @@ function loop(now) {
     fx.light += (want - fx.light) * Math.min(1, dt * 2.2);
   } // the corners lift in light and close in in shadow
   fx.hurt = ph === 'play' ? Math.max(0, G.tom.hurt - 0.25) * (0.75 + Math.sin(time * 5) * 0.25) : 0;
-  syncActors(dt, camera);
+  // B4 (B-264): on the stepped clock a fight's figures have moved with its steps already (logic() above), so the picture
+  // shows the wind-up, the reel and the fall as far on as the fight itself is, however seldom a picture is drawn
+  syncActors(F.stop > 0 || (stepped && ph === 'play' && (F.on || (lab && lab.fight))) ? 0 : dt, camera);
   if (ph !== 'title') hud(dt);
   padStep();
   audioStep(dt);

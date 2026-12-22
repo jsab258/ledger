@@ -13,6 +13,7 @@ import { num } from './game/data.js';
 import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, COLOUR_FILTER, MOTION_BLUR, axRow, axChoice, axDefaults } from './ax_options.js';
 import { narratePrompts } from './narrate.js';
 import { CTL, chip, spoken, fill, fillHTML, onDevice, keyIs } from './controls.js';
+import { knownBy } from './body.js';
 import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
 
 const $ = (id) => document.getElementById(id);
@@ -35,7 +36,9 @@ export function firstSaveNotice() {
   document.body.appendChild(el);
   after(FIRST_SAVE_NOTICE_S, () => el.remove());
 }
-export const tomName = (P) => (P.anon ? cap(P.def.desc) : knownNames()[P.id] ? P.def.name : cap(P.def.desc));
+export const tomName = (P) => (!P.anon && knownNames()[P.id] ? P.def.name : cap(P.def.desc) + knownBy(P));
+// a prompt's words (data/ui-text.json prompts.templates), by its id
+export const promptText = (id) => UI.prompts.templates.find((q) => q.id === id).text;
 const DATE = (d) => `${DAYS3[d % 7].toUpperCase()} ${15 + d} OCT 1990`;
 
 export function initUI(camera) {

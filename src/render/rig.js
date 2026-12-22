@@ -866,7 +866,7 @@ function fightBody(c, A, a, Q, P, mode, dt) {
   // a man by the collar, and the one whose hand is on it (CS-08)
   if (mode === 'hold')
     for (const s of ['L', 'R']) {
-      twist(Q, BN['uarm' + s], 'x', -0.55);
+      twist(Q, BN['uarm' + s], 'x', -0.95);
       twist(Q, BN['larm' + s], 'x', 0.6);
     }
   else if (mode === 'held') {

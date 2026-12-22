@@ -9,6 +9,7 @@
 // shoved off, or works loose; his own blows have a line, high or low; he reels by the side he was hit; Frank is hurt by
 // the same rule and goes down by it; the slip goes to the side held.
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openGame } from '../oracles/A1/lib.mjs';
 const at = process.argv.indexOf('--only'),
@@ -29,18 +30,23 @@ const read = (g) => g.page.evaluate(() => {
 const key = (g, control, action = 'tap') => g.door.press({ device: 'keyboard', control, action });
 const mouse = (g, control, action = 'tap') => g.door.press({ device: 'mouse', control, action });
 const tick = (g, steps) => g.door.tick({ steps });
+// the picture is off but for the moment one is taken: the software renderer costs more than the game (the logic steps on)
+const draws = (g, on) => g.page.evaluate((v) => { window.LEDGER_NORENDER = !v; }, on);
 async function shot(g, tag) {
   if (!outDir) return;
+  await draws(g, true);
   await new Promise((r) => setTimeout(r, 2400)); // the stepped clock's picture is drawn once the steps rest (B-247, B-250)
   writeFileSync(join(outDir, `b4-body-${seed}-${tag}.jpg`), await g.page.screenshot({ type: 'jpeg', quality: 78 }));
+  await draws(g, false);
 }
 // a fresh one on one; at(g) plays it
 async function scene(name, at, file = 'one') {
   if (only && !only.includes(name)) return;
   const drv = await import(`../drivers/lab-fight/${file}.mjs`);
-  const g = await openGame(dist, { seed, log: outDir ? join(outDir, `b4-body-${seed}-${name}.door.jsonl`) : undefined });
+  const g = await openGame(dist, { seed, log: join(outDir || tmpdir(), `b4-body-${seed}-${name.replace(/\W+/g, '-')}.door.jsonl`) });
   try {
     await drv.start(g.door, { seed });
+    await draws(g, false);
     await tick(g, 30);
     await at(g);
     const r = await read(g);
@@ -82,7 +88,7 @@ for (const [name, button, dir, part, harm] of [
   const weight = part === 'head' ? 1.1 / 1.25 : part === 'torso' ? 0.9 : 0.5;
   check(`${name}: his hurt is that harm over a boxer's capacity of 15, with no second count`, h && Math.abs(r.foe.hurt - (h * weight) / 15) < 1e-6, [r.foe.hurt, h]);
   check(`${name}: he reels by where it met him`, !!(r.foe.fight && r.foe.fight.reel && r.foe.fight.reel.part === parts[0] && /[LR]/.test(r.foe.fight.reel.side)), r.foe.fight);
-  await tick(g, 6);
+  await tick(g, 14); // past the hit-stop, into the reel
   await shot(g, name.replace(/\W+/g, '-'));
 });
 
@@ -192,7 +198,9 @@ await scene('his blows', async (g) => {
 
 // ---- the slip goes to the side held ----
 for (const [dir, sign] of [['KeyA', -1], ['KeyD', 1]]) await scene(`the slip with ${dir[3]}`, async (g) => {
-  const a = await read(g);
+  await blow(g, 'MouseLeft', null); // the slip is a fight's (verb book key.fight_slip)
+  let a = await read(g);
+  for (let i = 0; i < 60 && a.st !== 'idle'; i++) { await tick(g, 1); a = await read(g); }
   await key(g, dir, 'down'); await key(g, 'Space'); await key(g, dir, 'up');
   await tick(g, 1);
   const b = await read(g);

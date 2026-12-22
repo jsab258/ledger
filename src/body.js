@@ -28,6 +28,9 @@ export function fixedChance(...key) {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
+// CS-31, "a facial mark the town names him by": what a man not known by name is called by, after his looks
+export const knownBy = (P) => (P.body && P.body.mark ? ' with ' + P.body.mark : '');
+
 // num(key): a number of data/fight.json by its key
 export function bodyRule(num) {
   const N = (k) => num('fight.' + k);

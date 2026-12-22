@@ -7,7 +7,7 @@ import { inRect } from './util.js';
 import { nightF } from './seeing.js';
 
 import { BARKS } from './cast.js';
-import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show } from './ui.js';
+import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show, promptText } from './ui.js';
 import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried, takeHold, behindMan, cannotRun, facedMan, fightNum } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
@@ -663,7 +663,7 @@ export function buildPrompts() {
   if (F.on) return out;
   if (F.hold) {
     // his hands are full (CS-13): the key alone lets go, with a direction it chokes
-    out.push({ k: 'Q', t: F.hold.choke ? 'Let go' : 'Let go, or with a direction choke him' });
+    out.push({ k: 'Q', t: promptText(F.hold.choke ? 'prompt_tpl.held_choking' : 'prompt_tpl.held') });
     return out;
   }
   for (const h of hotspots()) out.push(h);
@@ -682,7 +682,7 @@ export function buildPrompts() {
     // so the Q prompt is not offered there. The talk is the map room's act (6.7).
     // B3b: not in a lab, where the fight is not stepped and the walking lab's Reset is on the front-up's button
     // B4 (CS-13, 1.3.2; B-260): behind a man who has not seen him the same key takes hold of him, and says so
-    if (!P.keeper && !roomExists(t.space) && (!G.lab || G.lab.fight)) out.push({ k: 'Q', t: behindMan() ? 'Take hold of him' : 'Front up' });
+    if (!P.keeper && !roomExists(t.space) && (!G.lab || G.lab.fight)) out.push({ k: 'Q', t: behindMan() ? promptText('prompt_tpl.hold') : 'Front up' });
     // B3b: street manners (a nod, a word, a hard look) are offered in the pick beside a person (game/foot.js)
     if (!G.lab) out.push({ k: 'T', t: 'Street manners', run: () => gameKey('Manners') });
   }
