@@ -1,0 +1,3 @@
+# The look run on the driving rebuild (draft of 22 Dec 2026)
+His "sounds good" of 09:11 and his A of 09:30. PROMPT.txt is given to him in full, in a code block, only after he has played the driving rebuild, because his notes on it may change the text. Order on his graphics card: the driving run ends, he plays, the movement run, then this. The four pictures lie on his PC in C:\Users\Jafar\ledger-local\look-target (sun, grey, night, inside), and in ledger-reading concept-look-2026-12-22.
+To check before it goes out: what the driving run's game folder holds, its three.js version, whether it ends in Quay Street or another street, and the length (4,000 characters at most).

@@ -64,8 +64,11 @@ canon lines it changes, and canon cites the record at those lines.
 ## Tone
 - Grounded noir. Comedy: dry British wit plus seaside-postcard smut, sparingly, so
   the noir holds. Tabloid and Viz-adjacent flavour. Never GTA-style American satire.
-- Visual target: photoreal, wet, overcast, grimy Britain. Weather and grime are the
-  strategy, not stylization. The bar is the Meridian Test (D8, D9); GTA V PS3 is
+- Visual target (Jafar, 22 December 2026, in place of "wet, overcast, grimy
+  Britain" with grime as the strategy): photoreal Britain, October 1990,
+  beautifully photographed: cold, wet and often grey, with light you can see,
+  strong contrast and rich, quiet colours. Old and worn, never filthy.
+  References for the look alone: Fargo and Peaky Blinders. The bar is the Meridian Test (D8, D9); GTA V PS3 is
   retired as a reference bar.
 
 ## Premise and cast (the baseline: Jafar, 2026-09-28, OPEN 2)

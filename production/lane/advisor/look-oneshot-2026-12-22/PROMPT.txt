@@ -1,0 +1,21 @@
+/goal Give the driving game in C:\Users\Jafar\driving our look. The driving stays exactly as it is. The goal is met only when eight hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit), or earlier if three fresh judges in a row, shown the game beside our pictures at the same size, find the light, colours and air the same in all three views. Nobody will answer questions; you decide.
+
+First save this text word for word as BRIEF.md and read it again after every summary; keep NOTES.md current so you can resume.
+
+Copy the game into your working folder; change nothing in the original. Never touch handling, camera in play or controls: the same recorded drive must follow the same path before and after.
+
+THE LOOK is four pictures in C:\Users\Jafar\ledger-local\look-target: sun.jpg, grey.jpg, night.jpg, inside.jpg. Look at them at full size before anything else, and again every hour. In words: photoreal Britain, October 1990, beautifully photographed: cold, wet and often grey, light you can see, strong contrast, rich quiet colours, old and worn but never filthy. Think of Fargo and Peaky Blinders. The owner rejected: grit and over-sharp texture, rust and scratches everywhere, a soaked black road, a golden sunset, cartoon colours, anything drab. Do not copy the glowing outline round the man, the nonsense shop sign, the car badges or the London map.
+
+BUILD one street, 48 m long and 10 m from front to front: the terrace on the left, on the right MICKEY'S, the fishmonger, an empty shop with cardboard, a launderette and a grocer, then the bend. The car drives through it. Three states on one button: sun, grey, night. inside.jpg is only for the room seen through MICKEY'S window. A few adults in ordinary 1990 clothes. No other places.
+
+Light first: it does most of the work. Low sun raking the brick with cool shade opposite; soft light from a high cloud on the grey day; amber lamps far apart against deep blue at night. Then damp ground with puddles that mirror, thin chimney smoke that shows the light, colour and contrast, warm windows. Then brick, slate, paint and glass that stay calm up close and never shimmer or repeat. People last.
+
+JUDGE side by side. Put the camera where the pictures were taken, match the lens, save the game's frame beside the picture. Measure brightness, contrast and colour area by area, then trust eyes over numbers. Every hour a fresh helper, told nothing but "which differences do you see?", names the biggest one. Fix that first. Also film a one minute drive in each state and look for shimmer, ghosting, popping and light that swims: a still picture hides them.
+
+60 frames a second at 1920 x 1080 in Chrome on this PC's Radeon RX 6700, while driving. What costs too much gets a cheaper trick or goes.
+
+Everything must move into our main game: light, ground, air, colour and materials each in its own file, every number in look.json, nothing tied to this scene, with each part's cost in milliseconds.
+
+I allow, in your working folder: installing and running npm and pip packages; downloading free textures, models and code whose licence allows a sold game (list them in CREDITS.md); starting and closing your own Chrome and Blender; publishing one private page. The four pictures are targets, never textures. Nothing paid, no new accounts, no system installs. Open nothing else on this computer. No real brands, pubs, alcohol, gambling or children.
+
+At the end: the game as a private Claude artifact page, played in Chrome with a controller (every file under 32 MB, nothing loaded from outside; play it there yourself first; if you cannot publish, leave it ready in a folder named page and say so), a file that starts it from this folder with a double click, the three side by side pictures, a one minute film, CREDITS.md, and NOTES.md: how it works, what each part costs, and what still gives it away.
