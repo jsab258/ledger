@@ -1609,11 +1609,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "ready",
    "attempts": 3,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 114.3,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 183.3,
    "need": 6,
    "builder": "fable",
    "red_commit": "9c35cb305ecb605768857a226bff7aa399dc915a",
@@ -1627,15 +1627,15 @@
     "for_the_advisor": "2.1.6 gives two blasts at 23:00 and SND-35 one: both pass. Scene 03 sails the last boat at 22:40, the timetable at 22:00 and 23:00: the timetable is followed. The Finish's crowd murmurs, milk float and passing cars wait for C1 and C7b, so O1 does not ask for them"
    },
    "attempt_builder": {
-    "attempt": 2,
-    "builder": "flash",
-    "why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$0.27 + one slice US$0.27 within the cap US$15"
+    "attempt": 3,
+    "builder": "opus",
+    "why": "after 2 failed Flash attempts, Opus (his pick of 9 Dec 21:29: never Fable on a functional step)"
    },
    "last_slice": {
-    "run": "hb-20261222-1844-build",
-    "at": "2026-12-22T19:40+01:00",
+    "run": "hb-20261222-2001-build",
+    "at": "2026-12-22T21:11+01:00",
     "status": "ready to verify",
-    "checkpoint": "62f26d9f2"
+    "checkpoint": "9b67f6fff"
    },
    "last_failure": {
     "attempt": 2,
@@ -7300,6 +7300,35 @@
    "session_ms": "not reported",
    "note": "C2b attempt 2 failed on what people say in talk, played on both seeds and against the build before the step; the sound itself passed O1 to O8 once on both seeds. O7 passed the faults and is amended, proved both ways on both seeds. The escalation is written and the branch restored; bringing attempt 2 back was tried and builds the same game. The first runs of the oracles were two browsers at a time, with short probes beside them. A5 on both seeds was started and stopped with no verdict; A4 O2 by a second route was queued and not run. No replay was there to take runs from. Pictures: none judged; one talk screen taken as evidence. First role of this session. Model: Claude Opus 5.6.",
    "tracker": "updated: document u-202612222001 (65 steps, 16 done)"
+  },
+  {
+   "run": "hb-20261222-2001-build",
+   "role": "build",
+   "step": "C2b",
+   "start": "2026-12-22T20:01+01:00",
+   "end": "2026-12-22T21:11+01:00",
+   "minutes": 70,
+   "status": "ready to verify",
+   "builder": "opus",
+   "builder_why": "after 2 failed Flash attempts, Opus (his pick of 9 Dec 21:29: never Fable on a functional step)",
+   "builder_model": "Claude Opus 5.6",
+   "checkpoint": "9b67f6fff",
+   "builder_tokens": 476054,
+   "builder_ms": 4145764,
+   "builder_tokens_split": {
+    "fresh_input": 192,
+    "cache_read": 35069724,
+    "cache_write": 474875,
+    "output": 186686
+   },
+   "session_tokens": {
+    "fresh_input": 77,
+    "cache_read": 7635044,
+    "cache_write": 493707,
+    "output": 44008
+   },
+   "session_ms": "not reported",
+   "note": "C2b attempt 3 slice 1, one subagent at maximum effort; it returned a minute past the 70-minute hand-off time, inside the slice. The guard flags only the verifiers' own two pictures in build/diag; no fault. By the builder's report, not checked by this session: on the final build a2ad821a60a9 O1 and A5 and A4 O2 pass on both seeds, O3, O5, O7 and O8 on seed 1990 alone; O2, O4 and O6 last ran, and passed, on the build before the last sound change. O1 failed once on seed 20261207 (the tea stall not heard) and passes since the stall's shape was changed (B-286). For the verifier: that change, and the rule of B-284 put on all shared small talk, go beyond the recovery brief. This session wrote the recovery brief and the slice brief, so it is not fresh to C2b. Second role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -8301,7 +8330,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "nothing in hand; C2b red for attempt 3, the last, by build/RECOVERY/C2b.md"
+  "note": "nothing in hand; C2b attempt 3 ready to verify"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
