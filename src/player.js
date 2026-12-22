@@ -185,7 +185,8 @@ const touch = { x: 0, y: 0, on: false, run: false };
 export const pad = { x: 0, y: 0, cx: 0, cy: 0, gas: 0, brake: 0, hb: false, run: false };
 // what the hands are doing that a save does not hold: how far Tom is into his stride, a press made a moment early,
 // how long he has pushed at something without moving
-const feel = { stride: 0, wx: 0, wz: 0, sp: 0, early: null, stuck: 0 };
+// (side, sideS: the hand by which he is walking round a thing, and how much longer he keeps to it)
+const feel = { stride: 0, wx: 0, wz: 0, sp: 0, early: null, stuck: 0, side: 0, sideS: 0 };
 let mdown = 0,
   mbtn = -1,
   mheight = null,
@@ -1074,11 +1075,17 @@ function wayRound(wx, wz, side, step) {
   }
   return null;
 }
+// He keeps to the hand he chose while there is a way on that side (from one spot the way left may be the shorter and from the
+// next, a step on, the way right: he would tremble between the two), and for a moment after the thing lets him go.
 function stepRound(wx, wz, step, turn, moved) {
-  const t = G.tom,
-    right = moved ? null : wayRound(wx, wz, 1, step),
-    left = moved ? null : wayRound(wx, wz, -1, step),
+  const t = G.tom;
+  let way = !moved && feel.side ? wayRound(wx, wz, feel.side, step) : null;
+  if (!moved && !way) {
+    const right = wayRound(wx, wz, 1, step), left = wayRound(wx, wz, -1, step);
     way = right && (!left || right.gone <= left.gone) ? right : left;
+    feel.side = way ? (way === right ? 1 : -1) : 0;
+  }
+  if (feel.side) feel.sideS = ROUND.keeps_hand_s;
   if (way) {
     t.x += way.first[0] * step;
     t.z += way.first[1] * step;
@@ -1102,19 +1109,19 @@ export function handsState() {
     dist: cam.dist,
     idle: cam.idle,
     yawV: cam.yawV || 0,
-    feel: { stride: feel.stride, wx: feel.wx, wz: feel.wz, sp: feel.sp, stuck: feel.stuck, early: feel.early ? { k: feel.early.k, t: feel.early.t } : null },
+    feel: { stride: feel.stride, wx: feel.wx, wz: feel.wz, sp: feel.sp, stuck: feel.stuck, early: feel.early ? { k: feel.early.k, t: feel.early.t } : null, ...(feel.side ? { side: feel.side, sideS: feel.sideS } : {}) },
     waitBroken,
   };
 }
 // Puts them back after a load. A save that holds none (an older one) leaves him at rest, the camera where
 // the load set it. Answers whether the camera's turn was put back.
 export function restoreHands(v) {
-  Object.assign(feel, { stride: 0, wx: 0, wz: 0, sp: 0, stuck: 0, early: null });
+  Object.assign(feel, { stride: 0, wx: 0, wz: 0, sp: 0, stuck: 0, early: null, side: 0, sideS: 0 });
   waitBroken = false;
   if (!v || typeof v !== 'object') return false;
   const f = v.feel;
   if (f && typeof f === 'object') {
-    for (const k of ['stride', 'wx', 'wz', 'sp', 'stuck']) if (Number.isFinite(f[k])) feel[k] = f[k];
+    for (const k of ['stride', 'wx', 'wz', 'sp', 'stuck', 'side', 'sideS']) if (Number.isFinite(f[k])) feel[k] = f[k];
     if (f.early && typeof f.early.k === 'string' && Number.isFinite(f.early.t)) feel.early = { k: f.early.k, t: f.early.t };
   }
   waitBroken = !!v.waitBroken;
@@ -1132,6 +1139,7 @@ export function stopWaiting() {
 export function stepPlayer(dt) {
   stepCarMove(dt);
   feel.round = false;
+  if (feel.side && (feel.sideS -= dt) <= 0) feel.side = 0;
   const t = G.tom;
   // keys are on or off; a stick (touch, pad) is analogue
   const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0),
@@ -1406,6 +1414,7 @@ export function stepCamera(dt) {
     // so holding left only turned him to the camera's left and the Tight rooms drill's turn could never be done)
     cam.yaw +=
       clamp(angDiff(cam.yaw, t.ang), -N_DT_0P7 * dt, N_DT_0P7 * dt) * (Math.abs(angDiff(cam.yaw, t.ang)) > N_ABS_2P4 ? 0 : 1);
+  feel.round = false; // for this step's view alone: nothing of it is left for a save to hold
   if (F.on && F.T && !room && cam.idle > N_IDLE_0P8) {
     const a = Math.atan2(F.T.x - t.x, F.T.z - t.z);
     cam.yaw += clamp(angDiff(cam.yaw, a), -N_DT_1P2 * dt, N_DT_1P2 * dt); // the keys walk him straight at the man
