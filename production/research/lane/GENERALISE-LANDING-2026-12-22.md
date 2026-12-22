@@ -1,6 +1,6 @@
 # Landing the 43 general rules (22 Dec 2026)
 
-Branch pc2/generalise-land, on stage-1-build of 22 Dec 20:01 (cb2bb4e94). Nothing blocks the landing. Beside this file, in generalise-landing-2026-12/: WORK-ITEMS.csv, STEP-NOTES.json, CONFLICTS.md, RULINGS-CONDENSED.csv.
+Branch pc2/generalise-land, with stage-1-build of 22 Dec 23:11 (C2b green) in it. Landed by the steps below while the hourly build stands paused. Beside this file, in generalise-landing-2026-12/: WORK-ITEMS.csv, STEP-NOTES.json, CONFLICTS.md, RULINGS-CONDENSED.csv.
 
 ## What is ready
 
@@ -40,8 +40,8 @@ S under an hour, M one session, L more; first guesses. Only A2 reopens, by its t
 
 - Build's commit guard over the whole branch: clean. Shared hook: passed on every commit.
 - A3: O1, O2, O4 pass; O3 fails as on the build without this branch (7 reworded menu texts).
-- A2: O1, O2, O3 pass. A6, seed 1990: O1, O3, O4, O5 pass; O2 (all ten starts, about 45 minutes) not run.
-- Coverage, order, reuse, dead rules, data checks: as before the split, 0 failures.
+- A2: O1, O2, O3 pass. A6, seed 1990: O1, O3, O4, O5 pass; O2 (all ten starts) not run. Both on the branch with C2b's green in it.
+- Coverage, order, reuse, dead rules, data checks: 0 failures, the same as on the build. The built game differs from the build's in data texts and two values only; src/ is untouched.
 - Document caps: CATALOGUE.md and RECIPE.md are over, as on the build.
 
 ## Landing, step by step
