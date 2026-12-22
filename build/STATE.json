@@ -7330,6 +7330,24 @@
    "session_ms": "not reported",
    "note": "C2b attempt 3 slice 1, one subagent at maximum effort; it returned a minute past the 70-minute hand-off time, inside the slice. The guard flags only the verifiers' own two pictures in build/diag; no fault. By the builder's report, not checked by this session: on the final build a2ad821a60a9 O1 and A5 and A4 O2 pass on both seeds, O3, O5, O7 and O8 on seed 1990 alone; O2, O4 and O6 last ran, and passed, on the build before the last sound change. O1 failed once on seed 20261207 (the tea stall not heard) and passes since the stall's shape was changed (B-286). For the verifier: that change, and the rule of B-284 put on all shared small talk, go beyond the recovery brief. This session wrote the recovery brief and the slice brief, so it is not fresh to C2b. Second role of this session. Model: Claude Opus 5.6.",
    "tracker": "updated: document u-202612222112 (65 steps, 16 done)"
+  },
+  {
+   "run": "hb-20261222-2112-verify",
+   "role": "verify",
+   "step": "C2b",
+   "start": "2026-12-22T21:12+01:00",
+   "end": "2026-12-22T22:27+01:00",
+   "minutes": 74,
+   "status": "in hand",
+   "result": "checks 1 to 3, 6 and 7 pass; 4 and 5 but for A6 and A1 O2; nothing failed",
+   "session_tokens": {
+    "fresh_input": 133,
+    "cache_read": 17199738,
+    "cache_write": 581435,
+    "output": 70111
+   },
+   "session_ms": "not reported",
+   "note": "C2b attempt 3, build a2ad821a60a9. Not fresh to C2b: this session's earlier roles failed attempt 2, wrote the recovery brief and ran the builder; its own probes and every oracle were run again here. Runs were two at a time, then three, on four processors. Pictures: none judged, C2b has no judged half. For the advisor: 8.4.1's follow-up of 1 December puts each word on the side its sound comes from in stage 1; the word always stands at the left edge, named by the builder and carried, not failed; no later step owns it. Third role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -8330,8 +8348,36 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "nothing in hand; C2b attempt 3 ready to verify"
+  "step": "C2b",
+  "at": "2026-12-22T22:27+01:00",
+  "by": "hb-20261222-2112-verify",
+  "verify_roles_on_attempt": 1,
+  "wip": "9b67f6fff",
+  "build_branch": "895debe73",
+  "build": "a2ad821a60a9",
+  "done": {
+   "1": "passes: the read-only guard flags only the verifiers' own two pictures in build/diag; commit guard clean; hand-off valid",
+   "2": "passes: O1 to O8 twice on seeds 1990 and 20261207. Every verdict, word and list is the same in both passes; only numbers sampled in real time differ (levels heard, reads of the reverb)",
+   "3": "passes: S01's walk (A4 O2) by route P on 1990 and R on 20261207, and the same walk with the mix read each second: the mix, rain, wind and the quay's water by name on both seeds, no unnamed sound, 0 faults",
+   "4": "pass on both seeds: A4 O2 and O4, A5 O1 to O4, B1 O6, B3 O4, B4 O6 (the labs that hear src/audio.js). A6 O1, O3, O4, O5: seed 1990 A6-O1 passes, A6-O3 passes, A6-O4 passes, A6-O5 passes; seed 20261207 A6-O1 passes, A6-O3 passes, A6-O4 passes, A6-O5 passes. A6 O2: seed 1990 no verdict yet; seed 20261207 not started",
+   "5": "numbers 0, determinism 0, dead rules 0, data validator 0 in 294 files, cover check 0, door outputs valid (26,275 lines of C2b's logs and the second route), page errors 0. A1 O2 (the tick budget; its new step runs the sound rules each tick) still to run, by itself",
+   "6": "passes: B-284, B-285 and B-286 accepted; people's lines read over three days on seed 20261207, no date line doubled or repeated in the hour; the plant -36.1 dB walked to, -35.8 put beside. No new door, spawn point, trigger, money holder or deed",
+   "7": "passes: every C2b row has a home; heard.at and heard.dates are new in the story's saved memory with no save bump (the converter is guarded, B-256) and read as nothing heard when missing, so A6 decides",
+   "8": "no floor in EARLIER-WORK.json for C2b"
+  },
+  "left": "A6's missing verdicts and A1 O2, then the landing. Two or three runs at once are safe. The landing was rehearsed: v-C2b merged into stage-1-build is clean and builds a2ad821a60a9; its two pictures in build/diag go; no story driver is new and no save is left to pin",
+  "coverage_homes": {
+   "5.5.3": "src/sound_hook.js",
+   "5.5.4": "src/audio.js",
+   "5.5.7": "src/audio.js",
+   "SND-TV-WALLS": "src/sound_hook.js",
+   "SND-KEYSCENE-PASS": "data/sounds.json",
+   "2.1.6": "src/sound_hook.js",
+   "SND-34": "data/sounds.json",
+   "SND-35": "src/sound_hook.js",
+   "8.4.1": "src/ui.js"
+  },
+  "readme_audit_for_the_green": "## Audit at the green (22 December 2026, hb-20261222-2112-verify, Claude Opus 5.6)\n\n- B-271 to B-273 stand, as accepted at attempt 1's check. B-275 stands with B-285, which mends the one thing excepted.\n- B-274 and B-276, overturned at attempt 2's check, are replaced by B-284: accepted. It holds every shared small-talk line,\n  not the date lines alone, to 3.6.3's hour. That goes past the recovery brief and is what 3.6.3 rules.\n- B-285 accepted, measured again here: the cold store plant -45.1 dB at the edge of its range, -36.1 walked to, -35.8 put\n  beside. B-286 accepted: no level, length or hour changed.\n- The story's memory gains `heard.at` and `heard.dates` with no save bump: the converter is outside the builder's paths\n  (B-256), a save without them reads as nothing heard, and A6 continues the older saves on this build.\n- Carried, named in the hand-off and not silent. 8.4.1's sides: the word always stands at the left edge, where the part's\n  follow-up of 1 December, stage 1, wants the side the sound comes from and more sounds than the four; the Finish asks the\n  four. SND-34's six voices wait for his PC's files. The street has four shared small-talk lines for everybody (3.6.4 owes\n  more), so with the hour kept people run out sooner and close the talk. A straight question about the date gets no\n  straight answer. The 97 recorded sounds have no road into the build yet (the advisor's to settle).\n"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
