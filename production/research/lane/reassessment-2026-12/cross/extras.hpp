@@ -1,0 +1,5 @@
+// what some drives add: broken pieces in the air, a car that drives by itself, an open door
+#pragma once
+#include "collide.hpp"
+inline void extrasBegin(const Json& d, Collide& W) { if (!d.has("extras")) return; const Json& X = d["extras"]; if (X.has("bits")) for (auto& b : X["bits"].arr) { const int i = (int)b.num; Loose& o = *W.loose[i]; o.bit = true; o.wake(); o.y += 1 + Real(i) / 50; o.vx = i % 3 - 1; o.wy = i % 5; o.wx = i % 7 - 3; } if (X.has("mover")) { Parked& p = *W.parked[(int)X["mover"].num]; p.mover = true; p.X = Real(X["moveto"][0].num); p.Z = Real(X["moveto"][1].num); p.yaw = Real(X["moveto"][2].num); } }
+inline void extrasStep(const Json& d, Collide& W, const Car& c, int i, Real dt) { if (!d.has("extras")) return; const Json& X = d["extras"]; if (X.has("mover")) { Parked& p = *W.parked[(int)X["mover"].num]; const Real v = Real(X["movev"].num); p.asleep = false; p.W += Real(.3) * dt; p.VX = v * M::sin(p.yaw); p.VZ = v * M::cos(p.yaw); } if (X.has("gate")) W.gate("door", i % 600 < 400, c.x + Real(1.2) * M::cos(c.yaw), c.z - Real(1.2) * M::sin(c.yaw), Real(.5), Real(.05), c.yaw + Real(.4)); }
