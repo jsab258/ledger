@@ -1179,14 +1179,14 @@
    },
    "last_failure": {
     "attempt": 2,
-    "at": "2026-12-22T01:45+01:00",
+    "at": "2026-12-22T01:40+01:00",
     "by": "hb-20261222-0110-verify",
     "check": "7 code homes (1.3.7, CS-05, CS-31)",
     "commit": "67637b544",
     "what": "build a1c09327db15 (stage-1-wip/B4 0b779968b merged with stage-1-build): checks 1 to 6 pass, O1 to O6 twice on both seeds, the second routes and the whole regression; the body rule and what each part of the body does have no code. Failure note and picture on stage-1-wip/B4."
    },
    "escalation": {
-    "at": "2026-12-22T01:45+01:00",
+    "at": "2026-12-22T01:40+01:00",
     "by": "hb-20261222-0110-verify",
     "recovery": "build/RECOVERY/B4.md",
     "restore_commit": "39ceac81f",
@@ -6529,8 +6529,8 @@
    "role": "verify",
    "step": "B4",
    "start": "2026-12-22T01:10+01:00",
-   "end": "2026-12-22T01:45+01:00",
-   "minutes": 35,
+   "end": "2026-12-22T01:40+01:00",
+   "minutes": 30,
    "status": "attempt failed, escalated",
    "result": "attempt 2 failed at check 7 (1.3.7, CS-05 and CS-31 have no code home)",
    "session_tokens": {
@@ -7457,7 +7457,7 @@
  "in_hand": {
   "step": null,
   "by": "hb-20261222-0110-verify",
-  "at": "2026-12-22T01:45+01:00",
+  "at": "2026-12-22T01:40+01:00",
   "note": "B4 attempt 2 failed at check 7 and was escalated; nothing in hand"
  },
  "a1_carry": {
