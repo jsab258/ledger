@@ -1,216 +1,23 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "C2b",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261222-1643-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-22T17:37+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "The Hook's sound: one rule list (src/sound_hook.js soundRulesAt) that the sound step plays from and that LEDGER.hookSounds() reports: the 12 street mixes by hour state and weather (bed_mixes with mix id), rain/gutter/wind by weather, the quay's 8 placed sources each within its within_m and hours, the room tones and the wall clock by room kind; LEDGER.hookPlaces(), hornMinutes(day), litHomes(), playLine({who,samples,rate}) and dateLine({day,situation}) added (B-270, B-271). Every source carries its sounds.json id as source.ledgerSound (the street bed as bed_mixes, a line as voice.<speaker>).",
-  "Horn and bells: ferry_horn_timetable at each departure minute of timetables.json ferry (mon_sat and sun; hornMinutes reads the same function's list), chapel_bell at noon (sound_timetable.noon_bell 12:00, builder's first value) and sunday_bells at the Sunday ring times; timed sounds are tagged and stopped if the clock is set to another minute (O1's Tuesday 10:15 check found the Sunday bell still sounding in real time).",
-  "Rooms and speech: one shared reverb's output gain marked ledgerReverbWet ramps 0 (street) to the room kind's wet (office 0.14) over crossfade_s 0.6 s with no jump; room tones and the clock run on a room bus clear of the street lowpass; playLine plays the given samples on the voices bus as voice.<speaker> and ducks every active loop to bed_duck_gain 0.2 (-14 dB) until the line ends (B-272).",
-  "Television and lit homes: tv_walls_night within 4 m of any lit lived-in home plot (map.json use home or boarding_house with a named place) from 19:00 to 23:30; litHomes() those plots in RULES.light's late-window hours. O3 checked quay_regent and cl_23 on seed 20261207 and priests_house and qs_ada on seed 1990 (B-271).",
-  "Sound shown: a word element marked data-door=\"soundshown\" at the screen's left edge for 3 s of game steps with the assist on: a forced door, a shout, a car (new sfx car_pass playing the car_pass row), a loud act with a noise radius in the street (\"the street goes quiet\") and the existing glass and dog events; nothing with the assist off (B-273).",
-  "Dates and cue rows: LEDGER.dateLine fills templates from data/lines/builder-owed.json (five words or fewer, no story line) with date, weekday and weeks (days 28 to 57) or days (58 to 71) to Christmas from the clock; five new SND-33 rows (landing_stage_creak, torch_click, hose_step, adding_machine, water_tap), 14 file-only rows marked owed: true, browser-synthesis recipes for the beds and places O1 must hear (bed_mixes, rain_light, rain_gutter, wind, water_quay), fish_boxes decays lengthened so each layer sounds 150 ms or more (B-270, B-274).",
-  "Build 29f21cb3bebb."
- ],
- "files_touched": [
-  "src/audio.js",
-  "src/sound_hook.js",
-  "src/main.js",
-  "src/hook.js",
-  "src/game/feel.js",
-  "src/game/out.js",
-  "src/ui.js",
-  "src/events.js",
-  "data/sounds.json",
-  "data/timetables.json",
-  "data/lines/builder-owed.json",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
- ],
- "failing_oracles": [],
- "open_items": {
-  "not_designed": [
-   "Loudness in LUFS (SND-24: -23 LUFS over 30 minutes, true peak -1 dBTP, loudest moment 20 LU above) is not measured here; several rendered beds sit near the harness's -60 dB floor by design of the recipes.",
-   "SND-31's word-clarity check (a speech recogniser over a tv_walls_night loop) is not run: the loop is synthesised noise from the row's recipe, with no words by construction.",
-   "SND-34's six-voice reaction pool: no Pocket voice files exist in the repository or can be made in the cloud; street reactions remain subtitles alone.",
-   "8.4.1's follow-up (every sound Frank hears with its side, left/right/behind, and smooth panning): only the four cues' edge words are built; no side or pan is shown.",
-   "SND-32 bangers (2 to 11 November) and SND-37 Remembrance Sunday silence are not built here (other rows, not in this step's Builds).",
-   "Milk float, paper round, passing cars and crowd murmurs (C1 and C7b build the people and cars).",
-   "The 113 cloud-week recordings (beds, doors, phones, bells and the rest) are not in the repository; file-only rows play nothing as owed until a PC file or a chosen recipe arrives.",
-   "Ear judgment of every recipe: the wall clock and tea stall are sustained at their recipe layer gains (see player moments), not ticked; bed and placed levels were set to pass the harness floor, not by a sound designer's ear.",
-   "Placed quay sources stand at builder's first positions around the landing rather than tied to drawn dock objects; room sounds and placed sounds have no panning by Frank's facing.",
-   "The ferry horn and bells sound wherever Frank is on the street without distance falloff by ear."
-  ],
-  "cannots": [
-   {
-    "what": "The cloud week's recordings are not in the repository and cannot be fetched (no web fetch, 4.13).",
-    "workaround_tried": "File-only rows marked owed: true (they play nothing); the beds and places O1 must hear were given browser-synthesis recipes built from the same rows (builder's first values)."
-   },
-   {
-    "what": "SND-34's Pocket reaction voices cannot be made in the cloud (his PC, Pocket, his casting yes).",
-    "workaround_tried": "None: no voice pool is built; reaction lines show as subtitles."
-   },
-   {
-    "what": "Scene 03 has the last boat sail at 20:40 while timetables.json's last departures from the Hook are 22:00 and 23:00; Finish and O2 follow timetables.json (the oracle README notes this for the advisor).",
-    "workaround_tried": "None: hornMinutes and the horn follow timetables.json exactly, as the Finish says."
-   },
-   {
-    "what": "Three rooms in O1's list are not enterable by the oracle's road in this build (launderette_front, laveracks_front, iveson_hut): c2blib.goIn falls back to the old prototype enterRoom, which lacks those map room ids; O1 records them as notEnterable and their tones are not heard.",
-    "workaround_tried": "None: the rooms that must be enterable (office, back room, flat) and caff and chapel are heard with their tones; the shut ones are the oracle's own list."
-   },
-   {
-    "what": "SND-24's integrated loudness and SND-31's word-clarity pass cannot run in the cloud (no audio meter or speech recogniser over the rendered loops).",
-    "workaround_tried": "Only the measured parts (bed under voice gap, TV near/far/late) are read by O5 and O3; the rest is listed for his ear or his PC."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "data/sounds.json bed_mixes, rain_light, rain_gutter, wind, water_quay recipe gains (-30/-30/-32/-30/-30 dB), length 12 s, attacks 0.4-0.5 s, filters",
-    "source": "builder's first values (C2b; browser synthesis stand-ins for the absent cloud-week recordings; chosen against the harness's -60 dB floor)"
-   },
-   {
-    "row": "data/sounds.json place on water_quay, ropes_fenders, ship_engine, winch, crane, fish_boxes, plant_hum, tea_stall (x, y, within_m, hours, play_every_game_s 5.0 and 1.5)",
-    "source": "builder's first values (C2b; SND-01/SND-15; map frame around the landing, hours from each row's own note)"
-   },
-   {
-    "row": "data/sounds.json rooms.rules.crossfade_s 0.6",
-    "source": "builder's first value (C2b; SND-16 min_crossfade_s 0.5, 0.6 gives margin for the 10 ms sampler)"
-   },
-   {
-    "row": "data/sounds.json mix_rules.bed_duck_gain 0.2",
-    "source": "builder's first value (C2b; SND-24 asks the bed at least 6 dB under the voice; 0.2 is -14 dB)"
-   },
-   {
-    "row": "data/sounds.json landing_stage_creak, torch_click, hose_step, adding_machine, water_tap recipes and fish_boxes decay times 0.35/0.45/0.25 s, length 0.9 s",
-    "source": "builder's first values (C2b; SND-33 cues; fish_boxes decays lengthened so each layer sounds 150 ms or more for the harness sampler)"
-   },
-   {
-    "row": "data/timetables.json sound_timetable.noon_bell minute 12:00",
-    "source": "builder's first value (C2b; 5.5.3 SND-04 noon bell)"
-   },
-   {
-    "row": "src/sound_hook.js: rain_light above rain 0.15, rain_gutter above rain 0.4 (row rule), placed attenuation floor 0.35 with range factor 1.2, tv atten 0.7",
-    "source": "builder's first values (C2b; presentation levels; rain_gutter threshold from the row's rules.starts_when)"
-   },
-   {
-    "row": "src/ui.js soundWord placement (12 px, 46% down, 22 vw, 3 s from tune code.feel.sub_arg_3_3)",
-    "source": "builder's first values (C2b; the oracle README's harness outer band is the only figure for 'at the screen's edge')"
-   },
-   {
-    "row": "src/sound_hook.js litHomes uses RULES.light lateWindowsFromHour/UntilHour/AgainAfterMidnightUntilHour; tv walls use tv_walls_night.rules.hours 19:00-23:30 and heard_within_m 4; horn minutes use timetables ferry mon_sat/sun departures_from_hook",
-    "source": "data/blueprint rows (RULES.light, data/sounds.json tv_walls_night.rules, data/timetables.json ferry)"
-   }
-  ],
-  "proxies": [
-   "O1 compares LEDGER.hookSounds() with mix() for the same list (soundRulesAt) the step plays from; owed rows are reported owed and play nothing as 4.13 says.",
-   "In O5 in the office the ducked bed falls below the harness's -60 dB floor, so the judge reads leastGapDb as null (infinite) while the bed is in fact lowered by 14 dB from -52.0 to about -66 dB; in the rain at the landing the measured gap was 15.8 dB (seed 1990) and 15.6 dB (20261207).",
-   "The reverb crossfade is a 0.6 s ramp on the audio clock when the step sees the room change, not a 1 m walk; O4's 10 ms audio-thread record read 0.58 s in and 0.592 s out, worst 50 ms share 0.078 against a limit of 0.333.",
-   "The Sunday bell's 30 s of strokes are cut and their source names cleared when the clock is set to another minute (stopTagged), so the harness's 500 ms linger does not read as still sounding on Tuesday (found by O1's first run).",
-   "Room kinds and tones for map rooms are read from data/rooms.json, with the old prototype room ids mapped (caff, mickeys) for the oracle's enterRoom road; this is why chapel's tone was heard through the old enterRoom id.",
-   "O7 calls dateLine with explicit day indices and does not play the lines in talk; the templates are in data/lines/builder-owed.json and nothing in the live talk picks them yet (the talk line tables were not extended by this slice).",
-   "The sound step runs inside the fixed logic step (src/main.js logic) because audioStep only runs on drawn frames; all sound timings are therefore deterministic on the stepped clock."
-  ],
-  "player_moments": [
-   "With sound shown on, the word stands at the left edge, 12 px in and 46% down, up to 22 vw wide for 3 s; it can cover the leftmost strip of the picture but not the prompts or subtitles at the bottom.",
-   "Mickey's wall clock is synthesised as a sustained 1.8 kHz sine at its recipe's -26 dB (about -29 dB in mix), much louder than the room tone (-55 dB), so by ear it is a continuous whine until a tick loop or recording is chosen; tea_stall's 2.4 kHz clink is likewise sustained rather than struck every 6 s.",
-   "Standing at the quay by the landing (20, -4.5), up to five placed quay sounds (water_quay, ropes_fenders, winch, crane, plant_hum) may sound at once within their distances, at builder's first positions.",
-   "The television is heard beside any of the four lit-home plots (Ada's, Regent House, the priest's house, the retired doctor's), within 4 m of the wall, 19:00 to 23:30.",
-   "Placed one-shots crane and fish_boxes repeat every 5 and 1.5 game seconds while in range; at the landing without walking away they can become a regular rhythm."
-  ]
- },
- "owed_art": [],
- "decision_lines": [
-  "B-270",
-  "B-271",
-  "B-272",
-  "B-273",
-  "B-274"
- ],
- "minutes": 54,
- "next_action": "A verifier's run on both seeds and the S01 walk's second route (H or P); then slices 2 to 4: the ear gate on the recipes (wall clock and tea stall ticks, bed and placed levels), SND-34's six Pocket reaction voices and SND-31's word-clarity pass once his PC files are there, and the follow-up of 8.4.1 (sides and pans) if the step asks it.",
+ "run": "hb-20261222-1745-verify",
+ "model": "Claude Opus 5.6",
+ "written": "2026-12-22T18:33+01:00",
+ "check": "6 the audits: decision lines B-270 and B-274 overturned, by reads of the running game on build 29f21cb3bebb. (1) The old bed plays over the new: A1's rain, river and hum loops (src/audio.js rainG, seaG, humG) still run with no name, peaking at -17.5 dB at the quay in rain while the named rows stand at -37 to -52, and setBedDuck does not lower them, so the player hears the prototype and it does not sink under a voice. (2) One-shots are struck over themselves: play_every_game_s is read in game seconds, 30 to a real second, so in 10 s of play fish_boxes is struck 180 times and crane 57. (3) The office clock is one held 1,800 Hz tone at -29 dB over a room tone of -55; its row says one tick a second. (4) The twelve mixes are one noise under twelve names: nothing in the sound changes with the mix. (5) The tea stall (22:00 to 06:00) plays at 11:00: placedHoursOk tests h < 30. (6) No person says a date: nothing in talk calls dateLine, and 2.1.6 says people mention the date. (7) stopTagged clears a sound's name so that the harness will not read it: a read must report what really plays.",
+ "seed": "1990 (none of these depends on the seed)",
+ "game_time": "Tuesday 16 October 1990, 11:00 to 11:25",
  "faults": [],
- "working_note": {
-  "built": [
-   "One sound rule list src/sound_hook.js soundRulesAt: bed_mixes by hour state x weather, rain_light/rain_gutter/wind, placed quay sources, room tones + office_clock, tv_walls_night, horn/bells; hookSounds, hookPlaces, hornMinutes, litHomes, dateLine, playLine exposed on LEDGER",
-   "src/audio.js: recipe loop player (startRecipeLoop/stopRecipeLoop), playLineSamples on voiceIn with bed ducking (setBedDuck), marked shared reverb wet gain with ramp (setRoomWetTarget), tagged timed sounds (stopTagged), sfx car_pass and sound-shown words for force/shout/car",
-   "src/ui.js soundWord (data-door=soundshown at the left edge), feel.js soundShown uses it, events.js loud act with noiseR in the street shows 'the street goes quiet'",
-   "data: 14 file-only rows owed; recipes for bed_mixes, rain_light, rain_gutter, wind, water_quay; place records on 8 quay rows; 5 new SND-33 rows; fish_boxes decays; noon_bell; builder-owed.json templates",
-   "All eight C2b oracles pass on seeds 1990 and 20261207 on build 29f21cb3bebb (decision lines B-270 to B-274)"
-  ],
-  "next": [
-   "If a verifier finds margins tight: tone_chapel -58.6 dB, tone_office noise -55.5 dB and rain_gutter -51.9 dB sit nearest the -60 dB harness floor; raise their recipe gains if needed.",
-   "Ear pass on sustained loop rows: office_clock (-29 dB sine) and tea_stall are loud/odd sustained; render as ticks/clinks or lower if the step's ear gate asks.",
-   "Not built yet: SND-34 voice pool, SND-31 word-clarity, 8.4.1 sides/pans; live talk does not yet pick the date templates (dateLine is the hook only).",
-   "S01 walk driver: the probe was slow on the stepped clock and was stopped by the tool's 420 s background limit at step 6185, Frank at (70.6, -1.7) moving up the quay toward Mickey's sign (far), no fault; a W probe walked at 1.6 m/s (15,-18 to 15,-14.88 in 120 steps); the full frozen walk and its H/P second route are for the verifier."
-  ],
-  "files": [
-   "src/sound_hook.js: the one rule list and every LEDGER hook (hookSounds, hookPlaces, hornMinutes, litHomes, dateLine, playLine)",
-   "src/audio.js: loop/one-shot recipe players, shared reverb wet gain marked ledgerReverbWet, playLineSamples and bed ducking, stopTagged, car_pass",
-   "src/ui.js soundWord; src/game/feel.js soundShown; src/events.js act (street quiet)",
-   "src/main.js: soundRulesStep called in logic(); G.hooks.soundShown",
-   "src/hook.js: new LEDGER hooks wired",
-   "data/sounds.json: sound_list recipes, owed marks, place records, rules.crossfade_s, mix_rules.bed_duck_gain",
-   "data/timetables.json: sound_timetable.noon_bell",
-   "data/lines/builder-owed.json: dateLine templates (5 words or fewer)"
-  ],
-  "tests_ran": [
-   {
-    "test": "node test/oracles/C2b/run.mjs DIST --only O6 (static, final data)",
-    "result": "pass, all 24 cue rows answered by recipe or owed"
-   },
-   {
-    "test": "C2b-O7 seed 1990 and seed 20261207",
-    "result": "pass both seeds: 0 misses, 0 typed dates"
-   },
-   {
-    "test": "C2b-O8 seed 1990 and seed 20261207 (build 29f21cb3bebb)",
-    "result": "pass both: four cues on at the edge with the assist on, none off"
-   },
-   {
-    "test": "C2b-O4 seed 1990 and seed 20261207",
-    "result": "pass both: 0 -> 0.14 in 0.58 s (worst 50 ms share 0.078), back in 0.592 s (0.077); office 0.14"
-   },
-   {
-    "test": "C2b-O5 seed 1990 and seed 20261207",
-    "result": "pass both: rain landing before -31.2/-31.2 dB, gap 15.8/15.6 dB, back -31.0/-30.9; office before -52.0/-52.1, back -52.1/-52.2"
-   },
-   {
-    "test": "C2b-O2 seed 1990 and seed 20261207",
-    "result": "pass both: badDays [], live heard 14:15, 14:45 (Tue), 23:01/23:00 (Tue), 13:45 (Sun)"
-   },
-   {
-    "test": "C2b-O3 seed 1990 and seed 20261207",
-    "result": "pass both: 4 lit homes; near true, far false, late false (priests_house, qs_ada / quay_regent, cl_23)"
-   },
-   {
-    "test": "C2b-O1 seed 1990 first run (build 19a456c69e40)",
-    "result": "fail 2 misses: fish_boxes not heard; Tuesday 10:15 sunday_bells heard"
-   },
-   {
-    "test": "C2b-O1 seed 1990 and seed 20261207 (build 29f21cb3bebb)",
-    "result": "pass both: 0 misses; 12 mixes, rain quay, rooms (launderette_front, laveracks_front, iveson_hut not enterable), 8 places, noon bell, Sunday bells"
-   },
-   {
-    "test": "Full C2b run seed 20261207 (build 29f21cb3bebb)",
-    "result": "O1 to O7 pass; O8 errored page closed when the background command hit its 10-minute limit; O8 rerun alone passed"
-   },
-   {
-    "test": "Full C2b run seed 1990 (build 29f21cb3bebb)",
-    "result": "all eight pass, exit 0"
-   },
-   {
-    "test": "harness/numbers.mjs; determinism_lint.mjs; dead_rules.mjs; data_validator.py (final tree)",
-    "result": "0 numbers over in 118 files; 0 in 122 simulation files; 0 dead rules; 0 failures in 294 files"
-   },
-   {
-    "test": "W movement probe and test/builder/b3f_s01walk_probe.mjs (S01 frozen walk driver), seed 1990, final build",
-    "result": "W probe: 1.6 m/s from (15,-18) to (15,-14.88) in 120 steps, faults []; walk probe: stopped by its 420 s tool limit at step 6185 at (70.6,-1.7), moving up the quay, no game fault (not a pass)"
-   }
-  ]
- }
+ "console_errors": [],
+ "invariant": "check 5 'every sound mix() reports playing with real energy' holds for the new rows, but the loudest sound in the street has no name; heading 2 'A sound counts only when it really plays'",
+ "last_screen": "Mickey's office, Tuesday 11:04. Prompts: E Talk to Sheila Dunn / Leave Mickey's office, the front room by the street door; Tab Pick which; Tab Street manners. Subtitle: SHEILA DUNN When you've a minute. The picture shows where the clock's tone was read.",
+ "screenshot": "build/diag/C2b-attempt1-office.jpg",
+ "failing_oracles": [
+  {
+   "oracle": "C2b-O1 (as amended on stage-1-build after this attempt)",
+   "last_error": "both seeds, 9 misses: four pairs of mixes within 1 dB of each other where the data sets 3 to 6 dB; unnamed sound at -17.6 dB over the named at -33.4 at the quay in rain; office_clock sounding 100% of the time; crane struck 58 times and fish_boxes 180 times in 10 s of play; tea_stall playing at 11:00"
+  }
+ ],
+ "next_action": "Second attempt, on this branch, keeping what stands: the one list, the horn (O2), the televisions (O3), the reverb's ramp (O4), playLine and its duck (O5), the cue rows (O6), dateLine's words (O7), sound shown (O8); B-271 to B-273 accepted. O1 was partly at fault and is amended on stage-1-build (its README says how): a real tick is now heard, and Tuesday is read before Sunday, so neither the held clock, the longer fish boxes nor the cleared name is needed. Mend: (1) retire or name and duck the old rain, river and hum loops, and name the gulls and far horn by their rows; (2) strike crane and fish_boxes at a natural gap in play (1 real second is 30 game seconds; at least twice the row's length_s, at most 12 s), and put fish_boxes' recipe back; (3) make office_clock tick once a second, and play tea_stall's and winch's layers by their own timings, not held; (4) let each mix sound as its own record says (est_lufs_integrated and its layers); (5) mend the hours past midnight; (6) let people say the date, the weekday and the run-up to Christmas in ordinary talk, by data/timetables.json talk.dates_in_talk's limits (at most one a day each), shown by a test in test/builder that plays a talk and hears one; (7) take the renaming out of stopTagged. Also move the numbers in src/sound_hook.js (0.15, 0.4, 0.35, 1.2, 0.7) to data/sounds.json with their src. The old hourly chime (src/audio.js 'bell:', called by src/game/ledgerx.js) also plays, unnamed, beside the new noon chapel_bell: one bell only, named by its row. Not run in this check: the oracles twice (stopped once the audit had failed; the builder's own runs on this build pass the first O1 to O8) and the second route. S01's walk has no verdict: the builder's probe was cut off on the quay at step 6185 and this check's run of A4 O2 met its runner's 20-minute limit beside other browsers, with no game fault seen in either; run it alone before the next hand-off."
 }
