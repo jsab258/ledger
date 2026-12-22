@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261222-2001-build",
  "model": "Claude Opus 5.6",
- "written": "2026-12-22T20:58+01:00",
+ "written": "2026-12-22T21:11+01:00",
  "status": "ready to verify",
  "what_changed": [
   "Attempt 2's work brought back whole by the recovery brief's command (the 15 files of 62f26d9f2; stage-1-build had changed none of them); the sound is not rebuilt",
@@ -79,7 +79,7 @@
    }
   ],
   "proxies": [
-   "The plant stands over the water's edge, so Frank was moved to it at walking pace by the test hook; the walk by the W key was measured on the water at the quay",
+   "The first measure of the plant moves Frank to it at walking pace by the test hook, with reads every tenth of a metre; the second walks him there from Quay Street by the W key",
    "Talk was opened by the test hook, as O7 opens it, not by walking to each person",
    "Sounds made by code stand in for the recorded ones (4.13)"
   ],
@@ -102,8 +102,8 @@
   "built": [
    "Attempt 2's work is back whole and its three faults are mended: the date line's words, the street's rest for every shared line with the date drawn among them (B-284), placed loops that follow Frank (B-285). The ducking of timed loops was at fault too and is mended",
    "Beside them: loops fade at doors and range edges; the beds stay down through an answer that follows straight on; the urn's hiss and the winch's motor rise and fall evenly (B-286)",
-   "Mend 3 measured (seed 1990, build 69287c5496bf): cold store plant -45.3 dB at the edge of its range, -36.6 walked to, -36.1 put beside, 0.5 dB apart, one start, no step over 0.5 dB; under a line -50.7, after it -36.5. Water at the quay by the W key, 23.5 to 7.6 m: -52.3 walked to, -52.8 put there",
-   "The same test on attempt 2's build: plant -45.5 walked to against -36.6 put beside; under short lines the winch sounded 98% of the time against 47% alone, the office clock 1.9% against 0.7%. Now 48% against 50%, and 0.7% against 0.8%",
+   "Mend 3, final build, seed 1990: cold store plant -45.3 dB at the edge of its range, -36.5 walked to, -36.6 put beside; by the W key from Quay Street to 0.9 m from it, -36.7 against -36.4 put there; three sources started once, no step over 0.7 dB. Water at the quay, by the same walk to 12 m: -55.3 against -53.9. Under a line the plant is 14 dB down",
+   "The same test on attempt 2's build: plant -45.5 walked to against -36.6 put beside; under short lines the office clock sounded 1.9% of the time against 0.7% alone, the winch 98% against 47%. Now the clock 0.7% against 0.8%, the winch 90% against 87% (its motor no longer dies between turns, B-286)",
    "Said to Hello, Mon 15 Oct from 15:36, seed 1990: Ron, Ada and Darren their own lines; Rita \"Today is Monday.\"; Lily \"You get used to the quiet. You never get to like it.\"; Peter \"Same as ever. Less of it.\"; Brenda \"It's been wet since August.\"; Grace \"It is the fifteenth today.\"; Kevin \"Aye, well. There it is.\"; Terry, Nora and Albert close: \"That's me, then. I've a fare waiting.\"",
    "Tue 16 Oct, 11:00, the same dozen: Ron and Darren their own lines; Ada \"Today is Tuesday.\"; Peter \"It is the sixteenth today.\"; the rest close: Rita \"Looking's done. Buy something or let me shut.\"; Lily \"I'd best see to the counter.\"; Brenda \"I've fish to see to, love.\"; Grace \"Drink your tea and let me get on.\"; Kevin \"I've a car in bits. Go on.\"",
    "Seed 20261207, the same two days: Monday Lily gives the date and Grace the weekday; Tuesday Ada the date and Peter the weekday; own lines and closes alike. In the run-up: \"Christmas is six weeks off.\" (Darren, 13 Nov), \"Christmas is five weeks off.\" (Ada, 14 Nov), \"Christmas is thirteen days off.\" (Peter, 12 Dec), seed 1990"
@@ -133,7 +133,11 @@
    },
    {
     "test": "C2b O2 to O8, seeds 1990 and 20261207, build 69287c5496bf",
-    "result": "pass, all seven on both. Not run again on the final build, which differs only in how the urn's hiss and the winch's motor fade (B-286). O4 0.58 to 0.59 s, worst share 0.077; O5 bed 13.7 dB or more under the line"
+    "result": "pass, all seven on both. The final build differs from it only in how the urn's hiss and the winch's motor fade (B-286). O4 0.58 to 0.59 s, worst share 0.077; O5 bed 13.7 dB or more under the line"
+   },
+   {
+    "test": "C2b O3, O5, O7, O8, seed 1990, final build",
+    "result": "pass, all four: O5 bed 13.8 dB under the line and back to -29.8; O7 one date line among six people on 15 Oct (Rita), one or two in week five"
    },
    {
     "test": "C2b O7, seeds 1990 and 20261207, build 69287c5496bf",
@@ -153,15 +157,15 @@
    },
    {
     "test": "A4 O2 (S01's walk, both seeds, one run), final build",
-    "result": "still running at this writing"
+    "result": "pass on both seeds: 8,240 steps each, fastest 10 steps 0.267 m (most 1.008), no wall entered, 2.14 m from the door, prompt \"Go into Mickey's\", in at the first step, no fault, no page error"
    },
    {
     "test": "test/builder/c2b_dates_talk.mjs, seeds 1990 and 20261207, build 25f2d8ad1aa9 (the final talk code; only the sound changed after it)",
     "result": "pass on both: 99 people greeted over 10 days on two streets, 26 and 25 date lines; none twice in an hour of play or a week on a street, never one straight after another, Christmas inside its shares"
    },
    {
-    "test": "test/builder/c2b_walk_to_loop.mjs, seed 1990, build 69287c5496bf",
-    "result": "pass: plant 0.5 dB apart, water 0.5 dB apart, never started again; 14 dB down under a line and under a second straight after it; silent 1.2 s after leaving its range"
+    "test": "test/builder/c2b_walk_to_loop.mjs, seed 1990, final build",
+    "result": "plant and water walked to, by hook and by the W key, and put there: 0.2, 0.3 and 1.4 dB apart, never started again. The full run missed one check of the test's own (a read taken after the second line had ended); mended, and that part run again: pass, 14 dB down under both lines"
    },
    {
     "test": "The same test, seed 1990, attempt 2's build",
@@ -177,7 +181,7 @@
    }
   ]
  },
- "minutes": 57,
+ "minutes": 70,
  "faults": [],
- "next_action": "Verify C2b attempt 3 on this branch: the three mends of build/RECOVERY/C2b.md are made (B-284, B-285) with the ducking of timed loops and the tea stall's hiss (B-286). Run O1 to O8 twice on both seeds, the second route on S01's walk, and A5; read what people say on both streets; run A4 O2 by itself first, since it did not finish here"
+ "next_action": "Verify C2b attempt 3 on this branch: the three mends of build/RECOVERY/C2b.md are made (B-284, B-285) with the ducking of timed loops and the tea stall's hiss (B-286). Run O1 to O8 twice on both seeds, the second route on S01's walk, and A5; read what people say on both streets"
 }
