@@ -1,0 +1,24 @@
+# The Driving yard: the owner's permanent checks. One check a line: a verb, its words, then " -- " and why.
+# Every fault he finds that the tester missed is added here as a line and stays. Verbs: see ../README.md.
+ground cab 0.15 -- 17 Dec: driving the cab onto a sloped area made it sink into the ground
+drive-at slope -- 17 Dec: drive onto every slope near the yard
+drive-at rise -- 17 Dec: drive onto ground that stands above the yard
+never-say pad /\b(?:press|hold|tap)\s+[A-Z]\b/ -- 17 Dec: "Press E" on screen while he plays on the DualSense
+never-say always /\bpad\s+[ABXY]\b/ -- 17 Dec: "pad Y" is an Xbox name; his pad is a PS5 DualSense
+never-say always /\b(?:RT|LT|RB|LB)\b/ -- Xbox trigger and bumper names; the DualSense says R2, L2, R1, L1
+camera-stick cab-rest 2 -- 17 Dec: the right stick did not move the camera in the cab
+camera-stick cab-driving 4 full -- 17 Dec: he expects a full 360 degree orbit round the car with the right stick
+camera-mouse cab-driving -- 17 Dec: the mouse on the keyboard must turn the camera round the car too
+camera-stick foot 3 full -- the right stick turns the camera all the way round on foot
+get-out pad flat -- getting out of the cab by the pad, as the prompt shows
+get-out keyboard slope -- getting out on a slope
+look cab-rear-low "Is anything dark or slab-like hanging under the rear bumper, down to the ground? Describe what is under the rear bumper." -- 17 Dec: a black slab under the cab's rear bumper
+look cab-backseat "Look through the side windows at the seats. Is anything on or by the back seat a plain grey box or a placeholder rather than a real seat, cushion or object?" -- 17 Dec: grey placeholder boxes on the back seat
+look cab-side "Look at the whole cab from the side. Is anything broken, floating, sunk, missing, or obviously a placeholder?" -- the cab as a player walks round it
+look scene-light "Is this picture bright enough for a player to see Frank, the ground and what the yard asks, without straining?" -- 17 Dec, his play: the walking lab "very dark and hard to see stuff"; the machine check too-dark goes with it
+never-say always /·/ -- 17 Dec, his play: dots between words ("MERIDIAN · ON THE HUMBER · OCTOBER 1990") are an AI tell; never anywhere on screen
+never-say always /[—–]| -- / -- AI tell (the humanizer skill, section 8): no em or en dashes on screen
+never-say always /\b(?:delve|tapestry|testament|pivotal|vibrant|nestled|showcas\w*|meticulous\w*|intricate|bolstered|garner\w*|underscor\w*|interplay|quietly)\b/i -- AI words (the humanizer skill, section 12), his rule of 17 Dec: no AI tells anywhere
+look cab-driver "Look at the driver through the side window. Are both hands on the steering wheel, and does he sit where a driver sits?" -- 21 Dec, his play: Frank's hands do not touch the steering wheel
+look cab-side "Would a player of a 2026 game call this car ugly? Name what gives it away: shape, paint, glass, wheels, lamps." -- 21 Dec, his play: "the car looks like shit"
+look frank-close "Would a player of a 2026 game call this man ugly or stiff? Name what gives it away: face, clothes, pose, feet." -- 21 Dec, his play: "animations look like shit"

@@ -92,3 +92,8 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   [--dist CLEAN --fault-pad DIST --fault-restore DIST --fault-wait DIST] (40 offline cases; live, both seeds: P, S,
   R, H and N pass on the clean game, a door pad that reaches nothing fails P, a load that lands 30 steps off where it
   was saved fails S and R, a wait that does not run time fails H).
+- playtest/ (verifier hb-20261222-1023-verify, the piece due before B4f, PLAYER-1): the AI playtester brought in from
+  lane-2026-11 production/lane/playtest at 2019fb568, with the fresh player (play.py), the chair and the film at true
+  speed (player.mjs, film.mjs, lib/probe.js, lib/session.mjs). Its README says how each is run. Tests: node
+  harness/playtest/truespeed.test.mjs DIST SRC; python3 harness/playtest/play.py --selftest; node --test
+  harness/playtest/lib/hisplay.test.mjs. B3f's and B3b's oracles keep their own frozen copy (test/oracles/B3f/pt).
