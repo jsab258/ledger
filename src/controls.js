@@ -259,12 +259,15 @@ export const ACTS = [
   // fronting up (the fight's words, before blows)
   { act: 'step it up', context: 'fronting', row: 'key.strike', also: ['KeyJ'] },
   { act: 'walk away', context: 'fronting', row: 'key.fight_back_off' },
+  { act: 'grab him', context: 'fronting', row: 'key.grab' }, // CS-35: a hand on his collar before any blow
+  { act: 'use', context: 'fronting', row: 'key.use' }, // CS-08: talk to the man pinned to a wall
   // blows
   { act: 'strike', context: 'fight', row: 'key.strike', also: ['KeyJ'] },
   { act: 'heavy blow', context: 'fight', row: 'key.fight_heavy', also: ['KeyU'] },
   { act: 'guard', context: 'fight', row: 'key.fight_guard', also: ['KeyK'] },
   { act: 'slip', context: 'fight', row: 'key.fight_slip' },
   { act: 'grab what is to hand', context: 'fight', row: 'key.grab' },
+  { act: 'use', context: 'fight', row: 'key.use' }, // CS-08: talk to the man pinned to a wall
   { act: 'weapon out', context: 'fight', row: 'key.weapon_draw' },
   { act: 'walk away', context: 'fight', row: 'key.fight_back_off' },
   { act: 'finish a man who is down', context: 'fight, a man down', row: 'key.fight_finish' },

@@ -151,3 +151,18 @@ step by step as well; the release keeps its step, so O4's timings are unchanged.
 (only an unnamed sound), a fault of the game's, not the oracle's; O4's choke reads the same as the builder's own run
 (out after 7.533 s, out for 20.017 s). On stage-1-build's head every oracle stays red (no drivers). Frozen again from
 this commit; read-only to the builder.
+
+Audit line, 22 December 2026, verifier hb-20261222-0943-verify, at B4 green (attempt 3, build 1feb2c5d21db; here because
+build/DECISIONS.md stands 63 bytes under its cap). B-256 to B-269 accepted; B-246 ruled on 21 Dec; B-239 to B-255
+accepted at attempt 2. B-256: the save stays at version 5 with the fight an optional field, as B-129, B-191 and B-209.
+B-269: a blow stopped on a man's guard writes the strike (rung 5, "Lands a committed blow"; CS-05, a guarded blow lands on
+the forearms); a miss writes nothing. No new door, spawn point, money holder or routine override.
+The ladder driver (test/drivers/lab-fight/ladder.mjs) is frozen with its shortfall named: it looks for "it has come to
+blows", words the game does not show, so it presses the strike nine times, 45 steps apart, in place of steering by the
+screen as this README asks. It walks nowhere, presses only mapped keys, and O5 reads the game's own deeds, not the
+driver's word; so O5's verdict stands. B4f puts the fight's controls on screen (his pick A of 22 Dec): its verifier then
+makes the driver steer by them.
+Owed, named and accepted: the ankle grab (CS-08) and the crawl on a broken leg (CS-31) have no clip; a choke in a fight and
+a hold on Frank from behind need a second man (B5); test/builder/b4_fight_reload.mjs has one case that asks for a fight the
+man, on the ground at that save, does not hold (the test's fault; the builder's to mend at the next step on the fight); with
+a man choked out Frank's arm stays raised and the prompt says Let go until F is pressed (for B4f or B5).

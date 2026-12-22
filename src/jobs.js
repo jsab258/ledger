@@ -57,6 +57,7 @@ export function jobHotspots(out) {
       out.push({
         k: 'E',
         t: 'Take the holdall',
+        takes: true, // a hand to carry it in (CS-31; player.js buildPrompts)
         run: () => {
           j.st = 'carry';
           j.carrying = true;
@@ -74,7 +75,7 @@ export function jobHotspots(out) {
       });
   } else if (j.st === 'carry') {
     const s = SPOTS[J.to];
-    if (tomAt(s[0], s[1], JOB.dropWithinMetres)) out.push({ k: 'E', t: 'Knock', run: () => deliver(j, J) });
+    if (t.carry === 'bag' && tomAt(s[0], s[1], JOB.dropWithinMetres)) out.push({ k: 'E', t: 'Knock', run: () => deliver(j, J) });
   }
 }
 

@@ -2,7 +2,7 @@
 // 2.11.1 to 2.11.4): inherited men and recruits by a need or a hook; orders in two inputs; a man at his side; the
 // eight sent verbs, each through a named man who then knows; nerve, loyalty and the sign before a man breaks; the
 // cut. Rules: pieces/crew.js. No loyalty or nerve is ever a number on screen.
-import { F as FT } from '../fight.js';
+import { F as FT, harm } from '../fight.js';
 import { register, X, write, tell, hourNow, dayNow, here, P_, emit, on } from './core.js';
 import { G } from '../state.js';
 import { hyp, clamp, quid } from '../util.js';
@@ -120,10 +120,11 @@ function sideFight(f, live, dt, putDown) {
       his = Q.def.nerve ?? RULES.ladder.nerveAssumed;
     const lands = mine + (f.sideN = (f.sideN || 0) + 1) * T.sideNerveGainsPerExchange >= his || f.sideN % 2 === 0;
     if (lands) {
-      Q.hurt = Math.min(1, (Q.hurt || 0) + T.sideBlowHurts);
+      // B4 (1.3.7, CS-05): the one body rule hurts this man as it hurts any other: his heavy blow, to the head
+      const b = harm(Q, { act: 'heavy', weapon: 'fists', zone: 'head', side: 'L' });
       if (G.hooks.sfx) G.hooks.sfx('hit');
-      if (Q.hurt >= 1) {
-        putDown(f);
+      if (b.out || b.beaten) {
+        putDown(f, b);
         f.heldBy = null;
         P.hold = false;
         tell(`${nameOf(P.id)} has put his man down.`, '', N_TELL_ARG_2_4);
@@ -131,8 +132,9 @@ function sideFight(f, live, dt, putDown) {
       }
     } else {
       const m = man(P.id);
-      m.hurt = (m.hurt || 0) + T.sideBlowHurts;
-      if (m.hurt >= 1) {
+      const b = harm(P, { act: 'heavy', weapon: 'fists', zone: 'head', side: 'L' });
+      m.hurt = P.hurt;
+      if (b.out || b.beaten) {
         Object.assign(P, { down: true, downT: G.t + T.sideManDownGameMinutes, route: null, moving: false, hold: false });
         m.with = false;
         m.hurt = 0;

@@ -87,7 +87,7 @@ export function bootPrompts() {
   const t = G.tom,
     k = yard().boot,
     out = [];
-  if (nearBox()) out.push({ k: 'E', t: k.prompt_box, run: takeBox, boot: true });
+  if (nearBox()) out.push({ k: 'E', t: k.prompt_box, run: takeBox, boot: true, takes: true });
   if (!bootAtBoot()) return out;
   const s = bootState();
   if (!s.open) {
@@ -100,7 +100,7 @@ export function bootPrompts() {
     out.push({ k: 'E', t: k.prompt_put, run: putBox, boot: true });
     out.push({ k: 'E', t: k.prompt_shut, run: () => beginMove('shut'), boot: true });
   } else if (s.contents.length) {
-    out.push({ k: 'E', t: k.prompt_take, run: takeOut, boot: true });
+    out.push({ k: 'E', t: k.prompt_take, run: takeOut, boot: true, takes: true });
   } else {
     out.push({ k: 'E', t: k.prompt_shut, run: () => beginMove('shut'), boot: true });
   }

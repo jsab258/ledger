@@ -139,6 +139,36 @@
     }
    },
    {
+    "id": "prompt_tpl.hold",
+    "text": "Take hold of him",
+    "use": "within reach behind a man who has not seen him, on the front-up's key",
+    "src": "B4 (CS-13, verb:grab): a functional prompt of at most seven words, builder's (B-260)",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "within reach behind a man who has not seen him, on the front-up's key"
+    }
+   },
+   {
+    "id": "prompt_tpl.held",
+    "text": "Let go; with a direction, choke",
+    "use": "with a man held from behind: the key alone, and with a direction",
+    "src": "B4 (CS-13, key.fight_from_grab): a functional prompt of at most seven words, builder's (B-260)",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "with a man held from behind: the key alone, and with a direction"
+    }
+   },
+   {
+    "id": "prompt_tpl.held_choking",
+    "text": "Let go",
+    "use": "with a man choked from behind",
+    "src": "B4 (CS-13, key.fight_from_grab): a functional prompt of at most seven words, builder's (B-260)",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "with a man choked from behind"
+    }
+   },
+   {
     "id": "prompt_tpl.sit_with",
     "text": "Sit down with {name}",
     "use": "a person met and willing",

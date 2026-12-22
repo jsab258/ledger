@@ -202,6 +202,8 @@ export async function loadPeople(lowTex) {
     sample(D.clips.Idle_Loop, 0, true, Q, P);
     fk(D, Q, P, BN.handR, wq, wp);
     D.handFix = wq.clone().invert();
+    fk(D, Q, P, BN.handL, wq, wp);
+    D.handFixL = wq.clone().invert(); // B4 (CS-31): the left, for a man whose right arm is out of use
   }
   const tex = await new THREE.TextureLoader().loadAsync(lowTex ? 'people_lo.jpg' : 'people.jpg');
   tex.flipY = false;
@@ -382,35 +384,8 @@ export function buildCharR(look, o = {}) {
   hold.add(hand);
   bones[BN.handR].add(hold);
   c.hand = hand;
-  const _c = new THREE.Color(),
-    Pm = (name, g, col) => {
-      const m = new THREE.Mesh(g, PP.propMat),
-        n = g.attributes.position.count,
-        ca = new Float32Array(n * 3);
-      _c.set(col);
-      for (let i = 0; i < n; i++) {
-        ca[i * 3] = _c.r;
-        ca[i * 3 + 1] = _c.g;
-        ca[i * 3 + 2] = _c.b;
-      }
-      g.setAttribute('color', new THREE.BufferAttribute(ca, 3));
-      m.visible = false;
-      m.scale.setScalar(1 / scale);
-      hand.add(m);
-      c.props[name] = m;
-      return m;
-    };
-  if (o.props) {
-    Pm('suitcase', boxG(0.14, 0.42, 0.62, 0, -0.26, 0), '#5a4028');
-    Pm('bag', boxG(0.24, 0.26, 0.56, 0, -0.2, 0), '#1d2a22');
-    Pm('cosh', boxG(0.045, 0.045, 0.36, 0, -0.02, 0.16), '#141414');
-    Pm('flick knife', boxG(0.018, 0.03, 0.2, 0, -0.01, 0.1), '#c8c8c8');
-    Pm('brick', boxG(0.1, 0.07, 0.21, 0, -0.02, 0.05), '#6e3327');
-    Pm('chair', boxG(0.36, 0.5, 0.36, 0, -0.2, 0.2), '#7a2a22');
-    Pm('wheel brace', boxG(0.03, 0.03, 0.42, 0, -0.02, 0.18), '#777');
-    Pm('cargo hook', boxG(0.03, 0.06, 0.3, 0, -0.02, 0.14), '#3a3530');
-    Pm('dustbin lid', boxG(0.5, 0.5, 0.04, 0, 0, 0.1), '#6f7478');
-  }
+  c.hold = hold;
+  if (o.props) addThings(c);
   if (o.cig !== false) {
     const cg = new THREE.Mesh(
       new THREE.BoxGeometry(0.012, 0.012, 0.07),
@@ -422,6 +397,48 @@ export function buildCharR(look, o = {}) {
     c.props.cig = cg;
   }
   return c;
+}
+// The things a hand holds: each a box, its size, where it sits in the hand, its colour
+const THINGS = {
+  suitcase: [0.14, 0.42, 0.62, 0, -0.26, 0, '#5a4028'],
+  bag: [0.24, 0.26, 0.56, 0, -0.2, 0, '#1d2a22'],
+  cosh: [0.045, 0.045, 0.36, 0, -0.02, 0.16, '#141414'],
+  'flick knife': [0.018, 0.03, 0.2, 0, -0.01, 0.1, '#c8c8c8'],
+  brick: [0.1, 0.07, 0.21, 0, -0.02, 0.05, '#6e3327'],
+  chair: [0.36, 0.5, 0.36, 0, -0.2, 0.2, '#7a2a22'],
+  'wheel brace': [0.03, 0.03, 0.42, 0, -0.02, 0.18, '#777'],
+  'cargo hook': [0.03, 0.06, 0.3, 0, -0.02, 0.14, '#3a3530'],
+  'dustbin lid': [0.5, 0.5, 0.04, 0, 0, 0.1, '#6f7478'],
+};
+const A_BOX = [0.55, 0.42, 0.55, 0, 0, 0, '#8a6a3a']; // the yard's box (sync.js yardBox), or any other
+function painted(g, col) {
+  const c = new THREE.Color(col),
+    n = g.attributes.position.count,
+    ca = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) ca.set([c.r, c.g, c.b], i * 3);
+  g.setAttribute('color', new THREE.BufferAttribute(ca, 3));
+  return g;
+}
+function addThings(c) {
+  for (const [name, [w, h, d, x, y, z, col]] of Object.entries(THINGS)) {
+    const m = new THREE.Mesh(painted(boxG(w, h, d, x, y, z), col), PP.propMat);
+    m.visible = false;
+    m.scale.setScalar(1 / c.scale);
+    c.hand.add(m);
+    c.props[name] = m;
+  }
+}
+// B4 (CS-08, "a real object on the ground"): a thing out of anybody's hand, lying on its flattest side
+export function lyingThing(name) {
+  const [w, h, d, , , , col] = THINGS[name] || A_BOX,
+    g = boxG(w, h, d, 0, 0, 0),
+    flat = Math.min(w, h, d);
+  if (flat === w) g.rotateZ(Math.PI / 2);
+  else if (flat === d) g.rotateX(Math.PI / 2);
+  g.translate(0, flat / 2, 0);
+  const m = new THREE.Mesh(painted(g, col), PP.propMat || new THREE.MeshLambertMaterial({ vertexColors: true }));
+  m.castShadow = m.receiveShadow = true;
+  return m;
 }
 function geometry(g, pal, src) {
   // tailor mesh -> buffers; src picks a subset of vertices (far figures)
@@ -561,7 +578,15 @@ function realise(c) {
 export function realiseChar(c) {
   if (c.rigged && !c.near) realise(c);
 }
-export function holdPropR(c, name) {
+// side: the hand it is in, the right but for a man whose right arm is out of use (CS-31). Anybody may take a thing up
+// (CS-08), so one dressed without them is given them the first time.
+export function holdPropR(c, name, side = 'R') {
+  if (name && THINGS[name] && !c.props[name]) addThings(c);
+  const at = c.bones[side === 'L' ? BN.handL : BN.handR];
+  if (c.hold.parent !== at) {
+    at.add(c.hold);
+    c.hand.quaternion.copy(side === 'L' ? PP[c.sex].handFixL : PP[c.sex].handFix);
+  }
   for (const k in c.props) c.props[k].visible = k === name;
 }
 
@@ -596,12 +621,13 @@ export function poseCharR(c, a, dt) {
   if (mode === 'down') {
     base = 'Death01';
     loop = false;
+    rate = D.clips.Death01.dur / FALL_S; // B4: a felling blow puts him on the ground in well under a second
   } else if (mode === 'sit') base = 'Sitting_Idle_Loop';
   else if (mode === 'drive') base = 'Driving_Loop';
   else if (moving) {
     base = a.run ? (v > 5.4 ? 'Sprint_Loop' : 'Jog_Fwd_Loop') : c.formal ? 'Walk_Formal_Loop' : 'Walk_Loop';
     rate = clamp(v / (D.speed[base] * c.scale), 0.45, 1.9);
-  } else if (mode === 'mend' || mode === 'cower') base = 'Crouch_Idle_Loop';
+  } else if (mode === 'mend' || mode === 'cower' || mode === 'rise') base = 'Crouch_Idle_Loop';
   else if (mode === 'work' || mode === 'paint') {
     base = 'Interact';
     rate = 0.7;
@@ -642,10 +668,11 @@ export function poseCharR(c, a, dt) {
   }
   // the rungs of a fight, laid over whatever the legs are doing
   let act = null;
-  if (mode === 'windup' || mode === 'strike') act = 'Punch_Cross';
+  if (mode === 'windup' || mode === 'heavy' || mode === 'strike') act = a.kick ? 'Punch_Jab' : 'Punch_Cross'; // a kick keeps his hands up
   else if (GUARD[mode]) act = 'Punch_Jab';
+  else if (mode === 'hold' || mode === 'held') act = 'Punch_Jab';
   else if (mode === 'shove') act = 'Push_Loop';
-  else if (mode === 'stagger') act = hurt > 0.55 ? 'Hit_Head' : 'Hit_Chest';
+  else if (mode === 'stagger') act = a.reel && /head|neck/.test(a.reel.part) ? 'Hit_Head' : 'Hit_Chest'; // where the blow met him (5.2.2)
   if (act !== A.act) {
     if (act && act !== A.lastAct) A.actT = 0;
     A.act = act;
@@ -655,9 +682,10 @@ export function poseCharR(c, a, dt) {
   if (A.actW > 0.02 && A.lastAct) {
     const cl = D.clips[A.lastAct];
     let lp = false;
-    if (mode === 'windup') A.actT = Math.min(A.actT + dt * 0.7, D.peak * 0.5);
+    if (a.kick && (mode === 'windup' || mode === 'strike')) A.actT = 0;
+    else if (mode === 'windup' || mode === 'heavy') A.actT = Math.min(A.actT + dt * 0.7, D.peak * 0.5);
     else if (mode === 'strike') A.actT = Math.min(cl.dur * 0.8, Math.max(A.actT, D.peak * 0.5) + dt * 1.7);
-    else if (GUARD[mode]) A.actT = mode === 'block' ? 0.04 : 0;
+    else if (GUARD[mode] || mode === 'hold' || mode === 'held') A.actT = mode === 'block' ? 0.04 : 0;
     else if (mode === 'shove') {
       A.actT += dt * 1.5;
       lp = true;
@@ -679,6 +707,7 @@ export function poseCharR(c, a, dt) {
     twist(Q, BN.thighR, 'z', 0.085);
   } // townsfolk stand with their feet under them
   const st = c.stoop + hurt * 0.22 + (mode === 'stare' ? 0.07 : 0) + (mode === 'cower' ? 0.2 : 0);
+  fightBody(c, A, a, Q, P, mode, dt);
   if (mode !== 'down') {
     if (st) {
       twist(Q, BN.sp1, 'x', st * 0.55);
@@ -711,7 +740,7 @@ export function poseCharR(c, a, dt) {
       twist(Q, BN.larmR, 'x', -1.25 * g);
       twist(Q, BN.larmR, 'y', 0.95 * g);
     }
-    if (a.carry && !act) twist(Q, BN.larmR, 'x', -0.3);
+    if (a.carry && !act) twist(Q, a.carry === 'L' ? BN.larmL : BN.larmR, 'x', -0.3);
     if (mode === 'smoke') {
       const k = sstep(0.55, 0.75, Math.sin(c.t * 0.55 + c.seed * 6));
       twist(Q, BN.uarmR, 'x', -0.55 * k);
@@ -746,6 +775,168 @@ export function poseCharR(c, a, dt) {
   c.bones[BN.calfL].scale.setScalar(fold);
   c.bones[BN.calfR].scale.setScalar(fold);
   if (c.props.cig) c.props.cig.visible = mode === 'smoke';
+}
+// B4 (1.3.2, 5.2.2, 5.2.8, CS-31): what a fight puts on a body over its clips. A heavy blow draws the shoulder and hip
+// back before it comes, a low one drops the shoulders; a struck man goes the way the blow sent him, by the side it met; a
+// man less steady sways and his hands drop; an arm out of use hangs across him; a man on the ground is seen to breathe,
+// and covers his head until he goes still. Turns are about the figure's own axes: x tips forward, y turns to his left,
+// z tips him to his right.
+const ARM = { L: [8, 9, 10], R: [12, 13, 14] };
+const FALL_S = 0.9; // the whole of the fall's clip, his back on the ground about two thirds through it (data/tune.json fight.blow_to_ground_s 0.6, a lead)
+// CS-31: the mark on his face, painted into the near figure's own colours about where his eyes are: blood under a broken
+// nose, or a cut down the cheek. Light gore (canon): dark, small, and gone when it has mended.
+const BLOOD = [70, 9, 8];
+const MARKS = {
+  'a broken nose': { along: [[0, 0.004, 0.02], [0, -0.03, 0.03], [0.004, -0.062, 0.018]], r: 0.015 },
+  'a cut down his face': { along: [[0.038, 0.016, 0.004], [0.044, -0.03, 0], [0.04, -0.07, 0]], r: 0.011 },
+};
+function paintMark(c, mark) {
+  c.mark = mark;
+  const g = c.near.geometry,
+    col = g.getAttribute('color'),
+    pos = g.getAttribute('position');
+  if (!c.clean) c.clean = col.array.slice();
+  col.array.set(c.clean);
+  const m = MARKS[mark];
+  if (m) {
+    const e = PP[c.sex].eyes;
+    let ey = 0,
+      ez = 0;
+    for (let i = 0; i < e.n; i++) {
+      ey += e.pos[i * 3 + 1] / e.n;
+      ez += e.pos[i * 3 + 2] / e.n;
+    }
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i),
+        y = pos.getY(i) - ey,
+        z = pos.getZ(i) - ez;
+      if (Math.abs(x) > 0.08 || y < -0.11 || y > 0.05 || z < -0.03) continue;
+      let k = 0;
+      for (let q = 0; q + 1 < m.along.length; q++) {
+        const [ax, ay] = m.along[q],
+          [bx, by] = m.along[q + 1],
+          u = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), 0, 1);
+        k = Math.max(k, 1 - sstep(m.r * 0.55, m.r * 1.5, Math.hypot(x - ax - (bx - ax) * u, y - ay - (by - ay) * u)));
+      }
+      for (let n = 0; n < 3; n++) col.array[i * 4 + n] += (BLOOD[n] - col.array[i * 4 + n]) * k * 0.9;
+    }
+  }
+  col.needsUpdate = true;
+}
+function fightBody(c, A, a, Q, P, mode, dt) {
+  const b = a.body,
+    mark = (b && b.mark) || null;
+  if (mark !== (c.mark || null)) paintMark(c, mark);
+  const ease = (to, k, rate) => (A[k] = (A[k] || 0) + (to - (A[k] || 0)) * Math.min(1, dt * rate));
+  // the wind-up, and the line of the blow
+  const coil = ease(mode === 'heavy' ? 1 : 0, 'coil', mode === 'strike' ? 22 : 7),
+    drop = ease(a.low && (mode === 'windup' || mode === 'heavy' || mode === 'strike') ? 1 : 0, 'drop', 9);
+  if (coil > 0.01) {
+    twist(Q, BN.sp1, 'y', -0.32 * coil);
+    twist(Q, BN.sp3, 'y', -0.38 * coil);
+    twist(Q, BN.uarmR, 'y', -0.7 * coil);
+    twist(Q, BN.uarmR, 'z', 0.45 * coil);
+    twist(Q, BN.head, 'y', 0.5 * coil);
+    P[2] -= 0.03 * coil;
+  }
+  if (drop > 0.01) {
+    twist(Q, BN.sp1, 'x', 0.3 * drop);
+    twist(Q, BN.head, 'x', -0.2 * drop);
+    P[2] -= 0.07 * drop;
+    for (const s of ['L', 'R']) {
+      twist(Q, BN['thigh' + s], 'x', -0.3 * drop);
+      twist(Q, BN['calf' + s], 'x', 0.55 * drop);
+    }
+  }
+  // a kick: the knee comes up and the shin goes out
+  const kick = ease(a.kick && mode === 'strike' ? 1 : 0, 'kickT', 24),
+    knee = ease(a.kick && mode === 'windup' ? 1 : 0, 'kneeT', 10);
+  if (kick > 0.01 || knee > 0.01) {
+    twist(Q, BN.thighR, 'x', -0.5 * knee - 0.95 * kick);
+    twist(Q, BN.calfR, 'x', 1.0 * knee + 0.25 * kick);
+    twist(Q, BN.sp1, 'x', -0.12 * kick);
+  }
+  // the reel: quick away from the blow, slower back
+  if (mode === 'stagger' && a.reel) {
+    if (A.reel !== a.reel) {
+      A.reel = a.reel;
+      A.reelT = 0;
+    }
+    A.reelT += dt;
+    const g = sstep(0, 0.09, A.reelT) * (1 - sstep(0.3, a.reel.heavy ? 1.05 : 0.6, A.reelT)) * (a.reel.heavy ? 1 : 0.6),
+      s = a.reel.side === 'L' ? 1 : -1;
+    if (/head|neck/.test(a.reel.part)) {
+      twist(Q, BN.sp1, 'z', 0.2 * s * g);
+      twist(Q, BN.sp3, 'y', -0.4 * s * g);
+      twist(Q, BN.sp3, 'x', -0.16 * g);
+      twist(Q, BN.head, 'y', -0.6 * s * g);
+      twist(Q, BN.head, 'z', 0.3 * s * g);
+    } else if (a.reel.part === 'torso') {
+      twist(Q, BN.sp1, 'x', 0.42 * g);
+      twist(Q, BN.sp1, 'z', 0.14 * s * g);
+      twist(Q, BN.sp3, 'y', -0.22 * s * g);
+      P[2] -= 0.06 * g;
+    } else if (a.reel.part.startsWith('leg')) {
+      const L = a.reel.part.slice(-1);
+      twist(Q, BN['thigh' + L], 'x', -0.35 * g);
+      twist(Q, BN['calf' + L], 'x', 0.8 * g);
+      twist(Q, BN.sp1, 'z', (L === 'L' ? -0.2 : 0.2) * g);
+      P[2] -= 0.09 * g;
+    } else {
+      const L = a.reel.part.slice(-1);
+      twist(Q, BN['uarm' + L], 'x', 0.55 * g);
+      twist(Q, BN.sp3, 'y', (L === 'L' ? 0.3 : -0.3) * g);
+    }
+  } else A.reel = null;
+  // a man by the collar, and the one whose hand is on it (CS-08)
+  if (mode === 'hold')
+    for (const s of ['L', 'R']) {
+      twist(Q, BN['uarm' + s], 'x', -0.95);
+      twist(Q, BN['larm' + s], 'x', 0.6);
+    }
+  else if (mode === 'held') {
+    twist(Q, BN.sp1, 'x', -0.2);
+    twist(Q, BN.head, 'x', -0.12);
+    if (a.choked) {
+      // the choke from behind (CS-13): pulled back over Frank's arm, and he fights it
+      twist(Q, BN.sp1, 'x', -0.14);
+      twist(Q, BN.sp1, 'z', Math.sin(c.t * 6) * 0.07);
+      twist(Q, BN.sp3, 'y', Math.sin(c.t * 4.3) * 0.12);
+      P[2] -= 0.05;
+    }
+  }
+  if (b) {
+    if (mode !== 'down' && b.sway > 0.2) {
+      const w = Math.min(1, (b.sway - 0.2) / 1.6);
+      twist(Q, BN.sp1, 'z', Math.sin(c.t * 1.9) * 0.1 * w);
+      twist(Q, BN.sp1, 'x', Math.sin(c.t * 1.3 + 1) * 0.05 * w);
+      if (GUARD[mode])
+        for (const s of ['L', 'R']) twist(Q, BN['uarm' + s], 'x', 0.55 * w); // his hands drop
+    }
+    for (const s of ['L', 'R'])
+      if (b['arm' + s]) {
+        sample(PP[c.sex].clips.Idle_Loop, c.t, true, Q2, null);
+        mix(Q, Q2, 1, ARM[s]);
+        const m = s === 'R' ? 1 : -1;
+        twist(Q, BN['uarm' + s], 'y', 0.45 * m);
+        twist(Q, BN['larm' + s], 'x', -1.2);
+        twist(Q, BN['larm' + s], 'y', 0.9 * m);
+      }
+    if (mode !== 'down' && (b.torso === 'serious' || b.torso === 'critical')) twist(Q, BN.sp1, 'x', 0.3); // folded over his ribs
+  }
+  if (mode === 'down') {
+    const still = a.out || (b && (b.head === 'serious' || b.head === 'critical')),
+      up = ease(still ? 0 : 1, 'cover', 3);
+    twist(Q, BN.sp3, 'x', Math.sin(c.t * 1.7) * 0.035); // he breathes
+    if (up > 0.01) {
+      for (const s of ['L', 'R']) {
+        twist(Q, BN['uarm' + s], 'z', (s === 'L' ? -1 : 1) * 0.5 * up);
+        twist(Q, BN['larm' + s], 'z', (s === 'L' ? -1 : 1) * (1.2 + Math.sin(c.t * 3) * 0.08) * up);
+      }
+      twist(Q, BN.thighR, 'x', -0.5 * up);
+      twist(Q, BN.calfR, 'x', 0.9 * up);
+    }
+  }
 }
 // tests and the frame-time panel
 export function poseClip(c, name, t) {

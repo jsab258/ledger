@@ -1,6 +1,7 @@
 // Puts the simulation on screen: one figure per person, Tom's two coats, the cabs, ground markers, speech bubbles.
+import { bodyShows, cannotRun, handFor, F as FIGHT } from '../fight.js'; // B4: what the body rule left on a man, and what lies on the ground, for the drawing
 import { THREE, OLD } from './core.js';
-import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
+import { buildChar, poseChar, holdProp, lyingThing, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
 import { buildCab, cabSeat, carSeat, driverSeat, buildYardCar, carLamps } from './parkedcars.js';
 import { mapTown } from './maptown.js';
@@ -270,8 +271,9 @@ export function buildActors(scene) {
   }
 }
 function modeFor(P) {
-  if (P.down) return 'down';
+  if (P.down) return P.rising ? 'rise' : 'down';
   if (P.fight) return P.fight.mode || 'guard';
+  if (P.held) return 'held'; // from behind (CS-13): his hands are up at the arm round him
   if (P.react) return P.react;
   const st = P.state;
   if (P.moving) return 'stand';
@@ -281,6 +283,41 @@ function modeFor(P) {
   if (st === 'paint') return 'paint';
   if (st === 'work') return 'work';
   return 'stand';
+}
+// what a man holds, in the hand that can hold it (CS-31: the left, while his right arm is out of use)
+function inHand(c, P, thing) {
+  const side = (thing && P.body && handFor(P)) || 'R',
+    now = thing ? thing + side : null;
+  if (now === c.held) return;
+  holdProp(c, thing || null, side);
+  c.held = now;
+}
+// B4 (CS-08 "a disarmed weapon is a real object on the ground"; law 2): what was knocked or let fall out of a hand lies
+// where it fell, in Frank's own frame, until somebody takes it up
+const LYING = new Map(); // a dropped thing's record (src/fight.js F.dropped) and its mesh
+function dropped(t, blobs) {
+  for (const [d, m] of LYING)
+    if (!FIGHT.dropped.includes(d)) {
+      S.scene.remove(m);
+      m.geometry.dispose();
+      LYING.delete(d);
+    }
+  for (const d of FIGHT.dropped) {
+    let m = LYING.get(d);
+    if (!m) {
+      m = lyingThing(d.hand || d.carry);
+      LYING.set(d, m);
+      S.scene.add(m);
+    }
+    const at = d.space || 'street',
+      onMap = at === 'street' || roomExists(at),
+      y = !onMap ? groundY(d.x, d.z) : at === 'street' ? streetFootY(d.x, d.z) : 0,
+      z = onMap ? -d.z - OLD.z : d.z;
+    m.visible = at === t.space;
+    m.position.set(d.x, y, z);
+    m.rotation.y = d.x * 7 + d.z * 3; // as it fell: its own way round, the same on every load
+    if (m.visible) blobs.push([d.x, y, z, 0.45]);
+  }
 }
 const SEAT = { sit: 0.0, drive: -0.08 };
 export function syncActors(dt, camera) {
@@ -294,8 +331,12 @@ export function syncActors(dt, camera) {
     if (!c) continue;
     // A5: a person who stands in a room of the map's town (src/game/mapstand.js) is drawn in the map's frame,
     // as Frank is; everyone else stays in the prototype's town.
+    // B4 (B-252): the Fight ring's man stands on the map's ground beside Frank (main.js startFightScene places him
+    // in Frank's own frame), so he is drawn in the map's frame too, on the street's own ground as Frank is, his
+    // heading and look turned as the map's frame turns them (a bearing b is drawn as PI - b).
+    const ringMap = !!P.ring && P.space === 'street' && t.space === 'street';
     const roomMap = roomExists(P.space);
-    const zScene = roomMap ? -P.z - OLD.z : P.z;
+    const zScene = roomMap || ringMap ? -P.z - OLD.z : P.z;
     const vis =
       !P.gone &&
       !P.dead &&
@@ -305,9 +346,10 @@ export function syncActors(dt, camera) {
       !P.inCar;
     c.mesh.visible = vis;
     if (!vis) continue;
-    const y = roomMap ? 0 : groundY(P.x, P.z);
+    const y = roomMap ? 0 : ringMap ? streetFootY(P.x, P.z) : groundY(P.x, P.z);
     c.mesh.position.set(P.x, y, zScene);
-    c.mesh.rotation.y = roomMap ? Math.PI - P.ang : P.ang;
+    c.mesh.rotation.y = roomMap || ringMap ? Math.PI - P.ang : P.ang;
+    const turn = (b) => (ringMap && b != null ? Math.PI - b : b);
     const dist = hyp(P.x, zScene, cx, cz),
       near = dist < 60;
     c.lodFar = dist > LOD.far;
@@ -329,8 +371,8 @@ export function syncActors(dt, camera) {
         const k = clamp(Math.min(3.4 - P.backT, P.backT) / 0.45, 0, 1) * 0.75,
           dd = hyp(P.x - t.x, P.z - t.z, 0, 0) || 1;
         c.mesh.position.x += ((P.x - t.x) / dd) * k;
-        c.mesh.position.z += ((P.z - t.z) / dd) * k;
-        c.mesh.rotation.y = toTom;
+        c.mesh.position.z += ((ringMap ? t.z - P.z : P.z - t.z) / dd) * k;
+        c.mesh.rotation.y = ringMap ? turn(toTom) : toTom;
       }
       const halted = P.pauseT > 0 || P.backT > 0;
       poseChar(
@@ -339,19 +381,22 @@ export function syncActors(dt, camera) {
           v: P.moving && !halted ? P.v || 1.3 : 0,
           run: (P.hurry || 1) > 1.8,
           mode: modeFor(P),
-          ang: P.backT > 0 ? toTom : P.ang,
-          look,
+          ang: turn(P.backT > 0 ? toTom : P.ang),
+          look: turn(look),
           talk: !!P.chat || P.talking,
           hurt: P.hurt || 0,
-          limp: (P.hurt || 0) > 0.4 ? 0.7 : 0,
+          limp: P.body && cannotRun(P) ? 1 : (P.hurt || 0) > 0.4 ? 0.7 : 0,
+          // B4 (5.2.2, CS-31): the side a blow met him, his line as he winds up, and what each hurt part does
+          reel: P.fight && P.fight.reel,
+          low: !!(P.fight && P.fight.low),
+          body: P.body ? bodyShows(P) : null,
+          out: !!P.out,
+          choked: !!(FIGHT.hold && FIGHT.hold.P === P && FIGHT.hold.choke),
           snap: P.fight ? 22 : 13,
         },
         dt,
       );
-      if (P.weapon !== c.held) {
-        holdProp(c, P.weapon || null);
-        c.held = P.weapon;
-      }
+      inHand(c, P, P.weapon);
     }
     blobs.push([P.x, y, zScene, P.down ? 1.6 : 0.85]);
   }
@@ -445,18 +490,17 @@ export function syncActors(dt, camera) {
     a.run = t.run && t.v > 2.4;
     a.ang = t.ang;
     a.hurt = t.hurt;
-    a.limp = t.hurt > 0.4 ? clamp((t.hurt - 0.3) * 1.4, 0, 1) : 0;
-    a.carry = !!t.carry || (t.armed && !!t.weapon);
+    a.body = t.body ? bodyShows(t) : null;
+    a.limp = a.body && (a.body.legL || a.body.legR) ? 1 : t.hurt > 0.4 ? clamp((t.hurt - 0.3) * 1.4, 0, 1) : 0;
+    const held = t.carry || (t.armed ? t.weapon : null);
+    a.carry = held ? (t.body && handFor(t)) || 'R' : false;
     a.puff = t.puff || 0;
     if (t.sit) a.mode = 'sit';
     poseChar(tc, a, dt);
-    const held = t.carry || (t.armed ? t.weapon : null);
-    if (held !== tc.held) {
-      holdProp(tc, held);
-      tc.held = held;
-    }
+    inHand(tc, t, held);
     blobs.push([t.x, y, onMap ? -t.z - OLD.z : t.z, 0.9]);
   }
+  dropped(t, blobs);
   // the cabs
   const c = G.car,
     n = nightF();

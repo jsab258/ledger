@@ -1,14 +1,13 @@
 // Tom: keyboard, mouse and touch; walking, doors, the cab, the coat; the third-person camera.
 import { G, hour, drivenCar } from './state.js';
-import { clock as worldClock, STEP_SECONDS } from './game/time.js';
 import { hyp, clamp, angDiff, pick } from './util.js';
 import { blocked, ROOMS, roomPos, PROPS, BLD, WALLS, groundY, roomSightBlocked, bigThingAt, thinThingAt } from './map.js';
 import { inRect } from './util.js';
 import { nightF } from './seeing.js';
 
 import { BARKS } from './cast.js';
-import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show } from './ui.js';
-import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried, finishOpen } from './fight.js';
+import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show, promptText } from './ui.js';
+import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, takeUp, canHold, takeHold, behindMan, pinnedMan, overWall, cannotRun, facedMan, fightNum } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
 import { takeCarPrompts, yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
@@ -16,7 +15,7 @@ import { bootPrompts, bootAtBoot } from './boot.js'; // B3: GV-01, the cab's boo
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
 import { startTalk } from './talk.js';
-import { ACTS, keyIs, setDevice, CTL, FINISH_HELD_S, fillHTML, onDevice, row as ctlRow } from './controls.js';
+import { ACTS, keyIs, setDevice, CTL, fillHTML, onDevice, row as ctlRow } from './controls.js';
 import { setInside } from './render/effects.js';
 import { OLD } from './render/core.js';
 import { AT_ONCE } from './talk_lines.js';
@@ -60,7 +59,6 @@ const N_ABS_1EM3 = num('code.top.player.abs_1em3');
 const N_ABS_2P4 = num('code.top.player.abs_2p4');
 const N_ANG = num('code.top.player.ang');
 const N_ATAN = num('code.top.player.atan');
-const N_A_0P5 = num('code.top.player.a_0p5');
 const N_A_6 = num('code.top.player.a_6');
 const N_BUBBLE_ARG_2 = num('code.top.player.bubble_arg_2');
 const N_CAB_ARM_SWING_PER_SECOND = num('code.top.player.cab_arm_swing_per_second');
@@ -191,6 +189,7 @@ export const pad = { x: 0, y: 0, cx: 0, cy: 0, gas: 0, brake: 0, hb: false, run:
 const feel = { stride: 0, wx: 0, wz: 0, sp: 0, early: null, stuck: 0 };
 let mdown = 0,
   mbtn = -1,
+  mheight = null,
   lastP = 0,
   prompts = [],
   locked = false,
@@ -268,11 +267,12 @@ export function initPlayer(cv, cameraObj) {
   });
   cv.addEventListener('mousedown', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
-    mdown = worldClock().tick; // L5: how long the button is held is counted in the game's own steps
+    mdown = G.played; // L5: how long the button is held is counted in the game's own steps, in a lab too, where the town's clock stands
     mbtn = e.button;
-    if (F.on && F.rung >= LAD.strikeRung) {
-      if (e.button === 2) fightBlock(true);
-    } else if (F.on && e.button === 0) doAct('step it up'); // B3b: the strike's button steps a front-up on (verb book key.strike)
+    mheight = dirHeld(); // B4 (1.3.1, CS-02): the move held at the press gives the blow's height
+    // B4 (CS-01: no fight mode; verb:guard): the right mouse held is the guard, fight or none
+    if (e.button === 2) fightBlock(true);
+    else if (F.on && F.rung < LAD.strikeRung && e.button === 0) doAct('step it up'); // B3b: the strike's button steps a front-up on (verb book key.strike)
     if (!locked && cv.requestPointerLock && !G.settings.touch) {
       try {
         const p = cv.requestPointerLock();
@@ -284,18 +284,23 @@ export function initPlayer(cv, cameraObj) {
   });
   addEventListener('mouseup', (e) => {
     if (mbtn === 2) fightBlock(false);
-    if (mbtn === 0 && F.on && F.rung >= LAD.strikeRung && !ui.modal) {
-      const heldS = (worldClock().tick - mdown) * STEP_SECONDS;
-      // B3b (verb book key.fight_finish): held the finish's time on a man down, it finishes him
-      if (heldS >= FINISH_HELD_S && finishOpen()) fightInput('finish');
-      else fightInput(heldS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
+    // B4 (CS-01, verb:strike): a blow at any time on foot, fight or none; in a front-up the button steps it on instead
+    const fronting = F.on && F.rung < LAD.strikeRung,
+      onFoot = !ui.modal && G.story.phase === 'play' && !G.tom.inCar && !carMove;
+    if (mbtn === 0 && !fronting && onFoot) {
+      const heldS = G.played - mdown;
+      fightInput(heldS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light', mheight);
     }
-    if (mbtn === 1 && F.on && F.rung >= LAD.strikeRung && !ui.modal) fightInput('heavy'); // key.fight_heavy
+    if (mbtn === 1 && !fronting && onFoot) fightInput(mheight === 'back' ? 'kick' : 'heavy', mheight); // key.fight_heavy; S with it kicks (key.fight_kick)
     mbtn = -1;
   });
   addEventListener('mousemove', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
-    if (locked || mbtn >= 0) {
+    // B4 slice 2 (B-248; L5, 8.11.2): only a mouse that moved turns the camera and resets its idle time. With the pointer
+    // locked (a mousedown asks for it) the page also hears moves of no movement whenever it lays itself out, by the
+    // machine's clock: each set cam.idle to 0, so the fight camera's turn to the man (after 0.8 s idle) came at steps
+    // that depended on how often frames were drawn, and the same presses walked Frank a different way (B4-O1)
+    if ((locked || mbtn >= 0) && (e.movementX || e.movementY)) {
       cam.recentre = false;
       cam.yaw += e.movementX * N_MOVEMENT_X * G.settings.sens; // A4: map frame, yaw grows to the right
       cam.pitch = clamp(
@@ -325,6 +330,15 @@ export const unlock = () => {
 // One key, as the keyboard sends it. The test hook comes through here too, so it takes the same path.
 // B3b (6.6): which act a key reaches comes from the one control table (src/controls.js, built from the verb book),
 // by the context he is in; the pad's buttons reach the same acts through doAct (main.js padStep).
+// the direction held at a press (verb book: "F and a direction", "Space and a direction")
+const dirHeld = () => (keys.KeyA || keys.ArrowLeft ? 'left' : keys.KeyD || keys.ArrowRight ? 'right' : keys.KeyS || keys.ArrowDown ? 'back' : keys.KeyW || keys.ArrowUp ? 'forward' : null);
+// the same from either hand: the keys, or how the left stick is held (verb:strike, "the left stick at the press gives the
+// height"), for the height of a blow and for what is done with a man in his hands
+const PAD_HEIGHT = fightNum('fight.pad_height_from'),
+  PADS_BACK = fightNum('fight.pad_back_from'),
+  BACK_OFF_S = fightNum('fight.back_off_held_s');
+let backHeld = 0;
+const heldWay = () => dirHeld() || (pad.y < -PAD_HEIGHT ? 'back' : pad.x < -PAD_HEIGHT ? 'left' : pad.x > PAD_HEIGHT ? 'right' : pad.y > PAD_HEIGHT ? 'forward' : null);
 export const actContext = () => (G.tom.inCar ? 'car' : F.on ? (F.rung >= LAD.strikeRung ? 'fight' : 'fronting') : 'foot');
 const ctxOf = (a, c) => a.context === c || a.context === 'all' || (c === 'fight' && a.context === 'fight, a man down');
 export function actOfKey(code, c = actContext()) {
@@ -384,20 +398,28 @@ export function doAct(act) {
   if (act === 'get out') return carKey();
   if (act === 'take the fare') return useKey('Y');
   if (act === 'front up') {
+    // B4 (verb:grab, CS-08, CS-13): behind an unaware man within reach F takes hold; from the hold F and a direction
+    // chokes him and F alone lets go; anywhere else F fronts up
+    if (takeHold(heldWay())) return;
     // B-086: no fronting up in a map room (the act has no staging there; the talk is its act).
     const P = target();
-    if (P && !G.tom.inCar && !roomExists(G.tom.space) && !G.lab) frontUp(P);
+    if (P && !G.tom.inCar && !roomExists(G.tom.space) && (!G.lab || G.lab.fight) && !overWall(P)) frontUp(P); // B4: the Fight ring fronts up as the street does
     return;
   }
   if (act === 'coat on or off') return coat();
   if (act === 'step it up') return climb();
-  if (act === 'walk away') return backDown();
-  if (act === 'grab what is to hand') return fightGrab();
+  // key.fight_back_off and key.fight_height share S and the stick: before blows the press walks away; in blows it is a
+  // step back and a blow's height, and only held does it walk away (stepPlayer below); on a man held it is a direction
+  if (act === 'walk away') return F.hold || (F.on && F.rung >= LAD.strikeRung) ? undefined : backDown();
+  // verb:grab: a man within reach before a thing (CS-08); in a front-up only the man (CS-35's hand on his collar)
+  if (act === 'grab him') return void takeHold(heldWay());
+  if (act === 'grab what is to hand') return takeHold(heldWay()) || fightGrab();
   if (act === 'weapon out') return climb(); // at the striking rung, with a weapon carried, the step up draws it
-  if (act === 'strike') return fightInput('light');
-  if (act === 'heavy blow') return fightInput('heavy');
-  if (act === 'finish a man who is down') return fightInput('finish');
-  if (act === 'slip') return fightInput('dodge');
+  if (carMove && /^(strike|heavy blow|kick or heavy)$/.test(act)) return; // at a car's door: the trigger pressed early is to drive with, never a blow
+  if (act === 'strike') return fightInput('light', heldWay());
+  if (act === 'heavy blow') return fightInput('heavy', heldWay());
+  if (act === 'kick or heavy') return fightInput(heldWay() === 'back' ? 'kick' : 'heavy', heldWay()); // the button for a heavy without the hold
+  if (act === 'slip') return fightInput('dodge', heldWay());
   if (act === 'guard') return fightBlock(true);
 }
 function coat() {
@@ -638,23 +660,27 @@ export function buildPrompts() {
     gameCarPrompts(out);
     return out;
   }
-  if (F.on) return out;
-  for (const h of hotspots()) out.push(h);
+  // CS-08, verb:grab: a man pinned to a wall can be talked to, and that is all a fight offers on this key
+  const pinned = pinnedMan();
+  if (pinned) out.push(talkPrompt(pinned));
+  if (F.on || F.st === 'down' || F.st === 'rise') return out; // nor is anything offered to a man on the ground
+  if (F.hold) {
+    // his hands are full (CS-13): the key alone lets go, with a direction it chokes
+    out.push({ k: 'Q', t: promptText(F.hold.choke ? 'prompt_tpl.held_choking' : 'prompt_tpl.held') });
+    return out;
+  }
+  for (const h of hotspots()) if (!h.takes || canHold()) out.push(h); // CS-31: nothing is taken up with both arms gone
   // people
   const P = target();
-  if (P && hyp(P.x, P.z, t.x, t.z) < TOMS.talksWithinMetres) {
-    if (!out.some((o) => o.k === 'E'))
-      out.push({
-        k: 'E',
-        t: (P.anon ? 'Speak to ' : 'Talk to ') + tomName(P).replace(/^A /, 'a ').replace(/^The /, 'the '),
-        run: () => talkTo(P),
-        person: true,
-      });
+  // nobody is offered over a wall he cannot see past
+  if (P && hyp(P.x, P.z, t.x, t.z) < TOMS.talksWithinMetres && !overWall(P)) {
+    if (!out.some((o) => o.k === 'E')) out.push(talkPrompt(P));
     // B-086: the front-up act is staged in the prototype's rooms (the opponent's place in the fight, the
     // camera, the room's props); a map room draws its people from mapstand (B-083) and has no fight staging,
     // so the Q prompt is not offered there. The talk is the map room's act (6.7).
     // B3b: not in a lab, where the fight is not stepped and the walking lab's Reset is on the front-up's button
-    if (!P.keeper && !roomExists(t.space) && !G.lab) out.push({ k: 'Q', t: 'Front up' });
+    // B4 (CS-13, 1.3.2; B-260): behind a man who has not seen him the same key takes hold of him, and says so
+    if (!P.keeper && !roomExists(t.space) && (!G.lab || G.lab.fight)) out.push({ k: 'Q', t: behindMan() ? promptText('prompt_tpl.hold') : 'Front up' });
     // B3b: street manners (a nod, a word, a hard look) are offered in the pick beside a person (game/foot.js)
     if (!G.lab) out.push({ k: 'T', t: 'Street manners', run: () => gameKey('Manners') });
   }
@@ -675,17 +701,17 @@ export function buildPrompts() {
     }
     if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
     // B3 (1.2.10; GV-01): the driving yard's parked cars and the cab's boot come first on the use key (takecar.js, boot.js)
-    const yp = [...takeCarPrompts(), ...bootPrompts()];
+    const yp = [...takeCarPrompts(), ...bootPrompts()].filter((h) => !h.takes || canHold());
     if (yp.length) out.unshift(...yp);
     for (const p of PROPS)
-      if (p.hand && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && t.weapon !== p.hand) {
+      if (canHold() && (!p.space || p.space === t.space) && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && (p.carry ? !t.carry : p.hand && t.weapon !== p.hand)) {
+        // CS-31: and a thing he carried and let fall is taken up again
         out.push({
           k: 'G',
-          t: 'Pick up a ' + p.hand,
+          t: p.carry ? 'Pick up the ' + (CARRY_WORDS[p.carry] || p.carry) : 'Pick up a ' + p.hand,
           run: () => {
-            t.weapon = p.hand;
-            fightCarried(p); // round 4: so it can break, and a broken one stays broken
-            sub('A ' + p.hand + ', to hand if it comes to that.', '', 'over', N_SUB_ARG_3_3);
+            takeUp(p); // round 4: so it can break, and a broken one stays broken
+            if (p.hand) sub('A ' + p.hand + ', to hand if it comes to that.', '', 'over', N_SUB_ARG_3_3);
           },
         });
         break;
@@ -847,6 +873,13 @@ function pickRefresh(list) {
   pickS.cur = i >= 0 ? i : Math.min(pickS.cur, now.length - 1);
   drawPick();
 }
+const CARRY_WORDS = { bag: 'holdall' }; // what he calls a thing he carries, where it is not its own name
+const talkPrompt = (P) => ({
+  k: 'E',
+  t: (P.anon ? 'Speak to ' : 'Talk to ') + tomName(P).replace(/^A /, 'a ').replace(/^The /, 'the '),
+  run: () => talkTo(P),
+  person: true,
+});
 // What the E prompt does beside a person: the written scene that is waiting with them, or else a talk.
 export function talkTo(P) {
   if (P.anon) {
@@ -858,14 +891,15 @@ export function talkTo(P) {
     P.mind.look = STORY.looksAfterBarkingRealSeconds;
     return;
   }
-  if (P.fight || P.down) return;
+  const pinned = P === pinnedMan(); // CS-08: in a fight only the man pinned to a wall can be talked to
+  if ((P.fight && !pinned) || P.down) return;
   P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
   unlock();
   const b = beatFor(P);
   // A5: the written story scenes are staged in the prototype's rooms (dialogue boxes, its camera, its props);
   // in a room of the map's town the use key opens the free talk. The tour and the other first-hour scenes wait
   // for the step that stages them in the map's frame (open item in build/HANDOFF.json).
-  if (b && !roomExists(G.tom.space)) b();
+  if (b && !pinned && !roomExists(G.tom.space)) b();
   else startTalk(P);
 }
 // the test hook's press of an old prompt letter (hook.js press): the prompt of that letter, if one is on offer
@@ -1014,7 +1048,7 @@ export function stepPlayer(dt) {
     stepCar(dt, { x: 0, y: 0 });
     my += pad.y;
     const l = Math.hypot(mx, my),
-      pressing = l > N_L,
+      pressing = l > N_L && !F.hold && F.st !== 'down' && F.st !== 'rise', // B4 (CS-08): his feet stay while he holds a man, or is on the ground
       fighting = F.on && F.rung >= LAD.strikeRung,
       padMag = Math.hypot(pad.x, pad.y),
       lightTouch = !keys.KeyZ && padMag > 0 && padMag < PADS.lightTouchBelow,
@@ -1022,6 +1056,13 @@ export function stepPlayer(dt) {
       // full walk at the rim, with no step down on the way (a quarter push walks him slowly; it used to leave him standing)
       padOnly = padMag > 0 && !kx && !keys.KeyW && !keys.KeyS && !keys.ArrowUp && !keys.ArrowDown && !touch.x && !touch.y,
       padWalkMps = SLOW_WALK_MPS + (WALK_MPS - SLOW_WALK_MPS) * clamp((padMag - PADS.lightTouchBelow) / (1 - PADS.lightTouchBelow), 0, 1);
+    // B4 (key.fight_back_off): held back that long in blows, with no blow of his own, he walks away from it
+    if (fighting && !F.hold && F.st === 'idle' && (keys.KeyS || keys.ArrowDown || pad.y < -PADS_BACK)) {
+      if ((backHeld += dt) >= BACK_OFF_S) {
+        backHeld = 0;
+        backDown();
+      }
+    } else backHeld = 0;
     let sp = 0,
       wx = feel.wx,
       wz = feel.wz;
@@ -1035,9 +1076,10 @@ export function stepPlayer(dt) {
       wx = fx * my + rx * mx;
       wz = fz * my + rz * mx;
       const run =
-        (keys.ShiftLeft || keys.ShiftRight || touch.run || pad.run || pad.gas > PADS.runsAboveTrigger) &&
+        (keys.ShiftLeft || keys.ShiftRight || touch.run || pad.run) &&
         !fighting &&
         t.hurt < TOMS.cannotRunAboveHurt &&
+        !cannotRun(t) && // CS-31: a leg out of use does not run
         !t.carry;
       sp =
         (fighting
@@ -1162,8 +1204,7 @@ export function stepPlayer(dt) {
   lastP -= dt;
   if (lastP <= 0) {
     lastP = N_LAST_P;
-    prompts = buildPrompts();
-    if (F.on) prompts = [];
+    prompts = buildPrompts(); // in a fight only what it offers there: the talk with a man pinned to a wall (CS-08)
     setPrompts(prompts);
     pickRefresh(prompts);
   }
@@ -1190,6 +1231,7 @@ export function snapCam() {
   cam.cuts = (cam.cuts || 0) + 1; // PC2-2: a deliberate cut (a door to another room, a reset), counted for the tester
 }
 const FEELT = RULES.game.feel; // the camera and turn faults measured on 20 Nov, mended (game/tune/feel.js)
+const VIEW = { swing: fightNum('fight.view_swing_radians'), within: fightNum('fight.view_within_m'), eases: fightNum('fight.view_eases_per_s'), between: fightNum('fight.view_looks_between_share'), closeIn: fightNum('fight.close_in_m'), closeInEases: fightNum('fight.close_in_eases_per_s') };
 export function stepCamera(dt) {
   const t = G.tom,
     room = t.space !== 'street' ? ROOMS[t.space] : null,
@@ -1224,7 +1266,19 @@ export function stepCamera(dt) {
       clamp(angDiff(cam.yaw, t.ang), -N_DT_0P7 * dt, N_DT_0P7 * dt) * (Math.abs(angDiff(cam.yaw, t.ang)) > N_ABS_2P4 ? 0 : 1);
   if (F.on && F.T && !room && cam.idle > N_IDLE_0P8) {
     const a = Math.atan2(F.T.x - t.x, F.T.z - t.z);
-    cam.yaw += clamp(angDiff(cam.yaw, a + N_A_0P5), -N_DT_1P2 * dt, N_DT_1P2 * dt);
+    cam.yaw += clamp(angDiff(cam.yaw, a), -N_DT_1P2 * dt, N_DT_1P2 * dt); // the keys walk him straight at the man
+  }
+  // B4 (1.3.2; B-260): a man who is to be read stands beside Frank in the picture, never behind his back: the view alone
+  // comes round the two of them and looks between them; the yaw the keys walk by is left as it is
+  {
+    const M = !room && !mapRoom && !t.inCar ? facedMan() : null,
+      dx = M ? M.x - t.x : 0,
+      dz = M ? M.z - t.z : 0,
+      reads = !!M && Math.hypot(dx, dz) < VIEW.within && Math.abs(angDiff(cam.yaw, Math.atan2(dx, dz))) < 1,
+      e = cam.snap ? 1 : 1 - Math.exp(-dt * VIEW.eases);
+    cam.swing = (cam.swing || 0) + ((reads ? VIEW.swing : 0) - (cam.swing || 0)) * e;
+    cam.lookX = (cam.lookX || 0) + ((reads ? dx * VIEW.between : 0) - (cam.lookX || 0)) * e;
+    cam.lookZ = (cam.lookZ || 0) + ((reads ? dz * VIEW.between : 0) - (cam.lookZ || 0)) * e;
   }
   if (room) {
     cam.yaw = Math.PI + clamp(angDiff(Math.PI, cam.yaw), -N_CLAMP_ARG_1_0P7, N_CLAMP_ARG_2_0P7);
@@ -1241,7 +1295,9 @@ export function stepCamera(dt) {
   // the one-shot: the cab's camera sits in its band (5 to 6.5 m back, 1.6 to 2.0 m up) and the fight's in its own (3.5 to 5.0 m)
   const cabPitch = Math.asin(clamp((FEELT.cabCameraUpMetres - FEELT.cabCameraTargetHeightMetres) / FEELT.cabCameraBackMetres, 0, 1));
   const fightCam = F.on && F.rung >= LAD.strikeRung && !room && !mapRoom;
-  const dist = t.inCar ? FEELT.cabCameraBackMetres / Math.cos(cabPitch) : room || mapRoom ? Math.max(cam.dist, N_MAX_ARG_1_5P2) : fightCam ? Math.min(cam.dist, FEELT.fightCameraMetres) : cam.dist,
+  // B4 (1.3.1): on a contact the camera comes in a little for about 0.8 s, on foot outdoors
+  cam.near = (cam.near || 0) + ((F.closeIn > 0 && !t.inCar && !room && !mapRoom ? VIEW.closeIn : 0) - (cam.near || 0)) * (1 - Math.exp(-dt * VIEW.closeInEases));
+  const dist = t.inCar ? FEELT.cabCameraBackMetres / Math.cos(cabPitch) : room || mapRoom ? Math.max(cam.dist, N_MAX_ARG_1_5P2) : (fightCam ? Math.min(cam.dist, FEELT.fightCameraMetres) : cam.dist) - cam.near,
     pitch = t.inCar ? cabPitch : cam.pitch;
   // the view at the wheel: 60 to 65 degrees across at rest, widening to 64 to 70 at 30 mph; on foot the street lens
   {
@@ -1275,8 +1331,8 @@ export function stepCamera(dt) {
       a = Math.abs(a) <= TOMS.roomCameraYawStepRadians ? 0 : a - Math.sign(a) * TOMS.roomCameraYawStepRadians;
     cam.yaw = Math.PI + a;
   }
-  const fx = Math.sin(cam.yaw),
-    fz = Math.cos(cam.yaw),
+  const fx = Math.sin(cam.yaw + cam.swing),
+    fz = Math.cos(cam.yaw + cam.swing),
     cp = Math.cos(pitch),
     spn = Math.sin(pitch);
   let d = dist;
@@ -1392,6 +1448,8 @@ export function stepCamera(dt) {
       [px, pz, py] = clearUp;
     }
   }
+  ax += cam.lookX;
+  az += cam.lookZ;
   const k = cam.snap ? 1 : 1 - Math.exp(-dt * N_EXP_ARG_0);
   cam.snap = false;
   cam.px += (px - cam.px) * k;

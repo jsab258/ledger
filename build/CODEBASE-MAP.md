@@ -1,10 +1,10 @@
 # Codebase map
 
-Made by tools/lane/build/codebase_map.py from the source (197 files). Regenerated at each green step; never edited by hand.
+Made by tools/lane/build/codebase_map.py from the source (199 files). Regenerated at each green step; never edited by hand.
 
 Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.js, G.x.book by src/game/book.js, G.x.carry by src/game/carry.js, G.x.cars by src/game/cars.js, G.x.count by src/game/count.js, G.x.crew by src/game/crew.js, G.x.crime by src/game/crime.js, G.x.dial by src/game/dial.js, G.x.econ by src/game/econ.js, G.x.endings by src/game/endings.js, G.x.fares by src/game/fares.js, G.x.feel by src/game/feel.js, G.x.fightx by src/game/fightx.js, G.x.firm by src/game/firm.js, G.x.foot by src/game/foot.js, G.x.hour1 by src/game/hour1.js, G.x.jobsx by src/game/jobsx.js, G.x.law by src/game/law.js, G.x.ledgerx by src/game/ledgerx.js, G.x.life by src/game/life.js, G.x.outfit by src/game/outfit.js, G.x.rise by src/game/rise.js, G.x.rivals by src/game/rivals.js, G.x.shops by src/game/shops.js, G.x.town by src/game/town.js, G.x.traces by src/game/traces.js, G.x.walks by src/game/walks.js, G.x.way by src/game/way.js
 
-- src/ (47 files, folded): exports 546
+- src/ (49 files, folded): exports 577
 - src/game/ (43 files, folded): systems acts, back, book, carry, cars, count, crew, crime, dial, econ, endings, fares, feel, fightx, firm, foot, hour1, jobsx, law, ledgerx, life, outfit, rise, rivals, shops, town, traces, walks, way
 - src/game/cast/acts.js: exports CAST_ADD
 - src/game/cast/cars.js: exports CAST_ADD
@@ -91,7 +91,7 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/qr/util.js: exports MPH, PI, angDiff, approach, clamp, clamp01, damp, fbm, hash2, hyp, lerp, rng, sign, smoothstep, sq, table, vnoise
 - src/qr/vehicle.js: exports BODY, SUB, Vehicle, worldGround
 - src/qr/world.js: exports FEET, SURF, baseY, drawnGroundAt, drawnWallDepth, env, feetPlane, feetPlaneAt, groundY, hillSlope, ledgeHits, puddleAt, setDrawnGround, setDrawnWalls, setGroundReach, surfaceType, weatherNow
-- src/render/actors.js: exports buildChar, holdProp, poseChar, realiseChar
+- src/render/actors.js: exports buildChar, holdProp, lyingThing, poseChar, realiseChar
 - src/render/bloom.js: exports BloomChain
 - src/render/cars.js: exports buildCar, carLights, setCarEnv
 - src/render/contact.js: exports ContactShadow
@@ -107,7 +107,7 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/render/maptown.js: exports buildMapTown, mapTown
 - src/render/motion.js: exports DepthNote, MotionBlur
 - src/render/parkedcars.js: exports buildCab, buildYardCar, cabSeat, carLamps, carSeat, driverSeat, parkCars
-- src/render/rig.js: exports buildCharR, holdPropR, loadPeople, peopleInfo, peopleReady, poseCharR, poseClip, realiseChar
+- src/render/rig.js: exports buildCharR, holdPropR, loadPeople, lyingThing, peopleInfo, peopleReady, poseCharR, poseClip, realiseChar
 - src/render/rooms.js: exports buildRooms, rooms
 - src/render/sync.js: exports LOD, S, buildActors, charOf, setMarker, syncActors, toScreen
 - src/render/tailor.js: exports BN, SLOT, ball, box, clip, cluster, extras, headwear, inflate, measure, merge, mk, normals, paint, smooth, strip, subdivide, tailor, topKinds, weld

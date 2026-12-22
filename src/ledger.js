@@ -1,4 +1,5 @@
 // LEDGER. The Ledger's records: only what Tom himself believes, from what he saw and heard.
+import { knownBy } from './body.js'; // B4 (CS-31): the mark on his face
 import { G, day } from './state.js';
 import { RULES } from './rules.js';
 import { ROOMS } from './map.js';
@@ -271,7 +272,7 @@ const upperFirst = (x) => x.replace(/^./, (c) => c.toUpperCase());
 const shownAs = (id) => {
   const P = G.people[id];
   if (!P) return id === 'anon' ? 'a passer-by' : 'somebody';
-  return knownNames()[id] ? P.def.name : P.def.desc || 'somebody';
+  return knownNames()[id] ? P.def.name : (P.def.desc || 'somebody') + knownBy(P);
 };
 const firstName = (id) => (knownNames()[id] && G.people[id] ? G.people[id].def.name.split(' ')[0] : null);
 

@@ -2,9 +2,10 @@
 // the player's own, each written whole to a key of its own and only then named in the index; TP-06.5: a save over
 // its size budget, data/tune.json tech.save_chars_max_week7, is a fault said out loud).
 // Saving the week. To the viewer's Claude account when the page can (so it follows them between devices), and to this browser as well.
-import { G, VERSION, setPaused, TALLY } from './state.js';
+import { G, setPaused, TALLY } from './state.js';
 import { convertSave, CONVERTS_FROM } from './save_convert.js';
 import { packPeople, unsavable } from './people_save.js';
+import { letGoOldFight } from './fight_save.js';
 import { hasClock, clockState, seedNow } from './game/time.js';
 import { contentVersions } from './game/spine.js';
 import { districtStates } from './game/mapwalk.js';
@@ -35,8 +36,10 @@ const KEYS = [
   'measures', // the Ledger screen test's measures (a save from before them has none)
   'x', // the whole game's state (game/core.js); a save from before the one-shot has none and gets a fresh one
 ];
-const LS = 'ledger.save.v' + VERSION,
-  LS_OLDER = CONVERTS_FROM.sort((a, b) => b - a).map((v) => 'ledger.save.v' + v), // an older save in this browser is found and brought forward
+// The browser's store keeps the name it was given at version 5: a save's own version is inside it, so when a version
+// goes up the newest week, the autosaves and the player's slots stay where they are and are brought forward when read.
+const LS = 'ledger.save.v5',
+  LS_OLDER = CONVERTS_FROM.sort((a, b) => b - a).map((v) => 'ledger.save.v' + v).filter((k) => k !== LS), // the store of a version before it
   CH = 150000;
 const S = { db: null, uid: null, ready: false, busy: false, queued: null, last: 0 };
 let CONTENT = null; // A6: the data files' versions, the same for the page's life (read once, then kept)
@@ -104,16 +107,18 @@ export function serialize() {
   o.traffic = G.hooks.trafficState ? G.hooks.trafficState() : null; // the moving cars and their timers (drive.js)
   o.view = G.hooks.viewState ? G.hooks.viewState() : null; // where the camera looks and how his feet carry him (player.js handsState)
   o.timers = G.hooks.timersState ? G.hooks.timersState() : null; // the story's and the shell's own counters (scenes.js, main.js)
+  o.fight = G.hooks.fightState ? G.hooks.fightState() : null; // B4: the fight, on or not (fight.js fightState); an optional field, B-256
   o.tally = TALLY.days; // the gossip table's counts by day (state.js tally)
   o.at = Date.now();
   return JSON.stringify(o);
 }
 // Answers false when the save cannot be read, else what the load still has to put back once the people
-// are made again: { people, clock, traffic, view, timers } (each null in a save converted from version 4;
-// view and timers also null in a version 5 save made before they were held).
+// are made again: { people, clock, traffic, view, timers, fight } (each null in a save converted from version 4;
+// view, timers and fight also null in a version 5 save made before they were held).
 export function restore(json) {
   const o = convertSave(JSON.parse(json));
   if (!o) return false;
+  letGoOldFight(o); // B4: a save from before the fight was held in it lets go the people it left in one
   for (const k of KEYS) if (o[k] !== undefined) G[k] = o[k];
   TALLY.days = Array.isArray(o.tally) ? o.tally : []; // the gossip table's counts; a save from before they were held starts them again
   if (o.x === undefined) G.x = null; // a save from before the whole game: its systems start fresh (gameLoaded)
@@ -121,13 +126,12 @@ export function restore(json) {
   G.ev = {};
   for (const E of G.events) G.ev[E.id] = E;
   G.tom.inCar = false;
-  G.tom.armed = false;
   setPaused(false, 'a saved week was loaded');
   G.fast = 1;
   G.watch = [];
-  return { people: o.people || null, clock: o.clock || null, traffic: o.traffic || null, view: o.view || null, timers: o.timers || null };
+  return { people: o.people || null, clock: o.clock || null, traffic: o.traffic || null, view: o.view || null, timers: o.timers || null, fight: o.fight || null };
 }
-// The newest week this browser holds that can be read. ledger.save.v5 is written at every save, so it is the
+// The newest week this browser holds that can be read. ledger.save.v5 (the store's name) is written at every save, so it is the
 // newest; when it is missing or cannot be read (AX-07: never losing the only save) the newest readable autosave
 // or slot stands in, and after those a save of an older version, which is brought forward.
 function local() {

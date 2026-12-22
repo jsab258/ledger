@@ -14,5 +14,12 @@
  "test/drivers/lab-driving/chase.mjs",
  "test/drivers/lab-driving/farestop.mjs",
  "test/drivers/lab-driving/quayedge.mjs",
- "test/drivers/lab-driving/drive-lib.mjs"
+ "test/drivers/lab-driving/drive-lib.mjs",
+ "test/drivers/lab-fight/armed.mjs",
+ "test/drivers/lab-fight/behind.mjs",
+ "test/drivers/lab-fight/between.mjs",
+ "test/drivers/lab-fight/ladder.mjs",
+ "test/drivers/lab-fight/lib.mjs",
+ "test/drivers/lab-fight/one.mjs",
+ "test/drivers/lab-fight/wall.mjs"
 ]
