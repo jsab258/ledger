@@ -7294,7 +7294,8 @@
     "source": "/root/.claude/projects/-home-user-ledger/273f924b-9205-5561-83b6-be14e15bb021.jsonl"
    },
    "session_ms": "not reported",
-   "note": "Finished C2b's check from in_hand (the step's branch had not moved; stage-1-build had moved in build/, the lane tools and data/tune.json's layout only, read as the same content, and the merge builds the same a2ad821a60a9): A1 O2 and A6 O2 pass on both seeds. The numbers, determinism, dead-rules, data, cover, order and hand-off checks run again on the merged tree, clean. C2b green. Pictures: none judged in this session. No replay was there to take. Model: Claude Opus 5.6."
+   "note": "Finished C2b's check from in_hand (the step's branch had not moved; stage-1-build had moved in build/, the lane tools and data/tune.json's layout only, read as the same content, and the merge builds the same a2ad821a60a9): A1 O2 and A6 O2 pass on both seeds. The numbers, determinism, dead-rules, data, cover, order and hand-off checks run again on the merged tree, clean. C2b green. Pictures: none judged in this session. No replay was there to take. Model: Claude Opus 5.6.",
+   "tracker": "updated: document u-202612222311 (65 steps, 17 done)"
   }
  ],
  "reviews": [
