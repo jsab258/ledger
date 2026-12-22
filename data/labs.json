@@ -35,7 +35,8 @@
    "turns_by_rad": 0.25,
    "turns_most_rad": 2.0,
    "below_share": 0.35,
-   "src": "B4f Finish 3: a small thing met square on is walked round by the shorter way, looked for this far along its edge to each hand (at_most_m: once round a bench, half of its 1.6 m and his own body's width), where a wall, the water or a broad thing stops him as before; turns_by_rad and turns_most_rad how finely and how far off his heading a stride of it may turn (a man backs off a corner a little, never turns about); below_share the part of his step under which he counts as stopped; builder's first values"
+   "turning_share": 0.4,
+   "src": "B4f Finish 3: a small thing met square on is walked round by the shorter way, looked for this far along its edge to each hand (at_most_m: once round a bench, half of its 1.6 m and his own body's width), where a wall, the water or a broad thing stops him as before; turns_by_rad and turns_most_rad how finely and how far off his heading a stride of it may turn (a man backs off a corner a little, never turns about); below_share the part of his step under which he counts as stopped; turning_share how much of his turning rate his body uses while a thing holds him up, so it does not flick to and fro; builder's first values"
   }
  },
  "reset": {

@@ -457,7 +457,10 @@ function clearSpot(x, z, rad = TOMS.bodyRadiusMetres) {
   if (mapBlocked(x, z, rad, inYard()) || overEdge(x, z) || drawnWallDepth(x, z, rad) > 0 || drawnThingDepth(x, z, rad) > 0 || boxDepth(x, z, rad) > 0) return false;
   return true;
 }
-const clearOfCars = (x, z, but) => [G.car, ...yardCars()].every((o) => o === but || carGap(o, x, z) >= TOMS.bodyRadiusMetres);
+// the cars that stand where he walks: the Driving yard's cab and its parked cars (1.2.10). The story's car two is drawn in the
+// old prototype's own frame, never on this street, and stopped him at open ground with nothing there, as Kevin's cab did
+const carsHere = () => (inYard() ? [G.car, ...yardCars()] : []);
+const clearOfCars = (x, z, but) => carsHere().every((o) => o === but || carGap(o, x, z) >= TOMS.bodyRadiusMetres);
 // B3 (1.2.10): into a parked car of the yard by the same movement (takecar.js); done seats him
 export function enterCar(c, done) {
   carMove = Object.assign({ kind: 'in', steps: 0, car: c, done }, beginIn(c, LAB.drive_yard.getin.enter_steps));
@@ -1028,16 +1031,10 @@ function solidFor(x, z) {
       if (dn > 0 && dn > depth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
     }
     // a step is stopped by a car only when it takes him deeper in, as before
-    const c = G.car,
-      carDeeper = (o) => {
-        const dn = carGap(o, x, z);
-        return dn < TOMS.bodyRadiusMetres && dn < carGap(o, t.x, t.z);
-      };
-    if (carDeeper(c)) return true;
-    // B3 (1.2.10): the Driving yard's parked cars stand as solid as the cab
-    for (const o of yardCars()) if (carDeeper(o)) return true;
-    // B4f: Kevin's cab of the old prototype's town is drawn in that town's own frame, never on this street, and stopped
-    // him here on open ground where nothing stands (the players of 21 Dec: "held to half speed, with nothing there")
+    for (const o of carsHere()) {
+      const dn = carGap(o, x, z);
+      if (dn < TOMS.bodyRadiusMetres && dn < carGap(o, t.x, t.z)) return true;
+    }
   }
   return false;
 }
@@ -1054,13 +1051,16 @@ const thingStops = (x, z) => {
   return thingWithin(x, z, r) || drawnThingDepth(x, z, r) > 0 || boxDepth(x, z, r) > 0 || !clearOfCars(x, z);
 };
 function wayRound(wx, wz, side, step) {
-  const { at_most_m: most, every_m: every, turns_by_rad: by, turns_most_rad: last } = ROUND;
-  let { x, z } = G.tom,
-    first = null;
+  const { at_most_m: most, every_m: every, turns_by_rad: by, turns_most_rad: last, clear_ahead_m: ahead } = ROUND,
+    t = G.tom;
+  let { x, z } = t,
+    first = null,
+    faces = null; // where the way leads him over its next stretch: what his body turns to
   for (let gone = 0; gone <= most; gone += every) {
     let open = !!first;
-    for (let d = every; open && d <= ROUND.clear_ahead_m; d += every) open = !solidFor(x + wx * d, z + wz * d);
-    if (open) return { gone, first };
+    for (let d = every; open && d <= ahead; d += every) open = !solidFor(x + wx * d, z + wz * d);
+    if (open) return { gone, first, faces: faces || [x + wx * (ahead - gone) - t.x, z + wz * (ahead - gone) - t.z] };
+    if (!faces && gone >= ahead) faces = [x - t.x, z - t.z];
     let went = false;
     for (let a = first ? 0 : by; a <= last && !went; a += by) {
       const sn = Math.sin(a) * side, cs = Math.cos(a), dx = wx * cs + wz * sn, dz = wz * cs - wx * sn;
@@ -1074,16 +1074,18 @@ function wayRound(wx, wz, side, step) {
   }
   return null;
 }
-function stepRound(wx, wz, step, dt) {
-  const t = G.tom;
-  if (!thingStops(t.x + wx * step, t.z + wz * step)) return;
-  const right = wayRound(wx, wz, 1, step), left = wayRound(wx, wz, -1, step), way = right && (!left || right.gone <= left.gone) ? right : left;
-  if (!way) return;
-  const [dx, dz] = way.first, turn = 2 * TOMS.turnsRadiansPerSecond * dt;
-  t.x += dx * step;
-  t.z += dz * step;
-  t.ang += clamp(angDiff(t.ang, Math.atan2(dx, dz)), -turn, turn);
-  feel.round = true; // the view stays where he was going (stepCamera), so his course holds past the thing
+function stepRound(wx, wz, step, turn, moved) {
+  const t = G.tom,
+    right = moved ? null : wayRound(wx, wz, 1, step),
+    left = moved ? null : wayRound(wx, wz, -1, step),
+    way = right && (!left || right.gone <= left.gone) ? right : left;
+  if (way) {
+    t.x += way.first[0] * step;
+    t.z += way.first[1] * step;
+    feel.round = true; // the view stays where he was going (stepCamera), so his course holds past the thing
+  }
+  const to = way ? way.faces : [wx, wz];
+  t.ang += clamp(angDiff(t.ang, Math.atan2(to[0], to[1])), -turn, turn);
 }
 // Could he stand here? (the same test his own steps use; the story player plans its walks by it)
 export const standable = (x, z) => !solidFor(x, z);
@@ -1193,6 +1195,7 @@ export function stepPlayer(dt) {
     let sp = 0,
       wx = feel.wx,
       wz = feel.wz;
+    const ang0 = t.ang;
     if (pressing && !(F.on && F.rung < LAD.strikeRung && F.rung > 0 && false)) {
       mx /= l;
       my /= l;
@@ -1263,8 +1266,13 @@ export function stepPlayer(dt) {
         nz = t.z + wz * go * dt;
       if (!solidFor(nx, t.z)) t.x = nx;
       if (!solidFor(t.x, nz)) t.z = nz;
-      // B4f (Finish 3): stopped by a small thing (a crate, a bin, a lamp post), he walks round it by its nearer side
-      if (pressing && !fighting && t.space === 'street' && hyp(t.x, t.z, x0, z0) < go * dt * ROUND.below_share) stepRound(wx, wz, go * dt, dt);
+      // B4f (Finish 3): held up by a thing (a crate, a bin, a lamp post), he walks round it, his body turning gently to the
+      // way he goes in place of this step's turn to his heading (or it flicks to and fro where he slides along its edge)
+      const moved = hyp(t.x, t.z, x0, z0);
+      if (pressing && !fighting && t.space === 'street' && moved < go * dt - N_ABS_1EM3 * dt && thingStops(x0 + wx * go * dt, z0 + wz * go * dt)) {
+        t.ang = ang0;
+        stepRound(wx, wz, go * dt, TOMS.turnsRadiansPerSecond * ROUND.turning_share * dt, moved >= go * dt * ROUND.below_share);
+      }
       // round 6 (ER-CORE-01): never stuck. Pushing a way for a second without moving, while standing inside
       // something solid, puts him on the nearest clear ground.
       if (pressing && hyp(t.x, t.z, x0, z0) < TOMS.stuckIfSlowerThanMetresPerSecond * dt) {
