@@ -96,4 +96,4 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   lane-2026-11 production/lane/playtest at 2019fb568, with the fresh player (play.py), the chair and the film at true
   speed (player.mjs, film.mjs, lib/probe.js, lib/session.mjs). Its README says how each is run. Tests: node
   harness/playtest/truespeed.test.mjs DIST SRC; python3 harness/playtest/play.py --selftest; node --test
-  harness/playtest/lib/hisplay.test.mjs. B3f's and B3b's oracles keep their own frozen copy (test/oracles/B3f/pt).
+  harness/playtest/lib/hisplay.test.mjs. footslip.mjs measures a planted foot. The proof of 22 Dec (proof/) was not passed. B3f's and B3b's oracles keep their own frozen copy (test/oracles/B3f/pt).

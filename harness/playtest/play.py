@@ -8,7 +8,9 @@
 A fresh Claude session plays the lab through player.mjs (the chair), by DualSense, seeing film of its own play at true
 speed, and writes what it thought of it. It is told what the game wants to be and how to press; never a fault, a check
 or a history of the lab. Before it plays it must list what a player could try there, and it cannot finish while
-anything on its list is untried and it still has time, money and play left (point 3). OUT/REPORT.md is its report,
+anything on its list is unsettled and it still has time, money and play left (point 3). A thing is settled when the
+player says it took place and what it saw, or has failed at it in two different stretches: on 22 Dec 2026 two players
+ticked off a box neither had touched, because naming a thing was enough. OUT/REPORT.md is its report,
 OUT/coverage.json its list with what was tried when, OUT/session.json the spending and why it ended.
 
 The key is read from LEDGER_CLAUDE_KEY inside this process only; never printed, logged or written, and taken out of the
@@ -31,7 +33,7 @@ The game is LEDGER: a third-person crime game set in a small British port town i
 
 You play by calling play, a few seconds at a time, and you see film of what your hands did: numbered pictures in order, each with its time. The pictures are the game at true speed. Ask for more pictures a second when you want to see how something moves. You get no sound and no rumble, so say nothing of them. The answer also gives the words on screen and the speed and turning your eyes would take from the motion.
 
-Before you play, call plan: list everything a curious player would try here, from what you can see and from what games like this let you do. Add to it as you find more. Then play as you would at home: use everything, go everywhere, be careless, change your mind. Look hard at how everything looks and moves while you do it, not only at whether it works. When you try something on your list, name it in that play call. You cannot finish while something on your list is untried and you still have play left; when something turns out to be impossible, try it anyway and then say so in the report.
+Before you play, call plan: list everything a curious player would try here, from what you can see and from what games like this let you do. Add to it as you find more. Then play as you would at home: use everything, go everywhere, be careless, change your mind. Look hard at how everything looks and moves while you do it, not only at whether it works. When you have tried something on your list, call settle: say whether it really took place, and what you saw. Pressing towards a thing and missing it is not trying it; go again another way. You cannot finish while something on your list is unsettled and you still have play left.
 
 When you are done call finish with your report: first how it was, honestly, and whether you would go on playing; then everything that bothered you, worst first, each with what you saw, the times and picture numbers, how sure you are, and what a good game does there; then what was good. Leave out nothing you noticed, however small. Report only what you saw in the pictures or the figures."""
 
@@ -49,8 +51,10 @@ TOOLS = [
      "input_schema": {"type": "object", "properties": {"things": {"type": "array", "items": {"type": "string"}}}, "required": ["things"]}},
     {"name": "play", "description": "Play one stretch, 12 seconds at most over all its parts. Buttons: cross, circle, square, triangle, L1, R1, L3, R3, options, create, up, down, left, right. A stick or button not named in a part is let go.",
      "input_schema": {"type": "object", "properties": {
-         "parts": {"type": "array", "items": PART}, "tries": {"type": "array", "items": {"type": "integer"}, "description": "the numbers of the things on your list this stretch tries"}},
-         "required": ["parts", "tries"]}},
+         "parts": {"type": "array", "items": PART}}, "required": ["parts"]}},
+    {"name": "settle", "description": "Say what came of things on your list, after the stretch that tried them. happened: false if it did not take place; it then stays open until a second, different go.",
+     "input_schema": {"type": "object", "properties": {"things": {"type": "array", "items": {"type": "object", "properties": {
+         "n": {"type": "integer"}, "happened": {"type": "boolean"}, "saw": {"type": "string", "description": "what you saw, with the time"}}, "required": ["n", "happened", "saw"]}}}, "required": ["things"]}},
     {"name": "finish", "description": "Give your report and stop playing.",
      "input_schema": {"type": "object", "properties": {"report": {"type": "string"}}, "required": ["report"]}}]
 
@@ -152,7 +156,7 @@ def film(r):
 def run(a, asker=ask, chair=None):
     os.makedirs(a.out, exist_ok=True)
     t0, spent, calls, things, tried, played = time.time(), 0.0, 0, [], {}, 0.0
-    report, ended, turns = None, None, 0
+    report, ended, turns, stretch, goes = None, None, 0, 0, {}
     c = chair or Chair(a)
     try:
         first = film(c.play([{"s": 0.5}]))
@@ -185,7 +189,7 @@ def run(a, asker=ask, chair=None):
                 i, out = u.get("input") or {}, None
                 if u["name"] == "plan":
                     things += [str(t) for t in i.get("things", [])]
-                    out = [text("Your list:\n" + "\n".join("%d. %s%s" % (n + 1, t, " (tried)" if n + 1 in tried else "") for n, t in enumerate(things)))]
+                    out = [text("Your list:\n" + "\n".join("%d. %s%s" % (n + 1, t, " (settled)" if n + 1 in tried else "") for n, t in enumerate(things)))]
                 elif u["name"] == "play":
                     if not things:
                         out = [text("Call plan first: list what a player could try here.")]
@@ -194,30 +198,45 @@ def run(a, asker=ask, chair=None):
                     else:
                         res = c.play(i.get("parts", []))
                         if not res.get("error"):
-                            played = res["playedSeconds"]
-                            for n in i.get("tries", []):
-                                if 0 < n <= len(things):
-                                    tried.setdefault(n, res["stretch"])
+                            played, stretch = res["playedSeconds"], res["stretch"]
                         rest = [n + 1 for n in range(len(things)) if n + 1 not in tried]
-                        out = film(res) + [text("About %d seconds of play left. Not tried yet: %s." % (max(0, left()), ", ".join(map(str, rest)) or "nothing"))]
+                        out = film(res) + [text("About %d seconds of play left. Not settled yet: %s." % (max(0, left()), ", ".join(map(str, rest)) or "nothing"))]
+                elif u["name"] == "settle":
+                    said = []
+                    for t in i.get("things", []):
+                        n = t.get("n")
+                        if not isinstance(n, int) or not 0 < n <= len(things) or not str(t.get("saw", "")).strip():
+                            said.append("%s: no such thing, or nothing said of what you saw." % n); continue
+                        if stretch == 0:
+                            said.append("%d: you have not played yet." % n); continue
+                        g = goes.setdefault(n, [])
+                        if stretch not in [q["stretch"] for q in g]:
+                            g.append({"stretch": stretch, "happened": bool(t.get("happened")), "saw": str(t["saw"])[:400]})
+                        elif t.get("happened"):
+                            g[-1] = {"stretch": stretch, "happened": True, "saw": str(t["saw"])[:400]}
+                        if g[-1]["happened"] or len(g) >= 2:
+                            tried.setdefault(n, stretch); said.append("%d: settled." % n)
+                        else:
+                            said.append("%d: still open; have another go, another way." % n)
+                    out = [text("\n".join(said) or "Nothing was said.")]
                 elif u["name"] == "finish":
                     rest = [n + 1 for n in range(len(things)) if n + 1 not in tried]
                     if rest and not ended and left() > 5:
-                        out = [text("Not yet: %d seconds of play are left and these are untried: %s." % (left(), "; ".join("%d. %s" % (n, things[n - 1]) for n in rest)))]
+                        out = [text("Not yet: %d seconds of play are left and these are not settled: %s." % (left(), "; ".join("%d. %s" % (n, things[n - 1]) for n in rest)))]
                     elif not str(i.get("report", "")).strip():
                         out = [text("The report was empty.")]
                     else:
                         report, out = i["report"], [text("Thank you.")]
                 answers.append({"type": "tool_result", "tool_use_id": u["id"], "content": out or [text("There is no such call.")]})
             messages.append({"role": "user", "content": answers})
-            print("%s: turn %d, %.0f s played, $%.2f, %d of %d tried" % (a.name, turns, played, spent, len(tried), len(things)), flush=True)
+            print("%s: turn %d, %.0f s played, $%.2f, %d of %d settled" % (a.name, turns, played, spent, len(tried), len(things)), flush=True)
     finally:
         if hasattr(c, "stop"):
             c.stop()
         rest = [t for n, t in enumerate(things) if n + 1 not in tried]
-        json.dump([{"n": n + 1, "thing": t, "triedInStretch": tried.get(n + 1)} for n, t in enumerate(things)], open(os.path.join(a.out, "coverage.json"), "w"), indent=1)
+        json.dump([{"n": n + 1, "thing": t, "settledInStretch": tried.get(n + 1), "goes": goes.get(n + 1, [])} for n, t in enumerate(things)], open(os.path.join(a.out, "coverage.json"), "w"), indent=1)
         json.dump({"player": a.name, "model": MODEL, "calls": calls, "dollarsAtMost": round(spent, 2), "playedSeconds": played, "minutes": round((time.time() - t0) / 60, 1),
-                   "ended": "by the player" if report and not ended else (ended[0] if ended else "failed") + " ran out" if ended else "failed", "untried": rest}, open(os.path.join(a.out, "session.json"), "w"), indent=1)
+                   "ended": "by the player" if report and not ended else (ended[0] if ended else "failed") + " ran out" if ended else "failed", "unsettled": rest}, open(os.path.join(a.out, "session.json"), "w"), indent=1)
         open(os.path.join(a.out, "REPORT.md"), "w").write(report or "NO REPORT: this player stopped before it could write one. Nothing here is a pass.\n")
     return 0 if report else 2
 
@@ -248,14 +267,17 @@ def selftest():
             setattr(a, x, v)
         rc = run(a, asker, Fake())
         return rc, json.load(open(a.out + "/session.json")), json.load(open(a.out + "/coverage.json")), open(a.out + "/REPORT.md").read()
-    P, F = ("play", {"parts": [{"s": 4}], "tries": [1]}), ("finish", {"report": "It was poor."})
+    P, F = ("play", {"parts": [{"s": 4}]}), ("finish", {"report": "It was poor."})
+    S = lambda n, ok: ("settle", {"things": [{"n": n, "happened": ok, "saw": "something"}]})
     said = lambda m: json.dumps(m[-1]["content"])
-    ask1, seen = script(P, ("plan", {"things": ["drive", "walk"]}), P, F, ("play", {"parts": [{"s": 4}], "tries": [2]}), F)
+    ask1, seen = script(P, ("plan", {"things": ["drive", "walk"]}), S(1, True), P, S(1, True), S(2, False), S(2, False), F, P, S(2, False), F)
     rc, s, cov, rep = go(ask1)
     check("no play before the list", "Call plan first" in said(seen[1][0]))
-    check("finishing with something untried is refused, and it is named", "2. walk" in said(seen[4][0]))
-    check("once all is tried the report is kept", rc == 0 and rep == "It was poor." and s["untried"] == [] and s["ended"] == "by the player")
-    check("the list says which stretch tried what", [c["triedInStretch"] for c in cov] == [2, 3])
+    check("nothing is settled before any play", "not played yet" in said(seen[3][0]))
+    check("a thing that did not happen stays open, said twice of one stretch or not", "still open" in said(seen[6][0]) and "still open" in said(seen[7][0]))
+    check("finishing with something open is refused, and it is named", "2. walk" in said(seen[8][0]))
+    check("a second go in another stretch settles it, and the report is kept", rc == 0 and rep == "It was poor." and s["unsettled"] == [] and s["ended"] == "by the player")
+    check("the list keeps what was seen on each go", [len(c["goes"]) for c in cov] == [1, 2] and cov[1]["goes"][1]["happened"] is False)
     ask2, seen = script(("plan", {"things": ["drive", "fly"]}), P)
     rc, s, cov, rep = go(ask2)
     check("play that runs out asks for the report, then stops with no pass", rc == 2 and "NO REPORT" in rep and s["ended"] == "the play ran out" and "Play is over" in (seen[-1][1] or ""))

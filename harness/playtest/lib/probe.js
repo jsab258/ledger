@@ -40,12 +40,12 @@
   };
   window.__pt = PT;
   // drawn frames, counted at the GPU's door: every draw call of WebGL (a world frame makes hundreds)
-  PT.gl = 0;
+  PT.gl = PT.glAsked = 0; // drawn, and asked for (the film skips some)
   for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
     if (!C) continue;
     for (const m of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) {
       const f = C.prototype[m]; if (typeof f !== 'function') continue;
-      C.prototype[m] = function () { if (PT.glSkip) return; PT.gl++; return f.apply(this, arguments); };
+      C.prototype[m] = function () { PT.glAsked++; if (PT.glSkip) return; PT.gl++; return f.apply(this, arguments); };
     }
     // a frame that is not drawn must not wipe what the last drawn one left either: with the draws skipped and the clears
     // run, every target the next picture reads back (the eye's measure first) held nothing
@@ -620,13 +620,18 @@
     window.LEDGER_NORENDER = false;
     window.requestAnimationFrame = (cb) => { PT.film.q.push(cb); return ++PT.film.id; };
     performance.now = () => PT.film.v - 1e5; // far enough back that the stepped clock's rest between drawn frames never holds a frame
-    return new Promise((ok) => rafOrig(() => rafOrig(() => ok(PT.film.q.length))));
+    // the last real frames may take seconds on a slow renderer: the tool's clock starts past them, or the game, whose last
+    // frame is then in this clock's future, rests through the first film frames
+    return new Promise((ok) => rafOrig(() => rafOrig(() => { PT.film.v = real() + 2000; PT.settle(); ok(PT.film.q.length); })));
   };
   // One frame of the game. On the stepped clock the game rests for up to 0.8 s of its frame clock after a drawn frame
   // (tech.stepped_clock_draw_gap_ms, idle_draw_ms), and moves its people by the frame clock, 0.05 s at most a frame. So
   // the clock takes a hair's step (the rest frame, which draws and moves nothing), then a leap past the rest, which the
   // game's own cap makes 0.05 s: three logic steps, the length of the frame every caller ticks by.
   PT.turn = (ms) => { const F = PT.film; F.v += ms; const q = F.q; F.q = []; for (const cb of q) cb(F.v); return q.length; };
+  // Every film frame starts from a game that drew in its last one (so the hair's step rests and the leap draws). At the
+  // start of a film it may have drawn long ago or a moment ago: frames are run undrawn until one has drawn.
+  PT.settle = () => { PT.glSkip = true; try { for (let i = 0; i < 4; i++) { const a = PT.glAsked; PT.turn(1000); if (PT.glAsked - a > 20) return; } } finally { PT.glSkip = false; } };
   PT.pump = (draw) => {
     PT.glSkip = true; let g = 0;
     try { PT.turn(0.01); PT.glSkip = !draw; g = PT.gl; PT.turn(1000); } finally { PT.glSkip = false; }
@@ -635,6 +640,8 @@
   };
 
   // ---------- the readout a judge sees beside a picture ----------
+  // the drawn ground under a place on the map: its height, or null where nothing is drawn to stand on (the edge of the world)
+  PT.groundUnder = (x, y, below) => { const g = groundAtWorld(x, wz(y), below == null ? Infinity : below); return g ? +g.y.toFixed(3) : null; };
   PT.readout = () => {
     const lg = L(), G = lg && lg.G; if (!G) return {};
     const t = G.tom, c = G.car, s = PT.screen();
