@@ -1609,10 +1609,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
+   "status": "red",
+   "attempts": 2,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 59.7,
    "need": 6,
    "builder": "fable",
@@ -1636,6 +1636,20 @@
     "at": "2026-12-22T17:44+01:00",
     "status": "ready to verify",
     "checkpoint": "26f31f096"
+   },
+   "last_failure": {
+    "attempt": 1,
+    "at": "2026-12-22T18:33+01:00",
+    "by": "hb-20261222-1745-verify",
+    "check": "6 the audits (B-270 and B-274 overturned)",
+    "commit": "e42e3480c",
+    "what": "build 29f21cb3bebb: the guards clean, the lints clean; the old unnamed rain, river and hum loops play over the new named beds, one-shots struck 57 and 180 times in 10 s of play, the office clock a held tone, twelve mixes one sound, the tea stall at 11:00, a sound's name cleared from the harness's read, and nobody says the date. Failure note and picture on stage-1-wip/C2b. The second route was not run and S01's walk had no verdict"
+   },
+   "oracles_amended": {
+    "at": "2026-12-22T18:33+01:00",
+    "by": "hb-20261222-1745-verify",
+    "commit": "cf746ea20",
+    "what": "O1: wrong in three places and blind to those faults; fails attempt 1's build and passes a mended scratch copy, both seeds"
    }
   },
   {
@@ -7178,6 +7192,33 @@
    "session_ms": "not reported",
    "note": "attempt 1, slice 1 of C2b on Flash. Ready-made start and preflight ok. The builder exited 0 after 60 minutes and 173 turns, HANDOFF.json valid, status ready to verify. By its report on build 29f21cb3bebb all eight oracles pass on seed 1990 in one run; on 20261207 O1 to O7 pass in one run, O8 there had its browser closed by a 10-minute limit and passed alone. This session ran no oracle itself. For the verifier: the S01 walk was NOT shown to pass (its probe was cut off at step 6185 on the quay, no game fault seen); nothing in live talk picks the date lines yet, O7 only calls dateLine; SND-34's voice pool is not built; the builder says Mickey's wall clock is a steady whine and the tea stall a sustained clink, not struck. Read-only and commit guards clean over the pushed commits. First role of its session. Model: Claude Opus 5.6; builder DeepSeek V4.1 Flash.",
    "tracker": "updated: document u-202612221745 (65 steps, 16 done)"
+  },
+  {
+   "run": "hb-20261222-1745-verify",
+   "role": "verify",
+   "step": "C2b",
+   "start": "2026-12-22T17:45+01:00",
+   "end": "2026-12-22T18:33+01:00",
+   "minutes": 48,
+   "status": "red",
+   "result": "attempt 1 failed at check 6 (B-270, B-274)",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 139,
+     "cache_read": 16970682,
+     "cache_write": 328435,
+     "output": 81359
+    },
+    "total": 17380615,
+    "messages": 75,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/adda0fb9-86d5-538a-9f19-eb292f87554b.jsonl"
+   },
+   "session_tokens_note": "the whole session's own tokens over its two roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "C2b attempt 1 failed on what the running game sounds like, not on its first oracles: this session stopped its own oracle runs once the audit had failed, so check 2 was not completed; checks 3 and 4 were not reached but for A4 O2 (S01's walk) on seed 1990, which met its runner's 20-minute limit beside other browsers, no verdict. O1 was partly at fault (it had pushed the builder to hold the clock's tick) and is amended, proved both ways on both seeds; those runs were two browsers at a time. Not fresh to C2b: this session's first role wrote the slice brief, ran the builder and read its hand-off. For the advisor: a clock jump by the test hook makes one tick answer 'Cannot read properties of undefined (reading id)', on the build before C2b as well; not looked into. O7 cannot yet hear the date said in talk; check 6 reads it. Pictures: none judged. Second role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -8179,7 +8220,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "nothing in hand; C2b slice 1 ready to verify on stage-1-wip/C2b at 26f31f096"
+  "note": "nothing in hand; C2b red for attempt 2, its failure note on stage-1-wip/C2b"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
