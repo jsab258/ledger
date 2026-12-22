@@ -1215,7 +1215,14 @@
     "at": "2026-12-21T22:30:00+01:00",
     "by": "advisor",
     "why": "his play of the Driving yard on 21 Dec 22:04 (ten faults in five minutes) and his pick A of 22:16: after the fight core, the sprint, the box and walking through things are fixed before any new lab; the faults two judges saw in the trial of 21 Dec go with them. The car itself is rebuilt by his driving run on his PC and comes in as its own step"
-   }
+   },
+   "amended": [
+    {
+     "at": "2026-12-22T09:21:52+01:00",
+     "by": "advisor",
+     "why": "his pick A of 22 Dec 07:37 (3A: the fight's controls on screen like every other, with the setting that turns them off) is point 6; the two fresh players' faults on foot are point 7, those in the car go to the car's own step; sliding feet and walking on the spot leave point 4 until measured, because the film that showed them ran legs at a sixth of their speed. The decision line waits until B4 is green: build/DECISIONS.md is 63 bytes under its 500 KB cap on B4's branch, and the advisor moves its old lines out then"
+    }
+   ]
   },
   {
    "id": "B5",
@@ -1226,7 +1233,7 @@
     1.4
    ],
    "mark": "first, scout, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
@@ -1240,7 +1247,10 @@
      "by": "advisor",
      "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
     }
-   ]
+   ],
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "B6",
@@ -1251,7 +1261,7 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "set aside",
    "attempts": 1,
    "slices": 0,
    "slices_left": 4,
@@ -1273,7 +1283,10 @@
      "by": "advisor",
      "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
     }
-   ]
+   ],
+   "status_before_hold": "red",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "B7",
@@ -1284,13 +1297,16 @@
     0.8
    ],
    "mark": "first, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 6,
-   "builder": "opus, second trial, fable rescue"
+   "builder": "opus, second trial, fable rescue",
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "B8",
@@ -1301,7 +1317,7 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
@@ -1315,7 +1331,10 @@
      "by": "advisor",
      "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
     }
-   ]
+   ],
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "B8b",
@@ -1326,7 +1345,7 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
@@ -1340,7 +1359,10 @@
      "by": "advisor",
      "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
     }
-   ]
+   ],
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "B8c",
@@ -1351,7 +1373,7 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
@@ -1365,7 +1387,10 @@
      "by": "advisor",
      "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
     }
-   ]
+   ],
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "B9",
@@ -1376,7 +1401,7 @@
     0.8
    ],
    "mark": "volume, Fable or Opus",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
@@ -1390,7 +1415,10 @@
      "by": "advisor",
      "why": "his pick A of 17 Dec 14:26: Opus builds the remaining labs first (Flash passed 0 of 6 tries on B1 to B3, after the fairness fixes); the existing 'opus, trial' mark keeps every attempt on Opus and leaves Flash out (B7 already keeps its own trial mark). Flash keeps first tries on plain logic steps (it passed A4 and A5 first time) and the lane's side work."
     }
-   ]
+   ],
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "C1",
@@ -1401,13 +1429,16 @@
     1.4
    ],
    "mark": "first, scout, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 11,
-   "builder": "fable"
+   "builder": "fable",
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "C1b",
@@ -1418,13 +1449,16 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "fable",
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "C2",
@@ -1435,13 +1469,16 @@
     1.1
    ],
    "mark": "volume, Fable or Opus",
-   "status": "todo",
+   "status": "set aside",
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 3,
-   "builder": "opus, fable rescue"
+   "builder": "opus, fable rescue",
+   "status_before_hold": "todo",
+   "held_for": "his look at the driving and movement runs",
+   "held_why": "his pick A of 22 Dec 07:37 (the advisor's question of 07:38's summary, 2A): no new lab after the fight core and B4f until he has seen the driving run and the movement run on his PC, so that nothing is built on movement that is then replaced; C1, C1b and C2 rest on how people walk, sit and stand and wait with the labs (the advisor's reading). The build goes on meanwhile with the steps that do not: C2b the Hook's sound, C2c the radio station, C3 the act menu. The advisor lifts the hold when he has seen both"
   },
   {
    "id": "C2b",
@@ -7422,6 +7459,10 @@
     "clean": "H (1,801 steps, minute 936 to 996) and N (6,241 steps, to 1144) pass on build 57f40ab2b0b3, both seeds, with P, S and R; 40 offline cases",
     "harness_minutes": 9
    }
+  },
+  {
+   "piece": "the player (PLAYER-1): fresh sessions that play a built lab by pad and say what is wrong, filmed at true speed, because his five minutes on 21 Dec found ten faults a checklist had passed. The brief, the two first players' reports and the scoring: git show origin/lane-2026-11:production/lane/advisor/jobs/PLAYER-1/BRIEF.md (and REPORT-A.md, REPORT-B.md, SCORING.md, true-speed-attempt.patch beside it); the tool: production/lane/playtest/ on origin/lane-2026-11 (player.mjs, film.mjs, lib/hisplay.mjs). Its points 1 to 5, true speed first. At most two sessions' roles: what is not solved then is named here as missing, and B4f opens. B4f is the first step whose film it judges; the rule of point 6 is the advisor's to write once it has one proven run",
+   "before": "B4f"
   }
  ],
  "lab_notes": {},
