@@ -1,0 +1,17 @@
+The owner has seen it: "Better than anything we've had so far but not convincing." So go on, six more hours of work from now (print the clock now and the hours at the end of every turn, not counting waits at a usage limit). Nobody will answer questions; you decide. Save this text as BRIEF-2.md, read it again after every summary, keep NOTES.md current.
+
+THIS TIME IN THE GAME. He judged two people on a grey floor in flat light. Copy C:\Users\Jafar\driving into your folder (NOTES.md and assets\frank\README.md first; you may now read all of it, the clips in assets\anims too; change nothing there). Put Frank and Joan into that copy in their new clothes, with the game's own clips, light and street, and the moving cloth beside the page as now. Do this first, within two hours, and look before you mend anything: some faults will go, others will show.
+
+JUDGE WHERE HE LOOKS: the walking camera three metres behind Frank, a pass at one and a half metres, sun and shade, a run, getting in and out, at the wheel.
+
+A NEW TEST. The photograph has done its work: no game on the market would pass for one. Now a fresh helper every hour sees unlabelled films and stills of ours, of today's clothes and of people in Kingdom Come: Deliverance II, Red Dead Redemption 2 and GTA VI, at the same distance and in similar light (download gameplay, delete it at the end), and answers only: put them in order from the most expensive game to the cheapest; what gives the last two away? Done is when ours no longer comes last but one.
+
+MEND in the order the helpers give. My own eye, and your report, say: the jacket is so dark that none of its shape can be seen, so give it light and wear until the folds read; creases sharp at elbow, knee and button; collars of two layers with a rolled fold; weight in the open fronts; hands that push the coat aside; and the man himself: shoulders, neck and the way the arms hang decide as much as the cloth.
+
+COST. A picture of the street already takes about 9 ms on this card, and 16.7 is the end. Frank and Joan together may add 1.5. Say what one more dressed person costs.
+
+Another session changes how people move tonight (frank.js, loco.js, actor.js, grips.js, style.js, people/), another the car, and all of it is joined tomorrow. So touch only the people's models, their cloth and its files, keep the 83 joints, and list every file you change or add. The PC is shared: heavy work at lowest priority on at most half the cores, one game window at a time, frame rates in your last hour.
+
+After four hours, if the helpers still put ours last but one, stop polishing and find out why: is it cloth, body, light or movement? Prove it by changing one at a time.
+
+At the end: PLAY.bat with one button for old and new clothes, a one minute film in the street, six pictures from the street, and REPORT.md, one page in plain words: does it hold in the game, what still gives it away, what it would take.

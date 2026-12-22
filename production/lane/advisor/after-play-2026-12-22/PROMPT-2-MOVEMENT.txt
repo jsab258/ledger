@@ -1,0 +1,23 @@
+/goal Make the people in our driving game move like people in the best game on the market. The goal is met only when eight hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit), every row of TARGETS.md is met or says why not, and PLAY.bat starts the result. Nobody will answer questions; you decide.
+
+First save this text word for word as BRIEF.md and read it again after every summary; keep NOTES.md current so you can resume.
+
+THE GAME is C:\Users\Jafar\driving. Copy it here before anything else (NOTES.md and docs\ARCH.md first); change nothing there. The owner loves it; the man in it is the weak spot. He played tonight on a real DualSense: "running animation glitchy", "animations bad (entering car, steering etc)", "when I want to move backwards he turns around and walks forward". Examples, not the list. Keep what he praised: people leaping clear, the look back in reverse, sliding over from the passenger door.
+
+WHY OUR CHECKS MISSED IT. Fourteen AI players and fifty tests passed this man. None had a thumb. The jump test (tools\chars\pops.mjs) allows 25 degrees between pictures, and frank.js holds leg joints back at 24.6 just before drawing, so it can hardly fail. L3 held while the thumb pushes the stick may let go for moments and flick the sprint on and off (not proved). First see what he saw: noisy thumb, 60 pictures a second, from behind and the side. Find the causes before you build.
+
+WHAT WE ALREADY KNOW: five months of tries, results and traps, in https://raw.githubusercontent.com/jsab258/ledger/lane-2026-11/production/lane/advisor/what-we-have/A-people.md. Read all of it. In short: famous clips slide up to 50 cm at starts and turns, so measure feet before adopting any; motion matching never worked for us, but never ran on clips we can use here; Kimodo 1.2 and MotionBricks are untried; good legs under a stiff back, arms and head is today's fault. If you go back to one of these, say what is different.
+
+TARGETS.md, fixed before you build. Rows F and G of the old one hold GTA VI's numbers. Measure what is missing, two hours at most, a second helper blind: start, stop, turns, the run (trunk, arms, head, stride), hands and elbows through a bend, getting in and out moment by moment.
+
+BUILD, in this order: run and sprint; walk, start, stop, turn; stick back = he steps backwards, facing forward, and with L3 turns and runs; both car doors; driving, hands passing over in tight turns, body into the bend; the box; standing; shaken after a hard crash. Then give the passers-by all of it. Think from first principles: how does a real body do this, and what can this PC do in a browser that nobody has tried? The method is yours.
+
+JUDGE film, never stills. Every hour a fresh helper sees three unlabelled films of the same moment, GTA VI, the old game and yours, and answers only: which is the expensive game, which of the others is better, what gives them away? Another plays five minutes by pad. Fix the worst first. When number and film disagree, the film is right. What cannot be made good, cut.
+
+Two other sessions change the car and the clothes tonight; tomorrow all is joined. Touch only people's files, keep the 83 joints, list every changed file. Heavy work at lowest priority on half the cores, two game windows at most.
+
+You may also read: C:\Users\Jafar\ledger-mixamo\MixamoHarvester\animations; F:\LedgerTools: blender52, tool-dev\motionsmith, tool-dev\runs\kimodo-amd-2026-11-30, game-inputs\cmu-2026-11-17-cm. Nothing else.
+
+I allow, in your folder: npm and pip packages, yt-dlp, ffmpeg; gameplay to measure (delete it after); movement, models and code whose licence allows a sold game (CREDITS.md); training small models; your own Blender and Chrome. Nothing paid, no accounts, no system installs, nothing of GTA VI's story.
+
+At the end: PLAY.bat, TARGETS.md with our numbers, a one minute film old beside new, CREDITS.md, NOTES.md and what still gives him away.

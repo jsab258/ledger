@@ -1,0 +1,19 @@
+The owner has played your game on his DualSense. His words: "really night and day compared to what we had so far. easily the best piece of work we've ever produced." He loves the look, the detail, damage and debris, people leaping clear, Frank looking back in reverse, skid marks, smoke, lamps, mirrors, getting in from the wrong side, the three views. Keep every one of those as it is.
+
+Four faults in the car are left. About two hours, then stop. Save this text as BRIEF-2.md first and keep NOTES.md current.
+
+BEFORE ANYTHING: keep a copy of the game he played (tools/freeze.mjs, name it played-22-dec) and never change or delete it. Then let the game write down his pad from now on (stick, triggers, buttons, 120 times a second, the last twenty minutes, into a file beside PLAY.bat, on this PC only). Fourteen players and fifty tests missed these faults because none of them had a thumb. From now on tests replay his.
+
+1. THE FRONT WHEELS POINT THE WRONG WAY. In car.js a positive steer is to the right; carview.js draw() turns the wheel by +steer about Y, and with left at +X that points it left. Row A12 said "met" because the test compared numbers, not the picture. Check it by eye from in front and from above, both ways, forwards and in reverse, with a bent wheel, in the mirrors, and on every other car. Look at the steering wheel and Frank's hands too.
+
+2. SHE SLOWS DOWN WHEN HE TURNS. That is our own hidden help (car.corner, steer.scrub, collide.foresee). I ran car.js alone: 20 mph, trigger half way, stick right over: 11 mph a second and a half later, without his touching the brake. AI players asked for it because they never brake. He does. Take the help out: only what real tyres lose in a bend may slow her, and his trigger always decides.
+
+3. SHE JERKS LEFT AND RIGHT IN A TURN. Probably the same help, not proved: foresee flips between "wall ahead" and "clear" several times in one corner, and each time the front tyres brake, let go and brake again. Quay Street west, right up the hill, 20 mph: twice within 0.8 s, up to 0.57 g. Find out, mend it, and prove it with a thumb's real wobble. New row: with stick and trigger held still, speed and turn rate change smoothly.
+
+4. SHE NEEDS TOO MUCH ROOM TO TURN. We aimed at what GTA VI's players usually did, not at what its cars can do. The owner wants its tight circle, so these replace rows A1 to A6, full stick, no handbrake: 5 mph 38 degrees a second, 10 mph 48, 15 mph 44, 20 mph 41, 25 mph 36, 30 mph 28, each within 3; never more than 51. Half stick turns her about as much as today, so small corrections stay calm. The other rows hold unless a tighter turn must move one; say which. One number in handling.json makes all of it tighter or wider.
+
+Judge film at 60 pictures a second and full speed, not only numbers. Then two fresh players by pad, told only what the game wants to be, with a noisy thumb. Fix what they find in the car, nothing else.
+
+Leave Frank, the people and the clothes alone. Tonight one session works on how people move (frank.js, loco.js, actor.js, grips.js, style.js, knock.js, people/) and another on what they wear, each in its own copy. Tomorrow you join their work into this game, so list every file you change in NOTES.md. They share this PC: at most one game window of yours at a time.
+
+At the end PLAY.bat starts the mended game. Tell the owner in three short lines what changed and what to try first.
