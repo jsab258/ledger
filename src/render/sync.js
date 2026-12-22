@@ -3,7 +3,7 @@ import { bodyShows, cannotRun, handFor, F as FIGHT } from '../fight.js'; // B4: 
 import { THREE, OLD } from './core.js';
 import { buildChar, poseChar, holdProp, lyingThing, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
-import { buildCab, cabSeat, carSeat, driverSeat, buildYardCar, carLamps } from './parkedcars.js';
+import { buildCab, cabSeat, carSeat, driverSeat, buildYardCar, carLamps, UNDER } from './parkedcars.js';
 import { mapTown } from './maptown.js';
 import { setBlobs } from './effects.js';
 import { rooms } from './rooms.js';
@@ -17,6 +17,7 @@ import { CAB } from '../qr/cab.js';
 import { drawnGroundAt, feetPlane, feetPlaneAt } from '../qr/world.js';
 import { LAB } from '../labs.js';
 import { boxHeld } from '../boot.js';
+import { SEAT as DOORWAY, seatPlace } from '../seat.js';
 
 // PC2 (17 Dec): on the street he stands on the ground as it is drawn, as the cars do (a yard on the hill is drawn
 // at the hill's height and the Driving yard's land rises over a metre, where the roads' own level read 0 and left
@@ -297,6 +298,7 @@ function inHand(c, P, thing) {
 // B4f (Finish 2): what he carries in one hand rides on the seat beside him while he is at the wheel, never unseen. (at: a
 // place in the car's own frame, metres ahead of its middle, to its right and up, given as the scene's x, y, z)
 const SEAT_UP = 0.5;
+const UNDER_MORE_M = [0.25, 1]; // a car's soft shadow, close under it and wide: how far each reaches past its sides and ends
 function seatThing(t, at) {
   const what = at && t.carry && t.carry !== 'envelope' ? t.carry : null; // the envelope is under his coat, in no hand
   for (const k in S.seatThings || {}) S.seatThings[k].visible = k === what;
@@ -352,16 +354,18 @@ const BOX = LAB.drive_yard.boot.box,
     return m;
   };
 function heldBox(tc, on) {
+  const h = boxHeld();
   if (!on) {
     if (S.heldBox) S.heldBox.visible = false;
-    return null;
+    // his empty hands on their way down to it, or coming away from it
+    return h.bend > 0 && !G.tom.inCar ? { k: 0, hands: ease(h.bend), x: BOX.half_m, y: h.at === 'boot' ? BOX.boot_up_m : BOX.high_m / 2, z: h.at === 'boot' ? BOX.boot_ahead_m : BOX.before_him_m, low: h.at === 'boot' ? 0.35 : 1 } : null;
   }
-  const m = S.heldBox || (S.heldBox = boxMesh()), h = boxHeld(), k = ease(h.k), from = h.at === 'boot' ? [BOX.boot_up_m, BOX.boot_ahead_m] : [BOX.high_m / 2, BOX.before_him_m];
+  const m = S.heldBox || (S.heldBox = boxMesh()), k = ease(h.k), from = h.at === 'boot' ? [BOX.boot_up_m, BOX.boot_ahead_m] : [BOX.high_m / 2, BOX.before_him_m];
   if (m.parent !== tc.mesh) tc.mesh.add(m);
   m.visible = true;
   m.position.set(0, from[0] + (BOX.held_up_m - from[0]) * k, from[1] + (BOX.held_ahead_m - from[1]) * k);
   m.rotation.y = -h.turn * (1 - k); // off the ground as it lay, and squared to him as it comes up
-  return { k, x: BOX.half_m, y: m.position.y, z: m.position.z, low: h.at === 'boot' ? 0.35 : 1 };
+  return { k, hands: 1, x: BOX.half_m, y: m.position.y, z: m.position.z, low: h.at === 'boot' ? 0.35 : 1 };
 }
 export function syncActors(dt, camera) {
   const t = G.tom,
@@ -481,13 +485,14 @@ export function syncActors(dt, camera) {
     other = coat ? S.tom : S.tomCoat;
   other.mesh.visible = false;
   tc.mesh.visible = t.space !== 'away' && (!t.inCar || !!tc.rigged);
-  if (tc.mesh.visible && t.inCar) {
+  const climbs = DOORWAY.car; // B4f: the car he is getting into or out of, while he is between its seat and its door
+  if (tc.mesh.visible && (t.inCar || climbs)) {
     // at the wheel of his cab: the driver's seat of a right-hand-drive car, on the car's right behind its wheel
     // (B2, B-194: data/vehicles.json firm_fleet.driver_seat, the study's own car).
     // Each frame keeps its own sense of right: the side offset is put on the car's right in the frame it is drawn
     // in, never mirrored with the place.
     // B3 (1.2.10): the car he sits in, the cab or a parked car he took in the Driving yard (its own seat, its own body)
-    const c = drivenCar(),
+    const c = climbs || drivenCar(),
       s = Math.sin(c.ang),
       co = Math.cos(c.ang),
       labDrive = !!(G.lab && G.lab.drill && G.lab.drill.lab === 'LAB-DRIVE');
@@ -495,15 +500,20 @@ export function syncActors(dt, camera) {
       // B2: the Driving yard is drawn in the map's own frame (x east, y north, c.ang a bearing): forward is
       // (sin, cos) and the car's right (cos, -sin), the seat as buildCab draws it (parkedcars.js cabSeat); the
       // drawing keeps world z = minus map y, so his scene-local z is minus that less OLD.z, as the cab's
-      const [fw, rt] = c === G.car ? cabSeat() : carSeat(c.model),
-        b = carBasis(c, true); // PC2 fix 1: the seat rides with the body
+      const seat = c === G.car ? cabSeat() : carSeat(c.model),
+        way = climbs ? seatPlace(seat) : null,
+        [fw, rt] = way ? [way.ahead, way.right] : seat,
+        b = carBasis(c, t.inCar); // PC2 fix 1: the seat rides with the body
       tc.mesh.position.set(
         b.o[0] + b.f[0] * fw + b.r[0] * rt + b.u[0] * SEAT.drive,
         b.o[1] + b.f[1] * fw + b.r[1] * rt + b.u[1] * SEAT.drive,
         -(b.o[2] + b.f[2] * fw + b.r[2] * rt + b.u[2] * SEAT.drive) - OLD.z,
       );
-      tc.mesh.rotation.y = Math.PI - c.ang;
-      seatThing(t, [b.o[0] + b.f[0] * fw - b.r[0] * rt + b.u[0] * SEAT_UP, b.o[1] + b.f[1] * fw - b.r[1] * rt + b.u[1] * SEAT_UP, -(b.o[2] + b.f[2] * fw - b.r[2] * rt + b.u[2] * SEAT_UP) - OLD.z, Math.PI - c.ang]);
+      tc.mesh.rotation.y = Math.PI - c.ang - (way ? way.turn : 0);
+      // off the seat and onto the ground beside it
+      if (way) tc.mesh.position.y += (streetFootY(tc.mesh.position.x, -tc.mesh.position.z - OLD.z) - tc.mesh.position.y) * way.ground;
+      const [sf, sr] = seat;
+      seatThing(t, !t.inCar ? null : [b.o[0] + b.f[0] * sf - b.r[0] * sr + b.u[0] * SEAT_UP, b.o[1] + b.f[1] * sf - b.r[1] * sr + b.u[1] * SEAT_UP, -(b.o[2] + b.f[2] * sf - b.r[2] * sr + b.u[2] * SEAT_UP) - OLD.z, Math.PI - c.ang]);
     } else {
       // the prototype's frame, drawn as it stands (cars.js): forward is (sin, cos) in x and z, the car's right
       // (-cos, sin), where cars.js seats its drivers
@@ -514,7 +524,7 @@ export function syncActors(dt, camera) {
     }
     heldBox(tc, false);
     tc.lodFar = false;
-    poseChar(tc, { mode: 'drive', v: 0, ang: c.ang }, dt);
+    poseChar(tc, climbs ? { mode: 'climb', climb: { u: DOORWAY.u, out: DOORWAY.out }, v: 0, ang: c.ang } : { mode: 'drive', v: 0, ang: c.ang }, dt);
     if (tc.held) {
       holdProp(tc, null);
       tc.held = null;
@@ -562,7 +572,14 @@ export function syncActors(dt, camera) {
   S.cab.g.visible = (t.space === 'street' || t.inCar) && !labDrive;
   for (const w of S.cab.wheels) w.rotation.x += (c.v * dt) / 0.3;
   carLights(S.cab, t.inCar && !labDrive ? n > 0.25 : false, t.inCar && !labDrive && c.braking);
-  blobs.push([c.x, 0, c.z, 2.6, 5, c.ang]);
+  // B4f (Finish 4): the soft shadow under a car lies on the ground where the car is drawn: in the yard's own frame for the
+  // cars there (it lay in the old town's, under nothing), and under each parked car of the street near enough to see
+  const under = (x, y, ang, wide, long) => {
+    for (const more of UNDER_MORE_M) blobs.push([x, streetFootY(x, y), -y - OLD.z, wide + more, long + more, Math.PI - ang]);
+  };
+  if (!labDrive) blobs.push([c.x, 0, c.z, 2.6, 5, c.ang]);
+  else for (const o of [c, ...(G.lab.yardCars || []), ...(G.lab.chase ? [G.lab.chase] : [])]) under(o.x, o.z, o.ang, 1.64, 4.2);
+  if (!room) for (const o of UNDER) if (o.root.parent && hyp(o.x, -o.y - OLD.z, cx, cz) < 60) under(o.x, o.y, Math.PI / 2 - o.yaw, o.wide, o.long);
   // B2: the cab at its place in the map's frame, drawn by the study's car code (parkedcars.js buildCab)
   if (labDrive) {
     if (!S.yardCab) {

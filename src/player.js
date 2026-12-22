@@ -10,7 +10,8 @@ import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show,
 import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, takeUp, canHold, takeHold, behindMan, pinnedMan, overWall, cannotRun, facedMan, fightNum, fightPrompts } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
-import { takeCarPrompts, yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
+import { SEAT, seatFree, doorOut, beginOut, beginIn, walkToDoor, climbTo } from './seat.js'; // B4f: his way between a car's seat and its door
+import { takeCarPrompts, yardCars, forcingDoor } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
 import { bootPrompts, bootAtBoot, boxDepth, bothHands, boxBusy } from './boot.js'; // B3: GV-01, the cab's boot
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
@@ -436,9 +437,23 @@ function coat() {
 }
 // B3 (1.2.3; verb:getin): getting in takes 1.5 to 2.5 s from door to seated (data/labs.json drive_yard.getin:
 // 120 logic steps), getting out under 2 s (60 steps); counted in the game's own logic steps, never wall time.
-let carMove = null; // { kind: 'in' | 'out', steps }
+// B4f (Finish 4): in the Driving yard both are movements (src/seat.js): to the door and in, or out and to his feet by it.
+let carMove = null; // { kind: 'in' | 'out', steps, car, walk, climb, done, pace }
 export function resetCarMove() {
   carMove = null;
+  seatFree();
+}
+const inYard = () => !!(G.lab && G.lab.drive);
+// could he stand here, whatever he stands in now: the walk's own ground and everything that stops his feet, the cars too
+function clearSpot(x, z, rad = TOMS.bodyRadiusMetres) {
+  if (mapBlocked(x, z, rad, inYard()) || noGroundAt(x, z) || drawnWallDepth(x, z, rad) > 0 || drawnThingDepth(x, z, rad) > 0 || boxDepth(x, z, rad) > 0) return false;
+  return true;
+}
+const clearOfCars = (x, z, but) => [G.car, ...yardCars()].every((o) => o === but || carGap(o, x, z) >= TOMS.bodyRadiusMetres);
+// B3 (1.2.10): into a parked car of the yard by the same movement (takecar.js); done seats him
+export function enterCar(c, done) {
+  carMove = Object.assign({ kind: 'in', steps: 0, car: c, done }, beginIn(c, LAB.drive_yard.getin.enter_steps));
+  lastP = 0;
 }
 // B2f (6.11.1): while he gets out the cab is held by his own feet, never set: the footbrake against its roll while it
 // is faster than he can leave it, then the handbrake (a footbrake held at a stand puts the automatic into reverse)
@@ -447,15 +462,32 @@ function carLeaving() {
   const v = drivenCar().v;
   return Math.abs(v) > TOMS.cabLeftBelowMetresPerSecond ? { kx: 0, x: 0, y: -Math.sign(v), hb: false } : { kx: 0, x: 0, y: 0, hb: true };
 }
-function stepCarMove() {
+function stepCarMove(dt) {
   if (!carMove) return;
   carMove.steps += 1;
   const t = G.tom,
     c = G.car,
     G_ = LAB.drive_yard.getin;
   if (carMove.kind === 'in') {
-    if (carMove.steps >= G_.enter_steps) {
+    if (carMove.car && carMove.steps <= carMove.walk + carMove.climb) {
+      // to the door, then in by it
+      carMove.pace = carMove.steps <= carMove.walk ? walkToDoor(dt) : 0;
+      if (carMove.steps > carMove.walk) {
+        walkToDoor(dt);
+        climbTo(carMove.car, 1 - (carMove.steps - carMove.walk) / carMove.climb);
+      }
+      if (carMove.steps < carMove.walk + carMove.climb) return;
+    }
+    if (carMove.car || carMove.steps >= G_.enter_steps) {
+      const done = carMove.done;
       carMove = null;
+      seatFree();
+      lastP = 0;
+      if (done) {
+        cam.idle = N_IDLE_9;
+        feel.early = null;
+        return done();
+      }
       t.inCar = true;
       t.x = c.x;
       t.z = c.z;
@@ -465,8 +497,35 @@ function stepCarMove() {
       cam.idle = N_IDLE_9;
       feel.early = null;
     }
+  } else if (inYard()) {
+    // B2f (6.11.1): he steps out once the cab is slow enough to leave (carLeaving holds it meanwhile). B4f: by his own
+    // door if a man can stand there, a movement from the seat to his feet, the place he is drawn at its end his own
+    const dc = drivenCar();
+    if (!SEAT.car) {
+      if (Math.abs(dc.v) > TOMS.cabLeftBelowMetresPerSecond) return;
+      let spot = doorOut(dc, (x, z) => clearSpot(x, z) && clearOfCars(x, z, dc), (x, z) => clearSpot(x, z, N_X_THIN));
+      if (!spot) {
+        const [x, z] = exitPoint();
+        spot = { x, z };
+      }
+      carMove.spot = spot;
+      carMove.from = carMove.steps;
+      beginOut(dc, spot);
+    }
+    const u = (carMove.steps - carMove.from) / Math.max(G_.exit_steps - carMove.from, G_.exit_steps - 1);
+    climbTo(dc, u);
+    if (u < 1) return;
+    const at = carMove.spot, right = SEAT.side * Math.PI / 2;
+    carMove = null;
+    seatFree();
+    t.inCar = false;
+    t.x = at.x;
+    t.z = at.z;
+    t.ang = dc.ang + right;
+    t.v = 0;
+    feel.early = null;
+    lastP = 0; // the car's prompts go with the seat
   } else if (carMove.steps >= G_.exit_steps && Math.abs(drivenCar().v) <= TOMS.cabLeftBelowMetresPerSecond) {
-    // B2f (6.11.1): he steps out once the cab is slow enough to leave (carLeaving holds it meanwhile)
     carMove = null;
     const [x, z] = exitPoint();
     t.inCar = false;
@@ -474,6 +533,7 @@ function stepCarMove() {
     t.z = z;
     t.v = 0;
     feel.early = null;
+    lastP = 0;
   }
 }
 function carKey(again) {
@@ -489,13 +549,15 @@ function carKey(again) {
     // brake (carLeaving) and he gets out once it is slow enough to leave, as a player expects of a get-out button
     carMove = { kind: 'out', steps: 0 };
     feel.early = null;
+    lastP = 0;
     if (G.hooks.sfx) G.hooks.sfx('cardoor');
     return;
   }
   if (bothHands() || boxBusy()) return; // B4f: with a box in both hands no door is opened: he puts it down first
   if (t.space !== 'street' || !nearCar(TOMS.cabWithinMetres)) return early();
   if (!c.keys) return again ? null : sub('Locked. The keys will be in the office.', '', 'over');
-  carMove = { kind: 'in', steps: 0 };
+  if (inYard()) enterCar(c, null);
+  else carMove = { kind: 'in', steps: 0 };
   c.v = 0;
   feel.early = null;
   if (G.hooks.sfx) G.hooks.sfx('cardoor');
@@ -652,6 +714,7 @@ export function buildPrompts() {
   const t = G.tom,
     out = [];
   if (ui.modal || G.paused) return out;
+  if (carMove || forcingDoor()) return out; // B4f: on his way in or out of a car nothing else is his to do
   if (t.inCar) {
     if (Math.abs(drivenCar().v) < TOMS.cabLeftBelowMetresPerSecond) out.push({ k: 'F', t: 'Get out', run: () => carKey() }); // B3b: the verb book's get out (key.car_out)
     if (G.story.fare && G.story.fare.st === 'offer')
@@ -927,6 +990,16 @@ function useKey(k, again) {
 // Round 6 (the gate): the cabs, lamp posts and parked cars stop a step only when it takes him deeper in, so a man
 // who finds himself inside one (put back from a save made at the wheel, a car that rolled over where he stood) can
 // always walk out.
+const CAR_HL = RULES.game.feel.cameraAndVehicles.carLengthMetres / 2,
+  CAR_HW = RULES.driving.cabHalfWidthMetres;
+// PC2-2 (17 Dec): a car is a box on the ground, its own length and width, not three rings along it: the rings left gaps
+// at its sides and corners where he walked into the body on his way to the door. Distance from the box's edge (negative
+// inside).
+function carGap(o, px, pz) {
+  const sn = Math.sin(o.ang), cs = Math.cos(o.ang), dx = px - o.x, dz = pz - o.z,
+    u = Math.abs(dx * sn + dz * cs) - CAR_HL, v = Math.abs(dx * cs - dz * sn) - CAR_HW;
+  return u > 0 && v > 0 ? Math.hypot(u, v) : Math.max(u, v);
+}
 function solidFor(x, z) {
   const t = G.tom;
   // A4: in a room of the map's town, the room's own walls; on its street, the map's buildings and things
@@ -945,20 +1018,11 @@ function solidFor(x, z) {
       const dn = depth(x, z, TOMS.bodyRadiusMetres);
       if (dn > 0 && dn > depth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
     }
+    // a step is stopped by a car only when it takes him deeper in, as before
     const c = G.car,
-      // PC2-2 (17 Dec): a car is a box on the ground, its own length and width, not three rings along it: the rings
-      // left gaps at its sides and corners where he walked into the body on his way to the door. Distance from the
-      // box's edge (negative inside); a step is stopped only when it takes him deeper in, as before.
-      HL = RULES.game.feel.cameraAndVehicles.carLengthMetres / 2,
-      HW = RULES.driving.cabHalfWidthMetres,
-      boxGap = (o, px, pz) => {
-        const sn = Math.sin(o.ang), cs = Math.cos(o.ang), dx = px - o.x, dz = pz - o.z;
-        const u = Math.abs(dx * sn + dz * cs) - HL, v = Math.abs(dx * cs - dz * sn) - HW;
-        return u > 0 && v > 0 ? Math.hypot(u, v) : Math.max(u, v);
-      },
       carDeeper = (o) => {
-        const dn = boxGap(o, x, z);
-        return dn < TOMS.bodyRadiusMetres && dn < boxGap(o, t.x, t.z);
+        const dn = carGap(o, x, z);
+        return dn < TOMS.bodyRadiusMetres && dn < carGap(o, t.x, t.z);
       };
     if (carDeeper(c)) return true;
     // B3 (1.2.10): the Driving yard's parked cars stand as solid as the cab
@@ -971,6 +1035,8 @@ function solidFor(x, z) {
 // B4f (Finish 3): what he meets square on is walked round when it is small: each hand is looked along, a little at a time
 // and only over ground he could cross, for a place from which the way ahead is clear; he steps that way, turned to it. A
 // wall or a broad thing has none within reach, and stops him as before.
+const RUN_LOOKS_MPS = LAB.settings.run_above_mps, // from this pace a hurry to a car's door is drawn as a run
+  N_X_THIN = LAB.drive_yard.getin.climb.looks_every_m;
 const ROUND = LAB.settings.step_round,
   LADEN_MPS = LAB.drive_yard.boot.box.carry_mps;
 function stepRound(wx, wz, step, dt) {
@@ -1036,7 +1102,7 @@ export function stopWaiting() {
   waitBroken = true;
 }
 export function stepPlayer(dt) {
-  stepCarMove();
+  stepCarMove(dt);
   const t = G.tom;
   // keys are on or off; a stick (touch, pad) is analogue
   const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0),
@@ -1080,7 +1146,7 @@ export function stepPlayer(dt) {
     stepCar(dt, { x: 0, y: 0 });
     my += pad.y;
     const l = Math.hypot(mx, my),
-      busy = boxBusy(), // B4f: his feet are at the box while he lifts it or sets it down
+      busy = boxBusy() || !!carMove || forcingDoor(), // B4f: his feet are at the box while he lifts it or sets it down, or on their way into a car
       pressing = l > N_L && !busy && !F.hold && F.st !== 'down' && F.st !== 'rise', // B4 (CS-08): his feet stay while he holds a man, or is on the ground
       fighting = F.on && F.rung >= LAD.strikeRung,
       padMag = Math.hypot(pad.x, pad.y),
@@ -1195,7 +1261,8 @@ export function stepPlayer(dt) {
         }
       } else feel.stuck = 0;
     } else feel.stuck = 0;
-    t.v = pressing ? sp : go;
+    t.v = carMove ? carMove.pace || 0 : pressing ? sp : go;
+    if (carMove) t.run = t.v > RUN_LOOKS_MPS;
     // do not stand inside people
     for (const P of G.named.concat(G.crowd)) {
       if (P.gone || P.space !== t.space || P.down || P.inCar) continue;
@@ -1214,7 +1281,7 @@ export function stepPlayer(dt) {
     }
     // never stuck: found standing inside something solid (put there by a talk, a load or a shove), he is eased at once
     // onto the nearest ground he can stand on
-    if (solidFor(t.x, t.z)) {
+    if (!carMove && solidFor(t.x, t.z)) {
       let best = null;
       for (let r = N_R_0P1; r <= N_R_1P5 && !best; r += N_R_0P1)
         for (let k = 0; k < N_K_12 && !best; k++) {

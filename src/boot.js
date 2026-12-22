@@ -18,7 +18,7 @@ const B = { move: null }; // { kind: 'open' | 'shut', steps }
 // B4f (Finish 2): the box and his two hands. HANDS.act is what he is doing with it now, or nothing (then he simply holds
 // what he carries): 'take' and 'out' lift it off the ground or out of the boot, 'down' and 'in' put it there. First his
 // feet take him to it, then k runs from 0 (there) to 1 (held before him), or back.
-const HANDS = { act: null, near: 0, k: 1, turn: 0 };
+const HANDS = { act: null, near: 0, k: 1, turn: 0, bend: 0 }; // bend: how far he is bent down to it, 0 to 1
 const yard = () => LAB.drive_yard;
 export const bootActive = () => !!(G.lab && G.lab.drive && G.lab.drill && G.lab.drill.lab === 'LAB-DRIVE');
 
@@ -26,7 +26,7 @@ export const bootActive = () => !!(G.lab && G.lab.drive && G.lab.drill && G.lab.
 // (vehicles.json boot.start_contents), and the one box stands on the hardstanding.
 export function initYardBoot() {
   B.move = null;
-  Object.assign(HANDS, { act: null, near: 0, k: 1, turn: 0 });
+  Object.assign(HANDS, { act: null, near: 0, k: 1, turn: 0, bend: 0 });
   if (!bootActive()) return;
   G.car.boot = { open: false, contents: [] };
   const b = yard().boot.box;
@@ -79,10 +79,10 @@ const kinds = () => BOOT.item_kinds_allowed;
 export const bothHands = () => !!G.tom.carry && kinds().includes(G.tom.carry); // what he carries fills both hands
 export const boxBusy = () => !!HANDS.act; // his feet are the box's for a moment
 // for the drawing: k (1 held before him, 0 where it is lifted from or put down) and where that is
-export const boxHeld = () => ({ k: HANDS.act && HANDS.near < 1 ? 1 : HANDS.k, at: HANDS.act === 'in' || HANDS.act === 'out' ? 'boot' : 'ground', turn: HANDS.turn });
+export const boxHeld = () => ({ k: HANDS.act && HANDS.near < 1 ? 1 : HANDS.k, at: /^(in|out)$/.test(HANDS.act === 'rise' ? HANDS.from : HANDS.act || '') ? 'boot' : 'ground', turn: HANDS.turn, bend: HANDS.bend });
 function begin(act) {
   if (HANDS.act) return;
-  Object.assign(HANDS, { act, near: 0, steps: 0, k: act === 'down' || act === 'in' ? 1 : 0, turn: 0 });
+  Object.assign(HANDS, { act, near: 0, steps: 0, k: act === 'down' || act === 'in' ? 1 : 0, turn: 0, bend: 0 });
 }
 const takeBox = () => boxOnGround() && begin('take');
 function putBox() {
@@ -118,11 +118,17 @@ function stepHands(dt) {
   if (!HANDS.act) return;
   const t = G.tom, k = yard().boot.box, b = G.lab.yardBox, boot = HANDS.act === 'in' || HANDS.act === 'out';
   if (t.inCar || t.space !== 'street') {
-    HANDS.act = null;
-    HANDS.k = 1;
+    Object.assign(HANDS, { act: null, k: 1, bend: 0 });
     return;
   }
   HANDS.steps += 1;
+  if (HANDS.act === 'rise') {
+    // the box is down: his hands come away and he straightens up
+    HANDS.bend = Math.max(0, HANDS.bend - 1 / k.bend_steps);
+    if (HANDS.bend <= 0) Object.assign(HANDS, { act: null, k: 1 });
+    return;
+  }
+  const up = HANDS.act === 'take' || HANDS.act === 'out';
   if (HANDS.near < 1) {
     // to the box: up to it, square on; to the boot: behind the tail, facing the car; down: round to where there is room
     const at = boot ? bootPoint() : HANDS.act === 'take' ? [b.x, b.y] : null,
@@ -132,6 +138,8 @@ function stepHands(dt) {
       off = wrap(face - t.ang),
       most = k.turns_radians_per_s * dt;
     t.ang += Math.max(-most, Math.min(most, off));
+    // he bends to it over his last step
+    if (up && Math.abs(go) < k.walks_mps * k.bend_steps * dt) HANDS.bend = Math.min(1, HANDS.bend + 1 / k.bend_steps);
     if (at && Math.abs(go) > k.near_enough_m && HANDS.steps < k.gives_up_steps) {
       const s = Math.sign(go) * Math.min(Math.abs(go), k.walks_mps * dt) / (d || 1);
       t.x += (at[0] - t.x) * s;
@@ -139,7 +147,8 @@ function stepHands(dt) {
       t.v = k.walks_mps;
       return;
     }
-    if (Math.abs(off) > most && HANDS.steps < k.gives_up_steps) return;
+    t.v = 0;
+    if ((Math.abs(off) > most || (up && HANDS.bend < 1)) && HANDS.steps < k.gives_up_steps) return;
     HANDS.near = 1;
     if (HANDS.act === 'take') {
       // as the box lies against the way he faces, by the nearest of its four sides
@@ -149,13 +158,14 @@ function stepHands(dt) {
     } else if (HANDS.act === 'out') t.carry = bootState().contents.pop().kind;
   }
   t.v = 0;
-  const up = HANDS.act === 'take' || HANDS.act === 'out';
   HANDS.k = Math.max(0, Math.min(1, HANDS.k + (up ? 1 : -1) / k.lift_steps));
+  HANDS.bend = 1 - HANDS.k;
   if (up ? HANDS.k < 1 : HANDS.k > 0) return;
   if (HANDS.act === 'down') Object.assign(b, { x: t.x + Math.sin(t.ang) * k.before_him_m, y: t.z + Math.cos(t.ang) * k.before_him_m, ang: t.ang });
   if (HANDS.act === 'in') bootState().contents.push({ id: t.carry, kind: t.carry });
-  if (!up) t.carry = null;
-  Object.assign(HANDS, { act: null, k: 1, turn: 0 });
+  if (up) return void Object.assign(HANDS, { act: null, k: 1, turn: 0, bend: 0 });
+  t.carry = null;
+  Object.assign(HANDS, { act: 'rise', from: HANDS.act, turn: 0 });
 }
 function beginMove(kind) {
   if (B.move) return;

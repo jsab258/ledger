@@ -758,6 +758,8 @@ function showAsk() {
 // hand, Options pauses and carries on.
 const padWas = { block: false, wait: false, rear: false, back: false, slip: false, sq: null, r2: false, l2: false, horn: false, lx: 0, ly: 0 };
 const BTN = (id) => button(id);
+// is a pad's button down now (the first pad in hand, as padStep reads it)
+const padHeld = (i) => [...(navigator.getGamepads ? navigator.getGamepads() : []), doorPad].some((g) => g && g.connected && g.buttons[i] && g.buttons[i].pressed);
 // a D-pad press held this long is the held act, not the tapped one (KCD2's held D-pad torch; the verb book's "(held)")
 const PAD_HOLD_S = TAP_OR_HOLD_S; // data/verbs.json controls.holds
 // The acts a press reaches by context, from the table: [button, act]
@@ -2209,7 +2211,7 @@ function logic(dt) {
       if (lab.drive) {
         stepDriveRun(lab, { tom: G.tom, car: drivenCar(), hb: !!keys.Space || !!pad.hb, hit: (G.tom.inCar && (QR.CAB.hits.length > 0 || QR.CAB.held)) || !!(G.x && G.x.cars && G.x.cars.wrecked) }, dt); // the car he drives (1.2.10: a parked car he took, else the cab)
         stepChase(dt);
-        stepTakeCar(!!keys.KeyE); // 1.2.10: the parked car's timed entry and held-E force
+        stepTakeCar(!!keys.KeyE || padHeld(BTN('key.use')), dt); // 1.2.10: the parked car's held force, on E or on the pad's Cross
         stepBoot(dt); // GV-01: the boot's timed opening and shutting; B4f: the box in his hands
       } else labStep(lab, G.tom, cam, dt, G.weather.wet);
       if (lab.fight) {

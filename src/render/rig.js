@@ -323,13 +323,13 @@ function turnBy(Q, bone, R) {
   _a.set(Q[bone * 4], Q[bone * 4 + 1], Q[bone * 4 + 2], Q[bone * 4 + 3]).multiply(_k).normalize();
   _a.toArray(Q, bone * 4);
 }
-function reachFor(D, Q, P, side, x, y, z) {
+function reachFor(D, Q, P, side, x, y, z, how) {
   const up = BN['uarm' + side], lo = BN['larm' + side], hand = BN['hand' + side], s = side === 'L' ? 1 : -1;
   fk(D, Q, P, up, _w, _S);
   fk(D, Q, P, lo, _w, _E);
   fk(D, Q, P, hand, _w, _H);
   const a = _S.distanceTo(_E), b = _E.distanceTo(_H);
-  _T.set(x, y, z).sub(_S);
+  _T.set(x, y, z).lerp(_H, 1 - how).sub(_S); // how: 1 there, 0 where the hand is now
   const d = clamp(_T.length(), Math.abs(a - b) + 0.01, a + b - 0.005);
   _T.normalize();
   // the elbow: out to his side, down and back
@@ -345,11 +345,12 @@ function reachFor(D, Q, P, side, x, y, z) {
   // the hand: as it hangs at rest (fingers down, palm to his thigh), swung up so the fingers point ahead along the side
   worldQ(Q, lo, _w);
   _u.setFromAxisAngle(AX.x, -1.35).multiply(_k.copy(side === 'L' ? D.handFixL : D.handFix).invert());
-  _w.invert().multiply(_u).normalize().toArray(Q, hand * 4);
+  _w.invert().multiply(_u).normalize();
+  _u.set(Q[hand * 4], Q[hand * 4 + 1], Q[hand * 4 + 2], Q[hand * 4 + 3]).slerp(_w, how).toArray(Q, hand * 4);
 }
 // box: { k: 1 held before him to 0 where it is lifted from, x: half its width, y, z: its middle now, in metres }
 function holdBox(c, D, Q, P, box) {
-  const down = 1 - box.k, wide = c.arm.scale.x, tall = c.arm.scale.y;
+  const down = (1 - box.k) * box.hands, wide = c.arm.scale.x, tall = c.arm.scale.y;
   if (down > 0.01) {
     // he bends to it: the knees and the back
     sample(D.clips.Crouch_Idle_Loop, 0, true, Q2, P2);
@@ -359,9 +360,9 @@ function holdBox(c, D, Q, P, box) {
     twist(Q, BN.sp3, 'x', box.low * 0.3 * down);
     twist(Q, BN.head, 'x', -0.3 * down);
   }
-  twist(Q, BN.sp1, 'x', -0.09 * box.k); // leaning back a little under the weight
+  twist(Q, BN.sp1, 'x', -0.09 * box.k * box.hands); // leaning back a little under the weight
   twist(Q, BN.head, 'x', 0.06 * box.k);
-  for (const s of ['L', 'R']) reachFor(D, Q, P, s, ((s === 'L' ? 1 : -1) * (box.x + 0.025)) / wide, (box.y - 0.04) / tall, (box.z - 0.12) / wide);
+  for (const s of ['L', 'R']) reachFor(D, Q, P, s, ((s === 'L' ? 1 : -1) * (box.x + 0.025)) / wide, (box.y - 0.04) / tall, (box.z - 0.12) / wide, box.hands);
 }
 // ---------- building a figure ----------
 const GAIN = 0.68; // the skin texture averages this bright; the material's colour lifts everything back
@@ -534,6 +535,18 @@ function geometry(g, pal, src) {
   geo.boundingBox = new THREE.Box3(new V3(-1.2, -0.2, -1.2), new V3(1.2, 2, 1.2));
   return geo;
 }
+// B4f (Finish 4): the trousers are not made where the skirt of a coat covers them, a hand above its hem: cloth on cloth
+// a finger apart came through at a stride. The bottoms are shared by everyone who wears them, so a copy is cut
+function under(bot, top) {
+  if (!bot || !top || top.covers == null) return bot;
+  const y = (i) => bot.pos[i * 3 + 1],
+    idx = [];
+  for (let t = 0; t < bot.idx.length; t += 3) {
+    const a = bot.idx[t], b = bot.idx[t + 1], d = bot.idx[t + 2];
+    if (y(a) < top.covers || y(b) < top.covers || y(d) < top.covers) idx.push(a, b, d);
+  }
+  return Object.assign({}, bot, { idx: Uint32Array.from(idx) });
+}
 function realise(c) {
   const D = PP[c.sex],
     T = D.T,
@@ -541,7 +554,7 @@ function realise(c) {
     hk = lk.hair[0],
     x = lk.x || [],
     top = T.top(lk.top[0]),
-    bot = lk.top[0] === 'cassock' ? null : T.bottom(lk.bot[0]),
+    bot = lk.top[0] === 'cassock' ? null : under(T.bottom(lk.bot[0]), top),
     sh = T.shoes(lk.bot[0] === 'trackies' ? 'trainer' : 'shoe');
   const hat = headwear(hk, D.hair, T.L, D.face, c.sex),
     ex = extras(x, T.L, D.face, c.sex),
@@ -665,7 +678,7 @@ export function poseCharR(c, a, dt) {
     P = c.P,
     hurt = a.hurt || 0;
   c.t += dt;
-  const moving = v > 0.15 && mode !== 'sit' && mode !== 'down' && mode !== 'drive';
+  const moving = v > 0.15 && mode !== 'sit' && mode !== 'down' && mode !== 'drive' && mode !== 'climb';
   let base = 'Idle_Loop',
     loop = true,
     rate = 1;
@@ -674,7 +687,7 @@ export function poseCharR(c, a, dt) {
     loop = false;
     rate = D.clips.Death01.dur / FALL_S; // B4: a felling blow puts him on the ground in well under a second
   } else if (mode === 'sit') base = 'Sitting_Idle_Loop';
-  else if (mode === 'drive') base = 'Driving_Loop';
+  else if (mode === 'drive' || (mode === 'climb' && a.climb.out)) base = 'Driving_Loop';
   else if (moving) {
     base = a.run ? (v > 5.4 ? 'Sprint_Loop' : 'Jog_Fwd_Loop') : c.formal ? 'Walk_Formal_Loop' : 'Walk_Loop';
     rate = clamp(v / (D.speed[base] * c.scale), 0.45, 1.9);
@@ -703,6 +716,7 @@ export function poseCharR(c, a, dt) {
   A.t += dt * rate;
   A.fade = Math.min(1, A.fade + dt / 0.24);
   sample(D.clips[base], A.t, loop, Q, P);
+  if (mode === 'climb') climbPose(D, A, a.climb, Q, P);
   if (A.fade < 1 && A.prev) {
     const pc = D.clips[A.prev];
     A.prevT += dt;
@@ -753,7 +767,7 @@ export function poseCharR(c, a, dt) {
     }
   } else A.hasO = false;
   // posture over the clip: what a health bar would say, said with the body
-  if (base === 'Idle_Loop' && !act) {
+  if (base === 'Idle_Loop' && !act && mode !== 'climb') {
     twist(Q, BN.thighL, 'z', -0.085);
     twist(Q, BN.thighR, 'z', 0.085);
   } // townsfolk stand with their feet under them
@@ -823,7 +837,8 @@ export function poseCharR(c, a, dt) {
   c.bones[1].position.set(P[0], P[1], P[2]);
   // B2 (B-196): at the wheel the shins and feet fold away below the knee, as the study's own driver is drawn
   // (quay-run carmodel.js: jacket, head, arms and thighs), so nothing of him shows below the car's sill
-  const fold = mode === 'drive' ? 0.001 : 1;
+  // (getting out, they are his again as they come out of the door: B4f)
+  const fold = mode === 'drive' ? 0.001 : mode === 'climb' ? Math.max(0.001, sstep(0.1, 0.32, a.climb.u)) : 1;
   c.bones[BN.calfL].scale.setScalar(fold);
   c.bones[BN.calfR].scale.setScalar(fold);
   if (c.props.cig) c.props.cig.visible = mode === 'smoke';
@@ -989,6 +1004,28 @@ function fightBody(c, A, a, Q, P, mode, dt) {
       twist(Q, BN.calfR, 'x', 0.9 * up);
     }
   }
+}
+// B4f (Finish 4): between the seat (u 0) and his feet by the door (u 1), from the poses the library has: the driver's,
+// a man sat, a man stood, each taking over from the last, his head and shoulders down under the door's frame on the way.
+// A clip of a car's door, when there is one, takes this over.
+const CLIMB = [['Sitting_Idle_Loop', 0, 0.28], ['Idle_Loop', 0.24, 0.92]];
+function climbPose(D, A, climb, Q, P) {
+  const u = climb.u;
+  if (!climb.out) sample(D.clips.Driving_Loop, 0, true, Q, P);
+  let up = 0;
+  for (const [name, from, to] of CLIMB) {
+    up = sstep(from, to, u);
+    if (up <= 0) continue;
+    sample(D.clips[name], name === 'Idle_Loop' && !climb.out ? A.t : 0, true, Q2, P2);
+    mix(Q, Q2, up, ALL);
+    for (let k = 0; k < 3; k++) P[k] += (P2[k] - P[k]) * up;
+  }
+  twist(Q, BN.thighL, 'z', -0.085 * up); // as he stands
+  twist(Q, BN.thighR, 'z', 0.085 * up);
+  const duck = Math.sin(Math.PI * clamp(u / 0.85, 0, 1));
+  twist(Q, BN.sp1, 'x', 0.34 * duck);
+  twist(Q, BN.sp3, 'x', 0.16 * duck);
+  twist(Q, BN.head, 'x', -0.3 * duck);
 }
 // tests and the frame-time panel
 export function poseClip(c, name, t) {

@@ -609,6 +609,27 @@
   "getin": {
    "enter_steps": 120,
    "exit_steps": 60,
+   "climb": {
+    "door_ahead_m": 0.1,
+    "stands_in_m": 1.2,
+    "out_beside_m": 1.55,
+    "out_backs_m": [0.0, 1.2],
+    "looks_every_m": 0.1,
+    "half_long_m": 2.1,
+    "corner_m": 0.35,
+    "walks_mps": 1.6,
+    "hurries_mps": 4.6,
+    "walk_at_most_steps": 50,
+    "climb_at_least_steps": 75,
+    "turns_radians_per_s": 9.0,
+    "squares_up_m": 0.6,
+    "shifts_from": 0.1,
+    "feet_from": 0.12,
+    "feet_over": 0.4,
+    "turns_by": 0.5,
+    "turns_in_radians": 0.7,
+    "src": "B4f Finish 4 and review 16's finding on B3: his way between the seat and the ground by the door. door_ahead_m and stands_in_m where he stands to get in (clear of the car's side, src/rules.js cabHalfWidthMetres 0.82, by his body's 0.32), out_beside_m where he stands when out (as the old exit point, 1.55 m), his own door, the car's right, first (1.2.3 'from either side'; the players of 21 Dec: he came out on the passenger side); walk_at_most_steps and climb_at_least_steps keep 1.2.3's 1.5 to 2.5 s from the press; the shares (from, over, by) are parts of the movement, 0 seated to 1 standing; builder's first values, judged from film"
+   },
    "src": "1.2.3 Standard: door to seated 1.5 to 2.5 s (2.0 s chosen, 120 logic steps at 60 a second); out under 2 s (1.0 s chosen, 60 steps); builder's first values"
   },
   "chase_car": {
@@ -688,7 +709,8 @@
     "walks_mps": 1.6,
     "turns_radians_per_s": 9.0,
     "gives_up_steps": 75,
-    "lift_steps": 28,
+    "lift_steps": 26,
+    "bend_steps": 11,
     "held_up_m": 1.04,
     "held_ahead_m": 0.45,
     "boot_up_m": 0.75,
@@ -697,7 +719,7 @@
     "put_down_looks": [0.0, 0.6, -0.6, 1.2, -1.2, 2.2, -2.2, 3.1416],
     "off_a_car_m": [2.55, 1.25],
     "no_room": "There is no room to put it down here.",
-    "held_src": "B4f Finish 2 (his play of 21 Dec 2026: the box, once picked up, was carried unseen): the box as drawn (half_m, high_m: 0.55 by 0.55 by 0.42 m); before_him_m its middle from his when his toes are at it; it is lifted and set down in under half a second once he is at it (lift_steps at 60 a second), held against his chest with a hand to each side (held_up_m, held_ahead_m its middle), carried at a laden walk (carry_mps, under 1.1.1's 1.6) and never at a run; put_down_looks the ways round him looked for room, in radians, straight before him first; off_a_car_m half a car's length and width and the box's own half; builder's first values"
+    "held_src": "B4f Finish 2 (his play of 21 Dec 2026: the box, once picked up, was carried unseen): the box as drawn (half_m, high_m: 0.55 by 0.55 by 0.42 m); before_him_m its middle from his when his toes are at it; he bends to it over his last step and straightens after it (bend_steps), and it is lifted and set down in under half a second (lift_steps at 60 a second), held against his chest with a hand to each side (held_up_m, held_ahead_m its middle), carried at a laden walk (carry_mps, under 1.1.1's 1.6) and never at a run; put_down_looks the ways round him looked for room, in radians, straight before him first; off_a_car_m half a car's length and width and the box's own half; builder's first values"
    },
    "prompt_open": "Open the boot",
    "prompt_shut": "Shut the boot",
@@ -954,8 +976,8 @@
     "x1": 75.0,
     "edge_y": 122.0,
     "nose_m": 2.1,
-    "missed_hit": "Not done: the cab hit something",
-    "missed_over": "Not done: the cab went over the edge",
+    "missed_hit": "Missed: the cab hit something",
+    "missed_over": "Missed: the cab went over the edge",
     "src": "B4f Finish 7 (his play and the two players of 21 Dec 2026: the drill said complete after a wreck at 58 mph): done only when he brakes to a stop with the cab's nose short of the edge, nothing hit and nothing wrecked since the start; the edge is the far side of the yard's own hardstanding (drive_yard.yard y1; x0 and x1 its sides), nose_m half a car's length; the two lines are functional, builder's first words"
    },
    "done": "complete",

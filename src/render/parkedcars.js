@@ -38,7 +38,7 @@ const smoothstep = (a, b, x) => {
 };
 // colours of the parts that are not paint (linear, as the study's vertex colours)
 const DARK = [0.03, 0.03, 0.035], BUMP = [0.045, 0.045, 0.05], SEAT = [0.07, 0.07, 0.09], FASCIA = [0.045, 0.045, 0.05], SHELF = [0.05, 0.05, 0.055];
-const STRIP = [0.2, 0.2, 0.21], SLAT = [0.3, 0.3, 0.32], PIPE = [0.4, 0.4, 0.42], ROD = [0.2, 0.2, 0.2], WHITE = [1, 1, 1], DRY = [0.035, 0.036, 0.038];
+const STRIP = [0.2, 0.2, 0.21], SLAT = [0.3, 0.3, 0.32], PIPE = [0.4, 0.4, 0.42], ROD = [0.2, 0.2, 0.2], WHITE = [1, 1, 1];
 
 // The study's little mesh builder (its gfx/core.js Geo), kept in the study's frame: x to the car's left, y up, z
 // forward, the ground at y = 0. into() hands a finished part to a dresser's bucket in the game's car frame (x
@@ -454,11 +454,9 @@ function carBody(B, kind, look, lean = 0) {
   const R = F.wheel_radius_m, Wd = F.wheel_width_m, wg = new Geo();
   for (const z of [S.axle, -S.axle]) for (const f of [1, -1]) wheel(wg, f * (widthAt(S, z) - 0.032 - Wd / 2), R, z, f, R, Wd);
   wg.smooth().into(B, 'wheel');
-  // ---- the dry patch: the road under a parked car keeps no film of water, so no sky lies mirrored under it
-  {
-    const x0 = S.zR + 0.2, x1 = S.zF - 0.2, w = S.halfW - 0.08, z = F.dry_patch_lift_m;
-    B.quad('trim', [x0, -w, z], [x1, -w, z], [x1, w, z], [x0, w, z], DRY);
-  }
+  // B4f (Finish 4; review 20 on B2): the dry patch under a parked car was a flat near-black sheet fixed to the body: hard
+  // at its edges, tilting and sinking with the car as it squatted and braked, so it came and went. No car carries one
+  // now; what lies under a car is the soft shadow every other thing has, laid on the ground itself (render/sync.js)
   // ---- lamp lenses lying on the nose and the tail (the study's lamp set), and the plates
   const t = S.top;
   const zOn = (y, front) => {
@@ -756,6 +754,9 @@ function hashOf(geos) {
 
 // The parked cars of the data on the roads the map town draws, each its own marked object under the town's root.
 // c: { MAP, root, put, levelOn, ZONE, mats: { paintOn(map), fadePaint(mesh, m), trim, bright, glass, fadeGlass(mesh), wheel(map), plate(map) } }
+// where each stands, for the soft shadow under it (render/sync.js): the map's x and y, the road's height there, its turn,
+// length and width
+export const UNDER = [];
 export function parkCars(c) {
   const { MAP, root, put, levelOn, ZONE, mats } = c;
   const paints = new Map(), paintOf = (map) => paints.get(map) || paints.set(map, mats.paintOn(map)).get(map);
@@ -804,6 +805,7 @@ export function parkCars(c) {
     }
     root.add(group);
     out.push(listCar({ id: car.id, kind, model, plate: car.plate, rhd: true, badges: 0, root: group }));
+    UNDER.push({ x, y, z, yaw, long: mo.length_m, wide: 2 * S.halfW * k, root: group });
   }
   return out;
 }

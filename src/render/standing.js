@@ -14,6 +14,7 @@ const K = (k) => num('kit.' + k);
 const R = LABS.settings.standing; // { from_m, to_m, whole_to_m, by_a_building_m }, each number with its src there
 // drawn, but nothing a man walks into: the ground, the water, light and weather, a vault place's fence (the designed way
 // over, 1.1.8), and what stands on a building's own face inside the walk's own margin
+const KERB_M = 0.2; // a kerb's step and a little
 const NOT = /shadow|sky|light|glow|rain|beam|^yard fence|^the harbour|^the land|^made ground/i;
 // a thing with a roof over it is solid to its roof; anything else only as high as a man (he walks under a sign)
 const WHOLE = /^outhouse|^kiosk|^street things/i;
@@ -37,7 +38,13 @@ export function markStanding(root) {
   // a short upright of the face, from height z0 to z1 over (x, y) of the map
   const upright = (x, y, z0, z1) => {
     const g = groundOf(Math.floor(x / THING_M), Math.floor(y / THING_M));
-    if (g === null || z1 < g + R.from_m || z0 > g + top) return;
+    if (g === null || z0 > g + top) return;
+    if (z1 < g + R.from_m) {
+      // low over the middle of its square: over a kerb's edge the ground is asked for at the very place
+      if (z1 < g + R.from_m - KERB_M) return;
+      const h = drawnGroundAt(x, y, z1);
+      if (h === null || z1 < h + R.from_m) return;
+    }
     if (isDrawnThing(x, y) || blocked(x, y, R.by_a_building_m, true)) return;
     if (markDrawnThing(x, y)) marked++;
   };

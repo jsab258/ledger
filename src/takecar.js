@@ -12,6 +12,8 @@ import { G } from './state.js';
 import { hyp } from './util.js';
 import { LAB } from './labs.js';
 import { noiseRadius } from './seeing.js';
+import { enterCar } from './player.js';
+import { beginIn, walkToDoor, climbTo, seatFree } from './seat.js'; // B4f: his way in by its door
 
 const T = { lab: null, cars: [], move: null }; // yard run, its parked cars, the move in hand ({ kind, carId, steps })
 const yard = () => LAB.drive_yard;
@@ -69,12 +71,14 @@ export function takeCarPrompts() {
   return [{ k: 'E', t: k.prompt_open, run: () => beginEnter(c), takeCar: true }];
 }
 function beginEnter(c) {
-  T.move = { kind: 'enter', carId: c.id, steps: 0 };
+  enterCar(c, () => seatFrom(c, false)); // B4f: the same movement as into the cab, in the same time (player.js)
   if (G.hooks.sfx) G.hooks.sfx('cardoor'); // the same door sound the cab's getin plays
 }
 function beginForce(c) {
-  T.move = { kind: 'force', carId: c.id, steps: 0 };
+  T.move = { kind: 'force', carId: c.id, steps: 0, way: beginIn(c, 0) };
 }
+// his hands and feet are at the lock while he forces it (player.js)
+export const forcingDoor = () => !!T.move && active();
 // Seated in the parked car at the timed finish: he is in that car's driving seat, where the car stands (as the cab
 // seats him, player.js stepCarMove). Nothing else moves: the car keeps its own place and heading, and the cab stays
 // where he left it. A forced door is open from then on, and loud at the force reach (1.2.10 Standard).
@@ -96,7 +100,7 @@ function seatFrom(c, forced) {
   }
 }
 // One logic step of the yard's parked-car moves (main.js logic, the driving-yard branch). eHeld: keys.KeyE.
-export function stepTakeCar(eHeld) {
+export function stepTakeCar(eHeld, dt) {
   if (!ensure()) return;
   // out of the taken car (player.js stepCarMove's timed exit): it is left where it stopped, held on its brakes
   const d = G.lab.driving;
@@ -116,16 +120,19 @@ export function stepTakeCar(eHeld) {
     T.move = null;
     return;
   }
-  if (m.kind === 'enter') {
-    m.steps += 1;
-    if (m.steps >= LAB.drive_yard.getin.enter_steps) seatFrom(c, false);
-  } else if (m.kind === 'force') {
-    if (!eHeld) {
-      T.move = null; // verb:force "E held": letting go gives the force up
-      return;
-    }
-    m.steps += 1;
-    if (m.steps >= yard().take_car.force_steps) seatFrom(c, true);
+  if (!eHeld) {
+    T.move = null; // verb:force "E held": letting go gives the force up
+    seatFree();
+    return;
+  }
+  m.steps += 1;
+  const all = yard().take_car.force_steps, in_ = LAB.drive_yard.getin.climb.climb_at_least_steps;
+  // to the door, at the lock, and over the last of it in by the door it has given
+  G.tom.v = walkToDoor(dt);
+  if (m.steps > all - in_) climbTo(c, (all - m.steps) / in_);
+  if (m.steps >= all) {
+    seatFree();
+    seatFrom(c, true);
   }
 }
 // The yard's cars in a save made in the Driving yard (B2 carries the cab whole there, saving.js): each record and

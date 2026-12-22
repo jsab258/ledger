@@ -646,7 +646,10 @@ export function tailor(body, joints, sex) {
     for (let i = 0; i < m.n; i++) {
       const x = m.pos[i * 3],
         y = m.pos[i * 3 + 1],
-        t = clamp((L.crotch + 0.06 - y) / 0.42, 0, 0.8),
+        // B4f (Finish 4, his trousers through his coat): a coat's skirt goes with the thigh under it nearly from the hip
+        // joint down; it went with it by a share that was half the thigh's own swing at the middle of the skirt, and the
+        // trousers came through there at every stride. A woman's skirt hangs from the hips, as before
+        t = o.legs ? clamp((L.hip + 0.01 - y) / 0.2, 0, 0.94) : clamp((L.crotch + 0.06 - y) / 0.42, 0, 0.8),
         s = clamp(x / 0.06, -1, 1);
       m.bi.set([BN.pelvis, BN.thighL, BN.thighR, 0], i * 4);
       m.bw.set([1 - t, t * (0.5 + 0.5 * s), t * (0.5 - 0.5 * s), 0], i * 4);
@@ -762,6 +765,7 @@ export function tailor(body, joints, sex) {
       parts.push(
         drape(hy + 0.035, tubeBot, T.d * 0.82, T.d + 0.012, SLOT.top, {
           flare: kind === 'cassock' ? 0.05 : 0.02,
+          legs: true,
         }),
       );
     }
@@ -814,6 +818,7 @@ export function tailor(body, joints, sex) {
     }
     g.hide = hide;
     g.hem = tubeBot !== null ? tubeBot : hy;
+    g.covers = tubeBot !== null ? tubeBot + 0.13 : null; // B4f: a skirted coat covers what is worn under it down to here
     return g;
   }
   function bottom(kind) {
