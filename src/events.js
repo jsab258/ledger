@@ -154,6 +154,8 @@ export function act(kind, x = {}) {
   }
   if (!k.noself) ledgerSelf(E);
   logLine(k.truth(E) + (E.wit.length ? '. Seen by ' + E.wit.length : ''), 'act');
+  // C2b (8.4.1; SND-26): a loud act of Frank's in the street and the street goes quiet (sound shown)
+  if (k.loud && x.noiseR && G.tom.space === 'street' && G.hooks.soundShown) G.hooks.soundShown('the street goes quiet');
   if (G.hooks.acted) G.hooks.acted(E); // the whole game's systems hear of every act (game/town.js and others)
   return E;
 }
