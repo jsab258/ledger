@@ -104,7 +104,8 @@ function lost(s) {
 // Asked the way: people who know it say it by landmark; shopkeepers and the constable always know.
 const askWay = (p, place) => (p.keeper || p.police || (p.knows || []).includes(place.id) ? { says: place.landmark, knows: true } : { says: 'No idea. Try the caff.', knows: false });
 // Knowing the time (A31): the watch for 2 s, street clocks, the chapel bell by day. Never a screen clock.
-const time = (s) => ({ bell: s.hour >= X.chapelBellFromHour && s.hour <= X.chapelBellUntilHour && s.minute === 0 });
+// C2b attempt 2: the chapel bell's times moved to data/timetables.json sound_timetable (one home per fact); the
+// old hourly rule function time() is retired with the old unnamed chime.
 // Riding as a passenger (A24): a skipped ride passes exactly its drive time.
 const ride = (metres, metresPerSecond, realSecondsPerGameHour) => ({ gameMinutes: Math.round((metres / metresPerSecond / realSecondsPerGameHour) * N_GAME_MINUTES_PER_HOUR * N_ROUND_ARG_0_100) / N_ROUND_100 });
 // Car damage in stages by closing speed (DESIGN 5).
@@ -117,4 +118,4 @@ function happening(h, s, log) {
   if (log.some((l) => l.id === h.id && l.street === h.street && s.dayIndex - l.dayIndex < L.happeningNotTwiceAWeekOnOneStreet)) return { place: false };
   return { place: true, by: h.needs };
 }
-export const PIECE = { name: 'life', fns: { calendar, crowd, hot, paper, shop, sell, hotMark, lost, askWay, time, ride, crash, happening } };
+export const PIECE = { name: 'life', fns: { calendar, crowd, hot, paper, shop, sell, hotMark, lost, askWay, ride, crash, happening } };
