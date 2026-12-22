@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261222-2357-rules",
+ "run": "advisor-20261222-2358-split2",
  "role": "advisor",
  "step": "-",
- "claimed": "2026-12-22T22:57:02+00:00",
- "refreshed": "2026-12-22T22:57:08+00:00",
- "state": "stopped"
+ "claimed": "2026-12-22T22:58:11+00:00",
+ "refreshed": "2026-12-22T22:58:11+00:00",
+ "state": "claimed"
 }
