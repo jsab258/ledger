@@ -1,7 +1,8 @@
 // B4 builder's test (1.3.1 CS-02, 1.3.3, 1.3.7 CS-05, CS-08, CS-31, RT2-11, 5.2.2): the body rule as it is played, on
 // the page, in the Fight ring, by the game's own keys and mouse. Everything is pressed through the door; the page is
 // read, never set.
-//   node test/builder/b4_body_page.mjs DIST SEED [OUTDIR for pictures]      exit 0 when every case holds
+//   node test/builder/b4_body_page.mjs DIST SEED [OUTDIR for pictures] [--only "down and up,his blows"]
+// exit 0 when every case holds
 // Cases: the height held at the press (W or nothing the head, S the body, A his weapon arm, S with the middle mouse a
 // kick to the leg); his harm is what the rule gives and P.hurt is that and nothing beside it; he goes down and gets up;
 // a blow at a man on the ground lands and never kills; F in a fight takes him by the collar, and he is thrown down or
@@ -10,7 +11,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { openGame } from '../oracles/A1/lib.mjs';
-const [dist, seedS, outDir] = process.argv.slice(2);
+const at = process.argv.indexOf('--only'),
+  only = at > 0 ? process.argv[at + 1].split(',') : null,
+  [dist, seedS, outDir] = process.argv.slice(2).filter((a, i) => at < 0 || (i + 2 !== at && i + 2 !== at + 1));
 const seed = Number(seedS);
 if (outDir) mkdirSync(outDir, { recursive: true });
 const results = [];
@@ -33,6 +36,7 @@ async function shot(g, tag) {
 }
 // a fresh one on one; at(g) plays it
 async function scene(name, at, file = 'one') {
+  if (only && !only.includes(name)) return;
   const drv = await import(`../drivers/lab-fight/${file}.mjs`);
   const g = await openGame(dist, { seed, log: outDir ? join(outDir, `b4-body-${seed}-${name}.door.jsonl`) : undefined });
   try {
@@ -141,6 +145,25 @@ await scene('shoved off', async (g) => {
   await tick(g, 1);
   const q = await read(g), d1 = Math.hypot(q.foe.x - q.frank.x, q.foe.z - q.frank.z);
   check('F with W shoves him off a step, unhurt on open ground', !q.hold && d1 - d0 > 0.9 && !q.foe.body, [d0, d1, q.foe.body]);
+});
+
+// ---- the knee: kicks break it, and a man whose leg is gone goes down and gives in (CS-31) ----
+await scene('to the knee', async (g) => {
+  let r = await read(g), gone = null;
+  for (let i = 0; i < 30 && !gone; i++) {
+    r = (await blow(g, 'MouseMiddle', 'KeyS')).r;
+    if (r.foe.body && Object.keys(r.foe.body.out).some((k) => k.startsWith('leg'))) gone = r;
+    else await tick(g, 20);
+  }
+  check('low kicks to one knee break it, and he goes down', !!gone && gone.foe.down, [r.foe.body, r.foe.down, r.on]);
+  if (!gone) return;
+  check('the fight is still the same one: S at the press is a height, not walking away', gone.on, gone.on);
+  let up = null;
+  for (let i = 0; i < 20 && !up; i++) { await tick(g, 30); const q = await read(g); if (!q.foe.down) up = q; }
+  await tick(g, 40);
+  const q = await read(g);
+  check('up again he does not fight on or run: he gives in where he is', !!up && (q.foe.st === 'flee' || q.foe.st === null) && Math.hypot(q.foe.x - up.foe.x, q.foe.z - up.foe.z) < 0.5, [q.foe.st, q.on]);
+  await shot(g, 'leg-gone');
 });
 
 // ---- his blows on Frank: a line, a side and the same rule ----

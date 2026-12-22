@@ -335,7 +335,10 @@ export const unlock = () => {
 const dirHeld = () => (keys.KeyA || keys.ArrowLeft ? 'left' : keys.KeyD || keys.ArrowRight ? 'right' : keys.KeyS || keys.ArrowDown ? 'back' : keys.KeyW || keys.ArrowUp ? 'forward' : null);
 // the same from either hand: the keys, or how the left stick is held (verb:strike, "the left stick at the press gives the
 // height"), for the height of a blow and for what is done with a man in his hands
-const PAD_HEIGHT = fightNum('fight.pad_height_from');
+const PAD_HEIGHT = fightNum('fight.pad_height_from'),
+  PADS_BACK = fightNum('fight.pad_back_from'),
+  BACK_OFF_S = fightNum('fight.back_off_held_s');
+let backHeld = 0;
 const heldWay = () => dirHeld() || (pad.y < -PAD_HEIGHT ? 'back' : pad.x < -PAD_HEIGHT ? 'left' : pad.x > PAD_HEIGHT ? 'right' : pad.y > PAD_HEIGHT ? 'forward' : null);
 export const actContext = () => (G.tom.inCar ? 'car' : F.on ? (F.rung >= LAD.strikeRung ? 'fight' : 'fronting') : 'foot');
 const ctxOf = (a, c) => a.context === c || a.context === 'all' || (c === 'fight' && a.context === 'fight, a man down');
@@ -406,7 +409,9 @@ export function doAct(act) {
   }
   if (act === 'coat on or off') return coat();
   if (act === 'step it up') return climb();
-  if (act === 'walk away') return backDown();
+  // key.fight_back_off and key.fight_height share S and the stick: before blows the press walks away; in blows it is a
+  // step back and a blow's height, and only held does it walk away (stepPlayer below); on a man held it is a direction
+  if (act === 'walk away') return F.hold || (F.on && F.rung >= LAD.strikeRung) ? undefined : backDown();
   // verb:grab: a man within reach before a thing (CS-08); in a front-up only the man (CS-35's hand on his collar)
   if (act === 'grab him') return void takeHold(heldWay());
   if (act === 'grab what is to hand') return takeHold(heldWay()) || fightGrab();
@@ -1045,6 +1050,13 @@ export function stepPlayer(dt) {
       // full walk at the rim, with no step down on the way (a quarter push walks him slowly; it used to leave him standing)
       padOnly = padMag > 0 && !kx && !keys.KeyW && !keys.KeyS && !keys.ArrowUp && !keys.ArrowDown && !touch.x && !touch.y,
       padWalkMps = SLOW_WALK_MPS + (WALK_MPS - SLOW_WALK_MPS) * clamp((padMag - PADS.lightTouchBelow) / (1 - PADS.lightTouchBelow), 0, 1);
+    // B4 (key.fight_back_off): held back that long in blows, with no blow of his own, he walks away from it
+    if (fighting && !F.hold && F.st === 'idle' && (keys.KeyS || keys.ArrowDown || pad.y < -PADS_BACK)) {
+      if ((backHeld += dt) >= BACK_OFF_S) {
+        backHeld = 0;
+        backDown();
+      }
+    } else backHeld = 0;
     let sp = 0,
       wx = feel.wx,
       wz = feel.wz;

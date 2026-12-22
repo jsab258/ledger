@@ -43,10 +43,11 @@ const JAB_S = num('fight.jab_lands_s'),
   BEHIND_RAD = num('fight.behind_from_radians'),
   SLIP_M = num('fight.slip_moves_m'),
   KICK_S = num('fight.kick_lands_s'),
+  CLOSE = { from: num('fight.close_from_m'), to: num('fight.close_to_m'), speed: (num('fight.close_from_m') - num('fight.close_to_m')) / num('fight.close_takes_s') },
   COUNTER = { within: num('fight.counter_within_s'), windUp: num('fight.counter_wind_up_times') },
   HIS_HIGH = num('fight.his_high_share'),
   WIND = { jab: num('fight.wind_jab'), heavy: num('fight.wind_heavy'), kick: num('fight.wind_kick'), grab: num('fight.wind_grab'), back: num('fight.wind_back_per_s'), force: num('fight.wind_lost_per_force') },
-  HOLD_S = { fresh: num('fight.hold_fresh_s'), emptied: num('fight.hold_emptied_s'), pin: num('fight.hold_pin_press_s') },
+  HOLD_S = { fresh: num('fight.hold_fresh_s'), emptied: num('fight.hold_emptied_s'), pin: num('fight.hold_pin_press_s'), stands: num('fight.hold_stands_m') },
   SURFACE_OUT_S = num('fight.surface_out_s'),
   WALL_STEP_M = num('fight.wall_look_step_m'),
   WALL_RAD_M = num('fight.wall_look_radius_m'),
@@ -153,9 +154,9 @@ export const F = freshFight();
 export function facedMan() {
   const t = G.tom,
     up = F.on ? F.foes.filter((f) => f.st !== 'down' && f.st !== 'flee').map((f) => f.P) : [],
-    all = up.length ? up : F.on ? [F.T] : G.lab && G.lab.fight ? G.named.filter((P) => P.ring) : [];
+    all = up.length ? up : F.on ? (F.foes.length ? F.foes.map((f) => f.P) : [F.T]) : G.lab && G.lab.fight ? G.named.filter((P) => P.ring) : [];
   let best = null;
-  for (const P of all) if (P && !P.down && !P.gone && !unaware(P) && (!best || hyp(P.x, P.z, t.x, t.z) < hyp(best.x, best.z, t.x, t.z))) best = P;
+  for (const P of all) if (P && !P.gone && !unaware(P) && (!best || hyp(P.x, P.z, t.x, t.z) < hyp(best.x, best.z, t.x, t.z))) best = P;
   return best;
 }
 // The melee drills' record: one event a moment, in the format tools/lane/melee_drills.py scores.
@@ -795,7 +796,15 @@ function pickUpDropped() {
 function holdStep(dt) {
   const h = F.hold;
   if (h && h.front) {
-    // held by the collar from the front: he works loose, and comes back at Frank if it had come to blows
+    // held by the collar from the front, at arm's length: he works loose, and comes back at Frank if it had come to blows
+    const t = G.tom,
+      d = hyp(h.P.x, h.P.z, t.x, t.z),
+      m = Math.min(d - HOLD_S.stands, CLOSE.speed * dt);
+    S.tomAnim.mode = 'hold';
+    if (m > 0 && !solidAt(t.x + ((h.P.x - t.x) / d) * m, t.z + ((h.P.z - t.z) / d) * m)) {
+      t.x += ((h.P.x - t.x) / d) * m;
+      t.z += ((h.P.z - t.z) / d) * m;
+    }
     if ((h.left -= dt) <= 0 || h.P.down || hyp(h.P.x, h.P.z, G.tom.x, G.tom.z) > LAD.tomReachMetres) letGo();
     return;
   }
@@ -823,6 +832,7 @@ function letGo() {
       f.t = rnd(LAD.foeGuardAfterStaggerRealSecondsAtLeast, LAD.foeGuardAfterStaggerRealSecondsAtMost);
     }
     F.hold = null;
+    S.tomAnim.mode = F.rung < LAD.strikeRung ? 'square' : 'guard';
     return;
   }
   if (h.out) P.upAt = h.koT + RELEASED_OUT_S; // CS-13: released at once he is out 10 to 60 s
@@ -863,7 +873,7 @@ function guardStep() {
 }
 // The man a blow of Frank's reaches (1.3.3): in reach, in front of him and with no wall between. One standing comes
 // before one on the ground; a man who is down is struck only when nobody standing is there to be (RT2-11).
-function struckAhead(among) {
+function struckAhead(among, reach = LAD.tomReachMetres) {
   const t = G.tom;
   let best = null,
     bd = Infinity,
@@ -872,7 +882,7 @@ function struckAhead(among) {
   for (const P of among || G.named.concat(G.crowd)) {
     if (P.gone || P.dead || P.inCar || P.space !== t.space) continue;
     const d = hyp(P.x, P.z, t.x, t.z);
-    if (d > LAD.tomReachMetres || d >= (P.down ? dd : bd)) continue;
+    if (d > reach || d >= (P.down ? dd : bd)) continue;
     if (Math.abs(angDiff(t.ang, Math.atan2(P.x - t.x, P.z - t.z))) > LAD.tomHitsWithinFacingRadians) continue;
     if (wallBetween(t, P)) continue;
     if (P.down) {
@@ -884,6 +894,21 @@ function struckAhead(among) {
     }
   }
   return best || down;
+}
+// 1.3.3: in the wind-up Frank slides in to about 1 m of the man he faces, from at most 2.0 m, never through a wall
+function closesIn(dt, among) {
+  const t = G.tom,
+    P = struckAhead(among, CLOSE.from);
+  if (!P || soft(P)) return;
+  const d = hyp(P.x, P.z, t.x, t.z),
+    m = Math.min(d - CLOSE.to, CLOSE.speed * dt);
+  if (m <= 0) return;
+  const nx = t.x + ((P.x - t.x) / d) * m,
+    nz = t.z + ((P.z - t.z) / d) * m;
+  if (!solidAt(nx, nz)) {
+    t.x = nx;
+    t.z = nz;
+  }
 }
 const hitStopS = () => (F.act === 'jab' ? HS_JAB : HS_HEAVY); // 1.3.1: the hit-stop by the blow
 // a blow's contact: the record, the impact and the pain cry after it (5.5.6)
@@ -1034,13 +1059,31 @@ function resolveBlow(near, hit) {
     if (b.broke) armGone(near.P, b);
   } else missed();
 }
+// Frank on the ground (CS-04, CS-05): down 2 to 5 s, or out, then up; he never dies
+function groundStep(dt) {
+  S.tomAnim.mode = F.st;
+  F.t -= dt;
+  if (F.t > 0) return;
+  if (F.st === 'down') {
+    F.st = 'rise';
+    F.t = GETUP_S;
+    tl('getup_start', { actor: 'player' });
+  } else {
+    F.st = 'idle';
+    tl('getup', { actor: 'player' });
+    guardStep();
+  }
+}
 // Frank's own body when no fight is on: the blow, the slip and the guard (CS-01: no fight mode)
 function freeStep(dt) {
   staminaStep(dt);
   F.cool -= dt;
+  if (F.st === 'down' || F.st === 'rise') return groundStep(dt);
   guardStep();
+  S.tomAnim.kick = F.act === 'kick';
   if (F.st === 'windup' || F.st === 'heavyUp') {
     S.tomAnim.mode = F.heavy ? 'heavy' : 'windup';
+    closesIn(dt);
     F.t -= dt;
     if (F.t <= 0) {
       landFree();
@@ -1224,7 +1267,7 @@ export function step(dt) {
   if (F.rung < LAD.strikeRung) {
     if (F.animT > 0) {
       F.animT -= dt;
-      if (F.animT <= 0) S.tomAnim.mode = 'square';
+      if (F.animT <= 0 && !F.hold) S.tomAnim.mode = 'square';
     }
     if (dT > LAD.ladderEndsBeyondMetres || T.gone) end();
     return;
@@ -1254,6 +1297,7 @@ export function step(dt) {
   guardStep();
   if (F.st === 'windup' || F.st === 'heavyUp') {
     S.tomAnim.mode = F.heavy ? 'heavy' : 'windup';
+    closesIn(dt, F.foes.filter((f) => f.st !== 'flee').map((f) => f.P));
     F.t -= dt;
     if (F.t <= 0) {
       F.st = 'strike';
@@ -1303,25 +1347,13 @@ export function step(dt) {
       S.tomAnim.mode = 'guard';
       guardStep();
     }
-  } else if (F.st === 'down' || F.st === 'rise') {
-    // Frank floored (CS-04, CS-05): on the ground 2 to 5 s, then up; he never dies
-    S.tomAnim.mode = F.st === 'down' ? 'down' : 'rise';
-    F.t -= dt;
-    if (F.t <= 0 && F.st === 'down') {
-      F.st = 'rise';
-      F.t = GETUP_S;
-      tl('getup_start', { actor: 'player' });
-    } else if (F.t <= 0) {
-      F.st = 'idle';
-      tl('getup', { actor: 'player' });
-      guardStep();
-    }
-  } else if (F.st === 'block') S.tomAnim.mode = 'block';
+  } else if (!onFeet) groundStep(dt);
+  else if (F.st === 'block') S.tomAnim.mode = 'block';
   else S.tomAnim.mode = F.hold ? 'hold' : 'guard';
   S.tomAnim.kick = F.act === 'kick';
   // them
   let k = 0,
-    out = false; // Frank put out by a blow
+    out = 0; // Frank put out by a blow: for how long
   for (const f of live) {
     const P = f.P;
     if (f.st === 'flee' || f.st === 'down' || !P.fight) continue;
@@ -1337,6 +1369,11 @@ export function step(dt) {
     f.t -= dt;
     k++;
     if (f.st === 'held') continue; // in Frank's hand (CS-08)
+    if (f.covers && F.st !== 'windup' && F.st !== 'heavyUp') {
+      // the blow he raised his hands to never came
+      f.covers = false;
+      if (P.fight.mode === 'block') P.fight.mode = 'guard';
+    }
     if (f.st !== 'windup' && f.st !== 'strike') f.wind = Math.min(1, (f.wind ?? 1) + WIND.back * dt); // CS-04: his breath back
     if (f.st === 'stagger') {
       if (f.t <= 0) {
@@ -1452,7 +1489,7 @@ export function step(dt) {
             playRow('body_fall');
             F.st = 'down';
             F.t = b.downS;
-            out = b.out;
+            out = b.outS;
           } else if (!(F.heavy && (F.st === 'heavyUp' || F.st === 'strike'))) {
             // 1.3.1: the committed heavy cannot be cancelled, by his own guard or by a blow taken
             F.st = 'stagger';
@@ -1461,7 +1498,7 @@ export function step(dt) {
         }
         if (b.broke && b.part === 'armR') dropWeapon(t);
         t.noiseP = LAD.beingHitNoiseCarriesMetres;
-        if (out || b.beaten || !(F.st !== 'down')) break;
+        if (out || b.beaten || F.st === 'down') break;
       }
     } else if (f.st === 'strike' && f.t <= 0) {
       f.st = 'guard';
@@ -1475,7 +1512,13 @@ export function step(dt) {
     act('beaten', { noiseR: LAD.beatenNoiseCarriesMetres });
     const foes = F.foes.map((f) => f.P);
     end(true);
-    if (G.hooks.beaten) G.hooks.beaten(foes);
+    if (G.lab) {
+      // in the Fight ring nothing counts in the town: he comes round where he lies, inside the minute (1.3.9)
+      F.st = 'down';
+      F.t = Math.min(out || BODY.downFor(t), num('fight.in_control_after_beating_s') - GETUP_S);
+      S.tomAnim.mode = 'down';
+      t.hurt = Math.min(t.hurt, LAD.hurtAfterGettingUp);
+    } else if (G.hooks.beaten) G.hooks.beaten(foes);
     return;
   }
   // a man knocked down who will get up is still in it; one out, beaten or gone is not
@@ -1497,7 +1540,11 @@ export function step(dt) {
       if (F.endT > (any && t.armed ? LAD.armedStandoffEndsAfterRealSeconds : LAD.fightEndsAfterRealSeconds))
         end();
     }
-  } else if (nd > LAD.walkedAwayBeyondMetres) end(true);
+  } else {
+    // walked away from it: from whoever still stands, or with nobody standing from the man who is getting up
+    const left = live.length ? nd : Math.min(...F.foes.filter((f) => f.st === 'down').map((f) => hyp(f.P.x, f.P.z, t.x, t.z)));
+    if (left > LAD.walkedAwayBeyondMetres) end(true);
+  }
 }
 export function end(hostile) {
   for (const f of F.foes) {

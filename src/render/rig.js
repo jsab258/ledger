@@ -596,6 +596,7 @@ export function poseCharR(c, a, dt) {
   if (mode === 'down') {
     base = 'Death01';
     loop = false;
+    rate = D.clips.Death01.dur / FALL_S; // B4: a felling blow puts him on the ground in well under a second
   } else if (mode === 'sit') base = 'Sitting_Idle_Loop';
   else if (mode === 'drive') base = 'Driving_Loop';
   else if (moving) {
@@ -756,9 +757,52 @@ export function poseCharR(c, a, dt) {
 // and covers his head until he goes still. Turns are about the figure's own axes: x tips forward, y turns to his left,
 // z tips him to his right.
 const ARM = { L: [8, 9, 10], R: [12, 13, 14] };
+const FALL_S = 0.9; // the whole of the fall's clip, his back on the ground about two thirds through it (data/tune.json fight.blow_to_ground_s 0.6, a lead)
+// CS-31: the mark on his face, painted into the near figure's own colours about where his eyes are: blood under a broken
+// nose, or a cut down the cheek. Light gore (canon): dark, small, and gone when it has mended.
+const BLOOD = [70, 9, 8];
+const MARKS = {
+  'a broken nose': { along: [[0, 0.004, 0.02], [0, -0.03, 0.03], [0.004, -0.062, 0.018]], r: 0.015 },
+  'a cut down his face': { along: [[0.038, 0.016, 0.004], [0.044, -0.03, 0], [0.04, -0.07, 0]], r: 0.011 },
+};
+function paintMark(c, mark) {
+  c.mark = mark;
+  const g = c.near.geometry,
+    col = g.getAttribute('color'),
+    pos = g.getAttribute('position');
+  if (!c.clean) c.clean = col.array.slice();
+  col.array.set(c.clean);
+  const m = MARKS[mark];
+  if (m) {
+    const e = PP[c.sex].eyes;
+    let ey = 0,
+      ez = 0;
+    for (let i = 0; i < e.n; i++) {
+      ey += e.pos[i * 3 + 1] / e.n;
+      ez += e.pos[i * 3 + 2] / e.n;
+    }
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i),
+        y = pos.getY(i) - ey,
+        z = pos.getZ(i) - ez;
+      if (Math.abs(x) > 0.08 || y < -0.11 || y > 0.05 || z < -0.03) continue;
+      let k = 0;
+      for (let q = 0; q + 1 < m.along.length; q++) {
+        const [ax, ay] = m.along[q],
+          [bx, by] = m.along[q + 1],
+          u = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), 0, 1);
+        k = Math.max(k, 1 - sstep(m.r * 0.55, m.r * 1.5, Math.hypot(x - ax - (bx - ax) * u, y - ay - (by - ay) * u)));
+      }
+      for (let n = 0; n < 3; n++) col.array[i * 4 + n] += (BLOOD[n] - col.array[i * 4 + n]) * k * 0.9;
+    }
+  }
+  col.needsUpdate = true;
+}
 function fightBody(c, A, a, Q, P, mode, dt) {
   const b = a.body,
-    ease = (to, k, rate) => (A[k] = (A[k] || 0) + (to - (A[k] || 0)) * Math.min(1, dt * rate));
+    mark = (b && b.mark) || null;
+  if (mark !== (c.mark || null)) paintMark(c, mark);
+  const ease = (to, k, rate) => (A[k] = (A[k] || 0) + (to - (A[k] || 0)) * Math.min(1, dt * rate));
   // the wind-up, and the line of the blow
   const coil = ease(mode === 'heavy' ? 1 : 0, 'coil', mode === 'strike' ? 22 : 7),
     drop = ease(a.low && (mode === 'windup' || mode === 'heavy' || mode === 'strike') ? 1 : 0, 'drop', 9);
@@ -822,8 +866,8 @@ function fightBody(c, A, a, Q, P, mode, dt) {
   // a man by the collar, and the one whose hand is on it (CS-08)
   if (mode === 'hold')
     for (const s of ['L', 'R']) {
-      twist(Q, BN['uarm' + s], 'x', -0.75);
-      twist(Q, BN['larm' + s], 'x', 0.55);
+      twist(Q, BN['uarm' + s], 'x', -0.55);
+      twist(Q, BN['larm' + s], 'x', 0.6);
     }
   else if (mode === 'held') {
     twist(Q, BN.sp1, 'x', -0.2);
