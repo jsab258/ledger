@@ -1,136 +1,23 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "C2b",
  "attempt": 2,
- "slice": 1,
- "run": "hb-20261222-1844-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-22T19:47+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "Retired the prototype's unnamed rain, river and hum loops, its generated score (SND-21; data: none in stage 1) and the hourly chime in ledgerx; gulls and other ships' horns play by their gull_call and ship_horn rows; life.time retired",
-  "bed_mixes plays each mix record's own layers at each file's lufs_integrated plus the layer's gain_db (mix_synth filters), and restarts when the hour state or weather mix changes",
-  "office_clock ticks once a second and tea_stall and winch play their layers at their own start_s, attack_s and decay_s each length_s (recipe.loop_timed), not held",
-  "crane and fish_boxes strike every 270 and 90 game s (9 and 3 real s, between twice length_s and 12 real s) and fish_boxes' 0.6 s recipe is restored; placed hours wrap past midnight; stopTagged no longer renames a stopped sound",
-  "thresholds 0.15, 0.4, 0.35, 1.2, 0.7 (and weather fall-backs 0.45, 0.15) moved from src/sound_hook.js to data/sounds.json sound_rules with src",
-  "ordinary small talk says the date, weekday and Christmas run-up by timetables talk.dates_in_talk (one a day per person; shared Christmas 1 in 4 before 12 Dec, 1 in 2 from it), tested in test/builder/c2b_dates_talk.mjs"
- ],
- "files_touched": [
-  "src/audio.js",
-  "src/sound_hook.js",
-  "src/game/ledgerx.js",
-  "src/game/pieces/life.js",
-  "src/talk_lines.js",
-  "data/sounds.json",
-  "data/timetables.json",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json",
-  "test/builder/c2b_dates_talk.mjs"
- ],
- "failing_oracles": [],
- "open_items": {
-  "not_designed": [
-   "SND-34 voice pool and SND-31 word-clarity check wait for his PC's files; live talk replies do not pick the date templates (only the written small-talk fallback says date lines); 8.4.1 sides/pans for every sound is wider than this Finish"
-  ],
-  "cannots": [
-   {
-    "what": "play the real cloud-week loop recordings for the twelve mixes and rain_light/rain_gutter/wind/water_quay",
-    "workaround_tried": "browser noise synthesis per mix_synth layer at each file's lufs_integrated; the cloud-week WAVs are not in the repository and cannot be fetched"
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "data/sounds.json sound_rules (rain thresholds 0.15/0.4, place attenuation 0.35/1.2, tv attenuation 0.7, weather fall-backs 0.45/0.15)",
-    "source": "builder's first values moved from src/sound_hook.js unchanged"
-   },
-   {
-    "row": "data/sounds.json mix_synth filters",
-    "source": "builder's first values"
-   },
-   {
-    "row": "crane and fish_boxes place.play_every_game_s (270 and 90 game s)",
-    "source": "builder's first values between twice the row's length_s and 12 real s"
-   },
-   {
-    "row": "data/timetables.json talk.dates_in_talk.christmas shared_christmas_lines_share_one_in_weeks / _days (4 and 2)",
-    "source": "2.1.6 frequency line, builder's first values"
-   },
-   {
-    "row": "recipe.loop_timed on office_clock, tea_stall, winch",
-    "source": "builder's first value (the rows' own start_s, attack_s, decay_s)"
-   }
-  ],
-  "proxies": [
-   "The twelve street mixes and the weather/water beds are browser-synthesis stand-ins because the cloud-week loop files are owed, not in the repository"
-  ],
-  "player_moments": [
-   "None seen in the driver runs; the S01 walk is the test driver's run, not a player moment"
-  ]
- },
- "owed_art": [
+ "run": "hb-20261222-1944-verify",
+ "written": "2026-12-22T19:58+01:00",
+ "model": "Claude Opus 5.6",
+ "check": "6 the audits: decision line B-276 overturned, and B-274's words with it, by talks played in the running game on build 1cdf2853951b. (1) The same date line is said by person after person: six people greeted one after another on Monday 15 October give two lines between them (\"Today is Monday.\" from Ron, Ada and Peter, the date from Rita, Lily and Darren). 3.6.3, ruled: no shared street line is heard twice in one real hour anywhere; the same rule stands in data/timetables.json talk. On the build before C2b their six lines all differ. The cause: src/talk_lines.js fb answers with the date line before it looks at, or writes to, the street's memory of shared lines (here, FBT.sharedBy). (2) The date line reads \"It is the the fifteenth today.\" on every day: src/sound_hook.js dateLine puts \"the \" into date_said and the template has its own. (3) Not a failing item alone, but to mend: a placed loop's loudness is set once, where Frank comes into range (reconcile starts a loop and never changes it), so the cold store plant is -45.6 dB when he walks up to it and -36.5 dB when he is put beside it.",
+ "seed": "1990 and 20261207 alike",
+ "game_time": "Monday 15 October 1990, 15:36 to 15:39; Thursday 15 November 1990",
+ "faults": [],
+ "console_errors": [],
+ "invariant": "3.6.3 \"No shared street line is heard twice in one real hour anywhere\"; STAGE-1-PROMPT heading 3, talk",
+ "last_screen": "FRANK: Hello. THE WOMAN BEHIND THE PAWNSHOP GRILLE: It is the the fifteenth today.",
+ "screenshot": "build/diag/C2b-attempt2-talk.jpg",
+ "failing_oracles": [
   {
-   "what": "the cloud-week recorded sound files (amb_* loops and one-shots, 97 files) and his PC voice/tune files",
-   "why": "not in the repository; rows without a recipe are marked owed and play nothing, the mixes and weather beds use synthesis stand-ins"
+   "oracle": "C2b-O7 (as amended on stage-1-build after this attempt)",
+   "last_error": "both seeds: \"the the\" in all 72 days' date lines; \"Today is Monday.\" said by ron and again by ada and peter, \"It is the the fifteenth today.\" by rita, lily and darren, inside one real hour"
   }
  ],
- "decision_lines": [
-  "B-275",
-  "B-276"
- ],
- "working_note": {
-  "built": [
-   "Mended all seven check 6 faults: old rain/river/hum loops, score and hourly chime retired; gulls and ship horns named by rows; twelve mixes play their own layers at file lufs; office_clock ticks once a second, tea_stall and winch play their layer timings; crane and fish_boxes natural gaps with fish_boxes recipe restored; placed hours wrap past midnight; stopTagged keeps names",
-   "Numbers 0.15, 0.4, 0.35, 1.2, 0.7 (and weather 0.45, 0.15) moved to data/sounds.json sound_rules with src",
-   "Dates in ordinary talk by timetables talk.dates_in_talk limits; test/builder/c2b_dates_talk.mjs plays talks and hears date, weekday and Christmas run-up lines",
-   "All eight C2b oracles pass on seed 1990 (build 1cdf2853951b); O2 to O8 pass on seed 20261207 (1cdf2853951b) and O1 passed on seed 20261207 (60c3e6053baa, before only the behaviour-neutral weather fall-back data move); S01 walk A4 O2 passes alone on 1cdf2853951b"
-  ],
-  "next": [
-   "S01 walk A4 O2 passed alone on 1cdf2853951b here (both seeds, 8,240 steps each); the verifier still runs its own deciding pass",
-   "Not built yet: SND-34 voice pool, SND-31 word-clarity, 8.4.1 sides/pans; live talk does not pick the date templates",
-   "If an ear pass finds the mix_synth filters or bed levels off, the levels are pinned to each file's lufs_integrated in data/sounds.json mixes and mix_synth"
-  ],
-  "files": [
-   "src/audio.js: bed_mixes per-mix layer player with biquad RMS calibration, loop_timed cycles, old loops/score retired, gulls/horn by rows, stopTagged keeps name",
-   "src/sound_hook.js: sound_rules from data, placedHoursOk wraps midnight, reconcile keys bed mix, dateLine/talkDateSituations from timetables",
-   "src/talk_lines.js: date lines in fb small talk with per-person day and shared Christmas caps",
-   "data/sounds.json: sound_rules, mix_synth, fish_boxes recipe restored, crane/fish_boxes gaps, loop_timed flags",
-   "data/timetables.json: shared Christmas share divisors",
-   "src/game/ledgerx.js + src/game/pieces/life.js: old hourly chime and life.time retired",
-   "test/builder/c2b_dates_talk.mjs: plays talks and hears the date lines"
-  ],
-  "tests_ran": [
-   {
-    "test": "C2b O1 seed 1990 (build 1cdf2853951b)",
-    "result": "pass: 0 misses, named -31.1 unnamed -120, crane 1 strike of 2 allowed, fish_boxes 3 of 9, office_clock share 0.009, fish_boxes share 0.010, tea_stall silent at 11:00"
-   },
-   {
-    "test": "C2b O2-O8 seed 1990 (build 1cdf2853951b)",
-    "result": "pass all, exit 0"
-   },
-   {
-    "test": "C2b O2-O8 seed 20261207 (build 1cdf2853951b)",
-    "result": "pass all, exit 0"
-   },
-   {
-    "test": "C2b O1 seed 20261207 (build 60c3e6053baa)",
-    "result": "pass: 0 misses, same mends; final build differs only in the weather fall-back data move (same values) and an unused import"
-   },
-   {
-    "test": "test/builder/c2b_dates_talk.mjs seed 1990 (build 1cdf2853951b)",
-    "result": "pass: talk lines heard at day 0, cap per person per day, run-up line on day 30"
-   },
-   {
-    "test": "harness/numbers.mjs; dead_rules.mjs; determinism_lint.mjs; data_validator.py --data data",
-    "result": "0 over in 118 files; 0 dead rules; 0 in 122 simulation files; 0 failures in 294 files"
-   },
-   {
-    "test": "S01 walk test/oracles/A4 O2 alone",
-    "result": "pass both seeds alone on 1cdf2853951b: 8,240 steps each, fastest 10-step move 0.267 m (max 1.008), walls 0, at door 2.14 m, prompt Go into Mickey's, in 1 step, faults 0, page errors 0"
-   }
-  ]
- },
- "minutes": 63,
- "faults": [],
- "next_action": "verify C2b attempt 2 on this branch; the seven check 6 faults are mended (B-275, B-276); all eight C2b oracles pass and S01 walk A4 O2 passes alone"
+ "next_action": "The third and last attempt, by build/RECOVERY/C2b.md on stage-1-build: bring attempt 2's work back whole, then make its three mends."
 }
