@@ -191,7 +191,7 @@ function faces(x) {
     P.alert = { x: t.x, z: t.z, t: T.lookHeldRealSeconds };
     const bad = x.things.some((q) => q.knows[P.id] && (q.what === 'missed' || q.what === 'searched'));
     if (bad) x.turn = { id: P.id, at: G.played + T.lookHeldRealSeconds };
-    note(`${P.def.name} looked at him a moment too long${bad ? ', then turned his back' : ''}. He knows about last night, Tom thinks.`, 'note', 'back-look-' + P.id + '-' + dayNow(), { who: P.id, how: 'Saw him looking', sure: 'thinks so' });
+    note(`${P.def.name} looked at him a moment too long${bad ? ', then turned his back' : ''}. He knows about last night, Frank thinks.`, 'note', 'back-look-' + P.id + '-' + dayNow(), { who: P.id, how: 'Saw him looking', sure: 'thinks so' });
     break;
   }
   if (x.turn && G.played >= x.turn.at) {

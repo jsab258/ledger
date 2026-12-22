@@ -10,7 +10,10 @@
 // This file is the only one that holds the names.
 import VERBS_TEXT from '../data/verbs.json' with { type: 'text' };
 
-const BOOK = JSON.parse(VERBS_TEXT).controls.rows;
+const CONTROLS = JSON.parse(VERBS_TEXT).controls,
+  BOOK = CONTROLS.rows;
+// how long a button with two acts is held for its held act (data/verbs.json controls.holds)
+export const TAP_OR_HOLD_S = CONTROLS.holds.tap_or_hold_s;
 
 // ---------- the pad, by position ----------
 // The standard layout's buttons (W3C Gamepad, "standard" mapping) by the verb book's position names.
@@ -297,6 +300,21 @@ export function keyIs(code, id, act) {
   if (r.codes.includes(code)) return true;
   const a = act && ACTS.find((x) => x.row === id && x.act === act);
   return !!(a && a.also && a.also.includes(code));
+}
+// B4f (Finish 1; AX-05, data/ui-text.json ax.hold_as_tap): a control that acts while it is held. By default the act lasts
+// as long as the hold; with Settings' Holds as taps one press starts it and the next stops it (a row's toggle_alternative).
+// down: is the control down now. Answers whether the act is on; live false (he is not free to do it) lets a toggle go.
+const HELD = {};
+export function heldAct(id, down, asTap, live = true) {
+  const h = HELD[id] || (HELD[id] = { was: false, on: false });
+  if (!asTap) h.on = down;
+  else if (!live) h.on = false;
+  else if (down && !h.was) h.on = !h.on;
+  h.was = down;
+  return h.on && live;
+}
+export function dropHeldActs() {
+  for (const id in HELD) HELD[id].on = false;
 }
 // The pad button index of a row (null for a stick or a menu's own reading)
 export const button = (id) => (BY[id] ? BY[id].button : null);

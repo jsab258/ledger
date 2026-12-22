@@ -69,7 +69,7 @@ function readPaper() {
   const p = x.papers[d];
   x.read[d] = true;
   panel(`<h2>The paper, ${DAYS[d % N_D]}</h2><p>The local page.</p>${p.lines.length ? p.lines.map((l) => `<p>${esc(l.text)}.</p>`).join('') : '<p>Tides, a jumble sale at the chapel hall, and the Harbour Board minutes.</p>'}<p><button data-act="close">Fold it</button></p>`, 'paper');
-  for (const l of p.lines) if (/Tom|Mickey's/.test(l.text)) write(`The paper has it: ${l.text}.`, { key: 'paper:' + l.e, who: 'alison', how: 'Read it in the paper' });
+  for (const l of p.lines) if (/Frank|Tom|Mickey's/.test(l.text)) write(`The paper has it: ${l.text}.`, { key: 'paper:' + l.e, who: 'alison', how: 'Read it in the paper' });
 }
 // ---- street happenings (A18): placed by the town's state and the hour, never by dice ----
 function states() {

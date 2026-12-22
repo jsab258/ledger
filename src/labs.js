@@ -189,7 +189,16 @@ export function newDriveRun(drill) {
 // One logic step of a driving drill. ctx: { tom, car, hb } (hb: keys.Space or the pad's B held). G.weather.wet is
 // switched by the run's pendingWet at the start of the step (main.js) so the drive log and the trace agree.
 export function stepDriveRun(run, ctx, dt) {
-  if (run.done) return run;
+  if (run.done || run.missed) return run;
+  // B4f (Finish 7): a drill won only by a clean drive (data: won_clean) is missed the moment the cab hits anything, is
+  // wrecked or puts its nose over the edge; nothing after that completes it, and its banner says why until the Reset
+  const w = run.drill.won_clean;
+  if (w) {
+    const c = ctx.car,
+      nose = c.z + Math.cos(c.ang) * w.nose_m;
+    run.missed = ctx.hit ? 'hit' : Math.max(c.z, nose) > w.edge_y || c.x < w.x0 || c.x > w.x1 ? 'over' : null;
+    if (run.missed) return run;
+  }
   const g = run.goals[run.goalIndex];
   if (!g) {
     if (run.goals.length) run.done = true;
@@ -237,6 +246,7 @@ export function stepDriveRun(run, ctx, dt) {
 }
 export function driveCue(run) {
   if (run.done) return run.drill.done || 'complete';
+  if (run.missed) return run.drill.won_clean['missed_' + run.missed];
   const g = run.goals[run.goalIndex];
   return g ? cueOf(g) : '';
 }

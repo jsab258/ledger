@@ -86,7 +86,7 @@ export const CAST = [
     card: {
       who: 'A docker for thirty years until the scheme went in 1989. Mickey kept him on for the door and the rank. Big, slow, sees everything on the street and forgets none of it.',
       speak:
-        'Slow, heavy, friendly on the surface and transactional underneath. Respects strength and cash, in that order. Calls Tom "boss" now and then.',
+        'Slow, heavy, friendly on the surface and transactional underneath. Respects strength and cash, in that order. Calls Frank "boss" now and then.',
       lines: ['Boss. You want the door watched or you want it watched proper? Different money.'],
       life: "Lives on Chapel Lane. Breakfast at Rinaldi's, fish from Brenda Laverack at dinner time. Knows every docker who was laid off and where each one drinks his tea now.",
       fire: 'Was on the rank till midnight that night and saw nothing, he says. The row was dark by one.',
@@ -191,7 +191,7 @@ export const CAST = [
     sched: week('june'),
     card: {
       who: "Mickey Suddaby's estranged daughter, back from the south for the funeral and staying at Regent House until Friday. She wants nothing from the office and says so.",
-      speak: 'Cool, clipped, tired. Polite the way you are to a stranger. Does not ask Tom about himself.',
+      speak: 'Cool, clipped, tired. Polite the way you are to a stranger. Does not ask Frank about himself.',
       lines: ["I want nothing from that office. I'll say it as often as you need."],
       life: 'Left Meridian at nineteen. A teacher of adults at a college down south. She is collecting a box of photographs and going home on Friday.',
       fire: 'She was not here. She says her father always had a reason to be out at night.',
@@ -796,7 +796,7 @@ export const CAST = [
     },
     sched: week('sylvia'),
     card: {
-      who: 'She keeps Regent House, the boarding house on Quay Street where Tom has a room. Mickey paid his first week.',
+      who: 'She keeps Regent House, the boarding house on Quay Street where Frank has a room. Mickey paid his first week.',
       speak: 'Starched, sharp, house rules first. Thaws for a lodger who pays and wipes his feet.',
       lines: ["Rent's Friday, and Friday means Friday."],
       life: 'Twenty-six years of lodgers: ferry crews, reps, men between ships. Knows what time every lodger comes in.',
@@ -965,7 +965,7 @@ export const CAST = [
     sched: week('pc'),
     card: {
       who: 'A police constable from the town station, sent down Quay Street when someone has made a statement.',
-      speak: 'Formal, a bit stiff, by the book. Calls Tom "sir".',
+      speak: 'Formal, a bit stiff, by the book. Calls Frank "sir".',
       lines: ["I'd like you to come along to the station, sir. It's better done without a fuss."],
       life: 'Three years in uniform.',
       fire: 'It is a CID matter. He would not know.',

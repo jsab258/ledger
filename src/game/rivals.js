@@ -235,7 +235,7 @@ function eyesSaw() {
           k = E && KINDS[E.kind];
         if (!k || (m.src !== 'saw' && m.src !== 'self') || k.word || (k.val >= 0 && k.sev < T.learnsHarmlessFromNewsworthy)) continue;
         if (x.r[id].sightings.some((s) => s.by === eye && s.e === E.id)) continue;
-        learns(id, eye, k.truth(E).replace(/^Tom /, 'he '), E.id, E.t);
+        learns(id, eye, k.truth(E).replace(/^(?:Frank|Tom) /, 'he '), E.id, E.t);
       }
     }
 }

@@ -173,7 +173,7 @@ export function nameLevel(P) {
 }
 
 export function callName(P) {
-  if (P.id === 'sheila') return G.story.flags.sheilaNamed ? 'Tom' : 'new management';
+  if (P.id === 'sheila') return G.story.flags.sheilaNamed ? 'Frank' : 'new management';
   return NAMES[nameLevel(P)];
 }
 

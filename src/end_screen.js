@@ -108,12 +108,12 @@ export function endHTML() {
   return `<div class="masthead">Meridian Evening Mail</div><p style="text-align:center;font-size:11px;letter-spacing:.1em">SATURDAY 20 OCTOBER 1990, THE WEEK ON QUAY STREET</p>
   <h1>${esc(CHOICE[f.choice] || CHOICE.silent)}</h1>${
     truth
-      ? `<p><b>Playtest view: the truth beside the Ledger.</b> This part shows what Tom could never know. It can be switched off in Settings.</p>
+      ? `<p><b>Playtest view: the truth beside the Ledger.</b> This part shows what Frank could never know. It can be switched off in Settings.</p>
   <p>The street calls him <b>${esc(NAMES[townLevel()] || 'nothing yet')}</b>. Sheila Dunn calls him <b>${esc(callName(G.people.sheila))}</b>. The street knew ${known} ${known === 1 ? 'thing' : 'things'} about him by name. His Ledger had ${right} of them and missed ${blind}.</p>
   <h2>Playtest view: what the town truly knows, beside what his Ledger believed</h2><table><tr><th>What happened</th><th>The truth: who knows</th><th>His Ledger: who he thought knew</th><th>The gap</th></tr>${rows}</table>
   <h2>Playtest view: who told whom</h2><div>${told || 'Nobody told anybody anything. A quiet week.'}</div>
   <h2>Playtest view: what each person calls him</h2><table><tr><th>Person</th><th>Calls him</th><th>Feeling</th><th>Knows</th></tr>${calls}</table>`
-      : '<p>The truth view is switched off in Settings: this page shows only what Tom knows.</p>'
+      : '<p>The truth view is switched off in Settings: this page shows only what Frank knows.</p>'
   }
   <h2>Money</h2><p>Clean, from the fare book: ${money(m.earnedClean)} across ${m.fareCount} fares. Dirty, from the night: ${money(m.earnedDirty)}. Put through the book: ${money(m.washed)}${m.booksOff ? ', of which ' + money(m.booksOff) + ' the book could not hide' : ''}. In his pocket ${money(m.clean)}, in the tin ${money(m.dirty)}.${f.oweAgar ? ' He owes Agar & Co ' + money(f.oweAgar) + '.' : ''}</p>
   <h2>The week in numbers</h2><p>Talks ${G.stats.talks} (voiced live ${G.stats.live}, written lines ${G.stats.fallback}). Things said to his face ${G.stats.comebacks}. Tellings between people ${G.transfers.length}. Loudness at the end ${loudness().toFixed(1)}. Played ${Math.round(G.played / 60)} minutes.</p>

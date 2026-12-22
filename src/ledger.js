@@ -52,8 +52,8 @@ export function ledgerTalking(A, B) {
       who: p.id,
       what:
         pair.length > 1
-          ? `Heads together with ${lowerFirst(shownAs(pair[0] === p ? pair[1].id : pair[0].id))}, eyes on Tom`
-          : 'Head together with a passer-by, eyes on Tom',
+          ? `Heads together with ${lowerFirst(shownAs(pair[0] === p ? pair[1].id : pair[0].id))}, eyes on Frank`
+          : 'Head together with a passer-by, eyes on Frank',
       how: 'Saw it',
       sure: 'a guess',
     });
@@ -340,9 +340,9 @@ function bookCall(P, c) {
     kind: 'call',
     who: P.id,
     key: 'call:' + P.id,
-    what: `Calls Tom '${c}'`,
+    what: `Calls Frank '${c}'`,
     how: 'Heard it',
-    why: `Now calls Tom '${c}'`,
+    why: `Now calls Frank '${c}'`,
     by: P.id,
   });
 }

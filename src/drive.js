@@ -405,6 +405,7 @@ export function stepCar(dt, inp) {
     c.ang = a0;
     c.v = 0;
     QR.seat(c, true);
+    QR.CAB.held = true;
   }
   // a crash, said in words at once with what it has done to the car (ER-CORE-02, ER-DRIVE-08)
   for (const h of QR.CAB.hits) {

@@ -103,7 +103,7 @@ import {
   doAct,
   actContext,
 } from './player.js';
-import { ACTS, button, setDevice, padKind, CTL, onDevice, fill, fillHTML, chip, row as ctlRow } from './controls.js';
+import { ACTS, button, setDevice, padKind, CTL, onDevice, fill, fillHTML, chip, row as ctlRow, heldAct, dropHeldActs, TAP_OR_HOLD_S } from './controls.js';
 import {
   initTraffic,
   makeSpareBodies,
@@ -758,7 +758,7 @@ function showAsk() {
 const padWas = { block: false, wait: false, rear: false, back: false, slip: false, sq: null, r2: false, l2: false, horn: false, lx: 0, ly: 0 };
 const BTN = (id) => button(id);
 // a D-pad press held this long is the held act, not the tapped one (KCD2's held D-pad torch; the verb book's "(held)")
-const PAD_HOLD_S = 0.4;
+const PAD_HOLD_S = TAP_OR_HOLD_S; // data/verbs.json controls.holds
 // The acts a press reaches by context, from the table: [button, act]
 const padActs = (c) => ACTS.filter((a) => a.context === c || a.context === 'all').map((a) => [BTN(a.row), a.act]).filter(([b]) => Number.isInteger(b));
 const PAD_ACTS = { foot: padActs('foot'), car: padActs('car') };
@@ -868,7 +868,11 @@ function padStep() {
       padWas.sig = sig;
       // held things: R1 guards in a fight, D-pad down passes the time on foot
       const fightOn = F.on && F.rung >= RULES.ladder.strikeRung;
-      const guard = fightOn && held(BTN('key.fight_guard'));
+      const asTap = !!G.settings.holdAsTap; // Settings: Holds as taps (AX-05), off to begin with
+      const guard = heldAct('key.fight_guard', held(BTN('key.fight_guard')), asTap, fightOn);
+      // B4f (Finish 1, his word of 21 Dec: "sprint on the pad lasts only while L3 is held"): L3 held runs, as Shift held
+      // does, and let go he is back to his walk; the click that toggles is only the setting's
+      pad.run = heldAct('key.run', held(BTN('key.run')), asTap, G.story.phase === 'play' && !G.tom.inCar);
       if (padWas.block !== guard) fightBlock((padWas.block = guard));
       // B3b: the verb book puts two acts on each of two D-pad buttons, tapped and held: D-pad down tapped stands
       // about (key.sit), held waits (key.wait); D-pad left tapped looks at the watch (key.watch), held is the torch
@@ -1021,7 +1025,6 @@ function padStep() {
       continue;
     }
     const c = actContext();
-    if (c === 'foot' && press[BTN('key.run')]) pad.run = !pad.run; // L3 a toggle (verb book key.run)
     if (c === 'car' && press[BTN('key.car_horn')]) onKey('KeyH'); // the horn (game/cars.js)
     // the strike's button: a tap strikes, held a heavy, on foot as in a fight (verb book key.strike, key.strike_heavy;
     // CS-01: there is no fight mode to be in first); in a front-up it steps it on; there is no finish in stage 1 (RT2-11, light)
@@ -1058,7 +1061,7 @@ function padStep() {
   if (!seen && (pad.x || pad.y || pad.cx || pad.cy || pad.gas || pad.brake || pad.hb || pad.rear)) {
     // the pad has gone: nothing is held
     pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0;
-    pad.hb = pad.rear = false;
+    pad.hb = pad.rear = pad.run = false;
   }
 }
 // ---------- the measures screen ----------
@@ -1288,7 +1291,7 @@ function placeLabStart(drill, was = null) {
     standInRoom(sp);
   }
   for (const k in keys) keys[k] = false;
-  pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0; pad.run = false;
+  pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0; pad.run = false; dropHeldActs();
   resetCarMove();
   QR.stopCabSound();
   setPaused(false, 'a lab drill');
@@ -1433,6 +1436,7 @@ function placeDriveStart(drill) {
   pad.x = pad.y = pad.cx = pad.cy = pad.gas = pad.brake = 0;
   pad.run = false;
   pad.hb = false;
+  dropHeldActs();
   lab = newDriveRun(drill);
   lab.drive = true;
   G.lab = lab;
@@ -2201,7 +2205,7 @@ function logic(dt) {
       tomTarget();
       footsteps(dt);
       if (lab.drive) {
-        stepDriveRun(lab, { tom: G.tom, car: drivenCar(), hb: !!keys.Space || !!pad.hb }, dt); // the car he drives (1.2.10: a parked car he took, else the cab)
+        stepDriveRun(lab, { tom: G.tom, car: drivenCar(), hb: !!keys.Space || !!pad.hb, hit: (G.tom.inCar && (QR.CAB.hits.length > 0 || QR.CAB.held)) || !!(G.x && G.x.cars && G.x.cars.wrecked) }, dt); // the car he drives (1.2.10: a parked car he took, else the cab)
         stepChase(dt);
         stepTakeCar(!!keys.KeyE); // 1.2.10: the parked car's timed entry and held-E force
         stepBoot(); // GV-01: the boot's timed opening and shutting

@@ -127,6 +127,7 @@ export const G = Object.assign(freshState(), {
     // take their defaults from data/ui-text.json's rows (src/ax_options.js axDefaults, set in ui.js initUI)
     sens: 1,
     invertY: false,
+    holdAsTap: false, // AX-05 (data/ui-text.json ax.hold_as_tap): the run and the guard by a press, not a hold
     touch: false,
     hints: true,
     bloom: true,

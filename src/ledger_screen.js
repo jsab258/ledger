@@ -177,7 +177,7 @@ export function tomKnows(P) {
       );
     else if (e.kind === 'open')
       out.push('Open between them: ' + dot(e.what) + (e.day ? ' ' + dot(e.day) : ''));
-    else if (e.kind === 'call') out.push(`This person ${e.what.replace(/^Calls Tom/, 'has called him')}.`);
+    else if (e.kind === 'call') out.push(`This person ${e.what.replace(/^Calls (?:Frank|Tom)/, 'has called him')}.`);
   }
   const kn = Object.keys(G.ledger.names || {})
     .filter((k) => G.people[k] && k !== P.id)
@@ -335,7 +335,7 @@ export function ledgerHTML() {
           : '<div class="was">No name learned yet.</div>');
     } else
       main =
-        '<div class="lh">Nobody yet. A page is opened for each person Tom meets or catches looking.</div>';
+        '<div class="lh">Nobody yet. A page is opened for each person Frank meets or catches looking.</div>';
   } else if (LS.part === 'daybook') {
     const days = [];
     for (let d = day(); d >= 0; d--) days.push(d);
@@ -348,7 +348,7 @@ export function ledgerHTML() {
     main = `<div class="week"><b>The week so far</b><br>${weekSoFar().map(esc).join('<br>')}</div><h2>${dateText(LS.dayIdx * 1440)}</h2>`;
   } else if (LS.part === 'open') {
     main =
-      '<h2>Waiting on Tom</h2><div class="was">A day is written only where somebody said one. Closed lines are ruled off and stay.</div>';
+      '<h2>Waiting on Frank</h2><div class="was">A day is written only where somebody said one. Closed lines are ruled off and stay.</div>';
   } else {
     main = '<h2>Money</h2><div class="was words">' + esc(G.hooks.moneyWords ? G.hooks.moneyWords() : '') + '</div>';
   }
@@ -364,7 +364,7 @@ export function ledgerHTML() {
   return (
     `<h1>THE LEDGER</h1><div class="ltabs">${chipOf(names('key.ledger_part')[0], 'key.ledger_part', 0)}${tabs}${chipOf(names('key.ledger_part')[1] || '', 'key.ledger_part', 1)}<span style="flex:1"></span><button data-close="1">Close</button></div>${askLine}` +
     `<div class="lbody">${side ? `<div class="lside">${side}</div>` : ''}<div class="lmain" id="lmain">${main}</div></div>` +
-    `<div class="lfoot"><span>Only what Tom believes, from what he saw and heard. Eyes he did not notice are not in here.</span><span>${fillHTML('{key.ledger_move}: entries and pages. {key.ledger_close}: close.')}</span></div>`
+    `<div class="lfoot"><span>Only what Frank believes, from what he saw and heard. Eyes he did not notice are not in here.</span><span>${fillHTML('{key.ledger_move}: entries and pages. {key.ledger_close}: close.')}</span></div>`
   );
 }
 

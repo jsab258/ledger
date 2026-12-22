@@ -115,8 +115,11 @@ export function serialize() {
 // Answers false when the save cannot be read, else what the load still has to put back once the people
 // are made again: { people, clock, traffic, view, timers, fight } (each null in a save converted from version 4;
 // view, timers and fight also null in a version 5 save made before they were held).
+// B4f (Finish 7; canon, 24 Nov: Tom is Frank Nowak, Tommy is Frankie): a week saved while the game still called him Tom
+// holds that name in the Ledger's lines and what people call him; nobody else in the town has it, so it is read as Frank
+const hisName = (json) => (/\bTom(my)?\b/.test(json) ? json.replace(/\bTommy\b/g, 'Frankie').replace(/\bTom\b/g, 'Frank') : json);
 export function restore(json) {
-  const o = convertSave(JSON.parse(json));
+  const o = convertSave(JSON.parse(hisName(json)));
   if (!o) return false;
   letGoOldFight(o); // B4: a save from before the fight was held in it lets go the people it left in one
   for (const k of KEYS) if (o[k] !== undefined) G[k] = o[k];

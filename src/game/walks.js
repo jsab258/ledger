@@ -144,7 +144,7 @@ async function reach(w) {
   opts.push(['threaten', 'Say what happens to people who talk.']);
   if (k.damage) opts.push(['put it right', `Offer ${quid(W.putRightPence)} for the mending.`]);
   opts.push(['let go', 'Step aside.']);
-  const what = k.truth(E).replace(/^Tom /, 'you ').replace(/^A man /, 'a man ');
+  const what = k.truth(E).replace(/^(?:Frank|Tom) /, 'you ').replace(/^A man /, 'a man ');
   const i = await scene(() => choose(P.id, w.asked ? '"I have said all I am saying to you."' : w.aftermath ? `"Somebody has been at it in the night: ${w.aftermath}. I am going to ring the police."` : `"I saw it. I saw ${/^you /.test(what) ? what : 'what you did'}. I am going to ring them."`, opts.map((o) => o[1])));
   const choice = opts[i][0];
   const r = EYES.fns.reached(choice, s);

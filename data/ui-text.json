@@ -2879,10 +2879,10 @@
    },
    {
     "id": "key.run",
-    "verb": "Run (on the pad a click toggles it)",
+    "verb": "Run (while it is held; Settings' Holds as taps makes a press a toggle)",
     "context": "foot",
     "key": "Shift (held)",
-    "pad": "left stick click (LS / L3), a toggle",
+    "pad": "left stick click (LS / L3), held",
     "hold": true,
     "toggle_alternative": true,
     "rebindable": true,
@@ -5609,14 +5609,14 @@
     "id": "ax.hold_as_tap",
     "ax": "AX-05",
     "label": "Holds as taps",
-    "line": "Any action you must hold becomes one press to start and one to stop.",
+    "line": "Running and guarding take one press to start and one to stop, in place of a hold.",
     "values": [
      "on",
      "off"
     ],
     "default": "off",
     "page": "accessibility",
-    "src": "AX-05, 6.6 (every hold has a toggle)",
+    "src": "AX-05, 6.6 (every hold has a toggle); its line says what it covers as built (B4f, 22 Dec 2026: the run and the guard, the two holds that are a button's only act in play); the switch is src/ui.js settingsHTML holdAsTap",
     "kind": "option",
     "chosen": false
    },

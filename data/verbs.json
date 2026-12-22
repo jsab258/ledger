@@ -8,7 +8,7 @@
    "id": "walk",
    "verb": "walk, run, walk slowly, turn",
    "group": "body",
-   "pad": "left stick (a light touch walks slowly); a left stick click toggles running",
+   "pad": "left stick (a light touch walks slowly); the left stick clicked and held runs",
    "keys": "W A S D; Shift held runs; Z held walks slowly",
    "talk": "none (never by talk: typing never moves Frank)",
    "objects": "a place",
@@ -1615,6 +1615,10 @@
  ],
  "controls": {
   "about": "Every binding, one row each, by context: the layout of CONTROLS-PROPOSAL-2026-12-07 as revised, approved by him on 7 Dec 2026 18:03 ('Controls ok'; use on A / Cross, grab on Y / Triangle). Defaults only: every act rebindable, every hold toggleable. A hold that shares its button with a tap act is reached with holds as taps through the pick (tap_route), so no press does two acts. verbs names the verb rows each binding reaches; every verb row is reached on both devices. ui-text.json's key table is built from these rows by verbs/build_keys.py.",
+  "holds": {
+   "tap_or_hold_s": 0.4,
+   "src": "builder's first value (B3b): a D-pad press held this long is the held act of its button, not the tapped one (KCD2's held D-pad torch); moved here from src/main.js (B4f Finish 5: the pad's hold time is read from data)"
+  },
   "contexts": {
    "foot": "walking in the town or a room",
    "fight": "in a fight",
@@ -1670,9 +1674,9 @@
    {
     "id": "key.run",
     "context": "foot",
-    "act": "Run (on the pad a click toggles it)",
+    "act": "Run (while it is held; Settings' Holds as taps makes a press a toggle)",
     "keys": "Shift (held)",
-    "pad": "left stick click (LS / L3), a toggle",
+    "pad": "left stick click (LS / L3), held",
     "hold": true,
     "toggle_alternative": true,
     "hint_names": [
@@ -1684,7 +1688,7 @@
      "flee",
      "chase"
     ],
-    "src": "verb book (CONTROLS-1): on foot; GTA VI, KCD2"
+    "src": "verb book (CONTROLS-1): on foot; GTA VI, KCD2; held on the pad as on the keys by his word of 21 Dec 2026 (B4f Finish 1: sprint lasts only while L3 is held); toggle_alternative names the setting ax.hold_as_tap (data/ui-text.json, AX-05)"
    },
    {
     "id": "key.look",

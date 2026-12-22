@@ -124,7 +124,7 @@ export function jobClock() {
     j.st = 'missed';
     fl()['job' + j.n] = 'noshow';
     seed('no_show', ['ron', j.n === 1 ? 'hal' : 'wayne']);
-    logLine('Tom never turned up for ' + JOBS[j.n].name, 'job');
+    logLine('Frank never turned up for ' + JOBS[j.n].name, 'job');
   }
 }
 
@@ -212,7 +212,7 @@ export function watchStep(dt) {
       P.ang = Math.atan2(t.x - P.x, t.z - P.z);
       goToPoint(P, t.x, t.z, W.beatWalkMetresPerSecond);
       sub(fill('"You. With the bag. Stop there a minute." Stand and let him look, or run ({key.run}).'), 'PC Ibbotson', 'over', W.subtitleRealSeconds);
-      logLine('The constable called out to Tom with the bag', 'police');
+      logLine('The constable called out to Frank with the bag', 'police');
     }
     return;
   }
@@ -233,7 +233,7 @@ export function watchStep(dt) {
       w.lost = 0;
       w.look = 0;
       sub('"Oi! Stop!" A whistle behind you.', 'PC Ibbotson', 'over', W.subtitleRealSeconds);
-      logLine('Tom ran from the constable with the bag', 'police');
+      logLine('Frank ran from the constable with the bag', 'police');
       t.noiseP = Math.max(t.noiseP, RULES.police.runningNoiseMetres);
     }
     return;

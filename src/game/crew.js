@@ -139,7 +139,7 @@ function sideFight(f, live, dt, putDown) {
         m.with = false;
         m.hurt = 0;
         f.heldBy = null;
-        tell(`${nameOf(P.id)} is down. The second man turns back to Tom.`, '', N_TELL_ARG_2_5);
+        tell(`${nameOf(P.id)} is down. The second man turns back to Frank.`, '', N_TELL_ARG_2_5);
         return false;
       }
     }

@@ -34,7 +34,7 @@ const ASKS = {
   ada: [
     ['He sat in that chair every Wednesday for nine years and told me nothing. How is that office, really?', 'Well. That is more than I had out of him in nine years. Drink your tea.', 'Aye. That is what he used to say, and all.'],
     ['Sheila was in the shop. She looks worn. What have you got her doing?', 'Then see she is paid for it. She kept that place standing.', 'Hm. She would not say either.'],
-    ['Somebody said there are more of your cars about than there were. Whose money is that?', 'I would rather know than not. I think.', 'Cars do not buy themselves, Tom.'],
+    ['Somebody said there are more of your cars about than there were. Whose money is that?', 'I would rather know than not. I think.', 'Cars do not buy themselves, Frank.'],
     ['Do you sleep, in that back room? You do not look as if you do.', 'No. I did not think so. Sit a bit longer, then.', 'If you say so.'],
   ],
   alison: [

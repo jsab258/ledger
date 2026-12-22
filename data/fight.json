@@ -938,6 +938,13 @@
    "src": "1.3.2 \"The slower-fights assist makes wind-ups 25% longer\""
   },
   {
+   "key": "fight.heavy_when_held_ms",
+   "value": 320,
+   "unit": "ms",
+   "group": "fight",
+   "src": "key.strike_heavy \"Strike, held: a heavy blow\" (data/verbs.json); the length is the prototype's own first value, moved here from the code (B4f Finish 5: the pad's hold time is read from data); on the pad and on the mouse alike"
+  },
+  {
    "key": "fight.pick_up_within_m",
    "value": 1.5,
    "unit": "m",

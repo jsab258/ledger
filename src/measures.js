@@ -93,7 +93,7 @@ export const ASKS = [
   {
     id: 'bus',
     fromGameMinute: 1440 + ASKING.busAskFromHour * 60, // Tue 9.30am
-    question: 'Who saw Tom come off the ferry on Monday?',
+    question: 'Who saw Frank come off the ferry on Monday?',
     where: 'People, or the Day book under Monday',
     target: (row) =>
       row.entry &&
@@ -112,7 +112,7 @@ export const ASKS = [
   {
     id: 'call',
     fromGameMinute: ASKING.callAskDayIndex * 1440 + ASKING.callAskFromHour * 60, // Thu 10am
-    question: 'What does Ron Kirby call Tom now?',
+    question: 'What does Ron Kirby call Frank now?',
     where: "People, on Ron Kirby's page",
     target: (row) => row.entry && row.entry.kind === 'call' && row.entry.who === 'ron' && isLive(row.entry),
   },

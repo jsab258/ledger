@@ -71,6 +71,7 @@ export const CAB = {
   touch: 9,
   crushV: 0,
   hits: [], // what this frame's steps met: { v: closing metres a second, kind, x, z }
+  held: false, // B4f: put back this frame at the town's edge or water (drive.js deepIn)
   live: false,
   o: [0, 0, 0],
 };
@@ -233,6 +234,7 @@ export function stepCab(dt, inp, power, traffic) {
   const v = CAB.veh,
     k = CAB.k;
   CAB.hits.length = 0;
+  CAB.held = false;
   weatherNow();
   v.powerScale = power;
   CAB.acc = Math.min(CAB.acc + dt, 14 * STEP);

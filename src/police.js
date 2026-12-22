@@ -38,7 +38,7 @@ export function policeStep(dt) {
     P.hold = true;
     P.mark = '!';
     a.rt = 0;
-    logLine((a.violent ? 'DS Ellis' : 'A constable') + ' came down Quay Street for Tom', 'police');
+    logLine((a.violent ? 'DS Ellis' : 'A constable') + ' came down Quay Street for Frank', 'police');
   }
   if (a.st === 'come' || a.st === 'chase') {
     a.rt -= dt;
@@ -95,7 +95,7 @@ export function arrestNow(P) {
 async function arrestScene(P, a) {
   a.st = 'talk';
   const E = a.e ? G.ev[a.e] : null,
-    what = E ? KINDS[E.kind].truth(E).replace(/^Tom /, 'you ') : 'yesterday';
+    what = E ? KINDS[E.kind].truth(E).replace(/^(?:Frank|Tom) /, 'you ') : 'yesterday';
   const i = await scene(async () => {
     if (P.id === 'ellis') {
       await say('ellis', 'Mr Nowak. Carol Ellis, CID. Somebody has told me that ' + what + '.');
@@ -247,7 +247,7 @@ export function ellisClock() {
   E.z = POL.arrivesAtZMetres;
   E.route = null;
   E.hold = true;
-  logLine('DS Ellis came down Quay Street asking about Tom. Loudness ' + L.toFixed(1), 'police');
+  logLine('DS Ellis came down Quay Street asking about Frank. Loudness ' + L.toFixed(1), 'police');
 }
 
 export function ellisStep(dt) {

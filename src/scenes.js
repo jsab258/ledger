@@ -219,7 +219,7 @@ const juneIntro = () =>
     meet(P_('june'));
     P_('june').mind.fam = STORY.juneFamiliarityOnMeeting;
     fl().metJune = 1;
-    await say('june', "You're Tom. June Suddaby. His daughter, for what that was worth to either of us.");
+    await say('june', "You're Frank. June Suddaby. His daughter, for what that was worth to either of us.");
     await say(
       'june',
       "I'm here for a box of photographs and I go home Friday. I want nothing from that office. I'll say it as often as you need.",
@@ -576,7 +576,7 @@ const ellisTalk = () =>
       fl().blamedSheila = 1;
       await say('ellis', "I have. She's very good. Thirty-one years of very good.");
     } else await say('ellis', 'No. They never do, first time.');
-    note('DS Ellis is asking the street about Tom. She is here about the fire.', 'police', 'ellis', {
+    note('DS Ellis is asking the street about Frank. She is here about the fire.', 'police', 'ellis', {
       who: 'ellis',
       how: 'Ellis says',
     });
@@ -676,8 +676,8 @@ const endScene = () =>
       await say(
         'sheila',
         i === 2
-          ? "Go home, Tom. It'll keep till Monday."
-          : 'Right then, Tom. Shut that door behind you. Not the other one. That one stays open now.',
+          ? "Go home, Frank. It'll keep till Monday."
+          : 'Right then, Frank. Shut that door behind you. Not the other one. That one stays open now.',
       );
     } else await say('sheila', 'Shut the door on your way out, new management.');
     heardCall(S);
@@ -1440,7 +1440,7 @@ async function teaSit() {
   if (talkers.length >= 2) {
     sub(`${tomName(talkers[0])} and ${tomName(talkers[1])} stop talking when you look up.`, '', 'over', N_SUB_ARG_3_5);
     note(
-      `${tomName(talkers[0])} and ${tomName(talkers[1])} had their heads together at Rinaldi's and stopped when Tom looked up.`,
+      `${tomName(talkers[0])} and ${tomName(talkers[1])} had their heads together at Rinaldi's and stopped when Frank looked up.`,
       'talking',
       'tea' + day() + talkers[0].id,
       { who: talkers[0].id, sure: 'a guess' },
@@ -1719,7 +1719,7 @@ function proximity() {
   ) {
     f.adaSaw = 1;
     sub("You'll be the Suddaby nephew. You've his walk.", 'A voice from the window above', 'face', N_SUB_ARG_3_6);
-    note("An old woman sits at the window opposite Mickey's. She knew Tom by his walk.", 'note', 'adawin', {
+    note("An old woman sits at the window opposite Mickey's. She knew Frank by his walk.", 'note', 'adawin', {
       who: 'ada',
     });
   }
@@ -1799,7 +1799,7 @@ function lads(dt) {
     if (!fl().ladsNote) {
       fl().ladsNote = 1;
       note(
-        "Cammack's lads stand about outside the video shop on Copper Row, and on the quay late on. They know Tom.",
+        "Cammack's lads stand about outside the video shop on Copper Row, and on the quay late on. They know Frank.",
         'rival',
         'lads',
       );
@@ -1861,7 +1861,7 @@ export function clock() {
       'face',
       N_SUB_ARG_3_8,
     );
-    note("Ada, at the window opposite Mickey's, wants Tom for tea at seven on Wednesday.", 'note', 'adatea', {
+    note("Ada, at the window opposite Mickey's, wants Frank for tea at seven on Wednesday.", 'note', 'adatea', {
       who: 'ada',
       how: 'Passed along the street',
     });

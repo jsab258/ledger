@@ -200,11 +200,11 @@ const OWN = {
 };
 const dayOf = (t) => DAYS[Math.floor((t - TALKING.smallHoursBelongToTheDayBeforeUntilGameMinute) / 1440) % 7]; // the small hours belong to the night before
 export function vocative(P) {
-  if (P.id === 'sheila') return G.story.flags.sheilaNamed ? 'Tom' : 'new management';
+  if (P.id === 'sheila') return G.story.flags.sheilaNamed ? 'Frank' : 'new management';
   const l = nameLevel(P);
   if (l < 2) return '';
   if (l === 2) return P.def.upright || P.def.voice === 'official' ? 'Mr Nowak' : 'Nowak';
-  return l === 3 ? 'Tom' : 'Tommy';
+  return l === 3 ? 'Frank' : 'Frankie';
 }
 function fill(s, P, m, E) {
   const src =
@@ -646,7 +646,7 @@ export function describeMem(P, m) {
     ? m.who === 'tom'
       ? ''
       : ' (thinks it was the new owner, not certain)'
-    : ' (does not know it was Tom: saw only ' +
+    : ' (does not know it was Frank: saw only ' +
       ({ coat: 'a man in a long dark coat', man: 'a man', cab: "one of Mickey's cars" }[m.who] || 'a man') +
       ')';
   return `${k.truth(E)}, ${dayOf(E.t)}${who}. [${how}, ${m.sure > TALKING.soundsSureAboveSureness ? 'sure' : m.sure > TALKING.soundsFairlySureAboveSureness ? 'fairly sure' : 'not sure'}]`;

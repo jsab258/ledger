@@ -717,7 +717,17 @@ export function panel(html, name = 'panel') {
     } catch (e) {
       /* nothing to focus */
     }
+  else padRow();
 }
+// B4f (Finish 5): on a pad there is no pointer, so Settings has a row in hand, lit, from the moment it opens (and from
+// the moment a pad is taken up over the open page); on the keys it opens as before, the first arrow taking the first row
+function padRow() {
+  const book = $('book');
+  if (ui.modal !== 'settings' || CTL.device === 'keys' || book.contains(document.activeElement)) return;
+  const row = book.querySelector('[data-set]');
+  if (row) row.focus({ preventScroll: true });
+}
+onDevice(padRow);
 export function closePanel() {
   show('panel', false);
   ui.modal = null;
@@ -875,7 +885,11 @@ export function settingsHTML() {
     const r = axRow(MOTION_BLUR.id);
     return `<label title="${esc(r.line)}">${esc(r.label)} ${chk(MOTION_BLUR.key)}</label>`;
   })()}
-  <h2>Play</h2><label>Mouse sensitivity ${rng('sens', 0.3, 2.5)}</label><label>Invert vertical look ${chk('invertY')}</label><label>Touch controls ${chk('touch')}</label><label>Show control prompts ${chk('prompts')}</label><label>Show first hints ${chk('hints')}</label>
+  <h2>Play</h2><label>Mouse sensitivity ${rng('sens', 0.3, 2.5)}</label><label>Invert vertical look ${chk('invertY')}</label><label>Touch controls ${chk('touch')}</label><label>Show control prompts ${chk('prompts')}</label>${(() => {
+    // B4f (Finish 1; AX-05): a run or a guard by one press in place of a hold, off to begin with (the row's words are ui-text.json's)
+    const r = axRow('ax.hold_as_tap');
+    return `<label title="${esc(r.line)}">${esc(r.label)} ${chk('holdAsTap')}</label>`;
+  })()}<label>Show first hints ${chk('hints')}</label>
   <h2>Assists</h2><label>Seeing: outline the people he can see who are facing him ${chk('eyes')}</label><label>Slower fights ${chk('slowFights')}</label><label>Driving help ${chk('driveHelp')}</label><label>Longer walks for a witness ${chk('longWalks')}</label><label>Hints again ${chk('hintsAgain')}</label><label>Sound shown in words ${chk('soundShown')}</label>
   <h2>Live talk</h2><label>Let an AI voice what people say when he talks freely ${chk('liveTalk')}</label><p>The game always decides what happens. With this off, people answer in their written lines.</p>
   <h2>Sound</h2>${VOLUMES.map((v) => {

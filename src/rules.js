@@ -6,6 +6,9 @@
 // Light is 0 (black) to 1 (full daylight). Clarity is how well a watcher has him, 0 to 1.
 import { TUNE, TUNE_SCHEDULES, TUNE_PEOPLE } from './game/tune_all.js';
 import { REAL_SECONDS_PER_GAME_HOUR } from './game/data.js';
+import FIGHT_TEXT from '../data/fight.json' with { type: 'text' };
+// a rule whose number is a row of data/fight.json (B-240), read here by its key
+const fightRow = (key) => JSON.parse(FIGHT_TEXT).numbers.find((r) => r.key === key).value;
 export const RULES = {
   time: {
     weekStartsGameMinute: 936, // Monday 3.36pm, off the bus
@@ -627,7 +630,7 @@ export const RULES = {
     hurryAfterGettingUpTimes: 0.7,
     goesHomeAfterBeatingGameMinutes: 600,
     foeHurtHealsPerTick: 0.00002,
-    heavyWhenHeldRealMilliseconds: 320,
+    heavyWhenHeldRealMilliseconds: fightRow('fight.heavy_when_held_ms'), // B4f (Finish 5): the hold that makes a strike a heavy, on the pad and the mouse
   },
 
   crowd: {

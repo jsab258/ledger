@@ -138,10 +138,10 @@ function localIntent(text) {
 async function classify(P, text, pending) {
   const loc = localIntent(text);
   if (!talkAvailable()) return loc;
-  const prompt = `Classify one line a player typed to a character in a text-driven crime game set in England in 1990. The player is Tom, a cab office owner.
+  const prompt = `Classify one line a player typed to a character in a text-driven crime game set in England in 1990. The player is Frank, a cab office owner.
 Reply with only JSON like {"intent":"ask","topic":"me","amount":0,"denies":false}.
 intent is exactly one of: ask (asks a question), smalltalk (greeting or chat), threaten (menaces the character), bribe (offers money or a favour for something), flatter (praise meant to please), lie (denies or gives an account of his own actions, such as an alibi), refuse (says no to what was asked of him), agree (says yes to what was asked of him).
-topic is one of: me (what people know, say or call Tom), fire (the warehouse fire), mickey (his dead uncle Mickey), rivals (Agar, the Widow Jensen, Cammack, Garbutt), debt (money owed), person (asks about another named person), other.
+topic is one of: me (what people know, say or call Frank), fire (the warehouse fire), mickey (his dead uncle Mickey), rivals (Agar, the Widow Jensen, Cammack, Garbutt), debt (money owed), person (asks about another named person), other.
 amount is the number of pounds he offers, or 0. denies is true if he denies having done something.
 ${pending ? 'The character has just asked him: "' + pending + '"\n' : ''}Player typed: ${JSON.stringify(text)}`;
   try {
@@ -217,7 +217,7 @@ function prompt(P, directive, text) {
     : '- Nothing in particular.';
   const hist = T.hist
     .slice(-TALKING.pastTurnsGivenToTheVoice)
-    .map((h) => (h.role === 'user' ? 'Tom: ' : P.def.name + ': ') + h.content)
+    .map((h) => (h.role === 'user' ? 'Frank: ' : P.def.name + ': ') + h.content)
     .join('\n');
   return `You are voicing one character in LEDGER, a grounded British noir game set in Meridian, a fictional port town on the Humber, in October 1990. The docks are dying and nobody has money. Reply with ONLY the words the character says aloud: one to three short spoken sentences. No narration, no stage directions, no quotation marks, no asterisks, no dashes, no lists. Dry northern English understatement, never American.
 
@@ -229,7 +229,7 @@ THEIR LIFE: ${c.life}
 WHAT THEY KNOW OF THE WAREHOUSE FIRE: ${c.fire}
 WHAT THEY KNOW OF THE NAMES IN TOWN: ${c.rivals} (${Object.values(NAME_ONLY).join('; ')}.)
 ${c.secret ? 'WHAT THEY KNOW BUT WILL NOT TELL HIM: ' + c.secret + '\n' : ''}
-WHO THEY ARE TALKING TO: Tom Nowak, 32, nephew of the late Mickey Suddaby, who has inherited Mickey's Cars, the minicab office on Quay Street. Nobody knows anything of his life before and nobody asks.
+WHO THEY ARE TALKING TO: Frank Nowak, 32, nephew of the late Mickey Suddaby, who has inherited Mickey's Cars, the minicab office on Quay Street. Nobody knows anything of his life before and nobody asks.
 ${!P.mind.inh && P.mind.fam < TALKING.strangerBelowFamiliarity ? 'They do not know who he is yet: to them he is a stranger.' : `They ${name ? 'call him "' + name + '"' : 'do not use a name for him yet'}${v ? ' and may address him as "' + v + '"' : ''}.`}
 ${feeling(P)}
 NOW: ${DAYS[day() % 7]}, ${hhmm(hour())}, ${G.weather.rain > TALKING.saysRainingAboveRain ? 'raining' : G.weather.rain > TALKING.saysDrizzleAboveRain ? 'drizzle' : 'dry and overcast'}, at ${G.tom.space === 'street' ? G.tom.zone : ui.roomName || 'indoors'}.
@@ -239,7 +239,7 @@ ${facts}
 
 THE GAME HAS ALREADY DECIDED WHAT HAPPENS IN THIS LINE. Voice exactly this outcome: ${directive}
 ${hist ? '\nSo far:\n' + hist + '\n' : ''}
-Tom says: ${JSON.stringify(text)}
+Frank says: ${JSON.stringify(text)}
 ${P.def.name} replies:`;
 }
 function clean(s) {

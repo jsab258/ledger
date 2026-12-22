@@ -15,7 +15,7 @@ import { bootPrompts, bootAtBoot } from './boot.js'; // B3: GV-01, the cab's boo
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
 import { startTalk } from './talk.js';
-import { ACTS, keyIs, setDevice, CTL, fillHTML, onDevice, row as ctlRow } from './controls.js';
+import { ACTS, keyIs, setDevice, CTL, fillHTML, onDevice, row as ctlRow, heldAct } from './controls.js';
 import { setInside } from './render/effects.js';
 import { OLD } from './render/core.js';
 import { AT_ONCE } from './talk_lines.js';
@@ -255,7 +255,7 @@ export function initPlayer(cv, cameraObj) {
   });
   addEventListener('keyup', (e) => {
     keys[e.code] = false;
-    if (e.code === 'KeyK') fightBlock(false);
+    if (e.code === 'KeyK' && !G.settings.holdAsTap) fightBlock(false);
   });
   addEventListener('blur', () => {
     for (const k in keys) keys[k] = false;
@@ -271,7 +271,7 @@ export function initPlayer(cv, cameraObj) {
     mbtn = e.button;
     mheight = dirHeld(); // B4 (1.3.1, CS-02): the move held at the press gives the blow's height
     // B4 (CS-01: no fight mode; verb:guard): the right mouse held is the guard, fight or none
-    if (e.button === 2) fightBlock(true);
+    if (e.button === 2) fightBlock(G.settings.holdAsTap ? !F.guardHeld : true); // AX-05: held, or a press to start and one to stop
     else if (F.on && F.rung < LAD.strikeRung && e.button === 0) doAct('step it up'); // B3b: the strike's button steps a front-up on (verb book key.strike)
     if (!locked && cv.requestPointerLock && !G.settings.touch) {
       try {
@@ -283,7 +283,7 @@ export function initPlayer(cv, cameraObj) {
     }
   });
   addEventListener('mouseup', (e) => {
-    if (mbtn === 2) fightBlock(false);
+    if (mbtn === 2 && !G.settings.holdAsTap) fightBlock(false);
     // B4 (CS-01, verb:strike): a blow at any time on foot, fight or none; in a front-up the button steps it on instead
     const fronting = F.on && F.rung < LAD.strikeRung,
       onFoot = !ui.modal && G.story.phase === 'play' && !G.tom.inCar && !carMove;
@@ -420,7 +420,7 @@ export function doAct(act) {
   if (act === 'heavy blow') return fightInput('heavy', heldWay());
   if (act === 'kick or heavy') return fightInput(heldWay() === 'back' ? 'kick' : 'heavy', heldWay()); // the button for a heavy without the hold
   if (act === 'slip') return fightInput('dodge', heldWay());
-  if (act === 'guard') return fightBlock(true);
+  if (act === 'guard') return fightBlock(G.settings.holdAsTap ? !F.guardHeld : true);
 }
 function coat() {
   const t = G.tom;
@@ -1051,6 +1051,7 @@ export function stepPlayer(dt) {
       pressing = l > N_L && !F.hold && F.st !== 'down' && F.st !== 'rise', // B4 (CS-08): his feet stay while he holds a man, or is on the ground
       fighting = F.on && F.rung >= LAD.strikeRung,
       padMag = Math.hypot(pad.x, pad.y),
+      shiftRuns = heldAct('key.run by the keys', !!(keys.ShiftLeft || keys.ShiftRight), !!G.settings.holdAsTap), // held, or a press to start and one to stop (Settings: Holds as taps)
       lightTouch = !keys.KeyZ && padMag > 0 && padMag < PADS.lightTouchBelow,
       // PC2-2: the stick alone walks him faster the further it is pushed, from the slow walk at a light touch up to the
       // full walk at the rim, with no step down on the way (a quarter push walks him slowly; it used to leave him standing)
@@ -1076,7 +1077,7 @@ export function stepPlayer(dt) {
       wx = fx * my + rx * mx;
       wz = fz * my + rz * mx;
       const run =
-        (keys.ShiftLeft || keys.ShiftRight || touch.run || pad.run) &&
+        (shiftRuns || touch.run || pad.run) &&
         !fighting &&
         t.hurt < TOMS.cannotRunAboveHurt &&
         !cannotRun(t) && // CS-31: a leg out of use does not run
