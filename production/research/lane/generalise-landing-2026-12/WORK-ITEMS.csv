@@ -1,0 +1,44 @@
+id,state,step,"size (S under an hour, M one session, L more; first guesses)",green step reopened,"where (lines on this branch, 22 Dec 2026)",what must change
+SC01,code; words mended here,C13; talk part C3,L,no (A6 needs a save bump and converter),"src/game/tune/law.js:24-27; src/game/law.js:204-206, 381, 423-432; src/game/pieces/law.js:50-51; src/talk.js:505, 521; test/oracles/A6/fixtures/save-v4.json holds x.law.bought by officer","Any officer weighs an offer by the one ask rule on his own dials; ""bought"" read from the man who stands there, not from one name; a note is an ask and only its refusal a crime he saw. Wardell's price 150 in code against 200 in the design. Data owed: dials that give Garton's yes at 50 and Wardell's at 200. Mended here: police.json words, harker.uses 99 to 1."
+SC02,ready,stage 2 police work,,no,none in code (the station is off the map),Back door and records room to be built in stage 2 (his ok of 18 Dec 10:19).
+SC03,code,stage 2 (S14); deeds stage 3 (S25),L,no,src/game/pieces/talk.js:25-36; src/game/crime.js:131-154; src/talk.js:498-524; src/game/pieces/eyes.js:113-128; src/game/walks.js:140-158; src/game/law.js:423-431; src/game/pieces/rivals.js:36-41; src/game/tune/rivals.js:15,"The three-offer haggle used for every offer of money: bribe, witness, officer, rival, Garbutt. Shop prices on the board stay."
+SC04,code,"new town step, before C12 opens; statements C26",L,YES: A2 (O3 holds the town and its goldens byte for byte),"ue-probe/Source/LedgerProbe/Public/CastDay.h:449-465; ledger/Assets/Scripts/Core/CastDay.cs; src/game/sim/hook-cast.txt (police never, six people); src/police.js:318; src/cast.js nostmt:1 on ten people","Keeps-quiet-for owner read for any firm, family or gang about its own people; the per-person ""never"" flags replaced by the stance and the report term. Data owed: rival firms' sworn men named as owner."
+SC05,code,C13,L,no (A6 needs a save bump and converter: x.law.ellis is one file in its fixture),"src/game/law.js:80-86, 455; src/game/pieces/law.js:31-40; src/game/tune/law.js:11-15; src/game/endings.js:59; src/game/acts.js:139, 184; src/game/pieces/story.js:21; data/police.json ellis","A stage, sign and hunt for each suspect the case table names, by the same rules."
+SC06,code,"C27 (robbery), C32 (hold-up); the shot with guns, stage 3",S,no,src/game/dial.js:35; src/game/law.js:529-536,"Ellis moves only when a report or statement names him, never because a gun state or a hold-up happened. A few lines, but no test exists for them."
+SC07,code; robbery mended here,fares C8; break-in C33; 4.3.3 text C1; the rest stage 2,M,no,"src/game/rise.js:42, 64-67, 132; src/game/tune/rise.js:8-11; src/game/firm.js:132 with tune/firm.js:5; src/game/cars.js:265; src/game/tune/fares.js:69, 72; src/game/fares.js:46; src/game/tune/crime.js:48 with crime.js:91; src/game/dial.js:75; words in data/rooms.json, data/jobs/, data/places.json","Each door decided by its keeper (trust, regard, dress, introduction), not by the rung. Mended here: data/tune.json rise.holdup_from_rung 2 to 1, so a robbery can be tried from the start."
+SC08,code,C25,M,no,"src/work.js:98-157; src/fight.js:1654; src/rules.js:390-398; words src/kinds.js:214-215, src/ledger_screen.js:127, src/talk_lines.js:114-115, src/design_notes_text.js:118, data/ledger-texts.json, data/places.json, data/jobs/the_yard.json","A beaten Frank wakes where G34 leaves him: the pavement, the kitchen of whoever took him in, or hospital; Ron comes when he hears."
+SC09,ready,C8 (DRV-REP),,no,none in code,Read G35: any named vehicle.
+SC10,code,"new town step, before C12 opens",L,YES: A2 (O3),"ue-probe/Source/LedgerProbe/Public/PoliceFile.h:403-424; TownWeek.h:126-137; CoreGolden.h:3002-3048; ledger/Assets/Scripts/Core/PoliceFile.cs, TownWeek.cs; ue-probe/perception-golden/part-05.txt (80 rows); harness/ready-start/one-sim.wasm","2.5.2's report term with 0.25 x closeness. The town's people carry nerve and dutiful but no law dial, so the reference, the port, the golden rows and the compiled town all change together, the rows re-cut from the design."
+SC11,ready,"C18, C25, C32",,no,"no stepping-in in code (src/fight.js, src/game/crime.js:304-330)","Build 2.5.3 as now written, indoors too."
+SC12,ready,C11,,no,none in code,G13 rule 3 for any book.
+SC13,code,C25 with C27,M,no,src/work.js:111-113; src/rules.js:391,"Every beating takes half the tin. The tin is never touched; the man who beat him may take the paper money he carries, by his own dials. Wrong under the old rule too."
+SC14,ready,"B7, C16, C33",,no,"already general: src/seeing.js, src/routines.js",Keep.
+SC15,ready,C3,,no,already general: src/rules.js:61-66,Keep.
+SC16,ready; mended here,C13; War stops stage 3,,no,data/police.json patrol_car.posts.war_posts,The two War stops now say they are first values.
+SC17,code,"new town step, before C12 opens; C13",M,YES: A2 (O3),"ue-probe/Source/LedgerProbe/Public/PoliceFile.h:515-532, 750; ledger/Assets/Scripts/Core/PoliceFile.cs; data/police.json ellis.day_world_people; src/game/tune/law.js:14 (unused)",A man's day world is whoever holds a tie to him then; the list is only the start.
+SC18,ready,C13,,no,none in code (src/gossip.js:74 keeps officers out of all talk),Station talk is needed first.
+SC19,code,"stage 3, with guns",S,no,"src/game/pieces/rise.js:59; src/game/dial.js:89-92, 104-106","More than two men of any one firm, each seen carrying; today two of Frank's are enough. No test exists."
+SC20,code,stage 2 (S14 on); B5 if it returns,M,no (A6 fixture holds rivals.truces),"src/game/rivals.js:157-180, 188; src/game/pieces/rivals.js:23, 46-52; src/game/tune/rivals.js:15; data/tune.json rival.fixer.*",A truce is a term any two sides agree through any broker; Garbutt's once a game stays his own.
+SC21,code,stage 2; the row itself C17,L,no,src/game/tune/rivals.js:7-9; src/game/rivals.js:79-112; src/game/pieces/rivals.js:36-44,A head chooses his pressure by means and wants; paying buys a stated time; poaching skips nobody by name (rivals.js:103).
+SC22,ready,stage 3,,no,none in code,
+SC23,ready,C10,,no,none in code (no way to send a man away),Fallbacks for Ron's door and rank in Act I.
+SC24,ready,"C28, C32",,no,none in code,The failing lamp.
+SC25,code,C16; hospital stage 2,S,no,"src/game/shops.js:33-36; src/game/cars.js:91-95; words src/game/tune/fares.js:65, src/game/shops.js:3","The doctor and the ward weigh a report. No guns in stage 1, so light. Fee 15 in code, 20 in the design."
+SC26,code; data mended here,C33,S,no,"src/game/shops.js:38; src/game/tune/crime.js:34, 40; words src/game/crew.js:290, src/game/tune/crew.js:26",A key is cut only from a key held; today casing the hut is enough. Mended here: 51 places in data/rooms.json.
+SC27,ready,stage 2 (CS-27),,no,none in code,No county inquiry (his ok of 18 Dec).
+SC28,ready,stage 3,,no,none in code,
+SC29,ready,stage 3,,no,none in code,He may not be stopped in days 1 and 2 (his ok of 18 Dec).
+SC30,ready,C10,,no,none in code,
+SC31,ready,C11,,no,none in code,
+SC32,ready,C11,,no,already general: src/game/crime.js:263-268,Keep.
+SC33,ready,stage 2,,no,none in code,
+SC34,ready,"C20, C13, C15",,no,searches do not look at cash yet,
+SC35,code,stage 2; the ending itself C10,M,no,"src/game/rivals.js:45-47, 256 on; src/game/tune/rivals.js:16; src/game/tune/acts.js:19; data/tune.json rival.rivals_come_sooner_*","Each rival learns the road has ended through his own people, not all three at once seven days early."
+SC36,code,C2 (6.10),M,no,"src/ui.js:341; src/scenes.js:1454, 1963; src/police.js:197",Headlines come from nobody; each must trace to what a reporter holds. Wrong under the old rule too.
+SC37,ready,stage 2,,no,none in code,
+SC38,ready,stage 3,,no,none in code,
+SC39,ready,stage 3,,no,none in code,
+SC40,ready; mended here,stage 3,,no,"data/people/douglas_fenwick.json, data/cast.json, data/places.json, data/jobs/officer_trade.json","Words mended. A like flag for Rita stands in src/game/tune/rise.js:44, for C32."
+SC41,ready,"C15, C34",,no,src/game/shops.js:37 sells a retainer that does nothing yet,Built new at C15.
+SC42,ready,"C15, C13, C16",,no,src/game/back.js:158-161 already close,
+SC43,ready,"C20, C10",,no,none in code,

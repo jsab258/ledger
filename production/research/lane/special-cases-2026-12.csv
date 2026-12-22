@@ -1,0 +1,44 @@
+id,entry,title,kind,impact,general_law_home
+SC01,2.6.8,Only named officers can be bought,conflicts,1,G04 one ask rule; G16
+SC02,2.6.4,The police station is reachable only at its counter,conflicts,1,G14; law 2
+SC03,2.7.5,Haggling exists only for selling goods to a shop,missing general law,1,new
+SC04,2.5.2,Only Mickey's people never go to the police,conflicts,1,2.14 keeps-quiet-for; B.2
+SC05,RT-13,Ellis's stage ladder exists only for Frank,conflicts,1,G15
+SC06,2.13; WI-P12; WI-P05,Things that lift Ellis a stage without a record naming Frank,conflicts,1,RT-13 justice line
+SC07,2.12.2,Rungs open other people's doors,conflicts,1,2.12.3 soft keys; law 3
+SC08,1.3.9,Who picks up a beaten Frank,missing general law,1,new
+SC09,DRV-REP,Patrols note only the firm's plates,missing general law,1,new
+SC10,2.5.2,A neighbour's report about a window,conflicts,1,2.5.2 report term
+SC11,2.5.3,Stepping in only at a hold-up or a street beating,missing general law,1,new
+SC12,G13 rule 3; 2.17.4,"The fare book alone is rebuilt, by Sheila alone",missing general law,2,new
+SC13,RT2-13,Robbed when beaten: a fixed list of who robs,missing general law,2,new
+SC14,1.4.1,Ada is the one dark window that watches,conflicts,2,G12; 5.3.4
+SC15,RT2-03,Knowing Frank's face only at the office or Mickey's door,missing general law,2,new
+SC16,2.6.6,War stop and search at two fixed points,conflicts,2,G15; G16
+SC17,RT-13,Frank's day world is a named list,missing general law,2,new
+SC18,LH-10,Every constable treats Frank's men as having cause,conflicts,2,law 1; G16
+SC19,2.13,The War trigger counts only Frank's men,conflicts,2,G10
+SC20,2.10.4,Garbutt's one truce a game,missing general law,2,G04; B.8
+SC21,2.10.3,Each rival head's pressures are fixed,missing general law,2,new
+SC22,LH-08,The long heat's bribe market,conflicts,2,G04 one ask rule; G16
+SC23,WI-P14,Ron and Sheila cannot be dismissed in Act I,conflicts,2,G22; WI-P01
+SC24,2.1.4,A failing lamp nobody reports or mends,conflicts,2,G13 rule 2
+SC25,2.18,The hospital reports every stab wound; the retired doctor asks nothing,conflicts,2,G16; 2.18 system pass
+SC26,1.6.1; 3.5.3,One locksmith knows every lock,conflicts,2,G14 rule 5; law 1
+SC27,C-435 (BLUEPRINT-11),"A missing constable is searched for, a missing docker is not",redundant,3,CS-27; CS-16
+SC28,LH-05,Rival heads' day-5 script in the squad's week,missing general law,3,G10; G04
+SC29,LH-03,Squad stops on the routes to Mickey's,conflicts,3,law 1; RT-13
+SC30,G10,One rival drops her own man,missing general law,3,new
+SC31,G11,The dock barrier reads dress only for groups,redundant,3,2.2.3 crowd glance
+SC32,G13,A weapon in the dock,redundant,3,CS-16
+SC33,2.7.4,The arrears ladder is only for Frank's flat,missing general law,3,B.8; RT-16
+SC34,RT-17,The cash line is set by Frank's fare book,missing general law,3,new
+SC35,2.9.2,Ending the arrangement moves every rival a rung,missing general law,3,law 1; G10
+SC36,6.10,The paper prints only what Alison knows,conflicts,3,G22; 2.4.5
+SC37,2.17.2,Agar's office tells Agar everything the same day,redundant,3,law 1; 2.4.1
+SC38,3.1.3,Customs' visits stop when a second officer is harmed,missing general law,3,new
+SC39,4.2.3,The Harbour Board acts on a count of losses,conflicts,3,4.2.3 reaction chain
+SC40,4.2.3; RT-03,"The customs officer who never reports, by trade",redundant,3,2.5.2 report term
+SC41,WI-P03,A paid solicitor only Frank can engage,missing general law,3,G10
+SC42,WI-P03,The envelope's loss is a debt only to the landing men,missing general law,3,B.8
+SC43,RT2-06,Pauline's leaving and the office phone,redundant,3,2.11.4; G22

@@ -131,7 +131,7 @@ How it works (2.13's War, the dial at 3, made general):
 - When a man fires first. Below War a man with a gun fires only when (a) he is fired on, (b) a gun is pointed at him or at a man he guards and his will is at press with grudge 0.6 or more (otherwise the standoff of CS-10), (c) he is attacked with a weapon within 2 m and cannot run, or (d) his errand is to shoot (a send to kill, CS-21). At War two more: (e) a known carrier of a rival firm draws within his sight: drawing is answered by firing; (f) a man he holds to have shot one of his firm comes within 20 m (first value) and his will is at hold or above.
 - The hunt lasts twice as long (CS-41).
 - The town: at War a bang in the middle band is read as shots (CS-45); nobody but an officer on duty goes to look; watchers run sooner and fewer people are out after dark (2.13). The dial falls one step after about two quiet game weeks, never to 0 (2.13).
-- The police at War: an armed car works the Hook and stops at the two fixed points (2.6.6, RT2-17), so a gun call is answered at an ordinary call's speed (CS-44).
+- The police at War: an armed car works the Hook and stops where the station's records place the most shots and carrying, first values the dock gate and the north road junction (2.6.6, RT2-17), so a gun call is answered at an ordinary call's speed (CS-44).
 Standard: War changes who carries and when men fire first, never what a hit does (D3). Test: B: the dial forced to Fired and to War with the same seeded meeting of two firms' carriers: at Fired a draw brings a standoff and no shot unless fired upon; at War the draw is answered by a shot within 1 s; S: the dial never moves on a deed nobody saw or heard.
 Law 3, with law 1. Rules: G27, G10, G15. Stage 3.
 
