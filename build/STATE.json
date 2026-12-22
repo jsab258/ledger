@@ -1252,8 +1252,8 @@
     1.8
    ],
    "mark": "first, Opus",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
@@ -1270,7 +1270,15 @@
      "by": "advisor",
      "why": "his pick A of 22 Dec 07:37 (3A: the fight's controls on screen like every other, with the setting that turns them off) is point 6; the two fresh players' faults on foot are point 7, those in the car go to the car's own step; sliding feet and walking on the spot leave point 4 until measured, because the film that showed them ran legs at a sixth of their speed. The decision line waits until B4 is green: build/DECISIONS.md is 63 bytes under its 500 KB cap on B4's branch, and the advisor moves its old lines out then"
     }
-   ]
+   ],
+   "red_commit": "196139c2215bf45280f06e10821779b7e0139e80",
+   "opened": {
+    "at": "2026-12-22T11:10+01:00",
+    "by": "hb-20261222-1023-verify",
+    "oracles": "test/oracles/B4f/ (O1 to O7), run by node test/oracles/B4f/run.mjs DIST [--only O1,O3] [--seed N]; no driver owed",
+    "mark": "\"first, Opus\": checked and right; mends B1, B2 and B3, share 0",
+    "note": "Calibrated on the head (build 1feb2c5d21db) on both seeds, every red for the missing thing itself (README). The film half of Finish (4) and (6) is judged at check by two fresh players (harness/playtest/play.py), never by a number."
+   }
   },
   {
    "id": "B5",
@@ -6839,6 +6847,32 @@
    "session_tokens_note": "the whole session's own tokens over its two roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "Review 20. Three findings: A2, B2, B3b. Not fresh: this session's first role verified B4 and read its notes, so B4's code was left out of the draw. Second role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1023-verify",
+   "role": "verify",
+   "step": "B4f",
+   "start": "2026-12-22T10:23+01:00",
+   "end": "2026-12-22T11:10+01:00",
+   "minutes": 47,
+   "status": "red",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 174,
+     "cache_read": 27403881,
+     "cache_write": 491368,
+     "output": 117539
+    },
+    "total": 28012962,
+    "messages": 92,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ab660231-23e3-5b8e-b86a-fa21f688ba9d.jsonl"
+   },
+   "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self; the two players are not in it (Claude Opus 5.6 through the API with LEDGER_CLAUDE_KEY, at most 5.83 and 5.51 US dollars by an upper reading)",
+   "session_ms": "not reported",
+   "note": "The harness piece due before B4f (the player) built; its proof run and not passed, what is missing named in harness_due. B4f opened: O1 to O7 red on both seeds. Third role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7596,7 +7630,18 @@
   },
   {
    "piece": "the player (PLAYER-1): fresh sessions that play a built lab by pad and say what is wrong, filmed at true speed, because his five minutes on 21 Dec found ten faults a checklist had passed. The brief, the two first players' reports and the scoring: git show origin/lane-2026-11:production/lane/advisor/jobs/PLAYER-1/BRIEF.md (and REPORT-A.md, REPORT-B.md, SCORING.md, true-speed-attempt.patch beside it); the tool: production/lane/playtest/ on origin/lane-2026-11 (player.mjs, film.mjs, lib/hisplay.mjs). Its points 1 to 5, true speed first. At most two sessions' roles: what is not solved then is named here as missing, and B4f opens. B4f is the first step whose film it judges; the rule of point 6 is the advisor's to write once it has one proven run",
-   "before": "B4f"
+   "before": "B4f",
+   "status": "done",
+   "done": {
+    "at": "2026-12-22T11:10+01:00",
+    "by": "hb-20261222-1023-verify",
+    "files": "harness/playtest/ (the tester brought in from lane-2026-11 at 2019fb568; play.py, player.mjs, film.mjs, truespeed.test.mjs, footslip.mjs, proof/)",
+    "built": "points 1, 2 and 4: film at true speed, up to 20 pictures a second, the measures beside the player; point 3 in part: the player lists what could be tried and, since the proof, must say what happened before a thing counts",
+    "caught": "the old way of filming, its planted fault, 0.59 m off at the feet; the film 1 mm",
+    "clean": "truespeed.test.mjs on builds d3e10c0d4e6c and 1feb2c5d21db",
+    "missing": "point 5, the proof, was run and NOT passed: two fresh players on build d3e10c0d4e6c found 2.5 and 2 of his ten, together 2.5 (wanted 6 alone, 8 together; 5, 4.5 and 6 on 21 Dec). With the measures all ten, but those were written after he found them. Neither player noticed turning at town speed, rolling on or still wheels. Scoring: harness/playtest/proof/SCORING-2026-12-22.md. Closed after one of its two roles, so that his faults are mended first: B4f's check runs two fresh players with the machine to themselves and scores them the same way, which is the second proof. Until one passes, a player's silence proves nothing and no lab is called good on it.",
+    "harness_minutes": 47
+   }
   }
  ],
  "lab_notes": {},
@@ -7792,7 +7837,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "B4 green at 10:09 on 22 Dec by hb-20261222-0943-verify; nothing in hand"
+  "note": "B4f opened red at 11:10 on 22 Dec by hb-20261222-1023-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
