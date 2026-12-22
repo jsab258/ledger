@@ -14,7 +14,7 @@ import MAP_DATA from '../data/map.json' with { type: 'json' };
 import OWED_LINES from '../data/lines/builder-owed.json' with { type: 'json' };
 import { RULES } from './rules.js';
 import { ROOMS as PROTO_ROOMS } from './map.js';
-import { playRow, startRecipeLoop, stopRecipeLoop, setRoomWetTarget, playLineSamples, askMake } from './audio.js';
+import { playRow, startRecipeLoop, stopRecipeLoop, setRoomWetTarget, playLineSamples, askMake, stopTagged } from './audio.js';
 
 const ROW = new Map((SOUNDS.sound_list || []).map((r) => [r.id, r]));
 const REVERBS = new Map((SOUNDS.rooms.reverbs || []).map((r) => [r.room_kind, r]));
@@ -219,12 +219,12 @@ function reconcile(cur) {
 function onMinute(mi) {
   const day = Math.floor(mi / DAY_MIN),
     mod = mi % DAY_MIN;
-  if (hornSet(day).has(mod)) askMake(() => playRow('ferry_horn_timetable', 1));
+  if (hornSet(day).has(mod)) askMake(() => playRow('ferry_horn_timetable', 1, { tag: 'timed' }));
   const ST = TIMETABLES.sound_timetable || {};
-  if (ST.noon_bell && mod === parseHM(ST.noon_bell.minute)) askMake(() => playRow(ST.noon_bell.sound || 'chapel_bell', 1));
+  if (ST.noon_bell && mod === parseHM(ST.noon_bell.minute)) askMake(() => playRow(ST.noon_bell.sound || 'chapel_bell', 1, { tag: 'timed' }));
   if (((day % 7) + 7) % 7 === 6) {
     for (const w of (ST.chapel_bells && ST.chapel_bells.sunday) || []) {
-      if (mod === parseHM(w.rings_from)) askMake(() => playRow('sunday_bells', 1));
+      if (mod === parseHM(w.rings_from)) askMake(() => playRow('sunday_bells', 1, { tag: 'timed' }));
     }
   }
 }
@@ -241,8 +241,11 @@ export function soundRulesStep() {
   reconcile(cur);
   const curMin = Math.floor(G.t);
   if (lastMinute === null) lastMinute = curMin;
-  else if (curMin < lastMinute || curMin > lastMinute + 3) lastMinute = curMin; // the clock was set: no minute between is sounded
-  else if (curMin > lastMinute) {
+  else if (curMin < lastMinute || curMin > lastMinute + 3) {
+    // the clock was set: no minute between is sounded, and a timed sound of another minute is stopped
+    lastMinute = curMin;
+    stopTagged('timed');
+  } else if (curMin > lastMinute) {
     for (let mi = lastMinute + 1; mi <= curMin; mi++) onMinute(mi);
     lastMinute = curMin;
   }

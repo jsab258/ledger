@@ -403,6 +403,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
     w.connect(wet);
   }
   if (o.ledger) os.ledgerSound = o.ledger;
+  if (o.tag) { const l = TAGGED.get(o.tag) || []; l.push({ g, s: os }); TAGGED.set(o.tag, l); }
   os.start(t);
   os.stop(t + Math.max(dur + (o.a || 0.01) + (o.tail ? 0.3 : 0.1), open ? open.cap + 0.04 : o.hold ? o.hold + 0.12 : 0));
 }
@@ -442,6 +443,7 @@ function makeBurst(freq, q, dur, vol, o) {
     w.connect(WET.get(dry) || BUS.effects.wet);
   }
   if (o.ledger) s.ledgerSound = o.ledger;
+  if (o.tag) { const l = TAGGED.get(o.tag) || []; l.push({ g, s }); TAGGED.set(o.tag, l); }
   s.start(t, Math.random() * 2);
   s.stop(t + Math.max(dur + (o.tail ? 0.3 : 0.2), open ? open.cap + 0.04 : o.hold ? o.hold + 0.12 : 0));
 }
@@ -450,7 +452,7 @@ function makeBurst(freq, q, dur, vol, o) {
 // shout and the fall. A recipe layer: osc (wave, freq_hz to freq_end_hz) or noise (filter at freq_hz, q), its gain in
 // dB, attack and decay in seconds, start_s after the call.
 const ROW_OF = new Map((SOUNDS_DATA.sound_list || []).map((r) => [r.id, r]));
-export function playRow(id, loud = 1) {
+export function playRow(id, loud = 1, opts = {}) {
   const r = ROW_OF.get(id);
   if (!r || !r.recipe || !Array.isArray(r.recipe.layers)) return false;
   heard(id, loud);
@@ -467,7 +469,7 @@ export function playRow(id, loud = 1) {
       dur = (l.attack_s || 0.01) + (l.decay_s || 0.1),
       // B-247: the layer's quiet tail held to the row's own length_s (its last 0.08 s the fade), fight rows only
       hold = r.group === 'fight' ? Math.max(0, len - (l.start_s || 0) - 0.08) : 0,
-      o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id, hold, tail: hold ? TAIL_SHARE : 0, fight: r.group === 'fight', rowHold };
+      o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id, hold, tail: hold ? TAIL_SHARE : 0, fight: r.group === 'fight', rowHold, tag: opts.tag };
     // C2b (SND-36): a layer with repeat_every_s and repeats is struck again at each interval (sunday_bells)
     const reps = Math.max(1, l.repeats || 1), every = l.repeat_every_s || 0;
     for (let k = 0; k < reps; k++) {
@@ -1008,4 +1010,23 @@ export function setRoomWetTarget(wet, dur) {
 export function askMake(fn) {
   if (held) return void held.push(fn);
   fn();
+}
+// C2b: a timed sound (the ferry horn, the bells) may be stopped when the clock is set to another minute (a jump):
+// its nodes are kept under a tag in playRow's options and faded out (stopTagged)
+const TAGGED = new Map();
+export function stopTagged(tag) {
+  const list = TAGGED.get(tag);
+  if (!list || !A.ctx) return;
+  TAGGED.delete(tag);
+  const now = A.ctx.currentTime;
+  for (const n of list) {
+    // the stopped sound's name is cleared at once: the harness keeps a silent source listed for half a second,
+    // and a sound stopped because the clock was set elsewhere must not be read as still sounding there
+    try { n.s.ledgerSound = 'unnamed'; } catch (e) { void e; }
+    try {
+      n.g.gain.cancelScheduledValues(now);
+      n.g.gain.setTargetAtTime(0.0001, now, 0.02);
+    } catch (e) { void e; }
+    try { n.s.stop(now + 0.12); } catch (e) { void e; }
+  }
 }

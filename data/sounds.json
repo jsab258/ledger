@@ -9462,7 +9462,9 @@
     ],
     "chosen": true,
     "note": "a creak of timber and rope; browser synthesis, first values"
-   }
+   },
+   "chosen": true,
+   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
   },
   {
    "id": "torch_click",
@@ -9501,7 +9503,9 @@
     ],
     "chosen": true,
     "note": "a small click; browser synthesis, first values"
-   }
+   },
+   "chosen": true,
+   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
   },
   {
    "id": "hose_step",
@@ -9542,7 +9546,9 @@
     ],
     "chosen": true,
     "note": "running water on stone; browser synthesis, first values"
-   }
+   },
+   "chosen": true,
+   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
   },
   {
    "id": "adding_machine",
@@ -9616,7 +9622,9 @@
     ],
     "chosen": true,
     "note": "ratchet clicks and a crank; browser synthesis, first values"
-   }
+   },
+   "chosen": true,
+   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
   },
   {
    "id": "water_tap",
@@ -9646,7 +9654,9 @@
     ],
     "chosen": true,
     "note": "a tap turned on; browser synthesis, first values"
-   }
+   },
+   "chosen": true,
+   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
   }
  ],
  "reach_keys": [
