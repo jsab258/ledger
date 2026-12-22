@@ -14,7 +14,7 @@ Git itself found none: since 18 Dec the build's blueprint changed only in parts 
 | BLUEPRINT-11 C-435, BLUEPRINT-01 CS-27 | "a missing officer is searched for, a docker is not" | anyone reported missing gets an inquiry; no county inquiry for a townsman | 18 Dec 10:19 |
 | combat/COMBAT-SYSTEM.md CS-29 and CS-32, combat/GUNFIGHT-RULES War stops | "Garbutt's" truce; "rung 2 and up"; "the two fixed points" | any broker's truce; Rita's own reading of him; where the records place the stops | The chapters outrank these files |
 
-## In RULINGS.md (written as a patch, not applied: see the landing report)
+## In RULINGS.md (done on this branch; every line in RULINGS-CONDENSED.csv)
 
 | Build's copy says | His later word | Date |
 |---|---|---|
@@ -29,7 +29,7 @@ Git itself found none: since 18 Dec the build's blueprint changed only in parts 
 | 6-7 Nov: 99% done before it reaches him | nothing to playtest until an AI tester has played each lab as he would and rated it good | 17 Dec 08:36 |
 | nothing | sprint only while L3 is held; a fight's controls shown on screen | 21 Dec 22:04; 22 Dec 07:37 |
 
-The first three are word for word from lane-2026-11. The rest are missing there too, so the same patch lines belong on that branch. Left out on purpose, because they are plans and not rulings, or RULINGS says nothing they change: no new labs until he has played, no Unreal work now (already in the look lines), no artifact page needed for a big build, no dashes or stock words on screen (step B3b holds it).
+The first and the third come from lane-2026-11 (shortened by their history), the second stands word for word in RULINGS-ENFORCED.md. The rest are missing on lane-2026-11 too, and so is that whole file. His decisions of 1 to 7 December stood only on wip and are in now as well. Three of these the build does not follow yet, because the work is parked: slower cars, sprint while held with the fight's controls (B4f), and the brighter day (look-1-exp; BLUEPRINT-04 and 05 and C5's tests still say one stop darker, and STAGE-1-PROMPT leaves them until the look step). Left out on purpose, because they are plans and not rulings, or RULINGS says nothing they change: no new labs until he has played, no Unreal work now (already in the look lines), no artifact page needed for a big build, no dashes or stock words on screen (step B3b holds it).
 
 ## In the game's data (done on this branch)
 

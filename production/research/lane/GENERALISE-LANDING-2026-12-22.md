@@ -1,71 +1,61 @@
 # Landing the 43 general rules (22 Dec 2026)
 
-Branch pc2/generalise-land, made from stage-1-build of 22 Dec 19:44. Nothing is landed. Full lists beside this file, in generalise-landing-2026-12/: WORK-ITEMS.csv (all 43 rules, file and line), CONFLICTS.md (every conflict, both texts), RULINGS-his-later-words.patch.
+Branch pc2/generalise-land, on stage-1-build of 22 Dec 20:01 (cb2bb4e94). Nothing is landed. Nothing blocks it any more. Beside this file, in generalise-landing-2026-12/: WORK-ITEMS.csv, STEP-NOTES.json, CONFLICTS.md, RULINGS-CONDENSED.csv.
 
 ## What is ready
 
-- The design text of all 43 rules sits on today's build, with his four answers of 18 Dec 10:19 written in. One differs from the report of 18 Dec: the police station gains a back door and a records room in the stage 2 police work, so it can be got into at night.
-- 26 rules can land as they are: nothing built contradicts them. 24 never did; for two (the War stops SC16, customs officer Fenwick SC40) the data was mended here.
-- 17 rules need code later. The design can still land first: the code then holds the old rule until its step.
+- The design text of all 43 rules, with his four answers of 18 Dec 10:19. One differs from the first report: the police station gains a back door and a records room in stage 2.
+- 26 rules clash with nothing built (two mended here in data). 17 need code later; the design can land first.
+- RULINGS.md: 4,870 words (cap 4,900), his words of 2 to 22 December in it.
+- BLUEPRINT-02 in two files: BLUEPRINT-02-town.md (2.1 to 2.6, 318 KB) and BLUEPRINT-02b-town.md (2.7 to 2.19, 353 KB). Together they rebuild the old file exactly; all 1,453 parts read the same.
 
-## Conflicts
+## RULINGS.md
 
-Git found none. Seven of meaning in the design were settled by his newest word. RULINGS.md on the build is behind him in ten places: three lines stand on lane-2026-11 already, seven are missing there too (the camera's 79 degrees, a brighter day, bright spells, slower cars, police offers, testing, sprint and fight controls).
+Of 88 old lines: 38 kept, 1 kept with a later word added, 29 shortened (finished history, doubles with canon), 3 merged, 9 replaced (8 in part), 8 moved word for word to RULINGS-ENFORCED.md. Without that move the text stops at about 5,170 words. The move is the file's own rule (his pick, 24 Nov: what a tool enforces lives there); that file grows from 1,375 to 1,732 words, its cap, set by sessions, from 1,390 to 1,780.
 
-The RULINGS change is a patch, not a commit: the repository's own guard refuses it. The file has 5,306 words against his cap of 4,900 and would have 5,650. It must land with the design: the build prompt ranks RULINGS above the blueprint, so the old window line would win.
+Doubtful, all kept but the last: "game-band targets" beside "slower cars"; CHARTER and PLAN as the only lists; his picks waiting for Monday; "no API credits, no second subscription"; the flat voices' experiment; the townspeople measure; three router changes. Taken as past: "his first hands-on test is the labs page after B9".
+
+The enforcer check: 89 faults to 0. Most came from an old copy: wip's list and checker of December are in now. Five pointers named checks that exist only on wip; five new lines got theirs. Still weak: 46 of 103 lines name only the Monday audit, whose last file is 7 December.
 
 ## What must change in the built game
 
-| Rule | Step it fits | Size | Green step reopened |
+| Rule | Step | Size | Reopens |
 |---|---|---|---|
-| SC10 neighbours report, SC04 owner's silence, SC17 day world | a new small step before C12 | L | A2 |
-| SC01 any officer weighs an offer, SC05 a stage for each suspect | C13, talk part C3 | L | no, but a save converter |
-| SC08 where a beaten man wakes, SC13 who robs him | C25, C27 | M | no |
-| SC06 Ellis moves on records | C27, C32 | S | no |
+| SC10 neighbours, SC04 owner's silence, SC17 day world | a new town step before C12 | L | A2 |
+| SC01 officers' offers, SC05 a stage for each suspect | C13, talk C3 | L | no; a save converter |
+| SC08, SC13 beaten and robbed | C25, C27 | M | no |
+| SC06 Ellis on records | C27, C32 | S | no |
 | SC07 rungs open no doors | C1, C8, C33, stage 2 | M | no |
-| SC26 keys, SC25 doctor's report | C33, C16 | S | no |
-| SC36 the paper's reporters | C2 | M | no |
-| SC03 one haggle, SC20 truces, SC21 rivals' pressure, SC35 the road ended | stage 2 | L | no |
+| SC26 keys, SC25 doctor | C33, C16 | S | no |
+| SC36 headlines | C2 | M | no |
+| SC03, SC20, SC21, SC35 | stage 2 | L | no |
 | SC19 armed men | stage 3 | S | no |
 
-S is under an hour, M one session, L more; first guesses.
-
-Only A2 reopens, by its test O3, which holds the town's code, cast and golden rows byte for byte. The change starts in the C# reference, then the port, the rows and the compiled town; the test is then amended by a verifier, never by the builder. It must come before C12, whose finish line says "the goldens unchanged".
-
-Done here in data: robbery possible from the start (rung 1, was 2; his ruling of 25 Nov), the bought constable's one look-away, police and Fenwick wording, 51 key-cutter lines. The first is the only change a player can meet.
+S under an hour, M one session, L more; first guesses. Only A2 reopens, by its test O3.
 
 ## Tests
 
-- A3 (the data): O1, O2, O4 pass. O3 fails, exactly as on the build without this branch (7 reworded menu texts).
-- A2: O1, O2, O3 pass.
-- A6 (saving), seed 1990: O1, O3, O4, O5 pass; O2 not run (about 45 minutes).
-- Neighbour check: 61 of 86 report, 71%.
-- Plan checks (coverage, order, reuse): 0 failures.
-- Shared commit hook: passed on every commit.
-- Build's commit guard over the whole branch: REFUSED for one file, BLUEPRINT-02-town.md, 670 KB against 500. It was 654 KB on the build already.
-- Document caps: four files fail, the same four as on the build; this branch touches none of them.
+- Build's commit guard over the whole branch: clean. Shared hook: passed on every commit.
+- A3: O1, O2, O4 pass; O3 fails as on the build without this branch (7 reworded menu texts).
+- A2: O1, O2, O3 pass. A6, seed 1990: O1, O3, O4, O5 pass; O2 (all ten starts, about 45 minutes) not run.
+- Coverage, order, reuse, dead rules, data checks: as before the split, 0 failures.
+- Document caps: CATALOGUE.md and RECIPE.md are over, as on the build.
 
-## Order to land
+## Landing, step by step
 
-1. His answer to the question below.
-2. In a gap between steps: merge the branch and apply the RULINGS patch in one landing; the seven new lines also on lane-2026-11.
-3. Put each WORK-ITEMS row into its step's we_already_have note in STATE.json, as C2b to C4 have since tonight.
-4. Add the town step before C12, or change C12's finish line.
-5. Rank G33 to G36 in RANKING.md.
-
-A trial merge with C2b's branch is clean.
+1. Wait until the lease has been stopped six minutes, best after C2b's third check. Claim it: tools/lane/build/lease.py claim RUN advisor -.
+2. On stage-1-build's head: merge origin/pc2/generalise-land (no conflict today, nor with C2b's branch).
+3. build/STATE.json: put each text of STEP-NOTES.json "notes" into that step's we_already_have; C3 has one, append.
+4. Add the town step before C12 from STEP-NOTES.json "new_step": STATE.json (share 0, todo), its block in STAGE-1-PROMPT, its line in EARLIER-WORK.json "swept".
+5. build/DECISIONS.md: one line naming this file.
+6. Run commit_guard.sh origin/stage-1-build HEAD, cover_check, order_check, reuse_check --all, rulings_check, A3. Expect the results above.
+7. push.sh RUN stage-1-build; lease.py stop RUN.
+8. On lane-2026-11 copy RULINGS.md and RULINGS-ENFORCED.md over (the second is missing there).
+9. Rank G33 to G36 in RANKING.md.
 
 ## What could break
 
-- The two-hourly reviewer reads new design against old code and may report the 17 as faults: give it WORK-ITEMS.csv as known.
-- A step branch opened before the landing must take the build in before its check, or its guard sees the 670 KB file.
-- RULINGS.md also fails the check that every ruling names its enforcer (89 faults on the build today), so the shared hook refuses it even under the cap.
-- From C13, saves gain fields: A6's old saves need a converter.
-
-## For Jafar
-
-RULINGS.md is over the length you set, and only you can change that.
-
-- A (recommended): raise the cap to 5,800 words until the reassessment, then cut it once.
-- B: keep 4,900; the advisor cuts about 750 words first and shows you what goes. The landing waits.
-- C: a second file for rulings after 8 December, read together with the first.
+- The two-hourly reviewer may report the 17, and three newer rulings the build does not follow yet (slower cars, sprint while held, a brighter day), as faults. The notes in STATE.json tell it.
+- A step branch opened before the landing takes the build in before its check.
+- Dated work records still name BLUEPRINT-02-town.md for parts now in the second file; its second line says where they are.
+- A robbery is offered from the start: the one change a player can meet.

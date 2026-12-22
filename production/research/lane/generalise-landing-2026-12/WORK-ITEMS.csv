@@ -42,3 +42,6 @@ SC40,ready; mended here,stage 3,,no,"data/people/douglas_fenwick.json, data/cast
 SC41,ready,"C15, C34",,no,src/game/shops.js:37 sells Frank a retainer that only counts towards rung 4,Built new at C15.
 SC42,ready,"C15, C13, C16",,no,src/game/back.js:158-161 already close,
 SC43,ready,"C20, C10",,no,none in code,
+"RULING 21 Dec, slower cars",built otherwise,the car step after his driving run,L,B2 and B3 when that step comes,"data/tune.json and data/vehicles.json speeds; test/oracles/B2, B3","RULINGS now says slower cars; the yard still drives at the old speeds. Known, waits for his driving run."
+"RULING 21 Dec, sprint held; 22 Dec, fight controls on screen",built otherwise,B4f (parked),S,"no, B4f mends them",data/verbs.json:11 (a click toggles running); stage-1-wip/B4f,"Built and tested on B4f, not merged."
+"RULING 15 Dec, the day half a stop brighter, no grain",built otherwise,the look step after his driving run,M,"C5 (O1, O2 hold the old day pin); STAGE-1-PROMPT already leaves them until that step","BLUEPRINT-04:308; BLUEPRINT-05:613, 615, 629; test/oracles/C5; data/look.json","Built on look-1-exp, not merged. The design text still says one stop darker."
