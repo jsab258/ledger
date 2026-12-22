@@ -20,7 +20,9 @@ check() {  # $1: mode (staged or range); $2 base; $3 head
   while IFS= read -r p; do
     [ -z "$p" ] && continue
     if [ "$1" = staged ]; then size=$(git cat-file -s ":$p" 2>/dev/null || echo 0); else size=$(git cat-file -s "$3:$p" 2>/dev/null || echo 0); fi
-    if [ "$size" -gt "$CAP" ]; then echo "REFUSED $p: $size bytes, over 500 KB"; bad=1; fi
+    if [ "$size" -gt "$CAP" ]; then echo "REFUSED $p: $size bytes, over 500 KB"; bad=1
+      case "$p" in data/*.json) echo "  its layout may be all it needs: python3 tools/lane/build/row_layout.py write $p lays it out one row a line, content the same" ;; esac
+    fi
     if echo "$p" | grep -Eiq "$IMG"; then
       case "$p" in
         build/FINISH/*|build/diag/*) ;;

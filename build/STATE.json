@@ -2303,7 +2303,7 @@
    "start": "2026-12-07T20:43:40+01:00",
    "end": "2026-12-07T20:52:54+01:00",
    "minutes": 9.2,
-   "did": "opened A1: eight oracles written, seen red, committed as A1 tests red",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5"
   },
   {
@@ -2313,7 +2313,7 @@
    "start": "2026-12-07T21:46:09+01:00",
    "end": "2026-12-07T22:22:00+01:00",
    "minutes": 36,
-   "did": "slice 1 of A1: builder returned paused; read-only guard, hand-off check and commit guard clean",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "63cf56297"
   },
@@ -2324,7 +2324,7 @@
    "start": "2026-12-07T22:45:03+01:00",
    "end": "2026-12-07T23:18:00+01:00",
    "minutes": 33,
-   "did": "slice 2 of A1: builder returned paused; read-only guard, hand-off check and commit guard clean",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "863d6174f"
   },
@@ -2335,7 +2335,7 @@
    "start": "2026-12-07T23:44:17+01:00",
    "end": "2026-12-08T00:20:00+01:00",
    "minutes": 36,
-   "did": "slice 3 of A1: builder returned paused; read-only guard, hand-off check and commit guard clean; toolchains fetched for the compiled town but its build failed (script not found from the session's copy)",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "4058ae992"
   },
@@ -2346,7 +2346,7 @@
    "start": "2026-12-08T00:44:05+01:00",
    "end": "2026-12-08T01:23:00+01:00",
    "minutes": 39,
-   "did": "slice 4 of A1: ready-made start made and checked clean; builder returned ready to verify; read-only guard, hand-off check and commit guard clean",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "f8e63cc81"
   },
@@ -2357,7 +2357,7 @@
    "start": "2026-12-08T01:45:00+01:00",
    "end": "2026-12-08T01:49:04+01:00",
    "minutes": 4.1,
-   "did": "began the check of A1: guards clean, O5 and O8 passing twice, hand-off valid; the play oracles not run because the ready-made start could not be made in this session (toolchain fetch refused by the session's permission check); in-hand entry written",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5"
   },
   {
@@ -2367,7 +2367,7 @@
    "start": "2026-12-08T02:44:00+01:00",
    "end": "2026-12-08T02:50:33+01:00",
    "minutes": 6.6,
-   "did": "went on with the A1 check: ready-made start again not possible (wasi-sdk fetch refused, no stored compiled town found); ruled on O2 (amend: read in play across the first hourly town call), not yet committed; read all 27 decision lines with leanings; checked code homes (TP-01 and TP-06.1 unnamed); in-hand entry updated",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5"
   },
   {
@@ -2377,7 +2377,7 @@
    "start": "2026-12-08T03:44:00+01:00",
    "end": "2026-12-08T03:45:55+01:00",
    "minutes": 1,
-   "did": "third session on the A1 check, still no ready-made start: failed attempt 1 as not finished (failure note pushed to stage-1-wip/A1), attempts 2, four slices; O2 ruling and audit leanings carried in a1_carry",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5"
   },
   {
@@ -2387,7 +2387,7 @@
    "start": "2026-12-08T04:43:56+01:00",
    "end": "2026-12-08T05:18:00+01:00",
    "minutes": 34,
-   "did": "attempt 2 slice 1 of A1: no ready-made start (toolchain download refused in this session too); builder returned paused; guards, hand-off check and commit guard clean",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "bb8d8f6a6"
   },
@@ -2398,7 +2398,7 @@
    "start": "2026-12-08T05:44:00+01:00",
    "end": "2026-12-08T06:13:42+01:00",
    "minutes": 33,
-   "did": "attempt 2 slice 2 of A1: no ready-made start (toolchain set-up refused in this session too); builder returned paused at 06:13; guards, hand-off check and commit guard clean",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "479e75b2b"
   },
@@ -2411,7 +2411,7 @@
    "minutes": 38,
    "builder_model": "Claude Fable 5.2, maximum effort",
    "checkpoint": "2578bf5a8",
-   "note": "slice 3 paused, blocked on the ready-made start; guards clean"
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261208-0744-build",
@@ -2420,7 +2420,7 @@
    "start": "2026-12-08T07:45:08+01:00",
    "end": "2026-12-08T08:24:00+01:00",
    "minutes": 39,
-   "did": "attempt 2 slice 4 of A1: ready-made start assembled and checked; builder returned paused at 08:21; guards, hand-off check and commit guard clean",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "7a0afc603"
   },
@@ -2431,7 +2431,7 @@
    "start": "2026-12-08T08:43:00+01:00",
    "end": "2026-12-08T09:22:00+01:00",
    "minutes": 39,
-   "did": "attempt 2 slice 5 of A1: ready-made start assembled and checked; builder returned paused at 09:18; guards, hand-off check and commit guard clean",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "e8ea4405b"
   },
@@ -2442,11 +2442,11 @@
    "start": "2026-12-08T09:44:46+01:00",
    "end": "2026-12-08T10:47:00+01:00",
    "minutes": 62,
-   "did": "attempt 2 slice 6 of A1: ready-made start assembled and checked; builder returned paused at 10:44; guards, hand-off check and commit guard clean; slices_left now 0",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "ede346143",
    "builder": "fable",
-   "builder_why": "planned; PF 36.0 + one slice 9.3 < 95; reading 36% at 2026-12-08T09:39+01:00, f 7.0 (the plan's estimate)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": 258032,
    "builder_ms": 3484646
   },
@@ -2457,7 +2457,7 @@
    "start": "2026-12-08T11:43:21+01:00",
    "end": "2026-12-08T12:23:00+01:00",
    "minutes": 40,
-   "did": "ready-made start assembled and checked; O2 amended and seen to fail its two planted faults; seven checks passed; A1 green. A2 not opened: harness_due lists keyframe capture and its rubric before A2, and a review may be due at this green (A1 builder minutes 341); about 40 minutes were left, too few to build that piece with its planted fault, so both are left whole to the next verify firing",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2469,7 +2469,7 @@
    "start": "2026-12-08T12:44:18+01:00",
    "end": "2026-12-08T12:47:09+01:00",
    "minutes": 2.9,
-   "did": "review 1, code only (no story or lab green): five pieces by seed, four real, src/game/step.js thin; one finding against A1 (8.11.2: job queue never fed, no interpolation); record build/REVIEWS/review-1.json",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2481,7 +2481,7 @@
    "start": "2026-12-08T13:44:00+01:00",
    "end": "2026-12-08T14:01:33+01:00",
    "minutes": 17.6,
-   "did": "harness piece: keyframe capture and its rubric built, caught on one planted fault per criterion and passed clean on the A1 build from two seeds, committed e864b6f34 with an audit line, marked done in harness_due (22 minutes harness work, the rest the ready-made start and reading). A2 still unopened: the A1 oracle hardening is still due before it, and review 1's finding 1 is open against A1",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2493,7 +2493,7 @@
    "start": "2026-12-08T14:43:00+01:00",
    "end": "2026-12-08T15:19:48+01:00",
    "minutes": 36.8,
-   "did": "the A1 oracle hardening done (O9 input moves Frank and control() as seen, O10 real frames step the game within 5 a frame, O11 launch on load; each caught its planted faults, all passed twice on the green A1 build, A1 stays green, 14 harness minutes); then opened A2: three oracles, O1 and O2 seen red, O3 a regression guard, committed as A2 tests red",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2505,11 +2505,11 @@
    "start": "2026-12-08T15:44:47+01:00",
    "end": "2026-12-08T16:30:00+01:00",
    "minutes": 45.2,
-   "did": "A2 slice 1 (attempt 1): ready-made start matched; builder returned oracle flagged (A2-O2 calibration, B-056); O1 dead rules 231 to 0, O3 passes; read-only guard and commit guard clean on the pushed branch",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5, maximum effort",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T14:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "662fab829",
    "builder_tokens": 385343,
    "builder_ms": 2458824
@@ -2521,7 +2521,7 @@
    "start": "2026-12-08T16:43:00+01:00",
    "end": "2026-12-08T16:49:24+01:00",
    "minutes": 6.4,
-   "did": "oracle flag B-056 on A2-O2 ruled amended: calibration readers moved from town.hour (left unheard by A2's own finish, no longer sent) to the oracle's own __a2probe.beat sent through the copy's bus; ready-made start matched; amended O2 still red on stage-1-build's head (nine dead, calibration live and dead) and passes on stage-1-wip/A2 at 662fab829, both seeds; window kept, O1 judges what nothing reads; A2 status building",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2533,11 +2533,11 @@
    "start": "2026-12-08T17:43:56+01:00",
    "end": "2026-12-08T18:39:44+01:00",
    "minutes": 55.8,
-   "did": "A2 slice 2 (attempt 1): ready-made start matched; the merge of stage-1-build into the builder's copy hit a conflict in build/DECISIONS.md only and was aborted, so the builder ran the amended A2 oracles from a scratch tree; builder returned ready to verify: A2-O1 dead rules 0, A2-O2 passes both seeds (43 readers, 0 dead, calibration live and dead), A2-O3 passes, all eleven A1 oracles pass; five readers that change no state removed or moved to the presentation layer (B-058, B-059, for the verifier to audit); its week probe found five readers firing in a game week it could not judge one at a time (noted in HANDOFF.json); read-only guard and commit guard clean on the pushed branch; DECISIONS.md conflict between stage-1-wip/A2 and stage-1-build left for the merge",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5, maximum effort",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T16:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "899bf377e",
    "builder_tokens": 260489,
    "builder_ms": 3201254
@@ -2549,7 +2549,7 @@
    "start": "2026-12-08T18:44:00+01:00",
    "end": "2026-12-08T19:24:08+01:00",
    "minutes": 40.1,
-   "did": "A2 checked and green (e6ba2c82): ready-made start matched; stage-1-wip/A2 brought up to date (DECISIONS.md conflict resolved by appending); guards clean; A2's three oracles twice with the same record, both seeds; all eleven A1 oracles pass on the A2 build; door outputs valid; monitors show five position-guard breaches off the base list that the green A1 build shows identically, recorded as A1 finding 2; B-047 to B-059 accepted; coverage and codebase map updated. A3's opening begun, not finished: sources read, no oracle written, carried in in_hand. The up-to-date merge e06ade50 was not pushed to stage-1-wip/A2 (the squashed green carries it)",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2561,7 +2561,7 @@
    "start": "2026-12-08T19:43:30+01:00",
    "end": "2026-12-08T19:50:36+01:00",
    "minutes": 7.1,
-   "did": "A3 opened red (9145409f): ready-made start matched; four oracles written from the in-hand entry, each naming its source line, red twice with the same record on stage-1-build 9c3a1f19, calibrated and each caught a planted fault; O3 takes the 14 fares from the blueprint fares.json rides that carry the prototype table (the blueprint wins where they differ); in_hand cleared",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2573,11 +2573,11 @@
    "start": "2026-12-08T20:44:30+01:00",
    "end": "2026-12-08T21:27:00+01:00",
    "minutes": 42.5,
-   "did": "A3 slice 1 (attempt 1): ready-made start matched; one Opus builder at maximum effort returned ready to verify: the four A3 oracles pass twice with the same record by its own run (O1 0 missing, 0 validator failures, 0 unread; O2 0 over; O3 14 of 14 fares, 0 of 2,255 strings missing; O4 0 of 155 unhomed); A1 oracles and A2-O1, A2-O2 pass by its run, A2-O3 not run (needs ue-probe outside the copy); decision lines B-060 to B-068. Read-only guard clean in the copy and over the pushed branch; commit guard clean; hand-off valid",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T20:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "1a1500084c87b7650b783a10d52d07feb1b13fd5",
    "builder_tokens": 298062,
    "builder_ms": 2289838,
@@ -2591,7 +2591,7 @@
    "start": "2026-12-08T21:44:00+01:00",
    "end": "2026-12-08T22:13:00+01:00",
    "minutes": 29,
-   "did": "A3 verified green at 572fe57d on its first verification (trial step on Claude Opus 5.5): ready-made start matched; guards clean; A3 O1 to O4 twice with the same record; all eleven A1 oracles and A2 O1 to O3 on the A3 build; door outputs valid; monitors show only the base list and A1 finding 2 at the same ticks as on the A2 build; B-060 to B-068 accepted with four carried notes; COVERAGE-1.csv, codebase map and progress updated. Then began opening A4a: sources read, a probe of the A3 build (no places, no road, a black stepped-clock screenshot), the oracle plan and the camera question written into in_hand; no A4a oracle committed",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2603,7 +2603,7 @@
    "start": "2026-12-08T22:44:00+01:00",
    "end": "2026-12-08T22:48:49+01:00",
    "minutes": 4.8,
-   "did": "review 2, code only (no story or lab green): five pieces by seed from A2 and A3, three real (tune/law.js, check_map.py, tune/rivals.js), two thin: pieces/crew.js (A2: poaching and the paid-short sign unreachable, four crew-cut numbers unread) and data/tools/validate_data.py (A3: fails 3 and skips 2 checks in the game tree); two findings, A2 and A3 out of the green count until mended; record build/REVIEWS/review-2.json; in_hand left as the verifier wrote it",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2615,7 +2615,7 @@
    "start": "2026-12-08T23:43:00+01:00",
    "end": "2026-12-09T00:07:33+01:00",
    "minutes": 24.6,
-   "did": "A4a opened (session 2 of the opening): ready-made start matched; O1 to O4 written in test/oracles/A4a/ from the plan in in_hand and their source lines; harness/reads/reads.js amended (view, drawn, doors) with an audit line, reads_test passing; all four red on 7a6563a8 both seeds; calibrated on scratch builds (attach only, a stub town on the plots) and seven planted faults; the rows and the tenfoot left to S01's drive step with an audit line; 'A4a tests red' at d08ba86a1d9ee9aa77c9d6b8e990690e2db1c729",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2627,10 +2627,10 @@
    "start": "2026-12-09T00:44:00+01:00",
    "end": "2026-12-09T01:42:25+01:00",
    "minutes": 58.4,
-   "did": "A4a attempt 1 slice 1: ready-made start matched; builder (Claude Fable 5.2, maximum effort) 00:45 to 01:42, returned ready to verify; the town drawn from map.json (src/render/maptown.js), 39 whitelist doors marked, renderer attached; builder reports O1, O2, O4 pass and O3 machine screens pass (judge owed); decision lines B-069 to B-073 (B-070 mirrored frame, B-071 office stand, B-072 landing stand flagged for the verifier); hand-off valid; read-only guard and commit guard clean over the pushed range",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session), Claude Fable 5.2 (builder)",
    "builder": "fable",
-   "builder_why": "planned; PF 39.0 + one slice 9.3 < 95; reading 39% at 2026-12-09T00:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": 443652,
    "builder_ms": 3358463,
    "checkpoint": "8d17aede"
@@ -2642,7 +2642,7 @@
    "start": "2026-12-09T01:43:00+01:00",
    "end": "2026-12-09T01:56:56+01:00",
    "minutes": 13.9,
-   "did": "A4a attempt 1 verification: ready-made start matched; check 1 guards clean; build cd5fff47bf4f matched the builder's; O1, O2, O4 passed and O3's machine screens passed on both seeds, then the flags B-070 to B-072 checked against map.json and found right: the harness frame was mirrored. Amended the reads (world z = minus map y) and moved the landing and office stands, audit line, calibrated both seeds (slice 1 build red on O1 and O2, a mirrored-back scratch copy green); committed to stage-1-build (1b9ac74a) and merged into stage-1-wip/A4a with DECISIONS.md kept append-only. Status building for slice 2; no attempt counted",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2654,10 +2654,10 @@
    "start": "2026-12-09T02:43:57+01:00",
    "end": "2026-12-09T03:27:55+01:00",
    "minutes": 44.0,
-   "did": "A4a attempt 1 slice 2: ready-made start matched; builder (Claude Fable 5.2, maximum effort) 02:45 to 03:27, returned ready to verify; the map's town drawn with map y to world minus z (a quarter turn, no mirror, B-074), The Quay's north side, the head of Quay Street and the foot of North Road built (B-075, B-072 withdrawn), one ground through the ways' levels (B-076), the office glass reflecting the street (B-077); 50 whitelist doors drawn, the 28 owed among them; builder reports O1, O2, O4 pass and O3 machine screens pass on both seeds (judge owed), A1-O6, O9, O10, O11 pass; hand-off valid; read-only guard and commit guard clean over the pushed range; the run id is hb-20261209-0245-build though the claim was at 02:43:57",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session), Claude Fable 5.2 (builder)",
    "builder": "fable",
-   "builder_why": "planned; PF 44.0 + one slice 9.3 < 95; reading 44% at 2026-12-09T02:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (4.0), the higher of it and 7.0)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": 381168,
    "builder_ms": 2509871,
    "checkpoint": "f37b34dd"
@@ -2669,7 +2669,7 @@
    "start": "2026-12-09T03:43:00+01:00",
    "end": "2026-12-09T04:21:20+01:00",
    "minutes": 38.3,
-   "did": "A4a attempt 1 verified and failed: ready-made start matched; stage-1-wip/A4a brought up to date; build ce85f9d01c7e matched the builder's; A4a O1 to O4 pass twice on both seeds with O3 judged; A1 all eleven, A2-O2, A2-O3 and A3's four pass; A2-O1 dead rules 2 (two src/game exports read only by the drawing); failure note pushed to stage-1-wip/A4a (12b29e9d); status building, attempts 2, slices_left 4; monitors over 6,000 ticks not finished after a machine restart",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2681,10 +2681,10 @@
    "start": "2026-12-09T04:43:53+01:00",
    "end": "2026-12-09T05:28:30+01:00",
    "minutes": 44.6,
-   "did": "A4a attempt 2 slice 1: ready-made start matched; builder (Claude Fable 5.2, maximum effort) 04:45 to 05:27, returned ready to verify; townMap and townRooms taken out of src/game/spine.js, the drawing reads map.json and rooms.json and its tune text rows itself (B-078); builder reports dead rules 0, A4a O1, O2, O4 pass and O3 machine screens pass on both seeds (judge owed), A1 eleven, A2 three and A3 four pass, monitors over 6,000 ticks both seeds with only known breaches, door outputs pass door_check; flags: A2-O3 needs ue-probe/perception-golden and production/specs outside the builder's sparse copy (passed in a scratch tree), a stall of about 2.3 s after the title while the town is built (A1-O11 still passes), data.js text() exported with no caller for the verifier to rule on; hand-off valid; read-only guard and commit guard clean in the copy and over the pushed range",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5 (session), Claude Fable 5.2 (builder)",
    "builder": "fable",
-   "builder_why": "planned; PF 47.0 + one slice 6.3 < 95; reading 47% at 2026-12-09T04:14+01:00 + 0.00 Fable builder hours x f 4.7 (measured, the newest of 2 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": 333967,
    "builder_ms": 2503027,
    "checkpoint": "57ad5af9"
@@ -2696,7 +2696,7 @@
    "start": "2026-12-09T05:44:00+01:00",
    "end": "2026-12-09T06:25:00+01:00",
    "minutes": 41,
-   "did": "A4a attempt 2 verified green (fe14dcb1, recorded f8dcbd2f): ready-made start matched; stage-1-wip/A4a brought up to date; guards clean; build e1c6e562d229 matched the builder's; A4a O1 to O4 twice with the same record on both seeds, O3 judged on all twelve frames; A1 all eleven, A2 three and A3 four pass; dead rules 0; monitors over 6,000 ticks twice show only the base list and A1 finding 2, door outputs valid, one tick-budget reading of 4.3 ms taken as box noise (head 3.7 the same way; src/game unchanged) and carried to A4; B-078 accepted; coverage, codebase map and progress updated. The perturbations piece due before A4 not begun beyond a survey, carried in in_hand",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2708,7 +2708,7 @@
    "start": "2026-12-09T06:43:00+01:00",
    "end": "2026-12-09T06:45:58+01:00",
    "minutes": 3.0,
-   "did": "review 3 at 614.2 builder minutes: no story or lab green, so code only; five A4a pieces drawn by seed (core.js, effects.js, sync.js, main.js, spine.js) all real; no findings; maptown.js left for the next review",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2720,7 +2720,7 @@
    "start": "2026-12-09T07:44:00+01:00",
    "end": "2026-12-09T08:09:00+01:00",
    "minutes": 25,
-   "did": "harness piece: the perturbations for second routes (P, S, R; H and N due before C5), caught on two planted faults and clean on both seeds (9 harness minutes); then A4 opened: tests red at 6a008be0",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2734,7 +2734,7 @@
    "minutes": 4.3,
    "did": "preflight failed: oracles: the oracles wrote no result file. Ready-made start matched; builder's copy made from stage-1-build and merged cleanly; the game built (a99be27cb8a9) and A4's oracles ran on it with DIST as the oracle argument: O1, O2 and O4 red, O3 passing, as opened. The fault is a format mismatch: test/oracles/A4/run.mjs writes its --out file as a JSON list of results, while preflight.py reads an object with a results key, so it reads no results. No builder started, no slice or attempt counted; for the verifier or advisor to mend (runner or preflight).",
    "builder": "fable",
-   "builder_why": "planned; PF 50.0 + one slice 5.4 < 95; reading 50% at 2026-12-09T08:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2748,7 +2748,7 @@
    "minutes": 1.4,
    "did": "preflight failed: oracles: the oracles wrote no result file. Ready-made start matched; builder's copy made from stage-1-build and merged cleanly; no harness piece open. The fault reported by hb-20261209-0844-build is still unmended: test/oracles/A4/run.mjs (unchanged since 6a008be0) writes its --out file as a JSON list, while preflight.py reads an object with a results key, so it reads no results whatever the game does. The oracles were run with no built game this time (DIST missing in the copy), which does not change the outcome. No builder started, no slice or attempt counted; the runner or the preflight wants mending by the verifier or advisor before the next build firing, or every build firing on A4 stops here.",
    "builder": "fable",
-   "builder_why": "planned; PF 50.3 + one slice 5.4 < 95; reading 50% at 2026-12-09T08:14+01:00 + 0.07 Fable builder hours x f 4.1 (measured, the newest of 2 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
@@ -2760,10 +2760,10 @@
    "start": "2026-12-09T10:43:59+01:00",
    "end": "2026-12-09T11:23:09+01:00",
    "minutes": 39.2,
-   "did": "A4 attempt 1 slice 1 on Flash: ready-made start matched, preflight OK (4 of 4 red), builder ran 10:45:40 to 11:22:29 (359 turns, exit 0) and returned ready to verify (B-079 to B-081; the builder reports all four A4 oracles green and the second routes passing; it names for the verifier that old pre-A4 saves carry prototype coordinates with no converter and that A1's and A2's browser oracles were not re-run). Read-only guard clean in the copy and over the pushed branch, commit guard clean, hand-off valid; checkpoint 20686c800 on stage-1-wip/A4.",
+   "did": "in SESSIONS-1.json",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$0.00 + one slice US$1.00 within the cap US$15; reading 50% at 2026-12-09T10:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 317416,
     "cache_read": 110073088,
@@ -2790,7 +2790,7 @@
    "start": "2026-12-09T11:48:00+01:00",
    "end": "2026-12-09T12:40:00+01:00",
    "minutes": 52,
-   "did": "A4 attempt 1 (built on DeepSeek V4.1 Flash) verified green (4bc145c2): ready-made start matched; stage-1-wip/A4 brought up to date; guards clean; build 61725b1385a0 matched the builder's; A4 O1 to O4 twice on both seeds, the second route by pick (P on 1990, R on 20261207); A1 to A4a regression pass but A1 O2's town-step noise, seen on the head too; monitors as on the head; B-079 to B-081 accepted; drivers frozen, map, coverage and progress updated; the trial entry (opus enough) and its row written. A5 not opened (time), in in_hand",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 171,
@@ -2809,7 +2809,7 @@
    "start": "2026-12-09T12:43:00+01:00",
    "end": "2026-12-09T12:51:05+01:00",
    "minutes": 8.1,
-   "did": "opened A5 (Talking to Sheila): ready-made start matched; oracles O1 to O4 written in test/oracles/A5/ and committed as A5 tests red (c349ee82); all red on the head for want of the driver; calibrated on both seeds with a scratch placement at Sheila and checked on planted marked elements; STATE A5 red, attempt 1, slices_left 4",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 109,
@@ -2828,7 +2828,7 @@
    "minutes": 2.4,
    "did": "preflight failed: oracles: the oracles wrote no result file (exit 1: Node.js v22.23.5). Ready-made start matched and the merge of origin/stage-1-build was clean; A5's runner (test/oracles/A5/run.mjs) takes the built game folder DIST as its first argument and throws 'no built game at .../--out' when the preflight calls it without one, and no built game exists in a fresh copy (the game's own build is the builder's long command), so the preflight cannot run A5's oracles as written. No slice run, no attempt counted, no builder started. For the verifier or advisor: either a --oracle-args DIST with a built folder or a runner that reports red without one.",
    "builder": "flash",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$1.01 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T12:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 57,
@@ -2845,11 +2845,11 @@
    "start": "2026-12-09T14:44:50+01:00",
    "end": "2026-12-09T15:31:00+01:00",
    "minutes": 46.2,
-   "did": "A5 slice 1 on the Flash builder (14:47 to 15:26, exit 0, 205 turns): status oracle flagged. The builder reports A5's O1 to O4 passing on both seeds with its driver present, and with --route pick and S, and A4, A4a, A1, A2, A3 and the lints still green; it flags B-085: A5's README asks for a new driver at test/drivers/S01/to-sheila.mjs, but build/frozen-drivers.json freezes the folder test/drivers/S01/, so the driver is a guarded change. The checkpoint carries the driver; the read-only guard over the pushed branch records it as the one fault left (GUARDED test/drivers/S01/to-sheila.mjs: a frozen driver); commit guard clean; hand-off valid. For the verifier: rule on B-085 (freeze walk.mjs alone or exempt the new file), then check.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.01 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T14:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "197ba5c62",
    "builder_tokens": {
     "fresh_input": 259404,
@@ -2860,9 +2860,7 @@
    "builder_ms": 2343723,
    "builder_dollars": 0.2313,
    "price_window": "off-peak",
-   "guard_faults": [
-    "GUARDED test/drivers/S01/to-sheila.mjs: a frozen driver (read-only guard, merge-base to origin/stage-1-wip/A5)"
-   ],
+   "guard_faults": "in SESSIONS-1.json",
    "session_tokens": {
     "fresh_input": 90,
     "cache_read": 3813737,
@@ -2878,7 +2876,7 @@
    "start": "2026-12-09T15:45:00+01:00",
    "end": "2026-12-09T15:51:00+01:00",
    "minutes": 6.0,
-   "did": "ruled on A5's oracle flag B-085: oracles kept; the freeze amended, harness/readonly_guard.py reading a frozen-drivers entry that names a file as that file alone (selftest 15 of 15) and build/frozen-drivers.json listing test/drivers/S01/walk.mjs, so the new test/drivers/S01/to-sheila.mjs is the builder's; audit line in build/DECISIONS.md; stage-1-wip/A5 brought up to date (stage-1-build's DECISIONS lines first, B-082 to B-085 after), the read-only guard over it now clean; A5 status building",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 57,
@@ -2895,11 +2893,11 @@
    "start": "2026-12-09T16:44:00+01:00",
    "end": "2026-12-09T17:19:52+01:00",
    "minutes": 35.9,
-   "did": "A5 slice 2 on the Flash builder (16:45 to 17:19, exit 0, 130 turns): status ready to verify. After the B-085 ruling the builder rebuilt and reports A5's O1 to O4 passing on both seeds, with --route pick and S, and its regressions green; it also gated the Front up Q prompt out of map rooms (B-086) and added AX-02's subtitle options (B-087). Ready-made start matched; preflight OK (oracles not run there: the runner needs a built game); read-only guard, hand-off check and commit guard clean over the pushed branch. The keeper's first run was stopped by the shell's 30-minute background limit at 17:16 and restarted at once; no checkpoint was lost.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "attempt flash (this attempt began on Flash); the week's DeepSeek US$2.24 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T16:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "aa71c85d7",
    "builder_tokens": {
     "fresh_input": 130283,
@@ -2925,7 +2923,7 @@
    "start": "2026-12-09T17:43:00+01:00",
    "end": "2026-12-09T18:32:57+01:00",
    "minutes": 49,
-   "did": "A5 verified green (fc8b6909c): ready-made start matched; stage-1-wip/A5 brought up to date; all seven checks pass on build 68db394671b9 (O1 to O4 twice on both seeds, second route R on 1990 and P on 20261207, A1 to A4 regression, monitors as on the head plus a scratch run over the whole talk, B-082 to B-087 accepted); to-sheila.mjs frozen, codebase map, coverage and progress updated. Then A6 opened (8b0dbcf5): O1 to O5 written and calibrated, O3 to O5 red, O1 and O2 regression guards; STATE A6 red, attempt 1, slices_left 4. The lease keeper was stopped by the shell's 30-minute background limit at about 18:14 and restarted at once.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 235,
@@ -2942,11 +2940,11 @@
    "start": "2026-12-09T18:44:56+01:00",
    "end": "2026-12-09T19:14:00+01:00",
    "minutes": 29,
-   "did": "A6 slice 1 (attempt 1) on the Flash builder: ready-made start matched, preflight passed (oracles calibrated at opening), builder ran 18:46 to 19:10 and returned ready to verify, saying O1 to O5 pass on both seeds (first-save notice, pause menu with Resume in hand, save version 5 with content versions, districts and seed). Hand-off valid; read-only and commit guards clean on the builder's copy and on the pushed branch.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.33 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T18:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 184154,
     "cache_read": 29675648,
@@ -2972,7 +2970,7 @@
    "start": "2026-12-09T19:46:00+01:00",
    "end": "2026-12-09T20:37:00+01:00",
    "minutes": 51,
-   "did": "A6 attempt 1 verified and failed: ready-made start matched; stage-1-wip/A6 brought up to date; check 1 clean; O1 to O5 pass twice on both seeds with the same record (build 308ba44864b4); check 3 failed: O2 under route R on seed 20261207 differs after Continue in three of three oracle-runner runs and one of eight other runs (terry, walking, 0.72 m on), while stage-1-build's head passed every such run; check 7 failed: AX-07, AX-09, AX-04, D35, 6.4's save and load screens and 7.8's per-deed autosave have no code home; checks 4 and 5 not run in the browser. Failure note pushed to stage-1-wip/A6 (7524cbe1); status building, attempts 2, slices_left 4.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 164,
@@ -2989,11 +2987,11 @@
    "start": "2026-12-09T20:46:21+01:00",
    "end": "2026-12-09T21:43:20+01:00",
    "minutes": 57,
-   "did": "A6 slice 2 (attempt 2, its first slice) on the Fable builder: ready-made start matched, preflight passed, builder ran 20:48 to 21:42 and returned paused. It reports the route R difference mended at its cause (the door's cues read a stale camera matrix, so the frozen walk's step count varied with machine load; B-090), two more save-path faults mended (Enter taken twice on Save and quit, B-091; timers and camera running under the pause menu, B-092), and AX-07, 6.4, 7.8 and D35 built; AX-04 and AX-09 not yet built. It reports O1 to O5 passing on both seeds under --route pick on build 979f06845992. Read-only guard and commit guard clean on the builder's copy and on the pushed branch; hand-off valid.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "planned; PF 50.0 + one slice 5.1 < 95; reading 50% at 2026-12-09T20:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": 416347,
    "builder_ms": 3282373,
    "builder_tokens_split": {
@@ -3018,11 +3016,11 @@
    "start": "2026-12-09T21:50:00+01:00",
    "end": "2026-12-09T22:49:00+01:00",
    "minutes": 59,
-   "did": "A6 slice 3 (attempt 2, its second slice) on the Fable builder: ready-made start matched, preflight passed, builder ran 21:52 to 22:46 and returned ready to verify. It reports AX-04 (four buses, five sliders, three switches) and AX-09 (read menus aloud) built, TP-06.5 and R23 given code homes, so all twelve Builds rows have one; O1 to O5 passing under routes P, R and pick on both seeds, O2 under route R on 20261207 seven times with three or four browsers at once, and the earlier steps' oracles passing. It names one limit left open (B-102: a harsher cut than a browser gives could bring back an older save) and that it did not run ready_start.py make, since that writes a harness path. Read-only guard and commit guard clean on the builder's copy and on the pushed branch; hand-off valid.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 53.6 + one slice 5.1 < 95; reading 50% at 2026-12-09T20:13+01:00 + 0.95 Fable builder hours x f 3.8 (measured, the newest of 2 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": 344237,
    "builder_ms": 3269276,
    "builder_tokens_split": {
@@ -3047,7 +3045,7 @@
    "start": "2026-12-09T23:44:00+01:00",
    "end": "2026-12-10T00:27:00+01:00",
    "minutes": 43,
-   "did": "A6 attempt 2 verified green (6e15bf1be): ready-made start matched; stage-1-wip/A6 brought up to date (b65e5808) and pushed; all seven checks pass on build 57f40ab2b0b3 (O1 to O5 twice on both seeds with the same record; second route P on 1990 and R on 20261207, and O2 under R on 20261207, attempt 1's failing case, three more times with three or four browsers at once; A1 to A5 regression, A1 O2 alone after load noise; door outputs 136,340 lines valid; monitors the same kinds as the head; B-090 to B-102 accepted; all twelve rows homed). Codebase map, coverage and progress updated; no driver to freeze. Then the harness piece due before C5: routes H and N by the wait key (73ce52758), caught on a planted dead wait, clean on both seeds. C5 not opened (time): in_hand.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 217,
@@ -3064,7 +3062,7 @@
    "start": "2026-12-10T00:44:00+01:00",
    "end": "2026-12-10T00:57:22+01:00",
    "minutes": 13.4,
-   "did": "review 4: S01's walk, first talk and core played off their own routes (N, H, S) from the ready-made start on build 57f40ab2b0b3, 20 keyframes judged (rubric check: 0 problems, 15 fails, all placed), five code pieces read (all real); two findings, against A5 (Sheila never on screen in the talk) and A4 (the title page cut by the frame); night owed to C7 and a stale keyframe capture noted for a verifier",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 171,
@@ -3081,7 +3079,7 @@
    "start": "2026-12-10T02:46:32+01:00",
    "end": "2026-12-10T03:21:00+01:00",
    "minutes": 35,
-   "did": "C5 opened (the grade and the light): ready-made start matched; eight oracles written in test/oracles/C5/ (O1 adaptation never brightens the day street, O2 pin and grade from light-weather.json, O3 street to shop settles within 4.5 s, O4 no black frame in any S01 place, O5 period lettering, O6 the grey-day rubric, O7 nothing on 5.12.9's list, O8 cues under three colour-blind simulations), red on build 57f40ab2b0b3 on both seeds, O4 passing and kept as a regression guard; calibrated on scratch builds with a planted look(), O1 and O3 mended before the opening (README, audit line); the sky shader's procedural cloud deck found by O7; status red, attempt 1, slices_left 4",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 162,
@@ -3098,11 +3096,11 @@
    "start": "2026-12-10T04:43:59+01:00",
    "end": "2026-12-10T05:40:00+01:00",
    "minutes": 56,
-   "did": "C5 slice 1 (attempt 1): ready-made start matched, preflight OK, builder on Claude Fable 5.2 at maximum effort for 51 minutes, returned oracle flagged (C5-O5: photo and photo_date of the five world faces, no record in the repository names the dated photographs; decision line B-109). Builder reports O1, O2, O3, O4 and O7 green on both seeds, O6 and O8 machine halves green with judges owed; build.mjs at the root changed to ship fonts. Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "planned; PF 56.0 + one slice 4.1 < 95; reading 56% at 2026-12-10T04:14+01:00 + 0.00 Fable builder hours x f 3.1 (measured, the newest of 3 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "1e337870c",
    "builder_tokens": 407562,
    "builder_ms": 3020055,
@@ -3126,7 +3124,7 @@
    "start": "2026-12-10T06:44:00+01:00",
    "end": "2026-12-10T06:48:00+01:00",
    "minutes": 4,
-   "did": "C5 oracle flag B-109 ruled: C5-O5 amended (commit 9cbb85149) to take the research's dated letter row per face, the per-face photograph named or owed as owed art; calibrated on stage-1-wip/C5's five rows (pass) and five planted faults (fail); O5's page half unchanged, not run here. Status building.",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 44,
@@ -3146,7 +3144,7 @@
    "did": "preflight failed: merge: origin/stage-1-build is not merged into the builder's copy (a conflict aborted, or no merge made); oracles: not run: the start or the merge failed. The ready-made start matched. Merging origin/stage-1-build (609e97631) into stage-1-wip/C5 (1e337870c) conflicted in build/DECISIONS.md alone: both sides appended end lines after the 03:20 audit (the builder's B-103 to B-111; the verifier's 06:46 audit of flag B-109), so the merge was aborted as the brief says. No builder started, no slice or attempt counted; slices_left stays 3.",
    "model": "Claude Opus 5.5",
    "builder": "fable",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 59.0 + one slice 3.5 < 95; reading 59% at 2026-12-10T06:14+01:00 + 0.00 Fable builder hours x f 2.6 (measured, the newest of 4 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "session_tokens": {
     "fresh_input": 34,
     "cache_read": 1117040,
@@ -3163,7 +3161,7 @@
    "minutes": 71,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 59.0 + one slice 3.4 < 95; reading 59% at 2026-12-10T08:14+01:00 + 0.00 Fable builder hours x f 2.6 (measured, the newest of 4 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "15a95b663",
    "slice": 2,
    "status": "paused",
@@ -3181,7 +3179,7 @@
     "cache_write": 88135,
     "output": 12632
    },
-   "note": "slice 2 paused (67 builder minutes): bloom chain, split tone, fringe, FXAA, sharpen, grime and contact shadow on the map town, data/look.json, world_faces under the ruled B-109; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed. Read-only guard found build/DECISIONS.md not append-only from the merge base (the advisor's union merge placed B-103 to B-111 before the B-109 audit line); restored and the builder's lines appended again, fault in HANDOFF.json. Guards over the pushed branch clean."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-1142-build",
@@ -3192,7 +3190,7 @@
    "minutes": 64,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 63.0 + one slice 4.6 < 95; reading 63% at 2026-12-10T10:14+01:00 + 0.00 Fable builder hours x f 3.4 (measured, the newest of 5 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "407bf8da9",
    "slice": 3,
    "status": "paused",
@@ -3210,7 +3208,7 @@
     "cache_write": 70366,
     "output": 10047
    },
-   "note": "slice 3 paused (60 builder minutes): motion blur switch with its Settings row, bevels on free-standing pieces, the contact shadow's lens mended (frames from slice 2's build to be made again before judging), brick tile without repeating dark runs, pass targets disposed on rebuild; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed. A1 tick budget failed once in three runs (town step 3.3 ms against 2 on seed 20261207, chained after A5), passed twice alone; A6 oracles not run. Not built: shared paint layer, texture baker recipes, label atlas, kerb and sill bevels, grime beyond the map town. Read-only guard, hand-off check and the guards over the pushed branch clean; the keeper's last checkpoint holds the hand-off."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-1254-build",
@@ -3221,7 +3219,7 @@
    "minutes": 54,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 67.0 + one slice 4.7 < 95; reading 65% at 2026-12-10T12:14+01:00 + 0.55 Fable builder hours x f 3.6 (measured, the newest of 5 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "5f501347b",
    "slice": 4,
    "status": "paused",
@@ -3239,7 +3237,7 @@
     "cache_write": 65819,
     "output": 8496
    },
-   "note": "slice 4 paused (50 builder minutes), the attempt's last: worn paint layer on the map town's painted timber and iron (B-124), kerb and sill bevels (B-125), relief normal maps on brick, stone and ground tiles (B-126), motion blur run on low and medium; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed (judge frames from build 24b1aa03c480 only); A1 O1, O6, O8, O9, O11, A4a (O3 judge owed), A5 and A6 pass; A1 tick budget passes run by itself (failed once on the build before, run beside other commands). Not built: the texture baker, the label atlas, grime beyond the map town. Read-only, hand-off and commit guards clean; slices_left now 0."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-1350-verify",
@@ -3248,7 +3246,7 @@
    "start": "2026-12-10T13:50:05+01:00",
    "end": "2026-12-10T14:48:00+01:00",
    "minutes": 58,
-   "did": "C5 check begun, not finished: ready-made start matched; stage-1-wip/C5 brought up to date in a scratch copy (not pushed); checks 1, 2, 3 and 7 pass on build 24b1aa03c480 (O6 and O8 judged: 12 keyframes and 120 colour-blind pictures pass); check 4 all but A2 O2 (A1 eleven, A3 to A6 pass); check 5 static half clean, runtime monitors not run; check 6 begun, nothing overturned. C5 oracle amendment 874a69e31: the second route hook for O3 and O4 (H refused before New game, P applied). All in in_hand for the next verify session",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 253,
@@ -3265,7 +3263,7 @@
    "start": "2026-12-10T14:49:00+01:00",
    "end": "2026-12-10T15:01:00+01:00",
    "minutes": 13,
-   "did": "C5 check finished from in_hand (neither commit moved): ready-made start matched; check 4's A2 O2 passes on both seeds after two oracle amendments (70f936da0: A1's test server sent its head twice on a missing file; A2-O2's scratch copy lacked production/fonts, five 404s); check 5's monitors over 6,000 ticks twice: eight kinds, all also on the head, none new, page errors 0; check 6's audit, B-103 to B-126 accepted. C5 green (d2b95ffd3), coverage, codebase map and state updated. C6 opening begun: mark checked and sources read, plan in in_hand, no oracle written",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 202,
@@ -3282,7 +3280,7 @@
    "start": "2026-12-10T15:06:45+01:00",
    "end": "2026-12-10T15:14:00+01:00",
    "minutes": 7.3,
-   "did": "review 5: S01's walk, first talk and core played off their own routes (S, H, N) from the ready-made start on build 24b1aa03c480, 20 keyframes judged (rubric check: 0 problems, 14 fails, all placed), five C5 code pieces read (all real); one finding against A6 (the pause page and the other menus unmarked for the harness); review 4's A5 and A4 findings seen again, still open; night owed to C7",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 113,
@@ -3299,7 +3297,7 @@
    "start": "2026-12-10T15:14:03+01:00",
    "end": "2026-12-10T15:51:00+01:00",
    "minutes": 37,
-   "did": "C6 opened from in_hand: oracles O1 to O7 and README in test/oracles/C6/, all red on build 24b1aa03c480 on both seeds; calibrated on scratch copies with a planted wet() (O2 and O7 sound pass and planted faults fail; O1 sound but kerbstone; O5 a regression guard; O3 and O4 views to the first verification); 'C6 tests red' committed, STATE red, attempts 1, slices_left 4; audit line in build/DECISIONS.md",
+   "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
    "session_tokens": {
     "fresh_input": 246,
@@ -3308,7 +3306,7 @@
     "output": 104890
    },
    "session_ms": "not reported",
-   "note": "second role of the session after hb-20261210-1506-review (step 6); token figures are the whole session's"
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-1557-build",
@@ -3319,7 +3317,7 @@
    "minutes": 66,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (planned; PF 69.0 + one slice 3.7 < 95; reading 69% at 2026-12-10T14:14+01:00 + 0.00 Fable builder hours x f 2.8 (measured, the newest of 5 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "74a6d5f4e",
    "slice": 1,
    "status": "oracle flagged",
@@ -3337,7 +3335,7 @@
     "cache_write": 65791,
     "output": 10834
    },
-   "note": "slice 1 oracle flagged (60 builder minutes): wet patch and wet rows on every lit material (src/render/wet.js, data/look.json), LEDGER.wet() read and switch with wetness and sunlit views, measured ground albedos, puddles and a clipped mirror, landing shelter box and dry mask, rain at 9,000 x density by rain level and none under cover, a switched bright spell with shadows, coat wetness; B-127 to B-135. C6 O1, O2, O3, O5, O7 pass both seeds; O6 judge owed; O4 red: no box for shelter_bus_qs (owed, the bus shelter is a pole alone) and flagged in part (B-135: control points over the harbour and behind panels, south camera over the harbour, streaks counted in the open). C5-O1 passes run alone; other regressions not rerun. Builder reports a refused uncommitted edit to its own decision line times, restored, listed under faults in HANDOFF.json. Ready-made start, preflight, read-only, hand-off and commit guards clean; slices_left now 3."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-1700-verify",
@@ -3354,7 +3352,7 @@
     "output": 33829
    },
    "session_ms": "not reported",
-   "note": "C6-O4 amended on the builder's flag B-135 (audit line in build/DECISIONS.md, measured values in test/oracles/C6/README.md): on build 8958e36285e4 both seeds the amended O4 fails only on the builder's own owed box for shelter_bus_qs (wet over the line 0, control wetness 0.859, control streaks 0.81% and 0.61%, inside streaks 0); planted share 1 caught; planted rain under cover not caught (0.02%), so the streak half is a guard and 5.12.4's logged streak count is owed to the next verification. Status building. Not ruled here: the builder's listed fault (a refused, uncommitted edit of its own decision lines, restored), for check 1 at verification."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-1842-build",
@@ -3365,7 +3363,7 @@
    "minutes": 70,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 72.0 + one slice 3.6 < 95; reading 72% at 2026-12-10T18:14+01:00 + 0.00 Fable builder hours x f 2.7 (measured, the newest of 6 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "938857b1c",
    "slice": 2,
    "status": "oracle flagged",
@@ -3383,7 +3381,7 @@
     "cache_write": 117798,
     "output": 9969
    },
-   "note": "slice 2 oracle flagged (64 builder minutes, returned 19:50): Quay Street bus shelter and its sheltered box shelter_bus_qs (B-136); 4.8 weather by the data in src/game/weather.js, day types, spells and bright spells by seed and day, road and puddles wetting and drying at light-weather.json's rates (B-137); save version 6 with a converter from 5 and test/builder/c6_weather.mjs; the wet road's mirror on the nearest street's plane (B-138); coat dry under a roof and look switch shown next frame (B-140). C6-O4 flagged (B-139): its points lie on a level plane at the box's lowest height while the pavement rises 0.28 m under the roof, the west camera stands inside Peart's shop (168 of 392 wet readings), control streaks 0.16% and 0.21% against more than 0.2; the builder's true-floor probe test/builder/c6_o4_true_floor.mjs reads 0 wet inside, control wetness 0.881. On build 35a6f7e41004 C6 O1, O2, O3, O5, O7 pass both seeds, O6 judge owed, C5 O2 to O5 and O7 pass, C5-O1 failed once (frame lag, mended by B-140) and passed twice on final build c172c125df69, where C6 O1 and O7 also pass; other oracles not rerun on the final build; A1 tick budget and S01 not rerun. Read-only and commit guards clean on the pushed branch; hand-off valid."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-1951-verify",
@@ -3400,7 +3398,7 @@
     "output": 29286
    },
    "session_ms": "not reported",
-   "note": "C6-O4 amended in part on the builder's flag B-139 (audit line in build/DECISIONS.md, measured values in test/oracles/C6/README.md): level floor and in-building camera accepted and mended; the control streak threshold kept. On build c172c125df69 (stage-1-wip/C6 938857b1c) both seeds the amended O4 reads wet over the line 0, control wetness 0.881, inside streaks 0, control streaks 0.08% (more than 0.2% wanted), so red on the rain not seen moving on the open street alone; slice 1's build saw 2.2% at the landing's east camera on the same probe. Planted share 1 caught (7,032 a seed). Other oracles not rerun here. Status building. Same session as hb-20261210-1842-build (its second role)."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1442-review",
@@ -3416,7 +3414,7 @@
     "output": 43953
    },
    "session_ms": "not reported",
-   "note": "review 6 on stage-1-build 1d5e825b4 (build 8830b4f22def, ready-made start matching its manifest): three green parts of S01 played off their routes by seed 20261220 (walk N, core S with Save and quit and Continue, the look N, all seed 20261207), 23 keyframes judged, five code pieces read (two thin, three real), and a save inside Mickey's continued on a fresh page. Three findings: A5 (Sheila stranded in the office's map frame after a save made inside and Continue), A3 (law.js's numbers lifted mechanically, stage numbers made tunable), A4a (the radio sets read as dice). Review 4's and 5's findings against A4, A5 and A6 seen again, still open; the title as launched now fits. Record build/REVIEWS/review-6.json."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1453-verify",
@@ -3433,7 +3431,7 @@
     "output": 63237
    },
    "session_ms": "not reported",
-   "note": "C5b opened: the advisor's O1 to O7 checked against the block; O1 to O6 red on build 8830b4f22def (stage-1-build 684823cd8), both seeds, each on the missing capability; O1's least spell change amended 0.02 to 0.09 on a planted record-only setWeather (audit line in build/DECISIONS.md, values in test/oracles/C5b/README.md); a planted-good O3 and O4 owed to the first verification. Status red, attempt 1 on Fable as planned. Same session as hb-20261214-1442-review (its second role); session_tokens are the whole session's."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1518-build",
@@ -3444,7 +3442,7 @@
    "minutes": 48,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 3.0 + one slice 9.3 < 95; reading 3% at 2026-12-14T14:13+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (6.9), the higher of it and 7.0))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "1d48b4832",
    "slice": 1,
    "status": "paused",
@@ -3462,7 +3460,7 @@
     "cache_write": 64475,
     "output": 10810
    },
-   "note": "slice 1 paused (44 builder minutes, returned 16:04): LEDGER.setWeather with a bright spell held in the weather record and saved; the spell drawn with the real sun, view-fitted shadows and F01's bright sky (B-127, noise cloud, for the verifier); air from data in place of the fog wall; look kinds view and an empty car list, no car made; brick and flags from look.colour rows (B-128 zone row in look.json, tune.json guarded); a first wet ground; save fields with no version bump (B-129, for the verifier). Builder's own runs: C5b-O1, O3, O6 pass; O4 fails on paving share 0.0273 under 0.03 at the quay stand (hint box covers the pavement); O5 fails on structure and, in the spell, spread and haze; O2 judge owed; O7 not run whole (A1 O2 and O10 pass). Next: F01's generators to fill the far band. Guards clean before and after the push; hand-off valid."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1605-build",
@@ -3473,7 +3471,7 @@
    "minutes": 52,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 8.5 + one slice 9.3 < 95; reading 3% at 2026-12-14T14:13+01:00 + 0.78 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "8e8b36344",
    "slice": 2,
    "status": "paused",
@@ -3491,7 +3489,7 @@
     "cache_write": 77911,
     "output": 16306
    },
-   "note": "second role of the session that ran hb-20261214-1518-build (step 6); session_tokens cover both roles. Slice 2 paused (49 builder minutes, returned 16:54): F01's builder and generators in the game (src/render/dressbuilder.js, dress.js) with data/street-dress.json and its schema; props in clusters, the landing's boards, clutter and ferry, boats, road markings, the quay road past the zone, a dock end and far bank (B-137, invented unnamed geography, for the advisor); camera far plane 2,000 m; the spell's rain bank and exposure row; wet road and water mirrors; B-136 to B-141. Builder's own runs on build 835a985487bb: C5b-O1, O3, O6 pass; O4 fails on paving 0.0285 under 0.03 (hint box over the pavement, B-140, for the verifier); O5 fails three of six lines (grey spread 0.166 of 0.1767, grey structure 0.105 of 0.1156, bright spread 0.162 of 0.2162; B-141); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass; A4, A4a, A5, A6 not rerun with the dressing (A4-O4 and A4a-O1 first). Guards clean before and after the push; hand-off valid."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1700-build",
@@ -3502,7 +3500,7 @@
    "minutes": 48,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 13.1 + one slice 9.3 < 95; reading 8% at 2026-12-14T16:13+01:00 + 0.73 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "9717709e6",
    "slice": 3,
    "status": "oracle flagged",
@@ -3520,7 +3518,7 @@
     "cache_write": 74601,
     "output": 10625
    },
-   "note": "Slice 3 oracle flagged (46 builder minutes, returned 17:47). Built: cloud shade in a bright spell (look.spell_cloud_shade, B-142), rain on upright faces and wet slate (look.wet_upright, B-143), the far road's ripple fading with distance, figures casting and taking the sun's shadow in a spell (B-144). Flagged: C5b-O5 bright spread 0.149 of 0.2162 on both seeds, cloud shade tried and not enough, the data's afternoon sun (B-145); C5b-O4 paving 0.0285 of 0.03 under the hint box (B-146, as B-140). Builder's own runs on build f26a44c32211, both seeds: C5b O1, O3, O6 pass; O4 fails the paving line only; O5 fails three of six (grey spread 0.168 of 0.1767, grey structure 0.103 of 0.1156, bright spread); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass. Not run: C5b-O2 (judge owed), C5-O6, O8. Guards clean before and after the push; hand-off valid."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1754-verify",
@@ -3537,7 +3535,7 @@
     "output": 10967
    },
    "session_ms": "not reported",
-   "note": "oracle flagged ruled: B-146 (C5b-O4 paving share floor 0.03 to 0.02, a sample floor with no source line, the game's hint box over the near pavement) and B-145 (C5b-O5's bright spread line dropped: it read the opening's fog-wall plant at 0.1937 above the builder's street at 0.1492, so it could not tell fault from mend; F01's figure from a morning sun the data does not give); both amended on stage-1-build with an audit line, frozen again; not rerun on a build here. Status building; slices_left 1 as it stands."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1756-build",
@@ -3548,7 +3546,7 @@
    "minutes": 53,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 18.7 + one slice 9.3 < 95; reading 8% at 2026-12-14T16:13+01:00 + 1.53 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "84395ae55",
    "slice": 4,
    "status": "paused",
@@ -3567,7 +3565,7 @@
     "output": 24649
    },
    "session_ms": "not reported",
-   "note": "second role of the session that ran hb-20261214-1754-verify (step 6); session_tokens cover both roles. Ready-made start matched; preflight OK (oracles not run there, no DIST). Slice 4, the attempt's last, paused (builder returned 18:48): A boards from the map's sign props, aerials, the quay road's lamp columns and props past the zone, look.mirror_horizon_share; B-147 to B-151. Builder's runs on build f9bd58ba5328, both seeds: C5b O1, O3, O4, O6 pass; O5 fails the grey day's two lines only (spread 0.1669 and 0.1667 of 0.1767, structure 0.1042 and 0.1047 of 0.1156); O2 judge owed; C5 O1 to O5 and O7 pass; A1 O2, O10 pass. A fault found, not mended (B-149, B-151): one build and seed can give two exposures about 1.056 apart after the harness moves its camera, so Mickey's front pink share reads about 0.148 or 0.100 of 0.15: two runs may not agree, for the verifier. One builder commit refused by the copy's hook (an edit to its own committed line B-149), restored and rewritten as B-151; nothing guarded committed. Guards clean (read-only and commit guard over merge-base to origin/stage-1-wip/C5b); hand-off valid. Slices left 0: next is the check."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1944-verify",
@@ -3584,7 +3582,7 @@
     "output": 10529
    },
    "session_ms": "not reported",
-   "note": "Check of C5b (four slices used). Ready-made start matched. stage-1-wip/C5b brought up to date with stage-1-build (merge 2266704a4, game code unchanged, build f9bd58ba5328). Check 1: read-only guard clean, no faults in the hand-off, hand-off valid. Check 2, first run, both seeds: C5b-O1, O3, O4, O6 pass; O5 fails the grey day's spread and structure on both seeds (0.1671 and 0.1665 of 0.1767; 0.1035 and 0.1061 of 0.1156); O2 judge owed. Attempt 1 failed; failure note and a screenshot (build/diag/C5b-a1-O5-quay-street-grey-1990.jpg) pushed to stage-1-wip/C5b at edfb0ddbe. O7 (C5's and A1's runs) stopped unfinished once the step had already failed. STATE: status building, attempts 2, slices 0, slices_left 4; the builder mends on the same branch. Tracker not written (no green)."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-1956-review",
@@ -3601,7 +3599,7 @@
     "output": 40125
    },
    "session_ms": "not reported",
-   "note": "second role of the session that ran hb-20261214-1944-verify (step 6); session_tokens cover both roles. Review 7 at 1,399.1 builder minutes on stage-1-build 7868a700a (build bda8bdbf9ced): three green parts of S01 played off their routes on seed 1990 (A4's walk by S, A6's core by N with Save and quit and Continue, C5's look by N), 23 keyframes judged, five code pieces read. One finding, against A2 (fights.js: stands, breath and odds reached only by a hook table); the rest carried (A5 Sheila not shown, A4 title after quitting cut, A4a radios as dice) or owed to C7 (night near black). No fault, no page error in any play. A failure event recorded: with reviews 5 and 6 it is the third since C5's green, so heartbeat.py's thrashing breaker will pause the build for the advisor."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-2020-build",
@@ -3612,7 +3610,7 @@
    "minutes": 69,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 16.0 + one slice 9.3 < 95; reading 16% at 2026-12-14T20:14+01:00)",
+   "builder_why": "in SESSIONS-1.json",
    "status": "paused",
    "checkpoint": "83645e08c",
    "builder_tokens": 405519,
@@ -3629,8 +3627,8 @@
     "cache_write": 137195,
     "output": 13167
    },
-   "guard": "read-only guard: one guarded path, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), present on stage-1-wip/C5b and not on stage-1-build; no builder commit touched it, so it was not restored; commit guard clean",
-   "note": "attempt 2 slice 1 paused: eye measured by step count (B-152, B-153, B-155), five parked cars made in code (B-154), each owing its pass record; C5b-O5 still red on the grey day at both seeds (spread 0.166 of 0.1767, structure 0.105 of 0.1156); O1, O4, O6 pass; C5's run and A1 O2, O10 owed first next slice"
+   "guard": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-2127-build",
@@ -3641,7 +3639,7 @@
    "minutes": 70,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 23.9 + one slice 9.3 < 95; reading 16% at 2026-12-14T20:14+01:00 + 1.13 Fable builder hours)",
+   "builder_why": "in SESSIONS-1.json",
    "status": "oracle flagged",
    "checkpoint": "a4e994a1a",
    "builder_tokens": 389550,
@@ -3658,8 +3656,8 @@
     "cache_write": 230145,
     "output": 18805
    },
-   "guard": "read-only guard: the same one path as hb-20261214-2020-build, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot, not touched by the builder, not restored; commit guard clean",
-   "note": "attempt 2 slice 2 oracle flagged: C5b-O5's grey-day spread line flagged impossible (B-158; F01's frame drawn one stop above the data's pin; one stop brighter scratch reads 0.1814 of 0.1767, at the pin 0.1664 and 0.1660); grey structure still red, not flagged (0.1124 and 0.1130 of 0.1156); on build d3d696cca307 both seeds C5b O1, O4, O6, C5 O1 to O5 and O7, A1 O2 and O10 pass; O3 owes the five cars' judge records, O2 judge owed; last commit 83bd7d5a3 (build faf10e3b6e16) differs by two data src texts and was not run; A4-O4 and A4a-O1 not run though ground and water meshes changed (B-156, B-157)"
+   "guard": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-2242-verify",
@@ -3676,7 +3674,7 @@
     "output": 12078
    },
    "session_ms": "not reported",
-   "note": "oracle flagged ruled: B-158 (C5b-O5's grey-day spread line 0.1767 to 0.1609, F01's spread brought to the data's exposure pin by the game's own stop factor 1.099; F01's frame a stop brighter than his ruling of 29 Oct allows, checked on its preview here); amended on stage-1-build with an audit line, frozen again; not rerun on a build here (no ready-made start made: no run needed for the ruling). The grey structure line stays red (0.1124 and 0.1130 of 0.1156). Status building; slices_left 2 as it stands."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-2246-build",
@@ -3687,7 +3685,7 @@
    "minutes": 59,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 24.4 + one slice 4.8 < 95; reading 23% at 2026-12-14T22:14+01:00 + 0.38 Fable builder hours x f 3.6 (measured, the newest of 2 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "status": "paused",
    "checkpoint": "618ba4f31",
    "builder_tokens": 454878,
@@ -3705,8 +3703,8 @@
     "output": 25895
    },
    "session_ms": "not reported",
-   "guard": "read-only guard: the same one path as the two slices before, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), not touched by the builder, not restored; commit guard clean. The first merge of stage-1-build hit a DECISIONS.md conflict because the sparse copy lacked .gitattributes (the log driver unused); aborted, .gitattributes added to the sparse set, merged cleanly.",
-   "note": "attempt 2 slice 3 paused (58 builder minutes, 22:47 to 23:45): the parked cars are now the driving study's car ported into parkedcars.js (B-159, B-160; STYLES in data/street-dress.json), dry patch under each car, clear coat; five cars on the street. On build 34272f72761e both seeds: C5b O1, O4, O6 pass; O3 only the five cars' judge records (new model hashes); O5 grey spread passes the ruled bar (about 0.166 of 0.1609), grey structure 0.1123 to 0.1161 of 0.1156 over six readings, one pass in six: rain streaks placed by Math.random and moved by real frame time (B-161 to B-163); mended on a scratch copy it reads 0.1149 both seeds, the mend owed next slice with A1 and C5 reruns. A1 O2, O10, A4-O4, A4a-O1 pass; C5 O1 to O5, O7 pass on e7abf140de69 (one commit earlier). Not read: the Saltline notes, F01 HANDOFF.md, N09-13."
+   "guard": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261214-2345-build",
@@ -3717,7 +3715,7 @@
    "minutes": 55,
    "builder": "fable",
    "builder_model": "Claude Fable 5.2",
-   "builder_why": "attempt fable (this attempt began on Fable; PF 27.9 + one slice 4.8 < 95; reading 23% at 2026-12-14T22:14+01:00 + 1.37 Fable builder hours x f 3.6 (measured, the newest of 2 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "status": "paused",
    "checkpoint": "60a738964",
    "builder_tokens": 385325,
@@ -3735,8 +3733,8 @@
     "output": 33518
    },
    "session_ms": "not reported",
-   "guard": "read-only guard: the same one path as the slices before, build/diag/C5b-a1-O5-quay-street-grey-1990.jpg, the verifier's attempt 1 screenshot (edfb0ddbe), not touched by the builder, not restored; commit guard clean",
-   "note": "attempt 2 slice 4 paused, the attempt's last slice (slices_left 0, so the verifier checks it next): rain streaks and gulls placed from seeds in data and drawn frames timed by the game clock on the stepped clock (B-164), so C5b-O5 reads the same every run; rain rebuilt as 5.12.4's instanced streaks with numbers in data (B-165, B-166; preset rain counts now 4,500, 7,200, 9,000, C7's to prove). On build 5a6ad15a8ec4 both seeds: C5b O1, O4, O6 pass; O5 grey structure 0.1126 of 0.1156, both seeds, identical twice (spread, bright structure and set-offs pass); O2 and O3 judge owed (O3 only the five cars' records); A1 O2, O10 alone pass; C5 O1 to O5, O7 pass; A4-O4, A4a-O1 pass. Not flagged; B-167 offers for the verifier that one stop moved this street's structure 0.1111 to 0.1141, so a pin-scaled bar would read about 0.1126 (the builder's arithmetic, not a measurement). Figures' idle phase still from Math.random (rig.js, figures.js)."
+   "guard": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0040-verify",
@@ -3753,7 +3751,7 @@
     "output": 50101
    },
    "session_ms": "not reported",
-   "note": "checked C5b attempt 2 (slices run out): check 1 clean but for the attempt 1 verifier's own screenshot; check 2 failed on C5b-O5 grey structure 0.1126 of 0.1156, both seeds, build 5a6ad15a8ec4 (only O5 run: the first record already failed). Second failure, so the escalation: build/RECOVERY/C5b.md; O5's structure line checked on a scratch copy a stop brighter (0.1153, still under) and kept; stage-1-wip/C5b's game files restored to stage-1-build's head by one commit (93bee3e87), attempt 2 kept in history at 60a738964. Status red for attempt 3, the last; slices_left 4. Also mended hb-20261214-2345-build's minutes (a sum error wrote -1325; 55)."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0142-review",
@@ -3770,7 +3768,7 @@
     "output": 36857
    },
    "session_ms": "not reported",
-   "note": "review 8 at 1642.1 builder minutes: three green parts of S01 played off their routes (walk H 1990, core N 20261207 with Save and quit and Continue, look R 1990), 23 keyframes judged, five code pieces read; two findings (A5: street lines and notices drawn by sub() unread by screen(); A3: the mechanical number lift is 570 rows); carried findings seen again. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0152-build",
@@ -3782,7 +3780,7 @@
    "status": "paused",
    "builder": "fable",
    "builder_model": "Claude Fable 5.2 at maximum effort",
-   "builder_why": "fable, Claude Fable 5.2, attempt fable (his pick of 10 Dec 16:08: look steps Flash first, Fable as the last resort); reading 31% at 2026-12-15T00:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "b83463e97",
    "builder_tokens": 314211,
    "builder_ms": 3962806,
@@ -3799,7 +3797,7 @@
     "output": 53127
    },
    "session_ms": "not reported",
-   "note": "attempt 3 slice 1 (builder 01:53 to 03:00, 67 minutes, 120 tool calls); preflight OK; hand-off valid (paused); read-only guard over the branch names only the two verifiers' failure screenshots in build/diag/ (C5b-a1 and C5b-a2, written by the attempt 1 and 2 verifiers, not the builder), left in place; commit guard clean. This session also ran review 8 (hb-20261215-0142-review) before this slice. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0300-build",
@@ -3811,7 +3809,7 @@
    "status": "paused",
    "builder": "fable",
    "builder_model": "Claude Fable 5.2 at maximum effort",
-   "builder_why": "fable, Claude Fable 5.2, attempt fable (this attempt began on Fable; PF 37.2 + one slice 5.5 < 95; reading 34% at 2026-12-15T02:14+01:00)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "e2b575a09",
    "builder_tokens": 398467,
    "builder_ms": 3711296,
@@ -3828,7 +3826,7 @@
     "output": 61721
    },
    "session_ms": "not reported",
-   "note": "attempt 3 slice 2 (builder 03:01 to 04:03, 62 minutes, 114 tool calls); preflight OK; hand-off valid (paused); read-only guard names only the attempt 1 and 2 verifiers' screenshots in build/diag/, left in place; commit guard clean. Third role of this session (after review 8 and slice 1). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0444-build",
@@ -3840,7 +3838,7 @@
    "status": "ready to verify",
    "builder": "fable",
    "builder_model": "Claude Fable 5.2 at maximum effort",
-   "builder_why": "fable, Claude Fable 5.2, attempt fable (this attempt began on Fable; PF 41.0 + one slice 5.0 < 95; reading 41% at 2026-12-15T04:14+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 4 intervals))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "7cd8797f3",
    "builder_tokens": 364853,
    "builder_ms": 3761404,
@@ -3857,7 +3855,7 @@
     "output": 9928
    },
    "session_ms": "not reported",
-   "note": "attempt 3 slice 3 (builder 04:46 to 05:48, 63 minutes, 131 tool calls); ready-made start matched; preflight OK; hand-off valid (ready to verify); read-only guard names only the attempt 1 and 2 verifiers' screenshots in build/diag/, left in place as before; commit guard clean. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0549-verify",
@@ -3875,7 +3873,7 @@
     "output": 29859
    },
    "session_ms": "not reported",
-   "note": "check of C5b attempt 3 begun, not finished: checks 1 and 7 pass; C5b O1, O4, O5, O6 pass twice at both seeds, O3 judge owed only; C5b-O7 in parts, all run lines pass (C5-O6 judge owed), C5-O4 and O8 not yet run; static invariants clean; B-168 to B-174 read and accepted, audit lines owed. All in in_hand. Second role of this session (after hb-20261215-0444-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0640-verify",
@@ -3893,7 +3891,7 @@
     "output": 40093
    },
    "session_ms": "not reported",
-   "note": "check of C5b attempt 3 continued from in_hand (neither commit moved): C5-O4 pass in 19 min and C5-O8's machine half pass, so C5b-O7's first run in parts is whole, every machine line passing; C5-O6 judged by the verifier (12 frames pass); second run of C5's short set, A1 O2 and O10 and C5-O3 pass; B-168 to B-174 accepted with an audit line. Owed: C5-O4 and O8 second runs, the fresh judges (C5B_VERDICTS with the five cars, C5_AX11_VERDICTS), checks 3 to 5's runtime parts. Third role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0753-verify",
@@ -3911,7 +3909,7 @@
     "output": 49067
    },
    "session_ms": "not reported",
-   "note": "check of C5b attempt 3 continued from in_hand (stage-1-build moved only by the advisor's A3 oracle fix): C5b-O1 amended for a stale end frame (the oracle's, the game hands the camera back) and passed twice; fresh judges written and kept; C5b O2 and O3, C5-O6 pass with them; C5-O4 second run pass; C5-O8 second run pass with C5_AX11_VERDICTS (120 judged pictures). Owed: checks 4 and 5's runs, then green. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-0854-verify",
@@ -3929,7 +3927,7 @@
     "output": 59745
    },
    "session_ms": "not reported",
-   "note": "check of C5b attempt 3 continued from in_hand (stage-1-build moved only by this session's first role): check 5's runtime monitors pass (no kind new against the head); check 4 begun: A4 O1 to O3 pass, O4 cut by the session's own run timeout; A5 O1 to O4 pass on both seeds (18 min); A6 begun, cut at the role's end with no result. Owed: the rest of check 4, then green. Second role of this session (after hb-20261215-0753-verify); session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1013-verify",
@@ -3947,7 +3945,7 @@
     "output": 27121
    },
    "session_ms": "not reported",
-   "note": "check of C5b attempt 3 continued from in_hand (game code unmoved; stage-1-build moved by the advisor's three tool and brief commits and this session's harness amendment): A4-O4 red at first on unread camera samples alone, traced to the harness's people read deleting the world scene on slow stepped frames, amended (f950f087e, audit line) and rerun: pass on both seeds. A4a O1, O2, O4 and O3's machine half pass on both seeds; A6 O1, O3, O4, O5 pass on both seeds and O2 on 1990; A6-O2 on 20261207 cut by the run timeout, owed. Then green. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1116-verify",
@@ -3958,9 +3956,9 @@
    "minutes": 20,
    "job": "check",
    "status": "green",
-   "session_tokens": "in the line above (hb-20261215-1013-verify): one session, the figures are the whole session's",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "C5b check finished from in_hand: A6-O2 on seed 20261207 run alone, pass (no difference between the unbroken and continued runs); all seven checks pass; C5b green, merged as one commit; coverage, codebase map and state updated. Second role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1143-build",
@@ -3972,7 +3970,7 @@
    "status": "building",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash), not started",
-   "builder_why": "attempt flash (his pick A of 15 Dec 08:13; the week's DeepSeek US$0.00 + one slice US$1.00 within the cap US$15)",
+   "builder_why": "in SESSIONS-1.json",
    "session_tokens": {
     "fresh_input": 35,
     "cache_read": 1220450,
@@ -3991,7 +3989,7 @@
    "status": "building (paused)",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "attempt flash (this attempt began on Flash; the week's DeepSeek US$1.00 + one slice US$1.00 within the cap US$15; reading 46% at 2026-12-15T10:14+01:00)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 305370,
     "cache_read": 78308224,
@@ -4008,7 +4006,7 @@
     "cache_write": 74524,
     "output": 13872
    },
-   "note": "C6 slice 3 on Flash, from 12:13 to 13:10, 283 turns, effort max, thinking on (MAX_THINKING_TOKENS 63999), exit 0; the ready-made start matched and the preflight passed on the advisor's restart branch. Built: wet rows on every material, wet reflectances, shelter boxes, the wetness and sunlit views, the wet read, spell sky light. Hand-off paused: C6-O4's full rerun owed after its landing mend (B-186), O6's judge owed; guards clean (read-only guard and commit guard). Saltline's source was given to the builder. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1311-build",
@@ -4020,7 +4018,7 @@
    "status": "ready (ready to verify)",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "attempt flash (this attempt began on Flash; the week's DeepSeek US$1.42 + one slice US$1.00 within the cap US$15; reading 46% at 2026-12-15T12:14+01:00)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 151081,
     "cache_read": 11676160,
@@ -4031,8 +4029,8 @@
    "builder_dollars": 0.0821,
    "price_window": "off-peak",
    "checkpoint": "c88327fd3",
-   "session_tokens": "in the line above (hb-20261215-1210-build): one session, the figures are the whole session's: {\"fresh_input\": 116, \"cache_read\": 5461276, \"cache_write\": 89205, \"output\": 22097}",
-   "note": "C6 slice 4 on Flash, from 13:13 to 14:21, effort max, thinking on (MAX_THINKING_TOKENS 63999), exit 0, returned ready to verify: C6-O4 full pass after B-186, schema wet row four numbers; only O6's judged half owed. The output's token counts and duration (8 turns, 11.9 s) cover far less than the 68 minutes the builder ran, so this slice's cost is likely under-read. Guards clean. Second role of this session. Model: Claude Opus 5.5."
+   "session_tokens": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1428-verify",
@@ -4049,7 +4047,7 @@
     "output": 25594
    },
    "session_ms": "not reported",
-   "note": "C6 check of attempt 1: guard clean; C6-O1 to O5 pass both seeds on build 9672258cbb02; O6's machine screens pass and its judged half fails keyframe 4 (the yard reads dry at wetness 1, puddles 1); check 8 fails against F01's floor (no puddles, little glisten). Not blind: the hand-off and session lines naming the builder were read before the pictures were judged, by the order of reading; the bar applied was the rubric and the floor alone. Attempt 2 opens red with four slices. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1512-review",
@@ -4066,7 +4064,7 @@
     "output": 49135
    },
    "session_ms": "not reported",
-   "note": "Review 9 at 1,959.1 builder minutes: three green parts of S01 played off their routes (A4 walk R, C5 look H, A5 talk R), 20 keyframes judged, five C5b code files all real; one finding against C5b (the stepped clock's picture not redrawn at control after New game), A5's and A4a's earlier findings seen again. Second role of this session (after hb-20261215-1427-verify, which read C6's notes; none of the steps played here); session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1727-verify",
@@ -4091,7 +4089,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
    },
    "session_ms": "not reported",
-   "note": "Opening B1: mark checked (first, Fable: no Labs, drill, Reset or notes box on the head); six oracles written from the B1 block, 6.11.1, 6.11.2, 5.5.1, 5.5.2 and FINISH-1; calibrated O1 to O5 with scratch drivers, O6 left in hand because the full two-seed run of 30 plays outran the session. Pictures: none judged. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1828-verify",
@@ -4116,7 +4114,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
    },
    "session_ms": "not reported",
-   "note": "B1 opened red: went on from the in-hand entry (neither commit moved), O6 calibrated on both seeds and O3 to O5 on seed 20261207; 'B1 tests red' committed; status red, attempts 1, slices_left 4. Second role of this session (after hb-20261215-1727-verify); session_tokens are the whole session's. Pictures: none judged. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1842-build",
@@ -4128,7 +4126,7 @@
    "status": "paused",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.51 + one slice US$1.00 within the cap US$15; reading 61% at 2026-12-15T18:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 251537,
     "cache_read": 31325696,
@@ -4155,7 +4153,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
    },
    "session_ms": "not reported",
-   "note": "Slice 1 of attempt 1: builder ran 18:51 to 19:37 (149 turns, exit 0), returned paused with a valid hand-off; read-only and commit guards clean. It built the Labs menu, the walking lab's drills, Reset, the notes pause and sound names; O6 still red (footsteps heard only for flagstone slow walk and wet run; the door sound made with its name but not heard by mix()). Third role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-1943-build",
@@ -4167,7 +4165,7 @@
    "status": "paused",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.75 + one slice US$1.00 within the cap US$15; reading 61% at 2026-12-15T18:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 200081,
     "cache_read": 30700416,
@@ -4193,7 +4191,7 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
    },
-   "note": "B1 slice 2 on Flash, 151 turns, exit 0, paused: O6 now passes both seeds by the builder's report; O2 and the full run owed next slice. Guards clean. Saltline's page source was not read: the Artifact tool asks for his approval of a public outside page, which an unattended run cannot give. A worker restart near the start cost about 7 minutes. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-2047-build",
@@ -4205,7 +4203,7 @@
    "status": "oracle flagged",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.97 + one slice US$1.00 within the cap US$15; reading 70% at 2026-12-15T20:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 186540,
     "cache_read": 18162688,
@@ -4231,7 +4229,7 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
    },
-   "note": "B1 slice 3 on Flash, 126 turns, exit 0: pad button check built; by the builder's report every B1 oracle passes on both seeds and route P passes, but O2 under --route pick picks route R whose mark and replay fall after every drill ends (B-183): oracle flagged for the verifier's ruling. Guards clean. Second role of this session (after hb-20261215-1943-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-2117-verify",
@@ -4256,7 +4254,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
    },
    "session_ms": "not reported",
-   "note": "B1 oracle flagged (B-183): ruled against the lines O2 rests on; route R's window amended to sit inside each drill's own length and frozen again (b4531bb6f); calibrated on 74111f68da40, O2 route pick seed 1990 passes. Status building. Pictures: none judged. Third role of this session (after hb-20261215-1943-build and hb-20261215-2047-build); session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-2128-build",
@@ -4268,7 +4266,7 @@
    "status": "paused",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$3.11 + one slice US$1.00 within the cap US$15; reading 70% at 2026-12-15T20:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 222373,
     "cache_read": 48969728,
@@ -4294,7 +4292,7 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
    },
-   "note": "B1 slice 4 on Flash, 253 turns, exit 0, paused: deeper rooms and doors drills; by the builder's report O6's door sound in the new Doors drill is not heard by mix() on both seeds. Last slice of attempt 1: B1 goes to the verifier as it stands. Guards clean. The builder's copy needed the root .gitattributes in its sparse set for the log merge driver (added; the merge then ran clean). Fourth role of this session; session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-2241-verify",
@@ -4311,7 +4309,7 @@
     "output": 23616
    },
    "session_ms": "not reported",
-   "note": "B1 check of attempt 1 (slices ran out): guard clean; B1-O1 to O5 pass twice on both seeds on build 1e4c0cd96af3; B1-O6 fails three times (no door heard by mix(); the creak sounds about 50 ms). O6 kept as written, the builder's question answered in the failure note. No pictures judged, so the blind judge was not needed; not blind all the same: STATE.json's builder line and commit messages naming the builder were read before the check by the order of reading; the bar applied was the oracles alone. Attempt 2 opens red with four slices. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261215-2313-review",
@@ -4328,7 +4326,7 @@
     "output": 36637
    },
    "session_ms": "not reported",
-   "note": "Review 10 at 2,149.1 builder minutes: three green parts of S01 played off their routes (C5 look N, A4 walk N, A5 talk P), 20 keyframes judged, five code files all real; three findings: A4 (a blue board on the quay between the camera and Frank, hiding him), A1 (the hero called Tom in words a player reads), A3 (room names call him Tom); A5's, A4a's and A3's earlier findings seen again; review 9's C5b finding not seen this time; the night's near black is C7's, held. Not wholly fresh: second role of this session after verifying B1 (its hand-off read). session_tokens are this role's share of the session's count. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-0542-build",
@@ -4339,7 +4337,7 @@
    "minutes": 58,
    "status": "builder not started",
    "builder": "flash",
-   "builder_why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$5.39 + one slice US$1.00 within the cap US$15; reading 75% at 2026-12-16T04:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "session_tokens": {
     "builder_tokens": {
      "fresh_input": 55,
@@ -4367,7 +4365,7 @@
    "status": "ready",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$6.39 + one slice US$1.00 within the cap US$15; reading 75% at 2026-12-16T06:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 5 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 175781,
     "cache_read": 26840960,
@@ -4394,7 +4392,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/c887e3e9-6c3e-5e02-a5bf-a800ea214f96.jsonl"
    },
    "session_ms": "not reported",
-   "note": "B1 attempt 2, third slice counted (the first two were the unclean stops), on Flash: 173 turns, exit 0, 06:41 to 07:31, returned ready to verify (by the builder's report the door creak now survives the crossing and mix() hears it; the footstep clock resets at a drill's start; B-186, B-187). Handoff valid. Commit guard clean. Read-only guard: one hit, build/diag/B1-a1-doors-stair-hall.jpg, the verifier's own failure-note picture from attempt 1 (931ab5ce6), which lies between the merge-base and the branch head; not the builder's change, so not restored. The Saltline page's HTML was the copy this session saved at 06:40 (the read hung 55 minutes in the role before). Second role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-0743-verify",
@@ -4419,7 +4417,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/e990464f-5399-59ec-9416-831923ab3307.jsonl"
    },
    "session_ms": "not reported",
-   "note": "Checked B1 attempt 2 (ready). Ready-made start assembled and matched; no replay for B1 on lane-2026-11. Checks 1, 2, 3 and 7 and the static invariants done (see in_hand); checks 4 to 6 left for the next verify session, which goes on from in_hand if neither commit has moved. No pictures judged (B1's oracles judge none; check 8 has no floor); a commit subject naming the builder was seen before the checks, which judge nothing by eye."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-0837-verify",
@@ -4444,7 +4442,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/e990464f-5399-59ec-9416-831923ab3307.jsonl"
    },
    "session_ms": "not reported",
-   "note": "Second role of this session, continuing the B1 check from in_hand (neither commit moved). Check 4: A2 O1 to O3, A3 O1 to O4, A4 O1 to O4 (S01 from New game), A6 O1 to O5 pass; A1 O1, O4, O5 (passes with LEDGER_NODE_MODULES set), O6, O8 pass, the rest not seen; A5 O1, O2, O4 red on both seeds, the use key at Sheila opening B-184's Which? choice; C5b not run. Check 5: runtime monitors over 6,000 ticks twice, no kind new against the head (head 11 kinds, B1 10), no page errors. Failure note and picture pushed to stage-1-wip/B1 (06a46d77f). session_tokens are the whole session's. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-0952-verify",
@@ -4469,7 +4467,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
    },
    "session_ms": "not reported",
-   "note": "B1 escalation after the second failure, from in_hand: build/RECOVERY/B1.md written; A5-O1, O2, O4 checked against their sources and kept (6.1.1 and VERB-BOOK: the person offered first takes the use key, a door in the same reach goes to the pick; B-184's written question overturned); B1-O6 stands. stage-1-wip/B1 merged with stage-1-build (f5f47c389) and restored to stage-1-build's game by one commit (66378c668), pushed. B1 red for attempt 3, slices 0, slices_left 4. No pictures judged; nothing played. For the advisor: the dice-like cubes on Mickey's office shelf noted by the attempt 2 verifier (content rule) are named in the recovery brief, not B1's to mend."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-0956-build",
@@ -4481,7 +4479,7 @@
    "status": "building (paused)",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-16T08:14+01:00 + 0.00 Fable builder hours x f 19.5 (measured, the newest of 4 intervals)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "e0f14b7df",
    "builder_tokens": {
     "total": 252812,
@@ -4509,8 +4507,8 @@
     "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
    },
    "session_ms": "not reported",
-   "guard_faults": "read-only guard names build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg: the verifiers' own failure-note pictures (931ab5ce6, 06a46d77f), on stage-1-wip/B1 and not on stage-1-build, not the builder's changes; they stay on the branch. Correction to hb-20261216-0956-build's line: its restore commit did not remove them, and the HANDOFF.json faults entries for them (both slices) are this false flag, not builder faults.",
-   "note": "Attempt 3 slice 1 from build/RECOVERY/B1.md. Builder restored attempt 2's lab, B-188 person first with the use key and doors by the pick (Tab, pad LB, data-door panel), B-189 door creak kept 3.0 s. Builder reports A5 O1 to O4 pass both seeds; B1 O1 to O6 pass both seeds; second route O6 passes at 3.0 s; A1 to A4 pass; owed: B1 twice on the final build, A6 and C5b's machine oracles."
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-1104-build",
@@ -4522,7 +4520,7 @@
    "status": "ready",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-16T10:14+01:00 + 0.00 Fable builder hours x f 21.8 (one interval measured (21.8), the higher of it and 7.0)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "e86d51dbd",
    "builder_tokens": {
     "total": 209769,
@@ -4550,8 +4548,8 @@
     "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
    },
    "session_ms": "not reported",
-   "guard_faults": "read-only guard names build/diag/B1-a1-doors-stair-hall.jpg and B1-a2-A5-sheila-choice.jpg: the verifiers' own failure-note pictures (931ab5ce6, 06a46d77f), on stage-1-wip/B1 and not on stage-1-build, not the builder's changes; they stay on the branch. Correction to hb-20261216-0956-build's line: its restore commit did not remove them, and the HANDOFF.json faults entries for them (both slices) are this false flag, not builder faults.",
-   "note": "Attempt 3 slice 2: no game change (build 7c8d34a92e7c); the regression slice 1 owed. Builder reports B1 O1 to O6 both seeds and the second route pass, A5 O1 to O4, A6 O1 to O5, C5b O1, O3 to O6, C5 O1 to O3, O5, O7, A1-O10 pass; not run: C5-O4, C5-O8, a second plain B1 run, A2-O3; some runs shared the machine against the brief's one browser at a time."
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-1243-verify",
@@ -4561,7 +4559,7 @@
    "end": "2026-12-16T13:53+01:00",
    "minutes": 70,
    "status": "in hand",
-   "note": "Checked B1 attempt 3 (ready). Ready-made start assembled and matched; no replay for B1 on lane-2026-11. Checks 1 and 2 pass (B1-O1 to O6 twice on both seeds, same record), route as in in_hand; regression A2, A3, A5 (the attempt 2 failure) pass; static invariants clean; audits drafted. Owed to the next verify session from in_hand: the rest of check 4 (A6, A1, C5b, C5), check 5's monitors, then green or failure. Pictures: none judged (B1's oracles judge none; check 8 has no floor); not blind: a commit subject naming the builder was seen before the checks, which judge nothing by eye. Model: Claude Opus 5.5.",
+   "note": "in SESSIONS-1.json",
    "session_tokens": {
     "builder_tokens": {
      "fresh_input": 131,
@@ -4586,7 +4584,7 @@
    "end": "2026-12-16T14:53+01:00",
    "minutes": 62,
    "status": "in hand",
-   "note": "Second role of this session, continuing the B1 check from in_hand (neither commit moved). Check 3 passes (route pick: R on 1990, P on 20261207, O1 to O6). Check 4: A6 O1 to O5 and C5b's machine oracles pass; A1 all but O2 pass, A1-O2's tick budget failed once under the load of three browsers and is owed a re-run alone. Check 5's monitors not reached. Pictures: none judged. session_tokens are the whole session's. Model: Claude Opus 5.5.",
+   "note": "in SESSIONS-1.json",
    "session_tokens": {
     "builder_tokens": {
      "fresh_input": 187,
@@ -4626,7 +4624,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
    },
    "session_ms": "not reported",
-   "note": "finished B1's verification from the in-hand entry (neither commit moved but stage-1-build's own state commits): A1-O2 re-run alone on build 7c8d34a92e7c, pass (p999 3.5 and 3.6 ms, town worst 1.7 and 1.6 ms); check 5 monitors over 6,000 ticks walking on the B1 and head builds side by side (test/builder/a4a_monitors.mjs from the head copy), the same nine kinds with the same counts, none new, page errors 0; door outputs valid; audits B-175 to B-189 accepted. B1 green at 75fa00f78. Nothing judged by pictures (check 8 had no floor). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-1618-review",
@@ -4651,7 +4649,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
    },
    "session_ms": "not reported",
-   "note": "review 11 at 2327.1 builder minutes: three green parts of S01 played off their routes (walk P 1990, street N 20261207, core S 20261207 with a save and Continue at step 1,761), 21 keyframes judged (keyframe_rubric.py: 0 problems), five code pieces read (all real); two findings (A1: rise.js's greeting \"Morning.\" at 18:14; A5: Frank's own talk line at about 1.9 to 1 contrast); carried findings seen again. Second role of this session (first: hb-20261216-1544-verify, B1 green), so B1's lab and code were left out of the draw. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-1654-build",
@@ -4663,7 +4661,7 @@
    "status": "ready",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "flash, DeepSeek V4.1 Flash (deepseek-flash), attempt flash (first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$1.76 + one slice US$0.42 within the cap US$15; reading 75% at 2026-12-16T16:14+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "e96cab186",
    "builder_tokens": {
     "fresh_input": 346240,
@@ -4689,7 +4687,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 1 slice 1 on Flash (16:59:48 to 17:45:08, 45 minutes, 203 turns, exit 0, is_error false), run with --effort max and thinking on (MAX_THINKING_TOKENS 63999); preflight OK (7 of 7 oracles red); returned ready to verify with HANDOFF.json valid (B-190, B-191); read-only guard clean on the copy and on the pushed branch (merge-base to origin/stage-1-wip/B2); commit guard clean. Third role of this session (after hb-20261216-1544-verify, B1 green, and hb-20261216-1618-review, review 11). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-1749-verify",
@@ -4714,7 +4712,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
    },
    "session_ms": "not reported",
-   "note": "began B2's verification (attempt 1, build 4e6ad00635ae): guards clean; O1 to O4 and O7 twice on both seeds and on the second route (P 1990, R 20261207), O2's save text the same in five kept runs; O5 and O6 machine halves pass, judged halves left: the blind judge's check answered 'no: empty answer', and this session ran B2's build slice (hb-20261216-1654-build), so it knew the builder and judged no picture; a fresh session judges them. Static checks clean, door outputs valid. In hand for the next verify: judged halves, regression, monitors. Fourth role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-1842-verify",
@@ -4739,7 +4737,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
    },
    "session_ms": "not reported",
-   "note": "finished B2's verification of attempt 1 from the in-hand entry (stage-1-build moved only by STATE.json, the B2 branch not at all). Judged O5 and O6 myself: blind_judge.py check answered 'no: empty answer'; nothing naming the builder was read before the verdicts were written. O5 fails: the cab stands in the harbour basin on the water on all ten keyframes, worse than QR-CAR's floor; the car itself is up to the floor. O6 passes (the cab named in all 48 frames and simulations). A note on the oracle side: in O5's and O6's fixed views the first view shows the previous camera (O5 frame 1 is the game's camera, not the front corner; O6 frames 2 and 3 alike), so the capture takes a view one frame late; to be looked at by the next verifier opening B2's check. Regression and monitors not run: check 2 already fails. Failure note pushed; attempts 2, slices_left 4, status building. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-1853-build",
@@ -4752,7 +4750,7 @@
    "checkpoint": "199a5d1a6",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.02 + one slice US$0.42 within the cap US$15",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 264982,
     "cache_read": 23054336,
@@ -4778,7 +4776,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 2, slice 1 of B2 on Flash, from the verifier's failure note (the yard's cab in the harbour basin). Preflight ok; the builder exited 0 after 27 minutes and 171 turns with HANDOFF.json valid, status ready to verify: the yard moved onto a drawn hardstanding on land (B-192, B-193). Read-only guard: the only three flags are the verifier's own failure-note files in build/diag/B2/ (screenshot and two verdict records, commit 37ac04c97), which the builder did not touch, so nothing restored; commit guard clean. Second role of this session (the first was B2's verification). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-1923-verify",
@@ -4803,7 +4801,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
    },
    "session_ms": "not reported",
-   "note": "began B2's verification of attempt 2 (build 01c8eb506067): guards clean (the only flags are the verifier's own diag files); O1 to O4 and O7 twice on both seeds and on the second route (P and R), O2's save texts the same in three runs; O5 and O6 machine halves pass, judged halves left: the blind judge's check answered empty, and this session started B2's build slice (hb-20261216-1853-build), so it judged no picture. Static checks clean; regression A2, A3, A6 and B1 pass. In hand for the next verify: judged halves, the rest of the regression, monitors, FIT-G2's home. Third role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-2024-verify",
@@ -4828,7 +4826,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
    },
    "session_ms": "not reported",
-   "note": "went on from the in-hand entry of B2's attempt 2 verification. The blind judge answered this time, so the pictures were judged blind (this session had started B2's builder). First judgement: floor pass, frame 1 of both sets not the labelled corner; tests showed a set's first capture is the game's camera whatever view is set (a warm-up view did not help; swapping the first two views moved the fault with the slot), so O5 was amended with an audit line (the start frame is the game's camera). Second judgement on the amended O5: floor pass, corners right, but Frank in the left seat in 10 of 12 frames: O5 fails. I agree with it from the pictures; I had missed the seat in attempt 1 when judging myself. Failure note 9324e5db2; escalation done: build/RECOVERY/B2.md, restore commit 776dafe06, status red, attempts 3, slices_left 4. O6's judged half not reached. Fourth role of this session. Model: Claude Opus 5.5; blind judge claude-opus-5-5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-2143-build",
@@ -4840,7 +4838,7 @@
    "status": "paused",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "third attempt on Opus after 2 failed Flash attempts (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); Fable reading 75% at 2026-12-16T20:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "28db07876",
    "builder_tokens": 381344,
    "builder_ms": 3641502,
@@ -4865,8 +4863,8 @@
     "source": "/root/.claude/projects/-home-user-ledger/03df6963-a7b0-5f25-b933-2bed7961f465.jsonl"
    },
    "session_ms": "not reported",
-   "guards": "read-only guard over the builder's own commits (from the pre-slice merge 78874c8d9) clean; over the merge-base the only flags are six files in build/diag/B2 the verifier of attempts 1 and 2 committed, not the builder's, left in place; commit guard clean; HANDOFF.json valid",
-   "note": "first slice of B2's third and last attempt, builder Claude Opus 5.5 at maximum effort (subagent), 61 minutes, 240 tool calls, returned paused with a valid hand-off. Seat fault mended and checked by eye on O5's frames on both seeds; part of check 4's regression owed to the next slice. Model: Claude Opus 5.5."
+   "guards": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-2247-build",
@@ -4878,7 +4876,7 @@
    "status": "paused",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "this attempt began on Opus; an attempt's model is fixed when it starts; Fable reading 75% at 2026-12-16T22:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "50b42ead5",
    "builder_tokens": 164810,
    "builder_ms": 3741991,
@@ -4903,8 +4901,8 @@
     "source": "/root/.claude/projects/-home-user-ledger/03df6963-a7b0-5f25-b933-2bed7961f465.jsonl"
    },
    "session_ms": "not reported",
-   "guards": "read-only guard over the builder's commits clean; over the merge-base only the verifier's six build/diag/B2 files, as before; commit guard clean; HANDOFF.json valid",
-   "note": "second slice of B2's third attempt, builder Claude Opus 5.5 at maximum effort (subagent), 62 minutes, 97 tool calls, regression only, paused with a valid hand-off; the builder widened its sparse copy to read ue-probe/perception-golden and production/specs for A2-O3, nothing there changed. Second role of this session. Model: Claude Opus 5.5."
+   "guards": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261216-2351-build",
@@ -4916,7 +4914,7 @@
    "status": "ready to verify",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "this attempt began on Opus; an attempt's model is fixed when it starts; Fable reading 75% at 2026-12-16T22:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "174dd7c40",
    "builder_tokens": 188887,
    "builder_ms": 2188104,
@@ -4941,8 +4939,8 @@
     "source": "/root/.claude/projects/-home-user-ledger/03df6963-a7b0-5f25-b933-2bed7961f465.jsonl"
    },
    "session_ms": "not reported",
-   "guards": "read-only guard over the builder's commits clean; over the merge-base only the verifier's six build/diag/B2 files, as before; commit guard clean; HANDOFF.json valid",
-   "note": "third slice of B2's third attempt, builder Claude Opus 5.5 at maximum effort (subagent), 36 minutes, 82 tool calls, returned ready to verify with a valid hand-off. B-198 for the verifier: O5's view labels and capture lag. Third role of this session. Model: Claude Opus 5.5."
+   "guards": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0043-verify",
@@ -4967,7 +4965,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/13ac31d9-d929-5a10-8a62-6f4db9fb7b8a.jsonl"
    },
    "session_ms": "not reported",
-   "note": "began B2's verification of attempt 3 (build dbcf9c758fbb); no replay on lane-2026-11. Checks 1 to 3 pass; B2-O5 judged by the blind judge (floor pass), B2-O6 judged by this verifier; static invariants and the runtime monitors (none new against the head) pass; audits drafted; check 4 part done (A1, A2, A3, A4a pass but A1-O2 owed alone), the rest in in_hand. Pictures: B2-O5 and A4a-O3 by the blind judge; O6 by this session, which had read the builder's name in STATE.json's sessions and commit subjects before judging. Tracker: see below. First role of this session. Model: Claude Opus 5.5; blind judge claude-opus-5-5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0143-verify",
@@ -4992,7 +4990,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
    },
    "session_ms": "not reported",
-   "note": "went on with B2's verification of attempt 3 from the in-hand entry (neither commit had moved); the up-to-date merge remade locally, not pushed. Check 4's rest: A1-O2 alone, A6, B1, A5, A4 and C5b's machine oracles pass; C5 O3 passes on both seeds; O4 (no black frame over the S01 walk) was still running at the session's end, unfinished, owed a run. Pictures: none judged this session (blind judge unavailable: 'no: empty answer'); left in in_hand. Tracker: updated, document u-202612170246. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0246-verify",
@@ -5017,7 +5015,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
    },
    "session_ms": "not reported",
-   "note": "second role of this session, on B2's verification of attempt 3 from the in-hand entry. C5-O4 passes. C5-O6 judged by the blind judge (claude-opus-5-5), which answered again at 03:00: with a corrected standard for frame 1, the office frame fails on placeholder shapes, while the head's pixel-equal frame passes under the same standard; the fail stands as written, this verifier disagrees that it is B2's regression and leaves the call in in_hand rather than set B2 aside or green it. C5-O8's judged half not done (this session had read the builder's name). Tracker: updated, document u-202612170314. Model: Claude Opus 5.5; blind judge claude-opus-5-5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0314-verify",
@@ -5042,7 +5040,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
    },
    "session_ms": "not reported",
-   "note": "third role of this session, short: traced the C5-O6 office fail to the code (the radio set and the anglepoise lamp drawn as plain boxes since A4a, the same on the head), recorded in in_hand as a candidate finding against A4a rather than B2's failure; nothing judged, nothing run. C5-O8's judged half still left for a verifier that has not read the builder's name. Tracker: updated, document u-202612170315. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0316-verify",
@@ -5067,7 +5065,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
    },
    "session_ms": "not reported",
-   "note": "fourth role of this session: C5-O8's machine half run alone on B2 and passes; its judged half and the C5-O6 call stay in in_hand. Ends here: the next hourly start is under 15 minutes away. Tracker: updated, document u-202612170330. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0343-verify",
@@ -5085,7 +5083,7 @@
     "total": 9049650
    },
    "session_ms": "not reported",
-   "note": "finished B2's verification of attempt 3 from the in-hand entry (game code unmoved, build dbcf9c758fbb). C5 O1, O2, O5 and O7 run here: pass. C5-O8's judged half: the blind judge did not answer ('no: empty answer') and its form does not fit O8's cue record, so this verifier wrote the record itself (40 frames by three simulations, every cue named and readable), after it had read the builder's name in STATE.json's session lines; O8 then passes whole on a re-capture with the same cues. C5-O6's office fail decided: it shows on the head (pixel-equal frame), so it is A4a's open finding 1 (the radios) and new A4a finding 2 (the lamp), not B2's. C5b-O2 not run (judge down), as at B1's check. B2 green at 12aacfaae. Tracker: updated, document u-202612170415. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0416-review",
@@ -5104,7 +5102,7 @@
     "note": "this role's share: the session's token_split.py --self less the first role's"
    },
    "session_ms": "not reported",
-   "note": "review 12 at 2559.0 builder minutes: B1's Turns drill, A5's talk and A6's core played by pad (route P), 20 keyframes judged by this reviewer (keyframe_rubric.py: 0 problems), five code pieces read (four real, src/audio.js voice() thin). Five findings: A6 (by pad, Save and quit to the title did not keep the week: Continue came back 2,541 steps earlier), B1 (the Turns drill near black with Frank hidden; keyboard-only instructions to a pad player), A5 (the talk help keyboard-only to a pad player; voice() thin). Second role of this session (first: hb-20261217-0343-verify, B2 green), so B2 was left out of the draw. Tracker: updated, document u-202612170434. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0443-build",
@@ -5117,7 +5115,7 @@
    "checkpoint": "7c7172ddb",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.21 + one slice US$0.42 within the cap US$15",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 295396,
     "cache_read": 56473728,
@@ -5143,7 +5141,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/f0861fdc-7b1e-5236-8fc9-a0a249b9be69.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 1, slice 1 of B3 on Flash (first slice; no wip branch before). Ready-made start and preflight ok. The builder exited 0 after 59 minutes and 206 turns with HANDOFF.json valid, status paused: six drills, drive log, wet grip, gear sounds, get-in timing and six drivers built; it reports full oracle passes for O1, O4 and O7 on seed 1990 and O2, O3 and O5 on seed 20261207, with O6 and the rest of the seed runs still owed (its next_action). Read-only and commit guards clean. Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash.",
+   "note": "in SESSIONS-1.json",
    "tracker": "updated: document u-202612170545 (61 steps, 11 done)"
   },
   {
@@ -5157,7 +5155,7 @@
    "checkpoint": "e05b6fa99",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "this attempt began on Flash; the week's DeepSeek US$2.85 + one slice US$0.65 within the cap US$15",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 162044,
     "cache_read": 17688960,
@@ -5184,7 +5182,7 @@
    },
    "session_ms": "not reported",
    "tracker": "updated: document u-202612170640 (61 steps, 11 done)",
-   "note": "attempt 1, slice 2 of B3 on Flash. Ready-made start and preflight ok. The builder exited 0 after 53 minutes and 136 turns with HANDOFF.json valid, status ready to verify: it held the gear dip's quiet tail for mix reads (B-206) and reports every B3 oracle passing on both seeds by keys and pad with route P; with route pick, seed 1990's six route R runs fail only their route check because perturb's mark (619 steps) falls after every drill ends, which the oracle README says the verifier records as R not valid for the labs. Read-only and commit guards clean. Second role of this session (the first was B3 slice 1). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0643-verify",
@@ -5209,7 +5207,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/df939716-109f-55c1-8efe-de6ef35b64ea.jsonl"
    },
    "session_ms": "not reported",
-   "note": "verified B3 attempt 1 (wip e05b6fa99, merged up to date with stage-1-build 6f990a962, build 25412c9c3006). Check 1 clean (read-only guard base 036778f0d, hand-off valid, faults empty). Check 2: O1 to O7 pass twice on both seeds; save texts, frames, resets and drive logs the same in both runs, only the real-time list of sounds heard differing under four browsers. Check 3: route P (seed 20261207) passes; route R (seed 1990) never applied, its mark 600 to 1,800 steps falling after every drill ends (the B1 window problem B-183 mended for B1-O2, not carried to B3's run.mjs): recorded as not a valid second route here, an amendment owed. Static: determinism lint 0 in 122, numbers lint 0 in 118, dead rules 0, data validator 0 in 292 files, frozen copies match, cover check 0. Check 7 fails: 1.2.10 and GV-01 have no code home (the builder listed them as not designed; the opening's README only left their testing to S02's twins, C11, C15 and C33, it did not drop them from Builds). Check 4 and 5 not run (the attempt already failed). Audit notes for the next check: B-206's car_gear_dip tail held 2.5 s past the 0.45 s change to stay above the meter's floor deserves a look at green. No pictures judged, so the blind judge was not needed; this verifier saw the builder's model in commit subjects. Tracker: updated, document u-202612170702. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0702-build",
@@ -5222,7 +5220,7 @@
    "checkpoint": "ad447eeed",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
-   "builder_why": "second attempt on Flash with the checker's failures in HANDOFF (his pick of 9 Dec 21:29); the week's DeepSeek US$2.97 + one slice US$0.65 within the cap US$15",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "fresh_input": 247040,
     "cache_read": 29072896,
@@ -5248,7 +5246,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/df939716-109f-55c1-8efe-de6ef35b64ea.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 2, slice 1 of B3 on Flash, after the verifier's check 7 failure (1.2.10 and GV-01 with no code home). Ready-made start and preflight ok. The builder exited 0 after 38 minutes and 177 turns with HANDOFF.json valid, status ready to verify: src/takecar.js (1.2.10: parked cars got into by the door on the timed move, a locked one forced in about 6 s and heard) and src/boot.js (GV-01: the cab's boot as an act, its box kept in the save, B-209 an optional field without a bump); its own test/builder/b3_take_boot.mjs 33 of 33 on both seeds; B3 O1 to O7 on seed 1990 and B2 O1 on both seeds by its report. Read-only and commit guards clean. Second role of this session (the first was B3's verification, attempt 1 failed). Model: Claude Opus 5.5; builder DeepSeek V4.1 Flash.",
+   "note": "in SESSIONS-1.json",
    "tracker": "updated: document u-202612170742 (61 steps, 11 done)"
   },
   {
@@ -5274,7 +5272,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/315c13e4-9b06-58cb-8d93-b5bcf441422f.jsonl"
    },
    "session_ms": "not reported",
-   "note": "verified B3 attempt 2 (wip ad447eeed, merged up to date with stage-1-build 0f4225ae6 as 8e9dd666e, build 1fdaea59c036); no replay on lane-2026-11. Check 1 clean (read-only guard base 6f990a962, hand-off valid, faults empty). Check 2: O1 to O7 pass twice on both seeds, records the same apart from the real-time list of sounds heard (four browsers). Check 3: route P on seed 20261207 applied whole and passing; R still not a valid route for these drills (mark window owed). Static: determinism lint 0 in 122, numbers lint 0, dead rules 0, data validator 0 in 292 files, frozen copies match, cover check 0. Check 7 now holds (1.2.10 in src/takecar.js, GV-01 in src/boot.js). Check 6 fails: B-207 overturned, taking a parked car moves the cab 8.5 m into the saloon's place and draws the saloon as the cab (seen on seed 1990 by this verifier's own run; picture build/diag/B3-attempt2-taken-car.jpg). Check 4 and the runtime monitors not finished (stopped once the attempt failed). Escalation: failure note 9f3658443, restore 303744cc0, build/RECOVERY/B3.md, status red, attempts 3. Pictures: none judged by rubric; the one picture is this verifier's own evidence of a code fault, after it had seen the builder named in commit subjects. Tracker: updated, document u-202612170804. First role of this session. Model: Claude Opus 5.5.",
+   "note": "in SESSIONS-1.json",
    "tracker": "updated: document u-202612170804 (61 steps, 11 done)"
   },
   {
@@ -5300,7 +5298,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
    },
    "session_ms": "not reported",
-   "note": "review 13 at 2709.0 builder minutes: C5's look by pad (P, 1990; route H refused by the harness, C5's lib reading the clock on the title), A5's talk with a reload before the consequence (R, 20261207) and B2's cab in the Driving yard by pad (P, 1990); 20 keyframes judged by this reviewer (keyframe_rubric.py: 0 problems, 9 rubric fails, 7 of them carried findings seen again); five code pieces read, all real. Two findings against B2: by pad the in-cab prompt draws the keyboard's E for Get out; the yard's cab shows no brake light when braking. First role of this session, fresh. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-0904-build",
@@ -5313,7 +5311,7 @@
    "checkpoint": "f26011a4b",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "attempt opus (after 2 failed Flash attempts, Opus (his pick A of 15 Dec 08:17: this week a look step's last resort is Opus, not Fable, for the weekly limit); reading 75% at 2026-12-17T08:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "total": 308891,
     "tool_uses": 146
@@ -5340,7 +5338,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 3, slice 1 of B3 on Opus (subagent at maximum effort). Ready-made start and preflight ok. The builder returned paused after 55 minutes and 146 tool calls, hand-off valid: attempt 2's accepted work restored file by file; the taken parked car now driven as its own record and body with the cab left in place, Frank in its right-hand seat, Reset of all three cars (B-210, replacing B-207); the camera follows Frank on foot in the yard (B-211); the seated pose without the head through the roof (B-212). B3 O1 to O7 pass twice on seed 1990 and once on 20261207; its take-and-boot test 41 of 41 on both seeds. Owed next slice: the second run on 20261207, route P and the targeted regression (B2, B1, A4, A5, A6, C6). Read-only guard: one guarded path, build/diag/B3-attempt2-taken-car.jpg, the verifier's own failure picture committed on the branch before this slice (9f3658443), not touched by the builder, so not restored; commit guard clean. Second role of this session (the first was review 13). Model: Claude Opus 5.5; builder Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1001-build",
@@ -5353,7 +5351,7 @@
    "checkpoint": "e5f7b32a3",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "attempt opus (this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-17T08:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "total": 261969,
     "tool_uses": 133
@@ -5380,7 +5378,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 3, slice 2 of B3 on Opus (subagent at maximum effort). Preflight ok. Returned paused after 67 minutes and 133 tool calls, hand-off valid; no game file changed (build a8eaf200814a). B3 O1 to O7 now pass twice on both seeds with the same record, route P passes; take-and-boot 41 of 41; regression so far: B2 O1 to O4 and O7 pass both seeds (O5, O6 machine halves clean, judged halves the verifier's), A4 O1 to O4 pass both seeds, B1 O1 and O2 pass (run stopped in O3). Owed next slice: B1 whole, A6, A5, C6, the take-and-boot pictures; then ready to verify. The builder reports that B2-O5's keyframe set runs one picture behind on B2's own green build too (stepped clock draws at most every 250 ms), a risk for check 4's judged half. Read-only guard: only the verifier's own build/diag/B3-attempt2-taken-car.jpg, as in slice 1, not restored; commit guard clean. Third role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1110-build",
@@ -5393,7 +5391,7 @@
    "checkpoint": "e1f4d3176",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "attempt opus (this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-17T10:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "total": 235281,
     "tool_uses": 145
@@ -5420,7 +5418,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 3, slice 3 of B3 on Opus (subagent at maximum effort). Preflight ok. Returned paused after 55 minutes and 145 tool calls, hand-off valid; no game file changed (build a8eaf200814a, confirmed byte for byte). Regression on that build, both seeds: B1 O1 to O6 pass, A5 O1 to O4 pass, A6 O1 and O3 to O5 pass; C6 O1 to O7 fail only for the missing LEDGER.wet() read, the same on stage-1-build where C6 is set aside, so not a regression. Take-and-boot 41 of 41 twice, its eight pictures looked at (cab unmoved, Frank in each saloon's own seat). Owed in the last slice: A6-O2 on both seeds (the builder lost its run by stopping its own shell), then ready to verify. Read-only guard: only the verifier's own failure picture, as before, not restored; commit guard clean. Fourth role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1205-build",
@@ -5433,7 +5431,7 @@
    "checkpoint": "16e4db22d",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "attempt opus (this attempt began on Opus; an attempt's model is fixed when it starts; reading 75% at 2026-12-17T10:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "builder_why": "in SESSIONS-1.json",
    "builder_tokens": {
     "total": 150355,
     "tool_uses": 58
@@ -5460,7 +5458,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
    },
    "session_ms": "not reported",
-   "note": "attempt 3, slice 4 (the last) of B3 on Opus (subagent at maximum effort). Preflight ok. Returned ready to verify after 31 minutes and 58 tool calls, hand-off valid; no game file changed (build a8eaf200814a). A6-O2 passes on both seeds (the same record unbroken and continued). Everything RECOVERY/B3.md asks is now run on that build, except: B2 O5 and O6 judged halves (the verifier's), C6 failing only for the missing LEDGER.wet() read as on stage-1-build, route R not valid for the labs until b3lib's mark window is amended. The builder notes that slice 3's named local commit hashes are not on the branch; the work is in the checkpoints c2e252a2c, 77e014bc3, 83629d138, 11c5fe486, 225b20887 and 4e4a7c7a0. Attempt 3 used about 3.55 h of its 3.6 h cap. Read-only guard: only the verifier's own failure picture, as before, not restored; commit guard clean. Fifth role of this session. Model: Claude Opus 5.5; builder Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1243-verify",
@@ -5485,7 +5483,7 @@
     "source": "/root/.claude/projects/-home-user-ledger/386032f0-8683-5afc-b381-e60b27bc566a.jsonl"
    },
    "session_ms": "not reported",
-   "note": "Checked B3 attempt 3 (ready). Checks 1, 2, 3, 5 and 7 pass, check 6 drafted with B-210 to B-212 accepted, check 4 part run: A3-O1's probe could not hear data/sounds.json once it was imported with two import attributes (esbuild keys the input with them); amended on stage-1-build af5944bbf with an audit line and a planted fault, A3 then passes twice. Owed in in_hand: A4-O2 alone, A6, B2-O5 and O6's judged halves, A1, A2, A4a, B1, C5, C5b. Pictures: B2-O5 by the blind judge (12 frames, 0 fails); not blind otherwise: commit subjects naming the builder were seen before the checks. Tracker: updated, document u-202612171339. A4-O2 (alone) and A6 still running at the end, unfinished. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1349-verify",
@@ -5505,7 +5503,7 @@
     "note": "this role's share: the session's token_split.py --self less the first role's"
    },
    "session_ms": "not reported",
-   "note": "Went on with B3's check from in_hand (neither commit moved). Regression: A2, A4, A5, A6, B1 and B2 pass whole; A1 all but O2 (owed alone), A1-O5 only an environment miss; C5 and C5b machine oracles pass as far as run; A4a-O3's judged half unsettled (frame 1, the fixed landing view, drawn by the follow camera on the branch's sets, not on the head's), owed with the rest in in_hand. Pictures: B2-O5 and A4a-O3 by the blind judge, B2-O6 by this verifier (the judge's form does not fit it), after the builder's model had been seen in commit subjects. Tracker: updated, document u-202612171447. Second role of this session (first: hb-20261217-1243-verify). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1447-verify",
@@ -5525,7 +5523,7 @@
     "note": "this role's share: the session's token_split.py --self less the first two roles'"
    },
    "session_ms": "not reported",
-   "note": "Finished B3's check from in_hand (neither commit moved). A1-O2 alone passes; A4a-O3 settled: on an idle machine branch and head drew frame 1 right on both seeds twice, so the earlier fails were the harness's first-slot capture fault under load; frame 5's office fails pixel-alike on the head (A4a's open findings 1 and 2). C5 O4, O5 and O7 pass. B3 green at 0356dafa6: merged, six yard drivers frozen, codebase map regenerated, 13 coverage rows homed and green, diagnostics deleted, no save to pin. B3b not opened (no time for its calibration). Pictures: A4a-O3 by the blind judge; not blind otherwise (the builder's model seen in commit subjects earlier in this session). Tracker: updated, document u-202612171534. Third role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1542-review",
@@ -5545,7 +5543,7 @@
     "total": 9158856
    },
    "session_ms": "not reported",
-   "note": "Review 14 at 2,916.2 builder minutes: C5b's street by H on 1990, A6's core by R on 20261207 with Save and quit and Continue, B1's Camera re-centre drill by R on 1990; 20 keyframes judged (keyframe_rubric.py check: 0 problems, 9 rubric fails); five code pieces (four real, src/audio.js thin). Three findings: C5b, B3, B1. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1605-verify",
@@ -5565,7 +5563,7 @@
     "note": "this role's share: the session's token_split.py --self less the first role's"
    },
    "session_ms": "not reported",
-   "note": "Opening B2f: mark checked (first, Opus, share 0); oracles O1 to O13 written from the B2f block and its Finish, reading the frozen AI playtester's machine run and five own plays; own plays calibrated on both seeds (head red, branch pass: O4b, O5b, O7, O8b, O13); the playtester --quick on the head, seed 1990, both labs (O1 to O5 and O8 to O11 red; O6 and O12 not seen in the quick run). The full and second-seed runs and the branch's playtester runs are owed (in_hand). Pictures: none judged. Second role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1658-verify",
@@ -5585,7 +5583,7 @@
     "note": "this role's share: the session's token_split.py --self less the first two roles'"
    },
    "session_ms": "not reported",
-   "note": "Went on with B2f's opening from in_hand: the playtester's full driving run on the head, seed 1990 (O12 red, 42 crash lines; O6 not reproduced, kept as a regression guard) and its quick driving run on the branch (O2, O3, O6, O11, O12 pass; O1, O4 and O5 still fail there, to be settled). README calibration written. Pictures: none judged. Third role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1753-verify",
@@ -5605,7 +5603,7 @@
     "note": "this role's share: the session's token_split.py --self less the first three roles'"
    },
    "session_ms": "not reported",
-   "note": "Finished B2f's opening from in_hand: the yard's Reset read by the oracle's own play (O5c; the playtester's reset step presses Triangle whatever the lab says), O1, O4 and O5's reds on the branch judged the game's; the playtester's quick runs on the head on seed 20261207, both labs; 'B2f tests red' at 813e6c9ee; B2f red, attempt 1, slices_left 4. Pictures: none judged. Fourth role of this session (first: hb-20261217-1542-review). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-1844-build",
@@ -5616,7 +5614,7 @@
    "minutes": 3,
    "status": "preflight failed",
    "builder": "opus",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T18:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "session_tokens": {
     "fresh_input": 29,
     "cache_read": 963933,
@@ -5636,7 +5634,7 @@
    "status": "oracle flagged",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T18:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "01e0d3d17",
    "builder_tokens": 344356,
    "builder_ms": 3485456,
@@ -5653,27 +5651,8 @@
     "output": 13501
    },
    "session_ms": "not reported",
-   "guard_faults": [
-    {
-     "path": "build/HANDOFF-PC2.md",
-     "reason": "outside the builder's own paths",
-     "by": "the second account's commits 71e004293 and 1e15a432c, on the branch before slice 1",
-     "restored": false
-    },
-    {
-     "path": "data/tune.json",
-     "reason": "imported by harness/ or test/oracles/",
-     "by": "the second account's commit 86aa02018 (fault 10), on the branch before slice 1",
-     "restored": false
-    },
-    {
-     "path": "test/drivers/lab-driving/drive-lib.mjs",
-     "reason": "a frozen driver (named by the guard on the builder's copy, not on the pushed head)",
-     "by": "the second account's commit 5b1f71484 (Reset off Triangle), kept by the builder at B-216",
-     "restored": false
-    }
-   ],
-   "note": "Slice 1 of attempt 1. Builder returned oracle flagged: O1 flagged at B-215 (its logic-step reading trips on a cab drawn right on the east bank). Fixed: get out by pad while rolling (B-213, O5), the mouse turning the cab camera (B-214, O4). Left red: O8 (d_quay_2's entry hall too dark in the Pace drill), the cab running into drawn ground ledges, the on-foot camera under the bank, a 1.7 m camera step in the drag. Its runs were quick runs, not the whole playtester on both seeds. Read-only guard: the builder's own slice clean (base e98533ee2); the three guarded changes it names on the branch are all the second account's work the step checks, present before this slice, and were not restored, since restoring would undo the work B2f exists to check (the verifier's opening note foresaw drive-lib.mjs); left for the verifier. Commit guard clean. Model: Claude Opus 5.5."
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-2045-verify",
@@ -5693,7 +5672,7 @@
     "note": "this role's share: the session's token_split.py --self less the first role's"
    },
    "session_ms": "not reported",
-   "note": "Oracle flagged (B-215): O1 amended in the frozen playtester copy (logic-step cab trips renamed -logic and unread; floating and no-ground read at the drawn frame), audit line in build/DECISIONS.md, README amended. Calibrated on the branch's slice 1 build, seed 1990, quick: O1 still red on 8 drawn trips, worst 0.159 m on the east bank. Owed: the amended O1 on the head, both seeds. Pictures: none judged. Second role of this session (first: hb-20261217-1944-build). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-2113-build",
@@ -5704,7 +5683,7 @@
    "minutes": 3,
    "status": "preflight failed",
    "builder": "opus",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T20:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "session_tokens": "not reported",
    "session_ms": "not reported",
    "note": "preflight failed: merge: the merge of origin/stage-1-build into the builder's copy conflicted on build/HANDOFF.json, so it was aborted. Cause: stage-1-wip/B2f's checkpoints (lease.sh and the end-of-slice checkpoint of hb-20261217-1944-build) are snapshots of the builder's paths on the old branch head and do not carry slice 1's merge commit e98533ee2, so the merge base falls back to 4e4a7c7a0, and stage-1-build's own B3 hand-offs since then (e1f4d3176, 16e4db22d) meet B2f's slice 1 hand-off. Mend: an up-to-date merge of stage-1-build into stage-1-wip/B2f keeping the branch's build/HANDOFF.json (B2f slice 1), as a verify session or the advisor may push; until then every build session of B2f stops here. No slice run, no attempt counted, builder not started. Third role of this session. Model: Claude Opus 5.5."
@@ -5719,7 +5698,7 @@
    "status": "oracle flagged",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T20:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "f4a8844bc",
    "builder_tokens": 297913,
    "builder_ms": 3469286,
@@ -5736,33 +5715,8 @@
     "output": 11104
    },
    "session_ms": "not reported",
-   "guard_faults": [
-    {
-     "path": "build/DECISIONS.md",
-     "reason": "an existing line changed or removed (only new lines at the end)",
-     "by": "not this slice: slice 1's lines B-213 to B-216 sit before stage-1-build's audit line of 21:15 since the advisor's merge 41541801e; nothing removed, the slice's own B-217 to B-220 are at the end",
-     "restored": false
-    },
-    {
-     "path": "build/HANDOFF-PC2.md",
-     "reason": "outside the builder's own paths",
-     "by": "the second account's work, on the branch before slice 1",
-     "restored": false
-    },
-    {
-     "path": "data/tune.json",
-     "reason": "imported by harness/ or test/oracles/",
-     "by": "the second account's commit 86aa02018, on the branch before slice 1",
-     "restored": false
-    },
-    {
-     "path": "test/drivers/lab-driving/drive-lib.mjs",
-     "reason": "a frozen driver",
-     "by": "the second account's commit 5b1f71484, kept at B-216",
-     "restored": false
-    }
-   ],
-   "note": "Slice 2 of attempt 1. Builder returned oracle flagged: O8 flagged at B-220 (the dark entry halls have no inside drawn; data/tune.json kit.interiors, guarded, lists only qs_mickeys; a scratch copy with quay_snooker added read mean 45.4 against the bar of 40). Mended: the drawn cab laid on its four tyre feet and a standing cab on its corner wheels (B-217, O1's last drawn trips gone in the playtester's own replay), a drawn ledge over a tyre's radius stops the cab as a wall (B-218), the on-foot camera over the drawn ground (B-219). Passing on the final build 4892f613d453, seed 1990: O4b, O5b, O5c, O7, O8b, O13 own plays; quick driving run (build d0d1db5b2f7f) O2 to O6, O12 pass. Not run: the whole playtester on either seed, the walking run since the camera change. Read-only guard: no restore; the four it names are earlier work (see guard_faults). Commit guard clean. Model: Claude Opus 5.5."
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-2244-verify",
@@ -5778,9 +5732,9 @@
     "cache_write": 39488,
     "output": 16031
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Oracle flagged (O8, B-220): O8 kept, ruling in build/HANDOFF.json on stage-1-wip/B2f (kind oracle ruling, commit 1e419a835). The too-dark trips are real (unlocked doors open onto plots with no inside drawn); data/tune.json kit.interiors is guarded, so the builder mends within its own paths by locking those doors for stage 1 (INV-24: one enterable room), drawn shut and answering as locked. For the advisor: widening kit.interiors (the builder's recommendation) is a later choice only the advisor can make. Nothing run, no pictures judged. Second role of this session (first: hb-20261217-2143-build). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-2247-build",
@@ -5792,7 +5746,7 @@
    "status": "paused",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T22:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "c19e59c04",
    "builder_tokens": 259938,
    "builder_ms": 3433410,
@@ -5808,29 +5762,10 @@
     "cache_write": 14402,
     "output": 6331
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first two roles'",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "guard_faults": [
-    {
-     "path": "build/HANDOFF-PC2.md",
-     "reason": "outside the builder's own paths",
-     "by": "the second account's work, before slice 1",
-     "restored": false
-    },
-    {
-     "path": "data/tune.json",
-     "reason": "imported by harness/ or test/oracles/",
-     "by": "the second account's commit 86aa02018, before slice 1",
-     "restored": false
-    },
-    {
-     "path": "test/drivers/lab-driving/drive-lib.mjs",
-     "reason": "a frozen driver",
-     "by": "the second account's commit 5b1f71484, kept at B-216",
-     "restored": false
-    }
-   ],
-   "note": "Slice 3 of attempt 1. Builder returned paused. O8 mended by the ruling on B-220 (B-221): doors into ground-floor rooms of plots kit.interiors leaves out are locked for stage 1 (53 doors on 39 plots, read from the kit row in src/game/mapwalk.js; Mickey's doors unchanged), answering 'locked'; the Tight rooms drill moved to Mickey's door. Quick walking run, seed 1990: O8, O8b, O13 pass; O10 red (two 7.0 m camera jumps after the drill Reset in the playtester's done-badly scripts). B1 O1 and O2 pass. Not run: O1 afresh, the whole playtester on either seed, A4 O2 (over its 500 s limit). Read-only guard: the builder's slice clean; the three it names on the branch are the second account's, as before. Commit guard clean. Third role of this session. Model: Claude Opus 5.5."
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261217-2345-build",
@@ -5842,7 +5777,7 @@
    "status": "paused",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-17T22:14+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "0f9bfda68",
    "builder_tokens": 224425,
    "builder_ms": 3785977,
@@ -5858,29 +5793,10 @@
     "cache_write": 155151,
     "output": 6858
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first three roles'",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "guard_faults": [
-    {
-     "path": "build/HANDOFF-PC2.md",
-     "reason": "outside the builder's own paths",
-     "by": "the second account's work, before slice 1",
-     "restored": false
-    },
-    {
-     "path": "data/tune.json",
-     "reason": "imported by harness/ or test/oracles/",
-     "by": "the second account's commit 86aa02018, before slice 1",
-     "restored": false
-    },
-    {
-     "path": "test/drivers/lab-driving/drive-lib.mjs",
-     "reason": "a frozen driver",
-     "by": "the second account's commit 5b1f71484, kept at B-216",
-     "restored": false
-    }
-   ],
-   "note": "Slice 4, the attempt's last; slices out, so the step goes to the verifier as it stands. Builder returned paused. O10 mended (B-222, B-223): a drill Reset that leaves Frank in the same space swings the camera behind him by the re-centre ease instead of cutting, and the on-foot camera is drawn in before a building; probe worst step 1.2 m (was 5.3 to 9.7). Whole walking run, seed 1990 (before B-223): O8, O8b, O13 pass; O10 one trip at the indoor Doors Reset, then mended; O11 red: Frank's drawn feet 0.50 m under the back-yard ground at the wall behind 6 Quay Street (x 106, y 20), 4 trips, not mended. Quick walking run, seed 20261207, final build 7f6ef36b8594: O10 passes. Not run: the driving playtester (O1 not rerun since slice 2), A4 O2, B1 O3, the whole walking run on the final build. Read-only guard: the builder's slice clean; the three it names are the second account's, as before. Commit guard clean. Fourth role of this session. Model: Claude Opus 5.5."
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-0050-verify",
@@ -5896,9 +5812,9 @@
     "cache_write": 31292,
     "output": 10918
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first four roles'",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Check of B2f begun, not finished (in_hand). Check 1 judged; the driving playtester whole on seed 1990 clean for O1 to O6 and O12; the walking run lost twice (a container restart, then the lease's limit). The slice 4 hand-off already names O11 red on the walking run. No pictures judged, no attempt counted. Fifth role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-0143-verify",
@@ -5916,7 +5832,7 @@
     "output": 12069
    },
    "session_ms": "not reported",
-   "note": "Went on from the in-hand entry (neither commit moved). Ready-made start assembled; build 7f6ef36b8594 rebuilt the same. Replayed the slice 4 hand-off's own O11 recording on the walking lab, seed 1990: frank-under-ground 4 trips, 0.50 m under the drawn yard ground by the wall behind 6 Quay Street, reproduced, so check 2 fails and attempt 1 fails. No pictures judged (a machine fail), so no blind judge run. Failure note and picture pushed to stage-1-wip/B2f (b714fd1c5) with the branch brought up to date. Status red for attempt 2, slices_left 4. The note asks the builder to flag O11 if the probe there reads the wall's top as the ground. Seen in passing: the re-centre drill's panel reads 'Camera re-centre: : Press H' (a doubled colon), for O13 at the next check. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-0150-review",
@@ -5932,9 +5848,9 @@
     "cache_write": 96111,
     "output": 32422
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Review 15 on stage-1-build 7a5570c06 (build a8eaf200814a, no game code changed since review 14). Played by seed 20261233: A4's walk R on 1990, B2's cab R on 20261207, B3's Chase P on 1990; 18 keyframes judged by this reviewer, all pass (keyframe_rubric.py check: 0 problems); code: bloom.js, time.js, pieces/crew.js, tune/feel.js real, rivals.js thin under review 8's open A3 finding. No new finding. A first Chase capture with perturb's on-foot P map at the wheel never moved the cab (the script's map, not the game; redone with B3's pad map). Second role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-0743-build",
@@ -5946,7 +5862,7 @@
    "status": "paused",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T06:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "4d873feee",
    "builder_tokens": 241171,
    "builder_ms": 3754804,
@@ -5963,8 +5879,8 @@
     "output": 9392
    },
    "session_ms": "not reported",
-   "guard_faults": "read-only guard names 4 guarded changes, all before this slice and judged acceptable at attempt 1's check 1 (build/HANDOFF-PC2.md, data/tune.json, the frozen drive-lib.mjs: the second account's work; build/diag/B2f-a1-frank-under-ground.jpg: the verifier's own picture); the builder touched none; nothing restored; commit guard clean",
-   "note": "Attempt 2, slice 1 (first of the four his cost cap allows). Ready-made start and preflight OK. Paused: O11 mended (B-224): the back yards' drawn brick walls are now solid to Frank's walk (src/qr/world.js setDrawnWalls, maptown.js, player.js, main.js); the cause was Frank walking through a 2 m yard wall between yards at different levels, not the wall's top read as ground. On build ed1c215fa54a: P40 replay no frank-under-ground; the whole walking run on seed 1990 passes O8, O8b, O10, O13 with O9 and O11 walking halves clean; A4 O2 passes; A4 O4 no verdict. Next: the walking run on seed 20261207, the driving run on both seeds with --own, B1 O3, A4 O4. Hand-off valid, committed at 43369f780."
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-0850-build",
@@ -5976,7 +5892,7 @@
    "status": "paused",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T08:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "c3a569670",
    "builder_tokens": 127322,
    "builder_ms": 3841525,
@@ -5992,10 +5908,10 @@
     "cache_write": 21316,
     "output": 8864
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "guard_faults": "read-only guard names the same 4 guarded changes as slice 1, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
-   "note": "Attempt 2, slice 2. Paused, no game code changed (build ed1c215fa54a, the B-224 build). Walking run on seed 20261207 whole: O8, O8b, O10, O13 pass, O9 and O11 walking halves clean; so the walking lab passes on both seeds. The driving run on seed 20261207 ran over 34 minutes and was stopped at the wrap-up with no verdict (trips so far only kinds no B2f oracle reads). New probe test/builder/b2f-faults.mjs. Owed: the whole driving run on both seeds (about 36 minutes each), B1 O3, A4 O4; two slices left, no room for a mend if anything trips. Hand-off valid at dd4655b9b."
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1043-build",
@@ -6007,7 +5923,7 @@
    "status": "paused",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T10:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "4865c8536",
    "builder_tokens": 173953,
    "builder_ms": 3759469,
@@ -6024,8 +5940,8 @@
     "output": 10529
    },
    "session_ms": "not reported",
-   "guard_faults": "read-only guard names the same 4 guarded changes as slices 1 and 2, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
-   "note": "Attempt 2, slice 3. Ready-made start and preflight OK. Paused, no game code changed (build ed1c215fa54a). Whole driving run on seed 20261207 passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so seed 20261207 is clean on both labs. B1 O3 passes on both seeds. A4 O4 no verdict (stopped at wrap-up). Owed: the whole driving run on seed 1990, then ready to verify. For the verifier: the frozen tester's edges script resets with Triangle, which in the cab is Get out, so it never drove the cab at an edge (O6 passed without a reverse into a wall). Hand-off valid. Tracker: see tracker field.",
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json",
    "tracker": "written u-202612181148 at 11:48 (63 steps, 12 done)"
   },
   {
@@ -6038,7 +5954,7 @@
    "status": "ready",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T10:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "993571019",
    "builder_tokens": 161281,
    "builder_ms": 3596295,
@@ -6054,10 +5970,10 @@
     "cache_write": 19805,
     "output": 8435
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first role's",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "guard_faults": "read-only guard names the same 4 guarded changes as slices 1 to 3, all before attempt 2 and judged acceptable at attempt 1's check 1; the builder touched none; nothing restored; commit guard clean",
-   "note": "Attempt 2, slice 4 (last of the four). Ready-made start and preflight OK. Ready to verify on build ed1c215fa54a, no game code changed: seed 1990's whole driving run passes (O1 to O7 with O4b, O5b, O5c, O12; O9 and O11 driving halves clean), so every B2f oracle passes on both seeds from whole runs; A4 O4 passes on both seeds (16 minutes each, near run.mjs's 20-minute limit), B1 O3 and A4 O2 passed earlier. For the verifier: the frozen tester's edges script resets with Triangle, which at the wheel is Get out, so on both seeds no edge pass reached a run-up (O6 never saw a reverse into a wall); in the driving lab the camera jumps 8.7 m in one step with Frank on foot near the yard's south edge, read by no B2f oracle. Hand-off valid.",
+   "guard_faults": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json",
    "tracker": "written u-202612181249 (63 steps, 12 done)"
   },
   {
@@ -6074,9 +5990,9 @@
     "cache_write": 36169,
     "output": 11945
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first two roles'",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Check of B2f attempt 2 begun, not finished (in_hand). Check 1 judged acceptable. Seed 1990 driving run whole: every oracle passes. Seed 1990 walking run whole: O8 one too-dark trip in Tight rooms (59% near black, mean 24), run beside the driving run, so to be re-run alone before it fails the attempt. No pictures judged, no attempt counted. Third role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1346-verify",
@@ -6092,9 +6008,9 @@
     "cache_write": 19626,
     "output": 7306
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first three roles'",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Went on from the in-hand entry (neither commit's code moved). Walking run on seed 1990 re-run alone: every oracle passes, so the first run's O8 trip was the shared machine's load. Walking run on seed 20261207 alone: every oracle passes. Owed: the driving run on seed 20261207, the second pass of each run, checks 3 to 7. Audits of B-213 to B-224 drafted in in_hand. No pictures judged, no attempt counted. Fourth role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1453-verify",
@@ -6110,9 +6026,9 @@
     "cache_write": 9735,
     "output": 5056
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the first four roles'",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Went on from the in-hand entry (neither commit moved). Driving run on seed 20261207, alone: every oracle passes. Check 2's first pass is now clean on both labs and both seeds. Owed: the second pass, checks 3 to 7. No pictures judged, no attempt counted. Fifth role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1543-verify",
@@ -6129,7 +6045,7 @@
     "output": 13606
    },
    "session_ms": "not reported",
-   "note": "Went on from the in-hand entry (neither commit's code moved; build ed1c215fa54a remade the same). Ready-made start matched; no replay for B2f on lane-2026-11. Second pass of both walking runs, each alone: every oracle passes (O8, O8b, O10, O13; O9 and O11 walking halves clean), same verdicts as the first pass. Owed: the two driving runs' second pass, checks 3 to 7. This is the check's fourth session, past the three-session line; carried on, not failed, as at C5b and B2, because nothing has failed and the runs alone need about five sessions: for the advisor to rule. No pictures judged, no attempt counted. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1643-verify",
@@ -6146,7 +6062,7 @@
     "output": 9697
    },
    "session_ms": "not reported",
-   "note": "Went on from the in-hand entry (neither commit's code moved; build ed1c215fa54a remade the same). Ready-made start matched; no replay for B2f on lane-2026-11. Second pass of both driving runs, run side by side: every oracle passes on both seeds with the first pass's verdicts and fault counts, so check 2 is done. Owed: checks 3 to 7. Fifth session on the check, past the three-session line; not failed, as nothing has failed: for the advisor to rule. No pictures judged, no attempt counted. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1743-verify",
@@ -6170,7 +6086,7 @@
     ]
    },
    "session_ms": "not reported",
-   "note": "Finished B2f's check from in_hand (sixth verify role on it): check 3 route R on seed 20261207 (B2-O2 with its reload twin) pass; check 4 A4-O4 and B1-O3 pass on both seeds; check 5 lints, dead rules, validator, cover check clean, faults 0; check 6 B-213 to B-224 accepted; check 7 hand-off valid, rows homed; check 8 no floor. B2f green (17f0c98b5), closing B1 finding 1 and B2 finding 2; B1 finding 3 left open. Then opened B3f: oracles written, b3 lab red on seed 1990, the rest in in_hand. Pictures: none judged. Not wholly blind: this session read other steps' session lines naming their builders before the check, which judged nothing by eye. Tracker: see below. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1843-review",
@@ -6194,7 +6110,7 @@
     ]
    },
    "session_ms": "not reported",
-   "note": "Review 16 on stage-1-build fc2b22e13 (build ed1c215fa54a, ready-made start matched). Played by seed 20261234, all by pad: B3's Fare stop (1990), A4's walk (20261207), B2f's Driving yard with own input (20261207); 18 keyframes, rubric check 0 problems. Code: five B2f pieces, all real. One finding against B3: getting in is a 120-step frozen wait then a jump into the seat (picture build/diag/review-16-f1.jpg). Four open findings seen again (A4 twice, C5b, B2). The in_hand entry is B3f's verify work, left as it stood."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1854-verify",
@@ -6210,9 +6126,9 @@
     "cache_write": 107147,
     "output": 46265
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the review role's before it",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Second role of its session (after review 16). Went on with B3f's opening from the in_hand entry (the commit had not moved; its seed 1990 runs had died with their session). Wrote O16 to O19 (own.mjs) and amended O15; own plays red on both seeds except O19 (a guard); the tester's seed 1990 drive and walk runs finished; the reds and guards named in the README. Seed 20261207's three tester runs owed (in_hand). No pictures judged, so no blind judge call."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-1956-verify",
@@ -6236,7 +6152,7 @@
     ]
    },
    "session_ms": "not reported",
-   "note": "Third and last session of B3f's opening, from the in_hand entry (stage-1-build had moved only by the advisor's B3b builder change, no game code). Ready-made start matched; build ed1c215fa54a. The tester's full runs on seed 20261207 of all three labs (drive and b3 together, walk ten minutes later: three at once, load under 5, 10 to 29 minutes each): O1, O2, O7, O11 to O15 red as on seed 1990; O4 red on this seed alone (too-dark, the camera against the yard's brick wall, the Finish's own clause); O3, O5, O6, O8, O9, O10 clean on both seeds, guards with O19. README tables written; 'B3f tests red' 5c4de1abf; status red, attempts 1, slices 0, slices_left 4. No pictures judged, so no blind judge call (the too-dark picture was read only to place its red against the Finish). First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-2043-build",
@@ -6248,7 +6164,7 @@
    "status": "oracle flagged",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T20:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "579220172b65d0f819e3dca4bf80add0bf4fbe25",
    "builder_tokens": 237368,
    "builder_ms": 3773243,
@@ -6264,7 +6180,7 @@
     "cache_write": 66504,
     "output": 10577
    },
-   "note": "First slice of B3f, Opus builder 20:45 to 21:48. Ready-made start matched; preflight OK. Merged origin/pc2/fix-b3 (B-225: B2f's locks kept; data/tune.json and src/door.js kept stage-1-build's side, the hook refusing them as read-only through harness/tests/door_tick_test.mjs's imports); Mickey's stair locked while the flat is undrawn (B-227); door camera over the shoulder with his back to a front (B-228). Oracle flagged (B-226): O12 (M10 rows), O13, O14, O15 and O16 a need data/tune.json or src/door.js, both read-only to the builder; the builder recommends freeing them for B3f. O17, O18, O19, O16 b and c pass on both seeds. B-227 brought two walk-lab faults (O8 the Doors drill cue against 'The stair: locked', O4 the stair hall too dark), owed to the next slice. The keeper's refresh failed at 21:09 on GitHub 502 and 503 errors and it stopped every test run then (the drive lab among them); keeper restarted at once, the lease held. Guards clean (read-only and commit) on the pushed branch."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-2150-verify",
@@ -6280,9 +6196,9 @@
     "cache_write": 56384,
     "output": 17568
    },
-   "session_tokens_note": "this role's share: the session's token_split.py --self less the build role's before it",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Second role of its session (after B3f's first build slice). Oracle flag B-226 ruled: O12 (W8, M10_hfov0, M10_behind_m), O13, O14, O15 and O16 a kept; the impossibility was the read-only guard, not the oracles. Harness amended on stage-1-build b49f1e9f5 with an audit line: a data/ JSON file reached only through a src/ import leaves the closure (data/tune.json had been guarded by accident since 14 Dec through door_tick_test's import of src/door.js), selftest 15 of 15; src/door.js takes a pad press's value (round 2's change, taken whole) and the door contract's pressArgs take value, door_tick_test and door_check selftest pass. Ruling as build/HANDOFF.json (kind oracle ruling, valid) on stage-1-wip/B3f d60d2fea6, keeping the builder's working note and lists. That push went by git push, not push.sh, by this session's slip; the commit had passed commit_guard.sh. No oracle run, no picture judged. Ready-made start not needed (nothing played)."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-2154-build",
@@ -6294,7 +6210,7 @@
    "status": "oracle flagged",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T20:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "d17a73ec7",
    "builder_tokens": 287510,
    "builder_ms": 3628783,
@@ -6305,7 +6221,7 @@
     "output": 124248
    },
    "session_tokens": "see the session's last line",
-   "note": "Third role of its session; B3f slice 2, Opus builder 21:54 to 22:55, after the B-226 ruling. Built (B-229): data/tune.json's side of pc2/fix-b3 (camera_back 6.3, player.l 0.05, kit.interiors with the four buildings), his car pick 78 at rest with the 30, 60, 90 mph rows scaled in proportion, walking 49.75 up and down (79 across), the hand swing moved to a tune row; the Doors drill's last goal and the locked stair's words mended; data/tune.json 511,795 of 512,000 bytes. Two oracles flagged: O16 a (B-230: own.mjs reads tune rows under t.rows, the file keeps them under numbers, so it can never pass) and O18 (B-231: the frozen S01 walk driver finds Quay Street's name plate only with a wider lens; at 79 across it walks past on both seeds, and S01's walk regresses with it; at 56 it reaches Mickey's door). Drive lab seed 1990 whole: O13 passes (car 78, walk 79.0), O12 clean in that lab, no cab-in-solid, ground, get-in or chase fault; still red O1 (two 1.6 m jumps at the south edge), O11 (0.74 m at the north edge), O4 (four dark pictures), O14 (throttle share 0.01 at 25%, 0.288 at 50%). Walk lab cut off at 22:37; b3 lab, seed 20261207, B1-O2 and O19 not run. The builder wrote slice 1's run id in HANDOFF.json; corrected by the session. Guards: commit guard clean; the read-only guard names src/door.js from the old merge-base 47a3110bb because the checkpoints do not carry the merge of stage-1-build, and the file is identical to stage-1-build's (the verifier's own amendment b49f1e9f5): no builder fault. Owed outside the builder's paths: the driving sheet's M10 row, B2-O4's 60 to 65 band, BLUEPRINT-01 and 05's camera lines, the 86 in STAGE-1-PROMPT heading 2."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-2256-verify",
@@ -6319,7 +6235,7 @@
     "fresh_input": "see the session's token_split.py --self less the earlier roles' shares"
    },
    "session_ms": "not reported",
-   "note": "Fourth role of its session. Flags B-230 and B-231 ruled. O16 a amended: it read tune rows under rows, the file keeps them under numbers; red on the head by the data, passing on the branch's d17a73ec7 (stage-1-build 3f1128fc9, README and audit line). O18 kept; test/drivers/S01/walk.mjs taken out of build/frozen-drivers.json for B3f (as at B-085) so the builder can mend its cue for his 79 lens, by what the door shows; to be read and frozen again at green. Ruling as HANDOFF.json (kind oracle ruling, valid) on stage-1-wip/B3f 374e32023, pushed by push.sh. No game run, no picture judged."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-2258-build",
@@ -6331,7 +6247,7 @@
    "status": "oracle flagged",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-18T22:13+01:00 + 0.00 Fable builder hours x f 7.0 (no interval measured, the plan's estimate)",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "c7f1cc100",
    "builder_tokens": 328369,
    "builder_ms": 3391759,
@@ -6342,7 +6258,7 @@
     "output": 146467
    },
    "session_tokens": "see the session's last role",
-   "note": "Fifth role of its session; B3f slice 3, Opus builder 22:59 to 23:55. Built: the S01 walk driver mended for the 79 lens by cues alone (B-234); R2's pull by a power curve, car.pad_throttle_curve 0.6 (B-232); the yard in concrete at the Hook sheet's paving tone (B-233, B-236); the chase camera's look-ahead not run when the car's own way is blocked (B-235); the cab's free look at the hand swing's pace (B-237). Flagged O11 (B-238): the one height jump left (-0.74 m) is the yard's own Reset after backing down the north slope; asked to excuse the Reset's steps or rule the north edge walled. Results: O18 passes both seeds; A4-O2 passes both seeds; b3 lab whole and three drive-lab lists on seed 1990: only B3b's prompt-wrong-buttons; run.mjs --from passes O1, O2, O3, O5, O9, O13 (car 78, walk 79.0), O14 (0.181, 0.505, 0.783). Owed: drive-edges, the walk lab, all of seed 20261207, A4-O4, B1 O2 and O19, O16, O17. A container restart at about 23:25 stopped the keeper and cut the builder's whole drive lab and first A4 run; the keeper restarted at once, the lease held (refreshed 23:23). data/tune.json about 120 bytes under its cap. Guards: commit guard clean; the read-only guard names src/door.js (identical to stage-1-build's, the verifier's amendment) and test/drivers/S01/walk.mjs (unfrozen for B3f by the B-231 ruling) from the old merge-base 47a3110bb, the checkpoints not carrying the merge: no builder fault."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261218-2356-verify",
@@ -6358,9 +6274,9 @@
     "cache_write": 207285,
     "output": 64634
    },
-   "session_tokens_note": "the whole session's own tokens over its six roles (hb-20261218-2043-build to this one), from token_split.py --self; the builders' are in their build lines",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Sixth and last role of its session. Flag B-238 ruled: O11 amended (stage-1-build 864ad0292): the frozen tester keeps a Reset's step and does not trip the cab's height across two drawn frames that span it, as its camera check already rested; the north edge not to be walled. O11 on stage-1-build's head, both seeds, owed before the check (README). A first ruling written as kind oracle ruling with kept false was pushed to stage-1-wip/B3f (65c9a4110) although handoff_check refused it (the schema takes a ruling only for a kept oracle; the check's exit was hidden by a pipe); replaced at once by the builder's own slice 3 hand-off with the ruling in its next action (c2579d140, valid). No game run, no picture judged."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261219-0043-build",
@@ -6373,7 +6289,7 @@
    "slice": 4,
    "builder": "opus",
    "builder_model": "Claude Opus 5.5",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 75% at 2026-12-19T00:13+01:00",
+   "builder_why": "in SESSIONS-1.json",
    "checkpoint": "0ed74b3cb",
    "builder_tokens": 190723,
    "builder_ms": 3764691,
@@ -6389,11 +6305,8 @@
     "cache_write": 132346,
     "output": 9621
    },
-   "guard_faults_left": [
-    "src/door.js: guarded (imported by harness/ or test/oracles/), changed in slice 1 (checkpoint 500f8ffdd), not this slice",
-    "test/drivers/S01/walk.mjs: a frozen driver, unfrozen for B3f by the ruling on B-231 (374e32023), changed in slice 3, not this slice"
-   ],
-   "note": "Slice 4 of 4 (the last): paused. No game code changed (build 5e6597ead00f, slice 3's final). Lints clean. Own plays pass on both seeds: B3f O16, O17, O18; B1 O2 and O6 (O19); A4-O4. The frozen tester run by script (--only) on the drive and walk labs and whole on the b3 lab, both seeds: run.mjs --from reads O1 to O15 PASS on each seed, but whole drive and walk labs take 60 to 75 minutes here and were not run whole; still owed: the drive lab's own list on seed 20261207 and the walk lab's pace, turns and recentre drills. Owed to their owners (B-229) unchanged. Preflight OK; read-only guard on the builder's copy clean; commit guard clean. Slices left 0: the advisor decides the next move (BUILD-METHOD 4.2)."
+   "guard_faults_left": "in SESSIONS-1.json",
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261219-0310-verify",
@@ -6409,9 +6322,9 @@
     "cache_write": 123111,
     "output": 23682
    },
-   "session_tokens_note": "this session's own tokens so far, from token_split.py --self",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Check of B3f begun, not finished (in_hand). Ready-made start matched; no replay for B3f; build 5e6597ead00f. Check 1 clean (two guarded changes, both verifier rulings). Seed 1990, first pass: the tester whole on all three labs and own plays, O1 to O19 all pass. Static checks of check 5 clean; check 7 valid; check 8 no floor. B2's O4 amended for his car pick, as B3f's Why asks (afd5e9c4d, audit line). Pictures: none judged (blind judge has no key here; nothing called for a judged verdict). No attempt counted. First role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261219-0404-verify",
@@ -6427,9 +6340,9 @@
     "cache_write": 153053,
     "output": 35838
    },
-   "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261219-0310-verify and this one), from token_split.py --self",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Went on with B3f's check from in_hand (neither commit moved; build 5e6597ead00f). Check 2's first pass now whole on both seeds: O1 to O19 all pass (the drive lab's own list re-run alone on seed 20261207 after a memory kill crashed it in the shared run). Check 3 route P and R on B2-O2: pass. Check 4 so far: B2 O2 and O4 (as amended), B1 O2, O3 and O6 pass on both seeds, A4-O2 on seed 1990. Owed: the second pass, the rest of check 4, the audit line. Pictures: none judged. No attempt counted. Second role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261219-0507-verify",
@@ -6445,9 +6358,9 @@
     "cache_write": 169169,
     "output": 44750
    },
-   "session_tokens_note": "the whole session's own tokens over its three roles (hb-20261219-0310-verify, hb-20261219-0404-verify and this one), from token_split.py --self",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Went on with B3f's check from in_hand (neither commit moved; build 5e6597ead00f). Check 2's second pass, two labs at a time: drive, walk and b3 on seed 1990, drive and b3 on seed 20261207, all with the first pass's verdicts. Check 6's audit line written (all new decision lines accepted). Owed: the walk lab and own plays on the second pass, the rest of check 4. This is the check's third session; nothing has failed, so it goes on rather than failing as not finished, as at B2f: for the advisor to rule. Pictures: none judged. No attempt counted. Third role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261219-0615-verify",
@@ -6463,9 +6376,9 @@
     "cache_write": 192005,
     "output": 57909
    },
-   "session_tokens_note": "the whole session's own tokens over its four roles (hb-20261219-0310-verify to this one), from token_split.py --self",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Finished B3f's check from in_hand (fourth verify role on it; neither commit's code moved). Second pass of the walk lab on seed 20261207 and own plays on both seeds: the same verdicts, so check 2 done. Check 4: A4 O2 and O4, B3 O1 to O7 pass on both seeds. B3f green (af219498b), the S01 walk driver frozen again, codebase map regenerated. Not opening the next step: under 15 minutes left. Pictures: none judged. Fourth role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261219-0720-review",
@@ -6481,9 +6394,9 @@
     "cache_write": 260520,
     "output": 82686
    },
-   "session_tokens_note": "the whole session's own tokens over its five roles (hb-20261219-0310-verify to this one), from token_split.py --self",
+   "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
-   "note": "Review 17 (build/REVIEWS/review-17.json). Played by seed 20261236: A6's core (Save and quit, Continue) by pad on 20261207, A5's talk by pad on 1990, B3's Fare stop by pad on 1990; 21 keyframes judged by this reviewer (no key for the blind judge); five B3f code pieces read, all real. No new finding: Sheila out of the picture in the talk is review 4's open finding against A5, seen again. Not fresh: this session's four earlier roles verified B3f and read its notes. Fifth role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "pc3-verify-B3b",
@@ -6495,7 +6408,7 @@
    "status": "green",
    "session_tokens": "not reported",
    "session_ms": "not reported",
-   "note": "B3b checked on his third account from pc3/b3b (build d3e10c0d4e6c): all seven checks pass, results in build/VERIFY-PC3-B3B.md; pictures judged by this verifier (no key for the blind judge). Carried for the advisor: the reading by pad from pause, not the Ledger; PAD_HOLD_S in code; Settings with no lit row on open; any mouse move hands the names to the keys; 7 slices and 836 builder minutes past 4.6's limits; HANDOFF.json still B3f's."
+   "note": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261221-1443-review",

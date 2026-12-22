@@ -20,6 +20,8 @@ run handoff_check.py python3 "$H/../../../harness/handoff_check.py" --selftest
 run preflight.py python3 "$H/preflight.py" --selftest
 run token_split.py python3 "$H/token_split.py" --selftest
 run state_guard.py python3 "$H/state_guard.py" selftest
+run state_split.py python3 "$H/state_split.py" selftest
+run row_layout.py python3 "$H/row_layout.py" selftest
 run appendlog_merge.py python3 "$H/appendlog_merge.py" selftest
 run blind_judge.py python3 "$H/blind_judge.py" selftest
 echo "== all: $([ $rc = 0 ] && echo hold || echo FAIL)"
