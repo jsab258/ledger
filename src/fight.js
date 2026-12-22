@@ -1538,7 +1538,7 @@ export function step(dt) {
     }
   }
   if (t.hurt >= 1 || out) {
-    act('beaten', { noiseR: LAD.beatenNoiseCarriesMetres });
+    if (!G.lab) act('beaten', { noiseR: LAD.beatenNoiseCarriesMetres }); // the ring's beating is no deed of the town's, and it has no street to name
     const foes = F.foes.map((f) => f.P);
     end(true);
     if (G.lab) {

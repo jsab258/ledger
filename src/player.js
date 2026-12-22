@@ -660,7 +660,7 @@ export function buildPrompts() {
     gameCarPrompts(out);
     return out;
   }
-  if (F.on) return out;
+  if (F.on || F.st === 'down' || F.st === 'rise') return out; // nor is anything offered to a man on the ground
   if (F.hold) {
     // his hands are full (CS-13): the key alone lets go, with a direction it chokes
     out.push({ k: 'Q', t: promptText(F.hold.choke ? 'prompt_tpl.held_choking' : 'prompt_tpl.held') });

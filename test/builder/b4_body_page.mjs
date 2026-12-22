@@ -234,6 +234,10 @@ await scene('his blows', async (g) => {
   check('his blows go high and low', lines.has('low') && lines.has('high'), [...lines]);
   check('and Frank is hurt on the head and the body by the same rule', parts.has('head') && parts.has('torso'), [...parts]);
   const kd = r.tele.filter((e) => (e.ev === 'knockdown' || e.ev === 'ko') && e.actor === 'player');
+  if (r.st === 'down') {
+    const s = await g.door.screen();
+    check('and while he lies there nothing is offered him, and no note is made of it', !(s.prompts || []).length && !/took a beating/i.test(JSON.stringify(s)), s.prompts);
+  }
   check('Frank, standing there, is put down in the end, or beaten, and never dies', kd.length > 0 || !r.on, [kd.length, r.on, r.frank.hurt]);
 });
 

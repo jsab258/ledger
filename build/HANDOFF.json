@@ -1,39 +1,526 @@
 {
- "kind": "failure note",
+ "kind": "slice",
  "step": "B4",
- "attempt": 2,
- "run": "hb-20261222-0110-verify",
+ "attempt": 3,
+ "slice": 1,
+ "run": "hb-20261222-0144-build",
  "model": "Claude Opus 5.6",
- "written": "2026-12-22T01:45+01:00",
- "check": "7 its rows have code homes (1.3.7, CS-05, CS-31; and in part CS-08, RT2-11, 1.3.3, 5.2.2, 5.2.8)",
- "seed": 1990,
- "game_time": "not a run's failure: read from the code of build a1c09327db15; the picture is the one on one 30 steps after its start, in the wind-up of a heavy",
- "faults": [],
- "console_errors": [],
- "invariant": null,
- "last_screen": "panel 'One on one' with 'Reset: R'; prompts 'E Talk to the night driver', 'F Front up'; two people, the man almost wholly hidden behind Frank",
- "screenshot": "build/diag/B4-a2-one-on-one-hidden.jpg",
+ "written": "2026-12-22T02:50+01:00",
+ "status": "paused",
+ "what_changed": [
+  "Attempt 2's work is back whole but for the save's version (B-256): the read-only guard now holds src/save_convert.js, since A6's amended oracle imports it, and it refused the commit. The fight is an optional field of a version 5 save; what the converter did is done on load.",
+  "The body rule (1.3.7, CS-05, CS-31; B-257): one function, src/body.js, hurts every man of the fight, Frank and the men at his side too, by what struck, its force, the zone and his state. P.hurt is its answer and P.body says where. Arm, leg, body, head and neck each do their part and show it; fists never break a limb or pass serious; nothing in it is a death.",
+  "The height at the press (S the body, A his weapon arm, else the head; S with the middle mouse the kick), his own high and low blows, the slide in the wind-up, the counter and the pulled blow.",
+  "A man on the ground is struck by the same rule, a level at a time; a man knocked down gets up after 2 to 5 s and is still in it; the prototype's killing finish is gone from stage 1 (B-262).",
+  "The grab from the front (B-259, B-265): by the collar, then shove, throw down, weapon arm or pin; a knee from it; he slips it or works loose. A fourth ring scene stands at a wall for the shove into it and the pin (B-266).",
+  "Nobody is hit through a wall, read on the map's own walls; a man reels by the side and part he was hit; the slip goes to the side held (it went the wrong way).",
+  "He can be read (B-260): the view comes round so he stands beside Frank, a heavy's wind-up is drawn at all, a low blow drops his shoulders; behind an unaware man in reach the prompt says Take hold of him.",
+  "Pictures on the stepped clock show the fight's figures at the moment they are taken (B-264); before, a pose moved at most 0.05 s a picture."
+ ],
+ "files_touched": [
+  "build/DECISIONS.md",
+  "build/HANDOFF.json",
+  "build/PROGRESS.md",
+  "data/fight.json",
+  "data/labs.json",
+  "data/schemas.json",
+  "data/ui-text.json",
+  "src/audio.js",
+  "src/body.js",
+  "src/controls.js",
+  "src/fight.js",
+  "src/fight_save.js",
+  "src/game/crew.js",
+  "src/game/spine.js",
+  "src/labs.js",
+  "src/ledger.js",
+  "src/main.js",
+  "src/player.js",
+  "src/render/rig.js",
+  "src/render/sync.js",
+  "src/saving.js",
+  "src/scenes.js",
+  "src/ui.js",
+  "test/builder/a1_save_migration.mjs",
+  "test/builder/a6_saves_check.mjs",
+  "test/builder/b4_body_page.mjs",
+  "test/builder/b4_body_rule.mjs",
+  "test/builder/b4_fight_reload.mjs",
+  "test/builder/b4_held_page.mjs",
+  "test/builder/b4_o1_probe.mjs",
+  "test/builder/b4_o6_probe.mjs",
+  "test/builder/b4_ring_look.mjs",
+  "test/builder/b4_save_fight.mjs",
+  "test/cases/B4/save-v5-midfight.json",
+  "test/drivers/lab-fight/behind.mjs",
+  "test/drivers/lab-fight/ladder.mjs",
+  "test/drivers/lab-fight/lib.mjs",
+  "test/drivers/lab-fight/one.mjs",
+  "test/drivers/lab-fight/wall.mjs"
+ ],
  "failing_oracles": [],
- "next_action": "The escalation: build/RECOVERY/B4.md on stage-1-build names what attempt 2 proved, how to bring it back file by file, and the parts that need code.",
- "why": "1.3.7 with CS-05 (the body rule) and CS-31 (what each part of the body does) are in B4's Builds, homed in B4 by COVERAGE-1.csv and not marked light, and have no code: src/fight.js adds every blow to one number a man (P.hurt); no zone, no level of harm, no effect by part. No oracle reads them (test/oracles/B4/README.md, Not checked here, leaves them to C25 and the gate, but C25 does not build them), and neither this hand-off nor a decision line says they are missing. A6 attempt 1 and B3 attempt 1 failed on the same ground.",
+ "open_items": {
+  "not_designed": [
+   "What a man does after he gets up from a takedown from behind, or from the ground once the fight is over, in the ring: he stands where he is.",
+   "What a player can do for a man lying out: help him up, move him (CS-02's help up, drag and carry).",
+   "Striking with a jab from a hold: only the heavy is written (a knee, an elbow, the head); a jab does nothing.",
+   "Whether Frank may front up to a man's back from further than a metre: F does, and the prompt says so."
+  ],
+  "cannots": [
+   {
+    "what": "The save's version cannot go to 6 here: src/save_convert.js is imported by test/oracles/A6/run.mjs since 5e69b6bdb, so the read-only guard refuses any builder change to it (B-256).",
+    "workaround_tried": "The guard was not passed round. The fight is an optional field at version 5, as B-129, B-191 and B-209; src/fight_save.js letGoOldFight does the converter's work on load, tested over every pinned save. A verifier can commit the bump, or read the version in A6 without the import."
+   },
+   {
+    "what": "build/DECISIONS.md is nearly at the 500 KB file cap: about 1,800 bytes are left for every later step's lines.",
+    "workaround_tried": "This slice's lines were cut to half their length after the commit guard refused them. The file is append-only for the builder, so only its owner can move old lines out."
+   },
+   {
+    "what": "A pin opens live talk (CS-08): not built. The pin holds him, 2 s a press, and no talk opens.",
+    "workaround_tried": "None: a talk opened in the middle of a fight needs the talk box to run with the fight's clock, which no step has built."
+   },
+   {
+    "what": "A leg out of use: he goes down, cannot run, limps and gives in where he is; he does not crawl. An arm out of use throws no heavy blow, drops what it held and hangs across him; Frank can still carry a bag with it.",
+    "workaround_tried": "No crawl is among the clips (Crouch_Idle_Loop stands in). The carrying is read in src/scenes.js and src/player.js, not touched in this slice."
+   },
+   {
+    "what": "A thing knocked out of a hand lies in the street and can be picked up, but it is not drawn there, and no man of this build carries a weapon, so the arm's effects and the blades are covered by the golden test and not seen in play.",
+    "workaround_tried": "The rule and the drop are built for every man; the ring has no weapon in it by design (CS-01, one unarmed man)."
+   },
+   {
+    "what": "The cue on a man past the line is seen (he stops covering his head and goes still) but not heard: CS-05's change in Frank's breath has no row in data/sounds.json group fight.",
+    "workaround_tried": "None: a new sound is the sound step's row; the drawn cue stands in."
+   },
+   {
+    "what": "CS-35's other lines (thrown things, falls from height, a car door, the bribed witness and the rest), the fall at a kerb (RT2-12, 1.3.5), guns, and the days in hospital and marks that last (1.3.11, CS-18) are not built here.",
+    "workaround_tried": "CS-35 and RT2-11 are light in stage 1; the others are no part of B4's Builds. A serious or critical level is kept on the man (P.body.worst) for them."
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "data/fight.json fight.force_throw 1.0",
+    "source": "builder's first value (B-257): CS-08's throw down onto open ground, a jab's force to the body; CS-05 names a force only for a hard surface"
+   },
+   {
+    "row": "data/fight.json fight.weapon_wheel_brace_times 2.0",
+    "source": "builder's first value (B-257): the prototype's wheel brace over its cosh (src/rules.js 1.8 / 1.7) times CS-05's cosh 1.9"
+   },
+   {
+    "row": "data/fight.json fight.weapon_cargo_hook_times 2.1",
+    "source": "builder's first value (B-257): the prototype's cargo hook over its cosh (src/rules.js 1.9 / 1.7) times CS-05's cosh 1.9"
+   },
+   {
+    "row": "data/fight.json fight.weapon_dustbin_lid_times 1.2",
+    "source": "builder's first value (B-257): the prototype's dustbin lid over its cosh (src/rules.js 1.1 / 1.7) times CS-05's cosh 1.9"
+   },
+   {
+    "row": "data/fight.json fight.limb_mends_game_days 28.0",
+    "source": "builder's first value (B-257): CS-31 and CS-18 \"a broken arm in plaster for weeks\", four weeks"
+   },
+   {
+    "row": "data/fight.json fight.wall_look_step_m 0.1",
+    "source": "builder's first value (B-258): 1.3.3 \"nobody is hit through a wall\": the line from the striker to the man is read every 0.1 m"
+   },
+   {
+    "row": "data/fight.json fight.wall_look_radius_m 0.05",
+    "source": "builder's first value (B-258): 1.3.3: how near the line of a blow a wall counts as in its way"
+   },
+   {
+    "row": "data/fight.json fight.side_struck_beyond_radians 0.35",
+    "source": "builder's first value (B-258): 5.2.2 \"reels by the side he was hit\": a blow from more than 20 degrees off a man's front or back meets that side; nearer, the side of the fist that threw it"
+   },
+   {
+    "row": "data/fight.json fight.view_swing_radians 0.75",
+    "source": "builder's first value (B-260): 1.3.2 \"in the other man's shoulders, feet and breath\"; the camera stands this far round from the line through the two men, so the one Frank faces is beside him in the picture and never behind his back (at 1.25 m apart, 0.85 m clear of him); only the view turns, the keys still walk him by the camera's own yaw"
+   },
+   {
+    "row": "data/fight.json fight.view_within_m 4.0",
+    "source": "builder's first value (B-260): 1.3.2 \"in the other man's shoulders, feet and breath\"; the man faced this near brings the view round"
+   },
+   {
+    "row": "data/fight.json fight.view_eases_per_s 3.0",
+    "source": "builder's first value (B-260): 1.3.2 \"in the other man's shoulders, feet and breath\"; how quickly the view comes round and goes back"
+   },
+   {
+    "row": "data/fight.json fight.view_looks_between_share 0.45",
+    "source": "builder's first value (B-260): 1.3.2 \"in the other man's shoulders, feet and breath\"; how far from Frank toward the other man the camera looks"
+   },
+   {
+    "row": "data/fight.json fight.pad_height_from 0.35",
+    "source": "builder's first value (B-257): verb:strike \"the left stick at the press gives the height\"; how far the stick is held for the body or the arm, under the 0.7 that walks away (key.fight_back_off)"
+   },
+   {
+    "row": "data/fight.json fight.close_takes_s 0.45",
+    "source": "1.3.3 \"Frank slides to about 1 m in the wind-up ... Closing in takes 0.40 to 0.55 s from at most 2.0 m\"; verb:strike \"slides 1 m in the wind-up\"; builder's first value inside the band (B-258)"
+   },
+   {
+    "row": "data/fight.json fight.back_off_held_s 0.6",
+    "source": "builder's first value (B-263): the verb book gives S to walking away (key.fight_back_off) and to a blow's height and the kick (key.fight_height, key.fight_kick); in blows S held this long with no blow walks away, less is a step back or a height"
+   },
+   {
+    "row": "data/fight.json fight.hold_stands_m 0.75",
+    "source": "builder's first value (B-259): with a man by the collar Frank stands this near him, his hands at the man's coat; CS-08 names no distance"
+   },
+   {
+    "row": "data/fight.json fight.close_in_m 0.6",
+    "source": "builder's first value (B-265): how far the camera comes in on a contact, inside 1.3's fight band of 3.5 to 5.0 m back (the ring's camera stands 4.2 m back)"
+   },
+   {
+    "row": "data/fight.json fight.close_in_eases_per_s 9.0",
+    "source": "builder's first value (B-265): how quickly it comes in and goes back"
+   },
+   {
+    "row": "data/fight.json fight.body_hurt_from 3.0",
+    "source": "1.3.7; CS-05 \"Blunt harm adds up by zone ... bruise, hurt from 3, serious from 9.5\""
+   },
+   {
+    "row": "data/fight.json fight.body_serious_from 9.5",
+    "source": "1.3.7; CS-05 \"serious from 9.5 (a broken nose, cheek, ribs: hospital)\""
+   },
+   {
+    "row": "data/fight.json fight.body_critical_head_from 15.0, fight.body_critical_torso_from 22.5",
+    "source": "1.3.7; CS-05 \"critical from 15 on the head or 22.5 on the body\""
+   },
+   {
+    "row": "data/fight.json fight.body_head_counts_times 1.25",
+    "source": "1.3.7; CS-05 \"the head counts a quarter more\""
+   },
+   {
+    "row": "data/fight.json fight.body_limb_breaks_from 6.0",
+    "source": "CS-31 \"Arms and legs take blunt harm on their own count: 6 on one limb breaks it (a bat's full heavy blow on a forearm, a boot to a knee)\""
+   },
+   {
+    "row": "data/fight.json fight.body_held_under 0.1",
+    "source": "blueprint/combat/SIM/combat_sim.py land() (9.4 and 14.9 under 9.5 and 15); CS-05 fists \"never take a man past serious\", CS-31 \"fists never break a limb\", CS-05 \"One blow on a downed man raises his harm one level at most\": how far under the next level a cap holds the harm"
+   },
+   {
+    "row": "data/fight.json fight.force_jab 1.0, fight.force_heavy 2.6, fight.force_kick 1.7",
+    "source": "CS-05 Force: \"jab 1.0, heavy 2.6, kick 1.7\""
+   },
+   {
+    "row": "data/fight.json fight.force_boot 1.3",
+    "source": "CS-05 Force: \"boot on a downed man 1.3\"; blueprint/combat/SIM/combat_sim.py stamp 1.3 (RT2-11 says 1.6: the newer CS-05 revision 1 is taken, B-257)"
+   },
+   {
+    "row": "data/fight.json fight.force_surface 2.0",
+    "source": "CS-05 Force: \"shove into a surface 2.0 whatever is in his hand, since the wall is the weapon\""
+   },
+   {
+    "row": "data/fight.json fight.weapon_knuckleduster_times 1.35",
+    "source": "CS-05 Force: \"knuckleduster 1.35\""
+   },
+   {
+    "row": "data/fight.json fight.weapon_chair_times 1.7",
+    "source": "CS-05 Force: \"chair 1.7\""
+   },
+   {
+    "row": "data/fight.json fight.weapon_cosh_times 1.9",
+    "source": "CS-05 Force: \"cosh 1.9\""
+   },
+   {
+    "row": "data/fight.json fight.weapon_brick_times 2.0",
+    "source": "CS-05 Force: \"brick 2.0\""
+   },
+   {
+    "row": "data/fight.json fight.weapon_bat_times 2.3",
+    "source": "CS-05 Force: \"bat 2.3\""
+   },
+   {
+    "row": "data/fight.json fight.weapon_other_times 1.5",
+    "source": "the prototype's unknown weapon (src/rules.js ladder.unknownWeaponDamageTimes 1.5), kept"
+   },
+   {
+    "row": "data/fight.json fight.force_share_when_emptied 0.5",
+    "source": "CS-04 \"Blows land weaker as wind falls (force times 0.5 plus half the wind)\""
+   },
+   {
+    "row": "data/fight.json fight.unseen_times 1.5",
+    "source": "CS-05 Force: \"half again on a man who did not see it coming\""
+   },
+   {
+    "row": "data/fight.json fight.counter_times 1.5",
+    "source": "CS-05 Force: \"half again for a counter\"; 1.3.2"
+   },
+   {
+    "row": "data/fight.json fight.pulled_times 0.3333",
+    "source": "1.3.1 \"Holding guard while striking pulls the blow to a third of its force\"; CS-02"
+   },
+   {
+    "row": "data/fight.json fight.arm_hurt_times 0.6",
+    "source": "blueprint/combat/SIM/combat_sim.py land() \"if att.arm_out: force *= 0.6\""
+   },
+   {
+    "row": "data/fight.json fight.condition_head_times 1.1, fight.condition_torso_times 0.9, fight.condition_limb_times 0.5",
+    "source": "blueprint/combat/SIM/combat_sim.py land() (condition: head 1.1, body 0.9, arms and legs 0.5)"
+   },
+   {
+    "row": "data/fight.json fight.capacity_frank 12.0, fight.capacity_boxer 15.0, fight.capacity_brawler 14.0, fight.capacity_big_man 21.0, fight.capacity_knife_man 12.0, fight.capacity_wiry 12.0",
+    "source": "CS-04 \"his capacity, by kind: a big man 21, a boxer 15, a brawler 14, a wiry or knife man 12, Frank 12\""
+   },
+   {
+    "row": "data/fight.json fight.state_hurt_from 0.4",
+    "source": "CS-04 \"hurt (from 40% of capacity ...)\""
+   },
+   {
+    "row": "data/fight.json fight.down_head_force 3.4, fight.down_torso_force 5.0",
+    "source": "CS-05 \"a head blow from force 3.4, a body blow from 5\""
+   },
+   {
+    "row": "data/fight.json fight.steady_head_harm 6.0",
+    "source": "CS-05 \"head harm already taken ... make him less steady\"; blueprint/combat/SIM/combat_sim.py kd_head_soak 6.0 (steadiness 1 plus head harm over 6)"
+   },
+   {
+    "row": "data/fight.json fight.steady_wind_below 0.25",
+    "source": "CS-05 \"an empty wind make[s] him less steady\"; blueprint/combat/SIM/combat_sim.py land() (wind under 0.25)"
+   },
+   {
+    "row": "data/fight.json fight.steady_wind_times 1.5",
+    "source": "blueprint/combat/SIM/combat_sim.py kd_low_wind_mult 1.5"
+   },
+   {
+    "row": "data/fight.json fight.out_head_harm 8.0",
+    "source": "CS-05 \"A head knock-down puts him out once his head harm reaches 8\""
+   },
+   {
+    "row": "data/fight.json fight.out_fists_from_s 10.0, fight.out_fists_to_s 60.0",
+    "source": "CS-05 \"10 to 60 s from fists\""
+   },
+   {
+    "row": "data/fight.json fight.out_weapon_from_s 30.0, fight.out_weapon_to_s 300.0",
+    "source": "CS-05 \"30 s to 5 minutes from a weapon\""
+   },
+   {
+    "row": "data/fight.json fight.down_from_s 2.0, fight.down_to_s 5.0",
+    "source": "CS-04 \"down (on the ground 2 to 5 s, then up unless beaten or out)\"; blueprint/combat/SIM/combat_sim.py knockdown() 2 plus 3 times his hurt"
+   },
+   {
+    "row": "data/fight.json fight.edge_thrust_torso_minor 0.4, fight.edge_thrust_torso_serious 0.44",
+    "source": "CS-05 \"Edges and points\": a thrust to the body 40%, 44%, 16%"
+   },
+   {
+    "row": "data/fight.json fight.edge_thrust_head_minor 0.3, fight.edge_thrust_head_serious 0.45",
+    "source": "CS-05 \"Edges and points\": a thrust to the face 30%, 45%, 25% (1.3.7 has one row for neck or face, 25%, 40%, 35%: CS-05 revision 1, the newer, is taken, B-257)"
+   },
+   {
+    "row": "data/fight.json fight.edge_thrust_neck_minor 0.1, fight.edge_thrust_neck_serious 0.4",
+    "source": "CS-05 \"Edges and points\": a thrust to the neck 10%, 40%, 50%"
+   },
+   {
+    "row": "data/fight.json fight.edge_thrust_arm_minor 0.7, fight.edge_thrust_arm_serious 0.27",
+    "source": "CS-05 \"Edges and points\": a thrust to an arm 70%, 27%, 3%"
+   },
+   {
+    "row": "data/fight.json fight.edge_thrust_leg_minor 0.62, fight.edge_thrust_leg_serious 0.32",
+    "source": "CS-05 \"Edges and points\": a thrust to a leg 62%, 32%, 6% (the femoral artery)"
+   },
+   {
+    "row": "data/fight.json fight.edge_slash_torso_minor 0.72, fight.edge_slash_torso_serious 0.25",
+    "source": "CS-05 \"Edges and points\": a body slash 72%, 25%, 3%"
+   },
+   {
+    "row": "data/fight.json fight.edge_slash_neck_minor 0.35, fight.edge_slash_neck_serious 0.4",
+    "source": "CS-05 \"Edges and points\": a slash to the neck 35%, 40%, 25%"
+   },
+   {
+    "row": "data/fight.json fight.edge_slash_head_minor 0.7, fight.edge_slash_head_serious 0.28",
+    "source": "blueprint/combat/SIM/combat_sim.py edge_wound slash head (a slash to the face leaves a scar)"
+   },
+   {
+    "row": "data/fight.json fight.edge_slash_arm_minor 0.85, fight.edge_slash_arm_serious 0.14",
+    "source": "blueprint/combat/SIM/combat_sim.py edge_wound slash arms"
+   },
+   {
+    "row": "data/fight.json fight.edge_slash_leg_minor 0.8, fight.edge_slash_leg_serious 0.18",
+    "source": "blueprint/combat/SIM/combat_sim.py edge_wound slash legs"
+   },
+   {
+    "row": "data/fight.json fight.wound_minor_harm 1.0, fight.wound_serious_harm 3.5, fight.wound_critical_harm 9.0",
+    "source": "blueprint/combat/SIM/combat_sim.py edge_wound() (condition: minor 1, serious 3.5, critical 9)"
+   },
+   {
+    "row": "data/fight.json fight.wound_drops_s 4.0",
+    "source": "CS-05 \"A serious stab to the body or neck drops him\"; blueprint/combat/SIM/combat_sim.py edge_wound() down 4 s"
+   },
+   {
+    "row": "data/fight.json fight.wind_jab 0.12, fight.wind_heavy 0.2, fight.wind_kick 0.1, fight.wind_grab 0.08",
+    "source": "1.3.1 \"Every action costs wind (jab 0.12, heavy 0.20, kick 0.10, grab 0.08 of a full breath)\""
+   },
+   {
+    "row": "data/fight.json fight.wind_back_per_s 0.12",
+    "source": "1.3.2 \"wind comes back at 0.12 a second\"; CS-04"
+   },
+   {
+    "row": "data/fight.json fight.wind_lost_per_force 0.04",
+    "source": "blueprint/combat/SIM/combat_sim.py land() (a landed blow takes 0.04 of wind a unit of force)"
+   },
+   {
+    "row": "data/fight.json fight.his_high_share 0.55",
+    "source": "blueprint/combat/SIM/combat_sim.py aim_line() (0.55 of an ordinary man's blows go high, to the head; the rest low, to the body); CS-05 \"the attacker's high or low\", shown in his shoulders"
+   },
+   {
+    "row": "data/fight.json fight.kick_lands_s 0.55",
+    "source": "blueprint/combat/SIM/combat_sim.py act kick wind-up 0.55; verb:strike \"S with middle mouse kicks\""
+   },
+   {
+    "row": "data/fight.json fight.hold_fresh_s 1.0, fight.hold_emptied_s 3.0",
+    "source": "CS-08 \"breaks free ... a fresh Frank in about 1 s, an emptied one in 3\", read for every man held from the front"
+   },
+   {
+    "row": "data/fight.json fight.hold_pin_press_s 2.0",
+    "source": "CS-08 \"pin to a wall (about 2 s a press ...)\""
+   },
+   {
+    "row": "data/fight.json fight.surface_out_s 4.0",
+    "source": "CS-07 \"hits at force 2.0 ... and the man is out of the fight about 4 s\"; 1.3.5"
+   },
+   {
+    "row": "data/fight.json fight.disarm_wind_below 0.4",
+    "source": "blueprint/combat/SIM/combat_sim.py disarm_wind 0.40; CS-08 revision 1 \"a disarm follows grip and moment (winded, hurt, arm hurt, just swung)\""
+   },
+   {
+    "row": "data/fight.json fight.disarm_hurt_from 0.4",
+    "source": "blueprint/combat/SIM/combat_sim.py disarm_hurt 0.40; CS-08 revision 1"
+   },
+   {
+    "row": "data/fight.json fight.disarm_struggle_his_wind 0.15, fight.disarm_struggle_own_wind 0.1",
+    "source": "blueprint/combat/SIM/combat_sim.py try_grab() (a firm grip: a struggle for the arm, his wind less 0.15, the other's less 0.10)"
+   },
+   {
+    "row": "data/fight.json fight.counter_within_s 0.45, fight.counter_wind_up_times 0.6",
+    "source": "1.3.2 \"A blow thrown within 0.45 s of a block or slip is a counter: 0.6 of the wind-up and half again the force\"; CS-02"
+   },
+   {
+    "row": "data/fight.json fight.close_from_m 2.0, fight.close_to_m 1.0",
+    "source": "1.3.3 \"Frank slides to about 1 m in the wind-up ... Closing in takes 0.40 to 0.55 s from at most 2.0 m\"; verb:strike \"slides 1 m in the wind-up\""
+   },
+   {
+    "row": "data/fight.json fight.pad_back_from 0.7",
+    "source": "prototype main.js padStep (the left stick pulled back past 0.7 walks away), kept; key.fight_back_off \"left stick away, facing him\""
+   },
+   {
+    "row": "data/fight.json fight.close_in_s 0.8",
+    "source": "1.3.1 \"a camera close-in held about 0.8 s inside the wider fight view\"; CS-03"
+   },
+   {
+    "row": "data/fight.json fight.grab_takes_s 0.45",
+    "source": "blueprint/combat/SIM/combat_sim.py act grab wind-up 0.45; 1.3.3 \"Closing in takes 0.40 to 0.55 s from at most 2.0 m\""
+   }
+  ],
+  "proxies": [
+   "test/builder/b4_body_page.mjs turns the picture off between shots (LEDGER_NORENDER), so it runs in a quarter of the time; what it reads is the game's own state.",
+   "Two men at once were not played: a blow from the side and one gone still left alone while another stands are built and only read; B5's scenes have the second man.",
+   "A blow stopped by a wall between the two men is not played: the wall scene has both men on one side of it. The rule is read in the code (src/fight.js wallBetween).",
+   "The pad's height, kick and grab directions (src/player.js heldWay, src/main.js padStep) are read, not played."
+  ],
+  "player_moments": [
+   "Beaten in the ring, Frank lies out for up to a minute with nothing to do but Reset.",
+   "In the calm one on one the two prompts lie across both men's hands until the first blow; the wind-up itself is clear of them.",
+   "The view stands 43 degrees round from the way W walks him: W still walks at the man, which is up and to the left in the picture.",
+   "Heavy after heavy empties his breath by the third, and a press then does nothing but tick; nothing on screen says why but his stoop.",
+   "One click can still be two rungs (attempt 2's note): the press steps a front-up on and its release strikes if that step brought blows."
+  ]
+ },
+ "owed_art": [
+  {
+   "what": "Fight clips: a kick, a crawl, getting up from the back, a two-man collar grab with the throw and the shove from it, a guard that covers the head",
+   "why": "5.2.2, CS-26: people.txt holds a jab, a cross, two hits, a fall and a push; the rest are turns laid over them in src/render/rig.js fightBody"
+  },
+  {
+   "what": "A weapon lying in the street, one a kind",
+   "why": "CS-08: a dropped weapon is a real object on the ground; it is there to pick up and not drawn"
+  }
+ ],
+ "decision_lines": [
+  "B-256",
+  "B-257",
+  "B-258",
+  "B-259",
+  "B-260",
+  "B-261",
+  "B-262",
+  "B-263",
+  "B-264",
+  "B-265",
+  "B-266"
+ ],
+ "flagged_oracles": [],
  "working_note": {
   "built": [
-   "Attempt 2 (stage-1-wip/B4 0b779968b, build a1c09327db15): route R's ladder mended (B-253, save version 6), the lost whoosh mended (B-254)",
-   "Checks 1 to 3 pass: O1 to O6 twice on both seeds with the same record; route R O5 on both seeds; route P O4 and O5 on 20261207",
-   "Check 4: A4 O2 and O4, A5 O1 to O4, A6 O1 to O5 (amended for the save's version), B1 O1 to O6, B3 O1 to O7 pass on both seeds; B2 O2 passes on both seeds, B2 O4 not finished when the attempt failed",
-   "Check 5: faults 0 and page errors 0; numbers 0, determinism 0, dead rules 0, data validator 0, cover check 0. Check 6: B-239 to B-255 accepted"
+   "Attempt 2's work back, the save kept at version 5 with the fight an optional field (B-256): the read-only guard holds src/save_convert.js since A6's oracle imports it",
+   "Items 1 to 3 of the recovery brief: the one body rule (src/body.js), the zone of every blow, what each part does and shows; golden test of 101 rows, 11 deliberate breaks all caught",
+   "Item 4: a man on the ground is struck by the same rule; no finishing choice, nothing in the fight kills",
+   "Item 5: the grab from the front: shove, throw down, weapon arm, pin, a knee; he slips it or works loose",
+   "Items 6 and 7: no blow or grab through a wall, the map's own walls; a man reels by the part and side he was hit",
+   "Item 8: the view comes round so he is read beside Frank; his heavy and low wind-ups are drawn; the prompt behind him names the hold",
+   "Beyond the list, from 1.3.1 to 1.3.3: the slide in the wind-up, the counter, the pulled blow, the camera's close-in, his guard a choice that shows",
+   "The head builds f1496d2947cb. The oracles ran on 7bbafc6d0089, an earlier commit of this slice (07c585780): the knee, the reach, the close-in, the names, the wall scene and the prompts on the ground came after"
   ],
   "next": [
-   "Read build/RECOVERY/B4.md first"
+   "Build the head; it should read f1496d2947cb. Then run B4 O1 to O6 on both seeds on it, and route R's O5 on both: none has run on the head",
+   "Run the regression the recovery brief names, none of it run in this slice: A6, B1 and B3 on both seeds",
+   "Run test/builder/b4_fight_reload.mjs and b4_held_page.mjs on the head, both seeds: not run since the fight's state grew (F.hold front, F.dropped, P.body)",
+   "Run the whole of test/builder/b4_body_page.mjs on the head on both seeds; so far seed 1990 only, its scenes on several builds of this slice",
+   "Look at the ring again, the hold and the choke from behind first: neither was looked at in this slice",
+   "Play the pad: the stick's heights, the kick on RT with the stick back, Y and a direction in a hold",
+   "Decide with a verifier how the save goes to version 6 (B-256), and who moves old lines out of build/DECISIONS.md (about 1,400 bytes left under its cap)",
+   "Then, if there is time: a pin that opens talk, the carrying with a hurt arm, the thing dropped in the street drawn",
+   "A full run of one seed now takes over 20 minutes beside another and beside small probes (19 in attempt 2): start the oracles first, and keep other browsers off"
   ],
   "files": [
-   "src/fight.js: hurtFoe, landFree, struckAhead, takeHold; src/render/rig.js line 648 picks the reel by how hurt he is, not the side he was hit"
+   "src/body.js: the body rule, pure; strike, cut, shows, armOut, legOut, goneStill, knownBy",
+   "src/fight.js: harm (the one way anybody is hurt), frankStrikes, takesBlow, manDown, hitOnGround, takeHold, collar, fromHold, wallBetween, sideStruck, closesIn, facedMan",
+   "src/render/rig.js fightBody: wind-up, line, reel, sway, hold, limbs out, the ground; paintMark: the face",
+   "src/player.js: heldWay (the height, a direction in a hold), stepCamera's VIEW, walking away with S held",
+   "src/main.js: B-264's stepping of the figures; the ring's start clears P.body",
+   "src/fight_save.js letGoOldFight, src/saving.js: the fight as an optional field (B-256)",
+   "data/fight.json: group body and group fight, every row with its src",
+   "test/builder/b4_body_rule.mjs: 101 golden rows (node FILE; a second)",
+   "test/builder/b4_body_page.mjs DIST SEED [OUTDIR] [--only NAMES]: the rule as played in the ring, with pictures"
   ],
   "tests_ran": [
    {
-    "test": "the runs named under built",
-    "result": "every one that finished passed; the attempt fails on check 7 alone"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 (7bbafc6d0089; beside the next run and the builder's probes)",
+    "result": "O1 to O4 pass: the same twice, 16 blows land; 45 of 45 presses tied; jab 0.233 s, heavy 0.7 s; 19 of his blows, 5 blocked, slip 0.317 s; fist behind floors in 0.7 s; choke out at 7.533 s for 20.017 s. O5, O6: stopped at the slice's end, no verdict"
+   },
+   {
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 (7bbafc6d0089; beside the run above)",
+    "result": "O1 to O3 pass: the same twice, 17 blows land; 45 of 45 presses tied; 17 of his blows read 0.517 to 0.75 s ahead, 5 blocked, slip 0.317 s. O4 to O6: stopped at the slice's end, no verdict"
+   },
+   {
+    "test": "node test/builder/b4_body_rule.mjs (f1496d2947cb)",
+    "result": "all 101 rows hold; with 11 deliberate breaks of src/body.js, one at a time in a scratch copy, it fails on every one"
+   },
+   {
+    "test": "node test/builder/b4_body_page.mjs DIST 1990, the wall and the pin (b4ca9404e1b7)",
+    "result": "5 of 5 hold: shoved into the wall and hurt by it, not through it; pinned about 2 s"
+   },
+   {
+    "test": "node test/builder/b4_body_page.mjs DIST 1990, the knee and the collar (9f2a86f40cc7)",
+    "result": "6 of 6 hold; on 207c4dc3df5f F found nobody in blows, mended by the reach"
+   },
+   {
+    "test": "node test/builder/b4_body_page.mjs DIST 1990, his blows (f1496d2947cb)",
+    "result": "5 of 5 hold: high and low, Frank hurt on head and body, put down, nothing offered to him while he lies there"
+   },
+   {
+    "test": "node test/builder/b4_body_page.mjs DIST 1990, the other scenes (7bbafc6d0089 and before)",
+    "result": "the last run of each holds: the five heights, down and up, the broken knee, working loose, the shove, the slip both ways"
+   },
+   {
+    "test": "node test/builder/b4_save_fight.mjs; a1_save_migration.mjs (b4ca9404e1b7)",
+    "result": "18 of 18 and 23 of 23; the save's files are the same on the head"
+   },
+   {
+    "test": "harness/numbers.mjs; determinism_lint.mjs; dead_rules.mjs; data_validator.py; cover_check.py (f1496d2947cb; the last two on b4ca9404e1b7)",
+    "result": "0 over the record in 118 files; 0 in 122; 0 dead rules; 0 failures in 293 files; 0 failures"
+   },
+   {
+    "test": "The ring's pictures, looked at (seed 1990)",
+    "result": "seen: both men clear of each other, his heavy and low wind-ups, reels by part and side, a man going down, the broken knee, the collar, the wall, the pin, Frank out on the ground"
    }
   ]
- }
+ },
+ "minutes": 66,
+ "next_action": "Slice 2: build the head (f1496d2947cb), start B4's oracles on both seeds at once, then route R's O5, b4_fight_reload.mjs, A6, B1 and B3; mend what they show; then return ready to verify.",
+ "faults": []
 }
