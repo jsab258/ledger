@@ -1252,7 +1252,7 @@
     1.8
    ],
    "mark": "first, Opus",
-   "status": "ready",
+   "status": "set aside",
    "attempts": 1,
    "slices": 2,
    "slices_left": 2,
@@ -1297,7 +1297,10 @@
     "status": "ready to verify",
     "checkpoint": "98224f34e"
    },
-   "for_the_check": "Build 43d2817e7342. The read-only guard on origin/stage-1-wip/B4f names two files, both false: test/drivers/lab-driving/farestop.mjs is stage-1-build's own (the verifier's amendment on B-283) and build/DECISIONS.md is the advisor's split plus B-270 to B-286; the checkpoints carry those files without recording the merge. Bringing the branch up to date with stage-1-build merges clean and gives the builder's own tree exactly (rehearsed). Owed at the check: two fresh players (harness/playtest/play.py) on the Driving yard, the walking lab and the Fight ring with the machine to themselves, scored as harness/playtest/proof/SCORING-2026-12-22.md does, which is also the player's second proof; no fresh session has judged any film yet. The builder ran A4 O4 and A6 with drawing switched off under them: run them as they are. Seed 20261207 not run by the builder for B1, B2, B3 and B4. B-286 adds two optional saved fields at the current save version. B-285: in the story the use key offers car two at (4.1, 37.4), where nothing is drawn."
+   "for_the_check": "Build 43d2817e7342. The read-only guard on origin/stage-1-wip/B4f names two files, both false: test/drivers/lab-driving/farestop.mjs is stage-1-build's own (the verifier's amendment on B-283) and build/DECISIONS.md is the advisor's split plus B-270 to B-286; the checkpoints carry those files without recording the merge. Bringing the branch up to date with stage-1-build merges clean and gives the builder's own tree exactly (rehearsed). Owed at the check: two fresh players (harness/playtest/play.py) on the Driving yard, the walking lab and the Fight ring with the machine to themselves, scored as harness/playtest/proof/SCORING-2026-12-22.md does, which is also the player's second proof; no fresh session has judged any film yet. The builder ran A4 O4 and A6 with drawing switched off under them: run them as they are. Seed 20261207 not run by the builder for B1, B2, B3 and B4. B-286 adds two optional saved fields at the current save version. B-285: in the story the use key offers car two at (4.1, 37.4), where nothing is drawn.",
+   "status_before_hold": "ready",
+   "held_for": "the reassessment after his play of the driving run",
+   "held_why": "his '2. ok' of 22 Dec 13:28 to the advisor's change 2: the step mends walking, the sprint and the box in the old driving lab, and his driving run has its own versions of all three. The work so far stays on stage-1-wip/B4f. The build goes on with C2b the Hook's sound, C2c the radio station, C3 the act menu and C4 the Ledger, which every route needs. The advisor lifts the hold or closes the step at the reassessment"
   },
   {
    "id": "B5",
@@ -8318,10 +8321,10 @@
   }
  },
  "week_ceiling": {
-  "percent": 93,
-  "week_from": "2026-12-14T13:00:00+01:00",
-  "words": "Lets finish b3f now regaedless of allowance. Gihe me the update in the morning summary w exoected usage for b3b; 93%",
-  "set_at": "2026-12-19T03:08:00+01:00",
-  "source": "his words in the advisor chat, 19 Dec 03:05 and 03:07 (DECISIONS.md line of 19 Dec, advisor)"
+  "percent": 97,
+  "week_from": "2026-12-21T13:00:00+01:00",
+  "words": "'1. ok' (22 Dec 13:28), to the advisor's change 1: 'the hourly build stops itself at 85%. I'd make it 97% this week'; before it, 13:16: 'ideally we can keep going 24h a day and reset this week and use up the rest of the allowance'",
+  "set_at": "2026-12-22T13:32:00+01:00",
+  "source": "his words in the advisor chat, 22 Dec 13:16 and 13:28 (DECISIONS.md line of 22 Dec, advisor)"
  }
 }
