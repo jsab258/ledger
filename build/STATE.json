@@ -7347,7 +7347,8 @@
     "output": 70111
    },
    "session_ms": "not reported",
-   "note": "C2b attempt 3, build a2ad821a60a9. Not fresh to C2b: this session's earlier roles failed attempt 2, wrote the recovery brief and ran the builder; its own probes and every oracle were run again here. Runs were two at a time, then three, on four processors. Pictures: none judged, C2b has no judged half. For the advisor: 8.4.1's follow-up of 1 December puts each word on the side its sound comes from in stage 1; the word always stands at the left edge, named by the builder and carried, not failed; no later step owns it. Third role of this session. Model: Claude Opus 5.6."
+   "note": "C2b attempt 3, build a2ad821a60a9. Not fresh to C2b: this session's earlier roles failed attempt 2, wrote the recovery brief and ran the builder; its own probes and every oracle were run again here. Runs were two at a time, then three, on four processors. Pictures: none judged, C2b has no judged half. For the advisor: 8.4.1's follow-up of 1 December puts each word on the side its sound comes from in stage 1; the word always stands at the left edge, named by the builder and carried, not failed; no later step owns it. Third role of this session. Model: Claude Opus 5.6.",
+   "tracker": "updated: document u-202612222227 (65 steps, 16 done)"
   }
  ],
  "reviews": [
@@ -8365,7 +8366,7 @@
    "7": "passes: every C2b row has a home; heard.at and heard.dates are new in the story's saved memory with no save bump (the converter is guarded, B-256) and read as nothing heard when missing, so A6 decides",
    "8": "no floor in EARLIER-WORK.json for C2b"
   },
-  "left": "A6's missing verdicts and A1 O2, then the landing. Two or three runs at once are safe. The landing was rehearsed: v-C2b merged into stage-1-build is clean and builds a2ad821a60a9; its two pictures in build/diag go; no story driver is new and no save is left to pin",
+  "left": "A6 O2 (about 20 minutes a seed) and A1 O2, then the landing. Two or three runs at once are safe. The landing was rehearsed: v-C2b merged into stage-1-build is clean and builds a2ad821a60a9; its two pictures in build/diag go; no story driver is new and no save is left to pin",
   "coverage_homes": {
    "5.5.3": "src/sound_hook.js",
    "5.5.4": "src/audio.js",
