@@ -15,6 +15,7 @@ import { meet } from './ledger.js';
 import { blocked, PROPS } from './map.js';
 import { blocked as mapBlocked, blockedInRoom, roomExists } from './game/mapwalk.js';
 import { bodyRule, isEdge } from './body.js';
+import { drawnWallDepth } from './qr/world.js';
 import { sub, bubble, show, $, tomName } from './ui.js';
 import { S } from './render/sync.js';
 import { RULES } from './rules.js';
@@ -70,6 +71,7 @@ export function harm(P, blow) {
 // what his body shows (CS-31), for the drawing: null while nothing has hurt him
 export const bodyShows = (P) => BODY.shows(P, G.t, windOf(P));
 export const cannotRun = (P) => BODY.legOut(P, G.t);
+export const handFor = (P) => BODY.handFor(P, G.t); // the hand he holds or carries a thing in, or null (CS-31)
 // a man's breath in the fight (CS-04), Frank's own F.stam; one in no fight has all of his
 function windOf(P) {
   if (P === G.tom) return clamp(F.stam, 0, 1);
@@ -84,10 +86,12 @@ function sideStruck(P, by, fist) {
   if (a > SIDE_RAD && a < Math.PI - SIDE_RAD) return off > 0 ? 'R' : 'L';
   return a < Math.PI / 2 ? (fist === 'R' ? 'L' : 'R') : fist;
 }
-// The walls where Frank stands: the map's street and rooms, or the prototype's own places.
+// The walls where Frank stands: the map's street and rooms, or the prototype's own places. The street's are the map's
+// buildings and things and the yards' walls as they are drawn, the same that stop his feet (player.js solidFor, B-224).
 const solidAt = (x, z, rad) => {
-  const at = G.tom.space;
-  return at === 'street' ? mapBlocked(x, z, rad ?? LAD.foeBodyRadiusMetres) : roomExists(at) ? blockedInRoom(at, x, z, rad ?? LAD.foeBodyRadiusMetres) : blocked(x, z, rad);
+  const at = G.tom.space,
+    r = rad ?? LAD.foeBodyRadiusMetres;
+  return at === 'street' ? mapBlocked(x, z, r) || drawnWallDepth(x, z, r) > 0 : roomExists(at) ? blockedInRoom(at, x, z, r) : blocked(x, z, rad);
 };
 // 1.3.3: nobody is hit, or taken hold of, through a wall: the line between the two men is read along its length
 function wallBetween(a, b) {
@@ -96,6 +100,7 @@ function wallBetween(a, b) {
   for (let i = 1; i < n; i++) if (solidAt(a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n, WALL_RAD_M)) return true;
   return false;
 }
+export const walledOff = (P) => wallBetween(G.tom, P);
 // Frank's breath (the prototype's rows): spent by blows and the guard, back after a rest, fight or none
 function staminaStep(dt) {
   F.rest = Math.max(0, (F.rest || 0) - dt);
@@ -158,7 +163,7 @@ export function facedMan() {
     up = F.on ? F.foes.filter((f) => f.st !== 'down' && f.st !== 'flee').map((f) => f.P) : [],
     all = up.length ? up : F.on ? (F.foes.length ? F.foes.map((f) => f.P) : [F.T]) : G.lab && G.lab.fight ? G.named.filter((P) => P.ring) : [];
   let best = null;
-  for (const P of all) if (P && !P.gone && !unaware(P) && (!best || hyp(P.x, P.z, t.x, t.z) < hyp(best.x, best.z, t.x, t.z))) best = P;
+  for (const P of all) if (P && !P.gone && !unaware(P) && !walledOff(P) && (!best || hyp(P.x, P.z, t.x, t.z) < hyp(best.x, best.z, t.x, t.z))) best = P;
   return best;
 }
 // The melee drills' record: one event a moment, in the format tools/lane/melee_drills.py scores.
@@ -224,10 +229,18 @@ const BREAKS = {
   'dustbin lid': LAD.dustbinLidBreaksAfterBlows,
 };
 const SINGLE = { chair: 1, 'dustbin lid': 1 };
-// round 4: Tom picks a thing up outside a fight (the G prompt): remembered so that it can break later
-export function carried(p) {
-  F.wProp = p;
-  p.wHits = 0;
+// A thing taken up outside a fight (the G prompt), in a hand that can hold it (CS-31): remembered so that it can break
+// later. What he had in that hand goes down where he stands, a thing on the ground like any other (law 2).
+export const canHold = () => !!handFor(G.tom);
+export function takeUp(p) {
+  const t = G.tom;
+  if (p.carry) t.carry = p.carry;
+  else {
+    if (t.weapon && t.weapon !== p.hand) layDown({ hand: t.weapon, x: t.x, z: t.z });
+    t.weapon = p.hand;
+    F.wProp = p;
+    p.wHits = 0;
+  }
   takenUp(p);
 }
 // a dropped thing taken up again is no longer on the ground
@@ -359,6 +372,10 @@ export function climb() {
     return;
   }
   const next = F.rung + 1;
+  if (next >= LAD.shoveRung && walledOff(P)) {
+    if (G.hooks.sfx) G.hooks.sfx('tick'); // 1.3.3: no hand is laid on him through a wall: Frank must come round it
+    return;
+  }
   if (next >= LAD.shoveRung && soft(P)) {
     const al = allies(P).filter((q) => !soft(q));
     if (!al.length) {
@@ -786,10 +803,15 @@ function fromHold(h, dir) {
   }
   if (f) reels(f, { part: 'torso', side: 'L' }, wall ? SURFACE_OUT_S : LAD.lightStaggerRealSeconds, wall);
 }
-// CS-31, CS-08: what a hand can no longer hold falls, a real thing on the ground that anyone may pick up
+// CS-08: a man pinned to a wall can be talked to ("a pin opens live talk", verb:grab): the use key opens the same talk as
+// anywhere (player.js talkTo). The town stands still while they talk, as it does in every talk, so when it closes he is
+// still held for what was left of the press.
+export const pinnedMan = () => (F.hold && F.hold.front && F.hold.pinned && !F.hold.P.down ? F.hold.P : null);
+// CS-31, CS-08: what a hand can no longer hold falls, a real thing on the ground that anyone may pick up. Frank's weapon
+// is in his hand only when it is out.
 function dropWeapon(P) {
   const w = P.weapon;
-  if (!w) return;
+  if (!w || (P === G.tom && !P.armed)) return;
   P.weapon = null;
   if (P === G.tom) {
     P.armed = false;
@@ -799,10 +821,20 @@ function dropWeapon(P) {
   layDown({ hand: w, x: P.x, z: P.z });
   tl('weapon_break', { actor: P === G.tom ? 'player' : who(P), weapon: w });
 }
+// and so does what Frank carries (the holdall, his suitcase, a box): it lies there until he takes it up again. The
+// envelope is under his coat, in no hand.
+function dropCarried() {
+  const t = G.tom;
+  if (!t.carry || t.carry === 'envelope') return;
+  layDown({ carry: t.carry, x: t.x, z: t.z });
+  t.carry = null;
+}
 const DROPPED = 'dropped';
+const onGround = (d) => PROPS.push({ t: DROPPED, x: d.x, z: d.z, r: 0, hand: d.hand, carry: d.carry, space: d.space });
 function layDown(d) {
-  F.dropped.push(d);
-  PROPS.push({ t: DROPPED, x: d.x, z: d.z, r: 0, hand: d.hand });
+  d.space = G.tom.space;
+  F.dropped.push(d); // drawn from here (render/sync.js)
+  onGround(d);
 }
 function pickUpDropped() {
   for (let i = PROPS.length - 1; i >= 0; i--) if (PROPS[i].t === DROPPED) PROPS.splice(i, 1);
@@ -1143,6 +1175,7 @@ export function grab() {
     sub('Nothing to hand here.', '', 'over', LAD.grabLineRealSeconds);
     return false;
   }
+  if (!canHold()) return false; // with both arms out of use he takes nothing up (CS-31)
   F.st = 'grab';
   F.t = LAD.grabRealSeconds;
   F.grabbing = best;
@@ -1177,9 +1210,11 @@ function reels(f, b, seconds, heavy) {
   f.P.fight = { mode: 'stagger', reel: { part: b.part, side: b.side, heavy: !!heavy } };
   tl('stagger_start', { actor: who(f.P), severity: heavy ? 'heavy' : 'light' });
 }
-// CS-31: an arm out of use drops what that hand holds
+// CS-31: an arm out of use drops what that hand holds: the right, or the left if the right was gone already (handFor)
 function armGone(P, b) {
-  if (b.part === 'armR') dropWeapon(P);
+  if (b.part !== 'armR' && !(b.part === 'armL' && BODY.armOut(P, 'R', G.t))) return;
+  dropWeapon(P);
+  if (P === G.tom) dropCarried();
 }
 // He is out of it: a man who can run runs; one whose leg is gone, or with no hand to raise, gives in where he stands
 const gives = (f) => BODY.legOut(f.P, G.t) || (BODY.armOut(f.P, 'L', G.t) && BODY.armOut(f.P, 'R', G.t));
@@ -1337,7 +1372,10 @@ export function step(dt) {
       F.grabbing = null;
       F.st = 'idle';
       if (p) {
-        if (t.weapon && t.weapon !== p.hand) sub('He lets the ' + t.weapon + ' fall.', '', 'over', LAD.grabLineRealSeconds);
+        if (t.weapon && t.weapon !== p.hand) {
+          sub('He lets the ' + t.weapon + ' fall.', '', 'over', LAD.grabLineRealSeconds);
+          layDown({ hand: t.weapon, x: t.x, z: t.z });
+        }
         p.wHits = 0;
         takenUp(p);
         t.weapon = p.hand;
@@ -1455,7 +1493,31 @@ export function step(dt) {
       f.t = LAD.swingStartsApartRealSecondsAtLeast; // he waits for a man on the ground to get up
       continue;
     }
+    if (f.st === 'stoop') {
+      // CS-08: he has stooped for a thing on the ground, open while he does; it is his if nobody has had it first
+      if (f.t > 0) continue;
+      const q = PROPS.find((p) => p.t === DROPPED && p.hand && p.x === f.thing.x && p.z === f.thing.z);
+      if (q) {
+        takenUp(q);
+        P.weapon = q.hand;
+        tl('grab_end', { actor: who(P), weapon: q.hand });
+      }
+      f.thing = null;
+      f.st = 'guard';
+      f.t = rnd(LAD.foeGuardAfterStaggerRealSecondsAtLeast, LAD.foeGuardAfterStaggerRealSecondsAtMost);
+      P.fight.mode = 'guard';
+      continue;
+    }
     if (f.st === 'guard' && f.t <= 0) {
+      const q = !P.weapon && handFor(P) && F.dropped.find((p) => p.hand && p.space === P.space && hyp(p.x, p.z, P.x, P.z) < LAD.grabReachMetres);
+      if (q) {
+        f.st = 'stoop';
+        f.t = LAD.grabRealSeconds;
+        f.thing = { x: q.x, z: q.z };
+        P.fight = { mode: 'mend' }; // bent down to it, his hands off his guard
+        tl('grab_start', { actor: who(P), weapon: q.hand });
+        continue;
+      }
       // attack tickets: at most two men swinging at once, their swings started a beat apart
       const swinging = live.filter((g) => g.st === 'windup' || g.st === 'strike').length;
       if (swinging >= LAD.attackersAtOnceAtMost || F.clock - F.lastFoeStart < LAD.swingStartsApartRealSecondsAtLeast) {
@@ -1525,7 +1587,7 @@ export function step(dt) {
             F.t = LAD.tomStaggerRealSeconds;
           }
         }
-        if (b.broke && b.part === 'armR') dropWeapon(t);
+        if (b.broke) armGone(t, b);
         t.noiseP = LAD.beingHitNoiseCarriesMetres;
         if (out || b.beaten || F.st === 'down') break;
       }
@@ -1659,7 +1721,7 @@ export function fightState() {
 // holds none): whatever fight ran on the world before is dropped, not ended, for ending it is an act on the world.
 export function restoreFight(saved) {
   pickUpDropped();
-  for (const d of (saved && saved.f && saved.f.dropped) || []) PROPS.push({ t: DROPPED, x: d.x, z: d.z, r: 0, hand: d.hand });
+  for (const d of (saved && saved.f && saved.f.dropped) || []) onGround(d);
   const people = new Map([...G.named, ...G.crowd].map((P) => [P.id, P])),
     got = saved ? unpackFight(saved, (id) => people.get(id), thingOf) : {},
     guardHeld = !!F.guardHeld;

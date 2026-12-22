@@ -222,9 +222,12 @@ export function bodyRule(num) {
     };
   }
   const armOut = (man, side, now) => outOfUse(man, 'arm' + side, now);
+  // CS-31, "no heavy blow or carrying with it until treated": the hand he can hold or carry a thing in: his right, his
+  // left while that arm is out of use, and neither with both gone
+  const handFor = (man, now) => (!armOut(man, 'R', now) ? 'R' : !armOut(man, 'L', now) ? 'L' : null);
   const legOut = (man, now) => outOfUse(man, 'legL', now) || outOfUse(man, 'legR', now);
   // the cue on a man who is down: at serious head harm he stops covering his head and goes still (CS-05)
   const goneStill = (man) => rank(level(man, 'head')) >= rank('serious');
 
-  return { strike, of, level, state, unsteady, shows, armOut, legOut, goneStill, capacity, downFor, PARTS };
+  return { strike, of, level, state, unsteady, shows, armOut, handFor, legOut, goneStill, capacity, downFor, PARTS };
 }

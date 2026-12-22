@@ -202,6 +202,8 @@ export async function loadPeople(lowTex) {
     sample(D.clips.Idle_Loop, 0, true, Q, P);
     fk(D, Q, P, BN.handR, wq, wp);
     D.handFix = wq.clone().invert();
+    fk(D, Q, P, BN.handL, wq, wp);
+    D.handFixL = wq.clone().invert(); // B4 (CS-31): the left, for a man whose right arm is out of use
   }
   const tex = await new THREE.TextureLoader().loadAsync(lowTex ? 'people_lo.jpg' : 'people.jpg');
   tex.flipY = false;
@@ -382,35 +384,8 @@ export function buildCharR(look, o = {}) {
   hold.add(hand);
   bones[BN.handR].add(hold);
   c.hand = hand;
-  const _c = new THREE.Color(),
-    Pm = (name, g, col) => {
-      const m = new THREE.Mesh(g, PP.propMat),
-        n = g.attributes.position.count,
-        ca = new Float32Array(n * 3);
-      _c.set(col);
-      for (let i = 0; i < n; i++) {
-        ca[i * 3] = _c.r;
-        ca[i * 3 + 1] = _c.g;
-        ca[i * 3 + 2] = _c.b;
-      }
-      g.setAttribute('color', new THREE.BufferAttribute(ca, 3));
-      m.visible = false;
-      m.scale.setScalar(1 / scale);
-      hand.add(m);
-      c.props[name] = m;
-      return m;
-    };
-  if (o.props) {
-    Pm('suitcase', boxG(0.14, 0.42, 0.62, 0, -0.26, 0), '#5a4028');
-    Pm('bag', boxG(0.24, 0.26, 0.56, 0, -0.2, 0), '#1d2a22');
-    Pm('cosh', boxG(0.045, 0.045, 0.36, 0, -0.02, 0.16), '#141414');
-    Pm('flick knife', boxG(0.018, 0.03, 0.2, 0, -0.01, 0.1), '#c8c8c8');
-    Pm('brick', boxG(0.1, 0.07, 0.21, 0, -0.02, 0.05), '#6e3327');
-    Pm('chair', boxG(0.36, 0.5, 0.36, 0, -0.2, 0.2), '#7a2a22');
-    Pm('wheel brace', boxG(0.03, 0.03, 0.42, 0, -0.02, 0.18), '#777');
-    Pm('cargo hook', boxG(0.03, 0.06, 0.3, 0, -0.02, 0.14), '#3a3530');
-    Pm('dustbin lid', boxG(0.5, 0.5, 0.04, 0, 0, 0.1), '#6f7478');
-  }
+  c.hold = hold;
+  if (o.props) addThings(c);
   if (o.cig !== false) {
     const cg = new THREE.Mesh(
       new THREE.BoxGeometry(0.012, 0.012, 0.07),
@@ -422,6 +397,48 @@ export function buildCharR(look, o = {}) {
     c.props.cig = cg;
   }
   return c;
+}
+// The things a hand holds: each a box, its size, where it sits in the hand, its colour
+const THINGS = {
+  suitcase: [0.14, 0.42, 0.62, 0, -0.26, 0, '#5a4028'],
+  bag: [0.24, 0.26, 0.56, 0, -0.2, 0, '#1d2a22'],
+  cosh: [0.045, 0.045, 0.36, 0, -0.02, 0.16, '#141414'],
+  'flick knife': [0.018, 0.03, 0.2, 0, -0.01, 0.1, '#c8c8c8'],
+  brick: [0.1, 0.07, 0.21, 0, -0.02, 0.05, '#6e3327'],
+  chair: [0.36, 0.5, 0.36, 0, -0.2, 0.2, '#7a2a22'],
+  'wheel brace': [0.03, 0.03, 0.42, 0, -0.02, 0.18, '#777'],
+  'cargo hook': [0.03, 0.06, 0.3, 0, -0.02, 0.14, '#3a3530'],
+  'dustbin lid': [0.5, 0.5, 0.04, 0, 0, 0.1, '#6f7478'],
+};
+const A_BOX = [0.55, 0.42, 0.55, 0, 0, 0, '#8a6a3a']; // the yard's box (sync.js yardBox), or any other
+function painted(g, col) {
+  const c = new THREE.Color(col),
+    n = g.attributes.position.count,
+    ca = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) ca.set([c.r, c.g, c.b], i * 3);
+  g.setAttribute('color', new THREE.BufferAttribute(ca, 3));
+  return g;
+}
+function addThings(c) {
+  for (const [name, [w, h, d, x, y, z, col]] of Object.entries(THINGS)) {
+    const m = new THREE.Mesh(painted(boxG(w, h, d, x, y, z), col), PP.propMat);
+    m.visible = false;
+    m.scale.setScalar(1 / c.scale);
+    c.hand.add(m);
+    c.props[name] = m;
+  }
+}
+// B4 (CS-08, "a real object on the ground"): a thing out of anybody's hand, lying on its flattest side
+export function lyingThing(name) {
+  const [w, h, d, , , , col] = THINGS[name] || A_BOX,
+    g = boxG(w, h, d, 0, 0, 0),
+    flat = Math.min(w, h, d);
+  if (flat === w) g.rotateZ(Math.PI / 2);
+  else if (flat === d) g.rotateX(Math.PI / 2);
+  g.translate(0, flat / 2, 0);
+  const m = new THREE.Mesh(painted(g, col), PP.propMat || new THREE.MeshLambertMaterial({ vertexColors: true }));
+  m.castShadow = m.receiveShadow = true;
+  return m;
 }
 function geometry(g, pal, src) {
   // tailor mesh -> buffers; src picks a subset of vertices (far figures)
@@ -561,7 +578,15 @@ function realise(c) {
 export function realiseChar(c) {
   if (c.rigged && !c.near) realise(c);
 }
-export function holdPropR(c, name) {
+// side: the hand it is in, the right but for a man whose right arm is out of use (CS-31). Anybody may take a thing up
+// (CS-08), so one dressed without them is given them the first time.
+export function holdPropR(c, name, side = 'R') {
+  if (name && THINGS[name] && !c.props[name]) addThings(c);
+  const at = c.bones[side === 'L' ? BN.handL : BN.handR];
+  if (c.hold.parent !== at) {
+    at.add(c.hold);
+    c.hand.quaternion.copy(side === 'L' ? PP[c.sex].handFixL : PP[c.sex].handFix);
+  }
   for (const k in c.props) c.props[k].visible = k === name;
 }
 
@@ -715,7 +740,7 @@ export function poseCharR(c, a, dt) {
       twist(Q, BN.larmR, 'x', -1.25 * g);
       twist(Q, BN.larmR, 'y', 0.95 * g);
     }
-    if (a.carry && !act) twist(Q, BN.larmR, 'x', -0.3);
+    if (a.carry && !act) twist(Q, a.carry === 'L' ? BN.larmL : BN.larmR, 'x', -0.3);
     if (mode === 'smoke') {
       const k = sstep(0.55, 0.75, Math.sin(c.t * 0.55 + c.seed * 6));
       twist(Q, BN.uarmR, 'x', -0.55 * k);

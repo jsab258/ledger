@@ -983,6 +983,35 @@
      "faces": "frank"
     },
     "src": "builder's first value (B-266): CS-08's shove into a surface and pin, CS-07's force, 1.3.3's walls, which the open ground cannot show"
+   },
+   {
+    "id": "LAB-FIGHT-BETWEEN",
+    "file": "between",
+    "name": "A wall between",
+    "purpose": "He stands on the other side of a yard wall, in reach but for the bricks. No blow or hand goes through it.",
+    "start": {
+     "x": 139.0,
+     "y": 13.0,
+     "ang": 0.0,
+     "src": "builder's first value (B-267): the brick wall between Mickey's yard and Laverack's (data/map.json, y 13.5, 2.0 m high as render/maptown.js draws it); Frank on Mickey's side facing north, half a metre off its middle"
+    },
+    "man": {
+     "ahead_m": 1.0,
+     "faces": "frank"
+    },
+    "src": "builder's first value (B-267): 1.3.3 \"nobody is hit through a wall\", played"
+   },
+   {
+    "id": "LAB-FIGHT-ARMED",
+    "file": "armed",
+    "name": "With a wheel brace",
+    "purpose": "He has a wheel brace in his hand. Take his weapon arm as he reels, and it is on the ground for whoever is first.",
+    "man": {
+     "ahead_m": 1.25,
+     "faces": "frank",
+     "weapon": "wheel brace"
+    },
+    "src": "builder's first value (B-267): CS-08 \"take the weapon arm ... drops where anyone may take it\", CS-31's arm, which the unarmed scenes cannot show; a night driver's own tool"
    }
   ]
  }

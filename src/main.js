@@ -1042,6 +1042,7 @@ function padStep() {
         padWas.l2 = l2;
         if (press[BTN('key.grab')]) doAct('grab what is to hand');
       }
+      if (press[BTN('key.use')]) doAct('use'); // CS-08: talk to the man pinned to a wall
       if (press[BTN('key.recentre')]) doAct('re-centre the camera');
       continue;
     }
@@ -1349,6 +1350,7 @@ function startFightScene(id) {
     P.dead = false;
     P.hurt = 0;
     P.body = null; // nor any harm in any part of him (src/body.js)
+    P.weapon = m.weapon || null; // CS-08: what the scene puts in his hand, or nothing
     P.moving = false;
     P.route = null;
     P.goalKey = '';

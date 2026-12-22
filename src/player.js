@@ -8,7 +8,7 @@ import { nightF } from './seeing.js';
 
 import { BARKS } from './cast.js';
 import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show, promptText } from './ui.js';
-import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, carried as fightCarried, takeHold, behindMan, cannotRun, facedMan, fightNum } from './fight.js';
+import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, takeUp, canHold, takeHold, behindMan, pinnedMan, walledOff, cannotRun, facedMan, fightNum } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
 import { takeCarPrompts, yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
@@ -404,7 +404,7 @@ export function doAct(act) {
     if (takeHold(heldWay())) return;
     // B-086: no fronting up in a map room (the act has no staging there; the talk is its act).
     const P = target();
-    if (P && !G.tom.inCar && !roomExists(G.tom.space) && (!G.lab || G.lab.fight)) frontUp(P); // B4: the Fight ring fronts up as the street does
+    if (P && !G.tom.inCar && !roomExists(G.tom.space) && (!G.lab || G.lab.fight) && !walledOff(P)) frontUp(P); // B4: the Fight ring fronts up as the street does
     return;
   }
   if (act === 'coat on or off') return coat();
@@ -660,29 +660,27 @@ export function buildPrompts() {
     gameCarPrompts(out);
     return out;
   }
+  // CS-08, verb:grab: a man pinned to a wall can be talked to, and that is all a fight offers on this key
+  const pinned = pinnedMan();
+  if (pinned) out.push(talkPrompt(pinned));
   if (F.on || F.st === 'down' || F.st === 'rise') return out; // nor is anything offered to a man on the ground
   if (F.hold) {
     // his hands are full (CS-13): the key alone lets go, with a direction it chokes
     out.push({ k: 'Q', t: promptText(F.hold.choke ? 'prompt_tpl.held_choking' : 'prompt_tpl.held') });
     return out;
   }
-  for (const h of hotspots()) out.push(h);
+  for (const h of hotspots()) if (!h.takes || canHold()) out.push(h); // CS-31: nothing is taken up with both arms gone
   // people
   const P = target();
   if (P && hyp(P.x, P.z, t.x, t.z) < TOMS.talksWithinMetres) {
-    if (!out.some((o) => o.k === 'E'))
-      out.push({
-        k: 'E',
-        t: (P.anon ? 'Speak to ' : 'Talk to ') + tomName(P).replace(/^A /, 'a ').replace(/^The /, 'the '),
-        run: () => talkTo(P),
-        person: true,
-      });
+    if (!out.some((o) => o.k === 'E')) out.push(talkPrompt(P));
     // B-086: the front-up act is staged in the prototype's rooms (the opponent's place in the fight, the
     // camera, the room's props); a map room draws its people from mapstand (B-083) and has no fight staging,
     // so the Q prompt is not offered there. The talk is the map room's act (6.7).
     // B3b: not in a lab, where the fight is not stepped and the walking lab's Reset is on the front-up's button
     // B4 (CS-13, 1.3.2; B-260): behind a man who has not seen him the same key takes hold of him, and says so
-    if (!P.keeper && !roomExists(t.space) && (!G.lab || G.lab.fight)) out.push({ k: 'Q', t: behindMan() ? promptText('prompt_tpl.hold') : 'Front up' });
+    // 1.3.3: nobody is fronted up to through a wall
+    if (!P.keeper && !roomExists(t.space) && (!G.lab || G.lab.fight) && !walledOff(P)) out.push({ k: 'Q', t: behindMan() ? promptText('prompt_tpl.hold') : 'Front up' });
     // B3b: street manners (a nod, a word, a hard look) are offered in the pick beside a person (game/foot.js)
     if (!G.lab) out.push({ k: 'T', t: 'Street manners', run: () => gameKey('Manners') });
   }
@@ -703,17 +701,17 @@ export function buildPrompts() {
     }
     if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
     // B3 (1.2.10; GV-01): the driving yard's parked cars and the cab's boot come first on the use key (takecar.js, boot.js)
-    const yp = [...takeCarPrompts(), ...bootPrompts()];
+    const yp = [...takeCarPrompts(), ...bootPrompts()].filter((h) => !h.takes || canHold());
     if (yp.length) out.unshift(...yp);
     for (const p of PROPS)
-      if (p.hand && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && t.weapon !== p.hand) {
+      if (canHold() && (!p.space || p.space === t.space) && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && (p.carry ? !t.carry : p.hand && t.weapon !== p.hand)) {
+        // CS-31: and a thing he carried and let fall is taken up again
         out.push({
           k: 'G',
-          t: 'Pick up a ' + p.hand,
+          t: p.carry ? 'Pick up the ' + (CARRY_WORDS[p.carry] || p.carry) : 'Pick up a ' + p.hand,
           run: () => {
-            t.weapon = p.hand;
-            fightCarried(p); // round 4: so it can break, and a broken one stays broken
-            sub('A ' + p.hand + ', to hand if it comes to that.', '', 'over', N_SUB_ARG_3_3);
+            takeUp(p); // round 4: so it can break, and a broken one stays broken
+            if (p.hand) sub('A ' + p.hand + ', to hand if it comes to that.', '', 'over', N_SUB_ARG_3_3);
           },
         });
         break;
@@ -875,6 +873,13 @@ function pickRefresh(list) {
   pickS.cur = i >= 0 ? i : Math.min(pickS.cur, now.length - 1);
   drawPick();
 }
+const CARRY_WORDS = { bag: 'holdall' }; // what he calls a thing he carries, where it is not its own name
+const talkPrompt = (P) => ({
+  k: 'E',
+  t: (P.anon ? 'Speak to ' : 'Talk to ') + tomName(P).replace(/^A /, 'a ').replace(/^The /, 'the '),
+  run: () => talkTo(P),
+  person: true,
+});
 // What the E prompt does beside a person: the written scene that is waiting with them, or else a talk.
 export function talkTo(P) {
   if (P.anon) {
@@ -886,14 +891,15 @@ export function talkTo(P) {
     P.mind.look = STORY.looksAfterBarkingRealSeconds;
     return;
   }
-  if (P.fight || P.down) return;
+  const pinned = P === pinnedMan(); // CS-08: in a fight only the man pinned to a wall can be talked to
+  if ((P.fight && !pinned) || P.down) return;
   P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
   unlock();
   const b = beatFor(P);
   // A5: the written story scenes are staged in the prototype's rooms (dialogue boxes, its camera, its props);
   // in a room of the map's town the use key opens the free talk. The tour and the other first-hour scenes wait
   // for the step that stages them in the map's frame (open item in build/HANDOFF.json).
-  if (b && !roomExists(G.tom.space)) b();
+  if (b && !pinned && !roomExists(G.tom.space)) b();
   else startTalk(P);
 }
 // the test hook's press of an old prompt letter (hook.js press): the prompt of that letter, if one is on offer
