@@ -15,8 +15,8 @@ import { meet } from './ledger.js';
 import { blocked, PROPS } from './map.js';
 import { blocked as mapBlocked, blockedInRoom, roomExists } from './game/mapwalk.js';
 import { bodyRule, isEdge } from './body.js';
-import { drawnWallDepth } from './qr/world.js';
-import { sub, bubble, show, $, tomName } from './ui.js';
+import { drawnWallDepth, drawnThingDepth } from './qr/world.js';
+import { sub, bubble, show, $, tomName, promptText } from './ui.js';
 import { S } from './render/sync.js';
 import { RULES } from './rules.js';
 import { num as tuneNum } from './game/data.js';
@@ -96,7 +96,7 @@ function sideStruck(P, by, fist) {
 const solidAt = (x, z, rad) => {
   const at = G.tom.space,
     r = rad ?? LAD.foeBodyRadiusMetres;
-  return at === 'street' ? mapBlocked(x, z, r) || drawnWallDepth(x, z, r) > 0 : roomExists(at) ? blockedInRoom(at, x, z, r) : blocked(x, z, rad);
+  return at === 'street' ? mapBlocked(x, z, r, !!(G.lab && G.lab.fight)) || drawnWallDepth(x, z, r) > 0 || drawnThingDepth(x, z, r) > 0 : roomExists(at) ? blockedInRoom(at, x, z, r) : blocked(x, z, rad);
 };
 // 1.3.3: nobody is hit, or taken hold of, through a wall: the line between the two men is read along its length
 function wallBetween(a, b, solid = solidAt) {
@@ -593,6 +593,23 @@ export function setOn(list) {
 export function input(kind, dir) {
   const t = G.tom;
   if (t.inCar || (G.lab && !G.lab.fight)) return; // the other labs do not step the fight: a blow begun there would never end
+  // B4f (Finish 6; CS-01: a blow at any time): fronting up, the heavy's button strikes first, with no more rungs; a man
+  // he would lay no hand on, or one behind a wall, is refused as the ladder's own rungs refuse him (climb)
+  if (F.on && F.rung < LAD.strikeRung && (kind === 'heavy' || kind === 'kick')) {
+    if (F.hold) letGo();
+    if (soft(F.T) || walledOff(F.T)) {
+      const was = F.rung;
+      F.rung = LAD.threatRung;
+      climb();
+      if (F.rung === LAD.threatRung) F.rung = was; // refused: he stands on the rung he was on
+      return;
+    }
+    F.rung = LAD.strikeRung;
+    G.stats.fights++;
+    F.T.ang = Math.atan2(t.x - F.T.x, t.z - F.T.z);
+    startFight(F.T, true);
+    ladderUI();
+  }
   if (kind === 'light' || kind === 'heavy' || kind === 'kick') {
     // CS-31: with that arm out of use there is no heavy blow, and with both there is no blow of the hands at all
     const lame = { L: BODY.armOut(t, 'L', G.t), R: BODY.armOut(t, 'R', G.t) },
@@ -929,6 +946,31 @@ function guardStep() {
     F.st = 'block';
     tl('guard_up', { actor: 'player' });
   } else if (!F.guardHeld && F.st === 'block') F.st = 'idle';
+}
+// B4f (Finish 6): fronting up, his hands and feet are his own as they are in blows: the guard held shows, a slip is
+// stepped through to its end, and with the guard let go he stands as his rung has him
+const RUNG_STANCE = ['stand', 'stare', 'square', 'point', 'square'];
+function frontBody(dt) {
+  F.cool -= dt;
+  if (F.st === 'dodge' && (F.t -= dt) <= 0) {
+    tl('dodge_end', { actor: 'player' });
+    tl('invuln_end', { actor: 'player' });
+    F.st = 'idle';
+  }
+  guardStep();
+  if (F.hold || F.animT > 0) return;
+  if (F.st === 'block') S.tomAnim.mode = 'block';
+  else if (S.tomAnim.mode === 'block') S.tomAnim.mode = RUNG_STANCE[F.rung];
+}
+// B4f (Finish 6): what a fight's controls do now, each on the control the verb book gives it, for the prompts on screen
+export function fightPrompts() {
+  const p = (row, id) => ({ k: '', row, t: promptText('prompt_tpl.fight_' + id) });
+  if (F.hold) return [p('key.grab', 'let_go'), p('key.fight_heavy', 'knee')];
+  if (F.rung < LAD.strikeRung)
+    return [p('key.strike', 'rung_' + Math.max(2, F.rung + 1)), p('key.fight_heavy', 'first'), p('key.fight_guard', 'guard'), p('key.fight_slip', 'slip'), p('key.grab', 'collar'), p('key.fight_back_off', 'away')];
+  const out = [p('key.strike', 'strike'), p('key.fight_heavy', 'heavy'), p('key.fight_guard', 'guard'), p('key.fight_slip', 'slip'), p('key.grab', 'grab'), p('key.fight_back_off', 'break_off')];
+  if (G.tom.weapon && !G.tom.armed) out.push(p('key.weapon_draw', 'draw'));
+  return out;
 }
 // The man a blow of Frank's reaches (1.3.3): in reach, in front of him and with no wall between. One standing comes
 // before one on the ground; a man who is down is struck only when nobody standing is there to be (RT2-11).
@@ -1362,6 +1404,7 @@ export function step(dt) {
       F.animT -= dt;
       if (F.animT <= 0 && !F.hold) S.tomAnim.mode = 'square';
     }
+    frontBody(dt);
     if (dT > LAD.ladderEndsBeyondMetres || T.gone) end();
     return;
   }

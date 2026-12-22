@@ -666,6 +666,7 @@ function onSetting(k) {
   if (k === 'bright') document.getElementById('c').style.filter = 'brightness(' + (G.settings.bright || 1) + ')';
   if (k === 'quality') setQuality(G.settings.quality);
   if (k === 'touch') show('touch', G.settings.touch && G.story.phase === 'play');
+  if (k === 'prompts' && ui.hooks.redrawPrompts) ui.hooks.redrawPrompts();
   // AX-02 (B-087): the subtitle options are marks on the page's root; the stylesheet answers them.
   if (k === 'subSize' || k === 'subBox' || k === 'subSpeaker' || k === 'chatterSubs') applySubtitleOptions();
   // AX-04: a volume or a sound switch is set on its own bus at once (src/audio.js)
@@ -867,7 +868,7 @@ function padStep() {
       if (any && sig !== padWas.sig) setDevice(padKind(gp.id), gp.id || '');
       padWas.sig = sig;
       // held things: R1 guards in a fight, D-pad down passes the time on foot
-      const fightOn = F.on && F.rung >= RULES.ladder.strikeRung;
+      const fightOn = F.on; // B4f (Finish 6): the guard is his while he fronts up as it is in blows
       const asTap = !!G.settings.holdAsTap; // Settings: Holds as taps (AX-05), off to begin with
       const guard = heldAct('key.fight_guard', held(BTN('key.fight_guard')), asTap, fightOn);
       // B4f (Finish 1, his word of 21 Dec: "sprint on the pad lasts only while L3 is held"): L3 held runs, as Shift held
@@ -1043,6 +1044,7 @@ function padStep() {
       if (c === 'fronting') {
         if (press[sq]) doAct('step it up');
         if (press[BTN('key.grab')]) doAct('grab him');
+        if (padWas.r2Hit) doAct('heavy blow'); // B4f: he strikes first
         padWas.sq = null;
       } else {
         strikes();
@@ -2208,7 +2210,7 @@ function logic(dt) {
         stepDriveRun(lab, { tom: G.tom, car: drivenCar(), hb: !!keys.Space || !!pad.hb, hit: (G.tom.inCar && (QR.CAB.hits.length > 0 || QR.CAB.held)) || !!(G.x && G.x.cars && G.x.cars.wrecked) }, dt); // the car he drives (1.2.10: a parked car he took, else the cab)
         stepChase(dt);
         stepTakeCar(!!keys.KeyE); // 1.2.10: the parked car's timed entry and held-E force
-        stepBoot(); // GV-01: the boot's timed opening and shutting
+        stepBoot(dt); // GV-01: the boot's timed opening and shutting; B4f: the box in his hands
       } else labStep(lab, G.tom, cam, dt, G.weather.wet);
       if (lab.fight) {
         fightStep(dt); // B4: the Fight ring steps the town's own fight

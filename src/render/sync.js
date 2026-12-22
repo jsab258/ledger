@@ -15,6 +15,8 @@ import { hyp, clamp, angDiff } from '../util.js';
 import { nightF } from '../seeing.js';
 import { CAB } from '../qr/cab.js';
 import { drawnGroundAt, feetPlane, feetPlaneAt } from '../qr/world.js';
+import { LAB } from '../labs.js';
+import { boxHeld } from '../boot.js';
 
 // PC2 (17 Dec): on the street he stands on the ground as it is drawn, as the cars do (a yard on the hill is drawn
 // at the hill's height and the Driving yard's land rises over a metre, where the roads' own level read 0 and left
@@ -292,6 +294,23 @@ function inHand(c, P, thing) {
   holdProp(c, thing || null, side);
   c.held = now;
 }
+// B4f (Finish 2): what he carries in one hand rides on the seat beside him while he is at the wheel, never unseen. (at: a
+// place in the car's own frame, metres ahead of its middle, to its right and up, given as the scene's x, y, z)
+const SEAT_UP = 0.5;
+function seatThing(t, at) {
+  const what = at && t.carry && t.carry !== 'envelope' ? t.carry : null; // the envelope is under his coat, in no hand
+  for (const k in S.seatThings || {}) S.seatThings[k].visible = k === what;
+  if (!what) return;
+  const all = S.seatThings || (S.seatThings = {});
+  if (!all[what]) {
+    all[what] = lyingThing(what);
+    all[what].name = 'the ' + what + ' on the seat';
+    S.scene.add(all[what]);
+  }
+  all[what].visible = true;
+  all[what].position.set(at[0], at[1], at[2]);
+  all[what].rotation.y = at[3];
+}
 // B4 (CS-08 "a disarmed weapon is a real object on the ground"; law 2): what was knocked or let fall out of a hand lies
 // where it fell, in Frank's own frame, until somebody takes it up
 const LYING = new Map(); // a dropped thing's record (src/fight.js F.dropped) and its mesh
@@ -320,6 +339,30 @@ function dropped(t, blobs) {
   }
 }
 const SEAT = { sit: 0.0, drive: -0.08 };
+// B4f (Finish 2; law 2: a thing is in one place, and seen there): what fills both his hands is drawn between them, before
+// his chest, from the moment it leaves the ground or the boot until it stands there again. How far on the lift is comes
+// from the logic (boot.js boxHeld); the rig brings his hands to it (rig.js holdBox).
+const BOX = LAB.drive_yard.boot.box,
+  ease = (k) => k * k * (3 - 2 * k),
+  BOX_MAT = () => S.boxMat || (S.boxMat = new THREE.MeshLambertMaterial({ color: '#8a6a3a' })),
+  boxMesh = () => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(2 * BOX.half_m, BOX.high_m, 2 * BOX.half_m), BOX_MAT());
+    m.castShadow = m.receiveShadow = true;
+    m.name = 'the box';
+    return m;
+  };
+function heldBox(tc, on) {
+  if (!on) {
+    if (S.heldBox) S.heldBox.visible = false;
+    return null;
+  }
+  const m = S.heldBox || (S.heldBox = boxMesh()), h = boxHeld(), k = ease(h.k), from = h.at === 'boot' ? [BOX.boot_up_m, BOX.boot_ahead_m] : [BOX.high_m / 2, BOX.before_him_m];
+  if (m.parent !== tc.mesh) tc.mesh.add(m);
+  m.visible = true;
+  m.position.set(0, from[0] + (BOX.held_up_m - from[0]) * k, from[1] + (BOX.held_ahead_m - from[1]) * k);
+  m.rotation.y = -h.turn * (1 - k); // off the ground as it lay, and squared to him as it comes up
+  return { k, x: BOX.half_m, y: m.position.y, z: m.position.z, low: h.at === 'boot' ? 0.35 : 1 };
+}
 export function syncActors(dt, camera) {
   const t = G.tom,
     blobs = [],
@@ -460,13 +503,16 @@ export function syncActors(dt, camera) {
         -(b.o[2] + b.f[2] * fw + b.r[2] * rt + b.u[2] * SEAT.drive) - OLD.z,
       );
       tc.mesh.rotation.y = Math.PI - c.ang;
+      seatThing(t, [b.o[0] + b.f[0] * fw - b.r[0] * rt + b.u[0] * SEAT_UP, b.o[1] + b.f[1] * fw - b.r[1] * rt + b.u[1] * SEAT_UP, -(b.o[2] + b.f[2] * fw - b.r[2] * rt + b.u[2] * SEAT_UP) - OLD.z, Math.PI - c.ang]);
     } else {
       // the prototype's frame, drawn as it stands (cars.js): forward is (sin, cos) in x and z, the car's right
       // (-cos, sin), where cars.js seats its drivers
       const [fw, rt] = driverSeat();
       tc.mesh.position.set(c.x + fw * s - rt * co, SEAT.drive, c.z + fw * co + rt * s);
       tc.mesh.rotation.y = c.ang;
+      seatThing(t, [c.x + fw * s + rt * co, SEAT_UP, c.z + fw * co - rt * s, c.ang]);
     }
+    heldBox(tc, false);
     tc.lodFar = false;
     poseChar(tc, { mode: 'drive', v: 0, ang: c.ang }, dt);
     if (tc.held) {
@@ -485,6 +531,7 @@ export function syncActors(dt, camera) {
     F.x = t.x; F.z = t.z; F.y = y;
     tc.mesh.position.set(t.x, y, onMap ? -t.z - OLD.z : t.z);
     tc.mesh.rotation.y = onMap ? Math.PI - t.ang : t.ang;
+    seatThing(t, null);
     const a = S.tomAnim;
     a.v = t.v;
     a.run = t.run && t.v > 2.4;
@@ -492,7 +539,9 @@ export function syncActors(dt, camera) {
     a.hurt = t.hurt;
     a.body = t.body ? bodyShows(t) : null;
     a.limp = a.body && (a.body.legL || a.body.legR) ? 1 : t.hurt > 0.4 ? clamp((t.hurt - 0.3) * 1.4, 0, 1) : 0;
-    const held = t.carry || (t.armed ? t.weapon : null);
+    const both = t.carry === BOX.kind,
+      held = both ? null : t.carry || (t.armed ? t.weapon : null);
+    a.box = heldBox(tc, both);
     a.carry = held ? (t.body && handFor(t)) || 'R' : false;
     a.puff = t.puff || 0;
     if (t.sit) a.mode = 'sit';
@@ -507,6 +556,7 @@ export function syncActors(dt, camera) {
   setCarEnv(1 - n);
   LOD.far = G.settings.quality === 'low' ? 11 : G.settings.quality === 'medium' ? 20 : 28;
   const labDrive = !!(G.lab && G.lab.drill && G.lab.drill.lab === 'LAB-DRIVE');
+  if (mapTown.boundsFence) mapTown.boundsFence.visible = !!(G.lab && (G.lab.drive || G.lab.fight)) && !room;
   S.cab.g.position.set(c.x, 0, c.z);
   S.cab.g.rotation.y = c.ang;
   S.cab.g.visible = (t.space === 'street' || t.inCar) && !labDrive;
@@ -566,14 +616,14 @@ export function syncActors(dt, camera) {
     const yb = G.lab.yardBox;
     if (yb) {
       if (!S.yardBox) {
-        S.yardBox = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.42, 0.55), new THREE.MeshLambertMaterial({ color: '#8a6a3a' }));
+        S.yardBox = boxMesh();
         if (mapTown.root) { mapTown.root.add(S.yardBox); S.yardBox.userData.yardUnder = 'root'; }
         else if (S.scene) { S.scene.add(S.yardBox); S.yardBox.userData.yardUnder = 'scene'; }
       }
       const bs = G.car.boot || { contents: [] };
       S.yardBox.visible = !room && !bs.contents.some((i) => i.id === yb.id) && G.tom.carry !== yb.kind;
-      if (S.yardBox.userData.yardUnder === 'root') S.yardBox.position.set(yb.x, 0.21, -yb.y);
-      else S.yardBox.position.set(yb.x, 0.21, -yb.y - OLD.z);
+      S.yardBox.position.set(yb.x, streetFootY(yb.x, yb.y) + BOX.high_m / 2, -yb.y - (S.yardBox.userData.yardUnder === 'root' ? 0 : OLD.z));
+      S.yardBox.rotation.y = Math.PI - (yb.ang || 0); // a bearing, as a figure's heading is drawn
     }
   }
   const kev = G.people.kevin,

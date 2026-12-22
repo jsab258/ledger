@@ -312,6 +312,57 @@ function twist(Q, bone, axis, ang) {
   Q[bone * 4 + 3] = _a.w;
 }
 
+// ---------- a thing held in both hands (B4f Finish 2) ----------
+// The arms reach by their own two bones to where the hands must be, the elbows out and down, and the hands lie flat to
+// the thing's sides, fingers forward. All in the figure's own space (its left +x, up y, ahead z).
+const _S = new V3(), _E = new V3(), _H = new V3(), _T = new V3(), _D = new V3(), _N = new V3(), _w = new Q4(), _u = new Q4(), _k = new Q4();
+function turnBy(Q, bone, R) {
+  // the turn R of the figure's own space, put on one bone
+  worldQ(Q, bone, _a);
+  _k.copy(_a).invert().multiply(R).multiply(_a);
+  _a.set(Q[bone * 4], Q[bone * 4 + 1], Q[bone * 4 + 2], Q[bone * 4 + 3]).multiply(_k).normalize();
+  _a.toArray(Q, bone * 4);
+}
+function reachFor(D, Q, P, side, x, y, z) {
+  const up = BN['uarm' + side], lo = BN['larm' + side], hand = BN['hand' + side], s = side === 'L' ? 1 : -1;
+  fk(D, Q, P, up, _w, _S);
+  fk(D, Q, P, lo, _w, _E);
+  fk(D, Q, P, hand, _w, _H);
+  const a = _S.distanceTo(_E), b = _E.distanceTo(_H);
+  _T.set(x, y, z).sub(_S);
+  const d = clamp(_T.length(), Math.abs(a - b) + 0.01, a + b - 0.005);
+  _T.normalize();
+  // the elbow: out to his side, down and back
+  _N.set(s * 0.75, -0.55, -0.45);
+  _N.addScaledVector(_T, -_N.dot(_T)).normalize();
+  const c = clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1);
+  _D.copy(_T).multiplyScalar(c).addScaledVector(_N, Math.sqrt(1 - c * c)); // which way the upper arm now points
+  turnBy(Q, up, _u.setFromUnitVectors(_E.sub(_S).normalize(), _D));
+  fk(D, Q, P, lo, _w, _E);
+  fk(D, Q, P, hand, _w, _H);
+  _D.copy(_S).addScaledVector(_T, d).sub(_E).normalize();
+  turnBy(Q, lo, _u.setFromUnitVectors(_H.sub(_E).normalize(), _D));
+  // the hand: as it hangs at rest (fingers down, palm to his thigh), swung up so the fingers point ahead along the side
+  worldQ(Q, lo, _w);
+  _u.setFromAxisAngle(AX.x, -1.35).multiply(_k.copy(side === 'L' ? D.handFixL : D.handFix).invert());
+  _w.invert().multiply(_u).normalize().toArray(Q, hand * 4);
+}
+// box: { k: 1 held before him to 0 where it is lifted from, x: half its width, y, z: its middle now, in metres }
+function holdBox(c, D, Q, P, box) {
+  const down = 1 - box.k, wide = c.arm.scale.x, tall = c.arm.scale.y;
+  if (down > 0.01) {
+    // he bends to it: the knees and the back
+    sample(D.clips.Crouch_Idle_Loop, 0, true, Q2, P2);
+    mix(Q, Q2, down * 0.9, ALL);
+    for (let i = 0; i < 3; i++) P[i] += (P2[i] - P[i]) * down * 0.9;
+    twist(Q, BN.sp1, 'x', box.low * 0.55 * down);
+    twist(Q, BN.sp3, 'x', box.low * 0.3 * down);
+    twist(Q, BN.head, 'x', -0.3 * down);
+  }
+  twist(Q, BN.sp1, 'x', -0.09 * box.k); // leaning back a little under the weight
+  twist(Q, BN.head, 'x', 0.06 * box.k);
+  for (const s of ['L', 'R']) reachFor(D, Q, P, s, ((s === 'L' ? 1 : -1) * (box.x + 0.025)) / wide, (box.y - 0.04) / tall, (box.z - 0.12) / wide);
+}
 // ---------- building a figure ----------
 const GAIN = 0.68; // the skin texture averages this bright; the material's colour lifts everything back
 const HATS = { flatcap: 1, woolly: 1, headscarf: 1, rainhood: 1, helmet: 1 };
@@ -767,6 +818,7 @@ export function poseCharR(c, a, dt) {
       twist(Q, BN.thighR, 'x', lp * 0.12 * s);
     }
   }
+  if (a.box) holdBox(c, D, Q, P, a.box);
   for (let i = 0; i < NB; i++) c.bones[i].quaternion.set(Q[i * 4], Q[i * 4 + 1], Q[i * 4 + 2], Q[i * 4 + 3]);
   c.bones[1].position.set(P[0], P[1], P[2]);
   // B2 (B-196): at the wheel the shins and feet fold away below the knee, as the study's own driver is drawn

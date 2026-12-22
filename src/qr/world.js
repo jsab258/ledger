@@ -94,6 +94,48 @@ export function drawnWallDepth(x, y, rad) {
   }
   return deep;
 }
+// B4f (Finish 3): the squares of ground, THING_M a side, on which something is drawn standing (render/standing.js reads
+// them off the town's own meshes when it is built): crates, bins, boards, parked cars, a wall's end. Kept in tiles.
+export const THING_M = 0.1;
+const TILE = 64;
+let THINGS = new Map(); // tile key -> TILE by TILE squares, 1 where something stands
+export function clearDrawnThings() {
+  THINGS = new Map();
+}
+export function markDrawnThing(x, y) {
+  const i = Math.floor(x / THING_M), j = Math.floor(y / THING_M), a = Math.floor(i / TILE), b = Math.floor(j / TILE), k = a * KEY + b;
+  let t = THINGS.get(k);
+  if (!t) THINGS.set(k, (t = new Uint8Array(TILE * TILE)));
+  const at = (j - b * TILE) * TILE + (i - a * TILE);
+  if (t[at]) return false;
+  t[at] = 1;
+  return true;
+}
+export function isDrawnThing(x, y) {
+  const i = Math.floor(x / THING_M), j = Math.floor(y / THING_M), a = Math.floor(i / TILE), b = Math.floor(j / TILE), t = THINGS.get(a * KEY + b);
+  return !!t && t[(j - b * TILE) * TILE + (i - a * TILE)] === 1;
+}
+// how far a body of radius rad standing at (x, y) of the map reaches into what is drawn standing there: 0 when clear
+export function drawnThingDepth(x, y, rad) {
+  const i0 = Math.floor((x - rad) / THING_M), i1 = Math.floor((x + rad) / THING_M), j0 = Math.floor((y - rad) / THING_M), j1 = Math.floor((y + rad) / THING_M);
+  let best = rad * rad;
+  for (let b = Math.floor(j0 / TILE); b <= Math.floor(j1 / TILE); b++)
+    for (let a = Math.floor(i0 / TILE); a <= Math.floor(i1 / TILE); a++) {
+      const t = THINGS.get(a * KEY + b);
+      if (!t) continue;
+      for (let j = Math.max(j0, b * TILE); j <= Math.min(j1, b * TILE + TILE - 1); j++) {
+        const dy = Math.max(j * THING_M - y, 0, y - (j + 1) * THING_M);
+        for (let i = Math.max(i0, a * TILE); i <= Math.min(i1, a * TILE + TILE - 1); i++) {
+          if (!t[(j - b * TILE) * TILE + (i - a * TILE)]) continue;
+          const dx = Math.max(i * THING_M - x, 0, x - (i + 1) * THING_M), d2 = dx * dx + dy * dy;
+          if (d2 < best) best = d2;
+        }
+      }
+    }
+  return rad - Math.sqrt(best);
+}
+// is nothing drawn to stand on here (the town's drawing is up, and no ground of it lies under this place)?
+export const noGroundAt = (x, y) => !!CELLS && drawnGroundAt(x, y, Infinity) === null;
 // B2f (B-217): the plane through a car's four tyre feet (least squares; height y over x and z in the study's frame,
 // the map's in the yard): y = my + a (x - mx) + b (z - mz). Each foot is the tyre's centre, suspension and all, less
 // its radius, plus its squash. With `drawn`, a foot is also lifted onto the highest drawn face under the tyre's

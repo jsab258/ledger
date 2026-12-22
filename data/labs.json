@@ -20,7 +20,21 @@
   "wetness_surface_at": 0.55,
   "slow_below_mps": 1.2,
   "run_above_mps": 2.5,
-  "src": "sounds.json footsteps.wet_rule (smoothstep 0.55 to 0.90); the gait cuts sit between 1.1.1's slow walk 0.9, walk 1.6 and run 5.5; builder's first values"
+  "src": "sounds.json footsteps.wet_rule (smoothstep 0.55 to 0.90); the gait cuts sit between 1.1.1's slow walk 0.9, walk 1.6 and run 5.5; builder's first values",
+  "standing": {
+   "from_m": 0.33,
+   "to_m": 1.9,
+   "whole_to_m": 2.6,
+   "by_a_building_m": 0.3,
+   "src": "B4f Finish 3 (he cannot walk through anything drawn as solid that stands 0.35 m or taller): from_m a finger under that; to_m a man's height and a little (a sign or an awning over it is walked under); whole_to_m a kiosk's or an outhouse's roof, so its inside is no way in; by_a_building_m inside the walk's own body radius from a building's outline (src/rules.js tom.bodyRadiusMetres 0.32), where he already cannot stand; builder's first values"
+  },
+  "step_round": {
+   "at_most_m": 1.1,
+   "every_m": 0.1,
+   "clear_ahead_m": 0.4,
+   "below_share": 0.35,
+   "src": "B4f Finish 3: a small thing met square on is walked round by its nearer side, looked for this far to each hand, where a wall or a broad thing stops him as before; below_share the part of his step under which he counts as stopped; builder's first values"
+  }
  },
  "reset": {
   "key": "KeyR",
@@ -553,6 +567,22 @@
   "feel_rows": [
    "cam.cab_view_across_at_rest_degrees"
   ],
+  "bounds": {
+   "x0": -78.0,
+   "x1": 356.0,
+   "y0": -7.6,
+   "y1": 234.0,
+   "fence": {
+    "west": [[-78.0, -7.0], [-78.0, 234.0]],
+    "north": [[-78.0, 234.0], [229.5, 234.0]],
+    "east": [[356.0, -7.0], [356.0, 6.6]],
+    "height_m": 1.2,
+    "thick_m": 0.16,
+    "panel_m": 3.0,
+    "sunk_m": 0.5
+   },
+   "src": "B4f Finish 7 (he cannot walk or drive off the edge of the ground; the two players of 21 Dec 2026 drove off it at 42 mph): the ground the Driving yard may be left by, inside the drawn land (render/maptown.js: x -100 to 365, y to 242), with a concrete panel fence drawn where the land would end in nothing (the quay and the Old Basin are the other edges, drawn as they are); on foot and in the cab the same bounds, so a man can stand wherever the cab can take him; height a site fence a man cannot step over and a driver sees over; builder's first values"
+  },
   "yard": {
    "x0": -20.0,
    "y0": 26.0,
@@ -650,13 +680,31 @@
     "kind": "box",
     "x": 25.2,
     "y": 38.5,
-    "src": "builder's first values: one box (data/vehicles.json boot.item_kinds_allowed box; item_slots 1) standing on the yard's hardstanding behind the cab for GV-01's boot; placed clear of the cab and the boot prompt"
+    "src": "builder's first values: one box (data/vehicles.json boot.item_kinds_allowed box; item_slots 1) standing on the yard's hardstanding behind the cab for GV-01's boot; placed clear of the cab and the boot prompt",
+    "half_m": 0.275,
+    "high_m": 0.42,
+    "before_him_m": 0.62,
+    "near_enough_m": 0.02,
+    "walks_mps": 1.6,
+    "turns_radians_per_s": 9.0,
+    "gives_up_steps": 75,
+    "lift_steps": 28,
+    "held_up_m": 1.04,
+    "held_ahead_m": 0.45,
+    "boot_up_m": 0.75,
+    "boot_ahead_m": 0.85,
+    "carry_mps": 1.3,
+    "put_down_looks": [0.0, 0.6, -0.6, 1.2, -1.2, 2.2, -2.2, 3.1416],
+    "off_a_car_m": [2.55, 1.25],
+    "no_room": "There is no room to put it down here.",
+    "held_src": "B4f Finish 2 (his play of 21 Dec 2026: the box, once picked up, was carried unseen): the box as drawn (half_m, high_m: 0.55 by 0.55 by 0.42 m); before_him_m its middle from his when his toes are at it; it is lifted and set down in under half a second once he is at it (lift_steps at 60 a second), held against his chest with a hand to each side (held_up_m, held_ahead_m its middle), carried at a laden walk (carry_mps, under 1.1.1's 1.6) and never at a run; put_down_looks the ways round him looked for room, in radians, straight before him first; off_a_car_m half a car's length and width and the box's own half; builder's first values"
    },
    "prompt_open": "Open the boot",
    "prompt_shut": "Shut the boot",
    "prompt_put": "Put the box in the boot",
    "prompt_take": "Take the box from the boot",
    "prompt_box": "Take the box",
+   "prompt_down": "Put the box down",
    "prompt_src": "builder's first values: functional prompts of at most seven words (data/verbs.json boot and getin rows; GV-01)"
   }
  },

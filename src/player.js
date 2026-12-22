@@ -7,11 +7,11 @@ import { nightF } from './seeing.js';
 
 import { BARKS } from './cast.js';
 import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show, promptText } from './ui.js';
-import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, takeUp, canHold, takeHold, behindMan, pinnedMan, overWall, cannotRun, facedMan, fightNum } from './fight.js';
+import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, takeUp, canHold, takeHold, behindMan, pinnedMan, overWall, cannotRun, facedMan, fightNum, fightPrompts } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
 import { takeCarPrompts, yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
-import { bootPrompts, bootAtBoot } from './boot.js'; // B3: GV-01, the cab's boot
+import { bootPrompts, bootAtBoot, boxDepth, bothHands, boxBusy } from './boot.js'; // B3: GV-01, the cab's boot
 import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
 import { startTalk } from './talk.js';
@@ -47,7 +47,7 @@ import {
   ROOM,
 } from './game/mapwalk.js';
 import { standInRoom, unstandRoom } from './game/mapstand.js';
-import { drawnGroundAt, drawnWallDepth } from './qr/world.js';
+import { drawnGroundAt, drawnWallDepth, drawnThingDepth, noGroundAt } from './qr/world.js';
 const WALK_MPS = num('feel.walk_mps');
 const SLOW_WALK_MPS = num('feel.slow_walk_mps');
 const RUN_MPS = num('feel.run_mps');
@@ -74,7 +74,6 @@ const N_CLAMP_ARG_2_1P1 = num('code.top.player.clamp_arg_2_1p1');
 const N_CLAMP_ARG_2_1P15 = num('code.top.player.clamp_arg_2_1p15');
 const N_CLAMP_ARG_2_9 = num('code.top.player.clamp_arg_2_9');
 const N_D = num('code.top.player.d');
-const N_DEEPER_ARG_0 = num('code.top.player.deeper_arg_0');
 const N_DIST_5P4 = num('code.top.player.dist_5p4');
 const N_DIST_6P4 = num('code.top.player.dist_6p4');
 const N_DT_0P7 = num('code.top.player.dt_0p7');
@@ -96,7 +95,6 @@ const N_IDLE_9 = num('code.top.player.idle_9');
 const N_IN_RECT_ARG_3_0P3 = num('code.top.player.in_rect_arg_3_0p3');
 const N_IN_RECT_ARG_3_0P35 = num('code.top.player.in_rect_arg_3_0p35');
 const N_K_12 = num('code.top.player.k_12');
-const N_K_32P2 = num('code.top.player.k_32p2');
 const N_L = num('code.top.player.l');
 const N_LAST_P = num('code.top.player.last_p');
 const N_LOOK_AT_ARG_0 = num('code.top.player.look_at_arg_0');
@@ -109,7 +107,6 @@ const N_MAX_ARG_1_5P2 = num('code.top.player.max_arg_1_5p2');
 const N_MIN_ARG_1 = num('code.top.player.min_arg_1');
 const N_MOVEMENT_X = num('code.top.player.movement_x');
 const N_MOVEMENT_Y = num('code.top.player.movement_y');
-const N_N = num('code.top.player.n');
 const N_PITCH_0P004 = num('code.top.player.pitch_0p004');
 const N_PITCH_0P3 = num('code.top.player.pitch_0p3');
 const N_PITCH_0P62 = num('code.top.player.pitch_0p62');
@@ -192,6 +189,7 @@ let mdown = 0,
   mheight = null,
   lastP = 0,
   prompts = [],
+  showsPrompts = true,
   locked = false,
   camera = null,
   canvasEl = null;
@@ -291,7 +289,7 @@ export function initPlayer(cv, cameraObj) {
       const heldS = G.played - mdown;
       fightInput(heldS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light', mheight);
     }
-    if (mbtn === 1 && !fronting && onFoot) fightInput(mheight === 'back' ? 'kick' : 'heavy', mheight); // key.fight_heavy; S with it kicks (key.fight_kick)
+    if (mbtn === 1 && onFoot) fightInput(mheight === 'back' ? 'kick' : 'heavy', mheight); // key.fight_heavy; S with it kicks (key.fight_kick)
     mbtn = -1;
   });
   addEventListener('mousemove', (e) => {
@@ -494,6 +492,7 @@ function carKey(again) {
     if (G.hooks.sfx) G.hooks.sfx('cardoor');
     return;
   }
+  if (bothHands() || boxBusy()) return; // B4f: with a box in both hands no door is opened: he puts it down first
   if (t.space !== 'street' || !nearCar(TOMS.cabWithinMetres)) return early();
   if (!c.keys) return again ? null : sub('Locked. The keys will be in the office.', '', 'over');
   carMove = { kind: 'in', steps: 0 };
@@ -663,7 +662,12 @@ export function buildPrompts() {
   // CS-08, verb:grab: a man pinned to a wall can be talked to, and that is all a fight offers on this key
   const pinned = pinnedMan();
   if (pinned) out.push(talkPrompt(pinned));
-  if (F.on || F.st === 'down' || F.st === 'rise') return out; // nor is anything offered to a man on the ground
+  if (F.st === 'down' || F.st === 'rise') return out; // nothing is offered to a man on the ground
+  if (F.on) {
+    // B4f (Finish 6): the fight's own controls stand on screen as every other act's do
+    out.push(...fightPrompts());
+    return out;
+  }
   if (F.hold) {
     // his hands are full (CS-13): the key alone lets go, with a direction it chokes
     out.push({ k: 'Q', t: promptText(F.hold.choke ? 'prompt_tpl.held_choking' : 'prompt_tpl.held') });
@@ -699,9 +703,9 @@ export function buildPrompts() {
       if (hyp(t.x, t.z, d.x, d.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
         out.push(doorLocked(d.id) ? { k: 'E', t: lockedPrompt(d.id), run: () => sub(LOCKED_SAID, '', 'over') } : { k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
     }
-    if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
+    if (nearCar(TOMS.cabWithinMetres) && !bootAtBoot() && !bothHands()) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
     // B3 (1.2.10; GV-01): the driving yard's parked cars and the cab's boot come first on the use key (takecar.js, boot.js)
-    const yp = [...takeCarPrompts(), ...bootPrompts()].filter((h) => !h.takes || canHold());
+    const yp = [...(bothHands() || boxBusy() ? [] : takeCarPrompts()), ...bootPrompts()].filter((h) => !h.takes || canHold());
     if (yp.length) out.unshift(...yp);
     for (const p of PROPS)
       if (canHold() && (!p.space || p.space === t.space) && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && (p.carry ? !t.carry : p.hand && t.weapon !== p.hand)) {
@@ -928,16 +932,20 @@ function solidFor(x, z) {
   // A4: in a room of the map's town, the room's own walls; on its street, the map's buildings and things
   if (t.space !== 'street' && roomExists(t.space)) return blockedInRoom(t.space, x, z, TOMS.bodyRadiusMetres);
   if (t.space === 'street') {
-    if (mapBlocked(x, z, TOMS.bodyRadiusMetres)) return true;
+    // B4f (Finish 7): on the Driving yard's ground (the cab's lab and the ring) he may go wherever the cab may, and
+    // nowhere he may go is off the ground as it is drawn
+    if (mapBlocked(x, z, TOMS.bodyRadiusMetres, !!(G.lab && (G.lab.drive || G.lab.fight))) || noGroundAt(x, z)) return true;
     // B2f (O11, B-224): the walls drawn round the back yards stop him as they are drawn (qr/world.js, handed over by
     // the drawing); like the cab and the posts, only a step that takes him deeper in, so he can always walk out
     const wd = drawnWallDepth(x, z, TOMS.bodyRadiusMetres);
     if (wd > 0 && wd > drawnWallDepth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
+    // B4f (Finish 3): nor through anything else drawn standing there (render/standing.js: crates, bins, boards, parked
+    // cars), nor the yard's box where it stands (boot.js)
+    for (const depth of [drawnThingDepth, boxDepth]) {
+      const dn = depth(x, z, TOMS.bodyRadiusMetres);
+      if (dn > 0 && dn > depth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
+    }
     const c = G.car,
-      deeper = (cx, cz) => {
-        const d = hyp(x, z, cx, cz);
-        return d < TOMS.cabBodyRadiusMetres && d < hyp(t.x, t.z, cx, cz);
-      },
       // PC2-2 (17 Dec): a car is a box on the ground, its own length and width, not three rings along it: the rings
       // left gaps at its sides and corners where he walked into the body on his way to the door. Distance from the
       // box's edge (negative inside); a step is stopped only when it takes him deeper in, as before.
@@ -955,11 +963,35 @@ function solidFor(x, z) {
     if (carDeeper(c)) return true;
     // B3 (1.2.10): the Driving yard's parked cars stand as solid as the cab
     for (const o of yardCars()) if (carDeeper(o)) return true;
-    if (!G.people.kevin?.gone || hour() < TOMS.kevinsCabOutFromHour || hour() > TOMS.kevinsCabBackAtHour) {
-      for (const k of [N_N, 0, -N_N]) if (deeper(N_DEEPER_ARG_0, N_K_32P2 + k)) return true;
-    }
+    // B4f: Kevin's cab of the old prototype's town is drawn in that town's own frame, never on this street, and stopped
+    // him here on open ground where nothing stands (the players of 21 Dec: "held to half speed, with nothing there")
   }
   return false;
+}
+// B4f (Finish 3): what he meets square on is walked round when it is small: each hand is looked along, a little at a time
+// and only over ground he could cross, for a place from which the way ahead is clear; he steps that way, turned to it. A
+// wall or a broad thing has none within reach, and stops him as before.
+const ROUND = LAB.settings.step_round,
+  LADEN_MPS = LAB.drive_yard.boot.box.carry_mps;
+function stepRound(wx, wz, step, dt) {
+  const t = G.tom,
+    turn = 2 * TOMS.turnsRadiansPerSecond * dt,
+    open = [1, -1];
+  for (let d = ROUND.every_m; d <= ROUND.at_most_m; d += ROUND.every_m)
+    for (const s of open.slice()) {
+      const x = t.x + wz * s * d,
+        z = t.z - wx * s * d;
+      if (solidFor(x, z)) open.splice(open.indexOf(s), 1);
+      else if (!solidFor(x + wx * ROUND.clear_ahead_m, z + wz * ROUND.clear_ahead_m)) {
+        const nx = t.x + wz * s * step,
+          nz = t.z - wx * s * step;
+        if (solidFor(nx, nz)) return;
+        t.x = nx;
+        t.z = nz;
+        t.ang += clamp(angDiff(t.ang, Math.atan2(wz * s, -wx * s)), -turn, turn);
+        return;
+      }
+    }
 }
 // Could he stand here? (the same test his own steps use; the story player plans its walks by it)
 export const standable = (x, z) => !solidFor(x, z);
@@ -1048,7 +1080,8 @@ export function stepPlayer(dt) {
     stepCar(dt, { x: 0, y: 0 });
     my += pad.y;
     const l = Math.hypot(mx, my),
-      pressing = l > N_L && !F.hold && F.st !== 'down' && F.st !== 'rise', // B4 (CS-08): his feet stay while he holds a man, or is on the ground
+      busy = boxBusy(), // B4f: his feet are at the box while he lifts it or sets it down
+      pressing = l > N_L && !busy && !F.hold && F.st !== 'down' && F.st !== 'rise', // B4 (CS-08): his feet stay while he holds a man, or is on the ground
       fighting = F.on && F.rung >= LAD.strikeRung,
       padMag = Math.hypot(pad.x, pad.y),
       shiftRuns = heldAct('key.run by the keys', !!(keys.ShiftLeft || keys.ShiftRight), !!G.settings.holdAsTap), // held, or a press to start and one to stop (Settings: Holds as taps)
@@ -1100,6 +1133,7 @@ export function stepPlayer(dt) {
       if (!fighting) {
         const off = Math.abs(angDiff(t.ang, Math.atan2(wx, wz)));
         if (off > FEELT.turnSlowsAboveRadians) sp *= clamp(1 - (off - FEELT.turnSlowsAboveRadians) / (Math.PI - FEELT.turnSlowsAboveRadians), FEELT.turnSlowestShare, 1);
+        if (bothHands()) sp = Math.min(sp, LADEN_MPS); // B4f: a box in both his arms
         if (keys.KeyZ || lightTouch) sp = Math.min(sp, SLOW_WALK_MPS); // Z held or a light stick touch: walking slowly (1.1.1, G4)
         t.slow = !!(keys.KeyZ || lightTouch);
       }
@@ -1127,6 +1161,7 @@ export function stepPlayer(dt) {
       t.puff = Math.max(0, (t.puff || 0) - dt * TOMS.puffLostPerSecondStill);
       feel.stride = fighting || F.on ? 0 : Math.max(0, feel.stride - dt / TOMS.stopsInRealSeconds);
     }
+    if (busy) feel.stride = 0;
     const go = (pressing ? sp : feel.sp) * feel.stride;
     if (go > 0) {
       const x0 = t.x,
@@ -1135,6 +1170,8 @@ export function stepPlayer(dt) {
         nz = t.z + wz * go * dt;
       if (!solidFor(nx, t.z)) t.x = nx;
       if (!solidFor(t.x, nz)) t.z = nz;
+      // B4f (Finish 3): stopped by a small thing (a crate, a bin, a lamp post), he walks round it by its nearer side
+      if (pressing && !fighting && t.space === 'street' && hyp(t.x, t.z, x0, z0) < go * dt * ROUND.below_share) stepRound(wx, wz, go * dt, dt);
       // round 6 (ER-CORE-01): never stuck. Pushing a way for a second without moving, while standing inside
       // something solid, puts him on the nearest clear ground.
       if (pressing && hyp(t.x, t.z, x0, z0) < TOMS.stuckIfSlowerThanMetresPerSecond * dt) {
@@ -1203,7 +1240,9 @@ export function stepPlayer(dt) {
     else useKey(feel.early.k, true);
   }
   lastP -= dt;
+  if (showsPrompts !== G.settings.prompts) lastP = 0; // Settings' "Show control prompts", at once
   if (lastP <= 0) {
+    showsPrompts = G.settings.prompts;
     lastP = N_LAST_P;
     prompts = buildPrompts(); // in a fight only what it offers there: the talk with a man pinned to a wall (CS-08)
     setPrompts(prompts);

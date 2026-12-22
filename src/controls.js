@@ -263,6 +263,10 @@ export const ACTS = [
   { act: 'step it up', context: 'fronting', row: 'key.strike', also: ['KeyJ'] },
   { act: 'walk away', context: 'fronting', row: 'key.fight_back_off' },
   { act: 'grab him', context: 'fronting', row: 'key.grab' }, // CS-35: a hand on his collar before any blow
+  // B4f (Finish 6): the heavy strikes first, the guard and the slip are his before any blow as they are in one
+  { act: 'heavy blow', context: 'fronting', row: 'key.fight_heavy', also: ['KeyU'] },
+  { act: 'guard', context: 'fronting', row: 'key.fight_guard', also: ['KeyK'] },
+  { act: 'slip', context: 'fronting', row: 'key.fight_slip' },
   { act: 'use', context: 'fronting', row: 'key.use' }, // CS-08: talk to the man pinned to a wall
   // blows
   { act: 'strike', context: 'fight', row: 'key.strike', also: ['KeyJ'] },

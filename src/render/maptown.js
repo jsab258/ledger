@@ -10,7 +10,8 @@ import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
 import { dressStreet } from './dress.js';
 import { parkCars } from './parkedcars.js';
-import { setDrawnGround, setDrawnWalls } from '../qr/world.js';
+import { setDrawnGround, setDrawnWalls, drawnGroundAt } from '../qr/world.js';
+import { markStanding } from './standing.js';
 import { lookNum, lookHex, lookTones } from './look.js';
 import { THREE, U, OLD, ROOM_LAMPS, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
@@ -20,7 +21,7 @@ import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
 import LAB_TEXT from '../../data/labs.json' with { type: 'text' };
 import { num } from '../game/data.js';
-import { yardBarriers, roomBuilt } from '../game/mapwalk.js';
+import { yardBarriers, boundsFence, roomBuilt } from '../game/mapwalk.js';
 import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
@@ -635,10 +636,13 @@ export function buildMapTown(scene, offset, renderer) {
     doorsOf.get(d.building).push(Object.assign({}, mapDoor.get(d.id) || {}, d));
   }
   const bearing = (deg) => [Math.round(Math.sin((deg * Math.PI) / 180)), Math.round(Math.cos((deg * Math.PI) / 180))];
-  function doorLeaf(parent, d, z, look, wide, high) {
+  // open: a leaf left standing open into the yard behind it, on the post to its left (B4f, Finish 3)
+  function doorLeaf(parent, d, z, look, wide, high, open = false) {
     const n = bearing(d.facing || 0);
     const key = look.kind + look.col;
-    const m = new THREE.Mesh(grimeBake(new THREE.PlaneGeometry(wide, high)), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }, 'paint'));
+    const leaf = new THREE.PlaneGeometry(wide, high);
+    if (open) leaf.translate(wide / 2, 0, 0).rotateY(Math.PI / 2).translate(0.04 - wide / 2, 0, 0);
+    const m = new THREE.Mesh(grimeBake(leaf), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }, 'paint'));
     m.rotation.y = Math.atan2(n[0], -n[1]);
     m.position.set(d.x + n[0] * 0.05, z + high / 2, -(d.y + n[1] * 0.05));
     m.name = 'door ' + d.id;
@@ -1078,6 +1082,11 @@ export function buildMapTown(scene, offset, renderer) {
   // end (qr/world.js setDrawnWalls) so he is stopped where a wall is drawn; a vault place's fence is left out (the
   // vault, 1.1.8, is not built yet, and it is the designed way over)
   const WALL_T = 0.22, wallLines = [];
+  // B4f (Finish 3): a yard's gate is what the map says of it (data/map.json doors, locked): a locked one is drawn shut and
+  // stops him as the wall beside it does; one that is not stands open and is walked through. (Both were drawn shut and
+  // walked through.)
+  const GATE_T = 0.06;
+  const shutGate = (q, a, b) => q.locked && wallLines.push([a[0], a[1], b[0], b[1], GATE_T / 2]);
   function yard(p) {
     const g = new THREE.Group();
     g.name = p.id;
@@ -1127,7 +1136,11 @@ export function buildMapTown(scene, offset, renderer) {
       });
       put(g, walls, M.brick.soot, 'yard walls');
       put(g, tops, M.trim, 'yard copings');
-      for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, wallH - 0.1);
+      for (const q of doorsOf.get(p.id) || []) {
+        doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, wallH - 0.1, !q.locked);
+        const n = bearing(q.facing || 0);
+        shutGate(q, [q.x - (n[1] * gateW) / 2, q.y + (n[0] * gateW) / 2], [q.x + (n[1] * gateW) / 2, q.y - (n[0] * gateW) / 2]);
+      }
       return;
     }
     put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, Lv + 0.1, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, -0.1, 2)], M.setts, 'yard ground');
@@ -1154,7 +1167,11 @@ export function buildMapTown(scene, offset, renderer) {
     put(g, bricks, M.brick.soot, 'yard walls');
     put(g, copes, M.trim, 'yard copings');
     put(g, fences, M.planks, 'yard fence');
-    for (const q of ds) doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, K('yard.wall_m') - 0.1);
+    for (const q of ds) {
+      doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, K('yard.wall_m') - 0.1, !q.locked);
+      const n = bearing(q.facing || 0);
+      shutGate(q, [q.x - (n[1] * gateW) / 2, q.y + (n[0] * gateW) / 2], [q.x + (n[1] * gateW) / 2, q.y - (n[0] * gateW) / 2]);
+    }
     for (const room of ROOMS.rooms.filter((q) => q.plot === p.id && Array.isArray(q.outline))) {
       if (room.height_m > 0) {
         const rb = bb(room);
@@ -1523,6 +1540,30 @@ export function buildMapTown(scene, offset, renderer) {
     });
     setDrawnGround(faces);
     setDrawnWalls(wallLines);
+    // B4f (Finish 7): the fence round the yard's ground (labs.json drive_yard.bounds), panel by panel on the ground as it
+    // lies, where the land would end in nothing; it stands only while a lab is played there (render/sync.js)
+    const F = JSON.parse(LAB_TEXT).drive_yard.bounds.fence, panels = [], posts = [], fence = new THREE.Group();
+    fence.name = 'bounds fence';
+    for (const w of boundsFence()) {
+      const alongX = w.x1 - w.x0 > w.y1 - w.y0, len = alongX ? w.x1 - w.x0 : w.y1 - w.y0, n = Math.max(1, Math.round(len / F.panel_m));
+      for (let i = 0; i < n; i++) {
+        const at = (t) => (alongX ? [w.x0 + len * t, (w.y0 + w.y1) / 2] : [(w.x0 + w.x1) / 2, w.y0 + len * t]);
+        const p = at(i / n), q = at((i + 1) / n), c = at((i + 0.5) / n), hs = [p, q, c].map((o) => drawnGroundAt(o[0], o[1], Infinity)).filter((h) => h !== null);
+        if (!hs.length) continue;
+        const lo = Math.min(...hs) - F.sunk_m, hi = Math.max(...hs) + F.height_m, l = len / n;
+        panels.push(tbox(alongX ? l : F.thick_m, alongX ? F.thick_m : l, hi - lo, c[0], c[1], lo, 1.2, false));
+        posts.push(box(F.thick_m * 1.6, F.thick_m * 1.6, hi - lo + 0.1, p[0], p[1], lo));
+      }
+    }
+    put(fence, panels, M.concrete, 'bounds fence panels');
+    put(fence, posts, plain('#8f8c84'), 'bounds fence posts');
+    fence.visible = false;
+    root.add(fence);
+    mapTown.boundsFence = fence;
+    // B4f (Finish 3): and everything else drawn standing on the ground, for the walk
+    const t0 = performance.now();
+    mapTown.standing = { squares: markStanding(root), ms: 0 };
+    mapTown.standing.ms = Math.round(performance.now() - t0);
   }
   return root;
 }

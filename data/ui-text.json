@@ -169,6 +169,166 @@
     }
    },
    {
+    "id": "prompt_tpl.fight_strike",
+    "text": "Strike",
+    "use": "in blows, on the strike's button",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "in blows, on the strike's button"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_heavy",
+    "text": "Heavy blow",
+    "use": "in blows, on the heavy's button",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "in blows, on the heavy's button"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_first",
+    "text": "Strike first, a heavy blow",
+    "use": "fronting up, on the heavy's button: the blow goes in with no more rungs",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up, on the heavy's button: the blow goes in with no more rungs"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_guard",
+    "text": "Guard, while held",
+    "use": "fronting up and in blows, on the guard's button",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up and in blows, on the guard's button"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_slip",
+    "text": "Slip, with a direction",
+    "use": "fronting up and in blows, on the slip's control",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up and in blows, on the slip's control"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_grab",
+    "text": "Grab",
+    "use": "in blows, on the grab's button",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "in blows, on the grab's button"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_collar",
+    "text": "Grab his collar",
+    "use": "fronting up, on the grab's button",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up, on the grab's button"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_away",
+    "text": "Walk away",
+    "use": "fronting up, on the back off's control",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up, on the back off's control"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_break_off",
+    "text": "Break off, held back",
+    "use": "in blows, on the back off's control",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "in blows, on the back off's control"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_let_go",
+    "text": "Let go; with a direction, shove",
+    "use": "with a man held by the collar, on the grab's button",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "with a man held by the collar, on the grab's button"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_knee",
+    "text": "Knee him",
+    "use": "with a man held by the collar, on the heavy's button",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "with a man held by the collar, on the heavy's button"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_draw",
+    "text": "Weapon out",
+    "use": "in blows with a weapon carried, on the draw's button",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "in blows with a weapon carried, on the draw's button"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_rung_2",
+    "text": "Square up",
+    "use": "fronting up, on the strike's button: the next rung",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up, on the strike's button: the next rung"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_rung_3",
+    "text": "Threaten him",
+    "use": "fronting up, on the strike's button: the next rung",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up, on the strike's button: the next rung"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_rung_4",
+    "text": "Shove him",
+    "use": "fronting up, on the strike's button: the next rung",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up, on the strike's button: the next rung"
+    }
+   },
+   {
+    "id": "prompt_tpl.fight_rung_5",
+    "text": "Strike him",
+    "use": "fronting up, on the strike's button: the next rung",
+    "src": "B4f Finish 6 (his pick A of 22 Dec 2026 07:37: the fight's controls stand on screen like every other action's): a functional prompt of at most seven words, builder's first words",
+    "applies_to": {
+     "collection": "as the use field says",
+     "kind": "fronting up, on the strike's button: the next rung"
+    }
+   },
+   {
     "id": "prompt_tpl.sit_with",
     "text": "Sit down with {name}",
     "use": "a person met and willing",

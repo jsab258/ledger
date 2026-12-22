@@ -299,7 +299,14 @@ export function yardBarriers(Y = LABS.drive_yard.yard) {
   }
   return out;
 }
-for (const w of yardBarriers()) LAB_SOLIDS.push({ cx: (w.x0 + w.x1) / 2, cz: (w.y0 + w.y1) / 2, hx: (w.x1 - w.x0) / 2, hz: (w.y1 - w.y0) / 2, x0: w.x0, x1: w.x1, z0: w.y0, z1: w.y1 });
+// B4f (Finish 7): the fence round the Driving yard's ground (labs.json drive_yard.bounds), drawn where the land would end
+// in nothing: each length as a box on the map, for the drawing, the cab and the walk alike
+const BOUNDS = LABS.drive_yard.bounds;
+export function boundsFence() {
+  const f = BOUNDS.fence, t = f.thick_m / 2;
+  return [f.west, f.north, f.east].map(([[ax, ay], [bx, by]]) => ({ x0: Math.min(ax, bx) - t, x1: Math.max(ax, bx) + t, y0: Math.min(ay, by) - t, y1: Math.max(ay, by) + t }));
+}
+for (const w of [...yardBarriers(), ...boundsFence()]) LAB_SOLIDS.push({ cx: (w.x0 + w.x1) / 2, cz: (w.y0 + w.y1) / 2, hx: (w.x1 - w.x0) / 2, hz: (w.y1 - w.y0) / 2, x0: w.x0, x1: w.x1, z0: w.y0, z1: w.y1 });
 export const LAB_POSTS = THINGS.map((t) => ({ x: t.x, z: t.y }));
 export function labBlocked(x, y, rad = K('walk.lamp_m')) {
   const fp = MAP.footprint;
@@ -310,9 +317,14 @@ export function labBlocked(x, y, rad = K('walk.lamp_m')) {
   return false;
 }
 // ---------- the walk ----------
-export function blocked(x, y, rad) {
-  if (!inZone(x, y)) return true;
-  if (SEA && inPoly(x, y, SEA.poly) && !onLanding(x, y)) return true;
+// wide (B4f, Finish 7): in the Driving yard the walk's ground is the cab's (labs.json drive_yard.bounds), so a man who gets
+// out of the cab where it brought him is never outside his own ground, unable to take a step any way
+const inBounds = (x, y, rad) => x > BOUNDS.x0 + rad && x < BOUNDS.x1 - rad && y > BOUNDS.y0 && y < BOUNDS.y1 - rad;
+export function blocked(x, y, rad, wide = false) {
+  if (wide ? !inBounds(x, y, rad) && !inZone(x, y) : !inZone(x, y)) return true;
+  if (wide) {
+    for (const w of MAP.water) if (inPoly(x, y, w.poly) && !onLanding(x, y)) return true;
+  } else if (SEA && inPoly(x, y, SEA.poly) && !onLanding(x, y)) return true;
   for (const b of nearBuildings(x, y)) if (polyDist(x, y, b.outline) < rad) return true;
   for (const t of nearThings(x, y)) if (Math.hypot(x - t.x, y - t.y) < t.r + rad) return true;
   return false;

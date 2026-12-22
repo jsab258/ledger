@@ -264,13 +264,16 @@ export function hud(dt) {
 // B3b (6.6): a prompt's k is the act's channel; the control it names comes from the one table (src/controls.js) for
 // the device last used. T, G and Y on foot are the second things on offer: they are reached by the pick.
 const PROMPT_ROW = { E: 'key.use', Tab: 'key.pick', T: 'key.pick', G: 'key.pick', Q: 'key.grab', C: 'key.hands', L: 'key.ledger', F: 'key.car_out', Y: 'key.car_fare' };
-export const promptRow = (p) => (G.tom.inCar ? { E: 'key.car_out', Y: 'key.car_fare' }[p.k] : p.k === 'Y' ? 'key.pick' : null) || PROMPT_ROW[p.k] || null;
+export const promptRow = (p) => p.row || (G.tom.inCar ? { E: 'key.car_out', Y: 'key.car_fare' }[p.k] : p.k === 'Y' ? 'key.pick' : null) || PROMPT_ROW[p.k] || null;
 const PROMPT_BOTTOM_PX = 168, // where the prompts stand by the page's own layout
   PROMPT_CLEARS_SUBTITLES_PX = 10;
-export function setPrompts(list) {
-  const k = CTL.device + '|' + list.map((p) => p.k + p.t).join('|');
+export function setPrompts(given) {
+  const list = G.settings.prompts ? given : []; // B4f (Finish 6): Settings' "Show control prompts" shows them or hides them all
+  const k = CTL.device + '|' + list.map((p) => p.k + (p.row || '') + p.t).join('|');
   if (k === ui.pk) return;
   ui.pk = k;
+  // a fight's stand down the side of the picture, clear of the two men
+  $('prompt').classList.toggle('side', list.some((p) => /^key\.(fight_|strike)/.test(p.row || '')));
   const shown = list.map((p) => ({ ...p, row: promptRow(p) }));
   // A4: a prompt is a page element marked data-door, so the harness's screen() reads the words a player sees
   $('prompt').innerHTML = shown
