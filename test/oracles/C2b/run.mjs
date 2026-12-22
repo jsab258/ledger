@@ -34,15 +34,17 @@ const TUE = L.DAY;
 const ORACLES = {
   O1: async (g) => {
     if (!(await L.has(g, 'hookSounds')) || !(await L.has(g, 'hookPlaces'))) return { pass: false, why: 'the game has no LEDGER.hookSounds() and hookPlaces() (README)' };
-    const miss = [], checked = [];
+    const miss = [], checked = [], beds = {}, struck = {};
     const now = async () => (await L.ask(g, 'hookSounds')) || [];
     const owedInData = (id) => { const r = L.ROW.get(id); return !!(r && r.owed === true); };
     const mustHear = async (label, ids, s = 4) => {
       const list = await now(), names = new Set(list.map((x) => x.id));
       for (const id of ids) if (!names.has(id)) miss.push(`${label}: ${id} is not playing by the game's own list`);
       for (const x of list) if (x.owed && !owedInData(x.id)) miss.push(`${label}: ${x.id} said to be owed, not marked so in data/sounds.json`);
-      const r = await L.listen(g, ids.filter((id) => names.has(id) && !owedInData(id)), s);
+      const wanted = ids.filter((id) => names.has(id) && !owedInData(id)), short = wanted.filter((id) => L.isShort(L.ROW.get(id)));
+      const r = await L.listen(g, wanted.filter((id) => !short.includes(id)), s);
       for (const id of r.silent) miss.push(`${label}: ${id} not heard by mix()`);
+      for (const id of short) { const j = J.judgeShort(await L.shortShare(g, id, s)); r.heard[id] = j; if (!j.pass) miss.push(`${label}: ${id} ${j.share ? `sounds ${Math.round(j.share * 100)}% of the time: its row is ${L.longestMs(L.ROW.get(id))} ms long, struck and gone` : 'not heard'}`); }
       checked.push({ label, heard: r.heard });
     };
     // the twelve street mixes, by hour and weather
@@ -50,12 +52,16 @@ const ORACLES = {
       await L.standOut(g, ...QUAY); await L.clockTo(g, TUE + h * 60); await L.weather(g, set); await g.door.tick({ steps: 12 });
       const m = (await now()).find((x) => x.id === 'bed_mixes');
       if (!m || m.mix !== `mix_${state}_${w}`) miss.push(`mix_${state}_${w}: the bed playing is ${m ? m.mix : 'none'}`);
-      else if (!owedInData('bed_mixes')) await mustHear(m.mix, ['bed_mixes'], 2);
+      else if (!owedInData('bed_mixes')) { await mustHear(m.mix, ['bed_mixes'], 2); beds[m.mix] = await L.bedLevel(g); }
     }
+    if (!owedInData('bed_mixes')) miss.push(...J.judgeMixes(beds, Object.fromEntries(L.SOUNDS.mixes.map((m) => [m.id, m.est_lufs_integrated]))).miss);
     await L.standOut(g, ...QUAY); await L.clockTo(g, TUE + 12 * 60); await L.weather(g, L.RAIN); await g.door.tick({ steps: 60 });
     await mustHear('rain at the quay', ['rain_light', 'rain_gutter', 'wind', 'water_quay']);
+    const share = {}, named = async (label) => { const j = J.judgeNamed(await L.namedShare(g)); share[label] = j; if (!j.pass) miss.push(`${label}: sounds with no name at ${j.unnamed} dB over the named ones at ${j.named} dB`); };
+    await L.sleep(15000); await named('rain at the quay'); // the hours a set clock skips are struck first, up to 13 s of them
     await L.weather(g, L.DRY); await g.door.tick({ steps: 120 });
     if ((await now()).some((x) => x.id === 'rain_light' || x.id === 'rain_gutter')) miss.push('the rain still plays in a dry street');
+    await L.sleep(2000); await named('the dry quay');
     // the rooms: each kind's own tone, for every room of the kind this build can enter
     const ROOMS = { office: 'mickeys_office', back_room: 'mickeys_back_room', flat: 'flat_living', caff: 'caff', launderette: 'launderette_front', chapel: 'chapel', shop: 'laveracks_front', hut: 'iveson_hut' };
     const shut = [];
@@ -68,22 +74,29 @@ const ORACLES = {
     if ((await now()).some((x) => /^tone_/.test(x.id))) miss.push('a room tone plays in the street');
     // the placed sounds of the quay: heard at their place, silent well beyond their distance
     const places = (await L.ask(g, 'hookPlaces')) || [];
+    let hour = 13 * 60; // each place later than the last (amended 22 Dec 2026): a clock set back is not play, and a sound due at a later minute would wait for it
     for (const id of ['water_quay', 'ropes_fenders', 'ship_engine', 'winch', 'crane', 'fish_boxes', 'plant_hum', 'tea_stall']) {
       const p = places.find((x) => x.id === id);
       if (!p || !(p.within_m > 0) || !p.owner) { miss.push(`${id}: no place with its distance and its owner`); continue; }
-      await L.clockTo(g, TUE + (id === 'tea_stall' ? 23 : 11) * 60); await L.standOut(g, p.x, p.y);
+      await L.clockTo(g, TUE + (id === 'tea_stall' ? 23 * 60 : hour)); hour += 20; await L.standOut(g, p.x, p.y);
       await mustHear(id, [id], 12);
+      const row = L.ROW.get(id);
+      if (row && !row.loop && !owedInData(id)) { const j = J.judgeStrikes(await L.strikes(g, id, 10), row.recipe.length_s, 10); struck[id] = j; if (!j.pass) miss.push(`${id} is struck ${j.strikes} times in 10 s of play (at most ${j.most}: its sound is ${row.recipe.length_s} s long)`); }
       const far = [300, 9.8]; // Quay Street's far end, or the landing when the place is up there
       const at = Math.hypot(far[0] - p.x, far[1] - p.y) > p.within_m * 1.5 ? far : QUAY;
       if (Math.hypot(at[0] - p.x, at[1] - p.y) > p.within_m * 1.5) { await L.standOut(g, ...at); await g.door.tick({ steps: 120 }); if (places.filter((x) => x.id === id).length === 1 && (await now()).some((x) => x.id === id)) miss.push(`${id} plays ${Math.round(Math.hypot(at[0] - p.x, at[1] - p.y))} m off, beyond its ${p.within_m} m`); }
     }
+    // the tea stall keeps its hours (its row's owner: "22:00 to 06:00"): not there at eleven in the morning
+    const tea = places.find((x) => x.id === 'tea_stall');
+    if (tea) { await L.clockTo(g, TUE + 11 * 60); await L.standOut(g, tea.x, tea.y); await g.door.tick({ steps: 60 }); if ((await now()).some((x) => x.id === 'tea_stall')) miss.push('tea_stall plays at 11:00: its hours are 22:00 to 06:00'); }
     // the clock's own: the hour struck at noon, the Sunday bells before the service, neither on a wrong minute
     await L.standOut(g, 123, 0); await L.clockTo(g, TUE + 12 * 60 - 0.5);
     let r = await L.listen(g, ['chapel_bell'], 6); if (r.silent.length) miss.push('noon: chapel_bell not heard');
     const SUN = 6 * L.DAY;
-    await L.clockTo(g, SUN + 10 * 60 + 14.5); r = await L.listen(g, ['sunday_bells'], 6); if (r.silent.length) miss.push('Sunday 10:15: sunday_bells not heard');
+    // Tuesday first (amended 22 Dec 2026): Sunday's 30 s of strokes, once begun, may ring on past a clock the oracle sets
     await L.clockTo(g, TUE + 10 * 60 + 14.5); r = await L.listen(g, ['sunday_bells'], 4); if (!r.silent.length) miss.push('Tuesday 10:15: sunday_bells heard');
-    return { pass: miss.length === 0, miss: miss.slice(0, 40), misses: miss.length, checked, notEnterable: shut };
+    await L.clockTo(g, SUN + 10 * 60 + 14.5); r = await L.listen(g, ['sunday_bells'], 6); if (r.silent.length) miss.push('Sunday 10:15: sunday_bells not heard');
+    return { pass: miss.length === 0, miss: miss.slice(0, 40), misses: miss.length, beds, struck, share, checked, notEnterable: shut };
   },
   O2: async (g) => {
     const res = { pass: false };

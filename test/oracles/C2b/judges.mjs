@@ -81,3 +81,20 @@ export const typedDate = (text) => TYPED.test(String(text));
 export function judgeTv({ near, far, late }) {
   return { pass: near === true && far === false && late === false, near, far, late };
 }
+// O1's three, amended in on 22 Dec 2026 (first values, the harness's).
+// A short sound is heard, and stays short: above the floor for some of the time and never for more than half of it.
+export const judgeShort = (share) => ({ pass: share > 0 && share <= 0.5, share });
+// A placed one-shot is not struck again before twice its own length has passed: strikes counted over s seconds of play.
+export const judgeStrikes = (n, lengthS, s) => { const most = Math.floor(s / (2 * lengthS)) + 1; return { pass: n >= 0 && n <= most, strikes: n, most }; };
+// Twelve mixes, not one under twelve names: where data/sounds.json's own levels (est_lufs_integrated) set two mixes 2 dB or
+// more apart, the bed heard moves the same way by at least a third of that.
+export function judgeMixes(heard, est) {
+  const miss = [];
+  for (const [a, b] of [['day_rain', 'day_dry_overcast'], ['evening_rain', 'evening_dry_overcast'], ['small_hours_rain', 'small_hours_dry_overcast'], ['day_dry_overcast', 'small_hours_dry_overcast']]) {
+    const want = est[`mix_${a}`] - est[`mix_${b}`], got = heard[`mix_${a}`] - heard[`mix_${b}`];
+    if (Math.abs(want) >= 2 && !(got * Math.sign(want) >= Math.abs(want) / 3)) miss.push(`mix_${a} against mix_${b}: ${Number.isFinite(got) ? got.toFixed(1) : 'not heard'} dB apart, the data's ${want.toFixed(1)}`);
+  }
+  return { pass: !miss.length, miss };
+}
+// The Hook heard is the named one: over the same reads, what sounds with no name is under what sounds by name (README, "Every source named").
+export const judgeNamed = ({ named, unnamed }) => ({ pass: named > -60 && unnamed < named, named, unnamed });
