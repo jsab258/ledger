@@ -4,11 +4,12 @@
 // Twins: from a save, the same steps and presses are played, the save is loaded, and they are played again: the fight's
 // whole state, its record, Frank, the ring's man and the deeds must read the same after every step. In the one on one
 // (saved with blows going both ways and the guard's button up), in the choke from behind, and with a man floored who has
-// yet to get up. Then a save made with no fight on is loaded in the middle of one: no fight is on, nobody is in it, and
+// yet to get up; and with a thing knocked out of his hand on the ground, that he stoops for (CS-08). Then a save made with no fight on is loaded in the middle of one: no fight is on, nobody is in it, and
 // F fronts up the loaded man. Then a save made in the middle of a fight is continued on a fresh page, as Continue does.
 import { openGame } from '../oracles/A1/lib.mjs';
 import * as one from '../drivers/lab-fight/one.mjs';
 import * as behind from '../drivers/lab-fight/behind.mjs';
+import * as armed from '../drivers/lab-fight/armed.mjs';
 const [dist, seedS] = process.argv.slice(2);
 const seed = Number(seedS);
 const results = [];
@@ -114,6 +115,25 @@ const walkUp = async (g) => {
     await play(g, [{ ...mouse('MouseMiddle'), at: 0 }], 90);
     const t = await twins(g, 'with a man floored', [], 480);
     check('with a man floored: down at the save with no fight on, up again after it', t.at.down && !t.at.on && !t.b[t.b.length - 1].down, [t.at.down, t.at.on, t.b[t.b.length - 1].down]);
+  } finally { await g.close(); }
+}
+// ---------- a thing on the ground between them ----------
+{
+  const g = await openGame(dist, { seed, log: '/tmp/b4_fight_reload-armed.jsonl' });
+  try {
+    await armed.start(g.door, { seed });
+    let at = await read(g);
+    for (let i = 0; i < 12 && !at.hold; i++) {
+      await play(g, [{ ...mouse('MouseLeft'), at: 0 }], 16);
+      for (let k = 0; k < 60; k++) { at = await read(g); if (at.st === 'idle') break; await g.door.tick({ steps: 1 }); }
+      await play(g, [{ ...key('KeyF'), at: 0 }], 2);
+      for (let k = 0; k < 30; k++) { at = await read(g); if (at.st !== 'reach') break; await g.door.tick({ steps: 1 }); }
+    }
+    await play(g, [{ ...key('KeyA', 'down'), at: 0 }, { ...key('KeyF'), at: 0 }, { ...key('KeyA', 'up'), at: 0 }], 5);
+    const lies = await g.page.evaluate(() => window.LEDGER.F.dropped.length);
+    const t = await twins(g, 'with a thing on the ground', [{ ...key('KeyF'), at: 0 }], 260);
+    const has = await g.page.evaluate(() => { const L = window.LEDGER, P = L.G.named.find((x) => x.ring); return [P.weapon || null, L.F.dropped.length]; });
+    check('with a thing on the ground: there at the save, in his hand again after it', lies === 1 && has[0] === 'wheel brace' && has[1] === 0, [lies, has, t.at.hold]);
   } finally { await g.close(); }
 }
 // ---------- the save made in the middle of the fight, on a fresh page ----------

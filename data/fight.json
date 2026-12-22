@@ -887,6 +887,62 @@
    "unit": "s",
    "group": "fight",
    "src": "blueprint/combat/SIM/combat_sim.py act grab wind-up 0.45; 1.3.3 \"Closing in takes 0.40 to 0.55 s from at most 2.0 m\""
+  },
+  {
+   "key": "fight.wind_emptied_below",
+   "value": 0.18,
+   "unit": "wind",
+   "group": "fight",
+   "src": "1.3.2 \"Mashing empties Frank in a handful of blows (wind under 0.18, hands drop, he gasps)\"; CS-04 \"Below 0.18 a man is emptied\""
+  },
+  {
+   "key": "fight.wind_back_guarding_times",
+   "value": 2.0,
+   "unit": "times",
+   "group": "fight",
+   "src": "1.3.2 \"wind comes back at 0.12 a second, twice that with hands up\"; CS-04"
+  },
+  {
+   "key": "fight.wind_lost_blocked_per_force",
+   "value": 0.05,
+   "unit": "wind_per_force",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py land() (a guarded blow takes 0.05 of wind a unit of its force); 1.3.2 \"though wind still drains\""
+  },
+  {
+   "key": "fight.guard_free_within_s",
+   "value": 0.15,
+   "unit": "s",
+   "group": "fight",
+   "src": "1.3.2 \"A guard raised in the last 0.15 s costs no wind\"; CS-02"
+  },
+  {
+   "key": "fight.blocked_heavy_moves_m",
+   "value": 0.15,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-268): 1.3.2 \"a blocked heavy blow stagger Frank a little\": back this far, his guard still up"
+  },
+  {
+   "key": "fight.blocked_heavy_shows_s",
+   "value": 0.3,
+   "unit": "s",
+   "group": "fight",
+   "src": "builder's first value (B-268): 1.3.2 \"a blocked heavy blow stagger Frank a little\": how long it shows in him"
+  },
+  {
+   "key": "fight.slower_fights_wind_up_times",
+   "value": 1.25,
+   "unit": "times",
+   "group": "fight",
+   "src": "1.3.2 \"The slower-fights assist makes wind-ups 25% longer\""
+  },
+  {
+   "key": "fight.pick_up_within_m",
+   "value": 1.5,
+   "unit": "m",
+   "group": "fight",
+   "src": "CS-02 \"pick up (anything graspable within 1.5 m, CS-08)\""
   }
  ]
 }

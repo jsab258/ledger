@@ -7,7 +7,9 @@
 // kick to the leg); his harm is what the rule gives and P.hurt is that and nothing beside it; he goes down and gets up;
 // a blow at a man on the ground lands and never kills; F in a fight takes him by the collar, and he is thrown down or
 // shoved off, or works loose; his own blows have a line, high or low; he reels by the side he was hit; Frank is hurt by
-// the same rule and goes down by it; the slip goes to the side held.
+// the same rule and goes down by it; the slip goes to the side held; nothing goes through a wall between two men; a thing
+// knocked out of his hand lies on the ground, drawn, for whoever takes it up first; a man pinned to a wall is talked to;
+// what each act costs in wind and how it comes back, and what a blocked blow does (1.3.1, 1.3.2).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -22,9 +24,9 @@ const check = (what, ok, detail) => { results.push({ what, ok: !!ok, detail }); 
 const read = (g) => g.page.evaluate(() => {
   const L = window.LEDGER, F = L.F, P = L.G.named.find((x) => x.ring), t = L.G.tom;
   return JSON.parse(JSON.stringify({
-    clock: F.clock, on: F.on, st: F.st, rung: F.rung, stam: F.stam, hold: F.hold ? { front: !!F.hold.front, who: F.hold.P.id } : null,
-    foe: { hurt: P.hurt || 0, body: P.body || null, down: !!P.down, out: !!P.out, dead: !!P.dead, x: P.x, z: P.z, ang: P.ang, st: (F.foes.find((f) => f.P === P) || {}).st || null, fight: P.fight || null },
-    frank: { hurt: t.hurt || 0, body: t.body || null, x: t.x, z: t.z, ang: t.ang }, tele: F.tele || [], faults: (window.FAULTS || []).length,
+    clock: F.clock, on: F.on, st: F.st, rung: F.rung, stam: F.stam, hold: F.hold ? { front: !!F.hold.front, who: F.hold.P.id, pinned: !!F.hold.pinned, left: F.hold.left } : null,
+    dropped: F.dropped || [], foe: { weapon: P.weapon || null, hurt: P.hurt || 0, body: P.body || null, down: !!P.down, out: !!P.out, dead: !!P.dead, x: P.x, z: P.z, ang: P.ang, st: (F.foes.find((f) => f.P === P) || {}).st || null, left: (F.foes.find((f) => f.P === P) || {}).t, heavy: !!(F.foes.find((f) => f.P === P) || {}).heavy, fight: P.fight || null },
+    frank: { weapon: t.weapon || null, armed: !!t.armed, hurt: t.hurt || 0, body: t.body || null, x: t.x, z: t.z, ang: t.ang }, tele: F.tele || [], faults: (window.FAULTS || []).length,
   }));
 });
 const key = (g, control, action = 'tap') => g.door.press({ device: 'keyboard', control, action });
@@ -194,6 +196,103 @@ await scene('pinned', async (g) => {
   check('F with D pins him to the wall about 2 s, longer than a fresh man is held', !!a.hold && !b.hold && !b.foe.body, [a.hold, b.hold]);
 }, 'wall');
 
+// CS-08, "pin to a wall ... opens live talk": the use key talks to him, the town still while they talk, and he is pinned yet
+await scene('talk to the man pinned', async (g) => {
+  await taken(g);
+  const before = await g.door.screen();
+  check('held by the collar and not pinned, no talk is offered', !(before.prompts || []).some((p) => /talk|speak/i.test(p.text)), before.prompts);
+  await key(g, 'KeyD', 'down'); await key(g, 'KeyF'); await key(g, 'KeyD', 'up');
+  await tick(g, 20);
+  const a = await read(g), s = await g.door.screen();
+  check('pinned to the wall, he can be talked to on the use key', a.hold && a.hold.pinned && (s.prompts || []).some((p) => /^(talk|speak) to /i.test(p.text) && /\bE\b/.test(String(p.control))), [a.hold, s.prompts]);
+  await shot(g, 'pinned-prompt');
+  await key(g, 'KeyE');
+  await tick(g, 30);
+  const c = await g.door.control(), t = await g.door.screen(), b = await read(g);
+  check('E opens the talk with him, and the fight stands still behind it', c.picksLine && !c.movesFrank && b.hold && b.hold.pinned && Math.abs(b.clock - a.clock) < 0.1, [c, a.clock, b.clock, b.hold, (t.panels || []).map((p) => String(p.text).slice(0, 120))]);
+  await shot(g, 'pinned-talk');
+  await key(g, 'Escape');
+  await tick(g, 2);
+  const d = await read(g), dc = await g.door.control();
+  check('Escape leaves it: Frank has his hands back, and the man is pinned still for what was left of the press', dc.movesFrank && d.hold && d.hold.pinned && Math.abs(d.hold.left - b.hold.left) < 0.1, [dc, b.hold, d.hold]);
+  await tick(g, 130);
+  const e = await read(g);
+  check('and then he works loose as he would have', !e.hold, e.hold);
+}, 'wall');
+
+// ---- a wall between the two men (1.3.3): played on both sides of a yard wall, within reach ----
+await scene('a wall between', async (g) => {
+  const at0 = await read(g), s0 = await g.door.screen(), apart = Math.hypot(at0.foe.x - at0.frank.x, at0.foe.z - at0.frank.z);
+  check('he stands in reach of a blow, a metre off, the wall between', apart > 0.9 && apart < 1.2, apart);
+  check('and nobody is offered to front up to through it', !(s0.prompts || []).some((p) => /front up/i.test(p.text)), s0.prompts);
+  await shot(g, 'a-wall-between');
+  for (const [name, button, dir] of [['a jab', 'MouseLeft', null], ['a heavy blow', 'MouseMiddle', null], ['a kick', 'MouseMiddle', 'KeyS'], ['a jab at his arm', 'MouseLeft', 'KeyA']]) {
+    const b = await blow(g, button, dir);
+    check(`${name} thrown at him through the wall meets nobody`, !b.landed && !b.blocked && since(b.r, b.n, 'miss', 'player').length === 1 && !b.r.foe.body && !b.r.on, { landed: b.landed, on: b.r.on, body: b.r.foe.body });
+    await tick(g, 60);
+  }
+  await key(g, 'KeyF'); await tick(g, 20); await key(g, 'KeyF'); await tick(g, 40);
+  const q = await read(g);
+  check('nor does F front up to him or take hold of him', !q.on && !q.hold && !q.foe.fight && Math.hypot(q.foe.x - at0.foe.x, q.foe.z - at0.foe.z) < 0.01, [q.on, q.hold, q.foe.fight]);
+}, 'between');
+
+// ---- his weapon arm: what is in it comes loose, lies on the ground, and is there for whoever is first (CS-08, CS-31) ----
+const byTheArm = async (g) => {
+  // taken by the collar as he reels, then his weapon arm: F with A
+  let r = null;
+  for (let i = 0; i < 12 && !(r && r.hold); i++) {
+    await blow(g, 'MouseLeft', null);
+    for (let k = 0; k < 40; k++) { await tick(g, 1); r = await read(g); if (r.st === 'idle') break; }
+    await key(g, 'KeyF');
+    for (let k = 0; k < 30; k++) { await tick(g, 1); r = await read(g); if (r.hold || r.st !== 'reach') break; }
+  }
+  const held = r;
+  await key(g, 'KeyA', 'down'); await key(g, 'KeyF'); await key(g, 'KeyA', 'up');
+  await tick(g, 2);
+  return { held, r: await read(g) };
+};
+await scene('his weapon arm', async (g) => {
+  const r0 = await read(g);
+  check('he has the wheel brace in his hand', r0.foe.weapon === 'wheel brace' && !r0.dropped.length, r0.foe.weapon);
+  await shot(g, 'with-a-wheel-brace');
+  const { held, r } = await byTheArm(g);
+  const it = r.dropped[0];
+  check('taken as he reels, his weapon arm gives it up: it lies at his feet and is in no hand', held.hold && !r.foe.weapon && !r.frank.weapon && r.dropped.length === 1 && it.hand === 'wheel brace' && Math.hypot(it.x - r.foe.x, it.z - r.foe.z) < 0.6, [held.hold, r.foe.weapon, r.dropped]);
+  await tick(g, 20);
+  await shot(g, 'on-the-ground-between-them');
+  await key(g, 'KeyS', 'down'); await key(g, 'KeyF'); await key(g, 'KeyS', 'up'); // thrown down, he is out of the way of it
+  await tick(g, 40);
+  await shot(g, 'thrown-down-beside-it');
+  let a = null;
+  for (let i = 0; i < 6 && !(a && a.frank.weapon); i++) { await key(g, 'KeyF'); await tick(g, 45); a = await read(g); }
+  check('and Frank, first to it, has it in his hand', a.frank.weapon === 'wheel brace' && a.frank.armed && !a.dropped.length, [a.frank.weapon, a.frank.armed, a.dropped, a.st, a.on]);
+  await shot(g, 'frank-has-it');
+  // his weapon arm struck with it: "a bat's full heavy blow on a forearm" and the brace's twice
+  let gone = null;
+  for (let i = 0; i < 14 && !gone; i++) {
+    const b = await blow(g, 'MouseMiddle', 'KeyA');
+    if (b.r.foe.body && b.r.foe.body.out.armR) gone = b.r;
+    else await tick(g, 40);
+    if (!b.r.on) break;
+  }
+  check('and heavy blows of it at his arm break the arm', !!gone, (await read(g)).foe.body);
+  await tick(g, 30);
+  await shot(g, 'his-arm-broken');
+}, 'armed');
+await scene('first to it', async (g) => {
+  const { r } = await byTheArm(g);
+  await key(g, 'KeyF'); // let go of him
+  const n = r.tele.length;
+  let back = null, stooped = false;
+  for (let i = 0; i < 90 && !back; i++) {
+    await tick(g, 4);
+    const q = await read(g);
+    if (q.foe.st === 'stoop' && !stooped) { stooped = true; await tick(g, 8); await shot(g, 'he-stoops-for-it'); }
+    if (q.foe.weapon) back = q;
+  }
+  check('let go, he stoops for it and has it again', r.dropped.length === 1 && stooped && !!back && back.foe.weapon === 'wheel brace' && !back.dropped.length, [r.dropped, stooped, back && back.foe.weapon, back && since(back, n, 'grab_end')]);
+}, 'armed');
+
 // ---- the knee: kicks break it, and a man whose leg is gone goes down and gives in (CS-31) ----
 await scene('to the knee', async (g) => {
   let r = await read(g), gone = null;
@@ -239,6 +338,71 @@ await scene('his blows', async (g) => {
     check('and while he lies there nothing is offered him, and no note is made of it', !(s.prompts || []).length && !/took a beating/i.test(JSON.stringify(s)), s.prompts);
   }
   check('Frank, standing there, is put down in the end, or beaten, and never dies', kd.length > 0 || !r.on, [kd.length, r.on, r.frank.hurt]);
+});
+
+// ---- the wind (1.3.1 "jab 0.12, heavy 0.20, kick 0.10"; 1.3.2 "back at 0.12 a second, twice that with hands up") ----
+await scene('the wind', async (g) => {
+  // the wall between, so that nobody is struck and no fight comes of it
+  const spent = async (button, dir) => {
+    for (let i = 0; i < 40 && (await read(g)).stam < 1; i++) await tick(g, 30);
+    if (dir) await key(g, dir, 'down');
+    await mouse(g, button);
+    if (dir) await key(g, dir, 'up');
+    return 1 - (await read(g)).stam;
+  };
+  for (const [name, button, dir, cost] of [['a jab', 'MouseLeft', null, 0.12], ['a heavy blow', 'MouseMiddle', null, 0.2], ['a kick', 'MouseMiddle', 'KeyS', 0.1]]) {
+    const c = await spent(button, dir);
+    check(`${name} costs ${cost} of his wind`, Math.abs(c - cost) < 1e-6, c);
+    await tick(g, 90);
+  }
+  let n = 0, r = null;
+  for (let i = 0; i < 40 && (await read(g)).stam < 1; i++) await tick(g, 30);
+  for (; n < 20; n++) { // the button mashed: a press as soon as his hands are his own
+    r = await read(g);
+    const before = r.tele.length;
+    await mouse(g, 'MouseLeft');
+    r = await read(g);
+    if (!since(r, before, 'hit_start', 'player').length) break;
+    for (let k = 0; k < 90; k++) { await tick(g, 1); if ((await read(g)).st === 'idle') break; }
+  }
+  check('mashed, a handful of jabs empties him, and the next press is no blow', n >= 6 && n <= 10 && r.stam < 0.18, [n, r.stam]);
+  const back = async (steps) => { const a = (await read(g)).stam; await tick(g, steps); return ((await read(g)).stam - a) / (steps / 60); };
+  const plain = await back(60);
+  await mouse(g, 'MouseRight', 'down');
+  const guarded = await back(60);
+  await mouse(g, 'MouseRight', 'up');
+  check('it comes back at 0.12 a second, and twice that with his hands up', Math.abs(plain - 0.12) < 0.005 && Math.abs(guarded - 0.24) < 0.01, [plain, guarded]);
+}, 'between');
+await scene('a blocked blow', async (g) => {
+  await blow(g, 'MouseLeft', null);
+  // the guard held well before his blow, then raised in the last moment before it
+  const met = async (late) => {
+    for (let i = 0; i < 1500; i++) {
+      let r = await read(g);
+      if (r.foe.st === 'windup' && r.st === 'idle' && r.foe.left > 0.4) {
+        const heavy = r.foe.heavy;
+        if (late) for (let k = 0; k < 90 && r.foe.st === 'windup' && r.foe.left > 0.1; k++) { await tick(g, 1); r = await read(g); }
+        const n = r.tele.length;
+        await mouse(g, 'MouseRight', 'down');
+        let was = null, now = null;
+        for (let k = 0; k < 90; k++) { was = await read(g); await tick(g, 1); now = await read(g); if (since(now, n, 'block', r.foe.id || 'terry').length) break; }
+        const ok = since(now, n, 'block', 'terry').length === 1;
+        const moved = Math.hypot(now.frank.x - was.frank.x, now.frank.z - was.frank.z);
+        if (ok && heavy && !late) await shot(g, 'a-blocked-heavy');
+        await mouse(g, 'MouseRight', 'up');
+        await tick(g, 4);
+        if (ok) return { heavy, lost: was.stam - now.stam, moved, st: now.st };
+      }
+      await tick(g, 1);
+    }
+    return null;
+  };
+  let early = null, jolt = null, late = null;
+  for (let i = 0; i < 8 && !(early && jolt); i++) { const m = await met(false); if (!m) break; if (m.heavy) jolt = jolt || m; else early = early || m; }
+  check('a blow met by a guard already up drains his wind by its weight', [early, jolt].filter(Boolean).every((m) => m.lost > 0.01 && m.lost < 0.14), [early, jolt]);
+  check('and a blocked heavy one jolts him back a little, his guard still up', !jolt || (jolt.moved > 0.05 && jolt.moved < 0.4 && jolt.st === 'block'), jolt);
+  late = await met(true);
+  check('a guard raised in the last 0.15 s before the blow costs no wind', !!late && late.lost <= 0, late);
 });
 
 // ---- the slip goes to the side held ----

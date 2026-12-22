@@ -513,7 +513,6 @@ export const RULES = {
     // round 5 (18 Nov): a debtor with someone bigger behind him (Lee, courted by Cammack's lads) holds his ground
     backedNerveAdded: 0.3,
     // round 4: things to hand in a fight (melee sheet C12: chair 1 to 3 blows, brick 2 to 5, a pipe does not break)
-    grabReachMetres: 1.1,
     grabRealSeconds: 0.5,
     grabLineRealSeconds: 2,
     chairBreaksAfterBlows: 2,
@@ -534,11 +533,8 @@ export const RULES = {
     setOnNoiseCarriesMetres: 24,
     ladsFirstMoveAfterRealSecondsAtLeast: 0.8,
     ladsFirstMoveAfterRealSecondsAtMost: 1.6,
-    tooTiredBelowStamina: 0.15,
     heavyWindUpRealSeconds: 0.7, // round 3: inside the heavy band 0.63 to 0.85 s (melee sheet C2; KCD2 unarmed about 0.75)
     lightWindUpRealSeconds: 0.28, // round 3: inside the jab band 0.25 to 0.40 s (C2; a real jab about 0.36 s whole)
-    heavyStaminaCost: 0.28,
-    lightStaminaCost: 0.11, // round 3: 7 jabs from full to tired (C11 band 6 to 10)
     dodgeBackMetres: 1.6,
     dodgeRealSeconds: 0.3,
     dodgeCoolDownRealSeconds: 0.9,
@@ -556,9 +552,6 @@ export const RULES = {
     othersFleeChance: 0.6,
     killNoiseCarriesMetres: 20,
     ladderEndsBeyondMetres: 7,
-    blockStaminaCostPerRealSecond: 0.05,
-    staminaBackPerRealSecond: 0.16, // round 3: tired to full in about 6 s with the rest (C11 4 to 8 s)
-    staminaRestsAfterSpendRealSeconds: 0.8, // round 3: no getting breath back while still swinging (otherwise jabs never tire him: C11)
     // round 3 (lane, 18 Nov), the melee feel targets: weight, walls, being outnumbered, people watching
     hitStopLightRealSeconds: 0.04, // the freeze on contact, both men held (C3 jab band 0.025 to 0.05)
     hitStopHeavyRealSeconds: 0.09, // C3 heavy band 0.06 to 0.12
@@ -614,7 +607,6 @@ export const RULES = {
     blockWorksWithinFacingRadians: 1.1,
     lidBlockLetsThroughShare: 0.03,
     blockLetsThroughShare: 0.15,
-    blockStaminaCostPerBlow: 0.12,
     openToBlowDamageTimes: 1.5,
     tomStaggerRealSeconds: 0.32,
     tomHurtAtMost: 1.05,
