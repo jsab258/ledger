@@ -8,10 +8,15 @@ import { esc, hourWords, DAYS } from '../util.js';
 import { panel, closePanel, ui , showWatch } from './out.js';
 import { RULES } from '../rules.js';
 import { PIECE as STORY } from './pieces/story.js';
+import { PIECE as LIFE } from './pieces/life.js';
 import { inWords } from './econ.js';
 import { num } from './data.js';
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_BELL = num('code.ledgerx.bell');
 const N_DAY_NOW = num('code.ledgerx.day_now');
+const N_H = num('code.ledgerx.h');
+const N_SFX_ARG_1_0P2 = num('code.ledgerx.sfx_arg_1_0p2');
+const N_SFX_ARG_1_0P5 = num('code.ledgerx.sfx_arg_1_0p5');
 const N_SFX_CLOTH_ARG_1 = num('code.ledgerx.sfx_cloth_arg_1');
 const N_SLICE_ARG_1 = num('code.ledgerx.slice_arg_1');
 
@@ -64,9 +69,11 @@ register({
   loaded() {
     ui.hooks.close = () => closePanel(); // a panel's own button to put it away
   },
-  hourly() {
-    // C2b attempt 2: the chapel bell is played by the Hook's sound list (src/sound_hook.js: chapel_bell at noon and
-    // the Sunday bells, named by their rows); the old unnamed hourly chime (sfx 'bell:...') is retired, one bell only.
+  hourly(h) {
+    // the chapel bell strikes the hours by day (A31); it is a sound, shown in words only with "sound shown" on
+    if (LIFE.fns.time({ hour: h, minute: 0 }).bell && G.settings.soundShown && G.tom.space === 'street') tell(`[the chapel bell: ${hourWords(h)}]`, '');
+    // heard in the mix, by its strokes, wherever he is in the Hook (louder near the chapel)
+    if (LIFE.fns.time({ hour: h, minute: 0 }).bell && G.hooks.sfx) G.hooks.sfx('bell:' + (h % N_H || N_BELL), G.tom.space === 'street' ? N_SFX_ARG_1_0P5 : N_SFX_ARG_1_0P2);
   },
   key(code) {
     if (keyIs(code, 'key.watch', 'the watch')) {

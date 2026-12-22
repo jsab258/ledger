@@ -2201,10 +2201,7 @@
     },
     "lights": "lines about the Christmas lights wait for the lights' own date (one dated happening in 2.1.6, the story lane's date, not set here)",
     "frequency": "a person gives at most one date or Christmas line a day; shared Christmas lines at most one in four of the shared lines from 12 Nov, one in two from 12 Dec (first values)",
-    "topics": "the lights, cards and the last posting day (unverified, not set), the chapel, the turkey and the shops' hours; not presents for children, not drink, not gambling",
-    "shared_christmas_lines_share_one_in_weeks": 4,
-    "shared_christmas_lines_share_one_in_days": 2,
-    "shared_christmas_lines_share_src": "builder's first values (2.1.6; the frequency line above: one in four of the shared lines from 12 Nov, one in two from 12 Dec)"
+    "topics": "the lights, cards and the last posting day (unverified, not set), the chapel, the turkey and the shops' hours; not presents for children, not drink, not gambling"
    },
    "check": "25 Dec 1990 is a Tuesday and 15 Oct 1990 a Monday (checked with Python datetime)",
    "chosen": true
@@ -2327,13 +2324,6 @@
    ],
    "test": "S: no street line starts between 11:00 and 11:10 on 11 Nov and the lines resume at 11:10",
    "src": "events remembrance_sunday (this file); times chosen",
-   "chosen": true
-  },
-  "noon_bell": {
-   "rule": "the chapel bell strikes the noon hour at 12:00 daily in the street",
-   "minute": "12:00",
-   "sound": "chapel_bell",
-   "src": "builder's first value (C2b; 5.5.3 SND-04 noon bell; SOUND-PLAN SND-04)",
    "chosen": true
   }
  },

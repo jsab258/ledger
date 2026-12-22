@@ -2860,30 +2860,9 @@
    "file_ids": [
     "see mixes"
    ],
-   "origin": "synthesis",
+   "origin": "file",
    "note": "the 12 mix records in this file's mixes list; each layer is a cloud-week loop",
-   "chosen": false,
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 12,
-    "loop": true,
-    "layers": [
-     {
-      "layer": "noise",
-      "colour": "pink",
-      "filter": "lowpass",
-      "freq_hz": 420,
-      "gain_db": -30,
-      "attack_s": 0.4,
-      "decay_s": 11,
-      "start_s": 0.0,
-      "q": 0.7,
-      "note": "street bed stand-in while the cloud-week loops are owed; first value (C2b)"
-     }
-    ],
-    "chosen": false,
-    "note": "browser synthesis stand-in for the twelve cloud-week mixes; source.ledgerSound carries the mix id through hookSounds.mix; first value"
-   }
+   "chosen": false
   },
   {
    "id": "bed_docks",
@@ -3325,9 +3304,7 @@
    "target_lufs_m_max": -26,
    "reach_key": "tune:sound.reach.door_open",
    "owner": "a door (map.json doors)",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "door_creak_shop",
@@ -3344,9 +3321,7 @@
    "target_lufs_m_max": -26,
    "reach_key": "tune:sound.reach.door_open",
    "owner": "a shop door",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "door_close_house",
@@ -3366,9 +3341,7 @@
    "target_lufs_m_max": -23,
    "reach_key": "tune:sound.reach.door_close",
    "owner": "a house door",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "door_close_shop",
@@ -3386,9 +3359,7 @@
    "target_lufs_m_max": -23,
    "reach_key": "tune:sound.reach.door_close",
    "owner": "a shop door",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "door_latch_house",
@@ -3406,9 +3377,7 @@
    "target_lufs_m_max": -29,
    "reach_key": "tune:sound.reach.door_latch",
    "owner": "a house door",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "door_latch_shop",
@@ -3427,9 +3396,7 @@
    "target_lufs_m_max": -29,
    "reach_key": "tune:sound.reach.door_latch",
    "owner": "a shop door",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "door_slam",
@@ -3665,9 +3632,7 @@
    "target_lufs_m_max": -25,
    "reach_key": "tune:sound.reach.shop_bell",
    "owner": "a shop door",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "phone_ring_house",
@@ -3686,9 +3651,7 @@
    "reach_key": "tune:sound.reach.phone_ring",
    "owner": "a telephone (the office, the caff, a flat)",
    "note": "the cloud week found no kiosk payphone ring; the house phone stands in (NOTES)",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "phonebox_creak",
@@ -3708,9 +3671,7 @@
    "target_lufs_m_max": -31,
    "reach_key": "tune:sound.reach.door_open",
    "owner": "a phone box (map.json phone_boxes)",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "phonebox_shut",
@@ -3728,9 +3689,7 @@
    "target_lufs_m_max": -23,
    "reach_key": "tune:sound.reach.door_close",
    "owner": "a phone box",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "answering_machine",
@@ -4458,10 +4417,7 @@
      }
     ],
     "chosen": true,
-    "note": "",
-    "loop_timed": true,
-    "loop_timed_src": "builder's first value (C2b attempt 2: layers play by their own start_s, attack_s and decay_s, repeating every length_s, not held)",
-    "timed_note": "each cycle plays the layers at their own timings; the note 'one tick a second' / 'urn and spoon' / 'ratchet and motor' is the pattern"
+    "note": ""
    },
    "origin": "synthesis",
    "target_lufs_m_max": -48,
@@ -5460,9 +5416,7 @@
     "gain_db": 4,
     "under_3": "none"
    },
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "murmur_match",
@@ -5564,9 +5518,7 @@
    "reach_key": "tune:sound.reach.call",
    "owner": "a person",
    "note": "voice-tool line",
-   "chosen": true,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": true
   },
   {
    "id": "water_quay",
@@ -5580,54 +5532,10 @@
     "amb_harbour_night",
     "amb_harbour_rain"
    ],
-   "origin": "synthesis",
+   "origin": "file",
    "target_lufs_m_max": -41,
    "owner": "the water",
-   "chosen": false,
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 12,
-    "loop": true,
-    "layers": [
-     {
-      "layer": "noise",
-      "colour": "brown",
-      "filter": "lowpass",
-      "freq_hz": 260,
-      "gain_db": -30,
-      "attack_s": 0.5,
-      "decay_s": 11,
-      "start_s": 0.0,
-      "q": 0.5,
-      "note": "first value (C2b)"
-     },
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 700,
-      "gain_db": -41,
-      "attack_s": 0.5,
-      "decay_s": 11,
-      "start_s": 0.0,
-      "q": 0.8,
-      "note": "laps; first value (C2b)"
-     }
-    ],
-    "chosen": false,
-    "note": "browser synthesis stand-in for the cloud-week harbour loop; first value"
-   },
-   "place": {
-    "x": 20.0,
-    "y": -9.0,
-    "within_m": 36.0,
-    "hours": [
-     0,
-     24
-    ],
-    "owner": "the water",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note)"
-   }
+   "chosen": false
   },
   {
    "id": "ropes_fenders",
@@ -5678,18 +5586,7 @@
    "origin": "synthesis",
    "target_lufs_m_max": -46,
    "owner": "a moored boat",
-   "chosen": true,
-   "place": {
-    "x": 16.0,
-    "y": -13.0,
-    "within_m": 10.0,
-    "hours": [
-     0,
-     24
-    ],
-    "owner": "a moored boat",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note)"
-   }
+   "chosen": true
   },
   {
    "id": "ship_engine",
@@ -5737,18 +5634,7 @@
    "origin": "synthesis",
    "target_lufs_m_max": -46,
    "owner": "a ship at the quay",
-   "chosen": true,
-   "place": {
-    "x": 13.0,
-    "y": -16.0,
-    "within_m": 12.0,
-    "hours": [
-     0,
-     24
-    ],
-    "owner": "a ship at the quay",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note)"
-   }
+   "chosen": true
   },
   {
    "id": "ship_horn",
@@ -6054,27 +5940,13 @@
      }
     ],
     "chosen": true,
-    "note": "",
-    "loop_timed": true,
-    "loop_timed_src": "builder's first value (C2b attempt 2: layers play by their own start_s, attack_s and decay_s, repeating every length_s, not held)",
-    "timed_note": "each cycle plays the layers at their own timings; the note 'one tick a second' / 'urn and spoon' / 'ratchet and motor' is the pattern"
+    "note": ""
    },
    "origin": "synthesis",
    "target_lufs_m_max": -34,
    "reach_key": "tune:sound.reach.winch",
    "owner": "a winch on the quay",
-   "chosen": true,
-   "place": {
-    "x": 25.0,
-    "y": -12.0,
-    "within_m": 9.0,
-    "hours": [
-     6,
-     20
-    ],
-    "owner": "a winch on the quay",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note)"
-   }
+   "chosen": true
   },
   {
    "id": "crane",
@@ -6117,19 +5989,7 @@
    "target_lufs_m_max": -34,
    "reach_key": "tune:sound.reach.crane",
    "owner": "a dockside crane",
-   "chosen": true,
-   "place": {
-    "x": 28.0,
-    "y": -8.0,
-    "within_m": 10.0,
-    "hours": [
-     7,
-     19
-    ],
-    "owner": "a dockside crane",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note; attempt 2: strikes every 270 game s = 9 real s, between 2 x length_s (8 s) and 12 s)",
-    "play_every_game_s": 270
-   }
+   "chosen": true
   },
   {
    "id": "fish_boxes",
@@ -6184,20 +6044,7 @@
    "target_lufs_m_max": -28,
    "reach_key": "tune:sound.reach.fish_boxes",
    "owner": "the fish dock",
-   "chosen": true,
-   "place": {
-    "x": 24.0,
-    "y": -14.0,
-    "within_m": 8.0,
-    "hours": [
-     6,
-     18
-    ],
-    "owner": "the fish dock",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note; attempt 2: strikes every 90 game s = 3 real s, between 2 x length_s (1.2 s) and 12 s)",
-    "play_every_game_s": 90
-   },
-   "note": ""
+   "chosen": true
   },
   {
    "id": "plant_hum",
@@ -6248,18 +6095,7 @@
    "target_lufs_m_max": -44,
    "reach_key": "tune:sound.reach.plant",
    "owner": "the cold stores plant (cold_stores)",
-   "chosen": true,
-   "place": {
-    "x": 11.0,
-    "y": -18.0,
-    "within_m": 11.0,
-    "hours": [
-     0,
-     24
-    ],
-    "owner": "the cold stores plant (cold_stores)",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note)"
-   }
+   "chosen": true
   },
   {
    "id": "tea_stall",
@@ -6295,26 +6131,12 @@
      }
     ],
     "chosen": true,
-    "note": "",
-    "loop_timed": true,
-    "loop_timed_src": "builder's first value (C2b attempt 2: layers play by their own start_s, attack_s and decay_s, repeating every length_s, not held)",
-    "timed_note": "each cycle plays the layers at their own timings; the note 'one tick a second' / 'urn and spoon' / 'ratchet and motor' is the pattern"
+    "note": ""
    },
    "origin": "synthesis",
    "target_lufs_m_max": -46,
    "owner": "the tea stall (22:00 to 06:00)",
-   "chosen": true,
-   "place": {
-    "x": 18.0,
-    "y": -4.0,
-    "within_m": 7.0,
-    "hours": [
-     22,
-     30
-    ],
-    "owner": "the tea stall (22:00 to 06:00)",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note)"
-   }
+   "chosen": true
   },
   {
    "id": "blow_whoosh",
@@ -6964,35 +6786,14 @@
    "file_ids": [
     "amb_rain_pavement"
    ],
-   "origin": "synthesis",
+   "origin": "file",
    "target_lufs_m_max": -37,
    "owner": "the rain",
    "rules": {
     "gain_db_formula": "20*log10(rain_level/0.6)",
     "drizzle_gain_db": -6.6
    },
-   "chosen": false,
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 12,
-    "loop": true,
-    "layers": [
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 4500,
-      "gain_db": -30,
-      "attack_s": 0.4,
-      "decay_s": 11,
-      "start_s": 0.0,
-      "q": 0.5,
-      "note": "first value (C2b)"
-     }
-    ],
-    "chosen": false,
-    "note": "browser synthesis stand-in for the cloud-week rain loop; first value"
-   }
+   "chosen": false
   },
   {
    "id": "rain_heavy",
@@ -7009,9 +6810,7 @@
    "origin": "file",
    "target_lufs_m_max": -33.5,
    "owner": "the rain",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "rain_awning",
@@ -7026,9 +6825,7 @@
    "origin": "file",
    "target_lufs_m_max": -42,
    "owner": "an awning or porch",
-   "chosen": false,
-   "owed": true,
-   "owed_src": "C2b (SND-33; BUILD-METHOD 4.13): its recording (cloud week) is not in the repository; no recording is fetched, so it plays nothing until his PC file arrives"
+   "chosen": false
   },
   {
    "id": "rain_gutter",
@@ -7040,34 +6837,13 @@
    "file_ids": [
     "amb_rain_gutter"
    ],
-   "origin": "synthesis",
+   "origin": "file",
    "target_lufs_m_max": -47,
    "owner": "a gutter or drainpipe",
    "rules": {
     "starts_when": "rain_level above 0.4 (running water)"
    },
-   "chosen": false,
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 12,
-    "loop": true,
-    "layers": [
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 1200,
-      "gain_db": -32,
-      "attack_s": 0.4,
-      "decay_s": 11,
-      "start_s": 0.0,
-      "q": 2.0,
-      "note": "first value (C2b)"
-     }
-    ],
-    "chosen": false,
-    "note": "browser synthesis stand-in for the cloud-week gutter loop; first value"
-   }
+   "chosen": false
   },
   {
    "id": "rain_car_roof",
@@ -7300,31 +7076,10 @@
     "amb_wind_night",
     "amb_wind_rain"
    ],
-   "origin": "synthesis",
+   "origin": "file",
    "target_lufs_m_max": -46,
    "owner": "the weather",
-   "chosen": false,
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 12,
-    "loop": true,
-    "layers": [
-     {
-      "layer": "noise",
-      "colour": "brown",
-      "filter": "lowpass",
-      "freq_hz": 300,
-      "gain_db": -30,
-      "attack_s": 0.5,
-      "decay_s": 11,
-      "start_s": 0.0,
-      "q": 0.5,
-      "note": "first value (C2b)"
-     }
-    ],
-    "chosen": false,
-    "note": "browser synthesis stand-in for the cloud-week wind loops; first value"
-   }
+   "chosen": false
   },
   {
    "id": "rain_system_rules",
@@ -9432,241 +9187,6 @@
    },
    "chosen": true,
    "origin": "synthesis"
-  },
-  {
-   "id": "landing_stage_creak",
-   "group": "docks",
-   "name": "the landing stage's brow creaking as the stage lifts",
-   "src": "SND-33 (scene 03); builder's first value (C2b)",
-   "kind": "one_shot",
-   "loop": false,
-   "origin": "synthesis",
-   "owner": "the ferry landing stage",
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 2.4,
-    "loop": false,
-    "layers": [
-     {
-      "layer": "osc",
-      "wave": "sawtooth",
-      "freq_hz": 74,
-      "freq_end_hz": 55,
-      "gain_db": -16,
-      "attack_s": 0.3,
-      "decay_s": 2.0,
-      "start_s": 0.0,
-      "lowpass_hz": 400
-     },
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 520,
-      "q": 1.0,
-      "gain_db": -26,
-      "attack_s": 0.2,
-      "decay_s": 1.6,
-      "start_s": 0.0
-     }
-    ],
-    "chosen": true,
-    "note": "a creak of timber and rope; browser synthesis, first values"
-   },
-   "chosen": true,
-   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
-  },
-  {
-   "id": "torch_click",
-   "group": "things",
-   "name": "a pencil torch switching on (the click)",
-   "src": "SND-33 (scene 03); builder's first value (C2b)",
-   "kind": "one_shot",
-   "loop": false,
-   "origin": "synthesis",
-   "owner": "a pencil torch",
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 0.1,
-    "loop": false,
-    "layers": [
-     {
-      "layer": "osc",
-      "wave": "square",
-      "freq_hz": 1800,
-      "gain_db": -24,
-      "attack_s": 0.001,
-      "decay_s": 0.02,
-      "start_s": 0.0
-     },
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "highpass",
-      "freq_hz": 3000,
-      "q": 1.0,
-      "gain_db": -28,
-      "attack_s": 0.001,
-      "decay_s": 0.015,
-      "start_s": 0.0
-     }
-    ],
-    "chosen": true,
-    "note": "a small click; browser synthesis, first values"
-   },
-   "chosen": true,
-   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
-  },
-  {
-   "id": "hose_step",
-   "group": "weather",
-   "name": "a hose running over a step (the fish shop hosing its step)",
-   "src": "SND-33 (scene 04); builder's first value (C2b)",
-   "kind": "one_shot",
-   "loop": false,
-   "origin": "synthesis",
-   "owner": "a hose",
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 4.0,
-    "loop": false,
-    "layers": [
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 1400,
-      "q": 0.8,
-      "gain_db": -26,
-      "attack_s": 0.3,
-      "decay_s": 3.2,
-      "start_s": 0.0
-     },
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "highpass",
-      "freq_hz": 4000,
-      "q": 1.0,
-      "gain_db": -36,
-      "attack_s": 0.3,
-      "decay_s": 3.0,
-      "start_s": 0.0
-     }
-    ],
-    "chosen": true,
-    "note": "running water on stone; browser synthesis, first values"
-   },
-   "chosen": true,
-   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
-  },
-  {
-   "id": "adding_machine",
-   "group": "things",
-   "name": "an adding machine cranked by hand",
-   "src": "SND-33 (scene 04); builder's first value (C2b)",
-   "kind": "one_shot",
-   "loop": false,
-   "origin": "synthesis",
-   "owner": "an adding machine",
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 1.0,
-    "loop": false,
-    "layers": [
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 1800,
-      "q": 2.0,
-      "gain_db": -24,
-      "attack_s": 0.001,
-      "decay_s": 0.03,
-      "start_s": 0.0
-     },
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 1800,
-      "q": 2.0,
-      "gain_db": -25,
-      "attack_s": 0.001,
-      "decay_s": 0.03,
-      "start_s": 0.18
-     },
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 1800,
-      "q": 2.0,
-      "gain_db": -25,
-      "attack_s": 0.001,
-      "decay_s": 0.03,
-      "start_s": 0.36
-     },
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 1800,
-      "q": 2.0,
-      "gain_db": -26,
-      "attack_s": 0.001,
-      "decay_s": 0.03,
-      "start_s": 0.54
-     },
-     {
-      "layer": "osc",
-      "wave": "sawtooth",
-      "freq_hz": 190,
-      "freq_end_hz": 140,
-      "gain_db": -34,
-      "attack_s": 0.02,
-      "decay_s": 0.7,
-      "start_s": 0.0,
-      "lowpass_hz": 800
-     }
-    ],
-    "chosen": true,
-    "note": "ratchet clicks and a crank; browser synthesis, first values"
-   },
-   "chosen": true,
-   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
-  },
-  {
-   "id": "water_tap",
-   "group": "things",
-   "name": "water running from a tap",
-   "src": "SND-33 (scene 04); builder's first value (C2b)",
-   "kind": "one_shot",
-   "loop": false,
-   "origin": "synthesis",
-   "owner": "a tap",
-   "recipe": {
-    "engine": "web_audio",
-    "length_s": 2.6,
-    "loop": false,
-    "layers": [
-     {
-      "layer": "noise",
-      "colour": "white",
-      "filter": "bandpass",
-      "freq_hz": 2200,
-      "q": 0.7,
-      "gain_db": -26,
-      "attack_s": 0.1,
-      "decay_s": 2.4,
-      "start_s": 0.0
-     }
-    ],
-    "chosen": true,
-    "note": "a tap turned on; browser synthesis, first values"
-   },
-   "chosen": true,
-   "chosen_note": "chosen as a browser synthesis stand-in for SND-33 (first values)"
   }
  ],
  "reach_keys": [
@@ -11015,9 +10535,7 @@
    "through_wall_multiplier": 0.7,
    "through_wall_src": "prototype noise.throughAWindowTimes 0.7",
    "chosen": true,
-   "rain_reach_cut_key": "tune:noise.rain_factor",
-   "crossfade_s": 0.6,
-   "crossfade_s_src": "builder's first value (C2b; SND-16 min_crossfade_s 0.5; 0.6 gives margin for the 10 ms sampler)"
+   "rain_reach_cut_key": "tune:noise.rain_factor"
   }
  },
  "mix_rules": {
@@ -11046,9 +10564,7 @@
   },
   "doubling_small_hours": "reference tune:noise.night_factor (2) for 00:00 to 05:00",
   "chosen": false,
-  "street_radio": "no radio layer in any street mix: a radio is heard only as a placed source (radio.sources) at an open door or window near its place; amb_radio_* loops serve as that source's bleed (open_door_bleed_file)",
-  "bed_duck_gain": 0.2,
-  "bed_duck_gain_src": "builder's first value (C2b; SND-24 asks the bed at least 6 dB under the voice; 0.2 is -14 dB)"
+  "street_radio": "no radio layer in any street mix: a radio is heard only as a placed source (radio.sources) at an open door or window near its place; amb_radio_* loops serve as that source's bleed (open_door_bleed_file)"
  },
  "radio": {
   "id": "radio",
@@ -22401,113 +21917,5 @@
    "tune:sound.reach.fight_weapon": "noise.reach_day_m.scuffle"
   },
   "chosen": true
- },
- "sound_rules": {
-  "id": "sound_rules",
-  "src": "builder's first values (C2b; moved from src/sound_hook.js at the attempt 1 check, no value changed)",
-  "rain_light_above_0_1": 0.15,
-  "rain_gutter_above_0_1": 0.4,
-  "place_atten_min": 0.35,
-  "place_atten_spread": 1.2,
-  "tv_walls_atten": 0.7,
-  "weather_fallback_rain_above": 0.45,
-  "weather_fallback_drizzle_above": 0.15,
-  "weather_fallback_src": "builder's first values (C2b; from src/sound_hook.js weatherKeyNow when no weather kind is set, moved at the attempt 1 check)"
- },
- "mix_synth": {
-  "id": "mix_synth",
-  "src": "builder's first values (C2b attempt 2; 5.5.3 SND-01/SND-02: browser noise stand-ins for the owed cloud-week loop files, each at its file's lufs_integrated and its mix layer's gain_db; an audit's ear sets the filters, never the levels)",
-  "layers": {
-   "amb_traffic_day": {
-    "filter": "lowpass",
-    "freq_hz": 350,
-    "q": 0.7
-   },
-   "amb_traffic_night": {
-    "filter": "lowpass",
-    "freq_hz": 200,
-    "q": 0.7
-   },
-   "amb_traffic_rain": {
-    "filter": "lowpass",
-    "freq_hz": 500,
-    "q": 0.7
-   },
-   "amb_harbour_day": {
-    "filter": "bandpass",
-    "freq_hz": 550,
-    "q": 0.5
-   },
-   "amb_harbour_night": {
-    "filter": "lowpass",
-    "freq_hz": 400,
-    "q": 0.7
-   },
-   "amb_harbour_rain": {
-    "filter": "bandpass",
-    "freq_hz": 700,
-    "q": 0.5
-   },
-   "amb_voices_day": {
-    "filter": "bandpass",
-    "freq_hz": 900,
-    "q": 0.8
-   },
-   "amb_voices_night": {
-    "filter": "bandpass",
-    "freq_hz": 700,
-    "q": 1.0
-   },
-   "amb_voices_rain": {
-    "filter": "bandpass",
-    "freq_hz": 800,
-    "q": 1.0
-   },
-   "amb_wind_day": {
-    "filter": "lowpass",
-    "freq_hz": 300,
-    "q": 0.7
-   },
-   "amb_wind_night": {
-    "filter": "lowpass",
-    "freq_hz": 220,
-    "q": 0.7
-   },
-   "amb_wind_rain": {
-    "filter": "lowpass",
-    "freq_hz": 420,
-    "q": 0.7
-   },
-   "amb_gulls_day": {
-    "filter": "bandpass",
-    "freq_hz": 2200,
-    "q": 2.0
-   },
-   "amb_gulls_night": {
-    "filter": "bandpass",
-    "freq_hz": 2200,
-    "q": 2.0
-   },
-   "amb_gulls_rain": {
-    "filter": "bandpass",
-    "freq_hz": 2200,
-    "q": 2.0
-   },
-   "amb_rain_pavement": {
-    "filter": "bandpass",
-    "freq_hz": 4200,
-    "q": 0.5
-   },
-   "amb_rain_awning": {
-    "filter": "lowpass",
-    "freq_hz": 1400,
-    "q": 0.7
-   },
-   "amb_rain_gutter": {
-    "filter": "bandpass",
-    "freq_hz": 1100,
-    "q": 2.0
-   }
-  }
  }
 }

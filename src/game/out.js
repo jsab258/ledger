@@ -25,7 +25,6 @@ export const tomName = out('tomName');
 export const after = out('after');
 export const fade = out('fade');
 export const bubble = out('bubble');
-export const soundWord = out('soundWord');
 // What stands open on the screen (the box that holds the world still, the lines waiting). The systems
 // read it; presentation owns the rest of its view state in ui.js.
 export const ui = { modal: null, subs: [], bubs: [], hooks: {}, camera: null, hudT: 0, wait: false, notes: [] };

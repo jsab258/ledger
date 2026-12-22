@@ -3,7 +3,7 @@
  "step": "C2b",
  "attempt": 2,
  "run": "hb-20261222-1944-verify",
- "written": "2026-12-22T19:58+01:00",
+ "written": "2026-12-22T19:54+01:00",
  "model": "Claude Opus 5.6",
  "check": "6 the audits: decision line B-276 overturned, and B-274's words with it, by talks played in the running game on build 1cdf2853951b. (1) The same date line is said by person after person: six people greeted one after another on Monday 15 October give two lines between them (\"Today is Monday.\" from Ron, Ada and Peter, the date from Rita, Lily and Darren). 3.6.3, ruled: no shared street line is heard twice in one real hour anywhere; the same rule stands in data/timetables.json talk. On the build before C2b their six lines all differ. The cause: src/talk_lines.js fb answers with the date line before it looks at, or writes to, the street's memory of shared lines (here, FBT.sharedBy). (2) The date line reads \"It is the the fifteenth today.\" on every day: src/sound_hook.js dateLine puts \"the \" into date_said and the template has its own. (3) Not a failing item alone, but to mend: a placed loop's loudness is set once, where Frank comes into range (reconcile starts a loop and never changes it), so the cold store plant is -45.6 dB when he walks up to it and -36.5 dB when he is put beside it.",
  "seed": "1990 and 20261207 alike",

@@ -41,7 +41,6 @@ import { LS, PARTS, ledgerRows, peoplePages } from './ledger_screen.js';
 import { measures, activeAsk } from './measures.js';
 import { serialize } from './saving.js';
 import { soundDesk } from './audio.js';
-import { hookSounds, hookPlaces, hornMinutes, litHomes, playLine, dateLine } from './sound_hook.js';
 import { SPOKEN } from './narrate.js';
 import { makeChecks } from './checks.js';
 import { frontUp as fightFrontUp, setOn as fightSetOn, input as fightInput, block as fightBlock, climb as fightClimb, end as fightEnd, grab as fightGrab, faceOf as fightFaceOf, handProps as fightHandProps, takeUp as fightCarried } from './fight.js';
@@ -688,14 +687,6 @@ export function installHook(x) {
     wait,
     // AX-04: the level meters on each bus, the gains as set, and the ways in (for the check at 0 and 100)
     sound: soundDesk,
-    // C2b (The Hook's sound): what the sound rules are playing at the listener, the placed sources, the horn's
-    // minutes, the lit homes, a line's samples and the date's words from the clock
-    hookSounds,
-    hookPlaces,
-    hornMinutes,
-    litHomes,
-    playLine,
-    dateLine,
     // AX-09: the speech events asked for, oldest first (the menu walk's log)
     spoken: () => SPOKEN.map((s) => Object.assign({}, s)),
   };

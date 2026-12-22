@@ -6,7 +6,7 @@
 import { fill, onPad } from '../controls.js';
 import { register, X, tell, hourNow, dayNow, here, P_ } from './core.js';
 import { G } from '../state.js';
-import { sub, soundWord } from './out.js';
+import { sub } from './out.js';
 import { RULES } from '../rules.js';
 import { num } from './data.js';
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
@@ -35,8 +35,7 @@ export function hint(id, text) {
 // Sound shown (A6, 8.4.1): a short word when he makes a loud noise or the street goes quiet. What he hears, never what anybody knows.
 export function soundShown(word) {
   if (!G.settings.soundShown) return false;
-  // C2b (8.4.1; SND-26): the word stands at the screen's edge (an element marked data-door="soundshown")
-  soundWord(word, N_SUB_ARG_3_3);
+  sub('[' + word + ']', '', 'over', N_SUB_ARG_3_3);
   return true;
 }
 // The assists (A6): each changes only its own thing, all off by default.
