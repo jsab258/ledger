@@ -326,8 +326,9 @@ export const christmasShareDivisor = (day) =>
   day >= DAYS_FROM ? CHRISTMAS_TALK.shared_christmas_lines_share_one_in_days : CHRISTMAS_TALK.shared_christmas_lines_share_one_in_weeks;
 // the day that share is counted from: "of the shared lines from 12 Nov", then "from 12 Dec"; null before the run-up
 export const christmasShareFrom = (day) => (day >= DAYS_FROM ? DAYS_FROM : day >= RUNUP_FROM ? RUNUP_FROM : null);
-// the day's next date line comes within this many answers of ordinary small talk, the draw says at which
+// the day's first such line comes within so many answers of small talk that may carry one, and so many go by after it
 export const DATE_WITHIN_ANSWERS = DATES_IN_TALK.said_within_answers;
+export const DATE_ANSWERS_BETWEEN = DATES_IN_TALK.answers_between;
 // 3.6.3 (ruled): no shared street line twice in one real hour anywhere, here in game minutes on the game's own clock
 export const SHARED_LINE_RESTS_MIN =
   (TIMETABLES.talk.shared_line_again_anywhere_after_real_hours * 3600 * 60) / RULES.time.realSecondsPerGameHour;

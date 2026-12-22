@@ -2123,7 +2123,7 @@
    "no real person, event or news (2.1.6); no child, no drink, no gambling (canon content rule); nothing about presents for children"
   ],
   "shared_line_again_anywhere_after_real_hours": 1,
-  "shared_line_again_anywhere_src": "3.6.3 (ruled): no shared street line is heard twice in one real hour anywhere; at the clock's 120 real seconds a game hour that is 1,800 game minutes",
+  "shared_line_again_anywhere_src": "3.6.3 (ruled): no shared street line is heard twice in one real hour anywhere, so on either street; at the clock's 120 real seconds a game hour that is 1,800 game minutes (once a week on each street stays, ER-TALK-02)",
   "weather_small_talk": {
    "situation_keys": [
     "weather_dry",
@@ -2186,8 +2186,10 @@
     "sun": "shops shut; the chapel; the bells; the ferry runs four times"
    },
    "weekday_hooks_src": "timetables.json services, weekly, match, ferry; places.json shop_hours_rule",
-   "said_within_answers": 3,
-   "said_within_answers_src": "builder's first value (C2b attempt 3; 2.1.6: people mention the date): the day's first date, weekday or Christmas line comes at one of its first three answers of ordinary small talk, and the next at one of the three after it while one is free to say; the run's seed draws which. So somebody says it on each day talked and people's own lines are still heard",
+   "said_within_answers": 2,
+   "said_within_answers_src": "builder's first value (C2b attempt 3; 2.1.6: people mention the date): the day's first date, weekday or Christmas line comes at the first or the second answer of ordinary small talk that may carry one, which of them the run's seed draws, so somebody says it on each day talked; a person's own line that Frank has not heard yet goes before it",
+   "answers_between": 2,
+   "answers_between_src": "builder's first value (C2b attempt 3): after such a line at least two answers of small talk go by without one, so people never give the date one after another",
    "christmas": {
     "date": "1990-12-25",
     "weekday": "tue",
