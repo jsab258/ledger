@@ -156,6 +156,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "Three of the fights piece's six rules are reached by no game code. src/game/pieces/fights.js says in its first line that every function is called by game code and every field it returns is read, but stands() (the other man's nerve), breath() and odds() are only listed in src/game/fightx.js's hook table (hook.rules), which nothing in the game reads; only incoming(), counter() and mayLayHandsOn() are called in play (the boxing club's spar and the quiet blow). harness/dead_rules.mjs reads zero on this build because it counts the table's reference as a call; BUILD-METHOD 4.5 counts a reader as live only if it changes simulation state. Either the fight systems call them (B4 builds the fight core) with a word saying which step owns them, or the piece's header and the dead-rules count say they wait for B4."
+    },
+    {
+     "n": 3,
+     "from": "review 20",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The life piece says all of it is used, and two parts are not. src/game/pieces/life.js hot() (how fast each kind of deed cools in the town's talk, A21) is reached only through src/game/life.js's hook table, which no game code reads: no deed cools by its kind in play. sell() works out what the fence would pay and drops it; the price comes from talk.js haggle(). The same fault as A2's finding 2 in the fights piece: harness/dead_rules.mjs counts the hook table's reference as a call. Either the town's talk reads hot(), or the piece says which step will.",
+     "review": "build/REVIEWS/review-20.json"
     }
    ]
   },
@@ -913,6 +921,14 @@
       "by": "hb-20261218-1743-verify",
       "how": "B2f green: the brake lamps oracle passes twice on both seeds"
      }
+    },
+    {
+     "n": 3,
+     "from": "review 20",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The cab's shadow is a hard-edged black slab fixed to its body, and it comes and goes. Off the throttle or braking a straight-edged dark sheet shows under the tail; under power the tail squats and the sheet sinks through the ground, so the cab stands over a faint smudge, and in a turn one corner pokes out. Seed 20261207, by pad, B2's recorded input: slab at steps 380 and 600, none at 100 and 570, a corner at 480. Judged from the harness's own pictures at full size. B4f's Finish (4) already names the slab; this adds when it goes and why, so its mend should cover both.",
+     "review": "build/REVIEWS/review-20.json"
     }
    ]
   },
@@ -1145,7 +1161,17 @@
     "by": "pc3-verify-B3b",
     "build": "d3e10c0d4e6c",
     "checks": "1 guards clean (15 guarded changes, all accounted for: the red commit's own files, the four test changes after the red commit taken as the verifier's amendments with an audit line, the hand-off and its pictures); 2 O1 to O13 twice on both seeds with the same records (1990 cdc866be12b32c2f, 20261207 35d45d6b4fdb07b4), the drive lab's keyboard get-out reading set aside by replay read by hand; one walk run on 20261207 found the keys' names on the pad once at the re-centre drill's Reset, never seen again in five replays (two under load) or a whole re-run; pictures judged by the verifier (no key for the blind judge), 39 screens at 1280 by 720 and 1920 by 1080, pass; 3 route P (1990) and R (20261207) on B1's O2 pass; 4 A1 (O2 alone 2.4 and 1.7 ms), A4, A5, A6, B1, B2 O1 to O4, B3, B2f and B3f O1 to O19 pass on both seeds, B2's O5 to O7 failing identically on the head; 5 faults and page errors 0, door outputs valid (99,743 lines), monitors the same kinds as the head, determinism and numbers lints 0, dead rules 0, data validator 0 in 292 files, cover check 0; 6 no builder decision lines, its choices ruled in one audit line; 7 rows 6.6, 6.1.1, AX-05, AX-09 homed in src/controls.js, no save bump, the hand-off build/HANDOFF-PC3-B3B.md read against the schema (HANDOFF.json still B3f's); 8 no EARLIER-WORK floor. Result file build/VERIFY-PC3-B3B.md."
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 20",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "In the talk panel the Page Up key cap is drawn over the foot of the words 'From the Ledger' on the yellow note: the cap is taller than its line and covers the bottoms of the letters above it. Seed 1990, by keys, at 1280 by 720, with Sheila in Mickey's office; seen in both panel pictures. The same caps in the line of help beside it touch each other from row to row.",
+     "review": "build/REVIEWS/review-20.json"
+    }
+   ]
   },
   {
    "id": "B4",
@@ -6787,6 +6813,32 @@
    },
    "session_ms": "not reported",
    "note": "Finished B4's check from in_hand (neither commit's code moved): B1 O1 to O6 on both seeds and A6 O2 on seed 20261207 pass. B4 green. Pictures: none judged, no B4 oracle has a judged half. While the runs went, the first point of the harness piece due before B4f (the player at true speed) was solved in a scratch copy, for the next role to commit. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1009-review",
+   "role": "review",
+   "step": "review-20",
+   "start": "2026-12-22T10:09+01:00",
+   "end": "2026-12-22T10:22+01:00",
+   "minutes": 14,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 108,
+     "cache_read": 11903727,
+     "cache_write": 324979,
+     "output": 52959
+    },
+    "total": 12281773,
+    "messages": 57,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ab660231-23e3-5b8e-b86a-fa21f688ba9d.jsonl"
+   },
+   "session_tokens_note": "the whole session's own tokens over its two roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Review 20. Three findings: A2, B2, B3b. Not fresh: this session's first role verified B4 and read its notes, so B4's code was left out of the draw. Second role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7233,6 +7285,30 @@
    "findings": [],
    "note": "no new finding; review 9's open finding against C5b (the picture not redrawn when control comes) seen again on the Labs path (the Driving yard and the Chase drill open on the title's street), not counted twice, its mend should cover that path; review 14's (the pale water) seen again; no game code changed since review 18",
    "record": "build/REVIEWS/review-19.json"
+  },
+  {
+   "n": 20,
+   "at": "2026-12-22T10:22+01:00",
+   "by": "hb-20261222-1009-review",
+   "at_builder_minutes": 4973.9,
+   "played": "B2's cab by the pad (P, 20261207), B3b's screen by pad as the Pace drill with a save and restore (S, 1990), A5's talk with Sheila with a reload (R, 1990; N refused by S01's window); 24 keyframes judged",
+   "code": "src/game/pieces/life.js thin; src/qr/camera.js, src/game/kinds/cars.js, src/game/pieces/jobs.js, src/light.js real",
+   "findings": [
+    {
+     "step": "A2",
+     "what": "The life piece says all of it is used, and two parts are not. src/game/pieces/life.js hot() (how fast each kind of deed cools in the town's talk, A21) is reached only through src/game/life.js's hook table, which no game code reads: no deed cools by its kind in play. sell() works out what the fence would pay and drops it; the price comes from talk.js haggle(). The same fault as A2's finding 2 in the fights piece: harness/dead_rules.mjs counts the hook table's reference as a call. Either the town's talk reads hot(), or the piece says which step will."
+    },
+    {
+     "step": "B2",
+     "what": "The cab's shadow is a hard-edged black slab fixed to its body, and it comes and goes. Off the throttle or braking a straight-edged dark sheet shows under the tail; under power the tail squats and the sheet sinks through the ground, so the cab stands over a faint smudge, and in a turn one corner pokes out. Seed 20261207, by pad, B2's recorded input: slab at steps 380 and 600, none at 100 and 570, a corner at 480. Judged from the harness's own pictures at full size. B4f's Finish (4) already names the slab; this adds when it goes and why, so its mend should cover both."
+    },
+    {
+     "step": "B3b",
+     "what": "In the talk panel the Page Up key cap is drawn over the foot of the words 'From the Ledger' on the yellow note: the cap is taller than its line and covers the bottoms of the letters above it. Seed 1990, by keys, at 1280 by 720, with Sheila in Mickey's office; seen in both panel pictures. The same caps in the line of help beside it touch each other from row to row."
+    }
+   ],
+   "note": "Not fresh: the second role of a session whose first role finished B4's check and read its hand-off, decision lines and recovery brief. So no file B4 changed was in the draw of code, and the next fresh review should read B4's code and play its ring. The three parts drawn are not B4's. Judged by this reviewer. seen again, not counted twice: review 9's (the picture not redrawn when control comes, on the Labs path), A1's finding 3 (Tom in the acts' lines), review 4's (Sheila out of the picture in the talk), A5's finding 4 (Frank's line dark blue on grey), review 14's (the pale water).",
+   "record": "build/REVIEWS/review-20.json"
   }
  ],
  "failure_events": [
@@ -7327,6 +7403,10 @@
   {
    "at": "2026-12-18T19:00+01:00",
    "what": "review 16: one finding: B3 (getting into the cab is a 120-step wait with Frank frozen by the rear wheel and the Get in prompt still up, then a jump into the seat; no get-in seen). The step's share out of the green count until a verifier writes its oracle and it is mended."
+  },
+  {
+   "at": "2026-12-22T10:22+01:00",
+   "what": "review 20: three findings: A2 (the life piece's cooling by kind of deed read by nothing in play), B2 (the cab's shadow a hard black slab that sinks through the ground under power; B4f's Finish (4) already names the slab), B3b (a key cap drawn over the words From the Ledger in the talk panel). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
   }
  ],
  "progress": [

@@ -1,0 +1,730 @@
+{
+ "n": 20,
+ "run": "hb-20261222-1009-review",
+ "by": "Claude Opus 5.6",
+ "at": "2026-12-22T10:22+01:00",
+ "head": "stage-1-build f294e272f (B4 green); game build 1feb2c5d21db with the ready-made start",
+ "at_builder_minutes": 4973.9,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3",
+  "B2f",
+  "B3f",
+  "B3b",
+  "B4"
+ ],
+ "independence": "Not fresh: the second role of a session whose first role finished B4's check and read its hand-off, decision lines and recovery brief. So no file B4 changed was in the draw of code, and the next fresh review should read B4's code and play its ring. The three parts drawn are not B4's. Judged by this reviewer.",
+ "played_note": "Three green parts by seed 20261242 (the run's date plus the review's number; Python random.Random(seed).sample of three from twelve parts, B4's ring now among them, then a route and a seed for each from the same generator): B3b's screen by pad by S on 1990 (played as the walking lab's Pace, by random.Random(seed+1)), A5's talk by N on 1990, B2's cab by P on 20261207. N was not tried: S01's window ends at 18:05 and the lamps are full at about 19:04, so the harness refuses it; drawn again from H P S R by random.Random(seed+3): R. The five code files by random.Random(seed+2) from the 97 no earlier review names. One browser at a time.",
+ "played": [
+  {
+   "set": "cab-P-20261207",
+   "part": "B2's cab in the Driving yard",
+   "seed": 20261207,
+   "route": "P",
+   "how": "the frozen cab driver's start by the pad, then B2's recorded input for 600 steps by the pad",
+   "result": {
+    "what": "cab",
+    "startWhy": null,
+    "applied": {
+     "route": "P",
+     "complete": true
+    },
+    "c": {
+     "car": {
+      "x": 57.08673068749659,
+      "y": 88.8714390036594
+     },
+     "faults": 0,
+     "faultList": []
+    },
+    "errors": [],
+    "ok": true,
+    "problems": [],
+    "fails": []
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "part": "B3b's screen by pad: Pace",
+   "seed": 1990,
+   "route": "S",
+   "how": "Labs and Pace entered by the pad, the frozen pace driver carried by the pad, saved and restored at step 250",
+   "result": {
+    "what": "pace",
+    "mark": 250,
+    "steps": 943,
+    "err": null,
+    "appliedS": {
+     "route": "S",
+     "mark": 250,
+     "ticked": 943,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "S",
+       "at": 250,
+       "did": "save",
+       "name": "perturb-S"
+      },
+      {
+       "route": "S",
+       "at": 250,
+       "did": "restore",
+       "name": "perturb-S"
+      }
+     ]
+    },
+    "panels": [
+     {
+      "title": "Pace",
+      "text": ": complete"
+     }
+    ],
+    "errors": [],
+    "ok": true,
+    "problems": [],
+    "fails": []
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "part": "A5's talk with Sheila",
+   "seed": 1990,
+   "route": "R",
+   "how": "New game, the frozen to-sheila driver through route R, then E, Enter and Escape",
+   "result": {
+    "what": "talk",
+    "route": "R",
+    "steps": 8846,
+    "minute": 1003.3166666666666,
+    "err": null,
+    "applied": {
+     "route": "R",
+     "mark": 1936,
+     "replay": 600,
+     "ticked": 8846,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "R",
+       "at": 1936,
+       "did": "save",
+       "name": "perturb-R"
+      },
+      {
+       "route": "R",
+       "at": 2536,
+       "did": "restore",
+       "name": "perturb-R",
+       "back_to": 1936
+      }
+     ]
+    },
+    "errors": [],
+    "ok": true,
+    "problems": [],
+    "fails": []
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-20 (outside git, in the reviewer's copy); one picture kept",
+ "keyframes": [
+  {
+   "set": "cab-P-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the terrace and Mickey's Cars' front, lit and readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner and the Get out prompt by Triangle are whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the run has Frank in the cab in the Driving yard; the picture is still the title's street with a Get out prompt over the wet road (review 9's open finding, not counted again)"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab from behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody on foot"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner names Reset by R1, whole and inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "pulling away under the throttle, as said; the cab has only a faint smudge under it"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab turning right"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody on foot; the cab stands on its wheels"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner names Reset by R1, whole and inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "turning right at step 230, as pressed; a hard-edged dark sheet shows under one side only"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, houses behind the bank"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody on foot; the cab stands on its wheels"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner names Reset by R1, whole and inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "driving on straight, as pressed"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab nearer the lens"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody on foot; the cab stands on its wheels"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner names Reset by R1, whole and inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "brake lamps lit while the brake is held, as said; the dark sheet under it is a straight-edged slab"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab turning left"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody on foot; the cab stands on its wheels"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner names Reset by R1, whole and inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "turning left under power, as pressed; only a dark corner of the slab pokes out by the rear wheel"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab from behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody on foot; the cab stands on its wheels"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner names Reset by R1, whole and inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "under power again; no slab at all under the cab"
+    }
+   }
+  },
+  {
+   "set": "cab-P-20261207",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the yard, the cab from behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody on foot; the cab stands on its wheels"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the banner names Reset by R1, whole and inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "600 steps driven, off the throttle: the slab is back"
+    }
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons and the line whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the terrace, lit and readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the Pace line is whole and names the pad's own controls"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the drill has begun and Frank has control on the quay pavement; the picture is still the title's street (review 9's open finding, not counted again)"
+    }
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the terrace pavement and the quay"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the flags, mid-step"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the Pace line is whole and names the pad's own controls"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking on the dry flags, as told"
+    }
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the pavement, the quay road and the water"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank mid-run, a foot on the kerb"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the Pace line is whole and names the pad's own controls; the door prompt lies over his back but reads"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "running, just after the save and restore at step 250; the drill has moved on"
+    }
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay road and the water"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the Pace line is whole and names the pad's own controls"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "crossing toward the cobbles, as told"
+    }
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay road and the water"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the Pace line is whole and names the pad's own controls"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "crossing toward the cobbles, as told"
+    }
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay road, the setts and the water"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road by the setts"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the Pace line is whole and names the pad's own controls"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "reaching the cobbles, as told"
+    }
+   }
+  },
+  {
+   "set": "padpace-S-1990",
+   "n": 9,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the setts and the water"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the setts by the quay edge"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "\"Pace: complete\" whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "on the cobbles, the drill says complete"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons and the line whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing, the quay wall and the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards at the rail"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "on the landing at step 2,500, just before the reload's replay ends"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay, the shelter and the terrace; the water pales to near white by the wall (review 14's open finding)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the setts beside the crates"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking the quay toward the terrace"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the street, Mickey's ahead"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the wet road, mid-step"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "nearing Mickey's"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front office, lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Sheila seated behind the counter, Frank before it"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompts whole; Tab stands twice, for the pick and for the manners inside it, as the verb book binds both"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at Sheila, her talk offered by E"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office behind the panel"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands at the counter; Sheila is not in the picture (review 4's open finding against A5, not counted again)"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the Page Up key cap lies over the foot of the words From the Ledger on the yellow note"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the talk is open with Sheila and she is not seen (review 4's open finding, not counted again)"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office behind the panel"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands at the counter; Sheila is not in the picture (review 4's open finding against A5, not counted again)"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the Page Up key cap lies over the foot of the words From the Ledger on the yellow note; Frank's line dark blue on grey (A5's open finding 4, not counted again)"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "she answers and is not seen (review 4's open finding, not counted again)"
+    }
+   }
+  },
+  {
+   "set": "talk-R-1990",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office, the counter"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Sheila half behind Frank's head, another woman seated at the desk"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompts and her line whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "out of the talk, control back, she calls after him"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/game/pieces/life.js",
+   "step": "A2 (A3 moved its numbers)",
+   "call": "thin",
+   "why": "its first line says every function is called by game code and every field returned is read. hot() (how a deed cools in talk, A21) is called only through the hook table at src/game/life.js line 169, which nothing in the game reads, so no deed ever cools by kind; and sell() works out a fence's price that it then drops, since crime.js prices by haggle(). The rest (calendar, crowd, paper, shop, hotMark, lost, askWay, time, ride, crash, happening) is called in play. crash() answers only whether the car still drives; its dents are src/drive.js's"
+  },
+  {
+   "file": "src/qr/camera.js",
+   "step": "B2 (B3f its field of view and its look ahead)",
+   "call": "real",
+   "why": "the chase camera on a sprung arm: swings behind the way of travel, shortens before walls, steps round posts, free look on the right stick, the view widening by speed; run by src/cabcam.js every step"
+  },
+  {
+   "file": "src/game/kinds/cars.js",
+   "step": "A1 (A3 its numbers)",
+   "call": "real",
+   "why": "five kinds of act, each written by src/game/cars.js, numbers from the tune; two of its lines still call Frank Tom, A1's open finding 3, not counted again"
+  },
+  {
+   "file": "src/game/pieces/jobs.js",
+   "step": "A2 (A3 its numbers)",
+   "call": "real",
+   "why": "a job as a small graph of saved states: checked when written, taken, opened, done, failed or late, each with its Ledger line; all six functions called by jobsx.js and fares.js"
+  },
+  {
+   "file": "src/light.js",
+   "step": "A1 (A3 its numbers)",
+   "call": "real",
+   "why": "one light field baked from the lamps, windows and walls; the same numbers draw the lamp pools and say how well he is seen"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "A2",
+   "kind": "thin",
+   "what": "The life piece says all of it is used, and two parts are not. src/game/pieces/life.js hot() (how fast each kind of deed cools in the town's talk, A21) is reached only through src/game/life.js's hook table, which no game code reads: no deed cools by its kind in play. sell() works out what the fence would pay and drops it; the price comes from talk.js haggle(). The same fault as A2's finding 2 in the fights piece: harness/dead_rules.mjs counts the hook table's reference as a call. Either the town's talk reads hot(), or the piece says which step will."
+  },
+  {
+   "n": 2,
+   "step": "B2",
+   "kind": "rubric",
+   "what": "The cab's shadow is a hard-edged black slab fixed to its body, and it comes and goes. Off the throttle or braking a straight-edged dark sheet shows under the tail; under power the tail squats and the sheet sinks through the ground, so the cab stands over a faint smudge, and in a turn one corner pokes out. Seed 20261207, by pad, B2's recorded input: slab at steps 380 and 600, none at 100 and 570, a corner at 480. Judged from the harness's own pictures at full size. B4f's Finish (4) already names the slab; this adds when it goes and why, so its mend should cover both.",
+   "picture": "build/diag/review-20-f2.jpg"
+  },
+  {
+   "n": 3,
+   "step": "B3b",
+   "kind": "rubric",
+   "what": "In the talk panel the Page Up key cap is drawn over the foot of the words 'From the Ledger' on the yellow note: the cap is taller than its line and covers the bottoms of the letters above it. Seed 1990, by keys, at 1280 by 720, with Sheila in Mickey's office; seen in both panel pictures. The same caps in the line of help beside it touch each other from row to row.",
+   "picture": "build/diag/review-20-f3.jpg"
+  }
+ ],
+ "carried": "seen again, not counted twice: review 9's (the picture not redrawn when control comes, on the Labs path), A1's finding 3 (Tom in the acts' lines), review 4's (Sheila out of the picture in the talk), A5's finding 4 (Frank's line dark blue on grey), review 14's (the pale water)."
+}
