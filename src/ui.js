@@ -918,4 +918,18 @@ export function showFaults(list) {
   if (body) body.textContent = text;
 }
 // The systems reach the screen only through game/out.js (9.13.1: no layer calls upward).
-plug({ sub, say, choose, scene, panel, closePanel, showWatch, noted, tomName, after, fade, bubble });
+// C2b (8.4.1; SND-26): a sound shown in words at the screen's edge, an element the harness reads by its mark;
+// its time runs with the game's steps, as a subtitle's does (tickTimers)
+export function soundWord(word, secs) {
+  if (!word) return false;
+  const el = document.createElement('div');
+  el.className = 'soundshown';
+  el.setAttribute('data-door', 'soundshown');
+  el.textContent = String(word);
+  el.style.cssText = 'position:fixed;left:12px;top:46%;max-width:22vw;z-index:60;padding:3px 8px;background:rgba(8,8,10,.62);color:#fff;font:600 14px/1.25 Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;pointer-events:none';
+  document.body.appendChild(el);
+  const lasts = secs || 3;
+  ui.subs.push({ el, t: lasts, secs: lasts, born: performance.now(), who: '', text: String(word), cls: 'soundshown' });
+  return true;
+}
+plug({ sub, say, choose, scene, panel, closePanel, showWatch, noted, tomName, after, fade, bubble, soundWord });

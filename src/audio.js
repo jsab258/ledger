@@ -29,6 +29,11 @@ let master,
   radioBus,
   mus,
   rev,
+  roomWet = null,
+  roomBus = null,
+  wetTarget = 0,
+  wetPlan = null,
+  duckK = 1,
   rainG,
   rainF,
   seaG,
@@ -92,10 +97,17 @@ export function initAudio() {
   }
   rev = c.createConvolver();
   rev.buffer = ir;
-  const rg = c.createGain();
-  rg.gain.value = 0.5;
-  rev.connect(rg);
-  rg.connect(master);
+  // C2b (5.5.4; SND-16): one shared reverb, its wet level one gain marked for the check (O4), ramped at a door
+  roomWet = c.createGain();
+  roomWet.gain.value = 0;
+  roomWet.ledgerReverbWet = true;
+  rev.connect(roomWet);
+  roomWet.connect(master);
+  wetTarget = 0;
+  wetPlan = null;
+  // room tones and the wall clock: their own way to the effects bus, clear of the street's lowpass
+  roomBus = c.createGain();
+  roomBus.connect(BUS.effects.out);
   for (const name in BUS) BUS[name].wet.connect(rev);
   worldWet = c.createGain();
   worldWet.gain.value = 0.1;
@@ -456,8 +468,13 @@ export function playRow(id, loud = 1) {
       // B-247: the layer's quiet tail held to the row's own length_s (its last 0.08 s the fade), fight rows only
       hold = r.group === 'fight' ? Math.max(0, len - (l.start_s || 0) - 0.08) : 0,
       o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id, hold, tail: hold ? TAIL_SHARE : 0, fight: r.group === 'fight', rowHold };
-    if (l.layer === 'osc') tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, dur, vol, o);
-    else if (l.layer === 'noise') burst(l.freq_hz || 800, l.q || 1, dur, vol, { ...o, type: l.filter || 'bandpass' });
+    // C2b (SND-36): a layer with repeat_every_s and repeats is struck again at each interval (sunday_bells)
+    const reps = Math.max(1, l.repeats || 1), every = l.repeat_every_s || 0;
+    for (let k = 0; k < reps; k++) {
+      const oo = k ? { ...o, at: (l.start_s || 0) + k * every } : o;
+      if (l.layer === 'osc') tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, dur, vol, oo);
+      else if (l.layer === 'noise') burst(l.freq_hz || 800, l.q || 1, dur, vol, { ...oo, type: l.filter || 'bandpass' });
+    }
   }
   return true;
 }
@@ -474,7 +491,11 @@ export function voice(who, text, loud = 0.6) {
   const base = 110 + ((String(who).length * 37) % 90);
   for (let i = 0; i < n; i++) tone('sawtooth', base + rnd(-14, 26), base + rnd(-20, 20), 0.09, 0.05 * loud, { at: i * 0.11, bus: voiceIn, a: 0.01 });
 }
-const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, force: 0.7, boot: 0.45, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
+const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, force: 0.7, boot: 0.45, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2, car_pass: 0.4 };
+// C2b (8.4.1; SND-26): sound shown, through the page's edge word (src/game/feel.js), only when the assist is on
+const word = (w) => {
+  if (G.hooks && G.hooks.soundShown) G.hooks.soundShown(w);
+};
 export function sfx(name, loud) {
   if (name !== 'tick') heard(name, loud == null ? LOUD[name] || 0.2 : loud);
   if (!A.ctx) return;
@@ -538,6 +559,7 @@ function sfxParts(name, loud) {
       break;
     // B3 (1.2.10): a locked car forced open, the sounds.json row door_forced (SND-18), named on its sources so mix() hears it
     case 'force':
+      word('a door forced'); // C2b (8.4.1; SND-26): sound shown for Frank's loud noise
       tone('sine', 62, 30, 0.5, 0.55, { bus: world, ledger: 'door_forced' });
       burst(350, 1, 0.35, 0.4, { bus: world, type: 'lowpass', ledger: 'door_forced' });
       burst(2200, 1, 0.1, 0.28, { at: 0.04, bus: world, ledger: 'door_forced' });
@@ -549,9 +571,15 @@ function sfxParts(name, loud) {
       burst(1400, 1, 0.08, 0.3, { bus: world, ledger: 'car_boot' });
       break;
     case 'shout':
+      word('a shout'); // C2b (8.4.1; SND-26): a shout heard
       tone('sawtooth', 250, 170, 0.26, 0.2, { bus: world, a: 0.02 });
       tone('sawtooth', 505, 340, 0.22, 0.07, { bus: world, a: 0.02 });
       burst(1100, 2.2, 0.2, 0.2, { bus: world, type: 'bandpass' });
+      break;
+    // C2b (8.4.1; SND-26; SND-11): a car heard passing, the sounds.json row car_pass
+    case 'car_pass':
+      word('a car');
+      playRow('car_pass', loud == null ? 0.5 : loud);
       break;
     case 'thud':
       tone('sine', 110, 45, 0.2, 0.5, { bus: world });
@@ -822,4 +850,162 @@ export function cabGearDip(rpm = ENGINE_IDLE_RPM) {
 }
 export function stopCabAudio() {
   if (cabEng && A.ctx) cabEng.gain.gain.setTargetAtTime(0.0001, A.ctx.currentTime, 0.04);
+}
+
+// ---------- C2b: The Hook's sound (SND-01 to 04, 16, 17, 24, 26, 31, 33 to 35, 5.5.3, 5.5.4, 5.5.7, 8.4.1) ----------
+// The recipe rows of data/sounds.json as live sounds: a loop row is sustained at its recipe's layer gains while its
+// rule holds (startRecipeLoop / stopRecipeLoop), a one-shot row is made through playRow, a spoken line's samples
+// play on the voices bus by the road an arrived voice file takes (playLineSamples). All sources carry their row id
+// (source.ledgerSound) so the harness's mix() hears them by name. Beds lower under a spoken line (setBedDuck).
+const BED_DUCK = (SOUNDS_DATA.mix_rules && SOUNDS_DATA.mix_rules.bed_duck_gain) || 0.2;
+const LOOPS = new Set();
+// a loop row, sustained: every osc or noise layer at its recipe gain, clipped to its own bus (room tones and the
+// wall clock on roomBus, clear of the street's lowpass; everything else on amb)
+export function startRecipeLoop(id, opts = {}) {
+  const r = ROW_OF.get(id), c = A.ctx;
+  if (!r || !r.recipe || !Array.isArray(r.recipe.layers) || !r.recipe.layers.length || !c) return null;
+  const bus = opts.bus === 'room' ? roomBus : amb,
+    scale = (opts.gain == null ? 1 : opts.gain) * (opts.atten == null ? 1 : opts.atten),
+    t = c.currentTime,
+    handle = { id, layers: [], srcs: [], stopped: false };
+  for (const l of r.recipe.layers) {
+    if (l.layer !== 'osc' && l.layer !== 'noise') continue;
+    const vol = Math.pow(10, (l.gain_db || 0) / 20) * scale;
+    if (!(vol > 0)) continue;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    const a = Math.min(0.3, Math.max(0.01, l.attack_s || 0.05));
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * duckK), t + a);
+    let src, f;
+    if (l.layer === 'osc') {
+      src = c.createOscillator();
+      src.type = l.wave || 'sine';
+      src.frequency.setValueAtTime(l.freq_hz || 220, t);
+      if (l.lowpass_hz) {
+        f = c.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.value = l.lowpass_hz;
+        src.connect(f);
+        f.connect(g);
+      } else src.connect(g);
+    } else {
+      src = c.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+      f = c.createBiquadFilter();
+      f.type = l.filter || 'bandpass';
+      f.frequency.value = l.freq_hz || 600;
+      f.Q.value = l.q || 1;
+      src.connect(f);
+      f.connect(g);
+    }
+    g.connect(bus);
+    src.ledgerSound = id;
+    src.start(t, l.layer === 'noise' ? Math.random() * 2 : 0);
+    handle.layers.push({ g, vol });
+    handle.srcs.push(src);
+  }
+  if (!handle.layers.length) return null;
+  LOOPS.add(handle);
+  return handle;
+}
+export function stopRecipeLoop(handle) {
+  if (!handle || handle.stopped || !A.ctx) return;
+  handle.stopped = true;
+  LOOPS.delete(handle);
+  const now = A.ctx.currentTime;
+  for (const l of handle.layers) {
+    try {
+      l.g.gain.cancelScheduledValues(now);
+      l.g.gain.setTargetAtTime(0.0001, now, 0.02);
+    } catch (e) {
+      void e;
+    }
+  }
+  for (const s of handle.srcs) {
+    try {
+      s.stop(now + 0.15);
+    } catch (e) {
+      void e;
+    }
+  }
+}
+// SND-24: the beds at least 6 dB under a spoken line (the duck value in data/sounds.json mix_rules.bed_duck_gain)
+export function setBedDuck(on) {
+  duckK = on ? BED_DUCK : 1;
+  if (!A.ctx) return;
+  const now = A.ctx.currentTime;
+  for (const h of LOOPS)
+    for (const l of h.layers) {
+      try {
+        l.g.gain.cancelScheduledValues(now);
+        l.g.gain.setTargetAtTime(Math.max(0.0002, l.vol * duckK), now, 0.04);
+      } catch (e) {
+        void e;
+      }
+    }
+}
+// SND-24 / 4.13: a line's samples (a Float32Array, one channel) played by the road an arrived voice file takes:
+// a buffer source on the voices bus, named voice.<speaker>, with the beds ducked for its length
+let duckTimer = 0;
+export function playLineSamples({ who, samples, rate } = {}) {
+  const c = A.ctx;
+  if (!c || !samples || !samples.length) return false;
+  if (c.state === 'suspended')
+    try {
+      c.resume();
+    } catch (e) {
+      /* no gesture */
+    }
+  const sr = rate || 24000,
+    buf = c.createBuffer(1, samples.length, sr);
+  buf.getChannelData(0).set(samples);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.connect(voiceIn);
+  src.ledgerSound = 'voice.' + String(who || 'someone').toLowerCase();
+  const dur = samples.length / sr;
+  const release = () => {
+    setBedDuck(false);
+    if (duckTimer) {
+      clearTimeout(duckTimer);
+      duckTimer = 0;
+    }
+  };
+  src.onended = release;
+  if (duckTimer) clearTimeout(duckTimer);
+  duckTimer = setTimeout(release, dur * 1000 + 400);
+  setBedDuck(true);
+  src.start();
+  heard('voice', 0.6, who || '');
+  return true;
+}
+// SND-16: the one shared reverb's wet level ramps from wherever it is to the room's wet over crossfade_s (0.6 s),
+// never a jump. Called each step with the target the place calls for (0 in the street).
+export function setRoomWetTarget(wet, dur) {
+  const c = A.ctx;
+  if (!c || !roomWet) return;
+  wet = wet == null ? 0 : wet;
+  if (wet === wetTarget) return;
+  const now = c.currentTime;
+  let cur = wetTarget;
+  if (wetPlan) {
+    const k = Math.max(0, Math.min(1, (now - wetPlan.start) / wetPlan.dur));
+    cur = wetPlan.from + (wetPlan.to - wetPlan.from) * k;
+  }
+  const d = Math.max(0.01, dur || 0.6);
+  try {
+    roomWet.gain.cancelScheduledValues(now);
+    roomWet.gain.setValueAtTime(cur, now);
+    roomWet.gain.linearRampToValueAtTime(wet, now + d);
+  } catch (e) {
+    void e;
+  }
+  wetPlan = { from: cur, to: wet, start: now, dur: d };
+  wetTarget = wet;
+}
+// a making asked for inside a logic step waits for the step's end (holdSounds / makeHeldSounds), as tone and burst do
+export function askMake(fn) {
+  if (held) return void held.push(fn);
+  fn();
 }
