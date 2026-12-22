@@ -685,6 +685,19 @@ export function glowTex() {
   x.fillRect(0, 0, 128, 128);
   return tex(c, false);
 }
+// B4f (Finish 4): what lies under a car, seen from above: dark from side to side and end to end under the body, soft over
+// the last hand's breadth all round, so it is never a sheet with an edge
+export function carShadowTex() {
+  const W = 64, H = 128, c = canvas(W, H), x = c.getContext('2d'), im = x.createImageData(W, H);
+  const soft = (d, from) => {
+    const t = Math.max(0, Math.min(1, (1 - d) / (1 - from)));
+    return t * t * (3 - 2 * t);
+  };
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) im.data[(j * W + i) * 4 + 3] = 255 * 0.82 * soft(Math.abs((i + 0.5) / W - 0.5) * 2, 0.62) * soft(Math.abs((j + 0.5) / H - 0.5) * 2, 0.84);
+  x.putImageData(im, 0, 0);
+  return tex(c, false);
+}
 export function blobTex() {
   const c = canvas(64, 64),
     x = c.getContext('2d'),

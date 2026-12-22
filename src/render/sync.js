@@ -298,7 +298,7 @@ function inHand(c, P, thing) {
 // B4f (Finish 2): what he carries in one hand rides on the seat beside him while he is at the wheel, never unseen. (at: a
 // place in the car's own frame, metres ahead of its middle, to its right and up, given as the scene's x, y, z)
 const SEAT_UP = 0.5;
-const UNDER_MORE_M = [0.25, 1]; // a car's soft shadow, close under it and wide: how far each reaches past its sides and ends
+const UNDER_MORE_M = 0.6; // how much longer and wider than the car its soft shadow is
 function seatThing(t, at) {
   const what = at && t.carry && t.carry !== 'envelope' ? t.carry : null; // the envelope is under his coat, in no hand
   for (const k in S.seatThings || {}) S.seatThings[k].visible = k === what;
@@ -574,9 +574,7 @@ export function syncActors(dt, camera) {
   carLights(S.cab, t.inCar && !labDrive ? n > 0.25 : false, t.inCar && !labDrive && c.braking);
   // B4f (Finish 4): the soft shadow under a car lies on the ground where the car is drawn: in the yard's own frame for the
   // cars there (it lay in the old town's, under nothing), and under each parked car of the street near enough to see
-  const under = (x, y, ang, wide, long) => {
-    for (const more of UNDER_MORE_M) blobs.push([x, streetFootY(x, y), -y - OLD.z, wide + more, long + more, Math.PI - ang]);
-  };
+  const under = (x, y, ang, wide, long) => blobs.push([x, streetFootY(x, y), -y - OLD.z, wide + UNDER_MORE_M, long + UNDER_MORE_M, Math.PI - ang, true]);
   if (!labDrive) blobs.push([c.x, 0, c.z, 2.6, 5, c.ang]);
   else for (const o of [c, ...(G.lab.yardCars || []), ...(G.lab.chase ? [G.lab.chase] : [])]) under(o.x, o.z, o.ang, 1.64, 4.2);
   if (!room) for (const o of UNDER) if (o.root.parent && hyp(o.x, -o.y - OLD.z, cx, cz) < 60) under(o.x, o.y, Math.PI / 2 - o.yaw, o.wide, o.long);

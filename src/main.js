@@ -2359,7 +2359,7 @@ function loop(now) {
   // When no step has run since the last drawn frame the same picture is drawn again only after a longer rest.
   // B4 slice 2 (B-247): and for a short while after a fight sound is made, so the harness's sampler hears it while it sounds;
   // B-250: from its asking, and while a fight row holds on the stepped clock (capped from the last drawn picture)
-  const restFrame = stepped && (now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS) || fightSoundRests(performance.now(), lastDrawEnd));
+  const restFrame = stepped && (now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS) || fightSoundRests(now, lastDrawEnd)); // B4f: by the frame's own clock, so a film at true speed is drawn through a blow
   if (window.LEDGER_NORENDER || restFrame) {
     // the picture is off or resting for this frame: the words on screen still run
     if (ph !== 'title') hud(dt);

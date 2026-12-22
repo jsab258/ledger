@@ -3,7 +3,7 @@
 // the bright spell's sun with its shadows fitted to the view, the spell's sky as F01 draws it, the air by the data
 // with its ceiling in place of fog, and the kinds view).
 // Renderer, weather and time of day: overcast sky, real dusk, sodium lamps striking, rain, mist, gulls, the Humber.
-import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex, ROOM_LAMPS } from './core.js';
+import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex, carShadowTex, ROOM_LAMPS } from './core.js';
 import { stepExtras } from './extras.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -40,6 +40,7 @@ let renderer,
   water,
   gulls = [],
   blobs,
+  carBlobs,
   roomLight;
 // C5b (5.12.4, 5.12.7; B-165): the most streaks a preset draws is the part's 9,000 times the preset's rain density
 // (data/look.json look.rain_streaks, its last number, and look.rain_density)
@@ -278,6 +279,13 @@ export function initRenderer(cv) {
   blobs.frustumCulled = false;
   blobs.count = 0;
   scene.add(blobs);
+  // B4f: and the same under a car, its own shape
+  carBlobs = new THREE.InstancedMesh(blobs.geometry, blobs.material.clone(), 24);
+  carBlobs.material.map = carShadowTex();
+  carBlobs.layers.set(1);
+  carBlobs.frustumCulled = false;
+  carBlobs.count = 0;
+  scene.add(carBlobs);
   for (let i = 0; i < 12; i++) gulls.push(mkGull());
   setQuality(G.settings.quality);
   return { renderer, scene, camera };
@@ -727,18 +735,23 @@ function renderReflection() {
   fx.reflPass = false;
 }
 const dummy = new THREE.Object3D();
+// b: x, y, z, width, length, turn, and true for a car's own shape
 export function setBlobs(list) {
-  let i = 0;
+  let i = 0,
+    n = 0;
   for (const b of list) {
-    if (i >= 140) break;
+    if (b[6] ? n >= 24 : i >= 140) continue;
     dummy.position.set(b[0], b[1] + 0.03, b[2]);
     dummy.scale.set(b[3], 1, b[4] || b[3]);
     dummy.rotation.y = b[5] || 0;
     dummy.updateMatrix();
-    blobs.setMatrixAt(i++, dummy.matrix);
+    if (b[6]) carBlobs.setMatrixAt(n++, dummy.matrix);
+    else blobs.setMatrixAt(i++, dummy.matrix);
   }
   blobs.count = i;
   blobs.instanceMatrix.needsUpdate = true;
+  carBlobs.count = n;
+  carBlobs.instanceMatrix.needsUpdate = true;
 }
 
 let acc = 0,

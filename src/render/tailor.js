@@ -671,7 +671,7 @@ export function tailor(body, joints, sex) {
     }
     let m = clip(wb, f);
     smooth(m, T.sm, 0.5, 0.6);
-    const flareHem = T.tube ? 0.02 : 0.006;
+    const flareHem = 0.006; // B4f: over a skirt too (0.02 stood a coat's body off its own skirt, a split line at the waist)
     inflate(
       m,
       (x, y) =>
