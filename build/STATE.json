@@ -1144,9 +1144,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 3,
-   "slices": 1,
-   "slices_left": 2,
-   "builder_minutes": 357.9,
+   "slices": 2,
+   "slices_left": 1,
+   "builder_minutes": 425.4,
    "need": 12,
    "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -6571,6 +6571,36 @@
    },
    "session_ms": "not reported",
    "note": "B4 attempt 3 slice 1 (preflight OK, its oracles not run there for want of a built game). Paused. By the builder's report, this session having run no oracle itself: the body rule (src/body.js) and the recovery brief's other items are built but for the gaps its hand-off names; decision lines B-256 to B-266. Oracles ran on an earlier commit's build, 7bbafc6d0089, not on the head, f1496d2947cb: seed 1990 O1 to O4 pass, seed 20261207 O1 to O3 pass, the rest had no verdict when the clock stopped them. Not run: route R's O5, the reload and held page tests, A6, B1, B3 and the pad's new controls. Next slice: build the head and run both seeds' oracles first, with no other browser beside them. For a verifier: the save stays at version 5, not 6 as the recovery brief asked, because A6's amended oracle imports src/save_convert.js and so the read-only guard holds that file (B-256). For the advisor: build/DECISIONS.md is 510,536 bytes against the 512,000 cap, so a few more lines will not fit. Read-only guard: only the verifiers' own two pictures in build/diag (d8c689188, 67637b544, before this slice), not touched by the builder, so not restored; hand-off check and commit guard clean. The Agent tool ran the builder in the background, so the session waited for its return. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-0251-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-22T02:52+01:00",
+   "end": "2026-12-22T04:00+01:00",
+   "minutes": 68,
+   "status": "building",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.6 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-22T02:13+01:00",
+   "checkpoint": "0b793d00d",
+   "builder_tokens": 603813,
+   "builder_ms": 4050322,
+   "builder_tokens_split": {
+    "fresh_input": 134,
+    "cache_read": 26784664,
+    "cache_write": 2225365,
+    "output": 174304
+   },
+   "session_tokens": {
+    "fresh_input": 46,
+    "cache_read": 2363507,
+    "cache_write": 306995,
+    "output": 20932
+   },
+   "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261222-0144-build and this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4 attempt 3 slice 2 (preflight OK, its oracles not run there for want of a built game). Paused with one check failing. By the builder's report, this session having run no oracle itself, on the head's build 841a479bb2e4: O1 to O6 by keys pass on both seeds; route R's O5 passes on 20261207 and fails on 1990 (no strike recorded after the reload), as it does on slice 1's head, so it came in during slice 1. The builder's reading: the blow is stopped on the man's guard and only a landed blow writes the strike deed; the mend, in src/fight.js resolveBlow, is not made. The reload test was stopped with no verdict. Not run in this attempt: A6, B1, B3 and b4_held_page.mjs; the page and pad tests not whole on the last build. Built: talk with a pinned man, a dropped thing drawn, the left hand's carrying, a wall between two men, Frank's wind on the design's numbers (B-267, B-268). Next slice, the attempt's last: mend the deed, then every run on that one build, nothing else built. For the advisor: build/DECISIONS.md is 511,570 bytes against the 512,000 cap, too full for another line; builder minutes stand at 425.4 of the 470 his yes allows, less than a full slice, and his word was four more sessions, of which three are used. For a verifier: the save's version (B-256). Read-only guard: only the verifiers' own two pictures in build/diag, not touched by the builder, so not restored; hand-off check and commit guard clean. Second role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7524,7 +7554,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-22T00:13+01:00",
+   "at": "2026-12-22T02:13+01:00",
    "percent": 19
   }
  },
