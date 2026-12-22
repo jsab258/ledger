@@ -84,7 +84,7 @@
    "chosen": true,
    "prompt": "prompt.force_door"
   },
-  "three_ways_in": "every locked break-in room has key_lent_or_copied (Ian Megginson, who knows every lock; a copy cut at the ironmonger for 1.50), key_lifted (a held pocket lift of about 2 s) and force; where a routine leaves a way open there is also back_way",
+  "three_ways_in": "every locked break-in room has key_lent_or_copied (Ian Megginson, who cuts one only from a key he holds, G14 rule 5; a copy cut at the ironmonger for 1.50), key_lifted (a held pocket lift of about 2 s) and force; where a routine leaves a way open there is also back_way",
   "owner_warn": {
    "private": "first warning at 5 s after the sighting, second at 15 s, then the owner or a neighbour calls someone or acts by 30 s at worst; warnings reset when Tom is out of sight; the sighting is kept for good",
    "forbidden": "no first warning; second warning at 5 s, then acts by 30 s",
@@ -722,7 +722,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -1032,7 +1032,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -1395,7 +1395,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -3103,7 +3103,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -3377,7 +3377,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -3663,7 +3663,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -3955,7 +3955,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -3995,7 +3995,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -4247,7 +4247,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -4511,7 +4511,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -4774,7 +4774,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -5016,7 +5016,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -5471,7 +5471,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -5510,7 +5510,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -5949,7 +5949,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -5988,7 +5988,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -6406,7 +6406,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -6445,7 +6445,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -6905,7 +6905,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -6944,7 +6944,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -7373,7 +7373,7 @@
      ],
      "key_holder": "the ironmonger",
      "ordinary": true,
-     "note": "Ian Megginson knows every lock and keeps a book",
+     "note": "Ian Megginson knows the locks he has cut for and keeps a book",
      "room": "ironmonger_back"
     }
    ],
@@ -7388,7 +7388,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -7427,7 +7427,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -8493,7 +8493,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -9089,7 +9089,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -9321,7 +9321,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -9762,7 +9762,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -10686,7 +10686,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -10925,7 +10925,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -11159,7 +11159,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -11369,7 +11369,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -11846,7 +11846,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -11885,7 +11885,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -12356,7 +12356,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -12641,7 +12641,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -12923,7 +12923,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -13183,7 +13183,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -13443,7 +13443,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -13708,7 +13708,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -13991,7 +13991,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -14262,7 +14262,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -14522,7 +14522,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -14779,7 +14779,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -15029,7 +15029,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -15281,7 +15281,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -15493,7 +15493,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -15812,7 +15812,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -16068,7 +16068,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -16370,7 +16370,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"
@@ -16653,7 +16653,7 @@
      "ways_in": [
       {
        "way": "key_lent_or_copied",
-       "from": "Ian Megginson (knows every lock on the street)",
+       "from": "Ian Megginson (cuts one only from a key he holds)",
        "cost_gbp": 1.5,
        "person_ref": true,
        "note": "a copy cut at the ironmonger counter (prompt.counter_key), or the owner lends it"

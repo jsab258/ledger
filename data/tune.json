@@ -9184,10 +9184,10 @@
   },
   {
    "key": "law.bought.harker.uses",
-   "value": 99,
+   "value": 1,
    "unit": "number",
    "group": "law",
-   "src": "prototype game/tune/law.js:bought.harker.uses",
+   "src": "2.6.8 (looks away once); police.json bought_look_away; was 99, prototype game/tune/law.js:bought.harker.uses",
    "basis": "none",
    "chosen": false,
    "status": "working"
@@ -9723,10 +9723,10 @@
   },
   {
    "key": "rise.holdup_from_rung",
-   "value": 2,
+   "value": 1,
    "unit": "number",
    "group": "rise",
-   "src": "prototype game/tune/rise.js:holdupFromRung",
+   "src": "WI-P05 (robbery at any rung); his ruling of 25 Nov 2026 (from the start); was 2, prototype game/tune/rise.js:holdupFromRung",
    "basis": "none",
    "chosen": false,
    "status": "working"
