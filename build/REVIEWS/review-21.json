@@ -1,0 +1,920 @@
+{
+ "n": 21,
+ "run": "hb-20261222-1443-review",
+ "by": "Claude Opus 5.6",
+ "at": "2026-12-22T15:06+01:00",
+ "head": "stage-1-build fedbec884 (B4 green; B4f set aside, not merged); game build 1feb2c5d21db with the ready-made start",
+ "at_builder_minutes": 5108.5,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3",
+  "B2f",
+  "B3f",
+  "B3b",
+  "B4"
+ ],
+ "independence": "Fresh: the first role of its session; no hand-off, progress or decision file was read. Judged by this reviewer.",
+ "played_note": "B4's ring was taken without a draw, as review 20 asked; the other two parts by random.Random(20261243) from twelve green parts, with a route and seed for each from the same generator: the ring P on 20261207, C5b's street S on 20261207, A5's talk S on 1990. From behind (R, 1990) was the reviewer's own second look at the ring. Code by random.Random(20261244): three from the files B4 changed and two from those no earlier review names. One browser at a time.",
+ "played": [
+  {
+   "set": "ring-P-20261207",
+   "part": "B4's Fight ring: One on one",
+   "seed": 20261207,
+   "route": "P",
+   "how": "Labs and the scene entered by the pad, then a jab, a heavy, the guard held and blows by the pad until the man went down",
+   "result": {
+    "err": null,
+    "steps": 1196,
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      }
+     ]
+    },
+    "faults": [],
+    "errors": [],
+    "ok": true,
+    "problems": [],
+    "fails": []
+   }
+  },
+  {
+   "set": "behind-R-1990",
+   "part": "B4's Fight ring: From behind (a second look at the ring)",
+   "seed": 1990,
+   "route": "R",
+   "how": "the frozen driver through a save and a reload, then up behind him, the choke to the knock-out, and let go",
+   "result": {
+    "err": null,
+    "steps": 1073,
+    "applied": {
+     "route": "R",
+     "mark": 197,
+     "replay": 120,
+     "ticked": 1073,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "R",
+       "at": 197,
+       "did": "save",
+       "name": "perturb-R"
+      },
+      {
+       "route": "R",
+       "at": 317,
+       "did": "restore",
+       "name": "perturb-R",
+       "back_to": 197
+      }
+     ]
+    },
+    "faults": [],
+    "errors": [],
+    "ok": true,
+    "problems": [],
+    "fails": []
+   }
+  },
+  {
+   "set": "street-S-20261207",
+   "part": "C5b's street along S01's walk",
+   "seed": 20261207,
+   "route": "S",
+   "how": "New game, the frozen walk driver, saved and restored at step 1,348",
+   "result": {
+    "err": null,
+    "steps": 8240,
+    "applied": {
+     "route": "S",
+     "mark": 1348,
+     "ticked": 8240,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "S",
+       "at": 1348,
+       "did": "save",
+       "name": "perturb-S"
+      },
+      {
+       "route": "S",
+       "at": 1348,
+       "did": "restore",
+       "name": "perturb-S"
+      }
+     ]
+    },
+    "faults": [],
+    "errors": [],
+    "ok": true,
+    "problems": [],
+    "fails": []
+   }
+  },
+  {
+   "set": "talk-S-1990",
+   "part": "A5's talk with Sheila",
+   "seed": 1990,
+   "route": "S",
+   "how": "New game, the frozen to-sheila driver, saved and restored at step 1,768, then E, Enter and Escape",
+   "result": {
+    "err": null,
+    "steps": 8436,
+    "applied": {
+     "route": "S",
+     "mark": 1768,
+     "ticked": 8436,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "S",
+       "at": 1768,
+       "did": "save",
+       "name": "perturb-S"
+      },
+      {
+       "route": "S",
+       "at": 1768,
+       "did": "restore",
+       "name": "perturb-S"
+      }
+     ]
+    },
+    "faults": [],
+    "errors": [],
+    "ok": true,
+    "problems": [],
+    "fails": []
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-21 (outside git, in the reviewer's copy); three pictures kept",
+ "keyframes": [
+  {
+   "set": "ring-P-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons and the line whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "ring-P-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both men stand on the ground, feet flat"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompts whole; the prompts lie across both men but read"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "control given, the man facing him, pad glyphs drawn"
+    }
+   }
+  },
+  {
+   "set": "ring-P-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both men stand on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompts whole; the prompts lie across both men but read"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "two steps after the record has his jab landing, Frank stands with his hands down; the opening blow has no strike pose (finding 3; the still itself may lag the step)"
+    }
+   }
+  },
+  {
+   "set": "ring-P-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both stand on the ground; the coats flare in a shelf at the hips with the trousers through them (B4f's Finish 4, not counted)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the scene banner whole, naming Reset for the device in hand"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the heavy cocked at Frank's right, the man's hands up"
+    }
+   }
+  },
+  {
+   "set": "ring-P-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both on the ground, the man low in his wind-up"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the scene banner whole, naming Reset for the device in hand"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank's hands up in the guard; no fight control is named on screen (B4f's Finish 6, not counted)"
+    }
+   }
+  },
+  {
+   "set": "ring-P-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the man part way down in his fall, caught in the air as a fall is"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "both lines and the banner whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "he goes down and 'He's out.' says so"
+    }
+   }
+  },
+  {
+   "set": "ring-P-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the same moment as frame 6"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "both lines and the banner whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the same step as frame 6: he went down on the sixth blow, so the two captures fell together"
+    }
+   }
+  },
+  {
+   "set": "ring-P-20261207",
+   "n": 8,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "the man flat on the ground, his head behind his collar; Frank upright, clear of him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompt whole, across the man on the ground"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "out cold, his pockets offered by L1"
+    }
+   }
+  },
+  {
+   "set": "behind-R-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons and the line whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "behind-R-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both on the ground, one behind the other"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompts whole; the prompts lie across both men but read"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the man has his back to Frank, as the scene says"
+    }
+   }
+  },
+  {
+   "set": "behind-R-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both on the ground, Frank in a slow step"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompts whole; the prompts lie across both men but read"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "within reach, and the prompt has changed to Take hold of him"
+    }
+   }
+  },
+  {
+   "set": "behind-R-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both stand on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompt whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the choke is on and no arm is near the man's neck (finding 1)"
+    }
+   }
+  },
+  {
+   "set": "behind-R-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both stand on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompt whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the same at the knock-out: two men with raised fists, no hold (finding 1)"
+    }
+   }
+  },
+  {
+   "set": "behind-R-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank's legs stand through the chest and shoulder of the man on the ground (finding 2)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "let go, the man out, his pockets offered"
+    }
+   }
+  },
+  {
+   "set": "behind-R-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the open yard, both men in plain view, the far houses behind"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "the same 5 s later (finding 2)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "banner and prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "still out, as the record says"
+    }
+   }
+  },
+  {
+   "set": "street-S-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons and the line whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "street-S-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the ferry, the landing and the quay"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody near enough to judge"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the ferry coming in, before control"
+    }
+   }
+  },
+  {
+   "set": "street-S-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing, the quay wall and the terrace in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards at the rail"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save line whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the six-second save line still stands on the screen (finding 4)"
+    }
+   }
+  },
+  {
+   "set": "street-S-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "a blue board fills the left and middle of the picture and Frank cannot be found (A4's open finding 2, not counted again)"
+    },
+    "people_grounded": {
+     "pass": false,
+     "why": "Frank is behind the board (the same)"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save line whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the six-second save line still stands on the screen (finding 4)"
+    }
+   }
+  },
+  {
+   "set": "street-S-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the wet quay road, the yard walls and the water, pale near the wall (review 14's open finding)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road, mid-step, his case in his hand"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save line whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the six-second save line still stands on the screen (finding 4)"
+    }
+   }
+  },
+  {
+   "set": "street-S-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay road with Mickey's corner ahead; the water pale to near white (review 14's)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the road, mid-step"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save line whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the six-second save line still stands on the screen (finding 4)"
+    }
+   }
+  },
+  {
+   "set": "street-S-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front, lit, with the taxi bay before it"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the kerb"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the save line and the prompt whole; the line stops just short of Mickey's sign"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the six-second save line still stands on the screen (finding 4)"
+    }
+   }
+  },
+  {
+   "set": "talk-S-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "title plate, five buttons and the line whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "talk-S-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the landing, the quay wall and the terrace in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards at the rail"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words drawn: the save line has gone"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking on after the save and restore"
+    }
+   }
+  },
+  {
+   "set": "talk-S-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay road and the setts; the water pale by the wall (review 14's)"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the setts, mid-step"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words drawn"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "on the way to Quay Street"
+    }
+   }
+  },
+  {
+   "set": "talk-S-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front office, lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Sheila seated behind the counter, Frank before it"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompts whole; Tab stands twice, as the verb book binds both"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at Sheila, her talk offered by E"
+    }
+   }
+  },
+  {
+   "set": "talk-S-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office behind the panel"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the counter; nobody else in the picture"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the Page Up key cap lies over the foot of the words From the Ledger (B3b's open finding 1, not counted again)"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the talk is open with Sheila and she is not seen (review 4's open finding, not counted again)"
+    }
+   }
+  },
+  {
+   "set": "talk-S-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office behind the panel"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the counter; nobody else in the picture"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the same key cap, and Frank's line dark blue on grey (A5's open finding 4); neither counted again"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "she answers and is not seen (review 4's, not counted again)"
+    }
+   }
+  },
+  {
+   "set": "talk-S-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office and the counter"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both women seated behind the counter, partly behind the prompt"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompts and her line whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "out of the talk, control back, she calls after him"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/ledger.js",
+   "step": "A1 (A3 its numbers, B4 the mark on a face)",
+   "call": "real",
+   "why": "the book itself: every entry with a source event, how he knows and how sure, wrong beliefs struck through with the day and reason, 'Nobody saw' held back until it stays so, old saves carried over; B4's knownBy names a stranger by his marked face. Its words still call him Tom (A1's open finding 3, not counted again)"
+  },
+  {
+   "file": "src/fight_save.js",
+   "step": "B4",
+   "call": "real",
+   "why": "packs a running fight with people and things as marks and puts them back as the loaded ones; an old save made in mid-fight lets its men go. Called by src/fight.js and src/saving.js"
+  },
+  {
+   "file": "src/labs.js",
+   "step": "B1 (B3, B3b and B4 added to it)",
+   "call": "real",
+   "why": "the labs menus, the drill goals judged each logic step from where he stands, his pace and the camera, the driving goals from the cab itself, and the footstep names from the map; called by src/main.js"
+  },
+  {
+   "file": "src/game/tune/life.js",
+   "step": "A2 (brought in at A1)",
+   "call": "thin",
+   "why": "most rows are read by the life system and its piece, but eight are read by nothing in the game (finding 5); coolsAfterGameDays reaches only the unused hot(), review 20 finding 1"
+  },
+  {
+   "file": "src/qr/dmath.js",
+   "step": "A1 (used by B2)",
+   "call": "real",
+   "why": "sine, cosine, arctangent, exp and log built from plain arithmetic, used by the cab's physics and camera; its header says the car uses these instead of the browser's own, while src/qr/cab.js, collide.js and world.js still call Math.sin, Math.cos or Math.hypot in places: a note, not a finding"
+  },
+  {
+   "file": "src/fight.js and src/body.js",
+   "step": "B4",
+   "call": "real",
+   "why": "read beyond the five, as review 20 asked: one body rule decides every injury for every man and Frank, with no second count; blows, guard, slip, wind, counters, holds, walls and getting up are stepped on the logic clock and saved. The opening blow's lost strike is finding 3"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "B4",
+   "kind": "rubric",
+   "what": "The choke from behind shows no hold. Fight ring, From behind, seed 1990, route R: one second into the choke and as he goes out, Frank stands behind the man's right shoulder with a fist raised by his own head and his arm nowhere near the man's neck, and the man stands with his own hands up. The record and the prompt (F, Let go) say Frank has him. The cause: src/render/rig.js has one pose for mode 'hold', the arms put out for a collar, used for the choke from behind too; only the choked man gets a lean of his own. CS-13 is a hold round the neck. Rubric fail: action matching state (behind-R-1990 frames 4 and 5).",
+   "picture": "build/diag/review-21-f1.jpg"
+  },
+  {
+   "n": 2,
+   "step": "B4",
+   "kind": "rubric",
+   "what": "A man choked out falls through Frank. Fight ring, From behind, seed 1990, route R: let go at the knock-out, he lies on his back under Frank with both of Frank's legs through his chest and shoulder, and it stays so 5 s later, with 'Go through his pockets' offered. Nothing in src/fight.js holdStep or letGo lays him clear of Frank's feet or steps Frank back. Rubric fail: people grounded (behind-R-1990 frames 6 and 7).",
+   "picture": "build/diag/review-21-f1.jpg"
+  },
+  {
+   "n": 3,
+   "step": "B4",
+   "kind": "rubric",
+   "what": "The blow that opens a fight is never thrown on screen. In the Fight ring, One on one, seed 20261207, the first jab goes from winding up straight to idle at the step it lands (state read every third step: windup to step 13, idle at 16), where a later heavy blow that lands passes through strike. src/fight.js landFree() sets F.st to 'strike', then startFight() sets it back to 'idle' and the pose to 'guard' in the same step; src/render/rig.js puts the arm out only in 'strike' and holds the fist cocked before it. So the man reels from a fist that never leaves Frank's shoulder, and that blow also has no recovery, unlike every other. A heavy blow that opens a fight takes the same path in the code (not played). Shown by the state read and the code; the stepped film agrees, but its picture lags the steps and proves nothing alone. Rubric fail: action matching state (ring-P-20261207 frame 3).",
+   "picture": "build/diag/review-21-f2.jpg"
+  },
+  {
+   "n": 4,
+   "step": "A6",
+   "kind": "rubric",
+   "what": "The line 'The game saves itself after every deed. A deed done stays done.' never leaves the screen if a save is loaded while it is up. It is set to go after 6 s (tech.first_save_notice_real_s). Seed 20261207, S01's walk, route S: saved and restored at step 1,348, just after control came; the line is still there at steps 2,600, 4,200, 5,800 and 7,200 and at Mickey's door at 8,240, over 90 s of play. On seed 1990, saved and restored at step 1,768, it has gone by step 2,500. The cause: src/ui.js dropScenes() drops every running timer at a load and puts away the subtitles, the noted line and the watch, but not #firstsave, whose only way out was its timer. The line carries no data-door mark, so the harness's screen() cannot see it. Rubric fail: action matching state (street-S-20261207 frames 3 to 7).",
+   "picture": "build/diag/review-21-f4.jpg"
+  },
+  {
+   "n": 5,
+   "step": "A2",
+   "kind": "thin",
+   "what": "Eight rows of src/game/tune/life.js are read by nothing: happeningLastsAtMostRealSeconds, somethingNewAtLeastEveryRealMinutes, idleProbeWithinRealSeconds, waitShareAtMost, talkShareAtMost, drivingShareAtMost, bodyFoundAtHour and hourBudgetShares. A search of src, harness, test, data and content finds each name only in that file; four of them were read by the prototype's life piece, whose rules are gone from the game's. So no happening is ended at 120 s by its row and no hour is checked against its budget. The same fault as A2's finding 1 in tune/econ.js. Cut the rows, or name the step that will read them."
+  }
+ ],
+ "carried": "seen again, not counted twice: A4's finding 2 (the blue board), review 14's (the pale water), B3b's finding 1 (the key cap), A5's finding 4 (Frank's line dark blue on grey), review 4's (Sheila out of the picture in the talk), A1's finding 3 (Tom in the Ledger's lines), and B4f's Finish 4 and 6 (trousers through the coat, no fight controls on screen)."
+}

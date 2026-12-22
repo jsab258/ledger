@@ -164,6 +164,14 @@
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The life piece says all of it is used, and two parts are not. src/game/pieces/life.js hot() (how fast each kind of deed cools in the town's talk, A21) is reached only through src/game/life.js's hook table, which no game code reads: no deed cools by its kind in play. sell() works out what the fence would pay and drops it; the price comes from talk.js haggle(). The same fault as A2's finding 2 in the fights piece: harness/dead_rules.mjs counts the hook table's reference as a call. Either the town's talk reads hot(), or the piece says which step will.",
      "review": "build/REVIEWS/review-20.json"
+    },
+    {
+     "n": 4,
+     "from": "review 21",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Eight rows of src/game/tune/life.js are read by nothing: happeningLastsAtMostRealSeconds, somethingNewAtLeastEveryRealMinutes, idleProbeWithinRealSeconds, waitShareAtMost, talkShareAtMost, drivingShareAtMost, bodyFoundAtHour and hourBudgetShares. A search of src, harness, test, data and content finds each name only in that file; four of them were read by the prototype's life piece, whose rules are gone from the game's. So no happening is ended at 120 s by its row and no hour is checked against its budget. The same fault as A2's finding 1 in tune/econ.js. Cut the rows, or name the step that will read them.",
+     "review": "build/REVIEWS/review-21.json"
     }
    ]
   },
@@ -532,6 +540,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "By pad, Save and quit to the title does not keep the week as it stood. Seed 20261207, the frozen S01 walk under route P to Mickey's door (16:44, minute 1004.2, tick 8,182); Start, the pause's 'Save and quit to the title' by the pad's down and A; the storage carried to a fresh page; Continue: Monday. Frank came back on the quay road near the landing at 16:23 (minute 983.0, tick 5,641), 2,541 steps before the quit, so Continue loaded an older save. A6-O2 passes the same flow by keys. Rubric fail: action matching state."
+    },
+    {
+     "n": 3,
+     "from": "review 21",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The line 'The game saves itself after every deed. A deed done stays done.' never leaves the screen if a save is loaded while it is up. It is set to go after 6 s (tech.first_save_notice_real_s). Seed 20261207, S01's walk, route S: saved and restored at step 1,348, just after control came; the line is still there at steps 2,600, 4,200, 5,800 and 7,200 and at Mickey's door at 8,240, over 90 s of play. On seed 1990, saved and restored at step 1,768, it has gone by step 2,500. The cause: src/ui.js dropScenes() drops every running timer at a load and puts away the subtitles, the noted line and the watch, but not #firstsave, whose only way out was its timer. The line carries no data-door mark, so the harness's screen() cannot see it. Rubric fail: action matching state (street-S-20261207 frames 3 to 7).",
+     "review": "build/REVIEWS/review-21.json"
     }
    ]
   },
@@ -1241,7 +1257,33 @@
     "build": "1feb2c5d21db",
     "checks": "1 passes: the read-only guard flags only the verifiers' own two pictures in build/diag; commit guard clean; hand-off valid; 2 passes: O1 to O6 twice on seeds 1990 and 20261207. On 1990 the printed records are byte for byte the same. On 20261207 they differ in one word: O6's list of sounds heard holds a quiet footstep (step.surf_setts.gait_slow_walk) in the second pass only. In the result files everything else, the game's record included, is the same but for the count of sound onsets, which the harness samples in real time (the same ground as attempt 2's check 2); 3 passes: O5 by route R on both seeds, the run that failed attempt 1; O4 and O5 by route P on 20261207; 4 A4 O2 and O4, A5 O1 to O4, A6 O1 to O5, B1 O1 to O6, B2 O2 and O4, B3 O1 to O7, all pass on both seeds; 5 faults 0 and page errors 0 in B4's result files; numbers 0, determinism 0, dead rules 0 (dead_rules.mjs needs --src src), data validator 0 failures, cover check 0, order check 0. Read again on 22 Dec with the same answers (the validator needs --data data; cover check --coverage, --prompt and --data); faults and page errors 0 in B3's two result files; faults and page errors 0 in the last A6 and B1 runs too; 6 B-256 to B-269 accepted (audit line in test/oracles/B4/README.md); 7 code homes found by reading: src/body.js is the one body rule and src/fight.js puts every blow through it (1.3.7, CS-05, CS-31), with the wall line, the reel by side, the grab from the front and the blow at a man on the ground. Golden rows 107 of 107; b4_save_fight.mjs 18 of 18; a1_save_migration.mjs 23 of 23. Not built and named in the hand-off's cannots, to weigh at the end of this check: the ankle grab (CS-08), a crawl on a broken leg (CS-31), and what needs a second man (B5); 8 no floor.",
     "carried": "accepted as named, not silent: the ankle grab (CS-08) and the crawl (CS-31) have no clip; the rest need a second man (B5) or are homed in later steps. Every one of B4's rows has a code home by the row ids in src/. done: the ring looked at by hb-20261222-0643-verify (one on one on both seeds, from behind, blows, a reel, the hold, the choke, a man out). Both men are seen, the wind-up and the guard read (the recovery brief's item 8). Not the blind judge: no B4 oracle has a judged half. One blemish, not a failure: with the man choked out on the ground Frank stands with his arm raised and the prompt still says Let go until F is pressed; for B4f or B5. b4_fight_reload.mjs's one failing case is the test's fault, not the game's: a verifier's probe on both seeds read the man on the ground at that save, and the fresh page holds the fight, the man, Frank and the deeds exactly as they stood. The case is the builder's to mend in the next step that touches the fight. The ladder driver is frozen pressing by count, since the words it looks for are never shown: B4f's verifier makes it steer by the controls B4f puts on screen."
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 21",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The choke from behind shows no hold. Fight ring, From behind, seed 1990, route R: one second into the choke and as he goes out, Frank stands behind the man's right shoulder with a fist raised by his own head and his arm nowhere near the man's neck, and the man stands with his own hands up. The record and the prompt (F, Let go) say Frank has him. The cause: src/render/rig.js has one pose for mode 'hold', the arms put out for a collar, used for the choke from behind too; only the choked man gets a lean of his own. CS-13 is a hold round the neck. Rubric fail: action matching state (behind-R-1990 frames 4 and 5).",
+     "review": "build/REVIEWS/review-21.json"
+    },
+    {
+     "n": 2,
+     "from": "review 21",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "A man choked out falls through Frank. Fight ring, From behind, seed 1990, route R: let go at the knock-out, he lies on his back under Frank with both of Frank's legs through his chest and shoulder, and it stays so 5 s later, with 'Go through his pockets' offered. Nothing in src/fight.js holdStep or letGo lays him clear of Frank's feet or steps Frank back. Rubric fail: people grounded (behind-R-1990 frames 6 and 7).",
+     "review": "build/REVIEWS/review-21.json"
+    },
+    {
+     "n": 3,
+     "from": "review 21",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The blow that opens a fight is never thrown on screen. In the Fight ring, One on one, seed 20261207, the first jab goes from winding up straight to idle at the step it lands (state read every third step: windup to step 13, idle at 16), where a later heavy blow that lands passes through strike. src/fight.js landFree() sets F.st to 'strike', then startFight() sets it back to 'idle' and the pose to 'guard' in the same step; src/render/rig.js puts the arm out only in 'strike' and holds the fist cocked before it. So the man reels from a fist that never leaves Frank's shoulder, and that blow also has no recovery, unlike every other. A heavy blow that opens a fight takes the same path in the code (not played). Shown by the state read and the code; the stepped film agrees, but its picture lags the steps and proves nothing alone. Rubric fail: action matching state (ring-P-20261207 frame 3).",
+     "review": "build/REVIEWS/review-21.json"
+    }
+   ]
   },
   {
    "id": "B4f",
@@ -6997,6 +7039,31 @@
    "session_tokens_note": "the whole session's own tokens over its six roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "B4f attempt 1 slice 2: the story's first walk mended (S01 arrives on both seeds), what is drawn standing and the ground's edge now hold on the story's streets too, O1 to O7 pass on both seeds on the last build by the builder's own runs. Sixth and last role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1443-review",
+   "role": "review",
+   "step": "review-21",
+   "start": "2026-12-22T14:43+01:00",
+   "end": "2026-12-22T15:06+01:00",
+   "minutes": 24,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 71,
+     "cache_read": 8337223,
+     "cache_write": 326672,
+     "output": 38418
+    },
+    "total": 8702384,
+    "messages": 38,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/f2f909cb-6d6a-57d1-be92-fe93eaf13b35.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Review 21. Five findings: B4 three, A6, A2. Fresh: first role of its session. Pictures judged by this reviewer. A first film of the fight was thrown away because its picture lagged the steps; the second lags too, so finding 3 rests on the state read and the code. The keeper was started once with too short a limit and restarted within minutes; the lease never lapsed. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7467,6 +7534,38 @@
    ],
    "note": "Not fresh: the second role of a session whose first role finished B4's check and read its hand-off, decision lines and recovery brief. So no file B4 changed was in the draw of code, and the next fresh review should read B4's code and play its ring. The three parts drawn are not B4's. Judged by this reviewer. seen again, not counted twice: review 9's (the picture not redrawn when control comes, on the Labs path), A1's finding 3 (Tom in the acts' lines), review 4's (Sheila out of the picture in the talk), A5's finding 4 (Frank's line dark blue on grey), review 14's (the pale water).",
    "record": "build/REVIEWS/review-20.json"
+  },
+  {
+   "n": 21,
+   "at": "2026-12-22T15:06+01:00",
+   "by": "hb-20261222-1443-review",
+   "at_builder_minutes": 5108.5,
+   "played": "B4's Fight ring by the pad (P, 20261207) and from behind with a reload (R, 1990), C5b's street along S01's walk with a save and restore (S, 20261207), A5's talk with Sheila with a save and restore (S, 1990); 29 keyframes judged",
+   "code": "src/game/tune/life.js thin; src/ledger.js, src/fight_save.js, src/labs.js, src/qr/dmath.js real, and B4's src/fight.js and src/body.js real",
+   "findings": [
+    {
+     "step": "B4",
+     "what": "The choke from behind shows no hold. Fight ring, From behind, seed 1990, route R: one second into the choke and as he goes out, Frank stands behind the man's right shoulder with a fist raised by his own head and his arm nowhere near the man's neck, and the man stands with his own hands up. The record and the prompt (F, Let go) say Frank has him. The cause: src/render/rig.js has one pose for mode 'hold', the arms put out for a collar, used for the choke from behind too; only the choked man gets a lean of his own. CS-13 is a hold round the neck. Rubric fail: action matching state (behind-R-1990 frames 4 and 5)."
+    },
+    {
+     "step": "B4",
+     "what": "A man choked out falls through Frank. Fight ring, From behind, seed 1990, route R: let go at the knock-out, he lies on his back under Frank with both of Frank's legs through his chest and shoulder, and it stays so 5 s later, with 'Go through his pockets' offered. Nothing in src/fight.js holdStep or letGo lays him clear of Frank's feet or steps Frank back. Rubric fail: people grounded (behind-R-1990 frames 6 and 7)."
+    },
+    {
+     "step": "B4",
+     "what": "The blow that opens a fight is never thrown on screen. In the Fight ring, One on one, seed 20261207, the first jab goes from winding up straight to idle at the step it lands (state read every third step: windup to step 13, idle at 16), where a later heavy blow that lands passes through strike. src/fight.js landFree() sets F.st to 'strike', then startFight() sets it back to 'idle' and the pose to 'guard' in the same step; src/render/rig.js puts the arm out only in 'strike' and holds the fist cocked before it. So the man reels from a fist that never leaves Frank's shoulder, and that blow also has no recovery, unlike every other. A heavy blow that opens a fight takes the same path in the code (not played). Shown by the state read and the code; the stepped film agrees, but its picture lags the steps and proves nothing alone. Rubric fail: action matching state (ring-P-20261207 frame 3)."
+    },
+    {
+     "step": "A6",
+     "what": "The line 'The game saves itself after every deed. A deed done stays done.' never leaves the screen if a save is loaded while it is up. It is set to go after 6 s (tech.first_save_notice_real_s). Seed 20261207, S01's walk, route S: saved and restored at step 1,348, just after control came; the line is still there at steps 2,600, 4,200, 5,800 and 7,200 and at Mickey's door at 8,240, over 90 s of play. On seed 1990, saved and restored at step 1,768, it has gone by step 2,500. The cause: src/ui.js dropScenes() drops every running timer at a load and puts away the subtitles, the noted line and the watch, but not #firstsave, whose only way out was its timer. The line carries no data-door mark, so the harness's screen() cannot see it. Rubric fail: action matching state (street-S-20261207 frames 3 to 7)."
+    },
+    {
+     "step": "A2",
+     "what": "Eight rows of src/game/tune/life.js are read by nothing: happeningLastsAtMostRealSeconds, somethingNewAtLeastEveryRealMinutes, idleProbeWithinRealSeconds, waitShareAtMost, talkShareAtMost, drivingShareAtMost, bodyFoundAtHour and hourBudgetShares. A search of src, harness, test, data and content finds each name only in that file; four of them were read by the prototype's life piece, whose rules are gone from the game's. So no happening is ended at 120 s by its row and no hour is checked against its budget. The same fault as A2's finding 1 in tune/econ.js. Cut the rows, or name the step that will read them."
+    }
+   ],
+   "note": "Fresh: the first role of its session; no hand-off, progress or decision file was read. Judged by this reviewer. seen again, not counted twice: A4's finding 2 (the blue board), review 14's (the pale water), B3b's finding 1 (the key cap), A5's finding 4 (Frank's line dark blue on grey), review 4's (Sheila out of the picture in the talk), A1's finding 3 (Tom in the Ledger's lines), and B4f's Finish 4 and 6 (trousers through the coat, no fight controls on screen).",
+   "record": "build/REVIEWS/review-21.json"
   }
  ],
  "failure_events": [
@@ -7565,6 +7664,10 @@
   {
    "at": "2026-12-22T10:22+01:00",
    "what": "review 20: three findings: A2 (the life piece's cooling by kind of deed read by nothing in play), B2 (the cab's shadow a hard black slab that sinks through the ground under power; B4f's Finish (4) already names the slab), B3b (a key cap drawn over the words From the Ledger in the talk panel). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
+  },
+  {
+   "at": "2026-12-22T15:06+01:00",
+   "what": "review 21: five findings: B4 three (the choke from behind shows no hold; the man choked out lies through Frank's legs; the blow that opens a fight is never thrown on screen), A6 (the first save's line never leaves the screen if a save is loaded while it is up), A2 (eight numbers of the life table read by nothing). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
   }
  ],
  "progress": [
