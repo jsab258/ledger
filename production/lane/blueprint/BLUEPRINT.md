@@ -48,7 +48,7 @@ The prior research inventory (production/lane/blueprint/PRIOR-RESEARCH-INDEX.md)
 | File | Group | Parts | measured | ruled | sourced | decided | pending | unmeasured | out | outside | machinery |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | BLUEPRINT-01-hands.md | What the player does with his hands | 123 | 1 | 15 | 0 | 68 | 26 | 12 | 1 | 0 | 0 |
-| BLUEPRINT-02-town.md | The town under the hood | 135 | 0 | 18 | 3 | 96 | 8 | 10 | 0 | 0 | 0 |
+| BLUEPRINT-02-town.md (2.1 to 2.6) and BLUEPRINT-02b-town.md (2.7 to 2.19) | The town under the hood | 135 | 0 | 18 | 3 | 96 | 8 | 10 | 0 | 0 | 0 |
 | BLUEPRINT-03-story.md | Story and people | 48 | 0 | 17 | 0 | 11 | 11 | 8 | 0 | 1 | 0 |
 | BLUEPRINT-04-place.md | The place | 33 | 0 | 7 | 0 | 7 | 1 | 0 | 0 | 18 | 0 |
 | BLUEPRINT-05-looks-sound.md | How it looks and sounds | 48 | 0 | 7 | 0 | 10 | 0 | 8 | 0 | 23 | 0 |
