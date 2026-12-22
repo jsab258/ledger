@@ -2,36 +2,23 @@
  "kind": "slice",
  "step": "B4f",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261222-1110-build",
+ "slice": 2,
+ "run": "hb-20261222-1258-build",
  "model": "Claude Opus 5.6",
- "written": "2026-12-22T12:19",
- "status": "paused",
+ "written": "2026-12-22T14:06",
+ "status": "ready to verify",
  "what_changed": [
-  "(1) L3 runs only while it is held and stops at its release, as Shift does; the toggle is Settings' Holds as taps.",
-  "(2) The yard's box is lifted, drawn between both his hands with arms and walk suited to it, put in the boot or put down by a prompt; nothing he carries is unseen, at the wheel included.",
-  "(3) In the yard, the ring and the walking drills, with the streets they reach, everything drawn standing stops him, read off the town's own meshes; small things are walked round; locked yard gates stop him, unlocked ones stand open.",
-  "(4) Getting out and in is a movement by the door and the prompt goes with the seat; the coat covers his trousers; the hard slab is gone from under every car. His planted foot was measured by the verifier and is left alone.",
-  "(5) Settings opens with a lit row on a pad; both hold times are rows of data.",
-  "(6) The fight's controls are prompts in the ring and on the street, live before blows too; Show control prompts hides them with the rest.",
-  "(7) He is never stuck after a wreck, no ground's edge can be walked or driven off in the labs, Quay edge is won only by a clean stop, and he is Frank everywhere a player reads.",
-  "The decision lines in full follow here, since the schema's decision_lines takes ids alone and build/DECISIONS.md is at its cap; the advisor files them:",
-  "B-270 | 2026-12-22 11:21 | B4f | 6.6 key.run; AX-05; B4f Finish 1 | Wrong: L3 was a click that toggled the run (key.run, \"a toggle\"). | L3 runs only while it is held, as Shift does. The click that toggles is one setting, Holds as taps (ax.hold_as_tap), off to begin with; it covers the run and the guard, the two holds that are a button's only act, and its line says so. | His word of 21 Dec. | data/verbs.json, ui-text.json, labs.json (the Pace cue); src/controls.js heldAct, main.js padStep, player.js, ui.js, state.js",
-  "B-271 | 2026-12-22 11:22 | B4f | 6.6 key.strike_heavy, key.torch; B4f Finish 5 | Wrong: two holds were bare numbers in the code (320 ms, 0.4 s). | Rows of data: fight.heavy_when_held_ms (data/fight.json) and controls.holds.tap_or_hold_s (data/verbs.json). tune.json is full. | Numbers only in data. | data/fight.json, verbs.json; src/rules.js, controls.js, main.js",
-  "B-272 | 2026-12-22 11:23 | B4f | canon 24 Nov (Frank); A1 finding 3; B4f Finish 7 | Wrong: about 150 strings in src/ called him Tom, the Ledger's among them. | Every string a player can read says Frank, and Frankie where it said Tommy; a week saved before reads the same (src/saving.js restore). Left: src/design_notes_text.js, shown nowhere since B3b; comments and ids. | Tom reads Frank. | src/kinds.js, game/kinds/*, ledger.js, ledger_screen.js, scenes.js, talk*.js, police.js and 25 more",
-  "B-273 | 2026-12-22 11:24 | B4f | 6.11.3 the quay edge; B4f Finish 7 | Silent: what winning the Quay edge is; where its edge is. | Won only by a stop with the cab's nose short of the far side of the yard's hardstanding (y 122), nothing hit and nothing wrecked since the start; else the banner says Missed and why, until the Reset. The cue still says water: the frozen driver reads those words. | A drill's finish must be won. | data/labs.json won_clean; src/labs.js, main.js, drive.js, qr/cab.js",
-  "B-274 | 2026-12-22 11:30 | B4f | 6.11.3; 1.2.3; B4f Finish 7 | Wrong: the cab could go where a man could not stand (the walk's zone ends at y 82), so he was stuck on the spot; and the land ended at y 242 with nothing to stop the cab. | One ground for both in the yard and the ring (drive_yard.bounds), a panel fence drawn where the land would end, and no step onto a place where no ground is drawn, in the labs; a crack his body spans is stepped over. On the story's own streets this too is off for now (B-275). Kevin's cab of the old town, which stopped him here unseen, is out of the walk. | The two players of 21 Dec. | data/labs.json bounds; src/game/mapwalk.js, player.js, render/maptown.js, sync.js, fight.js",
-  "B-275 | 2026-12-22 11:35 | B4f | 1.1.1; B4f Finish 3 | Silent: how the walk learns of the things only the drawing places. | It is read off the town's own meshes when the town is built: every face from 0.25 to 1.9 m over the ground marks its square (a kiosk or an outhouse to its roof). A small thing met square on is walked round by its nearer side. A yard gate is what the map says: locked, it stops him; else it is drawn standing open. The quay's own face, level with the ground, is no such thing. It holds in the yard, the ring and the walking drills with the streets they reach. On the story's own streets it is off for now: the frozen driver of S01's walk steers through what stands on the quay and over its cracks. A vault place's fence is still passed, as before (1.1.8 is not built). | General, with no list to keep in step. | src/render/standing.js, qr/world.js, player.js solidFor and stepRound, render/maptown.js; data/labs.json settings.standing, step_round",
-  "B-276 | 2026-12-22 11:36 | B4f | GV-01; verb:take, put, drop; law 2; B4f Finish 2 | Silent: how a thing for two hands is carried and set down. | He steps to it, bends, lifts it and holds it between both hands (two-bone reach over any clip), walks at 1.3 m/s and never runs; E or Cross puts it down before him or in the open boot. With both hands full no car is offered. What he carries in one hand rides on the seat beside him at the wheel. | Never carried unseen. | src/boot.js, render/rig.js holdBox, render/sync.js; data/labs.json boot.box",
-  "B-277 | 2026-12-22 11:26 | B4f | B4f Finish 6; CS-01; CS-35 | Wrong: the fight's controls were hidden, and Show control prompts hid nothing. Silent: which of them live before blows. | They are prompts like the rest, down the left side. Fronting up, the strike's button names the next rung, the heavy's strikes first (CS-01), and the guard, slip and grab work as in blows. The switch now hides every prompt, at once. | Every button named does what it says. | src/fight.js fightPrompts, frontBody; controls.js, player.js, ui.js, index.html; data/ui-text.json",
-  "B-278 | 2026-12-22 11:40 | B4f | 1.2.3; verb:getin; B4f Finish 4; review 16 on B3 | Silent: what is seen between the seat and the ground. | Out by the driver's own right-hand door (the other if it has no room), in by the nearer side's door (from the left it is built but no run has timed it), as a movement built from the driver's, seated and standing poses, in 1.2.3's times. The door itself stays shut: no clip and no door part. | Smallest honest form. | src/seat.js, player.js, takecar.js, render/rig.js climbPose, sync.js; data/labs.json getin.climb",
-  "B-279 | 2026-12-22 11:42 | B4f | B4f Finish 4; review 20 on B2 | Wrong: a flat near-black sheet was part of every car's body. | Gone from every car. A soft shadow in a car's own shape lies on the ground under each: the yard's cars (theirs lay in the old town's frame) and the street's parked ones. | It blinked as the tail squatted. | src/render/parkedcars.js, effects.js, core.js, sync.js",
-  "B-280 | 2026-12-22 11:36 | B4f | B4f Finish 4 | Wrong: a coat's skirt took a share of the thigh's swing, so his trousers came through it. | The skirt goes with the thigh nearly from the hip joint, and trousers are not made where a skirted coat covers them. Every coat of that cut the same. | Seen on film, walking and running. | src/render/tailor.js, rig.js",
-  "B-281 | 2026-12-22 12:01 | B4f | B-247; B-250; B4f's film | Wrong: no frame of a fight could be filmed at true speed through a blow: the stepped clock's picture rests up to 1.5 s for a fight's sound and a film frame comes after 1 s (harness/playtest/lib/probe.js PT.pump). | A frame that comes longer after a rested one than the clock's own idle rest (0.8 s) is drawn, sound or no. The rests themselves are as they were. | The Finish wants the fight filmed. | src/main.js loop",
-  "B-282 | 2026-12-22 11:53 | B4f | B1-O2 by route P; harness/perturb.mjs | IMPOSSIBLE: the Pace drill by route P. The harness turns a held Shift into two taps of L3 (\"a click toggles running\", the verb book's old line), so nothing holds the run and its \"Run now\" is never met. | Not worked round: a tap that ran would break his word. With the same map holding L3 from Shift's press to its release (a copy outside the repository) the drill passes whole. | Only a verifier may amend the harness. | harness/perturb.mjs lines 147 to 153; also harness/playtest/lib/checklist.mjs setRun",
-  "B-283 | 2026-12-22 11:53 | B4f | B3-O6; test/drivers/lab-driving/farestop.mjs | IMPOSSIBLE: \"both sides\". The frozen driver's sides() expects him on the cab's left after getting out; this step puts him out by his own door, the right. | Not worked round. Both of its entries (120 steps) and exits (60 steps) are in time, all on the right. Getting out by the left door is walked by test/builder/b4f_flows.mjs; getting in from the left has no run. | The step's own words: standing by the driver's own (right-hand) door. | test/drivers/lab-driving/farestop.mjs (frozen)"
+  "This slice. (1) The story's first walk (S01) arrives again on both seeds by its frozen driver, in 7,870 steps. The fault: the rule that walks him round a small thing also tried to round the water's edge at the ferry landing, and then left him in an 8 cm slot between a bollard and the water. The rule is written anew (B-284, B-286): only a thing is walked round, by the shorter way along its own edge; he keeps to the hand he chose; the view holds still meanwhile, so his course holds; his body turns gently.",
+  "(2) What is drawn standing, and the ground's edge, now stop him on every street, the story's own included, not in the labs alone. The tester's own sweep of the whole story street found 146 things he could stand in before and 5 now: four stand 0.22 m or less over the ground he sees, the fifth is a street name plate 2.3 m up. The same 40 doors stay in reach.",
+  "(3) The story's car two, drawn in the old town's own frame, no longer stops him unseen at (4.1, 37.4) of the street (B-285).",
+  "(4) B-270 to B-283 are filed whole in build/DECISIONS.md, as they stood in the last hand-off, with B-284 to B-286 of this slice.",
+  "(5) Two builder's checks: test/builder/b4f_street.mjs (the whole story street swept, doors in reach) and b4f_round.mjs (every post, bollard, bin, box and bench walked at from four sides; a reload half-way round).",
+  "From slice 1, unchanged: L3 runs only while held; the box carried and drawn in both hands, in the boot or put down; getting out and in as a movement; the coat over his trousers; the slab of shadow gone; Settings lit by pad and its holds in data; the fight's controls as prompts; never stuck after a wreck, no edge driven off, Quay edge won only by a clean stop; Frank everywhere a player reads. Three findings met: A1 n 3 (Tom in words a player reads), B2 n 3 (the slab), B3 n 2 (the get-in that was a frozen wait)."
  ],
  "files_touched": [
+  "build/DECISIONS.md",
+  "build/HANDOFF.json",
+  "build/PROGRESS.md",
   "data/fight.json",
   "data/labs.json",
   "data/ui-text.json",
@@ -92,25 +79,20 @@
   "src/talk.js",
   "src/talk_lines.js",
   "src/ui.js",
-  "test/builder/b4f_flows.mjs"
+  "test/builder/b4f_flows.mjs",
+  "test/builder/b4f_round.mjs",
+  "test/builder/b4f_street.mjs"
  ],
- "failing_oracles": [
-  {
-   "oracle": "B1-O2",
-   "last_error": "Pace by route P never meets Run now: harness/perturb.mjs lines 147 to 153 tap L3 for a held Shift (B-282). This run's own record of Pace by pad ends in my kill of its browser. Pace by keys and the other four drills by keys and by pad pass. Seed 1990, build 5913673c8b2c."
-  },
-  {
-   "oracle": "B3-O6",
-   "last_error": "both sides is false: the frozen farestop.mjs sides() expects him on the cab's left after getting out (B-283). Entries 120 steps, exits 60. Seed 1990, build 5913673c8b2c."
-  }
- ],
+ "failing_oracles": [],
  "open_items": {
   "not_designed": [
    "Getting into a car with the box still in his arms, or setting it on a seat: no car is offered until he puts it down.",
    "Changing his mind on the way into a car: once pressed, the get-in runs to its end (at most 2.5 s).",
    "Climbing or vaulting the yard's barrier, the new fence or a locked gate (Q19's vaults, 1.1.8); trying a locked yard gate says nothing.",
    "Throwing the box or kicking it; a car driven at it (the cab does not feel the box, or the crates and parked cars of the streets: the car is the driving run's).",
-   "Holds as taps for the handbrake, look behind, the wait, the torch and the held strike: the row's line says it is the run and the guard."
+   "Holds as taps for the handbrake, look behind, the wait, the torch and the held strike: the row's line says it is the run and the guard.",
+   "Stepping up on or over a low thing (a crate, a bollard, a bench): it stops him or is walked round; the vault is 1.1.8's.",
+   "In the story the use key offers car two at (4.1, 37.4) of the street, open ground with nothing drawn there: the car stands in the old prototype's own frame. It no longer stops him (B-285); where the story's car stands is a story step's."
   ],
   "cannots": [
    {
@@ -118,12 +100,8 @@
     "workaround_tried": "Built the movement from the driver's, seated and standing poses with a duck and a turn, by the right-hand door; he passes through the shut door for about a quarter of a second. The door is left to the driving run, as the block says."
    },
    {
-    "what": "Write the decision lines whole in decision_lines: harness/handoff.schema.json takes only ids there.",
-    "workaround_tried": "The ids stand in decision_lines and the whole lines in what_changed, from B-270."
-   },
-   {
-    "what": "Pass B1-O2's Pace drill by route P (B-282) and B3-O6's both sides (B-283) as the harness and the frozen driver stand.",
-    "workaround_tried": "Ran Pace with a copy of the harness, outside the repository, that holds L3 for as long as Shift is held; read B3-O6's record for which part fails."
+    "what": "Read the tester's sweep of the whole story street as nought: it still names five things.",
+    "workaround_tried": "Measured each from the ground a player sees (test/builder/b4f_street.mjs): the sweep takes the highest ground under each point of a thing, so four that are sunk in the road count from hidden ground below and stand 0.22 m or less, one of them buried; the fifth is a name plate 2.3 m up, walked under."
    }
   ],
   "number_sources": [
@@ -132,8 +110,12 @@
     "source": "the numbers the code held, moved; builder's first values"
    },
    {
-    "row": "data/labs.json settings.standing, settings.step_round",
+    "row": "data/labs.json settings.standing",
     "source": "Finish 3's 0.35 m with a margin; builder's first values"
+   },
+   {
+    "row": "data/labs.json settings.step_round (at_most_m 1.8, every_m, clear_ahead_m, turns_by_rad, turns_most_rad, below_share, turning_share, keeps_hand_s)",
+    "source": "half a bench's 1.6 m and his own body's width; the rest judged from the walk read at every logic step and from film; builder's first values"
    },
    {
     "row": "data/labs.json drive_yard.bounds, getin.climb, boot.box (held, lifted, carried)",
@@ -145,15 +127,17 @@
    }
   ],
   "proxies": [
-   "The look was judged by the builder from its own sheets at 20 and 10 pictures a second (taking and carrying the box, coat walking and running, out, in, the drive, a fight), not by a fresh session.",
-   "The box, the boot, both parked cars and a Reset in mid-act were walked by test/builder/b4f_flows.mjs, a builder's check and no oracle."
+   "The look was judged by the builder from its own sheets, not by a fresh session: a ring fight again at true speed (the last drawn-frame change, B-281, was in it) and him going round the quay's crates at 5 pictures a second, both this slice, on build 663b36fd1ba3, three small walking edits before the last; the box, the coat, out, in and the drive in slice 1.",
+   "The box, the boot, both parked cars and a Reset in mid-act are walked by test/builder/b4f_flows.mjs, a builder's check and no oracle.",
+   "To find the S01 fault the walk was played many times with the pictures not drawn, thirty seconds each; the walks that count were then played with them."
   ],
   "player_moments": [
    "Quay edge says \"Brake before the water\" and there is no water: the edge is where the concrete ends, and nothing marks it but the change of ground.",
    "At the cab's tail the use key is the boot's, so \"Get in\" is not offered there until he walks to the side.",
    "In the walking drills the town's own walk ends at x -20 and y 82 with nothing drawn to stop him; only the yard's ground was given a fence.",
    "Getting out, his face passes through the shut door's glass.",
-   "In the story itself he still walks through the small things drawn on the streets (B-275)."
+   "On the ferry landing the frozen driver walks along the rail at a fifth of his pace for about forty seconds, because it steers at the far road through the rail; a player would turn. It is the driver's way, not a hold.",
+   "In a fight three of the other man's lines can stand on screen at once and cover both men's legs, when the front-up is stepped up quickly."
   ]
  },
  "owed_art": [
@@ -180,102 +164,93 @@
   "B-280",
   "B-281",
   "B-282",
-  "B-283"
+  "B-283",
+  "B-284",
+  "B-285",
+  "B-286"
  ],
- "flagged_oracles": [
-  {
-   "oracle": "B1-O2",
-   "decision_line": "B-282"
-  },
-  {
-   "oracle": "B3-O6",
-   "decision_line": "B-283"
-  }
- ],
- "minutes": 69,
- "faults": [],
- "next_action": "A verifier rules on B-282 (harness/perturb.mjs: hold L3 from Shift's press to its release) and B-283 (farestop.mjs sides(): he gets out on the right), then B4f is checked whole on the last build.",
  "working_note": {
   "built": [
-   "Finish 1 to 7, each with its oracle green or its film looked at: see what_changed.",
-   "src/render/standing.js: what the town draws standing, handed to the walk (qr/world.js drawnThingDepth); src/seat.js: his way in and out of a car.",
-   "Three findings met: A1 n 3 (Tom in words a player reads), B2 n 3 (the slab), B3 n 2 (the get-in that was a frozen wait). B1 n 2 and B2 n 1 looked mended by B3b already.",
-   "Left alone: the car itself, his planted foot, the ladder box (still hidden; the controls stand as prompts)."
+   "S01's walk mended, both seeds; every Finish holds, and (3) and the ground's edge of (7) now on the story's streets too.",
+   "src/player.js: thingStops says whether a thing (never water, edge, wall or building) holds him; wayRound tries one hand in short strides along its edge; stepRound takes the way's first step and keeps to that hand (feel.side, sideS: two optional saved fields).",
+   "Cars are solid only where they are drawn, the Driving yard (carsHere)."
   ],
   "next": [
-   "Mend the story's first walk (S01) before anything else: its frozen driver stops at (32.4, -7.5) on the last build, both seeds. First run the build before the step (e34b4aca7) the same way, then compare src/player.js solidFor, stepRound and carGap with it.",
-   "Rule on B-282 and B-283; nothing in src/ should change for either.",
-   "Run every B4f oracle once more on the last build (e6db28eca04b): O1 and O2 last ran on 75b8025d6b41, O3 to O7 on 9141257ea6f7. Changed since: the crack rule (player.js overEdge), the quay's face (standing.js upright), both rules kept to the labs (solidFor) and, after O1 and O2, the word Missed, no drill start in a crate, the film frame (B-281).",
-   "Make drawn things solid on the story's streets too: it needs a new driver for S01's walk, whose frozen one steers through them (src/player.js solidFor, the G.lab test).",
-   "Run what this slice did not: B2-O2, A4-O2 (stopped unfinished after ten minutes) and S01's own oracle.",
-   "Four small spots a sweep of mine found on the streets still let him in, at (111.4, 26) (116.3, 25.7) (150.2, 58.6) (149.6, 52.1), 0.38 to 0.44 m high; perhaps the tester measuring from hidden lower ground, not proved.",
-   "Time a get-in from the car's left side: built in src/seat.js, no run has done it."
+   "Verify: the film of the labs by a fresh session, and the oracles twice."
   ],
   "files": [
-   "src/player.js: solidFor, stepRound, stepCarMove, buildPrompts",
-   "src/seat.js: the door movement's logic",
-   "src/boot.js: the box and his hands",
-   "src/render/rig.js: holdBox, climbPose, under",
-   "src/render/sync.js: heldBox, seatThing, the climbing figure, the soft shadow under cars",
-   "src/render/standing.js: what stands is solid",
-   "src/fight.js: fightPrompts, frontBody, the first blow from a front-up",
-   "src/controls.js: heldAct (hold, or a press to start and stop)",
-   "data/labs.json: every new number of the yard",
+   "src/player.js: solidFor, carsHere, thingStops, wayRound, stepRound, stepCamera's hold",
+   "src/game/mapwalk.js: thingWithin, the map's own posts, bollards, bins and benches",
+   "data/labs.json: settings.step_round and settings.standing, the numbers of both rules",
+   "src/render/standing.js: what is drawn standing, read off the town's meshes",
+   "src/seat.js, src/boot.js, src/render/rig.js, src/render/sync.js: the door, the box, his hands",
+   "test/builder/b4f_street.mjs: the whole story street swept, doors in reach",
    "test/builder/b4f_flows.mjs: the ways no oracle walks"
   ],
   "tests_ran": [
    {
-    "test": "test/oracles/B4f O1, O2",
-    "result": "Pass, seeds 1990 and 20261207, build 75b8025d6b41."
+    "test": "S01's walk by its frozen driver (test/drivers/S01/walk.mjs), pictures drawn: test/oracles/A4 O2",
+    "result": "Pass, seeds 1990 and 20261207, build 43d2817e7342, the last."
    },
    {
-    "test": "test/oracles/B4f O3 to O7",
-    "result": "Pass, seeds 1990 and 20261207, build 9141257ea6f7."
+    "test": "test/oracles/A5 O1 to O4 (the same walk, then in to Sheila)",
+    "result": "Pass, seeds 1990 and 20261207, build 43d2817e7342."
    },
    {
-    "test": "test/oracles/B4f O7 on build e3769548e9ea, two small edits before the last",
-    "result": "Pass, seed 1990."
+    "test": "test/oracles/B4f O1 to O7",
+    "result": "Pass, seeds 1990 and 20261207, build 43d2817e7342."
    },
    {
-    "test": "S01 walk: its frozen driver through a script of the builder's, no pictures, on the last build e6db28eca04b",
-    "result": "FAILS, both seeds: he now gets ashore from the ferry landing and stops for good on the quay at (32.4, -7.5), never reaching Mickey's door. Whether the build before this step gets there by the same script was being run when this was written."
+    "test": "test/oracles/B1 O1 and O2 (the walking drills by keys and by pad)",
+    "result": "Pass, seed 1990, build 43d2817e7342."
    },
    {
-    "test": "test/oracles/B4 O5",
-    "result": "Pass, seed 1990, build 9141257ea6f7."
+    "test": "test/oracles/B2 O2",
+    "result": "Pass, seed 1990, build 43d2817e7342."
    },
    {
     "test": "test/oracles/B3 O1 and O6",
-    "result": "O1 pass; O6 fails on both sides only (B-283). Seed 1990, build 5913673c8b2c."
+    "result": "Pass, seed 1990, build 43d2817e7342."
    },
    {
-    "test": "test/oracles/B1 O1 and O2",
-    "result": "O1 pass; O2 fails on Pace by route P only (B-282). Seed 1990, build 5913673c8b2c."
+    "test": "test/oracles/B4 O5",
+    "result": "Pass, seed 1990, build 43d2817e7342."
    },
    {
-    "test": "Pace by pad with a copy of the harness, outside the repository, that holds L3 while Shift is held",
-    "result": "Pass, seed 1990: 969 steps."
+    "test": "test/oracles/A4 O4 (the camera over the same walk), the oracle as it is, with drawing switched off under it",
+    "result": "Pass, seeds 1990 and 20261207, build 43d2817e7342."
+   },
+   {
+    "test": "S01's walk through harness/perturb.mjs, a builder's script, pictures not drawn: by pad (P) and with a reload (R) at the oracle's mark, both seeds, and with a reload half-way round the quay's crates",
+    "result": "All six arrive, build 43d2817e7342."
+   },
+   {
+    "test": "test/oracles/A6 O1 to O5 (the save and Continue, since two optional fields were added), the oracles as they are, with drawing switched off under them",
+    "result": "Pass, seed 1990, build 43d2817e7342."
+   },
+   {
+    "test": "test/builder/b4f_round.mjs",
+    "result": "Pass, seed 1990, build 43d2817e7342: 111 walks at a thing, 104 get by, none trembles; the walk after a reload half-way round is the same to the last digit."
+   },
+   {
+    "test": "test/builder/b4f_street.mjs",
+    "result": "Pass, seed 1990, build 43d2817e7342: nothing 0.35 m or taller lets him in; 40 of 50 doors in reach, the same 40 as before."
    },
    {
     "test": "test/builder/b4f_flows.mjs (box, boot, both parked cars, a Reset in mid-act)",
-    "result": "12 of 12, seed 1990, build 06144103bce4; not run on the last build."
+    "result": "12 of 12, seed 1990, build 43d2817e7342."
    },
    {
-    "test": "test/oracles/A4 O2; test/oracles/B2 O2",
-    "result": "A4 O2 stopped unfinished after about ten minutes, no result. B2 O2 not run."
+    "test": "Determinism lint, numbers lint",
+    "result": "0 and 0, build 43d2817e7342."
    },
    {
-    "test": "Determinism lint, numbers lint, dead rules",
-    "result": "0, 0 over, 0 on the last build. The data validator names none of the four data files changed; no count from the old build to compare."
-   },
-   {
-    "test": "Films at 20 and 10 pictures a second, looked at by the builder",
-    "result": "Box, coat, out, in, the drive and a ring fight, on builds before the last. The fight was not filmed again after the last change to the loop (B-281)."
-   },
-   {
-    "test": "How the runs were made",
-    "result": "From about 11:49 to 12:08 up to seven games ran at once, over the brief's limit of three; no result was lost by it except those named here."
+    "test": "Films looked at by the builder: a ring fight at true speed; him going round the quay's crates",
+    "result": "Good, on build 663b36fd1ba3. The blow lands and is seen, the six controls stand on the left."
    }
   ]
- }
+ },
+ "minutes": 68,
+ "faults": [],
+ "next_action": "Verify B4f whole on the last build: the oracles twice, the second route, and the labs filmed by pad and judged by a fresh session."
 }
