@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-22T19:32+01:00",
+ "updated": "2026-12-22T23:29+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. 16 of 65 steps green (21.4 of 100 shares). Latest: B4, The fight core, green at 10:09.",
- "done": 21.4,
+ "status": "Stage 1 build paused on your word until you have decided after the reassessment. 17 of 65 steps green (23.1 of 100 shares). Latest: C2b, The Hook's sound, green at 23:11.",
+ "done": 23.1,
  "parts": [
   {
    "key": "A",
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "C2b The Hook's sound opens next, at 14:42. B4f (the old driving lab mended) is built and parked: your driving run has its own walking, sprint and box.",
- "next": "Then C2c The radio station, C3 The act menu, C4 The Ledger. On your PC: the driving run finishing, the clothes run going, HARROW tonight, movement after it.",
+ "now": "On your PC tonight: the car's four faults, how people move, the clothes in the game. Here: the reassessment of the whole of LEDGER, with two tests (do the town and the driving build join; what of the car code can move).",
+ "next": "07:00 the update on everything, with Wednesday's prompts. Thursday the page with your decision.",
  "gates": [
   {
    "name": "Gate 1",
@@ -62,15 +62,11 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 48% at 18:13 (your PC's reading), Fable 19%, at half price until 4 January 01:00. The build's stop line is 97% this week. One reset to press yourself by Friday 08:59. DeepSeek this week: about US$0.27 (cap US$15).",
+ "allowance": "This week: 54% at 22:26, at half price until 4 January 01:00. The plan: about 97% by Wednesday evening, then your own reset (the button ends Friday 08:59), then 99 more until Monday 13:00.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": "https://claude.ai/artifact/UBfMZNrVreD3QhW1AhKDM3",
- "needs": [
-  {
-   "text": "Play the driving build once its session sends its final message (tests and film done at 19:22, clean-up left), then send your notes in the chat."
-  }
- ],
+ "needs": [],
  "week": [
   {
    "day": "2026-12-07",
@@ -568,14 +564,14 @@
    "id": "C2b",
    "title": "The Hook's sound",
    "share": 1.7,
-   "state": "next",
-   "who": "Flash twice, then Opus"
+   "state": "done",
+   "who": "built by Opus"
   },
   {
    "id": "C2c",
    "title": "The radio station",
    "share": 1.7,
-   "state": "ahead",
+   "state": "next",
    "who": "Opus (trial)"
   },
   {
@@ -833,7 +829,7 @@
   {
    "id": "town",
    "name": "The town: people's days, laws and rules",
-   "done": 7,
+   "done": 8,
    "total": 90
   },
   {
@@ -851,7 +847,7 @@
   {
    "id": "look",
    "name": "Look and sound",
-   "done": 30,
+   "done": 37,
    "total": 66
   },
   {
@@ -869,13 +865,13 @@
   {
    "id": "tech",
    "name": "Saving, speed and the machinery",
-   "done": 55,
+   "done": 56,
    "total": 116
   }
  ],
  "eta": {
-  "text": "Around 31 Mar (range 31 Mar to 15 Apr).",
-  "basis": "From the last 48 hours: 2.0 shares green (0.04 an hour while running), about 15.0 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 21.4 of 100 done, 78.6 to go. The range is that speed 30% faster or slower. Rough: 15 green steps so far.",
-  "at": "2026-12-22T14:07+01:00"
+  "text": "Around 11 Mar (range 10 Mar to 12 Mar).",
+  "basis": "From the last 48 hours: 3.7 shares green (0.08 an hour while running), about 12.2 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 23.1 of 100 done, 76.9 to go. The range is that speed 30% faster or slower. Rough: 16 green steps so far.",
+  "at": "2026-12-22T23:26+01:00"
  }
 }
