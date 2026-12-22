@@ -84,10 +84,10 @@ How to read this:
 ## 8. Sound and music
 - Works today in: browser (made in code) and Unreal (footsteps, crowd lines). Radio and music: paper only.
 - Tried: footsteps (30 Sep; trainers, though Frank wears boots since 30 Oct); 97 effects cut from 46 CC0 recordings (12 Oct); radio script and music tool, Stable Audio Open (8 Dec).
-- Came out: the 97: day -36.6, night -40.3, rain -33.0 LUFS (loudness), all on target, heard by nobody. New street sound (Flash, none of the 97) failed its check 22 Dec 18:33: old sounds play over new.
+- Came out: the 97: day -36.6, night -40.3, rain -33.5 LUFS (loudness), all on target, heard by nobody. New street sound (Flash, none of the 97) failed its check 22 Dec 18:33: old sounds play over new.
 - Stands: CC0 only; music from places, never in a fight; no score in stage 1; gear changes heard (2 Dec).
 - Do not repeat: two failed footstep sets (30 Sep); MusicGen (licence).
-- Never tested: the 97 in a game; music on his card.
+- Never tested: the 97 in a game; music on his card. The build knows the 97 since 15 December, but no road brings sound files into the browser build yet (checked 22 December).
 - Last looked: 8 Dec; look due: no.
 - Where: production/cloud-week/sound/NOTES.md; BP/SOUND-PLAN.md; PR/lane/MUSIC-TOOL-2026-12-08.md; branch pc2/radio-fold (223 radio items, not merged)
 
