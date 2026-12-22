@@ -1,0 +1,799 @@
+{
+ "file": "fight.json",
+ "version": "2026-12-22",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "about": "B4 (the fight core): the fight's numbers that data/tune.json does not hold, each with its src; tune.json stands at the 500 KB file cap (B-240). Group body: the body rule's (1.3.7, CS-05, CS-31), read by src/body.js. Group fight: read by src/fight.js beside tune.json's fight rows (jab, heavy, hit-stops, getting up).",
+ "src": "B4 (1.3.1 1.3.2 1.3.3 1.3.7 CS-05 CS-08 CS-13 CS-31 5.5.6); decision lines B-240, B-257 to B-260",
+ "numbers": [
+  {
+   "key": "fight.slip_lasts_s",
+   "value": 0.3,
+   "unit": "s",
+   "group": "fight",
+   "src": "1.3.2 \"A guard plus a direction tap slips a blow (about 0.3 s)\"; CS-02"
+  },
+  {
+   "key": "fight.slip_moves_m",
+   "value": 0.5,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-240): the slip a short step to the side held, under the prototype's 1.6 m step back"
+  },
+  {
+   "key": "fight.pain_cry_after_s",
+   "value": 0.1,
+   "unit": "s",
+   "group": "fight",
+   "src": "5.5.6 \"the pain cry 0.05 to 0.30 s after contact\"; SND-19; builder's first value inside the band (B-240)",
+   "band_min": 0.05,
+   "band_max": 0.3
+  },
+  {
+   "key": "fight.behind_reach_m",
+   "value": 1.0,
+   "unit": "m",
+   "group": "fight",
+   "src": "CS-13 \"An unaware man reached within 1 m from behind\"; data/verbs.json grab preconditions \"within 1 m\""
+  },
+  {
+   "key": "fight.behind_from_radians",
+   "value": 1.75,
+   "unit": "rad",
+   "group": "fight",
+   "src": "builder's first value (B-240): Frank is behind a man when he stands more than about 100 degrees off the man's facing (outside a 200 degree field of view)"
+  },
+  {
+   "key": "fight.choke_out_small_s",
+   "value": 6.5,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 revision 1 (25 Nov; D1 yes): \"time by build 6.5, 7.5 or 10 s\"; blueprint/combat/SIM/combat_sim.py TUNE choke_s small"
+  },
+  {
+   "key": "fight.choke_out_middling_s",
+   "value": 7.5,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 revision 1 (25 Nov; D1 yes): \"time by build 6.5, 7.5 or 10 s\"; blueprint/combat/SIM/combat_sim.py TUNE choke_s middling"
+  },
+  {
+   "key": "fight.choke_out_big_s",
+   "value": 10.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 revision 1 (25 Nov; D1 yes): \"time by build 6.5, 7.5 or 10 s\"; blueprint/combat/SIM/combat_sim.py TUNE choke_s big"
+  },
+  {
+   "key": "fight.choke_released_out_s",
+   "value": 20.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 \"Released at once he is out 10 to 60 s\"; 1.3.7 knock-out 10 to 60 s; builder's first value inside the band (B-240)",
+   "band_min": 10,
+   "band_max": 60
+  },
+  {
+   "key": "fight.floored_from_behind_s",
+   "value": 6.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-13 revision 1 \"a fist from behind floors, never puts out\"; builder's first value for how long he stays down (B-240)"
+  },
+  {
+   "key": "fight.size_big_build_from",
+   "value": 0.85,
+   "unit": "build 0 to 1",
+   "group": "fight",
+   "src": "builder's first value (B-240): CS-13's big man for one with no fight kind, by his look's build (src/cast.js look.b); the yard lad's 0.9 is big"
+  },
+  {
+   "key": "fight.size_small_build_below",
+   "value": 0.4,
+   "unit": "build 0 to 1",
+   "group": "fight",
+   "src": "builder's first value (B-240): CS-13's small man for one with no fight kind, by his look's build"
+  },
+  {
+   "key": "fight.sound_tail_share",
+   "value": 0.25,
+   "unit": "share",
+   "group": "fight",
+   "src": "5.5.6 (the four layers heard); data/sounds.json group fight recipe.length_s (each row's own length); builder's first value (B-247): each layer of a fight row decays to a quarter of its peak (12 dB under) and holds there to the row's length_s, as the lab's step sounds hold a quiet tail (src/audio.js env tail, 5.5.1)"
+  },
+  {
+   "key": "fight.sound_draw_rest_ms",
+   "value": 150,
+   "unit": "ms",
+   "group": "fight",
+   "src": "B4 Finish \"every blow, block, slip and fall heard by mix()\"; harness/reads/reads.js CONFIG.sampleMs 20 (a sound is heard after two reads at most 60 ms apart); builder's first value (B-247): after a fight row is made the stepped clock's picture rests 150 ms, seven of the sampler's reads; the real clock is not touched"
+  },
+  {
+   "key": "fight.sound_step_hold_cap_s",
+   "value": 30,
+   "unit": "s",
+   "group": "fight",
+   "src": "data/sounds.json group fight recipe.length_s (the longest fist row 0.5 s); 5.5.6; the O6 probe of seed 1990 on build ffe010085190 (the page held for up to 11.5 s between two reads, and a 4 s cap ended the man's whoosh and shout at step 101 and Frank's whoosh at step 240 before any read); builder's first value (B-250): on the stepped clock a fight row's quiet tail holds until its length has passed on the game's clock, never longer than this in real time (a clock that stops stepping); the real clock is not touched"
+  },
+  {
+   "key": "fight.sound_draw_rest_cap_ms",
+   "value": 1500,
+   "unit": "ms",
+   "group": "fight",
+   "src": "harness/reads/reads.js CONFIG.sampleMs 20 and keepMs 500 (a break of three reads starts a sound's heard time again); B4-O6 probe seed 1990 (a held row of 0.5 s, 30 steps, read step by step in about 1 s); builder's first value (B-250): while a fight row holds on the stepped clock the picture rests, at most this long after the last drawn picture; the real clock is not touched"
+  },
+  {
+   "key": "fight.body_hurt_from",
+   "value": 3.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "1.3.7; CS-05 \"Blunt harm adds up by zone ... bruise, hurt from 3, serious from 9.5\""
+  },
+  {
+   "key": "fight.body_serious_from",
+   "value": 9.5,
+   "unit": "harm",
+   "group": "body",
+   "src": "1.3.7; CS-05 \"serious from 9.5 (a broken nose, cheek, ribs: hospital)\""
+  },
+  {
+   "key": "fight.body_critical_head_from",
+   "value": 15.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "1.3.7; CS-05 \"critical from 15 on the head or 22.5 on the body\""
+  },
+  {
+   "key": "fight.body_critical_torso_from",
+   "value": 22.5,
+   "unit": "harm",
+   "group": "body",
+   "src": "1.3.7; CS-05 \"critical from 15 on the head or 22.5 on the body\""
+  },
+  {
+   "key": "fight.body_head_counts_times",
+   "value": 1.25,
+   "unit": "times",
+   "group": "body",
+   "src": "1.3.7; CS-05 \"the head counts a quarter more\""
+  },
+  {
+   "key": "fight.body_limb_breaks_from",
+   "value": 6.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-31 \"Arms and legs take blunt harm on their own count: 6 on one limb breaks it (a bat's full heavy blow on a forearm, a boot to a knee)\""
+  },
+  {
+   "key": "fight.body_held_under",
+   "value": 0.1,
+   "unit": "harm",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py land() (9.4 and 14.9 under 9.5 and 15); CS-05 fists \"never take a man past serious\", CS-31 \"fists never break a limb\", CS-05 \"One blow on a downed man raises his harm one level at most\": how far under the next level a cap holds the harm"
+  },
+  {
+   "key": "fight.force_jab",
+   "value": 1.0,
+   "unit": "force",
+   "group": "body",
+   "src": "CS-05 Force: \"jab 1.0, heavy 2.6, kick 1.7\""
+  },
+  {
+   "key": "fight.force_heavy",
+   "value": 2.6,
+   "unit": "force",
+   "group": "body",
+   "src": "CS-05 Force: \"jab 1.0, heavy 2.6, kick 1.7\""
+  },
+  {
+   "key": "fight.force_kick",
+   "value": 1.7,
+   "unit": "force",
+   "group": "body",
+   "src": "CS-05 Force: \"jab 1.0, heavy 2.6, kick 1.7\""
+  },
+  {
+   "key": "fight.force_boot",
+   "value": 1.3,
+   "unit": "force",
+   "group": "body",
+   "src": "CS-05 Force: \"boot on a downed man 1.3\"; blueprint/combat/SIM/combat_sim.py stamp 1.3 (RT2-11 says 1.6: the newer CS-05 revision 1 is taken, B-257)"
+  },
+  {
+   "key": "fight.force_surface",
+   "value": 2.0,
+   "unit": "force",
+   "group": "body",
+   "src": "CS-05 Force: \"shove into a surface 2.0 whatever is in his hand, since the wall is the weapon\""
+  },
+  {
+   "key": "fight.force_throw",
+   "value": 1.0,
+   "unit": "force",
+   "group": "body",
+   "src": "builder's first value (B-257): CS-08's throw down onto open ground, a jab's force to the body; CS-05 names a force only for a hard surface"
+  },
+  {
+   "key": "fight.weapon_knuckleduster_times",
+   "value": 1.35,
+   "unit": "times",
+   "group": "body",
+   "src": "CS-05 Force: \"knuckleduster 1.35\""
+  },
+  {
+   "key": "fight.weapon_chair_times",
+   "value": 1.7,
+   "unit": "times",
+   "group": "body",
+   "src": "CS-05 Force: \"chair 1.7\""
+  },
+  {
+   "key": "fight.weapon_cosh_times",
+   "value": 1.9,
+   "unit": "times",
+   "group": "body",
+   "src": "CS-05 Force: \"cosh 1.9\""
+  },
+  {
+   "key": "fight.weapon_brick_times",
+   "value": 2.0,
+   "unit": "times",
+   "group": "body",
+   "src": "CS-05 Force: \"brick 2.0\""
+  },
+  {
+   "key": "fight.weapon_bat_times",
+   "value": 2.3,
+   "unit": "times",
+   "group": "body",
+   "src": "CS-05 Force: \"bat 2.3\""
+  },
+  {
+   "key": "fight.weapon_wheel_brace_times",
+   "value": 2.0,
+   "unit": "times",
+   "group": "body",
+   "src": "builder's first value (B-257): the prototype's wheel brace over its cosh (src/rules.js 1.8 / 1.7) times CS-05's cosh 1.9"
+  },
+  {
+   "key": "fight.weapon_cargo_hook_times",
+   "value": 2.1,
+   "unit": "times",
+   "group": "body",
+   "src": "builder's first value (B-257): the prototype's cargo hook over its cosh (src/rules.js 1.9 / 1.7) times CS-05's cosh 1.9"
+  },
+  {
+   "key": "fight.weapon_dustbin_lid_times",
+   "value": 1.2,
+   "unit": "times",
+   "group": "body",
+   "src": "builder's first value (B-257): the prototype's dustbin lid over its cosh (src/rules.js 1.1 / 1.7) times CS-05's cosh 1.9"
+  },
+  {
+   "key": "fight.weapon_other_times",
+   "value": 1.5,
+   "unit": "times",
+   "group": "body",
+   "src": "the prototype's unknown weapon (src/rules.js ladder.unknownWeaponDamageTimes 1.5), kept"
+  },
+  {
+   "key": "fight.force_share_when_emptied",
+   "value": 0.5,
+   "unit": "share",
+   "group": "body",
+   "src": "CS-04 \"Blows land weaker as wind falls (force times 0.5 plus half the wind)\""
+  },
+  {
+   "key": "fight.unseen_times",
+   "value": 1.5,
+   "unit": "times",
+   "group": "body",
+   "src": "CS-05 Force: \"half again on a man who did not see it coming\""
+  },
+  {
+   "key": "fight.counter_times",
+   "value": 1.5,
+   "unit": "times",
+   "group": "body",
+   "src": "CS-05 Force: \"half again for a counter\"; 1.3.2"
+  },
+  {
+   "key": "fight.pulled_times",
+   "value": 0.3333,
+   "unit": "times",
+   "group": "body",
+   "src": "1.3.1 \"Holding guard while striking pulls the blow to a third of its force\"; CS-02"
+  },
+  {
+   "key": "fight.arm_hurt_times",
+   "value": 0.6,
+   "unit": "times",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py land() \"if att.arm_out: force *= 0.6\""
+  },
+  {
+   "key": "fight.condition_head_times",
+   "value": 1.1,
+   "unit": "times",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py land() (condition: head 1.1, body 0.9, arms and legs 0.5)"
+  },
+  {
+   "key": "fight.condition_torso_times",
+   "value": 0.9,
+   "unit": "times",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py land() (condition: head 1.1, body 0.9, arms and legs 0.5)"
+  },
+  {
+   "key": "fight.condition_limb_times",
+   "value": 0.5,
+   "unit": "times",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py land() (condition: head 1.1, body 0.9, arms and legs 0.5)"
+  },
+  {
+   "key": "fight.capacity_frank",
+   "value": 12.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-04 \"his capacity, by kind: a big man 21, a boxer 15, a brawler 14, a wiry or knife man 12, Frank 12\""
+  },
+  {
+   "key": "fight.capacity_boxer",
+   "value": 15.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-04 \"his capacity, by kind: a big man 21, a boxer 15, a brawler 14, a wiry or knife man 12, Frank 12\""
+  },
+  {
+   "key": "fight.capacity_brawler",
+   "value": 14.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-04 \"his capacity, by kind: a big man 21, a boxer 15, a brawler 14, a wiry or knife man 12, Frank 12\""
+  },
+  {
+   "key": "fight.capacity_big_man",
+   "value": 21.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-04 \"his capacity, by kind: a big man 21, a boxer 15, a brawler 14, a wiry or knife man 12, Frank 12\""
+  },
+  {
+   "key": "fight.capacity_knife_man",
+   "value": 12.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-04 \"his capacity, by kind: a big man 21, a boxer 15, a brawler 14, a wiry or knife man 12, Frank 12\""
+  },
+  {
+   "key": "fight.capacity_wiry",
+   "value": 12.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-04 \"his capacity, by kind: a big man 21, a boxer 15, a brawler 14, a wiry or knife man 12, Frank 12\""
+  },
+  {
+   "key": "fight.state_hurt_from",
+   "value": 0.4,
+   "unit": "share",
+   "group": "body",
+   "src": "CS-04 \"hurt (from 40% of capacity ...)\""
+  },
+  {
+   "key": "fight.down_head_force",
+   "value": 3.4,
+   "unit": "force",
+   "group": "body",
+   "src": "CS-05 \"a head blow from force 3.4, a body blow from 5\""
+  },
+  {
+   "key": "fight.down_torso_force",
+   "value": 5.0,
+   "unit": "force",
+   "group": "body",
+   "src": "CS-05 \"a head blow from force 3.4, a body blow from 5\""
+  },
+  {
+   "key": "fight.steady_head_harm",
+   "value": 6.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-05 \"head harm already taken ... make him less steady\"; blueprint/combat/SIM/combat_sim.py kd_head_soak 6.0 (steadiness 1 plus head harm over 6)"
+  },
+  {
+   "key": "fight.steady_wind_below",
+   "value": 0.25,
+   "unit": "share",
+   "group": "body",
+   "src": "CS-05 \"an empty wind make[s] him less steady\"; blueprint/combat/SIM/combat_sim.py land() (wind under 0.25)"
+  },
+  {
+   "key": "fight.steady_wind_times",
+   "value": 1.5,
+   "unit": "times",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py kd_low_wind_mult 1.5"
+  },
+  {
+   "key": "fight.out_head_harm",
+   "value": 8.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "CS-05 \"A head knock-down puts him out once his head harm reaches 8\""
+  },
+  {
+   "key": "fight.out_fists_from_s",
+   "value": 10.0,
+   "unit": "s",
+   "group": "body",
+   "src": "CS-05 \"10 to 60 s from fists\""
+  },
+  {
+   "key": "fight.out_fists_to_s",
+   "value": 60.0,
+   "unit": "s",
+   "group": "body",
+   "src": "CS-05 \"10 to 60 s from fists\""
+  },
+  {
+   "key": "fight.out_weapon_from_s",
+   "value": 30.0,
+   "unit": "s",
+   "group": "body",
+   "src": "CS-05 \"30 s to 5 minutes from a weapon\""
+  },
+  {
+   "key": "fight.out_weapon_to_s",
+   "value": 300.0,
+   "unit": "s",
+   "group": "body",
+   "src": "CS-05 \"30 s to 5 minutes from a weapon\""
+  },
+  {
+   "key": "fight.down_from_s",
+   "value": 2.0,
+   "unit": "s",
+   "group": "body",
+   "src": "CS-04 \"down (on the ground 2 to 5 s, then up unless beaten or out)\"; blueprint/combat/SIM/combat_sim.py knockdown() 2 plus 3 times his hurt"
+  },
+  {
+   "key": "fight.down_to_s",
+   "value": 5.0,
+   "unit": "s",
+   "group": "body",
+   "src": "CS-04 \"down (on the ground 2 to 5 s, then up unless beaten or out)\"; blueprint/combat/SIM/combat_sim.py knockdown() 2 plus 3 times his hurt"
+  },
+  {
+   "key": "fight.edge_thrust_torso_minor",
+   "value": 0.4,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to the body 40%, 44%, 16%"
+  },
+  {
+   "key": "fight.edge_thrust_torso_serious",
+   "value": 0.44,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to the body 40%, 44%, 16%"
+  },
+  {
+   "key": "fight.edge_thrust_head_minor",
+   "value": 0.3,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to the face 30%, 45%, 25% (1.3.7 has one row for neck or face, 25%, 40%, 35%: CS-05 revision 1, the newer, is taken, B-257)"
+  },
+  {
+   "key": "fight.edge_thrust_head_serious",
+   "value": 0.45,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to the face 30%, 45%, 25% (1.3.7 has one row for neck or face, 25%, 40%, 35%: CS-05 revision 1, the newer, is taken, B-257)"
+  },
+  {
+   "key": "fight.edge_thrust_neck_minor",
+   "value": 0.1,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to the neck 10%, 40%, 50%"
+  },
+  {
+   "key": "fight.edge_thrust_neck_serious",
+   "value": 0.4,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to the neck 10%, 40%, 50%"
+  },
+  {
+   "key": "fight.edge_thrust_arm_minor",
+   "value": 0.7,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to an arm 70%, 27%, 3%"
+  },
+  {
+   "key": "fight.edge_thrust_arm_serious",
+   "value": 0.27,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to an arm 70%, 27%, 3%"
+  },
+  {
+   "key": "fight.edge_thrust_leg_minor",
+   "value": 0.62,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to a leg 62%, 32%, 6% (the femoral artery)"
+  },
+  {
+   "key": "fight.edge_thrust_leg_serious",
+   "value": 0.32,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a thrust to a leg 62%, 32%, 6% (the femoral artery)"
+  },
+  {
+   "key": "fight.edge_slash_torso_minor",
+   "value": 0.72,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a body slash 72%, 25%, 3%"
+  },
+  {
+   "key": "fight.edge_slash_torso_serious",
+   "value": 0.25,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a body slash 72%, 25%, 3%"
+  },
+  {
+   "key": "fight.edge_slash_neck_minor",
+   "value": 0.35,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a slash to the neck 35%, 40%, 25%"
+  },
+  {
+   "key": "fight.edge_slash_neck_serious",
+   "value": 0.4,
+   "unit": "chance",
+   "group": "body",
+   "src": "CS-05 \"Edges and points\": a slash to the neck 35%, 40%, 25%"
+  },
+  {
+   "key": "fight.edge_slash_head_minor",
+   "value": 0.7,
+   "unit": "chance",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound slash head (a slash to the face leaves a scar)"
+  },
+  {
+   "key": "fight.edge_slash_head_serious",
+   "value": 0.28,
+   "unit": "chance",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound slash head (a slash to the face leaves a scar)"
+  },
+  {
+   "key": "fight.edge_slash_arm_minor",
+   "value": 0.85,
+   "unit": "chance",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound slash arms"
+  },
+  {
+   "key": "fight.edge_slash_arm_serious",
+   "value": 0.14,
+   "unit": "chance",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound slash arms"
+  },
+  {
+   "key": "fight.edge_slash_leg_minor",
+   "value": 0.8,
+   "unit": "chance",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound slash legs"
+  },
+  {
+   "key": "fight.edge_slash_leg_serious",
+   "value": 0.18,
+   "unit": "chance",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound slash legs"
+  },
+  {
+   "key": "fight.wound_minor_harm",
+   "value": 1.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound() (condition: minor 1, serious 3.5, critical 9)"
+  },
+  {
+   "key": "fight.wound_serious_harm",
+   "value": 3.5,
+   "unit": "harm",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound() (condition: minor 1, serious 3.5, critical 9)"
+  },
+  {
+   "key": "fight.wound_critical_harm",
+   "value": 9.0,
+   "unit": "harm",
+   "group": "body",
+   "src": "blueprint/combat/SIM/combat_sim.py edge_wound() (condition: minor 1, serious 3.5, critical 9)"
+  },
+  {
+   "key": "fight.wound_drops_s",
+   "value": 4.0,
+   "unit": "s",
+   "group": "body",
+   "src": "CS-05 \"A serious stab to the body or neck drops him\"; blueprint/combat/SIM/combat_sim.py edge_wound() down 4 s"
+  },
+  {
+   "key": "fight.limb_mends_game_days",
+   "value": 28.0,
+   "unit": "game_day",
+   "group": "body",
+   "src": "builder's first value (B-257): CS-31 and CS-18 \"a broken arm in plaster for weeks\", four weeks"
+  },
+  {
+   "key": "fight.wind_jab",
+   "value": 0.12,
+   "unit": "share",
+   "group": "fight",
+   "src": "1.3.1 \"Every action costs wind (jab 0.12, heavy 0.20, kick 0.10, grab 0.08 of a full breath)\""
+  },
+  {
+   "key": "fight.wind_heavy",
+   "value": 0.2,
+   "unit": "share",
+   "group": "fight",
+   "src": "1.3.1 \"Every action costs wind (jab 0.12, heavy 0.20, kick 0.10, grab 0.08 of a full breath)\""
+  },
+  {
+   "key": "fight.wind_kick",
+   "value": 0.1,
+   "unit": "share",
+   "group": "fight",
+   "src": "1.3.1 \"Every action costs wind (jab 0.12, heavy 0.20, kick 0.10, grab 0.08 of a full breath)\""
+  },
+  {
+   "key": "fight.wind_grab",
+   "value": 0.08,
+   "unit": "share",
+   "group": "fight",
+   "src": "1.3.1 \"Every action costs wind (jab 0.12, heavy 0.20, kick 0.10, grab 0.08 of a full breath)\""
+  },
+  {
+   "key": "fight.wind_back_per_s",
+   "value": 0.12,
+   "unit": "per_s",
+   "group": "fight",
+   "src": "1.3.2 \"wind comes back at 0.12 a second\"; CS-04"
+  },
+  {
+   "key": "fight.wind_lost_per_force",
+   "value": 0.04,
+   "unit": "share",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py land() (a landed blow takes 0.04 of wind a unit of force)"
+  },
+  {
+   "key": "fight.his_high_share",
+   "value": 0.55,
+   "unit": "share",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py aim_line() (0.55 of an ordinary man's blows go high, to the head; the rest low, to the body); CS-05 \"the attacker's high or low\", shown in his shoulders"
+  },
+  {
+   "key": "fight.kick_lands_s",
+   "value": 0.55,
+   "unit": "s",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py act kick wind-up 0.55; verb:strike \"S with middle mouse kicks\""
+  },
+  {
+   "key": "fight.hold_fresh_s",
+   "value": 1.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-08 \"breaks free ... a fresh Frank in about 1 s, an emptied one in 3\", read for every man held from the front"
+  },
+  {
+   "key": "fight.hold_emptied_s",
+   "value": 3.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-08 \"breaks free ... a fresh Frank in about 1 s, an emptied one in 3\", read for every man held from the front"
+  },
+  {
+   "key": "fight.hold_pin_press_s",
+   "value": 2.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-08 \"pin to a wall (about 2 s a press ...)\""
+  },
+  {
+   "key": "fight.surface_out_s",
+   "value": 4.0,
+   "unit": "s",
+   "group": "fight",
+   "src": "CS-07 \"hits at force 2.0 ... and the man is out of the fight about 4 s\"; 1.3.5"
+  },
+  {
+   "key": "fight.disarm_wind_below",
+   "value": 0.4,
+   "unit": "share",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py disarm_wind 0.40; CS-08 revision 1 \"a disarm follows grip and moment (winded, hurt, arm hurt, just swung)\""
+  },
+  {
+   "key": "fight.disarm_hurt_from",
+   "value": 0.4,
+   "unit": "share",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py disarm_hurt 0.40; CS-08 revision 1"
+  },
+  {
+   "key": "fight.disarm_struggle_his_wind",
+   "value": 0.15,
+   "unit": "share",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py try_grab() (a firm grip: a struggle for the arm, his wind less 0.15, the other's less 0.10)"
+  },
+  {
+   "key": "fight.disarm_struggle_own_wind",
+   "value": 0.1,
+   "unit": "share",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py try_grab() (a firm grip: a struggle for the arm, his wind less 0.15, the other's less 0.10)"
+  },
+  {
+   "key": "fight.wall_look_step_m",
+   "value": 0.1,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-258): 1.3.3 \"nobody is hit through a wall\": the line from the striker to the man is read every 0.1 m"
+  },
+  {
+   "key": "fight.wall_look_radius_m",
+   "value": 0.05,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-258): 1.3.3: how near the line of a blow a wall counts as in its way"
+  },
+  {
+   "key": "fight.side_struck_beyond_radians",
+   "value": 0.35,
+   "unit": "rad",
+   "group": "fight",
+   "src": "builder's first value (B-258): 5.2.2 \"reels by the side he was hit\": a blow from more than 20 degrees off a man's front or back meets that side; nearer, the side of the fist that threw it"
+  },
+  {
+   "key": "fight.view_side_m",
+   "value": 0.95,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-260): 1.3.2 (the other man's shoulders, feet and breath read); in the one on one the camera stands this far to Frank's right of his back, so the man is not behind him"
+  },
+  {
+   "key": "fight.view_side_look_m",
+   "value": 0.35,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-260): how far to that side the camera looks, so both men stand in the frame"
+  },
+  {
+   "key": "fight.view_side_within_m",
+   "value": 4.0,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-260): the man faced this near, and in front, brings the camera to the side"
+  }
+ ]
+}
