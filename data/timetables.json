@@ -2122,6 +2122,8 @@
    "words come from tokens filled from the clock and the weather draw, never typed into a line, so a save replays them",
    "no real person, event or news (2.1.6); no child, no drink, no gambling (canon content rule); nothing about presents for children"
   ],
+  "shared_line_again_anywhere_after_real_hours": 1,
+  "shared_line_again_anywhere_src": "3.6.3 (ruled): no shared street line is heard twice in one real hour anywhere, so on either street; at the clock's 120 real seconds a game hour that is 1,800 game minutes (once a week on each street stays, ER-TALK-02)",
   "weather_small_talk": {
    "situation_keys": [
     "weather_dry",
@@ -2184,6 +2186,10 @@
     "sun": "shops shut; the chapel; the bells; the ferry runs four times"
    },
    "weekday_hooks_src": "timetables.json services, weekly, match, ferry; places.json shop_hours_rule",
+   "said_within_answers": 2,
+   "said_within_answers_src": "builder's first value (C2b attempt 3; 2.1.6: people mention the date): the day's first date, weekday or Christmas line comes at the first or the second answer of ordinary small talk that may carry one, which of them the run's seed draws, so somebody says it on each day talked; a person's own line that Frank has not heard yet goes before it",
+   "answers_between": 2,
+   "answers_between_src": "builder's first value (C2b attempt 3): after such a line at least two answers of small talk go by without one, so people never give the date one after another",
    "christmas": {
     "date": "1990-12-25",
     "weekday": "tue",
@@ -2201,7 +2207,10 @@
     },
     "lights": "lines about the Christmas lights wait for the lights' own date (one dated happening in 2.1.6, the story lane's date, not set here)",
     "frequency": "a person gives at most one date or Christmas line a day; shared Christmas lines at most one in four of the shared lines from 12 Nov, one in two from 12 Dec (first values)",
-    "topics": "the lights, cards and the last posting day (unverified, not set), the chapel, the turkey and the shops' hours; not presents for children, not drink, not gambling"
+    "topics": "the lights, cards and the last posting day (unverified, not set), the chapel, the turkey and the shops' hours; not presents for children, not drink, not gambling",
+    "shared_christmas_lines_share_one_in_weeks": 4,
+    "shared_christmas_lines_share_one_in_days": 2,
+    "shared_christmas_lines_share_src": "builder's first values (2.1.6; the frequency line above: one in four of the shared lines from 12 Nov, one in two from 12 Dec)"
    },
    "check": "25 Dec 1990 is a Tuesday and 15 Oct 1990 a Monday (checked with Python datetime)",
    "chosen": true
@@ -2324,6 +2333,13 @@
    ],
    "test": "S: no street line starts between 11:00 and 11:10 on 11 Nov and the lines resume at 11:10",
    "src": "events remembrance_sunday (this file); times chosen",
+   "chosen": true
+  },
+  "noon_bell": {
+   "rule": "the chapel bell strikes the noon hour at 12:00 daily in the street",
+   "minute": "12:00",
+   "sound": "chapel_bell",
+   "src": "builder's first value (C2b; 5.5.3 SND-04 noon bell; SOUND-PLAN SND-04)",
    "chosen": true
   }
  },

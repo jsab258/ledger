@@ -16,6 +16,7 @@ import { showFaults } from './ui.js';
 import { gameStep, gameLoaded, gameHook, gameKey } from './game/index.js';
 import { passStopwatch, slowestPass, everyStepPassTimed, on, tell } from './game/core.js';
 import { soundShown } from './game/feel.js';
+import { soundRulesStep } from './sound_hook.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
@@ -260,6 +261,7 @@ async function boot() {
     },
     ambience: () => {},
     believed,
+    soundShown,
   });
   $('lbook').addEventListener('click', (e) => {
     const r = ledgerClick(e.target, G.settings.touch ? 'touch' : 'keyboard');
@@ -2314,6 +2316,7 @@ function logic(dt) {
   // frame loop did before. Under the pause menu and its pages it stands (see heldUnderPaper).
   if (!held) stepCamera(dt);
   lap(P_CAMERA);
+  soundRulesStep(); // C2b: the Hook's sound rules, one list for what plays and what hookSounds() reports
 }
 let lastBank = 0,
   lastFrame = 0,

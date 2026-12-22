@@ -7,6 +7,15 @@ import { nameLevel } from './gossip.js';
 import { attached } from './seeing.js';
 import { RULES } from './rules.js';
 import { ROOMS } from './map.js';
+import {
+  dateLine,
+  talkDateSituations,
+  christmasShareDivisor,
+  christmasShareFrom,
+  DATE_WITHIN_ANSWERS,
+  DATE_ANSWERS_BETWEEN,
+  SHARED_LINE_RESTS_MIN,
+} from './sound_hook.js';
 const TALKING = RULES.talk;
 
 export const SAY = {
@@ -495,12 +504,45 @@ export function streetOf(P) {
 function heard() {
   const s = G.story;
   if (!s.heard || typeof s.heard !== 'object') s.heard = { own: {}, st: {} };
+  if (!s.heard.at) s.heard.at = {}; // the game minute each shared line was last heard, on either street
   return s.heard;
 }
+// 3.6.3 (ruled): a line any of the street may give rests once it is said: one real hour on either street, and the week
+// on the street that heard it. Small talk, the answers to the topics and the date lines all keep this rest.
+const resting = (line, H, here, d) =>
+  G.t - H.at[line] < SHARED_LINE_RESTS_MIN || d - here[line] < TALKING.sharedLineAgainOnStreetAfterDays;
 const TITLES = new Set(['Father', 'DS', 'PC', 'Mr', 'Mrs', 'Miss']);
 const firstName = (P) => (P.def.name || '').split(' ').filter((w) => !TITLES.has(w))[0] || '';
 // not born on the street: they never claim to have lived here all their lives
 const INCOMERS = new Set(['walsh', 'lily', 'peter', 'june', 'ellis', 'alison', 'susan', 'pc']);
+// 2.1.6 (data/timetables.json talk.dates_in_talk): people mention the date, the weekday and the run-up to Christmas.
+// Kept with the lines heard above: who gave such a line on which day, how the day's answers of small talk have gone
+// (waited: those that might have carried one and did not; under nought, those still to go by after the last one), and
+// the shared lines the Christmas share is counted over.
+function datesHeard(H, d) {
+  const from = christmasShareFrom(d);
+  if (!H.dates || !('waited' in H.dates)) H.dates = { personDay: {}, day: d, waited: 0, from, shared: 0, xmas: 0 };
+  const dt = H.dates;
+  if (dt.day !== d) {
+    dt.day = d;
+    dt.waited = 0;
+  }
+  if (dt.from !== from) {
+    dt.from = from;
+    dt.shared = 0;
+    dt.xmas = 0;
+  }
+  return dt;
+}
+// The date and Christmas lines this person may give now: one a person a day, none that is resting, and Christmas
+// within its share of the shared lines.
+function freeDateLines(P, H, here, dt, d) {
+  if (dt.personDay[P.id] === d) return [];
+  return talkDateSituations(d)
+    .map((situation) => ({ xmas: situation === 'christmas_runup', line: dateLine({ day: d, situation }).text }))
+    .filter((x) => x.line && !resting(x.line, H, here, d))
+    .filter((x) => !x.xmas || (dt.xmas + 1) * christmasShareDivisor(d) <= dt.shared + 1);
+}
 export function fb(P, key, text) {
   const r = R.f(); // one draw, as before, so the seeded week keeps its course
   const d = day(),
@@ -522,36 +564,64 @@ export function fb(P, key, text) {
   const sharedOK = (k) => (x) => {
     if (FBT.used.has(x) || (me && x.includes(me))) return false; // nobody recommends themselves by name
     if (k === 'lived' && INCOMERS.has(P.id)) return false;
-    if (weekly(k)) return !(here[x] != null && d - here[x] < TALKING.sharedLineAgainOnStreetAfterDays);
+    if (weekly(k)) return !resting(x, H, here, d);
     const by = FBT.sharedBy.get(x);
     return !by || by === P.id;
   };
-  let line = null,
-    sharedK = null;
-  for (const k of keys) {
-    // the question first, in their own words, then the street's; then ordinary small talk the same way
-    const o = (topic === k ? FBQOWN[P.id] : FBOWN[P.id]) || {};
-    const own = (o[k] || []).filter(ownOK);
-    if (own.length) {
-      line = own[Math.floor(r * own.length) % own.length];
-      break;
+  // what they say without the date, for a draw u: the question first, in their own words, then the street's; then
+  // ordinary small talk the same way
+  const ordinary = (u) => {
+    for (const k of keys) {
+      const o = (topic === k ? FBQOWN[P.id] : FBOWN[P.id]) || {};
+      const own = (o[k] || []).filter(ownOK);
+      if (own.length) return { line: own[Math.floor(u * own.length) % own.length], shared: null };
+      if (FBT.shared) break; // one line from the street's stock a talk; after it, their own words or a close (round 1)
+      const pool = ((topic === k ? FBQ[k] : FB[k]) || (k === key ? FB.ok : [])).filter(sharedOK(k));
+      if (pool.length) return { line: pool[Math.floor(u * pool.length) % pool.length], shared: k };
     }
-    if (FBT.shared) break; // one line from the street's stock a talk; after it, their own words or a close (round 1)
-    const pool = ((topic === k ? FBQ[k] : FB[k]) || (k === key ? FB.ok : [])).filter(sharedOK(k));
-    if (pool.length) {
-      line = pool[Math.floor(r * pool.length) % pool.length];
-      sharedK = k;
-      break;
+    return null;
+  };
+  // The date is a line of the street's, so it comes where one would: into ordinary small talk, by the same draw, at the
+  // first or second answer of the day that may carry it and then not again for a while, so somebody says it on each day
+  // talked and nobody says it straight after another. Their own words go first until Frank has heard them. The run-up to
+  // Christmas goes before the date and the weekday when its share allows it, being the rarest; and somebody with nothing
+  // else left to say gives one before closing the talk.
+  const dt = datesHeard(H, d);
+  let said = ordinary(r),
+    date = null;
+  if (key === 'small' && !topic) {
+    const newOwn = said && !said.shared && mine[said.line] == null,
+      free = newOwn || FBT.shared || dt.waited < 0 ? [] : freeDateLines(P, H, here, dt, d);
+    if (free.length) {
+      const share = said ? 1 / Math.max(1, DATE_WITHIN_ANSWERS - dt.waited) : 1;
+      if (r < share) date = free.find((x) => x.xmas) || free[Math.floor((r / share) * free.length) % free.length];
+      else said = ordinary((r - share) / (1 - share));
     }
+    if (free.length || dt.waited < 0) dt.waited++;
   }
-  if (!line) {
+  if (date) {
+    said = { line: date.line, shared: key };
+    dt.personDay[P.id] = d;
+    dt.waited = -DATE_ANSWERS_BETWEEN;
+    if (date.xmas) dt.xmas++;
+  }
+  let line;
+  if (!said) {
     line = CLOSE[P.id] || (P.def.sex === 'f' ? "Anyway, love. I'd best get on." : "Anyway. I'd best get on.");
     FBT.closed = true;
-  } else if (sharedK) {
-    FBT.shared = true;
-    if (weekly(sharedK)) here[line] = d;
-    else FBT.sharedBy.set(line, P.id);
-  } else mine[line] = d;
+  } else {
+    line = said.line;
+    if (!said.shared) mine[line] = d;
+    else {
+      FBT.shared = true;
+      if (weekly(said.shared)) {
+        for (const x in H.at) if (!(G.t - H.at[x] < SHARED_LINE_RESTS_MIN)) delete H.at[x]; // rested: only the week counts now
+        H.at[line] = G.t;
+        here[line] = d;
+        dt.shared++;
+      } else FBT.sharedBy.set(line, P.id);
+    }
+  }
   FBT.used.add(line);
   return line;
 }

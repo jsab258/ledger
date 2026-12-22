@@ -5,7 +5,7 @@
 import { G, drivenCar } from './state.js';
 import { num } from './game/data.js';
 import { VOLUMES, volumeShare } from './ax_options.js';
-import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
+import { clamp, showRnd as rnd } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
 import { LAB, footstepName, doorSoundId } from './labs.js';
 import SOUNDS_DATA from '../data/sounds.json' with { type: 'json' };
@@ -29,18 +29,18 @@ let master,
   radioBus,
   mus,
   rev,
-  rainG,
-  rainF,
-  seaG,
-  humG,
+  roomWet = null,
+  roomBus = null,
+  wetTarget = 0,
+  wetPlan = null,
+  duckK = 1,
+  noiseRms = 0.577,
   engO,
   engG,
   engF,
   noiseBuf,
   nextGull = 4,
   nextHorn = 30,
-  nextNote = 3,
-  nextPad = 1,
   stepT = 0,
   radioT = 6;
 export function initAudio() {
@@ -92,10 +92,17 @@ export function initAudio() {
   }
   rev = c.createConvolver();
   rev.buffer = ir;
-  const rg = c.createGain();
-  rg.gain.value = 0.5;
-  rev.connect(rg);
-  rg.connect(master);
+  // C2b (5.5.4; SND-16): one shared reverb, its wet level one gain marked for the check (O4), ramped at a door
+  roomWet = c.createGain();
+  roomWet.gain.value = 0;
+  roomWet.ledgerReverbWet = true;
+  rev.connect(roomWet);
+  roomWet.connect(master);
+  wetTarget = 0;
+  wetPlan = null;
+  // room tones and the wall clock: their own way to the effects bus, clear of the street's lowpass
+  roomBus = c.createGain();
+  roomBus.connect(BUS.effects.out);
   for (const name in BUS) BUS[name].wet.connect(rev);
   worldWet = c.createGain();
   worldWet.gain.value = 0.1;
@@ -109,26 +116,14 @@ export function initAudio() {
   WET.set(amb, BUS.street.wet).set(mus, BUS.music.wet).set(radioBus, BUS.music.wet);
   noiseBuf = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
   const nd = noiseBuf.getChannelData(0);
-  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-  const loop = (type, freq, q) => {
-    const s = c.createBufferSource();
-    s.buffer = noiseBuf;
-    s.loop = true;
-    const f = c.createBiquadFilter();
-    f.type = type;
-    f.frequency.value = freq;
-    f.Q.value = q;
-    const g = c.createGain();
-    g.gain.value = 0;
-    s.connect(f);
-    f.connect(g);
-    g.connect(amb);
-    s.start();
-    return [g, f];
-  };
-  [rainG, rainF] = loop('bandpass', 5200, 0.5);
-  [seaG] = loop('lowpass', 420, 0.3);
-  [humG] = loop('lowpass', 150, 0.5);
+  let nsum = 0;
+  for (let i = 0; i < nd.length; i++) {
+    nd[i] = Math.random() * 2 - 1;
+    nsum += nd[i] * nd[i];
+  }
+  noiseRms = Math.sqrt(nsum / nd.length);
+  // C2b attempt 2: the prototype's unnamed rain, river and hum loops (rainG, seaG, humG) are retired; the named
+  // rows of data/sounds.json (bed_mixes, rain_light, rain_gutter, wind, water_quay) are the street's sound now.
   engO = c.createOscillator();
   engO.type = 'sawtooth';
   engF = c.createBiquadFilter();
@@ -391,6 +386,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
     w.connect(wet);
   }
   if (o.ledger) os.ledgerSound = o.ledger;
+  if (o.tag) { const l = TAGGED.get(o.tag) || []; l.push({ g, s: os }); TAGGED.set(o.tag, l); }
   os.start(t);
   os.stop(t + Math.max(dur + (o.a || 0.01) + (o.tail ? 0.3 : 0.1), open ? open.cap + 0.04 : o.hold ? o.hold + 0.12 : 0));
 }
@@ -430,6 +426,7 @@ function makeBurst(freq, q, dur, vol, o) {
     w.connect(WET.get(dry) || BUS.effects.wet);
   }
   if (o.ledger) s.ledgerSound = o.ledger;
+  if (o.tag) { const l = TAGGED.get(o.tag) || []; l.push({ g, s }); TAGGED.set(o.tag, l); }
   s.start(t, Math.random() * 2);
   s.stop(t + Math.max(dur + (o.tail ? 0.3 : 0.2), open ? open.cap + 0.04 : o.hold ? o.hold + 0.12 : 0));
 }
@@ -438,7 +435,7 @@ function makeBurst(freq, q, dur, vol, o) {
 // shout and the fall. A recipe layer: osc (wave, freq_hz to freq_end_hz) or noise (filter at freq_hz, q), its gain in
 // dB, attack and decay in seconds, start_s after the call.
 const ROW_OF = new Map((SOUNDS_DATA.sound_list || []).map((r) => [r.id, r]));
-export function playRow(id, loud = 1) {
+export function playRow(id, loud = 1, opts = {}) {
   const r = ROW_OF.get(id);
   if (!r || !r.recipe || !Array.isArray(r.recipe.layers)) return false;
   heard(id, loud);
@@ -455,9 +452,14 @@ export function playRow(id, loud = 1) {
       dur = (l.attack_s || 0.01) + (l.decay_s || 0.1),
       // B-247: the layer's quiet tail held to the row's own length_s (its last 0.08 s the fade), fight rows only
       hold = r.group === 'fight' ? Math.max(0, len - (l.start_s || 0) - 0.08) : 0,
-      o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id, hold, tail: hold ? TAIL_SHARE : 0, fight: r.group === 'fight', rowHold };
-    if (l.layer === 'osc') tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, dur, vol, o);
-    else if (l.layer === 'noise') burst(l.freq_hz || 800, l.q || 1, dur, vol, { ...o, type: l.filter || 'bandpass' });
+      o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id, hold, tail: hold ? TAIL_SHARE : 0, fight: r.group === 'fight', rowHold, tag: opts.tag };
+    // C2b (SND-36): a layer with repeat_every_s and repeats is struck again at each interval (sunday_bells)
+    const reps = Math.max(1, l.repeats || 1), every = l.repeat_every_s || 0;
+    for (let k = 0; k < reps; k++) {
+      const oo = k ? { ...o, at: (l.start_s || 0) + k * every } : o;
+      if (l.layer === 'osc') tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, dur, vol, oo);
+      else if (l.layer === 'noise') burst(l.freq_hz || 800, l.q || 1, dur, vol, { ...oo, type: l.filter || 'bandpass' });
+    }
   }
   return true;
 }
@@ -474,12 +476,16 @@ export function voice(who, text, loud = 0.6) {
   const base = 110 + ((String(who).length * 37) % 90);
   for (let i = 0; i < n; i++) tone('sawtooth', base + rnd(-14, 26), base + rnd(-20, 20), 0.09, 0.05 * loud, { at: i * 0.11, bus: voiceIn, a: 0.01 });
 }
-const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, force: 0.7, boot: 0.45, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
+const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, force: 0.7, boot: 0.45, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2, car_pass: 0.4 };
+// C2b (8.4.1; SND-26): sound shown, through the page's edge word (src/game/feel.js), only when the assist is on
+const word = (w) => {
+  if (G.hooks && G.hooks.soundShown) G.hooks.soundShown(w);
+};
 export function sfx(name, loud) {
   if (name !== 'tick') heard(name, loud == null ? LOUD[name] || 0.2 : loud);
   if (!A.ctx) return;
   if (name.startsWith('bell:')) {
-    for (let i = 0; i < +name.slice(5); i++) tone('sine', 523, 0, 1.4, 0.12 * (loud || 0.5) * 2, { at: i * 1.1, bus: world, wet: 0.7 });
+    for (let i = 0; i < +name.slice(5); i++) tone('sine', 523, 0, 1.4, 0.12 * (loud || 0.5) * 2, { at: i * 1.1, bus: world, wet: 0.7, ledger: 'chapel_bell' });
     return;
   }
   if (!held && name === 'door') {
@@ -538,6 +544,7 @@ function sfxParts(name, loud) {
       break;
     // B3 (1.2.10): a locked car forced open, the sounds.json row door_forced (SND-18), named on its sources so mix() hears it
     case 'force':
+      word('a door forced'); // C2b (8.4.1; SND-26): sound shown for Frank's loud noise
       tone('sine', 62, 30, 0.5, 0.55, { bus: world, ledger: 'door_forced' });
       burst(350, 1, 0.35, 0.4, { bus: world, type: 'lowpass', ledger: 'door_forced' });
       burst(2200, 1, 0.1, 0.28, { at: 0.04, bus: world, ledger: 'door_forced' });
@@ -549,9 +556,15 @@ function sfxParts(name, loud) {
       burst(1400, 1, 0.08, 0.3, { bus: world, ledger: 'car_boot' });
       break;
     case 'shout':
+      word('a shout'); // C2b (8.4.1; SND-26): a shout heard
       tone('sawtooth', 250, 170, 0.26, 0.2, { bus: world, a: 0.02 });
       tone('sawtooth', 505, 340, 0.22, 0.07, { bus: world, a: 0.02 });
       burst(1100, 2.2, 0.2, 0.2, { bus: world, type: 'bandpass' });
+      break;
+    // C2b (8.4.1; SND-26; SND-11): a car heard passing, the sounds.json row car_pass
+    case 'car_pass':
+      word('a car');
+      playRow('car_pass', loud == null ? 0.5 : loud);
       break;
     case 'thud':
       tone('sine', 110, 45, 0.2, 0.5, { bus: world });
@@ -589,7 +602,6 @@ function radio() {
     tone('sawtooth', rnd(150, 240), rnd(140, 260), 0.1, 0.035, { at: 0.12 + i * 0.13, bus: radioBus });
   burst(2200, 2, 0.06, 0.1, { at: 1.1, bus: radioBus });
 }
-const SCALE = [146.83, 174.61, 196, 220, 261.63, 293.66, 349.23, 392, 440]; // D minor, mostly
 // B-187: a lab drill's footstep clock starts afresh at its start (one start, Reset too), so the same seed and input
 // name the same steps in the same order whatever ran before the drill.
 export function resetFootsteps() {
@@ -629,60 +641,26 @@ export function audioStep(dt) {
     voiceWet.gain.setTargetAtTime(inside ? 0.05 : 0.07 * k * k, now, 0.4);
   }
   const quay = clamp(1 - Math.abs((t.inCar ? drivenCar().z : inside ? 0 : t.z) - 62) / 60, 0, 1);
-  rainG.gain.setTargetAtTime(w.rain * 0.5 * (inside ? 0.5 : 1), now, 0.5);
-  rainF.frequency.setTargetAtTime(3600 + w.rain * 3000, now, 0.5);
-  seaG.gain.setTargetAtTime((0.05 + quay * 0.16) * (1 + Math.sin(now * 0.5) * 0.3), now, 0.4);
-  humG.gain.setTargetAtTime(0.1 + n * 0.05 + (inside ? 0 : (2 - hourNoise()) * 0.035), now, 1);
   engG.gain.setTargetAtTime(t.inCar ? 0.055 : 0, now, 0.1);
   engO.frequency.setTargetAtTime(48 + Math.abs(drivenCar().v) * 9, now, 0.08);
   engF.frequency.setTargetAtTime(220 + Math.abs(drivenCar().v) * 50, now, 0.1);
-  // gulls: a long falling cry answered now and then by a laughing run; thick on the quay, thin up the street, quiet after dark
+  // gulls: a long falling cry answered now and then by a laughing run; thick on the quay, thin up the street, quiet after dark.
+  // C2b attempt 2: played by the gull_call row, named on its sources, not as unnamed tones.
   nextGull -= dt;
   if (nextGull <= 0) {
     const R = Math.random;
     nextGull = (3.5 + R() * 9) / (0.45 + quay);
     if (n < 0.65 && !inside) {
-      const v = (0.07 + quay * 0.11) * (1 - n),
-        far = 0.45 + R() * 0.55,
-        p = 0.9 + R() * 0.25;
-      if (R() < 0.62) {
-        const k = 2 + Math.floor(R() * 3);
-        for (let i = 0; i < k; i++) {
-          const at = i * 0.62 + R() * 0.06,
-            f = (1500 - i * 70) * p;
-          tone('triangle', f * 0.62, f, 0.09, v * far, { at, a: 0.02, wet: 0.6, bus: amb });
-          tone('triangle', f, f * 0.6, 0.46, v * far, { at: at + 0.085, a: 0.01, wet: 0.6, bus: amb });
-          tone('sine', f * 2.02, f * 1.2, 0.4, v * far * 0.25, {
-            at: at + 0.085,
-            a: 0.01,
-            wet: 0.6,
-            bus: amb,
-          });
-        }
-      } else {
-        const k = 5 + Math.floor(R() * 5);
-        for (let i = 0; i < k; i++) {
-          const f = (1350 - i * 28) * p;
-          tone('triangle', f, f * 0.78, 0.13, v * far * (1 - i / (k + 3)), {
-            at: i * 0.17,
-            a: 0.012,
-            wet: 0.55,
-            bus: amb,
-          });
-        }
-      }
+      const v = (0.3 + quay * 0.5) * (1 - n),
+        far = 0.45 + R() * 0.55;
+      playRow('gull_call', Math.max(0.08, Math.min(1, v * far)));
     }
   }
+  // the ships' horn, away from the timetable: played by the ship_horn row (SND-15), named on its sources
   nextHorn -= dt;
   if (nextHorn <= 0) {
     nextHorn = rnd(55, 140);
-    if (!inside) {
-      const two = Math.random() < 0.4 ? [0, 3.4] : [0];
-      for (const at of two) {
-        tone('sawtooth', 87, 86, 2.6, 0.065, { at, a: 0.5, dry: false, bus: amb });
-        tone('sawtooth', 110, 109, 2.6, 0.05, { at, a: 0.5, dry: false, bus: amb });
-      }
-    }
+    if (!inside) playRow('ship_horn', 0.5);
   }
   if (t.space === 'mickeys' || t.inCar) {
     radioT -= dt;
@@ -691,46 +669,8 @@ export function audioStep(dt) {
       radio();
     }
   }
-  // the score: slow pads and a few low notes, more of it at night
-  nextPad -= dt;
-  if (nextPad <= 0) {
-    nextPad = rnd(9, 16);
-    const root = pick([73.42, 87.31, 65.41, 98]);
-    for (const [m, d] of [
-      [1, 0],
-      [1.5, 4],
-      [2.4, -5],
-    ]) {
-      const os = c.createOscillator(),
-        g = c.createGain(),
-        f = c.createBiquadFilter();
-      os.type = 'sawtooth';
-      os.frequency.value = root * m;
-      os.detune.value = d;
-      f.type = 'lowpass';
-      f.frequency.value = 320 + n * 140;
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.045, now + 3.5);
-      g.gain.linearRampToValueAtTime(0.0001, now + 11);
-      os.connect(f);
-      f.connect(g);
-      g.connect(mus);
-      g.connect(BUS.music.wet);
-      os.start(now);
-      os.stop(now + 11.5);
-    }
-  }
-  nextNote -= dt;
-  if (nextNote <= 0) {
-    nextNote = rnd(2.5, 9) * (1.4 - n * 0.5);
-    if (Math.random() < 0.75) {
-      const f = pick(SCALE) * (Math.random() < 0.3 ? 0.5 : 1);
-      tone('sine', f, 0, 2.2, 0.05, { bus: mus, wet: 0.9, a: 0.015 });
-      tone('sine', f * 2, 0, 0.9, 0.012, { bus: mus, wet: 0.5, a: 0.01 });
-      if (Math.random() < 0.35)
-        tone('sine', f * 1.5, 0, 1.8, 0.03, { bus: mus, wet: 0.9, at: rnd(0.4, 0.9) });
-    }
-  }
+  // C2b attempt 2: the prototype's generated score is retired (data/sounds.json: score none in stage 1; SND-21 bans
+  // it), and with it the unnamed pads and notes that played over the named beds.
 }
 
 // ---------- the cab's engine and its gear change (5.5.5; SND-08, SND-09; data/sounds.json car_engine, car_gear_dip) ----------
@@ -822,4 +762,357 @@ export function cabGearDip(rpm = ENGINE_IDLE_RPM) {
 }
 export function stopCabAudio() {
   if (cabEng && A.ctx) cabEng.gain.gain.setTargetAtTime(0.0001, A.ctx.currentTime, 0.04);
+}
+
+// ---------- C2b: The Hook's sound (SND-01 to 04, 16, 17, 24, 26, 31, 33 to 35, 5.5.3, 5.5.4, 5.5.7, 8.4.1) ----------
+// The recipe rows of data/sounds.json as live sounds: a loop row is sustained at its recipe's layer gains while its
+// rule holds (startRecipeLoop / stopRecipeLoop), a one-shot row is made through playRow, a spoken line's samples
+// play on the voices bus by the road an arrived voice file takes (playLineSamples). All sources carry their row id
+// (source.ledgerSound) so the harness's mix() hears them by name. Beds lower under a spoken line (setBedDuck).
+const BED_DUCK = (SOUNDS_DATA.mix_rules && SOUNDS_DATA.mix_rules.bed_duck_gain) || 0.2;
+const LOOPS = new Set();
+const FILE_OF = new Map((SOUNDS_DATA.files || []).map((f) => [f.id, f]));
+const MIX_OF = new Map((SOUNDS_DATA.mixes || []).map((m) => [m.id, m]));
+const SYNTH_OF = (SOUNDS_DATA.mix_synth && SOUNDS_DATA.mix_synth.layers) || {};
+// C2b attempt 2: RMS gain of a Web Audio biquad over white noise (same RBJ coefficients as the node, integrated over
+// 0 to pi), so a synthesised mix layer comes out at its file's own lufs_integrated and its layer's gain_db.
+function biquadRmsGain(type, freq, q, fs) {
+  const f = Math.min(Math.max(1, freq), fs * 0.49);
+  const w0 = (2 * Math.PI * f) / fs,
+    alpha = Math.sin(w0) / (2 * Math.max(0.0001, q || 0.7)),
+    cw = Math.cos(w0);
+  let b0, b1, b2;
+  if (type === 'highpass') {
+    b0 = (1 + cw) / 2;
+    b1 = -(1 + cw);
+    b2 = (1 + cw) / 2;
+  } else if (type === 'bandpass') {
+    b0 = alpha;
+    b1 = 0;
+    b2 = -alpha;
+  } else {
+    b0 = (1 - cw) / 2;
+    b1 = 1 - cw;
+    b2 = (1 - cw) / 2;
+  }
+  const a0 = 1 + alpha,
+    a1 = -2 * cw,
+    a2 = 1 - alpha;
+  let sum = 0;
+  const N = 512;
+  for (let k = 0; k < N; k++) {
+    const w = (Math.PI * (k + 0.5)) / N,
+      c1 = Math.cos(w),
+      s1 = Math.sin(w),
+      c2 = Math.cos(2 * w),
+      s2 = Math.sin(2 * w);
+    const br = b0 + b1 * c1 + b2 * c2,
+      bi = -(b1 * s1 + b2 * s2);
+    const ar = a0 + a1 * c1 + a2 * c2,
+      ai = -(a1 * s1 + a2 * s2);
+    sum += (br * br + bi * bi) / (ar * ar + ai * ai);
+  }
+  return Math.sqrt(sum / N);
+}
+// a loop row: a sustained row (room tones, beds) holds every osc or noise layer at its recipe gain, clipped to its
+// own bus (room tones and the wall clock on roomBus, clear of the street's lowpass; everything else on amb).
+// C2b attempt 2: bed_mixes plays the mix record's own layers (data/sounds.json mixes + mix_synth); a row whose
+// recipe says loop_timed plays each layer by its own start_s, attack_s and decay_s, repeating every length_s.
+// C2b attempt 3: a source of a loop has two gains on its way out. The first is its own shape, the recipe's gain,
+// attack and decay, and nothing else ever touches it. The second is the loop's level: how near Frank is to its place
+// (handle.level), lowered under a spoken line (duckK). It is one a source, not one a loop, so that a reader of the
+// mix (the harness's mix()) finds the whole level on the source's own way.
+function loopOut(handle, bus) {
+  const out = A.ctx.createGain();
+  out.gain.value = handle.level * duckK;
+  out.connect(bus);
+  handle.outs.push(out);
+  return out;
+}
+function slideLoop(handle, tau) {
+  const now = A.ctx.currentTime;
+  for (const out of handle.outs) {
+    try {
+      out.gain.cancelScheduledValues(now);
+      out.gain.setTargetAtTime(handle.level * duckK, now, tau);
+    } catch (e) {
+      void e;
+    }
+  }
+}
+// a placed loop follows Frank: its level slides to what his distance gives now (tau in seconds), never started again
+export function setLoopLevel(handle, level, tau) {
+  if (!handle || handle.stopped || !A.ctx || level === handle.level) return;
+  handle.level = level;
+  slideLoop(handle, tau);
+}
+export function startRecipeLoop(id, opts = {}) {
+  const r = ROW_OF.get(id), c = A.ctx;
+  if (!r || !r.recipe || !Array.isArray(r.recipe.layers) || !c) return null;
+  const bus = opts.bus === 'room' ? roomBus : amb,
+    t = c.currentTime,
+    handle = { id, level: opts.atten == null ? 1 : opts.atten, outs: [], srcs: [], stopped: false, timer: 0 };
+  if (id === 'bed_mixes' && opts.mix && MIX_OF.has(opts.mix)) {
+    const mix = MIX_OF.get(opts.mix);
+    for (const ml of mix.layers || []) {
+      const f = FILE_OF.get(ml.file_id),
+        cfg = SYNTH_OF[ml.file_id] || { filter: 'lowpass', freq_hz: 500, q: 0.7 };
+      if (!f) continue;
+      const targetDb = (f.lufs_integrated == null ? -45 : f.lufs_integrated) + (ml.gain_db || 0),
+        targetRms = Math.pow(10, targetDb / 20),
+        fr = Math.max(1e-4, biquadRmsGain(cfg.filter, cfg.freq_hz, cfg.q, c.sampleRate)),
+        vol = targetRms / Math.max(1e-9, noiseRms * fr);
+      if (!(vol > 0)) continue;
+      const src = c.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+      const fn = c.createBiquadFilter();
+      fn.type = cfg.filter || 'lowpass';
+      fn.frequency.value = cfg.freq_hz || 500;
+      fn.Q.value = cfg.q || 0.7;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.3);
+      src.connect(fn);
+      fn.connect(g);
+      g.connect(loopOut(handle, bus));
+      src.ledgerSound = id;
+      src.start(t, Math.random() * 2);
+      handle.srcs.push(src);
+    }
+    if (!handle.srcs.length) return null;
+    LOOPS.add(handle);
+    return handle;
+  }
+  if (r.recipe.loop_timed && r.recipe.layers.length) {
+    // timed loop: office_clock ticks once a second; tea_stall's hiss swells and its spoon clinks at 3 s; winch's motor
+    // runs and its ratchet clicks at their own starts. Scheduled a little ahead on the audio clock each cycle.
+    const len = Math.max(0.05, Number(r.recipe.length_s) || 1);
+    let nextT = t + 0.02;
+    const playCycle = (at) => {
+      if (handle.stopped) return;
+      for (const l of r.recipe.layers) {
+        if (l.layer !== 'osc' && l.layer !== 'noise') continue;
+        const vol = Math.pow(10, (l.gain_db || 0) / 20);
+        const a = Math.max(0.0005, l.attack_s == null ? 0.01 : l.attack_s),
+          d = Math.max(0.002, l.decay_s == null ? 0.1 : l.decay_s),
+          s0 = at + (l.start_s || 0),
+          g = c.createGain();
+        // C2b attempt 3: a struck layer (the tick, the spoon, the ratchet) rings away; one as long as the loop itself (the
+        // urn's hiss, the winch's motor) is no struck thing and rises and falls evenly over its own attack and decay. Rung
+        // away, the hiss could be heard at the stall's own counter for under a second in every six
+        if (a + d > len - 0.001) {
+          g.gain.setValueAtTime(0, s0);
+          g.gain.linearRampToValueAtTime(vol, s0 + a);
+          g.gain.linearRampToValueAtTime(0, s0 + a + d);
+        } else {
+          g.gain.setValueAtTime(0.0001, s0);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), s0 + a);
+          g.gain.exponentialRampToValueAtTime(0.0001, s0 + a + d);
+        }
+        let src, f;
+        if (l.layer === 'osc') {
+          src = c.createOscillator();
+          src.type = l.wave || 'sine';
+          src.frequency.setValueAtTime(l.freq_hz || 220, s0);
+          if (l.freq_end_hz) src.frequency.exponentialRampToValueAtTime(Math.max(1, l.freq_end_hz), s0 + a + d);
+          if (l.lowpass_hz) {
+            f = c.createBiquadFilter();
+            f.type = 'lowpass';
+            f.frequency.value = l.lowpass_hz;
+            src.connect(f);
+            f.connect(g);
+          } else src.connect(g);
+        } else {
+          src = c.createBufferSource();
+          src.buffer = noiseBuf;
+          src.loop = true;
+          f = c.createBiquadFilter();
+          f.type = l.filter || 'bandpass';
+          f.frequency.value = l.freq_hz || 600;
+          f.Q.value = l.q || 1;
+          src.connect(f);
+          f.connect(g);
+        }
+        const out = loopOut(handle, bus);
+        g.connect(out);
+        src.ledgerSound = id;
+        handle.srcs.push(src);
+        src.onended = () => {
+          const i = handle.outs.indexOf(out);
+          if (i >= 0) handle.outs.splice(i, 1);
+          const j = handle.srcs.indexOf(src);
+          if (j >= 0) handle.srcs.splice(j, 1);
+        };
+        src.start(s0, l.layer === 'noise' ? Math.random() * 2 : 0);
+        src.stop(s0 + a + d + 0.05);
+      }
+    };
+    const pump = () => {
+      if (handle.stopped || !A.ctx) return;
+      const nowT = A.ctx.currentTime;
+      if (nextT < nowT - len) nextT = nowT + 0.02;
+      while (nextT < nowT + 0.3) {
+        playCycle(nextT);
+        nextT += len;
+      }
+    };
+    playCycle(nextT);
+    nextT += len;
+    handle.timer = setInterval(pump, 100);
+    if (!handle.srcs.length) {
+      clearInterval(handle.timer);
+      handle.timer = 0;
+      return null;
+    }
+    LOOPS.add(handle);
+    return handle;
+  }
+  if (!r.recipe.layers.length) return null;
+  for (const l of r.recipe.layers) {
+    if (l.layer !== 'osc' && l.layer !== 'noise') continue;
+    const vol = Math.pow(10, (l.gain_db || 0) / 20);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    const a = Math.min(0.3, Math.max(0.01, l.attack_s || 0.05));
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + a);
+    let src, f;
+    if (l.layer === 'osc') {
+      src = c.createOscillator();
+      src.type = l.wave || 'sine';
+      src.frequency.setValueAtTime(l.freq_hz || 220, t);
+      if (l.lowpass_hz) {
+        f = c.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.value = l.lowpass_hz;
+        src.connect(f);
+        f.connect(g);
+      } else src.connect(g);
+    } else {
+      src = c.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+      f = c.createBiquadFilter();
+      f.type = l.filter || 'bandpass';
+      f.frequency.value = l.freq_hz || 600;
+      f.Q.value = l.q || 1;
+      src.connect(f);
+      f.connect(g);
+    }
+    g.connect(loopOut(handle, bus));
+    src.ledgerSound = id;
+    src.start(t, l.layer === 'noise' ? Math.random() * 2 : 0);
+    handle.srcs.push(src);
+  }
+  if (!handle.srcs.length) return null;
+  LOOPS.add(handle);
+  return handle;
+}
+// tau in seconds: how softly it goes (a street bed at a door, a placed loop at the edge of its range)
+export function stopRecipeLoop(handle, tau = 0.02) {
+  if (!handle || handle.stopped || !A.ctx) return;
+  handle.stopped = true;
+  if (handle.timer) {
+    clearInterval(handle.timer);
+    handle.timer = 0;
+  }
+  LOOPS.delete(handle);
+  const now = A.ctx.currentTime;
+  handle.level = 0;
+  slideLoop(handle, tau);
+  for (const s of handle.srcs) {
+    try {
+      s.stop(now + Math.max(0.15, tau * 5));
+    } catch (e) {
+      void e;
+    }
+  }
+}
+// SND-24: the beds at least 6 dB under a spoken line (the duck value in data/sounds.json mix_rules.bed_duck_gain)
+export function setBedDuck(on) {
+  duckK = on ? BED_DUCK : 1;
+  if (!A.ctx) return;
+  // C2b attempt 3: only the loops' levels move. A tick or a clink begun before the line keeps its own shape and dies
+  // away as its recipe says; it was held as a tone until its source stopped.
+  for (const h of LOOPS) slideLoop(h, 0.04);
+}
+// SND-24 / 4.13: a line's samples (a Float32Array, one channel) played by the road an arrived voice file takes:
+// a buffer source on the voices bus, named voice.<speaker>, with the beds ducked for its length
+// the lines being spoken now: the beds come back when the last of them has ended, so an answer that follows straight on
+// a line is not left under a bed brought back by the line before it (C2b attempt 3)
+const speaking = new Set();
+export function playLineSamples({ who, samples, rate } = {}) {
+  const c = A.ctx;
+  if (!c || !samples || !samples.length) return false;
+  if (c.state === 'suspended')
+    try {
+      c.resume();
+    } catch (e) {
+      /* no gesture */
+    }
+  const sr = rate || 24000,
+    buf = c.createBuffer(1, samples.length, sr);
+  buf.getChannelData(0).set(samples);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.connect(voiceIn);
+  src.ledgerSound = 'voice.' + String(who || 'someone').toLowerCase();
+  const dur = samples.length / sr;
+  const release = () => {
+    if (speaking.delete(src) && !speaking.size) setBedDuck(false);
+  };
+  src.onended = release;
+  setTimeout(release, dur * 1000 + 400); // should the end never be told
+  speaking.add(src);
+  setBedDuck(true);
+  src.start();
+  heard('voice', 0.6, who || '');
+  return true;
+}
+// SND-16: the one shared reverb's wet level ramps from wherever it is to the room's wet over crossfade_s (0.6 s),
+// never a jump. Called each step with the target the place calls for (0 in the street).
+export function setRoomWetTarget(wet, dur) {
+  const c = A.ctx;
+  if (!c || !roomWet) return;
+  wet = wet == null ? 0 : wet;
+  if (wet === wetTarget) return;
+  const now = c.currentTime;
+  let cur = wetTarget;
+  if (wetPlan) {
+    const k = Math.max(0, Math.min(1, (now - wetPlan.start) / wetPlan.dur));
+    cur = wetPlan.from + (wetPlan.to - wetPlan.from) * k;
+  }
+  const d = Math.max(0.01, dur || 0.6);
+  try {
+    roomWet.gain.cancelScheduledValues(now);
+    roomWet.gain.setValueAtTime(cur, now);
+    roomWet.gain.linearRampToValueAtTime(wet, now + d);
+  } catch (e) {
+    void e;
+  }
+  wetPlan = { from: cur, to: wet, start: now, dur: d };
+  wetTarget = wet;
+}
+// a making asked for inside a logic step waits for the step's end (holdSounds / makeHeldSounds), as tone and burst do
+export function askMake(fn) {
+  if (held) return void held.push(fn);
+  fn();
+}
+// C2b: a timed sound (the ferry horn, the bells) may be stopped when the clock is set to another minute (a jump):
+// its nodes are kept under a tag in playRow's options and faded out (stopTagged)
+const TAGGED = new Map();
+export function stopTagged(tag) {
+  const list = TAGGED.get(tag);
+  if (!list || !A.ctx) return;
+  TAGGED.delete(tag);
+  const now = A.ctx.currentTime;
+  for (const n of list) {
+    // C2b attempt 2: the stopped sound keeps its own name; a read must report what really plays (it fades out here
+    // and stops 0.12 s later, and the harness drops an ended source).
+    try {
+      n.g.gain.cancelScheduledValues(now);
+      n.g.gain.setTargetAtTime(0.0001, now, 0.02);
+    } catch (e) { void e; }
+    try { n.s.stop(now + 0.12); } catch (e) { void e; }
+  }
 }

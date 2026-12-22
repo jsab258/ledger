@@ -114,3 +114,18 @@ stay with check 6.
 Calibration, both seeds. Attempt 2's build 1cdf2853951b fails: all 72 days doubled, and the same line said by two or
 three of the six. A scratch copy with those two mended (three lines, never committed; build 32487d519be4) passes. On the
 build before the step the six people's lines are all different. selftest.mjs 54 of 54.
+
+## Audit at the green (22 December 2026, hb-20261222-2112-verify, Claude Opus 5.6)
+
+- B-271 to B-273 stand, as accepted at attempt 1's check. B-275 stands with B-285, which mends the one thing excepted.
+- B-274 and B-276, overturned at attempt 2's check, are replaced by B-284: accepted. It holds every shared small-talk line,
+  not the date lines alone, to 3.6.3's hour. That goes past the recovery brief and is what 3.6.3 rules.
+- B-285 accepted, measured again here: the cold store plant -45.1 dB at the edge of its range, -36.1 walked to, -35.8 put
+  beside. B-286 accepted: no level, length or hour changed.
+- The story's memory gains `heard.at` and `heard.dates` with no save bump: the converter is outside the builder's paths
+  (B-256), a save without them reads as nothing heard, and A6 continues the older saves on this build.
+- Carried, named in the hand-off and not silent. 8.4.1's sides: the word always stands at the left edge, where the part's
+  follow-up of 1 December, stage 1, wants the side the sound comes from and more sounds than the four; the Finish asks the
+  four. SND-34's six voices wait for his PC's files. The street has four shared small-talk lines for everybody (3.6.4 owes
+  more), so with the hour kept people run out sooner and close the talk. A straight question about the date gets no
+  straight answer. The 97 recorded sounds have no road into the build yet (the advisor's to settle).
