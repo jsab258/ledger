@@ -1142,9 +1142,9 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 2,
-   "slices": 1,
+   "status": "red",
+   "attempts": 3,
+   "slices": 0,
    "slices_left": 3,
    "builder_minutes": 292.3,
    "need": 12,
@@ -1178,12 +1178,21 @@
     "ruling": "amended: O6's choke run now reads the release and the second after it step by step, so the knock-out's fall is judged (test/oracles/B4/README.md audit line of 21 Dec, hb-20261221-1610-verify); B-246 upheld"
    },
    "last_failure": {
-    "attempt": 1,
-    "at": "2026-12-21T20:10+01:00",
-    "by": "hb-20261221-1949-verify",
-    "check": "3 second route (route R, O5)",
-    "commit": "35aa9a670",
-    "what": "build e9c8be78b093 (stage-1-wip/B4 fedbba6da merged with stage-1-build a1d05af65): check 1 clean; check 2 seed 1990 O1 to O5 pass, O6 one whoosh of 15 unheard in the one on one (under load, not re-run); check 3 route R seed 1990: the ladder stops at set on after the reload, no strike (twice). Failure note and picture on stage-1-wip/B4."
+    "attempt": 2,
+    "at": "2026-12-22T01:45+01:00",
+    "by": "hb-20261222-0110-verify",
+    "check": "7 code homes (1.3.7, CS-05, CS-31)",
+    "commit": "67637b544",
+    "what": "build a1c09327db15 (stage-1-wip/B4 0b779968b merged with stage-1-build): checks 1 to 6 pass, O1 to O6 twice on both seeds, the second routes and the whole regression; the body rule and what each part of the body does have no code. Failure note and picture on stage-1-wip/B4."
+   },
+   "escalation": {
+    "at": "2026-12-22T01:45+01:00",
+    "by": "hb-20261222-0110-verify",
+    "recovery": "build/RECOVERY/B4.md",
+    "restore_commit": "39ceac81f",
+    "attempt2_last": "0b779968b",
+    "oracles_amended": "none of B4's; A6-O1 and A6-O5 read the game's own save version (B-253)",
+    "slices_left_why": "three, not four: his word of 21 Dec 22:16 allows four more builder sessions, one used"
    }
   },
   {
@@ -6514,6 +6523,25 @@
    "session_tokens_note": "the whole session's own tokens over its two roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "B4 attempt 2, build a1c09327db15: O1 to O6 pass twice on both seeds with the same printed record, side by side; the second routes pass, route R's ladder included; A4 O2 and O4 and A6 O1 to O5 pass on both seeds. A6-O1 and A6-O5 amended on flag B-253: they read the save's version as the literal 5 and now read the game's own, 5 or later. Left in in_hand: A5, B3, B1 and the written audits. No pictures judged (no B4 oracle has a judged half). Not fresh to B4: this session's first role wrote the slice's brief and ran its builder, and read its hand-off. Second role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-0110-verify",
+   "role": "verify",
+   "step": "B4",
+   "start": "2026-12-22T01:10+01:00",
+   "end": "2026-12-22T01:45+01:00",
+   "minutes": 35,
+   "status": "attempt failed, escalated",
+   "result": "attempt 2 failed at check 7 (1.3.7, CS-05 and CS-31 have no code home)",
+   "session_tokens": {
+    "fresh_input": 140,
+    "cache_read": 12102847,
+    "cache_write": 282362,
+    "output": 58725
+   },
+   "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Finished B4 attempt 2's check from in_hand. Check 4 passes on both seeds: A5 O1 to O4, B1 O1 to O6, B2 O2 and O4, B3 O1 to O7, with A4 and A6 from the role before. Checks 1 to 6 hold; faults 0, page errors 0, cover check 0. Check 7 fails: the body rule and what each part of the body does are B4's to build, not light, and have no code, and the hand-off does not say so; no oracle reads them. Same ground as A6 attempt 1 and B3 attempt 1. Also short, named in the recovery brief: the blow at a downed man, the grab from the front, nobody hit through a wall, the reel by side, the other man hidden behind Frank in the one on one (one picture, read by this verifier, not the blind judge). Escalation done: build/RECOVERY/B4.md, the red commit's files restored on stage-1-wip/B4 (39ceac81f), status red for attempt 3 with three slices (his word: four more sessions from 21 Dec 22:16, one used). This session's first role also gave attempt 2 its brief, which named only the two known faults and not the unbuilt parts. Third role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7427,20 +7455,10 @@
   }
  ],
  "in_hand": {
-  "step": "B4",
-  "by": "hb-20261221-2357-verify",
-  "at": "2026-12-22T01:10+01:00",
-  "wip": "0b779968b",
-  "base": "stage-1-build with the A6 amendment (test/oracles/A6)",
-  "build": "a1c09327db15",
-  "check_1": "passes: read-only guard flags only the verifier's own build/diag/B4-a1-route-R-ladder.jpg; commit guard clean; no line of DECISIONS.md or PROGRESS.md removed; hand-off valid",
-  "check_2": "passes: O1 to O6 twice on seeds 1990 and 20261207, the printed records byte for byte the same (the result files differ only in the count of sound onsets sampled in real time)",
-  "check_3": "passes: seed 1990 --route pick (R) O5; seed 20261207 --route R O5; seed 20261207 --route pick (P) O4 and O5; the ladder reaches the strike on each",
-  "check_4": "passed so far on both seeds: A4 O2 and O4 (S01's walk from New game); A6 O1 to O5 (with the amended version check). Still to run: A5, B3, B1 (both seeds). B3 (about 60 minutes whole, both seeds) and A5 were started and stopped at the hand-over with no verdict; run B3 one process a seed (--seed), two processes at most",
-  "check_5": "faults 0 and page errors 0 in every finished run that records them (B4 both passes and route P, A4); lints: numbers 0, determinism 0, dead rules 0, data validator 0 failures",
-  "check_6": "A6-O1 and A6-O5 amended (B-253 upheld). Decision lines B-239 to B-255 read, no fault found; their written verdicts are owed at green. No whitelist change",
-  "check_7": "b4_save_fight.mjs and a1_save_migration.mjs pass; hand-off valid",
-  "check_8": "nothing to compare: MELEE-DRILLS has no floor"
+  "step": null,
+  "by": "hb-20261222-0110-verify",
+  "at": "2026-12-22T01:45+01:00",
+  "note": "B4 attempt 2 failed at check 7 and was escalated; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
