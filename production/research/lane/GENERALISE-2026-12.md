@@ -251,6 +251,8 @@ After the fixes: cover_check and order_check still 0 failures; headings unchange
 
 ## For Jafar
 
+Answered 18 Dec 2026, 10:19 (his ok, lane-2026-11, ADVISOR-COMMITMENTS): 1 keep 71%; 2 not as recommended below: the station gains a back door and a records room in the stage 2 police work, so it can be got into at night; 3 no county inquiry, coroner and CID as CS-27; 4 accepted. Written into the blueprint on 22 Dec (GENERALISE-LANDING-2026-12-22.md).
+
 1. SC10: your ruling says a neighbour usually reports. With the town's dials as they are, the closest the term gives is 71% (about seven in ten), not 75%. The next step up is 81%, which would weigh street damage more than damage to the man's own things. Recommended: keep 71%.
 2. SC02: the station can be got into only at the counter and by its doors as any building; breaking into the back needs back rooms beyond your decision 14 (counter, one interview room, one cell). Recommended: leave decision 14 as it is.
 3. SC27 (the sweep's question): should a townsman's murder bring a county inquiry as well, as a dead constable brings the squad? Recommended: no, the coroner and CID as CS-27 says.
