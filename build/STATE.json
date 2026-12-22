@@ -6682,19 +6682,19 @@
    "role": "verify",
    "step": "B4",
    "start": "2026-12-22T08:02+01:00",
-   "end": "2026-12-22T09:10+01:00",
-   "minutes": 69,
+   "end": "2026-12-22T09:21+01:00",
+   "minutes": 80,
    "status": "in hand",
    "result": "check 4 part done, nothing failed",
    "session_tokens": {
     "builder_tokens": {
-     "fresh_input": 95,
-     "cache_read": 8356152,
-     "cache_write": 212782,
-     "output": 37815
+     "fresh_input": 99,
+     "cache_read": 8843333,
+     "cache_write": 216177,
+     "output": 38631
     },
-    "total": 8606844,
-    "messages": 49,
+    "total": 9098240,
+    "messages": 51,
     "models": [
      "claude-opus-5-6"
     ],
@@ -6702,7 +6702,7 @@
    },
    "session_tokens_note": "the whole session's own tokens over its two roles, from token_split.py --self",
    "session_ms": "not reported",
-   "note": "B4 attempt 3, third verify role on it (second of this session). A4 O4, A5 and B2 O2 and O4 pass on both seeds. A6 O2 was still running at the hand-over, no verdict. Past three verify roles, not failed as not finished: every run that ended has passed and the machine's pace is the only hold, as with C5b, B2 and B2f. The landing was rehearsed and builds the same game. Model: Claude Opus 5.6."
+   "note": "B4 attempt 3, third verify role on it (second of this session). A4 O4, A5 and B2 O2 and O4 pass on both seeds. A6 O2 passes on seed 1990; seed 20261207 had no verdict at the hand-over. Past three verify roles, not failed as not finished: every run that ended has passed and the machine's pace is the only hold, as with C5b, B2 and B2f. The landing was rehearsed and builds the same game. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7618,7 +7618,7 @@
  "in_hand": {
   "step": "B4",
   "by": "hb-20261222-0802-verify",
-  "at": "2026-12-22T09:10+01:00",
+  "at": "2026-12-22T09:21+01:00",
   "attempt": 3,
   "wip": "b563d0043",
   "base": "stage-1-build fa2eac46e (only build/ has moved on it since the red commit's merge)",
@@ -7626,7 +7626,7 @@
   "check_1": "passes: the read-only guard flags only the verifiers' own two pictures in build/diag; commit guard clean; hand-off valid",
   "check_2": "passes: O1 to O6 twice on seeds 1990 and 20261207. On 1990 the printed records are byte for byte the same. On 20261207 they differ in one word: O6's list of sounds heard holds a quiet footstep (step.surf_setts.gait_slow_walk) in the second pass only. In the result files everything else, the game's record included, is the same but for the count of sound onsets, which the harness samples in real time (the same ground as attempt 2's check 2)",
   "check_3": "passes: O5 by route R on both seeds, the run that failed attempt 1; O4 and O5 by route P on 20261207",
-  "check_4": "Pass on both seeds, build 1feb2c5d21db: A4 O2; A4 O4 (its oracle file run directly, unchanged: 39 minutes beside two others, 824 samples a seed, never in a wall or a body; its runner's own 20-minute limit cut it off twice with no verdict); A5 O1 to O4; A6 O1, O3, O4, O5; B2 O2 and O4; B3 O1 to O7. A6 O2 was still running at the hand-over, no verdict. Still to run: B1 O1 to O6 on both seeds, and A6 O2 on both (--only O2, at least 45 minutes a seed beside two others, so start it first). The line of 08:02 that A6 O2 failed was no verdict: its second half's page was closed when the verifier's own background limit ended the queue",
+  "check_4": "Pass on both seeds, build 1feb2c5d21db: A4 O2; A4 O4 (its oracle file run directly, unchanged: 39 minutes beside two others, 824 samples a seed, never in a wall or a body; its runner's own 20-minute limit cut it off twice with no verdict); A5 O1 to O4; A6 O1, O3, O4, O5; B2 O2 and O4; B3 O1 to O7. A6 O2 passes on seed 1990; seed 20261207 had no verdict at the hand-over. Still to run: B1 O1 to O6 on both seeds. The line of 08:02 that A6 O2 failed was no verdict: its second half's page was closed when the verifier's own background limit ended the queue",
   "check_5": "faults 0 and page errors 0 in B4's result files; numbers 0, determinism 0, dead rules 0 (dead_rules.mjs needs --src src), data validator 0 failures, cover check 0, order check 0. Read again on 22 Dec with the same answers (the validator needs --data data; cover check --coverage, --prompt and --data); faults and page errors 0 in B3's two result files",
   "check_6": "read, no fault found: B-256 to B-269 to be accepted at green. B-256: the save stays at version 5 with the fight an optional field, as B-129, B-191 and B-209; the guard held src/save_convert.js only because A6's oracle was amended to import it, a verifier's doing and not the builder's. B-269: a blow stopped on his guard writes rung 5, by his combat design (\"Lands a committed blow\") and CS-05 (a guarded blow lands on the forearms). No new door, spawn point, money holder or routine override in the diff. build/DECISIONS.md has 63 bytes left under its cap, so the written audit has no room there: put it in test/oracles/B4/README.md or have the advisor move old lines out",
   "check_7": "code homes found by reading: src/body.js is the one body rule and src/fight.js puts every blow through it (1.3.7, CS-05, CS-31), with the wall line, the reel by side, the grab from the front and the blow at a man on the ground. Golden rows 107 of 107; b4_save_fight.mjs 18 of 18; a1_save_migration.mjs 23 of 23. Not built and named in the hand-off's cannots, to weigh at the end of this check: the ankle grab (CS-08), a crawl on a broken leg (CS-31), and what needs a second man (B5)",
