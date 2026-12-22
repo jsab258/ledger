@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261222-2327-pause",
+ "run": "advisor-20261222-2357-rules",
  "role": "advisor",
  "step": "-",
- "claimed": "2026-12-22T22:27:19+00:00",
- "refreshed": "2026-12-22T22:28:52+00:00",
- "state": "stopped"
+ "claimed": "2026-12-22T22:57:02+00:00",
+ "refreshed": "2026-12-22T22:57:02+00:00",
+ "state": "claimed"
 }
