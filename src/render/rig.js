@@ -601,7 +601,7 @@ export function poseCharR(c, a, dt) {
   else if (moving) {
     base = a.run ? (v > 5.4 ? 'Sprint_Loop' : 'Jog_Fwd_Loop') : c.formal ? 'Walk_Formal_Loop' : 'Walk_Loop';
     rate = clamp(v / (D.speed[base] * c.scale), 0.45, 1.9);
-  } else if (mode === 'mend' || mode === 'cower') base = 'Crouch_Idle_Loop';
+  } else if (mode === 'mend' || mode === 'cower' || mode === 'rise') base = 'Crouch_Idle_Loop';
   else if (mode === 'work' || mode === 'paint') {
     base = 'Interact';
     rate = 0.7;
@@ -642,10 +642,11 @@ export function poseCharR(c, a, dt) {
   }
   // the rungs of a fight, laid over whatever the legs are doing
   let act = null;
-  if (mode === 'windup' || mode === 'strike') act = 'Punch_Cross';
+  if (mode === 'windup' || mode === 'heavy' || mode === 'strike') act = a.kick ? 'Punch_Jab' : 'Punch_Cross'; // a kick keeps his hands up
   else if (GUARD[mode]) act = 'Punch_Jab';
+  else if (mode === 'hold' || mode === 'held') act = 'Punch_Jab';
   else if (mode === 'shove') act = 'Push_Loop';
-  else if (mode === 'stagger') act = hurt > 0.55 ? 'Hit_Head' : 'Hit_Chest';
+  else if (mode === 'stagger') act = a.reel && /head|neck/.test(a.reel.part) ? 'Hit_Head' : 'Hit_Chest'; // where the blow met him (5.2.2)
   if (act !== A.act) {
     if (act && act !== A.lastAct) A.actT = 0;
     A.act = act;
@@ -655,9 +656,10 @@ export function poseCharR(c, a, dt) {
   if (A.actW > 0.02 && A.lastAct) {
     const cl = D.clips[A.lastAct];
     let lp = false;
-    if (mode === 'windup') A.actT = Math.min(A.actT + dt * 0.7, D.peak * 0.5);
+    if (a.kick && (mode === 'windup' || mode === 'strike')) A.actT = 0;
+    else if (mode === 'windup' || mode === 'heavy') A.actT = Math.min(A.actT + dt * 0.7, D.peak * 0.5);
     else if (mode === 'strike') A.actT = Math.min(cl.dur * 0.8, Math.max(A.actT, D.peak * 0.5) + dt * 1.7);
-    else if (GUARD[mode]) A.actT = mode === 'block' ? 0.04 : 0;
+    else if (GUARD[mode] || mode === 'hold' || mode === 'held') A.actT = mode === 'block' ? 0.04 : 0;
     else if (mode === 'shove') {
       A.actT += dt * 1.5;
       lp = true;
@@ -679,6 +681,7 @@ export function poseCharR(c, a, dt) {
     twist(Q, BN.thighR, 'z', 0.085);
   } // townsfolk stand with their feet under them
   const st = c.stoop + hurt * 0.22 + (mode === 'stare' ? 0.07 : 0) + (mode === 'cower' ? 0.2 : 0);
+  fightBody(c, A, a, Q, P, mode, dt);
   if (mode !== 'down') {
     if (st) {
       twist(Q, BN.sp1, 'x', st * 0.55);
@@ -746,6 +749,118 @@ export function poseCharR(c, a, dt) {
   c.bones[BN.calfL].scale.setScalar(fold);
   c.bones[BN.calfR].scale.setScalar(fold);
   if (c.props.cig) c.props.cig.visible = mode === 'smoke';
+}
+// B4 (1.3.2, 5.2.2, 5.2.8, CS-31): what a fight puts on a body over its clips. A heavy blow draws the shoulder and hip
+// back before it comes, a low one drops the shoulders; a struck man goes the way the blow sent him, by the side it met; a
+// man less steady sways and his hands drop; an arm out of use hangs across him; a man on the ground is seen to breathe,
+// and covers his head until he goes still. Turns are about the figure's own axes: x tips forward, y turns to his left,
+// z tips him to his right.
+const ARM = { L: [8, 9, 10], R: [12, 13, 14] };
+function fightBody(c, A, a, Q, P, mode, dt) {
+  const b = a.body,
+    ease = (to, k, rate) => (A[k] = (A[k] || 0) + (to - (A[k] || 0)) * Math.min(1, dt * rate));
+  // the wind-up, and the line of the blow
+  const coil = ease(mode === 'heavy' ? 1 : 0, 'coil', mode === 'strike' ? 22 : 7),
+    drop = ease(a.low && (mode === 'windup' || mode === 'heavy' || mode === 'strike') ? 1 : 0, 'drop', 9);
+  if (coil > 0.01) {
+    twist(Q, BN.sp1, 'y', -0.32 * coil);
+    twist(Q, BN.sp3, 'y', -0.38 * coil);
+    twist(Q, BN.uarmR, 'y', -0.7 * coil);
+    twist(Q, BN.uarmR, 'z', 0.45 * coil);
+    twist(Q, BN.head, 'y', 0.5 * coil);
+    P[2] -= 0.03 * coil;
+  }
+  if (drop > 0.01) {
+    twist(Q, BN.sp1, 'x', 0.3 * drop);
+    twist(Q, BN.head, 'x', -0.2 * drop);
+    P[2] -= 0.07 * drop;
+    for (const s of ['L', 'R']) {
+      twist(Q, BN['thigh' + s], 'x', -0.3 * drop);
+      twist(Q, BN['calf' + s], 'x', 0.55 * drop);
+    }
+  }
+  // a kick: the knee comes up and the shin goes out
+  const kick = ease(a.kick && mode === 'strike' ? 1 : 0, 'kickT', 24),
+    knee = ease(a.kick && mode === 'windup' ? 1 : 0, 'kneeT', 10);
+  if (kick > 0.01 || knee > 0.01) {
+    twist(Q, BN.thighR, 'x', -0.5 * knee - 0.95 * kick);
+    twist(Q, BN.calfR, 'x', 1.0 * knee + 0.25 * kick);
+    twist(Q, BN.sp1, 'x', -0.12 * kick);
+  }
+  // the reel: quick away from the blow, slower back
+  if (mode === 'stagger' && a.reel) {
+    if (A.reel !== a.reel) {
+      A.reel = a.reel;
+      A.reelT = 0;
+    }
+    A.reelT += dt;
+    const g = sstep(0, 0.09, A.reelT) * (1 - sstep(0.3, a.reel.heavy ? 1.05 : 0.6, A.reelT)) * (a.reel.heavy ? 1 : 0.6),
+      s = a.reel.side === 'L' ? 1 : -1;
+    if (/head|neck/.test(a.reel.part)) {
+      twist(Q, BN.sp1, 'z', 0.2 * s * g);
+      twist(Q, BN.sp3, 'y', -0.4 * s * g);
+      twist(Q, BN.sp3, 'x', -0.16 * g);
+      twist(Q, BN.head, 'y', -0.6 * s * g);
+      twist(Q, BN.head, 'z', 0.3 * s * g);
+    } else if (a.reel.part === 'torso') {
+      twist(Q, BN.sp1, 'x', 0.42 * g);
+      twist(Q, BN.sp1, 'z', 0.14 * s * g);
+      twist(Q, BN.sp3, 'y', -0.22 * s * g);
+      P[2] -= 0.06 * g;
+    } else if (a.reel.part.startsWith('leg')) {
+      const L = a.reel.part.slice(-1);
+      twist(Q, BN['thigh' + L], 'x', -0.35 * g);
+      twist(Q, BN['calf' + L], 'x', 0.8 * g);
+      twist(Q, BN.sp1, 'z', (L === 'L' ? -0.2 : 0.2) * g);
+      P[2] -= 0.09 * g;
+    } else {
+      const L = a.reel.part.slice(-1);
+      twist(Q, BN['uarm' + L], 'x', 0.55 * g);
+      twist(Q, BN.sp3, 'y', (L === 'L' ? 0.3 : -0.3) * g);
+    }
+  } else A.reel = null;
+  // a man by the collar, and the one whose hand is on it (CS-08)
+  if (mode === 'hold')
+    for (const s of ['L', 'R']) {
+      twist(Q, BN['uarm' + s], 'x', -0.75);
+      twist(Q, BN['larm' + s], 'x', 0.55);
+    }
+  else if (mode === 'held') {
+    twist(Q, BN.sp1, 'x', -0.2);
+    twist(Q, BN.head, 'x', -0.12);
+  }
+  if (b) {
+    if (mode !== 'down' && b.sway > 0.2) {
+      const w = Math.min(1, (b.sway - 0.2) / 1.6);
+      twist(Q, BN.sp1, 'z', Math.sin(c.t * 1.9) * 0.1 * w);
+      twist(Q, BN.sp1, 'x', Math.sin(c.t * 1.3 + 1) * 0.05 * w);
+      if (GUARD[mode])
+        for (const s of ['L', 'R']) twist(Q, BN['uarm' + s], 'x', 0.55 * w); // his hands drop
+    }
+    for (const s of ['L', 'R'])
+      if (b['arm' + s]) {
+        sample(PP[c.sex].clips.Idle_Loop, c.t, true, Q2, null);
+        mix(Q, Q2, 1, ARM[s]);
+        const m = s === 'R' ? 1 : -1;
+        twist(Q, BN['uarm' + s], 'y', 0.45 * m);
+        twist(Q, BN['larm' + s], 'x', -1.2);
+        twist(Q, BN['larm' + s], 'y', 0.9 * m);
+      }
+    if (mode !== 'down' && (b.torso === 'serious' || b.torso === 'critical')) twist(Q, BN.sp1, 'x', 0.3); // folded over his ribs
+  }
+  if (mode === 'down') {
+    const still = a.out || (b && (b.head === 'serious' || b.head === 'critical')),
+      up = ease(still ? 0 : 1, 'cover', 3);
+    twist(Q, BN.sp3, 'x', Math.sin(c.t * 1.7) * 0.035); // he breathes
+    if (up > 0.01) {
+      for (const s of ['L', 'R']) {
+        twist(Q, BN['uarm' + s], 'z', (s === 'L' ? -1 : 1) * 0.5 * up);
+        twist(Q, BN['larm' + s], 'z', (s === 'L' ? -1 : 1) * (1.2 + Math.sin(c.t * 3) * 0.08) * up);
+      }
+      twist(Q, BN.thighR, 'x', -0.5 * up);
+      twist(Q, BN.calfR, 'x', 0.9 * up);
+    }
+  }
 }
 // tests and the frame-time panel
 export function poseClip(c, name, t) {

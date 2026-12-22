@@ -39,6 +39,21 @@ export function spineFaults() {
   return out;
 }
 
+// B4 (1.3.12's five fighter kinds, CS-04): the kind of fighter a named person is (data/people/ID.json fight_kind), by the
+// name the town knows him by; undefined for one with none.
+let KINDS = null;
+export function fightKindOf(name) {
+  if (!KINDS) {
+    KINDS = new Map();
+    for (const rel of Object.keys(TEXTS))
+      if (rel.startsWith('people/')) {
+        const d = readData(rel);
+        if (d.name && d.fight_kind) KINDS.set(d.name, d.fight_kind);
+      }
+  }
+  return KINDS.get(name);
+}
+
 // A6 (8.11.3's depth audit; R23): the version of every data file the page carries, so a save names the content it
 // was made with. A file that states a version of its own names it; the job, person and side-story files state none,
 // so the data pack's version (data/tune.json's, read by the caller) stands for them until each file has its own.

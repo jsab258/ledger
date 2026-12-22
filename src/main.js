@@ -103,8 +103,7 @@ import {
   doAct,
   actContext,
 } from './player.js';
-import { ACTS, button, setDevice, padKind, FINISH_HELD_S, CTL, onDevice, fill, fillHTML, chip, row as ctlRow } from './controls.js';
-import { finishOpen } from './fight.js';
+import { ACTS, button, setDevice, padKind, CTL, onDevice, fill, fillHTML, chip, row as ctlRow } from './controls.js';
 import {
   initTraffic,
   makeSpareBodies,
@@ -1021,23 +1020,23 @@ function padStep() {
     if (c === 'foot' && press[BTN('key.run')]) pad.run = !pad.run; // L3 a toggle (verb book key.run)
     if (c === 'car' && press[BTN('key.car_horn')]) onKey('KeyH'); // the horn (game/cars.js)
     if (c === 'fronting' || c === 'fight') {
-      // the strike's button: in a front-up it steps it on; in blows a tap strikes, held a heavy, held the finish's
-      // time on a man down the finish (verb book key.strike, key.strike_heavy, key.fight_finish)
+      // the strike's button: in a front-up it steps it on; in blows a tap strikes, held a heavy (verb book key.strike,
+      // key.strike_heavy); there is no finish in stage 1 (RT2-11, light)
       const sq = BTN('key.strike');
       if (c === 'fronting') {
         if (press[sq]) doAct('step it up');
+        if (press[BTN('key.grab')]) doAct('grab him');
         padWas.sq = null;
       } else {
         if (held(sq) && padWas.sq == null) padWas.sq = clock().tick;
         if (!held(sq) && padWas.sq != null) {
           const heldS = (clock().tick - padWas.sq) * STEP_SECONDS;
           padWas.sq = null;
-          if (heldS >= FINISH_HELD_S && finishOpen()) doAct('finish a man who is down');
-          else doAct(heldS * 1000 > RULES.ladder.heavyWhenHeldRealMilliseconds ? 'heavy blow' : 'strike');
+          doAct(heldS * 1000 > RULES.ladder.heavyWhenHeldRealMilliseconds ? 'heavy blow' : 'strike');
         }
         const r2 = value(BTN('key.fight_heavy')) > 0.5,
           l2 = value(BTN('key.weapon_draw')) > 0.5;
-        if (r2 && !padWas.r2) doAct('heavy blow');
+        if (r2 && !padWas.r2) doAct('kick or heavy'); // RT, with the stick back the kick (verb:strike)
         if (l2 && !padWas.l2) doAct('weapon out');
         padWas.r2 = r2;
         padWas.l2 = l2;
@@ -1255,7 +1254,7 @@ function placeLabStart(drill, was = null) {
   t.x = drill.start.x; t.z = drill.start.y;
   if (sp === 'street') clearStart(t); // PC2 fix 9: a drill never starts him inside a post, a wall or a building
   t.ang = drill.start.ang; t.space = sp; t.inCar = false; t.v = 0; t.run = false; t.slow = false;
-  t.carry = null; t.hurt = 0; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
+  t.carry = null; t.hurt = 0; t.body = null; t.weapon = null; t.hasCoat = false; t.coat = false; t.puff = 0; t.still = 0; t.zone = '';
   G.played = 0;
   resetFootsteps(); // B-187: the same start gives the same footsteps (the step clock begins afresh)
   closePick(); // B-188: a drill's start and its Reset begin with the pick shut
@@ -1349,6 +1348,7 @@ function startFightScene(id) {
     P.down = false;
     P.dead = false;
     P.hurt = 0;
+    P.body = null; // nor any harm in any part of him (src/body.js)
     P.moving = false;
     P.route = null;
     P.goalKey = '';
@@ -1403,6 +1403,7 @@ function placeDriveStart(drill) {
   t.slow = false;
   t.carry = null;
   t.hurt = 0;
+  t.body = null;
   t.weapon = null;
   t.hasCoat = false;
   t.coat = false;

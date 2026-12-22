@@ -1,4 +1,5 @@
 // Puts the simulation on screen: one figure per person, Tom's two coats, the cabs, ground markers, speech bubbles.
+import { bodyShows, cannotRun } from '../fight.js'; // B4: what the body rule left on a man, for the drawing
 import { THREE, OLD } from './core.js';
 import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
@@ -270,7 +271,7 @@ export function buildActors(scene) {
   }
 }
 function modeFor(P) {
-  if (P.down) return 'down';
+  if (P.down) return P.rising ? 'rise' : 'down';
   if (P.fight) return P.fight.mode || 'guard';
   if (P.react) return P.react;
   const st = P.state;
@@ -348,7 +349,12 @@ export function syncActors(dt, camera) {
           look: turn(look),
           talk: !!P.chat || P.talking,
           hurt: P.hurt || 0,
-          limp: (P.hurt || 0) > 0.4 ? 0.7 : 0,
+          limp: P.body && cannotRun(P) ? 1 : (P.hurt || 0) > 0.4 ? 0.7 : 0,
+          // B4 (5.2.2, CS-31): the side a blow met him, his line as he winds up, and what each hurt part does
+          reel: P.fight && P.fight.reel,
+          low: !!(P.fight && P.fight.low),
+          body: P.body ? bodyShows(P) : null,
+          out: !!P.out,
           snap: P.fight ? 22 : 13,
         },
         dt,
@@ -450,7 +456,8 @@ export function syncActors(dt, camera) {
     a.run = t.run && t.v > 2.4;
     a.ang = t.ang;
     a.hurt = t.hurt;
-    a.limp = t.hurt > 0.4 ? clamp((t.hurt - 0.3) * 1.4, 0, 1) : 0;
+    a.body = t.body ? bodyShows(t) : null;
+    a.limp = a.body && (a.body.legL || a.body.legR) ? 1 : t.hurt > 0.4 ? clamp((t.hurt - 0.3) * 1.4, 0, 1) : 0;
     a.carry = !!t.carry || (t.armed && !!t.weapon);
     a.puff = t.puff || 0;
     if (t.sit) a.mode = 'sit';

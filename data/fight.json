@@ -75,13 +75,6 @@
    "band_max": 60
   },
   {
-   "key": "fight.floored_from_behind_s",
-   "value": 6.0,
-   "unit": "s",
-   "group": "fight",
-   "src": "CS-13 revision 1 \"a fist from behind floors, never puts out\"; builder's first value for how long he stays down (B-240)"
-  },
-  {
    "key": "fight.size_big_build_from",
    "value": 0.85,
    "unit": "build 0 to 1",
@@ -775,25 +768,53 @@
    "src": "builder's first value (B-258): 5.2.2 \"reels by the side he was hit\": a blow from more than 20 degrees off a man's front or back meets that side; nearer, the side of the fist that threw it"
   },
   {
-   "key": "fight.view_side_m",
-   "value": 0.95,
-   "unit": "m",
+   "key": "fight.counter_within_s",
+   "value": 0.45,
+   "unit": "s",
    "group": "fight",
-   "src": "builder's first value (B-260): 1.3.2 (the other man's shoulders, feet and breath read); in the one on one the camera stands this far to Frank's right of his back, so the man is not behind him"
+   "src": "1.3.2 \"A blow thrown within 0.45 s of a block or slip is a counter: 0.6 of the wind-up and half again the force\"; CS-02"
   },
   {
-   "key": "fight.view_side_look_m",
-   "value": 0.35,
-   "unit": "m",
+   "key": "fight.counter_wind_up_times",
+   "value": 0.6,
+   "unit": "times",
    "group": "fight",
-   "src": "builder's first value (B-260): how far to that side the camera looks, so both men stand in the frame"
+   "src": "1.3.2 \"A blow thrown within 0.45 s of a block or slip is a counter: 0.6 of the wind-up and half again the force\"; CS-02"
   },
   {
-   "key": "fight.view_side_within_m",
+   "key": "fight.view_swing_radians",
+   "value": 0.75,
+   "unit": "rad",
+   "group": "fight",
+   "src": "builder's first value (B-260): 1.3.2 \"in the other man's shoulders, feet and breath\"; the camera stands this far round from the line through the two men, so the one Frank faces is beside him in the picture and never behind his back (at 1.25 m apart, 0.85 m clear of him); only the view turns, the keys still walk him by the camera's own yaw"
+  },
+  {
+   "key": "fight.view_within_m",
    "value": 4.0,
    "unit": "m",
    "group": "fight",
-   "src": "builder's first value (B-260): the man faced this near, and in front, brings the camera to the side"
+   "src": "builder's first value (B-260): 1.3.2 \"in the other man's shoulders, feet and breath\"; the man faced this near brings the view round"
+  },
+  {
+   "key": "fight.view_eases_per_s",
+   "value": 3.0,
+   "unit": "per_s",
+   "group": "fight",
+   "src": "builder's first value (B-260): 1.3.2 \"in the other man's shoulders, feet and breath\"; how quickly the view comes round and goes back"
+  },
+  {
+   "key": "fight.view_looks_between_share",
+   "value": 0.45,
+   "unit": "share",
+   "group": "fight",
+   "src": "builder's first value (B-260): 1.3.2 \"in the other man's shoulders, feet and breath\"; how far from Frank toward the other man the camera looks"
+  },
+  {
+   "key": "fight.pad_height_from",
+   "value": 0.35,
+   "unit": "share",
+   "group": "fight",
+   "src": "builder's first value (B-257): verb:strike \"the left stick at the press gives the height\"; how far the stick is held for the body or the arm, under the 0.7 that walks away (key.fight_back_off)"
   }
  ]
 }

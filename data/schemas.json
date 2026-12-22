@@ -20818,7 +20818,8 @@
        "group": {
         "type": "string",
         "enum": [
-         "fight"
+         "fight",
+         "body"
         ]
        },
        "src": {

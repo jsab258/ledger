@@ -259,6 +259,7 @@ export const ACTS = [
   // fronting up (the fight's words, before blows)
   { act: 'step it up', context: 'fronting', row: 'key.strike', also: ['KeyJ'] },
   { act: 'walk away', context: 'fronting', row: 'key.fight_back_off' },
+  { act: 'grab him', context: 'fronting', row: 'key.grab' }, // CS-35: a hand on his collar before any blow
   // blows
   { act: 'strike', context: 'fight', row: 'key.strike', also: ['KeyJ'] },
   { act: 'heavy blow', context: 'fight', row: 'key.fight_heavy', also: ['KeyU'] },
