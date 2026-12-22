@@ -713,8 +713,15 @@
     "what": "build 9672258cbb02 (C6 attempt 1, slice 4): C6-O1 to O5 pass on both seeds; C6-O6's judge fails keyframe 4 on both seeds (the yard behind Mickey's reads dry at wetness 1 and puddles 1: no darkening seen, no sheen, no puddle, nothing mirrored); check 8 fails beside F01-LOOK's floor (no standing puddle in any frame, flags barely glisten, brick a flat saturated orange under the spell). Guard clean, static invariants clean, HANDOFF valid; C6-O7 unfinished in the session; second run, routes and regression not run. Failure note on stage-1-wip/C6 with build/diag/C6-a1-yard-dry.jpg, C6-a1-floor-vs-game.jpg and the verdicts"
    },
    "status_before_hold": "red",
-   "held_for": "the look job",
-   "held_why": "his pick A of 15 Dec 15:48 (after his words at 15:29: step back; Fable at max can one-shot a good look, as Saltline and F01 show): one Fable max pass on the real game makes the whole prototype's look, the street brought to F01 with rain, wet ground and night, instead of C5b's rework, C6 and C7 as separate steps; their oracles and a blind judge beside F01 and Saltline check it, then he looks; the build goes on with B1 meanwhile"
+   "held_for": "the look run on his driving rebuild",
+   "held_why": "his pick A of 15 Dec 15:48 (after his words at 15:29: step back; Fable at max can one-shot a good look, as Saltline and F01 show): one Fable max pass on the real game makes the whole prototype's look, the street brought to F01 with rain, wet ground and night, instead of C5b's rework, C6 and C7 as separate steps; their oracles and a blind judge beside F01 and Saltline check it, then he looks; the build goes on with B1 meanwhile",
+   "amended": [
+    {
+     "at": "2026-12-22T09:36:00+01:00",
+     "by": "advisor",
+     "why": "his A of 22 Dec 09:30: four pictures are the look's target in place of the Hook sheet and F01, old and worn, never filthy; his 'sounds good' of 09:11: the look is made by a run on his PC on the driving rebuild, after he has played it; C6 and C7 wait for its parts"
+    }
+   ]
   },
   {
    "id": "C7",
@@ -738,8 +745,15 @@
     "why": "his pick A of 15 Dec 08:13, for the weekly limit (30% at 06:14, about 1.3 points an hour overnight, mostly Fable builder hours): this attempt goes on with Flash; Fable only after two failed Flash attempts (his rule of 10 Dec 16:08 for look steps)"
    },
    "status_before_hold": "todo",
-   "held_for": "the look job",
-   "held_why": "his pick A of 15 Dec 15:48 (after his words at 15:29: step back; Fable at max can one-shot a good look, as Saltline and F01 show): one Fable max pass on the real game makes the whole prototype's look, the street brought to F01 with rain, wet ground and night, instead of C5b's rework, C6 and C7 as separate steps; their oracles and a blind judge beside F01 and Saltline check it, then he looks; the build goes on with B1 meanwhile"
+   "held_for": "the look run on his driving rebuild",
+   "held_why": "his pick A of 15 Dec 15:48 (after his words at 15:29: step back; Fable at max can one-shot a good look, as Saltline and F01 show): one Fable max pass on the real game makes the whole prototype's look, the street brought to F01 with rain, wet ground and night, instead of C5b's rework, C6 and C7 as separate steps; their oracles and a blind judge beside F01 and Saltline check it, then he looks; the build goes on with B1 meanwhile",
+   "amended": [
+    {
+     "at": "2026-12-22T09:36:00+01:00",
+     "by": "advisor",
+     "why": "his A of 22 Dec 09:30: four pictures are the look's target in place of the Hook sheet and F01, old and worn, never filthy; his 'sounds good' of 09:11: the look is made by a run on his PC on the driving rebuild, after he has played it; C6 and C7 wait for its parts"
+    }
+   ]
   },
   {
    "id": "B1",

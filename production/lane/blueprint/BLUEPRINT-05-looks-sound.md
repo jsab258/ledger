@@ -1,4 +1,5 @@
 # BLUEPRINT 05: How it looks and sounds
+From 22 Dec 2026 (his A of 09:30): where this file says the Hook sheet, read the four look pictures (sun, grey, night, inside; RULINGS, The look and the street, says where they are), and where it says grime, read wear: old and worn, never filthy, its strength set by those pictures. No fog weather stands; thin chimney smoke that shows the light is allowed.
 
 Part of the LEDGER blueprint; the index, the rules of reading and the conflicts are in BLUEPRINT.md. Presentation: people, motion, places, light, sound, voices, music, camera, effects.
 
@@ -143,7 +144,7 @@ Buildings and ground.
 
 ### 5.3.2 Materials and grime
 
-- How it works: Grime is the strategy: a seeded wear layer calibrated to real reflectances. Damage stays until mended: blood on a pavement lasts a day dry or an hour of rain unless a bucket washes it first, a forced door shows fresh for a day and then until mended (FOUNDATION B.1's trace lives), broken glass stays until the owner mends it; marks keep across save and load. The pavement, road, brick and daylight are checked against real values and photographs of a wet overcast street.
+- How it works: Old and worn, never filthy (canon, 22 Dec 2026): a seeded wear layer calibrated to real reflectances, its strength set by the four look pictures. Damage stays until mended: blood on a pavement lasts a day dry or an hour of rain unless a bucket washes it first, a forced door shows fresh for a day and then until mended (FOUNDATION B.1's trace lives), broken glass stays until the owner mends it; marks keep across save and load. The pavement, road, brick and daylight are checked against real values and photographs of a wet overcast street.
 - Standard: D53; calibrated to real reflectances Test: the gate
 - Source: D53; RULINGS 21 Sep (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 21 Sep, 29 Oct (the look); D53; ONE-SHOT-PROMPT §15 lasting marks; PARTS-TREE 5.3.2
 - Status: outside. Coverage row: 5.3.2.
@@ -727,7 +728,7 @@ What is left out is listed in 5.12.9.
     - Printed things read close keep 6.10's final 2D look (his ruling of 24 Nov).
   - 5.3.2's rules stand over all of this: the seeded wear layer calibrated to real reflectances, and damage kept until mended.
 - Standard: no tiling visible at the street camera; every prop and building piece is grounded by contact darkening; occlusion puts no grey wash on lit surfaces. Test: H: frames beside the Hook sheet and the dated photographs. S: a script lists any building piece or prop without vertex grime or a macro row (pass: none). S: at wetness 1, baked wet asphalt albedo sits in 0.07 to 0.08 and wet flags in 0.13 to 0.22 (5.3.2). Cost (note estimates): about 0 ms for vertex grime and macro variation (baked); 0.4 to 0.8 ms for occlusion with its blur; load time only for the baker and labels.
-- Source: code note 2.3 (passes 1 to 3), 2.6, 2.7, 4 (texture baker, labels, grime and occlusion rows) and 5 (item 5); look note item 5. 5.3.1, 5.3.2; canon (grime is the strategy; brands and law; the content rule); his ruling of 24 Nov.
+- Source: code note 2.3 (passes 1 to 3), 2.6, 2.7, 4 (texture baker, labels, grime and occlusion rows) and 5 (item 5); look note item 5. 5.3.1, 5.3.2; canon (the visual target; brands and law; the content rule); his ruling of 24 Nov.
 - Browser build (stage 1): all of the above. Unreal: concept for grime and variation (vertex paint, mesh decals); occlusion is Unreal's own. The baker carries in part: bake once in the browser, save as pictures, and import; the recipes become material functions (note).
 - Status: decided (adopted by queue item 13c, for him to overturn); every value is a first value, unmeasured. Coverage row: 5.12.5 (new). Stage 1.
 
