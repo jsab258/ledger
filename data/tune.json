@@ -9187,7 +9187,7 @@
    "value": 1,
    "unit": "number",
    "group": "law",
-   "src": "2.6.8 (looks away once); police.json bought_look_away; was 99, prototype game/tune/law.js:bought.harker.uses",
+   "src": "2.6.8; police.json (was 99, the prototype)",
    "basis": "none",
    "chosen": false,
    "status": "working"
@@ -9726,7 +9726,7 @@
    "value": 1,
    "unit": "number",
    "group": "rise",
-   "src": "WI-P05 (robbery at any rung); his ruling of 25 Nov 2026 (from the start); was 2, prototype game/tune/rise.js:holdupFromRung",
+   "src": "WI-P05; his ruling of 25 Nov (was 2)",
    "basis": "none",
    "chosen": false,
    "status": "working"
