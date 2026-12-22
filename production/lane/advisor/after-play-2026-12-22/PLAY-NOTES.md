@@ -23,7 +23,8 @@ Clothes run (22:04): "Better than anything we've had so far but not convincing".
 - Turning: rows A1 to A5 took GTA VI's usual rates, not its most (48 at 11 mph, 44 at 17, 41 at 22, 37 at 25). His note fits the most.
 - Jumping joints: pops.mjs limit 25 degrees a picture, frank.js clamps legs at 24.6 before drawing: a test that can hardly fail.
 - Sprint only while L3 is held: a thumb on a pressed stick may let go for moments. NOT proved.
-- The same root under all of it: AI players and tests without a thumb. From now on the game records his pad.
+- CORRECTED 22:15: the AI players did brake (in 12 to 21 of 26 to 39 driving commands each, players 9 to 14). They steered blind: 1 to 20 seconds of typed stick at a time, the game standing still in between, median 4 to 6 seconds. They ran wide, blamed the car, and the builder added the help because rows A1 to A5 were fixed. Player 10 named the self-braking his worst fault; the brake lights were removed, the slowing stayed. Player 11: "someone should drive it with a real pad".
+- The same root under all of it: AI players and tests without a thumb and without eyes while they steer. From now on the game records his pad.
 
 ## Plan
 Tonight, three runs on his PC with separate files: 1 car faults (the driving session), 2 how people move (new session), 3 clothes in the game (the clothes session). Wednesday: the driving session joins 2 and 3 into the game; HARROW runs then. He plays the joined build; then the reassessment.
