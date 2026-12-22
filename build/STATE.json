@@ -7889,7 +7889,8 @@
   },
   {
    "piece": "mock-bot conformance test",
-   "before": "B9"
+   "before": "C16",
+   "moved": "from B9 to C16 by the advisor, 22 Dec 16:25: the piece belongs to a gate (BUILD-METHOD 4.12, G21), the first gate after B9 waits while B5 to B9 are set aside, and the next gate comes after C16. If B9 is taken up again first, it is due before B9 again"
   },
   {
    "piece": "A1 oracle hardening: a shadow build (stage-1-trial-ds/A1, DeepSeek, 8 Dec) passed all eight A1 oracles twice while its keys reached nothing, its control() door answered a hardcoded movesFrank: true, its frame loop never stepped the game and nothing launched on page load (blind review, advisor). Add oracles that prove control by input reaching movement through the door, real frames advancing the clock within the per-frame cap, and launch on load; a door answer must report observed state, never assert its own success. Run them on the green A1 build too; a fail reopens A1.",
@@ -8126,8 +8127,8 @@
   }
  ],
  "in_hand": {
-  "step": "C2b",
-  "note": "for the advisor: no build slice of C2b can start until this is mended. preflight.py refuses it for the mock-bot conformance test, due before B9, which stands before C2b in the order. heartbeat.py sends a verifier to build that piece only when B9 is the next step to open, and B9 is set aside, so it never will, and every hourly build will be refused the same way. Either the piece is built now, or its 'before' moves to the step that needs it, or preflight.py passes over pieces due before a step set aside. This session changed neither the list nor the tool. C2b's oracles are red and ready; no slice and no attempt was used"
+  "step": null,
+  "note": "nothing in hand; C2b open, tests red, its first build slice next. The mock-bot conformance test no longer stands in its way (harness_due, moved by the advisor 22 Dec 16:25)"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
