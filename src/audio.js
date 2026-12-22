@@ -898,9 +898,18 @@ export function startRecipeLoop(id, opts = {}) {
           d = Math.max(0.002, l.decay_s == null ? 0.1 : l.decay_s),
           s0 = at + (l.start_s || 0),
           g = c.createGain();
-        g.gain.setValueAtTime(0.0001, s0);
-        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), s0 + a);
-        g.gain.exponentialRampToValueAtTime(0.0001, s0 + a + d);
+        // C2b attempt 3: a struck layer (the tick, the spoon, the ratchet) rings away; one as long as the loop itself (the
+        // urn's hiss, the winch's motor) is no struck thing and rises and falls evenly over its own attack and decay. Rung
+        // away, the hiss could be heard at the stall's own counter for under a second in every six
+        if (a + d > len - 0.001) {
+          g.gain.setValueAtTime(0, s0);
+          g.gain.linearRampToValueAtTime(vol, s0 + a);
+          g.gain.linearRampToValueAtTime(0, s0 + a + d);
+        } else {
+          g.gain.setValueAtTime(0.0001, s0);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), s0 + a);
+          g.gain.exponentialRampToValueAtTime(0.0001, s0 + a + d);
+        }
         let src, f;
         if (l.layer === 'osc') {
           src = c.createOscillator();
