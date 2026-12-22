@@ -1,1 +1,1 @@
-Research on voices, live speech, faces, story and UI. Runs in a new session on his Mac (Opus 5.6 on high, Claude in Chrome on, this repo), not on the PC, so it can run beside the driving and clothes runs. Given to him 22 Dec about 16:30. The result feeds the reassessment.
+Brief for the research on voices, live speech, faces, story and UI. Run by a helper the advisor started 22 Dec 16:27 (not pasted by Jafar), away from the PC, so it runs beside the driving and clothes runs. A separate checker opens its main links afterwards. The result feeds the reassessment.
