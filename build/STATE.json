@@ -1609,10 +1609,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "green",
    "attempts": 3,
    "slices": 1,
-   "slices_left": 3,
+   "slices_left": 0,
    "builder_minutes": 183.3,
    "need": 6,
    "builder": "fable",
@@ -1667,6 +1667,14 @@
     "restore_commit": "08f115dbd",
     "attempt2_last": "62f26d9f2",
     "oracles_amended": "O7 (daf48d02f)"
+   },
+   "green_commit": "eb7710c13",
+   "verified": {
+    "at": "2026-12-22T23:11+01:00",
+    "by": "hb-20261222-2243-verify (with hb-20261222-2112-verify)",
+    "build": "a2ad821a60a9",
+    "checks": "1 passes: the read-only guard flags only the verifiers' own two pictures in build/diag; commit guard clean; hand-off valid; 2 passes: O1 to O8 twice on seeds 1990 and 20261207. Every verdict, word and list is the same in both passes; only numbers sampled in real time differ (levels heard, reads of the reverb); 3 passes: S01's walk (A4 O2) by route P on 1990 and R on 20261207, and the same walk with the mix read each second: the mix, rain, wind and the quay's water by name on both seeds, no unnamed sound, 0 faults; 4 pass on both seeds: A4 O2 and O4, A5 O1 to O4, B1 O6, B3 O4, B4 O6 (the labs that hear src/audio.js). A6 O1, O3, O4, O5: seed 1990 A6-O1 passes, A6-O3 passes, A6-O4 passes, A6-O5 passes; seed 20261207 A6-O1 passes, A6-O3 passes, A6-O4 passes, A6-O5 passes. A6 O2: passes on both seeds (this session); 5 numbers 0, determinism 0, dead rules 0, data validator 0 in 294 files, cover check 0, door outputs valid (26,275 lines of C2b's logs and the second route), page errors 0. A1 O2, the tick budget, by itself: passes on both seeds, 99.9th percentile 2.3 and 2.7 ms against 4, town step 0.9 ms at worst against 2; 6 passes: B-284, B-285 and B-286 accepted; people's lines read over three days on seed 20261207, no date line doubled or repeated in the hour; the plant -36.1 dB walked to, -35.8 put beside. No new door, spawn point, trigger, money holder or deed; 7 passes: every C2b row has a home; heard.at and heard.dates are new in the story's saved memory with no save bump (the converter is guarded, B-256) and read as nothing heard when missing, so A6 decides; 8 no floor in EARLIER-WORK.json for C2b",
+    "carried": "8.4.1's word stands at the left edge, not the side the sound comes from; SND-34's six voices wait for his PC's files; the street has four shared small-talk lines for everybody; a straight question about the date gets no straight answer; the 97 recorded sounds have no road into the build yet (the advisor's to settle)"
    }
   },
   {
@@ -7262,6 +7270,31 @@
    "session_ms": "not reported",
    "note": "C2b attempt 3, build a2ad821a60a9. Not fresh to C2b: this session's earlier roles failed attempt 2, wrote the recovery brief and ran the builder; its own probes and every oracle were run again here. Runs were two at a time, then three, on four processors. Pictures: none judged, C2b has no judged half. For the advisor: 8.4.1's follow-up of 1 December puts each word on the side its sound comes from in stage 1; the word always stands at the left edge, named by the builder and carried, not failed; no later step owns it. Third role of this session. Model: Claude Opus 5.6.",
    "tracker": "updated: document u-202612222227 (65 steps, 16 done)"
+  },
+  {
+   "run": "hb-20261222-2243-verify",
+   "role": "verify",
+   "step": "C2b",
+   "start": "2026-12-22T22:43+01:00",
+   "end": "2026-12-22T23:11+01:00",
+   "minutes": 28,
+   "status": "green",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 41,
+     "cache_read": 2348356,
+     "cache_write": 122608,
+     "output": 14481
+    },
+    "total": 2485486,
+    "messages": 22,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/273f924b-9205-5561-83b6-be14e15bb021.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Finished C2b's check from in_hand (the step's branch had not moved; stage-1-build had moved in build/, the lane tools and data/tune.json's layout only, read as the same content, and the merge builds the same a2ad821a60a9): A1 O2 and A6 O2 pass on both seeds. The numbers, determinism, dead-rules, data, cover, order and hand-off checks run again on the merged tree, clean. C2b green. Pictures: none judged in this session. No replay was there to take. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7989,6 +8022,13 @@
    "by": "hb-20261222-0943-verify",
    "share": 2.0,
    "note": "first green, attempt 3"
+  },
+  {
+   "step": "C2b",
+   "at": "2026-12-22T23:11+01:00",
+   "by": "hb-20261222-2243-verify",
+   "share": 1.7,
+   "note": "first green, attempt 3"
   }
  ],
  "side_list": [],
@@ -8262,36 +8302,8 @@
   }
  ],
  "in_hand": {
-  "step": "C2b",
-  "at": "2026-12-22T22:27+01:00",
-  "by": "hb-20261222-2112-verify",
-  "verify_roles_on_attempt": 1,
-  "wip": "9b67f6fff",
-  "build_branch": "895debe73",
-  "build": "a2ad821a60a9",
-  "done": {
-   "1": "passes: the read-only guard flags only the verifiers' own two pictures in build/diag; commit guard clean; hand-off valid",
-   "2": "passes: O1 to O8 twice on seeds 1990 and 20261207. Every verdict, word and list is the same in both passes; only numbers sampled in real time differ (levels heard, reads of the reverb)",
-   "3": "passes: S01's walk (A4 O2) by route P on 1990 and R on 20261207, and the same walk with the mix read each second: the mix, rain, wind and the quay's water by name on both seeds, no unnamed sound, 0 faults",
-   "4": "pass on both seeds: A4 O2 and O4, A5 O1 to O4, B1 O6, B3 O4, B4 O6 (the labs that hear src/audio.js). A6 O1, O3, O4, O5: seed 1990 A6-O1 passes, A6-O3 passes, A6-O4 passes, A6-O5 passes; seed 20261207 A6-O1 passes, A6-O3 passes, A6-O4 passes, A6-O5 passes. A6 O2: seed 1990 no verdict yet; seed 20261207 not started",
-   "5": "numbers 0, determinism 0, dead rules 0, data validator 0 in 294 files, cover check 0, door outputs valid (26,275 lines of C2b's logs and the second route), page errors 0. A1 O2 (the tick budget; its new step runs the sound rules each tick) still to run, by itself",
-   "6": "passes: B-284, B-285 and B-286 accepted; people's lines read over three days on seed 20261207, no date line doubled or repeated in the hour; the plant -36.1 dB walked to, -35.8 put beside. No new door, spawn point, trigger, money holder or deed",
-   "7": "passes: every C2b row has a home; heard.at and heard.dates are new in the story's saved memory with no save bump (the converter is guarded, B-256) and read as nothing heard when missing, so A6 decides",
-   "8": "no floor in EARLIER-WORK.json for C2b"
-  },
-  "left": "A6 O2 (about 20 minutes a seed) and A1 O2, then the landing. Two or three runs at once are safe. The landing was rehearsed: v-C2b merged into stage-1-build is clean and builds a2ad821a60a9; its two pictures in build/diag go; no story driver is new and no save is left to pin",
-  "coverage_homes": {
-   "5.5.3": "src/sound_hook.js",
-   "5.5.4": "src/audio.js",
-   "5.5.7": "src/audio.js",
-   "SND-TV-WALLS": "src/sound_hook.js",
-   "SND-KEYSCENE-PASS": "data/sounds.json",
-   "2.1.6": "src/sound_hook.js",
-   "SND-34": "data/sounds.json",
-   "SND-35": "src/sound_hook.js",
-   "8.4.1": "src/ui.js"
-  },
-  "readme_audit_for_the_green": "## Audit at the green (22 December 2026, hb-20261222-2112-verify, Claude Opus 5.6)\n\n- B-271 to B-273 stand, as accepted at attempt 1's check. B-275 stands with B-285, which mends the one thing excepted.\n- B-274 and B-276, overturned at attempt 2's check, are replaced by B-284: accepted. It holds every shared small-talk line,\n  not the date lines alone, to 3.6.3's hour. That goes past the recovery brief and is what 3.6.3 rules.\n- B-285 accepted, measured again here: the cold store plant -45.1 dB at the edge of its range, -36.1 walked to, -35.8 put\n  beside. B-286 accepted: no level, length or hour changed.\n- The story's memory gains `heard.at` and `heard.dates` with no save bump: the converter is outside the builder's paths\n  (B-256), a save without them reads as nothing heard, and A6 continues the older saves on this build.\n- Carried, named in the hand-off and not silent. 8.4.1's sides: the word always stands at the left edge, where the part's\n  follow-up of 1 December, stage 1, wants the side the sound comes from and more sounds than the four; the Finish asks the\n  four. SND-34's six voices wait for his PC's files. The street has four shared small-talk lines for everybody (3.6.4 owes\n  more), so with the hour kept people run out sooner and close the talk. A straight question about the date gets no\n  straight answer. The 97 recorded sounds have no road into the build yet (the advisor's to settle).\n"
+  "step": null,
+  "note": "C2b green at 23:11 on 22 Dec by hb-20261222-2243-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
