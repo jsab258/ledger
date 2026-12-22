@@ -112,7 +112,7 @@ Sources: https://www.i-scoop.eu/gpt-live-1-2/, https://www.voiceaispace.com/arti
 - Opus 5.6 in its hidden test was called "terrible at video game UI design" (3 Dec, no pictures given): https://x.com/follistatindev/status/2128455025181532523. Bero says the opposite.
 - No good AI-made town map, notebook or phone screen was found, apart from COMMITTED's book.
 
-**Different from what we knew.** The files I was given hold nothing on UI, so all of this is new.
+**Different from what we knew.** Little. Correction 17:45: the first version said we had nothing on UI. Wrong: the reader was not given it. We have the interface research of 1 October (production/research/ui-design), the look he picked that day, the evening paper, with its style guide and screens (production/design/ui), the study of thirteen games' record books of 28 November (production/lane/helper/LEDGER-INTERFACE-RESEARCH-2026-11-28.md) and BLUEPRINT-06-interface. New here is only how makers get a model to draw good screens.
 
 ## Weak spots
 
