@@ -1142,11 +1142,11 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 3,
-   "slices": 0,
-   "slices_left": 3,
-   "builder_minutes": 292.3,
+   "slices": 1,
+   "slices_left": 2,
+   "builder_minutes": 357.9,
    "need": 12,
    "builder": "opus, trial",
    "red_commit": "12d6302ec49a2ca3d0b335ae44c2290019827cec",
@@ -1166,7 +1166,7 @@
     }
    ],
    "attempt_builder": {
-    "attempt": 2,
+    "attempt": 3,
     "builder": "opus",
     "why": "trial: Opus for every attempt, no rescue (4.8)"
    },
@@ -6542,6 +6542,35 @@
    "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "Finished B4 attempt 2's check from in_hand. Check 4 passes on both seeds: A5 O1 to O4, B1 O1 to O6, B2 O2 and O4, B3 O1 to O7, with A4 and A6 from the role before. Checks 1 to 6 hold; faults 0, page errors 0, cover check 0. Check 7 fails: the body rule and what each part of the body does are B4's to build, not light, and have no code, and the hand-off does not say so; no oracle reads them. Same ground as A6 attempt 1 and B3 attempt 1. Also short, named in the recovery brief: the blow at a downed man, the grab from the front, nobody hit through a wall, the reel by side, the other man hidden behind Frank in the one on one (one picture, read by this verifier, not the blind judge). Escalation done: build/RECOVERY/B4.md, the red commit's files restored on stage-1-wip/B4 (39ceac81f), status red for attempt 3 with three slices (his word: four more sessions from 21 Dec 22:16, one used). This session's first role also gave attempt 2 its brief, which named only the two known faults and not the unbuilt parts. Third role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-0144-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-22T01:44+01:00",
+   "end": "2026-12-22T02:51+01:00",
+   "minutes": 67,
+   "status": "building",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.6 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-22T00:13+01:00",
+   "checkpoint": "6a02c1a36",
+   "builder_tokens": 613209,
+   "builder_ms": 3937779,
+   "builder_tokens_split": {
+    "fresh_input": 205,
+    "cache_read": 49320288,
+    "cache_write": 610615,
+    "output": 239585
+   },
+   "session_tokens": {
+    "fresh_input": 30,
+    "cache_read": 1284900,
+    "cache_write": 176006,
+    "output": 13406
+   },
+   "session_ms": "not reported",
+   "note": "B4 attempt 3 slice 1 (preflight OK, its oracles not run there for want of a built game). Paused. By the builder's report, this session having run no oracle itself: the body rule (src/body.js) and the recovery brief's other items are built but for the gaps its hand-off names; decision lines B-256 to B-266. Oracles ran on an earlier commit's build, 7bbafc6d0089, not on the head, f1496d2947cb: seed 1990 O1 to O4 pass, seed 20261207 O1 to O3 pass, the rest had no verdict when the clock stopped them. Not run: route R's O5, the reload and held page tests, A6, B1, B3 and the pad's new controls. Next slice: build the head and run both seeds' oracles first, with no other browser beside them. For a verifier: the save stays at version 5, not 6 as the recovery brief asked, because A6's amended oracle imports src/save_convert.js and so the read-only guard holds that file (B-256). For the advisor: build/DECISIONS.md is 510,536 bytes against the 512,000 cap, so a few more lines will not fit. Read-only guard: only the verifiers' own two pictures in build/diag (d8c689188, 67637b544, before this slice), not touched by the builder, so not restored; hand-off check and commit guard clean. The Agent tool ran the builder in the background, so the session waited for its return. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7495,7 +7524,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-21T22:13+01:00",
+   "at": "2026-12-22T00:13+01:00",
    "percent": 19
   }
  },
