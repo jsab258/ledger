@@ -1226,7 +1226,7 @@ export function snapCam() {
   cam.cuts = (cam.cuts || 0) + 1; // PC2-2: a deliberate cut (a door to another room, a reset), counted for the tester
 }
 const FEELT = RULES.game.feel; // the camera and turn faults measured on 20 Nov, mended (game/tune/feel.js)
-const VIEW = { swing: fightNum('fight.view_swing_radians'), within: fightNum('fight.view_within_m'), eases: fightNum('fight.view_eases_per_s'), between: fightNum('fight.view_looks_between_share') };
+const VIEW = { swing: fightNum('fight.view_swing_radians'), within: fightNum('fight.view_within_m'), eases: fightNum('fight.view_eases_per_s'), between: fightNum('fight.view_looks_between_share'), closeIn: fightNum('fight.close_in_m'), closeInEases: fightNum('fight.close_in_eases_per_s') };
 export function stepCamera(dt) {
   const t = G.tom,
     room = t.space !== 'street' ? ROOMS[t.space] : null,
@@ -1290,7 +1290,9 @@ export function stepCamera(dt) {
   // the one-shot: the cab's camera sits in its band (5 to 6.5 m back, 1.6 to 2.0 m up) and the fight's in its own (3.5 to 5.0 m)
   const cabPitch = Math.asin(clamp((FEELT.cabCameraUpMetres - FEELT.cabCameraTargetHeightMetres) / FEELT.cabCameraBackMetres, 0, 1));
   const fightCam = F.on && F.rung >= LAD.strikeRung && !room && !mapRoom;
-  const dist = t.inCar ? FEELT.cabCameraBackMetres / Math.cos(cabPitch) : room || mapRoom ? Math.max(cam.dist, N_MAX_ARG_1_5P2) : fightCam ? Math.min(cam.dist, FEELT.fightCameraMetres) : cam.dist,
+  // B4 (1.3.1): on a contact the camera comes in a little for about 0.8 s, on foot outdoors
+  cam.near = (cam.near || 0) + ((F.closeIn > 0 && !t.inCar && !room && !mapRoom ? VIEW.closeIn : 0) - (cam.near || 0)) * (1 - Math.exp(-dt * VIEW.closeInEases));
+  const dist = t.inCar ? FEELT.cabCameraBackMetres / Math.cos(cabPitch) : room || mapRoom ? Math.max(cam.dist, N_MAX_ARG_1_5P2) : (fightCam ? Math.min(cam.dist, FEELT.fightCameraMetres) : cam.dist) - cam.near,
     pitch = t.inCar ? cabPitch : cam.pitch;
   // the view at the wheel: 60 to 65 degrees across at rest, widening to 64 to 70 at 30 mph; on foot the street lens
   {

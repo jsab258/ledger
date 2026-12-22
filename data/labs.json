@@ -966,6 +966,23 @@
      "faces": "frank"
     },
     "src": "B4 README ladder.mjs: as one on one; 1.3.4 the ladder"
+   },
+   {
+    "id": "LAB-FIGHT-WALL",
+    "file": "wall",
+    "name": "At a wall",
+    "purpose": "He faces you with a wall close behind him. Take him by the collar: shove him into it, or pin him there.",
+    "start": {
+     "x": 23.0,
+     "y": 26.75,
+     "ang": 3.141592653589793,
+     "src": "builder's first value (B-266): the back wall of the snooker hall (data/map.json plot quay_snooker, its north side at y 24.625) and the yard's open ground before it; Frank faces south, the man 0.88 m off the wall"
+    },
+    "man": {
+     "ahead_m": 1.25,
+     "faces": "frank"
+    },
+    "src": "builder's first value (B-266): CS-08's shove into a surface and pin, CS-07's force, 1.3.3's walls, which the open ground cannot show"
    }
   ]
  }

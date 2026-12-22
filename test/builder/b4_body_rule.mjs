@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bodyRule, LEVELS } from '../../src/body.js';
+import { bodyRule, knownBy, LEVELS } from '../../src/body.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROWS = new Map(JSON.parse(readFileSync(join(HERE, '..', '..', 'data', 'fight.json'), 'utf8')).numbers.map((r) => [r.key, r.value]));
@@ -111,7 +111,7 @@ const stab = (zone, side, depth) => { for (let s = 1; s < 5000; s++) { const P =
 { const x = stab('torso', 'L', 'serious'); check('torso, blade: a serious stab drops him, holding it', x.r.down && !x.r.out && rule.shows(x.P).torso === 'serious', x.r); }
 { const x = stab('torso', 'L', 'critical'); check('and a critical one leaves him lying out, for hospital, never dead', x.r.out && x.r.hospital && !('dead' in x.P), x.r); }
 { const P = man(); until(P, { act: 'heavy' }, 3); check('head and face, blunt: serious harm breaks his nose, a mark he is known by', rule.level(P, 'head') === 'serious' && P.body.mark === 'a broken nose', P.body); }
-{ const P = man(); rule.strike(P, fist({ weapon: 'flick knife' })); check('head and face, blade: a slash leaves a cut down his face', P.body.mark === 'a cut down his face', P.body); }
+{ const P = man(); rule.strike(P, fist({ weapon: 'flick knife' })); check('head and face, blade: a slash leaves a cut down his face, and he is called by it', P.body.mark === 'a cut down his face' && knownBy(P) === ' with a cut down his face' && knownBy(man()) === '', P.body); }
 { const x = stab('neck', 'L', 'serious'); check('neck, blade: a serious stab drops him', x.r.down, x.r); }
 check('neck: the most dangerous: a stab there is critical more often than anywhere else', Object.entries(EDGE.thrust).every(([z]) => z === 'neck' || ROWS.get(`fight.edge_thrust_${z}_minor`) + ROWS.get(`fight.edge_thrust_${z}_serious`) > ROWS.get('fight.edge_thrust_neck_minor') + ROWS.get('fight.edge_thrust_neck_serious')), null);
 { const P = man(), r = rule.strike(P, fist({ act: 'heavy', armHurt: true, zone: 'torso' })); check('a blow with a hurt arm has 0.6 of its force', near(r.force, 1.56, 1e-3), r.force); }

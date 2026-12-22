@@ -859,6 +859,34 @@
    "unit": "m",
    "group": "fight",
    "src": "builder's first value (B-259): with a man by the collar Frank stands this near him, his hands at the man's coat; CS-08 names no distance"
+  },
+  {
+   "key": "fight.close_in_s",
+   "value": 0.8,
+   "unit": "s",
+   "group": "fight",
+   "src": "1.3.1 \"a camera close-in held about 0.8 s inside the wider fight view\"; CS-03"
+  },
+  {
+   "key": "fight.close_in_m",
+   "value": 0.6,
+   "unit": "m",
+   "group": "fight",
+   "src": "builder's first value (B-265): how far the camera comes in on a contact, inside 1.3's fight band of 3.5 to 5.0 m back (the ring's camera stands 4.2 m back)"
+  },
+  {
+   "key": "fight.close_in_eases_per_s",
+   "value": 9.0,
+   "unit": "per_s",
+   "group": "fight",
+   "src": "builder's first value (B-265): how quickly it comes in and goes back"
+  },
+  {
+   "key": "fight.grab_takes_s",
+   "value": 0.45,
+   "unit": "s",
+   "group": "fight",
+   "src": "blueprint/combat/SIM/combat_sim.py act grab wind-up 0.45; 1.3.3 \"Closing in takes 0.40 to 0.55 s from at most 2.0 m\""
   }
  ]
 }

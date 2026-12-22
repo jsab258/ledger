@@ -138,6 +138,25 @@ await scene('by the collar', async (g) => {
   const q = await read(g);
   check('F with S throws him down: on the ground, hurt on the body by a throw, not out', q.foe.down && !q.foe.out && !q.hold && q.foe.body && q.foe.body.harm.torso > 0 && q.foe.body.harm.torso < 3, [q.foe.down, q.hold, q.foe.body]);
 });
+await scene('the knee', async (g) => {
+  // in blows a man with his hands up slips the hand on his collar, so he is taken as he reels (CS-08)
+  let r = null;
+  for (let i = 0; i < 8 && !(r && r.hold); i++) {
+    await blow(g, 'MouseLeft', null);
+    for (let k = 0; k < 40; k++) { await tick(g, 1); r = await read(g); if (r.st === 'idle') break; }
+    await key(g, 'KeyF');
+    await tick(g, 1);
+    r = await read(g);
+  }
+  check('in blows F takes him by the collar as he reels', !!(r.hold && r.hold.front), [r.hold, r.foe.st]);
+  const was = (r.foe.body && r.foe.body.harm.torso) || 0;
+  await mouse(g, 'MouseMiddle');
+  await tick(g, 34);
+  await shot(g, 'the-knee');
+  await tick(g, 14);
+  const q = await read(g);
+  check('and the heavy comes out as a knee to the body, his hands off him after it', (q.foe.body.harm.torso || 0) - was > 1.2 && !q.hold, [was, q.foe.body.harm, q.hold]);
+});
 await scene('he works loose', async (g) => {
   await taken(g);
   let free = null;
@@ -152,6 +171,28 @@ await scene('shoved off', async (g) => {
   const q = await read(g), d1 = Math.hypot(q.foe.x - q.frank.x, q.foe.z - q.frank.z);
   check('F with W shoves him off a step, unhurt on open ground', !q.hold && d1 - d0 > 0.9 && !q.foe.body, [d0, d1, q.foe.body]);
 });
+
+// ---- a wall behind him (CS-07, CS-08, 1.3.3) ----
+await scene('into the wall', async (g) => {
+  const r = await taken(g);
+  await key(g, 'KeyW', 'down'); await key(g, 'KeyF'); await key(g, 'KeyW', 'up');
+  await tick(g, 8);
+  await shot(g, 'into-the-wall');
+  const q = await read(g);
+  const h = q.foe.body && q.foe.body.harm.torso;
+  check('F with W puts him into the wall behind him: the body hurt by a force of 2.0, less what breath Frank lacks', !!r.hold && !q.hold && h > 1.6 && h <= 2.0, [r.hold, q.foe.body]);
+  check('and he has not gone through it', Math.hypot(q.foe.x - r.foe.x, q.foe.z - r.foe.z) < 0.5 && q.foe.z > 24.7, [r.foe.z, q.foe.z]);
+}, 'wall');
+await scene('pinned', async (g) => {
+  await taken(g);
+  await key(g, 'KeyD', 'down'); await key(g, 'KeyF'); await key(g, 'KeyD', 'up');
+  await tick(g, 90);
+  const a = await read(g);
+  await shot(g, 'pinned');
+  await tick(g, 40);
+  const b = await read(g);
+  check('F with D pins him to the wall about 2 s, longer than a fresh man is held', !!a.hold && !b.hold && !b.foe.body, [a.hold, b.hold]);
+}, 'wall');
 
 // ---- the knee: kicks break it, and a man whose leg is gone goes down and gives in (CS-31) ----
 await scene('to the knee', async (g) => {

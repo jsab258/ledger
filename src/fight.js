@@ -49,6 +49,8 @@ const JAB_S = num('fight.jab_lands_s'),
   WIND = { jab: num('fight.wind_jab'), heavy: num('fight.wind_heavy'), kick: num('fight.wind_kick'), grab: num('fight.wind_grab'), back: num('fight.wind_back_per_s'), force: num('fight.wind_lost_per_force') },
   HOLD_S = { fresh: num('fight.hold_fresh_s'), emptied: num('fight.hold_emptied_s'), pin: num('fight.hold_pin_press_s'), stands: num('fight.hold_stands_m') },
   SURFACE_OUT_S = num('fight.surface_out_s'),
+  CLOSE_IN_S = num('fight.close_in_s'),
+  GRAB_S = num('fight.grab_takes_s'),
   WALL_STEP_M = num('fight.wall_look_step_m'),
   WALL_RAD_M = num('fight.wall_look_radius_m'),
   SIDE_RAD = num('fight.side_struck_beyond_radians');
@@ -570,16 +572,19 @@ export function input(kind, dir) {
       action = kind === 'kick' ? 'kick' : kind === 'heavy' && !lame.R ? 'heavy' : 'jab';
     // B4 (CS-01: there is no combat mode): every press is in the record at its own step, even one that meets nobody
     tl('input', { actor: 'player', action });
-    if (F.hold || (F.st !== 'idle' && F.st !== 'block')) return;
+    // 1.3.1: with a man by the collar the heavy comes out as a knee, or with W held an elbow or the head
+    const knee = !!(F.hold && F.hold.front && action === 'heavy');
+    if ((F.hold && !knee) || (F.st !== 'idle' && F.st !== 'block')) return;
     if (F.stam < LAD.tooTiredBelowStamina || (action !== 'kick' && lame.L && lame.R)) {
       if (G.hooks.sfx) G.hooks.sfx('tick');
       return;
     }
     F.act = action;
+    F.knee = knee && dir !== 'forward';
     F.heavy = action === 'heavy';
     // 1.3.1, CS-02: the move held at the press gives only the height: back the body, toward his weapon side (his right
     // hand, on Frank's left) the arm, else the head; a kick is to the legs, and a blade's low thrust too
-    F.aim = action === 'kick' ? null : dir === 'back' ? (F.heavy && t.armed && isEdge(t.weapon) ? 'leg' : 'torso') : dir === 'left' ? 'arm' : null;
+    F.aim = action === 'kick' ? null : F.knee ? 'torso' : dir === 'back' ? (F.heavy && t.armed && isEdge(t.weapon) ? 'leg' : 'torso') : dir === 'left' ? 'arm' : null;
     // 1.3.2: a blow begun within 0.45 s of a block or a slip is a counter, quicker and harder, guarding or not; outside
     // it the guard held while striking pulls the blow to a third of its force (1.3.1)
     F.counter = F.clock <= (F.counterBy ?? -Infinity);
@@ -640,14 +645,15 @@ export function behindMan() {
 }
 // The man F would take by the collar from the front (CS-08): the one Frank is fronting up to or fighting, within 1 m of
 // arm's reach, in front of him and with no wall between.
-function frontMan() {
+const ARM_M = BEHIND_REACH_M + LAD.foeBodyRadiusMetres; // a metre, to his body
+function frontMan(reach = ARM_M) {
   const t = G.tom;
-  if (t.inCar || F.hold || !F.on || (F.st !== 'idle' && F.st !== 'block')) return null;
+  if (t.inCar || F.hold || !F.on || (F.st !== 'idle' && F.st !== 'block' && F.st !== 'reach')) return null;
   let best = null,
     bd = Infinity;
   for (const P of F.rung < LAD.strikeRung ? [F.T] : F.foes.filter((f) => f.st !== 'down' && f.st !== 'flee').map((f) => f.P)) {
     const d = hyp(P.x, P.z, t.x, t.z);
-    if (P.down || P.space !== t.space || d > BEHIND_REACH_M + LAD.foeBodyRadiusMetres || d >= bd) continue;
+    if (P.down || P.space !== t.space || d > reach || d >= bd) continue;
     if (Math.abs(angDiff(t.ang, Math.atan2(P.x - t.x, P.z - t.z))) > LAD.tomHitsWithinFacingRadians || wallBetween(t, P)) continue;
     best = P;
     bd = d;
@@ -677,30 +683,18 @@ export function takeHold(dir) {
     } else if (!dir) letGo();
     return true;
   }
-  const front = frontMan();
+  const front = F.st === 'reach' ? null : frontMan(F.rung >= LAD.strikeRung ? CLOSE.from : ARM_M);
   if (front) {
     tl('input', { actor: 'player', action: 'grab' });
     if (soft(front)) return true; // not with his hands (climb says so)
     F.stam -= WIND.grab;
     F.rest = LAD.staminaRestsAfterSpendRealSeconds;
-    const f = F.foes.find((x) => x.P === front);
-    // CS-08: a grab works unless the man slips it: hands up, facing him, neither winded nor hurt, and not caught swinging
-    if (f && f.st === 'guard' && !loosened(front, f)) {
-      F.st = 'recover';
-      F.t = LAD.lightMissRecoverRealSeconds;
-      tl('miss', { actor: 'player' });
-      return true;
+    if (hyp(front.x, front.z, G.tom.x, G.tom.z) <= ARM_M) collar(front);
+    else {
+      // in blows he reaches in for him, closing as he does with a blow (1.3.3), and may come up short
+      F.st = 'reach';
+      F.t = GRAB_S;
     }
-    F.hold = { P: front, front: true, left: breaksIn(front), pinned: false, loose: loosened(front, f) };
-    front.held = true;
-    front.moving = false;
-    front.fight = { mode: 'held' };
-    if (f) f.st = 'held';
-    if (F.st === 'block') F.st = 'idle';
-    // CS-35: a hand on his collar is the shove's rung (rung 4), the talk going on with him held
-    if (F.rung < LAD.shoveRung) F.rung = LAD.shoveRung;
-    act('shove', { target: front.anon ? undefined : front.id, name: front.def.name, noiseR: LAD.threatNoiseCarriesMetres });
-    ladderUI();
     return true;
   }
   const best = behindMan();
@@ -714,6 +708,26 @@ export function takeHold(dir) {
   if (F.st === 'block') F.st = 'idle';
   act('shove', { target: best.anon ? undefined : best.id, name: best.def.name, noiseR: LAD.threatNoiseCarriesMetres }); // laid hands on (rung 4)
   return true;
+}
+// his hand at a man's collar: held, or slipped
+function collar(front) {
+  const f = F.foes.find((x) => x.P === front);
+  // CS-08: a grab works unless the man slips it: hands up, facing him, neither winded nor hurt, and not caught swinging
+  if (f && f.st === 'guard' && !loosened(front, f)) {
+    F.st = 'recover';
+    F.t = LAD.lightMissRecoverRealSeconds;
+    return;
+  }
+  F.hold = { P: front, front: true, left: breaksIn(front), pinned: false, loose: loosened(front, f) };
+  front.held = true;
+  front.moving = false;
+  front.fight = { mode: 'held' };
+  if (f) f.st = 'held';
+  if (F.st !== 'idle') F.st = 'idle';
+  // CS-35: a hand on his collar is the shove's rung (rung 4), the talk going on with him held
+  if (F.rung < LAD.shoveRung) F.rung = LAD.shoveRung;
+  act('shove', { target: front.anon ? undefined : front.id, name: front.def.name, noiseR: LAD.threatNoiseCarriesMetres });
+  ladderUI();
 }
 // CS-08 revision 1: his grip and his moment: winded, hurt, his arm hurt, or caught just as he swings
 const loosened = (P, f) =>
@@ -917,6 +931,9 @@ function contactSounds(action, actor, target) {
   tl('hit_contact', { actor, target, action, weapon: armed ? G.tom.weapon : 'fists' });
   playRow(armed ? 'hit_weapon' : action === 'jab' ? 'hit_light' : 'hit_heavy');
   soundLater('pain_cry', PAIN_AFTER_S);
+  // 1.3.1: the camera comes in a little on the contact, about 0.8 s, inside the fight's wider view (player.js stepCamera)
+  if (!(F.closeIn > 0)) tl('close_in_start', { actor: 'camera' });
+  F.closeIn = CLOSE_IN_S;
 }
 // Frank's blow on a man, by the body rule: what struck (his act and what is in his hand), at the height he held, with the
 // breath he has, on the side it meets
@@ -1034,6 +1051,7 @@ function landFree() {
 // Frank's blow meets the man: stopped on his guard (a block, which lands on his forearm) or landing (1.3.1, 1.3.2)
 function resolveBlow(near, hit) {
   const t = G.tom;
+  if (F.hold && F.hold.front) letGo(); // the knee lands and his hands come off
   // stopped only by hands he had raised to it, seen before it lands (input above; CS-00)
   const covered = hit && near.st === 'guard' && near.covers;
   if (near) near.covers = false;
@@ -1241,6 +1259,7 @@ export function step(dt) {
   const t = G.tom;
   F.clock += dt; // B4: the record's clock runs every logic step, fight or none (one zero point a scene)
   soundsDue();
+  if (F.closeIn > 0 && (F.closeIn -= dt) <= 0) tl('close_in_end', { actor: 'camera' });
   if (F.stop > 0) {
     // hit-stop: both men held on the blow
     F.stop -= dt;
@@ -1347,10 +1366,20 @@ export function step(dt) {
       S.tomAnim.mode = 'guard';
       guardStep();
     }
+  } else if (F.st === 'reach') {
+    S.tomAnim.mode = 'hold';
+    closesIn(dt, live.map((f) => f.P));
+    F.t -= dt;
+    const P = frontMan();
+    if (P) collar(P);
+    else if (F.t <= 0) {
+      F.st = 'recover';
+      F.t = LAD.lightMissRecoverRealSeconds;
+    }
   } else if (!onFeet) groundStep(dt);
   else if (F.st === 'block') S.tomAnim.mode = 'block';
   else S.tomAnim.mode = F.hold ? 'hold' : 'guard';
-  S.tomAnim.kick = F.act === 'kick';
+  S.tomAnim.kick = F.act === 'kick' || !!F.knee;
   // them
   let k = 0,
     out = 0; // Frank put out by a blow: for how long
