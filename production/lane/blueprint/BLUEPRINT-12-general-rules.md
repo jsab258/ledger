@@ -449,7 +449,7 @@ G33 to G36 were added on 18 Dec 2026 by the generalising pass (production/resear
 - Questions it must answer: none counted; drafted by the special-case sweep of 18 Dec (SC03: haggling was written only for selling goods to a shop), production/research/lane/SPECIAL-CASES-2026-12.md.
 - Designed by: the generalising pass of 18 Dec (production/research/lane/GENERALISE-2026-12.md).
 - Parts that cite it (5): 2.7.5, 2.7.6, BLUEPRINT-01 1.6.3, 1.7.2, 2.6.8
-- Law 4, with law 3. Rules: G04. Stage 2 (S14, the shop and the fence), the haggle over a deed stage 3 (S25).
+- Law 4, with law 3. Rules: G04. Stage 2 (S14, the shop and the fence; an offer to an officer, with the stage 2 police work, his pick of 17 Dec), the haggle over any other deed stage 3 (S25).
 - Status: proposed; DECIDED within canon for him to overturn; 4b's prices for bribes and wages to be re-run (a patient player may pay less).
 
 ### G34 A man down is helped, fetched or left by those who find him and those who hear

@@ -702,14 +702,14 @@
    "note": "30 Nov (order n30-1): design rules; the Monday audit checks the blueprint and economy files against them"
   },
   {
-   "line": "1-7 Dec, his decisions: BLUEPRINT-12 decisions 39-59",
+   "line": "1-7 Dec, his decisions: BLUEPRINT-12 decisions 39-63",
    "by": [
     "monday-audit"
    ],
    "note": "7 Dec (order n07-1): design and working rules; the Monday audit checks the blueprint, the talk rules and answers against them"
   },
   {
-   "line": "7 Dec, build order, as changed 22 Dec: no new lab",
+   "line": "22 Dec, build order: B4f set aside",
    "by": [
     "tools/lane/build/heartbeat.py::set aside"
    ],
@@ -727,10 +727,16 @@
   {
    "line": "8 Dec, his PC: it runs only while stage 1",
    "by": [
-    "tools/lane/build/readings.py::BUILD_ONLY_SINCE",
     "monday-audit"
    ],
-   "note": "the quiet-night mark is read by readings.py; what his PC runs is judgement"
+   "note": "what his PC runs is judgement; its quiet nights are counted by the 8 Dec line in RULINGS-ENFORCED.md"
+  },
+  {
+   "line": "8 Dec: nights with his PC quiet",
+   "by": [
+    "tools/lane/build/readings.py::BUILD_ONLY_SINCE"
+   ],
+   "note": "readings.py reads the quiet-night mark"
   },
   {
    "line": "8 Dec, Fable: the weekly Fable meter",
