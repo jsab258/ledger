@@ -1,8 +1,8 @@
 {
- "run": "hb-20261222-2112-verify",
- "role": "verify",
- "step": "C2b",
- "claimed": "2026-12-22T20:12:39+00:00",
- "refreshed": "2026-12-22T21:29:10+00:00",
- "state": "stopped"
+ "run": "advisor-20261222-2229-split",
+ "role": "advisor",
+ "step": "-",
+ "claimed": "2026-12-22T21:29:30+00:00",
+ "refreshed": "2026-12-22T21:29:30+00:00",
+ "state": "claimed"
 }
