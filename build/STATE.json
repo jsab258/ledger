@@ -1156,7 +1156,7 @@
     1.8
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "green",
    "attempts": 3,
    "slices": 3,
    "slices_left": 0,
@@ -1207,6 +1207,14 @@
     "attempt2_last": "0b779968b",
     "oracles_amended": "none of B4's; A6-O1 and A6-O5 read the game's own save version (B-253)",
     "slices_left_why": "three, not four: his word of 21 Dec 22:16 allows four more builder sessions, one used"
+   },
+   "green_commit": "13e9c9f89",
+   "verified": {
+    "at": "2026-12-22T10:09+01:00",
+    "by": "hb-20261222-0943-verify (with hb-20261222-0643-verify, hb-20261222-0802-verify and the session before them)",
+    "build": "1feb2c5d21db",
+    "checks": "1 passes: the read-only guard flags only the verifiers' own two pictures in build/diag; commit guard clean; hand-off valid; 2 passes: O1 to O6 twice on seeds 1990 and 20261207. On 1990 the printed records are byte for byte the same. On 20261207 they differ in one word: O6's list of sounds heard holds a quiet footstep (step.surf_setts.gait_slow_walk) in the second pass only. In the result files everything else, the game's record included, is the same but for the count of sound onsets, which the harness samples in real time (the same ground as attempt 2's check 2); 3 passes: O5 by route R on both seeds, the run that failed attempt 1; O4 and O5 by route P on 20261207; 4 A4 O2 and O4, A5 O1 to O4, A6 O1 to O5, B1 O1 to O6, B2 O2 and O4, B3 O1 to O7, all pass on both seeds; 5 faults 0 and page errors 0 in B4's result files; numbers 0, determinism 0, dead rules 0 (dead_rules.mjs needs --src src), data validator 0 failures, cover check 0, order check 0. Read again on 22 Dec with the same answers (the validator needs --data data; cover check --coverage, --prompt and --data); faults and page errors 0 in B3's two result files; faults and page errors 0 in the last A6 and B1 runs too; 6 B-256 to B-269 accepted (audit line in test/oracles/B4/README.md); 7 code homes found by reading: src/body.js is the one body rule and src/fight.js puts every blow through it (1.3.7, CS-05, CS-31), with the wall line, the reel by side, the grab from the front and the blow at a man on the ground. Golden rows 107 of 107; b4_save_fight.mjs 18 of 18; a1_save_migration.mjs 23 of 23. Not built and named in the hand-off's cannots, to weigh at the end of this check: the ankle grab (CS-08), a crawl on a broken leg (CS-31), and what needs a second man (B5); 8 no floor.",
+    "carried": "accepted as named, not silent: the ankle grab (CS-08) and the crawl (CS-31) have no clip; the rest need a second man (B5) or are homed in later steps. Every one of B4's rows has a code home by the row ids in src/. done: the ring looked at by hb-20261222-0643-verify (one on one on both seeds, from behind, blows, a reel, the hold, the choke, a man out). Both men are seen, the wind-up and the guard read (the recovery brief's item 8). Not the blind judge: no B4 oracle has a judged half. One blemish, not a failure: with the man choked out on the ground Frank stands with his arm raised and the prompt still says Let go until F is pressed; for B4f or B5. b4_fight_reload.mjs's one failing case is the test's fault, not the game's: a verifier's probe on both seeds read the man on the ground at that save, and the fresh page holds the fight, the man, Frank and the deeds exactly as they stood. The case is the builder's to mend in the next step that touches the fight. The ladder driver is frozen pressing by count, since the words it looks for are never shown: B4f's verifier makes it steer by the controls B4f puts on screen."
    }
   },
   {
@@ -6754,6 +6762,31 @@
    "session_tokens_note": "the whole session's own tokens over its two roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "B4 attempt 3, third verify role on it (second of this session). A4 O4, A5 and B2 O2 and O4 pass on both seeds. A6 O2 passes on seed 1990; seed 20261207 had no verdict at the hand-over. Past three verify roles, not failed as not finished: every run that ended has passed and the machine's pace is the only hold, as with C5b, B2 and B2f. The landing was rehearsed and builds the same game. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-0943-verify",
+   "role": "verify",
+   "step": "B4",
+   "start": "2026-12-22T09:43+01:00",
+   "end": "2026-12-22T10:09+01:00",
+   "minutes": 26,
+   "status": "green",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 63,
+     "cache_read": 4675189,
+     "cache_write": 196261,
+     "output": 29434
+    },
+    "total": 4900947,
+    "messages": 32,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ab660231-23e3-5b8e-b86a-fa21f688ba9d.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Finished B4's check from in_hand (neither commit's code moved): B1 O1 to O6 on both seeds and A6 O2 on seed 20261207 pass. B4 green. Pictures: none judged, no B4 oracle has a judged half. While the runs went, the first point of the harness piece due before B4f (the player at true speed) was solved in a scratch copy, for the next role to commit. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7410,6 +7443,13 @@
    "by": "pc3-verify-B3b",
    "share": 0,
    "note": "first green, attempt 1, one verify role; built and checked on his third account"
+  },
+  {
+   "step": "B4",
+   "at": "2026-12-22T10:09+01:00",
+   "by": "hb-20261222-0943-verify",
+   "share": 2.0,
+   "note": "first green, attempt 3"
   }
  ],
  "side_list": [],
@@ -7671,25 +7711,8 @@
   }
  ],
  "in_hand": {
-  "step": "B4",
-  "by": "hb-20261222-0802-verify",
-  "at": "2026-12-22T09:21+01:00",
-  "attempt": 3,
-  "wip": "b563d0043",
-  "base": "stage-1-build fa2eac46e (only build/ has moved on it since the red commit's merge)",
-  "build": "1feb2c5d21db",
-  "check_1": "passes: the read-only guard flags only the verifiers' own two pictures in build/diag; commit guard clean; hand-off valid",
-  "check_2": "passes: O1 to O6 twice on seeds 1990 and 20261207. On 1990 the printed records are byte for byte the same. On 20261207 they differ in one word: O6's list of sounds heard holds a quiet footstep (step.surf_setts.gait_slow_walk) in the second pass only. In the result files everything else, the game's record included, is the same but for the count of sound onsets, which the harness samples in real time (the same ground as attempt 2's check 2)",
-  "check_3": "passes: O5 by route R on both seeds, the run that failed attempt 1; O4 and O5 by route P on 20261207",
-  "check_4": "Pass on both seeds, build 1feb2c5d21db: A4 O2; A4 O4 (its oracle file run directly, unchanged: 39 minutes beside two others, 824 samples a seed, never in a wall or a body; its runner's own 20-minute limit cut it off twice with no verdict); A5 O1 to O4; A6 O1, O3, O4, O5; B2 O2 and O4; B3 O1 to O7. A6 O2 passes on seed 1990; seed 20261207 had no verdict at the hand-over. Still to run: B1 O1 to O6 on both seeds. The line of 08:02 that A6 O2 failed was no verdict: its second half's page was closed when the verifier's own background limit ended the queue",
-  "check_5": "faults 0 and page errors 0 in B4's result files; numbers 0, determinism 0, dead rules 0 (dead_rules.mjs needs --src src), data validator 0 failures, cover check 0, order check 0. Read again on 22 Dec with the same answers (the validator needs --data data; cover check --coverage, --prompt and --data); faults and page errors 0 in B3's two result files",
-  "check_6": "read, no fault found: B-256 to B-269 to be accepted at green. B-256: the save stays at version 5 with the fight an optional field, as B-129, B-191 and B-209; the guard held src/save_convert.js only because A6's oracle was amended to import it, a verifier's doing and not the builder's. B-269: a blow stopped on his guard writes rung 5, by his combat design (\"Lands a committed blow\") and CS-05 (a guarded blow lands on the forearms). No new door, spawn point, money holder or routine override in the diff. build/DECISIONS.md has 63 bytes left under its cap, so the written audit has no room there: put it in test/oracles/B4/README.md or have the advisor move old lines out",
-  "check_7": "code homes found by reading: src/body.js is the one body rule and src/fight.js puts every blow through it (1.3.7, CS-05, CS-31), with the wall line, the reel by side, the grab from the front and the blow at a man on the ground. Golden rows 107 of 107; b4_save_fight.mjs 18 of 18; a1_save_migration.mjs 23 of 23. Not built and named in the hand-off's cannots, to weigh at the end of this check: the ankle grab (CS-08), a crawl on a broken leg (CS-31), and what needs a second man (B5)",
-  "check_8": "nothing to compare: MELEE-DRILLS has no floor",
-  "builders_test": "b4_fight_reload.mjs's one failing case is the test's fault, not the game's: a verifier's probe on both seeds read the man on the ground at that save, and the fresh page holds the fight, the man, Frank and the deeds exactly as they stood. The case is the builder's to mend in the next step that touches the fight",
-  "not_looked_at": "done: the ring looked at by hb-20261222-0643-verify (one on one on both seeds, from behind, blows, a reel, the hold, the choke, a man out). Both men are seen, the wind-up and the guard read (the recovery brief's item 8). Not the blind judge: no B4 oracle has a judged half. One blemish, not a failure: with the man choked out on the ground Frank stands with his arm raised and the prompt still says Let go until F is pressed; for B4f or B5",
-  "cannots_weighed": "accepted as named, not silent: the ankle grab (CS-08) and the crawl (CS-31) have no clip; the rest need a second man (B5) or are homed in later steps. Every one of B4's rows has a code home by the row ids in src/",
-  "landing": "when check 4 passes: merge --no-ff stage-1-wip/B4 into stage-1-build merges clean; coverage rows (27) homed: src/fight.js, src/body.js, src/render/rig.js, src/audio.js, data/fight.json; no story save to pin; the audit goes in test/oracles/B4/README.md"
+  "step": null,
+  "note": "B4 green at 10:09 on 22 Dec by hb-20261222-0943-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
