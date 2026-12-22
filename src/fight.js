@@ -1119,6 +1119,7 @@ function resolveBlow(near, hit) {
     tl('block', { actor: 'player', target: who(near.P) }); // the man's guard stopped Frank's blow
     playRow('hit_light'); // the block heard: his fist meets Frank's on the guard
     near.P.fight = { mode: 'guard' };
+    blowDeeds(near.P);
     if (b.broke) armGone(near.P, b);
   } else missed();
 }
@@ -1256,6 +1257,25 @@ function runsOff(f) {
   P.moving = false;
   mood(P, 'cower');
 }
+// The rungs a blow of Frank's writes, each once a fight (1.3.4): the strike (rung 5) and, with a thing in his hand, the
+// weapon used (rung 7). Rung 5 is a blow that lands (his ladder, combat-design.md: "Lands a committed blow"), and one
+// stopped on a man's guard lands too, on his forearms (1.3.1 revision 1, CS-02, CS-05), in sight of the same people: so
+// both write it. A blow that meets nobody lands nowhere and writes nothing (B-269).
+function blowDeeds(P) {
+  const t = G.tom;
+  if (!F.struck) {
+    F.struck = true;
+    act('strike', {
+      target: P.anon ? undefined : P.id,
+      name: P.def.name,
+      noiseR: LAD.strikeNoiseCarriesMetres,
+    });
+  }
+  if (t.armed && F.act !== 'kick' && !F.usedW) {
+    F.usedW = true;
+    act('weapon_used', { target: P.id, weapon: t.weapon, noiseR: LAD.weaponUsedNoiseCarriesMetres });
+  }
+}
 // What Frank's blow, b by the body rule, does to a man in the fight
 function takesBlow(f, b) {
   const P = f.P,
@@ -1280,18 +1300,7 @@ function takesBlow(f, b) {
     if (G.hooks.sfx) G.hooks.sfx('thud');
     if (G.hooks.shake) G.hooks.shake(LAD.wallSlamShake);
   } else if (heavy && G.hooks.shake) G.hooks.shake(LAD.hitShakeHeavy);
-  if (!F.struck) {
-    F.struck = true;
-    act('strike', {
-      target: P.anon ? undefined : P.id,
-      name: P.def.name,
-      noiseR: LAD.strikeNoiseCarriesMetres,
-    });
-  }
-  if (t.armed && F.act !== 'kick' && !F.usedW) {
-    F.usedW = true;
-    act('weapon_used', { target: P.id, weapon: t.weapon, noiseR: LAD.weaponUsedNoiseCarriesMetres });
-  }
+  blowDeeds(P);
   P.mind.fear = clamp(P.mind.fear + LAD.fearAddedPerBlow, 0, 1);
   P.mind.regard = clamp(P.mind.regard - LAD.regardLostPerBlow, -1, 1);
   if (G.hooks.blood && (t.armed || heavy)) G.hooks.blood(P.x, P.z);
