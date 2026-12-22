@@ -1,6 +1,5 @@
 // Tom: keyboard, mouse and touch; walking, doors, the cab, the coat; the third-person camera.
 import { G, hour, drivenCar } from './state.js';
-import { clock as worldClock, STEP_SECONDS } from './game/time.js';
 import { hyp, clamp, angDiff, pick } from './util.js';
 import { blocked, ROOMS, roomPos, PROPS, BLD, WALLS, groundY, roomSightBlocked, bigThingAt, thinThingAt } from './map.js';
 import { inRect } from './util.js';
@@ -8,7 +7,7 @@ import { nightF } from './seeing.js';
 
 import { BARKS } from './cast.js';
 import { ui, key as uiKey, ownsPageKeys, setPrompts, sub, bubble, tomName, show, promptText } from './ui.js';
-import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, takeUp, canHold, takeHold, behindMan, pinnedMan, walledOff, cannotRun, facedMan, fightNum } from './fight.js';
+import { F, frontUp, climb, backDown, input as fightInput, block as fightBlock, target, grab as fightGrab, takeUp, canHold, takeHold, behindMan, pinnedMan, overWall, cannotRun, facedMan, fightNum } from './fight.js';
 import { stepCar, nearCar, exitPoint, footSolid, footClear, clearGround, vehicleAt } from './drive.js';
 import { LAB } from './labs.js';
 import { takeCarPrompts, yardCars } from './takecar.js'; // B3: 1.2.10, the yard's parked cars
@@ -268,7 +267,7 @@ export function initPlayer(cv, cameraObj) {
   });
   cv.addEventListener('mousedown', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
-    mdown = worldClock().tick; // L5: how long the button is held is counted in the game's own steps
+    mdown = G.played; // L5: how long the button is held is counted in the game's own steps, in a lab too, where the town's clock stands
     mbtn = e.button;
     mheight = dirHeld(); // B4 (1.3.1, CS-02): the move held at the press gives the blow's height
     // B4 (CS-01: no fight mode; verb:guard): the right mouse held is the guard, fight or none
@@ -287,9 +286,9 @@ export function initPlayer(cv, cameraObj) {
     if (mbtn === 2) fightBlock(false);
     // B4 (CS-01, verb:strike): a blow at any time on foot, fight or none; in a front-up the button steps it on instead
     const fronting = F.on && F.rung < LAD.strikeRung,
-      onFoot = !ui.modal && G.story.phase === 'play' && !G.tom.inCar;
+      onFoot = !ui.modal && G.story.phase === 'play' && !G.tom.inCar && !carMove;
     if (mbtn === 0 && !fronting && onFoot) {
-      const heldS = (worldClock().tick - mdown) * STEP_SECONDS;
+      const heldS = G.played - mdown;
       fightInput(heldS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light', mheight);
     }
     if (mbtn === 1 && !fronting && onFoot) fightInput(mheight === 'back' ? 'kick' : 'heavy', mheight); // key.fight_heavy; S with it kicks (key.fight_kick)
@@ -404,7 +403,7 @@ export function doAct(act) {
     if (takeHold(heldWay())) return;
     // B-086: no fronting up in a map room (the act has no staging there; the talk is its act).
     const P = target();
-    if (P && !G.tom.inCar && !roomExists(G.tom.space) && (!G.lab || G.lab.fight) && !walledOff(P)) frontUp(P); // B4: the Fight ring fronts up as the street does
+    if (P && !G.tom.inCar && !roomExists(G.tom.space) && (!G.lab || G.lab.fight) && !overWall(P)) frontUp(P); // B4: the Fight ring fronts up as the street does
     return;
   }
   if (act === 'coat on or off') return coat();
@@ -416,6 +415,7 @@ export function doAct(act) {
   if (act === 'grab him') return void takeHold(heldWay());
   if (act === 'grab what is to hand') return takeHold(heldWay()) || fightGrab();
   if (act === 'weapon out') return climb(); // at the striking rung, with a weapon carried, the step up draws it
+  if (carMove && /^(strike|heavy blow|kick or heavy)$/.test(act)) return; // at a car's door: the trigger pressed early is to drive with, never a blow
   if (act === 'strike') return fightInput('light', heldWay());
   if (act === 'heavy blow') return fightInput('heavy', heldWay());
   if (act === 'kick or heavy') return fightInput(heldWay() === 'back' ? 'kick' : 'heavy', heldWay()); // the button for a heavy without the hold
@@ -672,15 +672,15 @@ export function buildPrompts() {
   for (const h of hotspots()) if (!h.takes || canHold()) out.push(h); // CS-31: nothing is taken up with both arms gone
   // people
   const P = target();
-  if (P && hyp(P.x, P.z, t.x, t.z) < TOMS.talksWithinMetres) {
+  // nobody is offered over a wall he cannot see past
+  if (P && hyp(P.x, P.z, t.x, t.z) < TOMS.talksWithinMetres && !overWall(P)) {
     if (!out.some((o) => o.k === 'E')) out.push(talkPrompt(P));
     // B-086: the front-up act is staged in the prototype's rooms (the opponent's place in the fight, the
     // camera, the room's props); a map room draws its people from mapstand (B-083) and has no fight staging,
     // so the Q prompt is not offered there. The talk is the map room's act (6.7).
     // B3b: not in a lab, where the fight is not stepped and the walking lab's Reset is on the front-up's button
     // B4 (CS-13, 1.3.2; B-260): behind a man who has not seen him the same key takes hold of him, and says so
-    // 1.3.3: nobody is fronted up to through a wall
-    if (!P.keeper && !roomExists(t.space) && (!G.lab || G.lab.fight) && !walledOff(P)) out.push({ k: 'Q', t: behindMan() ? promptText('prompt_tpl.hold') : 'Front up' });
+    if (!P.keeper && !roomExists(t.space) && (!G.lab || G.lab.fight)) out.push({ k: 'Q', t: behindMan() ? promptText('prompt_tpl.hold') : 'Front up' });
     // B3b: street manners (a nod, a word, a hard look) are offered in the pick beside a person (game/foot.js)
     if (!G.lab) out.push({ k: 'T', t: 'Street manners', run: () => gameKey('Manners') });
   }
@@ -1076,7 +1076,7 @@ export function stepPlayer(dt) {
       wx = fx * my + rx * mx;
       wz = fz * my + rz * mx;
       const run =
-        (keys.ShiftLeft || keys.ShiftRight || touch.run || pad.run || pad.gas > PADS.runsAboveTrigger) &&
+        (keys.ShiftLeft || keys.ShiftRight || touch.run || pad.run) &&
         !fighting &&
         t.hurt < TOMS.cannotRunAboveHurt &&
         !cannotRun(t) && // CS-31: a leg out of use does not run
@@ -1204,8 +1204,7 @@ export function stepPlayer(dt) {
   lastP -= dt;
   if (lastP <= 0) {
     lastP = N_LAST_P;
-    prompts = buildPrompts();
-    if (F.on) prompts = [];
+    prompts = buildPrompts(); // in a fight only what it offers there: the talk with a man pinned to a wall (CS-08)
     setPrompts(prompts);
     pickRefresh(prompts);
   }

@@ -70,12 +70,12 @@ async function blow(g, control, [x, y], heldSteps = 0) {
   return { r, action: hit && hit.action, parts: Object.keys((r.foe.body && r.foe.body.harm) || {}) };
 }
 for (const [name, control, way, held, action, part] of [
-  ['Square, the stick at rest', 'PadX', [0, 0], 0, 'jab', 'head'],
-  ['Square, the stick back', 'PadX', [0, -0.6], 0, 'jab', 'torso'],
-  ['Square, the stick to his weapon side', 'PadX', [-0.6, 0], 0, 'jab', 'armR'],
+  ['Square with the stick at rest', 'PadX', [0, 0], 0, 'jab', 'head'],
+  ['Square with the stick back', 'PadX', [0, -0.6], 0, 'jab', 'torso'],
+  ['Square with the stick to his weapon side', 'PadX', [-0.6, 0], 0, 'jab', 'armR'],
   ['Square held', 'PadX', [0, 0], 24, 'heavy', 'head'],
   ['R2', 'PadRT', [0, 0], 0, 'heavy', 'head'],
-  ['R2, the stick back', 'PadRT', [0, -0.6], 0, 'kick', 'leg'],
+  ['R2 with the stick back', 'PadRT', [0, -0.6], 0, 'kick', 'leg'],
 ]) await scene(name, 'one', async (g) => {
   const b = await blow(g, control, way, held);
   check(`${name}: a ${action} on his ${part}`, b.action === action && b.parts.length === 1 && b.parts[0].startsWith(part), [b.action, b.parts]);

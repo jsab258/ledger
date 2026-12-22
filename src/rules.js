@@ -944,7 +944,6 @@ export const RULES = {
     pitchRadiansPerSecond: 1.5,
     pitchAtLeastRadians: -0.12,
     pitchAtMostRadians: 1.15,
-    runsAboveTrigger: 0.5,
     lightTouchBelow: 0.5,
   },
 

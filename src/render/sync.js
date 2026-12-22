@@ -273,6 +273,7 @@ export function buildActors(scene) {
 function modeFor(P) {
   if (P.down) return P.rising ? 'rise' : 'down';
   if (P.fight) return P.fight.mode || 'guard';
+  if (P.held) return 'held'; // from behind (CS-13): his hands are up at the arm round him
   if (P.react) return P.react;
   const st = P.state;
   if (P.moving) return 'stand';
@@ -390,6 +391,7 @@ export function syncActors(dt, camera) {
           low: !!(P.fight && P.fight.low),
           body: P.body ? bodyShows(P) : null,
           out: !!P.out,
+          choked: !!(FIGHT.hold && FIGHT.hold.P === P && FIGHT.hold.choke),
           snap: P.fight ? 22 : 13,
         },
         dt,

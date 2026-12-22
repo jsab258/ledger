@@ -627,7 +627,7 @@ function sure(b, what) {
 }
 // Tom comes to believe something new: one short line, low at the left
 function believed(E, P, b) {
-  if (G.story.phase !== 'play') return;
+  if (G.story.phase !== 'play' || G.lab) return; // a lab counts for nothing in the town (6.11.1): nothing is noted of it
   const txt = believedLine(E, P, b);
   if (!txt) return;
   noted(txt);
@@ -851,6 +851,10 @@ function padStep() {
       pad.cx = dz(gp.axes[2], Z.stickDeadZone);
       pad.cy = dz(gp.axes[3], Z.stickDeadZone);
       pad.gas = dz(value(7), Z.triggerDeadZone);
+      // the press of the heavy's trigger, kept in every context, so one held from the wheel is no blow when he gets out
+      const r2 = value(BTN('key.fight_heavy')) > 0.5;
+      padWas.r2Hit = r2 && !padWas.r2;
+      padWas.r2 = r2;
       pad.brake = dz(value(6), Z.triggerDeadZone);
       pad.hb = G.tom.inCar && held(BTN('key.car_handbrake')); // verb:getin/drive: Circle is the handbrake
       pad.rear = G.tom.inCar && held(BTN('key.car_rear')); // R3 held looks back through the rear window
@@ -1019,26 +1023,28 @@ function padStep() {
     const c = actContext();
     if (c === 'foot' && press[BTN('key.run')]) pad.run = !pad.run; // L3 a toggle (verb book key.run)
     if (c === 'car' && press[BTN('key.car_horn')]) onKey('KeyH'); // the horn (game/cars.js)
+    // the strike's button: a tap strikes, held a heavy, on foot as in a fight (verb book key.strike, key.strike_heavy;
+    // CS-01: there is no fight mode to be in first); in a front-up it steps it on; there is no finish in stage 1 (RT2-11, light)
+    const sq = BTN('key.strike'),
+      strikes = () => {
+        if (press[sq]) padWas.sq = G.played; // begun here, not under a menu the same button closed
+        if (!held(sq) && padWas.sq != null) {
+          const heldS = G.played - padWas.sq;
+          padWas.sq = null;
+          doAct(heldS * 1000 > RULES.ladder.heavyWhenHeldRealMilliseconds ? 'heavy blow' : 'strike');
+        }
+        if (padWas.r2Hit) doAct('kick or heavy'); // RT, with the stick back the kick (verb:strike)
+      };
+    if (c === 'foot') strikes();
     if (c === 'fronting' || c === 'fight') {
-      // the strike's button: in a front-up it steps it on; in blows a tap strikes, held a heavy (verb book key.strike,
-      // key.strike_heavy); there is no finish in stage 1 (RT2-11, light)
-      const sq = BTN('key.strike');
       if (c === 'fronting') {
         if (press[sq]) doAct('step it up');
         if (press[BTN('key.grab')]) doAct('grab him');
         padWas.sq = null;
       } else {
-        if (held(sq) && padWas.sq == null) padWas.sq = clock().tick;
-        if (!held(sq) && padWas.sq != null) {
-          const heldS = (clock().tick - padWas.sq) * STEP_SECONDS;
-          padWas.sq = null;
-          doAct(heldS * 1000 > RULES.ladder.heavyWhenHeldRealMilliseconds ? 'heavy blow' : 'strike');
-        }
-        const r2 = value(BTN('key.fight_heavy')) > 0.5,
-          l2 = value(BTN('key.weapon_draw')) > 0.5;
-        if (r2 && !padWas.r2) doAct('kick or heavy'); // RT, with the stick back the kick (verb:strike)
+        strikes();
+        const l2 = value(BTN('key.weapon_draw')) > 0.5;
         if (l2 && !padWas.l2) doAct('weapon out');
-        padWas.r2 = r2;
         padWas.l2 = l2;
         if (press[BTN('key.grab')]) doAct('grab what is to hand');
       }

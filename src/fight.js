@@ -99,13 +99,15 @@ const solidAt = (x, z, rad) => {
   return at === 'street' ? mapBlocked(x, z, r) || drawnWallDepth(x, z, r) > 0 : roomExists(at) ? blockedInRoom(at, x, z, r) : blocked(x, z, rad);
 };
 // 1.3.3: nobody is hit, or taken hold of, through a wall: the line between the two men is read along its length
-function wallBetween(a, b) {
+function wallBetween(a, b, solid = solidAt) {
   const d = hyp(a.x, a.z, b.x, b.z),
     n = Math.ceil(d / WALL_STEP_M);
-  for (let i = 1; i < n; i++) if (solidAt(a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n, WALL_RAD_M)) return true;
+  for (let i = 1; i < n; i++) if (solid(a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n, WALL_RAD_M)) return true;
   return false;
 }
-export const walledOff = (P) => wallBetween(G.tom, P);
+const walledOff = (P) => wallBetween(G.tom, P);
+// a yard's wall between them, over a man's head (kit.yard.wall_m): he is not seen past it, so nothing is offered of him
+export const overWall = (P) => G.tom.space === 'street' && wallBetween(G.tom, P, (x, z, r) => drawnWallDepth(x, z, r) > 0);
 // 1.3.2, the same for every man: wind comes back at 0.12 a second, twice that with his hands up, and not in the middle
 // of a blow
 const breathes = (wind, dt, guarding) => Math.min(1, wind + WIND.back * (guarding ? WIND.guarding : 1) * dt);
@@ -590,7 +592,7 @@ export function setOn(list) {
 }
 export function input(kind, dir) {
   const t = G.tom;
-  if (t.inCar) return;
+  if (t.inCar || (G.lab && !G.lab.fight)) return; // the other labs do not step the fight: a blow begun there would never end
   if (kind === 'light' || kind === 'heavy' || kind === 'kick') {
     // CS-31: with that arm out of use there is no heavy blow, and with both there is no blow of the hands at all
     const lame = { L: BODY.armOut(t, 'L', G.t), R: BODY.armOut(t, 'R', G.t) },

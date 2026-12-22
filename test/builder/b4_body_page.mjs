@@ -224,7 +224,7 @@ await scene('talk to the man pinned', async (g) => {
 await scene('a wall between', async (g) => {
   const at0 = await read(g), s0 = await g.door.screen(), apart = Math.hypot(at0.foe.x - at0.frank.x, at0.foe.z - at0.frank.z);
   check('he stands in reach of a blow, a metre off, the wall between', apart > 0.9 && apart < 1.2, apart);
-  check('and nobody is offered to front up to through it', !(s0.prompts || []).some((p) => /front up/i.test(p.text)), s0.prompts);
+  check('and nothing is offered of a man he cannot see past it', !(s0.prompts || []).some((p) => /front up|talk to|speak to/i.test(p.text)), s0.prompts);
   await shot(g, 'a-wall-between');
   for (const [name, button, dir] of [['a jab', 'MouseLeft', null], ['a heavy blow', 'MouseMiddle', null], ['a kick', 'MouseMiddle', 'KeyS'], ['a jab at his arm', 'MouseLeft', 'KeyA']]) {
     const b = await blow(g, button, dir);

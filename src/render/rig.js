@@ -897,6 +897,13 @@ function fightBody(c, A, a, Q, P, mode, dt) {
   else if (mode === 'held') {
     twist(Q, BN.sp1, 'x', -0.2);
     twist(Q, BN.head, 'x', -0.12);
+    if (a.choked) {
+      // the choke from behind (CS-13): pulled back over Frank's arm, and he fights it
+      twist(Q, BN.sp1, 'x', -0.14);
+      twist(Q, BN.sp1, 'z', Math.sin(c.t * 6) * 0.07);
+      twist(Q, BN.sp3, 'y', Math.sin(c.t * 4.3) * 0.12);
+      P[2] -= 0.05;
+    }
   }
   if (b) {
     if (mode !== 'down' && b.sway > 0.2) {
