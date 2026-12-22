@@ -111,10 +111,10 @@
   },
   {
    "key": "fight.sound_draw_rest_cap_ms",
-   "value": 950,
+   "value": 1500,
    "unit": "ms",
    "group": "fight",
-   "src": "harness/reads/reads.js CONFIG.sampleMs 20 and keepMs 500 (a break of three reads starts a sound's heard time again); B4-O6 probe seed 1990 (a held row of 0.5 s, 30 steps, read step by step in about 1 s); builder's first value (B-250): while a fight row holds on the stepped clock the picture rests, at most this long after the last drawn picture; the real clock is not touched; 950 from 1500 (B4f): under the second a frame that the harness's film at true speed leaps by (harness/playtest/lib/probe.js PT.pump), so a fight can be filmed through a blow"
+   "src": "harness/reads/reads.js CONFIG.sampleMs 20 and keepMs 500 (a break of three reads starts a sound's heard time again); B4-O6 probe seed 1990 (a held row of 0.5 s, 30 steps, read step by step in about 1 s); builder's first value (B-250): while a fight row holds on the stepped clock the picture rests, at most this long after the last drawn picture; the real clock is not touched"
   },
   {
    "key": "fight.body_hurt_from",

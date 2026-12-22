@@ -36,7 +36,7 @@ import { standInRoom, unstandRoom } from './game/mapstand.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
 import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES, blocked as walkBlocked } from './game/mapwalk.js';
-import { drawnWallDepth } from './qr/world.js';
+import { drawnWallDepth, drawnThingDepth } from './qr/world.js';
 import { buildActors, syncActors } from './render/sync.js';
 import { loadPeople, peopleInfo, buildCharR, poseCharR, poseClip } from './render/rig.js';
 import {
@@ -1241,7 +1241,8 @@ function labDraw() {
 function clearStart(t) {
   const r = RULES.tom.bodyRadiusMetres;
   // B2f (B-224): and the yards' drawn walls
-  const solid = (x, z) => walkBlocked(x, z, r) || drawnWallDepth(x, z, r) > 0;
+  // B4f (Finish 3): and whatever else is drawn standing there (the Camera re-centre's start stood in a crate)
+  const solid = (x, z) => walkBlocked(x, z, r) || drawnWallDepth(x, z, r) > 0 || drawnThingDepth(x, z, r) > 0;
   if (!solid(t.x, t.z)) return;
   for (let d = 0.25; d <= 3; d += 0.25)
     for (let k = 0; k < 16; k++) {
@@ -2338,6 +2339,9 @@ function loop(now) {
   const ph = G.story.phase;
   time = stepped && ph !== 'title' ? pictureTime() : time + dt;
   FRAMELOG.note(Math.max(0, now - lastFrame), 0);
+  // B4f: a frame that comes longer after one that rested than the stepped clock ever leaves between pictures is asked for
+  // by whoever runs the frames (a film at true speed): it is drawn, a fight's sound or no, so a fight can be filmed
+  const leapt = !lastDrew && now - lastFrame > STEPPED_IDLE_DRAW_MS;
   if (lastDrew) {
     // the frame before this one was drawn: this is what it truly cost, and only now has it truly ended (the
     // card's work runs on after the draw call returns), so the rest is counted from here
@@ -2359,7 +2363,7 @@ function loop(now) {
   // When no step has run since the last drawn frame the same picture is drawn again only after a longer rest.
   // B4 slice 2 (B-247): and for a short while after a fight sound is made, so the harness's sampler hears it while it sounds;
   // B-250: from its asking, and while a fight row holds on the stepped clock (capped from the last drawn picture)
-  const restFrame = stepped && (now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS) || fightSoundRests(now, lastDrawEnd)); // B4f: by the frame's own clock, so a film at true speed is drawn through a blow
+  const restFrame = stepped && (now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS) || (!leapt && fightSoundRests(performance.now(), lastDrawEnd)));
   if (window.LEDGER_NORENDER || restFrame) {
     // the picture is off or resting for this frame: the words on screen still run
     if (ph !== 'title') hud(dt);

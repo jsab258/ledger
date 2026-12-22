@@ -22,11 +22,11 @@
   "run_above_mps": 2.5,
   "src": "sounds.json footsteps.wet_rule (smoothstep 0.55 to 0.90); the gait cuts sit between 1.1.1's slow walk 0.9, walk 1.6 and run 5.5; builder's first values",
   "standing": {
-   "from_m": 0.33,
+   "from_m": 0.25,
    "to_m": 1.9,
    "whole_to_m": 2.6,
    "by_a_building_m": 0.3,
-   "src": "B4f Finish 3 (he cannot walk through anything drawn as solid that stands 0.35 m or taller): from_m a finger under that; to_m a man's height and a little (a sign or an awning over it is walked under); whole_to_m a kiosk's or an outhouse's roof, so its inside is no way in; by_a_building_m inside the walk's own body radius from a building's outline (src/rules.js tom.bodyRadiusMetres 0.32), where he already cannot stand; builder's first values"
+   "src": "B4f Finish 3 (he cannot walk through anything drawn as solid that stands 0.35 m or taller): from_m under that by a hand, so a single crate (0.3 m) is no more walked through than two, and a kerb or a doorstep is still stepped up; to_m a man's height and a little (a sign or an awning over it is walked under); whole_to_m a kiosk's or an outhouse's roof, so its inside is no way in; by_a_building_m inside the walk's own body radius from a building's outline (src/rules.js tom.bodyRadiusMetres 0.32), where he already cannot stand; builder's first values"
   },
   "step_round": {
    "at_most_m": 1.1,
