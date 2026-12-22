@@ -187,13 +187,27 @@ const ORACLES = {
         if (J.typedDate(r.template)) miss.push(`day ${d} ${situation}: typed with a date: "${r.template}"`);
         const filled = r.template.replace(/\{(\w+)\}/g, (m, k) => (r.tokens && r.tokens[k] != null ? r.tokens[k] : m));
         if (filled.toLowerCase() !== r.text.toLowerCase()) miss.push(`day ${d} ${situation}: "${r.text}" is not its line with the clock's words in it`);
+        if (J.doubled(r.text)) miss.push(`day ${d} ${situation}: "${J.doubled(r.text)}" in "${r.text}"`);
         if (situation === 'christmas_runup' && !/\{(weeks|days)_to_christmas\}/.test(r.template)) miss.push(`day ${d}: a run-up line with no count from the clock`);
       }
     }
     const typed = [];
     const walk = (o, f) => { if (Array.isArray(o)) o.forEach((x) => walk(x, f)); else if (o && typeof o === 'object') for (const [k, x] of Object.entries(o)) { if ((k === 'text' || k === 'line') && typeof x === 'string' && J.typedDate(x)) typed.push(`${f}: ${x.slice(0, 80)}`); walk(x, f); } };
     for (const f of readdirSync(join(L.REPO, 'data', 'lines')).filter((x) => x.endsWith('.json'))) walk(JSON.parse(readFileSync(join(L.REPO, 'data', 'lines', f), 'utf8')), f);
-    return { pass: !miss.length && !typed.length, miss: miss.slice(0, 12), misses: miss.length, typed: typed.slice(0, 5) };
+    // people say them (amended 22 Dec 2026): six people greeted on the first afternoon, one of them twice, and again in week five
+    const reads = [], heard = () => g.page.evaluate(() => Array.from(document.querySelectorAll('#tlog [data-door="subtitle"]')).map((el) => ['speaker', 'line'].map((k) => (el.querySelector(`[data-door="${k}"]`) || {}).textContent || '')).filter(([s]) => s && s !== 'Frank').map(([, l]) => l));
+    const greet = async (who) => {
+      const t = await g.page.evaluate(() => window.LEDGER.G.t), day = Math.floor(t / L.DAY), dates = [];
+      for (const situation of ['date_today', 'weekday_hook', ...(day >= 28 ? ['christmas_runup'] : [])]) dates.push((await L.ask(g, 'dateLine', { day, situation })).text);
+      await g.page.evaluate((id) => window.LEDGER.talk.start(id), who); const n = (await heard()).length;
+      await g.page.evaluate(() => window.LEDGER.talk.type('Hello.')); const said = (await heard()).slice(n);
+      await g.page.evaluate(() => window.LEDGER.talk.leave()); await g.door.tick({ steps: 60 });
+      reads.push({ t, who, said, dates });
+    };
+    for (const who of ['ron', 'ada', 'rita', 'lily', 'peter', 'darren', 'ron']) await greet(who);
+    await L.clockTo(g, 31 * L.DAY + 11 * 60); for (const who of ['ron', 'ada', 'rita', 'lily', 'peter', 'darren']) await greet(who);
+    const talk = J.judgeDateTalk(reads);
+    return { pass: !miss.length && !typed.length && talk.pass, miss: miss.slice(0, 12), misses: miss.length, typed: typed.slice(0, 5), talk: { ...talk, miss: talk.miss.slice(0, 12) } };
   },
   O8: async (g) => {
     const words = () => g.page.evaluate(() => Array.from(document.querySelectorAll('[data-door="soundshown"]')).map((el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return { text: (el.innerText || '').trim().toLowerCase(), shown: cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05 && r.width > 0, x0: r.left / innerWidth, x1: r.right / innerWidth, y0: r.top / innerHeight, y1: r.bottom / innerHeight }; }).filter((w) => w.shown && w.text));

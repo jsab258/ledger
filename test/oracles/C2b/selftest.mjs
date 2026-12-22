@@ -58,4 +58,13 @@ is('typed: by Christmas', J.typedDate("Run the Hook by Christmas? Have a breakfa
 is('tv: sound', J.judgeTv({ near: true, far: false, late: false }).pass, true);
 is('tv: through every wall', J.judgeTv({ near: true, far: true, late: false }).pass, false);
 is('tv: after closedown', J.judgeTv({ near: true, far: false, late: true }).pass, false);
+is('doubled: the the fifteenth', J.doubled('It is the the fifteenth today.'), 'the the');
+is('doubled: a sound line', J.doubled('It is the fifteenth today.'), null);
+const D0 = ['A day.', 'B day.'], rd = (t, who, ...said) => ({ t, who, said, dates: D0 });
+is('date talk: sound', J.judgeDateTalk([rd(900, 'ron', 'A day.'), rd(901, 'ada', 'Rain.'), rd(902, 'rita', 'B day.')]).pass, true);
+is('date talk: the same line by two', J.judgeDateTalk([rd(900, 'ron', 'A day.'), rd(901, 'ada', 'A day.')]).pass, false);
+is('date talk: the same line past the hour', J.judgeDateTalk([rd(900, 'ron', 'A day.'), rd(2701, 'ada', 'A day.')]).pass, true);
+is('date talk: two by one person in a day', J.judgeDateTalk([rd(900, 'ron', 'A day.'), rd(901, 'ron', 'B day.')]).pass, false);
+is('date talk: nobody says one', J.judgeDateTalk([rd(900, 'ron', 'Rain.')]).pass, false);
+is('date talk: no answer', J.judgeDateTalk([rd(900, 'ron', 'A day.'), rd(901, 'ada')]).pass, false);
 console.log(`${n - bad} of ${n}`); process.exit(bad ? 1 : 0);
