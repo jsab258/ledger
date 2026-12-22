@@ -8,6 +8,7 @@ import { THREE } from './core.js';
 import { drawnGroundAt, clearDrawnThings, markDrawnThing, isDrawnThing, THING_M } from '../qr/world.js';
 import { blocked } from '../game/mapwalk.js';
 import LABS from '../../data/labs.json' with { type: 'json' };
+import MAP from '../../data/map.json' with { type: 'json' };
 import { num } from '../game/data.js';
 
 const K = (k) => num('kit.' + k);
@@ -15,6 +16,7 @@ const R = LABS.settings.standing; // { from_m, to_m, whole_to_m, by_a_building_m
 // drawn, but nothing a man walks into: the ground, the water, light and weather, a vault place's fence (the designed way
 // over, 1.1.8), and what stands on a building's own face inside the walk's own margin
 const KERB_M = 0.2; // a kerb's step and a little
+const QUAY_Y = MAP.quay_edges[0].pts[0][1]; // the quay's edge, where the ground ends at the water
 const NOT = /shadow|sky|light|glow|rain|beam|^yard fence|^the harbour|^the land|^made ground/i;
 // a thing with a roof over it is solid to its roof; anything else only as high as a man (he walks under a sign)
 const WHOLE = /^outhouse|^kiosk|^street things/i;
@@ -39,6 +41,8 @@ export function markStanding(root) {
   const upright = (x, y, z0, z1) => {
     const g = groundOf(Math.floor(x / THING_M), Math.floor(y / THING_M));
     if (g === null || z0 > g + top) return;
+    // the quay's own face ends level with the ground a man walks on, and the ferry landing's way ashore goes over it
+    if (y < QUAY_Y + THING_M && z1 < KERB_M) return;
     if (z1 < g + R.from_m) {
       // low over the middle of its square: over a kerb's edge the ground is asked for at the very place
       if (z1 < g + R.from_m - KERB_M) return;
