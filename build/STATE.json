@@ -1609,11 +1609,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "ready",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 59.7,
    "need": 6,
    "builder": "fable",
    "red_commit": "9c35cb305ecb605768857a226bff7aa399dc915a",
@@ -1625,6 +1625,17 @@
     "note": "red on build 1feb2c5d21db, both seeds: O1 to O5, O7 and O8 on the missing capability, O6 on cues with no row or with files not in the build and not marked owed. Calibrated on a planted stand-in for the capability: O1 to O5, O7 and O8 pass on both seeds; on seed 1990 these planted faults each failed their own oracle: horn at arrivals, a jumped reverb, no ducking, television heard everywhere, television after closedown, a silent winch, words with the assist off, words in the middle of the screen, weeks rounded up. O6 has no planted run. The runs were made up to four at a time, so a deciding run should be quicker and steadier. Mended before the opening: O4 read the reverb from the page, where a jump could hide while the picture held the page, and now records it on the audio thread; O2 counted one blast as two; O5's office half had never gone indoors; O5's line was too short to read",
     "owed": "the game's reads and marks in the README (hookSounds, hookPlaces, hornMinutes, litHomes, playLine, dateLine, ledgerReverbWet, soundshown); no sound recording is in the repository, so rows with only files are marked owed or gain a recipe",
     "for_the_advisor": "2.1.6 gives two blasts at 23:00 and SND-35 one: both pass. Scene 03 sails the last boat at 22:40, the timetable at 22:00 and 23:00: the timetable is followed. The Finish's crowd murmurs, milk float and passing cars wait for C1 and C7b, so O1 does not ask for them"
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$0.00 + one slice US$1.00 within the cap US$15"
+   },
+   "last_slice": {
+    "run": "hb-20261222-1643-build",
+    "at": "2026-12-22T17:44+01:00",
+    "status": "ready to verify",
+    "checkpoint": "26f31f096"
    }
   },
   {
@@ -7127,6 +7138,45 @@
    "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "preflight failed: PREFLIGHT FAILED: harness: harness pieces due before C2b still open: mock-bot conformance test (before B9). The start, the merge and the reuse check passed; the oracles were not run again here, having been run red on this build by this session at the opening. No builder was started and nothing was sent to DeepSeek. Third role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1643-build",
+   "role": "build",
+   "step": "C2b",
+   "start": "2026-12-22T16:43+01:00",
+   "end": "2026-12-22T17:45+01:00",
+   "minutes": 62,
+   "status": "ready to verify",
+   "checkpoint": "26f31f096",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$0.00 + one slice US$1.00 within the cap US$15",
+   "builder_tokens": {
+    "fresh_input": 274896,
+    "cache_read": 43641216,
+    "cache_write": 0,
+    "output": 165209
+   },
+   "builder_ms": 3583124,
+   "builder_dollars": 0.2713,
+   "price_window": "off-peak",
+   "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 54,
+     "cache_read": 3682007,
+     "cache_write": 148459,
+     "output": 18970
+    },
+    "total": 3849490,
+    "messages": 29,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/adda0fb9-86d5-538a-9f19-eb292f87554b.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "attempt 1, slice 1 of C2b on Flash. Ready-made start and preflight ok. The builder exited 0 after 60 minutes and 173 turns, HANDOFF.json valid, status ready to verify. By its report on build 29f21cb3bebb all eight oracles pass on seed 1990 in one run; on 20261207 O1 to O7 pass in one run, O8 there had its browser closed by a 10-minute limit and passed alone. This session ran no oracle itself. For the verifier: the S01 walk was NOT shown to pass (its probe was cut off at step 6185 on the quay, no game fault seen); nothing in live talk picks the date lines yet, O7 only calls dateLine; SND-34's voice pool is not built; the builder says Mickey's wall clock is a steady whine and the tea stall a sustained clink, not struck. Read-only and commit guards clean over the pushed commits. First role of its session. Model: Claude Opus 5.6; builder DeepSeek V4.1 Flash."
   }
  ],
  "reviews": [
@@ -8128,7 +8178,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "nothing in hand; C2b open, tests red, its first build slice next. The mock-bot conformance test no longer stands in its way (harness_due, moved by the advisor 22 Dec 16:25)"
+  "note": "nothing in hand; C2b slice 1 ready to verify on stage-1-wip/C2b at 26f31f096"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
@@ -8165,7 +8215,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-22T02:13+01:00",
+   "at": "2026-12-22T16:14+01:00",
    "percent": 19
   }
  },
@@ -8383,10 +8433,23 @@
      "output": 110326
     },
     "dollars": 0.3809
+   },
+   {
+    "run": "hb-20261222-1643-build",
+    "step": "C2b",
+    "at": "2026-12-22T16:45:00+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 274896,
+     "cache_read": 43641216,
+     "cache_write": 0,
+     "output": 165209
+    },
+    "dollars": 0.2713
    }
   ],
-  "week_from": "2026-12-14T13:00:00+01:00",
-  "week_dollars": 3.3497,
+  "week_from": "2026-12-21T13:00:00+01:00",
+  "week_dollars": 0.2713,
   "look_steps": [
    "C5",
    "C5b",
