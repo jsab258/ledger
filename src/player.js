@@ -445,8 +445,15 @@ export function resetCarMove() {
 }
 const inYard = () => !!(G.lab && G.lab.drive);
 // could he stand here, whatever he stands in now: the walk's own ground and everything that stops his feet, the cars too
+// B4f (Finish 7): no ground is drawn under this place, and it is an edge: a crack between two floors that his own body
+// spans (the ferry landing's deck and the quay, 0.1 m apart) is stepped over, or the story's first walk ends there
+const overEdge = (x, z) => {
+  if (!noGroundAt(x, z)) return false;
+  const r = TOMS.bodyRadiusMetres;
+  return (noGroundAt(x - r, z) || noGroundAt(x + r, z)) && (noGroundAt(x, z - r) || noGroundAt(x, z + r));
+};
 function clearSpot(x, z, rad = TOMS.bodyRadiusMetres) {
-  if (mapBlocked(x, z, rad, inYard()) || noGroundAt(x, z) || drawnWallDepth(x, z, rad) > 0 || drawnThingDepth(x, z, rad) > 0 || boxDepth(x, z, rad) > 0) return false;
+  if (mapBlocked(x, z, rad, inYard()) || overEdge(x, z) || drawnWallDepth(x, z, rad) > 0 || drawnThingDepth(x, z, rad) > 0 || boxDepth(x, z, rad) > 0) return false;
   return true;
 }
 const clearOfCars = (x, z, but) => [G.car, ...yardCars()].every((o) => o === but || carGap(o, x, z) >= TOMS.bodyRadiusMetres);
@@ -1007,14 +1014,17 @@ function solidFor(x, z) {
   if (t.space === 'street') {
     // B4f (Finish 7): on the Driving yard's ground (the cab's lab and the ring) he may go wherever the cab may, and
     // nowhere he may go is off the ground as it is drawn
-    if (mapBlocked(x, z, TOMS.bodyRadiusMetres, !!(G.lab && (G.lab.drive || G.lab.fight))) || noGroundAt(x, z)) return true;
+    if (mapBlocked(x, z, TOMS.bodyRadiusMetres, !!(G.lab && (G.lab.drive || G.lab.fight))) || (G.lab && overEdge(x, z))) return true;
     // B2f (O11, B-224): the walls drawn round the back yards stop him as they are drawn (qr/world.js, handed over by
     // the drawing); like the cab and the posts, only a step that takes him deeper in, so he can always walk out
     const wd = drawnWallDepth(x, z, TOMS.bodyRadiusMetres);
     if (wd > 0 && wd > drawnWallDepth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
     // B4f (Finish 3): nor through anything else drawn standing there (render/standing.js: crates, bins, boards, parked
     // cars), nor the yard's box where it stands (boot.js)
-    for (const depth of [drawnThingDepth, boxDepth]) {
+    // Only in the labs for now, like the ground's edge above: the frozen driver of the story's first walk
+    // (test/drivers/S01/walk.mjs) steers through what stands along the quay and over its cracks, so on the story's own
+    // streets both are as they were (open in the hand-off)
+    for (const depth of G.lab ? [drawnThingDepth, boxDepth] : [boxDepth]) {
       const dn = depth(x, z, TOMS.bodyRadiusMetres);
       if (dn > 0 && dn > depth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
     }

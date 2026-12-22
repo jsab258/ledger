@@ -302,6 +302,7 @@ export function yardBarriers(Y = LABS.drive_yard.yard) {
 // B4f (Finish 7): the fence round the Driving yard's ground (labs.json drive_yard.bounds), drawn where the land would end
 // in nothing: each length as a box on the map, for the drawing, the cab and the walk alike
 const BOUNDS = LABS.drive_yard.bounds;
+export const QUAY_Y = MAP.quay_edges[0].pts[0][1]; // the sea quay's edge, where the ground ends at the water (render/standing.js)
 export function boundsFence() {
   const f = BOUNDS.fence, t = f.thick_m / 2;
   return [f.west, f.north, f.east].map(([[ax, ay], [bx, by]]) => ({ x0: Math.min(ax, bx) - t, x1: Math.max(ax, bx) + t, y0: Math.min(ay, by) - t, y1: Math.max(ay, by) + t }));
