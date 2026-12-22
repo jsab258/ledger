@@ -1609,10 +1609,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 2,
-   "slices": 1,
-   "slices_left": 3,
+   "status": "red",
+   "attempts": 3,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 114.3,
    "need": 6,
    "builder": "fable",
@@ -1638,20 +1638,36 @@
     "checkpoint": "62f26d9f2"
    },
    "last_failure": {
-    "attempt": 1,
-    "at": "2026-12-22T18:33+01:00",
-    "by": "hb-20261222-1745-verify",
-    "check": "6 the audits (B-270 and B-274 overturned)",
-    "commit": "e42e3480c",
-    "what": "build 29f21cb3bebb: the guards clean, the lints clean; the old unnamed rain, river and hum loops play over the new named beds, one-shots struck 57 and 180 times in 10 s of play, the office clock a held tone, twelve mixes one sound, the tea stall at 11:00, a sound's name cleared from the harness's read, and nobody says the date. Failure note and picture on stage-1-wip/C2b. The second route was not run and S01's walk had no verdict"
+    "attempt": 2,
+    "at": "2026-12-22T20:00+01:00",
+    "by": "hb-20261222-1944-verify",
+    "check": "6 the audits (B-276 and B-274's words overturned)",
+    "commit": "29c48290e",
+    "what": "build 1cdf2853951b: O1 to O8 as they stood pass once on both seeds; but six people greeted one after another say two date lines between them, against 3.6.3's ruled line, and the date line reads \"It is the the fifteenth today.\" every day. Failure note and picture on stage-1-wip/C2b. Not reached: the second pass, the second route, the regression"
    },
-   "oracles_amended": {
-    "at": "2026-12-22T18:33+01:00",
-    "by": "hb-20261222-1745-verify",
-    "commit": "cf746ea20",
-    "what": "O1: wrong in three places and blind to those faults; fails attempt 1's build and passes a mended scratch copy, both seeds"
-   },
-   "we_already_have": "Advisor, 22 Dec 2026. Facts for the slice brief, whole; no test changes. (1) The opening's 'no sound recording is in the repository' and the README's 'none can be fetched' are wrong. 97 recorded sounds for the Hook exist since 12 Oct: 21 street beds, 40 footsteps, 36 doors, bells and phone box, from 46 CC0 recordings. Their scripts, sources and checksums are in production/cloud-week/sound/ (in this step's Reads since 15 Dec), only their audio is outside git, and data/sounds.json 'files' lists all 97, its rows pointing at them by file_ids. On 22 Dec fetch_sources.py got its first two sources again, the same bytes as in October. In git today: 16 recorded footsteps, production/assets/steps/, but trainers, and Frank wears boots. (2) They have no finished road into the build: BUILD-METHOD 4.13 gives the rule (files under 500 KB in media/pc/, folded in by a verify session, build/pc/MEDIA.json), but nothing was ever folded, build.mjs copies no sound beside the page and src/ loads none. That is the advisor's to settle; no session fetches (STAGE-1-PROMPT heading 2). (3) Until then a sound made by code stands in for its recording. Keep every row's file_ids when a recipe is added: by 4.13 the game plays a file when it is there, and O6 already takes DIST/sounds/NAME.ogg."
+   "oracles_amended": [
+    {
+     "at": "2026-12-22T18:33+01:00",
+     "by": "hb-20261222-1745-verify",
+     "commit": "cf746ea20",
+     "what": "O1: wrong in three places and blind to those faults; fails attempt 1's build and passes a mended scratch copy, both seeds"
+    },
+    {
+     "at": "2026-12-22T20:00+01:00",
+     "by": "hb-20261222-1944-verify",
+     "commit": "daf48d02f",
+     "what": "O7: blind to a doubled word and heard nobody talk; now reads both. Fails attempt 2's build and passes a mended scratch copy, both seeds"
+    }
+   ],
+   "we_already_have": "Advisor, 22 Dec 2026. Facts for the slice brief, whole; no test changes. (1) The opening's 'no sound recording is in the repository' and the README's 'none can be fetched' are wrong. 97 recorded sounds for the Hook exist since 12 Oct: 21 street beds, 40 footsteps, 36 doors, bells and phone box, from 46 CC0 recordings. Their scripts, sources and checksums are in production/cloud-week/sound/ (in this step's Reads since 15 Dec), only their audio is outside git, and data/sounds.json 'files' lists all 97, its rows pointing at them by file_ids. On 22 Dec fetch_sources.py got its first two sources again, the same bytes as in October. In git today: 16 recorded footsteps, production/assets/steps/, but trainers, and Frank wears boots. (2) They have no finished road into the build: BUILD-METHOD 4.13 gives the rule (files under 500 KB in media/pc/, folded in by a verify session, build/pc/MEDIA.json), but nothing was ever folded, build.mjs copies no sound beside the page and src/ loads none. That is the advisor's to settle; no session fetches (STAGE-1-PROMPT heading 2). (3) Until then a sound made by code stands in for its recording. Keep every row's file_ids when a recipe is added: by 4.13 the game plays a file when it is there, and O6 already takes DIST/sounds/NAME.ogg.",
+   "escalation": {
+    "at": "2026-12-22T20:00+01:00",
+    "by": "hb-20261222-1944-verify",
+    "recovery": "build/RECOVERY/C2b.md",
+    "restore_commit": "08f115dbd",
+    "attempt2_last": "62f26d9f2",
+    "oracles_amended": "O7 (daf48d02f)"
+   }
   },
   {
    "id": "C2c",
@@ -7265,6 +7281,24 @@
    "guard": "read-only guard names only build/diag/C2b-attempt1-office.jpg, the attempt 1 verifier's own failure picture (e42e3480c, before this slice), not touched by the builder, so not restored; hand-off check and commit guard clean",
    "note": "attempt 2, slice 1 of C2b on Flash, from the attempt 1 failure note. Ready-made start and preflight OK; the preflight does not run this step's oracles, as its runner needs the built game. The builder exited 0 after 55 minutes and 169 turns with a valid hand-off, ready to verify. All that follows is the builder's report; this session ran no oracle and heard no sound itself. The seven faults of check 6 mended (B-275, B-276). On build 1cdf2853951b O1 to O8 pass on seed 1990 and O2 to O8 on 20261207; S01's walk (A4 O2) passes alone on both seeds. For the verifier: O1 on seed 20261207 passed only on the earlier build 60c3e6053baa and was not run again on the last one; the date is said in the written small talk only, live talk does not pick those lines; the prototype's generated score was retired with the old loops, more than the failure note asked; the hand-off gives 19:47 and 63 minutes, but the builder ended at 19:39 after 55. First role of its session. Model: Claude Opus 5.6; builder DeepSeek V4.1 Flash.",
    "tracker": "updated: document u-202612221940 (65 steps, 16 done)"
+  },
+  {
+   "run": "hb-20261222-1944-verify",
+   "role": "verify",
+   "step": "C2b",
+   "start": "2026-12-22T19:44+01:00",
+   "end": "2026-12-22T20:00+01:00",
+   "minutes": 17,
+   "status": "red",
+   "result": "attempt 2 failed at check 6 (B-276, B-274's words); escalated",
+   "session_tokens": {
+    "fresh_input": 53,
+    "cache_read": 4696168,
+    "cache_write": 225975,
+    "output": 34084
+   },
+   "session_ms": "not reported",
+   "note": "C2b attempt 2 failed on what people say in talk, played on both seeds and against the build before the step; the sound itself passed O1 to O8 once on both seeds. O7 passed the faults and is amended, proved both ways on both seeds. The escalation is written and the branch restored; bringing attempt 2 back was tried and builds the same game. The first runs of the oracles were two browsers at a time, with short probes beside them. A5 on both seeds was started and stopped with no verdict; A4 O2 by a second route was queued and not run. No replay was there to take runs from. Pictures: none judged; one talk screen taken as evidence. First role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -8266,7 +8300,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "nothing in hand; C2b red for attempt 2, its failure note on stage-1-wip/C2b"
+  "note": "nothing in hand; C2b red for attempt 3, the last, by build/RECOVERY/C2b.md"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
