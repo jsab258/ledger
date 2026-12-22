@@ -1650,7 +1650,8 @@
     "by": "hb-20261222-1745-verify",
     "commit": "cf746ea20",
     "what": "O1: wrong in three places and blind to those faults; fails attempt 1's build and passes a mended scratch copy, both seeds"
-   }
+   },
+   "we_already_have": "Advisor, 22 Dec 2026. Facts for the slice brief, whole; no test changes. (1) The opening's 'no sound recording is in the repository' and the README's 'none can be fetched' are wrong. 97 recorded sounds for the Hook exist since 12 Oct: 21 street beds, 40 footsteps, 36 doors, bells and phone box, from 46 CC0 recordings. Their scripts, sources and checksums are in production/cloud-week/sound/ (in this step's Reads since 15 Dec), only their audio is outside git, and data/sounds.json 'files' lists all 97, its rows pointing at them by file_ids. On 22 Dec fetch_sources.py got its first two sources again, the same bytes as in October. In git today: 16 recorded footsteps, production/assets/steps/, but trainers, and Frank wears boots. (2) They have no finished road into the build: BUILD-METHOD 4.13 gives the rule (files under 500 KB in media/pc/, folded in by a verify session, build/pc/MEDIA.json), but nothing was ever folded, build.mjs copies no sound beside the page and src/ loads none. That is the advisor's to settle; no session fetches (STAGE-1-PROMPT heading 2). (3) Until then a sound made by code stands in for its recording. Keep every row's file_ids when a recipe is added: by 4.13 the game plays a file when it is there, and O6 already takes DIST/sounds/NAME.ogg."
   },
   {
    "id": "C2c",
@@ -1667,7 +1668,8 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 5,
-   "builder": "opus, second trial, fable rescue"
+   "builder": "opus, second trial, fable rescue",
+   "we_already_have": "Advisor, 22 Dec 2026. Facts for the oracles and the slice brief, whole; no test changes. (1) The station's words and music briefs are written: 223 items (210 spoken: idents, links, news, weather and sea, ferry, adverts, dedications; 11 tunes, 2 jingle beds), made from this branch's data on 8 Dec, word gates clean, never merged: branch pc2/radio-fold, commit 0ac7048f9, build/pc/BRIEF.json (the words), RADIO-PLAY.json (when each plays), RADIO-FOLD-NOTE.md. The session puts the three beside the brief with git show; nobody writes a second set. (2) Decided 8 Dec 16:45 (DECISIONS.md on lane-2026-11): Lodestar Radio, 102.6 FM; dedications name nobody; a few real national headlines of those days, in bulletins only; music as Ogg Vorbis. (3) The data here is behind that: sounds.json radio.stage_1.station.name is null, its grid and presenters are the later pirate station's, timetables.json radio_lines says no real news. The ten dedications hold no {to} or {from}; timetables.json's templates do. Two sea lines say 'three or 4' and 'five or 6' where the table has figures. (4) No audio exists: the two voices wait for his casting, the music for a run on his PC, so every item is owed, silence for its length. build/pc/MEDIA.json does not exist: nothing has arrived."
   },
   {
    "id": "C3",
@@ -1684,7 +1686,8 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 11,
-   "builder": "fable"
+   "builder": "fable",
+   "we_already_have": "Advisor, 22 Dec 2026. Facts for the slice brief; no test changes. The Reads leave out: (1) his picks of 1 Oct on how suggested lines behave (his exact words, never ranked, never twice in a talk, no timers): production/design/ui/STYLE-GUIDE.md, 'Suggested lines' and 'Typing box', drawn in step2/pictures/. Where a number differs the blueprint wins: on a pad four lines and Leave (3.6.6, 7 Dec). (2) That guide's look, the evening paper, was his pick for the screens, but no step asks for it and the page has the prototype's typewriter look; which one the browser takes is open until the reassessment. Restyle nothing here and invent no third look. (3) src/talk.js already has typed lines, suggested lines and the AI notice, but knows eight kinds of line, not RT-14's ten: extend it. (4) Measured in September on picking the game's verbs, not these ten acts: word matching alone 18 of 42 right; a small model 216 of 299, with the nearest worked examples 271 to 274 (production/research/local-models/SUMMARY.md)."
   },
   {
    "id": "C4",
@@ -1701,7 +1704,8 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable"
+   "builder": "fable",
+   "we_already_have": "Advisor, 22 Dec 2026. Facts for the slice brief; no test changes. src/ledger_screen.js already draws People, Day book, Open and Money: extend it, as the Reads say. They leave out: (1) the notebook's common rules in the head of blueprint 6.2 (part.py 6.2): ink for sure, pencil for told or guessed, a wrong line struck through and legible, handwriting with a plain-print switch, any answer within three inputs, no search box, the town goes on while he reads. (2) production/lane/helper/LEDGER-INTERFACE-RESEARCH-2026-11-28.md: thirteen games' record books, praised and hated. (3) A handwriting face is in production/fonts/patrick-hand/ but not on the page: build.mjs ships only letters-and-print.json's world_faces. (4) The evening paper, his pick of 1 Oct for the menus, never had a Ledger page drawn, and the menus' look is open until the reassessment: restyle nothing outside the book."
   },
   {
    "id": "C7b",
