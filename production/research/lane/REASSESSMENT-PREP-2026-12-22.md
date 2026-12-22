@@ -2,6 +2,8 @@
 
 His words: 12:26 "I need ti playtest it and i want you to analyze it then". 12:30 "Lines betweek browser prototype and full UE build are blurring. Thats why the reassessment is crucial." 12:31 "Or maybe the browser prototype takes a few weeks longer but covers more UE stuff". 12:37 "the reassessment has to be doneproperly. You're already suggestiing iptions before reassessing. Browser game on steam makes no sense ... the browser game was meant as a light prototype before we buold properly in UE. But that can change."
 
+The base of steps 2 to 4 is production/lane/advisor/what-we-have/README.md (22 Dec 18:55): what we tried, what came out, what stands, what was never tried.
+
 No option and no recommendation is named to him before steps 1 to 4 are done. The options written here and in UNREAL-IN-THE-BROWSER-2026-12-22.md at 12:45 are withdrawn; selling the browser version on Steam is dropped.
 
 1. The goal, in his own words, and what the next build has to prove. His words, 22 Dec 13:35: "remember for your reassessment what our overall goal is for ledger. to build a AAA level game completely with AI. lots of good looking demos on twitter but afaik they don't have the depth. we want both: good visuals (ps5 level at least), gameplay, UI, story, dialogue, but also AI voices/speech, etc etc". So every route is judged on the whole game at once, never on a picture: can it carry PS5-level visuals AND the town with its memory, the story, the talk, the voices, the UI, in one running game. This stands above his line of 21 Nov ("standing beside RDR2, GTA or KCD2 in looks and scale is highly unlikely and not the target"): newest word wins; ask him once, on the page, how he weighs the two.
