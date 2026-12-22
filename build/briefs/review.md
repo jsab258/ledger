@@ -4,6 +4,8 @@ For the heartbeat session (Claude Opus 5.6) whose word is review: the two-hourly
 
 Read first: STATE.json (the steps green so far, the reviews so far, the in-hand entry); STAGE-1-PROMPT heading 7 and the rubric; the stories and labs proved so far (their block lines and story prose) and the build. Never the builder's notes: no HANDOFF.json, build/PROGRESS.md or build/DECISIONS.md.
 
+Known differences (advisor, 22 Dec 2026): the general rules of 18 December and three newer rulings (slower cars; sprint only while L3 is held, with a fight's controls on screen; the day half a stop brighter) stand in the design before the code. production/research/lane/generalise-landing-2026-12/WORK-ITEMS.csv lists each with the step that builds it (read it with git show if your copy leaves it out). What it lists is no finding until its step is green; anything it does not list is one.
+
 Your copy: your own sparse worktree of stage-1-build's head, never with the builder's hook; plays start from the ready-made start, made first as verify.md says (ready_start.py assemble); one browser at a time.
 
 Do:
