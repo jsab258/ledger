@@ -26,6 +26,7 @@ import { num } from './game/data.js';
 // A4: the walk is on map.json's town (src/game/mapwalk.js), and his paces are the data's (1.1.1; FIT-G4)
 import {
   blocked as mapBlocked,
+  thingWithin,
   blockedInRoom,
   groundAt,
   roadAhead,
@@ -1007,6 +1008,7 @@ function carGap(o, px, pz) {
     u = Math.abs(dx * sn + dz * cs) - CAR_HL, v = Math.abs(dx * cs - dz * sn) - CAR_HW;
   return u > 0 && v > 0 ? Math.hypot(u, v) : Math.max(u, v);
 }
+const STANDS = [drawnThingDepth, boxDepth];
 function solidFor(x, z) {
   const t = G.tom;
   // A4: in a room of the map's town, the room's own walls; on its street, the map's buildings and things
@@ -1014,17 +1016,14 @@ function solidFor(x, z) {
   if (t.space === 'street') {
     // B4f (Finish 7): on the Driving yard's ground (the cab's lab and the ring) he may go wherever the cab may, and
     // nowhere he may go is off the ground as it is drawn
-    if (mapBlocked(x, z, TOMS.bodyRadiusMetres, !!(G.lab && (G.lab.drive || G.lab.fight))) || (G.lab && overEdge(x, z))) return true;
+    if (mapBlocked(x, z, TOMS.bodyRadiusMetres, !!(G.lab && (G.lab.drive || G.lab.fight))) || overEdge(x, z)) return true;
     // B2f (O11, B-224): the walls drawn round the back yards stop him as they are drawn (qr/world.js, handed over by
     // the drawing); like the cab and the posts, only a step that takes him deeper in, so he can always walk out
     const wd = drawnWallDepth(x, z, TOMS.bodyRadiusMetres);
     if (wd > 0 && wd > drawnWallDepth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
     // B4f (Finish 3): nor through anything else drawn standing there (render/standing.js: crates, bins, boards, parked
-    // cars), nor the yard's box where it stands (boot.js)
-    // Only in the labs for now, like the ground's edge above: the frozen driver of the story's first walk
-    // (test/drivers/S01/walk.mjs) steers through what stands along the quay and over its cracks, so on the story's own
-    // streets both are as they were (open in the hand-off)
-    for (const depth of G.lab ? [drawnThingDepth, boxDepth] : [boxDepth]) {
+    // cars), nor the yard's box where it stands (boot.js); in the labs and on the story's own streets alike
+    for (const depth of STANDS) {
       const dn = depth(x, z, TOMS.bodyRadiusMetres);
       if (dn > 0 && dn > depth(t.x, t.z, TOMS.bodyRadiusMetres)) return true;
     }
@@ -1042,32 +1041,49 @@ function solidFor(x, z) {
   }
   return false;
 }
-// B4f (Finish 3): what he meets square on is walked round when it is small: each hand is looked along, a little at a time
-// and only over ground he could cross, for a place from which the way ahead is clear; he steps that way, turned to it. A
-// wall or a broad thing has none within reach, and stops him as before.
 const RUN_LOOKS_MPS = LAB.settings.run_above_mps, // from this pace a hurry to a car's door is drawn as a run
   N_X_THIN = LAB.drive_yard.getin.climb.looks_every_m;
 const ROUND = LAB.settings.step_round,
   LADEN_MPS = LAB.drive_yard.boot.box.carry_mps;
-function stepRound(wx, wz, step, dt) {
-  const t = G.tom,
-    turn = 2 * TOMS.turnsRadiansPerSecond * dt,
-    open = [1, -1];
-  for (let d = ROUND.every_m; d <= ROUND.at_most_m; d += ROUND.every_m)
-    for (const s of open.slice()) {
-      const x = t.x + wz * s * d,
-        z = t.z - wx * s * d;
-      if (solidFor(x, z)) open.splice(open.indexOf(s), 1);
-      else if (!solidFor(x + wx * ROUND.clear_ahead_m, z + wz * ROUND.clear_ahead_m)) {
-        const nx = t.x + wz * s * step,
-          nz = t.z - wx * s * step;
-        if (solidFor(nx, nz)) return;
-        t.x = nx;
-        t.z = nz;
-        t.ang += clamp(angDiff(t.ang, Math.atan2(wz * s, -wx * s)), -turn, turn);
-        return;
-      }
+// B4f (Finish 3; slice 2): a small thing that stops him (a crate, a bin, a post, a car's corner) is walked round by the
+// shorter way. Each hand is tried a short stride at a time, always the least off his heading that is clear, until the way
+// ahead is open again; he takes that way's first step, turned to it. Only a thing is walked round: the water, the ground's
+// edge, a building or a wall stops him as before, and so does a broad thing, whose way round is longer than he looks.
+const thingStops = (x, z) => {
+  const r = TOMS.bodyRadiusMetres;
+  return thingWithin(x, z, r) || drawnThingDepth(x, z, r) > 0 || boxDepth(x, z, r) > 0 || !clearOfCars(x, z);
+};
+function wayRound(wx, wz, side, step) {
+  const { at_most_m: most, every_m: every, turns_by_rad: by, turns_most_rad: last } = ROUND;
+  let { x, z } = G.tom,
+    first = null;
+  for (let gone = 0; gone <= most; gone += every) {
+    let open = !!first;
+    for (let d = every; open && d <= ROUND.clear_ahead_m; d += every) open = !solidFor(x + wx * d, z + wz * d);
+    if (open) return { gone, first };
+    let went = false;
+    for (let a = first ? 0 : by; a <= last && !went; a += by) {
+      const sn = Math.sin(a) * side, cs = Math.cos(a), dx = wx * cs + wz * sn, dz = wz * cs - wx * sn;
+      if (solidFor(x + dx * every, z + dz * every) || (!first && solidFor(x + dx * step, z + dz * step))) continue;
+      first = first || [dx, dz];
+      x += dx * every;
+      z += dz * every;
+      went = true;
     }
+    if (!went) return null;
+  }
+  return null;
+}
+function stepRound(wx, wz, step, dt) {
+  const t = G.tom;
+  if (!thingStops(t.x + wx * step, t.z + wz * step)) return;
+  const right = wayRound(wx, wz, 1, step), left = wayRound(wx, wz, -1, step), way = right && (!left || right.gone <= left.gone) ? right : left;
+  if (!way) return;
+  const [dx, dz] = way.first, turn = 2 * TOMS.turnsRadiansPerSecond * dt;
+  t.x += dx * step;
+  t.z += dz * step;
+  t.ang += clamp(angDiff(t.ang, Math.atan2(dx, dz)), -turn, turn);
+  feel.round = true; // the view stays where he was going (stepCamera), so his course holds past the thing
 }
 // Could he stand here? (the same test his own steps use; the story player plans its walks by it)
 export const standable = (x, z) => !solidFor(x, z);
@@ -1113,6 +1129,7 @@ export function stopWaiting() {
 }
 export function stepPlayer(dt) {
   stepCarMove(dt);
+  feel.round = false;
   const t = G.tom;
   // keys are on or off; a stick (touch, pad) is analogue
   const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0),
@@ -1376,7 +1393,7 @@ export function stepCamera(dt) {
       cam.yawV = (cam.yawV || 0) + (w * w * err - 2 * w * (cam.yawV || 0)) * h;
       cam.yaw += cam.yawV * h;
     } else cam.yawV = 0;
-  } else if (!room && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on)
+  } else if (!room && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on && !feel.round)
     // PC2-2 (18 Dec): in the map's rooms too the camera comes round behind him as he walks (it stayed put indoors,
     // so holding left only turned him to the camera's left and the Tight rooms drill's turn could never be done)
     cam.yaw +=

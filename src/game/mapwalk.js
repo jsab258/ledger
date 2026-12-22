@@ -153,6 +153,8 @@ for (const t of THINGS) {
   thingGrid.get(k).push(t);
 }
 const nearThings = (x, y) => thingGrid.get(gkey(Math.floor(x / CELL), Math.floor(y / CELL))) || EMPTY;
+// B4f (Finish 3): does one of them stop a body of this radius here? (what is walked round: src/player.js stepRound)
+export const thingWithin = (x, y, rad) => nearThings(x, y).some((t) => Math.hypot(x - t.x, y - t.y) < t.r + rad);
 
 // ---------- the sea ----------
 const SEA = MAP.water.find((w) => w.id === 'sea');

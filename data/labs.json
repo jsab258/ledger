@@ -29,11 +29,13 @@
    "src": "B4f Finish 3 (he cannot walk through anything drawn as solid that stands 0.35 m or taller): from_m under that by a hand, so a single crate (0.3 m) is no more walked through than two, and a kerb or a doorstep is still stepped up; to_m a man's height and a little (a sign or an awning over it is walked under); whole_to_m a kiosk's or an outhouse's roof, so its inside is no way in; by_a_building_m inside the walk's own body radius from a building's outline (src/rules.js tom.bodyRadiusMetres 0.32), where he already cannot stand; builder's first values"
   },
   "step_round": {
-   "at_most_m": 1.1,
+   "at_most_m": 1.8,
    "every_m": 0.1,
    "clear_ahead_m": 0.4,
+   "turns_by_rad": 0.25,
+   "turns_most_rad": 2.0,
    "below_share": 0.35,
-   "src": "B4f Finish 3: a small thing met square on is walked round by its nearer side, looked for this far to each hand, where a wall or a broad thing stops him as before; below_share the part of his step under which he counts as stopped; builder's first values"
+   "src": "B4f Finish 3: a small thing met square on is walked round by the shorter way, looked for this far along its edge to each hand (at_most_m: once round a bench, half of its 1.6 m and his own body's width), where a wall, the water or a broad thing stops him as before; turns_by_rad and turns_most_rad how finely and how far off his heading a stride of it may turn (a man backs off a corner a little, never turns about); below_share the part of his step under which he counts as stopped; builder's first values"
   }
  },
  "reset": {
