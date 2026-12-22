@@ -2,7 +2,7 @@
 
 First save this text word for word as BRIEF.md and read it again after every summary; keep NOTES.md current so you can resume.
 
-Read its NOTES.md, then copy the game into your working folder; change nothing in the original. Never touch handling, camera in play or controls: the same recorded drive must follow the same path before and after.
+Read the driving game's own NOTES.md, then copy the game into your working folder; change nothing in the original. Never touch handling, camera in play or controls: the same recorded drive must follow the same path before and after.
 
 THE LOOK is four pictures in C:\Users\Jafar\ledger-local\look-target: sun.jpg, grey.jpg, night.jpg, inside.jpg. Look at them at full size before anything else, and again every hour. In words: photoreal Britain, October 1990, beautifully photographed: cold, wet and often grey, light you can see, strong contrast, rich quiet colours, old and worn but never filthy. Think of Fargo and Peaky Blinders. The owner rejected: grit and over-sharp texture, rust and scratches everywhere, a soaked black road, a golden sunset, cartoon colours, anything drab. Do not copy the glowing outline round the man, the nonsense shop sign, the car badges or the London map.
 
