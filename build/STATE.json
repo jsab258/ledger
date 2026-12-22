@@ -7328,7 +7328,8 @@
     "output": 44008
    },
    "session_ms": "not reported",
-   "note": "C2b attempt 3 slice 1, one subagent at maximum effort; it returned a minute past the 70-minute hand-off time, inside the slice. The guard flags only the verifiers' own two pictures in build/diag; no fault. By the builder's report, not checked by this session: on the final build a2ad821a60a9 O1 and A5 and A4 O2 pass on both seeds, O3, O5, O7 and O8 on seed 1990 alone; O2, O4 and O6 last ran, and passed, on the build before the last sound change. O1 failed once on seed 20261207 (the tea stall not heard) and passes since the stall's shape was changed (B-286). For the verifier: that change, and the rule of B-284 put on all shared small talk, go beyond the recovery brief. This session wrote the recovery brief and the slice brief, so it is not fresh to C2b. Second role of this session. Model: Claude Opus 5.6."
+   "note": "C2b attempt 3 slice 1, one subagent at maximum effort; it returned a minute past the 70-minute hand-off time, inside the slice. The guard flags only the verifiers' own two pictures in build/diag; no fault. By the builder's report, not checked by this session: on the final build a2ad821a60a9 O1 and A5 and A4 O2 pass on both seeds, O3, O5, O7 and O8 on seed 1990 alone; O2, O4 and O6 last ran, and passed, on the build before the last sound change. O1 failed once on seed 20261207 (the tea stall not heard) and passes since the stall's shape was changed (B-286). For the verifier: that change, and the rule of B-284 put on all shared small talk, go beyond the recovery brief. This session wrote the recovery brief and the slice brief, so it is not fresh to C2b. Second role of this session. Model: Claude Opus 5.6.",
+   "tracker": "updated: document u-202612222112 (65 steps, 16 done)"
   }
  ],
  "reviews": [
