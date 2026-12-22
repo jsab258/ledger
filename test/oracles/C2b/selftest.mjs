@@ -17,6 +17,18 @@ is('horn live: read a minute late', J.judgeHornLive(T, 1, 850, 890, [856, 885]).
 is('horn live: two at 23:00', J.judgeHornLive(T, 1, 1370, 1390, [1380, 1381]).pass, true);
 is('horn live: at an arrival', J.judgeHornLive(T, 1, 850, 890, [855, 880, 885]).pass, false);
 is('horn live: silent', J.judgeHornLive(T, 1, 850, 890, []).pass, false);
+is('short: a tick', J.judgeShort(0.03).pass, true);
+is('short: a tick held as a tone', J.judgeShort(1).pass, false);
+is('short: never heard', J.judgeShort(0).pass, false);
+is('strikes: a crane twice in 10 s', J.judgeStrikes(2, 4, 10).pass, true);
+is('strikes: a crane 57 times', J.judgeStrikes(57, 4, 10).pass, false);
+is('named: the old bed under the new', J.judgeNamed({ named: -38, unnamed: -52 }).pass, true);
+is('named: the old bed over the new', J.judgeNamed({ named: -38, unnamed: -17.5 }).pass, false);
+is('named: silence', J.judgeNamed({ named: -120, unnamed: -120 }).pass, false);
+const est = { mix_day_rain: -33.4, mix_day_dry_overcast: -36.4, mix_evening_rain: -33.1, mix_evening_dry_overcast: -38.9, mix_small_hours_rain: -33.4, mix_small_hours_dry_overcast: -39.4 };
+is('mixes: as the data', J.judgeMixes(est, est).pass, true);
+is('mixes: one bed under twelve names', J.judgeMixes(Object.fromEntries(Object.keys(est).map((k) => [k, -36])), est).pass, false);
+is('mixes: none heard', J.judgeMixes({}, est).pass, false);
 const tr = (f, len = 1.6) => Array.from({ length: len / 0.02 }, (_, i) => ({ t: i * 0.02, v: f(i * 0.02) }));
 const lin = (s) => (t) => 0.02 + 0.12 * Math.max(0, Math.min(1, (t - 0.2) / s));
 is('crossfade: 0.6 s straight', J.judgeCrossfade(tr(lin(0.6)), 0.14).pass, true);

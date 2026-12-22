@@ -68,3 +68,31 @@ O8; the results of the planted faults are in build/STATE.json's opening entry. M
 0.587 s and its worst share in 0.05 s 0.071 against a limit of 0.333; O5's gap 25 to 34 dB against 6.
 The first O4 read the gain from the page: a drawing held the page for seconds and a jump could hide in the gap, so it was
 replaced before the opening by the audio thread's own record.
+
+## Amended 22 December 2026 by hb-20261222-1745-verify (attempt 1's check; audit line in build/DECISIONS.md)
+
+O1 was wrong in three places, and blind in three. Wrong:
+- It wanted every sound 150 ms without a break. The office clock's tick is 12 ms and a dropped fish box 60 to 200 ms, so
+  an honest one could never pass; mix() itself samples between drawings and can miss a tick. A row whose longest layer is
+  under 300 ms is now heard on the audio thread (wet-init.js), as O4's reverb is.
+- It listened for Tuesday's silence straight after it had set Sunday's bell going for 30 s. Tuesday now comes first.
+- It set the clock back between the quay's places, so a sound due at a later minute stayed silent. The clock now goes on.
+
+Blind, and now read (first values, the harness's; the judges in judges.mjs, proved in selftest.mjs):
+- A tick is a tick: such a short sound stands above -60 dB for some of the time and never for more than half of it.
+- A placed one-shot (loop false) is not struck again before twice its row's length_s has passed, over 10 s of play. Play
+  runs 60 steps a second and a step is half a game second, so 5 game seconds are a sixth of a second to the player.
+- Twelve mixes, not one bed under twelve names: where est_lufs_integrated sets two mixes 2 dB or more apart, the bed
+  heard moves the same way by at least a third of it.
+- The tea stall keeps its row's hours, 22:00 to 06:00: it is not in the list at 11:00.
+- The Hook heard is the named one: at the quay, in rain and dry, what sounds unnamed is under what sounds by name.
+
+Rows keep their own lengths: a recipe stretched to suit the reader is a fault. O7 still reads only dateLine; that people
+say these lines in talk (2.1.6, "people mention the date") is read at check 6 until an oracle plays it.
+
+Calibration of the amended O1 (both seeds). Attempt 1's build 29f21cb3bebb fails it with the same 9 misses each time: mixes
+1 dB or less apart where the data sets 3 to 6, unnamed -17.6 dB over named -33.4 in rain, the clock sounding 100% of the
+time, crane 58 and fish boxes 180 strikes in 10 s, the tea stall at 11:00. A scratch copy of that build with those faults
+mended (never committed), and every old unnamed loop, gull and horn silenced or named, passes it. Its clock sounds 0.2 to 0.3% of the time: one block of 6 ms in a second is enough.
+Clock jumps made by these oracles sometimes answer one tick with "Cannot read properties of undefined (reading 'id')"; the
+build before C2b does the same, so it is no fault of this step.

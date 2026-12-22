@@ -26,3 +26,36 @@
     return true;
   };
 })();
+// O1 (amended 22 Dec 2026): every start of a named source counted by its name, and an ear on the audio thread for short
+// sounds: the page's own reader samples between drawings and misses a 12 ms tick, or cannot tell it from a held tone.
+(() => {
+  const A = window.AudioNode; if (!A) return;
+  window.__c2bStarts = {};
+  const live = new Set(), ears = new Map(), out = new Map(), into = new Map(), orig = A.prototype.connect;
+  A.prototype.connect = function (d, ...r) { if (d instanceof A) { if (!out.has(this)) out.set(this, new Set()); out.get(this).add(d); into.set(d, (into.get(d) || 0) + 1); } return orig.call(this, d, ...r); };
+  // where a source's own envelope comes out: the first gain on its way that nothing else feeds, else the source itself
+  const own = (s) => { let n = s; for (let k = 0; k < 5; k++) { const d = [...(out.get(n) || [])].find((x) => x instanceof AudioNode && into.get(x) === 1); if (!d) break; n = d; if (n instanceof GainNode) return n; } return s; };
+  const hear = (s) => { const e = ears.get(s.ledgerSound); if (e && !e.on.has(s)) { e.on.add(s); orig.call(own(s), e.node); } };
+  for (const C of [window.AudioScheduledSourceNode, window.AudioBufferSourceNode]) {
+    if (!C || !Object.prototype.hasOwnProperty.call(C.prototype, 'start')) continue;
+    const start = C.prototype.start;
+    C.prototype.start = function (...a) {
+      const id = this.ledgerSound;
+      if (id) window.__c2bStarts[id] = (window.__c2bStarts[id] || 0) + 1;
+      live.add(this); this.addEventListener('ended', () => live.delete(this)); hear(this);
+      return start.apply(this, a);
+    };
+  }
+  // __c2bEar(id): from now on, how many blocks of about 6 ms went by and how many held that sound above -60 dB
+  window.__c2bEar = async (id) => {
+    const s0 = [...live][0]; if (!s0) return false;
+    const c = s0.context;
+    if (!c.__c2bEarOn) { c.__c2bEarOn = true; const code = `registerProcessor('c2b-ear', class extends AudioWorkletProcessor { constructor() { super(); this.p = 0; this.k = 0; this.n = 0; this.up = 0; } process(i) { const ch = i[0][0]; if (ch) for (const v of ch) this.p += v * v; if (++this.k === 2) { this.n++; if (Math.sqrt(this.p / 256) > 0.001) this.up++; this.p = 0; this.k = 0; if (this.n % 8 === 0) this.port.postMessage([this.n, this.up]); } return true; } })`; await c.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))); }
+    const e = { node: new AudioWorkletNode(c, 'c2b-ear', { numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' }), on: new Set(), n: 0, up: 0 }, mute = c.createGain();
+    mute.gain.value = 0; e.node.port.onmessage = (m) => { [e.n, e.up] = m.data; };
+    orig.call(e.node, mute); orig.call(mute, c.destination);
+    ears.set(id, e); for (const s of live) hear(s);
+    return true;
+  };
+  window.__c2bHeard = (id) => { const e = ears.get(id); return e ? { blocks: e.n, up: e.up } : null; };
+})();
