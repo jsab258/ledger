@@ -1150,7 +1150,7 @@
      "war_stop_dock_gate"
     ],
     "hours": "18:00-02:00",
-    "rule": "at War each war stop is manned all of 18:00 to 02:00: the armed car (patrol_armed_car) stands at the dock gate and the second panda (patrol_panda_two) at the north road foot; the first panda keeps working the loop and its posts; every vehicle passing within 12 m is waved down (chosen); a man on foot only with cause",
+    "rule": "first values of the posted stops, which the station places where its records put the most shots and carrying (2.6.6, generalised 18 Dec 2026); any officer with grounds may stop a man anywhere. At War each war stop is manned all of 18:00 to 02:00: the armed car (patrol_armed_car) stands at the dock gate and the second panda (patrol_panda_two) at the north road foot; the first panda keeps working the loop and its posts; every vehicle passing within 12 m is waved down (chosen); a man on foot only with cause",
     "manned_by": {
      "war_stop_dock_gate": "patrol_armed_car",
      "war_stop_north_road_foot": "patrol_panda_two",
@@ -2082,7 +2082,7 @@
  },
  "bought_officers": {
   "src": "2.6.8; 4.3.7; ECONOMY-DESIGN 5.7; proto tune/law.js bought",
-  "rule": "police are corruptible as individuals, never as a thesis; the station as a whole never changes",
+  "rule": "police are corruptible as individuals, never as a thesis; the station as a whole never changes; any officer can be offered money and weighs it by the one ask rule on his own dials (2.6.8, generalised 18 Dec 2026), these two the first cases, each with his own price",
   "officers": [
    {
     "id": "bought_look_away",
@@ -2111,7 +2111,7 @@
     "src": "2.6.8; 4.3.7; ECONOMY-DESIGN 5.7; proto tune/law.js bought"
    }
   ],
-  "honest_officer_offered_a_note": "a crime he saw: bribery (an arrest with cause)",
+  "honest_officer_offered_a_note": "an ask he weighs by his own dials (2.6.2, 2.6.8); refused, a crime he saw: bribery (an arrest with cause)",
   "buying_is_an_act": "a colleague who sees the payment keeps it for good",
   "struck_stops_being_bought_for_good": true,
   "payment_only_from_cash": true

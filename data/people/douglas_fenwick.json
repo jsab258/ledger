@@ -1,11 +1,11 @@
 {
  "id": "douglas_fenwick",
  "cast_id": null,
- "called": "the officer who never reports",
+ "called": "the customs officer at the bonded store",
  "name": "Douglas Fenwick",
  "age": 56,
  "sex": "m",
- "role": "A customs officer who never reports, by trade (RT-03); the bonded store",
+ "role": "A customs officer whose own low law dial seldom lets him report (2.5.2; RT-03); the bonded store",
  "kind": "officer",
  "voice": null,
  "look": {
@@ -36,7 +36,7 @@
  },
  "regard": 0.25,
  "keepsQuiet": "anyone",
- "temper_why": "a customs officer who never reports, by trade (RT-03)",
+ "temper_why": "a customs officer who trades: law 0.05 keeps his report under the bar, a dial and never a flag (2.5.2; RT-03; generalised 18 Dec 2026, SC40)",
  "home": "edge_north",
  "sched": [
   [

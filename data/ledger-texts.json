@@ -14,7 +14,7 @@
   "production/cloud-week/town/people.json",
   "production/lane/blueprint/data/map.json (names, numbers, place ids)",
   "BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5",
-  "BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18",
+  "BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18",
   "game-design/ending-signs-2026-09-30.md",
   "production/lane/blueprint/economy/PRICES-WAGES-1990.md"
  ],
@@ -5198,98 +5198,98 @@
    "slot": "hand",
    "item": "bag",
    "text": "a holdall in his hand",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_hand_suitcase",
    "slot": "hand",
    "item": "suitcase",
    "text": "his suitcase in his hand",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_hand_envelope",
    "slot": "hand",
    "item": "envelope",
    "text": "Mickey's envelope in his hand",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_hand_other",
    "slot": "hand",
    "item": "{thing}",
    "text": "{thing} in his hand",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_under_one",
    "slot": "under_coat",
    "item": "{a}",
    "text": "{a} under his coat",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_under_two",
    "slot": "under_coat",
    "item": "{a},{b}",
    "text": "{a} and {b} under his coat",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_nothing",
    "slot": "none",
    "item": null,
    "text": "nothing but his keys",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_join",
    "slot": "join",
    "item": null,
    "text": "{hand}; {under}",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_boot",
    "slot": "cab_boot",
    "item": "{thing}",
    "text": "{thing} in the boot of the cab",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_flat",
    "slot": "stored",
    "item": "{thing}",
    "text": "{thing} stashed in the flat over the office",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_tin",
    "slot": "tin",
    "item": null,
    "text": "about {amount_words} in the tin",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_pocket",
    "slot": "pocket",
    "item": null,
    "text": "{amount} in his pocket",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_pocket_envelope",
    "slot": "pocket",
    "item": "envelope_empty",
    "text": "the empty envelope in his pocket",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   },
   {
    "id": "carry_hand_letter",
    "slot": "hand",
    "item": "letter",
    "text": "the typed envelope in his hand",
-   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+   "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
   }
  ],
  "open_directions_note": "His ruling of 23 Nov: every direction a person gives is kept in the Ledger and reread on the Open page. The entry's wording is '{Name} gave the way: {direction}' (day book 'told_direction'), and the Open job line names its place by landmark. The exact wording of the test is still to be written by the design proof (blueprint 6.2.3 gap, run 4).",
@@ -6604,7 +6604,7 @@
      "sheila_holds",
      "insp_manner_colder"
     ],
-    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
    },
    {
     "id": "friend",
@@ -6623,7 +6623,7 @@
      "friend_cooler",
      "friend_lie_caught"
     ],
-    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
    },
    {
     "id": "street",
@@ -6638,7 +6638,7 @@
     "crossing_signs": [
      "telling_stop"
     ],
-    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
    },
    {
     "id": "law",
@@ -6658,7 +6658,7 @@
      "ellis_asks",
      "police_asking"
     ],
-    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
    },
    {
     "id": "successor",
@@ -6670,7 +6670,7 @@
      "successor_offer",
      "successor_withdrawn"
     ],
-    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
    },
    {
     "id": "business",
@@ -6683,7 +6683,7 @@
      "licence_suspended",
      "shutter_down"
     ],
-    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
+    "src": "tools/lane/prototype/project/src/kinds.js and game/kinds/*.js (111 kinds, ids kept); tools/lane/prototype/project/src/ledger.js; tools/lane/prototype/project/src/ledger_screen.js; tools/lane/prototype/project/src/game/ledgerx.js; tools/lane/prototype/project/src/game/tune/{ledgerx,jobsx,endings,law,crew}.js; tools/lane/prototype/project/src/game/pieces/story.js (reading); production/cloud-week/town/people.json; production/lane/blueprint/data/map.json (names, numbers, place ids); BLUEPRINT-06-interface.md 6.1.3, 6.2.1, 6.2.2, 6.2.3, 6.2.5; BLUEPRINT-02-town.md 2.2.1 (the seven slots), BLUEPRINT-02b-town.md 2.7.4, RT-16, RT2-18; game-design/ending-signs-2026-09-30.md; production/lane/blueprint/economy/PRICES-WAGES-1990.md"
    }
   ],
   "quiet_rule": "The reading says \"quiet\" only when books, street and law are all quiet and no friend has gone cool; no ending lands while it says quiet (ER-END-02, ER-END-03).",

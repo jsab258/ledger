@@ -10,7 +10,7 @@
   "production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json)",
   "production/lane/blueprint/data/map.json (names, streets, numbers)",
   "production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices)",
-  "production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10",
+  "production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10",
   "production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check)",
   "game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
  ],
@@ -205,7 +205,7 @@
     "kind": "printer",
     "note": "\"Printed by Quay Print, Meridian.\" on bills and sheets (cloud-week posters target); fictional",
     "chosen": true,
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "film1",
@@ -945,7 +945,7 @@
     "text": "Mickey's, the cab office on Quay Street, has a new owner: a nephew of the late Mr Michael Suddaby. He declined to speak to the Pilot.",
     "sure_word": "is understood to be",
     "max_strength": "as told",
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_seen_nights",
@@ -954,7 +954,7 @@
     "text": "Several people on the Hook say a man in a long coat has been seen on the Quay after dark. Nobody will say who.",
     "sure_word": "several people say",
     "max_strength": "said by several",
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_fire_question",
@@ -963,7 +963,7 @@
     "text": "Alison Sedman writes: a man new to the Hook has been asking about the warehouse fire last November. Nobody has been charged.",
     "sure_word": "has been asking",
     "max_strength": "told by the person asked",
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_hit",
@@ -972,7 +972,7 @@
     "text": "A man was hurt in a fight on the Hook on {day}. Police say they are inquiring.",
     "sure_word": "in a fight",
     "max_strength": "saw it or told by the victim",
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_hit_and_run",
@@ -981,7 +981,7 @@
     "text": "A man was knocked down by a cab on {zone} on {day} and the cab did not stop. Police want to speak to the driver.",
     "sure_word": "the cab did not stop",
     "max_strength": "told by police",
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_stopped_helped",
@@ -990,7 +990,7 @@
     "text": "The driver of a cab that knocked a man down on {zone} stopped and stayed with him until the ambulance came, the man says.",
     "sure_word": "the man says",
     "max_strength": "told by the man",
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_arrest",
@@ -999,7 +999,7 @@
     "text": "{formal_first} {surname}, 32, of Quay Street, was arrested on {day} and later released. A police spokesman declined to say why.",
     "sure_word": "arrested",
     "max_strength": "court list or police",
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_kill",
@@ -1008,7 +1008,7 @@
     "text": "Police are treating the death of a man found in the harbour as suspicious. They want to hear from anyone who was on the Quay on {day}.",
     "sure_word": "police are treating",
     "max_strength": "police statement",
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_licence",
@@ -1018,7 +1018,7 @@
     "sure_word": "announced",
     "max_strength": "committee record",
     "story_check": true,
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "tom_good_deed",
@@ -1028,7 +1028,7 @@
     "sure_word": "says",
     "max_strength": "told by Walsh",
     "story_check": true,
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    }
   ],
   "sections": [
@@ -4528,14 +4528,14 @@
     "district": "the Hook",
     "note": "a chalk or paint slogan of the invented campaign",
     "chosen": true,
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    },
    {
     "id": "graffiti_cant_pay",
     "text": "CAN'T PAY WON'T PAY",
     "district": "the Hook",
     "chosen": true,
-    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
+    "src": "production/specs/town-news.json; production/specs/brand-bible-v1.md; production/cloud-week/2d/paper and 2d/fascias (texts; built from cloud-week/targets/posters-boards-plates and fascia-signs target.json); production/lane/blueprint/data/map.json (names, streets, numbers); production/lane/blueprint/economy/ECONOMY-DESIGN-2026-11-26.md and PRICES-WAGES-1990.md (prices); production/lane/blueprint/BLUEPRINT-02-town.md 2.4.5, BLUEPRINT-02b-town.md 2.7.4, 2.10.3, RT-16, RT2-18; BLUEPRINT-03-story.md 3.1.1 to 3.1.4, RT-01; BLUEPRINT-04-place.md 4.9; BLUEPRINT-06-interface.md 6.10; production/lane/story/frame/STORY-FRAME-2026-11-26.md (draft; only for names and dates, each marked story_check); game-design/town-news-sample-2026-09-29.md; game-design/setting-britain-2026-07-31.md"
    }
   ],
   "street_plates": {
