@@ -2,52 +2,26 @@
  "kind": "slice",
  "step": "B4",
  "attempt": 3,
- "slice": 2,
- "run": "hb-20261222-0251-build",
+ "slice": 3,
+ "run": "hb-20261222-0400-build",
  "model": "Claude Opus 5.6",
- "written": "2026-12-22T04:00+01:00",
+ "written": "2026-12-22T04:40+01:00",
  "status": "paused",
  "what_changed": [
-  "The head (f1496d2947cb) was run first: by keys B4 O1 to O6 pass on it on both seeds, but by route R its O5 fails on seed 1990, found at the end of the slice and not mended. Everything below came after, on build 841a479bb2e4.",
-  "Walls (1.3.3; B-267): the yards' brick walls, which stop his feet, let a blow, a hand, a shove and a knock-back through. They stop them all now, and nothing is offered of a man who cannot be seen past one. Played in a new ring scene with a yard wall between the two men.",
-  "A pin opens talk (CS-08): with a man pinned to a wall the use key talks to him, by the same talk as anywhere. The town stands still while they talk, as in every talk, and he is still pinned after it for what was left of the press.",
-  "What a hand lets fall (CS-08, CS-31, law 2) lies on the ground, drawn, for whoever takes it up first: Frank, or the man himself, who stoops for it. A weapon Frank swaps for another lies there too; it used to vanish. Played in a new ring scene, a man with a wheel brace.",
-  "Carrying with a hurt arm (CS-31): with his right arm out of use Frank holds and carries in his left, with both gone nothing is offered to be taken up, and a thing carried in an arm that breaks falls and can be taken up again. Golden rows; not seen in play.",
-  "Frank's wind (1.3.1, 1.3.2; B-268) ran on the prototype's numbers and now runs on the parts': jab 0.12, heavy 0.20, back 0.12 a second and twice that with his hands up, empty under 0.18. A guard raised in the last 0.15 s costs nothing, a blocked heavy jolts him back a little, and the slower-fights assist, which did nothing, makes wind-ups a quarter longer.",
-  "The pad, played for the first time: Square and R2 struck only once a fight was on, so the pad could not throw the first blow; both strike on foot now, never at a car door, where R2 is pressed early to drive, and R2 no longer runs (the verb book gives running to L3). A strike held in a lab was always a jab, on the mouse too, since a lab's clock stands; it is a heavy again.",
-  "A man held or choked from behind has his hands up at the arm round him; he stood with them hanging. Nothing is noted in the Ledger of what is done in a lab: the note lay across the ring's banner."
+  "The one mend (B-269; build 1feb2c5d21db): a blow of Frank's that a man stopped on his guard left no deed, so nobody in the town could remember a fight in which every blow was stopped, and by route R on seed 1990 the ladder never reached its fifth rung. It now writes the strike, once a fight, as a blow that lands does, and with a thing in his hand the weapon used. A miss still writes nothing.",
+  "Judged by the design, not by the oracle: his ladder gives rung 5 as \"Lands a committed blow\" (combat-design.md, the source 1.3.4 names), and a guarded blow lands, \"on the forearms\" (1.3.1 revision 1, CS-02, CS-05). Slice 2's reason, that a blow thrown is rung 5 whether it meets him or not, is not the design's and was not taken.",
+  "What moved the run: slice 1, commit 7570bbea1. In attempt 2 the ladder's shove read the prototype's old map, which has a wall on the ring's open ground: the man stayed at 1.25 m, was read as cornered and stood to fight, and the jab that followed landed. By the real walls he goes back 1.2 m, to 2.45 m, past the 2.0 m Frank closes from (1.3.3): after the reload the first jab falls short, the next press falls in his recovery, and the third blow is stopped.",
+  "What reads the deed: witnesses, the report to the police and the street's talk now have a guarded blow as any strike. F.struck, read when a fight settles a debt and when the yard lad is beaten, is true after one too. The fear and lost regard each blow adds to the man himself still come only from one that gets past his guard.",
+  "Nothing else in the game was changed in this slice."
  ],
  "files_touched": [
   "build/DECISIONS.md",
   "build/HANDOFF.json",
   "build/PROGRESS.md",
-  "data/fight.json",
-  "data/labs.json",
-  "src/body.js",
-  "src/boot.js",
-  "src/controls.js",
   "src/fight.js",
-  "src/hook.js",
-  "src/jobs.js",
-  "src/main.js",
-  "src/player.js",
-  "src/render/actors.js",
-  "src/render/rig.js",
-  "src/render/sync.js",
-  "src/rules.js",
-  "test/builder/b4_body_page.mjs",
-  "test/builder/b4_body_rule.mjs",
-  "test/builder/b4_fight_reload.mjs",
-  "test/builder/b4_pad_page.mjs",
-  "test/drivers/lab-fight/armed.mjs",
-  "test/drivers/lab-fight/between.mjs"
+  "test/builder/b4_strike_deed.mjs"
  ],
- "failing_oracles": [
-  {
-   "oracle": "B4-O5 by route R, seed 1990",
-   "last_error": "rungsInOrder 4 of 5: stare, squareup, threat, shove, and no strike (saved at step 156, reloaded at 276). Fails on 841a479bb2e4 and on slice 1's head f1496d2947cb alike; passed on attempt 2's a1c09327db15. Seed 20261207 passes by the same route, and both seeds pass by keys"
-  }
- ],
+ "failing_oracles": [],
  "open_items": {
   "not_designed": [
    "What a man does after he gets up from a takedown from behind, or from the ground once the fight is over, in the ring: he stands where he is.",
@@ -55,16 +29,13 @@
    "Striking with a jab from a hold: only the heavy is written (a knee, an elbow, the head); a jab does nothing.",
    "Whether Frank may front up to a man's back from further than a metre: F does, and the prompt says so.",
    "What a man says when he is talked to pinned to a wall: his lines and Frank's are the street's own (\"Hello. Is now a good time?\").",
-   "How Frank takes up a thing at his feet while the man still stands before him: F takes the man first (CS-08), so he must be thrown down or shoved well off."
+   "How Frank takes up a thing at his feet while the man still stands before him: F takes the man first (CS-08), so he must be thrown down or shoved well off.",
+   "What the street makes of a blow that misses: no part says. His ladder says a strike lands, so a swing at a man that meets nobody writes nothing, and people who saw it hold nothing."
   ],
   "cannots": [
    {
     "what": "The save's version cannot go to 6 here: src/save_convert.js is imported by test/oracles/A6/run.mjs since 5e69b6bdb, so the read-only guard refuses any builder change to it (B-256).",
     "workaround_tried": "The guard was not passed round. The fight is an optional field at version 5, as B-129, B-191 and B-209; src/fight_save.js letGoOldFight does the converter's work on load, tested over every pinned save. A verifier can commit the bump, or read the version in A6 without the import."
-   },
-   {
-    "what": "build/DECISIONS.md is at the 500 KB file cap: about 430 bytes are left, no room for one more line.",
-    "workaround_tried": "This slice wrote two short lines and no more. The file is append-only for the builder, so only its owner can move old lines out."
    },
    {
     "what": "A leg out of use (CS-31 \"Leg: cannot run, crawls\"): he goes down, cannot run, limps and gives in where he is; he does not crawl.",
@@ -101,6 +72,18 @@
    {
     "what": "CS-35's other lines (thrown things, falls from height, a car door, the bribed witness and the rest), the fall at a kerb (RT2-12, 1.3.5), guns, and the days in hospital and marks that last (1.3.11, CS-18) are not built here.",
     "workaround_tried": "CS-35 and RT2-11 are light in stage 1; the others are no part of B4's Builds. A serious or critical level is kept on the man (P.body.worst) for them."
+   },
+   {
+    "what": "build/DECISIONS.md is at the 500 KB file cap: after B-269 63 bytes are left, no room for one more line, a verifier's audit line included.",
+    "workaround_tried": "B-269 was cut to 367 bytes to fit. The file is append-only for the builder, so only its owner can move old lines out."
+   },
+   {
+    "what": "The ladder driver (test/drivers/lab-fight/ladder.mjs) does not steer by what the screen shows. It looks for \"it has come to blows\", which the game never shows: src/index.html hides the ladder's panel (nothing on screen that Frank could not know), and the street's spoken lines (src/ui.js sub) carry no mark for the door's screen(). So it presses nine times, 45 steps apart, and returns.",
+    "workaround_tried": "Steering it by mix() (a step up has no whoosh, a blow has one, and one that meets him its impact) was weighed and not made: a driver that returned at its first blow met could end its climb before route R's reload, and O5 does not say whether a route was applied. Left as it was, unchanged since attempt 2; for the verifier to judge before it is frozen."
+   },
+   {
+    "what": "CS-30 \"one action is held, never a queue, and a press 0.1 s early counts\": not built. A strike pressed while his hands are busy is lost.",
+    "workaround_tried": "None: CS-30 is not in B4's Builds, and this slice was to build nothing else. Seen in route R's climb, where two of four presses were lost that way."
    }
   ],
   "number_sources": [
@@ -457,14 +440,17 @@
    "test/builder/b4_body_page.mjs and b4_pad_page.mjs turn the picture off between shots (LEDGER_NORENDER), so they run in a quarter of the time; what they read is the game's own state.",
    "Two men at once were not played: a blow from the side and one gone still left alone while another stands are built and only read; B5's scenes have the second man.",
    "Carrying in the left hand, and a carried thing let fall, are proved by golden rows (src/body.js handFor) and read in the code, not seen: nothing is carried in the ring. The blades are golden rows alone.",
-   "The slower-fights assist was read in the code, not played."
+   "The slower-fights assist was read in the code, not played.",
+   "The weapon used on a man's guard (B-269) was read in the code, not played: it is the same function as the strike, which was played.",
+   "The oracles and page tests ran from a copy of the committed tree, set aside so that no later edit or checkpoint could touch a run; the build they were given is the committed head's, by its id."
   ],
   "player_moments": [
    "Beaten in the ring, Frank lies out for up to a minute with nothing to do but Reset.",
    "In the calm one on one the two prompts lie across both men's hands until the first blow; the wind-up itself is clear of them.",
    "The view stands 43 degrees round from the way W walks him: W still walks at the man, which is up and to the left in the picture.",
    "One click can still be two rungs (attempt 2's note): the press steps a front-up on and its release strikes if that step brought blows.",
-   "The prompts lie across the wheel brace in his hand in the calm start of its scene; it is plain on the ground."
+   "The prompts lie across the wheel brace in his hand in the calm start of its scene; it is plain on the ground.",
+   "When a man gives way to the shove he stands 2.45 m off, and the press that brings it to blows is itself a jab thrown from there, so it falls short unless Frank steps in first."
   ]
  },
  "owed_art": [
@@ -478,35 +464,27 @@
   }
  ],
  "decision_lines": [
-  "B-267",
-  "B-268"
+  "B-269"
  ],
  "flagged_oracles": [],
+ "minutes": 40,
+ "next_action": "Finish the regression (B1, B3 and A6 on both seeds) on 1feb2c5d21db, then return ready to verify.",
+ "faults": [],
  "working_note": {
   "built": [
-   "Slice 1's head (f1496d2947cb) run first: O1 to O6 pass by keys on both seeds. Route R's O5 on seed 1990 fails on it, and on the last build: slice 1's fault, not mended",
-   "The yards' brick walls stop blows, hands, shoves and knock-backs, and hide the man behind them (1.3.3): found by playing it; the rule had read the buildings alone",
-   "A pinned man is talked to with the use key (CS-08); the town waits, as in every talk, and he is pinned yet after it",
-   "What a hand lets fall lies drawn on the ground for whoever takes it first; the man stoops for it (CS-08, law 2)",
-   "The hand he can hold or carry in: right, left while that arm is gone, neither with both gone (CS-31); golden rows",
-   "Frank's wind by 1.3.1 and 1.3.2: costs, twice as quick with hands up, the late guard free, the blocked heavy's jolt, the slower-fights assist",
-   "The pad played: Square and R2 strike on foot; a strike held in a lab is a heavy again on both devices; no blow at a car's door",
-   "Two ring scenes at the end of the list, A wall between and With a wheel brace; the first four and their order untouched",
-   "A man held or choked from behind has his hands up at the arm; nothing done in a lab is noted in the Ledger",
-   "The head builds 841a479bb2e4; every run below names the build it ran on"
+   "A blow stopped on a man's guard writes the strike, once a fight, like one that lands; with a thing in his hand the weapon used. A miss writes nothing (B-269). src/fight.js blowDeeds, called by takesBlow and by resolveBlow's blocked branch",
+   "The head builds 1feb2c5d21db. Every run below is on it unless it names another",
+   "Everything else is slice 2's build 841a479bb2e4, unchanged"
   ],
   "next": [
-   "FIRST, the one failure: route R's O5 on seed 1990. Read from the fight's record (b4_route_r_ladder.mjs): after the reload Frank's jab falls short of the man he has shoved off, the next press falls in his recovery, and the next jab meets the man's guard: a block. Only a blow that lands writes the strike deed",
-   "The likely mend, not made or run: src/fight.js takesBlow writes act('strike') under F.struck; write it as well where resolveBlow finds the blow stopped on his guard, since a blow thrown at him is rung 5 whether he stops it or not (1.3.4, each rung an act). Then b4_route_r_ladder.mjs and O5 by route R on both seeds, one minute",
-   "On that build, B4 O1 to O6 on both seeds side by side, 21 to 25 minutes, with no other browser beside them",
-   "Then the regression, none of it run in this attempt: B1 and B3 on both seeds side by side, then A6. B1 took 16 minutes for both seeds before",
-   "b4_fight_reload.mjs to its end on both seeds (over 5 minutes a seed, two together; no failure in what had printed); b4_held_page.mjs on both, not run in this attempt",
-   "Then the whole of b4_body_page.mjs on both seeds, and b4_pad_page.mjs on 20261207: so far seed 1990 only, scene by scene, on several builds of this slice",
-   "Return ready to verify only when route R's O5 and the runs above hold on one build. It is the last slice: build nothing else",
-   "For a verifier: how the save goes to version 6 (B-256), and who moves old lines out of build/DECISIONS.md (430 bytes left, no room for another line)"
+   "The regression is running on 1feb2c5d21db as this is written: B1, B3 and A6, one chain a seed. This hand-off stands only if the session stops before it is written again",
+   "Not run in this attempt as yet: B1, B3, A6; b4_fight_reload.mjs to its end; b4_held_page.mjs; the whole of b4_body_page.mjs on both seeds; b4_pad_page.mjs on 20261207"
   ],
   "files": [
-   "src/fight.js: solidAt (walls), pinnedMan, layDown, takeUp, dropCarried, armGone, the stoop in step(), breathes, jolted",
+   "src/fight.js blowDeeds: the two rungs a blow writes, each once a fight (F.struck, F.usedW)",
+   "test/builder/b4_strike_deed.mjs DIST SEED: a miss, a blow stopped and a blow landing, by keys in the ladder scene; fails on 841a479bb2e4, holds on 1feb2c5d21db",
+   "test/builder/b4_route_r_ladder.mjs DIST SEED: the ladder driver under route R, with the fight's own record after the reload",
+   "test/drivers/lab-fight/ladder.mjs: unchanged; presses by count, since the words it looks for are never shown (open items)",
    "src/body.js handFor: the hand he can hold or carry in",
    "src/player.js buildPrompts, talkTo: the pinned man's prompt and talk; the pick-up of a dropped or carried thing",
    "src/main.js padStep: strikes() on foot and in a fight; r2Hit; believed() silent in a lab; startFightScene puts the weapon in his hand",
@@ -519,76 +497,37 @@
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 (the head, f1496d2947cb; beside the next run)",
-    "result": "O1 to O6 pass: the same twice, 16 blows land; 45 of 45 presses tied; jab 0.233 s, heavy 0.7 s; 19 of his blows, 5 blocked, slip 0.317 s; fist floors in 0.7 s; choke out at 7.533 s for 20.017 s; five rungs in order; no layer unheard"
+    "test": "node test/oracles/B4/run.mjs DIST --route R --only O5, both seeds side by side (1feb2c5d21db, the driver unchanged)",
+    "result": "passes on both: stare, squareup, threat, shove, strike in order. Before the mend (841a479bb2e4) seed 1990 failed with four rungs"
    },
    {
-    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 (the head, f1496d2947cb; beside the run above)",
-    "result": "O1 to O6 pass: the same twice, 17 blows land; 45 of 45 tied; 17 of his blows read 0.517 to 0.75 s ahead, 5 blocked; the same takedown figures; five rungs in order; no layer unheard"
+    "test": "node test/builder/b4_strike_deed.mjs DIST 1990, new: a miss, a blow stopped, a blow landing (on 841a479bb2e4, then on 1feb2c5d21db)",
+    "result": "before the mend 2 of 10 fail, both a first blow stopped on his guard with no strike written; after it all 10 hold"
    },
    {
-    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 (the last build, 841a479bb2e4; beside the next run)",
-    "result": "O1 to O6 pass: the same twice, 29 blows land; 10 of his blows read 0.517 to 0.75 s ahead, 6 blocked, slip 0.317 s; fist floors in 0.7 s; choke out at 7.533 s for 20.017 s; five rungs in order; no layer unheard"
+    "test": "node test/builder/b4_route_r_ladder.mjs DIST SEED, both seeds (1feb2c5d21db)",
+    "result": "seed 1990: after the reload a jab misses at 2.767 s, a press is lost, the next is stopped on his guard at 4.267 s and writes the strike. Seed 20261207: a miss, then a jab lands at 4.267 s"
    },
    {
-    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 (the last build, 841a479bb2e4; beside the run above)",
-    "result": "O1 to O6 pass: the same twice, 26 blows land; 13 of his blows read 0.517 to 0.75 s ahead, 5 blocked, slip 0.317 s; the same takedown figures; five rungs in order; no layer unheard"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 (1feb2c5d21db; beside the next run, no other browser)",
+    "result": "O1 to O6 pass: the same twice, 29 blows land; 45 of 45 tied; jab 0.233 s, heavy 0.7 s; 10 of his blows read 0.517 to 0.75 s ahead, 6 blocked, slip 0.317 s; fist floors in 0.7 s; choke out at 7.533 s for 20.017 s; five rungs; no layer unheard"
    },
    {
-    "test": "The same two runs on b07471a3c3dc",
-    "result": "stopped after three minutes, no verdict: R2 on foot, new in it, would have thrown a blow at a car's door; mended in 841a479bb2e4"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 (1feb2c5d21db; beside the run above)",
+    "result": "O1 to O6 pass: the same twice, 26 blows land; 45 of 45 tied; 13 of his blows, those timed read 0.517 to 0.75 s ahead, 5 blocked, slip 0.317 s; the same takedown figures; five rungs; no layer unheard"
    },
    {
-    "test": "node test/builder/b4_body_page.mjs DIST 1990, six new scenes (0736ecdb1b90)",
-    "result": "30 of 31 hold: the wall between, his weapon arm, first to it, the wind, a blocked blow, the pin's talk; the one that failed, its prompt not drawn, is mended"
+    "test": "node test/builder/b4_body_rule.mjs; b4_save_fight.mjs; a1_save_migration.mjs (1feb2c5d21db)",
+    "result": "all 107 rows, 18 of 18 and 23 of 23 hold"
    },
    {
-    "test": "node test/builder/b4_body_page.mjs DIST 1990, the pin's talk, by the collar, his weapon arm, to the knee (6fe824f5572e)",
-    "result": "all 18 cases hold"
+    "test": "harness/numbers.mjs; determinism_lint.mjs; dead_rules.mjs --src src; data_validator.py --data data; tools/lane/build/cover_check.py (1feb2c5d21db)",
+    "result": "0 over the record in 118 files; 0 in 122 simulation files; 0 dead rules; 0 failures in 293 data files; 648 lines, 0 failures"
    },
    {
-    "test": "node test/builder/b4_body_page.mjs DIST 1990, a wall between (841a479bb2e4)",
-    "result": "all 8 cases hold; nothing is offered of the man behind the wall"
-   },
-   {
-    "test": "node test/builder/b4_pad_page.mjs DIST 1990, whole (0736ecdb1b90, then 6fe824f5572e)",
-    "result": "24 of 32, then 29 of 32 hold: the pad struck only in a fight, a held strike was a jab, R2 did nothing on foot; each mended"
-   },
-   {
-    "test": "node test/builder/b4_pad_page.mjs DIST 1990, the scenes that had failed (47c3e4fbae3d; Square held and R2 again on 841a479bb2e4)",
-    "result": "all 16 hold, then all 4: jab, heavy, kick, the arm, the guard and the slip, the collar"
-   },
-   {
-    "test": "node test/builder/b4_body_rule.mjs (841a479bb2e4)",
-    "result": "all 107 rows hold, six of them the hand he carries in"
-   },
-   {
-    "test": "node test/builder/b4_save_fight.mjs; a1_save_migration.mjs (841a479bb2e4)",
-    "result": "18 of 18 and 23 of 23"
-   },
-   {
-    "test": "harness/numbers.mjs; dead_rules.mjs; determinism_lint.mjs; data_validator.py; cover_check.py",
-    "result": "on 841a479bb2e4: 0 over the record in 118 files; 0 dead rules; 0 in 122 simulation files; 0 failures in 293 data files. cover_check, 0 failures, ran earlier in the slice"
-   },
-   {
-    "test": "The ring's pictures, looked at (seed 1990)",
-    "result": "seen: the hold and the choke from behind, the pinned man and his talk, the wall between, the blocked heavy, the brace on the ground and beside the man thrown down, the man stooping for it. The brace in a hand shows only as a thin edge"
-   },
-   {
-    "test": "node test/oracles/B4/run.mjs DIST --route R --only O5, both seeds (841a479bb2e4; seed 1990 also on f1496d2947cb)",
-    "result": "FAILS on seed 1990 on both builds: four rungs, no strike. Passes on seed 20261207"
-   },
-   {
-    "test": "node test/builder/b4_route_r_ladder.mjs DIST 1990 (841a479bb2e4)",
-    "result": "after the reload: a jab misses at 2.767 s, a press is lost, a jab is blocked at 4.267 s, a press is lost; F.struck false, deeds stare, squareup, threat, shove"
-   },
-   {
-    "test": "node test/builder/b4_fight_reload.mjs DIST SEED, both seeds together (841a479bb2e4)",
-    "result": "stopped at the slice end, no verdict: 16 cases had held on seed 1990 and 20 on 20261207, and none had failed"
+    "test": "The ladder driver under route R on attempt 2's build, made again from 0b779968b (a1c09327db15, seed 1990; a scratch trace)",
+    "result": "the shove moves the man nowhere (1.25 m before and after) and he stands at once; on this build he goes back to 2.45 m: the change that moved the run"
    }
   ]
- },
- "minutes": 70,
- "next_action": "Slice 3: mend route R's O5 on seed 1990 (a blow stopped on his guard writes no strike deed), then on that one build run B4 on both seeds, route R's O5 on both, B1 and B3 side by side, A6, and the reload, held, body and pad pages; then return ready to verify.",
- "faults": []
+ }
 }
