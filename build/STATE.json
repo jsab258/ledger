@@ -1609,13 +1609,23 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 6,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "9c35cb305ecb605768857a226bff7aa399dc915a",
+   "opened": {
+    "at": "2026-12-22T15:45+01:00",
+    "by": "hb-20261222-1506-verify",
+    "oracles": "test/oracles/C2b/ (O1 to O8), run by node test/oracles/C2b/run.mjs DIST [--seed N] [--only O1,O4]; selftest.mjs proves the judges (35 cases)",
+    "mark": "first, Fable: checked and right. On the head every street, room and clock sound reaches mix() unnamed, and there is no room reverb at a door, no television, no timetable horn, no word at the screen's edge, no date in talk and no bed lowered under a line",
+    "note": "red on build 1feb2c5d21db, both seeds: O1 to O5, O7 and O8 on the missing capability, O6 on cues with no row or with files not in the build and not marked owed. Calibrated on a planted stand-in for the capability: O1 to O5, O7 and O8 pass on both seeds; on seed 1990 these planted faults each failed their own oracle: horn at arrivals, a jumped reverb, no ducking, television heard everywhere, television after closedown, a silent winch, words with the assist off, words in the middle of the screen, weeks rounded up. O6 has no planted run. The runs were made up to four at a time, so a deciding run should be quicker and steadier. Mended before the opening: O4 read the reverb from the page, where a jump could hide while the picture held the page, and now records it on the audio thread; O2 counted one blast as two; O5's office half had never gone indoors; O5's line was too short to read",
+    "owed": "the game's reads and marks in the README (hookSounds, hookPlaces, hornMinutes, litHomes, playLine, dateLine, ledgerReverbWet, soundshown); no sound recording is in the repository, so rows with only files are marked owed or gain a recipe",
+    "for_the_advisor": "2.1.6 gives two blasts at 23:00 and SND-35 one: both pass. Scene 03 sails the last boat at 22:40, the timetable at 22:00 and 23:00: the timetable is followed. The Finish's crowd murmurs, milk float and passing cars wait for C1 and C7b, so O1 does not ask for them"
+   }
   },
   {
    "id": "C2c",
@@ -7064,6 +7074,32 @@
    },
    "session_ms": "not reported",
    "note": "Review 21. Five findings: B4 three, A6, A2. Fresh: first role of its session. Pictures judged by this reviewer. A first film of the fight was thrown away because its picture lagged the steps; the second lags too, so finding 3 rests on the state read and the code. The keeper was started once with too short a limit and restarted within minutes; the lease never lapsed. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1506-verify",
+   "role": "verify",
+   "step": "C2b",
+   "start": "2026-12-22T15:06+01:00",
+   "end": "2026-12-22T15:45+01:00",
+   "minutes": 39,
+   "status": "opened, tests red",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 126,
+     "cache_read": 22546246,
+     "cache_write": 551679,
+     "output": 101456
+    },
+    "total": 23199507,
+    "messages": 68,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/f2f909cb-6d6a-57d1-be92-fe93eaf13b35.jsonl"
+   },
+   "session_tokens_note": "the whole session's own tokens over its two roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "C2b opened: eight oracles, calibrated. Pictures: none judged. Second role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -8064,7 +8100,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "nothing in hand; B4f ready to verify since 14:07"
+  "note": "nothing in hand; C2b open, tests red"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
