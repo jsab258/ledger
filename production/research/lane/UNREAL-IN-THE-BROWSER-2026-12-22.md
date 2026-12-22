@@ -13,7 +13,7 @@ His words of 12:18: "metahumans in the browser prototype? That huge. Worth buuld
 |---|---|---|
 | MetaHuman faces, bodies, hair, and animation made with them | yes, any engine | metahuman.com/license; metahuman.com/ai-info ("MetaHuman characters and animation are not limited to Unreal Engine") |
 | Megascans, 23,000+ scans, all free again by 12 Nov 2026 | yes; the Fab Standard License may be used in any engine or tool (Epic, March 2025) | cgchannel.com 2026/11; forums.unrealengine.com/t/2419561 |
-| Kimodo (text and key poses to movement, offline) | yes, as files; ran on his RX 6700 on 30 Nov (14 s a clip); v1.2 of 15 Oct; one body only; never yet fitted to our skeleton | github.com/nv-tlabs/kimodo; commit 6280faea4 |
+| Kimodo (text and key poses to movement, offline) | yes, as files; ran on his RX 6700 on 30 Nov (14 s a clip); v1.2 of 15 Oct; one body only; put onto Frank's MetaHuman body in Blender on 30 Nov (branch wip, production/research/motion-amd/RESULT-STAGE-B-2026-11-30.md), never shown in the browser | github.com/nv-tlabs/kimodo; commit 6280faea4 |
 | MotionBricks (movement made live) | possible, early: two three.js ports, one a robot, one a human who walks, runs and stops; the model is 730 to 760 MB, no foot fixing, its own page names sliding | github.com/repalash/three-motionbricks; github.com/takahirox/three-motionbricks |
 | Epic's own movement packs (Game Animation Sample) and Epic's garments | no, Unreal only | ledger-v2/research/license-allowlist.md lines 3 and 8 |
 | Unreal's light, cloth and speech, worked out in Unreal and saved | yes, as baked results; needs a route each | this note's reading, not tried |
