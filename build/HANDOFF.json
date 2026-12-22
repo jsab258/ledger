@@ -5,12 +5,12 @@
  "slice": 3,
  "run": "hb-20261222-0400-build",
  "model": "Claude Opus 5.6",
- "written": "2026-12-22T04:40+01:00",
+ "written": "2026-12-22T05:09+01:00",
  "status": "paused",
  "what_changed": [
   "The one mend (B-269; build 1feb2c5d21db): a blow of Frank's that a man stopped on his guard left no deed, so nobody in the town could remember a fight in which every blow was stopped, and by route R on seed 1990 the ladder never reached its fifth rung. It now writes the strike, once a fight, as a blow that lands does, and with a thing in his hand the weapon used. A miss still writes nothing.",
   "Judged by the design, not by the oracle: his ladder gives rung 5 as \"Lands a committed blow\" (combat-design.md, the source 1.3.4 names), and a guarded blow lands, \"on the forearms\" (1.3.1 revision 1, CS-02, CS-05). Slice 2's reason, that a blow thrown is rung 5 whether it meets him or not, is not the design's and was not taken.",
-  "What moved the run: slice 1, commit 7570bbea1. In attempt 2 the ladder's shove read the prototype's old map, which has a wall on the ring's open ground: the man stayed at 1.25 m, was read as cornered and stood to fight, and the jab that followed landed. By the real walls he goes back 1.2 m, to 2.45 m, past the 2.0 m Frank closes from (1.3.3): after the reload the first jab falls short, the next press falls in his recovery, and the third blow is stopped.",
+  "What moved the run: slice 1, commit 7570bbea1. In attempt 2 the ladder's shove read the prototype's old map, which is solid where the ring's open ground lies (both maps asked): the man stayed at 1.25 m, was read as cornered and stood to fight, and the jab that followed landed. By the real walls he goes back 1.2 m, to 2.45 m, past the 2.0 m Frank closes from (1.3.3): after the reload the first jab falls short, the next press falls in his recovery, and the third blow is stopped.",
   "What reads the deed: witnesses, the report to the police and the street's talk now have a guarded blow as any strike. F.struck, read when a fight settles a debt and when the yard lad is beaten, is true after one too. The fear and lost regard each blow adds to the man himself still come only from one that gets past his guard.",
   "Nothing else in the game was changed in this slice."
  ],
@@ -21,7 +21,12 @@
   "src/fight.js",
   "test/builder/b4_strike_deed.mjs"
  ],
- "failing_oracles": [],
+ "failing_oracles": [
+  {
+   "oracle": "test/builder/b4_fight_reload.mjs, a builder's test and not an oracle, both seeds",
+   "last_error": "1 of 22 failed: \"a save made in the middle of a fight, continued on a fresh page: the fight is on, with the loaded man\" :: [true,true,1,false,[]] (loaded, on, one foe, the man's own fight missing, no strangers)"
+  }
+ ],
  "open_items": {
   "not_designed": [
    "What a man does after he gets up from a takedown from behind, or from the ground once the fight is over, in the ring: he stands where he is.",
@@ -467,8 +472,8 @@
   "B-269"
  ],
  "flagged_oracles": [],
- "minutes": 40,
- "next_action": "Finish the regression (B1, B3 and A6 on both seeds) on 1feb2c5d21db, then return ready to verify.",
+ "minutes": 69,
+ "next_action": "Mend the reload test's one failing case (the man is on the ground at its mid-fight save, so it must not ask for his own fight) and run it on both seeds on build 1feb2c5d21db; then what the clock did not reach: B3, A6 O2, the held page, the whole body and pad pages.",
  "faults": [],
  "working_note": {
   "built": [
@@ -477,8 +482,13 @@
    "Everything else is slice 2's build 841a479bb2e4, unchanged"
   ],
   "next": [
-   "The regression is running on 1feb2c5d21db as this is written: B1, B3 and A6, one chain a seed. This hand-off stands only if the session stops before it is written again",
-   "Not run in this attempt as yet: B1, B3, A6; b4_fight_reload.mjs to its end; b4_held_page.mjs; the whole of b4_body_page.mjs on both seeds; b4_pad_page.mjs on 20261207"
+   "FIRST, the one failure, not mended: b4_fight_reload.mjs, both seeds, 1 of 22: a save made in the middle of the fight, continued on a fresh page. The fight is on with the loaded man in it, but the man holds no fight of his own (manFight false). The next case, that it goes on and a blow lands on him, passes",
+   "Its cause, seen on seed 1990 by playing the same presses and reading the man at that save: he is on the ground (the foe down, P.down true, up again at 8.07 s), and a man put down holds no fight of his own (manDown). So the case, written in attempt 2 when he still stood there, asks what is no longer so; the game loads him as he was",
+   "The mend for it, not made or run: in the last block of b4_fight_reload.mjs ask that the man stands or lies as he did at midFight (keep read(g) beside it), in place of manFight; then the whole test on both seeds, about 10 minutes side by side. Seed 20261207 fails the same case and was not read",
+   "Not run on this build: B3 (a seed takes about half an hour; two runs begun at 04:49 were stopped by the builder at 04:51 with no verdict), A6 O2 (ten minutes of play, twice a seed), b4_held_page.mjs",
+   "Nor on it: the whole of b4_body_page.mjs on either seed and b4_pad_page.mjs on either. Their scenes last held on seed 1990 on slice 2's builds (its hand-off, 3db49fd8a), whose game differs from this one by the one mend alone",
+   "Route pick gives R on seed 1990 and P on 20261207. O5, the only oracle whose climb a route R reload reaches, passes by both routes on both seeds; the other five were run by keys alone",
+   "For a verifier: how the save goes to version 6 (B-256); who moves old lines out of build/DECISIONS.md (63 bytes left, so no audit line fits); whether the ladder driver may be frozen as it is, since it steers by words the game never shows (open items, cannots)"
   ],
   "files": [
    "src/fight.js blowDeeds: the two rungs a blow writes, each once a fight (F.struck, F.usedW)",
@@ -517,6 +527,22 @@
     "result": "O1 to O6 pass: the same twice, 26 blows land; 45 of 45 tied; 13 of his blows, those timed read 0.517 to 0.75 s ahead, 5 blocked, slip 0.317 s; the same takedown figures; five rungs; no layer unheard"
    },
    {
+    "test": "node test/oracles/B4/run.mjs DIST --route P --only O5, both seeds (1feb2c5d21db)",
+    "result": "passes on both: five rungs in order by the pad"
+   },
+   {
+    "test": "node test/oracles/B1/run.mjs DIST --seed 1990 beside --seed 20261207 (1feb2c5d21db)",
+    "result": "O1 to O6 pass on both seeds, about 12.5 minutes: every drill whole by keys and by pad, Reset the same start, the footsteps named"
+   },
+   {
+    "test": "node test/oracles/A6/run.mjs DIST --seed SEED --only O1,O3,O4,O5, both seeds (1feb2c5d21db)",
+    "result": "all four pass on both seeds: old saves convert, the first save says so once, Esc and Resume, the save at version 5. O2 was not run"
+   },
+   {
+    "test": "node test/builder/b4_fight_reload.mjs DIST SEED, both seeds together (1feb2c5d21db)",
+    "result": "FAILS on both seeds, 1 of 22: the mid-fight save on a fresh page has the fight on with the loaded man in it, but the man holds no fight of his own. The other 21 hold, among them every twin and the blows after that load"
+   },
+   {
     "test": "node test/builder/b4_body_rule.mjs; b4_save_fight.mjs; a1_save_migration.mjs (1feb2c5d21db)",
     "result": "all 107 rows, 18 of 18 and 23 of 23 hold"
    },
@@ -527,6 +553,10 @@
    {
     "test": "The ladder driver under route R on attempt 2's build, made again from 0b779968b (a1c09327db15, seed 1990; a scratch trace)",
     "result": "the shove moves the man nowhere (1.25 m before and after) and he stands at once; on this build he goes back to 2.45 m: the change that moved the run"
+   },
+   {
+    "test": "A scratch probe: the reload test's first presses again, seed 1990, the man read at the mid-fight save and after a load on the same page (1feb2c5d21db)",
+    "result": "on the ground both times: the foe down, P.down true, fight null, to get up at 8.07 s; the fight on at 5.37 s"
    }
   ]
  }
