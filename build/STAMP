@@ -1,9 +1,8 @@
 {
- "run": "hb-20261222-0144-build",
+ "run": "hb-20261222-0251-build",
  "role": "build",
  "step": "B4",
- "claimed": "2026-12-22T00:44:00+00:00",
- "refreshed": "2026-12-22T01:51:44+00:00",
- "state": "stopped",
- "stage": "4 builder running"
+ "claimed": "2026-12-22T01:51:57+00:00",
+ "refreshed": "2026-12-22T01:51:57+00:00",
+ "state": "claimed"
 }
