@@ -21,8 +21,15 @@ His play and notes; the driving run's last NOTES.md, TARGETS.md, player report a
 - A Chrome tab ends at about 4 GB (a third party's figure); the driving build's use is to be measured.
 - X, Opus 5.6 and Epic's jam: OPUS-5-6-FIELD-2026-12-22.md. Nobody read there has depth and looks together. HARROW is the best picture (dark, metal, a helmet); the online-world maker says the writing is the weak part.
 - Movement in the driving build (read 22 Dec 13:45: game/src/loco.js, player 11's report): about thirty Mixamo clips and some scripted ones, chosen by rules (stand, start, walk, stop, turn), joined by fading the difference out, feet held to the ground. The legs and the sprint hold ("real push and foot contact"); the rest does not: one straight arm flies out as he sets off, the back is a board, hands hang away from the body, the head never moves, standing he is almost frozen, he gets into the car "like a plank", the box passes through his knees. So the lack is above the legs, in the hours of source material, and wherever he touches a thing.
-- What the driving run really built (read 22 Dec 14:40: DESIGN.md, ARCH.md, NOTES.md at 14:00, jobs.js, all source sizes). By size of its own code: town 34%, car, crashes and sound 20%, Frank 19%, passers-by 18%, delivery jobs and the mechanic 5%, screen and controls the rest. (Size, not hours spent.)
-  - Carries over by its nature: car.js, collide.js, camera.js, traffic.js and layout.js know no three.js; Frank, the people and their reactions; the town.
-  - Its own inventions, to be dropped or rewritten at the join: the delivery jobs over the radio, about 220 spoken lines, a till and prices, Alf the mechanic (not in our canon). LEDGER has its own money, radio, phone, people and story.
-  - Against his rulings: an arrow, a white mark on the ground and a small map in the corner (RULINGS 23 Nov: no waypoints or markers; D37: no minimap).
-  - Fits our plan: the cab's boot carries one box (1.6.9, his decision 6) and fares bring parcels (part 3), so carrying, loading and handing over are needed anyway.
+- A first glance at the driving run (22 Dec 14:40, unfinished build; design notes, ARCH.md, jobs.js and file sizes only, nothing run or tested). By size of its own code: town 34%, car, crashes and sound 20%, Frank 19%, passers-by 18%, delivery jobs and the mechanic 5%, screen and controls the rest. Not a verdict: nothing here says what is kept or dropped. Things to look into: its notes say car, collide, camera, traffic and layout know no three.js; it has its own jobs, about 220 lines, prices and a mechanic, Alf, who is not in our canon; it shows an arrow, a mark on the ground and a corner map, which RULINGS forbid (23 Nov, D37); our plan has one box in the cab's boot (1.6.9).
+
+## The full investigation of the driving build (his word 22 Dec 14:36: it must be "fully investigate[d]/analyze[d]", after it is finished)
+Starts only when the run has ended and he has played. No part is called kept, changed or dropped before 1 to 6 are done.
+1. Played: his notes first, then all twelve or more player reports: which faults were cured, which come back, and where the run's own table says "Met" while players say no.
+2. Part by part (town, light, car, crashes, camera, Frank, passers-by, sound, controls, menus): how good beside film of the real thing and by his eye; how it is made; what it cost.
+3. Can it grow: add a second street, another car, a new person, a room to walk into; how long each takes and what breaks. Tried, not guessed.
+4. Room for the whole game: memory, loading, frame time by part, and what is left for the town's memory, talk, voices, story and UI all at once.
+5. The join: one real piece of LEDGER put into a copy (a person who remembers and talks, plus saving), to see how the two fit.
+6. How it was made: where the sixteen hours and more went, what helpers did, which way of working gave the jumps, what could be repeated for the next part.
+7. Then the verdict for each part with its evidence, checked by a fresh session that has not seen the advisor's view.
+Points 3 to 5 need a session on his PC working in a copy; its prompt is written after his play.
