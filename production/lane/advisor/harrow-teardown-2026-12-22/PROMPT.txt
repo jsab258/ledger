@@ -1,0 +1,17 @@
+/goal Take the browser game HARROW apart and find out what LEDGER can learn from it. The goal is met only when five hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit). Nobody will answer questions; you decide.
+
+First save this text word for word as BRIEF.md in your working folder and read it again after every summary; keep NOTES.md current so you can resume.
+
+HARROW (https://opengame.io/g/z7fcke5zr5) is third-person horror in the browser, made by Opus 5.6 from one prompt in five and a half hours. Its maker says: a renderer of its own in WebGPU, with three.js 0.187 only for camera, scene and maths; bounced light, soft shadows, reflections, fog that carries light, a sharp picture built up over several frames, motion blur; a hero of 318,000 triangles and 63 bones; movement worked out live with planted feet; every model and sound made in code; nine helpers in parallel; one page of 119 MB. Check each claim.
+
+PLAY it first, by script with pad or keys, at 1920 x 1080 on High and on Ultra, as far as you get in 40 minutes, and film it. Where does it look best? Where does it give itself away? How does he start, stop, turn, aim, get hit? How many frames a second on this PC's Radeon RX 6700?
+
+READ the code your Chrome loads. How is one picture made, step by step, and what does each step cost in milliseconds? How does the light bounce? How are the surfaces made? How does the body move? How do the parts of nine helpers fit together, and how does the game check itself?
+
+TRY what matters to us. HARROW is dark rooms of metal and a man in a helmet, the kindest case there is. LEDGER is a British street in October daylight, with brick, wet road, cloth and faces. Copy our driving game (C:\Users\Jafar\driving\game, NOTES.md in the folder above it first; change nothing in the original) and try in the copy the three things that would give us most. Same camera before and after, in daylight and at dusk, with the cost of each. A thing that only works in the dark is a finding too. Say plainly whether we can add them to the renderer we have or would need a new one, and what a new one would cost us.
+
+Learn the method and write it yourself: nothing of HARROW's code, models, pictures or sounds goes into ours or leaves your folder.
+
+Open nothing else on this PC. Another session may be working beside you: measure frame rates several times and keep the best. I allow, in your working folder: opening that page and reading what it loads; installing and running npm and pip packages, and ffmpeg; starting and closing your own Chrome. Nothing paid, no new accounts, no system installs.
+
+At the end: REPORT.md, one page in plain words: what it does better than ours, what ours does better, what we should take and what not, each with a before and after picture and its cost, and what its way of working teaches us; a one minute film of the two games side by side; NOTES.md with the details a builder needs.
