@@ -7346,7 +7346,8 @@
     "source": "/root/.claude/projects/-home-user-ledger/273f924b-9205-5561-83b6-be14e15bb021.jsonl"
    },
    "session_ms": "not reported",
-   "note": "Review 22. Three findings: A4a, B3f, A2. Not fresh: the second role of its session; C2b left to the next fresh review. The token figures cover both roles of this session. Pictures judged by this reviewer. Model: Claude Opus 5.6."
+   "note": "Review 22. Three findings: A4a, B3f, A2. Not fresh: the second role of its session; C2b left to the next fresh review. The token figures cover both roles of this session. Pictures judged by this reviewer. Model: Claude Opus 5.6.",
+   "tracker": "updated: document u-202612222326 (65 steps, 17 done)"
   }
  ],
  "reviews": [
