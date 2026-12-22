@@ -4,7 +4,7 @@ His words of 12:18: "metahumans in the browser prototype? That huge. Worth buuld
 
 ## What is proven on his PC (C:\Users\Jafar\driving, read 22 Dec 11:41 and 12:18)
 - MetaHumans in three.js 0.187.0: Frank (MH_TomL1) and six of his cast, about 30,000 triangles and 5 to 9 MB each (Frank 19 MB), 83 joints shared by all; sixteen walkers on the street at 60 frames a second at 1920 x 1080 on the RX 6700 (98.0 to 98.7% of frames in time even in crashes). Faces have a jaw, eyes and a blink, no speech shapes yet.
-- 31 MetaHumans have folders in ue\out; the export scripts and logs are there.
+- 33 MetaHumans have folders in ue\out; the export scripts and logs are there.
 - Movement: Mixamo clips from his library fitted to the MetaHuman skeleton, plus some made by script. Stiff movement was in player 7's worst list; player 9 called the box work stiff and slow.
 - Weight: the game's own files are about 570 MB as they lie (town 390, people 67, movement 52, cars 24, Frank 19, sound 15; some may be spare). An artifact page holds 256 MB, 32 MB a file, so it needs squeezing first. NOTES.md does not mention a page.
 
