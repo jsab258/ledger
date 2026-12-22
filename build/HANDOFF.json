@@ -2,20 +2,20 @@
  "kind": "slice",
  "step": "B4",
  "attempt": 3,
- "slice": 1,
- "run": "hb-20261222-0144-build",
+ "slice": 2,
+ "run": "hb-20261222-0251-build",
  "model": "Claude Opus 5.6",
- "written": "2026-12-22T02:50+01:00",
+ "written": "2026-12-22T04:00+01:00",
  "status": "paused",
  "what_changed": [
-  "Attempt 2's work is back whole but for the save's version (B-256): the read-only guard now holds src/save_convert.js, since A6's amended oracle imports it, and it refused the commit. The fight is an optional field of a version 5 save; what the converter did is done on load.",
-  "The body rule (1.3.7, CS-05, CS-31; B-257): one function, src/body.js, hurts every man of the fight, Frank and the men at his side too, by what struck, its force, the zone and his state. P.hurt is its answer and P.body says where. Arm, leg, body, head and neck each do their part and show it; fists never break a limb or pass serious; nothing in it is a death.",
-  "The height at the press (S the body, A his weapon arm, else the head; S with the middle mouse the kick), his own high and low blows, the slide in the wind-up, the counter and the pulled blow.",
-  "A man on the ground is struck by the same rule, a level at a time; a man knocked down gets up after 2 to 5 s and is still in it; the prototype's killing finish is gone from stage 1 (B-262).",
-  "The grab from the front (B-259, B-265): by the collar, then shove, throw down, weapon arm or pin; a knee from it; he slips it or works loose. A fourth ring scene stands at a wall for the shove into it and the pin (B-266).",
-  "Nobody is hit through a wall, read on the map's own walls; a man reels by the side and part he was hit; the slip goes to the side held (it went the wrong way).",
-  "He can be read (B-260): the view comes round so he stands beside Frank, a heavy's wind-up is drawn at all, a low blow drops his shoulders; behind an unaware man in reach the prompt says Take hold of him.",
-  "Pictures on the stepped clock show the fight's figures at the moment they are taken (B-264); before, a pose moved at most 0.05 s a picture."
+  "The head (f1496d2947cb) was proved first: B4 O1 to O6 pass on it on both seeds. Everything below came after, on build 841a479bb2e4.",
+  "Walls (1.3.3; B-267): the yards' brick walls, which stop his feet, let a blow, a hand, a shove and a knock-back through. They stop them all now, and nothing is offered of a man who cannot be seen past one. Played in a new ring scene with a yard wall between the two men.",
+  "A pin opens talk (CS-08): with a man pinned to a wall the use key talks to him, by the same talk as anywhere. The town stands still while they talk, as in every talk, and he is still pinned after it for what was left of the press.",
+  "What a hand lets fall (CS-08, CS-31, law 2) lies on the ground, drawn, for whoever takes it up first: Frank, or the man himself, who stoops for it. A weapon Frank swaps for another lies there too; it used to vanish. Played in a new ring scene, a man with a wheel brace.",
+  "Carrying with a hurt arm (CS-31): with his right arm out of use Frank holds and carries in his left, with both gone nothing is offered to be taken up, and a thing carried in an arm that breaks falls and can be taken up again. Golden rows; not seen in play.",
+  "Frank's wind (1.3.1, 1.3.2; B-268) ran on the prototype's numbers and now runs on the parts': jab 0.12, heavy 0.20, back 0.12 a second and twice that with his hands up, empty under 0.18. A guard raised in the last 0.15 s costs nothing, a blocked heavy jolts him back a little, and the slower-fights assist, which did nothing, makes wind-ups a quarter longer.",
+  "The pad, played for the first time: Square and R2 struck only once a fight was on, so the pad could not throw the first blow; both strike on foot now, never at a car door, where R2 is pressed early to drive, and R2 no longer runs (the verb book gives running to L3). A strike held in a lab was always a jab, on the mouse too, since a lab's clock stands; it is a heavy again.",
+  "A man held or choked from behind has his hands up at the arm round him; he stood with them hanging. Nothing is noted in the Ledger of what is done in a lab: the note lay across the ring's banner."
  ],
  "files_touched": [
   "build/DECISIONS.md",
@@ -23,40 +23,24 @@
   "build/PROGRESS.md",
   "data/fight.json",
   "data/labs.json",
-  "data/schemas.json",
-  "data/ui-text.json",
-  "src/audio.js",
   "src/body.js",
+  "src/boot.js",
   "src/controls.js",
   "src/fight.js",
-  "src/fight_save.js",
-  "src/game/crew.js",
-  "src/game/spine.js",
-  "src/labs.js",
-  "src/ledger.js",
+  "src/hook.js",
+  "src/jobs.js",
   "src/main.js",
   "src/player.js",
+  "src/render/actors.js",
   "src/render/rig.js",
   "src/render/sync.js",
-  "src/saving.js",
-  "src/scenes.js",
-  "src/ui.js",
-  "test/builder/a1_save_migration.mjs",
-  "test/builder/a6_saves_check.mjs",
+  "src/rules.js",
   "test/builder/b4_body_page.mjs",
   "test/builder/b4_body_rule.mjs",
   "test/builder/b4_fight_reload.mjs",
-  "test/builder/b4_held_page.mjs",
-  "test/builder/b4_o1_probe.mjs",
-  "test/builder/b4_o6_probe.mjs",
-  "test/builder/b4_ring_look.mjs",
-  "test/builder/b4_save_fight.mjs",
-  "test/cases/B4/save-v5-midfight.json",
-  "test/drivers/lab-fight/behind.mjs",
-  "test/drivers/lab-fight/ladder.mjs",
-  "test/drivers/lab-fight/lib.mjs",
-  "test/drivers/lab-fight/one.mjs",
-  "test/drivers/lab-fight/wall.mjs"
+  "test/builder/b4_pad_page.mjs",
+  "test/drivers/lab-fight/armed.mjs",
+  "test/drivers/lab-fight/between.mjs"
  ],
  "failing_oracles": [],
  "open_items": {
@@ -64,7 +48,9 @@
    "What a man does after he gets up from a takedown from behind, or from the ground once the fight is over, in the ring: he stands where he is.",
    "What a player can do for a man lying out: help him up, move him (CS-02's help up, drag and carry).",
    "Striking with a jab from a hold: only the heavy is written (a knee, an elbow, the head); a jab does nothing.",
-   "Whether Frank may front up to a man's back from further than a metre: F does, and the prompt says so."
+   "Whether Frank may front up to a man's back from further than a metre: F does, and the prompt says so.",
+   "What a man says when he is talked to pinned to a wall: his lines and Frank's are the street's own (\"Hello. Is now a good time?\").",
+   "How Frank takes up a thing at his feet while the man still stands before him: F takes the man first (CS-08), so he must be thrown down or shoved well off."
   ],
   "cannots": [
    {
@@ -72,20 +58,36 @@
     "workaround_tried": "The guard was not passed round. The fight is an optional field at version 5, as B-129, B-191 and B-209; src/fight_save.js letGoOldFight does the converter's work on load, tested over every pinned save. A verifier can commit the bump, or read the version in A6 without the import."
    },
    {
-    "what": "build/DECISIONS.md is nearly at the 500 KB file cap: about 1,800 bytes are left for every later step's lines.",
-    "workaround_tried": "This slice's lines were cut to half their length after the commit guard refused them. The file is append-only for the builder, so only its owner can move old lines out."
+    "what": "build/DECISIONS.md is at the 500 KB file cap: about 430 bytes are left, no room for one more line.",
+    "workaround_tried": "This slice wrote two short lines and no more. The file is append-only for the builder, so only its owner can move old lines out."
    },
    {
-    "what": "A pin opens live talk (CS-08): not built. The pin holds him, 2 s a press, and no talk opens.",
-    "workaround_tried": "None: a talk opened in the middle of a fight needs the talk box to run with the fight's clock, which no step has built."
+    "what": "A leg out of use (CS-31 \"Leg: cannot run, crawls\"): he goes down, cannot run, limps and gives in where he is; he does not crawl.",
+    "workaround_tried": "No crawl is among the clips (Crouch_Idle_Loop stands in); left as it is, as the slice's brief allows."
    },
    {
-    "what": "A leg out of use: he goes down, cannot run, limps and gives in where he is; he does not crawl. An arm out of use throws no heavy blow, drops what it held and hangs across him; Frank can still carry a bag with it.",
-    "workaround_tried": "No crawl is among the clips (Crouch_Idle_Loop stands in). The carrying is read in src/scenes.js and src/player.js, not touched in this slice."
+    "what": "CS-08's lines that need a second man: \"A man can grab Frank from behind while another hits him; Frank breaks free by pressing grab\" and \"A choke in a fight works only from behind on a man busy with someone else, and takes half as long again\". Not built.",
+    "workaround_tried": "The ring has one man by design (CS-01); B5's two on one is the first place two men stand against Frank."
    },
    {
-    "what": "A thing knocked out of a hand lies in the street and can be picked up, but it is not drawn there, and no man of this build carries a weapon, so the arm's effects and the blades are covered by the golden test and not seen in play.",
-    "workaround_tried": "The rule and the drop are built for every man; the ring has no weapon in it by design (CS-01, one unarmed man)."
+    "what": "CS-08 \"a man on the ground can grab an ankle\": not built.",
+    "workaround_tried": "None: no clip serves it, and it was found in this slice's reading of the part, after the four gaps the brief names."
+   },
+   {
+    "what": "1.3.2 \"the rest circle, block the way out, pick something up or try to grab him from behind\" and 1.3.3's doorway rule: not built, but that a man with nothing in his hand stoops for a thing at his feet.",
+    "workaround_tried": "They need several men: 1.3.8, CS-11 and CS-29 are homed in B5."
+   },
+   {
+    "what": "1.3.4 \"before or during a fight Frank can threaten, demand, offer, bluff, name himself, call his men or yield\": only the ladder's own rungs and the talk with a pinned man.",
+    "workaround_tried": "The talk rules are CS-10, homed in C25 by COVERAGE-1.csv."
+   },
+   {
+    "what": "The rest of the wind (CS-04: he gasps 1.5 s at a time when emptied, and hurt lowers how much breath he can hold) is not built.",
+    "workaround_tried": "CS-04 is homed in B5; the figures 1.3.1 and 1.3.2 give are built here."
+   },
+   {
+    "what": "5.2.8 \"A person hit by Frank's car falls by speed\": not built in this step; its reel, falls and walls are.",
+    "workaround_tried": "None: no B4 scene has a car and a person on one ground."
    },
    {
     "what": "The cue on a man past the line is seen (he stops covering his head and goes still) but not heard: CS-05's change in Frank's breath has no row in data/sounds.json group fight.",
@@ -97,6 +99,46 @@
    }
   ],
   "number_sources": [
+   {
+    "row": "data/fight.json fight.wind_emptied_below 0.18",
+    "source": "1.3.2 \"wind under 0.18, hands drop, he gasps\"; CS-04"
+   },
+   {
+    "row": "data/fight.json fight.wind_back_guarding_times 2.0",
+    "source": "1.3.2 \"wind comes back at 0.12 a second, twice that with hands up\"; CS-04"
+   },
+   {
+    "row": "data/fight.json fight.wind_lost_blocked_per_force 0.05",
+    "source": "blueprint/combat/SIM/combat_sim.py land() (a guarded blow takes 0.05 of wind a unit of its force); 1.3.2 \"though wind still drains\""
+   },
+   {
+    "row": "data/fight.json fight.guard_free_within_s 0.15",
+    "source": "1.3.2 \"A guard raised in the last 0.15 s costs no wind\"; CS-02"
+   },
+   {
+    "row": "data/fight.json fight.blocked_heavy_moves_m 0.15, fight.blocked_heavy_shows_s 0.3",
+    "source": "builder's first values (B-268): 1.3.2 \"a blocked heavy blow stagger Frank a little\""
+   },
+   {
+    "row": "data/fight.json fight.slower_fights_wind_up_times 1.25",
+    "source": "1.3.2 \"The slower-fights assist makes wind-ups 25% longer\""
+   },
+   {
+    "row": "data/fight.json fight.pick_up_within_m 1.5",
+    "source": "CS-02 \"pick up (anything graspable within 1.5 m, CS-08)\"; it was the prototype's 1.1"
+   },
+   {
+    "row": "data/labs.json LAB-FIGHT-BETWEEN start x 139.0 y 13.0, man ahead_m 1.0",
+    "source": "builder's first value (B-267): the brick wall between Mickey's yard and Laverack's (data/map.json, y 13.5)"
+   },
+   {
+    "row": "data/labs.json LAB-FIGHT-ARMED man ahead_m 1.25, weapon wheel brace",
+    "source": "builder's first value (B-267): as one on one; CS-08's disarm needs a thing in his hand"
+   },
+   {
+    "row": "src/rules.js ladder stamina rows (seven), grabReachMetres and pad.runsAboveTrigger",
+    "source": "removed: the prototype's, with no reader left (B-267, B-268)"
+   },
    {
     "row": "data/fight.json fight.force_throw 1.0",
     "source": "builder's first value (B-257): CS-08's throw down onto open ground, a jab's force to the body; CS-05 names a force only for a hard surface"
@@ -407,120 +449,129 @@
    }
   ],
   "proxies": [
-   "test/builder/b4_body_page.mjs turns the picture off between shots (LEDGER_NORENDER), so it runs in a quarter of the time; what it reads is the game's own state.",
+   "test/builder/b4_body_page.mjs and b4_pad_page.mjs turn the picture off between shots (LEDGER_NORENDER), so they run in a quarter of the time; what they read is the game's own state.",
    "Two men at once were not played: a blow from the side and one gone still left alone while another stands are built and only read; B5's scenes have the second man.",
-   "A blow stopped by a wall between the two men is not played: the wall scene has both men on one side of it. The rule is read in the code (src/fight.js wallBetween).",
-   "The pad's height, kick and grab directions (src/player.js heldWay, src/main.js padStep) are read, not played."
+   "Carrying in the left hand, and a carried thing let fall, are proved by golden rows (src/body.js handFor) and read in the code, not seen: nothing is carried in the ring. The blades are golden rows alone.",
+   "The slower-fights assist was read in the code, not played."
   ],
   "player_moments": [
    "Beaten in the ring, Frank lies out for up to a minute with nothing to do but Reset.",
    "In the calm one on one the two prompts lie across both men's hands until the first blow; the wind-up itself is clear of them.",
    "The view stands 43 degrees round from the way W walks him: W still walks at the man, which is up and to the left in the picture.",
-   "Heavy after heavy empties his breath by the third, and a press then does nothing but tick; nothing on screen says why but his stoop.",
-   "One click can still be two rungs (attempt 2's note): the press steps a front-up on and its release strikes if that step brought blows."
+   "One click can still be two rungs (attempt 2's note): the press steps a front-up on and its release strikes if that step brought blows.",
+   "The prompts lie across the wheel brace in his hand in the calm start of its scene; it is plain on the ground."
   ]
  },
  "owed_art": [
   {
-   "what": "Fight clips: a kick, a crawl, getting up from the back, a two-man collar grab with the throw and the shove from it, a guard that covers the head",
+   "what": "Fight clips: a kick, a crawl, getting up from the back, a two-man collar grab with the throw and the shove from it, a choke from behind, a stoop for a thing on the ground, a guard that covers the head",
    "why": "5.2.2, CS-26: people.txt holds a jab, a cross, two hits, a fall and a push; the rest are turns laid over them in src/render/rig.js fightBody"
   },
   {
-   "what": "A weapon lying in the street, one a kind",
-   "why": "CS-08: a dropped weapon is a real object on the ground; it is there to pick up and not drawn"
+   "what": "A model for each thing a hand holds (wheel brace, brick, chair, dustbin lid, cosh, cargo hook, knife, holdall, suitcase)",
+   "why": "CS-08: a dropped weapon is a real object on the ground; in the hand and on the ground each is a plain box of its size and colour"
   }
  ],
  "decision_lines": [
-  "B-256",
-  "B-257",
-  "B-258",
-  "B-259",
-  "B-260",
-  "B-261",
-  "B-262",
-  "B-263",
-  "B-264",
-  "B-265",
-  "B-266"
+  "B-267",
+  "B-268"
  ],
  "flagged_oracles": [],
  "working_note": {
   "built": [
-   "Attempt 2's work back, the save kept at version 5 with the fight an optional field (B-256): the read-only guard holds src/save_convert.js since A6's oracle imports it",
-   "Items 1 to 3 of the recovery brief: the one body rule (src/body.js), the zone of every blow, what each part does and shows; golden test of 101 rows, 11 deliberate breaks all caught",
-   "Item 4: a man on the ground is struck by the same rule; no finishing choice, nothing in the fight kills",
-   "Item 5: the grab from the front: shove, throw down, weapon arm, pin, a knee; he slips it or works loose",
-   "Items 6 and 7: no blow or grab through a wall, the map's own walls; a man reels by the part and side he was hit",
-   "Item 8: the view comes round so he is read beside Frank; his heavy and low wind-ups are drawn; the prompt behind him names the hold",
-   "Beyond the list, from 1.3.1 to 1.3.3: the slide in the wind-up, the counter, the pulled blow, the camera's close-in, his guard a choice that shows",
-   "The head builds f1496d2947cb. The oracles ran on 7bbafc6d0089, an earlier commit of this slice (07c585780): the knee, the reach, the close-in, the names, the wall scene and the prompts on the ground came after"
+   "Slice 1's head (f1496d2947cb) proved first: B4 O1 to O6 on both seeds. No change was needed for it",
+   "The yards' brick walls stop blows, hands, shoves and knock-backs, and hide the man behind them (1.3.3): found by playing it; the rule had read the buildings alone",
+   "A pinned man is talked to with the use key (CS-08); the town waits, as in every talk, and he is pinned yet after it",
+   "What a hand lets fall lies drawn on the ground for whoever takes it first; the man stoops for it (CS-08, law 2)",
+   "The hand he can hold or carry in: right, left while that arm is gone, neither with both gone (CS-31); golden rows",
+   "Frank's wind by 1.3.1 and 1.3.2: costs, twice as quick with hands up, the late guard free, the blocked heavy's jolt, the slower-fights assist",
+   "The pad played: Square and R2 strike on foot; a strike held in a lab is a heavy again on both devices; no blow at a car's door",
+   "Two ring scenes at the end of the list, A wall between and With a wheel brace; the first four and their order untouched",
+   "A man held or choked from behind has his hands up at the arm; nothing done in a lab is noted in the Ledger",
+   "The head builds 841a479bb2e4; every run below names the build it ran on"
   ],
   "next": [
-   "Build the head; it should read f1496d2947cb. Then run B4 O1 to O6 on both seeds on it, and route R's O5 on both: none has run on the head",
-   "Run the regression the recovery brief names, none of it run in this slice: A6, B1 and B3 on both seeds",
-   "Run test/builder/b4_fight_reload.mjs and b4_held_page.mjs on the head, both seeds: not run since the fight's state grew (F.hold front, F.dropped, P.body)",
-   "Run the whole of test/builder/b4_body_page.mjs on the head on both seeds; so far seed 1990 only, its scenes on several builds of this slice",
-   "Look at the ring again, the hold and the choke from behind first: neither was looked at in this slice",
-   "Play the pad: the stick's heights, the kick on RT with the stick back, Y and a direction in a hold",
-   "Decide with a verifier how the save goes to version 6 (B-256), and who moves old lines out of build/DECISIONS.md (about 1,400 bytes left under its cap)",
-   "Then, if there is time: a pin that opens talk, the carrying with a hurt arm, the thing dropped in the street drawn",
-   "A full run of one seed now takes over 20 minutes beside another and beside small probes (19 in attempt 2): start the oracles first, and keep other browsers off"
+   "Build the head; it should read 841a479bb2e4. Change no game file unless a run fails: B4 O1 to O6 on both seeds take 25 minutes side by side",
+   "First the runs this slice did not reach on it: route R's O5 on both seeds; b4_fight_reload.mjs on both seeds (with its new twin, a thing on the ground, never yet run); b4_held_page.mjs on both",
+   "Then the regression, none of it run in this attempt: B1 and B3 on both seeds side by side, then A6. B1 took 16 minutes for both seeds before",
+   "Then the whole of b4_body_page.mjs on both seeds, and b4_pad_page.mjs on 20261207: so far seed 1990 only, scene by scene, on several builds of this slice",
+   "Return ready to verify when those hold; if one fails, mend it and run B4 again on the new build",
+   "If time is left, and only then: the ankle grab of a man on the ground (CS-08), which no slice has built",
+   "For a verifier: how the save goes to version 6 (B-256), and who moves old lines out of build/DECISIONS.md (430 bytes left)",
+   "Never more than two oracle processes at once, no other browser beside them"
   ],
   "files": [
-   "src/body.js: the body rule, pure; strike, cut, shows, armOut, legOut, goneStill, knownBy",
-   "src/fight.js: harm (the one way anybody is hurt), frankStrikes, takesBlow, manDown, hitOnGround, takeHold, collar, fromHold, wallBetween, sideStruck, closesIn, facedMan",
-   "src/render/rig.js fightBody: wind-up, line, reel, sway, hold, limbs out, the ground; paintMark: the face",
-   "src/player.js: heldWay (the height, a direction in a hold), stepCamera's VIEW, walking away with S held",
-   "src/main.js: B-264's stepping of the figures; the ring's start clears P.body",
-   "src/fight_save.js letGoOldFight, src/saving.js: the fight as an optional field (B-256)",
-   "data/fight.json: group body and group fight, every row with its src",
-   "test/builder/b4_body_rule.mjs: 101 golden rows (node FILE; a second)",
-   "test/builder/b4_body_page.mjs DIST SEED [OUTDIR] [--only NAMES]: the rule as played in the ring, with pictures"
+   "src/fight.js: solidAt (walls), pinnedMan, layDown, takeUp, dropCarried, armGone, the stoop in step(), breathes, jolted",
+   "src/body.js handFor: the hand he can hold or carry in",
+   "src/player.js buildPrompts, talkTo: the pinned man's prompt and talk; the pick-up of a dropped or carried thing",
+   "src/main.js padStep: strikes() on foot and in a fight; r2Hit; believed() silent in a lab; startFightScene puts the weapon in his hand",
+   "src/render/sync.js dropped, inHand; src/render/rig.js lyingThing, holdPropR (either hand), the choked pose",
+   "data/labs.json fight_ring scenes 5 and 6; test/drivers/lab-fight/between.mjs, armed.mjs",
+   "data/fight.json: the wind rows and the pick-up reach at its end",
+   "test/builder/b4_body_page.mjs DIST SEED [OUTDIR] [--only NAMES]: six new scenes (the pin's talk, the wall between, his weapon arm, first to it, the wind, a blocked blow)",
+   "test/builder/b4_pad_page.mjs DIST SEED [OUTDIR] [--only NAMES]: the fight's controls by the pad alone, with the hold and choke pictures",
+   "test/builder/b4_fight_reload.mjs: one new twin, a thing on the ground; test/builder/b4_body_rule.mjs: 107 golden rows"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 (7bbafc6d0089; beside the next run and the builder's probes)",
-    "result": "O1 to O4 pass: the same twice, 16 blows land; 45 of 45 presses tied; jab 0.233 s, heavy 0.7 s; 19 of his blows, 5 blocked, slip 0.317 s; fist behind floors in 0.7 s; choke out at 7.533 s for 20.017 s. O5, O6: stopped at the slice's end, no verdict"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 (the head, f1496d2947cb; beside the next run)",
+    "result": "O1 to O6 pass: the same twice, 16 blows land; 45 of 45 presses tied; jab 0.233 s, heavy 0.7 s; 19 of his blows, 5 blocked, slip 0.317 s; fist floors in 0.7 s; choke out at 7.533 s for 20.017 s; five rungs in order; no layer unheard"
    },
    {
-    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 (7bbafc6d0089; beside the run above)",
-    "result": "O1 to O3 pass: the same twice, 17 blows land; 45 of 45 presses tied; 17 of his blows read 0.517 to 0.75 s ahead, 5 blocked, slip 0.317 s. O4 to O6: stopped at the slice's end, no verdict"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 (the head, f1496d2947cb; beside the run above)",
+    "result": "O1 to O6 pass: the same twice, 17 blows land; 45 of 45 tied; 17 of his blows read 0.517 to 0.75 s ahead, 5 blocked; the same takedown figures; five rungs in order; no layer unheard"
    },
    {
-    "test": "node test/builder/b4_body_rule.mjs (f1496d2947cb)",
-    "result": "all 101 rows hold; with 11 deliberate breaks of src/body.js, one at a time in a scratch copy, it fails on every one"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 1990 (the last build, 841a479bb2e4; beside the next run)",
+    "result": "O1 to O3 pass: the same twice, 29 blows land; 10 of his blows read 0.517 to 0.75 s ahead, 6 blocked, slip 0.317 s. O4 to O6 still running as this was written"
    },
    {
-    "test": "node test/builder/b4_body_page.mjs DIST 1990, the wall and the pin (b4ca9404e1b7)",
-    "result": "5 of 5 hold: shoved into the wall and hurt by it, not through it; pinned about 2 s"
+    "test": "node test/oracles/B4/run.mjs DIST --seed 20261207 (the last build, 841a479bb2e4; beside the run above)",
+    "result": "O1 to O3 pass: the same twice, 26 blows land; 13 of his blows read 0.517 to 0.75 s ahead, 5 blocked, slip 0.317 s. O4 to O6 still running as this was written"
    },
    {
-    "test": "node test/builder/b4_body_page.mjs DIST 1990, the knee and the collar (9f2a86f40cc7)",
-    "result": "6 of 6 hold; on 207c4dc3df5f F found nobody in blows, mended by the reach"
+    "test": "The same two runs on b07471a3c3dc",
+    "result": "stopped after three minutes, no verdict: R2 on foot, new in it, would have thrown a blow at a car's door; mended in 841a479bb2e4"
    },
    {
-    "test": "node test/builder/b4_body_page.mjs DIST 1990, his blows (f1496d2947cb)",
-    "result": "5 of 5 hold: high and low, Frank hurt on head and body, put down, nothing offered to him while he lies there"
+    "test": "node test/builder/b4_body_page.mjs DIST 1990, six new scenes (0736ecdb1b90)",
+    "result": "30 of 31 hold: the wall between, his weapon arm, first to it, the wind, a blocked blow, the pin's talk; the one that failed, its prompt not drawn, is mended"
    },
    {
-    "test": "node test/builder/b4_body_page.mjs DIST 1990, the other scenes (7bbafc6d0089 and before)",
-    "result": "the last run of each holds: the five heights, down and up, the broken knee, working loose, the shove, the slip both ways"
+    "test": "node test/builder/b4_body_page.mjs DIST 1990, the pin's talk, by the collar, his weapon arm, to the knee (6fe824f5572e)",
+    "result": "all 18 cases hold"
    },
    {
-    "test": "node test/builder/b4_save_fight.mjs; a1_save_migration.mjs (b4ca9404e1b7)",
-    "result": "18 of 18 and 23 of 23; the save's files are the same on the head"
+    "test": "node test/builder/b4_body_page.mjs DIST 1990, a wall between (841a479bb2e4)",
+    "result": "all 8 cases hold; nothing is offered of the man behind the wall"
    },
    {
-    "test": "harness/numbers.mjs; determinism_lint.mjs; dead_rules.mjs; data_validator.py; cover_check.py (f1496d2947cb; the last two on b4ca9404e1b7)",
-    "result": "0 over the record in 118 files; 0 in 122; 0 dead rules; 0 failures in 293 files; 0 failures"
+    "test": "node test/builder/b4_pad_page.mjs DIST 1990, whole (0736ecdb1b90, then 6fe824f5572e)",
+    "result": "24 of 32, then 29 of 32 hold: the pad struck only in a fight, a held strike was a jab, R2 did nothing on foot; each mended"
+   },
+   {
+    "test": "node test/builder/b4_pad_page.mjs DIST 1990, the scenes that had failed (47c3e4fbae3d; Square held and R2 again on 841a479bb2e4)",
+    "result": "all 16 hold, then all 4: jab, heavy, kick, the arm, the guard and the slip, the collar"
+   },
+   {
+    "test": "node test/builder/b4_body_rule.mjs",
+    "result": "all 107 rows hold, six of them the hand he carries in"
+   },
+   {
+    "test": "node test/builder/b4_save_fight.mjs; a1_save_migration.mjs (before the wind rows; b4_save_fight again after them)",
+    "result": "18 of 18 and 23 of 23"
+   },
+   {
+    "test": "harness/numbers.mjs; dead_rules.mjs; determinism_lint.mjs; data_validator.py; cover_check.py",
+    "result": "0 over the record in 118 files (841a479bb2e4); 0 dead rules and 0 in 122 simulation files (6fe824f5572e); 0 failures in 293 data files (bab68b0f735d); 0 failures"
    },
    {
     "test": "The ring's pictures, looked at (seed 1990)",
-    "result": "seen: both men clear of each other, his heavy and low wind-ups, reels by part and side, a man going down, the broken knee, the collar, the wall, the pin, Frank out on the ground"
+    "result": "seen: the hold and the choke from behind, the pinned man and his talk, the wall between, the blocked heavy, the brace on the ground and beside the man thrown down, the man stooping for it. The brace in a hand shows only as a thin edge"
    }
   ]
  },
- "minutes": 66,
- "next_action": "Slice 2: build the head (f1496d2947cb), start B4's oracles on both seeds at once, then route R's O5, b4_fight_reload.mjs, A6, B1 and B3; mend what they show; then return ready to verify.",
+ "minutes": 70,
+ "next_action": "Slice 3: build the head (841a479bb2e4), then route R's O5, b4_fight_reload.mjs and b4_held_page.mjs, B1 and B3 side by side, A6, and the body and pad pages on both seeds; mend only what fails; then return ready to verify.",
  "faults": []
 }
