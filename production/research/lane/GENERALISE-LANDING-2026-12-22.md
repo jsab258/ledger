@@ -54,7 +54,7 @@ S under an hour, M one session, L more; first guesses. Only A2 reopens, by its t
 6. Run commit_guard.sh origin/stage-1-build HEAD, cover_check, order_check, reuse_check --all, rulings_check, A3. Expect the results above.
 7. push.sh RUN stage-1-build; lease.py stop RUN.
 8. On lane-2026-11 copy RULINGS.md and RULINGS-ENFORCED.md over (the second is missing there).
-9. Rank G33 to G36 in RANKING.md.
+9. G33 to G36 are ranked in RANKING.md (done on this branch).
 
 ## What could break
 
