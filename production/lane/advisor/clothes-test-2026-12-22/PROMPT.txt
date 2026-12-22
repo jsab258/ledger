@@ -22,7 +22,7 @@ You may read and copy from these folders; change nothing in them:
 - F:\LedgerTools\garments (our earlier clothes), F:\LedgerTools\blender52 (Blender).
 Open nothing else on this PC.
 
-SHARE THE PC. Another Claude session is finishing the driving game here and measures its frame rate all afternoon, and in the evening the owner plays it. So everything heavy runs at the lowest Windows priority and on at most half of the processor's cores, never more than a few minutes on the graphics card, and your own frame rates are measured only after 22:00. If memory runs short, wait. Copy what you need from the driving folder first, because it is still changing and is tidied up at the end.
+SHARE THE PC. Another Claude session is finishing the driving game here and measures its frame rate all afternoon, and in the evening the owner plays it. So everything heavy runs at the lowest Windows priority and on at most half of the processor's cores, never more than a few minutes on the graphics card, and your own frame rates are measured only in your last hour. If memory runs short, wait. Copy what you need from the driving folder first, because it is still changing and is tidied up at the end.
 
 I allow, in your working folder: getting and running Humanoit; installing and running npm, pip and uv packages; downloading photographs to compare with, and free patterns, cloth textures and code whose licence allows a sold game (list them in CREDITS.md); starting and closing your own Blender and Chrome. Nothing paid, no new accounts, no system installs. No real brands, no children.
 
