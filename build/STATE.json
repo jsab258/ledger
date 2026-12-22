@@ -2826,23 +2826,13 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 317416,
-    "cache_read": 110073088,
-    "cache_write": 0,
-    "output": 209983
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 2203159,
    "builder_dollars": 1.0076,
    "price_window": "mixed, priced at peak",
    "checkpoint": "20686c800",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 70,
-    "cache_read": 2693010,
-    "cache_write": 65459,
-    "output": 11583
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -2854,14 +2844,7 @@
    "minutes": 52,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 171,
-    "cache_read": 10176622,
-    "cache_write": 133235,
-    "output": 30013,
-    "total": 10340041,
-    "messages": 88
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -2873,12 +2856,7 @@
    "minutes": 8.1,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 109,
-    "cache_read": 5888736,
-    "cache_write": 125531,
-    "output": 32638
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -2892,12 +2870,7 @@
    "builder": "flash",
    "builder_why": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 57,
-    "cache_read": 2124225,
-    "cache_write": 61652,
-    "output": 6487
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -2913,22 +2886,12 @@
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
    "checkpoint": "197ba5c62",
-   "builder_tokens": {
-    "fresh_input": 259404,
-    "cache_read": 41767936,
-    "cache_write": 0,
-    "output": 111834
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 2343723,
    "builder_dollars": 0.2313,
    "price_window": "off-peak",
    "guard_faults": "in SESSIONS-1.json",
-   "session_tokens": {
-    "fresh_input": 90,
-    "cache_read": 3813737,
-    "cache_write": 80546,
-    "output": 14154
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -2940,12 +2903,7 @@
    "minutes": 6.0,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 57,
-    "cache_read": 2128293,
-    "cache_write": 66334,
-    "output": 12239
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -2961,21 +2919,11 @@
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
    "checkpoint": "aa71c85d7",
-   "builder_tokens": {
-    "fresh_input": 130283,
-    "cache_read": 13142016,
-    "cache_write": 0,
-    "output": 61193
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 2003998,
    "builder_dollars": 0.0957,
    "price_window": "off-peak",
-   "session_tokens": {
-    "fresh_input": 64,
-    "cache_read": 2573143,
-    "cache_write": 66287,
-    "output": 10671
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -2987,12 +2935,7 @@
    "minutes": 49,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 235,
-    "cache_read": 17632866,
-    "cache_write": 200599,
-    "output": 75582
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3007,22 +2950,12 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 184154,
-    "cache_read": 29675648,
-    "cache_write": 0,
-    "output": 78654
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 1455144,
    "builder_dollars": 0.1638,
    "price_window": "off-peak",
    "checkpoint": "75b7450aa",
-   "session_tokens": {
-    "fresh_input": 64,
-    "cache_read": 2621988,
-    "cache_write": 66117,
-    "output": 12261
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3034,12 +2967,7 @@
    "minutes": 51,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 164,
-    "cache_read": 9824711,
-    "cache_write": 134799,
-    "output": 33565
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3056,19 +2984,9 @@
    "builder_why": "in SESSIONS-1.json",
    "builder_tokens": 416347,
    "builder_ms": 3282373,
-   "builder_tokens_split": {
-    "fresh_input": 289,
-    "cache_read": 38909464,
-    "cache_write": 414404,
-    "output": 207324
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
    "checkpoint": "f4ba04713",
-   "session_tokens": {
-    "fresh_input": 76,
-    "cache_read": 2845157,
-    "cache_write": 70664,
-    "output": 11016
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3085,19 +3003,9 @@
    "builder_why": "in SESSIONS-1.json",
    "builder_tokens": 344237,
    "builder_ms": 3269276,
-   "builder_tokens_split": {
-    "fresh_input": 203,
-    "cache_read": 23071748,
-    "cache_write": 342385,
-    "output": 167804
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
    "checkpoint": "4395917ab",
-   "session_tokens": {
-    "fresh_input": 59,
-    "cache_read": 2107890,
-    "cache_write": 61847,
-    "output": 9067
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3109,12 +3017,7 @@
    "minutes": 43,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 217,
-    "cache_read": 14833817,
-    "cache_write": 176200,
-    "output": 48374
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3126,12 +3029,7 @@
    "minutes": 13.4,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 171,
-    "cache_read": 11711202,
-    "cache_write": 172581,
-    "output": 47384
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3143,12 +3041,7 @@
    "minutes": 35,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 162,
-    "cache_read": 10605094,
-    "cache_write": 169845,
-    "output": 66986
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3166,18 +3059,8 @@
    "checkpoint": "1e337870c",
    "builder_tokens": 407562,
    "builder_ms": 3020055,
-   "builder_tokens_split": {
-    "fresh_input": 223,
-    "cache_read": 29701555,
-    "cache_write": 405587,
-    "output": 192571
-   },
-   "session_tokens": {
-    "fresh_input": 57,
-    "cache_read": 2024953,
-    "cache_write": 60162,
-    "output": 9913
-   }
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-0644-verify",
@@ -3188,12 +3071,7 @@
    "minutes": 4,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 44,
-    "cache_read": 1579015,
-    "cache_write": 71804,
-    "output": 13196
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3207,12 +3085,7 @@
    "model": "Claude Opus 5.5",
    "builder": "fable",
    "builder_why": "in SESSIONS-1.json",
-   "session_tokens": {
-    "fresh_input": 34,
-    "cache_read": 1117040,
-    "cache_write": 57803,
-    "output": 4364
-   }
+   "session_tokens": "in SESSIONS-1.json"
   },
   {
    "run": "hb-20261210-0818-build",
@@ -3229,18 +3102,8 @@
    "status": "paused",
    "builder_tokens": 367709,
    "builder_ms": 3978976,
-   "builder_tokens_split": {
-    "fresh_input": 250,
-    "cache_read": 29964952,
-    "cache_write": 1045637,
-    "output": 181381
-   },
-   "session_tokens": {
-    "fresh_input": 85,
-    "cache_read": 3469681,
-    "cache_write": 88135,
-    "output": 12632
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -3258,18 +3121,8 @@
    "status": "paused",
    "builder_tokens": 377678,
    "builder_ms": 3598499,
-   "builder_tokens_split": {
-    "fresh_input": 227,
-    "cache_read": 29024101,
-    "cache_write": 376175,
-    "output": 193577
-   },
-   "session_tokens": {
-    "fresh_input": 62,
-    "cache_read": 2274299,
-    "cache_write": 70366,
-    "output": 10047
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -3287,18 +3140,8 @@
    "status": "paused",
    "builder_tokens": 287278,
    "builder_ms": 3025885,
-   "builder_tokens_split": {
-    "fresh_input": 214,
-    "cache_read": 21303536,
-    "cache_write": 285999,
-    "output": 126520
-   },
-   "session_tokens": {
-    "fresh_input": 53,
-    "cache_read": 1979522,
-    "cache_write": 65819,
-    "output": 8496
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -3310,12 +3153,7 @@
    "minutes": 58,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 253,
-    "cache_read": 21541986,
-    "cache_write": 215204,
-    "output": 41127
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3327,12 +3165,7 @@
    "minutes": 13,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 202,
-    "cache_read": 13364852,
-    "cache_write": 165929,
-    "output": 38983
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3344,12 +3177,7 @@
    "minutes": 7.3,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 113,
-    "cache_read": 6716815,
-    "cache_write": 166120,
-    "output": 27708
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -3361,12 +3189,7 @@
    "minutes": 37,
    "did": "in SESSIONS-1.json",
    "model": "Claude Opus 5.5",
-   "session_tokens": {
-    "fresh_input": 246,
-    "cache_read": 26088942,
-    "cache_write": 304232,
-    "output": 104890
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3385,18 +3208,8 @@
    "status": "oracle flagged",
    "builder_tokens": 440681,
    "builder_ms": 3629611,
-   "builder_tokens_split": {
-    "fresh_input": 244,
-    "cache_read": 35675582,
-    "cache_write": 438862,
-    "output": 223414
-   },
-   "session_tokens": {
-    "fresh_input": 63,
-    "cache_read": 2313190,
-    "cache_write": 65791,
-    "output": 10834
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -3407,12 +3220,7 @@
    "end": "2026-12-10T17:45:00+01:00",
    "minutes": 45,
    "job": "oracle flagged",
-   "session_tokens": {
-    "fresh_input": 142,
-    "cache_read": 7346817,
-    "cache_write": 122019,
-    "output": 33829
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3431,18 +3239,8 @@
    "status": "oracle flagged",
    "builder_tokens": 405474,
    "builder_ms": 3839594,
-   "builder_tokens_split": {
-    "fresh_input": 248,
-    "cache_read": 33172892,
-    "cache_write": 785367,
-    "output": 198525
-   },
-   "session_tokens": {
-    "fresh_input": 56,
-    "cache_read": 1945893,
-    "cache_write": 117798,
-    "output": 9969
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -3453,12 +3251,7 @@
    "end": "2026-12-10T20:27:00+01:00",
    "minutes": 36,
    "job": "oracle flagged",
-   "session_tokens": {
-    "fresh_input": 132,
-    "cache_read": 6540088,
-    "cache_write": 175727,
-    "output": 29286
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3469,12 +3262,7 @@
    "start": "2026-12-14T14:42:00+01:00",
    "end": "2026-12-14T14:55:00+01:00",
    "minutes": 13,
-   "session_tokens": {
-    "fresh_input": 151,
-    "cache_read": 10231422,
-    "cache_write": 194355,
-    "output": 43953
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3486,12 +3274,7 @@
    "end": "2026-12-14T15:05:00+01:00",
    "minutes": 12,
    "job": "open",
-   "session_tokens": {
-    "fresh_input": 227,
-    "cache_read": 20453995,
-    "cache_write": 245893,
-    "output": 63237
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3510,18 +3293,8 @@
    "status": "paused",
    "builder_tokens": 465133,
    "builder_ms": 2634237,
-   "builder_tokens_split": {
-    "fresh_input": 253,
-    "cache_read": 39897773,
-    "cache_write": 463102,
-    "output": 193215
-   },
-   "session_tokens": {
-    "fresh_input": 55,
-    "cache_read": 2023160,
-    "cache_write": 64475,
-    "output": 10810
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -3539,18 +3312,8 @@
    "status": "paused",
    "builder_tokens": 482191,
    "builder_ms": 2921698,
-   "builder_tokens_split": {
-    "fresh_input": 168,
-    "cache_read": 24285339,
-    "cache_write": 907571,
-    "output": 213934
-   },
-   "session_tokens": {
-    "fresh_input": 82,
-    "cache_read": 3320726,
-    "cache_write": 77911,
-    "output": 16306
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -3568,18 +3331,8 @@
    "status": "oracle flagged",
    "builder_tokens": 379382,
    "builder_ms": 2741113,
-   "builder_tokens_split": {
-    "fresh_input": 159,
-    "cache_read": 19585846,
-    "cache_write": 377258,
-    "output": 151056
-   },
-   "session_tokens": {
-    "fresh_input": 59,
-    "cache_read": 2465779,
-    "cache_write": 74601,
-    "output": 10625
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -3590,12 +3343,7 @@
    "end": "2026-12-14T17:57:00+01:00",
    "minutes": 3,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 51,
-    "cache_read": 1846092,
-    "cache_write": 82835,
-    "output": 10967
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3614,18 +3362,8 @@
    "status": "paused",
    "builder_tokens": 378293,
    "builder_ms": 2977837,
-   "builder_tokens_split": {
-    "fresh_input": 199,
-    "cache_read": 24524040,
-    "cache_write": 376304,
-    "output": 177619
-   },
-   "session_tokens": {
-    "fresh_input": 116,
-    "cache_read": 6434576,
-    "cache_write": 119430,
-    "output": 24649
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3637,12 +3375,7 @@
    "end": "2026-12-14T19:57:00+01:00",
    "minutes": 14,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 81,
-    "cache_read": 3759333,
-    "cache_write": 101488,
-    "output": 10529
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3654,12 +3387,7 @@
    "end": "2026-12-14T20:05:00+01:00",
    "minutes": 9,
    "status": "done",
-   "session_tokens": {
-    "fresh_input": 192,
-    "cache_read": 14149701,
-    "cache_write": 205060,
-    "output": 40125
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3677,18 +3405,8 @@
    "checkpoint": "83645e08c",
    "builder_tokens": 405519,
    "builder_ms": 3897559,
-   "builder_tokens_split": {
-    "fresh_input": 216,
-    "cache_read": 25208235,
-    "cache_write": 1165771,
-    "output": 213335
-   },
-   "session_tokens": {
-    "fresh_input": 64,
-    "cache_read": 2386444,
-    "cache_write": 137195,
-    "output": 13167
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "guard": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
@@ -3706,18 +3424,8 @@
    "checkpoint": "a4e994a1a",
    "builder_tokens": 389550,
    "builder_ms": 4037928,
-   "builder_tokens_split": {
-    "fresh_input": 222,
-    "cache_read": 26319242,
-    "cache_write": 1467368,
-    "output": 168308
-   },
-   "session_tokens": {
-    "fresh_input": 90,
-    "cache_read": 3678451,
-    "cache_write": 230145,
-    "output": 18805
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "guard": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
@@ -3729,12 +3437,7 @@
    "end": "2026-12-14T22:45:00+01:00",
    "minutes": 3,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 54,
-    "cache_read": 2121231,
-    "cache_write": 79327,
-    "output": 12078
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3752,18 +3455,8 @@
    "checkpoint": "618ba4f31",
    "builder_tokens": 454878,
    "builder_ms": 3444754,
-   "builder_tokens_split": {
-    "fresh_input": 223,
-    "cache_read": 32708525,
-    "cache_write": 452083,
-    "output": 243414
-   },
-   "session_tokens": {
-    "fresh_input": 120,
-    "cache_read": 6481640,
-    "cache_write": 120282,
-    "output": 25895
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -3782,18 +3475,8 @@
    "checkpoint": "60a738964",
    "builder_tokens": 385325,
    "builder_ms": 3190821,
-   "builder_tokens_split": {
-    "fresh_input": 228,
-    "cache_read": 28714765,
-    "cache_write": 1078349,
-    "output": 184354
-   },
-   "session_tokens": {
-    "fresh_input": 146,
-    "cache_read": 8675918,
-    "cache_write": 134755,
-    "output": 33518
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -3806,12 +3489,7 @@
    "end": "2026-12-15T00:45+01:00",
    "minutes": 5,
    "status": "red",
-   "session_tokens": {
-    "fresh_input": 191,
-    "cache_read": 12954866,
-    "cache_write": 165714,
-    "output": 50101
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3823,12 +3501,7 @@
    "end": "2026-12-15T01:52+01:00",
    "minutes": 9,
    "status": "done",
-   "session_tokens": {
-    "fresh_input": 151,
-    "cache_read": 10064211,
-    "cache_write": 176278,
-    "output": 36857
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3846,18 +3519,8 @@
    "checkpoint": "b83463e97",
    "builder_tokens": 314211,
    "builder_ms": 3962806,
-   "builder_tokens_split": {
-    "fresh_input": 200,
-    "cache_read": 19046016,
-    "cache_write": 1490122,
-    "output": 139010
-   },
-   "session_tokens": {
-    "fresh_input": 217,
-    "cache_read": 17900452,
-    "cache_write": 219713,
-    "output": 53127
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3875,18 +3538,8 @@
    "checkpoint": "e2b575a09",
    "builder_tokens": 398467,
    "builder_ms": 3711296,
-   "builder_tokens_split": {
-    "fresh_input": 201,
-    "cache_read": 23767756,
-    "cache_write": 1074316,
-    "output": 164144
-   },
-   "session_tokens": {
-    "fresh_input": 256,
-    "cache_read": 23369696,
-    "cache_write": 240775,
-    "output": 61721
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3904,18 +3557,8 @@
    "checkpoint": "7cd8797f3",
    "builder_tokens": 364853,
    "builder_ms": 3761404,
-   "builder_tokens_split": {
-    "fresh_input": 241,
-    "cache_read": 27194056,
-    "cache_write": 1220676,
-    "output": 180908
-   },
-   "session_tokens": {
-    "fresh_input": 54,
-    "cache_read": 1974543,
-    "cache_write": 134644,
-    "output": 9928
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3928,12 +3571,7 @@
    "minutes": 52,
    "job": "check",
    "status": "ready (check in hand)",
-   "session_tokens": {
-    "fresh_input": 167,
-    "cache_read": 9517019,
-    "cache_write": 199401,
-    "output": 29859
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3946,12 +3584,7 @@
    "minutes": 66,
    "job": "check",
    "status": "ready (check in hand)",
-   "session_tokens": {
-    "fresh_input": 215,
-    "cache_read": 13797916,
-    "cache_write": 224964,
-    "output": 40093
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3964,12 +3597,7 @@
    "minutes": 63,
    "job": "check",
    "status": "ready (check in hand)",
-   "session_tokens": {
-    "fresh_input": 236,
-    "cache_read": 18721711,
-    "cache_write": 207357,
-    "output": 49067
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -3982,12 +3610,7 @@
    "minutes": 67,
    "job": "check",
    "status": "ready (check in hand)",
-   "session_tokens": {
-    "fresh_input": 288,
-    "cache_read": 25404626,
-    "cache_write": 229787,
-    "output": 59745
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4000,12 +3623,7 @@
    "minutes": 63,
    "job": "check",
    "status": "ready (check in hand)",
-   "session_tokens": {
-    "fresh_input": 177,
-    "cache_read": 10037358,
-    "cache_write": 135758,
-    "output": 27121
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4033,12 +3651,7 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash), not started",
    "builder_why": "in SESSIONS-1.json",
-   "session_tokens": {
-    "fresh_input": 35,
-    "cache_read": 1220450,
-    "cache_write": 58667,
-    "output": 4073
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "note": "preflight failed: merge: origin/stage-1-build is not merged into the builder's copy (a conflict aborted, or no merge made); oracles: not run: the start or the merge failed; reuse: the earlier-work list or the plan could not be read in the copy (production/lane/build-plan/EARLIER-WORK.json missing). Merging origin/stage-1-build (C5b green) into stage-1-wip/C6 at 938857b1c conflicts in build/HANDOFF.json, data/look.json, data/schemas.json, src/clock.js, src/main.js, src/render/effects.js, src/render/look.js, src/render/maptown.js and src/state.js; merge aborted. No slice run, no attempt counted; the ready-made start matched. For the advisor or the next verify to mend (C6's branch onto C5b's game code)."
   },
   {
@@ -4052,22 +3665,12 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 305370,
-    "cache_read": 78308224,
-    "cache_write": 0,
-    "output": 240138
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 3356100,
    "builder_dollars": 0.4248,
    "price_window": "off-peak",
    "checkpoint": "0fe65fff8",
-   "session_tokens": {
-    "fresh_input": 75,
-    "cache_read": 3112822,
-    "cache_write": 74524,
-    "output": 13872
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -4081,12 +3684,7 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 151081,
-    "cache_read": 11676160,
-    "cache_write": 0,
-    "output": 40702
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 11921,
    "builder_dollars": 0.0821,
    "price_window": "off-peak",
@@ -4102,12 +3700,7 @@
    "end": "2026-12-15T15:20+01:00",
    "minutes": 53,
    "status": "attempt failed",
-   "session_tokens": {
-    "fresh_input": 157,
-    "cache_read": 9550437,
-    "cache_write": 141715,
-    "output": 25594
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4119,12 +3712,7 @@
    "end": "2026-12-15T16:05+01:00",
    "minutes": 53,
    "status": "done",
-   "session_tokens": {
-    "fresh_input": 243,
-    "cache_read": 18523785,
-    "cache_write": 209427,
-    "output": 49135
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4136,20 +3724,7 @@
    "end": "2026-12-15T18:31+01:00",
    "minutes": 64,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 132,
-     "cache_read": 8270386,
-     "cache_write": 155280,
-     "output": 45045
-    },
-    "total": 8470843,
-    "messages": 67,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4161,20 +3736,7 @@
    "end": "2026-12-15T18:42+01:00",
    "minutes": 14,
    "status": "done",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 154,
-     "cache_read": 10548738,
-     "cache_write": 166568,
-     "output": 51560
-    },
-    "total": 10767020,
-    "messages": 79,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4189,31 +3751,13 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 251537,
-    "cache_read": 31325696,
-    "cache_write": 0,
-    "output": 179764
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 2730693,
    "builder_dollars": 0.2396,
    "price_window": "off-peak",
    "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
    "checkpoint": "d4220f628",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 198,
-     "cache_read": 15428327,
-     "cache_write": 193113,
-     "output": 62974
-    },
-    "total": 15684612,
-    "messages": 102,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/0c6b1bb3-1c7d-5ba9-a7f9-141a13f113a7.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4228,31 +3772,13 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 200081,
-    "cache_read": 30700416,
-    "cache_write": 0,
-    "output": 164921
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 3089096,
    "builder_dollars": 0.2211,
    "price_window": "off-peak",
    "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
    "checkpoint": "52aaf1f10",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 85,
-     "cache_read": 3657589,
-     "cache_write": 77418,
-     "output": 13621
-    },
-    "total": 3748713,
-    "messages": 42,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -4266,31 +3792,13 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 186540,
-    "cache_read": 18162688,
-    "cache_write": 0,
-    "output": 101888
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 1724595,
    "builder_dollars": 0.1436,
    "price_window": "off-peak",
    "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
    "checkpoint": "5d15610a9",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 115,
-     "cache_read": 5469771,
-     "cache_write": 90407,
-     "output": 20833
-    },
-    "total": 5581126,
-    "messages": 58,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -4301,20 +3809,7 @@
    "end": "2026-12-15T21:25+01:00",
    "minutes": 10,
    "status": "done",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 166,
-     "cache_read": 9461186,
-     "cache_write": 136634,
-     "output": 36839
-    },
-    "total": 9634825,
-    "messages": 85,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4329,31 +3824,13 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 222373,
-    "cache_read": 48969728,
-    "cache_write": 0,
-    "output": 169865
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 3835235,
    "builder_dollars": 0.2822,
    "price_window": "off-peak",
    "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
    "checkpoint": "87d604cfd",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 204,
-     "cache_read": 12925666,
-     "cache_write": 150559,
-     "output": 44935
-    },
-    "total": 13121364,
-    "messages": 105,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/ddc39158-1dd1-555a-af59-0be83721cb5e.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -4364,12 +3841,7 @@
    "end": "2026-12-15T23:16+01:00",
    "minutes": 35,
    "status": "attempt failed",
-   "session_tokens": {
-    "fresh_input": 134,
-    "cache_read": 7208292,
-    "cache_write": 110723,
-    "output": 23616
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4381,12 +3853,7 @@
    "end": "2026-12-15T23:43+01:00",
    "minutes": 30,
    "status": "done",
-   "session_tokens": {
-    "fresh_input": 116,
-    "cache_read": 11327030,
-    "cache_write": 93834,
-    "output": 36637
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4400,20 +3867,7 @@
    "status": "builder not started",
    "builder": "flash",
    "builder_why": "in SESSIONS-1.json",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 55,
-     "cache_read": 2136957,
-     "cache_write": 66161,
-     "output": 8697
-    },
-    "total": 2211870,
-    "messages": 28,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/c887e3e9-6c3e-5e02-a5bf-a800ea214f96.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "No slice run, no slice counted for this session (the slice added at 05:43 is hb-20261216-0343-build's unclean one). Ready-made start assembled and matched; builder's copy made and merged clean; preflight OK. The look step's Saltline read (Artifact read of the Saltline page, the brief's step 3) did not return for 55 minutes (called 04:45 UTC, answered 05:40 UTC), leaving too little of the slice for a builder (the timeout would fall at 05:59 UTC, the wrap-up at 05:51). Likely the cause of the two unclean stops before (hb-20261216-0144-build and hb-20261216-0343-build, both silent from about 17 minutes after the claim, at the same point of the brief). For the advisor: the Saltline read can hang a build session; the page's HTML was saved this time. First role of this session. Model: Claude Opus 5.5."
   },
@@ -4428,31 +3882,13 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 175781,
-    "cache_read": 26840960,
-    "cache_write": 0,
-    "output": 131454
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 3006664,
    "builder_dollars": 0.3715,
    "price_window": "mixed, priced at peak",
    "effort": "--effort max, MAX_THINKING_TOKENS 63999 (thinking on)",
    "checkpoint": "de89566be",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 102,
-     "cache_read": 4826178,
-     "cache_write": 88942,
-     "output": 20487
-    },
-    "total": 4935709,
-    "messages": 53,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/c887e3e9-6c3e-5e02-a5bf-a800ea214f96.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4464,20 +3900,7 @@
    "end": "2026-12-16T08:37+01:00",
    "minutes": 57,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 121,
-     "cache_read": 6443661,
-     "cache_write": 106742,
-     "output": 18310
-    },
-    "total": 6568834,
-    "messages": 62,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/e990464f-5399-59ec-9416-831923ab3307.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4489,20 +3912,7 @@
    "end": "2026-12-16T09:37+01:00",
    "minutes": 60,
    "status": "attempt failed",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 242,
-     "cache_read": 16380435,
-     "cache_write": 152548,
-     "output": 38369
-    },
-    "total": 16571594,
-    "messages": 126,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/e990464f-5399-59ec-9416-831923ab3307.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4514,20 +3924,7 @@
    "end": "2026-12-16T09:56+01:00",
    "minutes": 4,
    "status": "red",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 76,
-     "cache_read": 3397383,
-     "cache_write": 88790,
-     "output": 15705
-    },
-    "total": 3501954,
-    "messages": 38,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4548,26 +3945,8 @@
     "tool_uses": 148
    },
    "builder_ms": 3951023,
-   "builder_tokens_split": {
-    "fresh_input": 275,
-    "cache_read": 23160443,
-    "cache_write": 251047,
-    "output": 97355
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 129,
-     "cache_read": 6909419,
-     "cache_write": 233609,
-     "output": 27170
-    },
-    "total": 7170327,
-    "messages": 65,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -4589,26 +3968,8 @@
     "tool_uses": 106
    },
    "builder_ms": 3685613,
-   "builder_tokens_split": {
-    "fresh_input": 202,
-    "cache_read": 15478959,
-    "cache_write": 184598,
-    "output": 74290
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 155,
-     "cache_read": 9096079,
-     "cache_write": 249227,
-     "output": 36054
-    },
-    "total": 9381515,
-    "messages": 79,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/53602e2b-4d52-52e1-b390-080834d162ba.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -4622,20 +3983,7 @@
    "minutes": 70,
    "status": "in hand",
    "note": "in SESSIONS-1.json",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 131,
-     "cache_read": 7054591,
-     "cache_write": 110689,
-     "output": 20277
-    },
-    "total": 7185688,
-    "messages": 67,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/6162773a-fe8e-5a81-9a20-782cb370a197.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -4647,20 +3995,7 @@
    "minutes": 62,
    "status": "in hand",
    "note": "in SESSIONS-1.json",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 187,
-     "cache_read": 11577314,
-     "cache_write": 132949,
-     "output": 29354
-    },
-    "total": 11739804,
-    "messages": 97,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/6162773a-fe8e-5a81-9a20-782cb370a197.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported"
   },
   {
@@ -4671,20 +4006,7 @@
    "end": "2026-12-16T16:18+01:00",
    "minutes": 34,
    "status": "green",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 159,
-     "cache_read": 8364136,
-     "cache_write": 108962,
-     "output": 21152
-    },
-    "total": 8494409,
-    "messages": 82,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4696,20 +4018,7 @@
    "end": "2026-12-16T16:54+01:00",
    "minutes": 36,
    "status": "done",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 295,
-     "cache_read": 21932775,
-     "cache_write": 210830,
-     "output": 54059
-    },
-    "total": 22197959,
-    "messages": 155,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4725,29 +4034,11 @@
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
    "checkpoint": "e96cab186",
-   "builder_tokens": {
-    "fresh_input": 346240,
-    "cache_read": 42096000,
-    "cache_write": 0,
-    "output": 125095
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 2719498,
    "builder_dollars": 0.2533,
    "price_window": "off-peak",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 377,
-     "cache_read": 33183837,
-     "cache_write": 248523,
-     "output": 71568
-    },
-    "total": 33504305,
-    "messages": 198,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4759,20 +4050,7 @@
    "end": "2026-12-16T18:42+01:00",
    "minutes": 53,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 456,
-     "cache_read": 45648585,
-     "cache_write": 279708,
-     "output": 87402
-    },
-    "total": 46016151,
-    "messages": 240,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/450dc608-e486-5777-8a56-a0be121c8699.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4784,20 +4062,7 @@
    "end": "2026-12-16T18:52+01:00",
    "minutes": 9,
    "status": "attempt failed",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 102,
-     "cache_read": 4926865,
-     "cache_write": 105874,
-     "output": 21060
-    },
-    "total": 5053901,
-    "messages": 51,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4813,30 +4078,12 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 264982,
-    "cache_read": 23054336,
-    "cache_write": 0,
-    "output": 133400
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 1611559,
    "builder_dollars": 0.189,
    "price_window": "off-peak",
    "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 169,
-     "cache_read": 10466847,
-     "cache_write": 139571,
-     "output": 36459
-    },
-    "total": 10643046,
-    "messages": 87,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4848,20 +4095,7 @@
    "end": "2026-12-16T20:23+01:00",
    "minutes": 61,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 266,
-     "cache_read": 20094091,
-     "cache_write": 175232,
-     "output": 55378
-    },
-    "total": 20324967,
-    "messages": 138,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4873,20 +4107,7 @@
    "end": "2026-12-16T20:33+01:00",
    "minutes": 9,
    "status": "attempt failed, escalated",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 344,
-     "cache_read": 29741182,
-     "cache_write": 229934,
-     "output": 84285
-    },
-    "total": 30055745,
-    "messages": 180,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/3143dedf-f268-532b-be2f-e44bdc8debd2.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -4904,26 +4125,8 @@
    "checkpoint": "28db07876",
    "builder_tokens": 381344,
    "builder_ms": 3641502,
-   "builder_tokens_split": {
-    "fresh_input": 422,
-    "cache_read": 54804789,
-    "cache_write": 379634,
-    "output": 153869
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 69,
-     "cache_read": 2919597,
-     "cache_write": 76827,
-     "output": 15342
-    },
-    "total": 3011835,
-    "messages": 35,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/03df6963-a7b0-5f25-b933-2bed7961f465.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guards": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -4942,26 +4145,8 @@
    "checkpoint": "50b42ead5",
    "builder_tokens": 164810,
    "builder_ms": 3741991,
-   "builder_tokens_split": {
-    "fresh_input": 178,
-    "cache_read": 10894975,
-    "cache_write": 139836,
-    "output": 54941
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 118,
-     "cache_read": 5863853,
-     "cache_write": 198181,
-     "output": 25451
-    },
-    "total": 6087603,
-    "messages": 61,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/03df6963-a7b0-5f25-b933-2bed7961f465.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guards": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -4980,26 +4165,8 @@
    "checkpoint": "174dd7c40",
    "builder_tokens": 188887,
    "builder_ms": 2188104,
-   "builder_tokens_split": {
-    "fresh_input": 156,
-    "cache_read": 9355319,
-    "cache_write": 417640,
-    "output": 69528
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 142,
-     "cache_read": 7631020,
-     "cache_write": 212362,
-     "output": 32151
-    },
-    "total": 7875675,
-    "messages": 74,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/03df6963-a7b0-5f25-b933-2bed7961f465.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guards": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -5012,20 +4179,7 @@
    "end": "2026-12-17T01:42+01:00",
    "minutes": 59,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 263,
-     "cache_read": 19315565,
-     "cache_write": 167205,
-     "output": 42993
-    },
-    "total": 19526026,
-    "messages": 137,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/13ac31d9-d929-5a10-8a62-6f4db9fb7b8a.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5037,20 +4191,7 @@
    "end": "2026-12-17T02:46+01:00",
    "minutes": 63,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 99,
-     "cache_read": 4699207,
-     "cache_write": 87669,
-     "output": 16711
-    },
-    "total": 4803686,
-    "messages": 51,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5062,20 +4203,7 @@
    "end": "2026-12-17T03:14+01:00",
    "minutes": 28,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 167,
-     "cache_read": 9527220,
-     "cache_write": 128105,
-     "output": 34949
-    },
-    "total": 9690441,
-    "messages": 87,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5087,20 +4215,7 @@
    "end": "2026-12-17T03:15+01:00",
    "minutes": 1,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 193,
-     "cache_read": 11844642,
-     "cache_write": 146050,
-     "output": 41610
-    },
-    "total": 12032495,
-    "messages": 101,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5112,20 +4227,7 @@
    "end": "2026-12-17T03:30+01:00",
    "minutes": 14,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 214,
-     "cache_read": 13833105,
-     "cache_write": 155393,
-     "output": 46685
-    },
-    "total": 14035397,
-    "messages": 112,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/14c0d63e-f4b8-5ec2-a9cc-34b46bd1e6ae.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5137,13 +4239,7 @@
    "end": "2026-12-17T04:17+01:00",
    "minutes": 34,
    "status": "green",
-   "session_tokens": {
-    "fresh_input": 145,
-    "cache_read": 8875051,
-    "cache_write": 143023,
-    "output": 31431,
-    "total": 9049650
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5155,14 +4251,7 @@
    "end": "2026-12-17T04:36+01:00",
    "minutes": 20,
    "status": "done",
-   "session_tokens": {
-    "fresh_input": 104,
-    "cache_read": 11238664,
-    "cache_write": 91263,
-    "output": 33549,
-    "total": 11363580,
-    "note": "this role's share: the session's token_split.py --self less the first role's"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5178,30 +4267,12 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 295396,
-    "cache_read": 56473728,
-    "cache_write": 0,
-    "output": 182017
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 3541399,
    "builder_dollars": 0.6459,
    "price_window": "mixed",
    "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 79,
-     "cache_read": 3210198,
-     "cache_write": 75691,
-     "output": 15171
-    },
-    "total": 3301139,
-    "messages": 39,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/f0861fdc-7b1e-5236-8fc9-a0a249b9be69.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json",
    "tracker": "updated: document u-202612170545 (61 steps, 11 done)"
@@ -5218,30 +4289,12 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 162044,
-    "cache_read": 17688960,
-    "cache_write": 0,
-    "output": 63958
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 3197802,
    "builder_dollars": 0.1157,
    "price_window": "off-peak",
    "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 133,
-     "cache_read": 6511998,
-     "cache_write": 100931,
-     "output": 27012
-    },
-    "total": 6640074,
-    "messages": 67,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/f0861fdc-7b1e-5236-8fc9-a0a249b9be69.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "tracker": "updated: document u-202612170640 (61 steps, 11 done)",
    "note": "in SESSIONS-1.json"
@@ -5254,20 +4307,7 @@
    "end": "2026-12-17T07:02+01:00",
    "minutes": 19,
    "status": "attempt failed",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 139,
-     "cache_read": 8173829,
-     "cache_write": 137853,
-     "output": 27186
-    },
-    "total": 8339007,
-    "messages": 72,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/df939716-109f-55c1-8efe-de6ef35b64ea.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5283,30 +4323,12 @@
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
    "builder_why": "in SESSIONS-1.json",
-   "builder_tokens": {
-    "fresh_input": 247040,
-    "cache_read": 29072896,
-    "cache_write": 0,
-    "output": 110326
-   },
+   "builder_tokens": "in SESSIONS-1.json",
    "builder_ms": 2148566,
    "builder_dollars": 0.3809,
    "price_window": "peak",
    "effort": "--effort max, MAX_THINKING_TOKENS=63999 (thinking on)",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 200,
-     "cache_read": 13868845,
-     "cache_write": 171831,
-     "output": 41689
-    },
-    "total": 14082565,
-    "messages": 103,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/df939716-109f-55c1-8efe-de6ef35b64ea.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json",
    "tracker": "updated: document u-202612170742 (61 steps, 11 done)"
@@ -5319,20 +4341,7 @@
    "end": "2026-12-17T08:03+01:00",
    "minutes": 20,
    "status": "attempt failed, escalated",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 181,
-     "cache_read": 11867134,
-     "cache_write": 162625,
-     "output": 35431
-    },
-    "total": 12065371,
-    "messages": 94,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/315c13e4-9b06-58cb-8d93-b5bcf441422f.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json",
    "tracker": "updated: document u-202612170804 (61 steps, 11 done)"
@@ -5345,20 +4354,7 @@
    "end": "2026-12-17T09:04+01:00",
    "minutes": 21,
    "status": "done",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 138,
-     "cache_read": 9558265,
-     "cache_write": 165513,
-     "output": 34120
-    },
-    "total": 9758036,
-    "messages": 72,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5379,26 +4375,8 @@
     "tool_uses": 146
    },
    "builder_ms": 3273354,
-   "builder_tokens_split": {
-    "fresh_input": 265,
-    "cache_read": 27884827,
-    "cache_write": 306947,
-    "output": 114373
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 194,
-     "cache_read": 15713009,
-     "cache_write": 201873,
-     "output": 47382
-    },
-    "total": 15962458,
-    "messages": 101,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5419,26 +4397,8 @@
     "tool_uses": 133
    },
    "builder_ms": 4015811,
-   "builder_tokens_split": {
-    "fresh_input": 231,
-    "cache_read": 20191870,
-    "cache_write": 798439,
-    "output": 105893
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 222,
-     "cache_read": 19079724,
-     "cache_write": 431737,
-     "output": 53771
-    },
-    "total": 19565454,
-    "messages": 116,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5459,26 +4419,8 @@
     "tool_uses": 145
    },
    "builder_ms": 3279178,
-   "builder_tokens_split": {
-    "fresh_input": 267,
-    "cache_read": 20750568,
-    "cache_write": 210168,
-    "output": 94770
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 244,
-     "cache_read": 22120208,
-     "cache_write": 444831,
-     "output": 59272
-    },
-    "total": 22624555,
-    "messages": 128,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5499,26 +4441,8 @@
     "tool_uses": 58
    },
    "builder_ms": 1858138,
-   "builder_tokens_split": {
-    "fresh_input": 98,
-    "cache_read": 4996931,
-    "cache_write": 393071,
-    "output": 46501
-   },
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 266,
-     "cache_read": 25312920,
-     "cache_write": 457532,
-     "output": 64640
-    },
-    "total": 25835358,
-    "messages": 140,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/b85f6737-c147-55cf-9f8a-a8942bf9fd04.jsonl"
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5530,20 +4454,7 @@
    "end": "2026-12-17T13:50+01:00",
    "minutes": 67,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 181,
-     "cache_read": 11643376,
-     "cache_write": 148454,
-     "output": 34807
-    },
-    "total": 11826818,
-    "messages": 92,
-    "models": [
-     "claude-opus-5-5"
-    ],
-    "source": "/root/.claude/projects/-home-user-ledger/386032f0-8683-5afc-b381-e60b27bc566a.jsonl"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5555,15 +4466,7 @@
    "end": "2026-12-17T14:48+01:00",
    "minutes": 59,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 115,
-     "cache_read": 12291358,
-     "cache_write": 53559,
-     "output": 24099
-    },
-    "note": "this role's share: the session's token_split.py --self less the first role's"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5575,15 +4478,7 @@
    "end": "2026-12-17T15:37+01:00",
    "minutes": 50,
    "status": "green",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 68,
-     "cache_read": 8567048,
-     "cache_write": 26417,
-     "output": 17579
-    },
-    "note": "this role's share: the session's token_split.py --self less the first two roles'"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5595,15 +4490,7 @@
    "end": "2026-12-17T16:03+01:00",
    "minutes": 19,
    "status": "done",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 145,
-     "cache_read": 8973439,
-     "cache_write": 149374,
-     "output": 35898
-    },
-    "total": 9158856
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5615,15 +4502,7 @@
    "end": "2026-12-17T16:57+01:00",
    "minutes": 53,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 160,
-     "cache_read": 20311201,
-     "cache_write": 107969,
-     "output": 48266
-    },
-    "note": "this role's share: the session's token_split.py --self less the first role's"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5635,15 +4514,7 @@
    "end": "2026-12-17T17:52+01:00",
    "minutes": 54,
    "status": "in hand",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 85,
-     "cache_read": 13402357,
-     "cache_write": 20296,
-     "output": 11128
-    },
-    "note": "this role's share: the session's token_split.py --self less the first two roles'"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5655,15 +4526,7 @@
    "end": "2026-12-17T18:28+01:00",
    "minutes": 35,
    "status": "opened",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 57,
-     "cache_read": 9599032,
-     "cache_write": 20818,
-     "output": 12738
-    },
-    "note": "this role's share: the session's token_split.py --self less the first three roles'"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5677,12 +4540,7 @@
    "status": "preflight failed",
    "builder": "opus",
    "builder_why": "in SESSIONS-1.json",
-   "session_tokens": {
-    "fresh_input": 29,
-    "cache_read": 963933,
-    "cache_write": 52866,
-    "output": 4320
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "preflight failed: reuse: B2f: not swept for earlier work; sweep it and add it to production/lane/build-plan/EARLIER-WORK.json before it starts. Ready-made start matched; merge of stage-1-build clean; no slice run, no attempt counted, builder not started. Model: Claude Opus 5.5."
   },
@@ -5700,18 +4558,8 @@
    "checkpoint": "01e0d3d17",
    "builder_tokens": 344356,
    "builder_ms": 3485456,
-   "builder_tokens_split": {
-    "fresh_input": 319,
-    "cache_read": 36446098,
-    "cache_write": 342719,
-    "output": 150205
-   },
-   "session_tokens": {
-    "fresh_input": 74,
-    "cache_read": 3190936,
-    "cache_write": 79071,
-    "output": 13501
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -5724,15 +4572,7 @@
    "end": "2026-12-17T21:17+01:00",
    "minutes": 32,
    "status": "building",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 85,
-     "cache_read": 6216176,
-     "cache_write": 58357,
-     "output": 17920
-    },
-    "note": "this role's share: the session's token_split.py --self less the first role's"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5764,18 +4604,8 @@
    "checkpoint": "f4a8844bc",
    "builder_tokens": 297913,
    "builder_ms": 3469286,
-   "builder_tokens_split": {
-    "fresh_input": 312,
-    "cache_read": 30625798,
-    "cache_write": 296249,
-    "output": 136715
-   },
-   "session_tokens": {
-    "fresh_input": 67,
-    "cache_read": 2823373,
-    "cache_write": 77424,
-    "output": 11104
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -5788,12 +4618,7 @@
    "end": "2026-12-17T22:47+01:00",
    "minutes": 3,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 63,
-    "cache_read": 4096736,
-    "cache_write": 39488,
-    "output": 16031
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -5812,18 +4637,8 @@
    "checkpoint": "c19e59c04",
    "builder_tokens": 259938,
    "builder_ms": 3433410,
-   "builder_tokens_split": {
-    "fresh_input": 274,
-    "cache_read": 23670238,
-    "cache_write": 658821,
-    "output": 88158
-   },
-   "session_tokens": {
-    "fresh_input": 30,
-    "cache_read": 2436210,
-    "cache_write": 14402,
-    "output": 6331
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
@@ -5843,18 +4658,8 @@
    "checkpoint": "0f9bfda68",
    "builder_tokens": 224425,
    "builder_ms": 3785977,
-   "builder_tokens_split": {
-    "fresh_input": 239,
-    "cache_read": 17656214,
-    "cache_write": 199159,
-    "output": 89084
-   },
-   "session_tokens": {
-    "fresh_input": 25,
-    "cache_read": 2021753,
-    "cache_write": 155151,
-    "output": 6858
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
@@ -5868,12 +4673,7 @@
    "end": "2026-12-18T01:38+01:00",
    "minutes": 48,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 67,
-    "cache_read": 6672876,
-    "cache_write": 31292,
-    "output": 10918
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -5887,12 +4687,7 @@
    "minutes": 7,
    "status": "red",
    "result": "attempt 1 failed at check 2 (O11)",
-   "session_tokens": {
-    "fresh_input": 71,
-    "cache_read": 2962010,
-    "cache_write": 80795,
-    "output": 12069
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -5904,12 +4699,7 @@
    "end": "2026-12-18T02:07+01:00",
    "minutes": 17,
    "status": "done",
-   "session_tokens": {
-    "fresh_input": 128,
-    "cache_read": 10728785,
-    "cache_write": 96111,
-    "output": 32422
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -5928,18 +4718,8 @@
    "checkpoint": "4d873feee",
    "builder_tokens": 241171,
    "builder_ms": 3754804,
-   "builder_tokens_split": {
-    "fresh_input": 239,
-    "cache_read": 20698539,
-    "cache_write": 239451,
-    "output": 94709
-   },
-   "session_tokens": {
-    "fresh_input": 65,
-    "cache_read": 2594322,
-    "cache_write": 73213,
-    "output": 9392
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
@@ -5958,18 +4738,8 @@
    "checkpoint": "c3a569670",
    "builder_tokens": 127322,
    "builder_ms": 3841525,
-   "builder_tokens_split": {
-    "fresh_input": 98,
-    "cache_read": 3913169,
-    "cache_write": 780950,
-    "output": 33126
-   },
-   "session_tokens": {
-    "fresh_input": 53,
-    "cache_read": 3163774,
-    "cache_write": 21316,
-    "output": 8864
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
@@ -5989,18 +4759,8 @@
    "checkpoint": "4865c8536",
    "builder_tokens": 173953,
    "builder_ms": 3759469,
-   "builder_tokens_split": {
-    "fresh_input": 134,
-    "cache_read": 6982381,
-    "cache_write": 1024363,
-    "output": 58435
-   },
-   "session_tokens": {
-    "fresh_input": 67,
-    "cache_read": 2753913,
-    "cache_write": 69298,
-    "output": 10529
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json",
@@ -6020,18 +4780,8 @@
    "checkpoint": "993571019",
    "builder_tokens": 161281,
    "builder_ms": 3596295,
-   "builder_tokens_split": {
-    "fresh_input": 118,
-    "cache_read": 5560867,
-    "cache_write": 825026,
-    "output": 45609
-   },
-   "session_tokens": {
-    "fresh_input": 45,
-    "cache_read": 2602103,
-    "cache_write": 19805,
-    "output": 8435
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "guard_faults": "in SESSIONS-1.json",
@@ -6046,12 +4796,7 @@
    "end": "2026-12-18T13:48+01:00",
    "minutes": 58,
    "status": "in hand",
-   "session_tokens": {
-    "fresh_input": 62,
-    "cache_read": 4528945,
-    "cache_write": 36169,
-    "output": 11945
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6064,12 +4809,7 @@
    "end": "2026-12-18T14:56+01:00",
    "minutes": 70,
    "status": "in hand",
-   "session_tokens": {
-    "fresh_input": 40,
-    "cache_read": 3468752,
-    "cache_write": 19626,
-    "output": 7306
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6082,12 +4822,7 @@
    "end": "2026-12-18T15:43+01:00",
    "minutes": 50,
    "status": "in hand",
-   "session_tokens": {
-    "fresh_input": 29,
-    "cache_read": 2697766,
-    "cache_write": 9735,
-    "output": 5056
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6100,12 +4835,7 @@
    "end": "2026-12-18T16:46+01:00",
    "minutes": 63,
    "status": "in hand",
-   "session_tokens": {
-    "fresh_input": 81,
-    "cache_read": 3890565,
-    "cache_write": 96717,
-    "output": 13606
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -6117,12 +4847,7 @@
    "end": "2026-12-18T17:36+01:00",
    "minutes": 53,
    "status": "in hand",
-   "session_tokens": {
-    "fresh_input": 75,
-    "cache_read": 3206930,
-    "cache_write": 84488,
-    "output": 9697
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -6134,19 +4859,7 @@
    "end": "2026-12-18T18:42+01:00",
    "minutes": 59,
    "status": "green",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 184,
-     "cache_read": 12332442,
-     "cache_write": 168945,
-     "output": 37462
-    },
-    "total": 12539033,
-    "messages": 95,
-    "models": [
-     "claude-opus-5-5"
-    ]
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -6158,19 +4871,7 @@
    "end": "2026-12-18T18:54+01:00",
    "minutes": 11,
    "status": "done",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 121,
-     "cache_read": 8028020,
-     "cache_write": 165895,
-     "output": 30491
-    },
-    "total": 8224527,
-    "messages": 62,
-    "models": [
-     "claude-opus-5-5"
-    ]
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -6182,12 +4883,7 @@
    "end": "2026-12-18T19:51+01:00",
    "minutes": 57,
    "status": "in hand",
-   "session_tokens": {
-    "fresh_input": 158,
-    "cache_read": 20775139,
-    "cache_write": 107147,
-    "output": 46265
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6200,19 +4896,7 @@
    "end": "2026-12-18T20:38+01:00",
    "minutes": 42,
    "status": "red",
-   "session_tokens": {
-    "builder_tokens": {
-     "fresh_input": 84,
-     "cache_read": 3977129,
-     "cache_write": 90337,
-     "output": 16403
-    },
-    "total": 4083953,
-    "messages": 43,
-    "models": [
-     "claude-opus-5-5"
-    ]
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -6230,18 +4914,8 @@
    "checkpoint": "579220172b65d0f819e3dca4bf80add0bf4fbe25",
    "builder_tokens": 237368,
    "builder_ms": 3773243,
-   "builder_tokens_split": {
-    "fresh_input": 226,
-    "cache_read": 16669981,
-    "cache_write": 966518,
-    "output": 101782
-   },
-   "session_tokens": {
-    "fresh_input": 62,
-    "cache_read": 2325111,
-    "cache_write": 66504,
-    "output": 10577
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
   {
@@ -6252,12 +4926,7 @@
    "end": "2026-12-18T21:54+01:00",
    "minutes": 4,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 74,
-    "cache_read": 4840622,
-    "cache_write": 56384,
-    "output": 17568
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6276,12 +4945,7 @@
    "checkpoint": "d17a73ec7",
    "builder_tokens": 287510,
    "builder_ms": 3628783,
-   "builder_tokens_split": {
-    "fresh_input": 338,
-    "cache_read": 32028000,
-    "cache_write": 462668,
-    "output": 124248
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
    "session_tokens": "see the session's last line",
    "note": "in SESSIONS-1.json"
   },
@@ -6293,9 +4957,7 @@
    "end": "2026-12-18T23:00+01:00",
    "minutes": 4,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": "see the session's token_split.py --self less the earlier roles' shares"
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
   },
@@ -6313,12 +4975,7 @@
    "checkpoint": "c7f1cc100",
    "builder_tokens": 328369,
    "builder_ms": 3391759,
-   "builder_tokens_split": {
-    "fresh_input": 415,
-    "cache_read": 42612312,
-    "cache_write": 301891,
-    "output": 146467
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
    "session_tokens": "see the session's last role",
    "note": "in SESSIONS-1.json"
   },
@@ -6330,12 +4987,7 @@
    "end": "2026-12-19T00:05+01:00",
    "minutes": 9,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 275,
-    "cache_read": 21286300,
-    "cache_write": 207285,
-    "output": 64634
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6355,18 +5007,8 @@
    "checkpoint": "0ed74b3cb",
    "builder_tokens": 190723,
    "builder_ms": 3764691,
-   "builder_tokens_split": {
-    "fresh_input": 236,
-    "cache_read": 15578245,
-    "cache_write": 189311,
-    "output": 72749
-   },
-   "session_tokens": {
-    "fresh_input": 57,
-    "cache_read": 2195632,
-    "cache_write": 132346,
-    "output": 9621
-   },
+   "builder_tokens_split": "in SESSIONS-1.json",
+   "session_tokens": "in SESSIONS-1.json",
    "guard_faults_left": "in SESSIONS-1.json",
    "note": "in SESSIONS-1.json"
   },
@@ -6378,12 +5020,7 @@
    "end": "2026-12-19T04:08+01:00",
    "minutes": 58,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 134,
-    "cache_read": 7675052,
-    "cache_write": 123111,
-    "output": 23682
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6396,12 +5033,7 @@
    "end": "2026-12-19T05:09+01:00",
    "minutes": 65,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 201,
-    "cache_read": 13572716,
-    "cache_write": 153053,
-    "output": 35838
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6414,12 +5046,7 @@
    "end": "2026-12-19T06:16+01:00",
    "minutes": 69,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 249,
-    "cache_read": 18371702,
-    "cache_write": 169169,
-    "output": 44750
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6432,12 +5059,7 @@
    "end": "2026-12-19T07:22+01:00",
    "minutes": 67,
    "status": "green",
-   "session_tokens": {
-    "fresh_input": 317,
-    "cache_read": 25753666,
-    "cache_write": 192005,
-    "output": 57909
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6450,12 +5072,7 @@
    "end": "2026-12-19T07:52+01:00",
    "minutes": 32,
    "status": "done",
-   "session_tokens": {
-    "fresh_input": 408,
-    "cache_read": 37946933,
-    "cache_write": 260520,
-    "output": 82686
-   },
+   "session_tokens": "in SESSIONS-1.json",
    "session_tokens_note": "in SESSIONS-1.json",
    "session_ms": "not reported",
    "note": "in SESSIONS-1.json"
@@ -6480,15 +5097,10 @@
    "end": "2026-12-21T15:15+01:00",
    "minutes": 32,
    "status": "done",
-   "session_tokens": {
-    "fresh_input": 105,
-    "cache_read": 5564443,
-    "cache_write": 130866,
-    "output": 24604
-   },
-   "session_tokens_note": "this session's own tokens to this point, from token_split.py --self",
+   "session_tokens": "in SESSIONS-2.json",
+   "session_tokens_note": "in SESSIONS-2.json",
    "session_ms": "not reported",
-   "note": "Review 18 (build/REVIEWS/review-18.json). Played by seed 20261239: C5's look an hour on (H) on 20261207, C5b's street by pad (P) on 20261207, B3's Chase drill by pad on 20261207 (R not applied, its mark past the drill's end; harness P alone not valid in the cab, so b3lib's pad door); 22 keyframes judged by this reviewer; five B3b code pieces read, all real. No new finding: the blue board hiding Frank on The Quay is review 10's open finding against A4, seen again. Fresh: first role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-2.json"
   },
   {
    "run": "hb-20261221-1513-build",
@@ -6500,25 +5112,15 @@
    "status": "oracle flagged",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5 at maximum effort",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 15% at 2026-12-21T14:14+01:00",
+   "builder_why": "in SESSIONS-2.json",
    "checkpoint": "dd9c09dc8",
    "builder_tokens": 352770,
    "builder_ms": 3153388,
-   "builder_tokens_split": {
-    "fresh_input": 268,
-    "cache_read": 32274360,
-    "cache_write": 351047,
-    "output": 145766
-   },
-   "session_tokens": {
-    "fresh_input": 166,
-    "cache_read": 11437941,
-    "cache_write": 168586,
-    "output": 39659
-   },
-   "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261221-1443-review and this one), from token_split.py --self",
+   "builder_tokens_split": "in SESSIONS-2.json",
+   "session_tokens": "in SESSIONS-2.json",
+   "session_tokens_note": "in SESSIONS-2.json",
    "session_ms": "not reported",
-   "note": "B4 attempt 1 slice 1 (first slice, from stage-1-build's head; preflight OK, 6 of 6 red). The builder made the Fight ring's three scenes, the fight core in src/fight.js with its record, the mouse in main.js's door hook, the fight sounds by row, data/fight.json (tune.json at its size cap) and the three lab-fight drivers. On seed 1990 O2, O3, O4 and O5 pass; O1 fails (the watched world parts at step 720 after the slip), O6 fails and is flagged (B-246: the choke run's listening window can hold no blow or fall). Read-only guard and commit guard clean over the pushed branch. Second role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-2.json"
   },
   {
    "run": "hb-20261221-1610-verify",
@@ -6528,15 +5130,10 @@
    "end": "2026-12-21T16:33+01:00",
    "minutes": 23,
    "status": "building",
-   "session_tokens": {
-    "fresh_input": 200,
-    "cache_read": 15210326,
-    "cache_write": 192513,
-    "output": 47555
-   },
-   "session_tokens_note": "the whole session's own tokens over its three roles (hb-20261221-1443-review to this one), from token_split.py --self",
+   "session_tokens": "in SESSIONS-2.json",
+   "session_tokens_note": "in SESSIONS-2.json",
    "session_ms": "not reported",
-   "note": "B4 oracle flag B-246 ruled: O6 amended (the choke run's step-by-step reading now runs through the release and one second after, so the knock-out's fall lies inside what O6 judges; the release step unchanged, O4 unaffected). Seen on the slice 1 build, seed 1990: the choke run now counts its fall and finds it unheard, the game's to mend. Status building. Not fresh to B4: this session's second role wrote B4's slice brief and ran its builder. Third role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-2.json"
   },
   {
    "run": "hb-20261221-1643-build",
@@ -6548,24 +5145,14 @@
    "status": "building",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5 at maximum effort",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 16% at 2026-12-21T16:14+01:00",
+   "builder_why": "in SESSIONS-2.json",
    "checkpoint": "03e65e7ed",
    "builder_tokens": 309297,
    "builder_ms": 3093022,
-   "builder_tokens_split": {
-    "fresh_input": 308,
-    "cache_read": 31200137,
-    "cache_write": 307400,
-    "output": 135384
-   },
-   "session_tokens": {
-    "fresh_input": 73,
-    "cache_read": 3056106,
-    "cache_write": 73118,
-    "output": 12246
-   },
+   "builder_tokens_split": "in SESSIONS-2.json",
+   "session_tokens": "in SESSIONS-2.json",
    "session_ms": "not reported",
-   "note": "B4 attempt 1 slice 2 (resumed from slice 1's hand-off; ready-made start and preflight OK). Builder returned paused at 17:37. On seed 1990 O1 to O5 pass (O1 mended: zero-movement mouse moves under the pointer lock reset the camera's idle time, B-248); O6 passes the fist and choke runs, the one-on-one still misses 5 of 37 layers (B-247 gave fight sounds a tail and the stepped picture a 150 ms wait); the ring got its own Reset (B-249). Seed 20261207 and route R not yet judged: a game page was killed for memory with three oracle processes at once, run at most two. Look pass not started. Read-only guard and commit guard clean over the pushed branch. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-2.json"
   },
   {
    "run": "hb-20261221-1743-build",
@@ -6577,24 +5164,14 @@
    "status": "building",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5 at maximum effort",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 16% at 2026-12-21T16:14+01:00",
+   "builder_why": "in SESSIONS-2.json",
    "checkpoint": "6fb705988",
    "builder_tokens": 273589,
    "builder_ms": 3598172,
-   "builder_tokens_split": {
-    "fresh_input": 230,
-    "cache_read": 22015954,
-    "cache_write": 271940,
-    "output": 117633
-   },
-   "session_tokens": {
-    "fresh_input": 58,
-    "cache_read": 2301345,
-    "cache_write": 70852,
-    "output": 11340
-   },
+   "builder_tokens_split": "in SESSIONS-2.json",
+   "session_tokens": "in SESSIONS-2.json",
    "session_ms": "not reported",
-   "note": "B4 attempt 1 slice 3 (preflight OK). Paused. The builder found O6's one on one misses came from late mix() reads, not same-named rows (B-250: a fight row's quiet tail now holds by the game's own steps on the stepped clock, the picture rests while a row holds; B-251: the hold's real-time cap raised to 30 s). Its own O6 probe on seed 1990 hears every layer on de214b8cabf5; the oracle itself has not judged that build. Seed 20261207 O1 to O3 pass on ffe010085190, O4 to O6 not judged; route R never judged. Read-only guard, hand-off check and commit guard clean. Tracker updated (u-202612211846). Model: Claude Opus 5.5."
+   "note": "in SESSIONS-2.json"
   },
   {
    "run": "hb-20261221-1846-build",
@@ -6606,25 +5183,15 @@
    "status": "building",
    "builder": "opus",
    "builder_model": "Claude Opus 5.5 at maximum effort",
-   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-21T18:14+01:00",
+   "builder_why": "in SESSIONS-2.json",
    "checkpoint": "fedbba6da",
    "builder_tokens": 223594,
    "builder_ms": 3668618,
-   "builder_tokens_split": {
-    "fresh_input": 235,
-    "cache_read": 18424291,
-    "cache_write": 196919,
-    "output": 86794
-   },
-   "session_tokens": {
-    "fresh_input": 90,
-    "cache_read": 4134320,
-    "cache_write": 87248,
-    "output": 18966
-   },
-   "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261221-1743-build and this one), from token_split.py --self",
+   "builder_tokens_split": "in SESSIONS-2.json",
+   "session_tokens": "in SESSIONS-2.json",
+   "session_tokens_note": "in SESSIONS-2.json",
    "session_ms": "not reported",
-   "note": "B4 attempt 1 slice 4, the attempt's last (preflight OK). Paused. B-252: the ring's man was drawn in the old prototype town, 3,000 m off, so never on screen; now drawn in the map's frame (src/render/sync.js), seen 2.2 m ahead. On build e9c8be78b093: seed 1990 O1 to O6 pass; seed 20261207 by route P O1 to O6 pass; route R fails O5 on seed 1990 (the ladder reaches set on but no strike after the reload; the builder suspects src/fight.js's state F is not saved with the world). Read-only guard, hand-off check and commit guard clean. Tracker updated (u-202612211948). Second role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-2.json"
   },
   {
    "run": "hb-20261221-1949-verify",
@@ -6635,15 +5202,10 @@
    "minutes": 23,
    "status": "red",
    "result": "attempt 1 failed at check 3 (route R, O5)",
-   "session_tokens": {
-    "fresh_input": 154,
-    "cache_read": 8849588,
-    "cache_write": 128887,
-    "output": 34850
-   },
-   "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self",
+   "session_tokens": "in SESSIONS-2.json",
+   "session_tokens_note": "in SESSIONS-2.json",
    "session_ms": "not reported",
-   "note": "Checked B4 after its four slices. Ready-made start in hand; build e9c8be78b093 made from stage-1-wip/B4 merged with stage-1-build. Check 1 clean. Check 2 seed 1990: O1 to O5 pass; O6 failed once (1 of 15 blow starts with no whoosh in the one on one) while two other oracle processes ran beside it, not re-run. Check 3 by --route pick: route R on seed 1990 fails O5 (stare, square up, threat, shove, set on, no strike after the reload), reproduced twice; the attempt fails there. No pictures judged (a machine fail), so the blind judge was not called; the failure picture is a record only. Not fresh to B4: this session's earlier roles wrote slices 3 and 4's briefs and ran their builder. Tracker updated (u-202612212010). Third role of this session. Model: Claude Opus 5.5."
+   "note": "in SESSIONS-2.json"
   },
   {
    "run": "hb-20261221-2043-review",
@@ -6654,13 +5216,8 @@
    "minutes": 23,
    "status": "done",
    "model": "Claude Opus 5.5",
-   "did": "review 19: three green parts played off their routes (cab R, street S, Chase S), 19 keyframes judged, five code pieces real; no new finding",
-   "session_tokens": {
-    "fresh_input": 117,
-    "cache_read": 6926867,
-    "cache_write": 135346,
-    "output": 23912
-   },
+   "did": "in SESSIONS-2.json",
+   "session_tokens": "in SESSIONS-2.json",
    "session_ms": "not reported"
   },
   {
@@ -7385,17 +5942,8 @@
    "by": "hb-20261208-1244-review",
    "at_builder_minutes": 341,
    "played": "none (no story or lab green yet): code only",
-   "code": "src/game/step.js thin; src/clock.js, src/game/time.js, src/drive.js, src/game/core.js real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A1",
-     "kind": "thin",
-     "row": "8.11.2",
-     "what": "the job queue is wired into the logic step but never fed (no add() anywhere), so the hourly town call, path planning and gossip run whole in one step; the bank's alpha is never read, so the renderer does not interpolate between steps",
-     "review": "build/REVIEWS/review-1.json"
-    }
-   ],
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-1.json"
   },
   {
@@ -7404,25 +5952,8 @@
    "by": "hb-20261208-2244-review",
    "at_builder_minutes": 473.2,
    "played": "none (no story or lab green yet): code only",
-   "code": "src/game/pieces/crew.js thin (A2); data/tools/validate_data.py thin (A3); src/game/tune/law.js, data/tools/check_map.py, src/game/tune/rivals.js real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A2",
-     "kind": "thin",
-     "row": "TP-02.2 TP-02.4",
-     "what": "Two crew rules can never change simulation state and four numbers have no reader: fate() reads s.rivalOffer (poaching) but no caller passes it; strain() reads s.paidShort for the paid-short sign but nothing sets m.paidShort since pay() was removed (B-048); crewCutShareOfTake, paidShortBelowShareOfCut, paidShortLoyaltyLost and paidFairLoyaltyGained in tune/econ.js are read nowhere. The dead-rules count reads zero only because the machine check cannot see an input no caller supplies or an unread table number.",
-     "review": "build/REVIEWS/review-2.json"
-    },
-    {
-     "n": 2,
-     "step": "A3",
-     "kind": "thin",
-     "row": "TP-03.x data/tools/",
-     "what": "The carried blueprint validator fails 3 of its checks in the game's tree (paper-map.svg and temper/tempers.json not carried) and silently skips the key-book and wave 2 cross-file checks whose helpers were not carried; nothing runs it, so a builder or verifier who did would read a broken tool as a data fault. Either carry what it needs, cut the checks that belong to later steps with a word saying so, or remove it in favour of harness/data_validator.py.",
-     "review": "build/REVIEWS/review-2.json"
-    }
-   ],
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-2.json"
   },
   {
@@ -7431,7 +5962,7 @@
    "by": "hb-20261209-0643-review",
    "at_builder_minutes": 614.2,
    "played": "none (no story or lab green yet): code only",
-   "code": "src/render/core.js, src/render/effects.js, src/render/sync.js, src/main.js, src/game/spine.js real (all A4a)",
+   "code": "in REVIEWS-1.json",
    "findings": [],
    "record": "build/REVIEWS/review-3.json"
   },
@@ -7440,26 +5971,9 @@
    "at": "2026-12-10T00:56:54+01:00",
    "by": "hb-20261210-0044-review",
    "at_builder_minutes": 858.1,
-   "played": "S01's walk at night (route N, seed 1990), S01's first talk an hour later (route H, seed 20261207), S01's core after a save and restore mid-walk (route S, seed 1990); 20 keyframes judged",
-   "code": "src/saving.js, src/main.js (A4 to A6 additions), src/save_screen.js, src/game/mapwalk.js (A4 to A6 additions), src/ax_options.js: all real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A5",
-     "kind": "rubric",
-     "rows": "5.2.4 6.7 6.1.2",
-     "what": "The talk with Sheila does not show Sheila. In every office and talk frame of talk-H-20261207 (frames 3 to 6) and walk-N-1990 frame 6 the harness reads one head, Frank's back, while the prompt and the panel name her; by the monitor channel Frank stops 2.41 m from her where 5.2.4 asks about 1.5 m with both facing. While the talk is open the use prompt and her earlier bark subtitle stay drawn above the panel, and the free-text field's hint is cut to 'Say something in your'. Rubric fails: action matching state and interface unclipped.",
-     "review": "build/REVIEWS/review-4.json"
-    },
-    {
-     "n": 2,
-     "step": "A4",
-     "kind": "rubric",
-     "rows": "1.1.1 6.1.1",
-     "what": "The title page does not fit a 1280 by 720 window: the paragraph under Quit is cut by the bottom edge mid-sentence and the LEDGER plate meets the top edge. Its words carry no data-door marks, so the harness's machine screen passes it unseen (carried in harness_due since the keyframe piece). Rubric fail: interface legible and unclipped.",
-     "review": "build/REVIEWS/review-4.json"
-    }
-   ],
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-4.json"
   },
   {
@@ -7467,19 +5981,10 @@
    "at": "2026-12-10T15:13:30+01:00",
    "by": "hb-20261210-1506-review",
    "at_builder_minutes": 1086.1,
-   "played": "S01's walk with a save and restore mid-walk (route S, seed 1990), S01's first talk an hour later (route H, seed 1990), S01's core at night (route N, seed 20261207); 20 keyframes judged",
-   "code": "src/render/grime.js, src/render/bloom.js, src/render/core.js (C5 additions), src/render/contact.js, src/render/effects.js (C5 additions): all real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A6",
-     "kind": "rubric",
-     "rows": "AX-06 6.4 4.12",
-     "what": "The pause page carries no data-door marks. Escape at night in the office brings the page up plainly (Mickey's Cars, Paused., Resume focused, eight more items), but none of its words are marked, so the harness's screen() reads no panel while control() says paused; the menus built in src/design_notes.js and the save and load pages are unmarked the same way (only prompts, subtitles and the talk panel carry marks). A hidden twin or a gate's machine screen judging the pause, its Resume or a save page by screen() cannot see them. Rubric fail: action matching state (machine), on core-N-20261207 frame 6.",
-     "review": "build/REVIEWS/review-5.json"
-    }
-   ],
-   "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title page cut) seen again, still open",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
+   "carried": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-5.json"
   },
   {
@@ -7487,35 +5992,10 @@
    "at": "2026-12-14T15:05:00+01:00",
    "by": "hb-20261214-1442-review",
    "at_builder_minutes": 1210.1,
-   "played": "S01's walk at night (route N, seed 20261207), S01's core with a save and restore mid-walk then Save and quit and Continue on a fresh page (route S, seed 20261207), the grey-day look at night (route N, seed 20261207); 23 keyframes judged; and a save inside Mickey's continued (seed 1990, no keyframes)",
-   "code": "src/game/mapstand.js thin (A5); src/game/law.js thin (A3); src/player.js (A1 additions), src/render/maptown.js (C5 additions), src/audio.js (A6 additions) real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A5",
-     "kind": "thin",
-     "rows": "5.2.4 6.4 7.8 TP-06.5",
-     "what": "A save made while Frank is inside Mickey's strands Sheila there for good. src/game/mapstand.js keeps each person's place in the town's own frame only in memory (BACK), while the save writes her as she stands in the map room (space mickeys_office, mapRoom set). After Save and quit to the title and Continue on a fresh page, Frank leaves the office and unstandRoom finds no record to put back: Sheila stays in space mickeys_office at the map room's counter (126.52, 11.82) with mapRoom cleared, where the rest of the town's systems never look, and an hour of game time later she is still there (seed 1990; build/artifacts/review-6/room-log.json). The autosave after every deed makes this a common path once deeds happen indoors.",
-     "review": "build/REVIEWS/review-6.json"
-    },
-    {
-     "n": 2,
-     "step": "A3",
-     "kind": "thin",
-     "rows": "TP-03.x (numbers only in data files, each with its src)",
-     "what": "A3's lift of src/game/law.js's numbers into data/tune.json is mechanical: 29 rows named by value or by their call (code.law.t, code.law.d_1p25, code.law.metres_99, code.law.hour_now_17, code.law.max_arg_0) that say nothing of what they tune, and stage and kind numbers turned into tunables: code.law.stage (3) decides which Ellis stage sends the police car and code.law.owed (3) which owed step is 'witnessed killing', while their siblings in the same lines (stage === 1, owed === 2) stay in code. Changing either row in data would quietly rewire DS Ellis's steps. Identifiers belong in code or as named constants; tuning numbers need names that say what they tune.",
-     "review": "build/REVIEWS/review-6.json"
-    },
-    {
-     "n": 3,
-     "step": "A4a",
-     "kind": "rubric",
-     "rows": "5.12 canon content rule",
-     "what": "The two radio sets on the desk behind Mickey's counter read as a pair of large dice. src/render/maptown.js draws a radio's texture as a dark face with four cream circles in a square, on every face of a near-cube (0.2 to 0.4 m), so each shows four pips. The canon's content rule bars gambling shown, and the cab office's radio, the town's working link to the cabs, cannot be read as a radio. Rubric fail: scene readable, in every office frame of all three sets.",
-     "review": "build/REVIEWS/review-6.json"
-    }
-   ],
-   "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title cut: the title as launched now fits, the title after quitting still cut) and review 5's against A6 (the pause page unmarked) seen again, still open",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
+   "carried": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-6.json"
   },
   {
@@ -7523,20 +6003,10 @@
    "at": "2026-12-14T20:03:00+01:00",
    "by": "hb-20261214-1956-review",
    "at_builder_minutes": 1399.1,
-   "played": "S01's walk with a save and restore mid-walk (route S, seed 1990), S01's core at night then Save and quit and Continue on a fresh page (route N, seed 1990), the grey-day look at night (route N, seed 1990); 23 keyframes judged",
-   "code": "src/game/pieces/fights.js thin (A2); src/game/outfit.js (A1), src/game/spine_files.js (C5's change), data/tools/render_map.py (A3), src/narrate.js (A6) real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A2",
-     "kind": "thin",
-     "rows": "TP-02.2 (layer 2: every rule piece function called by game code and every field it returns read)",
-     "what": "Three of the fights piece's six rules are reached by no game code. src/game/pieces/fights.js says in its first line that every function is called by game code and every field it returns is read, but stands() (the other man's nerve), breath() and odds() are only listed in src/game/fightx.js's hook table (hook.rules), which nothing in the game reads; only incoming(), counter() and mayLayHandsOn() are called in play (the boxing club's spar and the quiet blow). harness/dead_rules.mjs reads zero on this build because it counts the table's reference as a call; BUILD-METHOD 4.5 counts a reader as live only if it changes simulation state. Either the fight systems call them (B4 builds the fight core) with a word saying which step owns them, or the piece's header and the dead-rules count say they wait for B4.",
-     "seen": "code reading on stage-1-build 7868a700a; node harness/dead_rules.mjs --src src: DEAD RULES 0; grep: no caller of F.stands, F.breath or F.odds outside the hook table",
-     "review": "build/REVIEWS/review-7.json"
-    }
-   ],
-   "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title after quitting cut) and review 6's against A4a (radios as dice) seen again, still open",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
+   "carried": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-7.json"
   },
   {
@@ -7544,29 +6014,10 @@
    "at": "2026-12-15T01:51:00+01:00",
    "by": "hb-20261215-0142-review",
    "at_builder_minutes": 1642.1,
-   "played": "S01's walk an hour later (route H, seed 1990), S01's core at night then Save and quit and Continue on a fresh page (route N, seed 20261207), the grey-day look with a reload before the door (route R, seed 1990); 23 keyframes judged",
-   "code": "src/game/cars.js thin (A3's lift); src/qr/vehicle.js, src/map.js, src/render/actors.js, src/game/cast/feel.js (A1) real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A5",
-     "kind": "rubric",
-     "rows": "6.1.2 AX-01 4.12",
-     "what": "Lines spoken in the street and the game's own notices are drawn as subtitles that the harness cannot read. src/ui.js sub(), which draws every bark, hint and notice (Sheila's 'A word, when you're ready.', the first save notice, the dark hint 'In the dark, standing still is the hiding...'), sets no data-door marks; A5 marked only the talk panel's lines (talkLine). So screen().subtitles reads empty in every frame where such a line is drawn: walk-H-1990 frames 2 and 6, core-N-20261207 frames 2 and 4, core-N-20261207-b frames 2 and 3, look-R-1990 frame 6. A hidden twin, a bot or a gate's machine screen cannot hear Sheila call Frank over, nor check that a spoken line names its speaker. Rubric fail: action matching state (machine).",
-     "seen": "keyframes.json reads in build/artifacts/review-8; src/ui.js sub() at line 262 against talkLine() at line 611; picture build/diag/review-8-f1.jpg",
-     "review": "build/REVIEWS/review-8.json"
-    },
-    {
-     "n": 2,
-     "step": "A3",
-     "kind": "thin",
-     "rows": "TP-03 (numbers only in data files, each with its src)",
-     "what": "Review 6's finding against A3 named law.js's 29 mechanically lifted rows; the lift is the same across the game: 570 of data/tune.json's 1,689 rows are 'code.*' rows named by their value or by the call they sat in (code.cars.abs_4p6, code.cars.z_37p4, code.cars.hyp_arg_2), each with src 'carried from code at A3 ... builder's first value', no unit, and positions in the old town's frame turned into tunables. Mending law.js alone leaves the other 541. Each row needs a name that says what it tunes, a unit and a real source, or to go back into code as a named constant when it is an identifier or a place.",
-     "seen": "python3 over data/tune.json on stage-1-build 0795d2b05: 570 rows with key 'code.' and src 'carried from code at A3'; src/game/cars.js lines 20 to 41",
-     "review": "build/REVIEWS/review-8.json"
-    }
-   ],
-   "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title cut after quitting), review 5's against A6 (the pause page unmarked) and review 6's against A4a (radios as dice) seen again, still open",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
+   "carried": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-8.json"
   },
   {
@@ -7574,21 +6025,11 @@
    "at": "2026-12-15T16:05:00+01:00",
    "by": "hb-20261215-1512-review",
    "at_builder_minutes": 1959.1,
-   "played": "S01's walk with a reload before the door (route R, seed 20261207), the grey-day look an hour later (route H, seed 20261207), S01's first talk with a reload (route R, seed 1990); 20 keyframes judged",
-   "code": "src/render/grime.js, look.js, maptown.js, src/main.js, src/render/figures.js (C5b) real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "C5b",
-     "kind": "rubric",
-     "rows": "LOOK-F01-POST 5.12.2 (B-152's stepped-clock measure frame); 4.12 keyframes",
-     "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state.",
-     "seen": "walk-R-20261207 1, look-H-20261207 1, talk-R-1990 1 (keyframes.json reads: control movesFrank true, no person); picture build/diag/review-9-f1.jpg",
-     "review": "build/REVIEWS/review-9.json"
-    }
-   ],
-   "carried": "review 4's finding 1 against A5 (Sheila not shown; the prompt over the open talk), review 6's against A4a (radios as dice) and review 8's finding 1 against A5 (street lines unread) seen again, still open",
-   "independence": "second role of its session, after a C6 verification; read no notes of the steps played",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
+   "carried": "in REVIEWS-1.json",
+   "independence": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-9.json"
   },
   {
@@ -7596,133 +6037,36 @@
    "at": "2026-12-15T23:50:00+01:00",
    "by": "hb-20261215-2313-review",
    "at_builder_minutes": 2149.1,
-   "played": "C5's look at night (route N, seed 20261207), S01's walk at night (route N, seed 1990), S01's first talk by pad (route P, seed 20261207); 20 keyframes judged",
-   "code": "src/game/spine.js (A3), src/game/cast/crime.js, src/game/kinds/fightx.js, src/game/crew.js, src/game/kinds_all.js (A1) real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A4",
-     "kind": "rubric",
-     "rows": "5.8.1 (the camera, built at A4); 4.12 keyframes",
-     "what": "On the quay the camera stands with a tall blue board on the quay edge between it and Frank, so he is hidden while he walks: in all three sets the third keyframe (by day on seed 20261207 and at night on seeds 20261207 and 1990, each 3,000 steps into the walk) shows the board's face filling the lower left and middle of the page, with screen() placing a person at the page's middle (0.50, 0.51); by day only a sliver of Frank shows past its edge. 5.8.1 keeps the camera off walls with him in view (A4 builds 5.8.1). Rubric fail: people grounded and action matching state."
-    },
-    {
-     "n": 2,
-     "step": "A1",
-     "kind": "canon",
-     "rows": "canon.md (the lead renamed Frank, 24 Nov 2026); STAGE-1-PROMPT heading 3 ('Tom reads Frank')",
-     "what": "The game calls its hero Tom in words a player reads, though canon renamed him Frank on 24 Nov 2026 (canon.md: 'Frank, then Frankie ... was Tom, then Tommy'): src/scenes.js (\"You're Tom. June Suddaby...\", \"Go home, Tom. It'll keep till Monday.\", \"Right then, Tom.\", notes such as \"She knew Tom by his walk.\"), and the kinds of act whose truth() words are read out in talk (src/talk_lines.js line 652), the street's sightings and the police statements: src/game/kinds/fightx.js ('Tom went a few rounds with the gloves on at the boxing club', 'Tom struck ... from behind') and its fellows under src/game/kinds/. About 180 code lines outside comments name Tom. Heading 3's 'Tom reads Frank' is how a builder reads old sources, never leave to show Tom on screen."
-    },
-    {
-     "n": 3,
-     "step": "A3",
-     "kind": "canon",
-     "rows": "canon.md (the lead renamed Frank, 24 Nov 2026); data/rooms.json",
-     "what": "Room names a player reads in the use prompt still call the hero Tom: data/rooms.json 'The flat: bedroom (Tom's)' (seen in the prompt 'Through the door to The flat: bedroom (Tom's)' in Mickey's stair hall) and the label \"Tom's things in\"; canon renamed him Frank on 24 Nov 2026."
-    }
-   ]
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json"
   },
   {
    "n": 11,
    "at": "2026-12-16T16:53+01:00",
    "by": "hb-20261216-1618-review",
    "at_builder_minutes": 2327.1,
-   "played": "A4's walk by pad (route P, seed 1990), C5b's street at night (route N, seed 20261207), A6's core with a save and Continue mid-way (route S, seed 20261207); 21 keyframes judged",
-   "code": "src/game/cast/rise.js, acts.js, life.js, src/render/cars.js, src/game/sim/one-sim.mjs (A1) real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A1",
-     "kind": "rubric",
-     "rows": "src/game/rise.js GREET (lifted at A1); the town's greetings follow the hour (src/talk_lines.js line 559, src/game/foot.js line 81)",
-     "what": "The street greeting of rise.js says \"Morning.\" whatever the hour: GREET.neutral's second line is a fixed '\"Morning.\"', picked by day and name length, with no hour check, while foot.js and talk_lines.js put a greeting right by the hour. Seen at 18:14 in the dusk on seed 20261207: WAYNE HARRISON \"Morning.\" as a subtitle, with no one in the picture. Rubric fail: action matching state.",
-     "seen": "street-N-20261207 4; picture build/diag/review-11-f1.jpg"
-    },
-    {
-     "n": 2,
-     "step": "A5",
-     "kind": "rubric",
-     "rows": "6.1.2 and AX-01 (a spoken line is a subtitle, its speaker named); src/index.html '#talk .log .me' and the log's subtitle box (A5)",
-     "what": "In the talk panel Frank's own said line is drawn dark blue (#3a4a7a) on the log's grey subtitle box at the default box setting: measured about 1.9 to 1 contrast, so 'Hello there.' is hard to read, while Sheila's answer beside it is dark on light. Rubric fail: interface legible.",
-     "seen": "core-S-20261207 6; picture build/diag/review-11-f2.jpg"
-    }
-   ]
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json"
   },
   {
    "n": 12,
    "at": "2026-12-17T04:45+01:00",
    "by": "hb-20261217-0416-review",
    "at_builder_minutes": 2559.0,
-   "played": "B1's Turns drill by pad (route P, seed 20261207), A5's talk by pad (P, 1990), A6's core by pad with Save and quit and Continue (P, 20261207); 20 keyframes judged",
-   "code": "src/save_screen.js, src/render/rig.js, src/game/spine.js twice real; src/audio.js voice() thin",
-   "findings": [
-    {
-     "n": 1,
-     "step": "A6",
-     "kind": "rubric",
-     "rows": "AX-07 (quitting saves); 1.1.1; A6 Routes P; src/main.js the pause's 'Save and quit to the title' and the title's Continue",
-     "what": "By pad, Save and quit to the title does not keep the week as it stood. Seed 20261207, the frozen S01 walk under route P to Mickey's door (16:44, minute 1004.2, tick 8,182); Start, the pause's 'Save and quit to the title' by the pad's down and A; the storage carried to a fresh page; Continue: Monday. Frank came back on the quay road near the landing at 16:23 (minute 983.0, tick 5,641), 2,541 steps before the quit, so Continue loaded an older save. A6-O2 passes the same flow by keys. Rubric fail: action matching state.",
-     "review": "build/REVIEWS/review-12.json"
-    },
-    {
-     "n": 2,
-     "step": "B1",
-     "kind": "rubric",
-     "rows": "6.11.1, 6.11.2 (the walking lab, LAB-WALK-TURNS); src/labs.js",
-     "what": "The walking lab's Turns drill is drawn almost black: 81% of each drill frame near black at the lab clock's 15:36, the terrace a silhouette against a dusk sky, and the camera puts a lamp post between it and Frank, so he is a dark shape with no feet seen. Rubric fail: scene readable and people grounded, in frames 2 to 5.",
-     "review": "build/REVIEWS/review-12.json"
-    },
-    {
-     "n": 3,
-     "step": "B1",
-     "kind": "rubric",
-     "rows": "6.11.2 (drills by pad and keys); VERB-BOOK the pad; src/labs.js drill instructions",
-     "what": "Played by pad, the drill's instruction names keyboard keys only ('Turn left: hold A', 'Turn right: hold D'); on a pad A is the face button, not a turn. Only Reset names the pad (Y). Rubric fail: action matching state.",
-     "review": "build/REVIEWS/review-12.json"
-    },
-    {
-     "n": 4,
-     "step": "A5",
-     "kind": "rubric",
-     "rows": "6.1.2 (the talk panel); 1.1.1 and VERB-BOOK the pad; src/ui.js openTalk, src/index.html",
-     "what": "Played by pad, the talk panel's help line says 'Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger': keyboard keys only, while outside the talk the prompts draw the pad's A and LB. Rubric fail: action matching state.",
-     "review": "build/REVIEWS/review-12.json"
-    },
-    {
-     "n": 5,
-     "step": "A5",
-     "kind": "code",
-     "rows": "5.6.1 (COVERAGE-1: 'the subtitle alone until a file arrives'); src/audio.js voice()",
-     "what": "Thin: voice() says 'every subtitle comes with its audio (a voice in the mix, as long as the line)' but plays 2 to 14 sawtooth blips 0.11 s apart, at most about 1.5 s whatever the line's length, pitched by the length of the speaker's name; 5.6.1's row says the subtitle alone until the prepared voice file comes from his PC. A stand-in sound under every line, and shorter than the line it claims to match.",
-     "review": "build/REVIEWS/review-12.json"
-    }
-   ]
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json"
   },
   {
    "n": 13,
    "at": "2026-12-17T09:04+01:00",
    "by": "hb-20261217-0843-review",
    "at_builder_minutes": 2709.0,
-   "played": "C5's look by pad (route P, seed 1990; H refused by the harness on this start), A5's talk with a reload before the consequence (route R, seed 20261207), B2's cab in the Driving yard by pad (route P, seed 1990); 20 keyframes judged",
-   "code": "src/qr/cab.js, src/qr/collide.js, src/game/hour1.js, src/state.js, src/game/kinds/jobsx.js real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "B2",
-     "kind": "rubric",
-     "rows": "verb:drive (VERB-BOOK the pad); 1.1.1; B2 Proves lab-driving; B3b's Finish (every prompt names the control in his hands, not yet built)",
-     "what": "Played by pad, the Driving yard's in-cab prompt draws the keyboard's E for Get out. Seed 1990, route P: Labs and the Driving yard reached by five pad presses and no key, control given in the cab, and the one prompt on the page is 'E Get out'. Outside the yard the street's prompts already draw the pad's A for a pad player (look-P-1990 frame 7). Rubric fail: action matching state.",
-     "review": "build/REVIEWS/review-13.json"
-    },
-    {
-     "n": 2,
-     "step": "B2",
-     "kind": "rubric",
-     "rows": "verb:drive; 1.2.1 (the cab's handling); B2 Reads CAR.md (the cab's look from the study's car); src/render/sync.js line 347, src/render/parkedcars.js line 9",
-     "what": "In the Driving yard the cab's brake lamps never light. With the pad's LT held from step 300 and the cab slowing from about 13 mph, its tail lamps at step 351 are the same dull red as at rest (measured mean (126, 61, 54) against (123, 32, 37) and (129, 34, 38) in the frames before and after). sync.js holds the street cab's lamps off whenever the yard runs (carLights(S.cab, ... !labDrive ...)), and the yard's own cab, parkedcars.js buildCab, says 'Not ported: ... lit lamps'. A car braking with no brake light does not match its state. Rubric fail: action matching state.",
-     "review": "build/REVIEWS/review-13.json"
-    }
-   ],
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-13.json"
   },
   {
@@ -7730,34 +6074,9 @@
    "at": "2026-12-17T16:08+01:00",
    "by": "hb-20261217-1542-review",
    "at_builder_minutes": 2916.2,
-   "played": "C5b's street along S01's walk after an hour waited (route H, seed 1990), A6's core with a reload before Mickey's door, then Save and quit and Continue on a fresh page (route R, seed 20261207), B1's Camera re-centre drill with a reload inside it (route R, seed 1990); 20 keyframes judged",
-   "code": "src/render/parkedcars.js, src/main.js, src/saving.js, src/render/sync.js real; src/audio.js thin",
-   "findings": [
-    {
-     "n": 1,
-     "step": "C5b",
-     "kind": "rubric",
-     "rows": "C5b Finish (far haze, sun glare; the grey day); LOOK-F01-GROUND, LOOK-F01-POST",
-     "what": "On The Quay in the grey day the water beside the quay is drawn as a flat near-white sheet. Seed 1990, route H, minute 1031 (17:11, overcast, no sun): over rows 450 to 600 at the frame's right the water's mean is (204, 202, 200) against the sky's (139, 134, 133), with no ripple or reflection in it; water seen steeply down from the quay brighter than the sky it reflects reads as fog or glare. Rubric fail: scene readable.",
-     "review": "build/REVIEWS/review-14.json"
-    },
-    {
-     "n": 2,
-     "step": "B3",
-     "kind": "code",
-     "rows": "5.5.5; SND-08 (data/sounds.json car_engine); src/audio.js audioStep lines 519 to 521 and cabAudio",
-     "what": "Thin: two engines sound in the cab. B3's car_engine (cabAudio, by rpm) plays, and A1's unnamed stand-in sawtooth (engO, gain 0.055 while G.tom.inCar, pitched 48 + 9 x speed) still plays under it, on the effects bus with no ledgerSound, so mix() never hears it.",
-     "review": "build/REVIEWS/review-14.json"
-    },
-    {
-     "n": 3,
-     "step": "B1",
-     "kind": "rubric",
-     "rows": "6.11.2 Camera re-centre; LAB-WALK; data/labs.json LAB-WALK-RECENTRE start.hour 4 ('builder's first value')",
-     "what": "The Camera re-centre drill starts at 04:00 and is drawn almost black: seed 1990, route R, frames 3 to 6 are 74 to 77% near black (mean luma 12 to 13), the pavement, wall and Frank one dark mass; Frank is not visible in frame 4. A drill about the camera behind Frank cannot be read. Extends review 12's finding against the Turns drill to a second drill. Rubric fail: scene readable, people grounded.",
-     "review": "build/REVIEWS/review-14.json"
-    }
-   ],
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-14.json"
   },
   {
@@ -7765,8 +6084,8 @@
    "at": "2026-12-18T02:10+01:00",
    "by": "hb-20261218-0150-review",
    "at_builder_minutes": 3152.4,
-   "played": "A4's walk from New game to Mickey's door with a reload inside it (route R, seed 1990); B2's cab driven through its recorded input with a reload inside it (route R, seed 20261207); B3's Chase drill by the pad (route P, seed 1990); 18 keyframes judged, no rubric fail",
-   "code": "src/render/bloom.js, src/game/time.js, src/game/pieces/crew.js, src/game/tune/feel.js real; src/game/rivals.js thin (review 8's open finding against A3, seen again)",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
    "findings": [],
    "review": "build/REVIEWS/review-15.json"
   },
@@ -7775,20 +6094,10 @@
    "at": "2026-12-18T19:00+01:00",
    "by": "hb-20261218-1843-review",
    "at_builder_minutes": 3402.0,
-   "played": "B3's Fare stop drill by pad (route P, seed 1990), A4's walk by pad (P, 20261207), B2f's mended Driving yard by pad with the reviewer's own input on its Finish lines (P, 20261207); 18 keyframes judged",
-   "code": "src/qr/world.js, src/render/sync.js, src/game/mapwalk.js, src/drive.js, src/qr/params.js (B2f) real",
-   "findings": [
-    {
-     "n": 1,
-     "step": "B3",
-     "kind": "rubric",
-     "rows": "1.2.3 (door to seated 1.5 to 2.5 s; the reference's get-in is seen, not waited); verb:getin; B3 Builds 1.2.3 and verb:getin; src/player.js carKey and stepCarMove (lines 384 to 450); data/labs.json drive_yard.getin enter_steps 120",
-     "what": "Getting into the cab is a wait, not a get-in. From the press, Frank stands frozen where he was (by seed 1990, by keys and by pad: his place unchanged at 1.6 m off the cab's centre by its right rear wheel, not at the driver's door), the 'Get in' prompt still offered, for the whole 120 logic steps of data/labs.json drive_yard.getin; on the 120th step stepCarMove sets inCar and moves him into the seat at once, while the Fare stop banner already says 'Drive off'. Nothing in player.js tells the picture a get-in is under way (carMove is private to it), so no door opens and he never moves to it or sits. The 1.5 to 2.5 s of 1.2.3 is met by a timer with a still picture, the same as an unresponsive game. Rubric fail: action matching state (fare-P-1990 frame 3; picture build/diag/review-16-f1.jpg: step 60 and step 160 after the press).",
-     "seen": "fare-P-1990 3; a probe by keys on seed 1990 read every 5 steps: inCar false and Frank at (24.60, 42.00) from the press to step 115, inCar true at (23.00, 42.00) at step 120, the prompt turning to Get out at step 125; the drawn Frank in the same pose at steps 60 and 120",
-     "review": "build/REVIEWS/review-16.json"
-    }
-   ],
-   "carried": "review 4's finding 1 against A4 (the title's last line at the bottom edge), review 10's finding 1 against A4 (the blue board between the camera and Frank on the landing), review 9's finding 1 against C5b (the picture not redrawn when control comes back, seen again at a drill's start) and review 13's finding 1 against B2 (the in-cab prompt drawing E for a pad player) seen again, still open. Seen, not counted (B3b's, not yet built): the drill banners naming keys (press E, hold W, hold S then press F) to a pad player, the cab's prompt naming A for Get out where the pad's Get out is Y, and the title's 'Keyboard and mouse.'",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
+   "findings": "in REVIEWS-1.json",
+   "carried": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-16.json"
   },
   {
@@ -7796,20 +6105,20 @@
    "at": "2026-12-19T07:50+01:00",
    "by": "hb-20261219-0720-review",
    "at_builder_minutes": 3645.0,
-   "played": "A6's core by pad with Save and quit and Continue (P, 20261207), A5's talk by pad (P, 1990), B3's Fare stop drill by pad (P, 1990); 21 keyframes judged (6, 7 and 8), plus 3 of the core's first page seen",
-   "code": "src/qr/cab.js, src/render/dress.js, src/render/core.js, src/render/look.js, src/qr/params.js (B3f) real",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
    "findings": [],
-   "note": "no new finding; one rubric fail seen again (Sheila out of the picture in the talk, review 4's open finding against A5), not counted twice; the street near black after dark is C7's, not yet built. Not fresh: this session's earlier roles verified B3f"
+   "note": "in REVIEWS-1.json"
   },
   {
    "n": 18,
    "at": "2026-12-21T15:13+01:00",
    "by": "hb-20261221-1443-review",
    "at_builder_minutes": 4481.0,
-   "played": "C5's look an hour on (H, 20261207), C5b's street by pad (P, 20261207), B3's Chase drill by pad (P, 20261207; R not applied, past the drill's end); 22 keyframes judged",
-   "code": "src/design_notes.js, src/ledger_screen.js, src/fares.js, src/talk_lines.js, src/ui.js (B3b) real",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
    "findings": [],
-   "note": "no new finding; review 10's open finding against A4 (the blue board hiding Frank on The Quay) seen again, not counted twice",
+   "note": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-18.json"
   },
   {
@@ -7817,10 +6126,10 @@
    "at": "2026-12-21T21:04+01:00",
    "by": "hb-20261221-2043-review",
    "at_builder_minutes": 4706.3,
-   "played": "B2's cab by its recorded input with a reload inside it (route R, seed 20261207; N refused, the yard's clock stands still), C5b's street along S01's walk with a save and restore (S, 1990), B3f's mended Chase drill with a save and restore (S, 1990); 19 keyframes judged",
-   "code": "src/game/pieces/rivals.js, src/game/count.js, src/routines.js, src/talk.js, src/game/cast/fightx.js (an empty slot until the fight steps) real",
+   "played": "in REVIEWS-1.json",
+   "code": "in REVIEWS-1.json",
    "findings": [],
-   "note": "no new finding; review 9's open finding against C5b (the picture not redrawn when control comes) seen again on the Labs path (the Driving yard and the Chase drill open on the title's street), not counted twice, its mend should cover that path; review 14's (the pale water) seen again; no game code changed since review 18",
+   "note": "in REVIEWS-1.json",
    "record": "build/REVIEWS/review-19.json"
   },
   {

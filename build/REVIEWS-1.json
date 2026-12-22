@@ -1,0 +1,449 @@
+{
+ "about": "Reviews of build/STATE.json from 2026-12-08 to 2026-12-21, whole and unchanged, moved here by state_split.py on 2026-12-22 to keep that file under its cap. They stay there with their long parts replaced by 'in REVIEWS-1.json'. Nothing is added here.",
+ "reviews": [
+  {
+   "n": 1,
+   "at": "2026-12-08T12:46:50+01:00",
+   "by": "hb-20261208-1244-review",
+   "at_builder_minutes": 341,
+   "played": "none (no story or lab green yet): code only",
+   "code": "src/game/step.js thin; src/clock.js, src/game/time.js, src/drive.js, src/game/core.js real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A1",
+     "kind": "thin",
+     "row": "8.11.2",
+     "what": "the job queue is wired into the logic step but never fed (no add() anywhere), so the hourly town call, path planning and gossip run whole in one step; the bank's alpha is never read, so the renderer does not interpolate between steps",
+     "review": "build/REVIEWS/review-1.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-1.json"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-08T22:48:38+01:00",
+   "by": "hb-20261208-2244-review",
+   "at_builder_minutes": 473.2,
+   "played": "none (no story or lab green yet): code only",
+   "code": "src/game/pieces/crew.js thin (A2); data/tools/validate_data.py thin (A3); src/game/tune/law.js, data/tools/check_map.py, src/game/tune/rivals.js real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A2",
+     "kind": "thin",
+     "row": "TP-02.2 TP-02.4",
+     "what": "Two crew rules can never change simulation state and four numbers have no reader: fate() reads s.rivalOffer (poaching) but no caller passes it; strain() reads s.paidShort for the paid-short sign but nothing sets m.paidShort since pay() was removed (B-048); crewCutShareOfTake, paidShortBelowShareOfCut, paidShortLoyaltyLost and paidFairLoyaltyGained in tune/econ.js are read nowhere. The dead-rules count reads zero only because the machine check cannot see an input no caller supplies or an unread table number.",
+     "review": "build/REVIEWS/review-2.json"
+    },
+    {
+     "n": 2,
+     "step": "A3",
+     "kind": "thin",
+     "row": "TP-03.x data/tools/",
+     "what": "The carried blueprint validator fails 3 of its checks in the game's tree (paper-map.svg and temper/tempers.json not carried) and silently skips the key-book and wave 2 cross-file checks whose helpers were not carried; nothing runs it, so a builder or verifier who did would read a broken tool as a data fault. Either carry what it needs, cut the checks that belong to later steps with a word saying so, or remove it in favour of harness/data_validator.py.",
+     "review": "build/REVIEWS/review-2.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-2.json"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-09T06:45:58+01:00",
+   "by": "hb-20261209-0643-review",
+   "at_builder_minutes": 614.2,
+   "played": "none (no story or lab green yet): code only",
+   "code": "src/render/core.js, src/render/effects.js, src/render/sync.js, src/main.js, src/game/spine.js real (all A4a)",
+   "findings": [],
+   "record": "build/REVIEWS/review-3.json"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-10T00:56:54+01:00",
+   "by": "hb-20261210-0044-review",
+   "at_builder_minutes": 858.1,
+   "played": "S01's walk at night (route N, seed 1990), S01's first talk an hour later (route H, seed 20261207), S01's core after a save and restore mid-walk (route S, seed 1990); 20 keyframes judged",
+   "code": "src/saving.js, src/main.js (A4 to A6 additions), src/save_screen.js, src/game/mapwalk.js (A4 to A6 additions), src/ax_options.js: all real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "5.2.4 6.7 6.1.2",
+     "what": "The talk with Sheila does not show Sheila. In every office and talk frame of talk-H-20261207 (frames 3 to 6) and walk-N-1990 frame 6 the harness reads one head, Frank's back, while the prompt and the panel name her; by the monitor channel Frank stops 2.41 m from her where 5.2.4 asks about 1.5 m with both facing. While the talk is open the use prompt and her earlier bark subtitle stay drawn above the panel, and the free-text field's hint is cut to 'Say something in your'. Rubric fails: action matching state and interface unclipped.",
+     "review": "build/REVIEWS/review-4.json"
+    },
+    {
+     "n": 2,
+     "step": "A4",
+     "kind": "rubric",
+     "rows": "1.1.1 6.1.1",
+     "what": "The title page does not fit a 1280 by 720 window: the paragraph under Quit is cut by the bottom edge mid-sentence and the LEDGER plate meets the top edge. Its words carry no data-door marks, so the harness's machine screen passes it unseen (carried in harness_due since the keyframe piece). Rubric fail: interface legible and unclipped.",
+     "review": "build/REVIEWS/review-4.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-4.json"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-10T15:13:30+01:00",
+   "by": "hb-20261210-1506-review",
+   "at_builder_minutes": 1086.1,
+   "played": "S01's walk with a save and restore mid-walk (route S, seed 1990), S01's first talk an hour later (route H, seed 1990), S01's core at night (route N, seed 20261207); 20 keyframes judged",
+   "code": "src/render/grime.js, src/render/bloom.js, src/render/core.js (C5 additions), src/render/contact.js, src/render/effects.js (C5 additions): all real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A6",
+     "kind": "rubric",
+     "rows": "AX-06 6.4 4.12",
+     "what": "The pause page carries no data-door marks. Escape at night in the office brings the page up plainly (Mickey's Cars, Paused., Resume focused, eight more items), but none of its words are marked, so the harness's screen() reads no panel while control() says paused; the menus built in src/design_notes.js and the save and load pages are unmarked the same way (only prompts, subtitles and the talk panel carry marks). A hidden twin or a gate's machine screen judging the pause, its Resume or a save page by screen() cannot see them. Rubric fail: action matching state (machine), on core-N-20261207 frame 6.",
+     "review": "build/REVIEWS/review-5.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title page cut) seen again, still open",
+   "record": "build/REVIEWS/review-5.json"
+  },
+  {
+   "n": 6,
+   "at": "2026-12-14T15:05:00+01:00",
+   "by": "hb-20261214-1442-review",
+   "at_builder_minutes": 1210.1,
+   "played": "S01's walk at night (route N, seed 20261207), S01's core with a save and restore mid-walk then Save and quit and Continue on a fresh page (route S, seed 20261207), the grey-day look at night (route N, seed 20261207); 23 keyframes judged; and a save inside Mickey's continued (seed 1990, no keyframes)",
+   "code": "src/game/mapstand.js thin (A5); src/game/law.js thin (A3); src/player.js (A1 additions), src/render/maptown.js (C5 additions), src/audio.js (A6 additions) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A5",
+     "kind": "thin",
+     "rows": "5.2.4 6.4 7.8 TP-06.5",
+     "what": "A save made while Frank is inside Mickey's strands Sheila there for good. src/game/mapstand.js keeps each person's place in the town's own frame only in memory (BACK), while the save writes her as she stands in the map room (space mickeys_office, mapRoom set). After Save and quit to the title and Continue on a fresh page, Frank leaves the office and unstandRoom finds no record to put back: Sheila stays in space mickeys_office at the map room's counter (126.52, 11.82) with mapRoom cleared, where the rest of the town's systems never look, and an hour of game time later she is still there (seed 1990; build/artifacts/review-6/room-log.json). The autosave after every deed makes this a common path once deeds happen indoors.",
+     "review": "build/REVIEWS/review-6.json"
+    },
+    {
+     "n": 2,
+     "step": "A3",
+     "kind": "thin",
+     "rows": "TP-03.x (numbers only in data files, each with its src)",
+     "what": "A3's lift of src/game/law.js's numbers into data/tune.json is mechanical: 29 rows named by value or by their call (code.law.t, code.law.d_1p25, code.law.metres_99, code.law.hour_now_17, code.law.max_arg_0) that say nothing of what they tune, and stage and kind numbers turned into tunables: code.law.stage (3) decides which Ellis stage sends the police car and code.law.owed (3) which owed step is 'witnessed killing', while their siblings in the same lines (stage === 1, owed === 2) stay in code. Changing either row in data would quietly rewire DS Ellis's steps. Identifiers belong in code or as named constants; tuning numbers need names that say what they tune.",
+     "review": "build/REVIEWS/review-6.json"
+    },
+    {
+     "n": 3,
+     "step": "A4a",
+     "kind": "rubric",
+     "rows": "5.12 canon content rule",
+     "what": "The two radio sets on the desk behind Mickey's counter read as a pair of large dice. src/render/maptown.js draws a radio's texture as a dark face with four cream circles in a square, on every face of a near-cube (0.2 to 0.4 m), so each shows four pips. The canon's content rule bars gambling shown, and the cab office's radio, the town's working link to the cabs, cannot be read as a radio. Rubric fail: scene readable, in every office frame of all three sets.",
+     "review": "build/REVIEWS/review-6.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title cut: the title as launched now fits, the title after quitting still cut) and review 5's against A6 (the pause page unmarked) seen again, still open",
+   "record": "build/REVIEWS/review-6.json"
+  },
+  {
+   "n": 7,
+   "at": "2026-12-14T20:03:00+01:00",
+   "by": "hb-20261214-1956-review",
+   "at_builder_minutes": 1399.1,
+   "played": "S01's walk with a save and restore mid-walk (route S, seed 1990), S01's core at night then Save and quit and Continue on a fresh page (route N, seed 1990), the grey-day look at night (route N, seed 1990); 23 keyframes judged",
+   "code": "src/game/pieces/fights.js thin (A2); src/game/outfit.js (A1), src/game/spine_files.js (C5's change), data/tools/render_map.py (A3), src/narrate.js (A6) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A2",
+     "kind": "thin",
+     "rows": "TP-02.2 (layer 2: every rule piece function called by game code and every field it returns read)",
+     "what": "Three of the fights piece's six rules are reached by no game code. src/game/pieces/fights.js says in its first line that every function is called by game code and every field it returns is read, but stands() (the other man's nerve), breath() and odds() are only listed in src/game/fightx.js's hook table (hook.rules), which nothing in the game reads; only incoming(), counter() and mayLayHandsOn() are called in play (the boxing club's spar and the quiet blow). harness/dead_rules.mjs reads zero on this build because it counts the table's reference as a call; BUILD-METHOD 4.5 counts a reader as live only if it changes simulation state. Either the fight systems call them (B4 builds the fight core) with a word saying which step owns them, or the piece's header and the dead-rules count say they wait for B4.",
+     "seen": "code reading on stage-1-build 7868a700a; node harness/dead_rules.mjs --src src: DEAD RULES 0; grep: no caller of F.stands, F.breath or F.odds outside the hook table",
+     "review": "build/REVIEWS/review-7.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title after quitting cut) and review 6's against A4a (radios as dice) seen again, still open",
+   "record": "build/REVIEWS/review-7.json"
+  },
+  {
+   "n": 8,
+   "at": "2026-12-15T01:51:00+01:00",
+   "by": "hb-20261215-0142-review",
+   "at_builder_minutes": 1642.1,
+   "played": "S01's walk an hour later (route H, seed 1990), S01's core at night then Save and quit and Continue on a fresh page (route N, seed 20261207), the grey-day look with a reload before the door (route R, seed 1990); 23 keyframes judged",
+   "code": "src/game/cars.js thin (A3's lift); src/qr/vehicle.js, src/map.js, src/render/actors.js, src/game/cast/feel.js (A1) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "6.1.2 AX-01 4.12",
+     "what": "Lines spoken in the street and the game's own notices are drawn as subtitles that the harness cannot read. src/ui.js sub(), which draws every bark, hint and notice (Sheila's 'A word, when you're ready.', the first save notice, the dark hint 'In the dark, standing still is the hiding...'), sets no data-door marks; A5 marked only the talk panel's lines (talkLine). So screen().subtitles reads empty in every frame where such a line is drawn: walk-H-1990 frames 2 and 6, core-N-20261207 frames 2 and 4, core-N-20261207-b frames 2 and 3, look-R-1990 frame 6. A hidden twin, a bot or a gate's machine screen cannot hear Sheila call Frank over, nor check that a spoken line names its speaker. Rubric fail: action matching state (machine).",
+     "seen": "keyframes.json reads in build/artifacts/review-8; src/ui.js sub() at line 262 against talkLine() at line 611; picture build/diag/review-8-f1.jpg",
+     "review": "build/REVIEWS/review-8.json"
+    },
+    {
+     "n": 2,
+     "step": "A3",
+     "kind": "thin",
+     "rows": "TP-03 (numbers only in data files, each with its src)",
+     "what": "Review 6's finding against A3 named law.js's 29 mechanically lifted rows; the lift is the same across the game: 570 of data/tune.json's 1,689 rows are 'code.*' rows named by their value or by the call they sat in (code.cars.abs_4p6, code.cars.z_37p4, code.cars.hyp_arg_2), each with src 'carried from code at A3 ... builder's first value', no unit, and positions in the old town's frame turned into tunables. Mending law.js alone leaves the other 541. Each row needs a name that says what it tunes, a unit and a real source, or to go back into code as a named constant when it is an identifier or a place.",
+     "seen": "python3 over data/tune.json on stage-1-build 0795d2b05: 570 rows with key 'code.' and src 'carried from code at A3'; src/game/cars.js lines 20 to 41",
+     "review": "build/REVIEWS/review-8.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title cut after quitting), review 5's against A6 (the pause page unmarked) and review 6's against A4a (radios as dice) seen again, still open",
+   "record": "build/REVIEWS/review-8.json"
+  },
+  {
+   "n": 9,
+   "at": "2026-12-15T16:05:00+01:00",
+   "by": "hb-20261215-1512-review",
+   "at_builder_minutes": 1959.1,
+   "played": "S01's walk with a reload before the door (route R, seed 20261207), the grey-day look an hour later (route H, seed 20261207), S01's first talk with a reload (route R, seed 1990); 20 keyframes judged",
+   "code": "src/render/grime.js, look.js, maptown.js, src/main.js, src/render/figures.js (C5b) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "C5b",
+     "kind": "rubric",
+     "rows": "LOOK-F01-POST 5.12.2 (B-152's stepped-clock measure frame); 4.12 keyframes",
+     "what": "On the stepped clock the picture is not redrawn when control comes back after New game. In all three sets the start frame, taken two steps after control() first says movesFrank, still shows the title's backdrop street (a long terrace with Mickey's Cars' fascia and a wet road at dusk) with the first save notice over it; neither Frank nor the landing is drawn. Review 8, on the build before C5b, showed Frank on the landing at the same moment. src/main.js now draws the picture only when the look's step is due (lookAfterSteps, lookStepDue), so the first frames of play keep the title's picture; any harness, twin or gate keyframe taken at control sees the wrong place. Rubric fail: action matching state.",
+     "seen": "walk-R-20261207 1, look-H-20261207 1, talk-R-1990 1 (keyframes.json reads: control movesFrank true, no person); picture build/diag/review-9-f1.jpg",
+     "review": "build/REVIEWS/review-9.json"
+    }
+   ],
+   "carried": "review 4's finding 1 against A5 (Sheila not shown; the prompt over the open talk), review 6's against A4a (radios as dice) and review 8's finding 1 against A5 (street lines unread) seen again, still open",
+   "independence": "second role of its session, after a C6 verification; read no notes of the steps played",
+   "record": "build/REVIEWS/review-9.json"
+  },
+  {
+   "n": 10,
+   "at": "2026-12-15T23:50:00+01:00",
+   "by": "hb-20261215-2313-review",
+   "at_builder_minutes": 2149.1,
+   "played": "C5's look at night (route N, seed 20261207), S01's walk at night (route N, seed 1990), S01's first talk by pad (route P, seed 20261207); 20 keyframes judged",
+   "code": "src/game/spine.js (A3), src/game/cast/crime.js, src/game/kinds/fightx.js, src/game/crew.js, src/game/kinds_all.js (A1) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A4",
+     "kind": "rubric",
+     "rows": "5.8.1 (the camera, built at A4); 4.12 keyframes",
+     "what": "On the quay the camera stands with a tall blue board on the quay edge between it and Frank, so he is hidden while he walks: in all three sets the third keyframe (by day on seed 20261207 and at night on seeds 20261207 and 1990, each 3,000 steps into the walk) shows the board's face filling the lower left and middle of the page, with screen() placing a person at the page's middle (0.50, 0.51); by day only a sliver of Frank shows past its edge. 5.8.1 keeps the camera off walls with him in view (A4 builds 5.8.1). Rubric fail: people grounded and action matching state."
+    },
+    {
+     "n": 2,
+     "step": "A1",
+     "kind": "canon",
+     "rows": "canon.md (the lead renamed Frank, 24 Nov 2026); STAGE-1-PROMPT heading 3 ('Tom reads Frank')",
+     "what": "The game calls its hero Tom in words a player reads, though canon renamed him Frank on 24 Nov 2026 (canon.md: 'Frank, then Frankie ... was Tom, then Tommy'): src/scenes.js (\"You're Tom. June Suddaby...\", \"Go home, Tom. It'll keep till Monday.\", \"Right then, Tom.\", notes such as \"She knew Tom by his walk.\"), and the kinds of act whose truth() words are read out in talk (src/talk_lines.js line 652), the street's sightings and the police statements: src/game/kinds/fightx.js ('Tom went a few rounds with the gloves on at the boxing club', 'Tom struck ... from behind') and its fellows under src/game/kinds/. About 180 code lines outside comments name Tom. Heading 3's 'Tom reads Frank' is how a builder reads old sources, never leave to show Tom on screen."
+    },
+    {
+     "n": 3,
+     "step": "A3",
+     "kind": "canon",
+     "rows": "canon.md (the lead renamed Frank, 24 Nov 2026); data/rooms.json",
+     "what": "Room names a player reads in the use prompt still call the hero Tom: data/rooms.json 'The flat: bedroom (Tom's)' (seen in the prompt 'Through the door to The flat: bedroom (Tom's)' in Mickey's stair hall) and the label \"Tom's things in\"; canon renamed him Frank on 24 Nov 2026."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "at": "2026-12-16T16:53+01:00",
+   "by": "hb-20261216-1618-review",
+   "at_builder_minutes": 2327.1,
+   "played": "A4's walk by pad (route P, seed 1990), C5b's street at night (route N, seed 20261207), A6's core with a save and Continue mid-way (route S, seed 20261207); 21 keyframes judged",
+   "code": "src/game/cast/rise.js, acts.js, life.js, src/render/cars.js, src/game/sim/one-sim.mjs (A1) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A1",
+     "kind": "rubric",
+     "rows": "src/game/rise.js GREET (lifted at A1); the town's greetings follow the hour (src/talk_lines.js line 559, src/game/foot.js line 81)",
+     "what": "The street greeting of rise.js says \"Morning.\" whatever the hour: GREET.neutral's second line is a fixed '\"Morning.\"', picked by day and name length, with no hour check, while foot.js and talk_lines.js put a greeting right by the hour. Seen at 18:14 in the dusk on seed 20261207: WAYNE HARRISON \"Morning.\" as a subtitle, with no one in the picture. Rubric fail: action matching state.",
+     "seen": "street-N-20261207 4; picture build/diag/review-11-f1.jpg"
+    },
+    {
+     "n": 2,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "6.1.2 and AX-01 (a spoken line is a subtitle, its speaker named); src/index.html '#talk .log .me' and the log's subtitle box (A5)",
+     "what": "In the talk panel Frank's own said line is drawn dark blue (#3a4a7a) on the log's grey subtitle box at the default box setting: measured about 1.9 to 1 contrast, so 'Hello there.' is hard to read, while Sheila's answer beside it is dark on light. Rubric fail: interface legible.",
+     "seen": "core-S-20261207 6; picture build/diag/review-11-f2.jpg"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "at": "2026-12-17T04:45+01:00",
+   "by": "hb-20261217-0416-review",
+   "at_builder_minutes": 2559.0,
+   "played": "B1's Turns drill by pad (route P, seed 20261207), A5's talk by pad (P, 1990), A6's core by pad with Save and quit and Continue (P, 20261207); 20 keyframes judged",
+   "code": "src/save_screen.js, src/render/rig.js, src/game/spine.js twice real; src/audio.js voice() thin",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A6",
+     "kind": "rubric",
+     "rows": "AX-07 (quitting saves); 1.1.1; A6 Routes P; src/main.js the pause's 'Save and quit to the title' and the title's Continue",
+     "what": "By pad, Save and quit to the title does not keep the week as it stood. Seed 20261207, the frozen S01 walk under route P to Mickey's door (16:44, minute 1004.2, tick 8,182); Start, the pause's 'Save and quit to the title' by the pad's down and A; the storage carried to a fresh page; Continue: Monday. Frank came back on the quay road near the landing at 16:23 (minute 983.0, tick 5,641), 2,541 steps before the quit, so Continue loaded an older save. A6-O2 passes the same flow by keys. Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-12.json"
+    },
+    {
+     "n": 2,
+     "step": "B1",
+     "kind": "rubric",
+     "rows": "6.11.1, 6.11.2 (the walking lab, LAB-WALK-TURNS); src/labs.js",
+     "what": "The walking lab's Turns drill is drawn almost black: 81% of each drill frame near black at the lab clock's 15:36, the terrace a silhouette against a dusk sky, and the camera puts a lamp post between it and Frank, so he is a dark shape with no feet seen. Rubric fail: scene readable and people grounded, in frames 2 to 5.",
+     "review": "build/REVIEWS/review-12.json"
+    },
+    {
+     "n": 3,
+     "step": "B1",
+     "kind": "rubric",
+     "rows": "6.11.2 (drills by pad and keys); VERB-BOOK the pad; src/labs.js drill instructions",
+     "what": "Played by pad, the drill's instruction names keyboard keys only ('Turn left: hold A', 'Turn right: hold D'); on a pad A is the face button, not a turn. Only Reset names the pad (Y). Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-12.json"
+    },
+    {
+     "n": 4,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "6.1.2 (the talk panel); 1.1.1 and VERB-BOOK the pad; src/ui.js openTalk, src/index.html",
+     "what": "Played by pad, the talk panel's help line says 'Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger': keyboard keys only, while outside the talk the prompts draw the pad's A and LB. Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-12.json"
+    },
+    {
+     "n": 5,
+     "step": "A5",
+     "kind": "code",
+     "rows": "5.6.1 (COVERAGE-1: 'the subtitle alone until a file arrives'); src/audio.js voice()",
+     "what": "Thin: voice() says 'every subtitle comes with its audio (a voice in the mix, as long as the line)' but plays 2 to 14 sawtooth blips 0.11 s apart, at most about 1.5 s whatever the line's length, pitched by the length of the speaker's name; 5.6.1's row says the subtitle alone until the prepared voice file comes from his PC. A stand-in sound under every line, and shorter than the line it claims to match.",
+     "review": "build/REVIEWS/review-12.json"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "at": "2026-12-17T09:04+01:00",
+   "by": "hb-20261217-0843-review",
+   "at_builder_minutes": 2709.0,
+   "played": "C5's look by pad (route P, seed 1990; H refused by the harness on this start), A5's talk with a reload before the consequence (route R, seed 20261207), B2's cab in the Driving yard by pad (route P, seed 1990); 20 keyframes judged",
+   "code": "src/qr/cab.js, src/qr/collide.js, src/game/hour1.js, src/state.js, src/game/kinds/jobsx.js real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "B2",
+     "kind": "rubric",
+     "rows": "verb:drive (VERB-BOOK the pad); 1.1.1; B2 Proves lab-driving; B3b's Finish (every prompt names the control in his hands, not yet built)",
+     "what": "Played by pad, the Driving yard's in-cab prompt draws the keyboard's E for Get out. Seed 1990, route P: Labs and the Driving yard reached by five pad presses and no key, control given in the cab, and the one prompt on the page is 'E Get out'. Outside the yard the street's prompts already draw the pad's A for a pad player (look-P-1990 frame 7). Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-13.json"
+    },
+    {
+     "n": 2,
+     "step": "B2",
+     "kind": "rubric",
+     "rows": "verb:drive; 1.2.1 (the cab's handling); B2 Reads CAR.md (the cab's look from the study's car); src/render/sync.js line 347, src/render/parkedcars.js line 9",
+     "what": "In the Driving yard the cab's brake lamps never light. With the pad's LT held from step 300 and the cab slowing from about 13 mph, its tail lamps at step 351 are the same dull red as at rest (measured mean (126, 61, 54) against (123, 32, 37) and (129, 34, 38) in the frames before and after). sync.js holds the street cab's lamps off whenever the yard runs (carLights(S.cab, ... !labDrive ...)), and the yard's own cab, parkedcars.js buildCab, says 'Not ported: ... lit lamps'. A car braking with no brake light does not match its state. Rubric fail: action matching state.",
+     "review": "build/REVIEWS/review-13.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-13.json"
+  },
+  {
+   "n": 14,
+   "at": "2026-12-17T16:08+01:00",
+   "by": "hb-20261217-1542-review",
+   "at_builder_minutes": 2916.2,
+   "played": "C5b's street along S01's walk after an hour waited (route H, seed 1990), A6's core with a reload before Mickey's door, then Save and quit and Continue on a fresh page (route R, seed 20261207), B1's Camera re-centre drill with a reload inside it (route R, seed 1990); 20 keyframes judged",
+   "code": "src/render/parkedcars.js, src/main.js, src/saving.js, src/render/sync.js real; src/audio.js thin",
+   "findings": [
+    {
+     "n": 1,
+     "step": "C5b",
+     "kind": "rubric",
+     "rows": "C5b Finish (far haze, sun glare; the grey day); LOOK-F01-GROUND, LOOK-F01-POST",
+     "what": "On The Quay in the grey day the water beside the quay is drawn as a flat near-white sheet. Seed 1990, route H, minute 1031 (17:11, overcast, no sun): over rows 450 to 600 at the frame's right the water's mean is (204, 202, 200) against the sky's (139, 134, 133), with no ripple or reflection in it; water seen steeply down from the quay brighter than the sky it reflects reads as fog or glare. Rubric fail: scene readable.",
+     "review": "build/REVIEWS/review-14.json"
+    },
+    {
+     "n": 2,
+     "step": "B3",
+     "kind": "code",
+     "rows": "5.5.5; SND-08 (data/sounds.json car_engine); src/audio.js audioStep lines 519 to 521 and cabAudio",
+     "what": "Thin: two engines sound in the cab. B3's car_engine (cabAudio, by rpm) plays, and A1's unnamed stand-in sawtooth (engO, gain 0.055 while G.tom.inCar, pitched 48 + 9 x speed) still plays under it, on the effects bus with no ledgerSound, so mix() never hears it.",
+     "review": "build/REVIEWS/review-14.json"
+    },
+    {
+     "n": 3,
+     "step": "B1",
+     "kind": "rubric",
+     "rows": "6.11.2 Camera re-centre; LAB-WALK; data/labs.json LAB-WALK-RECENTRE start.hour 4 ('builder's first value')",
+     "what": "The Camera re-centre drill starts at 04:00 and is drawn almost black: seed 1990, route R, frames 3 to 6 are 74 to 77% near black (mean luma 12 to 13), the pavement, wall and Frank one dark mass; Frank is not visible in frame 4. A drill about the camera behind Frank cannot be read. Extends review 12's finding against the Turns drill to a second drill. Rubric fail: scene readable, people grounded.",
+     "review": "build/REVIEWS/review-14.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-14.json"
+  },
+  {
+   "n": 15,
+   "at": "2026-12-18T02:10+01:00",
+   "by": "hb-20261218-0150-review",
+   "at_builder_minutes": 3152.4,
+   "played": "A4's walk from New game to Mickey's door with a reload inside it (route R, seed 1990); B2's cab driven through its recorded input with a reload inside it (route R, seed 20261207); B3's Chase drill by the pad (route P, seed 1990); 18 keyframes judged, no rubric fail",
+   "code": "src/render/bloom.js, src/game/time.js, src/game/pieces/crew.js, src/game/tune/feel.js real; src/game/rivals.js thin (review 8's open finding against A3, seen again)",
+   "findings": [],
+   "review": "build/REVIEWS/review-15.json"
+  },
+  {
+   "n": 16,
+   "at": "2026-12-18T19:00+01:00",
+   "by": "hb-20261218-1843-review",
+   "at_builder_minutes": 3402.0,
+   "played": "B3's Fare stop drill by pad (route P, seed 1990), A4's walk by pad (P, 20261207), B2f's mended Driving yard by pad with the reviewer's own input on its Finish lines (P, 20261207); 18 keyframes judged",
+   "code": "src/qr/world.js, src/render/sync.js, src/game/mapwalk.js, src/drive.js, src/qr/params.js (B2f) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "B3",
+     "kind": "rubric",
+     "rows": "1.2.3 (door to seated 1.5 to 2.5 s; the reference's get-in is seen, not waited); verb:getin; B3 Builds 1.2.3 and verb:getin; src/player.js carKey and stepCarMove (lines 384 to 450); data/labs.json drive_yard.getin enter_steps 120",
+     "what": "Getting into the cab is a wait, not a get-in. From the press, Frank stands frozen where he was (by seed 1990, by keys and by pad: his place unchanged at 1.6 m off the cab's centre by its right rear wheel, not at the driver's door), the 'Get in' prompt still offered, for the whole 120 logic steps of data/labs.json drive_yard.getin; on the 120th step stepCarMove sets inCar and moves him into the seat at once, while the Fare stop banner already says 'Drive off'. Nothing in player.js tells the picture a get-in is under way (carMove is private to it), so no door opens and he never moves to it or sits. The 1.5 to 2.5 s of 1.2.3 is met by a timer with a still picture, the same as an unresponsive game. Rubric fail: action matching state (fare-P-1990 frame 3; picture build/diag/review-16-f1.jpg: step 60 and step 160 after the press).",
+     "seen": "fare-P-1990 3; a probe by keys on seed 1990 read every 5 steps: inCar false and Frank at (24.60, 42.00) from the press to step 115, inCar true at (23.00, 42.00) at step 120, the prompt turning to Get out at step 125; the drawn Frank in the same pose at steps 60 and 120",
+     "review": "build/REVIEWS/review-16.json"
+    }
+   ],
+   "carried": "review 4's finding 1 against A4 (the title's last line at the bottom edge), review 10's finding 1 against A4 (the blue board between the camera and Frank on the landing), review 9's finding 1 against C5b (the picture not redrawn when control comes back, seen again at a drill's start) and review 13's finding 1 against B2 (the in-cab prompt drawing E for a pad player) seen again, still open. Seen, not counted (B3b's, not yet built): the drill banners naming keys (press E, hold W, hold S then press F) to a pad player, the cab's prompt naming A for Get out where the pad's Get out is Y, and the title's 'Keyboard and mouse.'",
+   "record": "build/REVIEWS/review-16.json"
+  },
+  {
+   "n": 17,
+   "at": "2026-12-19T07:50+01:00",
+   "by": "hb-20261219-0720-review",
+   "at_builder_minutes": 3645.0,
+   "played": "A6's core by pad with Save and quit and Continue (P, 20261207), A5's talk by pad (P, 1990), B3's Fare stop drill by pad (P, 1990); 21 keyframes judged (6, 7 and 8), plus 3 of the core's first page seen",
+   "code": "src/qr/cab.js, src/render/dress.js, src/render/core.js, src/render/look.js, src/qr/params.js (B3f) real",
+   "findings": [],
+   "note": "no new finding; one rubric fail seen again (Sheila out of the picture in the talk, review 4's open finding against A5), not counted twice; the street near black after dark is C7's, not yet built. Not fresh: this session's earlier roles verified B3f"
+  },
+  {
+   "n": 18,
+   "at": "2026-12-21T15:13+01:00",
+   "by": "hb-20261221-1443-review",
+   "at_builder_minutes": 4481.0,
+   "played": "C5's look an hour on (H, 20261207), C5b's street by pad (P, 20261207), B3's Chase drill by pad (P, 20261207; R not applied, past the drill's end); 22 keyframes judged",
+   "code": "src/design_notes.js, src/ledger_screen.js, src/fares.js, src/talk_lines.js, src/ui.js (B3b) real",
+   "findings": [],
+   "note": "no new finding; review 10's open finding against A4 (the blue board hiding Frank on The Quay) seen again, not counted twice",
+   "record": "build/REVIEWS/review-18.json"
+  },
+  {
+   "n": 19,
+   "at": "2026-12-21T21:04+01:00",
+   "by": "hb-20261221-2043-review",
+   "at_builder_minutes": 4706.3,
+   "played": "B2's cab by its recorded input with a reload inside it (route R, seed 20261207; N refused, the yard's clock stands still), C5b's street along S01's walk with a save and restore (S, 1990), B3f's mended Chase drill with a save and restore (S, 1990); 19 keyframes judged",
+   "code": "src/game/pieces/rivals.js, src/game/count.js, src/routines.js, src/talk.js, src/game/cast/fightx.js (an empty slot until the fight steps) real",
+   "findings": [],
+   "note": "no new finding; review 9's open finding against C5b (the picture not redrawn when control comes) seen again on the Labs path (the Driving yard and the Chase drill open on the title's street), not counted twice, its mend should cover that path; review 14's (the pale water) seen again; no game code changed since review 18",
+   "record": "build/REVIEWS/review-19.json"
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "about": "Session lines of build/STATE.json from 2026-12-21 to 2026-12-21, whole and unchanged, moved here by state_split.py on 2026-12-22 to keep that file under its cap. They stay there with their long parts replaced by 'in SESSIONS-2.json'. Nothing is added here.",
+ "sessions": [
+  {
+   "run": "hb-20261221-1443-review",
+   "role": "review",
+   "step": "review-18",
+   "start": "2026-12-21T14:43+01:00",
+   "end": "2026-12-21T15:15+01:00",
+   "minutes": 32,
+   "status": "done",
+   "session_tokens": {
+    "fresh_input": 105,
+    "cache_read": 5564443,
+    "cache_write": 130866,
+    "output": 24604
+   },
+   "session_tokens_note": "this session's own tokens to this point, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Review 18 (build/REVIEWS/review-18.json). Played by seed 20261239: C5's look an hour on (H) on 20261207, C5b's street by pad (P) on 20261207, B3's Chase drill by pad on 20261207 (R not applied, its mark past the drill's end; harness P alone not valid in the cab, so b3lib's pad door); 22 keyframes judged by this reviewer; five B3b code pieces read, all real. No new finding: the blue board hiding Frank on The Quay is review 10's open finding against A4, seen again. Fresh: first role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1513-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T15:13+01:00",
+   "end": "2026-12-21T16:12+01:00",
+   "minutes": 59,
+   "status": "oracle flagged",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 15% at 2026-12-21T14:14+01:00",
+   "checkpoint": "dd9c09dc8",
+   "builder_tokens": 352770,
+   "builder_ms": 3153388,
+   "builder_tokens_split": {
+    "fresh_input": 268,
+    "cache_read": 32274360,
+    "cache_write": 351047,
+    "output": 145766
+   },
+   "session_tokens": {
+    "fresh_input": 166,
+    "cache_read": 11437941,
+    "cache_write": 168586,
+    "output": 39659
+   },
+   "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261221-1443-review and this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4 attempt 1 slice 1 (first slice, from stage-1-build's head; preflight OK, 6 of 6 red). The builder made the Fight ring's three scenes, the fight core in src/fight.js with its record, the mouse in main.js's door hook, the fight sounds by row, data/fight.json (tune.json at its size cap) and the three lab-fight drivers. On seed 1990 O2, O3, O4 and O5 pass; O1 fails (the watched world parts at step 720 after the slip), O6 fails and is flagged (B-246: the choke run's listening window can hold no blow or fall). Read-only guard and commit guard clean over the pushed branch. Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1610-verify",
+   "role": "verify",
+   "step": "B4",
+   "start": "2026-12-21T16:10+01:00",
+   "end": "2026-12-21T16:33+01:00",
+   "minutes": 23,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 200,
+    "cache_read": 15210326,
+    "cache_write": 192513,
+    "output": 47555
+   },
+   "session_tokens_note": "the whole session's own tokens over its three roles (hb-20261221-1443-review to this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4 oracle flag B-246 ruled: O6 amended (the choke run's step-by-step reading now runs through the release and one second after, so the knock-out's fall lies inside what O6 judges; the release step unchanged, O4 unaffected). Seen on the slice 1 build, seed 1990: the choke run now counts its fall and finds it unheard, the game's to mend. Status building. Not fresh to B4: this session's second role wrote B4's slice brief and ran its builder. Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1643-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T16:43+01:00",
+   "end": "2026-12-21T17:39+01:00",
+   "minutes": 56,
+   "status": "building",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 16% at 2026-12-21T16:14+01:00",
+   "checkpoint": "03e65e7ed",
+   "builder_tokens": 309297,
+   "builder_ms": 3093022,
+   "builder_tokens_split": {
+    "fresh_input": 308,
+    "cache_read": 31200137,
+    "cache_write": 307400,
+    "output": 135384
+   },
+   "session_tokens": {
+    "fresh_input": 73,
+    "cache_read": 3056106,
+    "cache_write": 73118,
+    "output": 12246
+   },
+   "session_ms": "not reported",
+   "note": "B4 attempt 1 slice 2 (resumed from slice 1's hand-off; ready-made start and preflight OK). Builder returned paused at 17:37. On seed 1990 O1 to O5 pass (O1 mended: zero-movement mouse moves under the pointer lock reset the camera's idle time, B-248); O6 passes the fist and choke runs, the one-on-one still misses 5 of 37 layers (B-247 gave fight sounds a tail and the stepped picture a 150 ms wait); the ring got its own Reset (B-249). Seed 20261207 and route R not yet judged: a game page was killed for memory with three oracle processes at once, run at most two. Look pass not started. Read-only guard and commit guard clean over the pushed branch. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1743-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T17:43+01:00",
+   "end": "2026-12-21T18:48+01:00",
+   "minutes": 65,
+   "status": "building",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 16% at 2026-12-21T16:14+01:00",
+   "checkpoint": "6fb705988",
+   "builder_tokens": 273589,
+   "builder_ms": 3598172,
+   "builder_tokens_split": {
+    "fresh_input": 230,
+    "cache_read": 22015954,
+    "cache_write": 271940,
+    "output": 117633
+   },
+   "session_tokens": {
+    "fresh_input": 58,
+    "cache_read": 2301345,
+    "cache_write": 70852,
+    "output": 11340
+   },
+   "session_ms": "not reported",
+   "note": "B4 attempt 1 slice 3 (preflight OK). Paused. The builder found O6's one on one misses came from late mix() reads, not same-named rows (B-250: a fight row's quiet tail now holds by the game's own steps on the stepped clock, the picture rests while a row holds; B-251: the hold's real-time cap raised to 30 s). Its own O6 probe on seed 1990 hears every layer on de214b8cabf5; the oracle itself has not judged that build. Seed 20261207 O1 to O3 pass on ffe010085190, O4 to O6 not judged; route R never judged. Read-only guard, hand-off check and commit guard clean. Tracker updated (u-202612211846). Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1846-build",
+   "role": "build",
+   "step": "B4",
+   "start": "2026-12-21T18:46+01:00",
+   "end": "2026-12-21T19:50+01:00",
+   "minutes": 64,
+   "status": "building",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5 at maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-21T18:14+01:00",
+   "checkpoint": "fedbba6da",
+   "builder_tokens": 223594,
+   "builder_ms": 3668618,
+   "builder_tokens_split": {
+    "fresh_input": 235,
+    "cache_read": 18424291,
+    "cache_write": 196919,
+    "output": 86794
+   },
+   "session_tokens": {
+    "fresh_input": 90,
+    "cache_read": 4134320,
+    "cache_write": 87248,
+    "output": 18966
+   },
+   "session_tokens_note": "the whole session's own tokens over its two roles (hb-20261221-1743-build and this one), from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4 attempt 1 slice 4, the attempt's last (preflight OK). Paused. B-252: the ring's man was drawn in the old prototype town, 3,000 m off, so never on screen; now drawn in the map's frame (src/render/sync.js), seen 2.2 m ahead. On build e9c8be78b093: seed 1990 O1 to O6 pass; seed 20261207 by route P O1 to O6 pass; route R fails O5 on seed 1990 (the ladder reaches set on but no strike after the reload; the builder suspects src/fight.js's state F is not saved with the world). Read-only guard, hand-off check and commit guard clean. Tracker updated (u-202612211948). Second role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-1949-verify",
+   "role": "verify",
+   "step": "B4",
+   "start": "2026-12-21T19:49+01:00",
+   "end": "2026-12-21T20:12+01:00",
+   "minutes": 23,
+   "status": "red",
+   "result": "attempt 1 failed at check 3 (route R, O5)",
+   "session_tokens": {
+    "fresh_input": 154,
+    "cache_read": 8849588,
+    "cache_write": 128887,
+    "output": 34850
+   },
+   "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "Checked B4 after its four slices. Ready-made start in hand; build e9c8be78b093 made from stage-1-wip/B4 merged with stage-1-build. Check 1 clean. Check 2 seed 1990: O1 to O5 pass; O6 failed once (1 of 15 blow starts with no whoosh in the one on one) while two other oracle processes ran beside it, not re-run. Check 3 by --route pick: route R on seed 1990 fails O5 (stare, square up, threat, shove, set on, no strike after the reload), reproduced twice; the attempt fails there. No pictures judged (a machine fail), so the blind judge was not called; the failure picture is a record only. Not fresh to B4: this session's earlier roles wrote slices 3 and 4's briefs and ran their builder. Tracker updated (u-202612212010). Third role of this session. Model: Claude Opus 5.5."
+  },
+  {
+   "run": "hb-20261221-2043-review",
+   "role": "review",
+   "step": "review-19",
+   "start": "2026-12-21T20:43+01:00",
+   "end": "2026-12-21T21:06+01:00",
+   "minutes": 23,
+   "status": "done",
+   "model": "Claude Opus 5.5",
+   "did": "review 19: three green parts played off their routes (cab R, street S, Chase S), 19 keyframes judged, five code pieces real; no new finding",
+   "session_tokens": {
+    "fresh_input": 117,
+    "cache_read": 6926867,
+    "cache_write": 135346,
+    "output": 23912
+   },
+   "session_ms": "not reported"
+  }
+ ]
+}
