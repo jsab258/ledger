@@ -21,7 +21,7 @@ SC19,code,"stage 3, with guns",S,no,"src/game/pieces/rise.js:59; src/game/dial.j
 SC20,code,stage 2 (S14 on); B5 if it returns,M,no (A6 fixture holds rivals.truces),"src/game/rivals.js:157-180, 188; src/game/pieces/rivals.js:23, 46-52; src/game/tune/rivals.js:15; data/tune.json rival.fixer.*",A truce is a term any two sides agree through any broker; Garbutt's once a game stays his own.
 SC21,code,stage 2; the row itself C17,L,no,src/game/tune/rivals.js:7-9; src/game/rivals.js:79-112; src/game/pieces/rivals.js:36-44,A head chooses his pressure by means and wants; paying buys a stated time; poaching skips nobody by name (rivals.js:103).
 SC22,ready,stage 3,,no,none in code,
-SC23,ready,C10,,no,none in code (no way to send a man away),Fallbacks for Ron's door and rank in Act I.
+SC23,ready,C10,,no,"src/game/crew.js:204-206: the one order (dock, expel or beat) bars nobody by name",Fallbacks for Ron's door and rank in Act I.
 SC24,ready,"C28, C32",,no,none in code,The failing lamp.
 SC25,code,C16; hospital stage 2,S,no,"src/game/shops.js:33-36; src/game/cars.js:91-95; words src/game/tune/fares.js:65, src/game/shops.js:3","The doctor and the ward weigh a report. No guns in stage 1, so light. Fee 15 in code, 20 in the design."
 SC26,code; data mended here,C33,S,no,"src/game/shops.js:38; src/game/tune/crime.js:34, 40; words src/game/crew.js:290, src/game/tune/crew.js:26",A key is cut only from a key held; today casing the hut is enough. Mended here: 51 places in data/rooms.json.
@@ -39,6 +39,6 @@ SC37,ready,stage 2,,no,none in code,
 SC38,ready,stage 3,,no,none in code,
 SC39,ready,stage 3,,no,none in code,
 SC40,ready; mended here,stage 3,,no,"data/people/douglas_fenwick.json, data/cast.json, data/places.json, data/jobs/officer_trade.json","Words mended. A like flag for Rita stands in src/game/tune/rise.js:44, for C32."
-SC41,ready,"C15, C34",,no,src/game/shops.js:37 sells a retainer that does nothing yet,Built new at C15.
+SC41,ready,"C15, C34",,no,src/game/shops.js:37 sells Frank a retainer that only counts towards rung 4,Built new at C15.
 SC42,ready,"C15, C13, C16",,no,src/game/back.js:158-161 already close,
 SC43,ready,"C20, C10",,no,none in code,
