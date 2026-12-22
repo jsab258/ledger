@@ -3,7 +3,8 @@
 //   node test/builder/c2b_walk_to_loop.mjs DIST [SEED]
 // 1. The cold store plant: Frank goes from beyond its range to it at a walk, then is put beside it. The two levels agree
 //    within 3 dB, the loop is started once on the way, and no two reads on the way in are more than 3 dB apart.
-// 2. The water at the quay, walked to with the W key alone, against being put where the walk ended: the same.
+// 2. By the W key alone, from Quay Street down on to the landing and on to the plant: the water at the quay and the plant,
+//    each against its level when Frank is put where the walk ended: the same.
 // 3. A line spoken beside the plant: the plant lies at least 6 dB lower under it, stays down through a second line that
 //    follows straight on, and is back after; out of its range it is gone within a second or so.
 // 4. The office clock and the winch while short lines are spoken over them: each sounds for no more of the time than it
@@ -63,25 +64,34 @@ try {
   if (!(walked - underTwo >= UNDER_DB && Math.abs(afterTwo - walked) <= AGREE_DB)) fails.push(`under the second of two lines the plant is at ${underTwo} dB, and ${afterTwo} after both`);
   if (!(gone <= -60)) fails.push(`the plant still sounds at ${gone} dB a second after Frank left its range`);
 
-  // 2: the water at the quay by the W key: from Quay Street's side down towards the landing
+  // 2: by the W key alone: from Quay Street down on to the landing, then on towards the plant till he is beside it
+  const here = () => g.page.evaluate(() => [window.LEDGER.G.tom.x, window.LEDGER.G.tom.z]);
   const W = ((await L.ask(g, 'hookPlaces')) || []).find((p) => p.id === 'water_quay');
-  await L.standOut(g, 15, 60, Math.PI); await g.door.tick({ steps: 60 }); await L.sleep(500);
-  await L.standOut(g, 15, 14, Math.PI); await zero('water_quay'); await g.door.tick({ steps: 30 }); await L.sleep(500);
-  const at0 = await g.page.evaluate(() => [window.LEDGER.G.tom.x, window.LEDGER.G.tom.z]), start = await settled('water_quay');
-  await g.door.press({ device: 'keyboard', control: 'KeyW', action: 'down' });
-  const wet = [];
-  for (let i = 0; i < 150; i++) { await g.door.tick({ steps: 6 }); await L.sleep(40); wet.push(await read('water_quay')); }
-  await g.door.press({ device: 'keyboard', control: 'KeyW', action: 'up' });
-  const end = await settled('water_quay'), n3 = await starts('water_quay'), at1 = await g.page.evaluate(() => [window.LEDGER.G.tom.x, window.LEDGER.G.tom.z]);
-  await L.standOut(g, 200, 120); await g.door.tick({ steps: 60 }); await L.sleep(500); await zero('water_quay');
+  const far = (p, q) => +Math.hypot(p[0] - q.x, p[1] - q.y).toFixed(1), key = (action) => g.door.press({ device: 'keyboard', control: 'KeyW', action });
+  const wet = [], hum = [];
+  const legW = async (ang, there, most) => {
+    await g.page.evaluate((a) => { window.LEDGER.G.tom.ang = a; window.LEDGER.cam.yaw = a; }, ang); await key('down');
+    for (let i = 0; i < most && !there(await here()); i++) { await g.door.tick({ steps: 6 }); await L.sleep(40); wet.push(await read('water_quay')); const v = await read('plant_hum'); if (v > -70) hum.push(v); }
+    await key('up');
+  };
+  await L.standOut(g, 15, 60, Math.PI); await g.door.tick({ steps: 60 }); await L.sleep(1200);
+  await L.standOut(g, 15, 14, Math.PI); await g.door.tick({ steps: 30 }); await L.sleep(500); await zero('water_quay'); await zero('plant_hum');
+  const at0 = await here(), start = await settled('water_quay');
+  await legW(Math.PI, (p) => p[1] < -9, 320);
+  const mid1 = await here(); await legW(Math.atan2(P.x - mid1[0], P.y - mid1[1]), (p) => far(p, P) < 1, 160);
+  const at1 = await here(), end = await settled('water_quay'), endHum = await settled('plant_hum'), n3 = await starts('water_quay'), n5 = await starts('plant_hum');
+  await L.standOut(g, 200, 120); await g.door.tick({ steps: 60 }); await L.sleep(1200); await zero('water_quay');
   await L.standOut(g, ...at1); await g.door.tick({ steps: 30 }); await L.sleep(600);
-  const there = await settled('water_quay'), n4 = await starts('water_quay'), dist2 = (p) => +Math.hypot(p[0] - W.x, p[1] - W.y).toFixed(1);
-  out.water = { metresFrom: [dist2(at0), dist2(at1)], atTheStart: start, walkedTo: end, putThere: there, apartDb: +Math.abs(end - there).toFixed(1), worstStepDb: steps(wet), startsWalking: n3, startsPut: n4 };
-  if (!(dist2(at0) - dist2(at1) > 5)) fails.push(`W walked Frank only from ${dist2(at0)} to ${dist2(at1)} m from the water`);
+  const there = await settled('water_quay'), thereHum = await settled('plant_hum'), n4 = await starts('water_quay');
+  out.byTheKeys = { water: { metresFrom: [far(at0, W), far(at1, W)], atTheStart: start, walkedTo: end, putThere: there, apartDb: +Math.abs(end - there).toFixed(1), worstStepDb: steps(wet), startedAgain: n3 }, plant: { metresFrom: far(at1, P), walkedTo: endHum, putThere: thereHum, apartDb: +Math.abs(endHum - thereHum).toFixed(1), worstStepDb: steps(hum), starts: n5 } };
+  if (!(far(at0, W) - far(at1, W) > 5)) fails.push(`W walked Frank only from ${far(at0, W)} to ${far(at1, W)} m from the water`);
   if (!(Math.abs(end - there) <= AGREE_DB)) fails.push(`the water is ${end} dB walked to and ${there} dB put there`);
+  if (!(far(at1, P) < P.within_m / 2)) fails.push(`W brought Frank only to ${far(at1, P)} m from the plant`);
+  if (!(Math.abs(endHum - thereHum) <= AGREE_DB)) fails.push(`the plant is ${endHum} dB walked to by the keys and ${thereHum} dB put there`);
   if (n3) fails.push(`the water, playing as the walk began, was started again on it (${n3} sources)`);
+  if (n5 !== n2) fails.push(`the plant's sources were started ${n5} times on the walk by the keys, ${n2} when put beside it`);
   if (!n4) fails.push('the water was not started afresh when Frank was put there');
-  if (!(out.water.worstStepDb <= STEP_DB)) fails.push(`a step of ${out.water.worstStepDb} dB on the walk to the water`);
+  if (!(steps(wet) <= STEP_DB && steps(hum) <= STEP_DB)) fails.push(`a step of ${steps(wet)} dB in the water or ${steps(hum)} dB in the plant on the walk`);
 
   // 4: ticks stay ticks under a line: the share of the time each sounds, alone and with short lines spoken over it
   const share = async (id, lines) => {

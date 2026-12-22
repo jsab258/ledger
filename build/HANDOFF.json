@@ -1,23 +1,183 @@
 {
- "kind": "failure note",
+ "kind": "slice",
  "step": "C2b",
- "attempt": 2,
- "run": "hb-20261222-1944-verify",
- "written": "2026-12-22T19:54+01:00",
+ "attempt": 3,
+ "slice": 1,
+ "run": "hb-20261222-2001-build",
  "model": "Claude Opus 5.6",
- "check": "6 the audits: decision line B-276 overturned, and B-274's words with it, by talks played in the running game on build 1cdf2853951b. (1) The same date line is said by person after person: six people greeted one after another on Monday 15 October give two lines between them (\"Today is Monday.\" from Ron, Ada and Peter, the date from Rita, Lily and Darren). 3.6.3, ruled: no shared street line is heard twice in one real hour anywhere; the same rule stands in data/timetables.json talk. On the build before C2b their six lines all differ. The cause: src/talk_lines.js fb answers with the date line before it looks at, or writes to, the street's memory of shared lines (here, FBT.sharedBy). (2) The date line reads \"It is the the fifteenth today.\" on every day: src/sound_hook.js dateLine puts \"the \" into date_said and the template has its own. (3) Not a failing item alone, but to mend: a placed loop's loudness is set once, where Frank comes into range (reconcile starts a loop and never changes it), so the cold store plant is -45.6 dB when he walks up to it and -36.5 dB when he is put beside it.",
- "seed": "1990 and 20261207 alike",
- "game_time": "Monday 15 October 1990, 15:36 to 15:39; Thursday 15 November 1990",
- "faults": [],
- "console_errors": [],
- "invariant": "3.6.3 \"No shared street line is heard twice in one real hour anywhere\"; STAGE-1-PROMPT heading 3, talk",
- "last_screen": "FRANK: Hello. THE WOMAN BEHIND THE PAWNSHOP GRILLE: It is the the fifteenth today.",
- "screenshot": "build/diag/C2b-attempt2-talk.jpg",
- "failing_oracles": [
+ "written": "2026-12-22T20:58+01:00",
+ "status": "ready to verify",
+ "what_changed": [
+  "Attempt 2's work brought back whole by the recovery brief's command (the 15 files of 62f26d9f2; stage-1-build had changed none of them); the sound is not rebuilt",
+  "Mend 1: the date line's template is \"It is {date_said} today.\" (data/lines/builder-owed.json); the token keeps its own \"the\"",
+  "Mend 2: every line the street shares (small talk, answers to the topics, date and Christmas lines) keeps one rest, not twice in one real hour on either street and once a week on the street that heard it; a person's own line not yet heard goes first; the seeded draw then puts the day's first date line at the first or second answer that may carry one, with at least two answers between two; the Christmas shares are counted from 12 November and from 12 December (B-284)",
+  "Mend 3: a placed loop's level follows Frank's distance while it plays on, never started again (B-285)",
+  "The ducking of timed loops, looked at and mended: a spoken line lowers a loop's level and leaves its ticks and clicks their own shape; the beds also stay down through an answer that follows straight on a line",
+  "Loops die away in about half a second at a door, at the edge of their range and as the mix changes, not in 60 ms",
+  "Builder tests: test/builder/c2b_dates_talk.mjs rewritten to check the street's rules on both streets and over the run-up; test/builder/c2b_walk_to_loop.mjs new"
+ ],
+ "files_touched": [
+  "data/lines/builder-owed.json",
+  "data/sounds.json",
+  "data/timetables.json",
+  "src/audio.js",
+  "src/events.js",
+  "src/game/feel.js",
+  "src/game/ledgerx.js",
+  "src/game/out.js",
+  "src/game/pieces/life.js",
+  "src/hook.js",
+  "src/main.js",
+  "src/sound_hook.js",
+  "src/talk_lines.js",
+  "src/ui.js",
+  "test/builder/c2b_dates_talk.mjs",
+  "test/builder/c2b_walk_to_loop.mjs",
+  "build/DECISIONS.md",
+  "build/PROGRESS.md",
+  "build/HANDOFF.json"
+ ],
+ "failing_oracles": [],
+ "open_items": {
+  "not_designed": [
+   "A player will ask what day or date it is. A typed question of that kind is answered as ordinary small talk, so the date comes only by the draw",
+   "By the suggested lines alone a date line is hardly ever heard: the greeting has its own answer and every other suggested line asks about a topic. The street's unprompted remarks are its natural home once the line situations of 3.6.4 are in",
+   "The street has four shared small-talk lines for everybody. Once they are used, a person with nothing of their own answers Hello with a closing line, now on Copper Row too within the hour after Quay Street; 3.6.4 owes the lines",
+   "The crane and the fish boxes are struck at one loudness anywhere within their range, and the television is one loudness within 4 m of its wall; only loops with a place follow Frank",
+   "SND-34's six reaction voices and SND-31's word check wait for his PC's files; every sound with its side (8.4.1) is wider than this Finish"
+  ],
+  "cannots": [
+   {
+    "what": "play the 97 recorded sounds of the cloud week",
+    "workaround_tried": "kept every row's file_ids and let the rows' recipes stand in, by 4.13; the road from those files into the build is the advisor's to settle"
+   },
+   {
+    "what": "one gain for a whole loop, as the recovery brief suggests for the ducking",
+    "workaround_tried": "mix() counts only what a source has to itself, so a shared gain would hide the lowering and the distance from it; each source has its own level gain instead, set together"
+   },
+   {
+    "what": "judge the sound by ear in the cloud",
+    "workaround_tried": "levels, steps and shares of time read from mix() and from the oracle's own ear on the audio thread"
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "data/timetables.json talk.shared_line_again_anywhere_after_real_hours 1",
+    "source": "3.6.3, ruled"
+   },
+   {
+    "row": "data/timetables.json talk.dates_in_talk.said_within_answers 2 and answers_between 2",
+    "source": "builder's first value (2.1.6: people mention the date)"
+   },
+   {
+    "row": "data/sounds.json sound_rules.place_follow_tau_s 0.1",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/sounds.json sound_rules.loop_fade_tau_s 0.2",
+    "source": "builder's first value (SND-16: the street bed fades at the doorway; 26 dB down in the reverb's 0.6 s)"
+   }
+  ],
+  "proxies": [
+   "The plant stands over the water's edge, so Frank was moved to it at walking pace by the test hook; the walk by the W key was measured on the water at the quay",
+   "Talk was opened by the test hook, as O7 opens it, not by walking to each person",
+   "Sounds made by code stand in for the recorded ones (4.13)"
+  ],
+  "player_moments": [
+   "On the second morning most of the dozen answer Hello with their closing line, and Ron, Ada and Darren say the same own line each day: too few lines, not a fault of the rules",
+   "Ada's first introduction reads \"Ada. Ada .\": her record has no surname and src/talk.js intro() leaves the gap. Older than this step and left alone; for the talk step"
+  ]
+ },
+ "owed_art": [
   {
-   "oracle": "C2b-O7 (as amended on stage-1-build after this attempt)",
-   "last_error": "both seeds: \"the the\" in all 72 days' date lines; \"Today is Monday.\" said by ron and again by ada and peter, \"It is the the fifteenth today.\" by rita, lily and darren, inside one real hour"
+   "what": "the 97 recorded street, footstep, door and bell sounds of the cloud week, and his PC's voice files",
+   "why": "not in git and with no finished road into the build; recipes stand in, rows without one are marked owed and play nothing"
   }
  ],
- "next_action": "The third and last attempt, by build/RECOVERY/C2b.md on stage-1-build: bring attempt 2's work back whole, then make its three mends."
+ "decision_lines": [
+  "B-284",
+  "B-285"
+ ],
+ "working_note": {
+  "built": [
+   "Attempt 2's work is back whole and its three faults are mended: the date line's words, the street's rest for every shared line with the date drawn among them (B-284), placed loops that follow Frank (B-285). The ducking of timed loops was at fault too and is mended",
+   "Beside them: loops fade at doors and range edges; the beds stay down through an answer that follows straight on; the urn's hiss and the winch's motor rise and fall evenly (B-286)",
+   "Mend 3 measured (seed 1990, build 69287c5496bf): cold store plant -45.3 dB at the edge of its range, -36.6 walked to, -36.1 put beside, 0.5 dB apart, one start, no step over 0.5 dB; under a line -50.7, after it -36.5. Water at the quay by the W key, 23.5 to 7.6 m: -52.3 walked to, -52.8 put there",
+   "The same test on attempt 2's build: plant -45.5 walked to against -36.6 put beside; under short lines the winch sounded 98% of the time against 47% alone, the office clock 1.9% against 0.7%. Now 48% against 50%, and 0.7% against 0.8%",
+   "Said to Hello, Mon 15 Oct from 15:36, seed 1990: Ron, Ada and Darren their own lines; Rita \"Today is Monday.\"; Lily \"You get used to the quiet. You never get to like it.\"; Peter \"Same as ever. Less of it.\"; Brenda \"It's been wet since August.\"; Grace \"It is the fifteenth today.\"; Kevin \"Aye, well. There it is.\"; Terry, Nora and Albert close: \"That's me, then. I've a fare waiting.\"",
+   "Tue 16 Oct, 11:00, the same dozen: Ron and Darren their own lines; Ada \"Today is Tuesday.\"; Peter \"It is the sixteenth today.\"; the rest close: Rita \"Looking's done. Buy something or let me shut.\"; Lily \"I'd best see to the counter.\"; Brenda \"I've fish to see to, love.\"; Grace \"Drink your tea and let me get on.\"; Kevin \"I've a car in bits. Go on.\"",
+   "Seed 20261207, the same two days: Monday Lily gives the date and Grace the weekday; Tuesday Ada the date and Peter the weekday; own lines and closes alike. In the run-up: \"Christmas is six weeks off.\" (Darren, 13 Nov), \"Christmas is five weeks off.\" (Ada, 14 Nov), \"Christmas is thirteen days off.\" (Peter, 12 Dec), seed 1990"
+  ],
+  "next": [
+   "Verify attempt 3. If O1 ever misses the tea stall, read its miss first: at night the drawing holds the page about 85% of the time there, and before B-286 its hiss was over the -60 dB floor for 0.7 s in 6. O1 missed it once, seed 20261207 on 69287c5496bf; on the final build the reader found it 8 times in 8, by its second swell at the latest",
+   "Not built: SND-34's voices, SND-31's word check, every sound with its side (8.4.1); a straight answer to a question about the date; more shared small-talk lines (3.6.4)",
+   "The new levels and fades are first values, to be judged by his ear: place_follow_tau_s and loop_fade_tau_s in data/sounds.json, said_within_answers and answers_between in data/timetables.json"
+  ],
+  "files": [
+   "src/talk_lines.js: resting() is the one rest of every shared line; datesHeard(), freeDateLines() and fb() give the date lines",
+   "src/sound_hook.js: reconcile() makes loops follow Frank and fade; dateLine() and the talk numbers from timetables.json",
+   "src/audio.js: loopOut(), slideLoop(), setLoopLevel(), stopRecipeLoop(tau); playLineSamples() counts the lines being spoken",
+   "data/timetables.json talk; data/sounds.json sound_rules: the new numbers with their src",
+   "data/lines/builder-owed.json: the date line's words",
+   "test/builder/c2b_dates_talk.mjs, test/builder/c2b_walk_to_loop.mjs: the two measures of the mends",
+   "test/oracles/C2b/README.md: what passes and what was amended"
+  ],
+  "tests_ran": [
+   {
+    "test": "C2b O1, seeds 1990 and 20261207, final build a2ad821a60a9",
+    "result": "pass on both, 0 misses: named -31.4 and -31.6 dB, unnamed silent; crane 1 strike, fish boxes 3 in 10 s; tea stall heard, silent at 11:00"
+   },
+   {
+    "test": "C2b O1, build 69287c5496bf (all but B-286)",
+    "result": "seed 1990 pass; seed 20261207 FAIL with one miss, \"tea_stall not heard by mix()\"; mended by B-286"
+   },
+   {
+    "test": "C2b O2 to O8, seeds 1990 and 20261207, build 69287c5496bf",
+    "result": "pass, all seven on both. Not run again on the final build, which differs only in how the urn's hiss and the winch's motor fade (B-286). O4 0.58 to 0.59 s, worst share 0.077; O5 bed 13.7 dB or more under the line"
+   },
+   {
+    "test": "C2b O7, seeds 1990 and 20261207, build 69287c5496bf",
+    "result": "pass: six people greeted give one date line among them on 15 Oct (Rita, Lily) and one or two in week five; no line twice, no word doubled"
+   },
+   {
+    "test": "C2b O7, seed 1990, attempt 2's build 1cdf2853951b",
+    "result": "fails as the failure note says: \"the the\" on 72 days, the same line from two and three people"
+   },
+   {
+    "test": "A5 (first talk), seed 1990, final build",
+    "result": "pass, O1 to O4"
+   },
+   {
+    "test": "A5 (first talk), seed 20261207, final build",
+    "result": "pass, O1 to O4"
+   },
+   {
+    "test": "A4 O2 (S01's walk, both seeds, one run), final build",
+    "result": "still running at this writing"
+   },
+   {
+    "test": "test/builder/c2b_dates_talk.mjs, seeds 1990 and 20261207, build 25f2d8ad1aa9 (the final talk code; only the sound changed after it)",
+    "result": "pass on both: 99 people greeted over 10 days on two streets, 26 and 25 date lines; none twice in an hour of play or a week on a street, never one straight after another, Christmas inside its shares"
+   },
+   {
+    "test": "test/builder/c2b_walk_to_loop.mjs, seed 1990, build 69287c5496bf",
+    "result": "pass: plant 0.5 dB apart, water 0.5 dB apart, never started again; 14 dB down under a line and under a second straight after it; silent 1.2 s after leaving its range"
+   },
+   {
+    "test": "The same test, seed 1990, attempt 2's build",
+    "result": "fails: plant 8.9 dB apart, water 5.9; office clock and winch held as tones under lines"
+   },
+   {
+    "test": "Probe of the tea stall at 23:00, seed 20261207, 8 tries each",
+    "result": "build 69287c5496bf: heard 8 of 8 in 14.2 s on average; final build: 8 of 8 in 5.2 s"
+   },
+   {
+    "test": "harness/numbers.mjs; determinism_lint.mjs; dead_rules.mjs --src src; data_validator.py --data data",
+    "result": "0 over in 118 files; 0 in 122 simulation files; 0 dead rules; 0 failures in 294 files"
+   }
+  ]
+ },
+ "minutes": 57,
+ "faults": [],
+ "next_action": "Verify C2b attempt 3 on this branch: the three mends of build/RECOVERY/C2b.md are made (B-284, B-285) with the ducking of timed loops and the tea stall's hiss (B-286). Run O1 to O8 twice on both seeds, the second route on S01's walk, and A5; read what people say on both streets; run A4 O2 by itself first, since it did not finish here"
 }
