@@ -1,5 +1,11 @@
 {
- "state": "running",
+ "state": "blocked",
+ "paused": {
+  "at": "2026-12-22T23:27:23+01:00",
+  "by": "advisor",
+  "words": "'A' (22 Dec 22:57), to: pause the hourly build until you've decided? A: yes, once the sound step's check is through",
+  "back": "set state to running"
+ },
  "steps": [
   {
    "id": "A1",
