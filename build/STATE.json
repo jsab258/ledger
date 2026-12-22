@@ -1252,11 +1252,11 @@
     1.8
    ],
    "mark": "first, Opus",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 66.8,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 134.6,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -1292,12 +1292,12 @@
     "ruling": "both upheld and amended (test/oracles/B4f/README.md, Rulings; hb-20261222-1221-verify): harness/perturb.mjs holds L3 while Shift is held; farestop.mjs sides() walks him round the tail to the left door. On build e6db28eca04b B1-O2 and B3-O6 then pass on both seeds"
    },
    "last_slice": {
-    "run": "hb-20261222-1110-build",
-    "at": "2026-12-22T12:20+01:00",
-    "status": "paused",
-    "checkpoint": "ef439af3b"
+    "run": "hb-20261222-1258-build",
+    "at": "2026-12-22T14:07+01:00",
+    "status": "ready to verify",
+    "checkpoint": "98224f34e"
    },
-   "next_slice": "FIRST: the step broke the story's first walk. On its last build (e6db28eca04b), both seeds, the frozen S01 driver stops for good on the quay at (32.4, -7.5); the build before the step reaches Mickey's door by the same script (seed 1990). Cause found (tested by hb-20261222-1221-verify in a scratch copy, seed 1990: with the call kept to the labs, `G.lab &&` before pressing at line 1250, he reaches Mickey's door in 8,240 steps; seed 20261207 not run): stepRound in src/player.js (called at line 1250) still runs in the story and leaves him between the bollard at (32.5, -7.025) and the water. A mend that also works on the street is better if there is one; else keep it to the labs. Then S01 on both seeds. B1-O2 and B3-O6 pass now: merge stage-1-build for the amended harness and driver. Then: every B4f oracle on the last build (none has run on it), B2-O2, A4-O2, S01's own oracle, a ring fight filmed again. Drawn things being solid and the ground's edge hold in the labs only, though Finish (3) names the streets the drills reach: weigh it at the check. (From the builder's return, after its last commit: not in HANDOFF.json.)"
+   "for_the_check": "Build 43d2817e7342. The read-only guard on origin/stage-1-wip/B4f names two files, both false: test/drivers/lab-driving/farestop.mjs is stage-1-build's own (the verifier's amendment on B-283) and build/DECISIONS.md is the advisor's split plus B-270 to B-286; the checkpoints carry those files without recording the merge. Bringing the branch up to date with stage-1-build merges clean and gives the builder's own tree exactly (rehearsed). Owed at the check: two fresh players (harness/playtest/play.py) on the Driving yard, the walking lab and the Fight ring with the machine to themselves, scored as harness/playtest/proof/SCORING-2026-12-22.md does, which is also the player's second proof; no fresh session has judged any film yet. The builder ran A4 O4 and A6 with drawing switched off under them: run them as they are. Seed 20261207 not run by the builder for B1, B2, B3 and B4. B-286 adds two optional saved fields at the current save version. B-285: in the story the use key offers car two at (4.1, 37.4), where nothing is drawn."
   },
   {
    "id": "B5",
@@ -6956,6 +6956,44 @@
    "session_tokens_note": "the whole session's own tokens over its five roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "B-282 and B-283 upheld; the harness and the frozen fare stop driver amended, B1-O2 and B3-O6 pass on both seeds with them. The cause of the broken S01 walk confirmed in a scratch copy on one seed; the mend is the builder's. Pictures: none judged. Fifth role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1258-build",
+   "role": "build",
+   "step": "B4f",
+   "start": "2026-12-22T12:58+01:00",
+   "end": "2026-12-22T14:07+01:00",
+   "minutes": 69,
+   "status": "ready to verify",
+   "builder": "opus",
+   "builder_why": "attempt opus (trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-22T12:14+01:00)",
+   "builder_model": "Claude Opus 5.6",
+   "checkpoint": "98224f34e",
+   "builder_tokens": 425653,
+   "builder_ms": 4066057,
+   "builder_tokens_split": {
+    "fresh_input": 188,
+    "cache_read": 28744303,
+    "cache_write": 424752,
+    "output": 143545
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 249,
+     "cache_read": 50589056,
+     "cache_write": 596736,
+     "output": 159441
+    },
+    "total": 51345482,
+    "messages": 132,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ab660231-23e3-5b8e-b86a-fa21f688ba9d.jsonl"
+   },
+   "session_tokens_note": "the whole session's own tokens over its six roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4f attempt 1 slice 2: the story's first walk mended (S01 arrives on both seeds), what is drawn standing and the ground's edge now hold on the story's streets too, O1 to O7 pass on both seeds on the last build by the builder's own runs. Sixth and last role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7920,7 +7958,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "nothing in hand; B4f slice 1 paused at 12:20, two flags to rule on"
+  "note": "nothing in hand; B4f ready to verify since 14:07"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
