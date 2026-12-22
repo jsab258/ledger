@@ -211,7 +211,7 @@ function reconcile(cur) {
   for (const [k, rec] of [...ACTIVE]) {
     if (wanted.has(k)) continue;
     rec.cancelled = true;
-    if (rec.handle) stopRecipeLoop(rec.handle);
+    if (rec.handle) stopRecipeLoop(rec.handle, SR.loop_fade_tau_s);
     ACTIVE.delete(k);
   }
   for (const [k, l] of wanted) {

@@ -22411,6 +22411,8 @@
   "place_atten_spread": 1.2,
   "place_follow_tau_s": 0.1,
   "place_follow_tau_src": "builder's first value (C2b attempt 3; SND-01, a placed source is heard by its distance): the time constant with which a placed loop's level slides to what Frank's distance gives, so he hears it grow as he walks up and never a step",
+  "loop_fade_tau_s": 0.2,
+  "loop_fade_tau_src": "builder's first value (C2b attempt 3; SND-16, at the doorway the street bed fades and never jumps): the time constant with which a loop dies away when its rule stops holding, at a door, at the edge of its range or as the mix changes; 26 dB down in the 0.6 s the reverb takes",
   "tv_walls_atten": 0.7,
   "weather_fallback_rain_above": 0.45,
   "weather_fallback_drizzle_above": 0.15,

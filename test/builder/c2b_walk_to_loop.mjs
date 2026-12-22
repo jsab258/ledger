@@ -4,7 +4,8 @@
 // 1. The cold store plant: Frank goes from beyond its range to it at a walk, then is put beside it. The two levels agree
 //    within 3 dB, the loop is started once on the way, and no two reads on the way in are more than 3 dB apart.
 // 2. The water at the quay, walked to with the W key alone, against being put where the walk ended: the same.
-// 3. A line spoken on the way to the plant: the plant lies at least 6 dB lower under it, and is back after it.
+// 3. A line spoken beside the plant: the plant lies at least 6 dB lower under it, stays down through a second line that
+//    follows straight on, and is back after; out of its range it is gone within a second or so.
 // 4. The office clock and the winch while short lines are spoken over them: each sounds for no more of the time than it
 //    does with nobody speaking (a tick held as a tone would sound for longer).
 import * as L from '../oracles/C2b/c2blib.mjs';
@@ -46,15 +47,21 @@ try {
   }
   const walked = await settled('plant_hum'), n1 = await starts('plant_hum');
   await say(4); await L.sleep(500); const under = await settled('plant_hum', 9); await L.sleep(3500); const after = await settled('plant_hum');
-  await L.standOut(g, P.x + 60, P.y + 60); await g.door.tick({ steps: 60 }); await L.sleep(500); await zero('plant_hum');
+  // an answer straight on the heels of a line: the bed stays down until the second has ended
+  await say(1.2); await L.sleep(1150); await say(3); await L.sleep(500); const underTwo = await settled('plant_hum', 9); await L.sleep(2500); const afterTwo = await settled('plant_hum');
+  // out of its range it dies away, and is gone within a second
+  await L.standOut(g, P.x + 60, P.y + 60); await g.door.tick({ steps: 6 }); await L.sleep(1200); const gone = await read('plant_hum'); await g.door.tick({ steps: 60 }); await zero('plant_hum');
   await L.standOut(g, P.x + 0.5, P.y); await g.door.tick({ steps: 30 }); await L.sleep(600);
   const beside = await settled('plant_hum'), n2 = await starts('plant_hum');
-  out.plant = { atTheEdge: edge, walkedTo: walked, putBeside: beside, apartDb: +Math.abs(walked - beside).toFixed(1), worstStepDb: steps(way), startsWalking: n1, startsPut: n2, underALine: under, afterTheLine: after };
+  out.plant = { atTheEdge: edge, walkedTo: walked, putBeside: beside, apartDb: +Math.abs(walked - beside).toFixed(1), worstStepDb: steps(way), startsWalking: n1, startsPut: n2, underALine: under, afterTheLine: after, underTheSecondOfTwo: underTwo, afterBoth: afterTwo, outOfRange: +gone.toFixed(1) };
   if (!(walked > -70 && beside > -70)) fails.push('the plant is not heard');
   if (!(Math.abs(walked - beside) <= AGREE_DB)) fails.push(`the plant is ${walked} dB walked to and ${beside} dB put beside`);
   if (n1 !== n2) fails.push(`the plant's sources were started ${n1} times on the way in, ${n2} when put beside it`);
   if (!(out.plant.worstStepDb <= STEP_DB)) fails.push(`a step of ${out.plant.worstStepDb} dB on the way in`);
   if (!(walked - under >= UNDER_DB && Math.abs(after - walked) <= AGREE_DB)) fails.push(`under a line the plant goes from ${walked} to ${under} and back to ${after} dB`);
+
+  if (!(walked - underTwo >= UNDER_DB && Math.abs(afterTwo - walked) <= AGREE_DB)) fails.push(`under the second of two lines the plant is at ${underTwo} dB, and ${afterTwo} after both`);
+  if (!(gone <= -60)) fails.push(`the plant still sounds at ${gone} dB a second after Frank left its range`);
 
   // 2: the water at the quay by the W key: from Quay Street's side down towards the landing
   const W = ((await L.ask(g, 'hookPlaces')) || []).find((p) => p.id === 'water_quay');

@@ -999,7 +999,8 @@ export function startRecipeLoop(id, opts = {}) {
   LOOPS.add(handle);
   return handle;
 }
-export function stopRecipeLoop(handle) {
+// tau in seconds: how softly it goes (a street bed at a door, a placed loop at the edge of its range)
+export function stopRecipeLoop(handle, tau = 0.02) {
   if (!handle || handle.stopped || !A.ctx) return;
   handle.stopped = true;
   if (handle.timer) {
@@ -1009,10 +1010,10 @@ export function stopRecipeLoop(handle) {
   LOOPS.delete(handle);
   const now = A.ctx.currentTime;
   handle.level = 0;
-  slideLoop(handle, 0.02);
+  slideLoop(handle, tau);
   for (const s of handle.srcs) {
     try {
-      s.stop(now + 0.15);
+      s.stop(now + Math.max(0.15, tau * 5));
     } catch (e) {
       void e;
     }
@@ -1028,7 +1029,9 @@ export function setBedDuck(on) {
 }
 // SND-24 / 4.13: a line's samples (a Float32Array, one channel) played by the road an arrived voice file takes:
 // a buffer source on the voices bus, named voice.<speaker>, with the beds ducked for its length
-let duckTimer = 0;
+// the lines being spoken now: the beds come back when the last of them has ended, so an answer that follows straight on
+// a line is not left under a bed brought back by the line before it (C2b attempt 3)
+const speaking = new Set();
 export function playLineSamples({ who, samples, rate } = {}) {
   const c = A.ctx;
   if (!c || !samples || !samples.length) return false;
@@ -1047,15 +1050,11 @@ export function playLineSamples({ who, samples, rate } = {}) {
   src.ledgerSound = 'voice.' + String(who || 'someone').toLowerCase();
   const dur = samples.length / sr;
   const release = () => {
-    setBedDuck(false);
-    if (duckTimer) {
-      clearTimeout(duckTimer);
-      duckTimer = 0;
-    }
+    if (speaking.delete(src) && !speaking.size) setBedDuck(false);
   };
   src.onended = release;
-  if (duckTimer) clearTimeout(duckTimer);
-  duckTimer = setTimeout(release, dur * 1000 + 400);
+  setTimeout(release, dur * 1000 + 400); // should the end never be told
+  speaking.add(src);
   setBedDuck(true);
   src.start();
   heard('voice', 0.6, who || '');
