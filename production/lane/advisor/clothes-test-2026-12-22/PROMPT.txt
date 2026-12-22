@@ -1,0 +1,27 @@
+/goal Find out whether Humanoit can dress the people of our game, by dressing two of them so well that they hold up at arm's length. The goal is met only when eight hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit). Nobody will answer questions; you decide.
+
+First save this text word for word as BRIEF.md in your working folder and read it again after every summary; keep NOTES.md current so you can resume.
+
+LEDGER is a third-person crime game in a British port town in October 1990, running in the browser (three.js 0.187.0). Its people are MetaHumans. Their clothes are the weak spot: fine at four metres, wrong up close. Shreds in a roll-neck, gaps behind collars, shiny patches on a donkey jacket, cloth that never moves.
+
+HUMANOIT (https://github.com/azakhary/humanoit) is a free editor in the browser that sews clothes from flat patterns and drapes them. It is a week old, and nobody here has seen it dress a man. Read its code before you start it: what it runs, opens and sends out. It works on this PC only and sends nothing. Leave out its paid services (Gemini, Tripo) and its portrait hair tool. With this PC's AMD card its cloth runs on the processor.
+
+DRESS, on their own measured bodies:
+1. Frank, who drives a minicab: shirt with a collar, knitted jumper, donkey jacket, jeans, boots.
+2. One other from the people folder, built as differently from Frank as they come: shirt, cardigan, open raincoat, trousers or skirt, shoes.
+Real cuts of 1990, real cloth weights and thicknesses, seams, buttons and pockets where a tailor puts them.
+
+They must wear it in our game: our MetaHumans, our skeleton, our clips. Standing, walking, a sharp turn, sitting down, reaching up, the raincoat open and swinging. 60 frames a second in Chrome on the Radeon RX 6700.
+
+JUDGE at one and a half metres, film before stills, beside photographs of real people in such clothes around 1990 and beside what our people wear now. Every hour a fresh helper sees all three without labels and answers only: which is real, which of the others is better, what gives them away? Fix what it names first. A measurement that says "good" while the picture does not is wrong.
+
+If Humanoit cannot dress a man, or its clothes cannot get onto our bodies, write that into REPORT.md with the pictures that show it, within two hours. Spend the rest on the best other way you find to make the same two outfits, judged the same way.
+
+You may read and copy from these folders; change nothing in them:
+- C:\Users\Jafar\driving: assets\frank and assets\people (the people as they are now, README.md first), ue\out (their bodies and garments out of Unreal), tools\frank (how they were made), game (the clips and how the game shows them).
+- F:\LedgerTools\garments (our earlier clothes), F:\LedgerTools\blender52 (Blender).
+Open nothing else on this PC.
+
+I allow, in your working folder: getting and running Humanoit; installing and running npm, pip and uv packages; downloading photographs to compare with, and free patterns, cloth textures and code whose licence allows a sold game (list them in CREDITS.md); starting and closing your own Blender and Chrome. Nothing paid, no new accounts, no system installs. No real brands, no children.
+
+At the end: SHOW.bat, which opens the two people on a plain floor to walk round with pad or mouse, one button for the old clothes and the new; a one minute film; six close pictures, each beside its photograph; CREDITS.md; NOTES.md; and REPORT.md, one page in plain words: can it dress our people, garment by garment; what still gives it away; how long each garment took; what the tenth outfit would cost.
