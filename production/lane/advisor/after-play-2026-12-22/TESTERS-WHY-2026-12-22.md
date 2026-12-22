@@ -6,7 +6,7 @@ Checked: all 14 reports in C:\Users\Jafar\driving\plays against his eight faults
 
 | His fault | AI players who reported it | What became of it |
 |---|---|---|
-| Turns too wide | 3, 4, 8, 9 (grade 1), 10, 11, 12, 13 | Kept: "Stays, because the rows A1 to A6 fix it" (NOTES.md). The brief said "Never bend a target": the advisor's own line |
+| Turns too wide | 1, 2, 3, 4, 8, 9 (grade 1), 10, 11, 12, 13 | Kept: "Stays, because the rows A1 to A6 fix it" (NOTES.md). The brief said "Never bend a target": the advisor's own line |
 | Slows down in a turn | 10 (grade 1, worst fault) | Brake lights removed, the slowing kept |
 | Body looks bad | 1, 3, 4, 14 and others | Worked on, left as "known" |
 | Animations | nearly all | Worked on, left as "known" |
@@ -28,3 +28,9 @@ What we already had: AI-PLAYTESTING-METHODS-2026-11-20.md (player types, planted
 4. The builder may not close a complaint. An independent judge does, and when several players say the same, the target is what gives way.
 5. He plays five minutes early in a long run, not at the end, with one button that marks "this bothers me" and keeps the seconds before it.
 Order: 1 to 3 by a helper on his go.
+
+## The question itself was wrong (his words, 22:38)
+"'would you play an hour' is not the right question. It's not a proper game, just a lab/test and not supposed to be fun. Even 30 min is a lot. I spent roughly 10 min and if I had mire time I would have spent more but not bevause its fun but to find issues".
+It came from the advisor's own brief ("he plays for an hour and meets nothing of the kind"), and it pulled the run towards jobs, money, a mechanic and errands instead of the driving.
+From now on a lab is asked: play ten minutes looking for faults. What did you find, how bad is each, and would you accept it in the best game on the market? A lab is ready when a hard ten-minute search finds nothing bad in the thing it tests. Fun is asked only of the real game.
+
