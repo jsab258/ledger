@@ -54,7 +54,7 @@ export function weatherKeyNow() {
   if (k === 'rain' || k === 'heavy') return 'rain';
   if (k === 'drizzle' || k === 'mist') return 'drizzle';
   if (k === 'dry' || k === 'dry_overcast') return 'dry_overcast';
-  return r > 0.45 ? 'rain' : r > 0.15 ? 'drizzle' : 'dry_overcast';
+  return r > SR.weather_fallback_rain_above ? 'rain' : r > SR.weather_fallback_drizzle_above ? 'drizzle' : 'dry_overcast';
 }
 export function mixIdNow() {
   const id = `mix_${hourStateNow()}_${weatherKeyNow()}`;

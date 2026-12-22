@@ -14,14 +14,14 @@ const lines = (g) => g.page.evaluate(() =>
     text: (el.querySelector('[data-door="line"]') || {}).textContent || '',
   })),
 );
-const expected = (g, day) => g.page.evaluate(([d, sits]) => {
+const expected = (g, day) => g.page.evaluate((d) => {
   const out = {};
   for (const s of ['date_today', 'weekday_hook', 'christmas_runup']) out[s] = window.LEDGER.dateLine({ day: d, situation: s }).text;
   return out;
-}, [day, null]);
+}, day);
 async function talk(g, who, say = 'Hello.') {
   await g.page.evaluate((id) => window.LEDGER.talk.start(id), who);
-  const before = (await lines(g)).length;
+  const before = (await lines(g)).filter((l) => l.speaker && l.speaker !== 'Frank').length;
   await g.page.evaluate((w) => window.LEDGER.talk.type(w), say);
   const after = (await lines(g)).filter((l) => l.speaker && l.speaker !== 'Frank');
   await g.page.evaluate(() => window.LEDGER.talk.leave());

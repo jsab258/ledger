@@ -5,7 +5,7 @@
 import { G, drivenCar } from './state.js';
 import { num } from './game/data.js';
 import { VOLUMES, volumeShare } from './ax_options.js';
-import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
+import { clamp, showRnd as rnd } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
 import { LAB, footstepName, doorSoundId } from './labs.js';
 import SOUNDS_DATA from '../data/sounds.json' with { type: 'json' };

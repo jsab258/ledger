@@ -22409,7 +22409,10 @@
   "rain_gutter_above_0_1": 0.4,
   "place_atten_min": 0.35,
   "place_atten_spread": 1.2,
-  "tv_walls_atten": 0.7
+  "tv_walls_atten": 0.7,
+  "weather_fallback_rain_above": 0.45,
+  "weather_fallback_drizzle_above": 0.15,
+  "weather_fallback_src": "builder's first values (C2b; from src/sound_hook.js weatherKeyNow when no weather kind is set, moved at the attempt 1 check)"
  },
  "mix_synth": {
   "id": "mix_synth",
