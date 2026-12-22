@@ -1,0 +1,70 @@
+# C2b oracles: The Hook's sound
+
+Written by the verifier session opening C2b (hb-20261222-1506-verify, 22 December 2026) from STAGE-1-PROMPT heading 5 C2b
+(Builds 5.5.3 5.5.4 5.5.7 SND-TV-WALLS SND-KEYSCENE-PASS 2.1.6 SND-34 SND-35 8.4.1; Proves S01's sounds; Routes H N P),
+the parts by part.py, SOUND-PLAN SND-01 to 04, 16, 17, 24, 26, 31, 33 to 35, data/sounds.json, data/timetables.json and
+the four key scenes stage 1 plays. Read-only to the builder from "C2b tests red" on (BUILD-METHOD 4.4).
+
+Mark: first, checked and right. On the head every sound of the street, the rooms and the clock reaches mix() as
+"unnamed", the reverb never changes at a door as a room, there is no television, no timetable horn, no word at the
+screen's edge (the assist writes a bracketed subtitle), no date in talk and no ducking under a line.
+
+Run: `node test/oracles/C2b/run.mjs DIST [--seed N] [--only O1,O4] [--out RESULT.json]`. Two seeds, 1990 and 20261207, on
+the stepped clock, one browser at a time for a deciding run. `node test/oracles/C2b/selftest.mjs` proves the judges.
+
+| Oracle | What passes |
+|---|---|
+| O1 | the right one of the 12 street mixes at each state and weather; rain, gutter, wind and water at the quay; each room kind's own tone, none in the street; every placed sound heard at its place and not beyond its distance; the noon bell; the Sunday bells on Sunday and not on Tuesday |
+| O2 | the horn's minutes equal the departures on all 49 days, and three stretches listened to minute by minute: Tuesday 14:08 to 14:48, Tuesday 22:52 to 23:08, Sunday 13:38 to 14:18. One or two blasts at 23:00 both pass: 2.1.6 says two, SND-35 one |
+| O3 | at 21:00 a television heard 1.5 m from the wall of two lit homes, not heard on the quay, and off at 23:45 |
+| O4 | through Mickey's door and back: the wet level takes at least 0.5 s, reaches the office's 0.14, and never moves a third of its change inside 0.05 s |
+| O5 | on the landing in rain and in the office: the bed at least 6 dB under the line in every read, and back within 3 dB after it |
+| O6 | every cue in cues.json has a row with a recipe, its file in the build, or `"owed": true` |
+| O7 | each day to Christmas Day: the date, weekday, and weeks (12 November to 11 December) or days (from 12 December); no line in data/lines typed with a date |
+| O8 | each of the four words at the edge with the assist on, nothing with it off |
+
+## What the builder owes these oracles
+
+- Every source named with its data/sounds.json id (`source.ledgerSound`), the street bed as `bed_mixes`, a spoken line as
+  `voice.` and its speaker.
+- `LEDGER.hookSounds()`: what the sound rules have playing at the listener now, `[{ id, mix?, owed? }]`; for bed_mixes,
+  `mix` is the data's mix id. The same list the sound code plays from, never a second one: O1 checks it against mix().
+- `LEDGER.hookPlaces()`: the placed sounds, `[{ id, x, y, within_m, owner }]`, map frame.
+- `LEDGER.hornMinutes(day)`: the whole minutes of day `day` (0 is Monday 15 October) at which the horn sounds, from the
+  function that sounds it.
+- `LEDGER.litHomes()`: map.json plot ids of the lived-in homes with a lit window now.
+- One shared reverb, and the one gain that sets the room's wet level marked `gain.ledgerReverbWet = true`, within two
+  connections of the ConvolverNode. O4 puts a steady 1 into it and records what comes out on the audio thread.
+- `LEDGER.playLine({ who, samples, rate })`: plays a line's samples (a Float32Array, one channel) by the very road an
+  arrived voice file takes. No voice file has arrived, so the oracle brings its own stand-in.
+- `LEDGER.dateLine({ day, situation })` for date_today, weekday_hook and christmas_runup: `{ template, tokens, text }`,
+  the line as written with its tokens, the four tokens filled from the clock, and the line as said. Lines come from
+  data/lines, or from data/lines/builder-owed.json at seven words or fewer; the builder writes no story line.
+- Sound shown: each word an element marked `data-door="soundshown"`, wholly inside the outer band of the frame (a quarter
+  at the sides, 15% above and below; the harness's first value). `LEDGER.sound().make(name)` also makes `car_pass`.
+- Owed sounds: no recording of the cloud week is in the repository and none can be fetched, so a row that has only files
+  is marked `"owed": true`, or gains a recipe. An owed row still shows in hookSounds() with `owed: true`.
+
+## The second route (check 3)
+
+C2b proves S01's sounds, so its second route is S01's frozen walk (test/drivers/S01/walk.mjs) by harness/perturb.mjs, with
+the street's mix, water and rain named in mix() along it. H and P are valid. N is refused by the harness: S01's window
+ends at 18:05 and the lamps are full at about 19:04 (review 20), so pick again; the night is O1's and O3's.
+
+## Not covered here, and why
+
+- The milk float, paper round, passing cars and crowd murmurs follow vehicles and people that C1 and C7b build.
+- SND-34 (six reaction voices) and SND-31's word check need his PC's files. SND-37 is stage 2's day.
+- 8.4.1's follow-up, every sound with its side, is wider than this Finish. SND-24's sliders are AX-04's, already built.
+- "No audible jump" and "at the screen's edge" have no figure in the sources; both first values are the harness's.
+- Scene 03 has the last boat sail at twenty to eleven; the timetable's last departures are 22:00 and 23:00. The timetable
+  is the Finish's own word, so O2 follows it. For the advisor.
+
+## Calibration (22 December 2026, on build 1feb2c5d21db, stage-1-build's head)
+
+Head: all eight red, O1 to O5, O7 and O8 on the missing capability, O6 on the cues with no row or with files not there.
+A planted stand-in for the whole capability (an init script, `C2B_PLANT`, never in the repository) passes O1 to O5, O7 and
+O8; the results of the planted faults are in build/STATE.json's opening entry. Measured on the plant: O4's planted 0.6 s fade reads
+0.587 s and its worst share in 0.05 s 0.071 against a limit of 0.333; O5's gap 25 to 34 dB against 6.
+The first O4 read the gain from the page: a drawing held the page for seconds and a jump could hide in the gap, so it was
+replaced before the opening by the audio thread's own record.

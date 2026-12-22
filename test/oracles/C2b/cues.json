@@ -1,0 +1,31 @@
+{
+ "file": "test/oracles/C2b/cues.json",
+ "what": "Every sound the four key scenes stage 1 plays (spine cards S01 to S04) name in their text, read by the verifier opening C2b from production/lane/story/paper/frank-written/scenes/01 to 04 (the texts of record, decision 41), with the sounds.json row or rows that answer it. any: one of these ids answers it. like: no row answered it at the opening, so any new row whose id or name matches the pattern does.",
+ "source": "SND-33 (SND-KEYSCENE-PASS); 5.5.3; BUILD-METHOD 4.13",
+ "cues": [
+  {"scene": "01", "words": "a car engine idling up the street", "any": ["car_engine"]},
+  {"scene": "01", "words": "a woman's voice on a radio", "any": ["radio_two_way_voice"]},
+  {"scene": "01", "words": "He runs the seat forward a foot. The door shuts.", "any": ["car_door"]},
+  {"scene": "01", "words": "it stops for him, on its horn", "any": ["car_horn"]},
+  {"scene": "01", "words": "The telephone rings under her hand", "any": ["phone_ring_house"]},
+  {"scene": "01", "words": "The wall clock says sixteen minutes past nine", "any": ["office_clock"]},
+  {"scene": "02", "words": "Fine rain has started", "any": ["rain_light"]},
+  {"scene": "02", "words": "The rain ticks on the roof of the car", "any": ["rain_car_roof"]},
+  {"scene": "03", "words": "her engine turning over (the last boat)", "any": ["ship_engine"]},
+  {"scene": "03", "words": "sometimes the sound of coins", "any": ["coin"]},
+  {"scene": "03", "words": "The brow runs down to the stage and creaks as the stage lifts", "like": "brow|landing stage|gangway"},
+  {"scene": "03", "words": "The pencil torch clicks", "like": "torch"},
+  {"scene": "03", "words": "The van's engine starts", "any": ["van_pass", "car_engine"]},
+  {"scene": "03", "words": "A side door opens and Karen comes out", "any": ["door_creak_shop", "door_creak_house"]},
+  {"scene": "03", "words": "and locks up", "any": ["door_latch_shop", "door_latch_house"]},
+  {"scene": "03", "words": "The boat sounds", "any": ["ferry_horn_timetable"]},
+  {"scene": "04", "words": "the strip light on over the counter, humming", "any": ["tone_office"]},
+  {"scene": "04", "words": "the fish shop is hosing its step", "like": "hose|hosing"},
+  {"scene": "04", "words": "a pile of coins, bagging as she goes", "any": ["coin"]},
+  {"scene": "04", "words": "She cranks the handle (the adding machine)", "like": "adding"},
+  {"scene": "04", "words": "tears the slip", "any": ["paper_rustle"]},
+  {"scene": "04", "words": "Pauline is at the kettle", "any": ["kettle"]},
+  {"scene": "04", "words": "It lasts as long as it takes her to reach the tap", "like": "\\btap\\b|_tap|tap_|water tap"},
+  {"scene": "04", "words": "pulls the door to behind him", "any": ["door_close_shop"]}
+ ]
+}
