@@ -1,4 +1,4 @@
-/goal Give the driving game in C:\Users\Jafar\driving our look. The driving stays exactly as it is. The goal is met only when eight hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit), or earlier if three fresh judges in a row, shown the game beside our pictures at the same size, find the light, colours and air the same in all three views. Nobody will answer questions; you decide.
+/goal Give the driving game in C:\Users\Jafar\driving our look. The driving stays exactly as it is. The goal is met only when eight hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit). Nobody will answer questions; you decide.
 
 First save this text word for word as BRIEF.md and read it again after every summary; keep NOTES.md current so you can resume.
 

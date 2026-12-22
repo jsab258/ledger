@@ -13,6 +13,7 @@ The minimal screen.
 ### 6.1.1 The prompt
 
 - How it works: The prompt names the person ahead and in view, or what he can use, held 0.2 s before it changes. When two things share a key one prompt asks which, and a person with something to say is offered before a door. Every door, stair and person he walks up to has a prompt, and with two usable things in reach the wrong action never fires; a tester presses the key 500 times in crowded spots and counts misfires (pass: zero).
+- In a fight (his pick of 22 Dec 2026, 07:37): the fight's controls stand on screen like every other action's, by pad and by keys, in the labs and on the street, once blows can come: strike, heavy blow, guard, slip, grab and walk away. Settings' "Show control prompts" turns them off with the rest. This replaces any older line that leaves them off the screen; what a man is about to do is still read from his body, never an icon (1.3.2).
 - Standard: ER-INPUT-02: held 0.2 s; everything usable has one. Raised by Y1.8 (GTA VI fails it): with two usable things in reach the wrong action never fires; a tester walk presses the key 500 times in crowded spots and counts misfires (pass: zero). Test: H: walk-up sweep
 - Source: DESIGN §17 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §17 ER-INPUT-02; DESCRIPTION-2 §3; GTAVI-MAP-2026-11-21 Bars raised (Y1.8); PARTS-TREE 6.1.1
 - Status: decided. Coverage row: 6.1.1.
