@@ -7100,6 +7100,33 @@
    "session_tokens_note": "the whole session's own tokens over its two roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "C2b opened: eight oracles, calibrated. Pictures: none judged. Second role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1545-build",
+   "role": "build",
+   "step": "C2b",
+   "start": "2026-12-22T15:45+01:00",
+   "end": "2026-12-22T15:46+01:00",
+   "minutes": 1,
+   "status": "preflight failed, no slice counted",
+   "builder": "none started (the line named flash)",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 140,
+     "cache_read": 27288284,
+     "cache_write": 577982,
+     "output": 107656
+    },
+    "total": 27974062,
+    "messages": 76,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/f2f909cb-6d6a-57d1-be92-fe93eaf13b35.jsonl"
+   },
+   "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "preflight failed: PREFLIGHT FAILED: harness: harness pieces due before C2b still open: mock-bot conformance test (before B9). The start, the merge and the reuse check passed; the oracles were not run again here, having been run red on this build by this session at the opening. No builder was started and nothing was sent to DeepSeek. Third role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -8099,8 +8126,8 @@
   }
  ],
  "in_hand": {
-  "step": null,
-  "note": "nothing in hand; C2b open, tests red"
+  "step": "C2b",
+  "note": "for the advisor: no build slice of C2b can start until this is mended. preflight.py refuses it for the mock-bot conformance test, due before B9, which stands before C2b in the order. heartbeat.py sends a verifier to build that piece only when B9 is the next step to open, and B9 is set aside, so it never will, and every hourly build will be refused the same way. Either the piece is built now, or its 'before' moves to the step that needs it, or preflight.py passes over pieces due before a step set aside. This session changed neither the list nor the tool. C2b's oracles are red and ready; no slice and no attempt was used"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
