@@ -1252,11 +1252,11 @@
     1.8
    ],
    "mark": "first, Opus",
-   "status": "red",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 66.8,
    "need": 0,
    "builder": "opus, trial",
    "added": {
@@ -1278,7 +1278,25 @@
     "oracles": "test/oracles/B4f/ (O1 to O7), run by node test/oracles/B4f/run.mjs DIST [--only O1,O3] [--seed N]; no driver owed",
     "mark": "\"first, Opus\": checked and right; mends B1, B2 and B3, share 0",
     "note": "Calibrated on the head (build 1feb2c5d21db) on both seeds, every red for the missing thing itself (README). The film half of Finish (4) and (6) is judged at check by two fresh players (harness/playtest/play.py), never by a number."
-   }
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "opus",
+    "why": "trial: Opus for every attempt, no rescue (4.8)"
+   },
+   "flagged": {
+    "oracle": "B1-O2 and B3-O6",
+    "decision": "B-282 and B-283 (whole in build/HANDOFF.json on stage-1-wip/B4f, what_changed; build/DECISIONS.md is at its cap)",
+    "at": "2026-12-22T12:20+01:00",
+    "note": "B-282: harness/perturb.mjs route P taps L3 at Shift's press and release, but his word of 21 Dec makes L3 a hold, so Pace by pad never runs. B-283: the frozen farestop.mjs sides() expects him on the cab's left after getting out; he now gets out by the driver's right-hand door. For a verifier to rule; then the step goes back to building, not to its check."
+   },
+   "last_slice": {
+    "run": "hb-20261222-1110-build",
+    "at": "2026-12-22T12:20+01:00",
+    "status": "paused",
+    "checkpoint": "ef439af3b"
+   },
+   "next_slice": "FIRST: the step broke the story's first walk. On its last build (e6db28eca04b), both seeds, the frozen S01 driver stops for good on the quay at (32.4, -7.5); the build before the step reaches Mickey's door by the same script (seed 1990). Likely cause, not tested: stepRound in src/player.js (called at line 1250) still runs in the story and leaves him between the bollard at (32.5, -7.025) and the water; try keeping that call to the labs, then S01 on both seeds. Then: every B4f oracle on the last build (none has run on it), B2-O2, A4-O2, S01's own oracle, a ring fight filmed again. Drawn things being solid and the ground's edge hold in the labs only, though Finish (3) names the streets the drills reach: weigh it at the check. (From the builder's return, after its last commit: not in HANDOFF.json.)"
   },
   {
    "id": "B5",
@@ -6873,6 +6891,44 @@
    "session_tokens_note": "the whole session's own tokens over its three roles, from token_split.py --self; the two players are not in it (Claude Opus 5.6 through the API with LEDGER_CLAUDE_KEY, at most 5.83 and 5.51 US dollars by an upper reading)",
    "session_ms": "not reported",
    "note": "The harness piece due before B4f (the player) built; its proof run and not passed, what is missing named in harness_due. B4f opened: O1 to O7 red on both seeds. Third role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1110-build",
+   "role": "build",
+   "step": "B4f",
+   "start": "2026-12-22T11:10+01:00",
+   "end": "2026-12-22T12:20+01:00",
+   "minutes": 71,
+   "status": "paused, two oracles flagged",
+   "builder": "opus",
+   "builder_why": "attempt opus (trial: Opus for every attempt, no rescue (4.8); reading 19% at 2026-12-22T10:14+01:00)",
+   "builder_model": "Claude Opus 5.6",
+   "checkpoint": "ef439af3b",
+   "builder_tokens": 131739,
+   "builder_ms": 4009716,
+   "builder_tokens_split": {
+    "fresh_input": 292,
+    "cache_read": 68187260,
+    "cache_write": 888409,
+    "output": 280119
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 202,
+     "cache_read": 35563209,
+     "cache_write": 533186,
+     "output": 134368
+    },
+    "total": 36230965,
+    "messages": 107,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ab660231-23e3-5b8e-b86a-fa21f688ba9d.jsonl"
+   },
+   "session_tokens_note": "the whole session's own tokens over its four roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B4f attempt 1 slice 1. All seven points of the Finish built; O1 to O7 passed on both seeds on earlier builds of the slice, none run on the last. The story's first walk (S01) is broken by it and not mended. The guards clean, the hand-off valid. The builder ran up to seven games at once from 11:49 to 12:08, over its brief's limit of three. The subagent tool started it in the background; the session waited for it in foreground checks. Fourth role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7837,7 +7893,7 @@
  ],
  "in_hand": {
   "step": null,
-  "note": "B4f opened red at 11:10 on 22 Dec by hb-20261222-1023-verify; nothing in hand"
+  "note": "nothing in hand; B4f slice 1 paused at 12:20, two flags to rule on"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
