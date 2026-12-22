@@ -7,7 +7,6 @@ import { join } from 'node:path';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { openGame } from '../oracles/A1/lib.mjs';
-import { SAVE_VERSION } from '../../src/save_convert.js';
 
 const args = process.argv.slice(2);
 const dist = args[0];
@@ -78,7 +77,7 @@ try {
   let ix = JSON.parse(st['ledger.save.v5.index'] || '{}');
   const slot1 = st['ledger.save.v5.slot.1'] ? JSON.parse(st['ledger.save.v5.slot.1']) : null;
   const m1 = (ix.slot || {})[1];
-  check('slot 1 holds a whole save of the current version', slot1 && slot1.v === SAVE_VERSION && Math.abs(slot1.t - before.t) < 1e-9, slot1 && { v: slot1.v, t: slot1.t });
+  check('slot 1 holds a whole version 5 save', slot1 && slot1.v === 5 && Math.abs(slot1.t - before.t) < 1e-9, slot1 && { v: slot1.v, t: slot1.t });
   check('its line has the day and hour, the place and his rung in words', m1 && !!m1.place && !!m1.rung && /Slot 1 Mon 15 Oct, \d\d:\d\d · .+ · the nephew Saved \d+ \w+ \d{4}, \d\d:\d\d/i.test(await pageText()), { place: m1 && m1.place, rung: m1 && m1.rung, text: (await pageText()).slice(0, 160) });
   check('its picture is a small JPEG, or none where nothing is drawn', m1 && (m1.pic === null || (/^data:image\/jpeg/.test(m1.pic) && m1.pic.length < 40000 * 1.4)), m1 && (m1.pic ? m1.pic.length : null));
   check('no spare key is left behind', !('ledger.save.v5.new' in st), Object.keys(st));

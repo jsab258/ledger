@@ -14,7 +14,7 @@ import { initPeople, send } from './routines.js';
 import { SPOTS, ROOMS, roomPos, INSIDE } from './map.js';
 import { sub, say, scene, bubble, news, fade, tomName, ui, after } from './ui.js';
 import { startTalk, talkSay, endTalk, decision } from './talk.js';
-import { F, frontUp, setOn, recover, restoreFight } from './fight.js';
+import { F, frontUp, setOn, recover } from './fight.js';
 import { pay, earn, wash, washCap } from './money.js';
 import { rest, advanceTo, workStep, beaten, tomAt } from './work.js';
 import { fareOffer } from './fares.js';
@@ -72,7 +72,6 @@ export function restoreStoryTimers(o) {
 export function newWeek() {
   resetState();
   initPeople();
-  restoreFight(null); // B4: a fight left on (quit to the title in the middle of one) is no part of a new week
   seed('inherit', [
     'sheila',
     'ron',

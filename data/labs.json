@@ -139,10 +139,10 @@
   },
   {
    "id": "LAB-FIGHT",
-   "purpose": "Fists, the guard and the grab: one man of the town, one on one, from behind, and the ladder.",
+   "purpose": "Fists and holds, once it is built.",
    "name": "Fight ring",
-   "built": true,
-   "src": "6.11.1; B4 (1.3.1 1.3.2 1.3.4 CS-13 verb:strike verb:guard verb:grab)"
+   "built": false,
+   "src": "6.11.1"
   },
   {
    "id": "LAB-STEALTH",
@@ -251,8 +251,7 @@
      "surface": "surf_flagstone",
      "gait": "gait_slow_walk",
      "seconds": 1.8,
-     "cue": "Walk slowly on the dry flags (hold {key.slow_walk} and {key.move:forward})",
-     "cue_pad": "Walk slowly on the dry flags (a light touch of the {key.move})",
+     "cue": "Walk slowly on the dry flags (hold {key.slow_walk} and {key.move:forward})", "cue_pad": "Walk slowly on the dry flags (a light touch of the {key.move})",
      "src": "6.11.2 Pace; builder's first value 1.8 s"
     },
     {
@@ -260,8 +259,7 @@
      "surface": "surf_flagstone",
      "gait": "gait_walk",
      "seconds": 1.2,
-     "cue": "Walk on the dry flags (hold {key.move:forward})",
-     "cue_pad": "Walk on the dry flags ({key.move} forward)",
+     "cue": "Walk on the dry flags (hold {key.move:forward})", "cue_pad": "Walk on the dry flags ({key.move} forward)",
      "src": "6.11.2 Pace; builder's first value 1.2 s"
     },
     {
@@ -269,10 +267,8 @@
      "surface": "surf_wet",
      "gait": "gait_run",
      "seconds": 1.0,
-     "cue": "Wet flags ahead: walk in (hold {key.move:forward})",
-     "cue_pad": "Wet flags ahead: walk in ({key.move} forward)",
-     "cue_alt": "Run now on the wet flags (hold {key.run} and {key.move:forward})",
-     "cue_alt_pad": "Run now on the wet flags (click {key.run} to run)",
+     "cue": "Wet flags ahead: walk in (hold {key.move:forward})", "cue_pad": "Wet flags ahead: walk in ({key.move} forward)",
+     "cue_alt": "Run now on the wet flags (hold {key.run} and {key.move:forward})", "cue_alt_pad": "Run now on the wet flags (click {key.run} to run)",
      "alt_surface": "surf_wet",
      "src": "6.11.2 Pace; builder's first value 1.0 s"
     },
@@ -318,16 +314,14 @@
      "kind": "turn",
      "dir": -1,
      "radians": 1.0,
-     "cue": "Turn left: hold {key.move:left}",
-     "cue_pad": "Turn left: {key.move} left",
+     "cue": "Turn left: hold {key.move:left}", "cue_pad": "Turn left: {key.move} left",
      "src": "1.1.1 turning; builder's first value"
     },
     {
      "kind": "turn",
      "dir": 1,
      "radians": 1.0,
-     "cue": "Turn right: hold {key.move:right}",
-     "cue_pad": "Turn right: {key.move} right",
+     "cue": "Turn right: hold {key.move:right}", "cue_pad": "Turn right: {key.move} right",
      "src": "1.1.1 turning; builder's first value"
     }
    ],
@@ -367,22 +361,19 @@
     {
      "kind": "inside_walk",
      "seconds": 0.6,
-     "cue": "Walk inside the tight room (hold {key.move:forward})",
-     "cue_pad": "Walk inside the tight room ({key.move} forward)",
+     "cue": "Walk inside the tight room (hold {key.move:forward})", "cue_pad": "Walk inside the tight room ({key.move} forward)",
      "src": "6.11.2 Tight rooms; builder's first value 0.6 s"
     },
     {
      "kind": "inside_turn",
      "radians": 1.5,
-     "cue": "Turn left inside the room (hold {key.move:left})",
-     "cue_pad": "Turn left inside the room ({key.move} left)",
+     "cue": "Turn left inside the room (hold {key.move:left})", "cue_pad": "Turn left inside the room ({key.move} left)",
      "src": "6.11.2 Tight rooms; builder's first value 1.5 rad"
     },
     {
      "kind": "inside_walk",
      "seconds": 0.5,
-     "cue": "Step back toward the door (hold {key.move:back})",
-     "cue_pad": "Step back toward the door ({key.move} back)",
+     "cue": "Step back toward the door (hold {key.move:back})", "cue_pad": "Step back toward the door ({key.move} back)",
      "src": "6.11.2 Tight rooms; builder's first value 0.5 s. B-221 (B2f, 17 Dec): the drill ends here, in Mickey's office; its 'leave by the street door' goal went with the move from Laverack's, since at noon Sheila stands in reach at the counter and the use key offers her first (6.1.1, B-188), the door by the pick"
     }
    ],
@@ -459,8 +450,7 @@
     {
      "kind": "camera_away",
      "radians": 1.0,
-     "cue": "Step right off the camera line: hold {key.move:right}",
-     "cue_pad": "Step right off the camera line: {key.move} right",
+     "cue": "Step right off the camera line: hold {key.move:right}", "cue_pad": "Step right off the camera line: {key.move} right",
      "src": "6.11.2 Camera re-centre; builder's first value 1.0 rad"
     },
     {
@@ -472,15 +462,13 @@
     {
      "kind": "walk",
      "seconds": 0.4,
-     "cue": "Walk on along the pavement (hold {key.move:forward})",
-     "cue_pad": "Walk on along the pavement ({key.move} forward)",
+     "cue": "Walk on along the pavement (hold {key.move:forward})", "cue_pad": "Walk on along the pavement ({key.move} forward)",
      "src": "6.11.2 Camera re-centre; builder's first value 0.4 s"
     },
     {
      "kind": "camera_away",
      "radians": 0.6,
-     "cue": "Turn left off the camera line while walking (hold {key.move:forward} and {key.move:left})",
-     "cue_pad": "Turn left off the camera line while walking ({key.move} forward and left)",
+     "cue": "Turn left off the camera line while walking (hold {key.move:forward} and {key.move:left})", "cue_pad": "Turn left off the camera line while walking ({key.move} forward and left)",
      "src": "6.11.2 Camera re-centre; builder's first value 0.6 rad (a walking slant is 45 degrees)"
     },
     {
@@ -492,15 +480,13 @@
     {
      "kind": "walk",
      "seconds": 0.4,
-     "cue": "Walk on along the pavement again (hold {key.move:forward})",
-     "cue_pad": "Walk on along the pavement again ({key.move} forward)",
+     "cue": "Walk on along the pavement again (hold {key.move:forward})", "cue_pad": "Walk on along the pavement again ({key.move} forward)",
      "src": "6.11.2 Camera re-centre; builder's first value 0.4 s"
     },
     {
      "kind": "camera_away",
      "radians": 0.6,
-     "cue": "Turn right off the camera line while walking (hold {key.move:forward} and {key.move:right})",
-     "cue_pad": "Turn right off the camera line while walking ({key.move} forward and right)",
+     "cue": "Turn right off the camera line while walking (hold {key.move:forward} and {key.move:right})", "cue_pad": "Turn right off the camera line while walking ({key.move} forward and right)",
      "src": "6.11.2 Camera re-centre; builder's first value 0.6 rad (a walking slant is 45 degrees)"
     },
     {
@@ -561,12 +547,12 @@
    "level": 0.01,
    "under": -0.06,
    "blend_m": 26.0,
-   "barrier": {
-    "sides": "east",
-    "height_m": 0.9,
-    "thick_m": 0.3,
-    "src": "PC2-2 (17 Dec): east of the yard the land rises to the back yards' paving 2.4 to 3.1 m up within 6 to 15 m (it was eased down under them and left them standing on daylight); a cab driven into that bank head-on could tip onto its nose (round 1, recording P35). A yard is fenced where the ground beyond climbs: a low concrete wall along the yard's own east side, on its level ground, stops the cab before the bank (the yard's other sides rise under 0.75 m in 20 m and stay open). 0.9 m: a car park's concrete edge wall, above the cab's bumper and below its waist"
-   },
+    "barrier": {
+     "sides": "east",
+     "height_m": 0.9,
+     "thick_m": 0.3,
+     "src": "PC2-2 (17 Dec): east of the yard the land rises to the back yards' paving 2.4 to 3.1 m up within 6 to 15 m (it was eased down under them and left them standing on daylight); a cab driven into that bank head-on could tip onto its nose (round 1, recording P35). A yard is fenced where the ground beyond climbs: a low concrete wall along the yard's own east side, on its level ground, stops the cab before the bank (the yard's other sides rise under 0.75 m in 20 m and stay open). 0.9 m: a car park's concrete edge wall, above the cab's bumper and below its waist"
+    },
    "src": "builder's first values (B-192): the Driving yard's open hardstanding, level at the street's own height (0.01 m) on the map's empty land north-west of the Hook; 95 m by 96 m so the cab's 80 m ahead and 40 m each side is clear; under is where the drawn land is eased beneath it, blend_m the distance over which the land returns to its own height"
   },
   "reset": {
@@ -690,8 +676,7 @@
      "dir": 1,
      "radians": 0.8,
      "mph_min": 2,
-     "cue": "Turn right: hold {key.car_accelerate} and {key.car_steer:right}",
-     "cue_pad": "Turn right: hold {key.car_accelerate}, {key.car_steer} right",
+     "cue": "Turn right: hold {key.car_accelerate} and {key.car_steer:right}", "cue_pad": "Turn right: hold {key.car_accelerate}, {key.car_steer} right",
      "src": "6.11.3 corners; builder's first value 0.8 rad right (D3/D5 steering controllers)"
     },
     {
@@ -699,8 +684,7 @@
      "dir": -1,
      "radians": 0.8,
      "mph_min": 2,
-     "cue": "Turn left: hold {key.car_accelerate} and {key.car_steer:left}",
-     "cue_pad": "Turn left: hold {key.car_accelerate}, {key.car_steer} left",
+     "cue": "Turn left: hold {key.car_accelerate} and {key.car_steer:left}", "cue_pad": "Turn left: hold {key.car_accelerate}, {key.car_steer} left",
      "src": "6.11.3 corners; builder's first value 0.8 rad left"
     }
    ],
@@ -737,8 +721,7 @@
      "kind": "handbrake",
      "radians": 0.7,
      "mph_min": 2,
-     "cue": "Handbrake turn: hold {key.car_handbrake} and {key.car_steer:right}",
-     "cue_pad": "Handbrake turn: hold {key.car_handbrake}, {key.car_steer} right",
+     "cue": "Handbrake turn: hold {key.car_handbrake} and {key.car_steer:right}", "cue_pad": "Handbrake turn: hold {key.car_handbrake}, {key.car_steer} right",
      "src": "6.11.3 handbrake; D7 handbrake turn 0.6 s; builder's first value 0.7 rad"
     }
    ],
@@ -906,67 +889,5 @@
     "cam.cab_view_across_at_rest_degrees"
    ]
   }
- ],
- "fight_ring": {
-  "id": "LAB-FIGHT-RING",
-  "lab": "LAB-FIGHT",
-  "name": "Fight ring",
-  "about": "One man of the town on the yard's open ground. Nothing done here counts in the town.",
-  "reset": {
-   "key": "KeyR",
-   "pad": "PadBack",
-   "src": "6.11.1 Reset is one press on the pad and one key. B-249 (B4 slice 2): R on the keys as the walking lab (R reloads only with a gun in hand, and the ring is unarmed); on the pad View (Back), since the walking lab's Y is the verb book's grab and front-up in the ring (VERB-BOOK \"F grab ... Y grab\") and every other button has an act on foot; in the ring the paper map is not wanted"
-  },
-  "src": "6.11.1 LAB-FIGHT; B4 (test/oracles/B4/README.md: the three scenes); builder's first values (B-239)",
-  "start": {
-   "x": 23.0,
-   "y": 70.0,
-   "ang": 0.0,
-   "hour": 12,
-   "wet": 0,
-   "kind": "dry",
-   "pitch": 0.24,
-   "dist": 4.2,
-   "src": "builder's first value (B-239): the Driving yard's open hardstanding (data/labs.json drive_yard.yard), 28 m north of the yard's start, facing north; nothing within 30 m (no plot, lamp, bollard, prop or water); 12:00 dry; the camera 4.2 m back, inside 1.3's fight band 3.5 to 5.0 m"
-  },
-  "man": {
-   "id": "terry",
-   "src": "builder's first value (B-239): Terry Hodgson, the night driver (src/cast.js terry; data/people/terry_hodgson.json fight_kind boxer), a man of the town in the people map, his nerve (0.6) and build (0.7, middling) his own (CS-01: no lab-only fighter)"
-  },
-  "scenes": [
-   {
-    "id": "LAB-FIGHT-ONE",
-    "file": "one",
-    "name": "One on one",
-    "purpose": "He faces you, calm, an arm and a bit away. Strike him and he fights back by his own temper.",
-    "man": {
-     "ahead_m": 1.25,
-     "faces": "frank"
-    },
-    "src": "B4 README one.mjs: 1.0 to 1.5 m, facing Frank, open ground"
-   },
-   {
-    "id": "LAB-FIGHT-BEHIND",
-    "file": "behind",
-    "name": "From behind",
-    "purpose": "He stands with his back to you and has not seen you. Walk up slowly.",
-    "man": {
-     "ahead_m": 2.2,
-     "faces": "away"
-    },
-    "src": "B4 README behind.mjs: 1.5 to 3 m ahead, his back to Frank; CS-13"
-   },
-   {
-    "id": "LAB-FIGHT-LADDER",
-    "file": "ladder",
-    "name": "The ladder",
-    "purpose": "He faces you, calm. Stare, square up, threaten, shove, strike: stop on any rung.",
-    "man": {
-     "ahead_m": 1.25,
-     "faces": "frank"
-    },
-    "src": "B4 README ladder.mjs: as one on one; 1.3.4 the ladder"
-   }
-  ]
- }
+ ]
 }

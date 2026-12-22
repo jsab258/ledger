@@ -9,7 +9,6 @@ import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound dr
 import { nightF, hourNoise } from './seeing.js';
 import { LAB, footstepName, doorSoundId } from './labs.js';
 import SOUNDS_DATA from '../data/sounds.json' with { type: 'json' };
-import FIGHT_TEXT from '../data/fight.json' with { type: 'text' };
 
 const A = { ctx: null, room: null };
 // AX-04: the buses. Every sound goes out through exactly one of four (voices, effects, the street, music), dry by
@@ -280,82 +279,6 @@ function env(g, t, a, peak, d, tail = 0) {
     g.gain.exponentialRampToValueAtTime(0.0001, t + a + d + 0.08);
   } else g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
 }
-// B4 slice 2 (B-247; 5.5.6, data/sounds.json group fight): a fight row's layer decays to a quiet tail (its share of
-// the peak, data/fight.json fight.sound_tail_share) and holds it to the row's own length_s, then a short fade: the row
-// sounds for the length its recipe states, not only for its first decay
-function envHold(g, t, a, peak, d, tail, hold) {
-  const q = Math.max(0.0001, peak * tail),
-    end = Math.max(hold, a + d);
-  g.gain.cancelScheduledValues(t);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(peak, t + a);
-  g.gain.exponentialRampToValueAtTime(q, t + a + d);
-  if (end > a + d) g.gain.setValueAtTime(q, t + end);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + end + 0.08);
-}
-// B4 slice 2 (B-247): on the stepped clock a picture drawn by the software renderer holds the page's thread for 0.3 to
-// 0.9 s, and a fight sound made just before it played out unheard by the harness's mix() sampler (its 20 ms reads
-// starve while the drawing holds the thread). After a fight row is made the stepped clock's picture rests this long
-// (data/fight.json fight.sound_draw_rest_ms), so the sound is measured while it sounds; the real clock draws as before.
-const FIGHT_NUM = new Map(JSON.parse(FIGHT_TEXT).numbers.map((r) => [r.key, r.value]));
-const TAIL_SHARE = FIGHT_NUM.get('fight.sound_tail_share'),
-  DRAW_REST_MS = FIGHT_NUM.get('fight.sound_draw_rest_ms');
-let fightSoundMadeAt = -Infinity;
-export const fightSoundRestUntil = () => fightSoundMadeAt + DRAW_REST_MS;
-// B4 slice 3 (B-250; 5.5.6, data/sounds.json group fight length_s): on the stepped clock a fight row's quiet tail holds
-// until the row's own length has passed on the game's clock as well as the audio's, so a row sounds through the steps
-// it belongs to however slowly they are stepped (the harness reads mix() after each step; a slow step left a 0.2 s row
-// played out unread, B4-O6 seed 1990 step 601). It never holds past fight.sound_step_hold_cap_s of real time (a clock
-// that stops stepping). While such a row holds, the stepped clock's picture rests, at most fight.sound_draw_rest_cap_ms
-// after the last drawn picture, so the sampler is not starved mid-row. The real clock is unchanged: there the row ends
-// on the audio's clock at its length, as before.
-const STEP_HOLD_CAP_S = FIGHT_NUM.get('fight.sound_step_hold_cap_s'),
-  DRAW_REST_CAP_MS = FIGHT_NUM.get('fight.sound_draw_rest_cap_ms');
-let onSteps = false;
-const heldRows = []; // { left: game seconds the row still holds, nodes: [{ g, s, t, end, q }] }
-export function fightSoundsOnSteps(on) {
-  onSteps = !!on;
-}
-// one logic step of the game's clock: rows whose length has passed on it end at their own length or now, whichever is later
-export function fightSoundsStep(dt) {
-  for (let i = heldRows.length - 1; i >= 0; i--) {
-    const r = heldRows[i];
-    r.left -= dt;
-    if (r.left > 0) continue;
-    heldRows.splice(i, 1);
-    r.ended = true; // a row whose making still waits (steps run in a batch) is made with its real length alone
-    if (!A.ctx) continue;
-    const now = A.ctx.currentTime;
-    for (const n of r.nodes) {
-      if (now >= n.t + STEP_HOLD_CAP_S) continue; // the cap has ended it already
-      const at = Math.max(now, n.t + n.end);
-      try {
-        n.g.gain.cancelScheduledValues(at);
-        n.g.gain.setValueAtTime(n.q, at);
-        n.g.gain.exponentialRampToValueAtTime(0.0001, at + 0.08);
-        n.s.stop(at + 0.12);
-      } catch (e) {
-        void e; // a source already stopped
-      }
-    }
-  }
-}
-// the stepped clock's picture rests: just after a fight row is asked for or made, and while one holds (capped)
-export const fightSoundRests = (now, lastDrawEnd) =>
-  now < fightSoundRestUntil() || (onSteps && heldRows.length > 0 && now - lastDrawEnd < DRAW_REST_CAP_MS);
-// B-250: the stepped clock's hold, the tail open until fightSoundsStep ends it (or the cap)
-function envOpen(g, t, a, peak, d, tail, hold) {
-  const q = Math.max(0.0001, peak * tail),
-    end = Math.max(hold, a + d),
-    cap = Math.max(STEP_HOLD_CAP_S, end + 0.08);
-  g.gain.cancelScheduledValues(t);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(peak, t + a);
-  g.gain.exponentialRampToValueAtTime(q, t + a + d);
-  g.gain.setValueAtTime(q, t + cap - 0.08);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + cap);
-  return { end, q, cap };
-}
 // AX-04, soften loud noises: a sound whose own loudness (LOUD, below) is over a slammed door's is made at the
 // door's, every part of it by the same share, so a bang keeps its shape and loses its height. softK is that
 // share while sfx() makes one sound's parts, and one otherwise. Only the making changes: what was asked for and
@@ -375,11 +298,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
   os.type = type;
   os.frequency.setValueAtTime(f0, t);
   if (f1) os.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  const open = o.rowHold && !o.rowHold.ended && o.hold ? envOpen(g, t, o.a || 0.01, vol, dur, o.tail || 0, o.hold) : null;
-  if (open) o.rowHold.nodes.push({ g, s: os, t, end: open.end, q: Math.max(0.0001, vol * (o.tail || 0)) });
-  else if (o.hold) envHold(g, t, o.a || 0.01, vol, dur, o.tail || 0, o.hold);
-  else env(g, t, o.a || 0.01, vol, dur, o.tail || 0);
-  if (o.fight) fightSoundMadeAt = performance.now();
+  env(g, t, o.a || 0.01, vol, dur, o.tail || 0);
   os.connect(g);
   const dry = o.bus || sfxBus,
     wet = WET.get(dry) || BUS.effects.wet; // the echo goes out by the same bus as the sound
@@ -392,7 +311,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
   }
   if (o.ledger) os.ledgerSound = o.ledger;
   os.start(t);
-  os.stop(t + Math.max(dur + (o.a || 0.01) + (o.tail ? 0.3 : 0.1), open ? open.cap + 0.04 : o.hold ? o.hold + 0.12 : 0));
+  os.stop(t + dur + (o.a || 0.01) + (o.tail ? 0.3 : 0.1));
 }
 function burst(freq, q, dur, vol, o = {}) {
   const v = vol * softK;
@@ -406,19 +325,11 @@ function makeBurst(freq, q, dur, vol, o) {
     f = c.createBiquadFilter(),
     g = c.createGain();
   s.buffer = noiseBuf;
-  // B4 (5.5.6): the noise goes round until the sound's own stop. One pass of the 3 s of noise, begun up to 2 s in, ended a
-  // held row's noise 1 to 3 s after it began: the whoosh, a fight row of noise alone, was gone from a slow page's mix
-  // while its steps still had it sounding, and a long row's noise could stop short on the real clock too
-  s.loop = true;
   s.loopStart = Math.random() * 2;
   f.type = o.type || 'bandpass';
   f.frequency.value = freq;
   f.Q.value = q;
-  const open = o.rowHold && !o.rowHold.ended && o.hold ? envOpen(g, t, o.a || 0.004, vol, dur, o.tail || 0, o.hold) : null;
-  if (open) o.rowHold.nodes.push({ g, s, t, end: open.end, q: Math.max(0.0001, vol * (o.tail || 0)) });
-  else if (o.hold) envHold(g, t, o.a || 0.004, vol, dur, o.tail || 0, o.hold);
-  else env(g, t, o.a || 0.004, vol, dur, o.tail || 0);
-  if (o.fight) fightSoundMadeAt = performance.now();
+  env(g, t, o.a || 0.004, vol, dur, o.tail || 0);
   s.connect(f);
   f.connect(g);
   const dry = o.bus || sfxBus;
@@ -431,35 +342,7 @@ function makeBurst(freq, q, dur, vol, o) {
   }
   if (o.ledger) s.ledgerSound = o.ledger;
   s.start(t, Math.random() * 2);
-  s.stop(t + Math.max(dur + (o.tail ? 0.3 : 0.2), open ? open.cap + 0.04 : o.hold ? o.hold + 0.12 : 0));
-}
-// B4 (5.5.6, SND-19; data/sounds.json group fight): a sounds.json row played from its own recipe, every source named
-// with the row id (source.ledgerSound), so mix() hears the row itself: the whoosh, the impacts, the pain cry, the
-// shout and the fall. A recipe layer: osc (wave, freq_hz to freq_end_hz) or noise (filter at freq_hz, q), its gain in
-// dB, attack and decay in seconds, start_s after the call.
-const ROW_OF = new Map((SOUNDS_DATA.sound_list || []).map((r) => [r.id, r]));
-export function playRow(id, loud = 1) {
-  const r = ROW_OF.get(id);
-  if (!r || !r.recipe || !Array.isArray(r.recipe.layers)) return false;
-  heard(id, loud);
-  if (!A.ctx) return true;
-  const len = Number(r.recipe.length_s) || 0;
-  // B-250: on the stepped clock the row holds on the game's clock too; the picture rests from the asking on
-  let rowHold = null;
-  if (r.group === 'fight') {
-    fightSoundMadeAt = performance.now();
-    if (onSteps) heldRows.push((rowHold = { left: len, nodes: [] }));
-  }
-  for (const l of r.recipe.layers) {
-    const vol = Math.pow(10, (l.gain_db || 0) / 20) * loud,
-      dur = (l.attack_s || 0.01) + (l.decay_s || 0.1),
-      // B-247: the layer's quiet tail held to the row's own length_s (its last 0.08 s the fade), fight rows only
-      hold = r.group === 'fight' ? Math.max(0, len - (l.start_s || 0) - 0.08) : 0,
-      o = { at: l.start_s || 0, bus: world, a: l.attack_s || 0.01, ledger: id, hold, tail: hold ? TAIL_SHARE : 0, fight: r.group === 'fight', rowHold };
-    if (l.layer === 'osc') tone(l.wave || 'sine', l.freq_hz || 220, l.freq_end_hz || 0, dur, vol, o);
-    else if (l.layer === 'noise') burst(l.freq_hz || 800, l.q || 1, dur, vol, { ...o, type: l.filter || 'bandpass' });
-  }
-  return true;
+  s.stop(t + dur + (o.tail ? 0.3 : 0.2));
 }
 export const MIX = []; // every sound asked for: { n: name, loud: 0..1, who?, at: real seconds played }
 export function heard(n, loud = 0.5, who) {

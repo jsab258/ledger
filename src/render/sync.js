@@ -294,12 +294,8 @@ export function syncActors(dt, camera) {
     if (!c) continue;
     // A5: a person who stands in a room of the map's town (src/game/mapstand.js) is drawn in the map's frame,
     // as Frank is; everyone else stays in the prototype's town.
-    // B4 (B-252): the Fight ring's man stands on the map's ground beside Frank (main.js startFightScene places him
-    // in Frank's own frame), so he is drawn in the map's frame too, on the street's own ground as Frank is, his
-    // heading and look turned as the map's frame turns them (a bearing b is drawn as PI - b).
-    const ringMap = !!P.ring && P.space === 'street' && t.space === 'street';
     const roomMap = roomExists(P.space);
-    const zScene = roomMap || ringMap ? -P.z - OLD.z : P.z;
+    const zScene = roomMap ? -P.z - OLD.z : P.z;
     const vis =
       !P.gone &&
       !P.dead &&
@@ -309,10 +305,9 @@ export function syncActors(dt, camera) {
       !P.inCar;
     c.mesh.visible = vis;
     if (!vis) continue;
-    const y = roomMap ? 0 : ringMap ? streetFootY(P.x, P.z) : groundY(P.x, P.z);
+    const y = roomMap ? 0 : groundY(P.x, P.z);
     c.mesh.position.set(P.x, y, zScene);
-    c.mesh.rotation.y = roomMap || ringMap ? Math.PI - P.ang : P.ang;
-    const turn = (b) => (ringMap && b != null ? Math.PI - b : b);
+    c.mesh.rotation.y = roomMap ? Math.PI - P.ang : P.ang;
     const dist = hyp(P.x, zScene, cx, cz),
       near = dist < 60;
     c.lodFar = dist > LOD.far;
@@ -334,8 +329,8 @@ export function syncActors(dt, camera) {
         const k = clamp(Math.min(3.4 - P.backT, P.backT) / 0.45, 0, 1) * 0.75,
           dd = hyp(P.x - t.x, P.z - t.z, 0, 0) || 1;
         c.mesh.position.x += ((P.x - t.x) / dd) * k;
-        c.mesh.position.z += ((ringMap ? t.z - P.z : P.z - t.z) / dd) * k;
-        c.mesh.rotation.y = ringMap ? turn(toTom) : toTom;
+        c.mesh.position.z += ((P.z - t.z) / dd) * k;
+        c.mesh.rotation.y = toTom;
       }
       const halted = P.pauseT > 0 || P.backT > 0;
       poseChar(
@@ -344,8 +339,8 @@ export function syncActors(dt, camera) {
           v: P.moving && !halted ? P.v || 1.3 : 0,
           run: (P.hurry || 1) > 1.8,
           mode: modeFor(P),
-          ang: turn(P.backT > 0 ? toTom : P.ang),
-          look: turn(look),
+          ang: P.backT > 0 ? toTom : P.ang,
+          look,
           talk: !!P.chat || P.talking,
           hurt: P.hurt || 0,
           limp: (P.hurt || 0) > 0.4 ? 0.7 : 0,
