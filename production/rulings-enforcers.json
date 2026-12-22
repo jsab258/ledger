@@ -2,12 +2,12 @@
  "about": "Each standing line of RULINGS.md and the checks that enforce it (tools/rulings_check.py; advisor 205, 17 Nov).",
  "entries": [
   {
-   "line": "Authored breadth (13 Nov 2026): LEDGER gets",
+   "line": "Authored breadth (13 Nov 2026): AAA brea",
    "by": [
     "tools/catalogue.py::EVERY FOLDER OF ART AND RESEARCH HAS A LINE IN THE CATALOGUE, OR THE BUILD FAILS",
     "monday-audit"
    ],
-   "note": "catalogue catches art with no line; spec-and-check for every piece is judgement"
+   "note": "catalogue catches art with no line; spec-and-check for every piece is judgement; 20 Nov (advisor 277): quality judged first on real reference data, AI judge scores only once anchored: the Monday audit checks each gate names its reference data, and the lane's loops carry it"
   },
   {
    "line": "28 Oct, for the release:",
@@ -15,21 +15,21 @@
     "monday-audit",
     "tools/driving_feel_check.py::gearbox automatic by default"
    ],
-   "note": "scope, length, map, story: judgement; cars (17 Nov, advisor 208/209): the order of 23 November carries the traffic item, and the Monday audit checks the order and the progress page against the Cars line; feel (18 Nov, advisors 222-223): tools/driving_feel_check.py fails when the drives tool's default targets are not the game band, or a study copy newer than the ruling starts in manual Combat 18 Nov (advisor 226): the weapons spec lists no silenced .22 and names the escalation dial; Monday audit checks both. Cars canon 18 Nov (advisor 234): a car hurts, never kills; enforcers owed: a Core/simulation test that no car contact produces a death (none yet: no car contact code exists), and the cloud lane publish gate clumsy-player tester; Monday audit checks both exist once cars hit people. Hold-ups 20 Nov (advisor 263, his yes 07:39): enforcers owed: a consequence check in the simulation tests that every hold-up is witnessed, remembered and carries police and town-talk consequences and never ends the game (none yet: no hold-up code exists), then the cloud lane publish gate; Monday audit checks the spec and the check exist once hold-ups are built."
+   "note": "scope, length, map, story: judgement; cars (17 Nov, advisor 208/209): the order of 23 November carries the traffic item, and the Monday audit checks the order and the progress page against the Cars line; feel (18 Nov, advisors 222-223): tools/driving_feel_check.py fails when the drives tool's default targets are not the game band, or a study copy newer than the ruling starts in manual Combat 18 Nov (advisor 226): the weapons spec lists no silenced .22 and names the escalation dial; Monday audit checks both. Cars canon 18 Nov (advisor 234): a car hurts, never kills; enforcers owed: a Core/simulation test that no car contact produces a death (none yet: no car contact code exists), and the cloud lane publish gate clumsy-player tester; Monday audit checks both exist once cars hit people. Hold-ups 20 Nov (advisor 263, his yes 07:39): enforcers owed: a consequence check in the simulation tests that every hold-up is witnessed, remembered and carries police and town-talk consequences and never ends the game (none yet: no hold-up code exists), then the cloud lane publish gate; Monday audit checks the spec and the check exist once hold-ups are built. 24 Nov (advisors 342-346, his decisions page): the sub-line's choices are design inputs the blueprint keeper reads from RULINGS; the Monday audit checks the blueprint against them (clock 48 real minutes a game day, PEGI 18 within canon, in/out lists)."
   },
   {
-   "line": "5 and 6 Nov: Full scope stays the target",
+   "line": "5-6 Nov: Full scope the target; no p",
    "by": [
     "monday-audit"
    ]
   },
   {
-   "line": "1 Nov: The friends' evening comes after the",
+   "line": "3 Oct: a thirty-minute Quay Street build",
    "by": [
     "tools/names-gate.py::No retired name in anything the player sees or hears",
     "monday-audit"
    ],
-   "note": "names gate covers retired names only; the evening's bar is judgement"
+   "note": "names gate covers retired names only; the evening's bar is judgement; 21 Nov (advisor 293): real players before Unreal: the loops' stage goal names the friends' playtest of the browser evening, and the Monday audit checks their verdicts sit beside his and the AI panel's"
   },
   {
    "line": "5 Oct: CHARTER.md and PLAN.md replace every",
@@ -50,7 +50,7 @@
    ]
   },
   {
-   "line": "11 Nov: efficiency, never at quality",
+   "line": "11 Nov: efficiency first, never at quali",
    "by": [
     "advisor:watchdog",
     "advisor:daily-backstop",
@@ -59,7 +59,7 @@
    "note": "allowance use and the DAILY file; records share measured, not refused"
   },
   {
-   "line": "6 and 7 Nov, testing: AI testing, so what",
+   "line": "6-7 Nov, testing: AI testing, so what",
    "by": [
     "tools/nightly_walk.py::does the town visibly know Tom",
     "monday-audit"
@@ -87,7 +87,7 @@
    "note": "a tool test, first try or verdict without its method line fails ci"
   },
   {
-   "line": "30 Oct, decide it yourself: record it in",
+   "line": "30 Oct, decide it yourself, record it in",
    "by": [
     "tools/needs_you_page.py::an item asking him to install or change a setting is refused",
     "monday-audit"
@@ -95,7 +95,7 @@
    "note": "refuses page items the session can do itself"
   },
   {
-   "line": "29 and 30 Oct, computer use: only in Marvelous",
+   "line": "29-30 Oct, computer use: only in Marvelous",
    "by": [
     "tools/md-bridge/start_bridge.ps1::the bridge's heartbeat is older than 30 s",
     "monday-audit"
@@ -107,9 +107,10 @@
    "by": [
     "tools/page_read_hook.py",
     "advisor:needs-you-check",
-    "monday-audit"
+    "monday-audit",
+    "advisor:daily-backstop"
    ],
-   "note": "page (and advisor rows) read within 15 min; acks are judgement 19 Nov (advisor 241 point 6): a mid-week pick waits for Monday's order unless he writes 'now' with the hours displaced; enforced by tools/order_ledger.py's waiting list (anything new joins section 3) and the Monday audit."
+   "note": "page (and advisor rows) read within 15 min; acks are judgement 19 Nov (advisor 241 point 6): a mid-week pick waits for Monday's order unless he writes 'now' with the hours displaced; enforced by tools/order_ledger.py's waiting list (anything new joins section 3) and the Monday audit. 21 Nov (advisor 285): allowance that would go unused before a reset funds planned or waiting-list work without his 'now'; new work still waits; the advisor's daily allowance check enforces it."
   },
   {
    "line": "2 Nov, his page: \"LEDGER: Needs you\"",
@@ -138,13 +139,12 @@
    ]
   },
   {
-   "line": "6 Nov, every week: up to four helpers, reviewers",
+   "line": "6 Nov: up to four helpers, reviewers",
    "by": [
     "tools/token_measures.py::HELPERS OVER CAP",
-    "tools/pace_line.py::3 to 6 ahead: at most two helpers",
     "advisor:watchdog"
    ],
-   "note": "token_measures.py --helpers counts helpers running at once from the session logs; the pace line states the cap"
+   "note": "token_measures.py --helpers counts helpers running at once from the session logs; the pace line states the cap; since advisor 415 the pace line states no helper cap (pace_line entry dropped 1 Dec)"
   },
   {
    "line": "9 Nov, a clear winner on look and cost",
@@ -162,17 +162,16 @@
    "note": "caps; the Monday file's presence by 12:50 (token_audit.py --monday-due); notebook lines are judgement; the monthly cold re-run of one skill (18 Nov, advisor 218): monday-audit checks the month has one"
   },
   {
-   "line": "7, 10 Nov: an hourly-checked line, 0% at",
+   "line": "7, 10 Nov: a line, 0% at",
    "by": [
-    "tools/pace_line.py::more than 6 ahead: finish the item in hand",
     "tools/pace_line.py::FIRST_LEG_TOP = 99.0",
-    "tools/fresh_gate.py::WAIT the week was",
     "advisor:watchdog",
     "tools/push_guard.py",
     "tools/pace_line.py::245: 98% asks for the reset",
-    "tools/lane/item_tags.py::its own meter spent"
+    "tools/lane/item_tags.py::its own meter spent",
+    "tools/lane/build/heartbeat.py::R_DEFAULT, CEILING, FALLBACK_CEILING = 12.0, 85.0, 75.0"
    ],
-   "note": "the lane: its task instructions, the watchdog's Lane rows, the push guard on what reaches wip; reset at 98-99% (17 Nov 21:12, advisor 210): pace_line's first leg tops at 99, the advisor's watchdog step 6b alerts at 98 Fable 40% this week (18 Nov, advisor 228): each hourly row names the Fable helpers and the week's Fable share (get_usage Weekly Fable); the advisor watchdog reads the rows. Fable 40% (backstop 21:35, built 18 Nov 22:45): pace_line.py N --fable F stores the reading; the Agent hook refuses a model-fable helper at 40% or more; selftests. One ceiling (advisor 237, 19 Nov 00:25): week-shape.json post_reset_top 99 and ceiling_margin 25; pace_line.py prints the ceiling and ABOVE/under in each row and stores ahead as percent - ceiling + 6, so tools/fresh_gate.py holds an hourly start only while above it; selftest 24/24. 19 Nov 11:09/11:41 (advisor 245, replacing 244's 70%): no Fable cap; tools/pace_line.py warns at 95% of Fable's own meter and asks for the 'Press a Fable reset now' ACTION item at 98%; tools/lane/item_tags.py refuses a Fable helper only when its meter is spent."
+   "note": "the lane: its task instructions, the watchdog's Lane rows, the push guard on what reaches wip; reset at 98-99% (17 Nov 21:12, advisor 210): pace_line's first leg tops at 99, the advisor's watchdog step 6b alerts at 98 Fable 40% this week (18 Nov, advisor 228): each hourly row names the Fable helpers and the week's Fable share (get_usage Weekly Fable); the advisor watchdog reads the rows. Fable 40% (backstop 21:35, built 18 Nov 22:45): pace_line.py N --fable F stores the reading; the Agent hook refuses a model-fable helper at 40% or more; selftests. One ceiling (advisor 237, 19 Nov 00:25): week-shape.json post_reset_top 99 and ceiling_margin 25; pace_line.py prints the ceiling and ABOVE/under in each row and stores ahead as percent - ceiling + 6, so tools/fresh_gate.py holds an hourly start only while above it; selftest 24/24. 19 Nov 11:09/11:41 (advisor 245, replacing 244's 70%): no Fable cap; tools/pace_line.py warns at 95% of Fable's own meter and asks for the 'Press a Fable reset now' ACTION item at 98%; tools/lane/item_tags.py refuses a Fable helper only when its meter is spent. 1 Dec (advisor 419): the stop at 85% held by pace_line STOP_80 and fresh_gate STOP_PCT; the old ahead-of-line strings left with advisor 415.; 22 Dec: on this branch the 85% stop is the build's own heartbeat; wip's tools/pace_line.py (STOP_80) and tools/fresh_gate.py (STOP_PCT) hold it for the PC"
   },
   {
    "line": "13 Nov: Kiln serves LEDGER: each piece names",
@@ -181,7 +180,7 @@
     "tools/token_audit.py::KILN BY ORDER ITEM",
     "monday-audit"
    ],
-   "note": "token_measures.py --kiln-share counts each step by order item (token_audit.is_kiln; untimed steps by what they touch) against week-shape.json's kiln_share (70% the week of 16 Nov, else 15%; advisor 218). The three proofs before props, vehicles or buildings modules (18 Nov): monday-audit checks no such module started before them. 19 Nov (advisor 241 points 3-4): share 70% kept after 23 Nov, checked by the Monday audit's Kiln share; Kiln's origins and licence are never raised: the Monday audit's brief skips them (judgement, no automatic check: a word screen would also catch Kiln's own design notes)."
+   "note": "token_measures.py --kiln-share counts each step by order item (token_audit.is_kiln; untimed steps by what they touch) against week-shape.json's kiln_share (70% the week of 16 Nov, else 15%; advisor 218). The three proofs before props, vehicles or buildings modules (18 Nov): monday-audit checks no such module started before them. 19 Nov (advisor 241 points 3-4): share 70% kept after 23 Nov, checked by the Monday audit's Kiln share; Kiln's origins and licence are never raised: the Monday audit's brief skips them (judgement, no automatic check: a word screen would also catch Kiln's own design notes).; 20 Nov (advisor 277): Kiln, hair and the crowd pause after the Marvelous export until the browser evening holds: the Monday audit line and the order enforce it; 21 Nov (advisor 297): no Unreal work until the prototype is done: research_rules_check (in ci) fails on any commit touching ue-probe since the ruling entered RULINGS (21 Nov 10:24) while its words stand; the Monday audit checks no Unreal step or ue-probe commit landed; 23 Nov Kiln mission critical, Fable leads on resuming: settings_check and the monday-audit read the Kiln builder model 30 Nov (advisor 418): no weekly Unreal test, motion and Unreal after stage 3 and the loops: the Monday audit checks no order item schedules Unreal or motion work before then.; 22 Dec: wip also has tools/research_rules_check.py, not on this branch"
   },
   {
    "line": "8 Nov, models: helpers are the project's agents",
@@ -192,7 +191,7 @@
     "tools/token_measures.py::a helper on an old Fable is named in the row",
     "monday-audit"
    ],
-   "note": "20 Nov (advisor 265): newest model of each kind, now claude-fable-5-2; --spend prints each helper's exact model and FABLE VERSION WRONG for an older Fable; the advisor checks Anthropic's models page daily, the Monday audit checks the release list. 20 Nov (advisor 266, his words 09:54): Fable work runs one builder at a time at max effort, never several in parallel; the hourly row names each running helper's exact model, so two Fable builders at once show there, and the Monday audit checks it; a hard check is owed."
+   "note": "20 Nov (advisor 265): newest model of each kind, now claude-fable-5-2; --spend prints each helper's exact model and FABLE VERSION WRONG for an older Fable; the advisor checks Anthropic's models page daily, the Monday audit checks the release list. 20 Nov (advisor 266, his words 09:54): Fable work runs one builder at a time at max effort, never several in parallel; the hourly row names each running helper's exact model, so two Fable builders at once show there, and the Monday audit checks it; a hard check is owed.; 22 Dec: wip's tools/settings_check.py also names a catch-all helper, not on this branch"
   },
   {
    "line": "3, 4, 11 Nov: one session at a time",
@@ -203,7 +202,7 @@
    ]
   },
   {
-   "line": "3 Nov, reviews sized to the piece: a small",
+   "line": "3 Nov, reviews by size: small",
    "by": [
     "tools/settings_check.py::a helper moved to a dearer model is named",
     "monday-audit"
@@ -225,7 +224,7 @@
    ]
   },
   {
-   "line": "1 Nov, 16 Nov: his plan's monthly API credit",
+   "line": "1, 16 Nov: his plan's monthly API credit",
    "by": [
     "tools/settings_check.py::API spend over the day's ceiling",
     "tools/api_batch.py::api_batch refused: an automated run may never use LEDGER's key",
@@ -235,7 +234,7 @@
    "note": "the day's ceiling refuses a batch; settings_check.py judges each logged day against its ceiling; calls never logged are not caught"
   },
   {
-   "line": "28 Sep: The relay, when friends need it",
+   "line": "28 Sep: The relay, when needed, runs",
    "by": [
     "monday-audit"
    ]
@@ -263,15 +262,15 @@
    ]
   },
   {
-   "line": "17 Nov: other games are studied from the outside only",
+   "line": "17, 23 Nov: other games are studied from outside their files",
    "by": [
     "monday-audit",
     "tools/outside_only_check.py::outsideOnly FAIL another game's decompiler, extractor or files are present"
    ],
-   "note": "his ruling 17 Nov 22:33 (advisor 214); the build check exists: tools/outside_only_check.py (in ci-checks) fails on a decompiler, game-file extractor, a reader built on one, or another game's archive or extracted assets in the repo, tools/, the named F: folders and the storage map's study folders; the Monday audit catches what a name cannot; six public-footage frames for one blind line-up (18 Nov): monday-audit counts them (at most six) KCD2 the bar, Mafia never the yardstick (18 Nov, advisor 229): the Monday audit checks no target sheet, review panel or proof ranks Mafia as the bar. GTA VI no-spoiler (advisor 235): anything about GTA VI passes a fresh reviewer spoiler screen before it reaches him; Monday audit checks."
+   "note": "his ruling 17 Nov 22:33 (advisor 214); the build check exists: tools/outside_only_check.py (in ci-checks) fails on a decompiler, game-file extractor, a reader built on one, or another game's archive or extracted assets in the repo, tools/, the named F: folders and the storage map's study folders; the Monday audit catches what a name cannot; six public-footage frames for one blind line-up (18 Nov): monday-audit counts them (at most six) KCD2 the bar, Mafia never the yardstick (18 Nov, advisor 229): the Monday audit checks no target sheet, review panel or proof ranks Mafia as the bar. GTA VI no-spoiler (advisor 235): anything about GTA VI passes a fresh reviewer spoiler screen before it reaches him; Monday audit checks. GTA VI first and the higher bar (advisors 281, 282, his 22:08 and 22:10, 20 Nov): the Monday audit checks GTA VI's footage pass ran before the reference games' measuring and that every target sheet where GTA VI measured higher records both numbers with the design on the higher. GTA VI story studied, never spoiled (advisor 283, his 23:03, 20 Nov): story detail only in working folders named story-working; the same spoiler screen and Monday audit check nothing he reads (his page, progress page, FOR-JAFAR, rows, reports, messages) says what happens.; 21 Nov (advisor 297): research first for every study (advisor 294): research_rules_check fails a measuring sheet without a 'Built on' section (seven sheets of 21 Nov listed as owed until theirs land), the Monday audit backs it; Mafia never a reference, widened: the same check fails any line in the measuring sheets, FEEL-MEASUREMENT-METHOD, MEASUREMENTS-NEEDED or the waiting list naming Mafia without setting it aside, and the Monday audit checks no Mafia game is listed to be measured or compared; 22 Dec: his word of 18 Dec on gameplay videos is judgement (kept only while in use, no drive filled: tools/retention.py on the PC); wip also has tools/research_rules_check.py, not on this branch"
   },
   {
-   "line": "21 Sep and 1 Oct: The Hook sheet (pass 4)",
+   "line": "22 Dec 2026, replacing the Hook sheet: four pictures",
    "by": [
     "tools/push_guard.py::a picture or film added or changed outside production/previews/",
     "monday-audit"
@@ -279,14 +278,14 @@
    "note": "screenshots out of git; the bar is judgement"
   },
   {
-   "line": "3 Oct: The proof view is built to the Hook",
+   "line": "3 Oct: The proof view is built to the four pictures",
    "by": [
     "tools/wet_ground_check.py::wetGroundRoad checks=",
     "monday-audit"
    ]
   },
   {
-   "line": "30 Sep: His page's pictures are taken at 2560",
+   "line": "30 Sep: His page's pictures: 2560",
    "by": [
     "tools/needs_you_page.py::not 2560x1440 (RULINGS 30 Sep)",
     "monday-audit"
@@ -297,10 +296,11 @@
    "line": "28 Oct, the camera: the street camera at",
    "by": [
     "monday-audit"
-   ]
+   ],
+   "note": "21 Nov (advisor 284, by his leave 07:40): field of view a setting 75-100, default 86; the game's settings code (waiting item 33) and the Monday audit check it."
   },
   {
-   "line": "29 Oct, the day's exposure: one stop darker",
+   "line": "15 Dec (his ok): the day half a stop brighter",
    "by": [
     "tools/surface_values.py::to reach it",
     "tools/chart_read.py::chart_read selftest",
@@ -316,13 +316,13 @@
    ]
   },
   {
-   "line": "23 Sep: Blender for shapes and layout; all",
+   "line": "22 Dec: the look is developed in the browser prototype",
    "by": [
     "monday-audit"
    ]
   },
   {
-   "line": "8 Oct: Kit pieces period books draw (windows",
+   "line": "8 Oct: Kit pieces period books draw: a fre",
    "by": [
     "tools/facade-pair.py::every drawn edge measured on the frame",
     "monday-audit"
@@ -342,7 +342,7 @@
    ]
   },
   {
-   "line": "3 Oct, trades: bay 1 fishmonger, bay 3 empty",
+   "line": "3 Oct, trades: bay 1 fishmonger, 3 empty",
    "by": [
     "monday-audit"
    ]
@@ -357,7 +357,7 @@
    ]
   },
   {
-   "line": "4 Oct: Mickey's office is the front room Tom",
+   "line": "4 Oct: Mickey's office, the front room Frank",
    "by": [
     "tools/office_look.py",
     "monday-audit"
@@ -390,7 +390,7 @@
    ]
   },
   {
-   "line": "The voices in the game (3 Oct, 26 and 27 Oct)",
+   "line": "The voices in the game (3, 26-27 Oct)",
    "by": [
     "tools/voice-cast-check.py::Every principal has a voice that can actually reach them",
     "tools/attribution-check.py::p286"
@@ -404,7 +404,7 @@
    ]
   },
   {
-   "line": "28 Sep: Before an answer, a short thinking",
+   "line": "28 Sep: Before an answer, no loading sig",
    "by": [
     "monday-audit"
    ]
@@ -432,7 +432,7 @@
    ]
   },
   {
-   "line": "30 Oct: Tom wears lace-up boots like Ron's",
+   "line": "30 Oct: the lead wears black lace-up boo",
    "by": [
     "monday-audit"
    ]
@@ -470,6 +470,13 @@
    ]
   },
   {
+   "line": "25 Nov: romance a can-you b",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "design is Monday's people pass (cloud lane); the Monday audit checks it is systemic by each woman's dials, women only, nothing explicit"
+  },
+  {
    "line": "24 Sep: Everything the town says unprompted",
    "by": [
     "tools/dialogue-verify.py::Mechanical verification for dialogue banks",
@@ -477,13 +484,13 @@
    ]
   },
   {
-   "line": "1 Oct (D48): The model is chosen by the kind",
+   "line": "1 Oct: The model suits the moment",
    "by": [
     "monday-audit"
    ]
   },
   {
-   "line": "Speech (7 to 28 Oct): no prepared openings",
+   "line": "Speech (7-28 Oct): no prepared openings",
    "by": [
     "ledger/CoreTests/Program.Port.cs::The hard rule on names:",
     "tools/ci-checks.sh::talk-tests",
@@ -528,17 +535,25 @@
    ]
   },
   {
-   "line": "28 Sep: The story's spine is canon's baseline",
+   "line": "28 Sep: canon's baseline feeds the spine",
    "by": [
     "tools/canon-gate.py::real brand besides",
     "monday-audit"
-   ]
+   ],
+   "note": "; 20 Nov (advisor 279): the outline and first week re-measured with the story measure, nothing final until he approves the measured story: Monday audit 21 Nov, advisor 287: the 28 Nov gap is read by READER-CHECK-2026-11-21.md (small: top three of nine, within 1 point of RDR2's mean)."
   },
   {
    "line": "30 Sep: Mickey died of his heart at the office",
    "by": [
     "monday-audit"
    ]
+  },
+  {
+   "line": "7 Dec: story rounds 2 and 3 adopted as written",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "advisor 433: judged next in play (decision 43, 7.0 floor per aspect)."
   },
   {
    "line": "1 Oct: Mickey's people (Ron, Sheila) never",
@@ -553,7 +568,7 @@
    ]
   },
   {
-   "line": "30 Oct: Tom rises in position (money, respect",
+   "line": "30 Oct: Frank rises in position (money, respect",
    "by": [
     "monday-audit"
    ]
@@ -568,7 +583,8 @@
    "line": "23 Sep, genre: no jump; crew act on orders",
    "by": [
     "monday-audit"
-   ]
+   ],
+   "note": "no mods at release (advisor 281, his 22:08, 20 Nov): the Monday audit checks no plan, order, part or design-proof item builds mod support, and the design proof marks the mods part OUT by this ruling; three routes per job and beat, no skill tree (advisor 386, 25 Nov): the Monday audit checks the system passes give every job three routes with different traces and add no skill tree"
   },
   {
    "line": "D56: The crime layer owes eight verbs, in order",
@@ -616,11 +632,11 @@
    ]
   },
   {
-   "line": "18-19 Nov, prototype: the one-shot then loops",
+   "line": "18-19 Nov, prototype: Unreal ports its money",
    "by": [
     "monday-audit"
    ],
-   "note": "advisors 219, 224: a changelog check refusing a round entry that names no real-game item, design question or study finding is to be added to the prototype source project (tools/lane/prototype) when its next round lands; until then Monday's audit Play builds (advisor 233): Monday audit checks every publish to him has a gate pass and known-issues note, and packaged builds he plays the clumsy-player pass. 19 Nov (advisors 253, 254): the allowance order by tools/pace_line.py (week-shape prototype_first); the daily publish by tools/progress_page.py --check in ci. 20 Nov (advisor 262): feel on measured numbers and one shared colour grade are not polish; a feel-in-numbers check (each camera, movement, sound, controller or motion value in a publish names its measured source) is to be added to the publish gate in the prototype project at its next round; until then Monday's audit checks it."
+   "note": "advisors 219, 224: a changelog check refusing a round entry that names no real-game item, design question or study finding is to be added to the prototype source project (tools/lane/prototype) when its next round lands; until then Monday's audit Play builds (advisor 233): Monday audit checks every publish to him has a gate pass and known-issues note, and packaged builds he plays the clumsy-player pass. 19 Nov (advisors 253, 254): the allowance order by tools/pace_line.py (week-shape prototype_first); the daily publish by tools/progress_page.py --check in ci. 20 Nov (advisor 262): feel on measured numbers and one shared colour grade are not polish; a feel-in-numbers check (each camera, movement, sound, controller or motion value in a publish names its measured source) is to be added to the publish gate in the prototype project at its next round; until then Monday's audit checks it.; 20 Nov (advisor 279): the giant prompt's rewrite and the one-shot's rerun wait for DESIGN-COMPLETE.md's design gate and his yes on the measured story: enforced by the advisor's launch check and a Monday audit line 21 Nov, advisor 287: the clock (60 s a game hour) is held by the design proof's clock rows and the prototype's clock test. 21 Nov (advisor 290): the one-shot starts only on a complete blueprint (every measurement, the design gate, his yes on the story, the seven preparation items): the giant prompt task checks this gate first; the advisor's launch check and the Monday audit back it.; 21 Nov 21:43 (advisor 298): he plays only after the one-shot: needs_you_page refuses an open item asking him to play or test the prototype while no one-shot report (production/lane/one-shot/REPORT-*.md) exists; the Monday audit checks it. Live voices (advisor 299): the blueprint keeper's voice entry (owed: no blueprint keeper exists yet) and the Monday audit; 23 Nov loops (few, large, measured; a gain under the minimum ends the area, one question to him): the monday-audit checks each loop report names its class, budget, before-and-after score and feature census 30 Nov (advisor 418): the writing lane, Fable-written finish check and prompt with an Opus review, and the prompt's clean pause at the week's stop (85% from 1 Dec, advisor 419): the advisor's launch check and the Monday audit read the stage prompt for all three. 1 Dec (advisor 420, his pick 11:42): the measure passes at the strict count under 5% on fresh blind questions, the lenient count beside: the lane's design measure reports both, the Monday audit checks it.; 22 Dec: wip's tools/needs_you_page.py also refuses that ask, not on this branch"
   },
   {
    "line": "19 Nov: one parts tree holds the whole game",
@@ -628,6 +644,115 @@
     "monday-audit"
    ],
    "note": "advisor 257: tools/lane/parts-tree/check.py, run by the cloud lane at every loop (on lane-2026-11 until merged), and the Monday audit."
+  },
+  {
+   "line": "24 Nov: printed things rea",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "advisor 351, 24 Nov: printed things get their final 2D look before Unreal; the paper map is one sample for his judgement after the reset; the Monday audit checks no other printed piece is finalised before it passes"
+  },
+  {
+   "line": "24 Nov, open question: how far AI is",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "advisor 365, 24 Nov: the brain-level test runs in the cloud lane (production/lane/blueprint/ai-brain/); the Monday audit checks no design change lands before his decision on its result"
+  },
+  {
+   "line": "24 Nov, killing a constable: the l",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "design, judgement: the Monday audit checks the lane's LONG-HEAT design against it (recoverable, no dead end; bribery rare, costly, risky)"
+  },
+  {
+   "line": "25 Nov: arrest brings a short play",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "design is Monday's police pass (cloud lane); the Monday audit checks the police pass carries the interview and its lie rule"
+  },
+  {
+   "line": "25-27 Nov: the Unreal phase opens",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "advisor 379, 25 Nov: the animation lab test opens the Unreal phase (his pick B, not now); the Monday audit checks it stands first in the blueprint's technical chapter and that no Unreal animation work starts before it 30 Nov: widened by advisor 405 (every route, one judge; motion then a Kiln module)."
+  },
+  {
+   "line": "25 Nov: pad players have typists' powers",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "30 Nov (order n30-1): each stage's finish line holds one pad-only run per play style (RULINGS stages line); the Monday audit checks the stage check names it"
+  },
+  {
+   "line": "25-28 Nov, design shape: eight laws",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "30 Nov (order n30-1): design judgement; the Monday audit checks the blueprint's laws, the new-kinds hunt and fail-forward per failure 1 Dec (advisor 420, his 07:23): the verb book (lane item 10c) is the one list of Frank's acts; premise-out questions uncounted; missing verbs ranked by unlock against animation cost: the Monday audit checks each stage's verb additions name their rank."
+  },
+  {
+   "line": "25-30 Nov, world rules: hospital costs days",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "30 Nov (order n30-1): design rules; the Monday audit checks the blueprint and economy files against them"
+  },
+  {
+   "line": "1-7 Dec, his decisions: BLUEPRINT-12 decisions 39-59",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "7 Dec (order n07-1): design and working rules; the Monday audit checks the blueprint, the talk rules and answers against them"
+  },
+  {
+   "line": "7 Dec, build order, as changed 22 Dec: no new lab",
+   "by": [
+    "tools/lane/build/heartbeat.py::set aside"
+   ],
+   "note": "the held steps stand set aside in build/STATE.json, and the heartbeat opens no such step; lifting the hold is the advisor's, on his word"
+  },
+  {
+   "line": "8 Dec, AI spend: the total stays at Ultra's price",
+   "by": [
+    "tools/lane/build/state_guard.py::cap_dollars",
+    "tools/lane/build/heartbeat.py::FLASH_SLICE_DEFAULT",
+    "monday-audit"
+   ],
+   "note": "the DeepSeek cap is set only from his words and no build session may raise it; the efficiency loop is judgement"
+  },
+  {
+   "line": "8 Dec, his PC: it runs only while stage 1",
+   "by": [
+    "tools/lane/build/readings.py::BUILD_ONLY_SINCE",
+    "monday-audit"
+   ],
+   "note": "the quiet-night mark is read by readings.py; what his PC runs is judgement"
+  },
+  {
+   "line": "8 Dec, Fable: the weekly Fable meter",
+   "by": [
+    "tools/lane/build/heartbeat.py::FABLE_LINE"
+   ],
+   "note": "the heartbeat plans which steps get Fable within the 95% line"
+  },
+  {
+   "line": "17 Dec (his pick), every officer",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "design: BLUEPRINT-02 2.6.2, 2.6.4, 2.6.8 and BLUEPRINT-12 G33 carry it; step C13's tests enforce it once built"
+  },
+  {
+   "line": "21 Dec: sprint only while L3 is held",
+   "by": [
+    "test/oracles/B4f/run.mjs",
+    "monday-audit"
+   ],
+   "note": "B4f's tests hold both halves; the step is parked (22 Dec), so on the build L3 still toggles until its work comes in"
   }
  ]
 }
