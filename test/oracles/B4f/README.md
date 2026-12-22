@@ -57,3 +57,23 @@ the same but where the table says; no faults, no page errors. The last column sa
 His planted foot's slip (harness/playtest/footslip.mjs, the same build, seed 1990): slow walk 3.0 cm in the middle case and
 3.6 at worst; walk 2.2 and 4.1 cm; 5 to 7 hundredths of his speed. So walking has no slide to mend. The run's plants are
 too short to read at 20 frames a second; the film judges it.
+
+## Rulings
+
+22 December 2026, verifier hb-20261222-1221-verify, on the builder's two flags (attempt 1, slice 1). Both upheld; no oracle's
+criterion changes, only what plays it.
+
+- B-282 (B1-O2, Pace by route P): harness/perturb.mjs now holds L3 from Shift's press to its release. It clicked it at each,
+  from the verb book's old line ("a click toggles running"); his word of 21 Dec 2026 (B4f Finish 1) makes it a hold.
+  harness/playtest/lib/checklist.mjs does the same. The harness's own test follows (ALL PASS). On a build without B4f's
+  mend a hold reads as one click, so route P's running drills are good only with it.
+- B-283 (B3-O6, both sides): the frozen test/drivers/lab-driving/farestop.mjs sides() now walks him from the driver's door round
+  the tail to the cab's left and gets him in there, steering by the prompts for the boot and for getting in. He used to be put out
+  on the left. The criterion stands: an entry from each side, each in 1.5 to 2.5 s. This also times the entry from the
+  left, which the builder had not run.
+
+B3f's and B3b's frozen copy of the tester (test/oracles/B3f/pt) still clicks L3 to run; whoever runs those oracles after B4f
+is green amends it the same way.
+
+Seen on the builder's last build (e6db28eca04b): B3-O6 passes on both seeds by keys and by pad (from the right 120 steps, from the
+left 122, out in 60); B1-O2 passes on both seeds, every drill by keys and by pad.

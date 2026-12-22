@@ -1252,7 +1252,7 @@
     1.8
    ],
    "mark": "first, Opus",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -1288,7 +1288,8 @@
     "oracle": "B1-O2 and B3-O6",
     "decision": "B-282 and B-283 (whole in build/HANDOFF.json on stage-1-wip/B4f, what_changed; build/DECISIONS.md is at its cap)",
     "at": "2026-12-22T12:20+01:00",
-    "note": "B-282: harness/perturb.mjs route P taps L3 at Shift's press and release, but his word of 21 Dec makes L3 a hold, so Pace by pad never runs. B-283: the frozen farestop.mjs sides() expects him on the cab's left after getting out; he now gets out by the driver's right-hand door. For a verifier to rule; then the step goes back to building, not to its check."
+    "note": "B-282: harness/perturb.mjs route P taps L3 at Shift's press and release, but his word of 21 Dec makes L3 a hold, so Pace by pad never runs. B-283: the frozen farestop.mjs sides() expects him on the cab's left after getting out; he now gets out by the driver's right-hand door. For a verifier to rule; then the step goes back to building, not to its check.",
+    "ruling": "both upheld and amended (test/oracles/B4f/README.md, Rulings; hb-20261222-1221-verify): harness/perturb.mjs holds L3 while Shift is held; farestop.mjs sides() walks him round the tail to the left door. On build e6db28eca04b B1-O2 and B3-O6 then pass on both seeds"
    },
    "last_slice": {
     "run": "hb-20261222-1110-build",
@@ -1296,7 +1297,7 @@
     "status": "paused",
     "checkpoint": "ef439af3b"
    },
-   "next_slice": "FIRST: the step broke the story's first walk. On its last build (e6db28eca04b), both seeds, the frozen S01 driver stops for good on the quay at (32.4, -7.5); the build before the step reaches Mickey's door by the same script (seed 1990). Likely cause, not tested: stepRound in src/player.js (called at line 1250) still runs in the story and leaves him between the bollard at (32.5, -7.025) and the water; try keeping that call to the labs, then S01 on both seeds. Then: every B4f oracle on the last build (none has run on it), B2-O2, A4-O2, S01's own oracle, a ring fight filmed again. Drawn things being solid and the ground's edge hold in the labs only, though Finish (3) names the streets the drills reach: weigh it at the check. (From the builder's return, after its last commit: not in HANDOFF.json.)"
+   "next_slice": "FIRST: the step broke the story's first walk. On its last build (e6db28eca04b), both seeds, the frozen S01 driver stops for good on the quay at (32.4, -7.5); the build before the step reaches Mickey's door by the same script (seed 1990). Cause found (tested by hb-20261222-1221-verify in a scratch copy, seed 1990: with the call kept to the labs, `G.lab &&` before pressing at line 1250, he reaches Mickey's door in 8,240 steps; seed 20261207 not run): stepRound in src/player.js (called at line 1250) still runs in the story and leaves him between the bollard at (32.5, -7.025) and the water. A mend that also works on the street is better if there is one; else keep it to the labs. Then S01 on both seeds. B1-O2 and B3-O6 pass now: merge stage-1-build for the amended harness and driver. Then: every B4f oracle on the last build (none has run on it), B2-O2, A4-O2, S01's own oracle, a ring fight filmed again. Drawn things being solid and the ground's edge hold in the labs only, though Finish (3) names the streets the drills reach: weigh it at the check. (From the builder's return, after its last commit: not in HANDOFF.json.)"
   },
   {
    "id": "B5",
@@ -6929,6 +6930,32 @@
    "session_tokens_note": "the whole session's own tokens over its four roles, from token_split.py --self",
    "session_ms": "not reported",
    "note": "B4f attempt 1 slice 1. All seven points of the Finish built; O1 to O7 passed on both seeds on earlier builds of the slice, none run on the last. The story's first walk (S01) is broken by it and not mended. The guards clean, the hand-off valid. The builder ran up to seven games at once from 11:49 to 12:08, over its brief's limit of three. The subagent tool started it in the background; the session waited for it in foreground checks. Fourth role of this session. Model: Claude Opus 5.6."
+  },
+  {
+   "run": "hb-20261222-1221-verify",
+   "role": "verify",
+   "step": "B4f",
+   "start": "2026-12-22T12:21+01:00",
+   "end": "2026-12-22T12:57+01:00",
+   "minutes": 37,
+   "status": "flags ruled",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 225,
+     "cache_read": 42590620,
+     "cache_write": 571120,
+     "output": 148610
+    },
+    "total": 43310575,
+    "messages": 119,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/ab660231-23e3-5b8e-b86a-fa21f688ba9d.jsonl"
+   },
+   "session_tokens_note": "the whole session's own tokens over its five roles, from token_split.py --self",
+   "session_ms": "not reported",
+   "note": "B-282 and B-283 upheld; the harness and the frozen fare stop driver amended, B1-O2 and B3-O6 pass on both seeds with them. The cause of the broken S01 walk confirmed in a scratch copy on one seed; the mend is the builder's. Pictures: none judged. Fifth role of this session. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [

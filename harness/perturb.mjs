@@ -13,8 +13,8 @@
 // door, and every call still goes through the recorder and its log. What each route does:
 //   P  pad for keys: every keyboard or mouse press the driver sends goes to the game as the pad press VERB-BOOK.md's
 //      "The pad, first values" binds to it (the map below, frozen from that paragraph, settled 7 Dec 2026). W A S D
-//      held become the left stick (Z held makes it a light touch, a slow walk); Shift held toggles running by a left
-//      stick click at its press and again at its release. A key the paragraph gives no single pad press (the number
+//      held become the left stick (Z held makes it a light touch, a slow walk); Shift held is the left
+//      stick click held, from its press to its release. A key the paragraph gives no single pad press (the number
 //      keys, typing, G, V, Space) stops the run with a "P cannot carry" error: route P is not valid for that driver
 //      and the verifier picks again; it never counts against the game.
 //   S  Save and Continue mid-way: when the driver's ticks reach the mark, the harness saves and at once restores that
@@ -145,10 +145,11 @@ export function perturb(door, { route, mark, replay = 600, onApplied, clock, nig
         return r;
       }
       if (RUN.has(k)) {
-        // "Shift held runs" on keys; "a click toggles running" on the pad: a click at the press and at the release
+        // "Shift (held)" on keys, L3 held on the pad: down at the press, up at the release (his word of 21 Dec 2026, B4f
+        // Finish 1; amended 22 Dec by hb-20261222-1221-verify on B-282: it was a click at each, the verb book's old toggle)
         let r = { ok: true };
-        if (down && !running) { running = true; r = await door.press({ device: 'pad', control: 'PadLS', action: 'tap' }); }
-        if (up && running) { running = false; r = await door.press({ device: 'pad', control: 'PadLS', action: 'tap' }); }
+        if (down && !running) { running = true; r = await door.press({ device: 'pad', control: 'PadLS', action: 'down' }); }
+        if (up && running) { running = false; r = await door.press({ device: 'pad', control: 'PadLS', action: 'up' }); }
         await note({ route, key: k, action: a.action, pad: 'PadLS' });
         return r;
       }

@@ -80,8 +80,8 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   consequence), never outside it; perturb(door, {route, mark, replay}) gives back {door, applied}: a door with exactly
   the door's calls, handed to the driver in place of the recorder's, and applied(), kept apart from it, saying what
   the harness did (complete false: not a second route). P sends each key or mouse press as the pad press VERB-BOOK's
-  "The pad, first values" binds to it (the map frozen in the file; W A S D the left stick, Z a light touch, Shift a
-  stick click at press and release); a key with no single pad press stops the run with "P cannot carry" (route P not
+  "The pad, first values" binds to it (the map frozen in the file; W A S D the left stick, Z a light touch, Shift the
+  stick click held); a key with no single pad press stops the run with "P cannot carry" (route P not
   valid for that driver; never against the game). S saves at the mark and restores at once. R saves at the mark and
   restores it after replay steps, so a cue-driven driver meets the consequence again. H and N (built before C5 by
   hb-20261209-2343-verify): before the driver's first press or tick the harness holds the wait key (KeyZ standing

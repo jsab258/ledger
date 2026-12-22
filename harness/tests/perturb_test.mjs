@@ -91,7 +91,7 @@ function standIn() {
   s1.got.length = 0;
   await p.press({ device: 'keyboard', control: 'ShiftLeft', action: 'down' });
   await p.press({ device: 'keyboard', control: 'ShiftLeft', action: 'up' });
-  check('Shift held is a stick click at its press and its release', s1.got.length === 2 && s1.got.every(([, a]) => a.control === 'PadLS' && a.action === 'tap'));
+  check('Shift held is the stick click held, down at its press and up at its release', s1.got.length === 2 && s1.got.every(([, a]) => a.control === 'PadLS') && s1.got[0][1].action === 'down' && s1.got[1][1].action === 'up');
   check('a number key stops the run as "P cannot carry"', await throws(() => p.press({ device: 'keyboard', control: 'Digit1', action: 'tap' }), /P cannot carry Digit1/));
   check('P records what it did', pa().complete && pa().events.length > 0);
   check('no route leaves the door as it is', perturb(s1.d, { route: null }).door === s1.d);

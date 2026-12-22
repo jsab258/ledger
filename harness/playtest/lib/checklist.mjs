@@ -390,7 +390,7 @@ async function pickAsCue(s, cue) {
 async function doDrill(s, drill, MAP, limitS = 45) {
   const t0 = s.step; let running = false;
   const wet = (drill.wet_zones || [])[0];
-  const setRun = async (on) => { if (on !== running) { await s.padTap('PadLS'); running = on; } };
+  const setRun = async (on) => { if (on !== running) { if (on) await s.padDown('PadLS'); else await s.padUp('PadLS'); running = on; } };
   while (s.step - t0 < limitS * 60) {
     const st = await s.state(); if (!st.lab || st.lab.done) break;
     const g = (drill.goals || [])[st.lab.goal]; if (!g) break;
