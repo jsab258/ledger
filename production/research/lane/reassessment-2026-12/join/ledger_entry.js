@@ -1,0 +1,27 @@
+// What the join asks of our game: its own modules, unchanged (branch stage-1-build at 784777e90).
+export { G, resetState, day, hour, setPaused, SECS_PER_HOUR } from './ledger/src/state.js';
+export { initEnv, simStep, setWeatherTo } from './ledger/src/clock.js';
+export { initPeople, placeAll, slot, resolve } from './ledger/src/routines.js';
+export { gameStep, gameLoaded, FAULTS, SYSTEMS, register, X, on, emit } from './ledger/src/game/index.js';
+export { plug } from './ledger/src/game/out.js';
+export { act, mkEvent, remember } from './ledger/src/events.js';
+export { sense, tomTarget, eye, witness, attached, perceivers, visRange, nightF } from './ledger/src/seeing.js';
+export { tell, gossipTick } from './ledger/src/gossip.js';
+export { KINDS } from './ledger/src/kinds.js';
+export { serialize, restore } from './ledger/src/saving.js';
+export { unpackPeople } from './ledger/src/people_save.js';
+export { convertSave } from './ledger/src/save_convert.js';
+export { newWeek, storyStep, initStory, restoreStoryTimers, storyTimers } from './ledger/src/scenes.js';
+export { townReady, areaNow } from './ledger/src/game/town.js';
+export { chance, clock, tickOfMinute, restoreClock, hasClock, CLOCK_OPTIONS, STEP_SECONDS } from './ledger/src/game/time.js';
+export { R } from './ledger/src/util.js';
+export { RULES } from './ledger/src/rules.js';
+export * as MAP from './ledger/src/map.js';
+export * as WALK from './ledger/src/game/mapwalk.js';
+export { install } from './ledger/harness/clock.mjs';
+export { syncOpen, book } from './ledger/src/ledger.js';
+export { F } from './ledger/src/fight.js';
+export { ui, tickTimers } from './ledger/src/ui.js';
+export { default as TUNE } from './ledger/data/tune.json';
+export { S as PICTURE } from './ledger/src/render/sync.js';
+export { advanceTo } from './ledger/src/work.js';

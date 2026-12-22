@@ -1,0 +1,4 @@
+import { createRequire } from 'node:module'; import fs from 'node:fs'; const mods = '/home/claude/ready-start/node_modules', { build } = createRequire(mods + '/../package.json')(mods + '/esbuild');
+const wasm = '/home/claude/ready-start/wasm/one-sim.wasm', town = { name: 'town', setup(b) { b.onResolve({ filter: /one-sim\.wasm$/ }, () => ({ path: wasm, namespace: 'town' })); b.onLoad({ filter: /.*/, namespace: 'town' }, () => ({ contents: fs.readFileSync(wasm), loader: 'binary' })); } };
+await build({ entryPoints: ['ledger_entry.js'], bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: 'ledger_side.bundle.mjs', nodePaths: [mods], loader: { '.txt': 'text' }, define: { __LEDGER_BUILD__: '"join"', __LEDGER_NO_TOWN__: 'false' }, plugins: [town], logLevel: 'warning' });
+console.log((fs.statSync('ledger_side.bundle.mjs').size / 1e6).toFixed(1) + ' MB');

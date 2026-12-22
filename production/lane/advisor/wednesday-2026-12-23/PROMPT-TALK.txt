@@ -1,0 +1,19 @@
+/goal Find out whether one of our people can talk to the player in the browser: a face at arm's length, a voice, an answer of her own. The goal is met only when seven hours of work have passed (print the clock now and the hours worked at the end of every turn, not counting waits at a usage limit) and SHOW.bat starts the result. Nobody will answer questions; you decide.
+
+First save this text word for word as BRIEF.md and read it again after every summary; keep NOTES.md current so you can resume.
+
+WAIT FIRST. The graphics card holds three game windows and three other sessions are at work. Read and write code until C:\Users\Jafar\harrow\REPORT.md exists; only then open a window of your own.
+
+WHAT WE ALREADY KNOW: sections 1 to 4 of https://raw.githubusercontent.com/jsab258/ledger/lane-2026-11/production/lane/advisor/what-we-have/C-talk-story-town-ui.md and the papers they name. In short: talk, voices and moving mouths exist only in our Unreal game. Pocket speaks 0.2 s after it has its words. Real questions took 2.40 and 2.63 s to the first sound; the bar is 2 s, never met. He picked mouths driven by loudness twice, blind, then refused the films: "the mouths only open and close". The idle movement must not move the mouth. A voice-to-face tool, OpenANI-1, was found yesterday and never tried. Say what is different this time.
+
+PART 1: SHE ANSWERS. Sheila, in the browser, at one and a half metres, in the light of our driving game (C:\Users\Jafar\driving\builds\played-22-dec, assets\frank and assets\people for how our people are made). The player types a line; our talk program (branch wip of github.com/jsab258/ledger, tools/voice-live) answers through Pocket's voice and her mouth moves with it. Thirty questions a stranger would ask. Six time stamps each, from the key pressed to the first sound. Where do the seconds go, and what would bring them under two without her inventing things? The talk program finds its own key: never open, print or copy it, never open a folder named keys, and stop at one dollar.
+
+PART 2: HER FACE. Ten of her 53 finished lines, the same voice each time, three ways: mouth by loudness, by the voice-to-face tool, and by the best way you find or make for a MetaHuman face with real mouth shapes. Eyes, brows, blinks, small head movements and breath belong to it. If her face has no shapes for speaking, get them: the exports are in C:\Users\Jafar\driving\ue; you may open that Unreal project to export, nothing else.
+
+JUDGE film with sound off, then on, at full speed. Every hour a fresh helper sees unlabelled films of the same line: your ways and people talking in the best games on the market (find gameplay, delete it at the end), and answers only: which is the expensive game, which is the cheapest, what gives them away? Fix the worst first. A number that says good while the film does not is wrong.
+
+Share the PC: heavy work at lowest priority on half the cores, one window at a time. If memory runs short, wait.
+
+I allow, in your folder: npm and pip packages, ffmpeg, yt-dlp; free models and code whose licence allows a sold game (list them in CREDITS.md); your own Chrome, Blender and Unreal. Nothing paid beyond that dollar, no accounts, no system installs. Push nothing.
+
+At the end: SHOW.bat (type to her; one button changes the mouth), one film of a line all ways side by side, CREDITS.md, NOTES.md, and REPORT.md, one page in plain words: can she talk in the browser, how fast, what still gives her away, what each further person would cost. Facts only.
