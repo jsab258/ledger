@@ -22,6 +22,8 @@ const ROOMS_BY_ID = new Map((ROOMS_DATA.rooms || []).map((r) => [r.id, r]));
 const MIX_IDS = new Set((SOUNDS.mixes || []).map((m) => m.id));
 const MAP_BY_ID = new Map((MAP_DATA.plots || []).map((p) => [p.id, p]));
 const CROSSFADE_S = (SOUNDS.rooms.rules && SOUNDS.rooms.rules.crossfade_s) || 0.6;
+// C2b attempt 2: the rule numbers live in data/sounds.json sound_rules (moved from here with their src)
+const SR = SOUNDS.sound_rules || {};
 export const DAY_MIN = 1440;
 
 // ---------- the clock's own reads ----------
@@ -119,8 +121,10 @@ export function hookPlaces() {
     .map((r) => ({ id: r.id, x: r.place.x, y: r.place.y, within_m: r.place.within_m, owner: r.place.owner || r.owner }));
 }
 function placedHoursOk(pl, h) {
-  const [a, b] = pl.hours || [0, 24];
-  return b <= 24 ? h >= a && h < b : h >= a || h < b;
+  const [a, rawB] = pl.hours || [0, 24];
+  if (rawB - a >= 24) return true; // all day (e.g. [0, 24])
+  const b = ((rawB % 24) + 24) % 24; // an end past midnight is the next morning (tea_stall [22, 30] = 22:00 to 06:00)
+  return b > a ? h >= a && h < b : h >= a || h < b;
 }
 
 // ---------- the ferry horn by timetable (SND-35; 2.1.6) ----------
@@ -149,8 +153,8 @@ export function soundRulesAt(x, z) {
   if (street) {
     out.loops.push({ id: 'bed_mixes', opts: { bus: 'street', mix: mixIdNow() } });
     const rain = (G.weather && G.weather.rain) || 0;
-    if (rain > 0.15) out.loops.push({ id: 'rain_light', opts: { bus: 'street' } });
-    if (rain > 0.4) out.loops.push({ id: 'rain_gutter', opts: { bus: 'street' } });
+    if (rain > SR.rain_light_above_0_1) out.loops.push({ id: 'rain_light', opts: { bus: 'street' } });
+    if (rain > SR.rain_gutter_above_0_1) out.loops.push({ id: 'rain_gutter', opts: { bus: 'street' } });
     out.loops.push({ id: 'wind', opts: { bus: 'street' } });
     for (const r of SOUNDS.sound_list || []) {
       const pl = r.place;
@@ -158,9 +162,9 @@ export function soundRulesAt(x, z) {
       const d = Math.hypot(x - pl.x, z - pl.y);
       if (d > pl.within_m) continue;
       if (pl.play_every_game_s) out.ones.push({ id: r.id, every: pl.play_every_game_s });
-      else out.loops.push({ id: r.id, opts: { bus: 'street', atten: Math.max(0.35, 1 - d / (pl.within_m * 1.2)) } });
+      else out.loops.push({ id: r.id, opts: { bus: 'street', atten: Math.max(SR.place_atten_min, 1 - d / (pl.within_m * SR.place_atten_spread)) } });
     }
-    if (tvActive(x, z)) out.loops.push({ id: 'tv_walls_night', opts: { bus: 'street', atten: 0.7 } });
+    if (tvActive(x, z)) out.loops.push({ id: 'tv_walls_night', opts: { bus: 'street', atten: SR.tv_walls_atten } });
   } else {
     const kind = roomKindNow(t.space);
     if (kind && ROW.has('tone_' + kind)) out.loops.push({ id: 'tone_' + kind, opts: { bus: 'room' } });
@@ -194,25 +198,29 @@ export function hookSounds() {
 }
 
 // ---------- the step: loops start and stop by the one list; timed sounds by the game minute ----------
-const ACTIVE = new Map(); // id -> { rec, handle }
+const ACTIVE = new Map(); // key -> { rec, handle }; key is the row id, plus the mix id for bed_mixes
 let lastMinute = null;
 const placedNext = new Map();
+const loopKey = (l) => (l.opts && l.opts.mix ? l.id + '|' + l.opts.mix : l.id);
 function reconcile(cur) {
   const wanted = new Map();
-  for (const l of cur.loops) if (!wanted.has(l.id)) wanted.set(l.id, l);
-  for (const [id, rec] of [...ACTIVE]) {
-    if (wanted.has(id)) continue;
+  for (const l of cur.loops) {
+    const k = loopKey(l);
+    if (!wanted.has(k)) wanted.set(k, l);
+  }
+  for (const [k, rec] of [...ACTIVE]) {
+    if (wanted.has(k)) continue;
     rec.cancelled = true;
     if (rec.handle) stopRecipeLoop(rec.handle);
-    ACTIVE.delete(id);
+    ACTIVE.delete(k);
   }
-  for (const [id, l] of wanted) {
-    if (ACTIVE.has(id)) continue;
+  for (const [k, l] of wanted) {
+    if (ACTIVE.has(k)) continue;
     const rec = { handle: null, cancelled: false };
-    ACTIVE.set(id, rec);
+    ACTIVE.set(k, rec);
     askMake(() => {
-      if (rec.cancelled || ACTIVE.get(id) !== rec) return;
-      rec.handle = startRecipeLoop(id, l.opts || {});
+      if (rec.cancelled || ACTIVE.get(k) !== rec) return;
+      rec.handle = startRecipeLoop(l.id, l.opts || {});
     });
   }
 }
@@ -270,6 +278,16 @@ const numWord = (n) => (n >= 0 && n < CARD.length ? CARD[n] : String(n));
 const FIRST_DAY_MS = Date.UTC(1990, 9, 15); // Monday 15 October 1990
 const CHRISTMAS_DAY = 71; // Tuesday 25 December 1990
 const TEMPLATES = Object.fromEntries((OWED_LINES.lines || []).map((l) => [l.id, l.template]));
+// 2.1.6 / timetables.json talk.dates_in_talk.christmas: the run-up's start and the day the count changes from
+// weeks to days, as calendar days from Monday 15 October 1990
+const DATES_IN_TALK = (TIMETABLES.talk && TIMETABLES.talk.dates_in_talk) || {};
+const dayOfDate = (s) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+  return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - FIRST_DAY_MS) / 86400000) : null;
+};
+const RUNUP_FROM = dayOfDate(DATES_IN_TALK.christmas && DATES_IN_TALK.christmas.talk_starts);
+const DAYS_FROM = dayOfDate(DATES_IN_TALK.christmas && DATES_IN_TALK.christmas.say_days_from);
+const CHRISTMAS_TALK = DATES_IN_TALK.christmas || {};
 export function dateLine({ day, situation } = {}) {
   const d = Number.isInteger(day) ? day : dayIndexNow();
   const date = new Date(FIRST_DAY_MS + d * 86400000);
@@ -282,12 +300,23 @@ export function dateLine({ day, situation } = {}) {
   };
   let template;
   if (situation === 'weekday_hook') template = TEMPLATES.weekday_hook;
-  else if (situation === 'christmas_runup') template = d >= 28 && d <= 57 ? TEMPLATES.christmas_runup_weeks : TEMPLATES.christmas_runup_days;
+  else if (situation === 'christmas_runup') template = d >= RUNUP_FROM && d < DAYS_FROM ? TEMPLATES.christmas_runup_weeks : TEMPLATES.christmas_runup_days;
   else template = TEMPLATES.date_today;
   template = String(template || '');
   const text = template.replace(/\{(\w+)\}/g, (m, k) => (tokens[k] != null ? tokens[k] : m));
   return { template, tokens, text };
 }
+
+// 2.1.6 / talk.dates_in_talk: the situations a person may mention on a calendar day (date and weekday always;
+// the run-up to Christmas from 12 November to Christmas Day; data/timetables.json)
+export function talkDateSituations(day) {
+  const sits = ['date_today', 'weekday_hook'];
+  if (RUNUP_FROM != null && DAYS_FROM != null && day >= RUNUP_FROM && day <= CHRISTMAS_DAY) sits.push('christmas_runup');
+  return sits;
+}
+export const christmasWeekDays = DAYS_FROM; // from this day the run-up says days, before it weeks
+export const christmasShareDivisor = (day) =>
+  day >= DAYS_FROM ? CHRISTMAS_TALK.shared_christmas_lines_share_one_in_days : CHRISTMAS_TALK.shared_christmas_lines_share_one_in_weeks;
 
 // ---------- a spoken line's samples by the road an arrived voice file takes (SND-24; 4.13) ----------
 export function playLine(o) {

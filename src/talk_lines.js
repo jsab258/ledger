@@ -7,6 +7,7 @@ import { nameLevel } from './gossip.js';
 import { attached } from './seeing.js';
 import { RULES } from './rules.js';
 import { ROOMS } from './map.js';
+import { dateLine, talkDateSituations, christmasShareDivisor } from './sound_hook.js';
 const TALKING = RULES.talk;
 
 export const SAY = {
@@ -515,6 +516,34 @@ export function fb(P, key, text) {
   }
   const topic = key === 'small' ? topicOf(text) : null,
     keys = topic ? [topic, key] : [key];
+  // 2.1.6 / talk.dates_in_talk: ordinary small talk carries the date, the weekday and, from 12 November, the run-up
+  // to Christmas. A person gives at most one date or Christmas line a day; shared Christmas lines are at most one in
+  // four of the shared lines before 12 December and one in two from it (data/timetables.json talk.dates_in_talk).
+  if (key === 'small' && !topic) {
+    const dt = H.dates || (H.dates = { personDay: {}, shared: 0, xmas: 0 });
+    if (dt.personDay[P.id] !== d) {
+      const sits = talkDateSituations(d),
+        sh = dt.shared || 0,
+        xm = dt.xmas || 0,
+        div = christmasShareDivisor(d);
+      let sit = null;
+      for (let k = 0; k < sits.length && !sit; k++) {
+        const cand = sits[(d + P.id.length + k) % sits.length];
+        if (cand === 'christmas_runup' && xm + 1 > Math.floor((sh + 1) / div)) continue;
+        sit = cand;
+      }
+      if (sit) {
+        const dl = dateLine({ day: d, situation: sit });
+        if (dl && dl.text) {
+          dt.personDay[P.id] = d;
+          dt.shared = sh + 1;
+          if (sit === 'christmas_runup') dt.xmas = xm + 1;
+          FBT.used.add(dl.text);
+          return dl.text;
+        }
+      }
+    }
+  }
   // small talk and the topics: once a week on each street. The working replies (ok, no, take, scared...) keep the
   // round-1 rule, one person a day, since their pools are two or three lines and a refusal must not close a talk.
   const weekly = (k) => k === 'small' || k === topic;
@@ -549,6 +578,8 @@ export function fb(P, key, text) {
     FBT.closed = true;
   } else if (sharedK) {
     FBT.shared = true;
+    const dt = H.dates || (H.dates = { personDay: {}, shared: 0, xmas: 0 });
+    dt.shared = (dt.shared || 0) + 1;
     if (weekly(sharedK)) here[line] = d;
     else FBT.sharedBy.set(line, P.id);
   } else mine[line] = d;

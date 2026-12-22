@@ -4458,7 +4458,10 @@
      }
     ],
     "chosen": true,
-    "note": ""
+    "note": "",
+    "loop_timed": true,
+    "loop_timed_src": "builder's first value (C2b attempt 2: layers play by their own start_s, attack_s and decay_s, repeating every length_s, not held)",
+    "timed_note": "each cycle plays the layers at their own timings; the note 'one tick a second' / 'urn and spoon' / 'ratchet and motor' is the pattern"
    },
    "origin": "synthesis",
    "target_lufs_m_max": -48,
@@ -6051,7 +6054,10 @@
      }
     ],
     "chosen": true,
-    "note": ""
+    "note": "",
+    "loop_timed": true,
+    "loop_timed_src": "builder's first value (C2b attempt 2: layers play by their own start_s, attack_s and decay_s, repeating every length_s, not held)",
+    "timed_note": "each cycle plays the layers at their own timings; the note 'one tick a second' / 'urn and spoon' / 'ratchet and motor' is the pattern"
    },
    "origin": "synthesis",
    "target_lufs_m_max": -34,
@@ -6121,8 +6127,8 @@
      19
     ],
     "owner": "a dockside crane",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note)",
-    "play_every_game_s": 5.0
+    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note; attempt 2: strikes every 270 game s = 9 real s, between 2 x length_s (8 s) and 12 s)",
+    "play_every_game_s": 270
    }
   },
   {
@@ -6134,7 +6140,7 @@
    "loop": false,
    "recipe": {
     "engine": "web_audio",
-    "length_s": 0.9,
+    "length_s": 0.6,
     "loop": false,
     "layers": [
      {
@@ -6144,7 +6150,7 @@
       "freq_hz": 1200,
       "gain_db": -16,
       "attack_s": 0.001,
-      "decay_s": 0.35,
+      "decay_s": 0.12,
       "start_s": 0.0,
       "q": 1.2
      },
@@ -6155,7 +6161,7 @@
       "freq_hz": 500,
       "gain_db": -18,
       "attack_s": 0.001,
-      "decay_s": 0.45,
+      "decay_s": 0.2,
       "start_s": 0.02,
       "q": 1.0
      },
@@ -6166,13 +6172,13 @@
       "freq_hz": 1800,
       "gain_db": -24,
       "attack_s": 0.001,
-      "decay_s": 0.25,
+      "decay_s": 0.06,
       "start_s": 0.18,
       "q": 1.5
      }
     ],
     "chosen": true,
-    "note": "C2b: decays lengthened (0.35, 0.45, 0.25 s; length 0.9 s) so each layer sounds at least 150 ms for the harness sampler (builder's first values)"
+    "note": ""
    },
    "origin": "synthesis",
    "target_lufs_m_max": -28,
@@ -6188,9 +6194,10 @@
      18
     ],
     "owner": "the fish dock",
-    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note)",
-    "play_every_game_s": 1.5
-   }
+    "src": "builder's first values (C2b; SND-01/SND-15: the quay's placed sources, map frame, first values set by ear; hours from the row's note; attempt 2: strikes every 90 game s = 3 real s, between 2 x length_s (1.2 s) and 12 s)",
+    "play_every_game_s": 90
+   },
+   "note": ""
   },
   {
    "id": "plant_hum",
@@ -6288,7 +6295,10 @@
      }
     ],
     "chosen": true,
-    "note": ""
+    "note": "",
+    "loop_timed": true,
+    "loop_timed_src": "builder's first value (C2b attempt 2: layers play by their own start_s, attack_s and decay_s, repeating every length_s, not held)",
+    "timed_note": "each cycle plays the layers at their own timings; the note 'one tick a second' / 'urn and spoon' / 'ratchet and motor' is the pattern"
    },
    "origin": "synthesis",
    "target_lufs_m_max": -46,
@@ -22391,5 +22401,110 @@
    "tune:sound.reach.fight_weapon": "noise.reach_day_m.scuffle"
   },
   "chosen": true
+ },
+ "sound_rules": {
+  "id": "sound_rules",
+  "src": "builder's first values (C2b; moved from src/sound_hook.js at the attempt 1 check, no value changed)",
+  "rain_light_above_0_1": 0.15,
+  "rain_gutter_above_0_1": 0.4,
+  "place_atten_min": 0.35,
+  "place_atten_spread": 1.2,
+  "tv_walls_atten": 0.7
+ },
+ "mix_synth": {
+  "id": "mix_synth",
+  "src": "builder's first values (C2b attempt 2; 5.5.3 SND-01/SND-02: browser noise stand-ins for the owed cloud-week loop files, each at its file's lufs_integrated and its mix layer's gain_db; an audit's ear sets the filters, never the levels)",
+  "layers": {
+   "amb_traffic_day": {
+    "filter": "lowpass",
+    "freq_hz": 350,
+    "q": 0.7
+   },
+   "amb_traffic_night": {
+    "filter": "lowpass",
+    "freq_hz": 200,
+    "q": 0.7
+   },
+   "amb_traffic_rain": {
+    "filter": "lowpass",
+    "freq_hz": 500,
+    "q": 0.7
+   },
+   "amb_harbour_day": {
+    "filter": "bandpass",
+    "freq_hz": 550,
+    "q": 0.5
+   },
+   "amb_harbour_night": {
+    "filter": "lowpass",
+    "freq_hz": 400,
+    "q": 0.7
+   },
+   "amb_harbour_rain": {
+    "filter": "bandpass",
+    "freq_hz": 700,
+    "q": 0.5
+   },
+   "amb_voices_day": {
+    "filter": "bandpass",
+    "freq_hz": 900,
+    "q": 0.8
+   },
+   "amb_voices_night": {
+    "filter": "bandpass",
+    "freq_hz": 700,
+    "q": 1.0
+   },
+   "amb_voices_rain": {
+    "filter": "bandpass",
+    "freq_hz": 800,
+    "q": 1.0
+   },
+   "amb_wind_day": {
+    "filter": "lowpass",
+    "freq_hz": 300,
+    "q": 0.7
+   },
+   "amb_wind_night": {
+    "filter": "lowpass",
+    "freq_hz": 220,
+    "q": 0.7
+   },
+   "amb_wind_rain": {
+    "filter": "lowpass",
+    "freq_hz": 420,
+    "q": 0.7
+   },
+   "amb_gulls_day": {
+    "filter": "bandpass",
+    "freq_hz": 2200,
+    "q": 2.0
+   },
+   "amb_gulls_night": {
+    "filter": "bandpass",
+    "freq_hz": 2200,
+    "q": 2.0
+   },
+   "amb_gulls_rain": {
+    "filter": "bandpass",
+    "freq_hz": 2200,
+    "q": 2.0
+   },
+   "amb_rain_pavement": {
+    "filter": "bandpass",
+    "freq_hz": 4200,
+    "q": 0.5
+   },
+   "amb_rain_awning": {
+    "filter": "lowpass",
+    "freq_hz": 1400,
+    "q": 0.7
+   },
+   "amb_rain_gutter": {
+    "filter": "bandpass",
+    "freq_hz": 1100,
+    "q": 2.0
+   }
+  }
  }
 }
