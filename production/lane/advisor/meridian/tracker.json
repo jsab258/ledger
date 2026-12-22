@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:18+01:00",
+ "updated": "2026-12-22T19:32+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build running. 16 of 65 steps green (21.4 of 100 shares). Latest: B4, The fight core, green at 10:09.",
  "done": 21.4,
@@ -62,13 +62,13 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 41% at 13:16 (your reading), at half price until 4 January 01:00. The build's stop line is 97% this week. One reset to press yourself by Friday 08:59.",
+ "allowance": "This week: 48% at 18:13 (your PC's reading), Fable 19%, at half price until 4 January 01:00. The build's stop line is 97% this week. One reset to press yourself by Friday 08:59. DeepSeek this week: about US$0.27 (cap US$15).",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": "https://claude.ai/artifact/UBfMZNrVreD3QhW1AhKDM3",
  "needs": [
   {
-   "text": "Play the driving build when its session says it is finished (about 16:15 to 17:45), then send your notes in the chat."
+   "text": "Play the driving build once its session sends its final message (tests and film done at 19:22, clean-up left), then send your notes in the chat."
   }
  ],
  "week": [
