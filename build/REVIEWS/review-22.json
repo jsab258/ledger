@@ -1,0 +1,713 @@
+{
+ "n": 22,
+ "run": "hb-20261222-2312-review",
+ "by": "Claude Opus 5.6",
+ "at": "2026-12-22T23:26+01:00",
+ "head": "stage-1-build bdda4d546 (C2b green); game build a2ad821a60a9 with the ready-made start",
+ "at_builder_minutes": 5291.8,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5",
+  "C5b",
+  "B1",
+  "B2",
+  "B3",
+  "B2f",
+  "B3f",
+  "B3b",
+  "B4",
+  "C2b"
+ ],
+ "independence": "Not fresh: the second role of a session whose first role finished C2b's check and read its decision lines. So C2b was in neither draw, and the next fresh review should listen to the Hook and read src/sound_hook.js. The three parts played are not C2b's. Judged by this reviewer.",
+ "played_note": "Parts, routes and seeds by random.Random(20261245) from twelve green parts; the drill and the ring's scene by the same generator's next draw. Code by random.Random(20261246) from the files no earlier review names and C2b did not change. One browser at a time. The cab was played twice: the first run pressed E to get out where the prompt says F, the reviewer's mistake, so the second run is the one judged.",
+ "played": [
+  {
+   "set": "cab-R-1990b",
+   "part": "B2's cab in the Driving yard",
+   "seed": 1990,
+   "route": "R",
+   "how": "Driven off, turned, braked, saved at step 409 of the drive and reloaded 60 steps on, brought to rest, then out by F and a few steps on foot",
+   "result": {
+    "err": null,
+    "applied": {
+     "route": "R",
+     "mark": 409,
+     "replay": 60,
+     "ticked": 748,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "R",
+       "at": 409,
+       "did": "save",
+       "name": "perturb-R"
+      },
+      {
+       "route": "R",
+       "at": 469,
+       "did": "restore",
+       "name": "perturb-R",
+       "back_to": 409
+      }
+     ]
+    },
+    "faults": [],
+    "errors": [],
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "set": "doors-P-1990",
+   "part": "B1's walking lab: Doors and prompts",
+   "seed": 1990,
+   "route": "P",
+   "how": "The frozen driver by pad: into the drill, the pick to the stair hall, the pick to the locked stair, complete",
+   "result": {
+    "err": null,
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Tab",
+       "action": "tap",
+       "pad": "PadLB"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "Tab",
+       "action": "tap",
+       "pad": "PadLB"
+      },
+      {
+       "route": "P",
+       "key": "ArrowDown",
+       "action": "tap",
+       "pad": "PadDown"
+      },
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      }
+     ]
+    },
+    "faults": [],
+    "errors": [],
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "set": "armed-S-20261207",
+   "part": "B4's Fight ring: With a wheel brace",
+   "seed": 20261207,
+   "route": "S",
+   "how": "Saved and restored at step 98, a jab, the guard held, jabs and heavies; the man with the brace beat Frank",
+   "result": {
+    "err": null,
+    "applied": {
+     "route": "S",
+     "mark": 98,
+     "ticked": 1398,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "S",
+       "at": 98,
+       "did": "save",
+       "name": "perturb-S"
+      },
+      {
+       "route": "S",
+       "at": 98,
+       "did": "restore",
+       "name": "perturb-S"
+      }
+     ]
+    },
+    "faults": [],
+    "errors": [],
+    "ok": true,
+    "problems": []
+   }
+  }
+ ],
+ "keyframes_dir": "build/artifacts/keyframes (outside git)",
+ "keyframes": [
+  {
+   "set": "cab-R-1990b",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the title's street still drawn after control came: C5b's finding 1 (review 9), seen again and not counted twice"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn; the state has Frank in the seat"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the yard line and Get out whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the title's street still drawn after control came: C5b's finding 1 (review 9), seen again and not counted twice"
+    }
+   }
+  },
+  {
+   "set": "cab-R-1990b",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab from behind on the quay, the far bank beyond"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank in the seat; wheels on the tarmac"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "one line, whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "pulling away in a straight line"
+    }
+   }
+  },
+  {
+   "set": "cab-R-1990b",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the cab turning, the quay round it"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "wheels down; the hard-edged shadow is B2 finding 3, not counted twice"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the cab leans and points right"
+    }
+   }
+  },
+  {
+   "set": "cab-R-1990b",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "wheels down; the shadow as before"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the brake lamps are lit while he brakes"
+    }
+   }
+  },
+  {
+   "set": "cab-R-1990b",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank in the seat"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt and its key whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "nearly at rest after the reload, Get out offered"
+    }
+   }
+  },
+  {
+   "set": "cab-R-1990b",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank beyond the cab, seen over its roof"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "he stands at the driver's side, his legs behind the cab"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "out of the cab, Get in offered"
+    }
+   }
+  },
+  {
+   "set": "cab-R-1990b",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Frank walking off over the quay"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "on the ground, clear of the cab"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "he has walked on from the cab"
+    }
+   }
+  },
+  {
+   "set": "doors-P-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over the terrace"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the plate, five buttons and the lines whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title before play"
+    }
+   }
+  },
+  {
+   "set": "doors-P-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office, Frank and the woman at the counter; the wide prompt hides much of her"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both stand on the floor so far as seen"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "all words whole, the pad's own signs"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "finding 1: a black night sky in the window at 12:00"
+    }
+   }
+  },
+  {
+   "set": "doors-P-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "as before"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "as before"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the pick list whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "finding 1: a black night sky in the window at 12:00"
+    }
+   }
+  },
+  {
+   "set": "doors-P-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "finding 2: the lampshade fills the middle of the picture; the stair is behind it and Frank is the top of a head"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the stair foot, his feet out of the picture"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "in the stair hall"
+    }
+   }
+  },
+  {
+   "set": "doors-P-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "finding 2, as before"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "as before"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the pick is open"
+    }
+   }
+  },
+  {
+   "set": "doors-P-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "finding 2, as before"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "as before"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the stair says Locked and the drill says complete"
+    }
+   }
+  },
+  {
+   "set": "armed-S-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "the title's street still drawn after control came: C5b's finding 1 (review 9), seen again and not counted twice"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "nobody drawn"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the title's street still drawn after control came: C5b's finding 1 (review 9), seen again and not counted twice"
+    }
+   }
+  },
+  {
+   "set": "armed-S-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "two men on the quay"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both stand on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the man stands with the brace low as Frank squares up"
+    }
+   }
+  },
+  {
+   "set": "armed-S-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank's guard is up; the man holds the brace up"
+    }
+   }
+  },
+  {
+   "set": "armed-S-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the brace drawn back against the guard"
+    }
+   }
+  },
+  {
+   "set": "armed-S-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "Frank recovering from a jab"
+    }
+   }
+  },
+  {
+   "set": "armed-S-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompts whole, over their legs"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the fight is over: the man beat Frank down and Frank has got up. Played again and pictured through the fall: he goes down, lies about 5 s and rises"
+    }
+   }
+  },
+  {
+   "set": "armed-S-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "both on the ground"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "whole"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "at peace, talk offered"
+    }
+   }
+  }
+ ],
+ "code": [
+  {
+   "file": "src/cabcam.js",
+   "step": "B2 (B2f and B3f added to it)",
+   "call": "real",
+   "why": "hands the study's chase camera the yard's ground and walls, the game's own look and its numbers from data/tune.json, with a glide on getting in; played in the cab here"
+  },
+  {
+   "file": "src/game/rise.js",
+   "step": "A2 (brought in at A1)",
+   "call": "thin",
+   "why": "greetings, names, fronts and the weekly share run, but rungs 3 and 4 cannot be reached and door() is never asked (finding 3)"
+  },
+  {
+   "file": "src/game/kinds/foot.js",
+   "step": "A1",
+   "call": "real",
+   "why": "eight kinds of act with their words and weights from tune/foot.js, all of them done by src/game/foot.js or its neighbours; the words still call him Tom (A1's finding 3, not counted again)"
+  },
+  {
+   "file": "src/game/jobsx.js",
+   "step": "A1",
+   "call": "real",
+   "why": "offers on a state by a person, windows on the town clock, late and failed jobs, minding, tailing and messages, all stepped and saved; its rule piece was called real by review 20"
+  },
+  {
+   "file": "src/game/kinds/way.js",
+   "step": "A1",
+   "call": "real",
+   "why": "an empty slot that says so: no kinds of its own, merged with the rest in kinds_all.js; ten of the twenty-one such files are empty, a note and not a finding"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "A4a",
+   "kind": "rubric",
+   "what": "From inside a room the daytime sky is black. Walking lab, Doors and prompts, seed 1990, route P: at 12:00 on the lab's clock Mickey's front window shows a black sky with a pale disc in it over a pale sea and a daylit street, so noon reads as night. The cause: src/render/effects.js hides the sky whenever Frank is indoors (sky.visible = !ins, there since A1, when rooms had no view), and the office window has looked out on the map's street since A4a. Shown by a scratch copy, never committed, with that one line changed: the same picture has a grey daylight sky. It holds for every room with a view out, S01's office with it. Rubric fail: action matching state (doors-P-1990 frames 2 and 3).",
+   "picture": "build/diag/review-22-f1.jpg (the game above, the scratch copy below)"
+  },
+  {
+   "n": 2,
+   "step": "B3f",
+   "kind": "rubric",
+   "what": "In Mickey's stair hall the hanging lamp stands between the camera and everything else. Seed 1990, route P, the Doors drill's second half: the shade fills the middle third of the picture, the stair he is told to choose is behind it, and Frank is the top of a head at the bottom edge; the shade also hangs clear of its flex. The lamp's place in data/rooms.json is outside the hall (6.5 m along a hall 1.6 m deep), and B3f's src/render/maptown.js hangs such a lamp over the middle of the room, which is where the camera stands in a room this small. Rubric fail: scene readable (doors-P-1990 frames 4 to 6).",
+   "picture": "build/diag/review-22-f2.jpg"
+  },
+  {
+   "n": 3,
+   "step": "A2",
+   "kind": "thin",
+   "what": "The top two rungs of Frank's rise can never be reached, and the doors that open by rung are never asked. src/game/pieces/rise.js rung() wants at least one round for rung 3 and two for rung 4 (rise.rung3.rounds, rise.rung4.rounds), and nothing in the game ever adds to the rise system's rounds list: it starts empty and is only read. Run on its own with every other holding full, the rule gives rung 2 at no rounds, 3 at one and 4 at two. So the names, openings and greetings of rungs 3 and 4 never come. In the same file door() and its table of keys (the dock gate, the Harbour counter, the solicitor and three more) are reached only through the hook table, which no game code calls. The same fault as A2's findings 1 to 3: the dead-rules count cannot see an input nobody supplies. Name the step that will feed them, or cut them."
+  }
+ ],
+ "carried": "seen again, not counted twice: C5b's finding 1 (the title's street drawn after control comes), B2's finding 3 (the cab's hard shadow), A1's finding 3 (Tom in the act words), B4f's Finish 4 (trousers through the coat)."
+}

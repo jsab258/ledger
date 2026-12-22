@@ -172,6 +172,14 @@
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "Eight rows of src/game/tune/life.js are read by nothing: happeningLastsAtMostRealSeconds, somethingNewAtLeastEveryRealMinutes, idleProbeWithinRealSeconds, waitShareAtMost, talkShareAtMost, drivingShareAtMost, bodyFoundAtHour and hourBudgetShares. A search of src, harness, test, data and content finds each name only in that file; four of them were read by the prototype's life piece, whose rules are gone from the game's. So no happening is ended at 120 s by its row and no hour is checked against its budget. The same fault as A2's finding 1 in tune/econ.js. Cut the rows, or name the step that will read them.",
      "review": "build/REVIEWS/review-21.json"
+    },
+    {
+     "n": 5,
+     "from": "review 22",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The top two rungs of Frank's rise can never be reached, and the doors that open by rung are never asked. src/game/pieces/rise.js rung() wants at least one round for rung 3 and two for rung 4 (rise.rung3.rounds, rise.rung4.rounds), and nothing in the game ever adds to the rise system's rounds list: it starts empty and is only read. Run on its own with every other holding full, the rule gives rung 2 at no rounds, 3 at one and 4 at two. So the names, openings and greetings of rungs 3 and 4 never come. In the same file door() and its table of keys (the dock gate, the Harbour counter, the solicitor and three more) are reached only through the hook table, which no game code calls. The same fault as A2's findings 1 to 3: the dead-rules count cannot see an input nobody supplies. Name the step that will feed them, or cut them.",
+     "review": "build/REVIEWS/review-22.json"
     }
    ]
   },
@@ -313,6 +321,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The anglepoise lamp on the dispatcher's desk in Mickey's office is drawn as a plain green box (src/render/maptown.js furnish(), lamp: 0.15 by 0.15 by 0.45 m in #3f4a44), read by the judge as an untextured placeholder prism in the office's foreground; the same frame on stage-1-build's head. Rubric fail: scene readable. Finding 1 (the radio sets read as dice) is the same frame's other shape."
+    },
+    {
+     "n": 3,
+     "from": "review 22",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "From inside a room the daytime sky is black. Walking lab, Doors and prompts, seed 1990, route P: at 12:00 on the lab's clock Mickey's front window shows a black sky with a pale disc in it over a pale sea and a daylit street, so noon reads as night. The cause: src/render/effects.js hides the sky whenever Frank is indoors (sky.visible = !ins, there since A1, when rooms had no view), and the office window has looked out on the map's street since A4a. Shown by a scratch copy, never committed, with that one line changed: the same picture has a grey daylight sky. It holds for every room with a view out, S01's office with it. Rubric fail: action matching state (doors-P-1990 frames 2 and 3).",
+     "review": "build/REVIEWS/review-22.json"
     }
    ]
   },
@@ -1137,7 +1153,17 @@
     "by": "hb-20261219-0615-verify (with hb-20261219-0310-verify, hb-20261219-0404-verify and hb-20261219-0507-verify)",
     "build": "5e6597ead00f",
     "checks": "1 guards clean (two guarded changes, both verifier rulings: src/door.js as B-226 left it on stage-1-build, test/drivers/S01/walk.mjs unfrozen by B-231 and steering by cues alone); 2 the frozen tester whole on drive, walk and b3 and own plays, O1 to O19, twice on both seeds with the same verdicts (the drive lab's own list re-run alone on seed 20261207 after a memory kill in a shared run); 3 route P (seed 1990) and R (seed 20261207, reload twin at mark 415) on B2-O2 pass; 4 A4 O2 and O4, B1 O2, O3 and O6, B2 O2 and O4 (O4 amended for his car pick, afd5e9c4d), B3 O1 to O7, both seeds, pass; 5 determinism lint 0 in 122 files, numbers lint 0, dead rules 0, data validator 0 failures in 292 files, cover check 0 failures, faults 0 in every run; 6 B-225 to B-238 accepted or ruled (audit lines); 7 rows 1.2.1 1.2.2 1.2.3 6.11.1 6.11.2 6.11.3 homed, hand-off valid, no save bump; 8 no EARLIER-WORK entry serves B3f, no floor. Pictures: none judged. Not read (B3b's): prompt-wrong-buttons and words-overlap. Owed to the advisor: the driving sheet's M10 row, BLUEPRINT-01's and -05's camera lines and heading 2's camera ruling of 86 to his picks; data/tune.json 205 bytes under its cap; O11 on stage-1-build's head (a calibration note only)."
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 22",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "In Mickey's stair hall the hanging lamp stands between the camera and everything else. Seed 1990, route P, the Doors drill's second half: the shade fills the middle third of the picture, the stair he is told to choose is behind it, and Frank is the top of a head at the bottom edge; the shade also hangs clear of its flex. The lamp's place in data/rooms.json is outside the hall (6.5 m along a hall 1.6 m deep), and B3f's src/render/maptown.js hangs such a lamp over the middle of the room, which is where the camera stands in a room this small. Rubric fail: scene readable (doors-P-1990 frames 4 to 6).",
+     "review": "build/REVIEWS/review-22.json"
+    }
+   ]
   },
   {
    "id": "B3b",
@@ -7296,6 +7322,31 @@
    "session_ms": "not reported",
    "note": "Finished C2b's check from in_hand (the step's branch had not moved; stage-1-build had moved in build/, the lane tools and data/tune.json's layout only, read as the same content, and the merge builds the same a2ad821a60a9): A1 O2 and A6 O2 pass on both seeds. The numbers, determinism, dead-rules, data, cover, order and hand-off checks run again on the merged tree, clean. C2b green. Pictures: none judged in this session. No replay was there to take. Model: Claude Opus 5.6.",
    "tracker": "updated: document u-202612222311 (65 steps, 17 done)"
+  },
+  {
+   "run": "hb-20261222-2312-review",
+   "role": "review",
+   "step": "review-22",
+   "start": "2026-12-22T23:12+01:00",
+   "end": "2026-12-22T23:26+01:00",
+   "minutes": 15,
+   "status": "done",
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 83,
+     "cache_read": 7638490,
+     "cache_write": 284660,
+     "output": 47098
+    },
+    "total": 7970331,
+    "messages": 46,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/273f924b-9205-5561-83b6-be14e15bb021.jsonl"
+   },
+   "session_ms": "not reported",
+   "note": "Review 22. Three findings: A4a, B3f, A2. Not fresh: the second role of its session; C2b left to the next fresh review. The token figures cover both roles of this session. Pictures judged by this reviewer. Model: Claude Opus 5.6."
   }
  ],
  "reviews": [
@@ -7798,6 +7849,30 @@
    ],
    "note": "Fresh: the first role of its session; no hand-off, progress or decision file was read. Judged by this reviewer. seen again, not counted twice: A4's finding 2 (the blue board), review 14's (the pale water), B3b's finding 1 (the key cap), A5's finding 4 (Frank's line dark blue on grey), review 4's (Sheila out of the picture in the talk), A1's finding 3 (Tom in the Ledger's lines), and B4f's Finish 4 and 6 (trousers through the coat, no fight controls on screen).",
    "record": "build/REVIEWS/review-21.json"
+  },
+  {
+   "n": 22,
+   "at": "2026-12-22T23:26+01:00",
+   "by": "hb-20261222-2312-review",
+   "at_builder_minutes": 5291.8,
+   "played": "B2's cab with a reload (R, 1990), B1's Doors and prompts by pad (P, 1990), B4's ring with a wheel brace, saved and restored (S, 20261207); 20 keyframes judged",
+   "code": "src/game/rise.js thin; src/cabcam.js, src/game/kinds/foot.js, src/game/jobsx.js, src/game/kinds/way.js real",
+   "findings": [
+    {
+     "step": "A4a",
+     "what": "From inside a room the daytime sky is black. Walking lab, Doors and prompts, seed 1990, route P: at 12:00 on the lab's clock Mickey's front window shows a black sky with a pale disc in it over a pale sea and a daylit street, so noon reads as night. The cause: src/render/effects.js hides the sky whenever Frank is indoors (sky.visible = !ins, there since A1, when rooms had no view), and the office window has looked out on the map's street since A4a. Shown by a scratch copy, never committed, with that one line changed: the same picture has a grey daylight sky. It holds for every room with a view out, S01's office with it. Rubric fail: action matching state (doors-P-1990 frames 2 and 3)."
+    },
+    {
+     "step": "B3f",
+     "what": "In Mickey's stair hall the hanging lamp stands between the camera and everything else. Seed 1990, route P, the Doors drill's second half: the shade fills the middle third of the picture, the stair he is told to choose is behind it, and Frank is the top of a head at the bottom edge; the shade also hangs clear of its flex. The lamp's place in data/rooms.json is outside the hall (6.5 m along a hall 1.6 m deep), and B3f's src/render/maptown.js hangs such a lamp over the middle of the room, which is where the camera stands in a room this small. Rubric fail: scene readable (doors-P-1990 frames 4 to 6)."
+    },
+    {
+     "step": "A2",
+     "what": "The top two rungs of Frank's rise can never be reached, and the doors that open by rung are never asked. src/game/pieces/rise.js rung() wants at least one round for rung 3 and two for rung 4 (rise.rung3.rounds, rise.rung4.rounds), and nothing in the game ever adds to the rise system's rounds list: it starts empty and is only read. Run on its own with every other holding full, the rule gives rung 2 at no rounds, 3 at one and 4 at two. So the names, openings and greetings of rungs 3 and 4 never come. In the same file door() and its table of keys (the dock gate, the Harbour counter, the solicitor and three more) are reached only through the hook table, which no game code calls. The same fault as A2's findings 1 to 3: the dead-rules count cannot see an input nobody supplies. Name the step that will feed them, or cut them."
+    }
+   ],
+   "note": "Not fresh: the second role of a session whose first role finished C2b's check and read its decision lines. So C2b was in neither draw, and the next fresh review should listen to the Hook and read src/sound_hook.js. The three parts played are not C2b's. Judged by this reviewer. seen again, not counted twice: C5b's finding 1 (the title's street drawn after control comes), B2's finding 3 (the cab's hard shadow), A1's finding 3 (Tom in the act words), B4f's Finish 4 (trousers through the coat).",
+   "record": "build/REVIEWS/review-22.json"
   }
  ],
  "failure_events": [
@@ -7900,6 +7975,10 @@
   {
    "at": "2026-12-22T15:06+01:00",
    "what": "review 21: five findings: B4 three (the choke from behind shows no hold; the man choked out lies through Frank's legs; the blow that opens a fight is never thrown on screen), A6 (the first save's line never leaves the screen if a save is loaded while it is up), A2 (eight numbers of the life table read by nothing). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
+  },
+  {
+   "at": "2026-12-22T23:26+01:00",
+   "what": "review 22: three findings: A4a (the daytime sky is black from inside a room), B3f (the stair hall's lamp hides the stair and Frank), A2 (rungs 3 and 4 of the rise can never be reached, its doors never asked). Each step's shares out of the green count until a verifier writes its oracle and it is mended."
   }
  ],
  "progress": [
