@@ -98,3 +98,23 @@ export function judgeMixes(heard, est) {
 }
 // The Hook heard is the named one: over the same reads, what sounds with no name is under what sounds by name (README, "Every source named").
 export const judgeNamed = ({ named, unnamed }) => ({ pass: named > -60 && unnamed < named, named, unnamed });
+// O7's two, amended in on 22 Dec 2026 at attempt 2's check. A line said has no word doubled ("the the fifteenth").
+export const doubled = (text) => (/\b([a-z]+)\s+\1\b/i.exec(String(text)) || [null])[0];
+// Date lines as people said them in talk: reads [{ t (game minute), who, said: [text], dates: [that day's date lines] }].
+// On every day talked, somebody says one (2.1.6); a person at most one a day (2.1.6); the same line never twice in one real
+// hour, by whoever (3.6.3): HOUR_MIN game minutes, an hour of play at 120 s a game hour.
+export const HOUR_MIN = 1800;
+export function judgeDateTalk(reads) {
+  const miss = [], days = new Map(), hits = [];
+  for (const r of reads) {
+    const d = Math.floor(r.t / 1440); if (!days.has(d)) days.set(d, 0);
+    if (!r.said.length) miss.push(`day ${d}: ${r.who} answered nothing`);
+    for (const x of r.said.filter((l) => r.dates.includes(l))) { days.set(d, days.get(d) + 1); hits.push({ t: r.t, d, who: r.who, x }); }
+  }
+  for (const [d, n] of days) if (!n) miss.push(`day ${d}: nobody said the date, the weekday or the run-up`);
+  hits.forEach((b, i) => hits.slice(0, i).forEach((a) => {
+    if (a.x === b.x && b.t - a.t < HOUR_MIN) miss.push(`"${b.x}" said by ${a.who} and again by ${b.who} ${((b.t - a.t) / 30).toFixed(1)} real minutes later`);
+    else if (a.who === b.who && a.d === b.d) miss.push(`${b.who} gave two date lines on day ${b.d}`);
+  }));
+  return { pass: reads.length > 0 && !miss.length, miss, said: hits.map((h) => `day ${h.d} ${h.who}: ${h.x}`) };
+}

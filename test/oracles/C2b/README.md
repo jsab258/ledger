@@ -20,7 +20,7 @@ the stepped clock, one browser at a time for a deciding run. `node test/oracles/
 | O4 | through Mickey's door and back: the wet level takes at least 0.5 s, reaches the office's 0.14, and never moves a third of its change inside 0.05 s |
 | O5 | on the landing in rain and in the office: the bed at least 6 dB under the line in every read, and back within 3 dB after it |
 | O6 | every cue in cues.json has a row with a recipe, its file in the build, or `"owed": true` |
-| O7 | each day to Christmas Day: the date, weekday, and weeks (12 November to 11 December) or days (from 12 December); no line in data/lines typed with a date |
+| O7 | each day to Christmas Day: the date, weekday, and weeks (12 November to 11 December) or days (from 12 December); no line in data/lines typed with a date; no word doubled in a date line; people say them in talk, never the same date line twice in one real hour |
 | O8 | each of the four words at the edge with the assist on, nothing with it off |
 
 ## What the builder owes these oracles
@@ -88,7 +88,8 @@ Blind, and now read (first values, the harness's; the judges in judges.mjs, prov
 - The Hook heard is the named one: at the quay, in rain and dry, what sounds unnamed is under what sounds by name.
 
 Rows keep their own lengths: a recipe stretched to suit the reader is a fault. O7 still reads only dateLine; that people
-say these lines in talk (2.1.6, "people mention the date") is read at check 6 until an oracle plays it.
+say these lines in talk (2.1.6, "people mention the date") is read at check 6 until an oracle plays it (played since attempt
+2's check, below).
 
 Calibration of the amended O1 (both seeds). Attempt 1's build 29f21cb3bebb fails it with the same 9 misses each time: mixes
 1 dB or less apart where the data sets 3 to 6, unnamed -17.6 dB over named -33.4 in rain, the clock sounding 100% of the
@@ -96,3 +97,20 @@ time, crane 58 and fish boxes 180 strikes in 10 s, the tea stall at 11:00. A scr
 mended (never committed), and every old unnamed loop, gull and horn silenced or named, passes it. Its clock sounds 0.2 to 0.3% of the time: one block of 6 ms in a second is enough.
 Clock jumps made by these oracles sometimes answer one tick with "Cannot read properties of undefined (reading 'id')"; the
 build before C2b does the same, so it is no fault of this step.
+
+## Amended again 22 December 2026 by hb-20261222-1944-verify (attempt 2's check; audit line in build/DECISIONS.md)
+
+O7 was blind in two places, and attempt 2 passed it with both faults on the screen.
+- It checked that a line was its template with the tokens filled, never that the line reads: "It is the the fifteenth
+  today." passed. A doubled word in any day's line now fails.
+- It never heard anybody talk. It now greets six people on the first afternoon (one of them twice) and six in week five,
+  in the written talk, and reads what they answer. Somebody says a date line on each day talked (2.1.6, "people mention
+  the date"); a person gives at most one a day (2.1.6); the same date line is never heard twice in one real hour, by
+  whoever (3.6.3, "No shared street line is heard twice in one real hour anywhere"; an hour of play is 1,800 game
+  minutes); everybody greeted answers. Talk is opened by the test hook, as the other oracles put Frank at a place.
+Not read here: the share of Christmas lines (one in four, one in two) and "a shared line once a week per street"; both
+stay with check 6.
+
+Calibration, both seeds. Attempt 2's build 1cdf2853951b fails: all 72 days doubled, and the same line said by two or
+three of the six. A scratch copy with those two mended (three lines, never committed; build 32487d519be4) passes. On the
+build before the step the six people's lines are all different. selftest.mjs 54 of 54.
