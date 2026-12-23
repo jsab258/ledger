@@ -122,9 +122,9 @@
  },
  "hands": {
   "stoneSeconds": 2, "stoneTakesLightOneIn": 0.4,
-  "coatSeconds": 14,
+  "coatSeconds": 8,
   "reachStraightSeconds": 3,
-  "pickOutSeconds": 10,
+  "pickOutSeconds": 7,
   "putBackSeconds": 4,
   "shoveDownSeconds": 4,
   "hitDownSeconds": 8,

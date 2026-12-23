@@ -13,7 +13,8 @@ import { roll } from './base.js';
 // Whom she suspects, from what she holds, and nothing else. The guess is a record of its own, with its reasons.
 export function ritaThinks(X) {
   const S = X.S, ev = S.events.find((e) => e.id === S.things.deed);
-  if (!ev || !best(S, 'rita', 'window')) return null;
+  const seen = (h) => h.how !== 'guess';
+  if (!ev || !best(S, 'rita', 'window', seen)) return null;
   const sure = best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess') || best(S, 'rita', 'owned');
   if (sure) return null;
   const F = [], Dn = [], why = [];
@@ -21,7 +22,7 @@ export function ritaThinks(X) {
     list.push(reason);
     if (h && !why.includes(h.id)) why.push(h.id);
   };
-  why.push(best(S, 'rita', 'window').id);
+  why.push(best(S, 'rita', 'window', seen).id);
   const out = best(S, 'rita', 'ritaout'), fare = best(S, 'rita', 'fare');
   if (fare) use(F, 'knewSheWasOut', fare);
   use(Dn, 'knewSheWasOut', out);

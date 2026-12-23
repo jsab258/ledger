@@ -17,7 +17,7 @@ export function evening(kind, seed, D, opts) {
     return list[Math.floor(roll(seed, kind + mem.rolls, D.numbers) * list.length)];
   };
   let stuck = null;
-  while (!S.over && n < 900) {
+  while (!S.over && n < (kind === 'prober' ? 2500 : 900)) {
     n += 1;
     const c = [...out].reverse().find((o) => o.do === 'choices') || { talk: [], hands: [] };
     const frank = Object.fromEntries(D.words.frank.map((f) => [f.id, f]));
