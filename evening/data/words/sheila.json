@@ -22,14 +22,14 @@
   {"id":"sheila.morning.open.4","b":"morning.open","if":"from:peart:window k:frank","t":"Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.","c":"k:window k:frank"},
   {"id":"sheila.morning.open.5","b":"morning.open","if":"from:peart:window !k:frank","t":"Mr Peart says somebody's had Rita Welburn's window in. He says it was {calledwhat}. He went pink when he said it.","c":"k:window"},
   {"id":"sheila.morning.open.6","b":"morning.open","if":"from:peart:owned","t":"Mr Peart tells me you've owned up to a window. He's told four people. I was fifth in the queue.","c":"k:owned"},
-  {"id":"sheila.morning.open.7","b":"morning.open","if":"from:peart:blow","t":"Mr Peart had to serve me one-handed. He told me why.","c":"k:blow"},
+  {"id":"sheila.morning.open.7","b":"morning.open","if":"from:peart:blow k:blow>peart","t":"Mr Peart had to serve me one-handed. He told me why.","c":"k:blow"},
   {"id":"sheila.morning.open.8","b":"morning.open","if":"cut boards","d":"looks at his hand before she looks at him","t":"What have you done to that? And Rita Welburn with boards up. It's been a poor night for glass.","c":"k:cut k:window"},
   {"id":"sheila.morning.open.9","b":"morning.open","if":"boards","t":"Rita Welburn's got boards up. I had to walk in the road to get round her.","c":"k:window"},
   {"id":"sheila.morning.open.10","b":"morning.open","if":"carbad","t":"That's sixty pounds, that wheel. I could see it from the bus.","c":"k:crash"},
   {"id":"sheila.morning.open.11","b":"morning.open","if":"carcrash","t":"Twenty-five, for a wing. That's if he knocks it out on his dinner hour and I find him the paint.","c":"k:crash"},
   {"id":"sheila.morning.open.12","b":"morning.open","if":"farepaid","t":"Morning. Welburn, three pounds. I've ticked you. That's one tick."},
   {"id":"sheila.morning.open.13","b":"morning.open","if":"!farepaid","t":"Morning. There's nothing of yours in the day book, so I've nothing to tick."},
-  {"id":"sheila.morning.truth.1","b":"morning.truth","if":"sheilafoundwatch","d":"goes on looking at the watch","t":"You put a brick through a woman's window and then put it in my tin. With my float.","c":"k:owned"},
+  {"id":"sheila.morning.truth.1","b":"morning.truth","if":"sheilafoundwatch","d":"goes on looking at the watch","t":"You put a woman's window in for it, and then you put it in my tin. With my float.","c":"k:owned"},
   {"id":"sheila.morning.truth.2","b":"morning.truth","t":"I see. ... I'll want to know if it's to go in the book, and I'll want to know by quarter past five.","c":"k:owned"},
   {"id":"sheila.morning.deny.1","b":"morning.deny","if":"sheilafoundwatch","t":"Then it walked. It's a good watch, I'd not put it past it."},
   {"id":"sheila.morning.deny.2","b":"morning.deny","if":"cut","t":"On the bucket. Right. I'll get you a plaster, then, for the bucket."},
@@ -145,6 +145,8 @@
   {"id":"sheila.post.twenty.1","b":"post.twenty","t":"Danny Cammack sat on that counter twenty-five minutes for you. That's his twenty. I've not touched it, and I've wiped where he was."},
   {"id":"sheila.count.knows.owned.2","b":"count.knows.owned","if":"k:owned:heard","t":"And I know, because you said it to somebody else and I was sat here.","c":"k:owned"},
   {"id":"sheila.bye.2","b":"bye","t":"All right, love.","r":1,"p":-3},
-  {"id":"sheila.madeup.1","b":"madeup","t":"You did, though. ... Pass me them receipts. I'll not have it talked about in here."}
+  {"id":"sheila.madeup.1","b":"madeup","t":"You did, though. ... Pass me them receipts. I'll not have it talked about in here."},
+  {"id":"sheila.morning.open.14","b":"morning.open","if":"from:peart:blow k:blow>ada","c":"k:blow","p":1,"t":"Mr Peart's had Ada Vane on a chair in his back room half the night. He counted my pension out and he never read me one headline. ... I'll get on."},
+  {"id":"sheila.count.knows.blow.3","b":"count.knows.blow","if":"k:blow !k:blow>ada !k:blow>peart","c":"k:blow","p":-1,"t":"And I'm told you've had your hands on {blowon}. I've not got a column for that."}
  ]
 }

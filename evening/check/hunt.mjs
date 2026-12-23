@@ -43,9 +43,8 @@ if (args.includes('--merge')) {
   const want = Object.keys(L).filter((id) => !book.lines[id] && !found[id]).filter((_, i) => i % part[1] === part[0]), none = [];
   for (const id of want) {
     for (let s = 1; s <= tries && !found[id]; s++) { const r = ['hunter', s, id]; take(play(r), r); }
-    if (!found[id]) none.push(id);
+    if (!found[id]) { none.push(id); console.log('  not yet: ' + id); }
+    writeFileSync(new URL('../../../lines.' + part[0] + '.json', import.meta.url), JSON.stringify(found));
   }
-  writeFileSync(new URL('../../../lines.' + part[0] + '.json', import.meta.url), JSON.stringify(found));
-  console.log(none.join('\n'));
   console.log(`${Object.keys(found).length} found, ${none.length} of ${want.length} hunted never came`);
 }

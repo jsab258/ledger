@@ -157,6 +157,7 @@ export function denies(X, who) {
   moment(X, 'denied it to ' + who);
 }
 export function ownsUp(X, who) {
+  if (!X.S.did.broke) return ownsBlow(X, who);
   const S = X.S, deed = S.events.find((e) => e.id === S.things.deed), slots = { how: S.things.how || 'stone', took: (deed && deed.took) || 'nothing', when: S.things.brokeAt };
   const ev = happened(S, 'owned', { on: null, at: S.frank.at });
   hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party, slots }, X.N);
@@ -167,6 +168,17 @@ export function ownsUp(X, who) {
   noteDown(S, 'day', 'owned:' + who, { line: 'owned', fill: { who } });
   if (who === 'rita') keepsHisWord(X);
   moment(X, 'owned up to ' + who);
+  return ev;
+}
+// With no window broken there is only the blow to own.
+export function ownsBlow(X, who) {
+  const S = X.S, blow = S.events.filter((e) => e.kind === 'blow' && e.by === 'frank').pop();
+  if (!blow) return null;
+  const ev = happened(S, 'ownedblow', { on: blow.on, at: S.frank.at });
+  hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party }, X.N);
+  person(X, who).did.ownedblow = true;
+  noteDown(S, 'day', 'ownedblow:' + who, { line: 'ownedblow', fill: { who, on: blow.on } });
+  moment(X, 'owned to ' + who + ' that he hit somebody');
   return ev;
 }
 // He promised a witness he would tell Rita himself. Telling her, in any words that own it, keeps the promise.

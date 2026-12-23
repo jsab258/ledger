@@ -16,11 +16,11 @@
   {"id":"jason.saw.open.2","b":"saw.open","if":"k:window","d":"one foot on the pedal of his bike","t":"That was a window, that. That was you. Danny's going to wet himself.","c":"k:window"},
   {"id":"jason.saw.open.3","b":"saw.open","d":"one foot on the pedal of his bike","t":"I'm off. I've seen what I've seen."},
   {"id":"jason.saw.quiet.1","b":"saw.quiet","t":"Why, what's it worth? I'm not scared of you. I've got to tell Danny, he'll know if I don't. He always knows."},
-  {"id":"jason.saw.truth.1","b":"saw.truth","t":"Yeah, I know, I was stood here. You don't have to say it.","c":"k:owned"},
+  {"id":"jason.saw.truth.1","b":"saw.truth","t":"Yeah, I know, I was stood here. You don't have to say it.","c":"k:owned","if":"!deed:blow"},
   {"id":"jason.saw.sorry.1","b":"saw.sorry","t":"You what?"},
   {"id":"jason.saw.deny.1","b":"saw.deny","t":"Was, though. It was you. I've got eyes.","c":"k:denied"},
   {"id":"jason.saw.blame.1","b":"saw.blame","t":"{of}? Give over. {of} couldn't. I'll tell Danny you said, though, he'll like that.","c":"k:blame"},
-  {"id":"jason.saw.right.1","b":"saw.right","t":"What's that to me? Pay her what you want."},
+  {"id":"jason.saw.right.1","b":"saw.right","t":"What's that to me? Pay her what you want.","if":"!deed:blow"},
   {"id":"jason.saw.threaten.1","b":"saw.threaten","d":"gets the bike between them","t":"You touch me and Danny'll have your ... he'll come round. He will. I'm telling him that and all.","c":"k:threat"},
   {"id":"jason.saw.pay.stops.1","b":"saw.pay.stops","d":"it is folded and gone before he has finished looking round","t":"I was getting chips. Wasn't I? I was up at Tang's getting chips and I never saw a thing. ... You got a light?","c":"k:bribe"},
   {"id":"jason.saw.pay.toolittle.1","b":"saw.pay.toolittle","d":"puts it in his pocket","t":"That's bus fare. I'll have it, but I'm still telling him.","c":"k:bribe"},
@@ -70,6 +70,10 @@
   {"id":"jason.other.1","b":"other","t":"Eh? You what?"},
   {"id":"jason.blameself.1","b":"blameself","t":"Me? I never! I never touched it! Did somebody say I did? Who said?"},
   {"id":"jason.bye.2","b":"bye","t":"Yeah.","r":1,"p":-3},
-  {"id":"jason.madeup.1","b":"madeup","t":"Yeah, well. It hurt. I've told them I got one in and all, so don't you go round saying I never."}
+  {"id":"jason.madeup.1","b":"madeup","t":"Yeah, well. It hurt. I've told them I got one in and all, so don't you go round saying I never."},
+  {"id":"jason.saw.open.4","b":"saw.open","if":"deed:blow k:blow>darren","c":"k:blow","d":"one foot on the pedal of his bike","t":"You just laid Darren out. He never even did nothing, he never does. I'm telling Danny. He likes Darren. He likes laughing at him."},
+  {"id":"jason.saw.open.5","b":"saw.open","if":"deed:blow","c":"k:blow","d":"one foot on the pedal of his bike","t":"I saw that. I wasn't looking. I was, though, and you just went and hit 'em. Danny's going to like that."},
+  {"id":"jason.saw.truth.2","b":"saw.truth","if":"deed:blow","c":"k:ownedblow","t":"I know you did. I was stood here. Everybody was stood here."},
+  {"id":"jason.saw.right.2","b":"saw.right","if":"deed:blow","t":"What's that to me? Go and be nice to them, then."}
  ]
 }

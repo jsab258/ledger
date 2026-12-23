@@ -68,7 +68,7 @@ export function narrate(before, S, out, D, G, mem) {
       if (o.what === 'glassStone' && S.frank.at !== 'ritas') continue;
       add('see', G.sound[o.what]);
     }
-    if (o.do === 'thing' && !asleep) add('see', G.thing[o.thing + '=' + o.is]);
+    if (o.do === 'thing' && !asleep && !(o.thing === 'watch' && o.is === 'office' && before.talk && before.talk.mode === 'count')) add('see', G.thing[o.thing + '=' + o.is]);
     if (o.do === 'nothing') add('see', G.nothing[o.act] || G.nothing.any);
     if (o.do === 'person' && !asleep) {
       if (o.what === 'talks to') {
@@ -78,7 +78,13 @@ export function narrate(before, S, out, D, G, mem) {
       const dark = o.lit === false ? '|dark' : '';
       // windows come and go all evening: said only to a man who stands where he would be watching them
       if ((o.what === 'takes a place at the window' || o.what === 'leaves the window') && (S.did.broke || !['ritas', 'lane', 'box'].includes(S.frank.at) || daylight(now, D.numbers) === 'day')) continue;
-      if (sees(S, D, o.who) || o.what.startsWith('goes down') || o.what === 'takes him to the station' || o.what === 'goes for her bus' || (o.what === 'rides off up the lane' && ['ritas', 'box', 'lane', 'rank', 'pearts', 'adas'].includes(S.frank.at))) add('see', G.person[o.who + '|' + o.what + dark] || G.person[o.who + '|' + o.what]);
+      if (sees(S, D, o.who) || o.what.startsWith('goes down') || o.what === 'takes him to the station' || o.what === 'goes for her bus' || (o.what === 'rides off up the lane' && ['ritas', 'box', 'lane', 'rank', 'pearts', 'adas'].includes(S.frank.at))) {
+        const hurt = S.people[o.who].did.struck ? '|hurt' : '', key = [o.who + '|' + o.what + hurt, o.who + '|' + o.what + dark, o.who + '|' + o.what].find((k) => G.person[k] !== undefined), t = G.person[key];
+        // the same thing seen again is not told again in the same words
+        M.seen = M.seen || {};
+        M.seen[key] = (M.seen[key] || 0) + 1;
+        add('see', Array.isArray(t) ? t[Math.min(M.seen[key], t.length) - 1] : t);
+      }
     }
     if (o.do === 'frank' && skipping) asleep = false;
   }
@@ -86,7 +92,7 @@ export function narrate(before, S, out, D, G, mem) {
     if (S.min >= D.numbers.clock.wake) {
       if (M.shown !== now) add('head', clockText(S.min, D));
       add('see', G.wake[skipping === 'sleepout' ? 'sleep' : skipping]);
-      if (skipping !== 'sleepout') add('see', S.things.window === 'whole' ? G.morning.whole : S.min < D.numbers.clock.nine ? G.morning.boards : '');
+      if (skipping === 'sleep' || skipping === 'station') add('see', S.things.window === 'whole' ? G.morning.whole : S.min < D.numbers.clock.nine ? G.morning.boards : '');
     }
   } else if (S.frank.at !== before.frank.at && !S.talk && S.frank.at !== 'way') {
     add('see', placeText(S, D, G));

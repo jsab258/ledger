@@ -4,6 +4,7 @@
  "fns": [
   { "fn": "cause", "give": [], "cases": [
    {"name": "a name was given", "in": [{"named": true}], "out": "named"},
+   {"name": "the old lady he knocked down gave his name", "in": [{"victim": true, "named": true}], "out": "victim"},
    {"name": "a man described, and blood on his hand", "in": [{"described": true, "cut": true}], "out": "strong"},
    {"name": "a man described", "in": [{"described": true}], "out": "weak"},
    {"name": "only the glass, but blood on his hand", "in": [{"foundOnly": true, "cut": true}], "out": "strong"},
@@ -19,6 +20,8 @@
    {"name": "owned up: station, a caution, home by one", "in": [{"cause": "none", "act": "truth"}], "out": {"does": "takes", "owned": true}},
    {"name": "money, once", "in": [{"cause": "weak", "act": "pay"}], "out": {"does": "warns"}},
    {"name": "money, twice", "in": [{"cause": "weak", "act": "pay", "warned": true}], "out": {"does": "takes"}},
+   {"name": "he knocked her down and she said so: whatever he answers", "in": [{"cause": "victim", "act": "refuse"}], "out": {"does": "takes"}},
+   {"name": "he knocked her down, and owns it: no caution for that", "in": [{"cause": "victim", "act": "truth"}], "out": {"does": "takes", "hard": false}},
    {"name": "a blow", "in": [{"cause": "none", "act": "hit"}], "out": {"does": "takes", "hard": true}},
    {"name": "he runs, with the watch", "in": [{"cause": "weak", "act": "run", "watchOn": true}], "out": {"does": "takes"}},
    {"name": "he runs, with nothing", "in": [{"cause": "weak", "act": "run", "watchOn": false}], "out": {"does": "notes"}},

@@ -21,7 +21,7 @@
   "clock": { "is": ["min", "day", "hour", "minute", "light", "runs"], "for": "a watch, a wall clock, the sky (day, dusk, dark), and whether time runs." },
   "purse": { "is": ["pence", "on"], "for": "money in his hand or on the counter." },
   "drive": { "is": ["who", "to"], "for": "a fare gets in; the way is Pauline's." },
-  "skip": { "is": ["until", "why"], "for": "hours go by: sleep, sleepout or station." },
+  "skip": { "is": ["until", "why"], "for": "hours go by: sleep, sleepout, station (a night there) or stationday (an afternoon)." },
   "frank": { "is": ["at"], "for": "he is put somewhere: back at Mickey's in the morning." },
   "view": { "is": ["from"], "for": "he looks out of somebody's window." },
   "nothing": { "is": ["act", "on"], "for": "that cannot be done here: a locked door, a dark house." },

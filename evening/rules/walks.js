@@ -1,7 +1,7 @@
 // What a witness does with what she has seen. Ada goes to the telephone in her hall. Peart stands a minute, then walks
 // to the box. Jason rides off to Danny. Rita, when it is her own glass and she is upstairs, comes down. Ron looks the
 // other way. Until a call is made or a statement signed, nothing is on paper, and Frank can still reach them.
-import { happened, hold, best } from './minds.js';
+import { happened, hold, best, heldBy } from './minds.js';
 import { put, later, wed, whereIs, person, metres, moment, inStreet, canSee, at } from './stage.js';
 import { minutesIn } from './clock.js';
 import { RUNGS } from './senses.js';
@@ -134,6 +134,8 @@ export function called(X, who) {
   const h = S.holds[who].find((x) => x.ev === r.ev), named = known(h) && r.name === 'keeps';
   happened(S, 'called', { by: who, on: null, named });
   hold(S, 'haigh', S.events.find((e) => e.id === r.ev), { how: 'told', from: who, fromHold: h.id, by: named ? 'frank' : null, rung: h.rung, sure: h.sure, hop: 1, slots: h.slots }, N);
+  // whatever else of his she has seen tonight goes down the same wire
+  for (const x of heldBy(S, who)) if (x.ev !== r.ev && ['window', 'blow', 'wire'].includes(x.kind) && ['saw', 'party', 'heard'].includes(x.how)) hold(S, 'haigh', S.events.find((e) => e.id === x.ev), { how: 'told', from: who, fromHold: x.id, by: named ? x.by : null, rung: x.rung, sure: x.sure, hop: 1, slots: x.slots }, N);
   const claim = best(S, who, 'blame');
   if (claim && r.name !== 'keeps') hold(S, 'haigh', S.events.find((e) => e.id === claim.ev), { how: 'told', from: who, fromHold: claim.id, by: 'frank', sure: claim.sure, hop: 1, slots: claim.slots }, N);
   put(X, { do: 'person', who, what: 'puts the telephone down' });

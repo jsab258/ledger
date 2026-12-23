@@ -15,6 +15,7 @@
   "debt": { "travels": true, "weight": 0.5, "thins": [], "fills": {} },
   "stoodup": { "travels": true, "weight": 0.4, "thins": [], "fills": {} },
   "tea": { "travels": true, "weight": 0.3, "thins": [], "fills": {} },
+  "ownedblow": { "travels": true, "weight": 0.3, "thins": [], "fills": {} },
   "sorry": { "travels": true, "weight": 0.2, "thins": [], "fills": {} },
   "help": { "travels": true, "weight": 0.25, "thins": [], "fills": {} },
   "twenty": { "travels": true, "weight": 0.5, "thins": [], "fills": {} },

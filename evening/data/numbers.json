@@ -230,6 +230,7 @@
   "startleMinutes": 3,
   "cellUntil": 1935,
   "cellUntilHard": 2060,
+  "cellDay": 2465,
   "ownedUpHome": 90,
   "appointment": "ten o'clock on Friday"
  },

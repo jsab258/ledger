@@ -59,7 +59,7 @@ let steps = 0;
 for (let seed = 1; seed <= 6; seed++) {
   const a = A.begin(D, seed), b = B.begin(D, seed);
   let S = a.state, T = b.state, n = 0;
-  while (!S.over && n < 400) {
+  while (!S.over && n < 900) {
     const c = a.out.concat().reverse().find((o) => o.do === 'choices'), t = (a.last || c).talk;
     const input = t.length ? { choose: t[(n * seed) % t.length].id } : (a.last || c).hands.length && n % 3 === 0 ? { hands: (a.last || c).hands[n % (a.last || c).hands.length].act, on: (a.last || c).hands[n % (a.last || c).hands.length].on, how: (a.last || c).hands[n % (a.last || c).hands.length].how } : n % 5 === 1 ? { frank: { at: ['rank', 'ritas', 'adas', 'mickeys', 'box'][(n + seed) % 5] } } : S.trip && S.trip.going ? { arrived: 'sisters' } : { time: 40 };
     const before = JSON.stringify(S), r = A.step(S, input, D), q = B.step(T, input, D);

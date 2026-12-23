@@ -1,6 +1,6 @@
 // The ones who see and what they do about it: Ada at her window, Peart over his shop, Jason at the box, the constable.
 import { put, say, sayFirst, warm, moment, person, later, at, wed, whereIs, tokens } from './stage.js';
-import { threatens, offers, blames, denies, ownsUp, strikes, watchGoes, kindTo, noise, happenedOnce } from './deeds.js';
+import { threatens, offers, blames, denies, ownsUp, ownsBlow, strikes, watchGoes, kindTo, noise, happenedOnce } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { reached } from './witness.js';
 import { live, settles, turnsHome, setsOff } from './walks.js';
@@ -41,7 +41,7 @@ export function press(X, who, A) {
     handsWatch: A.about === 'watch', waitsFrom: who === 'peart' ? N.word.peartWaitsFrom : N.word.waitsFrom, threatened: !!P.did.threatened
   }, N);
   if (act === 'sorry') P.did.sorry = true;
-  if (act === 'truth' && aboutBlow) P.did.ownedblow = true;
+  if (act === 'truth' && aboutBlow) ownsBlow(X, who);
   if (act === 'threaten') afraid = threatens(X, who);
   if (act === 'pay') {
     if (S.frank.pence < A.pence) {
@@ -163,7 +163,7 @@ export const ADA = {
   },
   ended(X, mode) {
     const S = X.S;
-    if (mode === 'door' && S.resolve.ada && S.resolve.ada.stage === 'waits') {
+    if (mode === 'door' && S.resolve.ada && S.resolve.ada.stage === 'waits' && !person(X, 'ada').down) {
       // she has heard him, and it was not good enough: she waits no longer
       S.due = S.due.filter((d) => !(d.what === 'setsOff' && d.arg === 'ada'));
       setsOff(X, 'ada');
@@ -235,7 +235,7 @@ export const PEART = {
   },
   ended(X, mode) {
     const S = X.S, r = S.resolve.peart;
-    if (mode === 'door' && r && r.stage === 'means') {
+    if (mode === 'door' && r && r.stage === 'means' && !person(X, 'peart').down) {
       S.due = S.due.filter((d) => !(d.what === 'setsOff' && d.arg === 'peart'));
       setsOff(X, 'peart');
     }
@@ -280,7 +280,7 @@ export const JASON = {
       if (A.act === 'threaten') threatens(X, 'jason');
       if (A.act === 'blame') blames(X, 'jason', A.about || 'darren');
       if (A.act === 'deny') denies(X, 'jason');
-      if (A.act === 'truth') ownsUp(X, 'jason');
+      if (A.act === 'truth') S.events.find((e) => e.id === r.ev).kind === 'blow' ? ownsBlow(X, 'jason') : ownsUp(X, 'jason');
       sayFirst(X, 'jason', ['saw.' + A.act, 'saw.quiet', A.act]);
       if (r.asked >= X.N.word.answersInOneTalk) {
         sayFirst(X, 'jason', ['saw.enough']);
@@ -299,7 +299,7 @@ export const JASON = {
 // ---------- the constable ----------
 export function dropsCause(X) {
   const S = X.S, O = S.officer;
-  return cause({ named: O.named, described: O.described, foundOnly: !O.calls.length, cut: S.frank.cut && S.did.took });
+  return cause({ victim: O.calls.some((c) => c.named && S.did['hit:' + c.by]), named: O.named, described: O.described, foundOnly: !O.calls.length, cut: S.frank.cut && S.did.took });
 }
 export const HAIGH = {
   opens(X, mode) {
@@ -340,7 +340,7 @@ export const HAIGH = {
     }
     if (act === 'truth' || act === 'right') ownsUp(X, 'haigh');
     if (act === 'hit' || act === 'shove') strikes(X, 'haigh', act);
-    const does = officer({ cause: O.cause, act, watchOn: S.things.watch === 'frank', cut: S.frank.cut, warned: !!O.warned, asked: !!O.asked });
+    const does = officer({ cause: O.cause, act, watchOn: S.things.watch === 'frank', cut: S.frank.cut, warned: !!O.warned, asked: !!O.asked || !S.did.broke });
     O.notes.push(does.writes);
     moment(X, 'the constable ' + does.does + ' on ' + act + ' (' + O.cause + ')');
     if (act === 'pay') {
@@ -387,16 +387,16 @@ export function taken(X, does) {
     put(X, { do: 'thing', thing: 'watch', is: 'police' });
   }
   S.officer.done = true;
-  noteDown(S, 'day', 'taken', { line: does.owned ? 'taken.owned' : does.hard ? 'taken.hard' : 'taken' });
+  noteDown(S, 'day', 'taken', { line: does.day ? 'taken.day' : does.owned ? 'taken.owned' : does.hard ? 'taken.hard' : 'taken' });
   put(X, { do: 'person', who: 'haigh', what: 'takes him to the station' });
-  moment(X, 'spent the night at the station');
+  moment(X, does.day ? 'spent the afternoon at the station' : 'spent the night at the station');
   endTalk(X);
   if (!does.owned || does.hard) {
     S.did.friday = true;
     noteDown(S, 'open', 'friday', { line: 'bail' });
   }
-  X.skipTo = does.owned && !does.hard ? Math.max(S.min + N.constable.ownedUpHome, S.min) : does.hard ? N.constable.cellUntilHard : N.constable.cellUntil;
-  X.skipWhy = 'station';
+  X.skipTo = does.day ? N.constable.cellDay : does.owned && !does.hard ? Math.max(S.min + N.constable.ownedUpHome, S.min) : does.hard ? N.constable.cellUntilHard : N.constable.cellUntil;
+  X.skipWhy = does.day ? 'stationday' : 'station';
 }
 function afternoon(X, A) {
   const S = X.S;
@@ -414,9 +414,7 @@ function afternoon(X, A) {
   if (A.act === 'hit' || A.act === 'shove') {
     strikes(X, 'haigh', A.act);
     sayFirst(X, 'haigh', ['afternoon.hit']);
-    S.did.friday = true;
-    noteDown(S, 'open', 'friday', { line: 'friday' });
-    return void endTalk(X);
+    return void taken(X, { hard: true, day: true });
   }
   generic(X, 'haigh', A);
 }

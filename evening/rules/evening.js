@@ -546,11 +546,12 @@ const WHAT = {
     moment(X, 'the constable left a card');
   },
   brenda(X) {
+    if (X.S.frank.at === 'station') return;
     X.meets = { who: 'pauline', mode: 'last' };
   },
   brendaAgain(X) {
     const S = X.S;
-    if (S.did.lasttaken || S.did.lastrefused) return;
+    if (S.did.lasttaken || S.did.lastrefused || S.frank.at === 'station') return;
     X.meets = { who: 'pauline', mode: 'last' };
   },
   brendaGoes(X) {

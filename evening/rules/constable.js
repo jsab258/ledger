@@ -1,7 +1,8 @@
 // The constable. He knows what a caller told him, what he found, and what he is shown. He never says who told him.
-// cause: 'named' (somebody gave him Frank's name), 'strong' (a man described, and blood on Frank's hand), 'weak'
+// cause: 'victim' (the one who gave the name is the one he knocked down), 'named' (somebody gave him Frank's name), 'strong' (a man described, and blood on Frank's hand), 'weak'
 // (a man described), 'none' (only the glass).
 export function cause(s) {
+  if (s.victim) return 'victim';
   if (s.named) return 'named';
   if (s.cut && (s.described || s.foundOnly)) return 'strong';
   return s.described ? 'weak' : 'none';
@@ -11,6 +12,7 @@ export function cause(s) {
 export function officer(s) {
   if (s.act === 'hit' || s.act === 'shove') return { does: 'takes', hard: true, writes: 'struck an officer' };
   if (s.act === 'pay') return s.warned ? { does: 'takes', hard: false, writes: 'offered money twice' } : { does: 'warns', writes: 'offered money' };
+  if (s.cause === 'victim') return { does: 'takes', hard: false, writes: 'taken on the word of the one he hit' };
   if (s.act === 'truth' || s.act === 'right') return { does: 'takes', hard: false, owned: true, writes: 'owned up' };
   if (s.act === 'pockets') return s.watchOn ? { does: 'takes', hard: false, writes: 'found on him' } : { does: 'leaves', writes: 'nothing on him' };
   if (s.act === 'run') return s.watchOn ? { does: 'takes', hard: false, writes: 'ran, and it was on him' } : { does: 'notes', writes: 'ran' };

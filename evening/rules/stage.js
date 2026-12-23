@@ -59,7 +59,7 @@ export function awake(X, who) {
 // Is somebody standing at a window with a face to the street? The gaps are fixed by the seed.
 export function atWindow(X, who) {
   const S = X.S, m = S.min, W = X.N.windows, P = S.people[who];
-  if (P.put || P.down) return false;
+  if (P.put || P.down || (P.did.struck && wed(X))) return false;
   if (S.resolve[who] && ['going', 'calling'].includes(S.resolve[who].stage)) return false; // she has gone to her telephone
   if (P.window !== undefined && P.window !== null && m < P.window) return true;
   if (who === 'ada') {
