@@ -1521,6 +1521,9 @@
   "haigh.knock.adds.6": ["brutal", 1],
   "haigh.afternoon.adds.1": ["brutal", 1],
   "haigh.knock.adds.1": ["brutal", 7],
-  "haigh.knock.adds.5": ["careful", 34]
+  "haigh.knock.adds.5": ["careful", 34],
+  "haigh.afternoon.adds.11": ["liar", 25],
+  "haigh.afternoon.adds.9": ["careful", 31],
+  "ada.ask.want.4": ["hunter", 1, "ada.ask.want.4"]
  }
 }
