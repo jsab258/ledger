@@ -1,7 +1,7 @@
 // The gate for live talk. A made-up answer passes only when everything it claims is something its speaker holds this
 // minute, or has always known. It is a net: it looks for claims by their words (words/claims.json) and asks the same
 // tokens the written lines ask. What fails is thrown out and the written line is said instead.
-import { tokens, fits, filled, clockWords, sumWords } from './stage.js';
+import { tokens, fits, filled, clockWords, sumWords, retold } from './stage.js';
 import { heldBy } from './minds.js';
 import { plain, rootOf } from './hear.js';
 
@@ -108,7 +108,10 @@ export function gate(S, D, who, text) {
   for (const w of C.neverBy[who] || []) if (flat.includes(' ' + w + ' ')) return no('never said by ' + who, w);
   const K = standing(X, who), T = K.T;
   // his own words given back are his, whatever is in them
-  if (S.want.words && T['k:want']) t = t.split(S.want.words).join('');
+  if (S.want.words && T['k:want']) {
+    const his = [S.want.words, retold(S.want.words, D)].concat(heldBy(S, who).filter((h) => h.kind === 'want' && h.slots.words).map((h) => h.slots.words));
+    for (const w of his.map((x) => x.replace(/[.\s]+$/, ''))) if (w) t = t.split(w).join('');
+  }
   if (S.want.message && T['k:message']) t = t.split(S.want.message).join('');
   if (S.count && S.count.teller === who) for (const p of [S.count.purse, S.count.purse - D.numbers.money.rent, S.frank.pence, D.numbers.money.rent - S.frank.pence, S.frank.pence - D.numbers.money.rent, S.count.short]) if (p > 0) for (const n of figuresIn(sumWords(p, D), D)) K.figures[n] = true;
   // what he holds tonight brings its own names, hours and sums with it
@@ -125,7 +128,7 @@ export function gate(S, D, who, text) {
   for (const h of heldBy(S, who)) hours[clockWords(typeof h.slots.when === 'number' ? h.slots.when : S.events.find((e) => e.id === h.ev).min, D)] = true;
   hours[clockWords(S.min, D)] = true;
   for (const c of clocksIn(t, D)) if (!hours[c]) return no('an hour nobody gave him', c);
-  const his = sheet(S, D, who), may = K.may.concat(his.knows, his.decided);
+  const page = sheet(S, D, who), may = K.may.concat(page.knows, page.decided);
   for (const s of sentences(t)) {
     let known = false;
     const p = plain(s) + '|' + plain(s.replace(/['\u2019]s\b/g, '')), asks = s.trim().endsWith('?');

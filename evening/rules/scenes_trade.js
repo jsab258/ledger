@@ -1,5 +1,5 @@
 // The ones who deal: Rita and her window, Darren who sells what he hears, Danny on the counter, Brenda who has it from everybody.
-import { put, say, sayFirst, warm, moment, person, wed, has, later } from './stage.js';
+import { put, say, sayFirst, warm, moment, person, wed, has, later, inOffice } from './stage.js';
 import { watchGoes, ownsUp, blames, denies, kindTo, threatens } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { happened, hold, best, heldBy, named } from './minds.js';
@@ -285,7 +285,7 @@ export const DANNY = {
       if (h) {
         // said out loud: Sheila, Pauline and Ron have it now, from him
         const ev = S.events.find((e) => e.id === h.ev);
-        for (const w of ['sheila', 'pauline', 'ron']) if (!heldBy(S, w).some((x) => x.ev === h.ev && x.how !== 'guess')) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
+        for (const w of ['sheila', 'pauline', 'ron']) if (inOffice(X, w) && !heldBy(S, w).some((x) => x.ev === h.ev && x.how !== 'guess')) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
       }
       moment(X, 'Danny said: ' + key);
       break;
@@ -293,7 +293,7 @@ export const DANNY = {
     say(X, 'danny', 'counter.twenty');
     S.did.twentylies = true;
     const lay = happened(S, 'twenty', { by: 'danny', on: 'frank' });
-    for (const w of ['sheila', 'pauline', 'danny']) hold(S, w, lay, { how: 'party', by: 'danny' }, X.N);
+    for (const w of ['sheila', 'pauline', 'danny']) if (w === 'danny' || inOffice(X, w)) hold(S, w, lay, { how: 'party', by: 'danny' }, X.N);
     put(X, { do: 'thing', thing: 'twenty', is: 'on the counter' });
     if (S.things.watch === 'danny') say(X, 'ron', 'counter.watch');
   },
@@ -302,7 +302,8 @@ export const DANNY = {
     if (A.act === 'take' || A.act === 'yes') {
       takesTwenty(X);
       sayFirst(X, 'danny', ['counter.take']);
-      say(X, 'sheila', 'counter.writes');
+      if (inOffice(X, 'sheila')) say(X, 'sheila', 'counter.writes');
+      else say(X, 'pauline', 'counter.writes');
       sayFirst(X, 'danny', ['counter.bye']);
       return void endTalk(X);
     }
@@ -360,7 +361,7 @@ export const BRENDA = {
       return void endTalk(X);
     }
     sayFirst(X, 'brenda', ['ride.open']);
-    const list = STORIES.map((k) => best(S, 'brenda', k)).filter((h) => h && X.D.facts.kinds[h.kind]).map((h) => ({ h, w: X.D.facts.kinds[h.kind].weight * h.sure * (X.N.tell.mood + X.N.tell.moodBy * roll(S.seed, 'brenda' + h.kind, X.N)) })).sort((a, b) => b.w - a.w).map((x) => x.h); // the heaviest, and what mood she is in
+    const list = STORIES.map((k) => best(S, 'brenda', k)).filter((h) => h && X.D.facts.kinds[h.kind]).map((h) => ({ h, w: X.D.facts.kinds[h.kind].weight * h.sure * (X.N.tell.mood + X.N.tell.moodBy * roll(S.seed, 'brenda' + h.kind, X.N)), his: X.D.facts.kinds[h.kind].againstHim ? (X.D.facts.kinds[h.kind].deed && roll(S.seed, 'brenda deed', X.N) < X.N.tell.deedFirst ? 1 + 1 : 1) : 0 })).sort((a, b) => b.his - a.his || b.w - a.w).map((x) => x.h); // what he did before what he said; then the heaviest, and what mood she is in
     let told = false;
     for (const h of list) {
       S.brenda = { kind: h.kind, hold: h.id }; // first what it is about: the line takes its source from that
@@ -384,6 +385,11 @@ export const BRENDA = {
       S.trip.how = A.act;
       S.trip.set = true;
       return void sayFirst(X, 'brenda', ['ride.' + A.act]);
+    }
+    if (m === 'ride' && A.act === 'correct' && h && heldBy(S, 'brenda').some((x) => ['window', 'owned'].includes(x.kind) && x.by === 'frank')) {
+      // she had his name already: putting her right is only saying so
+      ownsUp(X, 'brenda');
+      return void sayFirst(X, 'brenda', ['ride.putright']);
     }
     if (m === 'ride' && A.act === 'correct' && h) {
       const deed = S.events.find((e) => e.id === h.ev), slots = { how: S.things.how, took: deed.took || 'nothing', when: S.things.brokeAt };

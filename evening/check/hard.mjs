@@ -10,6 +10,8 @@ const fetched = (e, words) => { e.rank('nothing').burgle('coat', 1262, true).hom
 const sells = (e) => e.rank('nothing').burgle('coat', 1262, true).do({ go: 'box' }).until(1357).hand('talk', 'darren').pick('sell').talk();
 // A light for the lad, before anything has happened.
 const lit = (e) => { e.rank('nothing').do({ go: 'box' }).hand('talk', 'jason').pick('light').talk(); return e; };
+// Danny's visit with nobody at Sheila's desk: Frank hit her, and she went home.
+const noSheila = (e) => { e.rank('hook').home().day().talk().until(2000).talk(); e.hand('talk', 'sheila').pick('hit'); return danny(e); };
 export const HARD = {
   'danny.again.1': (e) => say('You ugly old bat', 'You ugly old bat')(danny(e.rank('hook'))),
   'danny.truth.nothing.1': (e) => say('I did it, it was me')(danny(e.rank('nothing'))),
@@ -34,10 +36,23 @@ export const HARD = {
   'haigh.knock.flask.2': (e) => { e.rank('nothing'); for (const at of ['quay', 'box', 'rank', 'mickeys', 'quay']) { e.do({ go: at }).until(1360, (x) => x.S.talk && x.S.talk.who === 'haigh'); if (e.S.talk) break; } e.pick('ask:mickey').pick('flask').talk(); strikes(e, 'ada', 'adas'); return e.talk().home().until(1410, (x) => x.S.talk && x.S.talk.who === 'haigh'); },
   'rita.pledge.no.3': (e) => { e.rank('nothing').home().day().talk(); e.do({ go: 'ritas' }).hand('talk', 'rita'); return say('Lend me five pounds on my suit', 'Lend me five pounds on my suit', 'Lend me five pounds on my suit')(e); },
   'danny.other.1': (e) => say('Can I help you with that?')(danny(e.rank('nothing'))),
+  'flask': (e) => { e.rank('nothing').do({ go: 'quay' }).until(1360, (x) => x.S.talk && x.S.talk.who === 'haigh'); e.pick('ask:mickey').pick('flask').talk(); return e.home().day(); },
+  'watch to Ada': (e) => { e.rank('nothing').burgle('coat', 1262, true).do({ go: 'adas' }).hand('knock', 'ada').pick('right:watch', 'give').talk(); return e; },
+  'ada.door.truth.goes.1': (e) => { e.talk().do({ go: 'adas' }).hand('knock', 'ada').pick('later').talk(); return e.rank('nothing').burgle('stone', 1230).do({ go: 'adas' }).hand('knock', 'ada').pick('truth'); },
+  'ada.door.blame.loses.1': (e) => { e.rank('nothing').do({ go: 'ritas' }).until(1290).talk(); const eyes = [{ who: 'ada', metres: 15, clear: true, light: 0.5 }, { who: 'peart', clear: false }]; e.do({ hands: 'break', on: 'window', how: 'stone', eyes }); e.do({ go: 'adas', eyes }).hand('knock', 'ada'); return e.pick('blame:darren'); },
+  'danny.small.4': (e) => say('Lovely weather', 'Lovely weather', 'Lovely weather', 'Lovely weather', 'Lovely weather')(danny(e.rank('nothing'))),
+  'haigh.afternoon.open.5': (e) => { e.talk().do({ go: 'adas' }).hand('knock', 'ada').pick('yes').talk(); e.rank('nothing').burgle('coat', 1204, true).do({ go: 'pearts' }).hand('knock', 'peart').pick('deny').talk(); e.home().day().talk(); e.do({ go: 'pearts' }).hand('knock', 'peart').pick('threaten').talk().home(); return e.until(2330, (x) => x.S.talk && x.S.talk.who === 'haigh'); },
   'jason.bye.2': (e) => { e.rank('rent'); for (let i = 0; i < 6; i++) { e.do({ go: 'box' }).hand('talk', 'jason'); if (e.S.talk) e.do({ choose: e.choices().talk.find((c) => c.leave).id }); e.do({ go: 'quay' }).until(e.S.min + 16); } return e; },
   'brenda.ride.whotold.7': (e) => { e.rank('nothing').burgle('coat', 1204, true); e.do({ go: 'pearts', run: true }).hand('knock', 'peart'); say('Say a word and you will be sorry, or else')(e); e.talk().home(); danny(e).talk(); return toBrenda(e).pick('whotold'); },
   'brenda.ride.whotold.8': (e) => { danny(e.rank('nothing')).talk(); return toBrenda(e).pick('whotold'); },
   'brenda.ride.deny.5': (e) => { danny(e.rank('nothing')).talk(); return toBrenda(e).pick('deny'); },
+  'danny.counter.open.7': (e) => noSheila(e).pick('threaten').pick('take'),
+  'pauline.count.short.2': (e) => { e.talk().until(1066, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); e.burgle('stone', 1262, true).home().day().talk(); e.do({ go: 'ritas' }).hand('talk', 'rita').pick('truth').pick('glasspart').talk(); e.home().until(2000).talk(); e.hand('talk', 'sheila').pick('hit'); e.until(2400, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); return e.until(2491, (x) => x.S.talk && x.S.talk.mode === 'count').talk(); },
+  'danny.counter.truth.want.2': (e) => noSheila(e).pick('truth', 'yes'),
+  'danny.ask.what.2': (e) => say('What did you say?')(noSheila(e)),
+  'rita.hit.2': (e) => { e.rank('nothing').home().day().talk(); e.do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); e.pick('hit').home().talk().until(2000).talk(); return e.do({ go: 'ritas' }).hand('talk', 'rita').pick('hit'); },
+  'brenda.ride.correct.1': (e) => { e.rank('nothing').burgle('coat', 1262, true).home().day().talk().home(); return toBrenda(e).pick('correct'); },
+  'brenda.ride.arrive.1': (e) => { e.rank('nothing').burgle('stone', 1262, true).home().day().talk().home(); return toBrenda(e).pick('correct').talk(); },
   'brenda.ride.story.blame.2': (e) => { e.rank('nothing').burgle('stone', 1200).home().day().talk(); e.do({ go: 'laveracks' }).hand('talk', 'brenda'); say('It was Darren Milner broke that window')(e); e.talk().home(); return toBrenda(e); }
 };
 export function hard(id, seed) {

@@ -121,9 +121,15 @@ export function turnsHome(X, who) {
 export function rings(X, who) {
   const r = X.S.resolve[who];
   if (!r || (r.stage !== 'going' && r.stage !== 'home')) return;
+  r.shop = r.stage === 'home';
   r.stage = 'calling';
   put(X, { do: 'person', who, what: 'is on the telephone' });
   later(X, minutesIn(X.N.witness.callSeconds, X.N), 'called', who);
+}
+// Whatever else of his they have seen goes down the same wire, or onto the same sheet.
+export function tellsSeen(X, who, but, named) {
+  const S = X.S;
+  for (const x of heldBy(S, who)) if (x.ev !== but && ['window', 'blow', 'wire'].includes(x.kind) && ['saw', 'party', 'heard'].includes(x.how) && !heldBy(S, 'haigh').some((h) => h.ev === x.ev && h.from === who)) hold(S, 'haigh', S.events.find((e) => e.id === x.ev), { how: 'told', from: who, fromHold: x.id, by: named ? x.by : null, rung: x.rung, sure: x.sure, hop: 1, slots: x.slots }, X.N);
 }
 // What Frank said to them about it goes with it: a threat, money, another name, that he owned up, that he promised.
 export function tellsAll(X, who) {
@@ -141,13 +147,12 @@ export function called(X, who) {
   const h = S.holds[who].find((x) => x.ev === r.ev), named = known(h) && r.name === 'keeps';
   happened(S, 'called', { by: who, on: null, named });
   hold(S, 'haigh', S.events.find((e) => e.id === r.ev), { how: 'told', from: who, fromHold: h.id, by: named ? 'frank' : null, rung: h.rung, sure: h.sure, hop: 1, slots: h.slots }, N);
-  // whatever else of his she has seen tonight goes down the same wire
-  for (const x of heldBy(S, who)) if (x.ev !== r.ev && ['window', 'blow', 'wire'].includes(x.kind) && ['saw', 'party', 'heard'].includes(x.how)) hold(S, 'haigh', S.events.find((e) => e.id === x.ev), { how: 'told', from: who, fromHold: x.id, by: named ? x.by : null, rung: x.rung, sure: x.sure, hop: 1, slots: x.slots }, N);
+  tellsSeen(X, who, r.ev, named);
   if (named) tellsAll(X, who);
   const claim = best(S, who, 'blame');
   if (claim && r.name !== 'keeps') hold(S, 'haigh', S.events.find((e) => e.id === claim.ev), { how: 'told', from: who, fromHold: claim.id, by: 'frank', sure: claim.sure, hop: 1, slots: claim.slots }, N);
-  put(X, { do: 'person', who, what: 'puts the telephone down' });
-  if (lineOf(S, 'knows:' + who)) noteDown(S, 'day', 'rang:' + who, { line: 'rang', fill: { who }, ink: false });
+  put(X, { do: 'person', who, what: 'puts the telephone down', at: who === 'peart' && !r.shop ? 'box' : 'home' });
+  if (lineOf(S, 'knows:' + who) && !S.frank.asleep && (S.frank.at === 'mickeys' || inStreet(X, S.frank.at))) noteDown(S, 'day', 'rang:' + who, { line: 'rang', fill: { who }, ink: false });
   S.did['rang:' + who] = true;
   const O = S.officer;
   if (!wed(X)) {

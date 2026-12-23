@@ -1,6 +1,6 @@
 // What Frank does, with hands or words, and who holds it afterwards.
 import { happened, hold, best } from './minds.js';
-import { put, later, witnessed, nearby, whereIs, awake, atWindow, metres, canSee, warm, indoorsOf, moment, person } from './stage.js';
+import { put, later, witnessed, nearby, whereIs, awake, atWindow, metres, canSee, warm, indoorsOf, moment, person, wed } from './stage.js';
 import { caught, hears, lightAt, RUNGS } from './senses.js';
 import { minutesIn } from './clock.js';
 import { yields, wouldReport } from './witness.js';
@@ -205,6 +205,7 @@ export function strikes(X, who, how) {
   S.did.blow = true;
   S.did['hit:' + who] = true;
   S.menace = N.report.menaceAfterBlow;
+  if (P.did.struck) P.did.struckbefore = true;
   P.did.struck = true;
   warm(X, who, -N.word.blowCosts);
   P.afraid = N.people[who].nerve < N.yield.nerveTimes;
@@ -215,7 +216,8 @@ export function strikes(X, who, how) {
     meansTo(X, w.who, h);
   }
   put(X, { do: 'person', who, what: how === 'car' ? 'jumps clear and goes down' : 'goes down', from: how });
-  noteDown(S, 'day', 'blow:' + who + ':' + how, { line: 'blow.' + how, fill: { who } });
+  const before = !wed(X) && S.events.some((e) => e.kind === 'blow' && e.on === who && e.by === 'frank' && e.id !== ev.id && e.min < N.clock.thursdayFrom);
+  noteDown(S, 'day', 'blow:' + who + ':' + how + (before ? ':again' : ''), { line: 'blow.' + how + (before ? '.again' : ''), fill: { who } });
   moment(X, how + ' ' + who);
   return ev;
 }

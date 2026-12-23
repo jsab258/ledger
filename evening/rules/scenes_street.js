@@ -1,5 +1,5 @@
 // The ones who see and what they do about it: Ada at her window, Peart over his shop, Jason at the box, the constable.
-import { put, say, sayFirst, warm, moment, person, later, at, wed, whereIs, tokens } from './stage.js';
+import { put, say, sayFirst, warm, moment, person, later, at, wed, whereIs, tokens, inOffice } from './stage.js';
 import { threatens, offers, blames, denies, ownsUp, ownsBlow, strikes, watchGoes, kindTo, noise, happenedOnce } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { reached } from './witness.js';
@@ -340,7 +340,7 @@ export const HAIGH = {
       const paper = S.events.filter((e) => e.kind === 'signed').pop();
       if (paper) {
         hold(S, 'haigh', paper, { how: 'party', by: paper.by }, X.N);
-        for (const w of ['sheila', 'pauline', 'ron']) if (['mickeys', 'rank'].includes(whereIs(X, w))) hold(S, w, paper, { how: 'heard', by: null, sure: X.N.sure.heardSaid }, X.N);
+        for (const w of ['sheila', 'pauline', 'ron']) if (inOffice(X, w)) hold(S, w, paper, { how: 'heard', by: null, sure: X.N.sure.heardSaid }, X.N);
       }
       noteDown(S, 'day', 'afternoon', { line: S.did.signednamed ? 'afternoon.signed' : S.did.signed ? 'afternoon.nameless' : 'afternoon.unsigned' });
       if (S.did.signednamed) learns(S, 'somebody', 'said', 'somebody.signed', {});
@@ -406,15 +406,17 @@ export const HAIGH = {
   }
 };
 // Has Frank put his hands on anybody since the morning came, where one of the two who sign things saw it or felt it?
-export const struckToday = (X) => X.S.events.some((e) => e.kind === 'blow' && e.by === 'frank' && e.min >= X.N.clock.wake && e.on !== 'haigh' && e.on !== 'danny' && ['ada', 'peart'].some((w) => heldBy(X.S, w).some((h) => h.ev === e.id && h.by === 'frank')));
+export const struckToday = (X) => X.S.events.some((e) => e.kind === 'blow' && e.by === 'frank' && e.min >= X.N.clock.wake && e.on !== 'haigh' && e.on !== 'danny' && heldBy(X.S, 'haigh').some((h) => h.ev === e.id && h.by === 'frank'));
 // To the station. Hours, never the game: the morning finds him at Mickey's again, or later when he struck somebody.
 export function taken(X, does) {
   const S = X.S, N = X.N;
   const ev = happened(S, 'taken', { on: null, by: 'haigh', owned: !!does.owned });
   hold(S, 'haigh', ev, { how: 'party', by: 'haigh' }, N);
   for (const w of ['ada', 'peart', 'ron']) if (whereIs(X, w) === 'rank' || (person(X, w) && tokens(X, null)['here:' + w])) hold(S, w, ev, { how: 'saw', by: 'haigh' }, N);
-  for (const w of ['ada', 'peart']) if (S.min < N.day.adaBed) hold(S, w, ev, { how: 'saw', by: 'haigh' }, N);
+  for (const w of ['ada', 'peart']) if (does.day ? ['adas', 'pearts'].includes(whereIs(X, w)) : S.min < N.day.adaBed) hold(S, w, ev, { how: 'saw', by: 'haigh' }, N);
   S.did.arrested = true;
+  if (does.day) S.did.dayin = true;
+  else if (!does.owned || does.hard) S.did.nightin = true;
   S.did[does.owned ? 'cautioned' : 'held'] = true;
   if (S.things.watch === 'frank') {
     S.things.watch = 'police';

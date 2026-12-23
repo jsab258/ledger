@@ -1,9 +1,9 @@
 {
  "note": "The kinds of thing that can happen this evening. travels: people pass it on. weight: what is told first. thins: the parts a telling can lose; fills: what a hearer supposes in the hole. againstHim: Mickey's own people keep it from strangers.",
  "kinds": {
-  "window": { "travels": true, "weight": 1, "thins": ["how", "took", "when"], "fills": { "how": "stone", "took": "rings", "when": "small hours" }, "againstHim": true },
-  "blow": { "travels": true, "weight": 1.3, "thins": ["how"], "fills": { "how": "hit" }, "againstHim": true },
-  "owned": { "travels": true, "weight": 1.2, "thins": ["how", "took"], "fills": { "how": "stone", "took": "rings" }, "againstHim": true },
+  "window": { "travels": true, "deed": true, "weight": 1, "thins": ["how", "took", "when"], "fills": { "how": "stone", "took": "rings", "when": "small hours" }, "againstHim": true },
+  "blow": { "travels": true, "deed": true, "weight": 1.3, "thins": ["how"], "fills": { "how": "hit" }, "againstHim": true },
+  "owned": { "travels": true, "deed": true, "weight": 1.2, "thins": ["how", "took"], "fills": { "how": "stone", "took": "rings" }, "againstHim": true },
   "taken": { "travels": true, "weight": 1.1, "thins": [], "fills": {}, "againstHim": true },
   "message": { "travels": true, "weight": 1.05, "thins": [], "fills": {} },
   "sold": { "travels": true, "weight": 1, "thins": [], "fills": {}, "againstHim": true },

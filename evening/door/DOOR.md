@@ -21,7 +21,7 @@ One of these at a time.
 | `{ frank: { at, how } }` | He has come to a place (`ritas`), or left one (`way`). how is still, walk, run or car. |
 | `{ hands: act, on, how }` | A deliberate press, taken from the last list of choices. The rules let the seconds go by that it takes. |
 | `{ choose: id }` | A line from the last list of choices. |
-| `{ say: text }` | What he typed, or what was heard at the microphone. Outside a talk it is said to the street. |
+| `{ say: text }` | What he typed, or what was heard at the microphone. Outside a talk it is said to whoever stands there, or at the door he is at, and else to the street. |
 | `{ crash: { hit, mph, at } }` | The car has hit something. |
 | `{ arrived: place }` | A fare is where she wanted to go. |
 
@@ -77,6 +77,15 @@ and has thirty seconds to walk him there. If Frank gets in his way the picture s
 - A lamp over the rank, a lamp at the phone box and the light in Rita's window, which the stone may put out.
 - Bodies for eleven people. Four of them walk where he can see it: Peart to the box and back, the constable, Jason on the bike, whoever goes to sign in the morning.
 - One hand that breaks, reaches and takes.
-- A pad that shows up to nine lines and lets him type.
+- A pad that shows up to seven things to say, one way to leave, and what his hands can do, and lets him type.
 
 `play/standin.js` is the whole of the picture we have now, about sixty lines. A real one replaces that file and the page, and nothing else.
+
+## In Unreal
+
+The rule files ask for nothing but the JavaScript language: no page, no clock, no files, no chance. `node check/pure.mjs` runs whole evenings with everything else taken away. So there are two ways to use them, and the data stays the same in both.
+
+- As they are, in a small JavaScript engine inside the game (V8 and QuickJS are the usual ones). `check/bundle.mjs` puts the 21 files into one. The game calls `begin`, `step`, `save` and `load` with text.
+- Written again in C++ or C#. The cases in `cases/` are the test: the small rules one by one, then twenty whole evenings, input by input. `check/other.py` is the small rules done once already in another language, in about 170 lines, as a pattern to follow.
+
+A step takes about a tenth of a millisecond here, and the state is about twenty thousand characters.

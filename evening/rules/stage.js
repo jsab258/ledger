@@ -94,6 +94,8 @@ export function canSee(X, who, place) {
   if (indoorsOf[who] === here && St.windows[who]) return St.windows[who].sees.includes(place) && open(here, place, St);
   return !!St.places[here] && !St.places[here].away && open(here, place, St);
 }
+// In Mickey's, or in its doorway: near enough to hear what is said over the counter.
+export const inOffice = (X, who) => ['mickeys', 'rank'].includes(whereIs(X, who));
 export const inStreet = (X, place) => !!X.D.street.places[place] && !X.D.street.places[place].away;
 // Who, besides the one he talks to, is near enough to hear plain talk at a place.
 export function nearby(X, place, but) {
@@ -162,7 +164,10 @@ export function tokens(X, who) {
   on('step:' + (S.count && S.talk && S.talk.mode === 'count' ? S.count.step : 'none'), true);
   on('tells:' + (S.brenda ? S.brenda.kind : 'nothing'), true);
   on('thing:' + (S.danny ? S.danny.thing : 'none'), true);
+  on('thingfrom:' + (S.danny && (heldBy(S, 'danny').find((h) => h.id === S.danny.hold) || {}).from), S.danny && S.danny.hold);
   on('told:tale', S.brenda && (heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || {}).from);
+  // the pane went in quietly, and it has got to her as a brick
+  on('wronghow', S.brenda && W.how === 'coat' && ((heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || { slots: { how: 'coat' } }).slots || {}).how !== 'coat');
   if (S.talk) {
     on('talk:' + S.talk.mode, true);
     on('with:' + S.talk.who, true);
@@ -170,6 +175,7 @@ export function tokens(X, who) {
   }
   on('at:' + F.at, true);
   for (const id in S.people) if (whereIs(X, id) === F.at) on('here:' + id, true);
+  on('sheilain', whereIs(X, 'sheila') === 'mickeys');
   if (who) {
     const P = S.people[who];
     on('liked', P.regard >= X.N.word.waitsFrom);
@@ -202,6 +208,7 @@ export function tokens(X, who) {
         const n = named(h, X.N);
         on('k:window', true);
         if (n === 'frank') on(h.how === 'guess' ? 'k:frank?' : 'k:frank', true);
+        if (n === 'frank' && h.from) on('names:' + h.from, true);
         if (n === 'the firm') on('k:firm', true);
         if (n === 'a man') on('k:man', true);
         if (h.how === 'guess' && h.by === 'darren') on('k:darren?', true);
@@ -265,7 +272,7 @@ export function filled(X, who, text) {
   const src = (h) => (h && h.from ? D.people[h.from].called : '');
   const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : S.want.own && (!h || h.slots.kind === 'own') ? retold(S.want.words, D) : P.want[(h && h.slots.kind) || S.want.kind] || '');
   const map = {
-    how: P.how[slots.how] || P.how.stone, took: P.took[slots.took] || P.took.nothing,
+    how: P.how[slots.how] || P.how.stone, yourhow: P.yourhow[slots.how] || P.yourhow.stone, took: P.took[slots.took] || P.took.nothing,
     when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
     whenexact: slots.when && slots.when !== 'small hours' ? clockWords(slots.when, D) : P.smallhours,
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
@@ -315,7 +322,7 @@ export function say(X, who, beat, o) {
   if (!SMALLTALK.some((w) => beat === w || beat.endsWith('.' + w) || beat.includes('ask.'))) moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
   for (const n of l.n || []) {
     const [w, b] = n.split(':');
-    say(X, w, b);
+    if (w === who || whereIs(X, w) === X.S.frank.at || inOffice(X, w)) say(X, w, b);
   }
   return l;
 }

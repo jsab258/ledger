@@ -56,6 +56,7 @@ export const SHEILA = {
   },
   ended(X, mode) {
     if (mode === 'evening') leaves(X);
+    if (mode === 'count') countShuts(X);
   }
 };
 export function leaves(X) {
@@ -175,6 +176,7 @@ function countAnswer(X, A) {
       S.did.twentylies = false;
       noteDown(S, 'day', 'twentyno', { line: 'twenty.no' });
     }
+    else if (A.act === 'leave') return void nextCount(X);
     else return void generic(X, who, A);
     sayFirst(X, who, [A.act === 'yes' || A.act === 'take' ? 'count.twenty.yes' : 'count.twenty.no']);
     return void nextCount(X);
@@ -213,6 +215,16 @@ export function takesTwenty(X) {
   noteDown(S, 'day', 'twentytaken', { line: 'twenty.taken' });
   noteDown(S, 'open', 'owed:danny', { line: 'owed.danny' });
   moment(X, 'took Danny\'s twenty');
+}
+// However the talk over the counter comes to a stop, the rent is counted and the evening is over.
+function countShuts(X) {
+  const S = X.S, c = S.count;
+  if (S.over) return;
+  c.nine = true;
+  c.twenty = true;
+  if (!c.rent) nextCount(X);
+  noteDown(S, 'day', 'lastline', { line: 'last.blank' });
+  ends(X);
 }
 export function ends(X) {
   const S = X.S;
@@ -352,5 +364,8 @@ export const PAULINE = {
       }
     }
     generic(X, 'pauline', A);
+  },
+  ended(X, mode) {
+    if (mode === 'count') countShuts(X);
   }
 };

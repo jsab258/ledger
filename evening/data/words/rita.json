@@ -140,7 +140,7 @@
   {"id":"rita.boards.again.9","b":"boards.again","t":"Stand where you are. I can hear you from there.","if":"i:struck !i:madeup","d":"a hammer in her hand, and she keeps it there","r":1,"p":4},
   {"id":"rita.boards.open.1","b":"boards.open","t":"Twelve pounds for the pane. The other I've not priced yet. Stand off that step.","if":"i:struck !i:madeup broken","d":"a hammer in her hand, and she keeps it there","p":2,"c":"k:window"},
   {"id":"rita.boards.open.14","b":"boards.open","t":"I'm not open to you. You can say it to the glass.","if":"i:struck !i:madeup !broken","d":"winding the watches in her window, and she does not stop","p":4},
-  {"id":"rita.hit.2","b":"hit","t":"That's twice. I'm keeping count, Mr Nowak, I keep count of everything.","if":"i:struck","r":1,"c":"k:blow","p":1},
+  {"id":"rita.hit.2","b":"hit","t":"That's twice. I'm keeping count, Mr Nowak, I keep count of everything.","if":"i:struckbefore","r":1,"c":"k:blow","p":1},
   {"id":"rita.ask.self.1","b":"ask.self","t":"Rita Welburn. It's on the tickets.","r":1},
   {"id":"rita.ask.want.1","b":"ask.want","t":"Fairview, before it rains.","r":1,"if":"talk:ride"},
   {"id":"rita.ask.want.2","b":"ask.want","t":"What it's worth.","r":1},

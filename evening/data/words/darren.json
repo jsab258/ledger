@@ -107,7 +107,7 @@
   {"id":"darren.small.3","b":"small","t":"That's what I say.","r":1},
   {"id":"darren.small.4","b":"small","t":"Go on, I'm listening, I'm always listening.","r":1},
   {"id":"darren.idle.open.5","b":"idle.open","t":"I can hear you from here. Go on.","if":"i:struck !i:madeup","d":"keeps the width of a car between them","r":1,"p":4},
-  {"id":"darren.hit.2","b":"hit","t":"All right! All right. I've not said anything. I've not said anything yet.","if":"i:struck","r":1,"c":"k:blow","p":1},
+  {"id":"darren.hit.2","b":"hit","t":"All right! All right. I've not said anything. I've not said anything yet.","if":"i:struckbefore","r":1,"c":"k:blow","p":1},
   {"id":"darren.ask.self.1","b":"ask.self","t":"Darren. Milner. Darren. Everybody knows me, mate, it's more or less what I do.","r":1},
   {"id":"darren.ask.want.1","b":"ask.want","t":"Me? Nothing. A bag of chips.","r":1},
   {"id":"darren.ask.see.1","b":"ask.see","t":"I see all sorts. What are you after?","r":1},

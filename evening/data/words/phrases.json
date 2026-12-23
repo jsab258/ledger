@@ -20,6 +20,7 @@
   "verbs": { "want": "wants", "pay": "pays", "carry": "carries", "run": "runs", "need": "needs", "am": "is", "have": "has", "do": "does", "don't": "doesn't", "mean": "means", "own": "owns", "keep": "keeps", "work": "works", "drive": "drives", "stand": "stands", "say": "says", "know": "knows", "think": "thinks", "owe": "owes", "live": "lives", "like": "likes", "take": "takes", "make": "makes", "come": "comes", "go": "goes" }
  },
  "how": { "stone": "with a brick", "coat": "with his elbow" },
+ "yourhow": { "stone": "with a brick", "coat": "with your elbow" },
  "took": { "watch": "Mickey's watch", "rings": "a tray of rings", "nothing": "nothing at all" },
  "man": { "frank": "you", "the firm": "one of yours", "a man": "a man in a dark jacket", "nobody": "nobody he could put a name to", "darren": "Darren Milner" },
  "hit": { "lamp post": "lamp post", "bins": "row of bins", "gatepost": "gatepost", "wall": "wall", "van": "parked van" },

@@ -8,7 +8,7 @@
  },
  "lines": [
   {"id":"haigh.beat.open.1","b":"beat.open","if":"at:ritas","d":"a cough first, then round the corner with his torch down by his leg","t":"Now then. It's shut, that. ... You'll be Mickey's nephew. I'm on here nights. I try your door, so if you hear it rattle, that's me."},
-  {"id":"haigh.beat.open.2","b":"beat.open","d":"a cough first, then round the corner with his torch down by his leg","t":"Now then. You'll be Mickey's nephew. I'm on here nights, ten while six. I try your door, so if you hear it rattle, that's me."},
+  {"id":"haigh.beat.open.2","b":"beat.open","d":"a cough first, then round the corner with his torch down by his leg","t":"Now then. You'll be Mickey's nephew. I walk this end from ten. I try your door, so if you hear it rattle, that's me."},
   {"id":"haigh.beat.ask.mickey.1","b":"beat.ask.mickey","t":"He'd have a flask of tea out here for me, January. He never said anything, he just stood it on the sill."},
   {"id":"haigh.beat.ask.work.1","b":"beat.ask.work","t":"Doors. I try doors. Hundred and sixty, there and back."},
   {"id":"haigh.beat.bye.1","b":"beat.bye","t":"Goodnight, sir. I'll be round again."},

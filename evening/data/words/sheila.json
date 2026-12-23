@@ -119,13 +119,13 @@
   {"id":"sheila.count.knows.signed.1","b":"count.knows.signed","if":"k:signed","t":"He stood where you're stood, that constable, with it signed. So that's on paper, and it's not my paper.","c":"k:signed"},
   {"id":"sheila.count.knows.blow.1","b":"count.knows.blow","if":"k:blow k:blow>ada","t":"And you put your hands on Ada Vane. I've been told it, and I've not found the place to put it.","c":"k:blow"},
   {"id":"sheila.count.knows.blow.2","b":"count.knows.blow","if":"k:blow k:blow>peart","t":"You knocked Mr Peart down. He's sixty-two and he sells mints.","c":"k:blow"},
-  {"id":"sheila.count.knows.peart.1","b":"count.knows.peart","if":"from:peart:window|from:peart:owned","t":"Mr Peart knows. Whoever's bought a paper today knows.","c":"k:window|k:owned"},
+  {"id":"sheila.count.knows.peart.1","b":"count.knows.peart","if":"names:peart","t":"Mr Peart knows. Whoever's bought a paper today knows.","c":"k:window|k:owned"},
   {"id":"sheila.count.knows.danny.1","b":"count.knows.danny","if":"dannycame from:danny:window|from:danny:owned|from:danny:sold","t":"Danny Cammack knows. He said it to your face with his feet on my bench.","c":"k:window|k:owned|k:sold"},
   {"id":"sheila.count.knows.danny.2","b":"count.knows.danny","if":"dannymissed from:danny:window|from:danny:owned|from:danny:sold","t":"Danny Cammack's got you down for that window. He told it to me and Pauline, seeing you were out.","c":"k:window|k:owned|k:sold"},
-  {"id":"sheila.count.knows.brenda.1","b":"count.knows.brenda","if":"from:brenda:window|from:brenda:owned","t":"Brenda did it for me over the wall ten minutes since, with a haddock for the brick.","c":"k:window|k:owned"},
+  {"id":"sheila.count.knows.brenda.1","b":"count.knows.brenda","if":"from:brenda:window|from:brenda:owned how:stone","t":"Brenda did it for me over the wall ten minutes since, with a haddock for the brick.","c":"k:window|k:owned"},
   {"id":"sheila.count.knows.brenda.2","b":"count.knows.brenda","if":"from:brenda:crash","t":"Brenda's got you and the car. She did the noise.","c":"k:crash"},
   {"id":"sheila.count.knows.owned.1","b":"count.knows.owned","if":"k:owned:party","t":"And I know, because you told me.","c":"k:owned"},
-  {"id":"sheila.count.knows.blame.1","b":"count.knows.blame","if":"k:blame","t":"There's {of}'s name going about, and it's got yours tied to it. You said it was him.","c":"k:blame"},
+  {"id":"sheila.count.knows.blame.1","b":"count.knows.blame","if":"k:blame","t":"There's {of}'s name going about, and it's got yours tied to it. You put it there.","c":"k:blame"},
   {"id":"sheila.count.knows.nobody.1","b":"count.knows.nobody","t":"Nobody's said a word to me about you today. I'd not take that for a character.","if":"!k:window:told !k:owned !k:hisblow !k:want:told !k:crash:told !k:taken !k:debt:told !k:blame"},
   {"id":"sheila.count.line.1","b":"count.line","if":"farepaid broke","d":"turns the day book round to face him","t":"Wednesday. Quarter to six, Welburn, three pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?"},
   {"id":"sheila.count.line.2","b":"count.line","if":"farepaid","d":"turns the day book round to face him","t":"Wednesday. Quarter to six, Welburn, three pounds, and that's all it says you did. Do I leave it at that?"},
@@ -178,6 +178,7 @@
   {"id":"sheila.count.open.3","b":"count.open","t":"That's quarter past. On the counter, love, notes this side and coins that side. ... {purse}. I make it that twice.","if":"haspence","d":"turns the wireless down"},
   {"id":"sheila.count.open.4","b":"count.open","t":"Right. Let's have it. All of it, and the pocket you've not mentioned. ... {purse}.","if":"haspence","d":"the tin open in front of her, and the lid laid by"},
   {"id":"sheila.count.line.4","b":"count.line","t":"There's a line here for Wednesday I've not closed. Quarter to six, Welburn, three pounds. What did you do with the rest of it?","if":"farepaid","d":"goes back a page in the day book and keeps her finger there"},
-  {"id":"sheila.count.line.words.2","b":"count.line.words","t":"If you like. It's only ink.","d":"writes it, and blots it"}
+  {"id":"sheila.count.line.words.2","b":"count.line.words","t":"If you like. It's only ink.","d":"writes it, and blots it"},
+  {"id":"sheila.count.knows.brenda.3","b":"count.knows.brenda","if":"from:brenda:window|from:brenda:owned how:coat","t":"Brenda did it for me over the wall ten minutes since, with actions. I'd to ask her to put the haddock down.","c":"k:window|k:owned"}
  ]
 }

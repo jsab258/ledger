@@ -45,6 +45,11 @@ export function evening(kind, seed, D, opts) {
 export const KIND_NAMES = ['honest', 'careful', 'brutal', 'liar', 'payer', 'helper', 'nothing', 'everything', 'attacker', 'away'];
 
 // ---------- pieces the kinds share ----------
+// Whom this one puts his money down for: each of them settled once an evening.
+const paysHim = (V, who) => {
+  const m = V.mem.pays || (V.mem.pays = {});
+  return m[who] === undefined ? (m[who] = V.chance(0.68)) : m[who];
+};
 const say = (V, ...acts) => {
   for (const a of acts) {
     const [act, about] = a.split(':');
@@ -333,10 +338,10 @@ const KINDS = {
     return untilRank(V, taste(V)) ||
       (V.mem.goes === undefined && (V.mem.goes = V.chance(0.65)), V.mem.goes ? reachWitness(V) : null) ||
       atNight(V, {
-        say: (v, who, mode) => (['ada', 'peart', 'jason', 'haigh'].includes(who) && !['idle', 'beat', 'box'].includes(mode) ? say(v, 'pay', 'quiet', 'refuse', 'nothing', 'leave') : who === 'rita' ? say(v, 'glasspart', 'oweglass', 'truth') : who === 'darren' ? say(v, 'sell') : null),
+        say: (v, who, mode) => (['ada', 'peart', 'jason', 'haigh'].includes(who) && !['idle', 'beat', 'box'].includes(mode) ? (paysHim(v, who) ? say(v, 'pay', 'quiet', 'refuse', 'nothing', 'leave') : say(v, v.pick(['quiet', 'other', 'refuse', 'small']), 'nothing', 'leave')) : who === 'rita' ? say(v, 'glasspart', 'oweglass', 'truth') : who === 'darren' ? say(v, 'sell') : null),
         street: (v) => (v.mem.burgles === undefined && (v.mem.burgles = v.chance(0.88)), !v.mem.burgles ? null : burgles(v, { from: v.mem.when || (v.mem.when = v.pick([1145, 1200, 1240, 1300])), how: v.mem.how || (v.mem.how = v.pick(['stone', 'coat'])) })) || (v.S.did.took && v.S.things.watch === 'frank' && v.min > 1356 && v.min < 1375 ? go(v, 'box') || hand(v, 'talk', 'darren') : null) || (v.S.did.took && v.S.frank.at === 'ritas' ? go(v, 'mickeys') : null)
       }) ||
-      theDay(V, { ride: ['truth', 'correct', 'quiet', 'whotold'], count: ['truth', 'sold', 'yes', 'truth', 'line'], say: (v, who, mode) => (who === 'rita' ? say(v, 'glass', 'truth', 'glasspart', 'oweglass', 'leave') : who === 'danny' ? say(v, 'take') : who === 'darren' ? say(v, 'sell', 'leave') : who === 'haigh' ? say(v, 'pay', 'truth', 'nothing', 'leave') : null) });
+      theDay(V, { ride: V.mem.rides || (V.mem.rides = V.pick([['truth', 'correct', 'quiet', 'whotold'], ['quiet', 'whotold'], ['nothing', 'correct'], ['deny', 'whotold']])), count: V.mem.counts || (V.mem.counts = V.pick([['truth', 'sold', 'yes', 'truth', 'line'], ['sold', 'no', 'other', 'blank'], ['other', 'yes', 'line']])), say: (v, who, mode) => (who === 'rita' ? (paysHim(v, 'rita') ? say(v, 'glass', 'truth', 'glasspart', 'oweglass', 'leave') : say(v, 'oweglass', 'glasspart', 'nothing', 'leave')) : who === 'danny' ? (paysHim(v, 'danny') ? say(v, 'take') : say(v, 'refuse', 'no', 'leave')) : who === 'darren' ? say(v, 'sell', 'leave') : who === 'haigh' ? say(v, 'pay', 'truth', 'nothing', 'leave') : null) });
   },
   helper(V) {
     const does = V.mem.does === undefined ? (V.mem.does = V.chance(0.6)) : V.mem.does;
@@ -430,7 +435,7 @@ const KINDS = {
       M.burgles = !need['!broken'] && V.chance(need.broken || need['k:window'] || need['k:owned'] || need['k:frank'] || need.cut || need.gone ? 1 : 0.85);
       M.how = need['how:coat'] ? 'coat' : need.cut || need['how:stone'] ? 'stone' : V.pick(['stone', 'stone', 'coat']);
       M.careful = need.cut ? false : V.chance(0.4);
-      M.from = V.pick(need.seenbylaw ? [1327, 1330, 1340, 1345] : need['k:window:heard'] ? [1172, 1262, 1366, 1390] : [1136, 1160, 1180, 1192, 1202, 1262, 1290, 1330, 1352, 1395]);
+      M.from = V.pick(need.seenbylaw ? [1327, 1330, 1340, 1345] : need['k:window:heard'] ? [1200, 1262, 1356, 1390] : [1136, 1160, 1180, 1192, 1202, 1262, 1290, 1330, 1356, 1395]);
       const to = ['frank', 'office', 'ron', 'darren', 'danny', 'rita', 'ada', 'dock', 'police'].find((w) => need['w:' + w]);
       M.watch = need.sold || need['k:sold'] || to === 'danny' || to === 'darren' ? 'darren' : need.watchincoat || need.watchoncounter ? 'frank' : need.ronstold || need.ronhaswatch ? 'ron' : to || (g.mode === 'count' && V.chance(0.5) ? 'frank' : V.pick(['frank', 'office', 'ron', 'darren', 'rita', 'ada', 'dock', 'leave']));
       M.sly = need['cause:strong'] || need['cause:none'] || V.chance(0.15);
