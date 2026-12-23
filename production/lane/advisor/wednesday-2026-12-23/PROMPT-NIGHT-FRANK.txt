@@ -1,0 +1,15 @@
+/goal Put today's work into one game, measure whether it runs, then make Frank better. The goal is met only when it is 07:15, or ten hours of work have passed, and REPORT.md stands (print the clock now and the hours worked after every turn). Nobody answers questions; you decide.
+
+First save this text word for word as BRIEF.md and read it again after every summary; keep NOTES.md current. Keep the night light: at most three helpers in all, none for what you can do yourself.
+
+ROOM FIRST. These finished sessions are over; the owner agrees that you delete, and nothing else: C:\Users\Jafar\harrow\film\high1.mp4, ultra1.mp4, harrow_high_play.mp4, harrow_ultra_play.mp4; in C:\Users\Jafar\movement: chrome-profile, .chrome and the .mp4 files under plays; in C:\Users\Jafar\clothes: drive\chrome-profile, drive\.chrome and work\film, film2, film_try. Never through a link or junction. Stay above 15 GB free; the free space swings with Windows' memory file.
+
+1. ONE GAME, three hours at most. Copy C:\Users\Jafar\man here without its films, shots, rounds, ref, .chrome and work\build: it holds car, clothes, movement and the new people (FILES.md). Put the evening's street from C:\Users\Jafar\place into it (docs\JOIN.md: what is new, what to merge). Ten files were changed on both sides (main, world; world\far, ground, life, light, look, materials, mirror, town): merge three ways against C:\Users\Jafar\driving\game\src. How cloth and skin are lit: man wins. Key N stays the next hour; old and new man go to another key. Then place's bakes again (stay.mjs) and both sets of tests. Change nothing in the three folders you copy from.
+
+2. DOES IT RUN? The owner decides in the morning on this answer: write it into REPORT.md by 01:30, whatever comes after. You are alone on the PC. At 1920 x 1080 and 3440 x 1440; five o'clock, dusk, nine at night; before Rita's window, walking, driving; with two and with eight people within ten metres (man's four, twice). Pictures a second without a limit and with 60; how many come late; processor and card apart; three readings each. Then the dearest place again with a voice speaking without a stop (C:\Users\Jafar\tests, HELPERS.md, tools\voice.mjs). If it does not hold 60: what costs most, make that lighter (people further off first), measure again. Say plainly: yes, no, or yes with what given up.
+
+3. FRANK, for the rest of the night. The owner has looked at him and says: {HIS WORDS}. Put that first. Then what the blind rounds still name (man, NOTES.md, last rounds). Whole causes, not patches. Every two hours a fresh helper sees unlabelled pictures as in man's rounds; keep every version; go back when a later one is worse.
+
+I allow, in this folder: npm and pip packages, ffmpeg, your own Blender and Chrome. Nothing paid, no accounts, no system installs. Never open a folder named keys. Push nothing.
+
+At the end: PLAY.bat, one film of a minute (street at five, dusk, night), eight pictures of Frank, and REPORT.md, one page in plain words: does it run, what is good, what is not, what comes next.
