@@ -110,7 +110,7 @@
   {"id":"rita.blame.1","b":"blame","t":"{of}? What's it to me?","c":"k:blame"},
   {"id":"rita.help.1","b":"help","t":"What would you want for it?"},
   {"id":"rita.hit.1","b":"hit","d":"against her own grille, her glasses hanging off one ear","t":"That'll cost you. ... I'm not being clever. I'm telling you there's a price.","c":"k:blow"},
-  {"id":"rita.bye.1","b":"bye","t":"Good morning.","if":"!dark"},
+  {"id":"rita.bye.1","b":"bye","t":"Good morning.","if":"!dark !pm"},
   {"id":"rita.bye.2","b":"bye","if":"dark","t":"Goodnight, Mr Nowak."},
   {"id":"rita.enough.1","b":"enough","t":"I've a shop to open.","r":1},
   {"id":"rita.again.1","b":"again","t":"I've told you what I've told you.","r":1},
@@ -141,6 +141,16 @@
   {"id":"rita.boards.again.9","b":"boards.again","t":"Stand where you are. I can hear you from there.","if":"i:struck !i:madeup","d":"a hammer in her hand, and she keeps it there","r":1,"p":4},
   {"id":"rita.boards.open.1","b":"boards.open","t":"Twelve pounds for the pane. The other I've not priced yet. Stand off that step.","if":"i:struck !i:madeup broken","d":"a hammer in her hand, and she keeps it there","p":2,"c":"k:window"},
   {"id":"rita.boards.open.14","b":"boards.open","t":"I'm not open to you. You can say it to the glass.","if":"i:struck !i:madeup !broken","d":"winding the watches in her window, and she does not stop","p":4},
-  {"id":"rita.hit.2","b":"hit","t":"That's twice. I'm keeping count, Mr Nowak, I keep count of everything.","if":"i:struck","r":1,"c":"k:blow","p":1}
+  {"id":"rita.hit.2","b":"hit","t":"That's twice. I'm keeping count, Mr Nowak, I keep count of everything.","if":"i:struck","r":1,"c":"k:blow","p":1},
+  {"id":"rita.ask.self.1","b":"ask.self","t":"Rita Welburn. It's on the tickets.","r":1},
+  {"id":"rita.ask.want.1","b":"ask.want","t":"Fairview, before it rains.","r":1,"if":"talk:ride"},
+  {"id":"rita.ask.want.2","b":"ask.want","t":"What it's worth.","r":1},
+  {"id":"rita.ask.see.1","b":"ask.see","t":"I was at my sister's. I've been telling people that since eleven o'clock last night.","r":1,"if":"thu broken"},
+  {"id":"rita.ask.see.2","b":"ask.see","t":"I see who comes in, and what they've got under their coat.","r":1},
+  {"id":"rita.ask.why.1","b":"ask.why","t":"Because that's the price.","r":1},
+  {"id":"rita.ask.what.1","b":"ask.what","t":"You heard me the first time.","r":1},
+  {"id":"rita.hello.1","b":"hello","t":"Mr Nowak.","r":1},
+  {"id":"rita.ask.time.1","b":"ask.time","t":"{now}. Ask any of them in there and you'd get a different answer.","r":1},
+  {"id":"rita.bye.4","b":"bye","t":"Good afternoon.","if":"pm","r":1}
  ]
 }

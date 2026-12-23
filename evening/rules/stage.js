@@ -134,6 +134,7 @@ export function tokens(X, who) {
   on('late', isWed && S.min >= X.N.constable.beatFrom);
   on('early', isWed && S.min < X.N.constable.beatFrom);
   on('beforenine', !isWed && S.min < X.N.clock.nine);
+  on('pm', !isWed && S.min >= X.N.clock.noon);
   on('afternine', !isWed && S.min >= X.N.clock.nine);
   on('broken', W.window !== 'whole');
   on('boards', W.window === 'boarded');

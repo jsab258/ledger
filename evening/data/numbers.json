@@ -13,7 +13,7 @@
   "nightSoundFrom": 1125,
   "dayAgain": 1890, "thursdayFrom": 1800,
   "wake": 1935,
-  "nine": 1980,
+  "nine": 1980, "noon": 2160,
   "end": 2475,
   "lastEnd": 2490,
   "sleepFrom": 1200,

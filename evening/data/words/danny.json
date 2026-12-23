@@ -105,6 +105,18 @@
   {"id":"danny.ask.other.3","b":"ask.other","t":"Ask me one on cars.","r":1},
   {"id":"danny.ask.other.4","b":"ask.other","t":"That one's not in the day book, nephew.","r":1},
   {"id":"danny.small.3","b":"small","t":"Is that right.","r":1},
-  {"id":"danny.small.4","b":"small","t":"He says these things, Mrs Dunn.","r":1}
+  {"id":"danny.small.4","b":"small","t":"He says these things, Mrs Dunn.","r":1},
+  {"id":"danny.ask.self.1","b":"ask.self","t":"Danny Cammack. Nine years in car two. Ask Mrs Dunn, she had to count me.","r":1},
+  {"id":"danny.ask.see.1","b":"ask.see","t":"I've people who do that for me.","r":1},
+  {"id":"danny.ask.why.1","b":"ask.why","t":"Why not?","r":1},
+  {"id":"danny.ask.what.1","b":"ask.what","t":"He heard. Look at his face, Mrs Dunn.","r":1},
+  {"id":"danny.hello.1","b":"hello","t":"Hello, nephew. He's got manners, look.","r":1},
+  {"id":"danny.ask.time.1","b":"ask.time","t":"{now}. Mickey's never kept time either.","r":1},
+  {"id":"danny.counter.open.4","b":"counter.open","t":"Nephew. Sit down. No, you can't, can you, I'm on it.","d":"sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh"},
+  {"id":"danny.counter.open.5","b":"counter.open","t":"Here he is. Did they let you keep your laces?","if":"arrested k:taken","d":"sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh","c":"k:taken","p":1},
+  {"id":"danny.counter.open.6","b":"counter.open","t":"What have you done to that hand? Don't put it on the book, she'll charge you for the page.","if":"cut","d":"sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh","p":1},
+  {"id":"danny.counter.bye.2","b":"counter.bye","t":"Right. I've a car on a double yellow and a lad in it who can't reverse. Morning, all.","d":"off the counter, brushing crumbs onto the lino"},
+  {"id":"danny.counter.bye.3","b":"counter.bye","t":"Somebody wants to put something on that. ... Morning.","d":"stops at the door and looks up at the bare hook over the board"},
+  {"id":"danny.counter.take.3","b":"counter.take","t":"There. And the roof's still on. ... I'll have a lad on your rank now and again, nephew. You'll hardly see him.","d":"pushes it an inch towards him with one finger"}
  ]
 }

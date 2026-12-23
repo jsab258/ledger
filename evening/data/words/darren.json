@@ -107,6 +107,13 @@
   {"id":"darren.small.3","b":"small","t":"That's what I say.","r":1},
   {"id":"darren.small.4","b":"small","t":"Go on, I'm listening, I'm always listening.","r":1},
   {"id":"darren.idle.open.5","b":"idle.open","t":"I can hear you from here. Go on.","if":"i:struck !i:madeup","d":"keeps the width of a car between them","r":1,"p":4},
-  {"id":"darren.hit.2","b":"hit","t":"All right! All right. I've not said anything. I've not said anything yet.","if":"i:struck","r":1,"c":"k:blow","p":1}
+  {"id":"darren.hit.2","b":"hit","t":"All right! All right. I've not said anything. I've not said anything yet.","if":"i:struck","r":1,"c":"k:blow","p":1},
+  {"id":"darren.ask.self.1","b":"ask.self","t":"Darren. Milner. Everybody knows me, it's more or less what I do.","r":1},
+  {"id":"darren.ask.want.1","b":"ask.want","t":"Me? Nothing. A bag of chips.","r":1},
+  {"id":"darren.ask.see.1","b":"ask.see","t":"I see all sorts. What are you after?","r":1},
+  {"id":"darren.ask.why.1","b":"ask.why","t":"I don't know, do I? I only get told what.","r":1},
+  {"id":"darren.ask.what.1","b":"ask.what","t":"What? Did I say something?","r":1},
+  {"id":"darren.hello.1","b":"hello","t":"All right?","r":1},
+  {"id":"darren.ask.time.1","b":"ask.time","t":"Dunno. {now}? My pager's got it wrong.","r":1}
  ]
 }

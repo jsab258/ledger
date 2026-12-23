@@ -401,6 +401,7 @@ const WHAT = {
     put(X, { do: 'person', who, what: 'bangs on Mr Peart\'s door' });
     for (const h of heldBy(S, who).slice()) if (['wire', 'blow', 'window'].includes(h.kind)) tellOwn(X, who, 'peart', h, 'his door');
     r.stage = 'calling';
+    if (S.min < X.N.clock.wake) S.did.nextdoor = true;
     later(X, minutesIn(X.N.witness.callSeconds, X.N), 'called', who);
     moment(X, 'Ada went next door to ring');
   },

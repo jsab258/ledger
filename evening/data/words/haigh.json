@@ -9,7 +9,7 @@
  "lines": [
   {"id":"haigh.beat.open.1","b":"beat.open","if":"at:ritas","d":"a cough first, then round the corner with his torch down by his leg","t":"Now then. It's shut, that. ... You'll be Mickey's nephew. I'm on here nights. I try your door, so if you hear it rattle, that's me."},
   {"id":"haigh.beat.open.2","b":"beat.open","d":"a cough first, then round the corner with his torch down by his leg","t":"Now then. You'll be Mickey's nephew. I'm on here nights, ten while six. I try your door, so if you hear it rattle, that's me."},
-  {"id":"haigh.beat.ask.mickey.1","b":"beat.ask.mickey","t":"He'd have a flask out here for me, January. He never said anything, he just stood it on the sill."},
+  {"id":"haigh.beat.ask.mickey.1","b":"beat.ask.mickey","t":"He'd have a flask of tea out here for me, January. He never said anything, he just stood it on the sill."},
   {"id":"haigh.beat.ask.work.1","b":"beat.ask.work","t":"Doors. I try doors. Hundred and sixty, there and back."},
   {"id":"haigh.beat.bye.1","b":"beat.bye","t":"Goodnight, sir. I'll be round again."},
   {"id":"haigh.glass.open.1","b":"glass.open","if":"cause:named seenbylaw","d":"the torch on the glass, then on his face, then on his hands","t":"Now then, Mr Nowak. I was round that corner. I heard it go and I stood and watched the rest. Turn your pockets out on the sill for me.","c":"k:window:saw"},
@@ -87,7 +87,6 @@
   {"id":"haigh.insult.1","b":"insult","d":"writes one word","t":"I've had better off the boats.","c":"k:insult"},
   {"id":"haigh.truth.nothing.1","b":"truth.nothing","t":"I'd go in, sir, if I were you. It's going to rain."},
   {"id":"haigh.deny.1","b":"deny","t":"I hadn't asked, sir."},
-  {"id":"haigh.blame.1","b":"blame","t":"{of}? What about {of}?","c":"k:blame"},
   {"id":"haigh.pay.1","b":"pay","t":"Put that away, sir."},
   {"id":"haigh.nomoney.1","b":"nomoney","t":"Put that away, sir."},
   {"id":"haigh.nothing.1","b":"nothing","t":"It's a cold night for it."},
@@ -133,6 +132,14 @@
   {"id":"haigh.afternoon.fetched.truth.1","b":"afternoon.fetched.truth","t":"I'll write that down when we're sat. Coat."},
   {"id":"haigh.afternoon.fetched.nothing.1","b":"afternoon.fetched.nothing","t":"No. Well. Mind the step."},
   {"id":"haigh.afternoon.fetched.blame.1","b":"afternoon.fetched.blame","t":"'Says... {of}.' They'll enjoy that up there. Coat.","c":"k:blame"},
-  {"id":"haigh.afternoon.fetched.1","b":"afternoon.fetched","t":"You can tell them up there. Coat."}
+  {"id":"haigh.afternoon.fetched.1","b":"afternoon.fetched","t":"You can tell them up there. Coat."},
+  {"id":"haigh.ask.self.1","b":"ask.self","t":"Haigh, sir. The number's on my shoulder, if you want to write it down.","r":1},
+  {"id":"haigh.ask.want.1","b":"ask.want","t":"I want to go round once and find everything shut, sir.","r":1},
+  {"id":"haigh.ask.see.1","b":"ask.see","t":"I see what's there when I get there, sir, as a rule.","r":1},
+  {"id":"haigh.ask.why.1","b":"ask.why","t":"I only write down what, sir.","r":1},
+  {"id":"haigh.ask.what.1","b":"ask.what","t":"I'll say it slower if you like, sir.","r":1},
+  {"id":"haigh.hello.1","b":"hello","t":"Afternoon.","r":1,"if":"thu"},
+  {"id":"haigh.hello.2","b":"hello","t":"Evening.","r":1},
+  {"id":"haigh.ask.time.1","b":"ask.time","t":"{now} by mine, sir.","r":1}
  ]
 }

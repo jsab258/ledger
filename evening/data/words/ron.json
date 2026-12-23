@@ -109,6 +109,14 @@
   {"id":"ron.small.3","b":"small","t":"If you like, boss.","r":1},
   {"id":"ron.idle.open.7","b":"idle.open","t":"Boss.","if":"i:struck !i:madeup","d":"looks at Frank's hands, and not at him","r":1,"p":4},
   {"id":"ron.door.open.6","b":"door.open","t":"Boss.","if":"i:struck !i:madeup","d":"looks at Frank's hands, and not at him","r":1,"p":4},
-  {"id":"ron.hit.2","b":"hit","t":"I've said, boss.","if":"i:struck","d":"has him by the wrist again, for longer","r":1,"c":"k:blow","p":1}
+  {"id":"ron.hit.2","b":"hit","t":"I've said, boss.","if":"i:struck","d":"has him by the wrist again, for longer","r":1,"c":"k:blow","p":1},
+  {"id":"ron.ask.self.1","b":"ask.self","t":"Ron, boss.","r":1},
+  {"id":"ron.ask.want.1","b":"ask.want","t":"Nowt, boss. I'm all right.","r":1},
+  {"id":"ron.ask.see.1","b":"ask.see","t":"I look at the quay.","r":1},
+  {"id":"ron.ask.who.1","b":"ask.who","t":"I were looking at the quay, boss.","r":1},
+  {"id":"ron.ask.why.1","b":"ask.why","t":"I've not asked, boss.","r":1},
+  {"id":"ron.ask.what.1","b":"ask.what","t":"Nowt, boss.","r":1},
+  {"id":"ron.hello.1","b":"hello","t":"Boss.","r":1},
+  {"id":"ron.ask.time.1","b":"ask.time","t":"{now}, boss.","r":1}
  ]
 }

@@ -13,17 +13,17 @@ export function plain(text) {
 }
 const hit = (s, phrases) => phrases.some((p) => (p[0] === '^' ? s.startsWith(' ' + p.slice(1) + ' ') : s.includes(' ' + p + ' ')));
 const wordsIn = (p) => p.split(' ').length;
-// A phrase anywhere in the line; with ^ only at its beginning, with $ only at its end.
-const fitsIn = (s, p) => (p[0] === '^' ? s.startsWith(' ' + p.slice(1) + ' ') : p.endsWith('$') ? s.endsWith(' ' + p.slice(0, -1) + ' ') : s.includes(' ' + p + ' '));
+// A phrase anywhere in the line; with ^ only at its beginning, with $ only at its end, with = only when it is all he says.
+const fitsIn = (s, p) => (p[0] === '=' ? s === ' ' + p.slice(1) + ' ' : p[0] === '^' ? s.startsWith(' ' + p.slice(1) + ' ') : p.endsWith('$') ? s.endsWith(' ' + p.slice(0, -1) + ' ') : s.includes(' ' + p + ' '));
 // How many of the line's words belong to these phrases. A phrase inside a longer one that also fits is not counted twice.
 function weightOf(s, phrases) {
-  const got = phrases.filter((p) => fitsIn(s, p)).map((p) => p.replace(/[\^$]/g, ''));
+  const got = phrases.filter((p) => fitsIn(s, p)).map((p) => p.replace(/[\^$=]/g, ''));
   return got.filter((p, i) => !got.some((q, k) => k !== i && (' ' + q + ' ').includes(' ' + p + ' ') && (q !== p || k < i))).reduce((n, p) => n + wordsIn(p), 0);
 }
 export function topicOf(s, R) {
   let found = null, best = 0, where = -1;
   for (const t of R.topics) for (const w of t.any) {
-    const i = s.lastIndexOf(' ' + w + ' ');
+    const i = w[0] === '=' ? (s === ' ' + w.slice(1) + ' ' ? 0 : -1) : s.lastIndexOf(' ' + w + ' ');
     if (i < 0) continue;
     if (wordsIn(w) > best || (wordsIn(w) === best && i > where)) {
       best = wordsIn(w);
@@ -78,6 +78,8 @@ export function read(text, S, D) {
     } else if (r.act === 'pay') weigh(own, () => out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice) }));
     else weigh(own, () => out(r.act, { about: r.about || about || null }));
   }
+  // how much: of what, depends who he is looking at
+  if (R.howMuch.any.includes(s.trim()) && R.howMuch.of[t.who]) return out('ask', { about: t.who === 'rita' && S.things && S.things.window && S.things.window !== 'whole' ? 'window' : R.howMuch.of[t.who] });
   // a sum held out is an offer, however he puts it
   if (sum && hit(s, R.offers) && !hit(s, R.offersNot)) weigh(W.offer, () => out('pay', { pence: sum }));
   if (!asks && !hit(s, R.youNot)) weigh(weightOf(s, R.you) + W.name * (hit(s, R.you) ? 1 : 0), () => out('blame', { about: t.who }));
