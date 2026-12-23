@@ -38,9 +38,20 @@ export function drives(S, D) {
   out.push({ arrived: t.who === 'rita' ? 'sisters' : 'fairview' });
   return out;
 }
+// Where windows can be learnt by standing still.
+export const canStay = (S, D) => !S.talk && !S.trip && !S.over && ['lane', 'ritas', 'box'].includes(S.frank.at) && S.min >= D.numbers.clock.dusk && S.min < D.numbers.day.adaBed && !S.did.broke;
 // Play one action through the rules and gather all they said.
 export function play(step, S, action, D, each) {
   let state = S, out = [];
+  // an hour stood still: what comes and goes at the windows is told as it comes, and he is not asked in between
+  if (action.stay) {
+    for (let n = 0; n < 40 && state.min < S.min + D.numbers.clock.minutesPerHour && canStay(state, D); n++) {
+      const r = play(step, state, { until: S.min + D.numbers.clock.minutesPerHour }, D, each);
+      state = r.state;
+      out = out.concat(r.out);
+    }
+    return { state, out };
+  }
   const feed = (input) => {
     if (input.ifFree && (state.talk || state.over || state.trip || state.frank.at === 'station' || state.frank.at !== (input.at || 'way'))) return;
     const r = step(state, input, D);

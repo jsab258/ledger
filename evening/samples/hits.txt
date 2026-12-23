@@ -1,6 +1,10 @@
 Wed 17.00
-SHEILA DUNN (her coat on already, one glove): Rent's forty-five a week. The tin's found twenty-seven
-of it, and the tin's done. Eighteen pound by Friday, love, or the landlord has the keys.
+SHEILA DUNN (her coat on already, one glove): I'd have said this to your uncle, and he's dead, so
+it's you that gets it. You've had Mickey's keys since Monday, love, and you've car two, that was
+his. This is what comes with them.
+SHEILA DUNN (finds the place in the day book with the hand that has the glove on): Rent's forty-five
+a week. The tin's found twenty-seven of it, and the tin's done. Eighteen pound by Friday, love, or
+the landlord has the keys.
 SHEILA DUNN (brings a second book up from under the counter and opens it at one page): That's the
 other book. A hundred and fifty-six pounds, five names, and not one of them has it. This one's
 Darren Milner. Twenty-two. He's outside at half past six most nights, holding the wall up.
@@ -27,7 +31,7 @@ own door.
 
 Wed 17.16
 A man in a cardigan is unhooking the board outside the newsagent's.
-HERBERT PEART (at his board with a pole, watching the cars): Nephew Takes Wheel. ... Evening, Mr
+HERBERT PEART (at his board with a pole, watching the cars): Nephew Takes Over. ... Evening, Mr
 Nowak. Herbert Peart. I'm upstairs here if you ever want a late box of matches.
 Ada Vane's door, across the road.
 > Knock at Ada Vane's
@@ -169,8 +173,8 @@ envelope with a number on it, and your name's on the envelope. I'd sooner have h
 RITA WELBURN: I'm open at nine.
 
 Thu 08.25
-Mickey's. The counter, the board with two cars chalked on it, the photograph. Pauline is on the
-radio. Ron is out on the rank.
+Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
+says NEPHEW. Pauline is on the radio. Ron is out on the rank.
 
 Thu 08.45
 Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
@@ -189,8 +193,7 @@ Thu 09.15
 SHEILA DUNN: There's tea. I've had you taken off by a policeman from Mr Peart, with my pension,
 before I'd got my purse open.
     FRANK: Tell me about Mickey's watch.
-SHEILA DUNN: It was in Rita's. What's in Rita's this morning I couldn't tell you, there's a sheet of
-ply over it.
+SHEILA DUNN: I've been told where it isn't, love. Nobody's told me where it is.
     FRANK: What's Danny Cammack to this office?
 SHEILA DUNN: Danny Cammack. He drove car two nine years. He can read a day book upside down from
 where you're stood, so mind what's open.
@@ -210,6 +213,9 @@ so the number is the right way up for Frank): I'm told it's eighteen you want by
 pull that face, Mrs Dunn, I can read upside down. There's twenty. Call it an account, nephew.
 Twenty pounds, folded once, on the counter.
     FRANK: Get off that counter, Mr Cammack. While you can still climb down.
+Sheila has stopped adding up.
+Behind the glass Pauline has taken one earphone off.
+Ron is near enough to have heard that.
 DANNY CAMMACK: Ooh. Do that again, only stand up straighter. Mrs Dunn, did you see that? He went
 quite pale.
 > Hit
@@ -241,6 +247,9 @@ Thu 14.30
 BRIAN HAIGH (in his own mackintosh over his uniform trousers, unshaven): I should be in my bed. I'm
 told you put Danny Cammack on the floor this morning. I asked them to read me it twice. ... I've
 still to say it, sir. Ten o'clock tomorrow, at the station.
+BRIAN HAIGH: There's that, and there's the telephone. She walked across a road in her slippers in
+the dark to use somebody else's. I've put that in, I've put the slippers in. They'll want to talk
+about that before they talk about glass.
     FRANK: Then it's wrong. It wasn't me.
 BRIAN HAIGH: 'Says... it... wasn't... him.' You can tell it to the sergeant, he's a better listener.
 Ten o'clock.
@@ -269,8 +278,8 @@ I've had Herbert Peart in my shop holding a bag of ice on his face, and he said 
 wasn't the step, was it?
 
 Thu 16.44
-Mickey's. The counter, the board with two cars chalked on it, the photograph. Sheila is at her desk.
-Pauline is on the radio. Ron is out on the rank.
+Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
+says NEPHEW. Sheila is at her desk. Pauline is on the radio. Ron is out on the rank.
 
 Thu 16.47
 Mr Peart comes out of the phone box and does not look round.
@@ -286,14 +295,19 @@ SHEILA DUNN: So it's fourteen pounds short, and the woman with the clipboard com
 SHEILA DUNN: He stood where you're stood, that constable, with it signed. So that's on paper, and
 it's not my paper.
 SHEILA DUNN: You knocked Mr Peart down. He's sixty-two and he sells mints.
+SHEILA DUNN: Ada Vane's had to ring from Mr Peart's. Hers is hanging off the wall by its wire. I'm
+told whose hand that was, and I've to go on sitting here.
 SHEILA DUNN: Mr Peart knows. Whoever's bought a paper today knows.
 SHEILA DUNN: Danny Cammack knows. He said it to your face with his feet on my bench.
-SHEILA DUNN: You went past half the lane with a constable on your arm. I don't suppose I'm the only
-one been told.
 SHEILA DUNN (turns the day book round to face him): Wednesday's got no line from you at all. Do I
 leave it like that, or does something go there?
     FRANK: Put: went out for some air.
 SHEILA DUNN (writes it, and blots it): That's what you said, so that's what it says.
+SHEILA DUNN (takes car two's key off its nail and drops it in the envelope with the landlord's name
+on): She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll
+be walking, love, while it's made up. ... He never once had to put that in an envelope.
+Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on
+it.
 SHEILA DUNN (her coat again, the same button): That's the bus. I'll be in at half past eight. Turn
 that fire off.
 
@@ -336,3 +350,4 @@ THE LEDGER
   Thu 17.15  Left Danny Cammack's twenty for him to fetch.
   Thu 17.15  £14 short.
   Thu 17.15  Wednesday, in Sheila's book: 'Went out for some air.'
+  Thu 17.15  Car two's key went in the landlord's envelope, against what is missing.

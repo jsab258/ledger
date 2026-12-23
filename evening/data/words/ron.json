@@ -53,7 +53,7 @@
   {"id":"ron.truth.nothing.1","b":"truth.nothing","t":"Right, boss."},
   {"id":"ron.ask.mickey.1","b":"ask.mickey","t":"He were at that desk. I come in at seven and he were at that desk. I thought he were reading."},
   {"id":"ron.ask.watch.1","b":"ask.watch","if":"!gone !broken !ronstold","t":"It's in Rita's window. ... I've seen it."},
-  {"id":"ron.ask.watch.2","b":"ask.watch","if":"ronstold !w:ron","t":"I'll not get it back now, will I."},
+  {"id":"ron.ask.watch.2","b":"ask.watch","if":"ronstold !w:ron !w:rita !w:window","t":"I'll not get it back now, will I."},
   {"id":"ron.ask.watch.3","b":"ask.watch","if":"w:ron","t":"It loses. I put it right by the hooter."},
   {"id":"ron.ask.watch.4","b":"ask.watch","t":"There were one in Rita's."},
   {"id":"ron.ask.danny.1","b":"ask.danny","t":"He were a good driver. Never once late."},
@@ -150,6 +150,23 @@
   {"id":"ron.ask.heard.1","b":"ask.heard","t":"Same as you, boss.","r":1,"if":"k:window","c":"k:window"},
   {"id":"ron.ask.heard.2","b":"ask.heard","t":"Nowt.","r":1},
   {"id":"ron.ask.me.1","b":"ask.me","t":"I think what you tell me, boss.","r":1},
-  {"id":"ron.ask.told.1","b":"ask.told","t":"No, boss.","r":1}
+  {"id":"ron.ask.told.1","b":"ask.told","t":"No, boss.","r":1},
+  {"id":"ron.ask.watch.5","b":"ask.watch","if":"ronstold w:rita|w:window broke","t":"She's got it back. It can stop there. I'd sooner it were there than nowhere."},
+  {"id":"ron.ticket.open.4","d":"takes his cap off, and there is a pawn ticket folded in the band of it","b":"ticket.open","if":"k:owned:party !w:rita !w:window !w:police","p":2,"c":"k:owned k:ticket","t":"You told me yours, boss. So. ... It were me put that watch in there. It were his, and it were me. For his flowers. I ought to have said it last night, when you said."},
+  {"id":"ron.ticket.open.5","d":"takes his cap off, and there is a pawn ticket folded in the band of it","b":"ticket.open","if":"w:rita|w:window broke !k:owned:party","p":2,"c":"k:window k:ticket","t":"Rita's been to see me, boss. That watch has been out of her window and it's back. It were Mickey's. ... It were me put it in there. For his flowers. I'd not told anybody."},
+  {"id":"ron.ticket.open.6","d":"takes his cap off, and there is a pawn ticket folded in the band of it","b":"ticket.open","if":"k:owned:party w:rita|w:window","p":3,"c":"k:owned k:ticket","t":"Rita says she's got it back, boss. I'd not slept, after what you told me. ... It were me put it in there. For his flowers. I should have said last night."},
+  {"id":"ron.askback.1","b":"askback","t":"{Deal}, boss? Is that it?","r":1},
+  {"id":"ron.notthat.1","b":"notthat","t":"Right, boss.","r":1},
+  {"id":"ron.ask.death.1","b":"ask.death","r":1,"t":"He were at that desk with the lamp on. I put his pen down for him."},
+  {"id":"ron.care.1","b":"care","r":1,"t":"I'm all right, boss. ... I'm better stood up."},
+  {"id":"ron.ask.stand.1","b":"ask.stand","r":1,"t":"Somebody should, boss."},
+  {"id":"ron.ask.paidwage.1","b":"ask.paidwage","r":1,"t":"I've had me dinner, boss."},
+  {"id":"ron.ask.job.1","b":"ask.job","r":1,"t":"I don't drive, boss. I sit in her of a morning so she'll start."},
+  {"id":"ron.rob.1","b":"rob","t":"There's two pound on me, boss. You've only to ask.","r":1},
+  {"id":"ron.work.boxes.1","b":"work.boxes","t":"She's left a note on the spike, boss. Brenda's boxes, for Fairview. Two pound. I'll lift 'em in for you."},
+  {"id":"ron.work.returns.1","b":"work.returns","t":"There's Peart's returns, for the station. A pound. I'll lift 'em in for you."},
+  {"id":"ron.work.yes.1","b":"work.yes","r":1,"t":"I'll get the back door."},
+  {"id":"ron.ask.fare.1","b":"ask.fare","r":1,"t":"There's nowt on the spike, boss. I've looked."},
+  {"id":"ron.idle.open.w1","b":"idle.open","if":"thu k:wire","p":2,"c":"k:wire","t":"I've been over to look at that wire, boss. I can't do owt with it. She stood and held the torch for me."}
  ]
 }

@@ -1,5 +1,5 @@
 // The ones who deal: Rita and her window, Darren who sells what he hears, Danny on the counter, Brenda who has it from everybody.
-import { put, say, sayFirst, warm, moment, person, wed, has, later, inOffice } from './stage.js';
+import { put, say, sayFirst, tokens, warm, moment, person, wed, has, later, inOffice } from './stage.js';
 import { watchGoes, ownsUp, blames, denies, kindTo, threatens } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { happened, hold, best, heldBy, named } from './minds.js';
@@ -87,6 +87,9 @@ export const RITA = {
           // Ada has been across with it, now that she has seen him do it
           watchGoes(X, 'rita');
           S.did.watchback = true;
+          S.did.adaback = true;
+          put(X, { do: 'person', who: 'ada', what: 'comes over the road with something in a tea towel' });
+          sayFirst(X, 'rita', ['adaback']);
           noteDown(S, 'day', 'watchback', { line: 'watch.adaback' });
         }
         return;
@@ -161,7 +164,7 @@ export const RITA = {
       return;
     }
     if (A.act === 'threaten') {
-      threatens(X, 'rita');
+      threatens(X, 'rita', A.own);
       warm(X, 'rita', -X.N.word.threatCosts);
       return void sayFirst(X, 'rita', [m + '.threaten', 'threaten']);
     }
@@ -230,6 +233,8 @@ export const DARREN = {
       return void sayFirst(X, 'darren', ['debt.search']);
     }
     if (A.act === 'sell') {
+      // he cannot sell what he has not got in his hand
+      if (S.things.watch !== 'frank') return void sayFirst(X, 'darren', ['nosell']);
       watchGoes(X, 'darren');
       flow(S, X.N.money.watch, 'darren', 'frank', 'sold');
       put(X, { do: 'purse', pence: S.frank.pence });
@@ -307,6 +312,15 @@ export const DANNY = {
       moment(X, 'Danny said: ' + key);
       break;
     }
+    // Rita pays him so that nobody does that to her: there is no money for the man who did
+    if (tokens(X, 'danny')['k:blow>rita'] && !person(X, 'rita').did.madeup) {
+      S.did.notwenty = true;
+      say(X, 'danny', 'counter.none');
+      noteDown(S, 'day', 'twenty', { line: 'twenty.none' });
+      moment(X, 'Danny lent him nothing');
+      return;
+    }
+    S.did.tenmore = !!tokens(X, 'danny')['k:blow>jason'] && !person(X, 'jason').did.madeup;
     say(X, 'danny', 'counter.twenty');
     S.did.twentylies = true;
     const lay = happened(S, 'twenty', { by: 'danny', on: 'frank' });
@@ -316,6 +330,11 @@ export const DANNY = {
   },
   answer(X, A) {
     const S = X.S;
+    if (S.did.notwenty && ['take', 'yes', 'refuse', 'no', 'leave'].includes(A.act)) {
+      if (A.act !== 'leave') return void sayFirst(X, 'danny', ['counter.none.again']);
+      sayFirst(X, 'danny', ['counter.none.leave']);
+      return void endTalk(X);
+    }
     if (A.act === 'take' || A.act === 'yes') {
       takesTwenty(X);
       sayFirst(X, 'danny', ['counter.take']);
@@ -347,7 +366,7 @@ export const DANNY = {
       if (A.act === 'deny') denies(X, 'danny');
       if (A.act === 'blame' && A.about === 'danny') return void generic(X, 'danny', A);
       if (A.act === 'blame') blames(X, 'danny', A.about || 'darren');
-      if (A.act === 'threaten') threatens(X, 'danny');
+      if (A.act === 'threaten') threatens(X, 'danny', A.own);
       return void (sayFirst(X, 'danny', ['counter.' + A.act + '.' + (A.act === 'blame' ? A.about : key), 'counter.' + A.act, A.act]) || generic(X, 'danny', { act: 'other' }));
     }
     generic(X, 'danny', A);

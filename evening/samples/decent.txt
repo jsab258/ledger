@@ -1,6 +1,10 @@
 Wed 17.00
-SHEILA DUNN (her coat on already, one glove): Rent's forty-five a week. The tin's found twenty-seven
-of it, and the tin's done. Eighteen pound by Friday, love, or the landlord has the keys.
+SHEILA DUNN (her coat on already, one glove): I'd have said this to your uncle, and he's dead, so
+it's you that gets it. You've had Mickey's keys since Monday, love, and you've car two, that was
+his. This is what comes with them.
+SHEILA DUNN (finds the place in the day book with the hand that has the glove on): Rent's forty-five
+a week. The tin's found twenty-seven of it, and the tin's done. Eighteen pound by Friday, love, or
+the landlord has the keys.
 SHEILA DUNN (brings a second book up from under the counter and opens it at one page): That's the
 other book. A hundred and fifty-six pounds, five names, and not one of them has it. This one's
 Darren Milner. Twenty-two. He's outside at half past six most nights, holding the wall up.
@@ -15,7 +19,7 @@ own door.
 
 Wed 17.16
 A man in a cardigan is unhooking the board outside the newsagent's.
-HERBERT PEART (at his board with a pole, watching the cars): Nephew Takes Wheel. ... Evening, Mr
+HERBERT PEART (at his board with a pole, watching the cars): Nephew Takes Over. ... Evening, Mr
 Nowak. Herbert Peart. I'm upstairs here if you ever want a late box of matches.
 Ada Vane's door, across the road.
 > Knock at Ada Vane's
@@ -71,6 +75,7 @@ Wed 18.10
 RITA WELBURN: Three pounds. There's the slippers, look. She puts them out so the cabs can find her.
 Goodnight, Mr Nowak.
 She goes in by the back. Somebody has the television on.
+In his pocket: seven pounds. The rent wants eleven pounds more.
 
 Wed 18.28
 DARREN MILNER (out of the dark by the phone box with his collar up): Mr Nowak. So listen, that was
@@ -174,6 +179,8 @@ Wed 22.08
 BRIAN HAIGH (the torch on the glass, then on his face): Now then. Would you be Mr Nowak? I've been
 given that name in connection with this. Turn your pockets out on the sill for me.
     FRANK: It was me. You needn't look any further.
+Over the road Ada Vane's window is up two inches at the bottom.
+Over the newsagent's a window is open, and the wireless in it has gone down.
 BRIAN HAIGH (takes the watch, and wraps it in his handkerchief): Well, that's saved us both a night.
 Get your coat. There's a form, and the sergeant'll want to look at you, and I'll have you back here
 by one.
@@ -182,6 +189,8 @@ They walk. It is a quarter of an hour, and nobody says anything.
 A room with a bench, a mug, a form. A light that stays on.
 
 Wed 23.38
+A card is read out to him, and he is asked does he understand it, and he says he does. They let him
+go before it is light. He walks down the hill to Mickey's.
 Mickey's. The strip light hums.
 > Go up to bed
 He goes up, and sleeps in his shirt.
@@ -196,6 +205,7 @@ ADA VANE (at her door with her hat in her hand): I've been at that window since 
 stood there with her broom and I've not seen you go near her.
     FRANK: It was me. I'm eleven pounds short, and there was Mickey's watch sat in that window with a
     price on it. That's all the reason there is.
+Ron is near enough to have heard that.
 ADA VANE: I know it was. I'll be saying the same, only I'll be saying it to them.
     FRANK: I'm sorry for it. I was sorry when I heard it go.
 ADA VANE: Then go across the road and be it over there.
@@ -212,6 +222,7 @@ pane.
     FRANK: There's four now. You'll have the rest.
 RITA WELBURN: Four. That's a corner of it. I'll write the other eight down where you can't see me do
 it.
+In his pocket: three pounds. The rent wants fifteen pounds more.
     FRANK: Let me take the weight of that.
 RITA WELBURN (drives a nail while he holds the board): Up your end. There. People have walked past
 me all morning with their collars up.
@@ -224,14 +235,15 @@ Thu 08.45
 Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
 
 Thu 08.50
-Mickey's. The counter, the board with two cars chalked on it, the photograph. Pauline is on the
-radio. Ron is out on the rank.
+Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
+says NEPHEW. Pauline is on the radio. Ron is out on the rank.
 
 Thu 09.00
 RON KIRBY (takes his cap off, and there is a pawn ticket folded in the band of it): Rita's been to
 see me, boss. They've a watch in an envelope up at that station. It were Mickey's. ... It were me
 put it in her window. For his flowers. I'd not told anybody.
     FRANK: It was me, Ron. At Rita's.
+Behind the glass Pauline has taken one earphone off.
 RON KIRBY: Aye. ... I saw you go up the road with him, boss. I kept the door on the latch.
     FRANK: I'm sorry, Ron.
 RON KIRBY: It's only a watch.
@@ -259,6 +271,9 @@ SHEILA DUNN: I've not change for that.
 DANNY CAMMACK: I know you've not. I've read your book. ... Call it an account, nephew.
 Twenty pounds, folded once, on the counter.
     FRANK: It was me, Mr Cammack. What of it?
+Sheila has stopped adding up.
+Behind the glass Pauline has taken one earphone off.
+Ron is near enough to have heard that.
 DANNY CAMMACK: Well, you're no use to me, are you? I'd a whole speech. I'd practised it in the car.
     FRANK: Put it away, Mr Cammack. I don't sell my rank.
 DANNY CAMMACK (picks it up slowly, as if it had been hot and might have cooled): Mickey would've
@@ -285,8 +300,7 @@ SHEILA DUNN: Mind the bucket.
 Thu 14.00
 SHEILA DUNN (does not stop writing): Yes, love.
     FRANK: Tell me about Mickey's watch.
-SHEILA DUNN: It was in Rita's. What's in Rita's this morning I couldn't tell you, there's a sheet of
-ply over it.
+SHEILA DUNN: I've been told where it isn't, love. Nobody's told me where it is.
     FRANK: What was he like, to work for?
 SHEILA DUNN: Thirty-one years I sat across from him. He'd start a sentence Monday and I'd have the
 end of it by Thursday.
@@ -324,10 +338,11 @@ Thu 16.25
 BRENDA LAVERACK: Three pounds, and there's a bit of haddock in that paper for your tea. It's this
 morning's. I'll be an hour, don't wait, he likes to talk.
 A brass plate by a green door. It takes her a while to get to it.
+In his pocket: six pounds. The rent wants twelve pounds more.
 
 Thu 17.03
-Mickey's. The counter, the board with two cars chalked on it, the photograph. Sheila is at her desk.
-Pauline is on the radio. Ron is out on the rank.
+Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
+says NEPHEW. Sheila is at her desk. Pauline is on the radio. Ron is out on the rank.
 
 Thu 17.15
 SHEILA DUNN (turns the wireless down): That's quarter past. On the counter, love, notes this side
@@ -345,7 +360,14 @@ one been told.
 SHEILA DUNN (turns the day book round to face him): Wednesday. Quarter to six, Welburn, three
 pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?
     FRANK: Put: one window, Welburn's. F. Nowak.
+Behind the glass Pauline has taken one earphone off.
+Ron is near enough to have heard that.
 SHEILA DUNN (writes it, and blots it): If you like. It's only ink.
+SHEILA DUNN (takes car two's key off its nail and drops it in the envelope with the landlord's name
+on): She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll
+be walking, love, while it's made up. ... He never once had to put that in an envelope.
+Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on
+it.
 SHEILA DUNN (her coat again, the same button): That's the bus. I'll be in at half past eight. Turn
 that fire off.
 
@@ -394,3 +416,4 @@ THE LEDGER
   Thu 17.15  £12 short.
   Thu 17.15  Told Sheila it was him.
   Thu 17.15  Wednesday, in Sheila's book: 'One window, Welburn's. F. Nowak.'
+  Thu 17.15  Car two's key went in the landlord's envelope, against what is missing.

@@ -49,7 +49,7 @@
   {"id":"darren.idle.bye.1","b":"idle.bye","t":"See you, Mr Nowak."},
   {"id":"darren.ask.mickey.1","b":"ask.mickey","t":"He let me sit in the yard when it rained. He'd not say I could, he never said, he'd just leave the gate."},
   {"id":"darren.ask.watch.1","b":"ask.watch","if":"!gone","t":"Nine pound. I'm serious. I'd not wear it, I'd know what to do with it."},
-  {"id":"darren.ask.watch.2","b":"ask.watch","if":"gone !sold","t":"It's gone from there, that's all I know, there's just the blue bit it sat on.","c":"broken"},
+  {"id":"darren.ask.watch.2","b":"ask.watch","if":"gone !sold !w:rita","t":"It's gone from there, that's all I know, there's just the blue bit it sat on.","c":"broken"},
   {"id":"darren.ask.watch.3","b":"ask.watch","if":"sold","t":"It went to a good home. Well. It went to a home.","c":"k:sold"},
   {"id":"darren.ask.window.1","b":"ask.window","if":"broken","t":"It's a hole, mate. You can see right in, you can see her kettle. I never knew she'd a kettle.","c":"broken"},
   {"id":"darren.ask.window.2","b":"ask.window","t":"I've had my nose on it that often there's a mark, that's me, that mark."},
@@ -154,6 +154,21 @@
   {"id":"darren.ask.me.1","b":"ask.me","t":"Me? I don't think anything. ... It was, though, wasn't it?","r":1,"if":"k:frank","c":"k:window k:frank"},
   {"id":"darren.ask.me.2","b":"ask.me","t":"Was what? What've you done? ... No, don't tell me. What?","r":1},
   {"id":"darren.ask.told.1","b":"ask.told","t":"I might have said it near somebody. I never said it to them.","r":1},
-  {"id":"darren.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know. {winsrc} said. ... You want to stop saying it, though. You don't have to say it to everybody."}
+  {"id":"darren.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know. {winsrc} said. ... You want to stop saying it, though. You don't have to say it to everybody."},
+  {"id":"darren.nosell.1","b":"nosell","if":"!gone","r":1,"t":"Have you got it on you, though? You've not. I can see it from here, it's in the window with the light on it. You bring it me and I'll give you nine."},
+  {"id":"darren.nosell.2","b":"nosell","if":"gone","r":1,"t":"You've not got it on you, have you? I'd have to have it in my hand. I'd have to have it ticking."},
+  {"id":"darren.askback.1","b":"askback","t":"Hang on, hang on. {Deal}? Are you saying that, or is that you just talking?","r":1},
+  {"id":"darren.notthat.1","b":"notthat","t":"No. Right. I didn't think so. I'd got quite excited.","r":1},
+  {"id":"darren.ask.death.1","b":"ask.death","r":1,"t":"At his desk, wasn't it. I'd seen him that night, I was stood on the wall, and he sort of lifted his hand. I never lifted mine. I'd a chip in it."},
+  {"id":"darren.care.1","b":"care","r":1,"t":"I'd some scraps at dinner. ... Why, have you got something? ... No, I'm all right. Ta, though. Nobody asks that."},
+  {"id":"darren.ask.stand.1","b":"ask.stand","r":1,"t":"It's under the lamp, isn't it. You get a bit of warm off the lamp."},
+  {"id":"darren.ask.job.1","b":"ask.job","r":1,"t":"Me? For you? ... I'd want a hat. ... No, I'd be no good, I'd stop for everybody."},
+  {"id":"darren.rob.1","b":"rob","r":1,"d":"turns out one pocket, and then the other","t":"There's my comb, there's my pager, there's forty pence. That's all there is of me. You can have the comb."},
+  {"id":"darren.debt.open.3","b":"debt.open","if":"i:struck !i:madeup","p":4,"c":"k:blow","d":"stops with the lamp between them and one arm up","t":"Don't. Don't, I've got something. I've not got the twenty-two, you know I've not, but I've got something for you and it's better than money, and then you'll not need to, will you?"},
+  {"id":"darren.debt.open.4","b":"debt.open","if":"i:struck i:madeup","p":4,"c":"k:blow","d":"out of the dark by the phone box with his collar up, and not as near as he might","t":"Mr Nowak. No, you said sorry, it's forgotten, is that. So listen, I've still not got twenty-two, but I've got something. I was going to keep it, and I thought, no, he said sorry."},
+  {"id":"darren.debt.open.5","b":"debt.open","if":"k:hisblow !i:struck","p":3,"c":"k:blow","d":"round the lamp the long way, with his hands where they can be seen","t":"Mr Nowak. I've seen you've had a busy afternoon, I'm not saying anything. So listen, twenty-two, I've not got it, and before you do anything, I've got something else, it's better, it's better than money."},
+  {"id":"darren.debt.open.6","b":"debt.open","if":"i:threatened !i:struck","p":3,"c":"k:threat","d":"out of the dark by the phone box, and stops three yards off","t":"Mr Nowak. I heard you before, what you said, I heard all of it. I've not got the twenty-two. I've got something for you, though, and it's better than money, so you'll not have to, will you?"},
+  {"id":"darren.debt.open.7","b":"debt.open","if":"i:met early !i:struck !i:threatened","p":1,"d":"looks up the street and down it before he says anything","t":"So listen. Twenty-two. I've not got it, nobody's got it at this time of day. I've got something, though. I was saving it for when it got dark, it sounds better in the dark."},
+  {"id":"darren.debt.news.2","b":"debt.news","if":"!ritagone","p":1,"c":"k:ritaout","t":"Rita's off to her sister's at a quarter to six. Not back till eleven. She told me herself so I'd not be stood there like a lemon, and there's Mickey's watch in that window with a light on it, and I'd give nine pound for that watch, I would, tonight, cash. I'm only saying."}
  ]
 }

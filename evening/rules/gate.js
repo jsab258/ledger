@@ -128,7 +128,12 @@ export function gate(S, D, who, text) {
     for (const w of his.map((x) => x.replace(/[.\s]+$/, ''))) if (w) t = t.split(w).join('');
   }
   if (S.want.message && T['k:message']) t = t.split(S.want.message).join('');
-  if (S.count && S.count.teller === who) for (const p of [S.count.purse, S.count.purse - D.numbers.money.rent, S.frank.pence, D.numbers.money.rent - S.frank.pence, S.frank.pence - D.numbers.money.rent, S.count.short]) if (p > 0) for (const n of figuresIn(sumWords(p, D), D)) K.figures[n] = true;
+  for (const h of heldBy(S, who)) if (h.kind === 'threat' && h.slots.words) t = t.split(h.slots.words.replace(/[.\s]+$/, '')).join('').split(h.slots.words.split(/[.?!]/)[0].trim()).join('');
+  const counts = []; // what lies on the counter is there to be counted
+  if (S.count && S.count.teller === who) for (const p of [S.count.purse, S.count.purse - D.numbers.money.rent, S.frank.pence, D.numbers.money.rent - S.frank.pence, S.frank.pence - D.numbers.money.rent, S.count.short]) if (p > 0) {
+    for (const n of figuresIn(sumWords(p, D), D)) K.figures[n] = true;
+    counts.push(sumWords(p, D), sumWords(p, D).replace(/^./, (c) => c.toUpperCase()));
+  }
   // what he holds tonight brings its own names, hours and sums with it
   for (const h of heldBy(S, who)) {
     const ev = S.events.find((e) => e.id === h.ev);
@@ -144,6 +149,7 @@ export function gate(S, D, who, text) {
   hours[clockWords(S.min, D)] = true;
   for (const c of clocksIn(t, D)) if (!hours[c]) return no('an hour nobody gave him', c);
   const page = sheet(S, D, who), may = K.may.concat(page.knows, page.decided);
+  for (const g of counts) t = t.split(g).join('');
   for (const s of sentences(t)) {
     let known = false;
     const p = plain(s) + '|' + plain(s.replace(/['\u2019]s\b/g, '')), asks = s.trim().endsWith('?');

@@ -96,14 +96,15 @@ function offerButtons() {
     for (const c of does) add(c.says, '', { choose: c.id }, 'hands');
     return;
   }
-  if (bedtime(S, DATA)) add((DATA.street.places[S.frank.at] || {}).away ? 'Drive home, and up to bed' : 'Go in, and up to bed', '', { bed: true });
-  if ((DATA.street.places[S.frank.at] || {}).away) add('Drive back to the rank', '', { go: 'rank' });
   add('Wait and see what comes', 'Up to an hour, or until something happens near him', { wait: true });
+  if (canStay(S, DATA)) add('Stand here for an hour and learn the windows', '', { stay: true });
   if (last.hands.length) group('Here');
   for (const h of last.hands) add(handLabel(h), '', Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {}), ['break', 'take', 'drive', 'throw'].includes(h.act) ? 'hands' : '');
   group('Go to');
   for (const p of placesFrom(S, DATA)) add(PLACES.goto[p], '', { go: p, run: el('run').checked });
   group('Or');
+  if (bedtime(S, DATA)) add((DATA.street.places[S.frank.at] || {}).away ? 'Drive home, and up to bed' : 'Go in, and up to bed', '', { bed: true });
+  if ((DATA.street.places[S.frank.at] || {}).away) add('Drive back to the rank', '', { go: 'rank' });
   if (S.min < DATA.numbers.clock.dusk) add('Wait ten minutes', '', { wait: 20 });
   else add('Wait two minutes', '', { wait: 4 });
 }
@@ -139,7 +140,7 @@ function startEvening(s) {
   S = r.state;
   last = r.out.filter((o) => o.do === 'choices').pop();
   MEM.shown = S.min;
-  paintLines([{ kind: 'head', text: clockText(S.min, DATA) }, { kind: 'see', text: 'October 1990. A minicab office on Quay Street, three days after the boat. ' + PLACES.places.mickeys.day }].concat(narrate(S, S, r.out, DATA, PLACES, MEM)));
+  paintLines([{ kind: 'head', text: clockText(S.min, DATA) }, { kind: 'see', text: PLACES.intro + ' ' + PLACES.places.mickeys.day }, { kind: 'see', text: purseText(S, DATA, PLACES) }].concat(narrate(S, S, r.out, DATA, PLACES, MEM)));
   showSide();
   offerButtons();
   keepIt();

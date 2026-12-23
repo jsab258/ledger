@@ -187,6 +187,12 @@
   {"id":"brenda.ask.me.1","b":"ask.me","t":"I do, love. I'm sorry. I'd a lovely time this morning thinking it wasn't.","r":1,"if":"k:frank","c":"k:window k:frank"},
   {"id":"brenda.ask.me.2","b":"ask.me","t":"Do I think what was you? What have I missed?","r":1},
   {"id":"brenda.ask.told.1","b":"ask.told","t":"Only who's been in.","r":1},
-  {"id":"brenda.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know, love. ... I know you did. Only I was enjoying not being sure."}
+  {"id":"brenda.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know, love. ... I know you did. Only I was enjoying not being sure."},
+  {"id":"brenda.askback.1","b":"askback","t":"Hold on, love, I've fish in my ears. {Deal}? Is that what you said?","r":1},
+  {"id":"brenda.notthat.1","b":"notthat","t":"I thought, that's never what he said.","r":1},
+  {"id":"brenda.ask.death.1","b":"ask.death","r":1,"t":"Sat at that desk, and nobody with him. I took a tray of fishcakes round and none of them could touch one, so I stood there and had three."},
+  {"id":"brenda.care.1","b":"care","r":1,"t":"Me? My feet are killing me and my Dennis has got his chest. I'm grand, love. You're the first today."},
+  {"id":"brenda.rob.1","b":"rob","t":"Look! Four pound ten and some scales! The bank has it at four. You cheeky beggar. I'll not tell anybody that, I'd be ashamed for you.","r":1,"d":"bangs the till open herself"},
+  {"id":"brenda.idle.open.w1","b":"idle.open","if":"thu k:wire k:frank|k:hisblow","p":3,"c":"k:wire","d":"does not stop what she is doing with the knife","t":"I took her a bit of plaice round, Ada Vane. She'd put a cushion over it. Over the wire. So she'd not have to look at it."}
  ]
 }

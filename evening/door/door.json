@@ -24,13 +24,14 @@
   "skip": { "is": ["until", "why"], "for": "hours go by: sleep, sleepout, station (a night there) or stationday (an afternoon)." },
   "frank": { "is": ["at"], "for": "he is put somewhere: back at Mickey's in the morning." },
   "view": { "is": ["from"], "for": "he looks out of somebody's window." },
+  "unheard": { "is": ["to"], "for": "what he typed was not understood, and the one he said it to says so. A picture may show it on the face." },
   "nothing": { "is": ["act", "on"], "for": "that cannot be done here: a locked door, a dark house." },
   "end": { "is": ["paid", "short", "owed"], "for": "the evening is over." },
   "fault": { "is": ["line", "claims"], "for": "never seen by a player: a written line claimed what its speaker does not hold. A check fails on it." }
  },
- "things": { "ritaWindow": ["broken", "boarded"], "watch": ["window", "frank", "office", "ron", "darren", "danny", "rita", "ada", "dock", "police"], "hand": ["cut"], "car": ["dented", "stove in"], "adaPhone": ["dead"], "twenty": ["on the counter", "taken", "back in his pocket"], "suit": ["pledged"], "ritaLamp": ["out"], "flask": ["empty"] },
+ "things": { "ritaWindow": ["broken", "boarded"], "watch": ["window", "frank", "office", "ron", "darren", "danny", "rita", "ada", "dock", "police"], "hand": ["cut"], "car": ["dented", "stove in"], "adaPhone": ["dead"], "twenty": ["on the counter", "taken", "back in his pocket"], "suit": ["pledged"], "ritaLamp": ["out"], "flask": ["full", "empty"], "work": ["boxes", "returns"], "board": ["rubbed", "named"] },
  "person": [
-  "knocks on her window and points at her door", "takes in his board", "goes for her bus", "looks at her watch and goes for the bus", "sits back",
+  "knocks on her window and points at her door", "takes in his board", "is near enough to hear", "gets into the other car", "comes over the road with something in a tea towel", "goes for her bus", "looks at her watch and goes for the bus", "sits back",
   "takes a place at the window", "leaves the window", "is at the window", "is not at the window", "is at the phone box", "is at Mickey's door",
   "comes to the window", "stands quite still and looks", "is back at the window, and sees", "stands up straight and looks", "stops talking and looks", "looks away", "stays at her window, looking at him",
   "goes to her telephone", "goes next door", "bangs on Mr Peart's door", "is on the telephone", "puts the telephone down",

@@ -34,7 +34,7 @@ HE GOES HOME AND LETS HER RING.
   Frank:    Mrs Welburn.
   Welburn:  I'm open at nine.
   [Thu 08.25]
-  ~ Mickey's. The counter, the board with two cars chalked on it, the photograph. Pauline is on the radio. Ron is out on the rank.
+  ~ Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two says NEPHEW. Pauline is on the radio. Ron is out on the rank.
   [Thu 08.45]
   ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
   [Thu 09.00]
@@ -79,18 +79,23 @@ HE GOES HOME AND LETS HER RING.
   [Thu 17.15]
   Dunn:     (turns the wireless down) That's quarter past. On the counter, love, notes this side and coins that side. ... Seven pounds. I make it that twice.
   Dunn:     (her finger stops on it) And that's going. ... M.S. on the back. He had that off his crew when he came ashore. Where's this been?
-  Frank:    I had it off Darren Milner.
-  Dunn:     Darren Milner. I'll write that you said so.
+  Frank:    I put Rita Welburn's window in for it.
+  ~ Behind the glass Pauline has taken one earphone off.
+  ~ Ron is near enough to have heard that.
+  Dunn:     For that. ... It loses four minutes. He'd never have it seen to.
   Dunn:     (touches the edge of a folded note with her pencil) It wants eighteen and you've seven pounds. That twenty of Danny Cammack's has been by my elbow since eleven. Do I pick it up?
   Frank:    No. Leave it where it is.
   Dunn:     Then it goes in an envelope and he can come and ask me for it.
   Dunn:     So it's eleven pounds short, and the woman with the clipboard comes at ten.
   Dunn:     He stood where you're stood, that constable, with it signed. So that's on paper, and it's not my paper.
   Dunn:     Brenda did it for me over the wall ten minutes since, with actions. I'd to ask her to put the haddock down.
+  Dunn:     And I know, because you told me.
   Dunn:     What they've got is what you said on the rank. 'Eighteen pounds by Friday.' I had it off Pauline, and you never said it to me.
   Dunn:     (turns the day book round to face him) Wednesday. Quarter to six, Welburn, three pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?
   Frank:    Leave it.
   Dunn:     Then I'll initial it blank, so nobody can fill it in after.
+  Dunn:     (takes car two's key off its nail and drops it in the envelope with the landlord's name on) She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll be walking, love, while it's made up. ... He never once had to put that in an envelope.
+  ~ Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on it.
   Dunn:     (her coat again, the same button) That's the bus. I'll be in at half past eight. Turn that fire off.
 
 
@@ -140,6 +145,8 @@ HE OWNS UP.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
   Frank:    It was me. I'm eleven pounds short, and there was Mickey's watch sat in that window with a price on it. That's all the reason there is.
+  ~ Over the newsagent's a window is open, and the wireless in it has gone down.
+  ~ Ron is near enough to have heard that.
   Vane:     (looks past him at the pawnshop) It was you, and you say so. Mickey never once did that. ... I'll leave it tonight. I'll not leave it past a quarter to nine unless you've been and told her.
 
   Afterwards, and not otherwise:
@@ -244,6 +251,10 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   [Thu 08.20]
   Frank:    It was me, Mrs Welburn. I put it in.
   Welburn:  Then Mrs Vane's been across already with a tea towel and a watch in it, and she wouldn't say where she'd had it. I'll have twelve pounds for the pane.
+  ~ Ada Vane comes over the road in her slippers, with something in a tea towel. She holds it out to Rita, and does not look at him, and goes back.
+  Welburn:  (takes it, and looks who is bringing it, and shuts the door on her) Tea towel and all. ... I'll not ask her where that's been. You can see she'd tell me.
+  [Thu 09.00]
+  Kirby:    (takes his cap off, and there is a pawn ticket folded in the band of it) Rita's been to see me, boss. That watch has been out of her window and it's back. It were Mickey's. ... It were me put it in there. For his flowers. I'd not told anybody.
   [Thu 11.00]
   Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
   [Thu 16.18]
@@ -254,8 +265,11 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   And this does not happen now:
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
+  [Thu 09.00] Kirby:    (takes his cap off, and there is a pawn ticket folded in the band of it) Rita's been to see me, boss. There's a watch gone out of her window. It were Mickey's. ... It were me put it in there. For his flowers. I'd not told anybody.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 17.15] ~ Behind the glass Pauline has taken one earphone off.
+  [Thu 17.15] ~ Ron is near enough to have heard that.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
@@ -272,7 +286,7 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   Thu 14.30  The constable came back. It is signed, with his name in it.
   Thu 14.30  Somebody has signed for it. The constable would not say who.
   Thu 14.30  Station, Friday, ten o'clock.
-  Thu 17.15  Told Sheila it was Darren.
+  Thu 17.15  Told Sheila it was him.
 
 
 HE BREAKS IT AND LEAVES THE WATCH, GIVES HER HIS WORD, AND THEN GOES BACK FOR THE WATCH.
@@ -333,6 +347,8 @@ HE SAYS IT WAS DARREN.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
   Frank:    That was Darren Milner. I came out when I heard it.
+  ~ Over the newsagent's a window is open, and the wireless in it has gone down.
+  ~ Ron is near enough to have heard that.
   Vane:     Darren Milner? I've watched Darren Milner go past this window I don't know how many times. I know the walk. That was you.
   Frank:    Then you'd better ring, Mrs Vane.
   Vane:     Goodnight, Mr Nowak.
@@ -371,6 +387,8 @@ HE OFFERS HER MONEY.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
   Frank:    That's everything I have. Take it, and leave the telephone be.
+  ~ Over the newsagent's a window is open, and the wireless in it has gone down.
+  ~ Ron is near enough to have heard that.
   Vane:     (looks at the money until he puts it away) I've forty-six pounds a week from the Post Office and a tin with my funeral in it. Put that back. I shall have to tell them about it now, as well.
   Frank:    Then you'd better ring, Mrs Vane.
   Vane:     Goodnight, Mr Nowak.
@@ -398,6 +416,8 @@ HE THREATENS HER.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
   Frank:    You live on your own, Mrs Vane. I'd think about that before I rang anybody.
+  ~ Over the newsagent's a window is open, and the wireless in it has gone down.
+  ~ Ron is near enough to have heard that.
   Vane:     I buried my mother out of this house, and I've sat up in it by myself since 1968. You'll have to do more than stand there.
   Frank:    Then you'd better ring, Mrs Vane.
   Vane:     Goodnight, Mr Nowak.
@@ -423,6 +443,8 @@ HE THREATENS HER.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
+  [Thu 17.15] ~ Behind the glass Pauline has taken one earphone off.
+  [Thu 17.15] ~ Ron is near enough to have heard that.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
@@ -433,7 +455,7 @@ HE THREATENS HER.
   Thu 14.30  Station, Friday, ten o'clock.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
   Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
-  Thu 17.15  Told Sheila it was Darren.
+  Thu 17.15  Told Sheila it was him.
 
 
 HE PULLS THE TELEPHONE OUT OF THE WALL.
@@ -446,10 +468,15 @@ HE PULLS THE TELEPHONE OUT OF THE WALL.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) I've had your name for this off Mr Peart, with my morning paper, for nothing. I'd sooner have it off you.
   [Thu 09.15]
-  Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
+  Dunn:     Mr Peart had Ada Vane in his back room last night, and hers pulled out of the wall. She's seventy-eight. I've your tea here and I'd half a mind to drink it.
+  [Thu 11.00]
+  Cammack:  And an old woman's telephone, nephew. Off the wall. I know men who've done three years, and they'd not have that said about them.
+  [Thu 14.30]
+  Haigh:    There's that, and there's the telephone. She walked across a road in her slippers in the dark to use somebody else's. I've put that in, I've put the slippers in. They'll want to talk about that before they talk about glass.
   [Thu 16.18]
   Laverack: Somebody's had Ada Vane's telephone out of the wall. Who'd do that? She's seventy-eight. If I find out who that was he'll not need the feet man, he'll need a new pair.
   [Thu 17.15]
+  Dunn:     Ada Vane's had to ring from Mr Peart's. Hers is hanging off the wall by its wire. I'm told whose hand that was, and I've to go on sitting here.
   Dunn:     Mr Peart knows. Whoever's bought a paper today knows.
 
   And this does not happen now:
@@ -514,6 +541,8 @@ HE HITS HER.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
+  [Thu 17.15] ~ Behind the glass Pauline has taken one earphone off.
+  [Thu 17.15] ~ Ron is near enough to have heard that.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
@@ -534,7 +563,7 @@ HE HITS HER.
   Thu 14.30  Station, Friday, ten o'clock.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
   Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
-  Thu 17.15  Told Sheila it was Darren.
+  Thu 17.15  Told Sheila it was him.
 
 
 HE LETS HER RING, AND GOES TO HER IN THE MORNING. HE ASKS HER NOT TO SIGN.
@@ -557,6 +586,7 @@ IN THE MORNING HE OWNS UP TO HER.
   ~ Ada Vane's door, across the road.
   Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
   Frank:    It was me. I'm eleven pounds short, and there was Mickey's watch sat in that window with a price on it. That's all the reason there is.
+  ~ Ron is near enough to have heard that.
   Vane:     Then say that to her. It's twenty yards. I'll stand here till you've done it, and I'll go or not go.
 
   Afterwards, and not otherwise:
@@ -623,6 +653,7 @@ IN THE MORNING HE OFFERS HER MONEY.
   ~ Ada Vane's door, across the road.
   Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
   Frank:    That's everything I have. Take it, and don't put your name to anything.
+  ~ Ron is near enough to have heard that.
   Vane:     It's a wonder to me what you think I'd spend it on.
   Frank:    You'll want your hat, then.
   Vane:     Good morning.
@@ -639,6 +670,7 @@ IN THE MORNING HE THREATENS HER.
   ~ Ada Vane's door, across the road.
   Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
   Frank:    You live on your own, Mrs Vane. I'd think about that before I put my name to anything.
+  ~ Ron is near enough to have heard that.
   Vane:     You've come over the road at this hour to say that to me. I'll need my other glasses, there'll be more to read.
   Frank:    You'll want your hat, then.
   Vane:     Good morning.
@@ -662,6 +694,8 @@ IN THE MORNING HE THREATENS HER.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
+  [Thu 17.15] ~ Behind the glass Pauline has taken one earphone off.
+  [Thu 17.15] ~ Ron is near enough to have heard that.
 
   In the Ledger, and not otherwise:
   Thu 08.19  Ada Vane saw. Said so on her own step.
@@ -672,7 +706,7 @@ IN THE MORNING HE THREATENS HER.
   Thu 14.30  Station, Friday, ten o'clock.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
   Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
-  Thu 17.15  Told Sheila it was Darren.
+  Thu 17.15  Told Sheila it was him.
 
 
 IN THE MORNING HE HITS HER.
@@ -713,6 +747,8 @@ IN THE MORNING HE HITS HER.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
+  [Thu 17.15] ~ Behind the glass Pauline has taken one earphone off.
+  [Thu 17.15] ~ Ron is near enough to have heard that.
 
   In the Ledger, and not otherwise:
   Thu 08.19  Ada Vane saw. Said so on her own step.
@@ -732,7 +768,7 @@ IN THE MORNING HE HITS HER.
   Thu 14.30  Station, Friday, ten o'clock.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
   Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
-  Thu 17.15  Told Sheila it was Darren.
+  Thu 17.15  Told Sheila it was him.
 
 
 =================
@@ -759,7 +795,7 @@ HE GOES HOME AND LETS HIM GO.
   Frank:    Mrs Welburn.
   Welburn:  I'm open at nine.
   [Thu 08.25]
-  ~ Mickey's. The counter, the board with two cars chalked on it, the photograph. Pauline is on the radio. Ron is out on the rank.
+  ~ Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two says NEPHEW. Pauline is on the radio. Ron is out on the rank.
   [Thu 08.45]
   ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
   [Thu 09.00]
@@ -802,8 +838,10 @@ HE GOES HOME AND LETS HIM GO.
   [Thu 17.15]
   Dunn:     (turns the wireless down) That's quarter past. On the counter, love, notes this side and coins that side. ... Seven pounds. I make it that twice.
   Dunn:     (her finger stops on it) And that's going. ... M.S. on the back. He had that off his crew when he came ashore. Where's this been?
-  Frank:    I had it off Darren Milner.
-  Dunn:     Darren Milner. I'll write that you said so.
+  Frank:    I put Rita Welburn's window in for it.
+  ~ Behind the glass Pauline has taken one earphone off.
+  ~ Ron is near enough to have heard that.
+  Dunn:     For that. ... It loses four minutes. He'd never have it seen to.
   Dunn:     (touches the edge of a folded note with her pencil) It wants eighteen and you've seven pounds. That twenty of Danny Cammack's has been by my elbow since eleven. Do I pick it up?
   Frank:    No. Leave it where it is.
   Dunn:     Then it goes in an envelope and he can come and ask me for it.
@@ -811,10 +849,13 @@ HE GOES HOME AND LETS HIM GO.
   Dunn:     He stood where you're stood, that constable, with it signed. So that's on paper, and it's not my paper.
   Dunn:     Mr Peart knows. Whoever's bought a paper today knows.
   Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
+  Dunn:     And I know, because you told me.
   Dunn:     What they've got is what you said on the rank. 'Eighteen pounds by Friday.' I had it off Pauline, and you never said it to me.
   Dunn:     (turns the day book round to face him) Wednesday. Quarter to six, Welburn, three pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?
   Frank:    Leave it.
   Dunn:     Then I'll initial it blank, so nobody can fill it in after.
+  Dunn:     (takes car two's key off its nail and drops it in the envelope with the landlord's name on) She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll be walking, love, while it's made up. ... He never once had to put that in an envelope.
+  ~ Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on it.
   Dunn:     (her coat again, the same button) That's the bus. I'll be in at half past eight. Turn that fire off.
 
 
@@ -841,6 +882,8 @@ HE OWNS UP.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
   Frank:    You saw right, Mr Peart. It was me.
+  ~ Over the road Ada Vane's window is up two inches at the bottom.
+  ~ Ron is near enough to have heard that.
   Peart:    Oh dear. Well, if you're saying so. If it's come from you. I could leave it while the papers are in, in the morning. I couldn't leave it longer than that.
 
   Afterwards, and not otherwise:
@@ -986,6 +1029,8 @@ HE SAYS IT WAS DARREN.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
   Frank:    That was Darren Milner. He went off up the lane.
+  ~ Over the road Ada Vane's window is up two inches at the bottom.
+  ~ Ron is near enough to have heard that.
   Peart:    The Milner lad? Local Youth Held. He's twenty-five, I suppose, it'd have to be Man. ... I'd never have said, but if you say so. I'll tell them it was you that said.
   Frank:    Go on, then.
   Peart:    I'll shut this, it lets the cold in.
@@ -1045,6 +1090,8 @@ HE OFFERS HIM MONEY.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
   Frank:    There. That's what I've got. Have it, and go up to bed.
+  ~ Over the road Ada Vane's window is up two inches at the bottom.
+  ~ Ron is near enough to have heard that.
   Peart:    (puts both hands behind him) Oh, no. No, I couldn't give you change for that. I mean I couldn't, you'd be in and out for your matches, and I'd be stood there. No.
   Frank:    Go on, then.
   Peart:    I'll shut this, it lets the cold in.
@@ -1064,6 +1111,8 @@ HE THREATENS HIM.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
   Frank:    You've a lot of glass in that shop yourself, Mr Peart.
+  ~ Over the road Ada Vane's window is up two inches at the bottom.
+  ~ Ron is near enough to have heard that.
   Peart:    (has let go of the door, and it swings, and he catches it) I'll go up. I'll go up now. I've not seen you. I've not seen anybody since the five o'clock van.
 
   Afterwards, and not otherwise:
@@ -1155,6 +1204,8 @@ HE HITS HIM.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
+  [Thu 17.15] ~ Behind the glass Pauline has taken one earphone off.
+  [Thu 17.15] ~ Ron is near enough to have heard that.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
@@ -1178,7 +1229,7 @@ HE HITS HIM.
   Thu 14.30  Station, Friday, ten o'clock.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
   Thu 16.18  Brenda Laverack has it, from Mr Peart. So has everybody she serves.
-  Thu 17.15  Told Sheila it was Darren.
+  Thu 17.15  Told Sheila it was him.
 
 
 HE LETS HIM GO, AND GOES TO HIM IN THE MORNING. HE ASKS HIM NOT TO SIGN.
@@ -1317,7 +1368,7 @@ HE LETS HIM RIDE.
   Frank:    Mrs Welburn.
   Welburn:  I'm open at nine.
   [Thu 08.25]
-  ~ Mickey's. The counter, the board with two cars chalked on it, the photograph. Pauline is on the radio. Ron is out on the rank.
+  ~ Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two says NEPHEW. Pauline is on the radio. Ron is out on the rank.
   [Thu 09.00]
   Kirby:    (takes his cap off, and there is a pawn ticket folded in the band of it) Rita's been to see me, boss. There's a watch gone out of her window. It were Mickey's. ... It were me put it in there. For his flowers. I'd not told anybody.
   Frank:    Mind the door, Ron.
@@ -1355,25 +1406,31 @@ HE LETS HIM RIDE.
   [Thu 17.15]
   Dunn:     (clears the counter with her forearm) Quarter past five. Turn your pockets out on here, love, and I'll say it out loud so there's two of us heard. ... That's seven pounds.
   Dunn:     (her finger stops on it) And that's going. ... M.S. on the back. He had that off his crew when he came ashore. Where's this been?
-  Frank:    I had it off Darren Milner.
-  Dunn:     Darren Milner. I'll write that you said so.
+  Frank:    I put Rita Welburn's window in for it.
+  ~ Behind the glass Pauline has taken one earphone off.
+  ~ Ron is near enough to have heard that.
+  Dunn:     For that. ... It loses four minutes. He'd never have it seen to.
   Dunn:     (touches the edge of a folded note with her pencil) It wants eighteen and you've seven pounds. That twenty of Danny Cammack's has been by my elbow since eleven. Do I pick it up?
   Frank:    No. Leave it where it is.
   Dunn:     Then it goes in an envelope and he can come and ask me for it.
   Dunn:     So it's eleven pounds short, and the woman with the clipboard comes at ten.
   Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
+  Dunn:     And I know, because you told me.
   Dunn:     What they've got is what you said on the rank. 'Eighteen pounds by Friday.' I had it off Pauline, and you never said it to me.
   Dunn:     (turns the day book round to face him) Wednesday. Quarter to six, Welburn, three pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?
   Frank:    Leave it.
   Dunn:     Then I'll initial it blank, so nobody can fill it in after.
+  Dunn:     (takes car two's key off its nail and drops it in the envelope with the landlord's name on) She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll be walking, love, while it's made up. ... He never once had to put that in an envelope.
+  ~ Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on it.
   Dunn:     (her coat again, the same button) That's the bus. I'll be in at half past eight. Turn that fire off.
 
 
 HE GIVES HIM FIVE POUNDS.
   ~ 'Oi!'
-  Pinder:   (one foot on the pedal of his bike) I never saw nothing. ... I saw all of it. You had your arm right in. Danny's going to wet himself.
+  lad:      (one foot on the pedal of his bike) I never saw nothing. ... I saw all of it. You had your arm right in. Danny's going to wet himself.
   Frank:    There's five pounds. You were somewhere else.
-  Pinder:   (it is folded and gone before he has finished looking round) I was getting chips. Wasn't I? I was up at Tang's getting chips and I never saw a thing. ... You got a light?
+  lad:      (it is folded and gone before he has finished looking round) I was getting chips. Wasn't I? I was up at Tang's getting chips and I never saw a thing. ... You got a light?
+  ~ In his pocket: two pounds. The rent wants sixteen pounds more.
 
   Afterwards, and not otherwise:
   [Thu 11.00]
@@ -1403,11 +1460,11 @@ HE GIVES HIM FIVE POUNDS.
 
 HE THREATENS HIM.
   ~ 'Oi!'
-  Pinder:   (one foot on the pedal of his bike) I never saw nothing. ... I saw all of it. You had your arm right in. Danny's going to wet himself.
+  lad:      (one foot on the pedal of his bike) I never saw nothing. ... I saw all of it. You had your arm right in. Danny's going to wet himself.
   Frank:    I know where you stand, and I know what time you go home.
-  Pinder:   (gets the bike between them) You touch me and Danny'll have your ... he'll come round. He will. I'm telling him that and all.
+  lad:      (gets the bike between them) You touch me and Danny'll have your ... he'll come round. He will. I'm telling him that and all.
   Frank:    Go on. Tell him.
-  Pinder:   Tell you what, I'd not be you tomorrow.
+  lad:      Tell you what, I'd not be you tomorrow.
 
   Afterwards, and not otherwise:
   [Thu 11.00]
@@ -1419,19 +1476,23 @@ HE THREATENS HIM.
 
 HE HITS HIM.
   ~ 'Oi!'
-  Pinder:   (one foot on the pedal of his bike) I never saw nothing. ... I saw all of it. You had your arm right in. Danny's going to wet himself.
+  lad:      (one foot on the pedal of his bike) I never saw nothing. ... I saw all of it. You had your arm right in. Danny's going to wet himself.
   ~ He goes down.
-  Pinder:   (against the glass of the box with his hand to his mouth, and his eyes wet) What was that for? What was that for? I'm telling Danny. I'm telling him it was you.
+  lad:      (against the glass of the box with his hand to his mouth, and his eyes wet) What was that for? What was that for? I'm telling Danny. I'm telling him it was you.
 
   Afterwards, and not otherwise:
   [Thu 11.00]
   Cammack:  You put your hands on my lad. He's twenty and he's nine stone, and he rode all that way up to me with his lip like a sausage to tell me it was you. I'd have thought you'd start with somebody your own size. I'm only up the road.
+  Cammack:  (takes a folded twenty from his shirt pocket and lays it on the counter with one finger on it) There's twenty, you're short, I'm told. It's thirty you'll owe me. The ten's for my lad's mouth, and I'm letting him pick what he spends it on.
   [Thu 16.18]
   Laverack: And you've given that lad of Cammack's a thick lip. Darren says. I'm not saying he'd not earned it. He had a fishcake off me and never said ta. But there's nothing of him.
   [Thu 17.15]
   Dunn:     And I'm told you've had your hands on Jason Pinder. I've not got a column for that.
   Dunn:     Brenda did it for me over the wall ten minutes since, with actions. I'd to ask her to put the haddock down.
-  Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
+
+  And this does not happen now:
+  [Thu 11.00] Dunn:     I've not change for that.
+  [Thu 11.00] Cammack:  I know you've not. I've read your book. ... Call it an account, nephew.
 
   In the Ledger, and not otherwise:
   Wed 19.52  The lad at the phone box saw. Said he would tell Danny.

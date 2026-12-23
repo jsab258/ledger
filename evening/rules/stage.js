@@ -162,6 +162,8 @@ export function tokens(X, who) {
   on('glasscostit', S.did.glasspaid && S.frank.pence < X.N.money.rent && S.frank.pence + X.N.money.glass >= X.N.money.rent); // he had the rent, and he paid for her window
   on('shortbyone', F.pence < X.N.money.rent && F.pence >= X.N.money.rent - X.N.money.pound);
   on('canpay:four', F.pence >= X.N.money.glassPart);
+  on('rich', heard(X, S.want.message).includes('rich'));
+  on('ritagone', S.did.ritaGone);
   on('toldshort', S.things.toldConstable && firstOf(S.things.toldConstable).split(' ').length <= X.N.talk.retoldWords);
   on('askedpockets', S.officer.asked);
   on('seenbylaw', S.officer.saw);
@@ -178,6 +180,8 @@ export function tokens(X, who) {
   if (S.talk) {
     on('talk:' + S.talk.mode, true);
     on('with:' + S.talk.who, true);
+    on('maybe', S.talk.maybe);
+    on('job', S.talk.job);
     for (const k of heard(X, S.talk.said)) on('said:' + k, true);
     on('fewwords', readBack(S.talk.said, X.D));
     on('law', S.talk.who === 'haigh' && (S.talk.mode === 'knock' || S.talk.mode === 'glass'));
@@ -215,6 +219,7 @@ export function tokens(X, who) {
       if (ev.on) on('k:' + h.kind + '>' + ev.on, true);
       if (h.kind === 'blow' && h.by === 'frank' && !h.shaken) on('k:hisblow', true);
       if (h.slots.of) on('k:' + h.kind + '=' + h.slots.of, true);
+      if (h.slots.own) on('own:' + h.kind + '>' + ev.on, true); // in his own words, and not in the list's
       if (h.kind === 'blame' && ev.to) on('k:blame>' + ev.to, true); // to whose face he gave the name
       if (h.kind === 'begged' && ev.min >= X.N.clock.wake) on('k:begged:am', true);
       if (h.slots.hit) on('k:crash=' + h.slots.hit, h.kind === 'crash');
@@ -281,6 +286,12 @@ export function heard(X, words) {
   const s = plain(words || ''), H = X.D.words.phrases.hears;
   return Object.keys(H).filter((k) => k !== 'note' && H[k].some((w) => s.includes(' ' + w + ' ')));
 }
+// What he may have meant, as it is put back to him.
+function dealt(X) {
+  const M = X.S.talk && X.S.talk.maybe, P = X.D.words.phrases;
+  if (!M) return '';
+  return (P.deals[M.act + ':' + X.S.talk.who] || P.deals[M.act]).replace('{sum}', sumWords(M.pence || 0, X.D)).replace('{who}', M.about ? nameOf(X.D, M.about) : '');
+}
 const firstOf = (words) => (words || '').split(/[.?!]/)[0].trim();
 // His first sentence as the constable writes it down, a word at a time; nothing when it is too long to be written so.
 export function readBack(words, D) {
@@ -303,7 +314,7 @@ export function filled(X, who, text) {
   const claims = heldBy(S, who).filter((h) => h.kind === 'blame'), saidNow = claims.filter((h) => h.how === 'party').pop() || blame;
   const going = (who === 'brenda' && S.brenda && claims.find((h) => h.id === S.brenda.hold)) || claims.filter((h) => h.how !== 'party').pop() || blame;
   const src = (h) => (h && h.from ? D.people[h.from].called : '');
-  const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : S.want.own && (!h || h.slots.kind === 'own') ? retold(S.want.words, D) : P.want[(h && h.slots.kind) || S.want.kind] || '');
+  const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : S.want.own ? retold(S.want.words, D) : P.want[(h && h.slots.kind) || S.want.kind] || '');
   const map = {
     how: P.how[slots.how] || P.how.stone, yourhow: P.yourhow[slots.how] || P.yourhow.stone, took: P.took[slots.took] || P.took.nothing,
     when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
@@ -311,13 +322,15 @@ export function filled(X, who, text) {
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
     want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), ownsrc: src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
+    threat: firstOf((heldBy(S, who).filter((h) => h.kind === 'threat' && h.slots.words).pop() || { slots: {} }).slots.words),
+    deal: dealt(X), Deal: capital(dealt(X)),
     asked: S.talk && S.talk.about ? nameOf(D, S.talk.about) : '',
     of: saidNow ? nameOf(D, saidNow.slots.of) : '', ofgoing: going ? nameOf(D, going.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: S.frank.pence ? sumWords(S.frank.pence, D) : P.none,
     short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: S.frank.pence > X.N.money.rent ? sumWords(S.frank.pence - X.N.money.rent, D) : P.none,
     words: capital(S.want.words || ''), message: S.want.message || '', told: firstOf(S.things.toldConstable), slow: readBack(S.talk && S.talk.said, D), broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
   };
-  const done = text.replace(/\{([a-z]+)\}/g, (_, k) => {
+  const done = text.replace(/\{([A-Za-z]+)\}/g, (_, k) => {
     if (!map[k]) S.faults.push({ line: text, claims: 'nothing to put for ' + k, min: S.min });
     return map[k] === undefined ? '{' + k + '}' : map[k];
   });

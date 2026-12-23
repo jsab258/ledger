@@ -20,9 +20,10 @@ function weightOf(s, phrases) {
   const got = phrases.filter((p) => fitsIn(s, p)).map((p) => p.replace(/[\^$=]/g, ''));
   return got.filter((p, i) => !got.some((q, k) => k !== i && (' ' + q + ' ').includes(' ' + p + ' ') && (q !== p || k < i))).reduce((n, p) => n + wordsIn(p), 0);
 }
-export function topicOf(s, R) {
+// but: the one he is talking to. A name said to its owner's face calls him, it is not what is asked about.
+export function topicOf(s, R, but) {
   let found = null, best = 0, where = -1;
-  for (const t of R.topics) for (const w of t.any) {
+  for (const t of R.topics) if (t.about !== but) for (const w of t.any) {
     const i = w[0] === '=' ? (s === ' ' + w.slice(1) + ' ' ? 0 : -1) : s.lastIndexOf(' ' + w + ' ');
     if (i < 0) continue;
     if (wordsIn(w) > best || (wordsIn(w) === best && i > where)) {
@@ -41,6 +42,27 @@ export function sumIn(s, R, N) {
   }
   return null;
 }
+// Whom he names for it: the name that stands by the doing. 'It was Darren broke Rita's window' is Darren, and 'you told Danny it was off the nephew' is nobody.
+function namedFor(s, R, W, but) {
+  const words = s.trim().split(' '), spots = (list) => {
+    const at = [];
+    for (const p of list) { const q = p.split(' '); for (let i = 0; i + q.length <= words.length; i++) if (q.every((x, k) => words[i + k] === x)) at.push({ from: i, to: i + q.length }); }
+    return at;
+  };
+  const after = spots(R.nameAfter), before = spots(R.nameBefore);
+  let best = null, near = W.nameNear + 1;
+  for (const p of R.people) for (const n of spots(p.any)) {
+    if (p.id === 'frank' || p.id === but) continue;
+    if (p.id === 'stranger') return p.id;
+    // whose it was is said with an s, and is not who did it
+    const gap = Math.min(...after.map((a) => (n.from >= a.to ? n.from - a.to : W.nameNear)), ...before.map((b) => (b.from >= n.to ? b.from - n.to : W.nameNear)), W.nameNear);
+    if (gap < W.nameNear && gap < near) {
+      near = gap;
+      best = p.id;
+    }
+  }
+  return best;
+}
 // What he may be saying, in the talk he is in. Every act that fits is weighed by how many of his words are its own.
 export function read(text, S, D) {
   const R = D.words.reading, N = D.numbers, W = N.talk.read, t = S.talk;
@@ -50,7 +72,7 @@ export function read(text, S, D) {
   if (s === ' ') return out('nothing', { words: null });
   // where he was before the boat is never said, whatever is typed
   if (hit(s, R.past)) return out('past', { words: D.words.phrases.turnedaside, own: null, past: true });
-  const heard = topicOf(s, R), topic = heard && heard.about === t.who && !text.includes('?') ? null : heard, about = topic && (topic.about === t.who ? 'self' : topic.about), name = R.people.find((p) => p.any.some((w) => hit(s, [w, w + 's']))), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
+  const topic = topicOf(s, R, t.who), about = topic && topic.about, names = R.people.filter((p) => p.any.some((w) => hit(s, [w, w + 's']))), name = names.find((p) => p.id !== t.who) || names[0], doer = namedFor(s, R, W, t.who), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
   // what he states, apart from what he asks: only a statement owns up, names a man or says goodbye
   let told = ' ';
   for (const part of text.split(/(?<=[.?!])\s+/)) if (!part.trim().endsWith('?') && !hit(plain(part), R.asks)) told += plain(part).trim() + ' ';
@@ -75,23 +97,26 @@ export function read(text, S, D) {
     if ((r.modes && !r.modes.includes(t.mode)) || (r.with && !r.with.includes(t.who)) || (r.not && hit(s, r.not))) continue;
     const w = weightOf(r.plain ? told : s, r.any);
     if (!w) continue;
-    const own = w + (r.modes ? W.ownTalk : 0) + (r.with ? W.ownPerson : 0);
+    // what changes things for good is not taken from half a sentence, nor from what he says he will do if: he is asked did he mean it
+    const all = wordsIn(s.trim()), deal = R.deals.includes(r.act), thin = deal && w < W.graveShare * all && all > W.shortEnough;
+    const unsure = deal && (hit(s, R.notYet) || thin || (R.money.includes(r.act) && all > W.fewEnough && w < W.sureShare * all));
+    const own = (thin ? w / (1 + 1) : w) + (r.modes ? W.ownTalk : 0) + (r.with ? W.ownPerson : 0);
     if (r.modes && r.with && w > ownWords) ownWords = w;
     if (r.act === 'blame') {
       // said to his own face: 'it was Darren', and not 'it was me, Darren'
       if (name && name.id === t.who && name.any.some((n) => hit(s, R.saidOf.map((p) => p.replace('#', n))))) weigh(own + W.name, () => out('blame', { about: t.who }));
-      else if (name && name.id !== 'frank' && name.id !== t.who) weigh(own + W.name, () => out('blame', { about: name.id }));
-    } else if (r.act === 'pay') weigh(own, () => out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice) }));
+      else if (doer) weigh(own + W.name, () => out('blame', { about: doer, unsure: unsure && w + 1 + 1 < W.sureShare * all }));
+    } else if (r.act === 'pay') weigh(own, () => out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice), unsure: unsure || (!sum && !hit(s, R.holdsOut)) }));
     // hard words about somebody who is not here are talk of that somebody
     else if (r.act === 'insult' && name && name.id !== t.who && name.id !== 'frank') weigh(own, () => out('ask', { about: name.id }));
-    else weigh(own, () => out(r.act, { about: r.about || about || null }));
+    else weigh(own, () => out(r.act, { about: r.about || about || null, unsure }));
   }
   // how much: of what, depends who he is looking at
   if (R.howMuch.any.includes(s.trim()) && R.howMuch.of[t.who]) return out('ask', { about: t.who === 'rita' && S.things && S.things.window && S.things.window !== 'whole' ? 'window' : R.howMuch.of[t.who] });
   // a sum held out is an offer, however he puts it
   if (sum && hit(s, R.offers) && !hit(s, R.offersNot)) weigh(W.offer, () => out('pay', { pence: sum }));
   if (!asks && !hit(s, R.youNot)) weigh(weightOf(s, R.you) + W.name * (hit(s, R.you) ? 1 : 0), () => out('blame', { about: t.who }));
-  if (asks) weigh(topic ? topic.words + (ownWords >= topic.words ? 0 : W.question) : W.anyQuestion, () => out('ask', { about: about || (name ? (name.id === t.who ? 'self' : name.id) : 'other') }));
+  if (asks) weigh(topic ? topic.words + (ownWords >= topic.words ? 0 : W.question) : W.anyQuestion, () => (about || (name && name.id !== t.who) ? out('ask', { about: about || name.id }) : out('lost')));
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
   // not enough of his words are known: the line most like it of those people have typed before
   if (most < W.sureFrom) {
@@ -101,10 +126,12 @@ export function read(text, S, D) {
     if (l && R.onlyPlain.includes(l.act) && l.like < W.likeGraveFrom) l = likest(s, R, (act) => may(act) && !R.onlyPlain.includes(act), N);
     if (l && l.like >= (wordsIn(s.trim()) > W.fewWords ? W.likeFrom : W.likeFewFrom)) {
       const who = l.about || about || null;
-      return out(l.act, { about: l.act === 'ask' ? who || 'other' : who, pence: l.act === 'pay' ? sum || Math.min(S.frank.pence, N.witness.jasonPrice) : null });
+      if (who === t.who && l.like < W.likeSmallFrom) return out('lost');
+      if ((l.act === 'small' || (l.act === 'ask' && (who || 'other') === 'other')) && l.like < W.likeSmallFrom) return out('lost');
+      return out(l.act, { about: l.act === 'ask' ? who || 'other' : who, unsure: R.deals.includes(l.act) && l.like < W.likeSureFrom, pence: l.act === 'pay' ? sum || Math.min(S.frank.pence, N.witness.jasonPrice) : null });
     }
   }
-  return best ? best() : out('small');
+  return best ? best() : out('lost');
 }
 // Did he say where the watch has gone, or only that it was him? The lines on the list say it.
 export const saysWhere = (X, A) => !!A.id || hit(plain(A.words || ''), X.D.words.reading.where);

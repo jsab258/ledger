@@ -173,6 +173,25 @@
   {"id":"pauline.ask.me.1","b":"ask.me","t":"You'd best not ask me that with the button down, car two. ... It's down.","r":1,"if":"k:frank","c":"k:window k:frank"},
   {"id":"pauline.ask.me.2","b":"ask.me","t":"Was what you, car two? ... What's he done, Kevin?","r":1},
   {"id":"pauline.ask.told.1","b":"ask.told","t":"It goes out, car two. I don't tell anybody. I've only got the button.","r":1},
-  {"id":"pauline.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know, car two. It was in here before you were. ... No, Kevin, he's just this minute said it himself. ... He did. Out loud."}
+  {"id":"pauline.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know, car two. It was in here before you were. ... No, Kevin, he's just this minute said it himself. ... He did. Out loud."},
+  {"id":"pauline.askback.1","b":"askback","t":"Say again, car two. {Deal}. Is that a yes? ... Over.","r":1},
+  {"id":"pauline.notthat.1","b":"notthat","t":"As you were, then, car two.","r":1},
+  {"id":"pauline.ask.death.1","b":"ask.death","r":1,"t":"I'd signed off, car two. ... I'd said night night on the air and he'd said it back. ... Go ahead, Terry."},
+  {"id":"pauline.care.1","b":"care","r":1,"t":"Me? I'm all right, car two. ... I am, Kevin. ... He was only asking."},
+  {"id":"pauline.ask.kevin.1","b":"ask.kevin","r":1,"t":"Kevin's car one. He's got a cold, and a button he can't leave alone. ... Yes, you. I'm telling him about you."},
+  {"id":"pauline.ask.paidwage.1","b":"ask.paidwage","r":1,"t":"Fridays, car two. ... Kevin, he's asking about Fridays. ... No, I didn't laugh."},
+  {"id":"pauline.rob.1","b":"rob","t":"It's Sheila's tin, car two. ... No, Kevin. He's asking me can he rob us.","r":1},
+  {"id":"pauline.fare.hers.1","b":"fare.hers","if":"k:blow>rita|k:hisblow","p":1,"t":"That was three pounds, car two, and it's gone up the road with Kevin. She asked for a car and she asked for it not to be you. ... I've wrote it down as weather."},
+  {"id":"pauline.fare.hers.2","b":"fare.hers","t":"Rita Welburn's gone with Kevin, car two. She said, not him, and she'd say no more. That's your three pounds. ... What have you said to her?"},
+  {"id":"pauline.count.owed.danny.2","b":"count.owed.danny","if":"tenmore","t":"Owing, Danny Cammack, thirty. ... It was a twenty, car two. I saw it."},
+  {"id":"pauline.count.cost.1","b":"count.cost","d":"takes car two's key off its nail with two fingers","t":"She's wrote it down here what I've to do if it's short. I've to put your key in with it. ... No, Kevin, he's not. He's walking."},
+  {"id":"pauline.work.boxes.1","b":"work.boxes","t":"There's Brenda's boxes for the cold store up on Fairview, and Terry's said no. Two pounds, car two, and you'll smell of it while Sunday. ... I know, Terry. ... Do you want it?"},
+  {"id":"pauline.work.returns.1","b":"work.returns","t":"There's Mr Peart's returns for the station van. A pound. ... It's what he pays, Kevin. ... He'll want to tell you what was in them. Do you want it?"},
+  {"id":"pauline.work.yes.1","b":"work.yes","r":1,"t":"Car two, out on a job. ... I've wrote it down. ... He asked for it, Kevin. You want to try it."},
+  {"id":"pauline.ask.fare.1","b":"ask.fare","if":"wed","r":1,"t":"If it rings it's yours, car two. ... It's not ringing."},
+  {"id":"pauline.ask.fare.2","b":"ask.fare","if":"thu","r":1,"t":"There's Brenda at four, and that's all there is with your number on it. ... Kevin's asleep in a lay-by, if that's any comfort."},
+  {"id":"pauline.count.knows.wire.1","b":"count.knows.wire","if":"k:wire","c":"k:wire","t":"And Ada Vane can't ring in any more, can she? ... No, Kevin. ... She used to ring me about your lights."},
+  {"id":"pauline.idle.open.w1","b":"idle.open","if":"thu k:wire","p":3,"c":"k:wire","t":"I tried Ada Vane this morning, car two, to see was she all right. It doesn't ring. It just goes on and on being nothing."},
+  {"id":"pauline.post.card.w1","b":"post.card","if":"wire","p":3,"t":"There's a card for you off that constable, car two. Friday, it says on the back, and then it says telephone. He's underlined telephone."}
  ]
 }

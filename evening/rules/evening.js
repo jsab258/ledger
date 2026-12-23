@@ -237,6 +237,18 @@ function darrenHasBusiness(X) {
   return S.things.watch === 'frank' || !!best(S, 'darren', 'blame', (h) => h.slots.of === 'darren') || !!person(X, 'darren').did.struck || S.did.sold || (!S.did.darrendone && !S.did.debtdone);
 }
 
+// She does not get into the car of a man who has had his hands on her, or said what he would do: she goes in the other one.
+function ritaWont(X) {
+  const S = X.S, P = person(X, 'rita').did;
+  if (!((P.struck && !P.madeup) || (P.threatened && !P.tookback))) return false;
+  S.did.ritabus = S.did.ritawont = S.did.ritaGone = true;
+  put(X, { do: 'person', who: 'rita', what: 'gets into the other car' });
+  if (inStreet(X, S.frank.at) || S.frank.at === 'mickeys') sayFirst(X, 'pauline', ['fare.hers'], { aloud: 'street' });
+  noteDown(S, 'day', 'farelost', { line: 'fare.hers' });
+  moment(X, 'Rita would not get in his car');
+  X.stops = true;
+  return true;
+}
 // ---------- the evening's own events ----------
 const WHAT = {
   now() {},
@@ -244,6 +256,7 @@ const WHAT = {
   glances() {},
   adaKnocks(X) {
     const S = X.S;
+    if (person(X, 'ada').did.struck && !person(X, 'ada').did.madeup) return; // she has seen enough of him
     S.knows.ada = true;
     if (S.did.adaAsked) return; // he has been over already
     S.did.adaknocked = true;
@@ -261,16 +274,18 @@ const WHAT = {
   },
   paulineSends(X) {
     if (X.S.frank.at === 'car') return;
+    if (ritaWont(X)) return;
     X.meets = { who: 'pauline', mode: 'fare' };
   },
   paulineAgain(X) {
     const S = X.S;
     if (S.did.faretaken || S.did.farerefused || S.did.ritabus) return;
+    if (ritaWont(X)) return;
     X.meets = { who: 'pauline', mode: 'fare' };
   },
   ritaGivesUp(X) {
     const S = X.S;
-    if (S.did.faretaken) return;
+    if (S.did.faretaken || S.did.ritawont) return;
     S.did.ritabus = true;
     S.did.ritaGone = true;
     put(X, { do: 'person', who: 'rita', what: 'looks at her watch and goes for the bus' });
@@ -713,7 +728,7 @@ function overheard(X, text) {
     if (X.S.talk) return;
   }
   put(X, { do: 'say', who: 'frank', to: null, text, aloud: 'street' });
-  if (!to) put(X, { do: 'nothing', act: 'say', on: null });
+  if (!to) put(X, { do: 'nothing', act: 'say', on: X.D.words.reading.drives.some((w) => said.includes(' ' + w + ' ')) ? 'car' : null });
 }
 
 // ---------- what his hands can do here ----------
@@ -885,7 +900,7 @@ function knocks(X, who) {
     else if (r && r.stage === 'signed') mode = 'after';
   } else if (who === 'jason') mode = r && live(r) ? 'saw' : 'box';
   else if (who === 'ron') mode = isWed ? (S.want.kind || S.min < C.rank ? 'door' : 'want') : S.did.ritatoldron && !S.did.ronstold ? 'ticket' : 'idle';
-  else if (who === 'darren') mode = isWed ? (S.min >= C.darrenLeaves ? 'night' : S.did.debtdone || S.min < C.darrenOnRank ? 'idle' : 'debt') : 'back';
+  else if (who === 'darren') mode = isWed ? (S.min >= C.darrenLeaves ? 'night' : S.did.debtdone || S.did.darrendone ? 'idle' : 'debt') : 'back';
   else if (who === 'rita') mode = isWed ? (S.things.window !== 'whole' && S.min >= C.ritaBack ? 'step' : 'idle') : 'boards';
   else if (who === 'pauline') mode = !isWed && S.min >= C.brenda && !S.did.lasttaken && !S.did.lastrefused && S.min < C.brendaWaitsUntil ? 'last' : isWed && S.min >= C.paulineSends && !S.did.faretaken && !S.did.farerefused && !S.did.ritabus ? 'fare' : 'idle';
   else if (who === 'sheila') mode = isWed ? 'evening' : S.did.sheilamorning ? 'idle' : 'morning';

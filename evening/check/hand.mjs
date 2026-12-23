@@ -5,29 +5,30 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { HOME, loadData } from './load.mjs';
 import { begin, step } from '../rules/evening.js';
-import { play, placesFrom, bedtime } from '../play/standin.js';
-import { narrate, quiet, ledgerText, clockText } from '../play/tell.js';
+import { play, placesFrom, bedtime, canStay } from '../play/standin.js';
+import { narrate, quiet, purseText, ledgerText, clockText } from '../play/tell.js';
 const D = loadData(), G = JSON.parse(readFileSync(join(HOME, 'play/stage.json'), 'utf8'));
 const [seedText, ...moves] = process.argv.slice(2), seed = Number(seedText || 1), MEM = { shown: D.numbers.clock.start };
 const wrap = (t) => t.replace(/(.{1,96})(\s|$)/g, '$1\n').trimEnd();
-const show = (lines) => { for (const l of lines) console.log(l.kind === 'head' ? '\n' + l.text : l.kind === 'see' ? wrap(l.text) : l.kind === 'me' ? wrap('FRANK: ' + l.text) : wrap(l.who.toUpperCase() + ': ' + l.text)); };
+const show = (lines) => { for (const l of lines) console.log(l.kind === 'head' ? '\n' + l.text : l.kind === 'see' ? wrap(l.text) : l.kind === 'me' ? wrap('FRANK: ' + l.text) : wrap(l.who.toUpperCase() + ': ' + (l.how ? '(' + l.how + ') ' : '') + l.text)); };
 const handLabel = (h) => D.words.hands[[h.act, h.on, h.how].filter(Boolean).join('.')] || D.words.hands[[h.act, h.on].filter(Boolean).join('.')] || D.words.hands[h.act] || h.act;
 let r = begin(D, seed), S = r.state, offer = r.out.filter((o) => o.do === 'choices').pop();
-show([{ kind: 'head', text: clockText(S.min, D) }, { kind: 'see', text: 'October 1990. A minicab office on Quay Street, three days after the boat. ' + G.places.mickeys.day }].concat(narrate(S, S, r.out, D, G, MEM)));
+show([{ kind: 'head', text: clockText(S.min, D) }, { kind: 'see', text: G.intro + ' ' + G.places.mickeys.day }, { kind: 'see', text: purseText(S, D, G) }].concat(narrate(S, S, r.out, D, G, MEM)));
 function list() {
   const l = [];
   if (S.talk) for (const c of offer.talk) l.push([c.hands ? '(' + c.says + ')' : c.says, { choose: c.id }]);
   else {
-    if (bedtime(S, D)) l.push(['Go in, and up to bed', { bed: true }]);
-    if ((D.street.places[S.frank.at] || {}).away) l.push(['Drive back to the rank', { go: 'rank' }]);
     l.push(['Wait and see what comes', { wait: true }]);
+    if (canStay(S, D)) l.push(['Stand here for an hour and learn the windows', { stay: true }]);
     for (const h of offer.hands) l.push([handLabel(h), Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {})]);
     for (const p of placesFrom(S, D)) l.push(['Go to ' + G.goto[p].replace(/^The /, 'the '), { go: p }]);
+    if ((D.street.places[S.frank.at] || {}).away) l.push(['Drive back to the rank', { go: 'rank' }]);
+    if (bedtime(S, D)) l.push([(D.street.places[S.frank.at] || {}).away ? 'Drive home, and up to bed' : 'Go in, and up to bed', { bed: true }]);
     l.push(['Wait a little', { wait: S.min < D.numbers.clock.dusk ? 20 : 4 }]);
   }
   return l;
 }
-const menu = () => console.log('\n' + list().map(([t], i) => `  ${i + 1}. ${t}`).join('\n') + (S.talk ? '\n  or type what he says' : '\n  ("run 5" to run there)'));
+const menu = () => console.log('\n' + list().map(([t], i) => `  ${i + 1}. ${t}`).join('\n') + (S.talk ? '\n  or type what he says' : '\n  ("run 5" to run there)') + '\n  ' + purseText(S, D, G));
 function move(text) {
   const t = text.trim(), m = t.match(/^(run )?(\d+)$/), l = list();
   let action = null;

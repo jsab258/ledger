@@ -1,6 +1,6 @@
 // The stand-in's own eyes: turns what the rules tell a picture into plain sentences, and leaves out what Frank could
 // not see or hear from where he is. A picture has no use for this file.
-import { whereIs, awake } from '../rules/stage.js';
+import { whereIs, awake, sumWords } from '../rules/stage.js';
 import { open } from '../rules/senses.js';
 import { daylight, reading } from '../rules/clock.js';
 const X_OF = (S, D) => ({ S, D, N: D.numbers, out: [] });
@@ -9,6 +9,11 @@ export const clockText = (min, D) => {
   const r = reading(min, D.numbers);
   return r.day + ' ' + two(r.hour) + '.' + two(r.minute);
 };
+// What he has, and what is still missing of the rent.
+export function purseText(S, D, G) {
+  const N = D.numbers.money, p = S.frank.pence, key = p < N.rent ? 'short' : p > N.rent ? 'enough' : 'exact';
+  return G.money[key].replace('{have}', p ? sumWords(p, D) : D.words.phrases.none).replace('{short}', sumWords(Math.max(0, N.rent - p), D)).replace('{over}', sumWords(Math.max(0, p - N.rent), D));
+}
 export function sees(S, D, who) {
   if (S.frank.asleep || !D.street.places[S.frank.at] || D.street.places[S.frank.at].away) return false;
   const there = whereIs(X_OF(S, D), who), P = S.people[who];
@@ -66,7 +71,7 @@ export function narrate(before, S, out, D, G, mem) {
       if (o.who === 'frank') add('me', o.text);
       else {
         asleep = false;
-        add('say', o.text, D.people[o.who].name, (lineOf[o.line] || {}).d);
+        add('say', o.text, o.who === 'jason' && !S.did.ladnamed ? 'The lad' : D.people[o.who].name, (lineOf[o.line] || {}).d);
       }
     }
     if (o.do === 'sound' && (!asleep || o.what === 'a knock at Mickey\'s door')) {
@@ -75,7 +80,7 @@ export function narrate(before, S, out, D, G, mem) {
       add('see', G.sound[o.what]);
     }
     if (o.do === 'thing' && !asleep && !(o.thing === 'watch' && o.is === 'office' && before.talk && before.talk.mode === 'count')) add('see', G.thing[o.thing + '=' + o.is]);
-    if (o.do === 'nothing') add('see', G.nothing[o.act] || G.nothing.any);
+    if (o.do === 'nothing') add('see', o.on === 'car' ? G.nokeys : G.nothing[o.act] || G.nothing.any);
     if (o.do === 'person' && !asleep) {
       if (sameLook && LOOKS.includes(o.what)) {
         if (!still) add('see', G.still);
@@ -105,9 +110,15 @@ export function narrate(before, S, out, D, G, mem) {
       add('see', G.wake[skipping === 'sleepout' ? 'sleep' : skipping]);
       if (skipping === 'sleep' || skipping === 'station') add('see', S.things.window === 'whole' ? G.morning.whole : S.min < D.numbers.clock.nine ? G.morning.boards : '');
     }
+  } else if (skipping === 'station' && !S.frank.asleep && !S.talk) {
+    // he owned up, and they have let him go the same night
+    add('see', G.released);
+    add('see', placeText(S, D, G));
   } else if (S.frank.at !== before.frank.at && !S.talk && S.frank.at !== 'way') {
     add('see', placeText(S, D, G));
   }
+  // he always knows what he has got, and what is missing
+  if (S.frank.pence !== before.frank.pence && !S.over && !(S.talk && S.talk.mode === 'count')) add('see', purseText(S, D, G));
   return lines;
 }
 // The Ledger as a page of lines: struck ones stay, and what was learnt stands under them.

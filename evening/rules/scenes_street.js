@@ -49,7 +49,7 @@ export function press(X, who, A) {
     if (aboutBlow && !P.did.ownedblow) ownsBlow(X, who, deed); // he lost his temper: that is owning it
   }
   if (act === 'truth' && aboutBlow) ownsBlow(X, who, deed);
-  if (act === 'threaten') afraid = threatens(X, who);
+  if (act === 'threaten') afraid = threatens(X, who, A.own);
   if (act === 'pay') {
     if (S.frank.pence < A.pence) {
       sayFirst(X, who, [m + '.nomoney', 'nomoney']);
@@ -280,6 +280,7 @@ export const JASON = {
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, r = S.resolve.jason, P = person(X, 'jason');
+    if (A.act === 'ask' && ['jason', 'self'].includes(A.about)) S.did.ladnamed = true;
     if (A.act === 'light') {
       if (!P.did.helped) kindTo(X, 'jason', 'a light');
       return void sayFirst(X, 'jason', ['box.light', 'thanks']);
@@ -308,7 +309,7 @@ export const JASON = {
         } else sayFirst(X, 'jason', ['saw.pay.toolittle']);
         return void endTalk(X);
       }
-      if (A.act === 'threaten') threatens(X, 'jason');
+      if (A.act === 'threaten') threatens(X, 'jason', A.own);
       if (A.act === 'quiet') begs(X, 'jason');
       if (A.act === 'blame') blames(X, 'jason', A.about || 'darren');
       if (A.act === 'deny') denies(X, 'jason');
@@ -375,6 +376,7 @@ export const HAIGH = {
       if (!S.did.flask) {
         kindTo(X, 'haigh', 'a flask on the sill');
         noteDown(S, 'day', 'flask', { line: 'flask' });
+        put(X, { do: 'thing', thing: 'flask', is: 'full' });
       }
       S.did.flask = true;
       return void sayFirst(X, 'haigh', ['beat.flask', 'thanks']);
@@ -461,7 +463,7 @@ export function taken(X, does) {
 }
 function afternoon(X, A) {
   const S = X.S;
-  if (S.did.fetched && !['hit', 'shove', 'ask', 'small', 'other', 'insult', 'thanks'].includes(A.act)) {
+  if (S.did.fetched && !['hit', 'shove', 'ask', 'small', 'other', 'lost', 'insult', 'thanks'].includes(A.act)) {
     // somebody struck by daylight, and signed for: whatever he says, he is walked up there
     const act = A.act === 'leave' ? 'nothing' : A.act;
     if (act === 'truth' || act === 'right') ownsUp(X, 'haigh');

@@ -7,7 +7,7 @@
   "never": "Never swears. Never says straight out that he is afraid. Never says he will keep a thing to himself, because he cannot."
  },
  "lines": [
-  {"id":"peart.evening.greets.1","b":"evening.greets","d":"at his board with a pole, watching the cars","t":"Nephew Takes Wheel. ... Evening, Mr Nowak. Herbert Peart. I'm upstairs here if you ever want a late box of matches."},
+  {"id":"peart.evening.greets.1","b":"evening.greets","d":"at his board with a pole, watching the cars","t":"Nephew Takes Over. ... Evening, Mr Nowak. Herbert Peart. I'm upstairs here if you ever want a late box of matches."},
   {"id":"peart.evening.open.1","b":"evening.open","t":"Mr Nowak. Nephew Seen On Pavement. The Pilot's sold out, I can do you yesterday's, there's nothing in it that's stopped being true."},
   {"id":"peart.evening.help.1","b":"evening.help","d":"lets him have the heavy end","t":"Oh. That's very ... it's the wet gets into it. Cab Man Lifts Board. Thank you, Mr Nowak. Mickey used to walk round it."},
   {"id":"peart.evening.bye.1","b":"evening.bye","t":"Goodnight. Wet later, it says."},
@@ -230,6 +230,14 @@
   {"id":"peart.ask.told.1","b":"ask.told","t":"I rang, and I said what I saw. And then it may have come up once or twice, with the change.","r":1,"if":"stage:told|stage:signed"},
   {"id":"peart.ask.told.2","b":"ask.told","t":"No. Not yet. I've only got the one arm in my coat.","r":1,"if":"stage:means|stage:home|stage:waiting|stage:waits|stage:going"},
   {"id":"peart.ask.told.3","b":"ask.told","t":"No. Well, no. What?","r":1},
-  {"id":"peart.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I did know. {winsrc} said. It's better coming from you. It isn't much better."}
+  {"id":"peart.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I did know. {winsrc} said. It's better coming from you. It isn't much better."},
+  {"id":"peart.askback.1","b":"askback","t":"Do you mean, I'm sorry, {deal}? I'd not want to get it wrong.","r":1},
+  {"id":"peart.notthat.1","b":"notthat","t":"Oh, good. No, good. I thought, no, he can't have.","r":1},
+  {"id":"peart.ask.death.1","b":"ask.death","r":1,"t":"The Pilot put Suddenly, At His Place Of Work. They always put suddenly. I thought it was nicely done."},
+  {"id":"peart.care.1","b":"care","r":1,"t":"Oh. I, well. There's the wireless. It goes a bit quiet up there after the news. ... Thank you, Mr Nowak."},
+  {"id":"peart.ask.in.1","b":"ask.in","r":1,"t":"I'd rather, I'm in my slippers. We can do it here, can't we?"},
+  {"id":"peart.rob.1","b":"rob","t":"It's gone, they fetch it in a van at half past five, there's two of them. There's only the pen. ... You didn't mean that. Did you?","r":1,"d":"pulls it right out to show him"},
+  {"id":"peart.idle.open.w1","b":"idle.open","if":"thu k:wire","p":4,"c":"k:wire","d":"does not put down what he is holding","t":"She sat in my back room till gone midnight. Mrs Vane. She'd not have a blanket. They're sending a man to put it back on the wall."},
+  {"id":"peart.after.open.w1","b":"after.open","if":"thu k:wire","p":4,"c":"k:wire","d":"does not put down what he is holding","t":"I've signed mine. She sat in my back room till gone midnight with her hand on my telephone, in case. She said hers had been put in for when she was on her own."}
  ]
 }
