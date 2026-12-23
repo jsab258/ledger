@@ -29,10 +29,10 @@ past nine, in black. Mickey came Thursdays. You'll have a cup.
 ADA VANE: Then I'll put the kettle on when I see your lamps. I shall leave it till half past eight.
 
 Wed 17.45
-PAULINE KITCHING (the telephone under her chin, the microphone in her hand): Car two, that's you.
-Rita Welburn, the pawnshop, for her sister's on Fairview. Up past the chapel, second left, the house
-with the slippers on the step. Three pounds. Kevin, not you, stay where you are. She's stood out
-there with her bag now and she charges for waiting.
+PAULINE KITCHING (over the set in car two, with its window down, and the whole of the quay can hear
+it): Car two, car two, wherever you've got to. Rita Welburn, the pawnshop, for her sister's on
+Fairview. Up past the chapel, second left, the house with the slippers on the step. Three pounds.
+She's stood out there with her bag now and she charges for waiting. ... Are you there?
     FRANK: I'll take her.
 PAULINE KITCHING: Seventeen forty-five, car two, Welburn. There. You're in the book. Mind the
 clutch, she bites at the top.
@@ -82,16 +82,15 @@ the caff, and on the quay. What do I tell them?
     FRANK: By Christmas, Mickey's runs the Hook: every fare after dark, every quay with a rope on it.
     And when they say Mickey's, they'll mean me.
 DARREN MILNER (from the edge of the light, on a breath of smoke): By Christmas. He never said which.
-RON KIRBY (not turning his head): Shift, Darren.
 DARREN MILNER (walks backwards the first three steps so as not to miss anything): I'm shifting. I'm
 only saying. It's October, and I've known this firm late with a taxi.
 RON KIRBY (looks at him for the length of it): Aye. Well. Step still wants sweeping.
     FRANK: I'll let you get on, Ron.
 RON KIRBY: Boss.
-
-Wed 18.32
 Ada Vane's door. Her front room has no light on.
 > Knock at Ada Vane's
+
+Wed 18.31
 ADA VANE (two cups already out): You said you would and here you are. Sit there. That was his chair,
 it's only a chair.
     FRANK: What do you see, from here?
@@ -104,9 +103,11 @@ ADA VANE: You'll not leave it five weeks, I hope. Pull that door, it sticks.
 Wed 21.00
 The lad rides off up the lane, standing on the pedals.
 
-Wed 21.10
+Wed 21.08
 The pawnshop. Its window is the brightest thing in the street. In the middle, on a square of blue, a
 man's wristwatch.
+> Lean on the glass with his coat round his elbow
+Ada Vane gets up from her window.
 > Lean on the glass with his coat round his elbow
 
 Wed 21.14
@@ -218,9 +219,13 @@ Behind the glass Pauline has taken one earphone off.
 Ron is near enough to have heard that.
 DANNY CAMMACK: My Jason? He did one window in September for a dare and he cried. I'll tell him he's
 come on.
-> Leave it lying there.
-DANNY CAMMACK (looks at the note, and leaves it where it is): I'll not pick that up. It can sit
-there and look at you.
+    FRANK: Mrs Dunn, open Mr Cammack an account.
+DANNY CAMMACK: That's it. That didn't hurt. ... Write it big, Mrs Dunn, so he can find it.
+SHEILA DUNN (has her pen out already): Cammack, on loan, twenty pounds. Does Mr Cammack want a
+receipt?
+DANNY CAMMACK (off the counter, wiping his fingers on the paper): Morning, Ron. You've got thinner.
+Ta for the read, Mrs Dunn.
+In his pocket: twenty-seven pounds. That is the rent, and nine pounds over.
 
 Thu 14.30
 BRIAN HAIGH (in his own mackintosh over his uniform trousers, unshaven): I should be in my bed. I've
@@ -263,7 +268,7 @@ Thu 16.25
 BRENDA LAVERACK: Three pounds. I'd stop and talk, only he's stood there with the door open. Look at
 him, he's got his hands washed already.
 A brass plate by a green door. It takes her a while to get to it.
-In his pocket: ten pounds. The rent wants eight pounds more.
+In his pocket: thirty pounds. That is the rent, and twelve pounds over.
 
 Thu 17.03
 Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
@@ -271,11 +276,7 @@ says NEPHEW. Sheila is at her desk. Pauline is on the radio. Ron is out on the r
 
 Thu 17.15
 SHEILA DUNN (clears the counter with her forearm): Quarter past five. Turn your pockets out on here,
-love, and I'll say it out loud so there's two of us heard. ... That's ten pounds.
-SHEILA DUNN (touches the edge of a folded note with her pencil): It wants eighteen and you've ten
-pounds. That twenty of Danny Cammack's has been by my elbow since eleven. Do I pick it up?
-    FRANK: Pick it up.
-SHEILA DUNN: D. Cammack, on loan, twenty pounds. He'll want it seen, so I've written it large.
+love, and I'll say it out loud so there's two of us heard. ... That's thirty pounds.
 SHEILA DUNN: Eighteen, that's the landlord, and he'll never know whose it was. I do. I've written it
 down.
 SHEILA DUNN: Owing. Cammack, twenty.
@@ -305,7 +306,7 @@ THE LEDGER
   Wed 18.10  Drove Rita Welburn to Fairview. Three pounds. She is out till eleven; told him and Darren Milner.
   Wed 18.28  Darren Milner says nobody is in at Rita's till eleven. He would give nine pounds for Mickey's watch.
   Wed 18.28  Struck out Darren Milner's twenty-two.
-  Wed 18.30  Told Ron what he wants. Darren Milner heard. 'By Christmas, Mickey's runs the Hook: every fare after dark, every quay with a rope on it. And when they say Mickey's, they'll mean me.'
+  Wed 18.28  Told Ron what he wants. Darren Milner heard. 'By Christmas, Mickey's runs the Hook: every fare after dark, every quay with a rope on it. And when they say Mickey's, they'll mean me.'
   Wed 21.14  Put Rita Welburn's window in, with an elbow and a coat over it.
   Wed 21.14  (pencil) Ron was on the door. Ron looked at the quay.
   Wed 21.24  ~~Nobody saw.~~
@@ -324,13 +325,12 @@ THE LEDGER
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
   Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
   Thu 11.00  Told Danny Cammack it was the lad.
-  Thu 11.00  Danny Cammack's twenty is on the counter. Nobody has picked it up.
+  Thu 11.00  Took Danny Cammack's twenty.
+  Thu 11.00  Danny Cammack, twenty pounds.
   Thu 14.30  The constable came back. It is signed, and there is no name in it.
   Thu 14.30  Told the constable it was the lad.
   Thu 16.00  Brenda Laverack told it to him in his own car, not quite as it was.
   Thu 16.00  Told Brenda it was the lad.
   Thu 16.25  Drove Brenda Laverack to Fairview. Three pounds.
-  Thu 17.15  Took Danny Cammack's twenty.
-  Thu 17.15  Danny Cammack, twenty pounds.
   Thu 17.15  Eighteen pounds to the landlord. Paid.
   Thu 17.15  Wednesday, in Sheila's book: 'Went out for some air.'

@@ -362,6 +362,7 @@ export function doesWork(X) {
   flow(S, X.N.money[job], job === 'boxes' ? 'brenda' : 'peart', 'frank', job);
   put(X, { do: 'purse', pence: S.frank.pence });
   noteDown(S, 'day', job, { line: 'work.' + job });
+  warm(X, job === 'boxes' ? 'brenda' : 'peart', X.N.word.smallKindness);
   moment(X, 'did the ' + job);
   X.passes = X.N.day.workMinutes;
 }

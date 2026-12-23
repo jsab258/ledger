@@ -196,6 +196,8 @@
   {"id":"brenda.idle.open.w1","b":"idle.open","if":"thu k:wire k:frank|k:hisblow","p":3,"c":"k:wire","d":"does not stop what she is doing with the knife","t":"I took her a bit of plaice round, Ada Vane. She'd put a cushion over it. Over the wire. So she'd not have to look at it."},
   {"id":"brenda.lend.1","b":"lend","t":"I'd give you a fish, love. I'd not lend you money, I'd only want to talk about it.","r":1},
   {"id":"brenda.again.9","b":"again","t":"I've told you that, love, and I told it better the first time.","r":1},
-  {"id":"brenda.other.2","b":"other","t":"Say it again, love, and I'll stop the knife.","r":1}
+  {"id":"brenda.other.2","b":"other","t":"Say it again, love, and I'll stop the knife.","r":1},
+  {"id":"brenda.idle.open.boxes","b":"idle.open","if":"thu boxes","p":2,"t":"You took my boxes up! And they all got there! Terry had them down the chapel steps once, there were cats. I've put you a bit of haddock by, love. Don't thank me, it wants eating."},
+  {"id":"brenda.ask.window.3","b":"ask.window","if":"boards !k:window","t":"At Rita's? What's happened at Rita's? ... What board? Oh, and I've been stood in here with my back to it!"}
  ]
 }

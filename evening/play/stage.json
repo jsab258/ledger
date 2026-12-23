@@ -18,6 +18,7 @@
  },
  "intro": "October 1990. Quay Street, by the old docks. Over the door it says Mickey's: a minicab office, two cars. Mickey was his uncle, and Mickey is dead. Frank Nowak came off the boat on Monday, in black, and the office is his now, with the bed over it.",
  "money": { "short": "In his pocket: {have}. The rent wants {short} more.", "enough": "In his pocket: {have}. That is the rent, and {over} over.", "exact": "In his pocket: {have}. That is the rent, to the penny." },
+ "walking": { "peart": "Mr Peart is out on the pavement in his coat, walking to the phone box.", "ada": "Ada Vane is out on the pavement in her slippers, walking to Mr Peart's.", "jason": "The lad is on his bike, with one foot on the kerb." },
  "released": "A card is read out to him, and he is asked does he understand it, and he says he does. They let him go before it is light. He walks down the hill to Mickey's.",
  "nokeys": "Car two is at the kerb. Her key is on a nail behind Pauline, and it comes off the nail for a fare.",
  "unheard": "",
@@ -136,6 +137,7 @@
   "blow": "",
   "splash": "A small sound, a long way down.",
   "Oi!": "'Oi!'",
+  "a door over the road": "Over the road a front door opens, and there is no light behind it.",
   "a cough round the corner": "Somebody coughs, round the corner.",
   "a knock at Mickey's door": "A knock. Three, and a wait."
  },
@@ -172,6 +174,6 @@
  "wake": { "sleep": "A quarter past eight. Thursday.", "station": "They let him out into daylight. He walks down the hill.", "stationday": "They let him out at five. He walks down the hill." },
  "morning": { "boards": "From Mickey's step he can see a sheet of ply across Rita Welburn's window, and Rita Welburn beside it with a hammer.", "whole": "From Mickey's step he can see Rita Welburn in her window, winding watches." },
  "still": "Nothing has moved.",
- "nothing": { "knock": "He knocks. The house stays dark.", "say": "Nobody answers.", "any": "Nothing comes of it." },
+ "nothing": { "knock": "He knocks. The house stays dark.", "say": "Nobody answers.", "take": "There is no watch here that he can put his hand on.", "break": "Not here, and not now.", "look": "There is nothing to be seen from here that he has not seen.", "sleep": "It is not bedtime, or there is no bed here.", "putback": "He has no watch to put back, or no hole to put it back through.", "throw": "He has no watch on him to throw, or no water to throw it in.", "hide": "He has no watch on him to hide, or nowhere here to hide it.", "any": "Nothing comes of it." },
  "goto": { "mickeys": "Mickey's", "rank": "The rank, outside Mickey's", "laveracks": "Laverack's, the fish shop", "adas": "Ada Vane's door", "pearts": "Peart's, the newsagent", "ritas": "The pawnshop", "lane": "Chapel Lane, out of the light", "box": "The phone box", "quay": "The quay's edge" }
 }

@@ -1467,6 +1467,8 @@ HE THREATENS HIM.
   lad:      Tell you what, I'd not be you tomorrow.
 
   Afterwards, and not otherwise:
+  [Wed 19.50]
+  ~ The lad is on his bike, with one foot on the kerb.
   [Thu 11.00]
   Cammack:  And you told him you know what time he goes home. So do I, nephew. I send him.
 

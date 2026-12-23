@@ -195,6 +195,8 @@
   {"id":"pauline.post.card.w1","b":"post.card","if":"wire","p":3,"t":"There's a card for you off that constable, car two. Friday, it says on the back, and then it says telephone. He's underlined telephone."},
   {"id":"pauline.lend.1","b":"lend","t":"I've eleven pence and a bus pass, car two. ... Kevin's got less. ... He says he's got less.","r":1},
   {"id":"pauline.again.9","b":"again","t":"You've had that one off me already, car two. ... He has, Kevin.","r":1},
-  {"id":"pauline.other.2","b":"other","t":"That came through as noise, car two. Go again.","r":1}
+  {"id":"pauline.other.2","b":"other","t":"That came through as noise, car two. Go again.","r":1},
+  {"id":"pauline.ask.window.3","b":"ask.window","if":"boards !k:window","t":"Not to me, car two. ... Terry, what's up with Rita's window? ... He says there's a board on it. ... I can see there's a board on it, Terry."},
+  {"id":"pauline.fare.open.4","b":"fare.open","if":"!at:mickeys !at:rank !i:fareasked","p":2,"d":"over the set in car two, with its window down, and the whole of the quay can hear it","t":"Car two, car two, wherever you've got to. Rita Welburn, the pawnshop, for her sister's on Fairview. Up past the chapel, second left, the house with the slippers on the step. Three pounds. She's stood out there with her bag now and she charges for waiting. ... Are you there?"}
  ]
 }

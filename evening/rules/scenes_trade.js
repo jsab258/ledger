@@ -270,7 +270,7 @@ export const DARREN = {
       // spoken to before he has come looking for him, and nothing settled: he comes all the same
       if (S.min < X.N.day.darrenOnRank && !S.did.debtdone && !S.did.heardnews) return;
       S.did.darrendone = true;
-      if (!S.want.kind && S.min >= X.N.day.rank) X.meets = { who: 'ron', mode: 'want' };
+      if (!S.want.kind && S.min >= X.N.day.darrenOnRank) X.meets = { who: 'ron', mode: 'want' };
     }
     if (mode === 'back') S.did.darrenback = true;
   }

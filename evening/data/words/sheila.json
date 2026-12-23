@@ -232,6 +232,7 @@
   {"id":"sheila.morning.open.w1","b":"morning.open","if":"k:wire","p":4,"c":"k:wire","t":"Mr Peart had Ada Vane in his back room last night, and hers pulled out of the wall. She's seventy-eight. I've your tea here and I'd half a mind to drink it."},
   {"id":"sheila.lend.1","b":"lend","t":"Out of what, love? I'd be lending you the tin, and there's a washer in it.","r":1},
   {"id":"sheila.again.9","b":"again","t":"I've said that once, love. It'll not have changed.","r":1},
-  {"id":"sheila.other.2","b":"other","t":"I heard all the words, love. I couldn't tell you what they were for.","r":1}
+  {"id":"sheila.other.2","b":"other","t":"I heard all the words, love. I couldn't tell you what they were for.","r":1},
+  {"id":"sheila.ask.flowers.1","b":"ask.flowers","r":1,"t":"Ron saw to those. I asked him what I owed him and he went and swept the yard."}
  ]
 }

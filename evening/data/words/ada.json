@@ -279,6 +279,10 @@
   {"id":"ada.after.open.w1","b":"after.open","if":"k:wire","p":4,"c":"k:wire","x":1,"d":"through the door, and it does not open","t":"I've told them about the telephone before I told them about the glass. Go away, Mr Nowak."},
   {"id":"ada.lend.1","b":"lend","t":"I've forty-six pounds a week, and a tin with my funeral in it. I don't lend out of either.","r":1},
   {"id":"ada.again.9","b":"again","t":"I told you that. I've not got any more of it.","r":1},
-  {"id":"ada.other.2","b":"other","t":"I don't follow you. Say it again, and start from the front.","r":1}
+  {"id":"ada.other.2","b":"other","t":"I don't follow you. Say it again, and start from the front.","r":1},
+  {"id":"ada.ask.flowers.1","b":"ask.flowers","r":1,"t":"White ones, a great many. I thought it was you had sent them."},
+  {"id":"ada.ask.toldher.1","b":"ask.toldher","if":"kept","p":1,"r":1,"t":"I know you have. I can see her door from here. ... You can come Thursday, if you want your tea."},
+  {"id":"ada.ask.toldher.2","b":"ask.toldher","if":"!kept !owned:rita","r":1,"t":"I've been stood at this window, Mr Nowak, and I've not seen you cross."},
+  {"id":"ada.ask.toldher.3","b":"ask.toldher","if":"!kept owned:rita","r":1,"t":"So you've been over. It's between you and her now."}
  ]
 }

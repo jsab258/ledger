@@ -169,6 +169,8 @@
   {"id":"danny.counter.adds.14","b":"counter.adds","if":"k:wire","p":7,"c":"k:wire","t":"And an old woman's telephone, nephew. Off the wall. I know men who've done three years, and they'd not have that said about them."},
   {"id":"danny.lend.1","b":"lend","t":"You've only to ask, nephew. That's the lovely thing about me.","r":1},
   {"id":"danny.again.9","b":"again","t":"You've had that one, nephew. Get your own.","r":1},
-  {"id":"danny.other.2","b":"other","t":"I've not the faintest what that was, nephew. Do it slower.","r":1}
+  {"id":"danny.other.2","b":"other","t":"I've not the faintest what that was, nephew. Do it slower.","r":1},
+  {"id":"danny.ask.givewatch.1","b":"ask.givewatch","if":"w:danny","r":1,"t":"I gave fourteen for this, nephew. He can have it for fourteen. He can ask me the time for nothing."},
+  {"id":"danny.ask.givewatch.2","b":"ask.givewatch","if":"!w:danny","r":1,"d":"turns both his wrists over to show him","t":"What watch? I've not got one. I go by when I'm hungry."}
  ]
 }

@@ -20,7 +20,7 @@ function list() {
   else {
     l.push(['Wait and see what comes', { wait: true }]);
     if (canStay(S, D)) l.push(['Stand here for an hour and learn the windows', { stay: true }]);
-    for (const h of offer.hands) l.push([handLabel(h), Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {})]);
+    for (const h of offer.hands.slice().sort((a, b) => (a.act === 'drive' ? 1 : 0) - (b.act === 'drive' ? 1 : 0))) l.push([handLabel(h), Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {})]);
     for (const p of placesFrom(S, D)) l.push(['Go to ' + G.goto[p].replace(/^The /, 'the '), { go: p }]);
     if ((D.street.places[S.frank.at] || {}).away) l.push(['Drive back to the rank', { go: 'rank' }]);
     if (bedtime(S, D)) l.push([(D.street.places[S.frank.at] || {}).away ? 'Drive home, and up to bed' : 'Go in, and up to bed', { bed: true }]);

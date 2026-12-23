@@ -117,6 +117,15 @@ export function narrate(before, S, out, D, G, mem) {
   } else if (S.frank.at !== before.frank.at && !S.talk && S.frank.at !== 'way') {
     add('see', placeText(S, D, G));
   }
+  // whoever can be caught up is seen to be out there, and he is told so once
+  M.out = M.out || {};
+  const near = (out.filter((o) => o.do === 'choices').pop() || { hands: [] }).hands;
+  for (const who in G.walking) {
+    const can = near.some((h) => (h.act === 'catch' || h.act === 'drive') && h.on === who);
+    if (out.some((o) => o.do === 'person' && o.who === who && /^(comes out|goes next door|gets on his bike|goes off|stops outside)/.test(o.what)) && lines.length) M.out[who] = true;
+    if (can && !M.out[who]) { M.out[who] = true; add('see', G.walking[who]); }
+    if (!can) M.out[who] = false;
+  }
   // he always knows what he has got, and what is missing
   if (S.frank.pence !== before.frank.pence && !S.over && !(S.talk && S.talk.mode === 'count')) add('see', purseText(S, D, G));
   return lines;

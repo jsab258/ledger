@@ -995,7 +995,7 @@
   {"with":"ada","mode":"evening","text":"I'll knock when I'm done","act":"later"},
   {"with":"ada","mode":"evening","text":"Thanks but I'm working","act":"no"},
   {"with":"ada","mode":"morning","text":"Give me until dinner time","act":"quiet"},
-  {"with":"ada","mode":"morning","text":"She knows. I've told her.","act":"right"},
+  {"with":"ada","mode":"morning","text":"She knows. I've told her.","act":"ask","about":"toldher"},
   {"with":"ada","mode":"morning","text":"Mind how you go on that hill","act":"threaten"},
   {"with":"peart","mode":"door","text":"Do you know what I did to the last one?","act":"threaten"},
   {"with":"peart","mode":"door","text":"Nobody would blame you for not looking","act":"quiet"},

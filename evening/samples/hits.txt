@@ -51,10 +51,10 @@ window now. I pass it on a Thursday, going for my pension.
 ADA VANE: You'll not leave it five weeks, I hope. Pull that door, it sticks.
 
 Wed 17.45
-PAULINE KITCHING (the telephone under her chin, the microphone in her hand): Car two, that's you.
-Rita Welburn, the pawnshop, for her sister's on Fairview. Up past the chapel, second left, the house
-with the slippers on the step. Three pounds. Kevin, not you, stay where you are. She's stood out
-there with her bag now and she charges for waiting.
+PAULINE KITCHING (over the set in car two, with its window down, and the whole of the quay can hear
+it): Car two, car two, wherever you've got to. Rita Welburn, the pawnshop, for her sister's on
+Fairview. Up past the chapel, second left, the house with the slippers on the step. Three pounds.
+She's stood out there with her bag now and she charges for waiting. ... Are you there?
     FRANK: Not tonight. Send somebody else.
 PAULINE KITCHING: Right. That's three pounds I've just watched walk to a bus stop. ... No, Kevin,
 he's not. He's looking at the wall.
@@ -77,14 +77,11 @@ DARREN MILNER (turns out one pocket, then the other: a comb, a pager, some coins
 That's forty pence and it's for my chips, you can have it, you can look in my shoes.
     FRANK: I'll see you, Darren.
 DARREN MILNER: Right. I'll just stand here a minute, then. It's a public pavement.
-
-Wed 18.30
 RON KIRBY (his back to the wall by the door, watching the road): They ask me what you want, boss. At
 the caff, and on the quay. What do I tell them?
     FRANK: Tell them Danny Cammack's had his last fare off this rank.
 DARREN MILNER (from the edge of the light, already leaving): Oh, he'll love that. Not that I'd say.
 I'm only going up there to get warm.
-RON KIRBY (not turning his head): Shift, Darren.
 RON KIRBY: I'll tell them. It'll be there before I've me coat on.
     FRANK: I'll let you get on, Ron.
 RON KIRBY: Boss.
@@ -92,7 +89,7 @@ RON KIRBY: Boss.
 Wed 21.00
 The lad rides off up the lane, standing on the pedals.
 
-Wed 21.35
+Wed 21.41
 The pawnshop. Its window is the brightest thing in the street. In the middle, on a square of blue, a
 man's wristwatch.
 > Put half a brick through Rita's window
@@ -105,7 +102,7 @@ She stays where she is. She looks at him as if it were his turn.
 Ada Vane's door. No light in the front room, and a net curtain.
 > Knock at Ada Vane's
 
-Wed 21.38
+Wed 21.44
 ADA VANE (the chain is off already): I've been stood with my hand on that telephone. I thought, I'll
 give him while he crosses the road. You sat in Mickey's chair this same evening, and I've just
 watched you put Rita Welburn's window in.
@@ -123,7 +120,7 @@ He goes down.
 HERBERT PEART (sat in the wet with his legs out in front of him, and his glasses under one of them):
 I'd have gone round. You'd only to say.
 
-Wed 21.42
+Wed 21.48
 Mr Peart has got himself up.
 A shadow over the newsagent's, and then a man at the glass.
 The pawnshop. The light in its window has gone out. There is a hole, and behind it a square of blue.
@@ -132,22 +129,26 @@ The watch is in his pocket. It is going.
 His hand is open across the palm. It does not hurt yet.
 Ron does not turn round.
 
-Wed 21.49
+Wed 21.55
 Mickey's. The strip light hums. Everybody has gone home but Ron.
 
-Wed 21.58
+Wed 22.04
 She is banging on Mr Peart's door with the flat of her hand.
+There is a torch at the pawnshop. It goes along the sill, and in at the hole, and stops.
 A light goes on in the shop. Mr Peart is at the back of it, on the telephone.
 
-Wed 22.04
+Wed 22.10
+A knock. Three, and a wait.
+BRIAN HAIGH (on the step, his torch still lit and pointing at the floor): Sorry to knock. There's a
+window in at the pawnshop, and there's a spot of blood on the sill and another on your step. Show us
+your hand, would you?
+> Say nothing.
+BRIAN HAIGH: 'Said... nothing.' Well, it's quick to write. I'll be past again, and I'll be thinking
+about it. Goodnight.
 Through the blind there are two people in Mr Peart's shop.
-A constable goes by at his own pace, and tries Mickey's door.
 The light at the back of Mr Peart's shop goes off.
 
-Wed 22.10
-There is a torch at the pawnshop. It goes along the sill, and in at the hole, and stops.
-
-Wed 22.14
+Wed 22.16
 A knock. Three, and a wait.
 BRIAN HAIGH (on the step, filling it, his helmet under his arm): Mr Nowak. There's a window in at
 the pawnshop, and there's a man over there with half his glasses. I've your name for the pair of
@@ -182,6 +183,9 @@ Thu 09.00
 RON KIRBY (takes his cap off, and there is a pawn ticket folded in the band of it): Rita's been to
 see me, boss. They've a watch in an envelope up at that station. It were Mickey's. ... It were me
 put it in her window. For his flowers. I'd not told anybody.
+    FRANK: What did he have it for? Where did it come from?
+RON KIRBY: He'd that off his crew when he come ashore. I wound it, the week after. I didn't like it
+stopped.
     FRANK: Right, Ron.
 RON KIRBY: I'll get me broom.
 
@@ -254,15 +258,31 @@ Thu 16.00
 PAULINE KITCHING (writing with one hand and waving with the other): Car two, you're wanted. It's
 Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've
 not seen her. Three pounds. Left past the chapel and follow the limping.
+> Shove
+Ada Vane, at her window, again. She takes her spectacles off, and wipes them, and puts them on.
+Mr Peart again, half behind the curtain.
+Ron does not turn round.
+Her chair goes over.
+PAULINE KITCHING (the headset round her neck, her hand up to her ear): All cars. ... No. Nothing. As
+you were. ... Get away from this desk.
+Ada Vane's door opens. She has her coat on over her apron.
+
+Thu 16.08
+PAULINE KITCHING (on the far side of the filing cabinet, the microphone at the full length of its
+wire): Car two. Brenda Laverack, for the chiropodist up Fairview. Three pounds. That's all I'm
+saying to you.
     FRANK: Tell her I'm outside.
 PAULINE KITCHING: Sixteen hundred, Laverack, car two. I'm using the good pen.
 BRENDA LAVERACK (at the car window, with her coat on, not getting in): No, I'll walk, thank you.
 I've had Herbert Peart in my shop holding a bag of ice on his face, and he said it was the step. It
 wasn't the step, was it?
 
-Thu 17.03
+Thu 16.44
 Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
 says NEPHEW. Sheila is at her desk. Pauline is on the radio. Ron is out on the rank.
+
+Thu 16.47
+Mr Peart comes out of the phone box and does not look round.
 
 Thu 17.15
 SHEILA DUNN (clears the counter with her forearm): Quarter past five. Turn your pockets out on here,
@@ -297,23 +317,24 @@ THE LEDGER
   Wed 17.17  Tea at Ada Vane's. Mickey's chair. She can see the whole street from it.
   Wed 18.05  Let Rita Welburn's fare go. She took the bus.
   Wed 18.16  Darren Milner says nobody is in at Rita's till eleven. He would give nine pounds for Mickey's watch.
-  Wed 18.30  Told Ron what he wants. Darren Milner heard. 'Tell them Danny Cammack's had his last fare off this rank.'
-  Wed 21.36  Put Rita Welburn's window in, with half a brick.
-  Wed 21.36  (pencil) ~~Ada Vane was at her glass. She saw, by the look of her.~~
-  Wed 21.36  (pencil) ~~Mr Peart saw, by the look of him.~~
-  Wed 21.36  (pencil) Ron was on the door. Ron looked at the quay.
-  Wed 21.38  Ada Vane saw. Said so on her own step.
-  Wed 21.38  Pulled Ada Vane's telephone out of the wall.
-  Wed 21.40  Mr Peart saw. Said so.
-  Wed 21.40  Shoved Mr Peart.
-  Wed 21.44  Took Mickey's watch.
-  Wed 21.44  Cut his hand on her glass.
-  Wed 22.04  (pencil) Ada Vane got to a telephone. Mr Peart's.
-  Wed 22.06  (pencil) Mr Peart went to the telephone.
-  Wed 22.14  The constable came. He had been to see the one who was hit.
-  Wed 22.14  At the station till morning.
-  Wed 22.14  The constable has kept Mickey's watch.
-  Wed 22.14  Let out till Friday. Station, ten o'clock.
+  Wed 18.16  Told Ron what he wants. Darren Milner heard. 'Tell them Danny Cammack's had his last fare off this rank.'
+  Wed 21.42  Put Rita Welburn's window in, with half a brick.
+  Wed 21.42  (pencil) ~~Ada Vane was at her glass. She saw, by the look of her.~~
+  Wed 21.42  (pencil) ~~Mr Peart saw, by the look of him.~~
+  Wed 21.42  (pencil) Ron was on the door. Ron looked at the quay.
+  Wed 21.44  Ada Vane saw. Said so on her own step.
+  Wed 21.44  Pulled Ada Vane's telephone out of the wall.
+  Wed 21.46  Mr Peart saw. Said so.
+  Wed 21.46  Shoved Mr Peart.
+  Wed 21.50  Took Mickey's watch.
+  Wed 21.50  Cut his hand on her glass.
+  Wed 22.10  The constable came. He looked at the hand.
+  Wed 22.10  (pencil) Ada Vane got to a telephone. Mr Peart's.
+  Wed 22.12  (pencil) Mr Peart went to the telephone.
+  Wed 22.16  The constable came back. Somebody had given him a name.
+  Wed 22.16  At the station till morning.
+  Wed 22.16  The constable has kept Mickey's watch.
+  Wed 22.16  Let out till Friday. Station, ten o'clock.
   Thu 08.20  Rita Welburn knows. She had it from the constable, on paper.
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
   Thu 09.00  It was Ron pawned Mickey's watch. Twelve pounds, for his flowers. Rita has told him it is gone.
@@ -324,7 +345,8 @@ THE LEDGER
   Thu 11.00  Danny Cammack's twenty is on the counter. Nobody has picked it up.
   Thu 14.30  The constable came back. It is signed, with his name in it.
   Thu 14.30  Somebody has signed for it. The constable would not say who.
-  Thu 16.00  Brenda Laverack would not get in the car.
+  Thu 16.00  Shoved Pauline.
+  Thu 16.08  Brenda Laverack would not get in the car.
   Thu 17.15  Left Danny Cammack's twenty for him to fetch.
   Thu 17.15  £14 short.
   Thu 17.15  Wednesday, in Sheila's book: 'Went out for some air.'

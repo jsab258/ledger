@@ -5,7 +5,7 @@ const e0 = (seed) => new Evening(seed);
 const say = (e, ...t) => { for (const x of t) if (e.S.talk) e.do({ say: x }); return e; };
 const last = (e) => e.all.filter((o) => o.do === 'say' && o.who !== 'frank').pop() || { text: '', beat: '' };
 const texts = (e, who) => e.all.filter((o) => o.do === 'say' && (!who || o.who === who)).map((o) => o.text).join(' | ');
-const to = (e, at, who) => { if (e.S.frank.at !== at) e.do({ go: at }); if (e.S.talk && e.S.talk.who !== who) e.talk(); if (!e.S.talk) e.hand('knock', who); if (!e.S.talk) e.hand('talk', who); return e; };
+const to = (e, at, who) => { if (e.S.frank.at !== at) e.do({ go: at }); if (e.S.talk && e.S.talk.who !== who) e.talk(); if (!e.S.talk) e.hand('knock', who); if (!e.S.talk) e.hand('talk', who); for (let i = 0; i < 4 && !e.S.talk && who === 'ron'; i++) { e.do({ wait: 10 }); if (!e.S.talk) e.hand('talk', who); } return e; };
 const rank = (e, words) => { e.talk().until(1066, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('yes').talk(); e.do({ go: 'rank' }).until(1112, (x) => x.S.talk); for (let i = 0; i < 6 && e.S.talk && e.S.talk.who === 'darren'; i++) e.pick('leave'); if (!e.S.talk) e.until(1140, (x) => x.S.talk && x.S.talk.who === 'ron'); if (words) say(e, words); return e.talk(); };
 const debt = (e) => { e.talk().until(1066, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('yes').talk(); return e.do({ go: 'rank' }).until(1112, (x) => x.S.talk && x.S.talk.who === 'darren'); };
 const count = (e) => { e.day().talk(); e.home(); for (let i = 0; i < 40 && !(e.S.talk && e.S.talk.mode === 'count') && !e.S.over; i++) { if (e.S.talk) e.talk(); e.do({ until: Math.min(e.S.min + 60, 2476) }); } return e; };

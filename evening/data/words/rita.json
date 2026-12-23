@@ -74,7 +74,7 @@
   {"id":"rita.idle.bye.1","b":"idle.bye","t":"I'll see you go past."},
   {"id":"rita.ask.watch.1","b":"ask.watch","if":"gone broken !w:rita","t":"It was in the middle, on the blue. Look for yourself.","c":"k:window"},
   {"id":"rita.ask.watch.2","b":"ask.watch","t":"Fourteen pound and the fortnight. I'll look at your money. Looking costs you nothing."},
-  {"id":"rita.ask.window.1","b":"ask.window","if":"k:window","t":"Twelve pounds. It was in when I got home at five past eleven, or it was in when I came down, and it comes to the same twelve pounds.","c":"k:window"},
+  {"id":"rita.ask.window.1","b":"ask.window","if":"k:window !ritain","t":"Twelve pounds. I came home to it at five past eleven with my hat on.","c":"k:window"},
   {"id":"rita.ask.window.2","b":"ask.window","t":"It's plate. My husband put it in. It'd be twelve pounds now."},
   {"id":"rita.ask.who.1","b":"ask.who","if":"k:window:told","t":"{winsrc}. He came in for nothing and told me for nothing.","c":"k:window"},
   {"id":"rita.ask.who.2","b":"ask.who","t":"Nobody. I can add."},
@@ -227,6 +227,8 @@
   {"id":"rita.buy.1","b":"buy","d":"has it off its square of blue and into a box before he has put the last pound down","t":"Fourteen. I'll not give it to you, Mr Nowak, I'll send it over to the man that brought it in. He'll not have told you who that was. He'll have to now."},
   {"id":"rita.buy.short.1","b":"buy.short","r":1,"t":"Fourteen pounds, all of it, down on this counter. I did a clock by the week once. I'm still owed for the clock."},
   {"id":"rita.buy.short.2","b":"buy.short","r":1,"t":"It's fourteen. It was fourteen when you asked me, and it'll be fourteen when you've got it."},
-  {"id":"rita.buy.gone.1","b":"buy.gone","r":1,"t":"There's nothing in that window to sell you."}
+  {"id":"rita.buy.gone.1","b":"buy.gone","r":1,"t":"There's nothing in that window to sell you."},
+  {"id":"rita.ask.window.3","b":"ask.window","if":"k:window ritain","c":"k:window","t":"Twelve pounds. I was sat over it with a cup of tea in my hand when it went."},
+  {"id":"rita.ask.flowers.1","b":"ask.flowers","r":1,"t":"I saw them go by. I know what they came to. I'll not say how I know."}
  ]
 }

@@ -240,6 +240,10 @@
   {"id":"peart.after.open.w1","b":"after.open","if":"thu k:wire","p":4,"c":"k:wire","d":"does not put down what he is holding","t":"I've signed mine. She sat in my back room till gone midnight with her hand on my telephone, in case. She said hers had been put in for when she was on her own."},
   {"id":"peart.lend.1","b":"lend","t":"Oh. I've got it, I've got it in coppers. I'd have to ask you to count it. ... No. I'm sorry. I'd only fret.","r":1},
   {"id":"peart.again.9","b":"again","t":"I did say. Didn't I? I'm sure I said.","r":1},
-  {"id":"peart.other.2","b":"other","t":"I'm sorry, I, what was that? I got the first bit.","r":1}
+  {"id":"peart.other.2","b":"other","t":"I'm sorry, I, what was that? I got the first bit.","r":1},
+  {"id":"peart.idle.open.returns","b":"idle.open","if":"returns","p":2,"t":"They'll have been counted twice, will they. They always are. It was good of you, Mr Nowak. Nephew Carries Papers. ... I'd put that in small, on page four."},
+  {"id":"peart.ask.toldher.1","b":"ask.toldher","if":"kept","p":1,"r":1,"t":"Oh, good. Oh, I am glad. I've taken my coat off again."},
+  {"id":"peart.ask.toldher.2","b":"ask.toldher","if":"!kept !owned:rita","r":1,"t":"Have you? I didn't, I was watching the, I've not seen you go in. I'm sorry."},
+  {"id":"peart.ask.toldher.3","b":"ask.toldher","if":"!kept owned:rita","r":1,"t":"Yes. She said. It's in with the milk by now."}
  ]
 }

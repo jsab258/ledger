@@ -6,6 +6,15 @@
  "mayWonder": ["whotold", "about", "insult", "hello", "threaten", "laugh", "deny", "alibi", "news", "cash"],
  "saidOf": ["it was #", "# did it", "# did that", "# broke it", "# broke that", "# took it"],
  "drives": ["get in the car", "drive", "take the car", "in car two", "start the car", "get in car"],
+ "handwords": [
+  {"act": "take", "on": "watch", "any": ["take the watch", "reach in", "grab the watch", "get the watch", "take it out", "take mickeys watch"]},
+  {"act": "break", "on": "window", "any": ["break the window", "smash the window", "put the window in", "throw a brick", "smash the glass", "break the glass"]},
+  {"act": "look", "on": null, "any": ["look round", "look around", "who is watching", "is anybody watching", "look at the windows"]},
+  {"act": "sleep", "on": null, "any": ["go to bed", "go to sleep", "sleep"]},
+  {"act": "hide", "on": "watch", "any": ["hide the watch", "put the watch away"]},
+  {"act": "throw", "on": "watch", "any": ["throw the watch", "throw it in", "drop it in the water"]},
+  {"act": "putback", "on": "watch", "any": ["put the watch back", "put it back"]}
+ ],
  "nameAfter": ["it was", "that was", "its", "thats", "saw", "i saw", "did you see", "ask", "look at", "talk to", "blame", "go and see", "look for", "been", "bet", "wants", "want", "after", "with", "try", "it wasnt me it was", "talking to", "be talking to", "speak to", "had"],
  "nameBefore": ["did it", "do it", "did this", "done this", "did that", "was him", "saw him", "wants looking at", "been after", "wanted that watch", "been eyeing", "had his eye on", "had her eye on", "always after", "has it in for", "broke it", "broke that", "broke her", "broke the", "broke ritas", "smashed", "took it", "took the", "took that", "nicked", "put it in", "put that window", "put her window", "put the window", "has it", "must have", "ran off", "that did it", "who did it", "robbed", "keeps", "cant keep"],
  "deals": ["buy", "pay", "sell", "strike", "takenews", "keep", "take", "message", "glass", "glasspart", "oweglass", "pledge", "give", "borrow", "promise", "blame", "truth", "threaten"],
@@ -2676,6 +2685,9 @@
   {"id": "stranger", "any": ["some feller", "some fellow", "some bloke", "some man", "a bloke", "a stranger", "some stranger", "strangers", "somebody else", "someone else", "a man i never saw", "some lads", "lads from off", "somebody off the boat", "sailors", "a sailor", "some kid", "some lad", "some chap", "off the boats", "off a boat", "some sailor", "two lads", "some youth", "a man running", "there was a man", "saw a man", "it was a man", "a tall man"]}
  ],
  "topics": [
+  {"about": "flowers", "any": ["his flowers", "the flowers", "paid for the flowers", "who sent the flowers", "flowers"]},
+  {"about": "toldher", "any": ["ive told her", "i have told her", "i have told rita", "i told her", "ive told rita", "i told rita", "ive been to rita", "ive been to see her", "ive seen rita", "ive been and told", "ive done it i told"]},
+  {"about": "givewatch", "any": ["give him the watch", "give ron the watch", "give him it back", "thats mickeys watch", "that watch is mine", "give me the watch", "take that watch off", "thats his watch"]},
   {"about": "dannywants", "any": ["danny wants you", "he wants you up there", "he wants you now", "danny rung", "danny has rung", "dannys just rung", "danny said to go"]},
   {"about": "dannysays", "any": ["what danny says", "what does danny say", "danny say about me", "what is danny planning", "whats danny planning", "what does danny want with me", "what is danny up to", "whats danny up to", "what did danny say about me", "danny said about me"]},
   {"about": "names", "any": ["who else owes", "other names", "the other four", "five names", "the others in the book", "who are the others", "other four names", "whos on the list", "who else is in the book"]},

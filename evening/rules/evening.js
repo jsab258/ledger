@@ -721,6 +721,13 @@ function arrived(X, place) {
 // Said with no talk open: to whoever is there to be spoken to, or whose door it is; else to the street.
 function overheard(X, text) {
   const near = handsHere(X).filter((h) => h.act === 'talk' || h.act === 'knock'), said = plain(text);
+  // told to do a thing and not to say it: his hands do it, when it can be done here
+  const does = X.D.words.reading.handwords.find((h) => h.any.some((w) => said.includes(' ' + w + ' ')));
+  if (does) {
+    const h = handsHere(X).find((x) => x.act === does.act && (x.on || null) === does.on);
+    if (h) return void hands(X, { hands: h.act, on: h.on, how: h.how });
+    return void put(X, { do: 'nothing', act: does.act, on: does.on });
+  }
   const to = near.find((h) => X.D.words.reading.people.some((p) => p.id === h.on && p.any.some((w) => said.includes(' ' + w + ' ')))) || near.find((h) => h.act === 'talk') || near[0];
   if (to && !X.D.words.reading.leave.some((w) => said.includes(' ' + w.replace('^', '') + ' '))) {
     hands(X, { hands: to.act, on: to.on });
@@ -855,16 +862,19 @@ function hands(X, h) {
       return 0;
   }
 }
-const officerNear = (X) => X.S.min >= X.N.constable.beatFrom && !X.S.officer.done && X.S.officer.rounds.some((r) => Math.abs(r - X.S.min) <= X.N.constable.passesFor);
+// Round the corner on his beat, or sat in the house over the road with whoever rang for him.
+const inTheHouse = (X) => ['adas', 'pearts'].includes(X.S.officer.at) && !X.S.officer.done;
+const officerNear = (X) => inTheHouse(X) || X.S.min >= X.N.constable.beatFrom && !X.S.officer.done && X.S.officer.rounds.some((r) => Math.abs(r - X.S.min) <= X.N.constable.passesFor);
 function caughtAtIt(X) {
   const O = X.S.officer;
+  X.S.did.inhouse = inTheHouse(X);
   O.named = true;
   O.saw = true;
   O.comesAt = X.S.min;
   const h = hold(X.S, 'haigh', X.S.events.find((e) => e.id === X.S.things.deed), { how: 'saw', by: 'frank', rung: X.N.sight.knownRung }, X.N);
   h.steps = (h.steps || []).concat('broke');
   later(X, minutesIn(X.N.constable.tellsHimSeconds, X.N), 'officer', 'saw');
-  put(X, { do: 'sound', what: 'a cough round the corner', at: 'box' });
+  put(X, { do: 'sound', what: X.S.did.inhouse ? 'a door over the road' : 'a cough round the corner', at: 'box' });
 }
 function looksRound(X) {
   const S = X.S;

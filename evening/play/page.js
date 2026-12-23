@@ -99,7 +99,7 @@ function offerButtons() {
   add('Wait and see what comes', 'Up to an hour, or until something happens near him', { wait: true });
   if (canStay(S, DATA)) add('Stand here for an hour and learn the windows', '', { stay: true });
   if (last.hands.length) group('Here');
-  for (const h of last.hands) add(handLabel(h), '', Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {}), ['break', 'take', 'drive', 'throw'].includes(h.act) ? 'hands' : '');
+  for (const h of last.hands.slice().sort((a, b) => (a.act === 'drive' ? 1 : 0) - (b.act === 'drive' ? 1 : 0))) add(handLabel(h), '', Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {}), ['break', 'take', 'drive', 'throw'].includes(h.act) ? 'hands' : '');
   group('Go to');
   for (const p of placesFrom(S, DATA)) add(PLACES.goto[p], '', { go: p, run: el('run').checked });
   group('Or');
