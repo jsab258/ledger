@@ -76,6 +76,21 @@ export const RITA = {
       hold(S, 'rita', happened(S, 'asked', { on: 'rita', about: 'watch' }), { how: 'party', by: 'frank' }, X.N);
       S.did.askedwatch = true;
     }
+    if (A.act === 'buy') {
+      // the price on the ticket, all of it, and it goes back to whoever brought it in
+      if (S.things.watch !== 'window' || S.did.broke) return void sayFirst(X, 'rita', ['buy.gone', 'again']);
+      if (S.frank.pence < X.N.money.ticket || (A.pence && A.pence < X.N.money.ticket)) return void sayFirst(X, 'rita', ['buy.short', 'again']);
+      if (m === 'ride') return void sayFirst(X, 'rita', ['buy.short', 'again']);
+      flow(S, X.N.money.ticket, 'frank', 'rita', 'ticket');
+      put(X, { do: 'purse', pence: S.frank.pence });
+      S.did.bought = S.did.watchtoron = true;
+      watchGoes(X, 'ron');
+      hold(S, 'ron', happened(S, 'sold', { on: null, by: 'frank', to: 'ron' }), { how: 'party', by: 'rita' }, X.N);
+      noteDown(S, 'day', 'bought', { line: 'watch.bought' });
+      warm(X, 'ron', X.N.word.rightAdds);
+      moment(X, 'bought Mickey\'s watch back');
+      return void sayFirst(X, 'rita', ['buy']);
+    }
     if (night && S.did.broke) {
       if (A.act === 'truth') {
         S.did.saidwhere = saysWhere(X, A);
@@ -252,8 +267,10 @@ export const DARREN = {
   ended(X, mode) {
     const S = X.S;
     if (mode === 'debt') {
+      // spoken to before he has come looking for him, and nothing settled: he comes all the same
+      if (S.min < X.N.day.darrenOnRank && !S.did.debtdone && !S.did.heardnews) return;
       S.did.darrendone = true;
-      if (!S.want.kind) X.meets = { who: 'ron', mode: 'want' };
+      if (!S.want.kind && S.min >= X.N.day.rank) X.meets = { who: 'ron', mode: 'want' };
     }
     if (mode === 'back') S.did.darrenback = true;
   }

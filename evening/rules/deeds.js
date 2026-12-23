@@ -129,7 +129,7 @@ export function couldHear(X, near) {
 export function threatens(X, who, own) {
   const S = X.S, ev = happened(S, 'threat', { on: who, at: S.frank.at }), near = nearby(X, S.frank.at, who);
   witnessed(X, ev, who, near);
-  if (own) for (const h of heldBy(S, who)) if (h.ev === ev.id) h.slots = Object.assign({}, h.slots, { own: true, words: own });
+  if (own) for (const w in S.holds) for (const h of heldBy(S, w)) if (h.ev === ev.id) h.slots = Object.assign({}, h.slots, { own: true, words: own });
   couldHear(X, near);
   S.menace = X.N.report.menace;
   person(X, who).did.threatened = true;

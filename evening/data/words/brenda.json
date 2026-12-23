@@ -107,7 +107,7 @@
   {"id":"brenda.hit.1","b":"hit","d":"comes straight back with whatever was in her hand, and it was wet","t":"Don't you dare! Don't you ... Pauline! PAULINE!","c":"k:blow"},
   {"id":"brenda.enough.1","b":"enough","t":"I've a queue, love.","r":1},
   {"id":"brenda.again.1","b":"again","t":"I've told you that one. I'm sorry, I do that.","r":1},
-  {"id":"brenda.other.1","b":"other","t":"You what, love? I've got the tap on."},
+  {"id":"brenda.other.1","b":"other","t":"You what, love? I've got the tap on.","r":1},
   {"id":"brenda.blameself.1","b":"blameself","t":"Me? With these feet?"},
   {"id":"brenda.ride.story.want.6","b":"ride.story.want","if":"want:nothing","t":"I hear you've nothing to say for yourself. {wantsrc} says they asked you straight out what you wanted and you said nowt. I said, that's the first sensible thing anybody's said on that rank since Easter.","c":"k:want"},
   {"id":"brenda.madeup.1","b":"madeup","t":"I should think you are! I've gutted bigger than you, love, and they never said sorry."},
@@ -193,6 +193,9 @@
   {"id":"brenda.ask.death.1","b":"ask.death","r":1,"t":"Sat at that desk, and nobody with him. I took a tray of fishcakes round and none of them could touch one, so I stood there and had three."},
   {"id":"brenda.care.1","b":"care","r":1,"t":"Me? My feet are killing me and my Dennis has got his chest. I'm grand, love. You're the first today."},
   {"id":"brenda.rob.1","b":"rob","t":"Look! Four pound ten and some scales! The bank has it at four. You cheeky beggar. I'll not tell anybody that, I'd be ashamed for you.","r":1,"d":"bangs the till open herself"},
-  {"id":"brenda.idle.open.w1","b":"idle.open","if":"thu k:wire k:frank|k:hisblow","p":3,"c":"k:wire","d":"does not stop what she is doing with the knife","t":"I took her a bit of plaice round, Ada Vane. She'd put a cushion over it. Over the wire. So she'd not have to look at it."}
+  {"id":"brenda.idle.open.w1","b":"idle.open","if":"thu k:wire k:frank|k:hisblow","p":3,"c":"k:wire","d":"does not stop what she is doing with the knife","t":"I took her a bit of plaice round, Ada Vane. She'd put a cushion over it. Over the wire. So she'd not have to look at it."},
+  {"id":"brenda.lend.1","b":"lend","t":"I'd give you a fish, love. I'd not lend you money, I'd only want to talk about it.","r":1},
+  {"id":"brenda.again.9","b":"again","t":"I've told you that, love, and I told it better the first time.","r":1},
+  {"id":"brenda.other.2","b":"other","t":"Say it again, love, and I'll stop the knife.","r":1}
  ]
 }

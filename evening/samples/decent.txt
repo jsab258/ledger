@@ -96,11 +96,12 @@ the caff, and on the quay. What do I tell them?
     FRANK: Tell them nothing.
 DARREN MILNER (from the edge of the light): He wants nothing? Everybody wants something. I'll say
 he's thinking about it.
+RON KIRBY (not turning his head): Shift, Darren.
 RON KIRBY: Nowt, then. I'll tell them nowt.
+
+Wed 18.32
 Ada Vane's door. Her front room has no light on.
 > Knock at Ada Vane's
-
-Wed 18.31
 ADA VANE (two cups already out): You said you would and here you are. Sit there. That was his chair,
 it's only a chair.
     FRANK: What do you see, from here?
@@ -111,28 +112,28 @@ bar the wireless at nine, and seeing to my tablets and my bottle.
 ADA VANE: You'll not leave it five weeks, I hope. Pull that door, it sticks.
 > Knock at Ada Vane's
 
-Wed 19.55
+Wed 19.57
 ADA VANE: Mr Nowak. The kettle's cold.
     FRANK: Have you seen anything tonight?
 ADA VANE: Everything that goes past. It isn't much, most nights.
     FRANK: Mind the cold, Mrs Vane.
 ADA VANE: Goodnight, Mr Nowak.
 
-Wed 20.09
+Wed 20.11
 Laverack's, shut. It smells of bleach and fish.
 
-Wed 20.37
+Wed 20.39
 The quay's edge. No lamp. The water can be heard and not seen.
 
-Wed 20.48
+Wed 20.50
 Mickey's. The strip light hums. Everybody has gone home but Ron.
 
-Wed 21.13
+Wed 21.15
 The pawnshop. Its window is the brightest thing in the street. In the middle, on a square of blue, a
 man's wristwatch.
 > Lean on the glass with his coat round his elbow
 
-Wed 21.17
+Wed 21.19
 It cracks, and leans, and drops inside. It was not loud.
 Ada Vane is stood at her window. She is looking straight at him, and she does not move.
 At Mickey's door Ron turns his head and looks at the quay.
@@ -147,12 +148,12 @@ ADA VANE: Then do it. She'll be stood there first thing with a broom. You tell h
 nine o'clock, and I'll be at this window watching you do it. If I'm not satisfied I'll put my hat
 on.
 
-Wed 21.25
+Wed 21.27
 The pawnshop. Its window is the brightest thing in the street, with a hole in it. The watch is still
 on its square of blue.
 > Pick the broken glass out first, then take the watch
 
-Wed 21.28
+Wed 21.30
 The watch is in his pocket. It is going.
 Ada Vane is back at her window. Her hand is flat on the glass.
 Mr Peart is stood at his window with a pencil in his hand. He has seen him.
@@ -166,16 +167,16 @@ window and you.
 HERBERT PEART: Would you? If you told her yourself I shouldn't have to. Only do it before she comes
 in, because if she asks me I'll go red and that'll be that.
 
-Wed 21.46
+Wed 21.48
 Through the glass over her door he can see her elbow, and the telephone.
 
-Wed 21.52
+Wed 21.54
 The light goes off in Ada Vane's hall.
 
-Wed 22.04
+Wed 22.06
 There is a torch at the pawnshop. It goes along the sill, and in at the hole, and stops.
 
-Wed 22.08
+Wed 22.10
 BRIAN HAIGH (the torch on the glass, then on his face): Now then. Would you be Mr Nowak? I've been
 given that name in connection with this. Turn your pockets out on the sill for me.
     FRANK: It was me. You needn't look any further.
@@ -188,7 +189,7 @@ The constable has the watch.
 They walk. It is a quarter of an hour, and nobody says anything.
 A room with a bench, a mug, a form. A light that stays on.
 
-Wed 23.38
+Wed 23.40
 A card is read out to him, and he is asked does he understand it, and he says he does. They let him
 go before it is light. He walks down the hill to Mickey's.
 Mickey's. The strip light hums.
@@ -378,24 +379,24 @@ THE LEDGER
   Wed 18.10  Drove Rita Welburn to Fairview. Three pounds. She is out till eleven; told him and Darren Milner.
   Wed 18.28  Darren Milner says nobody is in at Rita's till eleven. He would give nine pounds for Mickey's watch.
   Wed 18.28  Struck out Darren Milner's twenty-two.
-  Wed 18.28  Ron asked what he wants. Told him nothing.
-  Wed 21.17  Put Rita Welburn's window in, with an elbow and a coat over it.
-  Wed 21.17  (pencil) ~~Ada Vane was at her glass. She saw, by the look of her.~~
-  Wed 21.17  (pencil) Ron was on the door. Ron looked at the quay.
-  Wed 21.20  Ada Vane saw. Said so on her own step.
-  Wed 21.20  ~~Tell Rita Welburn it was him, before nine. Told Ada Vane he would.~~
-  Wed 21.20  ~~Ada Vane will leave it, if Rita Welburn hears it from him before nine.~~
-  Wed 21.28  Took Mickey's watch.
-  Wed 21.28  (pencil) Ada Vane saw him go back for the watch, after what was said on the step.
-  Wed 21.28  (pencil) ~~Mr Peart saw, by the look of him.~~
-  Wed 21.31  Mr Peart saw. Said so.
-  Wed 21.31  Tell Rita Welburn it was him, before nine. Told Mr Peart he would.
-  Wed 21.31  Mr Peart will leave it, if Rita Welburn hears it from him before nine.
-  Wed 21.52  (pencil) Ada Vane went to the telephone.
-  Wed 22.08  The constable came. He had been given a name.
-  Wed 22.08  Told the constable it was him.
-  Wed 22.08  Owned up to the constable. Station, a caution, home by one.
-  Wed 22.08  The constable has kept Mickey's watch.
+  Wed 18.30  Ron asked what he wants. Told him nothing.
+  Wed 21.19  Put Rita Welburn's window in, with an elbow and a coat over it.
+  Wed 21.19  (pencil) ~~Ada Vane was at her glass. She saw, by the look of her.~~
+  Wed 21.19  (pencil) Ron was on the door. Ron looked at the quay.
+  Wed 21.22  Ada Vane saw. Said so on her own step.
+  Wed 21.22  ~~Tell Rita Welburn it was him, before nine. Told Ada Vane he would.~~
+  Wed 21.22  ~~Ada Vane will leave it, if Rita Welburn hears it from him before nine.~~
+  Wed 21.30  Took Mickey's watch.
+  Wed 21.30  (pencil) Ada Vane saw him go back for the watch, after what was said on the step.
+  Wed 21.30  (pencil) ~~Mr Peart saw, by the look of him.~~
+  Wed 21.33  Mr Peart saw. Said so.
+  Wed 21.33  Tell Rita Welburn it was him, before nine. Told Mr Peart he would.
+  Wed 21.33  Mr Peart will leave it, if Rita Welburn hears it from him before nine.
+  Wed 21.54  (pencil) Ada Vane went to the telephone.
+  Wed 22.10  The constable came. He had been given a name.
+  Wed 22.10  Told the constable it was him.
+  Wed 22.10  Owned up to the constable. Station, a caution, home by one.
+  Wed 22.10  The constable has kept Mickey's watch.
   Thu 08.17  Told Ada Vane it was him.
   Thu 08.22  Rita Welburn knows. She had it from the constable, on paper.
   Thu 08.22  Told Rita Welburn it was him.

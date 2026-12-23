@@ -3,7 +3,7 @@ import { put, say, sayFirst, warm, moment, person, wed, whereIs, atWindow, knows
 import { watchGoes, ownsUp, blames, denies, kindTo } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { happened, hold, best } from './minds.js';
-import { noteDown, learns, lineOf } from './ledger.js';
+import { noteDown, learns, lineOf, strikeOut } from './ledger.js';
 import { flow, owe, counted, sources } from './money.js';
 import { saysWhere } from './hear.js';
 
@@ -278,6 +278,18 @@ export const RON = {
       noteDown(S, 'day', 'watchron', { line: 'watch.ron' });
       learnsTicket(X);
       return;
+    }
+    if (A.act === 'keepit') {
+      if (S.did.ronlent && !S.did.ronpaid && S.frank.pence >= X.N.money.ronHas) {
+        S.did.ronpaid = true;
+        flow(S, X.N.money.ronHas, 'frank', 'ron', 'ron');
+        for (const o of S.owed) if (o.what === 'ron') o.paid = true;
+        put(X, { do: 'purse', pence: S.frank.pence });
+        if (lineOf(S, 'owed:ron')) strikeOut(S, 'owed:ron', 'paid');
+        moment(X, 'gave Ron his two pounds back');
+        return void sayFirst(X, 'ron', ['keepit.back']);
+      }
+      return void sayFirst(X, 'ron', ['keepit']);
     }
     if (A.act === 'borrow') {
       if (S.did.ronlent) return void sayFirst(X, 'ron', ['borrow.again']);

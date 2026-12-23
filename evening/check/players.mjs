@@ -253,9 +253,29 @@ function taste(V, own) {
   return Object.assign({}, M.taste, own || {});
 }
 // ---------- the ten ----------
+// Whoever wants the eighteen pounds honestly asks for work, in the evening and again by day.
+function asksForWork(V, often) {
+  const S = V.S, key = V.wed ? 'wed' : 'thu';
+  if (V.mem.worker === undefined) V.mem.worker = V.chance(often);
+  if (!V.mem.worker) return null;
+  if (V.talk.length) {
+    if (V.talk.some((x) => x.id === 'frank.any.any.work.yes.1')) return say(V, 'yes');
+    if (V.mem[key + 'work'] === 'going' && ['ron', 'pauline'].includes(WHO(V))) {
+      V.mem[key + 'work'] = 'done';
+      return say(V, 'ask:fare');
+    }
+    return !V.wed && WHO(V) === 'rita' && V.chance(0.8) ? say(V, V.S.frank.pence >= 1400 && V.chance(0.3) ? 'buy' : 'pledge', 'pledge') : null;
+  }
+  if (V.mem[key + 'work']) return null;
+  if (V.wed ? !(S.want.kind && V.min >= 1112 && V.min < 1290) : !(V.min >= 2000 && V.min < 2330)) return null;
+  const at = V.wed ? 'rank' : 'mickeys';
+  if (S.frank.at !== at) return go(V, at);
+  V.mem[key + 'work'] = 'going';
+  return hand(V, 'talk', V.wed ? 'ron' : 'pauline');
+}
 const KINDS = {
   honest(V) {
-    return untilRank(V, taste(V, { quick: 0.1 })) ||
+    return untilRank(V, taste(V, { quick: 0.1 })) || asksForWork(V, 0.6) ||
       atNight(V, {
         bed: V.mem.bed || (V.mem.bed = V.pick([1240, 1330, 1370, 1390])),
         say: (v, who, mode) => (who === 'haigh' ? anyAsk(v, 0.7) || bye(v) : null),
@@ -345,7 +365,7 @@ const KINDS = {
   },
   helper(V) {
     const does = V.mem.does === undefined ? (V.mem.does = V.chance(0.6)) : V.mem.does;
-    return untilRank(V, taste(V, { tea: V.mem.tea || (V.mem.tea = V.pick(['now', 'later'])), help: true, quick: 0 })) ||
+    return untilRank(V, taste(V, { tea: V.mem.tea || (V.mem.tea = V.pick(['now', 'later'])), help: true, quick: 0 })) || (does ? null : asksForWork(V, 0.7)) ||
       reachWitness(V) ||
       atNight(V, {
         say: (v, who, mode) => (['ada', 'peart'].includes(who) && ['door', 'street', 'toolate'].includes(mode) ? say(v, v.pick(['right:watch', 'right:word', 'truth']), 'truth', 'leave') : who === 'haigh' && mode !== 'beat' ? say(v, 'truth') : who === 'ron' && v.S.things.watch === 'frank' && v.chance(0.5) ? say(v, 'give') : who === 'rita' ? say(v, 'truth', 'give', 'oweglass') : null),

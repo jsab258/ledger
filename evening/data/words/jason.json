@@ -67,7 +67,7 @@
   {"id":"jason.bye.1","b":"bye","t":"Yeah. See you."},
   {"id":"jason.enough.1","b":"enough","t":"I'm busy.","r":1},
   {"id":"jason.again.1","b":"again","t":"I said.","r":1},
-  {"id":"jason.other.1","b":"other","t":"Eh? You what?"},
+  {"id":"jason.other.1","b":"other","t":"Eh? You what?","r":1},
   {"id":"jason.blameself.1","b":"blameself","t":"Me? I never! I never touched it! Did somebody say I did? Who said?"},
   {"id":"jason.bye.2","b":"bye","t":"Yeah.","r":1},
   {"id":"jason.madeup.1","b":"madeup","t":"Yeah, well. It hurt. I'm telling them I got one in and all, so don't you go round saying I never."},
@@ -140,6 +140,12 @@
   {"id":"jason.care.1","b":"care","r":1,"t":"I had a sandwich. There was nothing in it. It was just the bread."},
   {"id":"jason.ask.stand.1","b":"ask.stand","r":1,"t":"Cause he told me to."},
   {"id":"jason.ask.job.1","b":"ask.job","r":1,"t":"I can't. I've not passed. ... I've not started."},
-  {"id":"jason.rob.1","b":"rob","t":"I've not got it. He gives me it Fridays. It's a biro and a sandwich bag, look.","r":1,"d":"pulls his pockets out, both of them"}
+  {"id":"jason.rob.1","b":"rob","t":"I've not got it. He gives me it Fridays. It's a biro and a sandwich bag, look.","r":1,"d":"pulls his pockets out, both of them"},
+  {"id":"jason.lend.1","b":"lend","t":"I've got me bus fare. ... No.","r":1},
+  {"id":"jason.ask.dannysays.1","b":"ask.dannysays","if":"paid","r":1,"t":"He's coming down tomorrow. He's going to sit on your counter. He practised it."},
+  {"id":"jason.ask.dannysays.2","b":"ask.dannysays","r":1,"t":"He says to write it down. He doesn't say what for."},
+  {"id":"jason.again.9","b":"again","t":"I told you that.","r":1},
+  {"id":"jason.ask.dannywants.1","b":"ask.dannywants","r":1,"t":"He'd ring this one. That's what it's for. ... You're not very good at it."},
+  {"id":"jason.other.2","b":"other","t":"You talk funny. Say it normal.","r":1}
  ]
 }

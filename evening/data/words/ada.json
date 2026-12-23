@@ -130,7 +130,7 @@
   {"id":"ada.bye.1","b":"bye","t":"Mind how you go."},
   {"id":"ada.enough.1","b":"enough","t":"I've the window to see to.","r":1},
   {"id":"ada.again.1","b":"again","t":"I said, Mr Nowak.","r":1},
-  {"id":"ada.other.1","b":"other","t":"You'll have to say that plainer. I'm seventy-eight."},
+  {"id":"ada.other.1","b":"other","t":"You'll have to say that plainer. I'm seventy-eight.","r":1},
   {"id":"ada.blameself.1","b":"blameself","t":"I am seventy-eight, Mr Nowak, and I was looking straight at you."},
   {"id":"ada.bye.2","b":"bye","t":"Mr Nowak.","r":1,"p":-3},
   {"id":"ada.door.open.9","b":"door.open","if":"k:blow>darren k:hisblow deed:blow","c":"k:blow","d":"has the door open before he is over the kerb","t":"That was Darren Milner went down. He carried my coal in for me in the February. I saw your arm go back, Mr Nowak, and I'm on my way to that telephone."},
@@ -277,6 +277,8 @@
   {"id":"ada.rob.2","b":"rob","if":"thu","r":1,"t":"I've fetched it and it's gone on the gas. You can look. You'll want to wipe your feet."},
   {"id":"ada.morning.open.w1","b":"morning.open","if":"k:wire","p":4,"c":"k:wire","x":1,"d":"through the door, and it does not open","t":"There's a man coming to put it back. He'll ask me what happened to it, and I shall tell him. You can go away now."},
   {"id":"ada.after.open.w1","b":"after.open","if":"k:wire","p":4,"c":"k:wire","x":1,"d":"through the door, and it does not open","t":"I've told them about the telephone before I told them about the glass. Go away, Mr Nowak."},
-  {"id":"ada.idle.open.w1","b":"idle.open","if":"k:wire","p":4,"c":"k:wire","x":1,"d":"through the door, and it does not open","t":"It's still hanging off the wall. I've left it for them to look at. I've nothing to say to you."}
+  {"id":"ada.lend.1","b":"lend","t":"I've forty-six pounds a week, and a tin with my funeral in it. I don't lend out of either.","r":1},
+  {"id":"ada.again.9","b":"again","t":"I told you that. I've not got any more of it.","r":1},
+  {"id":"ada.other.2","b":"other","t":"I don't follow you. Say it again, and start from the front.","r":1}
  ]
 }

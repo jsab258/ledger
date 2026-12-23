@@ -6,6 +6,7 @@ const quick = process.argv.includes('quick'), n = (few, many) => String(quick ? 
 const RUN = [
   ['pure.mjs'], // the rules know nothing but data
   ['cases.mjs'], // cases another language can run, whole evenings among them
+  ['mends.mjs'], // what the first two players ran into
   ['answers.mjs'], // every answer a witness can give has her own words
   ['words.mjs'], // the rulings that bind the words
   ['gate.mjs', n(4, 12)], // written lines through the gate, and planted lies

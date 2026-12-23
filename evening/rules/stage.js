@@ -156,6 +156,7 @@ export function tokens(X, who) {
   on('want:' + S.want.kind, S.want.kind);
   on('ownwords', S.want.own);
   on('canpay:glass', F.pence >= X.N.money.glass);
+  on('canpay:ticket', F.pence >= X.N.money.ticket);
   on('canpay:five', F.pence >= X.N.witness.jasonPrice);
   on('haspence', F.pence > 0);
   on('short', F.pence < X.N.money.rent);

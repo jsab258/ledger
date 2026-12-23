@@ -95,11 +95,13 @@ export function read(text, S, D) {
   for (const r of R.acts) {
     if (wonders && !R.mayWonder.includes(r.act)) continue;
     if ((r.modes && !r.modes.includes(t.mode)) || (r.with && !r.with.includes(t.who)) || (r.not && hit(s, r.not))) continue;
+    if (r.when && (r.when[0] === '!' ? S.did[r.when.slice(1)] : !S.did[r.when])) continue; // the same word is another answer once he has been told
     const w = weightOf(r.plain ? told : s, r.any);
     if (!w) continue;
     // what changes things for good is not taken from half a sentence, nor from what he says he will do if: he is asked did he mean it
     const all = wordsIn(s.trim()), deal = R.deals.includes(r.act), thin = deal && w < W.graveShare * all && all > W.shortEnough;
-    const unsure = deal && (hit(s, R.notYet) || thin || (R.money.includes(r.act) && all > W.fewEnough && w < W.sureShare * all));
+    if (thin && r.act === 'threaten') continue;
+    const unsure = deal && ((hit(s, R.notYet) && !R.always.includes(r.act)) || thin || (R.money.includes(r.act) && all > W.fewEnough && w < W.sureShare * all));
     const own = (thin ? w / (1 + 1) : w) + (r.modes ? W.ownTalk : 0) + (r.with ? W.ownPerson : 0);
     if (r.modes && r.with && w > ownWords) ownWords = w;
     if (r.act === 'blame') {
@@ -114,7 +116,7 @@ export function read(text, S, D) {
   // how much: of what, depends who he is looking at
   if (R.howMuch.any.includes(s.trim()) && R.howMuch.of[t.who]) return out('ask', { about: t.who === 'rita' && S.things && S.things.window && S.things.window !== 'whole' ? 'window' : R.howMuch.of[t.who] });
   // a sum held out is an offer, however he puts it
-  if (sum && hit(s, R.offers) && !hit(s, R.offersNot)) weigh(W.offer, () => out('pay', { pence: sum }));
+  if (sum && hit(s, R.offers) && !hit(s, R.offersNot) && (hit(s, R.moneyWords) || hit(s, R.holdsOut) || s.split(' ').some((x) => Number(x) > 0))) weigh(W.offer, () => out('pay', { pence: sum }));
   if (!asks && !hit(s, R.youNot)) weigh(weightOf(s, R.you) + W.name * (hit(s, R.you) ? 1 : 0), () => out('blame', { about: t.who }));
   if (asks) weigh(topic ? topic.words + (ownWords >= topic.words ? 0 : W.question) : W.anyQuestion, () => (about || (name && name.id !== t.who) ? out('ask', { about: about || name.id }) : out('lost')));
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));

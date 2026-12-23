@@ -256,8 +256,9 @@
   {"id":"frank.pauline.idle.ask.fare.1","w":"pauline","m":"idle","a":"ask","o":"fare","k":8.5,"s":"Is there any work going?","t":"Is there any work going, Pauline? Anything.","n":252},
   {"id":"frank.ron.door.ask.fare.1","w":"ron","m":"door","a":"ask","o":"fare","k":8.5,"if":"wed","s":"Has Pauline left any work?","t":"Has Pauline left any work, Ron? I'll take anything.","n":253},
   {"id":"frank.any.any.work.yes.1","w":"*","m":"idle door","a":"yes","k":28,"if":"job","s":"I'll do it.","t":"I'll do it.","n":254},
-  {"id":"frank.any.any.meant.1","w":"*","m":"*","a":"meant","if":"maybe","k":30,"r":1,"s":"Yes.","t":"Yes.","n":255},
-  {"id":"frank.any.any.notmeant.1","w":"*","m":"*","a":"notmeant","if":"maybe","k":29,"r":1,"s":"That's not what I said.","t":"That's not what I said.","n":256},
-  {"id":"frank.any.any.madeup.2","w":"*","m":"*","a":"sorry","not":"haigh danny","if":"i:struck !i:madeup i:shoved !step:watch !step:nine !step:twenty !step:line","k":8,"s":"I shouldn't have shoved you.","t":["I shouldn't have shoved you.","I'd no business putting my hands on you."],"n":257}
+  {"id":"frank.rita.boards.buy.1","w":"rita","m":"boards idle","a":"buy","p":"ticket","if":"canpay:ticket !gone !broken","k":6.5,"s":"Buy Mickey's watch back.","t":"There's fourteen pounds. I'll have his watch out of there.","n":255},
+  {"id":"frank.any.any.meant.1","w":"*","m":"*","a":"meant","if":"maybe","k":30,"r":1,"s":"Yes.","t":"Yes.","n":256},
+  {"id":"frank.any.any.notmeant.1","w":"*","m":"*","a":"notmeant","if":"maybe","k":29,"r":1,"s":"That's not what I said.","t":"That's not what I said.","n":257},
+  {"id":"frank.any.any.madeup.2","w":"*","m":"*","a":"sorry","not":"haigh danny","if":"i:struck !i:madeup i:shoved !step:watch !step:nine !step:twenty !step:line","k":8,"s":"I shouldn't have shoved you.","t":["I shouldn't have shoved you.","I'd no business putting my hands on you."],"n":258}
  ]
 }

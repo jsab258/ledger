@@ -92,7 +92,7 @@
   {"id":"ron.bye.1","b":"bye","t":"Boss.","r":1},
   {"id":"ron.enough.1","b":"enough","t":"I'll do the step, boss.","r":1},
   {"id":"ron.again.1","b":"again","t":"I've said, boss.","r":1},
-  {"id":"ron.other.1","b":"other","t":"I'm not with you, boss."},
+  {"id":"ron.other.1","b":"other","t":"I'm not with you, boss.","r":1},
   {"id":"ron.blameself.1","b":"blameself","t":"No, boss."},
   {"id":"ron.want.open.2","b":"want.open","if":"k:blow>darren","c":"k:blow","d":"gets a hand under Darren's arm and stands him up","t":"He'll have a lip on him tomorrow. ... They ask me what you want, boss. At the caff, and on the quay. I could say that, or you can give me summat better.","p":1},
   {"id":"ron.want.shift.2","b":"want.shift","if":"k:blow>darren","t":"Get off home, Darren.","p":1},
@@ -167,6 +167,12 @@
   {"id":"ron.work.returns.1","b":"work.returns","t":"There's Peart's returns, for the station. A pound. I'll lift 'em in for you."},
   {"id":"ron.work.yes.1","b":"work.yes","r":1,"t":"I'll get the back door."},
   {"id":"ron.ask.fare.1","b":"ask.fare","r":1,"t":"There's nowt on the spike, boss. I've looked."},
-  {"id":"ron.idle.open.w1","b":"idle.open","if":"thu k:wire","p":2,"c":"k:wire","t":"I've been over to look at that wire, boss. I can't do owt with it. She stood and held the torch for me."}
+  {"id":"ron.again.9","b":"again","t":"Said, boss.","r":1},
+  {"id":"ron.other.2","b":"other","t":"You've lost me, boss.","r":1},
+  {"id":"ron.keepit.back.1","b":"keepit.back","t":"Ta, boss. ... I'd have been all right.","d":"takes it, and counts it, and it is two pounds"},
+  {"id":"ron.keepit.1","b":"keepit","r":1,"t":"It's there if you want it, boss."},
+  {"id":"ron.redeem.1","b":"redeem","if":"!gone !broken","t":"It's fourteen pound, boss. ... I'd like to hear it, though. You could hear it through that wall."},
+  {"id":"ron.redeem.2","b":"redeem","if":"gone|broken","r":1,"t":"It's gone past me now, has that."},
+  {"id":"ron.idle.open.bought","b":"idle.open","if":"bought w:ron","p":6,"c":"k:ticket","d":"with his cuff turned back so that it can be seen","t":"She come over with it in a box, boss. She says it's paid for. ... It were me put it in there. For his flowers. I'd not told anybody."}
  ]
 }

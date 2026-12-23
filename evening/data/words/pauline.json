@@ -63,7 +63,7 @@
   {"id":"pauline.hit.1","b":"hit","d":"the headset round her neck, her hand up to her ear","t":"All cars. ... No. Nothing. As you were. ... Get away from this desk.","c":"k:blow"},
   {"id":"pauline.enough.1","b":"enough","t":"I've three lights on, car two, I'll have to answer one.","r":1},
   {"id":"pauline.again.1","b":"again","t":"I've told you that one.","r":1},
-  {"id":"pauline.other.1","b":"other","t":"Say again, car two? You're breaking up, and you're stood here."},
+  {"id":"pauline.other.1","b":"other","t":"Say again, car two? You're breaking up, and you're stood here.","r":1},
   {"id":"pauline.count.open.1","b":"count.open","if":"radio","d":"over the set in car two, where he is sat, for all the Hook to hear","t":"Car two, car two, this is base. Sheila's got her coat on and you're not here, so I'm to do this. How much have you got on you, and be honest, there's people listening. ... Say again? ... That's {purse}, Sheila."},
   {"id":"pauline.count.open.2","b":"count.open","d":"Sheila's pencil in her hand, held like a thermometer","t":"She's at home with her face, and she's left me the book. I don't know what I'm doing, so we'll do it quick. How much is there? ... {purse}."},
   {"id":"pauline.count.nine.1","b":"count.nine","t":"There's nine pounds in that with no line, car two. She'll ask me. ... Not you, Kevin. ... What do I tell her?"},
@@ -192,6 +192,9 @@
   {"id":"pauline.ask.fare.2","b":"ask.fare","if":"thu","r":1,"t":"There's Brenda at four, and that's all there is with your number on it. ... Kevin's asleep in a lay-by, if that's any comfort."},
   {"id":"pauline.count.knows.wire.1","b":"count.knows.wire","if":"k:wire","c":"k:wire","t":"And Ada Vane can't ring in any more, can she? ... No, Kevin. ... She used to ring me about your lights."},
   {"id":"pauline.idle.open.w1","b":"idle.open","if":"thu k:wire","p":3,"c":"k:wire","t":"I tried Ada Vane this morning, car two, to see was she all right. It doesn't ring. It just goes on and on being nothing."},
-  {"id":"pauline.post.card.w1","b":"post.card","if":"wire","p":3,"t":"There's a card for you off that constable, car two. Friday, it says on the back, and then it says telephone. He's underlined telephone."}
+  {"id":"pauline.post.card.w1","b":"post.card","if":"wire","p":3,"t":"There's a card for you off that constable, car two. Friday, it says on the back, and then it says telephone. He's underlined telephone."},
+  {"id":"pauline.lend.1","b":"lend","t":"I've eleven pence and a bus pass, car two. ... Kevin's got less. ... He says he's got less.","r":1},
+  {"id":"pauline.again.9","b":"again","t":"You've had that one off me already, car two. ... He has, Kevin.","r":1},
+  {"id":"pauline.other.2","b":"other","t":"That came through as noise, car two. Go again.","r":1}
  ]
 }
