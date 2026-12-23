@@ -17,9 +17,12 @@ export const holdOf = (S, who, id) => heldBy(S, who).find((h) => h.id === id) ||
 // o: { how, by (who he thinks did it; null when he cannot say), rung, sure, from, hop, slots, lost, because }
 export function hold(S, who, ev, o, N) {
   if (!S.holds[who]) S.holds[who] = [];
-  const mine = S.holds[who].find((h) => h.ev === ev.id && (h.how === o.how || (ROOTS.includes(h.how) && ROOTS.includes(o.how))));
+  // from two mouths it is two tellings, each with its own way back; what he saw or heard himself is one
+  const mine = S.holds[who].find((h) => h.ev === ev.id && ((h.how === o.how && (h.how !== 'told' || h.from === o.from)) || (ROOTS.includes(h.how) && ROOTS.includes(o.how))));
   const sure = o.sure === undefined ? sureOf(o.rung || 0, N) || N.sure[o.how] || N.sure.party : o.sure;
-  if (mine) {
+  // told again by the same mouth, and better: a telling of its own, for what was passed on before came from the first
+  const again = mine && o.how === 'told' && ((o.by && !mine.by) || sure > mine.sure);
+  if (mine && !again) {
     // the same thing caught better: it firms up, it never weakens
     if (o.by && !mine.by && sure >= mine.sure) mine.by = o.by;
     if (sure > mine.sure) Object.assign(mine, { sure, rung: o.rung || mine.rung, by: o.by || mine.by, how: o.how, fromMin: S.min });
@@ -60,7 +63,8 @@ export function chain(S, who, id, seen) {
   }
   if (h.how === 'told') {
     const up = chain(S, h.from, h.fromHold, past.concat(who + id));
-    return { ok: up.ok && up.steps[0].min <= h.min, steps: [step].concat(up.steps) };
+    // the one who told him must have had it first, and must have had the name if he passed one on
+    return { ok: up.ok && up.steps[0].min <= h.min && (!h.by || up.steps[0].by === h.by), steps: [step].concat(up.steps) };
   }
   if (h.how === 'guess') {
     const parts = h.because.map((b) => chain(S, who, b, past.concat(who + id)));

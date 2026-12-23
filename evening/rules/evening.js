@@ -309,6 +309,7 @@ const WHAT = {
   ritaRings(X) {
     const S = X.S;
     const h = best(S, 'rita', 'window', (x) => x.how !== 'guess');
+    put(X, { do: 'person', who: 'rita', what: 'is on the telephone' });
     if (h) tellOwn(X, 'rita', 'danny', h, 'the telephone');
     const o = best(S, 'rita', 'ritaout');
     if (o) tellOwn(X, 'rita', 'danny', o, 'the telephone');
@@ -426,9 +427,10 @@ const WHAT = {
       X.meets = { who: 'haigh', mode: 'beat' };
     }
   },
-  officer(X) {
+  officer(X, why) {
     const S = X.S, O = S.officer;
     if (O.done) return;
+    if (why === 'again') return WHAT.knocks(X); // he has seen the glass; it is the door he wants
     O.at = 'ritas';
     S.did.torch = true;
     put(X, { do: 'person', who: 'haigh', what: 'shines his torch on the glass', at: 'ritas' });
@@ -594,6 +596,13 @@ function ritaFinds(X) {
   hold(S, 'rita', ev, { how: 'found', by: null, slots: { took: ev.took || 'nothing' } }, X.N);
   ritaThinks(X);
   put(X, { do: 'person', who: 'rita', what: 'stands at the broken glass' });
+  if (S.things.watch === 'window' && !S.did.watchin) {
+    // she is not going to leave it lying there
+    S.did.watchin = true;
+    put(X, { do: 'person', who: 'rita', what: 'takes the watch in' });
+    noteDown(S, 'day', 'watchin', { line: 'watch.in', ink: S.frank.at === 'ritas' });
+    moment(X, 'Rita took the watch in');
+  }
   later(X, X.N.day.ritaRingsAfter, 'ritaRings', null);
 }
 
@@ -654,7 +663,7 @@ export function handsHere(X) {
     if (T.window === 'whole') {
       can('break', 'window', 'stone');
       can('break', 'window', 'coat');
-    } else if (T.watch === 'window') {
+    } else if (T.watch === 'window' && !S.did.watchin) {
       can('take', 'watch', 'straight');
       can('take', 'watch', 'careful');
     }
@@ -776,6 +785,7 @@ function looksRound(X) {
   const S = X.S;
   for (const who of ['ada', 'peart']) if (canSee(X, who, S.frank.at)) put(X, { do: 'person', who, what: atWindow(X, who) ? 'is at the window' : 'is not at the window', lit: awake(X, who) });
   if (whereIs(X, 'jason') === 'box' && S.frank.at !== 'box') put(X, { do: 'person', who: 'jason', what: 'is at the phone box' });
+  if (whereIs(X, 'darren') === 'box' && S.frank.at !== 'box') put(X, { do: 'person', who: 'darren', what: 'is at the phone box' });
   if (whereIs(X, 'ron') === 'rank' && S.frank.at !== 'rank') put(X, { do: 'person', who: 'ron', what: 'is at Mickey\'s door' });
   if (officerNear(X)) put(X, { do: 'sound', what: 'a cough round the corner', at: S.frank.at });
 }

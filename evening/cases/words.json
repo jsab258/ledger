@@ -10,6 +10,13 @@
    {"name": "not", "in": ["!cut", {}], "out": true},
    {"name": "not, and it is", "in": ["!cut", {"cut": true}], "out": false}
   ] },
+  { "fn": "retold", "give": ["D"], "cases": [
+   {"name": "his own words in the second mouth: he for I", "in": ["Tell them I want my name over every door in this street."], "out": "He wants his name over every door in this street"},
+   {"name": "two halves, both turned", "in": ["I pay my way and I carry nobody"], "out": "He pays his way and he carries nobody"},
+   {"name": "a word between", "in": ["I only want what's mine"], "out": "He only wants what's his"},
+   {"name": "longer than anybody remembers: it stops where he drew breath", "in": ["I want the rent paid, I want the cars mended, and I want nobody stood on my rank after dark that I haven't asked"], "out": "He wants the rent paid, he wants the cars mended"},
+   {"name": "one word", "in": ["Nothing!"], "out": "Nothing"}
+  ] },
   { "fn": "clockWords", "give": ["D"], "cases": [
    {"name": "on the hour", "in": [1260], "out": "nine o'clock"},
    {"name": "ten past", "in": [1270], "out": "ten past nine"},

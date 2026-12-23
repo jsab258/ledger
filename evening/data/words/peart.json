@@ -73,7 +73,7 @@
   {"id":"peart.idle.bye.1","b":"idle.bye","t":"Good morning. Ta. Good morning."},
   {"id":"peart.idle.bye.2","b":"idle.bye","if":"dark","t":"Night, night. Mind the step, it's not mine."},
   {"id":"peart.ask.mickey.1","b":"ask.mickey","t":"Cab King Dead. The Pilot gave him four inches, with a photograph. Ron Kirby bought six."},
-  {"id":"peart.ask.watch.1","b":"ask.watch","if":"!gone","t":"In the pawnshop window. Dead Man's Watch For Sale. I thought it was a bit hard, to be truthful."},
+  {"id":"peart.ask.watch.1","b":"ask.watch","if":"!gone !broken","t":"In the pawnshop window. Dead Man's Watch For Sale. I thought it was a bit hard, to be truthful."},
   {"id":"peart.ask.watch.2","b":"ask.watch","if":"k:gone","t":"Well it isn't there now.","c":"k:gone"},
   {"id":"peart.ask.window.1","b":"ask.window","if":"k:window:heard !k:window:saw","t":"I heard it. I was in my socks. By the time I'd got the curtain back it was just the street.","c":"k:window"},
   {"id":"peart.ask.window.2","b":"ask.window","if":"k:window k:frank","t":"I'd rather not, not to you. It's ... you were there.","c":"k:window k:frank"},
@@ -145,6 +145,7 @@
   {"id":"peart.after.open.2","b":"after.open","r":1,"p":-2,"t":"Mr Nowak. It's no different from before, I'm sorry."},
   {"id":"peart.morning.open.7","b":"morning.open","r":1,"p":-2,"t":"Yes. Hello. I've still got my clips on."},
   {"id":"peart.door.open.9","b":"door.open","r":1,"p":-2,"c":"stage:means|stage:going|stage:home|stage:atbox","t":"Oh, it's you. I'd my hand on the latch."},
-  {"id":"peart.toolate.open.3","b":"toolate.open","r":1,"p":-2,"t":"I can't unring them. I did look at the telephone."}
+  {"id":"peart.toolate.open.3","b":"toolate.open","r":1,"p":-2,"t":"I can't unring them. I did look at the telephone."},
+  {"id":"peart.ask.watch.3","b":"ask.watch","t":"I couldn't tell you what's in there now. She's got a board over it.","if":"boards"}
  ]
 }

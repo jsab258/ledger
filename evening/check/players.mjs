@@ -193,10 +193,10 @@ function burgles(V, o) {
     if (o.watch) {
       const l = lastLook(V);
       if (l.ada === undefined) return hand(V, 'look');
-      if (l.ada || l.peart || l.jason) {
+      if (l.ada || l.peart || l.jason || l.darren) {
         V.mem.looks = (V.mem.looks || 0) + 1;
         if (V.mem.looks > 60) return null;
-        return V.mem.looks % 2 ? wait(V, 2) : hand(V, 'look');
+        return V.mem.looks % 2 ? { wait: true } : hand(V, 'look'); // the wait ends when a window fills or empties
       }
     }
     return hand(V, 'break', 'window', o.how) || wait(V, 5);
@@ -205,7 +205,9 @@ function burgles(V, o) {
     V.mem.fled = true;
     return null;
   }
-  return hand(V, 'take', 'watch', o.careful ? 'careful' : 'straight');
+  const t = hand(V, 'take', 'watch', o.careful ? 'careful' : 'straight');
+  if (!t) V.mem.fled = true;
+  return t;
 }
 // Go to whoever is on the way to tell, as a player who has seen her look up would.
 function reachWitness(V, only) {

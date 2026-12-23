@@ -57,6 +57,7 @@ export function meansTo(X, who, h) {
     later(X, minutesIn(N.witness.jasonLooksSeconds, N), 'setsOff', who);
     return r;
   }
+  if (who === 'darren') put(X, { do: 'person', who, what: 'stands up straight and looks' });
   if (who === 'rita' || who === 'darren') notices(X, who, 'saw.' + who);
   return null;
 }
@@ -153,8 +154,14 @@ export function called(X, who) {
     return;
   }
   O.calls.push({ by: who, named, min: S.min });
+  const knew = O.named;
   if (named) O.named = true;
   else O.described = true;
+  // he has been and gone, and now there is a name, or somebody hurt: he comes back
+  if (O.done && named && !O.second && !S.did.arrested && (!knew || S.did['hit:' + who])) {
+    Object.assign(O, { second: true, done: false, asked: false, warned: false, comesAt: comes({ calledMin: S.min }, N) });
+    at(X, O.comesAt, 'officer', 'again');
+  }
   if (!O.done && O.comesAt === null) {
     O.comesAt = comes({ calledMin: S.min }, N);
     at(X, O.comesAt, 'officer', 'call');

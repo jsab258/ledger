@@ -86,7 +86,7 @@
   {"id":"ada.idle.bye.2","b":"idle.bye","if":"dark","t":"Goodnight, Mr Nowak."},
   {"id":"ada.give.1","b":"give","d":"turns it over to read the back","t":"That's Mickey's. I'll keep it dry. I'd rather you told me where it's been, and I think I can work it out.","c":"w:ada"},
   {"id":"ada.ask.mickey.1","b":"ask.mickey","t":"He came Thursdays at half past two and he went at four."},
-  {"id":"ada.ask.watch.1","b":"ask.watch","if":"!gone","t":"It's in Rita Welburn's window with a ticket on it. I've not looked at the ticket."},
+  {"id":"ada.ask.watch.1","b":"ask.watch","if":"!gone !broken","t":"It's in Rita Welburn's window with a ticket on it. I've not looked at the ticket."},
   {"id":"ada.ask.watch.2","b":"ask.watch","if":"gone k:gone","t":"You'd know more about that than I should. I only saw it go.","c":"k:gone"},
   {"id":"ada.ask.watch.3","b":"ask.watch","t":"It was there when I went for my pension last week."},
   {"id":"ada.ask.window.1","b":"ask.window","if":"k:window:saw","t":"I've told you what I saw. I'll tell it the same way every time I'm asked.","c":"k:window"},

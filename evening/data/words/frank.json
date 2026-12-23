@@ -202,6 +202,8 @@
   {"id":"frank.ada.toolate.leave.1","w":"ada","m":"toolate","a":"leave","s":"Go home and wait for him.","t":"Then I'd best be in.","k":1,"n":198},
   {"id":"frank.ada.morning.leave.1","w":"ada","m":"morning","a":"leave","s":"Let her go.","t":"You'll want your hat, then.","k":1,"n":199},
   {"id":"frank.peart.toolate.leave.1","w":"peart","m":"toolate","a":"leave","s":"Leave him be.","t":"Go to bed, Mr Peart.","k":1,"n":200},
-  {"id":"frank.peart.morning.leave.1","w":"peart","m":"morning","a":"leave","s":"Let him go.","t":"Don't be late for them.","k":1,"n":201}
+  {"id":"frank.peart.morning.leave.1","w":"peart","m":"morning","a":"leave","s":"Let him go.","t":"Don't be late for them.","k":1,"n":201},
+  {"id":"frank.haigh.afternoon.truth.2","w":"haigh","m":"afternoon","a":"truth","if":"!signednamed broke !i:owned","k":6,"s":"It was me.","t":"You needn't look for him. It was me.","n":202},
+  {"id":"frank.haigh.afternoon.deny.2","w":"haigh","m":"afternoon","a":"deny","if":"!signednamed","k":8,"s":"It wasn't me.","t":"There's a lot of dark jackets. It wasn't me.","n":203}
  ]
 }

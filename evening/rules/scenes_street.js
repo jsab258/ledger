@@ -316,7 +316,7 @@ export const HAIGH = {
     if (mode === 'knock' || mode === 'glass') {
       S.did.knocked = true;
       if (S.did.broke) hold(S, 'haigh', happenedOnce(X, 'found', { on: null, by: null }), { how: 'found', by: null }, X.N);
-      noteDown(S, 'day', 'knock', { line: 'knock.' + O.cause });
+      noteDown(S, 'day', O.second ? 'knock2' : 'knock', { line: O.second ? 'knock.again' : 'knock.' + O.cause });
       if (O.named && lineOf(S, 'nobody') && !lineOf(S, 'nobody').struck) learns(S, 'somebody', 'said', 'somebody.saw', {});
     }
     sayFirst(X, 'haigh', [mode + '.open']);
@@ -326,7 +326,7 @@ export const HAIGH = {
         hold(S, 'haigh', paper, { how: 'party', by: paper.by }, X.N);
         for (const w of ['sheila', 'pauline', 'ron']) if (['mickeys', 'rank'].includes(whereIs(X, w))) hold(S, w, paper, { how: 'heard', by: null, sure: X.N.sure.heardSaid }, X.N);
       }
-      noteDown(S, 'day', 'afternoon', { line: S.did.signednamed ? 'afternoon.signed' : 'afternoon.unsigned' });
+      noteDown(S, 'day', 'afternoon', { line: S.did.signednamed ? 'afternoon.signed' : S.did.signed ? 'afternoon.nameless' : 'afternoon.unsigned' });
       if (S.did.signednamed) learns(S, 'somebody', 'said', 'somebody.signed', {});
     }
   },
@@ -408,7 +408,8 @@ export function taken(X, does) {
 }
 function afternoon(X, A) {
   const S = X.S;
-  if (S.did.signednamed && ['truth', 'right', 'deny', 'nothing', 'blame', 'pay', 'refuse'].includes(A.act)) {
+  // with his name on paper every answer ends in Friday; without it, only owning up does
+  if (S.did.signednamed ? ['truth', 'right', 'deny', 'nothing', 'blame', 'pay', 'refuse'].includes(A.act) : ['truth', 'right'].includes(A.act) && (S.did.broke || S.did.blow)) {
     if (A.act === 'truth' || A.act === 'right') ownsUp(X, 'haigh');
     if (A.act === 'blame') blames(X, 'haigh', A.about || 'darren');
     if (A.act === 'deny') denies(X, 'haigh');

@@ -54,8 +54,8 @@
   {"id":"haigh.afternoon.open.5","b":"afternoon.open","d":"in his own mackintosh over his uniform trousers, unshaven","t":"I should be in my bed. I'd a telephone call last night about that window, and this morning nobody came in to put their name to it. I've seen that happen before. It's not usually because they were mistaken.","c":"k:window|k:blow","if":"!signed k:window|k:found"},
   {"id":"haigh.afternoon.truth.1","b":"afternoon.truth","t":"I'd sooner have had that last night. Bring it with you tomorrow and say it to the sergeant. Ten o'clock.","c":"k:owned"},
   {"id":"haigh.afternoon.right.1","b":"afternoon.right","t":"If she's paid, bring something that says she's paid. It helps. Ten o'clock.","c":"k:owned"},
-  {"id":"haigh.afternoon.deny.1","b":"afternoon.deny","t":"'Says... it... wasn't... him.' You can tell it to the sergeant, he's a better listener. Ten o'clock.","c":"k:denied"},
-  {"id":"haigh.afternoon.blame.1","b":"afternoon.blame","t":"'Says... {of}.' That's a serious thing to say with a signature against you. Think about it tonight. Ten o'clock.","c":"k:blame"},
+  {"id":"haigh.afternoon.deny.1","b":"afternoon.deny","t":"'Says... it... wasn't... him.' You can tell it to the sergeant, he's a better listener. Ten o'clock.","c":"k:denied","if":"signednamed"},
+  {"id":"haigh.afternoon.blame.1","b":"afternoon.blame","t":"'Says... {of}.' That's a serious thing to say with a signature against you. Think about it tonight. Ten o'clock.","c":"k:blame","if":"signednamed"},
   {"id":"haigh.afternoon.pay.1","b":"afternoon.pay","t":"Not now, Mr Nowak. Not with her stood there counting. Ten o'clock."},
   {"id":"haigh.afternoon.nothing.1","b":"afternoon.nothing","t":"That's your right. Ten o'clock."},
   {"id":"haigh.afternoon.hit.1","b":"afternoon.hit","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You'd have had till ten o'clock tomorrow, Mr Nowak. Hands.","c":"k:blow"},
@@ -110,6 +110,10 @@
   {"id":"haigh.takes.truth.4","b":"takes.truth","if":"cause:victim","p":2,"t":"Thank you. That's quicker. You'll not get off with a caution, though, not for that. Coat."},
   {"id":"haigh.takes.right.3","b":"takes.right","if":"cause:victim","p":2,"t":"You'd best ask first if you'd be let in. Coat, Mr Nowak."},
   {"id":"haigh.takes.pockets.2","b":"takes.pockets","if":"cause:victim !w:police !w:frank","p":2,"t":"I didn't ask for your pockets. Put it away and get your coat."},
-  {"id":"haigh.takes.1","b":"takes","t":"That's written down, then. Get your coat, Mr Nowak. There's a form, and the sergeant'll want a look at you."}
+  {"id":"haigh.takes.1","b":"takes","t":"That's written down, then. Get your coat, Mr Nowak. There's a form, and the sergeant'll want a look at you."},
+  {"id":"haigh.afternoon.blame.2","b":"afternoon.blame","if":"!signednamed","c":"k:blame","t":"'Says... {of}.' I'll put that under the jacket. You might have said it last night, when I'd my boots on."},
+  {"id":"haigh.afternoon.deny.2","b":"afternoon.deny","if":"!signednamed","c":"k:denied","t":"I've not said it was. I've said it was a jacket."},
+  {"id":"haigh.knock.open.12","b":"knock.open","if":"second cause:named k:window","c":"k:window k:frank","p":2,"d":"on the step again, his book already open","t":"Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me."},
+  {"id":"haigh.glass.open.10","b":"glass.open","if":"second cause:named k:window","c":"k:window k:frank","p":2,"d":"coming back down the road at the same pace he went up it","t":"Mr Nowak. Stand there a minute. I've been given a name for that window since I saw you last, and it's yours. Pockets, on the sill."}
  ]
 }

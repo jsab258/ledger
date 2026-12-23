@@ -270,7 +270,7 @@
  },
  "talk": {
   "choicesAtMost": 7,
-  "patience": 6, "leaveAloneMinutes": 15, "knowsAtMost": 5, "longestWords": 75, "smallFigures": 3,
+  "retoldWords": 13, "patience": 6, "leaveAloneMinutes": 15, "knowsAtMost": 5, "longestWords": 75, "smallFigures": 3,
   "overheardMetres": 6
  },
  "people": {

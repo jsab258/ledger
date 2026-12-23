@@ -155,6 +155,7 @@ export function tokens(X, who) {
   on('canpay:four', F.pence >= X.N.money.glassPart);
   on('askedpockets', S.officer.asked);
   on('seenbylaw', S.officer.saw);
+  on('second', S.officer.second);
   on('drivingset', S.trip && S.trip.set);
   on('waited', S.did.waited);
   on('step:' + (S.count && S.talk && S.talk.mode === 'count' ? S.count.step : 'none'), true);
@@ -229,6 +230,25 @@ export function sumWords(pence, D) {
   return words(l) + ' ' + (l === 1 ? P.pound : P.pounds) + (p ? ' ' + words(p) : '');
 }
 export const nameOf = (D, id) => (D.people[id] ? D.people[id].name : D.words.phrases.names[id] || '');
+// Frank's own words as the second mouth has them: he for I, and no longer than a man remembers.
+export function retold(words, D) {
+  const R = D.words.phrases.retell;
+  let w = words.trim();
+  for (const o of R.opens) if (w.toLowerCase().startsWith(o)) w = w.slice(o.length);
+  let after = false;
+  const out = w.split(/\s+/).map((t) => {
+    const bare = t.toLowerCase().replace(/[^a-z']/g, ''), tail = t.slice(t.toLowerCase().indexOf(bare) + bare.length), to = R.says[bare], verb = after && R.verbs[bare];
+    after = bare === 'i' || (after && !verb && R.between.includes(bare));
+    return verb ? verb + tail : to ? to + tail : t;
+  });
+  let kept = out.slice(0, D.numbers.talk.retoldWords).join(' ');
+  if (out.length > D.numbers.talk.retoldWords) {
+    const cut = Math.max(kept.lastIndexOf(','), kept.lastIndexOf('.'), kept.lastIndexOf(' and '));
+    if (cut > 0) kept = kept.slice(0, cut);
+  }
+  kept = kept.replace(/[.,;:!? ]+$/, '');
+  return kept.slice(0, 1).toUpperCase() + kept.slice(1);
+}
 // The marks in curly brackets a line may carry, filled from what the speaker holds.
 export function filled(X, who, text) {
   if (!text.includes('{')) return text;
@@ -239,13 +259,13 @@ export function filled(X, who, text) {
   const pick = (kind) => (text.includes('{' + kind + 'src}') && best(S, who, kind, (h) => h.from)) || best(S, who, kind);
   const slots = win ? win.slots : {}, want = pick('want'), crash = pick('crash'), blow = pick('blow'), blame = pick('blame'), bribe = best(S, who, 'bribe');
   const src = (h) => (h && h.from ? D.people[h.from].called : '');
-  const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : P.want[(h && h.slots.kind) || S.want.kind] || '');
+  const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : S.want.own && (!h || h.slots.kind === 'own') ? retold(S.want.words, D) : P.want[(h && h.slots.kind) || S.want.kind] || '');
   const map = {
     how: P.how[slots.how] || P.how.stone, took: P.took[slots.took] || P.took.nothing,
     when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
     whenexact: slots.when && slots.when !== 'small hours' ? clockWords(slots.when, D) : P.smallhours,
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
-    want: gist(want), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
+    want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
     of: blame ? nameOf(D, blame.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: sumWords(S.frank.pence, D),

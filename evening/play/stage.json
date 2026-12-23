@@ -6,7 +6,7 @@
   "laveracks": { "day": "Laverack's step, wet from the hose.", "dusk": "Laverack's, shut, the slab scrubbed white.", "dark": "Laverack's, shut. It smells of bleach and fish." },
   "adas": { "day": "Ada Vane's door, across the road.", "dusk": "Ada Vane's door. Her front room has no light on.", "dark": "Ada Vane's door. No light in the front room, and a net curtain." },
   "pearts": { "day": "Peart's. Papers, tobacco, a pension counter.", "dusk": "Peart's, the blind half down.", "dark": "Peart's, shut. A light on upstairs.", "late": "Peart's, shut. No light upstairs." },
-  "ritas": { "day": "The pawnshop on the corner of Chapel Lane. Rings in the window, a clarinet, a tray of medals, and in the middle, on a square of blue, a man's wristwatch.", "dusk": "The pawnshop. The light in the window is on: rings, a clarinet, a tray of medals, and in the middle on a square of blue, a man's wristwatch.", "dark": "The pawnshop. Its window is the brightest thing in the street. In the middle, on a square of blue, a man's wristwatch.", "gone": "The pawnshop. Its window is the brightest thing in the street, with a hole in it the shape of nothing much, and a square of blue with nothing on it.", "broken": "The pawnshop. Its window is the brightest thing in the street, with a hole in it. The watch is still on its square of blue.", "dim": "The pawnshop. The light in its window has gone out. There is a hole, and behind it a square of blue.", "boards": "The pawnshop, with a sheet of ply where the window was.", "whole": "The pawnshop. The light in the window is off. The watch is on its square of blue.", "away": "The pawnshop. The light in the window is off." },
+  "ritas": { "day": "The pawnshop on the corner of Chapel Lane. Rings in the window, a clarinet, a tray of medals, and in the middle, on a square of blue, a man's wristwatch.", "dusk": "The pawnshop. The light in the window is on: rings, a clarinet, a tray of medals, and in the middle on a square of blue, a man's wristwatch.", "dark": "The pawnshop. Its window is the brightest thing in the street. In the middle, on a square of blue, a man's wristwatch.", "gone": "The pawnshop. Its window is the brightest thing in the street, with a hole in it, and a square of blue with nothing on it.", "broken": "The pawnshop. Its window is the brightest thing in the street, with a hole in it. The watch is still on its square of blue.", "dim": "The pawnshop. The light in its window has gone out. There is a hole, and behind it a square of blue.", "boards": "The pawnshop, with a sheet of ply where the window was.", "whole": "The pawnshop. The light in the window is off. The watch is on its square of blue.", "away": "The pawnshop. The light in the window is off." },
   "lane": { "day": "Chapel Lane, round the corner from Rita's.", "dusk": "Chapel Lane. Nobody can see him here but somebody at the phone box.", "dark": "Chapel Lane. No lamp. Nobody can see him here but somebody at the phone box." },
   "box": { "day": "The phone box, by the corner of the lane.", "dusk": "The phone box, lit from inside.", "dark": "The phone box, lit from inside, and its lamp over it." },
   "quay": { "day": "The quay's edge. Three metres down to brown water.", "dusk": "The quay's edge. The water has gone grey.", "dark": "The quay's edge. No lamp. The water can be heard and not seen." },
@@ -31,6 +31,12 @@
   "peart|leaves the window": "Mr Peart turns his back on the window. The light stays on.",
   "peart|leaves the window|dark": "The light goes out over Peart's.",
   "ada|goes off towards the station with a hat on|hurt": "Ada Vane goes by on Mr Peart's arm with her hat on. She stops twice.",
+  "rita|comes to the window|far": "A light goes on over the pawnshop.",
+  "rita|stands at the broken glass|down": "She comes down, and stands at the hole in her window.",
+  "darren|is at the phone box": "Somebody with his collar up is leaning on the phone box, eating chips.",
+  "darren|stands up straight and looks": ["By the phone box a man with a bag of chips has stopped chewing.", "The man with the chips is still looking."],
+  "rita|takes the watch in": "She reaches over the sill and takes the watch in off its square of blue.",
+  "rita|is on the telephone": "Past the hole he can see Rita Welburn in her shop, stood up, with the telephone.",
   "ada|is at the window": "Ada Vane is at her window. There is no light behind her, only her.",
   "ada|is not at the window": "Ada Vane's window is empty.",
   "peart|is at the window": "Mr Peart is stood at the window over his shop.",
@@ -81,7 +87,7 @@
   "haigh|shines his torch on the glass": "There is a torch at the pawnshop. It goes along the sill, and in at the hole, and stops.",
   "haigh|takes him to the station": "They walk. It is a quarter of an hour, and nobody says anything.",
   "rita|comes home and a light goes on over her shop": "A car stops at the corner. Rita Welburn is home. A light goes on over her shop.",
-  "rita|stands at the broken glass": "She stands at the hole in her window with her hat on. Then she goes in, and he can see her with the telephone.",
+  "rita|stands at the broken glass": "She stands at the hole in her window with her hat on.",
   "ada|goes off towards the station with a hat on": "Ada Vane comes out of her door in a hat, and turns up the hill towards the station.",
   "peart|goes off towards the station with a hat on": "Mr Peart hangs a card in his shop door and turns up the hill towards the station.",
   "danny|goes off up the street": "Danny Cammack goes off up the street, whistling."
@@ -124,6 +130,7 @@
  "skip": { "sleep": "He goes up, and sleeps in his shirt.", "sleepout": "He sleeps in the back of car two with his knees up.", "station": "A room with a bench, a mug, a form. A light that stays on.", "stationday": "A room with a bench, a mug, a form. The same light. Through the wall somebody is laughing at a wireless." },
  "wake": { "sleep": "A quarter past eight. Thursday.", "station": "They let him out into daylight. He walks down the hill.", "stationday": "They let him out at five. He walks down the hill." },
  "morning": { "boards": "From Mickey's step he can see a sheet of ply across Rita Welburn's window, and Rita Welburn beside it with a hammer.", "whole": "From Mickey's step he can see Rita Welburn in her window, winding watches." },
+ "still": "Nothing has moved.",
  "nothing": { "knock": "He knocks. The house stays dark.", "any": "Nothing comes of it." },
  "goto": { "mickeys": "Mickey's", "rank": "The rank, outside Mickey's", "laveracks": "Laverack's, the fish shop", "adas": "Ada Vane's door", "pearts": "Peart's, the newsagent", "ritas": "The pawnshop", "lane": "Chapel Lane, out of the light", "box": "The phone box", "quay": "The quay's edge" }
 }

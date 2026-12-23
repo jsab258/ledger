@@ -29,7 +29,7 @@
   {"id":"rita.step.bye.1","b":"step.bye","t":"Mind the glass. I'll want the big bits."},
   {"id":"rita.boards.open.2","b":"boards.open","if":"putback broken","d":"a broom, a sheet of ply, and a watch on her palm","t":"Somebody's put my window in, and had a watch out of it, and put the watch back in the wrong place. In all my years. I've had things taken. I've never had one returned.","c":"k:window"},
   {"id":"rita.boards.open.3","b":"boards.open","if":"k:window:told k:frank !k:owned","d":"holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out","t":"I've had your name for this off {winsrc}, with my morning paper. I'd sooner have it off you.","c":"k:window k:frank"},
-  {"id":"rita.boards.open.4","b":"boards.open","if":"k:window:saw","d":"holds a sheet of ply up with her shoulder","t":"You'll have come to look at it in the light.","c":"k:window"},
+  {"id":"rita.boards.open.4","b":"boards.open","if":"k:window:saw","d":"holds a sheet of ply up with her shoulder","t":"You'll have come to look at it in the light.","c":"k:window","p":3},
   {"id":"rita.boards.open.5","b":"boards.open","if":"k:frank? cut k:cut","d":"holds a sheet of ply up with her shoulder, and looks at his hand for as long as she would at a ring","t":"Twelve pounds for the pane, fourteen for what was behind it. ... That wants a stitch. Glass, was it?","c":"k:window k:cut"},
   {"id":"rita.boards.open.6","b":"boards.open","if":"k:frank?","d":"holds a sheet of ply up with her shoulder","t":"Two people knew I was out last night. One of them's frightened of his own pager. The other one drove me.","c":"k:window k:ritaout k:fare","p":-1},
   {"id":"rita.boards.open.7","b":"boards.open","if":"k:frank? k:asked","d":"holds a sheet of ply up with her shoulder","t":"I told two people I'd be out. One of them asked me what that watch was worth on the way up Fairview. I said fourteen. I remember what I say.","c":"k:window k:asked"},
@@ -117,6 +117,14 @@
   {"id":"rita.other.1","b":"other","t":"I don't follow, and I'd not lend on it."},
   {"id":"rita.blameself.1","b":"blameself","t":"I've had people try to sell me my own umbrella. That's the nearest I've come to this."},
   {"id":"rita.bye.3","b":"bye","t":"Mr Nowak.","r":1,"p":-3},
-  {"id":"rita.madeup.1","b":"madeup","t":"I'll take it. I'd have given you more for it if it had been in good condition."}
+  {"id":"rita.madeup.1","b":"madeup","t":"I'll take it. I'd have given you more for it if it had been in good condition."},
+  {"id":"rita.boards.again.1","b":"boards.again","if":"k:owned !glasspaid","r":1,"d":"does not look up from her book","t":"Have you brought it? ... Then I'll not get the drawer out."},
+  {"id":"rita.boards.again.2","b":"boards.again","if":"k:owned glasspaid","r":1,"t":"That's all paid for. You can look, same as anybody."},
+  {"id":"rita.boards.again.3","b":"boards.again","if":"square","p":1,"t":"I had a man in this morning wanted to know was it true. I said, he paid, so it's nobody's business but mine what he paid for."},
+  {"id":"rita.boards.again.4","b":"boards.again","if":"broken k:frank !k:owned","r":1,"t":"I know what I know, Mr Nowak. I'm waiting to hear what you'd put on it."},
+  {"id":"rita.boards.again.5","b":"boards.again","if":"broken k:frank?|k:either?","r":1,"d":"looks at his shoes, and then at him","t":"You keep coming to look at my plywood."},
+  {"id":"rita.boards.again.6","b":"boards.again","if":"broken","r":1,"p":-1,"t":"There's nothing to see. It's a sheet of ply."},
+  {"id":"rita.boards.again.7","b":"boards.again","if":"!broken","r":1,"t":"Still here, Mr Nowak. So is it."},
+  {"id":"rita.step.again.1","b":"step.again","r":1,"t":"I'm sweeping up. You can hold the bag or you can go to bed."}
  ]
 }

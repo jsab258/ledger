@@ -52,7 +52,7 @@
   {"id":"ron.truth.1","b":"truth","t":"I'd not have asked, boss.","c":"k:owned"},
   {"id":"ron.truth.nothing.1","b":"truth.nothing","t":"Right, boss."},
   {"id":"ron.ask.mickey.1","b":"ask.mickey","t":"He were at that desk. I come in at seven and he were at that desk. I thought he were reading."},
-  {"id":"ron.ask.watch.1","b":"ask.watch","if":"!gone !ronstold","t":"It's in Rita's window. ... I've seen it."},
+  {"id":"ron.ask.watch.1","b":"ask.watch","if":"!gone !broken !ronstold","t":"It's in Rita's window. ... I've seen it."},
   {"id":"ron.ask.watch.2","b":"ask.watch","if":"ronstold !w:ron","t":"I'll not get it back now, will I."},
   {"id":"ron.ask.watch.3","b":"ask.watch","if":"w:ron","t":"It loses. I put it right by the hooter."},
   {"id":"ron.ask.watch.4","b":"ask.watch","t":"There were one in Rita's."},

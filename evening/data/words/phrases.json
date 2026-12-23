@@ -13,6 +13,12 @@
  "alot": "a great deal",
  "about": "about",
  "smallhours": "in the small hours",
+ "retell": {
+  "opens": ["tell them ", "tell 'em ", "you can tell them ", "you tell them ", "say ", "just say ", "that "],
+  "says": { "i": "he", "i'm": "he's", "i've": "he's", "i'll": "he'll", "i'd": "he'd", "my": "his", "me": "him", "mine": "his", "myself": "himself" },
+  "between": ["only", "just", "never", "still", "always", "also", "really"],
+  "verbs": { "want": "wants", "pay": "pays", "carry": "carries", "run": "runs", "need": "needs", "am": "is", "have": "has", "do": "does", "don't": "doesn't", "mean": "means", "own": "owns", "keep": "keeps", "work": "works", "drive": "drives", "stand": "stands", "say": "says", "know": "knows", "think": "thinks", "owe": "owes", "live": "lives", "like": "likes", "take": "takes", "make": "makes", "come": "comes", "go": "goes" }
+ },
  "how": { "stone": "with a brick", "coat": "with his elbow" },
  "took": { "watch": "Mickey's watch", "rings": "a tray of rings", "nothing": "nothing at all" },
  "man": { "frank": "you", "the firm": "one of yours", "a man": "a man in a dark jacket", "nobody": "nobody he could put a name to", "darren": "Darren Milner" },

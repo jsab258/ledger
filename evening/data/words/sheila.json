@@ -43,9 +43,9 @@
   {"id":"sheila.give.1","b":"give","d":"lifts the tin's tray and lets him put it under","t":"I'm counting stamps. I can't see what you're doing."},
   {"id":"sheila.takeback.1","b":"takeback","t":"Take it. I'd sooner it wasn't in with the float."},
   {"id":"sheila.ask.mickey.1","b":"ask.mickey","t":"Thirty-one years I sat across from him. He'd start a sentence Monday and I'd have the end of it by Thursday."},
-  {"id":"sheila.ask.watch.1","b":"ask.watch","if":"!gone","t":"It's in Rita Welburn's window. I go round by the launderette now."},
+  {"id":"sheila.ask.watch.1","b":"ask.watch","if":"!gone !broken","t":"It's in Rita Welburn's window. I go round by the launderette now."},
   {"id":"sheila.ask.watch.2","b":"ask.watch","if":"k:found","t":"It loses four minutes. He used to say it was the town was fast."},
-  {"id":"sheila.ask.watch.3","b":"ask.watch","if":"gone !k:found","t":"It was in Rita's. What's in Rita's this morning I couldn't tell you, there's a sheet of ply over it.","c":"boards"},
+  {"id":"sheila.ask.watch.3","b":"ask.watch","if":"boards !k:found","t":"It was in Rita's. What's in Rita's this morning I couldn't tell you, there's a sheet of ply over it.","c":"boards"},
   {"id":"sheila.ask.danny.1","b":"ask.danny","if":"!dannycame","t":"Danny Cammack. He drove car two nine years. He can read a day book upside down from where you're stood, so mind what's open."},
   {"id":"sheila.ask.danny.2","b":"ask.danny","if":"dannycame","t":"You've met him. That's him on a good day."},
   {"id":"sheila.ask.darren.1","b":"ask.darren","t":"Nylon jacket. He'll say so listen, and then you'll be there twenty minutes. Mickey took it off him in what he'd heard."},
@@ -145,6 +145,7 @@
   {"id":"sheila.count.knows.owned.2","b":"count.knows.owned","if":"k:owned:heard","t":"And I know, because you said it to somebody else and I was sat here.","c":"k:owned"},
   {"id":"sheila.bye.2","b":"bye","t":"All right, love.","r":1,"p":-3},
   {"id":"sheila.morning.open.14","b":"morning.open","if":"from:peart:blow k:blow>ada","c":"k:blow","p":1,"t":"Mr Peart's had Ada Vane on a chair in his back room half the night. He counted my pension out and he never read me one headline. ... I'll get on."},
-  {"id":"sheila.count.knows.blow.3","b":"count.knows.blow","if":"k:blow !k:blow>ada !k:blow>peart","c":"k:blow","p":-1,"t":"And I'm told you've had your hands on {blowon}. I've not got a column for that."}
+  {"id":"sheila.count.knows.blow.3","b":"count.knows.blow","if":"k:blow !k:blow>ada !k:blow>peart","c":"k:blow","p":-1,"t":"And I'm told you've had your hands on {blowon}. I've not got a column for that."},
+  {"id":"sheila.count.knows.blame.2","b":"count.knows.blame","if":"k:blame=stranger","c":"k:blame","p":1,"t":"There's a man off the boats going about that nobody's seen but you. I'd have it straight what he had on, if I were asked."}
  ]
 }

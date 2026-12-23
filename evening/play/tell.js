@@ -23,7 +23,7 @@ export function placeText(S, D, G) {
   const light = daylight(S.min, D.numbers), T = S.things, N = D.numbers, late = S.min >= N.day.peartBed && S.min < N.clock.dayAgain;
   let t = p[light];
   if (at === 'ritas') {
-    const gone = T.watch !== 'window';
+    const gone = T.watch !== 'window' || S.did.watchin;
     if (light !== 'day' || S.min < N.clock.thursdayFrom) t = T.window === 'whole' ? p[light] : T.lamp === 'out' ? p.dim : gone ? p.gone : p.broken;
     else t = T.window !== 'whole' ? p.boards : gone ? p.away : S.min > N.clock.thursdayFrom ? p.whole : p.day;
   }
@@ -48,6 +48,12 @@ export function narrate(before, S, out, D, G, mem) {
   };
   const lineOf = {};
   for (const w in D.words.lines) for (const l of D.words.lines[w]) lineOf[l.id] = l;
+  // the same look round again: nothing in it has moved
+  const LOOKS = ['is at the window', 'is not at the window', 'is at the phone box', 'is at Mickey\'s door'], looked = out.filter((o) => o.do === 'person' && LOOKS.includes(o.what)).map((o) => o.who + o.what + S.frank.at).join();
+  const sameLook = !!looked && looked === M.look && looked.split(',').length > 1;
+  if (looked) M.look = looked;
+  if (out.some((o) => o.do === 'person' && !LOOKS.includes(o.what))) M.look = null;
+  let still = false;
   let asleep = before.frank.asleep || before.frank.at === 'station', skipping = null;
   for (const o of out) {
     if (o.do === 'clock' && o.min) now = o.min;
@@ -71,6 +77,11 @@ export function narrate(before, S, out, D, G, mem) {
     if (o.do === 'thing' && !asleep && !(o.thing === 'watch' && o.is === 'office' && before.talk && before.talk.mode === 'count')) add('see', G.thing[o.thing + '=' + o.is]);
     if (o.do === 'nothing') add('see', G.nothing[o.act] || G.nothing.any);
     if (o.do === 'person' && !asleep) {
+      if (sameLook && LOOKS.includes(o.what)) {
+        if (!still) add('see', G.still);
+        still = true;
+        continue;
+      }
       if (o.what === 'talks to') {
         if (sees(S, D, o.who)) add('see', G.talks.replace('{a}', D.people[o.who].name).replace('{b}', D.people[o.to].name));
         continue;
@@ -79,7 +90,7 @@ export function narrate(before, S, out, D, G, mem) {
       // windows come and go all evening: said only to a man who stands where he would be watching them
       if ((o.what === 'takes a place at the window' || o.what === 'leaves the window') && (S.did.broke || !['ritas', 'lane', 'box'].includes(S.frank.at) || daylight(now, D.numbers) === 'day')) continue;
       if (sees(S, D, o.who) || o.what.startsWith('goes down') || o.what === 'takes him to the station' || o.what === 'goes for her bus' || (o.what === 'rides off up the lane' && ['ritas', 'box', 'lane', 'rank', 'pearts', 'adas'].includes(S.frank.at))) {
-        const hurt = S.people[o.who].did.struck ? '|hurt' : '', key = [o.who + '|' + o.what + hurt, o.who + '|' + o.what + dark, o.who + '|' + o.what].find((k) => G.person[k] !== undefined), t = G.person[key];
+        const hurt = S.people[o.who].did.struck ? '|hurt' : S.frank.at !== 'ritas' && o.what === 'comes to the window' ? '|far' : o.what === 'stands at the broken glass' && S.things.brokeAt > D.numbers.day.ritaBack ? '|down' : '', key = [hurt && o.who + '|' + o.what + hurt, dark && o.who + '|' + o.what + dark, o.who + '|' + o.what].find((k) => G.person[k] !== undefined), t = G.person[key];
         // the same thing seen again is not told again in the same words
         M.seen = M.seen || {};
         M.seen[key] = (M.seen[key] || 0) + 1;
@@ -103,7 +114,7 @@ export function narrate(before, S, out, D, G, mem) {
 export function ledgerText(S, D) {
   const L = D.words.ledger.lines, name = (v) => (D.people[v] ? D.people[v].called : v === 'stranger' ? 'a man off the boats' : v);
   const pounds = (p) => (p % D.numbers.money.pound ? '£' + (p / D.numbers.money.pound).toFixed(2) : '£' + p / D.numbers.money.pound);
-  return S.ledger.map((l) => ({ page: l.page, key: l.key, time: clockText(l.min, D), ink: l.ink, struck: !!l.struck, under: l.under, text: (L[l.line] || l.line).replace(/\{([a-z]+)\}/g, (_, k) => (k === 'short' ? pounds(l.fill[k]) : l.fill[k] === undefined || l.fill[k] === null ? '' : name(l.fill[k]))).replace(/^[a-z]/, (c) => c.toUpperCase()) }));
+  return S.ledger.map((l) => ({ page: l.page, key: l.key, time: clockText(l.min, D), ink: l.ink, struck: !!l.struck, under: l.under, text: (L[l.line] || l.line).replace(/\{([a-z]+)\}/g, (_, k) => (k === 'short' ? pounds(l.fill[k]) : k === 'hit' ? D.words.phrases.hit[l.fill[k]] || l.fill[k] : l.fill[k] === undefined || l.fill[k] === null ? '' : name(l.fill[k]))).replace(/^[a-z]/, (c) => c.toUpperCase()) }));
 }
 // After the end, for whoever wants to check it: how each thing went round, from the eyes it began with.
 export function chainsText(S, D, chain) {

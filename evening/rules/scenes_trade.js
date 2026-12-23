@@ -56,7 +56,9 @@ export const RITA = {
     const S = X.S;
     if (S.frank.cut && mode !== 'ride') hold(S, 'rita', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
     if (mode === 'boards' || mode === 'step') ritaLearnt(X);
-    sayFirst(X, 'rita', [mode + '.open', 'idle.open']);
+    const before = person(X, 'rita').did[mode + 'opened'];
+    person(X, 'rita').did[mode + 'opened'] = true;
+    sayFirst(X, 'rita', before && mode !== 'ride' && mode !== 'idle' ? [mode + '.again', 'boards.again', 'idle.open'] : [mode + '.open', 'idle.open']);
     if ((mode === 'boards' || mode === 'step') && best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess')) learns(S, 'rita', 'said', 'rita.knows', {});
   },
   answer(X, A) {
@@ -332,6 +334,7 @@ export const DANNY = {
   ended(X) {
     const S = X.S;
     S.did.dannygone = true;
+    person(X, 'danny').put = { at: 'lockups', until: null };
     put(X, { do: 'person', who: 'danny', what: 'goes off up the street' });
     if (S.did.twentylies) noteDown(S, 'day', 'twenty', { line: 'twenty.lies' });
   }
