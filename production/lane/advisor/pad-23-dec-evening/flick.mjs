@@ -1,0 +1,8 @@
+// how long the car goes on turning after the thumb lets go or changes side; and how far half and full stick turn her, by speed; what a change would do
+import fs from 'fs'; import {Car} from './car.js'; import {Eye} from './camera.js'; import {wrap} from './util.js';
+const D=180/Math.PI, DT=1/120, ground=(x,z,o)=>{o.h=0;o.nx=0;o.ny=1;o.nz=0;o.s=0;return o;};
+function flick(mph,mod,flat){ const H=JSON.parse(fs.readFileSync('./handling.json','utf8')); mod?.(H); if(flat) H.car.road.waves=[[9,0]],H.car.road.patch.high=0; const c=new Car(H,ground), e=new Eye(H,ground,null,null); c.place(0,0,0); c.startEngine(true); c.driver=true; c.setSpeed(mph*.44704); e.jump('car',c,null); const thr=mph/75; const o=[]; 
+ for(let k=0;k<120*5;k++){ const t=k*DT; let s=0; if(t>1&&t<1.5)s=1; else if(t>=1.5&&t<2)s=-1; c.step(DT,{steer:s,throttle:thr,brake:0,handbrake:0}); e.step(DT,{car:c,man:null,look:{x:0,y:0},back:false}); o.push({t,wy:c.wy*D,cam:e.now.yaw*D,yaw:c.yaw*D,s}); }
+ const pk=Math.min(...o.filter(q=>q.t<2).map(q=>q.wy)), pk2=Math.max(...o.map(q=>q.wy)); const rev=o.find(q=>q.t>1.5&&q.wy>0).t-1.5; const calm=[...o].reverse().find(q=>Math.abs(q.wy)>2)?.t-2; const camR=o.slice(1).map((q,i)=>(q.cam-o[i].cam)/DT); return {mph,first:pk.toFixed(0),second:pk2.toFixed(0),'s until she follows the other way':rev.toFixed(2),'s until calm after letting go':calm.toFixed(2),pictureTurn:[Math.min(...camR).toFixed(0),Math.max(...camR).toFixed(0)].join('..')}; }
+for (const m of [15,25,35,45]) console.log('now',JSON.stringify(flick(m,null,true)));
+for (const m of [25,35,45]) console.log('no look-in',JSON.stringify(flick(m,H=>H.camera.bend.look=0,true)));
