@@ -37,3 +37,8 @@ Agreed with him on 22 December (REASSESSMENT-PREP-2026-12-22.md; his collected c
 - 4g and 7: done at 17:40 by a session that had only the facts and his words: 7-VERDICT-FRESH.md, 8-WAYS-FRESH.md. It recommends: the evening now in the driving game, the night first; then the same night in Unreal for at most 21 hours in January; then choose. That moves his "no Unreal test now" and is his word to give.
 - 8: a second fresh session checks both papers since 17:48 (CHECK.md). Two first-time players (AI) play the written evening three times each at the same time: nobody but its maker had played it.
 - 9: the page, tonight, for Thursday morning.
+
+## 23 December, 17:50: the check is back (9-CHECK-FRESH.md, 9-CORRECTIONS.txt)
+- Ways 1, 2 and 4 are the same until he has played the evening (about 10 January): Thursday's question is only whether the evening comes first in the driving game. A fair reader says yes to that; the January look at Unreal hangs on whether 21 hours give a fair picture and whether a yes would change anything before summer.
+- Biggest open risk: everything in one game may be too heavy (rough sums: card 14 to 18 ms, processor 14 to 20, limit 16.7). So joining and measuring come first, before anything is added.
+- For the page: use the corrected figures, not the two papers as first written. Sound is KEEP by his ear (17:41, 17:45).

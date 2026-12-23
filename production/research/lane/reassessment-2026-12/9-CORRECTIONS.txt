@@ -1,0 +1,145 @@
+CORRECTIONS to VERDICT.md and WAYS.md, 23 December 2026. Worst first within each paper. OLD is copied word for word; SOURCE is for the writer, not for the paper.
+
+========== WAYS.md ==========
+
+1. WAYS.md, line 68
+OLD: This moves one thing you decided this morning: the Unreal test from summer to January.
+NEW: This goes against three things you have said. This morning: no Unreal test before summer. At 14:51 today: "frank first, very important"; I would stop work on Frank after the named edges. And your ruling of 21 November: friends play the browser evening before Unreal.
+SOURCE: HIS-WORDS 09:18 and 14:51; RULINGS.md, "21 Nov: real players before Unreal"
+
+2. WAYS.md, line 36
+OLD: - **Cost:** the evening, plus 8 to 21 hours in Unreal (WHOLE's estimate for a yard, not for a night street): 6 to 29 points after 4 January.
+NEW: - **Cost:** the evening, plus 8 to 21 hours in Unreal (WHOLE's estimate for a yard, not for a night street): 6 to 29 points after 4 January, half of that before. In autumn the first shop front alone took 10.5 hours (WHOLE), so window, street and Frank may not be done in 21. After that comes the cost of the way you then choose.
+SOURCE: WHOLE part 2 area 1, part 4 question 3
+
+3. WAYS.md, line 68
+OLD: It costs less than a third of a week's allowance.
+NEW: With a fixed end after 21 hours it costs less than a third of a week's allowance. Whether that is enough for a fair picture, nobody knows.
+SOURCE: 21 x 1.4 = 29 points; the hours are for a yard
+
+4. WAYS.md, line 66
+OLD: Build the evening now, in the driving game, while hours cost half.
+NEW: Ways 1, 2 and 4 are the same until you have played the evening, about 10 January. Tomorrow you only need to decide whether the evening comes first. I say yes: build it now, in the driving game, while hours cost half.
+SOURCE: WAYS itself: 1, 2 and 4 all begin with the evening
+
+5. WAYS.md, line 66
+OLD: Meanwhile our own town, which needs no picture, is made to pass the evening's 1,545 test cases (RULES), so that one set of rules is left.
+NEW: Meanwhile our own town, which needs no picture, is made to pass the evening's 1,545 test cases (RULES), so that one set of rules is left. Nobody has said how many hours that takes.
+SOURCE: no paper gives hours
+
+6. WAYS.md, line 80
+OLD: **You play it alone. This is the real decision.**
+NEW: **You try it for ten minutes, as a first feel.**
+SOURCE: EVENING-1, "Order of building": he plays first after night, witness, constable and next morning
+
+7. WAYS.md, line 81
+OLD: 6. Constable, answers, next morning, saving.
+NEW: 6. Constable, answers, next morning, saving. **Now you play it alone, as agreed in EVENING-1. This is the real decision,** because only here the town makes something of what you did.
+SOURCE: the same
+
+8. WAYS.md, line 82
+OLD: 7. The five missing people.
+NEW: 7. The six missing people (Pauline, Rita, Jason, the constable, Danny, Brenda).
+SOURCE: EVENING-1 names eleven people
+
+9. WAYS.md, line 28
+OLD: - **Cost:** the evening 60 to 100 hours (RULES): 21 to 70 points before 4 January, 42 to 140 after. Then joining our town, 17 rooms and 25 named people: 175 to 285 hours (my sum from TESTS), 120 to 400 points after 4 January, up to four whole weeks of allowance. Fights, police, rain and story are not in it; nobody has sized them.
+NEW: - **Cost:** the evening 60 to 100 hours (RULES, an estimate that leaned on 80 to 140 hours for joining everything; TESTS now says 94 to 167): 21 to 70 points before 4 January, 42 to 140 after. Then joining our town, 17 rooms and 25 named people (25 is my number): 150 to 245 hours (my sum from TESTS, where all of it is guessed), 105 to 345 points after 4 January, up to three and a half weeks of allowance. Fights, police, rain, story and the drawing of the other streets are not in it; nobody has sized them.
+SOURCE: 94 + 17 + 25 x 1.5 = 149; 167 + 17 + 25 x 2.5 = 247. The 1.5 to 2.5 already hold the looks (q2_clashes no. 15 and 25, refute_2)
+
+10. WAYS.md, line 29
+OLD: - **Made twice:** every room, face, fight and night.
+NEW: - **Made twice:** the surfaces, light, night, hair and cloth of everything built here. The shapes of rooms and houses, the bodies and the movements should cross; not tried (CROSS).
+SOURCE: CROSS part 6
+
+11. WAYS.md, line 43
+OLD: Shown so far: street 44, person 36 (BLIND), by older models.
+NEW: Shown so far: street 44, person 36 (BLIND), by older models; that person was an October picture of a half-dressed man, and the Unreal face came within 3 to 4 marks of ours. Ten street lengths ran there at 14 ms a picture, with nobody in them (WHOLE).
+SOURCE: BLIND, "The distance" and "How far one may trust it"; WHOLE line 38
+
+12. WAYS.md, line 45
+OLD: - **Thrown away:** the driving game's picture, and with it tonight's street. The sums stay.
+NEW: - **Thrown away:** the driving game's surfaces and light, and most of tonight's street. The sums stay; shapes, cars, bodies, movements and sounds should cross; not tried (CROSS).
+SOURCE: CROSS part 6
+
+13. WAYS.md, line 46
+OLD: A finished package took 40 minutes, the first shop front 10.5 hours (WHOLE). Disk space was short in November and is short today.
+NEW: The first shop front took 10.5 hours, later ones 3 to 4.5; a finished package took 40 minutes in the older version (WHOLE). Another maker reports 160 seconds for the first package of a small game in 5.9 and 72 to 90 after that (R2). Drive F: was short in November; today it is C:. How full F: is now, I found nowhere.
+SOURCE: WHOLE part 2 area 1, part 3; R2 part 2; MAN and TESTS on C:
+
+========== VERDICT.md ==========
+
+14. VERDICT.md, line 47
+OLD: The card needed 8 to 12 ms for the old build with everything in (TESTS). Today's people add 3 to 6 when two to four stand close (MAN). My rough sum is 11 to 18, and 16.7 is the limit. Dusk costs most (PLACE).
+NEW: At the picture size the game draws today the card needed 11 to 12 ms for the old build with everything in (TESTS). Today's people add 3 to 6 when two to four stand close (MAN, read with two other games open). My rough sum is 14 to 18, and 16.7 is the limit. Dusk costs most (PLACE). The processor looks no better: 7 to 9 ms (TESTS), about 5 more for today's people (MAN), 2 to 6 more by dusk and night (PLACE, on a busy PC). My rough sum is 14 to 20.
+SOURCE: TESTS-NUMBERS, second quiet reading (1080: 11.3 to 12.4; 1440 is not offered); MAN 16:16 (10 against 4.7); PLACE 15:15 (12 by day, 14 to 18)
+
+15. VERDICT.md, line 24
+OLD: Alone, with 40 people and voice: 56 to 58 of 60 (TESTS), but without today's Frank and the night
+NEW: Alone, with 40 people and voice: 56 to 58 of 60 (TESTS), but without today's Frank and the night. Today's walk alone, without our town: 94.5 of 100 pictures in time by car, 78 on foot where the old man had 89, one run each (MOVE)
+SOURCE: MOVE, "Pictures a second"
+
+16. VERDICT.md, line 16
+OLD: KEEP AND MEND the named edges, then stop. You called him bad at 09:53; look again
+NEW: KEEP AND MEND the named edges, then show you. You called him bad at 09:53 and said "frank first, very important" at 14:51: how far to go is yours to say
+SOURCE: HIS-WORDS
+
+17. VERDICT.md, line 31
+OLD: Darren heard it from Sheila in 5 of 8 starts with our rules bent, in 0 of 8 without any one of four bends (TESTS). In 51 of 51 cases our town passed news between people who were not together (JOIN)
+NEW: Darren heard it from Sheila in 5 of 8 starts with our rules bent, in 0 of 8 without any one of four bends; two of the four only set the scene, and with none he saw or heard it himself in 7 of 8 (TESTS). In 51 of 51 cases the fast version of our town passed news between people who were not together; our simpler rule had them together 7 of 7 times (JOIN)
+SOURCE: TESTS-NUMBERS part 2; JOIN part 6
+
+18. VERDICT.md, line 25
+OLD: Cafe 0.6 hours, street 0.7, person 2.75; on the clock 2 to 6. Straight streets only, no traffic, hardly any walkers (TESTS)
+NEW: Counted alike: cafe 0.6 hours, street 0.6, person 1.6 to 2; on the clock 2 to 3.6. Straight streets only, no traffic, hardly any walkers. With our town in the same copy a nameless passer-by wore the named man's body the whole time (TESTS)
+SOURCE: TESTS-NUMBERS part 3; refute_3 points 1 and 15
+
+19. VERDICT.md, line 41
+OLD: **Nearly half of the evening's people have no body.**
+NEW: **Six of the evening's eleven people have no body of their own.**
+SOURCE: EVENING-1: eleven people
+
+20. VERDICT.md, line 41
+OLD: For Rita, Jason, the constable, Danny and Brenda I found nothing. A person from existing head and clothes takes 1 to 1.5 hours (TESTS).
+NEW: For Pauline, Rita, Jason, the constable, Danny and Brenda I found nothing. RULES counts 14 to 22 of its hours for making the eleven out of the sixteen passers-by; TESTS guesses 1 to 1.5 hours for a person from existing head and clothes.
+SOURCE: RULES, table; TESTS marks it (G)
+
+21. VERDICT.md, line 18
+OLD: he cannot knock, throw, reach in or shove yet
+NEW: he cannot knock, throw or shove yet; his hand into Rita's window exists only in the night street's copy (PLACE)
+SOURCE: PLACE, "How it is made", arm.js and the key for break and take
+
+22. VERDICT.md, line 15
+OLD: Canon forbids first person, yet you love the view from the seat: change the rule or lose the view
+NEW: Canon forbids first person, yet you love the three views and one of them is from the seat: change the rule or lose the view
+SOURCE: PLAY-NOTES
+
+23. VERDICT.md, line 11
+OLD: Street 60 of 100; cheap PS5 games 58, GTA VI 93 (BLIND)
+NEW: Street 62 of 100; cheap PS5 games 58, GTA VI 93 (BLIND, second round, the only one with the cheap games in it)
+SOURCE: BLIND, table
+
+24. VERDICT.md, line 33
+OLD: 3 of 38 answers untrue, 4 more slightly (TESTS). You: "not really convincing" (WHOLE)
+NEW: 3 of 38 answers untrue, 4 more slightly (TESTS). By your ruling a reply later than 2 seconds becomes a written line; half or more of the first sounds came later. You, of the voices in Unreal: "okay, not really convincing" (WHOLE)
+SOURCE: RULINGS.md, "Talk and AI", 24 Nov; TESTS-NUMBERS middle 2.1 s
+
+25. VERDICT.md, line 35
+OLD: A fresh pass beat today's lines in nearly every pair, but judge and writer were the same model (LINES). Sheila and Pauline are too near to others (RULES)
+NEW: A fresh pass beat 32 older pieces in nearly every pair, but judge and writer were the same model (LINES). The evening's own 1,700 lines are others and no reader has judged them; there Sheila and Pauline are too near to others (RULES)
+SOURCE: LINES parts 1 and 6; RULES, "What is weak"
+
+26. VERDICT.md, line 32
+OLD: 2,000 evenings played by a program, no fault, no dead end; nobody new has played it (RULES).
+NEW: 2,000 evenings played by a program, no fault, no dead end; nobody new has played it. Of plain typed sentences it understood eight in ten and took one in eight for something else (RULES).
+SOURCE: RULES, "What is weak" 3
+
+27. VERDICT.md, line 53
+OLD: Nobody has opened Unreal 5.9, so nobody knows if we would do better there.
+NEW: None of us has opened Unreal 5.9 (others have, R2), so nobody knows if we would do better there.
+SOURCE: R2 part 2
+
+========== TO ADD (WAYS.md, after "What the evening can and cannot prove") ==========
+
+28. NEW: "The Unreal game itself was never sized. The only figure on record is an old guess of 11,152 hours (WHOLE). So none of these ways is shown to end by the end of 2027. The driving game has run on your PC only, so whether your friends could play the evening elsewhere is not known. How much of this week's allowance is left, I found in no paper."
+SOURCE: WHOLE lines 75, 76 and question 20
