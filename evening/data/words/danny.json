@@ -92,12 +92,10 @@
   {"id":"danny.insult.1","b":"insult","t":"That's Mickey, that is. That's Mickey's voice. Do it again.","c":"k:insult"},
   {"id":"danny.hit.1","b":"hit","d":"on the floor among the customers' bench and the sandwich, blood on his teeth, and laughing","t":"There he is. There he is! I said to them, there's somebody in there. ... That's your one, nephew. You'll not get another for free.","c":"k:blow"},
   {"id":"danny.nomoney.1","b":"nomoney","t":"You've not got it."},
-  {"id":"danny.bye.1","b":"bye","t":"Ta-ra, nephew."},
   {"id":"danny.enough.1","b":"enough","t":"I've people waiting.","r":1},
   {"id":"danny.again.1","b":"again","t":"I've done that one, nephew.","r":1},
   {"id":"danny.other.1","b":"other","t":"I've no idea what that means and I'm going to tell everybody you said it."},
   {"id":"danny.blameself.1","b":"blameself","t":"Me? I'd have used the door, nephew. I've got a key to most things."},
-  {"id":"danny.bye.2","b":"bye","t":"Ta-ra, nephew.","r":1,"p":-3},
   {"id":"danny.counter.twenty.3","b":"counter.twenty","if":"short","d":"takes a folded twenty from his shirt pocket and lays it on the counter in front of Sheila","t":"You're short, I'm told. There.","n":["sheila:counter.change","danny:counter.readbook"]},
   {"id":"danny.counter.readbook.1","b":"counter.readbook","t":"I know you've not. I've read your book. ... Call it an account, nephew."}
  ]

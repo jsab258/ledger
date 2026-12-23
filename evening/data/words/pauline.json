@@ -66,7 +66,7 @@
   {"id":"pauline.again.1","b":"again","t":"I've told you that one.","r":1},
   {"id":"pauline.other.1","b":"other","t":"Say again, car two? You're breaking up, and you're stood here."},
   {"id":"pauline.count.open.1","b":"count.open","if":"radio","d":"over the car's radio, for every set in the Hook to hear","t":"Car two, car two, this is base. Sheila's got her coat on and you're not here, so I'm to do this. How much have you got on you, and be honest, there's people listening. ... Say again? ... That's {purse}, Sheila."},
-  {"id":"pauline.count.open.2","b":"count.open","d":"Sheila's pencil in her hand, held like a thermometer","t":"She's gone home with her face, and left me the book. I don't know what I'm doing, so we'll do it quick. How much is there? ... {purse}."},
+  {"id":"pauline.count.open.2","b":"count.open","d":"Sheila's pencil in her hand, held like a thermometer","t":"She's at home with her face, and she's left me the book. I don't know what I'm doing, so we'll do it quick. How much is there? ... {purse}."},
   {"id":"pauline.count.nine.1","b":"count.nine","t":"There's nine pounds in that with no line. She'll ask me. What do I tell her?"},
   {"id":"pauline.count.nine.sold.1","b":"count.nine.sold","t":"For Mickey's ... I'm not putting that. I'll put nine pounds and she can ring you.","c":"k:owned|k:sold"},
   {"id":"pauline.count.nine.lie.1","b":"count.nine.lie","t":"A nine pound fare. I'd have remembered sending it, car two, I'd have had a flag out."},

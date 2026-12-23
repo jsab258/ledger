@@ -265,6 +265,7 @@ export const RON = {
       for (const w of ['ada', 'peart', 'jason', 'haigh']) if (say(X, 'ron', seen.includes(w) ? 'about.' + w : 'about.no.' + w)) any = true;
       if (!any) sayFirst(X, 'ron', ['again']);
       moment(X, 'asked Ron who was about');
+      t.idle += 1;
       return;
     }
     if (A.act === 'alibi') {
@@ -278,7 +279,10 @@ export const RON = {
     if (m === 'want' && A.act === 'leave' && !S.want.kind) return void wants(X, { act: 'want', about: 'nothing', words: null });
     generic(X, 'ron', A);
     if (A.act === 'hit' || A.act === 'shove') person(X, 'ron').down = false; // he does not go down
-    if (t.n > X.N.talk.patience && S.talk) endTalk(X);
+    if (t.n > X.N.talk.patience && S.talk) {
+      sayFirst(X, 'ron', ['enough']);
+      endTalk(X);
+    }
   },
   ended(X, mode) {
     if (mode === 'want') X.S.did.rankdone = true;

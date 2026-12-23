@@ -119,7 +119,7 @@ export function generic(X, who, A) {
     if (S.did.broke) {
       ownsUp(X, who);
       speak('truth');
-    } else speak('truth.nothing', 'other');
+    } else speak(m === 'after' ? 'truth' : 'truth.nothing', 'truth.nothing', 'other');
   } else if (A.act === 'deny') {
     if (S.did.broke) denies(X, who);
     speak('deny');

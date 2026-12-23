@@ -52,7 +52,7 @@ export function begin(D, seed) {
     at(X, from, 'glances');
     at(X, from + g[1], 'glances');
   });
-  for (const m of [C.adaBed, C.peartBed, C.peartShuts]) at(X, m, 'glances');
+  for (const m of [C.adaBed, C.peartBed, C.peartShuts, C.signersBack]) at(X, m, 'glances');
   for (const m of D.people.meetings) if (m.chance === undefined || roll(seed, 'meets' + m.id, N) < m.chance) at(X, m.min, 'meeting', m.id);
   openTalk(X, 'sheila', 'evening');
   offer(X);
@@ -165,6 +165,10 @@ function advance(X, minutes, skip) {
 // told at once: the wait ends there.
 function windows(X) {
   const S = X.S;
+  for (const who in S.people) {
+    const P = S.people[who];
+    if (P.put && P.put.until !== null && S.min >= P.put.until) P.put = null; // back from where he had gone
+  }
   for (const who of ['ada', 'peart']) {
     const there = atWindow(X, who);
     if (!!S.shown[who] === there) continue;
@@ -321,7 +325,7 @@ const WHAT = {
     if (S.things.window === 'whole' || ['window', 'rita'].includes(W)) return;
     const h = best(S, 'rita', 'window', (x) => x.how !== 'guess');
     if (!h) return;
-    tellOwn(X, 'rita', 'ron', h, 'the rank');
+    tellOwn(X, 'rita', 'ron', Object.assign({}, h, { by: null }), 'the rank'); // that it is gone; she does not say who, whatever she has heard
     S.did.ritatoldron = true;
     if (canSee(X, 'ron', S.frank.at) && !S.frank.asleep) put(X, { do: 'person', who: 'rita', what: 'talks to', to: 'ron' });
   },
@@ -774,6 +778,7 @@ function looksRound(X) {
 function knocks(X, who) {
   const S = X.S, r = S.resolve[who], isWed = wed(X), C = X.N.day;
   let mode = 'idle';
+  if (!isWed && r && live(r)) return void openTalk(X, who, 'day'); // a thing seen by day is rung about at once
   if (who === 'ada') {
     if (isWed) {
       if (r && (live(r) || r.stage === 'home')) mode = 'door';
@@ -785,6 +790,7 @@ function knocks(X, who) {
     if (isWed && !awake(X, 'ada')) return void put(X, { do: 'nothing', act: 'knock', on: who });
   } else if (who === 'peart') {
     if (isWed) {
+      if (S.told.some((t) => t.a === 'ada' && t.b === 'peart')) return void openTalk(X, 'peart', 'door'); // she is in his back room
       if (r && r.stage === 'means') mode = 'door';
       else if (r && (r.stage === 'going' || r.stage === 'atbox' || r.stage === 'home')) mode = 'street';
       else if (r && (r.stage === 'told' || r.stage === 'calling')) mode = 'toolate';

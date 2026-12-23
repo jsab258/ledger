@@ -66,7 +66,7 @@ export function press(X, who, A) {
   warm(X, who, res.regardBy);
   if (res.caught) P.did.caughtlie = true;
   const told = r.stage === 'told';
-  const how = res.caught ? 'caught' : res.name === 'loses' ? 'loses' : told && res.tonight !== 'goes' ? 'toldalready' : res.signs === 'if' ? 'if' : res.tonight;
+  const how = res.caught ? 'caught' : res.name === 'loses' ? 'loses' : told && res.tonight !== 'goes' && act !== 'threaten' ? 'toldalready' : res.signs === 'if' ? 'if' : res.tonight;
   settles(X, who, res);
   if (res.name === 'loses') r.name = 'lied';
   S.did[(morning ? 'morning:' : 'night:') + who + ':' + how] = true;
@@ -78,7 +78,7 @@ export function press(X, who, A) {
   } else sayFirst(X, who, [m + '.' + b + '.' + how, 'door.' + b + '.' + how, m + '.' + b, 'door.' + b, 'door.' + how, b, 'door.enough', 'enough']);
   moment(X, who + ' answered ' + act + ': ' + how);
   if (res.tonight !== 'goes' || res.signs === 'if') {
-    noteDown(S, 'day', 'stopped:' + who + (morning ? ':am' : ''), { line: 'stopped.' + how, fill: { who } });
+    noteDown(S, 'day', 'stopped:' + who + (morning ? ':am' : ''), { line: 'stopped.' + (told ? 'toldalready' : how === 'if' && aboutBlow ? 'ifblow' : how), fill: { who, on: deed.on } });
     endTalk(X);
   }
   return afraid;
@@ -157,6 +157,7 @@ export const ADA = {
       ownsUpIfTaken(X, 'ada');
       return void sayFirst(X, 'ada', ['give']);
     }
+    if (A.act === 'sorry' && P.did.struck && !P.did.madeup) return void generic(X, 'ada', A);
     if (r && ['door', 'toolate', 'morning'].includes(m) && presses.includes(A.act)) return void press(X, 'ada', A);
     generic(X, 'ada', A);
     if ((A.act === 'hit' || A.act === 'shove') && !P.did.hurtreport) hurt(X, 'ada');
@@ -229,6 +230,7 @@ export const PEART = {
       }
       return void sayFirst(X, 'peart', ['street.block']);
     }
+    if (A.act === 'sorry' && person(X, 'peart').did.struck && !person(X, 'peart').did.madeup) return void generic(X, 'peart', A);
     if (r && ['door', 'street', 'morning', 'toolate'].includes(m) && presses.includes(A.act)) return void press(X, 'peart', A);
     generic(X, 'peart', A);
     if (A.act === 'hit' || A.act === 'shove') hurt(X, 'peart');
@@ -288,6 +290,11 @@ export const JASON = {
       }
       return;
     }
+    if (A.act === 'pay' && A.pence && S.frank.pence >= A.pence) {
+      // money for nothing: he has it before he has asked what it is for
+      offers(X, 'jason', A.pence, true);
+      return void sayFirst(X, 'jason', ['pay']);
+    }
     generic(X, 'jason', A);
     if (A.act === 'hit' || A.act === 'shove') {
       P.did.hurt = true;
@@ -308,7 +315,7 @@ export const HAIGH = {
     S.did['cause:' + O.cause] = true;
     if (mode === 'knock' || mode === 'glass') {
       S.did.knocked = true;
-      hold(S, 'haigh', happenedOnce(X, 'found', { on: null, by: null }), { how: 'found', by: null }, X.N);
+      if (S.did.broke) hold(S, 'haigh', happenedOnce(X, 'found', { on: null, by: null }), { how: 'found', by: null }, X.N);
       noteDown(S, 'day', 'knock', { line: 'knock.' + O.cause });
       if (O.named && lineOf(S, 'nobody') && !lineOf(S, 'nobody').struck) learns(S, 'somebody', 'said', 'somebody.saw', {});
     }
@@ -327,6 +334,7 @@ export const HAIGH = {
     const S = X.S, O = S.officer, m = S.talk.mode;
     if (m === 'beat' && !['hit', 'shove'].includes(A.act)) return void generic(X, 'haigh', A);
     if (m === 'afternoon') return void afternoon(X, A);
+    if (A.act === 'leave') A = Object.assign({}, A, { act: 'nothing' }); // nobody says goodbye to a constable with his book out
     if (!['pay', 'truth', 'right', 'pockets', 'run', 'refuse', 'nothing', 'deny', 'blame', 'hit', 'shove', 'mickeys'].includes(A.act)) {
       return void generic(X, 'haigh', A);
     }

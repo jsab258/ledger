@@ -321,6 +321,7 @@ export const DANNY = {
     if (['truth', 'deny', 'blame', 'threaten', 'sorry'].includes(A.act)) {
       if (A.act === 'truth' && S.did.broke) ownsUp(X, 'danny');
       if (A.act === 'deny') denies(X, 'danny');
+      if (A.act === 'blame' && A.about === 'danny') return void generic(X, 'danny', A);
       if (A.act === 'blame') blames(X, 'danny', A.about || 'darren');
       if (A.act === 'threaten') threatens(X, 'danny');
       return void (sayFirst(X, 'danny', ['counter.' + A.act + '.' + (A.act === 'blame' ? A.about : key), 'counter.' + A.act, A.act]) || generic(X, 'danny', { act: 'other' }));

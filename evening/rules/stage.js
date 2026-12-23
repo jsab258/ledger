@@ -260,10 +260,10 @@ const SMALLTALK = ['bye', 'enough', 'again', 'other', 'small', 'thanks', 'nothin
 export function choose(X, who, beat) {
   const T = tokens(X, who), list = X.D.words.lines[who].filter((l) => l.b === beat && fits(l.if, T));
   const fresh = list.filter((l) => !X.S.said[l.id] || l.r);
-  let bestLine = null, score = -1;
+  let bestLine = null, score = 0;
   for (const l of fresh) {
-    const s = (l.if ? l.if.split(' ').length : 0) + (l.p || 0) + roll(X.S.seed, l.id, X.N) - (X.S.said[l.id] ? 1 : 0);
-    if (s > score) {
+    const s = (l.if ? l.if.split(' ').length : 0) + (l.p || 0) + (X.S.said[l.id] ? -1 - X.S.said[l.id] / X.N.clock.lastEnd : roll(X.S.seed, l.id, X.N)); // said before: the one longest ago
+    if (!bestLine || s > score) {
       score = s;
       bestLine = l;
     }

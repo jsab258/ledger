@@ -23,12 +23,19 @@ export function thinned(h, order, fills, seedRoll, N) {
   }
   return { slots, lost, sure: h.sure * N.tell.hopTimes, hop: h.hop + 1 };
 }
+// A witness who has been stopped, or is sleeping on it, says nothing of that night to anybody. Once Frank has kept his
+// word it is a story like any other.
+export function holdsTongue(S, a, h) {
+  const r = S.resolve[a];
+  return !!r && (r.stage === 'stopped' || r.stage === 'waiting') && !r.kept && (r.ev === h.ev || ['owned', 'ownedblow', 'denied', 'blame', 'bribe', 'promise'].includes(h.kind));
+}
 export function tell(S, D, a, b, h, where) {
   const N = D.numbers, K = D.facts.kinds[h.kind];
   if (!K || !K.travels) return null;
   if (heldBy(S, b).some((x) => x.ev === h.ev && x.how !== 'guess' && (x.by || !h.by))) return null; // he has it already; that it happened is not yet who did it
   const ev = eventOf(S, h.ev);
-  if (ev.on === b || ev.by === b) return null; // nobody tells a man what was done to him
+  if (ev.by === b || (ev.on === b && !h.by)) return null; // nobody tells a woman her own window is in; who did it is another matter
+  if (holdsTongue(S, a, h)) return null;
   if (h.told.includes(b)) return null;
   const t = thinned(h, K.thins || [], K.fills || {}, roll(S.seed, 'thin' + a + b + h.ev, N), N);
   h.told.push(b);

@@ -232,7 +232,7 @@ function reachWitness(V, only) {
     }
     if (who === 'jason' && ['means', 'going'].includes(r.stage)) {
       V.mem.metjason = true;
-      return hand(V, 'catch', 'jason') || go(V, 'box', true);
+      return hand(V, 'catch', 'jason') || hand(V, 'talk', 'jason') || go(V, 'box', true);
     }
   }
   return null;
@@ -424,18 +424,41 @@ const KINDS = {
       const to = ['frank', 'office', 'ron', 'darren', 'danny', 'rita', 'ada', 'dock', 'police'].find((w) => need['w:' + w]);
       M.watch = need.sold || need['k:sold'] || to === 'danny' || to === 'darren' ? 'darren' : need.watchincoat || need.watchoncounter ? 'frank' : need.ronstold || need.ronhaswatch ? 'ron' : to || (g.mode === 'count' && V.chance(0.5) ? 'frank' : V.pick(['frank', 'office', 'ron', 'darren', 'rita', 'ada', 'dock', 'leave']));
       M.leaves = M.watch === 'leave' || (need['!gone'] && M.burgles);
-      M.fierce = ['k:blow', 'afraid', 'k:threat', 'k:wire', 'wire', 'down'].filter((k) => need[k]).concat(Object.keys(need).filter((k) => k.startsWith('k:blow>')));
+const blow = Object.keys(need).find((k) => k.startsWith('k:blow>')) || (need['cause:victim'] ? 'k:blow>' + V.pick(['ada', 'peart']) : null);
+      M.strike = blow ? blow.slice(7) : need['i:struck'] || need['i:madeup'] || g.beat === 'madeup' ? g.who : need['deed:blow'] || need['k:blow'] || need['k:hisblow'] || need.blow ? V.pick(['darren', 'ron', 'darren', 'jason', 'sheila']) : null;
+      if (need['deed:blow'] || need['!broke'] || (need['!k:window'] && !need['cause:victim'])) M.burgles = false;
+      if (need['k:ownedblow']) M.burgles = false;
+      if (!M.strike && !M.burgles && (need['k:wire'] || need['k:fiver'] || need['k:ownedblow'])) M.strike = need['k:fiver'] ? 'darren' : V.pick(['darren', 'ron']);
+      M.strikeFrom = V.pick(g.who === 'jason' ? [1036, 1036, 1112] : g.who === 'peart' ? [1132, 1192, 1284, 1040] : [1036, 1036, 1112, 1132, 1192]);
+      M.keep = g.who === 'haigh' && g.mode === 'afternoon' && need['k:blow'] && !need.signednamed && !need.signed;
+      M.w = M.keep ? 'ada' : g.who;
+      if (M.keep) M.strike = 'ron';
+      if (need['k:fiver']) M.strike = null;
+      if (M.strike && need['k:window'] && need['cause:victim']) {
+        M.burgles = true;
+        M.from = V.pick([1136, 1160, 1180, 1202]);
+        M.strikeFrom = M.from + 4;
+      }
+      M.home = g.who === 'haigh' && g.mode === 'knock';
+      M.street = g.who === 'haigh' && g.mode === 'glass';
+      M.fierce = need['k:wire'] || need.wire || need['deed:wire'] ? { on: 'ada', act: 'wire' } : need.afraid || need['k:threat'] ? { on: g.who === 'darren' ? 'darren' : 'peart', act: 'threaten' } : null;
       M.pays = need['k:fiver'] || need['k:bribe'] || need.paid || V.chance(0.2);
       M.quick = need.carbad || need.carcrash || need['k:crash'] ? 1 : V.chance(0.3) ? 0.9 : 0.1;
       M.stay = V.chance(0.5);
       M.mild = V.chance(0.75);
       M.away = need.arrested ? false : V.chance(0.06);
+      M.out = V.chance(0.2);
     }
     const day = !V.wed, who = WHO(V), mode = MODE(V);
     const calm = () => V.talk.filter((x) => !['hit', 'shove', 'wire', 'threaten'].includes(x.act));
     if (V.talk.length) {
       const k = 'n' + who + mode + (day ? 'd' : '');
-      M[k] = (M[k] || 0) + 1;
+      M[k] = S.talk.n + 1;
+      const promised = (M.keep || ((need.kept || need['i:promised']) && need['deed:blow'])) && S.did['hit:' + M.strike];
+      if (need['k:fiver'] && who === 'jason' && S.frank.pence >= 500) return M.gave ? bye(V) : ((M.gave = true), { say: 'Here is a fiver, take it' });
+      if (promised && who === M.w && !S.people[who].did.promised) return say(V, 'right') || bye(V);
+      if (promised && (need.kept || M.keep) && who === M.strike && !S.people[who].did.madeup) return say(V, 'sorry') || bye(V);
+      if (M.strike === who && !S.did['hit:' + who] && mode !== g.mode && (V.min > M.strikeFrom || who === 'sheila')) return say(V, V.pick(['hit', 'shove'])) || bye(V);
       if (who === g.who && (!g.mode || g.mode === mode || !g.mode.length)) {
         const c = V.talk.find((x) => x.act === g.act && (!g.about || x.about === g.about));
         if (c && M[k] >= (M.after || (M.after = V.pick([1, 1, 1, 2, 3])))) {
@@ -444,23 +467,19 @@ const KINDS = {
         }
         if (g.beat === 'bye' && c) return { choose: c.id };
         if (g.beat === 'enough' && g.beat && M[k] < 14 && V.chance(0.8)) return { say: V.pick(['What about the fish?', 'What do you think of the weather?', 'What about the police?', 'And what else?', 'Do you like it here?', 'What about Mickey?']) };
-        if (g.say && V.chance(0.6)) return { say: g.say };
+        if (g.say !== null && V.chance(0.6)) return { say: g.say };
         if (mode === 'count') return { choose: V.pick(V.talk).id };
         if (M[k] < 7 && V.chance(0.8)) return { choose: V.pick(calm().length ? calm() : V.talk).id };
         return bye(V);
       }
       if (mode === 'count') return { choose: V.pick(V.talk).id };
+      if (M.fierce && who === M.fierce.on && !M.fierce.done && (M.fierce.act !== 'wire' || mode === 'door') && (who !== g.who || !g.mode || mode === g.mode || g.mode === 'morning' || day)) {
+        M.fierce.done = true;
+        return say(V, M.fierce.act) || bye(V);
+      }
       if (!day && V.min < 1130) {
         const t = untilRank(V, { tea: M.tea, want: M.want, help: V.chance(0.4), promise: true, quick: M.quick, debt: V.pick(['takenews', 'keep', 'strike', 'cash', 'search']), fare: need.ritabus ? false : undefined });
         if (t) return t;
-      }
-      if (M.fierce.length && ['ada', 'peart', 'jason', 'ron'].includes(who)) {
-        const on = M.fierce.find((f) => f.startsWith('k:blow>'));
-        if (!on || on.slice(7) === who) {
-          const f = need['k:wire'] || need.wire ? say(V, 'wire') : need.afraid || need['k:threat'] ? say(V, 'threaten') : null;
-          if (f) return f;
-          if (on || need['k:blow']) return say(V, V.pick(['hit', 'shove']));
-        }
       }
       if (who === 'haigh' && need.arrested) return say(V, V.pick(['truth', 'hit', 'pay', 'refuse'])) || bye(V);
       if (who === 'haigh' && ['knock', 'glass'].includes(mode)) return say(V, V.pick(['deny', 'refuse', 'deny', 'nothing', 'run'])) || bye(V);
@@ -481,6 +500,26 @@ const KINDS = {
       if (M[k] < 5 && V.chance(0.6) && calm().length) return { choose: V.pick(calm()).id };
       return say(V, 'yes') && V.chance(0.7) ? say(V, 'yes') : bye(V);
     }
+    if ((M.keep || (need['deed:blow'] && (need.kept || need['i:promised']))) && S.did['hit:' + M.strike]) {
+      const next = M.keep && (!S.resolve.ada || !['told', 'stopped', 'waiting'].includes(S.resolve.ada.stage)) ? null : !S.people[M.w].did.promised ? M.w : (need.kept || M.keep) && !S.people[M.strike].did.madeup ? M.strike : null;
+      if (next) {
+        const h = hand(V, 'talk', next) || hand(V, 'knock', next) || hand(V, 'catch', next), at = { ada: 'adas', peart: 'pearts', ron: 'rank', darren: V.min > 1300 && !day ? 'box' : 'rank', jason: 'box' }[next] || 'mickeys';
+        if (h) return h;
+        if (S.frank.at !== at && V.chance(0.8)) return go(V, at, true);
+      }
+    }
+    if (need['deed:blow'] && g.mode !== 'toolate' && g.mode !== 'after' && S.resolve[g.who] && !(need.kept || need['i:promised'])) {
+      const r = reachWitness(V, [g.who]);
+      if (r) return r;
+    }
+    if (need['k:fiver'] && !M.gave && S.frank.pence >= 500 && V.min > 1120 && V.min < 1250) return S.frank.at === 'box' ? hand(V, 'talk', 'jason') || wait(V, 5) : go(V, 'box');
+    if (M.home && (S.did.blow || S.did.broke) && !day && (S.did.wire || !M.fierce) && (S.did.took || (S.did.broke && M.leaves) || !M.burgles) && S.officer.calls.length) return S.frank.at === 'mickeys' ? wait(V, 10) : go(V, 'mickeys');
+    if (M.strike && !S.did['hit:' + M.strike] && V.min > M.strikeFrom && V.chance(0.5)) {
+      const h = hand(V, 'talk', M.strike) || hand(V, 'knock', M.strike);
+      if (h) return h;
+      const at = { ada: 'adas', peart: 'pearts', ron: 'rank', darren: V.min < 1092 ? 'box' : 'rank', jason: 'box', rita: 'ritas', brenda: 'laveracks' }[M.strike] || 'mickeys';
+      if (S.frank.at !== at) return go(V, at);
+    }
     if (!day && V.min < 1130) {
       const t = untilRank(V, { tea: M.tea === 'later' && M.forget && S.want.kind ? undefined : M.tea, want: M.want, help: true, quick: M.quick });
       if (t && !(V.min > 1112 && S.want.kind)) return t;
@@ -489,7 +528,8 @@ const KINDS = {
       const b = burgles(V, { from: M.from, how: M.how, careful: M.careful, leave: M.leaves });
       if (b) return b;
     }
-    if (V.chance(0.6)) {
+    const late = g.mode === 'toolate' && !(S.resolve[g.who] && S.resolve[g.who].stage === 'told'), after = g.mode === 'after' && !(S.resolve[g.who] && S.resolve[g.who].stage === 'signed');
+    if (!late && !after && V.chance(0.6)) {
       const r = reachWitness(V, need.untold ? [] : [g.who, 'ada', 'peart', 'jason'].slice(0, V.chance(0.5) ? 1 : 4));
       if (r) return r;
     }
@@ -504,10 +544,17 @@ const KINDS = {
         if (h && V.chance(0.7)) return h;
       }
     } else if (M.stay && V.chance(0.15)) M.stay = false;
-    const near = hand(V, 'talk', g.who) || hand(V, 'knock', g.who) || hand(V, 'catch', g.who);
+    if (M.strike && !S.did['hit:' + M.strike] && V.min > M.strikeFrom && V.chance(0.7)) {
+      const h = hand(V, 'talk', M.strike) || hand(V, 'knock', M.strike);
+      if (h) return h;
+      const at = { ada: 'adas', peart: 'pearts', ron: 'rank', darren: V.min < 1092 ? 'box' : 'rank', jason: 'box', rita: 'ritas', brenda: 'laveracks' }[M.strike] || 'mickeys';
+      if (S.frank.at !== at && V.chance(0.6)) return go(V, at);
+    }
+    const near = late || after ? null : hand(V, 'talk', g.who) || hand(V, 'knock', g.who) || hand(V, 'catch', g.who);
     if (near && V.chance(0.6)) return near;
     const lodges = { ada: 'adas', peart: 'pearts', rita: 'ritas', ron: 'rank', darren: V.min > 1300 ? 'box' : 'rank', jason: 'box', haigh: 'quay', brenda: 'laveracks', sheila: 'mickeys', danny: 'mickeys', pauline: 'mickeys' };
     if (!day && V.min > (M.bed || (M.bed = V.pick([1300, 1360, 1400, 1430])))) return S.frank.at === 'mickeys' ? hand(V, 'sleep') || wait(V, 10) : M.away ? hand(V, 'sleepout') || go(V, 'quay') || wait(V, 10) : go(V, 'mickeys');
+    if (day && M.out && V.min < 2440) return S.frank.at === 'quay' ? wait(V, 30) : go(V, 'quay');
     if (day && ((V.min > 2060 && V.min < 2110) || V.min > 2440) && S.frank.at !== 'mickeys') return go(V, 'mickeys');
     if (V.chance(0.35) && S.frank.at !== lodges[g.who]) return go(V, lodges[g.who]);
     if (V.chance(0.12)) return roam(V);

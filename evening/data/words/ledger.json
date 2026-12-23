@@ -42,6 +42,7 @@
   "stopped.stops": "Stopped {who}. No call.",
   "stopped.waits": "{who} will leave it till morning. A quarter to nine.",
   "stopped.if": "{who} will leave it, if Rita Welburn hears it from him before nine.",
+  "stopped.ifblow": "{who} will leave it, if {on} hears it from him before nine.",
   "stopped.toldalready": "{who} had rung already. There is still the signing, at nine.",
   "stopped.paid": "Gave the lad five pounds. He was getting chips.",
   "promise": "Tell Rita Welburn it was him, before nine. Told {who} he would.",

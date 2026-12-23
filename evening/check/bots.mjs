@@ -25,6 +25,7 @@ for (const kind of kinds) for (let i = from; i < from + each; i++) {
     const mine = l.out.findIndex((o) => o.do === 'say' && o.who === 'frank' && o.to);
     if (mine >= 0 && !l.out.slice(mine + 1).some((o) => o.do === 'say')) bad.push(`${kind} ${i}: no answer to ${l.action.choose || JSON.stringify(l.action.say)} from ${l.out[mine].to} in ${talking}`);
     for (const o of l.out) if (o.do === 'talk' && o.open) talking = o.who + ' ' + o.mode;
+    l.out.forEach((o, n) => { if (o.do === 'talk' && o.open && !l.out.slice(n).some((x) => x.do === 'say' && x.who === o.who)) bad.push(`${kind} ${i}: ${o.who} opens and says nothing (${o.mode})`); });
     if (l.action && l.action.choose) chosen[l.action.choose] = (chosen[l.action.choose] || 0) + 1;
     for (const o of l.out) if (o.do === 'say') lines += /\{[a-z]+\}|undefined/.test(o.text) ? (bad.push(`${kind} ${i}: a hole in a line: ${o.line} ${o.text}`), 1) : 1;
   }

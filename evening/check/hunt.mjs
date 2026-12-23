@@ -13,19 +13,24 @@ for (const w of PEOPLE) for (const l of D.words.lines[w]) L[l.id] = Object.assig
 function goalOf(l) {
   const needs = {}, parts = l.b.split('.');
   for (const c of ((l.if || '') + ' ' + (l.c || '')).split(' ')) if (c) for (const t of c.split('|').slice(0, 1)) needs[t] = true;
-  const MODES = new Set(D.words.frank.flatMap((f) => f.m || []).concat(['afternoon', 'toolate', 'counter', 'knock', 'glass', 'step', 'boards', 'back']));
+  const MODES = new Set(D.words.frank.flatMap((f) => (f.m || '').split(' ')).concat(['afternoon', 'toolate', 'counter', 'knock', 'glass', 'step', 'boards', 'back']));
   let mode = MODES.has(parts[0]) ? parts.shift() : null;
+  if (['takes', 'leaves', 'notes'].includes(parts[0]) && parts[1]) parts.shift();
   const act = parts.shift() || null, about = parts[0] || null;
   const ABOUT = D.words.frank.some((f) => f.a === act && f.o === about);
-  const SAY = { blameself: 'You did it. It was you.', truth: 'I did it, it was me', deny: 'It was not me', small: 'Fine weather', insult: 'You ugly old bat', enough: 'And another thing', nomoney: 'Here is fifty quid for you', again: 'What did you see?' };
-  const SAME = { bye: 'leave', nomoney: 'pay', enough: 'ask', again: 'ask' };
-  return { who: l.who, mode, beat: act, act: SAME[act] || act, about: ABOUT ? about : null, needs, line: l.id, say: SAY[act] || (act === 'ask' ? { watch: 'What about the watch?', hand: 'Look at my hand', window: 'What about the window?', who: 'Who told you that?', rita: 'What about Rita?', police: 'What about the police?', work: 'How is work?', home: 'Where do you live?', mickey: 'Tell me about Mickey' }[about] : null) };
+  const SAY = { blameself: 'You did it. It was you.', truth: 'I did it, it was me', deny: 'It was not me', small: 'Fine weather', insult: 'You ugly old bat', enough: 'And another thing', nomoney: 'Here is fifty quid for you', again: 'What did you see?', sorry: 'I am sorry', madeup: 'I am sorry', quiet: 'Keep it to yourself', thanks: 'Thank you', borrow: 'Can you lend me a couple of pounds?', excuse: 'I was short, I needed the money', right: 'I will put it right', threaten: 'You want to be careful, or else', pay: 'Take a fiver', help: 'Can I help you with that?', pockets: 'Search me', refuse: 'Have you a warrant?', nothing: '', other: 'Qwertz', blame: { darren: 'It was Darren Milner did it', jason: 'It was the lad did it', ron: 'It was Ron Kirby did it' }[about] || 'It was some stranger did it' };
+  const TOPIC = { watch: 'the watch', window: 'the window', rent: 'the rent', danny: 'Danny Cammack', darren: 'Darren', rita: 'Rita', ada: 'Ada Vane', peart: 'Mr Peart', ron: 'Ron', jason: 'the lad', sheila: 'Sheila', pauline: 'Pauline', brenda: 'Brenda', mickey: 'Mickey', police: 'the police', twenty: 'the twenty', phone: 'the phone', book: 'the book', hand: 'my hand' };
+  const SAME = { madeup: 'sorry', bye: 'leave', nomoney: 'pay', enough: 'ask', again: 'ask' };
+  return { who: l.who, mode, beat: act, act: SAME[act] || act, about: ABOUT ? about : null, needs, line: l.id, say: act === 'ask' ? { who: 'Who told you that?', work: 'How is work?', home: 'Where do you live?', see: 'What did you see?', want: 'What do you want?', other: 'What is a gooseberry?' }[about] || (TOPIC[about] ? 'What about ' + TOPIC[about] + '?' : null) : SAY[act] === undefined ? null : SAY[act] };
+}
+function writeBook() {
+  writeFileSync(file, JSON.stringify(book, null, 1).replace(/\[\s+"/g, '["').replace(/,\s+(-?\d+),\s+"/g, ', $1, "').replace(/,\s+(\d+)\s+\]/g, ', $1]').replace(/"\s+\]/g, '"]') + '\n');
 }
 const play = (r) => (r[0] === 'hunter' ? evening('hunter', r[1], D, { goal: goalOf(L[r[2]]) }) : evening(r[0], r[1], D));
 if (args.includes('--merge')) {
   for (const f of ['0', '1']) { const u = new URL(`../../../lines.${f}.json`, import.meta.url); if (existsSync(u)) { const m = JSON.parse(readFileSync(u, 'utf8')); for (const id in m) if (L[id] && !book.lines[id]) book.lines[id] = m[id]; } }
   for (const id in book.lines) if (!L[id]) delete book.lines[id];
-  writeFileSync(file, JSON.stringify(book, null, 1).replace(/\[\s+"/g, '["').replace(/,\s+(-?\d+),\s+"/g, ', $1, "').replace(/,\s+(\d+)\s+\]/g, ', $1]').replace(/"\s+\]/g, '"]') + '\n');
+  writeBook();
   console.log(Object.keys(book.lines).length + ' of ' + Object.keys(L).length + ' lines have an evening');
 } else if (check) {
   const evenings = {}, lost = [];
@@ -33,6 +38,10 @@ if (args.includes('--merge')) {
   for (const k in evenings) {
     const r = JSON.parse(k), e = r[2] && !L[r[2]] ? null : play(r);
     for (const id of evenings[k]) if (!e || !e.S.said[id]) lost.push(`${id}: no longer said by ${r.join(' ')}`);
+  }
+  if (args.includes('--mend')) {
+    for (const l of lost) delete book.lines[l.split(':')[0]];
+    writeBook();
   }
   for (const l of lost.slice(0, 60)) console.log('  ' + l);
   console.log(`every line happens in play: ${Object.keys(L).length} lines, ${Object.keys(evenings).length} evenings, ${lost.length} missing`);

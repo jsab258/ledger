@@ -39,7 +39,7 @@
   {"id":"frank.ada.idle.ask.see.1","w":"ada","m":"idle","a":"ask","o":"see","k":3,"s":"Seen anything?","t":"Have you seen anything tonight?","n":35},
   {"id":"frank.ada.idle.ask.window.1","w":"ada","m":"idle","a":"ask","o":"window","if":"broken","k":3,"s":"Rita's window.","t":"Did you see what happened at Rita's?","n":36},
   {"id":"frank.ada.idle.give.1","w":"ada","m":"idle","a":"give","if":"w:frank","k":5,"s":"Would you keep this for me?","t":"Would you keep this for me? It was Mickey's.","n":37},
-  {"id":"frank.ada.door.leave.1","w":"ada","m":"door toolate morning","a":"leave","s":"Let her ring.","t":"Then you'd better ring, Mrs Vane.","k":1,"n":38},
+  {"id":"frank.ada.door.leave.1","w":"ada","m":"door","a":"leave","s":"Let her ring.","t":"Then you'd better ring, Mrs Vane.","k":1,"n":38},
   {"id":"frank.peart.evening.help.1","w":"peart","m":"evening","a":"help","if":"!i:helped","k":9,"s":"Give me an end of that.","t":"Give me an end of that.","n":39},
   {"id":"frank.peart.evening.ask.see.1","w":"peart","m":"evening","a":"ask","o":"see","k":7,"s":"You're upstairs all night?","t":"You're up there all night, are you? What do you see?","n":40},
   {"id":"frank.peart.evening.ask.mickey.1","w":"peart","m":"evening idle","a":"ask","o":"mickey","k":6,"s":"Did you know Mickey?","t":"Did you know Mickey well?","n":41},
@@ -53,7 +53,7 @@
   {"id":"frank.peart.door.blame.darren.1","w":"peart","m":"door street toolate morning","a":"blame","o":"darren","k":4,"s":"It was Darren Milner.","t":"That was Darren Milner. He went off up the lane.","n":49,"if":"deed:window"},
   {"id":"frank.peart.door.pay.1","w":"peart","m":"door street toolate morning","a":"pay","p":"all","if":"haspence","k":3,"s":"Hold out what he's got.","t":"There. That's what I've got. Have it, and go up to bed.","n":50},
   {"id":"frank.peart.street.block.1","w":"peart","m":"street","a":"block","hands":1,"s":"Stand in his way","r":1,"n":51},
-  {"id":"frank.peart.door.leave.1","w":"peart","m":"door street toolate morning","a":"leave","s":"Let him go.","t":"Go on, then.","k":1,"n":52},
+  {"id":"frank.peart.door.leave.1","w":"peart","m":"door street","a":"leave","s":"Let him go.","t":"Go on, then.","k":1,"n":52},
   {"id":"frank.peart.after.sorry.1","w":"peart","m":"after idle","a":"sorry","if":"i:threatened|i:struck","k":5,"s":"I shouldn't have done that.","t":"I shouldn't have spoken to you like that, Mr Peart.","n":53},
   {"id":"frank.jason.box.ask.see.1","w":"jason","m":"box","a":"ask","o":"see","k":9,"s":"What are you writing down?","t":"What are you writing on your hand?","n":54},
   {"id":"frank.jason.box.ask.danny.1","w":"jason","m":"box","a":"ask","o":"danny","k":8,"s":"Who are you waiting for?","t":"Does Danny Cammack know you're stood here?","n":55},
@@ -69,7 +69,7 @@
   {"id":"frank.haigh.beat.ask.mickey.1","w":"haigh","m":"beat","a":"ask","o":"mickey","k":9,"s":"Did you know him?","t":"Did you know my uncle?","n":65},
   {"id":"frank.haigh.beat.ask.work.1","w":"haigh","m":"beat","a":"ask","o":"work","k":8,"s":"How far do you walk?","t":"How many doors is it, in a night?","n":66},
   {"id":"frank.haigh.beat.ask.danny.1","w":"haigh","m":"beat","a":"ask","o":"danny","k":7,"s":"Danny Cammack.","t":"Do you see much of Danny Cammack?","n":67},
-  {"id":"frank.haigh.knock.pockets.1","w":"haigh","m":"knock glass","a":"pockets","k":9,"s":"Turn his pockets out.","t":"There. That's all of it.","if":"cause:named|cause:strong|askedpockets broke","n":68},
+  {"id":"frank.haigh.knock.pockets.1","w":"haigh","m":"knock glass","a":"pockets","k":9,"s":"Turn his pockets out.","t":"There. That's all of it.","if":"cause:named|cause:strong|cause:victim|askedpockets broke|cause:victim","n":68},
   {"id":"frank.haigh.knock.truth.1","w":"haigh","m":"knock glass","a":"truth","if":"broke !i:owned","k":8,"s":"It was me.","t":"It was me. You needn't look any further.","n":69},
   {"id":"frank.haigh.knock.deny.1","w":"haigh","m":"knock glass","a":"deny","if":"!askedpockets","k":7,"s":"In all evening.","t":"I've been in all evening.","n":70},
   {"id":"frank.haigh.knock.deny.2","w":"haigh","m":"knock glass","a":"deny","if":"cut askedpockets","k":7,"s":"Caught it on the bucket.","t":"I caught it on the bucket. There, by the door.","n":71},
@@ -198,6 +198,10 @@
   {"id":"frank.peart.door.right.blow.1","w":"peart","m":"door street toolate morning","a":"right","o":"word","if":"deed:blow !i:offeredright","k":8,"s":"I'll go and say sorry.","t":"I'll go and say so to them myself. Before nine. You needn't be in it.","n":194},
   {"id":"frank.peart.door.sorry.2","w":"peart","m":"door street toolate morning","a":"sorry","if":"deed:window i:owned !i:sorry","k":9,"s":"I'm sorry for it.","t":"I'm sorry for it. I was sorry when I heard it go.","n":195},
   {"id":"frank.haigh.knock.truth.2","w":"haigh","m":"knock glass","a":"truth","if":"!broke blow !i:ownedblow","k":8,"s":"It was me.","t":"That was me. I lost my temper.","n":196},
-  {"id":"frank.haigh.knock.deny.3","w":"haigh","m":"knock glass","a":"deny","if":"!broke blow","k":7,"s":"I never touched anybody.","t":"I never touched anybody.","n":197}
+  {"id":"frank.haigh.knock.deny.3","w":"haigh","m":"knock glass","a":"deny","if":"!broke blow","k":7,"s":"I never touched anybody.","t":"I never touched anybody.","n":197},
+  {"id":"frank.ada.toolate.leave.1","w":"ada","m":"toolate","a":"leave","s":"Go home and wait for him.","t":"Then I'd best be in.","k":1,"n":198},
+  {"id":"frank.ada.morning.leave.1","w":"ada","m":"morning","a":"leave","s":"Let her go.","t":"You'll want your hat, then.","k":1,"n":199},
+  {"id":"frank.peart.toolate.leave.1","w":"peart","m":"toolate","a":"leave","s":"Leave him be.","t":"Go to bed, Mr Peart.","k":1,"n":200},
+  {"id":"frank.peart.morning.leave.1","w":"peart","m":"morning","a":"leave","s":"Let him go.","t":"Don't be late for them.","k":1,"n":201}
  ]
 }

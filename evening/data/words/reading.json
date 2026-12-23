@@ -17,7 +17,7 @@
   { "id": "haigh", "any": ["constable", "copper", "policeman", "police", "bobby"] },
   { "id": "danny", "any": ["danny", "cammack", "danny cammack"] },
   { "id": "brenda", "any": ["brenda", "laverack", "brenda laverack", "fish shop"] },
-  { "id": "stranger", "any": ["some feller", "a stranger", "somebody else", "someone else", "a man i never saw", "some lads", "lads from off", "somebody off the boat", "sailors", "a sailor"] }
+  { "id": "stranger", "any": ["some feller", "some fellow", "some bloke", "some man", "a bloke", "a stranger", "some stranger", "strangers", "somebody else", "someone else", "a man i never saw", "some lads", "lads from off", "somebody off the boat", "sailors", "a sailor"] }
  ],
  "topics": [
   { "about": "watch", "any": ["watch", "mickeys watch", "the watch", "ticket"] },
@@ -45,7 +45,7 @@
   { "about": "twenty", "any": ["twenty", "note"] },
   { "about": "want", "any": ["what do you want", "what are you after", "what you after"] }
  ],
- "sums": { "pound": 1, "quid": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "fiver": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "tenner": 10, "twelve": 12, "fifteen": 15, "eighteen": 18, "twenty": 20 },
+ "sums": { "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "hundred": 100, "pound": 1, "quid": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "fiver": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "tenner": 10, "twelve": 12, "fifteen": 15, "eighteen": 18, "twenty": 20 },
  "wants": [
   { "kind": "danny", "any": ["danny", "cammack", "cammacks"] },
   { "kind": "rent", "any": ["rent", "eighteen", "landlord", "money", "enough to", "make it pay", "get by", "eat"] },
