@@ -133,6 +133,6 @@
  "wake": { "sleep": "A quarter past eight. Thursday.", "station": "They let him out into daylight. He walks down the hill.", "stationday": "They let him out at five. He walks down the hill." },
  "morning": { "boards": "From Mickey's step he can see a sheet of ply across Rita Welburn's window, and Rita Welburn beside it with a hammer.", "whole": "From Mickey's step he can see Rita Welburn in her window, winding watches." },
  "still": "Nothing has moved.",
- "nothing": { "knock": "He knocks. The house stays dark.", "any": "Nothing comes of it." },
+ "nothing": { "knock": "He knocks. The house stays dark.", "say": "Nobody answers.", "any": "Nothing comes of it." },
  "goto": { "mickeys": "Mickey's", "rank": "The rank, outside Mickey's", "laveracks": "Laverack's, the fish shop", "adas": "Ada Vane's door", "pearts": "Peart's, the newsagent", "ritas": "The pawnshop", "lane": "Chapel Lane, out of the light", "box": "The phone box", "quay": "The quay's edge" }
 }

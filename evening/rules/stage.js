@@ -251,6 +251,7 @@ export function retold(words, D) {
   kept = kept.replace(/[.,;:!? ]+$/, '');
   return kept.slice(0, 1).toUpperCase() + kept.slice(1);
 }
+const capital = (w) => w.slice(0, 1).toUpperCase() + w.slice(1);
 // The marks in curly brackets a line may carry, filled from what the speaker holds.
 export function filled(X, who, text) {
   if (!text.includes('{')) return text;
@@ -272,7 +273,7 @@ export function filled(X, who, text) {
     of: blame ? nameOf(D, blame.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: sumWords(S.frank.pence, D),
     short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: sumWords(Math.max(0, S.frank.pence - X.N.money.rent), D),
-    words: S.want.words || '', message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
+    words: capital(S.want.words || ''), message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
   };
   const done = text.replace(/\{([a-z]+)\}/g, (_, k) => {
     if (!map[k]) S.faults.push({ line: text, claims: 'nothing to put for ' + k, min: S.min });

@@ -200,6 +200,7 @@
   {"id":"ada.hello.2","b":"hello","t":"Good evening.","r":1},
   {"id":"ada.ask.time.1","b":"ask.time","t":"{now}. I don't have to look.","r":1},
   {"id":"ada.idle.open.9","b":"idle.open","t":"Good afternoon, Mr Nowak.","if":"pm","r":1},
-  {"id":"ada.hello.3","b":"hello","t":"Good afternoon.","if":"pm","r":1}
+  {"id":"ada.hello.3","b":"hello","t":"Good afternoon.","if":"pm","r":1},
+  {"id":"ada.ask.want.4","b":"ask.want","if":"talk:evening","r":1,"t":"I want you to sit down and drink a cup of tea, Mr Nowak. That's all it is."}
  ]
 }

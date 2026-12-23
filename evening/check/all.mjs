@@ -12,6 +12,8 @@ const RUN = [
   ['door.mjs', n(25, 60)], // nothing said that is not on the list
   ['never.mjs', n(20, 60)], // EVENING-1, never without an answer
   ['changes.mjs', n(12, 60)], // each answer to a witness changes the night or the day after
+  ['clear.mjs', n(10, 60)], // the Ledger alone tells what he did and who made what of it
+  ['voices.mjs'], // how well a word counter can tell the eleven apart
   ['hunt.mjs', '--check'], // every line happens in play
   ['bots.mjs', n(20, 200)] // the players
 ];

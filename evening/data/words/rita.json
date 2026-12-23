@@ -107,7 +107,6 @@
   {"id":"rita.insult.1","b":"insult","t":"You'll get the price I give people I don't like.","c":"k:insult"},
   {"id":"rita.truth.nothing.1","b":"truth.nothing","t":"I've lost nothing that I know of."},
   {"id":"rita.deny.1","b":"deny","t":"I've not accused you. I've not got round to you."},
-  {"id":"rita.blame.1","b":"blame","t":"{of}? What's it to me?","c":"k:blame"},
   {"id":"rita.help.1","b":"help","t":"What would you want for it?"},
   {"id":"rita.hit.1","b":"hit","d":"against her own grille, her glasses hanging off one ear","t":"That'll cost you. ... I'm not being clever. I'm telling you there's a price.","c":"k:blow"},
   {"id":"rita.bye.1","b":"bye","t":"Good morning.","if":"!dark !pm"},

@@ -15,6 +15,7 @@ import { ritaThinks, dannyHolds } from './scenes_trade.js';
 import { noteDown, learns, lineOf } from './ledger.js';
 import { flow, owe } from './money.js';
 import { suspects } from './suspect.js';
+import { plain } from './hear.js';
 
 export const VERSION = 1;
 
@@ -657,9 +658,17 @@ function arrived(X, place) {
   S.did[t.who === 'rita' ? 'farepaid' : 'lastpaid'] = true;
   moment(X, 'drove ' + t.who);
 }
-// Said to nobody in the street.
+// Said with no talk open: to whoever is there to be spoken to, or whose door it is; else to the street.
 function overheard(X, text) {
+  const near = handsHere(X).filter((h) => h.act === 'talk' || h.act === 'knock'), said = plain(text);
+  const to = near.find((h) => X.D.words.reading.people.some((p) => p.id === h.on && p.any.some((w) => said.includes(' ' + w + ' ')))) || near.find((h) => h.act === 'talk') || near[0];
+  if (to && !X.D.words.reading.leave.some((w) => said.includes(' ' + w.replace('^', '') + ' '))) {
+    hands(X, { hands: to.act, on: to.on });
+    if (X.S.talk && X.S.talk.who === to.on) return void typed(X, text);
+    if (X.S.talk) return;
+  }
   put(X, { do: 'say', who: 'frank', to: null, text, aloud: 'street' });
+  if (!to) put(X, { do: 'nothing', act: 'say', on: null });
 }
 
 // ---------- what his hands can do here ----------

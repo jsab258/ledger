@@ -87,7 +87,6 @@
   {"id":"jason.ask.other.4","b":"ask.other","t":"Ask somebody else.","r":1},
   {"id":"jason.small.3","b":"small","t":"So?","r":1},
   {"id":"jason.small.4","b":"small","t":"Right.","r":1},
-  {"id":"jason.box.open.4","b":"box.open","t":"Don't. I'll ring him. I'm stood right next to it.","if":"i:struck !i:madeup","d":"gets round the other side of the phone box","r":1,"p":4},
   {"id":"jason.hit.2","b":"hit","t":"Get off! Get off me!","if":"i:struck","r":1,"c":"k:blow","p":1},
   {"id":"jason.ask.self.1","b":"ask.self","t":"Jason. What's it to you?","r":1},
   {"id":"jason.ask.want.1","b":"ask.want","t":"What you got?","r":1,"if":"talk:saw"},
