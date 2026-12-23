@@ -140,6 +140,23 @@
   {"id":"haigh.ask.what.1","b":"ask.what","t":"I'll say it slower if you like, sir.","r":1},
   {"id":"haigh.hello.1","b":"hello","t":"Afternoon.","r":1,"if":"thu"},
   {"id":"haigh.hello.2","b":"hello","t":"Evening.","r":1},
-  {"id":"haigh.ask.time.1","b":"ask.time","t":"{now} by mine, sir.","r":1}
+  {"id":"haigh.ask.time.1","b":"ask.time","t":"{now} by mine, sir.","r":1},
+  {"id":"haigh.knock.adds.1","b":"knock.adds","t":"And she says you'd been over there frightening her before that. She says you tried to, at any rate.","if":"from:ada:threat cause:victim","c":"k:threat","p":6},
+  {"id":"haigh.knock.adds.2","b":"knock.adds","t":"Before you do. I'm told you offered money for me not to be rung. I'm told it wasn't taken.","if":"from:ada:bribe|from:peart:bribe !cause:victim","c":"k:bribe","p":5},
+  {"id":"haigh.knock.adds.3","b":"knock.adds","t":"Before you do. I'm told you'll have another name for me. I've had it already, and yours came with it.","if":"from:ada:blame !cause:victim","c":"k:blame","p":4},
+  {"id":"haigh.knock.adds.4","b":"knock.adds","t":"Before you do. I'm told you'll say it wasn't you. I'm told you've said it once tonight.","if":"from:ada:denied|from:peart:denied !cause:victim","c":"k:denied","p":3},
+  {"id":"haigh.knock.adds.5","b":"knock.adds","t":"Before you do. I'm told you've said it was you, on a doorstep, not half an hour since. So I'll only ask you the once.","if":"from:ada:owned|from:ada:ownedblow|from:peart:owned|from:peart:ownedblow !cause:victim","c":"k:owned|k:ownedblow","p":2},
+  {"id":"haigh.afternoon.adds.1","b":"afternoon.adds","t":"It's got what you said to her on her step in it, and all. She's had them put that in capitals.","if":"from:ada:threat signed:ada","c":"k:threat","p":9},
+  {"id":"haigh.afternoon.adds.2","b":"afternoon.adds","t":"There's a line at the bottom about money. She's put how much, and that she'd no use for it.","if":"from:ada:bribe signed:ada","c":"k:bribe","p":8},
+  {"id":"haigh.afternoon.adds.3","b":"afternoon.adds","t":"It says you gave her another name for it. It says she didn't believe you.","if":"from:ada:blame signed:ada","c":"k:blame","p":7},
+  {"id":"haigh.afternoon.adds.4","b":"afternoon.adds","t":"It says you told her you'd put it right before nine, and that she stood at her window and watched you not do it.","if":"from:ada:promise signed:ada","c":"k:promise","p":6},
+  {"id":"haigh.afternoon.adds.5","b":"afternoon.adds","t":"It says you stood on her step and told her she'd seen somebody else. She's had that underlined.","if":"from:ada:denied signed:ada","c":"k:denied","p":5},
+  {"id":"haigh.afternoon.adds.6","b":"afternoon.adds","t":"It says you told her so yourself. She was very particular about that going in.","if":"from:ada:owned|from:ada:ownedblow signed:ada","c":"k:owned|k:ownedblow","p":4},
+  {"id":"haigh.afternoon.adds.7","b":"afternoon.adds","t":"It says you never came over to her about it. She'd her hand on the telephone and she looked.","if":"signed:ada !faced:ada","p":3},
+  {"id":"haigh.afternoon.adds.8","b":"afternoon.adds","t":"It says you offered him money. It says he'd have had to go in the back for the change.","if":"from:peart:bribe !signed:ada","c":"k:bribe","p":6},
+  {"id":"haigh.afternoon.adds.9","b":"afternoon.adds","t":"It says you told him so yourself. He asked me could he put that he was sorry.","if":"from:peart:owned|from:peart:ownedblow !signed:ada","c":"k:owned|k:ownedblow","p":5},
+  {"id":"haigh.afternoon.adds.10","b":"afternoon.adds","t":"He's put in that you carried his board for him on the Wednesday. I told him that wasn't evidence. He wanted it in.","if":"from:peart:help !signed:ada","p":7,"c":"k:help"},
+  {"id":"haigh.afternoon.adds.11","b":"afternoon.adds","t":"It says he'd sooner not have seen it. I'd to tell him that isn't a statement.","if":"signed:peart !signed:ada !faced:peart","p":2},
+  {"id":"haigh.knock.adds.6","b":"knock.adds","if":"from:ada:threat !cause:victim","c":"k:threat","p":6,"t":"Before you do. I'm told somebody stood on a doorstep tonight and talked about what might happen if I was rung. I'll write down whatever you say to that."}
  ]
 }

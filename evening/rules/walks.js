@@ -125,6 +125,12 @@ export function rings(X, who) {
   put(X, { do: 'person', who, what: 'is on the telephone' });
   later(X, minutesIn(X.N.witness.callSeconds, X.N), 'called', who);
 }
+// What Frank said to them about it goes with it: a threat, money, another name, that he owned up, that he promised.
+export function tellsAll(X, who) {
+  const S = X.S;
+  for (const x of heldBy(S, who)) if (SAIDTOTHEM.includes(x.kind) && x.how === 'party' && !heldBy(S, 'haigh').some((h) => h.ev === x.ev && h.from === who)) hold(S, 'haigh', S.events.find((e) => e.id === x.ev), { how: 'told', from: who, fromHold: x.id, by: x.by, rung: x.rung, sure: x.sure, hop: 1, slots: x.slots }, X.N);
+}
+const SAIDTOTHEM = ['threat', 'bribe', 'blame', 'denied', 'owned', 'ownedblow', 'promise', 'help'];
 // The call is made: the station has what she could say, and the constable is on his way.
 export function called(X, who) {
   const S = X.S, N = X.N, r = S.resolve[who];
@@ -137,6 +143,7 @@ export function called(X, who) {
   hold(S, 'haigh', S.events.find((e) => e.id === r.ev), { how: 'told', from: who, fromHold: h.id, by: named ? 'frank' : null, rung: h.rung, sure: h.sure, hop: 1, slots: h.slots }, N);
   // whatever else of his she has seen tonight goes down the same wire
   for (const x of heldBy(S, who)) if (x.ev !== r.ev && ['window', 'blow', 'wire'].includes(x.kind) && ['saw', 'party', 'heard'].includes(x.how)) hold(S, 'haigh', S.events.find((e) => e.id === x.ev), { how: 'told', from: who, fromHold: x.id, by: named ? x.by : null, rung: x.rung, sure: x.sure, hop: 1, slots: x.slots }, N);
+  if (named) tellsAll(X, who);
   const claim = best(S, who, 'blame');
   if (claim && r.name !== 'keeps') hold(S, 'haigh', S.events.find((e) => e.id === claim.ev), { how: 'told', from: who, fromHold: claim.id, by: 'frank', sure: claim.sure, hop: 1, slots: claim.slots }, N);
   put(X, { do: 'person', who, what: 'puts the telephone down' });

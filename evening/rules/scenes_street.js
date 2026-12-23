@@ -325,6 +325,8 @@ export const HAIGH = {
     }
     if (mode === 'afternoon' && S.did.signednamed && struckToday(X)) S.did.fetched = true;
     sayFirst(X, 'haigh', [mode + '.open']);
+    // and what they told him Frank said to them about it
+    if (mode === 'afternoon' ? S.did.signednamed && !S.did.fetched : O.named) say(X, 'haigh', (mode === 'afternoon' ? 'afternoon' : 'knock') + '.adds');
     if (mode === 'afternoon') {
       const paper = S.events.filter((e) => e.kind === 'signed').pop();
       if (paper) {

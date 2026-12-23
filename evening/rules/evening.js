@@ -7,7 +7,7 @@ import { happened, hold, best, heldBy } from './minds.js';
 import { tell, meet } from './travel.js';
 import { put, later, at, wed, whereIs, awake, atWindow, person, inStreet, canSee, say, sayFirst, moment, warm, indoorsOf } from './stage.js';
 import { breaks, takesWatch, watchGoes, watched, look, strikes, noise } from './deeds.js';
-import { setsOff, atTheBox, turnsHome, rings, called, rodeOff, live, inHisSight } from './walks.js';
+import { setsOff, atTheBox, turnsHome, rings, called, tellsAll, rodeOff, live, inHisSight } from './walks.js';
 import { openTalk, menu, chosen, typed } from './talk.js';
 import { hurt, struckToday } from './scenes_street.js';
 import { hisPost } from './scenes_firm.js';
@@ -490,6 +490,7 @@ const WHAT = {
       const h = heldBy(S, who).find((x) => x.ev === r.ev), named = r.name === 'keeps';
       happened(S, 'signed', { by: who, on: null, named });
       hold(S, 'haigh', S.events.find((e) => e.id === r.ev), { how: 'told', from: who, fromHold: h.id, by: named ? 'frank' : null, rung: h.rung, sure: h.sure, hop: 1, slots: h.slots }, X.N);
+      if (named) tellsAll(X, who);
       S.did.signed = true;
       S.did['signed:' + who] = true;
       if (named) S.did.signednamed = true;

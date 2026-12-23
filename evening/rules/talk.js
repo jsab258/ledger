@@ -12,6 +12,7 @@ export function openTalk(X, who, mode, o) {
   const S = X.S;
   S.talk = { who, mode, used: {}, n: 0, idle: 0, how: (o && o.how) || 'met' };
   S.knows[who] = true;
+  if (S.resolve[who]) S.did['faced:' + who] = true;
   put(X, { do: 'talk', who, mode, open: true });
   put(X, { do: 'clock', runs: false });
   const scene = SCENES[who];
