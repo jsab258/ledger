@@ -142,6 +142,14 @@
   {"id":"ron.sore.2","b":"sore","t":"It's all right. Don't do it to nobody else.","r":1,"d":"looks at the road"},
   {"id":"ron.sore.3","b":"sore","t":"Aye.","r":1,"d":"has not taken his eyes off Frank's hands"},
   {"id":"ron.sore.excuse.1","b":"sore.excuse","t":"If you say so, boss.","r":1},
-  {"id":"ron.sore.ask.hurt.2","b":"sore.ask.hurt","if":"i:shoved","t":"I never went over, boss.","r":1}
+  {"id":"ron.sore.ask.hurt.2","b":"sore.ask.hurt","if":"i:shoved","t":"I never went over, boss.","r":1},
+  {"id":"ron.idle.open.t9","b":"idle.open","if":"i:threatened !i:tookback","p":1,"r":1,"c":"k:threat","t":"Boss. ... You said a thing before. I've let it go by."},
+  {"id":"ron.tookback.1","b":"tookback","t":"Right you are, boss."},
+  {"id":"ron.idle.open.b1","b":"idle.open","if":"k:blame=ron","p":5,"c":"k:blame","d":"looks at the broom","t":"You told him it were me, boss. ... I'd have said it were, if you'd asked me."},
+  {"id":"ron.door.open.b1","b":"door.open","if":"k:blame=ron","p":5,"c":"k:blame","d":"has his face to the water","t":"I heard that, boss. What you told him."},
+  {"id":"ron.ask.heard.1","b":"ask.heard","t":"Same as you, boss.","r":1,"if":"k:window","c":"k:window"},
+  {"id":"ron.ask.heard.2","b":"ask.heard","t":"Nowt.","r":1},
+  {"id":"ron.ask.me.1","b":"ask.me","t":"I think what you tell me, boss.","r":1},
+  {"id":"ron.ask.told.1","b":"ask.told","t":"No, boss.","r":1}
  ]
 }

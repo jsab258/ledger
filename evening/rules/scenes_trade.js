@@ -379,6 +379,8 @@ export const BRENDA = {
     }
     sayFirst(X, 'brenda', ['ride.open']);
     const list = STORIES.map((k) => best(S, 'brenda', k)).filter((h) => h && X.D.facts.kinds[h.kind]).map((h) => ({ h, w: X.D.facts.kinds[h.kind].weight * h.sure * (X.N.tell.mood + X.N.tell.moodBy * roll(S.seed, 'brenda' + h.kind, X.N)), his: X.D.facts.kinds[h.kind].againstHim ? (X.D.facts.kinds[h.kind].deed && roll(S.seed, 'brenda deed', X.N) < X.N.tell.deedFirst ? 1 + 1 : 1) : 0 })).sort((a, b) => b.his - a.his || b.w - a.w).map((x) => x.h); // what he did before what he said; then the heaviest, and what mood she is in
+    const named = heldBy(S, 'brenda').find((h) => h.kind === 'blame' && h.slots.of === 'brenda');
+    if (named) list.unshift(named); // her own name before anybody's window
     let told = false;
     for (const h of list) {
       S.brenda = { kind: h.kind, hold: h.id }; // first what it is about: the line takes its source from that

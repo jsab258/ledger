@@ -197,6 +197,17 @@
   {"id":"rita.sore.2","b":"sore","t":"I'll have those where I can see them. No, on nothing. Just down.","r":1,"d":"watches his hands"},
   {"id":"rita.sore.3","b":"sore","t":"I hear you. I'm not buying.","r":1},
   {"id":"rita.sore.excuse.1","b":"sore.excuse","t":"I made you, did I. I've had some things brought in over that counter, but I've not had that.","r":1},
-  {"id":"rita.sore.quiet.2","b":"sore.quiet","if":"i:shoved","t":"I'll tell who I like who had me over, Mr Nowak.","r":1}
+  {"id":"rita.sore.quiet.2","b":"sore.quiet","if":"i:shoved","t":"I'll tell who I like who had me over, Mr Nowak.","r":1},
+  {"id":"rita.idle.open.t9","b":"idle.open","if":"i:threatened !i:tookback","p":1,"r":1,"c":"k:threat","t":"Have you come to do it, or have you only come to say it again?","d":"leaves whatever she was doing where it is"},
+  {"id":"rita.boards.again.t9","b":"boards.again","if":"i:threatened !i:tookback","p":1,"r":1,"c":"k:threat","t":"Have you come to do it, or have you only come to say it again?","d":"leaves whatever she was doing where it is"},
+  {"id":"rita.boards.open.t19","b":"boards.open","if":"i:threatened !i:tookback !broken","p":2,"c":"k:threat","t":"Have you come to do it, or have you only come to say it again?","d":"leaves whatever she was doing where it is"},
+  {"id":"rita.tookback.1","b":"tookback","t":"I'll put a line through it. You can still read it under the line."},
+  {"id":"rita.boards.open.b1","b":"boards.open","if":"k:blame=rita","p":5,"c":"k:blame","d":"holds a sheet of ply up with her shoulder","t":"He tells me you said I'd done it myself. I'd have used something cheaper than that pane, Mr Nowak."},
+  {"id":"rita.ask.heard.1","b":"ask.heard","t":"Your name. {winsrc} gave me it for nothing. I don't trust what I've had for nothing.","r":1,"if":"hadname","c":"k:window k:frank"},
+  {"id":"rita.ask.heard.2","b":"ask.heard","t":"I hear what people owe.","r":1},
+  {"id":"rita.ask.me.1","b":"ask.me","t":"I know what I know. If you want to hear me think, that's extra.","r":1,"if":"k:frank","c":"k:window k:frank"},
+  {"id":"rita.ask.me.2","b":"ask.me","t":"I've two names on a bit of paper and I've not crossed one out.","r":1,"if":"k:frank?|k:either?","c":"k:window"},
+  {"id":"rita.ask.me.3","b":"ask.me","t":"Was what you?","r":1},
+  {"id":"rita.ask.told.1","b":"ask.told","t":"I tell people prices.","r":1}
  ]
 }

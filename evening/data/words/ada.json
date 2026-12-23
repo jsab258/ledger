@@ -248,6 +248,20 @@
   {"id":"ada.sore.small.1","b":"sore.small","t":"I've nothing to say about the weather to you.","r":1,"d":"does not move from behind the door"},
   {"id":"ada.sore.4","b":"sore","d":"does not move from behind the door","t":"I heard you. I'm not deaf, whatever else you've done.","r":1},
   {"id":"ada.sore.excuse.1","b":"sore.excuse","t":"I'd only opened my door, Mr Nowak.","r":1},
-  {"id":"ada.morning.bye.2","b":"morning.bye","if":"deed:self","t":"I've to find my hat."}
+  {"id":"ada.morning.bye.2","b":"morning.bye","if":"deed:self","t":"I've to find my hat."},
+  {"id":"ada.idle.open.t9","b":"idle.open","if":"i:threatened !i:tookback","p":1,"r":1,"c":"k:threat","t":"I've thought about what you said to me. I thought about it till I'd finished my tea. Was there any more of it?","d":"on the chain"},
+  {"id":"ada.tookback.1","b":"tookback","t":"I've had it said to me by bigger men. I've not often had it taken back. Very well."},
+  {"id":"ada.morning.open.b1","b":"morning.open","if":"k:blame=ada","p":5,"c":"k:blame","d":"her spectacles on, for once","t":"I'm told it was me put that window in. I'm seventy-eight. I'd like to have seen it."},
+  {"id":"ada.after.open.b1","b":"after.open","if":"k:blame=ada","p":5,"c":"k:blame","d":"her spectacles on, for once","t":"I'm told it was me put that window in. I'm seventy-eight. I'd like to have seen it."},
+  {"id":"ada.idle.open.b1","b":"idle.open","if":"k:blame=ada","p":5,"c":"k:blame","d":"her spectacles on, for once","t":"I'm told it was me put that window in. I'm seventy-eight. I'd like to have seen it."},
+  {"id":"ada.ask.heard.1","b":"ask.heard","t":"I've no need to hear it. I was at that glass.","r":1,"if":"k:window:saw","c":"k:window"},
+  {"id":"ada.ask.heard.2","b":"ask.heard","t":"That there was a window broken and I'd missed it. I didn't thank them.","r":1,"if":"k:window:told !k:window:saw","c":"k:window","p":-1},
+  {"id":"ada.ask.heard.3","b":"ask.heard","t":"I don't hear, Mr Nowak. I look.","r":1},
+  {"id":"ada.ask.me.1","b":"ask.me","t":"I don't have to think it. I saw you.","r":1,"if":"k:window:saw k:frank","c":"k:window k:frank"},
+  {"id":"ada.ask.me.2","b":"ask.me","t":"I'd want to have seen it before I said so.","r":1},
+  {"id":"ada.ask.told.1","b":"ask.told","t":"I've told the station. I don't tell it for company.","r":1,"if":"stage:told|stage:signed"},
+  {"id":"ada.ask.told.2","b":"ask.told","t":"Not yet. You're stood between me and the telephone.","r":1,"if":"stage:means|stage:home|stage:waiting|stage:waits|stage:going"},
+  {"id":"ada.ask.told.3","b":"ask.told","t":"Told them what?","r":1},
+  {"id":"ada.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"So I'd been told. I'd sooner have had it from you, and now I have."}
  ]
 }

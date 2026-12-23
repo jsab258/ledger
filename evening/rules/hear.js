@@ -77,7 +77,9 @@ export function read(text, S, D) {
     if (!w) continue;
     const own = w + (r.modes ? W.ownTalk : 0) + (r.with ? W.ownPerson : 0);
     if (r.act === 'blame') {
-      if (name && name.id !== 'frank' && name.id !== t.who) weigh(own + W.name, () => out('blame', { about: name.id }));
+      // said to his own face: 'it was Darren', and not 'it was me, Darren'
+      if (name && name.id === t.who && name.any.some((n) => hit(s, R.saidOf.map((p) => p.replace('#', n))))) weigh(own + W.name, () => out('blame', { about: t.who }));
+      else if (name && name.id !== 'frank' && name.id !== t.who) weigh(own + W.name, () => out('blame', { about: name.id }));
     } else if (r.act === 'pay') weigh(own, () => out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice) }));
     // hard words about somebody who is not here are talk of that somebody
     else if (r.act === 'insult' && name && name.id !== t.who && name.id !== 'frank') weigh(own, () => out('ask', { about: name.id }));

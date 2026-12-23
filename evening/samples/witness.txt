@@ -190,7 +190,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   [Thu 16.18]
   Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and nothing at all, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
   [Thu 17.15]
-  Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
+  Dunn:     Danny Cammack did his sum about that window out loud, with his feet on my bench, and it came out at you. I've not checked his working.
 
   And this does not happen now:
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
@@ -249,7 +249,7 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   [Thu 16.18]
   Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and nothing at all, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
   [Thu 17.15]
-  Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
+  Dunn:     Danny Cammack did his sum about that window out loud, with his feet on my bench, and it came out at you. I've not checked his working.
 
   And this does not happen now:
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
@@ -703,8 +703,7 @@ IN THE MORNING HE HITS HER.
   [Thu 17.15]
   Dunn:     He had you out of here at half past two, with it signed. I've nothing in the book for you after Welburn.
   Dunn:     And you put your hands on Ada Vane. I've been told it, and I've not found the place to put it.
-  Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
-  Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
+  Dunn:     Danny Cammack did his sum about that window out loud, with his feet on my bench, and it came out at you. I've not checked his working.
 
   And this does not happen now:
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
@@ -959,7 +958,7 @@ HE SAYS IT WAS NOT HIM.
   [Thu 16.18]
   Laverack: Somebody's been in Rita's, and not by the door. Mr Peart says a man, in the small hours, with his elbow, and Mickey's watch gone. I've had a good look at every man that's been in for fish since, and three of them looked back.
   [Thu 17.15]
-  Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
+  Dunn:     Danny Cammack did his sum about that window out loud, with his feet on my bench, and it came out at you. I've not checked his working.
 
   And this does not happen now:
   [Wed 21.10] Haigh:    (on the step, filling it, his helmet under his arm) Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.
@@ -1011,8 +1010,8 @@ HE SAYS IT WAS DARREN.
   [Thu 16.18]
   Laverack: They're saying it was Darren Milner had Rita's window in. Mr Peart says so. And I said, who says? And it's you says! You're the one who saw it! Well, you kept that quiet.
   [Thu 17.15]
+  Dunn:     Danny Cammack did his sum about that window out loud, with his feet on my bench, and it came out at you. I've not checked his working.
   Dunn:     There's Darren Milner's name going about, and it's got yours tied to it. You put it there.
-  Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
 
   And this does not happen now:
   [Wed 21.10] Haigh:    (on the step, filling it, his helmet under his arm) Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.
@@ -1081,7 +1080,7 @@ HE THREATENS HIM.
   [Thu 16.18]
   Laverack: Mr Peart's gone very quiet. I said, Herbert, what's the headline? He said there isn't one. I've known that man twenty years and there's always been a headline.
   [Thu 17.15]
-  Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
+  Dunn:     Danny Cammack did his sum about that window out loud, with his feet on my bench, and it came out at you. I've not checked his working.
 
   And this does not happen now:
   [Wed 21.10] Haigh:    (on the step, filling it, his helmet under his arm) Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.
@@ -1244,7 +1243,7 @@ IN THE MORNING HE SAYS IT WAS NOT HIM.
   Frank:    Get some sleep, constable.
   Haigh:    Good afternoon. I'm going to lie down.
   [Thu 17.15]
-  Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
+  Dunn:     Danny Cammack did his sum about that window out loud, with his feet on my bench, and it came out at you. I've not checked his working.
 
   And this does not happen now:
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.

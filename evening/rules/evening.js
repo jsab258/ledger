@@ -325,6 +325,14 @@ const WHAT = {
     tellOwn(X, 'haigh', 'danny', h, 'the lock-ups');
     if (S.things.brokeAt >= X.N.day.darrenAtDanny) hold(S, 'haigh', happened(S, 'darrenin', { by: 'darren', on: null }), { how: 'told', from: 'darren', by: 'darren' }, X.N);
   },
+  // anybody else he was sent to: that night if they are up, or on his way home in the morning
+  haighAsksOf(X, of) {
+    const S = X.S, h = best(S, 'haigh', 'blame', (x) => x.slots.of === of && x.how === 'party');
+    if (!h || S.did.arrested) return;
+    if (S.min < X.N.day.haighAsksMorning && !(of === 'ron' ? whereIs(X, 'ron') === 'rank' : of === 'ada' || of === 'peart' ? awake(X, of) : false)) return void at(X, X.N.day.haighAsksMorning, 'haighAsksOf', of);
+    S.did['haighasked:' + of] = true;
+    tellOwn(X, 'haigh', of, h, 'their own door');
+  },
   dannyAsks(X) {
     const h = best(X.S, 'danny', 'blame', (x) => x.slots.of === 'darren' && x.how === 'party');
     if (h) tellOwn(X, 'danny', 'darren', h, 'the lock-ups');
@@ -668,6 +676,10 @@ function crash(X, c) {
   const S = X.S, N = X.N;
   if (c.mph < N.drive.damageFromMph) return void put(X, { do: 'sound', what: 'a scrape', at: c.at || 'away' });
   const bad = c.mph >= N.drive.badFromMph, ev = happened(S, 'crash', { hit: c.hit, mph: c.mph, at: c.at || 'away', on: null });
+  if (c.at && inStreet(X, c.at)) {
+    for (const w of look(X, c.at)) hold(S, w.who, ev, { how: 'saw', by: 'frank', rung: w.rung, sure: N.sure.known, slots: { hit: c.hit } }, N);
+    noise(X, 'crash', c.at, ev);
+  } else put(X, { do: 'sound', what: 'crash', at: 'away' });
   if (S.things.car < (bad ? N.clock.half : 1)) S.things.car = bad ? N.clock.half : 1;
   put(X, { do: 'thing', thing: 'car', is: bad ? 'stove in' : 'dented', hit: c.hit });
   noteDown(S, 'day', bad ? 'crash:bad' : 'crash', { line: bad ? 'crash.bad' : 'crash', fill: { hit: c.hit } });
@@ -676,10 +688,6 @@ function crash(X, c) {
   if (S.trip) {
     hold(S, S.trip.who, ev, { how: 'party', by: 'frank', slots: { hit: c.hit } }, N);
     say(X, S.trip.who, 'ride.crash');
-  }
-  if (c.at && inStreet(X, c.at)) {
-    for (const w of look(X, c.at)) hold(S, w.who, ev, { how: 'saw', by: 'frank', rung: w.rung, sure: N.sure.known, slots: { hit: c.hit } }, N);
-    noise(X, 'crash', c.at, ev);
   }
   moment(X, 'hit a ' + c.hit);
 }

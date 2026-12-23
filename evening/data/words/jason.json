@@ -127,6 +127,12 @@
   {"id":"jason.saw.truth.4","b":"saw.truth","if":"deed:self i:shoved","t":"I know you did. It's my bike.","p":1},
   {"id":"jason.saw.sorry.3","b":"saw.sorry","if":"deed:self i:shoved","t":"You said. It's still bent, though.","p":1},
   {"id":"jason.saw.blame.3","b":"saw.blame","if":"deed:self i:shoved","t":"{of} never touched me. You shoved me.","p":1,"c":"k:blame"},
-  {"id":"jason.saw.right.4","b":"saw.right","if":"deed:self i:shoved","t":"Right how? It's bent.","p":1}
+  {"id":"jason.saw.right.4","b":"saw.right","if":"deed:self i:shoved","t":"Right how? It's bent.","p":1},
+  {"id":"jason.tookback.1","b":"tookback","t":"You can't unsay it. ... All right. You can."},
+  {"id":"jason.box.open.t9","b":"box.open","if":"i:threatened !i:tookback","p":1,"r":1,"c":"k:threat","t":"I've not told him what you said to me yet. I'm saving it."},
+  {"id":"jason.ask.heard.1","b":"ask.heard","t":"I'm not telling you what I've heard. I tell Danny.","r":1},
+  {"id":"jason.ask.me.1","b":"ask.me","t":"I saw you. I was stood here.","r":1,"if":"k:window:saw k:frank","c":"k:window k:frank"},
+  {"id":"jason.ask.me.2","b":"ask.me","t":"Was what you?","r":1},
+  {"id":"jason.ask.told.1","b":"ask.told","t":"I only tell Danny.","r":1}
  ]
 }

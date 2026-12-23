@@ -22,7 +22,10 @@
   "in late": ["Nobody comes in.", "The strip light hums.", "A lorry goes by for the first boat."],
   "out day": ["Nobody wants a car.", "People go by with bread. Two of them look at him.", "A gull walks the length of the wall and back.", "The bus goes by, half full.", "It tries to rain."],
   "out night": ["Nobody comes.", "A van goes by with one lamp.", "A man goes by with a dog, and says goodnight to somebody else.", "The wind gets into the chains on the quay.", "Nobody comes. It gets colder."],
-  "out late": ["Nothing moves but the water.", "A cat crosses the road and stops in the middle of it.", "Nobody comes."]
+  "out late": ["Nothing moves but the water.", "A cat crosses the road and stops in the middle of it.", "Nobody comes."],
+  "away day": ["A woman with two bags looks in at him, and goes on.", "It rains on the roof for a bit, and stops.", "Somebody wants to know is he waiting for anybody."],
+  "away night": ["The car ticks as it cools.", "Somebody lifts a curtain, looks at the car, and lets it drop.", "A bedroom light goes off across the road."],
+  "away late": ["The windscreen has misted over.", "A milk float goes by at walking pace.", "Nobody comes. His feet are cold."]
  },
  "here": { "sheila": "Sheila is at her desk.", "sheila@pearts": "Sheila is at the counter, counting her pension.", "pauline": "Pauline is on the radio.", "ron": "Ron is by the door.", "jason": "A thin lad with a bike is leaning on the box, writing on his hand.", "darren": "Darren Milner is here with his collar up.", "brenda": "Brenda is on her step.", "rita": "Rita Welburn is here.", "danny": "Danny Cammack is on the counter." },
  "person": {

@@ -121,9 +121,9 @@ export function ledgerText(S, D) {
 // Time has gone by and nothing came of it: the hour, and what an hour like that looks like from where he is.
 export function quiet(was, S, D, G, mem) {
   const lines = [{ kind: 'head', text: clockText(S.min, D), who: null, how: null }], half = D.numbers.clock.half;
-  if (S.min - was < half / 2 || S.frank.asleep || (D.street.places[S.frank.at] || {}).away) return lines;
+  if (S.min - was < half / 2 || S.frank.asleep) return lines;
   const light = daylight(S.min, D.numbers) === 'day' ? 'day' : S.min >= D.numbers.day.adaBed && S.min < D.numbers.clock.dayAgain ? 'late' : 'night';
-  const L = G.quiet[(S.frank.at === 'mickeys' ? 'in ' : 'out ') + light];
+  const L = G.quiet[(S.frank.at === 'mickeys' ? 'in ' : (D.street.places[S.frank.at] || {}).away ? 'away ' : 'out ') + light];
   lines.push({ kind: 'see', text: L[(mem.quiet = (mem.quiet || 0) + 1) % L.length], who: null, how: null });
   return lines;
 }

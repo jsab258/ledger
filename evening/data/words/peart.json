@@ -216,6 +216,20 @@
   {"id":"peart.sore.2","b":"sore","t":"I keep going over what I said to you. I must have said something.","r":1},
   {"id":"peart.sore.3","b":"sore","t":"Could you stand back a bit? It's only that I can't see how near you are.","r":1,"d":"moves along the counter"},
   {"id":"peart.sore.excuse.1","b":"sore.excuse","t":"Did I? I did wonder. I've been going back over it.","r":1},
-  {"id":"peart.morning.bye.2","b":"morning.bye","if":"deed:self","t":"Yes. I've to lock up. They said nine."}
+  {"id":"peart.morning.bye.2","b":"morning.bye","if":"deed:self","t":"Yes. I've to lock up. They said nine."},
+  {"id":"peart.tookback.1","b":"tookback","t":"Oh, good. Oh, thank you. I'd put the chair against the door."},
+  {"id":"peart.morning.open.b1","b":"morning.open","if":"k:blame=peart","p":5,"c":"k:blame","d":"lining up pencils that are for sale","t":"He came in for his Pilot, and he said, well, he said you'd told him it was me. I was at my window, Mr Nowak. I'd my slippers on."},
+  {"id":"peart.after.open.b1","b":"after.open","if":"k:blame=peart","p":5,"c":"k:blame","d":"lining up pencils that are for sale","t":"He came in for his Pilot, and he said, well, he said you'd told him it was me. I was at my window, Mr Nowak. I'd my slippers on."},
+  {"id":"peart.idle.open.b1","b":"idle.open","if":"k:blame=peart","p":5,"c":"k:blame","d":"lining up pencils that are for sale","t":"He came in for his Pilot, and he said, well, he said you'd told him it was me. I was at my window, Mr Nowak. I'd my slippers on."},
+  {"id":"peart.ask.heard.1","b":"ask.heard","t":"I don't hear it, I, well. I saw it, and then I say so. I think it's me they hear it from.","r":1,"if":"k:window:saw","c":"k:window"},
+  {"id":"peart.ask.heard.2","b":"ask.heard","t":"That it was you. {winsrc} said. I said, I'd have to see that in print.","r":1,"if":"hadname !k:window:saw","c":"k:window k:frank"},
+  {"id":"peart.ask.heard.3","b":"ask.heard","t":"Only what's in the Pilot. It's the council again.","r":1},
+  {"id":"peart.ask.me.1","b":"ask.me","t":"I, yes. I was looking, you see. I've tried to think I wasn't.","r":1,"if":"k:window:saw k:frank","c":"k:window k:frank"},
+  {"id":"peart.ask.me.2","b":"ask.me","t":"I try not to think, about people who come in for matches.","r":1,"if":"k:frank !k:window:saw","c":"k:window k:frank","p":-1},
+  {"id":"peart.ask.me.3","b":"ask.me","t":"You? Oh, no. Was what you?","r":1},
+  {"id":"peart.ask.told.1","b":"ask.told","t":"I rang, and I said what I saw. And then it may have come up once or twice, with the change.","r":1,"if":"stage:told|stage:signed"},
+  {"id":"peart.ask.told.2","b":"ask.told","t":"No. Not yet. I've only got the one arm in my coat.","r":1,"if":"stage:means|stage:home|stage:waiting|stage:waits|stage:going"},
+  {"id":"peart.ask.told.3","b":"ask.told","t":"No. Well, no. What?","r":1},
+  {"id":"peart.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I did know. {winsrc} said. It's better coming from you. It isn't much better."}
  ]
 }

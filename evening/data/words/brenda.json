@@ -176,6 +176,17 @@
   {"id":"brenda.sore.1","b":"sore","t":"I don't know what to say to you, love. That's never happened to me before.","r":1},
   {"id":"brenda.sore.2","b":"sore","t":"There's a queue. There isn't, but there will be, and I want you gone before it.","r":1,"d":"wipes the same bit of counter twice"},
   {"id":"brenda.sore.3","b":"sore","t":"My Dennis wanted to come round and see you. I said no. I said, you'll only slip on something.","r":1},
-  {"id":"brenda.sore.excuse.1","b":"sore.excuse","t":"Me? What did I do, offer you a haddock?","r":1}
+  {"id":"brenda.sore.excuse.1","b":"sore.excuse","t":"Me? What did I do, offer you a haddock?","r":1},
+  {"id":"brenda.idle.open.t9","b":"idle.open","if":"i:threatened !i:tookback","p":1,"r":1,"c":"k:threat","t":"You said a thing to me before and I'd no answer for it. Me. I've been stood here trying to think of one."},
+  {"id":"brenda.tookback.1","b":"tookback","t":"There, now. I like that one better than the other."},
+  {"id":"brenda.idle.open.b1","b":"idle.open","if":"k:blame=brenda","p":5,"c":"k:blame","t":"He came and asked me was it me! That constable! With my arms full of ice! I said, love, I can't get through my own door frontways."},
+  {"id":"brenda.ride.story.blame.b1","b":"ride.story.blame","if":"k:blame=brenda","p":4,"c":"k:blame","t":"And you told him it was me! I've had that constable stood on my wet step asking where I was. I said, I was in my bath, do you want to see the bath?"},
+  {"id":"brenda.ask.heard.1","b":"ask.heard","t":"That it was you! {winsrc} told me. I said never. And I said it to the next one, and by the one after that I'd started to wonder.","r":1,"if":"hadname","c":"k:window k:frank"},
+  {"id":"brenda.ask.heard.2","b":"ask.heard","t":"Rita's window! Everybody that comes in has got it different. I've had a stone and I've had a van.","r":1,"if":"k:window !k:frank","c":"k:window","p":-1},
+  {"id":"brenda.ask.heard.3","b":"ask.heard","t":"What you said on that rank! '{want}.' I've had it three times and I've got it off by heart.","r":1,"if":"k:want:told|k:want:heard","c":"k:want","p":-1},
+  {"id":"brenda.ask.me.1","b":"ask.me","t":"I do, love. I'm sorry. I'd a lovely time this morning thinking it wasn't.","r":1,"if":"k:frank","c":"k:window k:frank"},
+  {"id":"brenda.ask.me.2","b":"ask.me","t":"Do I think what was you? What have I missed?","r":1},
+  {"id":"brenda.ask.told.1","b":"ask.told","t":"Only who's been in.","r":1},
+  {"id":"brenda.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know, love. ... I know you did. Only I was enjoying not being sure."}
  ]
 }

@@ -145,6 +145,15 @@
   {"id":"darren.sore.3","b":"sore","t":"I never said anything to anybody. Well, I did, but only what happened.","r":1},
   {"id":"darren.sore.excuse.1","b":"sore.excuse","t":"Did I? What did I do? Tell us what it was and I'll not do it.","r":1},
   {"id":"darren.sore.ask.hurt.2","b":"sore.ask.hurt","if":"i:shoved","t":"My elbow does. It's always the elbow, it's got nothing on it, has it?","r":1},
-  {"id":"darren.sore.truth.2","b":"sore.truth","if":"i:shoved","t":"I know you did, mate, I was there, I was the one went over.","r":1}
+  {"id":"darren.sore.truth.2","b":"sore.truth","if":"i:shoved","t":"I know you did, mate, I was there, I was the one went over.","r":1},
+  {"id":"darren.back.again.t9","b":"back.again","if":"i:threatened !i:tookback","p":1,"r":1,"c":"k:threat","t":"Are we still on that, what you said, or is this a different thing?","d":"one foot off the kerb"},
+  {"id":"darren.tookback.1","b":"tookback","t":"What, so you're not going to? Right. Good. No, that's good, is that, I've been stood with my back to things."},
+  {"id":"darren.back.open.t9","b":"back.open","if":"i:threatened !i:tookback","p":1,"c":"k:threat","d":"one foot off the kerb","t":"Are we still on that, what you said, or is this a different thing?"},
+  {"id":"darren.ask.heard.1","b":"ask.heard","t":"That it was you. I never said it, {winsrc} said it, I only went oh.","r":1,"if":"hadname","c":"k:window k:frank"},
+  {"id":"darren.ask.heard.2","b":"ask.heard","t":"Rita's window. Somebody's had it in. I don't know who, nobody's told me who, they never tell me the good bit.","r":1,"if":"k:window !k:frank","c":"k:window","p":-1},
+  {"id":"darren.ask.me.1","b":"ask.me","t":"Me? I don't think anything. ... It was, though, wasn't it?","r":1,"if":"k:frank","c":"k:window k:frank"},
+  {"id":"darren.ask.me.2","b":"ask.me","t":"Was what? What've you done? ... No, don't tell me. What?","r":1},
+  {"id":"darren.ask.told.1","b":"ask.told","t":"I might have said it near somebody. I never said it to them.","r":1},
+  {"id":"darren.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know. {winsrc} said. ... You want to stop saying it, though. You don't have to say it to everybody."}
  ]
 }

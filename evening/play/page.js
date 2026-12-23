@@ -96,7 +96,7 @@ function offerButtons() {
     for (const c of does) add(c.says, '', { choose: c.id }, 'hands');
     return;
   }
-  if (bedtime(S, DATA)) add('Go in, and up to bed', '', { bed: true });
+  if (bedtime(S, DATA)) add((DATA.street.places[S.frank.at] || {}).away ? 'Drive home, and up to bed' : 'Go in, and up to bed', '', { bed: true });
   if ((DATA.street.places[S.frank.at] || {}).away) add('Drive back to the rank', '', { go: 'rank' });
   add('Wait and see what comes', 'Up to an hour, or until something happens near him', { wait: true });
   if (last.hands.length) group('Here');

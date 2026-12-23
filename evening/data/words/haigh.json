@@ -194,6 +194,12 @@
   {"id":"haigh.leaves.deny.7","b":"leaves.deny","if":"cause:named askedpockets said:bucket","d":"writes, and turns the page to go on","t":"'The... bucket.' That's your hand. It was your pockets I asked for. 'Did... not... turn them out.' I'll leave the two of them side by side. Goodnight, Mr Nowak.","p":1},
   {"id":"haigh.notes.nothing.3","b":"notes.nothing","if":"cause:named askedpockets","t":"'Asked... for his pockets.' And then there's a gap. I'll leave it as a gap. Goodnight, Mr Nowak.","p":1},
   {"id":"haigh.ask.arrest.1","b":"ask.arrest","t":"Not at this minute, sir. You'd know. I've to say it all out loud and I'm slow at it."},
-  {"id":"haigh.ask.struck.1","b":"ask.struck","t":"I'd not be asking after {asked}, sir, in your place. It all goes in the one book.","r":1}
+  {"id":"haigh.ask.struck.1","b":"ask.struck","t":"I'd not be asking after {asked}, sir, in your place. It all goes in the one book.","r":1},
+  {"id":"haigh.afternoon.adds.21","b":"afternoon.adds","if":"haighasked:ron|haighasked:pauline|haighasked:brenda|haighasked:peart|haighasked:ada|haighasked:rita|haighasked:danny","p":7,"c":"k:blame","t":"I had my word with {of}, like you said I should. It was a short one. ... I felt a bit of a fool, sir."},
+  {"id":"haigh.ask.heard.1","b":"ask.heard","t":"I've heard a name, sir. You'll have been signing it all your life.","r":1,"if":"k:frank","c":"k:window k:frank"},
+  {"id":"haigh.ask.heard.2","b":"ask.heard","t":"I hear doors, sir.","r":1},
+  {"id":"haigh.ask.me.1","b":"ask.me","t":"I'm not asked to think it, sir. I've got it written down that somebody does.","r":1,"if":"k:frank","c":"k:window k:frank"},
+  {"id":"haigh.ask.me.2","b":"ask.me","t":"Do I think what was you, sir?","r":1},
+  {"id":"haigh.ask.told.1","b":"ask.told","t":"I don't tell, sir. I write it down, and somebody else reads it out.","r":1}
  ]
 }

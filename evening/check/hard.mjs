@@ -48,11 +48,14 @@ const SORE = { ada: ['adas', 1130, 2200], peart: ['pearts', 1130, 2200], rita: [
 const SAID = { 'sore.ask.hurt': ['Does it hurt?'], 'sore.ask': ['What is Danny like?'], 'sore.help': ['Do you want a hand with that?'], 'sore.pay': ['Here is a pound for your trouble'], 'sore.quiet': ['Tell nobody'], 'sore.truth': ['It was me'], 'sore.excuse': ['You made me do it'], 'sore.small': ['Nice day'], sore: ['Hello', 'Hello', 'Hello', 'Hello'], bye: [] };
 const upTo = (e, who, at) => { if (e.S.frank.at !== at) e.do({ go: at }); if (e.S.talk && e.S.talk.who !== who) e.talk(); if (!e.S.talk) e.hand('knock', who); if (!e.S.talk) e.hand('talk', who); return e; };
 const passes = (e, min) => { if (min >= N.clock.wake && e.S.min < N.clock.wake) e.home().day().talk(); if (e.S.frank.at !== 'quay') e.do({ go: 'quay' }); if (e.S.min < min) e.until(min); return e.talk(); };
+const THREAT = 'If you say a word I will burn this place down';
 const soreAt = (who, how, ...words) => (e) => {
-  const [at, done, met] = SORE[who];
+  const [at, done, met] = how === 'threat' && who === 'sheila' ? ['mickeys', 1996, 2030] : how === 'threat' && who === 'ron' ? ['rank', 1990, 2200] : SORE[who];
   if (done > 1100) e.rank('nothing'); else e.talk();
-  upTo(passes(e, done), who, at).pick(how);
-  if (who === 'jason') for (let i = 0; i < 8 && !e.can('talk', 'jason'); i++) e.do({ wait: 2 });
+  upTo(passes(e, done), who, at);
+  if (how === 'threat') say(THREAT)(e).talk(); else e.pick(how);
+  if (who === 'jason' && how === 'threat') e.do({ go: 'quay' });
+  else if (who === 'jason') for (let i = 0; i < 8 && !e.can('talk', 'jason'); i++) e.do({ wait: 2 });
   else passes(e, met);
   say(...words)(upTo(e, who, at));
   return e.talk();
@@ -60,8 +63,24 @@ const soreAt = (who, how, ...words) => (e) => {
 const SORES = Object.fromEntries(Object.keys(SORE).flatMap((w) => Object.keys(SAID).flatMap((b) => [1, 2, 3, 4].map((n) => [b === 'bye' ? `${w}.bye.sore` : `${w}.${b}.${n}`, soreAt(w, n === 2 && b !== 'sore' && b !== 'bye' ? 'shove' : 'hit', ...SAID[b])]))));
 // The one he struck is the one who saw: what he says to her that night, at her door, and before nine the next morning.
 const hers = (who, act, morning) => (e) => { const at = PLACE[who]; e.rank('nothing'); upTo(e, who, at).pick('hit'); if (morning) e.do({ go: 'quay' }).home().day().talk(); else e.until(e.S.min + 6); upTo(e, who, at); if (act === 'I am sorry') e.pick('sorry'); if (act === 'leave') return e.talk(); return typeof act === 'string' && act.includes(' ') ? say(act)(e) : e.pick(act); };
+// What each has heard, whom he has told and what he thinks: before anything has happened, and the day after.
+const HEARD = ['What have you heard?', 'Do you think it was me?', 'Did you tell anyone?'];
+const heardOf = (who, at, met, ...words) => (e) => { e.rank('nothing').burgle('stone', 1200).home().day().talk(); if (met > e.S.min) e.home().until(met).talk(); return say(...words)(upTo(e, who, at)); };
+const PEOPLE = [['sheila', 'mickeys', 2000], ['pauline', 'mickeys', 2160], ['ada', 'adas', 2160], ['peart', 'pearts', 2160], ['rita', 'ritas', 2160], ['darren', 'rank', 2225], ['ron', 'rank', 2000], ['brenda', 'laveracks', 2160]];
 const COLD = (e) => round(e, 'Are you cold?', 'Can I help you with that?', 'Do you want a hand?', 'Thank you');
 export const HARD = {
+  ...Object.fromEntries(['sheila', 'pauline', 'ada', 'peart', 'rita', 'darren', 'ron', 'jason', 'danny', 'brenda', 'haigh'].flatMap((w) => ['heard', 'me', 'told'].flatMap((b, i) => [1, 2, 3, 4].map((n) => [`${w}.ask.${b}.${n}`, (e) => round(e, HEARD[i])])))),
+  ...Object.fromEntries(PEOPLE.flatMap(([w, at, met]) => [[`${w}.ask.heard.2`, (e) => { e.rank('nothing').burgle('coat', 1262, true).home().day().talk(); if (met > e.S.min) e.home().until(met).talk(); return say(HEARD[0])(upTo(e, w, at)); }], [`${w}.ask.heard.3`, (e) => { e.rank('hook').home().day().talk(); if (met > e.S.min) e.home().until(met).talk(); return say(HEARD[0])(upTo(e, w, at)); }], [`${w}.ask.me.2`, (e) => { e.rank('nothing').home().day().talk(); if (met > e.S.min) e.home().until(met).talk(); return say(HEARD[1])(upTo(e, w, at)); }]])),
+  'peart.ask.me.2': (e) => say(HEARD[1])(upTo(e.rank('nothing').burgle('coat', 1262, true).home().day().talk().home().until(2160).talk(), 'peart', 'pearts')),
+  'rita.ask.me.2': (e) => say(HEARD[1])(upTo(e.rank('nothing').burgle('coat', 1262, true).home().day().talk(), 'rita', 'ritas')),
+  'brenda.ask.heard.3': (e) => say(HEARD[0])(upTo(e.rank('hook').home().day().talk().home().until(2330).talk(), 'brenda', 'laveracks')),
+  'rita.ask.heard.2': (e) => say(HEARD[0])(upTo(e.rank('nothing').home().day().talk(), 'rita', 'ritas')),
+  'ada.ask.told.2': (e) => say(HEARD[2])(seen(e, 'ada')), 'peart.ask.told.2': (e) => say(HEARD[2])(seen(e, 'peart')),
+  'jason.ask.me.1': (e) => say(HEARD[1])(lad(e)),
+  'haigh.ask.heard.1': (e) => say(HEARD[0])(e.rank('nothing').burgle('stone', 1200).home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh')),
+  'haigh.ask.me.1': (e) => say(HEARD[1])(e.rank('nothing').burgle('stone', 1200).home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh')),
+  'danny.ask.heard.1': (e) => say(HEARD[0])(danny(e.rank('nothing').burgle('stone', 1200))), 'danny.ask.me.1': (e) => say(HEARD[1])(danny(e.rank('nothing').burgle('stone', 1200))), 'danny.ask.me.2': (e) => say(HEARD[1])(danny(e.rank('nothing').burgle('coat', 1290, true))),
+  ...Object.fromEntries(PEOPLE.flatMap(([w, at, met]) => [['heard', 1], ['me', 1], ['told', 1]].map(([b, n]) => [`${w}.ask.${b}.${n}`, heardOf(w, at, met, HEARD[['heard', 'me', 'told'].indexOf(b)])]).concat([[`${w}.truth.k1`, w === 'peart' ? (e) => say('It was me')(upTo(e.rank('nothing').burgle('coat', 1262, true).home().day().talk().home().until(2160).talk(), 'peart', 'pearts')) : heardOf(w, at, met, 'It was me')]]))),
   ...SORES,
   ...Object.fromEntries(['ada', 'peart'].flatMap((w) => [['quiet', 'quiet'], ['truth', 'It was me'], ['sorry', 'I am sorry'], ['pay', 'pay'], ['threaten', 'threaten'], ['deny', 'deny'], ['blame', 'It was Darren Milner'], ['right', 'I will put it right'], ['excuse', 'You made me do it']].map(([b, act]) => [`${w}.door.${b}${b === 'excuse' ? '' : { deny: '.caught', blame: '.caught', threaten: w === 'peart' ? '.stops' : '.goes' }[b] || '.goes'}.9`, hers(w, act)]))),
   'ada.morning.quiet.goes.9': hers('ada', 'quiet', true),
@@ -74,6 +93,23 @@ export const HARD = {
   'haigh.ask.arrest.1': (e) => say('Am I under arrest?')(seen(e, 'ada').talk().home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh')),
   'haigh.leaves.deny.6': (e) => { e.rank('nothing').burgle('coat', 1262, true); e.home().until(1700, (x) => x.S.talk && x.S.talk.who === 'haigh'); return say('I have been in here with the fire on since I came back from that fare to Fairview')(e); },
   'sheila.count.short.9': (e) => { sells(e); e.day().talk(); e.do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); e.pick('truth').pick('glass').talk(); danny(e.home()).talk(); toBrenda(e).talk(); e.home().until(2475, (x) => x.S.talk && x.S.talk.mode === 'count'); for (let i = 0; i < 9 && e.S.talk; i++) e.pick('no', 'nothing', 'leave'); return e; },
+  ...Object.fromEntries(['sheila', 'pauline', 'ada', 'peart', 'rita', 'brenda', 'darren', 'ron', 'jason'].flatMap((w) => [`${w}.idle.open.t9`, `${w}.tookback.1`, w + '.boards.again.t9', w + '.boards.open.t19', w + '.back.open.t9', w + '.back.again.t9', w + '.box.open.t9'].map((id) => [id, soreAt(w, 'threat', 'I am sorry for what I said')]))),
+  'rita.boards.open.t19': (e) => { e.talk().do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); say(THREAT)(e).talk().home().day().talk().do({ go: 'ritas' }); return e; },
+  'darren.back.again.t9': (e) => { soreAt('darren', 'threat')(e); e.do({ go: 'quay' }).talk().do({ go: 'rank' }).hand('talk', 'darren'); return e; },
+  'rita.idle.open.t9': (e) => { e.talk().do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); say(THREAT)(e).talk(); e.do({ go: 'rank' }).talk().do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); return e; },
+  ...Object.fromEntries([['ron.idle.open.b1', 'Ron Kirby', 'rank', 1990], ['ron.door.open.b1', 'Ron Kirby', 'rank', 0], ['pauline.idle.open.b1', 'Pauline', 'mickeys', 1990], ['pauline.count.knows.blame.2', 'Pauline', 'count', 0], ['brenda.idle.open.b1', 'Brenda Laverack', 'laveracks', 1990], ['brenda.ride.story.blame.b1', 'Brenda Laverack', 'ride', 0], ['peart.morning.open.b1', 'Mr Peart', 'pearts', 1938], ['peart.after.open.b1', 'Mr Peart', 'pearts', 2130], ['ada.morning.open.b1', 'Mrs Vane', 'adas', 1938], ['ada.after.open.b1', 'Mrs Vane', 'adas', 2130], ['ada.idle.open.b1', 'Mrs Vane', 'adas', 2130], ['rita.boards.open.b1', 'Rita Welburn', 'ritas', 1938], ['danny.counter.adds.12', 'Danny Cammack', 'danny', 0]].map(([id, name, at, met]) => [id, (e) => {
+    e.rank('nothing').burgle('stone', 1200).home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh');
+    say('It was ' + name)(e).pick('refuse').talk();
+    if (at === 'rank' && !met) return e.do({ go: 'rank' }).talk().hand('talk', 'ron');
+    e.day().talk();
+    if (at === 'danny') return danny(e);
+    if (at === 'ride') return toBrenda(e);
+    if (at === 'count') { e.hand('talk', 'sheila'); e.until(2000).talk(); e.hand('talk', 'sheila').pick('hit'); return e.home().until(2480, (x) => x.S.talk && x.S.talk.mode === 'count').talk(); }
+    if (met > e.S.min) e.home().until(met);
+    return upTo(e, id.split('.')[0], at);
+  }])),
+  'peart.idle.open.b1': (e) => { seen(e, 'ada').pick('threaten').talk().home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh'); say('It was Mr Peart')(e).pick('refuse').talk().day().talk().home().until(2130); return upTo(e, 'peart', 'pearts'); },
+  'haigh.afternoon.adds.21': (e) => { e.rank('nothing').burgle('stone', 1200).home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh'); say('It was Pauline')(e).pick('refuse').talk(); return afternoon(e); },
   'pauline.madeup.2': soreAt('pauline', 'shove', 'I am sorry'),
   'ron.ask.struck.1': afterBlow('ron', 'peart'),
   'ada.ask.struck.1': afterBlow('ada', 'peart'),

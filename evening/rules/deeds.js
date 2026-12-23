@@ -152,6 +152,7 @@ export function blames(X, who, of) {
   noteDown(S, 'day', 'blame:' + of + ':' + who, { line: 'blamed', fill: { of, who } });
   // the constable says he'll have a word, Danny says he'll ask, and Rita has a telephone: they do
   if (who === 'haigh' && of === 'darren' && S.min < X.N.clock.wake) later(X, X.N.day.haighAsksAfter, 'haighAsks', null);
+  else if (who === 'haigh' && X.D.facts.asked.includes(of) && S.min < X.N.clock.wake) later(X, X.N.day.haighAsksAfter, 'haighAsksOf', of);
   if (who === 'danny' && of === 'darren') later(X, X.N.day.dannyAsksAfter, 'dannyAsks', null);
   if (who === 'rita' && of === 'jason') later(X, X.N.day.ritaRingsAfter, 'ritaRingsOf', 'blame');
   moment(X, 'told ' + who + ' it was ' + of);

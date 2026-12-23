@@ -142,7 +142,8 @@ export function generic(X, who, A) {
   } else if (A.act === 'blame') {
     blames(X, who, A.about || 'darren');
     speak('blame.' + A.about, 'blame');
-  } else if (A.act === 'truth') {
+  } else if (A.act === 'truth' || A.act === 'excuse') {
+    // to give a reason is to own it
     if (S.did.broke) {
       ownsUp(X, who);
       speak('truth');
@@ -158,6 +159,12 @@ export function generic(X, who, A) {
   } else if (A.act === 'sorry' && P.did.struck && !P.did.madeup) {
     makesUp(X, who);
     speak('madeup', 'sorry');
+  } else if (A.act === 'sorry' && P.did.threatened && !P.did.tookback) {
+    // what he said he would do to them is taken back, and heard
+    P.did.tookback = true;
+    warm(X, who, X.N.word.sorryAdds);
+    moment(X, 'took back a threat to ' + who);
+    speak('tookback', 'sorry');
   } else if (A.act === 'thanks' || A.act === 'sorry') speak(A.act, 'small');
   else if (A.act === 'nothing') {
     t.idle += 1;

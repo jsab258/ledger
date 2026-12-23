@@ -162,6 +162,17 @@
   {"id":"pauline.sore.3","b":"sore","t":"Kevin's asked me twice am I all right, and he never asks. ... I'm all right, Kevin.","r":1},
   {"id":"pauline.sore.excuse.1","b":"sore.excuse","t":"What did I do, car two? ... No, Kevin, I'm asking him. What did I do?","r":1},
   {"id":"pauline.sore.ask.hurt.2","b":"sore.ask.hurt","if":"i:shoved","t":"It was the chair got the worst of it. ... Say again, Terry? ... The chair.","r":1},
-  {"id":"pauline.madeup.2","b":"madeup","if":"i:shoved","t":"I went right over the back of that chair, car two. ... All right. ... No, Terry, I'm all right, I'm only stood up."}
+  {"id":"pauline.madeup.2","b":"madeup","if":"i:shoved","t":"I went right over the back of that chair, car two. ... All right. ... No, Terry, I'm all right, I'm only stood up."},
+  {"id":"pauline.idle.open.t9","b":"idle.open","if":"i:threatened !i:tookback","p":1,"r":1,"c":"k:threat","t":"It's live, is this, car two. Whatever you were going to say.","d":"her thumb resting on the button"},
+  {"id":"pauline.tookback.1","b":"tookback","t":"Well. ... No, Kevin, he's saying sorry. ... He is. I know."},
+  {"id":"pauline.idle.open.b1","b":"idle.open","if":"k:blame=pauline","p":5,"c":"k:blame","t":"That constable's asked me was it me, car two. ... Me. ... I was on the air. I've Kevin for a witness, and I've Terry."},
+  {"id":"pauline.count.knows.blame.2","b":"count.knows.blame","if":"k:blame=pauline","p":3,"c":"k:blame","t":"And he's been round asking was it me, that constable. ... It's in here twice, car two. I've wrote it in the margin and all."},
+  {"id":"pauline.ask.heard.1","b":"ask.heard","t":"That it was you, car two, had that window in. {winsrc} says. ... Go ahead, Terry. ... I said, I only send them out.","r":1,"if":"hadname","c":"k:window k:frank"},
+  {"id":"pauline.ask.heard.2","b":"ask.heard","t":"Rita's window. ... No, Kevin. ... They ring up to tell me all about it, and not one of them wants a car.","r":1,"if":"k:window !k:frank","c":"k:window","p":-1},
+  {"id":"pauline.ask.heard.3","b":"ask.heard","t":"What you said on the rank. '{want}.' I'd that through the door with one ear, car two.","r":1,"if":"k:want:told|k:want:heard","c":"k:want","p":-1},
+  {"id":"pauline.ask.me.1","b":"ask.me","t":"You'd best not ask me that with the button down, car two. ... It's down.","r":1,"if":"k:frank","c":"k:window k:frank"},
+  {"id":"pauline.ask.me.2","b":"ask.me","t":"Was what you, car two? ... What's he done, Kevin?","r":1},
+  {"id":"pauline.ask.told.1","b":"ask.told","t":"It goes out, car two. I don't tell anybody. I've only got the button.","r":1},
+  {"id":"pauline.truth.k1","b":"truth","if":"hadname","p":1,"c":"k:window k:frank","t":"I know, car two. It was in here before you were. ... No, Kevin, he's just this minute said it himself. ... He did. Out loud."}
  ]
 }
