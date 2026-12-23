@@ -222,6 +222,8 @@
   {"id":"brenda.ask.helpme.1","b":"ask.helpme","t":"Course I will, love. Who do you want telling?"},
   {"id":"brenda.ask.ofme.1","b":"ask.ofme","t":"I think you want feeding."},
   {"id":"brenda.tellyou.1","b":"tellyou","t":"Go on, love, I'll not breathe. ... Well, I'll breathe."},
-  {"id":"brenda.ask.calm.1","b":"ask.calm","t":"I'm not worried, love! I'm always this loud."}
+  {"id":"brenda.ask.calm.1","b":"ask.calm","t":"I'm not worried, love! I'm always this loud."},
+  {"id":"brenda.ask.sell.1","b":"ask.sell","t":"You can't! Who'd run me up to Fairview?"},
+  {"id":"brenda.ask.way.1","b":"ask.way","t":"Up past the chapel, love. You'd do it in five minutes if I'd let you listen to the road."}
  ]
 }

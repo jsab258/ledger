@@ -195,6 +195,13 @@
   {"id":"darren.ask.ofme.1","b":"ask.ofme","t":"You? You're all right. I'd not want to owe you. I do owe you. You're all right, though."},
   {"id":"darren.tellyou.1","b":"tellyou","t":"What? What is it? Is it bad? Go on."},
   {"id":"darren.ask.calm.1","b":"ask.calm","t":"I am calm. This is me calm."},
-  {"id":"darren.ask.norob.1","b":"ask.norob","t":"No. No, course not. I never said rob. I said there was a window, and I said what time it was."}
+  {"id":"darren.ask.norob.1","b":"ask.norob","t":"No. No, course not. I never said rob. I said there was a window, and I said what time it was."},
+  {"id":"darren.ask.sell.1","b":"ask.sell","t":"You can't go, I owe you money."},
+  {"id":"darren.ask.ritaout.1","b":"ask.ritaout","t":"Eleven. She said eleven, to my face. She even said who runs her back.","if":"wed !broken"},
+  {"id":"darren.ask.risky.1","b":"ask.risky","t":"There's no alarm. There's a bell on the door. I don't know why I'm telling you about the door.","if":"wed !broken"},
+  {"id":"darren.ask.worth.1","b":"ask.worth","t":"Nine. I've not got it on me, but I know where it is.","if":"w:window"},
+  {"id":"darren.ask.withme.1","b":"ask.withme","t":"Me? No. I'd only talk. I'd be stood there and I'd say something.","if":"!broken"},
+  {"id":"darren.ask.yourself.1","b":"ask.yourself","t":"Because they'd come to me. They always come to me. If a cat gets out they come to me.","if":"!broken"},
+  {"id":"darren.ask.think.1","b":"ask.think","t":"Right. Yeah. You think. I'll be stood here, not saying anything.","if":"!broken"}
  ]
 }

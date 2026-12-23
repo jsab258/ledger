@@ -219,6 +219,8 @@
   {"id":"pauline.ask.ofme.1","b":"ask.ofme","t":"You answer when you're called, car two. That's more than Kevin does. ... It is, Kevin."},
   {"id":"pauline.tellyou.1","b":"tellyou","t":"Go on, car two. ... Not you, Kevin. He's got something to say."},
   {"id":"pauline.ask.calm.1","b":"ask.calm","t":"I'm always like this, car two. ... I am, Kevin, he's asking am I always like this."},
-  {"id":"pauline.ask.know.1","b":"ask.know","t":"Car two pulls to the left. ... So do you, Kevin."}
+  {"id":"pauline.ask.know.1","b":"ask.know","t":"Car two pulls to the left. ... So do you, Kevin."},
+  {"id":"pauline.ask.sell.1","b":"ask.sell","t":"And who'd I tell about the pips? ... Not you, Kevin, you go off sick."},
+  {"id":"pauline.ask.way.1","b":"ask.way","t":"There's a map on the wall behind you, car two. ... Kevin's drawn on it. You have, it's a face."}
  ]
 }

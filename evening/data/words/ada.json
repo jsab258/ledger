@@ -308,6 +308,7 @@
   {"id":"ada.ask.ofme.1","b":"ask.ofme","t":"I've mostly seen you from above. You look both ways before you cross."},
   {"id":"ada.tellyou.1","b":"tellyou","t":"I'm listening, Mr Nowak. I've nothing on the stove."},
   {"id":"ada.ask.calm.1","b":"ask.calm","t":"I'm quite calm, Mr Nowak. I'm only old."},
-  {"id":"ada.ask.know.1","b":"ask.know","t":"Mind the kerb by the drain. It had your uncle over twice."}
+  {"id":"ada.ask.know.1","b":"ask.know","t":"Mind the kerb by the drain. It had your uncle over twice."},
+  {"id":"ada.ask.sell.1","b":"ask.sell","t":"I'd sooner look at that light on than off, Mr Nowak."}
  ]
 }

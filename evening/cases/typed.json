@@ -1680,6 +1680,21 @@
   {"with":"ada","mode":"door","text":"I'll make up for it, I promise you","act":"right"},
   {"with":"rita","mode":"boards","text":"It was me who broke it. Here's your watch back.","act":"give"},
   {"with":"rita","mode":"boards","text":"I'll pay for the glass when I've got it","act":"oweglass"},
-  {"with":"rita","mode":"boards","text":"I'll pay you for it as soon as I can","act":"oweglass"}
+  {"with":"rita","mode":"boards","text":"I'll pay you for it as soon as I can","act":"oweglass"},
+  {"with":"sheila","mode":"evening","text":"Who the hell are you?","act":"ask","about":"self"},
+  {"with":"sheila","mode":"evening","text":"I didn't ask for this place","act":"ask","about":"sell"},
+  {"with":"sheila","mode":"evening","text":"Sell it","act":"ask","about":"sell"},
+  {"with":"ron","mode":"idle","text":"I could sell the place","act":"ask","about":"sell"},
+  {"with":"jason","mode":"box","text":"I was joking","act":"sorry"},
+  {"with":"rita","mode":"ride","text":"Is it far?","act":"ask","about":"way"},
+  {"with":"rita","mode":"ride","text":"Do you leave the shop empty?","act":"ask","about":"risky"},
+  {"with":"rita","mode":"ride","text":"Isn't that risky?","act":"ask","about":"risky"},
+  {"with":"darren","mode":"debt","text":"What time does she get back?","act":"ask","about":"ritaout"},
+  {"with":"darren","mode":"debt","text":"How much is it worth?","act":"ask","about":"worth"},
+  {"with":"darren","mode":"debt","text":"Would you do it with me?","act":"ask","about":"withme"},
+  {"with":"darren","mode":"debt","text":"Why don't you do it yourself?","act":"ask","about":"yourself"},
+  {"with":"darren","mode":"debt","text":"I'll think about it","act":"ask","about":"think"},
+  {"with":"darren","mode":"debt","text":"Is there an alarm?","act":"ask","about":"risky"},
+  {"with":"jason","mode":"box","text":"Oi, you","act":"hello"}
  ]
 }

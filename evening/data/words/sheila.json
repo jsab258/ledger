@@ -256,6 +256,7 @@
   {"id":"sheila.ask.ofme.1","b":"ask.ofme","t":"I think you've slept in that shirt."},
   {"id":"sheila.tellyou.1","b":"tellyou","t":"Go on, then. I've my finger on my place."},
   {"id":"sheila.ask.calm.1","b":"ask.calm","t":"I've not been anything else since 1959, love."},
-  {"id":"sheila.ask.know.1","b":"ask.know","t":"Danny Cammack can read upside down, so shut the book when he's in. And that drawer bites."}
+  {"id":"sheila.ask.know.1","b":"ask.know","t":"Danny Cammack can read upside down, so shut the book when he's in. And that drawer bites."},
+  {"id":"sheila.ask.sell.1","b":"ask.sell","t":"You'd get four pounds for the stove, love. The rest of it's only worth something with the light on."}
  ]
 }
