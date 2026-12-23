@@ -20,11 +20,11 @@ Not mended, because words are not enough: the car cannot be driven when he likes
 
 ## What holds
 
-Nobody knows a thing without a chain back to somebody's eyes. Ten kinds of player and one who types, two hundred evenings each: no fault, no dead end. Every one of 2,476 written lines happens in play. 1,992 cases are plain data another language can run; the small rules, written again in Python, agree.
+Nobody knows a thing without a chain back to somebody's eyes. Ten kinds of player and one who types, two hundred evenings each: no fault, no dead end. Every one of 2,477 written lines happens in play. 2,051 cases are plain data another language can run; the small rules, written again in Python, agree.
 
 ## What is weak
 
-1. **Typed words.** Of eighty new sentences written when I thought I was done, 55 were taken as meant the first time. The rest are mended, but a stranger will still miss about one in four. He is told so in the world, and nothing counts that he did not say.
+1. **Typed words.** Of 140 new sentences written when I thought I was done, 105 were taken as meant the first time (50 of the 60 said to a witness, the constable or Rita). The rest are mended, but a stranger will still miss about one in four. He is told so in the world, and nothing counts that he did not say.
 2. **The voices.** A word counter names the right one of eleven for 45 lines in 100 (chance is 9). The lad, Sheila, Rita and Ron are the hardest to tell.
 3. **The empty hours,** seven to ten on Wednesday and noon to four on Thursday.
 4. **Live talk.** No model has been behind the gate. It stops all 326 lies I planted, and also three true answers in ten.

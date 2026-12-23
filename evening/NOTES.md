@@ -54,7 +54,7 @@ Added after the two first players, on the coordinator's word: work for whoever a
 - 17:00 to 18:00: samples and reading; the first evening from outside came back.
 - 18:01: two people who knew nothing had played three evenings each (their answers are with the coordinator). From here on their faults rule the work. `check/mends.mjs` holds one evening for each thing they ran into; 25 of the first 29 fail on commit f8518e5af, which is what they played.
 - 18:45: the last of their list mended; kind sentences read as well as hard ones, and a kindness is said back the next day.
-- 19:00 to 19:40: six evenings typed from end to end and two lots of forty new sentences. Of the eighty, 55 were taken as meant the first time; all are cases now. What came of it: yes in more words than one is a yes, an offer put with an if is an offer, Danny's twenty can be taken with a thank you, something to tell is not a confession, that lad Milner is Milner.
+- 19:00 to 19:40: six evenings typed from end to end and four lots of new sentences, 140 in all, each written after the words were thought done. 105 were taken as meant the first time; all are cases now. What came of it: yes in more words than one is a yes, an offer put with an if is an offer, Danny's twenty can be taken with a thank you, something to tell is not a confession, that lad Milner is Milner.
 - 19:00: typed sentences tried on all eleven. Lifts, food, compliments, his own name, the funeral, whom to trust, how long somebody has been here, no money, paying later: each has an answer from each of them. He and she are the one just spoken of.
 - No helper could be started from this session. `FOR-A-FRESH-READER.md` holds both tasks.
 
