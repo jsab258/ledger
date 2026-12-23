@@ -4,37 +4,35 @@ Open `play.html` with a double click: five o'clock on Wednesday to Sheila's coun
 
 ## What two first players said
 
-Two people who knew nothing played three evenings each on what stood here at half past five. Both would play once more, neither five times.
+Two people who knew nothing played three evenings each on what stood here at half past five. Both would play once more, neither five times. They liked hearing their own typed words come back out of other people's mouths, a named person at a known window and the wait before he finds out, and Ron's watch.
 
-**They liked** hearing their own typed words come back out of other people's mouths, a named person at a known window and the wait before he finds out, the constable with "I've had it already, and yours came with it", and Ron's watch.
-
-**Mended, each with a check that failed before (`node check/mends.mjs`):**
+Mended since, each with a check that failed before (`node check/mends.mjs`):
 
 - People quoted what he never said. Now his words go round as he said them, and whoever overhears is seen to be near.
-- Half a sentence sold a watch he did not have and wiped out a debt. Now the other one asks "is that what you're saying?" before anything counts.
+- Half a sentence sold a watch he did not have. Now the other one asks "is that what you're saying?" before anything counts.
 - What was not understood sounded like a clue. Now the person says so. Kindness is understood, and remembered next day.
 - Rita got into his car after he had thrown her against her grille. Now she takes the other one, Darren keeps his distance, and Danny lends nothing to the man who hit her.
 - Ada's telephone was forgotten. Now seven people speak of it. A till asked for by force is opened, is empty, and counts as a threat.
 - An honest man could not find the rent. Now whoever asks for work gets it, and it comes to eighteen pounds with nothing over.
-- The first screen says who Mickey was. What he has and still lacks is always in sight. Being short costs him the car; being paid puts his name on the board.
+- What he has and still lacks is always in sight. Being short costs him the car in the last scene; being paid puts his name on the board.
 
-**Not mended, because words are not enough:** the car cannot be driven when he likes, there is no chase, one debtor of five can be met, Danny never hurts anybody, Friday is never seen.
+Not mended, because words are not enough: the car cannot be driven when he likes, there is no chase, one debtor of five can be met, Danny never hurts anybody, Friday is never seen.
 
 ## What holds
 
-Nobody knows a thing without a chain back to somebody's eyes. Ten kinds of player, two hundred evenings each: no fault, no dead end. Every one of LINES written lines happens in play. CASES cases are plain data another language can run, twenty of them whole evenings; the small rules, written again in Python, agree.
+Nobody knows a thing without a chain back to somebody's eyes. Ten kinds of player and one who types, two hundred evenings each: no fault, no dead end. Every one of 2,476 written lines happens in play. 1,992 cases are plain data another language can run; the small rules, written again in Python, agree.
 
 ## What is weak
 
-1. **Typed words.** I wrote seven evenings of my own typing at the end. In each, about one sentence in three missed, until I mended it. A stranger will still miss about that often; he is told so in the world, and nothing is lost by it.
-2. **The voices.** A word counter names the right one of eleven for VOICE lines in 100 (chance is 9). Sheila, Ron and the lad are the hardest to tell.
+1. **Typed words.** Of eighty new sentences written when I thought I was done, 55 were taken as meant the first time. The rest are mended, but a stranger will still miss about one in four. He is told so in the world, and nothing counts that he did not say.
+2. **The voices.** A word counter names the right one of eleven for 45 lines in 100 (chance is 9). The lad, Sheila, Rita and Ron are the hardest to tell.
 3. **The empty hours,** seven to ten on Wednesday and noon to four on Thursday.
-4. **Live talk.** No model has been behind the gate. It stopped all 326 planted lies I had, and also one true answer in three.
+4. **Live talk.** No model has been behind the gate. It stops all 326 lies I planted, and also three true answers in ten.
 5. **The last two hours' lines** have been read by nobody but me.
 
 ## What a picture must bring
 
-Nine places in one street, what stands between each window and Frank, and how he is lit. Eleven people who can stand, sit at a glass, walk to a box, telephone, fall and get up. A face at a window that can be told from an empty one at thirty metres: the evening hangs on that. A window whole, broken, boarded. The list is `door/DOOR.md`.
+Nine places in one street, what stands between each window and Frank, and how he is lit. Eleven people who can stand, sit at a glass, walk to a box, telephone, fall and get up. A face at a window that can be told from an empty one at thirty metres: the evening hangs on that. The list is `door/DOOR.md`.
 
 ## Joining it to the driving game
 

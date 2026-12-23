@@ -192,6 +192,7 @@
   {"id":"danny.ask.ofme.1","b":"ask.ofme","t":"I think you're short of sleep, nephew."},
   {"id":"danny.tellyou.1","b":"tellyou","t":"Go on, nephew. I'm sat comfortably."},
   {"id":"danny.ask.calm.1","b":"ask.calm","t":"I'm always calm, nephew. I sit on things."},
-  {"id":"danny.ask.sell.1","b":"ask.sell","t":"I'll give you a price, nephew. I've had one in my head since March."}
+  {"id":"danny.ask.sell.1","b":"ask.sell","t":"I'll give you a price, nephew. I've had one in my head since March."},
+  {"id":"danny.ask.ifno.1","b":"ask.ifno","if":"twentylies","t":"Then it goes back in my shirt, nephew, and next time it comes out with a friend."}
  ]
 }
