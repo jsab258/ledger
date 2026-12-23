@@ -18,6 +18,9 @@ const RUN = [
   ['bots.mjs', n(20, 200)] // the players
 ];
 let failed = 0;
+// the same cases in a second language, where there is one
+const py = spawnSync('python3', [join(HOME, 'check/other.py')], { encoding: 'utf8' });
+if (!py.error) { failed += py.status ? 1 : 0; console.log(`${py.status ? 'FAILS' : 'holds'}  other.py\n       ${py.stdout.trim().split('\n').slice(-3).join('\n       ')}`); }
 for (const [f, ...a] of RUN) {
   const t = Date.now(), r = spawnSync(process.execPath, [join(HOME, 'check', f), ...a], { encoding: 'utf8', maxBuffer: 1 << 28 }), lines = r.stdout.trim().split('\n');
   if (r.status) failed += 1;
