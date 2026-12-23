@@ -11,7 +11,7 @@ let ok = 0;
 const bad = {}, states = {};
 for (const kind of KIND_NAMES) for (let i = 1; i <= each; i++) evening(kind, 500 + i, D, { each(S, a, out) {
   for (const o of out) if (o.do === 'say' && o.line) {
-    const g = gate(S, D, o.who, o.text);
+    const g = gate(Object.assign({}, S, { min: S.said[o.line] === undefined ? S.min : S.said[o.line] }), D, o.who, o.text); // at the minute it was said, not after the walk to the station
     if (g.ok) ok += 1;
     else (bad[o.line + ' | ' + g.why + ' | ' + g.what] = bad[o.line + ' | ' + g.why + ' | ' + g.what] || []).push(kind + (500 + i));
   }

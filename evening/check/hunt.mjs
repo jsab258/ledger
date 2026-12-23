@@ -55,7 +55,7 @@ if (args.includes('--merge')) {
 } else {
   const found = {}, take = (e, r) => { for (const id in e.S.said) if (L[id] && !book.lines[id] && !found[id]) found[id] = r; };
   if (!args.includes('--only')) for (let s = 1; s <= Math.min(tries, 40); s++) for (const k of KIND_NAMES.concat('prober')) if ((s + KIND_NAMES.indexOf(k)) % part[1] === part[0]) take(evening(k, s, D), [k, s]);
-  const want = Object.keys(L).filter((id) => !book.lines[id] && !found[id]).filter((_, i) => i % part[1] === part[0]), none = [];
+  const want = Object.keys(L).filter((id, i) => i % part[1] === part[0] && !book.lines[id] && !found[id]), none = [];
   for (const id of want) {
     for (let s = 1; HARD[id] && s <= tries && !found[id]; s++) { const r = ['hard', s, id]; take(play(r), r); }
     for (let s = 1; s <= tries && !found[id]; s++) { const r = ['hunter', s, id]; take(play(r), r); }

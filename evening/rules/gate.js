@@ -90,11 +90,13 @@ function given(news, may, share, D) {
 }
 // Is it a tale: something that was, or something about somebody else? Then most of its words must stand together in one
 // thing he may say. A key under a drawer is nothing to a list of claims, and it would still be a lie.
+// Rita Welburn is one word of news, not two.
+const surname = (w, before, D) => !!before && D.words.claims.names.includes(w) && Object.keys(D.people).some((id) => D.people[id].name && plain(D.people[id].name).trim() === before + ' ' + w);
 function untold(s, who, may, D) {
   const C = D.words.claims, words = plain(bareOf(s)).trim().split(' '), others = namesIn(s, D).filter((n) => !plain(D.people[who].name).includes(' ' + n + ' ') && !C.callsHim.includes(n));
   if (!others.length && !words.some((w) => C.wasWords.includes(w) || (w.endsWith('ed') && w.length > D.numbers.talk.read.rootLongerThan && !C.plainWords.includes(w)))) return null;
   const ofHimself = !others.length && !words.some((w) => C.others.includes(w)); // of himself alone: hearing and saying are no tale
-  const own = plain(D.people[who].name).trim().split(' '), meat = words.filter((w, i) => w && !C.smallWords.includes(w) && !C.callsHim.includes(w) && !own.includes(w) && !(C.softWords.includes(w) && ofHimself) && words.indexOf(w) === i).map((w) => rootOf(w, D.numbers));
+  const own = plain(D.people[who].name).trim().split(' '), meat = words.filter((w, i) => w && !C.smallWords.includes(w) && !C.callsHim.includes(w) && !own.includes(w) && !(C.softWords.includes(w) && ofHimself) && words.indexOf(w) === i && !surname(w, words[i - 1], D)).map((w) => rootOf(w, D.numbers));
   if (meat.length < 1 + 1) return null;
   const his = may.map((t) => plain(bareOf(t)).trim().split(' ').map((w) => rootOf(w, D.numbers)));
   if (his.some((l) => meat.filter((w) => l.includes(w)).length >= D.numbers.talk.gateSays * meat.length)) return null;

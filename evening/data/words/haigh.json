@@ -105,7 +105,7 @@
   {"id":"haigh.knock.open.11","b":"knock.open","if":"cause:victim k:blow>peart k:window|k:found","c":"k:blow k:window|k:found","p":2,"d":"on the step, filling it, his helmet under his arm","t":"Mr Nowak. There's a window in at the pawnshop, and there's a man over there with half his glasses. I've your name for the pair of them. You can say what you like, I'll write it down, and then you'll want your coat."},
   {"id":"haigh.glass.open.9","b":"glass.open","if":"cause:victim","c":"k:blow","p":2,"d":"his torch on Frank's hands, then on his face","t":"Stand still, Mr Nowak. I've just come from over there and I've seen what you did. You can say what you like, I'll write it down, and then you'll want your coat."},
   {"id":"haigh.takes.deny.1","b":"takes.deny","if":"cause:victim","t":"'Says... not... him.' That's written down. I've seen the other half of it, Mr Nowak, and it's going black. Get your coat."},
-  {"id":"haigh.takes.truth.4","b":"takes.truth","if":"cause:victim","p":2,"t":"Thank you. That's quicker. You'll not get off with a caution, though, not for that. Coat."},
+  {"id":"haigh.takes.truth.4","b":"takes.truth","if":"cause:victim","p":4,"t":"Thank you. That's quicker. You'll not get off with a caution, though, not for that. Coat."},
   {"id":"haigh.takes.right.3","b":"takes.right","if":"cause:victim","p":2,"t":"You'd best ask first if you'd be let in. Coat, Mr Nowak."},
   {"id":"haigh.takes.pockets.2","b":"takes.pockets","if":"cause:victim !w:police !w:frank","p":2,"t":"I didn't ask for your pockets. Put it away and get your coat."},
   {"id":"haigh.takes.1","b":"takes","t":"That's written down, then. Get your coat, Mr Nowak. There's a form, and the sergeant'll want a look at you."},

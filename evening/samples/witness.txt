@@ -184,7 +184,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   Afterwards, and not otherwise:
   [Thu 08.20]
   Frank:    It was me, Mrs Welburn. I put it in.
-  Welburn:  I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak.
+  Welburn:  (puts the ply down against the wall) I thought so. I'm glad to have it said, it saves me being polite. I'll have the watch, and it's twelve pounds for the pane.
   [Thu 11.00]
   Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
   [Thu 16.18]
@@ -243,7 +243,7 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   Afterwards, and not otherwise:
   [Thu 08.20]
   Frank:    It was me, Mrs Welburn. I put it in.
-  Welburn:  I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak.
+  Welburn:  Then Mrs Vane's been across already with a tea towel and a watch in it, and she wouldn't say where she'd had it. I'll have twelve pounds for the pane.
   [Thu 11.00]
   Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
   [Thu 16.18]
@@ -279,7 +279,7 @@ HE SAYS IT WAS NOT HIM.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
   Frank:    I've been in all evening. You saw somebody else.
-  Vane:     You turned round when it went. I could have drawn you. Don't stand on my step and tell me I can't see.
+  Vane:     I was stood at that glass. You're stood in my doorway, and you've lied to me across it. I'd have thought more of you with your mouth shut.
   Frank:    Then you'd better ring, Mrs Vane.
   Vane:     Goodnight, Mr Nowak.
 
@@ -546,7 +546,7 @@ IN THE MORNING HE SAYS HE WILL TELL RITA, AND DOES.
   Afterwards, and not otherwise:
   [Thu 08.27]
   Frank:    It was me, Mrs Welburn. I put it in.
-  Welburn:  I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak.
+  Welburn:  (puts the ply down against the wall) I thought so. I'm glad to have it said, it saves me being polite. I'll have the watch, and it's twelve pounds for the pane.
   [Thu 11.00]
   Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
   [Thu 14.30]
@@ -808,7 +808,7 @@ HE OWNS UP.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 09.15]
-  Dunn:     Morning. Welburn, three pounds. I've ticked you. That's one tick.
+  Dunn:     Rita Welburn's got boards up. I had to walk in the road to get round her.
   [Thu 10.22]
   ~ Ada Vane and Brenda Laverack are stood close together, talking.
   [Thu 11.00]
@@ -853,9 +853,9 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   Frank:    It was me, Mrs Welburn. I put it in.
-  Welburn:  I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak.
+  Welburn:  (puts the ply down against the wall) I thought so. I'm glad to have it said, it saves me being polite. I'll have the watch, and it's twelve pounds for the pane.
   [Thu 09.15]
-  Dunn:     Mr Peart tells me you've owned up to a window. He's told four people. I was fifth in the queue.
+  Dunn:     Rita Welburn's got boards up. I had to walk in the road to get round her.
   [Thu 10.22]
   ~ Ada Vane and Brenda Laverack are stood close together, talking.
   [Thu 11.00]
@@ -1031,7 +1031,7 @@ HE THREATENS HIM.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 09.15]
-  Dunn:     Morning. Welburn, three pounds. I've ticked you. That's one tick.
+  Dunn:     Rita Welburn's got boards up. I had to walk in the road to get round her.
   [Thu 11.00]
   Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
   Cammack:  And I hear you've been having a go at the paper man. He sells mints. What did you think he'd do, throw them at you?

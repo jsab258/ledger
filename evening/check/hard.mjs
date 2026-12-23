@@ -1,6 +1,6 @@
 // Evenings played on purpose for the few lines that no player comes to by himself. Each entry is a line and the way to it.
 import { crime, meets, night, PLACE } from './witness.mjs';
-import { Evening } from './script.mjs';
+import { Evening, N } from './script.mjs';
 const say = (...lines) => (e) => { for (const t of lines) if (e.S.talk) e.do({ say: t }); return e; };
 // The window, one of them at the glass and nobody else, and Frank at that door: the same night, or when they have rung and it is morning.
 const seen = (e, who, morning) => { if (!crime(() => e, 0, who)) return e; if (morning) night(e).do({ go: PLACE[who] }).talk().hand('knock', who); else meets(e, who); return e; };
@@ -97,6 +97,8 @@ export const HARD = {
   'rita.boards.open.24': (e) => { sells(e).do({ go: 'ritas' }).until(1390); if (!e.S.talk) e.hand('talk', 'rita'); e.pick('truth').pick('glass').talk().home().day().talk(); return e.do({ go: 'ritas' }); },
   'haigh.afternoon.adds.5': (e) => afternoon(seen(e, 'ada').pick('deny').talk()),
   'danny.counter.thing.blow.2': (e) => { e.rank('nothing').home().day().talk(); strikes(e, 'ada', 'adas'); return danny(e.talk().home()); },
+  'darren.back.sorry.2': (e) => { const o = seen(e, 'ada'); if (o.S.talk) o.talk(); o.home().hand('hide', 'watch'); for (let i = 0; i < 9 && o.S.min < N.clock.wake; i++) { if (o.S.talk && o.S.talk.who === 'haigh') o.pick('blame:darren'); o.talk(); if (o.S.min < N.clock.sleepFrom) o.until(N.clock.sleepFrom); if (!o.S.talk) o.hand('sleep'); } o.day().talk().home(); return o.until(2230, (x) => x.S.talk && x.S.talk.who === 'darren').pick('sorry'); },
+  'haigh.takes.truth.5': (e) => { const o = seen(e, 'ada'); o.talk().do({ go: 'quay' }).until(1440); o.talk().home(); return o.until(1700, (x) => x.S.talk && x.S.talk.who === 'haigh').pick('truth'); },
   'haigh.afternoon.adds.14': (e) => afternoon(seen(e, 'peart').pick('quiet').talk()),
   'haigh.afternoon.adds.8': (e) => afternoon(seen(e, 'peart').pick('pay').talk()),
   'haigh.afternoon.adds.17': (e) => afternoon(seen(e, 'peart', true).pick('quiet').talk()),

@@ -8,7 +8,7 @@ Started 10:02 Swiss time on 23 December 2026, to run to about 20:05. Branch even
 - `door/` the one list between rules and picture, one page on how to use it, and one on live talk.
 - `play.html` the page to play it on. Built by `node check/build.mjs` from `play/` and everything above. Build it again after any change to rules or words.
 - `check/` the programs that try to break it. `node check/all.mjs` runs them all, `node check/all.mjs quick` in about four minutes.
-- `samples/` three evenings as text, to read: one who tries to be decent, one who lies, one who hits.
+- `samples/` to read: three evenings (one who tries to be decent, one who lies, one who hits), and `witness.txt`, every answer to a witness and what each one changes.
 - `cases/` cases as plain data, for a port to another language. `cases/evenings.json` holds 20 whole evenings, input by input; after a change to rules or words make them again with `node check/cases.mjs --make`.
 
 ## How to change a line
@@ -32,7 +32,7 @@ They could not be called as they stand. They read the page's own state (`state.j
 
 ## Departures from EVENING-1
 
-Added: Ron's two pounds and the suit at Rita's (players looked for money and there was none); the constable's second visit when a name reaches him after his first; the afternoon at the station for striking somebody by day; Rita taking the watch in when she finds the hole; Sheila's question about Wednesday's blank line. Left out: nothing.
+Added: Ron's two pounds and the suit at Rita's (players looked for money and there was none); the constable's second visit when a name reaches him after his first; the afternoon at the station for striking somebody by day; Rita taking the watch in when she finds the hole; Sheila's question about Wednesday's blank line; the constable going to ask Darren when Frank has given him that name. Left out: nothing.
 
 ## Log
 
@@ -47,6 +47,8 @@ Added: Ron's two pounds and the suit at Rita's (players looked for money and the
 - 15:00: the threat to Ada was not on the list while he still had the watch (a list of seven, and it was the eighth): the list holds eight. `node check/changes.mjs` now fails if any answer but three changes nothing.
 - 15:20: the gate asks of any tale whether it was given; one false answer in forty gets through instead of one in six.
 - 15:40: a window broken after Rita is home is another story than one broken while she was out. The constable leaves her a note when he has his man. Once Frank has kept his word to a witness, that is what she tells. `samples/` holds three evenings to read, made by `node check/build.mjs`.
+- 15:50: live talk. `rules/live.js` puts together what a model is told for one answer, `door/LIVE-TALK.md` says how it is asked and judged, `check/live.mjs` holds the briefs to it. No model was asked anything.
+- 16:35: `check/witness.mjs` lays every answer to a witness side by side: the same window, the same dice, what is said, what follows from it and what does not happen now (`samples/witness.txt`). Reading it found some thirty faults no player had come to, all mended: asking her not to ring now reaches the constable; at her door in the morning Frank and she speak of the signature and not of the telephone; Rita on her own step at night has her own words and remembers them in the morning; whoever has it for certain no longer guesses; Darren at the rank is not at the phone box; whom he struck may not be there to be told sorry before nine, and she says so. What people say they will do about it they now do: the constable asks Darren, Danny asks him, the lad leaves nothing out, Rita rings when she is struck or threatened.
 - No helper could be started from this session. `FOR-A-FRESH-READER.md` holds both tasks.
 
 ## Next, if this is picked up again

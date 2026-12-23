@@ -24,11 +24,11 @@
   {"id":"sheila.morning.open.6","b":"morning.open","if":"from:peart:owned","t":"Mr Peart tells me you've owned up to a window. He's told four people. I was fifth in the queue.","c":"k:owned","p":1},
   {"id":"sheila.morning.open.7","b":"morning.open","if":"from:peart:blow k:blow>peart","t":"Mr Peart had to serve me one-handed. He told me why.","c":"k:blow","p":1},
   {"id":"sheila.morning.open.8","b":"morning.open","if":"cut boards","d":"looks at his hand before she looks at him","t":"What have you done to that? And Rita Welburn with boards up. It's been a poor night for glass.","c":"k:cut k:window"},
-  {"id":"sheila.morning.open.9","b":"morning.open","if":"boards","t":"Rita Welburn's got boards up. I had to walk in the road to get round her.","c":"k:window"},
-  {"id":"sheila.morning.open.10","b":"morning.open","if":"carbad","t":"That's sixty pounds, that wheel. I could see it from the bus.","c":"k:crash"},
-  {"id":"sheila.morning.open.11","b":"morning.open","if":"carcrash","t":"Twenty-five, for a wing. That's if he knocks it out on his dinner hour and I find him the paint.","c":"k:crash"},
-  {"id":"sheila.morning.open.12","b":"morning.open","if":"farepaid !pm","t":"Morning. Welburn, three pounds. I've ticked you. That's one tick."},
-  {"id":"sheila.morning.open.13","b":"morning.open","if":"!farepaid !pm","t":"Morning. There's nothing of yours in the day book, so I've nothing to tick."},
+  {"id":"sheila.morning.open.9","b":"morning.open","if":"boards","t":"Rita Welburn's got boards up. I had to walk in the road to get round her.","c":"k:window","p":1},
+  {"id":"sheila.morning.open.10","b":"morning.open","if":"carbad","t":"That's sixty pounds, that wheel. I could see it from the bus.","c":"k:crash","p":1},
+  {"id":"sheila.morning.open.11","b":"morning.open","if":"carcrash","t":"Twenty-five, for a wing. That's if he knocks it out on his dinner hour and I find him the paint.","c":"k:crash","p":1},
+  {"id":"sheila.morning.open.12","b":"morning.open","if":"farepaid !pm","t":"Morning. Welburn, three pounds. I've ticked you. That's one tick.","p":-1},
+  {"id":"sheila.morning.open.13","b":"morning.open","if":"!farepaid !pm","t":"Morning. There's nothing of yours in the day book, so I've nothing to tick.","p":-1},
   {"id":"sheila.morning.truth.1","b":"morning.truth","if":"sheilafoundwatch","d":"goes on looking at the watch","t":"You put a woman's window in for it, and then you put it in my tin. With my float.","c":"k:owned"},
   {"id":"sheila.morning.truth.2","b":"morning.truth","t":"I see. ... I'll want to know if it's to go in the book, and I'll want to know by quarter past five.","c":"k:owned"},
   {"id":"sheila.morning.deny.1","b":"morning.deny","if":"sheilafoundwatch","t":"Then it walked. It's a good watch, I'd not put it past it."},
@@ -186,7 +186,8 @@
   {"id":"sheila.ask.cold.1","b":"ask.cold","r":1,"t":"That fire's for customers. I've a coat."},
   {"id":"sheila.count.knows.brenda.4","b":"count.knows.brenda","if":"from:brenda:denied","p":3,"c":"k:denied","t":"Brenda says you say it wasn't you. She said it to me twice, so I'd know what she thought."},
   {"id":"sheila.morning.open.17","b":"morning.open","if":"k:blow:saw","p":3,"c":"k:blow","t":"I was coming across that road with my bag, and I saw that. I've nothing to say about it yet. I've a book to do."},
-  {"id":"sheila.morning.open.18","b":"morning.open","if":"farepaid pm","t":"You've missed the post and two cups of tea. Welburn, three pounds. I ticked you at twenty past nine."},
-  {"id":"sheila.morning.open.19","b":"morning.open","if":"!farepaid pm","t":"You've missed the post and two cups of tea, and there's nothing of yours in the day book."}
+  {"id":"sheila.morning.open.18","b":"morning.open","if":"farepaid pm","t":"You've missed the post and two cups of tea. Welburn, three pounds. I ticked you at twenty past nine.","p":-1},
+  {"id":"sheila.morning.open.19","b":"morning.open","if":"!farepaid pm","t":"You've missed the post and two cups of tea, and there's nothing of yours in the day book.","p":-1},
+  {"id":"sheila.count.nine.3","b":"count.nine","if":"k:sold watchseen","p":1,"c":"k:sold","t":"There's nine pounds here with no line to it, and I sat and heard him say what it was for. What do I put?"}
  ]
 }
