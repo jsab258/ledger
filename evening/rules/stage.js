@@ -97,6 +97,7 @@ export const inStreet = (X, place) => !!X.D.street.places[place] && !X.D.street.
 // Who, besides the one he talks to, is near enough to hear plain talk at a place.
 export function nearby(X, place, but) {
   const list = [];
+  if (!X.D.street.places[place]) return list; // in a car: only the one beside him
   for (const who in X.S.people) {
     if (who === but || X.S.people[who].down) continue;
     const here = whereIs(X, who);
@@ -221,6 +222,7 @@ export function sumWords(pence, D) {
   if (!l) return words(p) + ' ' + P.pence;
   return words(l) + ' ' + (l === 1 ? P.pound : P.pounds) + (p ? ' ' + words(p) : '');
 }
+export const nameOf = (D, id) => (D.people[id] ? D.people[id].name : D.words.phrases.names[id] || '');
 // The marks in curly brackets a line may carry, filled from what the speaker holds.
 export function filled(X, who, text) {
   if (!text.includes('{')) return text;
@@ -237,14 +239,17 @@ export function filled(X, who, text) {
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
     want: gist(want), wantsrc: src(want), winsrc: src(win), crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
-    of: blame ? D.people[blame.slots.of].name : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
+    of: blame ? nameOf(D, blame.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: sumWords(S.frank.pence, D),
     short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: sumWords(Math.max(0, S.frank.pence - X.N.money.rent), D),
-    words: S.want.words || '', message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : '',
-    darrensees: P.sold
+    words: S.want.words || '', message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
   };
-  return text.replace(/\{([a-z]+)\}/g, (_, k) => (map[k] === undefined ? '{' + k + '}' : map[k]));
+  const done = text.replace(/\{([a-z]+)\}/g, (_, k) => (map[k] === undefined ? '{' + k + '}' : map[k]));
+  // a piece that opens a sentence takes a capital
+  return done.replace(/(^|[.?!] )([a-z])/g, (_, a, b) => a + b.toUpperCase());
 }
+// Talk that is only talk is not counted as something that happened.
+const SMALLTALK = ['bye', 'enough', 'again', 'other', 'small', 'thanks', 'nothing', 'no', 'wait', 'steady', 'quick', 'evening.page', 'evening.when', 'evening.open', 'evening.bye', 'fare.open', 'fare.yes', 'ride.open', 'ride.watch', 'ride.arrive', 'last.open', 'last.yes', 'count.open', 'count.bye', 'count.line', 'counter.open', 'counter.twenty', 'counter.bye', 'counter.leave', 'want.open', 'want.shift', 'want.shifting', 'debt.open', 'debt.news', 'evening.greets', 'evening.bus', 'idle.open'];
 // Choose the line that fits best: every condition true, unsaid, the most particular first; the seed settles a tie.
 export function choose(X, who, beat) {
   const T = tokens(X, who), list = X.D.words.lines[who].filter((l) => l.b === beat && fits(l.if, T));
@@ -270,7 +275,7 @@ export function say(X, who, beat, o) {
     }
   }
   put(X, { do: 'say', who, line: l.id, beat, text: filled(X, who, l.t), aloud: (o && o.aloud) || 'talk' });
-  moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
+  if (!SMALLTALK.some((w) => beat === w || beat.endsWith('.' + w) || beat.includes('ask.'))) moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
   for (const n of l.n || []) {
     const [w, b] = n.split(':');
     say(X, w, b);

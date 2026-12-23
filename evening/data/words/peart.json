@@ -18,10 +18,10 @@
   {"id":"peart.door.open.4","b":"door.open","if":"k:window","d":"in the shop doorway in his slippers, his coat over a cardigan","t":"Pawnshop Window In. Did you hear it? There was a man. I only saw the jacket. I thought I'd best, somebody ought to ring.","c":"k:window"},
   {"id":"peart.door.open.5","b":"door.open","t":"I'm just stepping out, Mr Nowak. It's nothing. It's only to the phone box.","c":"stage:means|stage:going|stage:home|stage:atbox"},
   {"id":"peart.street.open.1","b":"street.open","if":"at:box k:frank","d":"outside the phone box with a ten pence piece in his fingers","t":"Are you ... will you be long in there? Only I've a call to make. It isn't about anything.","c":"k:window|k:blow"},
-  {"id":"peart.street.open.2","b":"street.open","if":"at:box","d":"outside the phone box with a ten pence piece in his fingers","t":"Will you be long? Only there's a window been put in."},
+  {"id":"peart.street.open.2","b":"street.open","if":"at:box k:window","d":"outside the phone box with a ten pence piece in his fingers","t":"Will you be long? Only there's a window been put in."},
   {"id":"peart.street.open.3","b":"street.open","if":"k:window k:frank","d":"stops, and gets the lamp post between them","t":"I'm only walking up to the phone box. I've one in the shop, I know I have. It's got my name on it, that one.","c":"k:window k:frank"},
   {"id":"peart.street.open.4","b":"street.open","if":"k:blow>peart","d":"one hand out in front of him","t":"Don't. I'm only, I'm going home. I'm going home.","c":"k:blow"},
-  {"id":"peart.street.open.5","b":"street.open","d":"stops under the lamp","t":"Mr Nowak. Somebody's put Rita Welburn's window in. I'm walking up to ring.","c":"k:window|k:blow"},
+  {"id":"peart.street.open.5","b":"street.open","d":"stops under the lamp","t":"Mr Nowak. Somebody's put Rita Welburn's window in. I'm walking up to ring.","c":"k:window","if":"k:window"},
   {"id":"peart.street.block.1","b":"street.block","d":"goes to pass him on the wall side, then on the road side","t":"Excuse me. Sorry. If I could just ... sorry."},
   {"id":"peart.street.blockagain.1","b":"street.blockagain","d":"looks at the phone box, and turns round","t":"I'll leave it. I've left the stairs light on, I'll just, I'll go back."},
   {"id":"peart.street.bye.1","b":"street.bye","d":"walks on, faster, one slipper slapping","t":"Right. Yes. Goodnight, then."},
@@ -119,6 +119,8 @@
   {"id":"peart.bye.1","b":"bye","t":"Goodbye, Mr Nowak. Goodbye."},
   {"id":"peart.enough.1","b":"enough","t":"I've somebody to serve.","r":1},
   {"id":"peart.again.1","b":"again","t":"I did say.","r":1},
-  {"id":"peart.other.1","b":"other","t":"I'm not sure what I'd put over that."}
+  {"id":"peart.other.1","b":"other","t":"I'm not sure what I'd put over that."},
+  {"id":"peart.blameself.1","b":"blameself","t":"Me? But I was ... I'm the one that ... Man Accuses Newsagent. No. No, that's not fair, is it?"},
+  {"id":"peart.street.open.6","b":"street.open","d":"stops under the lamp and looks behind him","t":"Oh. I'm only ... somebody's been hurt, Mr Nowak. I'm only walking up to ring.","c":"k:blow|k:wire","if":"!k:window"}
  ]
 }

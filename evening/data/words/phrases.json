@@ -19,7 +19,7 @@
  "hit": { "lamp post": "lamp post", "bins": "row of bins", "gatepost": "gatepost", "wall": "wall", "van": "parked van" },
  "blow": { "hit": "hit", "shove": "shoved", "car": "drove at" },
  "want": { "hook": "Mickey's runs the Hook by Christmas", "rent": "Eighteen pounds by Friday", "alone": "He wants leaving alone", "danny": "Danny Cammack's had his last fare", "own": "He wants something", "nothing": "Nothing" },
- "sold": "sold",
+ "names": { "stranger": "a man off the boats", "frank": "himself" },
  "turnedaside": "That's before the boat. It's not on the way to anywhere.",
  "knows": ["signed", "blow", "peart", "danny", "brenda", "owned", "blame", "want"]
 }

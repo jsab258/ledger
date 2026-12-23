@@ -69,6 +69,7 @@
   {"id":"jason.bye.1","b":"bye","t":"Yeah. See you."},
   {"id":"jason.enough.1","b":"enough","t":"I'm busy.","r":1},
   {"id":"jason.again.1","b":"again","t":"I said.","r":1},
-  {"id":"jason.other.1","b":"other","t":"Eh? You what?"}
+  {"id":"jason.other.1","b":"other","t":"Eh? You what?"},
+  {"id":"jason.blameself.1","b":"blameself","t":"Me? I never! I never touched it! Did somebody say I did? Who said?"}
  ]
 }

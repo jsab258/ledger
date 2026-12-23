@@ -19,6 +19,7 @@ export const SHEILA = {
     if (mode === 'morning') {
       if (S.frank.cut) hold(S, 'sheila', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
       if (S.things.car) hold(S, 'sheila', S.events.find((e) => e.kind === 'crash'), { how: 'found', by: 'frank' }, X.N);
+      if (S.things.window === 'boarded') hold(S, 'sheila', S.events.find((e) => e.id === S.things.deed), { how: 'found', by: null, slots: {} }, X.N);
       if (S.things.watch === 'office') {
         hold(S, 'sheila', happened(S, 'found', { on: null, by: null, what: 'watch' }), { how: 'found', by: null }, X.N);
         S.did.sheilafoundwatch = true;
@@ -65,7 +66,7 @@ export function leaves(X) {
 // The steps, each asked only when there is something to ask: the watch among his money; pounds with no line in the
 // book; Danny's twenty still lying there; then the rent, who is owed, who knows, and what the book says for Wednesday.
 function countOpens(X) {
-  const S = X.S, c = { step: 'open', teller: S.did.sheilaleft ? 'pauline' : 'sheila' };
+  const S = X.S, c = { step: 'open', purse: S.frank.pence, teller: S.did.sheilaleft ? 'pauline' : 'sheila' };
   S.count = c;
   put(X, { do: 'purse', pence: S.frank.pence, on: 'counter' });
   if (S.frank.cut) hold(S, 'sheila', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
@@ -295,7 +296,9 @@ function wants(X, A) {
 // ---------- Pauline ----------
 export const PAULINE = {
   opens(X, mode) {
+    if (mode === 'count') return void countOpens(X);
     sayFirst(X, 'pauline', [mode + '.open', 'idle.open']);
+    person(X, 'pauline').did[mode + 'asked'] = true;
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode;

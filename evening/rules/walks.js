@@ -2,7 +2,7 @@
 // to the box. Jason rides off to Danny. Rita, when it is her own glass and she is upstairs, comes down. Ron looks the
 // other way. Until a call is made or a statement signed, nothing is on paper, and Frank can still reach them.
 import { happened, hold, best } from './minds.js';
-import { put, later, whereIs, person, metres, moment, inStreet, canSee, at } from './stage.js';
+import { put, later, wed, whereIs, person, metres, moment, inStreet, canSee, at } from './stage.js';
 import { minutesIn } from './clock.js';
 import { RUNGS } from './senses.js';
 import { noteDown, learns, lineOf } from './ledger.js';
@@ -137,6 +137,16 @@ export function called(X, who) {
   if (lineOf(S, 'knows:' + who)) noteDown(S, 'day', 'rang:' + who, { line: 'rang', fill: { who }, ink: false });
   S.did['rang:' + who] = true;
   const O = S.officer;
+  if (!wed(X)) {
+    // by day it is taken down there and then: it stands as a signature does
+    S.did.signed = true;
+    S.did['signed:' + who] = true;
+    S.did.anotherdeed = true;
+    if (named) S.did.signednamed = true;
+    r.stage = 'signed';
+    moment(X, who + ' rang the police by day' + (named ? ' with his name' : ''));
+    return;
+  }
   O.calls.push({ by: who, named, min: S.min });
   if (named) O.named = true;
   else O.described = true;

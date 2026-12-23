@@ -13,13 +13,19 @@
   {"id":"haigh.beat.ask.work.1","b":"beat.ask.work","t":"Doors. I try doors. Hundred and sixty, there and back."},
   {"id":"haigh.beat.bye.1","b":"beat.bye","t":"Goodnight, sir. I'll be round again."},
   {"id":"haigh.glass.open.1","b":"glass.open","if":"cause:named seenbylaw","d":"the torch on the glass, then on his face, then on his hands","t":"Now then, Mr Nowak. I was round that corner. I heard it go and I stood and watched the rest. Turn your pockets out on the sill for me.","c":"k:window:saw"},
-  {"id":"haigh.glass.open.2","b":"glass.open","if":"cause:named","d":"the torch on the glass, then on his face","t":"Now then. Would you be Mr Nowak? I've been given that name in connection with this. Turn your pockets out on the sill for me.","c":"k:window k:frank|k:blow"},
+  {"id":"haigh.glass.open.2","b":"glass.open","if":"cause:named k:window","d":"the torch on the glass, then on his face","t":"Now then. Would you be Mr Nowak? I've been given that name in connection with this. Turn your pockets out on the sill for me.","c":"k:window k:frank"},
+  {"id":"haigh.glass.open.6","b":"glass.open","if":"cause:named k:blow !k:window","d":"his torch on Frank's hands, then on his face","t":"Now then. Would you be Mr Nowak? I've had a call to say somebody's been knocked down, and I've been given that name for it.","c":"k:blow"},
+  {"id":"haigh.glass.open.7","b":"glass.open","if":"cause:named k:wire !k:window","d":"his torch on Frank's hands, then on his face","t":"Now then. Would you be Mr Nowak? There's a telephone been pulled out of a wall, and an old lady sat on her stairs. I've been given that name.","c":"k:wire"},
   {"id":"haigh.glass.open.3","b":"glass.open","if":"cause:strong","d":"the torch on the glass, then on his hand","t":"Now then. You're stood by a broken window and you're bleeding. I'd like to hear about that.","c":"k:found|k:window"},
-  {"id":"haigh.glass.open.4","b":"glass.open","if":"cause:weak","d":"the torch on the glass, then on his jacket","t":"Now then. I'm looking for a man in a dark jacket. That's a dark jacket.","c":"k:window"},
+  {"id":"haigh.glass.open.4","b":"glass.open","if":"cause:weak k:window","d":"the torch on the glass, then on his jacket","t":"Now then. I'm looking for a man in a dark jacket. That's a dark jacket.","c":"k:window"},
+  {"id":"haigh.glass.open.8","b":"glass.open","if":"cause:weak","d":"his torch on Frank's jacket","t":"Now then. I'm looking for a man in a dark jacket who's been knocking people down. That's a dark jacket.","c":"k:blow|k:wire"},
   {"id":"haigh.glass.open.5","b":"glass.open","d":"the torch on the glass, then on him","t":"Now then. How long's that been like that?","c":"k:found|k:window"},
-  {"id":"haigh.knock.open.1","b":"knock.open","if":"cause:named","d":"on the step, filling it, his helmet under his arm","t":"Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.","c":"k:window k:frank|k:blow"},
+  {"id":"haigh.knock.open.1","b":"knock.open","if":"cause:named k:window","d":"on the step, filling it, his helmet under his arm","t":"Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.","c":"k:window k:frank"},
+  {"id":"haigh.knock.open.5","b":"knock.open","if":"cause:named k:blow !k:window","d":"on the step, filling it, his helmet under his arm","t":"Mr Nowak. Somebody's been knocked down in this street tonight, and I've been given your name for it. I'll not say by who. Show us your hands.","c":"k:blow"},
+  {"id":"haigh.knock.open.6","b":"knock.open","if":"cause:named k:wire !k:window","d":"on the step, filling it, his helmet under his arm","t":"Mr Nowak. There's an old lady over there with her telephone hanging off the wall. I've been given your name for that. I'll not say by who.","c":"k:wire"},
   {"id":"haigh.knock.open.2","b":"knock.open","if":"cause:strong","d":"on the step, his torch still lit and pointing at the floor","t":"Sorry to knock. There's a window in at the pawnshop, and there's a spot of blood on the sill and another on your step. Show us your hand, would you?","c":"k:found"},
-  {"id":"haigh.knock.open.3","b":"knock.open","if":"cause:weak","d":"on the step, his book out","t":"Sorry to knock. There's a window in at the pawnshop. A man in a dark jacket, I'm told, and yours is the only light on this side. Have you been out?","c":"k:window"},
+  {"id":"haigh.knock.open.3","b":"knock.open","if":"cause:weak k:window","d":"on the step, his book out","t":"Sorry to knock. There's a window in at the pawnshop. A man in a dark jacket, I'm told, and yours is the only light on this side. Have you been out?","c":"k:window"},
+  {"id":"haigh.knock.open.7","b":"knock.open","if":"cause:weak","d":"on the step, his book out","t":"Sorry to knock. Somebody's been knocked down out there, by a man in a dark jacket, I'm told. Have you been out?","c":"k:blow|k:wire"},
   {"id":"haigh.knock.open.4","b":"knock.open","d":"on the step, his book out","t":"Sorry to knock, sir. There's a window in at the pawnshop, I've just come on it. Did you hear anything?","c":"k:found"},
   {"id":"haigh.deny.pockets.1","b":"deny.pockets","t":"'In... all... evening.' Right. Then you'll not mind turning your pockets out."},
   {"id":"haigh.blame.pockets.1","b":"blame.pockets","t":"'Mr Nowak... says... {of}.' I'll go and see him. I'd still like your pockets turned out.","c":"k:blame"},
@@ -92,6 +98,7 @@
   {"id":"haigh.bye.1","b":"bye","t":"Goodnight, sir."},
   {"id":"haigh.enough.1","b":"enough","t":"I've a round to finish.","r":1},
   {"id":"haigh.again.1","b":"again","t":"I've written that down.","r":1},
-  {"id":"haigh.other.1","b":"other","t":"I'm not with you, sir."}
+  {"id":"haigh.other.1","b":"other","t":"I'm not with you, sir."},
+  {"id":"haigh.blameself.1","b":"blameself","t":"I'd want to see that written down, sir. I'd want it for the canteen."}
  ]
 }

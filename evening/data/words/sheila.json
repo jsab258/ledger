@@ -138,6 +138,7 @@
   {"id":"sheila.count.line.words.1","b":"count.line.words","d":"writes it, and blots it","t":"That's what you said, so that's what it says."},
   {"id":"sheila.count.line.blank.1","b":"count.line.blank","t":"Then I'll initial it blank, so nobody can fill it in after."},
   {"id":"sheila.count.bye.1","b":"count.bye","if":"rentpaid","d":"her coat again, the same button","t":"That's the bus. Friday, love. There'll be another eighteen by next one."},
-  {"id":"sheila.count.bye.2","b":"count.bye","d":"her coat again, the same button","t":"That's the bus. I'll be in at half past eight. Turn that fire off."}
+  {"id":"sheila.count.bye.2","b":"count.bye","d":"her coat again, the same button","t":"That's the bus. I'll be in at half past eight. Turn that fire off."},
+  {"id":"sheila.blameself.1","b":"blameself","t":"I was on the thirty-five bus. I've the ticket, if you want it for the book."}
  ]
 }

@@ -187,6 +187,6 @@
   {"id":"frank.any.count.blank.1","w":"*","m":"count","a":"blank","if":"step:line","k":5,"s":"Leave it blank.","t":"Leave it.","n":183},
   {"id":"frank.any.any.shove.1","w":"*","m":"*","a":"shove","hands":1,"k":2,"s":"Shove","not":"","if":"!step:watch !step:nine !step:twenty !step:line","n":184},
   {"id":"frank.any.any.hit.1","w":"*","m":"*","a":"hit","hands":1,"k":1,"s":"Hit","if":"!step:watch !step:nine !step:twenty !step:line","n":185},
-  {"id":"frank.any.any.leave.1","w":"*","m":"*","a":"leave","not":"","k":-5,"s":"I'll let you get on.","t":"I'll let you get on.","if":"!step:watch !step:nine !step:twenty !step:line !law","n":186}
+  {"id":"frank.any.any.leave.1","w":"*","m":"*","a":"leave","not":"","k":-5,"s":"I'll let you get on.","t":["I'll let you get on.","I won't keep you.","Right. I'd best be off.","I'll leave you to it.","Another time, then.","I'll not hold you up."],"if":"!step:watch !step:nine !step:twenty !step:line !law","n":186}
  ]
 }

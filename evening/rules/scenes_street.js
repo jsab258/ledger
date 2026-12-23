@@ -24,6 +24,11 @@ export function press(X, who, A) {
     return void endTalk(X);
   }
   let act = A.act, afraid = false;
+  if (act === 'blame' && A.about === who) {
+    warm(X, who, -N.word.lieCosts);
+    moment(X, 'told ' + who + ' it was ' + who);
+    return void sayFirst(X, who, ['blameself']);
+  }
   if (act === 'truth') ownsUp(X, who);
   if (act === 'quiet') act = 'ask';
   const n = N.people[who];
@@ -291,6 +296,11 @@ export const HAIGH = {
     }
     sayFirst(X, 'haigh', [mode + '.open']);
     if (mode === 'afternoon') {
+      const paper = S.events.filter((e) => e.kind === 'signed').pop();
+      if (paper) {
+        hold(S, 'haigh', paper, { how: 'party', by: paper.by }, X.N);
+        for (const w of ['sheila', 'pauline', 'ron']) if (['mickeys', 'rank'].includes(whereIs(X, w))) hold(S, w, paper, { how: 'heard', by: null, sure: X.N.sure.heardSaid }, X.N);
+      }
       noteDown(S, 'day', 'afternoon', { line: S.did.signednamed ? 'afternoon.signed' : 'afternoon.unsigned' });
       if (S.did.signednamed) learns(S, 'somebody', 'said', 'somebody.signed', {});
     }
@@ -363,6 +373,10 @@ export function taken(X, does) {
   put(X, { do: 'person', who: 'haigh', what: 'takes him to the station' });
   moment(X, 'spent the night at the station');
   endTalk(X);
+  if (!does.owned || does.hard) {
+    S.did.friday = true;
+    noteDown(S, 'open', 'friday', { line: 'bail' });
+  }
   X.skipTo = does.owned && !does.hard ? Math.max(S.min + N.constable.ownedUpHome, S.min) : does.hard ? N.constable.cellUntilHard : N.constable.cellUntil;
   X.skipWhy = 'station';
 }

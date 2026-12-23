@@ -5,6 +5,7 @@ import { threatens, offers, blames, denies, ownsUp, strikes } from './deeds.js';
 import { SCENES } from './scenes.js';
 import { minutesIn } from './clock.js';
 import { happened, hold } from './minds.js';
+import { roll } from './base.js';
 
 export function openTalk(X, who, mode, o) {
   const S = X.S;
@@ -12,7 +13,6 @@ export function openTalk(X, who, mode, o) {
   S.knows[who] = true;
   put(X, { do: 'talk', who, mode, open: true });
   put(X, { do: 'clock', runs: false });
-  moment(X, 'talk ' + who + ' ' + mode);
   const scene = SCENES[who];
   if (scene.opens) scene.opens(X, mode);
   else sayFirst(X, who, [mode + '.open', 'open']);
@@ -30,19 +30,21 @@ export function menu(X) {
   const S = X.S, t = S.talk;
   if (!t) return [];
   const T = tokens(X, t.who);
-  const all = X.D.words.frank.filter((c) => (c.w === t.who || (c.w === '*' && !(c.not || '').split(' ').includes(t.who))) && c.m.split(' ').some((m) => m === t.mode || m === '*') && fits(c.if, T) && (!t.used[c.id] || c.r));
+  const all = X.D.words.frank.filter((c) => (c.w === t.who || (c.w === '*' && !(c.not || '').split(' ').includes(t.who))) && c.m.split(' ').some((m) => m === t.mode || m === '*') && fits(c.if, T) && (!t.used[c.id] || c.r) && !(c.a === 'ask' && S.asked[c.id]));
   const by = (a, b) => (b.k || 0) - (a.k || 0) || (a.n < b.n ? -1 : 1);
   const says = all.filter((c) => !c.hands && c.a !== 'leave').sort(by).slice(0, X.N.talk.choicesAtMost);
   const does = all.filter((c) => c.hands).sort(by);
   const leave = all.filter((c) => c.a === 'leave').sort(by).slice(0, 1);
-  return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: c.t || null, hands: !!c.hands }));
+  return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: Array.isArray(c.t) ? c.t[0] : c.t || null, hands: !!c.hands }));
 }
 // Taking one of them, or his own words read into the same shape (hear.js).
 export function chosen(X, id) {
   const c = X.D.words.frank.find((x) => x.id === id);
   if (!c) return false;
   X.S.talk.used[c.id] = true;
-  answer(X, { act: c.a, about: c.o || null, pence: c.p === 'all' ? X.S.frank.pence : c.p ? X.N.money[c.p] || X.N.witness[c.p] : null, words: c.t || null, hands: !!c.hands, id: c.id });
+  X.S.asked[c.id] = (X.S.asked[c.id] || 0) + 1;
+  const words = Array.isArray(c.t) ? c.t[Math.floor(roll(X.S.seed, c.id + X.S.asked[c.id], X.N) * c.t.length)] : c.t || null;
+  answer(X, { act: c.a, about: c.o || null, pence: c.p === 'all' ? X.S.frank.pence : c.p ? X.N.money[c.p] || X.N.witness[c.p] : null, words, hands: !!c.hands, id: c.id });
   return true;
 }
 export function answer(X, A) {
@@ -87,6 +89,10 @@ export function generic(X, who, A) {
       offers(X, who, A.pence, false);
       speak('pay');
     }
+  } else if (A.act === 'blame' && A.about === who) {
+    warm(X, who, -X.N.word.lieCosts);
+    moment(X, 'told ' + who + ' it was ' + who);
+    speak('blameself');
   } else if (A.act === 'blame') {
     blames(X, who, A.about || 'darren');
     speak('blame.' + A.about, 'blame');

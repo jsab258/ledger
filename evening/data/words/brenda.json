@@ -110,6 +110,7 @@
   {"id":"brenda.bye.1","b":"bye","t":"Ta-ra, love."},
   {"id":"brenda.enough.1","b":"enough","t":"I've a queue, love.","r":1},
   {"id":"brenda.again.1","b":"again","t":"I've told you that one. I'm sorry, I do that.","r":1},
-  {"id":"brenda.other.1","b":"other","t":"You what, love? I've got the tap on."}
+  {"id":"brenda.other.1","b":"other","t":"You what, love? I've got the tap on."},
+  {"id":"brenda.blameself.1","b":"blameself","t":"Me? With these feet?"}
  ]
 }

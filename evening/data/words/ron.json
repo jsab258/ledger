@@ -94,6 +94,7 @@
   {"id":"ron.bye.1","b":"bye","t":"Boss.","r":1},
   {"id":"ron.enough.1","b":"enough","t":"I'll do the step, boss.","r":1},
   {"id":"ron.again.1","b":"again","t":"I've said, boss.","r":1},
-  {"id":"ron.other.1","b":"other","t":"I'm not with you, boss."}
+  {"id":"ron.other.1","b":"other","t":"I'm not with you, boss."},
+  {"id":"ron.blameself.1","b":"blameself","t":"No, boss."}
  ]
 }

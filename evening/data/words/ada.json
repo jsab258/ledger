@@ -134,6 +134,7 @@
   {"id":"ada.bye.1","b":"bye","t":"Mind how you go."},
   {"id":"ada.enough.1","b":"enough","t":"I've the window to see to.","r":1},
   {"id":"ada.again.1","b":"again","t":"I said, Mr Nowak.","r":1},
-  {"id":"ada.other.1","b":"other","t":"You'll have to say that plainer. I'm seventy-eight."}
+  {"id":"ada.other.1","b":"other","t":"You'll have to say that plainer. I'm seventy-eight."},
+  {"id":"ada.blameself.1","b":"blameself","t":"I am seventy-eight, Mr Nowak, and I was looking straight at you."}
  ]
 }

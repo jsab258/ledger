@@ -21,6 +21,7 @@ export function hold(S, who, ev, o, N) {
   const sure = o.sure === undefined ? sureOf(o.rung || 0, N) || N.sure[o.how] || N.sure.party : o.sure;
   if (mine) {
     // the same thing caught better: it firms up, it never weakens
+    if (o.by && !mine.by && sure >= mine.sure) mine.by = o.by;
     if (sure > mine.sure) Object.assign(mine, { sure, rung: o.rung || mine.rung, by: o.by || mine.by, how: o.how, fromMin: S.min });
     mine.slots = Object.assign({}, mine.slots, o.slots || {});
     return mine;

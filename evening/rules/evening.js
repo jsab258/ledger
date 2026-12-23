@@ -29,7 +29,7 @@ export function begin(D, seed) {
     want: { kind: null, words: null, own: false, message: null },
     people: {}, knows: {}, holds: {}, events: [], told: [], resolve: {}, menace: N.report.menace,
     officer: { calls: [], comesAt: null, at: null, named: false, described: false, done: false, asked: false, warned: false, missed: false, notes: [], rounds: [] },
-    due: [], flows: [], owed: [], ledger: [], said: {}, did: {}, moments: [], faults: [], talk: null, trip: null, count: null, danny: null, brenda: null
+    due: [], flows: [], owed: [], ledger: [], said: {}, asked: {}, did: {}, moments: [], faults: [], talk: null, trip: null, count: null, danny: null, brenda: null
   };
   for (const who in N.people) S.people[who] = { regard: N.people[who].regard, afraid: false, paid: 0, down: false, put: null, window: null, did: {} };
   for (const who of ['sheila', 'ron', 'pauline', 'darren', 'jason', 'brenda']) S.knows[who] = true;
@@ -503,7 +503,7 @@ const WHAT = {
   },
   afternoon(X) {
     const S = X.S;
-    if (S.did.arrested || S.did.cautioned) return;
+    if (S.did.arrested && !S.did.anotherdeed) return;
     if (S.did.signednamed || S.officer.calls.length || S.did.signed) S.did.constablewaits = true;
   },
   card(X) {
@@ -567,7 +567,6 @@ function frank(X, f) {
     if (was === 'ritas' && S.things.deed && wed(X)) watched(X, 'left');
     S.frank.at = f.at;
     S.frank.asleep = false;
-    moment(X, 'was at ' + f.at + (wed(X) ? ' on Wednesday' : ' on Thursday'));
   }
 }
 function crash(X, c) {

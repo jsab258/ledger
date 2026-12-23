@@ -99,6 +99,7 @@
   {"id":"danny.bye.1","b":"bye","t":"Ta-ra, nephew."},
   {"id":"danny.enough.1","b":"enough","t":"I've people waiting.","r":1},
   {"id":"danny.again.1","b":"again","t":"I've done that one, nephew.","r":1},
-  {"id":"danny.other.1","b":"other","t":"I've no idea what that means and I'm going to tell everybody you said it."}
+  {"id":"danny.other.1","b":"other","t":"I've no idea what that means and I'm going to tell everybody you said it."},
+  {"id":"danny.blameself.1","b":"blameself","t":"Me? I'd have used the door, nephew. I've got a key to most things."}
  ]
 }

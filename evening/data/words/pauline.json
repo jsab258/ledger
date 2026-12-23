@@ -7,7 +7,7 @@
   "never": "Never reads the book out to a stranger. Never says a thing against one of the firm to anybody outside it. Never calls him by his name yet."
  },
  "lines": [
-  {"id":"pauline.fare.open.1","b":"fare.open","if":"!i:asked1","d":"the telephone under her chin, the microphone in her hand","t":"Car two, that's you. Rita Welburn, the pawnshop, for her sister's on Fairview. Up past the chapel, second left, the house with the slippers on the step. Three pounds. Kevin, not you, stay where you are. She's stood out there with her bag now and she charges for waiting."},
+  {"id":"pauline.fare.open.1","b":"fare.open","if":"!i:fareasked","d":"the telephone under her chin, the microphone in her hand","t":"Car two, that's you. Rita Welburn, the pawnshop, for her sister's on Fairview. Up past the chapel, second left, the house with the slippers on the step. Three pounds. Kevin, not you, stay where you are. She's stood out there with her bag now and she charges for waiting."},
   {"id":"pauline.fare.open.2","b":"fare.open","d":"her hand over the telephone","t":"Car two, she's still stood there. I can see her from here and she can see me. Are you taking her or am I telling her there's a bus?"},
   {"id":"pauline.fare.yes.1","b":"fare.yes","t":"Seventeen forty-five, car two, Welburn. There. You're in the book. Mind the clutch, she bites at the top."},
   {"id":"pauline.fare.no.1","b":"fare.no","t":"Right. That's three pounds I've just watched walk to a bus stop. ... No, Kevin, he's not. He's looking at the wall."},
@@ -98,6 +98,7 @@
   {"id":"pauline.count.line.words.1","b":"count.line.words","t":"... with nothing after it. There. That's wrote."},
   {"id":"pauline.count.line.blank.1","b":"count.line.blank","t":"Blank. She'll not like it. She'll initial it."},
   {"id":"pauline.count.bye.1","b":"count.bye","if":"radio","t":"Seventeen thirty. That's me. Car one, are you out of your bed?"},
-  {"id":"pauline.count.bye.2","b":"count.bye","t":"Half past five. I've cars to answer. Go and see how she is."}
+  {"id":"pauline.count.bye.2","b":"count.bye","t":"Half past five. I've cars to answer. Go and see how she is."},
+  {"id":"pauline.blameself.1","b":"blameself","t":"Me? I was in the bath with my feet up the taps. Who've you been talking to?"}
  ]
 }
