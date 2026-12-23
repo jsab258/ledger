@@ -191,7 +191,12 @@ export function keepsHisWord(X, to) {
       r.kept = true;
       r.signs = 'no';
       const ev = happened(S, 'promise', { on: who, kept: true, to: told === 'rita' ? 'rita' : S.events.find((e) => e.id === r.ev).on });
-      if (canSee(X, who, S.frank.at) || who === 'peart') hold(S, who, ev, { how: 'saw', by: 'frank', sure: X.N.sure.known }, X.N);
+      if (canSee(X, who, S.frank.at) || who === 'peart') {
+        hold(S, who, ev, { how: 'saw', by: 'frank', sure: X.N.sure.known }, X.N);
+        // what the witness has to tell of now is that he went over and said it
+        const said = S.events.filter((e) => e.kind === (told === 'rita' ? 'owned' : 'sorry')).pop(), hers = S.holds[who].find((h) => h.ev === r.ev);
+        if (said) hold(S, who, said, { how: 'saw', by: 'frank', sure: X.N.sure.known, slots: Object.assign({}, hers && hers.slots) }, X.N);
+      }
       noteDown(S, 'day', 'kept:' + who, told === 'rita' ? { line: 'promise.kept', fill: { who } } : { line: 'promise.keptblow', fill: { who, on: ev.to } });
       moment(X, 'kept his word to ' + who);
     }

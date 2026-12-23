@@ -75,6 +75,8 @@ export const HARD = {
   'haigh.afternoon.hit.3': (e) => officerNoSheila(e).pick('hit'),
   'haigh.thanks.2': (e) => say('Thank you, constable')(officerNoSheila(e)),
   'pauline.count.knows.window.1': (e) => { e.rank('nothing').burgle('coat', 1262, true).home().day().talk().do({ go: 'quay' }).until(2400, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); return e.until(2495, (x) => x.S.talk && x.S.talk.mode === 'count').talk(); },
+  'rita.boards.open.2': (e) => { e.rank('nothing').burgle('coat', 1262, true); e.hand('putback', 'watch'); e.talk().home().day().talk(); e.do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); return e; },
+  'rita.step.open.5': (e) => { e.talk().until(1066, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('yes').pick('ask:watch').pick('ask:who').talk(); e.do({ go: 'rank' }).until(1140, (x) => x.S.talk).talk(); e.until(1140, (x) => x.S.talk).talk(); e.home().until(1388).talk(); e.do({ go: 'ritas' }).talk(); e.hand('break', 'window', 'stone').talk(); for (let i = 0; i < 8 && !e.S.talk; i++) { e.do({ time: 4 }); e.hand('talk', 'rita'); } return e; },
   'danny.counter.open.7': (e) => noSheila(e).pick('threaten').pick('take'),
   'pauline.count.short.2': (e) => { e.talk().until(1066, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); e.burgle('stone', 1262, true).home().day().talk(); e.do({ go: 'ritas' }).hand('talk', 'rita').pick('truth').pick('glasspart').talk(); e.home().until(2000).talk(); e.hand('talk', 'sheila').pick('hit'); e.until(2400, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); return e.until(2491, (x) => x.S.talk && x.S.talk.mode === 'count').talk(); },
   'danny.counter.truth.want.2': (e) => noSheila(e).pick('truth', 'yes'),

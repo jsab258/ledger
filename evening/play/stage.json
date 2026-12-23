@@ -16,7 +16,7 @@
   "car": { "day": "", "dusk": "", "dark": "" },
   "station": { "day": "", "dusk": "", "dark": "" }
  },
- "here": { "sheila": "Sheila is at her desk.", "pauline": "Pauline is on the radio.", "ron": "Ron is by the door.", "jason": "A thin lad with a bike is leaning on the box, writing on his hand.", "darren": "Darren Milner is here with his collar up.", "brenda": "Brenda is on her step.", "rita": "Rita Welburn is here.", "danny": "Danny Cammack is on the counter." },
+ "here": { "sheila": "Sheila is at her desk.", "sheila@pearts": "Sheila is at the counter, counting her pension.", "pauline": "Pauline is on the radio.", "ron": "Ron is by the door.", "jason": "A thin lad with a bike is leaning on the box, writing on his hand.", "darren": "Darren Milner is here with his collar up.", "brenda": "Brenda is on her step.", "rita": "Rita Welburn is here.", "danny": "Danny Cammack is on the counter." },
  "person": {
   "ada|knocks on her window and points at her door": "A knuckle on glass, across the road. An old woman at her window. She points at him, and then at her own door.",
   "peart|takes in his board": "A man in a cardigan is unhooking the board outside the newsagent's.",

@@ -1184,6 +1184,8 @@
   {"with":"sheila","mode":"morning","text":"I didn't break it","act":"deny"},
   {"with":"pauline","mode":"fare","text":"who is Rita?","act":"ask","about":"rita"},
   {"with":"pauline","mode":"fare","text":"wait a minute","act":"wait"},
-  {"with":"pauline","mode":"last","text":"no I'm tired","act":"no"}
+  {"with":"pauline","mode":"last","text":"no I'm tired","act":"no"},
+  {"with": "ron", "mode": "idle", "text": "Danny Cammack can go to hell", "act": "ask", "about": "danny"},
+  {"with": "ron", "mode": "idle", "text": "Go to hell, Ron", "act": "insult"}
  ]
 }

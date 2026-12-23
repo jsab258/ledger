@@ -30,7 +30,7 @@ export function placeText(S, D, G) {
   if (at === 'mickeys' && light !== 'day' && whereIs(X_OF(S, D), 'ron') !== 'rank') t = p.bare;
   if (at === 'pearts' && light === 'dark' && late) t = p.late;
   const here = [];
-  if (D.street.places[at] && !D.street.places[at].away) for (const who in G.here) if (whereIs(X_OF(S, D), who) === at && !S.people[who].down && !(who === 'rita' && at === 'ritas' && S.min < N.clock.thursdayFrom && S.min > N.day.ritaBack)) here.push(G.here[who]);
+  if (D.street.places[at] && !D.street.places[at].away) for (const who in G.here) if (D.people[who] && whereIs(X_OF(S, D), who) === at && !S.people[who].down && !(who === 'rita' && at === 'ritas' && S.min < N.clock.thursdayFrom && S.min > N.day.ritaBack)) here.push(G.here[who + '@' + at] || G.here[who]);
   if (at === 'mickeys' && whereIs(X_OF(S, D), 'ron') === 'rank' && light === 'day') here.push('Ron is out on the rank.');
   return [t].concat(here).join(' ');
 }

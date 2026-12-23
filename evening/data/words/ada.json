@@ -209,6 +209,8 @@
   {"id":"ada.door.deny.loses.2","b":"door.deny.loses","if":"sawleave","p":1,"t":"You were walking past it. Well, I can't say you weren't. I'll tell them there's a hole, and that a man went by. I'll not put a name to what I didn't see."},
   {"id":"ada.door.blame.loses.2","b":"door.blame.loses","if":"sawleave","p":1,"c":"k:blame","t":"{of}. I never saw {of}. I never saw it go in at all, if I'm to be fair. I'll tell them there's a hole, and I'll tell them what you've said."},
   {"id":"ada.ask.work.1","b":"ask.work","r":1,"t":"I've the window. It isn't a job, but I've never been late for it."},
-  {"id":"ada.ask.cold.1","b":"ask.cold","r":1,"t":"The draught in this hall is older than I am, Mr Nowak. We've an understanding."}
+  {"id":"ada.ask.cold.1","b":"ask.cold","r":1,"t":"The draught in this hall is older than I am, Mr Nowak. We've an understanding."},
+  {"id":"ada.idle.open.12","b":"idle.open","if":"pm i:met","r":1,"t":"What is it, Mr Nowak? I've a chop on."},
+  {"id":"ada.idle.open.13","b":"idle.open","if":"pm i:met","r":1,"d":"one hand on the door","t":"I've not moved, and neither has the street. What is it?"}
  ]
 }

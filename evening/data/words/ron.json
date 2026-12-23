@@ -22,7 +22,7 @@
   {"id":"ron.door.open.2","b":"door.open","if":"k:blow:saw","d":"has his face to the water","t":"You want to wash that hand.","c":"k:blow"},
   {"id":"ron.door.open.3","b":"door.open","if":"wed early","t":"Boss. Nowt doing.","r":1,"p":-1},
   {"id":"ron.door.open.4","b":"door.open","if":"wed late","t":"I'm off at eleven. Door's on the latch.","r":1,"p":-1},
-  {"id":"ron.door.open.5","b":"door.open","if":"torch","t":"There's a torch up at Rita's. Been there a minute."},
+  {"id":"ron.door.open.5","b":"door.open","if":"torch","t":"There's a torch up at Rita's. Been there a minute.","p":3},
   {"id":"ron.about.ada.1","b":"about.ada","t":"Ada's sat at her glass.","r":1},
   {"id":"ron.about.no.ada.1","b":"about.no.ada","t":"Ada's not at her glass. Lamp's on behind.","r":1},
   {"id":"ron.about.peart.1","b":"about.peart","t":"Somebody stood up at Peart's. That'll be Peart.","r":1},

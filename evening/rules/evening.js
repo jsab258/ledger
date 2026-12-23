@@ -45,7 +45,7 @@ export function begin(D, seed) {
   hold(S, 'pauline', out, { how: 'told', from: 'rita', fromHold: mine.id, by: 'rita', sure: N.sure.heardSaid, hop: 1 }, N);
   S.officer.rounds = N.constable.beatAtGlass.map((m, i) => wobble(m, N.constable.beatWobble, seed, 'round' + i, N));
   for (const m of [C.rank - C.jasonTellsDannyAfter, C.rank, C.sheilaIn, C.danny, C.darrenBack]) at(X, m, 'now'); // somebody may be there to speak to him
-  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
+  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, constablesNote: C.constablesNote, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
   for (const what in day) at(X, day[what], what);
   S.officer.rounds.forEach((m) => at(X, m, 'round'));
   for (const [list, name] of [[N.windows.adaAway, 'adaAway'], [N.windows.peartStands, 'peartStands']]) list.forEach((g, i) => {
@@ -305,6 +305,15 @@ const WHAT = {
     if (S.things.window !== 'whole') ritaFinds(X);
 
   },
+  // He has a man for it, and her watch in an envelope as like as not: he puts a line through her door before he goes home.
+  constablesNote(X) {
+    const S = X.S, h = best(S, 'haigh', 'owned') || best(S, 'haigh', 'window', (x) => x.by === 'frank');
+    if (!S.did.nightin && !S.did.cautioned) return;
+    if (!h || S.things.window === 'whole') return;
+    if (!best(S, 'rita', 'window')) hold(S, 'rita', S.events.find((e) => e.id === S.things.deed), { how: 'found', by: null }, X.N);
+    tellOwn(X, 'haigh', 'rita', h, 'a note through her door');
+    S.did.ritanote = true;
+  },
   ritaUp(X) {
     if (X.S.things.window !== 'whole' && !best(X.S, 'rita', 'window')) ritaFinds(X);
   },
@@ -313,9 +322,9 @@ const WHAT = {
     const h = best(S, 'rita', 'window', (x) => x.how !== 'guess');
     put(X, { do: 'person', who: 'rita', what: 'is on the telephone' });
     if (h) tellOwn(X, 'rita', 'danny', h, 'the telephone');
-    const o = best(S, 'rita', 'ritaout');
+    const o = S.things.brokeAt < X.N.day.ritaBack ? best(S, 'rita', 'ritaout') : null; // it was done over her head: who knew she was out is neither here nor there
     if (o) tellOwn(X, 'rita', 'danny', o, 'the telephone');
-    const f = best(S, 'rita', 'fare');
+    const f = o ? best(S, 'rita', 'fare') : null;
     if (f) tellOwn(X, 'rita', 'danny', f, 'the telephone');
     const w = best(S, 'rita', 'owned');
     if (w) tellOwn(X, 'rita', 'danny', w, 'the telephone');
@@ -511,7 +520,7 @@ const WHAT = {
     if (person(X, 'jason').paid >= N.witness.jasonPrice) hold(S, 'danny', happened(S, 'fiver', { on: 'jason', by: null }), { how: 'saw', by: null, sure: N.sure.known }, N);
     S.did.dannywaits = true;
     const w = best(S, 'danny', 'window', (h) => h.how === 'told');
-    if (!ev || !w || w.by) return;
+    if (!ev || !w || w.by || S.things.brokeAt >= N.day.ritaBack) return;
     const why = [w.id], out = best(S, 'danny', 'ritaout'), fare = best(S, 'danny', 'fare');
     const F = [], Dn = [];
     if (out) {

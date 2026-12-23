@@ -24,10 +24,12 @@ export function thinned(h, order, fills, seedRoll, N) {
   return { slots, lost, sure: h.sure * N.tell.hopTimes, hop: h.hop + 1 };
 }
 // A witness who has been stopped, or is sleeping on it, says nothing of that night to anybody. Once Frank has kept his
-// word it is a story like any other.
+// word the story is that he went over and said so; what she saw that night she keeps.
 export function holdsTongue(S, a, h) {
   const r = S.resolve[a];
-  return !!r && (r.stage === 'stopped' || r.stage === 'waiting') && !r.kept && (r.ev === h.ev || ['owned', 'ownedblow', 'denied', 'blame', 'bribe', 'promise'].includes(h.kind));
+  if (!r || (r.stage !== 'stopped' && r.stage !== 'waiting')) return false;
+  if (r.kept) return r.ev === h.ev;
+  return r.ev === h.ev || ['owned', 'ownedblow', 'denied', 'blame', 'bribe', 'promise'].includes(h.kind);
 }
 export function tell(S, D, a, b, held, where) {
   const h = held.shaken ? Object.assign({}, held, { by: null }) : held; // what he is no longer sure of he does not pass on

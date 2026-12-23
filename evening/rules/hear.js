@@ -79,6 +79,8 @@ export function read(text, S, D) {
     if (r.act === 'blame') {
       if (name && name.id !== 'frank' && name.id !== t.who) weigh(own + W.name, () => out('blame', { about: name.id }));
     } else if (r.act === 'pay') weigh(own, () => out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice) }));
+    // hard words about somebody who is not here are talk of that somebody
+    else if (r.act === 'insult' && name && name.id !== t.who && name.id !== 'frank') weigh(own, () => out('ask', { about: name.id }));
     else weigh(own, () => out(r.act, { about: r.about || about || null }));
   }
   // how much: of what, depends who he is looking at

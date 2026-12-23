@@ -48,10 +48,10 @@
   {"id":"brenda.ride.story.none.1","b":"ride.story.none","t":"Do you know, I've not got one thing on you. Three days! I've had people off that boat I could do you their whole operation by dinner time. You want to get out more, love."},
   {"id":"brenda.ride.correct.1","b":"ride.correct","d":"has stopped rubbing her foot","t":"How do you mean, it wasn't? ... I said a brick because I was told a brick. You'd have to have been stood there to know it wasn't a brick. ... Ooh, love. Mind that kerb.","if":"k:window wronghow","c":"k:owned"},
   {"id":"brenda.ride.correct.2","b":"ride.correct","d":"has stopped rubbing her foot","t":"How do you know what he took? It's not been in the paper. ... You'd have to have been stood there. ... Ooh, love. Mind that kerb.","c":"k:owned"},
-  {"id":"brenda.ride.whotold.1","b":"ride.whotold","if":"tells:window|tells:owned k:window:told|k:owned:told","t":"{winsrc}! Who do you think? And I'd have had it anyway by dinner, off three other people, and they'd none of them have got it right.","c":"k:window|k:owned"},
-  {"id":"brenda.ride.whotold.2","b":"ride.whotold","if":"tells:want k:want:told","t":"{wantsrc}. For a bag of scraps. That's what you go for, love, a bag of scraps.","c":"k:want"},
-  {"id":"brenda.ride.whotold.3","b":"ride.whotold","if":"tells:crash k:crash:told","t":"{crashsrc}. But I'd heard it go, so I only wanted the name.","c":"k:crash"},
-  {"id":"brenda.ride.whotold.4","b":"ride.whotold","if":"tells:blow k:blow:told","t":"{blowsrc}. And I'm sorry I asked.","c":"k:blow"},
+  {"id":"brenda.ride.whotold.1","b":"ride.whotold","if":"tells:window|tells:owned told:tale","t":"{talesrc}! Who do you think? And I'd have had it anyway by dinner, off three other people, and they'd none of them have got it right.","c":"k:window|k:owned"},
+  {"id":"brenda.ride.whotold.2","b":"ride.whotold","if":"tells:want told:tale","t":"{talesrc}. For a bag of scraps. That's what you go for, love, a bag of scraps.","c":"k:want"},
+  {"id":"brenda.ride.whotold.3","b":"ride.whotold","if":"tells:crash told:tale","t":"{talesrc}. But I'd heard it go, so I only wanted the name.","c":"k:crash"},
+  {"id":"brenda.ride.whotold.4","b":"ride.whotold","if":"tells:blow told:tale","t":"{talesrc}. And I'm sorry I asked.","c":"k:blow"},
   {"id":"brenda.ride.truth.1","b":"ride.truth","d":"puts her shoe down on the floor of the car","t":"You never. ... You're telling me that? Me? You know I can't, I'll burst, I've a shop. ... Why did you? No, don't. Tell me tomorrow. Let me get this one out first.","c":"k:owned"},
   {"id":"brenda.ride.deny.1","b":"ride.deny","t":"No, course not, love. I said that. I said, he's got a nice open face, he'd never. I'll tell them you said so.","if":"tells:window|tells:blame|tells:owned"},
   {"id":"brenda.ride.blame.1","b":"ride.blame","t":"{of}? No! Is that right? Did you see it happen? Well, I'll have to go back now and tell it all again from the beginning.","c":"k:blame"},
@@ -60,7 +60,7 @@
   {"id":"brenda.ride.bye.1","b":"ride.bye","t":"I'll shut up for a bit. I will. Watch me."},
   {"id":"brenda.ride.enough.1","b":"ride.enough","t":"Is this it? That's his door. Look at that brass."},
   {"id":"brenda.idle.open.1","b":"idle.open","if":"wed","d":"swilling her step down, sleeves up","t":"Now then. Cod, haddock, or just the news? I've sold the cod."},
-  {"id":"brenda.idle.open.2","b":"idle.open","if":"thu k:window k:frank","d":"stops with the knife in the haddock","t":"Morning, love. ... I'm not looking at you. I'm looking at this fish.","c":"k:window k:frank"},
+  {"id":"brenda.idle.open.2","b":"idle.open","if":"thu k:window k:frank","d":"stops with the knife in the haddock","t":"Oh. It's you, love. ... I'm not looking at you. I'm looking at this fish.","c":"k:window k:frank"},
   {"id":"brenda.idle.open.3","b":"idle.open","if":"thu boards","t":"Have you seen Rita's? I've been out on my step four times to look and I've had to serve people in between.","c":"boards"},
   {"id":"brenda.idle.open.4","b":"idle.open","if":"thu !pm","t":"Morning, next door. You look like you've slept on a rope.","p":-1},
   {"id":"brenda.idle.open.5","b":"idle.open","t":"Now then, love.","r":1,"p":-2,"if":"i:met"},
@@ -159,6 +159,7 @@
   {"id":"brenda.ride.putright.1","b":"ride.putright","d":"takes it in with her mouth open, and shuts it","t":"One pane, and one watch. ... Is that all it was? I'll have to go round everybody now and take bits off.","c":"k:owned"},
   {"id":"brenda.ride.putright.2","b":"ride.putright","if":"wronghow","t":"What, no brick? ... I've done it with a brick in front of the whole queue, love. I held a haddock up.","c":"k:owned"},
   {"id":"brenda.ride.putright.3","b":"ride.putright","t":"So it was you, then. I'd got a face all ready for you saying it wasn't, and now I don't know what to do with it.","c":"k:owned"},
-  {"id":"brenda.ask.cold.1","b":"ask.cold","r":1,"t":"I work with ice, love. I've not felt my hands since 1970."}
+  {"id":"brenda.ask.cold.1","b":"ask.cold","r":1,"t":"I work with ice, love. I've not felt my hands since 1970."},
+  {"id":"brenda.ride.truth.3","b":"ride.truth","if":"tells:owned","p":2,"c":"k:owned","t":"I know it was, love, I've just told you. ... It's better off you, though. Say it how you said it to her."}
  ]
 }

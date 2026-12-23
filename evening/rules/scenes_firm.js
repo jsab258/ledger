@@ -25,9 +25,10 @@ export const SHEILA = {
         hold(S, 'sheila', happened(S, 'found', { on: null, by: null, what: 'watch' }), { how: 'found', by: null }, X.N);
         S.did.sheilafoundwatch = true;
       }
-      sayFirst(X, 'sheila', ['morning.open']);
-      for (const kind of ['window', 'owned', 'crash', 'blow', 'taken']) {
-        const h = best(S, 'sheila', kind, (x) => x.how === 'told');
+      const said = ((sayFirst(X, 'sheila', ['morning.open']) || {}).c || '').split(/[ |]/).map((c) => c.split(/[:>]/)[1]);
+      // the Ledger has what she told him of, before anything else she may have heard
+      for (const kind of said.concat('window', 'owned', 'crash', 'blow', 'taken')) {
+        const h = X.D.words.ledger.what[kind] ? best(S, 'sheila', kind, (x) => x.how === 'told') : null;
         if (h) learns(S, 'sheila', 'said', 'sheila.heard', { what: X.D.words.ledger.what[kind], from: h.from });
       }
       return;

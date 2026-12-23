@@ -24,10 +24,11 @@ export function ritaThinks(X) {
     if (h && !why.includes(h.id)) why.push(h.id);
   };
   why.push(best(S, 'rita', 'window', seen).id);
-  const out = best(S, 'rita', 'ritaout'), fare = best(S, 'rita', 'fare');
-  if (fare) use(F, 'knewSheWasOut', fare);
-  use(Dn, 'knewSheWasOut', out);
-  use(Dn, 'wantedWatchBefore', out);
+  const out = best(S, 'rita', 'ritaout'), fare = best(S, 'rita', 'fare'), home = S.things.brokeAt >= X.N.day.ritaBack;
+  // who knew she was out is a reason only if it was done while she was out
+  if (fare && !home) use(F, 'knewSheWasOut', fare);
+  if (!home) use(Dn, 'knewSheWasOut', out);
+  if (!home || ev.took === 'watch') use(Dn, 'wantedWatchBefore', out);
   for (const h of heldBy(S, 'rita')) {
     if (h.kind === 'asked') use(F, 'askedAboutWatch', h);
     if (h.kind === 'cut') use(F, 'cutHand', h);
@@ -35,6 +36,7 @@ export function ritaThinks(X) {
     if (h.kind === 'denied') use(F, 'denied', h);
     if (h.kind === 'bribe' || (h.kind === 'help' && S.did.offeredglass)) use(F, 'offeredToPay', h);
   }
+  if (!F.length && !Dn.length) return null;
   const s = suspects({ frank: F, darren: Dn }, X.N);
   const by = s.who === 'either' ? null : s.who;
   const old = S.holds.rita.find((h) => h.kind === 'window' && h.how === 'guess');
@@ -60,7 +62,8 @@ export const RITA = {
     const before = person(X, 'rita').did[mode + 'opened'];
     person(X, 'rita').did[mode + 'opened'] = true;
     sayFirst(X, 'rita', before && mode !== 'ride' && mode !== 'idle' ? [mode + '.again', 'boards.again', 'idle.open'] : [mode + '.open', 'idle.open']);
-    if ((mode === 'boards' || mode === 'step') && best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess')) learns(S, 'rita', 'said', 'rita.knows', {});
+    if ((mode === 'boards' || mode === 'step') && best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess')) learns(S, 'rita', 'said', S.did.ritanote ? 'rita.note' : 'rita.knows', {});
+    else if (mode === 'boards' && S.did.ritanote) learns(S, 'rita', 'said', 'rita.note', {});
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, P = person(X, 'rita'), night = m === 'step' || m === 'boards';
@@ -246,7 +249,7 @@ export const DARREN = {
 
 // ---------- Danny ----------
 // The one thing he says: the heaviest he holds of Frank, and who gave it him.
-const THINGS = ['ladhit', 'watch', 'message', 'ladsaw', 'square', 'ladpaid', 'reasoned', 'told', 'either', 'taken', 'blow', 'crash', 'want', 'stoodup', 'nothing'];
+const THINGS = ['ladhit', 'watch', 'message', 'ladsaw', 'square', 'ladpaid', 'reasoned', 'told', 'home', 'either', 'taken', 'blow', 'crash', 'want', 'stoodup', 'nothing'];
 export function dannyHolds(X, key) {
   const S = X.S, d = 'danny';
   const win = best(S, d, 'window', (h) => h.how === 'told');
@@ -259,6 +262,7 @@ export function dannyHolds(X, key) {
     case 'ladpaid': return best(S, d, 'fiver');
     case 'reasoned': return best(S, d, 'window', (h) => h.how === 'guess' && h.by === 'frank');
     case 'told': return win && named(win, X.N) === 'frank' ? win : best(S, d, 'owned');
+    case 'home': return win && S.things.brokeAt >= X.N.day.ritaBack ? win : null;
     case 'either': return win ? best(S, d, 'window', (h) => h.how === 'guess') || win : null;
     case 'taken': return best(S, d, 'taken');
     case 'blow': return best(S, d, 'blow');
@@ -285,7 +289,7 @@ export const DANNY = {
       if (h) {
         // said out loud: Sheila, Pauline and Ron have it now, from him
         const ev = S.events.find((e) => e.id === h.ev);
-        for (const w of ['sheila', 'pauline', 'ron']) if (inOffice(X, w)) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
+        for (const w of ['sheila', 'pauline', 'ron']) if (inOffice(X, w)) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: ['either', 'home'].includes(key) ? null : h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
       }
       moment(X, 'Danny said: ' + key);
       break;

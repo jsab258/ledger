@@ -139,6 +139,7 @@ export function tokens(X, who) {
   on('pm', !isWed && S.min >= X.N.clock.noon);
   on('afternine', !isWed && S.min >= X.N.clock.nine);
   on('broken', W.window !== 'whole');
+  on('ritain', W.window !== 'whole' && W.brokeAt >= X.N.day.ritaBack);
   on('boards', W.window === 'boarded');
   on('how:' + W.how, W.how);
   on('gone', W.watch !== 'window');
