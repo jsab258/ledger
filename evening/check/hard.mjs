@@ -8,6 +8,8 @@ const strikes = (e, who, at) => { e.do({ go: at }); e.hand('knock', who); if (!e
 const fetched = (e, words) => { e.rank('nothing').burgle('coat', 1262, true).home().day().talk(); strikes(e, 'ada', 'adas'); e.talk().home(); e.until(2320, (x) => x.S.talk && x.S.talk.who === 'haigh'); return say(words)(e); };
 // Mickey's watch sold to Darren at the phone box, late.
 const sells = (e) => e.rank('nothing').burgle('coat', 1262, true).do({ go: 'box' }).until(1357).hand('talk', 'darren').pick('sell').talk();
+// A light for the lad, before anything has happened.
+const lit = (e) => { e.rank('nothing').do({ go: 'box' }).hand('talk', 'jason').pick('light').talk(); return e; };
 export const HARD = {
   'danny.again.1': (e) => say('You ugly old bat', 'You ugly old bat')(danny(e.rank('hook'))),
   'danny.truth.nothing.1': (e) => say('I did it, it was me')(danny(e.rank('nothing'))),
@@ -25,6 +27,13 @@ export const HARD = {
   'darren.blame.darren.1': (e) => { e.rank('nothing').burgle('coat', 1262, true); e.do({ go: 'box' }).until(1357).hand('talk', 'darren'); return say('You did it. It was you.')(e); },
   'sheila.count.paid.3': (e) => { sells(e).home().day().talk(); e.until(2400, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('yes').talk().home(); return e.until(2476, (x) => x.S.talk && x.S.talk.who === 'sheila').pick('no').pick('sold').talk(); },
   'pauline.count.nine.1': (e) => { sells(e).home().day().talk(); e.do({ go: 'quay' }).until(2400, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); return e.until(2495, (x) => x.S.talk && x.S.talk.mode === 'count'); },
+  'jason.saw.open.8': (e) => { lit(e).burgle('stone', 1184); return e.hand('catch', 'jason'); },
+  'jason.saw.quiet.3': (e) => { lit(e).burgle('stone', 1184); return e.hand('catch', 'jason').pick('quiet'); },
+  'jason.saw.open.9': (e) => { e.talk().do({ go: 'box' }).hand('talk', 'jason').pick('light').talk(); strikes(e, 'peart', 'pearts'); return e.hand('catch', 'jason'); },
+  'danny.counter.thing.ladsaw.3': (e) => { lit(e).burgle('coat', 1184, true); return danny(e.home()); },
+  'haigh.knock.flask.2': (e) => { e.rank('nothing'); for (const at of ['quay', 'box', 'rank', 'mickeys', 'quay']) { e.do({ go: at }).until(1360, (x) => x.S.talk && x.S.talk.who === 'haigh'); if (e.S.talk) break; } e.pick('ask:mickey').pick('flask').talk(); strikes(e, 'ada', 'adas'); return e.talk().home().until(1410, (x) => x.S.talk && x.S.talk.who === 'haigh'); },
+  'rita.pledge.no.3': (e) => { e.rank('nothing').home().day().talk(); e.do({ go: 'ritas' }).hand('talk', 'rita'); return say('Lend me five pounds on my suit', 'Lend me five pounds on my suit', 'Lend me five pounds on my suit')(e); },
+  'danny.other.1': (e) => say('Can I help you with that?')(danny(e.rank('nothing'))),
   'jason.bye.2': (e) => { e.rank('rent'); for (let i = 0; i < 6; i++) { e.do({ go: 'box' }).hand('talk', 'jason'); if (e.S.talk) e.do({ choose: e.choices().talk.find((c) => c.leave).id }); e.do({ go: 'quay' }).until(e.S.min + 16); } return e; },
   'brenda.ride.whotold.7': (e) => { e.rank('nothing').burgle('coat', 1204, true); e.do({ go: 'pearts', run: true }).hand('knock', 'peart'); say('Say a word and you will be sorry, or else')(e); e.talk().home(); danny(e).talk(); return toBrenda(e).pick('whotold'); },
   'brenda.ride.whotold.8': (e) => { danny(e.rank('nothing')).talk(); return toBrenda(e).pick('whotold'); },

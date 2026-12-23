@@ -45,7 +45,7 @@
   {"id":"danny.counter.deny.1","b":"counter.deny","t":"You've a good face for it. You want to do that to the police, they'd let you off."},
   {"id":"danny.counter.truth.want.1","b":"counter.truth.want","t":"And he says it again. In front of Mrs Dunn. I'll give you this, nephew, you're not shy."},
   {"id":"danny.counter.truth.crash.1","b":"counter.truth.crash","t":"I know you did. I can see it from here, it's outside.","c":"k:crash"},
-  {"id":"danny.counter.truth.1","b":"counter.truth","if":"k:owned","d":"stops chewing","t":"He admits it. He's sat there and he's admitted it. Nobody's ever done that to me before, I don't know where to put my face.","c":"k:owned"},
+  {"id":"danny.counter.truth.1","b":"counter.truth","if":"k:owned","d":"stops chewing","t":"He admits it. He's stood there and he's admitted it. Nobody's ever done that to me before, I don't know where to put my face.","c":"k:owned"},
   {"id":"danny.counter.truth.2","b":"counter.truth","t":"That's honest. I'll have to go and sit in the car."},
   {"id":"danny.counter.blame.darren.1","b":"counter.blame.darren","if":"k:darrenin","d":"laughs, and it is real","t":"Darren? Darren was with me. He was sat this far away from me with his socks steaming. Oh, that's lovely. You'd do that to Darren?","c":"k:darrenin"},
   {"id":"danny.counter.blame.darren.2","b":"counter.blame.darren","t":"Darren. I'll ask him. I'll ask him in front of the heater, and I'll tell him who said it.","c":"k:blame"},
@@ -118,6 +118,7 @@
   {"id":"danny.counter.bye.2","b":"counter.bye","t":"Right. I've a car on a double yellow and a lad in it who can't reverse. Morning, all.","d":"off the counter, brushing crumbs onto the lino"},
   {"id":"danny.counter.bye.3","b":"counter.bye","t":"Somebody wants to put something on that. ... Morning.","d":"stops at the door and looks up at the bare hook over the board"},
   {"id":"danny.counter.take.3","b":"counter.take","t":"There. And the roof's still on. ... I'll have a lad on your rank now and again, nephew. You'll hardly see him.","d":"pushes it an inch towards him with one finger"},
-  {"id":"danny.counter.thing.told.2","b":"counter.thing.told","if":"from:rita:window","p":1,"c":"k:window|k:owned","t":"You've put Rita's window in. She rang me herself and said it was you, and she's not the only one. I look after that window, nephew. She gives me a tenner a month so that nobody does that."}
+  {"id":"danny.counter.thing.told.2","b":"counter.thing.told","if":"from:rita:window","p":1,"c":"k:window|k:owned","t":"You've put Rita's window in. She rang me herself and said it was you, and she's not the only one. I look after that window, nephew. She gives me a tenner a month so that nobody does that."},
+  {"id":"danny.counter.thing.ladsaw.3","b":"counter.thing.ladsaw","t":"You've put a window in. My lad saw it, and he was ten minutes getting round to telling me, because you'd given him a light. I said, I pay you for your eyes, Jason. Now, I look after that window. Rita gives me a tenner a month so that nobody does that.","if":"k:help>jason","c":"k:window k:help","p":2}
  ]
 }

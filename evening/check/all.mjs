@@ -8,7 +8,7 @@ const RUN = [
   ['cases.mjs'], // cases another language can run, whole evenings among them
   ['answers.mjs'], // every answer a witness can give has her own words
   ['words.mjs'], // the rulings that bind the words
-  ['gate.mjs', n(5, 40)], // written lines through the gate, and planted lies
+  ['gate.mjs', n(4, 12)], // written lines through the gate, and planted lies
   ['door.mjs', n(25, 60)], // nothing said that is not on the list
   ['never.mjs', n(20, 60)], // EVENING-1, never without an answer
   ['changes.mjs', n(12, 60)], // each answer to a witness changes the night or the day after

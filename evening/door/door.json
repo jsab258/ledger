@@ -28,7 +28,7 @@
   "end": { "is": ["paid", "short", "owed"], "for": "the evening is over." },
   "fault": { "is": ["line", "claims"], "for": "never seen by a player: a written line claimed what its speaker does not hold. A check fails on it." }
  },
- "things": { "ritaWindow": ["broken", "boarded"], "watch": ["window", "frank", "office", "ron", "darren", "danny", "rita", "ada", "dock", "police"], "hand": ["cut"], "car": ["dented", "stove in"], "adaPhone": ["dead"], "twenty": ["on the counter", "taken", "back in his pocket"], "suit": ["pledged"], "ritaLamp": ["out"] },
+ "things": { "ritaWindow": ["broken", "boarded"], "watch": ["window", "frank", "office", "ron", "darren", "danny", "rita", "ada", "dock", "police"], "hand": ["cut"], "car": ["dented", "stove in"], "adaPhone": ["dead"], "twenty": ["on the counter", "taken", "back in his pocket"], "suit": ["pledged"], "ritaLamp": ["out"], "flask": ["empty"] },
  "person": [
   "knocks on her window and points at her door", "takes in his board", "goes for her bus", "looks at her watch and goes for the bus", "sits back",
   "takes a place at the window", "leaves the window", "is at the window", "is not at the window", "is at the phone box", "is at Mickey's door",

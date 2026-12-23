@@ -324,7 +324,7 @@ export const DANNY = {
     }
     const key = S.danny ? S.danny.thing : 'nothing';
     if (['truth', 'deny', 'blame', 'threaten', 'sorry'].includes(A.act)) {
-      if (A.act === 'truth' && !A.id && !S.did.broke && !S.did.blow && !X.D.words.reading.stands.some((w) => plain(A.words || '').includes(' ' + w + ' '))) return void generic(X, 'danny', A); // he owns up to something that never happened
+      if (A.act === 'truth' && !A.id && !S.did.broke && !S.did.blow && key !== 'crash' && !X.D.words.reading.stands.some((w) => plain(A.words || '').includes(' ' + w + ' '))) return void generic(X, 'danny', A); // he owns up to something that never happened
       if (A.act === 'truth' && S.did.broke) ownsUp(X, 'danny');
       if (A.act === 'deny') denies(X, 'danny');
       if (A.act === 'blame' && A.about === 'danny') return void generic(X, 'danny', A);

@@ -783,6 +783,7 @@ function hands(X, h) {
       moment(X, h.hands === 'sleep' ? 'slept at Mickey\'s' : 'slept in the car on the quay');
       const left = advance(X, N.clock.wake - S.min, true);
       if (!left) S.frank.asleep = false;
+      if (S.did.flask && !S.did.arrested && h.hands === 'sleep') put(X, { do: 'thing', thing: 'flask', is: 'empty' });
       return 0;
     }
     default:

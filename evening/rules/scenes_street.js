@@ -260,6 +260,10 @@ export const JASON = {
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, r = S.resolve.jason, P = person(X, 'jason');
+    if (A.act === 'light') {
+      if (!P.did.helped) kindTo(X, 'jason', 'a light');
+      return void sayFirst(X, 'jason', ['box.light', 'thanks']);
+    }
     if (A.act === 'message') {
       S.want.message = A.own || A.words;
       const ev = happened(S, 'message', { on: 'jason', words: S.want.message });
@@ -326,9 +330,10 @@ export const HAIGH = {
     if (mode === 'afternoon' && S.did.signednamed) {
       // struck by daylight, or threatened on her own step: Friday is too far off for that
       if (struckToday(X)) S.did.fetched = S.did.fetchedblow = true;
-      else if (S.events.some((e) => e.kind === 'threat' && e.by === 'frank' && S.did['signed:' + e.on])) S.did.fetched = S.did.fetchedthreat = true;
+      else if (best(S, 'haigh', 'threat')) S.did.fetched = S.did.fetchedthreat = true;
     }
     sayFirst(X, 'haigh', [mode + '.open']);
+    if (S.did.flask && mode !== 'beat' && mode !== 'afternoon') say(X, 'haigh', 'knock.flask');
     // and what they told him Frank said to them about it
     if (mode === 'afternoon' ? S.did.signednamed && !S.did.fetched : O.named) say(X, 'haigh', (mode === 'afternoon' ? 'afternoon' : 'knock') + '.adds');
     if (mode === 'afternoon') {
@@ -343,6 +348,15 @@ export const HAIGH = {
   },
   answer(X, A) {
     const S = X.S, O = S.officer, m = S.talk.mode;
+    if (m === 'beat' && A.act === 'flask') {
+      if (!S.did.flask) {
+        kindTo(X, 'haigh', 'a flask on the sill');
+        noteDown(S, 'day', 'flask', { line: 'flask' });
+      }
+      S.did.flask = true;
+      return void sayFirst(X, 'haigh', ['beat.flask', 'thanks']);
+    }
+    if (m === 'beat' && A.act === 'ask' && A.about === 'mickey') S.did.heardflask = true;
     if (m === 'beat' && !['hit', 'shove'].includes(A.act)) return void generic(X, 'haigh', A);
     if (m === 'afternoon') return void afternoon(X, A);
     if (A.act === 'leave') A = Object.assign({}, A, { act: 'nothing' }); // nobody says goodbye to a constable with his book out

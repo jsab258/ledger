@@ -927,7 +927,8 @@
   {"about": "self", "any": ["who are you", "whats your name", "what is your name", "your name", "what do you do", "who am i talking to"]},
   {"about": "why", "any": ["=why", "=why not", "=why is that", "=why should i"]},
   {"about": "what", "any": ["=what", "=eh", "=huh", "=pardon", "=sorry what", "=say again", "=come again", "=what did you say", "=say that again"]},
-  {"about": "time", "any": ["what time is it", "whats the time", "have you got the time", "got the time", "what is the time"]}
+  {"about": "time", "any": ["what time is it", "whats the time", "have you got the time", "got the time", "what is the time"]},
+  {"about": "cold", "any": ["how long have you been", "are you cold", "arent you cold", "you look cold", "freezing", "youll freeze"]}
  ],
  "offers": ["for you", "heres", "yours", "to keep", "keep it", "to forget", "if you", "and you never", "and you didnt", "ill give", "give you", "have it", "take it", "in it", "to say nothing", "say nothing", "will do it", "buy", "would", "help", "worth", "for your"],
  "offersNot": ["watch", "glass", "pane", "window", "rent", "landlord", "owe", "fare", "sheila", "give me", "lend me", "lend", "suit", "ticket", "you owe", "off you", "oclock", "years", "past", "minutes"],
@@ -1015,6 +1016,8 @@
   {"act": "pockets", "with": ["haigh"], "any": ["search away", "go ahead and search", "search all you like", "help yourself"]},
   {"act": "glasspart", "with": ["rita"], "any": ["in bits", "bit at a time", "instalments", "some now", "half now", "a bit now"]},
   {"act": "leave", "with": ["jason"], "modes": ["saw"], "any": ["tell him what you saw", "tell him then", "go and tell him", "go on and tell him"]},
-  {"act": "hello", "with": ["haigh"], "any": ["how can i help", "can i help you", "evening constable", "evening officer"]}
+  {"act": "hello", "with": ["haigh"], "any": ["how can i help", "can i help you", "evening constable", "evening officer"]},
+  {"act": "light", "with": ["jason"], "any": ["want a light", "got a light", "need a light", "a light", "a cigarette", "want a smoke", "fancy a smoke", "a fag"]},
+  {"act": "flask", "with": ["haigh"], "modes": ["beat"], "any": ["put one out", "leave one out", "leave you one", "put a flask", "a flask", "leave you a flask", "ill leave tea", "cup of tea"]}
  ]
 }

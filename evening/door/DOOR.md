@@ -37,7 +37,7 @@ A list, in the order things happen. The last one is always `choices`.
 | `talk` | A talk opens or closes: the camera comes in or goes out. |
 | `choices` | What he can say and what his hands can do here. |
 | `person` | A body: who does what, where to, and in how many seconds. The list of whats is short and fixed. |
-| `thing` | Something changes and stays changed: the window, the watch, his hand, the car, Ada's telephone, the lamp in Rita's window. |
+| `thing` | Something changes and stays changed: the window, the watch, his hand, the car, Ada's telephone, the lamp in Rita's window, a flask on the sill. |
 | `sound` | A noise, and where. |
 | `clock` | The minute, the light in the sky, and whether time is running. |
 | `purse` | Money. |

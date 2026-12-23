@@ -68,7 +68,7 @@
   {"id":"rita.boards.bye.3","b":"boards.bye","t":"I'm open at nine."},
   {"id":"rita.pledge.yes.1","b":"pledge.yes","d":"turns the jacket inside out and reads the label","t":"That's been worn once. I can see where you sat. Five pounds, and there's your ticket."},
   {"id":"rita.pledge.no.1","b":"pledge.no","if":"suitpledged","t":"You've nothing left on you I'd hang up."},
-  {"id":"rita.pledge.no.2","b":"pledge.no","t":"Not today, Mr Nowak. I'd want to go through the pockets for glass.","c":"k:frank|k:frank?|k:owned"},
+  {"id":"rita.pledge.no.2","b":"pledge.no","t":"Not today, Mr Nowak. I'd want to go through the pockets for glass.","c":"k:frank|k:frank?|k:owned","if":"k:frank|k:frank?|k:owned"},
   {"id":"rita.idle.open.1","b":"idle.open","if":"wed","d":"on her step with her bag, trying the door she has just locked","t":"I'm shut. You can look, that's what it's for."},
   {"id":"rita.idle.open.2","b":"idle.open","t":"Take your time. Everything here's waited longer than you.","r":1,"p":-1},
   {"id":"rita.idle.bye.1","b":"idle.bye","t":"I'll see you go past."},
@@ -150,6 +150,7 @@
   {"id":"rita.ask.what.1","b":"ask.what","t":"You heard me the first time.","r":1},
   {"id":"rita.hello.1","b":"hello","t":"Mr Nowak.","r":1},
   {"id":"rita.ask.time.1","b":"ask.time","t":"{now}. Ask any of them in there and you'd get a different answer.","r":1},
-  {"id":"rita.bye.4","b":"bye","t":"Good afternoon.","if":"pm","r":1}
+  {"id":"rita.bye.4","b":"bye","t":"Good afternoon.","if":"pm","r":1},
+  {"id":"rita.pledge.no.3","b":"pledge.no","if":"suitpledged","r":1,"p":-2,"t":"You've had your five pounds, Mr Nowak."}
  ]
 }

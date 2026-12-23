@@ -161,6 +161,7 @@ export function tokens(X, who) {
   on('waited', S.did.waited);
   on('step:' + (S.count && S.talk && S.talk.mode === 'count' ? S.count.step : 'none'), true);
   on('tells:' + (S.brenda ? S.brenda.kind : 'nothing'), true);
+  on('thing:' + (S.danny ? S.danny.thing : 'none'), true);
   on('told:tale', S.brenda && (heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || {}).from);
   if (S.talk) {
     on('talk:' + S.talk.mode, true);
@@ -271,8 +272,8 @@ export function filled(X, who, text) {
     want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
     of: blame ? nameOf(D, blame.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
-    now: clockWords(S.min, D), purse: sumWords(S.frank.pence, D),
-    short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: sumWords(Math.max(0, S.frank.pence - X.N.money.rent), D),
+    now: clockWords(S.min, D), purse: S.frank.pence ? sumWords(S.frank.pence, D) : P.none,
+    short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: S.frank.pence > X.N.money.rent ? sumWords(S.frank.pence - X.N.money.rent, D) : P.none,
     words: capital(S.want.words || ''), message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
   };
   const done = text.replace(/\{([a-z]+)\}/g, (_, k) => {

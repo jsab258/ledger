@@ -178,6 +178,7 @@
   {"id":"peart.ask.what.1","b":"ask.what","t":"Sorry. Nothing. I've forgotten what I said.","r":1},
   {"id":"peart.hello.1","b":"hello","t":"Hello. Hello, yes.","r":1},
   {"id":"peart.ask.time.1","b":"ask.time","t":"{now}. About. I always say about.","r":1},
-  {"id":"peart.idle.bye.4","b":"idle.bye","t":"Good afternoon. Ta. Good afternoon.","if":"pm","r":1}
+  {"id":"peart.idle.bye.4","b":"idle.bye","t":"Good afternoon. Ta. Good afternoon.","if":"pm","r":1},
+  {"id":"peart.after.open.4","b":"after.open","if":"signed:peart k:blow>peart","c":"k:blow","p":3,"d":"behind his counter, one lens gone, that eye half shut","t":"I've been up. They asked me to read it through and I couldn't, so he read it out to me. It sounded worse with his voice on it."}
  ]
 }

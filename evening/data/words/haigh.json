@@ -157,6 +157,9 @@
   {"id":"haigh.knock.adds.6","b":"knock.adds","if":"from:ada:threat !cause:victim","c":"k:threat","p":6,"t":"Before you do. I'm told somebody stood on a doorstep tonight and talked about what might happen if I was rung. I'll write down whatever you say to that."},
   {"id":"haigh.afternoon.open.10","b":"afternoon.open","if":"fetchedthreat","p":5,"c":"signednamed k:threat","d":"in his own mackintosh over his uniform trousers, unshaven","t":"I should be in my bed. It's signed, with your name in it, and it's got what you said to her on her step. The sergeant read that twice, and he'd like you up there this afternoon. Get your coat, Mr Nowak."},
   {"id":"haigh.afternoon.fetched.deny.2","b":"afternoon.fetched.deny","if":"fetchedthreat","t":"'Says... he... never... said it.' She's seventy-eight and she'd it word for word. Coat."},
-  {"id":"haigh.afternoon.hit.2","b":"afternoon.hit","if":"fetched","c":"k:blow","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You were coming up there anyway, Mr Nowak. Hands."}
+  {"id":"haigh.afternoon.hit.2","b":"afternoon.hit","if":"fetched","c":"k:blow","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You were coming up there anyway, Mr Nowak. Hands."},
+  {"id":"haigh.beat.flask.1","b":"beat.flask","t":"That's civil of you, sir. I've never had one, if the sergeant asks."},
+  {"id":"haigh.knock.flask.1","b":"knock.flask","t":"I've had your tea, Mr Nowak, and I was obliged to you for it. It doesn't come into it.","if":"flask !cause:victim","c":"k:help"},
+  {"id":"haigh.knock.flask.2","b":"knock.flask","t":"I've had your tea tonight. I wish I hadn't.","if":"flask cause:victim","c":"k:help"}
  ]
 }

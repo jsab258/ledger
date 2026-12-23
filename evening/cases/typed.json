@@ -368,7 +368,7 @@
   {"with":"jason","mode":"saw","text":"You never saw me here, all right?","act":"quiet"},
   {"with":"jason","mode":"saw","text":"I'll give you a fiver to say nothing","act":"pay"},
   {"with":"jason","mode":"saw","text":"What's Danny going to do about it?","act":"ask","about":"danny"},
-  {"with":"jason","mode":"box","text":"You must be freezing","act":"small"},
+  {"with":"jason","mode":"box","text":"You must be freezing","act":"ask","about":"cold"},
   {"with":"haigh","mode":"glass","text":"I'm just out for a walk","act":"deny"},
   {"with":"haigh","mode":"glass","text":"Somebody's broken it","act":"deny"},
   {"with":"haigh","mode":"glass","text":"Nothing to do with me, constable","act":"deny"},
