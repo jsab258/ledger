@@ -216,7 +216,7 @@
   {"id":"ada.door.quiet.goes.3","b":"door.quiet.goes","if":"deed:blow","t":"There's somebody across there with a sleeve to their mouth, and you'd have me draw the curtain on it.","p":-1},
   {"id":"ada.door.deny.caught.4","b":"door.deny.caught","if":"deed:blow","c":"k:denied","t":"You looked up the street after you'd done it, and down it, and you never looked up. I was up."},
   {"id":"ada.door.right.if.4","b":"door.right.if","if":"deed:blow k:blow>darren","c":"i:promised","t":"Then do it tonight. That one's never out of his bed before nine, and at nine I've my hat on. Say it to him. I can see most of this street from up there, Mr Nowak."},
-  {"id":"ada.door.right.gone.1","b":"door.right.gone","t":"To who? He's gone up that road with his hand to his mouth. You'd have had to be quicker than that, Mr Nowak."},
+  {"id":"ada.door.right.gone.1","b":"door.right.gone","t":"To who? There's nobody stood there now. You'd have had to be quicker than that, Mr Nowak."},
   {"id":"ada.morning.right.gone.1","b":"morning.right.gone","t":"Go and say it where? There's nobody out there to say it to. He'll be in his bed with a flannel on it."},
   {"id":"ada.toolate.open.5","b":"toolate.open","if":"!justrang","p":1,"c":"rang:ada","t":"I've rung, and I've had my cocoa since. You've left it late, Mr Nowak."},
   {"id":"ada.ask.do.1","b":"ask.do","t":"I'd not ask me. I've sat at a window since 1968."},
