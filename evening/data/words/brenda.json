@@ -163,6 +163,19 @@
   {"id":"brenda.ride.truth.3","b":"ride.truth","if":"tells:owned","p":2,"c":"k:owned","t":"I know it was, love, I've just told you. ... It's better off you, though. Say it how you said it to her."},
   {"id":"brenda.ask.do.1","b":"ask.do","t":"Eat something. That's what I'd do, love, and I'd sit down to it."},
   {"id":"brenda.ride.story.twenty.2","b":"ride.story.twenty","if":"twentyrefused","c":"k:twenty","t":"Danny Cammack put twenty pounds down in front of you and you pushed it back at him! {talesrc} told me. Twenty pounds! I'd have had it in my apron before it stopped moving."},
-  {"id":"brenda.ride.story.twenty.3","b":"ride.story.twenty","if":"twentytaken","c":"k:twenty","t":"And you've had twenty pounds off Danny Cammack, {talesrc} says. I'm saying nothing. My cousin had ten off him, and he's still carrying boxes for it."}
+  {"id":"brenda.ride.story.twenty.3","b":"ride.story.twenty","if":"twentytaken","c":"k:twenty","t":"And you've had twenty pounds off Danny Cammack, {talesrc} says. I'm saying nothing. My cousin had ten off him, and he's still carrying boxes for it."},
+  {"id":"brenda.ask.struck.1","b":"ask.struck","t":"Oh, don't ask me about {asked}, love. I'd it all ready to tell somebody, and I got as far as the door, and I thought, it was him that did it.","r":1},
+  {"id":"brenda.ask.rita.2","b":"ask.rita","if":"k:window|k:owned thu","t":"She was stood out there with a hammer and three nails in her mouth. It's the longest I've known her not say a price."},
+  {"id":"brenda.sore.ask.1","b":"sore.ask","t":"I've gone quiet on you, have I? You'll have to get used to that.","r":1},
+  {"id":"brenda.sore.help.1","b":"sore.help","t":"You can help by standing further off.","r":1},
+  {"id":"brenda.sore.pay.1","b":"sore.pay","t":"Put it back. I'd only have to tell people what it was for.","r":1},
+  {"id":"brenda.sore.quiet.1","b":"sore.quiet","t":"I'll keep it as quiet as you kept your hand.","r":1},
+  {"id":"brenda.sore.truth.1","b":"sore.truth","t":"I know you did! I was on the end of it!","r":1},
+  {"id":"brenda.sore.ask.hurt.1","b":"sore.ask.hurt","t":"I've had ice on it. I've no shortage of ice.","r":1},
+  {"id":"brenda.bye.sore","b":"idle.bye","if":"i:struck !i:madeup","p":4,"t":"Go on. Go on, go home.","r":1},
+  {"id":"brenda.sore.1","b":"sore","t":"I don't know what to say to you, love. That's never happened to me before.","r":1},
+  {"id":"brenda.sore.2","b":"sore","t":"There's a queue. There isn't, but there will be, and I want you gone before it.","r":1,"d":"wipes the same bit of counter twice"},
+  {"id":"brenda.sore.3","b":"sore","t":"My Dennis wanted to come round and see you. I said no. I said, you'll only slip on something.","r":1},
+  {"id":"brenda.sore.excuse.1","b":"sore.excuse","t":"Me? What did I do, offer you a haddock?","r":1}
  ]
 }

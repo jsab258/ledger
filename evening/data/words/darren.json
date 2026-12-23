@@ -130,6 +130,21 @@
   {"id":"darren.deny.2","b":"deny","if":"k:blame=darren","r":1,"t":"You said. I heard you say. I'm only stood here."},
   {"id":"darren.back.sorry.2","b":"back.sorry","if":"from:haigh:blame haighatdoor","p":1,"c":"k:blame","t":"It's all right. ... It's not, though. My mam made him a cup of tea, and she never made me one."},
   {"id":"darren.back.sorry.3","b":"back.sorry","if":"k:blame=darren","p":-1,"c":"k:blame","t":"It's all right. ... It's not, though. I was just starting to like you."},
-  {"id":"darren.ask.do.1","b":"ask.do","t":"You're asking me? Nobody asks me. ... I'd sell something. I'd sell something and I'd have some chips."}
+  {"id":"darren.ask.do.1","b":"ask.do","t":"You're asking me? Nobody asks me. ... I'd sell something. I'd sell something and I'd have some chips."},
+  {"id":"darren.ask.struck.1","b":"ask.struck","t":"{asked}? Is that, are you asking me or are you telling me? Only I heard, I'm not saying anything, I heard, that's all, I've only got the one set of teeth.","r":1},
+  {"id":"darren.ask.rita.2","b":"ask.rita","if":"k:window thu","t":"She's got that board up and you can't see what's in. I still go and stand there. It's like when the telly's gone back."},
+  {"id":"darren.sore.ask.1","b":"sore.ask","t":"I don't know anything. I'm not being funny, I really don't, you've knocked it out.","r":1},
+  {"id":"darren.sore.help.1","b":"sore.help","t":"No, you're all right. You're all right over there.","r":1},
+  {"id":"darren.sore.pay.1","b":"sore.pay","t":"Is that mine? Do I have to do anything for it? ... I'll leave it. Somebody'd only take it off me.","r":1},
+  {"id":"darren.sore.quiet.1","b":"sore.quiet","t":"Who'd I tell? They'd only ask what I did.","r":1},
+  {"id":"darren.sore.truth.1","b":"sore.truth","t":"I know you did, mate, I was there, I was the one it went into.","r":1,"if":"!i:shoved","p":-1},
+  {"id":"darren.sore.ask.hurt.1","b":"sore.ask.hurt","t":"It clicks. My jaw, it clicks, listen. ... You can't hear it from there.","r":1,"if":"!i:shoved","p":-1},
+  {"id":"darren.bye.sore","b":"back.bye","if":"i:struck !i:madeup","p":4,"t":"Right. You go first.","r":1},
+  {"id":"darren.sore.1","b":"sore","t":"I'm listening. I can listen from here, it's the same, it's just further.","r":1,"d":"does not come any nearer"},
+  {"id":"darren.sore.2","b":"sore","t":"I could've run, you know. I'm quick. I thought, he'll stop if I stop.","r":1},
+  {"id":"darren.sore.3","b":"sore","t":"I never said anything to anybody. Well, I did, but only what happened.","r":1},
+  {"id":"darren.sore.excuse.1","b":"sore.excuse","t":"Did I? What did I do? Tell us what it was and I'll not do it.","r":1},
+  {"id":"darren.sore.ask.hurt.2","b":"sore.ask.hurt","if":"i:shoved","t":"My elbow does. It's always the elbow, it's got nothing on it, has it?","r":1},
+  {"id":"darren.sore.truth.2","b":"sore.truth","if":"i:shoved","t":"I know you did, mate, I was there, I was the one went over.","r":1}
  ]
 }

@@ -42,7 +42,7 @@ export function press(X, who, A) {
     who, act: gone ? 'gone' : act, stage: morning ? 'morning' : 'night', rung: r.rung, regard: P.regard, nerve: n.nerve, law: n.law, greed: n.greed,
     serious: serious(X, who), menace: S.menace, weeks: A.pence ? A.pence / N.money[WEEK[who]] : 0, truth: aboutBlow ? !!P.did.ownedblow : !!P.did.owned, blow: aboutBlow, sorry: !!P.did.sorry,
     handsWatch: A.about === 'watch', waitsFrom: who === 'peart' ? N.word.peartWaitsFrom : N.word.waitsFrom, threatened: !!P.did.threatened || !!P.did.wentback, // no good word is heard after either
-    onlyLeft: !aboutBlow && onlyLeft(S, who, r.ev)
+    onlyLeft: !aboutBlow && onlyLeft(S, who, r.ev), self: aboutBlow && deed.on === who
   }, N);
   if (act === 'sorry') {
     P.did.sorry = true;
@@ -238,7 +238,7 @@ export const PEART = {
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, r = S.resolve.peart;
-    if (A.act === 'help') {
+    if (A.act === 'help' && !(person(X, 'peart').did.struck && !person(X, 'peart').did.madeup)) {
       kindTo(X, 'peart', 'the board');
       sayFirst(X, 'peart', [m + '.help', 'help']);
       return;
@@ -293,6 +293,7 @@ export const JASON = {
       moment(X, 'sent Danny word by the lad');
       return;
     }
+    if (A.act === 'sorry' && P.did.struck && !P.did.madeup) return void generic(X, 'jason', A);
     if (m === 'saw' && r && live(r) && ['quiet', 'pay', 'threaten', 'deny', 'blame', 'right', 'truth', 'sorry'].includes(A.act)) {
       r.asked += 1;
       if (A.act === 'pay') {
@@ -447,6 +448,7 @@ export function taken(X, does) {
   }
   S.officer.done = true;
   noteDown(S, 'day', does.day ? 'taken:day' : 'taken', { line: does.fetched ? (S.did.fetchedthreat ? 'taken.threat' : 'taken.fetched') : does.day ? 'taken.day' : does.owned ? (tokens(X, 'haigh').aftermidnight ? 'taken.owned.late' : 'taken.owned') : does.hard ? 'taken.hard' : 'taken' });
+  if (S.things.watch === 'police') noteDown(S, 'day', 'watchtaken', { line: 'taken.watch' });
   put(X, { do: 'person', who: 'haigh', what: 'takes him to the station' });
   moment(X, does.day ? 'spent the afternoon at the station' : 'spent the night at the station');
   endTalk(X);

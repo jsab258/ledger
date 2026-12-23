@@ -19,7 +19,7 @@ export function takesMoney(s, N) {
 // One answer of Frank's to a witness who saw him.
 // s: { who, act, stage ('night' | 'morning'), rung, regard, nerve, law, greed, serious, menace, weeks, truth, sorry,
 //      handsWatch, waitsFrom, threatened, blow (what she saw was a man knocked down),
-//      onlyLeft (she never saw it go in, nor his arm through it) }
+//      onlyLeft (she never saw it go in, nor his arm through it), self (she is the one he knocked down) }
 // out: { tonight: 'stops' | 'waits' | 'goes', signs: 'no' | 'yes' | 'morning' | 'if', name: 'keeps' | 'loses',
 //        regardBy, afraid, takes, caught }
 export function reached(s, N) {
@@ -37,6 +37,7 @@ export function reached(s, N) {
   if (s.act === 'deny' || s.act === 'blame') {
     // she saw a hole, and him walking away from it: that is all she can swear to, and she knows it
     if (s.onlyLeft) return out({ name: 'loses' });
+    if (s.self) return out({ caught: true, regardBy: -W.lieCosts }); // it was done to her face
     if (known && s.law >= N.sight.trustsOwnEyesFromLaw) return out({ caught: true, regardBy: -W.lieCosts });
     return out({ name: 'loses' });
   }

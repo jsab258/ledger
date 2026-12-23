@@ -100,7 +100,7 @@
   {"id":"pauline.post.card.1","b":"post.card","t":"There's a card for you off that constable, car two. Friday, it says, on the back."},
   {"id":"pauline.post.twenty.1","b":"post.twenty","t":"Danny Cammack's been, car two, and you weren't. He's left twenty pounds and half a sandwich."},
   {"id":"pauline.last.open.3","b":"last.open","if":"i:lastasked","d":"her hand over the telephone","t":"Car two. She's stood at that door in one shoe and she's looking at me. Is it yes or no?"},
-  {"id":"pauline.madeup.1","b":"madeup","t":"I've still got the shape of this headset on my ear, car two. ... All right. ... No, Terry, I'm all right, I'm only moving my chair."},
+  {"id":"pauline.madeup.1","b":"madeup","t":"I've still got the shape of this headset on my ear, car two. ... All right. ... No, Terry, I'm all right, I'm only moving my chair.","if":"!i:shoved","p":-1},
   {"id":"pauline.last.open.4","b":"last.open","if":"at:mickeys|at:rank","d":"writing with one hand and waving with the other","t":"Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping."},
   {"id":"pauline.last.yes.2","b":"last.yes","t":"Sixteen hundred, Laverack, car two. I'm using the good pen."},
   {"id":"pauline.blame.nothing.1","b":"blame.nothing","t":"Did what, car two? Nothing's come over.","r":1},
@@ -145,6 +145,23 @@
   {"id":"pauline.ask.do.1","b":"ask.do","t":"Sit by a set and wait to be shouted, car two. That's all any of them do."},
   {"id":"pauline.count.word.1","b":"count.word","if":"rentshort","t":"And you told her she'd have it. I was sat here, car two. She'll not say anything. She'll do it with her mouth."},
   {"id":"pauline.count.word.2","b":"count.word","if":"rentpaid","t":"You told her she'd have it, and she has. I'll tell her to sit down first."},
-  {"id":"pauline.post.twenty.2","b":"post.twenty","if":"k:message:told","p":1,"c":"k:message","t":"Danny Cammack's been, car two, and you weren't. He says you'd sent for him. He read it out, and I'd my thumb on the button. ... He's left twenty pounds."}
+  {"id":"pauline.post.twenty.2","b":"post.twenty","if":"k:message:told","p":1,"c":"k:message","t":"Danny Cammack's been, car two, and you weren't. He says you'd sent for him. He read it out, and I'd my thumb on the button. ... He's left twenty pounds."},
+  {"id":"pauline.ask.struck.1","b":"ask.struck","t":"{asked}? I'm not putting that one through, car two. ... No, Kevin, he's stood here asking. As if he'd never.","r":1},
+  {"id":"pauline.ask.rita.2","b":"ask.rita","if":"k:window|k:owned thu","t":"She's not wanted a car today. ... Go ahead, Terry. ... She'll not leave that shop with a board on it, she'd sooner be nailed in."},
+  {"id":"pauline.ask.danny.2","b":"ask.danny","if":"dannycame","t":"There's bacon on my log. ... Say again, Kevin? ... Bacon. ... He said please, mind."},
+  {"id":"pauline.ask.ada.2","b":"ask.ada","if":"signed:ada","t":"She went by that window in a hat, at quarter to nine. ... No, Terry, walking. ... She never rang for a car. I'd have sent her one."},
+  {"id":"pauline.sore.ask.1","b":"sore.ask","t":"You can ring in for that, car two, like anybody else would. ... Go ahead, Terry.","r":1},
+  {"id":"pauline.sore.help.1","b":"sore.help","t":"You stop over there. ... No, Kevin. Nobody. ... Over there.","r":1},
+  {"id":"pauline.sore.pay.1","b":"sore.pay","t":"What's that for? ... No, go on. What's it for? I want to hear you say it with the button down.","r":1},
+  {"id":"pauline.sore.quiet.1","b":"sore.quiet","t":"Kevin heard it, car two, and Terry heard it. Who would I be keeping it from?","r":1},
+  {"id":"pauline.sore.truth.1","b":"sore.truth","t":"I know you did it, car two. I was sat under it.","r":1},
+  {"id":"pauline.sore.ask.hurt.1","b":"sore.ask.hurt","t":"I'm working the other ear. ... Say again, Terry? ... Other ear.","r":1,"if":"!i:shoved","p":-1},
+  {"id":"pauline.bye.sore","b":"idle.bye","if":"i:struck !i:madeup","p":4,"t":"Go on, then. ... No, Kevin, he's going.","r":1},
+  {"id":"pauline.sore.1","b":"sore","t":"I'm doing my job, car two. You'd best go and do yours.","r":1,"d":"does not take her eyes off his hands"},
+  {"id":"pauline.sore.2","b":"sore","t":"Mickey's, hello? Two minutes, love. ... That's all I'm paid to say.","r":1},
+  {"id":"pauline.sore.3","b":"sore","t":"Kevin's asked me twice am I all right, and he never asks. ... I'm all right, Kevin.","r":1},
+  {"id":"pauline.sore.excuse.1","b":"sore.excuse","t":"What did I do, car two? ... No, Kevin, I'm asking him. What did I do?","r":1},
+  {"id":"pauline.sore.ask.hurt.2","b":"sore.ask.hurt","if":"i:shoved","t":"It was the chair got the worst of it. ... Say again, Terry? ... The chair.","r":1},
+  {"id":"pauline.madeup.2","b":"madeup","if":"i:shoved","t":"I went right over the back of that chair, car two. ... All right. ... No, Terry, I'm all right, I'm only stood up."}
  ]
 }

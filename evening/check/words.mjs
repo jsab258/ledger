@@ -36,7 +36,7 @@ for (const l of all) if (PEOPLE.includes(l.who)) {
   if (words > 5 && seen[k] && seen[k] !== l.who) bad.push(`two people with one line: ${l.id} and ${seen[k]}: ${l.t}`);
   seen[k] = l.who;
   if (words > D.numbers.talk.longestWords) bad.push(`${words} words at once: ${l.id}`);
-  if (/\{(?!talesrc|how|yourhow|took|when|whenexact|calledwhat|want|wantsrc|winsrc|ownsrc|takensrc|crashsrc|blowsrc|blamesrc|hit|blowhow|blowon|of|ofgoing|offered|now|purse|short|over|words|message|told|broke)[a-z]*\}/.test(l.t)) bad.push('an unknown mark: ' + l.id);
+  if (/\{(?!talesrc|how|yourhow|took|when|whenexact|calledwhat|want|wantsrc|winsrc|ownsrc|takensrc|crashsrc|blowsrc|blamesrc|hit|blowhow|blowon|of|ofgoing|offered|now|purse|short|over|words|message|told|slow|asked|broke)[a-z]*\}/.test(l.t)) bad.push('an unknown mark: ' + l.id);
 }
 for (const b of bad) console.log('  ' + b);
 console.log(`${all.length} pieces of text read against the rulings: ${bad.length} to look at`);

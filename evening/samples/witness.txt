@@ -16,7 +16,7 @@ HE GOES HOME AND LETS HER RING.
   ~ A knock. Three, and a wait.
   Haigh:    (on the step, his book out) Sorry to knock, sir. There's a window in at the pawnshop, I've just come on it. Did you hear anything?
   Frank:    I've been in all evening.
-  Haigh:    (writes for some time) 'Heard... nothing.' I'll leave you to it. If you think of something, I'm past every hour or so.
+  Haigh:    (writes for some time) 'In... all... evening.' I'll leave you to it. If you think of something, I'm past every hour or so.
   ~ He goes up, and sleeps in his shirt.
   [Wed 22.29]
   ~ A knock. Three, and a wait.
@@ -58,7 +58,7 @@ HE GOES HOME AND LETS HER RING.
   Frank:    I'll see you, Darren.
   Milner:   I'll be about.
   [Thu 14.30]
-  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   Haigh:    It says you never came over to her about it. She'd her hand on the telephone and she looked.
   Frank:    I'll leave you to it.
   Haigh:    That's your right. Ten o'clock.
@@ -195,7 +195,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   And this does not happen now:
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
@@ -255,7 +255,7 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
@@ -419,7 +419,7 @@ HE THREATENS HER.
   Dunn:     He had you out of here at half past two, with it signed. I've nothing in the book for you after Welburn.
 
   And this does not happen now:
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
@@ -427,6 +427,7 @@ HE THREATENS HER.
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
   Thu 14.30  Fetched by the constable for what he said on Ada Vane's step. Station. Back by five.
+  Thu 14.30  The constable has kept Mickey's watch.
   Thu 14.30  Let out till Friday. Station, ten o'clock.
   And not there now:
   Thu 14.30  Station, Friday, ten o'clock.
@@ -511,13 +512,14 @@ HE HITS HER.
   [Thu 10.22] ~ Ada Vane and Brenda Laverack are stood close together, talking.
   [Thu 11.00] Cammack:  (sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh) Nephew. I'm just reading about you. Seventeen forty-five, Welburn, shop to Fairview. She's a lovely clear hand, Pauline.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
   Wed 22.03  Hit Ada Vane.
-  Wed 22.35  At the station till morning. They kept the watch, if he had it.
+  Wed 22.35  At the station till morning.
+  Wed 22.35  The constable has kept Mickey's watch.
   Wed 22.35  Let out till Friday. Station, ten o'clock.
   Thu 08.20  Rita Welburn knows. She had it from the constable, on paper.
   Thu 09.15  Sheila has heard about who was hit, from Mr Peart.
@@ -599,7 +601,7 @@ IN THE MORNING HE SAYS HE WILL TELL RITA, AND DOES.
 
   And this does not happen now:
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Thu 08.19  Ada Vane saw. Said so on her own step.
@@ -656,7 +658,7 @@ IN THE MORNING HE THREATENS HER.
   Dunn:     He had you out of here at half past two, with it signed. I've nothing in the book for you after Welburn.
 
   And this does not happen now:
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
@@ -664,6 +666,7 @@ IN THE MORNING HE THREATENS HER.
   In the Ledger, and not otherwise:
   Thu 08.19  Ada Vane saw. Said so on her own step.
   Thu 14.30  Fetched by the constable for what he said on Ada Vane's step. Station. Back by five.
+  Thu 14.30  The constable has kept Mickey's watch.
   Thu 14.30  Let out till Friday. Station, ten o'clock.
   And not there now:
   Thu 14.30  Station, Friday, ten o'clock.
@@ -707,7 +710,7 @@ IN THE MORNING HE HITS HER.
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
   [Thu 09.15] Dunn:     Mr Peart says somebody's had Rita Welburn's window in. He says it was nobody he could put a name to. He went pink when he said it.
   [Thu 10.22] ~ Ada Vane and Brenda Laverack are stood close together, talking.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
@@ -720,6 +723,7 @@ IN THE MORNING HE HITS HER.
   Thu 09.15  Sheila has heard about who was hit, from Mr Peart.
   Thu 11.00  Danny Cammack came. Rita rang him, and he worked it out: only two knew she was out.
   Thu 14.30  Fetched by the constable for what he did this morning. Station. Back by five.
+  Thu 14.30  The constable has kept Mickey's watch.
   Thu 14.30  Let out till Friday. Station, ten o'clock.
   And not there now:
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
@@ -778,7 +782,7 @@ HE GOES HOME AND LETS HIM GO.
   Frank:    I'll see you, Darren.
   Milner:   I'll be about.
   [Thu 14.30]
-  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   Haigh:    It says he'd sooner not have seen it. I'd to tell him that isn't a statement.
   Frank:    I'll leave you to it.
   Haigh:    That's your right. Ten o'clock.
@@ -843,7 +847,7 @@ HE OWNS UP.
   Afterwards, and not otherwise:
   [Wed 22.12]
   Haigh:    (on the step, his book out) Sorry to knock, sir. There's a window in at the pawnshop, I've just come on it. Did you hear anything?
-  Haigh:    (writes for some time) 'Heard... nothing.' I'll leave you to it. If you think of something, I'm past every hour or so.
+  Haigh:    (writes for some time) 'In... all... evening.' I'll leave you to it. If you think of something, I'm past every hour or so.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 09.15]
@@ -888,7 +892,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   Afterwards, and not otherwise:
   [Wed 22.12]
   Haigh:    (on the step, his book out) Sorry to knock, sir. There's a window in at the pawnshop, I've just come on it. Did you hear anything?
-  Haigh:    (writes for some time) 'Heard... nothing.' I'll leave you to it. If you think of something, I'm past every hour or so.
+  Haigh:    (writes for some time) 'In... all... evening.' I'll leave you to it. If you think of something, I'm past every hour or so.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   Frank:    It was me, Mrs Welburn. I put it in.
@@ -907,7 +911,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) I've had your name for this off Mr Peart, with my morning paper, for nothing. I'd sooner have it off you.
   [Thu 08.45] ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
@@ -941,7 +945,7 @@ HE SAYS IT WAS NOT HIM.
   Afterwards, and not otherwise:
   [Wed 20.50]
   Haigh:    (on the step, his book out) Sorry to knock. There's a window in at the pawnshop. A man in a dark jacket, I'm told, and yours is the only light on this side. Have you been out?
-  Haigh:    (writes for some time) 'Heard... nothing.' I'll leave you to it. If you think of something, I'm past every hour or so.
+  Haigh:    (writes for some time) 'In... all... evening.' I'll leave you to it. If you think of something, I'm past every hour or so.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 09.15]
@@ -961,7 +965,7 @@ HE SAYS IT WAS NOT HIM.
   [Wed 21.10] Haigh:    (on the step, filling it, his helmet under his arm) Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) I've had your name for this off Mr Peart, with my morning paper, for nothing. I'd sooner have it off you.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
@@ -991,7 +995,7 @@ HE SAYS IT WAS DARREN.
   Afterwards, and not otherwise:
   [Wed 20.50]
   Haigh:    (on the step, his book out) Sorry to knock. There's a window in at the pawnshop. A man in a dark jacket, I'm told, and yours is the only light on this side. Have you been out?
-  Haigh:    (writes for some time) 'Heard... nothing.' I'll leave you to it. If you think of something, I'm past every hour or so.
+  Haigh:    (writes for some time) 'In... all... evening.' I'll leave you to it. If you think of something, I'm past every hour or so.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I'd a watch in there somebody's asked me about three times. He knew I was at my sister's, because I told him. I'm a fool to myself.
   [Thu 09.15]
@@ -1015,7 +1019,7 @@ HE SAYS IT WAS DARREN.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) I've had your name for this off Mr Peart, with my morning paper, for nothing. I'd sooner have it off you.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
@@ -1066,7 +1070,7 @@ HE THREATENS HIM.
   Afterwards, and not otherwise:
   [Wed 22.12]
   Haigh:    (on the step, his book out) Sorry to knock, sir. There's a window in at the pawnshop, I've just come on it. Did you hear anything?
-  Haigh:    (writes for some time) 'Heard... nothing.' I'll leave you to it. If you think of something, I'm past every hour or so.
+  Haigh:    (writes for some time) 'In... all... evening.' I'll leave you to it. If you think of something, I'm past every hour or so.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 09.15]
@@ -1084,7 +1088,7 @@ HE THREATENS HIM.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) I've had your name for this off Mr Peart, with my morning paper, for nothing. I'd sooner have it off you.
   [Thu 08.45] ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
@@ -1150,7 +1154,7 @@ HE HITS HIM.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
   [Thu 11.00] Cammack:  (sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh) Nephew. I'm just reading about you. Seventeen forty-five, Welburn, shop to Fairview. She's a lovely clear hand, Pauline.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
 
   In the Ledger, and not otherwise:
@@ -1158,7 +1162,8 @@ HE HITS HIM.
   Wed 20.13  (pencil) Ada Vane was at her glass. She saw, by the look of her.
   Wed 20.13  Hit Mr Peart.
   Wed 20.53  The constable came. He had been to see the one who was hit.
-  Wed 20.53  At the station till morning. They kept the watch, if he had it.
+  Wed 20.53  At the station till morning.
+  Wed 20.53  The constable has kept Mickey's watch.
   Wed 20.53  Let out till Friday. Station, ten o'clock.
   Thu 08.20  Rita Welburn knows. She had it from the constable, on paper.
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
@@ -1243,7 +1248,7 @@ IN THE MORNING HE SAYS IT WAS NOT HIM.
 
   And this does not happen now:
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Thu 08.20  Mr Peart saw. Said so.
@@ -1276,7 +1281,7 @@ IN THE MORNING HE THREATENS HIM.
 
   And this does not happen now:
   [Thu 08.45] ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
-  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
   Thu 08.20  Mr Peart saw. Said so.

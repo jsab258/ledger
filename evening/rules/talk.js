@@ -1,6 +1,6 @@
 // A talk, whoever it is with: what Frank may say or do next, his answer taken in, the other's line given. The clock
 // stands while it is open. Every talk can be left. What an answer does is settled in scenes*.js by the rules, never by the words.
-import { put, tokens, fits, say, sayFirst, warm, moment, person, later, sumWords } from './stage.js';
+import { put, tokens, fits, say, sayFirst, heard, warm, moment, person, later, sumWords } from './stage.js';
 import { threatens, offers, blames, denies, ownsUp, strikes, makesUp } from './deeds.js';
 import { SCENES } from './scenes.js';
 import { minutesIn } from './clock.js';
@@ -80,6 +80,9 @@ export function answer(X, A) {
   if (!t) return;
   t.n += 1;
   if (A.words) put(X, { do: 'say', who: 'frank', to: t.who, text: A.words, aloud: 'talk' });
+  t.said = A.words || null;
+  t.about = A.about || null;
+  if (A.act === 'deny') for (const k of heard(X, t.said)) S.did['saidto:' + t.who + ':' + k] = true; // what he said it was, kept for when it comes up again
   X.replying = t.who;
   if (A.past) return void generic(X, t.who, A);
   if (A.act === 'blame' && A.about !== t.who && !S.did.broke && !S.did.blow) return void generic(X, t.who, { act: 'blamesnothing' });
@@ -104,9 +107,18 @@ export function generic(X, who, A) {
     later(X, minutesIn(A.act === 'hit' ? X.N.hands.hitDownSeconds : X.N.hands.shoveDownSeconds, X.N), 'getsUp', who);
     return void endTalk(X);
   }
+  // one he has put on the floor, with nothing said about it since, has that to talk to him about and nothing else
+  if (P.did.struck && !P.did.madeup && !['sorry', 'threaten', 'blame', 'blamesnothing', 'give'].includes(A.act)) {
+    t.idle += 1;
+    if (A.act === 'truth' && S.did.broke) ownsUp(X, who);
+    if (sayFirst(X, who, ['sore.' + A.act + (A.act === 'ask' ? '.' + A.about : ''), 'sore.' + A.act, 'sore'])) return;
+    t.idle -= 1;
+  }
   if (A.act === 'ask') {
     t.idle += 1;
-    speak('ask.' + A.about, 'ask.other');
+    // somebody he has put on the floor, and the one he asks has heard of it
+    if (A.about !== who && tokens(X, who)['k:blow>' + A.about]) speak('ask.struck', 'ask.' + A.about, 'ask.other');
+    else speak('ask.' + A.about, 'ask.other');
     return;
   }
   if (A.act === 'threaten') {

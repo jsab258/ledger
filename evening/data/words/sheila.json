@@ -32,7 +32,7 @@
   {"id":"sheila.morning.truth.1","b":"morning.truth","if":"sheilafoundwatch","d":"goes on looking at the watch","t":"You put a woman's window in for it, and then you put it in my tin. With my float.","c":"k:owned"},
   {"id":"sheila.morning.truth.2","b":"morning.truth","t":"I see. ... I'll want to know if it's to go in the book, and I'll want to know by quarter past five.","c":"k:owned"},
   {"id":"sheila.morning.deny.1","b":"morning.deny","if":"sheilafoundwatch","t":"Then it walked. It's a good watch, I'd not put it past it."},
-  {"id":"sheila.morning.deny.2","b":"morning.deny","if":"cut","t":"On the bucket. Right. I'll get you a plaster, then, for the bucket."},
+  {"id":"sheila.morning.deny.2","b":"morning.deny","if":"cut said:bucket","t":"On the bucket. Right. I'll get you a plaster, then, for the bucket."},
   {"id":"sheila.morning.deny.3","b":"morning.deny","t":"I didn't ask you, love. I said what Mr Peart said.","if":"from:peart:window"},
   {"id":"sheila.morning.bye.1","b":"morning.bye","t":"There's a plaster in the drawer with the stapler.","if":"cut"},
   {"id":"sheila.morning.bye.2","b":"morning.bye","t":"Quarter past five."},
@@ -88,7 +88,7 @@
   {"id":"sheila.count.watch.truth.1","b":"count.watch.truth","if":"k:ticket","t":"You broke her window for it. And Ron with the ticket in his cap. Oh, love.","c":"k:owned k:ticket"},
   {"id":"sheila.count.watch.truth.2","b":"count.watch.truth","t":"For that. ... It loses four minutes. He'd never have it seen to.","c":"k:owned"},
   {"id":"sheila.count.watch.ronshave.1","b":"count.watch.ronshave","t":"I'll call him in when we've done. I'd sooner not watch."},
-  {"id":"sheila.count.watch.deny.1","b":"count.watch.deny","t":"On the pavement. Well. I'll write watch, found, and I'll look at the ply over there while I'm writing it."},
+  {"id":"sheila.count.watch.deny.1","b":"count.watch.deny","t":"On the pavement. Well. I'll write watch, found, and I'll look at the ply over there while I'm writing it.","if":"said:pavement"},
   {"id":"sheila.count.watch.blame.1","b":"count.watch.blame","t":"{of}. I'll write that you said so.","c":"k:blame"},
   {"id":"sheila.count.watch.give.1","b":"count.watch.give","t":"In the drawer, then. With his glasses."},
   {"id":"sheila.count.watch.nothing.1","b":"count.watch.nothing","t":"I'll leave it there while we do the rest. It can keep time."},
@@ -194,9 +194,14 @@
   {"id":"sheila.count.word.1","b":"count.word","if":"rentshort","t":"You did say I'd have it. I never wrote that down, so there's nothing to cross out."},
   {"id":"sheila.count.word.2","b":"count.word","if":"rentpaid !twentytaken","t":"You said I'd have it, and I have. I'd put a question mark by that. Where's my rubber."},
   {"id":"sheila.count.word.3","b":"count.word","if":"rentpaid twentytaken","t":"You said I'd have it. You never said whose."},
-  {"id":"sheila.count.knows.lied.1","b":"count.knows.lied","if":"i:denied k:frank !i:owned","c":"k:frank k:denied","t":"You told me it was nothing to do with you. I'd have put that down as well, if I'd a column for it."},
+  {"id":"sheila.count.knows.lied.1","b":"count.knows.lied","if":"i:denied k:frank !i:owned !saidto:sheila:bucket|saidto:sheila:pavement","c":"k:frank k:denied","t":"You told me it was nothing to do with you. I'd have put that down as well, if I'd a column for it.","p":-1},
   {"id":"sheila.post.twenty.2","b":"post.twenty","if":"k:message:told","p":1,"c":"k:message","t":"Danny Cammack sat on that counter twenty-five minutes for you. You'd sent him word, he said, and he read it out to me. That's his twenty. I've not touched it."},
   {"id":"sheila.count.short.8","b":"count.short","if":"glasscostit k:owned","p":2,"c":"k:owned","t":"{purse}. It wants eighteen, so it's {short} short. That'll be Rita's glass, the twelve. You'd have had it, love. ... I'll put that in the margin, where I can find it."},
-  {"id":"sheila.count.short.9","b":"count.short","if":"askedtwenty glasscostit k:owned","p":2,"c":"k:owned","t":"So it's {short} short. That'll be Rita's glass, the twelve. You'd have had it, love. ... I'll put that in the margin, where I can find it."}
+  {"id":"sheila.count.short.9","b":"count.short","if":"askedtwenty glasscostit k:owned","p":2,"c":"k:owned","t":"So it's {short} short. That'll be Rita's glass, the twelve. You'd have had it, love. ... I'll put that in the margin, where I can find it."},
+  {"id":"sheila.morning.deny.4","b":"morning.deny","if":"cut !said:bucket","p":-1,"t":"Right. And that hand did it to itself. I'll get you a plaster."},
+  {"id":"sheila.count.watch.deny.2","b":"count.watch.deny","if":"!said:pavement","p":-1,"t":"Right. I'll write watch, and I'll leave the next bit, and I'll look at the ply over there while I'm not writing it."},
+  {"id":"sheila.count.knows.lied.2","b":"count.knows.lied","if":"i:denied k:frank !i:owned saidto:sheila:bucket","c":"k:frank k:denied","t":"You told me it was the bucket. I went and looked at the bucket. I'd have put that down as well, if I'd a column for it."},
+  {"id":"sheila.ask.struck.1","b":"ask.struck","t":"You don't put your hand to somebody and then come asking me what they're like. {asked}. You've no business with the name.","r":1,"d":"shuts the drawer she had open"},
+  {"id":"sheila.ask.rita.2","b":"ask.rita","if":"k:window|k:owned thu","t":"Thirty years she's had that window and never a mark on it. She'll have swept up herself. She'll have counted the bits."}
  ]
 }

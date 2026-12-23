@@ -13,6 +13,11 @@
  "alot": "a great deal",
  "about": "about",
  "smallhours": "in the small hours",
+ "hears": {
+  "note": "What somebody answers to when he says it in his own words: the bucket, the pavement, that he was in.",
+  "bucket": ["bucket"], "pavement": ["pavement", "the ground", "the floor", "the gutter", "in the road", "found it", "found this"], "in": ["in all", "been in", "was in", "im in", "stayed in", "in bed", "asleep", "at home", "upstairs", "in here", "in the office", "at mickeys"]
+ },
+ "readback": ["i've been ", "ive been ", "i was ", "i caught it ", "i've ", "ive ", "i "],
  "retell": {
   "opens": ["tell them ", "tell 'em ", "you can tell them ", "you tell them ", "say ", "just say ", "that "],
   "says": { "i": "he", "i'm": "he's", "i've": "he's", "i'll": "he'll", "i'd": "he'd", "my": "his", "me": "him", "mine": "his", "myself": "himself" },

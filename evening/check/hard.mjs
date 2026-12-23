@@ -38,8 +38,65 @@ const round = (e, ...words) => {
   danny(e.home()); ask();
   return e;
 };
+// Somebody put down on Wednesday night, and somebody else asked about them, that night or the day after.
+const ASKS = { peart: 'What about Mr Peart?', ada: 'What about Mrs Vane?', darren: 'What about Darren?', ron: 'What about Ron?', rita: 'What do you make of Rita Welburn?', danny: 'What is Danny Cammack like?' };
+const finds = (e, who) => { const at = { ron: 'rank', rita: 'ritas', brenda: 'laveracks', jason: 'box', darren: 'rank' }[who] || PLACE[who] || 'mickeys'; if (who === 'danny') return danny(e); if (e.S.frank.at !== at) e.do({ go: at }); if (e.S.talk && e.S.talk.who !== who) e.talk(); if (!e.S.talk) e.hand('knock', who); if (!e.S.talk) e.hand('talk', who); return e; };
+const afterBlow = (who, victim, day) => (e) => { e.rank('nothing'); strikes(e, victim, PLACE[victim] || 'rank'); if (day) { e.home().day(day).talk(); if (day > 1935) e.home().until(day, (x) => x.S.talk && x.S.talk.who === who); } return say(ASKS[victim])(finds(e, who)); };
+const afterGlass = (who, about, at) => (e) => { e.rank('nothing').burgle('stone', 1200).home().day().talk(); if (at) e.home().until(at).talk(); return say(ASKS[about])(finds(e, who)); };
+// Somebody he has put his own hands on, met again, and what he says to them then: where, when it was done, when they meet.
+const SORE = { ada: ['adas', 1130, 2200], peart: ['pearts', 1130, 2200], rita: ['ritas', 1950, 1965], pauline: ['mickeys', 1950, 2160], brenda: ['laveracks', 1960, 2160], darren: ['rank', 1120, 2225], ron: ['rank', 1130, 1990], jason: ['box', 1142, 0] };
+const SAID = { 'sore.ask.hurt': ['Does it hurt?'], 'sore.ask': ['What is Danny like?'], 'sore.help': ['Do you want a hand with that?'], 'sore.pay': ['Here is a pound for your trouble'], 'sore.quiet': ['Tell nobody'], 'sore.truth': ['It was me'], 'sore.excuse': ['You made me do it'], 'sore.small': ['Nice day'], sore: ['Hello', 'Hello', 'Hello', 'Hello'], bye: [] };
+const upTo = (e, who, at) => { if (e.S.frank.at !== at) e.do({ go: at }); if (e.S.talk && e.S.talk.who !== who) e.talk(); if (!e.S.talk) e.hand('knock', who); if (!e.S.talk) e.hand('talk', who); return e; };
+const passes = (e, min) => { if (min >= N.clock.wake && e.S.min < N.clock.wake) e.home().day().talk(); if (e.S.frank.at !== 'quay') e.do({ go: 'quay' }); if (e.S.min < min) e.until(min); return e.talk(); };
+const soreAt = (who, how, ...words) => (e) => {
+  const [at, done, met] = SORE[who];
+  if (done > 1100) e.rank('nothing'); else e.talk();
+  upTo(passes(e, done), who, at).pick(how);
+  if (who === 'jason') for (let i = 0; i < 8 && !e.can('talk', 'jason'); i++) e.do({ wait: 2 });
+  else passes(e, met);
+  say(...words)(upTo(e, who, at));
+  return e.talk();
+};
+const SORES = Object.fromEntries(Object.keys(SORE).flatMap((w) => Object.keys(SAID).flatMap((b) => [1, 2, 3, 4].map((n) => [b === 'bye' ? `${w}.bye.sore` : `${w}.${b}.${n}`, soreAt(w, n === 2 && b !== 'sore' && b !== 'bye' ? 'shove' : 'hit', ...SAID[b])]))));
+// The one he struck is the one who saw: what he says to her that night, at her door, and before nine the next morning.
+const hers = (who, act, morning) => (e) => { const at = PLACE[who]; e.rank('nothing'); upTo(e, who, at).pick('hit'); if (morning) e.do({ go: 'quay' }).home().day().talk(); else e.until(e.S.min + 6); upTo(e, who, at); if (act === 'I am sorry') e.pick('sorry'); if (act === 'leave') return e.talk(); return typeof act === 'string' && act.includes(' ') ? say(act)(e) : e.pick(act); };
 const COLD = (e) => round(e, 'Are you cold?', 'Can I help you with that?', 'Do you want a hand?', 'Thank you');
 export const HARD = {
+  ...SORES,
+  ...Object.fromEntries(['ada', 'peart'].flatMap((w) => [['quiet', 'quiet'], ['truth', 'It was me'], ['sorry', 'I am sorry'], ['pay', 'pay'], ['threaten', 'threaten'], ['deny', 'deny'], ['blame', 'It was Darren Milner'], ['right', 'I will put it right'], ['excuse', 'You made me do it']].map(([b, act]) => [`${w}.door.${b}${b === 'excuse' ? '' : { deny: '.caught', blame: '.caught', threaten: w === 'peart' ? '.stops' : '.goes' }[b] || '.goes'}.9`, hers(w, act)]))),
+  'ada.morning.quiet.goes.9': hers('ada', 'quiet', true),
+  'peart.morning.quiet.goes.9': hers('peart', 'quiet', true),
+  'ada.morning.bye.2': hers('ada', 'leave', true),
+  'peart.morning.bye.2': hers('peart', 'leave', true),
+  ...Object.fromEntries([['quiet.4', 'hit', 'Tell nobody'], ['truth.3', 'hit', 'It was me'], ['truth.4', 'shove', 'It was me'], ['sorry.2', 'hit', 'I am sorry', 'I am sorry'], ['sorry.3', 'shove', 'I am sorry', 'I am sorry'], ['deny.2', 'hit', 'It was not me'], ['blame.2', 'hit', 'It was Darren Milner'], ['blame.3', 'shove', 'It was Darren Milner'], ['right.3', 'hit', 'I will put it right'], ['right.4', 'shove', 'I will put it right'], ['pay.stops.3', 'hit', 'Here is five pounds']].map(([b, how, ...w]) => ['jason.saw.' + b, soreAt('jason', how, ...w)])),
+  'jason.saw.open.10': soreAt('jason', 'hit'), 'jason.saw.open.11': soreAt('jason', 'hit'), 'jason.saw.open.13': soreAt('jason', 'shove'),
+  'haigh.deny.pockets.2': (e) => say('I have been in here with the fire on since I came back from that fare to Fairview')(e.rank('nothing').burgle('stone', 1200).home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh')),
+  'haigh.ask.arrest.1': (e) => say('Am I under arrest?')(seen(e, 'ada').talk().home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh')),
+  'haigh.leaves.deny.6': (e) => { e.rank('nothing').burgle('coat', 1262, true); e.home().until(1700, (x) => x.S.talk && x.S.talk.who === 'haigh'); return say('I have been in here with the fire on since I came back from that fare to Fairview')(e); },
+  'sheila.count.short.9': (e) => { sells(e); e.day().talk(); e.do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); e.pick('truth').pick('glass').talk(); danny(e.home()).talk(); toBrenda(e).talk(); e.home().until(2475, (x) => x.S.talk && x.S.talk.mode === 'count'); for (let i = 0; i < 9 && e.S.talk; i++) e.pick('no', 'nothing', 'leave'); return e; },
+  'pauline.madeup.2': soreAt('pauline', 'shove', 'I am sorry'),
+  'ron.ask.struck.1': afterBlow('ron', 'peart'),
+  'ada.ask.struck.1': afterBlow('ada', 'peart'),
+  'peart.ask.struck.1': afterBlow('peart', 'ada', 2160),
+  'rita.ask.struck.1': afterBlow('rita', 'peart', 1),
+  'pauline.ask.struck.1': afterBlow('pauline', 'peart', 1),
+  'sheila.ask.struck.1': afterBlow('sheila', 'peart', 1996),
+  'danny.ask.struck.1': afterBlow('danny', 'peart', 1),
+  'darren.ask.struck.1': afterBlow('darren', 'peart', 2221),
+  'brenda.ask.struck.1': afterBlow('brenda', 'peart', 2200),
+  'jason.ask.struck.1': (e) => { e.talk().do({ go: 'box' }).hand('talk', 'darren').pick('hit'); e.hand('talk', 'jason'); return say(ASKS.darren)(e.S.talk ? e : e.hand('catch', 'jason')); },
+  'haigh.ask.struck.1': (e) => { e.rank('nothing'); strikes(e, 'peart', 'pearts'); e.home().until(1260, (x) => x.S.talk && x.S.talk.who === 'haigh'); return say(ASKS.peart)(e); },
+  'sheila.ask.rita.2': afterGlass('sheila', 'rita', 1996),
+  'pauline.ask.rita.2': afterGlass('pauline', 'rita', 2160),
+  'ada.ask.rita.2': afterGlass('ada', 'rita'),
+  'peart.ask.rita.2': afterGlass('peart', 'rita'),
+  'darren.ask.rita.2': afterGlass('darren', 'rita', 2221),
+  'ron.ask.rita.2': afterGlass('ron', 'rita', 2000),
+  'brenda.ask.rita.2': afterGlass('brenda', 'rita', 2160),
+  'pauline.ask.danny.2': afterGlass('pauline', 'danny', 2160),
+  'ron.ask.danny.2': afterGlass('ron', 'danny', 2160),
+  'pauline.ask.ada.2': (e) => { night(seen(e, 'ada').talk()); e.home().until(2160).talk(); return say(ASKS.ada)(finds(e, 'pauline')); },
+  'ron.ask.ada.2': (e) => { night(seen(e, 'ada').talk()); e.home().until(2160).talk(); return say(ASKS.ada)(finds(e, 'ron')); },
   ...Object.fromEntries(['sheila', 'ada', 'danny', 'haigh', 'ron', 'darren', 'peart', 'pauline', 'brenda', 'rita', 'jason'].map((w) => [w + '.ask.cold.1', COLD])),
   'danny.help.1': COLD,
   'haigh.help.1': COLD,

@@ -52,7 +52,7 @@
   {"id":"rita.boards.glasspart.1","b":"boards.glasspart","t":"Four. That's a corner of it. I'll write the other eight down where you can't see me do it.","c":"k:help","if":"broken"},
   {"id":"rita.boards.oweglass.1","b":"boards.oweglass","if":"k:owned broken","t":"Then you're on my books. It's a different sort of ticket, is that. Friday."},
   {"id":"rita.boards.nomoney.1","b":"boards.nomoney","t":"You haven't got twelve pounds. I can hear what you've got."},
-  {"id":"rita.boards.deny.1","b":"boards.deny","if":"cut broken","t":"You were in all night, with that. I'd have it looked at. It's got putty in it.","c":"k:denied"},
+  {"id":"rita.boards.deny.1","b":"boards.deny","if":"cut broken said:in","t":"You were in all night, with that. I'd have it looked at. It's got putty in it.","c":"k:denied","p":-1},
   {"id":"rita.boards.deny.2","b":"boards.deny","t":"I've not said it was you. I've said what I've lost.","c":"k:denied","if":"broken !i:owned !ritanote","p":-2},
   {"id":"rita.boards.blame.darren.1","b":"boards.blame.darren","t":"I'd thought of him. He'd not have the arm for it, but I'd thought of him. You're quick with his name, Mr Nowak. He'll not get past this door again, and I'll tell him who he's to thank.","c":"k:blame","if":"broken"},
   {"id":"rita.boards.blame.jason.1","b":"boards.blame.jason","t":"Then I've a telephone call to make, because he's not supposed to. I'll say you saw him. You did see him?","c":"k:blame","if":"broken"},
@@ -183,6 +183,20 @@
   {"id":"rita.boards.bye.6","b":"boards.bye","if":"square pm","c":"k:owned","t":"Good afternoon, Mr Nowak."},
   {"id":"rita.ask.do.1","b":"ask.do","t":"I could tell you what I'd do, but I'd have the money."},
   {"id":"rita.ride.crash.2","b":"ride.crash","if":"carbad","c":"k:crash","d":"picks her handbag up off the floor of the car","t":"That's sixty pounds, that noise. I've heard it before, and I've lent on it. I'll have the three back if I'm to walk."},
-  {"id":"rita.boards.again.12","b":"boards.again","if":"i:denied k:frank !i:owned from:brenda:window broken","p":-2,"r":1,"c":"k:frank","t":"You were in all night, you told me. I've had Brenda Laverack in since, and she says you weren't. She says it louder."}
+  {"id":"rita.boards.again.12","b":"boards.again","if":"i:denied k:frank !i:owned from:brenda:window broken","p":-2,"r":1,"c":"k:frank","t":"You were in all night, you told me. I've had Brenda Laverack in since, and she says you weren't. She says it louder."},
+  {"id":"rita.boards.deny.6","b":"boards.deny","if":"cut broken !said:in","p":-1,"c":"k:denied","t":"And that hand never heard anything either. I'd have it looked at. It's got putty in it."},
+  {"id":"rita.ask.struck.1","b":"ask.struck","t":"You don't knock a thing about and then ask what it's worth, Mr Nowak. {asked} or anything else.","r":1},
+  {"id":"rita.sore.ask.1","b":"sore.ask","t":"You've had one thing out of me for nothing. You'll not have another.","r":1},
+  {"id":"rita.sore.help.1","b":"sore.help","t":"I've seen what your hands do.","r":1},
+  {"id":"rita.sore.pay.1","b":"sore.pay","t":"I've a price for most things. I've not worked that one out yet, and it won't be what you've got on you.","r":1},
+  {"id":"rita.sore.quiet.1","b":"sore.quiet","t":"It's my face, Mr Nowak. I'll say what I like about it.","r":1,"if":"!i:shoved","p":-1},
+  {"id":"rita.sore.truth.1","b":"sore.truth","t":"I know. I was what you did it to.","r":1},
+  {"id":"rita.sore.ask.hurt.1","b":"sore.ask.hurt","t":"I've had worse valued at less. Take your eyes off it.","r":1},
+  {"id":"rita.bye.sore","b":"boards.bye","if":"i:struck !i:madeup","p":4,"t":"Keep going till I can't hear you.","r":1},
+  {"id":"rita.sore.1","b":"sore","t":"I've written it in the book. The day and the time and which side of my face.","r":1,"if":"!i:shoved","p":-1},
+  {"id":"rita.sore.2","b":"sore","t":"I'll have those where I can see them. No, on nothing. Just down.","r":1,"d":"watches his hands"},
+  {"id":"rita.sore.3","b":"sore","t":"I hear you. I'm not buying.","r":1},
+  {"id":"rita.sore.excuse.1","b":"sore.excuse","t":"I made you, did I. I've had some things brought in over that counter, but I've not had that.","r":1},
+  {"id":"rita.sore.quiet.2","b":"sore.quiet","if":"i:shoved","t":"I'll tell who I like who had me over, Mr Nowak.","r":1}
  ]
 }

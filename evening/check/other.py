@@ -74,6 +74,7 @@ def reached(s):
     if s['act'] == 'pay': return out(tonight='stops', signs='no', takes=True) if takesMoney(s) else out(regardBy=-W['bribeCosts'])
     if s['act'] in ('deny', 'blame'):
         if g('onlyLeft'): return out(name='loses')
+        if g('self'): return out(caught=True, regardBy=-W['lieCosts'])
         if s['rung'] >= N['sight']['knownRung'] and s['law'] >= N['sight']['trustsOwnEyesFromLaw']: return out(caught=True, regardBy=-W['lieCosts'])
         return out(name='loses')
     if g('threatened'): return out()
@@ -168,6 +169,7 @@ def retold(words):
         cut = max(kept.rfind(','), kept.rfind('.'), kept.rfind(' and '))
         if cut > 0: kept = kept[:cut]
     kept = re.sub(r'[.,;:!? ]+$', '', kept)
+    kept = re.sub(r'([^.][.?!] )([a-z])', lambda m: m[1] + m[2].upper(), kept)
     return kept[:1].upper() + kept[1:]
 
 def same(want, got):

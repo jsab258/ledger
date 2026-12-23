@@ -145,6 +145,7 @@
   {"id":"danny.counter.thing.blow.2","b":"counter.thing.blow","if":"k:blow:told k:blow>ada","p":1,"c":"k:blow","t":"You've hit Ada Vane. {blowsrc} says. She's seventy-eight, nephew. I've got some terrible lads, and I can't think of one who'd do that."},
   {"id":"danny.counter.adds.11","b":"counter.adds","if":"from:rita:threat","p":4,"c":"k:threat","t":"And you've been on at Rita. She said to me, he's threatened me, and I said, what with, and she said she'd not liked to ask."},
   {"id":"danny.ask.do.1","b":"ask.do","t":"Me? I'd pick that up. But I would say that, it's mine.","if":"twentylies"},
-  {"id":"danny.counter.thing.reasoned.3","b":"counter.thing.reasoned","if":"k:darrenin k:frank? !k:gone","c":"k:window k:darrenin k:ritaout","t":"Rita rang me last night. Window in, nothing gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. Who breaks a window and goes home?"}
+  {"id":"danny.counter.thing.reasoned.3","b":"counter.thing.reasoned","if":"k:darrenin k:frank? !k:gone","c":"k:window k:darrenin k:ritaout","t":"Rita rang me last night. Window in, nothing gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. Who breaks a window and goes home?"},
+  {"id":"danny.ask.struck.1","b":"ask.struck","t":"{asked}? You've been introduced, I'm told. You used your hand.","r":1,"d":"has a look at Frank's knuckles"}
  ]
 }

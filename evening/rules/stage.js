@@ -3,6 +3,7 @@
 import { far, roll, wobble } from './base.js';
 import { daylight } from './clock.js';
 import { open } from './senses.js';
+import { plain } from './hear.js';
 import { best, heldBy, hold, named, holdsAny } from './minds.js';
 import { feels } from './witness.js';
 
@@ -161,6 +162,7 @@ export function tokens(X, who) {
   on('glasscostit', S.did.glasspaid && S.frank.pence < X.N.money.rent && S.frank.pence + X.N.money.glass >= X.N.money.rent); // he had the rent, and he paid for her window
   on('shortbyone', F.pence < X.N.money.rent && F.pence >= X.N.money.rent - X.N.money.pound);
   on('canpay:four', F.pence >= X.N.money.glassPart);
+  on('toldshort', S.things.toldConstable && firstOf(S.things.toldConstable).split(' ').length <= X.N.talk.retoldWords);
   on('askedpockets', S.officer.asked);
   on('seenbylaw', S.officer.saw);
   on('second', S.officer.second);
@@ -176,6 +178,8 @@ export function tokens(X, who) {
   if (S.talk) {
     on('talk:' + S.talk.mode, true);
     on('with:' + S.talk.who, true);
+    for (const k of heard(X, S.talk.said)) on('said:' + k, true);
+    on('fewwords', readBack(S.talk.said, X.D));
     on('law', S.talk.who === 'haigh' && (S.talk.mode === 'knock' || S.talk.mode === 'glass'));
   }
   on('at:' + F.at, true);
@@ -197,6 +201,7 @@ export function tokens(X, who) {
       on('nameless', S.resolve[who].name !== 'keeps');
       const deed = S.events.find((e) => e.id === S.resolve[who].ev);
       on('deed:' + deed.kind, true); // what she means to tell of
+      on('deed:self', deed.kind === 'blow' && deed.on === who); // and it was done to her
       on('kept', S.resolve[who].kept);
     }
     for (const t of S.told) if (t.a === who) on('told:' + t.b, true);
@@ -268,8 +273,21 @@ export function retold(words, D) {
     const cut = Math.max(kept.lastIndexOf(','), kept.lastIndexOf('.'), kept.lastIndexOf(' and '));
     if (cut > 0) kept = kept.slice(0, cut);
   }
-  kept = kept.replace(/[.,;:!? ]+$/, '').replace(/([.?!] )([a-z])/g, (_, a, b) => a + b.toUpperCase());
+  kept = kept.replace(/[.,;:!? ]+$/, '').replace(/([^.][.?!] )([a-z])/g, (_, a, b) => a + b.toUpperCase());
   return kept.slice(0, 1).toUpperCase() + kept.slice(1);
+}
+// Which of the things listed in the words he has just named.
+export function heard(X, words) {
+  const s = plain(words || ''), H = X.D.words.phrases.hears;
+  return Object.keys(H).filter((k) => k !== 'note' && H[k].some((w) => s.includes(' ' + w + ' ')));
+}
+const firstOf = (words) => (words || '').split(/[.?!]/)[0].trim();
+// His first sentence as the constable writes it down, a word at a time; nothing when it is too long to be written so.
+export function readBack(words, D) {
+  let w = firstOf(words);
+  for (const o of D.words.phrases.readback) if (w.toLowerCase().startsWith(o)) { w = w.slice(o.length); break; }
+  const each = w.replace(/[,;:"]/g, '').split(/\s+/).filter(Boolean);
+  return each.length > 1 && each.length <= D.numbers.talk.readBackWords ? capital(each.join('... ')) : '';
 }
 const capital = (w) => w.slice(0, 1).toUpperCase() + w.slice(1);
 // The marks in curly brackets a line may carry, filled from what the speaker holds.
@@ -293,17 +311,18 @@ export function filled(X, who, text) {
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
     want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), ownsrc: src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
+    asked: S.talk && S.talk.about ? nameOf(D, S.talk.about) : '',
     of: saidNow ? nameOf(D, saidNow.slots.of) : '', ofgoing: going ? nameOf(D, going.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: S.frank.pence ? sumWords(S.frank.pence, D) : P.none,
     short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: S.frank.pence > X.N.money.rent ? sumWords(S.frank.pence - X.N.money.rent, D) : P.none,
-    words: capital(S.want.words || ''), message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
+    words: capital(S.want.words || ''), message: S.want.message || '', told: firstOf(S.things.toldConstable), slow: readBack(S.talk && S.talk.said, D), broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
   };
   const done = text.replace(/\{([a-z]+)\}/g, (_, k) => {
     if (!map[k]) S.faults.push({ line: text, claims: 'nothing to put for ' + k, min: S.min });
     return map[k] === undefined ? '{' + k + '}' : map[k];
   });
-  // a piece that opens a sentence takes a capital
-  return done.replace(/(^|[.?!] )([a-z])/g, (_, a, b) => a + b.toUpperCase());
+  // a piece that opens a sentence takes a capital; one that comes after a pause inside it does not
+  return done.replace(/(^|[^.][.?!] |(?:^|\s)\.\.\. )([a-z])/g, (_, a, b) => a + b.toUpperCase());
 }
 // Talk that is only talk is not counted as something that happened.
 const SMALLTALK = ['bye', 'enough', 'again', 'other', 'small', 'thanks', 'nothing', 'no', 'wait', 'steady', 'quick', 'evening.page', 'evening.when', 'evening.open', 'evening.bye', 'fare.open', 'fare.yes', 'ride.open', 'ride.watch', 'ride.arrive', 'last.open', 'last.yes', 'count.open', 'count.bye', 'count.line', 'counter.open', 'counter.twenty', 'counter.bye', 'counter.leave', 'want.open', 'want.shift', 'want.shifting', 'debt.open', 'debt.news', 'evening.greets', 'evening.bus', 'idle.open'];

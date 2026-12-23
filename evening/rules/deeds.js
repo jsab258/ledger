@@ -226,6 +226,7 @@ export function strikes(X, who, how) {
   S.menace = N.report.menaceAfterBlow;
   if (P.did.struck) P.did.struckbefore = true;
   P.did.struck = true;
+  P.did.shoved = how !== 'hit' && (P.did.shoved || !P.did.struckbefore); // pushed over, and never a fist
   warm(X, who, -N.word.blowCosts);
   P.afraid = N.people[who].nerve < N.yield.nerveTimes;
   noise(X, 'blow', S.frank.at, null);
