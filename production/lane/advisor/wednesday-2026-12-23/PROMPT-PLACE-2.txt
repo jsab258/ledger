@@ -1,0 +1,25 @@
+/goal This replaces your work so far: the rules and words are written elsewhere. Push nothing; read what you need, then delete the ledger checkout in this folder. Turn the block of our driving game into the place of one evening: afternoon, dusk, night, next morning. The goal is met only when nine hours of work have passed (print clock and hours after every turn, without waits) and PLAY.bat lets the owner walk and drive through it. You decide. Save this text as BRIEF.md, read it again after every summary; keep NOTES.md current.
+
+THE GAME: copy C:\Users\Jafar\driving here without builds, ue, plays, film, chrome-profile and .chrome (NOTES.md and docs\ARCH.md first); change nothing there. Everything new must stand beside it without a seam.
+
+THE EVENING, agreed with him: production/lane/advisor/evening-2026-12/EVENING-1.md on branch lane-2026-11. You build where it happens; others do the people and the rules.
+
+BUILD, in this order:
+1. NIGHT. C:\Users\Jafar\harrow\try\ledger already has a dusk of this block at no cost, and warm air round the lamps (NOTES.md there; never read harrow-src). Go on to real night: pools under the lamps, dark between, warm windows, wet ground; Frank and five metres round him always readable. One list of lamps (place, reach, strength), for picture and rules. The hour runs from five to eleven and to the next morning; a key sets it.
+2. WINDOWS THAT TELL. Ada's window opposite Mickey's, Peart's above his newsagent's: one sees from the street whether somebody sits there, stands up, goes away. A simple figure is enough.
+3. RITA'S PAWNSHOP, 13 to 15 metres from both: lit late, its window full of what people pawned in 1990, Mickey's watch in it. The glass breaks where it is struck; a hand reaches in; the watch is gone; glass lies on the pavement and stays; next morning it is boarded.
+4. MICKEY'S OFFICE, entered from the street without a break, 13 metres from that window: counter, day book, three brass hooks with a board above them, Pauline's radio desk, a clock with the right time, real glass to the street, cars waiting outside. Worn.
+5. The phone box is a KX100, 40 to 45 metres from Peart's door. Names on the fronts are ours: Mickey's, Rita's, Peart's, Laverack's fish shop beside Mickey's. The arrow, the ring, the route and the corner map go; signs and names do the rest.
+6. SOUND: night, the harbour, steps between walls, breaking glass that carries, the office radio through the wall. And a torch somebody can carry.
+
+RESEARCH FIRST, one hour: photographs of British pawnbrokers, cab offices, newsagents 1985 to 1992, lamps and wet streets at night. Then GTA VI and Kingdom Come II at night: how can one still read everything?
+
+JUDGE by film. Every hour a fresh helper sees a night walk and is asked: where are you, what is that shop, is anybody at a window, where would you hide, what looks cheap? Another walks by pad from the car to the broken window and home.
+
+COST: the whole picture at most 9 ms at 1920 x 1080 by night, people still to come.
+
+THE PC IS SHARED. Three game windows on the card in all, one of yours; before 13:00 only single pictures: another session measures speed. Heavy work at lowest priority on half the cores. C: never below 15 GB free, one film a round, delete what was seen, never through a link. Memory is short too: before opening a window check that 5 GB are free, else wait; close yours whenever you don't need it. Do not touch people's files (frank.js, people\, cloth, moves): list every file you change.
+
+I allow, in your folder: npm and pip packages, ffmpeg, yt-dlp, gameplay to compare (300 MB at most, delete it at the end), free pictures and models that may be sold in a game (CREDITS.md), your own Blender and Chrome. Nothing paid, no accounts, no system installs, nothing of GTA VI's story, no alcohol, gambling or children. Never open a folder named keys.
+
+At the end: PLAY.bat, a two minute film from five o'clock to the next morning, ten pictures, the list of files for joining, REPORT.md of one page.
