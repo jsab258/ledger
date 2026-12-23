@@ -19,7 +19,12 @@ function heard(o) {
 }
 for (const kind of KIND_NAMES) for (let i = 1; i <= Number(process.argv[2] || 60); i++) for (const l of evening(kind, 900 + i, D).log) l.out.forEach(heard);
 // and the evenings played on purpose for what nobody comes to by himself
-for (const id in HARD) for (const seed of [1, 2, 3]) hard(id, seed).out.forEach(heard);
+// one round of the street says the same thing to everybody: it is played once and not once for each of them
+const played = new Set();
+for (const id in HARD) if (!played.has(HARD[id])) {
+  played.add(HARD[id]);
+  for (const seed of [1, 2, 3]) hard(id, seed).out.forEach(heard);
+}
 // a touch too slow to leave a mark
 {
   let r = begin(D, 1);

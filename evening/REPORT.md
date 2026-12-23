@@ -6,7 +6,7 @@ Open `play.html` with a double click: five o'clock on Wednesday to Sheila's coun
 
 Two people who knew nothing played three evenings each on what stood here at half past five. Both would play once more, neither five times. They liked hearing their own typed words come back out of other people's mouths, a named person at a known window and the wait before he finds out, and Ron's watch.
 
-Mended since, each with a check that failed before (`node check/mends.mjs`):
+Mended since (`node check/mends.mjs` holds 44 evenings for it; 38 of them fail on what the two had in front of them, six already passed there):
 
 - People quoted what he never said. Now his words go round as he said them, and whoever overhears is seen to be near.
 - Half a sentence sold a watch he did not have. Now the other one asks "is that what you're saying?" before anything counts.
