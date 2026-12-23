@@ -41,7 +41,7 @@ export function press(X, who, A) {
   const res = reached({
     who, act: gone ? 'gone' : act, stage: morning ? 'morning' : 'night', rung: r.rung, regard: P.regard, nerve: n.nerve, law: n.law, greed: n.greed,
     serious: serious(X, who), menace: S.menace, weeks: A.pence ? A.pence / N.money[WEEK[who]] : 0, truth: aboutBlow ? !!P.did.ownedblow : !!P.did.owned, blow: aboutBlow, sorry: !!P.did.sorry,
-    handsWatch: A.about === 'watch', waitsFrom: who === 'peart' ? N.word.peartWaitsFrom : N.word.waitsFrom, threatened: !!P.did.threatened,
+    handsWatch: A.about === 'watch', waitsFrom: who === 'peart' ? N.word.peartWaitsFrom : N.word.waitsFrom, threatened: !!P.did.threatened || !!P.did.wentback, // no good word is heard after either
     onlyLeft: !aboutBlow && onlyLeft(S, who, r.ev)
   }, N);
   if (act === 'sorry') {

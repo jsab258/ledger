@@ -7,7 +7,7 @@ import { yields, wouldReport } from './witness.js';
 import { flow } from './money.js';
 import { roll } from './base.js';
 import { noteDown } from './ledger.js';
-import { meansTo } from './walks.js';
+import { meansTo, wentBack } from './walks.js';
 
 // A noise: whoever is in reach and is not looking comes to a window or lifts his head; he holds that he heard it.
 export function noise(X, what, place, ev) {
@@ -63,6 +63,7 @@ export function watched(X, step) {
     h.steps = (h.steps || []).concat(step);
     if (S.frank.cut && step !== 'broke' && known) hold(S, w.who, happenedOnce(X, 'cut', {}), { how: 'saw', by: 'frank' }, N);
     meansTo(X, w.who, h);
+    if (step === 'reached' && known) wentBack(X, w.who);
     if (whereIs(X, 'haigh') && w.who === 'haigh') S.officer.saw = true;
   }
   return seen;

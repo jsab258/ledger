@@ -40,6 +40,7 @@ export const SHEILA = {
     const S = X.S, m = S.talk.mode;
     if (m === 'count') return void countAnswer(X, A);
     if (A.act === 'promise') {
+      S.did.gaveword = true;
       sayFirst(X, 'sheila', ['evening.promise']);
       moment(X, 'gave Sheila his word on the eighteen');
       return;
@@ -120,6 +121,7 @@ function nextCount(X) {
       put(X, { do: 'purse', pence: S.frank.pence });
     }
     noteDown(S, 'day', 'rentdone', { line: r.paid ? 'rent.paid' : 'rent.short', fill: { short: r.short } });
+    if (S.did.gaveword) say(X, who, 'count.word');
     for (const o of S.owed) if (!o.paid) say(X, who, 'count.owed.' + o.what);
     if (S.did.twentylies) say(X, who, 'count.twentylies');
     knowsAll(X, who);

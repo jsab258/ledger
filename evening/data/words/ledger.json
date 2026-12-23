@@ -52,6 +52,7 @@
   "stopped.if": "{who} will leave it, if Rita Welburn hears it from him before nine.",
   "stopped.ifblow": "{who} will leave it, if {on} hears it from him before nine.",
   "stopped.toldalready": "{who} had rung already. There is still the signing, at nine.",
+  "wentback": "{who} saw him go back for the watch, after what was said on the step.",
   "stopped.nosigning": "Stopped {who}. Nothing will be signed.",
   "stopped.paid": "Gave the lad five pounds. He was getting chips.",
   "promise": "Tell Rita Welburn it was him, before nine. Told {who} he would.",

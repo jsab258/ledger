@@ -188,6 +188,9 @@
   {"id":"peart.door.right.gone.1","b":"door.right.gone","t":"He's gone, though, isn't he? I watched him go. I'd have said yes to that, I really would."},
   {"id":"peart.morning.right.gone.1","b":"morning.right.gone","t":"He won't be up, though. It says nine o'clock on my piece of paper. I am sorry."},
   {"id":"peart.street.bye.2","b":"street.bye","if":"thu","d":"walks on, faster, a trouser clip coming loose","t":"Right. Yes. They did say nine."},
-  {"id":"peart.ask.do.1","b":"ask.do","t":"That's the back page, isn't it, that's Dear Doris. I don't think she does landlords."}
+  {"id":"peart.ask.do.1","b":"ask.do","t":"That's the back page, isn't it, that's Dear Doris. I don't think she does landlords."},
+  {"id":"peart.door.open.20","b":"door.open","if":"i:wentback k:window:saw","p":5,"c":"k:window","d":"in the shop doorway, both arms in his coat this time","t":"I'd gone up. I'd got one slipper off. I only looked out to see it was all quiet, and you'd gone back and you'd got your arm in it. I shall have to now. I did say I wouldn't."},
+  {"id":"peart.street.open.20","b":"street.open","if":"i:wentback k:window:saw","p":5,"c":"k:window","d":"walking, and does not stop","t":"You said, though. You stood there and said. And then you went back for it, and I was only at the window to draw the curtain."},
+  {"id":"peart.after.open.20","b":"after.open","if":"i:denied nameless names:ada signed:peart","p":3,"c":"k:frank","d":"has the shop door open before he gets to it, and then wishes he had not","t":"Mrs Vane says it was you, Mr Nowak. She was ever so sure. I've put a man. I've signed my name under a man."}
  ]
 }

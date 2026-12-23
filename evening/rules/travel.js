@@ -35,7 +35,7 @@ export function tell(S, D, a, b, held, where) {
   const h = held.shaken ? Object.assign({}, held, { by: null }) : held; // what he is no longer sure of he does not pass on
   const N = D.numbers, K = D.facts.kinds[h.kind];
   if (!K || !K.travels) return null;
-  if (heldBy(S, b).some((x) => x.ev === h.ev && x.how !== 'guess' && (x.by || !h.by))) return null; // he has it already; that it happened is not yet who did it
+  if (heldBy(S, b).some((x) => x.ev === h.ev && x.how !== 'guess' && ((x.by && !x.shaken) || !h.by))) return null; // he has it already; that it happened is not yet who did it, and what he was talked out of he can be told again
   const ev = eventOf(S, h.ev);
   if (ev.by === b || (ev.on === b && !h.by)) return null; // nobody tells a woman her own window is in; who did it is another matter
   if (holdsTongue(S, a, h)) return null;

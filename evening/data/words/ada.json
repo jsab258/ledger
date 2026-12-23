@@ -219,6 +219,8 @@
   {"id":"ada.door.right.gone.1","b":"door.right.gone","t":"To who? He's gone up that road with his hand to his mouth. You'd have had to be quicker than that, Mr Nowak."},
   {"id":"ada.morning.right.gone.1","b":"morning.right.gone","t":"Go and say it where? There's nobody out there to say it to. He'll be in his bed with a flannel on it."},
   {"id":"ada.toolate.open.5","b":"toolate.open","if":"!justrang","p":1,"c":"rang:ada","t":"I've rung, and I've had my cocoa since. You've left it late, Mr Nowak."},
-  {"id":"ada.ask.do.1","b":"ask.do","t":"I'd not ask me. I've sat at a window since 1968."}
+  {"id":"ada.ask.do.1","b":"ask.do","t":"I'd not ask me. I've sat at a window since 1968."},
+  {"id":"ada.door.open.18","b":"door.open","if":"i:wentback i:promised k:window:saw","p":5,"c":"k:window i:promised","d":"does not take the chain off","t":"You gave me your word on this step, and I went up and stood at my window, and I watched you go straight back over there and put your arm in it. I'd put this telephone down once tonight."},
+  {"id":"ada.door.open.19","b":"door.open","if":"i:wentback !i:promised k:window:saw","p":5,"c":"k:window","d":"does not take the chain off","t":"I gave you the night, and I went up and stood at my window, and I watched you go straight back over there and put your arm in it. You only wanted me off this step."}
  ]
 }

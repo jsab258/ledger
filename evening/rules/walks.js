@@ -2,10 +2,10 @@
 // to the box. Jason rides off to Danny. Rita, when it is her own glass and she is upstairs, comes down. Ron looks the
 // other way. Until a call is made or a statement signed, nothing is on paper, and Frank can still reach them.
 import { happened, hold, best, heldBy } from './minds.js';
-import { put, later, wed, whereIs, person, metres, moment, inStreet, canSee, at } from './stage.js';
+import { put, later, wed, whereIs, person, metres, moment, inStreet, canSee, at, warm } from './stage.js';
 import { minutesIn } from './clock.js';
 import { RUNGS } from './senses.js';
-import { noteDown, learns, lineOf } from './ledger.js';
+import { noteDown, learns, lineOf, strikeOut } from './ledger.js';
 import { tellsPolice } from './deeds.js';
 import { comes } from './constable.js';
 
@@ -65,12 +65,26 @@ export function meansTo(X, who, h) {
   if (who === 'rita') notices(X, who, 'saw.rita');
   return null;
 }
+// He gave her his word, or she gave him the night, and then she watches him go back and put his arm in. That is the end of that.
+export function wentBack(X, who) {
+  const S = X.S, N = X.N, r = S.resolve[who];
+  if (!r || !['ada', 'peart'].includes(who) || !['stopped', 'waiting'].includes(r.stage) || person(X, who).afraid || r.kept) return;
+  Object.assign(r, { stage: 'means', signs: 'yes', promise: null, wentback: true });
+  person(X, who).did.wentback = true;
+  S.did['wentback:' + who] = true;
+  warm(X, who, -N.word.lieCosts);
+  put(X, { do: 'person', who, what: 'is back at the window, and sees', at: whereIs(X, who) });
+  if (inHisSight(X, who)) noteDown(S, 'day', 'wentback:' + who, { line: 'wentback', fill: { who }, ink: false });
+  for (const key of ['promise:' + who, 'stopped:' + who]) strikeOut(S, key, 'wentback');
+  later(X, minutesIn(who === 'ada' ? N.walk.standsFirstSeconds : N.witness.peartHesitatesSeconds, N), 'setsOff', who);
+  moment(X, who + ' watched him go back for the watch after his word');
+}
 // Her mind made up, she goes.
 export function setsOff(X, who) {
   const S = X.S, N = X.N, r = S.resolve[who];
   if (!r || (r.stage !== 'means' && r.stage !== 'waits')) return;
   if (who === 'ada') {
-    if (r.stage === 'means' && person(X, 'ada').regard >= N.word.waitsFrom && best(S, 'ada', 'window')) {
+    if (r.stage === 'means' && !r.wentback && person(X, 'ada').regard >= N.word.waitsFrom && best(S, 'ada', 'window')) {
       r.stage = 'waits';
       put(X, { do: 'person', who, what: 'stays at her window, looking at him' });
       later(X, minutesIn(N.witness.adaWaitsForHimSeconds, N), 'setsOff', who);

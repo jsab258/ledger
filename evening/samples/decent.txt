@@ -149,11 +149,11 @@ on its square of blue.
 
 Wed 21.28
 The watch is in his pocket. It is going.
+Ada Vane is back at her window. Her hand is flat on the glass.
 Mr Peart is stood at his window with a pencil in his hand. He has seen him.
+Ada Vane goes from the window. The light comes on in her hall.
 Peart's, shut. A light on upstairs.
 > Knock at Mr Peart's
-
-Wed 21.31
 HERBERT PEART (in the shop doorway, his coat buttoned up wrong over his pyjamas): Oh, it's you. Oh
 dear. I was just coming out to, it's about the window. It's about you, I suppose. It's about the
 window and you.
@@ -161,11 +161,18 @@ window and you.
 HERBERT PEART: Would you? If you told her yourself I shouldn't have to. Only do it before she comes
 in, because if she asks me I'll go red and that'll be that.
 
-Wed 22.14
+Wed 21.46
+Through the glass over her door he can see her elbow, and the telephone.
+
+Wed 21.52
+The light goes off in Ada Vane's hall.
+
+Wed 22.04
 There is a torch at the pawnshop. It goes along the sill, and in at the hole, and stops.
 
-Wed 22.18
-BRIAN HAIGH (the torch on the glass, then on him): Now then. How long's that been like that?
+Wed 22.08
+BRIAN HAIGH (the torch on the glass, then on his face): Now then. Would you be Mr Nowak? I've been
+given that name in connection with this. Turn your pockets out on the sill for me.
     FRANK: It was me. You needn't look any further.
 BRIAN HAIGH (takes the watch, and wraps it in his handkerchief): Well, that's saved us both a night.
 Get your coat. There's a form, and the sergeant'll want to look at you, and I'll have you back here
@@ -174,7 +181,7 @@ The constable has the watch.
 They walk. It is a quarter of an hour, and nobody says anything.
 A room with a bench, a mug, a form. A light that stays on.
 
-Wed 23.48
+Wed 23.38
 Mickey's. The strip light hums.
 > Go up to bed
 He goes up, and sleeps in his shirt.
@@ -183,8 +190,19 @@ Thu 08.15
 A quarter past eight. Thursday.
 From Mickey's step he can see a sheet of ply across Rita Welburn's window, and Rita Welburn beside
 it with a hammer.
+Ada Vane's door, across the road.
+> Knock at Ada Vane's
+ADA VANE (at her door with her hat in her hand): I've been at that window since eight. She's been
+stood there with her broom and I've not seen you go near her.
+    FRANK: It was me. I'm eleven pounds short, and there was Mickey's watch sat in that window with a
+    price on it. That's all the reason there is.
+ADA VANE: I know it was. I'll be saying the same, only I'll be saying it to them.
+    FRANK: I'm sorry for it. I was sorry when I heard it go.
+ADA VANE: Then go across the road and be it over there.
+    FRANK: I'm sorry you had to see it.
+ADA VANE: It's a quarter of an hour's walk and I don't walk fast. Good morning.
 
-Thu 08.20
+Thu 08.22
 RITA WELBURN (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them
 out): There was a note through my door at six, off that constable. My watch is up there in an
 envelope with a number on it, and your name's on the envelope. I'd sooner have had it off you.
@@ -201,24 +219,15 @@ me all morning with their collars up.
 RITA WELBURN: Not today, Mr Nowak. I'd want to go through the pockets for glass.
     FRANK: I'll not keep you, Mrs Welburn.
 RITA WELBURN: I'm open at nine.
-> Talk to Rita Welburn
 
-Thu 09.20
-RITA WELBURN (does not look up from her book): Have you brought it? ... Then I'll not get the drawer
-out.
-    FRANK: What would you lend me on a suit? It's been worn once.
-RITA WELBURN: I've told you what I've told you.
-    FRANK: I'll not keep you, Mrs Welburn.
-RITA WELBURN: Good morning.
+Thu 08.45
+Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
 
-Thu 09.50
-Rita Welburn and Darren Milner are stood close together, talking.
+Thu 08.50
+Mickey's. The counter, the board with two cars chalked on it, the photograph. Pauline is on the
+radio. Ron is out on the rank.
 
-Thu 10.45
-SHEILA DUNN: There's tea. I've had you taken off by a policeman from Mr Peart, with my pension,
-before I'd got my purse open.
-    FRANK: I'll let you get on, Mrs Dunn.
-SHEILA DUNN: Quarter past five.
+Thu 09.00
 RON KIRBY (takes his cap off, and there is a pawn ticket folded in the band of it): Rita's been to
 see me, boss. There's a watch gone out of her window. It were Mickey's. ... It were me put it in
 there. For his flowers. I'd not told anybody.
@@ -228,6 +237,15 @@ RON KIRBY: Aye. ... I thought it were lads.
 RON KIRBY: It's only a watch.
     FRANK: Right, Ron.
 RON KIRBY: I'll get me broom.
+
+Thu 09.15
+SHEILA DUNN: There's tea. I've had you taken off by a policeman from Mr Peart, with my pension,
+before I'd got my purse open.
+    FRANK: I'll let you get on, Mrs Dunn.
+SHEILA DUNN: Quarter past five.
+
+Thu 10.22
+Ada Vane and Brenda Laverack are stood close together, talking.
 
 Thu 11.00
 DANNY CAMMACK (sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in
@@ -284,9 +302,21 @@ PAULINE KITCHING: Sixteen hundred, Laverack. That's you in the book twice in two
 wanting a chair next.
 BRENDA LAVERACK: Hang on, hang on, where's this belt? I'll hold it, love, it'll never meet.
 Fairview, the feet man. If I'm late he does them in a temper.
-BRENDA LAVERACK: They had you in! Till one in the morning! Mr Peart saw you go, with the constable
-holding your elbow like you were his mother. What do they give you in there? Is it true you get an
-egg?
+BRENDA LAVERACK: Now I'm going to say this to your face, because I've said it to everybody else's.
+Ada Vane says it was you had Rita Welburn's window in. About twenty past nine, with your elbow, and
+away with a tray of rings. I said, Mickey's nephew? He's been here two minutes. And I looked at you
+just now getting my door for me and I thought, well.
+BRENDA LAVERACK: If you ask me he'd a van. You'd want a van, for that.
+> Take her up there steady
+BRENDA LAVERACK: Ooh, very nice. I feel like the Lord Mayor.
+    FRANK: Who told you that?
+BRENDA LAVERACK: Ada Vane! Who do you think? And I'd have had it anyway by dinner, off three other
+people, and they'd none of them have got it right.
+> Laugh.
+BRENDA LAVERACK: That's it. You've a nice laugh. I'd not known you had one in there.
+    FRANK: It wasn't like that. It was one pane, and one watch.
+BRENDA LAVERACK: So it was you, then. I'd got a face all ready for you saying it wasn't, and now I
+don't know what to do with it.
 > Drive.
 BRENDA LAVERACK: I'll shut up for a bit. I will. Watch me.
 
@@ -307,11 +337,11 @@ clipboard comes at ten.
 SHEILA DUNN: Rita Welburn, for glass. She'll tell me what, to the penny.
 SHEILA DUNN: Mr Peart knows. Whoever's bought a paper today knows.
 SHEILA DUNN: Danny Cammack knows. He said it to your face with his feet on my bench.
+SHEILA DUNN: Brenda did it for me over the wall ten minutes since, with actions. I'd to ask her to
+put the haddock down.
 SHEILA DUNN: And I know, because you said it to somebody else and I was sat here.
 SHEILA DUNN: You went past half the lane with a constable on your arm. I don't suppose I'm the only
 one been told.
-SHEILA DUNN: All they've got on you is you were asked what you wanted and wouldn't say. Pauline told
-me that as if it was worth money.
 SHEILA DUNN (turns the day book round to face him): Wednesday. Quarter to six, Welburn, three
 pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?
     FRANK: Put: one window, Welburn's. F. Nowak.
@@ -331,29 +361,34 @@ THE LEDGER
   Wed 21.17  (pencil) ~~Ada Vane was at her glass. She saw, by the look of her.~~
   Wed 21.17  (pencil) Ron was on the door. Ron looked at the quay.
   Wed 21.20  Ada Vane saw. Said so on her own step.
-  Wed 21.20  Tell Rita Welburn it was him, before nine. Told Ada Vane he would.
-  Wed 21.20  Ada Vane will leave it, if Rita Welburn hears it from him before nine.
+  Wed 21.20  ~~Tell Rita Welburn it was him, before nine. Told Ada Vane he would.~~
+  Wed 21.20  ~~Ada Vane will leave it, if Rita Welburn hears it from him before nine.~~
   Wed 21.28  Took Mickey's watch.
+  Wed 21.28  (pencil) Ada Vane saw him go back for the watch, after what was said on the step.
   Wed 21.28  (pencil) ~~Mr Peart saw, by the look of him.~~
   Wed 21.31  Mr Peart saw. Said so.
   Wed 21.31  Tell Rita Welburn it was him, before nine. Told Mr Peart he would.
   Wed 21.31  Mr Peart will leave it, if Rita Welburn hears it from him before nine.
-  Wed 22.18  The constable came. He had only found the glass.
-  Wed 22.18  Told the constable it was him.
-  Wed 22.18  Owned up to the constable. Station, a caution, home by one.
-  Thu 08.20  Rita Welburn knows. She had it from the constable, on paper.
-  Thu 08.20  Told Rita Welburn it was him.
-  Thu 08.20  Told Rita Welburn. Kept his word to Ada Vane.
-  Thu 08.20  Told Rita Welburn. Kept his word to Mr Peart.
-  Thu 08.20  Paid Rita Welburn four pounds of twelve for her glass.
-  Thu 09.50  (pencil) Rita Welburn and Darren, heads together.
-  Thu 10.45  Sheila has heard about the station, from Mr Peart.
-  Thu 10.45  It was Ron pawned Mickey's watch. Twelve pounds, for his flowers. Rita has told him it is gone.
-  Thu 10.45  Told Ron it was him.
+  Wed 21.52  (pencil) Ada Vane went to the telephone.
+  Wed 22.08  The constable came. He had been given a name.
+  Wed 22.08  Told the constable it was him.
+  Wed 22.08  Owned up to the constable. Station, a caution, home by one.
+  Thu 08.17  Told Ada Vane it was him.
+  Thu 08.22  Rita Welburn knows. She had it from the constable, on paper.
+  Thu 08.22  Told Rita Welburn it was him.
+  Thu 08.22  Told Rita Welburn. Kept his word to Mr Peart.
+  Thu 08.22  Paid Rita Welburn four pounds of twelve for her glass.
+  Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
+  Thu 09.00  It was Ron pawned Mickey's watch. Twelve pounds, for his flowers. Rita has told him it is gone.
+  Thu 09.00  Told Ron it was him.
+  Thu 09.15  Sheila has heard about the station, from Mr Peart.
+  Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
   Thu 11.00  Danny Cammack came. The lad had told him about the window.
   Thu 11.00  Told Danny Cammack it was him.
   Thu 11.00  Pushed Danny Cammack's twenty back.
   Thu 16.00  Brenda Laverack told it to him in his own car, not quite as it was.
+  Thu 16.00  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
+  Thu 16.00  Told Brenda it was him.
   Thu 16.25  Drove Brenda Laverack to Fairview. Three pounds.
   Thu 17.15  £12 short.
   Thu 17.15  Told Sheila it was him.

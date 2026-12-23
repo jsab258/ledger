@@ -2,7 +2,7 @@
 // The same crime at the same hour, the same witness, one answer. Then the town goes on by itself and this counts.
 // It fails when an answer changes nothing anybody would notice.
 import { D, N, Evening } from './script.mjs';
-import { crime, meets, night, PLACE } from './witness.mjs';
+import { crime, meets, night, goesBack, PLACE } from './witness.mjs';
 import { named } from '../rules/minds.js';
 const CLAIM = {};
 for (const who in D.words.lines) for (const l of D.words.lines[who]) CLAIM[l.id] = l.c || '';
@@ -11,10 +11,10 @@ const day = (e, tellsRita) => { e.talk(); e.do({ go: 'ritas' }); if (e.S.talk &&
 function row(who, label, act, o) {
   const c = { n: 0 }, add = (k, v) => { c[k] = (c[k] || 0) + (v ? 1 : 0); };
   for (let s = 1; s <= EACH * 12 && c.n < EACH; s++) {
-    const e = crime(Evening, s, who, o && o.tea);
+    const e = crime(Evening, s, who, o && o.tea, o && o.hour, o && o.back);
     if (!e) continue;
     if (o && o.morning) { night(e).do({ go: PLACE[who] }).talk().hand('knock', who); if (!e.S.talk || e.S.talk.who !== who || e.S.min >= N.clock.nine) continue; e.pick(...act); if (e.S.talk && e.S.talk.who === who) e.talk(); }
-    else if (act) { if (!meets(e, who)) continue; e.pick(...act); if (e.S.talk && e.S.talk.who === who) e.talk(); }
+    else if (act) { if (!meets(e, who)) continue; e.pick(...act); if (e.S.talk && e.S.talk.who === who) e.talk(); if (o && o.back && !goesBack(e, who)) continue; }
     night(e);
     day(e, o && o.keeps);
     const S = e.S, r = S.resolve[who], held = (w) => (S.holds[w] || []).some((h) => ['window', 'owned'].includes(h.kind) && h.how !== 'guess' && named(h, N) === 'frank');
@@ -37,6 +37,7 @@ row('ada', 'after tea, owns up', ['truth'], { tea: true });
 row('ada', 'will tell Rita, and does', ['right:word'], { keeps: true });
 row('ada', 'will tell Rita, and does not', ['right:word']);
 row('ada', 'gives her the watch, and tells Rita', ['right:watch'], { keeps: true });
+row('ada', 'gives his word and goes back for the watch', ['right:word'], { back: true, hour: 1290 });
 row('ada', 'says it was not him', ['deny']);
 row('ada', 'says it was Darren', ['blame:darren']);
 row('ada', 'offers money', ['pay']);

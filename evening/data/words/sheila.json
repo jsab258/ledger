@@ -190,6 +190,10 @@
   {"id":"sheila.morning.open.19","b":"morning.open","if":"!farepaid pm","t":"You've missed the post and two cups of tea, and there's nothing of yours in the day book.","p":-1},
   {"id":"sheila.count.nine.3","b":"count.nine","if":"k:sold watchseen","p":1,"c":"k:sold","t":"There's nine pounds here with no line to it, and I sat and heard him say what it was for. What do I put?"},
   {"id":"sheila.ask.do.1","b":"ask.do","t":"There's a fare at quarter to six and there's Darren Milner after it. I'd start with those, love, and I'd write them down.","if":"wed !faretaken !farerefused"},
-  {"id":"sheila.ask.do.2","b":"ask.do","t":"You could sit there and look as if you'd eighteen pounds. It'd be a change for the landlord."}
+  {"id":"sheila.ask.do.2","b":"ask.do","t":"You could sit there and look as if you'd eighteen pounds. It'd be a change for the landlord."},
+  {"id":"sheila.count.word.1","b":"count.word","if":"rentshort","t":"You did say I'd have it. I never wrote that down, so there's nothing to cross out."},
+  {"id":"sheila.count.word.2","b":"count.word","if":"rentpaid !twentytaken","t":"You said I'd have it, and I have. I'd put a question mark by that. Where's my rubber."},
+  {"id":"sheila.count.word.3","b":"count.word","if":"rentpaid twentytaken","t":"You said I'd have it. You never said whose."},
+  {"id":"sheila.count.knows.lied.1","b":"count.knows.lied","if":"i:denied k:frank !i:owned","c":"k:frank k:denied","t":"You told me it was nothing to do with you. I'd have put that down as well, if I'd a column for it."}
  ]
 }

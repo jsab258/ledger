@@ -142,6 +142,8 @@
   {"id":"pauline.count.knows.taken.2","b":"count.knows.taken","if":"k:taken dayin","c":"k:taken","t":"And you've been up at the station half the afternoon. I'd a call for you, car two, and I'd to say you were with a customer."},
   {"id":"pauline.count.knows.taken.3","b":"count.knows.taken","if":"k:taken !nightin !dayin","c":"k:taken","t":"And Kevin went by you last night, car two, walking up to the station with that constable. He says he waved."},
   {"id":"pauline.ask.cold.1","b":"ask.cold","r":1,"t":"I've a fan heater on my ankles, car two. ... One of them's done."},
-  {"id":"pauline.ask.do.1","b":"ask.do","t":"Sit by a set and wait to be shouted, car two. That's all any of them do."}
+  {"id":"pauline.ask.do.1","b":"ask.do","t":"Sit by a set and wait to be shouted, car two. That's all any of them do."},
+  {"id":"pauline.count.word.1","b":"count.word","if":"rentshort","t":"And you told her she'd have it. I was sat here, car two. She'll not say anything. She'll do it with her mouth."},
+  {"id":"pauline.count.word.2","b":"count.word","if":"rentpaid","t":"You told her she'd have it, and she has. I'll tell her to sit down first."}
  ]
 }
