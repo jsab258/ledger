@@ -19,3 +19,5 @@ Agreed with him on 22 December (REASSESSMENT-PREP-2026-12-22.md; his collected c
 | 7 | Ways forward on the same measures | a draft made too early, set aside | 1 to 6 |
 | 8 | Check by a fresh session that has not seen my opinion | not done (this morning's checker had the recommendation before it) | 7 |
 | 9 | One page with pictures, then he decides | a draft stands, set aside | 8 |
+
+**09:20, after his words of 09:18.** Direction he tends to agree with: full depth on the driving game, one evening first, then Unreal; it needs a good basis. The Unreal test is dropped: his argument is right, Unreal and the models will be better by the time we get there. The basis still missing: the three PC tests (with spoken answers added to the second), HARROW. "Built once" is our own principle (ONE-SHOT-PORTING.md, RULINGS 18-19 Nov); 6-SECOND-OPINION.md overstated the double work. First pick for the evening: production/lane/advisor/evening-2026-12/PICK-1.md.
