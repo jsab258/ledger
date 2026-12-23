@@ -1,0 +1,43 @@
+{
+ "rule": "senses",
+ "note": "Who sees and hears what. Rungs: 0 nothing, 1 a noise, 2 a shape, 3 a mark (the jacket), 4 a face, 5 known by name.",
+ "fns": [
+  { "fn": "caught", "give": ["N"], "cases": [
+   {"name": "by day at 25 metres she knows him", "in": [{"metres": 25, "light": 1, "knows": true}], "out": 5},
+   {"name": "by day at 26 metres it is only a shape", "in": [{"metres": 26, "light": 1, "knows": true}], "out": 2},
+   {"name": "under a lamp at 17 metres she knows him", "in": [{"metres": 17, "light": 0.7, "knows": true}], "out": 5},
+   {"name": "under a lamp at 18 metres she does not", "in": [{"metres": 18, "light": 0.7, "knows": true}], "out": 2},
+   {"name": "in the dark at 7 metres she cannot name him", "in": [{"metres": 7, "light": 0.25, "knows": true}], "out": 2},
+   {"name": "a stranger under a lamp at 5 metres has a face and no name", "in": [{"metres": 5, "light": 0.7, "knows": false}], "out": 4},
+   {"name": "a stranger under a lamp at 12 metres has a jacket", "in": [{"metres": 12, "light": 0.7, "knows": false}], "out": 3},
+   {"name": "his back turned, close to: only the jacket", "in": [{"metres": 5, "light": 0.7, "knows": true, "turned": true}], "out": 3},
+   {"name": "a doorway hides him at 5 metres", "in": [{"metres": 5, "light": 0.12, "knows": true}], "out": 0},
+   {"name": "something in between: nothing", "in": [{"metres": 3, "light": 1, "knows": true, "view": false}], "out": 0}
+  ] },
+  { "fn": "hears", "give": ["MIN", "N"], "cases": [
+   {"name": "a brick through glass, after dark, across the street, indoors", "in": [{"what": "glassStone", "metres": 14.4, "indoors": true}, 1200], "out": true},
+   {"name": "the same by day: the street drowns it", "in": [{"what": "glassStone", "metres": 14.4, "indoors": true}, 1060], "out": false},
+   {"name": "an elbow and a coat: not indoors across the street", "in": [{"what": "glassCoat", "metres": 14.4, "indoors": true}, 1200], "out": false},
+   {"name": "an elbow and a coat: ten metres along the pavement", "in": [{"what": "glassCoat", "metres": 10}, 1200], "out": true},
+   {"name": "asleep across the street: not even the brick", "in": [{"what": "glassStone", "metres": 14.4, "indoors": true, "asleep": true}, 1500], "out": false},
+   {"name": "asleep over the shop itself: the brick wakes her", "in": [{"what": "glassStone", "metres": 1, "indoors": true, "asleep": true}, 1500], "out": true}
+  ] },
+  { "fn": "carries", "give": ["MIN", "N"], "cases": [
+   {"name": "a brick, by day", "in": ["glassStone", 1060], "out": 15},
+   {"name": "a brick, after dark", "in": ["glassStone", 1200], "out": 30},
+   {"name": "talk, after dark", "in": ["talk", 1200], "out": 12}
+  ] },
+  { "fn": "lightAt", "give": ["STREET", "N"], "cases": [
+   {"name": "Rita's own window lights him", "in": ["ritas", 1200], "out": 0.7},
+   {"name": "the rank has a lamp", "in": ["rank", 1200], "out": 0.7},
+   {"name": "the lane is a doorway", "in": ["lane", 1200], "out": 0.12},
+   {"name": "the quay is dark", "in": ["quay", 1200], "out": 0.25},
+   {"name": "by day everywhere is light", "in": ["quay", 1030], "out": 1}
+  ] },
+  { "fn": "sureOf", "give": ["N"], "cases": [
+   {"name": "a noise", "in": [1], "out": 0.2},
+   {"name": "known", "in": [5], "out": 0.95},
+   {"name": "nothing", "in": [0], "out": 0}
+  ] }
+ ]
+}

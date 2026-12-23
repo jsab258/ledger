@@ -6,7 +6,7 @@ import { heldBy } from './minds.js';
 import { plain } from './hear.js';
 
 const sentences = (text) => text.split(/(?<=[.?!])\s+/).filter((s) => s.trim());
-const has = (s, list) => list.some((w) => s.includes(' ' + w + ' '));
+const saysAny = (s, list) => list.some((w) => s.includes(' ' + w + ' '));
 // Figures as numbers, spoken or written.
 export function figuresIn(text, D) {
   const N = D.words.phrases.numbers, s = plain(text.replace(/-/g, ' ')).split(' '), out = [];
@@ -69,12 +69,12 @@ export function gate(S, D, who, text) {
   for (const s of sentences(t)) {
     const p = plain(s) + '|' + plain(s.replace(/['\u2019]s\b/g, '')), asks = s.trim().endsWith('?');
     for (const c of C.claims) {
-      if (!c.words.every((g) => has(p, g))) continue;
-      if (c.unless && has(p, c.unless)) continue;
+      if (!c.words.every((g) => saysAny(p, g))) continue;
+      if (c.unless && saysAny(p, c.unless)) continue;
       if (asks && c.askable) continue;
       if (!fits(c.needs, T)) return no('claims what he does not hold: ' + c.id, s.trim());
     }
-    for (const c of C.decides) if (c.words.every((g) => has(p, g)) && !fits(c.needs, T)) return no('decides what the rules decide: ' + c.id, s.trim());
+    for (const c of C.decides) if (c.words.every((g) => saysAny(p, g)) && !fits(c.needs, T)) return no('decides what the rules decide: ' + c.id, s.trim());
   }
   for (const n of namesIn(t, D)) if (!K.names[n]) return no('a name he does not have', n);
   for (const n of figuresIn(t, D)) if (n > D.numbers.talk.smallFigures && !K.figures[n]) return no('a figure he does not have', String(n));

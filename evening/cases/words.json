@@ -1,0 +1,30 @@
+{
+ "rule": "stage",
+ "note": "Which line fits: every token true, | is or, ! is not. And hours and sums as they are said.",
+ "fns": [
+  { "fn": "fits", "give": ["T"], "cases": [
+   {"name": "nothing asked", "in": ["", {}], "out": true},
+   {"name": "both true", "in": ["tea k:frank", {"tea": true, "k:frank": true}], "out": true},
+   {"name": "one missing", "in": ["tea k:frank", {"tea": true}], "out": false},
+   {"name": "one of two", "in": ["w:frank|w:office", {"w:office": true}], "out": true},
+   {"name": "not", "in": ["!cut", {}], "out": true},
+   {"name": "not, and it is", "in": ["!cut", {"cut": true}], "out": false}
+  ] },
+  { "fn": "clockWords", "give": ["D"], "cases": [
+   {"name": "on the hour", "in": [1260], "out": "nine o'clock"},
+   {"name": "ten past", "in": [1270], "out": "ten past nine"},
+   {"name": "rounded to five", "in": [1263], "out": "five past nine"},
+   {"name": "twenty-five to", "in": [1295], "out": "twenty-five to ten"},
+   {"name": "a quarter to midnight", "in": [1425], "out": "a quarter to twelve"},
+   {"name": "nearly the hour", "in": [1319], "out": "ten o'clock"},
+   {"name": "in the night", "in": [1510], "out": "ten past one"}
+  ] },
+  { "fn": "sumWords", "give": ["D"], "cases": [
+   {"name": "seven pounds", "in": [700], "out": "seven pounds"},
+   {"name": "one pound", "in": [100], "out": "one pound"},
+   {"name": "pence", "in": [40], "out": "forty pence"},
+   {"name": "nine pounds forty", "in": [940], "out": "nine pounds forty"},
+   {"name": "nothing", "in": [0], "out": "no pence"}
+  ] }
+ ]
+}

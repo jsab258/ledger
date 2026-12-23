@@ -1,0 +1,22 @@
+{
+ "rule": "travel",
+ "note": "How a thing travels and thins: sure x tie x (0.5 + 0.9 x mouth) must reach 0.2; each telling is worth 0.8 of the last and loses one part.",
+ "fns": [
+  { "fn": "passes", "give": ["N"], "cases": [
+   {"name": "Peart to a friend, having seen it", "in": [{"sure": 0.95, "tie": 0.5, "mouth": 0.8}], "out": true},
+   {"name": "Peart to a stranger: he has the mouth for it", "in": [{"sure": 0.95, "tie": null, "mouth": 0.8}], "out": false},
+   {"name": "Brenda to a stranger", "in": [{"sure": 0.95, "tie": null, "mouth": 1}], "out": false},
+   {"name": "Ada to Brenda on the step", "in": [{"sure": 0.95, "tie": 0.45, "mouth": 0.5}], "out": true},
+   {"name": "Ron never, unless it is close", "in": [{"sure": 0.95, "tie": 0.45, "mouth": 0.1}], "out": false},
+   {"name": "Ron, to somebody close", "in": [{"sure": 0.95, "tie": 0.7, "mouth": 0.1}], "out": true},
+   {"name": "a third telling is too thin for a loose tie", "in": [{"sure": 0.36, "tie": 0.4, "mouth": 0.7}], "out": false},
+   {"name": "only a noise is not worth telling", "in": [{"sure": 0.2, "tie": 0.5, "mouth": 0.5}], "out": false}
+  ] },
+  { "fn": "thinned", "give": ["ORDER", "FILLS", "ROLL", "N"], "cases": [
+   {"name": "the first telling loses one part: how becomes a brick", "in": [{"slots": {"how": "coat", "took": "watch", "when": 1262}, "lost": [], "sure": 0.95, "hop": 0}, ["how", "took", "when"], {"how": "stone", "took": "rings", "when": "small hours"}, 0], "out": {"slots": {"how": "stone", "took": "watch", "when": 1262}, "lost": ["how"], "hop": 1}},
+   {"name": "the same telling with another roll: the watch becomes a tray of rings", "in": [{"slots": {"how": "coat", "took": "watch", "when": 1262}, "lost": [], "sure": 0.95, "hop": 0}, ["how", "took", "when"], {"how": "stone", "took": "rings", "when": "small hours"}, 0.4], "out": {"slots": {"how": "coat", "took": "rings", "when": 1262}, "lost": ["took"]}},
+   {"name": "what was a brick already cannot be lost: another part goes", "in": [{"slots": {"how": "stone", "took": "watch", "when": 1262}, "lost": [], "sure": 0.95, "hop": 0}, ["how", "took", "when"], {"how": "stone", "took": "rings", "when": "small hours"}, 0], "out": {"slots": {"how": "stone", "took": "rings", "when": 1262}, "lost": ["took"]}},
+   {"name": "nothing left to lose: only surer or less sure", "in": [{"slots": {"of": "darren"}, "lost": [], "sure": 0.9, "hop": 1}, [], {}, 0.5], "out": {"slots": {"of": "darren"}, "lost": [], "hop": 2}}
+  ] }
+ ]
+}

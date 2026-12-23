@@ -1,0 +1,43 @@
+{
+ "note": "The one list. in: what a picture tells the rules. out: what the rules tell a picture. Everything is plain data. check/door.mjs fails when the rules say or take anything that is not here.",
+ "in": {
+  "time": { "is": { "time": "real seconds gone by outside a talk" }, "when": "as often as the picture likes; many small ones or one large one give the same evening. While a talk is open it does nothing." },
+  "until": { "is": { "until": "a game minute" }, "when": "he looks at his watch and waits. Stops early when something happens near him." },
+  "frank": { "is": { "frank": { "at": "a place from the street file, or 'way' between them", "how": "still, walk, run or car" } }, "when": "he comes to a place or leaves one." },
+  "hands": { "is": { "hands": "one of the acts in the last list of choices", "on": "who or what", "how": "which way, where there are two" }, "when": "a deliberate press. The rules let the time it takes go by." },
+  "choose": { "is": { "choose": "the id of a line from the last list of choices" }, "when": "in a talk." },
+  "say": { "is": { "say": "what he typed or said" }, "when": "in a talk; outside one it is said to the street." },
+  "crash": { "is": { "crash": { "hit": "lamp post, bins, gatepost, wall or van", "mph": "how fast", "at": "a place, or anything else for away from Quay Street" } }, "when": "the car hits something." },
+  "arrived": { "is": { "arrived": "sisters or fairview" }, "when": "a fare is where she wanted to go." },
+  "eyes": { "is": { "eyes": [ { "who": "a watcher", "metres": "from his eyes to Frank", "clear": "true when nothing is between", "light": "0 to 1 on Frank" } ] }, "when": "may ride along with any of the above. Left out, the rules work it out from the street file." }
+ },
+ "out": {
+  "say": { "is": ["who", "line", "beat", "text", "aloud", "to"], "for": "a voice and a mouth. line is the lasting name of a written line, for its recording; Frank's own words have none. aloud: 'talk' or 'street'." },
+  "talk": { "is": ["who", "mode", "open"], "for": "the camera comes in, or goes out again." },
+  "choices": { "is": ["talk", "hands"], "for": "the pad: the lines he can say (id, says, words, hands) and what his hands can do here (act, on, how). Comes last after every step." },
+  "person": { "is": ["who", "what", "at", "to", "seconds", "lit", "from"], "for": "a body: who does what, where to, and how long he has for it. The list of whats is below." },
+  "thing": { "is": ["thing", "is", "how", "hit"], "for": "something in the street changes and stays so." },
+  "sound": { "is": ["what", "at"], "for": "a noise from a place, at the strength the rules hear it." },
+  "clock": { "is": ["min", "day", "hour", "minute", "light", "runs"], "for": "a watch, a wall clock, the sky (day, dusk, dark), and whether time runs." },
+  "purse": { "is": ["pence", "on"], "for": "money in his hand or on the counter." },
+  "drive": { "is": ["who", "to"], "for": "a fare gets in; the way is Pauline's." },
+  "skip": { "is": ["until", "why"], "for": "hours go by: sleep, sleepout or station." },
+  "frank": { "is": ["at"], "for": "he is put somewhere: back at Mickey's in the morning." },
+  "view": { "is": ["from"], "for": "he looks out of somebody's window." },
+  "nothing": { "is": ["act", "on"], "for": "that cannot be done here: a locked door, a dark house." },
+  "end": { "is": ["paid", "short", "owed"], "for": "the evening is over." },
+  "fault": { "is": ["line", "claims"], "for": "never seen by a player: a written line claimed what its speaker does not hold. A check fails on it." }
+ },
+ "things": { "ritaWindow": ["broken", "boarded"], "watch": ["window", "frank", "office", "ron", "darren", "danny", "rita", "ada", "dock", "police"], "hand": ["cut"], "car": ["dented", "stove in"], "adaPhone": ["dead"], "twenty": ["on the counter", "taken", "back in his pocket"], "suit": ["pledged"] },
+ "person": [
+  "knocks on her window and points at her door", "takes in his board", "goes for her bus", "looks at her watch and goes for the bus", "sits back",
+  "is at the window", "is not at the window", "is at the phone box", "is at Mickey's door",
+  "comes to the window", "stands quite still and looks", "stands up straight and looks", "looks away", "stays at her window, looking at him",
+  "goes to her telephone", "goes next door", "bangs on Mr Peart's door", "is on the telephone", "puts the telephone down",
+  "comes out and walks to the phone box", "stops outside the box and waits", "is in the phone box with the door pulled to", "turns round and goes home",
+  "gets on his bike", "rides off up the lane", "goes down", "jumps clear and goes down", "gets up",
+  "walks past and tries Mickey's door", "shines his torch on the glass", "takes him to the station",
+  "comes home and a light goes on over her shop", "stands at the broken glass", "talks to", "goes off towards the station with a hat on", "goes off up the street"
+ ],
+ "sounds": ["knock on glass", "glassStone", "glassCoat", "crash", "a scrape", "blow", "splash", "Oi!", "a cough round the corner", "a knock at Mickey's door"]
+}

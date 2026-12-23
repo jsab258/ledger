@@ -14,4 +14,4 @@ export function loadData() {
   }
   return { numbers: json('data/numbers.json'), street: json('data/street.json'), people: json('data/people.json'), facts: json('data/facts.json'), words };
 }
-export const ruleFiles = () => readdirSync(join(HOME, 'rules')).filter((f) => f.endsWith('.js')).sort();
+export const ruleFiles = () => readdirSync(join(HOME, 'rules')).filter((f) => f.endsWith('.js')).sort((a, b) => (a === 'scenes.js') - (b === 'scenes.js') || (a < b ? -1 : 1));

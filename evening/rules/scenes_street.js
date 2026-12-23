@@ -106,7 +106,7 @@ export const ADA = {
     }
     if (mode === 'door' || mode === 'toolate' || mode === 'morning') {
       const line = sayFirst(X, 'ada', [mode + '.open']);
-      if (S.resolve.ada && S.resolve.ada.rung > 2) learns(S, 'ada', 'said', mode === 'toolate' ? 'ada.rang' : 'ada.saw', {});
+      if (S.resolve.ada && S.resolve.ada.name === 'keeps') learns(S, 'ada', 'said', mode === 'toolate' ? 'ada.rang' : 'ada.saw', {});
       return void line;
     }
     sayFirst(X, 'ada', [mode + '.open', 'idle.open']);

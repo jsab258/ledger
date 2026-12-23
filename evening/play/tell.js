@@ -1,0 +1,102 @@
+// The stand-in's own eyes: turns what the rules tell a picture into plain sentences, and leaves out what Frank could
+// not see or hear from where he is. A picture has no use for this file.
+import { whereIs, awake } from '../rules/stage.js';
+import { open } from '../rules/senses.js';
+import { daylight, reading } from '../rules/clock.js';
+const X_OF = (S, D) => ({ S, D, N: D.numbers, out: [] });
+const two = (n) => String(n).padStart(2, '0');
+export const clockText = (min, D) => {
+  const r = reading(min, D.numbers);
+  return r.day + ' ' + two(r.hour) + '.' + two(r.minute);
+};
+export function sees(S, D, who) {
+  if (S.frank.asleep || !D.street.places[S.frank.at] || D.street.places[S.frank.at].away) return false;
+  const there = whereIs(X_OF(S, D), who), P = S.people[who];
+  if (there === 'the beat') return S.frank.at !== 'lane' && S.frank.at !== 'quay';
+  if (there === 'road') return true;
+  if (!D.street.places[there] || D.street.places[there].away) return false;
+  return S.frank.at === 'mickeys' || P.put !== null || open(S.frank.at, there, D.street);
+}
+export function placeText(S, D, G) {
+  const at = S.frank.at, p = G.places[at];
+  if (!p) return '';
+  const light = daylight(S.min, D.numbers), T = S.things, N = D.numbers, late = S.min >= N.day.peartBed && S.min < N.clock.dayAgain;
+  let t = p[light];
+  if (at === 'ritas') {
+    const gone = T.watch !== 'window';
+    if (light !== 'day' || S.min < N.clock.thursdayFrom) t = T.window === 'whole' ? p[light] : gone ? p.gone : p.broken;
+    else t = T.window !== 'whole' ? p.boards : gone ? p.away : S.min > N.clock.thursdayFrom ? p.whole : p.day;
+  }
+  if (at === 'mickeys' && light !== 'day' && whereIs(X_OF(S, D), 'ron') !== 'rank') t = p.bare;
+  if (at === 'pearts' && light === 'dark' && late) t = p.late;
+  const here = [];
+  for (const who in G.here) if (whereIs(X_OF(S, D), who) === at && !S.people[who].down && !(who === 'rita' && at === 'ritas' && S.min < N.clock.thursdayFrom && S.min > N.day.ritaBack)) here.push(G.here[who]);
+  if (at === 'mickeys' && whereIs(X_OF(S, D), 'ron') === 'rank' && light === 'day') here.push('Ron is out on the rank.');
+  return [t].concat(here).join(' ');
+}
+// One step's worth. before: the state it started from.
+export function narrate(before, S, out, D, G) {
+  const lines = [], add = (kind, text, who, how) => text && lines.push({ kind, text, who: who || null, how: how || null });
+  const lineOf = {};
+  for (const w in D.words.lines) for (const l of D.words.lines[w]) lineOf[l.id] = l;
+  let asleep = before.frank.asleep || before.frank.at === 'station', skipping = null;
+  for (const o of out) {
+    if (o.do === 'skip') {
+      add('see', G.skip[o.why]);
+      asleep = true;
+      skipping = o.why;
+    }
+    if (o.do === 'say') {
+      if (o.who === 'frank') add('me', o.text);
+      else {
+        asleep = false;
+        add('say', o.text, D.people[o.who].name, (lineOf[o.line] || {}).d);
+      }
+    }
+    if (o.do === 'sound' && (!asleep || o.what === 'a knock at Mickey\'s door')) {
+      if (o.what === 'a knock at Mickey\'s door' && S.frank.at !== 'mickeys') continue;
+      if (o.what === 'glassStone' && S.frank.at !== 'ritas') continue;
+      add('see', G.sound[o.what]);
+    }
+    if (o.do === 'thing' && !asleep) add('see', G.thing[o.thing + '=' + o.is]);
+    if (o.do === 'nothing') add('see', G.nothing[o.act] || G.nothing.any);
+    if (o.do === 'person' && !asleep) {
+      if (o.what === 'talks to') {
+        if (sees(S, D, o.who)) add('see', G.talks.replace('{a}', D.people[o.who].name).replace('{b}', D.people[o.to].name));
+        continue;
+      }
+      const dark = o.lit === false ? '|dark' : '';
+      if (sees(S, D, o.who) || o.what.startsWith('goes down') || o.what === 'takes him to the station' || o.what === 'goes for her bus') add('see', G.person[o.who + '|' + o.what + dark] || G.person[o.who + '|' + o.what]);
+    }
+    if (o.do === 'frank' && skipping) asleep = false;
+  }
+  if (skipping && !S.frank.asleep && S.min >= D.numbers.clock.dayAgain && !S.talk) {
+    if (S.min >= D.numbers.clock.wake) {
+      add('head', clockText(S.min, D));
+      add('see', G.wake[skipping === 'sleepout' ? 'sleep' : skipping]);
+      if (skipping !== 'sleepout') add('see', S.things.window === 'whole' ? G.morning.whole : S.min < D.numbers.clock.nine ? G.morning.boards : '');
+    }
+  } else if (S.frank.at !== before.frank.at && !S.talk && S.frank.at !== 'way') {
+    if (Math.floor(S.min) !== Math.floor(before.min) || before.frank.at === 'way') add('head', clockText(S.min, D));
+    add('see', placeText(S, D, G));
+  }
+  return lines;
+}
+// The Ledger as a page of lines: struck ones stay, and what was learnt stands under them.
+export function ledgerText(S, D) {
+  const L = D.words.ledger.lines, name = (v) => (D.people[v] ? D.people[v].name : v === 'stranger' ? 'a man off the boats' : v);
+  const pounds = (p) => (p % D.numbers.money.pound ? '£' + (p / D.numbers.money.pound).toFixed(2) : '£' + p / D.numbers.money.pound);
+  return S.ledger.map((l) => ({ page: l.page, key: l.key, time: clockText(l.min, D), ink: l.ink, struck: !!l.struck, under: l.under, text: (L[l.line] || l.line).replace(/\{([a-z]+)\}/g, (_, k) => (k === 'short' ? pounds(l.fill[k]) : l.fill[k] === undefined || l.fill[k] === null ? '' : name(l.fill[k]))) }));
+}
+// After the end, for whoever wants to check it: how each thing went round, from the eyes it began with.
+export function chainsText(S, D, chain) {
+  const P = (w) => (D.people[w] ? D.people[w].name : w), out = [];
+  const K = { window: 'the window', blow: 'who was knocked down', owned: 'that he owned up', want: 'what he said he wants', crash: 'the crash', blame: 'the name he gave', taken: 'the station', sold: 'the watch, sold', message: 'his message', threat: 'a threat', bribe: 'money offered', tea: 'the tea', wire: 'the telephone wire', debt: 'Darren\'s debt', stoodup: 'that he never came', help: 'a hand lent', twenty: 'the twenty' };
+  const how = { saw: 'saw it', heard: 'heard it', found: 'came on it', party: 'was there', told: 'was told', guess: 'worked it out' };
+  for (const who in S.holds) for (const h of S.holds[who]) {
+    if (!K[h.kind] || (h.how !== 'told' && h.how !== 'guess')) continue;
+    const c = chain(S, who, h.id);
+    out.push({ min: h.min, text: clockText(h.min, D) + '  ' + P(who) + ' has ' + K[h.kind] + (h.lost.length ? ', not quite right' : '') + ': ' + c.steps.map((s) => P(s.who) + ' ' + how[s.how] + (s.how === 'told' ? ' by ' + P(s.from) : '')).join('; ') + '.' });
+  }
+  return out.sort((a, b) => a.min - b.min).map((x) => x.text);
+}

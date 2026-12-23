@@ -1,7 +1,6 @@
 // The stand-in for a picture: it walks him from place to place, drives the fares, and says what stands in the street,
 // all from the plain numbers in data/street.json. A real picture replaces this file and nothing else.
-import { roll } from '../rules/base.js';
-import { far } from '../rules/base.js';
+import { roll, far } from '../rules/base.js';
 const GO = ['mickeys', 'rank', 'laveracks', 'adas', 'pearts', 'ritas', 'lane', 'box', 'quay'];
 export function placesFrom(S, D) {
   if (S.talk || S.trip || S.over || S.frank.at === 'station') return [];
@@ -18,24 +17,25 @@ export function inputsFor(action, S, D) {
   if (action.until) return [{ until: action.until }];
   return [action];
 }
-const THINGS = ['lamp post', 'bins', 'gatepost', 'van'];
+const HITS = ['lamp post', 'bins', 'gatepost', 'van'];
 export function drives(S, D) {
   const t = S.trip, N = D.numbers;
   if (!t || !t.going) return [];
   const quick = t.how === 'quick', out = [{ time: Math.round(N.drive.fareOutSeconds * (quick ? N.drive.quickSaves : 1)) }];
   if (quick && roll(S.seed, 'hits' + t.who, N) < N.drive.quickHitsOneIn) {
     const m = N.drive.quickMph, mph = Math.round(m[0] + roll(S.seed, 'mph' + t.who, N) * (m[1] - m[0]));
-    out.unshift({ crash: { hit: THINGS[Math.floor(roll(S.seed, 'thing' + t.who, N) * THINGS.length)], mph, at: roll(S.seed, 'where' + t.who, N) < N.drive.nearHomeOneIn ? 'box' : 'chapel' } });
+    out.unshift({ crash: { hit: HITS[Math.floor(roll(S.seed, 'thing' + t.who, N) * HITS.length)], mph, at: roll(S.seed, 'where' + t.who, N) < N.drive.nearHomeOneIn ? 'box' : 'chapel' } });
   }
   out.push({ arrived: t.who === 'rita' ? 'sisters' : 'fairview' });
   return out;
 }
 // Play one action through the rules and gather all they said.
-export function play(step, S, action, D) {
+export function play(step, S, action, D, each) {
   let state = S, out = [];
   const feed = (input) => {
     if (input.ifFree && (state.talk || state.over || state.trip || state.frank.at === 'station' || (state.frank.at !== 'way'))) return;
     const r = step(state, input, D);
+    if (each) each(state, r.state, r.out);
     state = r.state;
     out = out.concat(r.out);
   };

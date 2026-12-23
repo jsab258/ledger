@@ -1,0 +1,28 @@
+{
+ "rule": "clock",
+ "note": "The evening's clock. give: what is handed in after the arguments of a case (N the numbers).",
+ "fns": [
+  { "fn": "minutesIn", "give": ["N"], "cases": [
+   {"name": "two real minutes are an hour", "in": [120], "out": 60},
+   {"name": "one real second is half a minute", "in": [1], "out": 0.5}
+  ] },
+  { "fn": "secondsIn", "give": ["N"], "cases": [
+   {"name": "an hour is two real minutes", "in": [60], "out": 120}
+  ] },
+  { "fn": "reading", "give": ["N"], "cases": [
+   {"name": "five o'clock on Wednesday the seventeenth", "in": [1020], "out": {"day": "Wed", "date": 17, "hour": 17, "minute": 0}},
+   {"name": "a quarter past eight next morning", "in": [1935], "out": {"day": "Thu", "date": 18, "hour": 8, "minute": 15}},
+   {"name": "Sheila's count", "in": [2475], "out": {"day": "Thu", "hour": 17, "minute": 15}}
+  ] },
+  { "fn": "daylight", "give": ["N"], "cases": [
+   {"name": "five o'clock is day", "in": [1020], "out": "day"},
+   {"name": "ten past six is dusk", "in": [1090], "out": "dusk"},
+   {"name": "a quarter to seven is dark", "in": [1125], "out": "dark"},
+   {"name": "half past seven in the morning is day", "in": [1890], "out": "day"}
+  ] },
+  { "fn": "quietStreet", "give": ["N"], "cases": [
+   {"name": "by day the street drowns a noise", "in": [1100], "out": false},
+   {"name": "after dark it carries", "in": [1200], "out": true}
+  ] }
+ ]
+}

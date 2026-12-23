@@ -1,0 +1,177 @@
+// The page of plain text. It keeps no rule: it shows what tell.js says, offers what the rules offer, and passes on what is chosen.
+const el = (id) => document.getElementById(id);
+const KEY = 'ledger-evening-1';
+let S = null, last = { talk: [], hands: [] }, script = [], seed = 1, acts = 0;
+function paintLines(lines) {
+  const box = el('story');
+  for (const l of lines) {
+    script.push(l);
+    const p = document.createElement('p');
+    p.className = l.kind;
+    if (l.kind === 'say') {
+      const b = document.createElement('b');
+      b.textContent = l.who;
+      p.append(b);
+      if (l.how) {
+        const s = document.createElement('span');
+        s.className = 'how';
+        s.textContent = ' (' + l.how + ')';
+        p.append(s);
+      }
+      p.append(document.createElement('br'), l.text);
+    } else if (l.kind === 'me') {
+      const b = document.createElement('b');
+      b.textContent = 'Frank';
+      p.append(b, document.createElement('br'), l.text);
+    } else p.textContent = l.text;
+    box.append(p);
+  }
+}
+function showSide() {
+  const N = DATA.numbers, T = S.things, r = reading(S.min, N);
+  el('clock').textContent = clockText(S.min, DATA) + (S.talk ? ', stopped' : '');
+  el('where').textContent = S.trip ? 'In car two' : S.frank.at === 'way' ? 'In the road' : PLACES.goto[S.frank.at] || 'Fairview';
+  el('purse').textContent = '£' + (S.frank.pence / N.money.pound).toFixed(2).replace('.00', '') + ' of £18';
+  el('has').textContent = [T.watch === 'frank' ? 'Mickey\'s watch' : '', S.frank.cut ? 'a cut hand' : '', T.car ? 'a dent in car two' : ''].filter(Boolean).join(', ') || 'nothing worth saying';
+  const L = ledgerText(S, DATA), box = el('ledger');
+  box.replaceChildren();
+  for (const page of ['open', 'day']) {
+    const h = document.createElement('h3');
+    h.textContent = DATA.words.ledger.heads[page];
+    box.append(h);
+    for (const l of L.filter((x) => x.page === page)) {
+      const d = document.createElement('div');
+      d.className = (l.ink ? 'ink' : 'pencil') + (l.struck ? ' struck' : '') + (l.under ? ' under' : '');
+      const t = document.createElement('small');
+      t.textContent = l.time;
+      d.append(t, ' ', l.text);
+      box.append(d);
+    }
+  }
+  void r;
+}
+function button(n, text, title, run, cls) {
+  const b = document.createElement('button');
+  b.className = cls || '';
+  b.innerHTML = '';
+  const k = document.createElement('kbd');
+  k.textContent = n;
+  b.append(k, ' ' + text);
+  if (title) b.title = title;
+  b.onclick = run;
+  b.dataset.n = n;
+  return b;
+}
+function handLabel(h) {
+  return DATA.words.hands[[h.act, h.on, h.how].filter(Boolean).join('.')] || DATA.words.hands[[h.act, h.on].filter(Boolean).join('.')] || DATA.words.hands[h.act] || h.act;
+}
+function offerButtons() {
+  const box = el('choices');
+  box.replaceChildren();
+  let n = 0;
+  const add = (text, title, action, cls) => {
+    n += 1;
+    box.append(button(n, text, title, () => act(action), cls));
+  };
+  const group = (t) => {
+    const h = document.createElement('div');
+    h.className = 'group';
+    h.textContent = t;
+    box.append(h);
+  };
+  el('typed').hidden = !S.talk;
+  if (S.over) {
+    group('That is the evening.');
+    box.append(button('N', 'Another evening', '', () => startEvening(seed + 1)));
+    const pre = document.createElement('pre');
+    pre.textContent = 'How it went round (for whoever is looking for holes; the game never shows this):\n\n' + chainsText(S, DATA, chain).join('\n');
+    box.append(pre);
+    return;
+  }
+  if (S.talk) {
+    const says = last.talk.filter((c) => !c.hands), does = last.talk.filter((c) => c.hands);
+    for (const c of says) add(c.says, c.words, { choose: c.id });
+    if (does.length) group('Or with his hands');
+    for (const c of does) add(c.says, '', { choose: c.id }, 'hands');
+    return;
+  }
+  if (last.hands.length) group('Here');
+  for (const h of last.hands) add(handLabel(h), '', Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {}), ['break', 'take', 'drive', 'throw'].includes(h.act) ? 'hands' : '');
+  group('Go to');
+  for (const p of placesFrom(S, DATA)) add(PLACES.goto[p], '', { go: p, run: el('run').checked });
+  group('Or');
+  add('Wait and see', 'Up to an hour, or until something happens near him', { wait: true });
+  if (S.min < DATA.numbers.clock.dusk) add('Wait ten minutes', '', { wait: 20 });
+  else add('Wait two minutes', '', { wait: 4 });
+}
+function act(action) {
+  acts += 1;
+  const lines = [];
+  const r = play(step, S, action, DATA, (a, b, out) => {
+    lines.push(...narrate(a, b, out, DATA, PLACES));
+    const c = out.filter((o) => o.do === 'choices').pop();
+    if (c) last = c;
+  });
+  const was = S.min;
+  S = r.state;
+  if (!lines.length && S.min > was) lines.push({ kind: 'head', text: clockText(S.min, DATA) });
+  const from = el('story').lastElementChild;
+  paintLines(lines);
+  showSide();
+  offerButtons();
+  keepIt();
+  const next = from ? from.nextElementSibling : el('story').firstElementChild;
+  if (next) next.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+function startEvening(s) {
+  seed = s;
+  script = [];
+  acts = 0;
+  el('story').replaceChildren();
+  const r = begin(DATA, seed);
+  S = r.state;
+  last = r.out.filter((o) => o.do === 'choices').pop();
+  paintLines([{ kind: 'head', text: clockText(S.min, DATA) }, { kind: 'see', text: 'October 1990. Mickey\'s, a minicab office on Quay Street, three days after the boat. ' + PLACES.places.mickeys.day }].concat(narrate(S, S, r.out, DATA, PLACES)));
+  showSide();
+  offerButtons();
+  keepIt();
+}
+function keepIt() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ S: save(S), script: script.slice(-400), last, seed }));
+  } catch (e) { /* a page opened from a folder may have no store; the evening goes on without */ }
+}
+function resume() {
+  try {
+    const k = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!k) return false;
+    S = load(k.S);
+    seed = k.seed;
+    last = k.last;
+    script = [];
+    paintLines(k.script);
+    showSide();
+    offerButtons();
+    window.scrollTo(0, document.body.scrollHeight);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+el('say').onsubmit = (e) => {
+  e.preventDefault();
+  const t = el('words').value;
+  el('words').value = '';
+  act({ say: t });
+};
+el('again').onclick = () => startEvening(Math.floor(Date.now() / 1000) % 100000);
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+  if (/^[1-9]$/.test(e.key)) {
+    const b = [...document.querySelectorAll('#choices button')].find((x) => x.dataset.n === e.key);
+    if (b) b.click();
+  }
+});
+const asked = new URLSearchParams(location.search).get('seed');
+if (asked) startEvening(Number(asked));
+else if (!resume()) startEvening(1);

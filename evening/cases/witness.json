@@ -1,0 +1,47 @@
+{
+ "rule": "witness",
+ "note": "The witness: does she mean to tell, and what each answer of Frank's does tonight and before nine.",
+ "fns": [
+  { "fn": "wouldReport", "give": ["N"], "cases": [
+   {"name": "Ada, a window on her own street", "in": [{"law": 0.9, "nerve": 0.7, "regard": 0.35, "serious": 0.3, "ownStreet": true, "menace": 0.3}], "out": true},
+   {"name": "Peart, a window on his own street", "in": [{"law": 0.5, "nerve": 0.4, "regard": 0.3, "serious": 0.3, "ownStreet": true, "menace": 0.3}], "out": true},
+   {"name": "Peart, the same window in another street", "in": [{"law": 0.5, "nerve": 0.4, "regard": 0.3, "serious": 0.3, "ownStreet": false, "menace": 0.3}], "out": false},
+   {"name": "Peart, frightened", "in": [{"law": 0.5, "nerve": 0.4, "regard": 0.3, "serious": 0.3, "ownStreet": true, "menace": 0.3, "afraid": true}], "out": false},
+   {"name": "the lad, never", "in": [{"law": 0.1, "nerve": 0.3, "regard": 0.15, "serious": 0.35, "ownStreet": true, "menace": 0.3}], "out": false},
+   {"name": "Rita, never, not even when it is her own window", "in": [{"law": 0.05, "nerve": 0.5, "regard": 0.2, "serious": 0.35, "ownStreet": true, "victim": true, "menace": 0.3}], "out": false}
+  ] },
+  { "fn": "yields", "give": ["N"], "cases": [
+   {"name": "Ada to a threat", "in": [0.7, 0.3], "out": false},
+   {"name": "Peart to a threat", "in": [0.4, 0.3], "out": true},
+   {"name": "the lad to a threat", "in": [0.3, 0.3], "out": true},
+   {"name": "Rita to a threat, first evening", "in": [0.5, 0.3], "out": false}
+  ] },
+  { "fn": "takesMoney", "give": ["N"], "cases": [
+   {"name": "Ada, all he has", "in": [{"greed": 0.1, "law": 0.9, "weeks": 0.15, "serious": 0.35}], "out": false},
+   {"name": "Ada, two weeks' money and more", "in": [{"greed": 0.1, "law": 0.9, "weeks": 5, "serious": 0.35}], "out": false},
+   {"name": "Peart, all he has", "in": [{"greed": 0.3, "law": 0.5, "weeks": 0.08, "serious": 0.35}], "out": false},
+   {"name": "the lad, five pounds", "in": [{"greed": 0.6, "law": 0.1, "weeks": 0.2, "serious": 0.35}], "out": true}
+  ] },
+  { "fn": "reached", "give": ["N"], "cases": [
+   {"name": "Ada, no tea, only asked: she rings", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "ask", "regard": 0.35, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "goes", "signs": "yes", "name": "keeps"}},
+   {"name": "Ada, no tea, told the truth: she sleeps on it", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "truth", "regard": 0.35, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "waits", "signs": "morning"}},
+   {"name": "Ada, after tea, only asked: she sleeps on it", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "ask", "regard": 0.55, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "waits", "signs": "morning"}},
+   {"name": "Ada, after tea, told the truth: she lets it be", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "truth", "regard": 0.55, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "stops", "signs": "no"}},
+   {"name": "Ada, tea promised and forgotten, told the truth: she rings", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "truth", "regard": 0.2, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "goes", "signs": "yes"}},
+   {"name": "Ada and money: never", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0.15, "waitsFrom": 0.45, "who": "ada", "act": "pay", "regard": 0.55, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "goes", "takes": false}},
+   {"name": "Ada and a threat: never, and she tells them that too", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "threaten", "regard": 0.55, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "goes", "signs": "yes", "afraid": false}},
+   {"name": "Ada, lied to about what she saw herself", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "deny", "regard": 0.55, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "goes", "caught": true, "name": "keeps"}},
+   {"name": "Ada, lied to, when she only saw a jacket", "in": [{"stage": "night", "rung": 3, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "deny", "regard": 0.35, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "goes", "caught": false, "name": "loses"}},
+   {"name": "Ada, he will tell Rita himself: she waits to see it", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "right", "regard": 0.35, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "stops", "signs": "if"}},
+   {"name": "Ada, after a threat no good word is heard", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "truth", "regard": 0.55, "threatened": true, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "goes"}},
+   {"name": "Ada in the morning, told the truth, no tea: if he tells Rita", "in": [{"stage": "morning", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "truth", "regard": 0.35, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "stops", "signs": "if"}},
+   {"name": "Peart and a threat: he goes in", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.35, "who": "peart", "act": "threaten", "regard": 0.3, "nerve": 0.4, "law": 0.5, "greed": 0.3}], "out": {"tonight": "stops", "signs": "no", "afraid": true}},
+   {"name": "Peart, only asked: he rings", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.35, "who": "peart", "act": "ask", "regard": 0.3, "nerve": 0.4, "law": 0.5, "greed": 0.3}], "out": {"tonight": "goes"}},
+   {"name": "Peart, his board carried, only asked: morning", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.35, "who": "peart", "act": "ask", "regard": 0.4, "nerve": 0.4, "law": 0.5, "greed": 0.3}], "out": {"tonight": "waits", "signs": "morning"}},
+   {"name": "Peart, told it was not him: he rings, and names nobody", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.35, "who": "peart", "act": "deny", "regard": 0.3, "nerve": 0.4, "law": 0.5, "greed": 0.3}], "out": {"tonight": "goes", "name": "loses"}},
+   {"name": "Peart, told it was Darren: he rings, and says who told him", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.35, "who": "peart", "act": "blame", "regard": 0.3, "nerve": 0.4, "law": 0.5, "greed": 0.3}], "out": {"tonight": "goes", "name": "loses", "caught": false}},
+   {"name": "Peart and money: no", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0.08, "waitsFrom": 0.35, "who": "peart", "act": "pay", "regard": 0.3, "nerve": 0.4, "law": 0.5, "greed": 0.3}], "out": {"tonight": "goes", "takes": false}},
+   {"name": "letting her go", "in": [{"stage": "night", "rung": 5, "serious": 0.35, "menace": 0.3, "weeks": 0, "waitsFrom": 0.45, "who": "ada", "act": "leave", "regard": 0.35, "nerve": 0.7, "law": 0.9, "greed": 0.1}], "out": {"tonight": "goes", "signs": "yes"}}
+  ] }
+ ]
+}

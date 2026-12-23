@@ -1,0 +1,34 @@
+{
+ "rule": "constable",
+ "note": "The constable: how much he has to go on, and what he does with an answer.",
+ "fns": [
+  { "fn": "cause", "give": [], "cases": [
+   {"name": "a name was given", "in": [{"named": true}], "out": "named"},
+   {"name": "a man described, and blood on his hand", "in": [{"described": true, "cut": true}], "out": "strong"},
+   {"name": "a man described", "in": [{"described": true}], "out": "weak"},
+   {"name": "only the glass, but blood on his hand", "in": [{"foundOnly": true, "cut": true}], "out": "strong"},
+   {"name": "only the glass", "in": [{"foundOnly": true}], "out": "none"}
+  ] },
+  { "fn": "officer", "give": [], "cases": [
+   {"name": "pockets out, with the watch in them", "in": [{"cause": "named", "act": "pockets", "watchOn": true}], "out": {"does": "takes"}},
+   {"name": "pockets out, and nothing there", "in": [{"cause": "named", "act": "pockets", "watchOn": false}], "out": {"does": "leaves"}},
+   {"name": "in all evening, with a name given: pockets", "in": [{"cause": "named", "act": "deny"}], "out": {"does": "pockets"}},
+   {"name": "in all evening, blood on the hand: the hand", "in": [{"cause": "strong", "act": "deny", "cut": true}], "out": {"does": "hand"}},
+   {"name": "in all evening, only a jacket: he goes", "in": [{"cause": "weak", "act": "deny"}], "out": {"does": "leaves"}},
+   {"name": "no, without a warrant: he writes it down", "in": [{"cause": "named", "act": "refuse"}], "out": {"does": "notes"}},
+   {"name": "owned up: station, a caution, home by one", "in": [{"cause": "none", "act": "truth"}], "out": {"does": "takes", "owned": true}},
+   {"name": "money, once", "in": [{"cause": "weak", "act": "pay"}], "out": {"does": "warns"}},
+   {"name": "money, twice", "in": [{"cause": "weak", "act": "pay", "warned": true}], "out": {"does": "takes"}},
+   {"name": "a blow", "in": [{"cause": "none", "act": "hit"}], "out": {"does": "takes", "hard": true}},
+   {"name": "he runs, with the watch", "in": [{"cause": "weak", "act": "run", "watchOn": true}], "out": {"does": "takes"}},
+   {"name": "he runs, with nothing", "in": [{"cause": "weak", "act": "run", "watchOn": false}], "out": {"does": "notes"}},
+   {"name": "says nothing at all", "in": [{"cause": "named", "act": "nothing"}], "out": {"does": "notes"}}
+  ] },
+  { "fn": "comes", "give": ["N"], "cases": [
+   {"name": "rung for at nine: twelve minutes", "in": [{"calledMin": 1260}], "out": 1272},
+   {"name": "rung for at half past ten, when he is on his beat: six", "in": [{"calledMin": 1350}], "out": 1356},
+   {"name": "nobody rang: his next round past the glass", "in": [{"brokenMin": 1340, "rounds": [1331, 1418, 1508]}], "out": 1418},
+   {"name": "after his last round: not before morning", "in": [{"brokenMin": 1520, "rounds": [1331, 1418, 1508]}], "out": null}
+  ] }
+ ]
+}
