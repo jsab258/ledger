@@ -1,6 +1,6 @@
 /goal This replaces your work so far: the rules and words are written elsewhere. Push nothing; read what you need, then delete the ledger checkout in this folder. Turn the block of our driving game into the place of one evening: afternoon, dusk, night, next morning. The goal is met only when nine hours of work have passed (print clock and hours after every turn, without waits) and PLAY.bat lets the owner walk and drive through it. You decide. Save this text as BRIEF.md, read it again after every summary; keep NOTES.md current.
 
-THE GAME: copy C:\Users\Jafar\driving here without builds, ue, plays, film, chrome-profile and .chrome (NOTES.md and docs\ARCH.md first); change nothing there. Everything new must stand beside it without a seam.
+THE GAME: copy C:\Users\Jafar\driving here without builds, ue, plays, film, chrome-profile and .chrome (NOTES.md and docs\ARCH.md first); change nothing there. Nothing new may show a seam.
 
 THE EVENING, agreed with him: production/lane/advisor/evening-2026-12/EVENING-1.md on branch lane-2026-11. You build where it happens; others do the people and the rules.
 
