@@ -234,6 +234,7 @@
   {"id":"haigh.ask.crime.1","b":"ask.crime","t":"There's what gets written down, sir. It's mostly bicycles."},
   {"id":"haigh.ask.helpme.1","b":"ask.helpme","t":"With what, sir? I'd want to know that before I said yes."},
   {"id":"haigh.ask.ofme.1","b":"ask.ofme","t":"I've an open mind, sir. It's in the job."},
-  {"id":"haigh.tellyou.1","b":"tellyou","t":"I've a pencil, sir, if it's that sort of thing."}
+  {"id":"haigh.tellyou.1","b":"tellyou","t":"I've a pencil, sir, if it's that sort of thing."},
+  {"id":"haigh.ask.calm.1","b":"ask.calm","t":"I'm never hurried, sir. It's the boots."}
  ]
 }

@@ -251,6 +251,7 @@
   {"id":"rita.excuse.again.1","b":"excuse.again","t":"So does everybody who comes in here. They bring something."},
   {"id":"rita.ask.helpme.1","b":"ask.helpme","t":"I help people all day, Mr Nowak. They bring me a ring."},
   {"id":"rita.ask.ofme.1","b":"ask.ofme","t":"I've not had you under the glass yet, Mr Nowak."},
-  {"id":"rita.tellyou.1","b":"tellyou","t":"I'm listening. I don't charge for that."}
+  {"id":"rita.tellyou.1","b":"tellyou","t":"I'm listening. I don't charge for that."},
+  {"id":"rita.ask.calm.1","b":"ask.calm","t":"I'm never anything else. It's bad for prices."}
  ]
 }

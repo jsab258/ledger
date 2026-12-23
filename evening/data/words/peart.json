@@ -268,6 +268,8 @@
   {"id":"peart.excuse.again.1","b":"excuse.again","t":"I know. I do know. It's only, it's still broken."},
   {"id":"peart.ask.helpme.1","b":"ask.helpme","t":"If it's a heavy thing, I've a trolley."},
   {"id":"peart.ask.ofme.1","b":"ask.ofme","t":"I don't know you yet, Mr Nowak. I've only done the one headline."},
-  {"id":"peart.tellyou.1","b":"tellyou","t":"Oh. Yes. Do I want my glasses for it?"}
+  {"id":"peart.tellyou.1","b":"tellyou","t":"Oh. Yes. Do I want my glasses for it?"},
+  {"id":"peart.ask.calm.1","b":"ask.calm","t":"I am. I am calm. It's my voice, it goes up."},
+  {"id":"peart.ask.know.1","b":"ask.know","t":"Oh. The chocolate machine on that wall keeps your money. I've told them."}
  ]
 }

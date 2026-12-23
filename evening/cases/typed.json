@@ -1664,6 +1664,22 @@
   {"with":"rita","mode":"idle","text":"Do you think less of me?","act":"ask","about":"ofme"},
   {"with":"danny","mode":"counter","text":"Are we friends?","act":"ask","about":"ofme"},
   {"with":"ada","mode":"morning","text":"I had my reasons","act":"excuse"},
-  {"with":"ron","mode":"idle","text":"Evening Ron","act":"hello"}
+  {"with":"ron","mode":"idle","text":"Evening Ron","act":"hello"},
+  {"with":"darren","mode":"debt","text":"Calm down, Darren. I'm not angry.","act":"ask","about":"calm"},
+  {"with":"darren","mode":"debt","text":"I'm not going to rob anybody","act":"ask","about":"norob"},
+  {"with":"darren","mode":"debt","text":"I'm not a thief, Darren","act":"ask","about":"norob"},
+  {"with":"pauline","mode":"idle","text":"What do I call you?","act":"ask","about":"self"},
+  {"with":"pauline","mode":"idle","text":"Send me whatever comes up","act":"ask","about":"fare"},
+  {"with":"pauline","mode":"idle","text":"See you in a bit","act":"leave"},
+  {"with":"sheila","mode":"evening","text":"Is there anything I should know before you go?","act":"ask","about":"know"},
+  {"with":"ada","mode":"door","text":"Don't be frightened, Mrs Vane","act":"ask","about":"calm"},
+  {"with":"ada","mode":"door","text":"If I take it back tomorrow, will you leave it?","act":"right"},
+  {"with":"ada","mode":"door","text":"I give you my word","act":"right"},
+  {"with":"ada","mode":"door","text":"I'll give it her back","act":"right"},
+  {"with":"peart","mode":"street","text":"What if I told Rita myself?","act":"right"},
+  {"with":"ada","mode":"door","text":"I'll make up for it, I promise you","act":"right"},
+  {"with":"rita","mode":"boards","text":"It was me who broke it. Here's your watch back.","act":"give"},
+  {"with":"rita","mode":"boards","text":"I'll pay for the glass when I've got it","act":"oweglass"},
+  {"with":"rita","mode":"boards","text":"I'll pay you for it as soon as I can","act":"oweglass"}
  ]
 }

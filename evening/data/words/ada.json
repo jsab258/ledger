@@ -306,6 +306,8 @@
   {"id":"ada.excuse.again.1","b":"excuse.again","t":"I know you were short. It'll not have put a pane in."},
   {"id":"ada.ask.helpme.1","b":"ask.helpme","t":"I can tell you what goes past. I don't know that I'm much use after that."},
   {"id":"ada.ask.ofme.1","b":"ask.ofme","t":"I've mostly seen you from above. You look both ways before you cross."},
-  {"id":"ada.tellyou.1","b":"tellyou","t":"I'm listening, Mr Nowak. I've nothing on the stove."}
+  {"id":"ada.tellyou.1","b":"tellyou","t":"I'm listening, Mr Nowak. I've nothing on the stove."},
+  {"id":"ada.ask.calm.1","b":"ask.calm","t":"I'm quite calm, Mr Nowak. I'm only old."},
+  {"id":"ada.ask.know.1","b":"ask.know","t":"Mind the kerb by the drain. It had your uncle over twice."}
  ]
 }

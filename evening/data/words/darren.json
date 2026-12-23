@@ -193,6 +193,8 @@
   {"id":"darren.excuse.again.1","b":"excuse.again","t":"No, I know. I know. I'd have done it for less."},
   {"id":"darren.ask.helpme.1","b":"ask.helpme","t":"Me? Help? What with, is it heavy?"},
   {"id":"darren.ask.ofme.1","b":"ask.ofme","t":"You? You're all right. I'd not want to owe you. I do owe you. You're all right, though."},
-  {"id":"darren.tellyou.1","b":"tellyou","t":"What? What is it? Is it bad? Go on."}
+  {"id":"darren.tellyou.1","b":"tellyou","t":"What? What is it? Is it bad? Go on."},
+  {"id":"darren.ask.calm.1","b":"ask.calm","t":"I am calm. This is me calm."},
+  {"id":"darren.ask.norob.1","b":"ask.norob","t":"No. No, course not. I never said rob. I said there was a window, and I said what time it was."}
  ]
 }

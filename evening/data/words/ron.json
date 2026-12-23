@@ -200,6 +200,8 @@
   {"id":"ron.excuse.again.1","b":"excuse.again","t":"Aye, boss. ... You could have said."},
   {"id":"ron.ask.helpme.1","b":"ask.helpme","t":"I'm stood here, boss. ... I'll not shift."},
   {"id":"ron.ask.ofme.1","b":"ask.ofme","t":"You've been here since Monday, boss. Ask me at Christmas."},
-  {"id":"ron.tellyou.1","b":"tellyou","t":"Go on, boss."}
+  {"id":"ron.tellyou.1","b":"tellyou","t":"Go on, boss."},
+  {"id":"ron.ask.calm.1","b":"ask.calm","t":"I'm only stood here, boss."},
+  {"id":"ron.ask.know.1","b":"ask.know","t":"Not that I can think, boss. ... Door wants lifting when it's wet."}
  ]
 }

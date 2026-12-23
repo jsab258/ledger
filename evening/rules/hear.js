@@ -81,7 +81,9 @@ export function read(text, S, D) {
   for (const [long, brief] of R.brief) told = told.split(' ' + long + ' ').join(brief ? ' ' + brief + ' ' : ' ');
   if (t.mode === 'count' && S.count && S.count.step === 'line' && !asks) return out('line');
   // in the talk where he is asked what he wants, any plain sentence is his answer
-  if (t.mode === 'want' && !S.want.kind && !asks && !hit(s, R.leave) && !R.noWant.some((p) => fitsIn(s, p))) {
+  let bare = s;
+  for (const p of R.people) if (p.id === t.who) for (const n of p.any) bare = bare.split(' ' + n + ' ').join(' ');
+  if (t.mode === 'want' && !S.want.kind && !asks && !hit(s, R.leave) && !R.noWant.some((p) => fitsIn(s, p) || fitsIn(bare, p))) {
     const w = R.wants.find((x) => x.any.some((p) => fitsIn(s, p)) && !(x.not && hit(s, x.not)));
     return out('want', { about: w ? w.kind : 'own' });
   }
@@ -105,7 +107,7 @@ export function read(text, S, D) {
     // what changes things for good is not taken from half a sentence, nor from what he says he will do if: he is asked did he mean it
     const all = wordsIn(s.trim()), deal = R.deals.includes(r.act), thin = deal && w < W.graveShare * all && all > W.shortEnough;
     if (thin && r.act === 'threaten') continue;
-    const unsure = deal && ((hit(s, R.notYet) && !R.always.includes(r.act)) || thin || (R.money.includes(r.act) && all > W.fewEnough && w < W.sureShare * all));
+    const unsure = deal && !(r.act === 'give' && hit(s, R.holdsOut)) && ((hit(s, R.notYet) && !R.always.includes(r.act)) || thin || (R.money.includes(r.act) && all > W.fewEnough && w < W.sureShare * all));
     const own = (thin ? w / (1 + 1) : w) + (r.modes ? W.ownTalk : 0) + (r.with ? W.ownPerson : 0);
     if (r.modes && r.with && w > ownWords) ownWords = w;
     if (r.act === 'blame') {
@@ -135,6 +137,8 @@ export function read(text, S, D) {
       const who = l.about || about || null;
       if (who === t.who && l.like < W.likeSmallFrom) return out('lost');
       if ((l.act === 'small' || (l.act === 'ask' && (who || 'other') === 'other')) && l.like < W.likeSmallFrom) return out('lost');
+      // half a likeness is not enough to bind him with, nor to ask him about
+      if (R.deals.includes(l.act) && l.like < W.likeSmallFrom) return out('lost');
       return out(l.act, { about: l.act === 'ask' ? who || 'other' : who, unsure: R.deals.includes(l.act) && l.like < W.likeSureFrom, pence: l.act === 'pay' ? sum || Math.min(S.frank.pence, N.witness.jasonPrice) : null });
     }
   }

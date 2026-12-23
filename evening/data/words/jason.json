@@ -166,6 +166,7 @@
   {"id":"jason.excuse.again.1","b":"excuse.again","t":"So?"},
   {"id":"jason.ask.helpme.1","b":"ask.helpme","t":"What's it worth?"},
   {"id":"jason.ask.ofme.1","b":"ask.ofme","t":"You're all right. For an old man."},
-  {"id":"jason.tellyou.1","b":"tellyou","t":"What?"}
+  {"id":"jason.tellyou.1","b":"tellyou","t":"What?"},
+  {"id":"jason.ask.calm.1","b":"ask.calm","t":"I'm not bothered."}
  ]
 }

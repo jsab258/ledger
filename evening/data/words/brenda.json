@@ -221,6 +221,7 @@
   {"id":"brenda.excuse.again.1","b":"excuse.again","t":"You should have said! I'd have gone round with a tin. I'd have told everybody."},
   {"id":"brenda.ask.helpme.1","b":"ask.helpme","t":"Course I will, love. Who do you want telling?"},
   {"id":"brenda.ask.ofme.1","b":"ask.ofme","t":"I think you want feeding."},
-  {"id":"brenda.tellyou.1","b":"tellyou","t":"Go on, love, I'll not breathe. ... Well, I'll breathe."}
+  {"id":"brenda.tellyou.1","b":"tellyou","t":"Go on, love, I'll not breathe. ... Well, I'll breathe."},
+  {"id":"brenda.ask.calm.1","b":"ask.calm","t":"I'm not worried, love! I'm always this loud."}
  ]
 }
