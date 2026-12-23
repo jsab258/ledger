@@ -27,8 +27,6 @@
   {"id":"jason.saw.enough.1","b":"saw.enough","t":"I'm not stood here all night."},
   {"id":"jason.saw.bye.1","b":"saw.bye","t":"Tell you what, I'd not be you tomorrow."},
   {"id":"jason.message.1","b":"message","d":"says it over to himself with his lips","t":"Right. I'll tell him. I'll tell him you were shaking.","c":"k:message"},
-  {"id":"jason.idle.open.1","b":"idle.open","t":"What?"},
-  {"id":"jason.idle.bye.1","b":"idle.bye","t":"Yeah. See you."},
   {"id":"jason.ask.danny.1","b":"ask.danny","t":"I'm with him. Ask anybody. He's got me on this corner personal."},
   {"id":"jason.ask.watch.1","b":"ask.watch","t":"I don't want a watch. I've got a digital."},
   {"id":"jason.ask.window.1","b":"ask.window","if":"!k:window","t":"What window? I never touched it. Which one?"},
@@ -70,6 +68,7 @@
   {"id":"jason.enough.1","b":"enough","t":"I'm busy.","r":1},
   {"id":"jason.again.1","b":"again","t":"I said.","r":1},
   {"id":"jason.other.1","b":"other","t":"Eh? You what?"},
-  {"id":"jason.blameself.1","b":"blameself","t":"Me? I never! I never touched it! Did somebody say I did? Who said?"}
+  {"id":"jason.blameself.1","b":"blameself","t":"Me? I never! I never touched it! Did somebody say I did? Who said?"},
+  {"id":"jason.bye.2","b":"bye","t":"Yeah.","r":1,"p":-3}
  ]
 }

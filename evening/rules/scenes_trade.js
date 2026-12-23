@@ -1,5 +1,5 @@
 // The ones who deal: Rita and her window, Darren who sells what he hears, Danny on the counter, Brenda who has it from everybody.
-import { put, say, sayFirst, warm, moment, person, wed, has } from './stage.js';
+import { put, say, sayFirst, warm, moment, person, wed, has, later } from './stage.js';
 import { watchGoes, ownsUp, blames, denies, kindTo, threatens } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { happened, hold, best, heldBy, named } from './minds.js';
@@ -7,6 +7,7 @@ import { noteDown, strikeOut, learns, lineOf } from './ledger.js';
 import { flow, owe } from './money.js';
 import { suspects } from './suspect.js';
 import { takesTwenty } from './scenes_firm.js';
+import { roll } from './base.js';
 
 // ---------- Rita ----------
 // Whom she suspects, from what she holds, and nothing else. The guess is a record of its own, with its reasons.
@@ -219,6 +220,7 @@ export const DARREN = {
       S.did.sold = true;
       hold(S, 'darren', happened(S, 'sold', { on: null, by: 'frank', to: 'darren' }), { how: 'party', by: 'frank' }, X.N);
       noteDown(S, 'day', 'sold', { line: 'watch.sold' });
+      if (!wed(X)) later(X, X.N.day.darrenSellsAfter, 'darrenSells', null);
       sayFirst(X, 'darren', ['sell']);
       moment(X, 'sold the watch to Darren');
       return;
@@ -270,9 +272,10 @@ export const DANNY = {
       if (!h && key !== 'nothing') continue;
       if (!has(X, 'danny', 'counter.thing.' + key)) continue;
       S.danny = { thing: key, hold: h ? h.id : null };
+      if (key === 'watch') S.did.watchseen = true;
       say(X, 'danny', 'counter.thing.' + key);
-      noteDown(S, 'day', 'danny', { line: 'danny.' + key });
       if (h && ['window', 'owned', 'sold', 'blow'].includes(h.kind)) learns(S, 'danny', 'said', 'danny.' + key, {});
+      else noteDown(S, 'day', 'danny', { line: 'danny.' + key });
       if (h) {
         // said out loud: Sheila, Pauline and Ron have it now, from him
         const ev = S.events.find((e) => e.id === h.ev);
@@ -283,6 +286,8 @@ export const DANNY = {
     }
     say(X, 'danny', 'counter.twenty');
     S.did.twentylies = true;
+    const lay = happened(S, 'twenty', { by: 'danny', on: 'frank' });
+    for (const w of ['sheila', 'pauline', 'danny']) hold(S, w, lay, { how: 'party', by: 'danny' }, X.N);
     put(X, { do: 'thing', thing: 'twenty', is: 'on the counter' });
     if (S.things.watch === 'danny') say(X, 'ron', 'counter.watch');
   },
@@ -330,7 +335,7 @@ export const DANNY = {
 };
 
 // ---------- Brenda ----------
-const STORIES = ['blow', 'owned', 'window', 'taken', 'wire', 'crash', 'threat', 'bribe', 'blame', 'want', 'twenty', 'stoodup', 'debt', 'tea', 'help', 'noise'];
+const STORIES = ['blow', 'owned', 'window', 'taken', 'wire', 'crash', 'threat', 'bribe', 'blame', 'want', 'twenty', 'stoodup', 'debt', 'tea', 'help'];
 export const BRENDA = {
   opens(X, mode) {
     const S = X.S;
@@ -346,7 +351,7 @@ export const BRENDA = {
       return void endTalk(X);
     }
     sayFirst(X, 'brenda', ['ride.open']);
-    const list = STORIES.map((k) => best(S, 'brenda', k)).filter((h) => h && X.D.facts.kinds[h.kind]).sort((a, b) => X.D.facts.kinds[b.kind].weight * b.sure - X.D.facts.kinds[a.kind].weight * a.sure);
+    const list = STORIES.map((k) => best(S, 'brenda', k)).filter((h) => h && X.D.facts.kinds[h.kind]).map((h) => ({ h, w: X.D.facts.kinds[h.kind].weight * h.sure * (X.N.tell.mood + X.N.tell.moodBy * roll(S.seed, 'brenda' + h.kind, X.N)) })).sort((a, b) => b.w - a.w).map((x) => x.h); // the heaviest, and what mood she is in
     let told = false;
     for (const h of list) {
       if (say(X, 'brenda', 'ride.story.' + h.kind)) {

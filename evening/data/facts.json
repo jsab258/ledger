@@ -17,7 +17,6 @@
   "tea": { "travels": true, "weight": 0.3, "thins": [], "fills": {} },
   "help": { "travels": true, "weight": 0.25, "thins": [], "fills": {} },
   "twenty": { "travels": true, "weight": 0.5, "thins": [], "fills": {} },
-  "noise": { "travels": true, "weight": 0.35, "thins": [], "fills": {} },
   "asked": { "travels": false, "weight": 0.2 },
   "denied": { "travels": false, "weight": 0.2 },
   "promise": { "travels": false, "weight": 0.2 },
@@ -30,7 +29,7 @@
   "found": { "travels": false, "weight": 0.1 },
   "called": { "travels": false, "weight": 0.1 },
   "signed": { "travels": false, "weight": 0.1 },
-  "wire": { "travels": true, "weight": 0.95, "thins": [], "fills": {}, "againstHim": true },
+  "wire": { "travels": true, "weight": 1.15, "thins": [], "fills": {}, "againstHim": true },
   "insult": { "travels": false, "weight": 0.1 },
   "fare": { "travels": false, "weight": 0.1 },
   "pawned": { "travels": false, "weight": 0.1 }

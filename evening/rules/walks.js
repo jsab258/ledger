@@ -29,11 +29,14 @@ export function meansTo(X, who, h) {
     return old;
   }
   if (old && live(old)) return old;
+  if (old && person(X, who).afraid && old.stage === 'stopped') return old; // he was told what happens to people who talk
   const start = (stage) => {
     S.resolve[who] = { who, ev: h.ev, rung: h.rung || RUNGS.indexOf('known'), name: known(h) ? 'keeps' : 'loses', stage, signs: 'yes', since: S.min, tries: 0, asked: 0, blocks: 0, kept: false, called: false };
     return S.resolve[who];
   };
   if (who === 'ron') {
+    if (S.did.ronlooked === h.ev) return null;
+    S.did.ronlooked = h.ev;
     put(X, { do: 'person', who, what: 'looks away' });
     notices(X, who, 'saw.ron');
     return null;

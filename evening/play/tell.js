@@ -24,7 +24,7 @@ export function placeText(S, D, G) {
   let t = p[light];
   if (at === 'ritas') {
     const gone = T.watch !== 'window';
-    if (light !== 'day' || S.min < N.clock.thursdayFrom) t = T.window === 'whole' ? p[light] : gone ? p.gone : p.broken;
+    if (light !== 'day' || S.min < N.clock.thursdayFrom) t = T.window === 'whole' ? p[light] : T.lamp === 'out' ? p.dim : gone ? p.gone : p.broken;
     else t = T.window !== 'whole' ? p.boards : gone ? p.away : S.min > N.clock.thursdayFrom ? p.whole : p.day;
   }
   if (at === 'mickeys' && light !== 'day' && whereIs(X_OF(S, D), 'ron') !== 'rank') t = p.bare;
@@ -35,12 +35,22 @@ export function placeText(S, D, G) {
   return [t].concat(here).join(' ');
 }
 // One step's worth. before: the state it started from.
-export function narrate(before, S, out, D, G) {
-  const lines = [], add = (kind, text, who, how) => text && lines.push({ kind, text, who: who || null, how: how || null });
+export function narrate(before, S, out, D, G, mem) {
+  const M = mem || { shown: before.min };
+  if (M.shown === undefined) M.shown = -1;
+  let now = before.min;
+  const lines = [], add = (kind, text, who, how) => {
+    if (!text) return;
+    // the hour is said again whenever some of it has gone by
+    if (kind !== 'head' && now - M.shown >= D.numbers.clock.half + 1) lines.push({ kind: 'head', text: clockText(now, D), who: null, how: null });
+    if (kind === 'head' || now - M.shown >= D.numbers.clock.half + 1) M.shown = now;
+    lines.push({ kind, text, who: who || null, how: how || null });
+  };
   const lineOf = {};
   for (const w in D.words.lines) for (const l of D.words.lines[w]) lineOf[l.id] = l;
   let asleep = before.frank.asleep || before.frank.at === 'station', skipping = null;
   for (const o of out) {
+    if (o.do === 'clock' && o.min) now = o.min;
     if (o.do === 'skip') {
       add('see', G.skip[o.why]);
       asleep = true;
@@ -72,21 +82,20 @@ export function narrate(before, S, out, D, G) {
   }
   if (skipping && !S.frank.asleep && S.min >= D.numbers.clock.dayAgain && !S.talk) {
     if (S.min >= D.numbers.clock.wake) {
-      add('head', clockText(S.min, D));
+      if (M.shown !== now) add('head', clockText(S.min, D));
       add('see', G.wake[skipping === 'sleepout' ? 'sleep' : skipping]);
       if (skipping !== 'sleepout') add('see', S.things.window === 'whole' ? G.morning.whole : S.min < D.numbers.clock.nine ? G.morning.boards : '');
     }
   } else if (S.frank.at !== before.frank.at && !S.talk && S.frank.at !== 'way') {
-    if (Math.floor(S.min) !== Math.floor(before.min) || before.frank.at === 'way') add('head', clockText(S.min, D));
     add('see', placeText(S, D, G));
   }
   return lines;
 }
 // The Ledger as a page of lines: struck ones stay, and what was learnt stands under them.
 export function ledgerText(S, D) {
-  const L = D.words.ledger.lines, name = (v) => (D.people[v] ? D.people[v].name : v === 'stranger' ? 'a man off the boats' : v);
+  const L = D.words.ledger.lines, name = (v) => (D.people[v] ? D.people[v].called : v === 'stranger' ? 'a man off the boats' : v);
   const pounds = (p) => (p % D.numbers.money.pound ? '£' + (p / D.numbers.money.pound).toFixed(2) : '£' + p / D.numbers.money.pound);
-  return S.ledger.map((l) => ({ page: l.page, key: l.key, time: clockText(l.min, D), ink: l.ink, struck: !!l.struck, under: l.under, text: (L[l.line] || l.line).replace(/\{([a-z]+)\}/g, (_, k) => (k === 'short' ? pounds(l.fill[k]) : l.fill[k] === undefined || l.fill[k] === null ? '' : name(l.fill[k]))) }));
+  return S.ledger.map((l) => ({ page: l.page, key: l.key, time: clockText(l.min, D), ink: l.ink, struck: !!l.struck, under: l.under, text: (L[l.line] || l.line).replace(/\{([a-z]+)\}/g, (_, k) => (k === 'short' ? pounds(l.fill[k]) : l.fill[k] === undefined || l.fill[k] === null ? '' : name(l.fill[k]))).replace(/^[a-z]/, (c) => c.toUpperCase()) }));
 }
 // After the end, for whoever wants to check it: how each thing went round, from the eyes it began with.
 export function chainsText(S, D, chain) {

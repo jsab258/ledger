@@ -139,6 +139,7 @@ export function tokens(X, who) {
   on('how:' + W.how, W.how);
   on('gone', W.watch !== 'window');
   on('w:' + W.watch, true);
+  on('lampout', W.lamp === 'out');
   on('cut', F.cut);
   on('carcrash', W.car > 0);
   on('carbad', W.car > 1);
@@ -180,6 +181,7 @@ export function tokens(X, who) {
       on('nameless', S.resolve[who].name !== 'keeps');
       on('kept', S.resolve[who].kept);
     }
+    for (const t of S.told) if (t.a === who) on('told:' + t.b, true);
     for (const h of heldBy(S, who)) {
       on('k:' + h.kind, true);
       on('k:' + h.kind + ':' + h.how, true);
@@ -268,6 +270,7 @@ export function say(X, who, beat, o) {
   const got = choose(X, who, beat), l = got.line;
   if (!l) return null;
   X.S.said[l.id] = Math.round(X.S.min);
+  if (X.replying === who) X.replying = null;
   for (const c of (l.c || '').split(' ')) {
     if (c && !fits(c, got.T)) {
       X.S.faults.push({ line: l.id, claims: c, min: X.S.min });
@@ -288,6 +291,8 @@ export function sayFirst(X, who, beats, o) {
     const l = say(X, who, b, o);
     if (l) return l;
   }
+  // he has been spoken to, and has said all he has on it: he still answers
+  if (X.replying === who && !beats.includes('again')) return sayFirst(X, who, ['again', 'enough']);
   return null;
 }
 export const has = (X, who, beat) => !!choose(X, who, beat).line;

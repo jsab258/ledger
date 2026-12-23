@@ -28,13 +28,12 @@
   {"id":"haigh.knock.open.7","b":"knock.open","if":"cause:weak","d":"on the step, his book out","t":"Sorry to knock. Somebody's been knocked down out there, by a man in a dark jacket, I'm told. Have you been out?","c":"k:blow|k:wire"},
   {"id":"haigh.knock.open.4","b":"knock.open","d":"on the step, his book out","t":"Sorry to knock, sir. There's a window in at the pawnshop, I've just come on it. Did you hear anything?","c":"k:found"},
   {"id":"haigh.deny.pockets.1","b":"deny.pockets","t":"'In... all... evening.' Right. Then you'll not mind turning your pockets out."},
-  {"id":"haigh.blame.pockets.1","b":"blame.pockets","t":"'Mr Nowak... says... {of}.' I'll go and see him. I'd still like your pockets turned out.","c":"k:blame"},
-  {"id":"haigh.asks.pockets.1","b":"asks.pockets","t":"I'll have that written down. And your pockets, if you would."},
+  {"id":"haigh.blame.pockets.1","b":"blame.pockets","t":"'Mr Nowak... says... {of}.' I'll go and have a word. I'd still like your pockets turned out.","c":"k:blame"},
   {"id":"haigh.asks.hand.1","b":"asks.hand","t":"That's fresh, that. How'd you come by it?"},
   {"id":"haigh.leaves.pockets.1","b":"leaves.pockets","d":"looks at the coins and the handkerchief, and moves one coin with a finger","t":"All right. Put it away. ... I'm not saying that's the end of it. I'm saying you've not got it on you."},
   {"id":"haigh.leaves.deny.1","b":"leaves.deny","if":"cut","d":"writes for some time","t":"'On... the... bucket.' I'll leave it at that tonight. I'd put something on it."},
   {"id":"haigh.leaves.deny.2","b":"leaves.deny","if":"k:window:told|k:window:found|k:found","d":"writes for some time","t":"'Heard... nothing.' I'll leave you to it. If you think of something, I'm past every hour or so."},
-  {"id":"haigh.leaves.blame.1","b":"leaves.blame","t":"'Says... {of}.' You saw him, did you? You'd say that again, with him in the room? ... I'll have a word with him.","c":"k:blame"},
+  {"id":"haigh.leaves.blame.1","b":"leaves.blame","t":"'Says... {of}.' You saw that, did you? You'd say it again with {of} in the room? ... I'll have a word.","c":"k:blame"},
   {"id":"haigh.leaves.1","b":"leaves","t":"I'll leave you to it, then."},
   {"id":"haigh.notes.refuse.1","b":"notes.refuse","if":"cause:named","d":"shuts the book on his pencil","t":"That's your right. I can't make you, not on what I've got. By nine tomorrow I might have it with a signature on. Goodnight, Mr Nowak.","c":"cause:named"},
   {"id":"haigh.notes.refuse.2","b":"notes.refuse","t":"That's your right, sir. I'll write down that I asked."},
@@ -49,8 +48,6 @@
   {"id":"haigh.takes.run.1","b":"takes.run","d":"at the corner, a hand on Frank's collar and the watch in the other","t":"You'd have been better off walking. ... That's Mickey's. Come on."},
   {"id":"haigh.takes.hit.1","b":"takes.hit","d":"wipes his lip, looks at his glove, and puts his helmet back on","t":"Right. That's that, then. Hands.","c":"k:blow"},
   {"id":"haigh.takes.shove.1","b":"takes.shove","d":"one step back, and then no more steps back","t":"No. We'll not have that. Hands.","c":"k:blow"},
-  {"id":"haigh.takes.1","b":"takes","t":"You'd best get your coat, Mr Nowak."},
-  {"id":"haigh.hit.1","b":"hit","t":"Right. Hands.","c":"k:blow"},
   {"id":"haigh.afternoon.open.1","b":"afternoon.open","if":"signednamed liedtolaw knocked","d":"in his own mackintosh over his uniform trousers, unshaven","t":"I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.","c":"signednamed"},
   {"id":"haigh.afternoon.open.2","b":"afternoon.open","if":"signednamed k:blow","d":"in his own mackintosh over his uniform trousers, unshaven","t":"I should be in my bed. I've a statement, signed at nine this morning, with your name in it. It says window, and then it says assault. I'd like you up at the station at ten o'clock tomorrow.","c":"signednamed k:blow"},
   {"id":"haigh.afternoon.open.3","b":"afternoon.open","if":"signednamed","d":"in his own mackintosh over his uniform trousers, unshaven","t":"I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, with your name in it. I'd like you up at the station at ten o'clock tomorrow.","c":"signednamed"},
@@ -91,7 +88,7 @@
   {"id":"haigh.insult.1","b":"insult","d":"writes one word","t":"I've had better off the boats.","c":"k:insult"},
   {"id":"haigh.truth.nothing.1","b":"truth.nothing","t":"I'd go in, sir, if I were you. It's going to rain."},
   {"id":"haigh.deny.1","b":"deny","t":"I hadn't asked, sir."},
-  {"id":"haigh.blame.1","b":"blame","t":"{of}? What's he done?","c":"k:blame"},
+  {"id":"haigh.blame.1","b":"blame","t":"{of}? What about {of}?","c":"k:blame"},
   {"id":"haigh.pay.1","b":"pay","t":"Put that away, sir."},
   {"id":"haigh.nomoney.1","b":"nomoney","t":"Put that away, sir."},
   {"id":"haigh.nothing.1","b":"nothing","t":"It's a cold night for it."},
@@ -99,6 +96,7 @@
   {"id":"haigh.enough.1","b":"enough","t":"I've a round to finish.","r":1},
   {"id":"haigh.again.1","b":"again","t":"I've written that down.","r":1},
   {"id":"haigh.other.1","b":"other","t":"I'm not with you, sir."},
-  {"id":"haigh.blameself.1","b":"blameself","t":"I'd want to see that written down, sir. I'd want it for the canteen."}
+  {"id":"haigh.blameself.1","b":"blameself","t":"I'd want to see that written down, sir. I'd want it for the canteen."},
+  {"id":"haigh.bye.2","b":"bye","t":"Sir.","r":1,"p":-3}
  ]
 }

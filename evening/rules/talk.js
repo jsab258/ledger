@@ -52,6 +52,7 @@ export function answer(X, A) {
   if (!t) return;
   t.n += 1;
   if (A.words) put(X, { do: 'say', who: 'frank', to: t.who, text: A.words, aloud: 'talk' });
+  X.replying = t.who;
   if (A.past) return void generic(X, t.who, A);
   SCENES[t.who].answer(X, A);
   if (S.talk && S.talk === t && t.idle > X.N.talk.patience) {

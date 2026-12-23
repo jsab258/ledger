@@ -12,11 +12,12 @@ const D = loadData(), G = JSON.parse(readFileSync(join(HOME, 'play/stage.json'),
 const wrap = (t, w = 100, pad = '') => { const out = []; let l = ''; for (const x of t.split(' ')) { if ((l + ' ' + x).length > w) { out.push(l); l = x; } else l = l ? l + ' ' + x : x; } return out.concat(l).map((x) => pad + x).join('\n'); };
 const show = (lines) => { for (const l of lines) console.log(l.kind === 'head' ? '\n' + l.text : l.kind === 'see' ? wrap(l.text) : l.kind === 'me' ? wrap('FRANK: ' + l.text, 100, '    ') : wrap(l.who.toUpperCase() + (l.how ? ' (' + l.how + ')' : '') + ': ' + l.text)); };
 const handLabel = (h) => D.words.hands[[h.act, h.on, h.how].filter(Boolean).join('.')] || D.words.hands[[h.act, h.on].filter(Boolean).join('.')] || D.words.hands[h.act] || h.act;
+const MEM = { shown: D.numbers.clock.start };
 let r = begin(D, seed), S = r.state, last = r.out.filter((o) => o.do === 'choices').pop();
-show([{ kind: 'head', text: clockText(S.min, D) }].concat(narrate(S, S, r.out, D, G)));
+show([{ kind: 'head', text: clockText(S.min, D) }].concat(narrate(S, S, r.out, D, G, MEM)));
 const run = (action, label) => {
   const lines = [];
-  S = play(step, S, action, D, (a, b, out) => { lines.push(...narrate(a, b, out, D, G)); const c = out.filter((o) => o.do === 'choices').pop(); if (c) last = c; }).state;
+  S = play(step, S, action, D, (a, b, out) => { lines.push(...narrate(a, b, out, D, G, MEM)); const c = out.filter((o) => o.do === 'choices').pop(); if (c) last = c; }).state;
   if (label) console.log('> ' + label);
   show(lines);
 };

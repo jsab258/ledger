@@ -15,11 +15,10 @@
   {"id":"pauline.fare.gone.1","b":"fare.gone","d":"through the office door","t":"That's her on the bus, car two. Three pounds. I've wrote it down as weather."},
   {"id":"pauline.fare.bye.1","b":"fare.bye","t":"Is that a yes? I'll have to put something."},
   {"id":"pauline.fare.ask.rita.1","b":"fare.ask.rita","t":"Rita. She'll tell you what your coat's worth before you've got her door shut. Don't let it upset you."},
-  {"id":"pauline.last.open.1","b":"last.open","if":"radio","d":"over the car's radio","t":"Car two, car two. Brenda from next door, for the chiropodist on Fairview, four o'clock, and she's shut the shop to do it. Three pounds. Where are you?"},
+  {"id":"pauline.last.open.1","b":"last.open","if":"!at:mickeys !at:rank","d":"over the car's radio","t":"Car two, car two. Brenda from next door, for the chiropodist on Fairview, four o'clock, and she's shut the shop to do it. Three pounds. Where are you?"},
   {"id":"pauline.last.open.2","b":"last.open","d":"both hands busy, pointing with her chin","t":"Car two. Brenda from next door, for the chiropodist on Fairview. Past the chapel and keep on till you smell surgical spirit. Three pounds, and she's shut the shop to do it, so don't you dare be ten minutes."},
   {"id":"pauline.last.yes.1","b":"last.yes","t":"Sixteen hundred, Laverack. That's you in the book twice in two days. You'll be wanting a chair next."},
   {"id":"pauline.last.no.1","b":"last.no","t":"You can go round and tell her yourself, then. She's got one shoe off."},
-  {"id":"pauline.last.wait.1","b":"last.wait","t":"She'll not wait, car two. She's stood on one leg."},
   {"id":"pauline.idle.open.1","b":"idle.open","d":"one earphone off","t":"Go on, car two, I've got the one ear.","r":1},
   {"id":"pauline.idle.bye.1","b":"idle.bye","t":"Mind the bucket. ... Mickey's, two minutes. No, real ones."},
   {"id":"pauline.ask.mickey.1","b":"ask.mickey","t":"Every other night at ten he'd go out for a paper. Nineteen years. I never knew a man read so much."},
@@ -99,6 +98,10 @@
   {"id":"pauline.count.line.blank.1","b":"count.line.blank","t":"Blank. She'll not like it. She'll initial it."},
   {"id":"pauline.count.bye.1","b":"count.bye","if":"radio","t":"Seventeen thirty. That's me. Car one, are you out of your bed?"},
   {"id":"pauline.count.bye.2","b":"count.bye","t":"Half past five. I've cars to answer. Go and see how she is."},
-  {"id":"pauline.blameself.1","b":"blameself","t":"Me? I was in the bath with my feet up the taps. Who've you been talking to?"}
+  {"id":"pauline.blameself.1","b":"blameself","t":"Me? I was in the bath with my feet up the taps. Who've you been talking to?"},
+  {"id":"pauline.post.card.1","b":"post.card","t":"There's a card for you off that constable, car two. Friday, it says, on the back."},
+  {"id":"pauline.post.twenty.1","b":"post.twenty","t":"Danny Cammack's been, and you weren't. He's left twenty pounds and half a sandwich."},
+  {"id":"pauline.last.open.3","b":"last.open","if":"i:lastasked","d":"her hand over the telephone","t":"Car two. She's stood at that door in one shoe and she's looking at me. Is it yes or no?"},
+  {"id":"pauline.bye.2","b":"bye","t":"Ta-ra, car two.","r":1,"p":-3}
  ]
 }

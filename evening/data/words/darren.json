@@ -38,7 +38,6 @@
   {"id":"darren.back.open.3","b":"back.open","if":"sold w:danny","d":"grinning, a new packet of Marlin in his hand","t":"So listen, he gave me fourteen for it. Fourteen. I'd have told you, only it was only this morning. He put it on in front of me and he said, tell him it's slow.","c":"k:sold"},
   {"id":"darren.back.open.4","b":"back.open","if":"w:frank boards","d":"one eye on the plywood up the street","t":"I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.","c":"boards"},
   {"id":"darren.back.open.5","b":"back.open","if":"stoodup","t":"I waited for you last night. An hour. I'd something for you and all, it's gone off now.","c":"k:stoodup"},
-  {"id":"darren.back.open.6","b":"back.open","if":"wed","t":"Mr Nowak."},
   {"id":"darren.back.open.7","b":"back.open","t":"Mr Nowak. Nothing doing. I'm just stood here being seen.","p":-1},
   {"id":"darren.back.truth.1","b":"back.truth","t":"I know you did. I'm not going to say it, am I. But you said it was me. That's what I don't ... never mind.","c":"k:owned","if":"k:blame=darren"},
   {"id":"darren.back.sorry.1","b":"back.sorry","if":"k:blame=darren","t":"It's all right. ... It's not, though. She used to let me stand in when it rained."},
@@ -92,6 +91,7 @@
   {"id":"darren.bye.1","b":"bye","t":"See you, Mr Nowak."},
   {"id":"darren.enough.1","b":"enough","t":"Is that my pager? That's my pager.","r":1},
   {"id":"darren.again.1","b":"again","t":"I just told you that one, that one's gone.","r":1},
-  {"id":"darren.other.1","b":"other","t":"You've lost me, mate. Say it slower and I'll pretend."}
+  {"id":"darren.other.1","b":"other","t":"You've lost me, mate. Say it slower and I'll pretend."},
+  {"id":"darren.bye.2","b":"bye","t":"See you, mate.","r":1,"p":-3}
  ]
 }

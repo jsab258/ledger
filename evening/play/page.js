@@ -1,6 +1,7 @@
 // The page of plain text. It keeps no rule: it shows what tell.js says, offers what the rules offer, and passes on what is chosen.
 const el = (id) => document.getElementById(id);
 const KEY = 'ledger-evening-1';
+const MEM = {};
 let S = null, last = { talk: [], hands: [] }, script = [], seed = 1, acts = 0;
 function paintLines(lines) {
   const box = el('story');
@@ -108,7 +109,7 @@ function act(action) {
   acts += 1;
   const lines = [];
   const r = play(step, S, action, DATA, (a, b, out) => {
-    lines.push(...narrate(a, b, out, DATA, PLACES));
+    lines.push(...narrate(a, b, out, DATA, PLACES, MEM));
     const c = out.filter((o) => o.do === 'choices').pop();
     if (c) last = c;
   });
@@ -127,11 +128,13 @@ function startEvening(s) {
   seed = s;
   script = [];
   acts = 0;
+  MEM.shown = undefined;
   el('story').replaceChildren();
   const r = begin(DATA, seed);
   S = r.state;
   last = r.out.filter((o) => o.do === 'choices').pop();
-  paintLines([{ kind: 'head', text: clockText(S.min, DATA) }, { kind: 'see', text: 'October 1990. Mickey\'s, a minicab office on Quay Street, three days after the boat. ' + PLACES.places.mickeys.day }].concat(narrate(S, S, r.out, DATA, PLACES)));
+  MEM.shown = S.min;
+  paintLines([{ kind: 'head', text: clockText(S.min, DATA) }, { kind: 'see', text: 'October 1990. Mickey\'s, a minicab office on Quay Street, three days after the boat. ' + PLACES.places.mickeys.day }].concat(narrate(S, S, r.out, DATA, PLACES, MEM)));
   showSide();
   offerButtons();
   keepIt();

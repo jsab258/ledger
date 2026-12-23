@@ -5,7 +5,7 @@ import { loadData, PEOPLE } from './load.mjs';
 import { evening, KIND_NAMES } from './players.mjs';
 import { chain } from '../rules/minds.js';
 const D = loadData(), each = Number(process.argv[2] || 200), only = process.argv[3];
-const kinds = only ? [only] : KIND_NAMES;
+const kinds = only ? [only] : KIND_NAMES.concat('prober');
 const bad = [], said = {}, chosen = {}, all = [];
 let evenings = 0, lines = 0;
 for (const kind of kinds) for (let i = 1; i <= each; i++) {
@@ -18,7 +18,12 @@ for (const kind of kinds) for (let i = 1; i <= each; i++) {
     if (!c.ok) bad.push(`${kind} ${i}: ${who} knows ${h.kind} (${h.how}) without a chain`);
   }
   for (const id in e.S.said) said[id] = (said[id] || 0) + 1;
+  let talking = null;
   for (const l of e.log) {
+    // he spoke to somebody: something must come back, in words or in what is done
+    const mine = l.out.findIndex((o) => o.do === 'say' && o.who === 'frank' && o.to);
+    if (mine >= 0 && !l.out.slice(mine + 1).some((o) => o.do === 'say')) bad.push(`${kind} ${i}: no answer to ${l.action.choose || JSON.stringify(l.action.say)} from ${l.out[mine].to} in ${talking}`);
+    for (const o of l.out) if (o.do === 'talk' && o.open) talking = o.who + ' ' + o.mode;
     if (l.action && l.action.choose) chosen[l.action.choose] = (chosen[l.action.choose] || 0) + 1;
     for (const o of l.out) if (o.do === 'say') lines += /\{[a-z]+\}|undefined/.test(o.text) ? (bad.push(`${kind} ${i}: a hole in a line: ${o.line} ${o.text}`), 1) : 1;
   }
@@ -30,7 +35,7 @@ const mid = (l) => l.slice().sort((x, y) => x - y)[Math.floor(l.length / 2)];
 const across = [], within = {};
 for (let i = 0; i < 6000; i++) {
   const a = all[(i * 7919) % all.length], b = all[(i * 104729 + 17) % all.length];
-  if (a !== b && a.kind !== b.kind) across.push(share(a.moments, b.moments));
+  if (a !== b && a.kind !== b.kind && a.kind !== 'prober' && b.kind !== 'prober') across.push(share(a.moments, b.moments));
 }
 for (const k of kinds) {
   const l = all.filter((a) => a.kind === k), s = [];

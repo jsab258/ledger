@@ -54,7 +54,7 @@
   "sheilaOut": 2190,
   "sheilaBack": 2265,
   "danny": 2100,
-  "dannyStays": 25, "dannyThinks": 2096, "darrenSells": 2093, "darrenOnRank": 1096, "ritaRingsAfter": 5,
+  "dannyStays": 25, "dannyThinks": 2096, "darrenSells": 2093, "darrenSellsAfter": 70, "darrenOnRank": 1096, "ritaRingsAfter": 5,
   "darrenBack": 2220,
   "darrenGone": 2400,
   "constableAfternoon": 2310,
@@ -99,7 +99,7 @@
   "day": 1,
   "dusk": 0.6,
   "lamp": 0.7,
-  "shopWindow": 0.7,
+  "shopWindow": 0.7, "shopWindowOut": 0.45,
   "dark": 0.25,
   "doorway": 0.12,
   "lampReaches": 7
@@ -121,7 +121,7 @@
   "looksOutSeconds": 20
  },
  "hands": {
-  "stoneSeconds": 2,
+  "stoneSeconds": 2, "stoneTakesLightOneIn": 0.4,
   "coatSeconds": 14,
   "reachStraightSeconds": 3,
   "pickOutSeconds": 10,
@@ -153,7 +153,7 @@
   "strangerTie": 0.15,
   "closedMouth": 0.2,
   "closedNeedsTie": 0.5,
-  "storiesAtOneMeeting": 3
+  "storiesAtOneMeeting": 3, "mood": 0.6, "moodBy": 0.8
  },
  "report": {
   "bar": 0.5,
@@ -256,7 +256,7 @@
  "suspect": {
   "knewSheWasOut": 0.3,
   "askedAboutWatch": 0.1,
-  "wantedWatchBefore": 0.1,
+  "wantedWatchBefore": 0.05, "askedAndDenied": 0.25, "dannyAsksDarrenOneIn": 0.65,
   "cutHand": 0.35,
   "offeredToPay": 0.25,
   "toldBySomeone": 0.8,

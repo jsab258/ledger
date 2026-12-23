@@ -5,12 +5,13 @@ import { daylight, quietStreet } from './clock.js';
 export const RUNGS = ['nothing', 'a noise', 'a shape', 'a mark', 'a face', 'known'];
 
 // How much light lies on a place at a minute.
-export function lightAt(place, min, street, N) {
+// out: the light a place has of its own has been broken.
+export function lightAt(place, min, street, N, out) {
   const L = N.light, P = street.places[place], when = daylight(min, N);
   if (when === 'day') return L.day;
   let v = L.dark;
   if (P.doorway) v = L.doorway;
-  if (P.light) v = L[P.light];
+  if (P.light) v = L[out ? P.light + 'Out' : P.light];
   for (const id in street.lamps) if (far(street.lamps[id], P) <= L.lampReaches) v = Math.max(v, L.lamp);
   return when === 'dusk' ? Math.max(v, L.dusk) : v;
 }

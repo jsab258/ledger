@@ -45,7 +45,6 @@
   {"id":"brenda.ride.story.debt.2","b":"ride.story.debt","t":"You've been collecting. Darren told me. He showed me the inside of his pockets, I don't know what he thought I'd do about it.","c":"k:debt"},
   {"id":"brenda.ride.story.tea.1","b":"ride.story.tea","t":"You went over to Ada's. She told me on my own step. She said, he drank it. That's a reference, is that. She said it of three people in twenty years and one was a bishop.","c":"k:tea"},
   {"id":"brenda.ride.story.help.1","b":"ride.story.help","t":"You carried Herbert's board for him. He told me the headline. Cab Man Lifts Board. I said, stop the presses, Herbert, and he said, I would if I'd got one.","c":"k:help"},
-  {"id":"brenda.ride.story.noise.1","b":"ride.story.noise","t":"There was a bang last night. Did you hear a bang? {winsrc} did.","c":"k:noise"},
   {"id":"brenda.ride.story.none.1","b":"ride.story.none","t":"Do you know, I've not got one thing on you. Two days! I've had people off that boat I could do you their whole operation by dinner time. You want to get out more, love."},
   {"id":"brenda.ride.correct.1","b":"ride.correct","d":"has stopped rubbing her foot","t":"How do you mean, it wasn't? ... I said a brick because he said a brick. You'd have to have been stood there to know it wasn't a brick. ... Ooh, love. Mind that kerb.","if":"k:window how:coat","c":"k:owned"},
   {"id":"brenda.ride.correct.2","b":"ride.correct","d":"has stopped rubbing her foot","t":"How do you know what he took? It's not been in the paper. ... You'd have to have been stood there. ... Ooh, love. Mind that kerb.","c":"k:owned"},
@@ -56,7 +55,7 @@
   {"id":"brenda.ride.whotold.5","b":"ride.whotold","t":"Oh, it's just about, love. It's like the smell off my yard."},
   {"id":"brenda.ride.truth.1","b":"ride.truth","d":"puts her shoe down on the floor of the car","t":"You never. ... You're telling me that? Me? You know I can't, I'll burst, I've a shop. ... Why did you? No, don't. Tell me tomorrow. Let me get this one out first.","c":"k:owned"},
   {"id":"brenda.ride.deny.1","b":"ride.deny","t":"No, course not, love. I said that. I said, he's got a nice open face, he'd never. I'll tell them you said so."},
-  {"id":"brenda.ride.blame.1","b":"ride.blame","t":"{of}? No! Is that right? Did you see him? Well, I'll have to go back now and tell it all again from the beginning.","c":"k:blame"},
+  {"id":"brenda.ride.blame.1","b":"ride.blame","t":"{of}? No! Is that right? Did you see it happen? Well, I'll have to go back now and tell it all again from the beginning.","c":"k:blame"},
   {"id":"brenda.ride.quiet.1","b":"ride.quiet","t":"Keep it quiet? You've come to the wrong shop, love. I'll keep it quiet till I've got my shoe on."},
   {"id":"brenda.ride.laugh.1","b":"ride.laugh","t":"That's it. You've a nice laugh. I'd not known you had one in there."},
   {"id":"brenda.ride.bye.1","b":"ride.bye","t":"I'll shut up for a bit. I will. Watch me."},
@@ -111,6 +110,8 @@
   {"id":"brenda.enough.1","b":"enough","t":"I've a queue, love.","r":1},
   {"id":"brenda.again.1","b":"again","t":"I've told you that one. I'm sorry, I do that.","r":1},
   {"id":"brenda.other.1","b":"other","t":"You what, love? I've got the tap on."},
-  {"id":"brenda.blameself.1","b":"blameself","t":"Me? With these feet?"}
+  {"id":"brenda.blameself.1","b":"blameself","t":"Me? With these feet?"},
+  {"id":"brenda.ride.story.want.6","b":"ride.story.want","if":"want:nothing","t":"I hear you've nothing to say for yourself. {wantsrc} says they asked you straight out what you wanted and you said nowt. I said, that's the first sensible thing anybody's said on that rank since Easter.","c":"k:want"},
+  {"id":"brenda.bye.2","b":"bye","t":"Ta-ra, love.","r":1,"p":-3}
  ]
 }

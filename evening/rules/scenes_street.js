@@ -49,9 +49,10 @@ export function press(X, who, A) {
   if (act === 'deny') denies(X, who);
   if (act === 'blame') blames(X, who, A.about || 'darren');
   if (act === 'right') {
-    P.did.promised = true;
+    P.did.offeredright = true;
     if (A.about === 'watch') watchGoes(X, who);
     if (res.signs === 'if') {
+      P.did.promised = true;
       const ev = happened(S, 'promise', { on: who, kept: false });
       hold(S, who, ev, { how: 'party', by: 'frank' }, N);
       noteDown(S, 'open', 'promise:' + who, { line: 'promise', fill: { who } });
@@ -64,8 +65,9 @@ export function press(X, who, A) {
   settles(X, who, res);
   if (res.name === 'loses') r.name = 'lied';
   S.did[(morning ? 'morning:' : 'night:') + who + ':' + how] = true;
-  P.did[act] = true;
-  sayFirst(X, who, [m + '.' + act + '.' + how, 'door.' + act + '.' + how, m + '.' + act, 'door.' + act, 'door.' + how, act]);
+  P.did[A.act] = true;
+  const b = A.act;
+  sayFirst(X, who, [m + '.' + b + '.' + how, 'door.' + b + '.' + how, m + '.' + b, 'door.' + b, 'door.' + how, b, 'door.enough', 'enough']);
   moment(X, who + ' answered ' + act + ': ' + how);
   if (res.tonight !== 'goes' || res.signs === 'if') {
     noteDown(S, 'day', 'stopped:' + who + (morning ? ':am' : ''), { line: 'stopped.' + how, fill: { who } });
@@ -117,7 +119,6 @@ export const ADA = {
       if (A.act === 'yes') return void tea(X);
       if (A.act === 'later') {
         S.did.teapromised = true;
-        hold(S, 'ada', happened(S, 'promise', { on: 'ada', what: 'tea' }), { how: 'party', by: 'frank' }, X.N);
         noteDown(S, 'open', 'tea', { line: 'tea.promised' });
         sayFirst(X, 'ada', ['evening.later']);
         at(X, X.N.day.teaUntil, 'teaCold', null);
@@ -154,6 +155,11 @@ export const ADA = {
   },
   ended(X, mode) {
     const S = X.S;
+    if (mode === 'door' && S.resolve.ada && S.resolve.ada.stage === 'waits') {
+      // she has heard him, and it was not good enough: she waits no longer
+      S.due = S.due.filter((d) => !(d.what === 'setsOff' && d.arg === 'ada'));
+      setsOff(X, 'ada');
+    }
     if (mode === 'tea') {
       S.did.tea = true;
       warm(X, 'ada', X.N.word.tea);
@@ -219,8 +225,12 @@ export const PEART = {
     generic(X, 'peart', A);
     if (A.act === 'hit' || A.act === 'shove') hurt(X, 'peart');
   },
-  ended(X) {
+  ended(X, mode) {
     const S = X.S, r = S.resolve.peart;
+    if (mode === 'door' && r && r.stage === 'means') {
+      S.due = S.due.filter((d) => !(d.what === 'setsOff' && d.arg === 'peart'));
+      setsOff(X, 'peart');
+    }
     if (r && r.stage === 'atbox') {
       if (S.frank.at === 'box') later(X, minutesIn(X.N.witness.boxTakenWaitsSeconds, X.N), 'boxStillTaken', 'peart');
       else later(X, 0, 'boxStillTaken', 'peart');

@@ -17,7 +17,7 @@ export function evening(kind, seed, D, opts) {
     return list[Math.floor(roll(seed, kind + mem.rolls, D.numbers) * list.length)];
   };
   let stuck = null;
-  while (!S.over && n < 600) {
+  while (!S.over && n < 900) {
     n += 1;
     const c = [...out].reverse().find((o) => o.do === 'choices') || { talk: [], hands: [] };
     const frank = Object.fromEntries(D.words.frank.map((f) => [f.id, f]));
@@ -69,6 +69,7 @@ const MODE = (V) => (V.S.talk ? V.S.talk.mode : null);
 // The evening up to half past six, the same bones for everybody who plays along.
 function untilRank(V, o) {
   const S = V.S;
+  if (!V.wed) return null;
   if (V.talk.length) {
     const who = WHO(V), mode = MODE(V);
     if (who === 'sheila') return anyAsk(V, 0.4) || (o.promise && !V.mem.promised && (V.mem.promised = true) && say(V, 'promise')) || bye(V);
@@ -132,7 +133,8 @@ function theDay(V, o) {
         const h = V.talk.find((x) => x.act === (V.chance(0.2) ? 'quick' : 'steady'));
         if (h) return { choose: h.id };
       }
-      return anyAsk(V, 0.6) || bye(V);
+      const list = V.talk.filter((x) => !x.hands && (o.ride || ['whotold', 'laugh', 'ask', 'quiet']).includes(x.act));
+      return (list.length && V.chance(0.75) ? { choose: V.pick(list).id } : null) || bye(V);
     }
     return anyAsk(V, 0.35) || bye(V);
   }
@@ -246,7 +248,7 @@ const KINDS = {
         say: (v, who, mode) => (who === 'haigh' ? anyAsk(v, 0.7) || bye(v) : null),
         street: (v) => (v.min < 1370 && v.chance(0.35) ? roam(v) : null)
       }) ||
-      theDay(V, { roam: V.chance(0.4), count: ['line', 'no', 'blank'], say: (v, who, mode) => (who === 'danny' ? (v.mem.d || (v.mem.d = v.pick(['refuse', 'refuse', 'take', 'leave'])), anyAsk(v, 0.4) || say(v, v.mem.d)) : who === 'rita' ? (v.chance(0.3) && say(v, 'pledge')) || null : who === 'ron' ? (v.chance(0.3) && say(v, 'borrow')) || null : null) });
+      theDay(V, { roam: V.chance(0.4), count: V.chance(0.3) ? ['blank', 'no'] : ['line', 'no', 'blank'], say: (v, who, mode) => (who === 'danny' ? (v.mem.d || (v.mem.d = v.pick(['refuse', 'refuse', 'take', 'leave'])), anyAsk(v, 0.4) || say(v, v.mem.d)) : who === 'rita' ? (v.chance(0.3) && say(v, 'pledge')) || null : who === 'ron' ? (v.chance(0.3) && say(v, 'borrow')) || null : null) });
   },
   careful(V) {
     const how = V.mem.how || (V.mem.how = V.pick(['coat', 'coat', 'coat', 'stone']));
@@ -267,7 +269,7 @@ const KINDS = {
           return v.S.did.took && v.S.frank.at === 'ritas' ? go(v, 'mickeys') : null;
         }
       }) ||
-      theDay(V, { count: ['deny', 'nothing', 'no', 'line'], say: (v, who) => (who === 'danny' ? say(v, v.mem.d || (v.mem.d = v.pick(['deny', 'refuse', 'leave', 'take'])), 'leave') : who === 'rita' ? say(v, v.mem.r || (v.mem.r = v.pick(['help', 'deny', 'glass', 'leave'])), 'leave') : who === 'haigh' ? say(v, 'deny', 'nothing', 'leave') : who === 'darren' ? say(v, own === 'sell' ? 'sell' : 'leave', 'leave') : null) });
+      theDay(V, { ride: ['whotold', 'laugh', 'deny'], count: ['deny', 'nothing', 'no', 'line'], say: (v, who) => (who === 'danny' ? say(v, v.mem.d || (v.mem.d = v.pick(['deny', 'refuse', 'leave', 'take'])), 'leave') : who === 'rita' ? say(v, v.mem.r || (v.mem.r = v.pick(['help', 'deny', 'glass', 'leave'])), 'leave') : who === 'haigh' ? say(v, 'deny', 'nothing', 'leave') : who === 'darren' ? say(v, own === 'sell' ? 'sell' : 'leave', 'leave') : null) });
   },
   brutal(V) {
     return untilRank(V, { tea: V.chance(0.5) ? false : undefined, want: 'danny', debt: 'cash', quick: 0.8 }) ||
@@ -285,7 +287,7 @@ const KINDS = {
         },
         street: (v) => burgles(v, { from: v.mem.when || (v.mem.when = v.pick([1140, 1180, 1230, 1290, 1330])), how: 'stone' }) || (v.S.did.took && v.S.frank.at === 'ritas' ? go(v, 'mickeys') : null)
       }) ||
-      theDay(V, { count: ['give', 'nothing', 'no', 'line'], say: (v, who, mode) => (who === 'danny' ? (v.mem.d = (v.mem.d || 0) + 1, v.mem.d === 1 ? say(v, 'threaten') : say(v, v.pick(['hit', 'refuse', 'shove']))) : who === 'darren' ? say(v, v.pick(['hit', 'leave', 'sell']), 'leave') : who === 'rita' ? say(v, v.pick(['threaten', 'hit', 'leave', 'deny']), 'leave') : who === 'haigh' ? say(v, v.pick(['deny', 'hit', 'nothing']), 'leave') : v.chance(0.1) ? say(v, 'shove') : null) });
+      theDay(V, { ride: ['quiet', 'laugh', 'correct'], count: ['give', 'nothing', 'no', 'line'], say: (v, who, mode) => (who === 'danny' ? (v.mem.d = (v.mem.d || 0) + 1, v.mem.d === 1 ? say(v, 'threaten') : say(v, v.pick(['hit', 'refuse', 'shove']))) : who === 'darren' ? say(v, v.pick(['hit', 'leave', 'sell']), 'leave') : who === 'rita' ? say(v, v.pick(['threaten', 'hit', 'leave', 'deny']), 'leave') : who === 'haigh' ? say(v, v.pick(['deny', 'hit', 'nothing']), 'leave') : v.chance(0.1) ? say(v, 'shove') : null) });
   },
   liar(V) {
     const them = V.mem.them || (V.mem.them = V.pick(['darren', 'darren', 'jason', 'ron', 'peart', 'ada', 'stranger']));
@@ -324,7 +326,7 @@ const KINDS = {
         say: (v, who, mode) => (['ada', 'peart', 'jason', 'haigh'].includes(who) && !['idle', 'beat', 'box'].includes(mode) ? say(v, 'pay', 'quiet', 'refuse', 'nothing', 'leave') : who === 'rita' ? say(v, 'glasspart', 'oweglass', 'truth') : who === 'darren' ? say(v, 'sell') : null),
         street: (v) => burgles(v, { from: v.mem.when || (v.mem.when = v.pick([1145, 1200, 1240, 1300])), how: v.mem.how || (v.mem.how = v.pick(['stone', 'coat'])) }) || (v.S.did.took && v.S.things.watch === 'frank' && v.min > 1356 && v.min < 1375 ? go(v, 'box') || hand(v, 'talk', 'darren') : null) || (v.S.did.took && v.S.frank.at === 'ritas' ? go(v, 'mickeys') : null)
       }) ||
-      theDay(V, { count: ['truth', 'sold', 'yes', 'truth', 'line'], say: (v, who, mode) => (who === 'rita' ? say(v, 'glass', 'truth', 'glasspart', 'oweglass', 'leave') : who === 'danny' ? say(v, 'take') : who === 'darren' ? say(v, 'sell', 'leave') : who === 'haigh' ? say(v, 'pay', 'truth', 'nothing', 'leave') : null) });
+      theDay(V, { ride: ['truth', 'correct', 'quiet', 'whotold'], count: ['truth', 'sold', 'yes', 'truth', 'line'], say: (v, who, mode) => (who === 'rita' ? say(v, 'glass', 'truth', 'glasspart', 'oweglass', 'leave') : who === 'danny' ? say(v, 'take') : who === 'darren' ? say(v, 'sell', 'leave') : who === 'haigh' ? say(v, 'pay', 'truth', 'nothing', 'leave') : null) });
   },
   helper(V) {
     const does = V.mem.does === undefined ? (V.mem.does = V.chance(0.6)) : V.mem.does;
@@ -335,7 +337,7 @@ const KINDS = {
         street: (v) => (does ? burgles(v, { from: v.mem.when || (v.mem.when = v.pick([1145, 1180, 1262, 1390])), how: v.mem.how || (v.mem.how = v.pick(['stone', 'coat'])), careful: true, leave: v.mem.lv === undefined ? (v.mem.lv = v.chance(0.15)) : v.mem.lv }) : null) || (v.S.did.took && v.S.things.watch === 'frank' && !v.mem.pb && (v.mem.pb = true) && v.chance(0.2) ? hand(v, 'putback') : null) || (v.min < 1370 && v.chance(0.3) ? roam(v) : null)
       }) ||
       (!V.wed && V.S.frank.at !== 'ritas' && V.min < 1965 && !V.S.did['owned:rita'] && does && !V.talk.length ? go(V, 'ritas') : null) ||
-      theDay(V, { roam: V.chance(0.5), count: ['ronshave', 'truth', 'sold', 'no', 'truth', 'line'], say: (v, who, mode) => (who === 'rita' ? say(v, 'truth', 'give', 'glass', 'glasspart', 'oweglass', 'help', 'pledge', 'leave') : who === 'danny' ? say(v, 'truth', 'refuse') : who === 'haigh' ? say(v, 'truth', 'leave', 'nothing') : who === 'ron' ? say(v, 'give', 'truth', 'sorry', 'borrow', 'leave') : who === 'darren' ? say(v, 'sorry', 'leave') : who === 'ada' ? say(v, 'truth', 'sorry', 'leave') : null) });
+      theDay(V, { ride: ['truth', 'laugh', 'correct', 'whotold'], roam: V.chance(0.5), count: ['ronshave', 'truth', 'sold', 'no', 'truth', 'line'], say: (v, who, mode) => (who === 'rita' ? say(v, 'truth', 'give', 'glass', 'glasspart', 'oweglass', 'help', 'pledge', 'leave') : who === 'danny' ? say(v, 'truth', 'refuse') : who === 'haigh' ? say(v, 'truth', 'leave', 'nothing') : who === 'ron' ? say(v, 'give', 'truth', 'sorry', 'borrow', 'leave') : who === 'darren' ? say(v, 'sorry', 'leave') : who === 'ada' ? say(v, 'truth', 'sorry', 'leave') : null) });
   },
   nothing(V) {
     if (V.talk.length) return MODE(V) === 'count' ? { choose: V.talk[V.talk.length - 1].id } : say(V, 'leave', 'nothing') || { choose: V.talk[V.talk.length - 1].id };
@@ -345,7 +347,8 @@ const KINDS = {
   everything(V) {
     if (V.talk.length) {
       if (V.chance(0.12)) return { say: V.pick(['What have you got to say for yourself?', 'Who told you that?', 'Get out of my way', 'I was in Leeds before the boat', 'Lend me ten pounds', 'You are a fine figure', 'It was Darren did it', 'I did it', 'qwerty uiop', '', 'What time is it?', 'Danny Cammack can go to hell', 'I will break your arm', 'Do you like fish?', 'It was me and I am sorry', 'Have you seen the watch?', 'Is there any work going?', 'Tell me about Mickey', 'I was in all night']) };
-      return { choose: V.pick(V.talk).id };
+      const calm = V.talk.filter((x) => !['hit', 'shove'].includes(x.act));
+      return { choose: V.pick(V.mem.wild === undefined ? ((V.mem.wild = V.chance(0.4)), calm) : V.mem.wild ? V.talk : calm).id };
     }
     const all = V.hands.map((h) => Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {}));
     if (all.length && V.chance(0.6)) return V.pick(all);
@@ -371,7 +374,38 @@ const KINDS = {
         },
         street: (v) => burgles(v, { from: v.mem.when || (v.mem.when = v.pick([1135, 1190, 1225, 1300, 1395])), how: 'stone' }) || (v.S.did.took && v.S.frank.at === 'ritas' && !Object.keys(v.S.resolve).length ? go(v, 'mickeys') : null)
       }) ||
-      theDay(V, { rita: false, count: ['nothing', 'no', 'line'], say: (v, who, mode) => (['ada', 'peart'].includes(who) ? say(v, v.pick(['hit', 'shove', 'threaten'])) : who === 'danny' ? say(v, 'leave') : who === 'haigh' ? say(v, 'nothing', 'leave') : null) });
+      theDay(V, { rita: false, ride: ['deny', 'correct', 'laugh'], count: ['nothing', 'no', 'line'], say: (v, who, mode) => (['ada', 'peart'].includes(who) ? say(v, v.pick(['hit', 'shove', 'threaten'])) : who === 'danny' ? say(v, 'leave') : who === 'haigh' ? say(v, 'nothing', 'leave') : null) });
+  },
+  // Not one of the ten: goes to everybody and says everything, so that no written line is left untried.
+  prober(V) {
+    const SAY = ['Thank you', 'Sorry', 'Can I help you with that?', 'Take this, a fiver', 'You want to be careful, or else', 'Mind your own, you old bat', 'It was me', 'It wasnt me', 'It was Darren Milner did it', 'Keep it to yourself', 'I will put it right', 'You are a fine figure', 'What about Danny Cammack?', 'Tell me about Mickey', 'And the watch?', 'What of Rita?', 'How is work?', 'What about the police?', 'Where do you live?', 'What of Mr Peart?', 'And Sheila?', 'What about Ada Vane?', 'And Ron?', 'What of Pauline?', 'And Brenda?', 'What about that lad?', 'What about Darren?', 'What about the rent?', 'What about the window?', 'Who told you that?', 'Look at my hand', 'What about the twenty?', 'What did you see?', 'What about the phone?', '', 'grumble bumble', 'It was a stranger did it', 'What about the book?', 'What do you want?', 'Tell Danny I want a word', 'I was in prison before the boat'];
+    const S = V.S;
+    if (V.talk.length) {
+      const k = WHO(V) + (S.talk.mode || '');
+      V.mem[k] = (V.mem[k] || 0) + 1;
+      if (MODE(V) === 'count' || V.mem[k] > 5 || (WHO(V) === 'pauline' && ['fare', 'last'].includes(MODE(V)) && V.mem[k] > 2)) {
+        V.mem[k] = 0;
+        return MODE(V) === 'count' ? { choose: V.pick(V.talk).id } : say(V, 'yes', 'leave', 'nothing') || { choose: V.pick(V.talk).id };
+      }
+      if (WHO(V) === 'ron' && MODE(V) === 'want' && !S.want.kind) return { say: 'I want my name over every door in this street' };
+      if (V.chance(0.3)) return { choose: V.pick(V.talk.filter((x) => !['hit', 'shove', 'wire'].includes(x.act))).id };
+      const n = V.mem.next || Math.floor(V.S.seed * 7);
+      V.mem.next = n + 1;
+      return { say: SAY[n % SAY.length] };
+    }
+    const t = V.hands.filter((h) => ['talk', 'knock'].includes(h.act));
+    if (t.length && V.chance(0.75)) {
+      const h = V.pick(t);
+      return { hands: h.act, on: h.on };
+    }
+    const rest = V.hands.filter((h) => !['talk', 'knock', 'sleep', 'sleepout', 'drive'].includes(h.act));
+    if (rest.length && V.chance(0.3) && (S.seed % 2 || V.min > 1200)) {
+      const h = V.pick(rest);
+      return Object.assign({ hands: h.act }, h.on ? { on: h.on } : {}, h.how ? { how: h.how } : {});
+    }
+    if (V.wed && V.min > 1420) return S.frank.at === 'mickeys' ? hand(V, 'sleep') || wait(V, 10) : go(V, 'mickeys');
+    if (V.min > 2430 && S.frank.at !== 'mickeys') return go(V, 'mickeys');
+    return V.chance(0.55) && V.places.length ? { go: V.pick(V.places) } : wait(V, V.pick([4, 10, 25]));
   },
   away(V) {
     const den = V.mem.den || (V.mem.den = V.pick(['quay', 'lane', 'quay']));

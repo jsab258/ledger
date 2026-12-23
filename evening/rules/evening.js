@@ -10,7 +10,7 @@ import { breaks, takesWatch, watchGoes, watched, look, strikes, noise } from './
 import { setsOff, atTheBox, turnsHome, rings, called, rodeOff, live, inHisSight } from './walks.js';
 import { openTalk, menu, chosen, answer } from './talk.js';
 import { hurt } from './scenes_street.js';
-import { leaves } from './scenes_firm.js';
+import { hisPost } from './scenes_firm.js';
 import { ritaThinks, dannyHolds } from './scenes_trade.js';
 import { read } from './hear.js';
 import { noteDown, learns, lineOf } from './ledger.js';
@@ -29,7 +29,7 @@ export function begin(D, seed) {
     want: { kind: null, words: null, own: false, message: null },
     people: {}, knows: {}, holds: {}, events: [], told: [], resolve: {}, menace: N.report.menace,
     officer: { calls: [], comesAt: null, at: null, named: false, described: false, done: false, asked: false, warned: false, missed: false, notes: [], rounds: [] },
-    due: [], flows: [], owed: [], ledger: [], said: {}, asked: {}, did: {}, moments: [], faults: [], talk: null, trip: null, count: null, danny: null, brenda: null
+    due: [], flows: [], owed: [], ledger: [], post: [], said: {}, asked: {}, did: {}, moments: [], faults: [], talk: null, trip: null, count: null, danny: null, brenda: null
   };
   for (const who in N.people) S.people[who] = { regard: N.people[who].regard, afraid: false, paid: 0, down: false, put: null, window: null, did: {} };
   for (const who of ['sheila', 'ron', 'pauline', 'darren', 'jason', 'brenda']) S.knows[who] = true;
@@ -44,7 +44,8 @@ export function begin(D, seed) {
   hold(S, 'darren', out, { how: 'told', from: 'rita', fromHold: mine.id, by: 'rita', sure: N.sure.heardSaid, hop: 1 }, N);
   hold(S, 'pauline', out, { how: 'told', from: 'rita', fromHold: mine.id, by: 'rita', sure: N.sure.heardSaid, hop: 1 }, N);
   S.officer.rounds = N.constable.beatAtGlass.map((m, i) => wobble(m, N.constable.beatWobble, seed, 'round' + i, N));
-  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, sheilaBus: C.sheilaBus, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, ritaUp: C.ritaUp, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
+  for (const m of [C.rank - C.jasonTellsDannyAfter, C.rank, C.sheilaIn, C.danny, C.darrenBack]) at(X, m, 'now'); // somebody may be there to speak to him
+  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, ritaUp: C.ritaUp, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
   for (const what in day) at(X, day[what], what);
   S.officer.rounds.forEach((m) => at(X, m, 'round'));
   for (const m of D.people.meetings) if (m.chance === undefined || roll(seed, 'meets' + m.id, N) < m.chance) at(X, m.min, 'meeting', m.id);
@@ -139,7 +140,9 @@ function advance(X, minutes, skip) {
     }
     S.min = Math.max(S.min, next.min);
     S.due = S.due.filter((d) => d !== next);
+    const had = X.out.length;
     if (WHAT[next.what]) WHAT[next.what](X, next.arg);
+    if (X.out.length > had) X.out.splice(had, 0, clockOut(X));
     if (!S.talk && !S.over && S.frank.at !== 'station') {
       if (opener(X)) break;
       if (X.stops && !skip) break;
@@ -147,9 +150,13 @@ function advance(X, minutes, skip) {
     }
   }
   X.stops = false;
-  const r = reading(S.min, X.N);
-  put(X, { do: 'clock', min: S.min, day: r.day, hour: r.hour, minute: r.minute, light: daylight(S.min, X.N), runs: !S.talk });
+  put(X, clockOut(X));
   return Math.max(0, until - S.min);
+}
+
+function clockOut(X) {
+  const S = X.S, r = reading(S.min, X.N);
+  return { do: 'clock', min: S.min, day: r.day, hour: r.hour, minute: r.minute, light: daylight(S.min, X.N), runs: !S.talk };
 }
 
 // ---------- who speaks to him next ----------
@@ -179,6 +186,7 @@ function opener(X) {
   }
   if (a === 'ritas' && m >= C.ritaUp && !S.did.ritaboards) return go('rita', 'boards');
   if (!here) return false;
+  if (a === 'mickeys') hisPost(X, whereIs(X, 'sheila') === 'mickeys' ? 'sheila' : 'pauline');
   if (S.did.dannywaits && !S.did.dannycame && whereIs(X, 'danny') === 'mickeys') return go('danny', 'counter');
   if (a === 'mickeys' && m >= C.sheilaIn && whereIs(X, 'sheila') === 'mickeys' && !S.did.sheilamorning && m < C.count) {
     S.did.sheilamorning = true;
@@ -203,11 +211,7 @@ function darrenHasBusiness(X) {
 
 // ---------- the evening's own events ----------
 const WHAT = {
-  sheilaBus(X) {
-    if (X.S.did.sheilaGone) return;
-    if (X.S.frank.at === 'mickeys') sayFirst(X, 'sheila', ['evening.bus']);
-    leaves(X);
-  },
+  now() {},
   adaKnocks(X) {
     const S = X.S;
     S.knows.ada = true;
@@ -293,7 +297,7 @@ const WHAT = {
   },
   ritaTellsRon(X) {
     const S = X.S, W = S.things.watch;
-    if (S.things.window === 'whole' || ['window', 'rita', 'ron'].includes(W)) return;
+    if (S.things.window === 'whole' || ['window', 'rita'].includes(W)) return;
     const h = best(S, 'rita', 'window', (x) => x.how !== 'guess');
     if (!h) return;
     tellOwn(X, 'rita', 'ron', h, 'the rank');
@@ -479,6 +483,11 @@ const WHAT = {
       const al = happened(S, 'darrenin', { by: 'darren', on: null });
       why.push(hold(S, 'danny', al, { how: 'party', by: 'darren' }, N).id);
       Dn.push(-N.suspect.elsewhere);
+    } else if (out && roll(S.seed, 'dannyasks', N) < N.suspect.dannyAsksDarrenOneIn) {
+      // he had Darren in front of the heater and asked him
+      const no = happened(S, 'denied', { by: 'darren', on: 'danny' });
+      why.push(hold(S, 'danny', no, { how: 'party', by: 'darren' }, N).id);
+      Dn.push(-N.suspect.askedAndDenied);
     }
     const s = suspects({ frank: F, darren: Dn }, N);
     const g = hold(S, 'danny', Object.assign({}, ev, { id: ev.id + '?' }), { how: 'guess', by: s.who === 'either' ? null : s.who, sure: N.sure.guess, because: why, slots: { took: ev.took || 'nothing' } }, N);
@@ -491,7 +500,7 @@ const WHAT = {
     S.did.dannymissed = true;
     S.did.twentylies = true;
     S.did.dannygone = true;
-    noteDown(S, 'day', 'twenty', { line: 'twenty.missed' });
+    S.post.push({ say: 'twenty', page: 'day', key: 'twenty', line: 'twenty.missed' });
     moment(X, 'Danny came and Frank was not there');
     for (const key of ['ladhit', 'watch', 'ladsaw', 'reasoned', 'told', 'crash', 'want', 'stoodup']) {
       const h = dannyHolds(X, key);
@@ -512,7 +521,7 @@ const WHAT = {
     S.did.constablewaits = false;
     S.did.cardleft = true;
     if (S.did.signednamed) S.did.friday = true;
-    noteDown(S, 'open', 'friday', { line: S.did.signednamed ? 'card.signed' : 'card.unsigned' });
+    S.post.push({ say: 'card', page: 'open', key: 'friday', line: S.did.signednamed ? 'card.signed' : 'card.unsigned' });
     moment(X, 'the constable left a card');
   },
   brenda(X) {

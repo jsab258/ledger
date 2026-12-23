@@ -1,5 +1,5 @@
 // Mickey's own: Sheila and the count, Ron at the door, Pauline on the radio.
-import { put, say, sayFirst, warm, moment, person, wed, whereIs, atWindow, knowsOf, has, later, cancel } from './stage.js';
+import { put, say, sayFirst, warm, moment, person, wed, whereIs, atWindow, knowsOf, has } from './stage.js';
 import { watchGoes, ownsUp, blames, denies, kindTo } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { happened, hold, best } from './minds.js';
@@ -58,8 +58,16 @@ export function leaves(X) {
   const S = X.S;
   if (S.did.sheilaGone) return;
   S.did.sheilaGone = true;
-  cancel(X, 'sheilaBus');
   put(X, { do: 'person', who: 'sheila', what: 'goes for her bus' });
+}
+
+// What was left for him while he was out: said when he comes in, and only then in his Ledger.
+export function hisPost(X, who) {
+  const S = X.S;
+  for (const p of S.post.splice(0)) {
+    sayFirst(X, who, ['post.' + p.say], { aloud: 'street' });
+    noteDown(S, p.page, p.key, { line: p.line });
+  }
 }
 
 // ---------- the count ----------
@@ -71,6 +79,7 @@ function countOpens(X) {
   put(X, { do: 'purse', pence: S.frank.pence, on: 'counter' });
   if (S.frank.cut) hold(S, 'sheila', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
   sayFirst(X, c.teller, ['count.open']);
+  hisPost(X, c.teller);
   if (S.things.watch === 'frank' && c.teller === 'sheila') {
     hold(S, 'sheila', happened(S, 'found', { on: null, by: null, what: 'watch' }), { how: 'saw', by: 'frank' }, X.N);
     S.did.watchoncounter = true;
@@ -90,6 +99,7 @@ function nextCount(X) {
   }
   if (!c.twenty && S.did.twentylies && counted(S.frank.pence, X.N).short) {
     c.twenty = true;
+    S.did.askedtwenty = true;
     c.step = 'twenty';
     return void sayFirst(X, who, ['count.twenty']);
   }
@@ -156,7 +166,11 @@ function countAnswer(X, A) {
   }
   if (c.step === 'twenty') {
     if (A.act === 'yes' || A.act === 'take') takesTwenty(X);
-    else if (A.act === 'no' || A.act === 'refuse') S.did.twentyrefused = true;
+    else if (A.act === 'no' || A.act === 'refuse') {
+      S.did.twentyrefused = true;
+      S.did.twentylies = false;
+      noteDown(S, 'day', 'twentyno', { line: 'twenty.no' });
+    }
     else return void generic(X, who, A);
     sayFirst(X, who, [A.act === 'yes' || A.act === 'take' ? 'count.twenty.yes' : 'count.twenty.no']);
     return void nextCount(X);
@@ -249,7 +263,7 @@ export const RON = {
       if (S.officer.at) seen.push('haigh');
       let any = false;
       for (const w of ['ada', 'peart', 'jason', 'haigh']) if (say(X, 'ron', seen.includes(w) ? 'about.' + w : 'about.no.' + w)) any = true;
-      if (!any) sayFirst(X, 'ron', ['about.nobody', 'again']);
+      if (!any) sayFirst(X, 'ron', ['again']);
       moment(X, 'asked Ron who was about');
       return;
     }
@@ -273,8 +287,7 @@ export const RON = {
 function learnsTicket(X) {
   const S = X.S, ev = S.events.find((e) => e.kind === 'ticket');
   S.did.ronstold = true;
-  noteDown(S, 'day', 'ticket', { line: 'ticket' });
-  learns(S, 'ron', 'said', 'ron.ticket', {});
+  noteDown(S, 'day', 'ticket', { line: S.did.ritatoldron ? 'ticket.gone' : 'ticket' });
   return ev;
 }
 // What Frank wants, in his own words. Whoever is on the pavement has it too.

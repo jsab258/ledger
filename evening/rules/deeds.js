@@ -5,6 +5,7 @@ import { caught, hears, lightAt, RUNGS } from './senses.js';
 import { minutesIn } from './clock.js';
 import { yields, wouldReport } from './witness.js';
 import { flow } from './money.js';
+import { roll } from './base.js';
 import { noteDown } from './ledger.js';
 import { meansTo } from './walks.js';
 
@@ -40,7 +41,7 @@ export function look(X, place, o) {
     if (inside && !atWindow(X, who)) continue;
     if (!awake(X, who) && !(S.people[who].window > S.min)) continue;
     const eyes = X.eyes && X.eyes.find((e) => e.who === who);
-    const light = eyes && eyes.light !== undefined ? eyes.light : lightAt(place, S.min, X.D.street, N);
+    const light = eyes && eyes.light !== undefined ? eyes.light : lightAt(place, S.min, X.D.street, N, place === 'ritas' && S.things.lamp === 'out');
     let rung = caught({ metres: metres(X, who, place), light, knows: !!S.knows[who], turned: !!(o && o.turned) }, N);
     if (rung === RUNGS.indexOf('a face') && S.knows[who]) rung = RUNGS.indexOf('known');
     if (rung) list.push({ who, rung });
@@ -82,6 +83,11 @@ export function breaks(X, how) {
   noteDown(S, 'day', 'window', { line: 'window.' + how });
   noise(X, how === 'stone' ? 'glassStone' : 'glassCoat', 'ritas', ev);
   watched(X, 'broke');
+  if (how === 'stone' && roll(S.seed, 'lamp', X.N) < X.N.hands.stoneTakesLightOneIn) {
+    S.things.lamp = 'out';
+    put(X, { do: 'thing', thing: 'ritaLamp', is: 'out' });
+    moment(X, 'the brick took the light out');
+  }
   later(X, minutesIn(X.N.sound.looksOutSeconds, X.N), 'nobodySaw', null);
   moment(X, 'broke Rita\'s window with ' + how);
   return ev;

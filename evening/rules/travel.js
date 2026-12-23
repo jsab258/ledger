@@ -26,7 +26,7 @@ export function thinned(h, order, fills, seedRoll, N) {
 export function tell(S, D, a, b, h, where) {
   const N = D.numbers, K = D.facts.kinds[h.kind];
   if (!K || !K.travels) return null;
-  if (heldBy(S, b).some((x) => x.ev === h.ev && x.how !== 'guess')) return null; // he has it already
+  if (heldBy(S, b).some((x) => x.ev === h.ev && x.how !== 'guess' && (x.by || !h.by))) return null; // he has it already; that it happened is not yet who did it
   const ev = eventOf(S, h.ev);
   if (ev.on === b || ev.by === b) return null; // nobody tells a man what was done to him
   if (h.told.includes(b)) return null;
