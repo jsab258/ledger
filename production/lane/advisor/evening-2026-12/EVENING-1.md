@@ -1,4 +1,6 @@
-# The one evening, on one page (23 December 2026, for Jafar's changes)
+# The one evening, on one page (23 December 2026)
+
+**Agreed by Jafar 23 December, 09:49:** "A": Danny's car stays out and is the first thing added afterwards. No other changes.
 
 Wednesday five o'clock to Thursday a quarter past five. His frame: crime and consequence first, talk second; driving is part of the realism, not the game. Chosen from the blueprint after its chapters were read whole (READ-01 to READ-07-08-12), then checked by a fresh reviewer; his mends are in. Codes in brackets are blueprint parts or story cards.
 

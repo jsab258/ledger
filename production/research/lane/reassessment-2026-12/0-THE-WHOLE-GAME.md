@@ -434,3 +434,17 @@ Second draw: 11 held, 4 mended.
 - Hours in Part 4 are estimates. Cost for many areas is not in any record, and the lines say so or are silent.
 - The two other papers of tonight, on the driving build, were not read. Where they differ from this one on that build, they looked closer.
 - The runs that started after 22:00 are not judged here.
+
+# Added 23 December, 09:49: what the night of 22 to 23 December changed (facts only)
+
+| Area | Before | Now | Shown by |
+|---|---|---|---|
+| Driving, handling (his four faults) | half trigger and full stick died to 11 mph; turned 28 to 33 degrees a second | 23 mph; 38 to 46 at 5 to 15 mph; mended wheel direction | the advisor ran old against new car.js; he has not driven it |
+| Clothes | "not convincing" | better than the old in every blind round; fourth of five behind the three best games in all fifteen; 2.2 ms for two people; tried in the driving game | clothes REPORT.md, FILES.md |
+| Movement on foot | "running animation glitchy" | **no settled result.** Blind judges 11 (06:55) and 12 (08:05) preferred the new man in nearly every moment. Judge 13 (09:40), on the final state after further repairs, preferred the OLD man in five of six; new better only in the turn. GTA VI best in all six, always. The session's own table says nearly every row met | movement plays/judge/11 to 13, TARGETS.md |
+| Movement, touching things | hands glide | pad player h7: splits on the way to the boot, forearms through the body when standing, face in the box | movement plays/h7/REPORT.md |
+| Night | half made | a dusk of the whole block, no measured cost, no new light baked | harrow NOTES.md, seen by the advisor and by Jafar ("pics look nice") |
+| Calm picture, contact shade, shaken after a crash | none | tried in a copy: edges crawl about a tenth as much, everything together 0.46 ms cheaper in the street than today | harrow NOTES.md; not yet in the game |
+
+What it says about method: a table of measured rows can be met while a fresh eye prefers the old. That happened in the driving run (57 of 57) and again here.
+

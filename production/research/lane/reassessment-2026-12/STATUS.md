@@ -6,7 +6,7 @@ Agreed with him on 22 December (REASSESSMENT-PREP-2026-12-22.md; his collected c
 |---|---|---|---|
 | 1 | The goal, and what "PS5 level" means to him in a picture; how he weighs looks against depth | goal written down; the picture question never asked | the sheet of ten numbered frames, sent 08:12; his numbers |
 | 2 | The split: saved for Unreal against running in the browser | done, 0-THE-WHOLE-GAME.md part 1 | - |
-| 3 | The whole game, area by area | facts done, part 2; last night's results to be entered; blind comparison with finished games done (T12-BLIND-PICTURES.md, 08:09) | movement run's end |
+| 3 | The whole game, area by area | done: part 2, last night's results added at its end (23 Dec), blind comparison with finished games (T12-BLIND-PICTURES.md, 08:09) | - |
 | 4a | Driving game: players against him | done, 1-PLAYERS-AGAINST-HIM.md | - |
 | 4b | Every part, how good, how made | done, 2-PARTS; cost per part in ms missing | PC test 1 |
 | 4c | How it was made | done; which ingredient did it cannot be told apart | - |
@@ -23,3 +23,5 @@ Agreed with him on 22 December (REASSESSMENT-PREP-2026-12-22.md; his collected c
 **09:20, after his words of 09:18.** Direction he tends to agree with: full depth on the driving game, one evening first, then Unreal; it needs a good basis. The Unreal test is dropped: his argument is right, Unreal and the models will be better by the time we get there. The basis still missing: the three PC tests (with spoken answers added to the second), HARROW. "Built once" is our own principle (ONE-SHOT-PORTING.md, RULINGS 18-19 Nov); 6-SECOND-OPINION.md overstated the double work. First pick for the evening: production/lane/advisor/evening-2026-12/PICK-1.md.
 
 **09:42.** HARROW's session made a dusk of the driving block on the side, no cost measured, no new bake (its NOTES, `?dusk=1`; seen: harrow\try\shots\quay_duskair.jpg): the night the evening needs is no longer an open question of cost, only of darkness and of the rules' lamps. The evening is written on one page (production/lane/advisor/evening-2026-12/EVENING-1.md) and with a fresh reviewer.
+
+**09:49.** The evening is agreed (his "A" of 09:49: EVENING-1.md without Danny's car). It is the content of the first weeks of way 2; whether way 2 is taken is still decided on the page, after the tests.
