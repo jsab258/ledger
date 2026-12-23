@@ -11,6 +11,7 @@ export const MOMENTS = {
   'morning after, Ada saw': TO_RANK.concat(BREAK, [{ go: 'mickeys' }, { hands: 'hide', on: 'watch' }, { until: 1330 }, { choose: 'frank.haigh.knock.refuse.1' }, { choose: 'frank.haigh.knock.nothing.1' }, { hands: 'sleep' }, { until: 1990 }, { choose: 'frank.any.any.leave.1' }, { until: 2000 }]),
   'quiet morning': TO_RANK.concat([{ go: 'mickeys' }, { until: 1300 }, { hands: 'sleep' }, { until: 1985 }])
 };
+export const NAMES = Object.keys(MOMENTS);
 const kept = {};
 export function state(D, name) {
   if (kept[name]) return kept[name];

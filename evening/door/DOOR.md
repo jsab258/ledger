@@ -81,11 +81,13 @@ and has thirty seconds to walk him there. If Frank gets in his way the picture s
 
 `play/standin.js` is the whole of the picture we have now, about sixty lines. A real one replaces that file and the page, and nothing else.
 
+A model that answers in the eleven voices is a thing apart and can wait: `LIVE-TALK.md`.
+
 ## In Unreal
 
 The rule files ask for nothing but the JavaScript language: no page, no clock, no files, no chance. `node check/pure.mjs` runs whole evenings with everything else taken away. So there are two ways to use them, and the data stays the same in both.
 
-- As they are, in a small JavaScript engine inside the game (V8 and QuickJS are the usual ones). `check/bundle.mjs` puts the 21 files into one. The game calls `begin`, `step`, `save` and `load` with text.
+- As they are, in a small JavaScript engine inside the game (V8 and QuickJS are the usual ones). `check/bundle.mjs` puts the 22 files into one. The game calls `begin`, `step`, `save` and `load` with text.
 - Written again in C++ or C#. The cases in `cases/` are the test: the small rules one by one, then twenty whole evenings, input by input. `check/other.py` is the small rules done once already in another language, in about 170 lines, as a pattern to follow.
 
 A step takes about a tenth of a millisecond here, and the state is about twenty thousand characters.

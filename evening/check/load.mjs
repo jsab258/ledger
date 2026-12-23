@@ -6,7 +6,7 @@ export const HOME = join(dirname(fileURLToPath(import.meta.url)), '..');
 const json = (p) => JSON.parse(readFileSync(join(HOME, p), 'utf8'));
 export const PEOPLE = ['sheila', 'ada', 'peart', 'pauline', 'rita', 'darren', 'ron', 'jason', 'haigh', 'danny', 'brenda'];
 export function loadData() {
-  const words = { lines: {}, sheets: {}, frank: json('data/words/frank.json').lines, phrases: json('data/words/phrases.json'), reading: json('data/words/reading.json'), ledger: json('data/words/ledger.json'), claims: json('data/words/claims.json'), hands: json('data/words/hands.json') };
+  const words = { lines: {}, sheets: {}, frank: json('data/words/frank.json').lines, phrases: json('data/words/phrases.json'), reading: json('data/words/reading.json'), ledger: json('data/words/ledger.json'), claims: json('data/words/claims.json'), hands: json('data/words/hands.json'), live: json('data/words/live.json') };
   for (const who of PEOPLE) {
     const f = json('data/words/' + who + '.json');
     words.lines[who] = f.lines;

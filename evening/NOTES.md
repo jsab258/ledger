@@ -4,8 +4,8 @@ Started 10:02 Swiss time on 23 December 2026, to run to about 20:05. Branch even
 
 ## Where things are
 
-- `rules/` the rules, 21 files. `data/numbers.json` every number. `data/words/` every line. `data/street.json` the stand-in street.
-- `door/` the one list between rules and picture, and one page on how to use it.
+- `rules/` the rules, 22 files. `data/numbers.json` every number. `data/words/` every line. `data/street.json` the stand-in street.
+- `door/` the one list between rules and picture, one page on how to use it, and one on live talk.
 - `play.html` the page to play it on. Built by `node check/build.mjs` from `play/` and everything above. Build it again after any change to rules or words.
 - `check/` the programs that try to break it. `node check/all.mjs` runs them all, `node check/all.mjs quick` in about four minutes.
 - `samples/` three evenings as text, to read: one who tries to be decent, one who lies, one who hits.
