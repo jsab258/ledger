@@ -166,6 +166,7 @@
   {"id":"haigh.afternoon.hit.3","b":"afternoon.hit","if":"!fetched !sheilain","c":"k:blow","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' With her sat there on the wireless, telling every car you've got. You'd have had till ten o'clock tomorrow, Mr Nowak. Hands."},
   {"id":"haigh.thanks.2","b":"thanks","if":"thu","r":1,"t":"Right you are, sir."},
   {"id":"haigh.help.1","b":"help","r":1,"t":"You can stand where I can see you, sir. That's a help."},
-  {"id":"haigh.ask.cold.1","b":"ask.cold","r":1,"t":"It's October, sir."}
+  {"id":"haigh.ask.cold.1","b":"ask.cold","r":1,"t":"It's October, sir."},
+  {"id":"haigh.afternoon.adds.1","b":"afternoon.adds","if":"adabrought signed:ada","c":"k:window","p":9,"t":"She brought Mickey Suddaby's watch up with her, in a tea towel. It's been on the sergeant's desk since nine, losing."}
  ]
 }

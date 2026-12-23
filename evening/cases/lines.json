@@ -1609,6 +1609,7 @@
   "rita.ask.see.3": ["prober", 2],
   "danny.counter.thing.reasoned.2": ["liar", 22],
   "rita.boards.open.2": ["hard", 2, "rita.boards.open.2"],
-  "rita.step.open.5": ["hard", 1, "rita.step.open.5"]
+  "rita.step.open.5": ["hard", 1, "rita.step.open.5"],
+  "haigh.afternoon.adds.1": ["hard", 1, "haigh.afternoon.adds.1"]
  }
 }

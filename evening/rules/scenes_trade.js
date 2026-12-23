@@ -82,7 +82,14 @@ export const RITA = {
         ownsUp(X, 'rita');
         strikeRita(X);
         warm(X, 'rita', X.N.word.smallKindness);
-        return void sayFirst(X, 'rita', [m + '.truth', 'boards.truth']);
+        sayFirst(X, 'rita', [m + '.truth', 'boards.truth']);
+        if (S.things.watch === 'ada') {
+          // Ada has been across with it, now that she has seen him do it
+          watchGoes(X, 'rita');
+          S.did.watchback = true;
+          noteDown(S, 'day', 'watchback', { line: 'watch.adaback' });
+        }
+        return;
       }
       if (A.act === 'give') {
         watchGoes(X, 'rita');
@@ -370,7 +377,7 @@ export const BRENDA = {
     for (const h of list) {
       S.brenda = { kind: h.kind, hold: h.id }; // first what it is about: the line takes its source from that
       if (say(X, 'brenda', 'ride.story.' + h.kind)) {
-        noteDown(S, 'day', 'brenda', { line: 'brenda.' + (['window', 'owned', 'blow', 'taken', 'crash'].includes(h.kind) ? 'crime' : 'talk') });
+        noteDown(S, 'day', 'brenda', { line: 'brenda.' + (['window', 'owned', 'blow', 'taken', 'crash'].includes(h.kind) ? (S.did.onfoot ? 'crimefoot' : 'crime') : 'talk') });
         if (['window', 'owned', 'blow'].includes(h.kind)) learns(S, 'brenda', 'said', h.from ? 'brenda.tells' : 'brenda.has', { from: h.from });
         moment(X, 'Brenda told him: ' + h.kind);
         told = true;

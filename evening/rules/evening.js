@@ -506,6 +506,11 @@ const WHAT = {
       S.did.signed = true;
       S.did['signed:' + who] = true;
       if (named) S.did.signednamed = true;
+      if (who === 'ada' && S.things.watch === 'ada') {
+        // she takes what she was given up there with her; he hears of it from the constable
+        S.things.watch = 'police';
+        S.did.adabrought = true;
+      }
       moment(X, who + ' signed' + (named ? ' with his name' : ''));
     }
   },
