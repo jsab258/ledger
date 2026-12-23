@@ -44,7 +44,7 @@ export function begin(D, seed) {
   hold(S, 'pauline', out, { how: 'told', from: 'rita', fromHold: mine.id, by: 'rita', sure: N.sure.heardSaid, hop: 1 }, N);
   S.officer.rounds = N.constable.beatAtGlass.map((m, i) => wobble(m, N.constable.beatWobble, seed, 'round' + i, N));
   for (const m of [C.rank - C.jasonTellsDannyAfter, C.rank, C.sheilaIn, C.danny, C.darrenBack]) at(X, m, 'now'); // somebody may be there to speak to him
-  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, ritaUp: C.ritaUp, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
+  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
   for (const what in day) at(X, day[what], what);
   S.officer.rounds.forEach((m) => at(X, m, 'round'));
   for (const [list, name] of [[N.windows.adaAway, 'adaAway'], [N.windows.peartStands, 'peartStands']]) list.forEach((g, i) => {
@@ -319,6 +319,11 @@ const WHAT = {
     if (w) tellOwn(X, 'rita', 'danny', w, 'the telephone');
     moment(X, 'Rita rang Danny');
   },
+  // Ada is not out of doors that morning: her paper is brought in to her, and Peart has it all from her own chair.
+  adasPaper(X) {
+    if (!person(X, 'ada').did.hurtreport) return;
+    for (const h of heldBy(X.S, 'ada').slice()) if (['blow', 'window', 'wire'].includes(h.kind)) tellOwn(X, 'ada', 'peart', h, 'her front room');
+  },
   boardsUp(X) {
     const S = X.S;
     if (S.things.window !== 'broken') return;
@@ -359,7 +364,7 @@ const WHAT = {
   },
   nobodySaw(X) {
     const S = X.S;
-    if (S.ledger.some((l) => l.key.startsWith('knows:'))) return;
+    if (S.ledger.some((l) => l.key.startsWith('knows:') && l.key !== 'knows:ron')) return; // Ron saw, and Ron is not somebody who saw
     noteDown(S, 'day', 'nobody', { line: 'nobody' });
   },
   setsOff(X, who) {

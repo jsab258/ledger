@@ -68,7 +68,11 @@ export function press(X, who, A) {
   const told = r.stage === 'told';
   const how = res.caught ? 'caught' : res.name === 'loses' ? 'loses' : told && res.tonight !== 'goes' && act !== 'threaten' ? 'toldalready' : res.signs === 'if' ? 'if' : res.tonight;
   settles(X, who, res);
-  if (res.name === 'loses') r.name = 'lied';
+  if (res.name === 'loses') {
+    r.name = 'lied';
+    const h = S.holds[who].find((x) => x.ev === r.ev && x.how !== 'told');
+    if (h) h.shaken = true;
+  }
   S.did[(morning ? 'morning:' : 'night:') + who + ':' + how] = true;
   P.did[A.act] = true;
   const b = A.act;
@@ -408,6 +412,7 @@ export function taken(X, does) {
 }
 function afternoon(X, A) {
   const S = X.S;
+  if (A.act === 'leave' && S.did.signednamed) A = Object.assign({}, A, { act: 'nothing' }); // ten o'clock is ten o'clock, however he takes himself off
   // with his name on paper every answer ends in Friday; without it, only owning up does
   if (S.did.signednamed ? ['truth', 'right', 'deny', 'nothing', 'blame', 'pay', 'refuse'].includes(A.act) : ['truth', 'right'].includes(A.act) && (S.did.broke || S.did.blow)) {
     if (A.act === 'truth' || A.act === 'right') ownsUp(X, 'haigh');

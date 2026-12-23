@@ -25,7 +25,10 @@ export const SHEILA = {
         S.did.sheilafoundwatch = true;
       }
       sayFirst(X, 'sheila', ['morning.open']);
-      for (const h of ['window', 'owned', 'crash', 'blow', 'taken']) if (best(S, 'sheila', h) && best(S, 'sheila', h).how === 'told') learns(S, 'sheila', 'said', 'sheila.heard', {});
+      for (const kind of ['window', 'owned', 'crash', 'blow', 'taken']) {
+        const h = best(S, 'sheila', kind, (x) => x.how === 'told');
+        if (h) learns(S, 'sheila', 'said', 'sheila.heard', { what: X.D.words.ledger.what[kind], from: h.from });
+      }
       return;
     }
     if (mode === 'count') return void countOpens(X);

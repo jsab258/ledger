@@ -10,6 +10,10 @@ export function placesFrom(S, D) {
 export const bedtime = (S, D) => !S.talk && !S.trip && !S.over && S.frank.at !== 'station' && S.min >= D.numbers.day.ronHome && S.min < D.numbers.clock.dayAgain;
 // One thing the player does, as the inputs the rules take (door/DOOR.md).
 export function inputsFor(action, S, D) {
+  const list = inputsOf(action, S, D);
+  return action.eyes ? list.map((i) => Object.assign({}, i, { eyes: action.eyes })) : list; // a picture's own measuring rides along
+}
+function inputsOf(action, S, D) {
   const N = D.numbers, St = D.street.places;
   if (action.go) {
     const from = St[S.frank.at] || St.way, away = from.away, secs = away ? N.drive.fareBackSeconds : far(from, St[action.go]) / (action.run ? N.walk.runMetresPerSecond : N.walk.metresPerSecond);

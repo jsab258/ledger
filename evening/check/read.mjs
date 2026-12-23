@@ -35,5 +35,5 @@ if (kind !== 'play') for (const l of evening(kind, seed, D).log.slice(1)) {
   else { console.log('!! no such thing here: ' + a); break; }
 }
 if (!S.over) console.log('\n[' + clockText(S.min, D) + ', ' + S.frank.at + ', £' + S.frank.pence / 100 + ']\n' + (S.talk ? last.talk.map((c) => '  - ' + c.says + (c.hands ? ' *' : '')).join('\n') : last.hands.map((h) => '  * ' + handLabel(h)).join('\n') + '\n  go: ' + placesFrom(S, D).join(', ')));
-if (process.env.LEDGER || S.over) { console.log('\nTHE LEDGER'); for (const l of ledgerText(S, D)) console.log('  ' + l.time + '  ' + (l.ink ? '' : '(pencil) ') + (l.struck ? '~~' + l.text + '~~' : l.text)); }
+if (process.env.LEDGER || S.over) { console.log('\nTHE LEDGER'); for (const l of ledgerText(S, D)) console.log((l.under ? '      ' : '  ') + l.time + '  ' + (l.ink ? '' : '(pencil) ') + (l.struck ? '~~' + l.text + '~~' : l.text)); }
 if (process.env.CHAINS) console.log('\n' + chainsText(S, D, chain).join('\n'));

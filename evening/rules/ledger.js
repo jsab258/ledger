@@ -25,7 +25,9 @@ export function learns(S, who, how, line, fill) {
     if (was) return was;
     return noteDown(S, 'day', key, { line, fill: f, ink: false });
   }
-  if (lineOf(S, 'nobody') && !lineOf(S, 'nobody').struck) strikeOut(S, 'nobody', who);
+  // 'Nobody saw' is struck out only when somebody did. A thing worked out, or told on a guess, goes under it and leaves it standing.
+  const eyes = Object.keys(S.holds).some((w) => w !== 'ron' && S.holds[w].some((h) => h.kind === 'window' && h.how === 'saw'));
+  if (eyes && lineOf(S, 'nobody') && !lineOf(S, 'nobody').struck) strikeOut(S, 'nobody', who);
   if (was && !was.ink) was.struck = { min: S.min, why: 'sure' };
   const l = noteDown(S, 'day', was ? key + '/sure' : key, { line, fill: f, under: lineOf(S, 'nobody') ? 'nobody' : null });
   return l;

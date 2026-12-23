@@ -47,7 +47,7 @@ export const holdsAny = (S, who, kind, test) => !!best(S, who, kind, test);
 // How a name survives in what he holds: the man, the firm he belongs to, or only a man.
 export function named(h, N) {
   if (!h) return 'nobody';
-  if (!h.by) return h.rung > 1 ? 'a man' : 'nobody';
+  if (!h.by || h.shaken) return h.rung > 1 ? 'a man' : 'nobody'; // shaken: talked out of what his own eyes told him
   if (h.sure >= N.sure.nameHoldsFrom) return h.by;
   if (h.by === 'frank' && h.sure >= N.sure.firmHoldsFrom) return 'the firm';
   return 'a man';

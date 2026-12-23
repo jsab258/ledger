@@ -252,7 +252,7 @@ export function dannyHolds(X, key) {
     case 'ladhit': return best(S, d, 'blow', (h) => (S.events.find((e) => e.id === h.ev) || {}).on === 'jason');
     case 'watch': return S.things.watch === 'danny' ? best(S, d, 'sold') : null;
     case 'message': return best(S, d, 'message');
-    case 'ladsaw': return win && win.from === 'jason' && named(win, X.N) === 'frank' ? win : null;
+    case 'ladsaw': return win && win.from === 'jason' && win.hop === 1 && named(win, X.N) === 'frank' ? win : null; // the lad's own eyes, not what he had off somebody
     case 'square': return S.did.square ? best(S, d, 'owned') : null;
     case 'ladpaid': return best(S, d, 'fiver');
     case 'reasoned': return best(S, d, 'window', (h) => h.how === 'guess' && h.by === 'frank');
@@ -278,7 +278,7 @@ export const DANNY = {
       S.danny = { thing: key, hold: h ? h.id : null };
       if (key === 'watch') S.did.watchseen = true;
       say(X, 'danny', 'counter.thing.' + key);
-      if (h && ['window', 'owned', 'sold', 'blow'].includes(h.kind)) learns(S, 'danny', 'said', 'danny.' + key, {});
+      if (h && ['window', 'owned', 'sold', 'blow'].includes(h.kind)) learns(S, 'danny', 'said', 'danny.' + key, { from: h.from });
       else noteDown(S, 'day', 'danny', { line: 'danny.' + key });
       if (h) {
         // said out loud: Sheila, Pauline and Ron have it now, from him
@@ -363,7 +363,7 @@ export const BRENDA = {
       if (say(X, 'brenda', 'ride.story.' + h.kind)) {
         S.brenda = { kind: h.kind, hold: h.id };
         noteDown(S, 'day', 'brenda', { line: 'brenda.' + (['window', 'owned', 'blow', 'taken', 'crash'].includes(h.kind) ? 'crime' : 'talk') });
-        if (['window', 'owned', 'blow'].includes(h.kind)) learns(S, 'brenda', 'said', 'brenda.tells', {});
+        if (['window', 'owned', 'blow'].includes(h.kind)) learns(S, 'brenda', 'said', h.from ? 'brenda.tells' : 'brenda.has', { from: h.from });
         moment(X, 'Brenda told him: ' + h.kind);
         told = true;
         break;

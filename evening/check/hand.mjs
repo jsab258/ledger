@@ -42,7 +42,7 @@ function move(text) {
   }
   show(before);
 }
-const over = () => { console.log('\nTHE LEDGER'); for (const l of ledgerText(S, D)) console.log('  ' + l.time + '  ' + (l.ink ? '' : '(pencil) ') + (l.struck ? '(struck through) ' : '') + l.text); };
+const over = () => { console.log('\nTHE LEDGER'); for (const l of ledgerText(S, D)) console.log((l.under ? '      ' : '  ') + l.time + '  ' + (l.ink ? '' : '(pencil) ') + (l.struck ? '(struck through) ' : '') + l.text); };
 for (const m of moves) if (!S.over) { console.log('\n> ' + m); move(m); }
 if (S.over) over();
 else if (moves.length || !process.stdin.isTTY) menu();

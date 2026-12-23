@@ -114,7 +114,9 @@ export function narrate(before, S, out, D, G, mem) {
 export function ledgerText(S, D) {
   const L = D.words.ledger.lines, name = (v) => (D.people[v] ? D.people[v].called : v === 'stranger' ? 'a man off the boats' : v);
   const pounds = (p) => (p % D.numbers.money.pound ? '£' + (p / D.numbers.money.pound).toFixed(2) : '£' + p / D.numbers.money.pound);
-  return S.ledger.map((l) => ({ page: l.page, key: l.key, time: clockText(l.min, D), ink: l.ink, struck: !!l.struck, under: l.under, text: (L[l.line] || l.line).replace(/\{([a-z]+)\}/g, (_, k) => (k === 'short' ? pounds(l.fill[k]) : k === 'hit' ? D.words.phrases.hit[l.fill[k]] || l.fill[k] : l.fill[k] === undefined || l.fill[k] === null ? '' : name(l.fill[k]))).replace(/^[a-z]/, (c) => c.toUpperCase()) }));
+  // what was learnt afterwards stands straight under the line it belongs to
+  const top = S.ledger.filter((l) => !l.under || !S.ledger.some((p) => p.key === l.under)), order = top.flatMap((l) => [l].concat(S.ledger.filter((c) => c.under === l.key)));
+  return order.map((l) => ({ page: l.page, key: l.key, time: clockText(l.min, D), ink: l.ink, struck: !!l.struck, under: l.under, text: (L[l.line] || l.line).replace(/\{([a-z]+)\}/g, (_, k) => (k === 'short' ? pounds(l.fill[k]) : k === 'hit' ? D.words.phrases.hit[l.fill[k]] || l.fill[k] : l.fill[k] === undefined || l.fill[k] === null ? '' : name(l.fill[k]))).replace(/^[a-z]/, (c) => c.toUpperCase()) }));
 }
 // After the end, for whoever wants to check it: how each thing went round, from the eyes it began with.
 export function chainsText(S, D, chain) {

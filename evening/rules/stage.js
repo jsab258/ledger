@@ -192,7 +192,7 @@ export function tokens(X, who) {
       if (h.from) on('from:' + h.from + ':' + h.kind, true);
       const ev = S.events.find((e) => e.id === h.ev);
       if (ev.on) on('k:' + h.kind + '>' + ev.on, true);
-      if (h.kind === 'blow' && h.by === 'frank') on('k:hisblow', true);
+      if (h.kind === 'blow' && h.by === 'frank' && !h.shaken) on('k:hisblow', true);
       if (h.slots.of) on('k:' + h.kind + '=' + h.slots.of, true);
       if (h.slots.hit) on('k:crash=' + h.slots.hit, h.kind === 'crash');
       if (h.kind === 'window' || h.kind === 'owned') {
