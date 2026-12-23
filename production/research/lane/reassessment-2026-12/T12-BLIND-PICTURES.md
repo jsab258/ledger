@@ -15,7 +15,6 @@ Scale: 100 the best on today's consoles, 50 finished but clearly cheaper or olde
 | GTA VI | 93/93 | 93/94 | 86/87 | 83/88 |
 | Red Dead Redemption 2 | 90/91 | none | 90/91 | 94/94 |
 | Kingdom Come 2 | 81/82 | none | 86/88 | 87/89 |
-| Mafia: Definitive Edition | none | 85/88 | none | 82/82 (room) |
 | GTA V, renewed | none | 72/74 | none | none |
 | **Ours, browser** | **60/62** | **54/60** | **57/62** | **54/57** |
 | Small-budget PS5 games | -/58 | -/56 | -/55 | -/47 |
@@ -46,6 +45,6 @@ Also: cloth like a shell (browser); flat or burnt-out light, mirror-like road (U
 - No judge was erratic: all six put the same games above ours. The order within the top three means little.
 - Shaky single marks: browser close up (41 to 66), Unreal face (39 to 70), browser street (50 to 69).
 - The judges are AI models from one maker. No person has judged.
-- Uneven material. GTA VI is players' film, soft from the internet. Red Dead 2, Mafia, GTA V, the small games and two of three Kingdom Come pictures are press pictures. Ours are chosen too.
+- Uneven material. GTA VI is players' film, soft from the internet. Red Dead 2, GTA V, the small games and two of three Kingdom Come pictures are press pictures. Ours are chosen too.
 - Unreal is at a disadvantage: only its street is from December. Person, face and office are from October, the man was half dressed (cut at the waist), the face is nearer than 1.5 m, and I found no Unreal picture with a car.
 - Stills only. Movement, night and rain are not judged.
