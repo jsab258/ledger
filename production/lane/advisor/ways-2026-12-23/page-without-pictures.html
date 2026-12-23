@@ -1,0 +1,140 @@
+<title>LEDGER ways forward</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f1ec;--card:#fffdf8;--fg:#1d2429;--soft:#59646b;--line:#d8d3c8;--accent:#1f5a70;--good:#2c6b45;--goodbg:#e0ecdf;--weak:#865a12;--weakbg:#f5e8cc;--none:#8c332c;--nonebg:#f5dfda}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191c;--card:#1c2327;--fg:#e8e6df;--soft:#a2adb3;--line:#343e44;--accent:#86c1d6;--good:#9bd3ab;--goodbg:#1f3528;--weak:#e6c079;--weakbg:#3a2f18;--none:#eda79f;--nonebg:#412421;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14191c;--card:#1c2327;--fg:#e8e6df;--soft:#a2adb3;--line:#343e44;--accent:#86c1d6;--good:#9bd3ab;--goodbg:#1f3528;--weak:#e6c079;--weakbg:#3a2f18;--none:#eda79f;--nonebg:#412421;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(27px,6vw,38px)}
+h2{font-size:23px;margin:44px 0 12px}
+h3{font-size:18px}
+p{margin:8px 0;max-width:68ch}
+.date{color:var(--soft);font-size:14px;margin-top:6px}
+.rec{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);padding:18px 18px 14px;margin-top:20px;border-radius:4px}
+.rec p:first-child{font-size:19px;line-height:1.45;font-weight:500;margin-top:0}
+ul,ol{padding-left:22px;margin:8px 0;max-width:68ch}li{margin:7px 0}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;min-width:0}figure img{width:100%;display:block;border-radius:4px}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.4}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:13px;color:var(--soft);font-weight:600}
+tbody th{font-weight:600;width:25%}
+.g,.w,.n{border-radius:3px;padding:1px 7px;font-size:13px;font-weight:600;display:inline-block;margin-bottom:3px}
+.g{color:var(--good);background:var(--goodbg)}.w{color:var(--weak);background:var(--weakbg)}.n{color:var(--none);background:var(--nonebg)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.way{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px;min-width:0}
+.way.pick{border:2px solid var(--accent)}
+.way p{margin:6px 0;font-size:15px}
+.way b{font-weight:600}
+.verdict{font-size:14px;font-weight:600;margin:4px 0 8px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 18px 12px}
+.ask{background:var(--accent);color:var(--bg);border-radius:4px;padding:18px;margin-top:44px}
+.ask h2{margin:0 0 8px}.ask p{margin:6px 0}
+@media (max-width:640px){.pics,.ways{grid-template-columns:1fr}h2{margin-top:36px}table{min-width:0;font-size:14px}th,td{padding:9px 8px}tbody th{width:27%}}
+</style>
+<main>
+<h1>Where LEDGER goes from here</h1>
+<div class="date">The reassessment, Wednesday 23 December 2026</div>
+
+<div class="rec">
+<p>My recommendation: make the game in Unreal, with the driving game as the model it has to match. Before we commit, one long run must prove that we are fast and good enough there today.</p>
+<p>If that run fails, the driving game becomes the prototype and we carry on in the browser. We would have lost a day.</p>
+</div>
+
+<h2>What we have to compare</h2>
+<div class="pics">
+<figure><img src="@@B1@@" alt="The driving game: the cab has hit a lamp post, a man steps back"><figcaption>The driving game in the browser, 22 December. One run of 21 hours.</figcaption></figure>
+<figure><img src="@@U1@@" alt="Quay Street in Unreal on a grey wet day"><figcaption>Quay Street in Unreal, 13 December. Built from September to November by older models, in small steps.</figcaption></figure>
+</div>
+<p>Our best Unreal street looks weaker than the driving game. That is the strongest argument against my recommendation, and the reason for testing first.</p>
+
+<h2>What five months have shown</h2>
+<ol>
+<li><b>One long run beats many small steps.</b> The hourly build needed 220 sessions and 160 hours for 23% of stage 1. One run of 21 hours gave us the best thing we have.</li>
+<li><b>People are the hard part, in any engine.</b> Last night's clothes and movement are better than before and still behind the best games in every blind round. In Unreal you passed the everyday walk, Frank's face and two jumpers, but not his outfit.</li>
+<li><b>You have never played looks and depth together.</b> The driving game remembers nothing. Our town remembers everything and looks poor.</li>
+<li><b>Rules move from one engine to the other. Pictures don't.</b> The driving code was turned into Unreal's language in 42 minutes and drives the same. Streets, wet road, light and dents would have to be made again.</li>
+</ol>
+
+<h2>Where we stand, part by part</h2>
+<div class="wrap"><table>
+<thead><tr><th>Part</th><th>Browser</th><th>Our Unreal game</th></tr></thead>
+<tbody>
+<tr><th>Street and light</th><td><span class="g">strong</span><br>one block, one hour of the day</td><td><span class="w">weaker</span><br>one short street, day and night</td></tr>
+<tr><th>Driving and crashes</th><td><span class="g">strong</span></td><td><span class="n">none</span><br>the code is ready to go in</td></tr>
+<tr><th>Movement</th><td><span class="w">better, not there</span></td><td><span class="w">walk passed</span><br>the rest not</td></tr>
+<tr><th>Clothes and hair</th><td><span class="w">better, not there</span></td><td><span class="w">not there</span><br>real strands of hair run</td></tr>
+<tr><th>Voices and answers</th><td><span class="n">none</span></td><td><span class="w">works</span><br>too slow, voices "not really convincing"</td></tr>
+<tr><th>Talking faces</th><td><span class="n">none</span></td><td><span class="w">works</span><br>you refused the first films</td></tr>
+<tr><th>Night and rain</th><td><span class="w">half made</span></td><td><span class="w">night yes</span><br>no change of weather</td></tr>
+<tr><th>Somebody sees it and tells</th><td><span class="w">works</span><br>not in the driving game</td><td><span class="w">works</span><br>one crime, up to the arrest</td></tr>
+<tr><th>A bigger town</th><td><span class="n">never tried</span></td><td><span class="w">tool is there</span><br>ten empty street lengths ran</td></tr>
+<tr><th>How fast we build</th><td><span class="g">proven</span></td><td><span class="n">not known</span><br>slow in autumn</td></tr>
+</tbody></table></div>
+
+<h2>The four ways</h2>
+<div class="ways">
+<div class="way"><h3>A. Carry on as planned</h3><div class="verdict">Out: too slow</div>
+<p>The hourly build finishes the light prototype, then Unreal.</p>
+<p><b>Time:</b> stage 1 alone until about mid February, then two more stages.</p>
+<p><b>Thrown away later:</b> everything you see.</p></div>
+<div class="way"><h3>B. Driving game first, then Unreal</h3><div class="verdict">The fallback</div>
+<p>Our town, crime and police move into the driving game. Unreal comes after that.</p>
+<p><b>For:</b> we know it looks good, and the two halves already ran as one, so far without a picture.</p>
+<p><b>Against:</b> streets, light and people are all made twice, and Unreal starts late.</p>
+<p><b>First evening with looks and depth:</b> 4 to 8 weeks, my guess.</p></div>
+<div class="way"><h3>C. Browser to the end</h3><div class="verdict">Out: no way back</div>
+<p>The driving game grows into the finished game.</p>
+<p><b>For:</b> nothing is thrown away.</p>
+<p><b>Against:</b> nobody has shown a browser game at this level, you don't want to sell one, and if we hit a wall in summer the year is gone.</p></div>
+<div class="way pick"><h3>D. Unreal now</h3><div class="verdict">Recommended, if the run passes</div>
+<p>The driving game is the model. Its rules move over, the picture is made again with Unreal's own tools.</p>
+<p><b>For:</b> it is made once, and walk, voices, answers, night and witnesses already run there.</p>
+<p><b>Against:</b> autumn was slow, and AI sessions still trip over the editor.</p>
+<p><b>First evening:</b> 1 to 2 weeks more than B if we are as quick as in the browser. Far longer if not.</p></div>
+</div>
+
+<h2>The run that decides</h2>
+<p>It starts from our own Unreal game and must show what the browser can't do yet:</p>
+<ul>
+<li>Frank drives the new car down Quay Street and hits a lamp post. Somebody sees it. He walks up and asks, and she tells him aloud. After saving and loading she still knows.</li>
+<li>One stretch of the street reaches the level of the driving game.</li>
+<li>Frank up close with real hair, and one switch to a wet night.</li>
+</ul>
+<p>It gets 21 hours, the same as the driving game had. It can begin today, so you would play it on Thursday or Friday.</p>
+<div class="big">
+<p><b>It passes if:</b></p>
+<ul>
+<li>after ten minutes with your pad you would rather build on it than on the driving game. This one alone can fail it.</li>
+<li>the little story works, voice included</li>
+<li>three fresh judges, not told which is which, choose its picture at least as often</li>
+<li>it runs smoothly with sixteen people in the street</li>
+<li>we can change something and see it in the game within about two minutes</li>
+</ul>
+<p>If the result is unclear, it gets one more run and nothing else starts.</p>
+</div>
+
+<h2>What comes after</h2>
+<p>One evening, in one street: drive, something happens, somebody saw it and talks, the police come, you save. Looks and depth in the same hour. Nothing gets bigger until you say that evening is good.</p>
+
+<h2>What nobody knows yet</h2>
+<ul>
+<li><b>Whether 2027 holds.</b> Our only estimate for the whole Unreal game is 11,152 hours, from November and mostly guessed. From January your allowance pays for three to four long runs a week. That would take about three years. So we must become several times faster than that guess, or the game gets smaller. The first evening gives us the first real number.</li>
+<li><b>Whether the depth is fun.</b> You last played it on 18 November, in its first version.</li>
+<li><b>Whether we can get people to the level of the best games</b> by any of these ways.</li>
+</ul>
+<p>A fresh session tried to break this page. It corrected several figures and found my first version of the test useless, because it only tested a street and a car. What you read is the mended version.</p>
+
+<div class="ask">
+<h2>Your decision</h2>
+<p><b>Yes:</b> the Unreal run starts today. The hourly build ends, and so does polishing people, clothes and light in the browser. Your rule "no Unreal while the prototype is made" is lifted.</p>
+<p><b>No:</b> way B. The driving game becomes the prototype now.</p>
+<p>Answer in our chat.</p>
+</div>
+</main>
