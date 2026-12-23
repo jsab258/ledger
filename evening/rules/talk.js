@@ -113,7 +113,9 @@ export function answer(X, given) {
   }
 }
 // The answers that are the same whoever it is. Each has the person's own words for it.
-export function generic(X, who, A) {
+export function generic(X, who, given) {
+  // how somebody is: asked of one he has hurt it is about that, asked of anybody else it is kindness
+  const A = given.act === 'ask' && given.about === 'hurt' && !person(X, who).did.struck ? Object.assign({}, given, { act: 'care', about: null }) : given.act === 'care' && person(X, who).did.struck && !person(X, who).did.madeup ? Object.assign({}, given, { act: 'ask', about: 'hurt' }) : given;
   const S = X.S, t = S.talk, P = person(X, who), m = t ? t.mode : 'idle';
   const speak = (...beats) => sayFirst(X, who, beats.flatMap((b) => [m + '.' + b, b])) || sayFirst(X, who, ['again', 'enough']);
   if (A.act === 'leave') {

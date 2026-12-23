@@ -32,7 +32,8 @@ function showSide() {
   const N = DATA.numbers, T = S.things, r = reading(S.min, N);
   el('clock').textContent = clockText(S.min, DATA) + (S.talk ? ', stopped' : '');
   el('where').textContent = S.trip ? 'In car two' : S.frank.at === 'way' ? 'In the road' : PLACES.goto[S.frank.at] || 'Fairview';
-  el('purse').textContent = '£' + (S.frank.pence / N.money.pound).toFixed(2).replace('.00', '') + ' of £18';
+  const inPounds = (p) => '£' + (p / N.money.pound).toFixed(2).replace('.00', ''), missing = N.money.rent - S.frank.pence;
+  el('purse').textContent = inPounds(S.frank.pence) + (S.did.rentpaid ? ', and the rent is paid' : missing > 0 ? ', and ' + inPounds(missing) + ' still to find' : ', and that is the rent');
   el('has').textContent = [T.watch === 'frank' ? 'Mickey\'s watch' : '', S.frank.cut ? 'a cut hand' : '', T.car ? 'a dent in car two' : ''].filter(Boolean).join(', ') || 'nothing worth saying';
   const L = ledgerText(S, DATA), box = el('ledger');
   box.replaceChildren();
