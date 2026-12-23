@@ -50,8 +50,10 @@ function namedFor(s, R, W, but) {
     return at;
   };
   const after = spots(R.nameAfter), before = spots(R.nameBefore);
+  // 'that lad Milner' is Milner: a name goes before what somebody is only called
+  const plainly = (p) => p.any.filter((n) => !R.nick.includes(n)), named = R.people.some((p) => p.id !== 'frank' && p.id !== but && spots(plainly(p)).length);
   let best = null, near = W.nameNear + 1;
-  for (const p of R.people) for (const n of spots(p.any)) {
+  for (const p of R.people) for (const n of spots(named ? plainly(p) : p.any)) {
     if (p.id === 'frank' || p.id === but) continue;
     if (p.id === 'stranger') return p.id;
     // whose it was is said with an s, and is not who did it
