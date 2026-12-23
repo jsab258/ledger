@@ -96,6 +96,7 @@
   {"id":"darren.want.jibe.7","b":"want.jibe","if":"k:blow>darren","c":"k:want k:blow","p":3,"d":"with his sleeve against his mouth","t":"I've got it. I've got every word of that. I'll say I fell.","n":["ron:want.shift"]},
   {"id":"darren.madeup.1","b":"madeup","t":"No, no, it's all right, everybody does. It was only the once. ... Is it still twenty-two?"},
   {"id":"darren.night.open.4","b":"night.open","r":1,"p":-2,"t":"Me again. You again. Chip?"},
-  {"id":"darren.back.open.6","b":"back.open","r":1,"p":-2,"t":"Still here. I'm generally still here."}
+  {"id":"darren.back.open.6","b":"back.open","r":1,"p":-2,"t":"Still here. I'm generally still here."},
+  {"id":"darren.sell.3","b":"sell","if":"wed","t":"Is it him? It is, it's got the letters. Hold my chips. Seven, eight, and there's nine, and I never had it off you, I found it, I found it in a taxi. No. Not in a taxi."}
  ]
 }

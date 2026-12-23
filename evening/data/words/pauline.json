@@ -103,6 +103,8 @@
   {"id":"pauline.post.twenty.1","b":"post.twenty","t":"Danny Cammack's been, and you weren't. He's left twenty pounds and half a sandwich."},
   {"id":"pauline.last.open.3","b":"last.open","if":"i:lastasked","d":"her hand over the telephone","t":"Car two. She's stood at that door in one shoe and she's looking at me. Is it yes or no?"},
   {"id":"pauline.bye.2","b":"bye","t":"Ta-ra, car two.","r":1,"p":-3},
-  {"id":"pauline.madeup.1","b":"madeup","t":"I've still got the shape of the headset on my ear. ... All right. I'm moving my chair, though."}
+  {"id":"pauline.madeup.1","b":"madeup","t":"I've still got the shape of the headset on my ear. ... All right. I'm moving my chair, though."},
+  {"id":"pauline.last.open.4","b":"last.open","if":"at:mickeys|at:rank","d":"writing with one hand and waving with the other","t":"Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping."},
+  {"id":"pauline.last.yes.2","b":"last.yes","t":"Sixteen hundred, Laverack, car two. I'm using the good pen."}
  ]
 }

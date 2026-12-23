@@ -146,6 +146,19 @@
   {"id":"peart.morning.open.7","b":"morning.open","r":1,"p":-2,"t":"Yes. Hello. I've still got my clips on."},
   {"id":"peart.door.open.9","b":"door.open","r":1,"p":-2,"c":"stage:means|stage:going|stage:home|stage:atbox","t":"Oh, it's you. I'd my hand on the latch."},
   {"id":"peart.toolate.open.3","b":"toolate.open","r":1,"p":-2,"t":"I can't unring them. I did look at the telephone."},
-  {"id":"peart.ask.watch.3","b":"ask.watch","t":"I couldn't tell you what's in there now. She's got a board over it.","if":"boards"}
+  {"id":"peart.ask.watch.3","b":"ask.watch","t":"I couldn't tell you what's in there now. She's got a board over it.","if":"boards"},
+  {"id":"peart.door.open.5","b":"door.open","if":"k:window k:frank deed:window","c":"k:window k:frank","d":"in the shop doorway, his coat buttoned up wrong over his pyjamas","t":"Oh, it's you. Oh dear. I was just coming out to, it's about the window. It's about you, I suppose. It's about the window and you."},
+  {"id":"peart.door.quiet.goes.3","b":"door.quiet.goes","if":"!deed:blow","t":"If it was only up to me, Mr Nowak. But I looked. It's in there now, it's like when you've seen the answer to seven across."},
+  {"id":"peart.door.truth.goes.3","b":"door.truth.goes","if":"!deed:blow","c":"k:owned","t":"Yes. I know. I was rather hoping you'd say it wasn't."},
+  {"id":"peart.door.truth.waits.4","b":"door.truth.waits","if":"!deed:blow","c":"k:owned","t":"Man Owns Up. I don't know what I'd do with that, I've never had one. I'll leave it tonight, then, shall I? I'll have to see about the morning."},
+  {"id":"peart.door.deny.loses.2","b":"door.deny.loses","c":"k:denied","t":"You're sure? Only I'd have sworn to it. Well, no, I'd not have sworn, not if there's to be swearing. I'll say a man. There was definitely a man."},
+  {"id":"peart.door.threaten.stops.2","b":"door.threaten.stops","c":"k:threat","d":"has let go of the door, and it swings, and he catches it","t":"I'll go up. I'll go up now. I've not seen you. I've not seen anybody since the five o'clock van."},
+  {"id":"peart.door.pay.goes.2","b":"door.pay.goes","c":"k:bribe","t":"What would I put it down as? No, I couldn't. I've to balance on a Friday."},
+  {"id":"peart.door.right.if.3","b":"door.right.if","if":"!deed:blow","c":"i:promised","t":"Oh, that would be so much better. If you tell her, then when she comes in I can say yes, I'd heard. I'm all right with having heard."},
+  {"id":"peart.street.open.4","b":"street.open","if":"k:window k:frank deed:window !at:box","c":"k:window k:frank","d":"stops with one slipper off the kerb","t":"Mr Nowak. Oh. I was hoping not to meet anybody. I was hoping it wouldn't be you, if I'm honest."},
+  {"id":"peart.street.block.2","b":"street.block","t":"I think you're in my way. Are you in my way?"},
+  {"id":"peart.toolate.open.4","b":"toolate.open","c":"stage:told|stage:calling","d":"the blind comes down an inch and stops","t":"It's done, I've rung. They were ever so nice about it. I said I was sorry to trouble them."},
+  {"id":"peart.morning.open.8","b":"morning.open","if":"rang:peart","c":"k:window|k:blow","d":"in a tie","t":"It's nine o'clock I've to be there. I've never signed anything but pension books."},
+  {"id":"peart.after.open.3","b":"after.open","if":"signed:peart","c":"signed:peart","t":"I've been up and done it. It was a very ordinary room. I thought there'd be more to it."}
  ]
 }

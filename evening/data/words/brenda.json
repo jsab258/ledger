@@ -116,6 +116,8 @@
   {"id":"brenda.madeup.1","b":"madeup","t":"I should think you are! I've gutted bigger than you, love, and they never said sorry."},
   {"id":"brenda.ride.story.blame.2","b":"ride.story.blame","c":"k:blame","p":-1,"t":"I've been telling everybody what you told me, that it was {of}. I've told it that many times I can see him doing it."},
   {"id":"brenda.ride.story.taken.2","b":"ride.story.taken","if":"cautioned","c":"k:taken","t":"They had you in! Till one in the morning! {takensrc} saw you go, with the constable holding your elbow like you were his mother. What do they give you in there? Is it true you get an egg?"},
-  {"id":"brenda.ask.watch.3","b":"ask.watch","p":-1,"t":"It was in Rita's, on a bit of blue. I never liked to see it there. I used to say good morning to it."}
+  {"id":"brenda.ask.watch.3","b":"ask.watch","p":-1,"t":"It was in Rita's, on a bit of blue. I never liked to see it there. I used to say good morning to it."},
+  {"id":"brenda.ride.open.3","b":"ride.open","t":"Hang on, hang on, where's this belt? I'll hold it, love, it'll never meet. Fairview, the feet man. If I'm late he does them in a temper."},
+  {"id":"brenda.ride.arrive.3","b":"ride.arrive","t":"Three pounds. I'd stop and talk, only he's stood there with the door open. Look at him, he's got his hands washed already."}
  ]
 }

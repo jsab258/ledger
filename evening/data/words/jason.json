@@ -77,6 +77,9 @@
   {"id":"jason.saw.right.2","b":"saw.right","if":"deed:blow","t":"What's that to me? Go and be nice to them, then."},
   {"id":"jason.box.open.2","b":"box.open","r":1,"p":-2,"t":"What now?"},
   {"id":"jason.box.open.3","b":"box.open","r":1,"p":-2,"t":"You again. Haven't you got a taxi to drive?"},
-  {"id":"jason.saw.open.6","b":"saw.open","r":1,"p":-2,"t":"What? I'm going. I'm going now."}
+  {"id":"jason.saw.open.6","b":"saw.open","r":1,"p":-2,"t":"What? I'm going. I'm going now."},
+  {"id":"jason.saw.open.7","b":"saw.open","if":"k:window deed:window","c":"k:window","d":"off the wall, both hands on his bike","t":"That was Rita's. You've just done Rita's! Danny looks after Rita's!"},
+  {"id":"jason.saw.quiet.2","b":"saw.quiet","t":"He asks me what I saw. Every night, he asks me. What am I meant to say, nothing? He'd clip me."},
+  {"id":"jason.saw.pay.stops.2","b":"saw.pay.stops","c":"k:bribe","d":"looks both ways before he looks at it","t":"Is that for me? ... I've got bad eyes anyway. I'm supposed to wear glasses."}
  ]
 }

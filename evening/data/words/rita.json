@@ -125,6 +125,10 @@
   {"id":"rita.boards.again.5","b":"boards.again","if":"broken k:frank?|k:either?","r":1,"d":"looks at his shoes, and then at him","t":"You keep coming to look at my plywood."},
   {"id":"rita.boards.again.6","b":"boards.again","if":"broken","r":1,"p":-1,"t":"There's nothing to see. It's a sheet of ply."},
   {"id":"rita.boards.again.7","b":"boards.again","if":"!broken","r":1,"t":"Still here, Mr Nowak. So is it."},
-  {"id":"rita.step.again.1","b":"step.again","r":1,"t":"I'm sweeping up. You can hold the bag or you can go to bed."}
+  {"id":"rita.step.again.1","b":"step.again","r":1,"t":"I'm sweeping up. You can hold the bag or you can go to bed."},
+  {"id":"rita.boards.truth.8","b":"boards.truth","if":"w:frank","c":"k:owned","d":"takes the last nail out of her mouth","t":"Right. Then I needn't look sideways at everybody else. The watch, please. And there's twelve pounds in that window."},
+  {"id":"rita.boards.truth.9","b":"boards.truth","c":"k:owned","t":"I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak."},
+  {"id":"rita.boards.deny.3","b":"boards.deny","if":"broken","c":"k:denied","t":"I'll write that down. I write everything down. It's surprising what a thing's worth later."},
+  {"id":"rita.boards.help.3","b":"boards.help","t":"Take that end. No, that end. You've not done a lot of this."}
  ]
 }

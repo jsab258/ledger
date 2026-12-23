@@ -97,6 +97,11 @@
   {"id":"danny.other.1","b":"other","t":"I've no idea what that means and I'm going to tell everybody you said it."},
   {"id":"danny.blameself.1","b":"blameself","t":"Me? I'd have used the door, nephew. I've got a key to most things."},
   {"id":"danny.counter.twenty.3","b":"counter.twenty","if":"short","d":"takes a folded twenty from his shirt pocket and lays it on the counter in front of Sheila","t":"You're short, I'm told. There.","n":["sheila:counter.change","danny:counter.readbook"]},
-  {"id":"danny.counter.readbook.1","b":"counter.readbook","t":"I know you've not. I've read your book. ... Call it an account, nephew."}
+  {"id":"danny.counter.readbook.1","b":"counter.readbook","t":"I know you've not. I've read your book. ... Call it an account, nephew."},
+  {"id":"danny.counter.take.2","b":"counter.take","t":"That's it. That didn't hurt. ... Write it big, Mrs Dunn, so he can find it."},
+  {"id":"danny.counter.refuse.2","b":"counter.refuse","d":"looks at it lying there, and at Frank, and has another bite of the sandwich before he picks it up","t":"No? He says no. I'll tell them that, up there. They'll be ever so pleased. They like a man who says no, it gives them something to do."},
+  {"id":"danny.counter.leave.2","b":"counter.leave","t":"Is that a no or a yes? ... I'll let it lie there and make its own mind up."},
+  {"id":"danny.counter.truth.3","b":"counter.truth","if":"k:owned","c":"k:owned","t":"Well, you're no use to me, are you? I'd a whole speech. I'd practised it in the car."},
+  {"id":"danny.counter.deny.2","b":"counter.deny","t":"Keep that up. I believed you for about a second and a half, and I knew."}
  ]
 }
