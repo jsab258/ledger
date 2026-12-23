@@ -143,6 +143,7 @@
   {"id":"danny.counter.adds.10","b":"counter.adds","if":"from:jason:threat k:threat>peart !k:threat>jason","p":5,"c":"k:threat","t":"And I hear you've been having a go at the paper man. He sells mints. What did you think he'd do, throw them at you?"},
   {"id":"danny.counter.thing.ritahit.1","b":"counter.thing.ritahit","c":"k:blow k:blow>rita","t":"You put your hands on Rita Welburn. She rang me up herself, and she never said hello. Now, she gives me a tenner a month so that nobody does that. I'd never had to ask her what she meant by that."},
   {"id":"danny.counter.thing.blow.2","b":"counter.thing.blow","if":"k:blow:told k:blow>ada","p":1,"c":"k:blow","t":"You've hit Ada Vane. {blowsrc} says. She's seventy-eight, nephew. I've got some terrible lads, and I can't think of one who'd do that."},
-  {"id":"danny.counter.adds.11","b":"counter.adds","if":"from:rita:threat","p":4,"c":"k:threat","t":"And you've been on at Rita. She said to me, he's threatened me, and I said, what with, and she said she'd not liked to ask."}
+  {"id":"danny.counter.adds.11","b":"counter.adds","if":"from:rita:threat","p":4,"c":"k:threat","t":"And you've been on at Rita. She said to me, he's threatened me, and I said, what with, and she said she'd not liked to ask."},
+  {"id":"danny.ask.do.1","b":"ask.do","t":"Me? I'd pick that up. But I would say that, it's mine.","if":"twentylies"}
  ]
 }

@@ -160,6 +160,7 @@
   {"id":"brenda.ride.putright.2","b":"ride.putright","if":"wronghow","t":"What, no brick? ... I've done it with a brick in front of the whole queue, love. I held a haddock up.","c":"k:owned"},
   {"id":"brenda.ride.putright.3","b":"ride.putright","t":"So it was you, then. I'd got a face all ready for you saying it wasn't, and now I don't know what to do with it.","c":"k:owned"},
   {"id":"brenda.ask.cold.1","b":"ask.cold","r":1,"t":"I work with ice, love. I've not felt my hands since 1970."},
-  {"id":"brenda.ride.truth.3","b":"ride.truth","if":"tells:owned","p":2,"c":"k:owned","t":"I know it was, love, I've just told you. ... It's better off you, though. Say it how you said it to her."}
+  {"id":"brenda.ride.truth.3","b":"ride.truth","if":"tells:owned","p":2,"c":"k:owned","t":"I know it was, love, I've just told you. ... It's better off you, though. Say it how you said it to her."},
+  {"id":"brenda.ask.do.1","b":"ask.do","t":"Eat something. That's what I'd do, love, and I'd sit down to it."}
  ]
 }

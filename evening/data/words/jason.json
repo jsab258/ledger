@@ -103,6 +103,7 @@
   {"id":"jason.saw.open.8","b":"saw.open","t":"You gave me a light before. ... I've still got to tell him. You know I've got to, don't you?","if":"i:helped k:window deed:window","d":"one foot on the pedal of his bike, not looking at him","c":"k:window k:help","p":2},
   {"id":"jason.saw.open.9","b":"saw.open","t":"You gave me a light before. What did you want to go and do that for?","if":"i:helped deed:blow","d":"one foot on the pedal of his bike, not looking at him","c":"k:blow k:help","p":2},
   {"id":"jason.saw.quiet.3","b":"saw.quiet","t":"I'd not tell him if it was up to me. It isn't, though, is it? He asks me.","if":"i:helped","c":"k:help","p":2},
-  {"id":"jason.ask.cold.1","b":"ask.cold","r":1,"t":"No. ... It gets in your trainers."}
+  {"id":"jason.ask.cold.1","b":"ask.cold","r":1,"t":"No. ... It gets in your trainers."},
+  {"id":"jason.ask.do.1","b":"ask.do","t":"How should I know? Go home. Everybody else has."}
  ]
 }

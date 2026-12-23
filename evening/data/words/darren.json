@@ -129,6 +129,7 @@
   {"id":"darren.back.deny.4","b":"back.deny","if":"k:blame=darren","p":-1,"c":"k:blame","t":"Right. No. Only that's what they've said, that you said it. Somebody's got it wrong, then, haven't they. It's generally me."},
   {"id":"darren.deny.2","b":"deny","if":"k:blame=darren","r":1,"t":"You said. I heard you say. I'm only stood here."},
   {"id":"darren.back.sorry.2","b":"back.sorry","if":"from:haigh:blame haighatdoor","p":1,"c":"k:blame","t":"It's all right. ... It's not, though. My mam made him a cup of tea, and she never made me one."},
-  {"id":"darren.back.sorry.3","b":"back.sorry","if":"k:blame=darren","p":-1,"c":"k:blame","t":"It's all right. ... It's not, though. I was just starting to like you."}
+  {"id":"darren.back.sorry.3","b":"back.sorry","if":"k:blame=darren","p":-1,"c":"k:blame","t":"It's all right. ... It's not, though. I was just starting to like you."},
+  {"id":"darren.ask.do.1","b":"ask.do","t":"You're asking me? Nobody asks me. ... I'd sell something. I'd sell something and I'd have some chips."}
  ]
 }

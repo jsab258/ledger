@@ -50,15 +50,15 @@ export function read(text, S, D) {
   if (s === ' ') return out('nothing', { words: null });
   // where he was before the boat is never said, whatever is typed
   if (hit(s, R.past)) return out('past', { words: D.words.phrases.turnedaside, own: null, past: true });
-  const heard = topicOf(s, R), topic = heard && heard.about === t.who && !text.includes('?') ? null : heard, about = topic && topic.about, name = R.people.find((p) => p.any.some((w) => hit(s, [w, w + 's']))), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
+  const heard = topicOf(s, R), topic = heard && heard.about === t.who && !text.includes('?') ? null : heard, about = topic && (topic.about === t.who ? 'self' : topic.about), name = R.people.find((p) => p.any.some((w) => hit(s, [w, w + 's']))), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
   // what he states, apart from what he asks: only a statement owns up, names a man or says goodbye
   let told = ' ';
   for (const part of text.split(/(?<=[.?!])\s+/)) if (!part.trim().endsWith('?') && !hit(plain(part), R.asks)) told += plain(part).trim() + ' ';
   for (const [long, brief] of R.brief) told = told.split(' ' + long + ' ').join(brief ? ' ' + brief + ' ' : ' ');
   if (t.mode === 'count' && S.count && S.count.step === 'line' && !asks) return out('line');
   // in the talk where he is asked what he wants, any plain sentence is his answer
-  if (t.mode === 'want' && !S.want.kind && !asks && !hit(s, R.leave)) {
-    const w = R.wants.find((x) => hit(s, x.any));
+  if (t.mode === 'want' && !S.want.kind && !asks && !hit(s, R.leave) && !R.noWant.some((p) => fitsIn(s, p))) {
+    const w = R.wants.find((x) => x.any.some((p) => fitsIn(s, p)) && !(x.not && hit(s, x.not)));
     return out('want', { about: w ? w.kind : 'own' });
   }
   let best = null, most = 0;
@@ -88,7 +88,7 @@ export function read(text, S, D) {
   // a sum held out is an offer, however he puts it
   if (sum && hit(s, R.offers) && !hit(s, R.offersNot)) weigh(W.offer, () => out('pay', { pence: sum }));
   if (!asks && !hit(s, R.youNot)) weigh(weightOf(s, R.you) + W.name * (hit(s, R.you) ? 1 : 0), () => out('blame', { about: t.who }));
-  if (asks) weigh(topic ? topic.words + W.question : W.anyQuestion, () => out('ask', { about: about || (name ? name.id : 'other') }));
+  if (asks) weigh(topic ? topic.words + W.question : W.anyQuestion, () => out('ask', { about: about || (name ? (name.id === t.who ? 'self' : name.id) : 'other') }));
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
   // not enough of his words are known: the line most like it of those people have typed before
   if (most < W.sureFrom) {

@@ -141,6 +141,7 @@
   {"id":"pauline.counter.writes.1","b":"counter.writes","d":"leaves the microphone and comes round for the book","t":"Cammack, twenty. ... Hang on, Terry. ... It wants to be in her writing, does this. It doesn't look right in mine."},
   {"id":"pauline.count.knows.taken.2","b":"count.knows.taken","if":"k:taken dayin","c":"k:taken","t":"And you've been up at the station half the afternoon. I'd a call for you, car two, and I'd to say you were with a customer."},
   {"id":"pauline.count.knows.taken.3","b":"count.knows.taken","if":"k:taken !nightin !dayin","c":"k:taken","t":"And Kevin went by you last night, car two, walking up to the station with that constable. He says he waved."},
-  {"id":"pauline.ask.cold.1","b":"ask.cold","r":1,"t":"I've a fan heater on my ankles, car two. ... One of them's done."}
+  {"id":"pauline.ask.cold.1","b":"ask.cold","r":1,"t":"I've a fan heater on my ankles, car two. ... One of them's done."},
+  {"id":"pauline.ask.do.1","b":"ask.do","t":"Sit by a set and wait to be shouted, car two. That's all any of them do."}
  ]
 }

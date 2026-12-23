@@ -11,7 +11,7 @@
   {"id":"rita.ride.watch.1","b":"ride.watch","t":"There's a watch in there kept your uncle's time. You'll have looked. Looking costs you nothing."},
   {"id":"rita.ride.steady.1","b":"ride.steady","t":"I'd call that two pounds eighty worth of driving. I'll pay the three."},
   {"id":"rita.ride.quick.1","b":"ride.quick","d":"one hand on the strap","t":"I'm not a parcel, Mr Nowak."},
-  {"id":"rita.ride.crash.1","b":"ride.crash","d":"picks her handbag up off the floor of the car","t":"That's twenty-five pounds, that noise. I've heard it before and I've lent on it.","c":"k:crash"},
+  {"id":"rita.ride.crash.1","b":"ride.crash","d":"picks her handbag up off the floor of the car","t":"That's twenty-five pounds, that noise. I've heard it before and I've lent on it.","c":"k:crash","if":"!carbad"},
   {"id":"rita.ride.arrive.1","b":"ride.arrive","if":"carcrash","t":"Three pounds. I'd get that wing looked at, it brings the rest of her down.","c":"k:crash"},
   {"id":"rita.ride.arrive.2","b":"ride.arrive","t":"Three pounds. There's the slippers, look. She puts them out so the cabs can find her. Goodnight, Mr Nowak."},
   {"id":"rita.ride.bye.1","b":"ride.bye","t":"I'll sit quiet, then. I like to look at what people have in their front rooms."},
@@ -181,6 +181,8 @@
   {"id":"rita.boards.truth.14","b":"boards.truth","if":"ritanote !w:police","p":1,"c":"k:owned","t":"So his note says. It comes better off you. Twelve pounds for the pane."},
   {"id":"rita.boards.deny.4","b":"boards.deny","if":"ritanote !i:owned","p":2,"c":"k:denied","t":"I've a note here says different, and it's got a crest on it."},
   {"id":"rita.boards.deny.5","b":"boards.deny","if":"i:owned","p":2,"c":"k:denied","t":"You said it the other way about before. I'd sooner have that one."},
-  {"id":"rita.boards.bye.6","b":"boards.bye","if":"square pm","c":"k:owned","t":"Good afternoon, Mr Nowak."}
+  {"id":"rita.boards.bye.6","b":"boards.bye","if":"square pm","c":"k:owned","t":"Good afternoon, Mr Nowak."},
+  {"id":"rita.ask.do.1","b":"ask.do","t":"I could tell you what I'd do, but I'd have the money."},
+  {"id":"rita.ride.crash.2","b":"ride.crash","if":"carbad","c":"k:crash","d":"picks her handbag up off the floor of the car","t":"That's sixty pounds, that noise. I've heard it before, and I've lent on it. I'll have the three back if I'm to walk."}
  ]
 }

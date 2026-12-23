@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline';
 import { HOME, loadData } from './load.mjs';
 import { begin, step } from '../rules/evening.js';
 import { play, placesFrom, bedtime } from '../play/standin.js';
-import { narrate, ledgerText, clockText } from '../play/tell.js';
+import { narrate, quiet, ledgerText, clockText } from '../play/tell.js';
 const D = loadData(), G = JSON.parse(readFileSync(join(HOME, 'play/stage.json'), 'utf8'));
 const [seedText, ...moves] = process.argv.slice(2), seed = Number(seedText || 1), MEM = { shown: D.numbers.clock.start };
 const wrap = (t) => t.replace(/(.{1,96})(\s|$)/g, '$1\n').trimEnd();
@@ -37,7 +37,7 @@ function move(text) {
   const before = [], was = S.min;
   S = play(step, S, action, D, (a, b, out) => { before.push(...narrate(a, b, out, D, G, MEM)); offer = out.filter((o) => o.do === 'choices').pop() || offer; }).state;
   if (!before.length && S.min > was) {
-    before.push({ kind: 'head', text: clockText(S.min, D) });
+    before.push(...quiet(was, S, D, G, MEM));
     MEM.shown = S.min;
   }
   show(before);

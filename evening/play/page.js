@@ -118,7 +118,7 @@ function act(action) {
   const was = S.min;
   S = r.state;
   if (!lines.length && S.min > was) {
-    lines.push({ kind: 'head', text: clockText(S.min, DATA) });
+    lines.push(...quiet(was, S, DATA, PLACES, MEM));
     MEM.shown = S.min;
   }
   const from = el('story').lastElementChild;

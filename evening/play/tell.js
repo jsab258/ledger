@@ -118,6 +118,15 @@ export function ledgerText(S, D) {
   const top = S.ledger.filter((l) => !l.under || !S.ledger.some((p) => p.key === l.under)), order = top.flatMap((l) => [l].concat(S.ledger.filter((c) => c.under === l.key)));
   return order.map((l) => ({ page: l.page, key: l.key, time: clockText(l.min, D), ink: l.ink, struck: !!l.struck, under: l.under, text: (L[l.line] || l.line).replace(/\{([a-z]+)\}/g, (_, k) => (k === 'short' ? pounds(l.fill[k]) : k === 'hit' ? D.words.phrases.hit[l.fill[k]] || l.fill[k] : l.fill[k] === undefined || l.fill[k] === null ? '' : name(l.fill[k]))).replace(/(^|[.] )([a-z])/g, (_, a, c) => a + c.toUpperCase()) }));
 }
+// Time has gone by and nothing came of it: the hour, and what an hour like that looks like from where he is.
+export function quiet(was, S, D, G, mem) {
+  const lines = [{ kind: 'head', text: clockText(S.min, D), who: null, how: null }], half = D.numbers.clock.half;
+  if (S.min - was < half / 2 || S.frank.asleep || (D.street.places[S.frank.at] || {}).away) return lines;
+  const light = daylight(S.min, D.numbers) === 'day' ? 'day' : S.min >= D.numbers.day.adaBed && S.min < D.numbers.clock.dayAgain ? 'late' : 'night';
+  const L = G.quiet[(S.frank.at === 'mickeys' ? 'in ' : 'out ') + light];
+  lines.push({ kind: 'see', text: L[(mem.quiet = (mem.quiet || 0) + 1) % L.length], who: null, how: null });
+  return lines;
+}
 // After the end, for whoever wants to check it: how each thing went round, from the eyes it began with.
 export function chainsText(S, D, chain) {
   const P = (w) => (D.people[w] ? D.people[w].name : w), out = [];

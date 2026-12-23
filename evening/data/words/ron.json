@@ -120,6 +120,9 @@
   {"id":"ron.ask.time.1","b":"ask.time","t":"{now}, boss.","r":1},
   {"id":"ron.door.open.7","b":"door.open","if":"wed early","r":1,"t":"That you, boss?","d":"without looking round"},
   {"id":"ron.door.open.8","b":"door.open","if":"wed early","r":1,"t":"Boss. It's turned cold.","d":"shifts along to make room by the wall"},
-  {"id":"ron.ask.cold.1","b":"ask.cold","r":1,"t":"I've had it colder."}
+  {"id":"ron.ask.cold.1","b":"ask.cold","r":1,"t":"I've had it colder."},
+  {"id":"ron.ask.do.1","b":"ask.do","t":"Stand here a bit, boss. It goes by."},
+  {"id":"ron.want.small.1","b":"want.small","r":1,"t":"That's not one I can carry, boss. They'll say, yes what?","if":"!k:want"},
+  {"id":"ron.want.ask.what.1","b":"want.ask.what","r":1,"t":"What you're after, boss. Now he's not here to ask. They'd sooner know."}
  ]
 }

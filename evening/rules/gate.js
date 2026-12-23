@@ -152,7 +152,7 @@ export function gate(S, D, who, text) {
       if (c.unless && saysAny(p, c.unless)) continue;
       if (asks && c.askable) continue;
       if (!fits(c.needs, T)) return no('claims what he does not hold: ' + c.id, s.trim());
-      known = true;
+      if (!c.onlyStops) known = true; // what stops a lie need not vouch for the rest of the sentence
     }
     for (const c of C.decides) if (c.words.every((g) => saysAny(p, g)) && !fits(c.needs, T)) return no('decides what the rules decide: ' + c.id, s.trim());
     // about somebody, or about him, in words this person never has: nobody gave him that either

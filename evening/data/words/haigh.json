@@ -178,6 +178,9 @@
   {"id":"haigh.afternoon.open.13","b":"afternoon.open","if":"signed !signednamed calledname k:window|k:found","p":1,"c":"signed","d":"in his own mackintosh over his uniform trousers, unshaven","t":"I should be in my bed. I'd your name given me last night, down a telephone, and this morning it's gone in as a man and a jacket. That's a lot to forget in one night. I thought I'd come and look at you in daylight."},
   {"id":"haigh.afternoon.open.14","b":"afternoon.open","if":"signednamed k:blow>danny anotherdeed","p":2,"c":"signednamed k:blow","d":"in his own mackintosh over his uniform trousers, unshaven","t":"I should be in my bed. I'm told you put Danny Cammack on the floor this morning. I asked them to read me it twice. ... I've still to say it, sir. Ten o'clock tomorrow, at the station."},
   {"id":"haigh.takes.truth.5","b":"takes.truth","if":"aftermidnight k:owned w:frank","c":"k:owned","d":"takes the watch, and wraps it in his handkerchief","t":"You might have said so at a Christian hour. Get your coat. There's a form, and the sergeant'll want waking to look at you, and I'll have you back here before it's light."},
-  {"id":"haigh.takes.truth.6","b":"takes.truth","if":"aftermidnight k:owned|k:ownedblow","c":"k:owned|k:ownedblow","t":"You might have said so at a Christian hour. Get your coat. There's a form, and I'll have you back here before it's light."}
+  {"id":"haigh.takes.truth.6","b":"takes.truth","if":"aftermidnight k:owned|k:ownedblow","c":"k:owned|k:ownedblow","t":"You might have said so at a Christian hour. Get your coat. There's a form, and I'll have you back here before it's light."},
+  {"id":"haigh.ask.do.1","b":"ask.do","t":"If I'd the choice, sir, I'd be in my bed.","if":"wed"},
+  {"id":"haigh.ask.do.2","b":"ask.do","t":"I'd do what it says on the card, sir. Ten o'clock.","if":"signednamed"},
+  {"id":"haigh.ask.do.3","b":"ask.do","t":"I'd have a wash, sir, and I'd have a think.","if":"thu !signednamed"}
  ]
 }

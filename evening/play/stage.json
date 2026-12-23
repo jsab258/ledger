@@ -16,6 +16,14 @@
   "car": { "day": "", "dusk": "", "dark": "" },
   "station": { "day": "", "dusk": "", "dark": "" }
  },
+ "quiet": {
+  "in day": ["Nobody wants a car.", "Cars go out and cars come in, and none of them is his.", "A woman comes in for change for the telephone, and goes.", "The telephone rings for Kevin.", "Nobody comes in."],
+  "in night": ["Nobody comes in.", "The fire ticks. Upstairs a pipe knocks.", "A pair of headlamps slows down outside, and goes on.", "The telephone rings twice and stops.", "A boat sounds, a long way out."],
+  "in late": ["Nobody comes in.", "The strip light hums.", "A lorry goes by for the first boat."],
+  "out day": ["Nobody wants a car.", "People go by with bread. Two of them look at him.", "A gull walks the length of the wall and back.", "The bus goes by, half full.", "It tries to rain."],
+  "out night": ["Nobody comes.", "A van goes by with one lamp.", "A man goes by with a dog, and says goodnight to somebody else.", "The wind gets into the chains on the quay.", "Nobody comes. It gets colder."],
+  "out late": ["Nothing moves but the water.", "A cat crosses the road and stops in the middle of it.", "Nobody comes."]
+ },
  "here": { "sheila": "Sheila is at her desk.", "sheila@pearts": "Sheila is at the counter, counting her pension.", "pauline": "Pauline is on the radio.", "ron": "Ron is by the door.", "jason": "A thin lad with a bike is leaning on the box, writing on his hand.", "darren": "Darren Milner is here with his collar up.", "brenda": "Brenda is on her step.", "rita": "Rita Welburn is here.", "danny": "Danny Cammack is on the counter." },
  "person": {
   "ada|knocks on her window and points at her door": "A knuckle on glass, across the road. An old woman at her window. She points at him, and then at her own door.",

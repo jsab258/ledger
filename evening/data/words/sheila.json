@@ -188,6 +188,8 @@
   {"id":"sheila.morning.open.17","b":"morning.open","if":"k:blow:saw","p":3,"c":"k:blow","t":"I was coming across that road with my bag, and I saw that. I've nothing to say about it yet. I've a book to do."},
   {"id":"sheila.morning.open.18","b":"morning.open","if":"farepaid pm","t":"You've missed the post and two cups of tea. Welburn, three pounds. I ticked you at twenty past nine.","p":-1},
   {"id":"sheila.morning.open.19","b":"morning.open","if":"!farepaid pm","t":"You've missed the post and two cups of tea, and there's nothing of yours in the day book.","p":-1},
-  {"id":"sheila.count.nine.3","b":"count.nine","if":"k:sold watchseen","p":1,"c":"k:sold","t":"There's nine pounds here with no line to it, and I sat and heard him say what it was for. What do I put?"}
+  {"id":"sheila.count.nine.3","b":"count.nine","if":"k:sold watchseen","p":1,"c":"k:sold","t":"There's nine pounds here with no line to it, and I sat and heard him say what it was for. What do I put?"},
+  {"id":"sheila.ask.do.1","b":"ask.do","t":"There's a fare at quarter to six and there's Darren Milner after it. I'd start with those, love, and I'd write them down.","if":"wed !faretaken !farerefused"},
+  {"id":"sheila.ask.do.2","b":"ask.do","t":"You could sit there and look as if you'd eighteen pounds. It'd be a change for the landlord."}
  ]
 }
