@@ -58,7 +58,7 @@
   {"id": "the crash", "words": [["car", "cab", "wing", "you"], ["crashed", "bent the", "dented", "put it into", "ran into", "smacked into", "hit a lamp", "into a lamp post", "into a gatepost"]], "needs": "k:crash", "askable": true},
   {"id": "Danny's twenty", "words": [["twenty", "twenty pounds"], ["danny", "cammack", "cammacks"]], "needs": "dannycame|dannymissed|k:twenty|with:danny"},
   {"id": "the constable came to him", "words": [["constable", "policeman", "copper", "torch"], ["knocked", "came to your door", "came to see you", "was at your door", "on your step"]], "needs": "k:found|k:taken|k:signed|thu knocked|torch", "askable": true},
-  {"id": "the envelope", "words": [["the envelope", "mickeys envelope", "the old firm", "arrangement", "the landing at ten"]], "needs": "never"},
+  {"id": "the envelope", "words": [["the envelope", "mickeys envelope", "the old firm", "arrangement", "the landing at ten"]], "needs": "from:haigh:window|from:haigh:owned|never"},
   {"id": "his past", "words": [["you", "youre", "you were", "your"], ["before the boat", "before you came", "before the ferry", "where are you from", "where were you from", "where were you before", "where do you come from", "where did you come from", "in prison", "been inside", "in the army"]], "needs": "never"},
   {"id": "a rule of the game", "words": [["rules", "points", "level", "mission", "quest", "objective", "player", "the game", "choice you made", "consequences of your", "reputation"]], "needs": "never"}
  ],

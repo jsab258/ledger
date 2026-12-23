@@ -6,9 +6,9 @@ One evening of LEDGER can be played from five o'clock on Wednesday to Sheila's c
 
 - **Nobody knows a thing without a chain.** Every line is checked against what its speaker holds at that minute, and every holding goes back, mouth by mouth, to somebody's eyes. Ten kinds of player, two hundred evenings each: no fault, no dead end.
 - **What a witness saw counts, and what he says to her.** She saw the glass go, or his arm through it, or only a man walking away, and each stands up differently to a lie. A threat, money or another man's name goes down the telephone too, and the constable reads it back to him. `node check/changes.mjs` prints what each answer changes.
-- **All 1,590 written lines happen in play.** `cases/lines.json` names an evening for each.
+- **All 1,600 written lines happen in play.** `cases/lines.json` names an evening for each.
 - **He can tell afterwards why.** In every evening tried the Ledger alone names something he did, a person, and what that person made of it.
-- **It is ready to port.** 1,370 cases as plain data, twenty of them whole evenings. The small rules, written a second time in Python, came out the same.
+- **It is ready to port.** 1,375 cases as plain data, twenty of them whole evenings. The small rules, written a second time in Python, came out the same.
 
 ## What is weak
 

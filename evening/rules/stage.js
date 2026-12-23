@@ -248,6 +248,8 @@ export function retold(words, D) {
   const R = D.words.phrases.retell;
   let w = words.trim();
   for (const o of R.opens) if (w.toLowerCase().startsWith(o)) w = w.slice(o.length);
+  // it was said to Ron, and it is told to others: his name goes, and what was wanted of him is wanted of Ron
+  w = w.replace(/,? (ron|boss)[.!]?$/i, '').replace(/\b(want|need|like) you to\b/i, '$1 Ron to');
   let after = false;
   const out = w.split(/\s+/).map((t) => {
     const bare = t.toLowerCase().replace(/[^a-z']/g, ''), tail = t.slice(t.toLowerCase().indexOf(bare) + bare.length), to = R.says[bare], verb = after && R.verbs[bare];
@@ -259,7 +261,7 @@ export function retold(words, D) {
     const cut = Math.max(kept.lastIndexOf(','), kept.lastIndexOf('.'), kept.lastIndexOf(' and '));
     if (cut > 0) kept = kept.slice(0, cut);
   }
-  kept = kept.replace(/[.,;:!? ]+$/, '');
+  kept = kept.replace(/[.,;:!? ]+$/, '').replace(/([.?!] )([a-z])/g, (_, a, b) => a + b.toUpperCase());
   return kept.slice(0, 1).toUpperCase() + kept.slice(1);
 }
 const capital = (w) => w.slice(0, 1).toUpperCase() + w.slice(1);

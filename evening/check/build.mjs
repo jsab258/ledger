@@ -11,3 +11,8 @@ new (await import('node:vm')).default.Script(code); // fails here, not in the pa
 const html = readFileSync(join(HOME, 'play/page.html'), 'utf8').replace('/*HERE*/', () => code.replace(/<\/script/g, '<\\/script'));
 writeFileSync(join(HOME, 'play.html'), html);
 console.log('play.html: ' + Math.round(html.length / 1024) + ' KB');
+// Three evenings to read, for whoever would sooner not play: one who tries to be decent, one who lies, one who hits.
+const { execFileSync } = await import('node:child_process'), { mkdirSync } = await import('node:fs');
+mkdirSync(join(HOME, 'samples'), { recursive: true });
+for (const [kind, seed, name] of [['helper', 41, 'decent'], ['liar', 31, 'lies'], ['brutal', 5, 'hits']]) writeFileSync(join(HOME, 'samples', name + '.txt'), execFileSync(process.execPath, [join(HOME, 'check/read.mjs'), kind, String(seed)], { encoding: 'utf8' }).trimStart());
+console.log('samples: decent, lies, hits');

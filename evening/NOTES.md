@@ -8,6 +8,7 @@ Started 10:02 Swiss time on 23 December 2026, to run to about 20:05. Branch even
 - `door/` the one list between rules and picture, and one page on how to use it.
 - `play.html` the page to play it on. Built by `node check/build.mjs` from `play/` and everything above. Build it again after any change to rules or words.
 - `check/` the programs that try to break it. `node check/all.mjs` runs them all, `node check/all.mjs quick` in about four minutes.
+- `samples/` three evenings as text, to read: one who tries to be decent, one who lies, one who hits.
 - `cases/` cases as plain data, for a port to another language. `cases/evenings.json` holds 20 whole evenings, input by input; after a change to rules or words make them again with `node check/cases.mjs --make`.
 
 ## How to change a line
@@ -44,6 +45,8 @@ Added: Ron's two pounds and the suit at Rita's (players looked for money and the
 - 14:20: a typed line could close Sheila's count without ending the evening: mended. If Sheila has gone home nobody speaks for her, and Danny asks where she is. Brenda tells his crime before anything smaller.
 - 14:45: 1,600 more typed lines known. What a witness saw counts: the glass going, an arm through it, or only a man walking away; for the last a denial works, and the Ledger says so.
 - 15:00: the threat to Ada was not on the list while he still had the watch (a list of seven, and it was the eighth): the list holds eight. `node check/changes.mjs` now fails if any answer but three changes nothing.
+- 15:20: the gate asks of any tale whether it was given; one false answer in forty gets through instead of one in six.
+- 15:40: a window broken after Rita is home is another story than one broken while she was out. The constable leaves her a note when he has his man. Once Frank has kept his word to a witness, that is what she tells. `samples/` holds three evenings to read, made by `node check/build.mjs`.
 - No helper could be started from this session. `FOR-A-FRESH-READER.md` holds both tasks.
 
 ## Next, if this is picked up again
