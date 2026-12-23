@@ -61,7 +61,7 @@ export function read(text, S, D) {
     const w = R.wants.find((x) => x.any.some((p) => fitsIn(s, p)) && !(x.not && hit(s, x.not)));
     return out('want', { about: w ? w.kind : 'own' });
   }
-  let best = null, most = 0;
+  let best = null, most = 0, ownWords = 0;
   const weigh = (weight, a) => {
     if (weight > most) {
       most = weight;
@@ -76,6 +76,7 @@ export function read(text, S, D) {
     const w = weightOf(r.plain ? told : s, r.any);
     if (!w) continue;
     const own = w + (r.modes ? W.ownTalk : 0) + (r.with ? W.ownPerson : 0);
+    if (r.modes && r.with && w > ownWords) ownWords = w;
     if (r.act === 'blame') {
       // said to his own face: 'it was Darren', and not 'it was me, Darren'
       if (name && name.id === t.who && name.any.some((n) => hit(s, R.saidOf.map((p) => p.replace('#', n))))) weigh(own + W.name, () => out('blame', { about: t.who }));
@@ -90,7 +91,7 @@ export function read(text, S, D) {
   // a sum held out is an offer, however he puts it
   if (sum && hit(s, R.offers) && !hit(s, R.offersNot)) weigh(W.offer, () => out('pay', { pence: sum }));
   if (!asks && !hit(s, R.youNot)) weigh(weightOf(s, R.you) + W.name * (hit(s, R.you) ? 1 : 0), () => out('blame', { about: t.who }));
-  if (asks) weigh(topic ? topic.words + W.question : W.anyQuestion, () => out('ask', { about: about || (name ? (name.id === t.who ? 'self' : name.id) : 'other') }));
+  if (asks) weigh(topic ? topic.words + (ownWords >= topic.words ? 0 : W.question) : W.anyQuestion, () => out('ask', { about: about || (name ? (name.id === t.who ? 'self' : name.id) : 'other') }));
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
   // not enough of his words are known: the line most like it of those people have typed before
   if (most < W.sureFrom) {
