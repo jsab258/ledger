@@ -12,16 +12,26 @@ export function plain(text) {
   return s[s.length - 1] === ' ' ? s : s + ' ';
 }
 const hit = (s, phrases) => phrases.some((p) => (p[0] === '^' ? s.startsWith(' ' + p.slice(1) + ' ') : s.includes(' ' + p + ' ')));
+const wordsIn = (p) => p.split(' ').length;
+// A phrase anywhere in the line; with ^ only at its beginning, with $ only at its end.
+const fitsIn = (s, p) => (p[0] === '^' ? s.startsWith(' ' + p.slice(1) + ' ') : p.endsWith('$') ? s.endsWith(' ' + p.slice(0, -1) + ' ') : s.includes(' ' + p + ' '));
+// How many of the line's words belong to these phrases. A phrase inside a longer one that also fits is not counted twice.
+function weightOf(s, phrases) {
+  const got = phrases.filter((p) => fitsIn(s, p)).map((p) => p.replace(/[\^$]/g, ''));
+  return got.filter((p, i) => !got.some((q, k) => k !== i && (' ' + q + ' ').includes(' ' + p + ' ') && (q !== p || k < i))).reduce((n, p) => n + wordsIn(p), 0);
+}
 export function topicOf(s, R) {
-  let found = null, where = -1;
+  let found = null, best = 0, where = -1;
   for (const t of R.topics) for (const w of t.any) {
     const i = s.lastIndexOf(' ' + w + ' ');
-    if (i > where) {
+    if (i < 0) continue;
+    if (wordsIn(w) > best || (wordsIn(w) === best && i > where)) {
+      best = wordsIn(w);
       where = i;
       found = t.about;
     }
   }
-  return found;
+  return found && { about: found, words: best };
 }
 export function sumIn(s, R, N) {
   for (const w of s.split(' ')) {
@@ -31,36 +41,84 @@ export function sumIn(s, R, N) {
   }
   return null;
 }
-// What he may be saying, in the talk he is in.
+// What he may be saying, in the talk he is in. Every act that fits is weighed by how many of his words are its own.
 export function read(text, S, D) {
-  const R = D.words.reading, N = D.numbers, s = plain(text), t = S.talk;
+  const R = D.words.reading, N = D.numbers, W = N.talk.read, t = S.talk;
+  let s = plain(text);
+  for (const [long, brief] of R.brief) s = s.split(' ' + long + ' ').join(brief ? ' ' + brief + ' ' : ' ');
   const out = (act, o) => Object.assign({ act, about: null, pence: null, words: text.trim(), own: text.trim(), hands: false, id: null }, o || {});
   if (s === ' ') return out('nothing', { words: null });
   // where he was before the boat is never said, whatever is typed
   if (hit(s, R.past)) return out('past', { words: D.words.phrases.turnedaside, own: null, past: true });
-  // in the talk where he is asked what he wants, any plain sentence is his answer
-  const about = topicOf(s, R), name = R.people.find((p) => hit(s, p.any)), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
+  const heard = topicOf(s, R), topic = heard && heard.about === t.who && !text.includes('?') ? null : heard, about = topic && topic.about, name = R.people.find((p) => hit(s, p.any)), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
+  // what he states, apart from what he asks: only a statement owns up, names a man or says goodbye
+  let told = ' ';
+  for (const part of text.split(/(?<=[.?!])\s+/)) if (!part.trim().endsWith('?') && !hit(plain(part), R.asks)) told += plain(part).trim() + ' ';
+  for (const [long, brief] of R.brief) told = told.split(' ' + long + ' ').join(brief ? ' ' + brief + ' ' : ' ');
   if (t.mode === 'count' && S.count && S.count.step === 'line' && !asks) return out('line');
+  // in the talk where he is asked what he wants, any plain sentence is his answer
   if (t.mode === 'want' && !S.want.kind && !asks && !hit(s, R.leave)) {
     const w = R.wants.find((x) => hit(s, x.any));
     return out('want', { about: w ? w.kind : 'own' });
   }
-  if (!asks && hit(s, R.you)) return out('blame', { about: t.who });
-  for (const r of R.acts) {
-    if (r.modes && !r.modes.includes(t.mode)) continue;
-    if (r.with && !r.with.includes(t.who)) continue;
-    if (!hit(s, r.any)) continue;
-    if (r.and && !hit(s, r.and)) continue;
-    if (r.not && hit(s, r.not)) continue;
-    if (r.act === 'blame') {
-      if (!name || name.id === 'frank') continue;
-      return out('blame', { about: name.id });
+  let best = null, most = 0;
+  const weigh = (weight, a) => {
+    if (weight > most) {
+      most = weight;
+      best = a;
     }
-    if (r.act === 'pay') return out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice) });
-    return out(r.act, { about: r.about || about });
+  };
+  for (const r of R.acts) {
+    if ((r.modes && !r.modes.includes(t.mode)) || (r.with && !r.with.includes(t.who)) || (r.not && hit(s, r.not))) continue;
+    const w = weightOf(r.plain ? told : s, r.any);
+    if (!w) continue;
+    const own = w + (r.modes ? W.ownTalk : 0) + (r.with ? W.ownPerson : 0);
+    if (r.act === 'blame') {
+      if (name && name.id !== 'frank' && !(name.id === t.who && asks)) weigh(own + W.name, () => out('blame', { about: name.id }));
+    } else if (r.act === 'pay') weigh(own, () => out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice) }));
+    else weigh(own, () => out(r.act, { about: r.about || about || null }));
   }
-  if (asks) return out('ask', { about: about || (name ? name.id : 'other') });
-  if (name && hit(s, R.did)) return out('blame', { about: name.id });
-  if (about) return out('ask', { about });
-  return out('small');
+  if (!asks && !hit(s, R.youNot)) weigh(weightOf(s, R.you) + W.name * (hit(s, R.you) ? 1 : 0), () => out('blame', { about: t.who }));
+  if (asks) weigh(topic ? topic.words + W.question : W.anyQuestion, () => out('ask', { about: about || (name ? name.id : 'other') }));
+  else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
+  // not enough of his words are known: the line most like it of those people have typed before
+  if (most < W.sureFrom) {
+    const l = likest(s, R, (act) => act === 'ask' || act === 'small' || (R.acts.some((r) => r.act === act && (!r.modes || r.modes.includes(t.mode)) && (!r.with || r.with.includes(t.who))) && !(asks && R.acts.some((r) => r.act === act && r.plain))), N);
+    if (l && l.like >= (wordsIn(s.trim()) > W.fewWords ? W.likeFrom : W.likeFewFrom)) {
+      const who = l.about || about || null;
+      return out(l.act, { about: l.act === 'ask' ? who || 'other' : who, pence: l.act === 'pay' ? sum || Math.min(S.frank.pence, N.witness.jasonPrice) : null });
+    }
+  }
+  return best ? best() : out('small');
+}
+// ---------- the likest line ----------
+function rootOf(w, N) {
+  const L = N.talk.read.rootLongerThan;
+  if (w.length <= L) return w;
+  for (const e of ['ing', 'ed', 's']) if (w.endsWith(e) && !w.endsWith('ss')) return w.slice(0, -e.length);
+  return w;
+}
+function partsOf(s, N) {
+  const w = s.trim().split(' ').map((x) => rootOf(x, N)), out = {};
+  w.forEach((x, i) => {
+    out[x] = true;
+    if (i) out[w[i - 1] + ' ' + x] = true;
+  });
+  return Object.keys(out);
+}
+// Each line has its act; words that many lines share weigh little, a word only one has weighs most.
+function likest(s, R, may, N) {
+  const lines = R.heard.map((h) => ({ act: h.a, about: h.o || null, parts: partsOf(h.t, N) })), often = {};
+  for (const l of lines) for (const p of l.parts) often[p] = (often[p] || 0) + 1;
+  const weight = (p) => 1 / (1 + (often[p] || 0)), sum = (list) => list.reduce((n, p) => n + weight(p), 0), mine = partsOf(s, N), all = sum(mine);
+  let best = null, like = 0;
+  for (const l of lines) {
+    if (!may(l.act)) continue;
+    const both = sum(l.parts.filter((p) => mine.includes(p))), v = (both + both) / (all + sum(l.parts));
+    if (v > like) {
+      like = v;
+      best = { act: l.act, about: l.about, like: v };
+    }
+  }
+  return best;
 }
