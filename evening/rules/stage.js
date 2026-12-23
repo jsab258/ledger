@@ -233,9 +233,11 @@ export const nameOf = (D, id) => (D.people[id] ? D.people[id].name : D.words.phr
 export function filled(X, who, text) {
   if (!text.includes('{')) return text;
   const S = X.S, D = X.D, P = D.words.phrases;
-  const win = best(S, who, 'window', (h) => h.how !== 'guess') || best(S, who, 'owned') || best(S, who, 'window');
-  const want = best(S, who, 'want'), slots = win ? win.slots : {};
-  const crash = best(S, who, 'crash'), blow = best(S, who, 'blow'), blame = best(S, who, 'blame'), bribe = best(S, who, 'bribe');
+  const taleIsOwned = who === 'brenda' && S.brenda && S.brenda.kind === 'owned';
+  const win = (taleIsOwned && best(S, who, 'owned')) || best(S, who, 'window', (h) => h.how !== 'guess') || best(S, who, 'owned') || best(S, who, 'window');
+  // a line that names its source speaks of what was told; any other of the surest
+  const pick = (kind) => (text.includes('{' + kind + 'src}') && best(S, who, kind, (h) => h.from)) || best(S, who, kind);
+  const slots = win ? win.slots : {}, want = pick('want'), crash = pick('crash'), blow = pick('blow'), blame = pick('blame'), bribe = best(S, who, 'bribe');
   const src = (h) => (h && h.from ? D.people[h.from].called : '');
   const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : P.want[(h && h.slots.kind) || S.want.kind] || '');
   const map = {
@@ -243,14 +245,17 @@ export function filled(X, who, text) {
     when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
     whenexact: slots.when && slots.when !== 'small hours' ? clockWords(slots.when, D) : P.smallhours,
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
-    want: gist(want), wantsrc: src(want), winsrc: src(win), crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
+    want: gist(want), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
     of: blame ? nameOf(D, blame.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: sumWords(S.frank.pence, D),
     short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: sumWords(Math.max(0, S.frank.pence - X.N.money.rent), D),
     words: S.want.words || '', message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
   };
-  const done = text.replace(/\{([a-z]+)\}/g, (_, k) => (map[k] === undefined ? '{' + k + '}' : map[k]));
+  const done = text.replace(/\{([a-z]+)\}/g, (_, k) => {
+    if (!map[k]) S.faults.push({ line: text, claims: 'nothing to put for ' + k, min: S.min });
+    return map[k] === undefined ? '{' + k + '}' : map[k];
+  });
   // a piece that opens a sentence takes a capital
   return done.replace(/(^|[.?!] )([a-z])/g, (_, a, b) => a + b.toUpperCase());
 }

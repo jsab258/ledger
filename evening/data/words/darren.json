@@ -29,7 +29,7 @@
   {"id":"darren.want.jibe.6","b":"want.jibe","if":"want:nothing","d":"from the edge of the light","t":"He wants nothing? Everybody wants something. I'll say he's thinking about it.","n":["ron:want.shift"],"c":"k:want"},
   {"id":"darren.night.open.1","b":"night.open","if":"w:frank","d":"by the phone box with a bag of chips, looking at the hole and then at Frank's pocket","t":"So listen, I've just walked past Rita's and there's a draught. I'm not asking. I've got nine pound in this pocket, that's all I'm saying, I've had it on me since ten o'clock.","c":"broken"},
   {"id":"darren.night.open.2","b":"night.open","if":"broken","d":"by the phone box with a bag of chips","t":"Have you seen Rita's? There's a hole in it. I never touched it, I've been up the lock-ups since seven, there's six people'll tell you.","c":"broken"},
-  {"id":"darren.night.open.3","b":"night.open","d":"by the phone box with a bag of chips","t":"You're up late. Have a chip. It's still there, you know, that watch, I just said goodnight to it.","c":"!gone"},
+  {"id":"darren.night.open.3","b":"night.open","d":"by the phone box with a bag of chips","t":"You're up late. Have a chip. It's still there, you know, that watch, I just said goodnight to it.","c":"!gone","if":"!gone"},
   {"id":"darren.night.bye.1","b":"night.bye","t":"Night, Mr Nowak. My mam locks up at eleven."},
   {"id":"darren.sell.1","b":"sell","if":"wed","d":"counts it out in ones and coins, and has the watch on his wrist before he has finished","t":"Seven, eight, and that's all tens, count it, nine. That's me and you square, not square, you know what I mean. I never saw you. I'm very good at it."},
   {"id":"darren.sell.2","b":"sell","d":"round the side of the wall, counting it into his hand","t":"Seven, eight, nine. Quick, put it away. I can get fourteen for ... no. I can't. I'd be lucky to get nine."},
@@ -94,6 +94,8 @@
   {"id":"darren.other.1","b":"other","t":"You've lost me, mate. Say it slower and I'll pretend."},
   {"id":"darren.bye.2","b":"bye","t":"See you, mate.","r":1,"p":-3},
   {"id":"darren.want.jibe.7","b":"want.jibe","if":"k:blow>darren","c":"k:want k:blow","p":3,"d":"with his sleeve against his mouth","t":"I've got it. I've got every word of that. I'll say I fell.","n":["ron:want.shift"]},
-  {"id":"darren.madeup.1","b":"madeup","t":"No, no, it's all right, everybody does. It was only the once. ... Is it still twenty-two?"}
+  {"id":"darren.madeup.1","b":"madeup","t":"No, no, it's all right, everybody does. It was only the once. ... Is it still twenty-two?"},
+  {"id":"darren.night.open.4","b":"night.open","r":1,"p":-2,"t":"Me again. You again. Chip?"},
+  {"id":"darren.back.open.6","b":"back.open","r":1,"p":-2,"t":"Still here. I'm generally still here."}
  ]
 }
