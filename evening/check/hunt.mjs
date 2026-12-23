@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { loadData, PEOPLE } from './load.mjs';
 import { evening, KIND_NAMES } from './players.mjs';
+import { HARD, hard } from './hard.mjs';
 const D = loadData(), args = process.argv.slice(2), check = args.includes('--check'), file = new URL('../cases/lines.json', import.meta.url);
 const tries = Number(args.find((a) => /^\d+$/.test(a)) || 60), part = (args.find((a) => /^\d+\/\d+$/.test(a)) || '0/1').split('/').map(Number);
 const book = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { note: 'One evening for every written line: [kind, seed] or [hunter, seed, the line he is after].', lines: {} };
@@ -31,7 +32,7 @@ function goalOf(l) {
 function writeBook() {
   writeFileSync(file, JSON.stringify(book, null, 1).replace(/\[\s+"/g, '["').replace(/,\s+(-?\d+),\s+"/g, ', $1, "').replace(/,\s+(\d+)\s+\]/g, ', $1]').replace(/"\s+\]/g, '"]') + '\n');
 }
-const play = (r) => (r[0] === 'hunter' ? evening('hunter', r[1], D, { goal: goalOf(L[r[2]]) }) : evening(r[0], r[1], D));
+const play = (r) => (r[0] === 'hard' ? hard(r[2], r[1]) : r[0] === 'hunter' ? evening('hunter', r[1], D, { goal: goalOf(L[r[2]]) }) : evening(r[0], r[1], D));
 if (args.includes('--merge')) {
   for (const f of ['0', '1']) { const u = new URL(`../../../lines.${f}.json`, import.meta.url); if (existsSync(u)) { const m = JSON.parse(readFileSync(u, 'utf8')); for (const id in m) if (L[id] && !book.lines[id]) book.lines[id] = m[id]; } }
   for (const id in book.lines) if (!L[id]) delete book.lines[id];
@@ -56,6 +57,7 @@ if (args.includes('--merge')) {
   if (!args.includes('--only')) for (let s = 1; s <= Math.min(tries, 40); s++) for (const k of KIND_NAMES.concat('prober')) if ((s + KIND_NAMES.indexOf(k)) % part[1] === part[0]) take(evening(k, s, D), [k, s]);
   const want = Object.keys(L).filter((id) => !book.lines[id] && !found[id]).filter((_, i) => i % part[1] === part[0]), none = [];
   for (const id of want) {
+    for (let s = 1; HARD[id] && s <= tries && !found[id]; s++) { const r = ['hard', s, id]; take(play(r), r); }
     for (let s = 1; s <= tries && !found[id]; s++) { const r = ['hunter', s, id]; take(play(r), r); }
     if (!found[id]) { none.push(id); console.log('  not yet: ' + id); }
     writeFileSync(new URL('../../../lines.' + part[0] + '.json', import.meta.url), JSON.stringify(found));

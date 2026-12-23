@@ -69,7 +69,7 @@
   {"id":"jason.again.1","b":"again","t":"I said.","r":1},
   {"id":"jason.other.1","b":"other","t":"Eh? You what?"},
   {"id":"jason.blameself.1","b":"blameself","t":"Me? I never! I never touched it! Did somebody say I did? Who said?"},
-  {"id":"jason.bye.2","b":"bye","t":"Yeah.","r":1,"p":-3},
+  {"id":"jason.bye.2","b":"bye","t":"Yeah.","r":1},
   {"id":"jason.madeup.1","b":"madeup","t":"Yeah, well. It hurt. I've told them I got one in and all, so don't you go round saying I never."},
   {"id":"jason.saw.open.4","b":"saw.open","if":"deed:blow k:blow>darren","c":"k:blow","d":"one foot on the pedal of his bike","t":"You just laid Darren out. He never even did nothing, he never does. I'm telling Danny. He likes Darren. He likes laughing at him."},
   {"id":"jason.saw.open.5","b":"saw.open","if":"deed:blow","c":"k:blow","d":"one foot on the pedal of his bike","t":"I saw that. I wasn't looking. I was, though, and you just went and hit 'em. Danny's going to like that."},
@@ -80,6 +80,12 @@
   {"id":"jason.saw.open.6","b":"saw.open","r":1,"p":-2,"t":"What? I'm going. I'm going now."},
   {"id":"jason.saw.open.7","b":"saw.open","if":"k:window deed:window","c":"k:window","d":"off the wall, both hands on his bike","t":"That was Rita's. You've just done Rita's! Danny looks after Rita's!"},
   {"id":"jason.saw.quiet.2","b":"saw.quiet","t":"He asks me what I saw. Every night, he asks me. What am I meant to say, nothing? He'd clip me."},
-  {"id":"jason.saw.pay.stops.2","b":"saw.pay.stops","c":"k:bribe","d":"looks both ways before he looks at it","t":"Is that for me? ... I've got bad eyes anyway. I'm supposed to wear glasses."}
+  {"id":"jason.saw.pay.stops.2","b":"saw.pay.stops","c":"k:bribe","d":"looks both ways before he looks at it","t":"Is that for me? ... I've got bad eyes anyway. I'm supposed to wear glasses."},
+  {"id":"jason.blame.nothing.1","b":"blame.nothing","t":"What's he done?","r":1},
+  {"id":"jason.bye.3","b":"bye","t":"Whatever.","r":1},
+  {"id":"jason.ask.other.3","b":"ask.other","t":"You what?","r":1},
+  {"id":"jason.ask.other.4","b":"ask.other","t":"Ask somebody else.","r":1},
+  {"id":"jason.small.3","b":"small","t":"So?","r":1},
+  {"id":"jason.small.4","b":"small","t":"Right.","r":1}
  ]
 }

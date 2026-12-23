@@ -8,6 +8,7 @@ import { flow, owe } from './money.js';
 import { suspects } from './suspect.js';
 import { takesTwenty } from './scenes_firm.js';
 import { roll } from './base.js';
+import { plain } from './hear.js';
 
 // ---------- Rita ----------
 // Whom she suspects, from what she holds, and nothing else. The guess is a record of its own, with its reasons.
@@ -322,6 +323,7 @@ export const DANNY = {
     }
     const key = S.danny ? S.danny.thing : 'nothing';
     if (['truth', 'deny', 'blame', 'threaten', 'sorry'].includes(A.act)) {
+      if (A.act === 'truth' && !A.id && !S.did.broke && !S.did.blow && !X.D.words.reading.stands.some((w) => plain(A.words || '').includes(' ' + w + ' '))) return void generic(X, 'danny', A); // he owns up to something that never happened
       if (A.act === 'truth' && S.did.broke) ownsUp(X, 'danny');
       if (A.act === 'deny') denies(X, 'danny');
       if (A.act === 'blame' && A.about === 'danny') return void generic(X, 'danny', A);
@@ -391,7 +393,7 @@ export const BRENDA = {
       moment(X, 'put Brenda right and gave himself away');
       return void sayFirst(X, 'brenda', ['ride.correct']);
     }
-    if (m === 'ride' && A.act === 'whotold') return void sayFirst(X, 'brenda', ['ride.whotold']);
+    if (m === 'ride' && A.act === 'whotold') return void (h ? sayFirst(X, 'brenda', ['ride.whotold']) : generic(X, 'brenda', { act: 'ask', about: 'other' }));
     generic(X, 'brenda', A);
     if (['hit', 'shove'].includes(A.act)) {
       S.did.brendarefused = true;

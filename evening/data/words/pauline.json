@@ -105,6 +105,17 @@
   {"id":"pauline.bye.2","b":"bye","t":"Ta-ra, car two.","r":1,"p":-3},
   {"id":"pauline.madeup.1","b":"madeup","t":"I've still got the shape of the headset on my ear. ... All right. I'm moving my chair, though."},
   {"id":"pauline.last.open.4","b":"last.open","if":"at:mickeys|at:rank","d":"writing with one hand and waving with the other","t":"Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping."},
-  {"id":"pauline.last.yes.2","b":"last.yes","t":"Sixteen hundred, Laverack, car two. I'm using the good pen."}
+  {"id":"pauline.last.yes.2","b":"last.yes","t":"Sixteen hundred, Laverack, car two. I'm using the good pen."},
+  {"id":"pauline.blame.nothing.1","b":"blame.nothing","t":"Did what, car two? Nothing's come over.","r":1},
+  {"id":"pauline.idle.open.2","b":"idle.open","t":"Be quick, car two, I've a woman at the station with a parrot.","r":1},
+  {"id":"pauline.idle.open.3","b":"idle.open","t":"What is it, car two? Talk over me, I'm used to it.","d":"a pencil behind her ear and another in her hand","r":1},
+  {"id":"pauline.idle.open.4","b":"idle.open","t":"If it's a fare you're after, so is Terry, and he asked nicer.","r":1},
+  {"id":"pauline.idle.open.5","b":"idle.open","t":"Go on. They can wait, they've been waiting.","d":"covers the microphone with her palm","r":1},
+  {"id":"pauline.idle.bye.2","b":"idle.bye","t":"Ta-ra. ... Terry, is that you breathing?","r":1},
+  {"id":"pauline.idle.bye.3","b":"idle.bye","t":"Off you go, car two. I've lost my place now.","r":1},
+  {"id":"pauline.ask.other.3","b":"ask.other","t":"Ask Kevin, he's an opinion on everything. ... Yes, you have.","r":1},
+  {"id":"pauline.ask.other.4","b":"ask.other","t":"I only know what comes through this.","r":1},
+  {"id":"pauline.small.3","b":"small","t":"Go on, I'm listening, I'm just not looking.","r":1},
+  {"id":"pauline.small.4","b":"small","t":"You don't say. ... Mickey's, hello?","r":1}
  ]
 }

@@ -97,6 +97,14 @@
   {"id":"darren.madeup.1","b":"madeup","t":"No, no, it's all right, everybody does. It was only the once. ... Is it still twenty-two?"},
   {"id":"darren.night.open.4","b":"night.open","r":1,"p":-2,"t":"Me again. You again. Chip?"},
   {"id":"darren.back.open.6","b":"back.open","r":1,"p":-2,"t":"Still here. I'm generally still here."},
-  {"id":"darren.sell.3","b":"sell","if":"wed","t":"Is it him? It is, it's got the letters. Hold my chips. Seven, eight, and there's nine, and I never had it off you, I found it, I found it in a taxi. No. Not in a taxi."}
+  {"id":"darren.sell.3","b":"sell","if":"wed","t":"Is it him? It is, it's got the letters. Hold my chips. Seven, eight, and there's nine, and I never had it off you, I found it, I found it in a taxi. No. Not in a taxi."},
+  {"id":"darren.blame.nothing.1","b":"blame.nothing","t":"Who did? Did what? How's nobody told me?","r":1},
+  {"id":"darren.idle.open.3","b":"idle.open","t":"What have you heard? I'll swap you.","r":1},
+  {"id":"darren.idle.open.4","b":"idle.open","t":"Go on, then. I'm not going anywhere.","r":1},
+  {"id":"darren.idle.bye.2","b":"idle.bye","t":"Yeah, no, yeah. See you.","r":1},
+  {"id":"darren.ask.other.3","b":"ask.other","t":"No idea. I'll ask. I'll say it's for me.","r":1},
+  {"id":"darren.ask.other.4","b":"ask.other","t":"I know a bloke who'd know.","r":1},
+  {"id":"darren.small.3","b":"small","t":"That's what I say.","r":1},
+  {"id":"darren.small.4","b":"small","t":"Go on, I'm listening, I'm always listening.","r":1}
  ]
 }

@@ -96,6 +96,16 @@
   {"id":"ron.blameself.1","b":"blameself","t":"No, boss."},
   {"id":"ron.want.open.2","b":"want.open","if":"k:blow>darren","c":"k:blow","d":"gets a hand under Darren's arm and stands him up","t":"He'll have a lip on him tomorrow. ... They ask me what you want, boss. At the caff, and on the quay. I could say that, or you can give me summat better.","p":1},
   {"id":"ron.want.shift.2","b":"want.shift","if":"k:blow>darren","t":"Get off home, Darren.","p":1},
-  {"id":"ron.madeup.1","b":"madeup","t":"I've had worse off a crate, boss. ... Not off you."}
+  {"id":"ron.madeup.1","b":"madeup","t":"I've had worse off a crate, boss. ... Not off you."},
+  {"id":"ron.blame.nothing.1","b":"blame.nothing","t":"Did what, boss?","r":1},
+  {"id":"ron.idle.open.4","b":"idle.open","t":"Now then, boss.","r":1},
+  {"id":"ron.idle.open.5","b":"idle.open","t":"Boss?","d":"moves his cap back an inch","r":1},
+  {"id":"ron.idle.open.6","b":"idle.open","t":"There's tea in the flask. It's been in since dinner.","r":1},
+  {"id":"ron.idle.bye.2","b":"idle.bye","t":"Right, boss.","r":1},
+  {"id":"ron.idle.bye.3","b":"idle.bye","t":"I'll be on the door.","r":1},
+  {"id":"ron.ask.other.3","b":"ask.other","t":"Never asked, boss.","r":1},
+  {"id":"ron.ask.other.4","b":"ask.other","t":"That's not one for me.","r":1},
+  {"id":"ron.small.2","b":"small","t":"Happen.","r":1},
+  {"id":"ron.small.3","b":"small","t":"If you like, boss.","r":1}
  ]
 }

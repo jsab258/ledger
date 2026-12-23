@@ -110,7 +110,7 @@
   {"id":"rita.blame.1","b":"blame","t":"{of}? What's it to me?","c":"k:blame"},
   {"id":"rita.help.1","b":"help","t":"What would you want for it?"},
   {"id":"rita.hit.1","b":"hit","d":"against her own grille, her glasses hanging off one ear","t":"That'll cost you. ... I'm not being clever. I'm telling you there's a price.","c":"k:blow"},
-  {"id":"rita.bye.1","b":"bye","t":"Good morning."},
+  {"id":"rita.bye.1","b":"bye","t":"Good morning.","if":"!dark"},
   {"id":"rita.bye.2","b":"bye","if":"dark","t":"Goodnight, Mr Nowak."},
   {"id":"rita.enough.1","b":"enough","t":"I've a shop to open.","r":1},
   {"id":"rita.again.1","b":"again","t":"I've told you what I've told you.","r":1},
@@ -129,6 +129,13 @@
   {"id":"rita.boards.truth.8","b":"boards.truth","if":"w:frank","c":"k:owned","d":"takes the last nail out of her mouth","t":"Right. Then I needn't look sideways at everybody else. The watch, please. And there's twelve pounds in that window."},
   {"id":"rita.boards.truth.9","b":"boards.truth","c":"k:owned","t":"I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak."},
   {"id":"rita.boards.deny.3","b":"boards.deny","if":"broken","c":"k:denied","t":"I'll write that down. I write everything down. It's surprising what a thing's worth later."},
-  {"id":"rita.boards.help.3","b":"boards.help","t":"Take that end. No, that end. You've not done a lot of this."}
+  {"id":"rita.boards.help.3","b":"boards.help","t":"Take that end. No, that end. You've not done a lot of this."},
+  {"id":"rita.blame.nothing.1","b":"blame.nothing","t":"Did what? I've lost nothing. I count.","r":1},
+  {"id":"rita.boards.again.8","b":"boards.again","t":"Buying, selling, or stood about?","if":"!broken","r":1},
+  {"id":"rita.idle.bye.2","b":"idle.bye","t":"I'll be here. I'm always here.","r":1},
+  {"id":"rita.ask.other.3","b":"ask.other","t":"That's information. I'd have to charge.","r":1},
+  {"id":"rita.ask.other.4","b":"ask.other","t":"I don't deal in that.","r":1},
+  {"id":"rita.small.2","b":"small","t":"If you say so, Mr Nowak.","r":1},
+  {"id":"rita.small.3","b":"small","t":"Talk's the one thing I can't give you anything on.","r":1}
  ]
 }

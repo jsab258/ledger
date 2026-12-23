@@ -82,7 +82,7 @@
   {"id":"ada.idle.open.5","b":"idle.open","if":"thu night:ada:stops","t":"I've not said a word. I had to keep my mouth shut in the pension queue, and it's not natural to me."},
   {"id":"ada.idle.open.6","b":"idle.open","if":"thu tea","t":"You're in the wrong day for tea. Mickey came Thursdays. ... Well, it is Thursday. I've only the one cup clean."},
   {"id":"ada.idle.open.7","b":"idle.open","if":"thu","t":"Good morning, Mr Nowak.","p":-1},
-  {"id":"ada.idle.bye.1","b":"idle.bye","t":"Good day to you."},
+  {"id":"ada.idle.bye.1","b":"idle.bye","t":"Good day to you.","if":"!dark"},
   {"id":"ada.idle.bye.2","b":"idle.bye","if":"dark","t":"Goodnight, Mr Nowak."},
   {"id":"ada.give.1","b":"give","d":"turns it over to read the back","t":"That's Mickey's. I'll keep it dry. I'd rather you told me where it's been, and I think I can work it out.","c":"w:ada"},
   {"id":"ada.ask.mickey.1","b":"ask.mickey","t":"He came Thursdays at half past two and he went at four."},
@@ -179,6 +179,11 @@
   {"id":"ada.door.enough.2","b":"door.enough","t":"My feet are cold, Mr Nowak. Goodnight."},
   {"id":"ada.toolate.open.4","b":"toolate.open","if":"k:window:saw k:frank deed:window","c":"k:window k:frank rang:ada","t":"I've done it. If you'd come over two minutes sooner you'd have caught me with it in my hand. I don't say I'd have put it down."},
   {"id":"ada.morning.open.8","b":"morning.open","if":"rang:ada","d":"buttoning her good coat","t":"They've asked me for nine o'clock, and I've never been late for anything. What is it?"},
-  {"id":"ada.after.open.4","b":"after.open","if":"signed:ada","t":"I've been, and I've signed. He'd a very slow pencil."}
+  {"id":"ada.after.open.4","b":"after.open","if":"signed:ada","t":"I've been, and I've signed. He'd a very slow pencil."},
+  {"id":"ada.blame.nothing.1","b":"blame.nothing","t":"Has somebody done something? It's news to me, and I've a good window.","r":1},
+  {"id":"ada.small.3","b":"small","t":"So you say, Mr Nowak.","r":1},
+  {"id":"ada.ask.other.3","b":"ask.other","t":"I've never had cause to find out.","r":1},
+  {"id":"ada.ask.other.4","b":"ask.other","t":"You'd want the library for that, and it's shut Wednesdays.","r":1},
+  {"id":"ada.small.4","b":"small","t":"If you like, Mr Nowak.","r":1}
  ]
 }

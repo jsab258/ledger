@@ -160,6 +160,7 @@ export function tokens(X, who) {
   on('waited', S.did.waited);
   on('step:' + (S.count && S.talk && S.talk.mode === 'count' ? S.count.step : 'none'), true);
   on('tells:' + (S.brenda ? S.brenda.kind : 'nothing'), true);
+  on('told:tale', S.brenda && (heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || {}).from);
   if (S.talk) {
     on('talk:' + S.talk.mode, true);
     on('with:' + S.talk.who, true);
@@ -265,7 +266,7 @@ export function filled(X, who, text) {
     when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
     whenexact: slots.when && slots.when !== 'small hours' ? clockWords(slots.when, D) : P.smallhours,
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
-    want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
+    want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
     of: blame ? nameOf(D, blame.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: sumWords(S.frank.pence, D),

@@ -78,6 +78,7 @@ export function answer(X, A) {
   if (A.words) put(X, { do: 'say', who: 'frank', to: t.who, text: A.words, aloud: 'talk' });
   X.replying = t.who;
   if (A.past) return void generic(X, t.who, A);
+  if (A.act === 'blame' && A.about !== t.who && !S.did.broke && !S.did.blow) return void generic(X, t.who, { act: 'blamesnothing' });
   SCENES[t.who].answer(X, A);
   if (S.talk && S.talk === t && t.idle > X.N.talk.patience) {
     sayFirst(X, t.who, [t.mode + '.enough', 'enough']);
@@ -118,6 +119,10 @@ export function generic(X, who, A) {
     warm(X, who, -X.N.word.lieCosts);
     moment(X, 'told ' + who + ' it was ' + who);
     speak('blameself');
+  } else if (A.act === 'blamesnothing') {
+    // a name given for something that never happened: it goes nowhere
+    t.idle += 1;
+    speak('blame.nothing');
   } else if (A.act === 'blame') {
     blames(X, who, A.about || 'darren');
     speak('blame.' + A.about, 'blame');

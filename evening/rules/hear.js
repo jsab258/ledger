@@ -78,6 +78,8 @@ export function read(text, S, D) {
     } else if (r.act === 'pay') weigh(own, () => out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice) }));
     else weigh(own, () => out(r.act, { about: r.about || about || null }));
   }
+  // a sum held out is an offer, however he puts it
+  if (sum && hit(s, R.offers) && !hit(s, R.offersNot)) weigh(W.offer, () => out('pay', { pence: sum }));
   if (!asks && !hit(s, R.youNot)) weigh(weightOf(s, R.you) + W.name * (hit(s, R.you) ? 1 : 0), () => out('blame', { about: t.who }));
   if (asks) weigh(topic ? topic.words + W.question : W.anyQuestion, () => out('ask', { about: about || (name ? name.id : 'other') }));
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));

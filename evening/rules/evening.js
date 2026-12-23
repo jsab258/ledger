@@ -9,7 +9,7 @@ import { put, later, at, wed, whereIs, awake, atWindow, person, inStreet, canSee
 import { breaks, takesWatch, watchGoes, watched, look, strikes, noise } from './deeds.js';
 import { setsOff, atTheBox, turnsHome, rings, called, rodeOff, live, inHisSight } from './walks.js';
 import { openTalk, menu, chosen, typed } from './talk.js';
-import { hurt } from './scenes_street.js';
+import { hurt, struckToday } from './scenes_street.js';
 import { hisPost } from './scenes_firm.js';
 import { ritaThinks, dannyHolds } from './scenes_trade.js';
 import { noteDown, learns, lineOf } from './ledger.js';
@@ -474,7 +474,7 @@ const WHAT = {
       r.stage = 'signing';
       person(X, who).put = { at: 'road', until: X.N.day.signersBack, walking: true };
       put(X, { do: 'person', who, what: 'goes off towards the station with a hat on' });
-      if (inHisSight(X, who) || ['mickeys', 'rank'].includes(S.frank.at)) noteDown(S, 'day', 'leaves:' + who, { line: 'signing', fill: { who }, ink: false });
+      if (inHisSight(X, who) || ['mickeys', 'rank'].includes(S.frank.at)) noteDown(S, 'day', 'leaves:' + who, { line: who === 'peart' ? 'signing.peart' : 'signing', fill: { who }, ink: false });
       X.stops = true;
     }
   },
@@ -548,7 +548,7 @@ const WHAT = {
   },
   afternoon(X) {
     const S = X.S;
-    if (S.did.arrested && !S.did.anotherdeed) return;
+    if (S.did.arrested && !S.did.anotherdeed && !struckToday(X)) return;
     if (S.did.signednamed || S.officer.calls.length || S.did.signed) S.did.constablewaits = true;
   },
   card(X) {

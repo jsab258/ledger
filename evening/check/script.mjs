@@ -38,6 +38,7 @@ export class Evening {
   }
   until(min, stop) {
     let n = 0;
+    if (stop && stop(this)) return this;
     while (this.S.min < min && !this.S.over && n < 400) {
       n += 1;
       if (this.S.talk) this.talk();
@@ -50,7 +51,7 @@ export class Evening {
     this.talk();
     this.until(1066, (e) => e.S.talk && e.S.talk.who === 'pauline').pick('yes').talk();
     this.do({ go: 'rank' }).until(1112, (e) => e.S.talk);
-    if (this.S.talk && this.S.talk.who === 'darren') this.pick('news').talk();
+    if (this.S.talk && this.S.talk.who === 'darren') { this.pick('news'); for (let i = 0; i < 6 && this.S.talk && this.S.talk.who === 'darren'; i++) this.pick('leave', 'keep'); }
     if (!this.S.talk) this.until(1140, (e) => e.S.talk);
     if (this.S.talk && this.S.talk.who === 'ron') this.pick('want:' + (want || 'hook')).talk();
     return this;

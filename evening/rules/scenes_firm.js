@@ -180,7 +180,7 @@ function countAnswer(X, A) {
   }
   if (c.step === 'line') {
     if (['blank', 'line', 'truth', 'other', 'small', 'nothing', 'deny', 'blame'].includes(A.act)) {
-      c.line = A.act === 'blank' || A.act === 'nothing' ? null : A.own || A.words;
+      c.line = A.act === 'blank' || A.act === 'nothing' ? null : asWritten(A.own || A.words);
       if (A.act === 'truth' && S.did.broke) ownsUp(X, who);
       if (A.act === 'blame') blames(X, who, A.about || 'darren');
       noteDown(S, 'day', 'lastline', { line: c.line ? 'last.words' : 'last.blank', fill: { words: c.line } });
@@ -195,6 +195,11 @@ function countAnswer(X, A) {
     }
   }
   generic(X, who, A);
+}
+// What goes in the book is what he wants put there, without the telling her to.
+function asWritten(words) {
+  const w = String(words || '').trim().replace(/^(please )?(just )?put( down)?:? /i, '');
+  return w ? w.slice(0, 1).toUpperCase() + w.slice(1) : null;
 }
 export function takesTwenty(X) {
   const S = X.S;

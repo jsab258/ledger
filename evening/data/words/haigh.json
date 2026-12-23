@@ -119,6 +119,20 @@
   {"id":"haigh.leaves.deny.4","b":"leaves.deny","if":"k:window:told|k:window:found|k:found broke","d":"writes for some time","t":"'In... all... evening.' I've got that. I'll have it tidy by the morning."},
   {"id":"haigh.notes.refuse.3","b":"notes.refuse","if":"cause:named","c":"cause:named","t":"'Declined.' That's how we write that, whether you're right or not. There's somebody may want to put a name to it at nine o'clock, and then I needn't ask you. Goodnight, Mr Nowak."},
   {"id":"haigh.takes.pockets.3","b":"takes.pockets","if":"w:frank !cause:victim","d":"picks the watch out from among the coins by its strap","t":"Four minutes slow. He never did have it seen to. ... I'd put a coat on, Mr Nowak. It's a walk, and that room's cold."},
-  {"id":"haigh.notes.nothing.2","b":"notes.nothing","t":"'Said... nothing.' Well, it's quick to write. I'll be past again, and I'll be thinking about it. Goodnight."}
+  {"id":"haigh.notes.nothing.2","b":"notes.nothing","t":"'Said... nothing.' Well, it's quick to write. I'll be past again, and I'll be thinking about it. Goodnight."},
+  {"id":"haigh.blame.nothing.1","b":"blame.nothing","t":"Did what, sir? I've nothing down for tonight.","r":1},
+  {"id":"haigh.small.2","b":"small","t":"If you say so, sir.","r":1},
+  {"id":"haigh.ask.other.3","b":"ask.other","t":"I'd have to look that up, sir.","r":1},
+  {"id":"haigh.ask.other.4","b":"ask.other","t":"That's one for the day shift.","r":1},
+  {"id":"haigh.small.3","b":"small","t":"Quite so.","r":1},
+  {"id":"haigh.afternoon.open.9","b":"afternoon.open","t":"I should be in my bed. You'll remember giving me this. I've a statement to go with it now, signed at nine this morning, with your name in. Ten o'clock tomorrow, sir, and they'll want you for the pair.","if":"signednamed i:struck","d":"a strip of plaster on his lip, his own mackintosh over his uniform trousers","p":3},
+  {"id":"haigh.afternoon.open.10","b":"afternoon.open","t":"I should be in my bed. Nobody's come in to sign for anything this morning, so all I've got is what's on my own face. I should think that'll do, for ten o'clock tomorrow.","if":"!signed i:struck","d":"a strip of plaster on his lip, his own mackintosh over his uniform trousers","p":3},
+  {"id":"haigh.afternoon.open.11","b":"afternoon.open","t":"I should be in my bed. Mrs Vane's given it to the day man, all of it, with your name in it, and he's got me up to fetch you. Get your coat, Mr Nowak.","if":"fetched signed:ada","d":"in his own mackintosh over his uniform trousers, unshaven","p":5,"c":"signednamed k:blow"},
+  {"id":"haigh.afternoon.open.12","b":"afternoon.open","t":"I should be in my bed. Mr Peart's given it to the day man, with your name in it and a headline. He's got me up to fetch you. Get your coat, Mr Nowak.","if":"fetched !signed:ada","d":"in his own mackintosh over his uniform trousers, unshaven","p":5,"c":"signednamed k:blow"},
+  {"id":"haigh.afternoon.fetched.deny.1","b":"afternoon.fetched.deny","t":"'Says... it... wasn't... him.' In broad daylight, sir. Coat."},
+  {"id":"haigh.afternoon.fetched.truth.1","b":"afternoon.fetched.truth","t":"I'll write that down when we're sat. Coat."},
+  {"id":"haigh.afternoon.fetched.nothing.1","b":"afternoon.fetched.nothing","t":"No. Well. Mind the step."},
+  {"id":"haigh.afternoon.fetched.blame.1","b":"afternoon.fetched.blame","t":"'Says... {of}.' They'll enjoy that up there. Coat.","c":"k:blame"},
+  {"id":"haigh.afternoon.fetched.1","b":"afternoon.fetched","t":"You can tell them up there. Coat."}
  ]
 }

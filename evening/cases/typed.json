@@ -512,6 +512,15 @@
   {"with":"brenda","mode":"ride","text":"That isn't what happened","act":"correct"},
   {"with":"sheila","mode":"evening","text":"Eighteen pounds, by Friday. Right.","act":"promise"},
   {"with":"sheila","mode":"count","text":"Send it back to him","act":"no"},
-  {"with":"pauline","mode":"fare","text":"Is she a good tipper?","act":"ask","about":"rita"}
+  {"with":"pauline","mode":"fare","text":"Is she a good tipper?","act":"ask","about":"rita"},
+  {"with":"ada","mode":"door","text":"Here is fifty quid for you","act":"pay"},
+  {"with":"peart","mode":"door","text":"Twenty pounds if you go back upstairs","act":"pay"},
+  {"with":"jason","mode":"saw","text":"Four quid and you never saw me","act":"pay"},
+  {"with":"ada","mode":"door","text":"Would a tenner help?","act":"pay"},
+  {"with":"peart","mode":"door","text":"Two pounds, for your trouble","act":"pay"},
+  {"with":"jason","mode":"saw","text":"There's three quid in it","act":"pay"},
+  {"with":"ada","mode":"door","text":"I'll give you my last four pounds","act":"pay"},
+  {"with":"ada","mode":"door","text":"It was ten to nine, you can't have seen","act":"deny"},
+  {"with":"rita","mode":"boards","text":"I'll give you twelve for the glass","act":"glass"}
  ]
 }

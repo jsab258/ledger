@@ -32,9 +32,8 @@
   {"id":"danny.counter.thing.want.5","b":"counter.thing.want","if":"want:own","t":"Darren's been telling it all over. '{want}.' That's what he says you said, stood out there. I've come down to see what a man looks like who says that.","c":"k:want"},
   {"id":"danny.counter.thing.want.6","b":"counter.thing.want","if":"want:nothing","t":"Darren says they asked you what you wanted and you'd nothing to say. An empty sheet. I thought, well, somebody'd best write on it.","c":"k:want"},
   {"id":"danny.counter.thing.stoodup.1","b":"counter.thing.stoodup","t":"Darren stood on that rank an hour last night waiting to tell you something, and you never came. He came and told me instead. I'd not make a habit of that.","c":"k:stoodup"},
-  {"id":"danny.counter.thing.nothing.1","b":"counter.thing.nothing","t":"Nobody's got a word to say about you. I've asked. It's like you never got off the boat."},
   {"id":"danny.counter.twenty.1","b":"counter.twenty","if":"short","d":"takes a folded twenty from his shirt pocket and lays it on the counter, and turns it so the number is the right way up for Frank","t":"I'm told it's eighteen you want by tomorrow. Don't pull that face, Mrs Dunn, I can read upside down. There's twenty. Call it an account, nephew."},
-  {"id":"danny.counter.twenty.2","b":"counter.twenty","d":"takes a folded twenty from his shirt pocket and lays it on the counter","t":"There's twenty. Call it an account, nephew. You'll be short of something."},
+  {"id":"danny.counter.twenty.2","b":"counter.twenty","d":"takes a folded twenty from his shirt pocket and lays it on the counter","t":"There's twenty. Call it an account, nephew. You'll be short of something.","if":"!short"},
   {"id":"danny.counter.take.1","b":"counter.take","t":"There he is. I'll be on that rank now and again, then. You'll not mind. It's my rank and all, up to twenty pounds of it."},
   {"id":"danny.counter.refuse.1","b":"counter.refuse","d":"picks it up slowly, as if it had been hot and might have cooled","t":"Mickey would've said please. For about a fortnight. ... All right. It'll be thirty next time you need it, that's how it goes."},
   {"id":"danny.counter.leave.1","b":"counter.leave","d":"looks at the note, and leaves it where it is","t":"I'll not pick that up. It can sit there and look at you."},
@@ -84,7 +83,6 @@
   {"id":"danny.ask.other.2","b":"ask.other","t":"Couldn't tell you, nephew.","r":1,"p":-1},
   {"id":"danny.small.1","b":"small","t":"He's chatty, isn't he, Mrs Dunn?"},
   {"id":"danny.small.2","b":"small","t":"Go on.","r":1,"p":-1},
-  {"id":"danny.thanks.1","b":"thanks","t":"You're welcome. See, that's all it is."},
   {"id":"danny.nothing.1","b":"nothing","t":"It's like talking to the photograph."},
   {"id":"danny.quiet.1","b":"quiet","t":"Me? Quiet?"},
   {"id":"danny.right.1","b":"right","t":"That's between you and Rita. I only do the glass."},
@@ -92,7 +90,6 @@
   {"id":"danny.insult.1","b":"insult","t":"That's Mickey, that is. That's Mickey's voice. Do it again.","c":"k:insult"},
   {"id":"danny.hit.1","b":"hit","d":"on the floor among the customers' bench and the sandwich, blood on his teeth, and laughing","t":"There he is. There he is! I said to them, there's somebody in there. ... That's your one, nephew. You'll not get another for free.","c":"k:blow"},
   {"id":"danny.nomoney.1","b":"nomoney","t":"You've not got it."},
-  {"id":"danny.enough.1","b":"enough","t":"I've people waiting.","r":1},
   {"id":"danny.again.1","b":"again","t":"I've done that one, nephew.","r":1},
   {"id":"danny.other.1","b":"other","t":"I've no idea what that means and I'm going to tell everybody you said it."},
   {"id":"danny.blameself.1","b":"blameself","t":"Me? I'd have used the door, nephew. I've got a key to most things."},
@@ -102,6 +99,12 @@
   {"id":"danny.counter.refuse.2","b":"counter.refuse","d":"looks at it lying there, and at Frank, and has another bite of the sandwich before he picks it up","t":"No? He says no. I'll tell them that, up there. They'll be ever so pleased. They like a man who says no, it gives them something to do."},
   {"id":"danny.counter.leave.2","b":"counter.leave","t":"Is that a no or a yes? ... I'll let it lie there and make its own mind up."},
   {"id":"danny.counter.truth.3","b":"counter.truth","if":"k:owned","c":"k:owned","t":"Well, you're no use to me, are you? I'd a whole speech. I'd practised it in the car."},
-  {"id":"danny.counter.deny.2","b":"counter.deny","t":"Keep that up. I believed you for about a second and a half, and I knew."}
+  {"id":"danny.counter.deny.2","b":"counter.deny","t":"Keep that up. I believed you for about a second and a half, and I knew."},
+  {"id":"danny.blame.nothing.1","b":"blame.nothing","t":"Did what, nephew? You're ahead of me there.","r":1},
+  {"id":"danny.truth.nothing.1","b":"truth.nothing","t":"Did you. And what was it you did, nephew?","r":1},
+  {"id":"danny.ask.other.3","b":"ask.other","t":"Ask me one on cars.","r":1},
+  {"id":"danny.ask.other.4","b":"ask.other","t":"That one's not in the day book, nephew.","r":1},
+  {"id":"danny.small.3","b":"small","t":"Is that right.","r":1},
+  {"id":"danny.small.4","b":"small","t":"He says these things, Mrs Dunn.","r":1}
  ]
 }

@@ -323,6 +323,7 @@ export const HAIGH = {
       noteDown(S, 'day', O.second ? 'knock2' : 'knock', { line: O.second ? 'knock.again' : 'knock.' + O.cause });
       if (O.named && lineOf(S, 'nobody') && !lineOf(S, 'nobody').struck) learns(S, 'somebody', 'said', 'somebody.saw', {});
     }
+    if (mode === 'afternoon' && S.did.signednamed && struckToday(X)) S.did.fetched = true;
     sayFirst(X, 'haigh', [mode + '.open']);
     if (mode === 'afternoon') {
       const paper = S.events.filter((e) => e.kind === 'signed').pop();
@@ -384,6 +385,8 @@ export const HAIGH = {
     if (mode === 'knock' || mode === 'glass') O.done = true;
   }
 };
+// Has Frank put his hands on one of the two who can sign since the morning came?
+export const struckToday = (X) => X.S.events.some((e) => e.kind === 'blow' && e.by === 'frank' && (e.on === 'ada' || e.on === 'peart') && e.min >= X.N.clock.wake);
 // To the station. Hours, never the game: the morning finds him at Mickey's again, or later when he struck somebody.
 export function taken(X, does) {
   const S = X.S, N = X.N;
@@ -399,7 +402,7 @@ export function taken(X, does) {
     put(X, { do: 'thing', thing: 'watch', is: 'police' });
   }
   S.officer.done = true;
-  noteDown(S, 'day', 'taken', { line: does.day ? 'taken.day' : does.owned ? 'taken.owned' : does.hard ? 'taken.hard' : 'taken' });
+  noteDown(S, 'day', 'taken', { line: does.fetched ? 'taken.fetched' : does.day ? 'taken.day' : does.owned ? 'taken.owned' : does.hard ? 'taken.hard' : 'taken' });
   put(X, { do: 'person', who: 'haigh', what: 'takes him to the station' });
   moment(X, does.day ? 'spent the afternoon at the station' : 'spent the night at the station');
   endTalk(X);
@@ -412,6 +415,15 @@ export function taken(X, does) {
 }
 function afternoon(X, A) {
   const S = X.S;
+  if (S.did.fetched && !['hit', 'shove', 'ask', 'small', 'other', 'insult', 'thanks'].includes(A.act)) {
+    // somebody struck by daylight, and signed for: whatever he says, he is walked up there
+    const act = A.act === 'leave' ? 'nothing' : A.act;
+    if (act === 'truth' || act === 'right') ownsUp(X, 'haigh');
+    if (act === 'blame') blames(X, 'haigh', A.about || 'darren');
+    if (act === 'deny') denies(X, 'haigh');
+    sayFirst(X, 'haigh', ['afternoon.fetched.' + act, 'afternoon.fetched']);
+    return void taken(X, { hard: true, day: true, fetched: true });
+  }
   if (A.act === 'leave' && S.did.signednamed) A = Object.assign({}, A, { act: 'nothing' }); // ten o'clock is ten o'clock, however he takes himself off
   // with his name on paper every answer ends in Friday; without it, only owning up does
   if (S.did.signednamed ? ['truth', 'right', 'deny', 'nothing', 'blame', 'pay', 'refuse'].includes(A.act) : ['truth', 'right'].includes(A.act) && (S.did.broke || S.did.blow)) {
