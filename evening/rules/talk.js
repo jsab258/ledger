@@ -1,6 +1,6 @@
 // A talk, whoever it is with: what Frank may say or do next, his answer taken in, the other's line given. The clock
 // stands while it is open. Every talk can be left. What an answer does is settled in scenes*.js by the rules, never by the words.
-import { put, tokens, fits, say, sayFirst, warm, moment, person, later } from './stage.js';
+import { put, tokens, fits, say, sayFirst, warm, moment, person, later, sumWords } from './stage.js';
 import { threatens, offers, blames, denies, ownsUp, strikes, makesUp } from './deeds.js';
 import { SCENES } from './scenes.js';
 import { minutesIn } from './clock.js';
@@ -48,15 +48,17 @@ export function menu(X) {
   const says = all.filter((c) => !c.hands && c.a !== 'leave').sort(by).slice(0, X.N.talk.choicesAtMost);
   const does = all.filter((c) => c.hands).sort(by);
   const leave = all.filter((c) => c.a === 'leave').sort(by).slice(0, 1);
-  return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: Array.isArray(c.t) ? c.t[0] : c.t || null, hands: !!c.hands, leave: c.a === 'leave' }));
+  return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: own(X, Array.isArray(c.t) ? c.t[0] : c.t || null), hands: !!c.hands, leave: c.a === 'leave' }));
 }
+// What he is short of is said as it stands now.
+const own = (X, t) => t && t.replace('{short}', sumWords(Math.max(0, X.N.money.rent - X.S.frank.pence), X.D));
 // Taking one of them, or his own words read into the same shape (hear.js).
 export function chosen(X, id) {
   const c = X.D.words.frank.find((x) => x.id === id);
   if (!c) return false;
   X.S.talk.used[c.id] = true;
   X.S.asked[c.id] = (X.S.asked[c.id] || 0) + 1;
-  const words = Array.isArray(c.t) ? c.t[Math.floor(roll(X.S.seed, c.id + X.S.asked[c.id], X.N) * c.t.length)] : c.t || null;
+  const words = Array.isArray(c.t) ? c.t[Math.floor(roll(X.S.seed, c.id + X.S.asked[c.id], X.N) * c.t.length)] : own(X, c.t || null);
   answer(X, { act: c.a, about: c.o || null, pence: c.p === 'all' ? X.S.frank.pence : c.p ? X.N.money[c.p] || X.N.witness[c.p] : null, words, hands: !!c.hands, id: c.id });
   return true;
 }

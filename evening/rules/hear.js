@@ -50,7 +50,7 @@ export function read(text, S, D) {
   if (s === ' ') return out('nothing', { words: null });
   // where he was before the boat is never said, whatever is typed
   if (hit(s, R.past)) return out('past', { words: D.words.phrases.turnedaside, own: null, past: true });
-  const heard = topicOf(s, R), topic = heard && heard.about === t.who && !text.includes('?') ? null : heard, about = topic && topic.about, name = R.people.find((p) => hit(s, p.any)), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
+  const heard = topicOf(s, R), topic = heard && heard.about === t.who && !text.includes('?') ? null : heard, about = topic && topic.about, name = R.people.find((p) => p.any.some((w) => hit(s, [w, w + 's']))), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
   // what he states, apart from what he asks: only a statement owns up, names a man or says goodbye
   let told = ' ';
   for (const part of text.split(/(?<=[.?!])\s+/)) if (!part.trim().endsWith('?') && !hit(plain(part), R.asks)) told += plain(part).trim() + ' ';
@@ -74,7 +74,7 @@ export function read(text, S, D) {
     if (!w) continue;
     const own = w + (r.modes ? W.ownTalk : 0) + (r.with ? W.ownPerson : 0);
     if (r.act === 'blame') {
-      if (name && name.id !== 'frank' && !(name.id === t.who && asks)) weigh(own + W.name, () => out('blame', { about: name.id }));
+      if (name && name.id !== 'frank' && name.id !== t.who) weigh(own + W.name, () => out('blame', { about: name.id }));
     } else if (r.act === 'pay') weigh(own, () => out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice) }));
     else weigh(own, () => out(r.act, { about: r.about || about || null }));
   }
@@ -87,7 +87,10 @@ export function read(text, S, D) {
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
   // not enough of his words are known: the line most like it of those people have typed before
   if (most < W.sureFrom) {
-    const l = likest(s, R, (act) => act === 'ask' || act === 'small' || (R.acts.some((r) => r.act === act && (!r.modes || r.modes.includes(t.mode)) && (!r.with || r.with.includes(t.who))) && !(asks && R.acts.some((r) => r.act === act && r.plain))), N);
+    const may = (act) => act === 'ask' || act === 'small' || (R.acts.some((r) => r.act === act && !(r.not && hit(s, r.not)) && (!r.modes || r.modes.includes(t.mode)) && (!r.with || r.with.includes(t.who))) && !(asks && R.acts.filter((r) => r.act === act).every((r) => r.plain)));
+    let l = likest(s, R, may, N);
+    // what cannot be taken back is not guessed at
+    if (l && R.onlyPlain.includes(l.act) && l.like < W.likeGraveFrom) l = likest(s, R, (act) => may(act) && !R.onlyPlain.includes(act), N);
     if (l && l.like >= (wordsIn(s.trim()) > W.fewWords ? W.likeFrom : W.likeFewFrom)) {
       const who = l.about || about || null;
       return out(l.act, { about: l.act === 'ask' ? who || 'other' : who, pence: l.act === 'pay' ? sum || Math.min(S.frank.pence, N.witness.jasonPrice) : null });
