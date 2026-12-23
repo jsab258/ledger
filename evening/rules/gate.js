@@ -93,7 +93,8 @@ function given(news, may, share, D) {
 function untold(s, who, may, D) {
   const C = D.words.claims, words = plain(bareOf(s)).trim().split(' '), others = namesIn(s, D).filter((n) => !plain(D.people[who].name).includes(' ' + n + ' ') && !C.callsHim.includes(n));
   if (!others.length && !words.some((w) => C.wasWords.includes(w) || (w.endsWith('ed') && w.length > D.numbers.talk.read.rootLongerThan && !C.plainWords.includes(w)))) return null;
-  const own = plain(D.people[who].name).trim().split(' '), meat = words.filter((w, i) => w && !C.smallWords.includes(w) && !C.callsHim.includes(w) && !own.includes(w) && words.indexOf(w) === i).map((w) => rootOf(w, D.numbers));
+  const ofHimself = !others.length && !words.some((w) => C.others.includes(w)); // of himself alone: hearing and saying are no tale
+  const own = plain(D.people[who].name).trim().split(' '), meat = words.filter((w, i) => w && !C.smallWords.includes(w) && !C.callsHim.includes(w) && !own.includes(w) && !(C.softWords.includes(w) && ofHimself) && words.indexOf(w) === i).map((w) => rootOf(w, D.numbers));
   if (meat.length < 1 + 1) return null;
   const his = may.map((t) => plain(bareOf(t)).trim().split(' ').map((w) => rootOf(w, D.numbers)));
   if (his.some((l) => meat.filter((w) => l.includes(w)).length >= D.numbers.talk.gateSays * meat.length)) return null;
@@ -175,12 +176,12 @@ export function sheet(S, D, who) {
   const P = D.words.sheets[who], C = D.words.claims, K = C.knows, X = { S, D, N: D.numbers, out: [] }, T = tokens(X, who), knows = [], decided = [];
   const nm = (id) => (id === 'frank' ? 'Frank Nowak' : (D.people[id] && D.people[id].name) || D.words.phrases.names[id] || 'somebody');
   for (const h of heldBy(S, who)) {
-    const ev = S.events.find((e) => e.id === h.ev), say = K[h.kind];
+    const ev = S.events.find((e) => e.id === h.ev), say = h.how === 'guess' && h.kind === 'window' ? K[h.by ? 'guess' : 'guess:either'] : K[h.kind + ':' + (h.slots.how || ev.what)] || K[h.kind];
     if (!say) continue;
     const doer = !h.by ? (h.rung > 1 ? 'a man in a dark jacket' : 'somebody') : h.sure >= D.numbers.sure.nameHoldsFrom || h.how === 'party' ? nm(h.by) : h.by === 'frank' ? 'somebody from Mickey\'s' : 'some man';
     const how = { saw: 'saw it', heard: 'heard it', found: 'came on it afterwards', party: 'was there', told: 'had it from ' + (h.from ? nm(h.from) : 'somebody'), guess: 'only thinks so' }[h.how];
     const fill = { doer, on: nm(ev.on), of: nm(h.slots.of), how: D.words.phrases.how[h.slots.how] || '', took: D.words.phrases.took[h.slots.took] || C.tookUnknown, when: h.slots.when === 'small hours' ? C.smallHours : D.words.phrases.about + ' ' + clockWords(typeof h.slots.when === 'number' ? h.slots.when : ev.min, D), hit: h.slots.hit || '', words: h.slots.words && h.slots.words !== 'gist' ? h.slots.words : D.words.phrases.want[h.slots.kind] || '' };
-    const line = say.replace(/\{([a-z]+)\}/g, (_, k) => fill[k] || '').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1') + ' (' + how + (h.sure < D.numbers.sure.nameHoldsFrom ? ', and is not sure' : '') + ')';
+    const line = say.replace(/\{([a-z]+)\}/g, (_, k) => fill[k] || '').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1').replace(/\.\.$/, '.') + (h.how === 'guess' ? '' : ' (' + how + (h.sure < D.numbers.sure.nameHoldsFrom ? ', and is not sure' : '') + ')');
     if (!knows.includes(line)) knows.push(line);
   }
   for (const d of C.decided) if ((!d.who || d.who.includes(who)) && fits(d.if, T)) decided.push(d.t.replace('{short}', sumWords(Math.max(0, D.numbers.money.rent - S.frank.pence), D)));
