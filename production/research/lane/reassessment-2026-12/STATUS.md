@@ -31,3 +31,9 @@ Agreed with him on 22 December (REASSESSMENT-PREP-2026-12-22.md; his collected c
 - Meaning for the choice: the driving game's renderer has room left; looks are no reason to change it.
 - Tests, question 3 (first times, the report comes tonight): a room he walks into from the street about an hour of work, one more street of our own map about an hour of work, both finished; the new person (Ken) not finished, longer than either so far.
 - Movement: round 14, three fresh judges, the new man ahead in 16 of 18 votes.
+
+## 23 December, 17:50: the tests are answered; the fresh verdict and the ways are written
+- 4d, 4e, 4f: done. Tests' REPORT.md of 17:22 (C:\Users\Jafar\tests), being checked again by its own session until about 20:45.
+- 4g and 7: done at 17:40 by a session that had only the facts and his words: 7-VERDICT-FRESH.md, 8-WAYS-FRESH.md. It recommends: the evening now in the driving game, the night first; then the same night in Unreal for at most 21 hours in January; then choose. That moves his "no Unreal test now" and is his word to give.
+- 8: a second fresh session checks both papers since 17:48 (CHECK.md). Two first-time players (AI) play the written evening three times each at the same time: nobody but its maker had played it.
+- 9: the page, tonight, for Thursday morning.
