@@ -90,7 +90,7 @@ export function narrate(before, S, out, D, G, mem) {
       // windows come and go all evening: said only to a man who stands where he would be watching them
       if ((o.what === 'takes a place at the window' || o.what === 'leaves the window') && (S.did.broke || !['ritas', 'lane', 'box'].includes(S.frank.at) || daylight(now, D.numbers) === 'day')) continue;
       if (sees(S, D, o.who) || o.what.startsWith('goes down') || o.what === 'takes him to the station' || o.what === 'goes for her bus' || (o.what === 'rides off up the lane' && ['ritas', 'box', 'lane', 'rank', 'pearts', 'adas'].includes(S.frank.at))) {
-        const hurt = o.at === 'box' ? '|box' : S.people[o.who].did.struck ? '|hurt' : S.frank.at !== 'ritas' && o.what === 'comes to the window' ? '|far' : o.what === 'stands at the broken glass' && S.things.brokeAt > D.numbers.day.ritaBack ? '|down' : '', key = [hurt && o.who + '|' + o.what + hurt, dark && o.who + '|' + o.what + dark, o.who + '|' + o.what].find((k) => G.person[k] !== undefined), t = G.person[key];
+        const hurt = o.what === 'puts the telephone down' && o.at !== 'home' ? '|' + o.at : o.at === 'box' ? '|box' : S.people[o.who].did.struck ? '|hurt' : S.frank.at !== 'ritas' && o.what === 'comes to the window' ? '|far' : o.what === 'stands at the broken glass' && S.things.brokeAt > D.numbers.day.ritaBack ? '|down' : '', key = [hurt && o.who + '|' + o.what + hurt, dark && o.who + '|' + o.what + dark, o.who + '|' + o.what].find((k) => G.person[k] !== undefined), t = G.person[key];
         // the same thing seen again is not told again in the same words
         M.seen = M.seen || {};
         M.seen[key] = (M.seen[key] || 0) + 1;

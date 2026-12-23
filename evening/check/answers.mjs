@@ -16,6 +16,7 @@ for (const who of ['ada', 'peart']) for (const deed of DEEDS) for (const mode of
       const res = reached({ who, act: act === 'quiet' ? 'ask' : act, stage: mode === 'morning' ? 'morning' : 'night', rung, regard, nerve: P.nerve, law: P.law, greed: P.greed, serious: N.report[deed === 'window' ? 'theft' : 'assault'], menace, weeks, truth, sorry: false, blow: deed === 'blow', handsWatch: watch, waitsFrom: who === 'peart' ? W.peartWaitsFrom : W.waitsFrom, threatened }, N);
       hows.add(res.caught ? 'caught' : res.name === 'loses' ? 'loses' : mode === 'toolate' && res.tonight !== 'goes' && act !== 'threaten' ? 'toldalready' : res.signs === 'if' ? 'if' : res.tonight);
     }
+    if (act === 'right' && deed === 'blow') hows.add('gone'); // whom he struck is not there to be told (stillThere in scenes_street.js)
     for (const how of hows) {
       all += 1;
       for (const m of [mode, 'door']) made.add([who, m, act, how, deed].join('.'));

@@ -123,6 +123,7 @@ export function threatens(X, who) {
   S.menace = X.N.report.menace;
   person(X, who).did.threatened = true;
   person(X, who).afraid = yields(X.N.people[who].nerve, S.menace, X.N);
+  if (who === 'rita') later(X, X.N.day.ritaRingsAfter, 'ritaRingsOf', 'threat');
   moment(X, 'threatened ' + who);
   return person(X, who).afraid;
 }
@@ -140,7 +141,7 @@ export function offers(X, who, pence, taken) {
 }
 // He gives somebody else's name. The tale is his, and travels as his.
 export function blames(X, who, of) {
-  const S = X.S, ev = happened(S, 'blame', { on: null, of, at: S.frank.at });
+  const S = X.S, ev = happened(S, 'blame', { on: null, to: who, of, at: S.frank.at });
   hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party, slots: { of } }, X.N);
   for (const w of nearby(X, S.frank.at, who)) hold(S, w, ev, { how: 'heard', by: 'frank', sure: X.N.sure.heardSaid, slots: { of } }, X.N);
   person(X, who).did.blamed = true;
@@ -150,7 +151,7 @@ export function blames(X, who, of) {
   // the constable says he'll have a word, Danny says he'll ask, and Rita has a telephone: they do
   if (who === 'haigh' && of === 'darren' && S.min < X.N.clock.wake) later(X, X.N.day.haighAsksAfter, 'haighAsks', null);
   if (who === 'danny' && of === 'darren') later(X, X.N.day.dannyAsksAfter, 'dannyAsks', null);
-  if (who === 'rita' && of === 'jason') later(X, X.N.day.ritaRingsAfter, 'ritaRingsOfJason', null);
+  if (who === 'rita' && of === 'jason') later(X, X.N.day.ritaRingsAfter, 'ritaRingsOf', 'blame');
   moment(X, 'told ' + who + ' it was ' + of);
   return ev;
 }
@@ -163,6 +164,7 @@ export function denies(X, who) {
 }
 // Only asking counts too: whoever is asked can say that he asked.
 export function begs(X, who) {
+  if (best(X.S, who, 'begged')) person(X, who).did.askedtwice = true;
   hold(X.S, who, happened(X.S, 'begged', { on: who, at: X.S.frank.at }), { how: 'party', by: 'frank', sure: X.N.sure.party }, X.N);
   moment(X, 'asked ' + who + ' to keep quiet');
 }
@@ -181,8 +183,8 @@ export function ownsUp(X, who) {
   return ev;
 }
 // With no window broken there is only the blow to own.
-export function ownsBlow(X, who) {
-  const S = X.S, blow = S.events.filter((e) => e.kind === 'blow' && e.by === 'frank').pop();
+export function ownsBlow(X, who, which) {
+  const S = X.S, blow = which || S.events.filter((e) => e.kind === 'blow' && e.by === 'frank').pop();
   if (!blow) return null;
   const ev = happened(S, 'ownedblow', { on: blow.on, at: S.frank.at });
   hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party }, X.N);
@@ -225,6 +227,7 @@ export function strikes(X, who, how) {
   warm(X, who, -N.word.blowCosts);
   P.afraid = N.people[who].nerve < N.yield.nerveTimes;
   noise(X, 'blow', S.frank.at, null);
+  if (who === 'rita') later(X, N.day.ritaRingsAfter, 'ritaRingsOf', 'blow'); // that is what she pays him for
   for (const w of look(X, S.frank.at)) {
     if (w.who === who) continue;
     const h = hold(S, w.who, ev, { how: 'saw', by: w.rung === RUNGS.indexOf('known') ? 'frank' : null, rung: w.rung, slots: { how } }, N);

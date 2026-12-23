@@ -329,8 +329,9 @@ const WHAT = {
     const h = best(X.S, 'danny', 'blame', (x) => x.slots.of === 'darren' && x.how === 'party');
     if (h) tellOwn(X, 'danny', 'darren', h, 'the lock-ups');
   },
-  ritaRingsOfJason(X) {
-    const h = best(X.S, 'rita', 'blame', (x) => x.slots.of === 'jason');
+  // What was done or said to her today, or whose name she was given: she has a man for that, and he has a telephone.
+  ritaRingsOf(X, kind) {
+    const h = heldBy(X.S, 'rita').filter((x) => x.kind === kind && x.how === 'party').pop();
     if (h) tellOwn(X, 'rita', 'danny', h, 'the telephone');
   },
   ritaUp(X) {
@@ -669,7 +670,7 @@ function crash(X, c) {
   const bad = c.mph >= N.drive.badFromMph, ev = happened(S, 'crash', { hit: c.hit, mph: c.mph, at: c.at || 'away', on: null });
   if (S.things.car < (bad ? N.clock.half : 1)) S.things.car = bad ? N.clock.half : 1;
   put(X, { do: 'thing', thing: 'car', is: bad ? 'stove in' : 'dented', hit: c.hit });
-  noteDown(S, 'day', 'crash', { line: bad ? 'crash.bad' : 'crash', fill: { hit: c.hit } });
+  noteDown(S, 'day', bad ? 'crash:bad' : 'crash', { line: bad ? 'crash.bad' : 'crash', fill: { hit: c.hit } });
   S.owed = S.owed.filter((o) => o.what !== 'car');
   owe(S, 'the garage', bad ? N.drive.badPence : N.drive.dentPence, 'car');
   if (S.trip) {

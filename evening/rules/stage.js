@@ -136,6 +136,8 @@ export function tokens(X, who) {
   on('late', isWed && S.min >= X.N.constable.beatFrom);
   on('early', isWed && S.min < X.N.constable.beatFrom);
   on('beforenine', !isWed && S.min < X.N.clock.nine);
+  on('aftermidnight', isWed && S.min + X.N.constable.ownedUpHome > X.N.day.homeByOneUntil); // too late to be home by one
+  on('justrang', S.events.some((x) => x.kind === 'called' && x.by === who && S.min - x.min < X.N.talk.justRang));
   on('pm', !isWed && S.min >= X.N.clock.noon);
   on('afternine', !isWed && S.min >= X.N.clock.nine);
   on('broken', W.window !== 'whole');
@@ -149,6 +151,7 @@ export function tokens(X, who) {
   on('carcrash', W.car > 0);
   on('carbad', W.car > 1);
   for (const k in S.did) on(k, S.did[k]);
+  on('calledname', S.officer.calls.some((c) => c.named)); // somebody gave them his name down a telephone, whatever was signed after
   on('want:' + S.want.kind, S.want.kind);
   on('ownwords', S.want.own);
   on('canpay:glass', F.pence >= X.N.money.glass);
@@ -206,6 +209,8 @@ export function tokens(X, who) {
       if (ev.on) on('k:' + h.kind + '>' + ev.on, true);
       if (h.kind === 'blow' && h.by === 'frank' && !h.shaken) on('k:hisblow', true);
       if (h.slots.of) on('k:' + h.kind + '=' + h.slots.of, true);
+      if (h.kind === 'blame' && ev.to) on('k:blame>' + ev.to, true); // to whose face he gave the name
+      if (h.kind === 'begged' && ev.min >= X.N.clock.wake) on('k:begged:am', true);
       if (h.slots.hit) on('k:crash=' + h.slots.hit, h.kind === 'crash');
       if (h.from && h.by === 'frank' && !h.shaken && ['window', 'owned', 'sold'].includes(h.kind)) on('names:' + h.from, true);
       if (h.from && h.from !== 'haigh' && h.by === 'frank' && !h.shaken && ['window', 'owned'].includes(h.kind)) on('hadname', true); // had him from somebody already
@@ -275,6 +280,9 @@ export function filled(X, who, text) {
   // a line that names its source speaks of what was told; any other of the surest
   const pick = (kind) => (text.includes('{' + kind + 'src}') && best(S, who, kind, (h) => h.from)) || best(S, who, kind);
   const slots = win ? win.slots : {}, want = pick('want'), crash = pick('crash'), blow = pick('blow'), blame = pick('blame'), bribe = best(S, who, 'bribe');
+  // the name he has just been given to his face, and the name that is going round, which need not be the same
+  const claims = heldBy(S, who).filter((h) => h.kind === 'blame'), saidNow = claims.filter((h) => h.how === 'party').pop() || blame;
+  const going = (who === 'brenda' && S.brenda && claims.find((h) => h.id === S.brenda.hold)) || claims.filter((h) => h.how !== 'party').pop() || blame;
   const src = (h) => (h && h.from ? D.people[h.from].called : '');
   const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : S.want.own && (!h || h.slots.kind === 'own') ? retold(S.want.words, D) : P.want[(h && h.slots.kind) || S.want.kind] || '');
   const map = {
@@ -284,7 +292,7 @@ export function filled(X, who, text) {
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
     want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), ownsrc: src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
-    of: blame ? nameOf(D, blame.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
+    of: saidNow ? nameOf(D, saidNow.slots.of) : '', ofgoing: going ? nameOf(D, going.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: S.frank.pence ? sumWords(S.frank.pence, D) : P.none,
     short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: S.frank.pence > X.N.money.rent ? sumWords(S.frank.pence - X.N.money.rent, D) : P.none,
     words: capital(S.want.words || ''), message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''

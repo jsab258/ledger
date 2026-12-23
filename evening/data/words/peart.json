@@ -23,7 +23,7 @@
   {"id":"peart.street.open.5","b":"street.open","d":"stops under the lamp","t":"Mr Nowak. Somebody's put Rita Welburn's window in. I'm walking up to ring.","c":"k:window","if":"k:window deed:window dark"},
   {"id":"peart.street.block.1","b":"street.block","d":"goes to pass him on the wall side, then on the road side","t":"Excuse me. Sorry. If I could just ... sorry."},
   {"id":"peart.street.blockagain.1","b":"street.blockagain","d":"looks at the phone box, and turns round","t":"I'll leave it. I've left the stairs light on, I'll just, I'll go back."},
-  {"id":"peart.street.bye.1","b":"street.bye","d":"walks on, faster, one slipper slapping","t":"Right. Yes. Goodnight, then."},
+  {"id":"peart.street.bye.1","b":"street.bye","d":"walks on, faster, one slipper slapping","t":"Right. Yes. Goodnight, then.","if":"wed"},
   {"id":"peart.door.bye.1","b":"door.bye","t":"I'll shut this, it lets the cold in."},
   {"id":"peart.door.quiet.goes.1","b":"door.quiet.goes","t":"I can't, though. I'll have her in first thing for her paper and she'll look at me. I'm no good at being looked at.","if":"!deed:blow"},
   {"id":"peart.door.quiet.waits.1","b":"door.quiet.waits","t":"It could wait till morning, I suppose. Nobody's bleeding. I'll see how I am when the papers are in. I'm only saying I'll see.","if":"!deed:blow"},
@@ -70,7 +70,7 @@
   {"id":"peart.idle.open.4","b":"idle.open","if":"thu k:window k:frank","d":"comes round to the front of his counter, then goes back behind it","t":"Mr Nowak. The Pilot's in. There's nothing about it in there. It's too soon for there to be.","c":"k:window"},
   {"id":"peart.idle.open.5","b":"idle.open","if":"thu boards","t":"Pawnshop Raid, Dead Of Night. You'll have seen it. She was in here for cardboard at a quarter past seven and I'd only got the crisps ones.","c":"boards"},
   {"id":"peart.idle.open.6","b":"idle.open","if":"thu","t":"Mr Nowak. Pilot, or just looking? Quiet Night On Quay Street. That's what they should put, for once."},
-  {"id":"peart.idle.bye.1","b":"idle.bye","t":"Good morning. Ta. Good morning.","if":"!dark !pm"},
+  {"id":"peart.idle.bye.1","b":"idle.bye","t":"Good morning. Ta. Good morning.","if":"thu !pm"},
   {"id":"peart.idle.bye.2","b":"idle.bye","if":"dark","t":"Night, night. Mind the step, it's not mine."},
   {"id":"peart.ask.mickey.1","b":"ask.mickey","t":"Cab King Dead. The Pilot gave him four inches, with a photograph. Ron Kirby bought six."},
   {"id":"peart.ask.watch.1","b":"ask.watch","if":"!gone !broken","t":"In the pawnshop window. Dead Man's Watch For Sale. I thought it was a bit hard, to be truthful."},
@@ -128,7 +128,7 @@
   {"id":"peart.door.truth.goes.2","b":"door.truth.goes","if":"deed:blow","t":"I know. I was looking at you. I'd sooner it had been somebody I didn't know."},
   {"id":"peart.door.truth.waits.3","b":"door.truth.waits","if":"deed:blow","t":"Oh dear. Well. You've said so. I could leave it while the papers are in, in the morning. I couldn't leave it longer than that."},
   {"id":"peart.door.sorry.goes.2","b":"door.sorry.goes","if":"deed:blow","t":"Yes. No, I'm sure. It's only that it's not me you knocked over."},
-  {"id":"peart.door.right.if.2","b":"door.right.if","if":"deed:blow","c":"i:promised","t":"Would you? If you'd go and say something yourself I shouldn't have to. Before nine, though, because they've a way of asking me things."},
+  {"id":"peart.door.right.if.2","b":"door.right.if","if":"deed:blow !k:blow>darren","c":"i:promised","t":"Would you? If you'd go and say something yourself I shouldn't have to. Before nine, though, because they've a way of asking me things."},
   {"id":"peart.morning.open.5","b":"morning.open","if":"i:promised !kept deed:blow","c":"i:promised","d":"tying string round a bundle of papers","t":"I've been doing this same bundle ten minutes. You've not been and said anything yet, have you? I'd have heard."},
   {"id":"peart.morning.truth.if.2","b":"morning.truth.if","if":"deed:blow","t":"Yes. Well. If you'd say that where it belongs, I could take this card down."},
   {"id":"peart.morning.truth.goes.2","b":"morning.truth.goes","if":"deed:blow","t":"I know. I was at the window, wasn't I."},
@@ -136,7 +136,7 @@
   {"id":"peart.after.truth.2","b":"after.truth","if":"deed:blow","t":"Yes. It's in the statement. It's the second line."},
   {"id":"peart.madeup.1","b":"madeup","t":"Oh, don't, it's nothing, it's only my glasses. ... They were my good ones."},
   {"id":"peart.door.excuse.1","b":"door.excuse","if":"deed:blow","t":"Oh, I'm sure there was a reason. They print the reason underneath, generally."},
-  {"id":"peart.door.excuse.2","b":"door.excuse","t":"Yes. No, I can see that. Only she'll ask me what I saw, and I can't tell her you were short, can I?"},
+  {"id":"peart.door.excuse.2","b":"door.excuse","t":"Yes. No, I can see that. Only she'll ask me what I saw, and I can't tell her you were short, can I?","if":"!deed:blow"},
   {"id":"peart.morning.open.6","b":"morning.open","if":"k:blow>peart","c":"k:blow","p":3,"d":"behind his counter, one lens gone, that eye half shut","t":"It's only papers, Mr Nowak. I've only got papers. What was it you wanted?"},
   {"id":"peart.idle.open.7","b":"idle.open","if":"thu k:blow>peart","c":"k:blow","p":3,"d":"behind his counter, one lens gone, that eye half shut","t":"I can't read you the front today. I can see the picture."},
   {"id":"peart.day.open.1","b":"day.open","x":1,"c":"k:blow|k:wire|k:window","d":"through the glass, turning the card round to Closed","t":"I'm shut. I'm only shut for five minutes, Mr Nowak. I've somebody to ring.","r":1},
@@ -183,6 +183,10 @@
   {"id":"peart.door.open.9","b":"door.open","if":"k:window k:frank deed:window sawleave","p":1,"c":"k:window k:frank","d":"in the shop doorway in his slippers, his coat over a cardigan, one arm in it","t":"I only looked out because, I'd dropped my pencil, and you were coming away from it. That's all. I never saw anything else. I don't know that it's anything, coming away from a thing."},
   {"id":"peart.door.deny.loses.4","b":"door.deny.loses","if":"sawleave","p":1,"t":"No, you were only going by, weren't you. People do go by. I'll say there was a man going by. I'll say that."},
   {"id":"peart.ask.cold.1","b":"ask.cold","r":1,"t":"It's the lino, it comes up through the lino. Newsagent's Feet. No, nobody'd read that."},
-  {"id":"peart.evening.greets.2","b":"evening.greets","if":"i:met","p":2,"d":"at his board with a pole, watching the cars","t":"Nephew Seen Twice. ... Mind your feet, Mr Nowak, it swings. I've only this end to get in."}
+  {"id":"peart.evening.greets.2","b":"evening.greets","if":"i:met","p":2,"d":"at his board with a pole, watching the cars","t":"Nephew Seen Twice. ... Mind your feet, Mr Nowak, it swings. I've only this end to get in."},
+  {"id":"peart.door.right.if.4","b":"door.right.if","if":"deed:blow k:blow>darren","c":"i:promised","t":"Would you? Only it'd have to be tonight. I'm stood in here from six, and I've never once seen him before dinner."},
+  {"id":"peart.door.right.gone.1","b":"door.right.gone","t":"He's gone, though, isn't he? I watched him go. I'd have said yes to that, I really would."},
+  {"id":"peart.morning.right.gone.1","b":"morning.right.gone","t":"He won't be up, though. It says nine o'clock on my piece of paper. I am sorry."},
+  {"id":"peart.street.bye.2","b":"street.bye","if":"thu","d":"walks on, faster, a trouser clip coming loose","t":"Right. Yes. They did say nine."}
  ]
 }

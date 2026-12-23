@@ -37,15 +37,18 @@ export function press(X, who, A) {
     begs(X, who);
     act = 'ask';
   }
-  const n = N.people[who];
+  const n = N.people[who], gone = act === 'right' && aboutBlow && !stillThere(X, deed.on);
   const res = reached({
-    who, act, stage: morning ? 'morning' : 'night', rung: r.rung, regard: P.regard, nerve: n.nerve, law: n.law, greed: n.greed,
+    who, act: gone ? 'gone' : act, stage: morning ? 'morning' : 'night', rung: r.rung, regard: P.regard, nerve: n.nerve, law: n.law, greed: n.greed,
     serious: serious(X, who), menace: S.menace, weeks: A.pence ? A.pence / N.money[WEEK[who]] : 0, truth: aboutBlow ? !!P.did.ownedblow : !!P.did.owned, blow: aboutBlow, sorry: !!P.did.sorry,
     handsWatch: A.about === 'watch', waitsFrom: who === 'peart' ? N.word.peartWaitsFrom : N.word.waitsFrom, threatened: !!P.did.threatened,
     onlyLeft: !aboutBlow && onlyLeft(S, who, r.ev)
   }, N);
-  if (act === 'sorry') P.did.sorry = true;
-  if (act === 'truth' && aboutBlow) ownsBlow(X, who);
+  if (act === 'sorry') {
+    P.did.sorry = true;
+    if (aboutBlow && !P.did.ownedblow) ownsBlow(X, who, deed); // he lost his temper: that is owning it
+  }
+  if (act === 'truth' && aboutBlow) ownsBlow(X, who, deed);
   if (act === 'threaten') afraid = threatens(X, who);
   if (act === 'pay') {
     if (S.frank.pence < A.pence) {
@@ -56,7 +59,7 @@ export function press(X, who, A) {
   }
   if (act === 'deny') denies(X, who);
   if (act === 'blame') blames(X, who, A.about || 'darren');
-  if (act === 'right') {
+  if (act === 'right' && !gone) {
     P.did.offeredright = true;
     if (A.about === 'watch') watchGoes(X, who);
     if (res.signs === 'if') {
@@ -64,13 +67,13 @@ export function press(X, who, A) {
       r.promise = aboutBlow ? 'blow:' + deed.on : 'rita';
       const ev = happened(S, 'promise', { on: who, kept: false });
       hold(S, who, ev, { how: 'party', by: 'frank' }, N);
-      noteDown(S, 'open', 'promise:' + who, aboutBlow ? { line: 'promise.blow', fill: { who, on: deed.on } } : { line: 'promise', fill: { who } });
+      noteDown(S, 'open', 'promise:' + who, aboutBlow ? { line: deed.on === 'darren' ? 'promise.darren' : 'promise.blow', fill: { who, on: deed.on } } : { line: 'promise', fill: { who } });
     }
   }
   warm(X, who, res.regardBy);
   if (res.caught) P.did.caughtlie = true;
   const told = r.stage === 'told';
-  const how = res.caught ? 'caught' : res.name === 'loses' ? 'loses' : told && res.tonight !== 'goes' && act !== 'threaten' ? 'toldalready' : res.signs === 'if' ? 'if' : res.tonight;
+  const how = res.caught ? 'caught' : res.name === 'loses' ? 'loses' : told && !morning && res.tonight !== 'goes' && act !== 'threaten' ? 'toldalready' : res.signs === 'if' ? 'if' : res.tonight;
   settles(X, who, res);
   if (res.name === 'loses') {
     r.name = 'lied';
@@ -84,14 +87,17 @@ export function press(X, who, A) {
   if (b === 'excuse') {
     sayFirst(X, who, ['door.excuse']);
     if (how !== 'goes') sayFirst(X, who, [m + '.truth.' + how, 'door.truth.' + how, 'door.' + how]);
-  } else sayFirst(X, who, [m + '.' + b + '.' + how, 'door.' + b + '.' + how, m + '.' + b, 'door.' + b, 'door.' + how, b, 'door.enough', 'enough']);
+  } else if (gone) sayFirst(X, who, [m + '.right.gone', 'door.right.gone']);
+  else sayFirst(X, who, [m + '.' + b + '.' + how, 'door.' + b + '.' + how, m + '.' + b, 'door.' + b, 'door.' + how, b, 'door.enough', 'enough']);
   moment(X, who + ' answered ' + act + ': ' + how);
   if (res.tonight !== 'goes' || res.signs === 'if') {
-    noteDown(S, 'day', 'stopped:' + who + (morning ? ':am' : ''), { line: 'stopped.' + (told ? 'toldalready' : how === 'if' && aboutBlow ? 'ifblow' : how), fill: { who, on: deed.on } });
+    noteDown(S, 'day', 'stopped:' + who + (morning ? ':am' : ''), { line: 'stopped.' + (morning && how === 'stops' ? 'nosigning' : told && !morning ? 'toldalready' : how === 'if' && aboutBlow ? 'ifblow' : how), fill: { who, on: deed.on } });
     endTalk(X);
   }
   return afraid;
 }
+// Can he still say it to the one he struck, before nine? The lad has ridden off, and nobody sees Darren in the mornings.
+const stillThere = (X, on) => (on === 'jason' ? whereIs(X, 'jason') === 'box' : on === 'darren' ? wed(X) && X.S.min < X.N.day.darrenHome : on === 'sheila' ? whereIs(X, 'sheila') === 'mickeys' : true);
 // She never saw it go in, nor his arm through it: only a hole, and him walking away.
 const onlyLeft = (S, who, ev) => heldBy(S, who).some((h) => h.ev === ev && h.how === 'saw' && h.steps && h.steps.every((x) => x === 'left'));
 // How the Ledger has it: what she saw is what counts later, so it says how much that was.
@@ -440,7 +446,7 @@ export function taken(X, does) {
     put(X, { do: 'thing', thing: 'watch', is: 'police' });
   }
   S.officer.done = true;
-  noteDown(S, 'day', 'taken', { line: does.fetched ? (S.did.fetchedthreat ? 'taken.threat' : 'taken.fetched') : does.day ? 'taken.day' : does.owned ? 'taken.owned' : does.hard ? 'taken.hard' : 'taken' });
+  noteDown(S, 'day', does.day ? 'taken:day' : 'taken', { line: does.fetched ? (S.did.fetchedthreat ? 'taken.threat' : 'taken.fetched') : does.day ? 'taken.day' : does.owned ? (tokens(X, 'haigh').aftermidnight ? 'taken.owned.late' : 'taken.owned') : does.hard ? 'taken.hard' : 'taken' });
   put(X, { do: 'person', who: 'haigh', what: 'takes him to the station' });
   moment(X, does.day ? 'spent the afternoon at the station' : 'spent the night at the station');
   endTalk(X);

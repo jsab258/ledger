@@ -184,7 +184,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   Afterwards, and not otherwise:
   [Thu 08.20]
   Frank:    It was me, Mrs Welburn. I put it in.
-  Welburn:  (puts the ply down against the wall) I thought so. I'm glad to have it said, it saves me being polite. I'll have the watch, and it's twelve pounds for the pane.
+  Welburn:  I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak.
   [Thu 11.00]
   Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
   [Thu 16.18]
@@ -279,7 +279,7 @@ HE SAYS IT WAS NOT HIM.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
   Frank:    I've been in all evening. You saw somebody else.
-  Vane:     I was stood at that glass. You're stood in my doorway, and you've lied to me across it. I'd have thought more of you with your mouth shut.
+  Vane:     You turned round when it went. I could have drawn you. Don't stand on my step and tell me I can't see.
   Frank:    Then you'd better ring, Mrs Vane.
   Vane:     Goodnight, Mr Nowak.
 
@@ -306,6 +306,8 @@ HE SAYS IT WAS DARREN.
   Haigh:    Before you do. I'm told you'll have another name for me. I've had it already, and yours came with it.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I'd a watch in there somebody's asked me about three times. He knew I was at my sister's, because I told him. I'm a fool to myself.
+  [Thu 13.00]
+  Milner:   (stops well short of him, out of breath, no jacket) You told them it was me. You did, Rita's just shut the door on me, she said it, Mr Nowak says it was you. I was up the lock-ups. I've got nowhere to sell owt now. What did you say that for?
   [Thu 14.30]
   Haigh:    It says you gave her another name for it. It says she didn't believe you.
   [Thu 16.18]
@@ -315,6 +317,7 @@ HE SAYS IT WAS DARREN.
 
   And this does not happen now:
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
+  [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
@@ -366,6 +369,8 @@ HE THREATENS HER.
   Afterwards, and not otherwise:
   [Wed 22.29]
   Haigh:    Before you do. I'm told somebody stood on a doorstep tonight and talked about what might happen if I was rung. I'll write down whatever you say to that.
+  [Thu 11.00]
+  Cammack:  And my lad's told me what you said on that old woman's step. All the time I've been doing this, nephew, I've never had to say that to anybody over sixty.
   [Thu 14.30]
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. It's signed, with your name in it, and it's got what you said to her on her step. The sergeant read that twice, and he'd like you up there this afternoon. Get your coat, Mr Nowak.
   Haigh:    No. Well. Mind the step.
@@ -418,11 +423,9 @@ HE PULLS THE TELEPHONE OUT OF THE WALL.
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
   Wed 22.03  Pulled Ada Vane's telephone out of the wall.
-  Wed 22.35  The constable came back. Somebody had given him a name.
   Thu 08.20  Rita Welburn knows. Said so, by her boards.
   Thu 16.18  Brenda Laverack told him what is being said.
   And not there now:
-  Wed 22.29  The constable came back. Somebody had given him a name.
   Thu 08.20  (pencil) Rita thinks it was you or Darren Milner.
   Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
@@ -475,20 +478,215 @@ HE HITS HER.
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
   Wed 22.03  Hit Ada Vane.
-  Wed 22.35  The constable came back. Somebody had given him a name.
   Wed 22.35  At the station till morning. They kept the watch, if he had it.
   Wed 22.35  Let out till Friday. Station, ten o'clock.
   Thu 08.20  Rita Welburn knows. She had it from the constable, on paper.
   Thu 09.15  Sheila has heard about who was hit, from Mr Peart.
   Thu 16.18  Brenda Laverack would not get in the car.
   And not there now:
-  Wed 22.29  The constable came back. Somebody had given him a name.
   Thu 08.20  (pencil) Rita thinks it was you or Darren Milner.
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
   Thu 09.15  Sheila has heard about the window, from Mr Peart.
   Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
   Thu 14.30  The constable came back. It is signed, with his name in it.
   Thu 14.30  Somebody has signed for it. The constable would not say who.
+  Thu 14.30  Station, Friday, ten o'clock.
+  Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
+  Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
+  Thu 17.15  Told Sheila it was Darren.
+
+
+HE LETS HER RING, AND GOES TO HER IN THE MORNING. HE ASKS HER NOT TO SIGN.
+  ~ Ada Vane's door, across the road.
+  Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
+  Frank:    I'm asking you not to go up there, Mrs Vane.
+  Vane:     And when they ring to ask where I am, what am I to say, that I'd a cold? I've never told a lie to a policeman and it's late to start.
+  Frank:    You'll want your hat, then.
+  Vane:     Good morning.
+
+  Afterwards, and not otherwise:
+  [Thu 14.30]
+  Haigh:    It says you were over there this morning asking her to stop at home. She's put that she'd her hat out ready at the time.
+
+  In the Ledger, and not otherwise:
+  Thu 08.19  Ada Vane saw. Said so on her own step.
+
+
+IN THE MORNING HE OWNS UP TO HER.
+  ~ Ada Vane's door, across the road.
+  Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
+  Frank:    It was me. I'm eleven pounds short, and there was Mickey's watch sat in that window with a price on it. That's all the reason there is.
+  Vane:     Then say that to her. It's twenty yards. I'll stand here till you've done it, and I'll go or not go.
+
+  Afterwards, and not otherwise:
+  [Thu 11.00]
+  Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
+  [Thu 14.30]
+  Haigh:    It says you told her so yourself. She was very particular about that going in.
+  [Thu 16.18]
+  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and Mickey's watch, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
+  [Thu 17.15]
+  Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
+
+  In the Ledger, and not otherwise:
+  Thu 08.19  Ada Vane saw. Said so on her own step.
+  Thu 08.19  Told Ada Vane it was him.
+  Thu 08.19  Ada Vane will leave it, if Rita Welburn hears it from him before nine.
+  Thu 11.00  Danny Cammack came. The lad had told him about the window.
+  And not there now:
+  Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
+
+
+IN THE MORNING HE SAYS HE WILL TELL RITA, AND DOES.
+  ~ Ada Vane's door, across the road.
+  Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
+  Frank:    Let me tell Rita Welburn myself. Before nine. And I'll see to her glass.
+  Vane:     Go on, then. She's stood there. I can see from the step as well as I can from the window.
+
+  Afterwards, and not otherwise:
+  [Thu 08.27]
+  Frank:    It was me, Mrs Welburn. I put it in.
+  Welburn:  I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak.
+  [Thu 11.00]
+  Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
+  [Thu 14.30]
+  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. I'd a telephone call last night about that window, and this morning nobody came in to put their name to it. I've seen that happen before. It's not usually because they were mistaken.
+  Frank:    Get some sleep, constable.
+  Haigh:    Good afternoon. I'm going to lie down.
+  [Thu 16.18]
+  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and nothing at all, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
+  [Thu 17.15]
+  Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
+
+  And this does not happen now:
+  [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+
+  In the Ledger, and not otherwise:
+  Thu 08.19  Ada Vane saw. Said so on her own step.
+  Thu 08.19  Tell Rita Welburn it was him, before nine. Told Ada Vane he would.
+  Thu 08.19  Ada Vane will leave it, if Rita Welburn hears it from him before nine.
+  Thu 08.27  Told Rita Welburn it was him.
+  Thu 08.27  Told Rita Welburn. Kept his word to Ada Vane.
+  Thu 11.00  Danny Cammack came. The lad had told him about the window.
+  Thu 14.30  The constable came back. Nobody would sign.
+  And not there now:
+  Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
+  Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
+  Thu 14.30  The constable came back. It is signed, with his name in it.
+  Thu 14.30  Somebody has signed for it. The constable would not say who.
+  Thu 14.30  Station, Friday, ten o'clock.
+
+
+IN THE MORNING HE OFFERS HER MONEY.
+  ~ Ada Vane's door, across the road.
+  Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
+  Frank:    That's everything I have. Take it, and don't put your name to anything.
+  Vane:     It's a wonder to me what you think I'd spend it on.
+  Frank:    You'll want your hat, then.
+  Vane:     Good morning.
+
+  Afterwards, and not otherwise:
+  [Thu 14.30]
+  Haigh:    There's a line at the bottom about money. She's put how much, and that she'd no use for it.
+
+  In the Ledger, and not otherwise:
+  Thu 08.19  Ada Vane saw. Said so on her own step.
+
+
+IN THE MORNING HE THREATENS HER.
+  ~ Ada Vane's door, across the road.
+  Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
+  Frank:    You live on your own, Mrs Vane. I'd think about that before I put my name to anything.
+  Vane:     You've come over the road at this hour to say that to me. I'll need my other glasses, there'll be more to read.
+  Frank:    You'll want your hat, then.
+  Vane:     Good morning.
+
+  Afterwards, and not otherwise:
+  [Thu 11.00]
+  Cammack:  And my lad's told me what you said on that old woman's step. All the time I've been doing this, nephew, I've never had to say that to anybody over sixty.
+  [Thu 14.30]
+  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. It's signed, with your name in it, and it's got what you said to her on her step. The sergeant read that twice, and he'd like you up there this afternoon. Get your coat, Mr Nowak.
+  Haigh:    No. Well. Mind the step.
+  ~ The constable has the watch.
+  ~ They walk. It is a quarter of an hour, and nobody says anything.
+  ~ A room with a bench, a mug, a form. The same light. Through the wall somebody is laughing at a wireless.
+  [Thu 17.05]
+  ~ They let him out at five. He walks down the hill.
+  [Thu 17.15]
+  Dunn:     He had you out of here at half past two, with it signed. I've nothing in the book for you after Welburn.
+
+  And this does not happen now:
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
+  [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
+  [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
+
+  In the Ledger, and not otherwise:
+  Thu 08.19  Ada Vane saw. Said so on her own step.
+  Thu 14.30  Fetched by the constable for what he said on Ada Vane's step. Station. Back by five.
+  Thu 14.30  Let out till Friday. Station, ten o'clock.
+  And not there now:
+  Thu 14.30  Station, Friday, ten o'clock.
+  Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
+  Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
+  Thu 17.15  Told Sheila it was Darren.
+
+
+IN THE MORNING HE HITS HER.
+  ~ Ada Vane's door, across the road.
+  Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
+  ~ Mr Peart is stood at his window with a pencil in his hand. He has seen him.
+  ~ Ron has found something to look at on the water.
+  ~ She goes down.
+  Vane:     (on the lino, one shoe off, the door knocked back against the wall) That's ... give me a minute. That's my hip.
+
+  Afterwards, and not otherwise:
+  [Thu 08.22]
+  ~ Ada Vane has got herself up.
+  [Thu 08.45]
+  ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
+  [Thu 09.15]
+  Dunn:     Mr Peart's told me what you did to Ada Vane. He counted my pension out and he never read me one headline. ... I'll get on.
+  [Thu 11.00]
+  Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
+  [Thu 14.30]
+  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mrs Vane's given it to the day man, all of it, with your name in it, and he's got me up to fetch you. Get your coat, Mr Nowak.
+  Haigh:    No. Well. Mind the step.
+  ~ The constable has the watch.
+  ~ They walk. It is a quarter of an hour, and nobody says anything.
+  ~ A room with a bench, a mug, a form. The same light. Through the wall somebody is laughing at a wireless.
+  [Thu 17.05]
+  ~ They let him out at five. He walks down the hill.
+  [Thu 17.15]
+  Dunn:     He had you out of here at half past two, with it signed. I've nothing in the book for you after Welburn.
+  Dunn:     And you put your hands on Ada Vane. I've been told it, and I've not found the place to put it.
+  Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
+  Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
+
+  And this does not happen now:
+  [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
+  [Thu 09.15] Dunn:     Mr Peart says somebody's had Rita Welburn's window in. He says it was nobody he could put a name to. He went pink when he said it.
+  [Thu 10.22] ~ Ada Vane and Brenda Laverack are stood close together, talking.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
+  [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
+  [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
+
+  In the Ledger, and not otherwise:
+  Thu 08.19  Ada Vane saw. Said so on her own step.
+  Thu 08.19  (pencil) Mr Peart saw, by the look of him.
+  Thu 08.19  Hit Ada Vane.
+  Thu 08.45  (pencil) Mr Peart shut his shop at a quarter to nine and went up the road towards the station.
+  Thu 09.15  Sheila has heard about who was hit, from Mr Peart.
+  Thu 11.00  Danny Cammack came. Rita rang him, and he worked it out: only two knew she was out.
+  Thu 14.30  Fetched by the constable for what he did this morning. Station. Back by five.
+  Thu 14.30  Let out till Friday. Station, ten o'clock.
+  And not there now:
+  Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
+  Thu 09.15  Sheila has heard about the window, from Mr Peart.
+  Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
+  Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
   Thu 14.30  Station, Friday, ten o'clock.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
   Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
@@ -595,9 +793,6 @@ HE ASKS HIM TO GO HOME.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
-  Wed 20.50  The constable came. He had been given a name.
-  And not there now:
-  Wed 21.10  The constable came. He had been given a name.
 
 
 HE OWNS UP.
@@ -613,7 +808,7 @@ HE OWNS UP.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 09.15]
-  Dunn:     Rita Welburn's got boards up. I had to walk in the road to get round her.
+  Dunn:     Morning. Welburn, three pounds. I've ticked you. That's one tick.
   [Thu 10.22]
   ~ Ada Vane and Brenda Laverack are stood close together, talking.
   [Thu 11.00]
@@ -658,7 +853,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   Frank:    It was me, Mrs Welburn. I put it in.
-  Welburn:  (puts the ply down against the wall) I thought so. I'm glad to have it said, it saves me being polite. I'll have the watch, and it's twelve pounds for the pane.
+  Welburn:  I'd got you at about even with one other. Twelve pounds for the pane, Mr Nowak.
   [Thu 09.15]
   Dunn:     Mr Peart tells me you've owned up to a window. He's told four people. I was fifth in the queue.
   [Thu 10.22]
@@ -764,6 +959,8 @@ HE SAYS IT WAS DARREN.
   Dunn:     Mr Peart says somebody's had Rita Welburn's window in. He says it was a man in a dark jacket. He went pink when he said it.
   [Thu 11.00]
   Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
+  [Thu 13.00]
+  Milner:   (stops well short of him, out of breath, no jacket) You told them it was me. You did, Rita's just shut the door on me, she said it, Mr Nowak says it was you. I was up the lock-ups. I've got nowhere to sell owt now. What did you say that for?
   [Thu 14.30]
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. I've a statement about that window that says a man, and a jacket. It doesn't say a name. I thought I'd come and look at you in daylight.
   Frank:    Get some sleep, constable.
@@ -778,6 +975,7 @@ HE SAYS IT WAS DARREN.
   [Wed 21.10] Haigh:    (on the step, filling it, his helmet under his arm) Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) I've had your name for this off Mr Peart, with my morning paper, for nothing. I'd sooner have it off you.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
+  [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
 
   In the Ledger, and not otherwise:
@@ -818,9 +1016,6 @@ HE OFFERS HIM MONEY.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
-  Wed 20.50  The constable came. He had been given a name.
-  And not there now:
-  Wed 21.10  The constable came. He had been given a name.
 
 
 HE THREATENS HIM.
@@ -836,9 +1031,10 @@ HE THREATENS HIM.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 09.15]
-  Dunn:     Rita Welburn's got boards up. I had to walk in the road to get round her.
+  Dunn:     Morning. Welburn, three pounds. I've ticked you. That's one tick.
   [Thu 11.00]
   Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
+  Cammack:  And I hear you've been having a go at the paper man. He sells mints. What did you think he'd do, throw them at you?
   [Thu 16.18]
   Laverack: Mr Peart's gone very quiet. I said, Herbert, what's the headline? He said there isn't one. I've known that man twenty years and there's always been a headline.
   [Thu 17.15]
@@ -937,6 +1133,119 @@ HE HITS HIM.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
   Thu 16.18  Brenda Laverack has it, from Mr Peart. So has everybody she serves.
   Thu 17.15  Told Sheila it was Darren.
+
+
+HE LETS HIM GO, AND GOES TO HIM IN THE MORNING. HE ASKS HIM NOT TO SIGN.
+  ~ Peart's. Papers, tobacco, a pension counter.
+  Peart:    (tying string round a bundle of papers) They want me at nine. I've done the card for the door. I don't suppose it's changed, what I saw.
+  Frank:    You needn't go up there, Mr Peart. You've a shop to mind.
+  Peart:    I've told Brenda Laverack. It'd look odd now if I hadn't told them.
+  Frank:    Don't be late for them.
+  Peart:    Right you are.
+
+  Afterwards, and not otherwise:
+  [Thu 14.30]
+  Haigh:    It says you asked him not to come up and sign it. He's put that on the thing he signed.
+
+  In the Ledger, and not otherwise:
+  Thu 08.20  Mr Peart saw. Said so.
+
+
+IN THE MORNING HE OWNS UP TO HIM.
+  ~ Peart's. Papers, tobacco, a pension counter.
+  Peart:    (tying string round a bundle of papers) They want me at nine. I've done the card for the door. I don't suppose it's changed, what I saw.
+  Frank:    You saw right, Mr Peart. It was me.
+  Peart:    Yes. Well. If you'd say that to her, I could take this card down.
+
+  Afterwards, and not otherwise:
+  [Thu 10.22]
+  ~ Ada Vane and Brenda Laverack are stood close together, talking.
+  [Thu 11.00]
+  Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
+  [Thu 14.30]
+  Haigh:    It says you told him so yourself. He asked me could he put that he was sorry.
+  [Thu 16.18]
+  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and a tray of rings, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
+
+  In the Ledger, and not otherwise:
+  Thu 08.20  Mr Peart saw. Said so.
+  Thu 08.20  Told Mr Peart it was him.
+  Thu 08.20  Mr Peart will leave it, if Rita Welburn hears it from him before nine.
+  Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
+  Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
+  And not there now:
+  Thu 16.18  Brenda Laverack has it, from Mr Peart. So has everybody she serves.
+
+
+IN THE MORNING HE SAYS IT WAS NOT HIM.
+  ~ Peart's. Papers, tobacco, a pension counter.
+  Peart:    (tying string round a bundle of papers) They want me at nine. I've done the card for the door. I don't suppose it's changed, what I saw.
+  Frank:    It wasn't me you saw. You've your reading glasses on.
+  Peart:    Wasn't it? Oh. I'd my reading glasses on, of course I had, I'd the van returns out. A man, then. I'll only say a man.
+  Frank:    Don't be late for them.
+  Peart:    Right you are.
+
+  Afterwards, and not otherwise:
+  [Thu 09.15]
+  Dunn:     Mr Peart says somebody's had Rita Welburn's window in. He says it was a man in a dark jacket. He went pink when he said it.
+  [Thu 10.22]
+  ~ Ada Vane and Brenda Laverack are stood close together, talking.
+  [Thu 11.00]
+  Cammack:  Rita rang me last night. Window in, watch gone, and two people in the world knew she was out, you and Darren. And Darren was sat on my paraffin heater from seven while half past ten, telling me about you. So I did the sum, nephew. I've only the one left over.
+  [Thu 14.30]
+  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. I'd your name given me last night, down a telephone, and this morning it's gone in as a man and a jacket. That's a lot to forget in one night. I thought I'd come and look at you in daylight.
+  Frank:    Get some sleep, constable.
+  Haigh:    Good afternoon. I'm going to lie down.
+  [Thu 17.15]
+  Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
+
+  And this does not happen now:
+  [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+
+  In the Ledger, and not otherwise:
+  Thu 08.20  Mr Peart saw. Said so.
+  Thu 08.20  Mr Peart will say a man, and no name.
+  Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
+  Thu 11.00  Danny Cammack came. Rita rang him, and he worked it out: only two knew she was out.
+  Thu 14.30  The constable came back. It is signed, and there is no name in it.
+  And not there now:
+  Thu 11.00  Danny Cammack came. The lad had told him about the window.
+  Thu 14.30  The constable came back. It is signed, with his name in it.
+  Thu 14.30  Somebody has signed for it. The constable would not say who.
+  Thu 14.30  Station, Friday, ten o'clock.
+
+
+IN THE MORNING HE THREATENS HIM.
+  ~ Peart's. Papers, tobacco, a pension counter.
+  Peart:    (tying string round a bundle of papers) They want me at nine. I've done the card for the door. I don't suppose it's changed, what I saw.
+  Frank:    You've a lot of glass in that shop yourself, Mr Peart.
+  Peart:    (takes the card out of the door and tears it across, and across again) There. I'm open. I'm open all day. Was it matches?
+
+  Afterwards, and not otherwise:
+  [Thu 10.22]
+  ~ Ada Vane and Brenda Laverack are stood close together, talking.
+  [Thu 11.00]
+  Cammack:  And I hear you've been having a go at the paper man. He sells mints. What did you think he'd do, throw them at you?
+  [Thu 14.30]
+  Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. I'd a telephone call last night about that window, and this morning nobody came in to put their name to it. I've seen that happen before. It's not usually because they were mistaken.
+  Frank:    Get some sleep, constable.
+  Haigh:    Good afternoon. I'm going to lie down.
+
+  And this does not happen now:
+  [Thu 08.45] ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
+  [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'In all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+
+  In the Ledger, and not otherwise:
+  Thu 08.20  Mr Peart saw. Said so.
+  Thu 08.20  Stopped Mr Peart. Nothing will be signed.
+  Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
+  Thu 14.30  The constable came back. Nobody would sign.
+  And not there now:
+  Thu 08.45  (pencil) Mr Peart shut his shop at a quarter to nine and went up the road towards the station.
+  Thu 14.30  The constable came back. It is signed, with his name in it.
+  Thu 14.30  Somebody has signed for it. The constable would not say who.
+  Thu 14.30  Station, Friday, ten o'clock.
 
 
 ============================

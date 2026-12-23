@@ -1,6 +1,12 @@
 // Evenings played on purpose for the few lines that no player comes to by himself. Each entry is a line and the way to it.
+import { crime, meets, night, PLACE } from './witness.mjs';
 import { Evening } from './script.mjs';
 const say = (...lines) => (e) => { for (const t of lines) if (e.S.talk) e.do({ say: t }); return e; };
+// The window, one of them at the glass and nobody else, and Frank at that door: the same night, or when they have rung and it is morning.
+const seen = (e, who, morning) => { if (!crime(() => e, 0, who)) return e; if (morning) night(e).do({ go: PLACE[who] }).talk().hand('knock', who); else meets(e, who); return e; };
+const afternoon = (e) => { e.day().talk(); if (e.S.frank.at !== 'mickeys') e.home(); return e.until(2330, (x) => x.S.talk && x.S.talk.who === 'haigh'); };
+// The window at eight with the lad at his post, and Frank across the road to him.
+const lad = (e) => { e.rank('nothing').burgle('coat', 1190); e.do({ go: 'box', run: true }).hand('talk', 'jason'); return e.S.talk ? e : e.hand('catch', 'jason'); };
 const danny = (e) => e.day().until(2100, (x) => x.S.talk && x.S.talk.who === 'danny');
 const toBrenda = (e) => e.until(2400, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('yes');
 const strikes = (e, who, at) => { e.do({ go: at }); e.hand('knock', who); if (!e.S.talk) e.hand('talk', who); return e.pick('hit'); };
@@ -86,6 +92,23 @@ export const HARD = {
   'brenda.ride.correct.1': (e) => { e.rank('nothing').burgle('coat', 1262, true).home().day().talk().home(); return toBrenda(e).pick('correct'); },
   'brenda.ride.correct.2': (e) => { e.rank('nothing').burgle('stone', 1262, true).home().day().talk().home(); return toBrenda(e).pick('correct'); },
   'brenda.ride.arrive.1': (e) => { e.rank('nothing').burgle('stone', 1262, true).home().day().talk().home(); return toBrenda(e).pick('correct').talk(); },
+  // three things nobody says unless he goes about it in one order: Peart asked to go home, the lad lied to, the lad sworn at
+  'peart.morning.right.gone.1': (e) => { const eyes = ['ada', 'jason'].map((who) => ({ who, clear: false })); e.rank('nothing').do({ go: 'pearts', eyes }).talk().do({ go: 'rank', eyes }); for (let i = 0; i < 12 && e.S.min < 1145 && !e.S.resolve.peart; i++) { e.hand('talk', 'darren'); const c = e.choices().talk.find((x) => x.says === 'Hit'); if (c) e.do({ choose: c.id, eyes }); e.talk(); e.do({ wait: 5 }); } e.home(); night(e).do({ go: 'pearts' }).talk().hand('knock', 'peart'); return e.pick('right:word'); },
+  'rita.boards.open.24': (e) => { sells(e).do({ go: 'ritas' }).until(1390); if (!e.S.talk) e.hand('talk', 'rita'); e.pick('truth').pick('glass').talk().home().day().talk(); return e.do({ go: 'ritas' }); },
+  'haigh.afternoon.adds.5': (e) => afternoon(seen(e, 'ada').pick('deny').talk()),
+  'danny.counter.thing.blow.2': (e) => { e.rank('nothing').home().day().talk(); strikes(e, 'ada', 'adas'); return danny(e.talk().home()); },
+  'haigh.afternoon.adds.14': (e) => afternoon(seen(e, 'peart').pick('quiet').talk()),
+  'haigh.afternoon.adds.8': (e) => afternoon(seen(e, 'peart').pick('pay').talk()),
+  'haigh.afternoon.adds.17': (e) => afternoon(seen(e, 'peart', true).pick('quiet').talk()),
+  'haigh.afternoon.adds.16': (e) => afternoon(seen(e, 'ada', true).pick('quiet').talk()),
+  'haigh.afternoon.open.13': (e) => afternoon(seen(e, 'peart', true).pick('deny').talk()),
+  'danny.counter.adds.2': (e) => danny(lad(e).pick('blame:darren').talk()),
+  'danny.counter.adds.9': (e) => danny(seen(e, 'ada', true).pick('threaten').talk().home()),
+  'danny.counter.adds.10': (e) => danny(seen(e, 'peart', true).pick('threaten').talk().home()),
+  'danny.counter.adds.11': (e) => { e.rank('nothing').home().day().talk().do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); return danny(say('I will burn this shop down if you say a word')(e).talk().home()); },
+  'haigh.afternoon.open.14': (e) => afternoon(danny(e.rank('nothing')).pick('hit').talk()),
+  'danny.counter.adds.3': (e) => danny(say('It was not me')(lad(e)).talk()),
+  'danny.counter.adds.8': (e) => danny(say('You are a waste of space')(lad(e)).talk()),
   'brenda.ride.story.blame.2': (e) => { e.rank('nothing').burgle('stone', 1200).home().day().talk(); e.do({ go: 'laveracks' }).hand('talk', 'brenda'); say('It was Darren Milner broke that window')(e); e.talk().home(); return toBrenda(e); }
 };
 export function hard(id, seed) {

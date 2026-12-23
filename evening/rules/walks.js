@@ -57,8 +57,12 @@ export function meansTo(X, who, h) {
     later(X, minutesIn(N.witness.jasonLooksSeconds, N), 'setsOff', who);
     return r;
   }
-  if (who === 'darren') put(X, { do: 'person', who, what: 'stands up straight and looks' });
-  if (who === 'rita' || who === 'darren') notices(X, who, 'saw.' + who);
+  if (who === 'darren') {
+    const rank = whereIs(X, who) === 'rank';
+    put(X, { do: 'person', who, what: rank ? 'stops talking and looks' : 'stands up straight and looks' });
+    notices(X, who, rank ? 'saw.darren.rank' : 'saw.darren');
+  }
+  if (who === 'rita') notices(X, who, 'saw.rita');
   return null;
 }
 // Her mind made up, she goes.
@@ -151,8 +155,8 @@ export function called(X, who) {
   if (named) tellsAll(X, who);
   const claim = best(S, who, 'blame');
   if (claim && r.name !== 'keeps') hold(S, 'haigh', S.events.find((e) => e.id === claim.ev), { how: 'told', from: who, fromHold: claim.id, by: 'frank', sure: claim.sure, hop: 1, slots: claim.slots }, N);
-  put(X, { do: 'person', who, what: 'puts the telephone down', at: who === 'peart' && !r.shop ? 'box' : 'home' });
-  if (lineOf(S, 'knows:' + who) && !S.frank.asleep && (S.frank.at === 'mickeys' || inStreet(X, S.frank.at))) noteDown(S, 'day', 'rang:' + who, { line: 'rang', fill: { who }, ink: false });
+  put(X, { do: 'person', who, what: 'puts the telephone down', at: who === 'ada' && S.things.adaPhone !== 'works' ? 'pearts' : who === 'peart' && !r.shop ? 'box' : 'home' });
+  if (lineOf(S, 'knows:' + who) && !S.frank.asleep && (S.frank.at === 'mickeys' || inStreet(X, S.frank.at))) noteDown(S, 'day', 'rang:' + who, { line: who === 'ada' && S.things.adaPhone !== 'works' ? 'rang.nextdoor' : 'rang', fill: { who }, ink: false });
   S.did['rang:' + who] = true;
   const O = S.officer;
   if (!wed(X)) {

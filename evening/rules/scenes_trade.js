@@ -62,7 +62,7 @@ export const RITA = {
     const before = person(X, 'rita').did[mode + 'opened'];
     person(X, 'rita').did[mode + 'opened'] = true;
     sayFirst(X, 'rita', before && mode !== 'ride' && mode !== 'idle' ? [mode + '.again', 'boards.again', 'idle.open'] : [mode + '.open', 'idle.open']);
-    if ((mode === 'boards' || mode === 'step') && best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess')) learns(S, 'rita', 'said', S.did.ritanote ? 'rita.note' : 'rita.knows', {});
+    if ((mode === 'boards' || mode === 'step') && best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess')) learns(S, 'rita', 'said', mode === 'step' ? 'rita.step' : S.did.ritanote ? 'rita.note' : 'rita.knows', {});
     else if (mode === 'boards' && S.did.ritanote) learns(S, 'rita', 'said', 'rita.note', {});
   },
   answer(X, A) {
@@ -192,7 +192,7 @@ export const DARREN = {
       const b = best(S, 'darren', 'blame', (h) => h.slots.of === 'darren');
       if (b) learns(S, 'darren', 'said', 'darren.blamed', {});
     }
-    sayFirst(X, 'darren', [mode + '.open', 'idle.open']);
+    sayFirst(X, 'darren', (mode === 'back' && S.did.darrenback ? ['back.again'] : []).concat([mode + '.open', 'idle.open']));
   },
   answer(X, A) {
     const S = X.S, P = person(X, 'darren');
@@ -256,12 +256,13 @@ export const DARREN = {
 
 // ---------- Danny ----------
 // The one thing he says: the heaviest he holds of Frank, and who gave it him.
-const THINGS = ['ladhit', 'watch', 'message', 'ladsaw', 'square', 'ladpaid', 'reasoned', 'told', 'home', 'either', 'taken', 'blow', 'crash', 'want', 'stoodup', 'nothing'];
+const THINGS = ['ladhit', 'ritahit', 'watch', 'message', 'ladsaw', 'square', 'ladpaid', 'reasoned', 'told', 'home', 'either', 'taken', 'blow', 'crash', 'want', 'stoodup', 'nothing'];
 export function dannyHolds(X, key) {
   const S = X.S, d = 'danny';
   const win = best(S, d, 'window', (h) => h.how === 'told');
   switch (key) {
     case 'ladhit': return best(S, d, 'blow', (h) => (S.events.find((e) => e.id === h.ev) || {}).on === 'jason');
+    case 'ritahit': return best(S, d, 'blow', (h) => h.by === 'frank' && (S.events.find((e) => e.id === h.ev) || {}).on === 'rita');
     case 'watch': return S.things.watch === 'danny' ? best(S, d, 'sold') : null;
     case 'message': return best(S, d, 'message');
     case 'ladsaw': return win && win.from === 'jason' && win.hop === 1 && named(win, X.N) === 'frank' ? win : null; // the lad's own eyes, not what he had off somebody
