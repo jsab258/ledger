@@ -72,6 +72,8 @@ export function read(text, S, D) {
   if (s === ' ') return out('nothing', { words: null });
   // where he was before the boat is never said, whatever is typed
   if (hit(s, R.past)) return out('past', { words: D.words.phrases.turnedaside, own: null, past: true });
+  // the same without the calling: 'see you, Mrs Welburn' is see you
+  const calls = R.people.filter((p) => p.id === t.who).flatMap((p) => p.any).concat(R.titles), uncalled = (x) => calls.reduce((y, n) => y.split(' ' + n + ' ').join(' '), x), bare = uncalled(s);
   const topic = topicOf(s, R, t.who), about = topic && topic.about, names = R.people.filter((p) => p.any.some((w) => hit(s, [w, w + 's']))), name = names.find((p) => p.id !== t.who) || names[0], doer = namedFor(s, R, W, t.who), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
   // he, or she, with nothing else in it to go by: the last one they spoke of
   const whom = topic || (name && name.id !== t.who) || !hit(s, R.refers) ? null : t.whom || (hit(s, R.was) ? R.wasHe : null);
@@ -81,8 +83,6 @@ export function read(text, S, D) {
   for (const [long, brief] of R.brief) told = told.split(' ' + long + ' ').join(brief ? ' ' + brief + ' ' : ' ');
   if (t.mode === 'count' && S.count && S.count.step === 'line' && !asks) return out('line');
   // in the talk where he is asked what he wants, any plain sentence is his answer
-  let bare = s;
-  for (const p of R.people) if (p.id === t.who) for (const n of p.any) bare = bare.split(' ' + n + ' ').join(' ');
   if (t.mode === 'want' && !S.want.kind && !asks && !hit(s, R.leave) && !R.noWant.some((p) => fitsIn(s, p) || fitsIn(bare, p))) {
     const w = R.wants.find((x) => x.any.some((p) => fitsIn(s, p)) && !(x.not && hit(s, x.not)));
     return out('want', { about: w ? w.kind : 'own' });
@@ -102,7 +102,7 @@ export function read(text, S, D) {
     if (wonders && !R.mayWonder.includes(r.act)) continue;
     if ((r.modes && !r.modes.includes(t.mode)) || (r.with && !r.with.includes(t.who)) || (r.not && hit(s, r.not))) continue;
     if (r.when && (r.when[0] === '!' ? S.did[r.when.slice(1)] : !S.did[r.when])) continue; // the same word is another answer once he has been told
-    const w = weightOf(r.plain ? told : s, r.any);
+    const w = weightOf(r.plain ? told : s, r.any) || weightOf(r.plain ? uncalled(told) : bare, r.any);
     if (!w) continue;
     // what changes things for good is not taken from half a sentence, nor from what he says he will do if: he is asked did he mean it
     const all = wordsIn(s.trim()), deal = R.deals.includes(r.act), thin = deal && w < W.graveShare * all && all > W.shortEnough;
@@ -145,6 +145,8 @@ export function read(text, S, D) {
   return best ? best() : out('lost');
 }
 // Did he say where the watch has gone, or only that it was him? The lines on the list say it.
+// A yes to what he has just been asked, in more words than one, with nothing in it that takes it back.
+export const agrees = (text, R, W) => { const s = plain(text); return wordsIn(s.trim()) <= W.shortEnough && !hit(s, R.sayNot) && !text.includes('?') && R.jobYes.some((p) => fitsIn(s, p)); };
 export const saysWhere = (X, A) => !!A.id || hit(plain(A.words || ''), X.D.words.reading.where);
 // ---------- the likest line ----------
 export function rootOf(w, N) {

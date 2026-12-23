@@ -5,7 +5,7 @@ import { threatens, offers, blames, denies, ownsUp, strikes, makesUp } from './d
 import { SCENES } from './scenes.js';
 import { minutesIn } from './clock.js';
 import { happened, hold } from './minds.js';
-import { plain, read } from './hear.js';
+import { plain, read, agrees } from './hear.js';
 import { roll } from './base.js';
 
 export function openTalk(X, who, mode, o) {
@@ -72,7 +72,8 @@ export function typed(X, text) {
   if (same) return void chosen(X, same.id);
   const t = X.S.talk, R = X.D.words.reading;
   if (t.maybe && (saysAll(s, R.meansYes) || saysAll(s, R.meansNo))) return void answer(X, { act: saysAll(s, R.meansYes) ? 'meant' : 'notmeant', about: null, pence: null, words: text.trim() });
-  if (t.job && saysAll(s, R.meansYes)) return void answer(X, { act: 'yes', about: null, pence: null, words: text.trim() });
+  if (t.maybe && s.startsWith(' yes ') && agrees(text, R, X.N.talk.read)) return void answer(X, { act: 'meant', about: null, pence: null, words: text.trim() });
+  if (t.job && (saysAll(s, R.meansYes) || agrees(text, R, X.N.talk.read))) return void answer(X, { act: 'yes', about: null, pence: null, words: text.trim() });
   const A = read(text, X.S, X.D);
   for (const c of X.D.words.frank) if (c.w === t.who && c.a === A.act && (c.o || null) === (A.about || null) && !c.hands) {
     t.used[c.id] = true;

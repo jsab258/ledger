@@ -257,6 +257,8 @@
   {"id":"rita.ask.ritaout.1","b":"ask.ritaout","t":"I've said eleven, Mr Nowak. Why, did you want bringing something?","if":"wed !broken"},
   {"id":"rita.ask.way.1","b":"ask.way","t":"Past the chapel and second left. You'll smell the polish."},
   {"id":"rita.ask.risky.1","b":"ask.risky","t":"There's a light on it, Mr Nowak, and two people over the road who don't go to bed.","if":"!broken"},
-  {"id":"rita.ask.think.1","b":"ask.think","t":"Think as long as you like. It's not eating anything."}
+  {"id":"rita.ask.think.1","b":"ask.think","t":"Think as long as you like. It's not eating anything."},
+  {"id":"rita.ask.bits.1","b":"ask.bits","t":"It's fourteen pounds or it's stood in that window, Mr Nowak. I don't saw them in half.","if":"w:window"},
+  {"id":"rita.ask.pawned.1","b":"ask.pawned","t":"There's a name on the ticket, and that's where it stays."}
  ]
 }

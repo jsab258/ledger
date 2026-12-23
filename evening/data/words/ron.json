@@ -203,6 +203,8 @@
   {"id":"ron.tellyou.1","b":"tellyou","t":"Go on, boss."},
   {"id":"ron.ask.calm.1","b":"ask.calm","t":"I'm only stood here, boss."},
   {"id":"ron.ask.know.1","b":"ask.know","t":"Not that I can think, boss. ... Door wants lifting when it's wet."},
-  {"id":"ron.ask.sell.1","b":"ask.sell","t":"I'd not blame you, boss."}
+  {"id":"ron.ask.sell.1","b":"ask.sell","t":"I'd not blame you, boss."},
+  {"id":"ron.ask.pawned.1","b":"ask.pawned","if":"wed","d":"looks up the road","t":"Could be anybody, boss."},
+  {"id":"ron.ask.pawned.2","b":"ask.pawned","if":"thu gone afternine","t":"It were me, boss."}
  ]
 }
