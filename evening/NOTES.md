@@ -34,6 +34,8 @@ They could not be called as they stand. They read the page's own state (`state.j
 
 Added: Ron's two pounds and the suit at Rita's (players looked for money and there was none); the constable's second visit when a name reaches him after his first; the afternoon at the station for striking somebody by day; Rita taking the watch in when she finds the hole; Sheila's question about Wednesday's blank line; the constable going to ask Darren when Frank has given him that name. Left out: nothing.
 
+Added after the two first players, on the coordinator's word: work for whoever asks Pauline or Ron (boxes on Wednesday, returns on Thursday); buying the watch back from Rita; a third pound or two lent by whoever can; being short costs him car two's key and his place on the board, being paid puts his name there; whoever is told something that would bind him asks back first; the constable goes to ask whoever Frank named; Rita goes with Kevin, Darren keeps off and Danny lends nothing or thirty for twenty when Frank has hurt them or theirs. No new place, person or crime.
+
 ## Log
 
 - 10:02 to 11:15: read; rules, street, 1,113 lines, page, door list, ten players, gate, cases.
@@ -49,8 +51,12 @@ Added: Ron's two pounds and the suit at Rita's (players looked for money and the
 - 15:40: a window broken after Rita is home is another story than one broken while she was out. The constable leaves her a note when he has his man. Once Frank has kept his word to a witness, that is what she tells. `samples/` holds three evenings to read, made by `node check/build.mjs`.
 - 15:50: live talk. `rules/live.js` puts together what a model is told for one answer, `door/LIVE-TALK.md` says how it is asked and judged, `check/live.mjs` holds the briefs to it. No model was asked anything.
 - 16:35: `check/witness.mjs` lays every answer to a witness side by side: the same window, the same dice, what is said, what follows from it and what does not happen now (`samples/witness.txt`). Reading it found some thirty faults no player had come to, all mended: asking her not to ring now reaches the constable; at her door in the morning Frank and she speak of the signature and not of the telephone; Rita on her own step at night has her own words and remembers them in the morning; whoever has it for certain no longer guesses; Darren at the rank is not at the phone box; whom he struck may not be there to be told sorry before nine, and she says so. What people say they will do about it they now do: the constable asks Darren, Danny asks him, the lad leaves nothing out, Rita rings when she is struck or threatened.
+- 17:00 to 18:00: samples and reading; the first evening from outside came back.
+- 18:01: two people who knew nothing had played three evenings each (their answers are with the coordinator). From here on their faults rule the work. `check/mends.mjs` holds one evening for each thing they ran into; 25 of the first 29 fail on commit f8518e5af, which is what they played.
+- 18:45: the last of their list mended; kind sentences read as well as hard ones, and a kindness is said back the next day.
+- 19:00: eighty more typed sentences tried on all eleven. Lifts, food, compliments, his own name, the funeral, whom to trust, how long somebody has been here, no money, paying later: each has an answer from each of them. He and she are the one just spoken of.
 - No helper could be started from this session. `FOR-A-FRESH-READER.md` holds both tasks.
 
 ## Next, if this is picked up again
 
-The two tasks in `FOR-A-FRESH-READER.md`. Then the voices of Sheila, Pauline and Rita (`node check/voices.mjs sheila` lists the lines that could be somebody else's).
+A third and fourth player on the mended evening, by `FOR-A-FRESH-READER.md`. Then the voices of Sheila, Pauline and Rita (`node check/voices.mjs sheila` lists the lines that could be somebody else's).

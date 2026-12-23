@@ -250,6 +250,10 @@
   {"id":"sheila.ask.funeral.1","b":"ask.funeral","t":"I was sat behind you, love. You never turned round."},
   {"id":"sheila.ask.long.1","b":"ask.long","t":"Thirty-one years in this chair. It's had two new seats."},
   {"id":"sheila.ask.trust.1","b":"ask.trust","t":"Watch anybody who tells you it's only a formality, love."},
-  {"id":"sheila.order.1","b":"order","t":"I've been told to go home by better than you, love, and I've still got the key."}
+  {"id":"sheila.order.1","b":"order","t":"I've been told to go home by better than you, love, and I've still got the key."},
+  {"id":"sheila.excuse.again.1","b":"excuse.again","t":"I've been short in this office most Fridays, love. I've never gone through a window for it."},
+  {"id":"sheila.ask.helpme.1","b":"ask.helpme","t":"I've kept your books straight since Monday, love. What else did you want doing?"},
+  {"id":"sheila.ask.ofme.1","b":"ask.ofme","t":"I think you've slept in that shirt."},
+  {"id":"sheila.tellyou.1","b":"tellyou","t":"Go on, then. I've my finger on my place."}
  ]
 }

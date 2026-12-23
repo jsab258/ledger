@@ -247,6 +247,10 @@
   {"id":"rita.ask.funeral.1","b":"ask.funeral","t":"I shut for an hour."},
   {"id":"rita.ask.long.1","b":"ask.long","t":"Long enough to have sold the same ring four times."},
   {"id":"rita.ask.trust.1","b":"ask.trust","t":"I ask for a ticket, and then I find it doesn't come up."},
-  {"id":"rita.order.1","b":"order","t":"I've paid the rates here since before you could shave, Mr Nowak."}
+  {"id":"rita.order.1","b":"order","t":"I've paid the rates here since before you could shave, Mr Nowak."},
+  {"id":"rita.excuse.again.1","b":"excuse.again","t":"So does everybody who comes in here. They bring something."},
+  {"id":"rita.ask.helpme.1","b":"ask.helpme","t":"I help people all day, Mr Nowak. They bring me a ring."},
+  {"id":"rita.ask.ofme.1","b":"ask.ofme","t":"I've not had you under the glass yet, Mr Nowak."},
+  {"id":"rita.tellyou.1","b":"tellyou","t":"I'm listening. I don't charge for that."}
  ]
 }

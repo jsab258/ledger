@@ -1,6 +1,6 @@
 # For a fresh reader
 
-The brief asks for somebody who has never seen this to play it every two hours, and for somebody else to read all the words aloud. The session that built it could not start helpers. So neither has been done by anybody but the builder, and the builder knows what is behind every door. Both tasks are written out here. Give each to a new helper who has read nothing else in this folder. Do not tell them what the evening is meant to prove.
+The brief asks for somebody who has never seen this to play it every two hours, and for somebody else to read all the words aloud. The session that built it could not start helpers. Two people sent by the coordinator have played it, three evenings each, as it stood at half past five on the first day; what they ran into is mended and nobody new has played it since. Nobody but the builder has done the second task. Both are written out here. Give each to a new helper who has read nothing else in this folder. Do not tell them what the evening is meant to prove.
 
 ## Task 1. Play it, then answer one question
 
@@ -26,6 +26,8 @@ Ten sentences at most. Then, on separate lines:
 4. Anything a person said that they could not have known.
 
 Whoever set you the task reads it for two things. Did you name a person? Did you name something later that came from something earlier? If either is missing, the evening is not clear enough, and it is the evening's fault.
+
+Type at least twenty sentences of your own in each evening, as you would say them. Note each one that got an answer to something you had not said.
 
 Play three evenings if you have the time, one of them trying to get away with something, one of them trying to be decent. Answer after each, before you begin the next.
 

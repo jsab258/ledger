@@ -123,7 +123,7 @@ export function watchGoes(X, to) {
 export function couldHear(X, near) {
   for (const who of near || []) if (!X.S.talk || !(X.S.talk.ears || []).includes(who)) {
     if (X.S.talk) X.S.talk.ears = (X.S.talk.ears || []).concat(who);
-    put(X, { do: 'person', who, what: 'is near enough to hear' });
+    put(X, { do: 'person', who, what: 'is near enough to hear', at: whereIs(X, who) });
   }
 }
 export function threatens(X, who, own) {

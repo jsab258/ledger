@@ -125,8 +125,8 @@ export function read(text, S, D) {
   if (asks) weigh(topic ? topic.words + (ownWords >= topic.words ? 0 : W.question) : W.anyQuestion, () => (about || (name && name.id !== t.who) ? out('ask', { about: about || name.id }) : out('lost')));
   if (asks && whom) weigh(whom === R.wasHe ? W.sureFrom : wordsIn(s.trim()), () => out('ask', { about: whom }));
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
-  // not enough of his words are known: the line most like it of those people have typed before
-  if (most < W.sureFrom) {
+  // not enough of his words are known: the line most like it of those people have typed before. Two words, and one of them a name, need no more
+  if (most < W.sureFrom && !(best && wordsIn(s.trim()) - (name && name.id === t.who ? 1 : 0) <= 1)) {
     const may = (act) => (act === 'pay' && !sum && !hit(s, R.moneyWords) && !hit(s, R.holdsOut) ? false : act === 'ask' || act === 'small' || (!(asks && act === 'leave') && !(wonders && !R.mayWonder.includes(act)) && R.acts.some((r) => r.act === act && !(r.not && hit(s, r.not)) && (!r.modes || r.modes.includes(t.mode)) && (!r.with || r.with.includes(t.who))) && !(asks && R.acts.filter((r) => r.act === act).every((r) => r.plain))));
     let l = likest(s, R, may, N);
     // what cannot be taken back is not guessed at

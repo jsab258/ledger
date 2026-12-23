@@ -36,10 +36,11 @@ A list, in the order things happen. The last one is always `choices`.
 | `say` | A line: who, the text, whether it is said in a talk or over the street. `line` is its lasting name, so that a recording can be found for it. Frank's own words have no recording. |
 | `talk` | A talk opens or closes: the camera comes in or goes out. |
 | `choices` | What he can say and what his hands can do here. |
-| `person` | A body: who does what, where to, and in how many seconds. The list of whats is short and fixed. |
-| `thing` | Something changes and stays changed: the window, the watch, his hand, the car, Ada's telephone, the lamp in Rita's window, a flask on the sill. |
+| `person` | A body: who does what, where to, and in how many seconds. The list of whats is short and fixed. One of them, `is near enough to hear`, comes whenever somebody will later know what was just said: show him. |
+| `thing` | Something changes and stays changed: the window, the watch, his hand, the car, Ada's telephone, the lamp in Rita's window, a flask on the sill, the board with the two cars. |
 | `sound` | A noise, and where. |
 | `clock` | The minute, the light in the sky, and whether time is running. |
+| `unheard` | What he typed was not one of the things he can be understood to say. Whoever it was says so in words; a picture may add a frown. |
 | `purse` | Money. |
 | `drive` | A fare gets in, and where she goes. |
 | `skip` | Hours go by: sleep, a night in the car, a night at the station. What comes between this and the next `frank` happens without him, and need not be shown. |

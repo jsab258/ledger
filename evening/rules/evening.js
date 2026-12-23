@@ -338,7 +338,10 @@ const WHAT = {
     tellOwn(X, 'haigh', 'darren', h, up ? 'the lock-ups' : 'his mother\'s door');
     if (!up) return;
     tellOwn(X, 'haigh', 'danny', h, 'the lock-ups');
-    if (S.things.brokeAt >= X.N.day.darrenAtDanny) hold(S, 'haigh', happened(S, 'darrenin', { by: 'darren', on: null }), { how: 'told', from: 'darren', by: 'darren' }, X.N);
+    if (S.things.brokeAt >= X.N.day.darrenAtDanny) {
+      const al = happened(S, 'darrenin', { by: 'darren', on: null }), his = hold(S, 'darren', al, { how: 'party', by: 'darren' }, X.N);
+      hold(S, 'haigh', al, { how: 'told', from: 'darren', fromHold: his.id, by: 'darren' }, X.N);
+    }
   },
   // anybody else he was sent to: that night if they are up, or on his way home in the morning
   haighAsksOf(X, of) {

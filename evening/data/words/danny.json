@@ -186,6 +186,10 @@
   {"id":"danny.ask.funeral.1","b":"ask.funeral","t":"I sent a wreath, nephew. I expect they put it round the side."},
   {"id":"danny.ask.long.1","b":"ask.long","t":"I drove for him nine years, nephew. You've been here since Monday."},
   {"id":"danny.ask.trust.1","b":"ask.trust","t":"You can trust me, nephew. I tell people what I'm going to do and then I do it."},
-  {"id":"danny.order.1","b":"order","t":"When I'm ready, nephew. I like it here. It's warm."}
+  {"id":"danny.order.1","b":"order","t":"When I'm ready, nephew. I like it here. It's warm."},
+  {"id":"danny.excuse.again.1","b":"excuse.again","t":"You'd only to ring, nephew. I'm in the book."},
+  {"id":"danny.ask.helpme.1","b":"ask.helpme","t":"It's what I'm for, nephew. You ask anybody I've helped."},
+  {"id":"danny.ask.ofme.1","b":"ask.ofme","t":"I think you're short of sleep, nephew."},
+  {"id":"danny.tellyou.1","b":"tellyou","t":"Go on, nephew. I'm sat comfortably."}
  ]
 }

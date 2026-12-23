@@ -264,6 +264,10 @@
   {"id":"peart.ask.long.1","b":"ask.long","t":"It was my father's. It said Peart and Son. I'm the son."},
   {"id":"peart.ask.trust.1","b":"ask.trust","t":"Oh, I'd not like to say. They mostly pay at the end of the week."},
   {"id":"peart.order.1","b":"order","t":"Oh. I live here, I, it's my door. I'll shut it, shall I?"},
-  {"id":"peart.ask.crime.1","b":"ask.crime","t":"Bicycle Found. That was the Friday before last. I had it up for two days."}
+  {"id":"peart.ask.crime.1","b":"ask.crime","t":"Bicycle Found. That was the Friday before last. I had it up for two days."},
+  {"id":"peart.excuse.again.1","b":"excuse.again","t":"I know. I do know. It's only, it's still broken."},
+  {"id":"peart.ask.helpme.1","b":"ask.helpme","t":"If it's a heavy thing, I've a trolley."},
+  {"id":"peart.ask.ofme.1","b":"ask.ofme","t":"I don't know you yet, Mr Nowak. I've only done the one headline."},
+  {"id":"peart.tellyou.1","b":"tellyou","t":"Oh. Yes. Do I want my glasses for it?"}
  ]
 }

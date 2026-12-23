@@ -175,8 +175,10 @@ export function generic(X, who, given) {
   } else if (A.act === 'truth' || A.act === 'excuse') {
     // to give a reason is to own it
     if (S.did.broke) {
+      const before = P.did.owned;
       ownsUp(X, who);
-      speak('truth');
+      if (A.act === 'excuse' && before) speak('excuse.again', 'truth'); // he has said it already: this is only why
+      else speak('truth');
     } else speak(m === 'after' ? 'truth' : 'truth.nothing', 'truth.nothing', 'other');
   } else if (A.act === 'deny') {
     if (S.did.broke) denies(X, who);

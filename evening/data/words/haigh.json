@@ -231,6 +231,9 @@
   {"id":"haigh.ask.long.1","b":"ask.long","t":"Eleven years on this end, sir. You get to know the letterboxes."},
   {"id":"haigh.ask.trust.1","b":"ask.trust","t":"I'd not like to put a name to that, sir."},
   {"id":"haigh.order.1","b":"order","t":"I'll go when I've done, sir."},
-  {"id":"haigh.ask.crime.1","b":"ask.crime","t":"There's what gets written down, sir. It's mostly bicycles."}
+  {"id":"haigh.ask.crime.1","b":"ask.crime","t":"There's what gets written down, sir. It's mostly bicycles."},
+  {"id":"haigh.ask.helpme.1","b":"ask.helpme","t":"With what, sir? I'd want to know that before I said yes."},
+  {"id":"haigh.ask.ofme.1","b":"ask.ofme","t":"I've an open mind, sir. It's in the job."},
+  {"id":"haigh.tellyou.1","b":"tellyou","t":"I've a pencil, sir, if it's that sort of thing."}
  ]
 }

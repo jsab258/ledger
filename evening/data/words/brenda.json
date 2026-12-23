@@ -217,6 +217,10 @@
   {"id":"brenda.order.1","b":"order","t":"Me? I'd like to see you do the fish."},
   {"id":"brenda.ask.chips.1","b":"ask.chips","t":"Here, have what's left in this pan. No, put your money away, love, they'd only go to the cat."},
   {"id":"brenda.ask.tellthem.1","b":"ask.tellthem","t":"I'll tell them. I'll tell them nicer than that, and all."},
-  {"id":"brenda.ask.crime.1","b":"ask.crime","t":"Round here? You could leave your purse on that counter, love. I did, and it was back by dinner. It was lighter."}
+  {"id":"brenda.ask.crime.1","b":"ask.crime","t":"Round here? You could leave your purse on that counter, love. I did, and it was back by dinner. It was lighter."},
+  {"id":"brenda.excuse.again.1","b":"excuse.again","t":"You should have said! I'd have gone round with a tin. I'd have told everybody."},
+  {"id":"brenda.ask.helpme.1","b":"ask.helpme","t":"Course I will, love. Who do you want telling?"},
+  {"id":"brenda.ask.ofme.1","b":"ask.ofme","t":"I think you want feeding."},
+  {"id":"brenda.tellyou.1","b":"tellyou","t":"Go on, love, I'll not breathe. ... Well, I'll breathe."}
  ]
 }

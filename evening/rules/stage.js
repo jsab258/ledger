@@ -106,7 +106,7 @@ export function nearby(X, place, but) {
     if (who === but || X.S.people[who].down) continue;
     const here = whereIs(X, who);
     if (!X.D.street.places[here] || !awake(X, who)) continue;
-    const inside = indoorsOf[who] === here && !['ritas'].includes(place);
+    const inside = (indoorsOf[who] === here || X.D.street.places[here].indoors) && !['ritas'].includes(place);
     const d = far(X.D.street.places[here], X.D.street.places[place]);
     const r = X.N.sound.talk * (daylight(X.S.min, X.N) === 'dark' ? X.N.sound.nightTimes : 1) * (inside && here !== place ? X.N.sound.throughWindow : 1);
     if (here === place || (d <= r && open(here, place, X.D.street))) list.push(who);
