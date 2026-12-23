@@ -259,6 +259,8 @@
   {"id":"sheila.ask.know.1","b":"ask.know","t":"Danny Cammack can read upside down, so shut the book when he's in. And that drawer bites."},
   {"id":"sheila.ask.sell.1","b":"ask.sell","t":"You'd get four pounds for the stove, love. The rest of it's only worth something with the light on."},
   {"id":"sheila.ask.pawned.1","b":"ask.pawned","t":"I've my own idea, love. I'd sooner be told."},
-  {"id":"sheila.ask.badweek.1","b":"ask.badweek","t":"He'd put his own money in the tin and write it down as a fare. He thought I'd not see."}
+  {"id":"sheila.ask.badweek.1","b":"ask.badweek","t":"He'd put his own money in the tin and write it down as a fare. He thought I'd not see."},
+  {"id":"sheila.count.bought.1","b":"count.bought","if":"bought w:ron","t":"Ron's got a watch on. I've not asked. He's told me the time twice since dinner."},
+  {"id":"sheila.ask.watch.5","b":"ask.watch","if":"bought w:ron","p":2,"t":"It's on Ron's wrist. He's gone about all morning with his cuff turned back."}
  ]
 }

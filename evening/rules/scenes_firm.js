@@ -126,6 +126,7 @@ function nextCount(X) {
     if (S.did.gaveword) say(X, who, 'count.word');
     for (const o of S.owed) if (!o.paid) say(X, who, 'count.owed.' + o.what);
     if (S.did.twentylies) say(X, who, 'count.twentylies');
+    if (S.did.bought && has(X, who, 'count.bought')) say(X, who, 'count.bought');
     knowsAll(X, who);
     c.step = 'line';
     return void sayFirst(X, who, ['count.line']);

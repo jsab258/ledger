@@ -125,6 +125,7 @@ export const HARD = {
   'darren.ask.watch.4': (e) => say('What about the watch?')(upTo(buys(e).talk().home().until(2225, (x) => x.S.talk && x.S.talk.who === 'darren'), 'darren', 'rank')),
   'darren.back.open.6': (e) => { e.rank('nothing').burgle('stone', 1126).do({ go: 'rank' }); upTo(e, 'ron', 'rank'); say('It was Darren Milner broke that window')(e).talk().home().day().talk().do({ go: 'rank' }); return e.until(2225, (x) => x.S.talk && x.S.talk.who === 'darren'); },
   'danny.ask.ifno.1': (e) => say('What if I say no?')(danny(e.rank('nothing'))),
+  'sheila.count.bought.1': (e) => counts(buys(e).talk()), 'sheila.ask.watch.5': (e) => say('What about the watch?')(upTo(buys(e).talk().home().until(2000, (x) => x.S.talk && x.S.talk.who === 'sheila'), 'sheila', 'mickeys')),
   'sheila.count.short.6': (e) => { works('ron', 'rank', 0, WORK, 'yes')(e); e.talk().day().talk(); upTo(e, 'rita', 'ritas').pick('pledge').talk(); danny(e.home()).pick('leave').talk(); toBrenda(e.home()).talk(); e.home().until(2480, (x) => x.S.talk && x.S.talk.mode === 'count'); for (let i = 0; i < 6 && e.S.talk; i++) e.pick('no', 'refuse', 'giveback', 'nothing', 'line'); return e; },
   'darren.debt.news.2': (e) => upTo(e.talk(), 'darren', 'box').pick('news'),
   'danny.counter.none.1': (e) => danny(soreAt('rita', 'hit')(e).home()), 'danny.counter.none.again.1': (e) => say('I will take it')(danny(soreAt('rita', 'hit')(e).home())), 'danny.counter.none.leave.1': (e) => danny(soreAt('rita', 'hit')(e).home()).talk(),

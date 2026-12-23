@@ -20,7 +20,7 @@ Not mended, because words are not enough: the car cannot be driven when he likes
 
 ## What holds
 
-Nobody knows a thing without a chain back to somebody's eyes. Ten kinds of player and one who types, two hundred evenings each: no fault, no dead end. Every one of 2,477 written lines happens in play. 2,076 cases are plain data another language can run; the small rules, written again in Python, agree.
+Nobody knows a thing without a chain back to somebody's eyes. Ten kinds of player and one who types, two hundred evenings each: no fault, no dead end. Every one of 2,479 written lines happens in play. 2,076 cases are plain data another language can run; the small rules, written again in Python, agree.
 
 ## What is weak
 

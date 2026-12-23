@@ -17,6 +17,8 @@ Started 10:02 Swiss time on 23 December 2026, to run to about 20:05. Branch even
 2. `node check/stamp.mjs` gives new lines their names and tidies the file.
 3. `node check/words.mjs`, then `node check/hunt.mjs --check --mend` and `node check/hunt.mjs 60 --only` find an evening for each new line. A line no evening reaches is dropped, or gets a way to it in `check/hard.mjs`.
 
+4. What a typed sentence means is `data/words/reading.json`: `topics` for what is asked about, `acts` for what is done by saying it, with whom and in which talk. Put the sentence and its meaning into `cases/typed.json` as well, and run `node check/cases.mjs`.
+
 ## What was used of the code we had, and what was replaced
 
 The rules here are written new. They follow the older ones where those had been measured or ruled on:

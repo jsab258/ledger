@@ -1,5 +1,6 @@
-// What the first two players who knew nothing ran into, each as an evening played to that point. 25 of these 29
-// failed on the evening they played (commit f8518e5af), the other four only for some seeds; all hold now. node check/mends.mjs
+// What the first two players who knew nothing ran into, each as an evening played to that point. 25 of the first 29
+// failed on the evening they played (commit f8518e5af), the other four only for some seeds; the later ones came of evenings
+// typed from end to end afterwards. All hold now. node check/mends.mjs
 import { Evening, N } from './script.mjs';
 const e0 = (seed) => new Evening(seed);
 const say = (e, ...t) => { for (const x of t) if (e.S.talk) e.do({ say: x }); return e; };
@@ -50,6 +51,7 @@ const MENDS = {
   'a goodbye with her name in it is a goodbye': (s) => { const e = rank(e0(s)); e.day().talk(); to(e, 'ritas', 'rita'); say(e, 'See you, Mrs Welburn'); return !e.S.talk; },
   'that lad Milner is Milner, and not the lad': (s) => { const e = rank(e0(s)); e.burgle('stone', 1200); to(e, 'adas', 'ada'); if (!e.S.talk || e.S.talk.mode !== 'door') return null; say(e, 'It was that lad Milner, not me'); return e.S.did['blamed:darren'] === true && !e.S.did['blamed:jason']; },
   'a yes to Danny with thank you in it is a yes': (s) => { const e = rank(e0(s)); danny(e); if (!e.S.did.twentylies) return null; const was = e.S.frank.pence; say(e, 'I\'ll take your twenty. Thank you.'); return e.S.frank.pence > was; },
+  'a watch bought back for Ron is seen at the count': (s) => { const e = rank(e0(s)); to(e, 'rank', 'ron'); say(e, 'Is there any work?', 'yes'); e.day().talk(); to(e, 'ritas', 'rita'); e.pick('pledge'); if (e.S.talk && e.S.talk.maybe) say(e, 'yes'); e.pick('buy'); if (e.S.talk && e.S.talk.maybe) say(e, 'yes'); if (!e.S.did.bought) return null; over(count(e)); return /Ron's got a watch on/.test(texts(e, 'sheila')); },
   'how Mickey died has an answer': (s) => { const e = e0(s); say(e, 'How did Mickey die?'); return last(e).beat === 'ask.death'; },
   'there is work for a man who asks': (s) => { const e = rank(e0(s)); to(e, 'rank', 'ron'); const was = e.S.frank.pence; say(e, 'Has Pauline left any work?', 'yes'); return e.S.frank.pence > was; },
   'an honest man can find the eighteen pounds': (s) => { const e = rank(e0(s)); to(e, 'rank', 'ron'); say(e, 'Is there any work?', 'yes'); e.day().talk(); to(e, 'ritas', 'rita'); e.pick('pledge'); if (e.S.talk && e.S.talk.maybe) say(e, 'yes'); e.talk(); danny(e.home()).pick('refuse'); to(e, 'mickeys', 'pauline'); say(e, 'Is there any work?', 'yes'); e.until(2410, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('yes').talk(); return e.S.frank.pence >= 1800 && !e.S.did.broke && !e.S.did.twentytaken; },
