@@ -1,9 +1,9 @@
 // The gate for live talk. A made-up answer passes only when everything it claims is something its speaker holds this
 // minute, or has always known. It is a net: it looks for claims by their words (words/claims.json) and asks the same
 // tokens the written lines ask. What fails is thrown out and the written line is said instead.
-import { tokens, fits, clockWords, sumWords } from './stage.js';
+import { tokens, fits, filled, clockWords, sumWords } from './stage.js';
 import { heldBy } from './minds.js';
-import { plain } from './hear.js';
+import { plain, rootOf } from './hear.js';
 
 const sentences = (text) => text.split(/(?<=[.?!])\s+/).filter((s) => s.trim());
 const saysAny = (s, list) => list.some((w) => s.includes(' ' + w + ' '));
@@ -18,6 +18,20 @@ export function figuresIn(text, D) {
     if (n > 0) out.push(n);
   }
   return out;
+}
+// The hours in a text: "a quarter to nine", "about eight o'clock", "by ten". Each comes back as the clock would say it.
+export function clocksIn(text, D) {
+  const P = D.words.phrases.clock, p = plain(text.replace(/-/g, ' ')), out = [];
+  for (const h of P.hours) {
+    let bare = D.words.claims.beforeHour.some((w) => p.includes(' ' + w + ' ' + h + ' ')) && !D.words.claims.afterHour.some((w) => p.includes(' ' + h + ' ' + w + ' '));
+    for (const part of P.parts) {
+      const said = plain(part.replace('#', h).replace(/-/g, ' ')).trim(), short = said.startsWith('a ') ? said.slice('a '.length) : said;
+      if (p.includes(' ' + said + ' ') || p.includes(' ' + short + ' ')) { if (part !== P.parts[0]) bare = false; out.push(part.replace('#', h)); }
+    }
+    if (bare) out.push(P.parts[0].replace('#', h));
+  }
+  // twenty-five past is not five past
+  return out.filter((c) => !out.some((o) => o !== c && o.endsWith('-' + c)));
 }
 // Names in a text: every word with a capital that does not merely open a sentence, and every known name.
 function namesIn(text, D) {
@@ -34,14 +48,54 @@ function namesIn(text, D) {
 }
 // What this person may say without having learnt it tonight: whatever his own written lines say that is true now.
 function standing(X, who) {
-  const T = tokens(X, who), D = X.D, names = {}, figures = {};
+  const T = tokens(X, who), D = X.D, names = {}, figures = {}, may = [], Y = Object.assign({}, X, { S: Object.assign({}, X.S, { faults: [] }) });
+  const own = {};
+  const P = D.words.phrases, told = D.words.lines[who].map((l) => l.t).concat(...[P.how, P.took, P.man, P.hit, P.want, P.blow].map((o) => Object.keys(o).map((k) => o[k])), P.clock.parts, P.alot, X.S.want.words || '', X.S.want.message || '');
+  for (const t of told) for (const w of plain(t).trim().split(' ')) own[rootOf(w, D.numbers)] = true;
   for (const l of D.words.lines[who]) {
+    if (X.S.min - X.S.said[l.id] < 1) may.push(filled(Y, who, l.t)); // said this minute
     if (!fits(l.if, T) || !fits(l.c, T)) continue;
+    may.push(filled(Y, who, l.t));
     for (const n of namesIn(l.t, D)) names[n] = true;
     for (const n of figuresIn(l.t, D)) figures[n] = true;
   }
   for (const n of D.words.claims.everybody) names[n] = true;
-  return { T, names, figures };
+  return { T, names, figures, may, own };
+}
+// Names without what hangs on them: Danny's, Danny'll, Danny'd are Danny.
+const bareOf = (t) => t.replace(/([A-Z][a-z]+)['\u2019](s|ll|d|re|ve)\b/g, (_, n) => n);
+// Words he never uses in any written line and that are not everybody's.
+function strangeIn(s, D, who, K) {
+  const C = D.words.claims;
+  return plain(bareOf(s)).trim().split(' ').filter((w) => w && !/^[0-9]+$/.test(w) && !C.smallWords.includes(w) && !C.plainWords.includes(w) && !C.plainWords.includes(rootOf(w, D.numbers)) && !C.names.includes(w) && !C.opens.includes(w) && !C.events.includes(w) && !C.events.includes(rootOf(w, D.numbers)) && !C.softWords.includes(w) && !K.own[rootOf(w, D.numbers)] && !D.words.phrases.numbers.includes(w));
+}
+// The words in a sentence that make it news: what happens, to whom, for how much. Without one it claims nothing.
+function newsIn(text, D) {
+  const C = D.words.claims, out = {};
+  for (const w of plain(bareOf(text)).trim().split(' ')) {
+    if (C.smallWords.includes(w)) continue;
+    const r = rootOf(w, D.numbers);
+    if (C.events.includes(w) || C.events.includes(r) || (C.names.includes(w) && w !== 'nowak' && w !== 'frank')) out[r] = !(C.softWords.includes(w) || C.softWords.includes(r));
+  }
+  const list = Object.keys(out);
+  return list.some((r) => out[r]) ? list : []; // knowing, saying and seeing are no news until there is a somebody or a something in it
+}
+// Is there one thing he may say, or one he holds, that has these names in it and most of the rest of the news?
+function given(news, may, share, D) {
+  const C = D.words.claims, named = news.filter((n) => C.names.includes(n)), rest = news.filter((n) => !C.names.includes(n));
+  return may.some((t) => {
+    const words = plain(bareOf(t)).trim().split(' ').map((w) => rootOf(w, D.numbers));
+    return named.every((n) => words.includes(n)) && rest.filter((n) => words.includes(n)).length >= share * rest.length;
+  });
+}
+// Who does what: a name and the doing straight after it. Whoever says "Danny knows" must have been given Danny knowing.
+function doingsIn(text, D) {
+  const C = D.words.claims, words = plain(bareOf(text)).trim().split(' '), out = [];
+  for (let i = 0; i + 1 < words.length; i++) {
+    const r = rootOf(words[i + 1], D.numbers);
+    if (C.names.includes(words[i]) && !C.names.includes(words[i + 1]) && !C.things.includes(words[i + 1]) && !C.smallWords.includes(words[i + 1]) && (C.events.includes(words[i + 1]) || C.events.includes(r) || C.softWords.includes(words[i + 1]) || C.softWords.includes(r))) out.push(words[i] + ' ' + r);
+  }
+  return out;
 }
 export function gate(S, D, who, text) {
   const X = { S, D, N: D.numbers, out: [] }, C = D.words.claims, no = (why, what) => ({ ok: false, why, what });
@@ -66,15 +120,33 @@ export function gate(S, D, who, text) {
     if (h.kind === 'want' && h.slots.words) for (const n of namesIn(h.slots.words, D)) K.names[n] = true;
   }
   for (const n of figuresIn(clockWords(S.min, D), D)) K.figures[n] = true;
+  const hours = {};
+  for (const t of K.may) for (const c of clocksIn(t, D)) hours[c] = true;
+  for (const h of heldBy(S, who)) hours[clockWords(typeof h.slots.when === 'number' ? h.slots.when : S.events.find((e) => e.id === h.ev).min, D)] = true;
+  hours[clockWords(S.min, D)] = true;
+  for (const c of clocksIn(t, D)) if (!hours[c]) return no('an hour nobody gave him', c);
+  const his = sheet(S, D, who), may = K.may.concat(his.knows, his.decided);
   for (const s of sentences(t)) {
+    let known = false;
     const p = plain(s) + '|' + plain(s.replace(/['\u2019]s\b/g, '')), asks = s.trim().endsWith('?');
     for (const c of C.claims) {
       if (!c.words.every((g) => saysAny(p, g))) continue;
       if (c.unless && saysAny(p, c.unless)) continue;
       if (asks && c.askable) continue;
       if (!fits(c.needs, T)) return no('claims what he does not hold: ' + c.id, s.trim());
+      known = true;
     }
     for (const c of C.decides) if (c.words.every((g) => saysAny(p, g)) && !fits(c.needs, T)) return no('decides what the rules decide: ' + c.id, s.trim());
+    // about somebody, or about him, in words this person never has: nobody gave him that either
+    const strange = strangeIn(s, D, who, K);
+    if (!known && strange.length && (namesIn(s, D).length || C.aboutHim.some((w) => p.includes(' ' + w + ' ')))) return no('not in his words: ' + strange[0], s.trim());
+    if (!known && !asks) {
+      if (!may.done) { may.done = {}; for (const m of may) for (const d of doingsIn(m, D)) may.done[d] = true; }
+      for (const d of doingsIn(s, D)) if (!may.done[d]) return no('a doing nobody gave him: ' + d, s.trim());
+    }
+    // nothing above knows this sentence. If there is news in it, he must have been given it
+    const news = newsIn(s, D);
+    if (!known && news.length && !given(news, may, asks ? D.numbers.talk.gateAsks : D.numbers.talk.gateSays, D)) return no('news nobody gave him', s.trim());
   }
   for (const n of namesIn(t, D)) if (!K.names[n]) return no('a name he does not have', n);
   for (const n of figuresIn(t, D)) if (n > D.numbers.talk.smallFigures && !K.figures[n]) return no('a figure he does not have', String(n));

@@ -92,7 +92,7 @@ export function read(text, S, D) {
   return best ? best() : out('small');
 }
 // ---------- the likest line ----------
-function rootOf(w, N) {
+export function rootOf(w, N) {
   const L = N.talk.read.rootLongerThan;
   if (w.length <= L) return w;
   for (const e of ['ing', 'ed', 's']) if (w.endsWith(e) && !w.endsWith('ss')) return w.slice(0, -e.length);

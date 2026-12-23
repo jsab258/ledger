@@ -360,8 +360,8 @@ export const BRENDA = {
     const list = STORIES.map((k) => best(S, 'brenda', k)).filter((h) => h && X.D.facts.kinds[h.kind]).map((h) => ({ h, w: X.D.facts.kinds[h.kind].weight * h.sure * (X.N.tell.mood + X.N.tell.moodBy * roll(S.seed, 'brenda' + h.kind, X.N)) })).sort((a, b) => b.w - a.w).map((x) => x.h); // the heaviest, and what mood she is in
     let told = false;
     for (const h of list) {
+      S.brenda = { kind: h.kind, hold: h.id }; // first what it is about: the line takes its source from that
       if (say(X, 'brenda', 'ride.story.' + h.kind)) {
-        S.brenda = { kind: h.kind, hold: h.id };
         noteDown(S, 'day', 'brenda', { line: 'brenda.' + (['window', 'owned', 'blow', 'taken', 'crash'].includes(h.kind) ? 'crime' : 'talk') });
         if (['window', 'owned', 'blow'].includes(h.kind)) learns(S, 'brenda', 'said', h.from ? 'brenda.tells' : 'brenda.has', { from: h.from });
         moment(X, 'Brenda told him: ' + h.kind);
@@ -370,6 +370,7 @@ export const BRENDA = {
       }
     }
     if (!told) {
+      S.brenda = null;
       say(X, 'brenda', 'ride.story.none');
       moment(X, 'Brenda had nothing on him');
     }
