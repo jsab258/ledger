@@ -33,7 +33,7 @@
   {"id":"darren.night.bye.1","b":"night.bye","t":"Night, Mr Nowak. My mam locks up at eleven."},
   {"id":"darren.sell.1","b":"sell","if":"wed","d":"counts it out in ones and coins, and has the watch on his wrist before he has finished","t":"Seven, eight, and that's all tens, count it, nine. That's me and you square, not square, you know what I mean. I never saw you. I'm very good at it."},
   {"id":"darren.sell.2","b":"sell","d":"round the side of the wall, counting it into his hand","t":"Seven, eight, nine. Quick, put it away. I can get fourteen for ... no. I can't. I'd be lucky to get nine."},
-  {"id":"darren.back.open.1","b":"back.open","if":"k:blame=darren","d":"stops well short of him, out of breath, no jacket","t":"You told them it was me. You did, Rita's just shut the door on me, she said it, Mr Nowak says it was you. I was up the lock-ups. I've got nowhere to sell owt now. What did you say that for?","c":"k:blame"},
+  {"id":"darren.back.open.1","b":"back.open","if":"k:blame=darren from:rita:blame","d":"stops well short of him, out of breath, no jacket","t":"You told them it was me. You did, Rita's just shut the door on me, she said it, Mr Nowak says it was you. I was up the lock-ups. I've got nowhere to sell owt now. What did you say that for?","c":"k:blame","p":4},
   {"id":"darren.back.open.2","b":"back.open","if":"i:struck","d":"on the other side of the road","t":"I'm not coming over. I'm all right here.","c":"k:blow"},
   {"id":"darren.back.open.3","b":"back.open","if":"sold w:danny","d":"grinning, a new packet of Marlin in his hand","t":"So listen, he gave me fourteen for it. Fourteen. I'd have told you, only it was only this morning. He put it on in front of me and he said, tell him it's slow.","c":"k:sold"},
   {"id":"darren.back.open.4","b":"back.open","if":"w:frank boards","d":"one eye on the plywood up the street","t":"I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.","c":"boards"},
@@ -115,6 +115,10 @@
   {"id":"darren.ask.what.1","b":"ask.what","t":"What? Did I say something?","r":1},
   {"id":"darren.hello.1","b":"hello","t":"All right?","r":1},
   {"id":"darren.ask.time.1","b":"ask.time","t":"Dunno. {now}? My pager's got it wrong.","r":1},
-  {"id":"darren.ask.cold.1","b":"ask.cold","r":1,"t":"Me? No. Yeah. It's this jacket, it's got no inside."}
+  {"id":"darren.ask.cold.1","b":"ask.cold","r":1,"t":"Me? No. Yeah. It's this jacket, it's got no inside."},
+  {"id":"darren.back.open.8","b":"back.open","if":"from:haigh:blame haighatlockups","p":6,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"I'd that constable walk in on us last night, up at the lock-ups, in front of Danny. He says, Mr Nowak says it was you. I was sat there! I'd been sat there since seven! What did you say that for?"},
+  {"id":"darren.back.open.9","b":"back.open","if":"from:haigh:blame haighatdoor","p":6,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"I'd that constable at our door, gone eleven, and my mam let him in. He says, Mr Nowak says it was your Darren. She thinks I've got a job! What did you say that for?"},
+  {"id":"darren.back.open.10","b":"back.open","if":"from:danny:blame k:blame=darren","p":5,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"Danny's had me stood in front of that heater. He says you said it was me. He did your voice. My trousers are still hot. What did you say that for?"},
+  {"id":"darren.back.open.11","b":"back.open","if":"k:blame=darren","p":3,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"You've been saying it was me. {blamesrc} says so, says you said it. I'd have said anything you wanted! I'd have said I was with you! What did you say that for?"}
  ]
 }

@@ -1,6 +1,6 @@
 // The ones who see and what they do about it: Ada at her window, Peart over his shop, Jason at the box, the constable.
 import { put, say, sayFirst, warm, moment, person, later, at, wed, whereIs, tokens, inOffice } from './stage.js';
-import { threatens, offers, blames, denies, ownsUp, ownsBlow, strikes, watchGoes, kindTo, noise, happenedOnce } from './deeds.js';
+import { threatens, offers, blames, denies, begs, ownsUp, ownsBlow, strikes, watchGoes, kindTo, noise, happenedOnce } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { reached } from './witness.js';
 import { live, settles, turnsHome, setsOff } from './walks.js';
@@ -33,7 +33,10 @@ export function press(X, who, A) {
   const deed = S.events.find((e) => e.id === r.ev), aboutBlow = deed.kind === 'blow';
   // the window is owned up to; a blow she saw with her own eyes needs no telling, only the saying of it counts
   if (act === 'truth' && S.did.broke && !aboutBlow) ownsUp(X, who);
-  if (act === 'quiet') act = 'ask';
+  if (act === 'quiet') {
+    begs(X, who);
+    act = 'ask';
+  }
   const n = N.people[who];
   const res = reached({
     who, act, stage: morning ? 'morning' : 'night', rung: r.rung, regard: P.regard, nerve: n.nerve, law: n.law, greed: n.greed,
@@ -299,6 +302,7 @@ export const JASON = {
         return void endTalk(X);
       }
       if (A.act === 'threaten') threatens(X, 'jason');
+      if (A.act === 'quiet') begs(X, 'jason');
       if (A.act === 'blame') blames(X, 'jason', A.about || 'darren');
       if (A.act === 'deny') denies(X, 'jason');
       if (A.act === 'truth') S.events.find((e) => e.id === r.ev).kind === 'blow' ? ownsBlow(X, 'jason') : ownsUp(X, 'jason');

@@ -147,6 +147,10 @@ export function blames(X, who, of) {
   S.did.blamed = true;
   S.did['blamed:' + of] = true;
   noteDown(S, 'day', 'blame:' + of + ':' + who, { line: 'blamed', fill: { of, who } });
+  // the constable says he'll have a word, Danny says he'll ask, and Rita has a telephone: they do
+  if (who === 'haigh' && of === 'darren' && S.min < X.N.clock.wake) later(X, X.N.day.haighAsksAfter, 'haighAsks', null);
+  if (who === 'danny' && of === 'darren') later(X, X.N.day.dannyAsksAfter, 'dannyAsks', null);
+  if (who === 'rita' && of === 'jason') later(X, X.N.day.ritaRingsAfter, 'ritaRingsOfJason', null);
   moment(X, 'told ' + who + ' it was ' + of);
   return ev;
 }
@@ -156,6 +160,11 @@ export function denies(X, who) {
   person(X, who).did.denied = true;
   S.did['denied:' + who] = true;
   moment(X, 'denied it to ' + who);
+}
+// Only asking counts too: whoever is asked can say that he asked.
+export function begs(X, who) {
+  hold(X.S, who, happened(X.S, 'begged', { on: who, at: X.S.frank.at }), { how: 'party', by: 'frank', sure: X.N.sure.party }, X.N);
+  moment(X, 'asked ' + who + ' to keep quiet');
 }
 export function ownsUp(X, who) {
   if (!X.S.did.broke) return ownsBlow(X, who);

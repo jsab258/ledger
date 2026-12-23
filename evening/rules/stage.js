@@ -208,6 +208,7 @@ export function tokens(X, who) {
       if (h.slots.of) on('k:' + h.kind + '=' + h.slots.of, true);
       if (h.slots.hit) on('k:crash=' + h.slots.hit, h.kind === 'crash');
       if (h.from && h.by === 'frank' && !h.shaken && ['window', 'owned', 'sold'].includes(h.kind)) on('names:' + h.from, true);
+      if (h.from && h.from !== 'haigh' && h.by === 'frank' && !h.shaken && ['window', 'owned'].includes(h.kind)) on('hadname', true); // had him from somebody already
       if (h.kind === 'window' || h.kind === 'owned') {
         const n = named(h, X.N);
         on('k:window', true);
@@ -220,7 +221,7 @@ export function tokens(X, who) {
         if (h.lost.length) on('k:blurred', true);
       }
     }
-    if (T['k:frank']) delete T['k:frank?'];
+    if (T['k:frank']) for (const guess of ['k:frank?', 'k:darren?', 'k:either?']) delete T[guess]; // who knows no longer guesses
   }
   return T;
 }
@@ -281,7 +282,7 @@ export function filled(X, who, text) {
     when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
     whenexact: slots.when && slots.when !== 'small hours' ? clockWords(slots.when, D) : P.smallhours,
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
-    want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
+    want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), ownsrc: src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
     of: blame ? nameOf(D, blame.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
     now: clockWords(S.min, D), purse: S.frank.pence ? sumWords(S.frank.pence, D) : P.none,

@@ -21,6 +21,7 @@
   "twenty": { "travels": true, "weight": 0.5, "thins": [], "fills": {} },
   "asked": { "travels": false, "weight": 0.2 },
   "denied": { "travels": false, "weight": 0.2 },
+  "begged": { "travels": false, "weight": 0.2 },
   "promise": { "travels": false, "weight": 0.2 },
   "ritaout": { "travels": false, "weight": 0.1 },
   "darrenin": { "travels": false, "weight": 0.1 },

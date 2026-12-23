@@ -49,7 +49,7 @@ function row(who, label, act, o) {
     add('Rita knows', held('rita')); add('Rita guesses', !held('rita') && S.did.ritaboards && (S.holds.rita || []).some((h) => h.how === 'guess'));
     add('Danny knows', held('danny')); add('Brenda tells it to him', S.brenda && ['window', 'owned', 'blow', 'taken'].includes(S.brenda.kind)); add('Brenda walks', S.did.brendarefused); add('Danny: the lad', S.danny && ['ladhit', 'ladpaid', 'ladsaw'].includes(S.danny.thing) ? S.danny.thing !== 'ladsaw' : false);
     // his own words to her, met again in another mouth: the constable, Darren or Brenda has them
-    add('said back to him', Object.keys(S.said).some((id) => CLAIM[id] && /k:(blame|bribe|threat|denied|promise)/.test(CLAIM[id]) && /^(haigh.(knock|glass|afternoon).adds|darren.back.open|brenda.ride.story)/.test(id)));
+    add('said back to him', Object.keys(S.said).some((id) => CLAIM[id] && /k:(blame|bribe|threat|denied|promise|begged)/.test(CLAIM[id]) && /^(haigh.(knock|glass|afternoon).adds|darren.back.open|brenda.ride.story|danny.counter.adds)/.test(id)));
     add('Sheila names it', S.ledger.some((l) => l.key.startsWith('knows:sheila')));
   }
   rows.push({ who, label, c });
@@ -86,8 +86,7 @@ console.log('of 100 evenings'.padEnd(44) + cols.map((c) => c.slice(0, 11).padSta
 let flat = 0;
 for (const r of rows) {
   const base = rows.find((b) => b.who === r.who), moved = r === base ? 0 : cols.reduce((n, k) => n + Math.abs(pct(r, k) - pct(base, k)), 0);
-  // asking alone does nothing to a stranger, and frightening the lad only sends him off faster: that is how they are
-  if (r !== base && moved < 30 && !['ada asks her not to', 'peart asks him to go home', 'jason threatens'].includes(r.who + ' ' + r.label)) flat += 1;
+  if (r !== base && moved < 30) flat += 1;
   console.log(`${r.who}, ${r.label} (${r.c.n})`.padEnd(44) + cols.map((k) => String(pct(r, k)).padStart(12)).join('') + (r === base ? '' : '   ' + moved));
 }
 console.log(`answers that change nothing anybody would notice, and should: ${flat}`);

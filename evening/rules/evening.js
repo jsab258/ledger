@@ -294,7 +294,7 @@ const WHAT = {
     const S = X.S, paid = person(X, 'jason').paid >= X.N.witness.jasonPrice;
     for (const h of heldBy(S, 'jason').slice()) {
       const K = X.D.facts.kinds[h.kind];
-      if (!K || !K.travels || h.how === 'guess') continue;
+      if (!K || (!K.travels && !['begged', 'denied', 'insult'].includes(h.kind)) || h.how === 'guess') continue; // the lad leaves nothing out
       if (paid && (h.kind === 'window' || h.kind === 'bribe')) continue;
       tellOwn(X, 'jason', 'danny', h, 'the lock-ups');
     }
@@ -313,6 +313,25 @@ const WHAT = {
     if (!best(S, 'rita', 'window')) hold(S, 'rita', S.events.find((e) => e.id === S.things.deed), { how: 'found', by: null }, X.N);
     tellOwn(X, 'haigh', 'rita', h, 'a note through her door');
     S.did.ritanote = true;
+  },
+  // Darren first, wherever he is at that hour; and at the lock-ups Danny is sat beside him.
+  haighAsks(X) {
+    const S = X.S, h = best(S, 'haigh', 'blame', (x) => x.slots.of === 'darren' && x.how === 'party');
+    if (!h || S.did.arrested) return;
+    const up = S.min < X.N.day.darrenLeaves;
+    S.did[up ? 'haighatlockups' : 'haighatdoor'] = true;
+    tellOwn(X, 'haigh', 'darren', h, up ? 'the lock-ups' : 'his mother\'s door');
+    if (!up) return;
+    tellOwn(X, 'haigh', 'danny', h, 'the lock-ups');
+    if (S.things.brokeAt >= X.N.day.darrenAtDanny) hold(S, 'haigh', happened(S, 'darrenin', { by: 'darren', on: null }), { how: 'told', from: 'darren', by: 'darren' }, X.N);
+  },
+  dannyAsks(X) {
+    const h = best(X.S, 'danny', 'blame', (x) => x.slots.of === 'darren' && x.how === 'party');
+    if (h) tellOwn(X, 'danny', 'darren', h, 'the lock-ups');
+  },
+  ritaRingsOfJason(X) {
+    const h = best(X.S, 'rita', 'blame', (x) => x.slots.of === 'jason');
+    if (h) tellOwn(X, 'rita', 'danny', h, 'the telephone');
   },
   ritaUp(X) {
     if (X.S.things.window !== 'whole' && !best(X.S, 'rita', 'window')) ritaFinds(X);
@@ -355,6 +374,7 @@ const WHAT = {
     if (person(X, 'ada').did.hurtreport && (m.a === 'ada' || m.b === 'ada')) return; // she is not out of doors with that hip; Peart opens his shop whatever has been done to him
     if (whereIs(X, m.a) === 'road' || whereIs(X, m.b) === 'road') return;
     const told = meet(S, X.D, m);
+    if (id === 'overthewall') for (const h of heldBy(S, 'brenda').filter((x) => x.kind === 'denied' && x.how === 'party')) tellOwn(X, 'brenda', 'sheila', h, m.at); // she said she would tell them he says so
     if (told.length) moment(X, m.a + ' and ' + m.b + ' talked: ' + told.map((t) => t.kind).join(' '));
     if (told.length && (m.seen || []).includes(S.frank.at) && !S.frank.asleep) {
       put(X, { do: 'person', who: m.a, what: 'talks to', to: m.b });

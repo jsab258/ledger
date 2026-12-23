@@ -183,6 +183,7 @@
   {"id":"sheila.quiet.1","b":"quiet","r":1,"t":"I've kept that book thirty-one years, love. Nobody's read it but me and Danny Cammack."},
   {"id":"sheila.right.1","b":"right","r":1,"t":"Then I'll see it in the column, and I'll believe it."},
   {"id":"sheila.help.1","b":"help","r":1,"t":"You can hold that drawer while I get my hand in. It bites."},
-  {"id":"sheila.ask.cold.1","b":"ask.cold","r":1,"t":"That fire's for customers. I've a coat."}
+  {"id":"sheila.ask.cold.1","b":"ask.cold","r":1,"t":"That fire's for customers. I've a coat."},
+  {"id":"sheila.count.knows.brenda.4","b":"count.knows.brenda","if":"from:brenda:denied","p":3,"c":"k:denied","t":"Brenda says you say it wasn't you. She said it to me twice, so I'd know what she thought."}
  ]
 }

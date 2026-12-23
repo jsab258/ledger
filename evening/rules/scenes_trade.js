@@ -279,6 +279,12 @@ export function dannyHolds(X, key) {
     default: return null;
   }
 }
+// Said out loud at the counter: Sheila, Pauline and Ron have it now, from him.
+function spread(X, h, nameless) {
+  if (!h) return;
+  const S = X.S, ev = S.events.find((e) => e.id === h.ev);
+  for (const w of ['sheila', 'pauline', 'ron']) if (inOffice(X, w)) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: nameless ? null : h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
+}
 export const DANNY = {
   opens(X) {
     const S = X.S;
@@ -293,11 +299,10 @@ export const DANNY = {
       say(X, 'danny', 'counter.thing.' + key);
       if (h && ['window', 'owned', 'sold', 'blow'].includes(h.kind)) learns(S, 'danny', 'said', 'danny.' + key, { from: h.from });
       else noteDown(S, 'day', 'danny', { line: 'danny.' + key });
-      if (h) {
-        // said out loud: Sheila, Pauline and Ron have it now, from him
-        const ev = S.events.find((e) => e.id === h.ev);
-        for (const w of ['sheila', 'pauline', 'ron']) if (inOffice(X, w)) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: ['either', 'home'].includes(key) ? null : h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
-      }
+      spread(X, h, ['either', 'home'].includes(key));
+      // and what was said to the lad about it, or whose name he gave
+      const more = has(X, 'danny', 'counter.adds') ? say(X, 'danny', 'counter.adds') : null;
+      if (more) spread(X, heldBy(S, 'danny').find((x) => x.from && (more.if || '').startsWith('from:' + x.from + ':' + x.kind)));
       moment(X, 'Danny said: ' + key);
       break;
     }

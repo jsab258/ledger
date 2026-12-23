@@ -29,7 +29,7 @@ export function holdsTongue(S, a, h) {
   const r = S.resolve[a];
   if (!r || (r.stage !== 'stopped' && r.stage !== 'waiting')) return false;
   if (r.kept) return r.ev === h.ev;
-  return r.ev === h.ev || ['owned', 'ownedblow', 'denied', 'blame', 'bribe', 'promise'].includes(h.kind);
+  return r.ev === h.ev || ['owned', 'ownedblow', 'denied', 'begged', 'blame', 'bribe', 'promise'].includes(h.kind);
 }
 export function tell(S, D, a, b, held, where) {
   const h = held.shaken ? Object.assign({}, held, { by: null }) : held; // what he is no longer sure of he does not pass on

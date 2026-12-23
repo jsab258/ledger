@@ -136,7 +136,7 @@ export function tellsAll(X, who) {
   const S = X.S;
   for (const x of heldBy(S, who)) if (SAIDTOTHEM.includes(x.kind) && x.how === 'party' && !heldBy(S, 'haigh').some((h) => h.ev === x.ev && h.from === who)) hold(S, 'haigh', S.events.find((e) => e.id === x.ev), { how: 'told', from: who, fromHold: x.id, by: x.by, rung: x.rung, sure: x.sure, hop: 1, slots: x.slots }, X.N);
 }
-const SAIDTOTHEM = ['threat', 'bribe', 'blame', 'denied', 'owned', 'ownedblow', 'promise', 'help'];
+const SAIDTOTHEM = ['threat', 'bribe', 'blame', 'denied', 'begged', 'owned', 'ownedblow', 'promise', 'help'];
 // The call is made: the station has what she could say, and the constable is on his way.
 export function called(X, who) {
   const S = X.S, N = X.N, r = S.resolve[who];

@@ -167,6 +167,11 @@
   {"id":"haigh.thanks.2","b":"thanks","if":"thu","r":1,"t":"Right you are, sir."},
   {"id":"haigh.help.1","b":"help","r":1,"t":"You can stand where I can see you, sir. That's a help."},
   {"id":"haigh.ask.cold.1","b":"ask.cold","r":1,"t":"It's October, sir."},
-  {"id":"haigh.afternoon.adds.1","b":"afternoon.adds","if":"adabrought signed:ada","c":"k:window","p":9,"t":"She brought Mickey Suddaby's watch up with her, in a tea towel. It's been on the sergeant's desk since nine, losing."}
+  {"id":"haigh.afternoon.adds.1","b":"afternoon.adds","if":"adabrought signed:ada","c":"k:window","p":9,"t":"She brought Mickey Suddaby's watch up with her, in a tea towel. It's been on the sergeant's desk since nine, losing."},
+  {"id":"haigh.knock.adds.6","b":"knock.adds","t":"Before you do. I'm told you asked for me not to be rung. Well, you'll have gathered.","if":"from:ada:begged|from:peart:begged !cause:victim","c":"k:begged","p":1},
+  {"id":"haigh.afternoon.adds.12","b":"afternoon.adds","t":"It says you asked her not to ring me. She's put down what she said back to you as well, and that's the longest bit.","if":"from:ada:begged signed:ada !night:ada:waits","c":"k:begged","p":4},
+  {"id":"haigh.afternoon.adds.13","b":"afternoon.adds","t":"It says you asked her for the night and she let you have it. She's put what time it ran out.","if":"from:ada:begged signed:ada night:ada:waits","c":"k:begged","p":5},
+  {"id":"haigh.afternoon.adds.14","b":"afternoon.adds","t":"It says you told him to go home and do his returns. He wants it known he did do them, after.","if":"from:peart:begged !signed:ada","c":"k:begged","p":4},
+  {"id":"haigh.afternoon.adds.15","b":"afternoon.adds","if":"haighatlockups k:darrenin","p":9,"c":"k:darrenin","t":"I went up to those lock-ups after Darren Milner, like you said. He'd been sat there since seven. There's four of them say so, and I'd believe one of them."}
  ]
 }
