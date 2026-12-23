@@ -1,0 +1,21 @@
+/goal Make the people in our driving game look like people in the best game on the market: Frank first, then Sheila, Ron and Darren. The goal is met only when ten hours of work have passed (print the clock now and the hours worked after every turn, without waits) and PLAY.bat starts the result. Nobody answers questions; you decide.
+
+First save this text word for word as BRIEF.md and read it again after every summary; keep NOTES.md current.
+
+FIRST, TWO HOURS AT MOST: ONE GAME. Copy C:\Users\Jafar\driving here without builds, ue, plays, film, chrome-profile and .chrome; its car is the newest. Put in the clothes (C:\Users\Jafar\clothes, FILES.md) and the movement (C:\Users\Jafar\movement, NOTES.md, "How to join"). The cloth was computed for the old walk: compute it again (tools/cycle.py). Change nothing there.
+
+THEN THE MAN. The owner, today: "the character itself is still bad". Twenty-two blind rounds said, in this order: folds soft like dents in clay; fixed stare, waxy skin, hair like a solid cap; too little shade under collar, coat and shoes; the upper body one block, the hand always the same half curl. I add: skin and hands too orange in this light, red patches on the cheeks, long coat over short legs. The clothes session found no single cause, so ask first: take GTA VI's, Kingdom Come II's and our man apart in the same light and size: outline, proportions, light, skin, eyes, hair, hands. What makes one a person and the other a doll?
+
+WHAT LIES UNUSED. C:\Users\Jafar\driving\ue\out holds our people's full exports: skin, pores, scatter, wrinkles, irises, hair cards. The game shows little of it (assets\frank\README.md). C:\Users\Jafar\harrow\try\ledger has contact shade, a calm picture and dusk, tried in a copy of this game (NOTES.md there; never read harrow-src). Our own months on hair, skin and hands: https://raw.githubusercontent.com/jsab258/ledger/lane-2026-11/production/lane/advisor/what-we-have/A-people.md, sections 5 to 8.
+
+BUILD, worst first: how he stands in the light and on the ground; skin that lets light through, with pores, stubble and uneven colour; eyes that look at something, lids that follow; hair of single strands near the camera, simpler far away; ears, neck, hands with several poses; shoulders, weight, the line of coat and legs; then sharp folds from armpit and elbow. The faces of Frank (MH_TomL1), Ron (MH_RoccoP2), Sheila (MH_LenaS4) and Darren (MH_SamS6) are approved: change light, skin and hair, never the shape. Frank is 32, Britain, October 1990. When he holds, give the same to the other three, in their own clothes; passers-by lose those faces. The method is yours.
+
+JUDGE. Every hour a fresh helper sees unlabelled stills and short films of ours, last hour's, yesterday's, GTA VI, Kingdom Come II and Red Dead 2, same size and light: passing at one and a half metres, from the walking camera, face to face, in sun, shade and dusk. Order them from the most expensive game to the cheapest; what gives the last two away? Keep every round's version and go back when a later one is worse. The eye outranks every number.
+
+COST. At most 12 ms a picture at 1920 x 1080 with these four near the camera. Two people in new clothes cost 2.2: below 1.5 first.
+
+THE PC IS SHARED. Three game windows on the card in all, one of yours; before 13:00 only single pictures: another session measures speed. Heavy work at lowest priority on half the cores. C: is short: never below 15 GB free, one film a round, delete what was seen, never through a link.
+
+I allow, in your folder: npm and pip packages, ffmpeg, yt-dlp, gameplay to compare (500 MB at most, delete it at the end), your own Blender and Chrome. Nothing paid, no accounts, no system installs, nothing of GTA VI's story. Never open a folder named keys. Push nothing.
+
+At the end: PLAY.bat with one key for old and new, a one minute film, eight pictures, the list of files for joining, and REPORT.md, one page in plain words: what still gives him away, and what one more person costs in hours and milliseconds.
