@@ -42,3 +42,8 @@ Agreed with him on 22 December (REASSESSMENT-PREP-2026-12-22.md; his collected c
 - Ways 1, 2 and 4 are the same until he has played the evening (about 10 January): Thursday's question is only whether the evening comes first in the driving game. A fair reader says yes to that; the January look at Unreal hangs on whether 21 hours give a fair picture and whether a yes would change anything before summer.
 - Biggest open risk: everything in one game may be too heavy (rough sums: card 14 to 18 ms, processor 14 to 20, limit 16.7). So joining and measuring come first, before anything is added.
 - For the page: use the corrected figures, not the two papers as first written. Sound is KEEP by his ear (17:41, 17:45).
+
+## 23 December, 18:10: two first-time players of the written evening (AI; first-players/A-ANSWERS.md, B-ANSWERS.md)
+- Both alike, unprompted: being found out and hearing one's own words come back is what holds them; both would play once more, not five times.
+- Both alike against it: the fixed visits come whatever he did; being short costs nothing and Friday never comes; typed words not understood break scenes (A: typed words made deals he had not made); people quote things never said; empty hours in the lane; one crime only; the opening does not say who he is.
+- What it means for the choice: the idea carries, the evening as written is thin on its own. The faults are with the cloud run until 20:05; wider freedom (a car he can take, a chase, more ways to money, a dangerous Danny) is what comes after the first evening.
