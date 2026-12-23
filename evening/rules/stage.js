@@ -155,6 +155,7 @@ export function tokens(X, who) {
   on('calledname', S.officer.calls.some((c) => c.named)); // somebody gave them his name down a telephone, whatever was signed after
   on('want:' + S.want.kind, S.want.kind);
   on('ownwords', S.want.own);
+  on('wanted', S.want.kind);
   on('canpay:glass', F.pence >= X.N.money.glass);
   on('canpay:ticket', F.pence >= X.N.money.ticket);
   on('canpay:five', F.pence >= X.N.witness.jasonPrice);

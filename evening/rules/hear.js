@@ -73,6 +73,8 @@ export function read(text, S, D) {
   // where he was before the boat is never said, whatever is typed
   if (hit(s, R.past)) return out('past', { words: D.words.phrases.turnedaside, own: null, past: true });
   const topic = topicOf(s, R, t.who), about = topic && topic.about, names = R.people.filter((p) => p.any.some((w) => hit(s, [w, w + 's']))), name = names.find((p) => p.id !== t.who) || names[0], doer = namedFor(s, R, W, t.who), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
+  // he, or she, with nothing else in it to go by: the last one they spoke of
+  const whom = topic || (name && name.id !== t.who) || !hit(s, R.refers) ? null : t.whom || (hit(s, R.was) ? R.wasHe : null);
   // what he states, apart from what he asks: only a statement owns up, names a man or says goodbye
   let told = ' ';
   for (const part of text.split(/(?<=[.?!])\s+/)) if (!part.trim().endsWith('?') && !hit(plain(part), R.asks)) told += plain(part).trim() + ' ';
@@ -83,6 +85,8 @@ export function read(text, S, D) {
     const w = R.wants.find((x) => x.any.some((p) => fitsIn(s, p)) && !(x.not && hit(s, x.not)));
     return out('want', { about: w ? w.kind : 'own' });
   }
+  // something said to somebody else while he is being asked is not his answer
+  if (t.mode === 'want' && !S.want.kind && name && name.id !== t.who && R.noWant.some((p) => fitsIn(s, p))) return out('lost');
   let best = null, most = 0, ownWords = 0;
   const weigh = (weight, a) => {
     if (weight > most) {
@@ -119,10 +123,11 @@ export function read(text, S, D) {
   if (sum && hit(s, R.offers) && !hit(s, R.offersNot) && (hit(s, R.moneyWords) || hit(s, R.holdsOut) || s.split(' ').some((x) => Number(x) > 0))) weigh(W.offer, () => out('pay', { pence: sum }));
   if (!asks && !hit(s, R.youNot)) weigh(weightOf(s, R.you) + W.name * (hit(s, R.you) ? 1 : 0), () => out('blame', { about: t.who }));
   if (asks) weigh(topic ? topic.words + (ownWords >= topic.words ? 0 : W.question) : W.anyQuestion, () => (about || (name && name.id !== t.who) ? out('ask', { about: about || name.id }) : out('lost')));
+  if (asks && whom) weigh(whom === R.wasHe ? W.sureFrom : wordsIn(s.trim()), () => out('ask', { about: whom }));
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
   // not enough of his words are known: the line most like it of those people have typed before
   if (most < W.sureFrom) {
-    const may = (act) => act === 'ask' || act === 'small' || (!(asks && act === 'leave') && !(wonders && !R.mayWonder.includes(act)) && R.acts.some((r) => r.act === act && !(r.not && hit(s, r.not)) && (!r.modes || r.modes.includes(t.mode)) && (!r.with || r.with.includes(t.who))) && !(asks && R.acts.filter((r) => r.act === act).every((r) => r.plain)));
+    const may = (act) => (act === 'pay' && !sum && !hit(s, R.moneyWords) && !hit(s, R.holdsOut) ? false : act === 'ask' || act === 'small' || (!(asks && act === 'leave') && !(wonders && !R.mayWonder.includes(act)) && R.acts.some((r) => r.act === act && !(r.not && hit(s, r.not)) && (!r.modes || r.modes.includes(t.mode)) && (!r.with || r.with.includes(t.who))) && !(asks && R.acts.filter((r) => r.act === act).every((r) => r.plain))));
     let l = likest(s, R, may, N);
     // what cannot be taken back is not guessed at
     if (l && R.onlyPlain.includes(l.act) && l.like < W.likeGraveFrom) l = likest(s, R, (act) => may(act) && !R.onlyPlain.includes(act), N);

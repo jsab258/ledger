@@ -125,7 +125,7 @@
   {"id":"danny.counter.truth.want.2","b":"counter.truth.want","if":"!sheilain","t":"And he says it again, with the door open. I'll give you this, nephew, you're not shy."},
   {"id":"danny.counter.threaten.2","b":"counter.threaten","if":"!sheilain","c":"k:threat","t":"Ooh. Do that again, only stand up straighter. Pauline, did you see that? No, she's not looking. She's got more sense."},
   {"id":"danny.ask.what.2","b":"ask.what","if":"!sheilain","r":1,"t":"He heard. You can see it go in."},
-  {"id":"danny.help.1","b":"help","r":1,"t":"You? With what, nephew?"},
+  {"id":"danny.help.1","b":"help","t":"You? With what, nephew?"},
   {"id":"danny.ask.cold.1","b":"ask.cold","r":1,"t":"I've a paraffin heater, nephew. Ask anybody. It's how I get my news."},
   {"id":"danny.counter.thing.home.1","b":"counter.thing.home","c":"k:window","t":"Rita rang me at gone eleven at night, nephew. Somebody's put her window in with her sat over it. Now that isn't business, is that. That's a man enjoying himself. I said I'd ask about."},
   {"id":"danny.counter.thing.square.2","b":"counter.thing.square","if":"ritain","c":"k:owned","t":"Rita rang me in the middle of the night, ready for murder, and she rang me again at ten this morning and says you've been and owned up and you're going to see to her glass. I'd got my coat on, nephew. I'd got two lads in a car. What am I meant to do with them now?"},
@@ -171,6 +171,21 @@
   {"id":"danny.again.9","b":"again","t":"You've had that one, nephew. Get your own.","r":1},
   {"id":"danny.other.2","b":"other","t":"I've not the faintest what that was, nephew. Do it slower.","r":1},
   {"id":"danny.ask.givewatch.1","b":"ask.givewatch","if":"w:danny","t":"I gave fourteen for this, nephew. He can have it for fourteen. He can ask me the time for nothing."},
-  {"id":"danny.ask.givewatch.2","b":"ask.givewatch","if":"!w:danny","d":"turns both his wrists over to show him","t":"What watch? I've not got one. I go by when I'm hungry."}
+  {"id":"danny.ask.givewatch.2","b":"ask.givewatch","if":"!w:danny","d":"turns both his wrists over to show him","t":"What watch? I've not got one. I go by when I'm hungry."},
+  {"id":"danny.ask.lift.1","b":"ask.lift","t":"I've five cars, nephew. I'll not be seen getting out of yours."},
+  {"id":"danny.ask.skint.1","b":"ask.skint","t":"I know, nephew. I can hear it from up North Road."},
+  {"id":"danny.ask.later.1","b":"ask.later","t":"They all say later, nephew. I've a drawer for it."},
+  {"id":"danny.ask.nice.1","b":"ask.nice","t":"I know, nephew. I've a mirror."},
+  {"id":"danny.ask.peace.1","b":"ask.peace","t":"Who does, nephew? I've carpets."},
+  {"id":"danny.ask.like.1","b":"ask.like","t":"Fair. I'll give him fair. You'd want a coat on to sit near it."},
+  {"id":"danny.ask.owed.1","b":"ask.owed","t":"He never asked for it back. He thought they'd be embarrassed."},
+  {"id":"danny.care.again.1","b":"care.again","t":"Twice? I'll have to sit down, nephew."},
+  {"id":"danny.ask.darren.2","b":"ask.darren","t":"He sits on my heater half the night and calls it calling in.","p":-1},
+  {"id":"danny.ask.intro.1","b":"ask.intro","t":"I know whose nephew you are, nephew. Why do you think I call you it?"},
+  {"id":"danny.treat.1","b":"treat","t":"I've eaten, nephew. I'd eat again, but I'd want to see who made it."},
+  {"id":"danny.ask.funeral.1","b":"ask.funeral","t":"I sent a wreath, nephew. I expect they put it round the side."},
+  {"id":"danny.ask.long.1","b":"ask.long","t":"I drove for him nine years, nephew. You've been here since Monday."},
+  {"id":"danny.ask.trust.1","b":"ask.trust","t":"You can trust me, nephew. I tell people what I'm going to do and then I do it."},
+  {"id":"danny.order.1","b":"order","t":"When I'm ready, nephew. I like it here. It's warm."}
  ]
 }

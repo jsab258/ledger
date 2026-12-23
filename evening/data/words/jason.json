@@ -146,6 +146,22 @@
   {"id":"jason.ask.dannysays.2","b":"ask.dannysays","t":"He says to write it down. He doesn't say what for."},
   {"id":"jason.again.9","b":"again","t":"I told you that.","r":1},
   {"id":"jason.ask.dannywants.1","b":"ask.dannywants","t":"He'd ring this one. That's what it's for. ... You're not very good at it."},
-  {"id":"jason.other.2","b":"other","t":"You talk funny. Say it normal.","r":1}
+  {"id":"jason.other.2","b":"other","t":"You talk funny. Say it normal.","r":1},
+  {"id":"jason.ask.lift.1","b":"ask.lift","t":"I've got a bike."},
+  {"id":"jason.ask.skint.1","b":"ask.skint","t":"Nor me."},
+  {"id":"jason.ask.later.1","b":"ask.later","t":"Everybody says that."},
+  {"id":"jason.ask.nice.1","b":"ask.nice","t":"You taking the mick?"},
+  {"id":"jason.ask.peace.1","b":"ask.peace","t":"I don't care. I'm just stood here."},
+  {"id":"jason.ask.like.1","b":"ask.like","t":"I never met him. He was just some old bloke with a light on."},
+  {"id":"jason.ask.owed.1","b":"ask.owed","t":"What book?"},
+  {"id":"jason.care.again.1","b":"care.again","t":"You said that."},
+  {"id":"jason.ask.darren.2","b":"ask.darren","t":"He tried to sell me a lighter that didn't work. He showed me it didn't work.","p":-1},
+  {"id":"jason.ask.danny.2","b":"ask.danny","t":"He remembers your name. He only has to hear it the once.","p":-1},
+  {"id":"jason.ask.intro.1","b":"ask.intro","t":"I know. You're the nephew. Everybody knows."},
+  {"id":"jason.treat.1","b":"treat","t":"Have you got any? ... Don't ask us, then."},
+  {"id":"jason.ask.funeral.1","b":"ask.funeral","t":"No. I don't like them."},
+  {"id":"jason.ask.long.1","b":"ask.long","t":"Since it got dark."},
+  {"id":"jason.ask.trust.1","b":"ask.trust","t":"Nobody."},
+  {"id":"jason.order.1","b":"order","t":"It's not your pavement."}
  ]
 }

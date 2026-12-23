@@ -165,7 +165,7 @@
   {"id":"haigh.afternoon.pay.2","b":"afternoon.pay","if":"!sheilain","t":"Not now, Mr Nowak. Not in daylight, with that wireless on. Ten o'clock."},
   {"id":"haigh.afternoon.hit.3","b":"afternoon.hit","if":"!fetched !sheilain","c":"k:blow","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' With her sat there on the wireless, telling every car you've got. You'd have had till ten o'clock tomorrow, Mr Nowak. Hands."},
   {"id":"haigh.thanks.2","b":"thanks","if":"thu","r":1,"t":"Right you are, sir."},
-  {"id":"haigh.help.1","b":"help","r":1,"t":"You can stand where I can see you, sir. That's a help."},
+  {"id":"haigh.help.1","b":"help","t":"You can stand where I can see you, sir. That's a help."},
   {"id":"haigh.ask.cold.1","b":"ask.cold","r":1,"t":"It's October, sir."},
   {"id":"haigh.afternoon.adds.1","b":"afternoon.adds","if":"adabrought signed:ada","c":"k:window","p":9,"t":"She brought Mickey Suddaby's watch up with her, in a tea towel. It's been on the sergeant's desk since nine, losing."},
   {"id":"haigh.knock.adds.6","b":"knock.adds","t":"Before you do. I'm told you asked for me not to be rung. Well, you'll have gathered.","if":"from:ada:begged|from:peart:begged !cause:victim","c":"k:begged","p":1},
@@ -214,6 +214,23 @@
   {"id":"haigh.again.9","b":"again","t":"I said, sir. I've got it written down that I said.","r":1},
   {"id":"haigh.other.2","b":"other","t":"I've not got that, sir. Would you give it me again?","r":1},
   {"id":"haigh.glass.open.9","b":"glass.open","if":"cause:named|cause:victim seenbylaw inhouse","p":3,"c":"k:window:saw","d":"no helmet on, and his torch on Frank's face","t":"Now then, Mr Nowak. I was sat in there over the road with my helmet on my knee, hearing about you. And I heard that. And I looked out. Turn your pockets out on the sill for me."},
-  {"id":"haigh.ask.window.2","b":"ask.window","if":"!broken","t":"It's whole, sir. I put my torch on it every time I go by."}
+  {"id":"haigh.ask.window.2","b":"ask.window","if":"!broken","t":"It's whole, sir. I put my torch on it every time I go by."},
+  {"id":"haigh.ask.lift.1","b":"ask.lift","t":"I've to walk it, sir. I've asked."},
+  {"id":"haigh.ask.skint.1","b":"ask.skint","t":"I'd not say that too loud, sir, on a street with shops in it."},
+  {"id":"haigh.ask.later.1","b":"ask.later","t":"You don't owe me anything, sir. I'd keep it that way."},
+  {"id":"haigh.ask.nice.1","b":"ask.nice","t":"It's issue, sir."},
+  {"id":"haigh.ask.peace.1","b":"ask.peace","t":"That's what I like to hear, sir. I've only the one pencil."},
+  {"id":"haigh.ask.like.1","b":"ask.like","t":"Civil, sir. He never asked me for anything, and they do."},
+  {"id":"haigh.ask.owed.1","b":"ask.owed","t":"Nobody ever made a complaint, sir."},
+  {"id":"haigh.care.again.1","b":"care.again","t":"Still the feet, sir."},
+  {"id":"haigh.ask.darren.2","b":"ask.darren","t":"He tells me things, sir. I write them down, and then I've to cross them out.","p":-1},
+  {"id":"haigh.ask.danny.2","b":"ask.danny","t":"He's very polite, sir. I've never cared for it.","p":-1},
+  {"id":"haigh.ask.intro.1","b":"ask.intro","t":"I know that, sir. I've got you down."},
+  {"id":"haigh.treat.1","b":"treat","t":"Not on the beat, sir. He used to leave a flask on that sill. I never said anything about it."},
+  {"id":"haigh.ask.funeral.1","b":"ask.funeral","t":"I was on earlies, sir. I held the traffic for him. It was one milk float."},
+  {"id":"haigh.ask.long.1","b":"ask.long","t":"Eleven years on this end, sir. You get to know the letterboxes."},
+  {"id":"haigh.ask.trust.1","b":"ask.trust","t":"I'd not like to put a name to that, sir."},
+  {"id":"haigh.order.1","b":"order","t":"I'll go when I've done, sir."},
+  {"id":"haigh.ask.crime.1","b":"ask.crime","t":"There's what gets written down, sir. It's mostly bicycles."}
  ]
 }

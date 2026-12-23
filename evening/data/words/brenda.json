@@ -199,6 +199,24 @@
   {"id":"brenda.other.2","b":"other","t":"Say it again, love, and I'll stop the knife.","r":1},
   {"id":"brenda.idle.open.boxes","b":"idle.open","if":"thu boxes","p":2,"t":"You took my boxes up! And they all got there! Terry had them down the chapel steps once, there were cats. I've put you a bit of haddock by, love. Don't thank me, it wants eating."},
   {"id":"brenda.ask.window.3","b":"ask.window","if":"boards !k:window","t":"At Rita's? What's happened at Rita's? ... What board? Oh, and I've been stood in here with my back to it!"},
-  {"id":"brenda.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"It's him that asked after my feet! They're worse! Stand there and I'll tell you."}
+  {"id":"brenda.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"It's him that asked after my feet! They're worse! Stand there and I'll tell you."},
+  {"id":"brenda.ask.lift.1","b":"ask.lift","t":"Ooh, don't. I'd get used to it, and then I'd be stood at that bus stop moaning."},
+  {"id":"brenda.ask.skint.1","b":"ask.skint","t":"Who has, love? There's a slate behind that till you could roof a chapel with."},
+  {"id":"brenda.ask.later.1","b":"ask.later","t":"What for, love? If you've had something off me I've not noticed."},
+  {"id":"brenda.ask.nice.1","b":"ask.nice","t":"Get away! It's all batter, is this. I'll tell my Dennis you said."},
+  {"id":"brenda.ask.peace.1","b":"ask.peace","t":"Course you don't, love. You've not the shoulders for it."},
+  {"id":"brenda.ask.like.1","b":"ask.like","t":"I used to tell him things just to see would his face move. It did, once. It was about eels."},
+  {"id":"brenda.ask.owed.1","b":"ask.owed","t":"There was a book. Everybody knew there was a book. I'll tell you this, you'll not find me in it."},
+  {"id":"brenda.care.again.1","b":"care.again","t":"I've told you, love, I'm grand. If I say it again I'll start looking into it."},
+  {"id":"brenda.ask.darren.2","b":"ask.darren","t":"I gave him a whole cod once, and he asked me what was wrong with it.","p":-1},
+  {"id":"brenda.ask.intro.1","b":"ask.intro","t":"I know who you are, love! I'd have known you in the dark. You've got his forehead."},
+  {"id":"brenda.treat.1","b":"treat","t":"You're offering me? Love, I've been feeding this street since ten o'clock."},
+  {"id":"brenda.ask.funeral.1","b":"ask.funeral","t":"I was there, love! I cried at the wrong bit, and then I couldn't stop, and my Dennis had to give me his sleeve."},
+  {"id":"brenda.ask.long.1","b":"ask.long","t":"Twenty-two years, love, and my mother before me. You never get it out of your hair."},
+  {"id":"brenda.ask.trust.1","b":"ask.trust","t":"You can trust all of them, love. You just can't tell them anything."},
+  {"id":"brenda.order.1","b":"order","t":"Me? I'd like to see you do the fish."},
+  {"id":"brenda.ask.chips.1","b":"ask.chips","t":"Here, have what's left in this pan. No, put your money away, love, they'd only go to the cat."},
+  {"id":"brenda.ask.tellthem.1","b":"ask.tellthem","t":"I'll tell them. I'll tell them nicer than that, and all."},
+  {"id":"brenda.ask.crime.1","b":"ask.crime","t":"Round here? You could leave your purse on that counter, love. I did, and it was back by dinner. It was lighter."}
  ]
 }

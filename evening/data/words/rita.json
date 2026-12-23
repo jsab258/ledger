@@ -230,6 +230,23 @@
   {"id":"rita.buy.gone.1","b":"buy.gone","r":1,"t":"There's nothing in that window to sell you."},
   {"id":"rita.ask.window.3","b":"ask.window","if":"k:window ritain","c":"k:window","t":"Twelve pounds. I was sat over it with a cup of tea in my hand when it went."},
   {"id":"rita.ask.flowers.1","b":"ask.flowers","t":"I saw them go by. I know what they came to. I'll not say how I know."},
-  {"id":"rita.boards.again.kind","b":"boards.again","if":"i:cared !i:struck !broken","p":2,"t":"I'm still well, Mr Nowak, if you were going to ask."}
+  {"id":"rita.boards.again.kind","b":"boards.again","if":"i:cared !i:struck !broken","p":2,"t":"I'm still well, Mr Nowak, if you were going to ask."},
+  {"id":"rita.ask.lift.1","b":"ask.lift","t":"When I want a car I'll pay for one, Mr Nowak. Then I know what I'm sat in."},
+  {"id":"rita.ask.skint.1","b":"ask.skint","t":"Then bring me something. I can't lend on a long face."},
+  {"id":"rita.ask.later.1","b":"ask.later","t":"Later isn't anything I can hang on a hook, Mr Nowak."},
+  {"id":"rita.ask.nice.1","b":"ask.nice","t":"It's marked up, Mr Nowak. Everything is."},
+  {"id":"rita.ask.peace.1","b":"ask.peace","t":"Nor me, Mr Nowak. It plays havoc with a window display."},
+  {"id":"rita.ask.like.1","b":"ask.like","t":"He looked at everything and he never asked the price. I didn't mind him."},
+  {"id":"rita.ask.owed.1","b":"ask.owed","t":"He wrote it in a book and never asked for it. I couldn't run a shop like that."},
+  {"id":"rita.ask.keepback.1","b":"ask.keepback","t":"I'll keep it back as long as there's nobody stood there with fourteen pounds."},
+  {"id":"rita.care.again.1","b":"care.again","t":"I've said I'm well. Any more of it and I'll start looking for a ring."},
+  {"id":"rita.ask.darren.2","b":"ask.darren","t":"He brought me an umbrella once to lend on, and it was mine.","p":-1},
+  {"id":"rita.ask.keepback.2","b":"ask.keepback","if":"broken","t":"It's been kept back, Mr Nowak. Somebody's keeping it."},
+  {"id":"rita.ask.intro.1","b":"ask.intro","t":"I know what you are, Mr Nowak. You're the nephew. Mr Peart had it on his board before you'd put your case down."},
+  {"id":"rita.treat.1","b":"treat","t":"I don't eat in front of the stock, Mr Nowak."},
+  {"id":"rita.ask.funeral.1","b":"ask.funeral","t":"I shut for an hour."},
+  {"id":"rita.ask.long.1","b":"ask.long","t":"Long enough to have sold the same ring four times."},
+  {"id":"rita.ask.trust.1","b":"ask.trust","t":"I ask for a ticket, and then I find it doesn't come up."},
+  {"id":"rita.order.1","b":"order","t":"I've paid the rates here since before you could shave, Mr Nowak."}
  ]
 }

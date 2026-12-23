@@ -284,6 +284,24 @@
   {"id":"ada.ask.toldher.1","b":"ask.toldher","if":"kept","p":1,"t":"I know you have. I can see her door from here. ... You can come Thursday, if you want your tea."},
   {"id":"ada.ask.toldher.2","b":"ask.toldher","if":"!kept !owned:rita","t":"I've been stood at this window, Mr Nowak, and I've not seen you cross."},
   {"id":"ada.ask.toldher.3","b":"ask.toldher","if":"!kept owned:rita","t":"So you've been over. It's between you and her now."},
-  {"id":"ada.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"You'll have come to see am I keeping warm. I am, thank you. What is it?"}
+  {"id":"ada.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"You'll have come to see am I keeping warm. I am, thank you. What is it?"},
+  {"id":"ada.ask.lift.1","b":"ask.lift","t":"I've nowhere to be, Mr Nowak. It's a nice thought. I'd want notice, to find my other shoes."},
+  {"id":"ada.ask.skint.1","b":"ask.skint","t":"There's no shame in it. I sit with the light off and people think I'm asleep."},
+  {"id":"ada.ask.later.1","b":"ask.later","t":"You don't owe me anything. If you do, I've not been told."},
+  {"id":"ada.ask.nice.1","b":"ask.nice","t":"I've had it since the Coronation. It's on its fourth collar."},
+  {"id":"ada.ask.peace.1","b":"ask.peace","t":"Then keep your voice down after ten. It's how I've done it."},
+  {"id":"ada.ask.like.1","b":"ask.like","t":"He wiped his feet, and he never looked at the clock in another person's house."},
+  {"id":"ada.ask.owed.1","b":"ask.owed","t":"He never spoke of money here. He'd have thought it was rude."},
+  {"id":"ada.care.again.1","b":"care.again","t":"I'm just as I was, Mr Nowak. But I don't mind being asked."},
+  {"id":"ada.ask.darren.2","b":"ask.darren","t":"He's thin. He waves at me, and then he looks round to see who saw.","p":-1},
+  {"id":"ada.ask.danny.2","b":"ask.danny","t":"He used to wave, when he drove for your uncle. I used to wave back.","p":-1},
+  {"id":"ada.ask.intro.1","b":"ask.intro","t":"I know you are. You've his walk."},
+  {"id":"ada.ask.mention.1","b":"ask.mention","t":"He said he'd a nephew. He said it to the cup, more than to me."},
+  {"id":"ada.treat.1","b":"treat","t":"I've had mine. I have it at five, while it's light."},
+  {"id":"ada.ask.funeral.1","b":"ask.funeral","t":"I watched it go past. I stood up for it."},
+  {"id":"ada.ask.long.1","b":"ask.long","t":"Since 1937. I came in at that door in a hat."},
+  {"id":"ada.ask.trust.1","b":"ask.trust","t":"I'd not know about that. I can tell you who shuts a gate behind them."},
+  {"id":"ada.order.1","b":"order","t":"It's my own door, Mr Nowak. You'll find the street behind you."},
+  {"id":"ada.ask.crime.1","b":"ask.crime","t":"I had a milk bottle taken in 1961. It was put back."}
  ]
 }

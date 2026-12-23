@@ -198,6 +198,21 @@
   {"id":"pauline.other.2","b":"other","t":"That came through as noise, car two. Go again.","r":1},
   {"id":"pauline.ask.window.3","b":"ask.window","if":"boards !k:window","t":"Not to me, car two. ... Terry, what's up with Rita's window? ... He says there's a board on it. ... I can see there's a board on it, Terry."},
   {"id":"pauline.fare.open.4","b":"fare.open","if":"!at:mickeys !at:rank !i:fareasked","p":2,"d":"over the set in car two, with its window down, and the whole of the quay can hear it","t":"Car two, car two, wherever you've got to. Rita Welburn, the pawnshop, for her sister's on Fairview. Up past the chapel, second left, the house with the slippers on the step. Three pounds. She's stood out there with her bag now and she charges for waiting. ... Are you there?"},
-  {"id":"pauline.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"Kevin's asked me am I all right and all now, car two. You've started something. ... You have, Kevin."}
+  {"id":"pauline.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"Kevin's asked me am I all right and all now, car two. You've started something. ... You have, Kevin."},
+  {"id":"pauline.ask.lift.1","b":"ask.lift","t":"With you driving and nobody on this? Who'd send you, car two? ... No, Kevin, sit down."},
+  {"id":"pauline.ask.skint.1","b":"ask.skint","t":"Then stop where I can shout you, car two. Somebody's legs'll give out. ... Not yours, Kevin."},
+  {"id":"pauline.ask.later.1","b":"ask.later","t":"I'll put that on the wall, car two. ... No, Kevin, underneath yours."},
+  {"id":"pauline.ask.nice.1","b":"ask.nice","t":"This old thing? ... Not you, Kevin. ... I'm having a compliment. I'm putting it in the log."},
+  {"id":"pauline.ask.peace.1","b":"ask.peace","t":"You want to put that on the side of the car. ... He says he doesn't want trouble, Kevin."},
+  {"id":"pauline.ask.like.1","b":"ask.like","t":"Quiet. You'd think the line was dead. ... You would, Kevin, you said so yourself."},
+  {"id":"pauline.ask.stay.1","b":"ask.stay","t":"I'm stopping, car two, I've this plugged in just how I like it. ... He's asked me to stop, Kevin."},
+  {"id":"pauline.care.again.1","b":"care.again","t":"Still all right, car two. ... Ask me at midnight."},
+  {"id":"pauline.ask.darren.2","b":"ask.darren","t":"He's asked me for a job four times, car two. I said, can you drive? He said, not as such.","p":-1},
+  {"id":"pauline.ask.intro.1","b":"ask.intro","t":"I know who you are, car two. I've chalked you up."},
+  {"id":"pauline.treat.1","b":"treat","t":"I've one gone cold here already, car two. ... Kevin would. Kevin always would."},
+  {"id":"pauline.ask.funeral.1","b":"ask.funeral","t":"I stopped on this. Somebody had to. ... Kevin went past the chapel with his lights on. You did, Kevin, and it was kind."},
+  {"id":"pauline.ask.long.1","b":"ask.long","t":"Nineteen years, and I'm on my fourth microphone. ... He dropped the third one. You did, Kevin."},
+  {"id":"pauline.ask.trust.1","b":"ask.trust","t":"Anybody who rings twice and breathes. ... Not you, Terry."},
+  {"id":"pauline.order.1","b":"order","t":"I can't, car two, I'm plugged in. ... No, Kevin, he's only tired."}
  ]
 }

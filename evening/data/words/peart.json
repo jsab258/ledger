@@ -245,6 +245,25 @@
   {"id":"peart.ask.toldher.1","b":"ask.toldher","if":"kept","p":1,"t":"Oh, good. Oh, I am glad. I've taken my coat off again."},
   {"id":"peart.ask.toldher.2","b":"ask.toldher","if":"!kept !owned:rita","t":"Have you? I didn't, I was watching the, I've not seen you go in. I'm sorry."},
   {"id":"peart.ask.toldher.3","b":"ask.toldher","if":"!kept owned:rita","t":"Yes. She said. It's in with the milk by now."},
-  {"id":"peart.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"I had the wireless on after the news, and I thought of you asking. It wasn't so bad, last night. It was a play."}
+  {"id":"peart.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"I had the wireless on after the news, and I thought of you asking. It wasn't so bad, last night. It was a play."},
+  {"id":"peart.ask.lift.1","b":"ask.lift","t":"Oh, no, I only go upstairs. Thank you. It's, no, it's only the stairs."},
+  {"id":"peart.ask.skint.1","b":"ask.skint","t":"Oh dear. I could let you have some matches. I don't suppose that's any help."},
+  {"id":"peart.ask.later.1","b":"ask.later","t":"Oh, you don't, do you owe me? I'd have written it down."},
+  {"id":"peart.ask.nice.1","b":"ask.nice","t":"Oh. Is it? Nobody's, I'd not looked."},
+  {"id":"peart.ask.peace.1","b":"ask.peace","t":"Oh, no. No, nor do I. I don't like a raised voice, even on the wireless."},
+  {"id":"peart.ask.like.1","b":"ask.like","t":"Punctual. He'd stand there and read the whole of it, and then he'd buy it. I thought that was nice."},
+  {"id":"peart.ask.owed.1","b":"ask.owed","t":"He never owed me a penny. The other way about, I couldn't say."},
+  {"id":"peart.care.again.1","b":"care.again","t":"Oh, just the same. Thank you. Just exactly the same."},
+  {"id":"peart.ask.darren.2","b":"ask.darren","t":"He's never taken anything. I did count the chocolate, once. I felt dreadful.","p":-1},
+  {"id":"peart.ask.danny.2","b":"ask.danny","t":"He reads the headline out loud, in the shop. In a voice.","p":-1},
+  {"id":"peart.ask.intro.1","b":"ask.intro","t":"Yes, yes, I know. I put it on the board. I hope that was all right."},
+  {"id":"peart.ask.headline.1","b":"ask.headline","t":"That's me, I write them. I try to keep it to three words. You can't always, with people."},
+  {"id":"peart.ask.paper.1","b":"ask.paper","t":"Today's has gone. Have yesterday's. No, have it, I'd only be tying it up with string."},
+  {"id":"peart.treat.1","b":"treat","t":"Oh, that's kind. I had an egg."},
+  {"id":"peart.ask.funeral.1","b":"ask.funeral","t":"I shut the shop. It's only the second time I ever have."},
+  {"id":"peart.ask.long.1","b":"ask.long","t":"It was my father's. It said Peart and Son. I'm the son."},
+  {"id":"peart.ask.trust.1","b":"ask.trust","t":"Oh, I'd not like to say. They mostly pay at the end of the week."},
+  {"id":"peart.order.1","b":"order","t":"Oh. I live here, I, it's my door. I'll shut it, shall I?"},
+  {"id":"peart.ask.crime.1","b":"ask.crime","t":"Bicycle Found. That was the Friday before last. I had it up for two days."}
  ]
 }

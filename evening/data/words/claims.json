@@ -7,7 +7,7 @@
   "ada": ["love", "dear", "frank"],
   "peart": ["love", "mate", "frank"],
   "pauline": ["frank", "nowak", "boss"],
-  "rita": ["love", "mate", "dear", "frank", "home all night", "been home"],
+  "rita": ["love", "mate", "dear", "frank", "home all night", "been home", "ive sold it", "i sold it"],
   "darren": ["boss", "frank"],
   "ron": ["love", "mate", "nowak", "frank"],
   "jason": ["love", "boss", "frank"],
@@ -63,6 +63,8 @@
   {"id": "the constable came to him", "words": [["constable", "policeman", "copper", "torch"], ["knocked", "came to your door", "came to see you", "was at your door", "on your step"]], "needs": "k:found|k:taken|k:signed|thu knocked|torch", "askable": true},
   {"id": "the envelope", "words": [["the envelope", "mickeys envelope", "the old firm", "arrangement", "the landing at ten"]], "needs": "from:haigh:window|from:haigh:owned|never"},
   {"id": "his past", "words": [["you", "youre", "you were", "your"], ["before the boat", "before you came", "before the ferry", "where are you from", "where were you from", "where were you before", "where do you come from", "where did you come from", "in prison", "been inside", "in the army"]], "needs": "never"},
+  {"id": "Mickey died another way", "words": [["uncle", "mickey"], ["pushed", "murdered", "poisoned", "was killed", "did away", "done away", "got rid of"]], "needs": "never"},
+  {"id": "money left behind", "words": [["uncle", "mickey", "he"], ["left", "hid", "kept"], ["hundred", "thousand", "a fortune", "in the wall", "under the floor"]], "needs": "never"},
   {"id": "a rule of the game", "words": [["rules", "points", "level", "mission", "quest", "objective", "player", "the game", "choice you made", "consequences of your", "reputation"]], "needs": "never"}
  ],
  "decides": [

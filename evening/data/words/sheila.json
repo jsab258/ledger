@@ -182,7 +182,7 @@
   {"id":"sheila.count.knows.brenda.3","b":"count.knows.brenda","if":"from:brenda:window|from:brenda:owned how:coat","t":"Brenda did it for me over the wall ten minutes since, with actions. I'd to ask her to put the haddock down.","c":"k:window|k:owned"},
   {"id":"sheila.quiet.1","b":"quiet","r":1,"t":"I've kept that book thirty-one years, love. Nobody's read it but me and Danny Cammack."},
   {"id":"sheila.right.1","b":"right","r":1,"t":"Then I'll see it in the column, and I'll believe it."},
-  {"id":"sheila.help.1","b":"help","r":1,"t":"You can hold that drawer while I get my hand in. It bites."},
+  {"id":"sheila.help.1","b":"help","t":"You can hold that drawer while I get my hand in. It bites."},
   {"id":"sheila.ask.cold.1","b":"ask.cold","r":1,"t":"That fire's for customers. I've a coat."},
   {"id":"sheila.count.knows.brenda.4","b":"count.knows.brenda","if":"from:brenda:denied","p":3,"c":"k:denied","t":"Brenda says you say it wasn't you. She said it to me twice, so I'd know what she thought."},
   {"id":"sheila.morning.open.17","b":"morning.open","if":"k:blow:saw","p":3,"c":"k:blow","t":"I was coming across that road with my bag, and I saw that. I've nothing to say about it yet. I've a book to do."},
@@ -234,6 +234,22 @@
   {"id":"sheila.again.9","b":"again","t":"I've said that once, love. It'll not have changed.","r":1},
   {"id":"sheila.other.2","b":"other","t":"I heard all the words, love. I couldn't tell you what they were for.","r":1},
   {"id":"sheila.ask.flowers.1","b":"ask.flowers","t":"Ron saw to those. I asked him what I owed him and he went and swept the yard."},
-  {"id":"sheila.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"You asked was I bearing up. I went home and told the cat. ... Yes, love, what is it?"}
+  {"id":"sheila.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"You asked was I bearing up. I went home and told the cat. ... Yes, love, what is it?"},
+  {"id":"sheila.ask.lift.1","b":"ask.lift","t":"I've a weekly ticket, love. Save your petrol for somebody who's paying."},
+  {"id":"sheila.ask.skint.1","b":"ask.skint","t":"I know, love. I do the adding. There's a car out there and there's people with somewhere to be."},
+  {"id":"sheila.ask.nice.1","b":"ask.nice","t":"It's eleven years old, this. I've turned it twice."},
+  {"id":"sheila.ask.peace.1","b":"ask.peace","t":"Then don't go looking under things. There's a broom if you're restless."},
+  {"id":"sheila.ask.like.1","b":"ask.like","t":"He'd two cardigans, and I darned them both. He never once raised his voice. He'd just stop answering."},
+  {"id":"sheila.ask.stay.1","b":"ask.stay","t":"I've my own hook here, love. Where would I put my coat?"},
+  {"id":"sheila.care.again.1","b":"care.again","t":"You've asked me that once. I've not aged since."},
+  {"id":"sheila.ask.darren.2","b":"ask.darren","t":"He's somebody's lad, I suppose. I've never had to give him a receipt.","p":-1},
+  {"id":"sheila.ask.landlord.1","b":"ask.landlord","t":"He's a signature, love. I've never had a face to go with it."},
+  {"id":"sheila.ask.intro.1","b":"ask.intro","t":"I know who you are, love. You've his way of stopping in a doorway."},
+  {"id":"sheila.ask.mention.1","b":"ask.mention","t":"He'd a nephew. He said it to me the once, and then he asked had I got a stamp."},
+  {"id":"sheila.treat.1","b":"treat","t":"I've had mine, love. I have it at four, before I do the tin."},
+  {"id":"sheila.ask.funeral.1","b":"ask.funeral","t":"I was sat behind you, love. You never turned round."},
+  {"id":"sheila.ask.long.1","b":"ask.long","t":"Thirty-one years in this chair. It's had two new seats."},
+  {"id":"sheila.ask.trust.1","b":"ask.trust","t":"Watch anybody who tells you it's only a formality, love."},
+  {"id":"sheila.order.1","b":"order","t":"I've been told to go home by better than you, love, and I've still got the key."}
  ]
 }

@@ -102,6 +102,7 @@ export function answer(X, given) {
   if (A.words && !A.asked) put(X, { do: 'say', who: 'frank', to: t.who, text: A.words, aloud: 'talk' });
   t.said = A.words || null;
   t.about = A.about || null;
+  if (A.act === 'ask' && X.D.words.reading.speaksOf.includes(A.about)) t.whom = A.about;
   if (A.act === 'deny') for (const k of heard(X, t.said)) S.did['saidto:' + t.who + ':' + k] = true; // what he said it was, kept for when it comes up again
   X.replying = t.who;
   if (A.past) return void generic(X, t.who, A);
@@ -206,10 +207,12 @@ export function generic(X, who, given) {
   } else {
     t.idle += 1;
     // a kind word is worth a little, the first time
-    if ((A.act === 'care' || A.act === 'help') && !P.did.cared) {
+    if (X.D.words.reading.kind.includes(A.act) && !P.did.cared) {
       P.did.cared = true;
       warm(X, who, X.N.word.teaPromised);
     }
-    speak(A.act, A.act === 'small' ? 'small' : 'other');
+    // asked how they are, or can he help, a second time: they have said
+    if (X.D.words.lines[who].some((l) => (l.b === A.act || l.b === m + '.' + A.act) && S.said[l.id] !== undefined) && A.act !== 'small') speak(A.act, A.act + '.again', 'again');
+    else speak(A.act, A.act === 'small' ? 'small' : 'other');
   }
 }

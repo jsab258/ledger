@@ -183,7 +183,8 @@ export const RITA = {
       warm(X, 'rita', -X.N.word.threatCosts);
       return void sayFirst(X, 'rita', [m + '.threaten', 'threaten']);
     }
-    generic(X, 'rita', A);
+    // nothing of hers is broken, and nothing is owed: it is only said
+    generic(X, 'rita', A.act === 'oweglass' ? Object.assign({}, A, { act: 'ask', about: 'later' }) : A);
   },
   ended(X, mode) {
     if (mode === 'ride') X.tripGoes = true;

@@ -176,6 +176,26 @@
   {"id":"ron.idle.open.bought","b":"idle.open","if":"bought w:ron","p":6,"c":"k:ticket","d":"with his cuff turned back so that it can be seen","t":"She come over with it in a box, boss. She says it's paid for. ... It were me put it in there. For his flowers. I'd not told anybody."},
   {"id":"ron.ask.flowers.1","b":"ask.flowers","if":"ronstold","t":"I did, boss. With that."},
   {"id":"ron.ask.flowers.2","b":"ask.flowers","if":"!ronstold","t":"They were good flowers."},
-  {"id":"ron.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"I'm all right, boss. ... You asked."}
+  {"id":"ron.idle.open.kind","b":"idle.open","if":"thu i:cared !i:struck !broke","p":2,"t":"I'm all right, boss. ... You asked."},
+  {"id":"ron.ask.lift.1","b":"ask.lift","t":"I walk it, boss. I like to see the doors."},
+  {"id":"ron.ask.skint.1","b":"ask.skint","t":"No, boss. ... He'd take the car out, them weeks."},
+  {"id":"ron.ask.later.1","b":"ask.later","t":"When you've got it, boss."},
+  {"id":"ron.ask.nice.1","b":"ask.nice","t":"It were on offer, boss."},
+  {"id":"ron.ask.peace.1","b":"ask.peace","t":"No, boss. ... Nor did he."},
+  {"id":"ron.ask.like.1","b":"ask.like","t":"He said goodnight to you by your name, boss. Every night."},
+  {"id":"ron.ask.owed.1","b":"ask.owed","t":"He'd let them talk, boss. Then he'd write it down and put kettle on."},
+  {"id":"ron.ask.stay.1","b":"ask.stay","t":"I'd not thought of going, boss. ... I've nowhere else to stand."},
+  {"id":"ron.ask.tellthem.1","b":"ask.tellthem","t":"They've not asked me yet tonight, boss. They will."},
+  {"id":"ron.care.again.1","b":"care.again","t":"Same as before, boss."},
+  {"id":"ron.ask.darren.2","b":"ask.darren","t":"He'd not harm owt, boss. He'd tell somebody where it were.","p":-1},
+  {"id":"ron.ask.danny.3","b":"ask.danny","t":"He took his own cup when he went. ... I'd washed it.","p":-1},
+  {"id":"ron.ask.tellthem.2","b":"ask.tellthem","if":"wanted","t":"I've told them the one thing, boss. I'll not tell them two."},
+  {"id":"ron.ask.intro.1","b":"ask.intro","t":"I know, boss."},
+  {"id":"ron.ask.mention.1","b":"ask.mention","t":"He'd not have said, boss. ... He'd only say when it were raining."},
+  {"id":"ron.treat.1","b":"treat","t":"I've a flask, boss."},
+  {"id":"ron.ask.funeral.1","b":"ask.funeral","t":"I carried him, boss. ... He weren't heavy."},
+  {"id":"ron.ask.long.1","b":"ask.long","t":"Since the dock were done with me, boss. Last back end."},
+  {"id":"ron.ask.trust.1","b":"ask.trust","t":"Him who looks at the door before he looks at you, boss."},
+  {"id":"ron.order.1","b":"order","t":"Right, boss. ... I'll be stood here, then."}
  ]
 }
