@@ -158,6 +158,7 @@ export function tokens(X, who) {
   on('canpay:five', F.pence >= X.N.witness.jasonPrice);
   on('haspence', F.pence > 0);
   on('short', F.pence < X.N.money.rent);
+  on('glasscostit', S.did.glasspaid && S.frank.pence < X.N.money.rent && S.frank.pence + X.N.money.glass >= X.N.money.rent); // he had the rent, and he paid for her window
   on('shortbyone', F.pence < X.N.money.rent && F.pence >= X.N.money.rent - X.N.money.pound);
   on('canpay:four', F.pence >= X.N.money.glassPart);
   on('askedpockets', S.officer.asked);

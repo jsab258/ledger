@@ -488,6 +488,8 @@ HE HITS HER.
   ~ They let him out into daylight. He walks down the hill.
   [Thu 08.20]
   Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) There was a note through my door at six, off that constable. My watch is up there in an envelope with a number on it, and your name's on the envelope. I'd sooner have had it off you.
+  [Thu 09.00]
+  Kirby:    (takes his cap off, and there is a pawn ticket folded in the band of it) Rita's been to see me, boss. They've a watch in an envelope up at that station. It were Mickey's. ... It were me put it in her window. For his flowers. I'd not told anybody.
   [Thu 09.15]
   Dunn:     Mr Peart's told me what you did to Ada Vane. He counted my pension out and he never read me one headline. ... I'll get on.
   [Thu 11.00]
@@ -504,6 +506,7 @@ HE HITS HER.
   [Thu 08.15] ~ A quarter past eight. Thursday.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
+  [Thu 09.00] Kirby:    (takes his cap off, and there is a pawn ticket folded in the band of it) Rita's been to see me, boss. There's a watch gone out of her window. It were Mickey's. ... It were me put it in there. For his flowers. I'd not told anybody.
   [Thu 09.15] Dunn:     Mr Peart says somebody's had Rita Welburn's window in. He says it was nobody he could put a name to. He went pink when he said it.
   [Thu 10.22] ~ Ada Vane and Brenda Laverack are stood close together, talking.
   [Thu 11.00] Cammack:  (sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh) Nephew. I'm just reading about you. Seventeen forty-five, Welburn, shop to Fairview. She's a lovely clear hand, Pauline.
@@ -1126,6 +1129,8 @@ HE HITS HIM.
   Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) There was a note through my door at six, off that constable. My watch is up there in an envelope with a number on it, and your name's on the envelope. I'd sooner have had it off you.
   [Thu 08.45]
   ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
+  [Thu 09.00]
+  Kirby:    (takes his cap off, and there is a pawn ticket folded in the band of it) Rita's been to see me, boss. They've a watch in an envelope up at that station. It were Mickey's. ... It were me put it in her window. For his flowers. I'd not told anybody.
   [Thu 09.15]
   Dunn:     There's tea. I've had you taken off by a policeman from Mr Peart, with my pension, before I'd got my purse open.
   [Thu 11.00]
@@ -1141,6 +1146,7 @@ HE HITS HIM.
   [Thu 08.15] ~ A quarter past eight. Thursday.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) I've had your name for this off Mr Peart, with my morning paper, for nothing. I'd sooner have it off you.
   [Thu 08.45] ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
+  [Thu 09.00] Kirby:    (takes his cap off, and there is a pawn ticket folded in the band of it) Rita's been to see me, boss. There's a watch gone out of her window. It were Mickey's. ... It were me put it in there. For his flowers. I'd not told anybody.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
   [Thu 11.00] Cammack:  (sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh) Nephew. I'm just reading about you. Seventeen forty-five, Welburn, shop to Fairview. She's a lovely clear hand, Pauline.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
