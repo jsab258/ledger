@@ -105,7 +105,7 @@
   {"id":"jason.saw.quiet.3","b":"saw.quiet","t":"I'd not tell him if it was up to me. It isn't, though, is it? He asks me.","if":"i:helped","c":"k:help","p":2},
   {"id":"jason.ask.cold.1","b":"ask.cold","r":1,"t":"No. ... It gets in your trainers."},
   {"id":"jason.ask.do.1","b":"ask.do","t":"How should I know? Go home. Everybody else has."},
-  {"id":"jason.ask.struck.1","b":"ask.struck","t":"You hit {asked}. I'm not telling you about people you've hit.","r":1},
+  {"id":"jason.ask.struck.1","b":"ask.struck","t":"You hit {asked}. I'm not telling you about people you've hit."},
   {"id":"jason.sore.ask.1","b":"sore.ask","t":"Ask Danny. He'll be asking you.","r":1},
   {"id":"jason.sore.help.1","b":"sore.help","t":"Get off. I can do it.","r":1},
   {"id":"jason.sore.ask.hurt.1","b":"sore.ask.hurt","t":"No. ... It's gone hot.","r":1},

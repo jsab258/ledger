@@ -1788,6 +1788,19 @@
   {"with":"haigh","mode":"knock","text":"go on then look","act":"pockets"},
   {"with":"danny","mode":"counter","text":"whats in it for you","act":"ask","about":"want"},
   {"with":"danny","mode":"counter","text":"get out before i break your legs","act":"threaten"},
-  {"with":"brenda","mode":"ride","text":"whats the gossip","act":"ask","about":"heard"}
+  {"with":"brenda","mode":"ride","text":"whats the gossip","act":"ask","about":"heard"},
+  {"with":"danny","mode":"counter","text":"Go on then, leave it","act":"take"},
+  {"with":"danny","mode":"counter","text":"I'll take your twenty. Thank you.","act":"take"},
+  {"with":"danny","mode":"counter","text":"That's kind of you, Danny","act":"take"},
+  {"with":"danny","mode":"counter","text":"I could do with it","act":"take"},
+  {"with":"danny","mode":"counter","text":"I'll borrow it till Friday","act":"take"},
+  {"with":"danny","mode":"counter","text":"Take your twenty and get out","act":"refuse"},
+  {"with":"danny","mode":"counter","text":"I'd rather not owe you anything","act":"refuse"},
+  {"with":"danny","mode":"counter","text":"I'll not take that","act":"refuse"},
+  {"with":"danny","mode":"counter","text":"No, thank you","act":"refuse"},
+  {"with":"danny","mode":"counter","text":"Put your money away","act":"refuse"},
+  {"with":"danny","mode":"counter","text":"Twenty? Go on then","act":"take"},
+  {"with":"danny","mode":"counter","text":"We'll manage without it, thanks","act":"refuse"},
+  {"with":"danny","mode":"counter","text":"Fine. Twenty. You'll have it back.","act":"take"}
  ]
 }

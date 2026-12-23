@@ -146,7 +146,7 @@
   {"id":"pauline.count.word.1","b":"count.word","if":"rentshort","t":"And you told her she'd have it. I was sat here, car two. She'll not say anything. She'll do it with her mouth."},
   {"id":"pauline.count.word.2","b":"count.word","if":"rentpaid","t":"You told her she'd have it, and she has. I'll tell her to sit down first."},
   {"id":"pauline.post.twenty.2","b":"post.twenty","if":"k:message:told","p":1,"c":"k:message","t":"Danny Cammack's been, car two, and you weren't. He says you'd sent for him. He read it out, and I'd my thumb on the button. ... He's left twenty pounds."},
-  {"id":"pauline.ask.struck.1","b":"ask.struck","t":"{asked}? I'm not putting that one through, car two. ... No, Kevin, he's stood here asking. As if he'd never.","r":1},
+  {"id":"pauline.ask.struck.1","b":"ask.struck","t":"{asked}? I'm not putting that one through, car two. ... No, Kevin, he's stood here asking. As if he'd never."},
   {"id":"pauline.ask.rita.2","b":"ask.rita","if":"k:window|k:owned thu","t":"She's not wanted a car today. ... Go ahead, Terry. ... She'll not leave that shop with a board on it, she'd sooner be nailed in."},
   {"id":"pauline.ask.danny.2","b":"ask.danny","if":"dannycame","t":"There's bacon on my log. ... Say again, Kevin? ... Bacon. ... He said please, mind."},
   {"id":"pauline.ask.ada.2","b":"ask.ada","if":"signed:ada","t":"She went by that window in a hat, at quarter to nine. ... No, Terry, walking. ... She never rang for a car. I'd have sent her one."},

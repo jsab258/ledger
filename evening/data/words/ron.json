@@ -127,7 +127,7 @@
   {"id":"ron.idle.open.9","b":"idle.open","if":"thu i:denied k:frank !i:owned","p":3,"c":"k:frank","d":"goes on sweeping a bit he has swept","t":"You'll not need to ask about, then, boss."},
   {"id":"ron.ticket.open.3","b":"ticket.open","if":"w:police ritanote","c":"k:window k:ticket","d":"takes his cap off, and there is a pawn ticket folded in the band of it","t":"Rita's been to see me, boss. They've a watch in an envelope up at that station. It were Mickey's. ... It were me put it in her window. For his flowers. I'd not told anybody."},
   {"id":"ron.ticket.truth.5","b":"ticket.truth","if":"k:taken","c":"k:owned k:taken","t":"Aye. ... I saw you go up the road with him, boss. I kept the door on the latch."},
-  {"id":"ron.ask.struck.1","b":"ask.struck","t":"You want to leave {asked} be, boss.","r":1},
+  {"id":"ron.ask.struck.1","b":"ask.struck","t":"You want to leave {asked} be, boss."},
   {"id":"ron.ask.danny.2","b":"ask.danny","if":"dannycame","t":"He'd his feet on her bench, boss."},
   {"id":"ron.ask.ada.2","b":"ask.ada","if":"signed:ada","t":"She went up in her hat. I said morning. She said it back."},
   {"id":"ron.ask.rita.2","b":"ask.rita","if":"k:window thu","t":"She's hung that board herself. It's straight and all."},

@@ -224,7 +224,7 @@
   {"id":"ada.door.open.19","b":"door.open","if":"i:wentback !i:promised k:window:saw","p":5,"c":"k:window","d":"does not take the chain off","t":"I gave you the night, and I went up and stood at my window, and I watched you go straight back over there and put your arm in it. You only wanted me off this step."},
   {"id":"ada.door.open.20","b":"door.open","if":"sawputback:ada k:window:saw k:frank deed:window !i:wentback","p":4,"c":"k:window k:frank","d":"holds the door with one hand, spectacles in the other","t":"I saw you have that window in, Mr Nowak, and then I saw you stand there and put something back. I've been on that bottom stair trying to think which of the two I'm to ring about."},
   {"id":"ada.door.deny.loses.3","b":"door.deny.loses","if":"!said:in","p":-1,"t":"It wasn't you. Well, I saw a man, and I'll say I saw a man. I'll not say a name I can't swear to."},
-  {"id":"ada.ask.struck.1","b":"ask.struck","t":"You did that to {asked}, and you stand there and ask me. I've nothing to tell you about anybody.","r":1},
+  {"id":"ada.ask.struck.1","b":"ask.struck","t":"You did that to {asked}, and you stand there and ask me. I've nothing to tell you about anybody."},
   {"id":"ada.ask.rita.2","b":"ask.rita","if":"k:window thu","t":"She has a board up where there was a lamp. I could thread a needle by that lamp, from over here. I don't say I like her."},
   {"id":"ada.door.quiet.goes.9","b":"door.quiet.goes","if":"deed:self","p":1,"t":"You'd like it kept between the two of us, what you did to me. No.","c":"k:blow"},
   {"id":"ada.morning.quiet.goes.9","b":"morning.quiet.goes","if":"deed:self","p":1,"t":"They'll see it when I walk in, Mr Nowak. I'll not have to say a great deal.","c":"k:blow"},

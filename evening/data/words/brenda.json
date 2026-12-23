@@ -164,7 +164,7 @@
   {"id":"brenda.ask.do.1","b":"ask.do","t":"Eat something. That's what I'd do, love, and I'd sit down to it."},
   {"id":"brenda.ride.story.twenty.2","b":"ride.story.twenty","if":"twentyrefused","c":"k:twenty","t":"Danny Cammack put twenty pounds down in front of you and you pushed it back at him! {talesrc} told me. Twenty pounds! I'd have had it in my apron before it stopped moving."},
   {"id":"brenda.ride.story.twenty.3","b":"ride.story.twenty","if":"twentytaken","c":"k:twenty","t":"And you've had twenty pounds off Danny Cammack, {talesrc} says. I'm saying nothing. My cousin had ten off him, and he's still carrying boxes for it."},
-  {"id":"brenda.ask.struck.1","b":"ask.struck","t":"Oh, don't ask me about {asked}, love. I'd it all ready to tell somebody, and I got as far as the door, and I thought, it was him that did it.","r":1},
+  {"id":"brenda.ask.struck.1","b":"ask.struck","t":"Oh, don't ask me about {asked}, love. I'd it all ready to tell somebody, and I got as far as the door, and I thought, it was him that did it."},
   {"id":"brenda.ask.rita.2","b":"ask.rita","if":"k:window|k:owned thu","t":"She was stood out there with a hammer and three nails in her mouth. It's the longest I've known her not say a price."},
   {"id":"brenda.sore.ask.1","b":"sore.ask","t":"I've gone quiet on you, have I? You'll have to get used to that.","r":1},
   {"id":"brenda.sore.help.1","b":"sore.help","t":"You can help by standing further off.","r":1},

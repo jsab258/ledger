@@ -49,7 +49,7 @@
   {"id":"darren.idle.bye.1","b":"idle.bye","t":"See you, Mr Nowak."},
   {"id":"darren.ask.mickey.1","b":"ask.mickey","t":"He let me sit in the yard when it rained. He'd not say I could, he never said, he'd just leave the gate."},
   {"id":"darren.ask.watch.1","b":"ask.watch","if":"!gone","t":"Nine pound. I'm serious. I'd not wear it, I'd know what to do with it."},
-  {"id":"darren.ask.watch.2","b":"ask.watch","if":"gone !sold !w:rita","t":"It's gone from there, that's all I know, there's just the blue bit it sat on.","c":"broken"},
+  {"id":"darren.ask.watch.2","b":"ask.watch","if":"gone broken !sold !w:rita","t":"It's gone from there, that's all I know, there's just the blue bit it sat on.","c":"broken"},
   {"id":"darren.ask.watch.3","b":"ask.watch","if":"sold","t":"It went to a good home. Well. It went to a home.","c":"k:sold"},
   {"id":"darren.ask.window.1","b":"ask.window","if":"broken","t":"It's a hole, mate. You can see right in, you can see her kettle. I never knew she'd a kettle.","c":"broken"},
   {"id":"darren.ask.window.2","b":"ask.window","t":"I've had my nose on it that often there's a mark, that's me, that mark."},
@@ -118,7 +118,7 @@
   {"id":"darren.back.open.8","b":"back.open","if":"from:haigh:blame haighatlockups","p":6,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"I'd that constable walk in on us last night, up at the lock-ups, in front of Danny. He says, Mr Nowak says it was you. I was sat there! I'd been sat there since seven! What did you say that for?"},
   {"id":"darren.back.open.9","b":"back.open","if":"from:haigh:blame haighatdoor","p":6,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"I'd that constable at our door, gone eleven, and my mam let him in. He says, Mr Nowak says it was your Darren. She thinks I've got a job! What did you say that for?"},
   {"id":"darren.back.open.10","b":"back.open","if":"from:danny:blame k:blame=darren","p":5,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"Danny's had me stood in front of that heater. He says you said it was me. He did your voice. My trousers are still hot. What did you say that for?"},
-  {"id":"darren.back.open.11","b":"back.open","if":"k:blame=darren","p":3,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"You've been saying it was me. {blamesrc} says so, says you said it. I'd have said anything you wanted! I'd have said we were both at the pictures! What did you say that for?"},
+  {"id":"darren.back.open.11","b":"back.open","if":"k:blame=darren k:blame:told","p":3,"c":"k:blame","d":"stops well short of him, out of breath, no jacket","t":"You've been saying it was me. {blamesrc} says so, says you said it. I'd have said anything you wanted! I'd have said we were both at the pictures! What did you say that for?"},
   {"id":"darren.back.again.1","b":"back.again","if":"k:blame=darren","r":1,"t":"I'm not talking to you. I'm stood here, that's all it is. I was stood here first."},
   {"id":"darren.back.again.2","b":"back.again","r":1,"t":"Still here. I'm generally still here."},
   {"id":"darren.back.again.3","b":"back.again","if":"i:struck !i:madeup","r":1,"c":"k:blow","t":"I can hear you from there. You can say it from there."},
@@ -131,7 +131,7 @@
   {"id":"darren.back.sorry.2","b":"back.sorry","if":"from:haigh:blame haighatdoor","p":1,"c":"k:blame","t":"It's all right. ... It's not, though. My mam made him a cup of tea, and she never made me one."},
   {"id":"darren.back.sorry.3","b":"back.sorry","if":"k:blame=darren","p":-1,"c":"k:blame","t":"It's all right. ... It's not, though. I was just starting to like you."},
   {"id":"darren.ask.do.1","b":"ask.do","t":"You're asking me? Nobody asks me. ... I'd sell something. I'd sell something and I'd have some chips."},
-  {"id":"darren.ask.struck.1","b":"ask.struck","t":"{asked}? Is that, are you asking me or are you telling me? Only I heard, I'm not saying anything, I heard, that's all, I've only got the one set of teeth.","r":1},
+  {"id":"darren.ask.struck.1","b":"ask.struck","t":"{asked}? Is that, are you asking me or are you telling me? Only I heard, I'm not saying anything, I heard, that's all, I've only got the one set of teeth."},
   {"id":"darren.ask.rita.2","b":"ask.rita","if":"k:window thu","t":"She's got that board up and you can't see what's in. I still go and stand there. It's like when the telly's gone back."},
   {"id":"darren.sore.ask.1","b":"sore.ask","t":"I don't know anything. I'm not being funny, I really don't, you've knocked it out.","r":1},
   {"id":"darren.sore.help.1","b":"sore.help","t":"No, you're all right. You're all right over there.","r":1},
@@ -202,6 +202,8 @@
   {"id":"darren.ask.worth.1","b":"ask.worth","t":"Nine. I've not got it on me, but I know where it is.","if":"w:window"},
   {"id":"darren.ask.withme.1","b":"ask.withme","t":"Me? No. I'd only talk. I'd be stood there and I'd say something.","if":"!broken"},
   {"id":"darren.ask.yourself.1","b":"ask.yourself","t":"Because they'd come to me. They always come to me. If a cat gets out they come to me.","if":"!broken"},
-  {"id":"darren.ask.think.1","b":"ask.think","t":"Right. Yeah. You think. I'll be stood here, not saying anything.","if":"!broken"}
+  {"id":"darren.ask.think.1","b":"ask.think","t":"Right. Yeah. You think. I'll be stood here, not saying anything.","if":"!broken"},
+  {"id":"darren.ask.watch.4","b":"ask.watch","if":"gone !broken","t":"She's sold it. There's just the blue bit. I was going to buy that. I was, when I'd got it."},
+  {"id":"darren.back.open.6","b":"back.open","if":"k:blame=darren k:blame:heard !k:blame:told","p":3,"c":"k:blame","d":"stops well short of him, with no jacket on","t":"I was stood there. You said my name and I was stood right there. I'd have held your coat for you, if you'd asked."}
  ]
 }

@@ -141,7 +141,7 @@ export function generic(X, who, given) {
   if (A.act === 'ask') {
     t.idle += 1;
     // somebody he has put on the floor, and the one he asks has heard of it
-    if (A.about !== who && tokens(X, who)['k:blow>' + A.about]) speak('ask.struck', 'ask.' + A.about, 'ask.other');
+    if (A.about !== who && tokens(X, who)['k:blow>' + A.about]) speak('ask.struck', 'again');
     // what has been answered once is not answered with an I don't know the second time
     else if (X.D.words.lines[who].some((l) => (l.b === 'ask.' + A.about || l.b === m + '.ask.' + A.about) && S.said[l.id] !== undefined)) speak('ask.' + A.about, 'again');
     else speak('ask.' + A.about, 'ask.other');
