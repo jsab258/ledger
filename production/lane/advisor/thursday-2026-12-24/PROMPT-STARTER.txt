@@ -1,0 +1,22 @@
+Build a starter on this PC, so that the owner never has to paste a prompt again. One hour at most. He is not a programmer; he is here now for questions of permission, ask them all at the start and only once.
+
+WHAT IT DOES. Folder C:\Users\Jafar\work with inbox, running, done, status.json and log.txt. Another session of his (his advisor, in the cloud) lays a text file NAME.txt into inbox. When the file has not changed for a minute, the starter moves it to running, makes C:\Users\Jafar\work\NAME and starts a session of its own there with the text of the file, word for word. The first lines may set: model, effort, not before (a time), after (the name of a job that must be done first). Everything else is the prompt; it often begins with /goal. At most three sessions at once, the others wait in order; never the same job twice. A file called STOP in C:\Users\Jafar\work: nothing new is started.
+
+status.json, renewed every few minutes, so that the advisor can read from afar how things stand: for each job its name, when it started, whether it runs, waits for an answer of his, has ended or has broken off, and the last sentence it wrote.
+
+FIRST READ how it is done today, on code.claude.com/docs: agent-view (background sessions, claude --bg), desktop-scheduled-tasks, headless, permission-modes; then what is installed here (is the command claude there, which version, signed in with his plan). Then take the simplest way that does all of this:
+a. It costs nothing of his allowance while there is no job: a small script that Windows itself starts, not a session that wakes up to look.
+b. Jobs run on his plan as his own sessions do. If a way is billed apart from the plan, do not use it.
+c. A text that begins with /goal really runs as a goal until it is met. Prove it.
+d. He can see and open the running sessions, best in the list of the desktop app.
+e. The same permission mode as his own sessions have now, not a looser one. No skipping of permission checks. If a new folder has to be trusted, find out how he can say yes once for C:\Users\Jafar\work and all folders in it.
+f. It starts by itself after a restart of the PC, without a window in front.
+g. No job ever comes from the internet, from a repository or from any other folder: only from inbox.
+
+PROVE IT with three tiny jobs you lay into inbox yourself: one that writes a file; one with /goal that needs two turns; one laid down while another runs, with "after". Read status.json after each. Then take the test jobs away.
+
+Do not touch his other folders or sessions. Never open a folder named keys. No paid services, no new accounts; a missing program only from its maker, and ask him first.
+
+If it cannot be done like this, say so plainly after half an hour, with the next best way; do not build something half working.
+
+At the end five lines in plain words: does it work, what he sees when a job runs, how he stops it, what he must never do, what is still open.
