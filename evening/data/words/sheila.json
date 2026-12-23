@@ -194,6 +194,7 @@
   {"id":"sheila.count.word.1","b":"count.word","if":"rentshort","t":"You did say I'd have it. I never wrote that down, so there's nothing to cross out."},
   {"id":"sheila.count.word.2","b":"count.word","if":"rentpaid !twentytaken","t":"You said I'd have it, and I have. I'd put a question mark by that. Where's my rubber."},
   {"id":"sheila.count.word.3","b":"count.word","if":"rentpaid twentytaken","t":"You said I'd have it. You never said whose."},
-  {"id":"sheila.count.knows.lied.1","b":"count.knows.lied","if":"i:denied k:frank !i:owned","c":"k:frank k:denied","t":"You told me it was nothing to do with you. I'd have put that down as well, if I'd a column for it."}
+  {"id":"sheila.count.knows.lied.1","b":"count.knows.lied","if":"i:denied k:frank !i:owned","c":"k:frank k:denied","t":"You told me it was nothing to do with you. I'd have put that down as well, if I'd a column for it."},
+  {"id":"sheila.post.twenty.2","b":"post.twenty","if":"k:message:told","p":1,"c":"k:message","t":"Danny Cammack sat on that counter twenty-five minutes for you. You'd sent him word, he said, and he read it out to me. That's his twenty. I've not touched it."}
  ]
 }

@@ -40,7 +40,8 @@ export function tell(S, D, a, b, held, where) {
   if (ev.by === b || (ev.on === b && !h.by)) return null; // nobody tells a woman her own window is in; who did it is another matter
   if (holdsTongue(S, a, h)) return null;
   if (h.told.includes(b)) return null;
-  const t = thinned(h, K.thins || [], K.fills || {}, roll(S.seed, 'thin' + a + b + h.ev, N), N);
+  // whoever came on it himself knows what is gone, and says so right
+  const t = h.how === 'found' ? { slots: Object.assign({}, h.slots), lost: [], sure: h.sure * N.tell.hopTimes, hop: h.hop + 1 } : thinned(h, K.thins || [], K.fills || {}, roll(S.seed, 'thin' + a + b + h.ev, N), N);
   h.told.push(b);
   const got = hold(S, b, ev, { how: 'told', from: a, fromHold: h.id, by: h.by, rung: h.rung, sure: t.sure, hop: t.hop, slots: t.slots, lost: t.lost }, N);
   S.told.push({ min: S.min, a, b, ev: ev.id, kind: ev.kind, where: where || null });

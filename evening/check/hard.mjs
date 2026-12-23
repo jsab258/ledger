@@ -1,9 +1,13 @@
 // Evenings played on purpose for the few lines that no player comes to by himself. Each entry is a line and the way to it.
-import { crime, meets, night, PLACE } from './witness.mjs';
+import { crime, meets, night, goesBack, PLACE } from './witness.mjs';
 import { Evening, N } from './script.mjs';
 const say = (...lines) => (e) => { for (const t of lines) if (e.S.talk) e.do({ say: t }); return e; };
 // The window, one of them at the glass and nobody else, and Frank at that door: the same night, or when they have rung and it is morning.
 const seen = (e, who, morning) => { if (!crime(() => e, 0, who)) return e; if (morning) night(e).do({ go: PLACE[who] }).talk().hand('knock', who); else meets(e, who); return e; };
+// He breaks it, has her answer, and goes back for the watch in front of her.
+const again = (e, who, act, tea) => { if (!crime(() => e, 0, who, tea, who === 'ada' ? 1290 : 1204, true) || !meets(e, who)) return e; e.pick(act).talk(); goesBack(e, who); return e.do({ go: 'mickeys', eyes: e.eyes }); };
+// He takes the watch and puts it back, with one of them at the glass, and goes to that door.
+const back = (e, who) => { if (!crime(() => e, 0, who, who === 'ada')) return e; if (e.can('putback', 'watch')) e.do({ hands: 'putback', on: 'watch', eyes: e.eyes }); return e.do({ go: PLACE[who], run: true, eyes: e.eyes }).talk(); };
 const afternoon = (e) => { e.day().talk(); if (e.S.frank.at !== 'mickeys') e.home(); return e.until(2330, (x) => x.S.talk && x.S.talk.who === 'haigh'); };
 // The window at eight with the lad at his post, and Frank across the road to him.
 const lad = (e) => { e.rank('nothing').burgle('coat', 1190); e.do({ go: 'box', run: true }).hand('talk', 'jason'); return e.S.talk ? e : e.hand('catch', 'jason'); };
@@ -104,6 +108,20 @@ export const HARD = {
   'peart.after.open.20': (e) => { e.rank('nothing').burgle('coat', 1204, true).do({ go: 'pearts', run: true }).hand('knock', 'peart').pick('deny').talk().home().day().talk().home().until(2030); return e.talk().do({ go: 'pearts' }).hand('knock', 'peart'); },
   'danny.other.1': (e) => say('Where I was before the boat')(danny(e.rank('nothing'))),
   'danny.ask.do.1': (e) => say('What should I do now?')(danny(e.rank('nothing'))),
+  'sheila.post.twenty.2': (e) => { e.rank('nothing').do({ go: 'box' }).hand('talk', 'jason').pick('message').talk(); e.home().day().talk().do({ go: 'quay' }).until(2140).talk().home(); return e.S.talk ? e : e.until(2160); },
+  'pauline.post.twenty.2': (e) => { e.rank('nothing').do({ go: 'box' }).hand('talk', 'jason').pick('message').talk(); e.home().day().talk().until(2000).talk(); e.hand('talk', 'sheila').pick('hit'); e.talk().do({ go: 'quay' }).until(2140).talk().home(); return e.S.talk ? e : e.until(2160); },
+  'rita.boards.again.12': (e) => { const o = seen(e, 'ada'); if (o.S.talk) o.talk(); o.day().talk().do({ go: 'ritas' }); if (!o.S.talk) o.hand('talk', 'rita'); o.pick('deny').talk().home().until(2110).talk(); return o.do({ go: 'ritas' }).hand('talk', 'rita'); },
+  'ada.door.open.20': (e) => back(e, 'ada').hand('knock', 'ada'),
+  'peart.door.open.21': (e) => back(e, 'peart').hand('knock', 'peart'),
+  'haigh.afternoon.adds.21': (e) => afternoon(back(e, 'ada').hand('knock', 'ada').pick('deny').talk()),
+  'haigh.afternoon.adds.22': (e) => afternoon(back(e, 'peart').hand('knock', 'peart').pick('quiet').talk()),
+  'ada.door.open.18': (e) => again(e, 'ada', 'right:word').do({ go: 'adas', run: true, eyes: e.eyes }).talk().hand('knock', 'ada'),
+  'ada.door.open.19': (e) => again(e, 'ada', 'quiet', true).do({ go: 'adas', run: true, eyes: e.eyes }).talk().hand('knock', 'ada'),
+  'peart.door.open.20': (e) => again(e, 'peart', 'truth').do({ go: 'pearts', run: true, eyes: e.eyes }).talk().hand('knock', 'peart'),
+  'peart.street.open.20': (e) => { again(e, 'peart', 'truth').do({ go: 'box' }).talk(); for (let i = 0; i < 40 && !e.S.talk; i++) { e.hand('catch', 'peart'); if (!e.S.talk) e.do({ wait: 1 }); } return e; },
+  'haigh.afternoon.adds.18': (e) => afternoon(again(e, 'ada', 'right:word')),
+  'haigh.afternoon.adds.19': (e) => afternoon(again(e, 'peart', 'truth')),
+  'haigh.afternoon.adds.20': (e) => afternoon(again(e, 'ada', 'quiet', true)),
   'darren.back.sorry.2': (e) => { const o = seen(e, 'ada'); if (o.S.talk) o.talk(); o.home().hand('hide', 'watch'); for (let i = 0; i < 9 && o.S.min < N.clock.wake; i++) { if (o.S.talk && o.S.talk.who === 'haigh') o.pick('blame:darren'); o.talk(); if (o.S.min < N.clock.sleepFrom) o.until(N.clock.sleepFrom); if (!o.S.talk) o.hand('sleep'); } o.day().talk().home(); return o.until(2230, (x) => x.S.talk && x.S.talk.who === 'darren').pick('sorry'); },
   'haigh.takes.truth.5': (e) => { const o = seen(e, 'ada'); o.talk().do({ go: 'quay' }).until(1440); o.talk().home(); return o.until(1700, (x) => x.S.talk && x.S.talk.who === 'haigh').pick('truth'); },
   'haigh.afternoon.adds.14': (e) => afternoon(seen(e, 'peart').pick('quiet').talk()),

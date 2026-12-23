@@ -580,7 +580,7 @@ const WHAT = {
     S.did.dannygone = true;
     S.post.push({ say: 'twenty', page: 'day', key: 'twenty', line: 'twenty.missed' });
     moment(X, 'Danny came and Frank was not there');
-    for (const key of ['ladhit', 'watch', 'ladsaw', 'reasoned', 'told', 'crash', 'want', 'stoodup']) {
+    for (const key of ['ladhit', 'ritahit', 'watch', 'message', 'ladsaw', 'reasoned', 'told', 'crash', 'want', 'stoodup']) {
       const h = dannyHolds(X, key);
       if (h) {
         for (const w of ['sheila', 'pauline']) if (inOffice(X, w)) hold(S, w, S.events.find((e) => e.id === h.ev), { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
@@ -784,7 +784,12 @@ function hands(X, h) {
       spend(H.putBackSeconds);
       watchGoes(X, 'window');
       S.did.putback = true;
-      watched(X, 'left');
+      S.events.find((e) => e.id === S.things.deed).took = null; // from here on nothing is gone; who saw him take it and no more still thinks it is
+      for (const w of watched(X, 'putback')) if (['ada', 'peart'].includes(w.who) && best(S, w.who, 'window')) {
+        // whoever sees him put it back has that to weigh as well
+        S.did['sawputback:' + w.who] = true;
+        warm(X, w.who, X.N.word.smallKindness);
+      }
       noteDown(S, 'day', 'putback', { line: 'watch.putback' });
       return 0;
     case 'giveback':

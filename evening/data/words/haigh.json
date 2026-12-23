@@ -184,6 +184,8 @@
   {"id":"haigh.ask.do.3","b":"ask.do","t":"I'd have a wash, sir, and I'd have a think.","if":"thu !signednamed"},
   {"id":"haigh.afternoon.adds.18","b":"afternoon.adds","if":"wentback:ada signed:ada from:ada:promise","p":9,"c":"k:window k:promise","t":"It says you gave her your word at her door, and then you went back over for the watch. She'd gone upstairs believing you. She's had me put that in as well."},
   {"id":"haigh.afternoon.adds.19","b":"afternoon.adds","if":"wentback:peart !signed:ada","p":9,"c":"k:window","t":"It says he'd gone up to bed on your say-so, and then he looked out and you were at that window again. He says he wouldn't have looked if he'd known."},
-  {"id":"haigh.afternoon.adds.20","b":"afternoon.adds","if":"wentback:ada signed:ada !from:ada:promise","p":10,"c":"k:window","t":"It says she'd given you till the morning, and then you went back over for the watch with her stood there. She's had me read that line out to her."}
+  {"id":"haigh.afternoon.adds.20","b":"afternoon.adds","if":"wentback:ada signed:ada !from:ada:promise","p":10,"c":"k:window","t":"It says she'd given you till the morning, and then you went back over for the watch with her stood there. She's had me read that line out to her."},
+  {"id":"haigh.afternoon.adds.21","b":"afternoon.adds","if":"sawputback:ada signed:ada !wentback:ada","p":8,"c":"k:window","t":"It says she saw you put the watch back. She wanted that written the same size as the rest."},
+  {"id":"haigh.afternoon.adds.22","b":"afternoon.adds","if":"sawputback:peart !signed:ada !wentback:peart","p":8,"c":"k:window","t":"It says he saw you put the watch back. He asked me was it still a crime. I'd to go and find out about the window."}
  ]
 }

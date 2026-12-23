@@ -182,6 +182,7 @@
   {"id":"rita.boards.deny.5","b":"boards.deny","if":"i:owned","p":2,"c":"k:denied","t":"You said it the other way about before. I'd sooner have that one."},
   {"id":"rita.boards.bye.6","b":"boards.bye","if":"square pm","c":"k:owned","t":"Good afternoon, Mr Nowak."},
   {"id":"rita.ask.do.1","b":"ask.do","t":"I could tell you what I'd do, but I'd have the money."},
-  {"id":"rita.ride.crash.2","b":"ride.crash","if":"carbad","c":"k:crash","d":"picks her handbag up off the floor of the car","t":"That's sixty pounds, that noise. I've heard it before, and I've lent on it. I'll have the three back if I'm to walk."}
+  {"id":"rita.ride.crash.2","b":"ride.crash","if":"carbad","c":"k:crash","d":"picks her handbag up off the floor of the car","t":"That's sixty pounds, that noise. I've heard it before, and I've lent on it. I'll have the three back if I'm to walk."},
+  {"id":"rita.boards.again.12","b":"boards.again","if":"i:denied k:frank !i:owned from:brenda:window broken","p":-2,"r":1,"c":"k:frank","t":"You were in all night, you told me. I've had Brenda Laverack in since, and she says you weren't. She says it louder."}
  ]
 }

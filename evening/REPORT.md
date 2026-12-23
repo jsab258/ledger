@@ -1,26 +1,26 @@
 # The evening, without a picture
 
-One evening of LEDGER can be played from five o'clock on Wednesday to Sheila's count on Thursday, by choosing or by typing. Open `play.html` with a double click. The rules know nothing of a page, so the browser now and Unreal later can use the same files.
+One evening of LEDGER can be played from five o'clock on Wednesday to Sheila's count on Thursday, by choosing or by typing. Open `play.html` with a double click. The rules know nothing of a page, so the browser now and Unreal later can use the same files. Whoever would sooner read can open `samples/witness.txt`: the same broken window with every answer Frank can give to who saw it, and what each one changes that night and the day after.
 
 ## What holds
 
-- **Nobody knows a thing without a chain.** Every line is checked against what its speaker holds at that minute, and every holding goes back, mouth by mouth, to somebody's eyes. Ten kinds of player, two hundred evenings each: no fault, no dead end.
-- **What a witness saw counts, and what he says to her.** She saw the glass go, or his arm through it, or only a man walking away, and each stands up differently to a lie. A threat, money or another man's name goes down the telephone too, and the constable reads it back to him. `node check/changes.mjs` prints what each answer changes.
-- **All 1,600 written lines happen in play.** `cases/lines.json` names an evening for each.
+- **Nobody knows a thing without a chain.** Every line is checked against what its speaker holds at that minute, and that goes back, mouth by mouth, to somebody's eyes. Ten kinds of player, two hundred evenings each: no fault and no dead end.
+- **The witness.** It counts what she saw: the glass going, an arm through it, or only a man walking away. It counts what he says to her. A lie, a threat, money, another man's name, or his word given and then broken in front of her window: each has its own ending, and the constable reads it back to him.
+- **All 1,700 written lines happen in play.** `cases/lines.json` names an evening for each.
 - **He can tell afterwards why.** In every evening tried the Ledger alone names something he did, a person, and what that person made of it.
-- **It is ready to port.** 1,375 cases as plain data, twenty of them whole evenings. The small rules, written a second time in Python, came out the same.
+- **It is ready to port.** 1,545 cases as plain data, twenty of them whole evenings. The small rules, written a second time in Python, came out the same.
 
 ## What is weak
 
 1. **Nobody new has played it.** This session could not start helpers. Both tasks stand in `FOR-A-FRESH-READER.md` and come before anything is built on this.
-2. **The voices.** A program that only counts words, with the names taken out, picks the right one of eleven speakers in 42 of 100 lines (chance is 9). Haigh, Brenda and Danny stand out. Sheila, Rita and Pauline are the nearest to each other.
-3. **Typed words.** Of 135 plain sentences it had never seen it understood eight in ten and took one in seven for something else. Of 408 roundabout ones it understood a little over half. I wrote them all myself.
-4. **Live talk.** No model has been behind the gate yet. Of sixty made-up answers it had not seen, one false one in forty got through, and one true one in four was thrown out.
+2. **The voices.** A program that only counts words, with the names taken out, picks the right one of eleven speakers in 44 of 100 lines (chance is 9). Haigh, Danny and Brenda stand out. Sheila and Pauline are too near to others.
+3. **Typed words.** Of 247 plain sentences it had never seen it understood eight in ten and took one in eight for something else. Of 481 roundabout ones it understood a little over half. I wrote them all myself.
+4. **Live talk.** No model has been behind the gate yet. Of eighty invented lies it had not seen, four got through. One true answer in three was thrown out; then the written line is said.
 5. **An evening in which he does nothing** is much the same each time. Any other two share less than half of what happens.
 
 ## Added to EVENING-1
 
-All on people already there. Ron can lend two pounds and Rita five on the funeral suit. The lad can be given a light and the constable a flask. The constable comes back when a name reaches him late. Striking somebody by day, or threatening Ada, costs the afternoon at the station. Rita takes the watch in when she finds the hole. Sheila's last question is what the book should say for Wednesday. Nothing was left out.
+All on people already there. Ron can lend two pounds and Rita five on the funeral suit. The lad can be given a light and the constable a flask. The constable comes back when a name reaches him late, and goes to ask Darren when Frank has given him that name. Striking somebody by day, or threatening Ada, costs the afternoon at the station. Rita takes the watch in when she finds the hole. Sheila's last question is what the book should say for Wednesday. Nothing was left out.
 
 ## What a picture must bring
 

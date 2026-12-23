@@ -59,6 +59,7 @@ export function watched(X, step) {
     const had = heldBy(S, w.who).find((h) => h.ev === ev.id && h.how === 'saw'), slots = had && had.slots.when ? {} : { when: S.min };
     if (step === 'broke') slots.how = ev.how;
     if (step === 'reached' || (step === 'left' && ev.took)) slots.took = ev.took || 'nothing';
+    if (step === 'putback') slots.took = 'nothing';
     const h = hold(S, w.who, ev, { how: 'saw', by: known ? 'frank' : null, rung: w.rung, slots }, N);
     h.steps = (h.steps || []).concat(step);
     if (S.frank.cut && step !== 'broke' && known) hold(S, w.who, happenedOnce(X, 'cut', {}), { how: 'saw', by: 'frank' }, N);
