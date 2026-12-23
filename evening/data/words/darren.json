@@ -92,6 +92,8 @@
   {"id":"darren.enough.1","b":"enough","t":"Is that my pager? That's my pager.","r":1},
   {"id":"darren.again.1","b":"again","t":"I just told you that one, that one's gone.","r":1},
   {"id":"darren.other.1","b":"other","t":"You've lost me, mate. Say it slower and I'll pretend."},
-  {"id":"darren.bye.2","b":"bye","t":"See you, mate.","r":1,"p":-3}
+  {"id":"darren.bye.2","b":"bye","t":"See you, mate.","r":1,"p":-3},
+  {"id":"darren.want.jibe.7","b":"want.jibe","if":"k:blow>darren","c":"k:want k:blow","p":3,"d":"with his sleeve against his mouth","t":"I've got it. I've got every word of that. I'll say I fell.","n":["ron:want.shift"]},
+  {"id":"darren.madeup.1","b":"madeup","t":"No, no, it's all right, everybody does. It was only the once. ... Is it still twenty-two?"}
  ]
 }

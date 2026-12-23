@@ -60,6 +60,7 @@ export function awake(X, who) {
 export function atWindow(X, who) {
   const S = X.S, m = S.min, W = X.N.windows, P = S.people[who];
   if (P.put || P.down) return false;
+  if (S.resolve[who] && ['going', 'calling'].includes(S.resolve[who].stage)) return false; // she has gone to her telephone
   if (P.window !== undefined && P.window !== null && m < P.window) return true;
   if (who === 'ada') {
     if (whereIs(X, 'ada') !== 'adas' || !awake(X, 'ada') || m < X.N.day.adaKnocks) return false;
@@ -179,6 +180,8 @@ export function tokens(X, who) {
       on('signs:' + S.resolve[who].signs, true);
       on('stage:' + S.resolve[who].stage, true);
       on('nameless', S.resolve[who].name !== 'keeps');
+      const deed = S.events.find((e) => e.id === S.resolve[who].ev);
+      on('deed:' + deed.kind, true); // what she means to tell of
       on('kept', S.resolve[who].kept);
     }
     for (const t of S.told) if (t.a === who) on('told:' + t.b, true);
@@ -188,6 +191,7 @@ export function tokens(X, who) {
       if (h.from) on('from:' + h.from + ':' + h.kind, true);
       const ev = S.events.find((e) => e.id === h.ev);
       if (ev.on) on('k:' + h.kind + '>' + ev.on, true);
+      if (h.kind === 'blow' && h.by === 'frank') on('k:hisblow', true);
       if (h.slots.of) on('k:' + h.kind + '=' + h.slots.of, true);
       if (h.slots.hit) on('k:crash=' + h.slots.hit, h.kind === 'crash');
       if (h.kind === 'window' || h.kind === 'owned') {
@@ -271,6 +275,7 @@ export function say(X, who, beat, o) {
   if (!l) return null;
   X.S.said[l.id] = Math.round(X.S.min);
   if (X.replying === who) X.replying = null;
+  if (l.x) X.shuts = true;
   for (const c of (l.c || '').split(' ')) {
     if (c && !fits(c, got.T)) {
       X.S.faults.push({ line: l.id, claims: c, min: X.S.min });

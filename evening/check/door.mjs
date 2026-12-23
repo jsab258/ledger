@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { HOME, loadData } from './load.mjs';
 import { evening, KIND_NAMES } from './players.mjs';
+import { begin, step } from '../rules/evening.js';
 const D = loadData(), door = JSON.parse(readFileSync(join(HOME, 'door/door.json'), 'utf8')), bad = {}, seen = {};
 const fault = (w) => (bad[w] = (bad[w] || 0) + 1);
 for (const kind of KIND_NAMES) for (let i = 1; i <= Number(process.argv[2] || 60); i++) for (const l of evening(kind, 900 + i, D).log) for (const o of l.out) {
@@ -14,6 +15,12 @@ for (const kind of KIND_NAMES) for (let i = 1; i <= Number(process.argv[2] || 60
   if (o.do === 'person') door.person.includes(o.what) ? (seen['p:' + o.what] = true) : fault('person: ' + o.what);
   if (o.do === 'sound') door.sounds.includes(o.what) ? (seen['s:' + o.what] = true) : fault('sound: ' + o.what);
   if (o.do === 'thing') (door.things[o.thing] || []).includes(o.is) ? (seen['t:' + o.thing + ' ' + o.is] = true) : fault('thing: ' + o.thing + ' ' + o.is);
+}
+// a touch too slow to leave a mark
+{
+  let r = begin(D, 1);
+  r = step(r.state, { crash: { hit: 'bins', mph: 1, at: 'box' } }, D);
+  for (const o of r.out) if (o.do === 'sound') seen['s:' + o.what] = true;
 }
 const never = Object.keys(door.out).filter((k) => !seen[k] && k !== 'fault').concat(door.person.filter((w) => !seen['p:' + w]).map((w) => 'person ' + w), door.sounds.filter((w) => !seen['s:' + w]).map((w) => 'sound ' + w), Object.entries(door.things).flatMap(([t, l]) => l.filter((v) => !seen['t:' + t + ' ' + v]).map((v) => 'thing ' + t + ' ' + v)));
 for (const k in bad) console.log('  NOT ON THE LIST: ' + k + ' (' + bad[k] + ')');

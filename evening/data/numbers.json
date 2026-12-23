@@ -194,6 +194,7 @@
   "bribeCosts": 0.15,
   "threatCosts": 0.35,
   "lieCosts": 0.2,
+  "blowSeenCosts": 0.15,
   "insultCosts": 0.15,
   "blowCosts": 0.8,
   "tea": 0.2,

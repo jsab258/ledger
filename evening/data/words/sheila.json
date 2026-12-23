@@ -86,7 +86,7 @@
   {"id":"sheila.count.open.1","b":"count.open","if":"haspence","d":"clears the counter with her forearm","t":"Quarter past five. Turn your pockets out on here, love, and I'll say it out loud so there's two of us heard. ... That's {purse}."},
   {"id":"sheila.count.open.2","b":"count.open","if":"!haspence","t":"Quarter past five. ... Is that it? That's a bus ticket."},
   {"id":"sheila.count.watch.1","b":"count.watch","d":"her finger stops on it","t":"And that's going. ... M.S. on the back. He had that off his crew when he came ashore. Where's this been?","c":"k:found"},
-  {"id":"sheila.count.watch.truth.1","b":"count.watch.truth","if":"ronstold","t":"You broke her window for it. And Ron with the ticket in his cap. Oh, love.","c":"k:owned"},
+  {"id":"sheila.count.watch.truth.1","b":"count.watch.truth","if":"k:ticket","t":"You broke her window for it. And Ron with the ticket in his cap. Oh, love.","c":"k:owned k:ticket"},
   {"id":"sheila.count.watch.truth.2","b":"count.watch.truth","t":"For that. ... It loses four minutes. He'd never have it seen to.","c":"k:owned"},
   {"id":"sheila.count.watch.ronshave.1","b":"count.watch.ronshave","t":"I'll call him in when we've done. I'd sooner not watch."},
   {"id":"sheila.count.watch.deny.1","b":"count.watch.deny","t":"On the pavement. Well. I'll write watch, found, and I'll look at the ply over there while I'm writing it.","if":"boards"},
@@ -144,6 +144,7 @@
   {"id":"sheila.post.card.1","b":"post.card","t":"That constable's been, love. He waited, and then he left that."},
   {"id":"sheila.post.twenty.1","b":"post.twenty","t":"Danny Cammack sat on that counter twenty-five minutes for you. That's his twenty. I've not touched it, and I've wiped where he was."},
   {"id":"sheila.count.knows.owned.2","b":"count.knows.owned","if":"k:owned:heard","t":"And I know, because you said it to somebody else and I was sat here.","c":"k:owned"},
-  {"id":"sheila.bye.2","b":"bye","t":"All right, love.","r":1,"p":-3}
+  {"id":"sheila.bye.2","b":"bye","t":"All right, love.","r":1,"p":-3},
+  {"id":"sheila.madeup.1","b":"madeup","t":"You did, though. ... Pass me them receipts. I'll not have it talked about in here."}
  ]
 }

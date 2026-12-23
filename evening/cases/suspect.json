@@ -4,8 +4,9 @@
  "fns": [
   { "fn": "suspects", "give": ["N"], "cases": [
    {"name": "he drove her; Darren wanted the watch: she cannot pick", "in": [{"frank": ["knewSheWasOut"], "darren": ["knewSheWasOut"]}], "out": {"who": "either"}},
-   {"name": "he drove her; Darren knew, and had asked: Darren", "in": [{"frank": ["knewSheWasOut"], "darren": ["knewSheWasOut", "wantedWatchBefore"]}], "out": {"who": "darren"}},
+   {"name": "he drove her; Darren knew, and once asked after it: still either of them", "in": [{"frank": ["knewSheWasOut"], "darren": ["knewSheWasOut", "wantedWatchBefore"]}], "out": {"who": "either"}},
    {"name": "he drove her and has a cut hand: him", "in": [{"frank": ["knewSheWasOut", "cutHand"], "darren": ["knewSheWasOut", "wantedWatchBefore"]}], "out": {"who": "frank", "firm": true}},
+   {"name": "he drove her and asked what the watch would fetch: him", "in": [{"frank": ["knewSheWasOut", "askedAboutWatch"], "darren": ["knewSheWasOut"]}], "out": {"who": "frank"}},
    {"name": "he offered to pay for it: him", "in": [{"frank": ["knewSheWasOut", "offeredToPay"], "darren": ["knewSheWasOut", "wantedWatchBefore"]}], "out": {"who": "frank", "firm": true}},
    {"name": "Darren was with Danny all evening: him", "in": [{"frank": ["knewSheWasOut"], "darren": ["knewSheWasOut", "wantedWatchBefore", -0.35]}], "out": {"who": "frank"}},
    {"name": "she took the bus: only Darren knew", "in": [{"frank": [], "darren": ["knewSheWasOut", "wantedWatchBefore"]}], "out": {"who": "darren"}}

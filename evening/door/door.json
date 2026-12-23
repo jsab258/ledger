@@ -31,7 +31,7 @@
  "things": { "ritaWindow": ["broken", "boarded"], "watch": ["window", "frank", "office", "ron", "darren", "danny", "rita", "ada", "dock", "police"], "hand": ["cut"], "car": ["dented", "stove in"], "adaPhone": ["dead"], "twenty": ["on the counter", "taken", "back in his pocket"], "suit": ["pledged"], "ritaLamp": ["out"] },
  "person": [
   "knocks on her window and points at her door", "takes in his board", "goes for her bus", "looks at her watch and goes for the bus", "sits back",
-  "is at the window", "is not at the window", "is at the phone box", "is at Mickey's door",
+  "takes a place at the window", "leaves the window", "is at the window", "is not at the window", "is at the phone box", "is at Mickey's door",
   "comes to the window", "stands quite still and looks", "stands up straight and looks", "looks away", "stays at her window, looking at him",
   "goes to her telephone", "goes next door", "bangs on Mr Peart's door", "is on the telephone", "puts the telephone down",
   "comes out and walks to the phone box", "stops outside the box and waits", "is in the phone box with the door pulled to", "turns round and goes home",

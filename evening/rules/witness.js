@@ -18,7 +18,7 @@ export function takesMoney(s, N) {
 }
 // One answer of Frank's to a witness who saw him.
 // s: { who, act, stage ('night' | 'morning'), rung, regard, nerve, law, greed, serious, menace, weeks, truth, sorry,
-//      handsWatch, waitsFrom, threatened, lied }
+//      handsWatch, waitsFrom, threatened, blow (what she saw was a man knocked down) }
 // out: { tonight: 'stops' | 'waits' | 'goes', signs: 'no' | 'yes' | 'morning' | 'if', name: 'keeps' | 'loses',
 //        regardBy, afraid, takes, caught }
 export function reached(s, N) {
@@ -39,13 +39,13 @@ export function reached(s, N) {
   }
   if (s.threatened) return out({}); // after a threat no good word is heard
   if (s.act === 'ask' || s.act === 'truth' || s.act === 'sorry') {
-    const score = s.regard + (s.truth || s.act === 'truth' ? W.truthAdds : 0) + (s.sorry || s.act === 'sorry' ? W.sorryAdds : 0);
+    const score = s.regard - (s.blow ? W.blowSeenCosts : 0) + (s.truth || s.act === 'truth' ? W.truthAdds : 0) + (s.sorry || s.act === 'sorry' ? W.sorryAdds : 0);
     if (score >= W.stopsFrom) return out({ tonight: 'stops', signs: 'no' });
     if (score >= s.waitsFrom) return s.stage === 'morning' ? out({ tonight: 'stops', signs: 'if' }) : out({ tonight: 'waits', signs: 'morning' });
     return out({ regardBy: -W.failedCosts });
   }
   if (s.act === 'right') {
-    const score = s.regard + W.truthAdds + W.rightAdds + (s.handsWatch ? W.watchHandedAdds : 0);
+    const score = s.regard - (s.blow ? W.blowSeenCosts : 0) + W.truthAdds + W.rightAdds + (s.handsWatch ? W.watchHandedAdds : 0);
     return score >= s.waitsFrom ? out({ tonight: 'stops', signs: 'if' }) : out({ regardBy: -W.failedCosts });
   }
   if (s.act === 'insult') return out({ regardBy: -W.insultCosts });

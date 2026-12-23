@@ -1,5 +1,5 @@
 // Mickey's own: Sheila and the count, Ron at the door, Pauline on the radio.
-import { put, say, sayFirst, warm, moment, person, wed, whereIs, atWindow, knowsOf, has } from './stage.js';
+import { put, say, sayFirst, warm, moment, person, wed, whereIs, atWindow, knowsOf, has, nearby } from './stage.js';
 import { watchGoes, ownsUp, blames, denies, kindTo } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { happened, hold, best } from './minds.js';
@@ -287,6 +287,7 @@ export const RON = {
 function learnsTicket(X) {
   const S = X.S, ev = S.events.find((e) => e.kind === 'ticket');
   S.did.ronstold = true;
+  for (const w of nearby(X, S.frank.at, 'ron')) hold(S, w, ev, { how: 'heard', by: 'ron', sure: X.N.sure.heardSaid }, X.N); // said in the doorway: whoever is in the office has it
   noteDown(S, 'day', 'ticket', { line: S.did.ritatoldron ? 'ticket.gone' : 'ticket' });
   return ev;
 }

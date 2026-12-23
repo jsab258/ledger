@@ -21,7 +21,7 @@ export function evening(kind, seed, D, opts) {
     n += 1;
     const c = [...out].reverse().find((o) => o.do === 'choices') || { talk: [], hands: [] };
     const frank = Object.fromEntries(D.words.frank.map((f) => [f.id, f]));
-    const V = { S, min: S.min, wed: S.min < D.numbers.clock.thursdayFrom, talk: c.talk.map((x) => Object.assign({ act: frank[x.id].a, about: frank[x.id].o || null }, x)), hands: c.hands, places: placesFrom(S, D), chance, pick, mem, out };
+    const V = { S, min: S.min, wed: S.min < D.numbers.clock.thursdayFrom, talk: c.talk.map((x) => Object.assign({ act: frank[x.id].a, about: frank[x.id].o || null }, x)), hands: c.hands, places: placesFrom(S, D), chance, pick, mem, out, goal: opts && opts.goal };
     if (!V.talk.length && !V.places.length && !V.hands.length) {
       stuck = 'nothing to choose at ' + S.min + ' at ' + S.frank.at;
       break;
@@ -406,6 +406,113 @@ const KINDS = {
     if (V.wed && V.min > 1420) return S.frank.at === 'mickeys' ? hand(V, 'sleep') || wait(V, 10) : go(V, 'mickeys');
     if (V.min > 2430 && S.frank.at !== 'mickeys') return go(V, 'mickeys');
     return V.chance(0.55) && V.places.length ? { go: V.pick(V.places) } : wait(V, V.pick([4, 10, 25]));
+  },
+  // Not one of the ten either: is after one line of one person, and lives the evening in which that line would come.
+  // goal: { who, mode, act, about, needs: { cut: true, 'want:danny': true, ... }, line }
+  hunter(V) {
+    const S = V.S, g = V.goal, need = g.needs, M = V.mem;
+    if (!M.set) {
+      M.set = true;
+      const want = Object.keys(need).find((k) => k.startsWith('want:'));
+      M.want = want ? want.slice(5) : V.pick(['rent', 'alone', 'hook', 'danny', 'nothing']);
+      M.tea = need.teaforgotten || need.teapromised ? 'later' : need.tea ? 'now' : V.pick(['now', 'later', 'later', false]);
+      M.forget = need.teaforgotten || V.chance(0.4);
+      M.burgles = !need['!broken'] && V.chance(need.broken || need['k:window'] || need['k:owned'] || need['k:frank'] || need.cut || need.gone ? 1 : 0.85);
+      M.how = need['how:coat'] ? 'coat' : need.cut || need['how:stone'] ? 'stone' : V.pick(['stone', 'stone', 'coat']);
+      M.careful = need.cut ? false : V.chance(0.4);
+      M.from = V.pick(need.seenbylaw ? [1327, 1330, 1340, 1345] : need['k:window:heard'] ? [1172, 1262, 1366, 1390] : [1136, 1160, 1180, 1192, 1202, 1262, 1290, 1330, 1352, 1395]);
+      const to = ['frank', 'office', 'ron', 'darren', 'danny', 'rita', 'ada', 'dock', 'police'].find((w) => need['w:' + w]);
+      M.watch = need.sold || need['k:sold'] || to === 'danny' || to === 'darren' ? 'darren' : need.watchincoat || need.watchoncounter ? 'frank' : need.ronstold || need.ronhaswatch ? 'ron' : to || (g.mode === 'count' && V.chance(0.5) ? 'frank' : V.pick(['frank', 'office', 'ron', 'darren', 'rita', 'ada', 'dock', 'leave']));
+      M.leaves = M.watch === 'leave' || (need['!gone'] && M.burgles);
+      M.fierce = ['k:blow', 'afraid', 'k:threat', 'k:wire', 'wire', 'down'].filter((k) => need[k]).concat(Object.keys(need).filter((k) => k.startsWith('k:blow>')));
+      M.pays = need['k:fiver'] || need['k:bribe'] || need.paid || V.chance(0.2);
+      M.quick = need.carbad || need.carcrash || need['k:crash'] ? 1 : V.chance(0.3) ? 0.9 : 0.1;
+      M.stay = V.chance(0.5);
+      M.mild = V.chance(0.75);
+      M.away = need.arrested ? false : V.chance(0.06);
+    }
+    const day = !V.wed, who = WHO(V), mode = MODE(V);
+    const calm = () => V.talk.filter((x) => !['hit', 'shove', 'wire', 'threaten'].includes(x.act));
+    if (V.talk.length) {
+      const k = 'n' + who + mode + (day ? 'd' : '');
+      M[k] = (M[k] || 0) + 1;
+      if (who === g.who && (!g.mode || g.mode === mode || !g.mode.length)) {
+        const c = V.talk.find((x) => x.act === g.act && (!g.about || x.about === g.about));
+        if (c && M[k] >= (M.after || (M.after = V.pick([1, 1, 1, 2, 3])))) {
+          M.after = V.pick([1, 2, 3]);
+          return { choose: c.id };
+        }
+        if (g.beat === 'bye' && c) return { choose: c.id };
+        if (g.beat === 'enough' && g.beat && M[k] < 14 && V.chance(0.8)) return { say: V.pick(['What about the fish?', 'What do you think of the weather?', 'What about the police?', 'And what else?', 'Do you like it here?', 'What about Mickey?']) };
+        if (g.say && V.chance(0.6)) return { say: g.say };
+        if (mode === 'count') return { choose: V.pick(V.talk).id };
+        if (M[k] < 7 && V.chance(0.8)) return { choose: V.pick(calm().length ? calm() : V.talk).id };
+        return bye(V);
+      }
+      if (mode === 'count') return { choose: V.pick(V.talk).id };
+      if (!day && V.min < 1130) {
+        const t = untilRank(V, { tea: M.tea, want: M.want, help: V.chance(0.4), promise: true, quick: M.quick, debt: V.pick(['takenews', 'keep', 'strike', 'cash', 'search']), fare: need.ritabus ? false : undefined });
+        if (t) return t;
+      }
+      if (M.fierce.length && ['ada', 'peart', 'jason', 'ron'].includes(who)) {
+        const on = M.fierce.find((f) => f.startsWith('k:blow>'));
+        if (!on || on.slice(7) === who) {
+          const f = need['k:wire'] || need.wire ? say(V, 'wire') : need.afraid || need['k:threat'] ? say(V, 'threaten') : null;
+          if (f) return f;
+          if (on || need['k:blow']) return say(V, V.pick(['hit', 'shove']));
+        }
+      }
+      if (who === 'haigh' && need.arrested) return say(V, V.pick(['truth', 'hit', 'pay', 'refuse'])) || bye(V);
+      if (who === 'haigh' && ['knock', 'glass'].includes(mode)) return say(V, V.pick(['deny', 'refuse', 'deny', 'nothing', 'run'])) || bye(V);
+      if (who === 'jason' && M.pays) {
+        const p = say(V, 'pay');
+        if (p) return p;
+      }
+      if (who === 'ron' && M.watch === 'ron' && S.things.watch === 'frank') return say(V, 'give') || bye(V);
+      if (who === 'darren' && M.watch === 'darren' && S.things.watch === 'frank') return say(V, 'sell') || bye(V);
+      if (who === 'ada' && M.watch === 'ada' && S.things.watch === 'frank') return say(V, 'right:watch', 'give') || (M[k] < 4 ? say(V, 'truth', 'right:word') : null) || bye(V);
+      if (who === 'rita' && M.watch === 'rita' && S.things.watch === 'frank') return say(V, 'give', 'truth') || bye(V);
+      const told = Object.keys(need).find((n) => n.startsWith('did:'));
+      if (told && V.chance(0.5)) {
+        const t = say(V, told.slice(4));
+        if (t) return t;
+      }
+      if (who === 'danny' && mode === 'counter' && V.chance(0.4)) return say(V, V.pick(['take', 'refuse'])) || bye(V);
+      if (M[k] < 5 && V.chance(0.6) && calm().length) return { choose: V.pick(calm()).id };
+      return say(V, 'yes') && V.chance(0.7) ? say(V, 'yes') : bye(V);
+    }
+    if (!day && V.min < 1130) {
+      const t = untilRank(V, { tea: M.tea === 'later' && M.forget && S.want.kind ? undefined : M.tea, want: M.want, help: true, quick: M.quick });
+      if (t && !(V.min > 1112 && S.want.kind)) return t;
+    }
+    if (!day && M.burgles && !(S.did.took || (S.did.broke && M.leaves))) {
+      const b = burgles(V, { from: M.from, how: M.how, careful: M.careful, leave: M.leaves });
+      if (b) return b;
+    }
+    if (V.chance(0.6)) {
+      const r = reachWitness(V, need.untold ? [] : [g.who, 'ada', 'peart', 'jason'].slice(0, V.chance(0.5) ? 1 : 4));
+      if (r) return r;
+    }
+    if (S.things.watch === 'frank' && !M.stay) {
+      if (M.watch === 'office') return go(V, 'mickeys') || hand(V, 'hide') || wait(V, 5);
+      if (M.watch === 'dock') return go(V, 'quay') || hand(V, 'throw') || wait(V, 5);
+      if (M.watch === 'ron' && !day && V.min < 1385) return go(V, 'rank') || hand(V, 'talk', 'ron') || wait(V, 5);
+      if (M.watch === 'darren' && ((!day && V.min >= 1350 && V.min < 1380) || (day && V.min < 2090))) return go(V, 'box') || hand(V, 'talk', 'darren') || wait(V, 5);
+      if (M.watch === 'ada') {
+        if (S.frank.at !== 'adas') return go(V, 'adas');
+        const h = hand(V, 'knock', 'ada');
+        if (h && V.chance(0.7)) return h;
+      }
+    } else if (M.stay && V.chance(0.15)) M.stay = false;
+    const near = hand(V, 'talk', g.who) || hand(V, 'knock', g.who) || hand(V, 'catch', g.who);
+    if (near && V.chance(0.6)) return near;
+    const lodges = { ada: 'adas', peart: 'pearts', rita: 'ritas', ron: 'rank', darren: V.min > 1300 ? 'box' : 'rank', jason: 'box', haigh: 'quay', brenda: 'laveracks', sheila: 'mickeys', danny: 'mickeys', pauline: 'mickeys' };
+    if (!day && V.min > (M.bed || (M.bed = V.pick([1300, 1360, 1400, 1430])))) return S.frank.at === 'mickeys' ? hand(V, 'sleep') || wait(V, 10) : M.away ? hand(V, 'sleepout') || go(V, 'quay') || wait(V, 10) : go(V, 'mickeys');
+    if (day && ((V.min > 2060 && V.min < 2110) || V.min > 2440) && S.frank.at !== 'mickeys') return go(V, 'mickeys');
+    if (V.chance(0.35) && S.frank.at !== lodges[g.who]) return go(V, lodges[g.who]);
+    if (V.chance(0.12)) return roam(V);
+    if (day && V.min < 1980 && S.frank.at !== 'ritas' && V.chance(0.4)) return go(V, 'ritas');
+    return wait(V, V.pick([4, 8, 15]));
   },
   away(V) {
     const den = V.mem.den || (V.mem.den = V.pick(['quay', 'lane', 'quay']));

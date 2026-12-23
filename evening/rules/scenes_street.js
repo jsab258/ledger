@@ -29,15 +29,19 @@ export function press(X, who, A) {
     moment(X, 'told ' + who + ' it was ' + who);
     return void sayFirst(X, who, ['blameself']);
   }
-  if (act === 'truth') ownsUp(X, who);
+  if (act === 'excuse') act = 'truth'; // to give a reason is to own it
+  const deed = S.events.find((e) => e.id === r.ev), aboutBlow = deed.kind === 'blow';
+  // the window is owned up to; a blow she saw with her own eyes needs no telling, only the saying of it counts
+  if (act === 'truth' && S.did.broke && !aboutBlow) ownsUp(X, who);
   if (act === 'quiet') act = 'ask';
   const n = N.people[who];
   const res = reached({
     who, act, stage: morning ? 'morning' : 'night', rung: r.rung, regard: P.regard, nerve: n.nerve, law: n.law, greed: n.greed,
-    serious: serious(X, who), menace: S.menace, weeks: A.pence ? A.pence / N.money[WEEK[who]] : 0, truth: !!P.did.owned, sorry: !!P.did.sorry,
+    serious: serious(X, who), menace: S.menace, weeks: A.pence ? A.pence / N.money[WEEK[who]] : 0, truth: aboutBlow ? !!P.did.ownedblow : !!P.did.owned, blow: aboutBlow, sorry: !!P.did.sorry,
     handsWatch: A.about === 'watch', waitsFrom: who === 'peart' ? N.word.peartWaitsFrom : N.word.waitsFrom, threatened: !!P.did.threatened
   }, N);
   if (act === 'sorry') P.did.sorry = true;
+  if (act === 'truth' && aboutBlow) P.did.ownedblow = true;
   if (act === 'threaten') afraid = threatens(X, who);
   if (act === 'pay') {
     if (S.frank.pence < A.pence) {
@@ -53,9 +57,10 @@ export function press(X, who, A) {
     if (A.about === 'watch') watchGoes(X, who);
     if (res.signs === 'if') {
       P.did.promised = true;
+      r.promise = aboutBlow ? 'blow:' + deed.on : 'rita';
       const ev = happened(S, 'promise', { on: who, kept: false });
       hold(S, who, ev, { how: 'party', by: 'frank' }, N);
-      noteDown(S, 'open', 'promise:' + who, { line: 'promise', fill: { who } });
+      noteDown(S, 'open', 'promise:' + who, aboutBlow ? { line: 'promise.blow', fill: { who, on: deed.on } } : { line: 'promise', fill: { who } });
     }
   }
   warm(X, who, res.regardBy);
@@ -67,7 +72,10 @@ export function press(X, who, A) {
   S.did[(morning ? 'morning:' : 'night:') + who + ':' + how] = true;
   P.did[A.act] = true;
   const b = A.act;
-  sayFirst(X, who, [m + '.' + b + '.' + how, 'door.' + b + '.' + how, m + '.' + b, 'door.' + b, 'door.' + how, b, 'door.enough', 'enough']);
+  if (b === 'excuse') {
+    sayFirst(X, who, ['door.excuse']);
+    if (how !== 'goes') sayFirst(X, who, [m + '.truth.' + how, 'door.truth.' + how, 'door.' + how]);
+  } else sayFirst(X, who, [m + '.' + b + '.' + how, 'door.' + b + '.' + how, m + '.' + b, 'door.' + b, 'door.' + how, b, 'door.enough', 'enough']);
   moment(X, who + ' answered ' + act + ': ' + how);
   if (res.tonight !== 'goes' || res.signs === 'if') {
     noteDown(S, 'day', 'stopped:' + who + (morning ? ':am' : ''), { line: 'stopped.' + how, fill: { who } });
@@ -75,7 +83,7 @@ export function press(X, who, A) {
   }
   return afraid;
 }
-const presses = ['quiet', 'truth', 'sorry', 'pay', 'threaten', 'deny', 'blame', 'right'];
+const presses = ['quiet', 'truth', 'excuse', 'sorry', 'pay', 'threaten', 'deny', 'blame', 'right'];
 
 // The telephone wire, and the way past her.
 function pullsWire(X) {

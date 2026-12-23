@@ -170,16 +170,16 @@ export function ownsUp(X, who) {
   return ev;
 }
 // He promised a witness he would tell Rita himself. Telling her, in any words that own it, keeps the promise.
-export function keepsHisWord(X) {
-  const S = X.S;
+export function keepsHisWord(X, to) {
+  const S = X.S, told = to || 'rita';
   for (const who in S.resolve) {
     const r = S.resolve[who];
-    if (r.signs === 'if' && !r.kept) {
+    if (r.signs === 'if' && !r.kept && (r.promise || 'rita') === told) {
       r.kept = true;
       r.signs = 'no';
-      const ev = happened(S, 'promise', { on: who, kept: true });
-      if (canSee(X, who, 'ritas') || who === 'peart') hold(S, who, ev, { how: 'saw', by: 'frank', sure: X.N.sure.known }, X.N);
-      noteDown(S, 'day', 'kept:' + who, { line: 'promise.kept', fill: { who } });
+      const ev = happened(S, 'promise', { on: who, kept: true, to: told === 'rita' ? 'rita' : S.events.find((e) => e.id === r.ev).on });
+      if (canSee(X, who, S.frank.at) || who === 'peart') hold(S, who, ev, { how: 'saw', by: 'frank', sure: X.N.sure.known }, X.N);
+      noteDown(S, 'day', 'kept:' + who, told === 'rita' ? { line: 'promise.kept', fill: { who } } : { line: 'promise.keptblow', fill: { who, on: ev.to } });
       moment(X, 'kept his word to ' + who);
     }
   }
@@ -206,6 +206,17 @@ export function strikes(X, who, how) {
   noteDown(S, 'day', 'blow:' + who + ':' + how, { line: 'blow.' + how, fill: { who } });
   moment(X, how + ' ' + who);
   return ev;
+}
+// He says sorry to somebody he put on the ground.
+export function makesUp(X, who) {
+  const S = X.S, ev = happened(S, 'sorry', { on: who, at: S.frank.at });
+  person(X, who).did.madeup = true;
+  hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party }, X.N);
+  for (const w of nearby(X, S.frank.at, who)) hold(S, w, ev, { how: 'heard', by: 'frank', sure: X.N.sure.heardSaid }, X.N);
+  warm(X, who, X.N.word.smallKindness);
+  keepsHisWord(X, 'blow:' + who);
+  noteDown(S, 'day', 'sorry:' + who, { line: 'sorry', fill: { who } });
+  moment(X, 'said sorry to ' + who);
 }
 export function kindTo(X, who, what, by) {
   const S = X.S, ev = happened(S, 'help', { on: who, what, at: S.frank.at });

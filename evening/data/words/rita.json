@@ -116,6 +116,7 @@
   {"id":"rita.again.1","b":"again","t":"I've told you what I've told you.","r":1},
   {"id":"rita.other.1","b":"other","t":"I don't follow, and I'd not lend on it."},
   {"id":"rita.blameself.1","b":"blameself","t":"I've had people try to sell me my own umbrella. That's the nearest I've come to this."},
-  {"id":"rita.bye.3","b":"bye","t":"Mr Nowak.","r":1,"p":-3}
+  {"id":"rita.bye.3","b":"bye","t":"Mr Nowak.","r":1,"p":-3},
+  {"id":"rita.madeup.1","b":"madeup","t":"I'll take it. I'd have given you more for it if it had been in good condition."}
  ]
 }

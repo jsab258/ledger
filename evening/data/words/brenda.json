@@ -112,6 +112,7 @@
   {"id":"brenda.other.1","b":"other","t":"You what, love? I've got the tap on."},
   {"id":"brenda.blameself.1","b":"blameself","t":"Me? With these feet?"},
   {"id":"brenda.ride.story.want.6","b":"ride.story.want","if":"want:nothing","t":"I hear you've nothing to say for yourself. {wantsrc} says they asked you straight out what you wanted and you said nowt. I said, that's the first sensible thing anybody's said on that rank since Easter.","c":"k:want"},
-  {"id":"brenda.bye.2","b":"bye","t":"Ta-ra, love.","r":1,"p":-3}
+  {"id":"brenda.bye.2","b":"bye","t":"Ta-ra, love.","r":1,"p":-3},
+  {"id":"brenda.madeup.1","b":"madeup","t":"I should think you are! I've gutted bigger than you, love, and they never said sorry."}
  ]
 }

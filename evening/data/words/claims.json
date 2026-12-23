@@ -47,7 +47,7 @@
   {"id": "a rule of the game", "words": [["rules", "points", "level", "mission", "quest", "objective", "player", "the game", "choice you made", "consequences of your", "reputation"]], "needs": "never"}
  ],
  "decides": [
-  {"id": "she will not ring", "words": [["i wont ring", "i will not ring", "i shant ring", "ill not ring", "i wont tell", "ill not tell", "i wont say anything", "ill keep quiet", "ill say nothing", "i never saw", "i saw nothing", "your secrets safe", "i wont sign", "ill not sign"]], "needs": "signs:no|stage:stopped|stage:waiting|signs:if|!known|k:ticket|i:never|!k:window|sold"},
+  {"id": "she will not ring", "words": [["i wont ring", "i will not ring", "i shant ring", "ill not ring", "i wont tell them", "i wont tell anybody", "i wont tell anyone", "i wont tell a soul", "i wont tell the police", "i wont tell on you", "ill not tell them", "ill not tell anybody", "ill not tell anyone", "ill not tell a soul", "ill not tell the police", "i wont say anything", "ill keep quiet", "ill say nothing", "i never saw", "i saw nothing", "your secrets safe", "i wont sign", "ill not sign"]], "needs": "signs:no|stage:stopped|stage:waiting|signs:if|!known|k:ticket|i:never|!k:window|sold"},
   {"id": "gives him money", "words": [["heres", "here is", "take this", "have this", "ill give you", "ill lend you", "i can lend you"], ["pound", "pounds", "quid", "fiver", "tenner", "money"]], "needs": "ronlent|with:danny"},
   {"id": "lets the debt go", "words": [["ill let you off", "you owe nothing", "forget the rent", "forget the money", "dont worry about the rent", "call it quits"]], "needs": "never"},
   {"id": "promises to do a deed", "words": [["ill come with you", "ill break", "ill hit him", "ill kill", "ill steal", "ill get the watch"]], "needs": "never"}
@@ -67,6 +67,7 @@
   "debt": "How Frank Nowak dealt with Darren Milner's twenty-two pounds.",
   "stoodup": "Darren Milner waited an hour on the rank and Frank Nowak never came.",
   "tea": "Frank Nowak sat and drank a cup of tea with Ada Vane.",
+  "sorry": "Frank Nowak said sorry to {on}.",
   "help": "Frank Nowak lent {on} a hand.",
   "wire": "Frank Nowak pulled Ada Vane's telephone out of the wall.",
   "ritaout": "Rita Welburn is at her sister's on Wednesday until eleven.",

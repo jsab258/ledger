@@ -69,6 +69,7 @@
   {"id":"jason.again.1","b":"again","t":"I said.","r":1},
   {"id":"jason.other.1","b":"other","t":"Eh? You what?"},
   {"id":"jason.blameself.1","b":"blameself","t":"Me? I never! I never touched it! Did somebody say I did? Who said?"},
-  {"id":"jason.bye.2","b":"bye","t":"Yeah.","r":1,"p":-3}
+  {"id":"jason.bye.2","b":"bye","t":"Yeah.","r":1,"p":-3},
+  {"id":"jason.madeup.1","b":"madeup","t":"Yeah, well. It hurt. I've told them I got one in and all, so don't you go round saying I never."}
  ]
 }

@@ -93,6 +93,9 @@
   {"id":"ron.enough.1","b":"enough","t":"I'll do the step, boss.","r":1},
   {"id":"ron.again.1","b":"again","t":"I've said, boss.","r":1},
   {"id":"ron.other.1","b":"other","t":"I'm not with you, boss."},
-  {"id":"ron.blameself.1","b":"blameself","t":"No, boss."}
+  {"id":"ron.blameself.1","b":"blameself","t":"No, boss."},
+  {"id":"ron.want.open.2","b":"want.open","if":"k:blow>darren","c":"k:blow","d":"gets a hand under Darren's arm and stands him up","t":"He'll have a lip on him tomorrow. ... They ask me what you want, boss. At the caff, and on the quay. I could say that, or you can give me summat better.","p":1},
+  {"id":"ron.want.shift.2","b":"want.shift","if":"k:blow>darren","t":"Get off home, Darren.","p":1},
+  {"id":"ron.madeup.1","b":"madeup","t":"I've had worse off a crate, boss. ... Not off you."}
  ]
 }

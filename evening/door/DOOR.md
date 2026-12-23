@@ -1,0 +1,82 @@
+# The door
+
+The rules never ask what a street looks like. A picture tells them the few things below, and they answer with the few things below that. The list itself is `door.json`; `node check/door.mjs` fails when the rules say or take anything else.
+
+There are four calls, all in `rules/evening.js`:
+
+- `begin(D, seed)` gives `{ state, out }`. D is every file in `data/`, seed any whole number.
+- `step(state, input, D)` gives `{ state, out, left }`. The old state is not touched. `left` is how many game minutes were not used because something stopped him.
+- `save(state)` gives text and `load(text)` gives the state back, at any moment, inside a talk as well.
+
+The state is the rules' own. A picture may keep it and hand it back. It should not read it, except to print it.
+
+## What a picture tells the rules
+
+One of these at a time.
+
+| Input | When |
+|---|---|
+| `{ time: seconds }` | Real seconds have gone by. Send it every frame or once a second, it comes to the same evening. While a talk is open it does nothing. 120 seconds are an hour. |
+| `{ until: minute }` | He looks at his watch and waits. It stops early if something happens near him. |
+| `{ frank: { at, how } }` | He has come to a place (`ritas`), or left one (`way`). how is still, walk, run or car. |
+| `{ hands: act, on, how }` | A deliberate press, taken from the last list of choices. The rules let the seconds go by that it takes. |
+| `{ choose: id }` | A line from the last list of choices. |
+| `{ say: text }` | What he typed, or what was heard at the microphone. Outside a talk it is said to the street. |
+| `{ crash: { hit, mph, at } }` | The car has hit something. |
+| `{ arrived: place }` | A fare is where she wanted to go. |
+
+Any of them may carry `eyes`: a list of `{ who, metres, clear, light }`, one for each watcher the picture has measured. metres is from his eyes to Frank, clear says whether anything stands between, light is how much light falls on Frank from 0 to 1. With `eyes` the rules use the picture's own measuring. Without it they work it out from `data/street.json`, which is plain metres.
+
+## What the rules tell a picture
+
+A list, in the order things happen. The last one is always `choices`.
+
+| Output | What it is for |
+|---|---|
+| `say` | A line: who, the text, whether it is said in a talk or over the street. `line` is its lasting name, so that a recording can be found for it. Frank's own words have no recording. |
+| `talk` | A talk opens or closes: the camera comes in or goes out. |
+| `choices` | What he can say and what his hands can do here. |
+| `person` | A body: who does what, where to, and in how many seconds. The list of whats is short and fixed. |
+| `thing` | Something changes and stays changed: the window, the watch, his hand, the car, Ada's telephone, the lamp in Rita's window. |
+| `sound` | A noise, and where. |
+| `clock` | The minute, the light in the sky, and whether time is running. |
+| `purse` | Money. |
+| `drive` | A fare gets in, and where she goes. |
+| `skip` | Hours go by: sleep, a night in the car, a night at the station. |
+| `frank` | He is put somewhere. |
+| `view` | He looks out of somebody's window. |
+| `nothing` | That cannot be done here. |
+| `end` | Paid or short, and what he owes. |
+
+`fault` is on the list for the checks. A player never sees it.
+
+## One minute of it
+
+He is at Rita's window at two minutes past eight. The picture sends the press:
+
+    { "hands": "break", "on": "window", "how": "stone" }
+
+The rules answer:
+
+    { "do": "sound", "what": "glassStone", "at": "ritas" }
+    { "do": "thing", "thing": "ritaWindow", "is": "broken", "how": "stone" }
+    { "do": "person", "who": "peart", "what": "comes to the window" }
+    { "do": "person", "who": "peart", "what": "stands quite still and looks" }
+    { "do": "choices", ... }
+
+The picture plays the glass and stands Peart in his window. A minute later, if Frank has done nothing about it, it hears:
+
+    { "do": "person", "who": "peart", "what": "comes out and walks to the phone box", "to": "box", "seconds": 30 }
+
+and has thirty seconds to walk him there. If Frank gets in his way the picture sends `{ "hands": "catch", "on": "peart" }`, which was on the list from the moment Peart stepped out, and the talk opens.
+
+## What a picture has to have
+
+- The nine places Frank can stand, under the names in `data/street.json`: Mickey's, the rank, the fish shop, Ada's door, Peart's, Rita's window, Chapel Lane, the phone box, the quay's edge. And two away: the sister's, and Fairview.
+- Two windows over the street that a person can stand in and not stand in. The player has to be able to see which it is.
+- A lamp over the rank, a lamp at the phone box and the light in Rita's window, which the stone may put out.
+- Bodies for eleven people. Four of them walk where he can see it: Peart to the box and back, the constable, Jason on the bike, whoever goes to sign in the morning.
+- One hand that breaks, reaches and takes.
+- A pad that shows up to nine lines and lets him type.
+
+`play/standin.js` is the whole of the picture we have now, about sixty lines. A real one replaces that file and the page, and nothing else.

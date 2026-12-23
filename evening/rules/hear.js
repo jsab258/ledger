@@ -45,6 +45,7 @@ export function read(text, S, D) {
     const w = R.wants.find((x) => hit(s, x.any));
     return out('want', { about: w ? w.kind : 'own' });
   }
+  if (!asks && hit(s, R.you)) return out('blame', { about: t.who });
   for (const r of R.acts) {
     if (r.modes && !r.modes.includes(t.mode)) continue;
     if (r.with && !r.with.includes(t.who)) continue;

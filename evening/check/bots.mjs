@@ -4,11 +4,12 @@
 import { loadData, PEOPLE } from './load.mjs';
 import { evening, KIND_NAMES } from './players.mjs';
 import { chain } from '../rules/minds.js';
-const D = loadData(), each = Number(process.argv[2] || 200), only = process.argv[3];
-const kinds = only ? [only] : KIND_NAMES.concat('prober');
+import { writeFileSync } from 'node:fs';
+const D = loadData(), each = Number(process.argv[2] || 200), only = process.argv[3], from = Number(process.env.FROM || 1);
+const kinds = only ? only.split(',') : KIND_NAMES.concat('prober');
 const bad = [], said = {}, chosen = {}, all = [];
 let evenings = 0, lines = 0;
-for (const kind of kinds) for (let i = 1; i <= each; i++) {
+for (const kind of kinds) for (let i = from; i < from + each; i++) {
   const e = evening(kind, i, D);
   evenings += 1;
   if (e.stuck) bad.push(`${kind} ${i}: dead end, ${e.stuck}`);
@@ -47,6 +48,7 @@ for (const b of bad) {
   const k = b.replace(/^\S+ \d+: /, '').replace(/at [\d.]+ /, '');
   (count[k] = count[k] || []).push(b.split(':')[0]);
 }
+if (process.env.SAID) writeFileSync(process.env.SAID, JSON.stringify({ said, chosen }));
 console.log(`${evenings} evenings, ${lines} lines said`);
 console.log('FAULTS ' + bad.length);
 for (const [k, l] of Object.entries(count).sort((a, b) => b[1].length - a[1].length).slice(0, 40)) console.log(`  ${l.length} x ${k}   e.g. ${l[0]}`);

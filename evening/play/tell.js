@@ -30,7 +30,7 @@ export function placeText(S, D, G) {
   if (at === 'mickeys' && light !== 'day' && whereIs(X_OF(S, D), 'ron') !== 'rank') t = p.bare;
   if (at === 'pearts' && light === 'dark' && late) t = p.late;
   const here = [];
-  for (const who in G.here) if (whereIs(X_OF(S, D), who) === at && !S.people[who].down && !(who === 'rita' && at === 'ritas' && S.min < N.clock.thursdayFrom && S.min > N.day.ritaBack)) here.push(G.here[who]);
+  if (D.street.places[at] && !D.street.places[at].away) for (const who in G.here) if (whereIs(X_OF(S, D), who) === at && !S.people[who].down && !(who === 'rita' && at === 'ritas' && S.min < N.clock.thursdayFrom && S.min > N.day.ritaBack)) here.push(G.here[who]);
   if (at === 'mickeys' && whereIs(X_OF(S, D), 'ron') === 'rank' && light === 'day') here.push('Ron is out on the rank.');
   return [t].concat(here).join(' ');
 }
@@ -76,7 +76,9 @@ export function narrate(before, S, out, D, G, mem) {
         continue;
       }
       const dark = o.lit === false ? '|dark' : '';
-      if (sees(S, D, o.who) || o.what.startsWith('goes down') || o.what === 'takes him to the station' || o.what === 'goes for her bus') add('see', G.person[o.who + '|' + o.what + dark] || G.person[o.who + '|' + o.what]);
+      // windows come and go all evening: said only to a man who stands where he would be watching them
+      if ((o.what === 'takes a place at the window' || o.what === 'leaves the window') && (S.did.broke || !['ritas', 'lane', 'box'].includes(S.frank.at) || daylight(now, D.numbers) === 'day')) continue;
+      if (sees(S, D, o.who) || o.what.startsWith('goes down') || o.what === 'takes him to the station' || o.what === 'goes for her bus' || (o.what === 'rides off up the lane' && ['ritas', 'box', 'lane', 'rank', 'pearts', 'adas'].includes(S.frank.at))) add('see', G.person[o.who + '|' + o.what + dark] || G.person[o.who + '|' + o.what]);
     }
     if (o.do === 'frank' && skipping) asleep = false;
   }

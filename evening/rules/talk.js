@@ -1,10 +1,11 @@
 // A talk, whoever it is with: what Frank may say or do next, his answer taken in, the other's line given. The clock
 // stands while it is open. Every talk can be left. What an answer does is settled in scenes*.js by the rules, never by the words.
 import { put, tokens, fits, say, sayFirst, warm, moment, person, later } from './stage.js';
-import { threatens, offers, blames, denies, ownsUp, strikes } from './deeds.js';
+import { threatens, offers, blames, denies, ownsUp, strikes, makesUp } from './deeds.js';
 import { SCENES } from './scenes.js';
 import { minutesIn } from './clock.js';
 import { happened, hold } from './minds.js';
+import { plain, read } from './hear.js';
 import { roll } from './base.js';
 
 export function openTalk(X, who, mode, o) {
@@ -16,6 +17,11 @@ export function openTalk(X, who, mode, o) {
   const scene = SCENES[who];
   if (scene.opens) scene.opens(X, mode);
   else sayFirst(X, who, [mode + '.open', 'open']);
+  if (X.shuts) {
+    // said through a door that does not open
+    X.shuts = false;
+    endTalk(X);
+  }
 }
 export function endTalk(X) {
   const S = X.S, t = S.talk;
@@ -46,6 +52,18 @@ export function chosen(X, id) {
   const words = Array.isArray(c.t) ? c.t[Math.floor(roll(X.S.seed, c.id + X.S.asked[c.id], X.N) * c.t.length)] : c.t || null;
   answer(X, { act: c.a, about: c.o || null, pence: c.p === 'all' ? X.S.frank.pence : c.p ? X.N.money[c.p] || X.N.witness[c.p] : null, words, hands: !!c.hands, id: c.id });
   return true;
+}
+// His own words. Said as they stand on the list, they are that line; else they are read (hear.js), and a question he has
+// put in his own way is not offered to him again.
+export function typed(X, text) {
+  const s = plain(text), same = menu(X).find((c) => plain(c.says) === s || (c.words && plain(c.words) === s));
+  if (same) return void chosen(X, same.id);
+  const t = X.S.talk, A = read(text, X.S, X.D);
+  for (const c of X.D.words.frank) if (c.w === t.who && c.a === A.act && (c.o || null) === (A.about || null) && !c.hands) {
+    t.used[c.id] = true;
+    if (c.a === 'ask') X.S.asked[c.id] = (X.S.asked[c.id] || 0) + 1;
+  }
+  answer(X, A);
 }
 export function answer(X, A) {
   const S = X.S, t = S.talk;
@@ -110,6 +128,9 @@ export function generic(X, who, A) {
     hold(S, who, ev, { how: 'party', by: 'frank' }, X.N);
     warm(X, who, -X.N.word.insultCosts);
     speak('insult');
+  } else if (A.act === 'sorry' && P.did.struck && !P.did.madeup) {
+    makesUp(X, who);
+    speak('madeup', 'sorry');
   } else if (A.act === 'thanks' || A.act === 'sorry') speak(A.act, 'small');
   else if (A.act === 'nothing') {
     t.idle += 1;

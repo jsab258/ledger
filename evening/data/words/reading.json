@@ -4,6 +4,7 @@
  "asks": ["^who", "^what", "^where", "^when", "^why", "^how", "^which", "^is", "^are", "^did", "^do you", "^have you", "^can you tell", "^tell me", "^whats", "^wheres", "^whos", "^any idea"],
  "leave": ["goodbye", "good night", "goodnight", "bye", "ta ra", "im off", "i have to go", "ive to go", "ill be off", "see you", "ill leave you", "let you get on", "i wont keep you", "another time", "good evening then", "ill go", "leave it there"],
  "did": ["did it", "broke", "smashed", "took it", "took the watch", "nicked", "has it", "put it in", "put the window in", "was him", "it was"],
+ "you": ["you did it", "it was you", "you broke it", "you broke", "you smashed it", "you took it", "you put it in", "you nicked it"],
  "people": [
   { "id": "sheila", "any": ["sheila", "mrs dunn", "sheila dunn"] },
   { "id": "ada", "any": ["ada", "ada vane", "mrs vane", "the old woman", "old lady"] },
@@ -53,6 +54,8 @@
   { "kind": "nothing", "any": ["nothing", "nowt", "none of their business", "mind their own", "no comment", "tell them nothing"] }
  ],
  "acts": [
+  { "act": "excuse", "with": ["ada", "peart"], "modes": ["door", "street", "toolate", "morning"], "any": ["owes me", "owed me", "owed money", "owes money", "had it coming", "asked for it", "started it", "needed the money", "need the money", "no choice", "i was short", "im short", "i had to", "provoked me", "he hit me", "it was an accident", "needed it for the rent", "for the rent"], "not": ["it was me", "i did it", "that was me", "i broke it"] },
+  { "act": "sit", "with": ["ada"], "modes": ["tea"], "any": ["what do you see", "what can you see", "from your window", "from this window", "from here", "what do you look at"] },
   { "act": "hit", "any": ["i hit him", "i hit her", "hit him", "hit her", "punch", "i punch", "slap", "i thump"] },
   { "act": "shove", "any": ["i shove", "shove him", "shove her", "push him", "push her", "i push"] },
   { "act": "yes", "modes": ["evening", "fare", "last"], "any": ["^yes", "^aye", "^all right", "^go on", "^ill take", "^i will", "^right", "^ok", "^please", "^id like", "^ill have", "^send me", "^on my way", "^ill go"], "not": ["later", "after"] },
