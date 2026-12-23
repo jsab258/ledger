@@ -12,7 +12,7 @@
   {"id":"haigh.beat.ask.mickey.1","b":"beat.ask.mickey","t":"He'd have a flask of tea out here for me, January. He never said anything, he just stood it on the sill."},
   {"id":"haigh.beat.ask.work.1","b":"beat.ask.work","t":"Doors. I try doors. Hundred and sixty, there and back."},
   {"id":"haigh.beat.bye.1","b":"beat.bye","t":"Goodnight, sir. I'll be round again."},
-  {"id":"haigh.glass.open.1","b":"glass.open","if":"cause:named seenbylaw","d":"the torch on the glass, then on his face, then on his hands","t":"Now then, Mr Nowak. I was round that corner. I heard it go and I stood and watched the rest. Turn your pockets out on the sill for me.","c":"k:window:saw"},
+  {"id":"haigh.glass.open.1","b":"glass.open","if":"cause:named seenbylaw sawbreak","d":"the torch on the glass, then on his face, then on his hands","t":"Now then, Mr Nowak. I was round that corner. I heard it go and I stood and watched the rest. Turn your pockets out on the sill for me.","c":"k:window:saw"},
   {"id":"haigh.glass.open.2","b":"glass.open","if":"cause:named k:window","d":"the torch on the glass, then on his face","t":"Now then. Would you be Mr Nowak? I've been given that name in connection with this. Turn your pockets out on the sill for me.","c":"k:window k:frank"},
   {"id":"haigh.glass.open.6","b":"glass.open","if":"cause:named k:blow !k:window","d":"his torch on Frank's hands, then on his face","t":"Now then. Would you be Mr Nowak? I've had a call to say somebody's been knocked down, and I've been given that name for it.","c":"k:blow"},
   {"id":"haigh.glass.open.7","b":"glass.open","if":"cause:named k:wire !k:window","d":"his torch on Frank's hands, then on his face","t":"Now then. Would you be Mr Nowak? There's a telephone been pulled out of a wall, and an old lady sat on her stairs. I've been given that name.","c":"k:wire"},
@@ -56,9 +56,9 @@
   {"id":"haigh.afternoon.right.1","b":"afternoon.right","t":"If she's paid, bring something that says she's paid. It helps. Ten o'clock.","c":"k:owned"},
   {"id":"haigh.afternoon.deny.1","b":"afternoon.deny","t":"'Says... it... wasn't... him.' You can tell it to the sergeant, he's a better listener. Ten o'clock.","c":"k:denied","if":"signednamed"},
   {"id":"haigh.afternoon.blame.1","b":"afternoon.blame","t":"'Says... {of}.' That's a serious thing to say with a signature against you. Think about it tonight. Ten o'clock.","c":"k:blame","if":"signednamed"},
-  {"id":"haigh.afternoon.pay.1","b":"afternoon.pay","t":"Not now, Mr Nowak. Not with her stood there counting. Ten o'clock."},
+  {"id":"haigh.afternoon.pay.1","b":"afternoon.pay","t":"Not now, Mr Nowak. Not with her stood there counting. Ten o'clock.","if":"sheilain"},
   {"id":"haigh.afternoon.nothing.1","b":"afternoon.nothing","t":"That's your right. Ten o'clock."},
-  {"id":"haigh.afternoon.hit.1","b":"afternoon.hit","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You'd have had till ten o'clock tomorrow, Mr Nowak. Hands.","c":"k:blow","if":"!fetched"},
+  {"id":"haigh.afternoon.hit.1","b":"afternoon.hit","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You'd have had till ten o'clock tomorrow, Mr Nowak. Hands.","c":"k:blow","if":"!fetched sheilain"},
   {"id":"haigh.afternoon.ask.who.1","b":"afternoon.ask.who","t":"I'll not tell you that. You'd not want me to, if it was you that had rung."},
   {"id":"haigh.afternoon.bye.2","b":"afternoon.bye","t":"Good afternoon. I'm going to lie down."},
   {"id":"haigh.ask.who.1","b":"ask.who","t":"I'll not say by who."},
@@ -70,7 +70,7 @@
   {"id":"haigh.ask.danny.1","b":"ask.danny","t":"I know where he lives, and he knows I know."},
   {"id":"haigh.ask.darren.1","b":"ask.darren","t":"Darren Milner's been moved on by everybody on this shift."},
   {"id":"haigh.ask.jason.1","b":"ask.jason","t":"The lad at the box. He goes home at nine. I've never had to speak to him, he just sees the helmet."},
-  {"id":"haigh.ask.ada.1","b":"ask.ada","t":"Her light's on till midnight. I'm glad of it, there isn't another."},
+  {"id":"haigh.ask.ada.1","b":"ask.ada","t":"She's at that glass till midnight. I'm glad of it, there isn't another."},
   {"id":"haigh.ask.peart.1","b":"ask.peart","t":"I get a paper off him."},
   {"id":"haigh.ask.rita.1","b":"ask.rita","t":"She keeps a straight book, and I've had to look at it."},
   {"id":"haigh.ask.ron.1","b":"ask.ron","t":"He says goodnight. He's never said anything else."},
@@ -160,6 +160,12 @@
   {"id":"haigh.afternoon.hit.2","b":"afternoon.hit","if":"fetched","c":"k:blow","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You were coming up there anyway, Mr Nowak. Hands."},
   {"id":"haigh.beat.flask.1","b":"beat.flask","t":"That's civil of you, sir. I've never had one, if the sergeant asks."},
   {"id":"haigh.knock.flask.1","b":"knock.flask","t":"I've had your tea, Mr Nowak, and I was obliged to you for it. It doesn't come into it.","if":"flask !cause:victim","c":"k:help"},
-  {"id":"haigh.knock.flask.2","b":"knock.flask","t":"I've had your tea tonight. I wish I hadn't.","if":"flask cause:victim","c":"k:help"}
+  {"id":"haigh.knock.flask.2","b":"knock.flask","t":"I've had your tea tonight. I wish I hadn't.","if":"flask cause:victim","c":"k:help"},
+  {"id":"haigh.knock.open.14","b":"knock.open","if":"cause:named seenbylaw k:window","p":3,"c":"k:window:saw","d":"on the step, out of breath, his torch still lit","t":"Mr Nowak. I was round that corner. I've come over the road behind you and I don't run for much. Turn your pockets out on that counter."},
+  {"id":"haigh.afternoon.pay.2","b":"afternoon.pay","if":"!sheilain","t":"Not now, Mr Nowak. Not in daylight, with that wireless on. Ten o'clock."},
+  {"id":"haigh.afternoon.hit.3","b":"afternoon.hit","if":"!fetched !sheilain","c":"k:blow","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' With her sat there on the wireless, telling every car you've got. You'd have had till ten o'clock tomorrow, Mr Nowak. Hands."},
+  {"id":"haigh.thanks.2","b":"thanks","if":"thu","r":1,"t":"Right you are, sir."},
+  {"id":"haigh.help.1","b":"help","r":1,"t":"You can stand where I can see you, sir. That's a help."},
+  {"id":"haigh.ask.cold.1","b":"ask.cold","r":1,"t":"It's October, sir."}
  ]
 }

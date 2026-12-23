@@ -29,6 +29,7 @@ export function endTalk(X) {
   if (!t) return;
   // everything he had to say to them is said: nobody goes straight back to say goodbye again
   if (t.mode === 'idle' || t.mode === 'door' || t.mode === 'box') person(X, t.who).spent = menuEmpty(X, t) ? S.min : null;
+  person(X, t.who).did.met = true;
   S.talk = null;
   put(X, { do: 'talk', who: t.who, mode: t.mode, open: false });
   put(X, { do: 'clock', runs: true });

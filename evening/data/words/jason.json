@@ -76,7 +76,7 @@
   {"id":"jason.saw.truth.2","b":"saw.truth","if":"deed:blow","c":"k:ownedblow","t":"I know you did. I was stood here. Everybody was stood here."},
   {"id":"jason.saw.right.2","b":"saw.right","if":"deed:blow","t":"What's that to me? Go and be nice to them, then."},
   {"id":"jason.box.open.2","b":"box.open","r":1,"p":-2,"t":"What now?"},
-  {"id":"jason.box.open.3","b":"box.open","r":1,"p":-2,"t":"You again. Haven't you got a taxi to drive?"},
+  {"id":"jason.box.open.3","b":"box.open","r":1,"p":-2,"t":"You again. Haven't you got a taxi to drive?","if":"i:met"},
   {"id":"jason.saw.open.6","b":"saw.open","r":1,"p":-2,"t":"What? I'm going. I'm going now."},
   {"id":"jason.saw.open.7","b":"saw.open","if":"k:window deed:window","c":"k:window","d":"off the wall, both hands on his bike","t":"That was Rita's. You've just done Rita's! Danny looks after Rita's!"},
   {"id":"jason.saw.quiet.2","b":"saw.quiet","t":"He asks me what I saw. Every night, he asks me. What am I meant to say, nothing? He'd clip me."},
@@ -98,10 +98,11 @@
   {"id":"jason.hello.1","b":"hello","t":"All right.","r":1},
   {"id":"jason.ask.time.1","b":"ask.time","t":"{now}. What, haven't you got a watch?","r":1},
   {"id":"jason.box.light.1","b":"box.light","t":"Ta. ... It's not that cold. I'm just stood still.","d":"leans in to it with both hands round the flame, and the hands are shaking"},
-  {"id":"jason.box.ask.cold.1","b":"box.ask.cold","t":"Since dinner. He brings me a sandwich. He brought me one yesterday."},
+  {"id":"jason.box.ask.long.1","b":"box.ask.long","t":"Since dinner. He brings me a sandwich. He brought me one yesterday."},
   {"id":"jason.box.ask.want.1","b":"box.ask.want","t":"A tenner. And there's a car in it, he says, when one comes up."},
   {"id":"jason.saw.open.8","b":"saw.open","t":"You gave me a light before. ... I've still got to tell him. You know I've got to, don't you?","if":"i:helped k:window deed:window","d":"one foot on the pedal of his bike, not looking at him","c":"k:window k:help","p":2},
   {"id":"jason.saw.open.9","b":"saw.open","t":"You gave me a light before. What did you want to go and do that for?","if":"i:helped deed:blow","d":"one foot on the pedal of his bike, not looking at him","c":"k:blow k:help","p":2},
-  {"id":"jason.saw.quiet.3","b":"saw.quiet","t":"I'd not tell him if it was up to me. It isn't, though, is it? He asks me.","if":"i:helped","c":"k:help","p":2}
+  {"id":"jason.saw.quiet.3","b":"saw.quiet","t":"I'd not tell him if it was up to me. It isn't, though, is it? He asks me.","if":"i:helped","c":"k:help","p":2},
+  {"id":"jason.ask.cold.1","b":"ask.cold","r":1,"t":"No. ... It gets in your trainers."}
  ]
 }

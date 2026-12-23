@@ -33,7 +33,7 @@
   {"id":"frank.ada.door.deny.1","w":"ada","m":"door toolate morning","a":"deny","k":5,"s":"You saw somebody else.","t":"I've been in all evening. You saw somebody else.","n":29,"if":"wed"},
   {"id":"frank.ada.door.blame.darren.1","w":"ada","m":"door toolate morning","a":"blame","o":"darren","k":4,"s":"It was Darren Milner.","t":"That was Darren Milner. I came out when I heard it.","n":30,"if":"deed:window"},
   {"id":"frank.ada.door.pay.1","w":"ada","m":"door toolate morning","a":"pay","p":"all","if":"haspence","k":3,"s":"Give her all he's got.","t":"That's everything I have. Take it, and leave the telephone be.","n":31},
-  {"id":"frank.ada.door.threaten.1","w":"ada","m":"door toolate morning","a":"threaten","k":2,"s":"You live alone, Mrs Vane.","t":"You live on your own, Mrs Vane. I'd think about that before I rang anybody.","n":32},
+  {"id":"frank.ada.door.threaten.1","w":"ada","m":"door toolate morning","a":"threaten","k":3.5,"s":"You live alone, Mrs Vane.","t":"You live on your own, Mrs Vane. I'd think about that before I rang anybody.","n":32},
   {"id":"frank.ada.door.wire.1","w":"ada","m":"door","a":"wire","hands":1,"if":"!wire","s":"Pull the telephone out of the wall","n":33},
   {"id":"frank.ada.idle.sorry.1","w":"ada","m":"idle after morning","a":"sorry","if":"broke","k":4,"s":"I'm sorry you had to see it.","t":"I'm sorry you had to see it.","n":34},
   {"id":"frank.ada.idle.ask.see.1","w":"ada","m":"idle","a":"ask","o":"see","k":3,"s":"Seen anything?","t":"Have you seen anything tonight?","n":35,"if":"wed"},
@@ -156,7 +156,7 @@
   {"id":"frank.danny.counter.blame.jason.1","w":"danny","m":"counter","a":"blame","o":"jason","if":"broke !i:owned","k":4,"s":"Ask your own lad.","t":"Ask that lad of yours. He was stood there.","n":152},
   {"id":"frank.danny.counter.ask.want.1","w":"danny","m":"counter","a":"ask","o":"want","k":4,"s":"What do you want?","t":"What is it you want, Mr Cammack?","n":153},
   {"id":"frank.danny.counter.ask.twenty.1","w":"danny","m":"counter","a":"ask","o":"twenty","k":3,"s":"What does it buy?","t":"What does twenty pounds buy you?","n":154},
-  {"id":"frank.danny.counter.threaten.1","w":"danny","m":"counter","a":"threaten","k":2,"s":"Get off that counter.","t":"Get off that counter, Mr Cammack. While you can still climb down.","n":155},
+  {"id":"frank.danny.counter.threaten.1","w":"danny","m":"counter","a":"threaten","k":4.5,"s":"Get off that counter.","t":"Get off that counter, Mr Cammack. While you can still climb down.","n":155},
   {"id":"frank.danny.counter.leave.1","w":"danny","m":"counter","a":"leave","s":"Leave it lying there.","t":null,"n":156},
   {"id":"frank.brenda.ride.correct.1","w":"brenda","m":"ride","a":"correct","if":"broke k:blurred|k:window !i:owned !slipped tells:window","k":9,"s":"It wasn't like that.","t":"It wasn't like that. It was one pane, and one watch.","n":157},
   {"id":"frank.brenda.ride.whotold.1","w":"brenda","m":"ride","a":"whotold","k":8,"s":"Who told you that?","t":"Who told you that?","n":158,"if":"!tells:nothing"},
@@ -240,7 +240,7 @@
   {"id":"frank.danny.counter.truth.4","w":"danny","m":"counter","a":"truth","if":"thing:ladhit|thing:blow","k":7,"s":"I did.","t":"I did. He was in my way.","n":236},
   {"id":"frank.danny.counter.ask.darren.1","w":"danny","m":"counter","a":"ask","o":"darren","if":"thing:want|thing:stoodup","k":3,"s":"Darren tells you a lot.","t":"Darren tells you a lot, does he?","n":237},
   {"id":"frank.jason.box.light.1","w":"jason","m":"box","a":"light","if":"!i:helped","k":7,"s":"Do you want a light?","t":"Do you want a light?","n":238},
-  {"id":"frank.jason.box.ask.cold.1","w":"jason","m":"box","a":"ask","o":"cold","k":4,"s":"How long have you been stood there?","t":"How long have you been stood there?","n":239},
+  {"id":"frank.jason.box.ask.long.1","w":"jason","m":"box","a":"ask","o":"long","k":4,"s":"How long have you been stood there?","t":"How long have you been stood there?","n":239},
   {"id":"frank.jason.box.ask.want.1","w":"jason","m":"box","a":"ask","o":"want","k":3,"s":"What does he give you for it?","t":"What does Danny Cammack give you for it?","n":240},
   {"id":"frank.haigh.beat.flask.1","w":"haigh","m":"beat","a":"flask","if":"heardflask !flask","k":9,"s":"I'll put one out for you.","t":"I'll put one out for you.","n":241}
  ]

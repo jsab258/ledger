@@ -119,6 +119,7 @@
   {"id":"ron.hello.1","b":"hello","t":"Boss.","r":1},
   {"id":"ron.ask.time.1","b":"ask.time","t":"{now}, boss.","r":1},
   {"id":"ron.door.open.7","b":"door.open","if":"wed early","r":1,"t":"That you, boss?","d":"without looking round"},
-  {"id":"ron.door.open.8","b":"door.open","if":"wed early","r":1,"t":"Boss. It's turned cold.","d":"shifts along to make room by the wall"}
+  {"id":"ron.door.open.8","b":"door.open","if":"wed early","r":1,"t":"Boss. It's turned cold.","d":"shifts along to make room by the wall"},
+  {"id":"ron.ask.cold.1","b":"ask.cold","r":1,"t":"I've had it colder."}
  ]
 }

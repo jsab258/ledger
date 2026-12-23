@@ -87,7 +87,7 @@
   {"id":"pauline.count.knows.blow.1","b":"count.knows.blow","if":"k:blow>sheila","t":"And I saw what you did to Sheila. I was sat here with my thumb on the button and I never pressed it.","c":"k:blow"},
   {"id":"pauline.count.knows.blow.2","b":"count.knows.blow","if":"k:blow>ada","t":"And it's all over about Ada Vane. I've had four ring up.","c":"k:blow"},
   {"id":"pauline.count.knows.blow.3","b":"count.knows.blow","if":"k:blow>peart","t":"And it's all over about Mr Peart. I've had four ring up.","c":"k:blow"},
-  {"id":"pauline.count.knows.danny.1","b":"count.knows.danny","if":"from:danny:window|from:danny:owned|from:danny:sold","t":"Danny Cammack knows about that window, and what he knows he sings.","c":"k:window|k:owned|k:sold"},
+  {"id":"pauline.count.knows.danny.1","b":"count.knows.danny","if":"names:danny","t":"Danny Cammack knows about that window, and what he knows he sings.","c":"k:window|k:owned|k:sold"},
   {"id":"pauline.count.knows.brenda.1","b":"count.knows.brenda","if":"names:brenda","t":"Brenda knows. I had it through the wall, with thumps.","c":"k:window|k:owned"},
   {"id":"pauline.count.knows.want.1","b":"count.knows.want","if":"k:want","t":"And every car out there's got what you said on the rank. {want}. I heard you myself, from in here, with the one ear.","c":"k:want"},
   {"id":"pauline.count.knows.nobody.1","b":"count.knows.nobody","t":"Nobody's rung about you at all. I'd have liked one.","if":"!k:window:told !k:owned !k:hisblow !k:want !k:crash !k:taken !k:blame"},
@@ -140,6 +140,7 @@
   {"id":"pauline.count.knows.window.1","b":"count.knows.window","t":"And I've had nothing but that window on this telephone all day, and not a name among them.","if":"k:window:told !k:frank !k:firm !k:blame","c":"k:window"},
   {"id":"pauline.counter.writes.1","b":"counter.writes","d":"leaves the microphone and comes round for the book","t":"Cammack, twenty. ... Hang on, Terry. ... It wants to be in her writing, does this. It doesn't look right in mine."},
   {"id":"pauline.count.knows.taken.2","b":"count.knows.taken","if":"k:taken dayin","c":"k:taken","t":"And you've been up at the station half the afternoon. I'd a call for you, car two, and I'd to say you were with a customer."},
-  {"id":"pauline.count.knows.taken.3","b":"count.knows.taken","if":"k:taken !nightin !dayin","c":"k:taken","t":"And Kevin went by you last night, car two, walking up to the station with that constable. He says he waved."}
+  {"id":"pauline.count.knows.taken.3","b":"count.knows.taken","if":"k:taken !nightin !dayin","c":"k:taken","t":"And Kevin went by you last night, car two, walking up to the station with that constable. He says he waved."},
+  {"id":"pauline.ask.cold.1","b":"ask.cold","r":1,"t":"I've a fan heater on my ankles, car two. ... One of them's done."}
  ]
 }

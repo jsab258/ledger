@@ -245,6 +245,7 @@ const WHAT = {
   adaKnocks(X) {
     const S = X.S;
     S.knows.ada = true;
+    if (S.did.adaAsked) return; // he has been over already
     S.did.adaknocked = true;
     if (S.frank.at === 'station' || !(inStreet(X, S.frank.at) || S.frank.at === 'mickeys')) return;
     put(X, { do: 'sound', what: 'knock on glass', at: 'adas' });
@@ -547,7 +548,7 @@ const WHAT = {
     for (const key of ['ladhit', 'watch', 'ladsaw', 'reasoned', 'told', 'crash', 'want', 'stoodup']) {
       const h = dannyHolds(X, key);
       if (h) {
-        for (const w of ['sheila', 'pauline']) if (inOffice(X, w) && !heldBy(S, w).some((x) => x.ev === h.ev && x.how !== 'guess')) hold(S, w, S.events.find((e) => e.id === h.ev), { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
+        for (const w of ['sheila', 'pauline']) if (inOffice(X, w)) hold(S, w, S.events.find((e) => e.id === h.ev), { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
         break;
       }
     }
@@ -797,7 +798,8 @@ function caughtAtIt(X) {
   O.named = true;
   O.saw = true;
   O.comesAt = X.S.min;
-  hold(X.S, 'haigh', X.S.events.find((e) => e.id === X.S.things.deed), { how: 'saw', by: 'frank', rung: X.N.sight.knownRung }, X.N);
+  const h = hold(X.S, 'haigh', X.S.events.find((e) => e.id === X.S.things.deed), { how: 'saw', by: 'frank', rung: X.N.sight.knownRung }, X.N);
+  h.steps = (h.steps || []).concat('broke');
   later(X, minutesIn(X.N.constable.tellsHimSeconds, X.N), 'officer', 'saw');
   put(X, { do: 'sound', what: 'a cough round the corner', at: 'box' });
 }

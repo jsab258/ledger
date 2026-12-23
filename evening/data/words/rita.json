@@ -151,6 +151,7 @@
   {"id":"rita.hello.1","b":"hello","t":"Mr Nowak.","r":1},
   {"id":"rita.ask.time.1","b":"ask.time","t":"{now}. Ask any of them in there and you'd get a different answer.","r":1},
   {"id":"rita.bye.4","b":"bye","t":"Good afternoon.","if":"pm","r":1},
-  {"id":"rita.pledge.no.3","b":"pledge.no","if":"suitpledged","r":1,"p":-2,"t":"You've had your five pounds, Mr Nowak."}
+  {"id":"rita.pledge.no.3","b":"pledge.no","if":"suitpledged","r":1,"p":-2,"t":"You've had your five pounds, Mr Nowak."},
+  {"id":"rita.ask.cold.1","b":"ask.cold","r":1,"t":"I've a heater. I took it in at four pounds."}
  ]
 }

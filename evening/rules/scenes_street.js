@@ -38,7 +38,8 @@ export function press(X, who, A) {
   const res = reached({
     who, act, stage: morning ? 'morning' : 'night', rung: r.rung, regard: P.regard, nerve: n.nerve, law: n.law, greed: n.greed,
     serious: serious(X, who), menace: S.menace, weeks: A.pence ? A.pence / N.money[WEEK[who]] : 0, truth: aboutBlow ? !!P.did.ownedblow : !!P.did.owned, blow: aboutBlow, sorry: !!P.did.sorry,
-    handsWatch: A.about === 'watch', waitsFrom: who === 'peart' ? N.word.peartWaitsFrom : N.word.waitsFrom, threatened: !!P.did.threatened
+    handsWatch: A.about === 'watch', waitsFrom: who === 'peart' ? N.word.peartWaitsFrom : N.word.waitsFrom, threatened: !!P.did.threatened,
+    onlyLeft: !aboutBlow && onlyLeft(S, who, r.ev)
   }, N);
   if (act === 'sorry') P.did.sorry = true;
   if (act === 'truth' && aboutBlow) ownsBlow(X, who);
@@ -72,6 +73,7 @@ export function press(X, who, A) {
     r.name = 'lied';
     const h = S.holds[who].find((x) => x.ev === r.ev && x.how !== 'told');
     if (h) h.shaken = true;
+    noteDown(S, 'day', 'loses:' + who, { line: 'loses', fill: { who } });
   }
   S.did[(morning ? 'morning:' : 'night:') + who + ':' + how] = true;
   P.did[A.act] = true;
@@ -86,6 +88,15 @@ export function press(X, who, A) {
     endTalk(X);
   }
   return afraid;
+}
+// She never saw it go in, nor his arm through it: only a hole, and him walking away.
+const onlyLeft = (S, who, ev) => heldBy(S, who).some((h) => h.ev === ev && h.how === 'saw' && h.steps && h.steps.every((x) => x === 'left'));
+// How the Ledger has it: what she saw is what counts later, so it says how much that was.
+function sawLine(X, who, mode) {
+  const S = X.S, r = S.resolve[who], deed = S.events.find((e) => e.id === r.ev);
+  if (mode === 'toolate') return who + '.rang';
+  if (deed.kind !== 'window') return who + '.saw';
+  return who + (r.name === 'loses' ? '.man' : onlyLeft(S, who, r.ev) ? '.left' : '.saw');
 }
 const presses = ['quiet', 'truth', 'excuse', 'sorry', 'pay', 'threaten', 'deny', 'blame', 'right'];
 
@@ -120,7 +131,7 @@ export const ADA = {
     }
     if (mode === 'door' || mode === 'toolate' || mode === 'morning') {
       const line = sayFirst(X, 'ada', [mode + '.open']);
-      if (S.resolve.ada && S.resolve.ada.name === 'keeps') learns(S, 'ada', 'said', mode === 'toolate' ? 'ada.rang' : 'ada.saw', {});
+      if (S.resolve.ada) learns(S, 'ada', 'said', sawLine(X, 'ada', mode), {});
       return void line;
     }
     sayFirst(X, 'ada', [mode + '.open', 'idle.open']);
@@ -214,7 +225,7 @@ export const PEART = {
   opens(X, mode) {
     const S = X.S;
     sayFirst(X, 'peart', [mode + '.open', 'idle.open']);
-    if (['door', 'street', 'morning', 'toolate'].includes(mode) && S.resolve.peart) learns(S, 'peart', 'said', mode === 'toolate' ? 'peart.rang' : 'peart.saw', {});
+    if (['door', 'street', 'morning', 'toolate'].includes(mode) && S.resolve.peart) learns(S, 'peart', 'said', sawLine(X, 'peart', mode), {});
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, r = S.resolve.peart;

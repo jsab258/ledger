@@ -21,9 +21,9 @@
   {"id":"ada.tea.ask.home.1","b":"tea.ask.home","t":"My husband sailed in the January of 1968 and the boat's not been in since. I look out of the window, Mr Nowak. It's what I do."},
   {"id":"ada.tea.bye.1","b":"tea.bye","t":"You'll not leave it five weeks, I hope. Pull that door, it sticks."},
   {"id":"ada.tea.enough.1","b":"tea.enough","d":"takes his cup","t":"That's the pot. I've my window and you've your work."},
-  {"id":"ada.door.open.1","b":"door.open","if":"k:window:saw k:frank tea how:stone|how:coat deed:window","d":"the chain is off already","t":"I've been stood with my hand on that telephone. I thought, I'll give him while he crosses the road. You sat in Mickey's chair this same evening, and I've just watched you put Rita Welburn's window in.","c":"k:window k:frank"},
-  {"id":"ada.door.open.2","b":"door.open","if":"k:window:saw k:frank k:gone deed:window","d":"holds the door with one hand, spectacles in the other","t":"I saw you, Mr Nowak. It was {whenexact}. You put her window in and you put your arm through it, and I know your face because I've looked at it. I'm going to ring the station. I was finding my glasses.","c":"k:window k:frank k:gone"},
-  {"id":"ada.door.open.3","b":"door.open","if":"k:window:saw k:frank deed:window","d":"holds the door with one hand, spectacles in the other","t":"I saw you, Mr Nowak. It was {whenexact}. You put that woman's window in. I'm going to ring the station. I was finding my glasses.","c":"k:window k:frank"},
+  {"id":"ada.door.open.1","b":"door.open","if":"k:window:saw k:frank tea how:stone|how:coat deed:window sawbreak","d":"the chain is off already","t":"I've been stood with my hand on that telephone. I thought, I'll give him while he crosses the road. You sat in Mickey's chair this same evening, and I've just watched you put Rita Welburn's window in.","c":"k:window k:frank"},
+  {"id":"ada.door.open.2","b":"door.open","if":"k:window:saw k:frank k:gone deed:window sawbreak","d":"holds the door with one hand, spectacles in the other","t":"I saw you, Mr Nowak. It was {whenexact}. You put her window in and you put your arm through it, and I know your face because I've looked at it. I'm going to ring the station. I was finding my glasses.","c":"k:window k:frank k:gone"},
+  {"id":"ada.door.open.3","b":"door.open","if":"k:window:saw k:frank deed:window sawbreak","d":"holds the door with one hand, spectacles in the other","t":"I saw you, Mr Nowak. It was {whenexact}. You put that woman's window in. I'm going to ring the station. I was finding my glasses.","c":"k:window k:frank"},
   {"id":"ada.door.open.4","b":"door.open","if":"deed:wire|k:wire","d":"on the bottom stair, the door wide","t":"You've pulled it out of the wall. I've no more to say to you.","c":"k:wire","x":1},
   {"id":"ada.door.open.5","b":"door.open","if":"k:blow>ada","d":"speaks through the letterbox","t":"I know who it is. I'll not open it.","c":"k:blow","x":1,"r":1},
   {"id":"ada.door.open.6","b":"door.open","if":"k:blow>peart k:hisblow deed:blow","t":"That's Mr Peart on the ground out there. I saw you do it. I'm ringing for him, not for you.","c":"k:blow"},
@@ -164,7 +164,7 @@
   {"id":"ada.after.truth.2","b":"after.truth","if":"deed:blow","t":"I know. I spelt your name for them."},
   {"id":"ada.toolate.open.3","b":"toolate.open","r":1,"p":-2,"c":"stage:told|stage:calling","t":"It's still rung, Mr Nowak."},
   {"id":"ada.door.open.12","b":"door.open","r":1,"p":-2,"t":"I've still my hand on this telephone. What is it?"},
-  {"id":"ada.door.open.15","b":"door.open","if":"k:window:saw k:frank deed:window","c":"k:window k:frank","d":"the door open, the hall light behind her","t":"It's you. I said to myself, if he comes over I'll hear him, and if he goes home I'll ring. You put that window in, Mr Nowak. I watched you do it."},
+  {"id":"ada.door.open.15","b":"door.open","if":"k:window:saw k:frank deed:window sawbreak","c":"k:window k:frank","d":"the door open, the hall light behind her","t":"It's you. I said to myself, if he comes over I'll hear him, and if he goes home I'll ring. You put that window in, Mr Nowak. I watched you do it."},
   {"id":"ada.door.quiet.goes.2","b":"door.quiet.goes","t":"You'd have me sit at that window tomorrow and look at a hole, and say I didn't know."},
   {"id":"ada.door.quiet.waits.2","b":"door.quiet.waits","if":"tea","t":"You had your tea off me today, so you can have tonight. A quarter to nine, Mr Nowak. After that I'm dressed and I'm out of this door."},
   {"id":"ada.door.truth.goes.4","b":"door.truth.goes","if":"!deed:blow","c":"k:owned","t":"I'd have thought less of you if you'd said anything else. It's still her window."},
@@ -201,6 +201,14 @@
   {"id":"ada.ask.time.1","b":"ask.time","t":"{now}. I don't have to look.","r":1},
   {"id":"ada.idle.open.9","b":"idle.open","t":"Good afternoon, Mr Nowak.","if":"pm","r":1},
   {"id":"ada.hello.3","b":"hello","t":"Good afternoon.","if":"pm","r":1},
-  {"id":"ada.ask.want.4","b":"ask.want","if":"talk:evening","r":1,"t":"I want you to sit down and drink a cup of tea, Mr Nowak. That's all it is."}
+  {"id":"ada.ask.want.4","b":"ask.want","if":"talk:evening","r":1,"t":"I want you to sit down and drink a cup of tea, Mr Nowak. That's all it is."},
+  {"id":"ada.door.open.16","b":"door.open","if":"k:window:saw k:frank deed:window sawreach","c":"k:window k:frank","d":"holds the door with one hand, spectacles in the other","t":"I got up for two minutes, Mr Nowak. I sat down again, and that window was in and your arm was through it. It was {whenexact}. I'm going to ring the station. I was finding my glasses."},
+  {"id":"ada.door.open.17","b":"door.open","if":"k:window:saw k:frank deed:window sawreach tea","c":"k:window k:frank","d":"the chain is off already","t":"I turn my back to see to a kettle, and I come back to that. A hole, and you with your arm down it. You sat in Mickey's chair this same evening. I'm ringing them, and I wanted to see your face first."},
+  {"id":"ada.door.open.18","b":"door.open","if":"k:window:saw k:frank deed:window sawleave","c":"k:window k:frank","d":"holds the door with one hand and looks past him, across the road","t":"There's a hole in that woman's window, and I saw you walk away from it. It was {whenexact}. I didn't see it go in, and I shan't say I did. I'm going to ring."},
+  {"id":"ada.door.deny.caught.3","b":"door.deny.caught","if":"sawreach","p":1,"t":"You'd your arm in it to the shoulder. I don't know what you'd call that, Mr Nowak. I know what I'll call it to them."},
+  {"id":"ada.door.deny.loses.2","b":"door.deny.loses","if":"sawleave","p":1,"t":"You were walking past it. Well, I can't say you weren't. I'll tell them there's a hole, and that a man went by. I'll not put a name to what I didn't see."},
+  {"id":"ada.door.blame.loses.2","b":"door.blame.loses","if":"sawleave","p":1,"c":"k:blame","t":"{of}. I never saw {of}. I never saw it go in at all, if I'm to be fair. I'll tell them there's a hole, and I'll tell them what you've said."},
+  {"id":"ada.ask.work.1","b":"ask.work","r":1,"t":"I've the window. It isn't a job, but I've never been late for it."},
+  {"id":"ada.ask.cold.1","b":"ask.cold","r":1,"t":"The draught in this hall is older than I am, Mr Nowak. We've an understanding."}
  ]
 }

@@ -73,6 +73,7 @@ def reached(s):
         return out(regardBy=-W['threatCosts'])
     if s['act'] == 'pay': return out(tonight='stops', signs='no', takes=True) if takesMoney(s) else out(regardBy=-W['bribeCosts'])
     if s['act'] in ('deny', 'blame'):
+        if g('onlyLeft'): return out(name='loses')
         if s['rung'] >= N['sight']['knownRung'] and s['law'] >= N['sight']['trustsOwnEyesFromLaw']: return out(caught=True, regardBy=-W['lieCosts'])
         return out(name='loses')
     if g('threatened'): return out()

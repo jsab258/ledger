@@ -198,17 +198,19 @@ export function tokens(X, who) {
     for (const h of heldBy(S, who)) {
       on('k:' + h.kind, true);
       on('k:' + h.kind + ':' + h.how, true);
+      // what of it his own eyes had: the glass going, an arm through it, or only a man walking away
+      if (h.kind === 'window' && h.how === 'saw' && h.steps) on(h.steps.includes('broke') ? 'sawbreak' : h.steps.includes('reached') ? 'sawreach' : 'sawleave', true);
       if (h.from) on('from:' + h.from + ':' + h.kind, true);
       const ev = S.events.find((e) => e.id === h.ev);
       if (ev.on) on('k:' + h.kind + '>' + ev.on, true);
       if (h.kind === 'blow' && h.by === 'frank' && !h.shaken) on('k:hisblow', true);
       if (h.slots.of) on('k:' + h.kind + '=' + h.slots.of, true);
       if (h.slots.hit) on('k:crash=' + h.slots.hit, h.kind === 'crash');
+      if (h.from && h.by === 'frank' && !h.shaken && ['window', 'owned', 'sold'].includes(h.kind)) on('names:' + h.from, true);
       if (h.kind === 'window' || h.kind === 'owned') {
         const n = named(h, X.N);
         on('k:window', true);
         if (n === 'frank') on(h.how === 'guess' ? 'k:frank?' : 'k:frank', true);
-        if (n === 'frank' && h.from) on('names:' + h.from, true);
         if (n === 'the firm') on('k:firm', true);
         if (n === 'a man') on('k:man', true);
         if (h.how === 'guess' && h.by === 'darren') on('k:darren?', true);

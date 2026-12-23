@@ -124,6 +124,8 @@
   {"id":"danny.counter.twenty.4","b":"counter.twenty","if":"short !sheilain","d":"takes a folded twenty from his shirt pocket and lays it on the counter, and turns it so the number is the right way up for Frank","t":"I'm told it's eighteen you want by tomorrow. There's twenty. Call it an account, nephew. I'd have given it to Mrs Dunn, only there's just her chair."},
   {"id":"danny.counter.truth.want.2","b":"counter.truth.want","if":"!sheilain","t":"And he says it again, with the door open. I'll give you this, nephew, you're not shy."},
   {"id":"danny.counter.threaten.2","b":"counter.threaten","if":"!sheilain","c":"k:threat","t":"Ooh. Do that again, only stand up straighter. Pauline, did you see that? No, she's not looking. She's got more sense."},
-  {"id":"danny.ask.what.2","b":"ask.what","if":"!sheilain","r":1,"t":"He heard. You can see it go in."}
+  {"id":"danny.ask.what.2","b":"ask.what","if":"!sheilain","r":1,"t":"He heard. You can see it go in."},
+  {"id":"danny.help.1","b":"help","r":1,"t":"You? With what, nephew?"},
+  {"id":"danny.ask.cold.1","b":"ask.cold","r":1,"t":"I've a paraffin heater, nephew. Ask anybody. It's how I get my news."}
  ]
 }

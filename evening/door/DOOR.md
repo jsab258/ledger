@@ -42,7 +42,7 @@ A list, in the order things happen. The last one is always `choices`.
 | `clock` | The minute, the light in the sky, and whether time is running. |
 | `purse` | Money. |
 | `drive` | A fare gets in, and where she goes. |
-| `skip` | Hours go by: sleep, a night in the car, a night at the station. |
+| `skip` | Hours go by: sleep, a night in the car, a night at the station. What comes between this and the next `frank` happens without him, and need not be shown. |
 | `frank` | He is put somewhere. |
 | `view` | He looks out of somebody's window. |
 | `nothing` | That cannot be done here. |
@@ -77,7 +77,7 @@ and has thirty seconds to walk him there. If Frank gets in his way the picture s
 - A lamp over the rank, a lamp at the phone box and the light in Rita's window, which the stone may put out.
 - Bodies for eleven people. Four of them walk where he can see it: Peart to the box and back, the constable, Jason on the bike, whoever goes to sign in the morning.
 - One hand that breaks, reaches and takes.
-- A pad that shows up to seven things to say, one way to leave, and what his hands can do, and lets him type.
+- A pad that shows up to eight things to say, one way to leave, and what his hands can do, and lets him type.
 
 `play/standin.js` is the whole of the picture we have now, about sixty lines. A real one replaces that file and the page, and nothing else.
 

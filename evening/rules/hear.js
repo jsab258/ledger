@@ -68,7 +68,10 @@ export function read(text, S, D) {
       best = a;
     }
   };
+  // a line that begins with who, why or where does nothing: it only asks
+  const wonders = hit(s, R.wonders);
   for (const r of R.acts) {
+    if (wonders && !R.mayWonder.includes(r.act)) continue;
     if ((r.modes && !r.modes.includes(t.mode)) || (r.with && !r.with.includes(t.who)) || (r.not && hit(s, r.not))) continue;
     const w = weightOf(r.plain ? told : s, r.any);
     if (!w) continue;
@@ -87,7 +90,7 @@ export function read(text, S, D) {
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
   // not enough of his words are known: the line most like it of those people have typed before
   if (most < W.sureFrom) {
-    const may = (act) => act === 'ask' || act === 'small' || (!(asks && act === 'leave') && R.acts.some((r) => r.act === act && !(r.not && hit(s, r.not)) && (!r.modes || r.modes.includes(t.mode)) && (!r.with || r.with.includes(t.who))) && !(asks && R.acts.filter((r) => r.act === act).every((r) => r.plain)));
+    const may = (act) => act === 'ask' || act === 'small' || (!(asks && act === 'leave') && !(wonders && !R.mayWonder.includes(act)) && R.acts.some((r) => r.act === act && !(r.not && hit(s, r.not)) && (!r.modes || r.modes.includes(t.mode)) && (!r.with || r.with.includes(t.who))) && !(asks && R.acts.filter((r) => r.act === act).every((r) => r.plain)));
     let l = likest(s, R, may, N);
     // what cannot be taken back is not guessed at
     if (l && R.onlyPlain.includes(l.act) && l.like < W.likeGraveFrom) l = likest(s, R, (act) => may(act) && !R.onlyPlain.includes(act), N);

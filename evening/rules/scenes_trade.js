@@ -285,7 +285,7 @@ export const DANNY = {
       if (h) {
         // said out loud: Sheila, Pauline and Ron have it now, from him
         const ev = S.events.find((e) => e.id === h.ev);
-        for (const w of ['sheila', 'pauline', 'ron']) if (inOffice(X, w) && !heldBy(S, w).some((x) => x.ev === h.ev && x.how !== 'guess')) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
+        for (const w of ['sheila', 'pauline', 'ron']) if (inOffice(X, w)) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
       }
       moment(X, 'Danny said: ' + key);
       break;

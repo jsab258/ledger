@@ -179,6 +179,10 @@
   {"id":"peart.hello.1","b":"hello","t":"Hello. Hello, yes.","r":1},
   {"id":"peart.ask.time.1","b":"ask.time","t":"{now}. About. I always say about.","r":1},
   {"id":"peart.idle.bye.4","b":"idle.bye","t":"Good afternoon. Ta. Good afternoon.","if":"pm","r":1},
-  {"id":"peart.after.open.4","b":"after.open","if":"signed:peart k:blow>peart","c":"k:blow","p":3,"d":"behind his counter, one lens gone, that eye half shut","t":"I've been up. They asked me to read it through and I couldn't, so he read it out to me. It sounded worse with his voice on it."}
+  {"id":"peart.after.open.4","b":"after.open","if":"signed:peart k:blow>peart","c":"k:blow","p":3,"d":"behind his counter, one lens gone, that eye half shut","t":"I've been up. They asked me to read it through and I couldn't, so he read it out to me. It sounded worse with his voice on it."},
+  {"id":"peart.door.open.9","b":"door.open","if":"k:window k:frank deed:window sawleave","p":1,"c":"k:window k:frank","d":"in the shop doorway in his slippers, his coat over a cardigan, one arm in it","t":"I only looked out because, I'd dropped my pencil, and you were coming away from it. That's all. I never saw anything else. I don't know that it's anything, coming away from a thing."},
+  {"id":"peart.door.deny.loses.4","b":"door.deny.loses","if":"sawleave","p":1,"t":"No, you were only going by, weren't you. People do go by. I'll say there was a man going by. I'll say that."},
+  {"id":"peart.ask.cold.1","b":"ask.cold","r":1,"t":"It's the lino, it comes up through the lino. Newsagent's Feet. No, nobody'd read that."},
+  {"id":"peart.evening.greets.2","b":"evening.greets","if":"i:met","p":2,"d":"at his board with a pole, watching the cars","t":"Nephew Seen Twice. ... Mind your feet, Mr Nowak, it swings. I've only this end to get in."}
  ]
 }

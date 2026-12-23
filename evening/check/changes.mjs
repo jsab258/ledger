@@ -1,8 +1,10 @@
 // What each of Frank's answers to a witness changes, that night and the day after. node check/changes.mjs [evenings each]
 // The same crime at the same hour, the same witness, one answer. Then the town goes on by itself and this counts.
 // It fails when an answer changes nothing anybody would notice.
-import { N, Evening } from './script.mjs';
+import { D, N, Evening } from './script.mjs';
 import { named } from '../rules/minds.js';
+const CLAIM = {};
+for (const who in D.words.lines) for (const l of D.words.lines[who]) CLAIM[l.id] = l.c || '';
 const EACH = Number(process.argv[2] || 60), rows = [];
 // A van stands between the window and every other watcher (the door's eyes, as a picture would send them), so that only
 // this witness sees it and the rest is this one's doing.
@@ -46,6 +48,8 @@ function row(who, label, act, o) {
     add('signed', S.did['signed:' + who]); add('night in a cell', S.did.arrested); add('Friday at ten', S.did.friday); add('fetched by day', S.did.fetched);
     add('Rita knows', held('rita')); add('Rita guesses', !held('rita') && S.did.ritaboards && (S.holds.rita || []).some((h) => h.how === 'guess'));
     add('Danny knows', held('danny')); add('Brenda tells it to him', S.brenda && ['window', 'owned', 'blow', 'taken'].includes(S.brenda.kind)); add('Brenda walks', S.did.brendarefused); add('Danny: the lad', S.danny && ['ladhit', 'ladpaid', 'ladsaw'].includes(S.danny.thing) ? S.danny.thing !== 'ladsaw' : false);
+    // his own words to her, met again in another mouth: the constable, Darren or Brenda has them
+    add('said back to him', Object.keys(S.said).some((id) => CLAIM[id] && /k:(blame|bribe|threat|denied|promise)/.test(CLAIM[id]) && /^(haigh.(knock|glass|afternoon).adds|darren.back.open|brenda.ride.story)/.test(id)));
     add('Sheila names it', S.ledger.some((l) => l.key.startsWith('knows:sheila')));
   }
   rows.push({ who, label, c });
@@ -77,13 +81,13 @@ row('jason', 'lets him ride', null);
 row('jason', 'pays him five pounds', ['pay']);
 row('jason', 'threatens', ['threaten']);
 row('jason', 'hits him', ['hit']);
-const cols = ['rang', 'with his name', 'signed', 'night in a cell', 'Friday at ten', 'Rita knows', 'Rita guesses', 'Danny knows', 'Sheila names it', 'Brenda tells it to him', 'Brenda walks', 'Danny: the lad'], pct = (r, k) => (r.c.n ? Math.round((100 * (r.c[k] || 0)) / r.c.n) : 0);
+const cols = ['rang', 'with his name', 'signed', 'night in a cell', 'Friday at ten', 'Rita knows', 'Rita guesses', 'Danny knows', 'Sheila names it', 'Brenda tells it to him', 'Brenda walks', 'Danny: the lad', 'said back to him'], pct = (r, k) => (r.c.n ? Math.round((100 * (r.c[k] || 0)) / r.c.n) : 0);
 console.log('of 100 evenings'.padEnd(44) + cols.map((c) => c.slice(0, 11).padStart(12)).join(''));
 let flat = 0;
 for (const r of rows) {
   const base = rows.find((b) => b.who === r.who), moved = r === base ? 0 : cols.reduce((n, k) => n + Math.abs(pct(r, k) - pct(base, k)), 0);
-  // asking, paying and frightening do nothing to Ada, and frightening the lad only sends him off faster: that is how they are
-  if (r !== base && moved < 30 && !['asks her not to', 'asks him to go home', 'offers money', 'threatens', 'says it was not him'].includes(r.label)) flat += 1;
+  // asking alone does nothing to a stranger, and frightening the lad only sends him off faster: that is how they are
+  if (r !== base && moved < 30 && !['ada asks her not to', 'peart asks him to go home', 'jason threatens'].includes(r.who + ' ' + r.label)) flat += 1;
   console.log(`${r.who}, ${r.label} (${r.c.n})`.padEnd(44) + cols.map((k) => String(pct(r, k)).padStart(12)).join('') + (r === base ? '' : '   ' + moved));
 }
 console.log(`answers that change nothing anybody would notice, and should: ${flat}`);

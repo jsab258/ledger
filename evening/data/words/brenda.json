@@ -45,7 +45,7 @@
   {"id":"brenda.ride.story.debt.2","b":"ride.story.debt","t":"You've been collecting. Darren told me. He showed me the inside of his pockets, I don't know what he thought I'd do about it.","c":"k:debt"},
   {"id":"brenda.ride.story.tea.1","b":"ride.story.tea","t":"You went over to Ada's. She told me on my own step. She said, he drank it. That's a reference, is that. She said it of three people in twenty years and one was a bishop.","c":"k:tea"},
   {"id":"brenda.ride.story.help.1","b":"ride.story.help","t":"You carried Herbert's board for him. He told me the headline. Cab Man Lifts Board. I said, stop the presses, Herbert, and he said, I would if I'd got one.","c":"k:help","if":"k:help>peart"},
-  {"id":"brenda.ride.story.none.1","b":"ride.story.none","t":"Do you know, I've not got one thing on you. Two days! I've had people off that boat I could do you their whole operation by dinner time. You want to get out more, love."},
+  {"id":"brenda.ride.story.none.1","b":"ride.story.none","t":"Do you know, I've not got one thing on you. Three days! I've had people off that boat I could do you their whole operation by dinner time. You want to get out more, love."},
   {"id":"brenda.ride.correct.1","b":"ride.correct","d":"has stopped rubbing her foot","t":"How do you mean, it wasn't? ... I said a brick because I was told a brick. You'd have to have been stood there to know it wasn't a brick. ... Ooh, love. Mind that kerb.","if":"k:window wronghow","c":"k:owned"},
   {"id":"brenda.ride.correct.2","b":"ride.correct","d":"has stopped rubbing her foot","t":"How do you know what he took? It's not been in the paper. ... You'd have to have been stood there. ... Ooh, love. Mind that kerb.","c":"k:owned"},
   {"id":"brenda.ride.whotold.1","b":"ride.whotold","if":"tells:window|tells:owned k:window:told|k:owned:told","t":"{winsrc}! Who do you think? And I'd have had it anyway by dinner, off three other people, and they'd none of them have got it right.","c":"k:window|k:owned"},
@@ -63,7 +63,7 @@
   {"id":"brenda.idle.open.2","b":"idle.open","if":"thu k:window k:frank","d":"stops with the knife in the haddock","t":"Morning, love. ... I'm not looking at you. I'm looking at this fish.","c":"k:window k:frank"},
   {"id":"brenda.idle.open.3","b":"idle.open","if":"thu boards","t":"Have you seen Rita's? I've been out on my step four times to look and I've had to serve people in between.","c":"boards"},
   {"id":"brenda.idle.open.4","b":"idle.open","if":"thu !pm","t":"Morning, next door. You look like you've slept on a rope.","p":-1},
-  {"id":"brenda.idle.open.5","b":"idle.open","t":"Now then, love.","r":1,"p":-2},
+  {"id":"brenda.idle.open.5","b":"idle.open","t":"Now then, love.","r":1,"p":-2,"if":"i:met"},
   {"id":"brenda.idle.bye.1","b":"idle.bye","t":"Ta-ra, next door. Bang on the wall."},
   {"id":"brenda.ask.mickey.1","b":"ask.mickey","t":"He'd have a fishcake on a Friday, stood up. He said if he sat down he'd have to talk to me."},
   {"id":"brenda.ask.watch.1","b":"ask.watch","if":"k:gone","t":"It's gone! That's what he had! Out of the middle of the window, off the blue.","c":"k:gone"},
@@ -117,7 +117,7 @@
   {"id":"brenda.ride.open.3","b":"ride.open","t":"Hang on, hang on, where's this belt? I'll hold it, love, it'll never meet. Fairview, the feet man. If I'm late he does them in a temper."},
   {"id":"brenda.ride.arrive.3","b":"ride.arrive","t":"Three pounds. I'd stop and talk, only he's stood there with the door open. Look at him, he's got his hands washed already."},
   {"id":"brenda.blame.nothing.1","b":"blame.nothing","t":"Did what, love? No, go back, start again. What's been done?","r":1},
-  {"id":"brenda.idle.open.6","b":"idle.open","t":"You again! I'll have to start charging.","r":1,"p":-2},
+  {"id":"brenda.idle.open.6","b":"idle.open","t":"You again! I'll have to start charging.","r":1,"if":"i:met"},
   {"id":"brenda.idle.open.7","b":"idle.open","t":"What have you heard?","d":"wipes her hands down her apron","r":1},
   {"id":"brenda.idle.bye.2","b":"idle.bye","t":"Mind that step, it's wet.","r":1},
   {"id":"brenda.idle.bye.3","b":"idle.bye","t":"Ta-ra. Eat something.","r":1},
@@ -158,6 +158,7 @@
   {"id":"brenda.ride.deny.6","b":"ride.deny","if":"onfoot tells:crash carcrash|carbad","t":"I can see it from here, love. It's grinning."},
   {"id":"brenda.ride.putright.1","b":"ride.putright","d":"takes it in with her mouth open, and shuts it","t":"One pane, and one watch. ... Is that all it was? I'll have to go round everybody now and take bits off.","c":"k:owned"},
   {"id":"brenda.ride.putright.2","b":"ride.putright","if":"wronghow","t":"What, no brick? ... I've done it with a brick in front of the whole queue, love. I held a haddock up.","c":"k:owned"},
-  {"id":"brenda.ride.putright.3","b":"ride.putright","t":"So it was you, then. I'd got a face all ready for you saying it wasn't, and now I don't know what to do with it.","c":"k:owned"}
+  {"id":"brenda.ride.putright.3","b":"ride.putright","t":"So it was you, then. I'd got a face all ready for you saying it wasn't, and now I don't know what to do with it.","c":"k:owned"},
+  {"id":"brenda.ask.cold.1","b":"ask.cold","r":1,"t":"I work with ice, love. I've not felt my hands since 1970."}
  ]
 }

@@ -1,5 +1,5 @@
 // What Frank does, with hands or words, and who holds it afterwards.
-import { happened, hold, best } from './minds.js';
+import { happened, hold, best, heldBy } from './minds.js';
 import { put, later, witnessed, nearby, whereIs, awake, atWindow, metres, canSee, warm, indoorsOf, moment, person, wed } from './stage.js';
 import { caught, hears, lightAt, RUNGS } from './senses.js';
 import { minutesIn } from './clock.js';
@@ -55,7 +55,8 @@ export function watched(X, step) {
   const seen = look(X, 'ritas');
   for (const w of seen) {
     const known = w.rung === RUNGS.indexOf('known');
-    const slots = { when: S.min };
+    // the hour she gives is the hour she saw it first
+    const had = heldBy(S, w.who).find((h) => h.ev === ev.id && h.how === 'saw'), slots = had && had.slots.when ? {} : { when: S.min };
     if (step === 'broke') slots.how = ev.how;
     if (step === 'reached' || (step === 'left' && ev.took)) slots.took = ev.took || 'nothing';
     const h = hold(S, w.who, ev, { how: 'saw', by: known ? 'frank' : null, rung: w.rung, slots }, N);

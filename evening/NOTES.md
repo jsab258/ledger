@@ -40,6 +40,10 @@ Added: Ron's two pounds and the suit at Rita's (players looked for money and the
 - 12:15: no line without its source; words said go round in the third person; two evenings of one kind less than half alike, except doing nothing.
 - 12:40: typed words are weighed; what each answer to a witness changes, counted.
 - 13:20: the gate knows hours, sums and doings; people who have been hit behave so; what is said on a doorstep reaches the constable; short typed words; every line has an evening; 20 whole evenings as cases.
+- 14:00: a light for the lad and a flask for the constable, each remembered later; the small rules written again in Python from the cases; Peart can be the only witness (Ada's third absence, 22.34).
+- 14:20: a typed line could close Sheila's count without ending the evening: mended. If Sheila has gone home nobody speaks for her, and Danny asks where she is. Brenda tells his crime before anything smaller.
+- 14:45: 1,600 more typed lines known. What a witness saw counts: the glass going, an arm through it, or only a man walking away; for the last a denial works, and the Ledger says so.
+- 15:00: the threat to Ada was not on the list while he still had the watch (a list of seven, and it was the eighth): the list holds eight. `node check/changes.mjs` now fails if any answer but three changes nothing.
 - No helper could be started from this session. `FOR-A-FRESH-READER.md` holds both tasks.
 
 ## Next, if this is picked up again

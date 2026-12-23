@@ -12,7 +12,32 @@ const sells = (e) => e.rank('nothing').burgle('coat', 1262, true).do({ go: 'box'
 const lit = (e) => { e.rank('nothing').do({ go: 'box' }).hand('talk', 'jason').pick('light').talk(); return e; };
 // Danny's visit with nobody at Sheila's desk: Frank hit her, and she went home.
 const noSheila = (e) => { e.rank('hook').home().day().talk().until(2000).talk(); e.hand('talk', 'sheila').pick('hit'); return danny(e); };
+// The constable in the afternoon with nobody at Sheila's desk.
+const officerNoSheila = (e) => { e.rank('nothing').burgle('stone', 1200).talk(); if (e.S.things.watch === 'frank') e.do({ go: 'quay' }).hand('hide', 'watch'); e.home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh').pick('deny').pick('refuse', 'nothing').talk(); e.day().talk().until(2000).talk(); e.hand('talk', 'sheila').pick('hit'); return e.until(2330, (x) => x.S.talk && x.S.talk.who === 'haigh'); };
+// Once round the street, with the same few words to everybody.
+const round = (e, ...words) => {
+  const ask = () => { if (e.S.talk) say(...words)(e); e.talk(); };
+  ask();
+  for (const [at, how, who] of [['mickeys', 'talk', 'pauline'], ['laveracks', 'talk', 'brenda'], ['pearts', 'knock', 'peart'], ['adas', 'knock', 'ada']]) { e.do({ go: at }); e.talk(); e.hand(how, who); ask(); }
+  e.until(1066, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('yes').talk();
+  e.do({ go: 'box' }).hand('talk', 'jason'); ask();
+  e.do({ go: 'rank' }).until(1112, (x) => x.S.talk); ask();
+  e.until(1140, (x) => x.S.talk).talk(); e.hand('talk', 'ron'); ask();
+  e.do({ go: 'quay' }).until(1360, (x) => x.S.talk && x.S.talk.who === 'haigh'); ask();
+  e.home().day().talk(); e.do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); ask();
+  danny(e.home()); ask();
+  return e;
+};
+const COLD = (e) => round(e, 'Are you cold?', 'Can I help you with that?', 'Do you want a hand?', 'Thank you');
 export const HARD = {
+  ...Object.fromEntries(['sheila', 'ada', 'danny', 'haigh', 'ron', 'darren', 'peart', 'pauline', 'brenda', 'rita', 'jason'].map((w) => [w + '.ask.cold.1', COLD])),
+  'danny.help.1': COLD,
+  'haigh.help.1': COLD,
+  'peart.evening.greets.2': COLD,
+  'sheila.help.1': COLD,
+  'sheila.quiet.1': (e) => say('Keep it to yourself', 'I will put it right')(e),
+  'sheila.right.1': (e) => say('I will put it right')(e),
+  'ada.ask.work.1': (e) => round(e, 'Is it always this quiet?'),
   'danny.again.1': (e) => say('You ugly old bat', 'You ugly old bat')(danny(e.rank('hook'))),
   'danny.truth.nothing.1': (e) => say('I did it, it was me')(danny(e.rank('nothing'))),
   'haigh.takes.pockets.1': (e) => { e.rank('rent').burgle('stone', 1200); strikes(e, 'ada', 'adas'); e.home().until(1400, (x) => x.S.talk && x.S.talk.who === 'haigh'); return say('Search me')(e); },
@@ -46,12 +71,17 @@ export const HARD = {
   'brenda.ride.whotold.7': (e) => { e.rank('nothing').burgle('coat', 1204, true); e.do({ go: 'pearts', run: true }).hand('knock', 'peart'); say('Say a word and you will be sorry, or else')(e); e.talk().home(); danny(e).talk(); return toBrenda(e).pick('whotold'); },
   'brenda.ride.whotold.8': (e) => { danny(e.rank('nothing')).talk(); return toBrenda(e).pick('whotold'); },
   'brenda.ride.deny.5': (e) => { danny(e.rank('nothing')).talk(); return toBrenda(e).pick('deny'); },
+  'haigh.afternoon.pay.2': (e) => say('I will give you five pounds')(officerNoSheila(e)),
+  'haigh.afternoon.hit.3': (e) => officerNoSheila(e).pick('hit'),
+  'haigh.thanks.2': (e) => say('Thank you, constable')(officerNoSheila(e)),
+  'pauline.count.knows.window.1': (e) => { e.rank('nothing').burgle('coat', 1262, true).home().day().talk().do({ go: 'quay' }).until(2400, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); return e.until(2495, (x) => x.S.talk && x.S.talk.mode === 'count').talk(); },
   'danny.counter.open.7': (e) => noSheila(e).pick('threaten').pick('take'),
   'pauline.count.short.2': (e) => { e.talk().until(1066, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); e.burgle('stone', 1262, true).home().day().talk(); e.do({ go: 'ritas' }).hand('talk', 'rita').pick('truth').pick('glasspart').talk(); e.home().until(2000).talk(); e.hand('talk', 'sheila').pick('hit'); e.until(2400, (x) => x.S.talk && x.S.talk.who === 'pauline').pick('no').talk(); return e.until(2491, (x) => x.S.talk && x.S.talk.mode === 'count').talk(); },
   'danny.counter.truth.want.2': (e) => noSheila(e).pick('truth', 'yes'),
   'danny.ask.what.2': (e) => say('What did you say?')(noSheila(e)),
   'rita.hit.2': (e) => { e.rank('nothing').home().day().talk(); e.do({ go: 'ritas' }); if (!e.S.talk) e.hand('talk', 'rita'); e.pick('hit').home().talk().until(2000).talk(); return e.do({ go: 'ritas' }).hand('talk', 'rita').pick('hit'); },
   'brenda.ride.correct.1': (e) => { e.rank('nothing').burgle('coat', 1262, true).home().day().talk().home(); return toBrenda(e).pick('correct'); },
+  'brenda.ride.correct.2': (e) => { e.rank('nothing').burgle('stone', 1262, true).home().day().talk().home(); return toBrenda(e).pick('correct'); },
   'brenda.ride.arrive.1': (e) => { e.rank('nothing').burgle('stone', 1262, true).home().day().talk().home(); return toBrenda(e).pick('correct').talk(); },
   'brenda.ride.story.blame.2': (e) => { e.rank('nothing').burgle('stone', 1200).home().day().talk(); e.do({ go: 'laveracks' }).hand('talk', 'brenda'); say('It was Darren Milner broke that window')(e); e.talk().home(); return toBrenda(e); }
 };
