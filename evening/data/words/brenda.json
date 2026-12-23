@@ -137,6 +137,9 @@
   {"id":"brenda.ask.other.3","b":"ask.other","t":"I don't know, and it's killing me.","r":1},
   {"id":"brenda.ask.other.4","b":"ask.other","t":"Nobody's told me, and they tell me everything.","r":1},
   {"id":"brenda.small.3","b":"small","t":"You never.","r":1},
-  {"id":"brenda.small.4","b":"small","t":"Well, there you are, then.","r":1}
+  {"id":"brenda.small.4","b":"small","t":"Well, there you are, then.","r":1},
+  {"id":"brenda.idle.open.8","b":"idle.open","t":"You can stand on that side of the step.","if":"i:struck !i:madeup","d":"a gutting knife held down against her apron","r":1,"p":4},
+  {"id":"brenda.idle.open.9","b":"idle.open","t":"What? I can hear you from in here.","if":"i:struck !i:madeup","d":"behind her counter, with the flap down","r":1,"p":4},
+  {"id":"brenda.hit.2","b":"hit","t":"PAULINE! Somebody! He's at it again!","if":"i:struck","r":1,"c":"k:blow","p":1}
  ]
 }

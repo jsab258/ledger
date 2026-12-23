@@ -28,7 +28,7 @@
   {"id":"ada.door.open.5","b":"door.open","if":"k:blow>ada","d":"speaks through the letterbox","t":"I know who it is. I'll not open it.","c":"k:blow","x":1},
   {"id":"ada.door.open.6","b":"door.open","if":"k:blow>peart k:hisblow deed:blow","t":"That's Mr Peart on the ground out there. I saw you do it. I'm ringing for him, not for you.","c":"k:blow"},
   {"id":"ada.door.open.7","b":"door.open","if":"k:window k:man deed:window","d":"looks at him from his collar to his shoes and up again","t":"Somebody has put Rita Welburn's window in. I saw a man and I saw a dark jacket. I'm ringing now. What is it you want?","c":"k:window"},
-  {"id":"ada.door.open.8","b":"door.open","t":"It's late to be knocking, Mr Nowak. I'm on my way to the telephone.","c":"stage:means|stage:waits|stage:going|stage:calling|stage:home"},
+  {"id":"ada.door.open.8","b":"door.open","t":"It's late to be knocking, Mr Nowak. I'm on my way to the telephone.","c":"stage:means|stage:waits|stage:going|stage:calling|stage:home","if":"dark"},
   {"id":"ada.door.quiet.goes.1","b":"door.quiet.goes","t":"No. I shan't be asked not to have seen it."},
   {"id":"ada.door.quiet.waits.1","b":"door.quiet.waits","if":"tea","t":"I'll sleep on it, then. I'm up at six. If I haven't heard something better than that by a quarter to nine, I shall put my hat on and walk up there."},
   {"id":"ada.door.truth.goes.1","b":"door.truth.goes","if":"teaforgotten !deed:blow","t":"You can tell me that, and you couldn't walk over for a cup of tea when you said you would. I had it on till half past eight. No.","c":"k:owned"},
@@ -184,6 +184,8 @@
   {"id":"ada.small.3","b":"small","t":"So you say, Mr Nowak.","r":1},
   {"id":"ada.ask.other.3","b":"ask.other","t":"I've never had cause to find out.","r":1},
   {"id":"ada.ask.other.4","b":"ask.other","t":"You'd want the library for that, and it's shut Wednesdays.","r":1},
-  {"id":"ada.small.4","b":"small","t":"If you like, Mr Nowak.","r":1}
+  {"id":"ada.small.4","b":"small","t":"If you like, Mr Nowak.","r":1},
+  {"id":"ada.ask.see.2","b":"ask.see","t":"The milk, and the post, and then you.","if":"thu !boards","r":1},
+  {"id":"ada.hit.2","b":"hit","t":"You've done that once.","if":"i:struck","d":"sat on the stairs, holding the rail with both hands","r":1,"c":"k:blow","p":1}
  ]
 }

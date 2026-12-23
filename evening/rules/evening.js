@@ -436,10 +436,12 @@ const WHAT = {
     const S = X.S, O = S.officer;
     if (O.done) return;
     if (why === 'again') return WHAT.knocks(X); // he has seen the glass; it is the door he wants
-    O.at = 'ritas';
-    S.did.torch = true;
-    put(X, { do: 'person', who: 'haigh', what: 'shines his torch on the glass', at: 'ritas' });
-    const near = S.frank.at === 'ritas' || S.frank.at === 'box';
+    // to the hole if there is one; else to whoever rang
+    const rang = O.calls.length ? O.calls[0].by : 'ada';
+    O.at = S.did.broke ? 'ritas' : rang === 'peart' ? 'pearts' : 'adas';
+    if (S.did.broke) S.did.torch = true;
+    put(X, { do: 'person', who: 'haigh', what: S.did.broke ? 'shines his torch on the glass' : rang === 'peart' ? 'goes in at Mr Peart\'s' : 'goes in at Ada Vane\'s', at: O.at });
+    const near = S.frank.at === O.at || S.frank.at === 'box';
     if (near && !S.frank.asleep) X.meets = { who: 'haigh', mode: 'glass' };
     else {
       later(X, X.N.constable.torchMinutes, 'knocks', null);

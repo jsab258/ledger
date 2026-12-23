@@ -136,6 +136,11 @@
   {"id":"rita.ask.other.3","b":"ask.other","t":"That's information. I'd have to charge.","r":1},
   {"id":"rita.ask.other.4","b":"ask.other","t":"I don't deal in that.","r":1},
   {"id":"rita.small.2","b":"small","t":"If you say so, Mr Nowak.","r":1},
-  {"id":"rita.small.3","b":"small","t":"Talk's the one thing I can't give you anything on.","r":1}
+  {"id":"rita.small.3","b":"small","t":"Talk's the one thing I can't give you anything on.","r":1},
+  {"id":"rita.idle.open.3","b":"idle.open","t":"We can do it through this. I've done it through this with worse.","if":"i:struck !i:madeup","d":"behind her grille, with the bolt across","r":1,"p":4},
+  {"id":"rita.boards.again.9","b":"boards.again","t":"Stand where you are. I can hear you from there.","if":"i:struck !i:madeup","d":"a hammer in her hand, and she keeps it there","r":1,"p":4},
+  {"id":"rita.boards.open.1","b":"boards.open","t":"Twelve pounds for the pane. The other I've not priced yet. Stand off that step.","if":"i:struck !i:madeup broken","d":"a hammer in her hand, and she keeps it there","p":2,"c":"k:window"},
+  {"id":"rita.boards.open.14","b":"boards.open","t":"I'm not open to you. You can say it to the glass.","if":"i:struck !i:madeup !broken","d":"winding the watches in her window, and she does not stop","p":4},
+  {"id":"rita.hit.2","b":"hit","t":"That's twice. I'm keeping count, Mr Nowak, I keep count of everything.","if":"i:struck","r":1,"c":"k:blow","p":1}
  ]
 }

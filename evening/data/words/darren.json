@@ -105,6 +105,8 @@
   {"id":"darren.ask.other.3","b":"ask.other","t":"No idea. I'll ask. I'll say it's for me.","r":1},
   {"id":"darren.ask.other.4","b":"ask.other","t":"I know a bloke who'd know.","r":1},
   {"id":"darren.small.3","b":"small","t":"That's what I say.","r":1},
-  {"id":"darren.small.4","b":"small","t":"Go on, I'm listening, I'm always listening.","r":1}
+  {"id":"darren.small.4","b":"small","t":"Go on, I'm listening, I'm always listening.","r":1},
+  {"id":"darren.idle.open.5","b":"idle.open","t":"I can hear you from here. Go on.","if":"i:struck !i:madeup","d":"keeps the width of a car between them","r":1,"p":4},
+  {"id":"darren.hit.2","b":"hit","t":"All right! All right. I've not said anything. I've not said anything yet.","if":"i:struck","r":1,"c":"k:blow","p":1}
  ]
 }

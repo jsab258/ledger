@@ -116,6 +116,11 @@
   {"id":"pauline.ask.other.3","b":"ask.other","t":"Ask Kevin, he's an opinion on everything. ... Yes, you have.","r":1},
   {"id":"pauline.ask.other.4","b":"ask.other","t":"I only know what comes through this.","r":1},
   {"id":"pauline.small.3","b":"small","t":"Go on, I'm listening, I'm just not looking.","r":1},
-  {"id":"pauline.small.4","b":"small","t":"You don't say. ... Mickey's, hello?","r":1}
+  {"id":"pauline.small.4","b":"small","t":"You don't say. ... Mickey's, hello?","r":1},
+  {"id":"pauline.idle.open.6","b":"idle.open","t":"Say it from there, car two.","if":"i:struck !i:madeup","d":"does not turn round","r":1,"p":4},
+  {"id":"pauline.idle.open.7","b":"idle.open","t":"I'm working. You can see I'm working.","if":"i:struck !i:madeup","d":"moves the scissors from the desk to her lap","r":1,"p":4},
+  {"id":"pauline.fare.open.3","b":"fare.open","t":"Car two. Rita Welburn, the pawnshop, for her sister's on Fairview. Past the chapel, second left. Three pounds. I'm saying it from over here.","if":"i:struck !i:madeup","d":"on the far side of the filing cabinet, the microphone at the full length of its wire","p":4},
+  {"id":"pauline.last.open.5","b":"last.open","t":"Car two. Brenda Laverack, for the chiropodist up Fairview. Three pounds. That's all I'm saying to you.","if":"i:struck !i:madeup","d":"on the far side of the filing cabinet, the microphone at the full length of its wire","p":4},
+  {"id":"pauline.hit.2","b":"hit","t":"Get out. Get out of this office. ... Any car. Any car, come in.","if":"i:struck","d":"behind the desk now, with the chair in front of her","r":1,"c":"k:blow","p":1}
  ]
 }
