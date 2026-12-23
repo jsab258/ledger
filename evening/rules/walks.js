@@ -1,0 +1,176 @@
+// What a witness does with what she has seen. Ada goes to the telephone in her hall. Peart stands a minute, then walks
+// to the box. Jason rides off to Danny. Rita, when it is her own glass and she is upstairs, comes down. Ron looks the
+// other way. Until a call is made or a statement signed, nothing is on paper, and Frank can still reach them.
+import { happened, hold, best } from './minds.js';
+import { put, later, whereIs, person, metres, moment, inStreet, canSee, at } from './stage.js';
+import { minutesIn } from './clock.js';
+import { RUNGS } from './senses.js';
+import { noteDown, learns, lineOf } from './ledger.js';
+import { tellsPolice } from './deeds.js';
+import { comes } from './constable.js';
+
+const known = (h) => h.rung >= RUNGS.indexOf('known') || (h.how === 'party' && h.by === 'frank');
+export const live = (r) => !!r && ['means', 'waits', 'going', 'calling'].includes(r.stage);
+// Can Frank see somebody from where he stands?
+export function inHisSight(X, who) {
+  const S = X.S;
+  if (S.frank.asleep || !(inStreet(X, S.frank.at) || S.frank.at === 'mickeys')) return false;
+  return canSee(X, who, S.frank.at) || person(X, who).put !== null;
+}
+function notices(X, who, line) {
+  if (inHisSight(X, who)) learns(X.S, who, 'looks', line, {});
+}
+export function meansTo(X, who, h) {
+  const S = X.S, N = X.N, old = S.resolve[who];
+  if (h.rung && h.rung < RUNGS.indexOf('a shape')) return null;
+  if (old && old.ev === h.ev) {
+    old.rung = Math.max(old.rung, h.rung);
+    if (known(h) && old.name !== 'lied') old.name = 'keeps';
+    return old;
+  }
+  if (old && live(old)) return old;
+  const start = (stage) => {
+    S.resolve[who] = { who, ev: h.ev, rung: h.rung || RUNGS.indexOf('known'), name: known(h) ? 'keeps' : 'loses', stage, signs: 'yes', since: S.min, tries: 0, asked: 0, blocks: 0, kept: false, called: false };
+    return S.resolve[who];
+  };
+  if (who === 'ron') {
+    put(X, { do: 'person', who, what: 'looks away' });
+    notices(X, who, 'saw.ron');
+    return null;
+  }
+  if (who === 'ada' || who === 'peart') {
+    if (!tellsPolice(X, who, h.how === 'party')) return null;
+    const r = start('means');
+    put(X, { do: 'person', who, what: 'stands quite still and looks', at: whereIs(X, who) });
+    notices(X, who, 'saw.' + who);
+    person(X, who).window = S.min + minutesIn(N.witness.adaWaitsForHimSeconds, N);
+    later(X, minutesIn(who === 'ada' ? N.walk.standsFirstSeconds : N.witness.peartHesitatesSeconds, N), 'setsOff', who);
+    return r;
+  }
+  if (who === 'jason') {
+    const r = start('means');
+    put(X, { do: 'person', who, what: 'stands up straight and looks' });
+    notices(X, who, 'saw.jason');
+    later(X, minutesIn(N.witness.jasonLooksSeconds, N), 'setsOff', who);
+    return r;
+  }
+  if (who === 'rita' || who === 'darren') notices(X, who, 'saw.' + who);
+  return null;
+}
+// Her mind made up, she goes.
+export function setsOff(X, who) {
+  const S = X.S, N = X.N, r = S.resolve[who];
+  if (!r || (r.stage !== 'means' && r.stage !== 'waits')) return;
+  if (who === 'ada') {
+    if (r.stage === 'means' && person(X, 'ada').regard >= N.word.waitsFrom && best(S, 'ada', 'window')) {
+      r.stage = 'waits';
+      put(X, { do: 'person', who, what: 'stays at her window, looking at him' });
+      later(X, minutesIn(N.witness.adaWaitsForHimSeconds, N), 'setsOff', who);
+      return;
+    }
+    r.stage = 'going';
+    person(X, 'ada').window = null;
+    put(X, { do: 'person', who, what: S.things.adaPhone === 'works' ? 'goes to her telephone' : 'goes next door' });
+    if (S.things.adaPhone !== 'works') return void later(X, minutesIn(N.witness.tellsNextDoorSeconds, N), 'tellsNextDoor', who);
+    later(X, minutesIn(N.witness.adaRingsAfterSeconds, N), 'rings', who);
+  } else if (who === 'peart') {
+    r.stage = 'going';
+    person(X, 'peart').window = null;
+    const walk = metres(X, 'peart', 'box') / N.walk.witnessMetresPerSecond;
+    const lasts = inHisSight(X, 'peart') ? Math.max(walk, N.walk.atLeastSecondsInHisSight) : walk;
+    r.leftAt = S.min;
+    r.dueAt = S.min + minutesIn(lasts, N);
+    person(X, 'peart').put = { at: 'pearts', until: null, walking: true };
+    put(X, { do: 'person', who, what: 'comes out and walks to the phone box', to: 'box', seconds: lasts });
+    if (inHisSight(X, 'peart')) learns(S, who, 'looks', 'saw.peart', {});
+    later(X, minutesIn(lasts, N), 'atTheBox', who);
+  } else if (who === 'jason') {
+    r.stage = 'going';
+    put(X, { do: 'person', who, what: 'gets on his bike', seconds: N.witness.jasonRidesSeconds });
+    later(X, minutesIn(N.witness.jasonRidesSeconds, N), 'rodeOff', who);
+  }
+}
+// At the box: free, he rings. Frank in it or in front of it, he waits, and goes home in the end.
+export function atTheBox(X, who) {
+  const S = X.S, r = S.resolve[who];
+  if (!r || r.stage !== 'going') return;
+  if (S.frank.at === 'box') {
+    r.blocks += 1;
+    put(X, { do: 'person', who, what: 'stops outside the box and waits' });
+    moment(X, 'stood in the phone box');
+    S.did.stoodinbox = true;
+    X.meets = { who, mode: 'street' };
+    r.stage = 'atbox';
+    return;
+  }
+  r.stage = 'calling';
+  put(X, { do: 'person', who, what: 'is in the phone box with the door pulled to' });
+  later(X, minutesIn(X.N.witness.callSeconds, X.N), 'called', who);
+}
+export function turnsHome(X, who) {
+  const S = X.S, r = S.resolve[who];
+  r.stage = 'home';
+  person(X, who).put = null;
+  put(X, { do: 'person', who, what: 'turns round and goes home' });
+  later(X, minutesIn(X.N.witness.ownShopAfterSeconds, X.N), 'ringsFromHome', who);
+}
+export function rings(X, who) {
+  const r = X.S.resolve[who];
+  if (!r || (r.stage !== 'going' && r.stage !== 'home')) return;
+  r.stage = 'calling';
+  put(X, { do: 'person', who, what: 'is on the telephone' });
+  later(X, minutesIn(X.N.witness.callSeconds, X.N), 'called', who);
+}
+// The call is made: the station has what she could say, and the constable is on his way.
+export function called(X, who) {
+  const S = X.S, N = X.N, r = S.resolve[who];
+  if (!r || r.stage !== 'calling') return;
+  r.stage = 'told';
+  r.called = true;
+  person(X, who).put = null;
+  const h = S.holds[who].find((x) => x.ev === r.ev), named = known(h) && r.name === 'keeps';
+  happened(S, 'called', { by: who, on: null, named });
+  hold(S, 'haigh', S.events.find((e) => e.id === r.ev), { how: 'told', from: who, fromHold: h.id, by: named ? 'frank' : null, rung: h.rung, sure: h.sure, hop: 1, slots: h.slots }, N);
+  const claim = best(S, who, 'blame');
+  if (claim && r.name !== 'keeps') hold(S, 'haigh', S.events.find((e) => e.id === claim.ev), { how: 'told', from: who, fromHold: claim.id, by: 'frank', sure: claim.sure, hop: 1, slots: claim.slots }, N);
+  put(X, { do: 'person', who, what: 'puts the telephone down' });
+  if (lineOf(S, 'knows:' + who)) noteDown(S, 'day', 'rang:' + who, { line: 'rang', fill: { who }, ink: false });
+  S.did['rang:' + who] = true;
+  const O = S.officer;
+  O.calls.push({ by: who, named, min: S.min });
+  if (named) O.named = true;
+  else O.described = true;
+  if (!O.done && O.comesAt === null) {
+    O.comesAt = comes({ calledMin: S.min }, N);
+    at(X, O.comesAt, 'officer', 'call');
+  }
+  moment(X, who + ' rang the police' + (named ? ' with his name' : ''));
+}
+// Jason is out of reach: Danny has it within the quarter hour.
+export function rodeOff(X) {
+  const S = X.S, r = S.resolve.jason;
+  if (!r || r.stage !== 'going') return;
+  r.stage = 'told';
+  S.did.jasonGone = true;
+  put(X, { do: 'person', who: 'jason', what: 'rides off up the lane' });
+  later(X, X.N.day.jasonTellsDannyAfter, 'jasonTellsDanny', null);
+  moment(X, 'the lad rode off to Danny');
+}
+// Somebody is stopped, or waits till morning.
+export function settles(X, who, res) {
+  const S = X.S, r = S.resolve[who];
+  if (!r) return;
+  r.signs = res.signs;
+  if (res.name === 'loses') r.name = 'lied';
+  const beforeCall = live(r) || r.stage === 'atbox' || r.stage === 'home';
+  if (res.tonight === 'stops' || res.tonight === 'waits') {
+    for (const w of ['setsOff', 'rings', 'atTheBox', 'called', 'rodeOff', 'ringsFromHome', 'tellsNextDoor']) S.due = S.due.filter((d) => !(d.what === w && d.arg === who) && !(w === 'rodeOff' && who === 'jason' && d.what === w));
+    if (beforeCall) r.stage = res.tonight === 'stops' ? 'stopped' : 'waiting';
+    if (person(X, who).put && person(X, who).put.walking) {
+      person(X, who).put = null;
+      put(X, { do: 'person', who, what: 'turns round and goes home' });
+    }
+    moment(X, who + (res.tonight === 'stops' ? ' was stopped' : ' will sleep on it'));
+  }
+}
+

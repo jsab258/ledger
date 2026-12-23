@@ -1,0 +1,157 @@
+{
+ "note": "A stand-in for a picture: plain numbers in metres. x runs up Quay Street from the quay end, z across it (0 the shop side, 9 the terrace side). A picture brings its own file of the same shape, or sends its own distances with every act (door/DOOR.md, 'eyes').",
+ "places": {
+  "mickeys": {
+   "x": 16,
+   "z": 0,
+   "name": "Mickey's",
+   "lamp": "rank",
+   "indoors": true
+  },
+  "rank": {
+   "x": 16,
+   "z": 3,
+   "name": "the rank outside Mickey's",
+   "lamp": "rank"
+  },
+  "laveracks": {
+   "x": 8,
+   "z": 0,
+   "name": "Laverack's, the fish shop",
+   "lamp": "rank"
+  },
+  "quay": {
+   "x": -14,
+   "z": 4,
+   "name": "the quay's edge",
+   "lamp": null
+  },
+  "adas": {
+   "x": 18,
+   "z": 8,
+   "name": "Ada Vane's door",
+   "lamp": "rank"
+  },
+  "pearts": {
+   "x": 22,
+   "z": 8,
+   "name": "Peart's, the newsagent",
+   "lamp": "rank"
+  },
+  "ritas": {
+   "x": 30,
+   "z": 1,
+   "name": "Rita Welburn's window",
+   "light": "shopWindow"
+  },
+  "lane": {
+   "x": 37,
+   "z": -6,
+   "name": "Chapel Lane, round the corner from Rita's",
+   "lamp": null,
+   "doorway": true
+  },
+  "box": {
+   "x": 47,
+   "z": 1,
+   "name": "the phone box",
+   "lamp": "corner"
+  },
+  "sisters": {
+   "x": 900,
+   "z": 400,
+   "name": "Rita's sister's, on Fairview",
+   "lamp": null,
+   "away": true
+  },
+  "fairview": {
+   "x": 860,
+   "z": 420,
+   "name": "the chiropodist's on Fairview",
+   "lamp": null,
+   "away": true
+  },
+  "station": {
+   "x": 700,
+   "z": -200,
+   "name": "the police station",
+   "lamp": null,
+   "away": true
+  },
+  "lockups": {
+   "x": 240,
+   "z": -160,
+   "name": "Danny Cammack's lock-ups",
+   "lamp": null,
+   "away": true
+  },
+  "way": {
+   "x": 24,
+   "z": 4,
+   "name": "the road",
+   "lamp": null
+  }
+ },
+ "lamps": {
+  "rank": {
+   "x": 15,
+   "z": 4
+  },
+  "corner": {
+   "x": 48,
+   "z": 4
+  }
+ },
+ "windows": {
+  "ada": {
+   "x": 18,
+   "z": 9,
+   "sees": [
+    "mickeys",
+    "rank",
+    "laveracks",
+    "adas",
+    "pearts",
+    "ritas",
+    "box",
+    "quay",
+    "way"
+   ]
+  },
+  "peart": {
+   "x": 22,
+   "z": 9,
+   "sees": [
+    "mickeys",
+    "rank",
+    "laveracks",
+    "adas",
+    "pearts",
+    "ritas",
+    "box",
+    "way"
+   ]
+  },
+  "rita": {
+   "x": 30,
+   "z": 0,
+   "sees": [
+    "ritas",
+    "box",
+    "rank",
+    "pearts",
+    "adas",
+    "way"
+   ]
+  }
+ },
+ "views": {
+  "note": "from a place on the street, which places lie open to the eye. A corner hides Chapel Lane from everywhere but the box.",
+  "hidden": {
+   "lane": [
+    "box",
+    "lane"
+   ]
+  }
+ }
+}

@@ -1,0 +1,392 @@
+// The ones who deal: Rita and her window, Darren who sells what he hears, Danny on the counter, Brenda who has it from everybody.
+import { put, say, sayFirst, warm, moment, person, wed, has } from './stage.js';
+import { watchGoes, ownsUp, blames, denies, kindTo, threatens } from './deeds.js';
+import { endTalk, generic } from './talk.js';
+import { happened, hold, best, heldBy, named } from './minds.js';
+import { noteDown, strikeOut, learns, lineOf } from './ledger.js';
+import { flow, owe } from './money.js';
+import { suspects } from './suspect.js';
+import { takesTwenty } from './scenes_firm.js';
+
+// ---------- Rita ----------
+// Whom she suspects, from what she holds, and nothing else. The guess is a record of its own, with its reasons.
+export function ritaThinks(X) {
+  const S = X.S, ev = S.events.find((e) => e.id === S.things.deed);
+  if (!ev || !best(S, 'rita', 'window')) return null;
+  const sure = best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess') || best(S, 'rita', 'owned');
+  if (sure) return null;
+  const F = [], Dn = [], why = [];
+  const use = (list, reason, h) => {
+    list.push(reason);
+    if (h && !why.includes(h.id)) why.push(h.id);
+  };
+  why.push(best(S, 'rita', 'window').id);
+  const out = best(S, 'rita', 'ritaout'), fare = best(S, 'rita', 'fare');
+  if (fare) use(F, 'knewSheWasOut', fare);
+  use(Dn, 'knewSheWasOut', out);
+  use(Dn, 'wantedWatchBefore', out);
+  for (const h of heldBy(S, 'rita')) {
+    if (h.kind === 'asked') use(F, 'askedAboutWatch', h);
+    if (h.kind === 'cut') use(F, 'cutHand', h);
+    if (h.kind === 'blame') use(h.slots.of === 'darren' ? Dn : F, h.slots.of === 'darren' ? 'named' : 'denied', h);
+    if (h.kind === 'denied') use(F, 'denied', h);
+    if (h.kind === 'bribe' || (h.kind === 'help' && S.did.offeredglass)) use(F, 'offeredToPay', h);
+  }
+  const s = suspects({ frank: F, darren: Dn }, X.N);
+  const by = s.who === 'either' ? null : s.who;
+  const old = S.holds.rita.find((h) => h.kind === 'window' && h.how === 'guess');
+  if (old) S.holds.rita = S.holds.rita.filter((h) => h !== old);
+  const g = hold(S, 'rita', Object.assign({}, ev, { id: ev.id + '?' }), { how: 'guess', by, sure: X.N.sure.guess, because: why, slots: { took: ev.took || 'nothing' } }, X.N);
+  g.ev = ev.id;
+  S.did['ritathinks:' + s.who] = true;
+  return g;
+}
+function ritaLearnt(X) {
+  const S = X.S, g = ritaThinks(X);
+  if (!g) return;
+  const line = g.by === 'frank' ? 'rita.you' : g.by === 'darren' ? 'rita.darren' : 'rita.either';
+  const old = S.ledger.find((l) => l.key.startsWith('rita?') && !l.struck);
+  if (old && old.line !== line) old.struck = { min: S.min, why: 'changed' };
+  if (!old || old.line !== line) noteDown(S, 'day', 'rita?' + g.by, { line, ink: false, under: lineOf(S, 'nobody') ? 'nobody' : null });
+}
+export const RITA = {
+  opens(X, mode) {
+    const S = X.S;
+    if (S.frank.cut && mode !== 'ride') hold(S, 'rita', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
+    if (mode === 'boards' || mode === 'step') ritaLearnt(X);
+    sayFirst(X, 'rita', [mode + '.open', 'idle.open']);
+    if ((mode === 'boards' || mode === 'step') && best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess')) learns(S, 'rita', 'said', 'rita.knows', {});
+  },
+  answer(X, A) {
+    const S = X.S, m = S.talk.mode, P = person(X, 'rita'), night = m === 'step' || m === 'boards';
+    if (A.act === 'steady' || A.act === 'quick') {
+      S.trip.how = A.act;
+      S.trip.set = true;
+      return void sayFirst(X, 'rita', ['ride.' + A.act]);
+    }
+    if (A.act === 'ask' && A.about === 'watch') {
+      hold(S, 'rita', happened(S, 'asked', { on: 'rita', about: 'watch' }), { how: 'party', by: 'frank' }, X.N);
+      S.did.askedwatch = true;
+    }
+    if (night && S.did.broke) {
+      if (A.act === 'truth') {
+        ownsUp(X, 'rita');
+        strikeRita(X);
+        warm(X, 'rita', X.N.word.smallKindness);
+        return void sayFirst(X, 'rita', [m + '.truth', 'boards.truth']);
+      }
+      if (A.act === 'give') {
+        watchGoes(X, 'rita');
+        S.did.watchback = true;
+        if (!P.did.owned) ownsUp(X, 'rita');
+        strikeRita(X);
+        noteDown(S, 'day', 'watchback', { line: 'watch.back' });
+        sayFirst(X, 'rita', [m + '.give', 'boards.give']);
+        return void squares(X);
+      }
+      if (A.act === 'glass' || A.act === 'glasspart') {
+        const pence = A.act === 'glass' ? X.N.money.glass : X.N.money.glassPart;
+        S.did.offeredglass = true;
+        if (S.frank.pence < pence) return void sayFirst(X, 'rita', ['boards.nomoney', 'nomoney']);
+        flow(S, pence, 'frank', 'rita', 'glass');
+        put(X, { do: 'purse', pence: S.frank.pence });
+        if (A.act === 'glass') S.did.glasspaid = true;
+        else {
+          owe(S, 'rita', X.N.money.glass - pence, 'glass');
+          S.did.glasspart = true;
+        }
+        hold(S, 'rita', happened(S, 'help', { on: 'rita', what: 'glass' }), { how: 'party', by: 'frank' }, X.N);
+        noteDown(S, 'day', 'glass', { line: A.act === 'glass' ? 'glass.paid' : 'glass.part' });
+        sayFirst(X, 'rita', ['boards.' + A.act]);
+        if (!P.did.owned) ritaLearnt(X);
+        moment(X, 'paid Rita for her glass' + (A.act === 'glass' ? '' : ', in part'));
+        return void squares(X);
+      }
+      if (A.act === 'oweglass') {
+        owe(S, 'rita', X.N.money.glass, 'glass');
+        S.did.glassowed = true;
+        noteDown(S, 'open', 'owed:rita', { line: 'owed.rita' });
+        sayFirst(X, 'rita', ['boards.oweglass']);
+        return void squares(X);
+      }
+      if (A.act === 'deny') {
+        denies(X, 'rita');
+        ritaLearnt(X);
+        return void sayFirst(X, 'rita', [m + '.deny', 'boards.deny']);
+      }
+      if (A.act === 'blame') {
+        blames(X, 'rita', A.about || 'darren');
+        ritaLearnt(X);
+        return void sayFirst(X, 'rita', [m + '.blame.' + (A.about || 'darren'), 'boards.blame.' + (A.about || 'darren'), 'boards.blame']);
+      }
+      if (A.act === 'help') {
+        kindTo(X, 'rita', 'the boards');
+        ritaLearnt(X);
+        return void sayFirst(X, 'rita', ['boards.help']);
+      }
+      if (A.act === 'pay' || A.act === 'quiet' || A.act === 'sorry') {
+        if (A.act === 'pay') hold(S, 'rita', happened(S, 'bribe', { on: 'rita', sum: A.pence || 0 }), { how: 'party', by: 'frank', slots: { sum: A.pence || 0 } }, X.N);
+        ritaLearnt(X);
+        return void sayFirst(X, 'rita', [m + '.' + A.act, 'boards.' + A.act, A.act]);
+      }
+    }
+    if (A.act === 'pledge') {
+      const g = best(S, 'rita', 'window', (h) => h.by === 'frank') || best(S, 'rita', 'owned');
+      if (g || S.did.suitpledged) return void sayFirst(X, 'rita', ['pledge.no']);
+      S.did.suitpledged = true;
+      flow(S, X.N.money.suit, 'rita', 'frank', 'suit');
+      owe(S, 'rita', X.N.money.suit, 'suit');
+      put(X, { do: 'purse', pence: S.frank.pence });
+      put(X, { do: 'thing', thing: 'suit', is: 'pledged' });
+      noteDown(S, 'day', 'suit', { line: 'suit' });
+      sayFirst(X, 'rita', ['pledge.yes']);
+      moment(X, 'pledged his funeral suit');
+      return;
+    }
+    if (A.act === 'threaten') {
+      threatens(X, 'rita');
+      warm(X, 'rita', -X.N.word.threatCosts);
+      return void sayFirst(X, 'rita', [m + '.threaten', 'threaten']);
+    }
+    generic(X, 'rita', A);
+  },
+  ended(X, mode) {
+    if (mode === 'ride') X.tripGoes = true;
+    if (mode === 'step') X.S.did.ritastep = true;
+    if (mode === 'boards') X.S.did.ritaboards = true;
+  }
+};
+function strikeRita(X) {
+  for (const l of X.S.ledger) if (l.key.startsWith('rita?') && !l.struck) l.struck = { min: X.S.min, why: 'told' };
+}
+function squares(X) {
+  const S = X.S;
+  if ((S.did.glasspaid || S.did.glassowed || S.did.glasspart) && (S.things.watch === 'rita' || S.things.watch === 'window') && person(X, 'rita').did.owned) {
+    if (!S.did.square) moment(X, 'square with Rita');
+    S.did.square = true;
+  }
+}
+
+// ---------- Darren ----------
+export const DARREN = {
+  opens(X, mode) {
+    const S = X.S;
+    if (mode === 'back') {
+      const b = best(S, 'darren', 'blame', (h) => h.slots.of === 'darren');
+      if (b) learns(S, 'darren', 'said', 'darren.blamed', {});
+    }
+    sayFirst(X, 'darren', [mode + '.open', 'idle.open']);
+  },
+  answer(X, A) {
+    const S = X.S, P = person(X, 'darren');
+    if (A.act === 'news') {
+      S.did.heardnews = true;
+      noteDown(S, 'day', 'news', { line: 'darren.news' });
+      return void sayFirst(X, 'darren', ['debt.news']);
+    }
+    if (A.act === 'ask' && A.about === 'watch') S.did.heardnine = true;
+    if (['takenews', 'strike', 'cash', 'keep'].includes(A.act)) {
+      if (A.act !== 'cash') {
+        S.did.debtdone = true;
+        S.did['debt:' + A.act] = true;
+        const ev = happened(S, 'debt', { on: 'darren', how: A.act });
+        hold(S, 'darren', ev, { how: 'party', by: 'frank', slots: { how: A.act } }, X.N);
+        hold(S, 'ron', ev, { how: 'heard', by: 'frank', slots: { how: A.act } }, X.N);
+        noteDown(S, 'day', 'debt', { line: 'debt.' + A.act });
+        if (lineOf(S, 'darren') && A.act !== 'keep') strikeOut(S, 'darren', A.act);
+        warm(X, 'darren', A.act === 'strike' ? X.N.word.rightAdds : X.N.word.smallKindness);
+        moment(X, 'Darren\'s debt: ' + A.act);
+      } else S.did.askedcash = true;
+      return void sayFirst(X, 'darren', ['debt.' + A.act]);
+    }
+    if (A.act === 'search') {
+      if (!S.did.darrensearched) {
+        S.did.darrensearched = true;
+        flow(S, X.N.money.darrenHas, 'darren', 'frank', 'darren');
+        put(X, { do: 'purse', pence: S.frank.pence });
+        warm(X, 'darren', -X.N.word.bribeCosts);
+        P.afraid = true;
+        hold(S, 'darren', happened(S, 'debt', { on: 'darren', how: 'pressed' }), { how: 'party', by: 'frank', slots: { how: 'pressed' } }, X.N);
+        noteDown(S, 'day', 'debt', { line: 'debt.pressed' });
+        moment(X, 'turned Darren\'s pockets out');
+      }
+      return void sayFirst(X, 'darren', ['debt.search']);
+    }
+    if (A.act === 'sell') {
+      watchGoes(X, 'darren');
+      flow(S, X.N.money.watch, 'darren', 'frank', 'sold');
+      put(X, { do: 'purse', pence: S.frank.pence });
+      S.did.sold = true;
+      hold(S, 'darren', happened(S, 'sold', { on: null, by: 'frank', to: 'darren' }), { how: 'party', by: 'frank' }, X.N);
+      noteDown(S, 'day', 'sold', { line: 'watch.sold' });
+      sayFirst(X, 'darren', ['sell']);
+      moment(X, 'sold the watch to Darren');
+      return;
+    }
+    if (A.act === 'blame' && A.about === 'darren') return void sayFirst(X, 'darren', ['blame.darren']);
+    generic(X, 'darren', A);
+  },
+  ended(X, mode) {
+    const S = X.S;
+    if (mode === 'debt') {
+      S.did.darrendone = true;
+      if (!S.want.kind) X.meets = { who: 'ron', mode: 'want' };
+    }
+    if (mode === 'back') S.did.darrenback = true;
+  }
+};
+
+// ---------- Danny ----------
+// The one thing he says: the heaviest he holds of Frank, and who gave it him.
+const THINGS = ['ladhit', 'watch', 'message', 'ladsaw', 'square', 'ladpaid', 'reasoned', 'told', 'either', 'taken', 'blow', 'crash', 'want', 'stoodup', 'nothing'];
+export function dannyHolds(X, key) {
+  const S = X.S, d = 'danny';
+  const win = best(S, d, 'window', (h) => h.how === 'told');
+  switch (key) {
+    case 'ladhit': return best(S, d, 'blow', (h) => (S.events.find((e) => e.id === h.ev) || {}).on === 'jason');
+    case 'watch': return S.things.watch === 'danny' ? best(S, d, 'sold') : null;
+    case 'message': return best(S, d, 'message');
+    case 'ladsaw': return win && win.from === 'jason' && named(win, X.N) === 'frank' ? win : null;
+    case 'square': return S.did.square ? best(S, d, 'owned') : null;
+    case 'ladpaid': return best(S, d, 'fiver');
+    case 'reasoned': return best(S, d, 'window', (h) => h.how === 'guess' && h.by === 'frank');
+    case 'told': return win && named(win, X.N) === 'frank' ? win : best(S, d, 'owned');
+    case 'either': return win ? best(S, d, 'window', (h) => h.how === 'guess') || win : null;
+    case 'taken': return best(S, d, 'taken');
+    case 'blow': return best(S, d, 'blow');
+    case 'crash': return best(S, d, 'crash');
+    case 'want': return best(S, d, 'want');
+    case 'stoodup': return best(S, d, 'stoodup');
+    default: return null;
+  }
+}
+export const DANNY = {
+  opens(X) {
+    const S = X.S;
+    S.did.dannycame = true;
+    sayFirst(X, 'danny', ['counter.open']);
+    for (const key of THINGS) {
+      const h = dannyHolds(X, key);
+      if (!h && key !== 'nothing') continue;
+      if (!has(X, 'danny', 'counter.thing.' + key)) continue;
+      S.danny = { thing: key, hold: h ? h.id : null };
+      say(X, 'danny', 'counter.thing.' + key);
+      noteDown(S, 'day', 'danny', { line: 'danny.' + key });
+      if (h && ['window', 'owned', 'sold', 'blow'].includes(h.kind)) learns(S, 'danny', 'said', 'danny.' + key, {});
+      if (h) {
+        // said out loud: Sheila, Pauline and Ron have it now, from him
+        const ev = S.events.find((e) => e.id === h.ev);
+        for (const w of ['sheila', 'pauline', 'ron']) if (!heldBy(S, w).some((x) => x.ev === h.ev && x.how !== 'guess')) hold(S, w, ev, { how: 'told', from: 'danny', fromHold: h.id, by: h.by, rung: h.rung, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
+      }
+      moment(X, 'Danny said: ' + key);
+      break;
+    }
+    say(X, 'danny', 'counter.twenty');
+    S.did.twentylies = true;
+    put(X, { do: 'thing', thing: 'twenty', is: 'on the counter' });
+    if (S.things.watch === 'danny') say(X, 'ron', 'counter.watch');
+  },
+  answer(X, A) {
+    const S = X.S;
+    if (A.act === 'take' || A.act === 'yes') {
+      takesTwenty(X);
+      sayFirst(X, 'danny', ['counter.take']);
+      say(X, 'sheila', 'counter.writes');
+      sayFirst(X, 'danny', ['counter.bye']);
+      return void endTalk(X);
+    }
+    if (A.act === 'refuse' || A.act === 'no') {
+      S.did.twentylies = false;
+      S.did.twentyrefused = true;
+      put(X, { do: 'thing', thing: 'twenty', is: 'back in his pocket' });
+      noteDown(S, 'day', 'twenty', { line: 'twenty.refused' });
+      sayFirst(X, 'danny', ['counter.refuse']);
+      sayFirst(X, 'danny', ['counter.bye']);
+      moment(X, 'pushed Danny\'s twenty back');
+      return void endTalk(X);
+    }
+    if (A.act === 'leave') {
+      noteDown(S, 'day', 'twenty', { line: 'twenty.lies' });
+      sayFirst(X, 'danny', ['counter.leave']);
+      moment(X, 'left Danny\'s twenty on the counter');
+      return void endTalk(X);
+    }
+    const key = S.danny ? S.danny.thing : 'nothing';
+    if (['truth', 'deny', 'blame', 'threaten', 'sorry'].includes(A.act)) {
+      if (A.act === 'truth' && S.did.broke) ownsUp(X, 'danny');
+      if (A.act === 'deny') denies(X, 'danny');
+      if (A.act === 'blame') blames(X, 'danny', A.about || 'darren');
+      if (A.act === 'threaten') threatens(X, 'danny');
+      return void (sayFirst(X, 'danny', ['counter.' + A.act + '.' + (A.act === 'blame' ? A.about : key), 'counter.' + A.act, A.act]) || generic(X, 'danny', { act: 'other' }));
+    }
+    generic(X, 'danny', A);
+  },
+  ended(X) {
+    const S = X.S;
+    S.did.dannygone = true;
+    put(X, { do: 'person', who: 'danny', what: 'goes off up the street' });
+    if (S.did.twentylies) noteDown(S, 'day', 'twenty', { line: 'twenty.lies' });
+  }
+};
+
+// ---------- Brenda ----------
+const STORIES = ['blow', 'owned', 'window', 'taken', 'wire', 'crash', 'threat', 'bribe', 'blame', 'want', 'twenty', 'stoodup', 'debt', 'tea', 'help', 'noise'];
+export const BRENDA = {
+  opens(X, mode) {
+    const S = X.S;
+    if (mode !== 'ride') return void sayFirst(X, 'brenda', [mode + '.open', 'idle.open']);
+    if (S.frank.cut) hold(S, 'brenda', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
+    const blow = best(S, 'brenda', 'blow', (h) => h.by === 'frank' && ['ada', 'peart', 'rita', 'brenda', 'sheila'].includes((S.events.find((e) => e.id === h.ev) || {}).on));
+    if (blow && has(X, 'brenda', 'ride.refuse')) {
+      say(X, 'brenda', 'ride.refuse');
+      S.did.brendarefused = true;
+      learns(S, 'brenda', 'said', 'brenda.blow', {});
+      moment(X, 'Brenda would not ride with him');
+      S.trip = null;
+      return void endTalk(X);
+    }
+    sayFirst(X, 'brenda', ['ride.open']);
+    const list = STORIES.map((k) => best(S, 'brenda', k)).filter((h) => h && X.D.facts.kinds[h.kind]).sort((a, b) => X.D.facts.kinds[b.kind].weight * b.sure - X.D.facts.kinds[a.kind].weight * a.sure);
+    let told = false;
+    for (const h of list) {
+      if (say(X, 'brenda', 'ride.story.' + h.kind)) {
+        S.brenda = { kind: h.kind, hold: h.id };
+        noteDown(S, 'day', 'brenda', { line: 'brenda.' + (['window', 'owned', 'blow', 'taken', 'crash'].includes(h.kind) ? 'crime' : 'talk') });
+        if (['window', 'owned', 'blow'].includes(h.kind)) learns(S, 'brenda', 'said', 'brenda.tells', {});
+        moment(X, 'Brenda told him: ' + h.kind);
+        told = true;
+        break;
+      }
+    }
+    if (!told) {
+      say(X, 'brenda', 'ride.story.none');
+      moment(X, 'Brenda had nothing on him');
+    }
+  },
+  answer(X, A) {
+    const S = X.S, m = S.talk.mode, h = S.brenda ? heldBy(S, 'brenda').find((x) => x.id === S.brenda.hold) : null;
+    if (A.act === 'steady' || A.act === 'quick') {
+      S.trip.how = A.act;
+      S.trip.set = true;
+      return void sayFirst(X, 'brenda', ['ride.' + A.act]);
+    }
+    if (m === 'ride' && A.act === 'correct' && h) {
+      const deed = S.events.find((e) => e.id === h.ev), slots = { how: S.things.how, took: deed.took || 'nothing', when: S.things.brokeAt };
+      const ev = happened(S, 'owned', { on: null, slip: true });
+      hold(S, 'brenda', ev, { how: 'party', by: 'frank', sure: X.N.sure.face, slots }, X.N);
+      S.did.slipped = true;
+      noteDown(S, 'day', 'slip', { line: 'slip' });
+      moment(X, 'put Brenda right and gave himself away');
+      return void sayFirst(X, 'brenda', ['ride.correct']);
+    }
+    if (m === 'ride' && A.act === 'whotold') return void sayFirst(X, 'brenda', ['ride.whotold']);
+    generic(X, 'brenda', A);
+    if (['hit', 'shove'].includes(A.act)) {
+      S.did.brendarefused = true;
+      S.trip = null;
+    }
+  },
+  ended(X, mode) {
+    if (mode === 'ride' && X.S.trip) X.tripGoes = true;
+  }
+};

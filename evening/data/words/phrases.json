@@ -1,0 +1,25 @@
+{
+ "note": "Small pieces the lines are filled with.",
+ "clock": {
+  "step": 5,
+  "toFrom": 7,
+  "hours": ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven"],
+  "parts": ["# o'clock", "five past #", "ten past #", "a quarter past #", "twenty past #", "twenty-five past #", "half past #", "twenty-five to #", "twenty to #", "a quarter to #", "ten to #", "five to #"]
+ },
+ "numbers": ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven", "twenty-eight", "twenty-nine", "thirty", "thirty-one", "thirty-two", "thirty-three", "thirty-four", "thirty-five", "thirty-six", "thirty-seven", "thirty-eight", "thirty-nine", "forty"],
+ "pound": "pound",
+ "pounds": "pounds",
+ "pence": "pence",
+ "alot": "a great deal",
+ "about": "about",
+ "smallhours": "in the small hours",
+ "how": { "stone": "with a brick", "coat": "with his elbow" },
+ "took": { "watch": "Mickey's watch", "rings": "a tray of rings", "nothing": "nothing at all" },
+ "man": { "frank": "you", "the firm": "one of yours", "a man": "a man in a dark jacket", "nobody": "nobody he could put a name to", "darren": "Darren Milner" },
+ "hit": { "lamp post": "lamp post", "bins": "row of bins", "gatepost": "gatepost", "wall": "wall", "van": "parked van" },
+ "blow": { "hit": "hit", "shove": "shoved", "car": "drove at" },
+ "want": { "hook": "Mickey's runs the Hook by Christmas", "rent": "Eighteen pounds by Friday", "alone": "He wants leaving alone", "danny": "Danny Cammack's had his last fare", "own": "He wants something", "nothing": "Nothing" },
+ "sold": "sold",
+ "turnedaside": "That's before the boat. It's not on the way to anywhere.",
+ "knows": ["signed", "blow", "peart", "danny", "brenda", "owned", "blame", "want"]
+}

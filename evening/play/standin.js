@@ -1,0 +1,49 @@
+// The stand-in for a picture: it walks him from place to place, drives the fares, and says what stands in the street,
+// all from the plain numbers in data/street.json. A real picture replaces this file and nothing else.
+import { roll } from '../rules/base.js';
+import { far } from '../rules/base.js';
+const GO = ['mickeys', 'rank', 'laveracks', 'adas', 'pearts', 'ritas', 'lane', 'box', 'quay'];
+export function placesFrom(S, D) {
+  if (S.talk || S.trip || S.over || S.frank.at === 'station') return [];
+  return GO.filter((p) => p !== S.frank.at);
+}
+// One thing the player does, as the inputs the rules take (door/DOOR.md).
+export function inputsFor(action, S, D) {
+  const N = D.numbers, St = D.street.places;
+  if (action.go) {
+    const from = St[S.frank.at] || St.way, away = from.away, secs = away ? N.drive.fareBackSeconds : far(from, St[action.go]) / (action.run ? N.walk.runMetresPerSecond : N.walk.metresPerSecond);
+    return [{ frank: { at: 'way', how: away ? 'car' : action.run ? 'run' : 'walk' } }, { time: Math.max(1, Math.round(secs)) }, { frank: { at: action.go, how: 'still' }, ifFree: true }];
+  }
+  if (action.wait) return [{ time: action.wait === true ? N.clock.realSecondsPerGameHour : action.wait }];
+  if (action.until) return [{ until: action.until }];
+  return [action];
+}
+const THINGS = ['lamp post', 'bins', 'gatepost', 'van'];
+export function drives(S, D) {
+  const t = S.trip, N = D.numbers;
+  if (!t || !t.going) return [];
+  const quick = t.how === 'quick', out = [{ time: Math.round(N.drive.fareOutSeconds * (quick ? N.drive.quickSaves : 1)) }];
+  if (quick && roll(S.seed, 'hits' + t.who, N) < N.drive.quickHitsOneIn) {
+    const m = N.drive.quickMph, mph = Math.round(m[0] + roll(S.seed, 'mph' + t.who, N) * (m[1] - m[0]));
+    out.unshift({ crash: { hit: THINGS[Math.floor(roll(S.seed, 'thing' + t.who, N) * THINGS.length)], mph, at: roll(S.seed, 'where' + t.who, N) < N.drive.nearHomeOneIn ? 'box' : 'chapel' } });
+  }
+  out.push({ arrived: t.who === 'rita' ? 'sisters' : 'fairview' });
+  return out;
+}
+// Play one action through the rules and gather all they said.
+export function play(step, S, action, D) {
+  let state = S, out = [];
+  const feed = (input) => {
+    if (input.ifFree && (state.talk || state.over || state.trip || state.frank.at === 'station' || (state.frank.at !== 'way'))) return;
+    const r = step(state, input, D);
+    state = r.state;
+    out = out.concat(r.out);
+  };
+  for (const i of inputsFor(action, state, D)) feed(i);
+  let guard = 0;
+  while (state.trip && state.trip.going && !state.talk && guard < 4) {
+    guard += 1;
+    for (const i of drives(state, D)) feed(i);
+  }
+  return { state, out };
+}

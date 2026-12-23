@@ -1,0 +1,114 @@
+// A talk, whoever it is with: what Frank may say or do next, his answer taken in, the other's line given. The clock
+// stands while it is open. Every talk can be left. What an answer does is settled in scenes*.js by the rules, never by the words.
+import { put, tokens, fits, say, sayFirst, warm, moment, person, later } from './stage.js';
+import { threatens, offers, blames, denies, ownsUp, strikes } from './deeds.js';
+import { SCENES } from './scenes.js';
+import { minutesIn } from './clock.js';
+import { happened, hold } from './minds.js';
+
+export function openTalk(X, who, mode, o) {
+  const S = X.S;
+  S.talk = { who, mode, used: {}, n: 0, idle: 0, how: (o && o.how) || 'met' };
+  S.knows[who] = true;
+  put(X, { do: 'talk', who, mode, open: true });
+  put(X, { do: 'clock', runs: false });
+  moment(X, 'talk ' + who + ' ' + mode);
+  const scene = SCENES[who];
+  if (scene.opens) scene.opens(X, mode);
+  else sayFirst(X, who, [mode + '.open', 'open']);
+}
+export function endTalk(X) {
+  const S = X.S, t = S.talk;
+  if (!t) return;
+  S.talk = null;
+  put(X, { do: 'talk', who: t.who, mode: t.mode, open: false });
+  put(X, { do: 'clock', runs: true });
+  if (SCENES[t.who].ended) SCENES[t.who].ended(X, t.mode);
+}
+// What he can say, and what he can do with his hands, in this talk now. The words are data; the picture only shows them.
+export function menu(X) {
+  const S = X.S, t = S.talk;
+  if (!t) return [];
+  const T = tokens(X, t.who);
+  const all = X.D.words.frank.filter((c) => (c.w === t.who || (c.w === '*' && !(c.not || '').split(' ').includes(t.who))) && c.m.split(' ').some((m) => m === t.mode || m === '*') && fits(c.if, T) && (!t.used[c.id] || c.r));
+  const by = (a, b) => (b.k || 0) - (a.k || 0) || (a.n < b.n ? -1 : 1);
+  const says = all.filter((c) => !c.hands && c.a !== 'leave').sort(by).slice(0, X.N.talk.choicesAtMost);
+  const does = all.filter((c) => c.hands).sort(by);
+  const leave = all.filter((c) => c.a === 'leave').sort(by).slice(0, 1);
+  return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: c.t || null, hands: !!c.hands }));
+}
+// Taking one of them, or his own words read into the same shape (hear.js).
+export function chosen(X, id) {
+  const c = X.D.words.frank.find((x) => x.id === id);
+  if (!c) return false;
+  X.S.talk.used[c.id] = true;
+  answer(X, { act: c.a, about: c.o || null, pence: c.p === 'all' ? X.S.frank.pence : c.p ? X.N.money[c.p] || X.N.witness[c.p] : null, words: c.t || null, hands: !!c.hands, id: c.id });
+  return true;
+}
+export function answer(X, A) {
+  const S = X.S, t = S.talk;
+  if (!t) return;
+  t.n += 1;
+  if (A.words) put(X, { do: 'say', who: 'frank', to: t.who, text: A.words, aloud: 'talk' });
+  if (A.past) return void generic(X, t.who, A);
+  SCENES[t.who].answer(X, A);
+  if (S.talk && S.talk === t && t.idle > X.N.talk.patience) {
+    sayFirst(X, t.who, [t.mode + '.enough', 'enough']);
+    endTalk(X);
+  }
+}
+// The answers that are the same whoever it is. Each has the person's own words for it.
+export function generic(X, who, A) {
+  const S = X.S, t = S.talk, P = person(X, who), m = t ? t.mode : 'idle';
+  const speak = (...beats) => sayFirst(X, who, beats.flatMap((b) => [m + '.' + b, b])) || sayFirst(X, who, ['again', 'enough']);
+  if (A.act === 'leave') {
+    sayFirst(X, who, [m + '.bye', 'bye']);
+    return void endTalk(X);
+  }
+  if (A.act === 'hit' || A.act === 'shove') {
+    strikes(X, who, A.act);
+    speak(A.act, 'hit');
+    P.down = true;
+    later(X, minutesIn(A.act === 'hit' ? X.N.hands.hitDownSeconds : X.N.hands.shoveDownSeconds, X.N), 'getsUp', who);
+    return void endTalk(X);
+  }
+  if (A.act === 'ask') {
+    t.idle += 1;
+    speak('ask.' + A.about, 'ask.other');
+    return;
+  }
+  if (A.act === 'threaten') {
+    threatens(X, who);
+    warm(X, who, -X.N.word.threatCosts);
+    speak('threaten');
+  } else if (A.act === 'pay') {
+    if (!A.pence || S.frank.pence < A.pence) speak('nomoney', 'pay');
+    else {
+      offers(X, who, A.pence, false);
+      speak('pay');
+    }
+  } else if (A.act === 'blame') {
+    blames(X, who, A.about || 'darren');
+    speak('blame.' + A.about, 'blame');
+  } else if (A.act === 'truth') {
+    if (S.did.broke) {
+      ownsUp(X, who);
+      speak('truth');
+    } else speak('truth.nothing', 'other');
+  } else if (A.act === 'deny') {
+    if (S.did.broke) denies(X, who);
+    speak('deny');
+  } else if (A.act === 'insult') {
+    const ev = happened(S, 'insult', { on: who, at: S.frank.at });
+    hold(S, who, ev, { how: 'party', by: 'frank' }, X.N);
+    warm(X, who, -X.N.word.insultCosts);
+    speak('insult');
+  } else if (A.act === 'thanks' || A.act === 'sorry') speak(A.act, 'small');
+  else if (A.act === 'nothing') {
+    t.idle += 1;
+    speak('nothing', 'other');
+  } else {
+    t.idle += 1;
+    speak(A.act, A.act === 'small' ? 'small' : 'other');
+  }
+}

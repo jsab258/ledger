@@ -1,0 +1,325 @@
+// Mickey's own: Sheila and the count, Ron at the door, Pauline on the radio.
+import { put, say, sayFirst, warm, moment, person, wed, whereIs, atWindow, knowsOf, has, later, cancel } from './stage.js';
+import { watchGoes, ownsUp, blames, denies, kindTo } from './deeds.js';
+import { endTalk, generic } from './talk.js';
+import { happened, hold, best } from './minds.js';
+import { noteDown, learns, lineOf } from './ledger.js';
+import { flow, owe, counted, sources } from './money.js';
+
+// ---------- Sheila ----------
+export const SHEILA = {
+  opens(X, mode) {
+    const S = X.S;
+    if (mode === 'evening') {
+      sayFirst(X, 'sheila', ['evening.open']);
+      noteDown(S, 'open', 'rent', { line: 'rent' });
+      noteDown(S, 'open', 'darren', { line: 'darren.owes' });
+      return;
+    }
+    if (mode === 'morning') {
+      if (S.frank.cut) hold(S, 'sheila', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
+      if (S.things.car) hold(S, 'sheila', S.events.find((e) => e.kind === 'crash'), { how: 'found', by: 'frank' }, X.N);
+      if (S.things.watch === 'office') {
+        hold(S, 'sheila', happened(S, 'found', { on: null, by: null, what: 'watch' }), { how: 'found', by: null }, X.N);
+        S.did.sheilafoundwatch = true;
+      }
+      sayFirst(X, 'sheila', ['morning.open']);
+      for (const h of ['window', 'owned', 'crash', 'blow', 'taken']) if (best(S, 'sheila', h) && best(S, 'sheila', h).how === 'told') learns(S, 'sheila', 'said', 'sheila.heard', {});
+      return;
+    }
+    if (mode === 'count') return void countOpens(X);
+    sayFirst(X, 'sheila', [mode + '.open', 'idle.open']);
+  },
+  answer(X, A) {
+    const S = X.S, m = S.talk.mode;
+    if (m === 'count') return void countAnswer(X, A);
+    if (A.act === 'promise') {
+      sayFirst(X, 'sheila', ['evening.promise']);
+      moment(X, 'gave Sheila his word on the eighteen');
+      return;
+    }
+    if (A.act === 'give' || A.act === 'takeback') {
+      if (A.act === 'takeback') watchGoes(X, 'frank');
+      else watchGoes(X, 'office');
+      return void sayFirst(X, 'sheila', [A.act]);
+    }
+    generic(X, 'sheila', A);
+    if (A.act === 'hit' || A.act === 'shove') {
+      S.did.sheilaleft = true;
+      person(X, 'sheila').put = { at: 'home', until: null };
+    }
+  },
+  ended(X, mode) {
+    if (mode === 'evening') leaves(X);
+  }
+};
+export function leaves(X) {
+  const S = X.S;
+  if (S.did.sheilaGone) return;
+  S.did.sheilaGone = true;
+  cancel(X, 'sheilaBus');
+  put(X, { do: 'person', who: 'sheila', what: 'goes for her bus' });
+}
+
+// ---------- the count ----------
+// The steps, each asked only when there is something to ask: the watch among his money; pounds with no line in the
+// book; Danny's twenty still lying there; then the rent, who is owed, who knows, and what the book says for Wednesday.
+function countOpens(X) {
+  const S = X.S, c = { step: 'open', teller: S.did.sheilaleft ? 'pauline' : 'sheila' };
+  S.count = c;
+  put(X, { do: 'purse', pence: S.frank.pence, on: 'counter' });
+  if (S.frank.cut) hold(S, 'sheila', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
+  sayFirst(X, c.teller, ['count.open']);
+  if (S.things.watch === 'frank' && c.teller === 'sheila') {
+    hold(S, 'sheila', happened(S, 'found', { on: null, by: null, what: 'watch' }), { how: 'saw', by: 'frank' }, X.N);
+    S.did.watchoncounter = true;
+    say(X, 'sheila', 'count.watch');
+    c.step = 'watch';
+    return;
+  }
+  nextCount(X);
+}
+const loose = (X) => sources(X.S).filter((p) => p.why === 'sold');
+function nextCount(X) {
+  const S = X.S, c = S.count, who = c.teller;
+  if (!c.nine && loose(X).length) {
+    c.nine = true;
+    c.step = 'nine';
+    return void sayFirst(X, who, ['count.nine']);
+  }
+  if (!c.twenty && S.did.twentylies && counted(S.frank.pence, X.N).short) {
+    c.twenty = true;
+    c.step = 'twenty';
+    return void sayFirst(X, who, ['count.twenty']);
+  }
+  if (!c.rent) {
+    c.rent = true;
+    const r = counted(S.frank.pence, X.N);
+    S.did[r.paid ? 'rentpaid' : 'rentshort'] = true;
+    c.short = r.short;
+    sayFirst(X, who, [r.paid ? 'count.paid' : 'count.short']);
+    if (r.paid) {
+      flow(S, X.N.money.rent, 'frank', 'the landlord', 'rent');
+      put(X, { do: 'purse', pence: S.frank.pence });
+    }
+    noteDown(S, 'day', 'rentdone', { line: r.paid ? 'rent.paid' : 'rent.short', fill: { short: r.short } });
+    for (const o of S.owed) if (!o.paid) say(X, who, 'count.owed.' + o.what);
+    if (S.did.twentylies) say(X, who, 'count.twentylies');
+    knowsAll(X, who);
+    c.step = 'line';
+    return void sayFirst(X, who, ['count.line']);
+  }
+}
+// Who knows, as far as she holds it herself: what was said at her counter, over the wall, or to her in the shop.
+function knowsAll(X, who) {
+  const S = X.S;
+  let n = 0;
+  for (const b of X.D.words.phrases.knows) {
+    if (n >= X.N.talk.knowsAtMost) break;
+    if (has(X, who, 'count.knows.' + b)) {
+      say(X, who, 'count.knows.' + b);
+      n += 1;
+    }
+  }
+  if (!n) say(X, who, 'count.knows.nobody');
+}
+function countAnswer(X, A) {
+  const S = X.S, c = S.count, who = c.teller;
+  if (A.act === 'hit' || A.act === 'shove') {
+    generic(X, who, A);
+    person(X, who).down = false;
+    S.ending = 'struck ' + who;
+    return void ends(X);
+  }
+  if (c.step === 'watch') {
+    if (A.act === 'truth') ownsUp(X, 'sheila');
+    if (A.act === 'blame') blames(X, 'sheila', A.about || 'darren');
+    if (A.act === 'deny') denies(X, 'sheila');
+    if (A.act === 'give') watchGoes(X, 'office');
+    if (A.act === 'ronshave') {
+      watchGoes(X, 'ron');
+      S.did.watchtoron = true;
+    }
+    sayFirst(X, 'sheila', ['count.watch.' + A.act, 'count.watch.nothing']);
+    moment(X, 'the watch on Sheila\'s counter: ' + A.act);
+    return void nextCount(X);
+  }
+  if (c.step === 'nine') {
+    if (A.act === 'truth' || A.act === 'sold') {
+      S.did.toldnine = true;
+      if (S.did.broke) ownsUp(X, who);
+    }
+    sayFirst(X, who, ['count.nine.' + A.act, 'count.nine.nothing']);
+    moment(X, 'nine pounds with no line: ' + A.act);
+    return void nextCount(X);
+  }
+  if (c.step === 'twenty') {
+    if (A.act === 'yes' || A.act === 'take') takesTwenty(X);
+    else if (A.act === 'no' || A.act === 'refuse') S.did.twentyrefused = true;
+    else return void generic(X, who, A);
+    sayFirst(X, who, [A.act === 'yes' || A.act === 'take' ? 'count.twenty.yes' : 'count.twenty.no']);
+    return void nextCount(X);
+  }
+  if (c.step === 'line') {
+    if (['blank', 'line', 'truth', 'other', 'small', 'nothing', 'deny', 'blame'].includes(A.act)) {
+      c.line = A.act === 'blank' || A.act === 'nothing' ? null : A.own || A.words;
+      if (A.act === 'truth' && S.did.broke) ownsUp(X, who);
+      if (A.act === 'blame') blames(X, who, A.about || 'darren');
+      noteDown(S, 'day', 'lastline', { line: c.line ? 'last.words' : 'last.blank', fill: { words: c.line } });
+      sayFirst(X, who, [c.line ? 'count.line.words' : 'count.line.blank']);
+      moment(X, 'the line for Wednesday: ' + (A.id || 'his own words'));
+      return void ends(X);
+    }
+    if (A.act === 'leave') {
+      noteDown(S, 'day', 'lastline', { line: 'last.blank' });
+      sayFirst(X, who, ['count.line.blank']);
+      return void ends(X);
+    }
+  }
+  generic(X, who, A);
+}
+export function takesTwenty(X) {
+  const S = X.S;
+  flow(S, X.N.money.twenty, 'danny', 'frank', 'twenty');
+  owe(S, 'danny', X.N.money.twenty, 'danny');
+  S.did.twentytaken = true;
+  S.did.twentylies = false;
+  put(X, { do: 'purse', pence: S.frank.pence });
+  put(X, { do: 'thing', thing: 'twenty', is: 'taken' });
+  noteDown(S, 'day', 'twentytaken', { line: 'twenty.taken' });
+  noteDown(S, 'open', 'owed:danny', { line: 'owed.danny' });
+  moment(X, 'took Danny\'s twenty');
+}
+export function ends(X) {
+  const S = X.S;
+  if (!(S.ending || '').startsWith('struck')) sayFirst(X, S.count.teller, ['count.bye']);
+  S.over = true;
+  endTalk(X);
+  put(X, { do: 'end', paid: !!S.did.rentpaid, short: S.count.short || 0, owed: S.owed.filter((o) => !o.paid) });
+}
+
+// ---------- Ron ----------
+export const RON = {
+  opens(X, mode) {
+    const S = X.S;
+    if (mode === 'ticket') {
+      sayFirst(X, 'ron', ['ticket.open']);
+      learnsTicket(X);
+      return;
+    }
+    sayFirst(X, 'ron', [mode + '.open', 'idle.open']);
+  },
+  answer(X, A) {
+    const S = X.S, m = S.talk.mode, t = S.talk;
+    if (A.act === 'want') return void wants(X, A);
+    if (A.act === 'carried') {
+      sayFirst(X, 'ron', ['want.carried']);
+      warm(X, 'ron', X.N.word.smallKindness);
+      moment(X, 'told Ron the quieter thing');
+      return;
+    }
+    if (A.act === 'give') {
+      watchGoes(X, 'ron');
+      S.did.watchtoron = true;
+      hold(S, 'ron', happened(S, 'sold', { on: null, by: 'frank', to: 'ron' }), { how: 'party', by: 'frank' }, X.N);
+      sayFirst(X, 'ron', ['give']);
+      noteDown(S, 'day', 'watchron', { line: 'watch.ron' });
+      learnsTicket(X);
+      return;
+    }
+    if (A.act === 'borrow') {
+      if (S.did.ronlent) return void sayFirst(X, 'ron', ['borrow.again']);
+      S.did.ronlent = true;
+      flow(S, X.N.money.ronHas, 'ron', 'frank', 'ron');
+      owe(S, 'ron', X.N.money.ronHas, 'ron');
+      hold(S, 'ron', happened(S, 'loan', { on: 'ron', pence: X.N.money.ronHas }), { how: 'party', by: 'frank' }, X.N);
+      put(X, { do: 'purse', pence: S.frank.pence });
+      noteDown(S, 'open', 'owed:ron', { line: 'owed.ron' });
+      sayFirst(X, 'ron', ['borrow']);
+      moment(X, 'borrowed Ron\'s dinner money');
+      return;
+    }
+    if (A.act === 'about') {
+      // who is about: only what he can see from the door this minute
+      const seen = [];
+      if (atWindow(X, 'ada')) seen.push('ada');
+      if (atWindow(X, 'peart')) seen.push('peart');
+      if (whereIs(X, 'jason') === 'box') seen.push('jason');
+      if (S.officer.at) seen.push('haigh');
+      let any = false;
+      for (const w of ['ada', 'peart', 'jason', 'haigh']) if (say(X, 'ron', seen.includes(w) ? 'about.' + w : 'about.no.' + w)) any = true;
+      if (!any) sayFirst(X, 'ron', ['about.nobody', 'again']);
+      moment(X, 'asked Ron who was about');
+      return;
+    }
+    if (A.act === 'alibi') {
+      S.did.askedalibi = true;
+      return void sayFirst(X, 'ron', ['alibi']);
+    }
+    if (A.act === 'truth' && S.did.broke) {
+      ownsUp(X, 'ron');
+      return void sayFirst(X, 'ron', [m + '.truth', 'truth']);
+    }
+    if (m === 'want' && A.act === 'leave' && !S.want.kind) return void wants(X, { act: 'want', about: 'nothing', words: null });
+    generic(X, 'ron', A);
+    if (A.act === 'hit' || A.act === 'shove') person(X, 'ron').down = false; // he does not go down
+    if (t.n > X.N.talk.patience && S.talk) endTalk(X);
+  },
+  ended(X, mode) {
+    if (mode === 'want') X.S.did.rankdone = true;
+  }
+};
+function learnsTicket(X) {
+  const S = X.S, ev = S.events.find((e) => e.kind === 'ticket');
+  S.did.ronstold = true;
+  noteDown(S, 'day', 'ticket', { line: 'ticket' });
+  learns(S, 'ron', 'said', 'ron.ticket', {});
+  return ev;
+}
+// What Frank wants, in his own words. Whoever is on the pavement has it too.
+function wants(X, A) {
+  const S = X.S;
+  S.want = Object.assign(S.want, { kind: A.about || 'own', words: A.own || A.words || null, own: !!A.own });
+  const ev = happened(S, 'want', { on: 'ron', at: S.frank.at });
+  const slots = { words: S.want.words || 'gist', kind: S.want.kind };
+  hold(S, 'ron', ev, { how: 'party', by: 'frank', slots }, X.N);
+  const here = ['darren', 'pauline'].filter((w) => ['rank', 'mickeys'].includes(whereIs(X, w)));
+  for (const w of here) hold(S, w, ev, { how: 'heard', by: 'frank', sure: X.N.sure.heardSaid, slots }, X.N);
+  noteDown(S, 'day', 'want', { line: S.want.kind === 'nothing' ? 'want.nothing' : 'want', fill: { words: S.want.words } });
+  moment(X, 'said what he wants: ' + S.want.kind);
+  if (here.includes('darren')) say(X, 'darren', 'want.jibe');
+  sayFirst(X, 'ron', ['want.' + S.want.kind, 'want.own']);
+  if (S.want.kind === 'nothing') return void endTalk(X);
+}
+
+// ---------- Pauline ----------
+export const PAULINE = {
+  opens(X, mode) {
+    sayFirst(X, 'pauline', [mode + '.open', 'idle.open']);
+  },
+  answer(X, A) {
+    const S = X.S, m = S.talk.mode;
+    if (m === 'count') return void countAnswer(X, A);
+    if (m === 'fare' || m === 'last') {
+      if (A.act === 'yes') {
+        sayFirst(X, 'pauline', [m + '.yes']);
+        S.did[m === 'fare' ? 'faretaken' : 'lasttaken'] = true;
+        endTalk(X);
+        X.drives = m === 'fare' ? 'rita' : 'brenda';
+        return;
+      }
+      if (A.act === 'no') {
+        sayFirst(X, 'pauline', [m + '.no']);
+        S.did[m === 'fare' ? 'farerefused' : 'lastrefused'] = true;
+        moment(X, 'refused the ' + (m === 'fare' ? 'first' : 'last') + ' fare');
+        return void endTalk(X);
+      }
+      if (A.act === 'wait') {
+        S.did.waited = true;
+        sayFirst(X, 'pauline', [m + '.wait']);
+        return void endTalk(X);
+      }
+    }
+    generic(X, 'pauline', A);
+  }
+};

@@ -1,0 +1,292 @@
+// What every scene uses: where people are, who can hear, which written line fits, and what is handed to the picture.
+// X is one step's working set: { S (the state), D (the data), N (its numbers), out (what the picture is told) }.
+import { far, roll, wobble } from './base.js';
+import { daylight } from './clock.js';
+import { open } from './senses.js';
+import { best, heldBy, hold, named, holdsAny } from './minds.js';
+import { feels } from './witness.js';
+
+export const put = (X, o) => {
+  X.out.push(o);
+  return o;
+};
+export const wed = (X) => X.S.min < X.N.clock.thursdayFrom;
+export const person = (X, who) => X.S.people[who];
+export const later = (X, minutes, what, arg) => {
+  X.S.due.push({ min: X.S.min + minutes, n: X.S.next, what, arg: arg === undefined ? null : arg });
+  X.S.next += 1;
+};
+export const at = (X, min, what, arg) => {
+  X.S.due.push({ min, n: X.S.next, what, arg: arg === undefined ? null : arg });
+  X.S.next += 1;
+};
+export const cancel = (X, what) => {
+  X.S.due = X.S.due.filter((d) => d.what !== what);
+};
+
+// ---------- where people are ----------
+export function whereIs(X, who) {
+  const S = X.S, C = X.N.day, m = S.min, P = S.people[who], thursday = !wed(X);
+  if (P.put && (P.put.until === null || m < P.put.until)) return P.put.at;
+  if (who === 'sheila') {
+    if (!thursday) return m < C.sheilaBus && !S.did.sheilaGone ? 'mickeys' : 'home';
+    if (m < C.sheilaPeart) return 'home';
+    if (m < C.sheilaIn) return 'pearts';
+    return m >= C.sheilaOut && m < C.sheilaBack ? 'the caff' : 'mickeys';
+  }
+  if (who === 'pauline') return m < C.paulineHome || m >= C.paulineIn ? 'mickeys' : 'home';
+  if (who === 'ron') return (m >= C.ronDoorFrom && m < C.ronHome) || m >= C.ronRank ? 'rank' : m < C.ronDoorFrom ? 'the boat queue' : 'home';
+  if (who === 'ada') return 'adas';
+  if (who === 'peart') return 'pearts';
+  if (who === 'rita') return m < C.paulineSends + 1 || (m < C.ritaWaitsUntil && !S.did.ritaGone) || m >= C.ritaBack ? 'ritas' : 'sisters';
+  if (who === 'darren') {
+    if (!thursday) return m < C.rank - C.jasonTellsDannyAfter ? 'box' : m < C.darrenAtDanny ? 'rank' : m < C.darrenLeaves ? 'lockups' : m >= C.darrenAtBox && m < C.darrenHome ? 'box' : 'home';
+    return m >= C.darrenBack && m < C.darrenGone ? 'rank' : 'about';
+  }
+  if (who === 'jason') return !thursday && m < C.jasonLeaves && !S.did.jasonGone ? 'box' : 'about';
+  if (who === 'haigh') return 'the beat';
+  if (who === 'danny') return thursday && m >= C.danny && m < C.danny + C.dannyStays ? 'mickeys' : 'lockups';
+  if (who === 'brenda') return m < C.paulineSends || m >= C.brendaIn ? 'laveracks' : 'home';
+  return 'home';
+}
+export function awake(X, who) {
+  const m = X.S.min, C = X.N.day;
+  if (who === 'ada') return m < C.adaBed || m >= C.adaUp;
+  if (who === 'peart') return m < C.peartBed || m >= C.ritaUp;
+  if (who === 'rita') return m < C.ritaBed || m >= C.ritaUp;
+  return true;
+}
+// Is somebody standing at a window with a face to the street? The gaps are fixed by the seed.
+export function atWindow(X, who) {
+  const S = X.S, m = S.min, W = X.N.windows, P = S.people[who];
+  if (P.put || P.down) return false;
+  if (P.window !== undefined && P.window !== null && m < P.window) return true;
+  if (who === 'ada') {
+    if (whereIs(X, 'ada') !== 'adas' || !awake(X, 'ada') || m < X.N.day.adaKnocks) return false;
+    return !W.adaAway.some((g, i) => {
+      const from = wobble(g[0], W.wobble, S.seed, 'adaAway' + i, X.N);
+      return m >= from && m < from + g[1];
+    });
+  }
+  if (who === 'peart') {
+    if (whereIs(X, 'peart') !== 'pearts' || !awake(X, 'peart')) return false;
+    if (m < X.N.day.peartShuts || !wed(X)) return true; // the shop's glass, by day
+    return W.peartStands.some((g, i) => {
+      const from = wobble(g[0], W.wobble, S.seed, 'peartStands' + i, X.N);
+      return m >= from && m < from + g[1];
+    });
+  }
+  return false;
+}
+export const indoorsOf = { ada: 'adas', peart: 'pearts', rita: 'ritas' };
+// Metres between a person's eyes and a place: the picture's own if it sent them, else the street file's.
+export function metres(X, who, place) {
+  const eyes = X.eyes && X.eyes.find((e) => e.who === who);
+  if (eyes && eyes.metres !== undefined) return eyes.metres;
+  const St = X.D.street, w = indoorsOf[who] === whereIs(X, who) ? St.windows[who] : null, p = w || St.places[whereIs(X, who)];
+  return p && St.places[place] ? far(p, St.places[place]) : Infinity;
+}
+export function canSee(X, who, place) {
+  const eyes = X.eyes && X.eyes.find((e) => e.who === who);
+  if (eyes && eyes.clear !== undefined) return eyes.clear;
+  const St = X.D.street, here = whereIs(X, who);
+  if (indoorsOf[who] === here && St.windows[who]) return St.windows[who].sees.includes(place) && open(here, place, St);
+  return !!St.places[here] && !St.places[here].away && open(here, place, St);
+}
+export const inStreet = (X, place) => !!X.D.street.places[place] && !X.D.street.places[place].away;
+// Who, besides the one he talks to, is near enough to hear plain talk at a place.
+export function nearby(X, place, but) {
+  const list = [];
+  for (const who in X.S.people) {
+    if (who === but || X.S.people[who].down) continue;
+    const here = whereIs(X, who);
+    if (!X.D.street.places[here] || !awake(X, who)) continue;
+    const inside = indoorsOf[who] === here && !['ritas'].includes(place);
+    const d = far(X.D.street.places[here], X.D.street.places[place]);
+    const r = X.N.sound.talk * (daylight(X.S.min, X.N) === 'dark' ? X.N.sound.nightTimes : 1) * (inside && here !== place ? X.N.sound.throughWindow : 1);
+    if (here === place || (d <= r && open(here, place, X.D.street))) list.push(who);
+  }
+  return list;
+}
+
+// ---------- what a person feels and holds ----------
+export function warm(X, who, by) {
+  X.S.people[who].regard = feels(X.S.people[who].regard, by);
+}
+// Something Frank says or does in front of people: the one it is done to, and everybody who hears or sees it, holds it.
+export function witnessed(X, ev, to, near) {
+  if (to) hold(X.S, to, ev, { how: 'party', by: ev.by, sure: X.N.sure.party }, X.N);
+  for (const w of near || []) if (w !== to) hold(X.S, w, ev, { how: 'heard', by: ev.by, sure: X.N.sure.heardSaid }, X.N);
+}
+
+// ---------- the tokens a line or a choice may ask for ----------
+export function tokens(X, who) {
+  const S = X.S, T = {}, F = S.frank, W = S.things;
+  const on = (k, v) => {
+    if (v) T[k] = true;
+  };
+  const isWed = wed(X), light = daylight(S.min, X.N);
+  on('wed', isWed);
+  on('thu', !isWed);
+  on(light, true);
+  on('late', isWed && S.min >= X.N.constable.beatFrom);
+  on('early', isWed && S.min < X.N.constable.beatFrom);
+  on('beforenine', !isWed && S.min < X.N.clock.nine);
+  on('afternine', !isWed && S.min >= X.N.clock.nine);
+  on('broken', W.window !== 'whole');
+  on('boards', W.window === 'boarded');
+  on('how:' + W.how, W.how);
+  on('gone', W.watch !== 'window');
+  on('w:' + W.watch, true);
+  on('cut', F.cut);
+  on('carcrash', W.car > 0);
+  on('carbad', W.car > 1);
+  for (const k in S.did) on(k, S.did[k]);
+  on('want:' + S.want.kind, S.want.kind);
+  on('ownwords', S.want.own);
+  on('canpay:glass', F.pence >= X.N.money.glass);
+  on('canpay:five', F.pence >= X.N.witness.jasonPrice);
+  on('haspence', F.pence > 0);
+  on('short', F.pence < X.N.money.rent);
+  on('shortbyone', F.pence < X.N.money.rent && F.pence >= X.N.money.rent - X.N.money.pound);
+  on('canpay:four', F.pence >= X.N.money.glassPart);
+  on('askedpockets', S.officer.asked);
+  on('seenbylaw', S.officer.saw);
+  on('drivingset', S.trip && S.trip.set);
+  on('waited', S.did.waited);
+  on('step:' + (S.count && S.talk && S.talk.mode === 'count' ? S.count.step : 'none'), true);
+  on('tells:' + (S.brenda ? S.brenda.kind : 'nothing'), true);
+  if (S.talk) {
+    on('talk:' + S.talk.mode, true);
+    on('with:' + S.talk.who, true);
+    on('law', S.talk.who === 'haigh' && (S.talk.mode === 'knock' || S.talk.mode === 'glass'));
+  }
+  on('at:' + F.at, true);
+  for (const id in S.people) if (whereIs(X, id) === F.at) on('here:' + id, true);
+  if (who) {
+    const P = S.people[who];
+    on('liked', P.regard >= X.N.word.waitsFrom);
+    on('sore', P.regard < 0);
+    on('afraid', P.afraid);
+    on('paid', P.paid);
+    on('known', S.knows[who]);
+    on('walking', P.put && P.put.walking);
+    on('down', P.down);
+    for (const k in P.did) on('i:' + k, P.did[k]);
+    if (S.resolve[who]) {
+      on('signs:' + S.resolve[who].signs, true);
+      on('stage:' + S.resolve[who].stage, true);
+      on('nameless', S.resolve[who].name !== 'keeps');
+      on('kept', S.resolve[who].kept);
+    }
+    for (const h of heldBy(S, who)) {
+      on('k:' + h.kind, true);
+      on('k:' + h.kind + ':' + h.how, true);
+      if (h.from) on('from:' + h.from + ':' + h.kind, true);
+      const ev = S.events.find((e) => e.id === h.ev);
+      if (ev.on) on('k:' + h.kind + '>' + ev.on, true);
+      if (h.slots.of) on('k:' + h.kind + '=' + h.slots.of, true);
+      if (h.slots.hit) on('k:crash=' + h.slots.hit, h.kind === 'crash');
+      if (h.kind === 'window' || h.kind === 'owned') {
+        const n = named(h, X.N);
+        on('k:window', true);
+        if (n === 'frank') on(h.how === 'guess' ? 'k:frank?' : 'k:frank', true);
+        if (n === 'the firm') on('k:firm', true);
+        if (n === 'a man') on('k:man', true);
+        if (h.how === 'guess' && h.by === 'darren') on('k:darren?', true);
+        if (h.how === 'guess' && h.by === null) on('k:either?', true);
+        if (h.slots.took === 'watch' || h.slots.took === 'rings') on('k:gone', true);
+        if (h.lost.length) on('k:blurred', true);
+      }
+    }
+    if (T['k:frank']) delete T['k:frank?'];
+  }
+  return T;
+}
+export function fits(cond, T) {
+  if (!cond) return true;
+  return cond.split(' ').every((c) => c.split('|').some((t) => (t[0] === '!' ? !T[t.slice(1)] : !!T[t])));
+}
+
+// ---------- the written line ----------
+export function clockWords(min, D) {
+  const P = D.words.phrases.clock, C = D.numbers.clock, five = P.step;
+  const m = Math.round((min % C.minutesPerHour) / five), h = Math.floor(min / C.minutesPerHour) + (m >= P.toFrom ? 1 : 0);
+  const hour = P.hours[h % C.twelve];
+  return P.parts[m % P.parts.length].replace('#', hour);
+}
+export function sumWords(pence, D) {
+  const P = D.words.phrases, pound = D.numbers.money.pound, l = Math.floor(pence / pound), p = pence % pound;
+  const words = (n) => (n < P.numbers.length ? P.numbers[n] : String(n));
+  if (!l) return words(p) + ' ' + P.pence;
+  return words(l) + ' ' + (l === 1 ? P.pound : P.pounds) + (p ? ' ' + words(p) : '');
+}
+// The marks in curly brackets a line may carry, filled from what the speaker holds.
+export function filled(X, who, text) {
+  if (!text.includes('{')) return text;
+  const S = X.S, D = X.D, P = D.words.phrases;
+  const win = best(S, who, 'window', (h) => h.how !== 'guess') || best(S, who, 'owned') || best(S, who, 'window');
+  const want = best(S, who, 'want'), slots = win ? win.slots : {};
+  const crash = best(S, who, 'crash'), blow = best(S, who, 'blow'), blame = best(S, who, 'blame'), bribe = best(S, who, 'bribe');
+  const src = (h) => (h && h.from ? D.people[h.from].called : '');
+  const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : P.want[(h && h.slots.kind) || S.want.kind] || '');
+  const map = {
+    how: P.how[slots.how] || P.how.stone, took: P.took[slots.took] || P.took.nothing,
+    when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
+    whenexact: slots.when && slots.when !== 'small hours' ? clockWords(slots.when, D) : P.smallhours,
+    calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
+    want: gist(want), wantsrc: src(want), winsrc: src(win), crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
+    hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
+    of: blame ? D.people[blame.slots.of].name : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
+    now: clockWords(S.min, D), purse: sumWords(S.frank.pence, D),
+    short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: sumWords(Math.max(0, S.frank.pence - X.N.money.rent), D),
+    words: S.want.words || '', message: S.want.message || '', told: S.things.toldConstable || '', broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : '',
+    darrensees: P.sold
+  };
+  return text.replace(/\{([a-z]+)\}/g, (_, k) => (map[k] === undefined ? '{' + k + '}' : map[k]));
+}
+// Choose the line that fits best: every condition true, unsaid, the most particular first; the seed settles a tie.
+export function choose(X, who, beat) {
+  const T = tokens(X, who), list = X.D.words.lines[who].filter((l) => l.b === beat && fits(l.if, T));
+  const fresh = list.filter((l) => !X.S.said[l.id] || l.r);
+  let bestLine = null, score = -1;
+  for (const l of fresh) {
+    const s = (l.if ? l.if.split(' ').length : 0) + (l.p || 0) + roll(X.S.seed, l.id, X.N) - (X.S.said[l.id] ? 1 : 0);
+    if (s > score) {
+      score = s;
+      bestLine = l;
+    }
+  }
+  return { line: bestLine, T };
+}
+export function say(X, who, beat, o) {
+  const got = choose(X, who, beat), l = got.line;
+  if (!l) return null;
+  X.S.said[l.id] = Math.round(X.S.min);
+  for (const c of (l.c || '').split(' ')) {
+    if (c && !fits(c, got.T)) {
+      X.S.faults.push({ line: l.id, claims: c, min: X.S.min });
+      put(X, { do: 'fault', line: l.id, claims: c });
+    }
+  }
+  put(X, { do: 'say', who, line: l.id, beat, text: filled(X, who, l.t), aloud: (o && o.aloud) || 'talk' });
+  moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
+  for (const n of l.n || []) {
+    const [w, b] = n.split(':');
+    say(X, w, b);
+  }
+  return l;
+}
+// One of several beats: the first that has a line to give.
+export function sayFirst(X, who, beats, o) {
+  for (const b of beats) {
+    const l = say(X, who, b, o);
+    if (l) return l;
+  }
+  return null;
+}
+export const has = (X, who, beat) => !!choose(X, who, beat).line;
+export const moment = (X, name) => {
+  if (!X.S.moments.includes(name)) X.S.moments.push(name);
+};
+export const knowsOf = (X, who, kind, test) => holdsAny(X.S, who, kind, test);
