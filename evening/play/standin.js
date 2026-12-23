@@ -6,6 +6,8 @@ export function placesFrom(S, D) {
   if (S.talk || S.trip || S.over || S.frank.at === 'station') return [];
   return GO.filter((p) => p !== S.frank.at);
 }
+// Late, and nothing keeping him: bed is one press away, wherever he stands.
+export const bedtime = (S, D) => !S.talk && !S.trip && !S.over && S.frank.at !== 'station' && S.min >= D.numbers.day.ronHome && S.min < D.numbers.clock.dayAgain;
 // One thing the player does, as the inputs the rules take (door/DOOR.md).
 export function inputsFor(action, S, D) {
   const N = D.numbers, St = D.street.places;
@@ -13,6 +15,9 @@ export function inputsFor(action, S, D) {
     const from = St[S.frank.at] || St.way, away = from.away, secs = away ? N.drive.fareBackSeconds : far(from, St[action.go]) / (action.run ? N.walk.runMetresPerSecond : N.walk.metresPerSecond);
     return [{ frank: { at: 'way', how: away ? 'car' : action.run ? 'run' : 'walk' } }, { time: Math.max(1, Math.round(secs)) }, { frank: { at: action.go, how: 'still' }, ifFree: true }];
   }
+  if (action.bed) return (S.frank.at === 'mickeys' ? [] : inputsFor({ go: 'mickeys' }, S, D)).concat({ hands: 'sleep', ifFree: true, at: 'mickeys' });
+  // by day, with nothing in the street, a wait goes on until something comes
+  if (action.wait === true && S.min >= N.clock.nine) return [{ until: S.min + 4 * N.clock.minutesPerHour }];
   if (action.wait) return [{ time: action.wait === true ? N.clock.realSecondsPerGameHour : action.wait }];
   if (action.until) return [{ until: action.until }];
   return [action];
@@ -33,7 +38,7 @@ export function drives(S, D) {
 export function play(step, S, action, D, each) {
   let state = S, out = [];
   const feed = (input) => {
-    if (input.ifFree && (state.talk || state.over || state.trip || state.frank.at === 'station' || (state.frank.at !== 'way'))) return;
+    if (input.ifFree && (state.talk || state.over || state.trip || state.frank.at === 'station' || state.frank.at !== (input.at || 'way'))) return;
     const r = step(state, input, D);
     if (each) each(state, r.state, r.out);
     state = r.state;

@@ -151,7 +151,11 @@ function advance(X, minutes, skip) {
     windows(X);
     if (X.out.length > had) X.out.splice(had, 0, clockOut(X));
     if (!S.talk && !S.over && S.frank.at !== 'station') {
-      if (opener(X)) break;
+      const told = X.out.length, hour = clockOut(X);
+      if (opener(X)) {
+        X.out.splice(told, 0, hour); // the hour first, then who speaks
+        break;
+      }
       if (X.stops && !skip) break;
       if (X.stops && S.frank.asleep === false && skip) break;
     }
@@ -331,7 +335,7 @@ const WHAT = {
   },
   meeting(X, id) {
     const S = X.S, m = X.D.people.meetings.find((x) => x.id === id);
-    if (person(X, m.a).did.hurtreport || person(X, m.b).did.hurtreport) if (['ada', 'peart'].includes(m.a) && person(X, m.a).did.hurtreport) return;
+    if (person(X, 'ada').did.hurtreport && (m.a === 'ada' || m.b === 'ada')) return; // she is not out of doors with that hip; Peart opens his shop whatever has been done to him
     if (whereIs(X, m.a) === 'road' || whereIs(X, m.b) === 'road') return;
     const told = meet(S, X.D, m);
     if (told.length) moment(X, m.a + ' and ' + m.b + ' talked: ' + told.map((t) => t.kind).join(' '));
@@ -658,7 +662,8 @@ export function handsHere(X) {
   if (a === 'ritas' && T.window === 'broken' && T.watch === 'frank') can('putback', 'watch');
   for (const who in S.people) {
     if (S.people[who].down) continue;
-    if (whereIs(X, who) === a && inStreet(X, a) && !(S.people[who].put && S.people[who].put.walking)) {
+    const again = S.people[who].spent && S.min - S.people[who].spent < X.N.talk.leaveAloneMinutes && !live(S.resolve[who]);
+    if (whereIs(X, who) === a && inStreet(X, a) && !again && !(S.people[who].put && S.people[who].put.walking)) {
       if (indoorsOf[who] === a && a !== 'ritas') can('knock', who);
       else if (a !== 'ritas' || S.min < X.N.day.ritaBed || S.min >= X.N.day.ritaUp) can('talk', who);
     }
@@ -791,8 +796,8 @@ function knocks(X, who) {
   } else if (who === 'peart') {
     if (isWed) {
       if (S.told.some((t) => t.a === 'ada' && t.b === 'peart')) return void openTalk(X, 'peart', 'door'); // she is in his back room
-      if (r && r.stage === 'means') mode = 'door';
-      else if (r && (r.stage === 'going' || r.stage === 'atbox' || r.stage === 'home')) mode = 'street';
+      if (r && (r.stage === 'means' || r.stage === 'home')) mode = 'door';
+      else if (r && (r.stage === 'going' || r.stage === 'atbox')) mode = 'street';
       else if (r && (r.stage === 'told' || r.stage === 'calling')) mode = 'toolate';
       else if (S.min < C.peartShuts) mode = 'evening';
       if (!awake(X, 'peart')) return void put(X, { do: 'nothing', act: 'knock', on: who });

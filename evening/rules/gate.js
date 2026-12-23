@@ -80,17 +80,21 @@ export function gate(S, D, who, text) {
   for (const n of figuresIn(t, D)) if (n > D.numbers.talk.smallFigures && !K.figures[n]) return no('a figure he does not have', String(n));
   return { ok: true };
 }
-// The sheet for live talk: what this person knows this minute, and how he is.
+// The sheet for live talk: what this person knows this minute, what is settled in his mind and not to be talked away,
+// what he has just said, and how he is.
 export function sheet(S, D, who) {
-  const P = D.words.sheets[who], K = D.words.claims.knows, X = { S, D, N: D.numbers, out: [] }, T = tokens(X, who), knows = [];
+  const P = D.words.sheets[who], C = D.words.claims, K = C.knows, X = { S, D, N: D.numbers, out: [] }, T = tokens(X, who), knows = [], decided = [];
+  const nm = (id) => (id === 'frank' ? 'Frank Nowak' : (D.people[id] && D.people[id].name) || D.words.phrases.names[id] || 'somebody');
   for (const h of heldBy(S, who)) {
     const ev = S.events.find((e) => e.id === h.ev), say = K[h.kind];
     if (!say) continue;
-    const nm = (id) => (id === 'frank' ? 'Frank Nowak' : (D.people[id] && D.people[id].name) || D.words.phrases.names[id] || 'somebody');
     const doer = !h.by ? (h.rung > 1 ? 'a man in a dark jacket' : 'somebody') : h.sure >= D.numbers.sure.nameHoldsFrom || h.how === 'party' ? nm(h.by) : h.by === 'frank' ? 'somebody from Mickey\'s' : 'some man';
     const how = { saw: 'saw it', heard: 'heard it', found: 'came on it afterwards', party: 'was there', told: 'had it from ' + (h.from ? nm(h.from) : 'somebody'), guess: 'only thinks so' }[h.how];
-    const fill = { doer, on: nm(ev.on), of: nm(h.slots.of), how: D.words.phrases.how[h.slots.how] || '', took: D.words.phrases.took[h.slots.took] || '', when: h.slots.when === 'small hours' ? 'in the small hours' : clockWords(typeof h.slots.when === 'number' ? h.slots.when : ev.min, D), hit: h.slots.hit || '', words: h.slots.words && h.slots.words !== 'gist' ? h.slots.words : D.words.phrases.want[h.slots.kind] || '' };
-    knows.push(say.replace(/\{([a-z]+)\}/g, (_, k) => fill[k] || '').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1') + ' (' + how + (h.sure < D.numbers.sure.nameHoldsFrom ? ', and is not sure' : '') + ')');
+    const fill = { doer, on: nm(ev.on), of: nm(h.slots.of), how: D.words.phrases.how[h.slots.how] || '', took: D.words.phrases.took[h.slots.took] || C.tookUnknown, when: h.slots.when === 'small hours' ? C.smallHours : D.words.phrases.about + ' ' + clockWords(typeof h.slots.when === 'number' ? h.slots.when : ev.min, D), hit: h.slots.hit || '', words: h.slots.words && h.slots.words !== 'gist' ? h.slots.words : D.words.phrases.want[h.slots.kind] || '' };
+    const line = say.replace(/\{([a-z]+)\}/g, (_, k) => fill[k] || '').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1') + ' (' + how + (h.sure < D.numbers.sure.nameHoldsFrom ? ', and is not sure' : '') + ')';
+    if (!knows.includes(line)) knows.push(line);
   }
-  return { who, name: D.people[who].name, callsHim: D.people[who].callsHim, now: clockWords(S.min, D), knows, wants: P.wants, hides: P.hides, speaks: P.speaks, never: P.never, mood: ['afraid', 'liked', 'sore', 'paid'].filter((k) => T[k]) };
+  for (const d of C.decided) if ((!d.who || d.who.includes(who)) && fits(d.if, T)) decided.push(d.t.replace('{short}', sumWords(Math.max(0, D.numbers.money.rent - S.frank.pence), D)));
+  const lately = Object.keys(S.said).filter((id) => id.startsWith(who + '.') && S.min - S.said[id] < 1).map((id) => D.words.lines[who].find((l) => l.id === id)).filter(Boolean).map((l) => l.t);
+  return { who, name: D.people[who].name, callsHim: D.people[who].callsHim, now: clockWords(S.min, D), knows, decided, lately, wants: P.wants, hides: P.hides, speaks: P.speaks, never: P.never, mood: ['afraid', 'liked', 'sore', 'paid'].filter((k) => T[k]) };
 }

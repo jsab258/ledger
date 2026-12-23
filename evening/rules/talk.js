@@ -26,10 +26,16 @@ export function openTalk(X, who, mode, o) {
 export function endTalk(X) {
   const S = X.S, t = S.talk;
   if (!t) return;
+  // everything he had to say to them is said: nobody goes straight back to say goodbye again
+  if (t.mode === 'idle' || t.mode === 'door' || t.mode === 'box') person(X, t.who).spent = menuEmpty(X, t) ? S.min : null;
   S.talk = null;
   put(X, { do: 'talk', who: t.who, mode: t.mode, open: false });
   put(X, { do: 'clock', runs: true });
   if (SCENES[t.who].ended) SCENES[t.who].ended(X, t.mode);
+}
+// Nothing left on the list but to go.
+function menuEmpty(X, t) {
+  return X.S.talk === t && !menu(X).some((c) => !c.hands && !c.leave);
 }
 // What he can say, and what he can do with his hands, in this talk now. The words are data; the picture only shows them.
 export function menu(X) {
@@ -41,7 +47,7 @@ export function menu(X) {
   const says = all.filter((c) => !c.hands && c.a !== 'leave').sort(by).slice(0, X.N.talk.choicesAtMost);
   const does = all.filter((c) => c.hands).sort(by);
   const leave = all.filter((c) => c.a === 'leave').sort(by).slice(0, 1);
-  return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: Array.isArray(c.t) ? c.t[0] : c.t || null, hands: !!c.hands }));
+  return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: Array.isArray(c.t) ? c.t[0] : c.t || null, hands: !!c.hands, leave: c.a === 'leave' }));
 }
 // Taking one of them, or his own words read into the same shape (hear.js).
 export function chosen(X, id) {

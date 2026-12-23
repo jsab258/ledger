@@ -16,6 +16,11 @@ function goalOf(l) {
   const MODES = new Set(D.words.frank.flatMap((f) => (f.m || '').split(' ')).concat(['afternoon', 'toolate', 'counter', 'knock', 'glass', 'step', 'boards', 'back']));
   let mode = MODES.has(parts[0]) ? parts.shift() : null;
   if (['takes', 'leaves', 'notes'].includes(parts[0]) && parts[1]) parts.shift();
+  if (mode === 'count' && ['watch', 'nine', 'twenty', 'line'].includes(parts[0]) && parts[1]) {
+    if (parts[0] === 'watch') needs['w:frank'] = true;
+    if (parts[0] === 'nine') needs.sold = true;
+    parts.shift();
+  }
   const act = parts.shift() || null, about = parts[0] || null;
   const ABOUT = D.words.frank.some((f) => f.a === act && f.o === about);
   const SAY = { blameself: 'You did it. It was you.', truth: 'I did it, it was me', deny: 'It was not me', small: 'Fine weather', insult: 'You ugly old bat', enough: 'And another thing', nomoney: 'Here is fifty quid for you', again: 'What did you see?', sorry: 'I am sorry', madeup: 'I am sorry', quiet: 'Keep it to yourself', thanks: 'Thank you', borrow: 'Can you lend me a couple of pounds?', excuse: 'I was short, I needed the money', right: 'I will put it right', threaten: 'You want to be careful, or else', pay: 'Take a fiver', help: 'Can I help you with that?', pockets: 'Search me', refuse: 'Have you a warrant?', nothing: '', other: 'Qwertz', blame: { darren: 'It was Darren Milner did it', jason: 'It was the lad did it', ron: 'It was Ron Kirby did it' }[about] || 'It was some stranger did it' };

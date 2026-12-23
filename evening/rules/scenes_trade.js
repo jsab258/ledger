@@ -116,6 +116,7 @@ export const RITA = {
         ritaLearnt(X);
         return void sayFirst(X, 'rita', [m + '.deny', 'boards.deny']);
       }
+      if (A.act === 'blame' && A.about === 'rita') return void generic(X, 'rita', A);
       if (A.act === 'blame') {
         blames(X, 'rita', A.about || 'darren');
         ritaLearnt(X);

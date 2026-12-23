@@ -155,13 +155,14 @@
   {"id":"ada.door.excuse.2","b":"door.excuse","if":"deed:blow","t":"I've not asked what it was about, Mr Nowak. I'm telling you what I saw."},
   {"id":"ada.door.excuse.3","b":"door.excuse","t":"I daresay you were short. I've been short. I've been short in this house with the bailiff sat where you're stood."},
   {"id":"ada.morning.open.6","b":"morning.open","if":"k:blow>ada","c":"k:blow","p":3,"d":"on the chain, a stick in her other hand","t":"What is it you want to do to me this morning?"},
-  {"id":"ada.idle.open.9","b":"idle.open","if":"thu k:blow>ada","c":"k:blow","p":3,"d":"on the chain","t":"I've nothing for you, Mr Nowak. Say it from there."},
   {"id":"ada.after.open.2","b":"after.open","if":"k:blow>ada","c":"k:blow","p":3,"d":"on the chain, a stick in her other hand","t":"They've written it down. They had me show them where. What is it?"},
   {"id":"ada.day.open.1","b":"day.open","x":1,"c":"k:blow|k:wire|k:window","d":"her voice, in the hall, and the telephone held away from it","t":"I'm speaking to somebody, Mr Nowak. You can stand there and hear who.","r":1},
   {"id":"ada.idle.open.10","b":"idle.open","r":1,"p":-2,"t":"I've only just shut this. What is it?"},
   {"id":"ada.idle.open.11","b":"idle.open","r":1,"p":-2,"t":"What have you forgotten, Mr Nowak?"},
   {"id":"ada.after.open.3","b":"after.open","r":1,"p":-2,"t":"It's still signed, if you've come about that."},
   {"id":"ada.morning.open.7","b":"morning.open","r":1,"p":-2,"t":"I've my hat to find. What is it now?"},
-  {"id":"ada.after.truth.2","b":"after.truth","if":"deed:blow","t":"I know. I spelt your name for them."}
+  {"id":"ada.after.truth.2","b":"after.truth","if":"deed:blow","t":"I know. I spelt your name for them."},
+  {"id":"ada.toolate.open.3","b":"toolate.open","r":1,"p":-2,"c":"stage:told|stage:calling","t":"It's still rung, Mr Nowak."},
+  {"id":"ada.door.open.12","b":"door.open","r":1,"p":-2,"t":"I've still my hand on this telephone. What is it?"}
  ]
 }
