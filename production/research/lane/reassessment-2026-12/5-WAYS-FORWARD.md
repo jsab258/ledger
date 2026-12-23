@@ -1,5 +1,7 @@
 # 5. The ways forward, measured the same way
 
+**DRAFT, made too early (his words 07:51: "you keep drifting"). Steps 3 to 5 of the driving game, the blind pictures, the field gap and Unreal today were not in. Its recommendation does not count. The ways are set out again by a fresh session that has not seen this paper, once the tests are in. That session must not read this file.**
+
 23 December 2026, 07:40. Rests on papers 0, 1, 2, T4 and T5 in this folder and on last night's three runs (C:\Users\Jafar\driving, clothes, movement). His words 07:31: "We need to do the reassessment, weigh our options and decide." His goal: "a AAA level game completely with AI ... good visuals (ps5 level at least), gameplay, UI, story, dialogue, but also AI voices/speech". The target for release stays the end of 2027.
 
 ## What five months have shown
