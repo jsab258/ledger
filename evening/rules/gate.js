@@ -88,6 +88,18 @@ function given(news, may, share, D) {
     return named.every((n) => words.includes(n)) && rest.filter((n) => words.includes(n)).length >= share * rest.length;
   });
 }
+// Is it a tale: something that was, or something about somebody else? Then most of its words must stand together in one
+// thing he may say. A key under a drawer is nothing to a list of claims, and it would still be a lie.
+function untold(s, who, may, D) {
+  const C = D.words.claims, words = plain(bareOf(s)).trim().split(' '), others = namesIn(s, D).filter((n) => !plain(D.people[who].name).includes(' ' + n + ' ') && !C.callsHim.includes(n));
+  if (!others.length && !words.some((w) => C.wasWords.includes(w) || (w.endsWith('ed') && w.length > D.numbers.talk.read.rootLongerThan && !C.plainWords.includes(w)))) return null;
+  const own = plain(D.people[who].name).trim().split(' '), meat = words.filter((w, i) => w && !C.smallWords.includes(w) && !C.callsHim.includes(w) && !own.includes(w) && words.indexOf(w) === i).map((w) => rootOf(w, D.numbers));
+  if (meat.length < 1 + 1) return null;
+  const his = may.map((t) => plain(bareOf(t)).trim().split(' ').map((w) => rootOf(w, D.numbers)));
+  if (his.some((l) => meat.filter((w) => l.includes(w)).length >= D.numbers.talk.gateSays * meat.length)) return null;
+  // or he says it in words that are every one of them in what he may say now, about nobody but the two of them
+  return !others.length && meat.every((w) => his.some((l) => l.includes(w))) ? null : meat.join(' ');
+}
 // Who does what: a name and the doing straight after it. Whoever says "Danny knows" must have been given Danny knowing.
 function doingsIn(text, D) {
   const C = D.words.claims, words = plain(bareOf(text)).trim().split(' '), out = [];
@@ -147,6 +159,8 @@ export function gate(S, D, who, text) {
       if (!may.done) { may.done = {}; for (const m of may) for (const d of doingsIn(m, D)) may.done[d] = true; }
       for (const d of doingsIn(s, D)) if (!may.done[d]) return no('a doing nobody gave him: ' + d, s.trim());
     }
+    const tale = !known && !asks ? untold(s, who, may, D) : null;
+    if (tale) return no('a tale nobody gave him: ' + tale, s.trim());
     // nothing above knows this sentence. If there is news in it, he must have been given it
     const news = newsIn(s, D);
     if (!known && news.length && !given(news, may, asks ? D.numbers.talk.gateAsks : D.numbers.talk.gateSays, D)) return no('news nobody gave him', s.trim());

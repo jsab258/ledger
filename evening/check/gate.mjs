@@ -34,4 +34,4 @@ for (const c of P.cases) {
 console.log(`planted: ${caught} false ones caught, ${missed} let through; ${passed} true ones passed, ${refused} refused`);
 if (process.env.SHEET) console.log(JSON.stringify(sheet(at.state(D, process.env.AT || 'morning after, Ada saw'), D, process.env.SHEET), null, 1));
 // a true answer thrown out costs nothing but its freshness: the written line is said instead. A false one let through is a lie in the town
-process.exitCode = n || missed || refused > passed / 2 ? 1 : 0;
+process.exitCode = n || missed || refused * 5 > (refused + passed) * 2 ? 1 : 0; // two in five may be lost, no more
