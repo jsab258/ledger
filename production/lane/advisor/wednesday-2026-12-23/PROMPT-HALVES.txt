@@ -10,7 +10,7 @@ PART 2, about three hours: DOES EVERYTHING FIT AT ONCE? In the same game: the wh
 
 JUDGE by playing. Every two hours a fresh helper, told only what the game wants to be, searches ten minutes for faults in the story: what is broken, what does not make sense, what would he not accept in the best game on the market? You may not wave away what two of them say.
 
-Other sessions share this PC. Its card holds three game windows in all: one of yours at a time. Heavy work at lowest priority on half the cores; measure speed when the others are quiet, several times, and keep the best. If memory runs short, wait.
+Other sessions share this PC. Its card holds three game windows in all: one of yours; wait while three are open. Heavy work at lowest priority on half the cores; measure speed when the others are quiet, several times, and keep the best. If memory runs short, wait.
 
 You may read the folders named here and the two branches. I allow, in your folder: npm and pip packages, ffmpeg, your own Chrome and Blender. Nothing paid, no accounts, no system installs. Never open a folder named keys. Push nothing.
 
