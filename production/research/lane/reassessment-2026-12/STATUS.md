@@ -25,3 +25,9 @@ Agreed with him on 22 December (REASSESSMENT-PREP-2026-12-22.md; his collected c
 **09:42.** HARROW's session made a dusk of the driving block on the side, no cost measured, no new bake (its NOTES, `?dusk=1`; seen: harrow\try\shots\quay_duskair.jpg): the night the evening needs is no longer an open question of cost, only of darkness and of the rules' lamps. The evening is written on one page (production/lane/advisor/evening-2026-12/EVENING-1.md) and with a fresh reviewer.
 
 **09:49.** The evening is agreed (his "A" of 09:49: EVENING-1.md without Danny's car). It is the content of the first weeks of way 2; whether way 2 is taken is still decided on the page, after the tests.
+
+## 23 December, 13:20: HARROW is answered
+- Report finished 13:09 (C:\Users\Jafar\harrow\REPORT.md, notes and patch beside it). No new renderer: HARROW costs 12.1 to 15.2 ms a picture against about 4 of ours and has no sun, sky, clear glass or faces. Three things worth taking, all in our own renderer: Frank shaken by a crash (no measurable cost), contact shade with better cloth and skin close up (0.2 ms in the street, 0.5 to 0.6 when he fills the picture), the picture built up over several frames (saves 0.3 to 0.6 ms). All three on: street 2.53 ms instead of 2.95; pictures too late for 60 a second 2 to 4 % instead of 7 to 14 %. Leave: lamps lighting the air (only for a night mission), light thrown back off walls.
+- Meaning for the choice: the driving game's renderer has room left; looks are no reason to change it.
+- Tests, question 3 (first times, the report comes tonight): a room he walks into from the street about an hour of work, one more street of our own map about an hour of work, both finished; the new person (Ken) not finished, longer than either so far.
+- Movement: round 14, three fresh judges, the new man ahead in 16 of 18 votes.
