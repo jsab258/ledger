@@ -5,6 +5,7 @@ import { endTalk, generic } from './talk.js';
 import { happened, hold, best } from './minds.js';
 import { noteDown, learns, lineOf } from './ledger.js';
 import { flow, owe, counted, sources } from './money.js';
+import { saysWhere } from './hear.js';
 
 // ---------- Sheila ----------
 export const SHEILA = {
@@ -281,6 +282,7 @@ export const RON = {
       return void sayFirst(X, 'ron', ['alibi']);
     }
     if (A.act === 'truth' && S.did.broke) {
+      S.did.saidwhere = saysWhere(X, A);
       ownsUp(X, 'ron');
       return void sayFirst(X, 'ron', [m + '.truth', 'truth']);
     }

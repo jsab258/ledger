@@ -43,7 +43,7 @@ function row(who, label, act, o) {
     const S = e.S, r = S.resolve[who], held = (w) => (S.holds[w] || []).some((h) => ['window', 'owned'].includes(h.kind) && h.how !== 'guess' && named(h, N) === 'frank');
     c.n += 1;
     add('rang', S.did['rang:' + who]); add('with his name', S.events.some((x) => x.kind === 'called' && x.by === who && x.named));
-    add('signed', S.did['signed:' + who]); add('night in a cell', S.did.arrested); add('Friday at ten', S.did.friday);
+    add('signed', S.did['signed:' + who]); add('night in a cell', S.did.arrested); add('Friday at ten', S.did.friday); add('fetched by day', S.did.fetched);
     add('Rita knows', held('rita')); add('Rita guesses', !held('rita') && S.did.ritaboards && (S.holds.rita || []).some((h) => h.how === 'guess'));
     add('Danny knows', held('danny')); add('Brenda tells it to him', S.brenda && ['window', 'owned', 'blow', 'taken'].includes(S.brenda.kind)); add('Brenda walks', S.did.brendarefused); add('Danny: the lad', S.danny && ['ladhit', 'ladpaid', 'ladsaw'].includes(S.danny.thing) ? S.danny.thing !== 'ladsaw' : false);
     add('Sheila names it', S.ledger.some((l) => l.key.startsWith('knows:sheila')));

@@ -8,7 +8,7 @@ import { flow, owe } from './money.js';
 import { suspects } from './suspect.js';
 import { takesTwenty } from './scenes_firm.js';
 import { roll } from './base.js';
-import { plain } from './hear.js';
+import { plain, saysWhere } from './hear.js';
 
 // ---------- Rita ----------
 // Whom she suspects, from what she holds, and nothing else. The guess is a record of its own, with its reasons.
@@ -75,6 +75,7 @@ export const RITA = {
     }
     if (night && S.did.broke) {
       if (A.act === 'truth') {
+        S.did.saidwhere = saysWhere(X, A);
         ownsUp(X, 'rita');
         strikeRita(X);
         warm(X, 'rita', X.N.word.smallKindness);

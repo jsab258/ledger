@@ -934,6 +934,7 @@
  "stands": ["i said it", "said it", "meant it", "i said that", "say it again", "stand by it", "i did say it"],
  "howMuch": { "any": ["how much", "how much is it", "how much do you want", "how much is that", "how much do i owe", "how much do i need"], "of": { "sheila": "rent", "rita": "watch", "darren": "watch", "danny": "twenty" } },
  "onlyPlain": ["truth", "threaten", "hit", "shove", "blame", "strike", "take"],
+ "where": ["sold", "the dock", "the water", "the sea", "threw it", "gave it to", "given it to", "ron has it", "rons got it", "back to ron"],
  "sums": { "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "hundred": 100, "pound": 1, "quid": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "fiver": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "tenner": 10, "twelve": 12, "fifteen": 15, "eighteen": 18, "twenty": 20 },
  "wants": [
   { "kind": "danny", "any": ["danny", "cammack", "cammacks"] },

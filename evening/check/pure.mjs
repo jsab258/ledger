@@ -46,6 +46,11 @@ for (const f of ruleFiles()) {
     names[m[1]] = f;
   }
 }
+// what a file uses of another it must also ask for: in one bundle a missing import would go unseen
+for (const f of ruleFiles()) {
+  const src = readFileSync(join(HOME, 'rules', f), 'utf8'), code = bare(src), asked = new Set([...src.matchAll(/^import \{([^}]*)\}/gm)].flatMap((m) => m[1].split(',').map((x) => x.trim().split(' as ').pop())));
+  for (const m of code.replace(/^\s*[\w$]+\([^()]*\) \{$/gm, '').matchAll(/(?<![\w$.])([\w$]+)\(/g)) if (names[m[1]] && names[m[1]] !== f && !asked.has(m[1]) && !new RegExp('(const|let|function|\\(|,|=>) *' + m[1].replace('$', '\\$') + ' *(=|\\)|,)').test(code)) bad.push(`${f}: uses ${m[1]} of ${names[m[1]]} without asking for it`);
+}
 // run with nothing there but the language itself
 const code = bundle(ruleFiles().map((f) => 'rules/' + f)) + '\nresult = { begin, step, save, load };';
 const run = () => {

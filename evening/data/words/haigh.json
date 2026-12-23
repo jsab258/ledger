@@ -58,7 +58,7 @@
   {"id":"haigh.afternoon.blame.1","b":"afternoon.blame","t":"'Says... {of}.' That's a serious thing to say with a signature against you. Think about it tonight. Ten o'clock.","c":"k:blame","if":"signednamed"},
   {"id":"haigh.afternoon.pay.1","b":"afternoon.pay","t":"Not now, Mr Nowak. Not with her stood there counting. Ten o'clock."},
   {"id":"haigh.afternoon.nothing.1","b":"afternoon.nothing","t":"That's your right. Ten o'clock."},
-  {"id":"haigh.afternoon.hit.1","b":"afternoon.hit","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You'd have had till ten o'clock tomorrow, Mr Nowak. Hands.","c":"k:blow"},
+  {"id":"haigh.afternoon.hit.1","b":"afternoon.hit","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You'd have had till ten o'clock tomorrow, Mr Nowak. Hands.","c":"k:blow","if":"!fetched"},
   {"id":"haigh.afternoon.ask.who.1","b":"afternoon.ask.who","t":"I'll not tell you that. You'd not want me to, if it was you that had rung."},
   {"id":"haigh.afternoon.bye.2","b":"afternoon.bye","t":"Good afternoon. I'm going to lie down."},
   {"id":"haigh.ask.who.1","b":"ask.who","t":"I'll not say by who."},
@@ -124,9 +124,9 @@
   {"id":"haigh.ask.other.4","b":"ask.other","t":"That's one for the day shift.","r":1},
   {"id":"haigh.small.3","b":"small","t":"Quite so.","r":1},
   {"id":"haigh.afternoon.open.9","b":"afternoon.open","t":"I should be in my bed. You'll remember giving me this. I've a statement to go with it now, signed at nine this morning, with your name in. Ten o'clock tomorrow, sir, and they'll want you for the pair.","if":"signednamed i:struck","d":"a strip of plaster on his lip, his own mackintosh over his uniform trousers","p":3},
-  {"id":"haigh.afternoon.open.11","b":"afternoon.open","t":"I should be in my bed. Mrs Vane's given it to the day man, all of it, with your name in it, and he's got me up to fetch you. Get your coat, Mr Nowak.","if":"fetched signed:ada","d":"in his own mackintosh over his uniform trousers, unshaven","p":5,"c":"signednamed k:blow"},
-  {"id":"haigh.afternoon.open.12","b":"afternoon.open","t":"I should be in my bed. Mr Peart's given it to the day man, with your name in it and a headline. He's got me up to fetch you. Get your coat, Mr Nowak.","if":"fetched !signed:ada","d":"in his own mackintosh over his uniform trousers, unshaven","p":5,"c":"signednamed k:blow"},
-  {"id":"haigh.afternoon.fetched.deny.1","b":"afternoon.fetched.deny","t":"'Says... it... wasn't... him.' In broad daylight, sir. Coat."},
+  {"id":"haigh.afternoon.open.11","b":"afternoon.open","t":"I should be in my bed. Mrs Vane's given it to the day man, all of it, with your name in it, and he's got me up to fetch you. Get your coat, Mr Nowak.","if":"fetchedblow signed:ada","d":"in his own mackintosh over his uniform trousers, unshaven","p":5,"c":"signednamed k:blow"},
+  {"id":"haigh.afternoon.open.12","b":"afternoon.open","t":"I should be in my bed. Mr Peart's given it to the day man, with your name in it and a headline. He's got me up to fetch you. Get your coat, Mr Nowak.","if":"fetchedblow !signed:ada","d":"in his own mackintosh over his uniform trousers, unshaven","p":5,"c":"signednamed k:blow"},
+  {"id":"haigh.afternoon.fetched.deny.1","b":"afternoon.fetched.deny","t":"'Says... it... wasn't... him.' In broad daylight, sir. Coat.","if":"fetchedblow"},
   {"id":"haigh.afternoon.fetched.truth.1","b":"afternoon.fetched.truth","t":"I'll write that down when we're sat. Coat."},
   {"id":"haigh.afternoon.fetched.nothing.1","b":"afternoon.fetched.nothing","t":"No. Well. Mind the step."},
   {"id":"haigh.afternoon.fetched.blame.1","b":"afternoon.fetched.blame","t":"'Says... {of}.' They'll enjoy that up there. Coat.","c":"k:blame"},
@@ -144,7 +144,6 @@
   {"id":"haigh.knock.adds.3","b":"knock.adds","t":"Before you do. I'm told you'll have another name for me. I've had it already, and yours came with it.","if":"from:ada:blame !cause:victim","c":"k:blame","p":4},
   {"id":"haigh.knock.adds.4","b":"knock.adds","t":"Before you do. I'm told you'll say it wasn't you. I'm told you've said it once tonight.","if":"from:ada:denied|from:peart:denied !cause:victim","c":"k:denied","p":3},
   {"id":"haigh.knock.adds.5","b":"knock.adds","t":"Before you do. I'm told you've said it was you, on a doorstep, not half an hour since. So I'll only ask you the once.","if":"from:ada:owned|from:ada:ownedblow|from:peart:owned|from:peart:ownedblow !cause:victim","c":"k:owned|k:ownedblow","p":2},
-  {"id":"haigh.afternoon.adds.1","b":"afternoon.adds","t":"It's got what you said to her on her step in it, and all. She's had them put that in capitals.","if":"from:ada:threat signed:ada","c":"k:threat","p":9},
   {"id":"haigh.afternoon.adds.2","b":"afternoon.adds","t":"There's a line at the bottom about money. She's put how much, and that she'd no use for it.","if":"from:ada:bribe signed:ada","c":"k:bribe","p":8},
   {"id":"haigh.afternoon.adds.3","b":"afternoon.adds","t":"It says you gave her another name for it. It says she didn't believe you.","if":"from:ada:blame signed:ada","c":"k:blame","p":7},
   {"id":"haigh.afternoon.adds.4","b":"afternoon.adds","t":"It says you told her you'd put it right before nine, and that she stood at her window and watched you not do it.","if":"from:ada:promise signed:ada","c":"k:promise","p":6},
@@ -155,6 +154,9 @@
   {"id":"haigh.afternoon.adds.9","b":"afternoon.adds","t":"It says you told him so yourself. He asked me could he put that he was sorry.","if":"from:peart:owned|from:peart:ownedblow !signed:ada","c":"k:owned|k:ownedblow","p":5},
   {"id":"haigh.afternoon.adds.10","b":"afternoon.adds","t":"He's put in that you carried his board for him on the Wednesday. I told him that wasn't evidence. He wanted it in.","if":"from:peart:help !signed:ada","p":7,"c":"k:help"},
   {"id":"haigh.afternoon.adds.11","b":"afternoon.adds","t":"It says he'd sooner not have seen it. I'd to tell him that isn't a statement.","if":"signed:peart !signed:ada !faced:peart","p":2},
-  {"id":"haigh.knock.adds.6","b":"knock.adds","if":"from:ada:threat !cause:victim","c":"k:threat","p":6,"t":"Before you do. I'm told somebody stood on a doorstep tonight and talked about what might happen if I was rung. I'll write down whatever you say to that."}
+  {"id":"haigh.knock.adds.6","b":"knock.adds","if":"from:ada:threat !cause:victim","c":"k:threat","p":6,"t":"Before you do. I'm told somebody stood on a doorstep tonight and talked about what might happen if I was rung. I'll write down whatever you say to that."},
+  {"id":"haigh.afternoon.open.10","b":"afternoon.open","if":"fetchedthreat","p":5,"c":"signednamed k:threat","d":"in his own mackintosh over his uniform trousers, unshaven","t":"I should be in my bed. It's signed, with your name in it, and it's got what you said to her on her step. The sergeant read that twice, and he'd like you up there this afternoon. Get your coat, Mr Nowak."},
+  {"id":"haigh.afternoon.fetched.deny.2","b":"afternoon.fetched.deny","if":"fetchedthreat","t":"'Says... he... never... said it.' She's seventy-eight and she'd it word for word. Coat."},
+  {"id":"haigh.afternoon.hit.2","b":"afternoon.hit","if":"fetched","c":"k:blow","d":"sits down on the customers' bench, and gets his book out again","t":"'Struck... me.' In front of two witnesses and a wireless. You were coming up there anyway, Mr Nowak. Hands."}
  ]
 }

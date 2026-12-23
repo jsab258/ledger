@@ -117,6 +117,7 @@
   {"id":"danny.counter.open.6","b":"counter.open","t":"What have you done to that hand? Don't put it on the book, she'll charge you for the page.","if":"cut","d":"sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh","p":1},
   {"id":"danny.counter.bye.2","b":"counter.bye","t":"Right. I've a car on a double yellow and a lad in it who can't reverse. Morning, all.","d":"off the counter, brushing crumbs onto the lino"},
   {"id":"danny.counter.bye.3","b":"counter.bye","t":"Somebody wants to put something on that. ... Morning.","d":"stops at the door and looks up at the bare hook over the board"},
-  {"id":"danny.counter.take.3","b":"counter.take","t":"There. And the roof's still on. ... I'll have a lad on your rank now and again, nephew. You'll hardly see him.","d":"pushes it an inch towards him with one finger"}
+  {"id":"danny.counter.take.3","b":"counter.take","t":"There. And the roof's still on. ... I'll have a lad on your rank now and again, nephew. You'll hardly see him.","d":"pushes it an inch towards him with one finger"},
+  {"id":"danny.counter.thing.told.2","b":"counter.thing.told","if":"from:rita:window","p":1,"c":"k:window|k:owned","t":"You've put Rita's window in. She rang me herself and said it was you, and she's not the only one. I look after that window, nephew. She gives me a tenner a month so that nobody does that."}
  ]
 }

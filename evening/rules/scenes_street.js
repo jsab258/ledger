@@ -5,7 +5,7 @@ import { endTalk, generic } from './talk.js';
 import { reached } from './witness.js';
 import { live, settles, turnsHome, setsOff } from './walks.js';
 import { serious } from './deeds.js';
-import { happened, hold, best } from './minds.js';
+import { happened, hold, best, heldBy } from './minds.js';
 import { noteDown, learns, lineOf } from './ledger.js';
 import { minutesIn } from './clock.js';
 import { officer, cause } from './constable.js';
@@ -323,7 +323,11 @@ export const HAIGH = {
       noteDown(S, 'day', O.second ? 'knock2' : 'knock', { line: O.second ? 'knock.again' : 'knock.' + O.cause });
       if (O.named && lineOf(S, 'nobody') && !lineOf(S, 'nobody').struck) learns(S, 'somebody', 'said', 'somebody.saw', {});
     }
-    if (mode === 'afternoon' && S.did.signednamed && struckToday(X)) S.did.fetched = true;
+    if (mode === 'afternoon' && S.did.signednamed) {
+      // struck by daylight, or threatened on her own step: Friday is too far off for that
+      if (struckToday(X)) S.did.fetched = S.did.fetchedblow = true;
+      else if (S.events.some((e) => e.kind === 'threat' && e.by === 'frank' && S.did['signed:' + e.on])) S.did.fetched = S.did.fetchedthreat = true;
+    }
     sayFirst(X, 'haigh', [mode + '.open']);
     // and what they told him Frank said to them about it
     if (mode === 'afternoon' ? S.did.signednamed && !S.did.fetched : O.named) say(X, 'haigh', (mode === 'afternoon' ? 'afternoon' : 'knock') + '.adds');
@@ -387,8 +391,8 @@ export const HAIGH = {
     if (mode === 'knock' || mode === 'glass') O.done = true;
   }
 };
-// Has Frank put his hands on one of the two who can sign since the morning came?
-export const struckToday = (X) => X.S.events.some((e) => e.kind === 'blow' && e.by === 'frank' && (e.on === 'ada' || e.on === 'peart') && e.min >= X.N.clock.wake);
+// Has Frank put his hands on anybody since the morning came, where one of the two who sign things saw it or felt it?
+export const struckToday = (X) => X.S.events.some((e) => e.kind === 'blow' && e.by === 'frank' && e.min >= X.N.clock.wake && e.on !== 'haigh' && e.on !== 'danny' && ['ada', 'peart'].some((w) => heldBy(X.S, w).some((h) => h.ev === e.id && h.by === 'frank')));
 // To the station. Hours, never the game: the morning finds him at Mickey's again, or later when he struck somebody.
 export function taken(X, does) {
   const S = X.S, N = X.N;
@@ -404,7 +408,7 @@ export function taken(X, does) {
     put(X, { do: 'thing', thing: 'watch', is: 'police' });
   }
   S.officer.done = true;
-  noteDown(S, 'day', 'taken', { line: does.fetched ? 'taken.fetched' : does.day ? 'taken.day' : does.owned ? 'taken.owned' : does.hard ? 'taken.hard' : 'taken' });
+  noteDown(S, 'day', 'taken', { line: does.fetched ? (S.did.fetchedthreat ? 'taken.threat' : 'taken.fetched') : does.day ? 'taken.day' : does.owned ? 'taken.owned' : does.hard ? 'taken.hard' : 'taken' });
   put(X, { do: 'person', who: 'haigh', what: 'takes him to the station' });
   moment(X, does.day ? 'spent the afternoon at the station' : 'spent the night at the station');
   endTalk(X);

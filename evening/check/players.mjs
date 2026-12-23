@@ -285,9 +285,11 @@ const KINDS = {
       atNight(V, {
         say: (v, who, mode) => {
           if (['ada', 'peart', 'jason'].includes(who)) {
-            if (v.mem.t === who) return say(v, v.pick(['hit', 'shove', 'wire', 'block']), 'leave');
+            // some of them talk first, some do not
+            const way = v.mem.way || (v.mem.way = v.pick(['threaten', 'threaten', 'hit', 'shove', 'wire', 'either']));
+            if (v.mem.t === who) return say(v, v.pick(['hit', 'shove', 'wire', 'block', 'leave']), 'leave');
             v.mem.t = who;
-            return say(v, 'threaten') || say(v, v.pick(['hit', 'shove']));
+            return say(v, way === 'either' ? v.pick(['threaten', 'hit', 'shove', 'wire']) : way) || say(v, v.pick(['hit', 'shove']));
           }
           if (who === 'haigh') return say(v, v.pick(['refuse', 'hit', 'shove', 'nothing', 'run']), 'refuse', 'nothing');
           if (who === 'rita') return say(v, 'threaten') || say(v, v.pick(['hit', 'leave']));

@@ -98,6 +98,8 @@ export function read(text, S, D) {
   }
   return best ? best() : out('small');
 }
+// Did he say where the watch has gone, or only that it was him? The lines on the list say it.
+export const saysWhere = (X, A) => !!A.id || hit(plain(A.words || ''), X.D.words.reading.where);
 // ---------- the likest line ----------
 export function rootOf(w, N) {
   const L = N.talk.read.rootLongerThan;
