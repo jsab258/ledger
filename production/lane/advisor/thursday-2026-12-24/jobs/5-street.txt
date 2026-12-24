@@ -2,7 +2,7 @@
 
 Save this as BRIEF.md, read it after every summary; keep NOTES.md.
 
-LEDGER, a crime game in a British port town, October 1990. Copy ..\game here without .chrome, builds, shots, film, rounds, ref, venv, work\measure. Read its NOTES.md, REPORT.md, CREDITS.md and ..\old\place\REPORT.md, old\movement\NOTES.md.
+LEDGER, a crime game in a British port town, October 1990. Copy the newest game (..\evening if it starts, else ..\window): assets, docs, evening, game, mocap, tools. Read its NOTES.md, ..\game\NOTES.md, ..\old\place\REPORT.md, old\movement\NOTES.md.
 
 HIS WORDS. Movement: "animations still weak in general", though cornering, tight turns and starting are good. The place: mood "very nice", but "would feel livelier with more npcs". Sound: "that's amazing work, probably need an extra audio session to add/improve but the starting point is really good".
 

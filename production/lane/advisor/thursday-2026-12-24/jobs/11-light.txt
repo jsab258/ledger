@@ -2,7 +2,7 @@
 
 Save this as BRIEF.md, read it after every summary; keep NOTES.md. Read ..\HOUSE-RULES.md first; it binds you.
 
-LEDGER, a crime game in a British port town, October 1990. Copy ..\game here without .chrome, builds, shots, film, rounds, venv. Read its NOTES.md, REPORT.md and NUMBERS.md.
+LEDGER, a crime game in a British port town, October 1990. Copy the newest game (..\evening if it starts, else ..\window): assets, docs, evening, game, mocap, tools. Read its NOTES.md, then REPORT.md and NUMBERS.md in ..\game.
 
 HIS WORDS. Of ours: mood of the place "very nice". Of a longboard game made with this model, today: "just overall the lighting and the visual quality ... stood out to me". A helper read how it is done: ..\sheets\LIGHT.md. Read it completely, with its two warnings.
 

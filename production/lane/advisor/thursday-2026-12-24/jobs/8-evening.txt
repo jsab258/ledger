@@ -7,7 +7,7 @@ WHAT IT IS. LEDGER, a crime game in a British port town, October 1990. He does s
 TAKE. The last build of ..\window: the night at the pawnshop window stands there; read its REPORT.md, STATE.md, NOTES.md first. The evening's rules and words: folder evening of github.com/jsab258/ledger, branch evening-1 (newest state; door\DOOR.md, REPORT.md). Change nothing in rules or data; what is missing goes on a list.
 
 ORDER, each playable before the next:
-1. Join what is ready: ..\people, ..\voices, ..\kiln, ..\guns, ..\street, ..\frank each have READY.md, ready\ and JOIN.md, or not yet. Take in what stands there, one part at a time, with the game's own tests and the speed after each; a part that breaks or slows the game stays out and is named. Look again after every step below: later parts come in the same way.
+1. Join what is ready: ..\people, ..\voices, ..\kiln, ..\guns, ..\street, ..\frank, ..\light, ..\water, ..\hook each have READY.md, ready\ and JOIN.md, or not yet. Take in what stands there, one part at a time, with the game's own tests and the speed after each; a part that breaks or slows the game stays out and is named. Look again after every step below: later parts come in the same way.
 2. The fares: she gets in, sits in the back, says where, talks on the way; he drives and is paid by how he drove; what he did earlier is known or not known by her. A crash with a fare in the car is remembered.
 3. The office: Sheila, Darren, the board with the two cars, the telephone, the money he has and lacks always in sight without a number floating in the air.
 4. Danny and his twenty pounds: his car across the rank, the offer, what it costs later. Then Darren, Ron, Ada, whoever the rules bring, each at his place at his hour.

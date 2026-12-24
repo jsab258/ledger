@@ -4,7 +4,7 @@ Save this as BRIEF.md, read it after every summary; keep NOTES.md. Read ..\HOUSE
 
 LEDGER, a crime game in a British port town, October 1990. The present game has one street. A helper without a graphics card has built the whole harbour quarter round it: 187 plots, all roads, walls and signs; Back Parade is finished to the last drainpipe, the other roads are shapes on purpose. He used stand-ins for brick, slate and paving, so nobody has seen it as it will look.
 
-GET IT. Copy ..\game here without .chrome, builds, shots, film, rounds, venv. Fetch the quarter from the public repository, only this folder: git clone --depth 1 --filter=blob:none --sparse -b lane-2026-11 https://github.com/jsab258/ledger, then sparse-checkout set production/lane/advisor/thursday-2026-12-24/hook. Read JOIN.md and NOTES.md there completely.
+GET IT. Copy the newest game (..\evening if it starts, else ..\window): assets, docs, evening, game, mocap, tools. Fetch the quarter from the public repository, only this folder: git clone --depth 1 --filter=blob:none --sparse -b lane-2026-11 https://github.com/jsab258/ledger, then sparse-checkout set production/lane/advisor/thursday-2026-12-24/hook. Read JOIN.md and NOTES.md there completely.
 
 PART 1, JOIN. Steps 1 to 4 of JOIN.md. The game may have changed since: where join.mjs names a place, carry the change over by hand, understand it first. Bake the table of what is seen from where. Then prove that nothing is made ready while driving (tools/view/watch.js, one lap of The Quay, Basin Road, Chapel Lane, North Road, by day and at dusk), and measure the pictures a second at 3440 x 1440 with no other game window open: 58 to 60, no picture over 25 ms. A standstill is mended at its cause.
 
