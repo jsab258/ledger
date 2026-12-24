@@ -95,7 +95,7 @@ Nothing knows the block. What the chase reads of a layout:
 - `LINES`: centre lines `[{ name, title, pts, width, kind }]`. Crossings are found by itself, also where a line only touches another. Narrower than 5.2 m counts as one car wide. `kind: 'yard'` (or a name with "yard" in it) = a place to pull in, a dead end; nobody drives through it on patrol. `title` is what is said over the radio ("Quay Street"); without it the name is said.
 - `height(x, z)`, `kerbDist(x, z)` (below 0 on the road; optional), `ENDS` (optional).
 - everything solid through `Collide`: walls, posts, parked cars. What is lower than eye height is looked over.
-Tested on two: the block of the game, and the whole quarter of 15 roads (`test/quarter.mjs`, boxes cut from data/map.json, never meant to be drawn). For the real quarter: give the lines, look whether `new Net(LINES).nodes` has a node at every crossing (`node test/map.mjs` draws it), and run `node test/batch.mjs quarter 1 20`.
+Tested on two: the block of the game, and the whole quarter of 15 roads (`test/quarter.mjs`, boxes cut from data/map.json, never meant to be drawn). For the real quarter: give the lines, look whether `new Net(LINES).nodes` has a node at every crossing (`node test/map.mjs` draws it), and run `node test/share.mjs run new 1 10 quarter`.
 Lanes matter more than anything: a chase is lost where sight can be broken. The test quarter has few places for that (numbers in NOTES.md).
 
 ## Cost

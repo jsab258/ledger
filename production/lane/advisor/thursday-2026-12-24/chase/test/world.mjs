@@ -1,4 +1,4 @@
-// one evening's worth of world with a chase in it: used by run.mjs, batch.mjs, the break tests and chase.html (no files read here)
+// one evening's worth of world with a chase in it: used by run.mjs, share.mjs, the break tests and the recorder of chase.html (no files read here)
 import { Car } from '../game/src/car.js'; import { Collide, Shell, Parked, Loose } from '../game/src/collide.js'; import { Traffic, Way } from '../game/src/traffic.js'; import { seeded } from '../game/src/util.js'; import * as block from '../game/src/layout.js'; import * as quarter from './quarter.mjs'; import HANDLING from '../game/handling.json' with { type: 'json' };
 import { Chase } from '../game/src/chase/chase.js'; import { Net, lineOf } from '../game/src/chase/roads.js'; import { Walkers } from './walkers.mjs'; import { Luck } from '../game/src/chase/small.js'; import { savable, keepTown, giveTown, pack, open } from '../game/src/chase/keep.js'; import { Bot } from './bots.mjs';
 export const DT = 1 / 120, LAYOUTS = { block, quarter }; const { hypot, sin, cos, atan2, min, max, abs } = Math;
