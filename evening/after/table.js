@@ -36,10 +36,12 @@ export function tableLeaves(book, evenings, unit) {
         let k = i + 1;
         const c = cols[i].cells[r.id], here = rows.indexOf(r);
         // one entry for as many as have not parted yet and have the same to show
-        while (k < n && cols[k].cells[r.id].text === c.text && !cols.slice(i, k).some((x, j) => { const p = partsAt(cols[i + j], cols[i + j + 1], rows); return p >= 0 && p < here; })) k += 1;
-        const e = el('div', 'after-line ' + c.ink, long || (k - i) * wide > 700 ? c.long : c.text);
-        e.style.cssText = 'position:absolute;left:' + u(LEFT + i * wide) + ';width:' + u((k - i) * wide - 18) + ';top:calc(var(--pitch) * ' + at + ')';
-        if (k - i > 1 && c.text) e.append(el('i', 'after-through')); // the rest of the space ruled off, as one does
+        while (k < n && (cols[k].cells[r.id].text === c.text || (c.shared && cols[k].cells[r.id].shared === c.shared)) && !cols.slice(i, k).some((x, j) => { const p = partsAt(cols[i + j], cols[i + j + 1], rows); return p >= 0 && p < here; })) k += 1;
+        const many = k - i > 1, same = cols.slice(i, k).every((x) => x.cells[r.id].long === c.long), e = el('div', 'after-line ink', many ? (same ? c.long : c.shared) : long ? c.long : c.text);
+        e.style.cssText = 'position:absolute;left:' + u(LEFT + i * wide) + ';width:' + u((k - i) * wide - 34) + ';top:calc(var(--pitch) * ' + at + ')';
+        if (many && c.text) { // in the middle, with a line to either side: it stands for all of them
+          e.replaceChildren(el('i', 'after-through'), el('span', '', e.textContent), el('i', 'after-through'));
+        }
         box.append(wet(e));
         if (c.text) most = Math.max(most, rulesOf(e, unit));
         cells.push({ e, row: r.id, from: i, to: k - 1 });
@@ -56,21 +58,31 @@ export function tableLeaves(book, evenings, unit) {
     rows = rows.filter((r) => r.id !== id);
     d = draw();
   }
-  // the red lines, from where they part to the foot of the page
+  // the red lines: across all who came as far together, and down between the two who part there
+  const forks = {};
   for (let i = 0; i + 1 < n; i++) {
     const p = partsAt(cols[i], cols[i + 1], rows);
     if (p < 0) continue;
-    const line = el('div', 'after-parts');
-    line.style.cssText = 'left:' + u(LEFT + (i + 1) * wide - 14) + ';top:calc(var(--pitch) * ' + d.tops[p] + ' - var(--u) * 6)';
+    const line = el('div', 'after-parts'), y = 'calc(var(--pitch) * ' + d.tops[p] + ' - var(--u) * 7)';
+    line.style.cssText = 'left:' + u(LEFT + (i + 1) * wide - 16) + ';top:' + y;
     box.append(line);
+    let from = i, to = i + 1;
+    while (from > 0) { const q = partsAt(cols[from - 1], cols[from], rows); if (q >= 0 && q < p) break; from -= 1; }
+    while (to + 1 < n) { const q = partsAt(cols[to], cols[to + 1], rows); if (q >= 0 && q < p) break; to += 1; }
+    if (forks[p + '.' + from]) continue;
+    forks[p + '.' + from] = true;
+    const fork = el('div', 'after-fork');
+    fork.style.cssText = 'left:' + u(LEFT + from * wide - 4) + ';width:' + u((to - from + 1) * wide - 22) + ';top:' + y;
+    box.append(fork);
   }
   // ---------- what there is to talk about ----------
+  const blocks = parted(cols), o = only(cols), z = none(cols), flat = [];
   const L2 = leaf(book), l = page(L2, 'left', folio + 2), r = page(L2, 'right', folio + 3);
-  l.head.append(wet(el('span', '', 'Where you parted')));
+  l.head.append(wet(el('span', '', blocks.some((x) => x[0].head) ? 'The same eyes' : 'The same street')));
   const put = (body, list, room) => {
     let used = 0;
     for (const s of list) {
-      const e = s === null ? el('div', 'after-gap') : s.sub ? subhead(s.sub) : wet(el('div', 'after-line ' + (s.ink || 'ink'), s.text));
+      const e = s === null ? el('div', 'after-gap') : s.sub ? subhead(s.sub) : s.head ? subhead(s.text) : wet(el('div', 'after-line ' + (s.ink || 'ink'), s.text));
       body.append(e);
       const h = rulesOf(e, unit);
       if (used + h > room) {
@@ -81,7 +93,6 @@ export function tableLeaves(book, evenings, unit) {
     }
     return used;
   };
-  const blocks = parted(cols), o = only(cols), z = none(cols), flat = [];
   for (const b of blocks) flat.push(...(flat.length ? [null] : []), ...b);
   put(l.body, flat, RULES);
   // what each of them told Ron; then what only one of them did, one each before anybody has a second; then the hints
@@ -93,11 +104,11 @@ export function tableLeaves(book, evenings, unit) {
   for (const [most, many] of [[120, 6], [120, 4], [92, 3], [46, 4], [46, 2]]) {
     ron = told(cols, most);
     some = fair.slice(0, many);
-    const list = [...ron, ...(some.length ? [null, { sub: 'Only one of you' }, ...some] : []), ...(hints.length ? [null, { sub: n === 2 ? 'Neither of you' : 'None of you' }, ...hints.map((s) => Object.assign({}, s, { ink: 'pencil' }))] : [])];
+    const list = [...ron, ...(some.length ? [null, { sub: 'Only one of you' }, ...some] : []), ...(hints.length ? [null, { sub: 'Still there' }, ...hints] : [])];
     r.body.replaceChildren();
     if (put(r.body, list, 99) <= RULES) break;
   }
-  return { cols, rows, cells, heads, wide, parted: blocks, told: ron, only: o, none: z, shown: { only: some, none: hints }, leaves: [{ l: L, title: 'Side by side' }, { l: L2, title: 'Where you parted' }] };
+  return { cols, rows, cells, heads, wide, parted: blocks, told: ron, only: o, none: z, shown: { only: some, none: hints }, leaves: [{ l: L, title: 'Side by side' }, { l: L2, title: 'The same eyes' }] };
 }
 const subhead = (t) => {
   const s = el('div', 'after-sub');

@@ -3,7 +3,7 @@
 export const css = (fonts) => `
 @font-face { font-family: 'after hand'; src: url('${fonts.hand}') format('woff'); font-display: block; }
 @font-face { font-family: 'after type'; src: url('${fonts.type}') format('woff'); font-display: block; }
-.after { --u: min(calc(100cqw / 1920), calc(100cqh / 1080)); --pitch: calc(var(--u) * 44); --paper: #ece3cd; --ink: #1d3472; --pencil: #56565a; --red: #b01f1a; --feint: #a3b6c6; --rule: #c4736b; --wood: #2a221a;
+.after { --u: min(calc(100cqw / 1920), calc(100cqh / 1080)); --pitch: calc(var(--u) * 44); --paper: #ece3cd; --ink: #1d3472; --pencil: #4d4d52; --red: #b01f1a; --feint: #a3b6c6; --rule: #c4736b; --wood: #2a221a;
   position: absolute; inset: 0; container-type: size; overflow: hidden; font-style: normal; color: var(--ink); -webkit-font-smoothing: antialiased; user-select: none; }
 .after *, .after *::before, .after *::after { box-sizing: border-box; margin: 0; padding: 0; font-style: normal; }
 .after-room { position: absolute; inset: 0; background: linear-gradient(200deg, #57483a 0%, #3b3026 34%, #231c16 100%); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(var(--u) * 18); font: calc(var(--u) * 33)/var(--pitch) 'after hand', 'Segoe Print', 'Bradley Hand', cursive; }
@@ -32,13 +32,12 @@ export const css = (fonts) => `
 .after-sub span { border-bottom: calc(var(--u) * 2.5) solid currentColor; }
 .after-gap { height: var(--pitch); }
 /* the day book: hour, what, in, out */
-.after-day { display: grid; grid-template-columns: calc(var(--u) * 150) 1fr calc(var(--u) * 102) calc(var(--u) * 92); }
+.after-day { display: grid; grid-template-columns: calc(var(--u) * 100) 1fr calc(var(--u) * 104) calc(var(--u) * 94); }
+.after-dayname { border-bottom: calc(var(--u) * 2.5) solid currentColor; justify-self: start; }
 .after-day > :nth-child(n+3) { text-align: right; padding-right: calc(var(--u) * 12); }
 .after-day .t { white-space: nowrap; }
-.after-sumline::before { content: ''; position: absolute; left: calc(var(--u) * 640); right: 0; top: calc(var(--u) * -9); height: calc(var(--u) * 2.5); background: currentColor; }
-.after-round { display: grid; grid-template-columns: 1fr calc(var(--u) * 66) calc(var(--u) * 268); }
-.after-round > * { white-space: nowrap; }
-.after-small { font-size: calc(var(--u) * 26); }
+.after-sumline::before { content: ''; position: absolute; left: calc(var(--u) * 624); right: 0; top: calc(var(--u) * -9); height: calc(var(--u) * 2.5); background: currentColor; }
+.after-small, .after-head.after-small { font-size: calc(var(--u) * 27); }
 /* the account, across the fold */
 .after-row { position: absolute; left: 0; right: 0; display: grid; }
 .after-row > * { white-space: nowrap; }
@@ -47,10 +46,11 @@ export const css = (fonts) => `
 .after-key { font-size: calc(var(--u) * 25); display: flex; gap: calc(var(--u) * 40); }
 .after-arcs { position: absolute; left: 0; top: 0; overflow: visible; }
 .after-arcs path { fill: none; stroke-width: calc(var(--u) * 2.4); stroke-linecap: round; }
-/* where two evenings go apart */
+/* where two evenings go apart: ruled off across both, and down between them */
+.after-fork { position: absolute; height: calc(var(--u) * 5); border-top: calc(var(--u) * 2.4) solid var(--red); border-bottom: calc(var(--u) * 1.2) solid var(--red); opacity: .85; }
 .after-parts { position: absolute; bottom: calc(var(--u) * 22); width: calc(var(--u) * 6); border-left: calc(var(--u) * 2.4) solid var(--red); border-right: calc(var(--u) * 1.2) solid var(--red); opacity: .85; }
-.after-line:has(> .after-through) { display: flex; align-items: center; white-space: nowrap; }
-.after-through { flex: 1; height: calc(var(--u) * 2.2); margin: calc(var(--u) * 6) calc(var(--u) * 10) 0 calc(var(--u) * 16); background: currentColor; opacity: .75; transform: rotate(-.12deg); }
+.after-line:has(> .after-through) { display: flex; align-items: center; white-space: nowrap; gap: calc(var(--u) * 18); }
+.after-through { flex: 1; height: calc(var(--u) * 2.2); margin-top: calc(var(--u) * 6); background: currentColor; opacity: .75; transform: rotate(-.12deg); }
 .after-name.on { text-decoration: underline; text-decoration-thickness: calc(var(--u) * 3); text-underline-offset: calc(var(--u) * 5); }
 /* what is written while one looks on */
 .after-wet { clip-path: inset(-20% 100% -30% 0); }

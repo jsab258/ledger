@@ -36,7 +36,6 @@ export function page(l, side, folio) {
   const f = el('div', 'after-folio', String(folio));
   f.style[side === 'left' ? 'left' : 'right'] = u(26);
   p.append(head, body, f);
-  if (side === 'left') head.style.left = u(96);
   l.append(p);
   return { p, head, body };
 }

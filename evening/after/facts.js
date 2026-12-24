@@ -85,23 +85,31 @@ function wrongs(slots, truth) {
   if (h.slots.when === 'small hours') w.when = 'small hours';
   return w;
 }
+// One line for each telling that mattered: when it first came to somebody, and, where that was another time, when he was
+// given what he believes now. Everything on a line is of that telling and no other.
 export function account(F, key, kinds, events, truth) {
-  const ids = events.map((e) => e.id), rows = [];
+  const ids = events.map((e) => e.id), rows = [], final = {};
   for (const who of EVERYBODY) {
     const h = chosen(F, who, ids);
     if (!h) continue;
-    // when it first came to him, and by what road; and, where that was another time, what gave him what he believes now
-    const mine = F.held(who).filter((x) => ids.includes(x.ev)).sort((a, b) => a.min - b.min || (ROOTS.includes(b.how) ? 1 : 0) - (ROOTS.includes(a.how) ? 1 : 0)), f = ROOTS.includes(h.how) && !(h.kind === 'owned' && mine[0].min < h.min) ? h : mine[0], first = f.min < h.min ? f : h;
-    const ev = F.event(h.ev), via = road(F, who, h), came = road(F, who, first);
-    // done or said to their own face by him: he knows that they know
-    const face = first.how === 'party' && F.event(first.ev).by === 'frank', knew = knewOf(F, who, kinds, first.min) || (face ? 'event:' + first.ev : null) || (F.D.dannycame && ((via && via.how === 'counter') || (came && came.how === 'counter')) ? 'did:dannycame' : null); // Danny said it over the counter with Frank stood there
-    const own = ROOTS.includes(first.how) && first !== h; // what somebody came on himself he has right, whatever he is told of it after
-    const slots = own ? Object.assign({}, h.slots, first.slots) : Object.assign({}, first.slots, h.slots);
-    rows.push({ who, h, first, ev, via, came, min: first.min, slots, by: h.how === 'guess' && !h.by ? 'either' : believes(F, h), wrong: wrongs(slots, truth), knew, rests: ['hold:' + first.id, 'event:' + first.ev].concat(first === h ? [] : ['hold:' + h.id, 'event:' + h.ev], came ? [came.rests] : [], via && first !== h ? [via.rests] : [], knew ? [knew] : []) });
+    const mine = F.held(who).filter((x) => ids.includes(x.ev)).sort((a, b) => a.min - b.min || (ROOTS.includes(b.how) ? 1 : 0) - (ROOTS.includes(a.how) ? 1 : 0)), f = mine[0].min < h.min ? mine[0] : h;
+    final[who] = beliefOf(F, h);
+    for (const x of f === h ? [h] : [f, h]) {
+      const via = road(F, who, x), ev = F.event(x.ev);
+      // done or said to their own face by him, or by Danny over the counter with him stood there: he knows that they know
+      const face = x.how === 'party' && ev.by === 'frank' ? 'event:' + x.ev : F.D.dannycame && via && via.how === 'counter' ? 'did:dannycame' : null, knew = face || knewOf(F, who, kinds, x.min), slots = Object.assign({}, x.slots), rests = [];
+      // what Brenda leaves out she fills in when she tells it to him: that he had nothing
+      if (F.S.brenda && F.S.brenda.hold === x.id && slots.took === undefined && truth.took) {
+        const i = F.says((l) => l.who === 'brenda' && /^ride\.story/.test(l.beat || '') && /nothing at all/.test(l.text));
+        if (i >= 0) { slots.took = 'nothing'; rests.push('log:' + i); }
+      }
+      rows.push({ who, h: x, ev, via, min: x.min, slots, again: x !== f, last: x === h, by: beliefOf(F, x), wrong: wrongs(slots, truth), knew, rests: ['hold:' + x.id, 'event:' + x.ev].concat(via ? [via.rests] : [], rests, knew ? [knew] : []) });
+    }
   }
-  rows.sort((a, b) => a.min - b.min || (ROOTS.includes(b.first.how) ? 1 : 0) - (ROOTS.includes(a.first.how) ? 1 : 0) || Number(a.first.id.slice(1)) - Number(b.first.id.slice(1)));
-  return { key, kinds, events, ids, truth, rows, missed: EVERYBODY.filter((w) => !rows.some((r) => r.who === w)) };
+  rows.sort((a, b) => a.min - b.min || (ROOTS.includes(b.h.how) ? 1 : 0) - (ROOTS.includes(a.h.how) ? 1 : 0) || Number(a.h.id.slice(1)) - Number(b.h.id.slice(1)));
+  return { key, kinds, events, ids, truth, rows, final, people: Object.keys(final), missed: EVERYBODY.filter((w) => !final[w]) };
 }
+const beliefOf = (F, h) => (h.how === 'guess' && !h.by ? 'either' : believes(F, h));
 // Every account of the evening that had more than one mouth, the heaviest first.
 const WEIGHT = { window: 100, blow: 60, wire: 40, crash: 24, want: 22, threat: 20, sold: 18, taken: 16, blame: 15, message: 12, debt: 10, twenty: 8, bribe: 8, tea: 7, help: 6, indoors: 6, stoodup: 5 };
 export function accounts(F) {
@@ -117,10 +125,10 @@ export function accounts(F) {
     const all = F.events(kind);
     if (!all.length) continue;
     // of several of one kind, the one that got furthest
-    const one = all.map((e) => account(F, kind + ':' + e.id, [kind], [e], kind === 'crash' ? { hit: e.hit } : kind === 'bribe' ? { sum: e.sum } : kind === 'want' ? { words: S.want.words || 'gist' } : {})).sort((a, b) => b.rows.length - a.rows.length)[0];
+    const one = all.map((e) => account(F, kind + ':' + e.id, [kind], [e], kind === 'crash' ? { hit: e.hit } : kind === 'bribe' ? { sum: e.sum } : kind === 'want' ? { words: S.want.words || 'gist' } : {})).sort((a, b) => b.people.length - a.people.length)[0];
     list.push(Object.assign(one, { on: one.events[0].on || null }));
   }
-  return list.filter((a) => a.rows.length).map((a) => Object.assign(a, { kind: a.key.split(':')[0], weight: WEIGHT[a.key.split(':')[0]] * (a.key === 'window' ? 1 : 0.5 + a.rows.length / 11) })).sort((a, b) => b.weight - a.weight);
+  return list.filter((a) => a.rows.length).map((a) => Object.assign(a, { kind: a.key.split(':')[0], weight: WEIGHT[a.key.split(':')[0]] * (a.key === 'window' ? 1 : 0.5 + a.people.length / 11) })).sort((a, b) => b.weight - a.weight);
 }
 
 // ---------- who stood at a window when, as it was put out ----------
@@ -133,3 +141,11 @@ export function atGlass(F, who) {
   });
   return list;
 }
+
+// Who saw a thing done with their own eyes.
+export function saw(F, ev) {
+  if (!ev) return [];
+  return ['ada', 'peart', 'jason', 'darren', 'rita', 'haigh', 'pauline', 'brenda', 'sheila', 'ron', 'danny'].map((who) => ({ who, h: F.held(who).find((h) => h.ev === ev.id && h.how === 'saw') })).filter((x) => x.h);
+}
+// Did somebody ever pass on any of these?
+export const passedOn = (F, who, ids) => Object.keys(F.S.holds).some((w) => F.S.holds[w].some((h) => h.from === who && ids.includes(h.ev)));
