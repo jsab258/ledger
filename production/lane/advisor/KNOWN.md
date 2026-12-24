@@ -88,7 +88,7 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 - R What the town says unprompted is written ahead; live talk only when he starts it (24 Sep). A character says only what the simulation knows; rules decide, models only read. CAN, ENF
 - R A line without a voice shows as text (7 Dec). No thinking sound; after 2 s a written line (24 Nov). RUL
 - M Live talk took 2.4 to 2.6 s; invented details 30 per cent, then 7. WWH/C 2, 3
-- M Typed lines: small model 216 of 299, with six examples 274 but 1.4 s, without 0.33 s. PR/local-models/RESULTS.md. Test, never learn from it: production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl. In play on 24 Dec 57, then 65 to 67 of 100 fit (REG 18:42)
+- M Typed lines: small model 216 of 299, with six examples 274 but 1.4 s, without 0.33 s. PR/local-models/RESULTS.md. Test, never learn from it: production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl. In play on 24 Dec 57, at the end 75 of 100 fit, under 1 wrong (REG 21:05)
 - D A typed line never decides by itself; two meanings get "You what?" (B03 3.6.5, B06 6.7). Words never lay a hand on anybody (REG 24 Dec 18:42)
 - D Four lines and Leave at once (B03 3.6.6); each act reachable from lines as well as by typing (R, 25 Nov)
 - D 1,626 street lines with their rules: CW/lines/lines.json; stage 1's 1,698: production/lane/writing/stage1. R No dashes, dots or stock AI words on screen (17 Dec)
