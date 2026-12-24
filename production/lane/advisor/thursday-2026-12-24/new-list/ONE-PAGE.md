@@ -1,27 +1,30 @@
-# LEDGER: what comes, in order
+# LEDGER: what you play, and when
 
-**Goal:** one game that grows. You play every step when it stands.
+One game that grows. The dates run from likely to "wrong as usual".
 
-Hours of our sessions: first as listed, then if we are as wrong as usual.
+| You play | In 2027 |
+|---|---|
+| The evening; then your friends play it | January |
+| A lap of the whole Hook | January |
+| Steal a car, lose the police | late January to early March |
+| Shops, a night at the station, your first fight | February to April |
+| The town in rain and dark | March to early June |
+| The first week, whole | May to August |
+| A gun, in the story's fourth week | June to October |
+| The story to its end | July to November |
+| Unreal | when you say, after the evening |
 
-1. **The one evening** (125 to 250, running). The night at the window; seven new faces and voices; the whole evening; then Danny's car.
-2. **The real town** (570 to 1,110). A lap round the whole Hook. The same night by our own rules. People to follow, shops to enter, a week's money, arrest, talk with anybody, rain, the docks.
-3. **Your hands** (290 to 550). Take hold of a man. Steal a car, lose the police, fight, go unseen, break in, hold a gun.
-4. **The first week** (280 to 540). As words on a page, then Monday to Sunday.
-5. **The story** (640 to 1,300). Crew, firm, three rivals, weeks two to seven, three ends.
-6. **Unreal.** A first look: 21 hours. The rest: unknown.
+New against your sketch: cars and the chase come sooner, guns later.
 
-**I would change the order:** stealing a car and the chase come right after our own rules: by early February instead of early April. Guns wait for week four of the story.
+**The end of 2027 does not hold this way.** Unreal would get 24 weeks, or two. Your weekly allowance decides it, not your PC.
 
-**How far, at 100 hours a week from January**
-- End of June: the first whole week. If every size is right, the whole story in May. But our old list took four times its plan.
-- End of 2027: does not hold on what we know. Unreal would get 1,600 to 3,400 hours. An old guess says it needs 11,000.
+**Nobody can size:** two men grappling (failed twice), faces that speak, a town that loads while you drive, a hunting police car, fire, rain, Unreal.
 
-**The three cheapest cuts, only proposals**
-1. All streets but Quay Street stay plain until Unreal: 30 to 60 hours.
-2. Sixteen small stories and the hunt after a dead constable come after release: 70 to 145.
-3. Weeks two to seven get a picture only in Unreal; here you play them as words: 285 to 580.
+**Yours to decide**
 
-Together four to eight weeks. Only an early look at Unreal tells more.
+1. **How much is drawn before Unreal.** Advice: decide on the day you have played the first week. The later weeks could go straight to Unreal.
+2. **Poison and a bank robbery.** Advice: neither.
+3. **Money.** Nothing now. Paid voices only if ours fail your ear.
+4. **The view from the driver's seat,** which your own rule forbids. Advice: keep it, in the car only.
 
-**Nobody can size:** two bodies touching (failed twice), speaking faces, a town that loads while you drive, a police car that hunts, fire, and Unreal.
+**From you:** half an hour for most steps, six hours for the first week, twenty for the story.

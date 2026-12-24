@@ -1,0 +1,329 @@
+kind,id,name,count,paid_in_row,step
+road,quay_road,The Quay,1,X2.1c,2.1
+road,quay_street,Quay Street,1,X2.1c,2.1
+road,back_parade,Back Parade,1,X2.1c,2.1
+road,north_road,North Road,1,X2.1c,2.1
+road,chapel_lane,Chapel Lane,1,4.1.2,2.4
+road,coldstore_road,Cold Store Road,1,X2.1c,2.1
+road,dock_road,Dock Road,1,X2.1c,2.1
+road,basin_road,Basin Road,1,4.1.2,2.4
+road,basin_top,Basin Top,1,4.1.2,2.4
+road,warehouse_row,Warehouse Row,1,4.1.2,2.4
+road,yards_lane,the yards' lane,1,4.1.2,2.4
+road,ginnel,the terraces' ginnel,1,4.1.2,2.4
+road,cut_150,the warehouse cut (south),1,4.1.2,2.4
+road,cut_300,the warehouse cut (north),1,4.1.2,2.4
+road,quay_gap,the gap,1,4.1.2,2.4
+plot,qs_mickeys,Mickey's,1,4.1.1,2.13
+plot,qs_mickeys_yard,Mickey's yard,1,4.1.1,2.13
+plot,qs_laveracks,Laverack's,1,4.1.1,2.13
+plot,qs_laveracks_yard,Laverack's yard,1,4.1.1,2.13
+plot,qs_ritas,Rita's,1,4.1.1,2.13
+plot,qs_ritas_yard,Rita's yard,1,4.1.1,2.13
+plot,qs_empty_unit,the empty unit,1,4.1.1,2.13
+plot,qs_empty_unit_yard,the empty unit yard,1,4.1.1,2.13
+plot,qs_launderette,the Washeteria,1,4.1.1,2.13
+plot,qs_launderette_yard,the Washeteria yard,1,4.1.1,2.13
+plot,qs_grocer,Hook Stores,1,4.1.1,2.13
+plot,qs_grocer_yard,Hook Stores yard,1,4.1.1,2.13
+plot,qs_chandler,the chandlery,1,4.1.1,2.13
+plot,qs_chandler_yard,the chandlery's yard,1,4.1.1,2.13
+plot,qs_ada,Ada's,1,4.1.1,2.13
+plot,qs_ada_yard,Ada's yard,1,4.1.1,2.13
+plot,qs_cottage_4,4 Quay Street,1,4.1.1,2.13
+plot,qs_cottage_4_yard,4 Quay Street yard,1,4.1.1,2.13
+plot,qs_cottage_6,6 Quay Street,1,4.1.1,2.13
+plot,qs_cottage_6_yard,6 Quay Street yard,1,4.1.1,2.13
+plot,qs_pearts,Peart's,1,4.1.1,2.13
+plot,qs_pearts_yard,Peart's yard,1,4.1.1,2.13
+plot,qs_ironmonger,the ironmonger's,1,4.1.1,2.13
+plot,qs_ironmonger_yard,the ironmonger's yard,1,4.1.1,2.13
+plot,qs_copper_kettle,the Copper Kettle,1,4.1.1,2.13
+plot,qs_copper_kettle_yard,the Copper Kettle yard,1,4.1.1,2.13
+plot,qs_corner_store,the builder's store,1,4.1.1,2.13
+plot,quay_smokehouse,the smoke house,1,4.1.1,2.13
+plot,quay_snooker,the snooker hall,1,4.1.1,2.13
+plot,quay_regent,Regent House,1,4.1.1,2.13
+plot,quay_caff,Rinaldi's,1,4.1.1,2.13
+plot,quay_metcalfes,Metcalfe's,1,4.1.1,2.13
+plot,quay_secondhand,the second-hand shop,1,4.1.1,2.13
+plot,quay_chandler_store,the chandler's store,1,4.1.1,2.13
+plot,quay_ships_stores,the ship's stores,1,4.1.1,2.13
+plot,quay_net_store,the net store,1,4.1.1,2.13
+plot,quay_fish_merchants,the fish merchants' office,1,4.1.1,2.13
+plot,quay_boxing,the boxing club,1,4.1.1,2.13
+plot,quay_boxing_forecourt,the boxing club's forecourt,1,4.1.1,2.13
+plot,dock_customs,the customs house,1,4.2.3,2.17
+plot,dock_bonded,the bonded store,1,4.2.3,2.17
+plot,dock_harbour_board,the Harbour Board,1,4.2.3,2.17
+plot,dock_gate,the dock gate,1,4.2.3,2.17
+plot,dent_1,Dent's warehouse 1,1,4.2.2,2.17
+plot,dent_2,Dent's warehouse 2,1,4.2.2,2.17
+plot,dent_3,Dent's warehouse 3,1,4.2.2,2.17
+plot,dent_4,Dent's warehouse 4,1,4.2.2,2.17
+plot,dock_gate_sheds,the dock gate's sheds,1,4.2.3,2.17
+plot,cold_stores,the Old Basin Cold Stores,1,4.2.2,2.17
+plot,lot,the used-car lot,1,5.3.1,2.15
+plot,lot_hut,the lot's hut,1,5.3.1,2.15
+plot,cs_garage,Holt's garage,1,4.2.2,2.17
+plot,cs_house_2,5 Cold Store Road,1,4.2.2,2.17
+plot,cs_house_3,7 Cold Store Road,1,4.2.2,2.17
+plot,cs_house_4,9 Cold Store Road,1,4.2.2,2.17
+plot,cs_house_5,11 Cold Store Road,1,4.2.2,2.17
+plot,cs_house_6,13 Cold Store Road,1,4.2.2,2.17
+plot,cs_house_7,15 Cold Store Road,1,4.2.2,2.17
+plot,cs_house_8,17 Cold Store Road,1,4.2.2,2.17
+plot,cs_house_9,19 Cold Store Road,1,4.2.2,2.17
+plot,cs_agar,Agar's agents,1,4.2.2,2.17
+plot,cs_workshop_1,the workshop,1,4.2.2,2.17
+plot,cs_workshop_2,the workshop,1,4.2.2,2.17
+plot,basin_wh_1,Basin Road warehouse 1,1,4.2.2,2.17
+plot,basin_wh_2,Basin Road warehouse 2,1,4.2.2,2.17
+plot,basin_wh_3,Basin Road warehouse 3,1,4.2.2,2.17
+plot,basin_wh_4,Basin Road warehouse 4,1,4.2.2,2.17
+plot,basin_wh_5,Basin Road warehouse 5,1,4.2.2,2.17
+plot,iveson_yard,Iveson's yard,1,4.2.2,2.17
+plot,iveson_hut,Iveson's hut,1,4.2.2,2.17
+plot,burned_warehouse,the burned warehouse,1,4.2.2,2.17
+plot,bt_wh_3,3 Basin Top,1,4.2.2,2.17
+plot,bt_wh_7,7 Basin Top,1,4.2.2,2.17
+plot,bt_wh_9,9 Basin Top,1,4.2.2,2.17
+plot,nr_2,2 North Road,1,5.3.1,2.15
+plot,nr_4,4 North Road,1,5.3.1,2.15
+plot,nr_6,6 North Road,1,5.3.1,2.15
+plot,nr_8,8 North Road,1,5.3.1,2.15
+plot,nr_10,10 North Road,1,5.3.1,2.15
+plot,nr_12,12 North Road,1,5.3.1,2.15
+plot,nr_14,14 North Road,1,5.3.1,2.15
+plot,nr_wayne,Harrison's,1,5.3.1,2.15
+plot,nr_18,18 North Road,1,5.3.1,2.15
+plot,nr_20,20 North Road,1,5.3.1,2.15
+plot,nr_22,22 North Road,1,5.3.1,2.15
+plot,nr_24,24 North Road,1,5.3.1,2.15
+plot,nr_26,26 North Road,1,5.3.1,2.15
+plot,nr_28,28 North Road,1,5.3.1,2.15
+plot,nr_30,30 North Road,1,5.3.1,2.15
+plot,nr_32,32 North Road,1,5.3.1,2.15
+plot,nr_34,34 North Road,1,5.3.1,2.15
+plot,nr_corner_shop,the corner shop,1,5.3.1,2.15
+plot,nr_38,38 North Road,1,5.3.1,2.15
+plot,nr_40,40 North Road,1,5.3.1,2.15
+plot,nr_42,42 North Road,1,5.3.1,2.15
+plot,nr_44,44 North Road,1,5.3.1,2.15
+plot,nr_46,46 North Road,1,5.3.1,2.15
+plot,nr_48,48 North Road,1,5.3.1,2.15
+plot,nr_50,50 North Road,1,5.3.1,2.15
+plot,nr_52,52 North Road,1,5.3.1,2.15
+plot,nr_54,54 North Road,1,5.3.1,2.15
+plot,nr_56,56 North Road,1,5.3.1,2.15
+plot,nr_58,58 North Road,1,5.3.1,2.15
+plot,nr_60,60 North Road,1,5.3.1,2.15
+plot,nr_62,62 North Road,1,5.3.1,2.15
+plot,nr_64,64 North Road,1,5.3.1,2.15
+plot,nr_66,66 North Road,1,5.3.1,2.15
+plot,nr_68,68 North Road,1,5.3.1,2.15
+plot,nr_1,1 North Road,1,5.3.1,2.15
+plot,nr_3,3 North Road,1,5.3.1,2.15
+plot,nr_5,5 North Road,1,5.3.1,2.15
+plot,nr_7,7 North Road,1,5.3.1,2.15
+plot,nr_9,9 North Road,1,5.3.1,2.15
+plot,nr_builders,the builders' merchant,1,5.3.1,2.15
+plot,nr_13,13 North Road,1,5.3.1,2.15
+plot,nr_15,15 North Road,1,5.3.1,2.15
+plot,nr_17,17 North Road,1,5.3.1,2.15
+plot,nr_19,19 North Road,1,5.3.1,2.15
+plot,nr_21,21 North Road,1,5.3.1,2.15
+plot,nr_23,23 North Road,1,5.3.1,2.15
+plot,nr_25,25 North Road,1,5.3.1,2.15
+plot,nr_27,27 North Road,1,5.3.1,2.15
+plot,nr_old_pub,the Mariner (boarded),1,5.3.1,2.15
+plot,nr_31,31 North Road,1,5.3.1,2.15
+plot,nr_33,33 North Road,1,5.3.1,2.15
+plot,nr_35,35 North Road,1,5.3.1,2.15
+plot,nr_37,37 North Road,1,5.3.1,2.15
+plot,nr_39,39 North Road,1,5.3.1,2.15
+plot,nr_41,41 North Road,1,5.3.1,2.15
+plot,nr_43,43 North Road,1,5.3.1,2.15
+plot,nr_45,45 North Road,1,5.3.1,2.15
+plot,nr_47,47 North Road,1,5.3.1,2.15
+plot,nr_49,49 North Road,1,5.3.1,2.15
+plot,cammack_lockups_s,Cammack's lock-ups (south court),1,5.3.1,2.15
+plot,cammack_lockups,Cammack's lock-ups,1,5.3.1,2.15
+plot,nr_53,53 North Road,1,5.3.1,2.15
+plot,nr_55,55 North Road,1,5.3.1,2.15
+plot,nr_57,57 North Road,1,5.3.1,2.15
+plot,bp_chippy,Dobson's,1,4.1.1,2.13
+plot,bp_house_3,3 Back Parade,1,4.1.1,2.13
+plot,bp_house_5,5 Back Parade,1,4.1.1,2.13
+plot,chapel,the chapel,1,5.3.1,2.15
+plot,chapel_forecourt,the chapel's yard,1,5.3.1,2.15
+plot,chapel_hall,the chapel hall,1,5.3.1,2.15
+plot,priests_house,the priest's house,1,5.3.1,2.15
+plot,cl_barber,the barber,1,5.3.1,2.15
+plot,cl_7,7 Chapel Lane,1,5.3.1,2.15
+plot,cl_9,9 Chapel Lane,1,5.3.1,2.15
+plot,cl_11,11 Chapel Lane,1,5.3.1,2.15
+plot,cl_13,13 Chapel Lane,1,5.3.1,2.15
+plot,cl_15,15 Chapel Lane,1,5.3.1,2.15
+plot,cl_17,17 Chapel Lane,1,5.3.1,2.15
+plot,cl_19,19 Chapel Lane,1,5.3.1,2.15
+plot,cl_21,21 Chapel Lane,1,5.3.1,2.15
+plot,cl_23,the retired doctor's,1,5.3.1,2.15
+plot,cl_25,25 Chapel Lane,1,5.3.1,2.15
+plot,cl_27,27 Chapel Lane,1,5.3.1,2.15
+plot,cl_29,29 Chapel Lane,1,5.3.1,2.15
+plot,cl_31,31 Chapel Lane,1,5.3.1,2.15
+plot,cl_33,33 Chapel Lane,1,5.3.1,2.15
+plot,cl_35,35 Chapel Lane,1,5.3.1,2.15
+plot,school,the school (closed),1,5.3.1,2.15
+plot,school_yard,the school yard,1,5.3.1,2.15
+plot,cl_4,4 Chapel Lane,1,5.3.1,2.15
+plot,cl_6,6 Chapel Lane,1,5.3.1,2.15
+plot,cl_8,8 Chapel Lane,1,5.3.1,2.15
+plot,cl_10,10 Chapel Lane,1,5.3.1,2.15
+plot,cl_12,12 Chapel Lane,1,5.3.1,2.15
+plot,cl_14,14 Chapel Lane,1,5.3.1,2.15
+plot,cl_16,16 Chapel Lane,1,5.3.1,2.15
+plot,cl_18,18 Chapel Lane,1,5.3.1,2.15
+plot,cl_20,20 Chapel Lane,1,5.3.1,2.15
+plot,cl_22,22 Chapel Lane,1,5.3.1,2.15
+plot,cl_24,24 Chapel Lane,1,5.3.1,2.15
+plot,allotments,the allotments,1,5.3.1,2.15
+plot,pigeon_loft,the pigeon loft,1,5.3.1,2.15
+plot,cl_w_0,101 Chapel Lane,1,5.3.1,2.15
+plot,cl_w_1,103 Chapel Lane,1,5.3.1,2.15
+plot,cl_w_2,105 Chapel Lane,1,5.3.1,2.15
+plot,cl_w_3,107 Chapel Lane,1,5.3.1,2.15
+plot,cl_w_4,109 Chapel Lane,1,5.3.1,2.15
+plot,cl_w_5,111 Chapel Lane,1,5.3.1,2.15
+plot,cl_w_6,113 Chapel Lane,1,5.3.1,2.15
+plot,ferry_landing,the ferry landing,1,4.2.1,4.2
+plot,landing_shelter,the landing shelter,1,4.2.1,4.2
+plot,ice_hut,the ice hut,1,4.2.1,4.2
+plot,tea_stall,the tea stall,1,4.2.3,2.17
+room,mickeys_office,"Mickey's office, the front room",1,4.3.1,1.1
+room,mickeys_back_room,"Mickey's back room (kettle, the tin)",1,X2.16a,2.16
+room,mickeys_inner_office,Mickey's inner office (locked since he died),1,X2.16a,2.16
+room,mickeys_stair_hall,The stair hall and stair to the flat,1,X2.16a,2.16
+room,flat_kitchen,The flat: kitchen and landing (stair head),1,X2.16a,2.16
+room,flat_living,The flat: front room,1,X2.16a,2.16
+room,flat_bedroom,The flat: bedroom (Tom's),1,X2.16a,2.16
+room,mickeys_yard,Mickey's yard,1,X2.16a,2.16
+room,mickeys_wc,Mickey's office toilet (the WC in the yard),1,X2.16a,2.16
+room,caff,Rinaldi's caff,1,4.3.3,2.7
+room,caff_back,Rinaldi's: the kitchen and store,1,4.3.3,2.7
+room,ritas_shop,Rita's pawn: the shop,1,4.3.3,2.7
+room,ritas_back_room,Rita's back room (the fence),1,4.3.3,2.7
+room,metcalfes_shop,Metcalfe's: the coin shop that sells no coins,1,4.3.3,2.7
+room,metcalfes_back,Metcalfe's: the back room (his collection),1,4.3.3,2.7
+room,ada_front_room,Ada's front room,1,X2.16a,2.16
+room,ada_kitchen,Ada's kitchen,1,X2.16a,2.16
+room,laveracks_front,Laverack's fish shop,1,4.3.3,2.7
+room,laveracks_back,Laverack's back: the cold store and gutting room,1,4.3.3,2.7
+room,launderette_front,the Washeteria (launderette),1,4.3.3,2.7
+room,launderette_back,the Washeteria: the boiler and the sorting room,1,4.3.3,2.7
+room,grocer_front,Hook Stores (the grocer),1,4.3.3,2.7
+room,grocer_back,Hook Stores: the stockroom,1,4.3.3,2.7
+room,newsagent_front,Peart's (newsagent and tobacconist),1,4.3.3,2.7
+room,newsagent_back,Peart's: the back room,1,4.3.3,2.7
+room,ironmonger_front,the ironmonger's,1,4.3.3,2.7
+room,ironmonger_back,the ironmonger's stockroom,1,4.3.3,2.7
+room,chandlery,the ship's chandler,1,4.3.3,2.7
+room,tea_room,the Copper Kettle (tea room),1,4.3.3,2.7
+room,chip_shop,Dobson's chip shop,1,4.3.3,2.7
+room,iveson_yard,Iveson's yard,1,4.3.5,2.16
+room,iveson_hut,Iveson's hut by the weighbridge,1,4.3.5,2.16
+room,chapel,the chapel,1,X2.16a,2.16
+room,chapel_hall,the chapel hall,1,X2.16a,2.16
+room,priests_front_room,the priest's house: front room,1,X2.16a,2.16
+room,barber,the barber's,1,X2.16a,2.16
+room,doctor_front_room,the retired doctor's front room,1,X2.16a,2.16
+room,pigeon_loft,the pigeon loft,1,X2.16a,2.16
+room,boxing_hall,the boxing club hall,1,X2.16a,2.16
+room,snooker_hall,the snooker hall,1,X2.16a,2.16
+room,regent_hall,Regent House: the hall,1,X2.16a,2.16
+room,regent_room_2,Regent House: a lodger's room,1,X2.16a,2.16
+room,secondhand_shop,the second-hand shop,1,X2.16a,2.16
+room,secondhand_store,the second-hand shop: the store,1,X2.16a,2.16
+room,waynes_pawn,Harrison's pawn (Wayne Harrison),1,X2.16a,2.16
+room,waynes_back_room,Harrison's back room,1,X2.16a,2.16
+room,harbour_board_counter,the Harbour Board: the counter hall,1,X2.17a,2.17
+room,garage_workshop,Holt's garage: the workshop,1,X2.17a,2.17
+room,garage_office,Holt's garage: the office,1,X2.17a,2.17
+room,home_nr_12,12 North Road: front room,1,X2.16a,2.16
+room,home_cl_9,9 Chapel Lane: front room,1,X2.16a,2.16
+room,home_qs_cottage_6,6 Quay Street: front room,1,X2.16a,2.16
+room,home_cs_house_3,3 Cold Store Road: front room,1,X2.16a,2.16
+room,dent_warehouse_office,Dent's warehouse: the office,1,X2.17a,2.17
+room,burned_warehouse_shell,the burned warehouse: the shell,1,X2.17a,2.17
+room,net_loft,the net loft,1,X2.17a,2.17
+room,cold_store_office,the Old Basin Cold Stores: the office,1,X2.17a,2.17
+room,chandler_store,the chandler's store (the old hall's back),1,X2.17a,2.17
+room,fish_merchants_office,the fish merchants' office,1,X2.17a,2.17
+room,widow_net_store,the Widow's net store (ground floor),1,X5.4b,5.4
+room,widow_dock_office,the Widow's dock office (over the net store),1,X5.4b,5.4
+room,agar_front_office,Agar's agents: the front office,1,X5.4b,5.4
+room,agar_back_room,Agar's agents: the back room (his papers),1,X5.4b,5.4
+room,cammack_lockup,"Cammack's end lock-up (north court, bay on d_lockup_3)",1,X5.4b,5.4
+place to walk into,qs_mickeys,Mickey's,1,4.3.1,1.1
+place to walk into,qs_laveracks,Laverack's,1,4.3.3,2.7
+place to walk into,qs_ritas,Rita's,1,4.3.3,2.7
+place to walk into,qs_launderette,the Washeteria,1,4.3.3,2.7
+place to walk into,qs_grocer,Hook Stores,1,4.3.3,2.7
+place to walk into,qs_chandler,the chandlery,1,4.3.3,2.7
+place to walk into,qs_ada,Ada's,1,X2.16a,2.16
+place to walk into,qs_pearts,Peart's,1,4.3.3,2.7
+place to walk into,qs_ironmonger,the ironmonger's,1,4.3.3,2.7
+place to walk into,qs_copper_kettle,the Copper Kettle,1,4.3.3,2.7
+place to walk into,quay_snooker,the snooker hall,1,X2.16a,2.16
+place to walk into,quay_regent,Regent House,1,X2.16a,2.16
+place to walk into,quay_caff,Rinaldi's,1,4.3.3,2.7
+place to walk into,quay_metcalfes,Metcalfe's,1,4.3.3,2.7
+place to walk into,quay_secondhand,the second-hand shop,1,X2.16a,2.16
+place to walk into,quay_net_store,the net store,1,X5.4b,5.4
+place to walk into,quay_boxing,the boxing club,1,X2.16a,2.16
+place to walk into,dock_harbour_board,the Harbour Board,1,X2.17a,2.17
+place to walk into,cs_garage,Holt's garage,1,X2.17a,2.17
+place to walk into,cs_agar,Agar's agents,1,X5.4b,5.4
+place to walk into,iveson_yard,Iveson's yard,1,4.3.5,2.16
+place to walk into,iveson_hut,Iveson's hut,1,4.3.5,2.16
+place to walk into,nr_wayne,Harrison's,1,X2.16a,2.16
+place to walk into,cammack_lockups,Cammack's lock-ups,1,X5.4b,5.4
+place to walk into,bp_chippy,Dobson's,1,4.3.3,2.7
+place to walk into,chapel,the chapel,1,X2.16a,2.16
+place to walk into,chapel_hall,the chapel hall,1,X2.16a,2.16
+place to walk into,priests_house,the priest's house,1,X2.16a,2.16
+place to walk into,cl_barber,the barber,1,X2.16a,2.16
+place to walk into,cl_23,the retired doctor's,1,X2.16a,2.16
+place to walk into,pigeon_loft,the pigeon loft,1,X2.16a,2.16
+scene room off the walked map,station_counter,the police station: front counter,1,4.3.7,2.10
+scene room off the walked map,station_interview,the police station: interview room,1,4.3.7,2.10
+scene room off the walked map,station_cell,the police station: a cell,1,4.3.7,2.10
+scene room off the walked map,station_records,the police station: records room and back door,1,4.3.7,2.10
+scene room off the walked map,infirmary_ward,the Infirmary: a ward and its door,1,4.3.8,3.6
+scene room off the walked map,licensing_committee,the licensing committee,1,X5.5d,5.5
+scene room off the walked map,council_counter,the council's counter,1,X5.5d,5.5
+scene room off the walked map,bank_manager,the bank manager's room,1,X5.9a,5.9
+scene room off the walked map,solicitor,the solicitor's office,1,X5.9a,5.9
+scene room off the walked map,magistrates,the magistrates' court,1,X5.14b,5.14
+scene room off the walked map,remand_visit,the visiting room,1,X5.14b,5.14
+scene room off the walked map,custom_house,the Custom House: a room with a table,1,X5.14b,5.14
+counted group,lamp_columns,street lamps,91,X2.4b,2.4
+counted group,name_plates,street name plates,20,4.1.3,2.4
+counted group,landmarks,landmarks,16,4.1.3,2.4
+counted group,phone_boxes,phone boxes,3,INV-25,2.9
+counted group,vault_places,low walls to vault,6,1.1.8,3.5
+counted group,climb_places,set climbing places,5,1.1.8,3.5
+counted group,roof_ways,flat roofs one can walk,3,1.1.8,3.5
+counted group,quay_ladders,ladders down the quay wall,31,4.2.4,3.8
+counted group,bollards,bollards,94,4.4,2.13
+counted group,street_furniture,street furniture,6,4.4,2.13
+counted group,shelters,places out of the rain,17,2.1.4,2.14
+counted group,fishing_spots,fishing spots,3,7.16,5.8
+counted group,cab_ranks,cab ranks,3,2.15.2,5.3
+counted group,turf_posts,posts to hold,3,RT2-09,5.9
+counted group,rival_bases,rival bases,3,X5.4b,5.4
+counted group,police_points,points of the beat,9,2.6.1,2.9
+counted group,soft_edges,edges of the map,2,4.1.4,2.1
+counted group,floodlights,floodlights,4,X2.4b,2.4
+counted group,doors,doors,201,G14,3.10

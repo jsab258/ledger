@@ -1,0 +1,74 @@
+verb,what,part,step,light_first_in_step
+walk,"walk, run, walk slowly, turn",1.1.1,1.1,
+crouch,crouch,1.1.1+2,3.9,
+vault,vault or climb at a set place,1.1.8,3.5,
+sit,"sit, lean, stand about",1.1.7,3.9,1.1
+smoke,smoke,1.1.7,3.9,1.1
+wait,wait or sleep,7.11,1.3,1.1
+watch,look at the watch,6.1.5,1.3,1.1
+hide,hide,1.1.5,3.9,3.5
+follow,follow,1.1.6,3.9,
+flee,"run off, back off",1.5.1,3.5,
+chase,"chase a runner, collar him",1.5.2,3.5,
+pick,the pick,6.6,2.6,1.1
+manners,"nod, greet, hard look, shove, call",1.4.7,2.6,1.3
+horn,sound the horn,1.2.11,1.3,
+talk-ask,"question about a person, place, deed or thing; an ask for a thing or a",6.7,1.1,
+talk-agree,"agree, yes",3.6.5,1.3,1.1
+talk-refuse,"refuse, no",3.6.5,1.3,1.1
+talk-offer,"offer money he carries, for a thing or an act",1.4.5,1.1,
+talk-threaten,"threaten a deed against a person or thing, unless",1.4.5,1.1,
+talk-promise,promise a deed by when,RT-14,1.3,1.1
+talk-claim,"claim a person did a deed, is a role or relation, or a place or thing ",6.2.8,2.12,1.3
+talk-insult,insult,RT-14,1.3,1.1
+talk-smalltalk,small talk,RT-14,1.3,1.1
+talk-leave,leave,6.7,1.1,
+ring,ring,RT2-19,2.9,1.1
+order,order a man at his side,1.7.1,4.2,3.7
+send,send a named man to do any act,1.7.2,5.2,
+board,place a car on the board,1.7.3,5.3,1.3
+use,use,1.6.8,1.1,
+lock,lock or unlock with a key,G14,3.10,1.1
+force,force,1.6.1,3.10,1.1
+search,search,1.6.2,3.10,3.7
+take,take,1.6.2,3.10,3.7
+drop,drop or put down,1.6.9,2.8,1.1
+put,put in or stash,1.6.9,2.8,1.1
+carry,carry,1.1.4,1.4,1.1
+drag,drag a person down,CS-16,5.12,3.8
+give,give or hand over money,2.7.1,2.8,1.3
+buy,"buy at a counter, sell or fence",2.7.5,2.7,1.3
+read,"read a letter, a paper, a timetable, the Ledger",6.10,4.5,4.2
+map,look at the paper map,6.3,2.12,
+torch,switch a torch on or off,1.6.12,3.10,1.1
+coat,change the coat,1.4.4,3.10,3.9
+lift,lift from or plant into a pocket or bag,1.6.13,3.10,
+break,break by hand,1.6.14,1.1,
+burn,burn or set fire,CS-22,3.11,
+mark,mark a surface,1.6.14+2,3.11,
+thingact,the thing-acts table,1.6.8+2,3.11,3.10
+throw,throw a thing,1.4.8,3.9,
+dispose,get rid of,1.6.7,3.10,1.4
+strike,strike,1.3.1,3.6,
+guard,guard and slip,1.3.2,3.6,
+counter,counter,1.3.2,3.6,
+pull,pull a blow,CS-03,3.6,
+grab,grab,CS-08,3.1,
+yield,yield,1.3.4,3.6,1.1
+helpup,"help up a downed man, or leave him",1.3.9,3.6,
+finish,finish a man down,RT2-11,3.8,
+hold,hold a person,G17,3.11,3.1
+weapon,draw and use a carried weapon,1.3.6,3.7,
+shoot,"draw, aim and fire a gun",RT-10,3.12,
+reload,reload a gun round by round,1.3.10,3.12,
+street,use the street,1.3.5,3.7,3.1
+drive,drive,1.2.1,1.1,
+lookbehind,look behind from the car,1.2.2+2,3.3,
+getin,get in or out,1.2.3,1.1,
+boot,open or shut the boot; put in or take out,GV-01,3.2,
+ride,ride as a passenger and skip the ride,1.2.8,5.3,
+enter,write a line in a book he keeps or is handed,2.7.1,2.8,1.3
+write,"write a letter, a note or a tip",G21,2.12,2.1
+knock,knock at a door,1.6.1,3.10,1.1
+give-thing,give a thing he carries to a person,G07,2.3,1.3
+show,show a thing or paper to a person,1.6.2,3.10,3.7
