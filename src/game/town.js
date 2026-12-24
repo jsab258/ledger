@@ -19,7 +19,7 @@ import { clamp } from '../util.js';
 import { KINDS } from '../kinds.js';
 import { remember } from '../events.js';
 import { RULES } from '../rules.js';
-import { AREA_OF_ROOM, AREA_OF_ZONE } from './tune/town.js';
+import { AREA_OF_ROOM, AREA_OF_ZONE, PLACE_OF_ROOM, PLACE_OF_AREA, NOWHERE } from './tune/town.js';
 import wasmBytes from './sim/one-sim.wasm';
 import castJson from './sim/hook-cast.txt';
 import { openTown, openTownFromOldSave, PROTOTYPE_TO_CAST, CAST_TO_PROTOTYPE, PROTOTYPE_ACTS, NightAnswer, WeekAnswer } from './sim/one-sim-bridge.mjs';
@@ -49,7 +49,7 @@ const townCode = () =>
     }
     return code;
   }));
-const S = { town: null, opening: null, queue: [], fault: null, gen: 0, lost: null, hours: 0 };
+const S = { where: new Map(), town: null, opening: null, queue: [], fault: null, gen: 0, lost: null, hours: 0 };
 const X = () => G.x.town;
 
 export const townReady = () => S.opening || Promise.resolve(!!S.town);
@@ -121,10 +121,30 @@ export function townSpentMs() {
   spentMs = 0;
   return ms;
 }
+// WHERE THE PAGE HAS ITS PEOPLE, for the real town's talk (24 December 2026). The town passed its news by its own
+// timetable, and the page walks its people by another: of 51 tellings 51 were between two who were not together. Now
+// the page keeps a record of where everybody of both casts stood at each round of the talk (every six game minutes,
+// also through a night slept away), and the town asks it for that round's minute. Nobody tells anybody anything unless
+// their two bodies are in one room, or out of doors within talking range, or they are on the telephone to each other.
+const ROUND = num('tech.gossip_pass_game_min');
+const BOTH = Object.keys(PROTOTYPE_TO_CAST);
+function whereabouts(now) {
+  const r = Math.floor(now / ROUND) * ROUND;
+  if (S.where.has(r)) return;
+  S.where.set(r, { bodies: BOTH.map((id) => bodyOf(G.people[id])).filter(Boolean), calls: [] });
+  for (const k of S.where.keys()) if (S.where.size > T.whereaboutsKeptRounds) S.where.delete(k);
+}
+function bodyOf(P) {
+  if (!P) return null;
+  const away = P.dead || P.down || P.gone || P.space === 'off' || P.space === 'home';
+  return { id: P.id, place: away ? NOWHERE : (PLACE_OF_ROOM[P.space] ?? (P.space === 'street' ? PLACE_OF_AREA[areaNow(P.x, P.z, 'street')] : null) ?? NOWHERE), space: away ? '' : P.space, x: P.x, z: P.z };
+}
+const whereAt = (minute) => S.where.get(Math.floor(minute / ROUND) * ROUND) || null;
 function sync() {
   if (!S.town || G.t < S.town.now()) return;
   const t0 = watch();
-  const hours = S.town.tick(G.t, areaNow());
+  whereabouts(G.t);
+  const hours = S.town.tick(G.t, areaNow(), whereAt);
   for (const h of hours) hour(h);
   spentMs += watch() - t0;
 }
@@ -218,6 +238,8 @@ register({
   loaded(x) {
     const gen = ++S.gen;
     S.queue = [];
+    S.where = new Map();
+    G.hooks.whereabouts = whereabouts;
     S.lost = null;
     G.hooks.sighted = sighted;
     G.hooks.acted = actHeard; // every system hears the acts it acts on, by family (act.crime and the others below)

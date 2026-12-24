@@ -330,9 +330,52 @@ namespace LedgerCore
 			return PlaceOf(Id, Day, Hour, Place) ? Place : std::string();
 		}
 
+		// ---- the timetable and the body (CastDay.cs, 24 December 2026) ----
+		// Where the game has a body for somebody, that is where he is: said for
+		// the hour it is, before each round and each hour's steps. For every
+		// other hour, and everybody it has no body for, the timetable stands.
+
+		/// The game knows nothing more of where anybody is: the timetable again.
+		void NoBodies() { Bodies.clear(); Calls.clear(); bCalls = false; }
+
+		/// WHERE SOMEBODY'S BODY IS in this hour (CastDay.cs BodyIs): the place
+		/// of the file it stands at (Off for none of them), the game's own name for
+		/// the space it is in (a room; Street, out of doors; empty, at home or
+		/// away), and metres in the game's own map. The place is for whoever has no
+		/// body; between two bodies the space and the metres decide.
+		static const char* Street() { return "street"; }
+		bool BodyIs(const std::string& Id, int Day, int Hour, const std::string& Place, const std::string& Space, double X, double Z)
+		{
+			if (Daily.find(Id) == Daily.end() || (Place != Off() && PlaceAt.find(Place) == PlaceAt.end())) return false;
+			if (!std::isfinite(X) || !std::isfinite(Z)) return false;
+			Body B;
+			B.Hour = HourIndex(Day, Hour); B.Place = Place; B.Space = Space; B.X = X; B.Z = Z;
+			Bodies[Id] = B;
+			return true;
+		}
+
+		/// TWO PEOPLE ARE ON THE TELEPHONE TO EACH OTHER in this hour, until CallsAreOver.
+		bool CallIs(const std::string& A, const std::string& B, int Day, int Hour)
+		{
+			if (A == B || Daily.find(A) == Daily.end() || Daily.find(B) == Daily.end()) return false;
+			if (!bCalls || CallsHour != HourIndex(Day, Hour)) { Calls.clear(); bCalls = true; CallsHour = HourIndex(Day, Hour); }
+			Calls.insert(PairKey(A, B));
+			return true;
+		}
+		void CallsAreOver() { Calls.clear(); bCalls = false; }
+
 		/// The same, false for somebody not in the cast: a place may be
 		/// named "" and is then a place like any other (the independent check).
+		/// Where the game has his body in this hour, else his timetable's.
 		bool PlaceOf(const std::string& Id, int Day, int Hour, std::string& Place) const
+		{
+			const Body* B = BodyOf(Id, Day, Hour);
+			if (B != nullptr) { Place = B->Place; return true; }
+			return RoutinePlaceOf(Id, Day, Hour, Place);
+		}
+
+		/// The timetable alone, whatever the game has walked (CastDay.cs RoutinePlaceOf).
+		bool RoutinePlaceOf(const std::string& Id, int Day, int Hour, std::string& Place) const
 		{
 			std::map<std::string, Routine>::const_iterator D = Daily.find(Id);
 			if (D == Daily.end()) return false;
@@ -358,19 +401,23 @@ namespace LedgerCore
 		}
 
 		/// Both on the street and within talking range: the game's own rule.
+		/// WHERE THE GAME HAS BODIES FOR BOTH, their bodies decide: in one room,
+		/// or out of doors within talking range; and on the telephone to each other
+		/// they are together wherever they stand (CastDay.cs, 24 December 2026).
 		bool Together(const std::string& A, const std::string& B, int Day, int Hour) const
 		{
-			double Ax = 0, Az = 0, Bx = 0, Bz = 0;
-			if (!Where(A, Day, Hour, Ax, Az) || !Where(B, Day, Hour, Bx, Bz)) return false;
-			const double Dx = Ax - Bx, Dz = Az - Bz;
-			if (std::sqrt(Dx * Dx + Dz * Dz) > TalkRangeM) return false;
-			// NO TALK THROUGH A WALL (CastDay.cs, the review's D): in the same area,
-			// or both out on the pavement.
-			std::string Pa, Pb, Aa, Ab;
-			PlaceOf(A, Day, Hour, Pa);
-			PlaceOf(B, Day, Hour, Pb);
-			const bool bSameArea = AreaOf(Pa, Aa) && AreaOf(Pb, Ab) && Aa == Ab;
-			return bSameArea || (!IsInside(Pa) && !IsInside(Pb));
+			if (bCalls && CallsHour == HourIndex(Day, Hour) && Calls.count(PairKey(A, B)) > 0) return true;
+			const Body* Ba = BodyOf(A, Day, Hour);
+			const Body* Bb = BodyOf(B, Day, Hour);
+			if (Ba != nullptr && Bb != nullptr)
+			{
+				if (Ba->Space.empty() || Ba->Space != Bb->Space) return false;   // at home, away, or in two rooms
+				if (Ba->Space != Street()) return true;                          // one room
+				const double Mx = Ba->X - Bb->X, Mz = Ba->Z - Bb->Z;
+				return std::sqrt(Mx * Mx + Mz * Mz) <= TalkRangeM;
+			}
+			std::string Pa, Pb;
+			return PlaceOf(A, Day, Hour, Pa) && PlaceOf(B, Day, Hour, Pb) && PlacesMeet(Pa, Pb);
 		}
 
 		/// A place inside a building (CastDay.cs IsInside).
@@ -381,7 +428,7 @@ namespace LedgerCore
 			int N = 0;
 			for (int D = 0; D < 7; ++D)
 				for (int H = 0; H < 24; ++H)
-					if (Together(A, B, D, H)) ++N;
+					if (RoutinesMeet(A, B, D, H)) ++N;
 			return N;
 		}
 
@@ -390,7 +437,7 @@ namespace LedgerCore
 			int N = 0;
 			for (int D = 0; D < 7; ++D)
 				for (int H = 0; H < 24; ++H)
-					if (Together(A, B, D, H)) { ++N; break; }
+					if (RoutinesMeet(A, B, D, H)) { ++N; break; }
 			return N;
 		}
 
@@ -680,6 +727,38 @@ namespace LedgerCore
 		}
 
 	private:
+		// The game's bodies and calls, for the one hour each was said for (never in a save: the game says it again).
+		struct Body { long long Hour; std::string Place, Space; double X, Z; Body() : Hour(0), X(0.0), Z(0.0) {} };
+		std::map<std::string, Body> Bodies;
+		std::set<std::string> Calls;
+		bool bCalls = false;
+		long long CallsHour = 0;
+		static long long HourIndex(int Day, int Hour) { return (long long)Day * 24 + Hour; }
+		static std::string PairKey(const std::string& A, const std::string& B) { return A < B ? A + "|" + B : B + "|" + A; }
+		const Body* BodyOf(const std::string& Id, int Day, int Hour) const
+		{
+			const std::map<std::string, Body>::const_iterator It = Bodies.find(Id);
+			return It != Bodies.end() && It->second.Hour == HourIndex(Day, Hour) ? &It->second : nullptr;
+		}
+		// Two places within talking range, in the same area or both out on the
+		// pavement: never through a wall (CastDay.cs PlacesMeet).
+		bool PlacesMeet(const std::string& Pa, const std::string& Pb) const
+		{
+			if (Pa == Off() || Pb == Off()) return false;
+			const std::map<std::string, std::pair<double, double> >::const_iterator Wa = PlaceAt.find(Pa), Wb = PlaceAt.find(Pb);
+			if (Wa == PlaceAt.end() || Wb == PlaceAt.end()) return false;
+			const double Dx = Wa->second.first - Wb->second.first, Dz = Wa->second.second - Wb->second.second;
+			if (std::sqrt(Dx * Dx + Dz * Dz) > TalkRangeM) return false;
+			std::string Aa, Ab;
+			const bool bSameArea = AreaOf(Pa, Aa) && AreaOf(Pb, Ab) && Aa == Ab;
+			return bSameArea || (!IsInside(Pa) && !IsInside(Pb));
+		}
+		bool RoutinesMeet(const std::string& A, const std::string& B, int Day, int Hour) const
+		{
+			std::string Pa, Pb;
+			return RoutinePlaceOf(A, Day, Hour, Pa) && RoutinePlaceOf(B, Day, Hour, Pb) && PlacesMeet(Pa, Pb);
+		}
+
 		std::map<std::string, std::pair<double, double> > PlaceAt;
 		std::map<std::string, double> BodyXAt;   // the place's optional "body_x_m"
 		std::map<std::string, std::string> Said, AreaOfPlace, WithinOf, Name, Role, Called, Circle;

@@ -404,6 +404,14 @@ namespace LedgerCore
 		{
 			if (G == nullptr || bNeverToPolice || O == Offence::Suspicious || G->Leashed) return false;
 			if (Topic != nullptr && G->SuppressedHas(*Topic) && O != Offence::Killing) return false;
+			if (Topic != nullptr && G->NoReport.count(*Topic) > 0) return false;   // stopped by him: no report, whatever the street hears
+			// Somebody whose temper is known is weighed by it (Folk::WouldReport; PoliceFile.cs).
+			if (G->TemperOf)
+			{
+				const double Serious = O == Offence::Killing ? 1.0 : O == Offence::Wounding || O == Offence::Robbery ? 0.7 : O == Offence::Assault ? 0.5 : O == Offence::Damage ? 0.3 : 0.0;
+				return !(bVictim && O == Offence::Killing)
+					&& Folk::WouldReport(G->TemperOf->Law, G->TemperOf->Nerve, G->Loyalty, Serious, G->TemperOf->bOnOwnStreet && O == Offence::Damage, bVictim);
+			}
 			if (bVictim)
 			{
 				if (O == Offence::Killing) return false;

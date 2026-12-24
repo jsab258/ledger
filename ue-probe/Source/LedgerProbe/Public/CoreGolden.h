@@ -40,6 +40,7 @@
 #include "GameTime.h"
 #include "Gossip.h"
 #include "GossipFuzz.h"
+#include "FolkRows.h"
 #include "SaveCodec.h"
 #include "MemoryStore.h"
 #include "Observation.h"
@@ -6520,6 +6521,11 @@ inline Answer TellRow(const std::vector<std::string>& F)
 		else if (Fn == "GossipFuzz")
 		{
 			A = GossipFuzzRow(F);
+		}
+		// ONE SET OF RULES IN THREE LANGUAGES, and people whose bodies are where the game has them: FolkRows.h.
+		else if (Fn == "Folk" || Fn == "FolkTown")
+		{
+			A.Known = FolkRows::Answer(F, A.Got, &FromDouble);
 		}
 		// THE TOWN'S ONE SAVE (town list 6bl): TownSave.h.
 		else if (Fn == "TownSaveWritten" || Fn == "TownSaveBack" || Fn == "TownSaveSame" || Fn == "TownSaveLaterRefused" || Fn == "TownSaveJunk"

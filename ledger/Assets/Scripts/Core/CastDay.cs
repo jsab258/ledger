@@ -242,9 +242,68 @@ namespace Ledger.Core
             return r;
         }
 
+        // ---- the timetable and the body (24 December 2026) ----
+        //
+        // THE FAULT: every rule that asks where somebody is NOW asked the
+        // timetable of this file. A game that walks its people has them where
+        // it walked them: late, sent on an errand, in the hospital, or on a
+        // timetable of its own. So two people who were not together told each
+        // other the news (51 of 51 tellings, T5-DO-THE-HALVES-JOIN), and
+        // whoever "came by" and found the damage was in another street.
+        // THE RULE: where the game has a body for somebody, that is where he
+        // is. The game says so for the hour it is, before each round and each
+        // hour's steps; for every other hour, and for everybody it has no body
+        // for, the timetable stands.
+        struct Body { public long Hour; public string Place, Space; public double X, Z; }
+        readonly Dictionary<string, Body> _bodies = new Dictionary<string, Body>();
+        readonly HashSet<string> _calls = new HashSet<string>();
+        long _callsHour = long.MinValue;
+        static long HourIndex(int day, int hour) => (long)day * 24 + hour;
+        static string PairKey(string a, string b) => string.CompareOrdinal(a, b) < 0 ? a + "|" + b : b + "|" + a;
+
+        /// The game knows nothing more of where anybody is: the timetable again.
+        public void NoBodies() { _bodies.Clear(); _calls.Clear(); _callsHour = long.MinValue; }
+
+        /// WHERE SOMEBODY'S BODY IS in this hour: the place of this file it
+        /// stands at (Off for none of them), the game's own name for the space
+        /// it is in (a room; Street, out of doors; empty, at home or away), and
+        /// metres in the game's own map, which are only ever compared with
+        /// another body's. The place is for whoever has no body; between two
+        /// bodies the space and the metres decide. False, and nothing kept, for
+        /// somebody or a place the file does not know.
+        public const string Street = "street";
+        public bool BodyIs(string id, int day, int hour, string place, string space, double x, double z)
+        {
+            if (id == null || !_daily.ContainsKey(id) || place == null || (place != Off && !_places.ContainsKey(place))) return false;
+            if (double.IsNaN(x) || double.IsInfinity(x) || double.IsNaN(z) || double.IsInfinity(z)) return false;
+            _bodies[id] = new Body { Hour = HourIndex(day, hour), Place = place, Space = space ?? "", X = x, Z = z };
+            return true;
+        }
+
+        /// TWO PEOPLE ARE ON THE TELEPHONE TO EACH OTHER in this hour, until
+        /// CallsAreOver: the one way news passes between people who are not in
+        /// one place. The game says who rings whom; a telephone is a place.
+        public bool CallIs(string a, string b, int day, int hour)
+        {
+            if (a == null || b == null || a == b || !_daily.ContainsKey(a) || !_daily.ContainsKey(b)) return false;
+            if (_callsHour != HourIndex(day, hour)) { _calls.Clear(); _callsHour = HourIndex(day, hour); }
+            _calls.Add(PairKey(a, b));
+            return true;
+        }
+        public void CallsAreOver() { _calls.Clear(); _callsHour = long.MinValue; }
+
+        bool BodyOf(string id, int day, int hour, out Body b) =>
+            _bodies.TryGetValue(id ?? "", out b) && b.Hour == HourIndex(day, hour);
+
         /// The place somebody is at on this game day and hour, "off" when off
-        /// the street, or null for somebody not in the cast.
-        public string PlaceOf(string id, int day, int hour)
+        /// the street, or null for somebody not in the cast: where the game has
+        /// his body in this hour, else his timetable's.
+        public string PlaceOf(string id, int day, int hour) =>
+            id != null && BodyOf(id, day, hour, out var body) ? body.Place : RoutinePlaceOf(id, day, hour);
+
+        /// The timetable alone, whatever the game has walked: what somebody's
+        /// week is like, as he or a friend would tell it.
+        public string RoutinePlaceOf(string id, int day, int hour)
         {
             if (id == null || !_daily.TryGetValue(id, out var routine)) return null;
             if (_byWeekday.TryGetValue(id, out var week) && week[Weekday(day)] != null) routine = week[Weekday(day)];
@@ -508,7 +567,7 @@ namespace Ledger.Core
             for (int d = 0; d < 7; d++)
             {
                 var day = new string[24];
-                for (int h = 0; h < 24; h++) day[h] = PlaceOf(id, d, h);
+                for (int h = 0; h < 24; h++) day[h] = RoutinePlaceOf(id, d, h);
                 var bits = new List<string>();
                 for (int h = 0; h < 24; h++)
                     if (day[h] != day[(h + 23) % 24]) bits.Add(When(h) + ", " + Words(day[h]));
@@ -557,14 +616,31 @@ namespace Ledger.Core
         /// both out on the pavement: never through a wall (the independent review
         /// of 30 September, D: Mickey's office and the fish counter, 6.0 m apart,
         /// gossiped as if together).
+        /// WHERE THE GAME HAS BODIES FOR BOTH, their bodies decide (24 December
+        /// 2026): in one room, or out of doors within talking range. On the
+        /// telephone to each other they are together too, wherever they stand.
         public bool Together(string a, string b, int day, int hour)
         {
-            var wa = Where(a, day, hour);
-            var wb = Where(b, day, hour);
-            if (wa == null || wb == null) return false;
-            double dx = wa.Value.x - wb.Value.x, dz = wa.Value.z - wb.Value.z;
+            if (_calls.Count > 0 && _callsHour == HourIndex(day, hour) && a != null && b != null && _calls.Contains(PairKey(a, b))) return true;
+            if (a != null && b != null && BodyOf(a, day, hour, out var ba) && BodyOf(b, day, hour, out var bb))
+            {
+                if (ba.Space.Length == 0 || ba.Space != bb.Space) return false;   // at home, away, or in two rooms
+                if (ba.Space != Street) return true;                               // one room
+                double mx = ba.X - bb.X, mz = ba.Z - bb.Z;
+                return Math.Sqrt(mx * mx + mz * mz) <= TalkRangeM;
+            }
+            return PlacesMeet(PlaceOf(a, day, hour), PlaceOf(b, day, hour));
+        }
+
+        // Two places within talking range, in the same area or both out on the
+        // pavement: never through a wall.
+        bool PlacesMeet(string pa, string pb)
+        {
+            if (pa == null || pb == null || pa == Off || pb == Off) return false;
+            var wa = _places[pa];
+            var wb = _places[pb];
+            double dx = wa.x - wb.x, dz = wa.z - wb.z;
             if (Math.Sqrt(dx * dx + dz * dz) > TalkRangeM) return false;
-            string pa = PlaceOf(a, day, hour), pb = PlaceOf(b, day, hour);
             return AreaOf(pa) == AreaOf(pb) && AreaOf(pa) != null || (!IsInside(pa) && !IsInside(pb));
         }
 
@@ -706,7 +782,7 @@ namespace Ledger.Core
                     for (int h = from; h < to; h++)
                     {
                         all++;
-                        var pl = PlaceOf(id, h >= 24 ? d + 1 : d, h % 24);
+                        var pl = RoutinePlaceOf(id, h >= 24 ? d + 1 : d, h % 24);
                         var ar = pl == Off ? null : AreaOf(pl) ?? pl;
                         if (ar != null) count[ar] = count.TryGetValue(ar, out var c) ? c + 1 : 1;
                     }
@@ -812,13 +888,13 @@ namespace Ledger.Core
             return hours.Count > 0 ? "Opening hours, as everybody on the street knows them. " + string.Join(" ", hours) : null;
         }
 
-        /// Hours a week the two are together, over one whole week.
+        /// Hours a week the two are together by their timetables, over one whole week.
         public int HoursTogetherPerWeek(string a, string b)
         {
             int n = 0;
             for (int d = 0; d < 7; d++)
                 for (int h = 0; h < 24; h++)
-                    if (Together(a, b, d, h)) n++;
+                    if (PlacesMeet(RoutinePlaceOf(a, d, h), RoutinePlaceOf(b, d, h))) n++;
             return n;
         }
 
@@ -828,7 +904,7 @@ namespace Ledger.Core
             int n = 0;
             for (int d = 0; d < 7; d++)
                 for (int h = 0; h < 24; h++)
-                    if (Together(a, b, d, h)) { n++; break; }
+                    if (PlacesMeet(RoutinePlaceOf(a, d, h), RoutinePlaceOf(b, d, h))) { n++; break; }
             return n;
         }
     }

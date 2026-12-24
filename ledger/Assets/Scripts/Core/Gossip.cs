@@ -116,6 +116,17 @@ namespace Ledger.Core
         public double Nerve = 0.5;
         public double Loyalty = 0.5;
 
+        /// WHAT THEY ARE LIKE (Folk.cs, 24 December 2026), or null: the older
+        /// fixed lines weigh them. With one, whether they pass a story on is the
+        /// blueprint's rule (sureness, the tie and their mouth), a telling is
+        /// worth HopDecay of the last whatever the tie, a talker tells whoever
+        /// is with him, and PoliceFile.WouldReport reads their law and nerve.
+        public Temper Temper;
+        /// Deeds they will not go to the police over, by topic: talked round,
+        /// paid or frightened. The street still hears of them from them (his
+        /// ruling of 3 October: a threat stops a report, never the talk).
+        public readonly HashSet<string> NoReport = new HashSet<string>();
+
         // Topics this NPC has agreed (or been made) to keep quiet about — they still
         // remember, but they won't pass it on.
         public readonly HashSet<string> Suppressed = new HashSet<string>();
@@ -521,6 +532,18 @@ namespace Ledger.Core
         /// Whether this person keeps his deeds to themselves (KeepsHisDeedsFor).
         public bool KeepsHisDeedsToThemselves(string id) => KeepsHisDeedsFor != null && id != null && KeepsHisDeedsFor(id);
 
+        /// HOW SURELY A STORY ARRIVES from this speaker across this tie, nought
+        /// when he does not tell it. A body arrives as true as it left. By the
+        /// older line it fades with the tie; for somebody whose temper is known
+        /// (Folk.Passes, BLUEPRINT-02 2.4.1) the tie and his mouth decide whether
+        /// it is told at all, and each telling is worth HopDecay of the last.
+        double ToldAt(Gossiper speaker, Rumor x, double tie) =>
+            x.Indelible ? x.Confidence
+            : speaker.Temper == null ? x.Confidence * tie * HopDecay
+            : Folk.Passes(x.Confidence, tie, speaker.Temper.Mouth) ? x.Confidence * HopDecay : 0;
+        bool TooFaint(Gossiper speaker, double passed) =>
+            NotFinite(passed) || (speaker.Temper == null ? passed < MinConfidenceToShare : !(passed > 0));
+
         public List<GossipEvent> Tick(GameTime now, Func<string, string, bool> together = null)
         {
             var events = new List<GossipEvent>();
@@ -535,21 +558,25 @@ namespace Ledger.Core
                 // The speaker's copies in telling order, built once per speaker
                 // (the fourth pass: once per pair it cost four times the tick).
                 var slots = TellingSlots(snapshot[speaker.Id]);
-                foreach (var listenerId in _graph.Contacts(speaker.Id))
+                var temper = speaker.Temper;
+                IEnumerable<string> with = _graph.Contacts(speaker.Id);
+                if (temper != null && temper.Mouth >= Folk.TellsStrangersFromMouth && together != null)
+                    with = with.Concat(_agents.Keys.Where(id => id != speaker.Id && _graph.Tie(speaker.Id, id) <= 0));   // a talker tells whoever is there
+                foreach (var listenerId in with)
                 {
                     var listener = Get(listenerId);
                     if (listener == null) continue;
                     if (together != null && !together(speaker.Id, listenerId)) continue;
 
                     double tie = _graph.Tie(speaker.Id, listenerId);
-                    if (tie <= 0) continue;
+                    if (tie <= 0 && temper == null) continue;
                     // One story, one telling a round: where a rung is involved a
                     // speaker may hold their own look and what they heard side by
                     // side, and each copy raised the listener's suspicion again
                     // (the independent check's second pass). The surest copy of a
                     // version is the telling; the rest go in quietly (the third pass).
                     HashSet<string> toldThisRound = null, namedThisTelling = null;
-                    foreach (var (r, version) in SurestFirst(slots, x => x.Indelible ? x.Confidence : x.Confidence * tie * HopDecay))
+                    foreach (var (r, version) in SurestFirst(slots, x => ToldAt(speaker, x, tie)))
                     {
                         // NEVER TOLD AT NaN OR AN INFINITY (town list 6bw): no
                         // comparison below stops a NaN, indelible or not.
@@ -563,8 +590,8 @@ namespace Ledger.Core
                         // A body arrives at the far end of the street exactly as
                         // true as it left. Hop decay is how a story turns into a
                         // maybe; this is not a story.
-                        double passed = r.Indelible ? r.Confidence : r.Confidence * tie * HopDecay;
-                        if (NotFinite(passed) || passed < MinConfidenceToShare) continue;   // a tie at NaN passes nothing
+                        double passed = ToldAt(speaker, r, tie);
+                        if (TooFaint(speaker, passed)) continue;   // a tie at NaN passes nothing
 
                         // Don't re-tell something the listener already holds at least as
                         // strongly — stops rumors amplifying by bouncing back and forth.
@@ -781,7 +808,7 @@ namespace Ledger.Core
             // once — and sitting after two per-rumour filters it read as though
             // it might.
             HashSet<string> askedToldThisRound = null, askedNamed = null;
-            foreach (var (r, askedVersion) in SurestFirst(TellingSlots(partner.Rumors.ToList()), x => x.Indelible ? x.Confidence : x.Confidence * tie * HopDecay))
+            foreach (var (r, askedVersion) in SurestFirst(TellingSlots(partner.Rumors.ToList()), x => ToldAt(partner, x, tie)))
             {
                 if (NotFinite(r.Confidence)) continue;   // never told at NaN or an infinity, as Tick (town list 6bw)
                 if (r.Content.Subject != "player") continue;
@@ -794,8 +821,8 @@ namespace Ledger.Core
                 // 6n): this used the decay and dropped the mark, so asking a
                 // witness about a killing gave a weakened copy that could be
                 // talked away, while ordinary talk (Tick) passed it on whole.
-                double passed = r.Indelible ? r.Confidence : r.Confidence * tie * HopDecay;
-                if (NotFinite(passed) || passed < MinConfidenceToShare) continue;
+                double passed = ToldAt(partner, r, tie);
+                if (TooFaint(partner, passed)) continue;
                 // Value-aware for the same reason as Tick's guard: conflicting
                 // versions must settle, not breed (audit 2026-07-27).
                 var weigh = Weigh(checker, r, passed);

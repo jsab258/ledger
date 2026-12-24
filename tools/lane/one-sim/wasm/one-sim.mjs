@@ -92,6 +92,10 @@ export async function loadOneSim(wasm, { print = (text) => console.log(text) } =
     people: () => text('os_people').split(',').filter(Boolean),
     // Routines: where a person is at an hour of a day (day 0 is the first Monday).
     placeOf: (person, day, hour) => text('os_place_of', person, day, hour),
+    // Where the page has its people now, for this hour: bodies [{ id, place, space, x, z }], and who is on the
+    // telephone to whom [[a, b]]. What was said before is forgotten. Returns how many bodies the town took.
+    now: (day, hour, bodies = [], calls = []) =>
+      call('os_now', day, hour, bodies.map((b) => [b.id, b.place, b.space, b.x, b.z].join('|')).join('\n'), calls.map((c) => c.join('|')).join(',')),
     age: (day, hour, minute = 0) => call('os_age', day, hour, minute),
     // One game hour, the scheduled steps in the game's order. Returns thirteen fields joined by '|'.
     hour: (day, hour, area) => text('os_hour', day, hour, area),

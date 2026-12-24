@@ -60,6 +60,7 @@
 // and nothing else.
 #pragma once
 
+#include "Folk.h"
 #include "GameTime.h"
 #include "MemoryStore.h"
 #include "Perception.h"      // LedgerCore::Clamp
@@ -70,6 +71,7 @@
 #include <cmath>
 #include <functional>
 #include <memory>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -280,6 +282,12 @@ namespace LedgerCore
 		double Greed;
 		double Nerve;
 		double Loyalty;
+
+		// WHAT THEY ARE LIKE (Folk.h; Gossip.cs, 24 December 2026), or none: the
+		// older fixed lines weigh them. And the deeds they will not go to the police
+		// over, by topic, though the street still hears of them.
+		std::shared_ptr<Temper> TemperOf;
+		std::set<std::string> NoReport;
 
 		// Topics this NPC has agreed (or been made) to keep quiet about: they
 		// still remember, but they will not pass it on.
@@ -700,6 +708,21 @@ namespace LedgerCore
 		/// Whether this person keeps his deeds to themselves (KeepsHisDeedsFor).
 		bool KeepsHisDeedsToThemselves(const std::string& Id) const { return KeepsHisDeedsFor && KeepsHisDeedsFor(Id); }
 
+		/// HOW SURELY A STORY ARRIVES from this speaker across this tie, nought when
+		/// he does not tell it (Gossip.cs ToldAt): by the older line it fades with the
+		/// tie; for somebody whose temper is known the tie and his mouth decide whether
+		/// it is told at all, and each telling is worth HopDecay of the last.
+		double ToldAt(const Gossiper& Speaker, const Rumor& X, double TieW) const
+		{
+			return X.Indelible ? X.Confidence
+				: !Speaker.TemperOf ? X.Confidence * TieW * HopDecay
+				: Folk::Passes(X.Confidence, TieW, Speaker.TemperOf->Mouth) ? X.Confidence * HopDecay : 0.0;
+		}
+		bool TooFaint(const Gossiper& Speaker, double Passed) const
+		{
+			return NotFiniteBits(Passed) || (!Speaker.TemperOf ? Passed < MinConfidenceToShare : !(Passed > 0));
+		}
+
 		/// Gossip.cs 433 to 541. One gossip round. `together` decides which
 		/// tied pairs are actually in a position to talk this round
 		/// (co-located in game, or always true in tests). Returns everything
@@ -725,7 +748,12 @@ namespace LedgerCore
 				// The speaker's copies in telling order, built once per speaker
 				// (the fourth pass: once per pair it cost four times the tick).
 				const std::vector<TellingSlot> Slots = TellingSlots(SnapshotOf(Snapshot, Speaker->Id));
-				const std::vector<std::string> Contacts = Graph->Contacts(Speaker->Id);
+				std::vector<std::string> Contacts = Graph->Contacts(Speaker->Id);
+				const Temper* Tm = Speaker->TemperOf.get();
+				if (Tm != nullptr && Tm->Mouth >= Folk::TellsStrangersFromMouth && Together)   // a talker tells whoever is there
+				{
+					for (const GossiperPtr& O : AgentList) if (O->Id != Speaker->Id && !(Graph->Tie(Speaker->Id, O->Id) > 0)) Contacts.push_back(O->Id);
+				}
 				for (std::vector<std::string>::size_type CI = 0; CI < Contacts.size(); ++CI)
 				{
 					const std::string& ListenerId = Contacts[CI];
@@ -736,7 +764,7 @@ namespace LedgerCore
 					if (Together && !Together(Speaker->Id, ListenerId)) continue;
 
 					const double TieW = Graph->Tie(Speaker->Id, ListenerId);
-					if (TieW <= 0) continue;
+					if (TieW <= 0 && Tm == nullptr) continue;
 					// One story, one telling a round: where a rung is involved a
 					// speaker may hold their own look and what they heard side by
 					// side, and each copy raised the listener's suspicion again
@@ -745,9 +773,8 @@ namespace LedgerCore
 					// C#: a HashSet made on first use; its absence and its
 					// emptiness answer every Add alike.
 					std::vector<std::string> ToldThisRound, NamedThisTelling;
-					const double Hop = HopDecay;
-					const std::vector<Told> Order = SurestFirst(Slots,
-						[TieW, Hop](const Rumor& X) { return X.Indelible ? X.Confidence : X.Confidence * TieW * Hop; });
+					const Gossiper* Sp = Speaker.get();
+					const std::vector<Told> Order = SurestFirst(Slots, [this, Sp, TieW](const Rumor& X) { return ToldAt(*Sp, X, TieW); });
 					for (std::vector<Told>::size_type RI = 0; RI < Order.size(); ++RI)
 					{
 						const RumorPtr& R = Order[RI].R;
@@ -763,8 +790,8 @@ namespace LedgerCore
 						// A body arrives at the far end of the street exactly
 						// as true as it left. Hop decay is how a story turns
 						// into a maybe; this is not a story.
-						const double Passed = R->Indelible ? R->Confidence : R->Confidence * TieW * HopDecay;
-						if (NotFiniteBits(Passed) || Passed < MinConfidenceToShare) continue;   // a tie at NaN passes nothing (town list 6bw)
+						const double Passed = ToldAt(*Speaker, *R, TieW);
+						if (TooFaint(*Speaker, Passed)) continue;   // a tie at NaN passes nothing (town list 6bw)
 
 						// Do not re-tell something the listener already holds
 						// at least as strongly: stops rumours amplifying by
@@ -899,10 +926,9 @@ namespace LedgerCore
 			// in ordinary talk. AND THE PARTNER'S LEASH IS NO LONGER TESTED
 			// INSIDE THE LOOP: it does not depend on the rumour.
 			std::vector<std::string> AskedToldThisRound, AskedNamed;
-			const double Hop = HopDecay;
 			const std::vector<RumorPtr> Asked = Partner->Rumors;   // C#: partner.Rumors.ToList()
 			const std::vector<Told> Order = SurestFirst(TellingSlots(Asked),
-				[TieW, Hop](const Rumor& X) { return X.Indelible ? X.Confidence : X.Confidence * TieW * Hop; });
+				[this, &Partner, TieW](const Rumor& X) { return ToldAt(*Partner, X, TieW); });
 			for (std::vector<Told>::size_type RI = 0; RI < Order.size(); ++RI)
 			{
 				const RumorPtr& R = Order[RI].R;
@@ -917,8 +943,8 @@ namespace LedgerCore
 				// list 6n): this used the decay and dropped the mark, so asking
 				// a witness about a killing gave a weakened copy that could be
 				// talked away, while ordinary talk (Tick) passed it on whole.
-				const double Passed = R->Indelible ? R->Confidence : R->Confidence * TieW * HopDecay;
-				if (NotFiniteBits(Passed) || Passed < MinConfidenceToShare) continue;   // as Tick
+				const double Passed = ToldAt(*Partner, *R, TieW);
+				if (TooFaint(*Partner, Passed)) continue;   // as Tick
 				// Value-aware for the same reason as Tick's guard: conflicting
 				// versions must settle, not breed (audit 2026-07-27).
 				Telling Weighed = Weigh(*Checker, *R, Passed);

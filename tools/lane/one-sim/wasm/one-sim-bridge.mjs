@@ -210,6 +210,24 @@ export async function openTown(options = {}) {
     sim.age(...clockOf(at));                      // the town's talk aged to the start, as a week's first hour does
   }
 
+  // WHERE PEOPLE REALLY ARE (24 December 2026). The town tells its news between people who are together, and asked its
+  // own timetable who that is, while the page walks them by another. So the page says where it has them, minute by
+  // minute: where(minute) gives { bodies: [{ id, place, space, x, z }], calls: [[a, b]] } for a round of the talk (ids of
+  // the prototype or the cast; place an id of the cast file or "off"; space a room, "street", or "" at home or away), or
+  // null when it does not know. Whoever is not among the bodies is where his timetable has him. The rounds are run one at
+  // a time, each with the bodies of its own minute; without `where` they run as they always did.
+  const sayNow = (where, minute) => {
+    if (!where) return;
+    const w = where(minute) || { bodies: [], calls: [] };
+    sim.now(...clockOf(minute).slice(0, 2), w.bodies.map((b) => ({ ...b, id: castId(b.id) ?? '' })), (w.calls || []).map((c) => c.map((id) => castId(id) ?? '')));
+  };
+  let said = at;   // the minute up to which the page has been asked
+  const talkTo = (minute, where) => {
+    if (where) for (let r = Math.floor(said / ROUND_MINUTES) * ROUND_MINUTES; r <= minute; r += ROUND_MINUTES) { sayNow(where, r); sim.roundsTo(...clockOf(r)); }
+    said = Math.max(said, minute);
+    sim.roundsTo(...clockOf(minute));
+  };
+
   // IN TURN: he does things at the clock's minute or later, inside an hour that has already had its steps. The clock
   // must have been ticked to that minute first. Nothing is changed by the check.
   const inTurn = (minute) => {
@@ -266,7 +284,8 @@ export async function openTown(options = {}) {
     /// began since the last call, oldest first, each as readHour gives it; most calls return none.
     /// HANDLE THE WHOLE LIST BEFORE MOVING THE CLOCK AGAIN: a clock skip started from inside the
     /// loop over these hours would hand later hours to the page before the rest of this list.
-    tick(nowMinute, area = 'mickeys') {
+    /// where: the page's own word on where its people are at a minute (see talkTo above); left out, the timetable.
+    tick(nowMinute, area = 'mickeys', where = null) {
       if (!Number.isFinite(nowMinute)) throw new Error('one-sim bridge: the clock is not a number');
       const now = Math.floor(nowMinute);
       if (now < at) throw new Error(`one-sim bridge: the clock went back (${now} after ${at}); open the town again from its save`);
@@ -276,14 +295,15 @@ export async function openTown(options = {}) {
       const hours = [];
       for (; nextHour * 60 <= now; nextHour++) {
         const day = Math.floor(nextHour / 24), hod = nextHour - day * 24;
-        if (talk === 'by the minute' && nextHour * 60 >= 1) sim.roundsTo(...clockOf(nextHour * 60 - 1));   // the hour before's talk first
+        if (talk === 'by the minute' && nextHour * 60 >= 1) talkTo(nextHour * 60 - 1, where);   // the hour before's talk first
+        sayNow(where, nextHour * 60);   // the hour's own steps ask where people are, too
         const event = readHour(sim.hour(day, hod, area), day, hod);
         noteHeld(event);
         event.heldUntil = held ? held.until : null;
         hours.push(event);
       }
       if (now > at) {
-        if (talk === 'by the minute') sim.roundsTo(...clockOf(now));   // the town's talk as its minutes pass
+        if (talk === 'by the minute') talkTo(now, where);   // the town's talk as its minutes pass
         at = now;
         if (held && now >= held.until) held = null;
       }

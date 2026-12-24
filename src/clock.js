@@ -108,6 +108,7 @@ export function simStep(dt) {
   // L5: what happens every so many game minutes is read off the one clock, never off a sum kept beside it,
   // so the same seed gives the same week however long the page stood before the launch.
   if (crossed(G.t, dm, TICK.gossipEveryGameMinutes)) gossipTick();
+  if (G.hooks.whereabouts) G.hooks.whereabouts(G.t); // where everybody's body is, for the real town's talk (game/town.js)
   const fades = crossed(G.t, dm, TICK.memoriesFadeEveryGameMinutes);
   if (fades) decay(fades * TICK.memoriesFadeEveryGameMinutes);
   if (lapOf) lapOf('talk');

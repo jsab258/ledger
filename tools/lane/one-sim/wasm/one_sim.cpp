@@ -170,6 +170,66 @@ extern "C"
 		return Out(gTown->Cast.PlaceOf(Str(Person), Day, Hour));
 	}
 
+	/// WHERE THE PAGE HAS ITS PEOPLE NOW, for this hour (CastDay::BodyIs and CallIs): one line a body,
+	/// "id|place|space|x|z" (the place of the cast file, or "off"; the page's own room name, or "street"; metres
+	/// in the page's map), and the pairs on the telephone, "a|b,c|d". Said before each round of talk and before
+	/// each hour's steps; what was said before is forgotten. Returns how many bodies the town took.
+	OS_EXPORT(os_now) int os_now(int Day, int Hour, const char* BodyLines, const char* CallPairs)
+	{
+		if (!gTown || !Time(Day, Hour)) return 0;
+		CastDay& Cast = gTown->Cast;
+		Cast.NoBodies();
+		int Taken = 0;
+		const std::string B = Str(BodyLines), C = Str(CallPairs);
+		for (std::string::size_type I = 0; I < B.size();)
+		{
+			std::string::size_type E = B.find('\n', I);
+			if (E == std::string::npos) E = B.size();
+			std::vector<std::string> F(1);
+			for (std::string::size_type K = I; K < E; ++K) { if (B[K] == '|') F.push_back(std::string()); else F.back() += B[K]; }
+			if (F.size() == 5 && Cast.BodyIs(F[0], Day, Hour, F[1], F[2], std::strtod(F[3].c_str(), nullptr), std::strtod(F[4].c_str(), nullptr))) ++Taken;
+			I = E + 1;
+		}
+		for (std::string::size_type I = 0; I < C.size();)
+		{
+			std::string::size_type E = C.find(',', I);
+			if (E == std::string::npos) E = C.size();
+			const std::string One = C.substr(I, E - I);
+			const std::string::size_type Bar = One.find('|');
+			if (Bar != std::string::npos) Cast.CallIs(One.substr(0, Bar), One.substr(Bar + 1), Day, Hour);
+			I = E + 1;
+		}
+		return Taken;
+	}
+	/// WHAT SOMEBODY IS LIKE and how he stands to him (Folk.h Temper; Gossiper::Loyalty is the regard, 0..1), whether the
+	/// week's deed was done on the street he lives on, and the stories he will not go to the police over, comma separated
+	/// (talked round, paid or frightened: the street still hears of them). From then on he tells and reports by the
+	/// blueprint's rules. The page says it again after a load: none of it is in the town's save. 1, or 0 for nobody of the cast.
+	OS_EXPORT(os_temper) int os_temper(const char* Person, double Nerve, double Greed, double Mouth, double Law, double Grudge, double Regard, int OwnStreet, const char* NoReport)
+	{
+		if (!gTown) return 0;
+		const GossiperPtr G = gTown->Mill->Get(Str(Person));
+		const double All[] = { Nerve, Greed, Mouth, Law, Grudge, Regard };
+		for (double V : All) if (!(V >= 0 && V <= 1)) return 0;
+		if (!G) return 0;
+		std::shared_ptr<Temper> T = std::make_shared<Temper>();
+		T->Nerve = Nerve; T->Greed = Greed; T->Mouth = Mouth; T->Law = Law; T->Grudge = Grudge; T->bOnOwnStreet = OwnStreet != 0;
+		G->TemperOf = T;
+		G->Loyalty = Regard;
+		G->Nerve = Nerve;
+		G->Greed = Greed;
+		G->NoReport.clear();
+		const std::string N = Str(NoReport);
+		for (std::string::size_type I = 0; I < N.size();)
+		{
+			std::string::size_type E = N.find(',', I);
+			if (E == std::string::npos) E = N.size();
+			if (E > I) G->NoReport.insert(N.substr(I, E - I));
+			I = E + 1;
+		}
+		return 1;
+	}
+
 	/// The town's talk aged to a moment (GossipMill::Age), as a week's first hour does.
 	OS_EXPORT(os_age) void os_age(int Day, int Hour, int Minute) { if (gTown && Time(Day, Hour, Minute)) gTown->Mill->Age(At(Day, Hour, Minute)); }
 

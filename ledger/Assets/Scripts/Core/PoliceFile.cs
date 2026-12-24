@@ -227,6 +227,12 @@ namespace Ledger.Core
         {
             if (g == null || neverToPolice || o == Offence.Suspicious || g.Leashed) return false;
             if (topic != null && g.Suppressed.Contains(topic) && o != Offence.Killing) return false;
+            if (topic != null && g.NoReport.Contains(topic)) return false;   // stopped by him: no report, whatever the street hears
+            // Somebody whose temper is known is weighed by it (Folk.WouldReport, BLUEPRINT-02 2.5.2, which was decided
+            // in place of the fixed lines below: law, nerve, his regard for him, how grave it is and how near him it was).
+            if (g.Temper != null)
+                return !(victim && o == Offence.Killing)
+                    && Folk.WouldReport(g.Temper.Law, g.Temper.Nerve, g.Loyalty, Folk.SeriousOf(o), g.Temper.OnOwnStreet && o == Offence.Damage, victim);
             if (victim)
             {
                 if (o == Offence.Killing) return false;

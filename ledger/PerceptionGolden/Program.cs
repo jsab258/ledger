@@ -167,6 +167,8 @@ namespace Ledger.PerceptionGolden
             EmitTownHours(sb);
             // The same reviewer's seeded gossip generator, as a family of rows (GossipFuzz.cs; its C++ twin is GossipFuzz.h).
             GossipFuzz.Emit(sb);
+            // One set of rules in three languages, and people whose bodies are where the game has them (24 December 2026).
+            FolkRows.Emit(sb);
             // Ported to FirstMoments.h on 30 September (town list 6y, the hints): the save and
             // fill rows carry a label, so every row has the three fields the port's reader asks.
             EmitHints(sb);

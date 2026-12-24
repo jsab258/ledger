@@ -178,6 +178,7 @@ namespace Ledger.CoreTests
                 TestSpeechText();
                 TestSpeechTokenizer();
                 TestVoiceConditionals();
+                TestBodies();
                 TestSpeechQueue();
                 TestSpeechDirector();
                 TestSpeechSamples();
