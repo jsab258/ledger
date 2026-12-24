@@ -104,7 +104,7 @@ export function typed(X, text) {
   // a yes and a no to the same thing in one breath is neither: he is asked what he said, and nothing of it is kept
   if (R.conflicts.some(([a, b]) => says_(text, a) && says_(text, b))) return void answer(X, act('lost'));
   if (t.job && (yes || takesOn(text, R, R.jobWords))) return void answer(X, act('yes'));
-  const A = made(X, partsWay(read(text, X.S, X.D), text, R), text);
+  const heard_ = read(text, X.S, X.D), A = made(X, t.mode === 'want' && !S.want.kind && heard_.act === 'lost' ? heard_ : partsWay(heard_, text, R), text); // (said to Darren, while Ron waits for his answer, it is no goodbye)
   // what he does is not said aloud: it is done, if it is a thing that can be done here, and else nothing comes of it and the other one waits
   if (deedIn(text, R)) {
     if (!R.deedsDo.includes(A.act)) return void put(X, { do: 'does', who: 'frank', to: t.who, text: words, held: false });

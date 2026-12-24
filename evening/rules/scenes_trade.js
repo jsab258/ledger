@@ -63,7 +63,7 @@ export const RITA = {
     const before = person(X, 'rita').did[mode + 'opened'];
     person(X, 'rita').did[mode + 'opened'] = true;
     sayFirst(X, 'rita', before && mode !== 'ride' && mode !== 'idle' ? [mode + '.again', 'boards.again', 'idle.open'] : [mode + '.open', 'idle.open']);
-    if ((mode === 'boards' || mode === 'step') && best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess')) learns(S, 'rita', 'said', mode === 'step' ? 'rita.step' : S.did.ritanote ? 'rita.note' : 'rita.knows', {});
+    if ((mode === 'boards' || mode === 'step') && (best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess') || best(S, 'rita', 'owned'))) learns(S, 'rita', 'said', mode === 'step' ? 'rita.step' : S.did.ritanote ? 'rita.note' : 'rita.knows', {});
     else if (mode === 'boards' && S.did.ritanote) learns(S, 'rita', 'said', 'rita.note', {});
     if (mode === 'boards' && S.things.brick === 'rita' && !S.did.stoodpaid && !S.did.broke) {
       // she pays for what is done for her, whether she asked for it or not

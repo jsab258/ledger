@@ -28,7 +28,23 @@ function paintLines(lines) {
     box.append(p);
   }
 }
+// what Frank has of people: his notebook, nothing, a thought when he looks at somebody, or a few written lines
+let know = 'book', learnt = null;
+function setKnow(v) {
+  know = v;
+  try { localStorage.setItem(KEY + '-know', v); } catch (e) { /* private window */ }
+  showSide();
+  offerButtons();
+}
+function looks(who) {
+  paintLines([{ kind: 'thought', text: thoughtOf(S, DATA, who).t }]);
+  el('story').lastElementChild.scrollIntoView({ block: 'end', behavior: 'smooth' });
+}
 function showSide() {
+  el('ledger').hidden = know !== 'book' || S.over;
+  el('learnt').textContent = know === 'lines' && learnt && !S.over ? learnt.t : '';
+  el('beside').replaceChildren(...(know === 'lines' && !S.over ? besideTalk(S, DATA) : []).map((n) => { const p = document.createElement('p'); p.textContent = n.t; return p; }));
+
   const N = DATA.numbers, T = S.things, r = reading(S.min, N);
   el('clock').textContent = clockText(S.min, DATA) + (S.talk ? ', stopped' : '');
   el('where').textContent = S.trip ? 'In car two' : S.frank.at === 'way' ? 'In the road' : PLACES.goto[S.frank.at] || 'Fairview';
@@ -36,7 +52,6 @@ function showSide() {
   el('purse').textContent = inPounds(S.frank.pence) + (S.did.rentpaid ? ', and the rent is paid' : missing > 0 ? ', and ' + inPounds(missing) + ' still to find' : ', and that is the rent');
   el('has').textContent = [T.watch === 'frank' ? 'Mickey\'s watch' : '', S.frank.cut ? 'a cut hand' : '', T.car ? 'a dent in car two' : ''].filter(Boolean).join(', ') || 'nothing worth saying';
   const L = ledgerText(S, DATA), box = el('ledger');
-  box.hidden = false;
   box.replaceChildren();
   for (const page of ['open', 'day']) {
     const h = document.createElement('h3');
@@ -82,10 +97,9 @@ function offerButtons() {
     h.textContent = t;
     box.append(h);
   };
-  el('typed').hidden = !S.talk;
+  el('typed').hidden = !S.talk && know !== 'look';
   if (S.over) {
     // the evening ends on the last thing Sheila says: nothing is told him after it, and nothing is explained
-    el('ledger').hidden = true;
     group('');
     box.append(button('N', 'Another evening', '', () => startEvening(seed + 1)));
     if (location.hash === '#holes') {
@@ -105,6 +119,7 @@ function offerButtons() {
     for (const c of says.filter((x) => x.leave)) add(c.says, '', { choose: c.id });
     if (does.length) group('Or with his hands');
     for (const c of does) add(c.says, '', { choose: c.id }, 'hands');
+    lookButtons(group);
     return;
   }
   add('Wait and see what comes', 'Up to an hour, or until something happens near him', { wait: true });
@@ -118,6 +133,12 @@ function offerButtons() {
   if ((DATA.street.places[S.frank.at] || {}).away) add('Drive back to the rank', '', { go: 'rank' });
   if (S.min < DATA.numbers.clock.dusk) add('Wait ten minutes', '', { wait: 20 });
   else add('Wait two minutes', '', { wait: 4 });
+  lookButtons(group);
+}
+function lookButtons(group) {
+  const l = know === 'look' ? inHisEye(S, DATA) : [];
+  if (l.length) group('He looks at');
+  for (const who of l) el('choices').append(button('', DATA.people[who].called || DATA.people[who].name, '', () => looks(who), 'look'));
 }
 function act(action) {
   acts += 1;
@@ -128,6 +149,7 @@ function act(action) {
     if (c) last = c;
   });
   const was = S.min;
+  learnt = learntNow(S, r.state, DATA);
   S = r.state;
   if (!lines.length && S.min > was) {
     lines.push(...quiet(was, S, DATA, PLACES, MEM));
@@ -153,6 +175,7 @@ function nextOpening() {
   return n;
 }
 function startEvening(s) {
+  learnt = null;
   seed = s;
   script = [];
   acts = 0;
@@ -200,8 +223,13 @@ el('say').onsubmit = (e) => {
   e.preventDefault();
   const t = el('words').value;
   el('words').value = '';
+  const at = know === 'look' && lookedAt(t, DATA, PLACES);
+  if (at) return void looks(at);
   act(wayTyped(t, S, DATA, PLACES) || { say: t });
 };
+el('know').onchange = () => setKnow(el('know').value);
+try { know = localStorage.getItem(KEY + '-know') || 'book'; } catch (e) { /* private window */ }
+el('know').value = know;
 el('again').onclick = () => startEvening(Math.floor(Date.now() / 1000) % 100000);
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;

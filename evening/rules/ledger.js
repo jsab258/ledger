@@ -32,3 +32,43 @@ export function learns(S, who, how, line, fill) {
   const l = noteDown(S, 'day', was ? key + '/sure' : key, { line, fill: f, under: lineOf(S, 'nobody') ? 'nobody' : null });
   return l;
 }
+
+// ---------- what Frank has of somebody ----------
+// Everything he has seen, done, heard or been told, a few words each, the newest first. It is made out of his own notebook
+// and of what was said to him, and of nothing else: what somebody thinks and has not said is not in it, and it never says
+// whether a thing is true, only who says so. of: whom it is about, or nobody in particular for all of it.
+export function knownOf(S, D, of) {
+  const P = D.words.notes, list = [], fresh = {};
+  const name = (id) => (id === 'jason' && S.did.ladnamed && D.people.jason ? D.people.jason.name.split(' ')[0] : P.names[id] || (D.people[id] ? D.people[id].name.split(' ')[0] : ''));
+  const what = (v) => (typeof v === 'string' ? P.versions[v] || (D.people[v] || P.names[v] ? name(v) : v) : '');
+  const add = (key, n, min, fill) => {
+    if (n.until && S.min >= n.until) return; // over and done with
+    const who = n.of.map((o) => (o[0] === '{' ? fill[o.slice(1).replace('}', '')] : o));
+    let t = n.t;
+    if (n.v) t = t.replace('{from}', fill.from ? 'from ' + name(fill.from) : '').replace('{version}', versionIn(fill, P)).replace('it .', 'it.').replace('it :', 'it:').replace('it  ', 'it ');
+    t = t.replace(/\{([a-z]+)\}/g, (_, k) => what(fill[k]));
+    list.push({ key, of: who, name: name(who[0]), min, w: n.w, t: t.slice(0, 1).toUpperCase() + t.slice(1) });
+  };
+  for (const l of S.ledger) if (!l.struck && P.ledger[l.line]) add(l.key, P.ledger[l.line], l.min, l.fill || {});
+  for (const id in P.said) if (S.said[id] !== undefined) add(id, P.said[id], S.said[id], {});
+  list.sort((a, b) => b.min - a.min || b.w - a.w);
+  return list.filter((n) => (!of || n.of.includes(of)) && !fresh[n.t] && (fresh[n.t] = true)); // the same thing twice is once
+}
+// The version somebody has given him of it: the hour, how, and what was taken, as far as it was said.
+function versionIn(fill, P) {
+  const V = P.versions, parts = [fill.when ? V[fill.when] || fill.when : null, fill.how ? V[fill.how] : null, fill.took && fill.took !== 'watch' ? V[fill.took] : null].filter((x) => x);
+  return parts.length ? ': ' + parts.join(', ') : '';
+}
+// What comes to him first when he looks at somebody: what matters most, and of that the newest.
+export function thoughtOf(S, D, of) {
+  const l = knownOf(S, D, of).sort((a, b) => b.w - a.w || b.min - a.min);
+  return bySelf(l.length ? l[0] : { key: null, of: [of], name: D.words.notes.names[of] || (D.people[of] ? D.people[of].called || D.people[of].name : ''), min: S.min, w: 0, t: D.words.notes.none });
+}
+// Where it stands by itself it says of whom.
+const bySelf = (n) => { const t = n.t.toLowerCase().includes(n.name.toLowerCase()) ? n.t : n.name + '. ' + n.t; return Object.assign({}, n, { t: t.slice(0, 1).toUpperCase() + t.slice(1) }); };
+// What he has now that he had not a moment ago.
+export function newIn(was, S, D) {
+  const had = {};
+  for (const n of knownOf(was, D)) had[n.key + n.t] = true;
+  return knownOf(S, D).filter((n) => !had[n.key + n.t]).sort((a, b) => b.w - a.w).map(bySelf);
+}

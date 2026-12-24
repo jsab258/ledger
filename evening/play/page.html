@@ -36,6 +36,9 @@ form button, #again { font: inherit; font-size: 14px; padding: 6px 12px; backgro
 [hidden] { display: none !important; }
 .note { font-size: 13px; color: var(--soft); margin: 14px 0 6px; }
 .note button { font: inherit; padding: 2px 8px; background: none; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+#learnt { min-height: 1.6em; font-style: italic; color: var(--soft); margin: 0 0 6px; }
+#beside p { margin: 0 0 6px; }
+#story .thought { font-style: italic; }
 #notes { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, Consolas, monospace; }
 #ledger div { margin: 0 0 5px; padding-left: 0; }
 #ledger small { color: var(--soft); font-size: 12px; }
@@ -51,13 +54,16 @@ form button, #again { font: inherit; font-size: 14px; padding: 6px 12px; backgro
 <main>
 <h1>One evening on Quay Street, in plain text. Choose a line or type your own. The clock stands while he talks.</h1>
 <div id="story" aria-live="polite"></div>
+<div id="learnt" aria-live="polite"></div>
 <div id="choices"></div>
 <div id="typed"><form id="say"><input type="text" id="words" autocomplete="off" placeholder="Or say it in your own words" aria-label="Frank's own words"><button>Say it</button></form></div>
 </main>
 <aside><div class="card">
 <dl class="facts"><dt>Time</dt><dd id="clock"></dd><dt>Where</dt><dd id="where"></dd><dt>Pocket</dt><dd id="purse"></dd><dt>On him</dt><dd id="has"></dd></dl>
 <label><input type="checkbox" id="run"> Run</label> <button id="again">Another evening</button>
+<div id="beside"></div>
 <div id="ledger"></div>
+<p class="note"><label>What Frank has <select id="know"><option value="book">his notebook</option><option value="none">nothing beside him</option><option value="look">he looks at somebody</option><option value="lines">a few written lines</option></select></label></p>
 <p class="note">Every word in here was written by an AI. If a line is wrong: <button id="wrong" type="button">Note this line</button></p>
 <textarea id="notes" rows="6" hidden aria-label="Lines noted as wrong, to copy and send"></textarea>
 </div></aside>

@@ -76,7 +76,7 @@
   {"id":"rita.ask.watch.2","b":"ask.watch","t":"Fourteen pound and the fortnight. I'll look at your money. Looking costs you nothing."},
   {"id":"rita.ask.window.1","b":"ask.window","if":"k:window !ritain","t":"Twelve pounds. I came home to it at five past eleven with my hat on.","c":"k:window"},
   {"id":"rita.ask.window.2","b":"ask.window","t":"It's plate. My husband put it in. It'd be twelve pounds now."},
-  {"id":"rita.ask.who.1","b":"ask.who","if":"k:window:told","t":"{winsrc}. He came in for nothing and told me for nothing.","c":"k:window"},
+  {"id":"rita.ask.who.1","b":"ask.who","if":"k:window:told|k:owned:told","t":"{winsrc}. He came in for nothing and told me for nothing.","c":"k:window"},
   {"id":"rita.ask.who.2","b":"ask.who","t":"Nobody. I can add."},
   {"id":"rita.ask.mickey.1","b":"ask.mickey","t":"Friday mornings, to see what was new. He never bought. I made him tea once and he looked at the cup. It's a three pound cup."},
   {"id":"rita.ask.danny.1","b":"ask.danny","t":"A customer. So are you, if you like."},

@@ -1,5 +1,6 @@
 // The stand-in for a picture: it walks him from place to place, drives the fares, and says what stands in the street,
 // all from the plain numbers in data/street.json. A real picture replaces this file and nothing else.
+import { knownOf, thoughtOf, newIn } from '../rules/ledger.js';
 import { roll, far } from '../rules/base.js';
 import { plain } from '../rules/hear.js';
 const GO = ['mickeys', 'rank', 'laveracks', 'adas', 'pearts', 'ritas', 'lane', 'box', 'quay'];
@@ -79,3 +80,21 @@ export function play(step, S, action, D, each) {
   }
   return { state, out };
 }
+
+// ---------- how the player keeps hold of what Frank has: three ways, by a switch ----------
+// one: he looks at somebody, or at a window, and one thought comes to him. Typed, that is 'look at Brenda'.
+export function lookedAt(text, D, G) {
+  const s = plain(text);
+  if (!G.goWords.look.some((w) => s.startsWith(' ' + w + ' '))) return null;
+  const p = D.words.reading.people.find((x) => D.people[x.id] && x.any.some((n) => s.includes(' ' + n + ' ') || s.includes(' ' + n + 's ')));
+  return p ? p.id : null;
+}
+// Whom he can look at from where he stands, who matters most first: the one he is talking to, else four at the most.
+export function inHisEye(S, D) {
+  if (S.talk) return D.people[S.talk.who] ? [S.talk.who] : [];
+  if (S.trip || S.over || !D.street.places[S.frank.at] || D.street.places[S.frank.at].away) return [];
+  return Object.keys(D.people).map((who) => ({ who, l: knownOf(S, D, who) })).filter((x) => x.l.length && x.who !== 'haigh').map((x) => Object.assign(x, thoughtOf(S, D, x.who))).sort((a, b) => b.w - a.w || b.min - a.min).slice(0, D.numbers.talk.choicesAtOnce).map((x) => x.who);
+}
+// two: written. What is new stands there for a moment, one line of it; beside a talk stand the three newest of whoever he talks to.
+export const learntNow = (was, S, D) => newIn(was, S, D)[0] || null;
+export const besideTalk = (S, D) => (S.talk ? knownOf(S, D, S.talk.who).slice(0, D.numbers.talk.notesBeside) : []);

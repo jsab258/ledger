@@ -3,7 +3,7 @@
 // (minds.js, travel.js), and nobody knows more of it than he was told. A wrong version is worth something. He can let it
 // stand, put it right, be in his bed by the hour that it gives, or turn it on somebody; and at the count Sheila asks him
 // once. Of a man who has done nothing it is what he asked about on the Wednesday that comes back.
-import { put, say, sayFirst, passesOn, has, warm, moment, person, later, inStreet, whereIs, awake } from './stage.js';
+import { put, say, sayFirst, passesOn, has, warm, moment, person, later, inStreet, whereIs, awake, clockWords } from './stage.js';
 import { ownsUp, denies, blames } from './deeds.js';
 import { endTalk } from './talk.js';
 import { happened, hold, heldBy, eventOf } from './minds.js';
@@ -56,6 +56,12 @@ export function heardWrong(X, who, wrong) {
   X.S.did['heard:' + wrong] = who;
   passesOn(X, { when: 'hours', took: 'rings', how: 'brick' }[wrong], who);
 }
+// How it was put to him: from whom, at what hour, with what, and what was gone.
+export function toldAs(X, who, id) {
+  const h = X.S.holds[who].find((x) => x.id === id), s = h ? h.slots : {};
+  if (!h || h.kind !== 'window') return h ? { from: h.from } : {};
+  return { from: h.from, when: s.when === 'small hours' ? s.when : s.when ? X.D.words.phrases.about + ' ' + clockWords(s.when, X.D) : null, how: s.how || null, took: s.took || null };
+}
 // ---------- the talks ----------
 export const WORD = {
   word: {
@@ -64,7 +70,7 @@ export const WORD = {
       S.did['word:' + who] = true;
       heardWrong(X, who, W.wrong);
       sayFirst(X, who, ['word.' + W.kind]);
-      noteDown(S, 'day', 'word:' + who, { line: 'word', fill: { who } });
+      noteDown(S, 'day', 'word:' + who, { line: 'word', fill: Object.assign({ who }, toldAs(X, who, W.hold)) });
       moment(X, who + ' said it to his face: ' + W.kind + (W.wrong ? ', wrong about ' + W.wrong : ''));
     },
     ended(X) { goesHome(X, X.S.word.who); }
@@ -181,7 +187,7 @@ export const COMES = {
         heardWrong(X, o.w, o.wrong);
         put(X, { do: 'person', who: o.w, what: 'goes by, talking to somebody' });
         say(X, o.w, 'over.' + o.h.kind, { aloud: 'street' });
-        noteDown(S, 'day', 'word:' + o.w, { line: 'over', fill: { who: o.w } });
+        noteDown(S, 'day', 'word:' + o.w, { line: 'over', fill: Object.assign({ who: o.w }, toldAs(X, o.w, o.h.id)) });
         moment(X, 'heard ' + o.w + ' tell it to somebody else');
         X.stops = true;
         return;
