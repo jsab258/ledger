@@ -33,8 +33,8 @@ def faults(t):
         if j["state"] == "waiting" and not j.get("wait") or j["state"] in ("running", "done") and not j.get("at"):
             f.append("job %s: say what it waits for (wait) or since when (at)" % j["name"])
         f += ["job %s names step %s, which does not exist" % (j["name"], i) for i in j["steps"] if i not in by]
-    if sum(j["state"] == "running" and j["where"] == "pc" for j in t["jobs"]) > 3:
-        f.append("more than three jobs run on his PC; the starter allows three")
+    if sum(j["state"] == "running" and j["where"] == "pc" for j in t["jobs"]) > 5:
+        f.append("more than five jobs run on his PC; the starter allows five")
     for s in steps:
         if s["state"] not in STEP:
             f.append("step %s: state %s unknown" % (s["id"], s["state"]))
