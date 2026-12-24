@@ -23,3 +23,4 @@ One folder for everything LEDGER does on this PC. Kept by the advisor, checked e
 8. Nothing is made ready for the first time while he plays: programs, pictures, sounds, people are prepared while loading, or in small slices in the milliseconds left over.
 9. A new version beats the last best one before blind judges or goes completely.
 10. Memory: one test browser per job, closed after each look, by its process number and only your own. If less than 4 GB of memory are free, wait with the next heavy step. (24 December, 13:28: 0.8 of 62 GB free, 25 GB of it forgotten test browsers.)
+11. Our own past work first. Before the first try, search what the project already learned on the subject: RECIPE.md, NOTEBOOK.md, RULINGS.md, production/research and production/casting on branch lane-2026-11 of github.com/jsab258/ledger. Write into NOTES.md the lessons that bind this job, and check your tools against them.
