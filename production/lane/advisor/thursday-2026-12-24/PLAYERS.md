@@ -19,10 +19,17 @@ For every session that lets somebody try its work. Kept by the advisor; it grows
 | 22 Dec | Turning circle too large; car slows when it turns; jerks left and right; front wheels point the wrong way; body and clothes bad; stick back makes him turn round; running glitchy; getting in and steering look wrong | Hands program; a still of the front wheels in every bend; the man alone, in motion, beside film of a real man |
 | 23 Dec | Jerk at speed makes him dizzy; pictures dropped after a hard crash; movement weak in general; street empty | His recording again; measure in the worst moment, not on average; count people in every view |
 | 24 Dec | First flick of the stick at speed still jerks; pictures dropped in a crash and under the handbrake | Everything that is made for the first time in that second: smoke, marks, sound, glass |
+| 24 Dec, 21:37, the night at the window | "a lot livelier and interesting than what we had before"; words that seem weird; got into the car at once and was held there in a talk; hit a man from inside the car; "animations still suck"; no way to keep a picture. From his recording: the night was over and he walked an empty street for three minutes; 43 pictures a second after the first blow | Say what every line means without having played before; get into the car in the first second; every button in every state (in the car, in a talk, at the wheel); watch hands and falls in motion; does he know that it is over |
 
 He likes: the sound of car and tyres, the light at dusk, the street, the cars, small details nobody asked for, dry lines. Do not break these.
 
+## How he plays (24 December, his recording)
+
+Swears in the first minute, chooses the biggest answer, knocks his own man down after four minutes, drives off and into a wall at 49 miles an hour after six, tells the constable the truth, sleeps, shoves Rita, knocks twice at Ada's and gets the same line twice, knocks Brenda down, then Ron again. Twelve minutes. Our player of the same afternoon was polite, took 21, and hit nobody. **One player in every round plays like this**; his recording (`pad_2137_2150.jsonl`) belongs to the hands program.
+
 ## Rules
+
+- **He gets a build only when two fresh players in a row name nothing serious in common, one of them playing as he does.** The build is the one they played, not one mended afterwards. With it goes a short list of what is known to be missing; what he names beyond it is a fault.
 
 - A player's silence proves nothing. "Met" in a table proves nothing until somebody has looked.
 - What two players name, or one player and the owner, beats a target. The target changes, and that is written down.

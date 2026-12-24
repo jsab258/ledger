@@ -84,6 +84,7 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 
 - R No voice without his yes; no paid service, no hiring (24, 29 Sep). His ear, 24 Dec 19:39, engine ZONOS3: Sheila 1, Ada 1, Pauline 1, Rita 2, Darren 2, Ron 3, Jason 2, Brenda 1 > Ron p227, Darren p286; Haigh 3, Danny 3 open (same men as Ron, Darren); Peart anew, "female"; the middle take, not the liveliest. ENF. Ada, Ellis, the Widow, June and Walsh need older voices, Alison, Danby and Garbutt any (their sheets)
 - M How to get a feeling: one clip per mood, already in that mood. PR/voice-latency/POCKET-DELIVERY-2026-10-26.md. His blind pick 25 Sep: acted for Ron and Darren, calm for Sheila. Northern voices with consent: PR/casting/notes/voices.md
+- Who writes: live talk Sonnet (30 Nov), stage 1's lines Fable, the evening's Opus 5.6 without a comparison; blind test of Sonnet 5.6, Opus 5.6, Fable 5.2 since 24 Dec (job words). A line must be understood at once by who has seen only the game so far.
 - R Frank has no voice. Prepared lines use Epic's mouths from the sound, live ones the loudness (1 Oct). tools/ue/speech_faces.py; PR/talking-face-faults/NOTE.md
 - R What the town says unprompted is written ahead; live talk only when he starts it (24 Sep). A character says only what the simulation knows; rules decide, models only read. CAN, ENF
 - R A line without a voice shows as text (7 Dec). No thinking sound; after 2 s a written line (24 Nov). RUL
@@ -125,6 +126,7 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 ## The first evening, the first ten minutes
 
 - R 23 Dec: production/lane/advisor/evening-2026-12/EVENING-1.md, his "A" without Danny's car (first to be added). Must prove: he does something, somebody saw it, the town makes something of it he did not order
+- R 24 Dec 21:55: the opening is a short scene, not free play; no blow from inside a car.
 - R 24 Dec 07:46: the evening first, on the joined game, with four additions (paid honest work, the watch bought back for Ron, the car lost when short, people ask back). D It ends on Sheila's last sentence, nothing after
 - D First ten minutes: control within 1.5, hands within 3, something new every 3, no minute without a choice (B07 7.1); a hint only on hesitation, once (B06 6.5); never five minutes empty (B07 7.12)
 
@@ -169,7 +171,7 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 ## Speed, testing, Unreal
 
 - R 60 pictures a second at 3440 x 1440 on his card, never under 30 (23 Sep, ENF). M 58 to 60 with eight people, drawn at 1920 and enlarged (24 Dec). AMD's FSR 4.1 runs on his RX 6700 since 20 Oct, DirectX 12 only: for Unreal, not the browser; nothing like DLSS 5 on AMD yet (REG 24 Dec 21:38). Measure alone, or say so
-- R Nothing reaches him before AI players rate it good (17 Dec). How they play: THU/PLAYERS.md; since 24 Dec a fourth, the tinkerer, fed by what real people do in GTA VI (his idea, 21:28: the 2,200 questions were a theory; job tinker); machine checks: [stage] harness/playtest (8 of his ten faults; two players 2.5). Never ask of a lab "would you play an hour" (22 Dec)
+- R Nothing reaches him before AI players rate it good (17 Dec; broken by me 24 Dec): the very build two fresh players in a row had nothing serious against, one playing as he does, with a list of known gaps. How they play: THU/PLAYERS.md; since 24 Dec a fourth, the tinkerer, fed by what real people do in GTA VI (his idea, 21:28: the 2,200 questions were a theory; job tinker); machine checks: [stage] harness/playtest (8 of his ten faults; two players 2.5). Never ask of a lab "would you play an hour" (22 Dec)
 - M Blind marks scatter by three; a step needs four and one cause. NOTEBOOK.md, Dec-7
 - R Nothing is multiplied before he approves one complete sample in the game (CLAUDE.md)
 - R The release is made in Unreal (10 Sep, CAN), but no Unreal while the browser prototype is made (22 Dec); it proves the fun and full depth, not AAA looks (23 Dec); Unreal when he says, after the evening. Built once: rules, words, sums cross. M Car code crossed to the last digit: REA/T4-WHAT-CROSSES.md

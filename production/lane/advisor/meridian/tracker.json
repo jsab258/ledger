@@ -1,8 +1,24 @@
 {
  "shape": 2,
- "updated": "2026-12-24T21:34+01:00",
+ "updated": "2026-12-24T22:00+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-24T22:03",
+   "steps": [],
+   "name": "Movement",
+   "what": "Brought forward from Saturday after your words tonight: walking, talking, hands that hold and give things, blows and falls, in and out of the car. Frank first."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-24T22:03",
+   "steps": [],
+   "name": "Who writes best",
+   "what": "Sonnet 5.6, Opus 5.6 and Fable 5.2 write the same twelve moments; nine readers who know nothing say what they understood. You read three moments without names in the morning."
+  },
   {
    "where": "pc",
    "state": "running",
@@ -22,7 +38,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the first part, tonight at about ten",
+   "wait": "after the seven people, on Friday at about ten",
    "steps": [
     "2.1"
    ],
@@ -170,7 +186,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the Hook, tonight",
+   "wait": "after the second part of the Hook, on Friday afternoon",
    "steps": [
     "1.5"
    ],

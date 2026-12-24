@@ -66,6 +66,8 @@ Branch lane-2026-11, BP = production/lane/blueprint.
 4. Before friends play: the AI notice before the first talk and a way to report a line (RULINGS.md, 24 September).
 5. Say once that the game saves itself and show the sign (7.8).
 6. Machine checks beside the players: stage-1-build, harness/playtest. On 22 December they found 8 of the owner's ten faults, two players together 2.5.
+7. His word after playing the night (24 December, 21:55): the opening is a scene, not free play, and short; then he is free. No hand and no blow from inside a car. It must be plain when it is over. A button keeps the picture with the last lines. His words and his way of playing: ..\PLAYERS.md.
+8. Who writes: ..\words\RESULT.md and HOW-WE-WRITE.md, when they stand; every line must be understood by a player who has seen only what this evening has shown him.
 
 ## frank (job 6, waiting)
 
@@ -152,4 +154,25 @@ All on github.com/jsab258/ledger, branch lane-2026-11.
 5. How AI players are made and what they cannot do: production/research/lane/AI-PLAYTESTING-METHODS-2026-11-20.md (aims, not moods; three in ten of their fault reports are wrong; a loop is found after twenty steps without progress) and thursday-2026-12-24/PLAYERS.md. They are too well behaved: the owner found in ten minutes what fourteen of them missed.
 6. When a moment counts: production/lane/story/frame/EMERGENT-MEASURE.md (he chose, it could have gone otherwise, a named person was there, it came back).
 7. Never shown as a list or a table to the player (his word, 24 December): what comes back comes back in play.
+
+## moves (job 17)
+
+Branch lane-2026-11; the whole list of what was tried: production/lane/advisor/what-we-have/A-people.md, parts 1 and 2. Read it before the first step.
+1. Failed, do not repeat: whole-body movement out of AI film; clips taken without measuring the feet (3 cm a step at most; of Epic's 223 clips 134 slide more); straight walks through a room; one arm pose for every hold; starting a clip in its middle; blending while a foot stands.
+2. Cannot be used here: Epic's own clips (Unreal only).
+3. We hold: 62 sorted Mixamo clips and the full harvest (sit, stand up, carry, lift, pick up, lean, push and pushed, handshake); CMU; Motionsmith's 23 moves (door, pockets, turns, starts, stops), never judged by his eye nor in the browser; the game's recordings chosen live (mover.js). Kimodo ran on this card (14 s a clip); version 1.2 and MotionBricks were never tried: before anything of theirs goes into the game, read their terms and write down what they allow; the owner is not asked.
+4. Numbers: a man's step 0.78 m, 1.3 to 1.4 m a second; a car door to seated 1 to 2.5 s in GTA VI; people notice a slide of 2 to 3 cm; a stranger looks from 10 m for half a second and away by 3 m.
+5. Blows: fists knock out, never kill alone; aim by facing (blueprint/combat/COMBAT-SYSTEM.md); a jab lands in 0.22 s (branch wip, production/research/feel-footage-2026-12/ROWS-FISTS.md).
+6. A hand on a handle and two bodies touching were never solved: small steps, one at a time, and say plainly if it does not come.
+7. No cigarette in Frank's hand as a sign of thinking (his word, 24 December).
+
+## words (job 18)
+
+Branch lane-2026-11 unless named.
+1. Live talk is Sonnet's since 30 November (Haiku for small talk). The written lines of stage 1 were Fable's, with Opus as reviewer (production/lane/writing/stage1: BRIEF-WRITERS.md holds town, voice and content rules and binds you; WRITING-STAGE1-2026-12.md the blind reader: ours 3.7, admired games 3.1). The evening's lines are Opus 5.6's, never compared with anybody's: that is what you mend.
+2. People, age, voice, words: production/casting/NAME/SHEET.md, regulars/REGULARS.md; for Peart, Haigh and Jason production/lane/blueprint/data/people.
+3. What readers found this week (branch evening-2, evening/NOTES.md): the commonest fault is a last sentence that rounds the thing off. 660 of 1,434 lines were made plainer for it.
+4. A choice shows Frank's exact words. No dashes, no dots, no stock AI words on the screen (17 December).
+5. Humour: dry, British, never American satire. Real 1990 news only in bulletins.
+6. When models are compared, all get the same: brief, effort, tries, readers (his word, 8 and 15 December: no favour to Claude's own makers either way). He sees the versions without names.
 

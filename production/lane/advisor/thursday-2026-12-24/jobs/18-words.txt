@@ -1,0 +1,22 @@
+/goal Find out who writes LEDGER's people best, and what a line must do so that a player gets it the first time. Met when RESULT.md, moments.json, KEY.json and HOW-WE-WRITE.md stand; or after 4 hours of work. Print the clock and the hours after every turn. You decide alone. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. First of all read ..\HOUSE-RULES.md and your block in ..\SOLVED.md; both bind you.
+
+WHY. The owner after tonight's play: "sometimes the text seems weird but I don't know if that's just how british port town people speak or if it's just badly generated text. who is doing the writing? I thought it was sonnet". He is at home in English, not British. Tonight's lines are Opus 5.6's. What he saw: ..\window\played\1224-1725_tonight3\night_*.jsonl. "I can't pay the landlord in what you've heard" (Darren's offer of news was never shown), "By Christmas. He never said which."
+
+LEDGER: a crime game in a British port town, October 1990; people who see, tell, remember.
+
+1. TWELVE MOMENTS out of the evening (github.com/jsab258/ledger, branch evening-2, folder evening), nine people at least, short talks of four to ten lines: the first minute, where the player knows nothing yet; Ron's question; Rita and the watch; the constable; Ada who saw it; somebody knocked down; Brenda on an ordinary morning; Pauline on the radio; an insult; a refusal; a threat; bad news. For each one sheet: who, where, what has happened, what the PLAYER knows by then, what must come across, how it ends. Nothing about how it was solved.
+
+2. THREE WRITERS, the same folder, the same words, the same effort: claude-sonnet-5-6, claude-opus-5-6, claude-fable-5-2. Start each with claude -p --model NAME --effort high --output-format json, with no key in its surroundings (house rule), and read in the answer which model really served: another one makes the attempt void. Each writes all twelve and goes over them once. Fourth: today's lines.
+
+3. READERS who know nothing, the four versions of a moment in changing order, no names: three readers from each of the three models, so that none favours its own. One is a player of 34 in Switzerland, at home in English, not British; one is 60 and from Hull; one edits dialogue for a living. Each says in his own words what every line means and what he knows after it; who speaks (names off); which version he would sooner hear again and why; which line is too clever, which sounds like a machine.
+Count: understood as meant; speaker known; chosen; false for the place and year. One mark's difference is nothing: say what is clear and what is not. Time and tokens of each writer too.
+
+4. FOR THE OWNER moments.json: the three moments where the writers differ most, the first minute among them; list of {id, title, before (two sentences on what has happened), versions: [{code: "A" to "D", lines: [{who, text}]}]}, codes mixed anew for each moment, no hint who is who. KEY.json says who.
+
+5. HOW-WE-WRITE.md, twelve lines at most, for whoever writes next: what makes a player understand at once without making the people flat; how much dialect; which jokes fail; what a talk must say when the player has not seen what it speaks of. Each with one bad and one good line of tonight.
+
+RESULT.md: one page in plain words, who writes what best (perhaps not one for all), how sure.
+
+HOUSE RULES. At most three at once. No game window. No keys: never open, print or copy one; never open a folder named keys. Nothing paid. Change nothing in the game or in evening. No real people or brands, no drink, gambling, children. Push nothing.

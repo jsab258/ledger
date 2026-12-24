@@ -1,0 +1,26 @@
+/goal People in the game move like living people, Frank first. Met when two fresh players, blind, prefer the new to today's in each of the five parts below and READY.md names them; or after 24 hours of work. Print the clock and the hours after every turn. You decide alone. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. First of all read ..\HOUSE-RULES.md and your block in ..\SOLVED.md; both bind you.
+
+LEDGER, third person, a British port town, October 1990. Copy the newest game (..\evening if it starts, else ..\window): assets, docs, evening, game, mocap, tools. Read old\movement\NOTES.md, ..\sheets\BODY.md.
+
+HIS WORDS. 21 December: "animations look like shit". 23: "still weak in general", though cornering, tight turns and starting are good. 24, after tonight's play: "animations still suck". Of a game he likes: "just the body, the motion".
+
+FIRST, two hours, nothing built. Play what HE did tonight again: ..\window\played\1224-1725_tonight3 (pad and diary) in ..\window\builds\1224-1725_tonight3. Film it from behind as he saw it and from the side. Beside it GTA VI and Red Dead 2 in the same moments: walk, stop, turn, talk standing, blow, fall, get up, car door (yt-dlp, 500 MB at most, deleted at the end; no story). Two fresh helpers write down from the films, each alone, what looks dead or false, with the second. Then WORST.md: the ten worst by how long he looks at them, each with its cause. What the player sees most goes first, whatever stands below.
+
+PARTS, each playable and handed over before the next:
+1. Everyday: set off, walk, stop, turn, stand. The five steps of BODY.md. Hips lead, shoulders follow, arms last; feet do not slide; nobody quite still, no two in time
+2. Talking: where two people stand, turning to one another, weight, a look away, a hand that says something, each by his own temper and age. Nobody stands in another or in a wall. Camera and bodies agree
+3. Hands that do things: money, watch, cup, key, telephone, door handle, broom. A thing goes from hand to hand, seen. Our AI player this afternoon: "Every deal in this game is two people with their arms hanging down"
+4. Blows: shove, hit, stagger, fall, lie, get up holding the place, each different by age and weight. Tonight everybody went down from one blow alike and stood up as if nothing had been. No blow from inside a car
+5. Car: in and out, door, seat, hands on the wheel
+
+METHOD. How is it done by people who do this for a living, first; then our clips, then newer tools: ..\SOLVED.md names what failed and what was never tried. One cause at a time. Two tries, then another method, then name it and go on.
+
+CONTROLS answer as fast as before: measure it. He likes how Frank corners and starts: leave that. SPEED: 58 to 60 pictures a second at 3440 x 1440 with eight people near.
+
+JUDGE each part as ..\PLAYERS.md says: old and new, unlabelled, in motion, never stills; two of two.
+
+HAND OVER after each part: ready\motion-N with JOIN.md, a line in READY.md, 30 seconds of film old beside new. Others work on clothes (..\kiln), face and hands' skin (..\frank), more people (street): leave those. Change no places and no rules.
+
+HOUSE RULES. At most two helpers. One game window at a time; measure speed when no other runs. Stay above 15 GB free on C:; 14 GB of memory before you open the town, else wait; delete only files you made, never through a link or junction. Never open a folder named keys. I allow in this folder: npm and pip packages, ffmpeg, your own Blender and Chrome. Nothing paid, no accounts, no system installs. No drink, gambling, children. Push nothing.
