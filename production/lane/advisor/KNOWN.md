@@ -51,7 +51,7 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 - R Mickey's is a minicab office with a lit front room and a yard with two ways out (CAN; ENF 4 Oct). Pubs stand, boarded or serving food; the school is closed and empty
 - R Police station: ordinary premises with a back door and a records room (17 to 18 Dec, RUL) > a counter only (B12 d14)
 - R Shops shut one afternoon a week and Sundays, one corner shop always open, never blocking a story step (2 Dec, B12 d49)
-- Built 24 Dec: the whole Hook, one road finished (Back Parade), waiting for his yes before others are dressed. THU/hook. 30 to 34 pictures a second there
+- Built 24 Dec: the whole Hook, one road finished (Back Parade), waiting for his yes; 110 to 126 pictures a second alone on the PC. THU/hook. ALL our street papers in five pages, true for any district: THU/hook/STREET-BOOK.md; how a road is dressed: HOW-TO-DRESS-A-ROAD.md, EIGHT-ROADS.md there
 
 ## Named people
 

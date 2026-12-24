@@ -1,0 +1,17 @@
+/goal The Hook in the real game stands by the measures of our own street papers, and the owner can judge it in the morning. Met when the five changes named below are in, the worst faults of the judges are gone, a lap by day and at dusk shows no standstill, PLAY.bat starts it, and six pictures of Back Parade stand in READY.md that a fresh helper cannot fault from the pavement; or after 6 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. Read ..\HOUSE-RULES.md and your block in ..\SOLVED.md first; both bind you. You go on where ..\hook stopped, in that folder itself: read its NOTES.md, work\JUDGE1.md, READY.md, JOIN.md; use its game, its tools, its clone.
+
+WHY. The owner, today: "we did tons of research a few months ago when we were designing the town. Hope you're not ignoring all that." A helper held the Hook against it: STREET-BOOK.md, AGAINST-THE-BOOK.md and the top of JOIN.md, folder production/lane/advisor/thursday-2026-12-24/hook, branch lane-2026-11 of github.com/jsab258/ledger, since 20:45.
+
+1. TAKE the five changes the top of JOIN.md names (terrace doors in pairs, storeys, sills, heads, nets; seven shop fronts; telephone boxes, dock gate and street plates; eight lamp posts; wear on fronts), by the way described there: your state as a branch at the old commit, then one by one. Leave out the bricks, yours stand. Where Back Parade already has better, keep it, but its rows get doors in pairs too if the book says so.
+2. YOURS TO DECIDE there, by the book: the Flemish brick picture lying on this PC in the place of brick_e; lamp posts of 5.0 m; bollards; one height of shop front for Quay Street and The Quay. Quay Street as the evening uses it stays to the centimetre where somebody walks or stands; heights of fronts may follow.
+3. HOUSES are all equally clean: use the wear that is ready, by the book: old and worn, never filthy; not grey, not sad. His four pictures of 22 December decide (RULINGS.md).
+4. The judges' list: A and B faults first, each looked at again from the pavement.
+5. THEN bake light and the table of what is seen, checks of the Hook, laps with nothing prepared on the way, speed as before (110 pictures a second and more in quiet minutes; say what else ran).
+
+SIX PICTURES of Back Parade, 3440 x 1440: from the pavement by day, across the road, one door close to, one shop front or yard, in the wet, at dusk with lamps. Beside each a photograph of a real street of that time (for looking only, never handed on). What is still rough stands in one line under each, first the worst.
+
+HAND OVER: PLAY.bat (starts in the car on Quay Street), READY.md, JOIN.md brought up to date with everything the session evening must take over; and ready\hook-src.zip: game\src\hook as it stands, tools and join.json, text only, under 20 MB: the advisor puts it into the repository, so that the helpers who dress the other eight roads build on this Hook and no other.
+
+HOUSE RULES. At most two helpers. One game window at a time; measure speed when no other runs. Stay above 15 GB free on C:; 14 GB of memory before you open the town, else wait; delete only files made by you or ..\hook, never through a link or junction. Never open a folder named keys. I allow in this folder: npm and pip packages, your own Chrome. Nothing paid, no accounts, no system installs. Push nothing.

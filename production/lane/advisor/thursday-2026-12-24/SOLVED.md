@@ -132,3 +132,12 @@ Lessons of the autumn, branch lane-2026-11:
 5. Every word compared; a lost "I" once passed (NOTEBOOK.md, 26 October). Keep every line as WAV: the mouths are made from it (tools/ue/speech_faces.py).
 6. A line without a voice shows as text (his word, 7 December): so nothing waits for you.
 
+## hook2 (job 15, after hook)
+
+1. The street book is the summary of all our street papers: hook/STREET-BOOK.md, its first part for any street of the town, the second for the Hook; what stood against it: hook/AGAINST-THE-BOOK.md (22 of 49 points were right, 13 mended in the repository, 14 open).
+2. Everything of block hook above still holds (kerbs, covers, windows, doors in millimetres in production/cloud-week/targets; a drawn brick wall lost to a scan twice; lamps 34 m apart, dark between; concrete posts).
+3. White window frames, some painted surrounds, sky in the glass (his word, 3 October); the KX100 telephone box stays (2 October); no skip, no pallets.
+4. Old and worn, never filthy; "a game that needs to be fun, not dirty, boring and depressing" (22 December, canon.md and RULINGS.md, THE LOOK). Automatic wear along edges looked like piping and was thrown out: production/research/texture-pipeline/VERDICT-2026-11-11.md.
+5. Wet ground is two layers; one film looks like milk: production/research/street-wear/WET-GROUND-METHOD-2026-10-29.md.
+6. Nothing is multiplied before he approves one complete sample in the game: Back Parade is that sample.
+

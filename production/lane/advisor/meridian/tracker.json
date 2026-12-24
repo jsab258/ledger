@@ -1,8 +1,26 @@
 {
  "shape": 2,
- "updated": "2026-12-24T20:33+01:00",
+ "updated": "2026-12-24T20:42+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
+  {
+   "where": "cloud",
+   "state": "done",
+   "at": "2026-12-24T20:40",
+   "steps": [],
+   "name": "The street book",
+   "what": "All our town research in five pages: what holds for any street of Meridian, what for the Hook, and a paragraph on each of the seven districts. 49 points held against the new Hook: 22 were right, 13 are mended, 14 open."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "wait": "after the first part, tonight at about ten",
+   "steps": [
+    "2.1"
+   ],
+   "name": "The Hook by our own street research",
+   "what": "Doors in pairs, true heights, shop fronts and lamps as we measured them in the autumn; then six pictures of Back Parade for you."
+  },
   {
    "where": "pc",
    "state": "waiting",
