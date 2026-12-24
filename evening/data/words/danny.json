@@ -153,7 +153,7 @@
   {"id":"danny.ask.me.2","b":"ask.me","t":"I did the sum. You're what was left over.","if":"k:frank?","c":"k:window"},
   {"id":"danny.ask.me.3","b":"ask.me","t":"Was what you? Go on. I love it when they tell me themselves."},
   {"id":"danny.ask.told.1","b":"ask.told","t":"Course I did, nephew. Who've you got in mind?"},
-  {"id":"danny.counter.adds.13","b":"counter.adds","if":"own:threat>jason from:jason:threat|from:darren:threat","p":5,"c":"k:threat","t":"And you told my lad something, and he's got it wrote on his arm. '{threat}.' He's to go home with that on, nephew. His mother'll see it."},
+  {"id":"danny.counter.adds.13","b":"counter.adds","if":"own:threat>jason from:jason:threat|from:darren:threat","p":5,"c":"k:threat","t":"And you told my lad something, and he's got it wrote on his arm. '{threat}.' He's to go about with that on, nephew. People can read."},
   {"id":"danny.askback.1","b":"askback","t":"Say that again, nephew, I want to enjoy it. {Deal}?","r":1},
   {"id":"danny.notthat.1","b":"notthat","t":"Pity.","r":1},
   {"id":"danny.ask.death.1","b":"ask.death","t":"On his own, with a lamp on. I'd have been down that hill in four minutes, nephew, if anybody had thought to ring me."},

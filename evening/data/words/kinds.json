@@ -171,8 +171,8 @@
   "ask:book": {"means": "the day book, the other book", "for example": ["who reads that book anyway", "How would you write it down, if we took it?", "whats all this scribble", "what you writing in there"], "with": ["sheila", "pauline", "ron", "haigh", "rita", "danny"]},
   "ask:names": {"means": "who the others in the debt book are", "for example": ["what does darren owe us for", "who still owes us", "who owes us", "does brenda owe us anything"], "with": ["sheila", "ron", "darren"]},
   "ask:whyowe": {"means": "why do they owe, what was it lent for", "for example": ["what did you buy with mickeys money", "why do you owe us 22 anyway", "what happened that you needed 22 pounds", "what do you owe me for"], "with": ["darren", "sheila", "ron"]},
-  "ask:heardmeans": {"means": "what is meant by paying in what he has heard", "for example": ["mickey took gossip as payment", "he took information instead of money", "he paid in news", "so darren sells stories"]},
-  "ask:bed": {"means": "is the room over the office his too, would he lose it", "for example": ["do i lose the flat as well", "is the flat part of it", "would i be homeless", "does the rent cover upstairs"]},
+  "ask:heardmeans": {"means": "what is meant by paying in what he has heard", "for example": ["what do you mean by what hed heard", "took it off him how", "mickey took gossip as payment", "he took information instead of money"]},
+  "ask:bed": {"means": "is the room over the office his too, would he lose it", "for example": ["do i lose the flat as well", "is the flat part of it", "do i lose the room too", "do i lose the bed upstairs"]},
   "ask:fare": {"means": "is there any work, a fare, a job to do", "for example": ["any odd jobs", "is it busy, can i take one", "you need driving anywhere? im looking for fares", "do you need a cab at all"]},
   "ask:boxes": {"means": "where the boxes go, how", "for example": ["where do they go", "where is the cold store", "how do i find it", "how many boxes"]},
   "ask:farepay": {"means": "what a fare pays, whose is the money", "for example": ["what's he pay you for stood there", "how much am i getting for this one pauline", "whats a fare round here worth then", "three pounds yeah? is that all mine"], "with": ["sheila", "pauline", "ron"]},
@@ -262,6 +262,8 @@
   "tail:guess": {"means": "wants a guess, or a yes or no, or an opinion on something"},
   "tail:meant": {"means": "what do you mean by that word, why do you say that"},
   "tail:told": {"means": "tells something, about himself or somebody or the day, and asks nothing"},
-  "tail:plan": {"means": "says what he is going to do, or proposes something they do together"}
+  "tail:plan": {"means": "says what he is going to do, or proposes something they do together"},
+  "ask:coal": {"means": "the coal Mickey took to Ada, the list with V. on it, offers to bring it", "for example": ["have you got enough coal", "i could do the coal thursday same as mickey", "do you know who v might be", "hed written down your coal for thursday i found the list"]},
+  "ask:salt": {"means": "the salt on his shoes", "for example": ["why would there be salt on his shoes", "where did he get his shoes wet", "there was a white line round his shoes", "hed been in the sea by the look of his shoes"]}
  }
 }

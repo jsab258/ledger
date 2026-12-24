@@ -444,6 +444,10 @@
   {"id":"ada.ride.bye.1","b":"ride.bye","t":"I'll look out, then. I only ever see the one street."},
   {"id":"ada.ride.notyet.1","b":"ride.notyet","t":"We're not there, Mr Nowak. I can see we're not."},
   {"id":"ada.ride.crash.1","b":"ride.crash","d":"has hold of the strap","t":"Was that a person? ... Then it'll mend."},
-  {"id":"ada.ride.arrive.1","b":"ride.arrive","t":"I'll walk down. It's all downhill. ... There's a chair at my window, half past two of a Thursday. It's doing nothing."}
+  {"id":"ada.ride.arrive.1","b":"ride.arrive","t":"I'll walk down. It's all downhill. ... There's a chair at my window, half past two of a Thursday. It's doing nothing."},
+  {"id":"ada.ask.coal.1","b":"ask.coal","if":"saw:desk","t":"V. ... He never could spell Vane. He'd got as far as the V."},
+  {"id":"ada.ask.coal.2","b":"ask.coal","if":"wed","t":"Thursday, then, after dinner. It's in your yard, under the sheet. ... He told me it was left over."},
+  {"id":"ada.ask.coal.3","b":"ask.coal","if":"thu !coal","t":"It's in your yard, under the sheet. I'm not asking for it, Mr Nowak. I'm telling you where it is."},
+  {"id":"ada.ask.salt.1","b":"ask.salt","t":"He'd wipe them on my scraper of a Thursday. I never asked what off."}
  ]
 }

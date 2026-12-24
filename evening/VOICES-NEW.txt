@@ -1,7 +1,10 @@
-New spoken lines since 17a67e6, the commit the voices are recorded from. 437 of them; every line of that commit stands letter for letter (node check/frozen.mjs).
+New spoken lines since 17a67e6, the commit the voices are recorded from. 454 of them; every other line of that commit stands letter for letter, but for the few named next (node check/frozen.mjs).
 Each row: the name for the recording, who says it, how it is meant, and the words. What stands in braces is filled in play. Three dots are a pause.
 
-Other words than in 17a67e6: none.
+Other words than in 17a67e6: 
+jason.saw.open.11	Jason Pinder is 20, and the old words made him sound like a boy. It says now:	I've got to go back up there like this. What do I say? What do I say to Danny?
+jason.sore.3	Jason Pinder is 20, and the old words made him sound like a boy. It says now:	It's the cold. Shut up.
+danny.counter.adds.13	Jason Pinder is 20, and the old words made him sound like a boy. It says now:	And you told my lad something, and he's got it wrote on his arm. '{threat}.' He's to go about with that on, nephew. People can read.
 
 Another name, same words. In 17a67e6 these four names stood for two lines each; the first keeps the name, the second is now:
 ada.door.open.18 -> ada.door.open.21	You gave me your word on this step, and I went up and stood at my window, and I watched you go straight back over there and put your arm in it. I'd put this telephone down once tonight.
@@ -9,7 +12,7 @@ haigh.glass.open.9 -> haigh.glass.open.11	Now then, Mr Nowak. I was sat in there
 haigh.knock.adds.6 -> haigh.knock.adds.7	Before you do. I'm told you asked for me not to be rung. Well, you'll have gathered.
 haigh.afternoon.adds.21 -> haigh.afternoon.adds.23	I had my word with {of}, like you said I should. It was a short one. ... I felt a bit of a fool, sir.
 
-SHEILA DUNN (51)
+SHEILA DUNN (53)
 sheila.count.card.1	Sheila Dunn	count.card	And two pounds of that came from Esbjerg with a pin in it. ... I've ruled a line under that man every New Year since 1986. I'll have to find the page.
 sheila.count.stood.1	Sheila Dunn	count.stood	Ron says you stood out with him last night. I asked him what about. He said, about twenty-five minutes.
 sheila.count.ticket.1	Sheila Dunn	count.ticket	Ron's told me about his ticket. He took his cap off to do it, and then he'd nowhere to put it.
@@ -61,8 +64,10 @@ sheila.evening.first.2	Sheila Dunn	at the window of car two, her coat on, one gl
 sheila.evening.open.2	Sheila Dunn	has the day book open on the roof of the car, and reads it to him down the side; evening.open	Rent. Forty-five a week. There's twenty-seven in the tin and there's no more coming. That leaves eighteen pounds, love, by Friday, or the landlord changes that lock.
 sheila.evening.page.2	Sheila Dunn	turns up a second book from under the first; evening.page	And there's people owe us. Five of them, and four I'll not see before Christmas. Darren Milner's the one with legs. Twenty-two pounds. He comes by here at half past six, and he'll not have it.
 sheila.evening.when.2	Sheila Dunn	evening.when	I count tomorrow. Quarter past five, in there, at my counter. What you've got is what there is.
+sheila.ask.coal.1	Sheila Dunn	ask.coal	V's Ada Vane, love. A bag, every Thursday. She thinks nobody knows, so I've never said it.
+sheila.ask.salt.1	Sheila Dunn	ask.salt	He told me it was the puddle by the pump. ... There's no pump, love.
 
-ADA VANE (50)
+ADA VANE (54)
 ada.idle.open.14	Ada Vane	idle.open	I knocked, and you went. I'd the telephone in my other hand, Mr Nowak. I put it down again.
 ada.idle.open.15	Ada Vane	idle.open	I knocked for you last night and you never came. He put it down by himself in the finish. I stood there till he did.
 ada.ringing.open.1	Ada Vane	on the telephone; ringing.open	This is Mrs Vane, over the road. There's one of your cars gone past with no light at the back. ... You're not Pauline Kitching.
@@ -113,8 +118,12 @@ ada.ride.bye.1	Ada Vane	ride.bye	I'll look out, then. I only ever see the one st
 ada.ride.notyet.1	Ada Vane	ride.notyet	We're not there, Mr Nowak. I can see we're not.
 ada.ride.crash.1	Ada Vane	has hold of the strap; ride.crash	Was that a person? ... Then it'll mend.
 ada.ride.arrive.1	Ada Vane	ride.arrive	I'll walk down. It's all downhill. ... There's a chair at my window, half past two of a Thursday. It's doing nothing.
+ada.ask.coal.1	Ada Vane	ask.coal	V. ... He never could spell Vane. He'd got as far as the V.
+ada.ask.coal.2	Ada Vane	ask.coal	Thursday, then, after dinner. It's in your yard, under the sheet. ... He told me it was left over.
+ada.ask.coal.3	Ada Vane	ask.coal	It's in your yard, under the sheet. I'm not asking for it, Mr Nowak. I'm telling you where it is.
+ada.ask.salt.1	Ada Vane	ask.salt	He'd wipe them on my scraper of a Thursday. I never asked what off.
 
-HERBERT PEART (35)
+HERBERT PEART (37)
 peart.string.open.1	Herbert Peart	in his shop doorway, a stack of Pilots held shut under his chin; string.open	Mr Nowak. Have you got a finger? It wants a finger on it while I do the knot.
 peart.string.open.2	Herbert Peart	in his shop doorway, a stack of Pilots held shut under his chin; string.open	It's you again, that's good. Cab Man Has Finger. It's this knot, it wants holding.
 peart.string.finger.1	Herbert Peart	ties it off, and lets him have his finger back; string.finger	There. Returns Go Back. That's every night, that, thirty years, and I've always used my chin.
@@ -150,8 +159,10 @@ peart.feel.1	Herbert Peart	feel	Well. Yes. Thank you. People don't, as a rule.
 peart.ask.left.1	Herbert Peart	ask.left	Driver Leaves. I never put it up. Mickey asked me not to, and he'd never asked me anything.
 peart.ask.pawned.1	Herbert Peart	ask.pawned	I saw a cap. I'm not saying who was, I only saw the cap.
 peart.ask.smokes.1	Herbert Peart	ask.smokes	Ten Marlin? I could let you have them till, no, I'd worry. I could let you have the matches.
+peart.ask.coal.1	Herbert Peart	ask.coal	V? I couldn't say. ... I could. It's Mrs Vane, she's the only V I've got. I put her magazine by.
+peart.ask.salt.1	Herbert Peart	ask.salt	His shoes? No. No, I only ever see the top half of people.
 
-PAULINE KITCHING (45)
+PAULINE KITCHING (47)
 pauline.set.open.1	Pauline Kitching	has the headset off, and holds it out to him by the one ear; set.open	Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's Mr Nowak coming on, Kevin. Be nice.
 pauline.set.ask.set.1	Pauline Kitching	set.ask.set	You say Mickey's, and then you say two minutes. That's all it is, car two. I've made nineteen years out of it.
 pauline.set.yes.1	Pauline Kitching	has her coat on already; set.yes	If it's Ada Vane, it's Kevin's light. If it's anybody else, two minutes. ... Don't touch the red one.
@@ -194,11 +205,13 @@ pauline.ask.pawned.1	Pauline Kitching	ask.pawned	It never came through here, car
 pauline.ask.boxes.1	Pauline Kitching	ask.boxes	Cold store, top end of Fairview, round the back. You bang on the shutter. You'll know it by the cats.
 pauline.work.gone.1	Pauline Kitching	work.gone	That's gone off the spike, car two. ... Somebody has it, Kevin. I don't know, it's a fish.
 pauline.count.rent.1	Pauline Kitching	count.rent	It's on the counter, car two. I've put my mug on it so it can't blow off.
-pauline.sum.1	Pauline Kitching	through the hatch, one earphone off; sum	Eighteen, is it? I heard. ... It's three pounds a fare, car two, and I've had two ring all day. You'd want to ask about. Rita Welburn lends, over the road, if you've anything to leave with her. ... Not you, Kevin, you've left her everything.
-pauline.sum.2	Pauline Kitching	over the set in car two; sum	Did you get all that, car two? Eighteen. It's three pounds a fare, so that's six of them, and I've had two all day. ... You'll want something else as well. There's Rita Welburn lends, and there's Darren Milner owes. Over.
-pauline.sum.3	Pauline Kitching	through the hatch, a biscuit in her other hand; sum	He's read you it, has he? ... I've three pounds a fare, car two, and I've not got six of them. You'll have to go round and ask. There's Rita Welburn lends, and there's twenty-two pounds walking about out there in a nylon jacket.
+pauline.sum.1	Pauline Kitching	through the hatch, one earphone off; sum	Eighteen, is it? I heard. ... She counts it tomorrow, and the landlord's woman comes for it Friday at ten. It's three pounds a fare, car two, and I've had two ring all day. Rita Welburn lends, over the road, if you've anything to leave with her. ... Not you, Kevin, you've left her everything.
+pauline.sum.2	Pauline Kitching	over the set in car two; sum	Did you get all that, car two? Eighteen. She counts tomorrow, and there's a woman comes for it Friday at ten. It's three pounds a fare, and I've had two all day. ... You'll want something else as well. There's Rita Welburn lends, and there's Darren Milner owes. Over.
+pauline.sum.3	Pauline Kitching	through the hatch, a biscuit in her other hand; sum	He's read you it, has he? ... She counts tomorrow, because the landlord's woman's here Friday at ten. I've three pounds a fare, car two, and I've not got six of them. You'll have to go round and ask. There's Rita Welburn lends, and there's twenty-two pounds walking about out there in a nylon jacket.
+pauline.ask.coal.1	Pauline Kitching	ask.coal	V? That'll be over the road, car two, with the curtains. ... No, Kevin, coal. Coal!
+pauline.ask.salt.1	Pauline Kitching	ask.salt	Salt? He told me he never got out of the car. He said he sat in it and read. ... No, Kevin. Nothing.
 
-RITA WELBURN (48)
+RITA WELBURN (50)
 rita.late.open.1	Rita Welburn	on the kerb in her hat, and the car that brought her going off up the hill; late.open	Five past eleven, Mr Nowak, and you're stood out here with half a brick.
 rita.late.offdarren.1	Rita Welburn	late.offdarren	He's asked me about that watch three times. I suppose that was the fourth. ... He'd have cut himself.
 rita.late.onstep.1	Rita Welburn	looks at the step, and at him; late.onstep	Was it. I swept that step at half past five.
@@ -247,8 +260,10 @@ rita.calls.watch.1	Rita Welburn	calls.watch	There's a watch of his in my window.
 rita.calls.yes.1	Rita Welburn	calls.yes	Quarter to six. I'll ring Pauline Kitching and do it properly. I like a thing written down.
 rita.calls.notsale.1	Rita Welburn	calls.notsale	They all say that on the Wednesday, Mr Nowak. I see them on the Friday.
 rita.calls.bye.1	Rita Welburn	calls.bye	Quarter to six. I'm never late, and I pay.
+rita.lend.2	Rita Welburn	lend	On a good suit, five pounds. On somebody's word I've lost more than I've lent.
+rita.ask.coal.1	Rita Welburn	ask.coal	I lend on things, Mr Nowak. I don't read other people's lists.
 
-DARREN MILNER (41)
+DARREN MILNER (42)
 darren.brick.open.1	Darren Milner	at Rita's glass, with one hand inside his jacket; brick.open	Don't. I know. I've not done it, have I, I've been stood here I don't know how long and I've not done it. He wants it by tomorrow, that watch. I said I'd get it, I said it in front of people.
 darren.brick.open.2	Darren Milner	at Rita's glass, with one hand inside his jacket; brick.open	Oh, not you. You let me off, and I'm stood here. ... I've not done it. I've had it in my hand since half ten and it's gone warm.
 darren.brick.open.3	Darren Milner	at Rita's glass, with one hand inside his jacket; brick.open	Mr Nowak. This isn't, what it is, I'm only holding it. It's half a brick. I'm holding it for, no, there's nobody, it's mine.
@@ -290,8 +305,9 @@ darren.feel.1	Darren Milner	feel	S'all right. It's only, no. It's all right.
 darren.ask.takeit.1	Darren Milner	ask.takeit	What, turn it down? Twenty pound? ... You could, though. I'd tell people about that for years.
 darren.ask.left.1	Darren Milner	ask.left	Nobody'll say. I've sat there nights waiting for somebody to say. They put the wireless on.
 darren.ask.pawned.1	Darren Milner	ask.pawned	It wasn't me, mate, I'd have got more for it. I'd have got less for it. It wasn't me.
+darren.ask.salt.1	Darren Milner	ask.salt	Everything's got salt on it down here, mate. I've got salt on me.
 
-RON KIRBY (58)
+RON KIRBY (60)
 ron.door.open.11	Ron Kirby	door.open	Peart's stood in his doorway with a ball of string, boss. He's got it round his own thumb.
 ron.stand.1	Ron Kirby	moves along the wall; stand	If you like, boss. ... Stand this side. There's a wind comes round that corner about nine.
 ron.stand.2	Ron Kirby	moves along the wall; stand	Aye, boss. Get your back on that bit there. It's had the sun on it.
@@ -350,6 +366,8 @@ ron.note.ask.purse.1	Ron Kirby	note.ask.purse	Aye. She's got that down and all. 
 ron.note.ask.short.1	Ron Kirby	note.ask.short	It doesn't say, boss. It says P.T.O., and there's nowt on the back.
 ron.note.promise.1	Ron Kirby	note.promise	I'll tell her, boss. She'll say, will I.
 ron.note.bye.1	Ron Kirby	note.bye	I'm for the boat queue, boss. I'm back on here at half six.
+ron.ask.coal.1	Ron Kirby	ask.coal	That's Mrs Vane's, boss. It's in the yard, under the sheet. He'd take it over of a Thursday, after his dinner.
+ron.ask.salt.1	Ron Kirby	ask.salt	He'd come back with his feet wet, boss. I said to him once, your feet are wet. He said aye.
 
 JASON PINDER (21)
 jason.tail.who.1	Jason Pinder	tail.who	Some bloke. I don't know. I don't get told names.
@@ -431,7 +449,7 @@ danny.ask.pawned.1	Danny Cammack	ask.pawned	I've asked her who. She held the tic
 danny.ask.mess.1	Danny Cammack	ask.mess	It's only crumbs, nephew. He used to do his in egg.
 danny.ask.photo.1	Danny Cammack	looks up at the photograph, and stops chewing; ask.photo	I know I am. I'd that sponge six years. ... I look happy, don't I? He'd just told me the time.
 
-BRENDA LAVERACK (35)
+BRENDA LAVERACK (37)
 brenda.ask.flowers.1	Brenda Laverack	ask.flowers	Them lilies! In October! I stood in that chapel and I priced them, God forgive me, I couldn't stop myself, and I got to twelve pounds! And Ron Kirby on what he's on!
 brenda.idle.open.11	Brenda Laverack	wiping the slab down; idle.open	Come here, love, I've been wanting to ask you. Who paid for all them lilies?
 brenda.ride.story.string.1	Brenda Laverack	ride.story.string	You held Herbert's string for him! He told me while I was doing his plaice! Thirty years he's been tying his own chin into them papers!
@@ -467,3 +485,5 @@ brenda.ask.left.1	Brenda Laverack	ask.left	Nobody knows, love! Nine years, and t
 brenda.ask.courting.1	Brenda Laverack	ask.courting	He went the colour of that prawn! So I'd say yes, love! But I never got a name out of him, and I tried twice!
 brenda.ask.pawned.1	Brenda Laverack	ask.pawned	I don't know, love, and I've had my nose on that glass!
 brenda.ride.notyet.1	Brenda Laverack	ride.notyet	Not yet, love! It's past the chapel! Where do you think I live, on the bend?
+brenda.ask.coal.1	Brenda Laverack	ask.coal	That's Ada! He took it over himself so she'd not have to ask! We all know, love, only nobody's to tell her!
+brenda.ask.salt.1	Brenda Laverack	ask.salt	Them shoes! I said, Mickey, that's never polish! He looked down as if they were somebody else's!

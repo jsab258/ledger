@@ -386,6 +386,8 @@
   {"id":"peart.feel.1","b":"feel","t":"Well. Yes. Thank you. People don't, as a rule."},
   {"id":"peart.ask.left.1","b":"ask.left","t":"Driver Leaves. I never put it up. Mickey asked me not to, and he'd never asked me anything."},
   {"id":"peart.ask.pawned.1","b":"ask.pawned","t":"I saw a cap. I'm not saying who was, I only saw the cap."},
-  {"id":"peart.ask.smokes.1","b":"ask.smokes","t":"Ten Marlin? I could let you have them till, no, I'd worry. I could let you have the matches."}
+  {"id":"peart.ask.smokes.1","b":"ask.smokes","t":"Ten Marlin? I could let you have them till, no, I'd worry. I could let you have the matches."},
+  {"id":"peart.ask.coal.1","b":"ask.coal","t":"V? I couldn't say. ... I could. It's Mrs Vane, she's the only V I've got. I put her magazine by."},
+  {"id":"peart.ask.salt.1","b":"ask.salt","t":"His shoes? No. No, I only ever see the top half of people."}
  ]
 }

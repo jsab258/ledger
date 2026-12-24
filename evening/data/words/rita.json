@@ -378,6 +378,8 @@
   {"id":"rita.calls.watch.1","b":"calls.watch","t":"There's a watch of his in my window. I'm telling you, so you'll not have to hear it from Brenda Laverack."},
   {"id":"rita.calls.yes.1","b":"calls.yes","t":"Quarter to six. I'll ring Pauline Kitching and do it properly. I like a thing written down."},
   {"id":"rita.calls.notsale.1","b":"calls.notsale","t":"They all say that on the Wednesday, Mr Nowak. I see them on the Friday."},
-  {"id":"rita.calls.bye.1","b":"calls.bye","t":"Quarter to six. I'm never late, and I pay."}
+  {"id":"rita.calls.bye.1","b":"calls.bye","t":"Quarter to six. I'm never late, and I pay."},
+  {"id":"rita.lend.2","b":"lend","if":"!suitpledged","t":"On a good suit, five pounds. On somebody's word I've lost more than I've lent."},
+  {"id":"rita.ask.coal.1","b":"ask.coal","t":"I lend on things, Mr Nowak. I don't read other people's lists."}
  ]
 }

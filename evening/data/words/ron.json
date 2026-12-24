@@ -328,6 +328,8 @@
   {"id":"ron.note.ask.purse.1","b":"note.ask.purse","t":"Aye. She's got that down and all. 'He has four.'"},
   {"id":"ron.note.ask.short.1","b":"note.ask.short","t":"It doesn't say, boss. It says P.T.O., and there's nowt on the back."},
   {"id":"ron.note.promise.1","b":"note.promise","t":"I'll tell her, boss. She'll say, will I."},
-  {"id":"ron.note.bye.1","b":"note.bye","t":"I'm for the boat queue, boss. I'm back on here at half six."}
+  {"id":"ron.note.bye.1","b":"note.bye","t":"I'm for the boat queue, boss. I'm back on here at half six."},
+  {"id":"ron.ask.coal.1","b":"ask.coal","t":"That's Mrs Vane's, boss. It's in the yard, under the sheet. He'd take it over of a Thursday, after his dinner."},
+  {"id":"ron.ask.salt.1","b":"ask.salt","t":"He'd come back with his feet wet, boss. I said to him once, your feet are wet. He said aye."}
  ]
 }

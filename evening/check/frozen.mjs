@@ -11,7 +11,8 @@ const FROM = '17a67e6', D = loadData();
 // line of the two keeps the name; the second has a new one, and not a letter of either is changed.
 const TWICE = { 'ada.door.open.18': 'ada.door.open.21', 'haigh.glass.open.9': 'haigh.glass.open.11', 'haigh.knock.adds.6': 'haigh.knock.adds.7', 'haigh.afternoon.adds.21': 'haigh.afternoon.adds.23' };
 // lines of that commit whose words had to change, and why: named here one by one
-const CHANGED = {};
+const YOUNG = 'Jason Pinder is 20, and the old words made him sound like a boy';
+const CHANGED = { 'jason.saw.open.11': YOUNG, 'jason.sore.3': YOUNG, 'danny.counter.adds.13': YOUNG };
 const bad = [], fresh = {}, words = (l) => (Array.isArray(l.t) ? l.t.join(' / ') : l.t) || '';
 let stood = 0;
 for (const who of PEOPLE.concat('frank')) {
@@ -37,7 +38,7 @@ console.log(`${stood} lines of ${FROM} stand letter for letter: ${bad.length} do
 if (process.argv.includes('--write')) {
   // how it is meant: what he does while he says it, and else the moment it belongs to
   const when = (l) => { const p = l.b.split('.'); return D.words.moments && D.words.moments[l.b] ? D.words.moments[l.b] : D.words.moments && D.words.moments[p[0]] ? D.words.moments[p[0]] + (p[1] ? ' (' + p.slice(1).join(' ') + ')' : '') : l.b; };
-  const page = [`New spoken lines since ${FROM}, the commit the voices are recorded from. ${n} of them; every line of that commit stands letter for letter (node check/frozen.mjs).`, 'Each row: the name for the recording, who says it, how it is meant, and the words. What stands in braces is filled in play. Three dots are a pause.', '', `Other words than in ${FROM}: ${Object.keys(CHANGED).length ? '' : 'none.'}`].concat(Object.entries(CHANGED).map(([id, why]) => `${id}\t${why}`), '', `Another name, same words. In ${FROM} these four names stood for two lines each; the first keeps the name, the second is now:`, Object.entries(TWICE).map(([a, b]) => { const l = D.words.lines[a.split('.')[0]].find((x) => x.id === b); return `${a} -> ${b}\t${l.t}`; }).join('\n'));
+  const page = [`New spoken lines since ${FROM}, the commit the voices are recorded from. ${n} of them; every other line of that commit stands letter for letter, but for the few named next (node check/frozen.mjs).`, 'Each row: the name for the recording, who says it, how it is meant, and the words. What stands in braces is filled in play. Three dots are a pause.', '', `Other words than in ${FROM}: ${Object.keys(CHANGED).length ? '' : 'none.'}`].concat(Object.entries(CHANGED).map(([id, why]) => { const l = D.words.lines[id.split('.')[0]].find((x) => x.id === id); return `${id}\t${why}. It says now:\t${words(l)}`; }), '', `Another name, same words. In ${FROM} these four names stood for two lines each; the first keeps the name, the second is now:`, Object.entries(TWICE).map(([a, b]) => { const l = D.words.lines[a.split('.')[0]].find((x) => x.id === b); return `${a} -> ${b}\t${l.t}`; }).join('\n'));
   for (const w of PEOPLE) if (fresh[w].length) page.push('', `${D.people[w].name.toUpperCase()} (${fresh[w].length})`, ...fresh[w].map((l) => `${l.id}\t${D.people[w].name}\t${l.d ? l.d + '; ' : ''}${when(l)}\t${words(l)}`));
   writeFileSync(join(HOME, 'VOICES-NEW.txt'), page.join('\n') + '\n');
 }

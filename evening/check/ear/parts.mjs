@@ -11,8 +11,8 @@ const names = R.people.filter((p) => p.id !== 'frank' && p.id !== 'stranger').fl
 const here = new URL('./', import.meta.url), lines = readdirSync(here).filter((f) => f.startsWith('sorted-')).sort().flatMap((f) => readFileSync(new URL(f, here), 'utf8').split('\n'));
 let kind, who, mode, count;
 // and what strangers typed in the middle of an evening, sorted by other strangers (strangers/learn; never strangers/hold)
-const from = new URL('strangers/learn/', here), rows = existsSync(from) ? readdirSync(from).filter((f) => f.endsWith('.jsonl')).sort().flatMap((f) => readFileSync(new URL(f, from), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))).filter((r) => !process.env.WITHOUT || !process.env.WITHOUT.split(',').includes(String(r.id % 5))) : [], W = Number(process.env.STRANGERS || 2.5);
-const taught = rows.flatMap((r) => [[r.kind, 1]].concat((r.also || []).slice(0, 1).map((k) => [k, 0.35])).map(([k, share]) => ({ text: r.text, kind: k, who: r.who, mode: r.mode, count: W * share })));
+const from = new URL('strangers/learn/', here), rows = existsSync(from) ? readdirSync(from).filter((f) => f.endsWith('.jsonl')).sort().flatMap((f) => readFileSync(new URL(f, from), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))).filter((r) => !process.env.WITHOUT || !process.env.WITHOUT.split(',').includes(String(r.id % 5))) : [], W = Number(process.env.STRANGERS || 2.5), SAID = Number(process.env.SAID || 1.5);
+const taught = rows.flatMap((r) => [[r.kind, 1]].concat((r.also || []).slice(0, 1).map((k) => [k, 0.35])).map(([k, share]) => ({ text: r.text, kind: k, who: r.who, mode: r.mode, count: (r.mode === '-' ? SAID : W) * share })));
 for (const l of lines.concat(taught)) {
   const text = l.text === undefined ? l : l.text, head = l.text === undefined && text.match(/^\[(\S+) (\S+) (\S+) (\S+)\]$/);
   if (head) [, kind, who, mode, count] = head;

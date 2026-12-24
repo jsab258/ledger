@@ -306,6 +306,7 @@
   {"id":"darren.feel.1","b":"feel","t":"S'all right. It's only, no. It's all right."},
   {"id":"darren.ask.takeit.1","b":"ask.takeit","if":"dannycame|dannymissed|dannygone","t":"What, turn it down? Twenty pound? ... You could, though. I'd tell people about that for years."},
   {"id":"darren.ask.left.1","b":"ask.left","t":"Nobody'll say. I've sat there nights waiting for somebody to say. They put the wireless on."},
-  {"id":"darren.ask.pawned.1","b":"ask.pawned","t":"It wasn't me, mate, I'd have got more for it. I'd have got less for it. It wasn't me."}
+  {"id":"darren.ask.pawned.1","b":"ask.pawned","t":"It wasn't me, mate, I'd have got more for it. I'd have got less for it. It wasn't me."},
+  {"id":"darren.ask.salt.1","b":"ask.salt","t":"Everything's got salt on it down here, mate. I've got salt on me."}
  ]
 }
