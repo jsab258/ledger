@@ -2,18 +2,18 @@
  {
   "street": "quarter",
   "kind": "good",
-  "seed": 513,
+  "seed": 93,
   "hour": 20,
   "title": "Away, but they have his number",
-  "text": "A good driver, eight in the evening, too fast. He loses them after a little over a minute, even though a second car has come and stands across North Road. But they read his number in the first seconds. This is how it mostly ends for somebody who gets away: the chase is won, and at ten the next morning a constable stands at his door."
+  "text": "A good driver, eight in the evening, too fast. He holds them off for eighty seconds, and a moment after the second car has come in by North Road nobody sees him any more. For a minute and a half they look for him, then they give up. But they read his number at the very beginning. This is how it mostly ends for somebody who gets away: the chase is won, and at ten the next morning a constable stands at his door."
  },
  {
   "street": "quarter",
   "kind": "ordinary",
-  "seed": 34,
-  "hour": 20,
+  "seed": 55,
+  "hour": 14,
   "title": "The car across the road",
-  "text": "An ordinary driver. He makes no great mistake, and the first car alone would hardly get him. The second car needs almost a minute to get here. Then it does not drive behind him: it asks itself where he has to come by, is there first, and stands across the road. The first time he gets round it. The second time he does not."
+  "text": "An ordinary driver by day. He makes no great mistake, and the first car alone would hardly get him. The second car needs almost a minute to get here. Then it does not drive behind him: it asks itself where he has to come by, is there first, and stands across Basin Road. He sees it too late to turn round."
  },
  {
   "street": "quarter",
