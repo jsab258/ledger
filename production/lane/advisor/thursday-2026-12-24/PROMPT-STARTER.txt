@@ -1,6 +1,6 @@
 Build a starter on this PC, so that the owner never has to paste a prompt again. One hour at most. He is not a programmer; he is here now for questions of permission, ask them all at the start and only once.
 
-WHAT IT DOES. Folder C:\Users\Jafar\work with inbox, running, done, status.json and log.txt. Another session of his (his advisor, in the cloud) lays a text file NAME.txt into inbox. When the file has not changed for a minute, the starter moves it to running, makes C:\Users\Jafar\work\NAME and starts a session of its own there with the text of the file, word for word. The first lines may set: model, effort, not before (a time), after (the name of a job that must be done first). Everything else is the prompt; it often begins with /goal. At most three sessions at once, the others wait in order; never the same job twice. A file called STOP in C:\Users\Jafar\work: nothing new is started.
+WHAT IT DOES. Folder C:\Users\Jafar\ledger-work with inbox, running, done, status.json and log.txt. Another session of his (his advisor, in the cloud) lays a text file NAME.txt into inbox. When the file has not changed for a minute, the starter moves it to running, makes C:\Users\Jafar\ledger-work\NAME and starts a session of its own there with the text of the file, word for word. The first lines may set: model, effort, not before (a time), after (the name of a job that must be done first). Everything else is the prompt; it often begins with /goal. At most three sessions at once, the others wait in order; never the same job twice. A file called STOP in C:\Users\Jafar\ledger-work: nothing new is started. The same when C: has less than 15 GB free; status.json then says so.
 
 status.json, renewed every few minutes, so that the advisor can read from afar how things stand: for each job its name, when it started, whether it runs, waits for an answer of his, has ended or has broken off, and the last sentence it wrote.
 
@@ -9,7 +9,7 @@ a. It costs nothing of his allowance while there is no job: a small script that 
 b. Jobs run on his plan as his own sessions do. If a way is billed apart from the plan, do not use it.
 c. A text that begins with /goal really runs as a goal until it is met. Prove it.
 d. He can see and open the running sessions, best in the list of the desktop app.
-e. The same permission mode as his own sessions have now, not a looser one. No skipping of permission checks. If a new folder has to be trusted, find out how he can say yes once for C:\Users\Jafar\work and all folders in it.
+e. The same permission mode as his own sessions have now, not a looser one. No skipping of permission checks. If a new folder has to be trusted, find out how he can say yes once for C:\Users\Jafar\ledger-work and all folders in it.
 f. It starts by itself after a restart of the PC, without a window in front.
 g. No job ever comes from the internet, from a repository or from any other folder: only from inbox.
 
