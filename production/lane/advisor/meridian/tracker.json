@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-24T17:27+01:00",
+ "updated": "2026-12-24T17:24+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
@@ -212,7 +212,7 @@
    "at": "2026-12-24T08:52",
    "steps": [],
    "name": "The starter",
-   "what": "Jobs now start by themselves on your PC, up to five at a time, never more than three with a game window. No more pasting."
+   "what": "Jobs now start by themselves on your PC, up to seven at a time, never more than three with a game window. No more pasting."
   }
  ],
  "parts_total": 1040,
