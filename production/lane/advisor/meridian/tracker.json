@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-24T18:06+01:00",
+ "updated": "2026-12-24T18:41+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
@@ -21,11 +21,11 @@
   },
   {
    "where": "cloud",
-   "state": "running",
-   "at": "2026-12-24T17:10",
+   "state": "done",
+   "at": "2026-12-24T18:41",
    "steps": [],
    "name": "What comes back to you",
-   "what": "Measures how often your deed comes back to you before Sheila's count, while you can still do something about it. No page and no film at the end."
+   "what": "Counted over 400 evenings: your deed is usually said to your face by six people, but wrong versions only come from Brenda at four, and nothing you answer changes anything. That is being changed now."
   },
   {
    "where": "cloud",
@@ -33,7 +33,7 @@
    "at": "2026-12-24T17:10",
    "steps": [],
    "name": "Typed talk, and the quiet evening",
-   "what": "Understands nine typed sentences in ten instead of four in five, gives an honest man something to do, and teaches the game in ten minutes."
+   "what": "Over a whole typed evening 66 of 100 answers fit, before 57. Words can no longer hit anybody. Next: Thursday, when your own story comes back to you wrong and you can use it."
   },
   {
    "where": "pc",
