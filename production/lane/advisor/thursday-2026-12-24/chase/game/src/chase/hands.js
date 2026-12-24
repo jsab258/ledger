@@ -39,6 +39,7 @@ export class Driver {
     if (want.halt) { S.gas = 0; S.brk = av > .4 ? .6 : 0; S.hand = av < .8 ? 1 : 0; S.back = false; S.vWant = 0; S.why = 'waits for his mate'; S.stuckT = S.restT = 0; return; }
     if (want.swing !== undefined) { /* full lock until she points that way, then stands */ const e = wrap(want.swing - car.yaw); S.shunt = null; S.hit = null; S.back = false; S.stuckT = S.restT = 0; S.why = 'swings across'; if (abs(e) < .16 || S.done) { S.aim = 0; S.gas = 0; S.brk = 1; S.hand = av < 1 ? 1 : 0; S.vWant = 0; if (av < .25) S.done = true; return; } S.aim = e > 0 ? -1 : 1; S.vWant = want.v; const q = want.v - v; S.hand = 0; S.gas = q > 0 ? clamp(.25 + q * .3, 0, .8) : 0; S.brk = q < -.6 ? clamp(-q * .3, 0, 1) : 0; return; }
     if (want.roll !== undefined) { /* stands across the road and moves a yard forwards or back to close the gap he makes for */ const g = want.roll, q = clamp(g * 2.2, -3.4, 3.4), e = q - v; S.shunt = null; S.hit = null; S.aim = 0; S.hand = abs(g) < .25 && av < .5 ? 1 : 0; S.back = q < -.3; S.vWant = q; S.why = 'closes the gap'; S.stuckT = S.restT = 0; if (S.hand || abs(g) < .25) { S.gas = 0; S.brk = av > .3 ? .5 : 0; if (v < -.3) { S.brk = 0; S.gas = .3; } } else if (g > 0) { S.brk = v < -.3 ? 0 : e < -.6 ? .4 : 0; S.gas = e > 0 ? clamp(.3 + e * .3, 0, .9) : 0; } else { S.gas = 0; S.brk = v > .3 ? .8 : clamp(.3 - e * .3, 0, .9); } return; }
+    if (want.v < .01 && av < .08 && !S.shunt) { S.gas = 0; S.brk = .5; S.hand = 1; S.back = false; S.vWant = 0; S.why = 'stands'; S.hit = null; S.stuckT = S.restT = 0; S.aim *= .9; if (want.stop != null && want.stop - i < 1.5) S.done = true; return; } // he stands and is meant to stand: nothing to look for
     if (S.shunt) return this.shunting(dt, car);
     // the way goes back where he came from: he brakes in his lane first, straight on, and turns round when she is slow
     if (abs(head) > 2.1 && av >= 3 && v > 0) { S.hit = null; S.gas = 0; S.hand = 0; S.back = false; S.brk = clamp(.35 + av * .025, 0, .8); S.aim = clamp(wrap(head - PI) * 1.1, -.5, .5); S.vWant = 0; S.why = 'turns back'; S.stuckT = S.restT = 0; S.off = S.now = f.lat; return; }
@@ -79,14 +80,14 @@ export class Driver {
   /** he looks at a handful of ways to go on, a little more left or right, runs each through his head for two and a half seconds and takes the best */
   choose(car, want) {
     const S = this.s, P = this.path, K = this.K, v = max(2.5, car.speed), pref = want.pref ?? 0, i = S.i, half = P.w[i], c = P.c[i], list = [S.off, pref, 0]; for (const d of [.7, 1.4, 2.2, 3.1, 4.2]) list.push(pref + d, pref - d);
-    let best = null, bc = 1e9; const near = this.close(car, v * 2.6 + 6);
+    let best = null, bc = 1e9; const near = this.close(car, v * 2.6 + 6), all = this.walls, far = v * 2.55 + 5.5, sn = sin(car.yaw), cs = cos(car.yaw); this.walls = all.filter(w => { const r = w.rad ?? w.r, dx = w.x - car.x, dz = w.z - car.z; return dx * dx + dz * dz < (far + r) * (far + r) && dx * sn + dz * cs > -3.8 - r; }); /* only what he can reach in two and a half seconds and does not lie behind him */ try {
     if (abs(S.off - pref) < .3 && abs(c + S.off) <= half - (half > 2.6 ? .5 : 0)) { const r = this.run(car, S.off, v, near, this.r ??= {}); if (r.d > 1e8 && r.gap > K.room && r.men > 1.2) { S.off += (pref - S.off) * .5; S.hit = null; S.cost = 0; S.gap = r.gap; return; } } // the way he is going is clear: no need to look for another
     for (const off of list) {
       const road = c + off, out = max(0, abs(road) - (half - 1.0)); if (out > (want.wide ? 2.6 : .5) && half > 2.6) continue; if (half <= 2.6 && abs(off) > max(.6, half - .9)) continue;
       const r = this.run(car, off, v, near, this.r ??= {}); let cost = abs(off - pref) * .6 + abs(off - S.off) * (S.hit ? .9 : .32) + out * (want.wide ? 2.2 : 6); if (r.d < 1e8) cost += (r.man ? 50 : 26) + 46 * max(0, 1 - r.d / (v * 2.4)); if (r.gap < K.room) cost += (K.room - r.gap) * 15; if (r.men < 1.2) cost += (1.2 - r.men) * 14; if (want.hug && off > pref) cost += .2;
       if (cost < bc) { bc = cost; best = { off, d: r.d, v: r.v, man: r.man, id: r.id, gap: r.gap }; }
     }
-    if (!best) best = { off: clamp(0, -9, 9), d: 1e9, v: 0 }; S.off = best.off; S.hit = best.d < 1e8 ? { d: best.d, v: best.v, man: !!best.man, id: best.id ?? null } : null; S.cost = bc; S.gap = best.gap ?? 9;
+    if (!best) best = { off: clamp(0, -9, 9), d: 1e9, v: 0 }; S.off = best.off; S.hit = best.d < 1e8 ? { d: best.d, v: best.v, man: !!best.man, id: best.id ?? null } : null; S.cost = bc; S.gap = best.gap ?? 9; } finally { this.walls = all; }
   }
   /** what is near enough to matter */
   close(car, r) { const out = this.nr ??= []; out.length = 0; for (const o of this.things) if (hyp(o.x - car.x, o.z - car.z) < r + 3) out.push(o); return out; }

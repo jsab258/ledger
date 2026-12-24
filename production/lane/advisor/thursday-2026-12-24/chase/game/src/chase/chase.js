@@ -2,7 +2,7 @@
 // The game calls before(dt, ctx) ahead of Collide.step and after(dt, ctx) behind it; everything else is asked of `events`, `now`, `men`, `cars` and `report()`.
 import { MPH, clamp, wrap, hyp, smooth, Luck, round2 } from './small.js';
 import { Net } from './roads.js';
-import { PoliceCar } from './rig.js';
+import { PoliceCar, remembered } from './rig.js';
 import { Crew } from './mind.js';
 import { Senses, RUNGS } from './senses.js';
 import { RULES } from './rules.js';
@@ -11,7 +11,6 @@ import { Folk } from './folk.js';
 import { LINES } from './words.js';
 import { pack, open } from './keep.js';
 const { abs, min, max, sin, cos, atan2, floor } = Math;
-const DARK = { grave: ['hit_person', 'car_taken', 'struck_officer', 'wanted'] };
 
 export class Chase {
   /**
@@ -22,7 +21,7 @@ export class Chase {
     this.L = layout; this.H = handling; this.W = world; this.ground = ground; this.R = rules; this.minute = minute; this.light = light; this.night = night; this.net = new Net(layout.LINES, { ends: layout.ENDS || [], titles }); this.luck = new Luck(seed * 7919 + 13); this.ears = new Luck(1); this.earSeed = seed * 104729 + 5; /* chance in what is heard is kept apart, and made anew for each moment and each pair of ears: else a noise nobody hears would change what they do next */ this.look = look;
     this.senses = new Senses({ ray: (...a) => world.ray(...a), height: layout.height, light, night, rules }); this.solid = (x, z, r) => world.near(x, z, r, true).slice();
     const known = this.known = { net: this.net, R: rules, luck: this.luck, solid: this.solid, beat: beat || this.round(), now: () => this.s.t, mates: (me, all = false) => this.mates(me, all) };
-    this.cars = []; this.crews = []; for (let n = 0; n < rules.police.cars + rules.police.called; n++) { const p = new PoliceCar({ n, handling, ground, world }); this.cars.push(p); world.parked.push(p); this.crews.push(new Crew(p, handling, known, seed * 31 + n)); } world.movers = undefined;
+    const floor0 = remembered(ground); this.cars = []; this.crews = []; for (let n = 0; n < rules.police.cars + rules.police.called; n++) { const p = new PoliceCar({ n, handling, ground: floor0, world }); this.cars.push(p); world.parked.push(p); this.crews.push(new Crew(p, handling, known, seed * 31 + n)); } world.movers = undefined;
     this.folk = new Folk(this); this.events = []; this.kept = []; this.live = false; this.now = { sirens: [], lamps: [], mirror: null, radio: null }; this.him = null; this.k = 0; this.reset();
   }
   reset() { for (const p of this.cars) p.leave(); for (const c of this.crews) { c.s = c.blank(); c.drv.path = null; c.drv.s.shunt = null; } this.s = { t: 0, phase: 'calm', pT: 0, causes: [], why: null, order: null, chase: null, want: null, danger: 0, warned: 0, unseen: 99, last: null, men: [], radio: [], talkT: 0, relayT: 0, lines: {}, file: { plates: {}, looks: [], face: false }, ev: [], holds: [], next: 1, results: [], called: null, script: null, pave: 0, fast: 0, touched: 0, prev: null, noted: {}, dark: 0 }; }
@@ -49,7 +48,7 @@ export class Chase {
   // ============================================================ one step, first half: the police drive, walk and think
   before(dt, ctx) {
     const s = this.s; s.t += dt; s.pT += dt; ctx.dt = dt; this.ctx = ctx; this.events.length = 0; this.events.push(...this.kept); this.kept.length = 0; this.live = true; this.him = this.truth(ctx); this.k++;
-    if (this.k % 6 === 0) for (const c of this.crews) if (!c.car.gone) c.think(.05, this.thingsFor(c));
+    for (const c of this.crews) if (!c.car.gone && (this.k + c.n * 3) % 6 === 0) c.think(.05, this.thingsFor(c)); /* twenty times a second each, but never both in the same step */
     for (const c of this.crews) if (!c.car.gone) { c.car.drive(dt, c.drv.step(dt)); this.ownNoise(c); }
     this.menStep(dt, ctx); this.folk.traffic(ctx, this.k);
   }
@@ -77,7 +76,7 @@ export class Chase {
     if (h.man) { s.pave = 0; return; } const v = abs(h.v), kerb = this.L.kerbDist ? this.L.kerbDist(h.x, h.z) : this.net.near(h.x, h.z, this.kn ??= {}).off; this.onPave = kerb > .5 && v > 2.2 && !this.net.edges[this.net.near(h.x, h.z, this.kn ??= {}).e].yard && this.kn.off > .5; if (this.onPave) { s.pave += dt; if (s.unseen < .5) s.danger += this.R.danger.pavement * dt; if (s.pave > L.pavementSecs && !s.paveSaid) { s.paveSaid = true; this.deed('reckless', h, { how: 'the pavement' }); } } else { s.pave = max(0, s.pave - dt); if (s.pave === 0) s.paveSaid = false; }
   }
   /** do the police know of what has just happened: one of them had him in sight, or was near enough to hear it */
-  known_(e) { return this.s.unseen < .5 || this.crews.some(c => !c.car.gone && hyp(c.car.x - e.x, c.car.z - e.z) < this.R.hear.crash * (c.car.siren ? this.R.hear.ownSiren : 1)); }
+  known_(e) { const s = this.s; if (s.unseen < .5) return true; const heard = this.crews.some(c => !c.car.gone && hyp(c.car.x - e.x, c.car.z - e.z) < this.R.hear.crash * (c.car.siren ? this.R.hear.ownSiren : 1)); if (heard) s.bangT = s.t; return heard; }
   /** something happened: one record, and everybody who caught it holds his own piece of it */
   deed(kind, at, slots = {}) {
     const s = this.s, ev = { id: 'e' + s.next++, kind, min: this.minute(), t: round2(s.t), at: this.placeName(at.x, at.z), x: round2(at.x), z: round2(at.z), by: 'frank', on: slots.on ?? null, slots: { ...slots, v: slots.v === undefined ? undefined : round2(slots.v) } }; s.ev.push(ev); if (s.ev.length > 60) s.ev.shift();
@@ -124,8 +123,11 @@ export class Chase {
       if (c.s.guess && !p) c.strike((x, z) => { const d = hyp(x - e.x, z - e.z); if (d > (this.night() > .5 ? 55 : 90)) return false; const a = atan2(x - e.x, z - e.z); if (d > 7 && abs(wrap(a - e.yaw)) > .95 && abs(wrap(a - e.gaze)) > 1.08) return false; return this.W.ray(e.x, e.y, e.z, x, this.L.height(x, z) + 1.1, z, .02) > .99; });
     }
     for (const m of s.men) { const y = this.L.height(m.x, m.z) + 1.62, p = m.downT > 0 || !known && !this.sameFace({ x: m.x, y, z: m.z, yaw: m.yaw, gaze: m.look ?? m.yaw, front: 1.3, half: 1.3 }, h) ? null : this.senses.look({ x: m.x, y, z: m.z, yaw: m.yaw, gaze: m.look ?? m.yaw, front: 1.3, half: 1.3 }, h, true, (m.unseen || 0) > 2.5); m.sees = p; m.unseen = p ? 0 : (m.unseen || 0) + dt; if (p) { any = true; m.last = { x: p.x, z: p.z, yaw: p.yaw }; const c = this.crews[m.n]; if (!c.car.gone && c.s.seenT > .8 && s.t - (m.callT ?? -9) > 2) { m.callT = s.t; c.told({ x: p.x, z: p.z, vx: p.vx, vz: p.vz, wide: 5, man: p.man }, s.t); } if (p.face && !p.man) { m.faceT = (m.faceT || 0) + dt; if (m.faceT > .8 && s.chase) s.chase.face = true; } } }
+    if (h.man && s.want && s.chase && !s.chase.plate && this.W.car && s.want.plate === this.look.plate) this.readLeft(dt);
     s.unseen = any ? 0 : s.unseen + dt; if (any) s.last = { x: h.x, z: h.z, vx: h.vx, vz: h.vz, man: h.man, t: s.t }; this.anySee = any;
   }
+  /** he has got out and run: the number of the car he left stands there for anybody of them who comes past it */
+  readLeft(dt) { const s = this.s, q = this.W.car, S = this.R.sight, t = { x: q.x, y: q.y, z: q.z, yaw: q.yaw, vx: 0, vz: 0, lamps: false, man: false }; let near = false; for (const c of this.crews) if (!c.car.gone && this.senses.look(this.eyeOf(c), t, true, true)?.plate) near = true; for (const m of s.men) if (!(m.downT > 0) && hyp(m.x - q.x, m.z - q.z) < 7 && this.light(q.x, q.z) > .2) near = true; s.leftT = near ? (s.leftT || 0) + dt : s.leftT || 0; if (s.leftT > S.plateSecs) { s.chase.plate = true; this.air(this.leadId(), 'car_plate', { plate: this.look.plate }); } }
   /** the ears of crew n at this moment */
   earOf(n) { this.ears.s = (Math.imul(this.k + 1, 2654435761) ^ Math.imul(n + 3, 40503 * 65537) ^ this.earSeed) >>> 0; this.ears.next(); return this.ears; }
   listen(c, e, h) { if (h.man) return; const H = this.R.hear, v = abs(h.v); let reach = 0; if (h.on) reach = H.engine * clamp((h.rpm - 1500) / 2600, 0, 1); const car = this.ctx.car; if (car.wheels && car.wheels.some(w => w.slide > 1.2)) reach = max(reach, H.squeal); if (this.ctx.horn) reach = max(reach, H.horn); const ears = this.earOf(c.n); if (reach > 2 && ears.next() < .25) { const p = this.senses.hear(e, h, reach, ears); if (p && v > .5) { c.heard(p, this.s.t); if (c.s.role === 'search' && this.s.t - (c.s.earT ?? -9) > 12) { c.s.earT = this.s.t; this.air(c.car.id, 'car_hear', {}); } } } }
@@ -135,6 +137,8 @@ export class Chase {
   cause(kind, c, ev) {
     const s = this.s, w = this.R.weight[kind] ?? .1; if (!s.causes.some(q => q.kind === kind)) s.causes.push({ kind, t: round2(s.t), ev: ev?.id ?? null, w }); if (kind === 'hit_thing' && w < .12 && s.phase === 'calm' && !(ev?.slots.v > 5)) return; if (['calm', 'eyed'].includes(s.phase) && c) this.signal(c);
   }
+  /** is it more than fast driving and running away from it */
+  grave() { return this.s.causes.some(q => this.R.police.grave.includes(q.kind)); }
   weight() { return this.s.causes.reduce((a, q) => max(a, q.w), 0); }
   phase(p) { const s = this.s; if (s.phase !== p) { s.phase = p; s.pT = 0; this.cue('phase', { phase: p, strength: 0, reach: 0 }); } }
   signal(c) { const s = this.s; if (s.phase === 'signal') return; s.want = { plate: this.look.plate, man: this.him.man, known: true, left: false }; this.phase('signal'); s.order = { n: c.n, lit: 0, given: false, t: 0, v0: abs(this.him.v), low: 0 }; c.role('signal'); s.results.length = 0; }
@@ -144,7 +148,7 @@ export class Chase {
     const s = this.s, R = this.R, h = this.him; for (const c of this.crews) if (!c.car.gone && c.car.car.damage.engine > .8 && c.s.role !== 'out' && c.s.role !== 'off') { c.role('off'); c.car.siren = false; this.air(c.car.id, 'car_out', {}); }
     this['at_' + s.phase]?.(dt, h, ctx); this.lampsOn(); this.second(dt);
     // the road out of the made town
-    if ((s.phase === 'chase' || s.phase === 'search') && !h.man) for (const n of this.net.nodes) if (n.end && hyp(n.x - h.x, n.z - h.z) < 11 && s.chase) { this.cue('edge', { x: n.x, z: n.z, way: n.end, strength: 0, reach: 0 }); if (s.unseen < 1) return this.finish('edge'); if (!s.left) this.leaves(); return; } /* the game may now let its hour go by. If nobody saw him leave, the police go on exactly as before: they cannot know */ if (s.left && !this.net.nodes.some(n => n.end && hyp(n.x - h.x, n.z - h.z) < 16)) s.left = false; // he has come back
+    if ((s.phase === 'chase' || s.phase === 'search') && !h.man && s.chase) for (const n of this.net.nodes) if (n.end) { const d = hyp(n.x - h.x, n.z - h.z); if (d > this.R.edge.warn) continue; const behind = this.crews.reduce((a, c) => c.car.gone || c.s.seenT > .6 ? a : min(a, hyp(c.car.x - h.x, c.car.z - h.z)), 1e9), held = behind < this.R.edge.near; if (d >= 11) { if (held && !s.edgeSaid) { s.edgeSaid = true; this.cue('edge_held', { x: n.x, z: n.z, way: n.end, d: round2(behind), strength: 0, reach: 0 }); } continue; } if (held) { this.cue('edge', { x: n.x, z: n.z, way: n.end, held: true, strength: 0, reach: 0 }); return this.finish('caught', 'on the road out'); } if (s.left) return; this.cue('edge', { x: n.x, z: n.z, way: n.end, strength: 0, reach: 0 }); if (s.unseen < 1) return this.finish('edge'); this.leaves(); return; } /* the game may now let its hour go by. If nobody saw him leave, the police go on exactly as before: they cannot know */ if (s.left && !this.net.nodes.some(n => n.end && hyp(n.x - h.x, n.z - h.z) < 16)) s.left = false; // he has come back
   }
   lampsOn() { const s = this.s; for (const c of this.crews) { const p = c.car, r = c.s.role; p.blue = !p.gone && (['signal', 'stop', 'chase'].includes(r) || r === 'goto' && s.phase === 'chase' || r === 'search' && s.phase === 'chase'); const was = p.siren; p.siren = p.blue && s.phase === 'chase' && r !== 'stop' && abs(p.v) > 2 && !(c.s.tactic === 'pin'); if (p.siren !== was) this.cue(p.siren ? 'siren_on' : 'siren_off', { x: p.x, y: p.y + 1.4, z: p.z, id: p.id, strength: 1, reach: 180 }); } }
   // ---- nothing is the matter
@@ -171,11 +175,11 @@ export class Chase {
   at_chase(dt, h) {
     const s = this.s, C = s.chase, R = this.R, D = R.danger; C.secs += dt; const v = abs(h.v); C.top = max(C.top, v); this.radioFix(dt);
     // the sergeant listens: how fast, how many people about, how much has been hit
-    if (s.unseen < 1) { s.danger += dt * (D.base + max(0, v - D.speed[0]) * D.speed[1]); if (v > D.calmPace) for (const p of this.ctx.people || []) if (hyp(p.x - h.x, p.z - h.z) < D.peopleWithin) { s.danger += dt * D.people; break; } } if (s.danger > D.most * .6 && !s.warned) { s.warned = 1; this.air('sergeant', 'sgt_careful', {}); }
+    if (s.unseen < 1) { s.danger += dt * (D.base + max(0, v - D.speed[0]) * D.speed[1]) * (C.plate && !this.grave() ? D.known : 1); if (v > D.calmPace) for (const p of this.ctx.people || []) if (hyp(p.x - h.x, p.z - h.z) < D.peopleWithin) { s.danger += dt * D.people; break; } } if (s.danger > D.most * .6 && !s.warned) { s.warned = 1; this.air('sergeant', 'sgt_careful', {}); }
     if (s.danger > D.most || C.secs > R.chase.most || C.secs + C.search > R.chase.total) return this.letGo(s.danger > D.most ? 'danger' : 'long');
     if (!this.crews.some(c => !c.car.gone && !['off'].includes(c.s.role)) && !s.men.some(m => m.unseen < 3)) return this.finish('lost', 'no car left');
     let near = 1e9; for (const c of this.crews) if (!c.car.gone && c.s.role === 'chase') { near = min(near, s.last ? hyp(c.car.x - s.last.x, c.car.z - s.last.z) + hyp(s.last.vx, s.last.vz) * s.unseen : 0); } const F = R.foot, wide = s.last?.man ? R.chase.footFar : R.chase.far; /* how far off he was when they last had him, and has got since: not where he really is (test/fair.mjs) */ if (s.unseen > R.chase.unseen || s.unseen > 1.5 && near > wide) { C.lost++; s.lostAt = { ...s.last }; s.searchFor = this.luck.between(...R.search.secs); this.phase('search'); for (const c of this.crews) if (!c.car.gone && c.s.role === 'chase') { c.role('search'); c.s.cold = 0; } this.air(this.leadId(), 'car_lost', {}); return; } void F;
-    this.alongside(h, v); for (const c of this.crews) if (!c.car.gone && c.s.tactic === 'cut' && c.s.cut?.there && c.s.fix && hyp(c.s.fix.x - c.car.x, c.s.fix.z - c.car.z) < 130 && abs(c.car.v) < .5 && !s.men.some(m => m.n === c.n)) this.getOut(c).gate = true; /* across the road: one of the two gets out and stands in the gap */
+    this.alongside(h, v); for (const c of this.crews) if (!c.car.gone && this.grave() && c.s.tactic === 'cut' && c.s.cut?.there && c.s.fix && hyp(c.s.fix.x - c.car.x, c.s.fix.z - c.car.z) < 130 && abs(c.car.v) < .5 && !s.men.some(m => m.n === c.n)) this.getOut(c).gate = true; /* across the road, and it is a grave matter: one of the two gets out and stands in the gap. For a speeder nobody puts himself before a bonnet */
   }
   leadId() { let b = null, t = 1e9; for (const c of this.crews) if (!c.car.gone && c.s.seenT < t) { t = c.s.seenT; b = c; } return b?.car.id ?? 'police0'; }
   /** what one car sees the other hears, a moment later and not to the yard */
@@ -188,19 +192,19 @@ export class Chase {
   ahead(c, p) {
     const net = this.net, v = hyp(p.vx, p.vz), old = c.s.tactic === 'cut' ? c.s.cut : null; if (p.man || c.s.role !== 'chase') return; if (v < 2.5) { if (old && !(old.there && hyp(old.x - p.x, old.z - p.z) < 40)) c.tactic('hunt'); c.s.lead = null; return; } if (old?.there && hyp(old.x - p.x, old.z - p.z) < 45) return;
     const o = net.near(p.x, p.z, {}), dir = p.vx * o.hx + p.vz * o.hz >= 0 ? 1 : -1, u = clamp(v * .95, 10, 17), r = c.askPost([{ e: o.e, s: o.s, dir, v: u, p: .92 }, { e: o.e, s: o.s, dir: -dir, v: u * .7, p: .08 }], old, this.R.chase.post, { worth: q => q.narrow || q.w < 2.8 ? 1 : q.w < 3.6 ? .95 : .75 });
-    if (r.post) { if (!old || old.i !== r.post.i) { c.s.cut = r.post; c.s.planT = 0; } c.tactic('cut'); } else if (old) c.tactic('hunt'); const l = r.late?.q; c.s.lead = l ? { x: l.x, z: l.z, e: l.e, s: l.s, dir: 0, t: this.s.t } : null; // no corner it can be at before him: at least to the one where it comes least too late
+    if (r.post && this.net.nodes.some(n => n.end)) { /* they stand across a road to keep him from getting away. Where no road leads out, the second car just comes from the other side */ if (!old || old.i !== r.post.i) { c.s.cut = r.post; c.s.planT = 0; } c.tactic('cut'); } else if (old) c.tactic('hunt'); const l = r.late?.q; c.s.lead = l ? { x: l.x, z: l.z, e: l.e, s: l.s, dir: 0, t: this.s.t } : null; // no corner it can be at before him: at least to the one where it comes least too late
   }
   /** "he's made off" is heard in the next beat's car: if it is free it sets off at once, and has to drive here */
   second(dt) {
-    const s = this.s, P = this.R.police; void dt; if (!['chase', 'search'].includes(s.phase) || !s.chase || P.called < 1) return; if (!s.called) { if (s.phase === 'chase' && s.chase.secs > (s.askAt ?? P.callAfter)) { this.air(this.leadId(), 'car_help', {}); if (this.luck.next() < P.free) { s.called = { t: s.t + this.luck.between(...P.comesAfter), here: false }; s.chase.called = true; this.air('control', 'ctl_coming', {}); } else { s.askAt = s.chase.secs + P.askAgain; this.air('control', 'ctl_nobody', {}); } } }
+    const s = this.s, P = this.R.police; void dt; if (!['chase', 'search'].includes(s.phase) || !s.chase || P.called < 1) return; if (!s.called) { if (s.phase === 'chase' && s.chase.secs > (s.askAt ?? P.callAfter)) { this.air(this.leadId(), 'car_help', {}); const g = this.grave() ? 1 : 0; if (this.luck.next() < P.free[g]) { s.called = { t: s.t + this.luck.between(...P.comesAfter[g]), here: false }; s.chase.called = true; this.air('control', 'ctl_coming', {}); } else { s.askAt = s.chase.secs + P.askAgain; this.air('control', 'ctl_nobody', {}); } } }
     else if (!s.called.here && s.t > s.called.t) { const n = this.cars.findIndex(c => c.gone); if (n < 0) { s.called.here = true; return; } s.called.ways ??= this.waysIn(n); const at = s.called.ways.find(q => !this.seesItCome(q)); if (!at) return; s.called.here = true; this.cars[n].enter(at.x, at.z, at.yaw, 9); const c = this.crews[n]; c.s = c.blank(); c.drv.path = null; c.role(s.phase); if (s.last) { c.told({ ...s.last, wide: 14 }, s.t); c.take(s.t); if (s.phase === 'chase' && s.unseen < 3) this.ahead(c, s.last); } this.air(this.cars[n].id, 'car2_here', {}); }
   }
   /** by which road the second car comes in: the ways into the quarter, first the one he seems to be making for as the radio has it */
   waysIn(n) {
-    const net = this.net, l = this.s.last; let E = net.nodes.filter(q => q.end); if (!E.length) E = net.nodes.filter(q => q.dead && !net.edges[q.out[0].e].yard && !net.edges[q.out[0].e].narrow); const L = []; for (const q of E) { const o = q.out[0], e = net.edges[o.e], p = net.at(e, o.dir > 0 ? 5 : e.len - 5, {}), hx = p.hx * o.dir, hz = p.hz * o.dir, lx = l ? q.x - l.x : 0, lz = l ? q.z - l.z : 0, ld = hyp(lx, lz) || 1; L.push({ x: p.x + hz * 2.1, z: p.z - hx * 2.1, yaw: atan2(hx, hz), w: ld - 90 * (l ? (l.vx * lx + l.vz * lz) / ld / (hyp(l.vx, l.vz) + 1) : 0) + this.luck.next() * 60 }); } L.sort((a, b) => a.w - b.w); if (!L.length) { const q = this.farPlace(n); if (q) L.push(q); } return L;
+    const net = this.net, l = this.s.last; let E = net.nodes.filter(q => q.end); if (!E.length) E = net.nodes.filter(q => q.dead && !net.edges[q.out[0].e].yard && !net.edges[q.out[0].e].narrow); const L = []; for (const q of E) { const o = q.out[0], e = net.edges[o.e], p = net.at(e, o.dir > 0 ? 5 : e.len - 5, {}), hx = p.hx * o.dir, hz = p.hz * o.dir, lx = l ? q.x - l.x : 0, lz = l ? q.z - l.z : 0, ld = hyp(lx, lz) || 1; L.push({ x: p.x + hz * 2.1, z: p.z - hx * 2.1, yaw: atan2(hx, hz), end: !!q.end, w: ld - 90 * (l ? (l.vx * lx + l.vz * lz) / ld / (hyp(l.vx, l.vz) + 1) : 0) + this.luck.next() * 60 }); } L.sort((a, b) => a.w - b.w); if (!L.length) { const q = this.farPlace(n); if (q) L.push(q); } return L;
   }
-  /** no car may come out of nothing before the player's eyes: only for this Frank's true place is asked. Then it comes by the other road, or a moment later */
-  seesItCome(q) { const h = this.him; if (this.W.parked.some(p => !p.gone && hyp(p.x - q.x, p.z - q.z) < 7)) return true; if (!h) return false; const d = hyp(q.x - h.x, q.z - h.z); return d < 45 || d < 170 && this.W.ray(h.x, (h.y || 0) + 1.6, h.z, q.x, this.L.height(q.x, q.z) + 1, q.z, .05) > .98; }
+  /** no car may come out of nothing before the player's eyes: only for this Frank's true place is asked. Where a road really leads out of the made town a car may come in sight there (JOIN.md: the road needs a bend or a brow), only not on top of him; in a town without such a road it comes by another street, or a moment later */
+  seesItCome(q) { const h = this.him; if (this.W.parked.some(p => !p.gone && hyp(p.x - q.x, p.z - q.z) < 7)) return true; if (!h) return false; const d = hyp(q.x - h.x, q.z - h.z); return d < 45 || !q.end && d < 170 && this.W.ray(h.x, (h.y || 0) + 1.6, h.z, q.x, this.L.height(q.x, q.z) + 1, q.z, .05) > .98; }
   // ---- he stands, and they are there: out of the car, to his door
   alongside(h, v) {
     const s = this.s; for (const c of this.crews) { if (c.car.gone || c.s.role !== 'chase' || c.s.seenT > .8) continue; if (c.s.tactic === 'along' && abs(c.s.gap) < 3 && s.t - (c.s.waveT ?? -99) > 14) { c.s.waveT = s.t; this.shout(c, 'pull_over'); } /* beside him, the window down */ const d = hyp(c.car.x - h.x, c.car.z - h.z); if (abs(c.car.v) < .7 && d < 17 && (h.man ? true : v < 1.3 || v < 2.4 && c.s.slowT > 1.2) && !s.men.some(m => m.n === c.n)) { this.getOut(c); if (!h.man && !s.saidOut) { s.saidOut = s.t; this.shout(c, 'out_car'); } } }
@@ -228,7 +232,7 @@ export class Chase {
   }
   // ---- gone from sight
   at_search(dt, h) {
-    const s = this.s, C = s.chase, R = this.R; C.search += dt; if (s.unseen < .05 && this.crews.some(c => !c.car.gone && c.s.seenT < .5) || s.men.some(m => m.sees)) { C.resumed++; this.phase('chase'); for (const c of this.crews) if (!c.car.gone && ['search', 'goto', 'wait'].includes(c.s.role)) c.role('chase'); this.air(this.leadId(), 'car_again', {}); return; }
+    const s = this.s, C = s.chase, R = this.R; C.search += dt; if (this.crews.some(c => !c.car.gone && c.s.last && s.t - c.s.last.t < .5) || s.men.some(m => m.sees)) { C.resumed++; this.phase('chase'); for (const c of this.crews) if (!c.car.gone && ['search', 'goto', 'wait'].includes(c.s.role)) c.role('chase'); this.air(this.leadId(), 'car_again', {}); return; }
     this.radioFix(dt); const cold = this.crews.filter(c => !c.car.gone && c.s.role === 'search'), done = s.pT > s.searchFor || s.pT > this.R.search.secs[0] && cold.length && cold.every(c => (c.s.cold || 0) > 2) || C.secs + C.search > R.chase.total; if (done || !cold.length && !s.men.length) this.finish('lost'); void h;
   }
   /** the sergeant calls it off: they know the car, or enough has been broken */
@@ -240,7 +244,7 @@ export class Chase {
     if (q.step === 'park') { if (c.s.parked && abs(c.car.v) < .3 || q.t > 12) { if (hyp(c.car.x - h.x, c.car.z - h.z) < 26) { this.getOut(c); next('walk'); } else if (q.t > 20) this.wave(c); } }
     else if (q.step === 'walk') { if (m && m.atDoor > .2 || q.t > 14) { next('look'); this.shout(m || c, this.weight() > .2 ? 'window_grave' : 'window'); this.cue('at_window', { x: h.x, z: h.z, y: h.y + 1.2, strength: 1, reach: 5 }); c.s.face = true; } }
     else if (q.step === 'look') { if (q.t > S.look) { next('check'); this.air('constable', 'pc_check', { plate: this.look.plate }); c.s.read = this.look.plate; s.noted[this.look.plate] = round2(s.t); c.s.plate = 1; } }
-    else if (q.step === 'check') { if (q.t > S.check) { const hot = s.file.plates[this.look.plate], grave = hot && ['car_taken', 'wanted', 'hit_person', 'struck_officer'].includes(hot.why) || s.causes.some(k => DARK.grave.includes(k.kind)); this.air('control', hot ? hot.why === 'car_taken' ? 'ctl_match_stolen' : 'ctl_match' : 'ctl_nothing', {}); q.grave = grave; next('reply'); } }
+    else if (q.step === 'check') { if (q.t > S.check) { const hot = s.file.plates[this.look.plate], grave = hot && ['car_taken', 'wanted', 'hit_person', 'struck_officer'].includes(hot.why) || s.causes.some(k => this.R.police.grave.includes(k.kind)); this.air('control', hot ? hot.why === 'car_taken' ? 'ctl_match_stolen' : 'ctl_match' : 'ctl_nothing', {}); q.grave = grave; next('reply'); } }
     else if (q.step === 'reply') { if (q.t > 2.8) { if (q.grave) { this.shout(m || c, 'arrest'); return this.finish('caught', 'at the stop'); } next('caution'); this.shout(m || c, 'caution'); } } // he waits for the answer
     else if (q.step === 'caution') { if (q.t > S.caution) this.wave(c); }
   }
@@ -253,20 +257,31 @@ export class Chase {
   leaves() { const s = this.s, C = s.chase; s.left = true; s.results.push(this.outcome('edge', 'unseen')); this.cue('end', { how: 'edge', note: 'unseen', strength: 0, reach: 0 }); void C; }
   /** what stopped him, for the records and the talk afterwards */
   byWhat(h) { const s = this.s, near = this.crews.filter(c => !c.car.gone && hyp(c.car.x - h.x, c.car.z - h.z) < 18); if (h.man) return 'on foot'; if (this.crews.some(c => !c.car.gone && s.t - (c.s.acrossT ?? -99) < 14 && hyp(c.car.x - h.x, c.car.z - h.z) < 30)) return 'road block'; if (near.length > 1) return 'between two cars'; if (this.net.edges[this.net.near(h.x, h.z, {}).e].dead) return 'dead end'; if (s.t - (s.lastHit ?? -9) < 9) return 'after a crash'; return 'turning or standing'; }
-  outcome(how, note) { const s = this.s, C = s.chase, h = this.him, secs = C ? C.secs : 0, knowsPlate = C?.plate || this.crews.some(c => c.s.read); return { how, note, by: how === 'caught' ? (note === 'at the stop' ? 'at the stop' : this.byWhat(h)) : null, t: round2(s.t), secs: round2(secs), search: round2(C?.search ?? 0), causes: s.causes.map(q => q.kind), plate: !!knowsPlate, face: !!C?.face || how === 'caught', ...(C ? { why: C.why ?? null, touches: C.touches, hard: round2(C.hard), hits: C.hits, hisHard: round2(C.hisHard), copHits: C.copHits, copHard: round2(C.copHard), people: C.people, seenBy: C.seenBy, lost: C.lost, resumed: C.resumed, called: C.called, top: round2(C.top) } : {}) }; }
+  outcome(how, note) { const s = this.s, C = s.chase, h = this.him, secs = C ? C.secs : 0, knowsPlate = C?.plate || this.crews.some(c => c.s.read); return { how, note, by: how === 'caught' ? (['at the stop', 'on the road out'].includes(note) ? note : this.byWhat(h)) : null, t: round2(s.t), secs: round2(secs), search: round2(C?.search ?? 0), causes: s.causes.map(q => q.kind), plate: !!knowsPlate, face: !!C?.face || how === 'caught', ...(C ? { why: C.why ?? null, touches: C.touches, hard: round2(C.hard), hits: C.hits, hisHard: round2(C.hisHard), copHits: C.copHits, copHard: round2(C.copHard), people: C.people, seenBy: C.seenBy, lost: C.lost, resumed: C.resumed, called: C.called, top: round2(C.top) } : {}) }; }
   /** how: caught, lost, edge, letgo, wrecked */
   finish(how, note = null) {
     const s = this.s, C = s.chase, h = this.him; if (how === 'caught' && !h.man && this.W.car.damage.engine > .8) note = 'wrecked'; const knowsPlate = C?.plate || this.crews.some(c => c.s.read), o = this.outcome(how, note); if (s.left) s.left = false; else s.results.push(o);
     if (knowsPlate && this.look.plate && how !== 'caught') { const why = s.causes.slice().sort((a, b) => b.w - a.w)[0]?.kind ?? 'fled'; s.file.plates[this.look.plate] = { why: why === 'speed' || why === 'reckless' ? 'fled' : why, t: s.t, min: this.minute(), days: this.R.after.hotDays[why] ?? 2, by: 'police' }; } else if (how !== 'caught' && C) s.file.looks.push({ colour: this.look.colour, model: this.look.model, sign: this.look.sign, dent: this.W.car.damage.hits > 1, why: 'fled', t: s.t, days: 2, by: 'police' });
     if (how === 'lost' || how === 'edge' && note !== 'unseen') this.air(this.leadId(), how === 'edge' ? 'car_edge' : 'car_nothing', {}); if (how === 'caught') { this.air(this.leadId(), 'car_got', {}); for (const c of this.crews) if (!c.car.gone) c.role('off'); } else for (const c of this.crews) if (!c.car.gone && c.s.role !== 'off') { if (c.n === 0 || how !== 'lost') c.role(how === 'lost' || how === 'edge' ? 'wait' : 'patrol'); else c.role('patrol'); c.s.read = null; c.s.plateT = 0; c.s.plate = 0; } if (how === 'letgo') this.air('sergeant', 'sgt_stand', {}); this.close(how);
   }
-  close(how) { const s = this.s; this.cue('end', { how, strength: 0, reach: 0 }); this.phase(how === 'caught' ? 'caught' : 'calm'); s.chase = null; s.want = null; s.causes = []; s.order = null; s.script = null; s.called = null; s.askAt = null; s.left = false; s.danger = 0; s.warned = 0; s.saidOut = 0; for (const c of this.crews) { c.s.pinned = null; c.s.pinTry = 0; c.s.tries = 0; c.s.cut = null; } }
+  close(how) { const s = this.s; this.cue('end', { how, strength: 0, reach: 0 }); this.phase(how === 'caught' ? 'caught' : 'calm'); s.chase = null; s.want = null; s.causes = []; s.order = null; s.script = null; s.called = null; s.askAt = null; s.left = false; s.edgeSaid = false; s.leftT = 0; s.danger = 0; s.warned = 0; s.saidOut = 0; for (const c of this.crews) { c.s.pinned = null; c.s.pinTry = 0; c.s.tries = 0; c.s.cut = null; } }
   /** after an arrest the game takes Frank away (a skip of hours); this puts the street back to normal */
   over() { this.s.men = []; for (const c of this.crews) if (!c.car.gone) { c.car.car.mend(); c.role('patrol'); } this.phase('calm'); }
 
   // ============================================================ what the town knows
   /** everything that is worth keeping, in the shape of the evening's minds.js: events and holds; the station's own file beside it */
   report() { const s = this.s; return { events: s.ev.map(e => ({ ...e })), holds: s.holds.map(h => ({ ...h, slots: { ...h.slots } })), police: JSON.parse(JSON.stringify(s.file)), results: s.results.map(r => ({ ...r })), rungs: RUNGS }; }
+
+  /**
+   * The next morning. He got away, but what do they have of him? { found, how, at (time of day), where, could: [who could name him if asked], line }.
+   * plate: one of them read the whole number (or a witness gave it) and the car is his own or the firm's: the keeper's address is on the computer, a constable stands at the door at ten.
+   * sign: nobody has the number, but somebody saw what is written on the car: they ask at the office. face: a constable saw his face from close by in light enough: he knows him again when he next passes within 25 m.
+   * A taken car leads to its owner and not to him. Those who know him by sight and saw it are in `could`: whether they say so is their affair (the evening's minds).
+   */
+  morning() {
+    const s = this.s, r = s.results.at(-1); const out = { found: false, how: null, at: null, where: null, could: [...new Set(s.holds.filter(h => h.rung >= 5 && h.by === 'frank' && !h.who.startsWith('police')).map(h => h.who))], line: null }; if (!r || r.how === 'caught' || r.how === 'stopped') return out; const mine = !this.look.taken && s.file.plates[this.look.plate]?.why !== 'car_taken', number = mine && this.look.plate && s.file.plates[this.look.plate], sign = mine && this.look.sign && s.holds.some(h => h.slots.car?.sign);
+    if (number) return { ...out, found: true, how: 'plate', at: '10:00', where: "the keeper's door", line: 'morning_plate' }; if (sign) return { ...out, found: true, how: 'sign', at: '10:00', where: 'the office', line: 'morning_sign' }; if (r.face) return { ...out, found: true, how: 'face', at: null, where: 'wherever a constable next passes him within 25 m', line: 'morning_face' }; return out;
+  }
 
   // ============================================================ seen and heard
   cue(type, o) { (this.live ? this.events : this.kept).push({ type, t: round2(this.s.t), ...o }); } // said between two steps (theft.js, verdict, over): it comes with the next one

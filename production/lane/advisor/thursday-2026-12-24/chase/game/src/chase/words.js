@@ -45,6 +45,10 @@ export const LINES = {
   caution: { who: 'constable', text: "It's thirty along here. It's thirty for you and all. I've wrote your number down.", when: 'a caution, no fine' },
   arrest: { who: 'constable', text: "Step out for us. You're coming with me about this car.", when: 'the number says enough' },
   wave_on: { who: 'constable', text: 'Go on. Steady away.', when: 'he may drive on' },
+  // the next morning, if he got away
+  morning_plate: { who: 'constable', text: "This your motor, is it? {plate}. ... Somebody had her out last night as if the devil was behind him.", when: 'ten in the morning, at the door the number belongs to' },
+  morning_sign: { who: 'constable', text: "It'd your name on the side of it. So who had it out last night?", when: 'ten in the morning, at the office' },
+  morning_face: { who: 'constable', text: "Hang on. Stop there a minute. I know that face.", when: 'a constable who saw him passes him in the street' },
   // about a car that is taken
   owner_oi: { who: 'owner', text: "Oi! That's my car! Get out of it!", when: 'from the window or the step' },
   owner_gone: { who: 'owner', text: "It was stood there. It was stood just there.", when: 'he comes out to an empty kerb' },

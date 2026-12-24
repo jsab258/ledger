@@ -4,7 +4,21 @@
 import { Car } from '../car.js';
 import { Collide, Shell } from '../collide.js';
 import { keep, give, keepCar, giveCar, keepBumps, giveBumps } from './keep.js';
-const { abs, min, max } = Math;
+const { abs, min, max, floor, sqrt } = Math;
+
+/**
+ * The ground under the pandas. car.js asks for it twenty-four times a step, and most of what a panda costs is that. Where the ground is even (nothing but road or pavement in a square of 25 cm) it is remembered at the corners of the square
+ * and read from there, right to a millimetre and a half; at kerbs, drains and everything uneven the true ground is asked as before. The same place always gives the same answer, whoever asked before. Frank's own car is not touched by this.
+ */
+export function remembered(ground) {
+  const S = .25, N = 128, tiles = new Array(4096), o = { h: 0, nx: 0, ny: 1, nz: 0, s: 0 }; let last = null, lk = -1; const get = (i, j) => { const a = i >> 7, b = j >> 7, k = (a + 32) * 64 + b + 32; if (k === lk) return last; let t = tiles[k]; if (!t) (tiles[k] = t = { a: a * N, b: b * N, h: new Float64Array(N * N).fill(NaN), s: new Uint8Array(N * N), is: new Uint8Array(N * N) }); lk = k; return last = t; };
+  const node = (i, j) => { const t = get(i, j), k = (j - t.b) * N + i - t.a; let h = t.h[k]; if (h !== h) { ground(i * S, j * S, o); h = t.h[k] = o.h; t.s[k] = o.s; } return h; }, surf = (i, j) => { const t = get(i, j); return t.s[(j - t.b) * N + i - t.a]; };
+  return (x, z, out) => {
+    if (!(x > -1000 && x < 1000 && z > -1000 && z < 1000)) return ground(x, z, out); const u = x / S, v = z / S, i = floor(u), j = floor(v); let t = get(i, j); const k = (j - t.b) * N + i - t.a, is = t.is[k]; if (is === 2) return ground(x, z, out); const a = node(i, j), b = node(i + 1, j), c = node(i, j + 1), d = node(i + 1, j + 1);
+    if (!is) { const s = surf(i, j), q = (a + b + c + d) / 4; let ok = surf(i + 1, j) === s && surf(i, j + 1) === s && surf(i + 1, j + 1) === s; if (ok) for (const [f, g] of [[.5, .5], [.25, .5], [.75, .5], [.5, .25], [.5, .75]]) { ground((i + f) * S, (j + g) * S, o); if (o.s !== s || abs(o.h - (a * (1 - f) * (1 - g) + b * f * (1 - g) + c * (1 - f) * g + d * f * g)) > .0015) { ok = false; break; } } void q; t = get(i, j); t.is[k] = ok ? 1 : 2; if (!ok) return ground(x, z, out); }
+    const f = u - i, g = v - j, h0 = a + (b - a) * f, h1 = c + (d - c) * f, nx = -((b - a) * (1 - g) + (d - c) * g) / S, nz = -(h1 - h0) / S, l = 1 / sqrt(nx * nx + 1 + nz * nz); out.h = h0 + (h1 - h0) * g; out.nx = nx * l; out.ny = l; out.nz = nz * l; out.s = surf(i, j); return out;
+  };
+}
 
 /** walls, parked cars, traffic and people on the ground, as ONE police car meets them. It moves nothing but that car; what it pushes is moved by the town's own Collide */
 class Bumps extends Collide {

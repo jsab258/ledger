@@ -12,7 +12,7 @@ export class Bot {
   load(o) { give(this, o.b, REST); this.luck.s = o.luck; this.drv.load(o.drv); this.near = JSON.parse(o.near) ?? undefined; }
   place() { const c = this.T.car, o = this.net.near(c.x, c.z, {}); o.dir = sin(c.yaw) * o.hx + cos(c.yaw) * o.hz >= 0 ? 1 : -1; return o; }
   /** what a player can know of the police: any car of theirs that stands in the open for him, or whose horns he hears */
-  pandas() { const c = this.T.car, h = this.C.L.height, W = this.T.W; return this.C.cars.filter(p => !p.gone).map(p => ({ x: p.x, z: p.z, vx: p.vx, vz: p.vz, yaw: p.yaw, d: hyp(p.x - c.x, p.z - c.z), see: W.ray(c.x, c.y + 1.2, c.z, p.x, p.y + 1.3, p.z, .02) > .99, siren: p.siren })).filter(p => p.see && p.d < 180 || p.siren && p.d < 120); }
+  pandas() { const c = this.T.car, h = this.C.L.height, W = this.T.W; return this.C.cars.filter(p => !p.gone).map(p => { const d = hyp(p.x - c.x, p.z - c.z); return { x: p.x, z: p.z, vx: p.vx, vz: p.vz, yaw: p.yaw, d, see: d < 180 && W.ray(c.x, c.y + 1.2, c.z, p.x, p.y + 1.3, p.z, .02) > .99, siren: p.siren }; }).filter(p => p.see && p.d < 180 || p.siren && p.d < 120); }
   step(dt) {
     const s = this.C.s, c = this.T.car, D = this.drv, O = this.O; this.t += dt; this.tick = (this.tick || 0) + 1; if (this.tick % 6 === 0) this.think(.05, s, c); const p = D.step(dt); if (O.misjudge || O.panic) return this.slips(dt, s, c, p); return { steer: p.steer, throttle: p.throttle, brake: p.brake, handbrake: p.handbrake };
   }

@@ -1,5 +1,5 @@
 // The big table: who is caught, how, after how long, and who is found the next morning. Three men at the wheel (bots.mjs: good, ordinary, panics), by day and in the dark, in the small street and in the whole quarter.
-// node test/share.mjs run <tag> <seeds from> <to> [streets] [hours] [men]   adds lines to data/share-<tag>.jsonl (two of them side by side with other seeds are fine)
+// node test/share.mjs run <tag> <seeds from> <to> [streets] [hours] [men] [why: speed, hit_person, car_taken]   adds lines to data/share-<tag>.jsonl (two of them side by side with other seeds are fine)
 // node test/share.mjs table <tag> [<tag to set beside it>]
 import fs from 'node:fs'; import { pathToFileURL } from 'node:url'; const [what = 'table', tag = 'now', ...rest] = process.argv.slice(2), file = t => `data/share-${t}.jsonl`;
 export const MEN = ['good', 'ordinary', 'panics'], HOURS = [14, 20], STREETS = ['block', 'quarter'];
@@ -9,12 +9,12 @@ export const mid = (a, p = .5) => { if (!a.length) return '-'; a = [...a].sort((
 /** in which way a caught man was caught, from what the pandas were doing in the last seconds */
 export const wayOf = r => r.how !== 'caught' ? null : r.by || 'other';
 if (what === 'run') {
-  const { run } = await import('./run.mjs'), [from = 1, to = 20, streets = STREETS.join(), hours = HOURS.join(), men = MEN.join()] = rest;
+  const { run } = await import('./run.mjs'), [from = 1, to = 20, streets = STREETS.join(), hours = HOURS.join(), men = MEN.join(), cause = 'speed'] = rest;
   for (let seed = +from; seed <= +to; seed++) for (const name of streets.split(',')) for (const hour of hours.split(',').map(Number)) for (const kind of men.split(',')) {
-    let q; try { const seen = {}; const r = run({ name, kind, seed, hour, tell: T => { const C = T.chase; if (T.t > 100 && !C.s.results.length && !C.s.chase && C.s.phase === 'calm') return 'enough'; /* it never became a chase */ if (C.s.phase !== 'chase' || (seen.n = (seen.n || 0) + 1) % 12) return; seen.all = (seen.all || 0) + .1; if (C.s.unseen < .2) seen.on = (seen.on || 0) + .1; const v = Math.abs(T.car.speed), cars = C.cars.filter(c => !c.gone); if (cars.length > 1 && !seen.two) seen.two = C.s.chase.secs; const near = cars.filter(c => Math.hypot(c.x - T.car.x, c.z - T.car.z) < 14).length; seen.last ??= []; seen.last.push([v, near, C.crews.map(c => c.car.gone ? '-' : c.s.tactic || c.s.role).join()]); if (seen.last.length > 60) seen.last.shift(); } }), R = r.result, C = r.C;
+    let q; try { const seen = {}; const r = run({ name, kind, seed, hour, setup: { cause }, tell: T => { const C = T.chase; if (T.t > 100 && !C.s.results.length && !C.s.chase && C.s.phase === 'calm') return 'enough'; /* it never became a chase */ if (C.s.phase !== 'chase' || (seen.n = (seen.n || 0) + 1) % 12) return; seen.all = (seen.all || 0) + .1; if (C.s.unseen < .2) seen.on = (seen.on || 0) + .1; const v = Math.abs(T.car.speed), cars = C.cars.filter(c => !c.gone); if (cars.length > 1 && !seen.two) seen.two = C.s.chase.secs; const near = cars.filter(c => Math.hypot(c.x - T.car.x, c.z - T.car.z) < 14).length; seen.last ??= []; seen.last.push([v, near, C.crews.map(c => c.car.gone ? '-' : c.s.tactic || c.s.role).join()]); if (seen.last.length > 60) seen.last.shift(); } }), R = r.result, C = r.C;
       q = { name, hour, kind, seed, how: R.how, note: R.note, why: R.why, secs: R.secs, search: R.search, plate: !!R.plate, face: !!R.face, called: !!R.called, two: seen.two ? +seen.two.toFixed(0) : null, seen: +((seen.on || 0) / (seen.all || 1)).toFixed(2), top: R.top, hard: R.hard, touches: R.touches, hits: R.hits, hisHard: R.hisHard, copHard: R.copHard, people: R.people, hurt: r.T.walkers.hurt, byPolice: r.T.walkers.byPolice, lost: R.lost, resumed: R.resumed };
       if (R.how === 'caught') { const L = seen.last || [], tac = {}; for (const l of L) for (const t of l[2].split(',')) if (t !== '-') tac[t] = (tac[t] || 0) + 1; q.tac = tac; q.nearTwo = L.filter(l => l[1] > 1).length; q.dmg = +r.T.car.damage.engine.toFixed(2); q.dead = !!C.net.edges[C.net.near(r.T.car.x, r.T.car.z, {}).e].dead; if (C.s.results.at(-1).by) q.by = C.s.results.at(-1).by; }
-      const m = C.morning?.(); if (m) q.morning = m.found ? m.how : null;
+      const m = C.morning?.(); if (m) { q.morning = m.found ? m.how : null; q.could = m.could.length; }
     } catch (e) { q = { name, hour, kind, seed, how: 'ERROR', err: String(e.stack).slice(0, 500) }; } fs.appendFileSync(file(tag), JSON.stringify(q) + '\n');
   }
 }
