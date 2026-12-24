@@ -1,0 +1,11 @@
+// node tools/setup.mjs PATH/TO/game     Makes a workshop beside this file: work/game = the game's code (no pictures, no models) with the Hook in it. Nothing in PATH/TO/game is changed.
+// Every helper has a folder of its own: copy the whole hook folder, run this once in the copy. Needed: node 20 or later, the game's node_modules with three, and playwright (in the same node_modules, or beside it).
+import fs from 'node:fs'; import path from 'node:path'; import url from 'node:url'; import { spawnSync } from 'node:child_process';
+const HERE = path.dirname(url.fileURLToPath(import.meta.url)), ROOT = path.join(HERE, '..'), from = process.argv[2] && path.resolve(process.argv[2]), to = path.join(ROOT, 'work/game'); if (!from || !fs.existsSync(path.join(from, 'src/main.js'))) { console.log('which game? node tools/setup.mjs PATH/TO/game   (the folder with src/main.js in it)'); process.exit(1); }
+if (fs.existsSync(to)) { console.log('there is a workshop already: ' + to); process.exit(1); }
+const mine = fs.realpathSync(path.join(ROOT, 'src')); fs.mkdirSync(to, { recursive: true }); fs.cpSync(path.join(from, 'src'), path.join(to, 'src'), { recursive: true }); for (const f of ['handling.json', 'package.json']) if (fs.existsSync(path.join(from, f))) fs.copyFileSync(path.join(from, f), path.join(to, f));
+if (!fs.existsSync(path.join(to, 'src/layout0.js'))) { const r = spawnSync(process.execPath, [path.join(HERE, 'join.mjs'), to], { stdio: 'inherit' }); if (r.status) { fs.rmSync(to, { recursive: true }); process.exit(1); } }   // the game does not have the Hook yet
+fs.rmSync(path.join(to, 'src/hook'), { recursive: true, force: true }); fs.cpSync(mine, path.join(to, 'src/hook'), { recursive: true });
+const nm = [path.join(from, 'node_modules'), path.join(from, '../node_modules')].find(d => fs.existsSync(path.join(d, 'three'))); if (nm) fs.symlinkSync(nm, path.join(to, 'node_modules'), 'junction'); else console.log('three was not found beside the game: put node_modules (three, playwright) into ' + to);
+const real = path.join(from, 'assets/world/v3_walls.json'); if (fs.existsSync(real)) fs.copyFileSync(real, path.join(HERE, 'view/v3_walls.json'));   // the true list of surfaces
+console.log(`ready. The files to work in: ${path.join(to, 'src/hook/roads')}`);

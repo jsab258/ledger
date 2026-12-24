@@ -1,0 +1,39 @@
+// Walls, fences, rails, gates, the quay's edge: every piece of layout.js WALLS drawn where its solid stands.
+import { rng } from './spec.js';
+import { M, hex, mulc, sign, T, words, plane } from './arch.js';
+import { plankDoor, wallSheets, brickWall } from '../world/parts.js';
+import { bare, K } from './ground.js';
+import { onMap } from './fit.js';
+const COPE = () => M('concrete', 0xb4aea0, { d: .95 }), KINDS = {
+  yard: ['brick_c', 'brick_c', 'brick_worn', 'brick_b'], party: ['brick_c', 'brick_c', 'brick_b', 'render_old'], ginnel: ['brick_c', 'brick_b', 'stone_rub', 'brick_worn', 'brick_c'], garden: ['brick_c', 'brick_a'], brick: ['brick_c', 'brick_e'], works: ['brick_b', 'brick_c', 'brick_dark'], dock: ['brick_dark'], mouth: ['brick_dark'], low: ['brick_c']
+};
+/** one piece. F stands at its left foot as seen from the open side, y = lowest ground */
+export function wallPiece(F, w, R, fine) {
+  const l = w.l, top = w.top - F.y, t = w.t, base = w.lo - F.y, k = w.k, iron = M('metal', 0x24282a, { d: .8 }); let m;
+  if (w.gate) return gate(F, w, R, fine);
+  switch (k) {
+    case 'quay': { const e = w.on ? l + .62 : l, e3 = w.on ? l + t : l; F.box(0, e, base, .02, -.62, .02, M('granite', 0xd6d0c4, { d: .7 }), 'ftb'); F.box(-.012, e3, .02, top, -t, 0, M('planks', 0xc8b49c, { d: .9, s: 1.2, r: 0 }), w.on ? 'fbtr' : 'fbt'); const n = Math.max(1, Math.round(l / 6)); for (let i = 0; i < n; i++) { const u = (i + .5) * l / n; F.box(u - .05, u + .05, top, top + .012, -t - .01, .01, iron, 'ft'); } F.at(0, 0, -.62).wall(0, e, K.BED - F.y + .4, -.28, 0, [], M('ashlar', 0xb8b0a2, { d: 1 })); const B = F.at(l, 0, -.62, Math.PI); B.wall(0, l, K.BED - F.y + .4, .02, 0, [], M('ashlar', 0xa8a294, { d: 1 })); B.box(0, l, K.WATER - F.y - .3, K.WATER - F.y + .6, 0, .012, M('stone_dark', 0x8a9484, { d: 1.2 }), 'f'); return; }
+    case 'parapet': m = M('granite', 0xd2ccc0, { d: .7 }); F.box(0, l, base, top - .16, -t, 0, m, 'fb'); F.extrude([[.06, top - .16], [.06, top - .05], [-t / 2, top], [-t - .06, top - .05], [-t - .06, top - .16]], 0, l, m); { const n = Math.max(1, Math.round(l / 5)); if (l > 3) for (let i = 0; i < n; i++) { const u = (i + .5) * l / n; F.box(u - .3, u + .3, base, top + .06, -t - .05, .05, m, 'fblrt'); } } { const B = F.at(l, 0, -t, Math.PI); B.wall(0, l, K.BED - F.y + .4, base + .3, -.02, [], M('ashlar', 0xa8a294, { d: 1 })); } return;
+    case 'end': m = M('planks', 0xb8a890, { d: .9 }); F.box(0, l, base, top, -t, 0, m, 'fbt'); return;
+    case 'school': case 'rail': { const st = M('stone_rub', 0xd8d0c0, { d: .8 }); F.box(0, l, base, .5 + top - (k === 'school' ? 1.75 : 1.15), -t, 0, st, 'fbt'); const y0 = .5 + top - (k === 'school' ? 1.75 : 1.15); F.box(0, l, y0, y0 + .08, -t - .04, .04, COPE(), 'fbt'); const n = Math.round(l / .16); for (let i = 0; i < n; i++) { const u = (i + .5) * l / n; F.box(u - .011, u + .011, y0 + .08, top, -t / 2 - .011, -t / 2 + .011, iron, 'fblr'); } for (const y of [y0 + .22, top - .16]) F.box(0, l, y, y + .04, -t / 2 - .02, -t / 2 + .02, iron, 'fbt'); return; }
+    case 'pales': { const n = Math.round(l / .24); for (let i = 0; i < n; i++) { const u = (i + .5) * l / n, h = top - R.r(0, .06); F.box(u - .04, u + .04, base + .2, h, -.02, 0, M('planks', mulc([214, 200, 178], R.r(.6, 1)), { r: 1, uo: R.r(0, 4) }), 'fb'); } for (const y of [top - .25, top - .85]) F.box(0, l, y, y + .06, -.07, -.02, T(mulc([160, 140, 116], .9)), 'fbt'); return; }
+    case 'iron': wallSheets(F, 0, l, base + .1, top, -.02, { R, c: R.pick([[120, 134, 122], [130, 110, 96], [106, 118, 128]]), kinds: ['metal', 'metal', 'rust', 'corr_worn'], rust: .9, pitch: .3, amp: .03, per: 4 }); F.at(l, 0, -t, Math.PI).box(0, l, base, top - .1, -.02, 0, M('corr_worn', 0xb8b0a4, { d: .9 }), 'f'); for (const y of [top - .4, .5]) F.at(l, 0, -t, Math.PI).box(0, l, y, y + .08, 0, .06, T([130, 110, 90]), 'ftd'); return;
+  }
+  const list = KINDS[k] ?? KINDS.yard, tag = Math.floor(w.x * .061 + w.z * .083 + 40), Q = rng(tag * 977 + k.length), layer = k === 'side' ? 'brick_c' : Q.pick(list), look = M(layer, mulc(layer === 'render_old' ? [232, 226, 210] : [240, 228, 218], Q.r(.72, 1.02)), { uo: w.x + w.z, vo: 0, d: .95 }), cop = k === 'dock' || k === 'works' || k === 'mouth' ? 'stone' : Q.p(.5) ? 'brick' : 'stone';
+  // the wall with its coping in one piece: the finished roads get the game's coping, brick by brick
+  if (fine && l > 2.6) F.box(-.03, l + .03, base, top - .02, -t + .035, -.035, look, 'fblrt');   // behind the single bricks a plain core: no light through the joints
+  if (fine && l > 2.6) return brickWall(F, 0, l, base, top, t, look, { R, cop, noL: true, noR: true });
+  const o = l < 2.6 ? .03 : .01; F.box(l < 2.6 ? -.03 : 0, l < 2.6 ? l + .03 : l, base, top - .08, -t, 0, look, 'fblr'); /* the short pieces of a bend reach into one another */ F.box(-o, l + o, top - .08, top, -t - .035, .035, cop === 'brick' ? { ...M('brick_dark', 0xc8b8b0, { d: .95 }), r: 1 } : COPE(), 'fbtd'); if (/dock|works|mouth/.test(k) && l > 3.2) { const n = Math.max(1, Math.round(l / 4.5)); for (let i = 0; i < n; i++) { const u = (i + .5) * l / n; F.box(u - .23, u + .23, base, top - .08, 0, .10, look, 'flrt'); } }
+}
+/** a gate or a door in a wall */
+function gate(F, w, R, fine) {
+  const l = w.l, top = w.top - F.y, t = w.t, base = w.lo - F.y, c = R.pick([0x3a5a44, 0x5a3a2a, 0x2f4a60, 0x6a6a5a, 0x6a2a22, 0x7a6a4a]), wide = l > 1.6, br = M('brick_c', mulc([240, 228, 218], .85), { d: .95, uo: w.x });
+  if (w.k === 'school' || w.k === 'pales') { const iron = w.k === 'school' ? M('metal', 0x24282a, { d: .8 }) : M('planks', 0xc8b8a0, { d: .8 }), n = Math.round(l / (w.k === 'school' ? .15 : .16)); for (let i = 0; i <= n; i++) { const u = i * l / n; F.box(u - .014, u + .014, .08, top, -.10, -.07, iron, 'fblr'); } for (const y of [.2, top - .2]) F.box(0, l, y, y + .06, -.11, -.06, iron, 'fbtd'); if (w.k === 'school') { F.box(l / 2 - .12, l / 2 + .12, 1.0, 1.2, -.06, -.02, M('galv', 0x9a968c, { d: .6 }), 'flrtd'); words(F, 'school_closed', l / 2, 1.35, .5, -.05, { board: M('plain', 0x2a2a28) }); } for (const u of [-.2, l]) F.box(u, u + .2, base, top + .15, -.2, .02, M('stone_rub', 0xd8d0c0), 'fblrt'); return; }
+  if (w.k === 'iron') { for (const s of [0, 1]) { wallSheets(F, s * l / 2 + .03, (s + 1) * l / 2 - .03, .1, top - .1, -.04, { R, c: [96, 110, 100], kinds: ['metal'], rust: 1, pitch: .3, amp: .03, per: 4 }); } for (const u of [0, l - .16]) F.box(u, u + .16, base, top + .1, -.2, 0, M('planks', 0x9a8468), 'fblrt'); words(F, 'iveson', l / 2, top - .55, .62, .03, { board: M('planks', 0x8a7a60) }); return; }
+  const h = Math.min(top - .1, wide ? 2.05 : 1.95); if (top - h > .12) F.box(0, l, h, top - .06, -t, 0, br, 'fbd'); F.box(-.01, l + .01, top - .06, top, -t - .035, .035, COPE(), 'fbt'); F.box(0, l, base, .03, -t, 0, M('concrete', 0xa8a294, { d: 1 }), 'ft');
+  if (fine) { plankDoor(F, .02, l - .02, .03, h, -.08, { R, c: hex(c), leaves: wide ? 2 : 1, layer: 'boards' }); return; }
+  const n = wide ? 2 : 1; for (let i = 0; i < n; i++) { const a = i * l / n + .02, b = (i + 1) * l / n - .02, m = M('boards', mulc(hex(c), R.r(.8, 1.05)), { r: 1, uo: R.r(0, 4), d: .8 }); F.box(a, b, .05, h, -.13, -.08, m, 'fb'); for (const y of [.35, h - .4]) F.box(a, b, y, y + .12, -.08, -.055, { ...m, r: 0, c: mulc(m.c, .8) }, 'ftd'); }
+}
+/** a side gate between two houses */
+export const sideGate = (F, w, R, fine) => { const l = w.l, top = w.top - F.y; if (l > 1.7) { wallPiece(F, { ...w, k: 'yard', l: l - 1.0 }, R, fine); gate(F.at(l - 1.0, 0, 0), { ...w, k: 'yard', l: 1.0, gate: 1 }, R, fine); } else { const m = M('boards', mulc(hex(R.pick([0x3a5a44, 0x5a3a2a, 0x6a6a5a, 0x2f4a60])), 1), { r: 1, uo: R.r(0, 4), d: .8 }); F.box(0, l, .05, top, -.1, -.05, m, 'fbt'); for (const y of [.4, top - .4]) F.box(0, l, y, y + .11, -.05, -.03, { ...m, r: 0, c: mulc(m.c, .8) }, 'ftd'); } };
+void bare; void onMap; void sign; void plane;

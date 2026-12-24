@@ -1,0 +1,6 @@
+[{"name":"chapel_lane_1_from_the_start","at":[150,258.8],"to":[90,260,3]},
+ {"name":"chapel_lane_2_from_the_end","at":[-90,261.2],"to":[-30,260,3]},
+ {"name":"chapel_lane_3_middle_left","at":[30,258],"to":[8,269,3.4]},
+ {"name":"chapel_lane_4_middle_right","at":[30,262],"to":[8,251,3.4]},
+ {"name":"chapel_lane_5_a_door","at":[100,259.9],"to":[104,254.4,1.9],"fov":58},
+ {"name":"chapel_lane_6_the_backs","at":[98,232.4],"to":[104,245.4,2.2],"h":3.4,"fov":66}]

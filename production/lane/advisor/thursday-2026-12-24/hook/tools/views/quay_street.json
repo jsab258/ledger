@@ -1,0 +1,6 @@
+[{"name":"quay_street_1_from_the_start","at":[118.8,10],"to":[120,70,3]},
+ {"name":"quay_street_2_from_the_end","at":[121.2,66],"to":[120,6,3]},
+ {"name":"quay_street_3_middle_left","at":[118,30.5],"to":[129,52.5,3.4]},
+ {"name":"quay_street_4_middle_right","at":[122,25.5],"to":[111,47.5,3.4]},
+ {"name":"quay_street_5_a_door","at":[122,50],"to":[127.5,53.3,1.9],"fov":58},
+ {"name":"quay_street_6_the_backs","at":[167,47.3],"to":[154,53.3,2.2],"h":3.4,"fov":66}]

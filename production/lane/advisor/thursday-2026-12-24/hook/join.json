@@ -1,0 +1,332 @@
+[
+ {
+  "file": "traffic.js",
+  "old": "collide.js';\nimport { cl",
+  "new": "collide.js'; import { waysOf } from './hook/way.js';\nimport { cl"
+ },
+ {
+  "file": "traffic.js",
+  "old": "if (W.k[W.mod(here + d / STEP)]) corner = true; this.ind = out > 0 ? -1 : corner ? W.left ? 1 : -1 :",
+  "new": "{ const j = W.mod(here + d / STEP); if (W.k[j]) corner ||= W.side ? -W.side[j] : W.left ? 1 : -1; } this.ind = out > 0 ? -1 : corner ||"
+ },
+ {
+  "file": "traffic.js",
+  "old": "this.ways = [new Way(X -",
+  "new": "this.ways = layout.HOOK ? waysOf(layout, T.lane, T.corner) : [new Way(X -"
+ },
+ {
+  "file": "traffic.js",
+  "old": "? 0) + 1) % 2], i = floo",
+  "new": "? 0) + 1) % this.ways.length], i = floo"
+ },
+ {
+  "file": "world.js",
+  "old": "/sunmap.js';\nimport { GL",
+  "new": "/sunmap.js'; import { sunOver, makeStrips } from './hook/sunstrips.js';\nimport { GL"
+ },
+ {
+  "file": "world.js",
+  "old": "eHarbour, FU } from './w",
+  "new": "eHarbour, FU, LEVEL } from './w"
+ },
+ {
+  "file": "world.js",
+  "old": " } from './world/clusters.js';",
+  "new": ", VIEW } from './world/clusters.js';\nimport { buildHook } from './hook/town.js'; import { hookSheet, rect as hookRect } from './hook/signs.js'; import { cutPresent, cutGeometry, stays } from './hook/present.js'; import { hookFar } from './hook/far.js'; import { setCafes } from './hook/rooms.js'; import { onGround } from './world/paint.js';"
+ },
+ {
+  "file": "world.js",
+  "old": ": L, q }) {\n  const root",
+  "new": ": L, q }) {\n  const HOOK = !!L.HOOK, N = HOOK ? L.NOW : L; if (HOOK) { Object.assign(VIEW, L.VIEW); setCafes(L.CAFES); }   // N: the present block's own numbers, for its own builders\n  const root"
+ },
+ {
+  "file": "world.js",
+  "old": "meta.sun)); lap('files')",
+  "new": "meta.sun)); if (HOOK) sunOver([VIEW.x, VIEW.z, VIEW.x + VIEW.nx * VIEW.cell, VIEW.z + VIEW.nz * VIEW.cell]); lap('files')"
+ },
+ {
+  "file": "world.js",
+  "old": "int: true }), glassM = g",
+  "new": "int: true }), hookTex = HOOK ? hookSheet(renderer) : null, hookM = HOOK ? townMaterial(W, hookTex) : null, glassM = g"
+ },
+ {
+  "file": "world.js",
+  "old": " eveM) solid.push(o); if",
+  "new": " eveM || m === hookM) solid.push(o); if (m === hookM) o.userData.signs = hookTex; if"
+ },
+ {
+  "file": "world.js",
+  "old": "L), clear = roomGlass(); H.corners(); buildYard(L, H, await van, clear); buildStreet(L, H, clear); const paint = new Batch('paint'); buildBig(L, H, paint); buildEnds(L, H, paint); const washing = hang(L, H), afloat = buildBoats(L, H, paint), eve = finish(H); ",
+  "new": "N), clear = roomGlass(); H.corners(); buildYard(N, H, await van, clear); buildStreet(N, H, clear); const paint = new Batch('paint'); buildBig(N, H, paint); if (!HOOK) buildEnds(L, H, paint); const washing = hang(N, H), afloat = HOOK ? [] : buildBoats(L, H, paint), eve = finish(H);\n  let hook = null; if (HOOK) { decorate(N, paint, H); cutPresent(H, paint); const g = washing.geometry(); cutGeometry(g, stays); washing.geometry = () => g; useSigns({ rect: hookRect }); hook = buildHook(); useSigns(signs); for (const c of hook.covers) onGround(paint, L, c.name, c.x, c.z, c.sx, c.sz, c.yaw, c.o); lap('hook'); }\n  "
+ },
+ {
+  "file": "world.js",
+  "old": " (const s of L.STATICS) ",
+  "new": " (const s of HOOK ? [] : L.STATICS) "
+ },
+ {
+  "file": "world.js",
+  "old": "14, m); }\n  decorate(L, ",
+  "new": "14, m); }\n  if (!HOOK) decorate(L, "
+ },
+ {
+  "file": "world.js",
+  "old": "verts), wallM, 'town', .1], [chunks.map(c => c.glass).filter(g => g.p.n), glassM, 'glass', .2]",
+  "new": "i.n), wallM, 'town', .1], [[...chunks, ...(hook ? hook.chunks.values() : [])].map(c => c.glass).filter(g => g.i.n), glassM, 'glass', .2], ...(hook ? [[[...hook.chunks.values()].map(c => c.batch).filter(b => b.i.n), hookM, 'hook', .1]] : [])"
+ },
+ {
+  "file": "world.js",
+  "old": "t loadTable(); lap('mesh",
+  "new": "t loadTable(HOOK ? '/assets/world/pvs_hook.bin' : undefined); lap('mesh"
+ },
+ {
+  "file": "world.js",
+  "old": "our; { const far = build",
+  "new": "our; { if (HOOK) LEVEL.y = L.WATER; const far = HOOK ? hookFar(buildFar(N, sky, afloat), L) : build"
+ },
+ {
+  "file": "world.js",
+  "old": "irrored, sky); for (cons",
+  "new": "irrored, sky, HOOK ? { seas: L.SEAS, near: L.nearWater } : {}); for (cons"
+ },
+ {
+  "file": "world.js",
+  "old": "], sunMap = drawSunMap(r",
+  "new": "], sunMap = HOOK ? makeStrips(renderer, casters, L) : drawSunMap(r"
+ },
+ {
+  "file": "world.js",
+  "old": "meDt) {\n    TU.uTime.val",
+  "new": "meDt) {\n    if (HOOK) sunMap.step(camera.position); TU.uTime.val"
+ },
+ {
+  "file": "world.js",
+  "old": "f.y = L.streetH(f.z) + 1",
+  "new": "f.y = (HOOK ? L.streetH(f.x, f.z) : L.streetH(f.z)) + 1"
+ },
+ {
+  "file": "world.js",
+  "old": "U.tVolB, chunks.map(c =>",
+  "new": "U.tVolB, [...chunks, ...(hook ? [...hook.chunks.values()].filter(c => L.lightKnown(c.batch)) : [])].map(c =>"
+ },
+ {
+  "file": "world/cafe.js",
+  "old": "ir share */\nexport funct",
+  "new": "ir share */\nimport { CAFES } from '../hook/rooms.js';   // the Hook's shops borrow these two rooms\nexport funct"
+ },
+ {
+  "file": "world/cafe.js",
+  "old": "n\n  board(0, 'HARBOUR CA",
+  "new": "n\n  board(0, CAFES.length ? 'TEAS & MEALS' : 'HARBOUR CA"
+ },
+ {
+  "file": "world/cafe.js",
+  "old": "'QUAYSIDE FISH BAR', [['COD & CHIPS', '1.75'], ['HADDOCK & CHIPS',",
+  "new": "CAFES.length ? \"DOBSON'S\" : 'QUAYSIDE FISH BAR', [['COD & CHIPS', CAFES.length ? '1.60' : '1.75'], ['HADDOCK & CHIPS', CAFES.length ? '1.70' :"
+ },
+ {
+  "file": "world/cafe.js",
+  "old": "', '20p']], 'FRYING TONI",
+  "new": "', '20p']], CAFES.length ? 'FRYING TONIGHT 5 TILL 11.30' : 'FRYING TONI"
+ },
+ {
+  "file": "world/far.js",
+  "old": "const farMaterial = (flip, near) => ",
+  "new": "/** the line of the water: -2.3 for the present block; the Hook sets its own before anything here is made */\nexport const LEVEL = { y: -2.3 }; const level = m => { if (LEVEL.y !== -2.3) for (const k of ['vertexShader', 'fragmentShader']) m[k] = m[k].replaceAll('-4.6 -', (2 * LEVEL.y).toFixed(2) + ' -').replaceAll('vP.y < -2.3', 'vP.y < ' + LEVEL.y.toFixed(2)).replaceAll('.y + 2.3', '.y + ' + (-LEVEL.y).toFixed(2)); return m; };\nconst farMaterial = (flip, near) => level("
+ },
+ {
+  "file": "world/far.js",
+  "old": "\n#endif\n` });\n// the har",
+  "new": "\n#endif\n` }));\n// the har"
+ },
+ {
+  "file": "world/far.js",
+  "old": " shapes, sky) {\n  const ",
+  "new": " shapes, sky, o = {}) {\n  const "
+ },
+ {
+  "file": "world/far.js",
+  "old": "-2.4, a[2]), new THREE.Vector3(a[1], -2.2, a[3])), seas =",
+  "new": "LEVEL.y - .1, a[2]), new THREE.Vector3(a[1], LEVEL.y + .1, a[3])), seas = o.seas ? o.seas.map(q => box(...q)) :"
+ },
+ {
+  "file": "world/far.js",
+  "old": "f (!on || !(v.z > 10 || ",
+  "new": "f (!on || !(o.near ? o.near(v.x, v.z) : v.z > 10 || "
+ },
+ {
+  "file": "world/far.js",
+  "old": "); if (north) north.visi",
+  "new": "); if (north && !o.seas) north.visi"
+ },
+ {
+  "file": "world/far.js",
+  "old": " SEA = -2.3;\n/** the boa",
+  "new": " SEA = -2.3;   // the Hook's water lies lower: hook/far.js moves things, WL below is what the shaders reckon with\n/** the boa"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "ndmesh.js';\nimport { TU,",
+  "new": "ndmesh.js';\nimport { buildGround as hookGround } from '../hook/groundmesh.js'; import { adapt, LIKE, OUTSIDE, TONE } from '../hook/groundshader.js'; import { join, drawClusters } from './clusters.js';\nimport { TU,"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "to a point.\nexport funct",
+  "new": "to a point.\nconst frameOf = L => L.HOOK ? L.FRAME : [-128, -48, 256, 128];\nexport funct"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "X0 = -128, Z0 = -48, S = .125, W = 2048, H = 1024",
+  "new": "[X0, Z0, FX, FZ] = frameOf(L), S = .125, W = FX * 8, H = FZ * 8"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "const yard = pz > 36, i0",
+  "new": "const yard = L.HOOK ? L.surface(px, pz) !== 0 : pz > 36, i0"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "erial(kind, L, G) {\n  co",
+  "new": "erial(name, L, G) {\n  const kind = L.HOOK ? LIKE[name] ?? name : name, FR = frameOf(L);\n  co"
+ },
+ {
+  "file": "world/ground.js",
+  "old": " vec2(-128., -48.)) / vec2(256., 128.)).r ",
+  "new": " vec2(' + FR[0] + '., ' + FR[1] + '.)) / vec2(' + FR[2] + '., ' + FR[3] + '.)).r "
+ },
+ {
+  "file": "world/ground.js",
+  "old": ";`\n  }[kind];\n  m.onBefo",
+  "new": ";`\n  }[kind], text = L.HOOK ? adapt(name, kind, body) : body;\n  m.onBefo"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "ng vec3 vW;').replace('#",
+  "new": "ng vec3 vW;' + (L.HOOK ? ' attribute vec4 rd; varying vec4 vR;' : '')).replace('#"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "= position;')\n      // t",
+  "new": "= position;' + (L.HOOK ? ' vR = rd;' : ''))\n      // t"
+ },
+ {
+  "file": "world/ground.js",
+  "old": " <common>\\n' + GLSL(L));",
+  "new": " <common>\\n' + (L.HOOK ? 'varying vec4 vR;\\n' : '') + GLSL(L));"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "Z)); }\\n${body}\n      gT",
+  "new": "Z)); }\\n${text}\n      gT"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "rd: '.14' }[kind]};\n    ",
+  "new": "rd: '.14', ...TONE }[name]};\n    "
+ },
+ {
+  "file": "world/ground.js",
+  "old": "night */`);\n    f = f.re",
+  "new": "night */`);\n    if (L.HOOK) f = OUTSIDE(f);\n    f = f.re"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "ground' + kind; return m",
+  "new": "ground' + name; return m"
+ },
+ {
+  "file": "world/ground.js",
+  "old": "(const g of buildGround(",
+  "new": "(const g of L.HOOK ? hookGround() : buildGround("
+ },
+ {
+  "file": "world/ground.js",
+  "old": "m = new THREE.Mesh(joinGeo(by[k]), mats[k] ||= groundMaterial(k, L, G)",
+  "new": "set = L.HOOK ? join(by[k]) : null, m = new THREE.Mesh(set ? set.geometry : joinGeo(by[k]), mats[k] ||= groundMaterial(k, L, G)); if (set) drawClusters(m, set"
+ },
+ {
+  "file": "world/life.js",
+  "old": ": TS.tSunZ, uNear: TU.uN",
+  "new": ": TS.tSunZ, uSunAt: TS.uSunAt, uNear: TU.uN"
+ },
+ {
+  "file": "world/life.js",
+  "old": " }); } };\n  const A = Q.",
+  "new": " }); } };\n  if (L.HOOK) for (const w of L.WIRES) line(w.a, w.b, w.sag, .012, id(L.POLES[w.pole]));   // the Hook says itself where wires hang\n  else { const A = Q."
+ },
+ {
+  "file": "world/life.js",
+  "old": "(p)); } } }\n  const g = ",
+  "new": "(p)); } } }\n  }\n  const g = "
+ },
+ {
+  "file": "world/materials.js",
+  "old": "'; import { WASH_GLSL } ",
+  "new": "'; import { cafeAt } from '../hook/rooms.js'; import { WASH_GLSL } "
+ },
+ {
+  "file": "world/materials.js",
+  "old": " = TS.tSunZ;\n  sh.fragme",
+  "new": " = TS.tSunZ; sh.uniforms.uSunAt = TS.uSunAt;\n  sh.fragme"
+ },
+ {
+  "file": "world/materials.js",
+  "old": "nZ: TS.tSunZ });\n  retur",
+  "new": "nZ: TS.tSunZ, uSunAt: TS.uSunAt });\n  retur"
+ },
+ {
+  "file": "world/materials.js",
+  "old": "CAFE_GLSL}${WASH_GLSL}\n ",
+  "new": "CAFE_GLSL}${cafeAt()}${WASH_GLSL}\n "
+ },
+ {
+  "file": "world/materials.js",
+  "old": "float fog = cafeFog(p, vS, vW, vW.x < 0., seed); col = cafeRoom(vW, -V, E, lit, vW.x < 0., ang); cafeGlass(col, p, vS, vW, N, d / d.z, -V, fog, E, lit, vW.x < 0.",
+  "new": "vec3 cP = vW, cD = -V, cN = N; bool cC; cafeAt(cP, cD, cN, cC); float fog = cafeFog(p, vS, cP, cC, seed); col = cafeRoom(cP, cD, E, lit, cC, ang); cafeGlass(col, p, vS, cP, cN, d / d.z, cD, fog, E, lit, cC"
+ },
+ {
+  "file": "world/mirror.js",
+  "old": "nZ: TS.tSunZ }, wallM = ",
+  "new": "nZ: TS.tSunZ, uSunAt: TS.uSunAt }, wallM = "
+ },
+ {
+  "file": "world/mirror.js",
+  "old": "igns ? eveM.m ??= wallM(",
+  "new": "igns ? eveM[m.userData.signs.uuid] ??= wallM("
+ },
+ {
+  "file": "world/sunmap.js",
+  "old": "lue: null } };\nconst v3 ",
+  "new": "lue: null }, uSunAt: { value: new THREE.Vector4() } };\n/** a town larger than one picture: hook/sunstrips.js changes the text below and draws the picture in pieces */\nexport const MOVING = { glsl: null };\nconst v3 "
+ },
+ {
+  "file": "world/sunmap.js",
+  "old": ".lo[k]); return `\nunifor",
+  "new": ".lo[k]); const text = `\nunifor"
+ },
+ {
+  "file": "world/sunmap.js",
+  "old": "* door;\n}`; };\nexport fu",
+  "new": "* door;\n}`; return MOVING.glsl ? MOVING.glsl(text) : text; };\nexport fu"
+ },
+ {
+  "file": "evening/places.js",
+  "old": "X100', x: -5.2, z: 34.72",
+  "new": "X100', x: -85, z: 34.72"
+ },
+ {
+  "file": "evening/pvsbake.js",
+  "old": "onst zone = (x, z) => (M",
+  "new": "onst zone = L.eyeZone ?? ((x, z) => (M"
+ },
+ {
+  "file": "evening/pvsbake.js",
+  "old": "8 && z < 38);\n  const so",
+  "new": "8 && z < 38));\n  const so"
+ },
+ {
+  "file": "people/who.js",
+  "old": "ath.PI, L = [\n    { kind",
+  "new": "ath.PI, L = layout.HABITS ? layout.HABITS.map(h => ({ ...h })) : [\n    { kind"
+ }
+]

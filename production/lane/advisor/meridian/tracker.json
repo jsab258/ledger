@@ -1,8 +1,18 @@
 {
  "shape": 2,
- "updated": "2026-12-24T12:51+01:00",
+ "updated": "2026-12-24T12:53+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
+  {
+   "where": "pc",
+   "state": "waiting",
+   "wait": "on Saturday at nine",
+   "steps": [
+    "2.1"
+   ],
+   "name": "The Hook in the real game",
+   "what": "The new streets joined to the game with the real brick, to drive round. Back Parade then comes to you for a yes or no."
+  },
   {
    "where": "pc",
    "state": "done",
@@ -124,13 +134,13 @@
   },
   {
    "where": "cloud",
-   "state": "running",
-   "at": "2026-12-24T08:29",
+   "state": "done",
+   "at": "2026-12-24T12:53",
    "steps": [
     "2.1"
    ],
    "name": "The whole Hook",
-   "what": "Streets and houses from our map by code. One finished road comes to you before the others are dressed."
+   "what": "All 187 plots stand as streets and houses, one road is finished. Brick and paving are still stand-ins."
   },
   {
    "where": "cloud",
@@ -274,7 +284,7 @@
     {
      "id": "2.1",
      "order": 8,
-     "state": "running",
+     "state": "next",
      "name": "The long loop",
      "plays": "A lap of a mile round the Hook in your cab: six roads at their true size, houses still plain.",
      "parts": [
@@ -284,7 +294,7 @@
       3
      ],
      "yes": true,
-     "note": "So far the streets and houses, made from our map by code, in the cloud."
+     "note": "The streets and houses stand. On Saturday they go into the game; the other roads are dressed once you have said yes to the first."
     },
     {
      "id": "2.2",

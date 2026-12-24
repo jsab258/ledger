@@ -1,0 +1,6 @@
+[{"name":"basin_top_1_from_the_start","at":[230.9,256.2],"to":[290.9,255,3]},
+ {"name":"basin_top_2_from_the_end","at":[470,253.8],"to":[410,255,3]},
+ {"name":"basin_top_3_middle_left","at":[350.4,257],"to":[372.4,246,3.4]},
+ {"name":"basin_top_4_middle_right","at":[350.4,253],"to":[372.4,264,3.4]},
+ {"name":"basin_top_5_a_door","at":[392,255.1],"to":[387,260.6,1.9],"fov":58},
+ {"name":"basin_top_6_the_backs","at":[393,313],"to":[387,300,2.2],"h":3.4,"fov":66}]

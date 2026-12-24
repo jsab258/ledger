@@ -1,0 +1,62 @@
+{
+ "quay_road": {
+  "sum": 77389659,
+  "tris": 66933,
+  "plain": 66933,
+  "most": 161000
+ },
+ "quay_street": {
+  "sum": -513645925,
+  "tris": 3872,
+  "plain": 3872,
+  "most": 10000
+ },
+ "back_parade": {
+  "sum": -1645626647,
+  "tris": 19191,
+  "plain": 19191,
+  "most": 30000
+ },
+ "north_road": {
+  "sum": -465999596,
+  "tris": 110169,
+  "plain": 110169,
+  "most": 300000
+ },
+ "chapel_lane": {
+  "sum": -538705200,
+  "tris": 88264,
+  "plain": 88232,
+  "most": 204000
+ },
+ "coldstore_road": {
+  "sum": -117761854,
+  "tris": 36444,
+  "plain": 36444,
+  "most": 89000
+ },
+ "dock_road": {
+  "sum": 3610705,
+  "tris": 16740,
+  "plain": 16740,
+  "most": 47000
+ },
+ "basin_road": {
+  "sum": -1515323026,
+  "tris": 73224,
+  "plain": 73224,
+  "most": 108000
+ },
+ "basin_top": {
+  "sum": -940758930,
+  "tris": 37399,
+  "plain": 37399,
+  "most": 61000
+ },
+ "warehouse_row": {
+  "sum": -1211753434,
+  "tris": 61982,
+  "plain": 61982,
+  "most": 88000
+ }
+}

@@ -1,0 +1,8 @@
+// The one real room behind shop windows, world/cafe.js, is worked out in the place where the old block had its cafe and its fish shop. Here it is lent to other houses: a line of sight is carried over into that place and followed there.
+/** [{ x, y, z, yaw, chip }]: left foot of the room's front as seen from outside, y of the floor. Filled by world.js from layout.CAFES before the glass is made; empty: the old block */
+export const CAFES = [];
+export const setCafes = l => { CAFES.length = 0; if (l) CAFES.push(...l); };
+const f = v => v.toFixed(4);
+/** GLSL: cafeAt(P, D, N, chip) turns a place on the glass, the line of sight and the way the glass looks into those of the old rooms */
+export const cafeAt = () => !CAFES.length ? 'void cafeAt(inout vec3 P, inout vec3 D, inout vec3 N, inout bool chip) { chip = P.x < 0.; }' : `void cafeAt(inout vec3 P, inout vec3 D, inout vec3 N, inout bool chip) { vec4 C[${CAFES.length}] = vec4[](${CAFES.map(c => `vec4(${f(c.x)}, ${f(c.y)}, ${f(c.z)}, ${f(c.yaw)})`).join(', ')}); float Q[${CAFES.length}] = float[](${CAFES.map(c => c.chip ? '1.' : '0.').join(', ')}); int b = 0; float m = 1e9; for (int i = 0; i < ${CAFES.length}; i++) { vec3 r = vec3(cos(C[i].w), 0., -sin(C[i].w)), o = P - C[i].xyz; float e = abs(dot(o, r) - 3.1) + abs(dot(o, vec3(-r.z, 0., r.x))); if (e < m) { m = e; b = i; } }
+  vec3 r = vec3(cos(C[b].w), 0., -sin(C[b].w)), n = vec3(-r.z, 0., r.x), o = P - C[b].xyz; chip = Q[b] > .5; P = vec3((chip ? -26.55 : 86.9) + dot(o, r), o.y + .22, 21.3 + dot(o, n)); D = vec3(dot(D, r), D.y, dot(D, n)); N = vec3(dot(N, r), N.y, dot(N, n)); }`;

@@ -1,0 +1,47 @@
+// What stands on each plot, as numbers: floor level, eaves, ridge, wings. No three.js: the solids (layout.js) and the drawn houses (town.js) read the same lines.
+import { PLOTS, plot, front, DOORS, EVENING } from './fit.js';
+import { bare } from './ground.js';
+import { MADE } from './made.js';
+import { ROADFILES } from './roads/all.js';
+export const rng = seed => { let a = seed >>> 0; const f = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; f.r = (a, b) => a + (b - a) * f(); f.i = n => Math.floor(f() * n); f.pick = l => l[Math.floor(f() * l.length)]; f.p = q => f() < q; return f; };
+export const seedOf = id => { let h = 2166136261; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+/** roads that are finished to the last drainpipe (`finished` in roads/*.js); all others stop at walls, roofs, windows, doors and signs until the sample is approved */
+export const FINE = new Set(Object.keys(ROADFILES).filter(k => ROADFILES[k].finished));
+
+// ---- the homes: rows built by one builder at one time
+/** eaves and rise in metres over the pavement; up = upper windows; wing = chance of a two-storey back wing */
+export const FAMILY = {
+  bylaw: { eaves: 5.62, rise: 2.95, up: 3, low: 'two', brick: 'brick_e', course: .075, roof: 'slate', lintel: 'stone', dentil: true, wing: .55, render: .16, paint: .12, upper: 0 },     // 1885: red brick, stone heads, a row of dentils
+  banded: { eaves: 5.75, rise: 3.0, up: 2, low: 'wide', brick: 'brick_a', course: .075, roof: 'slate', lintel: 'arc', bands: true, wing: .7, render: .1, paint: .12, upper: 0 },        // 1892: bands of blue brick, wide front windows
+  dock: { eaves: 5.05, rise: 3.1, up: 2, low: 'two', brick: 'brick_b', course: .067, roof: 'tile', lintel: 'arc', small: true, wing: .15, render: .30, paint: .28, upper: 0 },            // about 1850: low, brown, pantiles, small windows
+  board: { eaves: 5.5, rise: 3.1, up: 2, low: 'wide', brick: 'brick_d', course: .075, roof: 'tile', lintel: 'brick', gablet: true, wing: .4, render: 0, paint: .06, upper: 1 },          // 1908: the Harbour Board's houses, roughcast above, a small gable over every second one
+  infill: { eaves: 5.1, rise: 2.3, up: 2, low: 'case', brick: 'brick_buff', course: .075, roof: 'tile', lintel: 'soldier', hood: true, wing: 0, render: .2, paint: .05, upper: 0 },      // 1952, where a bomb fell: buff brick, metal windows, a concrete hood over the door
+  villa: { eaves: 5.4, rise: 3.4, up: 2, low: 'wide', brick: 'brick_c', course: .07, roof: 'slate', lintel: 'stone', gabled: true, wing: 0, render: .25, paint: .1, upper: .3 },           // 1897: small detached houses, gable to the street
+  foreman: { eaves: 5.7, rise: 2.7, up: 3, low: 'two', brick: 'brick_f', course: .07, roof: 'slate', lintel: 'stone', hip: true, quoins: true, wing: 0, render: .15, paint: .15, upper: 0 }, // 1898: the cold store company's houses, hipped roofs, stone corners
+  priest: { eaves: 5.6, rise: 3.9, up: 3, low: 'wide', brick: 'stone_rub', course: .2, roof: 'slate', lintel: 'stone', gabled: true, wing: 0, render: 0, paint: 0, upper: 0 }, cottage: { eaves: 2.75, rise: 2.85, up: 0, low: 'two', brick: 'brick_b', course: .067, roof: 'tile', lintel: 'arc', small: true, wing: 0, render: .4, paint: .4, upper: 0 }
+};
+export const ROWFAM = { nr_w1: 'bylaw', nr_w2: 'banded', nr_w3: 'dock', nr_w4: 'board', nr_e1: 'dock', nr_e2: 'bylaw', nr_e3: 'board', nr_e4: 'infill', cl_n1: 'dock', cl_n2: 'bylaw', cl_s: 'banded', cl_w: 'villa', cs_n: 'foreman', bp: 'bylaw', priest: 'priest' };
+const TONE = { nr_e2: { brick: 'brick_c', dentil: false, stringer: true }, cl_n2: { brick: 'brick_a', lintel: 'arc' }, cl_s: { brick: 'brick_c' }, cl_n1: { roof: 'slate' }, bp: { low: 'two', up: 2, stringer: true, dentil: true } };
+export const HOMES = new Map();
+{ const rows = new Map(); for (const [id, row, deep, closed, garden] of MADE.homes) if (plot[id].use === 'home') { if (!rows.has(row)) rows.set(row, []); rows.get(row).push({ id, row, deep, closed: !!closed, garden: !!garden }); }
+  for (const id of ['qs_ada', 'qs_cottage_4', 'qs_cottage_6']) if (!plot[id].present) { rows.set('cottage', [...(rows.get('cottage') ?? []), { id, row: 'cottage', deep: 0, closed: true }]); }
+  for (const [row, list] of rows) { const fam = { ...FAMILY[row === 'cottage' ? 'cottage' : ROWFAM[row]], ...(TONE[row] ?? {}) }; list.sort((a, b) => { const f = front(plot[a.id]), g = front(plot[b.id]); return (a.F = f).cx * f.rx + f.cz * f.rz - (b.F = g).cx * g.rx - g.cz * g.rz; });
+    const at = (F, u, w) => bare(F.x + F.rx * u + F.nx * w, F.z + F.rz * u + F.nz * w), free = row === 'cl_w' || row === 'cs_n' || row === 'priest' || row === 'bp';
+    list.forEach((h, i) => { h.F ??= front(plot[h.id]); h.hi = Math.max(at(h.F, 0, .3), at(h.F, h.F.w, .3)); h.lo = Math.min(at(h.F, 0, .3), at(h.F, h.F.w, .3)); });
+    list.forEach((h, i) => { const R = rng(seedOf(h.id)), j = i & 1 ? i - 1 : i, mate = free ? h : list[Math.min(list.length - 1, j + (i & 1 ? 0 : 1))], base = free ? h.hi : Math.max(h.hi, (i & 1 ? list[i - 1] : mate).hi), F = h.F, back = at(F, F.w / 2, -F.d - .4), next = list[i + 1], prev = list[i - 1], touch = o => o && Math.hypot(o.F.cx - F.cx, o.F.cz - F.cz) < F.w + .3;
+      const wing = h.deep >= 5.5 && fam.wing ? { len: 3.3, h: R.p(fam.wing) ? 4.5 : 2.45, w: F.w * .46, side: (i & 1) } : null;   // two back wings lie against each other over the party line
+      const e = DOORS.find(q => q.plot === h.id && q.kind === 'back'), uBack = e ? F.w - ((e.x - F.x) * F.rx + (e.z - F.z) * F.rz) : undefined; HOMES.set(h.id, { ...h, uBack, fam, i, n: list.length, base, drop: base - h.lo + .35, backDrop: Math.max(0, base - back) + .25, eaves: fam.eaves, rise: fam.rise, left: !touch(prev), right: !touch(next), wing, top: base + fam.eaves + (fam.gabled ? fam.rise : fam.rise) }); }); } }
+
+// ---- all the others: eaves and ridge over the floor; roof 'eaves' = ridge along the street, 'gable' = gable to the street, 'hip', 'flat', 'multi' = several gables side by side
+const B = (eaves, rise, roof = 'eaves', o = {}) => ({ eaves, rise, roof, ...o });
+export const WORKS = {
+  qs_mickeys: B(6.2, 2.7), qs_laveracks: B(6.2, 2.7), qs_ritas: B(6.2, 2.7), qs_empty_unit: B(6.2, 2.7), qs_launderette: B(6.2, 2.7), qs_grocer: B(6.2, 2.7), qs_chandler: B(6.0, 2.8), qs_pearts: B(3.0, 0, 'flat'), qs_ironmonger: B(3.3, 2.4), qs_copper_kettle: B(3.3, 2.4), qs_corner_store: B(3.6, 2.6),
+  quay_smokehouse: B(4.4, 5.2, 'gable'), quay_snooker: B(8.4, 2.6, 'hip'), quay_regent: B(9.6, 3.0), quay_caff: B(6.3, 3.0), quay_metcalfes: B(6.2, 2.9), quay_secondhand: B(6.0, 3.0), quay_chandler_store: B(7.6, 3.6, 'gable'), quay_ships_stores: B(5.9, 2.8), quay_net_store: B(6.6, 3.4), quay_fish_merchants: B(6.4, 2.6, 'hip'), quay_boxing: B(5.2, 4.2, 'gable'),
+  dock_customs: B(9.2, 2.6, 'hip'), dock_bonded: B(5.6, 3.4, 'gable'), dock_harbour_board: B(9.0, 3.0, 'hip'), dock_gate: B(2.9, .9, 'hip'), dent_1: B(8.2, 3.2, 'multi', { n: 5 }), dent_2: B(7.4, 1.6, 'multi', { n: 3 }), dent_3: B(8.6, 3.4, 'multi', { n: 7 }), dent_4: B(7.2, 2.4, 'multi', { n: 3 }), dock_gate_sheds: B(4.4, 2.2, 'eaves'),
+  cold_stores: B(10.4, 0, 'flat'), lot_hut: B(2.6, .5, 'flat'), cs_garage: B(5.2, 2.2, 'multi', { n: 5 }), cs_agar: B(6.3, 2.6, 'hip'), cs_workshop_1: B(4.2, 2.8, 'gable'), cs_workshop_2: B(4.4, 1.7, 'multi', { n: 3 }),
+  basin_wh_1: B(8.4, 3.9, 'multi', { n: 3 }), basin_wh_2: B(8.8, 3.6, 'eaves'), basin_wh_3: B(9.2, 4.6, 'gable'), basin_wh_4: B(8.4, 0, 'flat'), basin_wh_5: B(7.8, 3.0, 'multi', { n: 3 }), iveson_hut: B(2.5, 1.3, 'gable'), burned_warehouse: B(8.6, 3.4, 'ruin', { n: 5 }), bt_wh_3: B(8.4, 3.4, 'multi', { n: 3 }), bt_wh_7: B(8.8, 3.6, 'eaves'), bt_wh_9: B(8.0, 3.2, 'multi', { n: 5 }),
+  nr_wayne: B(6.1, 3.0), nr_corner_shop: B(6.0, 3.0), nr_builders: B(4.6, 2.2, 'eaves'), nr_old_pub: B(6.8, 3.0, 'hip'), cammack_lockups_s: B(2.7, .5, 'flat'), cammack_lockups: B(2.9, .6, 'flat'), bp_chippy: B(6.05, 3.1), chapel: B(7.4, 5.4, 'gable'), chapel_hall: B(4.4, 3.4), cl_barber: B(5.7, 2.9), school: B(7.6, 3.6, 'hip'), pigeon_loft: B(2.3, 1.0, 'gable'), landing_shelter: B(2.5, .4, 'flat'), ice_hut: B(2.5, .7, 'gable'), evening_end: B(9.6, 0, 'flat')
+};
+export const SPEC = new Map(); for (const [id, h] of HOMES) SPEC.set(id, { kind: 'home', ...h });
+for (const p of PLOTS) { if (!p.building || p.present || SPEC.has(p.id)) continue; const w = WORKS[p.id]; if (!w) throw new Error('no building is thought out for ' + p.id); const F = front(p), at = (u, v) => bare(F.x + F.rx * u + F.nx * v, F.z + F.rz * u + F.nz * v), d = F.door, du = d ? (d.x - F.x) * F.rx + (d.z - F.z) * F.rz : F.w / 2, n = Math.max(2, Math.ceil(F.w / 6)); let lo = 1e9, hi = -1e9; for (let i = 0; i <= n; i++) { const h = at(F.w * i / n, .3); lo = Math.min(lo, h); hi = Math.max(hi, h); } const big = F.w > 14, base = p.on_quay_apron ? hi : big || hi - lo > .2 ? at(du, .3) : hi, s = { kind: p.use, id: p.id, F, ...w, base, drop: base - lo + .4, du }; if (p.lockup) Object.assign(s, { eaves: 3.5, rise: .7, roof: 'lean', lockup: true }); let bl = 1e9; for (let i = 0; i <= 4; i++) bl = Math.min(bl, at(F.w * i / 4, -F.d - .4)); s.backDrop = Math.max(0, base - bl) + .3; s.top = base + s.eaves + s.rise; const e = DOORS.find(q => q.plot === p.id && q.kind === 'back'); if (e) s.uBack = F.w - ((e.x - F.x) * F.rx + (e.z - F.z) * F.rz); SPEC.set(p.id, s); }
+void DOORS; void EVENING;

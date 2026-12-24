@@ -1,0 +1,6 @@
+[{"name":"warehouse_row_1_from_the_start","at":[478.8,10],"to":[480,70,3]},
+ {"name":"warehouse_row_2_from_the_end","at":[481.2,340],"to":[480,280,3]},
+ {"name":"warehouse_row_3_middle_left","at":[478,175],"to":[489,197,3.4]},
+ {"name":"warehouse_row_4_middle_right","at":[482,175],"to":[471,197,3.4]},
+ {"name":"warehouse_row_5_a_door","at":[480.1,261],"to":[485.6,266,1.9],"fov":58},
+ {"name":"warehouse_row_6_the_backs","at":[545.9,260],"to":[532.9,266,2.2],"h":3.4,"fov":66}]
