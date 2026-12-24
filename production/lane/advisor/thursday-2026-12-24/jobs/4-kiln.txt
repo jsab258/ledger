@@ -1,0 +1,23 @@
+/goal Kiln makes clothes that people in the game wear, and gets better with every garment. Met when three garments from Kiln have each won against today's way and stand in ready\; or after 40 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide.
+
+Save this text word for word as BRIEF.md; read it again after every summary; keep NOTES.md.
+
+WHAT KILN IS. The owner's own tool: AI makes clothes from sewing patterns with nobody clicking. It lies in F:\LedgerTools\tool-dev (kiln, judge, reports, LOOP.md, LANE-RULES.md); start from its main branch, on a new branch. It has rested since 20 November. It could: single garments with no cloth through the body, refits to another body, more than 300 tests of its own. It could not: a jacket over a jumper, pleats, collars, folds that look right close up, any garment in the game. The owner, today: "kiln is a WIP itself and the idea was to iterate on building/fixing/expanding kiln in parallel to building actual characters with it".
+
+WHAT IS NEWER. On 22 December another session dressed Frank in four layers by code (C:\Users\Jafar\ledger-work\old\clothes, NOTES.md; now in ..\game: cw, tools\man). It knows what Kiln did not: cloth weight and stiffness scaled so that fine nets do not stretch, elbows and knees worn in, small creases, a whole step of folds worked out beforehand. What still fails there: the jacket. The creases look painted on and do not change as he walks.
+
+FIRST, four hours: the same jacket pattern on Frank's body by both, seen in the game (not in a tool), measured by Kiln's judge, both ways by the same checks. Then ONE Kiln: take over what wins, solver included, throw out what loses; no two ways side by side. Aim: one command, a garment, a body, a list of movements in; out come the files the game reads, with folds that change with every step, and the page of checks. The people session can then use it too.
+
+THEN THE LOOP, always with a real garment for a real person:
+1. Frank's jacket: folds pulled from armpit, elbow and shoulder, moving with each step, weight, lining, collar
+2. Constable Haigh's tunic (lies on him like a shell)
+3. Ada's cardigan and Rita's blouse and skirt: Kiln's first clothes for women
+4. Danny's black leather jacket
+Make it, look at it in the game, name what looks most wrong, repair THAT in Kiln for all garments, never by a special case for one. Then every earlier garment runs again by itself: nothing may get worse. Then the next.
+Per repair: how do the people who do this for a living solve it, first; two tries; then another method; then name it and go on. In November Kiln passed its own counts and still looked wrong: a count under its limit proves nothing until somebody has looked.
+
+JUDGE like last night (..\game\NOTES.md): in sun, shade and dusk, standing, walking, sitting, unlabelled beside GTA VI, Red Dead 2, Kingdom Come II (footage by yt-dlp, 500 MB at most, deleted at the end) and today's garment. It goes in only if both fresh helpers put it ahead and the mark rises by four. It may cost no more than today's. Winners go to ready\NAME\ with JOIN.md, a line in READY.md.
+
+STATE.md after each garment, five lines in plain words: which garment, won or lost, what Kiln learned, what it still cannot, what is next.
+
+HOUSE RULES. At most two helpers. Heavy sums at the lowest priority on six threads; one game window at a time; other sessions use the PC. Large files to F:, stay above 15 GB free on C: and 10 on F:; delete only files you made yourself, never through a link or junction. Never open a folder named keys. I allow in this folder and in tool-dev: npm, pip and cargo packages, ffmpeg, your own Blender and Chrome. Nothing paid, no accounts, no system installs, no Marvelous. Commit in Kiln's own repository, push nothing.

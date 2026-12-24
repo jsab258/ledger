@@ -2,21 +2,22 @@
 
 Save this text word for word as BRIEF.md; read it again after every summary; keep NOTES.md.
 
-WHAT IT IS. LEDGER, a crime game in a British port town, October 1990. The owner's frame: he does something, somebody saw it, and the town makes something of it that he did not order. Britain, no drink, no gambling, no children; third person only; no markers, no arrows, no small map.
+WHAT IT IS. LEDGER, a crime game in a British port town, October 1990. He does something, somebody saw it, the town makes something of it. Britain, no drink, no gambling, no children; third person only; no markers, no arrows, no small map.
 
-TAKE. The game: copy C:\Users\Jafar\ledger-work\game here without .chrome, builds, shots, film, rounds, ref, venv, work\measure. The evening's rules and words: folder evening of github.com/jsab258/ledger, branch evening-1 (clone that folder only). Read there first: door\DOOR.md, REPORT.md, NOTES.md. Change nothing in rules or data: what is missing goes on a list for the session that owns them. play\standin.js is what you replace. Fetch the branch again before the end.
+TAKE. The game: copy C:\Users\Jafar\ledger-work\game here without .chrome, builds, shots, film, rounds, ref, venv, work\measure. The evening's rules and words: folder evening of github.com/jsab258/ledger, branch evening-1 (clone that folder only). Read first: door\DOOR.md, REPORT.md. Change nothing in rules or data: what is missing goes on a list for the session that owns them. play\standin.js is what you replace.
 
 ORDER, each playable before the next:
-1. The nine places on the street, the clock, dusk to night, who sees what from where (send the picture's own measuring as eyes). Two windows over the street, Ada's and Peart's: at thirty metres he must tell whether somebody stands there, and who. The whole evening hangs on that; settle it first.
-2. His hands, by pad: break the glass (stone, elbow), reach in, take the watch; knock, catch by the arm, shove, run away. The movements exist (place, movement, mocap); no new skeleton.
+0. Two hours: his drive of this morning (pad_last20min.jsonl in game, copy it first). "Much better", but "the first flick of the stick to the side at high speed still jerks" and "dropped some frames during a crash or handbraking at high speed". Seen in it: a third of a second after the first hard flick the picture stands still for 0.3 to 0.4 s (07:03:46, 07:04:37 UTC), also 07:04:12 and 07:04:18. Something is made for the first time when the tyres slide (smoke, marks, sound?). Find it, make it beforehand.
+1. The nine places on the street, the clock, dusk to night, who sees what from where (send the picture's own measuring as eyes). Two windows over the street, Ada's and Peart's: at thirty metres he must tell whether somebody stands there, and who. The evening hangs on that.
+2. His hands, by pad: break the glass (stone, elbow), reach in, take the watch; knock, catch by the arm, shove, run away. The movements exist.
 3. The witness acts: comes to the window, stands still, telephones, walks to the box. Then the talk: the camera comes in, up to eight choices on the pad, a line he types himself; it stops the clock. Whoever listens near by is seen to be near.
 4. The constable: his beat, his lamp, the knock at Mickey's. Sleep. The morning: boards on the window, Rita, the witness, the constable again. The Ledger page in Sheila's hand. Saving at any moment.
-5. Sound for all of it from what the game has; more comes from another session.
-Bodies: Haigh, Frank, Sheila, Ron and Darren are there. Ada, Peart, Rita, Jason come from C:\Users\Jafar\ledger-work\people as soon as READY.md there names them; until then use passers-by, dressed as near as possible. Voices the same way from C:\Users\Jafar\ledger-work\voices (READY.md, by the line's name); until then written words on the screen, large, high contrast.
+5. Sound from what the game has.
+Bodies: Haigh, Frank, Sheila, Ron and Darren are there. Ada, Peart, Rita, Jason come from C:\Users\Jafar\ledger-work\people as soon as READY.md there names them; until then use passers-by, dressed as near as possible. Voices the same way from C:\Users\Jafar\ledger-work\voices (READY.md, by the line's name); until then large words on the screen.
 
-MEASURE after every part: 60 pictures a second on 3440 x 1440 as the game is set, eight people near, dusk and nine at night, walking and talking. What makes it slower is made lighter before the next part. The game's own tests stay as they are.
+MEASURE after every part: 60 pictures a second on 3440 x 1440 as the game is set, eight people near, dusk and nine at night, walking and talking. Slower parts are made lighter before the next.
 
-JUDGE after 3 and after 4: two fresh players who know nothing, by pad, from the picture alone. Ask: what happened, who saw you, how do you know, what do you want to do now, where were you lost. Mend what both name. Four pictures an hour looked at by yourself: walls through people, floating hands, dark faces, words too small.
+JUDGE after 3 and after 4: two fresh players who know nothing, by pad, from the picture alone. Ask: what happened, who saw you, what now, where were you lost. Mend what both name.
 
 He plays it alone, about Saturday. So keep a build that starts at every step (builds\, the last three only), and write into STATE.md after each part, in three lines: what can be played now, what is rough, what comes next.
 
