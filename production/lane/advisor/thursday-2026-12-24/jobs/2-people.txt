@@ -1,0 +1,29 @@
+/goal The seven people the evening still lacks stand finished in C:\Users\Jafar\ledger-work\people, each named in READY.md; or 24 hours of work have passed. Print the clock and the hours after every turn. Nobody answers; you decide.
+
+Save this text word for word as BRIEF.md; read it again after every summary; keep NOTES.md.
+
+LEDGER, a crime game in a British port town, October 1990. Copy C:\Users\Jafar\night here without .chrome, builds, shots, film, rounds, ref, venv, work\measure. Last night Constable Haigh was made there in about three hours (NOTES.md, tools\man, tools\frank, FILES.md, make_brian): that is the way.
+
+THE PEOPLE, one after the other, each finished before the next, in this order:
+1. Ada Vane, 78, 1.52 m, tiny: grey bun, glasses, cardigan, long skirt. At her window, on the telephone
+2. Herbert Peart, 62, 1.70 m: balding, glasses, brown cardigan. At his window, walks to the phone box
+3. Rita Welburn, 56, 1.64 m: dark perm, glasses, purple blouse, gold earrings, black skirt
+4. Jason Pinder, 20, 1.74 m, thin: hair parted in curtains, purple shell suit with turquoise. Stands at the phone box
+5. Danny Cammack, 27, 1.78 m: short brown hair, black leather jacket, dark red shirt, jeans. He must look dangerous standing still
+6. Brenda Laverack, 50, 1.63 m, stout: ginger perm, blue and white apron
+7. Pauline Kitching, 44, 1.60 m: brown perm, pink jumper, headset at the radio desk
+Whole bodies, "not just face" (the owner): own build, own way of standing and walking for the age, fitted clothes, hands, hair. Ordinary faces, nobody pretty by default, nobody a joke. No face or name of a real person.
+
+HEADS. C:\Users\Jafar\driving\ue\out has 33; only MH_LenaS4 is a woman and Sheila wears her. TomL1, RoccoP2, SamS6 and Haigh's are taken. The women come first: up to three hours to make women in the owner's own Unreal and MetaHuman (no account, no purchase, no download over 2 GB). If that fails: change age, bones, skin and hair of what is there until a fresh helper, shown her beside Sheila, says these are two women. The owner picks faces: make two proposals each for Ada, Rita and Danny, and go on with the one you think better.
+
+HAIR. Use last night's way (tools\man\locks.py), which won. Ron's hair looks like plaster with a torn nape: make it once with that and once with github.com/vibegameengine/mesh-2-hair (only packages\plugin-mesh2hair, not its editor), one hour for the second, and let two fresh helpers choose without knowing which is which. The winner's way is used for the women's perms.
+
+JUDGE each person in sun, shade and dusk, near, at eight and at thirty metres, moving and still, unlabelled beside Haigh, Frank and two photographs of ordinary people of that age from 1988 to 1992: two fresh helpers. Finished = no hole, tear, floating part or doll's arms found, the mark not under Haigh's 50, age guessed right. Two tries without gain: name what is left and take the next person. Seven decent people before one perfect one.
+
+COST. A person near may cost no more than Haigh does now, at thirty metres next to nothing; with eight people near the game must stay where NUMBERS.md has it.
+
+HAND OVER. When a person is finished, copy what the game needs into ready\NAME\ with JOIN.md (which files, which lines) and add one line to READY.md. The session in C:\Users\Jafar\ledger-work\window takes them from there; nothing in ready\ changes afterwards without a new line there.
+
+HOUSE RULES. At most two helpers. One game window at a time; other sessions use the PC too. Stay above 15 GB free on C:; delete only files you made yourself in this folder, never through a link or junction. Never open a folder named keys. I allow in this folder: npm and pip packages, ffmpeg, your own Blender, Unreal and Chrome. Nothing paid, no accounts, no system installs. Push nothing.
+
+At the end REPORT.md, one page, plain words, and people.html: every person in four pictures, the two faces of Ada, Rita and Danny side by side.

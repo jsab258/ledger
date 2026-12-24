@@ -1,0 +1,26 @@
+/goal The owner can choose the voices of the evening on one page, and after that every line of the chosen eleven is spoken. Met when voices.html stands with three voices for each of the eleven, the best proposal is recorded for all written lines, and READY.md says so; or after 16 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide.
+
+Save this text word for word as BRIEF.md; read it again after every summary; keep NOTES.md.
+
+LEDGER, a crime game in a British port town on the Humber, October 1990. The words: folder evening of github.com/jsab258/ledger, branch evening-1 (clone that folder only): data\words\*.json, about 2,500 lines, eleven people, each line with a lasting name. Fetch it again before you record. Frank himself has no voice.
+
+WHAT HE SAID of our voices so far: "very flat", Darren "very robotic and unemotional", lastly "okay, not really convincing". So the question is feeling and a believable northern voice, not clean sound. No paid service, no account, no real person's voice, no recording whose speaker has not agreed to it.
+
+TRY, in this order, two hours each at most, all on this PC:
+1. Pocket as we have it (F:\LedgerTools\pocket-tts; tests\tools\voice.mjs). Voices already cast: Sheila p267, Ron p227, Darren p286, Pauline p280, Danny p243. What can be got out of it with short sentences, pauses, a second clip of the same speaker that is angry, afraid, tired
+2. ZONOS3-Mini (Zyphra), never tried by us
+3. Ming-3.0 0.5B and Phonon 31M: only if their own pages say that a voice can be given
+4. Two together: a stronger one records all lines beforehand, the fast one only speaks what is new
+Read their pages first. What needs more than 10 GB on an AMD card is out. The lines are recorded beforehand, so slow is allowed; fast is needed only for later live talk.
+
+CAST. For each of the eleven three voices that differ in age and pitch and fit the person (age and trade are in the repository, production/lane/blueprint/data/people on branch lane-2026-11). Ada is 78, Jason is 20: hear that.
+
+You cannot hear. So measure and say so: pitch and its range, speed, pauses, loudness, how far angry differs from calm for the same person, words understood by a speech reader (all lines, not a sample), the accent checker in our tools as a sieve only. Throw out what fails; never call a voice good. His ear decides.
+
+THE PAGE voices.html, for the phone and the PC, plain and large: one person after the other with a picture, three voices, the same three lines each (a calm one, one from the moment it hurts, one said to Frank after the window), a button "this one" and "none"; his choice is kept and can be copied as one line of text. Names of the engines only at the very end. At most ten minutes to hear it all.
+
+THEN RECORD all lines with your best proposal without waiting for him: line name as file name, 48 kHz made smaller for the game (opus or mp3, about 60 MB in all), same loudness, no clicks, silence cut. The line's beat and scene are in the data. If he chooses another voice, only that person is made again: one command per person, written in REPORT.md. The session in C:\Users\Jafar\ledger-work\window takes them from ready\, so add a line to READY.md per person when finished.
+
+HOUSE RULES. No helpers but one for reading. Your work runs at the lowest priority on six threads, off the graphics card if possible. Large files go to F:\LedgerTools\voices-2026-12, not to C:. Stay above 15 GB free on C:; delete only files you made yourself, never through a link or junction. Never open a folder named keys. I allow: pip and npm packages in this folder, ffmpeg, these models from their makers' own pages (up to 15 GB in all). No system installs. Push nothing.
+
+At the end REPORT.md, one page in plain words: what is better than before, what is still flat, what a paid voice would add (from what their makers show, not from trying).
