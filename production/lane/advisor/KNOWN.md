@@ -190,4 +190,4 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 - R Every answer about a system ends with what a player will try there that is not designed yet (6 Dec)
 - R The advisor advises; sessions build (22 Dec). Never ask for what he already gave. Prompts, if any, in full in the chat, no links (21 Dec)
 - R Never the fault finder: AI players before him. No options before the evidence (22 Dec 12:50). Small story and detail calls are not his
-- R Updates reach him as a message he sees, with the time; silent at night. The Meridian page is always current (12 Dec)
+- R "i dont need an update on every step" (24 Dec 19:53): only what he can play, hear, see or must decide, what changes the plan, and 07:28 and 19:28. With the time; silent at night. The Meridian page is always current (12 Dec)
