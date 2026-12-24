@@ -31,7 +31,7 @@ export function book(F) {
     if (f.why === 'quiet') t = 'To ' + name(who) + (r && F.event(r.ev) && F.event(r.ev).min <= f.min ? ', to have seen nothing' : ', for nothing');
     else if (f.why === 'ron') t = his_ ? 'Borrowed off Ron' : 'Gave it back to Ron';
     else t = FLOW[f.why] ? FLOW[f.why]() : (his_ ? 'From ' : 'To ') + name(who);
-    add('money', f.min, t, 100, ['flow:' + i], { in: his_ ? f.pence : 0, out: his_ ? 0 : f.pence, d: { flow: i } });
+    add('money', f.min, t, 100, ['flow:' + i].concat(f.why === 'ticket' ? ['did:bought'] : []), { in: his_ ? f.pence : 0, out: his_ ? 0 : f.pence, d: { flow: i } });
   });
   for (const e of S.events) {
     if (e.by !== 'frank') continue;
@@ -52,12 +52,12 @@ export function book(F) {
     }
     if (e.kind === 'owned' && !e.slip) {
       const to = whoWasTold(F, e);
-      if (to) add('owned', e.min, 'Told ' + name(to) + ' it was him', 82, ev, { d: Object.assign({ to }, d) });
+      if (to) add('owned', e.min, 'Told ' + name(to) + ' it was him', 82, ev.concat('hold:' + F.held(to).find((h) => h.ev === e.id).id), { d: Object.assign({ to }, d) });
     }
-    if (e.kind === 'owned' && e.slip) add('slip', e.min, 'Put Brenda Laverack right about how it was done', 82, ev, { d });
+    if (e.kind === 'owned' && e.slip) add('slip', e.min, 'Put Brenda Laverack right about how it was done', 82, ev.concat(F.held('brenda').filter((h) => h.ev === e.id).map((h) => 'hold:' + h.id)), { d });
     if (e.kind === 'ownedblow') {
       const to = whoWasTold(F, e);
-      if (to && to !== e.on) add('ownedblow', e.min, 'Told ' + name(to) + ' he had hit ' + name(e.on), 60, ev, { d: Object.assign({ to }, d) });
+      if (to && to !== e.on) add('ownedblow', e.min, 'Told ' + name(to) + ' he had hit ' + name(e.on), 60, ev.concat('hold:' + F.held(to).find((h) => h.ev === e.id).id), { d: Object.assign({ to }, d) });
     }
     if (e.kind === 'sorry') add('sorry', e.min, 'Said sorry to ' + name(e.on), 78, ev, { d });
     if (e.kind === 'promise' && !e.kept) {
@@ -136,7 +136,7 @@ export function sheet(F, a) {
     for (const r of a.rows) of[r.by] = (of[r.by] || 0) + 1;
     const say_ = [['frank', 'say Frank', 'says Frank'], ['the firm', 'say one of Mickey\'s', 'says one of Mickey\'s'], ['either', 'cannot choose between him and Darren Milner', 'cannot choose between him and Darren Milner'], ['darren', 'say Darren Milner', 'says Darren Milner'], ['a man', 'say a man', 'says a man'], ['no name', 'have no name for it', 'has no name for it']].filter((x) => of[x[0]]).map((x) => count(of[x[0]]) + ' ' + x[of[x[0]] === 1 ? 2 : 1]);
     foot.push(say('acc.sum', 'By Sheila\'s count ' + (n === 11 ? 'all eleven' : count(n) + ' of eleven') + ' had it. ' + cap(names(say_, (x) => x)) + '.', a.rows.map((r) => 'hold:' + r.h.id), { d: { n, of } }));
-  } else foot.push(say('acc.sum', 'By Sheila\'s count ' + count(a.rows.length) + ' of eleven had it.', a.rows.map((r) => 'hold:' + r.h.id), { d: { n: a.rows.length } }));
+  } else foot.push(say('acc.sum', 'By Sheila\'s count ' + (a.rows.length === 11 ? 'all eleven' : count(a.rows.length) + ' of eleven') + ' had it.', a.rows.map((r) => 'hold:' + r.h.id), { d: { n: a.rows.length } }));
   const told = asTold(F, a);
   return { key: a.key, kind: a.kind, title: TITLES[a.kind](a), min: first.min, cols, truth, rows, foot, told, has, account: a };
 }
@@ -171,7 +171,7 @@ function detail(F, a, who, h, v) {
   if (ev.kind === 'owned') return h.how === 'party' ? (ev.slip ? 'from his own mouth, by mistake' : 'from his own mouth') : h.how === 'heard' ? 'heard him own up to it' : 'saw him go over and say so';
   if (ev.kind === 'blow') return h.how === 'party' ? 'was the one he ' + ({ hit: 'hit', shove: 'shoved', car: 'drove at' }[ev.how] || 'hit') : h.rung > 4 || h.how !== 'saw' ? 'saw it done' : 'saw it done, too far for a face';
   if (ev.kind === 'want') return h.how === 'party' ? 'asked him' : 'was stood there';
-  if (ev.kind === 'crash') return h.how === 'party' ? 'was in the car' : 'saw it go in';
+  if (ev.kind === 'crash') return h.how === 'party' ? 'was in the car' : h.how === 'heard' ? 'heard the noise' : 'saw it go in';
   if (h.how === 'party') return { wire: 'was stood in the hall', threat: 'had it to ' + his(who) + ' face', sold: 'was given it', taken: 'took him', blame: 'had it from him', message: 'took it', debt: 'was let know', twenty: who === 'danny' ? 'laid it down' : 'was at the counter', bribe: 'was offered it', tea: 'poured it', help: 'had it', indoors: 'was the one', stoodup: 'was the one' }[ev.kind] || 'was there';
   if (h.how === 'heard') return 'was near enough to hear';
   return ev.kind === 'taken' ? 'saw them go' : ev.kind === 'tea' ? 'saw him go in' : 'saw it';
@@ -198,10 +198,12 @@ function asTold(F, a) {
 
 // ---------- what else went round ----------
 export function going(F, list) {
-  return list.filter((a) => a.rows.length > 2 && a.rows.some((r) => r.h.how === 'told')).slice(0, 4).map((a) => {
-    const n = a.rows.length, told = a.rows.filter((r) => r.h.how === 'told'), last = told[told.length - 1], knew = told.some((r) => r.knew);
-    return say('going', TITLES[a.kind](a) + '. ' + cap(n === 11 ? 'all eleven' : count(n)) + ' had it in the end, ' + name(last.who) + ' the last, from ' + name(last.h.from) + ' ' + at(last.min) + '.', a.rows.map((r) => 'hold:' + r.h.id), { ink: knew ? 'ink' : 'pencil', min: a.events[0].min, d: { key: a.key, ids: a.ids, n, last: last.who, from: last.h.from, at: last.min } });
-  });
+  return list.filter((a) => a.rows.length > 2 && a.rows.some((r) => r.h.how === 'told')).slice(0, 6).map((a) => {
+    const n = a.rows.length, told = a.rows.filter((r) => r.first.how === 'told'), last = told[told.length - 1];
+    if (!last) return null;
+    const title = TITLES[a.kind](a), end = Name(last.who) + ', ' + stamp(last.min);
+    return Object.assign(say('going', title + ', ' + count(n) + ' of eleven. The last was ' + name(last.who) + ', ' + stamp(last.min) + '.', a.rows.map((r) => 'hold:' + r.first.id).concat(a.events.map((e) => 'event:' + e.id)), { ink: told.some((r) => r.knew) ? 'ink' : 'pencil', min: a.events[0].min, d: { key: a.key, ids: a.ids, n, last: last.who, at: last.min } }), { title: cap(title), n, last: end });
+  }).filter(Boolean);
 }
 
 // ---------- who kept quiet, and why ----------
@@ -228,7 +230,7 @@ export function quiet(F, main) {
       else add('stopped', N + ' told nobody.', rests, { d: { who } });
     } else if (['told', 'signed'].includes(r.stage) && r.name !== 'keeps' && ev.kind === 'window') {
       const lie = S.events.filter((e) => (e.kind === 'denied' && e.on === who) || (e.kind === 'blame' && e.to === who)).pop(), h = F.held(who).find((x) => x.ev === r.ev);
-      if (h && h.shaken && lie) add('lied', N + ' told the constable about a man, and gave no name. Frank had told ' + him(who) + (lie.kind === 'blame' ? ' it was ' + name(lie.of) : ' it was not him') + '.', rests.concat('event:' + lie.id, 'hold:' + h.id), { d: { who, lie: lie.id } });
+      if (h && h.shaken && lie) add('lied', N + ' told the constable about a man, and gave no name. Frank had told ' + him(who) + (lie.kind === 'blame' ? ' it was ' + name(lie.of) : ' it was not him') + '.', rests.concat('event:' + lie.id, 'hold:' + h.id, F.held('haigh').filter((x) => x.from === who && x.ev === r.ev).map((x) => 'hold:' + x.id)), { d: { who, lie: lie.id } });
     }
   }
   if (F.deed) {
@@ -320,7 +322,7 @@ export function unseen(F, all) {
       const l = F.line((e.kind === 'called' ? 'rang:' : 'leaves:') + e.by) || F.line('leaves:' + e.by), said = F.says((x) => x.who === e.by && x.min >= Math.floor(e.min));
       if (l || said >= 0 || F.says((x) => x.min >= Math.floor(e.min) && x.text.includes(name(e.by))) >= 0) continue;
       if (e.kind === 'called') add('called', 97, 'It was ' + name(e.by) + ' who rang the police, ' + at(e.min) + (e.named ? ', and gave his name.' : '. ' + cap(he(e.by)) + ' had no name to give.'), ['event:' + e.id], { min: e.min, d: { ev: e.id } });
-      else add('signed', 96, 'It was ' + name(e.by) + ' who signed for it at the station, ' + at(e.min) + (e.named ? ', with his name in it.' : ', with no name in it.'), ['event:' + e.id], { min: e.min, d: { ev: e.id } });
+      else add('signed', 96, 'It was ' + name(e.by) + ' who signed a statement at the station, ' + at(e.min) + (e.named ? ', with his name in it.' : ', with no name in it.'), ['event:' + e.id], { min: e.min, d: { ev: e.id } });
     }
     // Danny goes through the lad's pockets
     const five = F.held('danny').find((h) => h.kind === 'fiver');
@@ -342,7 +344,7 @@ export function unseen(F, all) {
   S.told.forEach((t, i) => {
     if (t.kind !== 'blame' || !['haigh', 'danny'].includes(t.a)) return;
     const of = F.event(t.ev).of;
-    if (t.b !== of || knewOf(F, of, ['blame'], t.min)) return;
+    if (t.b !== of || knewOf(F, of, ['blame'], t.min) || F.says((l) => l.who === of && l.min >= Math.floor(t.min) && /constable|police|my name|your name|Haigh/i.test(l.text)) >= 0) return;
     add('blamed', 86, Name(t.a) + ' went to ' + name(of) + ' about it ' + at(t.min) + ', on Frank\'s word.', ['told:' + i, 'event:' + t.ev], { min: t.min, d: { told: i } });
   });
   // what was said near somebody who had ears, and was not in the talk
@@ -358,13 +360,13 @@ export function unseen(F, all) {
     if (l.do === 'thing' && l.thing === 'watch' && l.is === 'danny' && !F.D.watchseen && !knewOf(F, 'danny', ['sold'], 0)) add('watch', 84, 'Darren Milner took the watch to Danny Cammack ' + at(l.min) + '.', ['log:' + i], { min: l.min, d: { log: i } });
   });
   // the constable at a door with nobody behind it
-  if (S.moments.includes('the constable knocked and Frank was not there') && !F.says((l) => l.who === 'haigh' && /^(knock|glass)/.test(l.beat || '')) + 1) {
+  if (S.moments.includes('the constable knocked and Frank was not there') && F.says((l) => l.who === 'haigh' && /^(knock|glass)/.test(l.beat || '')) < 0) {
     const i = F.log.findIndex((l) => l.do === 'sound' && l.what === 'a knock at Mickey\'s door');
     if (i >= 0) add('knock', 80, 'The constable knocked at Mickey\'s ' + at(F.log[i].min) + '. Nobody came to the door.', ['log:' + i], { min: F.log[i].min, d: { log: i } });
   }
   // the last mouth before the count
   const over = S.told.findIndex((t) => t.a === 'brenda' && t.b === 'sheila' && ['window', 'owned', 'blow'].includes(t.kind));
-  if (over >= 0 && !knewOf(F, 'brenda', ['window', 'owned', 'blow'], S.told[over].min) && F.says((l) => l.who === 'sheila' && /brenda/i.test(l.text) && l.min >= 2470) < 0) add('wall', 60, 'Brenda Laverack told Sheila over the wall at ' + clock(S.told[over].min) + '. The count was at 17.15.', ['told:' + over], { min: S.told[over].min, d: { told: over } });
+  if (over >= 0 && !knewOf(F, 'brenda', ['window', 'owned', 'blow'], S.told[over].min) && F.says((l) => l.who === 'sheila' && /brenda/i.test(l.text) && l.min >= 2470) < 0) add('wall', 60, 'At ' + clock(S.told[over].min) + ' on Thursday, over the wall, Brenda Laverack told Sheila.', ['told:' + over], { min: S.told[over].min, d: { told: over } });
   // a good word he never heard of: the first telling of each
   const good = {};
   S.told.forEach((t, i) => {
@@ -388,7 +390,7 @@ export function unseen(F, all) {
   }
   // one of a kind is enough of a kind, but for eyes and ears
   const seen = {};
-  return list.sort((a, b) => b.weight - a.weight || a.min - b.min).filter((l) => (seen[l.id] = (seen[l.id] || 0) + 1) <= (l.id === 'unseen.eyes' || l.id === 'unseen.unsaid' ? 3 : 2));
+  return list.sort((a, b) => b.weight - a.weight || a.min - b.min).filter((l, i, all_) => all_.findIndex((x) => x.text === l.text) === i).filter((l) => (seen[l.id] = (seen[l.id] || 0) + 1) <= (l.id === 'unseen.eyes' || l.id === 'unseen.unsaid' ? 3 : 2));
 }
 const minutes = (n) => (n === 1 ? 'a minute' : count(n) + ' minutes');
 // where in the log the glass goes

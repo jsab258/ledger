@@ -7,7 +7,10 @@ export function el(tag, cls, text) {
   return e;
 }
 export const u = (n) => 'calc(var(--u) * ' + n + ')';
-export const PITCH = 44, TOP = 66, HIGH = 990, WIDE = 1860;
+// In parts of 1080: the height of a rule, where the first one lies, the height of the book.
+export const PITCH = 44;
+export const TOP = 66;
+const HIGH = 990;
 export const RULES = Math.floor((HIGH - TOP - 22) / PITCH); // how many lines a page holds
 
 // One line of the page that is written on its own: it is wiped on from the left at the speed of a hand.

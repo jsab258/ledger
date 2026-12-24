@@ -1,9 +1,9 @@
 // The page when his evening is over: leaves of the cash book, in the order they are turned.
 import { pages, HEADS } from './tell.js';
 import { clock, pounds, stamp } from './words.js';
-import { el, u, wet, leaf, page, rulesOf, writes, PITCH, TOP, RULES } from './leaf.js';
+import { el, u, wet, leaf, page, rulesOf, PITCH, TOP, RULES } from './leaf.js';
 
-const X = { arcs: 34, time: 114, name: 258, how: 492, right: 990 };
+const X = { arcs: 34, time: 112, name: 254, how: 502, right: 990 };
 const WIDTH = { when: 162, how: 140, took: 150, by: 244, sure: 150, hit: 230, sum: 260, words: 260 };
 
 export function endLeaves(book, evening, unit) {
@@ -25,7 +25,14 @@ export function endLeaves(book, evening, unit) {
   for (const w of P.words) block('What he said, and how it came back', w.map(asLine));
   block('Who kept quiet', P.quiet.map(asLine));
   block('What it cost him', P.cost.concat(saw, P.watch ? [P.watch] : []).map(asLine));
-  block('What else went round', P.going.map(asLine));
+  if (P.going.length) {
+    const line = (a, b, c, cls) => {
+      const r = el('div', 'after-line after-round ' + cls);
+      r.append(el('span', '', a), el('span', '', b), el('span', '', c));
+      return wet(r, a.length + c.length);
+    };
+    blocks.push([sub('What else went round'), line('', 'of 11', 'the last to hear', 'ink after-small'), ...P.going.map((g) => line(g.title, String(g.n), g.last, g.ink))]);
+  }
   if (!never.length) r.head.replaceChildren();
   lay(r.body, blocks, unit);
   leaves.push({ l: second, title: 'What he did' });
@@ -136,6 +143,9 @@ function accountLeaf(book, P, folio, unit) {
     h.style.fontSize = u(28);
     L.append(h);
   }
+  // a leaf holds so many rules; an evening with more to it is written a little closer
+  const need = 1 + A.rows.reduce((k, r) => k + (r.then ? 2 : 1), 0) + 1 + 3, tight = Math.min(1, RULES / need);
+  L.style.setProperty('--pitch', u(PITCH * tight));
   const table = el('div');
   table.style.cssText = 'position:absolute;left:0;right:0;top:' + u(TOP) + ';bottom:0;font-size:' + u(31);
   L.append(table);
@@ -187,7 +197,7 @@ function accountLeaf(book, P, folio, unit) {
   for (const r of A.rows) {
     const from = r.from && at[r.from];
     if (!from || from.rule >= r.rule) continue;
-    const y1 = from.rule * PITCH + half, y2 = r.rule * PITCH + half, reach = Math.min(70, 16 + (r.rule - from.rule) * 6.4), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const y1 = from.rule * PITCH * tight + half, y2 = r.rule * PITCH * tight + half, reach = Math.min(70, 16 + (r.rule - from.rule) * 6.4), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     p.setAttribute('d', 'M 106 ' + y1 + ' C ' + (106 - reach * 1.32) + ' ' + (y1 + 4) + ', ' + (106 - reach * 1.32) + ' ' + (y2 - 6) + ', 106 ' + y2 + ' m -9 -6 l 9 6 l -10 4');
     p.setAttribute('stroke', r.ink === 'pencil' ? 'var(--pencil)' : 'var(--ink)');
     p.dataset.from = r.from;
@@ -197,7 +207,7 @@ function accountLeaf(book, P, folio, unit) {
   }
   table.append(wet(arcs, 40));
   // under it: how many, and the tale as it came back to him
-  const foot = Math.max(n + 1, RULES - 3);
+  const foot = Math.max(n + 1, Math.floor(RULES / tight) - 3);
   const wrap = (x, w, s, rule) => {
     const e = el('div', 'after-line ' + s.ink, s.text);
     e.style.cssText = 'position:absolute;left:' + u(x) + ';width:' + u(w) + ';top:calc(var(--pitch) * ' + rule + ')';
@@ -205,7 +215,10 @@ function accountLeaf(book, P, folio, unit) {
   };
   for (const s of A.foot) wrap(X.time, 780, s, foot);
   if (A.told) wrap(X.right, 830, A.told, foot);
-  L.style.setProperty('--lines', foot + 3);
+  const key = el('div', 'after-line after-key');
+  key.append(el('span', 'pencil', 'In pencil: he was never told.'), el('span', 'red', A.rows.some((r) => right.some((q) => r.cells[q.c] && r.cells[q.c].wrong)) ? 'In red: not how it was.' : ''));
+  key.style.cssText = 'position:absolute;left:' + u(X.time) + ';top:' + u(RULES * PITCH);
+  if (A.rows.some((r) => r.ink === 'pencil')) table.append(wet(key));
   return { l: L, title: A.title, account: A, at, table };
 }
-export { writes };
+

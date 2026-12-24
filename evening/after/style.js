@@ -36,13 +36,22 @@ export const css = (fonts) => `
 .after-day > :nth-child(n+3) { text-align: right; padding-right: calc(var(--u) * 12); }
 .after-day .t { white-space: nowrap; }
 .after-sumline::before { content: ''; position: absolute; left: calc(var(--u) * 640); right: 0; top: calc(var(--u) * -9); height: calc(var(--u) * 2.5); background: currentColor; }
+.after-round { display: grid; grid-template-columns: 1fr calc(var(--u) * 82) calc(var(--u) * 356); }
+.after-round > * { white-space: nowrap; }
+.after-small { font-size: calc(var(--u) * 26); }
 /* the account, across the fold */
 .after-row { position: absolute; left: 0; right: 0; display: grid; }
 .after-row > * { white-space: nowrap; }
 .after-row.on::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -1); height: calc(var(--u) * 4); background: currentColor; opacity: .85; }
 .after-row s { text-decoration-thickness: calc(var(--u) * 3); }
+.after-key { font-size: calc(var(--u) * 25); display: flex; gap: calc(var(--u) * 40); }
 .after-arcs { position: absolute; left: 0; top: 0; overflow: visible; }
 .after-arcs path { fill: none; stroke-width: calc(var(--u) * 2.4); stroke-linecap: round; }
+/* where two evenings go apart */
+.after-parts { position: absolute; bottom: calc(var(--u) * 22); width: calc(var(--u) * 6); border-left: calc(var(--u) * 2.4) solid var(--red); border-right: calc(var(--u) * 1.2) solid var(--red); opacity: .85; }
+.after-line:has(> .after-through) { display: flex; align-items: center; white-space: nowrap; }
+.after-through { flex: 1; height: calc(var(--u) * 2.2); margin: calc(var(--u) * 6) calc(var(--u) * 10) 0 calc(var(--u) * 16); background: currentColor; opacity: .75; transform: rotate(-.12deg); }
+.after-name.on { text-decoration: underline; text-decoration-thickness: calc(var(--u) * 3); text-underline-offset: calc(var(--u) * 5); }
 /* what is written while one looks on */
 .after-wet { clip-path: inset(-20% 100% -30% 0); }
 .after-dry { clip-path: none; }
@@ -51,6 +60,9 @@ export const css = (fonts) => `
 @media (prefers-reduced-motion: reduce) { .after-wet, .after-writing { clip-path: none; animation: none; } }
 /* the slip under the book: what the buttons do */
 .after-slip { position: absolute; bottom: calc(var(--u) * 14); left: 50%; transform: translateX(-50%); font: calc(var(--u) * 24)/calc(var(--u) * 36) 'after type', 'Courier New', monospace; color: #d9ccb2; white-space: nowrap; display: flex; gap: calc(var(--u) * 44); }
-.after-slip button { all: unset; cursor: pointer; color: inherit; }
+.after-writes { font: calc(var(--u) * 34)/calc(var(--u) * 36) 'after hand', cursive; color: #fff6e0; min-width: calc(var(--u) * 120); }
+.after-letters b { font-weight: normal; padding: 0 calc(var(--u) * 5); }
+.after-letters b.on { color: #2a221a; background: #e9dcc0; }
+.after-slip button { all: unset; white-space: pre; cursor: pointer; color: inherit; }
 .after-slip button:hover, .after-slip button:focus-visible { color: #fff6e0; text-decoration: underline; text-underline-offset: calc(var(--u) * 6); }
 `;
