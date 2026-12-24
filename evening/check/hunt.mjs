@@ -74,9 +74,9 @@ if (args.includes('--scenes')) {
   if (!args.includes('--only')) for (let s = 1; s <= Math.min(tries, 40); s++) for (const k of KIND_NAMES.concat('prober')) if ((s + KIND_NAMES.indexOf(k)) % part[1] === part[0]) take(evening(k, s, D), [k, s]);
   const want = Object.keys(L).filter((id, i) => i % part[1] === part[0] && !book.lines[id] && !found[id]), none = [];
   for (const id of want) {
-    if (!HARD[id]) for (const beat of [L[id].b, L[id].b.split('.').slice(1).join('.')]) for (const text of beat ? sentencesFor(L[id].who, beat) : []) for (let s = 1; s <= 2 && !found[id]; s++) for (let w = 0; w < WAYS[L[id].who].length && !found[id]; w++) for (let n = 1; n <= 3 && !found[id]; n++) { const r = ['typed', 7300 + s, id, w, text, n], e = play(r); if (e) take(e, r); }
+    if (!HARD[id]) for (const beat of [L[id].b, L[id].b.split('.').slice(1).join('.')]) for (const text of beat ? sentencesFor(L[id].who, beat) : []) for (let s = 1; s <= 2 && !found[id]; s++) for (let w = 0; w < WAYS[L[id].who].length && !found[id]; w++) for (const n of L[id].b.startsWith('tail.') ? [4, 9] : [1, 2, 3]) if (!found[id]) { const r = ['typed', 7300 + s, id, w, text, n], e = play(r); if (e) take(e, r); }
     for (let s = 1; HARD[id] && s <= tries && !found[id]; s++) { const r = ['hard', s, id]; take(play(r), r); }
-    for (let s = 1; s <= tries && !found[id]; s++) { const r = ['hunter', s, id]; take(play(r), r); }
+    for (let s = 1; s <= tries && !found[id] && !L[id].b.startsWith('tail.'); s++) { const r = ['hunter', s, id]; take(play(r), r); }
     if (!found[id]) { none.push(id); console.log('  not yet: ' + id); }
     writeFileSync(new URL('../../../lines.' + part[0] + '.json', import.meta.url), JSON.stringify(found));
   }

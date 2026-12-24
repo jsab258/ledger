@@ -359,6 +359,8 @@
   {"id":"ron.tail.any.2","b":"tail.any","d":"and does","t":"I'd have to think, boss."},
   {"id":"ron.tail.any.3","b":"tail.any","d":"looks at his hands","t":"I'd sooner leave that, boss."},
   {"id":"ron.tail.fair.1","b":"tail.fair","d":"nods","t":"Right you are, boss."},
-  {"id":"ron.truth.known.1","b":"truth.known","t":"You said, boss."}
+  {"id":"ron.truth.known.1","b":"truth.known","t":"You said, boss."},
+  {"id":"ron.ask.lends.1","b":"ask.lends","t":"You take her summat, boss, and she gives you a bit of what it's worth."},
+  {"id":"ron.ask.tenoclock.1","b":"ask.tenoclock","d":"thinks about it","t":"There's been a ring there since me dad's time, boss. There's been no rope on it."}
  ]
 }

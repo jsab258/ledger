@@ -1,4 +1,4 @@
-New spoken lines since 17a67e6, the commit the voices are recorded from. 806 of them; every other line of that commit stands letter for letter, but for the few named next (node check/frozen.mjs).
+New spoken lines since 17a67e6, the commit the voices are recorded from. 821 of them; every other line of that commit stands letter for letter, but for the few named next (node check/frozen.mjs).
 Each row: the name for the recording, who says it, how it is meant, and the words. What stands in braces is filled in play. Three dots are a pause.
 
 Other words than in 17a67e6: 
@@ -13,7 +13,7 @@ haigh.knock.adds.6 -> haigh.knock.adds.7	Before you do. I'm told you asked for m
 haigh.afternoon.adds.21 -> haigh.afternoon.adds.23	I had my word with {of}, like you said I should. It was a short one. ... I felt a bit of a fool, sir.
 
 
-1. FIRST: the scenes. The openings, the quiet hours, what comes back on the Thursday, Sheila's question and her last sentence. 324 lines.
+1. FIRST: the scenes. The openings, the quiet hours, what comes back on the Thursday, Sheila's question and her last sentence. 327 lines.
 
 SHEILA DUNN (57)
 sheila.count.card.1	Sheila Dunn	at Sheila's count on Thursday (card)	And two pounds of that came from Esbjerg with a pin in it. ... I've ruled a line under that man every New Year since 1986. I'll have to find the page.
@@ -189,7 +189,7 @@ pauline.ask.courting.1	Pauline Kitching	asked about courting	Courting! On my fre
 pauline.ask.lamps.1	Pauline Kitching	asked about lamps	With his lamps off and his set off. ... I'd have kept him company on the air, Kevin. I'd not have minded.
 pauline.truth.known.1	Pauline Kitching	truth.known	I've got that, car two. ... He's told me twice now, Kevin.
 
-RITA WELBURN (31)
+RITA WELBURN (33)
 rita.late.open.1	Rita Welburn	on the kerb in her hat, and the car that brought her going off up the hill; Rita comes home at five past eleven and finds him outside her shop with the brick	Five past eleven, Mr Nowak, and you're stood out here with half a brick.
 rita.late.offdarren.1	Rita Welburn	Rita comes home at five past eleven and finds him outside her shop with the brick (offdarren)	He's asked me about that watch three times. I suppose that was the fourth. ... He'd have cut himself.
 rita.late.onstep.1	Rita Welburn	looks at the step, and at him; Rita comes home at five past eleven and finds him outside her shop with the brick (onstep)	Was it. I swept that step at half past five.
@@ -221,8 +221,10 @@ rita.matter.watch.1	Rita Welburn	inside the door with her bag on her arm; comes 
 rita.ask.rings.1	Rita Welburn	asked about rings	There's not a ring gone, Mr Nowak. I count them out and I count them in. Who's telling you rings?
 rita.pledge.no.4	Rita Welburn	pledge.no (no)	You pay for the glass first, Mr Nowak. Then I'll look at a suit.
 rita.truth.known.1	Rita Welburn	truth.known	You've said, Mr Nowak. I heard it the first time.
+rita.calls.ask.where.1	Rita Welburn	Rita comes over in the first quarter of an hour (ask where)	Fairview, up the hill, my sister's. A quarter to six, at my door. She dishes up at six whether I'm there or not.
+rita.calls.ask.lot.1	Rita Welburn	has counted it already, from the door; Rita comes over in the first quarter of an hour (ask lot)	What's in here, Mr Nowak. The desk, two chairs, that strip light. I've left out the kettle.
 
-DARREN MILNER (35)
+DARREN MILNER (36)
 darren.brick.open.1	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Don't. I know. I've not done it, have I, I've been stood here I don't know how long and I've not done it. He wants it by tomorrow, that watch. I said I'd get it, I said it in front of people.
 darren.brick.open.2	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Oh, not you. You let me off, and I'm stood here. ... I've not done it. I've had it in my hand since half ten and it's gone warm.
 darren.brick.open.3	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Mr Nowak. This isn't, what it is, I'm only holding it. It's half a brick. I'm holding it for, no, there's nobody, it's mine.
@@ -258,6 +260,7 @@ darren.debt.ask.nine.1	Darren Milner	explains it with his hands; debt.ask.nine (
 darren.debt.ask.nine.2	Darren Milner	debt.ask.nine (ask nine)	I know. I heard it when I said it.
 darren.debt.takenews.2	Darren Milner	debt.takenews (takenews)	Two? Right. Twenty, then. ... That's what Mickey gave me, two, he'd write it down while I was stood there.
 darren.truth.known.1	Darren Milner	truth.known	I know, mate, you said. I've still not got over it.
+darren.debt.ask.wherefind.1	Darren Milner	proud of having an address; debt.ask.wherefind (ask wherefind)	Phone box, half ten, mate, when I've had my chips. I'll be the one stood there.
 
 RON KIRBY (44)
 ron.door.open.11	Ron Kirby	at her door	Peart's stood in his doorway with a ball of string, boss. He's got it round his own thumb.
@@ -756,9 +759,9 @@ brenda.tail.any.3	Brenda Laverack	laughs at herself; typed talk: any	Now you've 
 brenda.tail.fair.1	Brenda Laverack	agrees with all of it; typed talk: fair	Well, that's it, love, isn't it!
 
 
-3. CAN STAY AS TEXT UNTIL LATER: answers to typed questions that are asked seldom. 113 lines.
+3. CAN STAY AS TEXT UNTIL LATER: answers to typed questions that are asked seldom. 125 lines.
 
-SHEILA DUNN (14)
+SHEILA DUNN (17)
 sheila.ask.miss.1	Sheila Dunn	asked about do they miss Mickey	I still get two cups out. I've stopped pouring the one.
 sheila.ask.family.1	Sheila Dunn	asked about have they a family	There's a cat, love. He'd sooner I was out.
 sheila.feel.1	Sheila Dunn	Frank has said that he is sorry for them	It was a Tuesday, love. You get on.
@@ -773,8 +776,11 @@ sheila.ask.room.1	Sheila Dunn	asked about room	It's how he left it, love. I've h
 sheila.ask.coal.1	Sheila Dunn	asked about the coal, and who V. is	V's Ada Vane, love. A bag, every Thursday. She thinks nobody knows, so I've never said it.
 sheila.ask.salt.1	Sheila Dunn	asked about the salt on Mickey's shoes	He told me it was the puddle by the pump. ... There's no pump, love.
 sheila.ask.ms.1	Sheila Dunn	asked about who M.S. is	That's him, love. Michael Suddaby. He'd not have it written out in full, he said it looked like a summons.
+sheila.ask.lends.1	Sheila Dunn	asked about lends	She'll want something to hold, love. A ring, or a good suit. She'll not lend on a nephew.
+sheila.ask.kevin.1	Sheila Dunn	asked about kevin	Car one, love. He owes us nothing, and some weeks that's about what he brings in.
+sheila.ask.tenoclock.1	Sheila Dunn	asked about the drive at ten	There's steps down to the water, love, at the far end. Nobody's had a use for them in years. That's what I'd have told you.
 
-ADA VANE (13)
+ADA VANE (14)
 ada.ask.miss.1	Ada Vane	asked about do they miss Mickey	Thursdays are long.
 ada.ask.family.1	Ada Vane	asked about have they a family	Walter. He whistled on the stairs, going up. I don't talk about him on the step, Mr Nowak.
 ada.feel.1	Ada Vane	Frank has said that he is sorry for them	It was what it was. I put the kettle on.
@@ -788,6 +794,7 @@ ada.ask.coal.1	Ada Vane	asked about the coal, and who V. is	V. ... He never coul
 ada.ask.coal.2	Ada Vane	asked about the coal, and who V. is	Thursday, then, after dinner. It's in your yard, under the sheet. ... He told me it was left over.
 ada.ask.coal.3	Ada Vane	asked about the coal, and who V. is	It's in your yard, under the sheet. I'm not asking for it, Mr Nowak. I'm telling you where it is.
 ada.ask.salt.1	Ada Vane	asked about the salt on Mickey's shoes	He'd wipe them on my scraper of a Thursday. I never asked what off.
+ada.ask.visitor.1	Ada Vane	asked about visitor	Nobody went in, Mr Nowak, and nobody came out. I've been over it since, and nobody did.
 
 HERBERT PEART (9)
 peart.ask.miss.1	Herbert Peart	asked about do they miss Mickey	I kept his Pilot back, the first week. I'd got it folded and everything.
@@ -800,7 +807,7 @@ peart.ask.coal.1	Herbert Peart	asked about the coal, and who V. is	V? I couldn't
 peart.ask.salt.1	Herbert Peart	asked about the salt on Mickey's shoes	His shoes? No. No, I only ever see the top half of people.
 peart.ask.wardrobe.1	Herbert Peart	asked about wardrobe	Oh, that. It went. Mr Laverack did it with his chest the way it is, and he's not been right since. I never took the card down.
 
-PAULINE KITCHING (14)
+PAULINE KITCHING (17)
 pauline.ask.miss.1	Pauline Kitching	asked about do they miss Mickey	I still say night night on here, last thing. ... You answer, Kevin, I know. I wasn't saying it to you.
 pauline.ask.family.1	Pauline Kitching	asked about have they a family	There's me and a budgie, car two. ... He does the pips, Kevin. He does them better than the pips.
 pauline.feel.1	Pauline Kitching	Frank has said that he is sorry for them	You just answer the next one, car two.
@@ -815,8 +822,11 @@ pauline.ask.coal.1	Pauline Kitching	asked about the coal, and who V. is	V? That'
 pauline.ask.salt.1	Pauline Kitching	asked about the salt on Mickey's shoes	Salt? He told me he never got out of the car. He said he sat in it and read. ... No, Kevin. Nothing.
 pauline.ask.ms.1	Pauline Kitching	asked about who M.S. is	That's your uncle, car two. M.S. ... It wasn't short for anything else, Kevin. We asked him.
 pauline.ask.tenoclock.1	Pauline Kitching	asked about the drive at ten	You took her out at ten. I'd have known that engine going anywhere, only I was at home in my bath. ... Kevin rang me. He said, he's back.
+pauline.ask.lends.1	Pauline Kitching	asked about lends	I only put people through to her, car two. They go in with a coat and they come out without one.
+pauline.ask.nightphone.1	Pauline Kitching	asked about nightphone	It goes through to Terry, car two. He picks it up and says 'What.' ... You do, Terry.
+pauline.ask.putdown.1	Pauline Kitching	writes it, twice; asked about putdown	You're down. Four o'clock, Laverack, and she'll talk. ... I've wrote it, Kevin, you saw me write it.
 
-RITA WELBURN (17)
+RITA WELBURN (18)
 rita.ask.miss.1	Rita Welburn	asked about do they miss Mickey	He was a Friday. I've had to find something else to do with it.
 rita.ask.family.1	Rita Welburn	asked about have they a family	I've buried two. I opened because there were people wanted their coats back.
 rita.feel.1	Rita Welburn	Frank has said that he is sorry for them	I'd a shop to open, Mr Nowak.
@@ -834,8 +844,9 @@ rita.ask.brick.1	Rita Welburn	asked about the brick	It's a pound's worth of bric
 rita.ask.lends.1	Rita Welburn	has said it ten thousand times; asked about lends	You bring me a thing and I give you part of it. You bring me the money and the fortnight, and I give you the thing.
 rita.ask.fortnight.1	Rita Welburn	asked about fortnight	It's what I have for minding it, Mr Nowak. So much a fortnight, and that one's had a few.
 rita.ask.suit.3	Rita Welburn	asked about suit	Five, as a rule. Not off you, Mr Nowak, not with my window the way it is. You pay me for the glass and then ask me.
+rita.ask.shallwe.1	Rita Welburn	asked about shallwe	Quarter to six, Mr Nowak. I've the watches to put away yet.
 
-DARREN MILNER (8)
+DARREN MILNER (9)
 darren.ask.miss.1	Darren Milner	asked about do they miss Mickey	He used to leave that gate for me. It's shut now. I mean, I can climb it.
 darren.ask.family.1	Darren Milner	asked about have they a family	There's my mam. There's me and my mam. She does the talking.
 darren.feel.1	Darren Milner	Frank has said that he is sorry for them	S'all right. It's only, no. It's all right.
@@ -844,8 +855,9 @@ darren.ask.left.1	Darren Milner	asked about why Danny left	Nobody'll say. I've s
 darren.ask.pawned.1	Darren Milner	asked about who pawned the watch	It wasn't me, mate, I'd have got more for it. I'd have got less for it. It wasn't me.
 darren.ask.salt.1	Darren Milner	asked about the salt on Mickey's shoes	Everything's got salt on it down here, mate. I've got salt on me.
 darren.ask.lastnight.1	Darren Milner	counts it off; asked about lastnight	Up at the lock-ups till half ten, mate, sat by that heater, and then I went for my chips. Why, was I meant to be somewhere?
+darren.ask.whoisit.1	Darren Milner	looks behind him; asked about whoisit	I never said Danny. You said Danny. I said a bloke.
 
-RON KIRBY (11)
+RON KIRBY (13)
 ron.ask.miss.1	Ron Kirby	asked about do they miss Mickey	It's quiet, boss.
 ron.ask.family.1	Ron Kirby	asked about have they a family	There were a wife, boss. She went to stop with her sister, in 1971.
 ron.feel.1	Ron Kirby	Frank has said that he is sorry for them	You get on with it, boss.
@@ -857,6 +869,8 @@ ron.ask.coal.1	Ron Kirby	asked about the coal, and who V. is	That's Mrs Vane's, 
 ron.ask.salt.1	Ron Kirby	asked about the salt on Mickey's shoes	He'd come back with his feet wet, boss. I said to him once, your feet are wet. He said aye.
 ron.ask.itsyou.1	Ron Kirby	takes his cap off, looks in it, and puts it back on; asked about was it you who pawned it	Boss.
 ron.ask.itsyou.2	Ron Kirby	asked about was it you who pawned it	I've told you, boss. It's under my cap.
+ron.ask.lends.1	Ron Kirby	asked about lends	You take her summat, boss, and she gives you a bit of what it's worth.
+ron.ask.tenoclock.1	Ron Kirby	thinks about it; asked about the drive at ten	There's been a ring there since me dad's time, boss. There's been no rope on it.
 
 JASON PINDER (4)
 jason.ask.family.1	Jason Pinder	asked about have they a family	None of your business.
@@ -882,7 +896,7 @@ danny.ask.hisprice.1	Danny Cammack	easy, and he means it; asked about hisprice	W
 danny.ask.hisprice.2	Danny Cammack	asked about hisprice	You might have to move a box for me one night. You might not. That's what's nice about it.
 danny.ask.hisprice.3	Danny Cammack	asked about hisprice	I don't lend, nephew. I give, and I remember. It comes to the same, only nobody writes it down.
 
-BRENDA LAVERACK (9)
+BRENDA LAVERACK (10)
 brenda.ask.miss.1	Brenda Laverack	asked about do they miss Mickey	Every Friday, love! I drop two in the fat, and I've to stand there and eat the other one!
 brenda.ask.family.1	Brenda Laverack	asked about have they a family	My Dennis! Twenty-nine years, love, and he still asks me where the spoons are!
 brenda.feel.1	Brenda Laverack	Frank has said that he is sorry for them	Oh, don't, love. You'll set me off, and I've a queue.
@@ -892,3 +906,4 @@ brenda.ask.pawned.1	Brenda Laverack	asked about who pawned the watch	I don't kno
 brenda.ask.coal.1	Brenda Laverack	asked about the coal, and who V. is	That's Ada! He took it over himself so she'd not have to ask! We all know, love, only nobody's to tell her!
 brenda.ask.salt.1	Brenda Laverack	asked about the salt on Mickey's shoes	Them shoes! I said, Mickey, that's never polish! He looked down as if they were somebody else's!
 brenda.ask.four.1	Brenda Laverack	asked about four	Four o'clock, love, up to the feet man! Three pounds, and don't you be late, he does them in a temper!
+brenda.ask.eelpay.1	Brenda Laverack	asked about eelpay	You'll get a thank you, love! And you can keep any that jump out!

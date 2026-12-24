@@ -1,6 +1,6 @@
 // What runs inside a stranger's kit (kit.mjs): the evening one move at a time, kept in a file between the moves.
 const { Z, F, here, args, mode, log } = NODE, D = DATA, G = PLACES;
-const wrap = (t) => t.replace(/(.{1,100})(\s|$)/g, '$1\n').trimEnd(), print = (t) => console.log(t);
+const wrap = (t) => t.split('\n').map((x) => x.replace(/(.{1,100})(\s|$)/g, '$1\n').trimEnd()).join('\n'), print = (t) => console.log(t);
 const handLabel = (h) => D.words.hands[[h.act, h.on, h.how].filter(Boolean).join('.')] || D.words.hands[[h.act, h.on].filter(Boolean).join('.')] || D.words.hands[h.act] || h.act;
 const MARKS = { y: 'fits', b: 'beside the point', a: 'did not understand', w: 'wrong thing done' };
 const [name, ...rest] = args, file = here + '/' + (name || '').replace(/[^a-z0-9-]/gi, '') + '.save';

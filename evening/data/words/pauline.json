@@ -364,6 +364,9 @@
   {"id":"pauline.tail.any.2","b":"tail.any","d":"means it","t":"Let me think, car two. ... No. It was there and it's gone."},
   {"id":"pauline.tail.any.3","b":"tail.any","d":"lowers her voice, and it is still loud","t":"I'm not saying that on an open channel, car two."},
   {"id":"pauline.tail.fair.1","b":"tail.fair","d":"and means it","t":"Fair enough, car two."},
-  {"id":"pauline.truth.known.1","b":"truth.known","t":"I've got that, car two. ... He's told me twice now, Kevin."}
+  {"id":"pauline.truth.known.1","b":"truth.known","t":"I've got that, car two. ... He's told me twice now, Kevin."},
+  {"id":"pauline.ask.lends.1","b":"ask.lends","t":"I only put people through to her, car two. They go in with a coat and they come out without one."},
+  {"id":"pauline.ask.nightphone.1","b":"ask.nightphone","t":"It goes through to Terry, car two. He picks it up and says 'What.' ... You do, Terry."},
+  {"id":"pauline.ask.putdown.1","b":"ask.putdown","if":"thu","d":"writes it, twice","t":"You're down. Four o'clock, Laverack, and she'll talk. ... I've wrote it, Kevin, you saw me write it."}
  ]
 }

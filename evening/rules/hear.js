@@ -79,7 +79,8 @@ export function heardBefore(D, t) {
 // Which words, in which talk, is data (reading.scenes).
 function sceneSays(text, S, R, N) {
   const day = S.min >= N.clock.dayAgain, is = (w) => (w === 'thu' ? day : w === 'wed' ? !day : S.did[w]);
-  const t = S.talk, all = plain(text), told = text.split(/(?<=[.?!,;:])\s+/).map(plain).filter((s) => !R.wonders.some((w) => fitsIn(s, w[0] === '^' ? w : '^' + w)));
+  const both = (x) => { const s = plain(x), b = briefly(s, R); return s === b ? s : s + b; }; // as he types it, and as it is written out
+  const t = S.talk, all = both(text), told = text.split(/(?<=[.?!,;:])\s+/).map(both).filter((s) => !R.wonders.some((w) => fitsIn(s, w[0] === '^' ? w : '^' + w)));
   return R.scenes.find((r) => r.modes.includes(t.mode) && r.with.includes(t.who) && (r.when || '').split(' ').every((w) => !w || (w[0] === '!' ? !is(w.slice(1)) : is(w))) && !(r.not || []).some((w) => all.includes(' ' + w + ' ')) && (r.about ? [all] : told).some((s) => r.any.some((w) => s.includes(' ' + w + ' '))));
 }
 // What he may be saying, in the talk he is in. Every act that fits is weighed by how many of his words are its own.

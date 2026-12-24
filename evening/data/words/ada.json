@@ -484,6 +484,7 @@
   {"id":"ada.tail.any.2","b":"tail.any","d":"dry","t":"I'd have to think about that, and I'd want to be sitting down."},
   {"id":"ada.tail.any.3","b":"tail.any","d":"polite and shut","t":"I'd sooner not say, Mr Nowak."},
   {"id":"ada.tail.fair.1","b":"tail.fair","d":"gives nothing away","t":"I expect so, Mr Nowak."},
-  {"id":"ada.truth.known.1","b":"truth.known","t":"You've told me, Mr Nowak. I'd not need it twice."}
+  {"id":"ada.truth.known.1","b":"truth.known","t":"You've told me, Mr Nowak. I'd not need it twice."},
+  {"id":"ada.ask.visitor.1","b":"ask.visitor","t":"Nobody went in, Mr Nowak, and nobody came out. I've been over it since, and nobody did."}
  ]
 }

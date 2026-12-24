@@ -6,7 +6,12 @@ const starts = (s, list) => list.some((p) => s.startsWith(' ' + p + ' '));
 const inside = (s, list) => list.some((p) => s.includes(' ' + p + ' '));
 // The part of it that wants an answer: the last sentence that asks, and else the last one he says.
 export function clauseOf(text, R) {
-  const parts = text.split(/(?<=[.?!])\s+/).filter((x) => /[a-z]/i.test(x)), H = R.shape;
+  const H = R.shape, parts = text.split(/(?<=[.?!])\s+/).filter((x) => /[a-z]/i.test(x)).flatMap((x) => {
+    // 'pauline says you lend, whats your terms': no mark, and it asks all the same, from the comma on
+    if (x.trim().endsWith('?')) return [x];
+    const at = x.split(/,\s+/), i = at.findIndex((y, n) => n > 0 && plain(y).trim().split(' ').length > 1 && starts(plain(y), H.whWords) && !starts(plain(y), H.asksNot));
+    return i > 0 ? [at.slice(0, i).join(', '), at.slice(i).join(', ')] : [x];
+  });
   const asks = (x) => asksHere(x, R);
   const asked = parts.filter(asks), last = asked[asked.length - 1], before = asked[asked.length - 1 - 1];
   // 'have you never driven anything? not even at the docks?' is the first of the two
@@ -62,7 +67,7 @@ export function shapeOf(text, R, whom, him) {
   // the uncle is dead, and nobody can go and ask him
   const dead = () => inside(s, H.dead) || (who() === 'him' && !R.people.some((p) => p.id !== 'frank' && p.id !== whom && p.any.some((n) => inside(s, [n, n + 's']))) && (him === 'mickey' || (!him && inside(s, H.past))));
   // a word of the other one's, given back with a what: six more what
-  if (words.length > 1 && !starts(s, H.why) && words[words.length - 1] === 'what' && !inside(s, H.forWhat)) return 'meant';
+  if (words.length > 1 && !starts(s, H.why) && words[words.length - 1] === 'what' && !inside(s, H.forWhat) && !inside(s, H.orWhat)) return 'meant';
   if (words.length > 1 && words[words.length - 1] === 'who') return 'who';
   if (whyIn) return inside(s, H.yours) && !who() ? 'whyyou' : 'why';
   // he only says it: what he offers, or wants done, counts for more than what he says beside it, whichever comes first

@@ -189,6 +189,13 @@ function resume() {
     return false;
   }
 }
+// a line that is wrong is written down with the evening it stood in, to be copied and sent
+el('wrong').onclick = () => {
+  const box = el('notes'), said = script.filter((l) => l.kind === 'say' || l.kind === 'me').slice(-3).map((l) => (l.kind === 'me' ? 'Frank' : l.who) + ': ' + l.text.replace(/\n/g, ' '));
+  box.hidden = false;
+  box.value += 'Evening ' + seed + ', ' + clockText(S.min, DATA) + '\n' + said.join('\n') + '\n\n';
+  box.scrollTop = box.scrollHeight;
+};
 el('say').onsubmit = (e) => {
   e.preventDefault();
   const t = el('words').value;

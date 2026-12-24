@@ -354,6 +354,7 @@
   {"id":"brenda.tail.any.3","b":"tail.any","d":"laughs at herself","t":"Now you've got me thinking, and I don't like it!"},
   {"id":"brenda.tail.fair.1","b":"tail.fair","d":"agrees with all of it","t":"Well, that's it, love, isn't it!"},
   {"id":"brenda.ask.four.1","b":"ask.four","if":"thu","t":"Four o'clock, love, up to the feet man! Three pounds, and don't you be late, he does them in a temper!"},
-  {"id":"brenda.truth.known.1","b":"truth.known","t":"You've told me, love! I've told everybody!"}
+  {"id":"brenda.truth.known.1","b":"truth.known","t":"You've told me, love! I've told everybody!"},
+  {"id":"brenda.ask.eelpay.1","b":"ask.eelpay","t":"You'll get a thank you, love! And you can keep any that jump out!"}
  ]
 }

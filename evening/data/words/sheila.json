@@ -433,6 +433,9 @@
   {"id":"sheila.tail.any.2","b":"tail.any","d":"pen still going","t":"I'd have to think, love, and I'm adding up."},
   {"id":"sheila.tail.any.3","b":"tail.any","d":"nearly a smile","t":"That'd be telling, love."},
   {"id":"sheila.tail.fair.1","b":"tail.fair","d":"closes that column","t":"Well, there it is, love."},
-  {"id":"sheila.truth.known.1","b":"truth.known","t":"You've told me, love. It's written down."}
+  {"id":"sheila.truth.known.1","b":"truth.known","t":"You've told me, love. It's written down."},
+  {"id":"sheila.ask.lends.1","b":"ask.lends","t":"She'll want something to hold, love. A ring, or a good suit. She'll not lend on a nephew."},
+  {"id":"sheila.ask.kevin.1","b":"ask.kevin","t":"Car one, love. He owes us nothing, and some weeks that's about what he brings in."},
+  {"id":"sheila.ask.tenoclock.1","b":"ask.tenoclock","t":"There's steps down to the water, love, at the far end. Nobody's had a use for them in years. That's what I'd have told you."}
  ]
 }

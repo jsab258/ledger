@@ -5,6 +5,9 @@ import { open } from '../rules/senses.js';
 import { daylight, reading } from '../rules/clock.js';
 const X_OF = (S, D) => ({ S, D, N: D.numbers, out: [] });
 const two = (n) => String(n).padStart(2, '0');
+// Three dots in a written line are a pause for the voice. Nobody reads dots off the screen: after a finished sentence the
+// next one stands on a line of its own, and in the middle of one a comma does.
+export const paused = (text) => text.split(/\s*\.\.\.\s*/).filter((x) => x).reduce((a, b) => (!a ? b : /[.?!]$|['\u2019"]$/.test(a) ? a + '\n' + b : /[,;:]$/.test(a) ? a + ' ' + b : a + ', ' + b), '');
 export const clockText = (min, D) => {
   const r = reading(min, D.numbers);
   return r.day + ' ' + two(r.hour) + '.' + two(r.minute);
@@ -76,7 +79,7 @@ export function narrate(before, S, out, D, G, mem) {
       if (o.who === 'frank') add('me', o.text);
       else {
         asleep = false;
-        add('say', o.text, o.who === 'jason' && !S.did.ladnamed && !S.heardof.jason ? 'The lad' : D.people[o.who].name, (lineOf[o.line] || {}).d);
+        add('say', paused(o.text), o.who === 'jason' && !S.did.ladnamed && !S.heardof.jason ? 'The lad' : D.people[o.who].name, (lineOf[o.line] || {}).d);
       }
     }
     if (o.do === 'sound' && (!asleep || o.what === 'a knock at Mickey\'s door')) {

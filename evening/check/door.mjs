@@ -6,6 +6,7 @@ import { HOME, loadData } from './load.mjs';
 import { evening, KIND_NAMES } from './players.mjs';
 import { HARD, hard } from './hard.mjs';
 import { begin, step } from '../rules/evening.js';
+import { play } from '../play/standin.js';
 const D = loadData(), door = JSON.parse(readFileSync(join(HOME, 'door/door.json'), 'utf8')), bad = {}, seen = {};
 const fault = (w) => (bad[w] = (bad[w] || 0) + 1);
 function heard(o) {
@@ -17,7 +18,7 @@ function heard(o) {
   if (o.do === 'sound') door.sounds.includes(o.what) ? (seen['s:' + o.what] = true) : fault('sound: ' + o.what);
   if (o.do === 'thing') (door.things[o.thing] || []).includes(o.is) ? (seen['t:' + o.thing + ' ' + o.is] = true) : fault('thing: ' + o.thing + ' ' + o.is);
 }
-for (const kind of KIND_NAMES) for (let i = 1; i <= Number(process.argv[2] || 60); i++) for (const l of evening(kind, 900 + i, D).log) l.out.forEach(heard);
+for (const kind of KIND_NAMES) for (let i = 1; i <= Number(process.argv[2] || 60); i++) for (const l of evening(kind, 900 + i, D, { opening: i }).log) l.out.forEach(heard);
 // and the evenings played on purpose for what nobody comes to by himself
 // one round of the street says the same thing to everybody: it is played once and not once for each of them
 // (a list of ways to one question makes no picture that the others do not: those are for hunt.mjs)
@@ -25,6 +26,19 @@ const played = new Set();
 for (const id in HARD) if (!Array.isArray(HARD[id]) && !played.has(HARD[id])) {
   played.add(HARD[id]);
   for (const seed of [1, 2, 3]) hard(id, seed).out.forEach(heard);
+}
+// the half brick, out of Darren's jacket and over Rita's counter
+for (let s = 1, got = {}; s <= 200 && !(got.frank && got.rita); s++) {
+  let S = begin(D, s, { opening: s }).state;
+  for (const l of evening(KIND_NAMES[s % KIND_NAMES.length], s, D, { opening: s }).log.slice(1)) {
+    S = play(step, S, l.action, D).state;
+    if (!S.talk || !['brick', 'late'].includes(S.talk.who === 'rita' && S.min < D.numbers.clock.dayAgain ? 'late' : S.talk.mode)) continue;
+    const at = S.talk.mode === 'brick' ? S : Object.assign({}, S, { talk: Object.assign({}, S.talk, { mode: 'late' }) });
+    for (const o of step(at, { say: S.talk.mode === 'brick' ? 'Give me the brick.' : 'Goodnight, Mrs Welburn.' }, D).out) {
+      heard(o);
+      if (o.do === 'thing' && o.thing === 'brick') got[o.is] = true;
+    }
+  }
 }
 // what he types that he does
 {

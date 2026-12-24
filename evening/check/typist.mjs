@@ -24,7 +24,13 @@ export function stand(who, seed, way) {
 export function typed(who, seed, way, sentence, times) {
   let S = stand(who, seed, way);
   if (!S) return null;
-  for (let i = 0; i < times && S.talk && S.talk.who === who; i++) S = play(step, S, { say: sentence }, D).state;
+  for (let i = 0, tries = 0; i < times && tries < times * 3; tries++) {
+    if (S.talk && S.talk.who === who) {
+      S = play(step, S, { say: sentence }, D).state;
+      i += 1;
+    } else if (S.talk || S.over) break; // somebody else has him now
+    else S = play(step, S, tries % 2 ? { hands: 'talk', on: who } : { wait: 8 }, D).state; // sent off, he comes back to it
+  }
   return { S };
 }
 // sentences that people typed, by what they were taken for

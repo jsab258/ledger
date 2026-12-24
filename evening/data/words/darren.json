@@ -342,6 +342,8 @@
   {"id":"darren.debt.ask.nine.2","b":"debt.ask.nine","t":"I know. I heard it when I said it."},
   {"id":"darren.debt.takenews.2","b":"debt.takenews","if":"twooff","t":"Two? Right. Twenty, then. ... That's what Mickey gave me, two, he'd write it down while I was stood there."},
   {"id":"darren.truth.known.1","b":"truth.known","t":"I know, mate, you said. I've still not got over it."},
-  {"id":"darren.ask.lastnight.1","b":"ask.lastnight","if":"thu","d":"counts it off","t":"Up at the lock-ups till half ten, mate, sat by that heater, and then I went for my chips. Why, was I meant to be somewhere?"}
+  {"id":"darren.ask.lastnight.1","b":"ask.lastnight","if":"thu","d":"counts it off","t":"Up at the lock-ups till half ten, mate, sat by that heater, and then I went for my chips. Why, was I meant to be somewhere?"},
+  {"id":"darren.debt.ask.wherefind.1","b":"debt.ask.wherefind","if":"wed","d":"proud of having an address","t":"Phone box, half ten, mate, when I've had my chips. I'll be the one stood there."},
+  {"id":"darren.ask.whoisit.1","b":"ask.whoisit","d":"looks behind him","t":"I never said Danny. You said Danny. I said a bloke."}
  ]
 }

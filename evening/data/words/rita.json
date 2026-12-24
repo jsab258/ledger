@@ -412,6 +412,9 @@
   {"id":"rita.ask.fortnight.1","b":"ask.fortnight","t":"It's what I have for minding it, Mr Nowak. So much a fortnight, and that one's had a few."},
   {"id":"rita.ask.suit.3","b":"ask.suit","if":"!suitpledged !glasspaid k:frank|k:owned","t":"Five, as a rule. Not off you, Mr Nowak, not with my window the way it is. You pay me for the glass and then ask me.","p":3},
   {"id":"rita.pledge.no.4","b":"pledge.no","if":"k:frank|k:owned","t":"You pay for the glass first, Mr Nowak. Then I'll look at a suit."},
-  {"id":"rita.truth.known.1","b":"truth.known","t":"You've said, Mr Nowak. I heard it the first time."}
+  {"id":"rita.truth.known.1","b":"truth.known","t":"You've said, Mr Nowak. I heard it the first time."},
+  {"id":"rita.calls.ask.where.1","b":"calls.ask.where","t":"Fairview, up the hill, my sister's. A quarter to six, at my door. She dishes up at six whether I'm there or not."},
+  {"id":"rita.calls.ask.lot.1","b":"calls.ask.lot","d":"has counted it already, from the door","t":"What's in here, Mr Nowak. The desk, two chairs, that strip light. I've left out the kettle."},
+  {"id":"rita.ask.shallwe.1","b":"ask.shallwe","if":"wed !ritagone","t":"Quarter to six, Mr Nowak. I've the watches to put away yet."}
  ]
 }

@@ -20,6 +20,7 @@ h3 { font-size: 14px; margin: 14px 0 4px; border-bottom: 1px solid var(--line); 
 #story .head { color: var(--red); font-size: 14px; margin-top: 22px; }
 #story .see { color: var(--soft); }
 #story .say b, #story .me b { font-size: 14px; }
+#story .say { white-space: pre-line; }
 #story .how { color: var(--soft); font-size: 14px; }
 #story .me { padding-left: 28px; }
 #choices { margin: 18px 0; max-width: 62ch; }
@@ -33,6 +34,9 @@ form { display: flex; gap: 6px; max-width: 62ch; margin-bottom: 40px; }
 input[type=text] { flex: 1; min-width: 0; font: inherit; padding: 7px 10px; background: var(--card); color: var(--ink); border: 1px solid var(--line); }
 form button, #again { font: inherit; font-size: 14px; padding: 6px 12px; background: none; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
 [hidden] { display: none !important; }
+.note { font-size: 13px; color: var(--soft); margin: 14px 0 6px; }
+.note button { font: inherit; padding: 2px 8px; background: none; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+#notes { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, Consolas, monospace; }
 #ledger div { margin: 0 0 5px; padding-left: 0; }
 #ledger small { color: var(--soft); font-size: 12px; }
 #ledger .pencil { color: var(--pencil); font-family: 'Segoe Print', 'Bradley Hand', cursive, serif; font-size: 13px; }
@@ -54,6 +58,8 @@ form button, #again { font: inherit; font-size: 14px; padding: 6px 12px; backgro
 <dl class="facts"><dt>Time</dt><dd id="clock"></dd><dt>Where</dt><dd id="where"></dd><dt>Pocket</dt><dd id="purse"></dd><dt>On him</dt><dd id="has"></dd></dl>
 <label><input type="checkbox" id="run"> Run</label> <button id="again">Another evening</button>
 <div id="ledger"></div>
+<p class="note">Every word in here was written by an AI. If a line is wrong: <button id="wrong" type="button">Note this line</button></p>
+<textarea id="notes" rows="6" hidden aria-label="Lines noted as wrong, to copy and send"></textarea>
 </div></aside>
 </div>
 <script>
