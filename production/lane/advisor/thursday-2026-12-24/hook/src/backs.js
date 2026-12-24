@@ -12,7 +12,7 @@ export const PASSAGES = [
   ['bend', 137.3, 82.2, 153.6, 83.8], ['n126', 137.3, 126.15, 153.6, 127.85], ['n140', 137.3, 140.15, 153.6, 141.85], ['n196', 137.3, 196.15, 153.6, 197.85], ['n210', 137.3, 210.15, 153.6, 211.85], ['n336', 137.3, 336.2, 153.6, 337.8],
   ['e102', 166.4, 102.15, 182.7, 103.85], ['e151', 182.6, 149.2, 184.2, 151.2], ['e201', 166.4, 201.2, 182.7, 203.6], ['e222', 166.4, 222.2, 182.7, 225.6], ['e286', 166.4, 286.4, 182.7, 289.6], ['e320', 166.4, 320.4, 182.7, 323.6],
   ['c38', 38.2, 265.4, 39.8, 281.7], ['c70', 70.15, 265.4, 71.85, 281.7], ['c132', 132.15, 265.4, 133.6, 281.7], ['s60', 60.4, 238.3, 63.6, 254.6], ['s130', 130.2, 238.3, 131.8, 254.6], ['hall', -23, 265.4, -20.15, 294], ['hall_front', -23, 292.7, 14, 294.55],
-  ['boxing_w', 208.2, 6.4, 209.8, 22.5], ['widow', 512.05, 6.4, 513.9, 14.4], ['bonded', 485.2, 19.75, 501, 22.1] /* the carts' way to the bonded store, from Warehouse Row */, ['tea', 546.3, 195.9, 551.1, 199.1]
+  ['boxing_w', 208.2, 6.4, 209.8, 22.5], ['widow', 512.05, 6.4, 513.9, 14.4], ['bonded', 485.2, 19.75, 501, 22.1] /* the carts' way to the bonded store, from Warehouse Row */, ['tea', 546.3, 195.9, 551.1, 199.1], ['kiosk', 546.3, 223.2, 549.3, 224.8] /* the telephone box at the dock gate: the map puts it behind the wall; the wall goes round it, as round the tea stall */
 ].map(([id, ...r]) => ({ id: 'way_' + id, P: rect(...r) }));
 /** rows of homes: which side of the street, how deep the yards are, whether a gate leads to an alley */
 const range = (a, b, pre, step = 2) => { const o = []; for (let i = a; i <= b; i += step) o.push(pre + i); return o; };
