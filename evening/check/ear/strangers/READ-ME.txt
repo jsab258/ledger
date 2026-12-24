@@ -1,0 +1,9 @@
+What strangers typed, with what each meant.
+
+learn/   sentences the ear may learn from. One line each:
+         id, who it was said to, mode (which talk), last (what had just been said),
+         text (what was typed), meant (what the player says he meant, when he said it),
+         kind and also (what a third stranger took it as; the names are those of
+         data/words/kinds.json: act, or act:about, as rules/hear.js gives them back).
+hold/    NOT TO BE LEARNED FROM, by nobody and nothing. The sentences the final numbers
+         were measured with. Whoever trains or tunes on them has no measure left.

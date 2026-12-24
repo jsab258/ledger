@@ -2,6 +2,7 @@
 // Words and phrases are data (words/reading.json). A model may stand in here later; it must hand back the same shape,
 // and it decides nothing.
 import { partsHeard, likeliest, unslipped } from './ear.js';
+import { shapeOf, clauseOf } from './shape.js';
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 export function plain(text) {
   let s = ' ';
@@ -156,55 +157,47 @@ export function read(text, S, D) {
     return got;
   }
   function weighed(P0) {
-    // 'it was Pauline', 'Darren broke it': that gives a name, whatever else is said about them on other days
     // what only these words ask for: where somebody is, what the Hook is, that somebody is going to do Rita's window
     if (P0 && R.byPhrase.includes(P0.about)) return P0;
+    // 'it was Pauline', 'Darren broke it': that gives a name, whatever else is said about them on other days
     const accused = asks ? null : R.people.find((p) => ![t.who, 'frank'].includes(p.id) && p.any.some((n) => R.saidOf.some((q) => { const x = ' ' + q.replace('#', n) + ' '; return (q[0] === '#' && s.startsWith(x) && wordsIn(s.trim()) <= wordsIn(x.trim()) + 1) || [s, bare].includes(x); })));
     if (accused && mayMean('blame')) return out('blame', { about: accused.id });
     const P = P0 && P0.act === 'pay' && about === 'farepay' ? null : P0; // what a thing pays or costs is no offer
-    const E = R.ear, all = wordsIn(s.trim()), heard = inParts(ofWords(bare.trim() ? bare : s, text)), first = heard[0], likeOf = (kind) => (heard.find((x) => x.kind === kind) || { like: 0 }).like;
-    const stops = breaksOff(), Pk = P && kindOf(P), same = P && first && Pk === first.kind;
+    const all = wordsIn(s.trim()), heard = inParts(), first = heard[0], likeOf = (kind) => (heard.find((x) => x.kind === kind) || { like: 0 }).like;
+    const Pk = P && P.act !== 'lost' && kindOf(P), stops = breaksOff(), nothingFits = () => out('tail', { about: shapeOf(text, R, t.who) });
     // owning up, or a threat, said in so many words is not lost among what he says around it
-    if (P && !P.unsure && R.onlyPlain.includes(P.act) && !asks && stops !== 'surely' && saidOutright(Pk)) return P;
-    if (stops && !(first && first.like >= W.earSure && (stops === 'perhaps' || first.kind.startsWith('ask:'))) && !(same && (stops === 'perhaps' || P.act === 'ask'))) return out('goon');
+    if (Pk && !P.unsure && R.onlyPlain.includes(P.act) && !asks && stops !== 'surely' && saidOutright(Pk)) return P;
+    if (stops && !(first && first.like >= W.earSure && (stops === 'perhaps' || first.kind.startsWith('ask:')))) return out('goon');
     // words that nobody here has ever used are not guessed at
-    const strange = s.trim().split(' ').filter((x) => !E.often[x] && x.length > 1).length;
-    if (!first || (strange * W.fewWords > all && all > 1)) return P && most >= W.sureFrom ? P : out('lost');
-    if (same) return P;
+    const strange = s.trim().split(' ').filter((x) => !R.ear.often[x] && x.length > 1).length;
+    if (!first || (strange * W.fewWords > all && all > 1)) return Pk && most >= W.sureFrom ? P : out('lost');
+    // his phrase covers all he said, or nearly, and the ear has nothing against it
+    if (Pk && most >= W.phraseShare * all && (likeOf(Pk) >= W.earLeast || first.like < W.earHalf || (all <= W.fewWords && first.like < W.earCertain))) return P;
+    if (Pk && Pk === first.kind) return P;
     // he, or she, is the one they have just spoken of, whoever else it might be
     if (asks && whom && whom !== R.wasHe && !topic && R.ofHim.includes(first.kind)) return out('ask', { about: whom });
-    const mild = P && P.act !== 'lost' && !R.deals.includes(P.act);
-    // a long phrase of his is itself and nothing else; and so is one that covers all he said, or nearly
-    if (mild && most >= W.phraseLong && likeOf(Pk) >= W.earLeast / (1 + 1)) return P;
-    if (P && P.act !== 'lost' && most >= W.phraseShare * all && (likeOf(Pk) >= W.earLeast || first.like < W.earHalf || (all <= W.fewWords && first.like < W.earCertain))) return P;
-    if (first.like >= W.earSure) return meant(first);
-    // two words of his that name a thing to ask about, against a guess at another thing to ask about
-    if (mild && P.act === 'ask' && topic && topic.words >= W.fewWords && first.kind.startsWith('ask:')) return P;
+    if (first.like >= W.earFrom) return meant(first);
+    // the ear is in two minds, and one of the two is what his words say
+    if (Pk && !R.deals.includes(P.act) && likeOf(Pk) >= W.earTwin * first.like && first.kind !== 'tail') return P;
     // a joke, a dig or a groan: which of them it is matters less than that it asks nothing
     const remark = heard.filter((x) => R.remarks.includes(x.kind)).reduce((n, x) => n + x.like, 0), other = heard.find((x) => !R.remarks.includes(x.kind));
     if (!asks && remark >= W.earFrom && remark >= (1 + 1) * (other ? other.like : 0)) return out('remark');
-    if (P && P.act !== 'lost' && likeOf(Pk) >= W.earHalf) return mild ? P : Object.assign(P, { unsure: true });
-    if (first.like >= W.earFrom || (first.like >= W.earHalf && !R.deals.includes(first.kind) && first.like >= (1 + 1) * (heard[1] || { like: 0 }).like)) return first.kind === 'small' && all > W.shortEnough ? out('lost') : meant(first);
-    if (mild && most >= W.sureFrom && likeOf(Pk) >= W.earLeast) return P;
     // it is one of a few that lie close together, and which of them matters less than that it is one of them
     const kin = R.kin.find((g) => g.includes(first.kind));
     if (kin && heard.reduce((n, x) => n + (kin.includes(x.kind) ? x.like : 0), 0) >= W.earSure) return meant(first);
-    return out('lost');
+    if (first.like >= W.earHalf && first.like >= W.earTwice * (heard[1] || { like: 0 }).like && !R.deals.includes(first.kind)) return meant(first);
+    return nothingFits();
   }
   function ofWords(x, asked) { return likeliest(partsHeard(x, asked.includes('?'), R.ear, t), R.ear, mayMean); }
-  // two things said in one breath: when the whole is not clear, the clearest of its sentences is answered
-  function inParts(whole) {
-    const said = text.split(/(?<=[.?!,;:])\s+|\s+(?=but\s)/i).filter((x) => x.trim()), full = (x) => !x.trim().endsWith(',');
-    if (!whole.length || said.length === 1) return whole;
-    const parts = said.map((x) => ({ x, l: ofWords(uncalled(mended(plain(x), R)), x), asks: x.trim().endsWith('?'), but: /^but\s/i.test(x) })).filter((x) => x.l.length && wordsIn(plain(x.x).trim()) > W.fewWords);
-    // what he asks is answered before what he says beside it; what comes after a but before what came before it; and what
-    // he says last before what he said first
-    const clear = (from) => parts.filter((x) => x.l[0].like >= from), polite = (x) => R.courtesy.includes(x.l[0].kind), last = said.every(full) ? clear(W.earFrom).filter((x) => x.asks).pop() || clear(W.earFrom).filter((x) => !polite(x)).pop() || clear(W.earSure).pop() : clear(W.earFrom).filter((x) => x.but).pop();
-    if (last && !R.deals.includes(whole[0].kind)) return last.l;
-    if (last && last.but) return last.l;
-    let best = whole;
-    if (whole[0].like < W.earSure) for (const x of parts) if (x.l[0].like * W.partShare > best[0].like) best = x.l.map((h) => ({ kind: h.kind, like: h.like * W.partShare }));
-    return best;
+  // Two things said in one breath: the part that wants an answer counts for most (a question before what he says beside it,
+  // what comes after a but before what came before it, the last before the first), and the whole for the rest.
+  function inParts() {
+    const whole = ofWords(bare.trim() ? bare : s, text), c = clauseOf(text, R), after = c.split(/,?\s+but\s/i).pop(), said = [after, c].filter((x, i, l) => l.indexOf(x) === i && x.trim() !== text.trim() && wordsIn(plain(x).trim()) > 1);
+    if (!said.length) return whole;
+    const parts = said.map((x) => ofWords(uncalled(mended(plain(x), R)), x)), share = {};
+    for (const h of whole) share[h.kind] = (share[h.kind] || 0) + h.like * W.wholeShare;
+    for (const l of parts) for (const h of l) share[h.kind] = (share[h.kind] || 0) + (h.like * (1 - W.wholeShare)) / parts.length;
+    return Object.keys(share).map((kind) => ({ kind, like: share[kind] })).sort((x, y) => y.like - x.like);
   }
   function saidOutright(kind) {
     return text.split(/(?<=[.?!,;])\s+|\s+(?=(?:but|and)\s)/i).some((x) => { const l = ofWords(uncalled(briefly(plain(x), R)), x); return l.length && l[0].kind === kind && l[0].like >= W.earSure; });
@@ -222,29 +215,33 @@ export function read(text, S, D) {
       for (const x of R.topics) open.can['ask:' + x.about] = true;
     }
     const [act, on] = kind.split(':');
-    if (R.light.includes(act)) return true;
+    if (act === 'tail' || R.light.includes(act)) return true;
+    // nothing has been done yet: there is nothing to own, or to put right
+    if (R.afterwards.includes(act) && !S.did.broke && !S.did.blow) return false;
     if (on === t.who || (R.only[on || act] && !R.only[on || act].includes(t.who))) return false;
     return !!open.can[kind] || (act === 'ask' && !open.listed[kind]);
   }
   // the kind the ear is surest of, made into the same shape
   function meant(h) {
+    const rest = () => out('tail', { about: shapeOf(text, R, t.who) });
     const [act, on] = h.kind.split(':'), deal = R.deals.includes(act), others = names.filter((p) => p.id !== t.who && p.id !== 'frank'), backed = R.acts.some((r) => r.act === act && weightOf(s, r.any)) || hit(s, R.backs[act] || []), unsure = deal && ((!backed && (h.like < W.earNoDoubt || R.onlyPlain.includes(act) || R.money.includes(act))) || h.like < W.earSure || hit(s, R.notYet) || (asks && R.onlyPlain.includes(act)));
+    if (act === 'tail') return out('tail', { about: shapeOf(text, R, t.who) });
     // to go is the end of a talk: a word of parting must be in it, or no doubt about it
-    if (act === 'leave' && !backed && h.like < W.earCertain) return out(h.like < W.earSure ? 'lost' : 'small');
+    if (act === 'leave' && !backed && h.like < W.earCertain) return out(h.like < W.earSure ? 'tail' : 'small', h.like < W.earSure ? { about: shapeOf(text, R, t.who) } : null);
     // a bare no is an answer to what he was asked, where there was something to say no to
     if (act === 'nope' && wordsIn(s.trim()) <= W.fewEnough) for (const no of ['no', 'refuse']) if (R.acts.some((r) => r.act === no && r.modes && r.modes.includes(t.mode) && (!r.with || r.with.includes(t.who)) && !(r.when && (r.when[0] === '!' ? S.did[r.when.slice(1)] : !S.did[r.when])))) return out(no);
     if (act === 'blame') {
       const of = doer || (others[0] && others[0].id) || (hit(s, R.somebody) ? 'stranger' : null);
-      return of ? out('blame', { about: of, unsure }) : out('lost');
+      return of ? out('blame', { about: of, unsure }) : rest();
     }
-    if (R.onlyPlain.includes(act) && asks && h.like < W.earSure) return out('lost');
+    if (R.onlyPlain.includes(act) && asks && h.like < W.earSure) return rest();
     // is Darren all right: that is asked of Darren, and not of whoever it mostly is
     if (on === 'ritaok' && others.length && !others.some((p) => p.id === 'rita')) return out('ask', { about: others[0].id });
     // a denial is held against him if it is a lie: it is not made out of a guess
-    if (act === 'deny' && !backed && h.like < W.earSure) return out('lost');
+    if (act === 'deny' && !backed && h.like < W.earSure) return rest();
     if (act === 'pay' && about === 'farepay') return out('ask', { about });
     if (act === 'pay') return out('pay', { pence: sum || Math.min(S.frank.pence, N.witness.jasonPrice), unsure: true });
-    return out(act, { about: on || (act === 'ask' ? 'other' : about) || null, unsure });
+    return out(act, { about: on || (act === 'ask' ? 'other' : about) || null, unsure, like: h.like });
   }
   // he stops before he has said it: on a word that nobody ends on, or with dots
   function breaksOff() {
