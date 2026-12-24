@@ -10,7 +10,7 @@ ADA VANE SAW
 
 HE GOES HOME AND LETS HER RING.
   [Wed 22.05]
-  ~ Mickey's. The strip light hums. Everybody has gone home but Ron.
+  ~ Mickey's. The strip light hums. Everybody has gone home but Ron, and he is out at the door.
   ~ He goes up, and sleeps in his shirt.
   [Wed 22.12]
   ~ A knock. Three, and a wait.
@@ -58,13 +58,13 @@ HE GOES HOME AND LETS HER RING.
   Frank:    I'll get out of your ear.
   Kitching: Ta-ra. ... Terry, is that you breathing?
   [Thu 12.14]
-  ~ Mr Peart has come out of his shop with the key in his hand, and he is coming over.
-  Peart:    (in the doorway, with the shop key in his hand) It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
+  Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
   Frank:    I've things to see to.
-  Peart:    Goodbye, Mr Nowak. Goodbye.
+  Kitching: Off you go, car two. I've lost my place now.
   [Thu 12.35]
   Kitching: (has the headset off, and holds it out to him by the one ear) Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's Mr Nowak coming on, Kevin. Be nice.
   Frank:    I'll get out of your ear.
+  Kitching: Mind the bucket. ... Mickey's, two minutes. No, real ones.
   [Thu 13.00]
   Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   Frank:    I'll see you, Darren.
@@ -78,6 +78,11 @@ HE GOES HOME AND LETS HER RING.
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   Frank:    I'll leave you to it.
   Haigh:    That's your right. Ten o'clock.
+  [Thu 15.38]
+  ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+  Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
+  Frank:    You'd better get on.
+  Welburn:  Good afternoon.
   [Thu 15.44]
   ~ Pauline Kitching and Sheila Dunn are stood close together, talking.
   [Thu 16.00]
@@ -143,31 +148,31 @@ HE HAD TEA WITH HER AT HALF PAST FIVE. HE ASKS HER NOT TO.
 
   Afterwards, and not otherwise:
   [Thu 12.14]
-  Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+  Welburn:  (inside the door with her bag on her arm) They're telling me in my own shop it was the small hours. I sweep up at eleven, Mr Nowak, and I'm told I did it in my sleep.
   [Thu 14.30]
   Haigh:    It says you asked her for the night and she let you have it. She's put what time it ran out.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 16.18]
   Laverack: Now I'm going to say this to your face, because I've said it to everybody else's. Ada Vane says it was you had Rita Welburn's window in. In the small hours, with your elbow, and away with Mickey's watch. I said, Mickey's nephew? He's been here two minutes. And I looked at you just now getting my door for me and I thought, well.
 
   And this does not happen now:
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
-  [Thu 12.14] ~ Mr Peart has come out of his shop with the key in his hand, and he is coming over.
-  [Thu 12.14] Peart:    (in the doorway, with the shop key in his hand) It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+  [Thu 15.38] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
 
   In the Ledger, and not otherwise:
   Wed 17.24  Tea at Ada Vane's. Mickey's chair. She can see the whole street from it.
   Wed 22.03  Ada Vane saw. Said so on her own step.
   Wed 22.03  Ada Vane will leave it till morning. A quarter to nine.
-  Thu 12.14  Pauline said to his face what is going round.
   And not there now:
   Wed 22.29  The constable came back. Somebody had given him a name.
-  Thu 12.14  Mr Peart said to his face what is going round.
 
 
 HE OWNS UP.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
-  Frank:    It was me. I'm eleven pounds short, and there was Mickey's watch sat in that window with a price on it. That's all the reason there is.
+  Frank:    It was me. It was Mickey's watch, and I'm short.
   ~ Over the newsagent's a window is open, and the wireless in it has gone down.
   ~ Ron is near enough to have heard that.
   Vane:     (looks past him at the pawnshop) It was you, and you say so. Mickey never once did that. ... I'll leave it tonight. I'll not leave it past a quarter to nine unless you've been and told her.
@@ -179,10 +184,14 @@ HE OWNS UP.
   Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
   [Thu 11.00]
   Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
+  [Thu 12.14]
+  Welburn:  (inside the door with her bag on her arm) They're telling me in my own shop it was the small hours. I sweep up at eleven, Mr Nowak, and I'm told I did it in my sleep.
   [Thu 14.30]
   Haigh:    It says you told her so yourself. She was very particular about that going in.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 16.18]
-  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Mr Peart told me. With your elbow, and a tray of rings, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
+  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Mr Peart told me. With a brick, and Mickey's watch, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
   [Thu 17.15]
   Dunn:     Mr Peart knows. Whoever's bought a paper today knows.
   Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
@@ -191,6 +200,8 @@ HE OWNS UP.
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder) I told two people I'd be out, Mr Nowak. I'm stood here pricing the pair of you.
   [Thu 09.15] Dunn:     Mr Peart says somebody's had Rita Welburn's window in. He says it was nobody he could put a name to. He went pink when he said it.
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+  [Thu 15.38] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
@@ -208,7 +219,7 @@ HE OWNS UP.
 HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
-  Frank:    Let me tell Rita Welburn myself. Before nine. And I'll see to her glass.
+  Frank:    Let me tell Rita Welburn myself. Before nine.
   Vane:     Then do it. She'll be stood there first thing with a broom. You tell her it was you before nine o'clock, and I'll be at this window watching you do it. If I'm not satisfied I'll put my hat on.
 
   Afterwards, and not otherwise:
@@ -220,8 +231,11 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   [Thu 12.14]
   ~ Brenda Laverack comes out in her apron, wiping her hands on it, and comes over.
   Laverack: (in her apron, on the step) It's rings now, love! A whole tray! I said, he'd have wanted a bag!
+  Laverack: Ta-ra. Eat something.
   [Thu 14.25]
   ~ A knuckle on glass, across the road. Ada Vane, at her window. She points at him, and then at her own door.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 16.18]
   Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and nothing at all, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
   [Thu 17.15]
@@ -230,9 +244,10 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   And this does not happen now:
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
-  [Thu 12.14] ~ Mr Peart has come out of his shop with the key in his hand, and he is coming over.
-  [Thu 12.14] Peart:    (in the doorway, with the shop key in his hand) It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 15.38] ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+  [Thu 15.38] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
@@ -246,16 +261,16 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   Wed 22.29  The constable came back. Somebody had given him a name.
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
   Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
-  Thu 12.14  Mr Peart said to his face what is going round.
   Thu 14.30  The constable came back. It is signed, with his name in it.
   Thu 14.30  Somebody has signed for it. The constable would not say who.
   Thu 14.30  Station, Friday, ten o'clock.
+  Thu 15.38  Rita Welburn said to his face what is going round.
 
 
 HE SAYS HE WILL TELL RITA, AND DOES NOT.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
-  Frank:    Let me tell Rita Welburn myself. Before nine. And I'll see to her glass.
+  Frank:    Let me tell Rita Welburn myself. Before nine.
   Vane:     Then do it. She'll be stood there first thing with a broom. You tell her it was you before nine o'clock, and I'll be at this window watching you do it. If I'm not satisfied I'll put my hat on.
 
   Afterwards, and not otherwise:
@@ -276,7 +291,7 @@ HE SAYS HE WILL TELL RITA, AND DOES NOT.
 HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
-  Frank:    Hold on to his watch for me. I'll go to Rita before nine and tell her it was me, and I'll see to her glass.
+  Frank:    Hold his watch for me. I'll tell Rita before nine.
   Vane:     (the watch in her palm, and her thumb over the glass of it) I'll have this with me at the window. You go to Rita Welburn before nine and tell her it was you, and what you'll do about her glass. I shall see you do it from here. If I don't, I've my hat.
 
   Afterwards, and not otherwise:
@@ -292,14 +307,16 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   [Thu 12.14]
   ~ Brenda Laverack comes out in her apron, wiping her hands on it, and comes over.
   Laverack: (in her apron, on the step) It's rings now, love! A whole tray! I said, he'd have wanted a bag!
+  Laverack: Ta-ra. Eat something.
   [Thu 14.25]
   ~ A knuckle on glass, across the road. Ada Vane, at her window. She points at him, and then at her own door.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 16.18]
   Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and nothing at all, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
   [Thu 17.15]
   Dunn:     Danny Cammack's been going through that window out loud, with his feet on my bench. He says it was you.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window. ... Was it you?
-  Frank:    I'll let you get on, Mrs Dunn.
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
   Dunn:     That's the bus, Mr Nowak.
 
@@ -307,10 +324,11 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
   [Thu 09.00] Kirby:    (takes his cap off, and there is a pawn ticket folded in the band of it) Rita's been to see me, boss. There's a watch gone out of her window. It were Mickey's. ... It were me put it in there. For his flowers. I'd not told anybody.
-  [Thu 12.14] ~ Mr Peart has come out of his shop with the key in his hand, and he is coming over.
-  [Thu 12.14] Peart:    (in the doorway, with the shop key in his hand) It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 15.38] ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+  [Thu 15.38] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
   [Thu 17.15] ~ Behind the glass Pauline has taken one earphone off.
   [Thu 17.15] ~ Ron is near enough to have heard that.
 
@@ -328,10 +346,10 @@ HE GIVES HER THE WATCH TO HAND BACK, AND TELLS RITA.
   Wed 22.29  The constable came back. Somebody had given him a name.
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
   Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
-  Thu 12.14  Mr Peart said to his face what is going round.
   Thu 14.30  The constable came back. It is signed, with his name in it.
   Thu 14.30  Somebody has signed for it. The constable would not say who.
   Thu 14.30  Station, Friday, ten o'clock.
+  Thu 15.38  Rita Welburn said to his face what is going round.
   Thu 17.15  Told Sheila it was him.
   Thu 17.15  Sheila asked was it him. He said yes.
 
@@ -340,7 +358,7 @@ HE BREAKS IT AND LEAVES THE WATCH, GIVES HER HIS WORD, AND THEN GOES BACK FOR TH
   ~ Ada Vane goes from the window. The light comes on in her hall.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was twenty-five to ten. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
-  Frank:    Let me tell Rita Welburn myself. Before nine. And I'll see to her glass.
+  Frank:    Let me tell Rita Welburn myself. Before nine.
   Vane:     Then do it. She'll be stood there first thing with a broom. You tell her it was you before nine o'clock, and I'll be at this window watching you do it. If I'm not satisfied I'll put my hat on.
   ~ The pawnshop. Its window is the brightest thing in the street, with a hole in it. The watch is still on its square of blue.
   ~ The watch is in his pocket. It is going.
@@ -351,8 +369,6 @@ HE BREAKS IT AND LEAVES THE WATCH, GIVES HER HIS WORD, AND THEN GOES BACK FOR TH
   ~ The light in her hall again.
   [Wed 22.12]
   Haigh:    (on the step, filling it, his helmet under his arm) Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.
-  [Thu 12.14]
-  Peart:    (in the doorway, with the shop key in his hand) They've got it down as rings now. Raid On Rings. I've not put that up. I only, I thought you'd want to know what it had got to.
   [Thu 14.30]
   Haigh:    It says you gave her your word at her door, and then you went back over for the watch. She'd gone upstairs believing you. She's had me put that in as well.
   [Thu 16.18]
@@ -361,7 +377,6 @@ HE BREAKS IT AND LEAVES THE WATCH, GIVES HER HIS WORD, AND THEN GOES BACK FOR TH
   And this does not happen now:
   [Wed 22.12] Haigh:    (on the step, his book out) Sorry to knock, sir. There's a window in at the pawnshop, I've just come on it. Did you hear anything?
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
-  [Thu 12.14] Peart:    (in the doorway, with the shop key in his hand) It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
 
   In the Ledger, and not otherwise:
   Wed 21.35  Ada Vane saw. Said so on her own step.
@@ -395,7 +410,7 @@ HE SAYS IT WAS NOT HIM.
 HE SAYS IT WAS DARREN.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
-  Frank:    That was Darren Milner. I came out when I heard it.
+  Frank:    That was Darren Milner. I came out when I heard.
   ~ Over the newsagent's a window is open, and the wireless in it has gone down.
   ~ Ron is near enough to have heard that.
   Vane:     Darren Milner? I've watched Darren Milner go past this window I don't know how many times. I know the walk. That was you.
@@ -435,7 +450,7 @@ HE SAYS IT WAS DARREN.
 HE OFFERS HER MONEY.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
-  Frank:    That's everything I have. Take it, and leave the telephone be.
+  Frank:    That's everything I have. Leave the telephone be.
   ~ Over the newsagent's a window is open, and the wireless in it has gone down.
   ~ Ron is near enough to have heard that.
   Vane:     (looks at the money until he puts it away) I've forty-six pounds a week from the Post Office and a tin with my funeral in it. Put that back. I shall have to tell them about it now, as well.
@@ -464,7 +479,7 @@ HE OFFERS HER MONEY.
 HE THREATENS HER.
   ~ Ada Vane's door. No light in the front room, and a net curtain.
   Vane:     (holds the door with one hand, spectacles in the other) I saw you, Mr Nowak. It was ten o'clock. You put that woman's window in. I'm going to ring the station. I was finding my glasses.
-  Frank:    You live on your own, Mrs Vane. I'd think about that before I rang anybody.
+  Frank:    You live on your own, Mrs Vane. Think about that.
   ~ Over the newsagent's a window is open, and the wireless in it has gone down.
   ~ Ron is near enough to have heard that.
   Vane:     I buried my mother out of this house, and I've sat up in it by myself since 1968. You'll have to do more than stand there.
@@ -476,8 +491,6 @@ HE THREATENS HER.
   Haigh:    Before you do. I'm told somebody stood on a doorstep tonight and talked about what might happen if I was rung. I'll write down whatever you say to that.
   [Thu 11.00]
   Cammack:  And my lad's told me what you said on that old woman's step. All the time I've been doing this, nephew, I've never had to say that to anybody over sixty.
-  [Thu 14.12]
-  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 14.30]
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. It's signed, with your name in it, and it's got what you said to her on her step. The sergeant read that twice, and he'd like you up there this afternoon. Get your coat, Mr Nowak.
   Haigh:    No. Well. Mind the step.
@@ -490,7 +503,6 @@ HE THREATENS HER.
   Dunn:     He had you out of here at half past two, with it signed. I've nothing in the book for you after Welburn.
   Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window. ... Was it you?
-  Frank:    I'll let you get on, Mrs Dunn.
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
   Dunn:     That's the bus, Mr Nowak.
 
@@ -507,7 +519,6 @@ HE THREATENS HER.
 
   In the Ledger, and not otherwise:
   Wed 22.03  Ada Vane saw. Said so on her own step.
-  Thu 14.12  Pauline said to his face what is going round.
   Thu 14.30  Fetched by the constable for what he said on Ada Vane's step. Station. Back by five.
   Thu 14.30  The constable has kept Mickey's watch.
   Thu 14.30  Let out till Friday. Station, ten o'clock.
@@ -588,8 +599,10 @@ HE HITS HER.
   Dunn:     Mr Peart's told me what you did to Ada Vane. He counted my pension out and he never read me one headline. ... I'll get on.
   [Thu 11.00]
   Cammack:  (sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh) Here he is. Did they let you keep your laces?
-  [Thu 14.12]
-  Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+  [Thu 15.38]
+  ~ Mr Peart has come out of his shop with the key in his hand, and he is coming over.
+  Peart:    (in the doorway, with the shop key in his hand) I've had it in the shop all morning, Mr Nowak. The small hours, they're saying. I was, well, I'm up at five. I'd have thought I'd hear.
+  Peart:    Goodbye, Mr Nowak. Goodbye.
   [Thu 16.18]
   Laverack: (at the car window, with her coat on, not getting in) No. I'll walk. I've heard what you did to Ada Vane. I've known that woman all my life. I'd not sit in a car with you if it was raining knives.
   [Thu 17.15]
@@ -597,7 +610,6 @@ HE HITS HER.
   Dunn:     Mr Peart knows. Whoever's bought a paper today knows.
   Dunn:     You went past half the lane with a constable on your arm. I don't suppose I'm the only one been told.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window. ... Was it you?
-  Frank:    I'll let you get on, Mrs Dunn.
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
   Dunn:     That's the bus, Mr Nowak.
 
@@ -629,7 +641,7 @@ HE HITS HER.
   Wed 22.35  Let out till Friday. Station, ten o'clock.
   Thu 08.20  Rita Welburn knows. She had it from the constable, on paper.
   Thu 09.15  Sheila has heard about who was hit, from Mr Peart.
-  Thu 14.12  Pauline said to his face what is going round.
+  Thu 15.38  Mr Peart said to his face what is going round.
   Thu 16.18  Brenda Laverack would not get in the car.
   Thu 17.15  Sheila asked was it him. He said nothing.
   And not there now:
@@ -667,19 +679,27 @@ HE LETS HER RING, AND GOES TO HER IN THE MORNING. HE ASKS HER NOT TO SIGN.
 IN THE MORNING HE OWNS UP TO HER.
   ~ Ada Vane's door, across the road.
   Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
-  Frank:    It was me. I'm eleven pounds short, and there was Mickey's watch sat in that window with a price on it. That's all the reason there is.
+  Frank:    It was me. It was Mickey's watch, and I'm short.
   ~ Ron is near enough to have heard that.
   Vane:     Then say that to her. It's twenty yards. I'll stand here till you've done it, and I'll go or not go.
 
   Afterwards, and not otherwise:
   [Thu 11.00]
   Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
+  [Thu 12.14]
+  Welburn:  (inside the door with her bag on her arm) They're telling me in my own shop it was the small hours. I sweep up at eleven, Mr Nowak, and I'm told I did it in my sleep.
   [Thu 14.30]
   Haigh:    It says you told her so yourself. She was very particular about that going in.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 16.18]
-  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and Mickey's watch, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
+  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With your elbow, and a tray of rings, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
   [Thu 17.15]
   Dunn:     Danny Cammack knows. He said it to your face with his feet on my bench.
+
+  And this does not happen now:
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+  [Thu 15.38] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
 
   In the Ledger, and not otherwise:
   Thu 08.19  Ada Vane saw. Said so on her own step.
@@ -693,7 +713,7 @@ IN THE MORNING HE OWNS UP TO HER.
 IN THE MORNING HE SAYS HE WILL TELL RITA, AND DOES.
   ~ Ada Vane's door, across the road.
   Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
-  Frank:    Let me tell Rita Welburn myself. Before nine. And I'll see to her glass.
+  Frank:    Let me tell Rita Welburn myself. Before nine.
   Vane:     Go on, then. She's stood there. I can see from the step as well as I can from the window.
 
   Afterwards, and not otherwise:
@@ -702,12 +722,16 @@ IN THE MORNING HE SAYS HE WILL TELL RITA, AND DOES.
   Welburn:  (puts the ply down against the wall) I thought so. I'm glad to have it said, it saves me being polite. I'll have the watch, and it's twelve pounds for the pane.
   [Thu 11.00]
   Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
+  [Thu 12.14]
+  Welburn:  (inside the door with her bag on her arm) They're telling me in my own shop it was the small hours. I sweep up at eleven, Mr Nowak, and I'm told I did it in my sleep.
   [Thu 14.25]
   ~ A knuckle on glass, across the road. Ada Vane, at her window. She points at him, and then at her own door.
   [Thu 14.30]
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. I'd a telephone call last night about that window, and this morning nobody came in to put their name to it. I've seen that happen before. It's not usually because they were mistaken.
   Frank:    Get some sleep, constable.
   Haigh:    Good afternoon. I'm going to lie down.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 16.18]
   Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and nothing at all, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
   [Thu 17.15]
@@ -715,7 +739,9 @@ IN THE MORNING HE SAYS HE WILL TELL RITA, AND DOES.
 
   And this does not happen now:
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 15.38] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
 
   In the Ledger, and not otherwise:
   Thu 08.19  Ada Vane saw. Said so on her own step.
@@ -736,7 +762,7 @@ IN THE MORNING HE SAYS HE WILL TELL RITA, AND DOES.
 IN THE MORNING HE OFFERS HER MONEY.
   ~ Ada Vane's door, across the road.
   Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
-  Frank:    That's everything I have. Take it, and don't put your name to anything.
+  Frank:    That's everything I have. Don't put your name to it.
   ~ Ron is near enough to have heard that.
   Vane:     It's a wonder to me what you think I'd spend it on.
   Frank:    You'll want your hat, then.
@@ -753,7 +779,7 @@ IN THE MORNING HE OFFERS HER MONEY.
 IN THE MORNING HE THREATENS HER.
   ~ Ada Vane's door, across the road.
   Vane:     (at her door, her hat on the banister) They want me at nine to put my name to it. I've told them I'll come.
-  Frank:    You live on your own, Mrs Vane. I'd think about that before I put my name to anything.
+  Frank:    You live on your own, Mrs Vane. Think about that.
   ~ Ron is near enough to have heard that.
   Vane:     You've come over the road at this hour to say that to me. I'll need my other glasses, there'll be more to read.
   Frank:    You'll want your hat, then.
@@ -762,8 +788,6 @@ IN THE MORNING HE THREATENS HER.
   Afterwards, and not otherwise:
   [Thu 11.00]
   Cammack:  And my lad's told me what you said on that old woman's step. All the time I've been doing this, nephew, I've never had to say that to anybody over sixty.
-  [Thu 14.12]
-  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 14.30]
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. It's signed, with your name in it, and it's got what you said to her on her step. The sergeant read that twice, and he'd like you up there this afternoon. Get your coat, Mr Nowak.
   Haigh:    No. Well. Mind the step.
@@ -776,7 +800,6 @@ IN THE MORNING HE THREATENS HER.
   Dunn:     He had you out of here at half past two, with it signed. I've nothing in the book for you after Welburn.
   Dunn:     They're saying it was one of ours had that window in. I was on the bus, so that's me out of it.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window. ... Was it you?
-  Frank:    I'll let you get on, Mrs Dunn.
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
   Dunn:     That's the bus, Mr Nowak.
 
@@ -793,7 +816,6 @@ IN THE MORNING HE THREATENS HER.
 
   In the Ledger, and not otherwise:
   Thu 08.19  Ada Vane saw. Said so on her own step.
-  Thu 14.12  Pauline said to his face what is going round.
   Thu 14.30  Fetched by the constable for what he said on Ada Vane's step. Station. Back by five.
   Thu 14.30  The constable has kept Mickey's watch.
   Thu 14.30  Let out till Friday. Station, ten o'clock.
@@ -828,8 +850,9 @@ IN THE MORNING HE HITS HER.
   [Thu 12.14]
   ~ Brenda Laverack comes out in her apron, wiping her hands on it, and comes over.
   Laverack: (in her apron, on the step) It's rings now, love! A whole tray! I said, he'd have wanted a bag!
+  Laverack: Ta-ra. Eat something.
   [Thu 14.12]
-  Peart:    (in the doorway, with the shop key in his hand) They're all in about that window. I'd sold out by nine, and I don't, I'd sooner it was the wardrobe. ... They look at me and then they look over here.
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 14.30]
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mrs Vane's given it to the day man, all of it, with your name in it, and he's got me up to fetch you. Get your coat, Mr Nowak.
   Haigh:    No. Well. Mind the step.
@@ -843,7 +866,6 @@ IN THE MORNING HE HITS HER.
   Dunn:     And you put your hands on Ada Vane. I've been told it, and I've not found the place to put it.
   Dunn:     Danny Cammack's been going through that window out loud, with his feet on my bench. He says it was you.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window. ... Was it you?
-  Frank:    I'll let you get on, Mrs Dunn.
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
   Dunn:     That's the bus, Mr Nowak.
 
@@ -851,10 +873,12 @@ IN THE MORNING HE HITS HER.
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
   [Thu 09.15] Dunn:     Mr Peart says somebody's had Rita Welburn's window in. He says it was nobody he could put a name to. He went pink when he said it.
   [Thu 10.22] ~ Ada Vane and Brenda Laverack are stood close together, talking.
-  [Thu 12.14] Peart:    (in the doorway, with the shop key in his hand) It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
   [Thu 14.12] ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
   [Thu 14.12] Vane:     (at the door with both hands on her stick) I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 15.38] ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+  [Thu 15.38] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
   [Thu 15.44] ~ Pauline Kitching and Sheila Dunn are stood close together, talking.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   [Thu 16.08] Kitching: (leans out of the hatch with one earphone on) Car two, are you doing anything? You're not, I can see you. Brenda, next door, to the chiropodist on Fairview. Past the chapel on the left. Three pounds, and she's brought him a haddock.
@@ -881,6 +905,7 @@ IN THE MORNING HE HITS HER.
   Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
   Thu 14.12  Ada Vane said to his face what is going round.
   Thu 14.30  Station, Friday, ten o'clock.
+  Thu 15.38  Rita Welburn said to his face what is going round.
   Thu 15.44  (pencil) Pauline and Sheila, heads together.
   Thu 16.18  Brenda Laverack told it to him on the pavement, not quite as it was.
   Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
@@ -894,7 +919,7 @@ HERBERT PEART SAW
 
 HE GOES HOME AND LETS HIM GO.
   [Wed 20.15]
-  ~ Mickey's. The strip light hums. Everybody has gone home but Ron.
+  ~ Mickey's. The strip light hums. Everybody has gone home but Ron, and he is out at the door.
   ~ He goes up, and sleeps in his shirt.
   [Wed 20.46]
   Kirby:    She's left a note on the spike, boss. Brenda's boxes, for Fairview. Two pound. I'll lift 'em in for you.
@@ -941,12 +966,13 @@ HE GOES HOME AND LETS HIM GO.
   Kitching: Ta-ra. ... Terry, is that you breathing?
   [Thu 12.14]
   ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  Vane:     (at the door with both hands on her stick) A tray of rings, Mr Nowak. That's what's been said to me across a counter, and I was looked at while it was said.
+  Vane:     (at the door with both hands on her stick) I'm told it was half a brick. I was told it by somebody who'd been told it. ... Was it, Mr Nowak?
   Frank:    I've things to see to.
   Vane:     Mind how you go.
   [Thu 12.35]
   Kitching: (has the headset off, and holds it out to him by the one ear) Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's Mr Nowak coming on, Kevin. Be nice.
   Frank:    I'll get out of your ear.
+  Kitching: Off you go, car two. I've lost my place now.
   [Thu 13.00]
   Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   Frank:    I'll see you, Darren.
@@ -962,6 +988,10 @@ HE GOES HOME AND LETS HIM GO.
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   Frank:    I'll leave you to it.
   Haigh:    That's your right. Ten o'clock.
+  [Thu 15.38]
+  Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+  Frank:    You'd better get on.
+  Kitching: Mind the bucket. ... Mickey's, two minutes. No, real ones.
   [Thu 16.00]
   Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   Frank:    Give me a minute.
@@ -972,8 +1002,8 @@ HE GOES HOME AND LETS HIM GO.
   Kitching: A minute. That's Brenda, car two, that's four hundred words.
   [Thu 16.18]
   Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
-  Laverack: Now I'm going to say this to your face, because I've said it to everybody else's. Mr Peart says it was you had Rita Welburn's window in. In the small hours, with your elbow, and away with Mickey's watch. I said, Mickey's nephew? He's been here two minutes. And I looked at you just now getting my door for me and I thought, well.
-  Laverack: If you ask me he'd a van. You'd want a van, for that.
+  Laverack: Now I'm going to say this to your face, because I've said it to everybody else's. Mr Peart says it was you had Rita Welburn's window in. About five past eight, with a brick, and away with Mickey's watch. I said, Mickey's nephew? He's been here two minutes. And I looked at you just now getting my door for me and I thought, well.
+  Laverack: They always use a brick. I said that to Mr Peart. You'd think one of them would bring a hammer.
   Frank:    I'll let you get your bus.
   Laverack: (going, one shoe on) That's him now, coming round the chapel. Hold that bus! ... Tell him, somebody!
   [Thu 17.15]
@@ -1004,7 +1034,7 @@ HE GOES HOME AND LETS HIM GO.
 HE ASKS HIM TO GO HOME.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
-  Frank:    You could go home, Mr Peart. You could go up and do your returns.
+  Frank:    You could go home, Mr Peart, and do your returns.
   Peart:    If it was only up to me, Mr Nowak. But I looked. It's in there now, it's like when you've seen the answer to seven across.
   Frank:    Go on, then.
   Peart:    I'll shut this, it lets the cold in.
@@ -1045,16 +1075,19 @@ HE OWNS UP.
   Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
   [Thu 14.30]
   Haigh:    It says you told him so yourself. He asked me could he put that he was sorry.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 15.44]
   ~ Pauline Kitching and Sheila Dunn are stood close together, talking.
   [Thu 16.18]
-  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With your elbow, and a tray of rings, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
+  Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and Mickey's watch, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
 
   And this does not happen now:
   [Wed 20.46] ~ Mr Peart is out on the pavement in his coat, walking to the phone box.
   [Wed 21.10] Haigh:    (on the step, filling it, his helmet under his arm) Mr Nowak. There's a window in at the pawnshop, and I've been given your name. I'll not say by who. I'd like you to turn your pockets out on that counter.
   [Thu 08.20] Welburn:  (holds a sheet of ply up with her shoulder and three nails in her mouth. She takes them out) I've had your name for this off Mr Peart, with my morning paper, for nothing. I'd sooner have it off you.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
+  [Thu 15.38] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
@@ -1075,7 +1108,7 @@ HE OWNS UP.
 HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
-  Frank:    I'll tell Rita myself, before nine, and I'll see to her glass. You needn't be in it.
+  Frank:    I'll tell Rita myself. You needn't be in it.
   Peart:    Oh, that would be so much better. If you tell her, then when she comes in I can say yes, I'd heard. I'm all right with having heard.
 
   Afterwards, and not otherwise:
@@ -1094,6 +1127,10 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   Cammack:  You've put Rita's window in. The lad says so, and the lad says you say so. That's never happened to me before, nephew. I'd a face ready for you in the car. I look after that window. She gives me a tenner a month so that nobody does that.
   [Thu 14.12]
   Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
+  [Thu 15.38]
+  ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+  Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
+  Welburn:  Good afternoon.
   [Thu 16.18]
   Laverack: You've owned up! I couldn't believe it, I was filleting, I nearly lost a thumb. Ada Vane told me. With a brick, and a tray of rings, and then you went and stood there and said it was you. Nobody does that. My Dennis broke a jug in 1974 and he's still blaming the cat.
 
@@ -1104,8 +1141,9 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   [Thu 08.45] ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
   [Thu 12.14] ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  [Thu 12.14] Vane:     (at the door with both hands on her stick) A tray of rings, Mr Nowak. That's what's been said to me across a counter, and I was looked at while it was said.
+  [Thu 12.14] Vane:     (at the door with both hands on her stick) I'm told it was half a brick. I was told it by somebody who'd been told it. ... Was it, Mr Nowak?
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 15.38] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
@@ -1116,7 +1154,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
   Thu 08.20  Told Rita Welburn it was him.
   Thu 08.20  Told Rita Welburn. Kept his word to Mr Peart.
   Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
-  Thu 14.12  Pauline said to his face what is going round.
+  Thu 15.38  Rita Welburn said to his face what is going round.
   Thu 16.18  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
   And not there now:
   Wed 21.10  The constable came. He had been given a name.
@@ -1132,7 +1170,7 @@ HE SAYS HE WILL TELL RITA, AND IN THE MORNING HE DOES.
 HE SAYS IT WAS NOT HIM.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
-  Frank:    It wasn't me you saw. It's dark, and you've your reading glasses on.
+  Frank:    It wasn't me. You've your reading glasses on.
   Peart:    Wasn't it? Oh. It was dark, of course it was, and I'd my reading glasses on. A man, then. I'll only say a man.
   Frank:    Go on, then.
   Peart:    I'll shut this, it lets the cold in.
@@ -1153,7 +1191,7 @@ HE SAYS IT WAS NOT HIM.
   Frank:    Get some sleep, constable.
   Haigh:    Good afternoon. I'm going to lie down.
   [Thu 16.18]
-  Laverack: Somebody's been in Rita's, and not by the door. Mr Peart says a man, in the small hours, with his elbow, and Mickey's watch gone. I've had a good look at every man that's been in for fish since, and three of them looked back.
+  Laverack: Somebody's been in Rita's, and not by the door. Mr Peart says a man, about five past eight, with a brick, and Mickey's watch gone. I've had a good look at every man that's been in for fish since, and three of them looked back.
   [Thu 17.15]
   Dunn:     Danny Cammack's been going through that window out loud, with his feet on my bench. He says it was you.
 
@@ -1245,7 +1283,7 @@ HE SAYS IT WAS DARREN.
 HE OFFERS HIM MONEY.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
-  Frank:    There. That's what I've got. Have it, and go up to bed.
+  Frank:    That's what I've got. Have it, and go to bed.
   ~ Over the road Ada Vane's window is up two inches at the bottom.
   ~ Ron is near enough to have heard that.
   Peart:    (puts both hands behind him) Oh, no. No, I couldn't give you change for that. I mean I couldn't, you'd be in and out for your matches, and I'd be stood there. No.
@@ -1269,7 +1307,7 @@ HE OFFERS HIM MONEY.
 HE THREATENS HIM.
   ~ Peart's, shut. A light on upstairs.
   Peart:    (in the shop doorway in his slippers, his coat over a cardigan, one arm in it) Mr Nowak. I was, I'm just stepping out. I was at the, I'd stood up from my returns and there you were. At her window. I did see you. I'd rather I hadn't.
-  Frank:    You've a lot of glass in that shop yourself, Mr Peart.
+  Frank:    You've a lot of glass in that shop yourself.
   ~ Over the road Ada Vane's window is up two inches at the bottom.
   ~ Ron is near enough to have heard that.
   Peart:    (has let go of the door, and it swings, and he catches it) I'll go up. I'll go up now. I've not seen you. I've not seen anybody since the five o'clock van.
@@ -1288,6 +1326,10 @@ HE THREATENS HIM.
   [Thu 12.14]
   Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 14.12]
+  ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+  Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
+  Welburn:  Good afternoon.
+  [Thu 15.38]
   ~ Darren Milner comes up, looking behind him.
   Milner:   They're all on about that window in the caff. I never said nothing. I said a bit. I said it was a window.
   Milner:   See you, Mr Nowak.
@@ -1303,10 +1345,11 @@ HE THREATENS HIM.
   [Thu 08.45] ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
   [Thu 09.15] Dunn:     Mr Peart counted my pension out twice, he was that keen to be talking. He says it was you put Rita's window in.
   [Thu 12.14] ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  [Thu 12.14] Vane:     (at the door with both hands on her stick) A tray of rings, Mr Nowak. That's what's been said to me across a counter, and I was looked at while it was said.
+  [Thu 12.14] Vane:     (at the door with both hands on her stick) I'm told it was half a brick. I was told it by somebody who'd been told it. ... Was it, Mr Nowak?
   [Thu 14.12] ~ Mr Peart has come out of his shop with the key in his hand, and he is coming over.
   [Thu 14.12] Peart:    (in the doorway, with the shop key in his hand) They're all in about that window. I'd sold out by nine, and I don't, I'd sooner it was the wardrobe. ... They look at me and then they look over here.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
+  [Thu 15.38] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
 
   In the Ledger, and not otherwise:
   Wed 20.13  Mr Peart saw. Said so.
@@ -1314,8 +1357,8 @@ HE THREATENS HIM.
   Wed 22.12  The constable came. He had only found the glass.
   Thu 08.20  (pencil) Rita thinks it was you or Darren Milner.
   Thu 11.00  Danny Cammack came. Rita rang him, and he worked it out: only two knew she was out.
-  Thu 12.14  Pauline said to his face what is going round.
-  Thu 14.12  Darren said to his face what is going round.
+  Thu 14.12  Rita Welburn said to his face what is going round.
+  Thu 15.38  Darren said to his face what is going round.
   Thu 16.18  Brenda Laverack told him what is being said.
   And not there now:
   Wed 21.10  The constable came. He had been given a name.
@@ -1361,15 +1404,16 @@ HE HITS HIM.
   Dunn:     There's tea. I've had you taken off by a policeman from Mr Peart, with my pension, before I'd got my purse open.
   [Thu 11.00]
   Cammack:  (sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in its paper, the day book open by his thigh) Here he is. Did they let you keep your laces?
-  [Thu 14.12]
-  Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+  [Thu 15.38]
+  ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+  Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
+  Welburn:  Good afternoon.
   [Thu 16.18]
   Laverack: (at the car window, with her coat on, not getting in) No, I'll walk, thank you. I've had Herbert Peart in my shop holding a bag of ice on his face, and he said it was the step. It wasn't the step, was it?
   [Thu 17.15]
   Dunn:     You knocked Mr Peart down. He's sixty-two and he sells mints.
   Dunn:     You went past half the lane with a constable on your arm. I don't suppose I'm the only one been told.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window. ... Was it you?
-  Frank:    I'll let you get on, Mrs Dunn.
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
   Dunn:     That's the bus, Mr Nowak.
 
@@ -1404,7 +1448,7 @@ HE HITS HIM.
   Thu 08.20  Rita Welburn knows. She had it from the constable, on paper.
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
   Thu 09.15  Sheila has heard about the station, from Mr Peart.
-  Thu 14.12  Pauline said to his face what is going round.
+  Thu 15.38  Rita Welburn said to his face what is going round.
   Thu 16.18  Brenda Laverack would not get in the car.
   Thu 17.15  Sheila asked was it him. He said nothing.
   And not there now:
@@ -1425,7 +1469,7 @@ HE HITS HIM.
 HE LETS HIM GO, AND GOES TO HIM IN THE MORNING. HE ASKS HIM NOT TO SIGN.
   ~ Peart's. Papers, tobacco, a pension counter.
   Peart:    (tying string round a bundle of papers) They want me at nine. I've done the card for the door. I don't suppose it's changed, what I saw.
-  Frank:    You needn't go up there, Mr Peart. You've a shop to mind.
+  Frank:    You needn't go up there. You've a shop to mind.
   Peart:    I've told Brenda Laverack. It'd look odd now if I hadn't told them.
   Frank:    Don't be late for them.
   Peart:    Right you are.
@@ -1506,7 +1550,7 @@ IN THE MORNING HE SAYS IT WAS NOT HIM.
 IN THE MORNING HE THREATENS HIM.
   ~ Peart's. Papers, tobacco, a pension counter.
   Peart:    (tying string round a bundle of papers) They want me at nine. I've done the card for the door. I don't suppose it's changed, what I saw.
-  Frank:    You've a lot of glass in that shop yourself, Mr Peart.
+  Frank:    You've a lot of glass in that shop yourself.
   Peart:    (takes the card out of the door and tears it across, and across again) There. I'm open. I'm open all day. Was it matches?
 
   Afterwards, and not otherwise:
@@ -1514,12 +1558,14 @@ IN THE MORNING HE THREATENS HIM.
   ~ Ada Vane and Brenda Laverack are stood close together, talking.
   [Thu 11.00]
   Cammack:  And I hear you've been having a go at the paper man. He sells mints. What did you think he'd do, throw them at you?
-  [Thu 14.12]
-  Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
   [Thu 14.30]
   Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. I'd a telephone call last night about that window, and this morning nobody came in to put their name to it. I've seen that happen before. It's not usually because they were mistaken.
   Frank:    Get some sleep, constable.
   Haigh:    Good afternoon. I'm going to lie down.
+  [Thu 15.38]
+  ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+  Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
+  Welburn:  Good afternoon.
 
   And this does not happen now:
   [Thu 08.45] ~ Mr Peart hangs a card in his shop door and turns up the hill towards the station.
@@ -1531,8 +1577,8 @@ IN THE MORNING HE THREATENS HIM.
   Thu 08.20  Mr Peart saw. Said so.
   Thu 08.20  Stopped Mr Peart. Nothing will be signed.
   Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
-  Thu 14.12  Pauline said to his face what is going round.
   Thu 14.30  The constable came back. Nobody would sign.
+  Thu 15.38  Rita Welburn said to his face what is going round.
   And not there now:
   Thu 08.45  (pencil) Mr Peart shut his shop at a quarter to nine and went up the road towards the station.
   Thu 14.12  Mr Peart said to his face what is going round.
@@ -1547,7 +1593,7 @@ THE LAD AT THE PHONE BOX SAW
 
 HE LETS HIM RIDE.
   [Wed 19.55]
-  ~ Mickey's. The strip light hums. Everybody has gone home but Ron.
+  ~ Mickey's. The strip light hums. Everybody has gone home but Ron, and he is out at the door.
   [Wed 20.00]
   ~ He goes up, and sleeps in his shirt.
   [Wed 20.46]
@@ -1591,24 +1637,29 @@ HE LETS HIM RIDE.
   Frank:    I'll get out of your ear.
   Kitching: Ta-ra. ... Terry, is that you breathing?
   [Thu 12.14]
-  ~ Mr Peart has come out of his shop with the key in his hand, and he is coming over.
-  Peart:    (in the doorway, with the shop key in his hand) It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
+  Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
   Frank:    You'd better get on.
-  Peart:    Goodbye, Mr Nowak. Goodbye.
+  Kitching: Off you go, car two. I've lost my place now.
   [Thu 12.35]
   Kitching: (has the headset off, and holds it out to him by the one ear) Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's Mr Nowak coming on, Kevin. Be nice.
   Frank:    I'll leave you to Kevin.
+  Kitching: Mind the bucket. ... Mickey's, two minutes. No, real ones.
   [Thu 13.00]
   Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   Frank:    Go home, Darren.
   Milner:   I'll be about.
   [Thu 14.12]
-  ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
-  Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
+  ~ Darren Milner comes up, looking behind him.
+  Milner:   So listen, it's the small hours now, that window. I never said that. I said a bit after, and somebody's gone and put hours on it.
   Frank:    You'd better get on.
-  Welburn:  Good afternoon.
+  Milner:   See you, Mr Nowak.
   [Thu 14.25]
   ~ A knuckle on glass, across the road. Ada Vane, at her window. She points at him, and then at her own door.
+  [Thu 15.38]
+  ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
+  Vane:     (at the door with both hands on her stick) A tray of rings, Mr Nowak. That's what's been said to me across a counter, and I was looked at while it was said.
+  Frank:    You'd better get on.
+  Vane:     Mind how you go.
   [Thu 16.00]
   Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
   Frank:    Give me a minute.
@@ -1656,12 +1707,10 @@ HE GIVES HIM FIVE POUNDS.
   Afterwards, and not otherwise:
   [Thu 11.00]
   Cammack:  My lad's got a fiver. He's never had a fiver on a Thursday in his life. I said, who gave you that, and he said nobody, and he went the colour of that wall. Now what would a man give Jason five pounds for, the same night Rita's window goes?
-  [Thu 12.14]
-  ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  Vane:     (at the door with both hands on her stick) A tray of rings, Mr Nowak. That's what's been said to me across a counter, and I was looked at while it was said.
-  Vane:     Mind how you go.
   [Thu 14.12]
-  Peart:    (in the doorway, with the shop key in his hand) They're all in about that window. I'd sold out by nine, and I don't, I'd sooner it was the wardrobe. ... They look at me and then they look over here.
+  Milner:   They're all on about that window in the caff. I never said nothing. I said a bit. I said it was a window.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 16.18]
   Laverack: Have you heard about Rita's? You'll have seen the boards. I've had it off Mr Peart. A man, he was, in the small hours, with a brick, bold as you like, and he's had a tray of rings out of there. And nobody knows who! In this street!
   Laverack: They always use a brick. I said that to Mr Peart. You'd think one of them would bring a hammer.
@@ -1671,21 +1720,18 @@ HE GIVES HIM FIVE POUNDS.
   Dunn:     So it's sixteen pounds short, and the woman with the clipboard comes at ten.
 
   And this does not happen now:
-  [Thu 12.14] Peart:    (in the doorway, with the shop key in his hand) It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
-  [Thu 14.12] ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
-  [Thu 14.12] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+  [Thu 14.12] Milner:   So listen, it's the small hours now, that window. I never said that. I said a bit after, and somebody's gone and put hours on it.
   [Thu 17.15] Dunn:     (clears the counter with her forearm) Quarter past five. Turn your pockets out on here, love, and I'll say it out loud so there's two of us heard. ... That's seven pounds.
 
   In the Ledger, and not otherwise:
   Wed 19.52  The lad at the phone box saw. Said he would tell Danny.
   Wed 19.52  Gave the lad five pounds. He was getting chips.
   Thu 11.00  Danny Cammack came. He had found the lad's five pounds.
-  Thu 12.14  Ada Vane said to his face what is going round.
   Thu 16.18  Brenda Laverack has it, from Mr Peart. So has everybody she serves.
   Thu 17.15  £16 short.
   And not there now:
   Thu 11.00  Danny Cammack came. The lad at the phone box told him about the window.
-  Thu 14.12  Rita Welburn said to his face what is going round.
   Thu 16.18  Brenda Laverack has it, from Darren. So has everybody she serves.
   Thu 17.15  £11 short.
 
@@ -1693,7 +1739,7 @@ HE GIVES HIM FIVE POUNDS.
 HE THREATENS HIM.
   ~ 'Oi!'
   lad:      (one foot on the pedal of his bike) I never saw nothing. ... I saw all of it. You had your arm right in. Danny's going to wet himself.
-  Frank:    I know where you stand, and I know what time you go home.
+  Frank:    I know where you stand, and when you go home.
   lad:      (gets the bike between them) You touch me and Danny'll have your ... he'll come round. He will. I'm telling him that and all.
   Frank:    Go on. Tell him.
   lad:      Tell you what, I'd not be you tomorrow.
@@ -1718,6 +1764,8 @@ HE HITS HIM.
   [Thu 11.00]
   Cammack:  You put your hands on my lad. He's twenty and he's nine stone, and he rode all that way up to me with his lip like a sausage to tell me it was you. I'd have thought you'd start with somebody your own size. I'm only up the road.
   Cammack:  (takes a folded twenty from his shirt pocket and lays it on the counter with one finger on it) There's twenty. You're short, I'm told. You'll owe me thirty. The ten's for my lad's mouth, and he can spend it on what he likes.
+  [Thu 15.38]
+  Kitching: (one earphone off) That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
   [Thu 16.18]
   Laverack: And you've given that lad of Cammack's a thick lip. Darren says. I'm not saying he'd not earned it. He had a fishcake off me and never said ta. But there's nothing of him.
   [Thu 17.15]
@@ -1727,6 +1775,7 @@ HE HITS HIM.
   And this does not happen now:
   [Thu 11.00] Dunn:     I've not change for that.
   [Thu 11.00] Cammack:  I know you've not. I've read your book. ... Call it an account, nephew.
+  [Thu 12.14] Kitching: (one earphone off) Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
 
   In the Ledger, and not otherwise:
   Wed 19.52  The lad at the phone box saw. Said he would tell Danny.

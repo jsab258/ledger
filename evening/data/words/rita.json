@@ -403,6 +403,15 @@
   {"id":"rita.named.open.1","b":"named.open","if":"k:blame","t":"I'm told it was me. For the insurance. ... I've not got insurance, Mr Nowak. I've got a hammer.","c":"k:blame"},
   {"id":"rita.matter.watch.1","b":"matter.watch","if":"w:window","d":"inside the door with her bag on her arm","t":"You asked about that watch. So has somebody else since, and he'd clean hands. I've moved it to the back of the window. I've not said why, and I'm not saying who."},
   {"id":"rita.ask.brick.1","b":"ask.brick","if":"brickdone !broken","t":"It's a pound's worth of brick, that. I've had offers. ... I know whose it was, Mr Nowak. I've only not said it."},
-  {"id":"rita.ask.rings.1","b":"ask.rings","if":"broken","t":"There's not a ring gone, Mr Nowak. I count them out and I count them in. Who's telling you rings?","c":"k:window"}
+  {"id":"rita.ask.rings.1","b":"ask.rings","if":"broken","t":"There's not a ring gone, Mr Nowak. I count them out and I count them in. Who's telling you rings?","c":"k:window"},
+  {"id":"rita.tail.any.1","b":"tail.any","d":"not unfriendly","t":"What's it to you, Mr Nowak?"},
+  {"id":"rita.tail.any.2","b":"tail.any","d":"weighs it","t":"What would it be worth to you to know?"},
+  {"id":"rita.tail.any.3","b":"tail.any","d":"flat","t":"I don't give that away, Mr Nowak."},
+  {"id":"rita.tail.fair.1","b":"tail.fair","d":"shrugs","t":"Well, that's how it is, Mr Nowak."},
+  {"id":"rita.ask.lends.1","b":"ask.lends","d":"has said it ten thousand times","t":"You bring me a thing and I give you part of it. You bring me the money and the fortnight, and I give you the thing."},
+  {"id":"rita.ask.fortnight.1","b":"ask.fortnight","t":"It's what I have for minding it, Mr Nowak. So much a fortnight, and that one's had a few."},
+  {"id":"rita.ask.suit.3","b":"ask.suit","if":"!suitpledged !glasspaid k:frank|k:owned","t":"Five, as a rule. Not off you, Mr Nowak, not with my window the way it is. You pay me for the glass and then ask me.","p":3},
+  {"id":"rita.pledge.no.4","b":"pledge.no","if":"k:frank|k:owned","t":"You pay for the glass first, Mr Nowak. Then I'll look at a suit."},
+  {"id":"rita.truth.known.1","b":"truth.known","t":"You've said, Mr Nowak. I heard it the first time."}
  ]
 }

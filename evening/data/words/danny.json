@@ -291,6 +291,14 @@
   {"id":"danny.tail.dead.2","b":"tail.dead","t":"You'd have to have caught him at it, nephew. I never did."},
   {"id":"danny.tail.bid.1","b":"tail.bid","t":"Since you ask so nicely, nephew."},
   {"id":"danny.alibi.yes.1","b":"alibi.yes","t":"In bed. On your own? ... That's a shame, nephew. It's always better with a witness."},
-  {"id":"danny.alibi.no.1","b":"alibi.no","t":"That's a lovely story, nephew. It's the wrong time of night, but it's lovely.","c":"k:window"}
+  {"id":"danny.alibi.no.1","b":"alibi.no","t":"That's a lovely story, nephew. It's the wrong time of night, but it's lovely.","c":"k:window"},
+  {"id":"danny.tail.any.1","b":"tail.any","d":"amused","t":"What do you want to know that for, nephew?"},
+  {"id":"danny.tail.any.2","b":"tail.any","d":"chewing","t":"Ooh, you do ask them, nephew."},
+  {"id":"danny.tail.any.3","b":"tail.any","d":"enjoys it","t":"I'd tell you, nephew, and then where would I be?"},
+  {"id":"danny.tail.fair.1","b":"tail.fair","d":"tips his head","t":"Well, there you go, nephew."},
+  {"id":"danny.ask.hisprice.1","b":"ask.hisprice","if":"talk:counter","d":"easy, and he means it","t":"What do I want for it? Nothing, nephew. I'll think of something, and you'll remember you had it."},
+  {"id":"danny.ask.hisprice.2","b":"ask.hisprice","if":"talk:counter","t":"You might have to move a box for me one night. You might not. That's what's nice about it."},
+  {"id":"danny.ask.hisprice.3","b":"ask.hisprice","if":"talk:counter","t":"I don't lend, nephew. I give, and I remember. It comes to the same, only nobody writes it down."},
+  {"id":"danny.truth.known.1","b":"truth.known","t":"You've told me, nephew. I liked it the first time."}
  ]
 }

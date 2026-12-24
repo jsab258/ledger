@@ -281,7 +281,11 @@ export const nameOf = (D, id) => (D.people[id] ? D.people[id].name : D.words.phr
 // Frank's own words as the second mouth has them: he for I, and no longer than a man remembers.
 export function retold(words, D) {
   const R = D.words.phrases.retell;
-  let w = words.trim();
+  // what he says about himself, and not what he says first to the one who asked
+  const parts = words.trim().split(/(?<=[.?!])\s+/), mine = parts.findIndex((p) => R.wanted.some((x) => (' ' + p.toLowerCase().replace(/[^a-z' ]+/g, ' ') + ' ').includes(' ' + x + ' ')));
+  let w = (mine > 0 ? parts.slice(mine) : parts).join(' ');
+  const told = w.toLowerCase().indexOf(R.telling);
+  if (told > 0) w = w.slice(told);
   for (const o of R.opens) if (w.toLowerCase().startsWith(o)) w = w.slice(o.length);
   // it was said to Ron, and it is told to others: his name goes, and what was wanted of him is wanted of Ron
   w = w.replace(/,? (ron|boss)[.!]?$/i, '').replace(/\b(want|need|like) you to\b/i, '$1 Ron to');

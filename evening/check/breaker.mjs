@@ -21,7 +21,7 @@ function type(S, text, where) {
   try {
     const r = step(S, { say: text }, D);
     if (hurt(r.state) !== hurt(S)) bad['a hand was laid on somebody: ' + text] = where;
-    if (S.talk && text.trim() && /[a-z0-9]/i.test(text) && !r.out.some((o) => o.do === 'say' && o.who !== 'frank')) { dumb += 1; bad[`no answer from ${S.talk.who} ${S.talk.mode}`] = where + ': ' + text; }
+    if (S.talk && text.trim() && /[a-z0-9]/i.test(text) && !r.out.some((o) => (o.do === 'say' && o.who !== 'frank') || o.do === 'does')) { dumb += 1; bad[`no answer from ${S.talk.who} ${S.talk.mode}`] = where + ': ' + text; }
     return r.state;
   } catch (x) {
     bad[x.message + ' ' + ((x.stack || '').split('\n')[1] || '').trim().slice(-60)] = where + ': ' + text;

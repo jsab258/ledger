@@ -348,6 +348,12 @@
   {"id":"brenda.over.window.4","b":"over.window","t":"Somebody from this end, they say! And I looked, and there's only four of us at this end!","c":"k:window","p":-1},
   {"id":"brenda.matter.salt.1","b":"matter.salt","d":"in her apron, on the step","t":"You asked about them shoes, and I've not slept! ... He'd a flask filled off me, them nights. Two cups. And he never once brought one back dirty, he'd rinsed it in the sea!"},
   {"id":"brenda.matter.none.1","b":"matter.none","d":"in her apron, on the step","t":"You've not asked, have you? About Mickey? Everybody's waiting for you to ask, love! I'd something all ready!"},
-  {"id":"brenda.ask.lamps.1","b":"ask.lamps","t":"With his lamps off! In the dark! By himself! ... Oh, love. I'd have gone and sat with him."}
+  {"id":"brenda.ask.lamps.1","b":"ask.lamps","t":"With his lamps off! In the dark! By himself! ... Oh, love. I'd have gone and sat with him."},
+  {"id":"brenda.tail.any.1","b":"tail.any","d":"leans in","t":"Ooh, why, what have you heard?"},
+  {"id":"brenda.tail.any.2","b":"tail.any","d":"laughs","t":"Don't ask me that, love, I'll only tell you!"},
+  {"id":"brenda.tail.any.3","b":"tail.any","d":"laughs at herself","t":"Now you've got me thinking, and I don't like it!"},
+  {"id":"brenda.tail.fair.1","b":"tail.fair","d":"agrees with all of it","t":"Well, that's it, love, isn't it!"},
+  {"id":"brenda.ask.four.1","b":"ask.four","if":"thu","t":"Four o'clock, love, up to the feet man! Three pounds, and don't you be late, he does them in a temper!"},
+  {"id":"brenda.truth.known.1","b":"truth.known","t":"You've told me, love! I've told everybody!"}
  ]
 }

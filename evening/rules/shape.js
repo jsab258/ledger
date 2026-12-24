@@ -7,11 +7,24 @@ const inside = (s, list) => list.some((p) => s.includes(' ' + p + ' '));
 // The part of it that wants an answer: the last sentence that asks, and else the last one he says.
 export function clauseOf(text, R) {
   const parts = text.split(/(?<=[.?!])\s+/).filter((x) => /[a-z]/i.test(x)), H = R.shape;
-  const asks = (x) => x.trim().endsWith('?') || starts(withoutCalls(x, R), H.asks);
+  const asks = (x) => asksHere(x, R);
   const asked = parts.filter(asks), last = asked[asked.length - 1], before = asked[asked.length - 1 - 1];
   // 'have you never driven anything? not even at the docks?' is the first of the two
   if (before && starts(plain(last), H.onlyAdds) && plain(last).trim().split(' ').length <= H.fewWords) return before;
-  return last || parts[parts.length - 1] || text;
+  // 'soft? try me and see': the first is only the other one's word, and he goes on from there
+  const end = parts[parts.length - 1];
+  if (last && end !== last && plain(last).trim().split(' ').length <= H.echoWords && !starts(plain(last), H.asks)) return end;
+  return last || end || text;
+}
+// 'I'll sit with him, all right?' asks nothing: the last words of it only want a nod.
+const asksHere = (x, R) => { const s = withoutCalls(x, R), H = R.shape, nod = H.nods.find((p) => s.endsWith(' ' + p + ' ') && s !== ' ' + p + ' '); return (starts(s, H.asks) && !starts(s, H.asksNot)) || (x.trim().endsWith('?') && !(nod && /[,.!]\s*[a-z ]+\?$/i.test(x.trim()))); };
+// He types what he does, and not what he says: I turn the card round, (nods), Frank looks out of the window.
+export function deedIn(text, R) {
+  const raw = text.trim(), he = (p, w) => ['i ', 'i ' + R.deedWords.find((x) => p.startsWith(' i ' + x + ' ')) + ' '].some((b) => p.startsWith(' ' + b + w + ' ')) || p.startsWith(' frank ' + w.replace(/^\S+/, (v) => v + 's') + ' ');
+  if (/^[(*[].+[)*\]]$/.test(raw)) return true;
+  if (raw.includes('?') || inside(plain(raw), R.shape.yours)) return false;
+  const parts = raw.split(/(?<=[.!])\s+/).filter((x) => /[a-z]/i.test(x));
+  return !!parts.length && parts.every((x) => R.deeds.some((w) => he(plain(x), w)));
 }
 // Without the well and the so and the name it begins with.
 export function withoutCalls(x, R) {
@@ -23,11 +36,23 @@ export function withoutCalls(x, R) {
   }
   return s;
 }
-export const asksIn = (text, R) => { const c = clauseOf(text, R); return c.trim().endsWith('?') || starts(withoutCalls(c, R), R.shape.asks); };
+export const asksIn = (text, R) => { const c = clauseOf(text, R); return asksHere(c, R); };
+// What a sentence is that asks nothing.
+function ofSaid(s, all, H, rest) {
+  const i = starts(s, H.selfWords) || starts(s, H.plan) || inside(s, H.iWill);
+  if (inside(s, H.stills)) return 'still';
+  const not = starts(s, H.givesNot) || starts(all, H.givesNot);
+  if (starts(s, H.can) && !not) return 'can';
+  if ((starts(s, H.plan) && !starts(s, H.planNot)) || (i && inside(s, H.offers))) return 'plan';
+  if ((starts(s, H.gives) || starts(all, H.gives)) && !not) return 'can';
+  if (starts(s, H.bids) || starts(all, H.bids)) return 'bid';
+  if (!rest) return null;
+  return starts(s, H.ofyouWords) ? 'ofyou' : starts(s, H.selfWords) ? 'self' : 'told';
+}
 // whom: the one he is talking to. him: the man they have been speaking of, if it is known who.
 export function shapeOf(text, R, whom, him) {
   const H = R.shape, c = clauseOf(text, R), s = withoutCalls(c, R), all = plain(c), tag = (list) => list.some((p) => s.endsWith(' ' + p + ' ') && s !== ' ' + p + ' '), tagged = tag(H.tagsYou) ? 'you' : tag(H.tagsIt) ? 'guess' : null, words = s.trim().split(' ');
-  const asks = c.trim().endsWith('?') || starts(s, H.asks) || !!tagged, whyIn = inside(s, H.whyInside);
+  const asks = asksHere(c, R) || !!tagged, whyIn = inside(s, H.whyInside);
   const who = () => {
     if (inside(s, H.herWords)) return 'her';
     if (inside(s, H.hisWords)) return 'him';
@@ -40,14 +65,10 @@ export function shapeOf(text, R, whom, him) {
   if (words.length > 1 && !starts(s, H.why) && words[words.length - 1] === 'what' && !inside(s, H.forWhat)) return 'meant';
   if (words.length > 1 && words[words.length - 1] === 'who') return 'who';
   if (whyIn) return inside(s, H.yours) && !who() ? 'whyyou' : 'why';
+  // he only says it: what he offers, or wants done, counts for more than what he says beside it, whichever comes first
   if (!asks) {
-    if (starts(s, H.can)) return 'can';
-    if (starts(s, H.plan)) return 'plan';
-    if (starts(s, H.gives) || starts(all, H.gives)) return 'can';
-    if (starts(s, H.bids) || starts(all, H.bids)) return 'bid';
-    if (starts(s, H.ofyouWords)) return 'ofyou';
-    if (starts(s, H.selfWords)) return 'self';
-    return 'told';
+    const said = text.split(/(?<=[.?!,])\s+/).filter((x) => /[a-z]/i.test(x)).map((x) => ofSaid(withoutCalls(x, R), plain(x), H));
+    return ofSaid(s, all, H) || said.reverse().find((x) => x) || ofSaid(s, all, H, true);
   }
   if (starts(s, H.meant)) return 'meant';
   if (starts(s, H.can)) return 'can';

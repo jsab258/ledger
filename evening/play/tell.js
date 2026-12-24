@@ -85,6 +85,10 @@ export function narrate(before, S, out, D, G, mem) {
       add('see', G.sound[o.what]);
     }
     if (o.do === 'finds') add('see', G.finds[o.what]);
+    if (o.do === 'does') {
+      add('see', '(' + o.text.replace(/^[(*[]|[)*\]]$/g, '') + ')');
+      if (!o.held) add('see', o.to ? (G.waits[before.talk && before.talk.mode] || G.waits.any).replace('{name}', D.people[o.to].name) : G.waits.none);
+    }
     if (o.do === 'thing' && !asleep && !(o.thing === 'watch' && o.is === 'office' && before.talk && before.talk.mode === 'count')) add('see', G.thing[o.thing + '=' + o.is]);
     if (o.do === 'nothing') add('see', o.on === 'car' ? G.nokeys : G.nothing[o.act + '.' + o.on] || G.nothing[o.act] || G.nothing.any);
     if (o.do === 'person' && !asleep) {

@@ -2,7 +2,7 @@
 // Words and phrases are data (words/reading.json). A model may stand in here later; it must hand back the same shape,
 // and it decides nothing.
 import { partsHeard, likeliest, unslipped } from './ear.js';
-import { shapeOf, clauseOf } from './shape.js';
+import { shapeOf, clauseOf, asksIn } from './shape.js';
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 export function plain(text) {
   let s = ' ';
@@ -105,7 +105,7 @@ export function read(text, S, D) {
   for (const part of text.split(/(?<=[.?!])\s+/)) if (!part.trim().endsWith('?') && !hit(plain(part), R.asks)) told += mended(plain(part), R).trim() + ' ';
   if (t.mode === 'count' && S.count && S.count.step === 'line' && !asks) return out('line');
   // in the talk where he is asked what he wants, any plain sentence is his answer
-  if (t.mode === 'want' && !S.want.kind && !asks && !hit(s, R.leave) && !R.noWant.some((p) => fitsIn(s, p) || fitsIn(bare, p))) {
+  if (t.mode === 'want' && !S.want.kind && !asks && !asksIn(text, R) && !hit(s, R.leave) && !R.noWant.some((p) => fitsIn(s, p) || fitsIn(bare, p))) {
     const w = R.wants.find((x) => x.any.some((p) => fitsIn(s, p)) && !(x.not && hit(s, x.not)));
     return out('want', { about: w && !(w.kind === 'nothing' && wordsIn(s.trim()) > W.fewEnough) ? w.kind : 'own' });
   }
@@ -152,7 +152,13 @@ export function read(text, S, D) {
   if (asks) weigh(topic ? topic.words + (ownWords >= topic.words ? 0 : W.question) : W.anyQuestion, () => (about || (name && name.id !== t.who) ? out('ask', { about: about || name.id }) : out('lost')));
   if (asks && whom) weigh(whom === R.wasHe ? W.sureFrom : wordsIn(s.trim()), () => out('ask', { about: whom }));
   else if (topic) weigh(topic.words * W.mention, () => out('ask', { about }));
-  return weighedBoth(best ? best() : null);
+  const got = weighedBoth(best ? best() : null), c = clauseOf(text, R);
+  // a thank you, a sorry or a good evening that comes before a question is not what he wants answered
+  if (R.beforeAsk.includes(got.act) && c.trim() !== text.trim() && asksIn(c, R) && wordsIn(plain(c).trim()) > W.fewEnough) {
+    const next = read(c, S, D);
+    if (next.act !== 'lost' && next.act !== 'tail') return Object.assign(next, { words: got.words, own: got.own });
+  }
+  return got;
 
   // What the phrases say and what the ear says (ear.js) are held against each other. Where they agree it is so. Where they do
   // not, the one that is surer is taken; what cannot be taken back is asked about first; and where neither is sure, he is

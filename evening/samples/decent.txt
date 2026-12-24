@@ -40,7 +40,7 @@ there's nothing in it that's stopped being true.
     FRANK: Give me an end of that.
 HERBERT PEART (lets him have the heavy end): Oh. That's very ... it's the wet gets into it. Cab Man
 Lifts Board. Thank you, Mr Nowak. Mickey used to walk round it.
-    FRANK: You're up there all night, are you? What do you see?
+    FRANK: You're up there all night. What do you see?
 HERBERT PEART: From up there? The pawnshop, mostly, and the backs of people. I do my returns with my
 back to it or I'd never get done.
     FRANK: Did you know Mickey well?
@@ -72,7 +72,7 @@ RITA WELBURN: That's what a ticket's for, so nobody has to ask me that.
     FRANK: You told Darren Milner you'd be out?
 RITA WELBURN: He'd sell me his own shoes and walk home in them. He's asked about that watch three
 times. He's not got the bus fare.
-> Drive, and say nothing.
+> (Drive, and say nothing)
 RITA WELBURN: I'll sit quiet, then. I like to look at what people have in their front rooms.
 
 Wed 18.10
@@ -133,7 +133,7 @@ Wed 20.37
 The quay's edge. No lamp. The water can be heard and not seen.
 
 Wed 20.48
-Mickey's. The strip light hums. Everybody has gone home but Ron.
+Mickey's. The strip light hums. Everybody has gone home but Ron, and he is out at the door.
 
 Wed 21.13
 The pawnshop. Its window is the brightest thing in the street. In the middle, on a square of blue, a
@@ -150,7 +150,7 @@ Ada Vane's door. No light in the front room, and a net curtain.
 ADA VANE (the chain is off already): I've been stood with my hand on that telephone. I thought, I'll
 give him while he crosses the road. You sat in Mickey's chair this same evening, and I've just
 watched you put Rita Welburn's window in.
-    FRANK: Let me tell Rita Welburn myself. Before nine. And I'll see to her glass.
+    FRANK: Let me tell Rita Welburn myself. Before nine.
 ADA VANE: Then do it. She'll be stood there first thing with a broom. You tell her it was you before
 nine o'clock, and I'll be at this window watching you do it. If I'm not satisfied I'll put my hat
 on.
@@ -170,7 +170,7 @@ Peart's, shut. A light on upstairs.
 HERBERT PEART (in the shop doorway, his coat buttoned up wrong over his pyjamas): Oh, it's you. Oh
 dear. I was just coming out to, it's about the window. It's about you, I suppose. It's about the
 window and you.
-    FRANK: I'll tell Rita myself, before nine, and I'll see to her glass. You needn't be in it.
+    FRANK: I'll tell Rita myself. You needn't be in it.
 HERBERT PEART: Would you? If you told her yourself I shouldn't have to. Only do it before she comes
 in, because if she asks me I'll go red and that'll be that.
 
@@ -211,11 +211,10 @@ Ada Vane's door, across the road.
 > Knock at Ada Vane's
 ADA VANE (at her door with her hat in her hand): I've been at that window since eight. She's been
 stood there with her broom and I've not seen you go near her.
-    FRANK: It was me. I'm eleven pounds short, and there was Mickey's watch sat in that window with a
-    price on it. That's all the reason there is.
+    FRANK: It was me. It was Mickey's watch, and I'm short.
 Ron is near enough to have heard that.
 ADA VANE: I know it was. I'll be saying the same, only I'll be saying it to them.
-    FRANK: I'm sorry for it. I was sorry when I heard it go.
+    FRANK: I'm sorry. I was sorry when I heard it go.
 ADA VANE: Then go across the road and be it over there.
     FRANK: I'm sorry you had to see it.
 ADA VANE: It's a quarter of an hour's walk and I don't walk fast. Good morning.
@@ -234,7 +233,7 @@ In his pocket: three pounds, towards the eighteen for the rent. That leaves fift
     FRANK: Let me take the weight of that.
 RITA WELBURN (drives a nail while he holds the board): Up your end. There. People have walked past
 me all morning with their collars up.
-    FRANK: What would you lend me on a suit? It's been worn once.
+    FRANK: What would you lend me on a suit?
 RITA WELBURN: Not today, Mr Nowak. I'd want to go through the pockets for glass.
     FRANK: I'll not keep you, Mrs Welburn.
 RITA WELBURN: I'm open at nine.
@@ -305,11 +304,11 @@ SHEILA DUNN: Is it money?
 SHEILA DUNN: Mind the bucket.
 
 Thu 12.14
-Rita Welburn has turned her card round, and is coming over with her bag on her arm.
-RITA WELBURN (inside the door with her bag on her arm): They're telling me in my own shop it was the
-small hours. I sweep up at eleven, Mr Nowak, and I'm told I did it in my sleep.
+Ada Vane is crossing the road with her stick, and a van has stopped for her.
+ADA VANE (at the door with both hands on her stick): I'm told it was the small hours. I was in bed
+in the small hours, Mr Nowak. I expect you were.
     FRANK: I've things to see to.
-RITA WELBURN: Good afternoon.
+ADA VANE: Mind how you go.
 > Talk to Pauline
 
 Thu 13.34
@@ -329,11 +328,18 @@ Thu 14.09
 In his pocket: four pounds, towards the eighteen for the rent. That leaves fourteen pounds to find.
 
 Thu 14.12
-Ada Vane is crossing the road with her stick, and a van has stopped for her.
-ADA VANE (at the door with both hands on her stick): I'm told it was the small hours. I was in bed
-in the small hours, Mr Nowak. I expect you were.
+Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+RITA WELBURN (inside the door with her bag on her arm): I've had nine in since I opened, and eight
+of them only wanted to look at the ply. They all looked over here when they'd done.
     FRANK: You'd better get on.
-ADA VANE: Mind how you go.
+RITA WELBURN: Good afternoon.
+
+Thu 15.38
+Mr Peart has come out of his shop with the key in his hand, and he is coming over.
+HERBERT PEART (in the doorway, with the shop key in his hand): I've had it in the shop all morning,
+Mr Nowak. The small hours, they're saying. I was, well, I'm up at five. I'd have thought I'd hear.
+    FRANK: I've things to see to.
+HERBERT PEART: Goodbye, Mr Nowak. Goodbye.
 
 Thu 15.44
 Pauline Kitching and Sheila Dunn are stood close together, talking.
@@ -354,16 +360,16 @@ now getting my door for me and I thought, well.
 BRENDA LAVERACK: If you ask me he'd a van. You'd want a van, for that.
 > Take her up there steady
 BRENDA LAVERACK: Ooh, very nice. I feel like the Lord Mayor.
-> Laugh.
+> (Laugh)
 BRENDA LAVERACK: That's it. You've a nice laugh. I'd not known you had one in there.
-    FRANK: Who told you that?
-BRENDA LAVERACK: Ada Vane! Who do you think? And I'd have had it anyway by dinner, off three other
-people, and they'd none of them have got it right.
     FRANK: It was me, Brenda.
 BRENDA LAVERACK (puts her shoe down on the floor of the car): You never. ... You're telling me that?
 Me? You know I can't, I'll burst, I've a shop. ... Why did you? No, don't. Tell me tomorrow. Let me
 get this one out first.
-> Drive.
+    FRANK: Who told you that?
+BRENDA LAVERACK: Ada Vane! Who do you think? And I'd have had it anyway by dinner, off three other
+people, and they'd none of them have got it right.
+> (Drive)
 BRENDA LAVERACK: I'll shut up for a bit. I will. Watch me.
 
 Thu 16.25
@@ -443,9 +449,10 @@ THE LEDGER
   Thu 11.00  Danny Cammack came. The lad had told him about the window.
   Thu 11.00  Told Danny Cammack it was him.
   Thu 11.00  Pushed Danny Cammack's twenty back.
-  Thu 12.14  Rita Welburn said to his face what is going round.
+  Thu 12.14  Ada Vane said to his face what is going round.
   Thu 13.34  Took Mr Peart's returns to the station van. One pound.
-  Thu 14.12  Ada Vane said to his face what is going round.
+  Thu 14.12  Rita Welburn said to his face what is going round.
+  Thu 15.38  Mr Peart said to his face what is going round.
   Thu 15.44  (pencil) Pauline and Sheila, heads together.
   Thu 16.00  Brenda Laverack told it to him in his own car, not quite as it was.
   Thu 16.00  Brenda Laverack has it, from Ada Vane. So has everybody she serves.

@@ -359,6 +359,11 @@
   {"id":"pauline.ask.ms.1","b":"ask.ms","t":"That's your uncle, car two. M.S. ... It wasn't short for anything else, Kevin. We asked him."},
   {"id":"pauline.ask.tenoclock.1","b":"ask.tenoclock","if":"tenoclock thu","t":"You took her out at ten. I'd have known that engine going anywhere, only I was at home in my bath. ... Kevin rang me. He said, he's back."},
   {"id":"pauline.ask.courting.1","b":"ask.courting","t":"Courting! On my frequency! ... Did you know that, Kevin? ... He says he's not surprised."},
-  {"id":"pauline.ask.lamps.1","b":"ask.lamps","t":"With his lamps off and his set off. ... I'd have kept him company on the air, Kevin. I'd not have minded."}
+  {"id":"pauline.ask.lamps.1","b":"ask.lamps","t":"With his lamps off and his set off. ... I'd have kept him company on the air, Kevin. I'd not have minded."},
+  {"id":"pauline.tail.any.1","b":"tail.any","d":"asks him, then tells Kevin","t":"Who wants to know, car two? ... He does, Kevin."},
+  {"id":"pauline.tail.any.2","b":"tail.any","d":"means it","t":"Let me think, car two. ... No. It was there and it's gone."},
+  {"id":"pauline.tail.any.3","b":"tail.any","d":"lowers her voice, and it is still loud","t":"I'm not saying that on an open channel, car two."},
+  {"id":"pauline.tail.fair.1","b":"tail.fair","d":"and means it","t":"Fair enough, car two."},
+  {"id":"pauline.truth.known.1","b":"truth.known","t":"I've got that, car two. ... He's told me twice now, Kevin."}
  ]
 }

@@ -26,6 +26,11 @@ for (const id in HARD) if (!Array.isArray(HARD[id]) && !played.has(HARD[id])) {
   played.add(HARD[id]);
   for (const seed of [1, 2, 3]) hard(id, seed).out.forEach(heard);
 }
+// what he types that he does
+{
+  const r = step(begin(D, 1).state, { say: 'I nod.' }, D);
+  r.out.forEach(heard);
+}
 // a touch too slow to leave a mark
 {
   let r = begin(D, 1);

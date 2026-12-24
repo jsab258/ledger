@@ -479,6 +479,11 @@
   {"id":"ada.matter.coal.1","b":"matter.coal","d":"at the door with both hands on her stick","t":"I hear you've been asking who V was. ... You might have come and asked V."},
   {"id":"ada.matter.tenoclock.1","b":"matter.tenoclock","d":"at the door with both hands on her stick","t":"The car went at ten last night. I'd got up to see him off, and I was stood there with my hand on the curtain. ... It was you, of course."},
   {"id":"ada.ask.courting.1","b":"ask.courting","t":"At four o'clock on a Thursday he was drinking tea, Mr Nowak. I couldn't answer for the rest of the week."},
-  {"id":"ada.ask.lamps.1","b":"ask.lamps","t":"He'd his lamps on when he left here. ... I never thought about when he got there."}
+  {"id":"ada.ask.lamps.1","b":"ask.lamps","t":"He'd his lamps on when he left here. ... I never thought about when he got there."},
+  {"id":"ada.tail.any.1","b":"tail.any","d":"asks it back, mild","t":"Why do you ask, Mr Nowak?"},
+  {"id":"ada.tail.any.2","b":"tail.any","d":"dry","t":"I'd have to think about that, and I'd want to be sitting down."},
+  {"id":"ada.tail.any.3","b":"tail.any","d":"polite and shut","t":"I'd sooner not say, Mr Nowak."},
+  {"id":"ada.tail.fair.1","b":"tail.fair","d":"gives nothing away","t":"I expect so, Mr Nowak."},
+  {"id":"ada.truth.known.1","b":"truth.known","t":"You've told me, Mr Nowak. I'd not need it twice."}
  ]
 }

@@ -311,7 +311,7 @@
   {"id":"darren.tail.self.1","b":"tail.self","t":"I'm the same, mate. I'm exactly the same."},
   {"id":"darren.tail.ofyou.1","b":"tail.ofyou","t":"Me? Who's said that? ... No, it's fair. Who's said it, though?"},
   {"id":"darren.tail.mewas.1","b":"tail.mewas","t":"You're all right, mate. You're doing better than me, and I was born here."},
-  {"id":"darren.tail.howmuch.1","b":"tail.howmuch","t":"Loads, mate. Loads. Well. Three."},
+  {"id":"darren.tail.howmuch.1","b":"tail.howmuch","t":"Loads, mate. Loads. ... What's loads, about?"},
   {"id":"darren.tail.guess.2","b":"tail.guess","t":"Could be, mate. I've heard worse than that and it was true.","p":1},
   {"id":"darren.tail.told.2","b":"tail.told","t":"Yeah? Yeah. I'd heard something like that."},
   {"id":"darren.tail.youdid.1","b":"tail.youdid","t":"Not me, mate. When was it? ... No, not me."},
@@ -332,6 +332,16 @@
   {"id":"darren.alibi.no.1","b":"alibi.no","t":"No, see, that doesn't work, mate, 'cause I know what time it was. I wish I didn't. I'd have loved that one.","c":"k:window"},
   {"id":"darren.named.open.1","b":"named.open","if":"k:blame","t":"You've told them it was me. ... I've been good all day! I've had a broom in my hand! They come up to me while I'd the broom in my hand!","c":"k:blame"},
   {"id":"darren.matter.watch.1","b":"matter.watch","if":"w:window","t":"That watch. You asked, so I've asked. There's a feller had his nose on that glass before I'd had my breakfast, and he drove off up North Road. I'm only saying who drives a car like that."},
-  {"id":"darren.ask.thrice.1","b":"ask.thrice","t":"Three? ... I was only passing. I pass a lot. It's on my way to nowhere, is that window."}
+  {"id":"darren.ask.thrice.1","b":"ask.thrice","t":"Three? ... I was only passing. I pass a lot. It's on my way to nowhere, is that window."},
+  {"id":"darren.tail.any.1","b":"tail.any","d":"looks round","t":"Who wants to know? ... No, I know it's you, mate. I meant who else."},
+  {"id":"darren.tail.any.2","b":"tail.any","d":"honest","t":"I don't think I'm meant to say. Nobody's told me not to. It just feels like it."},
+  {"id":"darren.tail.any.3","b":"tail.any","d":"flustered","t":"Give us a minute, mate, I've got to think, I'm not quick when I'm asked."},
+  {"id":"darren.tail.fair.1","b":"tail.fair","d":"agrees twice","t":"Fair enough, mate. No, fair enough."},
+  {"id":"darren.debt.ask.who.2","b":"debt.ask.who","d":"pleased, then sorry","t":"I said a bloke. I never said a name. ... He's got a yard and a heater, that's all I'm saying, and I've not said that."},
+  {"id":"darren.debt.ask.nine.1","b":"debt.ask.nine","d":"explains it with his hands","t":"It's not mine, is it, the nine, I've not got it on me. It's only there if there's a watch."},
+  {"id":"darren.debt.ask.nine.2","b":"debt.ask.nine","t":"I know. I heard it when I said it."},
+  {"id":"darren.debt.takenews.2","b":"debt.takenews","if":"twooff","t":"Two? Right. Twenty, then. ... That's what Mickey gave me, two, he'd write it down while I was stood there."},
+  {"id":"darren.truth.known.1","b":"truth.known","t":"I know, mate, you said. I've still not got over it."},
+  {"id":"darren.ask.lastnight.1","b":"ask.lastnight","if":"thu","d":"counts it off","t":"Up at the lock-ups till half ten, mate, sat by that heater, and then I went for my chips. Why, was I meant to be somewhere?"}
  ]
 }

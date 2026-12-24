@@ -267,6 +267,11 @@
   {"id":"jason.tail.bid.1","b":"tail.bid","t":"All right. Keep your hair on."},
   {"id":"jason.named.open.1","b":"named.open","if":"k:blame","d":"one foot on the pedal of his bike","t":"You said it was me. You did, you told them it was me. ... I was stood at that box! I was on a job!","c":"k:blame"},
   {"id":"jason.alibi.yes.1","b":"alibi.yes","t":"All right. I wasn't there in the middle of the night, was I?"},
-  {"id":"jason.alibi.no.1","b":"alibi.no","t":"It wasn't then, though. I know when it was.","c":"k:window"}
+  {"id":"jason.alibi.no.1","b":"alibi.no","t":"It wasn't then, though. I know when it was.","c":"k:window"},
+  {"id":"jason.tail.any.1","b":"tail.any","d":"suspicious","t":"What do you want to know for?"},
+  {"id":"jason.tail.any.2","b":"tail.any","d":"final, he thinks","t":"I'm not telling you that."},
+  {"id":"jason.tail.any.3","b":"tail.any","d":"pleased with it","t":"Why, are you writing a book?"},
+  {"id":"jason.tail.fair.1","b":"tail.fair","d":"had said nothing","t":"All right. I only said."},
+  {"id":"jason.truth.known.1","b":"truth.known","t":"I know. You said."}
  ]
 }

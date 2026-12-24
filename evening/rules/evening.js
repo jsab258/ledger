@@ -1,6 +1,7 @@
 // The evening from five on Wednesday to Sheila's count on Thursday. One door in (step) and one list out.
 // step(state, input, data) gives { state, out }: a new state, and what a picture must show. Nothing here knows a page,
 // a clock on a wall, or chance beyond the seed the evening began with.
+import { deedIn } from './shape.js';
 import { copy, roll, wobble } from './base.js';
 import { minutesIn, reading, daylight } from './clock.js';
 import { happened, hold, best, heldBy } from './minds.js';
@@ -50,7 +51,7 @@ export function begin(D, seed, how) {
   S.officer.rounds = N.constable.beatAtGlass.map((m, i) => wobble(m, N.constable.beatWobble, seed, 'round' + i, N));
   S.did.bricknight = roll(seed, 'brick', N) < N.quiet.brickOneIn;
   for (const m of [C.rank - C.jasonTellsDannyAfter, C.rank, C.sheilaIn, C.setFrom, C.darrenBack]) at(X, m, 'now'); // somebody may be there to speak to him
-  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, constablesNote: C.constablesNote, ladCue: C.ladCue, workWed: C.workWed, workWedLate: C.workWedLate, workThu: C.workThu, workThuLate: C.workThuLate, adaThursday: C.adaThursday, stringCue: C.stringFrom, stringEnds: C.stringUntil, brickComes: C.brickFrom, brickAda: C.brickAda, brickEnds: C.brickUntil, brickTold: C.brickTold, dannyComes: C.danny, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
+  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, darrenBox: C.darrenAtBox, constablesNote: C.constablesNote, ladCue: C.ladCue, workWed: C.workWed, workWedLate: C.workWedLate, workThu: C.workThu, workThuLate: C.workThuLate, adaThursday: C.adaThursday, stringCue: C.stringFrom, stringEnds: C.stringUntil, brickComes: C.brickFrom, brickAda: C.brickAda, brickEnds: C.brickUntil, brickTold: C.brickTold, dannyComes: C.danny, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
   if (opening === 'kerb') delete day.adaKnocks;
   if (opening === 'kerb') day.adaKerb = C.adaKerb;
   if (opening === 'note') Object.assign(day, { ritaCalls: C.ritaCalls, adaKnocks: C.adaKnocksLate });
@@ -379,7 +380,14 @@ const WHAT = {
       tellOwn(X, 'jason', 'danny', h, 'the lock-ups');
     }
   },
+  // his chips are gone, and he is by the box for twenty minutes: whoever has waited there for him sees him come
+  darrenBox(X) {
+    if (whereIs(X, 'darren') !== 'box' || X.S.frank.at !== 'box') return;
+    put(X, { do: 'person', who: 'darren', what: 'comes round the corner with his chips' });
+    X.stops = true;
+  },
   ritaBack(X) {
+    if (X.S.frank.at === 'ritas') X.stops = true; // he waited for her, and there she is
     const S = X.S;
     put(X, { do: 'person', who: 'rita', what: 'comes home and a light goes on over her shop' });
     if (S.things.window !== 'whole') ritaFinds(X);
@@ -811,7 +819,8 @@ function overheard(X, text) {
     if (h) return void hands(X, { hands: h.act, on: h.on, how: h.how });
     return void put(X, { do: 'nothing', act: does.act, on: does.on });
   }
-  const to = near.find((h) => X.D.words.reading.people.some((p) => p.id === h.on && p.any.some((w) => said.includes(' ' + w + ' ')))) || near.find((h) => h.act === 'talk') || near[0];
+  const named = near.find((h) => X.D.words.reading.people.some((p) => p.id === h.on && p.any.some((w) => said.includes(' ' + w + ' ')))), to = named || near.find((h) => h.act === 'talk') || near[0];
+  if (!named && deedIn(text, X.D.words.reading)) return void put(X, { do: 'does', who: 'frank', to: null, text: text.trim(), held: false });
   if (to && !X.D.words.reading.leave.some((w) => said.includes(' ' + w.replace('^', '') + ' '))) {
     hands(X, { hands: to.act, on: to.on });
     if (X.S.talk && X.S.talk.who === to.on) return void typed(X, text);
@@ -856,7 +865,8 @@ export function handsHere(X) {
   }
   // where Mickey went, at the hour at which he went there: for whoever has read of it or asked
   const Q = X.D.street.quayend;
-  if (wed(X) && ['mickeys', 'rank', 'quay'].includes(a) && S.min >= Q.from && S.min < Q.until && !S.did.tenoclock && T.car < 1 + 1 && (S.did['saw:daybook'] || (S.matters && S.matters.nights))) can('see', 'quayend');
+  if (wed(X) && ['mickeys', 'rank', 'quay'].includes(a) && S.min >= Q.from && S.min < Q.until && !S.did.tenoclock && T.car < 1 + 1 && (S.did['saw:daybook'] || S.did['saw:room'] || (S.matters && S.matters.nights))) can('see', 'quayend');
+  if (S.did.card && !S.did['saw:card'] && !S.did.over) can('see', 'card');
   if (a === 'mickeys' && (S.did.sheilaGone || !wed(X)) && whereIs(X, 'danny') !== 'mickeys') for (const w of X.D.street.finds) if (!S.did['saw:' + w]) can('see', w);
   if (a === 'mickeys') {
     if (T.watch === 'frank') can('hide', 'watch');

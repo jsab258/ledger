@@ -183,7 +183,7 @@ export const RITA = {
     }
     if (A.act === 'pledge') {
       const g = best(S, 'rita', 'window', (h) => h.by === 'frank') || best(S, 'rita', 'owned');
-      if (g || S.did.suitpledged) return void sayFirst(X, 'rita', ['pledge.no']);
+      if ((g && !S.did.glasspaid) || S.did.suitpledged) return void sayFirst(X, 'rita', ['pledge.no']);
       S.did.suitpledged = true;
       flow(S, X.N.money.suit, 'rita', 'frank', 'suit');
       owe(S, 'rita', X.N.money.suit, 'suit');
@@ -249,10 +249,13 @@ export const DARREN = {
       if (A.act !== 'cash') {
         S.did.debtdone = true;
         S.did['debt:' + A.act] = true;
-        const ev = happened(S, 'debt', { on: 'darren', how: A.act });
-        hold(S, 'darren', ev, { how: 'party', by: 'frank', slots: { how: A.act } }, X.N);
-        hold(S, 'ron', ev, { how: 'heard', by: 'frank', slots: { how: A.act } }, X.N);
-        noteDown(S, 'day', 'debt', { line: 'debt.' + A.act });
+        // what Mickey gave him for a good one, if that is what he says, and not a fiver
+        const how = A.act === 'takenews' && A.about === 'two' ? 'twooff' : A.act;
+        if (how === 'twooff') S.did.twooff = true;
+        const ev = happened(S, 'debt', { on: 'darren', how });
+        hold(S, 'darren', ev, { how: 'party', by: 'frank', slots: { how } }, X.N);
+        hold(S, 'ron', ev, { how: 'heard', by: 'frank', slots: { how } }, X.N);
+        noteDown(S, 'day', 'debt', { line: 'debt.' + how });
         if (lineOf(S, 'darren') && A.act !== 'keep') strikeOut(S, 'darren', A.act);
         warm(X, 'darren', A.act === 'strike' ? X.N.word.rightAdds : X.N.word.smallKindness);
         moment(X, 'Darren\'s debt: ' + A.act);

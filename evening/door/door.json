@@ -26,6 +26,7 @@
   "finds": { "is": ["what"], "for": "he looks at something of Mickey's, and what there is to see of it: desk, photo, daybook, otherbook, room; and quayend, which is not at Mickey's: he takes car two to the end of the quay at ten at night and is back half an hour later." },
   "view": { "is": ["from"], "for": "he looks out of somebody's window." },
   "unheard": { "is": ["to"], "for": "what he typed was not understood, and the one he said it to says so. A picture may show it on the face." },
+  "does": { "is": ["who", "to", "text", "held"], "for": "he typed what he does and not what he says (I turn round; (nods)): nothing is spoken. held true: it is one of the things that can be done, and it is done. held false: nothing comes of it, and whoever he is talking to waits." },
   "nothing": { "is": ["act", "on"], "for": "that cannot be done here: a locked door, a dark house." },
   "end": { "is": ["paid", "short", "owed"], "for": "the evening is over." },
   "fault": { "is": ["line", "claims"], "for": "never seen by a player: a written line claimed what its speaker does not hold. A check fails on it." }
@@ -40,7 +41,7 @@
   "comes out and walks to the phone box", "stops outside the box and waits", "is in the phone box with the door pulled to", "turns round and goes home",
   "gets on his bike", "rides off up the lane", "goes down", "jumps clear and goes down", "gets up",
   "walks past and tries Mickey's door", "shines his torch on the glass", "goes in at Ada Vane's", "goes in at Mr Peart's", "takes him to the station",
-  "comes home and a light goes on over her shop", "stands at the broken glass", "takes the watch in", "talks to", "goes off towards the station with a hat on", "goes off up the street",
+  "comes home and a light goes on over her shop", "comes round the corner with his chips", "stands at the broken glass", "takes the watch in", "talks to", "goes off towards the station with a hat on", "goes off up the street",
   "is stood in his doorway with a ball of string", "knocks on her window and points down the street", "is stood at Rita's window with one hand in his jacket", "goes out with her coat on", "is back at the radio", "goes in at Mickey's", "is stood at the kerb in her good coat", "goes off up the hill with her stick", "comes in at the door with her bag on her arm", "goes back over the road", "comes over to him", "goes by, talking to somebody", "goes off to the boat queue"
  ],
  "sounds": ["knock on glass", "glassStone", "glassCoat", "crash", "a scrape", "blow", "splash", "Oi!", "a door over the road", "a cough round the corner", "a knock at Mickey's door"]

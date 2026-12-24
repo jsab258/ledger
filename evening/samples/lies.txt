@@ -58,7 +58,7 @@ ticket's got a while to run.
     FRANK: You told Darren Milner you'd be out?
 RITA WELBURN: He'd sell me his own shoes and walk home in them. He's asked about that watch three
 times. He's not got the bus fare.
-> Drive, and say nothing.
+> (Drive, and say nothing)
 RITA WELBURN: I'll sit quiet, then. I like to look at what people have in their front rooms.
 
 Wed 18.10
@@ -84,8 +84,7 @@ DARREN MILNER: Right. I'll just stand here a minute, then. It's a public pavemen
 RON KIRBY (his back to the wall by the door, watching the road): They ask me what you want, boss. At
 the caff, and on the quay. What do I tell them?
 RON KIRBY: Danny Cammack asks most, boss. Him as used to drive your car.
-    FRANK: By Christmas, Mickey's runs the Hook: every fare after dark, every quay with a rope on it.
-    And when they say Mickey's, they'll mean me.
+    FRANK: By Christmas, Mickey's runs the Hook, and that's me.
 DARREN MILNER (from the edge of the light, on a breath of smoke): By Christmas. He never said which.
 DARREN MILNER (walks backwards the first three steps so as not to miss anything): I'm shifting. I'm
 only saying. It's October, and I've known this firm late with a taxi.
@@ -286,13 +285,11 @@ In his pocket: twenty-nine pounds. That is the rent, and eleven pounds over.
 PAULINE KITCHING: Go on. Out of my chair, car two. ... No, he did all right, Kevin. He did.
 
 Thu 14.12
-Darren Milner comes up, looking behind him.
-DARREN MILNER: They're all on about that window in the caff. I never said nothing. I said a bit. I
-said it was a window.
-    FRANK: It wasn't me.
-DARREN MILNER: Course you didn't. Nobody said you did, did they? Did they?
+Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+RITA WELBURN (inside the door with her bag on her arm): I've had nine in since I opened, and eight
+of them only wanted to look at the ply. They all looked over here when they'd done.
     FRANK: You'd better get on.
-DARREN MILNER: See you, Mr Nowak.
+RITA WELBURN: Good afternoon.
 
 Thu 14.30
 BRIAN HAIGH (in his own mackintosh over his uniform trousers, unshaven): I should be in my bed. I've
@@ -307,6 +304,12 @@ BRIAN HAIGH: 'Says... Jason Pinder.' I'll put that under the jacket. You might h
 night, when I'd my boots on.
     FRANK: Get some sleep, constable.
 BRIAN HAIGH: Good afternoon. I'm going to lie down.
+
+Thu 15.38
+PAULINE KITCHING (one earphone off): That's three fares running he's had that window off, car two.
+... He's asking do they get it cheaper if they were there.
+    FRANK: I've things to see to.
+PAULINE KITCHING: Ta-ra. ... Terry, is that you breathing?
 
 Thu 15.44
 Pauline Kitching and Sheila Dunn are stood close together, talking.
@@ -331,7 +334,7 @@ BRENDA LAVERACK: Ooh, very nice. I feel like the Lord Mayor.
     FRANK: It was the lad from the phone box, he did it
 BRENDA LAVERACK: Jason Pinder? No! Is that right? Did you see it happen? Well, I'll have to go back
 now and tell it all again from the beginning.
-> Drive.
+> (Drive)
 BRENDA LAVERACK: I'll shut up for a bit. I will. Watch me.
 
 Thu 16.25
@@ -383,7 +386,7 @@ THE LEDGER
   Wed 18.10  Drove Rita Welburn to Fairview. Three pounds. She is out till eleven; told him and Darren Milner.
   Wed 18.28  Darren Milner says nobody is in at Rita's till eleven. He would give nine pounds for Mickey's watch.
   Wed 18.28  Struck out Darren Milner's twenty-two.
-  Wed 18.28  Told Ron what he wants. Darren Milner heard. 'By Christmas, Mickey's runs the Hook: every fare after dark, every quay with a rope on it. And when they say Mickey's, they'll mean me.'
+  Wed 18.28  Told Ron what he wants. Darren Milner heard. 'By Christmas, Mickey's runs the Hook, and that's me.'
   Wed 21.14  Put Rita Welburn's window in, with an elbow and a coat over it.
   Wed 21.14  (pencil) Ron was on the door. Ron looked at the quay.
   Wed 21.24  ~~Nobody saw.~~
@@ -407,9 +410,10 @@ THE LEDGER
   Thu 11.42  Took Mr Peart's returns to the station van. One pound.
   Thu 12.14  Ada Vane said to his face what is going round.
   Thu 12.35  Minded Pauline's set, twenty minutes.
-  Thu 14.12  Darren said to his face what is going round.
+  Thu 14.12  Rita Welburn said to his face what is going round.
   Thu 14.30  The constable came back. It is signed, and there is no name in it.
   Thu 14.30  Told the constable it was the lad.
+  Thu 15.38  Pauline said to his face what is going round.
   Thu 15.44  (pencil) Pauline and Sheila, heads together.
   Thu 16.00  Brenda Laverack told it to him in his own car, not quite as it was.
   Thu 16.00  Told Brenda it was the lad.

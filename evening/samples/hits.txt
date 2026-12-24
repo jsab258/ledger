@@ -76,7 +76,7 @@ it's better than money.
 DARREN MILNER: Nobody's in at Rita's. Not till eleven. She told me herself so I'd not be stood there
 like a lemon, and there's Mickey's watch in that window with a light on it, and I'd give nine pound
 for that watch, I would, tonight, cash. I'm only saying.
-    FRANK: I can't pay the landlord in what you've heard. I want the twenty-two.
+    FRANK: I can't pay rent in news. I want the twenty-two.
 DARREN MILNER (turns out one pocket, then the other: a comb, a pager, some coins): There. That's me.
 That's forty pence and it's for my chips, you can have it, you can look in my shoes.
     FRANK: I'll see you, Darren.
@@ -84,7 +84,7 @@ DARREN MILNER: Right. I'll just stand here a minute, then. It's a public pavemen
 RON KIRBY (his back to the wall by the door, watching the road): They ask me what you want, boss. At
 the caff, and on the quay. What do I tell them?
 RON KIRBY: Danny Cammack asks most, boss. Him as used to drive your car.
-    FRANK: Tell them Danny Cammack's had his last fare off this rank.
+    FRANK: Tell them Danny Cammack's had his last fare.
 DARREN MILNER (from the edge of the light, already leaving): Oh, he'll love that. Not that I'd say.
 I'm only going up there to get warm.
 RON KIRBY: I'll tell them. It'll be there before I've me coat on.
@@ -149,7 +149,7 @@ His hand is open across the palm. It does not hurt yet.
 Ron does not turn round.
 
 Wed 21.55
-Mickey's. The strip light hums. Everybody has gone home but Ron.
+Mickey's. The strip light hums. Everybody has gone home but Ron, and he is out at the door.
 
 Wed 22.04
 She is banging on Mr Peart's door with the flat of her hand.
@@ -201,7 +201,7 @@ Thu 09.00
 RON KIRBY (takes his cap off, and there is a pawn ticket folded in the band of it): Rita's been to
 see me, boss. They've a watch in an envelope up at that station. It were Mickey's. ... It were me
 put it in her window. For his flowers. I'd not told anybody.
-    FRANK: What did he have it for? Where did it come from?
+    FRANK: Where did he have that watch from?
 RON KIRBY: He'd that off his crew when he come ashore. I wound it, the week after. I didn't like it
 stopped.
     FRANK: Right, Ron.
@@ -241,7 +241,7 @@ DANNY CAMMACK (takes a folded twenty from his shirt pocket and lays it on the co
 so the number is the right way up for Frank): I'm told it's eighteen you want by tomorrow. There's
 twenty. Call it an account, nephew. I'd have given it to Mrs Dunn, only there's just her chair.
 Twenty pounds, folded once, on the counter.
-    FRANK: Get off that counter, Mr Cammack. While you can still climb down.
+    FRANK: Get off that counter while you can still climb down.
 Behind the glass Pauline has taken one earphone off.
 Ron is near enough to have heard that.
 DANNY CAMMACK: Ooh. Do that again, only stand up straighter. Pauline, did you see that? No, she's
@@ -300,11 +300,11 @@ Thu 13.05
 Mr Peart comes out of the phone box and does not look round.
 
 Thu 14.12
-Ada Vane is crossing the road with her stick, and a van has stopped for her.
-ADA VANE (at the door with both hands on her stick): I've had three people tell me today what
-happened to that window. I didn't put them right. I only wondered whether you had.
+Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+RITA WELBURN (inside the door with her bag on her arm): I've had nine in since I opened, and eight
+of them only wanted to look at the ply. They all looked over here when they'd done.
     FRANK: You'd better get on.
-ADA VANE: Mind how you go.
+RITA WELBURN: Good afternoon.
 
 Thu 14.30
 BRIAN HAIGH (in his own mackintosh over his uniform trousers, unshaven): I should be in my bed. Mrs
@@ -337,7 +337,7 @@ me about your lights.
 PAULINE KITCHING: And you had a night up at the station. Nobody's rung up about it. They've not
 needed to.
 PAULINE KITCHING: And every car out there's got what you said on the rank. Tell them Danny Cammack's
-had his last fare off this rank. I heard you myself, from in here, with the one ear.
+had his last fare. I heard you myself, from in here, with the one ear.
 PAULINE KITCHING: Last thing, car two. She says there's a line for Wednesday with nothing on it.
 What goes there? Go ahead.
     FRANK: Put: went out for some air.
@@ -363,7 +363,7 @@ THE LEDGER
   Wed 17.17  Tea at Ada Vane's. Mickey's chair. She can see the whole street from it.
   Wed 18.05  Let Rita Welburn's fare go. She took the bus.
   Wed 18.16  Darren Milner says nobody is in at Rita's till eleven. He would give nine pounds for Mickey's watch.
-  Wed 18.16  Told Ron what he wants. Darren Milner heard. 'Tell them Danny Cammack's had his last fare off this rank.'
+  Wed 18.16  Told Ron what he wants. Darren Milner heard. 'Tell them Danny Cammack's had his last fare.'
   Wed 21.42  Put Rita Welburn's window in, with half a brick.
   Wed 21.42  (pencil) ~~Ada Vane was at her glass. She saw, by the look of her.~~
   Wed 21.42  (pencil) ~~Mr Peart saw, by the look of him.~~
@@ -392,7 +392,7 @@ THE LEDGER
   Thu 11.00  Danny Cammack's twenty is on the counter. Nobody has picked it up.
   Thu 12.14  Pauline said to his face what is going round.
   Thu 12.14  Shoved Pauline.
-  Thu 14.12  Ada Vane said to his face what is going round.
+  Thu 14.12  Rita Welburn said to his face what is going round.
   Thu 14.30  The constable came back. It is signed, with his name in it.
   Thu 14.30  Somebody has signed for it. The constable would not say who.
   Thu 14.30  Fetched by the constable for what he did this morning. Station. Back by five.

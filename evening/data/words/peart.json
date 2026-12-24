@@ -416,6 +416,12 @@
   {"id":"peart.over.window.1","b":"over.window","if":"wrong:when","t":"The small hours, they're saying. ... No, I didn't. No. I only sell them the paper.","c":"k:window"},
   {"id":"peart.over.window.2","b":"over.window","if":"wrong:took","t":"Rings, it's got to now. ... I don't know who's counted them.","c":"k:window"},
   {"id":"peart.over.window.3","b":"over.window","t":"They look at me, and then they look at Mickey's. ... I've not said a word. I've said good morning.","c":"k:window","p":-1},
-  {"id":"peart.matter.salt.1","b":"matter.salt","t":"You asked after his shoes, Mr Nowak. ... He'd come in for matches, the morning after, and he'd leave two wet marks on my lino. I've a dry patch where he stood. I've never washed it, I don't know why."}
+  {"id":"peart.matter.salt.1","b":"matter.salt","t":"You asked after his shoes, Mr Nowak. ... He'd come in for matches, the morning after, and he'd leave two wet marks on my lino. I've a dry patch where he stood. I've never washed it, I don't know why."},
+  {"id":"peart.tail.any.1","b":"tail.any","d":"alarmed","t":"Why, has somebody said something?"},
+  {"id":"peart.tail.any.2","b":"tail.any","d":"stops what he is doing","t":"Oh. I'd have to think. Can I think?"},
+  {"id":"peart.tail.any.3","b":"tail.any","d":"trails off","t":"I'd rather not say, if that's. If you don't mind."},
+  {"id":"peart.tail.fair.1","b":"tail.fair","d":"can not, quite","t":"Yes. Yes, I can see that."},
+  {"id":"peart.ask.wardrobe.1","b":"ask.wardrobe","t":"Oh, that. It went. Mr Laverack did it with his chest the way it is, and he's not been right since. I never took the card down."},
+  {"id":"peart.truth.known.1","b":"truth.known","t":"Yes. You did say. I've, yes. I had to sit down."}
  ]
 }
