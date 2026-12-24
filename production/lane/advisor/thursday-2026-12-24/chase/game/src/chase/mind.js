@@ -19,7 +19,7 @@ export class Crew {
 
   // ------------------------------------------------------------ what comes in
   /** they made him out. It takes them a moment to do something with it */
-  saw(p, now) { this.s.q.push({ at: now + this.K.R.sight.late, how: 'saw', x: p.x, z: p.z, yaw: p.yaw, vx: p.vx, vz: p.vz, d: p.d, man: p.man, t: now }); }
+  saw(p, now) { this.s.q.push({ at: now + this.K.R.sight.late, how: 'saw', x: p.x, z: p.z, yaw: p.yaw, vx: p.vx, vz: p.vz, d: p.d, man: p.man, lamps: p.lamps, t: now }); }
   heard(p, now) { this.s.q.push({ at: now + .5, how: 'heard', x: p.x, z: p.z, yaw: 0, vx: 0, vz: 0, wide: p.wide, t: now }); }
   /** over the radio, or shouted by somebody on the pavement: { x, z, vx, vz, wide, t } */
   told(p, now, how = 'radio') { this.s.q.push({ at: now, how, x: p.x, z: p.z, yaw: p.yaw || 0, vx: p.vx || 0, vz: p.vz || 0, wide: p.wide ?? 12, t: p.t ?? now, man: p.man }); }
