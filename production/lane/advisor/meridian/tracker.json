@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-24T13:34+01:00",
+ "updated": "2026-12-24T14:20+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
@@ -104,7 +104,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the next reset on Monday",
+   "wait": "on Saturday at two in the morning",
    "steps": [],
    "name": "Light",
    "what": "Lamps and windows that glow, true brightness to the end, as in the longboard game you liked."
@@ -112,7 +112,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the light",
+   "wait": "after the next reset on Monday",
    "steps": [],
    "name": "Water and the look of driving",
    "what": "Puddles one can drive through, a camera with weight, a driver who nods and leans. The driving itself stays."
