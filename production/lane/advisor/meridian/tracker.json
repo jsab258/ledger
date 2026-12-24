@@ -1,15 +1,15 @@
 {
  "shape": 2,
- "updated": "2026-12-24T23:54+01:00",
- "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
+ "updated": "2026-12-25T00:41+01:00",
+ "headline": "The line stands at the first of six stations, the evening. Until the new week begins on Monday everything goes into that one evening: the night, the voices, live talk, movement, people.",
  "jobs": [
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-24T22:15",
+   "state": "done",
+   "at": "2026-12-24T22:35",
    "steps": [],
    "name": "Every order against the blueprint",
-   "what": "Goes through all running and waiting work and holds it against what the blueprint says. Each session gets its parts to read; contradictions come on a list."
+   "what": "All nineteen sessions have their parts of the blueprint. Thirty contradictions found; the waiting orders are corrected."
   },
   {
    "where": "pc",
@@ -21,11 +21,11 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
-   "wait": "after the round on what real players try, tonight at about one",
+   "state": "running",
    "steps": [],
    "name": "The testers",
-   "what": "A session that only plays. Nothing reaches you that it has not passed, and nobody overrules it."
+   "what": "A session that only plays. Nothing reaches you that it has not passed, and nobody overrules it.",
+   "at": "2026-12-24T23:01"
   },
   {
    "where": "pc",
@@ -37,19 +37,19 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-24T22:03",
+   "state": "done",
+   "at": "2026-12-24T23:43",
    "steps": [],
    "name": "Who writes best",
-   "what": "Sonnet 5.6, Opus 5.6 and Fable 5.2 write the same twelve moments; nine readers who know nothing say what they understood. You read three moments without names in the morning."
+   "what": "Opus 5.6, once it has a sheet of what you have seen so far and twelve rules: 98 of 100 lines understood at first sight, Thursday's lines 66. You read three moments without names on Friday."
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "What real players try",
-   "what": "Your idea of tonight: sixty odd things people do in GTA VI and other games, the ways of thinking behind them, and a fourth AI player who thinks like that. Two of them try the evening without pictures tonight.",
-   "at": "2026-12-24T21:36"
+   "what": "Sixty real attempts seen, 31 answered by their games. In our evening nobody can yet do anything with a thing they pick up: the commonest habit there is.",
+   "at": "2026-12-24T23:00"
   },
   {
    "where": "cloud",
@@ -62,12 +62,20 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the seven people, on Friday at about ten",
+   "wait": "for the new week, Monday 28 December after one",
    "steps": [
     "2.1"
    ],
    "name": "The Hook by our own street research",
    "what": "Doors in pairs, true heights, shop fronts and lamps as we measured them in the autumn; then six pictures of Back Parade for you."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-25T00:41",
+   "steps": [],
+   "name": "The evening's own lines, written anew",
+   "what": "Openings, the radio, talk nobody asked for, and Frank's own words, so that you get each at first sight."
   },
   {
    "where": "pc",
@@ -180,7 +188,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the people, on Friday at about ten",
+   "wait": "for the new week, Monday 28 December after one",
    "steps": [
     "3.12"
    ],
@@ -200,7 +208,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the clothes, on Saturday at about two in the morning",
+   "wait": "for the new week, Monday 28 December after one",
    "steps": [
     "1.7"
    ],
@@ -210,7 +218,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the second part of the Hook, on Friday afternoon",
+   "wait": "for the new week, Monday 28 December after one",
    "steps": [
     "1.5"
    ],
@@ -220,7 +228,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the voices, tonight at about two",
+   "wait": "for the new week, Monday 28 December after one",
    "steps": [],
    "name": "Light",
    "what": "Lamps and windows that glow, true brightness to the end, as in the longboard game you liked."
