@@ -1,5 +1,26 @@
 # Putting the Hook into the game
 
+> ## 24 December 2026, 20:45: `src` has changed since you took it
+>
+> For the session on the PC. The street papers were held against the Hook (AGAINST-THE-BOOK.md) and what is a number was mended here, in **six commits, one subject each**. You started from commit `7673332`; your own changes are not in the repository, so nothing here knows them.
+>
+> | Commit (by its title) | Files in `src/` | What it does | Have you got it already? |
+> |---|---|---|---|
+> | bricks at their true size | `bricks.js` (new), `town.js` | 82.5 mm a course | **Yes, your `sizes.js`. Leave this commit out.** |
+> | terrace doors in pairs, storeys, sills, heads and nets | `fit.js`, `spec.js`, `homes.js`, `arch.js`, `fine.js` | doors side by side, 1.0 m from the shared wall; eaves 5.92 to 5.98, upper windows 3.86 to 5.42; sills 150, heads 300; nets as counted; no sky under the gutters | Only the upper windows of Back Parade; there keep yours. The rest is new and changes every row |
+> | seven shops with the measured front | `shops.js` | `top: 2.85` on The Quay, North Road, Chapel Lane | No |
+> | telephone boxes, dock gate, street plates | `things.js`, `signs.js`, `backs.js`, `made.js` | steel boxes as in the evening; the dock wall goes round the box; plates at 2.63 m | No |
+> | eight lamp posts out of the line of doors | `layout.js` | moved 30 cm to 1.9 m along the kerb | No |
+> | wear on house fronts | `wear.js` (new) | nothing, until a road asks for it | No |
+>
+> **How to take it:** in a clone, make a branch at `7673332`, put your `src` over it, commit, then cherry-pick the last five. Git stops only where we both changed the same lines (most likely `arch.js`, `homes.js`, `layout.js`). `arch.js along()`: we both closed gaps at eaves and ridge; if yours shows no sky, keep yours.
+>
+> **After it:** `node tools/check.mjs evening`, `count.mjs`, `drive.mjs evening`, `road.mjs --save`; then bake the light (lamps and eaves have moved) and the table of what is seen (house bodies are up to half a metre higher). Then look at three places: North Road from its start, Rinaldi's, the dock gate.
+>
+> **Please push your own `src` into this folder** before the eight road helpers start. Otherwise they build on a Hook that is not the one in the game.
+>
+> **Yours to decide, from the list "not mended":** the Flemish brick tile in the place of `brick_e`, lamp posts of 5.0 m, bollards without the white band, one shop-front height for Quay Street and The Quay.
+
 For the session on the owner's PC. Everything here was made against the code of 22 and 23 December (`night-code/game`), without the picture and model files. The present Quay Street with the evening in it stays; the rest of the old block (Albion Street, Chapel Hill, Custom House Hill, warehouse, net store, chapel, viaduct) is replaced by the harbour quarter of `map.json`.
 
 ## 1. Do it
@@ -131,7 +152,7 @@ They look for the joined game beside them in `work/game`. `node tools/setup.mjs 
 
 - Five lamps and 15 lane bollards stand in a carriageway, one more of each on the kerb line. In the Hook all are moved; NOTES.md lists every one with its id, its road and where it should go. Four more lamps are set back from rounded kerbs. Every foot way has its posts in its mouth, behind the pavement.
 - The homes have no yards and no alleys in the data. Added on land that is empty there (`backs.js`).
-- Every home has its door in the middle of its front. Kept.
+- Every home has its door in the middle of its front. Until 24 December, midday, kept; since the evening the terraces have them in pairs (`hands` in `fit.js`), detached houses still in the middle.
 - `lm_caff`, `lm_snooker_hall` and `steps_regent` do not lie at their plots. The plots win.
 - The builder's store (`qs_corner_store`) reaches to 35 cm from the rounded kerb at the bend: its corner is cut off.
 - The bonded store has a door but no way to it: a cartway from Warehouse Row was added. The tea stall stands behind the dock wall: the wall goes round it.

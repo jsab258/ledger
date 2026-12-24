@@ -44,6 +44,8 @@ Started 24 Dec 2026, 08:20. These notes say what is here, why it is so, and what
 
 ## State
 
+24 December, evening: held against all street papers and mended where it is a number. AGAINST-THE-BOOK.md lists it, STREET-BOOK.md has the sizes, EIGHT-ROADS.md the roads.
+
 Done: layout, ground, all 187 plots, Back Parade to the last drainpipe, checks, counting, plain pictures, pictures through the game's own shaders, the join as a script with undo.
 Open: see JOIN.md, sections 6 and 8. No other road goes beyond walls, roofs, windows, doors and signs before the owner has seen Back Parade.
 
