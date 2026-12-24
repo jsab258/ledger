@@ -31,6 +31,7 @@ function think(P, E, m) {
     r = FOLK.fns.suspects({ tom: his, 'some lad': ['someLad'] });
   m.because = his; // what he goes by, for whoever asks him and for his Ledger
   if (r.who !== 'tom' || !r.firm) return;
+  delete m.shaken; // whatever he was told that night
   Object.assign(m, { who: 'owner', guess: 1, sure: N.sure.guess });
   feel(P, m);
   logLine(P.def.name + ' has put it together and suspects Tom: ' + KINDS[E.kind].truth(E) + ' (' + his.join(', ') + ')', 'police');

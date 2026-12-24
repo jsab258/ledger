@@ -74,7 +74,7 @@ export const menaceOf = (P) => N.report.menace + N.report.menaceFearedTimes * P.
 // talked round, put right: his memory of it says so), or his file keeps him quiet about Mickey's own (ruling of 1 October).
 export function meansToReport(P, E) {
   const m = P.mind.by[E.id];
-  if (!m || m.src === 'told' || m.src === 'heard' || (m.rung < A_SHAPE && !m.aftermath) || m.noReport) return false;
+  if (!m || m.noReport || (!m.aftermath && (m.src === 'told' || m.src === 'heard' || m.rung < A_SHAPE))) return false;
   const him = m.who === 'tom' || m.who === 'owner',
     f = fileOf(P),
     t = temperOf(P);

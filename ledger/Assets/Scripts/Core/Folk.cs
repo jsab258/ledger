@@ -98,13 +98,13 @@ namespace Ledger.Core
             victim ? "victim" : named ? "named" : cut && (described || foundOnly) ? "strong" : described ? "weak" : "none";
 
         /// What he does with one answer: takes, pockets, hand, warns, notes, leaves.
-        public static string Officer(string cause, string act, bool watchOn, bool cut, bool warned, bool asked)
+        public static string Officer(string cause, string act, bool watchOn, bool cut, bool warned, bool asked, bool caught = false)
         {
             if (act == "hit" || act == "shove") return "takes";
             if (act == "pay") return warned ? "takes" : "warns";
             if (cause == "victim" || act == "truth" || act == "right") return "takes";
             if (act == "pockets") return watchOn ? "takes" : "leaves";
-            if (act == "run") return watchOn ? "takes" : "notes";
+            if (act == "run") return watchOn || (caught && cause == "named") ? "takes" : "notes";   // caught: run down (2.6.2)
             if (act == "refuse" || act == "nothing") return "notes";
             if (!asked && (cause == "named" || cause == "strong")) return cut && cause == "strong" ? "hand" : "pockets";
             return "leaves";

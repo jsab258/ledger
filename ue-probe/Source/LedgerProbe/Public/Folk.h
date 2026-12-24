@@ -83,13 +83,13 @@ namespace LedgerCore
 			return bVictim ? "victim" : bNamed ? "named" : bCut && (bDescribed || bFoundOnly) ? "strong" : bDescribed ? "weak" : "none";
 		}
 
-		inline std::string Officer(const std::string& CauseOf, const std::string& Act, bool bWatchOn, bool bCut, bool bWarned, bool bAsked)
+		inline std::string Officer(const std::string& CauseOf, const std::string& Act, bool bWatchOn, bool bCut, bool bWarned, bool bAsked, bool bCaught = false)
 		{
 			if (Act == "hit" || Act == "shove") return "takes";
 			if (Act == "pay") return bWarned ? "takes" : "warns";
 			if (CauseOf == "victim" || Act == "truth" || Act == "right") return "takes";
 			if (Act == "pockets") return bWatchOn ? "takes" : "leaves";
-			if (Act == "run") return bWatchOn ? "takes" : "notes";
+			if (Act == "run") return bWatchOn || (bCaught && CauseOf == "named") ? "takes" : "notes";   // caught: run down (2.6.2)
 			if (Act == "refuse" || Act == "nothing") return "notes";
 			if (!bAsked && (CauseOf == "named" || CauseOf == "strong")) return bCut && CauseOf == "strong" ? "hand" : "pockets";
 			return "leaves";

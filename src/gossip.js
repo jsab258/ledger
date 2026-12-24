@@ -15,6 +15,9 @@ const GOS = RULES.gossip,
   NAME = RULES.naming;
 
 // ---------- it spreads ----------
+// Are the two bodies together, awake and about: in one room, or within talking range out of doors?
+const about = (P) => P.awake && !P.gone && !P.dead && !P.down && P.space !== 'home' && P.space !== 'off';
+export const together = (A, B) => about(A) && about(B) && A.space === B.space && hyp(A.x, A.z, B.x, B.z) <= (A.space === 'street' ? GOS.withinMetresOnStreet : GOS.withinMetresIndoors);
 // One rule of telling for everybody (pieces/folk.js passes, 2.4.1): how sure the teller is, how close the two are
 // (data/ties.json), how much he talks (data/people). No roll: two who are together, and a story that carries.
 const passes = (A, B, m) => FOLK.fns.passes({ sure: m.sure, tie: tieOf(A, B), mouth: temperOf(A).mouth });
@@ -82,15 +85,12 @@ export function tell(A, B, m, place, phone) {
 }
 
 export function gossipTick() {
-  const ps = G.named.filter(
-    (p) => p.awake && !p.gone && !p.dead && !p.down && p.space !== 'home' && !p.def.police,
-  );
+  const ps = G.named.filter((p) => about(p) && !p.def.police);
   for (let i = 0; i < ps.length; i++) {
     const A = ps[i];
     for (let j = i + 1; j < ps.length; j++) {
       const B = ps[j];
-      const reach = A.space === 'street' ? GOS.withinMetresOnStreet : GOS.withinMetresIndoors;
-      if (A.space !== B.space || hyp(A.x, A.z, B.x, B.z) > reach) continue;
+      if (!together(A, B)) continue;
       if (A.moving && B.moving) continue;
       if (G.hooks.townPair && G.hooks.townPair(A, B)) continue; // two people of the real cast: the game's real town passes their talk (game/town.js)
       tally('met', A.id < B.id ? A.id + ' + ' + B.id : B.id + ' + ' + A.id); // counted for the gossip table only
@@ -102,7 +102,7 @@ export function gossipTick() {
   }
   // passers-by carry what they saw to the first named person they stand near
   for (const C of G.crowd) {
-    if (!C.mind.mem.length || C.gone) continue;
+    if (!C.mind.mem.length || !about(C)) continue;
     for (const B of ps) {
       if (B.space !== C.space || hyp(C.x, C.z, B.x, B.z) > GOS.passerByWithinMetres) continue;
       const m = C.mind.mem.find((r) => !B.mind.by[r.e] && r.heat > GOS.passerByTellsAboveHeat);

@@ -101,19 +101,21 @@ function thinned(h, order, fills, roll, N = TOWN) {
   }
   return { slots, lost, sure: h.sure * N.tell.hopTimes, hop: h.hop + 1 };
 }
+const own = (o, k) => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
 // Frank's own words as the second mouth has them: he for I, and no longer than a man remembers. R: the words that turn
-// (data); keeps: how many words are remembered.
-function retold(words, R, keeps) {
-  let w = words.trim();
+// (data); keeps: how many words are remembered; man: who carries them, { name, calls (what Frank calls him: dropped from
+// the end), afterAComma (only when it is plainly a call: 'I saw Ron' keeps its Ron) }.
+function retold(words, R, keeps, man) {
+  let w = words.replace(/[\u2018\u2019]/g, "'").replace(/^[\s"'\u201c\u201d]+|[\s"\u201c\u201d]+$/g, '');
   for (const o of R.opens) if (w.toLowerCase().startsWith(o)) w = w.slice(o.length);
-  // it was said to Ron, and it is told to others: his name goes, and what was wanted of him is wanted of Ron
-  w = w.replace(/,? (ron|boss)[.!]?$/i, '').replace(/\b(want|need|like) you to\b/i, '$1 Ron to');
+  // it was said to one man, and it is told to others: his name goes, and what was wanted of him is wanted of him by name
+  w = w.replace(new RegExp((man.afterAComma ? ',' : ',?') + ' (' + man.calls.join('|') + ')[.!]?$', 'i'), '').replace(/\b(want|need|like) you to\b(?! (?:know|see|understand|be told)\b)/i, '$1 ' + man.name + ' to');
   let after = false;
   const out = w.split(/\s+/).map((t) => {
     const bare = t.toLowerCase().replace(/[^a-z']/g, ''),
       tail = t.slice(t.toLowerCase().indexOf(bare) + bare.length),
-      to = R.says[bare],
-      verb = after && R.verbs[bare];
+      to = own(R.says, bare),
+      verb = after && own(R.verbs, bare);
     after = bare === 'i' || (after && !verb && R.between.includes(bare));
     return verb ? verb + tail : to ? to + tail : t;
   });
@@ -183,7 +185,8 @@ function cause(s) {
   if (s.cut && (s.described || s.foundOnly)) return 'strong';
   return s.described ? 'weak' : 'none';
 }
-// What he does with one answer. s: { cause, act, watchOn (what was taken is on him), cut, warned, asked }
+// What he does with one answer. s: { cause, act, watchOn (what was taken is on him), cut, warned, asked, caught (he ran,
+// and was run down) }
 // does: 'takes' (to the station), 'pockets', 'hand', 'warns', 'notes', 'leaves'
 function officer(s) {
   if (s.act === 'hit' || s.act === 'shove') return { does: 'takes', hard: true, writes: 'struck an officer' };
@@ -191,7 +194,11 @@ function officer(s) {
   if (s.cause === 'victim') return { does: 'takes', hard: false, writes: 'taken on the word of the one he hit' };
   if (s.act === 'truth' || s.act === 'right') return { does: 'takes', hard: false, owned: true, writes: 'owned up' };
   if (s.act === 'pockets') return s.watchOn ? { does: 'takes', hard: false, writes: 'found on him' } : { does: 'leaves', writes: 'nothing on him' };
-  if (s.act === 'run') return s.watchOn ? { does: 'takes', hard: false, writes: 'ran, and it was on him' } : { does: 'notes', writes: 'ran' };
+  if (s.act === 'run') {
+    if (s.watchOn) return { does: 'takes', hard: false, writes: 'ran, and it was on him' };
+    // a chase that ended with a hand on his collar: a statement that names him is an arrest, and running alone is not (2.6.2)
+    return s.caught && s.cause === 'named' ? { does: 'takes', hard: false, writes: 'ran, and he was named' } : { does: 'notes', writes: 'ran' };
+  }
   if (s.act === 'refuse' || s.act === 'nothing') return { does: 'notes', writes: s.act === 'refuse' ? 'would not turn out his pockets' : 'would not say' };
   const writes = s.act === 'blame' ? 'gave another name' : 'says he was in';
   if (!s.asked && (s.cause === 'named' || s.cause === 'strong')) return { does: s.cut && s.cause === 'strong' ? 'hand' : 'pockets', writes };

@@ -132,6 +132,7 @@ namespace LedgerCore
 			else if (Fn == "takesMoney" && F.size() == 7) Got = Bit(Folk::TakesMoney(Num(F[2]), Num(F[3]), Num(F[4]), Num(F[5])));
 			else if (Fn == "cause" && F.size() == 8) Got = Folk::Cause(Yes(F[2]), Yes(F[3]), Yes(F[4]), Yes(F[5]), Yes(F[6]));
 			else if (Fn == "officer" && F.size() == 9) Got = Folk::Officer(F[2], F[3], Yes(F[4]), Yes(F[5]), Yes(F[6]), Yes(F[7]));
+			else if (Fn == "runDown" && F.size() == 5) Got = Folk::Officer(F[2], "run", Yes(F[3]), false, false, false, true);
 			else if (Fn == "roll" && F.size() == 5) Got = FromD(Folk::Roll(std::atoll(F[2].c_str()), F[3]));
 			else return false;
 			return true;

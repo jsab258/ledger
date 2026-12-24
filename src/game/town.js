@@ -142,13 +142,14 @@ function whereabouts(now) {
   const r = Math.floor(now / ROUND) * ROUND;
   if (S.where.has(r)) return;
   const calls = [];
-  for (const [A, B, m] of ringing()) {
+  for (const [A, B, m] of X().ranTo >= r ? [] : ringing()) {
     // on the telephone: two of the real cast talk by the town's own rule (sync hands it the call), any other pair here
     if (inRealCast(A.id) && inRealCast(B.id)) calls.push([A.id, B.id]);
     else tell(A, B, m, 'by telephone', true);
     X().rang.push([A.id, B.id, r]);
     if (X().rang.length > N_LENGTH_400) X().rang.shift();
   }
+  X().ranTo = r; // in the save: a week loaded inside a round does not ring twice
   S.where.set(r, { bodies: BOTH.map((id) => bodyOf(G.people[id])).filter(Boolean), calls });
   for (const k of S.where.keys()) if (S.where.size > T.whereaboutsKeptRounds) S.where.delete(k);
 }
@@ -174,14 +175,18 @@ function sync() {
 function tempers() {
   const round = Math.floor(G.t / ROUND);
   if (S.saidRound === round) return false;
-  const deed = X().deeds.find((q) => q.deed),
+  const x = X(),
+    again = S.saidRound === null && x.saidAt === round; // a week loaded inside a round: what was said at its start stands
+  if (!again) x.saidRegard = {};
+  x.saidAt = round;
+  const deed = x.deeds.find((q) => q.deed),
     E = deed && G.ev[deed.e];
   if (S.saidRound === null) for (const [id, f] of castWithoutBodies()) S.town.temper(id, { ...f.temper, regard: f.regard });
   for (const id of BOTH) {
     const P = G.people[id];
     if (!P) continue;
     const t = temperOf(P),
-      say = { nerve: t.nerve, greed: t.greed, mouth: t.mouth, law: t.law, grudge: t.grudge, regard: regardOf(P), ownStreet: ownStreet(P, E), noReport: P.mind.mem.filter((m) => m.noReport).map((m) => factOf(G.ev[m.e])) };
+      say = { nerve: t.nerve, greed: t.greed, mouth: t.mouth, law: t.law, grudge: t.grudge, regard: (x.saidRegard[id] ??= regardOf(P)), ownStreet: ownStreet(P, E), noReport: P.mind.mem.filter((m) => m.noReport).map((m) => factOf(G.ev[m.e])) };
     if (E && !say.noReport.includes(factOf(E)) && P.mind.by[E.id] && !meansToReport(P, E)) say.noReport.push(factOf(E)); // who goes over the deed is one question, asked once (game/people.js)
     S.town.temper(id, say);
   }
@@ -192,7 +197,7 @@ function tempers() {
 function toldTown(A, B, m, E) {
   if (!m || !inRealCast(B.id)) return;
   if (inRealCast(A.id) && !A.anon) return; // the two talk by the town's own rule
-  run((town) => town.told({ minute: G.t, who: B.id, from: A.anon ? 'a passer-by' : A.def.name, fact: factOf(E), area: areaNow(E.x, E.z, 'street'), words: wordsOf(E), certainty: clamp(m.sure, T.certaintyAtLeast, 1), hops: Math.max(1, m.hop), rung: rungOf(m) }));
+  run((town) => town.told({ minute: G.t, who: B.id, from: A.anon && A.id ? 'a passer-by' : A.def.name, fact: factOf(E), area: areaNow(E.x, E.z, 'street'), words: wordsOf(E), certainty: clamp(m.sure, T.certaintyAtLeast, 1), hops: Math.max(1, m.hop), rung: rungOf(m) }));
 }
 // One hour of the real town, as the game's own hour gives it.
 function hour(h) {
@@ -239,7 +244,7 @@ function told() {
 // A witness saw him: told to the town once a witness and event, and again only if he was then seen better.
 function sighted(P, E, r) {
   const how = (PROTOTYPE_ACTS[E.kind] || KINDS[E.kind].town || {}).tell || (KINDS[E.kind].damage ? 'deed' : KINDS[E.kind].val < 0 ? 'saw' : 'open');
-  if (how !== 'saw' || !inRealCast(P.id) || r.src !== 'saw') return;
+  if (how !== 'saw' || !inRealCast(P.id) || (r.src !== 'saw' && r.src !== 'self')) return;
   const x = X(),
     key = E.id + ':' + P.id,
     rung = rungOf(r);
@@ -280,7 +285,7 @@ function acted(E) {
 
 register({
   id: 'town',
-  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, deeds: [], chains: [], refused: [], rang: [], answered: {} }),
+  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, deeds: [], chains: [], refused: [], rang: [], ranTo: -1, saidAt: -1, saidRegard: {}, answered: {} }),
   loaded(x) {
     const gen = ++S.gen;
     S.queue = [];
@@ -291,6 +296,8 @@ register({
     G.hooks.sighted = sighted;
     G.hooks.toldTown = toldTown;
     x.rang = x.rang || [];
+    x.ranTo = x.ranTo ?? -1;
+    x.saidRegard = x.saidRegard || {};
     G.hooks.acted = actHeard; // every system hears the acts it acts on, by family (act.crime and the others below)
     G.hooks.townPair = (A, B) => inRealCast(A.id) && inRealCast(B.id); // gossip.js leaves these to the real town
     G.hooks.townEllis = () => (S.town || S.opening ? !!(x.ellis && !x.ellis.shown && G.t - x.ellis.t < T.ellisComesWithinGameHoursOfTheTownSayingSo * N_GAME_MINUTES_PER_HOUR) : null);

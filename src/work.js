@@ -27,11 +27,16 @@ export function advanceTo(tEnd, hidden = true) {
     sp = spaceBeforeHiding();
   if (hidden) t.space = 'away';
   HIDING.depth++;
-  let guard = 0;
+  let guard = 0,
+    minute = Math.floor(G.t);
   try {
     while (G.t < tEnd && guard++ < 30000) {
       simStep(Math.min(RULES.ticking.longestSleepStepRealSeconds, ((tEnd - G.t) * SECS_PER_HOUR) / 60 + 0.01));
       if (G.hooks.clock) G.hooks.clock();
+      if (Math.floor(G.t) !== minute) {
+        minute = Math.floor(G.t);
+        if (G.hooks.minuteGone) G.hooks.minuteGone(); // the walk to the phone box, the constable, the town's talk go on while he sleeps
+      }
     }
   } finally {
     HIDING.depth--;

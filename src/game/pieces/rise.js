@@ -122,7 +122,7 @@ function holdupMay(s) {
 }
 function holdup(s, input) {
   const till = s.tillPence;
-  const base = { witnesses: ['keeper'].concat(s.inside || []), reported: !T.holdupNeverReports.includes(s.target) };
+  const base = { witnesses: ['keeper'].concat(s.inside || []) }; // who tells the police of it: game/people.js, as with any deed
   if (input === 'go') return Object.assign(base, { outcome: 'walked away', take: 0, flow: null });
   if (s.keeperNerve >= N_KEEPER_NERVE_0P7 && input !== 'threaten again') return Object.assign(base, { outcome: 'the keeper stands: a fight on the ladder', take: 0, flow: null });
   if (s.keeperNerve >= N_KEEPER_NERVE_0P5 && input === 'wait' && !s.waited) return Object.assign(base, { outcome: 'stalls', take: 0, flow: null });

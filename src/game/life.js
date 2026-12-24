@@ -59,7 +59,7 @@ function printPaper(d) {
     // the paper is a way news spreads beyond the routines' meetings, at the strength she wrote it
     for (const id of T.paperReaders) {
       const P = P_(id);
-      if (P && !P.dead && !P.mind.by[l.e]) remember(P, G.ev[l.e], { src: 'told', from: 'alison', who: /\bTom\b/.test(l.text) ? 'tom' : 'man', sure: l.sure * T.paperStrengthTimes, heat: KINDS[G.ev[l.e].kind].sev, hop: 2 });
+      if (P && !P.dead && !P.mind.by[l.e]) remember(P, G.ev[l.e], { src: 'told', from: 'alison', who: /\bTom\b/.test(l.text) ? 'tom' : 'man', sure: l.sure * T.paperStrengthTimes, heat: KINDS[G.ev[l.e].kind].sev, hop: 2 }), G.hooks.toldTown && G.hooks.toldTown({ anon: true, def: { name: 'the paper' } }, P, P.mind.by[l.e], G.ev[l.e]);
     }
   }
 }

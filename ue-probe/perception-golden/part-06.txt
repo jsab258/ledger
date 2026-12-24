@@ -4307,6 +4307,16 @@ Folk|officer|none|blame|1|1|0|0|leaves
 Folk|officer|none|blame|1|1|0|1|leaves
 Folk|officer|none|blame|1|1|1|0|leaves
 Folk|officer|none|blame|1|1|1|1|leaves
+Folk|runDown|victim|0|takes
+Folk|runDown|victim|1|takes
+Folk|runDown|named|0|takes
+Folk|runDown|named|1|takes
+Folk|runDown|strong|0|notes
+Folk|runDown|strong|1|takes
+Folk|runDown|weak|0|notes
+Folk|runDown|weak|1|takes
+Folk|runDown|none|0|notes
+Folk|runDown|none|1|takes
 Folk|roll|0||0.03510234039276838
 Folk|roll|0|ada|0.7789821357000619
 Folk|roll|0|peart|0.9768869141116738

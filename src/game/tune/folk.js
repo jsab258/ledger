@@ -49,6 +49,7 @@ export const TUNE = {
     closedMouth: n('tell.closed_mouth'),
     closedNeedsTie: n('tell.closed_needs_tie'),
     retoldWords: n('tell.retold_words'),
+    messageLetters: n('tell.message_letters'),
     carriesAMessageFromRegard: n('tell.carries_a_message_from_regard'),
     carriesNewsAboveMouth: n('tell.carries_news_above_mouth'),
     setsOffAfterMinutes: n('tell.sets_off_after_minutes'),

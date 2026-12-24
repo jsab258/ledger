@@ -1768,6 +1768,7 @@
   {"key": "folk.tell.rings_tie", "value": 0.5, "unit": "ratio", "group": "folk", "src": "this branch, 24 Dec 2026: as close as a closed mouth needs (2.4.1)", "basis": "none", "chosen": true, "status": "working"},
   {"key": "folk.tell.rings_from_hour", "value": 8, "unit": "hour", "group": "folk", "src": "this branch, 24 Dec 2026: nobody rings a house before eight", "basis": "none", "chosen": true, "status": "working"},
   {"key": "folk.tell.rings_until_hour", "value": 22, "unit": "hour", "group": "folk", "src": "this branch, 24 Dec 2026: nor after ten", "basis": "none", "chosen": true, "status": "working"},
+  {"key": "folk.tell.message_letters", "value": 240, "unit": "number", "group": "folk", "src": "this branch, 24 Dec 2026: the longest word he can give anybody to take", "basis": "none", "chosen": true, "status": "working"},
   {"key": "folk.tell.carries_a_message_from_regard", "value": 0.2, "unit": "ratio", "group": "folk", "src": "this branch, 24 Dec 2026: only somebody set against him refuses to carry a word", "basis": "none", "chosen": true, "status": "working"},
   {"key": "folk.message.news", "value": 0.3, "unit": "ratio", "group": "folk", "src": "this branch, 24 Dec 2026", "basis": "none", "chosen": true, "status": "working"},
   {"key": "folk.message.reads", "value": 0, "unit": "ratio", "group": "folk", "src": "this branch, 24 Dec 2026", "basis": "none", "chosen": true, "status": "working"},

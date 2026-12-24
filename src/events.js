@@ -166,7 +166,8 @@ export function act(kind, x = {}) {
 function partyTo(P, E) {
   const who = knowsWho(P) || P.mind.fam > MEM.partyNamesHimAboveFamiliarity ? 'tom' : 'man';
   const heat = clamp(KINDS[E.kind].sev + MEM.heatAddedToSeverity, 0, 1);
-  remember(P, E, { src: 'self', who, sure: 1, heat, rung: who === 'tom' ? KNOWN : A_FACE });
+  const r = remember(P, E, { src: 'self', who, sure: 1, heat, rung: who === 'tom' ? KNOWN : A_FACE });
+  if (G.hooks.sighted) G.hooks.sighted(P, E, r); // done to him: the compiled town has it from him too
   P.mind.fam = clamp(P.mind.fam + MEM.partyFamiliarityGain, 0, 1);
   if (!E.party) E.party = [];
   E.party.push(P.id);

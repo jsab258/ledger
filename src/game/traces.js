@@ -51,7 +51,9 @@ function find(tr, by, atT) {
   tr.found = { by, t: Math.round(atT) };
   if (!P || !E) return;
   // the aftermath only: somebody did this, never who (unless they saw it done themselves)
-  if (!P.mind.by[E.id]) remember(P, E, { src: 'saw', who: 'man', sure: T.aftermathSure, heat: clamp(KINDS[E.kind].sev + T.aftermathHeatAdded, 0, 1) }).aftermath = 1;
+  const had = P.mind.by[E.id];
+  if (had && (had.src === 'told' || had.src === 'heard')) had.aftermath = 1; // he had heard of it, or heard it: now he has found it himself
+  if (!had) remember(P, E, { src: 'saw', who: 'man', sure: T.aftermathSure, heat: clamp(KINDS[E.kind].sev + T.aftermathHeatAdded, 0, 1) }).aftermath = 1;
   logLine(P.def.name + ' found ' + tr.what, 'police');
   if (tomNotices(P)) tell(`${tomName(P)} has stopped at ${tr.what}, and is looking up and down the street.`, '', N_TELL_ARG_2);
   emit('traces.found', { n: tr.n, by, kind: tr.kind, e: tr.e, what: tr.what });

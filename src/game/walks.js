@@ -93,7 +93,11 @@ export function walkFor(E, P, o = {}) {
 function setOff(w) {
   const P = G.people[w.who],
     E = G.ev[w.e];
-  if (!P || P.dead || !E || !meansToReport(P, E)) return void (w.st = 'stayed'); // frightened, paid or warmed to him since
+  if (!P || P.dead || !E || !meansToReport(P, E)) {
+    w.st = 'stayed'; // frightened, paid or warmed to him since, or never one to go
+    if (w.aftermath && P) emit('walks.stopped', { who: P.id, e: w.e, how: 'stayed', aftermath: true }); // the next to pass finds it too
+    return;
+  }
   if (P.fight || P.down || P.busy || P.chat) return; // not this minute
   if (P.space !== 'street' || P.gone) {
     // out of the door: no witness tells from an armchair

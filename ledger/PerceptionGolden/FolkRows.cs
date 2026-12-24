@@ -60,6 +60,8 @@ namespace Ledger.PerceptionGolden
                 foreach (var act in new[] { "hit", "shove", "pay", "truth", "right", "pockets", "run", "refuse", "nothing", "deny", "blame" })
                     foreach (var on in Both) foreach (var cut in Both) foreach (var warned in Both) foreach (var asked in Both)
                         Row(sb, "Folk", "officer", cause, act, Bit(on), Bit(cut), Bit(warned), Bit(asked), Folk.Officer(cause, act, on, cut, warned, asked));
+            foreach (var cause in new[] { "victim", "named", "strong", "weak", "none" }) foreach (var on in Both)
+                Row(sb, "Folk", "runDown", cause, Bit(on), Folk.Officer(cause, "run", on, false, false, false, true));
 
             foreach (var seed in new long[] { 0, 1, 2, 7, 4102, 123456789, -3 })
                 foreach (var name in new[] { "", "ada", "peart", "hitsrita", "a_long_name_with_12_figures" })

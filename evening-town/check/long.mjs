@@ -43,7 +43,8 @@ function look(tag) {
   if (f.refused.length) say('the compiled town refused: ' + f.refused[0]);
   if (L.TOWN && L.SYSTEMS.town && L.SYSTEMS.town.hook && L.SYSTEMS.town.hook.fault()) say('the compiled town: ' + L.SYSTEMS.town.hook.fault());
 }
-const end = () => { const o = JSON.parse(saveTown()); delete o.at; return o; };
+let longest = 0;
+const end = () => { const t = saveTown(), o = JSON.parse(t); longest = Math.max(longest, t.length); delete o.at; return o; };
 const differ = (a, b, p = '') => {
   if (JSON.stringify(a) === JSON.stringify(b)) return [];
   if (typeof a === 'string' && typeof b === 'string' && a[0] === '{' && b[0] === '{') return differ(JSON.parse(a.replace(/:(-?)(NaN|Infinity)/g, ':null')), JSON.parse(b.replace(/:(-?)(NaN|Infinity)/g, ':null')), p + '#');
@@ -74,5 +75,5 @@ for (let seed = 1; seed <= STARTS; seed++) {
   if (!quiet) console.log(`start ${seed}: ${P.length} acts over ${WEEKS} weeks, ${createHash('sha256').update(JSON.stringify(a)).digest('hex').slice(0, 12)} ${d.length ? 'NOT the same after the save' : 'the same after the save'}`);
 }
 for (const b of bad) console.log('  ' + b);
-console.log(`${STARTS} starts of ${WEEKS} weeks, ${acts} acts, ${tells} tellings: ${bad.length ? 'FAULTS' : 'no fault'}; the save in the middle gives the same end in ${same} of ${STARTS}`);
+console.log(`${STARTS} starts of ${WEEKS} weeks, ${acts} acts, ${tells} tellings: ${bad.length ? 'FAULTS' : 'no fault'}; the save in the middle gives the same end in ${same} of ${STARTS}; the longest save ${longest} characters (the budget is 200,000)`);
 if (bad.length) process.exitCode = 1;

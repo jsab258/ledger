@@ -19,6 +19,7 @@ const ASK = {
   takesMoney: (a) => F.takesMoney({ greed: n(a[0]), law: n(a[1]), weeks: n(a[2]), serious: n(a[3]) }),
   cause: (a) => F.cause({ victim: yes(a[0]), named: yes(a[1]), described: yes(a[2]), foundOnly: yes(a[3]), cut: yes(a[4]) }),
   officer: (a) => F.officer({ cause: a[0], act: a[1], watchOn: yes(a[2]), cut: yes(a[3]), warned: yes(a[4]), asked: yes(a[5]) }).does,
+  runDown: (a) => F.officer({ cause: a[0], act: 'run', watchOn: yes(a[1]), caught: true }).does,
   roll: (a) => F.roll(n(a[0]), a[1]),
 };
 const count = {}, bad = [];

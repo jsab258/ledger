@@ -41,7 +41,6 @@ export const TUNE = {
   holdupOneAWeekThenShopsShut: num('rise.holdup_one_aweek_then_shops_shut'),
   holdupNotesHotGameDays: num('rise.holdup_notes_hot_game_days'),
   holdupTargets: ['grocer', 'news', 'iron', 'tearoom', 'laund', 'fish', 'rita', 'chandler', 'harbour', 'takings'],
-  holdupNeverReports: ['rita'],
   tillPenceByHour: { morning: 1500, afternoon: 4200, evening: 6500 },
   streetServesColdGameDays: num('rise.street_serves_cold_game_days'),
   // property that reacts (2.12.5)

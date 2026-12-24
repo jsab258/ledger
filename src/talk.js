@@ -405,10 +405,11 @@ function decide(P, it, text) {
   if (hook) return hook;
   const word = !d.police && G.hooks.wordToTake && G.hooks.wordToTake(text, P); // "tell Rita I will pay for the glass" (game/sentword.js)
   if (word) {
-    const name = word.to.def.name.replace(/^(Father|DS|PC) /, '').split(' ')[0];
+    const name = word.to.map((Q) => Q.def.name.replace(/^(Father|DS|PC) /, '').split(' ')[0]).join(' and '),
+      them = word.to.length > 1 ? 'them' : word.to[0].def.sex === 'm' ? 'him' : 'her';
     return G.hooks.sendWord(P, word.to, word.words)
-      ? { fb: 'ok', say: `I'll tell ${name}. When I see ${word.to.def.sex === 'm' ? 'him' : 'her'}, like.`, directive: `He has asked you to pass a word on to ${word.to.def.name}. You will, when you next see them. Say so, shortly, in character.` }
-      : { fb: 'no', say: `Tell ${name} yourself.`, directive: `He has asked you to pass a word on to ${word.to.def.name}. You will not carry anything for him. Say so, shortly, in character.` };
+      ? { fb: 'ok', say: `I'll tell ${name}. When I see ${them}, like.`, directive: `He has asked you to pass a word on to ${name}. You will, when you next see them. Say so, shortly, in character.` }
+      : { fb: 'no', say: `Tell ${name} yourself.`, directive: `He has asked you to pass a word on to ${name}. You will not carry anything for him. Say so, shortly, in character.` };
   }
   switch (it.intent) {
     case 'ask': {

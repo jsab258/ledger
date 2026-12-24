@@ -121,6 +121,7 @@ export function gameLoaded() {
   ensureX();
   lastMin = Math.floor(G.t);
   G.hooks.emit = emit;
+  G.hooks.minuteGone = minuteGone;
   G.hooks.modal = () => ui.modal;
   G.hooks.pay = (pence, why) => pay(pence, false, why);
   G.hooks.fighting = () => F.on; // the older files tell the systems of a thing through this (a beating, a fare's steps)
@@ -131,7 +132,30 @@ export function gameLoaded() {
   };
   for (const s of SYSTEMS) if (s.loaded) guard(s.id + '.loaded', () => s.loaded(G.x[s.id]));
 }
+// While time is passed for him (a sleep, the cells, a wait) every system has its minutes as they go, as if he had been
+// there: until 24 December 2026 a night slept gave them only its last two hours, and a witness who had meant to ring at
+// night rang after breakfast. What waits for the screen to be free does not wait then.
+let inStep = false;
+function minuteGone() {
+  if (inStep) return; // a wait begun by a system inside its own step: that step gives the minutes when it ends
+  const was = G.paused;
+  G.paused = false;
+  try {
+    gameStep(0);
+  } finally {
+    G.paused = was;
+  }
+}
 export function gameStep(dt) {
+  const outer = inStep;
+  inStep = true;
+  try {
+    stepAll(dt);
+  } finally {
+    inStep = outer;
+  }
+}
+function stepAll(dt) {
   ensureX();
   each('step', dt);
   const m = Math.floor(G.t);

@@ -17,6 +17,7 @@ export const flow = (from, to, pence, why, who, hot) => {
 };
 export function pay(pence, cleanOnly, why = 'spent', to) {
   const m = G.money;
+  if (!(pence >= 0 && pence < Infinity)) return false; // no payment at all
   if (cleanOnly) {
     if (m.clean < pence) return false;
     m.clean -= pence;
@@ -36,6 +37,7 @@ export function pay(pence, cleanOnly, why = 'spent', to) {
 
 export function earn(pence, dirty, why = 'earned', from, hot) {
   const m = G.money;
+  if (!(pence > 0 && pence < Infinity)) return;
   if (dirty) {
     m.dirty += pence;
     m.earnedDirty += pence;

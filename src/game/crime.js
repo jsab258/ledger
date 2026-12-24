@@ -321,7 +321,7 @@ async function holdup(shop, keeper, gun) {
     x.purse[shop] = 0;
     take('tillnotes');
   }
-  x.holdups.push({ shop, outcome: r.outcome, take: r.take, witnesses: r.witnesses, reported: r.reported, e: Ev.id, t: Math.round(G.t) });
+  x.holdups.push({ shop, outcome: r.outcome, take: r.take, witnesses: r.witnesses, e: Ev.id, t: Math.round(G.t) });
   write(`Held up ${p.name}: ${r.outcome}${r.take ? ', ' + quid(r.take) + ' in the tin' : ''}. Everybody in there saw his face.`, { how: 'Did it', ev: Ev.id });
   emit('crime.holdup', { shop, keeper, r, e: Ev.id, gun });
 }

@@ -10,7 +10,7 @@ import { hyp } from '../util.js';
 import { mkEvent, remember, logLine } from '../events.js';
 import { KNOWN } from '../seeing.js';
 import { ledgerTalking } from '../ledger.js';
-import { byTelephone } from '../gossip.js';
+import { byTelephone, together } from '../gossip.js';
 import { regardOf } from './people.js';
 import { retoldWords } from './spine.js';
 import { RULES } from '../rules.js';
@@ -18,28 +18,39 @@ import { PIECE as FOLK } from './pieces/folk.js';
 const N = RULES.game.folk.tell,
   GOS = RULES.gossip;
 const first = (P) => P.def.name.replace(/^(Father|DS|PC|Mr|Mrs|Miss) /, '').split(' ')[0];
-// Is this a word to be taken to somebody? "tell Rita ...", "let Danny know ...", "give Ada a message: ...". Answers
-// { to, words } or null. Only for people of the street he can name, and never the one he is talking to.
+// Is this a word to be taken to somebody? "Tell Rita ...", "Ron, let Hal know ...", "can you give Ada a message: ...".
+// It is an order to take a word only when the line opens with it: "don't tell Rita", "if you tell Rita anything", "did
+// you tell Rita" and "what did Hal tell Rita" are something else. Answers { to: [people], words } or null. Only for
+// people of the street he can name, and never the one he is talking to.
+const LEADS = /^(?:(?:please|just|right|now|well|listen|look|aye|ok|okay|then|and|do me a favour|(?:can|could|will|would) you|you (?:can|could)|i want you to|i need you to|ask|\w+(?=,)),? )*(?=(?:tell|let|give) )/i;
 function wordToTake(text, P) {
-  const m = /\b(?:tell|let|give) (father \w+|\w+)(?: suddaby| dunn| kirby)?,?(?: know| a message| word)?(?: that)?[:,]? (.{4,})$/i.exec(text.trim());
+  const line = String(text).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d"]/g, '').replace(/\s+/g, ' ').trim().slice(0, N.messageLetters),
+    m = /^(?<verb>tell|let|give) (?<who>(?:father |mrs |mr )?[a-z]+(?: (?:and|or) [a-z]+)?)(?: (?:suddaby|dunn|kirby|welburn|metcalfe))?(?: from me)?(?:,|:)?(?<know> know| a message| a word| word| the message)?(?: from me)?(?: that)?[:,]? (?<words>\S.+)$/i.exec(line.replace(LEADS, ''));
   if (!m) return null;
-  const who = m[1].toLowerCase().replace(/^father /, ''),
-    to = G.named.find((Q) => Q !== P && !Q.dead && !Q.def.police && (first(Q).toLowerCase() === who || Q.def.name.toLowerCase().split(' ').at(-1) === who || Q.id === who));
-  return to ? { to, words: m[2].trim() } : null;
+  const { verb, who, know, words } = m.groups;
+  if ((verb.toLowerCase() !== 'tell' && !know) || /^(what|why|where|who|how|when|about|whether|if|everything|nothing|anything)\b/i.test(words)) return null;
+  const to = [];
+  for (const n of who.toLowerCase().replace(/^(father|mrs|mr) /, '').split(/ (?:and|or) /)) {
+    const Q = G.named.find((R) => R !== P && !R.dead && !R.def.police && (first(R).toLowerCase() === n || R.def.name.toLowerCase().split(' ').at(-1) === n));
+    if (!Q) return null; // somebody he cannot name, or the one he is talking to: not a word he can take
+    to.push(Q);
+  }
+  return { to, words: words.trim() };
 }
-// He gives it to somebody to take. False when they will not (somebody set against him).
+// He gives it to somebody to take. False when they will not (somebody set against him), or there is nothing in it.
 function send(P, to, words) {
   if (regardOf(P) < N.carriesAMessageFromRegard) return false;
-  const said = FOLK.fns.retold(words, retoldWords(), N.retoldWords);
-  if (!said) return false;
-  const E = mkEvent('message', { words: said, own: words.slice(0, words.length), to: to.id, by: P.id, target: undefined });
-  remember(P, E, { src: 'self', who: 'tom', sure: 1, heat: 1, rung: KNOWN });
-  X('sentword').list.push({ e: E.id, by: P.id, to: to.id, t: Math.round(G.t), told: null });
-  logLine(`Gave ${P.def.name} a word for ${to.def.name}: ${said}`, 'talk');
+  const his = FOLK.fns.retold(words, retoldWords(), N.retoldWords, { name: first(P), calls: [first(P), 'boss'], afterAComma: true }),
+    said = /^(not )?to [a-z]/i.test(his) ? 'He wants you ' + his[0].toLowerCase() + his.slice(1) : his; // "tell Rita to wait"
+  if (!/[a-z0-9]/i.test(said)) return false;
+  for (const Q of [].concat(to)) {
+    const E = mkEvent('message', { words: said, to: Q.id, by: P.id });
+    remember(P, E, { src: 'self', who: 'tom', sure: 1, heat: 1, rung: KNOWN });
+    X('sentword').list.push({ e: E.id, by: P.id, to: Q.id, t: Math.round(G.t), told: null });
+    logLine(`Gave ${P.def.name} a word for ${Q.def.name}: ${said}`, 'talk');
+  }
   return true;
 }
-const about = (P) => P && P.awake && !P.gone && !P.dead && !P.down && P.space !== 'home' && P.space !== 'off';
-const together = (A, B) => about(A) && about(B) && A.space === B.space && (A.space !== 'street' || hyp(A.x, A.z, B.x, B.z) <= GOS.withinMetresOnStreet);
 function passOn(s, A, B, phone) {
   const E = G.ev[s.e];
   s.told = Math.round(G.t);

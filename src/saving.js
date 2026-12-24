@@ -80,7 +80,7 @@ export function serialize() {
     o.minds[id] = c;
   }
   o.story = Object.assign({}, G.story, { fare: null, ellis: null, phase: 'play' });
-  if (o.story.arrest && o.story.arrest.st)
+  if (o.story.arrest && o.story.arrest.st && o.story.arrest.st !== 'chase') // a chase goes on where it was; words are said again
     o.story.arrest = Object.assign({}, o.story.arrest, { st: undefined });
   // every person's place and walk, and the clock's place: a reload never rerolls (L5; version 5)
   // A field the text cannot carry is a fault said out loud (FAULTS), never a quiet difference after a load.

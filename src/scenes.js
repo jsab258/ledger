@@ -4,7 +4,7 @@ import { G, day, hour, resetState, pausedWhile, setPaused } from './state.js';
 import { clock as worldClock } from './game/time.js';
 import { hyp, pick, rnd, money, pounds, quid, clamp, listAnd } from './util.js';
 import { act, seed, logLine } from './events.js';
-import { comeback, markSaid, tell, loudness, nameLevel } from './gossip.js';
+import { comeback, markSaid, tell, together, loudness, nameLevel } from './gossip.js';
 import { heardCall, meet, note, ledgerSeen, learnName, knownNames } from './ledger.js';
 import { attached, tomNotices, sense, tomTarget, nightF } from './seeing.js';
 import { KINDS, NAMES } from './kinds.js';
@@ -1829,8 +1829,7 @@ export function clock() {
     seed('no_show', ['ron']);
   }
   if (d === 1 && h >= STORY.nudgeFromHour && !f.nudge) {
-    f.nudge = 1;
-    nudge();
+    if (nudge()) f.nudge = 1;
   }
   if (f.ask2 === 'yes' && !f.job3 && (d > 2 || (d === 2 && h >= STORY.scrapyardNoShowFromHour))) {
     f.job3 = 'noshow';
@@ -1873,7 +1872,8 @@ export function clock() {
         "Ada has asked you to tea at seven tonight: her door is opposite Mickey's. She does not ask twice.";
   }
 }
-// Tuesday: what he did on Monday comes back from someone close to the people he met.
+// Tuesday: what he did on Monday comes back from someone close to the people he met, at the first of their meetings that
+// day (until 24 December 2026 it was told across the street, the two never near each other). True when there is no more to do.
 function nudge() {
   const tos = ['grace', 'brenda', 'kevin', 'pauline', 'albert', 'julie', 'lee']
     .map(P_)
@@ -1881,19 +1881,22 @@ function nudge() {
   if (
     tos.some((p) => p.mind.mem.some((m) => attached(m) && m.src === 'told' && G.ev[m.e].kind !== 'inherit'))
   )
-    return;
+    return true;
+  let some = false;
   for (const a of ['ron', 'darren', 'ada', 'terry', 'hal']) {
     const A = P_(a);
     const m = A.mind.mem
       .filter((x) => attached(x) && !['inherit'].includes(G.ev[x.e].kind) && !KINDS[G.ev[x.e].kind].priv)
       .sort((x, y) => y.heat - x.heat)[0];
     if (!m) continue;
-    const B = tos.find((p) => !p.mind.by[m.e]);
+    some = true;
+    const B = tos.find((p) => !p.mind.by[m.e] && together(A, p));
     if (B) {
-      tell(A, B, m, "Rinaldi's");
-      return;
+      tell(A, B, m);
+      return true;
     }
   }
+  return !some;
 }
 export function storyStep(dt) {
   const f = fl(),

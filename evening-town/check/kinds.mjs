@@ -200,13 +200,99 @@ scene('constable: he comes to a reported deed in twelve minutes early on and six
 });
 scene('constable: nobody rang, and he comes on it himself on his round', async () => {
   const { E } = await window_([], { hour: 21.5 });
+  const mine = L.X('traces').list.find((q) => q.e === E.id);
+  Object.assign(mine, { x: 7, z: 10 }); // on his beat: Rita's own window is not
   Object.assign(G.tom, { space: 'boarding' });
   P_('pc').gone = true;
-  await step(150);
+  for (let i = 0; i < 40 && !mine.found; i++) { for (const Q of [...G.named, ...G.crowd]) if (Q.id !== 'pc') Object.assign(Q, { space: 'off', gone: true }); await step(5); }
   const tr = L.X('traces').list.find((q) => q.e === E.id);
   want(tr && tr.found, 'nobody has found it');
-  want(tr.found.by !== 'pc' || L.X('law').reports.some((r) => r.e === E.id && r.foundOnly), 'found and not on his book');
+  want(tr.found.by === 'pc' && L.X('law').reports.some((r) => r.e === E.id && r.foundOnly), 'found and not on his book');
   return 'found by ' + tr.found.by;
+});
+
+// ---------- found by a fresh pair of eyes on 24 December, and kept ----------
+scene('sleep: a night slept changes nothing of when she rings', async () => {
+  const when = [];
+  for (const sleeps of [false, true]) {
+    const { E } = await window_(['ada'], { hour: 22 });
+    Object.assign(G.tom, { space: 'boarding', x: 7.2, z: -46.5 });
+    const end = 3 * 1440 + 7 * 60;
+    if (sleeps) L.advanceTo(end); else passTown(end - G.t);
+    when.push(walk('ada').toldT);
+    want((E.stmt || []).includes('ada'), 'she never rang');
+  }
+  want(Math.abs(when[0] - when[1]) <= 6, `awake she rang at ${when[0] % 1440}, asleep at ${when[1] % 1440}`);
+});
+scene('save: in the middle of a chase, a call and a round of the talk, the week goes on as it was', async () => {
+  await window_([]);
+  L.X('law').chase = { seconds: 3, unseen: 0, pause: 0 };
+  at(P_('pc'), 5.6, -18);
+  P_('pc').hold = false;
+  const file = saveTown();
+  await loadTown(file);
+  L.plug(real);
+  want(L.X('law').chase && L.X('law').chase.seconds === 3, 'the constable has forgotten he was running');
+  G.story.arrest = { e: null, st: 'chase', violent: false, due: 0, by: [], ct: 2, lost: 0, rt: 1 };
+  await loadTown(saveTown());
+  want(G.story.arrest.st === 'chase', 'he walks up to Frank as if nothing had been');
+  G.story.arrest = null;
+  L.X('town').ranTo = Math.floor(G.t / 6) * 6;
+  const rang = L.X('town').rang.length;
+  await loadTown(saveTown());
+  L.simStep(1 / 60);
+  want(L.X('town').rang.length === rang && L.X('town').ranTo === Math.floor(G.t / 6) * 6, 'they ring again');
+});
+scene('found: she had heard the glass go, and finds it herself: she rings all the same', async () => {
+  for (const src of ['heard', 'told', null]) {
+    const { E } = await window_([]);
+    Object.assign(G.tom, { space: 'boarding' });
+    const A = P_('ada');
+    E.owner = 'ada';
+    if (src) L.remember(A, E, { src, from: 'nora', who: 'man', sure: 0.3, heat: 0.3, rung: src === 'heard' ? 1 : 0 });
+    const tr = L.X('traces').list.find((q) => q.e === E.id);
+    tr.owner = 'ada'; tr.notBefore = 0;
+    at(A, tr.x, tr.z - 2);
+    await step(45);
+    want((E.stmt || []).length || L.X('law').reports.some((r) => r.e === E.id), `having ${src || 'known nothing'}, she did not ring: ${walk('ada') && walk('ada').st}`);
+  }
+});
+scene('hold-up: whoever stands behind the counter is asked the one question', async () => {
+  const { E } = await window_(['grace'], { kind: 'holdup', target: 'grace' });
+  const g = P_('grace');
+  L.X('walks').walks.length = 0;
+  Object.assign(g.mind, { fear: 1 });
+  const says = T.meansToReport(g, E);
+  L.emit('crime.holdup', { shop: 'caff', keeper: g, r: {}, e: E.id });
+  want(!G.story.arrest, 'an arrest with no statement');
+  return 'frightened, ' + (says ? 'she would ring' : 'she would not');
+});
+scene('news: what is done to one of them goes round from him, in the compiled town too', async () => {
+  const { E } = await window_(['nora'], { kind: 'strike', target: 'nora', metres: 1.5 });
+  L.gameStep(0);
+  want(L.SYSTEMS.find((s) => s.id === 'town').hook.knows().some((k) => k.who === 'vesna' && k.topic === 'player.strike_e' + E.id), 'the compiled town knows nothing of it');
+});
+scene('news: the story the page tells on Tuesday is told by two who are together', async () => {
+  for (let seed = 1; seed <= 4; seed++) {
+    await newTown({ seed });
+    L.plug(real);
+    passTown(1440 + 8 * 60 - G.t);
+    const E = L.act('window_in', { thing: "the pawn shop's window", noiseR: 0, silent: true });
+    L.witness(P_('ron'), E, { c: 0.8, d: 6 }, L.tomTarget(), 'tom');
+    const n = G.transfers.length;
+    for (let i = 0; i < 90; i++) { passTown(1); G.played += 1; L.storyStep(1); }
+    for (const t of G.transfers.slice(n)) { const [A, B] = [t.a, t.b].map(P_); if (A && B && !t.phone) want(A.space === B.space, `start ${seed}: ${t.a} (${A.space}) told ${t.b} (${B.space})`); }
+  }
+});
+scene('words: what is an errand and what is not', async () => {
+  await window_([]);
+  const Ron = P_('ron'), read = (s) => { const w = G.hooks.wordToTake(s, Ron); return w ? w.to.map((q) => q.id).join('+') + ': ' + w.words : null; };
+  for (const no of ["Don't tell Rita I broke the glass", 'Never tell Rita that I did it', 'If you tell Rita anything I will hurt you', 'What did Hal tell Rita last night?', 'Did you tell Rita I was here?', 'They tell Rita everything', 'Let Rita go home now', 'Give Rita twenty pounds from me', 'tell me about Rita', 'Tell me, is Rita about?', 'Can you tell Rita what happened?', 'tell Ron I know', 'Tell the lads Rita is lying', '', '   ']) want(read(no) === null, `"${no}" was taken for an errand: ${read(no)}`);
+  for (const [say, as] of [['Tell Rita I will pay', 'rita: I will pay'], ['Ron, tell Rita I will pay', 'rita: I will pay'], ['Can you let Hal know I am coming', 'hal: I am coming'], ['Give Ada a message: I am coming', 'ada: I am coming'], ['tell Rita and Hal I will pay', 'rita+hal: I will pay'], ['You can tell Rita from me that I am done', 'rita: I am done'], ['tell Rita i\u2019ll pay for it', "rita: i'll pay for it"]]) want(read(say) === as, `"${say}" was read as ${read(say)}`);
+  const told = (words) => { L.X('sentword').list.length = 0; G.hooks.sendWord(Ron, [P_('rita')], words); return G.events.at(-1).words; };
+  for (const [say, as] of [['I want you to know I am sorry', 'He wants you to know he is sorry'], ['I saw Ron', 'He saw Ron'], ["i\u2019ll pay for it", "He'll pay for it"], ['I will see the boss', 'He will see the boss'], ['I constructor', 'He constructor'], ['to wait for me', 'He wants you to wait for him']]) want(told(say) === as, `"${say}" went round as "${told(say)}"`);
+  told('I will come '.repeat(5000));
+  want(JSON.stringify(G.events.at(-1)).length < 700, 'the whole of a very long word is kept');
 });
 
 // ---------- suspicion ----------
@@ -281,6 +367,8 @@ scene('money: what he could not explain is held at the station, and what his far
   answers = ['It was me.'];
   L.SYSTEMS.find((s) => s.id === 'law').hook.challenge({ backAtTheSpot: true });
   await settle();
+  want(G.story.arrest, 'he was never taken');
+  G.hooks.custody(G.story.arrest, false, E); // the desk at the station (police.js calls it as he is booked in)
   want(G.money.clean === 900 && G.money.dirty === 300, `left with ${G.money.clean} and ${G.money.dirty}`);
   want(econ().balances().holds, 'the pocket is not what its lines say');
 });
@@ -292,7 +380,7 @@ scene('words: what he said to Ron for Rita reaches her as he said it, when the t
   for (const P of [Ron, Rita, Darren]) { at(P, 0, 0); P.space = 'off'; P.gone = true; }
   const said = 'I want to see her on Friday, and I will pay for the glass.';
   const w = G.hooks.wordToTake('Tell Rita ' + said, Ron);
-  want(w && w.to === Rita, 'not read as a word for Rita');
+  want(w && w.to.length === 1 && w.to[0] === Rita, 'not read as a word for Rita');
   at(Ron, 2, -40);
   want(G.hooks.sendWord(Ron, w.to, w.words), 'Ron would not take it');
   await later(30);

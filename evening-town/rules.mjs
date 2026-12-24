@@ -31,7 +31,7 @@ export const named = (h, N) => F.named(h, N);
 export const passes = (s, N) => F.passes(s, N);
 export const thinned = (h, order, fills, r, N) => F.thinned(h, order, fills, r, N);
 // stage
-export const retold = (words, D) => F.retold(words, D.words.phrases.retell, D.numbers.talk.retoldWords);
+export const retold = (words, D) => F.retold(words, D.words.phrases.retell, D.numbers.talk.retoldWords, { name: 'Ron', calls: ['ron', 'boss'] }); // in the evening it is always Ron who carries them
 // witness
 export const wouldReport = (s, N) => F.wouldReport(s, N);
 export const yields = (nerve, menace, N) => F.yields(nerve, menace, N);
