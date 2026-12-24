@@ -20,7 +20,7 @@
   "putToBedAt": 1530
  },
  "day": {
-  "quayMinutes": 28, "wordAt": [2174, 2292, 2378], "wordUntil": [2275, 2372, 2445], "wordAgain": 12, "wordStays": 30, "checksAfter": 34, "namedAfter": 14, "namedComesAfter": 26,
+  "quayMinutes": 28, "wordAt": [2174, 2292, 2378], "wordUntil": [2275, 2372, 2445], "wordAgain": 12, "wordStays": 30, "brendaBusy": 0.6, "checksAfter": 34, "namedAfter": 14, "namedComesAfter": 26,
   "sheilaBus": 1050,
   "paulineSends": 1065,
   "paulineSendsAgain": 1072,

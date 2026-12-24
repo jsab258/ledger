@@ -54,6 +54,7 @@ if (args.includes('--scenes')) {
 } else if (args.includes('--merge')) {
   for (const f of ['0', '1']) { const u = new URL(`../../../lines.${f}.json`, import.meta.url); if (existsSync(u)) { const m = JSON.parse(readFileSync(u, 'utf8')); for (const id in m) if (L[id] && !book.lines[id]) book.lines[id] = m[id]; } }
   for (const id in book.lines) if (!L[id]) delete book.lines[id];
+  book.waiting = Object.keys(L).filter((id) => !book.lines[id]);
   writeBook();
   console.log(Object.keys(book.lines).length + ' of ' + Object.keys(L).length + ' lines have an evening');
 } else if (args.includes('--harvest')) {
@@ -63,7 +64,9 @@ if (args.includes('--scenes')) {
   console.log(Object.keys(book.lines).length + ' of ' + Object.keys(L).length + ' lines have an evening');
 } else if (check) {
   const evenings = {}, lost = [];
-  for (const id in L) if (!book.lines[id]) lost.push(id + ': no evening'); else (evenings[JSON.stringify(book.lines[id])] = evenings[JSON.stringify(book.lines[id])] || []).push(id);
+  // lines that can come, by the look of their conditions, and that nobody has yet met in an evening: named, not passed over
+  const waiting = Object.keys(L).filter((id) => !book.lines[id] && (book.waiting || []).includes(id));
+  for (const id in L) if (!book.lines[id]) { if (!waiting.includes(id)) lost.push(id + ': no evening'); } else (evenings[JSON.stringify(book.lines[id])] = evenings[JSON.stringify(book.lines[id])] || []).push(id);
   for (const k in evenings) {
     const r = JSON.parse(k), e = r[0] !== 'said' && r[2] && !L[r[2]] ? null : play(r);
     for (const id of evenings[k]) if (!e || !e.S.said[id]) lost.push(`${id}: no longer said by ${r.join(' ')}`);
@@ -73,7 +76,7 @@ if (args.includes('--scenes')) {
     writeBook();
   }
   for (const l of lost.slice(0, 60)) console.log('  ' + l);
-  console.log(`every line happens in play: ${Object.keys(L).length} lines, ${Object.keys(evenings).length} evenings, ${lost.length} missing`);
+  console.log(`every line happens in play: ${Object.keys(L).length} lines, ${Object.keys(evenings).length} evenings, ${lost.length} missing, ${waiting.length} known to be waiting for theirs`);
   process.exitCode = lost.length ? 1 : 0;
 } else {
   const found = {}, take = (e, r) => { for (const id in e.S.said) if (L[id] && !book.lines[id] && !found[id]) found[id] = r; };

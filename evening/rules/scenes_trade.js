@@ -183,6 +183,7 @@ export const RITA = {
         return void sayFirst(X, 'rita', [m + '.' + A.act, 'boards.' + A.act, A.act]);
       }
     }
+    if (A.act === 'pledged') return void sayFirst(X, 'rita', ['pledge.no']);
     if (A.act === 'pledge') {
       const g = best(S, 'rita', 'window', (h) => h.by === 'frank') || best(S, 'rita', 'owned');
       if ((g && !S.did.glasspaid) || S.did.suitpledged) return void sayFirst(X, 'rita', ['pledge.no']);

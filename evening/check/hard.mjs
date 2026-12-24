@@ -1,6 +1,7 @@
 // Evenings played on purpose for the few lines that no player comes to by himself. Each entry is a line and the way to it.
 import { crime, meets, night, goesBack, PLACE } from './witness.mjs';
 import { Evening, N } from './script.mjs';
+import { SECOND } from './second.mjs';
 const say = (...lines) => (e) => { for (const t of lines) if (e.S.talk) e.do({ say: t }); return e; };
 // The window, one of them at the glass and nobody else, and Frank at that door: the same night, or when they have rung and it is morning.
 const seen = (e, who, morning) => { if (!crime(() => e, 0, who)) return e; if (morning) night(e).do({ go: PLACE[who] }).talk().hand('knock', who); else meets(e, who); return e; };
@@ -379,3 +380,4 @@ const SINGLE = {
   ...Object.fromEntries(['darren', 'brenda', 'pauline'].map((w) => [w + '.ask.headline.1', (e) => round(e, 'What does the board say?', 'What does Peart\'s board say?')]))
 };
 Object.assign(HARD, SINGLE);
+for (const id in SECOND) if (!HARD[id]) HARD[id] = SECOND[id];

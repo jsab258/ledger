@@ -99,6 +99,12 @@ export function typed(X, text) {
   // the very next thing he says may be a bare no to it; later in the same talk it has to be said what is taken back
   if (t.undo && !t.maybe && ((t.undoAt === t.n && saysAll(s, R.meansNo)) || takesBack(s, R, X.N))) return void answer(X, act('notmeant'));
   if (!t.job && ['ron', 'pauline'].includes(t.who)) t.job = jobsNow(X).find((j) => S.did['offered:' + j] && takesOn(text, R, R.jobNames[j])) || t.job;
+  // spoken for, or too late for today: they say so
+  const gone = ['ron', 'pauline'].includes(t.who) && !t.job && Object.keys(R.jobNames).find((j) => S.did['offered:' + j] && !jobsNow(X).includes(j) && takesOn(text, R, R.jobNames[j]) && R.jobTakes.some((w) => s.includes(' ' + w + ' ')));
+  if (gone && has(X, t.who, 'work.gone')) {
+    frankSays(X, act('lost'));
+    return void sayFirst(X, t.who, ['work.gone']);
+  }
   // or he goes to whoever's they are
   const theirs = { brenda: 'boxes', peart: 'returns' }[t.who];
   if (theirs && jobsNow(X).includes(theirs) && S.did['offered:' + theirs] && R.jobNames[theirs].some((w) => s.includes(' ' + w + ' ')) && R.jobTakes.some((w) => s.includes(' ' + w + ' '))) {

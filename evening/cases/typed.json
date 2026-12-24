@@ -1,6 +1,16 @@
 {
  "note": "What a typed line is read as, in the talk it is typed in. Run by check/cases.mjs through hear.js read().",
  "cases": [
+  {"with": "rita", "mode": "word", "text": "It was Mr Peart broke that window", "act": "blame", "about": "peart"},
+  {"with": "rita", "mode": "word", "text": "It was Ada Vane broke that window", "act": "blame", "about": "ada"},
+  {"with": "pauline", "mode": "word", "text": "It was Ron Kirby that smashed it", "act": "blame", "about": "ron"},
+  {"with": "rita", "mode": "word", "text": "It was me broke that window", "act": "truth"},
+  {"with": "peart", "mode": "idle", "text": "Why was there salt on his shoes?", "act": "ask", "about": "salt"},
+  {"with": "ron", "mode": "idle", "text": "There was a white line round his shoes. Why?", "act": "ask", "about": "salt"},
+  {"with": "ron", "mode": "idle", "text": "He just sat there in the dark with his lamps off, what was he waiting for?", "act": "ask", "about": "lamps"},
+  {"with": "peart", "mode": "idle", "text": "Who pawned the watch?", "act": "ask", "about": "pawned"},
+  {"with": "ada", "mode": "evening", "text": "Thank you, a cup would be very welcome", "act": "yes"},
+  {"with": "danny", "mode": "counter", "text": "take ur 20 back danny, i dont want it", "act": "refuse"},
   {"with":"ada","mode":"door","text":"It was me. I needed the money.","act":"truth"},
   {"with":"ada","mode":"door","text":"please don't ring the police","act":"quiet"},
   {"with":"ada","mode":"door","text":"You saw wrong, I was in all night","act":"deny"},

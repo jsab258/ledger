@@ -54,7 +54,8 @@ export function made(X, read, text) {
   // all. Said in so many words it is a thing to say to somebody, and he answers to that.
   if (R.fists.includes(A.act)) return plainly(text, C.plain, R) ? Object.assign({}, A, { act: 'fists', about: null, pence: null, unsure: false }) : instead();
   if (!C) return A;
-  if (C.needs && !fits(C.needs, tokens(X, who))) return instead();
+  // held out, and not there to be held out: some have a word for that
+  if (C.needs && !fits(C.needs, tokens(X, who))) return (C.lacks || []).includes(who) ? Object.assign({}, A, { act: 'nogive', about: null, pence: null, unsure: false }) : instead();
   if (does === A.act) return Object.assign({}, A, { unsure: false });
   const sure = C.plain && plainly(text, C.plain, R);
   if (sure && !(C.asked && asksIn(text, R))) return Object.assign({}, A, { unsure: !!C.always });

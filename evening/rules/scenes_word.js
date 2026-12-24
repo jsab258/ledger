@@ -36,7 +36,7 @@ function speaker(X, beat, but) {
     return has(X, x.w, beat + '.' + x.h.kind);
   });
   S.word = was || null;
-  const worth = (x) => (x.wrong && !S.did.wordwrong ? 1 + 1 : 0) + (x.w === 'brenda' ? 0 : 1) + (S.things.deed && x.h.kind === 'window' ? 1 : 0) + roll(S.seed, 'word' + x.w + x.h.ev, X.N);
+  const worth = (x) => (x.wrong && !S.did.wordwrong ? 1 + 1 : 0) + (x.w === 'brenda' ? 1 - X.N.day.brendaBusy : 1) + (S.things.deed && x.h.kind === 'window' ? 1 : 0) + roll(S.seed, 'word' + x.w + x.h.ev, X.N);
   return list.sort((a, b) => worth(b) - worth(a))[0] || null;
 }
 function comesOver(X, who, mode) {
