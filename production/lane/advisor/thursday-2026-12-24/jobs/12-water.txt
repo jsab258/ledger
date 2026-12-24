@@ -1,0 +1,23 @@
+/goal Puddles one can look into and drive through, and a car whose weight one sees. Met when two fresh helpers who built nothing prefer the new water and the new camera to today's, in unlabelled films, all handling rows are as before, and the game holds its speed; or after 24 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. Read ..\HOUSE-RULES.md first; it binds you.
+
+LEDGER, a crime game in a British port town, October 1990. Copy ..\game here without .chrome, builds, shots, film, rounds, venv. Read its NOTES.md, REPORT.md and NUMBERS.md.
+
+If ..\light\ready\READY.md names winners, join them first: the picture is now mixed in another way.
+
+HIS WORDS, today, of a rally game made with this model: "the reflections were really nice of the water puddles and the water physics, and also the driving, like the steering and the movements. That was very impressive there." Of ours: cornering, tight turns and setting off are good; after last night's work "much better", though the first hard flick still jerked. Once an earlier camera made him dizzy.
+
+A helper read how that game does it: ..\sheets\WATER.md and ..\sheets\DRIVING.md. Read both completely.
+
+PART 1, WATER, in the order of the sheet, each with its check: a joined sheet of water thrown up by each wheel (ours throws round puffs); the mirror breaks behind wheels and shoes and closes again; wind on the water; the pull of a deep puddle on the wheel; rings only under dripping gutters, because our evening is dry after rain. Sound: a slap, then a long wash, never the same twice.
+
+PART 2, WHAT ONE SEES OF THE DRIVING. The car's own behaviour is not touched: lock table, springs, tyres, tight turns, setting off. First make sure that this morning's repair of the standstill at the first flick is in this copy (..\window\STATE.md, part 0). Then, behind a switch: the camera behind the car as a weight on a spring, only above 18 mph; in a slide it follows where the car goes, not where her nose points; the driver's hands and wheel a little slower than the front wheels; his head nods under braking and leans in bends. No trembling, no leaning camera. Prove each on his own recorded drive (his pad recordings are in ..\old and ..\game; never delete one): the picture's turning changes no more suddenly than in GTA VI.
+
+JUDGE with your own eyes first, film beside film, slowed down. Players: as ..\PLAYERS.md says. A new version beats the last best one or goes completely.
+
+SPEED. 58 to 60 pictures a second on 3440 x 1440, the worst splash under half a millisecond. Draw each new thing once while the game loads: our standstills came from first drawings.
+
+HAND OVER after each step that won: ready\NAME with JOIN.md (which files, which lines), a line in READY.md in plain words, one pair of pictures or films, old and new, same place, same hour. Other sessions build the evening and the people in the same game: change nothing of their places, rules and bodies, name what touches them.
+
+HOUSE RULES. At most two helpers. One game window at a time; measure speed when no other runs. Stay above 15 GB free on C:; delete only files you made yourself in this folder, never through a link or junction. Never open a folder named keys. I allow in this folder: npm and pip packages, ffmpeg, your own Chrome. Nothing paid, no accounts, no system installs. Push nothing. Code of other people's games is read for its method, never copied in.
