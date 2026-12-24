@@ -63,6 +63,7 @@ export class Driver {
     if (need > min(stop * .72, 3) && v > 2) { S.gas = 0; S.brk = max(S.brk, clamp(Math.pow(need / 6.7, .85), 0, 1)); } // the bend is near: he brakes as hard as it takes, not only as hard as he is too fast now
     // stuck: he has his foot down and nothing happens
     const wants = vt > 1.2 && why !== 'somebody', still = av < .45; S.stuckT = wants && still ? S.stuckT + dt : max(0, S.stuckT - dt * 3); S.restT = still && !wants && (why === 'in the way') ? S.restT + dt : max(0, S.restT - dt * 2);
+    S.manT = still && why === 'somebody' && want.v > 1.2 ? (S.manT || 0) + dt : 0; if (S.manT > 1.6) { S.manT = 0; if (!this.plan(car)) this.backOff(car); return; } // somebody stands before the bonnet and does not move: a yard back and round him
     if (S.stuckT > .8 || S.restT > (S.hit && !S.hit.man && S.hit.id === null ? .5 : want.patience ?? 2.4)) { S.stuckT = S.restT = 0; S.stucks++; if (!this.plan(car)) this.backOff(car); }
   }
   /** how fast he moves over to another line (m/s): a lane in a second and a half, not a jerk */
