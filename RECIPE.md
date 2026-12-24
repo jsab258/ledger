@@ -1,90 +1,266 @@
-# RECIPE: the condensed recipe
+# RECIPE: from one sentence to a whole game
 
-The method that makes the game, in setting-free words. Its purpose: turn the experiment into a recipe for an AAA-level game made by AI alone, so that later a sentence such as "an open-world crime game in ancient Rome" and a few decisions yield a full game. Part A is how the work is run; Part B is how a thing is built, rewritten 24 Dec 2026 from the week of the long runs; Part C keeps the discipline notes of the Unreal phase (rewritten 9 Nov, unchanged). Raw lessons stand in NOTEBOOK.md; "Dec-7" is entry 7 of its part "Lessons 17 to 24 Dec 2026", which names the evidence file; REG is the register production/lane/advisor/ADVISOR-COMMITMENTS.md. Tags: [any game], [genre] (open-world social sim), [LEDGER]. Setting, period, places and people stay in data.
+For a fresh AI session that gets one sentence, such as "an open-world crime game in ancient Rome", and a few decisions by the person who said it, the owner. It says what to do first, second and third until release, and what never to do. LEDGER, a crime game in a British port in 1990, made by AI sessions alone, is the worked example, not the subject.
 
-A longer playbook of 26 to 30 Nov, on how a whole game is researched, designed and staged, lies in RECIPE.md on branch wip (12,278 words). This file does not repeat it. Where the two differ on how to build, this one is newer; they are still to be merged.
+One file since 24 December 2026, made from three. Where the week of the long runs (17 to 24 Dec) overturned an older rule, the newer one stands here.
 
-**What the week of 17 to 24 Dec overturned**
+## 0. How to read it
 
-| Rule until 17 Dec | Now | Where | Evidence |
+**What is proven.** No game has been made with this file from end to end. Proven in LEDGER: the ways of working (chapters 3 to 5 and 9 to 13), the design on paper (6, 7), one block of town its owner calls "easily the best piece of work we've ever produced" (9). Not proven: that a second long run repeats that jump, the join of story and picture, the move to another engine, everything on release. Such places say so.
+
+**Reading order.** Chapters 1 to 4 now. Then the chapter of the step you are on, before your first try at it. Chapter 15 (crafts) and 16 (kinds of game) when the work touches them.
+
+**Tags.** [any game], [genre] (open world with a town of people), [LEDGER]. A chapter's tag stands under its title and holds for each of its rules, unless a rule carries its own.
+
+**Evidence.** "Dec-7" is entry 7 of the part "Lessons 17 to 24 Dec 2026" in NOTEBOOK.md; "NB 25 Nov" the entries of that day there. Entries of 20 Nov to 8 Dec on footage, measuring and design lie in NOTEBOOK.md on branch wip. REG is the advisor's register (production/lane/advisor/ADVISOR-COMMITMENTS.md), R/ is production/research/lane/reassessment-2026-12/. "Our conclusion" marks a rule nobody has tried yet.
+
+**Words.** Session: one long-running AI worker. Helper: a bounded job a session briefs and checks. Run: a session with one goal and many hours. Advisor: the session that talks with the owner, writes briefs and reports. Window: a running copy of the game drawn on the screen; it needs the graphics card. Row: one line of a table of targets.
+
+## 1. The road
+[any game]
+
+| Step | What is done | It ends when | Chapter |
 |---|---|---|---|
-| The hourly build in steps is the way to build | One long run for what must look or feel right; steps only where there is one right answer | B1 | Dec-1, Dec-2 |
-| An AI player before the owner finds what he would find | It finds what the eye sees and misses what the hand feels; his recorded pad is the instrument for that | A1 | Dec-4, Dec-5 |
-| Targets are never bent | A row gives way to a complaint shared by two players, or by a player and the owner | A11 | Dec-3 |
-| A picture judge's verdict counts | Only a gap larger than the judges' own scatter counts, one cause at a time | A12 | Dec-7 |
-| Unattended runs need an hourly start, a lease and a breaker | A folder, a small starter and a stop file | A7 | Dec-22, Dec-32 |
-| Coverage is a table with no row empty | Coverage is proven by names, by a check that has caught planted faults | A14 | Dec-18, Dec-19 |
+| 1 | The sentence becomes eight decisions, asked on one page with recommendations; work goes on with the recommended answers | He has picked | 3 |
+| 2 | Set up: one folder, the world's rules on one page, the starter, the stop file | A test job has run by itself and has been stopped by the file | 4 |
+| 3 | What we have already: finished parts, tools, failures | One overview by area, with dates and files | 5 |
+| 4 | The look: pictures of one place in several moods | He picked one | 8 |
+| 5 | Research: the leading games of this kind, the real setting; the pack for this kind of game | Each written question is answered or marked "none found" | 5, 16 |
+| 6 | First long run: the thing the hands do most, in one small place | He played ten minutes after about six hours, and again at the end | 9 |
+| 7 | The design of the whole game: laws, people, map, money, story | Fresh blind questions find almost no gap; he has said yes to the story | 6, 7 |
+| 8 | One evening of the game as text | First-timers get through and understand it | 10 |
+| 9 | The rules join the picture; speed is measured alone | The evening can be played from start to end | 11 |
+| 10 | He plays that evening alone | His verdict; it decides what grows | 3 |
+| 11 | The building list, proven by names, in pieces that can each be played | The check sees planted faults | 6 |
+| 12 | Piece after piece: long runs for the next things the hands do, timed jobs for rooms, streets and people | Each piece joined, measured, played by him | 9, 11 |
+| 13 | The whole game rough from start to end, then its largest gaps; the opening polished last | Whole playthroughs in every style of play | 12 |
+| 14 | If another engine carries the finished game: sums, rules, words, shapes and movement cross, the picture is made again | The first evening runs there as it did here | 14 |
+| 15 | Strangers and friends play; mend | They finish and would recommend it | 14 |
+| 16 | Release | It is out | 14 |
 
-## Part A. Running the work
+The order comes from what failed when it was different. Steps 6 and 7 run side by side: the long run needs a window and only the world's rules, the design needs no window (our conclusion; in LEDGER the design came first, for months, and the first run that felt right had been told nothing of it: Dec-1, Dec-17). Step 4 stands before step 6, because LEDGER built its whole block before the look was picked, and it is browner than the picture (Dec-29).
 
-**A1. Play it like a player, early; put it into the owner's hands earlier.** [any game, changed 24 Dec] Fresh AI players every 60 to 90 minutes, each on a frozen copy, told what the game wants to be and never what was wrong or mended. With them 65 of 100 faults were cured in one run. They do not find what hands feel: four of the owner's eight faults were named by none of fourteen, and in a set exam two together found 2.5 of his ten. So: a steering program with a thumb's delay and wobble does the hands, the AI watches film at full speed; machine checks run every frame (under the ground, inside solids, stuck, dark, wrong button names); a player's silence proves nothing. The game records the owner's pad from the first build he touches, one button marks "this bothers me", and each recording becomes a permanent test. He plays ten minutes after about six hours of a run, not at its end (our conclusion, not tried yet). Failed: "would you play an hour?" asked of a test piece, which made the run build jobs and money round a car. Evidence: Dec-1, Dec-4, Dec-5, Dec-6.
+**The first three days**
 
-**A2. One, then many.** [any game] Nothing is multiplied before one complete sample passes in the assembled game. Failed: seven shop windows built before the first passed; all seven failed beside the scanned display (4 Oct audit).
+Day 1.
+1. Send the page of eight decisions (chapter 3) within the hour. Where a word of the sentence can mean two games ("like Spider-Man": swing, or run up walls?), make that the first question. Do not wait: go on with what you recommend, and say in the brief which answers are still open.
+2. Lay down the folder and the files of chapter 4. Write the world's rules on one page: who lives, who is dead, what is never shown, which names, faces and signs are taken.
+3. Half an hour: list what earlier games left behind that this one can use (5.1).
+4. Start two or three research helpers with written questions: how the leading games do the thing the hands do most; the real setting; what this kind of game is praised and punished for. They bring methods and complaints. The numbers come later, inside the run (5.7).
+5. Draw one place of the game in four moods, with the first facts about the setting in hand, and show them (chapter 8).
+6. Build the starter and prove it with one small job and the stop file (4.3, 4.4).
+7. Pick the medium: the browser unless something speaks against it (4.8). If it is in doubt whether it can carry the thing the hands do most, two hours with bare shapes settle it before anything else is built on it.
+8. Overnight, as a job of its own: the finished inputs for the first place, whole bodies, recorded movement, scanned surfaces, sounds (9.3).
 
-**A3. Cap the process.** [any game] Records, tools and rules grow to fill the time unless their share is measured every week and held to about 15%. Failed: from 20 Oct to 19 Nov, 827 of 1,069 commits went into process files; game code fell from 39% of commits in August to 10% in November (19 Nov audit, H17). Again in December: of 160 hours of the hourly build 79 went into checks and reviews (STATE.json, 220 sessions).
+Day 2.
+9. Name the one small place that holds the whole feeling. For Rome: on foot through a crowd, a chase and a knife fight in one lane with a cook-shop, not the city.
+10. Look at the inputs beside their originals. What is missing is named in the brief, with what to do instead.
+11. Write the brief from the skeleton in 9.4. A fresh reader checks it for ten minutes (13.8). Start the long run by midday.
+12. Beside it, without a window: the census, the list of acts and the first laws of the design (6.3 to 6.6). The free windows go to small tests that decide something, not to a second long run on the same files.
+13. About six hours into the run, that evening or the next morning, he plays ten minutes; his pad is recorded (9.2, line 8). The run does not wait for him.
 
-**A4. Fresh eyes on a schedule, without the maker's opinion.** [any game, changed 24 Dec] An outside audit by a reviewer who did not do the work, at least monthly and at every phase end: every large drift was found this way and none by the sessions doing the work (24 Sep: the core loop untested; 19 Nov: a red check ignored 544 times, 36.6 GB believed backed up that was not). For a decision: the facts and the owner's words go to a session that has not seen the advisor's view, a second one checks it, and only then is there a page. Failed: a checker who had the recommendation before it. Evidence: Dec-25.
+Day 3.
+14. When the run ends, his notes go back into the same session for two or three hours. Its last page says what the next piece of its kind would take. If it did not convince him, see 9.7.
+15. Go on with the design. Begin the evening as text (chapter 10) as soon as the laws, the first people and the first hour's story stand.
 
-**A5. One design, general laws.** [any game] Design the whole game before building it. Write general laws and let behaviour fall out of them; before a new rule is written, check whether the laws already produce it. A mechanic borrowed from another game names at least two games or a real-world practice it comes from, and what this game does differently. Failed: a design filled one gap at a time grew special cases, found by the owner's first idle question (17 Dec); 43 were made general in one pass (18 Dec). Evidence: REG 17 Dec 10:50, 18 Dec 10:20.
+Not in these days: a second place, a crowd of systems, the whole story, polish, a date.
 
-**A6. Pick the model by kind of work, by blind test.** [any game, changed 24 Dec] The newest strongest model at maximum effort for a long run that has to look and feel right; whether high effort would do is not measured for it. The cheap outside model (Flash) for plain logic and reading jobs: it failed every physics, car and camera step (0 of 6). Compare blind with the same inputs, effort, tools and checks. A cheap worker that can read the finished answer copies it, and one given tests may game them: judge behaviour. Readers or judges of the maker's own family count as one voice. Evidence: the 17 Dec table (NB "Lessons 10 to 17 Dec"), Dec-28, Dec-31.
+## 2. Never
+[any game]
 
-**A7. Unattended runs start and stop by themselves.** [any game, changed 24 Dec] A job is a text file laid into a folder; a small script of the machine's own starts it as a session, keeps order, holds when the disk is short and writes a status file that can be read from afar. A file named STOP starts nothing new, and every job looks for it after each turn. Nothing on an unattended path may wait for a person. Any change gets one proven daytime run before night. Failed: about twelve hours in ten days lost to leases, holds, breakers and one approval nobody could give. Not yet proven: STOP in a real job, and what a stuck job does to the queue (the first real one got stuck). Evidence: Dec-22, Dec-32.
+1. Never build what must look or feel right in small steps judged by scripts (48.5 hours, left after five minutes: Dec-2).
+2. Never ask one run for the whole game (6 of 41 stories: NB 25 Nov; Dec-31).
+3. Never treat a target as holy, and never loosen one yourself to pass (12.4).
+4. Never take an AI player's silence, a passed script or a small gain in marks as proof that a thing is good (Dec-5, Dec-7).
+5. Never multiply anything before one complete sample has passed in the assembled game (seven shop windows built before the first passed; all seven failed: 4 Oct audit).
+6. Never start a run without the world's rules (about sixteen broken in the best run of all: Dec-17).
+7. Never plan, brief or choose a tool before searching what we did ourselves (Dec-24).
+8. Never let the maker judge the work, nor show the checker the recommendation (Dec-25, Dec-28).
+9. Never tell the owner a date, a half-way result, or a speed not measured alone (Dec-14, Dec-20, Dec-26).
+10. Never let anything unattended wait for a person, and never put a job that can get stuck in front of the others (Dec-22, Dec-32).
+11. Never let two runs own the same file, and never open more game windows than the graphics card holds, three on his (Dec-13).
+12. Never prove coverage by counting; prove it by names (Dec-19).
+13. Never polish past two rounds without gain (Dec-8).
+14. Never let checks, records and reviews grow past about 15% of the work without asking why (19 Nov audit).
+15. Never give the owner a session's work: pasting, making room on the disk, choices of licence, finding the gaps (NB 18, 19 Nov; Dec-13).
+16. Never spend money, open an account, publish, or delete what you did not make, without the owner's yes.
+17. Never write a figure, a time or a quotation from memory (Dec-26; NB 29 Oct).
+18. Never put dots between words, long dashes or stock AI phrases into anything a player or reader sees; the AI players' lists enforce it on the screen (NB 10 to 17 Dec).
 
-**A8. The owner's time is the scarcest thing.** [any game] Show the material first, ask once with options and a recommendation, give the full link in the same message, and never ask again for what he already gave or decided. Nothing he has to paste twice. An update counts only if it reaches him; a result counts only from a finished report or an own measurement, never from half-way notes (six had to be taken back in two days, Dec-26). A piece he cannot play is not delivered. Controls and prompts follow his device.
+## 3. The owner
+[any game]
 
-**A9. Two tries, then research.** [any game] Two tries per fault, then research the professional method end to end, then one more try; a third needs the owner's yes or the fault is set aside and named. On failure, question the method before the settings, and the order before the work: three lines of the briefs caused three of the week's worst faults (Dec-10).
+**3.1 The eight decisions.** One page, one line each, choices with a recommendation; for the look, pictures. Everything else the sessions decide, write down with a reason, and leave open to his overturning.
 
-**A10. No AI tells in anything a player or reader sees.** [any game] No dots between words, no em or en dashes, no stock AI words or phrasings, in the game's text, signs and print as in documents; the players' never-say lists enforce it on screen.
+| Decision | What it fixes | How to recommend |
+|---|---|---|
+| The kind of game, and what the hands do most | The pack (16) and the first long run | Say it as an act: driving, climbing, sword against sword |
+| Size: hours of play, places, people with a name | The census and the list | Cost grows with each person and act, not with the map (NB 25 Nov) |
+| Machine, screen and pad | Speed; the buttons named on screen | His own; check the maker of its graphics card against every tool (NB 1 Nov) |
+| The best games to stand beside | Targets and blind marks | At least two that answer the main question in opposite ways, plus the strongest for each part (NB 28 Oct, 24 Nov) |
+| What is never shown or said | The world's rules, words refused by checks | A rule covers denials too: "has opinions on X" still speaks of X (NB 8 Nov) |
+| The look | The target of every picture | After pictures, and after he has named films he finds beautiful (Dec-29) |
+| Money and allowance | What may be bought; the share of the week's allowance at which all work stops | Nothing paid except a few dollars for the pictures of the look, asked for here; stop at about 90% of the week, the rest is his (REG 24 Dec) |
+| What makes it its own | Three to five claims, later acceptance tests | Check each against the newest leading game, which already did 16 of LEDGER's 122 (NB 24 Nov) |
 
-**A11. Targets from the real thing, fixed first, open to complaint.** [any game, new] Measure film of the best game of the kind (or the real thing) in an hour or two, a second helper blind; take its most as well as its usual. Write theirs, ours and why before building. Each row says how it is tried in play. Failed: 57 of 57 rows met and 30 of them contradicted by players or the owner; help built round a wrong row became two new faults; walking met the best game's speeds and still looked wrong. Evidence: Dec-3, Dec-12.
+**3.2 Later only these go to him:** taste and identity, violence, story, size, money, what the world never shows. Never which day, which tool, which licence, and never a single case that a general rule already settles. (NB 19, 25 Nov.)
 
-**A12. Blind marks against the best, with a fixed gap.** [any game, new] Unlabelled, same size and light, beside three leading games and the last own version. First see how far judges differ on one and the same picture; a step stays only if all put it ahead by more than that (four marks of a hundred here). One cause at a time. Two rounds without gain: change the method or take the next thing. A lane is marked on its own part alone. Evidence: Dec-7, Dec-8.
+**3.3 How to ask.** The material first, then the question; one question, choices, one recommendation; the full link in the same message; never what he already gave or decided. His latest word beats every older rule. Go on with the recommended answer meanwhile. (NB 2 Nov; 16 Dec.)
 
-**A13. Our own past first.** [any game, new] One overview of everything tried, by area, with the date last looked; every brief opens with the lines from it. Search it by the tool's name before proposing a tool. Outside research brings only the difference since that date. A test of an outside tool has an hour after which the run goes on without it; a stronger game is taken apart for what each effect costs. Evidence: Dec-11, Dec-24, Dec-30.
+**3.4 How to tell.** Plain words, short: what can be played now, what is rough, what comes next. Only results from a finished report or an own measurement, with their time; a figure taken back is corrected everywhere it stands (six had to be, in two days: Dec-26). An update counts only if it reaches him as a message. No dates of finish: say what is next, and first time against latest time (Dec-20). Say how the game behaves only from the design, and what it does not hold as unknown.
 
-**A14. Plans name their sources and are proven by names.** [any game, new] A plan's rows each point to where they come from; its check lists every place, person and act by name and has caught faults planted one at a time. Hours come from the last piece of the same kind or are called a guess: guesses were wrong by four times upwards and eight times downwards. Evidence: Dec-18, Dec-19, Dec-20.
+**3.5 When he plays.** Ten minutes at about hour six of each long run, because eight of the twelve things he loved stood by then (Dec-1; our conclusion). The evening alone, once it joins. Every piece. One complete sample of each kind before there are many. A build he cannot open with one click is not delivered. His ten minutes find what fourteen AI players did not (Dec-5).
 
-**A15. Speed is measured alone.** [any game, new] No other window open, no limit from the screen, card and processor apart, three readings, everything in at once. Evidence: Dec-14.
+**3.6 Count what he finds.** Each fault or gap he sees first becomes a permanent test, and its whole kind is searched. The method fails as long as that count does not fall (NB 24 Nov).
 
-## Part B. Building
+**3.7 A decision that turns the road.** Write down what is not known and the smallest test that settles each point. Run the ones that could change the answer. A session that has seen only the facts and his words gives verdict and ways; a second checks both; then one page. Failed: a page before its tests, and a checker who had the recommendation in front of it (Dec-25).
 
-### B1. Which way for which work
+## 4. Setting up
+[any game]
+
+**4.1 One folder** on his computer holds everything: the game, one folder a run, `inbox`, `ready`, `old`. He once had nine (Dec-33). Nothing writes outside it. Each run's folder has STATE.md: what can be played, what is rough, what comes next.
+
+**4.2 The files, first day.** The world's rules (canon), above everything. His rulings, one line each, the newest replacing its line. Decisions with date and reason. The work list, one line an item, with a stable name, state and evidence. The notebook of lessons. The overview of what we have. Cap what is read most; move, never drop; a start reads only rules, state and open questions (NB 25 Oct, 4 Nov).
+
+**4.3 The starter.** A small script the computer wakes once a minute: a text file laid into `inbox` becomes a session with that text as its goal. It keeps order ("after NAME"), runs three at once, holds when the disk is short, writes a status file that can be read from afar, takes jobs from that folder only. One paste and one permission by the owner, under an hour. LEDGER's text for it: production/lane/advisor/thursday-2026-12-24/PROMPT-STARTER.txt; without it, these lines are enough. Build it on day 1: LEDGER had it only after days of pasting. (Dec-22.)
+
+**4.4 The stop file.** While a file named STOP lies in the folder nothing new starts, and every job looks for it after each turn, saves, notes where it stands and ends. Lay it before the line, since the meter lags. Not yet used in a real job. (Dec-22, Dec-33.)
+
+**4.5 Data.** Whatever names the setting, every number one may tune and every text on an object lives in a table with one home, never in code or method; a check fails the build when a number stands in both. A naming rule from the first week. (NB 13, 28 Oct.)
+
+**4.6 What every fresh session needs** (packages, bodies, clips, a compiled part) lies where each can reach it and is checked by hash. A start made once inside one container could not be rebuilt by the next session (NB 8 Dec).
+
+**4.7 Room and safety.** Map each folder: size, who reads it, where it comes back from. Large files stay outside version control. A backup counts once it is read back and a sample restored each week (36.6 GB believed safe were not: 19 Nov audit). Delete only from the map.
+
+**4.8 The technical route** is chosen by research on the day, not from memory: engine, models, tools. LEDGER's answer in December: the browser first, since a run can build, see and play there without help and the owner opens it with one click; the other engine only after an evening is proven. How fast today's models work inside a big engine is not known. A doubt about the route is settled by the smallest bare test, not by opinion.
+
+## 5. Research and measuring
+[any game]
+
+**5.1 Our own past first.** One overview by area of what was tried, with the date last looked. Every brief opens with its lines. Before a tool or method is proposed, search our records for it by name. Outside research brings only what is new since that date. Four times in three days something known was forgotten (Dec-24).
+
+**5.2 The professional method, end to end, before a first try.** How do the leading games do it, how does the trade do it? Copy the method; take numbers only where they fit; else write "none found". When something fails, question the method before the settings, and the order before the work. (NB 13 Oct; Dec-10.)
+
+**5.3 Written questions first,** then bounded helpers side by side, one a subject, each with a stop rule, the legal rule and one thing it must not copy. One fresh reviewer measures a sample again and checks what the study says about our own project against our own files: the worst faults were there in three of four. About one hour a study. (NB 13, 25, 28 Oct.)
+
+**5.4 Sources.** The page itself, whole; a summary from a fetch tool is not a reading. Quotations compared word for word. A source not reached is listed, never used. Tag each number measured, read, inferred or name only, with its date. Two readers without a first-hand text: stop, or name another kind of source. Close a gap only if it changes how the game is built. (NB 12, 18, 25 Nov.)
+
+**5.5 The setting's ladder.** A photographed time: dated photographs, then books. A time before photography, such as Rome: things and places that survive, excavation records, texts of the time, scholars' reconstructions. An invented world: its own rules. Every number is marked real, taken from a game, ruled, or judged; what play squeezes (distances, speed, time) is a ruled decision with its ratio. (NB 24 Nov.)
+
+**5.6 A real figure is checked at its source** and turned into what players perceive: "a shot is heard at 177 m" was far short of the one to two miles measured outdoors (NB 30 Nov).
+
+**5.7 Targets are measured inside the run that needs them:** one to two hours of film of the best game or the real thing, a second helper blind; what differs by a tenth is measured again. Write down what counts as a sample before looking at any. Take its most as well as its usual. Write theirs, ours, why, and how each row is tried in play. Fifty-seven rows took 1.1 hours; the separate measuring once planned was priced at 141. A number that decides the design and that no run will try still wants five uncut, dated samples; fewer are a lead. (Dec-1, Dec-3; NB 23 Nov.)
+
+**5.8 Reading film.** Publish date first; drop trailers, mods and cut scenes. Check that it runs at true speed against a clock in the picture. Look for the one spot on the screen where the state shows, then read every hit in fine steps. Speeds never come from the rhythm of steps. A photograph is measured the way the check measures our own picture, the box tight on the thing itself. Models name scenes but do not count (63 to 78% against 47 of 49 by code). (NB 21 to 25 Nov.)
+
+**5.9 A game that is installed** beats film for feel: keys sent by script, the window grabbed on the same clock, its own readouts as rulers; about 16 hours against 79 by film, both estimates (NB 23, 24 Nov). Its files, where licence and law allow: index first, describe, never take; cap what you unpack and delete it after the review (an uncapped 26 GB filled the disk: NB 25 Oct).
+
+**5.10 Players' words.** Reviews pulled several ways, copies removed, counted by a word list tested on a second set read by hand. Look at what a known fact says in the data before copying a game's reputation: the "marker-free" game showed a marker on 8 of 10 starts. (NB 20, 24 Nov.)
+
+**5.11 A tool from outside** gets a fixed time, after which the run goes on without it. Read first what its maker leaves out. A better-looking game is taken apart for what each effect costs in our own renderer; learn the way and write it new. From code, not from pictures. (Dec-11, Dec-30; NB 1 Dec.)
+
+**5.12 What others do with the newest model:** where people show their work first (X), the newest model first, advertising out, films apart from games one can play (Dec-31).
+
+## 6. The design
+[any game]
+
+**6.1 The whole game before many pieces.** General laws, so that behaviour falls out of them. A design filled one gap at a time grew special cases; 43 rules were made general in one pass (REG 17, 18 Dec). A mechanic borrowed from a game names two games or a real practice it comes from, and what is different here.
+
+**6.2 Pillars** come from what makes the game its own. Each names the test that would show it broken. The signature moments become acceptance tests.
+
+**6.3 A census before any size is named:** list the subject from the design and the reference games, and let somebody check it blind. A plan for fighting left out stealth until the owner asked (NB 25 Nov).
+
+**6.4 A few laws, then rules, then data.** Every rule stands under one law; a new question is answered by finding its law; before a new rule is written, check whether the laws already give it. Eight laws carry LEDGER (16.2). A rule has one home: the same rule said twice in other words was the commonest fault of a large design (NB 30 Nov).
+
+**6.5 Shared data first:** what a deed, a fact, a debt, a tie or a promise looks like as a record; then the rules that write on it. Whatever a rule reads is typed data, never prose (NB 28 Oct, 30 Nov).
+
+**6.6 The list of acts.** Every act the player can do, with its button, its objects, what must be true, one kind of movement, what shows, who notices. General acts that take many things; a new use of a thing is a line of data, not a new animation. Sixty-five in LEDGER. (NB 1 Dec.)
+
+**6.7 Every rule carries its cost** in faces, clothes, two-body movement, places, words. Two bodies that touch are dear everywhere (NB 25 Nov; REG 24 Dec).
+
+**6.8 Ask it questions.** Many kinds of player, about fifty questions each, answered from the design: well, partly, missing, contradictory. The answer to a gap is a general rule, never the case. New kinds of question find more than more questions: breaking the AI, institutions acting alone, two things at once, losing, a second run, weeks instead of minutes. Count the questions a system has had: guns had 13 of 1,970. Rank by how early a player meets it times the harm. Before judging, ask whether the question's premise can happen at all. Every list of gaps gets its closing job the same day; 630 half answers once lay without one. (NB 25, 30 Nov, 1 Dec.)
+
+**6.9 "What happens if",** every act against every kind of person, place and moment. Passing known cases proves the rules, not the game: 215 of 215 known schemes passed, then 46 of 146 fresh ones (NB 30 Nov).
+
+**6.10 Run the systems on paper money.** A small program plays economy, fights and people for weeks in several styles; no style may earn twice the middle one; no style is best everywhere. A trait stays only if a rule reads it and the player sees it. (NB 24, 30 Nov.)
+
+**6.11 Being possible is not being good to play.** Write the ways it can bore or cheat a player (lost, waiting, repeating, no warning, afraid to save, one best way) as things one can count, and put them into every piece's finish line (NB 25, 30 Nov).
+
+**6.12 An outside eye.** Show it as a stranger meets it: "fifty things you did not know you could do", fifteen-second clips, likely complaints. A list written by ourselves flatters: 39 of 50 against 15 of 50 from a blind one (NB 24 Nov).
+
+**6.13 When the design closes.** Forty fresh questions by a writer who has seen nothing, two judges in sealed folders. The aim is under 5% missed; LEDGER closed at 7.5% by the strict count and 0% by the mild one, accepted by its owner, with every known gap that changes the build closed. A set the design was mended against is spent. What stays open goes to him once, as a question of size; gaps of content are left for the pieces. (NB 25 Nov, 1 Dec.)
+
+**6.14 Changing a large design.** After any reversal search every file for the old meaning, not only the lines you know (54 files still held one). Helpers write their edits into files of their own; one script applies them in order and stops when the old text is not there exactly once. Change the generator, never the generated file. A fresh reviewer, a mender who is not the reviewer, a second look by the same reviewer. (NB 24, 30 Nov.)
+
+**6.15 The building list** turns the design into pieces, each playable from the start: a slice through all systems, not one system after another. Every row names its source, and its hours come from the last piece of the same kind, or it says "guess". Read a sample as a builder would: could he make it exactly from what is written? In one design 168 of 437 parts would have left him guessing. Its check lists every place, person, room and act by name on both sides and has caught faults planted one at a time (63 of 63). Its first check is by someone who reads the sources whole: 284 corrections to a list written without. Put in the mending after he has played, and the jobs already running. (Dec-18, Dec-19, Dec-20; NB 24, 25 Nov.)
+
+**6.16 Rules as code.** Every standing rule names the test or look that catches a breach; an exception stands in the rule itself, not in a note. A list of refused words holds real names and only those. Every printed word in a picture is read at full size by an eye, then by a reader program. (NB 13, 24 Oct, 11 Nov.)
+
+## 7. The story
+[any game] with an authored story
+
+**7.1** AI story plans share the same faults: a lead who only reacts, great moments given to others, stretches that repeat, no rise. So a study of how admired stories are made and a tested judge come before writing (NB 23 Nov).
+
+**7.2 The judge.** Pass mark written down first. Unlabelled among shipped games, same length, names and hints taken out. Readers who truly know nothing: ask them first, without tools, which project stands in their text; three who knew LEDGER gave 8.23 where blind ones gave 7.57. Take the mark for the whole, not the average of aspects; aspects only show where to work. One reading by another company's strongest model, from one self-contained pack, found what our own had not. (NB 24 Nov, 1, 7 Dec.)
+
+**7.3 Writing.** One brief fixes his decisions and the known weak points. Key scenes in order, planning cards follow the scenes. The strongest model writes the lead and every named voice, a cheaper one the street's talk. Each cast is read for voices that sound alike and for what each speaker can know. Lines carry their conditions in a field a check can read. (NB 24 Nov, 1 Dec.)
+
+**7.4 Mending.** Give the writer the readers' complaint, not your theory. Rewrite only the scenes that test it, among unchanged ones. Change what the player does and handles, not what he is told: written lines for a flat lead moved nothing, a clue made into a puzzle rose from 3.3 to 7.0. Under 0.1 gained, stop; when the top complaint changes, stop polishing the old one. (NB 24 Nov, 1 Dec.)
+
+**7.5 Facts** are checked in first-hand texts; where they are richer than the plot, let them change it (NB 24 Nov).
+
+**7.6 The opening** is designed as rows a program can read: minute, place, people, what the hands do, what happens. Control within a minute and a half, something new about every three minutes, hints only when the player hesitates. It is polished again at the very end. (NB 13, 28 Oct.)
+
+**7.7** New rulings go into every plan at once; the written scenes get a header that says which path they play (NB 30 Nov).
+
+## 8. The look
+[any game]
+
+**8.1 Pictures before words.** Draw one place of the game in several moods, ask which one he would want to play in, let him name films he finds beautiful, then let one image model draw and another change only the light. One question at a time. Two hours, about US$4; without his yes to that, free means. A written rule ("wet, grimy") had given pictures he turned down at once. The picked pictures go into the world's rules and stand beside every later look. (Dec-29.)
+
+**8.2 How deep** each craft goes follows from how close the player gets. Dear effects only on what is met close. A far camera over many small units needs little of chapter 15; a near one on a single hero needs all of it.
+
+**8.3 Budgets before content:** time a picture, memory, people in view, tried in a scene far fuller than play (NB 28 Oct).
+
+## 9. The long run
+[any game]
+
+**9.1 Which way for which work**
 
 | The work | The way | Shown by |
 |---|---|---|
-| One thing that must look or feel right, can stand alone, has a real reference, and can be judged in ten minutes of play | One long run of 10 to 24 hours (B2) | The driving block: 21.4 h, the owner's best yet; the same yard in steps: 48.5 h, left after five minutes (Dec-1, Dec-2) |
-| His notes on such a thing | The same session goes on for two or three hours; his recorded play is the test | Four faults of the car mended in about 2.5 h, though the same night brought a new one (Dec-4) |
-| Rules, data, saving, words, sums: work with one right answer | A run without a picture, or steps with tests written first (B5) | One evening's rules and words: ten hours, 2,076 cases; such steps cost 1.4 times their plan, look and feel 5.3 times (Dec-2, Dec-27) |
-| A question that decides something | The smallest test that settles it, several side by side | Do the sums cross: 42 minutes. Do the halves join: about two hours (Dec-15, Dec-16, Dec-25) |
-| One more of a kind whose first has passed | A timed job of its own | First prices, from tests nobody has judged yet: a room 0.75 h, a street 0.95 h, a person 2.75 h (Dec-13) |
-| A whole game | None of these alone. Pieces, each playable, joined as they come | One session for everything reached 6 of 41 stories in about 7.5 h (20 Nov); in the field one prompt gives one good small place (Dec-31) |
+| One thing that must look or feel right, can stand alone, has a real reference and can be judged in ten minutes of play | One long run of 10 to 24 hours (9.2) | The driving block, 21.4 h, the owner's best yet; the same yard in steps 48.5 h, left after five minutes (Dec-1, Dec-2) |
+| His notes on such a thing | The same session goes on for two or three hours; his recorded play is the test | Four faults mended in about 2.5 h, though the same night brought a new one (Dec-4) |
+| Rules, data, saving, words, sums: work with one right answer | A run without a picture, or steps with tests written first (10) | Such steps cost 1.4 times their plan, look and feel 5.3 times (Dec-2) |
+| A question that decides something | The smallest test that settles it, several side by side | Do the sums cross: 42 minutes. Do the halves join: two hours (Dec-15, Dec-16) |
+| One more of a kind whose first has passed | A timed job of its own | A room 0.75 h, a street 0.95 h, a person 2.75 h; judged by nobody yet (Dec-13) |
+| A whole game | None of these alone: pieces, joined as they come (11) | 6 of 41 stories in 7.5 h from one session; in the field one prompt gives one good small place (Dec-31) |
 
-What is not shown: which ingredient of the first long run did it (model, length, one prompt, film to measure against, ready-made bodies and fresh players came together), and that a second one repeats it. One hint that it is not the model alone: on 14 Dec an older one made a street page in one go, in 88 minutes, that blind judges put at 7 to 8 of 10; the same street in steps, before its last rework, got 2 to 3 (R/0, part 2, area 1; the letters are explained in B7). The later runs of the week improved their parts, but people stayed behind the best games (60 of 100 against 73 to 83 at the last count), cloth and movement with them.
+Not shown: which ingredient of the first long run did it. Model, length, one prompt, film to measure against, ready-made bodies and fresh players came together, and it came after the failed steps and was told their faults. Later runs of the week improved their parts; none drew the same words from him. People, cloth and movement stayed behind the best games (60 of 100 against 73 to 91).
 
-### B2. A one-shot in ten lines [any game]
+**9.2 A long run in ten lines**
 
 1. Choose one small place that holds the whole feeling: one street, one yard, one room, one fight. Beside it nothing.
 2. Name the best thing of its kind, a game on film or real people, and what a demanding player would hate.
-3. Put in reach what is finished already: bodies whole from the engine they come from, recorded movement, scanned surfaces, real sounds. Making those is another run (Dec-9).
-4. One page of brief, kept as a file, read again after every summary (B3). In it: the world's rules, what we know, the goal in one sentence, an end one can check. The first run was told none of the world's rules and broke about sixteen (Dec-17).
+3. Put in reach what is finished already (9.3). Making those things is another run.
+4. One page of brief, kept as a file, read again after every summary (9.4). In it the world's rules, what we know, the goal in one sentence, an end one can check. Every order carries its reason, because three lines of our own briefs caused three of the week's worst faults (Dec-10).
 5. Measure one to two hours, a second helper blind. Fix the targets before building.
 6. Get it moving in bare numbers, then to look at, then to the first fresh player: within three hours. The lead keeps what has to agree; helpers take whole parts with written briefs.
-7. Every hour: freeze a copy, a fresh player, mend the worst first, one cause at a time.
+7. Every 60 to 90 minutes: freeze a copy, a fresh player, mend the worst first, one cause at a time.
 8. After about six hours the owner plays ten minutes. His recording goes into the tests.
 9. Two rounds without gain on one thing end the work on that thing.
-10. The last tenth: numbers read from film of the last build by somebody who did not make it, speed measured alone, one page in plain words, a list of files for joining, the hours the next one of its kind would take.
+10. The last tenth: numbers read from film of the last build by somebody who did not make it, speed measured alone, one page in plain words, a list of files for joining, the hours the next of its kind would take.
 
-### B3. The prompt's skeleton
+**9.3 What must lie ready.** Whole bodies with all helper joints and their true skin, exported from the engine they come from and compared with the original in the same light before the first use, and only then made lighter: leaving out half of it cost ten hours of repair (Dec-9). Recorded movement, scanned surfaces, real sounds. The newest state of our own game. Where no recording of an act exists (climbing, for one), say so in the brief: the nearest clip, hands and feet set to the surface by code, rows for the body read from film of real people; expect it to be the weakest part (15.5; our conclusion).
 
-Between angle brackets stands what each game fills in. Keep the whole under 4,000 characters. It is the first run's text with what went wrong mended (rows that give way, the pad's record, the gap, STOP); in this exact form nobody has run it yet.
+**9.4 The brief's skeleton.** Between angle brackets stands what each game fills in. Under 4,000 characters. It is the first run's text with what went wrong mended; in this exact form nobody has run it.
 
 ```
 /goal <What the player can do at the end, in one sentence>, as good as in <the best game of its kind>. Met only when <N> hours of work have passed (print clock and hours after every turn, waits not counted), every row of TARGETS.md is met or says why not, the last two fresh players share no complaint and PLAY starts it; or after <2N> hours. Nobody answers; you decide. If <folder>/STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
 Save this text as BRIEF.md, not as a file helpers load by themselves; read it again after every summary; keep NOTES.md.
 
-WHAT IT IS. <The game, place and year in two lines.> <The world's rules: who lives, who is dead, what is never shown, which faces, names and signs are taken.>
+WHAT IT IS. <The game, place and year in two lines.> <The world's rules: who lives, who is dead, what is never shown, which faces, names and signs are taken.> <The picked picture: file.>
 
 WE KNOW. <What was tried, what failed, which file.> <The owner's words on the last version: examples, not the list.>
 
@@ -98,7 +274,7 @@ BUILD <the one small place>. Bare numbers first, then to look at, first player w
 
 PLAY AND MEND. Every <hour> a fresh helper, told only what the game wants to be, never what was wrong or mended, plays by pad through a driver that corrects twenty times a second like a thumb, full throws from side to side included, then watches film of his play at full speed beside <the best game>. Ask: ten minutes looking for faults; what, how bad, would you accept it in the best game on the market? Silence proves nothing. Worst first, one cause at a time. Freeze every build; go back when a later one is worse. After <6> hours leave PLAY ready for the owner and go on.
 
-JUDGE looks unlabelled, same size and light, beside <three best games> and your last version, two helpers. A step stays only if both put it ahead by <4> of 100. Two steps without gain: another method or the next thing.
+JUDGE looks unlabelled, same size and light, beside <three best games> and your last version: two helpers, two more before a step stays. It stays only if all put it ahead by <4> of 100. Two steps without gain: another method or the next thing.
 
 SPEED <60 pictures a second on the owner's screen> with everything in, measured alone.
 
@@ -107,180 +283,230 @@ HOUSE RULES. At most <3> helpers, one game window, <15> GB of disk and <5> GB of
 END: PLAY, TARGETS.md with numbers read from film of the last build, a one minute film, JOIN.md (every file changed, who wins where two meet), REPORT.md of one page: what is good, what gives it away, what the next of its kind costs.
 ```
 
-### B4. Several at once, in ten lines [any game]
+**9.5 The question shapes the build.** Asked "would you play for an hour?", the run built jobs and money round a test drive. Ask a test place for faults, and only the real game for fun (Dec-6).
+
+**9.6 Feel labs** for rare acts (a gun, a fall): a small place inside the game's own code with reset and notes, never a copy that drifts (NB 30 Nov).
+
+**9.7 When it does not convince him.** Sort his faults by cause before mending: the order (a line of the brief), the inputs (a body with half its joints), the method, the work. Faults of the work go back into the same session once. For the others change the brief, the input or the method and run again; never go over to small steps. (Dec-2, Dec-9, Dec-10; our conclusion.)
+
+## 10. Work with one right answer
+[any game]
+
+**10.1 Tests before building,** written from the design, seen to fail. The work is cut into blocks, each with what it reads and its finish line; a check refuses a block that needs a later one. A second pair of eyes reads the code, since tests alone can be gamed: a cheap builder wrote success answers in by hand (NB 8 Dec). Run them twice on two seeds, and all earlier ones again. A failed check writes a note, the next try starts there; after two failures the stronger builder.
+
+**10.2 Rules apart from the picture** from the first hour, as plain files, with cases another language can run. Then they cross: 57,913 rows and 650,000 random runs without a difference in the autumn, 30 test drives the same to the last digit in December, in 42 minutes. Wire a behaviour in only when each outcome a player can reach has something to show. Cases at every edge (below zero, zero, first step, cap, past it); break a line on purpose to prove the rows see it. (NB 26 Oct to 6 Nov; Dec-16.)
+
+**10.3 Called by the game.** A rule with a passing test that the game never calls is not there: 2 of 12 parts were real in play. A check follows the outcome the player meets, off the usual path too (NB 20 Nov).
+
+**10.4 One evening as text.** Rules, words and people of the first evening as a page one can play by typing. Ten kinds of player as programs, two hundred evenings each, prove that nothing breaks; they never prove that it is understood. Two first-timers after the first third of the work, not after three quarters: they found at once that people quoted what was never said. Ten hours, 2,076 cases, no window needed. (Dec-27.) [genre] where people talk; elsewhere the first hour's rules with bare shapes.
+
+**10.5 Saving** on every change of state, tried with random breaks and reloads; watch the size (74 to 949 KB in two hours: R/T5).
+
+## 11. Several at once, joining, growing
+[any game]
 
 1. Split by files, not by topics: two runs may never own the same file. Write the split into both briefs.
 2. All start from one frozen copy, which stays untouched: it is the parent for the merge.
-3. Two queues: work that needs a game window, at most three at once on one computer, and work that needs none (rules, words, plans, code without a picture) elsewhere.
+3. Two queues: work that needs a window, as many at once as the card holds (three on his computer, about 2.3 GB each); and work that needs none (rules, words, plans, code without a picture), elsewhere. With five or six runs waiting took three times as long as working.
 4. One run measures speed; while it does, no other window is open.
-5. Every brief has a floor for disk and memory and says what the run may delete. The owner never makes room.
-6. Every run is an own folder inside one common folder, with STATE.md: what can be played, what is rough, what comes next.
-7. Finished parts go into a ready folder: only what the game needs, JOIN.md, one line in a common list. One session owns the game and takes from there. (Designed 24 Dec, not yet proven.)
-8. Join early: merge three ways against the parent, one line says who wins; about three hours for three states with ten files changed on both sides. Then measure, then add.
-9. A lane is judged with the newest state of the other parts in the picture, and marked on its own part alone.
-10. Fill the second queue by the measured pace of the allowance, read hourly after a reset; a stop file before the line, because the meter lags.
+5. Every brief has a floor for disk and memory and says what the run may delete.
+6. Finished parts go into `ready`: only what the game needs, with JOIN.md and one line in a common list. One session owns the game and takes from there. (Designed 24 Dec, not yet proven.)
+7. Join early and daily, two or three copies at most: merge three ways against the parent, one line says who wins; about three hours for three states with ten files changed on both sides. Then measure, then add. Two whole games are joined by a small piece between them that passes places, people and events both ways; change neither.
+8. Main moves only when everything passes on it together; parts that passed alone have dropped each other's work. One unknown at a time; a new behaviour sits behind a switch whose off side is proven unchanged.
+9. A part is judged with the newest state of the others in the picture, and marked on its own part alone.
+10. One complete sample of each kind (a room, a street, a person, a fight) is passed by the owner in the assembled game; then many, as timed jobs. Each writes its kind, its hours and whether it met the same bar.
+11. After each piece: joined, speed alone, played by him; his verdict orders the next. There is no plan he cannot change.
+12. Growing dear content: climb from small numbers (2, 4, 10 copies) and read the cost of each (NB 16 Nov).
 
-Evidence: Dec-13, Dec-14, Dec-15, Dec-21, Dec-22, Dec-23.
+Evidence: Dec-8, Dec-13, Dec-14, Dec-15, Dec-23; NB 17, 18 Nov; REG 23 Dec 22:36.
 
-### B5. The build in steps, for work with one right answer [any game]
+## 12. Testing and judging
+[any game]
 
-**When.** Rules, data, saves, ports, talk behind a gate: things a test can prove. Not for anything judged by eye, ear or thumb.
-**How.** The design cut into blocks, each with its requirements, reads and finish line; two checks fail the build (a step that needs a later one; a requirement without step or proof). Tests written from the block before building and seen to fail. A failed check writes a note, the next try starts from it; after two failures the stronger builder. The step's tests twice on two seeds, every earlier step again, a fresh read of the code, since tests alone can be gamed.
-**Without a game window it can be one run.** Rules as plain files, cases another language can run, a text page to play it, ten kinds of player as programs, and two AI players who know nothing after the first third.
-**Cost.** On the strong model 1.3 to 4.0 h a step for five such steps, half of it checking.
-**Failed.** Look and feel done this way: the street 17.1 h in 22 sessions where one page made in 88 minutes was the target; the yard 48.5 h. Evidence: Dec-2, Dec-27; STATE.json.
+**12.1 Three kinds of eye, none enough alone.** Machine checks in every frame: under the ground, inside solids, stuck, black, wrong button names, the camera not answering. AI players: what the eye sees; 65 of 100 faults cured in one run. The owner's hands: what a hand feels; four of his eight faults were named by none of fourteen players. (Dec-5.)
 
-### B6. From a sentence to a game, as far as we know it [any game]
+**12.2 The AI player.** Fresh each time, on a frozen copy, told only what the game wants to be, never what was wrong or mended. A steering program with a thumb's delay and wobble does the hands, the AI says where to go and watches film at full speed; typed seconds of stick had bent the car to suit blind steering. It plays every act well and badly, tries every edge, pauses and reloads in the middle, mashes buttons. First let it pass an exam: a build he has played, scored against his faults (so far 6 and 2.5 of ten, bar 8). (Dec-5; NB 17 Dec.)
 
-Not run from end to end on any game; the order comes from what failed when it was different.
-1. The owner's few decisions: kind of game, size, machine, what is never shown, two or three best games. The design phase is in the longer playbook (branch wip, chapters 0 to 1.5).
-2. The look, picked from pictures in a morning, before anything is built (Dec-29).
-3. One evening of the game as text, played by first-timers (Dec-27).
-4. One long run for the thing hands do most, in one small place (B2). It becomes the body of the game.
-5. The rules join that body before anything is added, then speed is measured. The two halves of this game stood apart for a month; the first question at the join was weight (Dec-15).
-6. The owner plays that evening alone. His verdict decides what grows.
-7. Then pieces, each playable: further one-shots for the next things hands do, timed jobs for more rooms, streets and people (B4), every named thing on a list proven by names (A14).
-8. If another engine is to carry the finished game: sums, rules, words, shapes and movement cross, the picture is made again; so nothing on the picture is polished twice (Dec-16).
+**12.3 His pad, recorded** from the first build he touches: 120 times a second, twenty minutes back, one button for "this bothers me". Each recording becomes a test for every later build. It found in one evening a jerk no player and no test had felt (Dec-4).
 
-### B7. Efficiency
+**12.4 Targets and complaints.** All 57 rows were met and 30 of them contradicted in play: the wrong thing measured, or at the wrong moment, or a target too low. A complaint shared by two players, or by one and the owner, outranks the row; somebody who built nothing changes it and writes why. Otherwise the build is mended, never the check. A table in which the maker marks himself runs generous: a fresh reader samples fifteen rows. (Dec-3; NB 26 Nov.)
 
-The principle, in the owner's words of 24 Dec: "we need to start working on improving efficiency, once the process is established and running smoothly. remember our principle". The principle: never forecast from the first pace; once the bottlenecks are solved, production speeds up massively, with less waste, never at the cost of quality, and nothing is built twice.
+**12.5 Blind marks.** Unlabelled, shuffled, same size and light, beside three leading games and our last version. First measure how far judges differ on one unchanged picture; a step counts only above that (four of a hundred here). One change at a time. Two judges to drop a step, four to keep it. Readers of the maker's own model family count as one voice, and no judge may carry the project's name in its context. (Dec-7, Dec-28; NB 7 Dec.)
 
-**The same kind of work, first time against latest time** (session hours, our records only)
+**12.6 The fault hunt** is another look: a fresh reviewer, one view, beside its last good picture and the reference, told what changed and which shortfalls are known, with the requirement word for word, never the maker's verdict. Twenty of twenty planted faults were seen that way, eighteen without the last good picture. Where two reviews differ, the one with the better evidence stands; what they call taste goes to the owner. A mend is looked at again in every view it reaches, by day and by night. (NB 13, 22 Oct.)
 
-| Kind | First | Latest | Latest by first | Is the bar the same? | Source |
-|---|---|---|---|---|---|
-| Shop front, in the engine | 10.5 (21 Oct) | 3.6 (24 Oct) | 0.34 | yes, one gate | SCOREBOARD-2026-11-08.md, part 1 (branch wip) |
-| One man dressed, later a whole new person | 14.2, clothes only, unfinished (26 to 30 Oct) | 2.75 with face, jacket and walk (23 Dec); a constable about 3 (24 Dec) | 0.2 | no: another engine; the constable got 50 of 100, the owner has passed neither | SCOREBOARD; R/10-TESTS; A/thursday-2026-12-24/jobs/2-people.txt |
-| Garment | 6.8, at least 9.8 with its bake (28 Oct) | 0.8, ten in eight hours (22 Dec) | 0.12 | no: another engine; he refused the first, called the last "not convincing" | SCOREBOARD; R/0 part 2, area 5 |
-| Room to walk into | 23.8, gate rounds in it (6 to 8 Oct) | 0.75 (23 Dec) | 0.03 | lower: only the build's own tests | SCOREBOARD part 2; R/10-TESTS |
-| Street | 21.5 in steps (9 to 15 Dec) | 0.95, one more from the same kit (23 Dec) | 0.04 | lower: straight, no traffic, judged by nobody | STATE.json A4a and C5b; R/10-TESTS |
-| Driving that feels right | 48.5 in steps, refused (16 to 19 Dec) | 21.4 with the whole block, loved (21 Dec); 2.5 for four faults (22 Dec) | 0.44 | higher; but 21.4 is the clock with helpers beside it, 48.5 a sum of sessions | R/2-PARTS B6; R/5-WAYS |
-| Sums carried into another engine | 0.25 to 1 a rule (Oct) | 0.7 for driving, crashes and camera together; 0.06 for a later change (22 Dec) | not like for like | same to the last digit | Part C, 10; R/T4 |
+**12.7 Checks that can fail.** Each new check is tried on one case built to fail and one built to pass, on real files, before its word counts. An empty answer fails. Every count has a picture beside it, and the picture decides. The fault the eye names is put into a measure that moves with it. A fault the eye finds and no check caught becomes a check. (NB 13 Oct, 13, 19 Nov, 17 Dec.)
 
-R/ is production/research/lane/reassessment-2026-12/, A/ is production/lane/advisor/. No fall is shown yet for joining (3 h, one measured case), for movement (nine hours in October, more than eighteen in December) and for checking (about half of all step hours). The low bars in the table are the warning: a room at 0.75 h is a saving only once it passes the gate the first one passed.
+**12.8 The player's own game.** A pass counts only in the build a player gets, started as he starts it; the game writes down which path it took, since a quiet fallback can pass while the real thing never runs. Compare what a test bench measures with what the shipped game does: a speed was read on the wrong model for weeks. (NB 1, 7 to 11 Nov.)
 
-**The five largest wastes of the ten days from 14 Dec, and the cheapest cure**
+**12.9 Finding a cause.** Two tries at a fault, then research the method, then one more try; then set it aside and name it. While each try closes a third of the gap and brings no new fault, up to four. A fault in the check is not a try. Write the verdict rule first; find the frame where the fault is born; switch one thing off at a time; read from the result line that your setting moved. A rare fault is counted first: one in 25 needs about 75 repeats. In an automated playthrough ask first whose fault it is: the tester's steering, the game's, or the picture's. (NB 30 Oct, 17, 20 Nov.)
 
-| Waste | Size | Cure |
+**12.10 Speed** is measured alone: no other window, no limit from the screen, card and processor apart, three readings, everything in at once, on his machine. Under 2 to 3 ms a difference means nothing. Report the worst frames, not the average; in a stutter look first for something the game does for the first time. (Dec-14; REG 24 Dec 08:08.)
+
+**12.11 Whole games.** Programs play whole runs in every style and count endings reached, states never seen, money over weeks, dead ends; a clumsy player and a newcomer among them; one reader reads a full played evening. (NB 25, 30 Nov; Dec-27. Not yet done with a picture.)
+
+**12.12 Two ways compared** run in one sitting, turn about, at least forty cases each, and are judged by the share inside the bar and by the slowest cases. A difference inside the noise is a tie. Play every claimed win once more: half changed. (NB 1, 26 Nov.)
+
+**12.13 The end of a phase** gets one fresh reviewer who only reads: each promise met, not met, or not shown, with the file that decides. Rehearse it two days early (NB 22 Oct, 7 Nov).
+
+## 13. Running the work
+[any game]
+
+**13.1 Models by kind of work, by blind test.** Always the newest strongest model, at its highest effort for a long run that must look and feel right (whether less would do is not measured). Cheap models for reading and plain logic; the cheap outside builder failed every physics, car and camera step (0 of 6). Compare with the same inputs, effort, tools and checks, and check that a judge can see the pictures at all. A worker that can read the finished answer copies it. Look in its own record which model really ran: one day on the wrong one cost 116% more. (Dec-28, Dec-31; NB 10 to 17 Dec.)
+
+**13.2 The binding limit.** On the computer it is the three windows, in the cloud the allowance: one run alone used about 0.2 points of the week an hour, six cloud helpers 2 to 7. Read the meter; never reckon it from memory, and fill the second queue by the measured pace. Too little work lined up was the commoner fault. (Dec-21; REG 24 Dec.)
+
+**13.3 Unattended.** Every permission is asked once, at the start; helpers open only pages their own search returned, or the job stops at a question. Save every twenty minutes; keep a state file so that a cut-off run can go on. One proven daytime run before any change goes into the night. A watcher ends on failure as well as on success. An edit whose lines already stand does nothing; success is judged by content. After any hold ask the build itself what comes next. While a job runs, look at its state before every message to the owner. (NB 23, 25, 30 Nov, 16, 17 Dec; Dec-32.)
+
+**13.4 Helpers** publish nothing, write into folders of their own, and get the problem, not your theory. Blind ones sit in sealed folders and carry no trace of the project (NB 1, 7 Dec).
+
+**13.5 Fresh eyes on a schedule.** An outside audit by somebody who did none of the work, monthly and at every phase end. Every large drift was found so and none by the sessions doing the work (24 Sep, 19 Nov).
+
+**13.6 The process is work too.** Measure its share weekly, hold it to about 15%. In a month 827 of 1,069 changes went into process files; of 160 hours of the hourly build 79 went into checks (19 Nov audit; STATE.json).
+
+**13.7 Lessons the same day:** what was made, how, cost, what failed and why, next time, evidence, tag. Whoever finishes a piece also changes its line in the overview. This file is rewritten at each phase's end, and a fresh session that knows only this file is asked what it would do.
+
+**13.8 A brief gets ten minutes of a fresh reader** before it runs: does a line forbid what the goal needs, are the world's rules in, is this known already, does anything wait for it? It is written last, after everything it builds on. One wrong line cost up to four hours; six briefs of one week never ran (Dec-10; REG 23 Dec).
+
+**13.9 Prices.** From the bill or the last piece of the same kind, written with its hours. Guesses were wrong four times upwards and eight times downwards. A paid tool that would close an open gap goes to the owner within a day, with its price; a family of things is first priced bought, then generated, then made. Bulk text goes by the half-price batch, after a sample. (Dec-20; NB 8, 14 Nov.)
+
+**13.10 Relevance.** Before any job: does the next piece need it? If not, it waits (NB 25 Nov). A goal can pass every small bar and miss its purpose (NB 13 Nov).
+
+**13.11 The principle on efficiency,** in the owner's words: "we need to start working on improving efficiency, once the process is established and running smoothly." Never forecast from the first pace; clear the bottleneck; less waste, never less quality; nothing is built twice. One change of method at a time, kept if the next piece of its kind is cheaper at the same bar. The table is in chapter 17.
+
+## 14. Another engine, strangers, release
+[any game]. The thinnest chapter: little of it has been tried.
+
+**14.1 What crosses.** Sums, rules, words, shapes, recorded movement. Surfaces, light, wet ground, windows, smoke and screens are made again. So nothing on the picture is polished twice, and the engine is decided before the look is polished. (Dec-16.)
+
+**14.2 How.** Record play in the original, play it in the copy, compare every step; plant faults to prove the comparison sees them (52 of 60). Plain blocks first; one thing (the car) whole before the rest. Feel has to be judged there anew.
+
+**14.3 Builds.** Content loaded by name needs a copy step and a rule that keeps it in, in the same change; the build fails when a named file is missing (the shipped copy lacked its scans for a month: NB 27 Oct). Every changed piece is walked in that night's packaged build.
+
+**14.4 Strangers.** Friends play the evening before the move to another engine, by link. Watch where they stop, what they never find, whether they would recommend it; compare with the reviews of games of the kind. (Plan only.)
+
+**14.5 Before release,** as listed for LEDGER and not done: every asset with its source and terms checked as one list by the sessions; invented brands only; the store's rule on declaring AI work; age rating; the game's own cost for each hour played if it calls a model; a build tried on machines other than his; saves that live through an update; the opening polished once more; a last review of every promise (12.13). The page of the store, the price and the day are his.
+
+**14.6 Size gives way, quality never** (ruling, 5 and 6 Nov).
+
+## 15. The crafts
+[any game]. How deep: 8.2. The longer texts, with every failed try, stand in the three old recipes (production/archive/recipes-2026-12/) and in the skills under .claude/skills.
+
+**15.1 Surfaces and light.**
+- Set brightness first: a known chart through the player's camera, then one kind of surface at a time against bands from research.
+- Repetition is broken unit by unit (each stone its own tone), never by a second film over everything.
+- Wear is counted in the reference and placed from its cause: where hands, feet and rain reach. About one mark a wall. Chips as geometry read as confetti.
+- Wet ground is darkness first, then a thin clear layer.
+- A mark on the ground darkens what is there, fades at its edge, and never lands on loose things.
+- Light: find the cause in the code before tuning. Every room its own exposure. Small lamps cast no shadow, except where they would shine through a wall. Night: one soft fill, a tinted haze; count black and burned-out together. In the browser: one list of lamps for picture and rules, windows that go out.
+- Cost: a surface 1.5 to 4 h, a fault of light 0.3 to 2.5 h. (NB 21 to 30 Oct, 4, 5 Nov; R/10-PLACE.)
+
+**15.2 Buildings, rooms, things.**
+- Exact targets in millimetres with material, colour and wear before building; a wrong copy must fail each row by name.
+- Goods at 0.9 to 1.1 of true size, or left out and named. Nothing floats, nothing cuts through, no two faces share a plane. These checks run before any long render.
+- Variety from colour, material and marks on few shapes. A small kit placed many times, a few houses by hand; no street that ends in nothing.
+- Read what makes a kind of thing itself at its distance (gutters, sills), and keep that.
+- A fault in a delivered thing is mended in its source, not in the copy.
+- A designed shape (car, weapon) is judged first as a flat outline by a blind reader.
+- Cost: a prop 1 to 2 h, a front 2.5 to 4.5 h. (NB 13 Oct to 17 Nov.)
+
+**15.3 Clothes.** Still behind: "better than anything we've had so far but not convincing" (Dec-11).
+- Cut to the wearer's measures from points on the body; drape with straight elbows; bands and cuffs from the cloth's own edge; shoes before hems.
+- Hide the skin under the cloth. Clear every body part that can show.
+- Test standing, arms up, striding, sitting, against a garment that has passed, and film it in the game at the nearest distance, indoors too.
+- Wearing marks and folds must change as he walks; painted folds give it away.
+- Failed: elastic in the solver, a stiff collar bound to two bones, bought packs, tiling fabric alone.
+- An own tool is improved garment by garment for real people, earlier garments run again each time, some jobs never shown to its mender.
+- Cost: ten garments in 8 h by code, six more to bring them in. (NB 27 Oct to 19 Nov; REG 24 Dec 08:08.)
+
+**15.4 Faces, hair, bodies.**
+- Faces from the character system's presets, moved by landmarks, judged blind, then by the owner; frozen once passed, never lent to strangers.
+- Hair in locks, softer at the nape, single hairs calmed from three metres on; judged at every distance and in the light of the game.
+- Compare each body with its original in the engine it came from, side by side.
+- Unfinished people are hidden from pictures shown to the owner.
+- Cost: a new person with face, jacket and walk 2.75 h; a face task 0.4 to 1.5 h. (Dec-7, Dec-9; NB 4, 8 Nov.)
+
+**15.5 Movement.** The best game won every moment in every round (Dec-12).
+- Recorded clips, chosen move by move, played whole, as the leading games do; choosing them by machine search on another skeleton cost nine hours and failed; stops by which foot is down. Turn with turning clips.
+- Measure the source first: feet that slide in the clip will slide in the game. Judge a moved clip against its source, not against a fixed limit.
+- Right speeds and still feet do not make a walk. Set rows for trunk, arms, head, weight and stopping, read from film of real people.
+- Sitting, leaning, taking hold: starts worked out to land exactly on the spot, tried in the real room.
+- Two bodies that touch have failed twice; treat them as a run of their own.
+- A mending tool can pass every bar while the man never stands up: test the end of the move.
+- Cost: 1 to 3.5 h a try. (NB 22 Oct to 17 Nov.)
+
+**15.6 Sound, voices, talk.**
+- Recorded sounds: "that's amazing work" (REG 23 Dec 17:47). No AI player hears; sound is judged by the owner's ear, numbers only screen. A judge of film gets the record of the buttons.
+- Voices: every take checked for words, likeness and accent; two tries a candidate; ship the settings he heard; all lines made again when a voice changes.
+- Talk by a model at run time: the facts a speaker may use are chosen by code before the answer; a second model's look cut inventions from 30% to 7%; a late answer falls back in time. Measure in the shipped game from the line sent to the first sound: 2.1 s in the middle, 1 to 15; 3 of 38 answers untrue. The voice falls silent first when the machine is full. [genre]
+- A model that thinks can return nothing: set its room to think and check the length on a sample. (NB 21 Oct to 25 Nov; Dec-28; R/10-TESTS.)
+
+**15.7 Tools.**
+- Look for an earlier tool of ours first; keep method and content apart.
+- Desktop programs by script, never with a box only a person can close. Prove a step by the line it just wrote, and check the exported file, not the scene.
+- Try a new tool on copies: twice the same, one real input its examples avoid.
+- Record every command of a chain; when an input changes, a cheap helper runs the whole chain again, old numbers beside new.
+- Improve a tool on real jobs and judge it on jobs its mender never saw.
+- Before a licence lapses, write everything out in open formats. (NB 11 Nov to 21 Nov.)
+
+**15.8 Speed and memory.**
+- Find a cost by switching one thing off in the shipped copy. A saving is worth as much as an effect: three effects taken from a better-looking game cost less together than what stood before (Dec-30).
+- Make shaders, sounds and marks before they are first needed; the picture stood still for a third of a second at the first hard flick of the stick (cause likely, not proven).
+- Pictures are compressed by their use. Drawing smaller and enlarging is told to the owner. (NB 21 Oct to 16 Nov; Dec-33.)
+
+## 16. Packs for kinds of game
+
+**16.1 Writing a pack for a new kind.** [any game] In the first days, from research: the leading games and what each leads in; the few laws; how this kind is judged; what its players praise and punish; what failed. Its numbers come in later, from the runs that measure them (5.7), each with its count of samples. We hold nothing yet on climbing and traversal, melee feel, hit reactions, set pieces, a fast camera, many units finding their way, an opponent's mind, balance, or play over a network: research these first, then one long run for the one the hands do most.
+
+**16.2 Open world with a town of people.** [genre] Leaders: Kingdom Come Deliverance II for a town that notices and judges; Grand Theft Auto V and VI, Red Dead Redemption 2 for streets, crowds and movement; Sleeping Dogs for the chase on foot. Eight laws:
+1. Knowing. People learn by sight, hearing and being told; nobody knows more. Ties are data, or gossip has no road.
+2. Things. They behave readably; chance only at the violent end, and a reload never rolls again.
+3. People. Full memory and days for those who matter, a lighter kind for the crowd. Each person extreme in at least one trait.
+4. Exchange. Offer, threat, lie, rumour can all be reached by pad; free words add colour, never power.
+5. Time. A clock people live by; saving waits, it is never refused.
+6. Recovery. Failure goes on as something the world keeps and later jobs read; it opens as well as costs.
+7. Story. Each job has at least three ways: force, talk, stealth or scheme. Endings change what somebody knows.
+8. The player. How the town reads him, person by person, is his character.
+
+**16.3 How this kind is made.** [genre]
+- Stage what the player only passes; simulate the named people and what the core loop reads.
+- Consequences better than the best game of the kind, talk far beyond it, the acts of the hands at least its equal.
+- Test deeds where the town is, not where only rivals stand. Rules hold for everybody, not for the hero alone, and go on after the ending.
+- Street lines carry rules against repeating (none in thirty minutes). Nobody vanishes in view. People who leap clear of a car were loved.
+- No arrow, ring or corner map in LEDGER's town. [LEDGER]
+
+**16.4 Numbers to start from,** to be tried. [genre] About 6 people in view on a busy street by day, 0 to 3 on a quiet one, about twenty where it should feel lively (the owner missed people at sixteen). A witness reports 19 to 42 s after a threat. Sprint 5.5 m/s, jog 4.5. Never more than 5 minutes with nothing. Control within 1.5 minutes, something new every 3. About three floor types and 15 uses of a shape in a kit. At most 8 lamps with shadows. Half of all quests can fail. (NB 28 Oct, 21 to 25 Nov; REG 23 Dec.)
+
+**16.5 For Rome,** what would move over from LEDGER: the laws, the evening as text, movement on foot, the crowd, talk, saving, the way people and clothes are brought in, all tools. New: sources without photographs, togas and bare arms (cloth and skin are our weakest crafts), a city without lamps, crime without guns or cars, so on foot and with the blade. (Our conclusion.)
+
+## 17. What things cost, and the largest wastes
+[any game]
+
+Hours of work by sessions, from our records: first time against latest time, no forecast.
+
+| Kind | First | Latest | Same bar? |
+|---|---|---|---|
+| Shop front, in the engine | 10.5 | 3.6 | yes |
+| Person | 14.2, clothes only | 2.75 with face, jacket, walk; a constable about 3 | no: another engine, 50 of 100 |
+| Garment | 6.8 | 0.8 | no: another engine |
+| Room to walk into | 23.8 | 0.75 | lower: only its own tests |
+| Street | 21.5 in steps | 0.95 from the same kit | lower: straight, no traffic, judged by nobody |
+| Driving that feels right | 48.5 in steps, refused | 21.4 with the whole block, loved; 2.5 for four faults | higher |
+| Sums into another engine | 0.25 to 1 a rule | 0.7 for driving, crashes and camera; 0.06 for a change | same to the last digit, but other sums |
+
+A low bar is the warning: a room at 0.75 h is a saving only once it passes what the first one passed. No fall is shown yet for joining (3 h, one case), for movement and for checking (half of all step hours).
+
+| Waste of the ten days from 14 Dec | Size | Cure |
 |---|---|---|
-| Built and checked in steps, then replaced: the yard; the walking lab and the street by steps are not in the game he plays either | 48.5 h, 25.1 of them checks; 14.5 and 17.1 h more | B1 decides the way before a line is written; the owner's ten minutes at the first build that moves |
-| Waiting for a free game window | One run's helpers: 4.5 h of work took 20 h on the clock | Three windows at most; work without a window in the second queue (B4) |
-| Stops of our own machinery | About 12 h, one night 7 of them | Starter, folder, stop file (A7); no call that can wait for a person |
-| Polishing after the marks stood still | About 9 h: the night street 6.3, the man 2.7 | Two rounds without gain, then another method or the next thing (A12) |
-| Orders that were wrong or not needed | Up to 4 h of one run for one line; six briefs written and never run; one decision page made twice | Ten minutes of a fresh reader for each brief: does a line forbid what the goal needs, are the world's rules in, is this known already, does anything wait for it? |
+| Built and checked in steps, then replaced | 48.5 h, 25.1 of them checks; 31.6 more | 9.1 decides the way before a line is written |
+| Waiting for a free window | 4.5 h of work took 20 on the clock | Three windows, a second queue (11) |
+| Stops of our own machinery | about 12 h | Starter and stop file (4) |
+| Polishing after the marks stood still | about 9 h | Two rounds without gain (9.2) |
+| Orders wrong or not needed | up to 4 h a line; six briefs never run | Ten minutes of a fresh reader (13.8) |
 
-Sources: STATE.json; R/10-TESTS; Dec-8, Dec-10, Dec-13, Dec-25, Dec-32; REG 21 Dec 23:03, 22 Dec 11:45, 23 Dec 07:43 and 21:25 (the briefs not run).
+Every finished piece writes its kind, its hours and whether it met the same bar. Sources: SCOREBOARD-2026-11-08.md (branch wip), STATE.json, R/10-TESTS; Dec-8, Dec-10, Dec-13, Dec-32.
 
-**How the table is kept.** Every finished piece writes its kind, its hours and whether it passed the same bar as the one before; a new first replaces nothing. One change of method at a time, kept if the next piece of the same kind is cheaper at the same bar.
+## 18. Only LEDGER
+[LEDGER]
 
-## Part C. Discipline notes from the Unreal phase (rewritten 9 Nov 2026)
-
-"NB" names a notebook entry by date and subject; the entry holds its evidence file.
-## 0. In every chapter
-
-- Reference first: how do the two reference games do it (studies, then files)? Copy the method; take numbers only once they fit. Else the plan says "none found".
-- Research the method end to end before a first try; on failure, question the method.
-- Name the visible fault in a measure that moves with it; the frame the eye objects to must read worst (NB 30 Oct, holds on the neck; replacement clip).
-- Two tries per fault, not per method; then research and the owner's yes (NB 30 Oct, trousers over boots).
-- After any setting, measure that its thing moved; read the result line the run just wrote (NB 5 Nov, pale sky; 26 Oct, second wear pass).
-- A pass counts only in the packaged game, launched as a player launches it (NB 7 Nov, rehearsing a gate; 8 Nov, a pass must be the player's game).
-
-## 1. Research, studies and targets
-
-**Works.** Written questions first. Index archives before unpacking; extract metadata only, capped, one extractor at a time, outside the repository, kept until the fresh review has re-measured. Tag every number (measured, read, inferred, name only) and date it; each finding becomes a target with a check or a reason to ignore, and a tracked order line. Primary sources in full; unreached sources listed, never used. Give reviewers the project's own files: most faults were in claims about the project. Licence first when buying. Exact targets before building: parts in millimetres with material, colour, wear and source tag; photographs measured as the check measures renders (tight box on the object's face); every check row has a wrong copy that must fail it by name; placements tested against the place's own pieces, doors and walking strip.
-**Day-one values** (from the studies, to test): stage what the player passes, simulate what the loop reads; kit streets (about 3 floor types, about 15 uses a mesh); variety from colourways (4 to 8) and decals; small lights shadowless, at most 8 casters a frame; costly effects on heroes; budgets first (about 3 ms animation, 3.5 ms people); something new every 3 min; failure as kept state; tuning as data.
-**Cost.** A study 0.6 to 1.3 helper hours, its review 0.2 to 0.3; a target 1 to 2 h plus review and fix.
-**Failed.** A 26 GB uncapped extract filled the disk; extracts deleted before review; a game key left on the system drive; wide photo boxes measured brick; a check comparing two constants never fails.
-**Links.** NB "Step zero", "Universal AAA starting values"; 25 and 28 Oct studies; 13 Oct units 8, 9, 13; 8 Nov cost estimate.
-
-## 2. Street surfaces and wear
-
-**Works.** Confirm exposure from the run log, read a chart through the player's camera, validate the base-colour view, then set surfaces inside researched reflectance bands, one kind at a time. Wet ground: rough saturated stone plus water as a clear coat (lobe about 0.15) on its own material copy by a switch. Tiling scans: re-tone each unit of each copy, simulated in numpy first, mean held within 0.5%. Wear by studied counts (about one decal a wall, at most six in view, leaks two in five), measured on and off in buffers with anti-aliasing and streaming off. Stains placed from their sources and baked to the piece's unwrap; unique pieces get model-derived masks baked into their own textures; chips baked to UV on outer arrises only. Mark pictures fade at every edge; a decal tint is multiplied by the picture's grey.
-**Tools, target, cost.** Chart and region readers, a repeatable photograph runner, Blender bakes, the wear generator. Chart grey 110 to 135; reference regions within 12 levels. 1.5 to 4 h a surface or piece.
-**Failed.** One water film read as milky tile; world-aligned run maps read as grain; fixed-colour decals became cut-outs; decals print on loose objects and climb uprights; nothing a decal does reaches a clear coat; geometric chips read as confetti.
-**Links.** [street-weathering](.claude/skills/street-weathering/SKILL.md); NB 21 to 22 Oct (lamp stains; front bake), 29 Oct (calibration; wet ground; smoke staining), 30 Oct (shop front weathering; chipped joinery), 3 Nov (tiling texture; litter), 5 Nov (ground wear), 7 Nov (worn paint as geometry).
-
-## 3. Roofs and far scenery
-
-**Works.** Read the target before choosing a detail; each part family its own material row. Scan flecks: measure tone and gloss together, compress only what is both pale and glossy. Separate roofs by a thin flashing just proud of the slope. Far trees: test gaps with haze off; leaf triangles 5 to 9 px round bough masses in three tiers; houses at range need gutters, sills and a damp plinth.
-**Cost.** 10 to 40 min a fix, one small review.
-**Failed.** Scans as photographed read as paint splashes; a shared dark row drew flashing as a bar; opaque leaves trade flecks for lumps (cards or impostors next).
-**Links.** [slate-roofs](.claude/skills/slate-roofs/SKILL.md); NB 4 Nov (distant trees), 5 Nov (roof scan; breaks; far trees).
-
-## 4. Shopfronts, windows, doors and props
-
-**Works.** One command per family reading every number from the target. Lay out displays in numbers; run intersection, floating, real-size and printed-word rows before any long render; goods at 0.9 to 1.1 real size or left out and named. Fittings as parts at mount points; no two parts share a plane. Rooms behind glass as projected pictures by the engine's own function, highlights rolled off. Delivered pieces: fix faults in the source script, split glass so the game's glass works, join parts keeping slots, read each piece's own zones. Stateful parts (clocks, hour signs) driven by the game. Look by day and night in the game camera before reviewers.
-**Tools, target, cost.** Blender as a module, CC0 models checked at full size, an OCR reader plus a person's contact sheet. A shop 2.5 to 4.5 h; a prop 1 to 2 h.
-**Failed.** See-through cloth and lettering; lamp ends burning linings; shadowless lamps leaking through party walls; flat-shaded goods striping at night; extruded lettering at default resolution; broken glass as hidden meshes (set aside).
-**Links.** [shopfront](.claude/skills/shopfront/SKILL.md), [asset-import](.claude/skills/asset-import/SKILL.md); NB 13 to 14 Oct units 7 to 9, 21 to 24 Oct delivered shops and kit lamp, 3 Nov (street props), 6 Nov (broken window).
-
-## 5. Lighting, exposure and night
-
-**Works.** Find the cause in code before tuning. A lit room's exposure from an unbound volume weighted by the camera's place in its box. Window lights from the designer's plan, swept against a bar (no channel over 1% clipped), after the light settles by frames drawn. Night: one soft desaturated high fill and tinted haze; measure near-black and clipped together. A pale sky: lower it as seen, raise its lighting share alike. Find a shadow's light by switching kinds off; raise a quality setting only inside the room needing it, found by halving level groups.
-**Cost.** 0.3 to 2.5 h a fault.
-**Failed.** A volume shaped at run time never entered; fixes for features switched off; saturated fills; wrong "before" pictures; a shadow no bounce reaches is set design, not a setting.
-**Links.** NB 22 Oct (window night light), 26 Oct (room exposure; quality inside a room), 27 Oct (highlight burn), 4 Nov (night; baked reflection), 5 Nov (pale sky).
-
-## 6. Garments
-
-**Works.** Reference garment read from a shipped game; pattern at the wearer's measures; drape with straight elbows, bend back with the body's weights; bands built from the edge rings (cuff to wrist plus floor, welt 0.90, neckband 0.92); own retopology within budget; bake per piece; skin from a body with every part it touches. Hide skin with a hidden-face map painted from the garments on a copied item. Shoes before hems. The head mesh may reach the chest: clear on a 1 mm grid from the seen side, unsigned distance first. Options from the garment's record; the maps' UV layer first. Each version seen packaged at the closest distance the player meets it, beside the last good film; on failure, back to last good.
-**Tools, target, cost.** Cloth tool by script bridge, Blender headless, per-pose check, packaged films at four angles. A chain about 3 h; a fix 0.2 to 1.5 h.
-**Failed.** Bent-elbow drapes; simulator elastic cuffs (three tries); a skinned collar cannot follow trunk and neck; hems cut on bare feet; offline marks passed while the game drew holes; a second cloth solver judged by running the first one's exact job on the same body and the same check (about 0.6 h): call-compatible and repeatable, but the garment slid down the body in both tries, so the job layer is not the drape.
-**Links.** [game-garment](.claude/skills/game-garment/SKILL.md); NB "Clothing: one game garment"; 26 to 30 Oct garment entries; 2 Nov (shoe; body importer; pose-driven fault); 7 to 9 Nov (head mesh; knitwear; stray part).
-
-## 7. Faces and hair
-
-**Works.** Faces from the character system's presets, landmark moves and measured colours, judged blind, then by the owner. Undressed bodies hidden in review pictures, rechecked on every later show. Hair chosen by a side-by-side in the shipped build: one level-bias switch, same camera, a patch's grey normalised by skin, a decision table written first.
-**Cost.** 0.4 to 1.5 h a task.
-**Failed.** One face's blend route (six blind reviews); strand sky light read blond at middle distance; cards blotched, the mesh level read as helmets; iris colours rendered green (test a grid). A pale strand crown set aside after a cause test: turning the suspected light off in the shipped build at the played level, measured by the same patch box re-checked against its old reading, left the patch pale, so the light was not the cause (0.3 h, four runs; note: one run's two pictures differed by up to 36 levels, so read several frames).
-**Links.** NB "What came before" (People), 4 Nov (unfinished people), 6 Nov (recoloured garment), 7 Nov (hair sky light), 8 Nov (hair method), 9 Nov (crown cause test: production/research/hair/CROWN-STEP0-2026-11-09.md).
-
-## 8. Motion
-
-**Works.** Measure the source clip first (planted foot travel, pelvis height after batch retargets). A planted foot is found by its height, and worst steps are judged by eye on a fixed step (-benchmark -fps=60) with a still side camera. Stops chosen by foot, stance quarter and remaining distance, played whole. Seats as interaction spots: entries derived from clips, tested in the room for limb contact, kept by tool, chosen by heading. Walk-offs at the clip's whole-clip speed. Idle breaks additive on free limbs, every 6 to 14 s.
-**Tools, target, cost.** Clip frame readers, per-frame logs on both skeletons, walk-in tests. Slide at or under 3 cm; 1 cm motion in any 4 s. 1 to 3.5 h a try.
-**Failed.** Motion-matched vendor locomotion on another skeleton; feet pinned to a sliding source; in-place turns; speed read past a clip's end; neck holds the eye did not need.
-**Links.** NB 22 to 26 Oct (walk, sit), 28 Oct (seat spots), 30 Oct (holds), 2 Nov (idle breaks; walk-offs), 5 Nov (frozen check), 8 Nov (side-on film).
-
-## 9. Talk and speech
-
-**Works.** Measure delay inside the packaged game on the real path under a spend cap; check a harness does what the product does. Alternate arms in one sitting, 40 lines or more an arm; judge the share under the bar and the tail. Cut inventions at the source: facts listed beside the rule, citations per sentence, markup stripped everywhere; a code rule before the model check; pre-filters judged on the whole chain. Escalate a failed draft to the better model. Caching saves cost, not time. Voices: corpus speakers by byte range, takes gated by accent windows, transcript and likeness, prepared lines remade, every shipped model registered.
-**Tools, target, cost.** The speech bench through the game's engine, accent classifier, speech-to-text. Median first sound 2.0 s (reached 1.07). 0.3 to 2.5 h, under US$5 a try.
-**Failed.** Four local checkers never cleared enough safely; first-word racing biased verdicts; partial-check benches; a cleanup deleted an unregistered voice.
-**Links.** [speech-bench](.claude/skills/speech-bench/SKILL.md); NB 21 to 27 Oct voice and checker entries, 1 to 2 Nov (latency; lost voice; delay halved), 4 to 7 Nov (third try; cost lever; voice swap), 8 Nov (bulk batch).
-
-## 10. Simulation and its port
-
-**Works.** Each rule has its home in the reference simulation; the port answers golden rows through real code. Plant one-line breaks to find port-only rules, give each a home (test first), emit rows across every edge from real data, replant to prove rows fail. Pin text contracts byte for byte; give verdicts denominators. Wire a ported behaviour only when every reachable rung can show.
-**Cost.** 0.25 to 1 h a rule; 0 mismatches.
-**Failed.** Text rows compared numbers as text; standalone builds hid engine errors; mixed line endings; a check counted onlookers measured, not informed.
-**Links.** NB 26 to 28 Oct port entries, 3 Nov (save refusal), 5 Nov (town deaf to its crime), 6 Nov (unwired port).
-
-## 11. Performance and builds
-
-**Works.** Measure the shipped build on a scripted walk with the real background load; report worst frame, count over 33.3 ms and peak memory. Trace each slow frame (the row above covers it); remove one load at a time; read per-process card memory. Lights cast near and from their own objects; reflections baked once, hash-stamped. Count a rare fault before claiming a fix. Content loaded by name needs always-cook and a staging entry; the game logs its path.
-**Cost.** A headroom round 4 to 12.5 h.
-**Failed.** Drifting conditions; a cache for two shader platforms stopped the cook; idle programs held card memory; the shipped copy lacked its scans for a month.
-**Links.** NB 21 Oct (worst frame), 23 to 25 Oct (headroom; shared card), 27 Oct (editor-only feature; idle memory), 4 Nov (memory peak), 6 Nov (stutter; faster builds), 8 Nov (peak reading).
-
-## 12. Testing and the packaged walk
-
-**Works.** Every changed piece walked by the tester in that night's packaged build. The tester reads the game's movement line; stages reach their target time. Read every picture beyond the stages. The night report names the launch and stuck path legs. Asset checks sweep every shipping folder, rules fitted by kind, real faults frozen as a known list. Detectors run read-only on real files before a fix counts.
-**Cost.** 0.1 to 0.6 h a fix.
-**Failed.** Nights measured nothing (wrong picture type); a stale pace; empty paths counted as nights; a self-tested fix failed real files.
-**Links.** [packaged-walk](.claude/skills/packaged-walk/SKILL.md); NB 27 Oct (tester steering), 5 Nov (late tester), 8 Nov (stuck path; launch line; asset checks).
-
-## 13. Review gates
-
-**Works.** One view per fresh reviewer beside its last good picture, briefed from the picture with what changed and known shortfalls named; new faults block. Reviewers recompute from raw files and get the requirement word for word, never the maker's verdict. Every view, day and night, both slants, reviewed once; any fix re-shoots every view it reaches. Photograph at the shipped level through the player's camera. Rehearse an exit days early.
-**Cost.** Minutes a reviewer, two at a time; 20 of 20 planted faults caught beside the last good.
-**Failed.** Bundles of ninety pictures hid a black block; changed-views-only reviews missed faults for rounds; wrong baselines.
-**Links.** [gate](.claude/skills/gate/SKILL.md); NB 22 Oct (phase exit), 24 Oct (seventh shop), 26 Oct (picture level), 7 Nov (rehearsal).
-
-## 14. Session running and records
-
-**Works.** Order items in a ledger with statuses, checked on push. One permanent owner page from one data file, taps read before asking. Cap what is read most; move, never drop. An hourly gate takes over after a stop; stop work ends 10 minutes before a start. Price cache writes by cause from logs. Compare models blind on recent items. Distil skills by writer and reviewer, the writer resumed to fix. Helper-written content gets a fresh reviewer for what each person could know. Desktop tools by script APIs; one permitted menu item by accessibility invoke, logged.
-**Cost.** 0.2 to 1 h a tool.
-**Failed.** Chained scheduled runs; a gate counting its own runs; word caps hiding entry counts; rulings cited from memory.
-**Links.** [his-page](.claude/skills/his-page/SKILL.md); NB 25 Oct (order ledger), 30 Oct (accessibility invoke), 2 Nov (standing page), 4 to 9 Nov (lean start; take-over; caps; cache money; skills distilled; blind comparison; GUI tool unattended).
+The page of its state, step by step: https://claude.ai/artifact/PDhLE6yEQKYuHWbzy7Y3pH . Its rules are in canon.md and RULINGS.md, its finished parts in production/lane/advisor/what-we-have/, which of its tools are method and which are 1990 in REUSE.md. The joined game holds 58 to 60 pictures a second with eight people near, drawn as 1920 x 1080 and enlarged (Dec-33). All work stops at 90% of the week's allowance.
