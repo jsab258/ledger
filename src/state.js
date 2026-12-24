@@ -96,7 +96,7 @@ export const G = Object.assign(freshState(), {
   people: {},
   named: [],
   crowd: [],
-  env: { los: () => true, lightAt: () => 1, zone: () => 'Quay Street', camYaw: () => 0 },
+  env: { los: () => true, lightAt: () => 1, lightOn: () => 1, zone: () => 'Quay Street', camYaw: () => 0 },
   watch: [],
   paused: false,
   fast: 1,

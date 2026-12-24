@@ -3,12 +3,10 @@
 // A3: each number data/tune.json also carries is read from there, its one home (num); the rest stay here for now.
 import { num } from '../data.js';
 export const TUNE = {
-  // how far a watcher catches each rung in full light
+  // how far a watcher catches a shape and a mark in full light (the whole ladder: tune/folk.js)
   shapeAtMetres: num('foot.shape_at_metres'),
   markAtMetres: num('foot.mark_at_metres'),
-  faceAtMetres: num('foot.face_at_metres'),
-  recognisedAtMetres: num('foot.recognised_at_metres'), // only by somebody who knows him
-  light: { daylight: 1, lamp: 0.7, unlit: 0.25, doorway: 0.12 },
+  light: { unlit: num('folk.light.dark'), doorway: num('folk.light.doorway') }, // the whole scale: tune/folk.js
   glanceRealSeconds: num('foot.glance_real_seconds'),
   knowingRealSeconds: num('foot.knowing_real_seconds'),
   cueBeforeKnowingRealSecondsAtLeast: num('foot.cue_before_knowing_real_seconds_at_least'), // ER-EYES-03
@@ -16,17 +14,14 @@ export const TUNE = {
   amongPeopleAtLeast: 3, // a group this size within amongPeopleWithinMetres doubles the glance
   amongPeopleWithinMetres: 2,
   amongPeopleGlanceTimes: 2,
-  stillShapeOnlyBeyondMetres: 8, // a still figure in a doorway is a shape at most beyond this
   torchLightsHimAs: 0.7,
-  // noise: how far each act carries by day in the dry; hourTimes and rainTimes scale it
+  // noise: how far each act carries by day in the dry; the hour and the rain scale it (tune/folk.js)
   reachMetres: { footstep: num('foot.reach_metres.footstep'), run: 14, slowWalk: num('foot.reach_metres.slow_walk'), forcedDoor: 40, brokenGlass: 45, drawer: 2, forcedCupboard: 10, stone: 12, bin: 20, bark: 30, horn: 60, shout: 35, cab: 44, shot: 177, knock: 8, search: 2 },
   nightFootstepMetres: 3.6, // a footstep at three in the morning
   slowWalkHalvesFootsteps: 0.5,
   slowWalkShareOfWalk: num('foot.slow_walk_share_of_walk'),
   nightFromHour: num('foot.night_from_hour'),
   nightUntilHour: num('foot.night_until_hour'),
-  nightReachTimes: 2,
-  rainReachTimes: 0.6,
   hornFareComesWithinMetres: num('foot.horn_fare_comes_within_metres'),
   hornFareComesWithinRealSeconds: num('foot.horn_fare_comes_within_real_seconds'),
   // tails (A2)
@@ -67,7 +62,6 @@ export const TUNE = {
   limpLastsGameDays: 1,
   limpRunsAtShare: num('foot.limp_runs_at_share'),
   markedFaceTimes: 1.6, // a marked face is placed more readily by anybody who knows him
-  markedSureTimes: 1.3, // and a stranger is surer of the man he saw
   barberLastsGameDays: 7,
   markedCaughtAtMetres: num('foot.marked_caught_at_metres'),
   // on-foot feel faults found on 20 Nov (the body takes this long to turn, so the way he moves eases with it)
@@ -82,12 +76,8 @@ export const TUNE = {
   // how the prototype's clarity (0..1) is cut by what a man in a street can really do (A1)
   stillInDoorwayLightAtMost: 0.2,
   stillAfterRealSeconds: 1,
-  stillShapeClarityAtMost: 0.12,
-  stillUnseenBeyondShareOfRange: 0.35,
   backTurnedAboveRadians: 2,
-  backTurnedClarityAtMost: 0.3,
   amongPeopleClarityTimes: 0.7,
-  scarfClarityAtMost: 0.3,
   torchLight: 0.7,
   vaultWithinMetres: num('foot.vault_within_metres'),
   runnerCaughtLineRealSeconds: num('foot.runner_caught_line_real_seconds'),
@@ -108,19 +98,8 @@ export const TUNE = {
     morningWalkAtHour: num('foot.walk.morning_walk_at_hour'), // somebody who places him only later goes in the morning
     officerComesNextAtHour: num('foot.walk.officer_comes_next_at_hour'),
     officerComesAtLeastGameHoursAfter: num('foot.walk.officer_comes_at_least_game_hours_after'),
-    talkRoundNeedsRegard: num('foot.walk.talk_round_needs_regard'),
-    talkRoundNeedsRegardUpright: num('foot.walk.talk_round_needs_regard_upright'),
-    talkedRoundRegardBy: num('foot.walk.talked_round_regard_by'),
-    talkFailedRegardBy: num('foot.walk.talk_failed_regard_by'),
-    payNeedsVenal: num('foot.walk.pay_needs_venal'),
     payPenceByCrime: { 1: 1000, 2: 3000, 3: num('foot.walk.pay_pence_by_crime.level_3') },
-    payRefusedRegardBy: num('foot.walk.pay_refused_regard_by'),
-    threatWorksBelowNerve: num('foot.walk.threat_works_below_nerve'),
-    threatFearTo: num('foot.walk.threat_fear_to'),
-    threatRegardBy: num('foot.walk.threat_regard_by'),
     putRightPence: num('foot.walk.put_right_pence'),
-    putRightNeedsRegardAbove: num('foot.walk.put_right_needs_regard_above'),
-    putRightRegardBy: num('foot.walk.put_right_regard_by'),
     askedTwiceRegardBy: num('foot.walk.asked_twice_regard_by'),
   },
   // finding an unseen deed (A38): found by whoever is really there, the owner first

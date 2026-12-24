@@ -1,25 +1,22 @@
-// LEDGER. Gossip: how a memory passes from one person to the next, fades, comes back to Tom, and what the street calls him.
+// LEDGER. Gossip: how a memory passes from one person to the next (together, or by telephone), fades, comes back to Tom, and what the street calls him.
 import { hyp, chance } from './util.js';
-import { G, tally } from './state.js';
+import { G, hour, tally } from './state.js';
 import { KINDS, NAMES } from './kinds.js';
 import { attached, tomNotices } from './seeing.js';
 import { logLine, remember } from './events.js';
 import { ledgerSeen, ledgerTalking } from './ledger.js';
 import { RULES } from './rules.js';
+import { PIECE as FOLK } from './game/pieces/folk.js';
+import { temperOf, tieOf } from './game/people.js';
 
 const GOS = RULES.gossip,
+  TELL = RULES.game.folk.tell,
   NAME = RULES.naming;
 
 // ---------- it spreads ----------
-export function aff(A, B) {
-  let a = GOS.affinityBase;
-  if ((A.def.close && A.def.close.includes(B.id)) || (B.def.close && B.def.close.includes(A.id)))
-    a += GOS.closeFriendsAdded;
-  const teller = GOS.tellerTalkBase + (A.def.talk ?? GOS.talkativeIfNotSet);
-  const listener = GOS.listenerTalkBase + GOS.listenerTalkShare * (B.def.talk ?? GOS.talkativeIfNotSet);
-  return a * teller * listener;
-}
-
+// One rule of telling for everybody (pieces/folk.js passes, 2.4.1): how sure the teller is, how close the two are
+// (data/ties.json), how much he talks (data/people). No roll: two who are together, and a story that carries.
+const passes = (A, B, m) => FOLK.fns.passes({ sure: m.sure, tie: tieOf(A, B), mouth: temperOf(A).mouth });
 function pickStory(A, B) {
   let best = null,
     bs = 0;
@@ -27,24 +24,24 @@ function pickStory(A, B) {
     if (m.heat < GOS.notWorthTellingBelowHeat || B.mind.by[m.e]) continue;
     const E = G.ev[m.e],
       k = KINDS[E.kind];
-    if (k.priv || (E.party && E.party.includes(B.id)) || E.target === B.id) continue;
+    if (k.priv || (E.party && E.party.includes(B.id)) || E.target === B.id || !passes(A, B, m)) continue;
     const sc = m.heat * (GOS.storyScoreSeverityBase + k.sev) * (attached(m) ? 1 : GOS.storyNotAboutHimTimes);
     if (sc > bs) {
       bs = sc;
       best = m;
     }
   }
-  if (!best || chance(A.def.discretion ?? GOS.discretionIfNotSet)) return null;
   return best;
 }
 
-export function tell(A, B, m, place) {
+export function tell(A, B, m, place, phone) {
   const E = G.ev[m.e];
   remember(B, E, {
     src: 'told',
     from: A.anon ? 'someone' : A.id,
     who: m.who,
-    sure: m.sure * GOS.toldSureTimes,
+    sure: m.sure * TELL.hopTimes,
+    rung: m.rung,
     heat: m.heat * GOS.toldHeatTimes,
     hop: m.hop + 1,
   });
@@ -55,7 +52,9 @@ export function tell(A, B, m, place) {
     e: E.id,
     t: Math.round(G.t),
     z: place || A.place || '',
+    ...(phone ? { phone: 1 } : {}),
   });
+  if (G.hooks.toldTown) G.hooks.toldTown(A, B, B.mind.by[E.id], E); // one of the compiled town's people has it now (game/town.js)
   A.chat = { with: B.id, t: GOS.talkPoseRealSeconds };
   B.chat = { with: A.id, t: GOS.talkPoseRealSeconds };
   if (attached(m)) {
@@ -82,12 +81,9 @@ export function gossipTick() {
       if (A.moving && B.moving) continue;
       if (G.hooks.townPair && G.hooks.townPair(A, B)) continue; // two people of the real cast: the game's real town passes their talk (game/town.js)
       tally('met', A.id < B.id ? A.id + ' + ' + B.id : B.id + ' + ' + A.id); // counted for the gossip table only
-      if (!chance(GOS.chanceTimesAffinity * aff(A, B))) continue;
-      const m = pickStory(A, B) || null;
-      if (m) tell(A, B, m);
-      else {
-        const m2 = pickStory(B, A);
-        if (m2) tell(B, A, m2);
+      for (const [Q, R] of [[A, B], [B, A]]) {
+        const m = pickStory(Q, R);
+        if (m) tell(Q, R, m);
       }
     }
   }
@@ -104,6 +100,30 @@ export function gossipTick() {
       }
     }
   }
+}
+
+// ---------- the telephone ----------
+// Somebody who saw it himself, and who talks (2.5.3: he carries the news from mouth 0.4 up, after 20 minutes and 70 more
+// the less he talks), rings the one he is closest to who has not heard, when each of them is by a telephone at a decent
+// hour and he has nobody to tell where he is. Once a story. Answers [who rings, whom, the memory].
+export function ringing() {
+  const h = hour(),
+    out = [];
+  if (h < TELL.ringsFromHour || h >= TELL.ringsUntilHour) return out;
+  const by = (P) => P.awake && !P.dead && !P.down && !P.def.police && (P.space === 'home' ? TELL.telephones.homes.includes(P.id) : !P.gone && TELL.telephones.rooms.includes(P.space));
+  for (const A of G.named) {
+    if (!by(A) || temperOf(A).mouth <= TELL.carriesNewsAboveMouth) continue;
+    for (const m of A.mind.mem) {
+      if (m.src !== 'saw' || m.rang || m.heat < GOS.notWorthTellingBelowHeat || G.t - m.t < TELL.setsOffAfterMinutes + TELL.setsOffLaterMinutes * (1 - temperOf(A).mouth) || KINDS[G.ev[m.e].kind].priv) continue;
+      const free = G.named.filter((B) => B !== A && by(B) && !B.mind.by[m.e] && tieOf(A, B) >= TELL.ringsTie && passes(A, B, m) && !(B.space === A.space && A.space !== 'home'));
+      if (!free.length) continue;
+      const B = free.sort((x, y) => tieOf(A, y) - tieOf(A, x) || (x.id < y.id ? -1 : 1))[0];
+      m.rang = B.id;
+      out.push([A, B, m]);
+      break;
+    }
+  }
+  return out;
 }
 
 export function decay(dtMin) {

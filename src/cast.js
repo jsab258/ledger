@@ -31,7 +31,6 @@ export const CAST = [
     talk: PEOPLE.sheila.talkativeZeroToOne,
     discretion: PEOPLE.sheila.discretionZeroToOne,
     upright: 1,
-    nostmt: 1,
     story: 1,
     close: ['pauline', 'ada'],
     look: {
@@ -71,7 +70,6 @@ export const CAST = [
     venal: PEOPLE.ron.venalZeroToOne,
     talk: PEOPLE.ron.talkativeZeroToOne,
     discretion: PEOPLE.ron.discretionZeroToOne,
-    nostmt: 1,
     close: ['brenda', 'grace', 'kevin', 'terry', 'albert', 'darren'],
     look: {
       h: 1.88,
@@ -107,7 +105,6 @@ export const CAST = [
     venal: PEOPLE.darren.venalZeroToOne,
     talk: PEOPLE.darren.talkativeZeroToOne,
     discretion: PEOPLE.darren.discretionZeroToOne,
-    nostmt: 1,
     close: ['ron', 'wayne', 'lee', 'julie', 'kevin'],
     look: {
       h: 1.74,
@@ -213,7 +210,6 @@ export const CAST = [
     upright: 1,
     local: false,
     police: 1,
-    nostmt: 1,
     look: {
       h: 1.7,
       b: 0.4,
@@ -282,7 +278,6 @@ export const CAST = [
     discretion: PEOPLE.walsh.discretionZeroToOne,
     upright: 1,
     frail: 0,
-    nostmt: 0,
     close: ['nora', 'ada', 'june'],
     look: {
       h: 1.76,
@@ -413,7 +408,6 @@ export const CAST = [
     venal: PEOPLE.rita.venalZeroToOne,
     talk: PEOPLE.rita.talkativeZeroToOne,
     discretion: PEOPLE.rita.discretionZeroToOne,
-    nostmt: 1,
     close: ['wayne', 'hal', 'sylvia'],
     look: {
       h: 1.64,
@@ -447,7 +441,6 @@ export const CAST = [
     venal: PEOPLE.wayne.venalZeroToOne,
     talk: PEOPLE.wayne.talkativeZeroToOne,
     discretion: PEOPLE.wayne.discretionZeroToOne,
-    nostmt: 1,
     close: ['rita', 'darren', 'lee'],
     look: {
       h: 1.8,
@@ -512,7 +505,6 @@ export const CAST = [
     venal: PEOPLE.lee.venalZeroToOne,
     talk: PEOPLE.lee.talkativeZeroToOne,
     discretion: PEOPLE.lee.discretionZeroToOne,
-    nostmt: 1,
     backed: 1, // round 5: Cammack's lads have offered him easier money (his card), so he stands when fronted up
     close: ['darren', 'albert', 'brenda', 'wayne'],
     look: {
@@ -647,7 +639,6 @@ export const CAST = [
     venal: PEOPLE.hal.venalZeroToOne,
     talk: PEOPLE.hal.talkativeZeroToOne,
     discretion: PEOPLE.hal.discretionZeroToOne,
-    nostmt: 1,
     close: ['rita'],
     look: {
       h: 1.7,
@@ -816,7 +807,6 @@ export const CAST = [
     venal: PEOPLE.dennis.venalZeroToOne,
     talk: PEOPLE.dennis.talkativeZeroToOne,
     discretion: PEOPLE.dennis.discretionZeroToOne,
-    nostmt: 1,
     close: ['grace', 'ron'],
     look: {
       h: 1.75,
@@ -952,7 +942,6 @@ export const CAST = [
     upright: 1,
     local: false,
     police: 1,
-    nostmt: 1,
     look: {
       h: 1.84,
       b: 0.5,

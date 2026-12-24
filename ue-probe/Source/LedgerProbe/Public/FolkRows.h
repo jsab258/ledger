@@ -93,6 +93,14 @@ namespace LedgerCore
 					const char* B = Ids[R(4)];
 					Cast.CallIs(A, B, 0, M / 60);
 				}
+				if (R(12) == 0)
+				{
+					const char* Who = Ids[R(4)];
+					const double Sure = Tenths[R(11)];
+					const int Hops = R(4);
+					const int Rung = R(6) - 1;
+					if (Mill.HeardFrom(Who, "a passer-by", Fact("player", "window_e1", "seen"), "he put a window in", false, GameTime::FromTotalMinutes(M), Sure, Hops, Rung)) Out += std::string("+") + Who;
+				}
 				Hours.RunTo(&Mill, &Cast, GameTime::FromTotalMinutes(M));
 				if (M % 60 != 54) continue;
 				Out += ";" + std::to_string(M / 60);
@@ -116,6 +124,7 @@ namespace LedgerCore
 			if (F[0] != "Folk" || F.size() < 4) return false;
 			const std::string& Fn = F[1];
 			if (Fn == "caught" && F.size() == 10) Got = std::to_string(Folk::Caught(Num(F[2]), Num(F[3]), Yes(F[4]), Yes(F[5]), Yes(F[6]), Yes(F[7]), Yes(F[8])));
+			else if (Fn == "caughtFace" && F.size() == 7) Got = std::to_string(Folk::Caught(Num(F[2]), Num(F[3]), Yes(F[4]), true, false, false, false, Num(F[5])));
 			else if (Fn == "sureOf") Got = FromD(Folk::SureOf(std::atoi(F[2].c_str())));
 			else if (Fn == "passes" && F.size() == 6) Got = Bit(Folk::Passes(Num(F[2]), Num(F[3]), Num(F[4])));
 			else if (Fn == "wouldReport" && F.size() == 11) Got = Bit(Folk::WouldReport(Num(F[2]), Num(F[3]), Num(F[4]), Num(F[5]), Yes(F[6]), Yes(F[7]), Num(F[8]), F[9] == "threatened", F[9] == "afraid"));

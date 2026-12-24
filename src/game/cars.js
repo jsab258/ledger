@@ -174,7 +174,7 @@ function takeHotspot(out) {
     if (x.takenBefore[c.id] || hyp(t.x, t.z, c.at[0], c.at[1]) > T.takeCarWithinMetres) continue;
     const r = EYES.fns.takeCar({ parked: true, someoneInIt: false, plate: c.name });
     out.push({ k: 'G', t: 'Break into ' + c.name + ' (loud)', run: () => {
-      const Ev = act('car_taken', { thing: c.name, noiseR: EYES.fns.reach(r.noise, hourNow(), raining()) });
+      const Ev = act('car_taken', { thing: c.name, owner: c.owner, noiseR: EYES.fns.reach(r.noise) });
       x.taken = { id: c.id, name: c.name, owner: c.owner, t: G.t, e: Ev.id, home: [G.car.x, G.car.z, G.car.ang] };
       x.takenBefore[c.id] = Math.round(G.t);
       Object.assign(G.car, { x: c.at[0], z: c.at[1], v: 0, keys: true });

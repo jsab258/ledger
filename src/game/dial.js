@@ -56,7 +56,7 @@ function fire() {
     x = X('dial');
   const reach = EYES.fns.reach('shot', hourNow(), G.weather.rain > RULES.weather.rainingAboveRain);
   const heard = G.named.filter((P) => !P.gone && !P.dead && hyp(P.x, P.z, t.x, t.z) <= reach).map((P) => P.id);
-  act('shot_fired', { noiseR: reach, told: heard.slice(0, N_SLICE_ARG_1) });
+  act('shot_fired', { noiseR: EYES.fns.reach('shot'), told: heard.slice(0, N_SLICE_ARG_1) });
   x.shots.push({ heard: heard.length, reach, t: Math.round(G.t) });
   move(x.shots.length > 1 ? 'second shooting' : 'shot heard', heard.length > 0, 'tom');
   return { heard: heard.length, reach };

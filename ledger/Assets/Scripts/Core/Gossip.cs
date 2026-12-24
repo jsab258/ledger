@@ -667,6 +667,33 @@ namespace Ledger.Core
             return events;
         }
 
+        /// A TELLING FROM SOMEBODY THIS MILL HAS NO MIND FOR (24 December 2026): a
+        /// passer-by, or a person of the browser's town outside the cast, told one
+        /// of ours. `passed` is how surely it arrives, already weighed by whoever
+        /// told it; `hops` how many mouths it has crossed, this one counted. It is
+        /// kept, remembered and weighed as a telling in Tick is. True when it was
+        /// news to them.
+        public bool HeardFrom(string listenerId, string fromName, Fact content, string summary, bool sensitive, GameTime now,
+            double passed, int hops, int rung = -1, string originId = "")
+        {
+            var listener = Get(listenerId);
+            if (listener == null || NotFinite(passed) || !(passed > 0)) return false;
+            passed = Math.Min(passed, 1);
+            var r = new Rumor
+            {
+                Content = content, OriginId = originId ?? "", Summary = summary, Confidence = passed,
+                Hops = Math.Max(1, hops), Sensitive = sensitive, OriginRung = Math.Clamp(rung, -1, 4),
+            };
+            if (Weigh(listener, r, passed) != Telling.New) return false;
+            listener.Rumors.Add(r);
+            listener.Memory.Append(new MemoryEvent(now, "heard", Math.Clamp(passed * 0.8, 0.2, 0.85), $"I heard from {fromName} that {summary}"));
+            if (r.NamesHim && NamingReaches(listener, r, passed, $"a rumor about {r.TopicKey} contradicts what the new owner told me",
+                    "heard something that doesn't fit the person I thought I knew").contradiction)
+                listener.Memory.Append(new MemoryEvent(now, "observation", 0.85,
+                    $"What I heard about {r.TopicKey.Replace("player.", "")} doesn't match what they told me to my face."));
+            return true;
+        }
+
         /// WHAT A TELLING GIVES A LISTENER: nothing, if they hold this
         /// version of the story at least as surely (the old guard, which stops
         /// stories breeding), and, when the telling carries its first teller's

@@ -31,11 +31,13 @@ export { NightAnswer, WeekAnswer, Offence };
 export const BRIDGE_SAVE_VERSION = 1;
 
 /// The prototype's ids for the people who are in both casts, and the real cast's ids for them
-/// (production/specs/hook-cast.json). Six carry the same full name on both sides; June, Rita and
-/// Hal carry a surname only in the prototype (June Suddaby, Rita Welburn, Hal Metcalfe). The
-/// other people of the prototype have no certain match: DIFFERENCES.md lists them.
+/// (production/specs/hook-cast.json). Until 24 December 2026 nine were joined, and fourteen more lived
+/// twice, once with a body and once without: data/people/*.json names each one's cast id (cast_id), and
+/// evening-town/check/one-cast.mjs holds this list to it.
 export const PROTOTYPE_TO_CAST = Object.freeze({
   sheila: 'lena', ron: 'rocco', darren: 'sam', alison: 'noor', walsh: 'emil', ada: 'ada', june: 'june', rita: 'rita', hal: 'hal',
+  pauline: 'zlata', kevin: 'ferko', terry: 'dusan', brenda: 'marla', lee: 'joey', wayne: 'victor', susan: 'tibor', nora: 'vesna',
+  julie: 'tanja', albert: 'fabjan', sylvia: 'sanja', shaun: 'franjo', dennis: 'drago', norman: 'filip',
 });
 export const CAST_TO_PROTOTYPE = Object.freeze(Object.fromEntries(Object.entries(PROTOTYPE_TO_CAST).map(([p, c]) => [c, p])));
 
@@ -366,6 +368,30 @@ export async function openTown(options = {}) {
       if (!inCast.has(id)) return false;
       const [day, hour, min] = before(minute);
       return sim.witness(id, fact, area, words, day, hour, min, certainty, rung);
+    },
+    /// One of the cast heard it from somebody the town has no mind for (a passer-by, or a person of the page alone):
+    /// { minute, who, from (his name), fact, area, words, certainty (as it arrives), hops, rung }. True when it was news to
+    /// them; from then on it is the town's own story and goes round as one.
+    told(what = {}) {
+      if (!plain(what)) throw new Error(`one-sim bridge: a telling is { minute, who, from, fact, area, words, certainty }, not ${quote(what)}`);
+      const { minute, who, from, fact, area, words, certainty, hops = 1, rung = -1 } = what;
+      inTurn(minute);
+      needArea(area, 'the place of the story');
+      needFact(fact); needText(words, 'the story\'s words'); needText(from, 'who told it'); needSure(certainty); needRung(rung);
+      if (!Number.isInteger(hops) || hops < 1) throw new Error(`one-sim bridge: how many mouths it crossed is 1 or more, not ${quote(hops)}`);
+      const id = castId(who);
+      if (id === null || !inCast.has(id)) return false;
+      const [day, hour, min] = before(minute);
+      return sim.told(id, from, fact, area, words, day, hour, min, certainty, hops, rung);
+    },
+    /// WHAT SOMEBODY IS LIKE (data/people: nerve, greed, mouth, law, grudge), how he stands to him (regard) and whether the
+    /// week's deed was done on his own street, 0 to 1 each; noReport: the stories he will not go to the police over, by
+    /// their names here. It moves no clock and is none of the town's save: the page says it again after a load.
+    temper(who, t = {}) {
+      const id = castId(who);
+      if (id === null || !inCast.has(id)) return false;
+      for (const k of ['nerve', 'greed', 'mouth', 'law', 'grudge', 'regard']) if (!(t[k] >= 0 && t[k] <= 1)) throw new Error(`one-sim bridge: ${k} runs from 0 to 1, not ${quote(t[k])}`);
+      return sim.temper(id, { ...t, noReport: (t.noReport || []).map((f) => (needFact(f), 'player.' + f)) });
     },
     /// His answer to a night's ask (NightAnswer). True if it was taken.
     answerAsk(askDay, what, minute) { const [day, hour, min] = before(minute); return sim.answerAsk(askDay, what, day, hour, min); },

@@ -6,7 +6,7 @@ import { stepPeople } from './routines.js';
 import { perceiveTick } from './seeing.js';
 import { gossipTick, decay } from './gossip.js';
 import { los, zoneAt } from './map.js';
-import { lightAt, bake } from './light.js';
+import { lightAt, lightOn, bake } from './light.js';
 import { RULES } from './rules.js';
 import { clock, tickOfMinute, STEP_SECONDS } from './game/time.js';
 import { num } from './game/data.js';
@@ -26,6 +26,7 @@ export function initEnv(camYaw) {
   bake();
   G.env.los = los;
   G.env.lightAt = lightAt;
+  G.env.lightOn = lightOn;
   G.env.zone = zoneAt;
   if (camYaw) G.env.camYaw = camYaw;
 }

@@ -56,7 +56,7 @@ const N_UNSEEN = num('code.law.unseen');
 
 const T = RULES.game.law;
 const L = LAW.fns;
-const S = { beat: null, chase: null, carChase: null, heard: 0 };
+const S = { chase: null, carChase: null, heard: 0 };
 const night = (h = hourNow()) => h >= T.beatFromHour || h < T.beatUntilHour;
 const offenceOf = (a, E) => (a.offence ? a.offence : E && KINDS[E.kind].damage ? 'damage' : E && E.kind === 'kill' ? 'killing' : E && (E.kind === 'weapon_used' || E.kind === 'knocked') ? 'wounding' : a.violent ? 'assault' : 'damage');
 
@@ -144,14 +144,14 @@ function beatStep(dt) {
   const on_ = night() && !busy && !P.dead; // the one-shot: he walks Quay Street and the quay all night (on a street on edge he turns sooner: beatVisitsTimes)
   void visits;
   if (!on_) {
-    if (S.beat && !busy) {
+    if (X('law').beat && !busy) {
       P.override = { where: 'off', act: 'idle' };
       P.goalKey = '';
     }
-    return void (S.beat = null);
+    return void (X('law').beat = null);
   }
-  if (!S.beat) {
-    S.beat = { leg: 0, warned: false };
+  if (!X('law').beat) {
+    X('law').beat = { leg: 0, warned: false };
     // he comes on at the top of his beat; a constable already out on the street walks from where he stands
     if (P.gone || P.space !== 'street') Object.assign(P, { x: T.beatEnds[0][0], z: T.beatEnds[0][1] });
     Object.assign(P, { override: null, gone: false, space: 'street', awake: true, route: null, hold: false });
@@ -159,21 +159,21 @@ function beatStep(dt) {
   }
   const wg = x.watched.find((w) => w.untilT > G.t),
     ends = wg ? [T.beatEnds[0], [wg.x, wg.z]] : T.beatEnds; // on a watched night his round turns at the watched ground
-  const to = ends[1 - S.beat.leg];
+  const to = ends[1 - X('law').beat.leg];
   if (hyp(P.x, P.z, to[0], to[1]) < 2 || !P.route) {
-    S.beat.leg = hyp(P.x, P.z, to[0], to[1]) < 2 ? 1 - S.beat.leg : S.beat.leg;
-    const nx = ends[1 - S.beat.leg];
+    X('law').beat.leg = hyp(P.x, P.z, to[0], to[1]) < 2 ? 1 - X('law').beat.leg : X('law').beat.leg;
+    const nx = ends[1 - X('law').beat.leg];
     goToPoint(P, nx[0], nx[1], T.beatWalkMetresPerSecond);
   }
   if (t.space !== 'street' || t.inCar || G.paused) return;
   const d = hyp(P.x, P.z, t.x, t.z);
   // he is heard or seen before he can challenge (ER-POL-02)
-  if (d < T.beatHeardWithinMetres && !S.beat.warned) {
-    S.beat.warned = true;
+  if (d < T.beatHeardWithinMetres && !X('law').beat.warned) {
+    X('law').beat.warned = true;
     S.heard = G.played;
     tell(freshLine(BEAT_HEARD, 'The constable. His beat.'), '');
   }
-  if (d > T.beatHeardWithinMetres * N_BEAT_HEARD_WITHIN_METRES) S.beat.warned = false;
+  if (d > T.beatHeardWithinMetres * N_BEAT_HEARD_WITHIN_METRES) X('law').beat.warned = false;
   // his boots on the setts: in the mix at their distance, before he is near enough to challenge (2.6.1)
   S.stepT = (S.stepT || 0) - dt;
   if (d < T.beatHeardWithinMetres && P.moving && S.stepT <= 0) {
@@ -298,7 +298,7 @@ function spotStep() {
     sp.speed = Math.min(T.constableRunsMetresPerSecond, Math.max(T.officerToTheSpotMetresPerSecond, (d * N_D_1P25) / Math.max(1, (sp.arriveByT - G.t) / gameMinPerSec())));
     goToPoint(P, sp.x, sp.z, sp.speed);
     sp.st = 'going';
-    S.beat = null;
+    X('law').beat = null;
     // the log says so when he sets off, not when the deed is reported
     if (G.ev[sp.e]) logLine('An officer is sent to the spot: ' + KINDS[G.ev[sp.e].kind].truth(G.ev[sp.e]), 'police');
   } else if (sp.st === 'going') {
@@ -452,10 +452,11 @@ function officeSearchStep() {
 
 register({
   id: 'law',
-  fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, takenFor: {}, watched: [], spot: null, ellisDue: null, deeds: [], edge: false, bought: {}, search: { noticeT: null, done: false, found: [] }, challengedT: -N_CHALLENGED_T, challenges: [], stops: [], stoppedT: -N_STOPPED_T, manhuntArrest: false, oneCase: false }),
-  loaded() {
+  fresh: () => ({ beat: null, ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, takenFor: {}, watched: [], spot: null, ellisDue: null, deeds: [], edge: false, bought: {}, search: { noticeT: null, done: false, found: [] }, challengedT: -N_CHALLENGED_T, challenges: [], stops: [], stoppedT: -N_STOPPED_T, manhuntArrest: false, oneCase: false }),
+  loaded(x) {
     G.hooks.custody = custody;
-    S.beat = S.chase = S.carChase = null;
+    S.chase = S.carChase = null;
+    x.beat = x.beat || null; // his round goes on where the save left it (until 24 December 2026 a load began it again)
   },
   step(dt) {
     if (G.paused) return;
@@ -498,7 +499,7 @@ register({
     patrolSees,
     trafficStop,
     watchedNear,
-    beat: () => S.beat,
+    beat: () => X('law').beat,
     chase: () => S.chase,
     carChase: () => S.carChase,
     challenge: (cause) => challenge(P_('pc'), cause || { carryingAtNight: true }, carried()),

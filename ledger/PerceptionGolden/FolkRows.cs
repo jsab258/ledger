@@ -32,6 +32,8 @@ namespace Ledger.PerceptionGolden
                     foreach (var knows in Both) foreach (var turned in Both) foreach (var still in Both) foreach (var plain in Both)
                         Row(sb, "Folk", "caught", D(m), D(l), Bit(knows), "1", Bit(turned), Bit(still), Bit(plain), Folk.Caught(m, l, knows, true, turned, still, plain).ToString(Inv));
             Row(sb, "Folk", "caught", "3", "1", "1", "0", "0", "0", "0", Folk.Caught(3, 1, true, false).ToString(Inv));
+            foreach (var m in new double[] { 1, 3, 5, 8, 10, 15, 25, 40 }) foreach (var l in new double[] { 0.25, 0.7, 1 }) foreach (var t in new double[] { 0.1, 0.4, 0.6, 1.6 }) foreach (var knows in Both)
+                Row(sb, "Folk", "caughtFace", D(m), D(l), Bit(knows), D(t), Folk.Caught(m, l, knows, true, false, false, false, t).ToString(Inv));
             for (int r = -1; r <= 6; r++) Row(sb, "Folk", "sureOf", r.ToString(Inv), D(Folk.SureOf(r)));
 
             var part = new double[] { 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1 };
@@ -116,6 +118,11 @@ namespace Ledger.PerceptionGolden
                     cast.BodyIs(id, 0, m / 60, place, space, x, z);
                 }
                 if (R(12) == 0) cast.CallIs(Ids[R(4)], Ids[R(4)], 0, m / 60);
+                if (R(12) == 0)   // somebody with no mind here tells one of them
+                {
+                    string who = Ids[R(4)]; double sure = Tenths[R(11)]; int hops = R(4), rung = R(6) - 1;
+                    if (mill.HeardFrom(who, "a passer-by", new Fact("player", "window_e1", "seen"), "he put a window in", false, GameTime.FromTotalMinutes(m), sure, hops, rung)) sb.Append('+').Append(who);
+                }
                 hours.RunTo(mill, cast, GameTime.FromTotalMinutes(m));
                 if (m % 60 != 54) continue;
                 sb.Append(';').Append((m / 60).ToString(Inv));

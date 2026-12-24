@@ -897,6 +897,28 @@ namespace LedgerCore
 		/// told them (the third pass).
 		enum class Telling { New, Held, Quiet };
 
+		/// A TELLING FROM SOMEBODY THIS MILL HAS NO MIND FOR (Gossip.cs HeardFrom,
+		/// 24 December 2026): a passer-by, or a person of the browser's town outside
+		/// the cast, told one of ours. True when it was news to them.
+		bool HeardFrom(const std::string& ListenerId, const std::string& FromName, const Fact& Content, const std::string& Summary, bool bSensitive,
+			GameTime Now, double Passed, int Hops, int Rung = -1, const std::string& OriginId = "")
+		{
+			const GossiperPtr Listener = Get(ListenerId);
+			if (!Listener || NotFiniteBits(Passed) || !(Passed > 0)) return false;
+			Passed = std::min(Passed, 1.0);
+			RumorPtr R = std::make_shared<Rumor>(Content);
+			R->OriginId = OriginId; R->Summary = Summary; R->Confidence = Passed;
+			R->Hops = std::max(1, Hops); R->Sensitive = bSensitive; R->OriginRung = std::max(-1, std::min(Rung, 4));
+			if (Weigh(*Listener, *R, Passed) != Telling::New) return false;
+			Listener->Rumors.push_back(R);
+			Listener->Memory->Append(MemoryEvent(Now, "heard", Clamp(Passed * 0.8, 0.2, 0.85), "I heard from " + FromName + " that " + Summary));
+			if (R->NamesHim() && NamingReaches(*Listener, *R, Passed, "a rumor about " + R->TopicKey() + " contradicts what the new owner told me",
+					"heard something that doesn't fit the person I thought I knew").first)
+				Listener->Memory->Append(MemoryEvent(Now, "observation", 0.85,
+					"What I heard about " + ReplaceAll(R->TopicKey(), "player.", "") + " doesn't match what they told me to my face."));
+			return true;
+		}
+
 		/// Gossip.cs 631 to 724. Suspicion-driven escalation (design doc
 		/// 6.4): a suspicious NPC does not wait for chance encounters, they
 		/// seek someone out and ASK. A directed, deterministic exchange: the

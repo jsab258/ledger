@@ -5,7 +5,19 @@ import { KINDS } from './kinds.js';
 import { NONE, mkEvent, logLine, link, remember } from './events.js';
 import { ledgerSelf, ledgerSeen } from './ledger.js';
 import { RULES } from './rules.js';
+import { PIECE as FOLK, RUNGS } from './game/pieces/folk.js';
+import { num } from './game/data.js';
 const LAD = RULES.ladder;
+// The ladder of what one person catches of a man, how a sound carries and how sure it leaves them: the one set of rules
+// (pieces/folk.js, 2.2.2 to 2.2.4 and 2.3.2). This file only works out what each watcher's eyes and ears are given.
+const F = FOLK.fns,
+  FOOT = RULES.game.foot,
+  MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+export const A_NOISE = RUNGS.indexOf('a noise'),
+  A_SHAPE = RUNGS.indexOf('a shape'),
+  A_MARK = RUNGS.indexOf('a mark'),
+  A_FACE = RUNGS.indexOf('a face'),
+  KNOWN = RUNGS.indexOf('known');
 
 const TIME = RULES.time,
   SEE = RULES.seeing,
@@ -25,34 +37,24 @@ export function nightF(h = hour()) {
 export const smallHours = (h = hour()) => h >= TIME.smallHoursFromHour || h < TIME.smallHoursUntilHour;
 
 // ---------- the readable rules ----------
-// Light sets the distance. Under a sodium lamp (L about 0.75) you are seen at 35 m; in a dark doorway (L about 0.1) at 6 m.
-export function visRange(L) {
-  return (
-    (SEE.rangeInBlackMetres +
-      SEE.rangeAddedByFullLightMetres * Math.pow(clamp(L, 0, 1), SEE.lightCurvePower)) *
-    (1 - SEE.rainCutsRangeByShare * G.weather.rain) *
-    (1 - SEE.mistAtNightCutsRangeByShare * G.weather.mist * nightF())
-  );
-}
+// The light on him sets how far he is seen (day 1, a lamp about 0.7, an unlit street 0.25, a doorway 0.12); rain, and
+// mist at night, take a share of it.
+const clearness = (L) =>
+  clamp(L, 0, 1) *
+  (1 - SEE.rainCutsRangeByShare * G.weather.rain) *
+  (1 - SEE.mistAtNightCutsRangeByShare * G.weather.mist * nightF());
+// As far as anybody can make out a shape in that light.
+const seenFrom = (T) => Math.max(FOOT.shapeAtMetres * clearness(T.light), T.lights ? SEE.headlampsSeenFromMetres : 0);
 
-// Noise depends on the hour. At 3 a.m. a footstep carries; at noon the street hides it; rain is cover.
-export function hourNoise(h = hour()) {
-  if (h >= NOISE.noonFromHour && h < NOISE.noonUntilHour) return NOISE.noonTimes;
-  if (h < NOISE.deadOfNightUntilHour) return NOISE.deadOfNightTimes;
-  if (h < NOISE.earlyUntilHour) return NOISE.earlyTimes;
-  if (h >= NOISE.lateEveningFromHour) return NOISE.lateEveningTimes;
-  return NOISE.otherwiseTimes;
-}
-
-export function noiseRadius(base) {
-  return base * hourNoise() * (1 - NOISE.rainCutsByShare * G.weather.rain);
-}
+// A sound carries twice as far in the small hours, and rain cuts it (2.2.4). base: its metres by day in the dry.
+export const hourNoise = (h = hour()) => F.carried(1, h * MINUTES_PER_HOUR);
+export const noiseRadius = (base) => F.carried(base, hour() * MINUTES_PER_HOUR, G.weather.rain);
 
 export function tomTarget() {
   const t = G.tom;
   const sx = t.inCar ? drivenCar().x : t.x, // the car he drives (B3: the cab or a parked car he took)
     sz = t.inCar ? drivenCar().z : t.z;
-  const L = G.env.lightAt(sx, sz, t.space);
+  const L = G.env.lightOn(sx, sz, t.space); // on the ladder's scale (light.js)
   let base = t.inCar
     ? NOISE.cabIdlingMetres +
       NOISE.cabAddedAtSpeedMetres * Math.min(1, Math.abs(drivenCar().v) / NOISE.cabFullNoiseAtMetresPerSecond)
@@ -101,33 +103,28 @@ export function sense(P, T) {
     // asleep: only noise can reach them, at their window
     if (!P.win || T.space !== 'street') return NONE;
     const d = hyp(P.win.x, P.win.z, T.x, T.z);
-    return { see: false, hear: d <= T.noiseR * NOISE.throughAWindowTimes, c: 0, d, asleep: true };
+    return { see: false, hear: F.hears({ reach: T.noiseR, metres: d, indoors: true, asleep: true }), c: 0, d, asleep: true, rung: 0 };
   }
   const e = eye(P);
   if (!e || e.space !== T.space) return NONE;
   const d = hyp(e.x, e.z, T.x, T.z);
-  const hear = d <= T.noiseR * (e.win ? NOISE.throughAWindowTimes : 1);
-  let range = visRange(T.light);
-  if (T.lights) range = Math.max(range, SEE.headlampsSeenFromMetres);
-  if (T.space !== 'street') range = Math.max(range, SEE.indoorsSeenFromMetres);
-  let see = false,
+  const hear = F.hears({ reach: T.noiseR, metres: d, indoors: !!e.win });
+  const range = seenFrom(T);
+  let rung = 0,
     c = 0;
   if (d <= range) {
     const dir = Math.atan2(T.x - e.x, T.z - e.z);
     const off = Math.abs(angDiff(e.ang, dir));
     const close = d < SEE.closeByMetres && off < SEE.closeByViewHalfAngleRadians;
     if ((off < e.fov || close) && G.env.los(e.x, e.z, T.x, T.z)) {
-      see = true;
-      c = clamp(1 - d / range, SEE.leastClarity, 1);
+      // how he shows himself to this watcher: a turned back, a scarf, stood still in shadow, people about him (game/foot.js; A1)
+      const how = G.hooks.seen ? G.hooks.seen(P, T, e) : {};
+      rung = F.caught({ metres: d, light: clearness(how.still ? Math.min(T.light, FOOT.light.doorway) : T.light), knows: knowsWho(P), turned: how.turned, still: how.still, plain: !(T.coat || T.inCar || T.marked), faceTimes: faceTimes(T, d) });
+      if (T.lights) rung = Math.max(rung, A_MARK); // a cab with its lamps lit: the car, whatever the man in it looked like
+      c = rung >= A_SHAPE ? clamp(1 - d / range, SEE.leastClarity, 1) * (how.crowd ? FOOT.amongPeopleClarityTimes : 1) : 0;
     }
   }
-  if (see && G.hooks.seen) {
-    // the whole game: standing still in shadow, a turned back, a crowd about him (game/foot.js; A1)
-    const r = G.hooks.seen(P, T, c, d, e);
-    see = r.see;
-    c = r.c;
-  }
-  return { see, hear, c, d };
+  return { see: rung >= A_SHAPE, hear, c, d, rung };
 }
 
 export const attached = (m) => m.who === 'tom' || m.who === 'owner';
@@ -136,25 +133,18 @@ export function knowsWho(P) {
   return !!P.mind.inh || P.mind.fam > SEE.knowsHimAboveFamiliarity;
 }
 
-export function faceScore(P, c, d, T) {
-  let b = P.mind.fam * (SEE.faceBase + SEE.facePerClarity * c);
-  if (T.coat && nightF() > SEE.coatHidesWhenNightAbove) b *= SEE.coatAtNightFaceTimes; // the runner's coat: harder to name at night
-  if (T.inCar)
-    b *=
-      d < SEE.inCabCloseMetres && T.light > SEE.inCabLitAboveLight
-        ? SEE.inCabCloseAndLitFaceTimes
-        : SEE.inCabOtherwiseFaceTimes;
-  if (T.marked) b *= RULES.game.foot.markedFaceTimes; // the one-shot: bruises and a cut lip (game/foot.js)
-  return b;
+// How much of the reach of a face, and of knowing him, is left: the coat at night buys doubt about the face (2.2.5), a
+// cab's glass more; a face with bruises on it is placed from further off.
+function faceTimes(T, d) {
+  let k = 1;
+  if (T.coat && nightF() > SEE.coatHidesWhenNightAbove) k *= SEE.coatAtNightFaceTimes;
+  if (T.inCar) k *= d < SEE.inCabCloseMetres && T.light > SEE.inCabLitAboveLight ? SEE.inCabCloseAndLitFaceTimes : SEE.inCabOtherwiseFaceTimes;
+  if (T.marked) k *= FOOT.markedFaceTimes;
+  return k;
 }
 
-export function identify(P, c, d, T) {
-  const b = faceScore(P, c, d, T),
-    k = knowsWho(P);
-  if (b > SEE.namesHimAboveFace && k) return 'tom';
-  if (b > SEE.placesHimAboveFace && k) return 'owner';
-  return T.inCar ? 'cab' : T.coat ? 'coat' : 'man';
-}
+// Who a watcher takes him for: himself only at the last rung; the coat or the cab when that is what was caught.
+export const identify = (rung, T) => (rung >= KNOWN ? 'tom' : T.inCar ? 'cab' : T.coat && rung >= A_MARK ? 'coat' : 'man');
 
 export function perceivers() {
   return G.named.concat(G.crowd);
@@ -178,14 +168,10 @@ export function tomNotices(P) {
 }
 
 export function witness(P, E, s, T, fixedWho) {
-  const face = faceScore(P, s.c, s.d, T);
-  const who = fixedWho || identify(P, s.c, s.d, T);
+  const rung = s.rung || (fixedWho === 'tom' ? KNOWN : A_SHAPE);
+  const who = fixedWho || identify(rung, T);
   const k = KINDS[E.kind];
-  const sure = clamp(
-    clamp(SEE.sureBase + SEE.surePerClarity * s.c, 0, 1) * (who === 'tom' ? 1 : SEE.sureIfNotNamedTimes) * (T.marked ? RULES.game.foot.markedSureTimes : 1),
-    0,
-    1,
-  );
+  const sure = F.sureOf(rung);
   const firstSight = !P.mind.by[E.id];
   tally('sightings');
   const r = remember(P, E, {
@@ -193,7 +179,7 @@ export function witness(P, E, s, T, fixedWho) {
     who,
     sure,
     heat: clamp(k.sev + SEE.heatAddedToSeverity, 0, 1),
-    face,
+    rung,
   });
   if (!E.wit.includes(P.id)) E.wit.push(P.id);
   const gain = attached(r) ? SEE.familiarityPerWitnessedActIfKnown : SEE.familiarityPerWitnessedAct;
@@ -274,12 +260,12 @@ export function perceiveTick(dt) {
           m.heardT = G.t;
           const E = sightEvent('noise');
           tally('heard');
-          remember(P, E, { src: 'heard', who: 'man', sure: NOISE.heardSure, heat: NOISE.heardHeat });
+          remember(P, E, { src: 'heard', who: 'man', sure: F.sureOf(A_NOISE), heat: NOISE.heardHeat, rung: A_NOISE });
         }
       }
       continue;
     }
-    const who = identify(P, s.c, s.d, T),
+    const who = identify(s.rung, T),
       noticed = tomNotices(P);
     watch.push({ P, c: s.c, who, noticed });
     G.stats.seenTicks++;

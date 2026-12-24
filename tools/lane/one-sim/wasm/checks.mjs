@@ -468,8 +468,8 @@ export async function runChecks({ brainBytes, checkBytes, tableText, dataText, l
     await refuses("a story under a name the town's own rules use", () => t2.saw({ minute: D, who: 'ron', rung: 3, fact: 'outfit_d0', area: 'mickeys', words: 'x' }), 'own rules');
     await refuses('a witness with no rung', () => t2.deed({ ...window_(D, 'window_d1'), witnesses: [{ id: 'darren' }] }), '0 to 4');
     if (t2.deedHeld() !== null || t2.knows().length !== knewT2 || t2.now() !== D) problems.push('a refused deed, sighting or tick left something behind');
-    const told = t2.deed({ ...window_(D, 'window_d1'), witnesses: [{ id: 'darren', rung: 4 }, { id: 'pauline', rung: 3 }, { id: 'sam', rung: 2 }] });
-    const toldWant = { taken: [{ id: 'sam', rung: 4 }], dropped: [{ id: 'pauline', why: 'not in the cast' }, { id: 'sam', why: 'named twice' }] };
+    const told = t2.deed({ ...window_(D, 'window_d1'), witnesses: [{ id: 'darren', rung: 4 }, { id: 'grace', rung: 3 }, { id: 'sam', rung: 2 }] });
+    const toldWant = { taken: [{ id: 'sam', rung: 4 }], dropped: [{ id: 'grace', why: 'not in the cast' }, { id: 'sam', why: 'named twice' }] };
     if (JSON.stringify(told) !== JSON.stringify(toldWant)) problems.push(`a deed seen by Darren, by Pauline (nobody of the cast) and by Darren again answered ${JSON.stringify(told).slice(0, 200)}`);
     // Finding 2: the town follows one deed. A second is refused, and the first one's witness still goes to the police.
     const firstDeed = JSON.stringify(t2.deedHeld());
@@ -529,7 +529,7 @@ export async function runChecks({ brainBytes, checkBytes, tableText, dataText, l
     const old = {
       v: 7, t: W14, played: 3000,
       events: [
-        { id: 7, kind: 'strike', t: 1440 + 750, zone: 'Quay Street', x: 6, z: 30, coat: false, car: false, wit: ['darren', 'hal', 'rita', 'pauline'], target: 'kevin', name: 'Kevin Needham' },
+        { id: 7, kind: 'strike', t: 1440 + 750, zone: 'Quay Street', x: 6, z: 30, coat: false, car: false, wit: ['darren', 'hal', 'rita', 'grace'], target: 'kevin', name: 'Kevin Needham' },
         { id: 8, kind: 'tea', t: 2 * 1440 + 600, zone: 'Quay Street', wit: [] },
         { id: 9, kind: 'fare', t: 1440 + 800, zone: 'Quay Street', wit: ['ada'] },
         { id: 11, kind: 'crash', t: 1440 + 900, zone: 'Harbour Road', car: true, wit: ['darren'] },
@@ -541,7 +541,7 @@ export async function runChecks({ brainBytes, checkBytes, tableText, dataText, l
         hal: { fam: 0.5, regard: 0, fear: 0, mem: [mem(7, 'saw', 'man', 0.7, 0.3)] },
         rita: { fam: 0.1, regard: 0, fear: 0.2, mem: [mem(7, 'saw', 'man', 0.5, 0.03)] },
         june: { fam: 0.2, regard: 0, fear: 0, mem: [mem(7, 'heard', 'man', 0.25, 0)] },
-        pauline: { fam: 0.6, regard: 0, fear: 0, mem: [mem(7, 'saw', 'tom', 0.9, 0.6)] },
+        grace: { fam: 0.6, regard: 0, fear: 0, mem: [mem(7, 'saw', 'tom', 0.9, 0.6)] },
         ron: { fam: 0.8, regard: 0.1, fear: 0, mem: [mem(7, 'told', 'tom', 0.7, 0, { from: 'darren', hop: 1 }), mem(12, 'heard', 'man', 0.25, 0), mem(13, 'saw', 'tom', 1, 0.9), mem(99, 'saw', 'tom', 1, 0.9)] },
         sheila: { fam: 0.9, regard: 0.2, fear: 0, mem: [mem(8, 'self', 'tom', 1, 0.9)] },
         ada: { fam: 0.6, regard: 0.3, fear: 0, mem: [mem(9, 'saw', 'tom', 0.8, 0.6)] },
@@ -556,12 +556,12 @@ export async function runChecks({ brainBytes, checkBytes, tableText, dataText, l
       const fedGot = r.fed.map((f) => `${f.who}:${f.kind}:${f.rung}:${f.as}`).join(' ');
       if (fedGot !== 'sam:strike:4:saw hal:strike:3:saw rita:strike:1:saw sam:crash:2:saw') problems.push(`told to the town: ${fedGot}`);
       const droppedGot = r.dropped.map((d) => `${d.who}:${d.kind}:${d.why.split(':')[0].split(',')[0]}`).sort().join(' | ');
-      const droppedWant = ['ada:fare:an open act', 'june:strike:only heard', 'pauline:strike:not in the cast', 'ron:a_kind_made_up:a kind of act the table does not know', 'ron:noise:never passed on',
+      const droppedWant = ['ada:fare:an open act', 'june:strike:only heard', 'grace:strike:not in the cast', 'ron:a_kind_made_up:a kind of act the table does not know', 'ron:noise:never passed on',
         'ron:null:its event is not in the save', 'ron:strike:only told', 'sheila:tea:the town makes this story itself'].sort().join(' | ');
       if (droppedGot !== droppedWant) problems.push(`left out: ${droppedGot}`);
       const facts = town.knows().map((f) => `${f.who}:${f.topic}:${f.saw}:${f.rung}:${f.names}`).sort().join(' ');
       if (facts !== 'hal:player.strike_e7:true:3:false rita:player.strike_e7:true:1:false sam:player.crash_e11:true:2:false sam:player.strike_e7:true:4:true') problems.push(`the Ledger's facts after the old save: ${facts}`);
-      if (!r.lost.some((l) => l.startsWith("Ada's tea")) || !r.lost.some((l) => l.startsWith("Ron's asks")) || !r.lost.some((l) => l.includes('pauline'))) problems.push(`what is lost does not name the tea, the envelope and Pauline: ${r.lost.join(' / ')}`);
+      if (!r.lost.some((l) => l.startsWith("Ada's tea")) || !r.lost.some((l) => l.startsWith("Ron's asks")) || !r.lost.some((l) => l.includes('grace'))) problems.push(`what is lost does not name the tea, the envelope and Pauline: ${r.lost.join(' / ')}`);
       // Finding 1, held by a test: a blow seen by three people becomes talk, and never a statement or an arrest.
       const on = town.tick(4 * 1440 + 11 * 60);                        // on to Friday 11:00
       const police = on.filter((e) => e.went.length || e.taken).length, ellis = on.filter((e) => e.ellis).map((e) => `${e.day}|${e.hour}|${e.ellis}`).join();

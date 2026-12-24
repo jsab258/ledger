@@ -3,7 +3,7 @@ import { hyp, clamp, rnd, pick, chance, angDiff } from './util.js';
 import { G, day, hour, SECS_PER_HOUR } from './state.js';
 import { CAST, KEEPERS } from './cast.js';
 import { NODES, nearNode, path, SPOTS, ROOMS, WINDOWS, EXITS, roomPos, zoneAt } from './map.js';
-import { newMind } from './events.js';
+import { newMind, keptRung } from './events.js';
 import { RULES } from './rules.js';
 const CROWD = RULES.crowd;
 
@@ -71,7 +71,10 @@ export function randomLook(sex, older) {
 function mkPerson(id, def) {
   const mind = G.minds[id] || (G.minds[id] = newMind());
   mind.by = {};
-  for (const m of mind.mem) mind.by[m.e] = m;
+  for (const m of mind.mem) {
+    keptRung(m);
+    mind.by[m.e] = m;
+  }
   mind.attn = 0;
   mind.look = 0;
   const P = {

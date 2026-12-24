@@ -114,7 +114,18 @@ group = 'bad calls'; say('[3] BAD CALLS');
   for (const [what, more] of [['nobody', { who: undefined }], ['a number for who saw it', { who: 12 }], ['rung 5', { rung: 5 }], ['no words', { words: undefined }], ['empty words', { words: '' }], ['no place', { area: null }],
     ["a story name of the town's own", { fact: 'taken_d1' }], ['a certainty below nought', { certainty: -0.5 }]])
     await refused(`a sighting with ${what}`, () => t.saw(sighting(TUE, more)), '', t);
-  await answers('a sighting by somebody the cast does not have is answered false and changes nothing', () => { const was = JSON.stringify(t.save()); return [t.saw(sighting(TUE, { who: 'pauline' })), JSON.stringify(t.save()) === was]; }, (g) => g.join() === 'false,true');
+  await answers('a sighting by somebody the cast does not have is answered false and changes nothing', () => { const was = JSON.stringify(t.save()); return [t.saw(sighting(TUE, { who: 'grace' })), JSON.stringify(t.save()) === was]; }, (g) => g.join() === 'false,true');
+  // 24 December 2026: a telling from outside the cast, and what somebody is like
+  const telling = (more) => ({ minute: TUE, who: 'ron', from: 'Grace Rinaldi', fact: 'told_d1', area: 'mickeys', words: 'he was at the yard', certainty: 0.5, hops: 1, rung: 1, ...more });
+  for (const [what, more] of [['no teller', { from: '' }], ['no words', { words: '' }], ['no certainty', { certainty: 0 }], ['a certainty over one', { certainty: 1.5 }], ['half a mouth', { hops: 0.5 }], ['nobody told', { hops: 0 }], ['rung 9', { rung: 9 }], ['no place', { area: null }], ["a story name of the town's own", { fact: 'taken_d1' }]])
+    await refused(`a telling with ${what}`, () => t.told(telling(more)), '', t);
+  await answers('a telling to somebody the cast does not have is answered false and changes nothing', () => { const was = JSON.stringify(t.save()); return [t.told(telling({ who: 'grace' })), JSON.stringify(t.save()) === was]; }, (g) => g.join() === 'false,true');
+  await answers('a telling is news once, and the second time it is not', () => [t.told(telling()), t.told(telling())], (g) => g.join() === 'true,false');
+  await answers('a telling is held as told, with who told it', () => { const f = t.knows().find((k) => k.who === 'rocco' && k.topic === 'player.told_d1'); return [f.saw, f.hops, f.sure]; }, (g) => g[0] === false && g[1] === 1 && Math.abs(g[2] - 0.5) < 1e-9);
+  const like = { nerve: 0.5, greed: 0.5, mouth: 0.5, law: 0.5, grudge: 0.5, regard: 0.5 };
+  for (const [what, more] of [['a nerve over one', { nerve: 1.2 }], ['no law', { law: undefined }], ['a regard that is not a number', { regard: NaN }], ['a mouth in words', { mouth: 'loud' }], ["a kept story of the town's own", { noReport: ['taken_d1'] }], ['a kept story with a comma in it', { noReport: ['a,b'] }]])
+    await refused(`somebody like ${what}`, () => t.temper('ron', { ...like, ...more }), '', t);
+  await answers('what somebody is like, for nobody of the cast, is answered false', () => t.temper('grace', like), (g) => g === false);
   await answers('odd and long words are carried whole', () => {
     const words = 'é|~^\n"\\\u{1F600}'.repeat(500);
     t.saw(sighting(TUE, { fact: 'odd_d1', words }));
@@ -163,7 +174,7 @@ group = 'saves'; say('[4] SPOILED SAVES');
     ["its week's pieces without the hours talked", { town: good.texts.town.replace(/"hours":\{[^}]*\},/, '') }],
     ['its lines beside the week no JSON', { week: 'not json' }], ['its lines beside the week a list', { week: '[]' }], ['its lines beside the week null', { week: 'null' }],
     ['every memory gone', { memories: {} }], ['one memory gone', { memories: (() => { const m = { ...good.texts.memories }; delete m.sam; return m; })() }], ['one memory a number', { memories: { ...good.texts.memories, sam: 7 } }],
-    ['a memory for somebody not in the cast', { memories: { ...good.texts.memories, pauline: '# Memory: pauline\n' } }],
+    ['a memory for somebody not in the cast', { memories: { ...good.texts.memories, grace: '# Memory: grace\n' } }],
     ["two people's memories changed over", { memories: { ...good.texts.memories, sam: good.texts.memories.rita, rita: good.texts.memories.sam } }],
     ['a memory that is no memory text', { memories: { ...good.texts.memories, sam: 'hello' } }]])
     await refused(`a save with ${what}`, () => load(texts(change)), '');

@@ -34,6 +34,7 @@ export const TUNE = {
     blow: n('sound.blow'),
     splash: n('sound.splash'),
     nightTimes: num('noise.night_factor'),
+    rainTimes: num('noise.rain_factor'),
     throughWindow: n('sound.through_window'),
     asleep: n('sound.asleep'),
   },
@@ -48,6 +49,15 @@ export const TUNE = {
     closedMouth: n('tell.closed_mouth'),
     closedNeedsTie: n('tell.closed_needs_tie'),
     retoldWords: n('tell.retold_words'),
+    carriesNewsAboveMouth: n('tell.carries_news_above_mouth'),
+    setsOffAfterMinutes: n('tell.sets_off_after_minutes'),
+    setsOffLaterMinutes: n('tell.sets_off_later_minutes'),
+    ringsTie: n('tell.rings_tie'),
+    ringsFromHour: n('tell.rings_from_hour'),
+    ringsUntilHour: n('tell.rings_until_hour'),
+    // where there is a telephone: Mickey's (rooms.json), the harbour office and Regent House by their trade; the homes are
+    // this branch's word (24 December 2026): the design says only that some have one
+    telephones: { rooms: ['mickeys', 'harbour', 'boarding'], homes: ['ada', 'rita', 'hal', 'grace', 'sylvia', 'june'] },
   },
   report: {
     bar: n('report.bar'),
@@ -63,11 +73,24 @@ export const TUNE = {
     menaceFearedTimes: n('report.menace_feared_times'),
     damage: n('report.damage'),
     theft: n('report.theft'),
+    pettyTheft: n('report.petty_theft'),
     assault: n('report.assault'),
     wounding: n('report.wounding'),
     killing: n('report.killing'),
   },
-  yield: { nerveTimes: n('yield.nerve_times'), base: n('yield.base'), menaceTimes: n('yield.menace_times') },
+  // the row of the report's scale each deed is read on (2.5.2: damage 0.3; theft up to 0.35, its lowest band 0.15; an
+  // assault 0.5; a wounding or a robbery 0.7; a killing 1). A deed with no row is nothing anybody goes to the police over.
+  graveness: {
+    window_in: 'damage', forced_door: 'damage',
+    car_taken: 'theft', broke_in: 'theft', lifted: 'theft', bag_taken: 'theft',
+    parcel: 'pettyTheft', pickup: 'pettyTheft', drop: 'pettyTheft', searched: 'pettyTheft', pocket: 'pettyTheft', fenced: 'pettyTheft', took_parcel: 'pettyTheft', trespass: 'pettyTheft',
+    threat: 'assault', shove: 'assault', strike: 'assault', collared: 'assault', weapon_out: 'assault', leaned: 'assault',
+    weapon_used: 'wounding', knocked: 'wounding', quiet_blow: 'wounding', holdup: 'wounding', hit_and_run: 'wounding', gun_shown: 'wounding', shot_fired: 'wounding',
+    kill: 'killing', body_hidden: 'killing',
+  },
+  // somebody with no file of his own (a passer-by, a shop's keeper): the middle of every dial
+  unknown: { temper: { nerve: n('unknown.dial'), greed: n('unknown.dial'), mouth: n('unknown.dial'), law: n('unknown.dial'), grudge: n('unknown.dial') }, regard: n('unknown.regard') },
+  yield: { nerveTimes: n('yield.nerve_times'), base: n('yield.base'), menaceTimes: n('yield.menace_times'), shownWeaponAdds: n('yield.shown_weapon_adds') },
   bribe: { weekTimes: n('bribe.week_times'), weeksAtMost: n('bribe.weeks_at_most'), bar: n('bribe.bar'), lawTimes: n('bribe.law_times'), weightBase: n('bribe.weight_base'), weekPence: n('week_pence.ordinary') },
   word: {
     stopsFrom: n('word.stops_from'),

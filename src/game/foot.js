@@ -35,26 +35,23 @@ const T = RULES.game.foot;
 const E = EYES.fns;
 const S = { tail: null, chase: null, tres: null, vaultT: 0 };
 
-// ---- being seen (A1): the prototype's clarity, cut by what a man in a street can really do ----
-function seen(P, Tg, c, d, e) {
+// ---- being seen (A1): how he shows himself to one watcher; what the watcher then catches is pieces/folk.js's ----
+function seen(P, Tg, e) {
   const t = G.tom,
     x = X('foot');
-  if (Tg.inCar || Tg.space !== 'street') return { see: true, c };
-  const still = t.still > T.stillAfterRealSeconds && !x.torch;
-  if (still && Tg.light <= T.stillInDoorwayLightAtMost) {
-    // standing still in shadow is the hiding: a shape at most, and nothing at all from any distance
-    if (d > T.stillShapeOnlyBeyondMetres) return { see: d < RULES.seeing.rangeInBlackMetres + T.stillUnseenBeyondShareOfRange * RULES.seeing.rangeAddedByFullLightMetres * Tg.light, c: Math.min(c, T.stillShapeClarityAtMost) };
-  }
-  // his back to the watcher: no face, the coat still shows
-  const toWatcher = Math.atan2(e.x - Tg.x, e.z - Tg.z);
-  if (Math.abs(angDiff(t.ang, toWatcher)) > T.backTurnedAboveRadians) c = Math.min(c, T.backTurnedClarityAtMost);
-  if (x.scarf) c = Math.min(c, T.scarfClarityAtMost);
+  if (Tg.inCar || Tg.space !== 'street') return {};
   // among people: a group of three or more within 2 m, and a glance takes twice as long
   let near = 0;
   for (const Q of G.named.concat(G.crowd)) if (Q !== P && !Q.gone && Q.space === 'street' && hyp(Q.x, Q.z, Tg.x, Tg.z) < T.amongPeopleWithinMetres) near++;
-  if (near >= T.amongPeopleAtLeast) c *= T.amongPeopleClarityTimes;
-  return { see: true, c };
+  return {
+    // his back to the watcher, or the scarf up: no face, the coat still shows
+    turned: x.scarf || Math.abs(angDiff(t.ang, Math.atan2(e.x - Tg.x, e.z - Tg.z))) > T.backTurnedAboveRadians,
+    // standing still in shadow is the hiding: a shape at most, and nothing at all from any distance
+    still: hiding(t, Tg.light),
+    crowd: near >= T.amongPeopleAtLeast,
+  };
 }
+const hiding = (t, light) => t.still > T.stillAfterRealSeconds && !X('foot').torch && light <= T.stillInDoorwayLightAtMost;
 function target(Tg) {
   const t = G.tom,
     x = X('foot');

@@ -5,7 +5,8 @@ import { clamp, hhmm, DAYS, money } from './util.js';
 import { KINDS } from './kinds.js';
 import { act, logLine } from './events.js';
 import { attached } from './seeing.js';
-import { comeback, markSaid, menaceTo, callName } from './gossip.js';
+import { answered, seriousOf } from './game/people.js';
+import { comeback, markSaid, callName } from './gossip.js';
 import { meet, heardCall, ledgerSeen, note, knownNames, heardNames, hearName } from './ledger.js';
 import { comebackLine, describeMem, greet, fb, vocative, fbReset, FBT } from './talk_lines.js';
 import { NAME_ONLY } from './cast.js';
@@ -391,6 +392,12 @@ function bestMem(P, pred) {
   }
   return b;
 }
+// The gravest thing they could go to the police over that they saw or had done to them, or null.
+const heldAgainstHim = (P) =>
+  P.mind.mem
+    .filter((m) => (m.src === 'saw' || m.src === 'self') && seriousOf(G.ev[m.e]) > 0)
+    .map((m) => G.ev[m.e])
+    .sort((a, b) => seriousOf(b) - seriousOf(a) || b.id - a.id)[0] || null;
 function decide(P, it, text) {
   const m = P.mind,
     d = P.def;
@@ -474,26 +481,18 @@ function decide(P, it, text) {
           directive: 'He has threatened a police officer. You note it, coldly and exactly.',
         };
       }
+      const r = answered(P, heldAgainstHim(P), 'threaten', { armed: G.tom.armed }); // the one rule of the witness (game/people.js)
       act('threat', { target: P.id, noiseR: TALKING.spokenThreatNoiseCarriesMetres });
-      const pressure =
-        TALKING.spokenThreatPressure +
-        menaceTo(P) +
-        (G.tom.armed ? TALKING.spokenThreatPressureAddedWhenArmed : 0);
-      if (pressure > d.nerve) {
-        m.fear = clamp(m.fear + TALKING.fearAddedWhenAThreatWorks, 0, 1);
-        m.regard = clamp(m.regard - TALKING.regardLostWhenAThreatWorks, -1, 1);
-        return {
-          fb: 'scared',
-          directive:
-            'This threat frightens you. You back down. You will say nothing to the police, though you cannot promise what the street says.',
-        };
-      }
-      m.regard = clamp(m.regard - TALKING.regardLostWhenAThreatFails, -1, 1);
-      m.fear = clamp(m.fear + TALKING.fearAddedWhenAThreatFails, 0, 1);
-      return {
-        fb: 'defiant',
-        directive: 'You are not frightened by this threat. Answer with contempt or cold calm, in character.',
-      };
+      return r.afraid
+        ? {
+            fb: 'scared',
+            directive:
+              'This threat frightens you. You back down. You will say nothing to the police, though you cannot promise what the street says.',
+          }
+        : {
+            fb: 'defiant',
+            directive: 'You are not frightened by this threat. Answer with contempt or cold calm, in character.',
+          };
     }
     case 'bribe': {
       const p = Math.round((it.amount || TALKING.bribeAssumedPounds) * 100);
@@ -502,10 +501,8 @@ function decide(P, it, text) {
           fb: 'flat',
           directive: 'He offers money he plainly has not got on him. React, in character.',
         };
-      if ((d.venal ?? TALKING.venalAssumed) >= TALKING.takesMoneyFromVenal && !d.police) {
+      if (!d.police && answered(P, heldAgainstHim(P), 'pay', { pence: p }).takes) {
         spend(p);
-        m.regard = clamp(m.regard + TALKING.regardAddedWhenBought, -1, 1);
-        m.bought = true;
         act('paid_info', { target: P.id });
         const extra = G.hooks.bought ? G.hooks.bought(P, p) : null;
         return {
@@ -516,7 +513,6 @@ function decide(P, it, text) {
             (extra ? ' Then tell him this, in your own words: ' + extra : ''),
         };
       }
-      m.regard = clamp(m.regard - TALKING.regardLostWhenABribeIsRefused, -1, 1);
       act('bribe_try', { target: P.id });
       if (d.police) G.story.flags.bribePolice = 1;
       return {
@@ -539,8 +535,7 @@ function decide(P, it, text) {
     }
     case 'lie': {
       const mm = bestMem(P, (x) => KINDS[G.ev[x.e].kind].val < 0);
-      if (mm && (mm.src === 'saw' || mm.src === 'self') && mm.sure > TALKING.knowsALieAboveSureness) {
-        m.regard = clamp(m.regard - TALKING.regardLostWhenCaughtLying, -1, 1);
+      if (mm && answered(P, G.ev[mm.e], 'deny').caught) {
         act('lied', { target: P.id, silent: true });
         return {
           fb: 'caught',
@@ -548,11 +543,10 @@ function decide(P, it, text) {
         };
       }
       if (mm) {
-        mm.sure *= TALKING.denialCutsSurenessTimes;
         mm.heat *= TALKING.denialCutsHeatTimes;
         return {
           fb: 'believed',
-          directive: 'You only had it second hand. You half accept what he says, without warmth.',
+          directive: 'You are not certain it was him you saw, or you only had it second hand. You half accept what he says, without warmth.',
         };
       }
       return {

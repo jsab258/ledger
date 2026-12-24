@@ -363,6 +363,15 @@ extern "C"
 		return gTown->Mill->WitnessesDropped() == Before ? 1 : 0;
 	}
 
+	/// ONE OF OURS HEARD IT FROM SOMEBODY OUTSIDE THE CAST (GossipMill::HeardFrom): a passer-by, or one of the page's own
+	/// people. `Certainty` is how surely it arrives, already weighed by the teller. 1 when it was news to them.
+	OS_EXPORT(os_told) int os_told(const char* Person, const char* From, const char* StoryFact, const char* Area, const char* Said,
+	                               int Day, int Hour, int Minute, double Certainty, int Hops, int Rung)
+	{
+		if (!gTown || !Time(Day, Hour, Minute)) return 0;
+		return gTown->Mill->HeardFrom(Str(Person), Str(From), Fact("player", Str(StoryFact), Str(Area)), Str(Said), true, At(Day, Hour, Minute), Certainty, Hops, Rung) ? 1 : 0;
+	}
+
 	// ---- reading the town back ----------------------------------------------
 	/// The week's state as the game's own save pieces write it (each piece's
 	/// own ToJson, the ones TownSave bundles), as one JSON text.

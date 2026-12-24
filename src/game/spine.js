@@ -54,6 +54,11 @@ export function fightKindOf(name) {
   return KINDS.get(name);
 }
 
+// Every person's file (data/people/ID.json) and the ties between them (data/ties.json: [a, b, strength 0 to 1, where they
+// meet]), for game/people.js.
+export const personFiles = () => Object.keys(TEXTS).filter((rel) => rel.startsWith('people/')).map(readData);
+export const tieRows = () => readData('ties.json').ties;
+
 // A6 (8.11.3's depth audit; R23): the version of every data file the page carries, so a save names the content it
 // was made with. A file that states a version of its own names it; the job, person and side-story files state none,
 // so the data pack's version (data/tune.json's, read by the caller) stands for them until each file has its own.

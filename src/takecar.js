@@ -11,7 +11,6 @@
 import { G } from './state.js';
 import { hyp } from './util.js';
 import { LAB } from './labs.js';
-import { noiseRadius } from './seeing.js';
 
 const T = { lab: null, cars: [], move: null }; // yard run, its parked cars, the move in hand ({ kind, carId, steps })
 const yard = () => LAB.drive_yard;
@@ -92,7 +91,7 @@ function seatFrom(c, forced) {
   T.move = null;
   if (forced) {
     if (G.hooks.sfx) G.hooks.sfx('force'); // sounds.json door_forced, source.ledgerSound = door_forced
-    G.tom.noiseP = Math.max(G.tom.noiseP || 0, noiseRadius(k.force_reach_m)); // heard at the force reach
+    G.tom.noiseP = Math.max(G.tom.noiseP || 0, k.force_reach_m); // heard at the force reach, by the hour
   }
 }
 // One logic step of the yard's parked-car moves (main.js logic, the driving-yard branch). eHeld: keys.KeyE.

@@ -35,15 +35,16 @@ namespace Ledger.Core
 
         /// The rung a watcher catches: light sets how far each reaches, and only
         /// knowing him gives the last. `turned`: his back. `still`: stood still in
-        /// a doorway. `plain`: nothing about him to mark.
-        public static int Caught(double metres, double light, bool knows, bool view = true, bool turned = false, bool still = false, bool plain = false)
+        /// a doorway. `plain`: nothing about him to mark. `faceTimes`: how much of
+        /// the face's reach is left (a coat worn at night buys doubt about it, 2.2.5).
+        public static int Caught(double metres, double light, bool knows, bool view = true, bool turned = false, bool still = false, bool plain = false, double faceTimes = 1)
         {
             if (!view) return Nothing;
             int rung = Nothing;
             if (metres <= ShapeAt * light) rung = AShape;
             if (metres <= MarkAt * light && !plain) rung = AMark;
-            if (!turned && metres <= FaceAt * light) rung = AFace;
-            if (!turned && knows && metres <= KnownAt * light) rung = Known;
+            if (!turned && metres <= FaceAt * light * faceTimes) rung = AFace;
+            if (!turned && knows && metres <= KnownAt * light * faceTimes) rung = Known;
             if (still && metres > StillShapeOnlyBeyond) rung = Math.Min(rung, AShape);
             return rung;
         }

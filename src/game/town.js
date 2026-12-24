@@ -18,11 +18,13 @@ import { G } from '../state.js';
 import { clamp } from '../util.js';
 import { KINDS } from '../kinds.js';
 import { remember } from '../events.js';
+import { ringing, tell } from '../gossip.js';
+import { temperOf, regardOf, ownStreet, meansToReport, castWithoutBodies } from './people.js';
 import { RULES } from '../rules.js';
 import { AREA_OF_ROOM, AREA_OF_ZONE, PLACE_OF_ROOM, PLACE_OF_AREA, NOWHERE } from './tune/town.js';
 import wasmBytes from './sim/one-sim.wasm';
 import castJson from './sim/hook-cast.txt';
-import { openTown, openTownFromOldSave, PROTOTYPE_TO_CAST, CAST_TO_PROTOTYPE, PROTOTYPE_ACTS, NightAnswer, WeekAnswer } from './sim/one-sim-bridge.mjs';
+import { openTown, openTownFromOldSave, PROTOTYPE_TO_CAST, CAST_TO_PROTOTYPE, PROTOTYPE_ACTS, TOWN_OWN_FACTS, NightAnswer, WeekAnswer } from './sim/one-sim-bridge.mjs';
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
 const N_I = num('code.town.i');
@@ -49,7 +51,7 @@ const townCode = () =>
     }
     return code;
   }));
-const S = { where: new Map(), town: null, opening: null, queue: [], fault: null, gen: 0, lost: null, hours: 0 };
+const S = { where: new Map(), saidRound: null, town: null, opening: null, queue: [], fault: null, gen: 0, lost: null, hours: 0 };
 const X = () => G.x.town;
 
 export const townReady = () => S.opening || Promise.resolve(!!S.town);
@@ -71,9 +73,15 @@ export function areaNow(x, z, space) {
   if (z > T.quayStreetRitasAboveZMetres) return 'ritas';
   return 'chapel';
 }
-const rungOf = (m) =>
-  m.who === 'tom' || m.who === 'owner' ? T.rungRecognised : m.who === 'coat' || m.who === 'cab' ? T.rungMark : (m.face || 0) > T.faceRungAboveFaceScore ? T.rungFace : T.rungSilhouette;
-const factOf = (E) => E.kind + '_e' + E.id;
+// the compiled town's ladder starts a rung lower (0 someone, 1 a shape, 2 a mark, 3 a face, 4 himself); a coat or a cab
+// put to him since is himself
+const rungOf = (m) => (m.who === 'tom' || m.who === 'owner' ? T.rungRecognised : clamp((m.rung || 0) - 1, 0, T.rungRecognised - 1));
+// the story's name in the compiled town. Some first words are its own rules' (threat_, police_d, ...): a spoken threat of
+// his was refused there, and never went round, until 24 December 2026
+const factOf = (E) => {
+  const name = E.kind + '_e' + E.id;
+  return TOWN_OWN_FACTS.starts.some((p) => name.startsWith(p)) ? 'act_' + name : name;
+};
 const wordsOf = (E) => KINDS[E.kind].truth(E);
 
 function open(gen, make) {
@@ -131,7 +139,15 @@ const BOTH = Object.keys(PROTOTYPE_TO_CAST);
 function whereabouts(now) {
   const r = Math.floor(now / ROUND) * ROUND;
   if (S.where.has(r)) return;
-  S.where.set(r, { bodies: BOTH.map((id) => bodyOf(G.people[id])).filter(Boolean), calls: [] });
+  const calls = [];
+  for (const [A, B, m] of ringing()) {
+    // on the telephone: two of the real cast talk by the town's own rule (sync hands it the call), any other pair here
+    if (inRealCast(A.id) && inRealCast(B.id)) calls.push([A.id, B.id]);
+    else tell(A, B, m, 'by telephone', true);
+    X().rang.push([A.id, B.id, r]);
+    if (X().rang.length > N_LENGTH_400) X().rang.shift();
+  }
+  S.where.set(r, { bodies: BOTH.map((id) => bodyOf(G.people[id])).filter(Boolean), calls });
   for (const k of S.where.keys()) if (S.where.size > T.whereaboutsKeptRounds) S.where.delete(k);
 }
 function bodyOf(P) {
@@ -144,9 +160,35 @@ function sync() {
   if (!S.town || G.t < S.town.now()) return;
   const t0 = watch();
   whereabouts(G.t);
+  tempers();
   const hours = S.town.tick(G.t, areaNow(), whereAt);
   for (const h of hours) hour(h);
   spentMs += watch() - t0;
+}
+// WHAT THEY ARE LIKE, for the real town's own talk and reports (24 December 2026): their file's dials, how he stands with
+// each now, whether the week's deed was done on their street, and what he has stopped them reporting. Said at every
+// round of the talk and after a load: the page's word stands, whatever the real town's own week has made of it since.
+function tempers() {
+  const round = Math.floor(G.t / ROUND);
+  if (S.saidRound === round) return;
+  const deed = X().deeds.find((q) => q.deed),
+    E = deed && G.ev[deed.e];
+  if (S.saidRound === null) for (const [id, f] of castWithoutBodies()) S.town.temper(id, { ...f.temper, regard: f.regard });
+  for (const id of BOTH) {
+    const P = G.people[id];
+    if (!P) continue;
+    const t = temperOf(P),
+      say = { nerve: t.nerve, greed: t.greed, mouth: t.mouth, law: t.law, grudge: t.grudge, regard: regardOf(P), ownStreet: ownStreet(P, E), noReport: P.mind.mem.filter((m) => m.noReport).map((m) => factOf(G.ev[m.e])) };
+    if (E && !say.noReport.includes(factOf(E)) && P.mind.by[E.id] && !meansToReport(P, E)) say.noReport.push(factOf(E)); // who goes over the deed is one question, asked once (game/people.js)
+    S.town.temper(id, say);
+  }
+  S.saidRound = round;
+}
+// Somebody the real town has no mind for (a passer-by, Grace, the Tangs) told one of its people: it is the town's story now.
+function toldTown(A, B, m, E) {
+  if (!m || !inRealCast(B.id)) return;
+  if (inRealCast(A.id) && !A.anon) return; // the two talk by the town's own rule
+  run((town) => town.told({ minute: G.t, who: B.id, from: A.anon ? 'a passer-by' : A.def.name, fact: factOf(E), area: areaNow(E.x, E.z, 'street'), words: wordsOf(E), certainty: clamp(m.sure, T.certaintyAtLeast, 1), hops: Math.max(1, m.hop), rung: rungOf(m) }));
 }
 // One hour of the real town, as the game's own hour gives it.
 function hour(h) {
@@ -218,7 +260,7 @@ function actHeard(E) {
 function acted(E) {
   const x = X();
   // a passer-by of the crowd is nobody of the cast: the town is told only of people it can name (they are dropped by the bridge too)
-  const wit = (E.wit || []).filter((id) => G.people[id] && !G.people[id].anon).map((id) => ({ id, rung: rungOf(G.people[id].mind.by[E.id] || { who: 'man' }) }));
+  const wit = (E.wit || []).filter((id) => G.people[id] && !G.people[id].anon).map((id) => ({ id, rung: rungOf(G.people[id].mind.by[E.id] || {}) }));
   const what = { minute: G.t, area: areaNow(E.x, E.z, 'street'), thing: E.thing || 'a window', said: (E.thing || 'a window') + ' was damaged', witnesses: wit, fact: factOf(E), words: wordsOf(E) };
   run((town) => {
     if (town.deedHeld()) {
@@ -234,14 +276,17 @@ function acted(E) {
 
 register({
   id: 'town',
-  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, deeds: [], chains: [], refused: [], answered: {} }),
+  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, deeds: [], chains: [], refused: [], rang: [], answered: {} }),
   loaded(x) {
     const gen = ++S.gen;
     S.queue = [];
     S.where = new Map();
+    S.saidRound = null;
     G.hooks.whereabouts = whereabouts;
     S.lost = null;
     G.hooks.sighted = sighted;
+    G.hooks.toldTown = toldTown;
+    x.rang = x.rang || [];
     G.hooks.acted = actHeard; // every system hears the acts it acts on, by family (act.crime and the others below)
     G.hooks.townPair = (A, B) => inRealCast(A.id) && inRealCast(B.id); // gossip.js leaves these to the real town
     G.hooks.townEllis = () => (S.town || S.opening ? !!(x.ellis && !x.ellis.shown && G.t - x.ellis.t < T.ellisComesWithinGameHoursOfTheTownSayingSo * N_GAME_MINUTES_PER_HOUR) : null);

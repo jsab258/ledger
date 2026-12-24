@@ -84,6 +84,17 @@ export function lightAt(x, z, space) {
   const v = s.day + s.on * (lamp + sample(1, x, z)) + s.late * sample(2, x, z) + s.early * sample(3, x, z);
   return clamp(v, 0, 1);
 }
+// The light on a man as the ladder of seeing counts it (2.2.3; tune/folk.js: day 1, a lamp 0.7, an unlit street 0.25, a
+// doorway or other cover 0.12): the same field the picture is drawn from, read on that scale.
+export function lightOn(x, z, space) {
+  if (space && space !== 'street') return LIGHT.indoors;
+  const K = RULES.game.folk.light,
+    s = lightState();
+  if (!s.n) return K.day;
+  const ofALamp = clamp((lightAt(x, z) - s.day) / (1 - s.day), 0, 1),
+    bare = SHADE.some((r) => inRect(x, z, r)) ? K.doorway : K.dark;
+  return K.day * (1 - s.n) + s.n * (bare + (K.lamp - bare) * ofALamp);
+}
 export const lightWord = (L) =>
   L < LIGHTS.wordDarkBelowLight
     ? 'IN THE DARK'

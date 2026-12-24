@@ -13,7 +13,7 @@ import { choose, scene, say, tomName } from './out.js';
 import { goToPoint, resolve, gameMinPerSec } from '../routines.js';
 import { KINDS } from '../kinds.js';
 import { tomNotices, attached } from '../seeing.js';
-import { wouldTell } from '../police.js';
+import { meansToReport, answered, regardBy } from './people.js';
 import { ROOMS, SPOTS, freeSpot } from '../map.js';
 import { RULES } from '../rules.js';
 import { PIECE as EYES } from './pieces/eyes.js';
@@ -68,14 +68,19 @@ function statementMade(E, id) {
 }
 
 // Somebody saw a crime plainly and means to tell: the surest first, a second a while after, never more.
-function plan(E, ids, atT) {
+function plan(E, ids, atT, again = false) {
   const x = X('walks');
   const sure = (id) => (G.people[id].mind.by[E.id] || {}).sure || 0;
-  ids = ids.filter((id) => !x.walks.some((w) => w.who === id && w.e === E.id)).sort((a, b) => sure(b) - sure(a)).slice(0, W.walkersAtMostADeed);
-  ids.forEach((who, i) => x.walks.push({ n: x.n++, who, e: E.id, st: 'means', atT: atT + i * W.nextWitnessAfterGameMinutes, asked: false }));
+  ids = ids.filter((id) => again || !x.walks.some((w) => w.who === id && w.e === E.id)).sort((a, b) => sure(b) - sure(a)).slice(0, W.walkersAtMostADeed);
+  ids.forEach((who, i) => x.walks.push({ n: x.n++, who, e: E.id, st: 'means', atT: atT + i * W.nextWitnessAfterGameMinutes, asked: again }));
   if (x.walks.length > N_LENGTH) x.walks.splice(0, x.walks.length - N_LENGTH);
   return ids;
 }
+// The next morning's hour for those who sleep on it, or who place him only later.
+const morning = () => {
+  const d = Math.floor(G.t / N_GAME_MINUTES_PER_DAY) * N_GAME_MINUTES_PER_DAY + W.morningWalkAtHour * N_GAME_MINUTES_PER_HOUR;
+  return d > G.t ? d : d + N_GAME_MINUTES_PER_DAY;
+};
 // Somebody who found what was left (game/traces.js), or whom the real town's own rules send over the week's damage.
 export function walkFor(E, P, o = {}) {
   const x = X('walks');
@@ -88,8 +93,7 @@ export function walkFor(E, P, o = {}) {
 function setOff(w) {
   const P = G.people[w.who],
     E = G.ev[w.e];
-  const quiet = P && (P.mind.fear >= RULES.police.noStatementIfFearAtLeast || P.mind.bought);
-  if (!P || P.dead || !E || (w.aftermath || w.town ? quiet : !wouldTell(P, E))) return void (w.st = 'stayed'); // frightened, paid or warmed to him since
+  if (!P || P.dead || !E || !meansToReport(P, E)) return void (w.st = 'stayed'); // frightened, paid or warmed to him since
   if (P.fight || P.down || P.busy || P.chat) return; // not this minute
   if (P.space !== 'street' || P.gone) {
     // out of the door: no witness tells from an armchair
@@ -137,44 +141,53 @@ async function reach(w) {
   const was = { route: P.route, hold: P.hold };
   P.route = null;
   P.hold = true;
-  const s = { regard: P.mind.regard, nerve: P.def.nerve == null ? N_NERVE : P.def.nerve, venal: P.def.venal || 0, upright: !!P.def.upright, crime: k.crime, damage: !!k.damage, askedBefore: w.asked, pocketPence: G.money.clean + G.money.dirty };
-  const price = W.payPenceByCrime[clamp(k.crime, 1, N_CLAMP_ARG_2)];
+  const price = W.payPenceByCrime[clamp(k.crime, 1, N_CLAMP_ARG_2)],
+    pocket = G.money.clean + G.money.dirty,
+    named = attached(P.mind.by[E.id] || {});
   const opts = [['talk round', `Talk ${name} round.`]];
   if (price) opts.push(['pay', `Put ${quid(price)} in ${name}'s hand.`]);
   opts.push(['threaten', 'Say what happens to people who talk.']);
   if (k.damage) opts.push(['put it right', `Offer ${quid(W.putRightPence)} for the mending.`]);
+  if (named) opts.push(['deny', `Tell ${name} it was somebody else.`]);
   opts.push(['let go', 'Step aside.']);
   const what = k.truth(E).replace(/^Tom /, 'you ').replace(/^A man /, 'a man ');
   const i = await scene(() => choose(P.id, w.asked ? '"I have said all I am saying to you."' : w.aftermath ? `"Somebody has been at it in the night: ${w.aftermath}. I am going to ring the police."` : `"I saw it. I saw ${/^you /.test(what) ? what : 'what you did'}. I am going to ring them."`, opts.map((o) => o[1])));
   const choice = opts[i][0];
-  const r = EYES.fns.reached(choice, s);
+  const pence = choice === 'pay' ? price : choice === 'put it right' ? W.putRightPence : 0,
+    short = pence > pocket;
+  // one go at each witness; what the one answer comes to is the rule's (game/people.js answered)
+  const r = w.asked || short || choice === 'let go' ? { tonight: 'goes', signs: 'yes' } : answered(P, E, { 'talk round': 'ask', pay: 'pay', threaten: 'threaten', 'put it right': 'right', deny: 'deny' }[choice], { pence, stage: Math.floor(G.t / N_GAME_MINUTES_PER_DAY) > Math.floor(E.t / N_GAME_MINUTES_PER_DAY) ? 'morning' : 'night', armed: G.tom.armed });
+  if (w.asked && choice !== 'let go') regardBy(P, W.askedTwiceRegardBy);
+  const stops = r.tonight !== 'goes' || (choice === 'deny' && r.name === 'loses' && !meansToReport(P, E)),
+    waits = r.tonight === 'waits',
+    sooner = !stops && (choice === 'threaten' || (choice === 'pay' && !short) || r.caught || (w.asked && choice !== 'let go'));
   w.asked = true;
   w.answer = choice;
-  if (r.costPence) pay(r.costPence, false, choice === 'pay' ? 'paid a witness to keep quiet' : 'paid for the mending');
-  if (r.bought) P.mind.bought = 1;
-  if (r.fearTo != null) P.mind.fear = Math.max(P.mind.fear, r.fearTo);
-  if (r.regardBy) P.mind.regard = clamp(P.mind.regard + r.regardBy, -1, 1);
-  if (r.makesAnAct) act(r.makesAnAct, { target: P.id }); // a thing done to them, seen by whoever is about: the street hears of it
-  if (r.bought) act('paid_quiet', { target: P.id, silent: true });
-  x.reached.push({ who: P.id, e: E.id, choice, stopped: r.stops, t: Math.round(G.t) });
+  if (stops && pence) pay(pence, false, choice === 'pay' ? 'paid a witness to keep quiet' : 'paid for the mending');
+  if (choice === 'put it right' && stops) P.mind.by[E.id].noReport = 'put right';
+  if (choice === 'threaten') act('threat', { target: P.id }); // a thing done to them, seen by whoever is about: the street hears of it
+  else if (choice === 'pay' && !short) act(stops ? 'paid_quiet' : 'bribe_try', { target: P.id, silent: stops });
+  if (waits) plan(E, [P.id], morning(), true); // he has the night of it: they will see in the morning
+  x.reached.push({ who: P.id, e: E.id, choice, stopped: stops, waits, t: Math.round(G.t) });
   const LINES = {
-    'talk round': r.stops ? (w.aftermath ? '"...Aye. Well. Maybe it is none of mine. But I saw it, and I will not forget I saw it."' : '"...Aye. Well. Nobody was hurt. But I saw it, and I will not forget I saw it."') : '"No. You do not get to talk me out of what I saw."',
-    pay: r.stops ? '"I never saw a thing." The money is gone into a pocket.' : r.short ? '"With what? You have not got it."' : '"Put that away. Now I have two things to tell them."',
-    threaten: r.stops ? 'Not a word. A step back, and then another, and away home the other way.' : '"Is that right. I will tell them that and all."',
-    'put it right': r.stops ? '"See that it is mended, then. I will be looking."' : r.short ? '"With what? You have not got it."' : '"It is past mending with money."',
+    'talk round': waits ? '"I will sleep on it. I am promising nothing. In the morning I will see what I think."' : stops ? (w.aftermath ? '"...Aye. Well. Maybe it is none of mine. But I saw it, and I will not forget I saw it."' : '"...Aye. Well. Nobody was hurt. But I saw it, and I will not forget I saw it."') : '"No. You do not get to talk me out of what I saw."',
+    pay: stops ? '"I never saw a thing." The money is gone into a pocket.' : short ? '"With what? You have not got it."' : '"Put that away. Now I have two things to tell them."',
+    threaten: stops ? 'Not a word. A step back, and then another, and away home the other way.' : '"Is that right. I will tell them that and all."',
+    'put it right': stops ? '"See that it is mended, then. I will be looking."' : short ? '"With what? You have not got it."' : '"It is past mending with money."',
+    deny: r.caught ? '"I know what I saw, and I know who. Do not stand there and tell me different."' : stops ? '"...It was dark, I suppose. I could not swear to it."' : '"Well, somebody did it. I will tell them that much."',
     'let go': 'A long look, and on up the street.',
   };
-  await scene(() => say(choice === 'threaten' && r.stops ? '' : choice === 'let go' ? '' : P.id, LINES[choice]));
-  if (r.stops) {
+  await scene(() => say(choice === 'threaten' && stops ? '' : choice === 'let go' ? '' : P.id, LINES[choice]));
+  if (stops) {
     w.st = 'stopped';
     spare(P);
-    write(`Stopped ${name} on the way to the phone box (${choice === 'pay' ? 'money' : choice === 'threaten' ? 'a threat' : choice === 'put it right' ? 'paid for the mending' : 'talked round'}). No call was made. ${r.streetStillTalks ? 'The street will still hear of it.' : ''}`, { key: 'walkstop' + w.n, who: P.id, how: 'Did it', ev: E.id });
+    write(`Stopped ${name} on the way to the phone box (${choice === 'pay' ? 'money' : choice === 'threaten' ? 'a threat' : choice === 'put it right' ? 'paid for the mending' : choice === 'deny' ? 'told it was not him' : waits ? 'talked round until the morning' : 'talked round'}). No call was made. The street will still hear of it.`, { key: 'walkstop' + w.n, who: P.id, how: 'Did it', ev: E.id });
     emit('walks.stopped', { who: P.id, e: E.id, how: choice, aftermath: !!w.aftermath });
   } else {
-    if (r.sooner) P.hurry = N_HURRY;
+    if (sooner) P.hurry = N_HURRY;
     P.hold = was.hold;
     w.moving = false; // she picks her way up again
-    if (r.sooner) w.standsUntil = G.played;
+    if (sooner) w.standsUntil = G.played;
   }
 }
 
@@ -184,8 +197,7 @@ register({
   loaded() {
     G.hooks.morningWalk = (E, ids) => {
       E.stmt = [];
-      const d = Math.floor(G.t / N_GAME_MINUTES_PER_DAY) * N_GAME_MINUTES_PER_DAY + W.morningWalkAtHour * N_GAME_MINUTES_PER_HOUR;
-      plan(E, ids, d > G.t ? d : d + N_GAME_MINUTES_PER_DAY);
+      plan(E, ids, morning());
     };
     G.hooks.walkBeat = (P) => {
       const w = walkOf(P);
@@ -235,7 +247,7 @@ register({
 // every plainly seen crime: whoever means to tell sets off, after a moment in which he can see them make their mind up
 on('act.crime', (E) => {
   if (E.stmt !== undefined) return;
-  const ids = [...new Set([...(E.wit || []), ...(E.party || [])])].filter((id) => G.people[id] && !G.people[id].anon && wouldTell(G.people[id], E));
+  const ids = [...new Set([...(E.wit || []), ...(E.party || [])])].filter((id) => G.people[id] && !G.people[id].anon && !G.people[id].dead && !G.people[id].def.police && meansToReport(G.people[id], E));
   if (!ids.length) return; // nobody means to tell now; somebody who places him later goes in the morning (police.js nightly)
   E.stmt = [];
   const r = EYES.fns.walk({ metres: 0, inHisSight: false, onEdge: !!(G.x.law && G.x.law.edge) });

@@ -10,6 +10,7 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..'), F = PIECE.fns, yes =
 const dir = path.join(ROOT, 'ue-probe', 'perception-golden');
 const rows = readdirSync(dir).filter((f) => f.startsWith('part-')).sort().map((f) => readFileSync(path.join(dir, f), 'utf8')).join('').split('\n').filter((l) => l.startsWith('Folk|')).map((l) => l.replace('\r', '').split('|'));
 const ASK = {
+  caughtFace: (a) => F.caught({ metres: n(a[0]), light: n(a[1]), knows: yes(a[2]), faceTimes: n(a[3]) }),
   caught: (a) => F.caught({ metres: n(a[0]), light: n(a[1]), knows: yes(a[2]), view: yes(a[3]), turned: yes(a[4]), still: yes(a[5]), plain: yes(a[6]) }),
   sureOf: (a) => (n(a[0]) > 5 ? F.sureOf(5) : F.sureOf(n(a[0]))),
   passes: (a) => F.passes({ sure: n(a[0]), tie: n(a[1]), mouth: n(a[2]) }),

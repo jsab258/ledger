@@ -4,14 +4,15 @@ import { hyp, rnd, money } from './util.js';
 import { act, seed, logLine, remember } from './events.js';
 import { loudness } from './gossip.js';
 import { note, ledgerSeen } from './ledger.js';
-import { tomNotices, attached } from './seeing.js';
+import { tomNotices } from './seeing.js';
 import { KINDS } from './kinds.js';
 import { placeAll, goToPoint } from './routines.js';
 import { ROOMS } from './map.js';
-import { sub, say, choose, scene, fade, news, $, tomName, bubble, after } from './ui.js';
+import { sub, say, choose, scene, fade, news, $, tomName, bubble } from './ui.js';
 import { setInside } from './render/effects.js';
 import { fl, advanceTo } from './work.js';
 import { RULES } from './rules.js';
+import { meansToReport } from './game/people.js';
 
 const POL = RULES.police;
 
@@ -256,6 +257,10 @@ export function ellisStep(dt) {
   if (!e) return;
   const E = G.people.ellis,
     t = G.tom;
+  if (e.holds && (e.holds.for -= dt) <= 0) {
+    if (G.people[e.holds.who]) G.people[e.holds.who].hold = false;
+    e.holds = null;
+  }
   if (E.gone || E.space !== 'street') return;
   e.t -= dt;
   if (e.wait > 0) {
@@ -300,9 +305,7 @@ export function ellisStep(dt) {
     E.chat = { with: P.id, t: POL.ellisAsksForRealSeconds };
     P.chat = { with: 'ellis', t: POL.ellisAsksForRealSeconds };
     P.hold = true;
-    after(POL.personHeldWhileAskedRealSeconds, () => {
-      P.hold = false;
-    });
+    e.holds = { who: P.id, for: POL.personHeldWhileAskedRealSeconds }; // counted here, so a save made while she asks lets him go too
     const Ev = G.ev[e.ev];
     remember(P, Ev, { src: 'self', who: 'tom', sure: 1, heat: POL.askedMemoryHeat });
     bubble(P, '...');
@@ -313,23 +316,13 @@ export function ellisStep(dt) {
   }
 }
 
-// Who will give a statement about a crime: someone who saw him plainly, is not frightened or bought, and has not warmed to him.
-export function wouldTell(P, E) {
-  if (!P || P.dead || P.def.nostmt || P.def.police) return false;
-  const m = P.mind.by[E.id];
-  const plain = m && m.src !== 'told' && m.src !== 'heard' && attached(m);
-  if (!plain || m.sure < POL.statementNeedsSureAtLeast) return false; // saw him plainly
-  if (P.mind.fear >= POL.noStatementIfFearAtLeast || P.mind.bought) return false; // a threat can stop a report
-  const quietAbove = P.def.upright ? POL.uprightStaysQuietAboveRegard : POL.othersStayQuietAboveRegard;
-  return !(P.mind.regard > quietAbove); // has not warmed to him
-}
 export function statements(dayIdx) {
   const out = [];
   for (const E of G.events) {
     const k = KINDS[E.kind];
     if (k.crime < 1 || E.stmt !== undefined || Math.floor(E.t / 1440) > dayIdx) continue;
     const givers = [];
-    for (const id of new Set([...(E.wit || []), ...(E.party || [])])) if (wouldTell(G.people[id], E)) givers.push(id);
+    for (const id of new Set([...(E.wit || []), ...(E.party || [])])) if (G.people[id] && !G.people[id].dead && !G.people[id].def.police && meansToReport(G.people[id], E)) givers.push(id);
     E.stmt = givers;
     if (givers.length) out.push(E);
   }

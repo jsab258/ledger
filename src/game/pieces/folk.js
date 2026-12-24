@@ -2,7 +2,7 @@
 // RULE PIECE: folk. What one person catches of a man, what he then holds of it, whether he passes it on and in what
 // shape, whether he goes to the police and what moves him, whom he suspects; what a constable makes of an answer; and
 // where a pound came from. ONE SET OF RULES: the living town, the compiled town (Core/Folk.cs, Folk.h) and the one
-// evening (branch evening-1, whose leaf rules these were) all ask here, and test/cases/folk holds all three.
+// evening (branch evening-1, whose leaf rules these were) all ask here; evening-town/check/folk.mjs and gap.mjs hold them.
 // Pure: plain values in, plain values out; no page, no clock, no chance but a number handed in. Every number is in the
 // table N: the town's own (tune/folk.js, out of data/tune.json) unless a caller brings another. The one evening brings its
 // own (its data/numbers.json); evening-town/check/numbers.mjs prints where the two differ.
@@ -54,9 +54,10 @@ const quietStreet = (minute, N = TOWN) => {
     m = C.wraps ? minute % C.wraps : minute;
   return C.wraps ? m >= C.nightSoundFrom || m < C.nightSoundUntil : m >= C.nightSoundFrom && m < C.dayAgain;
 };
-// How far a sound of this many metres by day carries at this minute: twice as far in the small hours (2.2.4).
-const carried = (metres, minute, N = TOWN) => metres * (quietStreet(minute, N) ? N.sound.nightTimes : 1);
-const carries = (what, minute, N = TOWN) => carried(N.sound[what], minute, N);
+// How far a sound of this many metres by day in the dry carries at this minute: twice as far in the small hours, and
+// rain (wet, 0..1) takes its share (2.2.4).
+const carried = (metres, minute, wet = 0, N = TOWN) => metres * (quietStreet(minute, N) ? N.sound.nightTimes : 1) * (wet ? 1 - (1 - N.sound.rainTimes) * wet : 1);
+const carries = (what, minute, N = TOWN) => carried(N.sound[what], minute, 0, N);
 // s: { what (or reach: its metres at this minute already), metres, indoors (behind a shut window), asleep }
 function hears(s, minute, N = TOWN) {
   let r = s.reach ?? carries(s.what, minute, N);

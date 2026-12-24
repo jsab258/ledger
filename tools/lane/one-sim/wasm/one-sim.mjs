@@ -120,6 +120,12 @@ export async function loadOneSim(wasm, { print = (text) => console.log(text) } =
     // A sighting that is no damage: this person saw it themselves, at this rung (0 someone to 4 recognised, -1 not given).
     witness: (person, storyFact, area, said, day, hour, minute, certainty = 1.0, rung = -1) =>
       call('os_witness', person, storyFact, area, said, day, hour, minute, certainty, rung) === 1,
+    // One of ours heard it from somebody outside the cast (a passer-by, a person of the page's own): true when it was news.
+    told: (person, from, storyFact, area, said, day, hour, minute, certainty, hops = 1, rung = -1) =>
+      call('os_told', person, from, storyFact, area, said, day, hour, minute, certainty, hops, rung) === 1,
+    // What somebody is like and how he stands to him, 0 to 1 each, and the stories he will not go to the police over.
+    temper: (person, { nerve, greed, mouth, law, grudge, regard, ownStreet = false, noReport = [] }) =>
+      call('os_temper', person, nerve, greed, mouth, law, grudge, regard, ownStreet ? 1 : 0, noReport.join(',')) === 1,
 
     // Reading the town back.
     state: () => text('os_state'),          // the week's pieces as the game's own save writes them (JSON text)

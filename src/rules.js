@@ -22,14 +22,10 @@ export const RULES = {
   },
 
   seeing: {
-    // how far he can be seen: rangeInBlackMetres + rangeAddedByFullLightMetres * light ^ lightCurvePower
-    rangeInBlackMetres: 4,
-    rangeAddedByFullLightMetres: 44,
-    lightCurvePower: 1.2,
+    // how far each rung is caught, and in what light: tune/folk.js (2.2.3); here what takes a share of it
     rainCutsRangeByShare: 0.3,
     mistAtNightCutsRangeByShare: 0.22,
     headlampsSeenFromMetres: 34,
-    indoorsSeenFromMetres: 14,
     viewHalfAngleRadians: 1.08,
     windowViewHalfAngleRadians: 1.35,
     closeByMetres: 3, // this near, a watcher catches him almost side-on
@@ -43,20 +39,12 @@ export const RULES = {
     plainSightingEveryGameMinutes: 20,
     // knowing who it is
     knowsHimAboveFamiliarity: 0.5,
-    faceBase: 0.35,
-    facePerClarity: 0.65,
     coatAtNightFaceTimes: 0.4,
     coatHidesWhenNightAbove: 0.5,
     inCabCloseAndLitFaceTimes: 0.6,
     inCabOtherwiseFaceTimes: 0.1,
     inCabCloseMetres: 10,
     inCabLitAboveLight: 0.3,
-    namesHimAboveFace: 0.36, // "that was Tom Nowak"
-    placesHimAboveFace: 0.2, // "that was the new owner"
-    // how sure a witness is: (sureBase + surePerClarity * clarity), times sureIfNotNamedTimes unless they named him
-    sureBase: 0.35,
-    surePerClarity: 0.65,
-    sureIfNotNamedTimes: 0.85,
     heatAddedToSeverity: 0.3,
     familiarityPerWitnessedAct: 0.02,
     familiarityPerWitnessedActIfKnown: 0.05,
@@ -73,7 +61,7 @@ export const RULES = {
   },
 
   noise: {
-    // how far a sound carries: its base radius, times the hour, less rain
+    // how far a sound carries: its base radius, twice that in the small hours (tune/folk.js, 2.2.4), less rain
     standingMetres: 0.5,
     walkingMetres: 1.8, // the one-shot: a footstep at three in the morning carries about 3.6 m (twice the base in the small hours)
     runningMetres: 12,
@@ -81,23 +69,10 @@ export const RULES = {
     cabAddedAtSpeedMetres: 22,
     cabFullNoiseAtMetresPerSecond: 12,
     stillBelowMetresPerSecond: 0.2,
-    noonTimes: 0.5, // 10am to 4pm
-    noonFromHour: 10,
-    noonUntilHour: 16,
-    deadOfNightTimes: 2, // midnight to 5am
-    deadOfNightUntilHour: 5,
-    earlyTimes: 1.5, // 5am to 7am
-    earlyUntilHour: 7,
-    lateEveningTimes: 1.3, // from 10pm
-    lateEveningFromHour: 22,
-    otherwiseTimes: 0.8,
-    rainCutsByShare: 0.6,
-    throughAWindowTimes: 0.7,
     burstFadesMetresPerRealSecond: 8,
     wakesASleeperAboveMetres: 9,
     remarkedInSmallHoursAboveMetres: 7,
     sameNoiseRemarkedEveryGameMinutes: 90,
-    heardSure: 0.25,
     heardHeat: 0.3,
     alertLastsRealSeconds: 3,
   },
@@ -107,10 +82,6 @@ export const RULES = {
     logKeepsLines: 600,
     coatLinkedToHimSureTimes: 0.7, // "the man in the coat was the new owner": less sure than seeing his face
     cabLinkedToHimSureTimes: 0.6,
-    strangerLinkedAboveFace: 0.2,
-    strangerLinkedAboveSure: 0.6,
-    strangerLinkedAboveFamiliarity: 0.55,
-    linkedAsTomAboveFace: 0.36,
     regardPerSeenAct: 0.26, // times the act's value and how sure they are
     regardPerToldAct: 0.15,
     uprightMindsBadActsTimes: 1.4,
@@ -119,31 +90,21 @@ export const RULES = {
     fearNerveBase: 1.2,
     seriousCrimeFromLevel: 2,
     heatAddedWhenSeenAgain: 0.08,
-    heardSure: 0.3,
+    oldFaceScoreIsAFaceAbove: 0.2, // how a save from before 24 December 2026 reads (events.js keptRung)
     heardHeat: 0.3,
     alertLastsRealSeconds: 4,
     partyNamesHimAboveFamiliarity: 0.15,
-    partyFace: 0.9,
     partyFamiliarityGain: 0.12,
     heatAddedToSeverity: 0.3,
   },
 
   gossip: {
-    // how readily two people talk: (base, plus closeFriendsAdded), times how talkative each is
-    affinityBase: 0.42,
-    closeFriendsAdded: 0.38,
-    tellerTalkBase: 0.4,
-    talkativeIfNotSet: 0.6,
-    listenerTalkBase: 0.6,
-    listenerTalkShare: 0.4,
-    chanceTimesAffinity: 0.9,
+    // whether two who are together pass it on: tune/folk.js (2.4.1)
     withinMetresOnStreet: 4.8,
     withinMetresIndoors: 8,
     notWorthTellingBelowHeat: 0.12,
     storyScoreSeverityBase: 0.4,
     storyNotAboutHimTimes: 0.6,
-    discretionIfNotSet: 0.25,
-    toldSureTimes: 0.8, // each telling is less sure
     toldHeatTimes: 0.92,
     tellerHeatAdded: 0.12,
     talkPoseRealSeconds: 5,
@@ -183,11 +144,8 @@ export const RULES = {
   },
 
   police: {
-    // a statement needs someone who saw him plainly, is not frightened or bought, and has not warmed to him
-    statementNeedsSureAtLeast: 0.55,
+    // who goes to the police over a deed: game/people.js meansToReport (tune/folk.js, 2.5.2)
     noStatementIfFearAtLeast: 0.5,
-    uprightStaysQuietAboveRegard: 0.05,
-    othersStayQuietAboveRegard: -0.15,
     violentFromCrimeLevel: 2,
     comesNextDayAtHour: 9,
     arrivesAtXMetres: 6.4, // the top of Quay Street
@@ -332,7 +290,7 @@ export const RULES = {
     gridCellMetres: 0.75,
     allNightChannelFromUntilHour: 30,
     lateChannelAboveUntilHour: 22,
-    wordDarkBelowLight: 0.2,
+    wordDarkBelowLight: 0.3, // on the ladder's scale: an unlit street is dark (light.js lightOn)
     wordHalfLitBelowLight: 0.5,
   },
 
@@ -820,23 +778,10 @@ export const RULES = {
     tellsAboutHimAboveFear: 0.45,
     namesTheSourceAboveRegard: 0.1,
     spokenThreatNoiseCarriesMetres: 12,
-    spokenThreatPressure: 0.5,
-    spokenThreatPressureAddedWhenArmed: 0.2,
-    fearAddedWhenAThreatWorks: 0.4,
-    regardLostWhenAThreatWorks: 0.3,
-    regardLostWhenAThreatFails: 0.35,
-    fearAddedWhenAThreatFails: 0.08,
     bribeAssumedPounds: 5,
-    venalAssumed: 0.3,
-    takesMoneyFromVenal: 0.5,
-    regardAddedWhenBought: 0.2,
-    regardLostWhenABribeIsRefused: 0.15,
     talkativeAssumed: 0.5,
     flatteryWorksAboveTalkative: 0.55,
     regardAddedByFlattery: 0.05,
-    knowsALieAboveSureness: 0.55,
-    regardLostWhenCaughtLying: 0.2,
-    denialCutsSurenessTimes: 0.6,
     denialCutsHeatTimes: 0.7,
     familiarityAddedPerDayOfTalk: 0.1,
     regardAddedPerDayOfTalk: 0.03,

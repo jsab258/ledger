@@ -2,20 +2,9 @@
 //   node evening-town/check/gap.mjs            the town as it stands here (adapter.mjs)
 //   node evening-town/check/gap.mjs --before   the town as it stood before this work (adapter-before.mjs, against a copy of that commit)
 //   --show KIND  prints every failing case of a kind;  --json FILE  writes the table
-import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import os from 'node:os';
-import path from 'node:path';
+import { writeFileSync } from 'node:fs';
 const args = process.argv.slice(2), argOf = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null), before = args.includes('--before');
-export const BASE = 'a83022f7a';
-if (before && !process.env.TOWN_REPO) {
-  const root = path.resolve(import.meta.dirname, '..', '..'), at = path.join(os.tmpdir(), 'ledger-town-' + BASE);
-  if (!existsSync(path.join(at, 'src', 'state.js'))) {
-    mkdirSync(at, { recursive: true });
-    execFileSync('tar', ['-x', '-C', at], { input: execFileSync('git', ['archive', BASE, 'src', 'data', 'harness'], { cwd: root, maxBuffer: 1 << 29 }) });
-  }
-  process.env.TOWN_REPO = at;
-}
+if (before) (await import('../lib/before.mjs')).theOldTown();
 const { cases, same, loadData, print, EVENING } = await import('../lib/evening.mjs');
 const A = await import(before ? '../adapter-before.mjs' : '../adapter.mjs');
 await A.open();

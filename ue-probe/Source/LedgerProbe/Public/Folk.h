@@ -27,14 +27,14 @@ namespace LedgerCore
 		constexpr int Nothing = 0, ANoise = 1, AShape = 2, AMark = 3, AFace = 4, Known = 5;
 		constexpr double ShapeAt = 35, MarkAt = 18, FaceAt = 8, KnownAt = 25, StillShapeOnlyBeyond = 8;
 
-		inline int Caught(double Metres, double Light, bool bKnows, bool bView = true, bool bTurned = false, bool bStill = false, bool bPlain = false)
+		inline int Caught(double Metres, double Light, bool bKnows, bool bView = true, bool bTurned = false, bool bStill = false, bool bPlain = false, double FaceTimes = 1)
 		{
 			if (!bView) return Nothing;
 			int Rung = Nothing;
 			if (Metres <= ShapeAt * Light) Rung = AShape;
 			if (Metres <= MarkAt * Light && !bPlain) Rung = AMark;
-			if (!bTurned && Metres <= FaceAt * Light) Rung = AFace;
-			if (!bTurned && bKnows && Metres <= KnownAt * Light) Rung = Known;
+			if (!bTurned && Metres <= FaceAt * Light * FaceTimes) Rung = AFace;
+			if (!bTurned && bKnows && Metres <= KnownAt * Light * FaceTimes) Rung = Known;
 			if (bStill && Metres > StillShapeOnlyBeyond) Rung = std::min(Rung, AShape);
 			return Rung;
 		}

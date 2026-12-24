@@ -42,7 +42,6 @@ const F = RULES.game.foot;
 const E = EYES.fns;
 const S = { doing: null, inside: null, casing: null };
 const night = () => hourNow() >= F.nightFromHour || hourNow() < F.nightUntilHour;
-const raining = () => G.weather.rain > RULES.weather.rainingAboveRain;
 
 // ---- the pockets (A5): two things under the coat; the rest lives at the office ----
 export const has = (id) => X('crime').pockets.some((i) => i.id === id);
@@ -71,7 +70,7 @@ function wayIn(site, how) {
   const x = X('crime'),
     p = PLACES[site.place];
   if (how === 'force') {
-    const Ev = act('forced_door', { thing: 'the door of ' + site.name, noiseR: E.reach('forcedDoor', hourNow(), raining()) });
+    const Ev = act('forced_door', { thing: 'the door of ' + site.name, owner: p.owner, noiseR: E.reach('forcedDoor') });
     x.marks.push({ what: 'the forced door of ' + site.name, place: site.place, untilT: G.t + T.damageShowsGameDays * N_GAME_MINUTES_PER_DAY, e: Ev.id });
     emit('crime.damage', { e: Ev.id, owner: p.owner, thing: 'the door of ' + site.name, place: site.place });
   }
@@ -109,8 +108,8 @@ function siteHotspots(out) {
 function searchStart(site, c) {
   const x = X('crime');
   if (c.needsKey && !x.pockets.some((i) => i.key === c.needsKey)) return tell('It wants its key. Somebody carries it.', '');
-  const dark = night() && G.env.lightAt(G.tom.x, G.tom.z, G.tom.space) < F.light.unlit + T.darkAboveUnlitBy;
-  const r = E.search(c.kind, { dark, torch: x.torchOn, window: !!site.room, night: night() });
+  const dark = night() && G.env.lightOn(G.tom.x, G.tom.z, G.tom.space) < F.light.unlit + T.darkAboveUnlitBy;
+  const r = E.search(c.kind, { dark, torch: x.torchOn, window: !!site.room });
   if (r.beamSeenFromStreet) {
     // a beam moving behind a window is seen from the street, as a precursor only (A33)
     const seenBy = G.named.filter((P) => !P.gone && P.space === 'street' && P.awake && hyp(P.x, P.z, site.door[0], site.door[1]) < F.markAtMetres);
@@ -203,7 +202,7 @@ function damageHotspot(out) {
       k: 'G',
       t: 'Put it in: ' + d.thing,
       run: () => {
-        const Ev = act('window_in', { thing: d.thing, noiseR: E.reach('brokenGlass', hourNow(), raining()) });
+        const Ev = act('window_in', { thing: d.thing, owner: d.owner, noiseR: E.reach('brokenGlass') });
         x.damaged[d.id] = Math.round(G.t);
         x.marks.push({ what: d.thing + ', broken', place: d.id, untilT: null, e: Ev.id }); // it stays until mended (2.19)
         write(`Put ${d.thing} in. It will be there to see in the morning.`, { how: 'Did it', ev: Ev.id });
@@ -252,7 +251,7 @@ function dogStep() {
     return tell('The dog takes the scrap of fish and lies down with it.', '');
   }
   x.dogBarkedT = G.t;
-  t.noiseP = Math.max(t.noiseP, E.reach('bark', hourNow(), raining()));
+  t.noiseP = Math.max(t.noiseP, E.reach('bark'));
   act('dog_barked', { place: "Iveson's yard", silent: true });
   tell("Iveson's dog goes off at the end of its chain.", '');
   emit('crime.bark', { owner: 'dennis' });
@@ -314,7 +313,7 @@ async function holdup(shop, keeper, gun) {
     }
     return r;
   });
-  const Ev = act('holdup', { place: p.name, weapon: gun ? 'gun' : G.tom.weapon || 'weapon', told: [keeper.id].concat(s.inside).filter((id) => G.people[id]), noiseR: E.reach('shout', hourNow(), raining()) });
+  const Ev = act('holdup', { place: p.name, weapon: gun ? 'gun' : G.tom.weapon || 'weapon', told: [keeper.id].concat(s.inside).filter((id) => G.people[id]), noiseR: E.reach('shout') });
   x.heldUp.push(shop);
   x.refused[shop] = dayNow();
   if (r.flow) {

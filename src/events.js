@@ -2,11 +2,12 @@
 import { clamp } from './util.js';
 import { G, tally } from './state.js';
 import { KINDS } from './kinds.js';
-import { tomTarget, sense, attached, knowsWho, perceivers, witness } from './seeing.js';
+import { tomTarget, sense, attached, knowsWho, perceivers, witness, A_NOISE, A_SHAPE, A_MARK, A_FACE, KNOWN } from './seeing.js';
+import { PIECE as FOLK } from './game/pieces/folk.js';
 import { ledgerSelf, ledgerSeen } from './ledger.js';
 import { RULES } from './rules.js';
 
-export const NONE = { see: false, hear: false, c: 0, d: 999 };
+export const NONE = { see: false, hear: false, c: 0, d: 999, rung: 0 };
 
 const MEM = RULES.memory;
 
@@ -60,13 +61,13 @@ export function link(P) {
       feel(P, r);
     } else if (
       r.who === 'man' &&
+      !r.shaken && // he has been talked out of who it was (game/people.js answered)
       r.src !== 'told' &&
       r.src !== 'heard' &&
       knowsWho(P) &&
-      (r.face > MEM.strangerLinkedAboveFace ||
-        (r.sure > MEM.strangerLinkedAboveSure && m.fam > MEM.strangerLinkedAboveFamiliarity))
+      r.rung >= A_FACE // a face seen once is matched later: 'that's the man' (2.2.2); a shape or a coat never is
     ) {
-      r.who = r.face > MEM.linkedAsTomAboveFace ? 'tom' : 'owner';
+      r.who = 'tom';
       r.linked = 1;
       feel(P, r);
     }
@@ -94,6 +95,7 @@ export function remember(P, E, m) {
     r.sure = Math.max(r.sure, m.sure);
     r.heat = Math.min(1, Math.max(r.heat, m.heat) + MEM.heatAddedWhenSeenAgain);
     if (m.src === 'saw' && r.src === 'told') r.src = 'saw';
+    r.rung = Math.max(r.rung || 0, m.rung || 0);
     if (!was && attached(r)) feel(P, r);
     return r;
   }
@@ -107,7 +109,7 @@ export function remember(P, E, m) {
     t: G.t,
     said: false,
     hop: m.hop || 0,
-    face: m.face || 0,
+    rung: m.rung || 0,
   };
   mind.mem.push(r);
   mind.by[E.id] = r;
@@ -147,7 +149,7 @@ export function act(kind, x = {}) {
       if (s.see) witness(P, E, s, T);
       else if (s.hear && k.loud && !s.asleep) {
         tally('heard');
-        remember(P, E, { src: 'heard', who: 'man', sure: MEM.heardSure, heat: MEM.heardHeat });
+        remember(P, E, { src: 'heard', who: 'man', sure: FOLK.fns.sureOf(A_NOISE), heat: MEM.heardHeat, rung: A_NOISE });
         P.alert = { x: T.x, z: T.z, t: MEM.alertLastsRealSeconds };
       } else if (s.hear && s.asleep && k.loud) P.wake = 1;
     }
@@ -163,7 +165,7 @@ export function act(kind, x = {}) {
 function partyTo(P, E) {
   const who = knowsWho(P) || P.mind.fam > MEM.partyNamesHimAboveFamiliarity ? 'tom' : 'man';
   const heat = clamp(KINDS[E.kind].sev + MEM.heatAddedToSeverity, 0, 1);
-  remember(P, E, { src: 'self', who, sure: 1, heat, face: MEM.partyFace });
+  remember(P, E, { src: 'self', who, sure: 1, heat, rung: who === 'tom' ? KNOWN : A_FACE });
   P.mind.fam = clamp(P.mind.fam + MEM.partyFamiliarityGain, 0, 1);
   if (!E.party) E.party = [];
   E.party.push(P.id);
@@ -184,6 +186,13 @@ export function seed(kind, ids, x = {}) {
       });
   }
   return E;
+}
+
+// A memory from a save made before 24 December 2026 kept a score of the face in place of the rung: it is read as the
+// rung it stood for, and a face score is no longer kept.
+export function keptRung(m) {
+  if (m.rung === undefined) m.rung = m.src === 'told' ? 0 : m.src === 'heard' ? A_NOISE : m.who === 'tom' || m.who === 'owner' ? KNOWN : m.who === 'coat' || m.who === 'cab' ? A_MARK : m.face > MEM.oldFaceScoreIsAFaceAbove ? A_FACE : A_SHAPE;
+  delete m.face;
 }
 
 // ---------- the Ledger: only what Tom himself has seen and heard ----------

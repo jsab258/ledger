@@ -154,7 +154,6 @@ function frontedUp(E) {
 }
 // ---- after a deed, people near look; one gathers and drifts back (2.5.3) ----
 const DEEDS = { shove: 1, strike: 1, threat: 1 };
-const GATHER = { P: null, until: 0 };
 function afterDeed(E) {
   if (!DEEDS[E.kind] || G.tom.space !== 'street') return;
   const t = G.tom;
@@ -170,19 +169,20 @@ function afterDeed(E) {
       nearest = P;
     }
   }
-  if (nearest && !GATHER.P) {
+  const x = X('book');
+  if (nearest && !x.gather) {
     // one comes a few steps nearer to see, stands, and goes back to what he was doing
     const k = Math.max(0, (nd - T.gathersNoNearerThanMetres) / nd);
-    GATHER.P = nearest;
-    GATHER.until = G.played + T.gathersForRealSeconds;
-    GATHER.from = [nearest.x, nearest.z];
+    x.gather = { who: nearest.id, until: G.played + T.gathersForRealSeconds }; // in the save: he stood there for good after a load (until 24 December 2026)
     goToPoint(nearest, nearest.x + (t.x - nearest.x) * k, nearest.z + (t.z - nearest.z) * k);
   }
 }
 function gatherStep() {
-  if (!GATHER.P || G.played < GATHER.until) return;
-  const P = GATHER.P;
-  GATHER.P = null;
+  const x = X('book');
+  if (!x.gather || G.played < x.gather.until) return;
+  const P = G.people[x.gather.who];
+  x.gather = null;
+  if (!P) return;
   P.hold = false;
   P.hurry = 1;
   P.goalKey = null; // back to his own routine
@@ -225,9 +225,8 @@ function staging(x) {
 
 register({
   id: 'book',
-  fresh: () => ({ fin: 0, said: 0, saidAt: 0, shown: 0, purse: {}, looked: {}, paidIn: {}, darren: null}),
+  fresh: () => ({ fin: 0, said: 0, saidAt: 0, shown: 0, purse: {}, looked: {}, paidIn: {}, darren: null, gather: null }),
   loaded(x) {
-    GATHER.P = null;
     // the first night's people are where the staging has them after a load too (a save holds no routine overrides)
     if (staging(x)) placeAll();
     // Darren pays in what he hears: it is his own way with the debt, raised in his own words

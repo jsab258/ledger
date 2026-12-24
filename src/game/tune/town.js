@@ -2,16 +2,13 @@
 export const TUNE = {
   // the act hook's killing family: the crime level of a killing (kinds.js: 0 none, 1 minor, 2 violence, 3 killing; A2, B-050)
   killingFromCrimeLevel: 3,
-  // how the prototype's memory of a sighting reads as the real town's rung (BRIDGE.md, "the bridge's reading")
-  faceRungAboveFaceScore: 0.2,
-  rungRecognised: 4,
-  rungFace: 3,
-  rungMark: 2,
-  rungSilhouette: 1,
+  rungRecognised: 4, // the compiled town's last rung
   certaintyAtLeast: 0.05, // the town refuses a certainty of nought
   toldHeatShareOfSeverity: 0.8, // a story the town passed to somebody is this hot in the prototype's show of it
   toldHeatAdded: 0.1,
   readsTheTownEveryGameMinutes: 6, // the town's own round
+  // the two of the page whose file has another name than the page calls them by (the rest: the cast's id, or the name)
+  personFileOf: { ellis: 'carol_ellis', pc: 'pc_ibbotson' },
   whereaboutsKeptRounds: 4000, // the longest record of where people stood, in rounds: over two weeks, as the town's own longest catch-up
   ellisComesWithinGameHoursOfTheTownSayingSo: 30,
   quayStreetMickeysAboveZMetres: 24,

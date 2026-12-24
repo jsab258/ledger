@@ -29,7 +29,7 @@ function newest(dir) {
 }
 async function bundle() {
   // the entry names the town by ../../src: for a town elsewhere it is written out with that town's own path
-  let entry = path.join(HERE, 'entry.js');
+  let entry = path.join(HERE, REPO === path.resolve(HERE, '..', '..') ? 'entry.js' : 'entry-before.js');
   if (REPO !== path.resolve(HERE, '..', '..')) {
     fs.mkdirSync(OUT, { recursive: true });
     const there = path.join(OUT, 'entry-' + createHash('sha256').update(REPO).digest('hex').slice(0, 8) + '.js');
@@ -115,29 +115,35 @@ export function stepTown(dt = L.STEP_SECONDS) {
   L.gameStep(dt);
 }
 /** Game minutes gone by with Frank out of the way, as a sleep or a night at the station. */
+const SECONDS_A_MINUTE = L.SECS_PER_HOUR / 60;
 export function passTown(minutes, hidden = true) {
   const end = G.t + minutes;
   while (G.t < end - 1e-9) {
+    const t = G.t;
     L.advanceTo(Math.min(end, G.t + 5), hidden);
+    G.played += (G.t - t) * SECONDS_A_MINUTE; // as if he had waited it out: what stands about for so many seconds goes home
     L.gameStep(0);
   }
 }
-export async function saveTown() {
-  return JSON.stringify(L.serialize());
+export function saveTown() {
+  G.hooks.timersState = () => ({ story: L.storyTimers() });
+  return L.serialize();
 }
-export async function loadTown(text, seed = 1990) {
-  L.install(globalThis, seed, L.CLOCK_OPTIONS);
+/** A saved week opened again, in the order of main.js loadWeek(). */
+export async function loadTown(text) {
+  const o = JSON.parse(text);
+  L.install(globalThis, o.seed ?? 1990, L.CLOCK_OPTIONS);
   L.R.f = () => L.chance('world').next();
-  const o = L.convertSave(JSON.parse(text));
   L.resetState();
   L.initEnv(() => G.tom.ang);
-  L.restore(o);
-  L.gameLoaded();
+  const got = L.restore(text);
+  if (!got) throw new Error('the save was refused');
   L.initPeople();
-  if (o.people) L.unpackPeople(o.people);
-  if (o.clock) L.restoreClock(o.clock);
+  L.unpackPeople(got.people, [...G.named, ...G.crowd]);
   L.gameLoaded();
   await L.TOWN.townReady();
-  L.setPaused(false, 'evening-town');
+  L.restoreClock(got.clock);
+  if (got.timers && got.timers.story) L.restoreStoryTimers(got.timers.story);
+  G.story.phase = 'play';
   return L;
 }
