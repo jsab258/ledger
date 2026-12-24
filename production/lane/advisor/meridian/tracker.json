@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-24T22:12+01:00",
+ "updated": "2026-12-24T22:18+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
@@ -113,21 +113,21 @@
   },
   {
    "where": "cloud",
-   "state": "running",
-   "at": "2026-12-24T17:10",
+   "state": "done",
+   "at": "2026-12-24T22:15",
    "steps": [],
    "name": "Typed talk, and the quiet evening",
-   "what": "Over a whole typed evening 66 of 100 answers fit, before 57. Words can no longer hit anybody. Next: Thursday, when your own story comes back to you wrong and you can use it."
+   "what": "Of 629 typed sentences in three whole evenings 75 in 100 were answered fittingly, before 58. 827 new lines, all faults of the new players mended. Live answers come on top of it."
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [
     "2.1"
    ],
    "name": "The Hook in the real game",
-   "what": "It stands in the real game and can be driven: 110 to 126 pictures a second when nothing else runs. A first judge named 35 faults, the worst are being mended.",
-   "at": "2026-12-24T17:10"
+   "what": "The whole harbour quarter can be driven, no standstill in a lap by day or at dusk. Back Parade is finished as the pattern for the other roads; its pictures come to you in the morning. The testers play it before you do.",
+   "at": "2026-12-24T22:15"
   },
   {
    "where": "pc",
@@ -416,7 +416,7 @@
     {
      "id": "2.1",
      "order": 8,
-     "state": "running",
+     "state": "next",
      "name": "The long loop",
      "plays": "A lap of a mile round the Hook in your cab: six roads at their true size, houses still plain.",
      "parts": [
