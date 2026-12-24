@@ -141,3 +141,15 @@ Lessons of the autumn, branch lane-2026-11:
 5. Wet ground is two layers; one film looks like milk: production/research/street-wear/WET-GROUND-METHOD-2026-10-29.md.
 6. Nothing is multiplied before he approves one complete sample in the game: Back Parade is that sample.
 
+## tinker (job 16)
+
+All on github.com/jsab258/ledger, branch lane-2026-11.
+
+1. 82 stories players tell were read on 23 November (none from GTA VI): production/research/lane/aaa-studies/PLAYERS-STORIES.md. What came back later came from people who remember (10 of 21) and from witnesses (7 of 21); stunts with cars and bodies came back in none of 13. Do not read them again; add to them.
+2. The questions: production/lane/blueprint/questions, QUESTIONS.csv (996), QUESTIONS-WHOLEGAME.csv (350), gap-sweep-2026-12/GAP-QUESTIONS.csv (300), angles/. Among their angles were already a GTA veteran, a streamer, a breaker and a speedrunner. Search them before you call anything new.
+3. The general rules G01 to G32: questions/RULES.md and RULES-WHOLEGAME.md; what binds: BLUEPRINT-12-general-rules.md. One rule that answers a kind beats a hundred answers.
+4. Smell plays no part today except a body after days (combat/COMBAT-SYSTEM.md, CS-29): a decision, so a proposal to change it needs its reason.
+5. How AI players are made and what they cannot do: production/research/lane/AI-PLAYTESTING-METHODS-2026-11-20.md (aims, not moods; three in ten of their fault reports are wrong; a loop is found after twenty steps without progress) and thursday-2026-12-24/PLAYERS.md. They are too well behaved: the owner found in ten minutes what fourteen of them missed.
+6. When a moment counts: production/lane/story/frame/EMERGENT-MEASURE.md (he chose, it could have gone otherwise, a named person was there, it came back).
+7. Never shown as a list or a table to the player (his word, 24 December): what comes back comes back in play.
+

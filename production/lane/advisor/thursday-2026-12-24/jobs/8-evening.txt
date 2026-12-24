@@ -1,4 +1,4 @@
-/goal The whole evening is played in the game, from Wednesday five o'clock to Sheila's count on Thursday, with every finished part of the other sessions in it. Met only when a fresh player who knows nothing (a helper with pad input) has gone through it three times without a fault, three different ways, REPORT.md stands and PLAY.bat starts it; or after 30 hours of work (print the clock and the hours after every turn). Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+/goal The whole evening is played in the game, from Wednesday five o'clock to Sheila's count on Thursday, with every finished part of the other sessions in it. Met only when a fresh player who knows nothing (a helper with pad input) has gone through it three times without a fault, three different ways, REPORT.md stands and PLAY.bat starts it; or after 30 hours of work (print the clock and the hours after every turn). You decide alone. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
 Save this text as BRIEF.md, read it again after every summary; keep NOTES.md. First of all read your block in ..\SOLVED.md; it binds you.
 
@@ -17,7 +17,7 @@ ORDER, each playable before the next:
 
 MEASURE after every part: 60 pictures a second on 3440 x 1440 as the game is set, eight people near, dusk, nine at night, in the car with a fare talking.
 
-JUDGE after 4 and after 6 as ..\PLAYERS.md says (read it first): two fresh pairs of eyes, the hands program, a breaker. Ask: what happened tonight and why, who knows what about you, where were you lost, what bored you. Mend what both name.
+JUDGE after 4 and after 6 as ..\PLAYERS.md says (read it first): eyes twice, hands, breaker, and a tinkerer with ..\tinker\EVENING-LIST.md. Ask: what happened tonight and why, who knows what about you, where were you lost, what bored you. Mend what both name.
 
 Keep the last three builds that start, and STATE.md after each part: what can be played, what is rough, what comes next.
 
