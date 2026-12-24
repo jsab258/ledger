@@ -1,4 +1,5 @@
 <title>The Meridian Line</title>
+<meta name="claude:search" content="Progress page of the game LEDGER, drawn as a railway line with six stations. It shows the jobs being built now, every step with its state (done, being built, next, ahead), what one piece costs in hours the first and the latest time, and what can be played today. Read only, kept current from a small database.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,319 +21,362 @@
   --paper:#0F1517; --surface:#172022; --ink:#E3EBE8; --muted:#92A29E; --rule:#2B3739; --track:#25302F;
   --line:#3DB4A7; --brick:#E37450; --ok:#5DC28A; color-scheme:dark;
 }
-*{box-sizing:border-box}
+*,*::before{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--display)}
-.wrap{max-width:720px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:24px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-h1,h2{margin:0;text-wrap:balance}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--display);overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:24px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;scroll-margin-top:16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
 h1{font:800 clamp(30px,8vw,44px)/1 var(--display);letter-spacing:-.01em}
-h2{font:800 20px/1.2 var(--display)}
+h2{font:800 22px/1.2 var(--display)}
+h3{font:700 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted)}
+a{color:var(--line);font-weight:700}
 .kicker{font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--line)}
-.small{font-size:13.5px;color:var(--muted);margin:0}
-.card{background:var(--surface);border:1px solid var(--rule);padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:end}
-.num{font:700 clamp(64px,20vw,96px)/.9 var(--mono);font-variant-numeric:tabular-nums;color:var(--line)}
-.num small{font-size:.32em;color:var(--muted);margin-left:4px}
-.hero p{margin:0;font-size:15px}
-.hero .st{grid-column:1 / -1;color:var(--muted);font-size:14.5px}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px;align-items:center}
-.bar b{font:700 14px/1 var(--mono);color:var(--line)}
-.bar .nm{font-weight:600;font-size:15px}
-.bar .pc{font:700 13px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
-.bar .tr{grid-column:2 / -1;height:12px;background:var(--track);position:relative;overflow:hidden}
-.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--line)}
-.bar .wh{grid-column:2 / -1;font-size:13px;color:var(--muted);margin-top:-2px}
-.lines{display:grid;gap:8px;margin:0}
-.lines div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:baseline}
-.lines dt{font:700 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brick)}
-.lines dd{margin:0;font-size:15px}
-.gates{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:flex-start}
-.gate{display:grid;justify-items:center;gap:5px;flex:1 1 56px;min-width:56px;text-align:center}
-.gate i{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);background:var(--surface);display:block}
-.gate.passed i{background:var(--line)}
+.small{font-size:14px;color:var(--muted)}
+.old{color:var(--brick);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--rule);padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+.head{font:600 clamp(19px,5.2vw,24px)/1.32 var(--display);text-wrap:pretty}
+
+/* the line across the top: six stations */
+.gates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.gates::before{content:"";position:absolute;top:9px;height:5px;left:calc(100%/12);right:calc(100%/12);background:var(--line)}
+.gate{display:grid;justify-items:center;gap:6px;text-align:center;color:var(--ink);text-decoration:none;font:700 11.5px/1.2 var(--mono);padding-bottom:8px;position:relative}
+.gate i{width:23px;height:23px;border-radius:50%;border:4px solid var(--line);background:var(--surface);display:block}
+.gate.done i{background:var(--line)}
 .gate.here i{border-color:var(--brick);background:var(--brick)}
-.gate span{font:700 11px/1.2 var(--mono);letter-spacing:.04em}
-.gate small{font-size:11.5px;color:var(--muted);line-height:1.25}
-.allow{margin:0;font-size:14.5px;border-left:3px solid var(--line);padding-left:10px}
-.pic{margin:0;display:grid;gap:6px}
-.pic img{width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--track)}
-.pic .none{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;background:var(--track);color:var(--muted);font-size:14px;padding:16px;text-align:center}
-.asks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ask{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--brick);padding:12px 14px;display:grid;gap:6px;min-width:0}
-.ask p{margin:0}
-.ask .url{font:400 12px/1.35 var(--mono);color:var(--muted);overflow-wrap:anywhere}
-.ask a{color:var(--line);font-weight:700}
+.gate.begun i{border-color:var(--brick)}
+.gate.here{color:var(--brick)}
+.lines{display:grid;gap:8px;margin:0}
+.lines div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:baseline}
+.lines dt{font:700 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brick)}
+.lines dd{margin:0;font-size:15.5px}
+
+/* jobs */
+.jobs{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .live{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.live li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--rule);font-size:14.5px}
-.live li.msg{display:block;color:var(--muted);font-size:14px}
-.chip{font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 6px;border:1px solid var(--rule);color:var(--muted);text-align:center}
-.chip.running{background:var(--line);border-color:var(--line);color:var(--surface)}
-.chip.failed{background:var(--brick);border-color:var(--brick);color:var(--surface)}
-.live .lt{font:400 12.5px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
-#liveAllow{justify-self:start;font:700 14px/1 var(--display);padding:0 12px;border:1px solid var(--line);color:var(--line);background:transparent;min-height:40px;cursor:pointer}
-.days{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--rule)}
-.day .dd{font:700 13px/1.25 var(--mono)}
-.day .dd small{display:block;font-weight:400;color:var(--muted)}
-.day.today{background:var(--surface);box-shadow:inset 4px 0 0 var(--brick);padding-left:10px}
-.day.today .dd{color:var(--brick)}
-.day.past{opacity:.55}
-.its{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.4;min-width:0}
-.its li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:baseline}
-.who{font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 5px;border:1px solid var(--rule);color:var(--muted);text-align:center;white-space:nowrap}
-.who.cloud{border-color:var(--line);color:var(--line)}
-.who.you{background:var(--brick);border-color:var(--brick);color:var(--surface)}
-.who.acct2{border-style:dashed}
+.live li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:2px 12px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.live b{font-size:16px;line-height:1.35}
+.live .nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.live .lt{font:400 12.5px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+.live .wh{grid-column:2;font-size:14.5px;line-height:1.42;color:var(--muted)}
+.live li.done b{font-weight:600;color:var(--muted)}
+.chip{font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 0 5px;border:1px solid var(--rule);color:var(--muted);text-align:center;margin-top:2px}
+.chip.running{background:var(--brick);border-color:var(--brick);color:var(--surface)}
+.chip.stopped{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.chip.done{border-color:var(--ok);color:var(--ok)}
+
+/* parts, counted */
+.sbar{display:flex;gap:2px;height:14px}
+.sbar i{display:block;min-width:3px}
+.k0{background:var(--line)}
+.k1{background:repeating-linear-gradient(135deg,var(--line) 0 3px,color-mix(in srgb,var(--line) 26%,var(--surface)) 3px 7px)}
+.k2{background:color-mix(in srgb,var(--muted) 42%,var(--surface))}
+.k3{background:var(--surface);box-shadow:inset 0 0 0 1px var(--muted)}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px;line-height:1.35}
+.key li{display:grid;grid-template-columns:18px 38px minmax(0,1fr);gap:8px;align-items:baseline}
+.key i{width:18px;height:12px;display:block}
+.key b{font:700 14px/1.3 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* the line itself: stations, and their steps as small stops on the same line */
 .road{list-style:none;margin:0;padding:0}
-.sys{display:grid;gap:10px}
-.sys .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
-.sys .nm{font-size:15px;min-width:0}
-.sys .ct{font:600 12.5px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
-.sys .sbar{grid-column:1/3;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
-.sys .sbar i{display:block;height:100%;background:var(--ok)}
-.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}
-.steps .sid{font:700 13px/1.4 var(--mono);color:var(--muted)}
-.steps .stt{font-size:15px;min-width:0}
-.steps .sw{grid-column:2/4;font-size:12.5px;color:var(--muted)}
-.steps .sx{font:600 12px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
-.steps li.done .sid{color:var(--ok)} .steps li.done .stt{color:var(--muted)}
-.steps li.here{background:color-mix(in srgb,var(--brick) 10%,transparent)} .steps li.here .sid{color:var(--brick)}
-.steps li.next .sid{color:var(--line)}
-.steps .grp{display:block;padding:14px 0 4px;font:800 13px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
-.stop{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding-bottom:14px}
+.stop{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding-bottom:22px;scroll-margin-top:16px}
 .stop::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:5px;background:var(--line)}
 .stop:first-child::before{top:10px}
 .stop:last-child::before{bottom:auto;height:10px}
-.stop i{width:20px;height:20px;border-radius:50%;border:4px solid var(--line);background:var(--surface);position:relative;z-index:1;margin-top:1px;display:block;justify-self:center}
-.stop.done i{background:var(--line)}
-.stop.here i,.stop.next i{border-color:var(--brick)}
-.stop.here i{background:var(--brick)}
-.stop b{display:block;font-size:15.5px}
-.stop span{font-size:13.5px;color:var(--muted)}
-.ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
-details{border-top:1px solid var(--rule)}
-summary{cursor:pointer;padding:12px 0;font:800 18px/1.2 var(--display)}
-summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
-.waits{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:0}
-.waits li{padding:8px 0;border-bottom:1px dashed var(--rule);font-size:14.5px;line-height:1.4;display:grid;gap:2px}
-.waits .u{font-size:13px;color:var(--muted)}
-footer{border-top:1px solid var(--rule);padding-top:12px}
-.err{color:var(--brick);font-weight:600}
+.stop:last-child:has(details[open])::before{height:auto;bottom:22px}
+.stop>i{width:24px;height:24px;border-radius:50%;border:5px solid var(--line);background:var(--paper);position:relative;z-index:1;margin:1px 0 0 1.5px;display:block}
+.stop.done>i{background:var(--line)}
+.stop.begun>i,.stop.here>i{border-color:var(--brick)}
+.stop.here>i{background:var(--brick)}
+.stop>div{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+.sthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sthead b{font:800 20px/1.25 var(--display)}
+.sthead span,.sx{font:700 12px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.stop.here .sthead span,.stop.begun .sthead span{color:var(--brick)}
+.goal{font-size:15.5px;line-height:1.45}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:700 15px/1.2 var(--display);color:var(--line);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border:solid var(--line);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 3px 0 2px}
+details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.steps li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:"";position:absolute;left:-33px;top:15px;width:13px;height:13px;border-radius:50%;border:3px solid var(--line);background:var(--paper)}
+.steps li.done::before{background:var(--line)}
+.steps li.running::before{background:var(--brick);border-color:var(--brick)}
+.steps li.next::before{border-color:var(--brick)}
+.steps b{font-size:16px;line-height:1.35}
+.steps .pl,.steps .nt,.steps .pt{grid-column:1 / -1}
+.steps .pl{font-size:14.5px;line-height:1.42}
+.steps .nt{font-size:14px;line-height:1.42;font-weight:600}
+.steps .pt{font-size:13px;line-height:1.4;color:var(--muted)}
+.steps .running .sx,.steps .next .sx{color:var(--brick)}
+.steps .done .sx{color:var(--ok)}
+.after{margin:0;padding-left:30px;display:grid;gap:4px;font-size:15px}
+.after::marker,.after li::marker{font-family:var(--mono);font-weight:700;color:var(--line)}
+
+/* speed */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.35}
+thead th{font:700 12px/1.3 var(--mono);color:var(--muted);border-bottom-color:var(--ink)}
+tbody th{font-weight:600}
+td b{display:block;font:700 17px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+td span{display:block;font-size:13px;color:var(--muted)}
+td .less{color:var(--ok);font-weight:600} td .more{color:var(--brick);font-weight:600}
+
+.asks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ask{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--brick);padding:12px 14px;display:grid;gap:6px;min-width:0}
+.ask .url{font:400 12px/1.35 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.play b{font:800 18px/1.3 var(--display)}
+.play{gap:9px}
+footer{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:4px}
+@media (min-width:1000px){
+  .wrap{max-width:1040px}
+  .jobs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+  .card{padding:26px}
+  .gate{font-size:13px}
+  .stop{grid-template-columns:28px minmax(0,1fr);gap:20px}
+  .steps li::before{left:-41px}
+  .steps li{grid-template-columns:minmax(0,1fr) auto}
+  .key{grid-template-columns:1fr 1fr;gap:7px 28px}
+  .goal,.steps .pl,.steps .nt{max-width:72ch}
+}
 </style>
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="kicker">LEDGER &middot; the build</div>
+    <div class="kicker">LEDGER, the build</div>
     <h1>The Meridian Line</h1>
   </header>
 
-  <section class="card" aria-label="Stage 1 progress">
-    <div class="hero">
-      <div class="num" id="num">&ndash;</div>
-      <p><b id="stageName">Stage 1</b><br><span class="small">built and checked, out of 100</span></p>
-      <p class="st" id="status"></p>
-    </div>
-    <div class="bars" id="bars"></div>
+  <section class="card" aria-label="Where the line stands">
+    <p class="head" id="headline"></p>
+    <nav class="gates" id="gates" aria-label="The six stations"></nav>
     <dl class="lines">
-      <div><dt>Now</dt><dd id="now"></dd></div>
-      <div><dt>Next</dt><dd id="next"></dd></div>
-      <div><dt>Finish</dt><dd><span id="eta"></span><br><span class="small" id="etaBasis"></span></dd></div>
+      <div><dt>Steps</dt><dd id="count"></dd></div>
+      <div><dt>For you</dt><dd id="you"></dd></div>
     </dl>
-    <div class="gates" id="gates" aria-label="Gates"></div>
-    <p class="allow" id="allow"></p>
-    <figure class="pic" id="pic"></figure>
-    <p class="small" id="labs" hidden></p>
+    <p class="small" id="fresh"></p>
   </section>
 
-  <section style="display:grid;gap:10px" id="needsSec" hidden>
-    <h2>Needs you</h2>
+  <section>
+    <h2>Being built right now</h2>
+    <div class="jobs" id="jobs"></div>
+  </section>
+
+  <section>
+    <h2>The six stations</h2>
+    <p>One game that grows. A step counts as done only when you have played it or a job's report proves it.</p>
+    <p id="partsNote"></p>
+    <div class="sbar" id="allBar" role="img"></div>
+    <ul class="key" id="key"></ul>
+    <ol class="road" id="road" style="margin-top:14px"></ol>
+    <div id="afterBox" style="display:grid;gap:8px">
+      <h3>What starts after that, in this order</h3>
+      <ol class="after" id="after"></ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>What one piece costs us</h2>
+    <p>Your principle: once the bottlenecks are solved, the work must get much faster, with less waste, never at the cost of quality, and nothing is built twice. This table shows whether it does. About how many hours of work, checks included.</p>
+    <table>
+      <thead><tr><th scope="col">Piece</th><th scope="col">First time</th><th scope="col">Latest time</th></tr></thead>
+      <tbody id="speed"></tbody>
+    </table>
+    <p class="small">An empty field: no second time on record yet. Every finished job adds its own.</p>
+  </section>
+
+  <section id="needs">
+    <h2>What waits for you</h2>
+    <p id="noNeeds">Nothing.</p>
     <ul class="asks" id="asks"></ul>
   </section>
 
-  <section style="display:grid;gap:10px">
-    <h2>Running now</h2>
-    <ul class="live" id="live"><li class="msg">Loading...</li></ul>
-    <button type="button" id="liveAllow" hidden>Show live status</button>
+  <section>
+    <h2>What you can play today</h2>
+    <div class="card play" id="play"></div>
   </section>
 
-  <section style="display:grid;gap:10px">
-    <h2>This week</h2>
-    <p class="small">The build runs its steps in order, non-stop, one after another. The days below are only estimates of when each step lands, not tasks fixed to a day.</p>
-    <ul class="days" id="days"></ul>
+  <section>
+    <h2>The old 65 steps</h2>
+    <p id="old"></p>
   </section>
 
-  <section style="display:grid;gap:10px">
-    <h2>The order</h2>
-    <ol class="road" id="road"></ol>
-  </section>
-
-  <section style="display:grid;gap:10px">
-    <h2>The systems</h2>
-    <p class="small" id="sysNote">Everything stage 1 must build, by system, from its coverage table: each bar is how much of that system's work has passed its checks.</p>
-    <div class="sys" id="systems"></div>
-  </section>
-
-  <section style="display:grid;gap:10px">
-    <h2>The 60 steps</h2>
-    <p class="small" id="stepsNote">In build order. A share is the step's part of stage 1, out of 100. Done steps are green, the step being built is marked, and the next is in blue.</p>
-    <ul class="steps" id="steps"></ul>
-  </section>
-
-  <section style="display:grid;gap:10px">
-    <h2>When the cost gets checked</h2>
-    <ul class="ul" id="checks"></ul>
-  </section>
-
-  <details>
-    <summary>Waiting list</summary>
-    <ul class="waits" id="waits"></ul>
-  </details>
-
-  <footer><p class="small" id="updated"></p></footer>
+  <footer><p class="small" id="foot"></p></footer>
 </div>
 
+<script type="application/json" id="copy">{"shape": 2, "updated": "2026-12-24T09:19+01:00", "headline": "The line stands at the first of six stations, the evening: its words are being mended now, and its game part starts as soon as the folders on your PC are tidied.", "jobs": [{"where": "pc", "state": "running", "at": "2026-12-24T08:49", "steps": [], "name": "One folder instead of nine", "what": "All LEDGER folders move into one, with one start file for you."}, {"where": "pc", "state": "waiting", "wait": "after the tidying", "steps": ["1.1"], "name": "The night at the window", "what": "The window, the witness, the constable, the morning after, in the joined game. First it hunts the jerk at the first flick and the dropped pictures in a crash."}, {"where": "pc", "state": "waiting", "wait": "after the tidying", "steps": ["1.6"], "name": "Clothes with Kiln", "what": "Frank's jacket first, Kiln against today's way; the better one stays."}, {"where": "pc", "state": "waiting", "wait": "after the tidying", "steps": ["1.2"], "name": "Seven people", "what": "Ada, Peart, Rita, Jason, Danny, Brenda and Pauline, whole bodies."}, {"where": "pc", "state": "waiting", "wait": "for a free place", "steps": ["1.2"], "name": "Voices", "what": "Three voices for each of eleven people on one page, for your ear."}, {"where": "pc", "state": "waiting", "wait": "after the people", "steps": ["3.12"], "name": "Guns, in one go", "what": "Made the way the driving was made: range, menace, a fight with cover, one shot in the street."}, {"where": "pc", "state": "waiting", "wait": "after the guns", "steps": ["1.7"], "name": "The street", "what": "Twenty people, livelier movement, more sound."}, {"where": "pc", "state": "waiting", "wait": "after the clothes", "steps": ["1.5"], "name": "Frank, close to", "what": "Face, skin, eyes, hands and shoes."}, {"where": "cloud", "state": "running", "at": "2026-12-24T07:49", "steps": ["1.1"], "name": "The evening's words", "what": "Typed talk understood nine times in ten, the empty hours filled, two new first players."}, {"where": "cloud", "state": "running", "at": "2026-12-24T07:49", "steps": ["2.2"], "name": "The town's own rules", "what": "Our town takes over the evening's rules; people must meet before they can tell."}, {"where": "cloud", "state": "running", "at": "2026-12-24T08:23", "steps": ["3.2", "3.3"], "name": "Stolen cars and police", "what": "Taking a car, being stopped, being chased, on the real driving, still without a picture."}, {"where": "cloud", "state": "running", "at": "2026-12-24T08:29", "steps": ["2.1"], "name": "The whole Hook", "what": "Streets and houses from our map by code. One finished road comes to you before the others are dressed."}, {"where": "cloud", "state": "running", "at": "2026-12-24T09:11", "steps": [], "name": "The notebook", "what": "What we learned about making the game goes into the recipe."}, {"where": "cloud", "state": "done", "at": "2026-12-24T09:03", "steps": [], "name": "The new building list", "what": "Checked against the whole blueprint: six pieces, 78 steps."}, {"where": "pc", "state": "done", "at": "2026-12-24T08:52", "steps": [], "name": "The starter", "what": "Jobs now start by themselves on your PC, three at a time. No more pasting."}, {"where": "pc", "state": "done", "at": "2026-12-24T07:25", "steps": [], "name": "The night run", "what": "One joined game; the steering jerk much smaller, not gone; new hair for Frank; Constable Haigh."}], "parts_total": 1040, "pieces": [{"id": "1", "name": "The evening", "short": "Evening", "goal": "One evening in October 1990. You do something, somebody sees it, and the town makes something of it that you did not order.", "steps": [{"id": "1.1", "order": 1, "state": "running", "name": "The night at the window", "plays": "Wednesday seven in the evening to Thursday nine: the pawnshop window, whoever saw it, the constable's knock, the morning after.", "parts": [16, 11, 16, 1], "note": "So far only its words, in the cloud. The game part starts when the tidying on your PC is done."}, {"id": "1.2", "order": 2, "state": "next", "name": "Seven faces, eleven voices", "plays": "Ada, Peart, Rita, Jason, Danny, Brenda and Pauline from near and far, and one page with three voices for each of eleven people.", "parts": [6, 3, 0, 1], "yes": true, "note": "Two jobs wait on your PC: the people and the voices."}, {"id": "1.5", "order": 3, "state": "next", "name": "Frank, close to", "plays": "Frank from half a metre in four lights, today's beside the new one.", "parts": [1, 0, 0, 1], "note": "Its job waits on your PC."}, {"id": "1.7", "order": 4, "state": "next", "name": "A street with people in it", "plays": "The evening street with twenty people, livelier movement and more sound, old and new one after the other.", "parts": [2, 0, 0, 1], "note": "Its job waits on your PC."}, {"id": "1.6", "order": 5, "state": "next", "name": "Clothes that move", "plays": "Frank's jacket with folds that change as he walks; then the constable's tunic and clothes for Ada, Rita and Danny.", "parts": [0, 1, 0, 1], "note": "Its job waits on your PC."}, {"id": "1.3", "order": 6, "state": "ahead", "name": "The evening, from five to a quarter past five", "plays": "All of it: two fares, Darren, Danny's twenty pounds, the last fare, Sheila's count, eighteen or short.", "parts": [5, 11, 0, 1]}, {"id": "1.4", "order": 7, "state": "ahead", "name": "Danny's car", "plays": "It stands across the rank. Drive it round the corner, to the edge of the quay, or into the dock. Your friends play the evening too.", "parts": [3, 1, 0, 3]}]}, {"id": "2", "name": "The real town", "short": "Town", "goal": "The whole Hook under it: fifteen roads and lanes, houses you can enter, and people who see you, remember it and tell others.", "steps": [{"id": "2.1", "order": 8, "state": "running", "name": "The long loop", "plays": "A lap of a mile round the Hook in your cab: six roads at their true size, houses still plain.", "parts": [7, 1, 2, 3], "yes": true, "note": "So far the streets and houses, made from our map by code, in the cloud."}, {"id": "2.2", "order": 9, "state": "running", "name": "The same night on the town's own rules", "plays": "The night at the window again, but now 57 people behind it see, remember and tell.", "parts": [1, 26, 3, 2], "note": "So far the rules, in the cloud. The joining needs your PC."}, {"id": "2.3", "order": 11, "state": "ahead", "name": "Who still knows on Sunday", "plays": "One deed on a Monday; then a page that shows, day by day, who knows it, from whom, and how sure they are.", "parts": [0, 30, 14, 2]}, {"id": "2.4", "order": 12, "state": "ahead", "name": "Every road, with traffic", "plays": "Drive anywhere: all fifteen roads and lanes, other cars on them, lamps at night, name plates at the corners.", "parts": [2, 2, 8, 2]}, {"id": "2.5", "order": 16, "state": "ahead", "name": "Five who belong here", "plays": "Kevin, Terry, Lee, Julie and Wayne. Pick one and follow them for a day.", "parts": [1, 3, 8, 2], "yes": true}, {"id": "2.20", "order": 17, "state": "ahead", "name": "Seven more who belong here", "plays": "Seven more regulars of Quay Street, each with a day of their own.", "parts": [0, 0, 2, 1]}, {"id": "2.6", "order": 18, "state": "ahead", "name": "The street by the hour", "plays": "The rank at eight, at noon, at six and at midnight; a face that knows something and shows it.", "parts": [8, 7, 18, 2]}, {"id": "2.7", "order": 19, "state": "ahead", "name": "Doors that open", "plays": "The caff, the grocer, the newsagent, Rita's, the ironmonger: nineteen rooms you walk into from the street.", "parts": [1, 3, 4, 2], "yes": true}, {"id": "2.8", "order": 20, "state": "ahead", "name": "A week's money", "plays": "Fares across the Hook, five debts in the book, the tin, the rent, the wash at Sheila's count.", "parts": [1, 16, 13, 2]}, {"id": "2.9", "order": 21, "state": "ahead", "name": "Seen and told, by anybody", "plays": "Break anything, anywhere. Whoever saw it does what is in them: rings the police, tells a friend, says nothing.", "parts": [1, 11, 7, 2]}, {"id": "2.10", "order": 22, "state": "ahead", "name": "Taken in", "plays": "Searched in the street, taken to the station, asked questions you can lie to, out again hours later.", "parts": [0, 9, 10, 2]}, {"id": "2.11", "order": 27, "state": "ahead", "name": "Talk to anybody on the street", "plays": "Type what you like to any of the twenty-three people who live there by then.", "parts": [0, 16, 11, 2]}, {"id": "2.12", "order": 28, "state": "ahead", "name": "The book, the map and the menus", "plays": "Sheila's Ledger, the folded paper map, saving, settings.", "parts": [0, 16, 7, 2]}, {"id": "2.13", "order": 29, "state": "ahead", "name": "Quay Street, finished", "plays": "Quay Street and Back Parade as they shall look, by day.", "parts": [7, 0, 1, 2]}, {"id": "2.14", "order": 30, "state": "ahead", "name": "Rain, dry and dark", "plays": "One day that goes from dry to rain and back to dry, and into the night, on every road.", "parts": [10, 3, 3, 2]}, {"id": "2.15", "order": 31, "state": "ahead", "name": "North Road and Chapel Lane", "plays": "The terraces where people live: a hundred front doors.", "parts": [2, 0, 1, 2]}, {"id": "2.21", "order": 32, "state": "ahead", "name": "Thirteen more neighbours", "plays": "The people behind the doors of North Road and Chapel Lane.", "parts": [0, 0, 2, 1]}, {"id": "2.16", "order": 33, "state": "ahead", "name": "Behind their doors", "plays": "Ada's front room, the flat above Mickey's, the chapel, the doctor, the snooker hall: thirty rooms.", "parts": [0, 0, 6, 2]}, {"id": "2.17", "order": 34, "state": "ahead", "name": "The basin and the docks", "plays": "The fish dock at dawn, the cold stores, the dock gate, the crane.", "parts": [0, 0, 3, 2]}, {"id": "2.18", "order": 39, "state": "ahead", "name": "Voices, and faces that speak", "plays": "Twenty-five more people you can hear, with mouths that move.", "parts": [1, 2, 2, 2], "yes": true}, {"id": "2.19", "order": 40, "state": "ahead", "name": "A day without a script", "plays": "A free Thursday in the whole Hook.", "parts": [2, 0, 1, 2]}]}, {"id": "3", "name": "Your hands", "short": "Hands", "goal": "Take a car and lose the police, fight, hide, break in, and hold a gun that is worth having.", "steps": [{"id": "3.12", "order": 7.5, "state": "next", "name": "The gun in the hand", "plays": "A revolver and a sawn-off shotgun: a range in a wharf yard, a man at gunpoint, a fight with cover, and one shot that a whole street hears.", "parts": [0, 1, 11, 2], "note": "Moved to the front on your word: its own job, beside the evening. It waits on your PC."}, {"id": "3.1", "order": 13, "state": "ahead", "name": "Two men take hold of each other", "plays": "Frank takes a man by the collar, shoves him against a wall, is thrown off. We tried it twice before and failed twice.", "parts": [1, 1, 2, 2]}, {"id": "3.2", "order": 14, "state": "running", "name": "A car that is not yours", "plays": "Any of five parked makes: force the door and drive away, stop one that moves, or pull the driver out.", "parts": [2, 3, 3, 2], "note": "So far only the rules, without a picture, in the cloud."}, {"id": "3.3", "order": 15, "state": "running", "name": "The blue lamp in the mirror", "plays": "A police car sees you and follows you round the loop. You lose it, or it stops you.", "parts": [2, 8, 4, 2], "note": "So far only the rules, without a picture, in the cloud."}, {"id": "3.5", "order": 24, "state": "ahead", "name": "Down the back lanes", "plays": "On foot from a constable: the ginnel, the low wall, a dark yard, or a hand on your collar.", "parts": [0, 7, 3, 2]}, {"id": "3.4", "order": 25, "state": "ahead", "name": "Somebody under the wheels", "plays": "Stop and help, or drive on. Both answers come back to you.", "parts": [2, 3, 0, 3]}, {"id": "3.6", "order": 26, "state": "ahead", "name": "The first fight", "plays": "Lee, on the quay, with people looking.", "parts": [2, 27, 9, 2], "yes": true}, {"id": "3.7", "order": 35, "state": "ahead", "name": "Two against one", "plays": "More men, a bat, a railing, the pockets of the man who is down.", "parts": [0, 6, 20, 2]}, {"id": "3.8", "order": 36, "state": "ahead", "name": "Hurt, and found", "plays": "A beating that lasts days, the hospital, a man who comes back for his own, somebody who finds a body.", "parts": [1, 6, 11, 2]}, {"id": "3.9", "order": 37, "state": "ahead", "name": "Unseen", "plays": "Past two watchers at night; behind a man; after a man, on foot and by car.", "parts": [0, 13, 4, 2]}, {"id": "3.10", "order": 38, "state": "ahead", "name": "In by the back door", "plays": "Rita's back room by a key, by the yard or by force; a drawer, a safe, and what the fence pays.", "parts": [1, 18, 8, 2]}, {"id": "3.11", "order": 49, "state": "ahead", "name": "Held, burnt, dressed up", "plays": "A man kept overnight in a locked room, a fire, a constable's tunic on Frank's back.", "parts": [0, 0, 13, 2]}]}, {"id": "4", "name": "The first week", "short": "Week", "goal": "Monday to Sunday without a gap, from the ferry to Sheila's question.", "steps": [{"id": "4.1", "order": 10, "state": "ahead", "name": "The first week in words", "plays": "Any day from Monday to Sunday on your phone, by choosing or typing.", "parts": [0, 3, 16, 1]}, {"id": "4.2", "order": 41, "state": "ahead", "name": "Monday", "plays": "Off the ferry with one suitcase; Sheila; the first fare; Ron with a dark coat; the landing after ten.", "parts": [0, 15, 2, 2]}, {"id": "4.3", "order": 42, "state": "ahead", "name": "Tuesday and Wednesday", "plays": "Five names who owe Mickey money, Lee who will not pay, and on Wednesday the evening you know.", "parts": [0, 9, 1, 2]}, {"id": "4.4", "order": 43, "state": "ahead", "name": "Thursday and Friday", "plays": "Ada's tea, Alison in the back of the cab, two appointments on one evening, the rent.", "parts": [2, 3, 4, 2]}, {"id": "4.5", "order": 44, "state": "ahead", "name": "The street's own week", "plays": "A van stuck in the lane, a row on a step, the radio in the caff, the paper with your deed in it.", "parts": [0, 11, 14, 2]}, {"id": "4.6", "order": 45, "state": "ahead", "name": "The weekend and Sheila's question", "plays": "Match day, the chapel, the shut shops, and \"So which is it going to be?\"", "parts": [0, 5, 5, 2]}, {"id": "4.7", "order": 46, "state": "ahead", "name": "Nine small stories", "plays": "People with a trouble of their own, found on foot.", "parts": [0, 1, 3, 2]}, {"id": "4.8", "order": 47, "state": "ahead", "name": "Every way through it", "plays": "Nothing for you to play: the week is tried by pad alone, unseen, by talk alone, and by one who says no to everything.", "parts": [0, 5, 10, 2]}, {"id": "4.9", "order": 48, "state": "ahead", "name": "The week, whole", "plays": "Monday to Sunday without a gap, saved and loaded anywhere.", "parts": [0, 2, 6, 2], "yes": true}]}, {"id": "5", "name": "The story", "short": "Story", "goal": "The whole story to all its ends, and a town that goes on afterwards.", "steps": [{"id": "5.1", "order": 23, "state": "ahead", "name": "Seven weeks in an hour", "plays": "One whole run of the story told on a page; press again for another.", "parts": [0, 2, 14, 1]}, {"id": "5.2", "order": 50, "state": "ahead", "name": "Men who do what you say, or not", "plays": "Julie at the wheel, Ron at your shoulder, a man sent to do something at night.", "parts": [0, 10, 9, 2]}, {"id": "5.3", "order": 51, "state": "ahead", "name": "The firm grows", "plays": "A third car and a fourth, a night desk, the ferry rank, the packing shift at half past five.", "parts": [2, 6, 5, 2]}, {"id": "5.22", "order": 52, "state": "ahead", "name": "The sixteen that business brings", "plays": "A shift manager, the other cab firm, an inspector and thirteen more, each at their own place.", "parts": [0, 0, 2, 1]}, {"id": "5.4", "order": 53, "state": "ahead", "name": "The other three, in the flesh", "plays": "The Widow's dock office, Agar's agency, Cammack's lock-ups, and the people who belong to them.", "parts": [0, 0, 4, 2]}, {"id": "5.5", "order": 54, "state": "ahead", "name": "What they do about you", "plays": "A look, a visit, pressure, a threat. Pay, refuse, or play one against the other.", "parts": [0, 9, 11, 2]}, {"id": "5.6", "order": 55, "state": "ahead", "name": "Week two", "plays": "The old firm's end, Ron's first lesson, Danny's six minutes, the ferry rank.", "parts": [0, 0, 2, 2]}, {"id": "5.7", "order": 56, "state": "ahead", "name": "Week three", "plays": "Mickey's locked office, the first wash, five early shifts, Customs at the gate at dawn.", "parts": [0, 0, 4, 2]}, {"id": "5.8", "order": 57, "state": "ahead", "name": "You are somebody", "plays": "The better coat, the door held open, the office that fills up, the boxing club.", "parts": [0, 9, 3, 2]}, {"id": "5.9", "order": 58, "state": "ahead", "name": "Ground, and paper", "plays": "Doors that pay you on Fridays, a front, a lease, a loan, a business of your own.", "parts": [0, 2, 15, 2]}, {"id": "5.10", "order": 59, "state": "ahead", "name": "Ellis's case", "plays": "DS Ellis at the counter, the office searched, two officers with a price.", "parts": [0, 3, 2, 2]}, {"id": "5.11", "order": 60, "state": "ahead", "name": "Somebody worth being honest for", "plays": "Tea, a walk, a lie that is found out; Alison, Danby, June; Ellis off duty.", "parts": [0, 3, 8, 2]}, {"id": "5.12", "order": 62, "state": "ahead", "name": "Week four: the Landing", "plays": "A day of looking, the last boat on the night of the fireworks, the first shot in the Hook.", "parts": [0, 5, 8, 2]}, {"id": "5.13", "order": 63, "state": "ahead", "name": "Week five: the squeeze", "plays": "Garbutt's read, Ron cornered, a hold-up, a street on edge.", "parts": [0, 2, 4, 2]}, {"id": "5.14", "order": 64, "state": "ahead", "name": "Week five: the night between", "plays": "The search, the line from the first Tuesday read back, Ron at the door.", "parts": [0, 0, 3, 2]}, {"id": "5.15", "order": 65, "state": "ahead", "name": "Week six: what you have left", "plays": "The yard, the Widow awake at four, then three heads at one table in Grace's back room.", "parts": [0, 3, 4, 2]}, {"id": "5.16", "order": 66, "state": "ahead", "name": "Week seven: the last afternoon", "plays": "The inspector reads the books, two quiet days, then one drive round the Hook that ends on the brow at four.", "parts": [0, 3, 2, 2]}, {"id": "5.17", "order": 67, "state": "ahead", "name": "Three closes and after", "plays": "The Kingdom, the Straight Life, Burn Both, or the morning boat; then the town goes on.", "parts": [0, 10, 7, 2]}, {"id": "5.18", "order": 68, "state": "ahead", "name": "The town in later weeks", "plays": "Forty-three more things that happen in the street, when you had stopped expecting them.", "parts": [0, 0, 6, 2]}, {"id": "5.19", "order": 69, "state": "ahead", "name": "Sixteen more small stories", "plays": "Debts, a boat's name, a lodger, a camcorder.", "parts": [0, 1, 3, 2]}, {"id": "5.20", "order": 70, "state": "ahead", "name": "When a constable dies", "plays": "The outside squad, door to door, remand, the visiting room.", "parts": [0, 0, 12, 2]}, {"id": "5.21", "order": 71, "state": "ahead", "name": "Six ways to the end", "plays": "The whole story, any way you like: the ghost, the talker, the schemer, the brute, the honest man, the clumsy one.", "parts": [0, 0, 8, 2], "yes": true}]}, {"id": "6", "name": "Unreal", "short": "Unreal", "goal": "The same game, drawn anew in Unreal. When it starts is for you to say, after you have played the evening.", "steps": [{"id": "6.1", "order": 72, "state": "ahead", "name": "The same night in Unreal", "plays": "Rita's window, the street before it and Frank, in Unreal beside ours. You pick one without being told which is which.", "yes": true}, {"id": "6.2", "order": 73, "state": "ahead", "name": "The rules cross", "plays": "Nothing new to play: the town gives the same answers in Unreal."}, {"id": "6.3", "order": 74, "state": "ahead", "name": "One street and its people", "plays": "The night at the window, whole, in Unreal."}, {"id": "6.4", "order": 75, "state": "ahead", "name": "The whole Hook", "plays": "The long loop, in rain and at night."}, {"id": "6.5", "order": 76, "state": "ahead", "name": "The hands", "plays": "Cars, chases, fights and guns once more."}, {"id": "6.6", "order": 77, "state": "ahead", "name": "The story played through", "plays": "Monday to the last day."}, {"id": "6.7", "order": 78, "state": "ahead", "name": "Out of the door", "plays": "The game started from its own icon on a PC that is not yours."}]}], "speed": [{"what": "A room you walk into", "times": [[0.75, "the café and its landlady, 23 December"]]}, {"what": "A street", "times": [[0.95, "our Quay Street, a dead end without cars, 23 December"]]}, {"what": "A person", "times": [[2.75, "Ken Swales, 23 December"], [3, "Constable Haigh, with uniform and lamp, 24 December"]]}, {"what": "Joining runs into one game", "times": [[3, "three runs, the night to 24 December"]]}, {"what": "A big piece in one go", "times": [[21.4, "the driving, 22 December, by the clock, with several helpers at once"]]}, {"what": "A rule of the town", "times": [[0.97, "the old build, December: 165 rules and parts in 160 hours"]]}], "needs": [{"text": "Close the Claude app on your PC completely and open it again. Eight of the nine old folders are still held open, and every job on the PC waits for the tidying."}], "coming": "The next things to come to you: a page of voices to choose from, two faces each for Ada, Rita and Danny, and one finished road.", "play": {"name": "The joined game, with the evening street", "text": "Drive and walk the block from five in the afternoon to the next morning. Break the glass at Rita's and take the watch, walk into Mickey's office, crash, listen to the street. Frank, Sheila, Ron, Darren and Constable Haigh are in it.", "missing": "Not in it yet: nobody tells what they saw. That comes with the night at the window.", "how": "Start PLAY LEDGER in the folder ledger-work once the tidying is done; until then PLAY in the folder night. N on the keyboard or down on the pad brings the next hour."}, "old": "The old list of 65 steps was stopped on 22 December with 17 done. Their work lives on in the town's rules. Driving and guns were labs on that list: the driving was made anew in one go, the gun range was never built and comes now."}</script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
   const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
   const pad = n => String(n).padStart(2, "0");
   const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const hm = s => { const d = new Date(s); if (isNaN(d)) return ""; const t = pad(d.getHours()) + ":" + pad(d.getMinutes()); return ymd(d) === ymd(new Date()) ? t : d.toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"}) + ", " + t; };
+  const num = n => Number(n).toLocaleString("en-GB");
+  const KEYS = ["in the joined game already, some of them still rough", "stand already from earlier work, not yet joined", "designed or written, not built", "not begun"];
+  const STATE = {done: "done", running: "being built", next: "next", ahead: "ahead"};
+  const CHIP = {running: "Running", waiting: "Waiting", done: "Done", stopped: "Stopped"};
+
+  // 0.75 becomes "45 min", 2.75 "2 h 45 min", 21.4 "21 h": rounded, because the records are not finer than that.
+  function dur(h){
+    if (h >= 10) return Math.round(h) + " h";
+    const m = h < 1.5 ? Math.round(h * 12) * 5 : Math.round(h * 4) * 15;
+    return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "");
+  }
+  function bar(box, p){
+    box.replaceChildren();
+    p.forEach((n, i) => { if (n){ const s = el("i", "k" + i); s.style.flex = n + " 1 0"; box.append(s); } });
+    box.setAttribute("aria-label", p.map((n, i) => n + " " + KEYS[i]).join("; "));
+  }
+  const add = steps => steps.reduce((a, s) => (s.parts || []).forEach((n, i) => { a[i] += n; }) || a, [0, 0, 0, 0]);
+  const sum = p => p.reduce((a, n) => a + n, 0);
+
+  function partsLine(p){
+    const t = sum(p); if (!t) return "";
+    const of = t === 1 ? "1 part" : t + " parts";
+    const st = p[1] === 1 ? " stands already, not yet joined" : " stand already, not yet joined";
+    if (p[0] && p[1]) return p[0] + " of " + of + " in the joined game, " + p[1] + st;
+    if (p[0]) return p[0] + " of " + of + " in the joined game";
+    if (p[1]) return p[1] + " of " + of + st;
+    return of + ", none built yet";
+  }
+  const stateOf = ss => ss.every(s => s.state === "done") ? "done" : ss.some(s => s.state === "running" || s.state === "done") ? "begun" : "";
 
   function render(d){
-    const pct = Math.round(d.done || 0);
-    $("num").replaceChildren(document.createTextNode(String(pct)), el("small", null, "%"));
-    $("stageName").textContent = d.stage || "Stage 1";
-    $("status").textContent = d.status || "";
-    const bars = $("bars"); bars.replaceChildren();
-    for (const p of d.parts || []){
-      const r = el("div", "bar"), share = p.share || 1, frac = Math.max(0, Math.min(1, (p.done || 0) / share));
-      r.append(el("b", null, p.key), el("span", "nm", p.name), el("span", "pc", Math.round(frac * 100) + "%"));
-      const tr = el("div", "tr"); tr.setAttribute("role", "img"); tr.setAttribute("aria-label", p.name + ", " + Math.round(frac * 100) + " percent");
-      const i = el("i"); i.style.width = (frac * 100) + "%"; tr.append(i); r.append(tr);
-      if (p.what) r.append(el("span", "wh", p.what));
-      bars.append(r);
-    }
-    $("now").textContent = d.now || ""; $("next").textContent = d.next || "";
-    const eta = d.eta || {}; $("eta").textContent = eta.text || "Not measured yet."; $("etaBasis").textContent = eta.basis || "";
-    const g = $("gates"); g.replaceChildren();
-    for (const x of d.gates || []){ const n = el("div", "gate " + (x.state || "")); n.append(el("i"), el("span", null, x.name), el("small", null, x.after || "")); g.append(n); }
-    $("allow").textContent = d.allowance || "";
-    const pic = $("pic"); pic.replaceChildren();
-    if (d.picture){ const im = el("img"); im.src = d.picture; im.alt = d.picture_alt || "The latest picture from the build"; pic.append(im); if (d.picture_note) pic.append(el("figcaption", "small", d.picture_note)); }
-    else pic.append(el("div", "none", d.picture_note || "No picture yet."));
-    if (d.labs_url){ const p = $("labs"); p.hidden = false; p.replaceChildren(document.createTextNode("Labs to try: ")); const a = el("a", null, d.labs_url); a.href = d.labs_url; a.target = "_blank"; a.rel = "noopener"; p.append(a); }
-    const asks = $("asks"); asks.replaceChildren();
-    for (const a of d.needs || []){
-      const li = el("li", "ask"); li.append(el("p", null, a.text));
-      if (a.url){ const l = el("a", null, a.link_text || "Open"); l.href = a.url; l.target = "_blank"; l.rel = "noopener"; li.append(l, el("p", "url", a.url)); }
-      asks.append(li);
-    }
-    $("needsSec").hidden = !(d.needs || []).length;
-    const days = $("days"); days.replaceChildren(); const today = ymd(new Date());
-    for (const w of d.week || []){
-      const dt = new Date(w.day + "T12:00:00");
-      const li = el("li", "day" + (w.day === today ? " today" : w.day < today ? " past" : ""));
-      const dd = el("div", "dd", dt.toLocaleDateString("en-GB", {weekday: "short"})); dd.append(el("small", null, dt.toLocaleDateString("en-GB", {day: "numeric", month: "short"})));
-      const ul = el("ul", "its");
-      for (const [who, what] of w.items){ const it = el("li"); const label = {me: "advisor", cloud: "build", you: "you", acct2: "acct 2", pc: "your PC"}[who] || who; it.append(el("span", "who " + who, label), el("span", null, what)); ul.append(it); }
-      li.append(dd, ul); days.append(li);
-    }
-    const road = $("road"); road.replaceChildren();
-    for (const s of d.road || []){ const li = el("li", "stop " + (s.state || "")); li.append(el("i")); const b = el("div"); b.append(el("b", null, s.name)); if (s.what) b.append(el("span", null, s.what)); li.append(b); road.append(li); }
-    const sy = $("systems"); sy.replaceChildren();
-    for (const x of d.systems || []){
-      const row = el("div", "row");
-      row.append(el("span", "nm", x.name), el("span", "ct", x.done + " of " + x.total));
-      const bar = el("div", "sbar"); const fill = el("i"); fill.style.width = (x.total ? Math.round(100 * x.done / x.total) : 0) + "%"; bar.append(fill); row.append(bar);
-      sy.append(row);
-    }
-    if ((d.systems || []).length){ const dn = d.systems.reduce((a, x) => a + x.done, 0), tt = d.systems.reduce((a, x) => a + x.total, 0); $("sysNote").textContent = dn + " of " + tt + " pieces of stage 1's work have passed their checks. Each bar is one system; a piece counts when the step that builds it is green."; }
-    const steps = $("steps"); steps.replaceChildren();
-    const grpName = {A: "A. Thin slice", B: "B. Labs", C: "C. Stories", D: "D. Checks"};
-    let lastG = null, seenC = false;
-    for (const x of d.steps || []){
-      const g = (x.id || "?")[0];
-      if (g !== lastG){ const name = (g === "C" && !seenC) ? "The street's look (C5 to C7, moved early)" : (grpName[g] || g); if (g === "C") seenC = true; const gl = el("li"); gl.style.display = "block"; gl.style.padding = "0"; gl.style.border = "0"; gl.append(el("span", "grp", name)); steps.append(gl); lastG = g; }
-      const li = el("li", x.state || "");
-      li.append(el("span", "sid", x.id), el("span", "stt", x.title || ""), el("span", "sx", (x.share != null ? x.share.toFixed(1) : "")));
-      const sw = el("span", "sw", (x.state === "done" ? "done, " : x.state === "here" ? "being built now, " : x.state === "next" ? "next, " : "") + (x.who || ""));
-      li.append(sw); steps.append(li);
-    }
-    const nd = (d.steps || []).filter(x => x.state === "done").length;
-    if ((d.steps || []).length) $("stepsNote").textContent = nd + " of " + d.steps.length + " done. In build order; a step's number on the right is its share of stage 1, out of 100.";
-    const ch = $("checks"); ch.replaceChildren(); for (const c of d.checkpoints || []) ch.append(el("li", null, c));
-    const wt = $("waits"); wt.replaceChildren(); for (const [w, u] of d.waiting || []){ const li = el("li"); li.append(el("span", null, w), el("span", "u", "Waits until " + u)); wt.append(li); }
-    if (d.updated){ const t = new Date(d.updated); $("updated").textContent = "Updated " + t.toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"}) + ", " + pad(t.getHours()) + ":" + pad(t.getMinutes()) + ". Numbers are verified build progress, never estimates."; }
-  }
-  // The tracker's data: the page's own database (doc tracker/current), kept current by Claude without a new
-  // version of the page each time (his rule, 12 Dec: one approval, then updates without asking him). The
-  // published tracker.json is the fallback when the database is not reachable or still empty.
-  let shownAt = "";
-  const fail = () => { if (!shownAt) $("status").replaceChildren(el("span", "err", "The tracker did not load. Reload the page to try again.")); };
-  const show = d => { if (!d || typeof d !== "object") return; const u = String(d.updated || ""); if (shownAt && u && u < shownAt) return; shownAt = u || shownAt || "x"; render(d); };
-  fetch("tracker.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show).catch(() => {});
-  (async () => {
-    let db = null;
-    try { db = await claude.use("db"); } catch (e) { db = null; }
-    const timer = setTimeout(fail, 10000);
-    if (!db) { setTimeout(() => { clearTimeout(timer); fail(); }, 3000); return; }
-    // Each update is a new document (no read-back, so no approval each time); the newest one is shown.
-    db.collection("tracker").orderBy("updated", "desc").limit(1).onSnapshot(qs => {
-      clearTimeout(timer);
-      if (qs.empty) { fail(); return; }
-      const d = qs.docs[0].data() || {};
-      try { show(typeof d.json === "string" ? JSON.parse(d.json) : d); } catch (e) { fail(); }
-    }, () => { clearTimeout(timer); fail(); });
-  })();
+    const all = d.pieces.flatMap(p => p.steps), n = s => all.filter(x => x.state === s).length;
+    $("headline").textContent = d.headline || "";
+    $("count").textContent = n("done") + " of " + all.length + " done, " + n("running") + " being built, " + n("next") + " next";
+    const needs = d.needs || [];
+    $("you").replaceChildren();
+    if (needs.length){ const a = el("a", null, needs.length === 1 ? "One thing waits for you" : needs.length + " things wait for you"); a.href = "#needs"; $("you").append(a); }
+    else $("you").textContent = "Nothing waits for you";
 
-  // Running now: his scheduled cloud tasks named LEDGER, live from Claude Code Remote (list_triggers).
-  const SERVER = "Claude Code Remote", TOOL = "list_triggers";
-  const Q = {once: {limit: 100, enabled: true, recurring: false}, repeat: {limit: 100, enabled: true, recurring: true}};
-  const store = {once: null, repeat: null}; let mcp = null, had = false;
-  const hm = ms => { const d = new Date(ms), t = new Date(); const s = pad(d.getHours()) + ":" + pad(d.getMinutes()); return ymd(d) === ymd(t) ? s : d.toLocaleDateString("en-GB", {weekday: "short"}) + " " + s; };
-  const clean = n => { let x = String(n || "").replace(/\s*\([^)]*\)\s*$/, "").replace(/^LEDGER\s*/i, "").split(":")[0].trim(); return x.charAt(0).toUpperCase() + x.slice(1); };
-  function parse(res){
-    let p = res && res.payload;
-    if (p == null && res && res.content && res.content[0] && res.content[0].text) p = res.content[0].text;
-    if (p && typeof p === "object") return p;
-    if (typeof p !== "string") return null;
-    const s = p.indexOf("{"); if (s < 0) return null;
-    try { return JSON.parse(p.slice(s, p.lastIndexOf("}") + 1)); } catch (e){ return null; }
-  }
-  function renderLive(){
-    const list = $("live"); list.replaceChildren();
-    const rows = [].concat(store.once || [], store.repeat || []).filter(t => /LEDGER/i.test(t.name || ""));
-    const now = Date.now(), DAY = 864e5, out = [], seen = new Set();
-    for (const t of rows){
-      if (seen.has(t.id)) continue; seen.add(t.id);
-      const lr = t.last_run || {}, st = String(lr.status || "");
-      const fired = lr.fired_at ? Date.parse(lr.fired_at) : null, done = lr.finished_at ? Date.parse(lr.finished_at) : null, next = t.next_run_at ? Date.parse(t.next_run_at) : null;
-      if (/PENDING|RUNNING/.test(st) && !done && fired && now - fired < 2 * DAY) out.push({k: 0, n: clean(t.name), c: "Running", cls: "running", t: "since " + hm(fired)});
-      else if (t.enabled && next && next > now && next - now < 12 * 36e5) out.push({k: 2, n: clean(t.name), c: "Next", cls: "", t: hm(next), at: next});
-      else if (done && now - done < DAY) out.push({k: 1, n: clean(t.name), c: /FAIL/.test(st) ? "Failed" : "Done", cls: /FAIL/.test(st) ? "failed" : "", t: hm(done), at: -done});
+    // stations across the top, and the one where the line stands: the first that is not finished
+    const here = d.pieces.findIndex(p => stateOf(p.steps) !== "done");
+    const cls = (p, i) => i === here ? "here" : stateOf(p.steps);
+    const g = $("gates"); g.replaceChildren();
+    d.pieces.forEach((p, i) => { const a = el("a", "gate " + cls(p, i)); a.href = "#station-" + p.id; a.append(el("i"), el("span", null, p.short || p.name)); a.setAttribute("aria-label", p.name + (i === here ? ", the line stands here" : "")); g.append(a); });
+
+    // jobs
+    const J = $("jobs"); J.replaceChildren();
+    const rank = {running: 0, stopped: 1, waiting: 2, done: 3};
+    for (const [w, title] of [["pc", "On your PC, three at a time"], ["cloud", "Helpers in the cloud"]]){
+      const js = (d.jobs || []).filter(j => j.where === w).map((j, i) => [j, i]).sort((a, b) => rank[a[0].state] - rank[b[0].state] || a[1] - b[1]).map(x => x[0]);
+      const box = el("div"); box.append(el("h3", null, title));
+      const ul = el("ul", "live"); ul.style.marginTop = "8px";
+      if (!js.length) ul.append(el("li", null, "Nothing."));
+      for (const j of js){
+        const li = el("li", j.state), nm = el("div", "nm");
+        const when = j.state === "waiting" ? (j.wait || "") : j.at ? (j.state === "running" ? "since " : "") + hm(j.at) : "";
+        nm.append(el("b", null, j.name)); if (when) nm.append(el("span", "lt", when));
+        li.append(el("span", "chip " + j.state, CHIP[j.state] || j.state), nm);
+        if (j.what) li.append(el("span", "wh", j.what));
+        ul.append(li);
+      }
+      box.append(ul); J.append(box);
     }
-    out.sort((a, b) => a.k - b.k || (a.at || 0) - (b.at || 0));
-    if (!out.length) list.append(el("li", "msg", "Nothing running in the cloud right now."));
-    for (const o of out){ const li = el("li"); li.append(el("span", "chip " + o.cls, o.c), el("span", null, o.n), el("span", "lt", o.t)); list.append(li); }
-  }
-  const MSG = {needs_reauth: "Reconnect Claude Code Remote in claude.ai Settings, Connectors, to see live status.", server_not_connected: "Add the Claude Code Remote connector in claude.ai Settings, Connectors, to see live status.", approval_required: "Live status needs your one-time approval.", not_in_manifest: "Live status needs your approval for this page.", not_granted: "Live status is off for this page.", capability_disabled: "Live status is off for this page.", blocked_by_policy: "Your organisation's settings block live status here."};
-  function liveError(err){
-    const code = (err && err.code) || "";
-    if (MSG[code]){ $("live").replaceChildren(el("li", "msg", MSG[code])); $("liveAllow").hidden = !(code === "approval_required" || code === "not_in_manifest"); }
-    else if (!had) $("live").replaceChildren(el("li", "msg", "Live status could not be reached just now. It tries again in a minute."));
-  }
-  const on = kind => ev => { if (ev.type === "data"){ had = true; $("liveAllow").hidden = true; store[kind] = (parse(ev.result) || {}).data || []; renderLive(); } else liveError(ev.error); };
-  (async () => {
-    try { mcp = window.claude && window.claude.use ? await window.claude.use("mcp") : null; } catch (e){ mcp = null; }
-    if (!mcp){ $("live").replaceChildren(el("li", "msg", "Live status shows when this page is open in Claude.")); return; }
-    for (const k of ["once", "repeat"]) mcp.watchTool(SERVER, TOOL, Q[k], on(k), {refetchInterval: 60000});
-    $("liveAllow").addEventListener("click", async () => {
-      $("liveAllow").disabled = true;
-      try { for (const k of ["once", "repeat"]){ const r = await mcp.callTool(SERVER, TOOL, Q[k]); had = true; store[k] = (parse(r) || {}).data || []; } renderLive(); $("liveAllow").hidden = true; }
-      catch (e){ liveError(e); } finally { $("liveAllow").disabled = false; }
+
+    // parts of all stations that are counted
+    const tot = add(all);
+    $("partsNote").textContent = "Counted in parts: a part is one thing that must be there, such as a rule, a street, a person or a job. The five stations before Unreal need " + num(sum(tot)) + " of them:";
+    bar($("allBar"), tot);
+    $("key").replaceChildren(...KEYS.map((t, i) => { const li = el("li"); li.append(el("i", "k" + i), el("b", null, num(tot[i])), el("span", null, t)); return li; }));
+
+    // the stations with their steps; what he has opened stays open when new data comes
+    const road = $("road"), was = {}; road.querySelectorAll("details").forEach(x => { was[x.dataset.id] = x.open; });
+    road.replaceChildren();
+    d.pieces.forEach((p, i) => {
+      const li = el("li", "stop " + cls(p, i)); li.id = "station-" + p.id;
+      const box = el("div"), dn = p.steps.filter(s => s.state === "done").length, hd = el("div", "sthead");
+      hd.append(el("b", null, p.name), el("span", null, dn + " of " + p.steps.length + " done"));
+      box.append(hd, el("p", "goal", p.goal));
+      const pp = add(p.steps);
+      if (sum(pp)){ const b = el("div", "sbar"); b.setAttribute("role", "img"); bar(b, pp); box.append(b, el("p", "small", partsLine(pp))); }
+      else box.append(el("p", "small", "Not counted in parts yet."));
+      const de = el("details"); de.dataset.id = p.id; de.open = p.id in was ? was[p.id] : i === here;
+      const busy = p.steps.filter(s => s.state === "running").length;
+      de.append(el("summary", null, "The " + p.steps.length + " steps" + (busy ? ", " + busy + " being built" : "")));
+      const ul = el("ul", "steps");
+      for (const s of p.steps){
+        const x = el("li", s.state);
+        x.append(el("b", null, s.name), el("span", "sx", STATE[s.state] || s.state));
+        if (s.plays) x.append(el("span", "pl", s.plays));
+        if (s.state === "done" && s.proof) x.append(el("span", "nt", s.proof));
+        else if (s.note) x.append(el("span", "nt", s.note));
+        if (s.yes && s.state !== "done") x.append(el("span", "nt", "Once it stands, it needs your yes before the work goes on."));
+        const t = s.state === "done" ? "" : partsLine(s.parts || []); if (t) x.append(el("span", "pt", t));
+        ul.append(x);
+      }
+      de.append(ul); box.append(de); li.append(el("i"), box); road.append(li);
     });
+    const later = all.filter(s => s.state === "ahead").sort((a, b) => a.order - b.order).slice(0, 6);
+    $("after").replaceChildren(...later.map(s => el("li", null, s.name))); $("afterBox").hidden = !later.length;
+
+    // speed: the first value and the last one of each line
+    const tb = $("speed"); tb.replaceChildren();
+    for (const r of d.speed || []){
+      const tr = el("tr"), th = el("th", null, r.what); th.scope = "row"; tr.append(th);
+      const ts = r.times || [], a = ts[0], z = ts.length > 1 ? ts[ts.length - 1] : null;
+      for (const t of [a, z]){
+        const td = el("td"); tr.append(td); if (!t) continue;
+        td.append(el("b", null, dur(t[0])));
+        if (t === z){ const df = z[0] - a[0]; if (Math.abs(df) >= 0.05) td.append(el("span", df < 0 ? "less" : "more", dur(Math.abs(df)) + (df < 0 ? " less" : " more"))); else td.append(el("span", null, "the same")); }
+        if (t[1]) td.append(el("span", null, t[1]));
+      }
+      tb.append(tr);
+    }
+
+    // what waits for him, what he can play, the old list
+    $("noNeeds").textContent = (needs.length ? "" : "Nothing now. ") + (d.coming || "");
+    $("asks").replaceChildren(...needs.map(a => {
+      const li = el("li", "ask"); li.append(el("p", null, a.text));
+      if (/^https:\/\//.test(a.url || "")){ const l = el("a", null, a.link_text || "Open"); l.href = a.url; l.target = "_blank"; l.rel = "noopener"; li.append(l, el("p", "url", a.url)); }
+      return li;
+    }));
+    const pl = d.play || {}; $("play").replaceChildren(...[["b", pl.name], ["p", pl.text], ["p", pl.missing], ["p", pl.how]].filter(x => x[1]).map(x => el(x[0], null, x[1])));
+    $("old").textContent = d.old || "";
+  }
+
+  // The data: the page's own database (collection tracker; every update is a new document, the newest of
+  // this shape is shown). The copy inside the page is drawn first and stays if the database cannot be reached.
+  let shownAt = "", live = false, tried = false;
+  const ago = (x, unit) => { const n = Math.max(1, Math.round(x)); return n + " " + unit + (n === 1 ? "" : "s") + " ago"; };
+  function fresh(){
+    if (!shownAt) return;
+    const t = new Date(shownAt), h = (Date.now() - t) / 36e5, f = $("fresh");
+    const age = h < 1 / 60 ? "just now" : h < 1 ? ago(h * 60, "minute") : h < 48 ? ago(h, "hour") : ago(h / 24, "day");
+    f.className = "small" + (h > 12 ? " old" : "");
+    f.textContent = "As of " + hm(shownAt) + ", " + age + (h > 12 ? ". The work may be further than this page." : ".");
+    $("foot").textContent = live ? "This page renews itself while it is open." : tried ? "The live data could not be reached. You see the copy saved inside the page." : "";
+  }
+  const ok = d => d && d.shape === 2 && Array.isArray(d.pieces) && d.pieces.length;
+  function show(d){
+    if (!ok(d)) return false;
+    const u = String(d.updated || ""); if (shownAt && u < shownAt) return true;
+    try { render(d); } catch (e) { return false; }
+    shownAt = u; fresh(); return true;
+  }
+  try { show(JSON.parse($("copy").textContent)); } catch (e) {}
+  setInterval(fresh, 60000);
+  function reveal(){ const m = /^#station-(\w+)$/.exec(location.hash), x = m && document.querySelector('details[data-id="' + m[1] + '"]'); if (x) x.open = true; }
+  addEventListener("hashchange", reveal); reveal();
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest(".gate"); if (a) setTimeout(reveal, 0); });
+  (async () => {
+    const miss = () => { if (!live){ tried = true; fresh(); } };
+    let db = null; const timer = setTimeout(miss, 10000);
+    try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+    if (!db) { clearTimeout(timer); miss(); return; }
+    db.collection("tracker").orderBy("updated", "desc").limit(10).onSnapshot(qs => {
+      clearTimeout(timer);
+      for (const s of qs.docs){
+        let d = s.data() || {}; try { if (typeof d.json === "string") d = JSON.parse(d.json); } catch (e) { continue; }
+        if (show(d)){ live = true; break; }
+      }
+      if (live) fresh(); else miss();
+    }, () => { clearTimeout(timer); miss(); });
   })();
 })();
 </script>
