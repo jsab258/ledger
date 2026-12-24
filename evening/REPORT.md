@@ -30,7 +30,7 @@ Branch evening-2, made from 17a67e6, 24 December 2026. Take it as it stands at i
 
 The aim of two wrong things in a hundred is kept. There was no round of 300 new sentences with a strict judge, and nobody has laid old and new answers side by side blind: the helpers for that were cut at half past eight.
 
-660 evenings by chance, 121,596 lines said, not one fault. No typed sentence can lay a hand on anybody. 3,475 lines of 17a67e6 stand letter for letter; three have other words on purpose, because Jason is 20.
+660 evenings by chance, 121,594 lines said, not one fault. No typed sentence can lay a hand on anybody. 3,475 lines of 17a67e6 stand letter for letter; three have other words on purpose, because Jason is 20.
 
 ## What is new to do
 
