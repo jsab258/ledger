@@ -187,6 +187,14 @@ Branch evening-2 for the evening, wip for the November papers (production/resear
 5. On this PC no key is used: the login only. If a key is needed one day, the owner puts it in himself, where no session reads it.
 6. The people: production/casting/NAME/SHEET.md; what makes them sound alike or like a machine: branch evening-2, evening/NOTES.md, and ..\words\HOW-WE-WRITE.md when it stands.
 7. The AI notice before the first talk and a way to report a line, before friends play (24 September).
+8. THE WHOLE DESIGN STANDS IN THE BLUEPRINT (lane-2026-11, production/lane/blueprint). Read these parts in full before you build, they bind you; what you do otherwise is written down with its reason:
+   - BLUEPRINT-03 3.6.1 (who, when, how fast; about 12 words an answer, 35 at most, 70 for an account; who may ask about Frank's past), 3.6.2 (the claim check), 3.6.5 (a line that decides is the game's own; what cannot be undone asks twice; Leave always), 3.6.6 (four lines on the pad, Frank's exact words), 3.6.7 (the AI notice, the report of a line), 3.6.8.
+   - BLUEPRINT-08 8.12.2: how one line flows, and in its follow-up of 1 December WHAT THE MODEL IS GIVEN, in which order and how much: the act and the facts the rules chose, whole; the last eight exchanges word for word, earlier ones a line each; up to twelve other things he holds; the unchanging part cached. The model never chooses what it is given. A false denial ("first I've heard") of something he holds is a fault. The time budget: first sentence 1.0 s, check 0.3, voice 0.2. 8.6.1: what happens without the net.
+   - BLUEPRINT-08 RT-15: abuse, nonsense, out of the period, attempts to steer the model: answered in character. "I hit him" typed is talk, never an act. 300 such lines, no breach.
+   - BLUEPRINT-06 6.7 and RT-14: the ten acts a typed line can be; patience: who gets nothing new grows short and ends the talk; "You what?" for two meanings; what he said can be taken back; the talk of the day can be read again.
+   - BLUEPRINT-07 RT2-20: the clock in talk, and what breaks a talk off (a shout, a blow, glass, somebody after him).
+   - BLUEPRINT-05 5.2.9: faces in live talk. BLUEPRINT-12 G01, G02, G03, G09.
+   On 7 December the flow was put off until after stage 3; the owner wants it now (24 December, 22:05): that line falls.
 
 ## testers (job 20)
 
@@ -197,4 +205,6 @@ Branch evening-2 for the evening, wip for the November papers (production/resear
 5. A good report looks like ..\window\plays\p2\REPORT.txt: second by second, what he wanted, what he saw, what he knew.
 6. Blind marks scatter by three; what counts is what two name.
 7. Never ask "would you play an hour".
+8. BLUEPRINT-09 9.5 had it all since November: "a play build reaches him only with a publish-gate pass and a known-issues note"; six styles of play (ghost, talker, brute, stealth, schemer, clean man), each by pad alone from beginning to end; a check counts only when it passes twice and off its path. Its own measure: machine checks and AI players together found 4 of 14 fresh planted faults for certain, so plan on a third; what slips: faults off the path, repeated lines, a talk nobody reaches, half-solid things, a room nobody entered. production/lane/checkers/CHECKERS-PROVEN.md; tools/lane/gate.
+9. EMERGENT-MEASURE.md (production/lane/story/frame): count the moments that came back to him in an evening.
 
