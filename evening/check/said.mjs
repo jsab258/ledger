@@ -61,7 +61,7 @@ function wordsFor(l) {
 export function harvest(L, have, rounds, each, from, more) {
   const found = {}, words = {}, seen = {}, want = (id) => L[id] && !have[id] && !found[id];
   const take = (S, was, r) => { for (const id in S.said) if (want(id) && !(was && was.said[id] !== undefined)) { found[id] = r; each(found); } };
-  for (let s = from || 1; s < (from || 1) + rounds; s++) for (const kind of KIND_NAMES) {
+  for (let s = from || 1; s < (from || 1) + rounds; s++) for (const kind of (from || 1) > 1 ? ['prober'].concat(KIND_NAMES) : KIND_NAMES) {
     const o = s % (1 + 1 + 1), m = moments(kind, s, o), list = m.list;
     take(m.S, null, ['said', kind, s, o, null, []]);
     list.forEach((S, i) => {
