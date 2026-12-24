@@ -7,10 +7,10 @@ Branch evening-2, made from 17a67e6, 24 December 2026. Take it as it stands at i
 ## What is weak
 
 1. **Typed talk reaches 75 in 100. The aim was 90, and in long play one miss in eight. It is one in four.** Where the evening has a line for what was said, 84 in 100 fit. Where it has none, 56 do, and that is a third of all sentences. More hearing will not mend that third. More lines would, or a model behind the gate, and no model has been tried.
-2. **Several people dodge a question the same way.** All three last players named it. They now take turns at it, which no player has seen yet.
+2. **Several people dodge a question the same way.** Two of the last three players named it. They now take turns at it, which only the three on the Thursday have seen.
 3. **Thursday between one and four is still thin** for whoever has his rent, and waiting goes in long steps.
 4. **Everybody who tried this was an AI reader.** They forget nothing and do not get bored the way people do. On 3 January people play it for the first time.
-5. **Some mends came after the last measure** and have been tried by the machine only. They are listed in `NOTES.md`, 20.10 onwards.
+5. **Some mends came after the last measure** and have been tried by the machine only (`NOTES.md`, 20.10 onwards). 53 of the 4,039 lines have not been met in any evening yet; `cases/lines.json` names them.
 
 ## The numbers
 
@@ -26,7 +26,7 @@ Branch evening-2, made from 17a67e6, 24 December 2026. Take it as it stands at i
 | longest stretch without a word of it, in the middle case | 5 hours | 2 hours 25 |
 | Written lines | 3,212 | 4,039 |
 
-**The ready set of 300 single lines, which nothing here has learned from: 49 in 100** put where two blind readers put them. Run once, at the end. The lines stand there with no talk round them, and this ear leans on the talk: a bare yes with nothing to say yes to is no yes here, so none of those 29 counted. For lines out of nowhere it is still a poor ear.
+**The ready set of 300 single lines, which nothing here has learned from: 49 in 100** put where two blind readers put them. Run once, at 21.17; what was mended after that was mended for other reasons. The lines stand there with no talk round them, and this ear leans on the talk: a bare yes with nothing to say yes to is no yes here, so none of those 29 counted. For lines out of nowhere it is still a poor ear.
 
 The aim of two wrong things in a hundred is kept. There was no round of 300 new sentences with a strict judge, and nobody has laid old and new answers side by side blind: the helpers for that were cut at half past eight.
 

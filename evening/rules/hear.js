@@ -99,7 +99,7 @@ export function read(text, S, D) {
   // the same without the calling: 'see you, Mrs Welburn' is see you
   const calls = R.people.filter((p) => p.id === t.who).flatMap((p) => p.any).concat(R.titles), uncalled = (x) => calls.reduce((y, n) => y.split(' ' + n + ' ').join(' '), x), bare = uncalled(s);
   // good morning is hello when it opens a talk, and goodbye when the talk has been going on and nothing comes after it
-  if (t.n > 1 && R.partings.some((p) => bare.endsWith(' ' + p + ' ')) && !text.trim().endsWith('?')) return out('leave');
+  if (t.n && R.partings.some((p) => bare.endsWith(' ' + p + ' ') && (t.n > 1 || wordsIn(bare.trim()) > wordsIn(p) + 1)) && !text.trim().endsWith('?')) return out('leave');
   const topic = topicOf(s, R, t.who), about = topic && topic.about, names = R.people.filter((p) => p.any.some((w) => hit(s, [w, w + 's']))), name = names.find((p) => p.id !== t.who) || names[0], doer = namedFor(s, R, W, t.who), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
   // he, or she, with nothing else in it to go by: the last one they spoke of
   const whom = topic || (name && name.id !== t.who) || !hit(s, R.refers) ? null : t.whom || (hit(s, R.was) ? R.wasHe : null);
