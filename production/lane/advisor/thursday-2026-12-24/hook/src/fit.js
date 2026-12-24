@@ -50,7 +50,15 @@ function mend(P) {
   move('lamp_yards_lane_1', 152.0, 59.2);        // (150.9, 62) is Back Parade's carriageway
   move('lamp_yards_lane_2', 157.0, 5.225);       // (159.6, 5.2) stands in the lane's mouth
   move('lamp_ginnel_2', 141.4, 264.2);           // (139.8, 262.5) lies on Chapel Lane's carriageway (edge 263.5)
+  hands(P);
   return P;
+}
+/** The terraces: the data has every door in the middle of its front. A terrace is built in pairs, the doors of two neighbours side by side at the wall they share and the rooms beyond them: so in the measured photograph
+ *  (TERRACE-KIT-TABLE-2026-10-29.md, sections 1 and 4: 1,125 mm from door to door) and in the owner's own pictures of 22 December. First and last number of each row; detached houses (cl_w, cs_house, bp, the priest's) keep the door in the middle */
+export const HANDED = [['nr_', 2, 14], ['nr_', 18, 34], ['nr_', 38, 48], ['nr_', 50, 68], ['nr_', 1, 9], ['nr_', 13, 27], ['nr_', 31, 49], ['nr_', 53, 57], ['cl_', 7, 15], ['cl_', 17, 35], ['cl_', 4, 24]], DOOR_IN = 1.0; // middle of the door from the party wall
+function hands(P) {
+  for (const [pre, a, b] of HANDED) { const get = n => { const p = P.plots.find(q => q.id === pre + n), d = P.doors.find(q => q.plot === pre + n && q.kind === 'front'); return p && p.use === 'home' && d ? { p, d } : null; };
+    for (let n = a, k = 0; n <= b; n += 2, k++) { const h = get(n); if (!h) continue; const mate = get(k & 1 ? n - 2 : n + 2) ?? get(k & 1 ? n + 2 : n - 2); if (!mate) continue; const dx = mate.d.x0 ?? mate.d.x, dy = mate.d.y0 ?? mate.d.y, x = h.d.x, y = h.d.y, l = Math.hypot(dx - x, dy - y), w = Math.min(l, 6); h.d.x0 = x; h.d.y0 = y; h.d.x = +(x + (dx - x) / l * (w / 2 - DOOR_IN)).toFixed(3); h.d.y = +(y + (dy - y) / l * (w / 2 - DOOR_IN)).toFixed(3); } }
 }
 export const DATA = mend(EVENING ? evening(copy(PLAN)) : copy(PLAN)); if (EVENING) { const l = DATA.lamps.find(l => l.id === 'lamp_yards_lane_1'); l.x = 162.6; l.y = 59.3; const m = DATA.lamps.find(l => l.id === 'lamp_yards_lane_2'); m.x = 171.4; m.y = 5.225; }
 
