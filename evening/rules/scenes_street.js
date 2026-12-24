@@ -164,6 +164,7 @@ export const ADA = {
         return void endTalk(X);
       }
     }
+    if (A.act === 'ask' && A.about === 'thursdays' && wed(X)) S.did.saidthursday = true;
     if (m === 'tea' && A.act === 'sit') {
       S.did.satatwindow = true;
       put(X, { do: 'view', from: 'adas' });
@@ -194,12 +195,16 @@ export const ADA = {
       setsOff(X, 'ada');
     }
     if (mode === 'tea') {
+      const thursday = !wed(X), ev = happened(S, 'tea', { on: null, by: 'frank' });
+      warm(X, 'ada', S.did.tea ? X.N.word.smallKindness : X.N.word.tea);
       S.did.tea = true;
-      warm(X, 'ada', X.N.word.tea);
-      hold(S, 'ada', happened(S, 'tea', { on: null, by: 'frank' }), { how: 'party', by: 'frank' }, X.N);
-      noteDown(S, 'day', 'tea', { line: 'tea.taken' });
-      moment(X, 'took tea with Ada');
-      X.passes = X.N.day.teaMinutes;
+      if (thursday) S.did.thursdaytea = true;
+      hold(S, 'ada', ev, { how: 'party', by: 'frank' }, X.N);
+      // Mickey's hour, and Mickey's door: whoever is on the fish shop's step has seen him go in
+      if (thursday && whereIs(X, 'brenda') === 'laveracks') hold(S, 'brenda', ev, { how: 'saw', by: 'frank', sure: X.N.sure.known }, X.N);
+      noteDown(S, 'day', thursday ? 'teathursday' : 'tea', { line: thursday ? 'tea.thursday' : 'tea.taken' });
+      moment(X, thursday ? 'took Mickey\'s Thursday tea' : 'took tea with Ada');
+      X.passes = thursday ? X.N.day.thursdayMinutes : X.N.day.teaMinutes;
     }
   }
 };
@@ -285,6 +290,12 @@ export const JASON = {
       if (!P.did.helped) kindTo(X, 'jason', 'a light');
       return void sayFirst(X, 'jason', ['box.light', 'thanks']);
     }
+    if (A.act === 'comein' && m === 'box' && wed(X) && whereIs(X, 'jason') === 'box' && S.min < X.N.day.ladUntil && !S.did.ladin) {
+      // he is not to leave that corner; for somebody who has been decent to him, or who asks twice, he does
+      if (P.did.helped || P.did.kindword || P.did.askedin) return void bythefire(X);
+      P.did.askedin = true;
+      return void sayFirst(X, 'jason', ['comein']);
+    }
     if (A.act === 'message') {
       S.want.message = A.own || A.words;
       const ev = happened(S, 'message', { on: 'jason', words: S.want.message });
@@ -334,6 +345,21 @@ export const JASON = {
   }
 };
 
+// Twenty minutes in Mickey's: nobody at the phone box for as long as that, and he has seen the office from inside.
+function bythefire(X) {
+  const S = X.S, N = X.N;
+  sayFirst(X, 'jason', ['box.fire']);
+  S.did.ladin = true;
+  if (S.min >= N.day.paulineHome) S.did.ladlate = true; // with nobody in the office to have seen it
+  kindTo(X, 'jason', 'the fire');
+  hold(S, 'jason', happened(S, 'indoors', { on: null, by: 'jason', at: 'mickeys' }), { how: 'party', by: 'jason' }, N);
+  noteDown(S, 'day', 'fire', { line: 'fire' });
+  endTalk(X);
+  person(X, 'jason').put = { at: 'mickeys', until: S.min + N.day.fireMinutes };
+  put(X, { do: 'person', who: 'jason', what: 'goes off up the street', to: 'mickeys' });
+  later(X, N.day.fireMinutes, 'ladBack', null);
+}
+
 // ---------- the constable ----------
 export function dropsCause(X) {
   const S = X.S, O = S.officer;
@@ -357,6 +383,9 @@ export const HAIGH = {
     }
     sayFirst(X, 'haigh', [mode + '.open']);
     if (S.did.flask && mode !== 'beat' && mode !== 'afternoon') say(X, 'haigh', 'knock.flask');
+    if (S.did.planhaigh && S.did.broke && mode === 'knock') say(X, 'haigh', 'knock.planned');
+    // he was told whom to watch, and by whom
+    if (S.did.warnedhaigh && S.did.broke && mode === 'knock') say(X, 'haigh', 'knock.warned');
     // and what they told him Frank said to them about it
     if (mode === 'afternoon' && S.did.adabrought) noteDown(S, 'day', 'adabrought', { line: 'watch.adabrought' });
     if (mode === 'afternoon' ? S.did.signednamed && !S.did.fetched : O.named) say(X, 'haigh', (mode === 'afternoon' ? 'afternoon' : 'knock') + '.adds');
@@ -372,6 +401,10 @@ export const HAIGH = {
   },
   answer(X, A) {
     const S = X.S, O = S.officer, m = S.talk.mode;
+    if (A.act === 'ask' && A.about === 'warn' && wed(X) && !S.did.broke && !S.did.warnedhaigh) {
+      S.did.warnedhaigh = true;
+      moment(X, 'told the constable to watch the pawnshop');
+    }
     if (m === 'beat' && A.act === 'flask') {
       if (!S.did.flask) {
         kindTo(X, 'haigh', 'a flask on the sill');

@@ -1,5 +1,6 @@
 // What every scene uses: where people are, who can hear, which written line fits, and what is handed to the picture.
 // X is one step's working set: { S (the state), D (the data), N (its numbers), out (what the picture is told) }.
+import { glassLeft } from './money.js';
 import { far, roll, wobble } from './base.js';
 import { daylight } from './clock.js';
 import { open } from './senses.js';
@@ -102,6 +103,7 @@ export const inStreet = (X, place) => !!X.D.street.places[place] && !X.D.street.
 export function nearby(X, place, but) {
   const list = [];
   if (!X.D.street.places[place]) return list; // in a car: only the one beside him
+  if (X.S.talk && X.S.talk.mode === 'tea') return list; // in her front room, with the door shut
   for (const who in X.S.people) {
     if (who === but || X.S.people[who].down) continue;
     const here = whereIs(X, who);
@@ -164,6 +166,7 @@ export function tokens(X, who) {
   on('glasscostit', S.did.glasspaid && S.frank.pence < X.N.money.rent && S.frank.pence + X.N.money.glass >= X.N.money.rent); // he had the rent, and he paid for her window
   on('shortbyone', F.pence < X.N.money.rent && F.pence >= X.N.money.rent - X.N.money.pound);
   on('canpay:four', F.pence >= X.N.money.glassPart);
+  on('canpay:rest', F.pence >= glassLeft(S, X.N));
   on('rich', heard(X, S.want.message).includes('rich'));
   on('ritagone', S.did.ritaGone);
   on('toldshort', S.things.toldConstable && firstOf(S.things.toldConstable).split(' ').length <= X.N.talk.retoldWords);
@@ -184,6 +187,7 @@ export function tokens(X, who) {
     on('with:' + S.talk.who, true);
     on('maybe', S.talk.maybe);
     on('job', S.talk.job);
+    on('haslast', S.talk.last);
     for (const k of heard(X, S.talk.said)) on('said:' + k, true);
     on('fewwords', readBack(S.talk.said, X.D));
     on('law', S.talk.who === 'haigh' && (S.talk.mode === 'knock' || S.talk.mode === 'glass'));
@@ -191,6 +195,8 @@ export function tokens(X, who) {
   on('at:' + F.at, true);
   for (const id in S.people) if (whereIs(X, id) === F.at) on('here:' + id, true);
   on('sheilain', whereIs(X, 'sheila') === 'mickeys');
+  on('ladthere', isWed && whereIs(X, 'jason') === 'box');
+  on('ladtime', isWed && S.min >= X.N.clock.dusk && S.min < X.N.day.ladUntil);
   if (who) {
     const P = S.people[who];
     on('liked', P.regard >= X.N.word.waitsFrom);
@@ -292,7 +298,7 @@ export function heard(X, words) {
 function dealt(X) {
   const M = X.S.talk && X.S.talk.maybe, P = X.D.words.phrases;
   if (!M) return '';
-  return (P.deals[M.act + ':' + X.S.talk.who] || P.deals[M.act]).replace('{sum}', sumWords(M.pence || 0, X.D)).replace('{who}', M.about ? nameOf(X.D, M.about) : '');
+  return (P.deals[M.act + ':' + X.S.talk.who] || P.deals[M.act]).replace('{sum}', sumWords(M.pence || { glass: glassLeft(X.S, X.N), glasspart: Math.min(X.N.money.glassPart, glassLeft(X.S, X.N)) }[M.act] || 0, X.D)).replace('{who}', M.about ? nameOf(X.D, M.about) : '');
 }
 const firstOf = (words) => (words || '').split(/[.?!]/)[0].trim();
 // His first sentence as the constable writes it down, a word at a time; nothing when it is too long to be written so.
@@ -328,8 +334,9 @@ export function filled(X, who, text) {
     deal: dealt(X), Deal: capital(dealt(X)),
     asked: S.talk && S.talk.about ? nameOf(D, S.talk.about) : '',
     of: saidNow ? nameOf(D, saidNow.slots.of) : '', ofgoing: going ? nameOf(D, going.slots.of) : '', offered: bribe ? (bribe.slots.sum === 'a lot' ? P.alot : sumWords(bribe.slots.sum, D)) : '',
-    now: clockWords(S.min, D), purse: S.frank.pence ? sumWords(S.frank.pence, D) : P.none,
+    last: (S.talk && S.talk.last) || '', now: clockWords(S.min, D), purse: S.frank.pence ? sumWords(S.frank.pence, D) : P.none,
     short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: S.frank.pence > X.N.money.rent ? sumWords(S.frank.pence - X.N.money.rent, D) : P.none,
+    glassgiven: sumWords(X.N.money.glass - glassLeft(S, X.N), D), glassleft: sumWords(glassLeft(S, X.N), D), paidnow: S.talk && S.talk.paid ? sumWords(S.talk.paid, D) : P.none,
     words: capital(S.want.words || ''), message: S.want.message || '', told: firstOf(S.things.toldConstable), slow: readBack(S.talk && S.talk.said, D), broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
   };
   const done = text.replace(/\{([A-Za-z]+)\}/g, (_, k) => {
@@ -340,7 +347,7 @@ export function filled(X, who, text) {
   return done.replace(/(^|[^.][.?!] |(?:^|\s)\.\.\. )([a-z])/g, (_, a, b) => a + b.toUpperCase());
 }
 // Talk that is only talk is not counted as something that happened.
-const SMALLTALK = ['bye', 'enough', 'again', 'other', 'small', 'thanks', 'nothing', 'no', 'wait', 'steady', 'quick', 'evening.page', 'evening.when', 'evening.open', 'evening.bye', 'fare.open', 'fare.yes', 'ride.open', 'ride.watch', 'ride.arrive', 'last.open', 'last.yes', 'count.open', 'count.bye', 'count.line', 'counter.open', 'counter.twenty', 'counter.bye', 'counter.leave', 'want.open', 'want.shift', 'want.shifting', 'debt.open', 'debt.news', 'evening.greets', 'evening.bus', 'idle.open'];
+const SMALLTALK = ['joke', 'remark', 'comein', 'hush', 'goahead', 'goon', 'exclaim', 'unsure', 'nope', 'reassure', 'praise', 'doubt', 'low', 'bye', 'enough', 'again', 'other', 'small', 'thanks', 'nothing', 'no', 'wait', 'steady', 'quick', 'evening.page', 'evening.when', 'evening.open', 'evening.bye', 'fare.open', 'fare.yes', 'ride.open', 'ride.watch', 'ride.arrive', 'last.open', 'last.yes', 'count.open', 'count.bye', 'count.line', 'counter.open', 'counter.twenty', 'counter.bye', 'counter.leave', 'want.open', 'want.shift', 'want.shifting', 'debt.open', 'debt.news', 'evening.greets', 'evening.bus', 'idle.open'];
 // Choose the line that fits best: every condition true, unsaid, the most particular first; the seed settles a tie.
 export function choose(X, who, beat) {
   const T = tokens(X, who), list = X.D.words.lines[who].filter((l) => l.b === beat && fits(l.if, T));
@@ -355,6 +362,22 @@ export function choose(X, who, beat) {
   }
   return { line: bestLine, T };
 }
+// The end of what somebody said, short enough to be said over again.
+function lastOf(text, N) {
+  const parts = text.split(/(?<=[.?!])\s+/).filter((p) => /[a-z]/i.test(p));
+  let got = '';
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const more = parts[i] + (got ? ' ' + got : '');
+    if (got && more.split(' ').length > N.talk.lastWords) break;
+    got = more;
+  }
+  return got && got.split(' ').length <= N.talk.lastAtMost ? got : null;
+}
+// Names Frank has heard, or seen, or said himself. What nobody has told him of is not on his list.
+export function hearsOf(X, text) {
+  const s = plain(text), M = X.D.words.phrases.mustHear;
+  for (const k in M) if (M[k].some((w) => s.includes(' ' + w + ' '))) X.S.heardof[k] = true;
+}
 export function say(X, who, beat, o) {
   const got = choose(X, who, beat), l = got.line;
   if (!l) return null;
@@ -367,7 +390,10 @@ export function say(X, who, beat, o) {
       put(X, { do: 'fault', line: l.id, claims: c });
     }
   }
-  put(X, { do: 'say', who, line: l.id, beat, text: filled(X, who, l.t), aloud: (o && o.aloud) || 'talk' });
+  const text = filled(X, who, l.t);
+  put(X, { do: 'say', who, line: l.id, beat, text, aloud: (o && o.aloud) || 'talk' });
+  hearsOf(X, text);
+  if (X.S.talk && X.S.talk.who === who && !beat.endsWith('ask.what')) X.S.talk.last = lastOf(text, X.N);
   if (!SMALLTALK.some((w) => beat === w || beat.endsWith('.' + w) || beat.includes('ask.'))) moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
   for (const n of l.n || []) {
     const [w, b] = n.split(':');

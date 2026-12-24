@@ -33,7 +33,23 @@ function writeBook() {
   writeFileSync(file, JSON.stringify(book, null, 1).replace(/\[\s+"/g, '["').replace(/,\s+(-?\d+),\s+"/g, ', $1, "').replace(/,\s+(\d+)\s+\]/g, ', $1]').replace(/"\s+\]/g, '"]') + '\n');
 }
 const play = (r) => (r[0] === 'hard' ? hard(r[2], r[1]) : r[0] === 'hunter' ? evening('hunter', r[1], D, { goal: goalOf(L[r[2]]) }) : evening(r[0], r[1], D));
-if (args.includes('--merge')) {
+if (args.includes('--scenes')) {
+  // for a reader: each named line (a file of names, one to a row) where it happens, with what was said just before it
+  const ids = readFileSync(args[args.indexOf('--scenes') + 1], 'utf8').split('\n').filter((x) => L[x]), of = {};
+  for (const id of ids) (of[JSON.stringify(book.lines[id])] = of[JSON.stringify(book.lines[id])] || []).push(id);
+  const told = {}, at = (m) => (m < 1800 ? 'Wednesday ' : 'Thursday ') + Math.floor((m / 60) % 24) + '.' + String(Math.floor(m % 60)).padStart(2, '0');
+  for (const k in of) {
+    const e = k === 'undefined' ? null : play(JSON.parse(k)), all = e ? e.out || e.log.flatMap((l) => l.out) : [];
+    let min = 1020;
+    all.forEach((o, i) => {
+      if (o.do === 'clock') min = o.min;
+      if (o.do !== 'say' || !of[k].includes(o.line) || told[o.line]) return;
+      const before = all.slice(0, i).filter((x) => x.do === 'say').slice(-2).map((x) => `    ${x.who === 'frank' ? 'FRANK' : D.people[x.who].name}: ${x.text}`);
+      told[o.line] = `${o.line}  (${at(min)})\n${before.join('\n')}\n  > ${D.people[o.who].name.toUpperCase()}: ${L[o.line].d ? '(' + L[o.line].d + ') ' : ''}${o.text}`;
+    });
+  }
+  for (const id of ids) console.log((told[id] || `${id}\n  > ${D.people[L[id].who].name.toUpperCase()}: ${L[id].t}`) + '\n');
+} else if (args.includes('--merge')) {
   for (const f of ['0', '1']) { const u = new URL(`../../../lines.${f}.json`, import.meta.url); if (existsSync(u)) { const m = JSON.parse(readFileSync(u, 'utf8')); for (const id in m) if (L[id] && !book.lines[id]) book.lines[id] = m[id]; } }
   for (const id in book.lines) if (!L[id]) delete book.lines[id];
   writeBook();

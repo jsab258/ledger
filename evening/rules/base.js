@@ -1,6 +1,12 @@
 // Small helpers every rule file may use. Plain values in, plain values out.
 export const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
-export const copy = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
+export function copy(o) {
+  if (o === null || typeof o !== 'object') return o;
+  if (Array.isArray(o)) return o.map(copy);
+  const c = {};
+  for (const k in o) if (o[k] !== undefined) c[k] = copy(o[k]);
+  return c;
+}
 export const far = (a, b) => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z));
 // Chance only from the seed and a name: the same evening gives the same answer to the same question, in any order,
 // before or after a save. Returns 0 up to but not 1.

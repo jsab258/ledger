@@ -1,10 +1,10 @@
 // The ones who deal: Rita and her window, Darren who sells what he hears, Danny on the counter, Brenda who has it from everybody.
-import { put, say, sayFirst, tokens, warm, moment, person, wed, has, later, inOffice } from './stage.js';
+import { put, say, sayFirst, tokens, warm, moment, person, wed, has, later, inOffice, whereIs } from './stage.js';
 import { watchGoes, ownsUp, blames, denies, kindTo, threatens } from './deeds.js';
 import { endTalk, generic } from './talk.js';
 import { happened, hold, best, heldBy, named } from './minds.js';
 import { noteDown, strikeOut, learns, lineOf } from './ledger.js';
-import { flow, owe } from './money.js';
+import { flow, owe, glassLeft } from './money.js';
 import { suspects } from './suspect.js';
 import { takesTwenty } from './scenes_firm.js';
 import { roll } from './base.js';
@@ -118,28 +118,36 @@ export const RITA = {
         sayFirst(X, 'rita', [m + '.give', 'boards.give']);
         return void squares(X);
       }
+      // that he will pay for it, said by a man who has not got it on him, is that he will owe it
+      if (A.act === 'glass' && !A.id && !A.pence && S.frank.pence < glassLeft(S, X.N) && !S.did.glasspaid) A = Object.assign({}, A, { act: 'oweglass' });
       if (A.act === 'glass' || A.act === 'glasspart') {
-        const pence = A.act === 'glass' ? X.N.money.glass : X.N.money.glassPart;
+        // the sum he names, and never more than there is still to pay; without one, all of it, or four pounds of it
+        const left = glassLeft(S, X.N), first = left === X.N.money.glass, pence = Math.min(A.pence || (A.act === 'glass' ? left : X.N.money.glassPart), left), whole = pence >= left;
         S.did.offeredglass = true;
+        if (left <= 0) return void sayFirst(X, 'rita', ['boards.again']);
         if (S.frank.pence < pence) return void sayFirst(X, 'rita', ['boards.nomoney', 'nomoney']);
         flow(S, pence, 'frank', 'rita', 'glass');
+        S.talk.paid = pence;
         put(X, { do: 'purse', pence: S.frank.pence });
-        if (A.act === 'glass') S.did.glasspaid = true;
-        else {
-          owe(S, 'rita', X.N.money.glass - pence, 'glass');
-          S.did.glasspart = true;
-        }
+        const o = S.owed.find((x) => x.what === 'glass') || (whole ? null : owe(S, 'rita', left - pence, 'glass'));
+        if (o) o.pence = left - pence;
+        if (o && whole) o.paid = true;
+        if (whole && lineOf(S, 'owed:rita')) strikeOut(S, 'owed:rita', 'paid');
+        if (whole) S.did.glasspaid = true;
+        else S.did.glasspart = true;
         hold(S, 'rita', happened(S, 'help', { on: 'rita', what: 'glass' }), { how: 'party', by: 'frank' }, X.N);
-        noteDown(S, 'day', 'glass', { line: A.act === 'glass' ? 'glass.paid' : 'glass.part' });
-        sayFirst(X, 'rita', ['boards.' + A.act]);
+        noteDown(S, 'day', 'glass', { line: whole ? (first ? 'glass.paid' : 'glass.rest') : first && pence === X.N.money.glassPart ? 'glass.part' : 'glass.some' });
+        sayFirst(X, 'rita', [whole ? (first ? 'boards.glass' : 'boards.glass.rest') : first && pence === X.N.money.glassPart ? 'boards.glasspart' : 'boards.glass.some']);
         if (!P.did.owned) ritaLearnt(X);
-        moment(X, 'paid Rita for her glass' + (A.act === 'glass' ? '' : ', in part'));
+        moment(X, 'paid Rita for her glass' + (whole ? '' : ', in part'));
         return void squares(X);
       }
       if (A.act === 'oweglass') {
-        owe(S, 'rita', X.N.money.glass, 'glass');
-        S.did.glassowed = true;
-        noteDown(S, 'open', 'owed:rita', { line: 'owed.rita' });
+        if (!S.owed.some((x) => x.what === 'glass') && !S.did.glasspaid) {
+          owe(S, 'rita', X.N.money.glass, 'glass');
+          S.did.glassowed = true;
+          noteDown(S, 'open', 'owed:rita', { line: 'owed.rita' });
+        }
         sayFirst(X, 'rita', ['boards.oweglass']);
         return void squares(X);
       }
@@ -204,6 +212,13 @@ function squares(X) {
 }
 
 // ---------- Darren ----------
+const P0 = (X) => person(X, 'darren').did;
+// Darren and a broom, on the Thursday: an afternoon's worth of it, and it is seen that it is done.
+function sweeps(X) {
+  if (X.S.did.sweeping) return;
+  X.S.did.sweeping = true;
+  later(X, X.N.day.sweepMinutes, 'swept', null);
+}
 export const DARREN = {
   opens(X, mode) {
     const S = X.S;
@@ -211,6 +226,7 @@ export const DARREN = {
       const b = best(S, 'darren', 'blame', (h) => h.slots.of === 'darren');
       if (b) learns(S, 'darren', 'said', 'darren.blamed', {});
     }
+    if (mode === 'back' && S.did['debt:workoff'] && !P0(X).struck && !P0(X).threatened && !best(S, 'darren', 'blame', (h) => h.slots.of === 'darren')) sweeps(X);
     sayFirst(X, 'darren', (mode === 'back' && S.did.darrenback ? ['back.again'] : []).concat([mode + '.open', 'idle.open']));
   },
   answer(X, A) {
@@ -234,6 +250,20 @@ export const DARREN = {
         moment(X, 'Darren\'s debt: ' + A.act);
       } else S.did.askedcash = true;
       return void sayFirst(X, 'darren', ['debt.' + A.act]);
+    }
+    if (A.act === 'workoff' || (A.act === 'ask' && A.about === 'job' && !S.did.debtdone)) {
+      if (S.did.debtdone) return void sayFirst(X, 'darren', ['ask.job', 'again']);
+      // two pounds a go, and the first of it is Mickey's yard: tomorrow at one, or now if it is tomorrow
+      const now = !wed(X);
+      S.did.debtdone = S.did['debt:workoff'] = true;
+      const ev = happened(S, 'debt', { on: 'darren', how: 'workoff' });
+      hold(S, 'darren', ev, { how: 'party', by: 'frank', slots: { how: 'workoff' } }, X.N);
+      if (whereIs(X, 'ron') === S.frank.at) hold(S, 'ron', ev, { how: 'heard', by: 'frank', slots: { how: 'workoff' } }, X.N);
+      noteDown(S, 'day', 'debt', { line: now ? 'debt.sweeping' : 'debt.workoff' });
+      warm(X, 'darren', X.N.word.smallKindness);
+      moment(X, 'Darren\'s debt: workoff');
+      if (now) sweeps(X);
+      return void sayFirst(X, 'darren', [now ? 'back.workoff' : 'debt.workoff']);
     }
     if (A.act === 'search') {
       if (!S.did.darrensearched) {

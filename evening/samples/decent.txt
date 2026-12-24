@@ -23,8 +23,8 @@ HERBERT PEART (at his board with a pole, watching the cars): Nephew Takes Over. 
 Nowak. Herbert Peart. I'm upstairs here if you ever want a late box of matches.
 Ada Vane's door, across the road.
 > Knock at Ada Vane's
-ADA VANE (has the door open before he knocks): Ada Vane. You came up from the boat on Monday at ten
-past nine, in black. Mickey came Thursdays. You'll have a cup.
+ADA VANE (has the door open before he knocks): Ada Vane. You came up from the boat on Monday with
+the one case, and you put it down twice. Mickey came Thursdays. You'll have a cup.
     FRANK: I've a fare first. I'll come after it.
 ADA VANE: Then I'll put the kettle on when I see your lamps. I shall leave it till half past eight.
 
@@ -36,15 +36,12 @@ there's nothing in it that's stopped being true.
     FRANK: Give me an end of that.
 HERBERT PEART (lets him have the heavy end): Oh. That's very ... it's the wet gets into it. Cab Man
 Lifts Board. Thank you, Mr Nowak. Mickey used to walk round it.
-    FRANK: Did you know Mickey well?
-HERBERT PEART: Cab King Dead. The Pilot gave him four inches, with a photograph. Ron Kirby bought
-six.
     FRANK: You're up there all night, are you? What do you see?
 HERBERT PEART: From up there? The pawnshop, mostly, and the backs of people. I do my returns with my
 back to it or I'd never get done.
-    FRANK: Does Danny Cammack buy his paper here?
-HERBERT PEART: Pays with a twenty for a box of matches. I'm not saying anything about him. I'm
-saying I've to go to the back for the change.
+    FRANK: Did you know Mickey well?
+HERBERT PEART: Cab King Dead. The Pilot gave him four inches, with a photograph. Ron Kirby bought
+six.
     FRANK: Thanks, Mr Peart.
 HERBERT PEART: Goodnight. Wet later, it says.
 
@@ -68,6 +65,9 @@ RITA WELBURN: Fourteen pound and the fortnight. It isn't for sale. It's on a tic
 ticket's got a while to run.
     FRANK: Who brought it in?
 RITA WELBURN: That's what a ticket's for, so nobody has to ask me that.
+    FRANK: You told Darren Milner you'd be out?
+RITA WELBURN: He'd sell me his own shoes and walk home in them. He's asked about that watch three
+times. He's not got the bus fare.
 > Drive, and say nothing.
 RITA WELBURN: I'll sit quiet, then. I like to look at what people have in their front rooms.
 
@@ -93,6 +93,7 @@ Ta. No, honest. Ta.
 DARREN MILNER: Right. I'll just stand here a minute, then. It's a public pavement.
 RON KIRBY (his back to the wall by the door, watching the road): They ask me what you want, boss. At
 the caff, and on the quay. What do I tell them?
+RON KIRBY: Danny Cammack asks most, boss. Him as used to drive your car.
     FRANK: Tell them nothing.
 DARREN MILNER (from the edge of the light): He wants nothing? Everybody wants something. I'll say
 he's thinking about it.
@@ -134,8 +135,8 @@ man's wristwatch.
 
 Wed 21.17
 It cracks, and leans, and drops inside. It was not loud.
-Ada Vane is stood at her window. She is looking straight at him, and she does not move.
-At Mickey's door Ron turns his head and looks at the quay.
+Ada Vane is at her window. She has not gone away from it.
+Ron has found something to look at on the water.
 She stays where she is. She looks at him as if it were his turn.
 Ada Vane's door. No light in the front room, and a net curtain.
 > Knock at Ada Vane's
@@ -155,8 +156,8 @@ on its square of blue.
 Wed 21.28
 The watch is in his pocket. It is going.
 Ada Vane is back at her window. Her hand is flat on the glass.
-Mr Peart is stood at his window with a pencil in his hand. He has seen him.
-Ada Vane goes from the window. The light comes on in her hall.
+Mr Peart is at his window. He puts a hand up to the glass, and takes it down.
+She has gone from the window. There is the light in her hall.
 Peart's, shut. A light on upstairs.
 > Knock at Mr Peart's
 HERBERT PEART (in the shop doorway, his coat buttoned up wrong over his pyjamas): Oh, it's you. Oh
@@ -300,7 +301,7 @@ SHEILA DUNN: Mind the bucket.
 Thu 14.00
 SHEILA DUNN (does not stop writing): Yes, love.
     FRANK: Tell me about Mickey's watch.
-SHEILA DUNN: I've been told where it isn't, love. Nobody's told me where it is.
+SHEILA DUNN: I don't know where it is, love. Nobody's told me.
     FRANK: What was he like, to work for?
 SHEILA DUNN: Thirty-one years I sat across from him. He'd start a sentence Monday and I'd have the
 end of it by Thursday.
@@ -317,9 +318,9 @@ wanting a chair next.
 BRENDA LAVERACK: Hang on, hang on, where's this belt? I'll hold it, love, it'll never meet.
 Fairview, the feet man. If I'm late he does them in a temper.
 BRENDA LAVERACK: Now I'm going to say this to your face, because I've said it to everybody else's.
-Ada Vane says it was you had Rita Welburn's window in. About twenty past nine, with your elbow, and
-away with a tray of rings. I said, Mickey's nephew? He's been here two minutes. And I looked at you
-just now getting my door for me and I thought, well.
+Ada Vane says it was you had Rita Welburn's window in. In the small hours, with your elbow, and away
+with Mickey's watch. I said, Mickey's nephew? He's been here two minutes. And I looked at you just
+now getting my door for me and I thought, well.
 BRENDA LAVERACK: If you ask me he'd a van. You'd want a van, for that.
 > Take her up there steady
 BRENDA LAVERACK: Ooh, very nice. I feel like the Lord Mayor.
@@ -365,7 +366,7 @@ Ron is near enough to have heard that.
 SHEILA DUNN (writes it, and blots it): If you like. It's only ink.
 SHEILA DUNN (takes car two's key off its nail and drops it in the envelope with the landlord's name
 on): She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll
-be walking, love, while it's made up. ... He never once had to put that in an envelope.
+be walking, love, while it's made up.
 Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on
 it.
 SHEILA DUNN (her coat again, the same button): That's the bus. I'll be in at half past eight. Turn

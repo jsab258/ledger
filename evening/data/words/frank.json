@@ -259,6 +259,10 @@
   {"id":"frank.rita.boards.buy.1","w":"rita","m":"boards idle","a":"buy","p":"ticket","if":"canpay:ticket !gone !broken","k":6.5,"s":"Buy Mickey's watch back.","t":"There's fourteen pounds. I'll have his watch out of there.","n":255},
   {"id":"frank.any.any.meant.1","w":"*","m":"*","a":"meant","if":"maybe","k":30,"r":1,"s":"Yes.","t":"Yes.","n":256},
   {"id":"frank.any.any.notmeant.1","w":"*","m":"*","a":"notmeant","if":"maybe","k":29,"r":1,"s":"That's not what I said.","t":"That's not what I said.","n":257},
-  {"id":"frank.any.any.madeup.2","w":"*","m":"*","a":"sorry","not":"haigh danny","if":"i:struck !i:madeup i:shoved !step:watch !step:nine !step:twenty !step:line","k":8,"s":"I shouldn't have shoved you.","t":["I shouldn't have shoved you.","I'd no business putting my hands on you."],"n":258}
+  {"id":"frank.any.any.madeup.2","w":"*","m":"*","a":"sorry","not":"haigh danny","if":"i:struck !i:madeup i:shoved !step:watch !step:nine !step:twenty !step:line","k":8,"s":"I shouldn't have shoved you.","t":["I shouldn't have shoved you.","I'd no business putting my hands on you."],"n":258},
+  {"id":"frank.jason.box.comein.1","w":"jason","m":"box","a":"comein","if":"ladthere ladtime !ladin !broke","k":10,"r":1,"s":"Get in by the fire, ten minutes.","t":["Get in by that fire ten minutes. I'll stand here.","Go on. Ten minutes. Nobody's looking at you."],"n":259},
+  {"id":"frank.darren.debt.workoff.1","w":"darren","m":"debt back idle","a":"workoff","if":"!debtdone !i:struck","k":6.5,"s":"Work it off.","t":"Work it off. There's a yard wants sweeping. Two pounds a go.","n":260},
+  {"id":"frank.ada.tea.ask.today.1","w":"ada","m":"tea","a":"ask","o":"today","if":"thu","k":10,"s":"What's gone past today?","t":"What's gone past today?","n":261},
+  {"id":"frank.rita.boards.glass.2","w":"rita","m":"boards step","a":"glass","if":"canpay:rest !glasspaid glasspart broken","k":7,"s":"The rest of it, for the glass.","t":"There's the rest. For the glass.","n":262}
  ]
 }

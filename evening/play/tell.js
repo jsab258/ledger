@@ -11,7 +11,7 @@ export const clockText = (min, D) => {
 };
 // What he has, and what is still missing of the rent.
 export function purseText(S, D, G) {
-  const N = D.numbers.money, p = S.frank.pence, key = p < N.rent ? 'short' : p > N.rent ? 'enough' : 'exact';
+  const N = D.numbers.money, p = S.frank.pence, key = S.did.rentpaid ? 'paid' : p < N.rent ? 'short' : p > N.rent ? 'enough' : 'exact';
   return G.money[key].replace('{have}', p ? sumWords(p, D) : D.words.phrases.none).replace('{short}', sumWords(Math.max(0, N.rent - p), D)).replace('{over}', sumWords(Math.max(0, p - N.rent), D));
 }
 export function sees(S, D, who) {
@@ -71,7 +71,7 @@ export function narrate(before, S, out, D, G, mem) {
       if (o.who === 'frank') add('me', o.text);
       else {
         asleep = false;
-        add('say', o.text, o.who === 'jason' && !S.did.ladnamed ? 'The lad' : D.people[o.who].name, (lineOf[o.line] || {}).d);
+        add('say', o.text, o.who === 'jason' && !S.did.ladnamed && !S.heardof.jason ? 'The lad' : D.people[o.who].name, (lineOf[o.line] || {}).d);
       }
     }
     if (o.do === 'sound' && (!asleep || o.what === 'a knock at Mickey\'s door')) {
@@ -99,7 +99,7 @@ export function narrate(before, S, out, D, G, mem) {
         // the same thing seen again is not told again in the same words
         M.seen = M.seen || {};
         M.seen[key] = (M.seen[key] || 0) + 1;
-        add('see', Array.isArray(t) ? t[Math.min(M.seen[key], t.length) - 1] : t);
+        add('see', Array.isArray(t) ? t[Math.min(M.seen[key] + (S.people[o.who].did.met ? 1 : 0), t.length) - 1] : t);
       }
     }
     if (o.do === 'frank' && skipping) asleep = false;

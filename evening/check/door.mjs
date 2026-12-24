@@ -20,8 +20,9 @@ function heard(o) {
 for (const kind of KIND_NAMES) for (let i = 1; i <= Number(process.argv[2] || 60); i++) for (const l of evening(kind, 900 + i, D).log) l.out.forEach(heard);
 // and the evenings played on purpose for what nobody comes to by himself
 // one round of the street says the same thing to everybody: it is played once and not once for each of them
+// (a list of ways to one question makes no picture that the others do not: those are for hunt.mjs)
 const played = new Set();
-for (const id in HARD) if (!played.has(HARD[id])) {
+for (const id in HARD) if (!Array.isArray(HARD[id]) && !played.has(HARD[id])) {
   played.add(HARD[id]);
   for (const seed of [1, 2, 3]) hard(id, seed).out.forEach(heard);
 }

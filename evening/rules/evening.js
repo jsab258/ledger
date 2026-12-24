@@ -10,7 +10,7 @@ import { breaks, takesWatch, watchGoes, watched, look, strikes, noise } from './
 import { setsOff, atTheBox, turnsHome, rings, called, tellsAll, tellsSeen, rodeOff, live, inHisSight } from './walks.js';
 import { openTalk, menu, chosen, typed } from './talk.js';
 import { hurt, struckToday } from './scenes_street.js';
-import { hisPost } from './scenes_firm.js';
+import { hisPost, jobNow } from './scenes_firm.js';
 import { ritaThinks, dannyHolds } from './scenes_trade.js';
 import { noteDown, learns, lineOf } from './ledger.js';
 import { flow, owe } from './money.js';
@@ -29,7 +29,7 @@ export function begin(D, seed) {
     want: { kind: null, words: null, own: false, message: null },
     people: {}, knows: {}, holds: {}, events: [], told: [], resolve: {}, menace: N.report.menace,
     officer: { calls: [], comesAt: null, at: null, named: false, described: false, done: false, asked: false, warned: false, missed: false, notes: [], rounds: [] },
-    due: [], flows: [], owed: [], ledger: [], post: [], said: {}, asked: {}, did: {}, moments: [], faults: [], talk: null, trip: null, count: null, danny: null, brenda: null, shown: {}
+    due: [], flows: [], owed: [], ledger: [], post: [], said: {}, asked: {}, put: {}, heardof: {}, did: {}, moments: [], faults: [], talk: null, trip: null, count: null, danny: null, brenda: null, shown: {}
   };
   for (const who in N.people) S.people[who] = { regard: N.people[who].regard, afraid: false, paid: 0, down: false, put: null, window: null, did: {} };
   for (const who of ['sheila', 'ron', 'pauline', 'darren', 'jason', 'brenda']) S.knows[who] = true;
@@ -45,7 +45,7 @@ export function begin(D, seed) {
   hold(S, 'pauline', out, { how: 'told', from: 'rita', fromHold: mine.id, by: 'rita', sure: N.sure.heardSaid, hop: 1 }, N);
   S.officer.rounds = N.constable.beatAtGlass.map((m, i) => wobble(m, N.constable.beatWobble, seed, 'round' + i, N));
   for (const m of [C.rank - C.jasonTellsDannyAfter, C.rank, C.sheilaIn, C.danny, C.darrenBack]) at(X, m, 'now'); // somebody may be there to speak to him
-  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, constablesNote: C.constablesNote, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
+  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, constablesNote: C.constablesNote, ladCue: C.ladCue, workWed: C.workWed, workWedLate: C.workWedLate, workThu: C.workThu, workThuLate: C.workThuLate, adaThursday: C.adaThursday, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
   for (const what in day) at(X, day[what], what);
   S.officer.rounds.forEach((m) => at(X, m, 'round'));
   for (const [list, name] of [[N.windows.adaAway, 'adaAway'], [N.windows.peartStands, 'peartStands']]) list.forEach((g, i) => {
@@ -187,6 +187,13 @@ function clockOut(X) {
   return { do: 'clock', min: S.min, day: r.day, hour: r.hour, minute: r.minute, light: daylight(S.min, X.N), runs: !S.talk };
 }
 
+function offersWork(X, who) {
+  const S = X.S, P = person(X, who).did, job = jobNow(X);
+  if (!job || S.did['offered:' + job] || S.did.arrested || !S.want.kind || !['rank', 'mickeys'].includes(S.frank.at) || !inOffice(X, who) || (P.struck && !P.madeup) || (P.threatened && !P.tookback)) return;
+  S.did['offered:' + job] = S.did.offersnow = true;
+  X.meets = { who, mode: who === 'ron' ? 'door' : 'idle' };
+}
+
 // ---------- who speaks to him next ----------
 function opener(X) {
   const S = X.S, N = X.N, C = N.day, a = S.frank.at, m = S.min, here = a === 'mickeys' || a === 'rank';
@@ -234,7 +241,7 @@ function opener(X) {
 }
 function darrenHasBusiness(X) {
   const S = X.S;
-  return S.things.watch === 'frank' || !!best(S, 'darren', 'blame', (h) => h.slots.of === 'darren') || !!person(X, 'darren').did.struck || S.did.sold || (!S.did.darrendone && !S.did.debtdone);
+  return S.things.watch === 'frank' || !!best(S, 'darren', 'blame', (h) => h.slots.of === 'darren') || !!person(X, 'darren').did.struck || S.did.sold || (!S.did.darrendone && !S.did.debtdone) || !!S.did['debt:workoff'];
 }
 
 // She does not get into the car of a man who has had his hands on her, or said what he would do: she goes in the other one.
@@ -297,6 +304,43 @@ const WHAT = {
     if (S.did.darrendone || S.want.kind) return;
     S.did.stoodup = true;
     hold(S, 'darren', happened(S, 'stoodup', { on: null }), { how: 'party', by: 'frank' }, X.N);
+  },
+  // Ron does not ask for things. He says what he has seen from the door.
+  ladCue(X) {
+    const S = X.S;
+    if (S.did.broke || S.did.ladin || whereIs(X, 'jason') !== 'box' || whereIs(X, 'ron') !== 'rank' || !['rank', 'mickeys'].includes(S.frank.at) || !S.want.kind) return;
+    if (['ron', 'jason'].some((w) => (person(X, w).did.struck && !person(X, w).did.madeup) || person(X, w).did.threatened)) return;
+    S.did.ladcue = true;
+    X.meets = { who: 'ron', mode: 'door' };
+  },
+  // Honest work does not have to be asked for. Ron says what is on the spike, and by day Pauline shouts it, to a man who is
+  // stood there with nothing on.
+  workWed: (X) => offersWork(X, 'ron'),
+  workWedLate: (X) => offersWork(X, 'ron'),
+  workThu: (X) => offersWork(X, 'pauline'),
+  workThuLate: (X) => offersWork(X, 'pauline'),
+  ladBack(X) {
+    const S = X.S, P = person(X, 'jason');
+    if (P.put && P.put.at === 'mickeys') P.put = null;
+    S.did.ladback = true;
+    if (whereIs(X, 'jason') === 'box') put(X, { do: 'person', who: 'jason', what: 'is at the phone box' });
+  },
+  swept(X) {
+    const S = X.S, ev = S.events.filter((e) => e.kind === 'debt').pop();
+    S.did.swept = true;
+    if (whereIs(X, 'ron') === 'rank') hold(S, 'ron', ev, { how: 'saw', by: 'frank', slots: { how: 'workoff' } }, X.N);
+    noteDown(S, 'day', 'swept', { line: 'debt.swept' });
+    moment(X, 'Darren swept the yard');
+  },
+  // Half past two on a Thursday. She has nothing against him that she knows of, and she puts the kettle on.
+  adaThursday(X) {
+    const S = X.S, r = S.resolve.ada, P = person(X, 'ada').did;
+    if ((r && !r.kept) || P.struck || (P.threatened && !P.tookback) || P.hurtreport || S.did.wire || S.did.arrested) return; // what she has only been told she does not hold against him
+    S.did.adathursday = true;
+    if (S.frank.at === 'station' || !(inStreet(X, S.frank.at) || S.frank.at === 'mickeys')) return;
+    put(X, { do: 'sound', what: 'knock on glass', at: 'adas' });
+    put(X, { do: 'person', who: 'ada', what: 'knocks on her window and points at her door' });
+    X.stops = true;
   },
   jasonLeaves(X) {
     const S = X.S, r = S.resolve.jason;
@@ -688,6 +732,7 @@ function frank(X, f) {
     if (was === 'ritas' && S.things.deed && wed(X)) watched(X, 'left');
     S.frank.at = f.at;
     S.frank.asleep = false;
+    if (f.at === 'ritas') S.heardof.watch = true; // it is lying there with a light on it
   }
 }
 function crash(X, c) {
@@ -893,6 +938,7 @@ function knocks(X, who) {
   let mode = 'idle';
   if (!isWed && r && live(r)) return void openTalk(X, who, 'day'); // a thing seen by day is rung about at once
   if (who === 'ada') {
+    if (S.did.adathursday && !S.did.thursdaytea && S.min >= C.adaThursday && S.min < C.adaThursdayUntil) return void openTalk(X, 'ada', 'tea');
     if (isWed) {
       if (r && (live(r) || r.stage === 'home')) mode = 'door';
       else if (r && r.stage === 'told') mode = 'toolate';

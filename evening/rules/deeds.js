@@ -30,7 +30,7 @@ export function noise(X, what, place, ev) {
 export function look(X, place, o) {
   const S = X.S, N = X.N, list = [];
   for (const who in S.people) {
-    if (S.people[who].down) continue;
+    if (S.people[who].down || (who === 'jason' && whereIs(X, who) === 'mickeys')) continue; // the lad by the fire has his back to the street
     const here = whereIs(X, who), inside = indoorsOf[who] === here;
     if (who === 'haigh') {
       if (!(X.officerNear || (S.officer && S.officer.at === place))) continue;

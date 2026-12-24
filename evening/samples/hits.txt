@@ -35,8 +35,8 @@ HERBERT PEART (at his board with a pole, watching the cars): Nephew Takes Over. 
 Nowak. Herbert Peart. I'm upstairs here if you ever want a late box of matches.
 Ada Vane's door, across the road.
 > Knock at Ada Vane's
-ADA VANE (has the door open before he knocks): Ada Vane. You came up from the boat on Monday at ten
-past nine, in black. Mickey came Thursdays. You'll have a cup.
+ADA VANE (has the door open before he knocks): Ada Vane. You came up from the boat on Monday with
+the one case, and you put it down twice. Mickey came Thursdays. You'll have a cup.
     FRANK: I'd like that, Mrs Vane.
 ADA VANE (a front room, two cups, a chair turned to the glass): Sit there. That was his chair, it's
 only a chair. You'll have it how it comes.
@@ -44,9 +44,9 @@ only a chair. You'll have it how it comes.
 ADA VANE (moves the curtain an inch): That's your own door, and there's the rank. Mr Peart is next
 but one and you can hear him cough. Rita Welburn's lamp stays on all night. I'm here until midnight,
 bar the wireless at nine, and seeing to my tablets and my bottle.
-    FRANK: Rita Welburn's got a watch of his in her window.
-ADA VANE: He had it out at four o'clock to see if he'd stopped too long. It's in Rita Welburn's
-window now. I pass it on a Thursday, going for my pension.
+    FRANK: He came every Thursday?
+ADA VANE: He sat there every Thursday for nineteen years and told me lies about how he was. I had it
+from the way he crossed the road.
     FRANK: Thank you for the tea, Mrs Vane.
 ADA VANE: You'll not leave it five weeks, I hope. Pull that door, it sticks.
 
@@ -79,11 +79,23 @@ That's forty pence and it's for my chips, you can have it, you can look in my sh
 DARREN MILNER: Right. I'll just stand here a minute, then. It's a public pavement.
 RON KIRBY (his back to the wall by the door, watching the road): They ask me what you want, boss. At
 the caff, and on the quay. What do I tell them?
+RON KIRBY: Danny Cammack asks most, boss. Him as used to drive your car.
     FRANK: Tell them Danny Cammack's had his last fare off this rank.
 DARREN MILNER (from the edge of the light, already leaving): Oh, he'll love that. Not that I'd say.
 I'm only going up there to get warm.
 RON KIRBY: I'll tell them. It'll be there before I've me coat on.
     FRANK: I'll let you get on, Ron.
+RON KIRBY: Boss.
+
+Wed 19.38
+RON KIRBY: That lad's been stood at that box since dinner, boss. He's gone blue.
+    FRANK: Right, Ron.
+RON KIRBY: Boss.
+
+Wed 20.46
+RON KIRBY: She's left a note on the spike, boss. Brenda's boxes, for Fairview. Two pound. I'll lift
+'em in for you.
+    FRANK: Right, Ron.
 RON KIRBY: Boss.
 
 Wed 21.00
@@ -94,9 +106,9 @@ The pawnshop. Its window is the brightest thing in the street. In the middle, on
 man's wristwatch.
 > Put half a brick through Rita's window
 It goes like a tray of cups. Every bit of the street has heard it.
-Ada Vane is stood at her window. She is looking straight at him, and she does not move.
+Ada Vane is at her window. She has not gone away from it.
 Mr Peart is stood at his window with a pencil in his hand. He has seen him.
-At Mickey's door Ron turns his head and looks at the quay.
+Ron has found something to look at on the water.
 The light in the window has gone with it.
 She stays where she is. She looks at him as if it were his turn.
 Ada Vane's door. No light in the front room, and a net curtain.
@@ -115,7 +127,7 @@ HERBERT PEART (in the shop doorway, his coat buttoned up wrong over his pyjamas)
 dear. I was just coming out to, it's about the window. It's about you, I suppose. It's about the
 window and you.
 > Shove
-Ron has found something to look at on the water.
+Ron does not turn round.
 He goes down.
 HERBERT PEART (sat in the wet with his legs out in front of him, and his glasses under one of them):
 I'd have gone round. You'd only to say.
@@ -142,9 +154,8 @@ A knock. Three, and a wait.
 BRIAN HAIGH (on the step, his torch still lit and pointing at the floor): Sorry to knock. There's a
 window in at the pawnshop, and there's a spot of blood on the sill and another on your step. Show us
 your hand, would you?
-> Say nothing.
-BRIAN HAIGH: 'Said... nothing.' Well, it's quick to write. I'll be past again, and I'll be thinking
-about it. Goodnight.
+    FRANK: Have you a warrant for my pockets?
+BRIAN HAIGH: That's your right, sir. I'll write down that I asked.
 Through the blind there are two people in Mr Peart's shop.
 The light at the back of Mr Peart's shop goes off.
 
@@ -153,7 +164,7 @@ A knock. Three, and a wait.
 BRIAN HAIGH (on the step, filling it, his helmet under his arm): Mr Nowak. There's a window in at
 the pawnshop, and there's a man over there with half his glasses. I've your name for the pair of
 them. You can say what you like, I'll write it down, and then you'll want your coat.
-> Say nothing.
+    FRANK: Have you a warrant for my pockets?
 BRIAN HAIGH: That's written down, then. Get your coat, Mr Nowak. There's a form, and the sergeant'll
 want a look at you.
 The constable has the watch.
@@ -193,34 +204,44 @@ Thu 09.15
 SHEILA DUNN: There's tea. I've had you taken off by a policeman from Mr Peart, with my pension,
 before I'd got my purse open.
     FRANK: Tell me about Mickey's watch.
-SHEILA DUNN: I've been told where it isn't, love. Nobody's told me where it is.
-    FRANK: What's Danny Cammack to this office?
-SHEILA DUNN: Danny Cammack. He drove car two nine years. He can read a day book upside down from
-where you're stood, so mind what's open.
-    FRANK: I'll let you get on, Mrs Dunn.
-SHEILA DUNN: There's a plaster in the drawer with the stapler.
+SHEILA DUNN: I don't know where it is, love. Nobody's told me.
+> Shove
+Mr Peart again, half behind the curtain.
+Ron does not turn round.
+She goes back against her desk.
+SHEILA DUNN (stands with her hand to her face, then takes her coat off its hook): Pauline. You've
+got the book.
+
+Thu 09.45
+Mr Peart comes out of his shop door in his slippers, and sets off for the phone box.
+
+Thu 10.00
+Mr Peart is in the phone box, with the door pulled to.
+
+Thu 10.06
+Mr Peart comes out of the phone box and does not look round.
 
 Thu 10.22
 Ada Vane and Brenda Laverack are stood close together, talking.
 
 Thu 11.00
 DANNY CAMMACK (sat on Sheila's counter with his heels on the customers' bench, a bacon sandwich in
-its paper, the day book open by his thigh): Here he is. Did they let you keep your laces?
-DANNY CAMMACK: You've put Rita Welburn's window in. The lad told me, and the lad's not the only one
-with it. I look after that window. She gives me a tenner a month so that nobody does that.
+its paper, the day book open by his thigh): Nephew. Where's Mrs Dunn? I've been sat here ten minutes
+with my boots on her bench and nobody's told me off.
+DANNY CAMMACK: Rita rang me. She's lost a pane of glass, and she says two people knew she was out,
+you and Darren Milner, and she can't pick. I said I'd come down and have a look at one of you.
 DANNY CAMMACK (takes a folded twenty from his shirt pocket and lays it on the counter, and turns it
-so the number is the right way up for Frank): I'm told it's eighteen you want by tomorrow. Don't
-pull that face, Mrs Dunn, I can read upside down. There's twenty. Call it an account, nephew.
+so the number is the right way up for Frank): I'm told it's eighteen you want by tomorrow. There's
+twenty. Call it an account, nephew. I'd have given it to Mrs Dunn, only there's just her chair.
 Twenty pounds, folded once, on the counter.
     FRANK: Get off that counter, Mr Cammack. While you can still climb down.
-Sheila has stopped adding up.
 Behind the glass Pauline has taken one earphone off.
 Ron is near enough to have heard that.
-DANNY CAMMACK: Ooh. Do that again, only stand up straighter. Mrs Dunn, did you see that? He went
-quite pale.
+DANNY CAMMACK: Ooh. Do that again, only stand up straighter. Pauline, did you see that? No, she's
+not looking. She's got more sense.
 > Hit
-Ada Vane is at her window. She has not gone away from it.
-Mr Peart is at his window. He puts a hand up to the glass, and takes it down.
+Ada Vane, at her window, again. She takes her spectacles off, and wipes them, and puts them on.
+Mr Peart again, half behind the curtain.
 Ron does not turn round.
 He goes off the counter backwards.
 DANNY CAMMACK (on the floor among the customers' bench and the sandwich, blood on his teeth, and
@@ -244,72 +265,46 @@ Thu 11.51
 Mr Peart comes out of the phone box and does not look round.
 
 Thu 14.30
-BRIAN HAIGH (in his own mackintosh over his uniform trousers, unshaven): I should be in my bed. I'm
-told you put Danny Cammack on the floor this morning. I asked them to read me it twice. ... I've
-still to say it, sir. Ten o'clock tomorrow, at the station.
-BRIAN HAIGH: There's that, and there's the telephone. She walked across a road in her slippers in
-the dark to use somebody else's. I've put that in, I've put the slippers in. They'll want to talk
-about that before they talk about glass.
+BRIAN HAIGH (in his own mackintosh over his uniform trousers, unshaven): I should be in my bed. Mrs
+Vane's given it to the day man, all of it, with your name in it, and he's got me up to fetch you.
+Get your coat, Mr Nowak.
     FRANK: Then it's wrong. It wasn't me.
-BRIAN HAIGH: 'Says... it... wasn't... him.' You can tell it to the sergeant, he's a better listener.
-Ten o'clock.
+BRIAN HAIGH: 'Says... it... wasn't... him.' In broad daylight, sir. Coat.
+They walk. It is a quarter of an hour, and nobody says anything.
+A room with a bench, a mug, a form. The same light. Through the wall somebody is laughing at a
+wireless.
 
-Thu 16.00
-PAULINE KITCHING (writing with one hand and waving with the other): Car two, you're wanted. It's
-Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've
-not seen her. Three pounds. Left past the chapel and follow the limping.
-> Shove
-Ada Vane, at her window, again. She takes her spectacles off, and wipes them, and puts them on.
-Mr Peart again, half behind the curtain.
-Ron does not turn round.
-Her chair goes over.
-PAULINE KITCHING (the headset round her neck, her hand up to her ear): All cars. ... No. Nothing. As
-you were. ... Get away from this desk.
-Ada Vane's door opens. She has her coat on over her apron.
-
-Thu 16.08
-PAULINE KITCHING (on the far side of the filing cabinet, the microphone at the full length of its
-wire): Car two. Brenda Laverack, for the chiropodist up Fairview. Three pounds. That's all I'm
-saying to you.
-    FRANK: Tell her I'm outside.
-PAULINE KITCHING: Sixteen hundred, Laverack, car two. I'm using the good pen.
-BRENDA LAVERACK (at the car window, with her coat on, not getting in): No, I'll walk, thank you.
-I've had Herbert Peart in my shop holding a bag of ice on his face, and he said it was the step. It
-wasn't the step, was it?
-
-Thu 16.44
-Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
-says NEPHEW. Sheila is at her desk. Pauline is on the radio. Ron is out on the rank.
-
-Thu 16.47
-Mr Peart comes out of the phone box and does not look round.
+Thu 17.05
+They let him out at five. He walks down the hill.
 
 Thu 17.15
-SHEILA DUNN (clears the counter with her forearm): Quarter past five. Turn your pockets out on here,
-love, and I'll say it out loud so there's two of us heard. ... That's four pounds.
-SHEILA DUNN (touches the edge of a folded note with her pencil): It wants eighteen and you've four
-pounds. That twenty of Danny Cammack's has been by my elbow since eleven. Do I pick it up?
+PAULINE KITCHING (Sheila's pencil in her hand, held like a thermometer): She's at home with her
+face, and she's left me the book. I don't know what I'm doing, so we'll do it quick. How much is
+there? ... Four pounds.
+PAULINE KITCHING: It wants eighteen, car two. And there's a twenty here off Danny Cammack, in an
+envelope, that nobody's touched. Am I to touch it? Over.
     FRANK: No. Leave it where it is.
-SHEILA DUNN: Then it goes in an envelope and he can come and ask me for it.
-SHEILA DUNN: So it's fourteen pounds short, and the woman with the clipboard comes at ten.
-SHEILA DUNN: He stood where you're stood, that constable, with it signed. So that's on paper, and
-it's not my paper.
-SHEILA DUNN: You knocked Mr Peart down. He's sixty-two and he sells mints.
-SHEILA DUNN: Ada Vane's had to ring from Mr Peart's. Hers is hanging off the wall by its wire. I'm
-told whose hand that was, and I've to go on sitting here.
-SHEILA DUNN: Mr Peart knows. Whoever's bought a paper today knows.
-SHEILA DUNN: Danny Cammack knows. He said it to your face with his feet on my bench.
-SHEILA DUNN (turns the day book round to face him): Wednesday's got no line from you at all. Do I
-leave it like that, or does something go there?
+PAULINE KITCHING: Right. Not touching it. I've sat a cup on it.
+PAULINE KITCHING: And it wants eighteen, so you're fourteen pounds short. That's not me saying it,
+car two, that's the sum.
+PAULINE KITCHING: And that constable was here with it signed. He asked me was this thing on.
+PAULINE KITCHING: And I saw what you did to Sheila. I was sat here with my thumb on the button and I
+never pressed it.
+PAULINE KITCHING: And Ada Vane can't ring in any more, can she? ... No, Kevin. ... She used to ring
+me about your lights.
+PAULINE KITCHING: And you had a night up at the station. Nobody's rung up about it. They've not
+needed to.
+PAULINE KITCHING: And every car out there's got what you said on the rank. Tell them Danny Cammack's
+had his last fare off this rank. I heard you myself, from in here, with the one ear.
+PAULINE KITCHING: Last thing, car two. She says there's a line for Wednesday with nothing on it.
+What goes there? Go ahead.
     FRANK: Put: went out for some air.
-SHEILA DUNN (writes it, and blots it): That's what you said, so that's what it says.
-SHEILA DUNN (takes car two's key off its nail and drops it in the envelope with the landlord's name
-on): She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll
-be walking, love, while it's made up. ... He never once had to put that in an envelope.
+PAULINE KITCHING: ... with nothing after it. There. That's wrote.
+PAULINE KITCHING (takes car two's key off its nail with two fingers): She's wrote it down here what
+I've to do if it's short. I've to put your key in with it. ... No, Kevin, he's not. He's walking.
 Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on
 it.
-SHEILA DUNN (her coat again, the same button): That's the bus. I'll be in at half past eight. Turn
-that fire off.
+PAULINE KITCHING: Half past five. I've three lights on. Go and see how she is, car two.
 
 THE LEDGER
   Wed 17.00  Eighteen pounds, by Friday. Sheila counts Thursday, quarter past five.
@@ -339,14 +334,15 @@ THE LEDGER
   Thu 08.45  (pencil) Ada Vane went up the road towards the station, in a hat.
   Thu 09.00  It was Ron pawned Mickey's watch. Twelve pounds, for his flowers. Rita has told him it is gone.
   Thu 09.15  Sheila has heard about the station, from Mr Peart.
+  Thu 09.15  Shoved Sheila.
   Thu 10.22  (pencil) Ada Vane and Brenda, heads together.
-  Thu 11.00  Danny Cammack came. The lad had told him about the window.
+  Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
   Thu 11.00  Hit Danny Cammack.
   Thu 11.00  Danny Cammack's twenty is on the counter. Nobody has picked it up.
   Thu 14.30  The constable came back. It is signed, with his name in it.
   Thu 14.30  Somebody has signed for it. The constable would not say who.
-  Thu 16.00  Shoved Pauline.
-  Thu 16.08  Brenda Laverack would not get in the car.
+  Thu 14.30  Fetched by the constable for what he did this morning. Station. Back by five.
+  Thu 16.18  Let Brenda Laverack's fare go.
   Thu 17.15  Left Danny Cammack's twenty for him to fetch.
   Thu 17.15  £14 short.
   Thu 17.15  Wednesday, in Sheila's book: 'Went out for some air.'

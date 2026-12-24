@@ -32,3 +32,5 @@ export function sources(S) {
   }
   return pots.filter((p) => p.pence > 0);
 }
+// What is still to be paid for the glass: the pane, less what he has put on her counter for it.
+export const glassLeft = (S, N) => S.flows.reduce((n, f) => (f.from === 'frank' && f.to === 'rita' && f.why === 'glass' ? n - f.pence : n), N.money.glass);

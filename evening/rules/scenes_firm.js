@@ -125,6 +125,7 @@ function nextCount(X) {
     noteDown(S, 'day', 'rentdone', { line: r.paid ? 'rent.paid' : 'rent.short', fill: { short: r.short } });
     if (S.did.gaveword) say(X, who, 'count.word');
     for (const o of S.owed) if (!o.paid) say(X, who, 'count.owed.' + o.what);
+    if (S.did.swept && has(X, who, 'count.swept')) say(X, who, 'count.swept');
     if (S.did.twentylies) say(X, who, 'count.twentylies');
     if (S.did.bought && has(X, who, 'count.bought')) say(X, who, 'count.bought');
     knowsAll(X, who);
@@ -258,7 +259,13 @@ export const RON = {
       learnsTicket(X);
       return;
     }
+    // what he has come over to say is that there is work
+    const offers = S.did.offersnow;
+    S.did.offersnow = false;
+    if (offers && asksWork(X, 'ron')) return;
     sayFirst(X, 'ron', [mode + '.open', 'idle.open']);
+    // and who asks most, to a man who has not heard the name
+    if (mode === 'want' && !S.heardof.danny) say(X, 'ron', 'want.asker');
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, t = S.talk;
@@ -347,10 +354,15 @@ function learnsTicket(X) {
   return ev;
 }
 // Work, for whoever asks for it: Brenda's boxes in the evening, Peart's returns by day. Pauline gives it out, and Ron once she has gone home.
+export function jobNow(X) {
+  const S = X.S, C = X.N.day, m = S.min;
+  return wed(X) ? (m >= C.boxesFrom && m < C.boxesUntil && !S.did.boxes ? 'boxes' : null) : m >= C.returnsFrom && m < C.returnsUntil && !S.did.returns ? 'returns' : null;
+}
 export function asksWork(X, who) {
-  const S = X.S, C = X.N.day, m = S.min, job = wed(X) ? (m >= C.boxesFrom && m < C.boxesUntil && !S.did.boxes ? 'boxes' : null) : m >= C.returnsFrom && m < C.returnsUntil && !S.did.returns ? 'returns' : null;
+  const S = X.S, job = jobNow(X);
   if (!job) return false;
   S.talk.job = job;
+  S.did['offered:' + job] = true; // said once is enough: nobody comes over with it a second time
   sayFirst(X, who, ['work.' + job]);
   return true;
 }
@@ -388,6 +400,9 @@ function wants(X, A) {
 export const PAULINE = {
   opens(X, mode) {
     if (mode === 'count') return void countOpens(X);
+    const offers = X.S.did.offersnow;
+    X.S.did.offersnow = false;
+    if (offers && asksWork(X, 'pauline')) return;
     sayFirst(X, 'pauline', [mode + '.open', 'idle.open']);
     person(X, 'pauline').did[mode + 'asked'] = true;
   },

@@ -31,6 +31,7 @@ for (const c of typed.cases) {
   const S = JSON.parse(JSON.stringify(base));
   S.talk = { who: c.with, mode: c.mode, used: {}, n: 0, idle: 0 };
   S.min = c.min || 1240;
+  for (const k of c.did || []) S.did[k] = true; // what must have happened for it to be meant so
   const got = read(c.text, S, D);
   ran += 1;
   if (got.act !== c.act || (c.about && got.about !== c.about) || (c.pence && got.pence !== c.pence)) bad.push(`typed to ${c.with} (${c.mode}): "${c.text}": wanted ${c.act} ${c.about || ''} ${c.pence || ''}, got ${got.act} ${got.about} ${got.pence}`);

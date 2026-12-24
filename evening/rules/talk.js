@@ -1,12 +1,12 @@
 // A talk, whoever it is with: what Frank may say or do next, his answer taken in, the other's line given. The clock
 // stands while it is open. Every talk can be left. What an answer does is settled in scenes*.js by the rules, never by the words.
-import { put, tokens, fits, say, sayFirst, has, heard, warm, moment, person, later, sumWords } from './stage.js';
+import { put, hearsOf, tokens, fits, say, sayFirst, has, heard, warm, moment, person, later, sumWords } from './stage.js';
 import { threatens, offers, blames, denies, ownsUp, strikes, makesUp } from './deeds.js';
 import { SCENES } from './scenes.js';
 import { minutesIn } from './clock.js';
 import { happened, hold } from './minds.js';
 import { plain, read, agrees } from './hear.js';
-import { roll } from './base.js';
+import { roll, copy } from './base.js';
 
 export function openTalk(X, who, mode, o) {
   const S = X.S;
@@ -46,7 +46,9 @@ export function menu(X) {
   const T = tokens(X, t.who);
   const all = X.D.words.frank.filter((c) => (c.w === t.who || (c.w === '*' && !(c.not || '').split(' ').includes(t.who))) && c.m.split(' ').some((m) => m === t.mode || m === '*') && fits(c.if, T) && (!t.used[c.id] || c.r) && !(c.a === 'ask' && S.asked[c.id]));
   const by = (a, b) => (b.k || 0) - (a.k || 0) || (a.n < b.n ? -1 : 1);
-  const says = all.filter((c) => !c.hands && c.a !== 'leave').sort(by).slice(0, X.N.talk.choicesAtMost);
+  const said = (c) => ' ' + plain(c.s + ' ' + [].concat(c.t || '').join(' ')) + ' ', known = (c) => Object.keys(X.D.words.phrases.mustHear).every((k) => k === t.who || S.heardof[k] || !X.D.words.phrases.mustHear[k].some((w) => said(c).includes(' ' + w + ' ')));
+  // he does not ask after somebody he has never heard of
+  const says = all.filter((c) => !c.hands && c.a !== 'leave' && known(c)).sort(by).slice(0, X.N.talk.choicesAtMost);
   const does = all.filter((c) => c.hands).sort(by);
   // the first on the list is what a man presses without reading: never what cannot be taken back
   if (says.length > 1 && X.D.words.reading.onlyPlain.includes(says[0].a)) says.push(says.shift());
@@ -72,14 +74,24 @@ export function typed(X, text) {
   if (same) return void chosen(X, same.id);
   const t = X.S.talk, R = X.D.words.reading;
   if (t.maybe && (saysAll(s, R.meansYes) || saysAll(s, R.meansNo))) return void answer(X, { act: saysAll(s, R.meansYes) ? 'meant' : 'notmeant', about: null, pence: null, words: text.trim() });
+  if (t.undo && !t.maybe && (saysAll(s, R.meansNo) || R.takesBack.some((p) => s.includes(' ' + p + ' ')))) return void answer(X, { act: 'notmeant', about: null, pence: null, words: text.trim() });
   if (t.maybe && s.startsWith(' yes ') && agrees(text, R, X.N.talk.read)) return void answer(X, { act: 'meant', about: null, pence: null, words: text.trim() });
   if (t.job && (saysAll(s, R.meansYes) || agrees(text, R, X.N.talk.read))) return void answer(X, { act: 'yes', about: null, pence: null, words: text.trim() });
   const A = read(text, X.S, X.D);
+  hearsOf(X, text);
   for (const c of X.D.words.frank) if (c.w === t.who && c.a === A.act && (c.o || null) === (A.about || null) && !c.hands) {
     t.used[c.id] = true;
     if (c.a === 'ask') X.S.asked[c.id] = (X.S.asked[c.id] || 0) + 1;
   }
   answer(X, A);
+}
+// That is not what he said: the money goes back where it came from, and everything is as it was before he was misheard.
+function goesBack(X) {
+  const S = X.S, was = S.talk.undo;
+  for (const k in S) delete S[k];
+  Object.assign(S, was);
+  put(X, { do: 'purse', pence: S.frank.pence });
+  moment(X, 'was misheard, and it was put right');
 }
 const saysAll = (s, list) => list.some((p) => s === ' ' + p.slice(1) + ' ');
 export function answer(X, given) {
@@ -97,6 +109,7 @@ export function answer(X, given) {
   }
   if (A.act === 'meant' || A.act === 'notmeant') {
     put(X, { do: 'say', who: 'frank', to: t.who, text: A.words, aloud: 'talk' });
+    if (!M && t.undo) goesBack(X);
     if (!M || A.act === 'notmeant') return void sayFirst(X, t.who, ['notthat']);
     A = M;
   }
@@ -108,13 +121,25 @@ export function answer(X, given) {
   X.replying = t.who;
   if (A.past) return void generic(X, t.who, A);
   if (A.act === 'blame' && A.about !== t.who && !S.did.broke && !S.did.blow) return void generic(X, t.who, { act: 'blamesnothing' });
+  // what costs money, or lets somebody off some, and was typed: until he says the next thing he can still say it was not that
+  const was = !A.id && X.D.words.reading.undoes.includes(A.act) ? copy(S) : null;
+  if (was) was.talk.undo = null;
   SCENES[t.who].answer(X, A);
+  if (S.talk === t) t.undo = was;
   if (S.talk && S.talk === t && t.idle > X.N.talk.patience) {
     sayFirst(X, t.who, [t.mode + '.enough', 'enough']);
     endTalk(X);
   }
 }
 // The answers that are the same whoever it is. Each has the person's own words for it.
+// About Danny one can ask a dozen things. That he has been told one of them does not mean he has been told this one: only
+// where he puts it in words that he has used before is it the same question.
+function askedBefore(X, who, A) {
+  const names = X.D.words.reading.people.filter((p) => p.id === A.about).flatMap((p) => p.any).join(' ').split(' '), key = who + '.' + A.about, had = X.S.put[key];
+  const now = plain(A.words || '').trim().split(' ').filter((w) => w.length >= X.N.talk.read.tellingFrom && !names.includes(w)), same = now.filter((w) => had && had.includes(w));
+  X.S.put[key] = (had || []).concat(now.filter((w) => !had || !had.includes(w)));
+  return !had || !now.length || same.length * (1 + 1) > now.length;
+}
 export function generic(X, who, given) {
   // how somebody is: asked of one he has hurt it is about that, asked of anybody else it is kindness
   const A = given.act === 'ask' && given.about === 'hurt' && !person(X, who).did.struck ? Object.assign({}, given, { act: 'care', about: null }) : given.act === 'care' && person(X, who).did.struck && !person(X, who).did.madeup ? Object.assign({}, given, { act: 'ask', about: 'hurt' }) : given;
@@ -139,12 +164,15 @@ export function generic(X, who, given) {
     t.idle -= 1;
   }
   if (A.act === 'ask') {
+    if (A.about === 'plan' && !S.did.broke) S.did['plan' + who] = true; // he has said beforehand what he would do
+    const before = !X.D.words.reading.wide.includes(A.about) || askedBefore(X, who, A);
     t.idle += 1;
     // somebody he has put on the floor, and the one he asks has heard of it
     if (A.about !== who && tokens(X, who)['k:blow>' + A.about]) speak('ask.struck', 'again');
     // what has been answered once is not answered with an I don't know the second time
-    else if (X.D.words.lines[who].some((l) => (l.b === 'ask.' + A.about || l.b === m + '.ask.' + A.about) && S.said[l.id] !== undefined)) speak('ask.' + A.about, 'again');
-    else speak('ask.' + A.about, 'ask.other');
+    else if (X.D.words.lines[who].some((l) => (l.b === 'ask.' + A.about || l.b === m + '.ask.' + A.about) && S.said[l.id] !== undefined)) speak('ask.' + A.about, before ? 'again' : 'ask.other');
+    // nobody has a line for everything: what comes nearest to it, before an I don't know
+    else speak('ask.' + A.about, ...[].concat(X.D.words.reading.instead[A.about] || []), 'ask.other');
     return;
   }
   if (A.act === 'threaten') {
@@ -207,15 +235,24 @@ export function generic(X, who, given) {
   else if (A.act === 'nothing') {
     t.idle += 1;
     speak('nothing', 'other');
+  } else if (X.D.words.reading.light.includes(A.act)) {
+    // a joke, a half sentence, a no, a groan: heard as what it is, and answered lightly as often as he likes
+    t.idle += 1;
+    kindWord(X, who, A.act);
+    speak(A.act, 'small');
   } else {
     t.idle += 1;
-    // a kind word is worth a little, the first time
-    if (X.D.words.reading.kind.includes(A.act) && !P.did.cared) {
-      P.did.cared = true;
-      warm(X, who, X.N.word.teaPromised);
-    }
+    kindWord(X, who, A.act);
     // asked how they are, or can he help, a second time: they have said
     if (X.D.words.lines[who].some((l) => (l.b === A.act || l.b === m + '.' + A.act) && S.said[l.id] !== undefined) && A.act !== 'small') speak(A.act, A.act + '.again', 'again');
     else speak(A.act, A.act === 'small' ? 'small' : 'other');
   }
+}
+// A kind word is worth a little, the first time. That he asked how somebody was is remembered as that and nothing else.
+function kindWord(X, who, act) {
+  const P = person(X, who);
+  if (!X.D.words.reading.kind.includes(act)) return;
+  if (!P.did.kindword) warm(X, who, X.N.word.teaPromised);
+  P.did.kindword = true;
+  if (act === 'care') P.did.cared = true;
 }

@@ -23,8 +23,8 @@ HERBERT PEART (at his board with a pole, watching the cars): Nephew Takes Over. 
 Nowak. Herbert Peart. I'm upstairs here if you ever want a late box of matches.
 Ada Vane's door, across the road.
 > Knock at Ada Vane's
-ADA VANE (has the door open before he knocks): Ada Vane. You came up from the boat on Monday at ten
-past nine, in black. Mickey came Thursdays. You'll have a cup.
+ADA VANE (has the door open before he knocks): Ada Vane. You came up from the boat on Monday with
+the one case, and you put it down twice. Mickey came Thursdays. You'll have a cup.
     FRANK: I've a fare first. I'll come after it.
 ADA VANE: Then I'll put the kettle on when I see your lamps. I shall leave it till half past eight.
 
@@ -79,6 +79,7 @@ Ta. No, honest. Ta.
 DARREN MILNER: Right. I'll just stand here a minute, then. It's a public pavement.
 RON KIRBY (his back to the wall by the door, watching the road): They ask me what you want, boss. At
 the caff, and on the quay. What do I tell them?
+RON KIRBY: Danny Cammack asks most, boss. Him as used to drive your car.
     FRANK: By Christmas, Mickey's runs the Hook: every fare after dark, every quay with a rope on it.
     And when they say Mickey's, they'll mean me.
 DARREN MILNER (from the edge of the light, on a breath of smoke): By Christmas. He never said which.
@@ -112,7 +113,7 @@ Ada Vane gets up from her window.
 
 Wed 21.14
 It cracks, and leans, and drops inside. It was not loud.
-At Mickey's door Ron turns his head and looks at the quay.
+Ron has found something to look at on the water.
 
 Wed 22.15
 There is a torch at the pawnshop. It goes along the sill, and in at the hole, and stops.
@@ -130,7 +131,7 @@ Wed 23.10
 Past the hole he can see Rita Welburn in her shop, stood up, with the telephone.
 
 Wed 23.15
-Ada Vane is stood at her window. She is looking straight at him, and she does not move.
+Ada Vane is at her window. She has not gone away from it.
 She stays where she is. She looks at him as if it were his turn.
 Mickey's. The strip light hums.
 Ada Vane's door. No light in the front room, and a net curtain.
@@ -148,7 +149,7 @@ ADA VANE: Jason Pinder. I never saw Jason Pinder. I never saw it go in at all, i
 I'll tell them there's a hole, and I'll tell them what you've said.
     FRANK: Then you'd better ring, Mrs Vane.
 ADA VANE: Goodnight, Mr Nowak.
-Ada Vane goes from the window. The light comes on in her hall.
+She has gone from the window. There is the light in her hall.
 
 Wed 23.21
 Mickey's. The strip light hums.
@@ -228,6 +229,18 @@ DANNY CAMMACK (off the counter, wiping his fingers on the paper): Morning, Ron. 
 Ta for the read, Mrs Dunn.
 In his pocket: twenty-seven pounds. That is the rent, and nine pounds over.
 
+Thu 11.42
+PAULINE KITCHING: There's Mr Peart's returns for the station van. A pound. ... It's what he pays,
+Kevin. ... He'll want to tell you what was in them. Do you want it?
+    FRANK: I'll do it.
+PAULINE KITCHING: Car two, out on a job. ... I've wrote it down. ... He asked for it, Kevin. You
+want to try it.
+Mr Peart's returns go to the station van in a tea chest. They are counted twice, and he is back by
+the time the kettle has boiled.
+
+Thu 12.17
+In his pocket: twenty-eight pounds. That is the rent, and ten pounds over.
+
 Thu 14.30
 BRIAN HAIGH (in his own mackintosh over his uniform trousers, unshaven): I should be in my bed. I've
 a statement about that window that says a man, and a jacket. It doesn't say a name. I thought I'd
@@ -269,7 +282,7 @@ Thu 16.25
 BRENDA LAVERACK: Three pounds. I'd stop and talk, only he's stood there with the door open. Look at
 him, he's got his hands washed already.
 A brass plate by a green door. It takes her a while to get to it.
-In his pocket: thirty pounds. That is the rent, and twelve pounds over.
+In his pocket: thirty-one pounds. That is the rent, and thirteen pounds over.
 
 Thu 17.03
 Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
@@ -277,14 +290,14 @@ says NEPHEW. Sheila is at her desk. Pauline is on the radio. Ron is out on the r
 
 Thu 17.15
 SHEILA DUNN (clears the counter with her forearm): Quarter past five. Turn your pockets out on here,
-love, and I'll say it out loud so there's two of us heard. ... That's thirty pounds.
+love, and I'll say it out loud so there's two of us heard. ... That's thirty-one pounds.
 SHEILA DUNN: Eighteen, that's the landlord, and he'll never know whose it was. I do. I've written it
 down.
 SHEILA DUNN: Owing. Cammack, twenty.
 SHEILA DUNN: He stood where you're stood, that constable, with it signed. So that's on paper, and
 it's not my paper.
-SHEILA DUNN: Danny Cammack did his sum about that window out loud, with his feet on my bench, and it
-came out at you. I've not checked his working.
+SHEILA DUNN: Danny Cammack's been going through that window out loud, with his feet on my bench. He
+says it was you.
 SHEILA DUNN: There's Jason Pinder's name going about, and it's got yours tied to it. You put it
 there.
 SHEILA DUNN: What they've got is what you said on the rank. 'Mickey's runs the Hook by Christmas.' I
@@ -328,6 +341,7 @@ THE LEDGER
   Thu 11.00  Told Danny Cammack it was the lad.
   Thu 11.00  Took Danny Cammack's twenty.
   Thu 11.00  Danny Cammack, twenty pounds.
+  Thu 11.42  Took Mr Peart's returns to the station van. One pound.
   Thu 14.30  The constable came back. It is signed, and there is no name in it.
   Thu 14.30  Told the constable it was the lad.
   Thu 16.00  Brenda Laverack told it to him in his own car, not quite as it was.

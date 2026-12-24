@@ -1,4 +1,5 @@
 {
+  "smallBeats": ["joke","remark","comein","hush","goahead","goon","exclaim","unsure","nope","reassure","praise","doubt","low","care","treat","help","thanks","hello","tellyou","again","enough","ask.cold","ask.farepay","ask.fare","ask.way","ask.hook","ask.plan","ask.warn","ask.wheredarren","ask.wheredanny","ask.nice","ask.callme","ask.talk","ask.hours","ask.paidwage","ask.other","ask.boss","ask.lawyer","ask.peace","ask.calm","ask.angry","ask.helpme","ask.show","ask.doing","ask.writes","ask.howknow","ask.whoknows","ask.whynot","ask.sure","ask.more","ask.yourjob","ask.wouldsay","ask.headline","ask.paper","ask.ifback","ask.ofme","ask.in","ask.lift","ask.skint","ask.later","ask.notmine","ask.newhere","ask.stay","ask.think","ask.want","ask.want","rob","lend","askback","notthat"],
  "note": "What the gate looks for. words: every group must have one of its phrases in the sentence. needs: the tokens the speaker must hold (| is or). askable: allowed as a question. Phrases are in plain letters without apostrophes.",
  "marks": ["\u2014", "\u2013", "*", "_", "#", "As an AI", "as an AI", "[", "{"],
  "never": ["beer", "pint", "pints", "whisky", "vodka", "gin", "rum", "wine", "drunk", "boozer", "lager", "bitter", "the bookies", "bookmaker", "a bet", "bet you", "ill bet", "gambling", "cards", "casino", "lottery", "pools", "child", "children", "kid", "kids", "baby", "schoolboy", "schoolgirl", "toddler", "daughter", "mobile", "internet", "email", "website", "computer", "cctv", "video game", "thatcher", "major", "tom", "tommy", "okay google", "chatbot", "language model"],
@@ -117,6 +118,8 @@
   "want": "Asked what he wants, Frank Nowak said: {words}.",
   "debt": "Frank Nowak wanted Darren Milner's twenty-two pounds from him.",
   "debt:takenews": "Frank Nowak took five pounds off what Darren Milner owes, for something Darren told him.",
+  "debt:workoff": "Frank Nowak set Darren Milner to sweep the yard at Mickey's, for two pounds off what he owes.",
+  "indoors": "Jason Pinder was let in by the fire at Mickey's on Wednesday evening, and had a look round.",
   "debt:strike": "Frank Nowak let Darren Milner off the whole twenty-two pounds.",
   "guess": "Thinks it was {doer} who put Rita Welburn's window in. Nobody has said so.",
   "guess:either": "Thinks it was Frank Nowak or Darren Milner who put Rita Welburn's window in, and cannot say which. Nobody has said so.",

@@ -4,11 +4,13 @@ Started 10:02 Swiss time on 23 December 2026, to run to about 20:05. Branch even
 
 ## Where things are
 
-- `rules/` the rules, 22 files. `data/numbers.json` every number. `data/words/` every line. `data/street.json` the stand-in street.
+- `rules/` the rules, 23 files. `data/numbers.json` every number. `data/words/` every line. `data/street.json` the stand-in street.
 - `door/` the one list between rules and picture, one page on how to use it, and one on live talk.
 - `play.html` the page to play it on. Built by `node check/build.mjs` from `play/` and everything above. Build it again after any change to rules or words.
 - `check/` the programs that try to break it. `node check/all.mjs` runs them all, `node check/all.mjs quick` in about four minutes.
+- `VOICES-CHANGED.txt` which spoken lines are new, changed or gone since 23 December.
 - `samples/` to read: three evenings (one who tries to be decent, one who lies, one who hits), and `witness.txt`, every answer to a witness and what each one changes.
+- `check/ear/` the sentences the ear was made from, and what makes it.
 - `cases/` cases as plain data, for a port to another language. `cases/evenings.json` holds 20 whole evenings, input by input; after a change to rules or words make them again with `node check/cases.mjs --make`.
 
 ## How to change a line
@@ -18,6 +20,18 @@ Started 10:02 Swiss time on 23 December 2026, to run to about 20:05. Branch even
 3. `node check/words.mjs`, then `node check/hunt.mjs --check --mend` and `node check/hunt.mjs 60 --only` find an evening for each new line. A line no evening reaches is dropped, or gets a way to it in `check/hard.mjs`.
 
 4. What a typed sentence means is `data/words/reading.json`: `topics` for what is asked about, `acts` for what is done by saying it, with whom and in which talk. Put the sentence and its meaning into `cases/typed.json` as well, and run `node check/cases.mjs`.
+5. Where no phrase fits, the ear decides (`rules/ear.js`, below). To teach it a new kind of remark, or that it has something wrong, put sentences under the right heading in `check/ear/sorted-*.txt` (a heading is the kind, to whom, in which talk, and how much it counts; a dash is anybody) and make the ear again: `node check/ear/parts.mjs > parts.jsonl && python3 check/ear/train.py parts.jsonl`. It takes two minutes and needs scikit-learn; the game does not. Then `node check/cases.mjs`, and `node check/hunt.mjs --check --mend`, because some lines are reached by typing.
+
+## The ear (24 December)
+
+Until the 23rd a typed sentence was read by phrases, and where none fitted, by the nearest of some 1,800 sentences in a list. A stranger was misunderstood about one time in four by the builder's own count, and three times in five when somebody else judged it hard. The list is gone. In its place:
+
+- Some 48,000 sentences, written by helpers who were shown moments of the evening and never the rules, each sorted into one of 214 kinds (`check/ear/sorted-*.txt`). None of the sentences used for measuring is counted as new after it has been learnt from.
+- What is left of them for the game is a weight for each word and pair of words towards each kind, whole numbers, `data/words/ear.json`, loaded as `reading.ear`. `rules/ear.js` adds them up. It is the same sum every time, it needs no service, and it takes about four thousandths of a second.
+- `rules/hear.js` holds what the phrases say against what the ear says. Where they agree, it is so. Where not, the surer one is taken; what cannot be taken back (owning up, a threat, a name, a bargain) is asked about first; where neither is sure the person says he did not follow. Two sentences in one breath are read apart. A sentence broken off is heard as broken off. A word with a slip in it is put right.
+- A port must bring `ear.js` and `hear.js` and load `ear.json`. `cases/typed.json` holds what must come out.
+
+`check/moment.mjs` brings an evening to a named moment by the words on the buttons and says something there: for measuring again with strangers.
 
 ## What was used of the code we had, and what was replaced
 
@@ -58,8 +72,26 @@ Added after the two first players, on the coordinator's word: work for whoever a
 - 18:45: the last of their list mended; kind sentences read as well as hard ones, and a kindness is said back the next day.
 - 19:00 to 19:40: six evenings typed from end to end and five lots of new sentences, 170 in all, each written after the words were thought done. 127 were taken as meant the first time; all are cases now. What came of it: yes in more words than one is a yes, an offer put with an if is an offer, Danny's twenty can be taken with a thank you, something to tell is not a confession, that lad Milner is Milner.
 - 19:00: typed sentences tried on all eleven. Lifts, food, compliments, his own name, the funeral, whom to trust, how long somebody has been here, no money, paying later: each has an answer from each of them. He and she are the one just spoken of.
-- No helper could be started from this session. `FOR-A-FRESH-READER.md` holds both tasks.
+- No helper could be started from that session. `FOR-A-FRESH-READER.md` holds both tasks.
+
+### 24 December
+
+What was asked: typed words, the newest lines, the empty hours, two new first players. The door was not to change, and has not.
+
+- 7:49 to 11:15: typed words. The untouched evening was measured first, with 252 sentences strangers wrote and another stranger judged: 101 taken as meant. Then the ear (above), then more measures, each on new sentences: 156, 162, 158 and 179 of 252, 119 and 116 of 150, 134 of 165 (`check/ear/measured.txt`). What a sentence was mended for was a kind of remark, never the one sentence; each measured lot went into the lessons only after it had been measured.
+- New things people understand: jokes, groans, half sentences, praise, doubt, a bare no, "what if I put it right", what somebody means by the last thing he said, how he died, whether somebody did it, who else saw, how they know, what people say, what they will tell the police, when they last saw Mickey, what they talked about. Each of the eleven has words for each; where one has nothing of his own to say about it, `reading.instead` names what comes nearest.
+- Mickey's heart. The story bible says it was his heart and nobody did it, so people say so when asked. The missed doses, and what Ron keeps to himself about them, are not hinted at anywhere.
+- 10:24 to 11:03: two fresh readers read all 1,434 lines written since half past five the day before, each in the scene where it happens. One marked 638, the other 394; 320 were marked by both. 660 lines were changed, nearly all of them made plainer: the fault they named most was a last sentence that rounds the thing off. 13 lines were dropped because nothing leads to them. A third stranger, given 220 of the lines with the names and the forms of address taken off, named the speaker of 139 before and 146 after.
+- The empty hours. Wednesday from half past six: the lad at the box can be asked in to the fire; the box is empty while he is in, somebody sees his bike, and Danny hears of it. Darren can be told to work it off: he comes on Thursday at one with Ron's broom, two pounds come off, and Danny, Brenda, Ron and Sheila each have a word for it. Whoever asks Ada may he come on Thursdays, as Mickey did, is waved over at five and twenty past two. All three are people and places that were there; the picture needs nothing new for them.
+- `rules/base.js` copies the state without going through text: an evening runs in half the time.
+- 11:17 to 11:50: two new first players, two evenings each, by typing and choosing. What both named is mended and held by eleven more evenings in `check/mends.mjs`. What came of it in the rules: `S.heardof` (names Frank has heard; the list leaves out whoever is not in it, `phrases.mustHear`), `S.put` (in what words he has asked about something wide, so that a second question about Danny is not taken for the first), `S.talk.undo` (what he typed about money can be taken back by the next thing he says), `glassLeft` in `rules/money.js`, and the offers of work (`workWed`, `workThu`). None of it is on the door.
+- Decided and not asked: a typed bargain is always put back to him before it counts, unless he used plain words for it; "I am going to take that watch", said to Rita or the constable, is remembered by them; a word for the Hook, for where Darren and Danny are, and for a warning about Darren was given to all eleven.
+- 11:52 to 12:16: another lot of lessons for the ear, from evenings an hour in, and the last measure: 127 of 165.
+- The gate for live talk lets no joke or word about the weather lend its words to a tale (`claims.smallBeats`): with seven hundred lines more, anybody's words could be put together to say anything.
+- `play.html` holds the rules, the words and the page packed small, because the guard allows no text file over a megabyte. To read them, read the files.
+- 12:47 to 13:15: one line of Brenda's (`ride.story.taken.3`) dropped, since nothing led to it any more. Danny asked about the lad's five pounds "the same night Rita's window goes" when he had not heard of the window (one evening in 2,200): he now has to have heard.
+- The allowance ran short at 12:17: no further players after these two. The lines are frozen from the last push of this day on, because the voices are being recorded: `node check/since.mjs <commit> > VOICES-CHANGED.txt` says what is new or changed.
 
 ## Next, if this is picked up again
 
-A third and fourth player on the mended evening, by `FOR-A-FRESH-READER.md`. Then the voices of Sheila, Pauline and Rita (`node check/voices.mjs sheila` lists the lines that could be somebody else's).
+Measure the typed words again with strangers (`node check/strangers.mjs`), on numbers nobody has used. Then the voices of Danny, Darren and Sheila: by ear they are the three most often taken for somebody else.

@@ -16,8 +16,8 @@
   "car": { "day": "", "dusk": "", "dark": "" },
   "station": { "day": "", "dusk": "", "dark": "" }
  },
- "intro": "October 1990. Quay Street, by the old docks. Over the door it says Mickey's: a minicab office, two cars. Mickey was his uncle, and Mickey is dead. Frank Nowak came off the boat on Monday, in black, and the office is his now, with the bed over it.",
- "money": { "short": "In his pocket: {have}. The rent wants {short} more.", "enough": "In his pocket: {have}. That is the rent, and {over} over.", "exact": "In his pocket: {have}. That is the rent, to the penny." },
+ "intro": "October 1990. Quay Street, by the old docks, in what they call the Hook. Over the door it says Mickey's: a minicab office, two cars. Mickey was his uncle, and Mickey is dead. Frank Nowak came off the boat on Monday, in black, and the office is his now, with the bed over it.",
+ "money": { "paid": "In his pocket: {have}. The rent is paid.", "short": "In his pocket: {have}. The rent wants {short} more.", "enough": "In his pocket: {have}. That is the rent, and {over} over.", "exact": "In his pocket: {have}. That is the rent, to the penny." },
  "walking": { "peart": "Mr Peart is out on the pavement in his coat, walking to the phone box.", "ada": "Ada Vane is out on the pavement in her slippers, walking to Mr Peart's.", "jason": "The lad is on his bike, with one foot on the kerb." },
  "released": "A card is read out to him, and he is asked does he understand it, and he says he does. They let him go before it is light. He walks down the hill to Mickey's.",
  "nokeys": "Car two is at the kerb. Her key is on a nail behind Pauline, and it comes off the nail for a fare.",
@@ -36,7 +36,7 @@
  "here": { "sheila": "Sheila is at her desk.", "sheila@pearts": "Sheila is at the counter, counting her pension.", "pauline": "Pauline is on the radio.", "ron": "Ron is by the door.", "jason": "A thin lad with a bike is leaning on the box, writing on his hand.", "darren": "Darren Milner is here with his collar up.", "brenda": "Brenda is on her step.", "rita": "Rita Welburn is here.", "danny": "Danny Cammack is on the counter." },
  "hears": { "ada": "adas", "peart": "pearts", "rita": "ritas", "sheila": "mickeys", "pauline": "mickeys", "ron": "rank", "brenda": "laveracks", "jason": "box", "danny": "mickeys", "darren": "rank" },
  "person": {
-  "ada|knocks on her window and points at her door": "A knuckle on glass, across the road. An old woman at her window. She points at him, and then at her own door.",
+  "ada|knocks on her window and points at her door": ["A knuckle on glass, across the road. An old woman at her window. She points at him, and then at her own door.", "A knuckle on glass, across the road. Ada Vane, at her window. She points at him, and then at her own door."],
   "peart|takes in his board": "A man in a cardigan is unhooking the board outside the newsagent's.",
   "sheila|goes for her bus": "Sheila goes for her bus.",
   "rita|looks at her watch and goes for the bus": "On the corner Rita Welburn looks at her watch, and at the car, and walks to the bus stop.",
@@ -171,7 +171,7 @@
   "work=returns": "Mr Peart's returns go to the station van in a tea chest. They are counted twice, and he is back by the time the kettle has boiled.",
   "board=rubbed": "Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on it.",
   "board=named": "Pauline gets up from the radio, rubs out NEPHEW under car two, and chalks NOWAK. She stands back to see is it straight.",
-  "flask=full": "He goes in for Mickey's flask, fills it, and stands it on the sill.",
+  "flask=full": "He goes back for Mickey's flask, fills it, and stands it on the sill.",
   "flask=empty": "On the sill outside, a flask, rinsed out and stood upside down on its cup.",
   "ritaLamp=out": "The light in the window has gone with it.",
   "ritaWindow=boarded": "",

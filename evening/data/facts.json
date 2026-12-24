@@ -35,6 +35,7 @@
   "signed": { "travels": false, "weight": 0.1 },
   "wire": { "travels": true, "weight": 1.15, "thins": [], "fills": {}, "againstHim": true },
   "insult": { "travels": false, "weight": 0.1 },
+  "indoors": { "travels": true, "weight": 0.3, "thins": [], "fills": {} },
   "fare": { "travels": false, "weight": 0.1 },
   "pawned": { "travels": false, "weight": 0.1 }
  }
