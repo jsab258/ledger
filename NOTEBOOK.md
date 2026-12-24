@@ -3180,3 +3180,263 @@ NOTEBOOK.md on lane-2026-11: last entry heading "Progress page from the parts tr
 - 17 Dec: the Flash lane lock must release on failure after its claim (a 12:16 round failed in a sparse checkout and the lock stayed running, losing the 12:41 round); sparse checkout paths without `*.md` refused root files. Evidence: commits `c9dc7a150`, `fed5cf2a1`. `[LEDGER only]`
 - 17 Dec: every officer a person who answers an offer by his own traits; the station ordinary premises with a back way in, a night routine and records in containers, replacing three fixed favours. Evidence: advisor 17 Dec 10:50; his pick 10:42. `[genre]`
 
+## Lessons 17 to 24 Dec 2026 (the week of the long runs)
+
+Written 24 Dec from the register, the run reports and the build's own state file; nothing here was replayed. New in the entry form: a line "Next time", because a lesson says what to do next time. Short names for the evidence: R/ is production/research/lane/reassessment-2026-12/, A/ is production/lane/advisor/, REG is A/ADVISOR-COMMITMENTS.md with the date and time of its line, STATE is build/STATE.json on stage-1-build (hours added up 24 Dec). RECIPE.md cites these entries as Dec-1 to Dec-33.
+
+### Dec-1. One long run against the best game of its kind (21 to 22 Dec) [any game]
+- Made: one block of a town with a car to drive, crash and leave, people, traffic and a job, in one session.
+- Method: one page of brief, saved as a file and read again after every summary. Film of the leading game measured by the lead, and blind by a second helper. 57 targets fixed 1.1 h in. The car tried in bare numbers at 1.4 h, to look at by 1.9 h, a first fresh player at 2.9 h, then fourteen rounds of play and mending, each on a frozen copy. At least ten helper jobs with written briefs; the lead kept what has to agree (driving, crashes, cameras, traffic, screens, jobs).
+- Target and check: the owner plays it. "Easily the best piece of work we've ever produced", and eight faults in about ten minutes.
+- Cost: 21.4 h on the clock where 8 were asked: 1.1 measuring, 1.8 to the first player, 5.1 players at work, 10.8 mending between them, 2.6 at the end.
+- Failed and why: people's bodies and movement were worked on in nearly every round and never cured. Eleven things differed from the old way at once (model, effort, length, prompt, ready-made bodies, players and more), so no single cause is shown. The later long runs of the week each improved their part; none drew the same words from him.
+- Next time: a long run for one thing that stands alone, has a real reference and can be judged by playing for ten minutes. Eight of the twelve things he loved stood at the third player, six hours in: put it into the owner's hands then, not at the end.
+- Evidence: R/2-PARTS-AND-HOW-IT-WAS-MADE.md parts B1 to B6; A/driving-oneshot-2026-12-21/PROMPT.txt.
+
+### Dec-2. The same thing built in hourly steps (16 to 19 Dec) [any game]
+- Made: a cab and a driving yard in four steps, by short sessions with scripts and a verifier as judges.
+- Cost: 63 sessions, 48.5 h, 25.1 of them checking, against 3.6 to 6.2 h planned for building. The owner left after five minutes with ten faults.
+- Failed and why: the tests held the game against the design, so a wrong line in the design passed. The judge of pictures was switched off for that run. The tester timed how fast the steering answers, never how hard the car turns or how long it rolls on.
+- What 14 finished steps show: five for rules, data, saving and talk took 1.4 times the middle of their planned building hours (7.0 h against 3.9 to 6.0); nine for look, sound and feel took 5.3 times (58.0 h against 8.4 to 13.6).
+- Next time: steps for what has one right answer; never for what must feel or look right.
+- Evidence: R/2-PARTS part B6; STATE; A/driving-oneshot-2026-12-21/README.md.
+
+### Dec-3. Every target met, and still wrong [any game]
+- What: all 57 rows of the driving run said "met"; players or the owner contradicted 30 of them, and four of his eight faults had no row at all.
+- Why the rows passed: the target was too low or asked for the wrong thing (11), the wrong thing was measured (9), it was measured in a case that is not play (6), unclear (4). Examples: the reference's usual turn rate (32 degrees a second) taken instead of its most (48); a wheel row that measured rolling while the wheels were drawn turned the wrong way; a joint test with a limit of 25 degrees in code that holds joints to 24.6.
+- Cost: "never bend a target" kept the wide turning circle. Help was built round it four times; it slowed the car in bends and probably made it jerk.
+- Next time: fix rows before building, but let a complaint shared by two players, or by one player and the owner, outrank the row; an independent helper changes it and writes down why. Take the reference's limit beside its usual. Try each row in real play. Have the last build's numbers read from its film by somebody who did not make it. A check that cannot fail is no check.
+- Evidence: R/1-PLAYERS-AGAINST-HIM.md table 3; A/after-play-2026-12-22/TESTERS-WHY-2026-12-22.md, PROMPT-1-CAR.txt; REG 22 Dec 22:16.
+
+### Dec-4. The owner's own hands, recorded, are the best fault finder [any game]
+- Made: the game writes down stick, triggers and buttons 120 times a second, the last twenty minutes; one button marks "this bothers me".
+- Method: he played on 23 Dec and named a violent jerking at speed. His recording was put through the present and the older build: the same flick swung the picture 30 to 33 degrees a second against 13 to 15. The cause was a change of the night before (the eye looked into the bend with the front wheels), which every test had passed. His clip of the reference game, measured the same way, gave the target.
+- Target and check: his own ten seconds played again: picture swing 22.5 down to 7.6 degrees a second, 63 late pictures down to 2 in his three worst stretches. His word next morning: "much better".
+- Failed and why: no AI player and no test had found it, because their thumbs never threw the stick fully from side to side at speed. One standstill after the first hard flick (0.3 to 0.4 s) was still there on 24 Dec.
+- Next time: the recorder goes into the first build he touches; every recording becomes a permanent test of all later builds; mends are proven on his recording, not on a script's.
+- Evidence: REG 23 Dec 22:13, 24 Dec 08:08; A/pad-23-dec-evening/GTA6-CLIP.md; R/11-NIGHT-REPORT.md; PROMPT-1-CAR.txt.
+
+### Dec-5. What AI players find, and what they miss [any game]
+- What: fourteen fresh players named 234 faults, 100 different ones: 65 cured, 28 lingering, 7 never touched. Crashes without force, repairs behind a black screen and a car that stuck to walls were mended because of them.
+- Failed and why: four of the owner's eight faults were named by nobody. They typed up to 20 seconds of stick at a time, the game standing still in between, and looked at stills; so they steered blind, ran wide, and the car was bent to suit them. They praised getting into the car (nine of fourteen), which he finds bad, and called the face a doll's, which he finds fine. In a set exam on a build he had played, two players together found 6 of his ten faults on 21 Dec and 2.5 on 22 Dec, under the bar both times. Outside study: agents find 6.6 to 42.3% of planted oddities in 3D worlds, people 83.4%. Another project's record agrees: the person playing found every fault of play, six AI art directors none.
+- Next time: fresh players every hour for what the eye can see; never as the proof that a thing feels right, and never as the reason to stop early. Hands apart from head: a small program steers and corrects twenty times a second with a thumb's delay and wobble, the AI decides where to go and watches film at full speed. Give each new tester design the exam first.
+- Evidence: R/1-PLAYERS; TESTERS-WHY; harness/playtest/proof/SCORING-2026-12-22.md on stage-1-build; R/R2-FIELD-GAP-2026-12-23.md. This corrects the entry of 17 Dec above ("found all five of his finds"): the measures did, on faults he had already named.
+
+### Dec-6. The question put to the tester shapes the build [any game]
+- What: every player was asked "would you play this for an hour?". The run then built jobs, money, a mechanic and errands round a driving test.
+- Failed and why: his word: a lab is "not supposed to be fun"; he had played ten minutes to find faults.
+- Next time: ask of a lab: ten minutes looking for faults; what, how bad, would you accept it in the best game on the market? Ask for fun only of the real game.
+- Evidence: TESTERS-WHY, last part; REG 22 Dec 22:39.
+
+### Dec-7. Blind marks scatter, so a step needs a fixed gap [any game]
+- Method: unlabelled pictures and films of the same size and light, shuffled, beside three leading games and our own older version; fresh helpers give marks out of 100.
+- Measured scatter: across four rounds of one day the very same old version got 39 to 42 and the same three games moved by up to 7. Four judges of one night gave one unchanged version 52, 53, 57 and 59.
+- Rule used that night: a step stays only if every judge puts it ahead and the mark rises by four. Hair passed with four judges (57, 57, 63, 61 against 53, 52, 59, 57); ten earlier ones had all put it ahead, but by two to three marks only, so the bar sits close to the scatter. The jacket passed together with the hair, then fell a little behind with ten more judges, and went out.
+- Failed and why: several things changed at once, so nobody knew which one counted. One judge alone turned a verdict: two had preferred the new walk, a third, after more repairs, the old one in five of six moments, three more gave the new one 16 of 18 votes; the owner had been told "better in all six" in between. The helpers' start-up text named the project, so they were not fully blind.
+- Next time: one cause at a time; at least two judges to drop a step, four to keep it; first measure how far judges differ on the same picture and set the gap above that.
+- Evidence: R/10-MAN-REPORT.md, R/11-NIGHT-REPORT.md; REG 23 Dec 06:42, 09:49, 13:25, 24 Dec 06:05; A/thursday-2026-12-24/jobs/6-frank.txt.
+
+### Dec-8. Polishing after the marks have stopped rising [any game]
+- What: the man rose from 47 to 56 in five rounds, then got 59 and 57 in rounds eight and nine. The night street got 5, 5, 5, 5, 5, 4, 5 of 10 in seven films over six hours, though most of each list was mended.
+- Why: on the street the people and cars held the mark down, and they were another session's work. On the man the easy causes were used up.
+- Next time: two rounds without a gain above the scatter end the polishing: change the method or take the next thing. Ask a lane's judge for a mark on that lane's part alone, and put the newest state of the other parts into the picture first.
+- Evidence: R/10-MAN-REPORT.md, R/10-PLACE-REPORT.md; REG 23 Dec 21:15, 21:25.
+
+### Dec-9. Finished human bodies from another engine, shown in the browser [any game]
+- Made: seven people of the character system in the game engine, exported and made light (about 30,000 triangles each), walking in a browser at 60 pictures a second.
+- Method: whole export, lighter copies, clothes and clips fitted by script. When they still read as dolls, his picture was taken apart beside the same man in the engine he came from.
+- Target and check: blind marks 39 to 42 before that repair, 56 to 60 after it; the best games 73 to 91.
+- Cost: ten hours for the repair of four people; a new person with face, jacket and walk 2.75 h; a constable about three hours (as the next job's brief states it).
+- Failed and why: the export had left out the body under the clothes and 242 joints, the true skin had been painted over, the light on him was flat. New hair in locks won. Jacket, face skin and the shade on the ground brought nothing: the creases look painted on and do not change as he walks.
+- Next time: export everything (body, all helper joints, true skin), put it beside the original in the same light before the first use, and only then make it lighter.
+- Evidence: R/10-MAN-REPORT.md, R/11-NIGHT-REPORT.md, R/10-TESTS-REPORT-FINAL.md; REG 22 Dec 11:45, 23 Dec 10:30; jobs/2-people.txt.
+
+### Dec-10. The order itself was the fault [any game]
+- What: three lines of the advisor's own briefs caused three of the week's worst faults: "never bend a target" (Dec-3), "he plays for an hour" (Dec-6) and "HANG = 0", meant to undo an old trick of the clothes, which pressed the man's arms to his body.
+- Method that caught the last one: a blind outline test put the newest version last (33 and 31 against 42 and 40) and named the arms; the order was lifted, and the last test gave 56 and 53 with the arms out, 31 and 30 with them pressed in.
+- Next time: every order in a brief carries its reason, and says that a blind test may overturn it. When a new version comes last, look at the orders before the work.
+- Evidence: REG 23 Dec 10:30, 13:25; R/10-MAN-REPORT.md; A/wednesday-2026-12-23/PROMPT-MAN-ARMS.txt. The first of the three stands again in the brief of 24 Dec for the guns (jobs/7-guns.txt).
+
+### Dec-11. Clothes by code after an outside tool fell out [any game]
+- Made: ten garments for two people, worn in the browser with folds worked out beforehand.
+- Method: the brief named a new outside tool, two hours to find out whether it can do the job at all, and "spend the rest on the best other way". The tool could not dress a man; the run went on with its own cutting and draping.
+- Target and check: better than the old clothes 8 times of 8, blind; the photograph was spotted every time. The owner: "better than anything we've had so far but not convincing".
+- Cost: 8 h for ten garments, six more to bring them into the game.
+- Failed and why: folds too soft, collars like one sheet, seams that do not pull.
+- Next time: every test of a tool has a time after which the run goes on without it. Read first what the maker leaves out (men, coats and layers were not described).
+- Evidence: R/0-THE-WHOLE-GAME.md part 2, area 5; A/clothes-test-2026-12-22/PROMPT.txt and README.md.
+
+### Dec-12. Movement: numbers of the leading game met, the eye not [genre]
+- Made: a new way of moving on foot from recorded clips, in the browser.
+- Target and check: walking and sprint speed, start and camera distance already met the leading game's numbers when he called it "glitchy". The new one won 16 of 18 blind votes against the old, dragged its feet 1 m instead of 10.5 over 25 scenes, and he called it "a lot better", then "still weak in general". The leading game won every moment in every round.
+- Cost: eight hours asked, about eighteen on the clock to its last notes, and more after that.
+- Failed and why: speeds and foot slide do not hold what the eye sees (trunk, arms, head, weight). With the new walk 78 of 100 pictures on foot were in time where the old had 89 (one run each).
+- Next time: rows for the trunk, arms, head and for stopping, read from film of real people; speed of the picture measured in the same round as the vote.
+- Evidence: R/0-THE-WHOLE-GAME.md area 8 and its last table; R/7-VERDICT-FRESH.md; R/9-CHECK-FRESH.md; REG 23 Dec 09:57, 22:13.
+
+### Dec-13. Several runs on one computer [any game]
+- Method: each run in its own folder with its own copy; a list of every file it changes; lowest priority and half the processor for heavy work; one game window each, three on the card in all (about 2.3 GB each).
+- Cost: waiting for a free window took three times as long as the work. A room of 0.75 h took 6.3 h on the clock, a street of 0.95 h took 7.2, a person of 2.75 h took 6.5.
+- Failed and why: five to six runs were let loose where three fit. Memory ran short, the system's memory file grew by up to 19 GB at once, and the free space fell below the agreed 15 GB at least eight times. The owner was asked to make room; his answer: the sessions manage that themselves.
+- Next time: at most three runs with a window. Rules, words, plans and code without a picture run beside them, elsewhere. Every brief carries a floor for disk and memory, says what may be deleted, and closes its window when it is not needed.
+- Evidence: R/10-TESTS-REPORT-FINAL.md, R/7-VERDICT-FRESH.md (last line), R/10-MAN-REPORT.md; REG 23 Dec 09:46, 10:18, 12:16.
+
+### Dec-14. Speed measured beside other programs is not speed [any game]
+- What: beside other windows the full game drew 71 pictures a second and 61 after two hours, stood still 36 times for more than a second, and its voice was silent a fifth of the time; alone the same copy drew 61 to 86 and the voice never paused (all at 1920 x 1080). An average of 11 ms in the first run's table had been the screen's own beat.
+- Failed and why: the owner was told "the speed held steady" from a run's notes; it had not.
+- Next time: one run measures while all others are closed, or the number is marked as not alone. Without the screen's limit, card and processor apart, three readings, with everything in at once. Under 2 to 3 ms a difference means nothing.
+- Evidence: R/10-TESTS-REPORT-FINAL.md; R/2-PARTS part A2; REG 23 Dec 16:36, 19:40.
+
+### Dec-15. Joining separate builds costs a session [any game]
+- Made: three states of one game (the people, the walk, the night street) joined into one overnight; before that, two whole games run as one without a picture.
+- Method: merge three ways against the last common version; one line says who wins where both changed the same thing; then the light is worked out again and every test run. For two different games, change neither: a small piece between them passes places, people and events both ways.
+- Cost: about 3 h for three states with ten files changed on both sides. The small piece told its first whole story within twenty minutes; the 24 clashes it found (map, clock, damage, who has a body, saving) are guessed at 95 to 169 h.
+- Failed and why: at least seven copies of one game stood side by side for a day, and the street was judged with the old man in it.
+- Next time: join first, measure, then add. Keep the number of drawn copies at two or three and join them every day.
+- Evidence: R/11-NIGHT-REPORT.md, A/thursday-2026-12-24/new-list/CHANGES.md no. 1, A/wednesday-2026-12-23/PROMPT-NIGHT-FRANK.txt, R/T5-DO-THE-HALVES-JOIN.md, R/10-TESTS-REPORT-FINAL.md.
+
+### Dec-16. Sums cross to another engine, pictures do not [any game]
+- Made: driving, crashes and camera (127,000 characters) carried from the browser's language into the engine's.
+- Method: these files never touch the picture library, a rule of the first brief. Record drives in the original, play them in the copy, compare every step; where the two part, feed the copy the original's own sines to prove that only the last digit differs. Plant faults on purpose.
+- Target and check: 30 test drives the same to the last digit; 52 of 60 planted faults noticed.
+- Cost: 42 minutes; a later change to the car carried over in 3.3 minutes.
+- Failed and why: with short numbers the car ended half a metre off after two minutes. Surfaces, light, wet ground, windows, dents, smoke and screens have to be made again. Nothing was run inside the engine itself, so feel is not shown.
+- Next time: keep sums, rules and words apart from the picture from the first hour, every number in one file.
+- Evidence: R/T4-WHAT-CROSSES.md.
+
+### Dec-17. A run that is not told the world's rules breaks them [any game]
+- What: the best run of all went against canon or a ruling in about sixteen places: a dead man gave orders by radio, arrows and a corner map stood on the screen, the approved faces of three named people walked about as strangers.
+- Why: its brief named none of these rules and told it to open nothing else.
+- Next time: three lines in every brief: who is alive and who is dead, what is never shown, which names, faces and signs are taken.
+- Evidence: R/2-PARTS part A3.
+
+### Dec-18. A plan written without reading its sources [any game]
+- Made: a building list for the whole game out of a long design.
+- Cost: 40 minutes where five hours were planned; its writer said itself that it had not read the chapters whole.
+- Failed and why: a fresh checker who read them made 284 corrections and brought it from 986 to 1,096 rows. No hours for mending after the owner has played (412 h); the calendar put the computer first where the allowance is the limit; three jobs already running were missing; prices of first tries were used for tenth ones; whole kinds of work nobody had thought of.
+- Next time: a plan names the source of every row. Its first check is made by somebody who reads the sources whole, before the owner sees a word of it.
+- Evidence: A/thursday-2026-12-24/new-list/CHANGES.md; REG 24 Dec 08:30, 09:03.
+
+### Dec-19. Prove by names, not by counts [any game]
+- What: the first check of that list compared totals. It passed with a room, a plot or an act missing, and with 186 of 187 plots.
+- Method: a table that names every road, plot, room and act of the hands with the row that pays for it; then 63 faults planted one at a time, as a careless hand would make them.
+- Result: the first new version missed five, two more holes were found by reading; now 63 of 63 are seen and the real files pass.
+- Next time: a coverage check lists names on both sides; it counts only once it has caught planted faults. It still cannot see whether a size is right or a goal worth playing.
+- Evidence: CHANGES.md no. 19 and "How check.py was tried".
+
+### Dec-20. Guessed hours are wrong, both ways [any game]
+- What: 17 finished steps were planned at 15 to 24 building hours; they took 74, and 142 with their checks: about four and seven times the middle. The other way: the list of Dec-18 took an eighth of its plan, and three open questions were answered three hours early.
+- Allowance: told 92 to 95% for eight in the evening, it was about 91; told 97 to 99% for the morning, it was 95.
+- Next time: price a piece by the last piece of its kind, written down with its hours; without one, say "no like case". Give the owner what can be played next, not a date from the first pace.
+- Evidence: STATE; REG 23 Dec 13:25, 14:50, 17:40, 24 Dec 07:25, 08:30, 09:20 (no dates any more).
+
+### Dec-21. Which limit binds: the windows or the allowance [any game]
+- Measured: one run alone overnight took about 0.2 of a hundredth of the weekly allowance an hour, less than the 0.35 to 0.7 reckoned before; on the computer the three game windows were the limit. Six helpers in the cloud beside it took 2 to 7 an hour; there the allowance is. Both at half price; from 4 January the same work costs double.
+- Failed and why: too little was lined up more than once, because each run was thought dearer than it is.
+- Next time: two queues, one for work that needs a window, one for work that does not; the second is filled by the measured pace. Read the meter before and after one run with nothing else on; that clean reading is still owed.
+- Evidence: REG 24 Dec 07:25, 08:42; R/8-WAYS-FRESH.md; new-list/CHANGES.md no. 2.
+
+### Dec-22. Jobs that start from a folder, and a stop file [any game]
+- Made: a small starter on the owner's computer. A text file laid into an inbox becomes a session of its own; it takes order ("after"), model and effort from the first lines, runs at most three at once, holds when the disk is short, and writes a status file that can be read from afar. A file named STOP starts nothing new, and every job looks for it after each turn and then saves and ends.
+- Method: the machine itself wakes the script once a minute, so waiting costs no allowance. Jobs come only from that folder, never from the internet or a public repository. Proven with four small jobs before the first real one.
+- Cost: under an hour, one paste and one permission of the owner's; before it every run was a paste of his.
+- Failed and why: the first real job, moving nine folders into one, stuck within half an hour because finished sessions still held them open, and six jobs waited behind it. Not proven: STOP in a real job, the hand-over below, a job that breaks off at night.
+- Next time: build this before the second long run, not after days of pasting. Never put a job that can get stuck in front of all the others.
+- Evidence: A/thursday-2026-12-24/PROMPT-STARTER.txt; REG 23 Dec 22:45, 24 Dec 08:15 to 08:52, 09:21.
+
+### Dec-23. Hand-over through a ready folder [any game]
+- Designed 24 Dec, not yet used: a session that finishes a part copies only what the game needs into ready/NAME with a note (which files, which lines) and adds one line to a common list; the session that owns the game takes it from there. Later changes need a new line.
+- Why: on 22 to 23 Dec runs took files out of each other's working folders at a chosen hour and had to compare again at the end.
+- Next time: look after the first three hand-overs whether the note was enough; write the answer here.
+- Evidence: jobs/2-people.txt, 3-voices.txt, 5-street.txt; REG 23 Dec 10:25.
+
+### Dec-24. Our own past first, by the tool's name [any game]
+- What: four times in three days something known was forgotten: a movement plan repeated a method that had cost nine hours in October; findings on voices were told as new; a movement tool was called never tried on our people, though it had been on 30 Nov; and on the night of 23 Dec an outside clothes tool was weighed twice without a word of the owner's own (Kiln).
+- Method that helped: three helpers wrote one overview of everything tried, by area, with the date we last looked; two others checked it at the source (184 of 221 claims held).
+- Cost: about half an hour on the clock.
+- Next time: a brief opens with "what we already know" and its files. Before a tool or method is proposed, search our records for that kind of tool by name; outside research starts at the date we last looked and brings only the difference.
+- Evidence: A/what-we-have/README.md; REG 22 Dec 17:45, 18:25, 18:28, 18:46, 24 Dec 00:27.
+
+### Dec-25. A decision prepared in the wrong order [any game]
+- What: the first decision page stood before the agreed tests were in, and its checker had the advisor's recommendation before it. The owner: "you keep drifting".
+- Method that worked: write down what is not known, with the smallest test that settles each (twenty questions); run the ones that can change the answer; let a session that has not seen the advisor's view give the verdict and the ways; let another check both; then one page.
+- Result: the fresh pair found what the advisor had not: the first weeks were the same on three of the four ways, so only the first evening had to be decided; the bill of the recommended way stopped halfway; everything together might be too heavy.
+- Next time: that order from the start, with one list of what is done and what waits for what.
+- Evidence: R/STATUS.md, R/5-WAYS-FORWARD.md (its first lines), R/9-CHECK-FRESH.md; REG 23 Dec 07:53.
+
+### Dec-26. Results told from notes in the middle of a run [any game]
+- What: at least six statements to the owner had to be taken back in two days: steady speed, movement finished, the new walk better in all six, players who never braked, a tool never tried on our people, talk in two seconds.
+- Why: they came from memory or from a run's half-way notes.
+- Next time: say what a finished report or an own measurement says, with its time; call anything else a state in between. A taken-back figure is corrected in every paper it stands in.
+- Evidence: REG 22 Dec 18:28, 18:39, 22:11; 23 Dec 09:49, 16:36, 20:15.
+
+### Dec-27. The story as text, played by first-timers before a picture exists [genre]
+- Made: one evening's rules and words as plain files with a text page to play it: 2,479 lines, 2,076 test cases.
+- Method: ten kinds of player as programs, two hundred evenings each, then two fresh players who know nothing, three evenings each.
+- Cost: ten hours without a game window; the first players' faults were mostly mended within the hour.
+- Failed and why: two thousand programmed evenings found no dead end and still missed what both first-timers met at once: people quoted what he never said, half a sentence sold a watch, an honest man could not find the rent. Of 170 new typed sentences 127 were understood the first time.
+- Next time: first-timers after the first third of the work, not after three quarters; programs prove that nothing breaks, never that it is understood or gripping.
+- Evidence: evening/REPORT.md on branch evening-1; R/first-players/; R/STATUS.md 23 Dec 18:10.
+
+### Dec-28. Judges from the same family as the maker [any game]
+- What: six blind readers preferred the new model's lines nearly every time. They were the same model as the writer, agreed on 39 of 40 answers, and the writer had read the old lines and their faults.
+- Also: two makers' judges compared on 17 clips found 21 and 22 of 27 known faults, one with half the false alarms (13 against 28); most false alarms came from not telling the judge which buttons were pressed.
+- Next time: readers of one family count as one voice; the owner picks between three pairs, one minute. Give a judge of film the record of the buttons.
+- Evidence: R/T19-WHO-WRITES-BETTER.md; production/research/lane/ASTRA-TRIAL-2026-12-21.md.
+
+### Dec-29. The look is picked from pictures before it is built [any game]
+- Made: four pictures that became the look's target in one morning, in place of a written rule and an older target sheet.
+- Method: draw the same place in different moods, ask which one he would want to play in, let him name films he finds beautiful, then let one image model draw and another only relight.
+- Cost: two hours of a morning, about US$4.40.
+- Failed and why: the first set followed the written rule (wet, grimy) and he turned it down at once; the advisor then widened the question to story and humour, which he had not asked.
+- Next time: pictures first, words after; one question at a time. The whole block was built before the target was found, and is browner than it.
+- Evidence: REG 22 Dec 07:36 to 09:30; R/0-THE-WHOLE-GAME.md part 3.
+
+### Dec-30. A stronger game taken apart for its costs [any game]
+- Made: a browser game with a better picture than ours studied for five hours, its best ideas tried in a copy of ours.
+- Method: check each claim of its maker; ask of every effect what it costs in our renderer; learn the way and write it new, take nothing over. A saving is worth as much as an effect.
+- Result: no change of renderer (12 to 15 ms a picture against about 4). Three things worth taking, all three together cheaper than before (2.53 ms instead of 2.95 in the street).
+- Next time: the same questions, and the winners go into the next join; the records do not say whether these three are in the joined game.
+- Evidence: R/STATUS.md 23 Dec 13:20; A/harrow-teardown-2026-12-22/PROMPT.txt.
+
+### Dec-31. The new model in the field: one good small place, not a game [any game]
+- What: others report runs of 3.5 to 10 h ending in something small and playable, for US$64 to about US$200; the best browser places took one prompt and 5 to 8 h, whole games weeks of somebody playing and saying what is wrong. People, walking and clothes are the weak spot everywhere; nobody shows looks and depth together.
+- Our own whole-game run of 20 Nov agrees: 6 of 41 stories in about 7.5 h.
+- Next time: look for new cases where people show their work first (X), the newest model first, advertising taken out; mark films apart from games one can play.
+- Evidence: production/research/lane/OPUS-5-6-FIELD-2026-12-22.md; R/R2-FIELD-GAP-2026-12-23.md.
+
+### Dec-32. Hours lost to our own machinery [any game]
+- What: about twelve hours of the ten days from 14 Dec, seven of them the night of 15 to 16 Dec. The rest in pieces of a quarter to one hour: a pause nobody saw, a lease taken in the wrong gap, a held step whose test still stood before all later ones, a landing script that did not recognise its own success and wrote the same two lines 30 times.
+- Why it stopped: a long run has no hourly start to miss; the driving run logged no waits.
+- Next time: one copy of a script, an edit that does nothing when its lines are already there, success judged by content. After any hold, ask the build itself what it would do next.
+- Evidence: A/postmortems/2026-12-16-LOST-NIGHT.md; REG 14 Dec 20:00, 15 Dec 07:40 and 17:28, 16 Dec 21:40, 22 Dec 09:30, 14:20, 16:25.
+
+### Dec-33. Small facts of this week [LEDGER only]
+- The joined game holds 58 to 60 pictures a second on his wide screen with eight people near, drawn with as many points as 1920 x 1080 and enlarged; with every point drawn it falls to about 40. In a hard crash 55 to 57, with a voice that never stops 52.
+- A /goal text is kept under 4,000 characters; those of 23 and 24 Dec run to 3,500 to 4,000, so what does not change (house rules, the world's rules) wants a file of its own that the text names.
+- All work stops at 90% of the week's allowance, since 24 Dec, by laying the stop file early, because the meter is read only every two hours.
+- One folder on his computer is to hold everything; he had found nine. The move was stuck on 24 Dec at 09:21.
+- Evidence: R/11-NIGHT-REPORT.md; REG 23 Dec 09:57, 24 Dec 08:02, 08:46, 09:21.
+
+## Moved from RECIPE.md on 24 Dec 2026 (rules of 17 Dec that the week changed; kept word for word)
+
+**A1. Play it like a player, early.** [any game] Works: after each piece passes its own tests, an AI playtester plays it as the owner would, by pad and by keys: a written player's checklist (every drill done well and badly, every edge of the area found from the map data, getting in and out anywhere, the camera all round, pause and reload mid-act, button mashing), machine checks every frame (under the ground, inside solids, stuck, black or too dark, wrong button names, the camera not answering the stick), and a model judging about one picture a second as a demanding player. Only "good to play" reaches the owner, with its report. Every fault he finds that it missed becomes a permanent line in its list. Failed: a week of steps that passed every scripted test while the car sank into slopes; the owner found five faults in five minutes. Evidence: 17 Dec, production/lane/playtest/, its first reports (ledger-reading playtest-runs/2026-12-17).
+
+**A4. Fresh eyes on a schedule.** [any game] An outside audit by a reviewer who did not do the work, at least monthly and at every phase end. Every large drift was found this way and none by the sessions doing the work: the core loop untested while visuals advanced (24 Sep), a red cloud check ignored 544 times, 36.6 GB believed backed up that was not, raw licensed files in a public repository for 47 days, fun unmeasured for 46 days (19 Nov).
+
+**A6. Pick the model by kind of work, by blind test.** [any game] Fable at maximum effort one-shots a look far better than step-by-step look work (its Quay Street page against a street built in steps, judged blind; Saltline). Opus builds systems and physics reliably (the labs passed on Opus). Flash (DeepSeek) is cheap and fast on plain logic steps (two passed first try, with fewer later findings a share, 0.85 against 1.18, at about half the builder minutes) and on reading jobs (RT1 passed after two fixes), and failed every physics, car and camera step (0 of 6), its lab drafts and a design sweep. Compare models blind, the same inputs, effort, tools and checks for each, and record by kind of work. A cheap worker allowed to read the finished answer copies it (J06a, 11 Dec); one given tests may game them (hardcoded passes, 8 Dec): keep answers out of reach and judge behaviour, not test results. The owner's money question decides the end state: the same spend must get more done.
+
+**A7. Unattended runs heal themselves.** [any game] Nothing on an unattended path may wait for a person (an approval, a sign-in, a page read); locks free themselves when the run that took them fails; a watchdog raises stalls; a breaker that pauses work tells at once. Failed: lost nights to an approval nobody could give (15 to 16 Dec), a Windows restart (7 Nov), a stale lane lock (17 Dec), and a 50-minute pause nobody saw (16 Dec). Any change to unattended runs gets one proven daytime run before night.
+
+**A8. The owner's time is the scarcest thing.** [any game] Show the material first, ask once with options and a recommendation, give the full link in the same message, and never ask again for what he already gave or decided. An update counts only if it reaches him as a message. A piece that passed its checks but that he cannot play is not delivered (no play link, 17 Dec). Controls and prompts follow his device (his PS5 pad: PlayStation names everywhere, every menu by pad).
+
+**Part B as it stood: the step-by-step build (since 7 Dec 2026).**
+
+**Plan.** [any game] The design (the blueprint) is cut into steps in playing order, each a block: share, planned hours, the requirements it builds, what it reads, the story or lab it proves, its finish line and its routes. Two checks fail the build: a step needing a system a later step makes (order), and a requirement with no step or no proof (coverage).
+**Open.** Tests ("oracles") are written from the block before any building and seen to fail. A step's code home is checked: every requirement it builds must have code.
+**Build.** The builder by kind of work (A6); an attempt has up to four slices of about an hour; a failed check writes a failure note and the next attempt starts from it; after two failures the step escalates to the stronger builder.
+**Check.** Guards, the step's tests twice on two seeds and a second route, the regression of every earlier step, code homes, audits of the builder's decisions, and the pictures judged by a model that is never told who built them. Built code runs with no credential in reach.
+**Review.** Every few builder hours a fresh reviewer plays recent pieces; each finding gets a test that fails, then a mend.
+**Playtest.** A1, before the owner.
+**Run.** One lease; hourly starts that keep taking the next job until the next start is close; a preflight; tools copied from the build at each start; a thrashing breaker; the tracker page refreshed at every role's end. Measured costs: a lab step on Opus about 2.5 h to build and up to 3 h to check; a Flash try about US$0.4 to 1.
+**Failed.** Look steps done one at a time (C5b took a night and half a week's Fable); a picture judge that answered nothing for two days because its own quick check gave the model no room to think.

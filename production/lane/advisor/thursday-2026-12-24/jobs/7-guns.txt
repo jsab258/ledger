@@ -15,7 +15,7 @@ BUILD an empty wharf yard with a shed, two cars, walls, crates, light and dark, 
 4. The one shot: fired in the yard, heard in the street: windows light up, people run, freeze, telephone; a constable without a gun comes, stops and keeps people back
 Hits show: the man holds the place, drops things, limps, lies, is helped. Blood sparse, no parts, no slow motion, no score, no markers. Glass, wood, brick, tin and car bodies each take a shot in their own way, in picture and sound. Aim by pad: L2, R2, right stick; the help it gives is small, measured and can be switched off. All numbers in guns.json, the sums apart from the picture, so it can go into the town and into Unreal.
 
-PLAY AND FIX. Every ninety minutes a fresh helper told only what the game wants to be plays five minutes by pad, watches his film beside theirs and names all a demanding player would hate. Trust his eyes over your checks; never bend a target. Two of them try to break it.
+PLAY AND FIX. Every ninety minutes a fresh helper told only what the game wants to be plays five minutes by pad, watches his film beside theirs and names all a demanding player would hate. Trust his eyes over your checks: what two of them share beats a target. Two of them try to break it.
 
 SPEED 60 pictures a second at 3440 x 1440 as the game is set, in the fight too.
 
