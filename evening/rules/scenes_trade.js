@@ -7,6 +7,7 @@ import { noteDown, strikeOut, learns, lineOf } from './ledger.js';
 import { flow, owe, glassLeft } from './money.js';
 import { suspects } from './suspect.js';
 import { takesTwenty } from './scenes_firm.js';
+import { heardWrong, wrongIn } from './scenes_word.js';
 import { roll } from './base.js';
 import { plain, saysWhere } from './hear.js';
 
@@ -463,6 +464,7 @@ export const BRENDA = {
         noteDown(S, 'day', 'brenda', { line: 'brenda.' + (['window', 'owned', 'blow', 'taken', 'crash'].includes(h.kind) ? (S.did.onfoot ? 'crimefoot' : 'crime') : 'talk') });
         if (['window', 'owned', 'blow'].includes(h.kind)) learns(S, 'brenda', 'said', h.from ? 'brenda.tells' : 'brenda.has', { from: h.from });
         moment(X, 'Brenda told him: ' + h.kind);
+        if (h.kind === 'window') heardWrong(X, 'brenda', wrongIn(X, h));
         told = true;
         break;
       }

@@ -425,6 +425,9 @@
   {"id":"sheila.count.asks.back.1","b":"count.asks.back","d":"does not pick the pencil up","t":"I've asked you mine, love. You can have yours after."},
   {"id":"sheila.count.stops.back.1","b":"count.stops.back","t":"That's not what I asked, love. ... I'd sooner you did than didn't."},
   {"id":"sheila.count.tenoclock.1","b":"count.tenoclock","if":"tenoclock","d":"turns back a page, and lays her hand flat on it","t":"There's four miles on car two that I've no fare for, ten o'clock last night. ... I've written 'paper'."},
-  {"id":"sheila.ask.ms.1","b":"ask.ms","t":"That's him, love. Michael Suddaby. He'd not have it written out in full, he said it looked like a summons."}
+  {"id":"sheila.ask.ms.1","b":"ask.ms","t":"That's him, love. Michael Suddaby. He'd not have it written out in full, he said it looked like a summons."},
+  {"id":"sheila.ask.courting.1","b":"ask.courting","t":"Was he. ... Nobody told me. Well. It'd not be in the book."},
+  {"id":"sheila.ask.lamps.1","b":"ask.lamps","t":"Did he. ... I always wrote 'paper'. I'd a feeling it wanted another word."},
+  {"id":"sheila.ask.wind.1","b":"ask.wind","d":"turns back a page, and then another","t":"No. ... I've got them all in here, and I never looked what the weather was doing."}
  ]
 }

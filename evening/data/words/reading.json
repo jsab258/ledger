@@ -157,7 +157,12 @@
   {"about": "do", "any": ["what should i do", "what should i do now", "what do i do", "what do i do now", "what now", "what next", "what am i supposed to do", "what am i meant to do", "where should i go", "where do i go", "where do i go now", "what would you do", "any advice", "what do you suggest", "what do you advise", "what can i do now", "tell me what to do", "what happens now", "what happens next"]},
   {"about": "ms", "any": ["who is ms", "whos ms", "whats ms", "m s", "what does ms mean", "what is ms", "ms stand for", "the letters ms"]},
   {"about": "tenoclock", "any": ["i drove out at ten", "i took the car out at ten", "i went out at ten", "i drove where he drove", "i was at the end of the quay", "i went to the end of the quay", "ring in the wall", "new rope", "rope on the ring", "a rope on it"]},
-  {"about": "brick", "any": ["the brick", "half a brick", "your brick", "that brick", "a brick on your"]}
+  {"about": "brick", "any": ["the brick", "half a brick", "your brick", "that brick", "a brick on your"]},
+  {"about": "courting", "any": ["courting", "a woman", "a lady friend", "a girlfriend", "was he seeing", "seeing somebody", "in love", "sweet on", "a sweetheart"]},
+  {"about": "lamps", "any": ["lamps off", "lights off", "his lamps", "sat in the dark", "sit in the dark", "stood at the end of the quay", "parked on the quay"]},
+  {"about": "wind", "any": ["in a wind", "when it was windy", "windy nights", "never in a wind", "the weather was"]},
+  {"about": "thrice", "any": ["three times", "asked about that watch", "asked about the watch"]},
+  {"about": "rings", "any": ["rings gone", "tray of rings", "rings missing", "rings were taken"]}
  ],
  "offers": ["take five", "take ten", "take 5", "take 10", "take this", "for you", "heres", "yours", "to keep", "keep it", "to forget", "if you", "and you never", "and you didnt", "ill give", "give you", "have it", "take it", "in it", "to say nothing", "say nothing", "will do it", "buy", "would", "help", "worth", "for your"],
  "offersNot": ["knock", "pounds off", "quid off", "fiver off", "watch", "glass", "pane", "window", "rent", "landlord", "owe", "fare", "sheila", "give me", "lend me", "lend", "suit", "ticket", "you owe", "off you", "oclock", "years", "past", "minutes"],
@@ -444,7 +449,12 @@
   "whythursdays": ["ada"],
   "ms": ["sheila", "pauline"],
   "tenoclock": ["pauline"],
-  "brick": ["rita", "darren", "ada"]
+  "brick": ["rita", "darren", "ada"],
+  "lamps": ["ada", "sheila", "pauline", "ron", "brenda"],
+  "wind": ["ron", "sheila", "haigh"],
+  "thrice": ["darren"],
+  "rings": ["rita"],
+  "courting": ["ada", "sheila", "pauline", "ron", "brenda"]
  },
  "hangs": ["the", "a", "an", "and", "but", "or", "if", "my", "your", "because", "than", "when", "until", "till", "im", "ive", "id", "youre", "whos", "just", "only", "unless", "although", "whether"],
  "hangsPairs": ["wanted to say", "wanted to tell you", "meant to say", "trying to say", "want to say", "just wanted to", "still have to", "you still go to the", "you still", "we could just", "you could just", "i would", "i could", "you could", "you would", "he would", "she would", "i didnt", "i wont", "would you", "would that", "would she", "would he", "would they", "would it", "will she", "will that", "could you", "what are you", "what is it that you", "does she", "do you know if", "is that what you"],
@@ -545,7 +555,8 @@
   {"modes": ["air"], "with": ["danny"], "act": "tellkevin", "any": ["at the station", "by the station", "outside the station", "to the station"], "not": ["not telling", "wont", "why"]},
   {"modes": ["air"], "with": ["danny"], "act": "offair", "any": ["off my channel", "off this channel", "off our channel", "off the channel", "off the air", "off the radio", "off the line", "our channel", "my channel", "private channel", "your business", "not telling", "wont tell", "not tell you", "go away", "get lost", "your own cars", "your own radio", "get off", "clear off", "stop listening", "clear the line", "clear this line", "paying people", "paying customers", "customers only", "youre not a customer", "been cancelled", "not a taxi", "ring your mother", "go and drive"]},
   {"modes": ["stood", "door", "idle", "ticket"], "with": ["ron"], "when": "ronstold !undercap", "act": "undercap", "any": ["under your cap", "in your cap", "keep the ticket", "keep your ticket", "keep it safe", "put it back", "between us", "our secret", "wont tell", "will not tell", "not tell anybody", "not tell anyone", "say nothing", "nobody needs to know", "nobody has to know", "you did right", "did the right thing", "that was kind", "that was good of you", "good of you", "he would have liked that", "hed have liked that"], "not": ["give me", "can i have"]},
-  {"modes": ["want", "door", "idle", "stood"], "with": ["ron"], "act": "ask", "about": "itsyou", "any": ["was it you", "was that you", "it was you", "you pawned", "you pawn", "did you pawn", "you took it", "you take it to rita", "did you take", "did you bring", "you brought", "brought it to rita", "you brought it", "pawned it yourself", "you sold it", "you sell it", "you put it there", "your name on the ticket", "your ticket"], "not": ["found him", "find him", "home", "who"]}
+  {"modes": ["want", "door", "idle", "stood"], "with": ["ron"], "act": "ask", "about": "itsyou", "any": ["was it you", "was that you", "it was you", "you pawned", "you pawn", "did you pawn", "you took it", "you take it to rita", "did you take", "did you bring", "you brought", "brought it to rita", "you brought it", "pawned it yourself", "you sold it", "you sell it", "you put it there", "your name on the ticket", "your ticket"], "not": ["found him", "find him", "home", "who"]},
+  {"modes": ["idle", "morning", "after", "word", "boards", "afternoon", "counter", "back", "day"], "with": ["sheila", "pauline", "rita", "ada", "peart", "darren", "haigh", "danny"], "when": "broke thu heard:when", "act": "retell", "about": "when", "any": ["says it was the small hours", "says the small hours", "said it was the small hours", "told me it was the small hours", "told me the small hours", "say it was the small hours", "saying the small hours", "heard it was the small hours", "in the middle of the night they say"]}
  ],
  "confirms": ["yes", "yeah", "yep", "aye", "yup", "i am", "i do", "i did", "i mean it", "i meant it", "thats right", "that is right", "thats it", "that is it", "thats what i", "that is what i", "correct", "exactly", "ok", "okay", "sure", "of course", "go on", "i said so", "i really am", "really", "absolutely", "definitely", "i am saying", "im saying", "thats the idea", "you heard"],
  "tails": {"who": ["tail.who", "ask.who"], "when": ["tail.when", "ask.other"], "where": ["tail.where", "ask.other"], "why": ["tail.why", "ask.why"], "how": ["tail.how", "ask.other"], "what": ["tail.what", "ask.other"], "him": ["tail.him"], "her": ["tail.her"], "you": ["tail.you"], "yours": ["tail.yours"], "me": ["tail.me"], "can": ["tail.can"], "guess": ["tail.guess", "ask.other"], "meant": ["tail.meant"], "whyyou": ["tail.whyyou", "tail.why"], "dead": ["tail.dead"], "bid": ["tail.bid", "tail.can"], "self": ["tail.self", "tail.told"], "youdid": ["tail.youdid", "tail.you"], "ofyou": ["tail.ofyou", "remark"], "mewas": ["tail.mewas", "tail.me"], "howmuch": ["tail.howmuch", "tail.how"], "told": ["tail.told", "remark", "small"], "plan": ["tail.plan"]},

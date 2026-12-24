@@ -55,32 +55,41 @@ export function menu(X) {
   if (!t) return [];
   const T = tokens(X, t.who);
   const all = X.D.words.frank.filter((c) => (c.w === t.who || (c.w === '*' && !(c.not || '').split(' ').includes(t.who))) && c.m.split(' ').some((m) => m === t.mode || m === '*') && fits(c.if, T) && (!t.used[c.id] || c.r) && !(c.a === 'ask' && S.asked[c.id]));
-  const by = (a, b) => (b.k || 0) - (a.k || 0) || (a.n < b.n ? -1 : 1);
-  const said = (c) => ' ' + plain(c.s + ' ' + [].concat(c.t || '').join(' ')) + ' ', known = (c) => Object.keys(X.D.words.phrases.mustHear).every((k) => k === t.who || S.heardof[k] || !X.D.words.phrases.mustHear[k].some((w) => said(c).includes(' ' + w + ' ')));
+  // the freshest of what he has been told comes before the older
+  const rank = (c) => (c.k || 0) + (c.h ? S.hearsay[c.h].min / X.N.clock.lastEnd : 0), by = (a, b) => rank(b) - rank(a) || (a.n < b.n ? -1 : 1);
+  const said = (c) => ' ' + plain((c.s || '') + ' ' + [].concat(c.t || '').join(' ')) + ' ', known = (c) => Object.keys(X.D.words.phrases.mustHear).every((k) => k === t.who || S.heardof[k] || !X.D.words.phrases.mustHear[k].some((w) => said(c).includes(' ' + w + ' ')));
   // he does not ask after somebody he has never heard of
   const says = all.filter((c) => !c.hands && c.a !== 'leave' && known(c)).sort(by).slice(0, X.N.talk.choicesAtMost);
   const does = all.filter((c) => c.hands).sort(by);
   // the first on the list is what a man presses without reading: never what cannot be taken back
   if (says.length > 1 && X.D.words.reading.onlyPlain.includes(says[0].a)) says.push(says.shift());
   const leave = all.filter((c) => c.a === 'leave').sort(by).slice(0, 1);
-  return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: own(X, Array.isArray(c.t) ? c.t[0] : c.t || null), hands: !!c.hands, leave: c.a === 'leave' }));
+  // four of them and the way out; the rest are one press further (page)
+  const page = (c) => (c.hands || c.a === 'leave' ? 0 : Math.floor(says.indexOf(c) / X.N.talk.choicesAtOnce));
+  return says.concat(leave, does).map((c) => ({ id: c.id, says: spoken(X, c) || c.s, words: spoken(X, c), hands: !!c.hands, leave: c.a === 'leave', page: page(c) }));
 }
-// What he is short of is said as it stands now.
-const own = (X, t) => t && t.replace('{short}', sumWords(Math.max(0, X.N.money.rent - X.S.frank.pence), X.D));
+// The very words he will say, and no others: what stands on the button is what is said.
+function spoken(X, c) {
+  if (!c.t) return null;
+  const S = X.S, t = Array.isArray(c.t) ? c.t[Math.floor(roll(S.seed, c.id + ((S.asked[c.id] || 0) + 1), X.N) * c.t.length)] : c.t;
+  // what he is short of is said as it stands now, and what he passes on, with whom he has it from
+  return t.replace('{short}', sumWords(Math.max(0, X.N.money.rent - S.frank.pence), X.D)).replace('{wordsrc}', S.did['heard:when'] ? calledBy(X, S.did['heard:when']) : '').replace(/\{from:([a-z]+)\}/, (_, k) => (S.hearsay && S.hearsay[k] ? calledBy(X, S.hearsay[k].from) : ''));
+}
+const calledBy = (X, who) => { const c = X.D.people[who].called; return c[0].toUpperCase() + c.slice(1); };
 // Taking one of them, or his own words read into the same shape (hear.js).
 export function chosen(X, id) {
   const c = X.D.words.frank.find((x) => x.id === id);
   if (!c) return false;
+  const words = spoken(X, c);
   X.S.talk.used[c.id] = X.S.talk.pressed = true;
   X.S.asked[c.id] = (X.S.asked[c.id] || 0) + 1;
-  const words = Array.isArray(c.t) ? c.t[Math.floor(roll(X.S.seed, c.id + X.S.asked[c.id], X.N) * c.t.length)] : own(X, c.t || null);
   answer(X, { act: c.a, about: c.o || null, pence: c.p === 'all' ? X.S.frank.pence : c.p ? X.N.money[c.p] || X.N.witness[c.p] : null, words, hands: !!c.hands, id: c.id });
   return true;
 }
 // His own words. Said as they stand on the list, they are that line; else they are read (hear.js), and a question he has
 // put in his own way is not offered to him again.
 export function typed(X, text) {
-  const S = X.S, s = plain(text), same = menu(X).find((c) => !c.hands && (plain(c.says) === s || (c.words && plain(c.words) === s)));
+  const S = X.S, s = plain(text), same = menu(X).find((c) => !c.hands && (plain(c.says || '') === s || (c.words && plain(c.words) === s)));
   if (same) return void chosen(X, same.id);
   const t = X.S.talk, R = X.D.words.reading;
   const yes = saysAll(s, R.meansYes) || agrees(text, R, X.N.talk.read), words = text.trim(), act = (a) => ({ act: a, about: null, pence: null, words });

@@ -337,6 +337,7 @@
   {"id":"haigh.ask.nights.2","b":"ask.nights","t":"At the end of the quay, sir, with his lamps off. He'd wind the window down and say it was a cold one, and I'd say it was."},
   {"id":"haigh.alibi.yes.1","b":"alibi.yes","t":"In bed. I'll put that, sir. And I'll have a word with whoever you say saw you in it. That's not doubting you. That's the form."},
   {"id":"haigh.alibi.no.1","b":"alibi.no","if":"k:window","t":"I've it as {whenexact}, sir. I don't know anybody was in bed at {whenexact}.","c":"k:window"},
-  {"id":"haigh.alibi.no.2","b":"alibi.no","t":"That's not the hour I was given, sir.","p":-1}
+  {"id":"haigh.alibi.no.2","b":"alibi.no","t":"That's not the hour I was given, sir.","p":-1},
+  {"id":"haigh.ask.wind.1","b":"ask.wind","t":"I'd not noticed that, sir. In a wind I walk it with my collar up."}
  ]
 }

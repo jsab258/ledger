@@ -2,7 +2,7 @@
 const el = (id) => document.getElementById(id);
 const KEY = 'ledger-evening-2';
 const MEM = {};
-let S = null, last = { talk: [], hands: [] }, script = [], seed = 1, acts = 0;
+let S = null, last = { talk: [], hands: [] }, script = [], seed = 1, acts = 0, more = { key: '', page: 0 };
 function paintLines(lines) {
   const box = el('story');
   for (const l of lines) {
@@ -97,7 +97,12 @@ function offerButtons() {
   }
   if (S.talk) {
     const says = last.talk.filter((c) => !c.hands), does = last.talk.filter((c) => c.hands);
-    for (const c of says) add(c.says, c.words, { choose: c.id });
+    // four at a time and the way out; the rest are one press further
+    const pages = 1 + Math.max(0, ...says.map((c) => c.page || 0)), key = S.talk.who + S.talk.n;
+    if (more.key !== key) more = { key, page: 0 };
+    for (const c of says.filter((x) => !x.leave && (x.page || 0) === more.page)) add(c.says, '', { choose: c.id });
+    if (pages > 1) { n += 1; box.append(button(n, more.page + 1 < pages ? 'Something else' : 'Back to the first', '', () => { more.page = (more.page + 1) % pages; offerButtons(); }, 'more')); }
+    for (const c of says.filter((x) => x.leave)) add(c.says, '', { choose: c.id });
     if (does.length) group('Or with his hands');
     for (const c of does) add(c.says, '', { choose: c.id }, 'hands');
     return;

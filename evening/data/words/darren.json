@@ -331,6 +331,7 @@
   {"id":"darren.alibi.yes.1","b":"alibi.yes","t":"In bed, right, yeah, that's good, that is. And there's somebody seen you? 'Cause they always ask me that, and there never is."},
   {"id":"darren.alibi.no.1","b":"alibi.no","t":"No, see, that doesn't work, mate, 'cause I know what time it was. I wish I didn't. I'd have loved that one.","c":"k:window"},
   {"id":"darren.named.open.1","b":"named.open","if":"k:blame","t":"You've told them it was me. ... I've been good all day! I've had a broom in my hand! They come up to me while I'd the broom in my hand!","c":"k:blame"},
-  {"id":"darren.matter.watch.1","b":"matter.watch","if":"w:window","t":"That watch. You asked, so I've asked. There's a feller had his nose on that glass before I'd had my breakfast, and he drove off up North Road. I'm only saying who drives a car like that."}
+  {"id":"darren.matter.watch.1","b":"matter.watch","if":"w:window","t":"That watch. You asked, so I've asked. There's a feller had his nose on that glass before I'd had my breakfast, and he drove off up North Road. I'm only saying who drives a car like that."},
+  {"id":"darren.ask.thrice.1","b":"ask.thrice","t":"Three? ... I was only passing. I pass a lot. It's on my way to nowhere, is that window."}
  ]
 }

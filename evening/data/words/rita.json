@@ -402,6 +402,7 @@
   {"id":"rita.alibi.no.1","b":"alibi.no","t":"I'd the glass in a bucket by then. You want to find out what time a thing happened, Mr Nowak, before you're asleep for it.","c":"k:window"},
   {"id":"rita.named.open.1","b":"named.open","if":"k:blame","t":"I'm told it was me. For the insurance. ... I've not got insurance, Mr Nowak. I've got a hammer.","c":"k:blame"},
   {"id":"rita.matter.watch.1","b":"matter.watch","if":"w:window","d":"inside the door with her bag on her arm","t":"You asked about that watch. So has somebody else since, and he'd clean hands. I've moved it to the back of the window. I've not said why, and I'm not saying who."},
-  {"id":"rita.ask.brick.1","b":"ask.brick","if":"brickdone !broken","t":"It's a pound's worth of brick, that. I've had offers. ... I know whose it was, Mr Nowak. I've only not said it."}
+  {"id":"rita.ask.brick.1","b":"ask.brick","if":"brickdone !broken","t":"It's a pound's worth of brick, that. I've had offers. ... I know whose it was, Mr Nowak. I've only not said it."},
+  {"id":"rita.ask.rings.1","b":"ask.rings","if":"broken","t":"There's not a ring gone, Mr Nowak. I count them out and I count them in. Who's telling you rings?","c":"k:window"}
  ]
 }

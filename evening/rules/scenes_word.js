@@ -3,7 +3,7 @@
 // (minds.js, travel.js), and nobody knows more of it than he was told. A wrong version is worth something. He can let it
 // stand, put it right, be in his bed by the hour that it gives, or turn it on somebody; and at the count Sheila asks him
 // once. Of a man who has done nothing it is what he asked about on the Wednesday that comes back.
-import { put, say, sayFirst, has, warm, moment, person, later, inStreet, whereIs, awake } from './stage.js';
+import { put, say, sayFirst, passesOn, has, warm, moment, person, later, inStreet, whereIs, awake } from './stage.js';
 import { ownsUp, denies, blames } from './deeds.js';
 import { endTalk } from './talk.js';
 import { happened, hold, heldBy, eventOf } from './minds.js';
@@ -49,13 +49,20 @@ function comesOver(X, who, mode) {
 }
 const goesHome = (X, who) => { const P = person(X, who); if (P.put && P.put.at === X.S.frank.at) P.put = null; };
 
+// He has heard it with something in it that is not so, and from whom: he can say so to the next one.
+export function heardWrong(X, who, wrong) {
+  if (!wrong) return;
+  X.S.did.wordwrong = true;
+  X.S.did['heard:' + wrong] = who;
+  passesOn(X, { when: 'hours', took: 'rings', how: 'brick' }[wrong], who);
+}
 // ---------- the talks ----------
 export const WORD = {
   word: {
     opens(X) {
       const S = X.S, who = S.talk.who, W = S.word;
       S.did['word:' + who] = true;
-      if (W.wrong) S.did.wordwrong = S.did['heard:' + W.wrong] = true;
+      heardWrong(X, who, W.wrong);
       sayFirst(X, who, ['word.' + W.kind]);
       noteDown(S, 'day', 'word:' + who, { line: 'word', fill: { who } });
       moment(X, who + ' said it to his face: ' + W.kind + (W.wrong ? ', wrong about ' + W.wrong : ''));
@@ -89,6 +96,14 @@ export function wordSays(X, who, A) {
   const S = X.S, m = S.talk.mode, W = S.word;
   if (m === 'count' || !didSomething(S)) return false;
   if (A.act === 'alibi' && S.things.deed) return weighsAlibi(X, who, A.about || 'ron');
+  // passed on by him, the wrong hour is a claim like any other: whoever knows better says so, and whoever does not has it now
+  if (A.act === 'retell') {
+    const ok = alibiHolds(X, who), h = heldBy(S, who).filter((x) => x.kind === 'window').sort((a, b) => b.sure - a.sure)[0];
+    if (ok && h) Object.assign(h, { slots: Object.assign({}, h.slots, { when: 'small hours' }), lost: h.lost.concat('when') });
+    if (!ok) warm(X, who, -X.N.word.lieCosts);
+    moment(X, 'told ' + who + ' that it was the small hours: ' + (ok ? 'taken' : 'not taken'));
+    return !!sayFirst(X, who, [ok ? 'tail.told' : 'alibi.no', 'small']);
+  }
   if (m !== 'word') return false;
   if (A.act === 'letstand') {
     person(X, who).did.stands = true;
@@ -163,7 +178,7 @@ export const COMES = {
       if (o) {
         S.did.overheard = S.did['word:' + o.w] = true;
         sets(X, o.w, o.h, o.wrong);
-        if (o.wrong) S.did.wordwrong = S.did['heard:' + o.wrong] = true;
+        heardWrong(X, o.w, o.wrong);
         put(X, { do: 'person', who: o.w, what: 'goes by, talking to somebody' });
         say(X, o.w, 'over.' + o.h.kind, { aloud: 'street' });
         noteDown(S, 'day', 'word:' + o.w, { line: 'over', fill: { who: o.w } });
@@ -186,7 +201,7 @@ export const COMES = {
   },
   namedComes(X, of) {
     const S = X.S, C = X.N.day;
-    if (S.did.namedcame || S.min >= C.wordUntil[1]) return;
+    if (S.did.namedcame || S.min >= C.count - C.wordAgain) return;
     if (S.frank.asleep || S.trip || !(inStreet(X, S.frank.at) || S.frank.at === 'mickeys')) return void later(X, C.wordAgain, 'namedComes', of);
     if (of === 'danny') {
       if (outside(X) || whereIs(X, 'pauline') !== 'mickeys') return void later(X, C.wordAgain, 'namedComes', of);
@@ -211,7 +226,7 @@ export const COMES = {
         S.did['alibi:' + a.who] = 'falls';
       }
     }
-    if (S.did.checked || S.min >= X.N.day.wordUntil[1]) return;
+    if (S.did.checked || S.min >= X.N.day.count - X.N.day.wordAgain) return;
     if (S.frank.asleep || S.trip || !(inStreet(X, S.frank.at) || S.frank.at === 'mickeys') || !about_(X, S.checks.of)) return void later(X, X.N.day.wordAgain, 'checksAlibi', a);
     S.did.checked = true;
     comesOver(X, S.checks.of, 'checked');

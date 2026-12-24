@@ -477,6 +477,8 @@
   {"id":"ada.named.open.1","b":"named.open","if":"k:blame","d":"at the door with both hands on her stick","t":"I hear I broke a window. I'm seventy-eight. ... I've come over so you can say it to me.","c":"k:blame"},
   {"id":"ada.matter.nights.1","b":"matter.nights","d":"at the door with both hands on her stick","t":"You asked me about ten o'clock. I've been through it in my head. It was every other night, Mr Nowak, and never once in a wind."},
   {"id":"ada.matter.coal.1","b":"matter.coal","d":"at the door with both hands on her stick","t":"I hear you've been asking who V was. ... You might have come and asked V."},
-  {"id":"ada.matter.tenoclock.1","b":"matter.tenoclock","d":"at the door with both hands on her stick","t":"The car went at ten last night. I'd got up to see him off, and I was stood there with my hand on the curtain. ... It was you, of course."}
+  {"id":"ada.matter.tenoclock.1","b":"matter.tenoclock","d":"at the door with both hands on her stick","t":"The car went at ten last night. I'd got up to see him off, and I was stood there with my hand on the curtain. ... It was you, of course."},
+  {"id":"ada.ask.courting.1","b":"ask.courting","t":"At four o'clock on a Thursday he was drinking tea, Mr Nowak. I couldn't answer for the rest of the week."},
+  {"id":"ada.ask.lamps.1","b":"ask.lamps","t":"He'd his lamps on when he left here. ... I never thought about when he got there."}
  ]
 }

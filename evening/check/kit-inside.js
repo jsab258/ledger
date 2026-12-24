@@ -11,7 +11,14 @@ const text = (lines) => lines.map((l) => (l.kind === 'head' ? '\n' + l.text : l.
 function list() {
   const S = K.S, l = [];
   if (S.talk) {
-    for (const c of K.offer.talk) if (mode !== 'type' || c.hands) l.push([c.hands ? '(' + c.says + ')' : c.says, { choose: c.id }]);
+    const talk = K.offer.talk, pages = 1 + Math.max(0, ...talk.map((c) => c.page || 0)), put_in = (list) => { for (const c of list) l.push([c.hands ? '(' + c.says + ')' : c.says, { choose: c.id }]); };
+    if (mode !== 'type') {
+      if (K.page >= pages || K.pageOf !== S.talk.who + S.talk.n) { K.page = 0; K.pageOf = S.talk.who + S.talk.n; }
+      put_in(talk.filter((c) => !c.hands && !c.leave && (c.page || 0) === K.page));
+      if (pages > 1) l.push([K.page + 1 < pages ? 'Something else' : 'Back to the first', { more: pages }]);
+      put_in(talk.filter((c) => c.leave));
+    }
+    put_in(talk.filter((c) => c.hands));
     return l;
   }
   l.push(['Wait and see what comes', { wait: true }]);
@@ -30,7 +37,7 @@ function menu_() {
   const S = K.S;
   if (S.over) return;
   print('');
-  if (S.talk && mode === 'type') print('Things on the page he could say (you do not press them this time, you type your own):\n' + K.offer.talk.filter((c) => !c.hands).map((c) => '     - ' + c.says).join('\n'));
+  if (S.talk && mode === 'type') print('Things on the page he could say (you do not press them this time, you type your own):\n' + K.offer.talk.filter((c) => !c.hands && !c.page).map((c) => '     - ' + c.says).join('\n'));
   print(list().map(([t], i) => `  ${i + first()}. ${t}`).join('\n') + (S.talk ? (mode === 'type' ? '\n  or type what he says' : '\n  or type what he says, in your own words') : '\n  or type what he says or does') + '\n  ' + purseText(S, D, G));
   print('  (the Ledger, his notebook, lies beside this: ./evening ' + name + ' ledger)');
   if (K.owes) print('\n[Next time put your mark for that last answer first: y it fits what you said, b beside the point, a it did not understand you or asked what you mean, w something happened that you did not want]');
@@ -50,6 +57,7 @@ function move(said, mark) {
   if (m && l[Number(m[2]) - first()]) action = Object.assign({}, l[Number(m[2]) - first()][1], m[1] ? { run: true } : {});
   else if (!m && t) action = (typeof wayTyped === 'function' && wayTyped(t, K.S, D, G)) || { say: t };
   if (!action) return void print('  (There is no such number.)');
+  if (action.more) return void (K.page = (K.page + 1) % action.more);
   if (K.owes) put_({ mark, n: K.n });
   K.owes = false;
   K.n += 1;

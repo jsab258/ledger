@@ -347,6 +347,7 @@
   {"id":"brenda.over.window.3","b":"over.window","if":"k:frank","t":"They're saying it's the nephew! I'm not saying it! I'm saying they're saying it!","c":"k:window k:frank","p":-1},
   {"id":"brenda.over.window.4","b":"over.window","t":"Somebody from this end, they say! And I looked, and there's only four of us at this end!","c":"k:window","p":-1},
   {"id":"brenda.matter.salt.1","b":"matter.salt","d":"in her apron, on the step","t":"You asked about them shoes, and I've not slept! ... He'd a flask filled off me, them nights. Two cups. And he never once brought one back dirty, he'd rinsed it in the sea!"},
-  {"id":"brenda.matter.none.1","b":"matter.none","d":"in her apron, on the step","t":"You've not asked, have you? About Mickey? Everybody's waiting for you to ask, love! I'd something all ready!"}
+  {"id":"brenda.matter.none.1","b":"matter.none","d":"in her apron, on the step","t":"You've not asked, have you? About Mickey? Everybody's waiting for you to ask, love! I'd something all ready!"},
+  {"id":"brenda.ask.lamps.1","b":"ask.lamps","t":"With his lamps off! In the dark! By himself! ... Oh, love. I'd have gone and sat with him."}
  ]
 }

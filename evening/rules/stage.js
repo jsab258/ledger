@@ -190,6 +190,7 @@ export function tokens(X, who) {
   on('told:tale', S.brenda && (heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || {}).from);
   // the pane went in quietly, and it has got to her as a brick
   on('wronghow', S.brenda && W.how === 'coat' && ((heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || { slots: { how: 'coat' } }).slots || {}).how !== 'coat');
+  for (const k in S.hearsay || {}) on('hs:' + k, S.hearsay[k].from !== who); // he does not tell her what he has from her
   if (S.word && S.word.who === who) on('wrong:' + S.word.wrong, S.word.wrong);
   if (S.talk) {
     on('talk:' + S.talk.mode, true);
@@ -407,6 +408,10 @@ export function sayOneOf(X, who, beats, o) {
   }
   return got ? sayLine(X, who, got, T, got.b, o) : null;
 }
+// What he has been told and could say to somebody else: which thing, by whom, and when.
+export function passesOn(X, key, from) {
+  X.S.hearsay = Object.assign({}, X.S.hearsay, { [key]: { from, min: X.S.min } });
+}
 function sayLine(X, who, l, T, beat, o) {
   X.S.said[l.id] = Math.round(X.S.min);
   if (X.replying === who) X.replying = null;
@@ -422,6 +427,7 @@ function sayLine(X, who, l, T, beat, o) {
   hearsOf(X, text);
   if (X.S.talk && X.S.talk.who === who && !beat.endsWith('ask.what')) X.S.talk.last = lastOf(text, X.N);
   if (X.S.talk && X.S.talk.who === who) X.S.talk.lastLine = l.id;
+  for (const k in X.D.words.phrases.hearsay) if (X.D.words.phrases.hearsay[k].includes(l.id)) passesOn(X, k, who);
   if (!beat.startsWith('tail.') && !SMALLTALK.some((w) => beat === w || beat.endsWith('.' + w) || beat.includes('ask.'))) moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
   for (const n of l.n || []) {
     const [w, b] = n.split(':');

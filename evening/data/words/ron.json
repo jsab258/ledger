@@ -351,6 +351,9 @@
   {"id":"ron.matter.none.1","b":"matter.none","t":"You've not asked, boss. Where he went, or owt. ... Folk thought you'd ask."},
   {"id":"ron.alibi.yes.1","b":"alibi.yes","t":"Aye, boss. I'd shut the door."},
   {"id":"ron.alibi.no.1","b":"alibi.no","d":"looking at the water","t":"Aye, boss. If you like.","p":-1},
-  {"id":"ron.matter.tenoclock.1","b":"matter.tenoclock","t":"You went at ten, boss. I'd me hand up to him before I'd thought."}
+  {"id":"ron.matter.tenoclock.1","b":"matter.tenoclock","t":"You went at ten, boss. I'd me hand up to him before I'd thought."},
+  {"id":"ron.ask.courting.1","b":"ask.courting","t":"I'd not know, boss. ... He'd ironed a shirt."},
+  {"id":"ron.ask.lamps.1","b":"ask.lamps","t":"Aye. ... I'd have gone with him, if he'd said."},
+  {"id":"ron.ask.wind.1","b":"ask.wind","t":"You'd not, in a wind, boss. Not at them steps."}
  ]
 }

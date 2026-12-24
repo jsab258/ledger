@@ -9,6 +9,8 @@ for (const w of PEOPLE) for (const l of D.words.lines[w]) all.push({ who: w, id:
 for (const f of D.words.frank) for (const t of [].concat(f.t || [], f.s || [])) all.push({ who: 'frank', id: f.id, t, d: '' });
 for (const [k, t] of Object.entries(D.words.ledger.lines)) all.push({ who: 'ledger', id: 'ledger.' + k, t, d: '' });
 for (const [k, t] of Object.entries(D.words.hands)) if (typeof t === 'string') all.push({ who: 'hands', id: 'hands.' + k, t, d: '' });
+const LONG = D.words.frank.flatMap((f) => (f.hands ? [] : [].concat(f.t || []))).filter((t) => t.replace(/\{[^}]*\}/g, 'Mr Peart').split(/\s+/).length > 11); // it has to stand on a button, word for word
+for (const t of LONG) bad.push('too long for a button: ' + t);
 const G = JSON.parse(readFileSync(join(HOME, 'play/stage.json'), 'utf8'));
 const walk = (o, path) => { if (typeof o === 'string') all.push({ who: 'stage', id: 'stage.' + path, t: o, d: '' }); else for (const k in o) if (k !== 'note') walk(o[k], path ? path + '.' + k : k); };
 walk(G, '');

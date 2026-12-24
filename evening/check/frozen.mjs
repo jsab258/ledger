@@ -26,10 +26,11 @@ for (const who of PEOPLE.concat('frank')) {
     old[l.id] = true;
     if (CHANGED[l.id]) continue;
     if (!is[l.id]) bad.push(`gone: ${l.id}`);
+    // Frank has no voice: his words stand on the buttons, and may be made shorter; only their names stay
+    else if (who === 'frank') continue;
     else if (words(is[l.id]) !== words(l)) bad.push(`other words: ${l.id}: ${words(l)} / ${words(is[l.id])}`);
     else if ((is[l.id].d || '') !== (l.d || '')) bad.push(`said another way: ${l.id}`);
     else if (is[l.id].b !== l.b) bad.push(`moved to another moment: ${l.id}`);
-    else if (who === 'frank' && (l.s || '') !== (is[l.id].s || '')) bad.push(`other words on the pad: ${l.id}`);
   }
   fresh[who] = Object.values(is).filter((l) => !old[l.id]);
 }
