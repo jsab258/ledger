@@ -1,0 +1,28 @@
+model: claude-opus-5-6
+effort: high
+
+/goal Whatever the evening says by itself is understood at first sight by a player who is not British and has seen only what this evening has shown him, and everybody still sounds like himself. Met when ready\ holds the new lines with JOIN.md, REPORT.md stands, and blind readers get at least 95 of 100 at first sight; or after 5 hours of work. Print the clock and the hours after every turn. You decide alone. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. First of all read ..\HOUSE-RULES.md and your block in ..\SOLVED.md; both bind you.
+
+WHY. The owner played on Thursday night: "sometimes the text seems weird but I don't know if that's just how british port town people speak or if it's just badly generated text". The session words has measured it: readers were lost or had to guess at 33 of 100 of those lines, and at 2 to 5 of 100 when the same Opus 5.6 wrote with a sheet of what the player knows by then and with twelve rules. ..\words\RESULT.md, HOW-WE-WRITE.md and its tools are your method; do not build them again.
+
+LEDGER: a crime game in a British port town, October 1990; people who see, tell, remember. Whoever Frank talks to answers live from now on (..\live). Yours is the rest, what is written:
+1. openings of every talk, and Frank's own words on every choice
+2. what the town says unasked: calls after him, talk between two others, whoever stops him
+3. the radio, Pauline and the cars; the fares' talk; the telephone
+4. the line that steps in when a live answer is late, and what is asked back before something that cannot be undone
+5. notebook, signs, prompts, the end of the night
+6. what walkers say in the drive (..\testers\rounds\hook1\WORDS.md: 27 of 307 were not understood or guessed)
+
+TAKE. github.com/jsab258/ledger, branch evening-2, folder evening: rules, lines, numbers. For every line there is already a dry note of what it has to carry: ..\live\out\meant.json and meant-plain.json. Count first how many lines are yours. More than 900: in the order in which a player meets them in his first evening, the first ten minutes first, and say where you stopped.
+
+DO. For each moment a sheet (who, where, what has happened, what the PLAYER has seen by then, what must come across, how it ends), then Opus 5.6 with sheet and rules, and one pass over it. Same id, same condition, same facts, not longer than before. A line that was already plain stays as it is: less is better where he has just seen it himself. Scenes of record the owner approved stay word for word. Dialect only from Ron and Brenda. What is wrong for the time goes: a pawned watch is held six months, a minicab office has no rank of its own, pensions come from a post office, a wet fish shop fries nothing.
+
+JUDGE. Two readers who know nothing (at home in English, not British; from Hull, sixty), by two models, 150 lines drawn by chance, names off: what does it mean, who says it, what sounds made. Not a third time over the same lines.
+
+HAND OVER to ready\: one file id to text, a list of what changed in the order in which it is heard (..\voices2 records from it), JOIN.md (which files of the evening, how to go back), a line in READY.md. First hand-over after two hours with the first ten minutes, so that the recorders need not wait.
+
+HOUSE RULES. At most three at once. No game window. No keys: never open, print or copy one; never open a folder named keys. Start helpers without a key in their surroundings. Nothing paid. Change nothing in the game, in evening or in other sessions' folders. No real people or brands, no drink, gambling, children. Push nothing.
+
+REPORT.md: one page in plain words, worst first.

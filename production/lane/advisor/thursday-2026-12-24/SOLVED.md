@@ -8,8 +8,9 @@ Your short descriptions contradict the casting sheets, and the sheets bind (RULI
 1. ada/SHEET.md, approved by the owner: grey hair, set, no bun. Nylon overall over skirt and cardigan, slippers; headscarf outdoors. Hunched, slow.
 2. danny-cammack/SHEET.md, approved by him: short on top, long at the back; soft leather blouson, polo shirt, pleated trousers, loafers, heavy gold chain, sovereign ring; wiry, never still.
 3. regulars/REGULARS.md: Rita plain hair going grey, wool coat, wedding ring. Brenda blonde-grey perm under a scarf, white coat, striped apron. Pauline short brown hair going grey, V-neck jumper.
-4. Peart and Jason have no sheet: go on. Ada's finished face stays; hair and clothes by the sheet are her second proposal.
+4. Peart and Jason have no sheet: go on, Jason in plain shoes, no trainers (3 October). Ada's finished face stays; hair and clothes by the sheet, for her and for Danny, ARE the look: the owner approved them on 28 September, the order's other look was the advisor's mistake (25 December).
 5. Women from Epic's own faces, by script: tools/ue/make_cast_metahumans.py made Sheila.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## light (job 11, waiting)
 
@@ -19,6 +20,7 @@ Branch names first, all in jsab258/ledger.
 3. Darker corners are our sign for how well Frank is seen (BLUEPRINT-06, 6.1.4), not decoration.
 4. Judge first beside his four pictures of 22 December (RULINGS.md), then the other games.
 5. Night: near black at most 45 per cent (5.12.2).
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## window (job 1, running)
 
@@ -28,6 +30,7 @@ Solved before; branch lane-2026-11, BP = production/lane/blueprint.
 3. Talk, subtitles, prompts look like the evening paper, his pick, drawn in production/design/ui/step2.
 4. The notes are Frank's, in his own hand, ink for told, pencil for guessed (BP/BLUEPRINT-06 6.2), not Sheila's.
 5. Whoever saw him turns the head, not only the eyes: from behind him eyes cannot be read (production/research/gaze-and-knowing).
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## evening-2 (cloud, running)
 
@@ -46,6 +49,7 @@ From our own record, branch lane-2026-11:
 3. With examples it still obeyed 28 of 39 typed orders.
 4. Fixed in our design: a typed line never decides by itself (blueprint/BLUEPRINT-03 3.6.5); two acts at odds get "You what?", nothing is remembered (BLUEPRINT-06 6.7).
 5. An idle program on the card once cut the game from 78 to 22 pictures (NOTEBOOK.md, 27 October): measure driving with your model loaded.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## street (job 5, waiting)
 
@@ -56,6 +60,7 @@ Before you search or record anything (lane-2026-11 unless named):
 4. 63 small scenes by hour: blueprint/data/happenings.json.
 5. Strangers look from 10 m for half a second and away by 3 m; who knows something, longer: production/research/gaze-and-knowing.
 6. Measure the feet of every clip first: 3 cm at most.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## evening (job 8, waiting)
 
@@ -68,6 +73,11 @@ Branch lane-2026-11, BP = production/lane/blueprint.
 6. Machine checks beside the players: stage-1-build, harness/playtest. On 22 December they found 8 of the owner's ten faults, two players together 2.5.
 7. His word after playing the night (24 December, 21:55): the opening is a scene, not free play, and short; then he is free. No hand and no blow from inside a car. It must be plain when it is over. A button keeps the picture with the last lines. His words and his way of playing: ..\PLAYERS.md.
 8. Who writes: ..\words\RESULT.md and HOW-WE-WRITE.md, when they stand; every line must be understood by a player who has seen only what this evening has shown him.
+9. Before friends play (..\blueprint\OPEN.md, first group, all eight): help for somebody who is lost (after 90 seconds Frank names a landmark, after 3 minutes somebody offers the way: there is no map and no arrow), a warning before violence, subtitles in three sizes, every scene can be skipped, a save inside a talk comes back to the last finished exchange.
+10. No clock floats in the picture: he raises his watch for two seconds, the office clock tells it too. Every evening is kept beside the others under day, hour and place; a new one never wipes an old one (BLUEPRINT-07 7.8).
+11. The talk is live: take ..\live\ready. The town's own lines and Frank's: ..\words2\ready, above the branch.
+12. A blow makes a person stagger first; he falls by force and state (combat CS-04, CS-05), with ..\moves.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## frank (job 6, waiting)
 
@@ -78,6 +88,7 @@ Branch lane-2026-11.
 4. Brows stay pale because their colour sits baked in the skin: set it before the build (production/research/casting/TOM-FACE-METHOD-2026-10-07.md).
 5. Comfortable eye contact lasts about 3.3 seconds (production/research/gaze-and-knowing).
 6. Black lace-up boots, dark laces and sole (30 October).
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## water (job 12, waiting)
 
@@ -86,6 +97,7 @@ Branch lane-2026-11.
 3. If the road looks matte: the sky in the mirror was three times darker than the sky that lit the street (look-1-exp, blueprint/look/LOOK-1/HANDOFF.md, LOOK-1b).
 4. Never tried by us, so yours: the sheet from the wheel, the broken mirror, wind, the pull.
 5. Judge also beside the owner's four pictures of 22 December (RULINGS.md).
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## hook (job 10, running)
 
@@ -96,6 +108,7 @@ Measured in October, so do not begin with new photographs (lane-2026-11):
 4. A drawn brick wall lost to a scan; single bricks cut from a scan passed: production/research/street-checks/N16-4-BRICK-PHOTO-2026-11-16.md.
 5. Lamps on Quay Street stand about 34 m apart, dark between (RULINGS.md, 24 November).
 6. Judge beside the owner's four pictures of 22 December (RULINGS.md).
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## guns (job 7)
 
@@ -104,6 +117,7 @@ Measured in October, so do not begin with new photographs (lane-2026-11):
 3. No crosshair, no scope, no hidden roll: the shot goes where the barrel points, and the sway shows in his arms (6.11.6). One fixed shoulder (RULINGS.md).
 4. Buttons have the owner's yes: blueprint/data/verbs.json: L2 draws, held it aims; LB speaks while the aim holds; R2 without aim loads one round.
 5. The rule files are called GUNFIGHT-RULES-2026-12.md and COVER-PENETRATION-2026-12.md.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## voices (job 3, running; adds to what it was told at 14:22)
 
@@ -114,6 +128,7 @@ Branch lane-2026-11:
 4. Accent check: a run over 3 seconds or half of the whole take; single windows threw out 11 of 50 real Englishwomen (ACCENT-WINDOWS-2026-09-29.md).
 5. Compare every word: a lost "I" once passed (NOTEBOOK.md, 26 October).
 6. Keep each line also as WAV: the mouths are made from it later.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## kiln (job 4, running)
 
@@ -124,6 +139,7 @@ Lessons of the autumn, branch lane-2026-11:
 4. A garment passed every count and broke in the game: arms up, stride and sitting, seen in the game beside the last good one, before you call it won (same file).
 5. What is seen at talking distance: outline, shoulder, lapel, length, sheen; stitches hardly (production/art/clothing/RUBRIC.md).
 6. For Ada, Rita and Danny the casting sheets bind, not the short lines in your order: production/casting. Danny's is a soft blouson.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## voices2 (job 14, after voices)
 
@@ -133,6 +149,7 @@ Lessons of the autumn, branch lane-2026-11:
 4. Accent: a run over 3 seconds or half of the take (ACCENT-WINDOWS-2026-09-29.md), each voice against its own volunteer.
 5. Every word compared; a lost "I" once passed (NOTEBOOK.md, 26 October). Keep every line as WAV: the mouths are made from it (tools/ue/speech_faces.py).
 6. A line without a voice shows as text (his word, 7 December): so nothing waits for you.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## hook2 (job 15, after hook)
 
@@ -142,6 +159,7 @@ Lessons of the autumn, branch lane-2026-11:
 4. Old and worn, never filthy; "a game that needs to be fun, not dirty, boring and depressing" (22 December, canon.md and RULINGS.md, THE LOOK). Automatic wear along edges looked like piping and was thrown out: production/research/texture-pipeline/VERDICT-2026-11-11.md.
 5. Wet ground is two layers; one film looks like milk: production/research/street-wear/WET-GROUND-METHOD-2026-10-29.md.
 6. Nothing is multiplied before he approves one complete sample in the game: Back Parade is that sample.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## tinker (job 16)
 
@@ -154,6 +172,7 @@ All on github.com/jsab258/ledger, branch lane-2026-11.
 5. How AI players are made and what they cannot do: production/research/lane/AI-PLAYTESTING-METHODS-2026-11-20.md (aims, not moods; three in ten of their fault reports are wrong; a loop is found after twenty steps without progress) and thursday-2026-12-24/PLAYERS.md. They are too well behaved: the owner found in ten minutes what fourteen of them missed.
 6. When a moment counts: production/lane/story/frame/EMERGENT-MEASURE.md (he chose, it could have gone otherwise, a named person was there, it came back).
 7. Never shown as a list or a table to the player (his word, 24 December): what comes back comes back in play.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## moves (job 17)
 
@@ -165,6 +184,7 @@ Branch lane-2026-11; the whole list of what was tried: production/lane/advisor/w
 5. Blows: fists knock out, never kill alone; aim by facing (blueprint/combat/COMBAT-SYSTEM.md); a jab lands in 0.22 s (branch wip, production/research/feel-footage-2026-12/ROWS-FISTS.md).
 6. A hand on a handle and two bodies touching were never solved: small steps, one at a time, and say plainly if it does not come.
 7. No cigarette in Frank's hand as a sign of thinking (his word, 24 December).
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## words (job 18)
 
@@ -176,6 +196,18 @@ Branch lane-2026-11 unless named.
 5. Humour: dry, British, never American satire. Real 1990 news only in bulletins.
 6. His verdict on tonight's lines (22:05): "By Christmas. He never said which." was fine; "Him as used to drive your car" he "didn't get at all". So a joke may ask for a moment's thought; a grammar or word that hides the meaning may not stay. And: whoever Frank talks to is to answer live (job live); your winner is asked for openings, for what the town says unasked, for the line that steps in, and as the voice behind the live answers.
 7. When models are compared, all get the same: brief, effort, tries, readers (his word, 8 and 15 December: no favour to Claude's own makers either way). He sees the versions without names.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
+
+## words2 (job 22)
+
+Branch lane-2026-11 unless named; BP = production/lane/blueprint.
+1. Everything in the block words above binds you too, and ..\words\HOW-WE-WRITE.md.
+2. Who says what unasked, how often, and what a greeting carries: BP/BLUEPRINT-03-story.md 3.1.6 (Mickey's character only through the two approved lines), 3.6.1 (openings: his later word of 24 December wins, they are written), 3.4.3 (radio), BLUEPRINT-02 2.12.4 (greetings by what people think of him).
+3. Words for hints, prompts, saving, menus and the AI notice are written and approved: BP/data/ui-text.json. Do not write them again; change one only where a reader did not understand it, and say so.
+4. Fares: BP/BLUEPRINT-03 3.4.1, 3.4.2: after the first each has one wrinkle of its own, never the same twice running.
+5. What he must know to go on is told twice, the second time by a person in other words (BLUEPRINT-07 7.18, rule 4). One light moment in the evening, carried by a person.
+6. The scenes of November (production/lane/writing/stage1, scenes 01 to 04) are the owner's record: word for word. "By Christmas. He never said which." is one of them.
+7. Money in talk in words, "four pounds" (BLUEPRINT-06 6.2.4); a price card may show figures.
 
 ## live (job 19)
 
@@ -195,6 +227,7 @@ Branch evening-2 for the evening, wip for the November papers (production/resear
    - BLUEPRINT-07 RT2-20: the clock in talk, and what breaks a talk off (a shout, a blow, glass, somebody after him).
    - BLUEPRINT-05 5.2.9: faces in live talk. BLUEPRINT-12 G01, G02, G03, G09.
    On 7 December the flow was put off until after stage 3; the owner wants it now (24 December, 22:05): that line falls.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## testers (job 20)
 
@@ -207,6 +240,7 @@ Branch evening-2 for the evening, wip for the November papers (production/resear
 7. Never ask "would you play an hour".
 8. BLUEPRINT-09 9.5 had it all since November: "a play build reaches him only with a publish-gate pass and a known-issues note"; six styles of play (ghost, talker, brute, stealth, schemer, clean man), each by pad alone from beginning to end; a check counts only when it passes twice and off its path. Its own measure: machine checks and AI players together found 4 of 14 fresh planted faults for certain, so plan on a third; what slips: faults off the path, repeated lines, a talk nobody reaches, half-solid things, a room nobody entered. production/lane/checkers/CHECKERS-PROVEN.md; tools/lane/gate.
 9. EMERGENT-MEASURE.md (production/lane/story/frame): count the moments that came back to him in an evening.
+Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 
 ## blueprint (job 21)
 

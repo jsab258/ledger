@@ -10,7 +10,7 @@ HIS WORDS, today, of a rally game made with this model: "the reflections were re
 
 A helper read how that game does it: ..\sheets\WATER.md and ..\sheets\DRIVING.md. Read both completely.
 
-PART 1, WATER, in the order of the sheet, each with its check: a joined sheet of water thrown up by each wheel (ours throws round puffs); the mirror breaks behind wheels and shoes and closes again; wind on the water; the pull of a deep puddle on the wheel; rings only under dripping gutters, because our evening is dry after rain. Sound: a slap, then a long wash, never the same twice.
+PART 1, WATER, in the order of the sheet, each with its check: a joined sheet of water thrown up by each wheel (ours throws round puffs); the mirror breaks behind wheels and shoes and closes again; wind on the water; the pull of a deep puddle on the wheel; rings follow the rain: tonight's evening is dry, so only under dripping gutters. Sound: a slap, then a long wash, never the same twice.
 
 PART 2, WHAT ONE SEES OF THE DRIVING. The car's own behaviour is not touched: lock table, springs, tyres, tight turns, setting off. First make sure that this morning's repair of the standstill at the first flick is in this copy (..\window\STATE.md, part 0). Then, behind a switch: the camera behind the car as a weight on a spring, only above 18 mph; in a slide it follows where the car goes, not where her nose points; the driver's hands and wheel a little slower than the front wheels; his head nods under braking and leans in bends. No trembling, no leaning camera. Prove each on his own recorded drive (his pad recordings are in ..\old and ..\game; never delete one): the picture's turning changes no more suddenly than in GTA VI.
 
