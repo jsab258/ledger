@@ -74,7 +74,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the guns",
+   "wait": "after the next reset on Monday",
    "steps": [
     "1.7"
    ],
@@ -84,7 +84,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the clothes",
+   "wait": "after the next reset on Monday",
    "steps": [
     "1.5"
    ],
