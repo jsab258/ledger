@@ -3,6 +3,7 @@
 // `Collide.parked` as a car that moves by itself (PoliceCar), so that the player's car, traffic, walkers and the camera meet it without any change to them.
 import { Car } from '../car.js';
 import { Collide, Shell } from '../collide.js';
+import { keep, give, keepCar, giveCar, keepBumps, giveBumps } from './keep.js';
 const { abs, min, max } = Math;
 
 /** walls, parked cars, traffic and people on the ground, as ONE police car meets them. It moves nothing but that car; what it pushes is moved by the town's own Collide */
@@ -25,7 +26,7 @@ class Bumps extends Collide {
     if (this.soft.length) this.yieldTo(dt); this.jam(around, gen); this.workFree(dt); if (this.backT > .5) this.furrow(around, gen);
   }
 }
-const CARRY = ['time', 'lastHit', 'backT', 'loosen', 'blow']; // what the sums of Bumps remember from step to step
+const REST = ['car', 'shell', 'bumps', 'dim', 'world', 'body', 'home'];
 
 /** One police car: the physics of the player's car, and what the rest of the game reads of somebody else's car (traffic.js Mover: x, z, yaw, shell, state, horn, brake ...) */
 export class PoliceCar {
@@ -61,6 +62,6 @@ export class PoliceCar {
   enter(x, z, yaw, speed = 0, whole = true) { if (whole) this.car.mend(); this.gone = false; this.car.place(x, z, yaw); this.car.engineOn = true; this.car.driver = true; if (speed) this.car.setSpeed(speed); this.shell.place(this.car.x, this.car.z, this.car.yaw); this.home = { x, z, yaw }; this.fresh = true; }
   /** one step of 1/120 s with hands and feet as a pad gives them: { steer (+ = right), throttle, brake, handbrake } */
   drive(dt, pad) { if (this.gone) return; this.car.step(dt, pad); this.bumps.step(dt); this.horn = Math.max(0, this.horn - dt); }
-  save() { const b = this.bumps, o = { n: this.n, gone: this.gone, blue: this.blue, siren: this.siren, flash: this.flash, horn: this.horn, ind: this.ind, lamps: this.lamps, car: this.car.save(), b: {} }; for (const k of CARRY) if (b[k] !== undefined) o.b[k] = b[k]; for (const k of ['work', 'went', 'fit']) if (b[k]) o.b[k] = { ...b[k] }; return o; }
-  load(o) { Object.assign(this, { gone: o.gone, blue: o.blue, siren: o.siren, flash: o.flash, horn: o.horn, ind: o.ind, lamps: o.lamps }); this.shell.reset(); this.car.load(o.car); const b = this.bumps; b.last.clear(); for (const k of [...CARRY, 'work', 'went', 'fit']) { const v = o.b[k]; b[k] = v && typeof v === 'object' ? { ...v } : v; } b.time ??= 0; this.shell.place(this.car.x, this.car.z, this.car.yaw); }
+  save() { return { p: keep(this, REST), home: { ...this.home }, car: keepCar(this.car, this.body), b: keepBumps(this.bumps) }; }
+  load(o) { give(this, o.p, REST); this.home = { ...o.home }; this.world.asBody(this); giveCar(this.car, o.car, this.body); giveBumps(this.bumps, o.b); }
 }

@@ -5,9 +5,9 @@ import { Path } from './roads.js';
 const { abs, min, max, sin, cos, atan, atan2, sqrt, sign, PI } = Math;
 
 /** side: how hard he takes a bend (g). stop: how hard he plans to brake (m/s2). late: seconds from seeing to doing. hand: how fast his thumb goes (whole stick a second). far: how far ahead he aims (m, and seconds of travel).
- *  shaky: how unsteady. room: what he likes to keep between him and things (m). over: how much he turns too much and too late. eye: how often he looks for a way past (s) */
+ *  shaky: how unsteady. room: what he likes to keep between him and things (m). over: how much he turns too much and too late. eye: how often he looks for a way past (s). turn: how briskly he works her round (m/s) */
 export const SKILL = {
-  constable: { side: .49, stop: 4.9, late: .18, hand: 3.6, far: [3.2, .58], shaky: .035, room: .4, over: 0, eye: .1, top: 46 },
+  constable: { side: .49, stop: 4.9, late: .18, hand: 3.6, far: [3.2, .58], shaky: .035, room: .4, over: 0, eye: .1, top: 46, turn: 2.6 },
   steady: { side: .3, stop: 3.4, late: .2, hand: 3.0, far: [3.4, .62], shaky: .02, room: .55, over: 0, eye: .1, top: 34 },
   quick: { side: .56, stop: 5.6, late: .12, hand: 4.6, far: [3.0, .54], shaky: .02, room: .3, over: 0, eye: .07, top: 60 },
   wild: { side: .74, stop: 6.6, late: .16, hand: 5.0, far: [2.8, .44], shaky: .06, room: .05, over: .15, eye: .1, top: 70 },
@@ -19,8 +19,8 @@ const SHUNT = { R: 4.2, step: 1.5, most: 2600, pace: 1.9 };
 export class Driver {
   /** H: handling.json; skill: a name of SKILL; seed for his unsteadiness */
   constructor(H, skill = 'constable', seed = 1) { this.H = H; this.K = SKILL[skill]; this.luck = new Luck(seed); this.path = null; this.pad = { steer: 0, throttle: 0, brake: 0, handbrake: 0 }; this.L = []; this.s = { skill, i: 0, off: 0, now: 0, eyeT: 0, aim: 0, gas: 0, brk: 0, hand: 0, back: false, stuckT: 0, stucks: 0, freed: 0, wob: 0, wobTo: 0, wobT: 0, shunt: null, seg: 0, segT: 0, tries: 0, holdT: 0, vWant: 0, hit: null, why: '', done: false, restT: 0 }; }
-  save() { return { s: JSON.parse(JSON.stringify(this.s)), luck: this.luck.s, path: this.path?.save() ?? null, pad: { ...this.pad } }; }
-  load(o) { this.s = JSON.parse(JSON.stringify(o.s)); this.K = SKILL[this.s.skill]; this.luck.s = o.luck; this.path = o.path ? Path.load(o.path) : null; this.pad = { ...o.pad }; }
+  save() { return { s: JSON.parse(JSON.stringify(this.s)), luck: this.luck.s, path: this.path?.save() ?? null, pad: { ...this.pad }, lat: this.lat ?? null, head: this.head ?? null }; }
+  load(o) { this.s = JSON.parse(JSON.stringify(o.s)); this.K = SKILL[this.s.skill]; this.luck.s = o.luck; this.path = o.path ? Path.load(o.path) : null; this.pad = { ...o.pad }; this.lat = o.lat ?? undefined; this.head = o.head ?? undefined; }
 
   /** a new line. He keeps what he was doing with his hands */
   take(path, car) { const S = this.s, old = this.path ? this.path.find(car.x, car.z, S.i, {}).lat : null; this.path = path; const f = path.find(car.x, car.z, -1, {}); S.i = f.i; S.done = false; S.now = old === null ? f.lat : clamp(S.now + f.lat - old, f.lat - 3, f.lat + 3); const e = abs(wrap(car.yaw - atan2(path.hx[f.i], path.hz[f.i]))); if (S.shunt && (S.anew || S.turning) && e < (S.anew ? .9 : .45) && f.d < 5) { S.shunt = null; S.freed = .5; S.off = S.now = f.lat; S.eyeT = 0; } S.anew = false; } // the working round was for the old way, and she points along the new one already: off he goes
@@ -37,6 +37,8 @@ export class Driver {
     // his unsteadiness: a slow drift of the thumb
     S.wobT -= dt; if (S.wobT <= 0) { S.wobT = this.luck.between(.3, 1.1); S.wobTo = this.luck.bell() * K.shaky; } S.wob += (S.wobTo - S.wob) * min(1, dt * 3);
     if (want.halt) { S.gas = 0; S.brk = av > .4 ? .6 : 0; S.hand = av < .8 ? 1 : 0; S.back = false; S.vWant = 0; S.why = 'waits for his mate'; S.stuckT = S.restT = 0; return; }
+    if (want.swing !== undefined) { /* full lock until she points that way, then stands */ const e = wrap(want.swing - car.yaw); S.shunt = null; S.hit = null; S.back = false; S.stuckT = S.restT = 0; S.why = 'swings across'; if (abs(e) < .16 || S.done) { S.aim = 0; S.gas = 0; S.brk = 1; S.hand = av < 1 ? 1 : 0; S.vWant = 0; if (av < .25) S.done = true; return; } S.aim = e > 0 ? -1 : 1; S.vWant = want.v; const q = want.v - v; S.hand = 0; S.gas = q > 0 ? clamp(.25 + q * .3, 0, .8) : 0; S.brk = q < -.6 ? clamp(-q * .3, 0, 1) : 0; return; }
+    if (want.roll !== undefined) { /* stands across the road and moves a yard forwards or back to close the gap he makes for */ const g = want.roll, q = clamp(g * 2.2, -3.4, 3.4), e = q - v; S.shunt = null; S.hit = null; S.aim = 0; S.hand = abs(g) < .25 && av < .5 ? 1 : 0; S.back = q < -.3; S.vWant = q; S.why = 'closes the gap'; S.stuckT = S.restT = 0; if (S.hand || abs(g) < .25) { S.gas = 0; S.brk = av > .3 ? .5 : 0; if (v < -.3) { S.brk = 0; S.gas = .3; } } else if (g > 0) { S.brk = v < -.3 ? 0 : e < -.6 ? .4 : 0; S.gas = e > 0 ? clamp(.3 + e * .3, 0, .9) : 0; } else { S.gas = 0; S.brk = v > .3 ? .8 : clamp(.3 - e * .3, 0, .9); } return; }
     if (S.shunt) return this.shunting(dt, car);
     // the way goes back where he came from: he brakes in his lane first, straight on, and turns round when she is slow
     if (abs(head) > 2.1 && av >= 3 && v > 0) { S.hit = null; S.gas = 0; S.hand = 0; S.back = false; S.brk = clamp(.35 + av * .025, 0, .8); S.aim = clamp(wrap(head - PI) * 1.1, -.5, .5); S.vWant = 0; S.why = 'turns back'; S.stuckT = S.restT = 0; S.off = S.now = f.lat; return; }
@@ -121,17 +123,17 @@ export class Driver {
   /** no way found: straight back a little, or forwards if something stands behind */
   backOff(car) { const S = this.s, s = sin(car.yaw), c = cos(car.yaw), dir = S.tries++ % 3 === 2 ? 1 : -1, l = 2 + this.luck.next() * 2.5; const pts = []; for (let d = 0; d <= l; d += .8) pts.push([car.x + s * d * dir, car.z + c * d * dir]); S.shunt = [{ dir, pts, k: pts.map(() => 0), blind: true }]; S.seg = 0; S.segT = 0; S.at = 0; S.went = 0; S.turning = false; }
   shunting(dt, car) {
-    const S = this.s, g = S.shunt[S.seg]; S.segT += dt; const v = car.speed, av = abs(v), s = sin(car.yaw), c = cos(car.yaw), last = g.pts[g.pts.length - 1];
+    const S = this.s, K = this.K, g = S.shunt[S.seg]; S.segT += dt; const v = car.speed, av = abs(v), s = sin(car.yaw), c = cos(car.yaw), last = g.pts[g.pts.length - 1];
     // how far along this move
     let b = 1e18, k = S.at; for (let j = S.at; j < g.pts.length; j++) { const d = (g.pts[j][0] - car.x) ** 2 + (g.pts[j][1] - car.z) ** 2; if (d < b) { b = d; k = j; } } S.at = k; const left = ((last[0] - car.x) * s + (last[1] - car.z) * c) * g.dir, going = v * g.dir > .3;
     S.stuckT = !going && S.segT > .9 && av < .25 ? S.stuckT + dt : 0; S.went += av * dt; const over = left < .25 || S.segT > 7 || S.went > (g.pts.length - 1) * SHUNT.step + .8;
     if (over || S.stuckT > .7) { const bumped = S.stuckT > .7; S.stuckT = 0; S.seg++; S.segT = 0; S.at = 0; S.went = 0; if (bumped && S.seg < S.shunt.length) { S.shunt = null; S.tries++; if (S.tries > 6 || !this.plan(car)) this.backOff(car); return; } if (S.seg >= S.shunt.length) { S.shunt = null; S.freed = .8; S.off = S.now = this.lat ?? 0; S.eyeT = 0; if (!bumped) S.tries = 0; S.aim = 0; return; } }
     const q = S.shunt[S.seg], dir = q.dir, pts = q.pts, j = min(pts.length - 1, S.at + 2), tx = pts[j][0] - car.x, tz = pts[j][1] - car.z, d2 = max(1, tx * tx + tz * tz), lat = tx * c - tz * s, meant = (q.k[min(q.k.length - 1, S.at)] || 0) / SHUNT.R;
     // wheels to the left turn her round a point on her left, forwards and backwards alike: one sum for both
-    S.aim = q.blind ? 0 : clamp(this.stick(car, -(.5 * 2 * lat / d2 + .5 * meant), av) * 1.05, -1, 1); S.vWant = SHUNT.pace * dir; S.why = 'shunt'; S.hit = null;
+    S.aim = q.blind ? 0 : clamp(this.stick(car, -(.5 * 2 * lat / d2 + .5 * meant), av) * 1.05, -1, 1); const pace = K.turn ?? SHUNT.pace; S.vWant = pace * dir; S.why = 'shunt'; S.hit = null;
     const people = this.things.some(o => o.kind === 'man' && ((o.x - car.x) * s + (o.z - car.z) * c) * dir > 0 && hyp(o.x - car.x, o.z - car.z) < 4.4 && abs((o.x - car.x) * c - (o.z - car.z) * s) < 1.5); S.hand = 0;
     if (people) { S.gas = 0; S.brk = 0; S.hand = 1; S.segT -= dt; S.stuckT = 0; return; } // somebody stands there: he waits
-    const e = SHUNT.pace - v * dir, pull = clamp(.2 + e * .3, 0, .75); S.back = dir < 0; if (dir > 0) { S.gas = pull; S.brk = 0; } else { S.gas = 0; S.brk = v > .3 ? .6 : pull; }
+    const e = pace - v * dir, pull = clamp(.2 + e * .3, 0, .75); S.back = dir < 0; if (dir > 0) { S.gas = pull; S.brk = 0; } else { S.gas = 0; S.brk = v > .3 ? .6 : pull; }
   }
 
   /** every step of the game: his thumbs move towards what he has decided, no faster than thumbs do */

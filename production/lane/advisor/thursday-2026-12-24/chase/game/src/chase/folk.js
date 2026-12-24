@@ -5,7 +5,7 @@ const { abs, max, min, sin, cos, atan2 } = Math;
 
 export class Folk {
   constructor(chase) { this.C = chase; this.R = chase.R.folk; this.wish = new Map(); this.s = { mem: {}, t: 0, pulled: 0, froze: 0, jumped: 0, pointed: 0 }; }
-  save() { return JSON.parse(JSON.stringify(this.s)); } load(o) { this.s = JSON.parse(JSON.stringify(o)); this.wish.clear(); }
+  save() { return JSON.parse(JSON.stringify({ s: this.s, wish: [...this.wish] })); } load(o) { o = JSON.parse(JSON.stringify(o)); this.s = o.s; this.wish = new Map(o.wish); }
 
   // ---- cars
   traffic(ctx) {

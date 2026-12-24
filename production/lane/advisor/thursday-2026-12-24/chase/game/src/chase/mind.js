@@ -4,15 +4,17 @@ import { MPH, clamp, wrap, hyp, smooth } from './small.js';
 import { lineOf, Path } from './roads.js';
 import { Driver } from './hands.js';
 import * as Guess from './guess.js';
+import * as Posts from './posts.js';
+import { pack, open } from './keep.js';
 const { abs, min, max, sin, cos, atan2, sign } = Math;
 
 export class Crew {
   /** known: { net, R (rules), luck, solid(x, z, r), beat: [[x, z, secs]], now() } */
   constructor(car, H, known, seed) { this.car = car; this.K = known; this.drv = new Driver(H, 'constable', seed); this.n = car.n; this.s = this.blank(); }
   blank() { return { role: 'off', tactic: '', t: 0, tacT: 0, q: [], last: null, seenT: 99, own: null, fix: null, trail: [], guess: null, goal: null, goalT: 0, planT: 0, beat: this.n * 3, gaze: 0, plateT: 0, plate: 0, faceT: 0, face: false, followed: 0, legs: null, passT: 0, blockV: 0, still: 0, strikeT: 0, post: 0, slot: 0, tries: 0, dirT: 0, off: 0, holdFor: 0 }; }
-  save() { return { s: JSON.parse(JSON.stringify(this.s)), drv: this.drv.save(), car: this.car.save() }; }
-  load(o) { this.s = JSON.parse(JSON.stringify(o.s)); this.drv.load(o.drv); this.car.load(o.car); }
-  role(r) { const s = this.s; if (s.role === r) return; s.role = r; this.drv.s.anew = true; s.t = 0; s.planT = 0; s.tactic = ''; s.tacT = 0; s.goal = null; s.legs = null; this.drv.s.done = false; }
+  save() { return { s: pack(this.s), drv: this.drv.save(), car: this.car.save() }; }
+  load(o) { this.s = open(o.s); this.drv.load(o.drv); this.car.load(o.car); }
+  role(r) { const s = this.s; if (s.role === r) return; s.role = r; this.drv.s.anew = true; s.t = 0; s.planT = 0; s.tactic = ''; s.tacT = 0; s.goal = null; s.legs = null; s.part = null; this.drv.s.done = false; }
   tactic(a) { const s = this.s; if (s.tactic !== a) { this.drv.s.anew = true; s.tactic = a; s.tacT = 0; s.planT = 0; s.blockV = 0; } }
 
   // ------------------------------------------------------------ what comes in
@@ -31,8 +33,10 @@ export class Crew {
   place() { const c = this.car.car, o = this.K.net.near(c.x, c.z, {}); o.dir = sin(c.yaw) * o.hx + cos(c.yaw) * o.hz >= 0 ? 1 : -1; return o; }
   /** a line from here to there (and `on` metres further). to: { x, z, e, s, dir } */
   drive(to, { lane = 1, cut = 14, on = 0, turn = 9, tail = null, cost = null } = {}) {
-    const net = this.K.net, A = this.place(), B = to.e === undefined ? net.near(to.x, to.z, {}) : to, q = this.s.shut, shut = q && this.K.now() - q.t < 120 ? q : null, from = { e: A.e, s: A.s, dir: A.dir }, goal = { e: B.e, s: B.s, dir: to.dir || 0 }, r = net.route(from, goal, { turn, cost, shut }) || (shut ? net.route(from, goal, { turn, cost }) : null); if (!r) return null; if (on) this.onward(r, on, to.dir); const p = lineOf(net, r, { lane, cut, tail }); if (p.n < 3) return null; this.drv.take(p, this.car.car); this.s.legs = r.map(l => [l.e, l.dir]); return p;
+    const net = this.K.net, A = this.place(), B = to.e === undefined ? net.near(to.x, to.z, {}) : to, q = this.s.shut, shut = q && this.K.now() - q.t < 120 ? q : null, from = { e: A.e, s: A.s, dir: A.dir }, goal = { e: B.e, s: B.s, dir: to.dir || 0 }, r = net.route(from, goal, { turn, cost, shut }) || (shut ? net.route(from, goal, { turn, cost }) : null); if (!r) return null; if (!tail && this.goesOn(r)) return this.drv.path; if (on) this.onward(r, on, to.dir); const p = lineOf(net, r, { lane, cut, tail }); if (p.n < 3) return null; this.drv.take(p, this.car.car); this.s.legs = r.map(l => [l.e, l.dir]); return p;
   }
+  /** the line he drives already leads there: he keeps it. A new one begun in the middle of a corner makes him stop and think */
+  goesOn(r) { const s = this.s, D = this.drv, P = D.path, L = s.legs; if (!P || !L || D.s.anew || D.s.turning || D.s.shunt || P.n - D.s.i < 45 || abs(D.lat ?? 9) > 2.5 || abs(D.head ?? 9) > .7) return false; let k = L.findIndex(l => l[0] === r[0].e && l[1] === r[0].dir); if (k < 0) return false; let far = 0; for (let j = 0; j < r.length; j++) { if (k + j >= L.length || L[k + j][0] !== r[j].e || L[k + j][1] !== r[j].dir) return false; far += abs(r[j].s1 - r[j].s0); } return far + 14 < P.n - D.s.i; }
   /** the way goes on: along the road and, at its end, whichever way is straightest */
   onward(r, m) { const net = this.K.net, s = this.s; for (let g = 0; g < 6 && m > 0; g++) { const l = r[r.length - 1], e = net.edges[l.e], left = l.dir > 0 ? e.len - l.s1 : l.s1, d = min(left, m); l.s1 += d * l.dir; m -= d; if (m <= .5) break; const shut = s.shut && this.K.now() - s.shut.t < 120 ? s.shut.e : -1, X = net.exits(l.e, l.dir).filter(o => o.e !== shut); if (!X.length) break; const a = net.at(e, l.dir > 0 ? e.len : 0, {}); let best = null, bv = -9; for (const o of X) { const b = net.edges[o.e], q = net.at(b, o.dir > 0 ? 0 : b.len, {}), v = (q.hx * a.hx + q.hz * a.hz) * o.dir * l.dir - (b.yard ? 1.2 : b.dead ? .6 : 0) - (net.end(o.e, o.dir).end && s.role === 'patrol' ? 3 : 0); if (v > bv) { bv = v; best = { e: o.e, dir: o.dir, s0: o.dir > 0 ? 0 : b.len, s1: o.dir > 0 ? 0 : b.len }; } } r.push(best); } }
 
@@ -43,7 +47,7 @@ export class Crew {
     if (s.guess) { s.strikeT -= dt; if (s.strikeT <= 0) { s.strikeT = this.K.R.search.every; Guess.roll(this.K.net, s.guess, this.K.R.search.every, this.K.luck); } }
     const f = this['do_' + s.role]; if (f) f.call(this, dt, now); if (s.holdFor > 0) { s.holdFor -= dt; this.want.halt = true; } this.drv.think(dt, c, this.want, things, this.K.solid); this.jammed(now, c);
     // where the one beside the driver looks
-    const lead = s.fix && s.seenT < 4 && !['patrol', 'wait', 'off'].includes(s.role) ? wrap(atan2(s.fix.x - c.x, s.fix.z - c.z) - c.yaw) : 1.5 * sin(now * (s.role === 'search' ? 1.9 : .7) + this.n * 2); s.gaze += clamp(clamp(lead, -2.1, 2.1) - s.gaze, -3.2 * dt, 3.2 * dt);
+    const lead = s.fix && s.seenT < 4 && !['patrol', 'wait', 'off'].includes(s.role) ? wrap(atan2(s.fix.x - c.x, s.fix.z - c.z) - c.yaw) : (s.tactic === 'lie' ? 2.1 : 1.5) * sin(now * (s.role === 'search' ? 1.9 : .7) + this.n * 2); s.gaze += clamp(clamp(lead, -2.1, 2.1) - s.gaze, -3.2 * dt, 3.2 * dt);
   }
   /** three times stuck at one place: there is no getting through. He remembers it for two minutes and goes another way */
   jammed(now, c) {
@@ -59,7 +63,7 @@ export class Crew {
   /** behind him: near enough to see what he does, far enough to stop */
   tail(gapS, gapT, fast, far = 60) {
     const s = this.s, R = this.K.R, W = this.want, D = this.drv, f = s.fix; if (!f) return 1e9; const age = min(1.2, this.K.now() - f.t), vF = hyp(f.vx, f.vz), fx = f.x + f.vx * age, fz = f.z + f.vz * age, net = this.K.net;
-    if (s.planT <= 0 || !D.path) { s.planT = .45; const B = net.near(fx, fz, {}), dir = vF > 1 ? (f.vx * B.hx + f.vz * B.hz >= 0 ? 1 : -1) : 0; let tail = null; if (B.off > 2.2 && s.trail.length > 2) { let k = s.trail.length - 1; while (k > 0 && net.near(s.trail[k][0], s.trail[k][1], {}).off > .5) k--; const q = net.near(s.trail[k][0], s.trail[k][1], {}); tail = s.trail.slice(k); B.e = q.e; B.s = q.s; } this.drive({ x: fx, z: fz, e: B.e, s: B.s, dir }, { lane: 1.0, cut: 14, on: tail ? 0 : far, tail }); }
+    if (s.planT <= 0 || !D.path) { s.planT = .45; const B = net.near(fx, fz, {}), dir = vF > 1 ? (f.vx * B.hx + f.vz * B.hz >= 0 ? 1 : -1) : 0; let tail = null; if (B.off > 2.2 && s.trail.length > 2) { let k = s.trail.length - 1; while (k > 0 && net.near(s.trail[k][0], s.trail[k][1], {}).off > .5) k--; const q = net.near(s.trail[k][0], s.trail[k][1], {}); tail = s.trail.slice(k); B.e = q.e; B.s = q.s; } this.drive({ x: fx, z: fz, e: B.e, s: B.s, dir }, { lane: .7, cut: 16, on: tail ? 0 : far, tail }); }
     const P = D.path; if (!P) return 1e9; const q = P.find(fx, fz, -1, {}), gap = q.d < 12 ? q.i - D.s.i : hyp(fx - this.car.x, fz - this.car.z) * 1.4, want = gapS + gapT * vF; s.gap = gap; s.latF = q.lat;
     W.v = clamp(vF + clamp((gap - want) * .32, -5, 9), 0, fast); if (gap > 45) W.v = fast; W.near = 1.6; this.fileIn(f, W); return gap;
   }
@@ -80,10 +84,10 @@ export class Crew {
   // ---- after him
   do_chase(dt, now) {
     const s = this.s, R = this.K.R, C = R.chase, f = s.fix, W = this.want, c = this.car.car; W.press = 1; W.wide = true; if (!f) return this.do_search(dt, now);
-    if (s.tactic === 'cut' && s.cut && s.seenT > 1.6) { if (s.tacT < 40 && this.cutOff()) return; s.cut = null; } if (s.seenT > 1.6 && !(f.how !== 'saw' && now - f.t < 1.2)) { this.tactic('hunt'); return this.hunt(R.pace.near + 3, true); }
+    if (s.tactic === 'cut' && s.cut && s.seenT > 1.6) { if (s.tacT < 60 && this.cutOff()) return; s.cut = null; } if (s.seenT > 1.6 && !(f.how !== 'saw' && now - f.t < 1.2)) { this.tactic('hunt'); return this.hunt(R.pace.near + 3, true); }
     const vF = hyp(f.vx, f.vz), fresh = s.seenT < .6; if (f.man) { this.tactic('near'); const g = this.tail(5, .3, R.pace.near, 0); if (g < 9) W.v = 0; return; }
-    if (fresh && this.meets(f, c)) return; if (['along', 'block', 'hem'].includes(s.tactic) && !(vF < 1.3 && fresh && s.still > .45)) { s.still = vF < 1.3 && fresh ? s.still + dt : 0; s.followed = 0; return this.beside(dt, vF, fresh); } const gap = this.tail(C.gap[0] * (vF < 7 ? .75 : 1), C.gap[1], R.pace.chase); s.followed = fresh && gap < 26 ? s.followed + dt : max(0, s.followed - dt * 2);
-    s.still = vF < 1.3 && fresh ? s.still + dt : 0; s.slowT = vF < 2.4 && fresh ? (s.slowT || 0) + dt : 0; if (s.tactic === 'cut') { if (s.tacT < 40 && this.cutOff()) return; this.tactic('tail'); }
+    if (s.tactic === 'cut' && s.cut) { if (s.tacT < 60 && this.cutOff()) return; s.cut = null; this.tactic('tail'); } if (fresh && this.meets(f, c)) return; if (['along', 'block', 'hem'].includes(s.tactic) && !(vF < 1.3 && fresh && s.still > .45)) { s.still = vF < 1.3 && fresh ? s.still + dt : 0; s.followed = 0; return this.beside(dt, vF, fresh); } const gap = this.tail(C.gap[0] * (vF < 7 ? .75 : 1), C.gap[1], R.pace.chase); s.followed = fresh && gap < 26 ? s.followed + dt : max(0, s.followed - dt * 2);
+    s.still = vF < 1.3 && fresh ? s.still + dt : 0; s.slowT = vF < 2.4 && fresh ? (s.slowT || 0) + dt : 0;
     if (s.still > .45 && gap < 20 && s.tactic !== 'pin' && s.tries < 3) { this.tactic('pin'); }
     if (s.tactic === 'pin') { if (vF > 2.2 || !fresh && s.seenT > 1.2) { this.tactic('tail'); s.tries = 0; } else return this.pin(); }
     this.tactic('tail'); s.passT -= dt; if (s.followed > C.alongAfter && s.passT <= 0 && vF > 2.5 && vF < C.alongMost && gap < 15 && this.roomBeside(vF) && this.leads(f)) this.tactic('along'); else if (s.followed > 1.2 && s.passT <= 0 && vF > 1.3 && vF < C.alongMost && gap < 15 && this.mateAhead(f, vF) && this.roomBeside(vF)) this.tactic('hem');
@@ -126,19 +130,43 @@ export class Crew {
     }
     W.v = s.pinFront ? 3.4 : 2.6; W.near = .5; W.stop = this.drv.path.n - 1; W.patience = 99; if (this.drv.s.done || s.tacT > 7) W.v = 0;
   }
-  /** the second car: to a corner he has to pass, across the road, and there it stands */
+  /** where he has to come by: asked of the streets (posts.js), of what was last seen or told, and of where the other car stands */
+  askPost(roots, old, least, o = {}) { const net = this.K.net, W = Posts.ways(net, roots, o), A = this.place(), r = Posts.choose(net, W, A, { old, taken: this.K.mates(this), ...o }); const b = r.best; if (!b || b.v < least) return { post: null, late: r.late }; const q = { i: b.q.i, e: b.q.e, s: b.q.s, x: b.q.x, z: b.q.z, w: b.q.w, there: false }; if (A.e === q.e && abs(A.s - q.s) < 24 && !(old && old.i === q.i)) { /* he is there already: he stops where he is and does not turn round for a few yards */ const v = abs(this.car.v); q.s = clamp(A.s + A.dir * (5 + v * v / 7), 6, net.edges[q.e].len - 6); const o = net.at(q.e, q.s, {}); q.x = o.x; q.z = o.z; q.fine = true; } return { post: q, p: b.p, late: r.late }; }
+  /** the second car: to the mouth of a street he has to come by. In along the left, then on full lock across the middle, and there it stands with the lamp on */
   cutOff() {
-    const s = this.s, g = s.cut; if (!g) return false; const f = s.fix, d = hyp(f.x - g.x, f.z - g.z); if (s.seenT < 1 && d < 16 && hyp(f.vx, f.vz) > 3 && (f.vx * (g.x - f.x) + f.vz * (g.z - f.z)) < 0) return false; // he is past
-    if (s.planT <= 0 && !g.there && hyp(g.x - this.car.x, g.z - this.car.z) > 16 || !g.set) { g.set = true; s.planT = 1.5; const A = this.place(), side = A.e === g.e ? (g.s - A.s >= 0 ? 1 : -1) * 1 : 0, r = this.K.net.route({ e: A.e, s: A.s, dir: A.dir }, { e: g.e, s: g.s, dir: 0 }, { turn: 7 }), d = r ? r[r.length - 1].dir : side || 1, q = this.K.net.at(g.e, g.s, {}), hx = q.hx * d, hz = q.hz * d, w = this.things.some(o => o.kind === 'car' && o.id !== 'frank' && hyp(o.x - g.x - hx * 6 + hz * 3, o.z - g.z - hz * 6 - hx * 3) < 4) ? -1 : 1; this.drive({ x: g.x, z: g.z, e: g.e, s: g.s, dir: 0 }, { lane: .8, cut: 12, turn: 7, tail: [[g.x + hx * 3 - hz * .4 * w, g.z + hz * 3 + hx * .4 * w, 6], [g.x + hx * 5 - hz * 2.6 * w, g.z + hz * 5 + hx * 2.6 * w, 6]] }); } /* the last yards across the road, nose to the far kerb */ const W = this.want; W.v = this.K.R.pace.near + 4; W.press = .9; if (!this.drv.path) return false; W.stop = this.drv.path.n - 2; if (this.drv.s.done || g.there) { g.there = true; W.v = 0; W.stop = null; } return true;
+    const s = this.s, g = s.cut; if (!g) return false; const f = s.fix, c = this.car.car, net = this.K.net, W = this.want, D = this.drv, age = min(1, this.K.now() - f.t), fx = f.x + f.vx * age, fz = f.z + f.vz * age, vF = hyp(f.vx, f.vz), av = abs(c.speed); if (s.seenT < 1 && hyp(f.x - g.x, f.z - g.z) < 16 && vF > 3 && f.vx * (c.x - fx) + f.vz * (c.z - fz) < -2) return false; // he is past
+    if (g.there) { s.acrossT = this.K.now(); W.v = 0; W.roll = s.seenT < .6 && !f.man ? this.closes(fx, fz, f.vx, f.vz, vF) : 0; return true; } if (g.swing !== undefined) { W.swing = g.swing; W.v = 2.8; W.touch = null; if (D.s.done || s.tacT - g.at > 5) { g.there = true; g.yaw = c.yaw; } return true; }
+    const mine = hyp(g.x - c.x, g.z - c.z), A = this.place(); if (!g.fine && mine < 45) { g.fine = true; this.tightest(g); s.planT = 0; } const left = A.e === g.e ? (g.s - A.s) * A.dir : 99, along = abs(sin(c.yaw) * A.hx + cos(c.yaw) * A.hz);
+    if (left < 4.4 && left > -4 && av < 5.5 && along > .8) { g.swing = wrap(atan2(A.hx * A.dir, A.hz * A.dir) - 1.1); g.at = s.tacT; W.swing = g.swing; W.v = 2.8; D.s.done = false; return true; } if (left <= -4 && left > -20 && along > .8) { const o = net.at(g.e, clamp(A.s + A.dir * (5 + av * av / 6), 6, net.edges[g.e].len - 6), {}); g.s = clamp(A.s + A.dir * (5 + av * av / 6), 6, net.edges[g.e].len - 6); g.x = o.x; g.z = o.z; g.fine = true; }
+    if (s.planT <= 0 && !D.s.shunt || !D.path) { s.planT = 1; this.drive({ x: g.x, z: g.z, e: g.e, s: g.s, dir: 0 }, { lane: 2.3, cut: 14, turn: 10, on: 14 }); if (!D.path) return false; } W.press = 1; W.wide = true; W.v = left < 60 ? min(this.K.R.pace.chase, Math.sqrt(12 + 2 * 3.8 * max(0, left - 4))) : this.K.R.pace.chase; return true;
+  }
+  /** the yards round that mouth where she can stand across and where walls, posts and parked cars leave the least room beside her: he sees it when he comes near */
+  tightest(g) {
+    const net = this.K.net, e = net.edges[g.e], o = {}, full = (x, z, r) => this.K.solid(x, z, r).some(w => !w.down && w.only !== 'foot' && (w.h ?? 9) > .3 && hyp(w.x - x, w.z - z) < (w.rad ?? w.r) + r) || this.things.some(q => q.kind === 'car' && q.id !== 'frank' && !String(q.id).startsWith('police') && hyp(q.x - x, q.z - z) < 1.2 + r); let best = g.s, bv = 1e9;
+    for (let ds = -6; ds <= 12; ds += 2) { const s = clamp(g.s + (g.s < e.len / 2 ? ds : -ds), 7, e.len - 7); net.at(e, s, o); let room = 0, bad = 0; for (const k of [1, -1]) { let free = e.w + 1.9; for (let a = 0; a < e.w + 2; a += .6) if (full(o.x + o.hz * k * a, o.z - o.hx * k * a, .9)) { free = a; if (a < e.w - 1.2) bad += 3; break; } room += free; } const v = room + bad + abs(ds) * .08; if (v < bv - .2) { bv = v; best = s; } } g.s = best; net.at(e, best, o); g.x = o.x; g.z = o.z;
+  }
+  /** he comes: on which side of them does he mean to pass? They wait until he has made up his mind (too early, and he simply takes the other side), then roll that way, a yard or three. + forwards. The constable on foot stands in the other gap (chase.js, gate) */
+  closes(fx, fz, vx, vz, vF) {
+    const g = this.s.cut, c = this.car.car, S = sin(c.yaw), K = cos(c.yaw), D = this.car.dim, dx = fx - c.x, dz = fz - c.z, on = dx * S + dz * K, off = dx * K - dz * S, von = vx * S + vz * K, voff = vx * K - vz * S, d = hyp(dx, dz); if (g.x0 === undefined) { g.x0 = c.x; g.z0 = c.z; } const gone = (c.x - g.x0) * S + (c.z - g.z0) * K, t = abs(voff) > .5 ? -off / voff : 9; if (t < .3 || d > 6 + vF * 1.5 || vF < .6) return 0;
+    const at = on + von * min(t, 1.0), man = g.man || 0; if (at > -D.rear + .3 && at < D.front - .3) return 0; const to = at > 0 ? at - D.front + 1.1 : at + D.rear - 1.1; return clamp(to, (man < 0 ? -.8 : -3.2) - gone, (man > 0 ? .8 : 3.2) - gone);
   }
   /** lost from sight: where would he be? */
   hunt(pace, hot) {
     const s = this.s, W = this.want, net = this.K.net, c = this.car.car; W.v = pace; W.wide = hot; W.press = hot ? .95 : .55; if (!s.guess) { if (!s.fix) return; const age = this.K.now() - s.fix.t; s.guess = Guess.begin(net, s.fix, 3 + age * 2, this.K.luck, this.K.R.search.guesses); if (age > .3) Guess.roll(net, s.guess, age, this.K.luck); }
-    if (s.goalT <= 0 || !s.goal || !this.drv.path) { s.goalT = hot ? .7 : 1.4; const A = this.place(), b = Guess.best(net, s.guess, { x: c.x, z: c.z, yaw: c.yaw, e: A.e, s: A.s, dir: A.dir }, s.goal); if (hot && s.lead && this.K.now() - s.lead.t < 6 && b && hyp(b.x - c.x, b.z - c.z) > 70) Object.assign(b, s.lead); if (b) { const same = s.goal && hyp(s.goal.x - b.x, s.goal.z - b.z) < 14 && this.drv.path && this.drv.path.n - this.drv.s.i > 25; s.goal = b; if (!same) this.drive({ x: b.x, z: b.z, e: b.e, s: b.s, dir: 0 }, { lane: hot ? 1.2 : 2, cut: hot ? 13 : 9, on: 25, turn: hot ? 8 : 14 }); } }
+    if (s.goalT <= 0 || !s.goal || !this.drv.path) { s.goalT = hot ? .7 : 1.4; const A = this.place(), b = Guess.best(net, s.guess, { x: c.x, z: c.z, yaw: c.yaw, e: A.e, s: A.s, dir: A.dir }, s.goal); if (hot && s.lead && this.K.now() - s.lead.t < 6 && b && hyp(b.x - c.x, b.z - c.z) > 70) Object.assign(b, s.lead); if (b) { const same = s.goal && hyp(s.goal.x - b.x, s.goal.z - b.z) < 14 && this.drv.path && this.drv.path.n - this.drv.s.i > 25; s.goal = b; if (!same) this.drive({ x: b.x, z: b.z, e: b.e, s: b.s, dir: 0 }, { lane: hot ? .8 : 2, cut: hot ? 16 : 9, on: hot ? 60 : 25, turn: hot ? 8 : 14 }); } }
     // past a turning or a gateway he slows down enough to look in
     if (!hot) { let near = 99; for (const n of net.nodes) if (n.out.length > 2) near = min(near, hyp(n.x - c.x, n.z - c.z)); if (near < 13) W.v = min(W.v, this.K.R.pace.slow + 1); }
   }
-  do_search(dt, now) { void dt; void now; this.tactic('search'); this.hunt(this.K.R.pace.search, false); }
+  /** gone from sight. The one that is nearer to where he was turns the streets over, first at a good pace, then at a crawl; the other drives to where he has to come by if he wants out, stands there without lamp or horns and looks both ways */
+  do_search(dt, now) {
+    const s = this.s, R = this.K.R.search, P = this.K.R.pace; s.lieT = (s.lieT || 0) - dt; if (!s.part) { const m = this.K.mates(this, true), f = s.fix, d = o => f ? hyp(o.x - f.x, o.z - f.z) : 0; s.part = m.length && (m.some(o => o.part === 'turns over') || !m.some(o => o.part === 'waits') && m.some(o => d(o) < d(this.car) + (this.n ? 0 : -.01))) ? 'waits' : 'turns over'; }
+    if (s.part === 'waits' && s.guess) { if (s.lieT <= 0) { const G = s.guess.L.filter((q, i) => i % 3 === 0), roots = G.filter(q => !q.hold).map(q => ({ e: q.e, s: q.s, dir: q.dir, v: max(9, q.v), p: 1 / G.length })), old = s.cut, a = this.askPost(roots, old, .02, { least: .003, secs: 36, keep: 2 }); s.lieT = 5; if (a.post && !(old && old.i === a.post.i)) { s.cut = a.post; s.cut.lie = true; s.planT = 0; s.lieT = 9; } } if (s.cut) { this.tactic('lie'); if (this.lie()) return; } }
+    if (s.part !== 'waits') s.cut = null; this.tactic('search'); this.hunt(s.t < R.first ? R.quick : P.search, false);
+  }
+  /** drives there quietly and stands at the kerb, a car's length from the corner */
+  lie() {
+    const s = this.s, g = s.cut, W = this.want; if (!g.there && (s.planT <= 0 || !this.drv.path)) { s.planT = 1.5; if (!this.drive({ x: g.x, z: g.z, e: g.e, s: g.s, dir: 0 }, { lane: 2.2, cut: 10, turn: 7 })) return false; } W.v = this.K.R.pace.near; W.press = .85; if (!this.drv.path) return false; W.stop = this.drv.path.n - 2; if (this.drv.s.done || g.there) { g.there = true; W.v = 0; W.stop = null; } return true;
+  }
   /** to a place, quickly but no chase: to where something was reported, or in from the next beat */
   do_goto() { const s = this.s, W = this.want; W.v = this.K.R.pace.near; W.press = .85; W.wide = true; if (!s.to) return; if (s.planT <= 0 || !this.drv.path) { s.planT = 2.5; this.drive({ x: s.to.x, z: s.to.z }, { lane: 1.6, cut: 11, on: 10 }); } if (hyp(s.to.x - this.car.x, s.to.z - this.car.z) < 14) s.there = true; }
   /** clears from the picture in his head what he can see is empty. sees(x, z) -> is that place open to their eyes now */

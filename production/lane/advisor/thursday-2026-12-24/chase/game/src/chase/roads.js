@@ -76,12 +76,15 @@ export class Path {
     const X = [], Z = [], C = [], W = [], E = []; let ax = raw[0].x, az = raw[0].z, left = 0; const put = (x, z, a, b, t) => { X.push(x); Z.push(z); C.push(a.c + (b.c - a.c) * t); W.push(a.w + (b.w - a.w) * t); E.push(t < .5 ? a.e : b.e); };
     put(ax, az, raw[0], raw[0], 0); for (let i = 1; i < raw.length; i++) { const a = raw[i - 1], b = raw[i], l = hyp(b.x - a.x, b.z - a.z); if (l < 1e-6) continue; let d = 1 - left; while (d <= l) { const t = d / l; put(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t, a, b, t); d += 1; } left = l - (d - 1); }
     if (X.length < 3) { const l = raw[raw.length - 1], dx = l.x - ax, dz = l.z - az, d = hyp(dx, dz) || 1; for (let i = X.length; i < 3; i++) put(ax + dx / d * i, az + dz / d * i, l, l, 0); }
+    this.points(X, Z, C, W, E);
+  }
+  points(X, Z, C, W, E) {
     const n = this.n = X.length; this.x = X; this.z = Z; this.c = C; this.w = W; this.e = E; this.hx = new Array(n); this.hz = new Array(n); this.k = new Array(n).fill(0);
     for (let i = 0; i < n; i++) { const a = max(0, i - 1), b = min(n - 1, i + 1), l = hyp(X[b] - X[a], Z[b] - Z[a]) || 1; this.hx[i] = (X[b] - X[a]) / l; this.hz[i] = (Z[b] - Z[a]) / l; }
     for (let i = 0; i < n; i++) { const a = max(0, i - 2), b = min(n - 1, i + 2); this.k[i] = b > a ? (this.hx[b] * this.hz[a] - this.hz[b] * this.hx[a]) / (b - a) * -1 : 0; }
   }
   save() { return { x: this.x, z: this.z, c: this.c, w: this.w, e: this.e }; }
-  static load(o) { return new Path(o.x.map((x, i) => ({ x, z: o.z[i], c: o.c[i], w: o.w[i], e: o.e[i] }))); }
+  static load(o) { const P = Object.create(Path.prototype); P.points(o.x.slice(), o.z.slice(), o.c.slice(), o.w.slice(), o.e.slice()); return P; } // the very same points, not laid out anew
   /** nearest point from index i on (looks a little back too); lat = how far left of the line (x, z) is */
   find(x, z, i = -1, out = {}) { let a = 0, b = this.n - 1; if (i >= 0) { a = max(0, i - 6); b = min(this.n - 1, i + 14); } let best = 1e18, k = a; for (let j = a; j <= b; j++) { const d = (this.x[j] - x) ** 2 + (this.z[j] - z) ** 2; if (d < best) { best = d; k = j; } } out.i = k; out.d = sqrt(best); out.lat = (x - this.x[k]) * this.hz[k] - (z - this.z[k]) * this.hx[k]; return out; }
 }

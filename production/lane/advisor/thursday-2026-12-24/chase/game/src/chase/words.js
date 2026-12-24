@@ -22,6 +22,7 @@ export const LINES = {
   car2_here: { who: 'second', text: 'Hotel Five, just coming onto the Hook now. Where do you want us?', when: 'the second car arrives' },
   // the station
   ctl_coming: { who: 'control', text: "Hotel Five's making. Few minutes.", when: 'answer to the call for help' },
+  ctl_nobody: { who: 'control', text: "Nobody free, Hotel Two. You're on your own for now.", when: 'they ask for a second car and there is none' },
   ctl_stolen: { who: 'control', text: "All units, one stolen from the Hook. I'll give you the number.", when: 'a car has been reported taken' },
   ctl_report: { who: 'control', text: "Hotel Two, had a call. Car driven at somebody. Have a look round, will you.", when: 'somebody has rung up' },
   ctl_match_stolen: { who: 'control', text: "That's a stolen one, Hotel Two. Owner's rung in.", when: 'the number they read is on the list' },

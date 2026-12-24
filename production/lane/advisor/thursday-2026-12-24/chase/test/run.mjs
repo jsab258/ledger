@@ -1,8 +1,8 @@
 // one chase, told in lines: node test/run.mjs [layout] [kind] [seed] [hour] [-e events]
 import { world, begin, DT } from './world.mjs'; const [name = 'block', kind = 'fast', seed = 1, hour = 20] = process.argv.slice(2).filter(a => a[0] !== '-'), show = process.argv.includes('-e');
 export function run({ name, kind, seed, hour = 20, most = 420, tell = null, opt = {}, setup = {} }) {
-  const T = world({ name, seed, hour, ...opt }), bot = begin(T, kind, seed, setup), C = T.chase; let phase = '', worst = 0, stuckT = 0, offRoad = 0, n = 0; const end = () => C.s.results.length && ['caught', 'calm'].includes(C.s.phase);
-  while (T.t < most) { const pad = bot.step(DT); T.lamps = bot.lamps; if (!bot.engine && T.car.engineOn) T.car.stopEngine(); else if (bot.engine && !T.car.engineOn && !(T.car.crankT > 0) && T.car.stallT <= 0) T.car.startEngine(); T.step(pad); if (++n === 240) T.go(); if (tell) tell(T, bot); if (end()) break; void worst; void stuckT; void offRoad; void phase; }
+  const T = world({ name, seed, hour, ...opt }), bot = begin(T, kind, seed, setup), C = T.chase; let phase = '', worst = 0, stuckT = 0, offRoad = 0, n = 0; const end = () => C.s.results.length && (['caught', 'calm'].includes(C.s.phase) || C.s.left);
+  while (T.t < most) { const pad = bot.step(DT); T.lamps = bot.lamps; if (!bot.engine && T.car.engineOn) T.car.stopEngine(); else if (bot.engine && !T.car.engineOn && !(T.car.crankT > 0) && T.car.stallT <= 0) T.car.startEngine(); T.step(pad); if (++n === 240) T.go(); if (tell && tell(T, bot) === 'enough') break; if (end()) break; void worst; void stuckT; void offRoad; void phase; }
   return { T, bot, C, result: C.s.results[C.s.results.length - 1] || { how: 'none' } };
 }
 if (process.argv[1].endsWith('/run.mjs')) {
