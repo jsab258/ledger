@@ -307,6 +307,13 @@
   {"id":"darren.ask.takeit.1","b":"ask.takeit","if":"dannycame|dannymissed|dannygone","t":"What, turn it down? Twenty pound? ... You could, though. I'd tell people about that for years."},
   {"id":"darren.ask.left.1","b":"ask.left","t":"Nobody'll say. I've sat there nights waiting for somebody to say. They put the wireless on."},
   {"id":"darren.ask.pawned.1","b":"ask.pawned","t":"It wasn't me, mate, I'd have got more for it. I'd have got less for it. It wasn't me."},
-  {"id":"darren.ask.salt.1","b":"ask.salt","t":"Everything's got salt on it down here, mate. I've got salt on me."}
+  {"id":"darren.ask.salt.1","b":"ask.salt","t":"Everything's got salt on it down here, mate. I've got salt on me."},
+  {"id":"darren.tail.self.1","b":"tail.self","t":"I'm the same, mate. I'm exactly the same."},
+  {"id":"darren.tail.ofyou.1","b":"tail.ofyou","t":"Me? Who's said that? ... No, it's fair. Who's said it, though?"},
+  {"id":"darren.tail.mewas.1","b":"tail.mewas","t":"You're all right, mate. You're doing better than me, and I was born here."},
+  {"id":"darren.tail.howmuch.1","b":"tail.howmuch","t":"Loads, mate. Loads. Well. Three."},
+  {"id":"darren.tail.guess.2","b":"tail.guess","t":"Could be, mate. I've heard worse than that and it was true.","p":1},
+  {"id":"darren.tail.told.2","b":"tail.told","t":"Yeah? Yeah. I'd heard something like that."},
+  {"id":"darren.tail.youdid.1","b":"tail.youdid","t":"Not me, mate. When was it? ... No, not me."}
  ]
 }

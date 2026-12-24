@@ -92,3 +92,30 @@ The rule files ask for nothing but the JavaScript language: no page, no clock, n
 - Written again in C++ or C#. The cases in `cases/` are the test: the small rules one by one, then twenty whole evenings, input by input. `check/other.py` is the small rules done once already in another language, in about 170 lines, as a pattern to follow.
 
 A step takes about a tenth of a millisecond here, and the state is about twenty thousand characters.
+
+## What evening-2 adds
+
+Nothing above is changed. A picture that knows none of this still runs the evening; it only shows less of it.
+
+**Three ways to begin.** `begin(D, seed, { opening })`, with opening a whole number: 0 Sheila at the counter as before, 1 Frank already in car two at the kerb and Sheila at its window, 2 nobody at the desk and Ron with a sheet of paper that he reads out. Without the third argument it is Sheila at the counter. The page counts up by one for every new evening, so that two friends who play after each other do not begin the same way. The state holds it as `did['opening:kerb']` and so on, and `play/stage.json` has the words for each under `openings`. What the picture has to stage: Frank sat in the car with the window up, Sheila outside it with a book open on the roof; or Ron before the counter with the sheet held a long way off.
+
+**Something to look at.** `{ hands: 'see', on }` with on one of `desk`, `photo`, `daybook`, `otherbook`, `room`, offered at Mickey's when nobody is talking to him. The rules answer `{ do: 'finds', what }`. The words for each are in `play/stage.json` under `finds`; a picture may show the thing in place of the words: a drawer with a list, a photograph, two books, a room with a pair of shoes with a white line round them.
+
+**Things that stay changed.** `card` (a postcard with two pounds pinned to it, in his hand), `ticket` (Ron's pawn ticket), `lesson: quay` (car two creeps along the quay with Ron at the wheel), `brick` (half a brick: in Frank's hand, on Rita's sill, or under Rita's arm), `set` (the headset is on Frank's head), `suit: back`.
+
+**Bodies.** Eleven new whats, all in `door.json`:
+
+| Who, when | What |
+|---|---|
+| Peart, Wednesday 20.05 to 22.10 | is stood in his doorway with a ball of string |
+| Darren, some Wednesdays from 22.36 | is stood at Rita's window with one hand in his jacket |
+| Ada, the same minute | knocks on her window and points down the street. Whoever watches the picture has to see this one: it is all that tells him |
+| Pauline, Thursday 12.35 | goes out with her coat on, and twenty minutes later is back at the radio |
+| Danny, Thursday | goes in at Mickey's |
+| Ada, when he drives her | is stood at the kerb in her good coat; goes off up the hill with her stick |
+| Rita, in the openings | comes in at the door with her bag on her arm; goes back over the road |
+| Ron, in the third opening | goes off to the boat queue |
+
+**Talks that are not face to face.** While Frank sits in at the radio a talk may open with Danny (mode `air`) or with Ada (mode `ringing`): the voice comes out of the set or the telephone and nobody is stood there. His hands can do nothing to them, and the rules do not offer it. The other new modes are ordinary talks in ordinary places: `string` at Peart's door, `stood` beside Ron, `late` with Rita coming home, `brick` with Darren at the window, `set` and `setback` with Pauline, `lesson` with Ron on the quay, `calls` with Rita at Mickey's in the first quarter of an hour, `kerb` and `note` the two new openings.
+
+**Asked back, and taken back.** What costs him something is asked back in the other one's words when it was not plainly said; a picture need do nothing about it, it is a line like any other. If he then says it was not what he meant, `purse` comes again with the old sum, and `thing` is not sent for what never happened: a picture that has already moved something (a coat over a counter) puts it back when `purse` rises without a payment.

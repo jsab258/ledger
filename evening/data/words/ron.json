@@ -330,6 +330,13 @@
   {"id":"ron.note.promise.1","b":"note.promise","t":"I'll tell her, boss. She'll say, will I."},
   {"id":"ron.note.bye.1","b":"note.bye","t":"I'm for the boat queue, boss. I'm back on here at half six."},
   {"id":"ron.ask.coal.1","b":"ask.coal","t":"That's Mrs Vane's, boss. It's in the yard, under the sheet. He'd take it over of a Thursday, after his dinner."},
-  {"id":"ron.ask.salt.1","b":"ask.salt","t":"He'd come back with his feet wet, boss. I said to him once, your feet are wet. He said aye."}
+  {"id":"ron.ask.salt.1","b":"ask.salt","t":"He'd come back with his feet wet, boss. I said to him once, your feet are wet. He said aye."},
+  {"id":"ron.tail.self.1","b":"tail.self","t":"Aye. I'm same, boss."},
+  {"id":"ron.tail.ofyou.1","b":"tail.ofyou","t":"Aye, I've been told, boss."},
+  {"id":"ron.tail.mewas.1","b":"tail.mewas","t":"You did right enough, boss."},
+  {"id":"ron.tail.howmuch.1","b":"tail.howmuch","t":"Not so many, boss. A few."},
+  {"id":"ron.tail.guess.2","b":"tail.guess","t":"Might be, boss.","p":1},
+  {"id":"ron.tail.told.2","b":"tail.told","t":"I didn't know that, boss."},
+  {"id":"ron.tail.youdid.1","b":"tail.youdid","t":"Once, boss."}
  ]
 }

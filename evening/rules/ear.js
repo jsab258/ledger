@@ -15,6 +15,8 @@ export function partsHeard(s, asks, E, talk) {
   if (asks) out['?'] = true;
   // to whom, and in which talk
   if (talk) out['@' + talk.who] = out['@' + talk.who + ' ' + talk.mode] = true;
+  // and the words of what had just been said to him: who asks how long, after a ticket, means the ticket
+  if (talk && talk.heard) for (const x of talk.heard.trim().split(' ')) if (x.length > E.piece) out['&' + x] = true;
   return Object.keys(out);
 }
 // The likeliest first, each with how likely it is among the kinds that can be meant in this talk.
@@ -23,10 +25,11 @@ export function likeliest(parts, E, may) {
   if (!known.length) return [];
   // a word is written in signs, each worth its place among the digits: first its own weight, then three at a time a kind
   // and how far the word leans to it, counted from the middle
-  const at = (w, i) => E.digits.indexOf(w[i]), own = known.map((p) => at(E.words[p], 0)), long = Math.sqrt(own.reduce((n, v) => n + v * v, 0)) || 1;
+  // what he says is one length, and what was said to him another and a shorter one (E.past)
+  const at = (w, i) => E.digits.indexOf(w[i]), own = known.map((p) => at(E.words[p], 0)), past = known.map((p) => p[0] === '&'), size = (side) => Math.sqrt(own.reduce((n, v, i) => n + (past[i] === side ? v * v : 0), 0)) || 1, long = size(false), longPast = size(true) / E.past;
   known.forEach((p, k) => {
     const w = E.words[p];
-    for (let i = 1; i < w.length; i += E.signs) sum[at(w, i) * E.digits.length + at(w, i + 1)] += (own[k] / long) * (at(w, i + 1 + 1) - E.middle);
+    for (let i = 1; i < w.length; i += E.signs) sum[at(w, i) * E.digits.length + at(w, i + 1)] += (own[k] / (past[k] ? longPast : long)) * (at(w, i + 1 + 1) - E.middle);
   });
   const list = E.kinds.map((kind, i) => ({ kind, v: sum[i] / E.scale, like: 0 })).filter((x) => may(x.kind));
   const top = list.reduce((n, x) => Math.max(n, x.v), list[0].v);

@@ -6,9 +6,10 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { loadData, PEOPLE } from './load.mjs';
 import { evening, KIND_NAMES } from './players.mjs';
 import { HARD, hard } from './hard.mjs';
+import { typed, sentencesFor, WAYS } from './typist.mjs';
 const D = loadData(), args = process.argv.slice(2), check = args.includes('--check'), file = new URL('../cases/lines.json', import.meta.url);
 const tries = Number(args.find((a) => /^\d+$/.test(a)) || 60), part = (args.find((a) => /^\d+\/\d+$/.test(a)) || '0/1').split('/').map(Number);
-const book = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { note: 'One evening for every written line: [kind, seed] or [hunter, seed, the line he is after].', lines: {} };
+const book = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { note: 'One evening for every written line: [kind, seed] or [hunter, seed, the line he is after], or [typed, seed, the line, the way there, what he types, how often].', lines: {} };
 const L = {};
 for (const w of PEOPLE) for (const l of D.words.lines[w]) L[l.id] = Object.assign({ who: w }, l);
 function goalOf(l) {
@@ -32,7 +33,7 @@ function goalOf(l) {
 function writeBook() {
   writeFileSync(file, JSON.stringify(book, null, 1).replace(/\[\s+"/g, '["').replace(/,\s+(-?\d+),\s+"/g, ', $1, "').replace(/,\s+(\d+)\s+\]/g, ', $1]').replace(/"\s+\]/g, '"]') + '\n');
 }
-const play = (r) => (r[0] === 'hard' ? hard(r[2], r[1]) : r[0] === 'hunter' ? evening('hunter', r[1], D, { goal: goalOf(L[r[2]]) }) : evening(r[0], r[1], D));
+const play = (r) => (r[0] === 'typed' ? typed(L[r[2]].who, r[1], r[3], r[4], r[5]) : r[0] === 'hard' ? hard(r[2], r[1]) : r[0] === 'hunter' ? evening('hunter', r[1], D, { goal: goalOf(L[r[2]]) }) : evening(r[0], r[1], D));
 if (args.includes('--scenes')) {
   // for a reader: each named line (a file of names, one to a row) where it happens, with what was said just before it
   const ids = readFileSync(args[args.indexOf('--scenes') + 1], 'utf8').split('\n').filter((x) => L[x]), of = {};
@@ -73,6 +74,7 @@ if (args.includes('--scenes')) {
   if (!args.includes('--only')) for (let s = 1; s <= Math.min(tries, 40); s++) for (const k of KIND_NAMES.concat('prober')) if ((s + KIND_NAMES.indexOf(k)) % part[1] === part[0]) take(evening(k, s, D), [k, s]);
   const want = Object.keys(L).filter((id, i) => i % part[1] === part[0] && !book.lines[id] && !found[id]), none = [];
   for (const id of want) {
+    if (!HARD[id]) for (const beat of [L[id].b, L[id].b.split('.').slice(1).join('.')]) for (const text of beat ? sentencesFor(L[id].who, beat) : []) for (let s = 1; s <= 2 && !found[id]; s++) for (let w = 0; w < WAYS[L[id].who].length && !found[id]; w++) for (let n = 1; n <= 3 && !found[id]; n++) { const r = ['typed', 7300 + s, id, w, text, n], e = play(r); if (e) take(e, r); }
     for (let s = 1; HARD[id] && s <= tries && !found[id]; s++) { const r = ['hard', s, id]; take(play(r), r); }
     for (let s = 1; s <= tries && !found[id]; s++) { const r = ['hunter', s, id]; take(play(r), r); }
     if (!found[id]) { none.push(id); console.log('  not yet: ' + id); }

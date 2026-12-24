@@ -278,6 +278,13 @@
   {"id":"danny.feel.1","b":"feel","t":"Are you being nice to me, nephew? Pack it in."},
   {"id":"danny.ask.pawned.1","b":"ask.pawned","t":"I've asked her who. She held the ticket up so I could see the back of it. She's very good, is Rita."},
   {"id":"danny.ask.mess.1","b":"ask.mess","t":"It's only crumbs, nephew. He used to do his in egg."},
-  {"id":"danny.ask.photo.1","b":"ask.photo","d":"looks up at the photograph, and stops chewing","t":"I know I am. I'd that sponge six years. ... I look happy, don't I? He'd just told me the time."}
+  {"id":"danny.ask.photo.1","b":"ask.photo","d":"looks up at the photograph, and stops chewing","t":"I know I am. I'd that sponge the whole of the first summer. ... I look happy, don't I? He'd just told me the time."},
+  {"id":"danny.tail.self.1","b":"tail.self","t":"I can see that about you, nephew."},
+  {"id":"danny.tail.ofyou.1","b":"tail.ofyou","t":"I am, nephew. I work at it."},
+  {"id":"danny.tail.mewas.1","b":"tail.mewas","t":"You're doing beautifully, nephew. I've told people."},
+  {"id":"danny.tail.howmuch.1","b":"tail.howmuch","t":"Plenty, nephew. I stopped counting, it was making me sad."},
+  {"id":"danny.tail.guess.2","b":"tail.guess","t":"Could be, nephew. Wouldn't that be nice?","p":1},
+  {"id":"danny.tail.told.2","b":"tail.told","t":"Is that so? And there was me thinking you'd nothing to say."},
+  {"id":"danny.tail.youdid.1","b":"tail.youdid","t":"Once, nephew. It didn't take."}
  ]
 }

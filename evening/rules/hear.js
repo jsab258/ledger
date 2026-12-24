@@ -188,7 +188,7 @@ export function read(text, S, D) {
     if (first.like >= W.earHalf && first.like >= W.earTwice * (heard[1] || { like: 0 }).like && !R.deals.includes(first.kind)) return meant(first);
     return nothingFits();
   }
-  function ofWords(x, asked) { return likeliest(partsHeard(x, asked.includes('?'), R.ear, t), R.ear, mayMean); }
+  function ofWords(x, asked) { return likeliest(partsHeard(x, asked.includes('?'), R.ear, { who: t.who, mode: t.mode, heard: briefly(plain(t.last || ''), R) }), R.ear, mayMean); }
   // Two things said in one breath: the part that wants an answer counts for most (a question before what he says beside it,
   // what comes after a but before what came before it, the last before the first), and the whole for the rest.
   function inParts() {

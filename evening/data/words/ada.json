@@ -448,6 +448,13 @@
   {"id":"ada.ask.coal.1","b":"ask.coal","if":"saw:desk","t":"V. ... He never could spell Vane. He'd got as far as the V."},
   {"id":"ada.ask.coal.2","b":"ask.coal","if":"wed","t":"Thursday, then, after dinner. It's in your yard, under the sheet. ... He told me it was left over."},
   {"id":"ada.ask.coal.3","b":"ask.coal","if":"thu !coal","t":"It's in your yard, under the sheet. I'm not asking for it, Mr Nowak. I'm telling you where it is."},
-  {"id":"ada.ask.salt.1","b":"ask.salt","t":"He'd wipe them on my scraper of a Thursday. I never asked what off."}
+  {"id":"ada.ask.salt.1","b":"ask.salt","t":"He'd wipe them on my scraper of a Thursday. I never asked what off."},
+  {"id":"ada.tail.self.1","b":"tail.self","t":"You sound like your uncle."},
+  {"id":"ada.tail.ofyou.1","b":"tail.ofyou","t":"I'm whatever I am, Mr Nowak. It's late to be told."},
+  {"id":"ada.tail.mewas.1","b":"tail.mewas","t":"I'd not have done it. But I'm not you, Mr Nowak."},
+  {"id":"ada.tail.howmuch.1","b":"tail.howmuch","t":"I never counted. I'd all the time in the world for it, and I never did."},
+  {"id":"ada.tail.guess.2","b":"tail.guess","t":"It may be. It's not gone past here.","p":1},
+  {"id":"ada.tail.told.2","b":"tail.told","t":"I see. Thank you for telling me."},
+  {"id":"ada.tail.youdid.1","b":"tail.youdid","t":"Not that I recall, Mr Nowak. And I'd recall it."}
  ]
 }

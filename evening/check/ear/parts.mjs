@@ -12,7 +12,7 @@ const here = new URL('./', import.meta.url), lines = readdirSync(here).filter((f
 let kind, who, mode, count;
 // and what strangers typed in the middle of an evening, sorted by other strangers (strangers/learn; never strangers/hold)
 const from = new URL('strangers/learn/', here), rows = existsSync(from) ? readdirSync(from).filter((f) => f.endsWith('.jsonl')).sort().flatMap((f) => readFileSync(new URL(f, from), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))).filter((r) => !process.env.WITHOUT || !process.env.WITHOUT.split(',').includes(String(r.id % 5))) : [], W = Number(process.env.STRANGERS || 2.5), SAID = Number(process.env.SAID || 1.5);
-const taught = rows.flatMap((r) => [[r.kind, 1]].concat((r.also || []).slice(0, 1).map((k) => [k, 0.35])).map(([k, share]) => ({ text: r.text, kind: k, who: r.who, mode: r.mode, count: (r.mode === '-' ? SAID : W) * share })));
+const taught = rows.flatMap((r) => [[r.kind, 1]].concat((r.also || []).slice(0, 1).map((k) => [k, 0.35])).map(([k, share]) => ({ text: r.text, last: r.last, kind: k, who: r.who, mode: r.mode, count: (r.mode === '-' ? SAID : W) * share })));
 for (const l of lines.concat(taught)) {
   const text = l.text === undefined ? l : l.text, head = l.text === undefined && text.match(/^\[(\S+) (\S+) (\S+) (\S+)\]$/);
   if (head) [, kind, who, mode, count] = head;
@@ -21,11 +21,12 @@ for (const l of lines.concat(taught)) {
   if (kind.startsWith('tail')) kind = 'tail'; // which of them it is goes by the shape of it (rules/shape.js)
   if (kind.startsWith('blame')) kind = 'blame';
   let s = briefly(plain(text));
+  const heard = l.last ? briefly(plain(l.last)) : null;
   const all = s.trim().split(' ');
   const about = kind.split(':')[1];
   // called by name: it is not about the name
   for (const { id, n } of names) if (id === who || (who === '-' && id !== about && (s.startsWith(' ' + n + ' ') || s.endsWith(' ' + n + ' ')))) s = s.split(' ' + n + ' ').join(' ');
   for (const n of R.titles) s = s.split(' ' + n + ' ').join(' ');
   if (!s.trim()) s = briefly(plain(text));
-  console.log(JSON.stringify({ y: kind, who, mode, w: Number(count), f: partsHeard(s, text.includes('?'), E, who === '-' || mode === '-' ? null : { who, mode }), u: all }));
+  console.log(JSON.stringify({ y: kind, who, mode, w: Number(count), f: partsHeard(s, text.includes('?'), E, who === '-' || mode === '-' ? null : { who, mode, heard }), u: all }));
 }

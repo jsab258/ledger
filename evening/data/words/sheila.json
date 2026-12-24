@@ -381,6 +381,13 @@
   {"id":"sheila.evening.page.2","b":"evening.page","if":"opening:kerb","d":"turns up a second book from under the first","t":"And there's people owe us. Five of them, and four I'll not see before Christmas. Darren Milner's the one with legs. Twenty-two pounds. He comes by here at half past six, and he'll not have it."},
   {"id":"sheila.evening.when.2","b":"evening.when","if":"opening:kerb","t":"I count tomorrow. Quarter past five, in there, at my counter. What you've got is what there is."},
   {"id":"sheila.ask.coal.1","b":"ask.coal","t":"V's Ada Vane, love. A bag, every Thursday. She thinks nobody knows, so I've never said it."},
-  {"id":"sheila.ask.salt.1","b":"ask.salt","t":"He told me it was the puddle by the pump. ... There's no pump, love."}
+  {"id":"sheila.ask.salt.1","b":"ask.salt","t":"He told me it was the puddle by the pump. ... There's no pump, love."},
+  {"id":"sheila.tail.self.1","b":"tail.self","t":"Well, you'd know, love."},
+  {"id":"sheila.tail.ofyou.1","b":"tail.ofyou","t":"Am I, love. I'll have to watch that."},
+  {"id":"sheila.tail.mewas.1","b":"tail.mewas","t":"You did what you did, love. It's in the book."},
+  {"id":"sheila.tail.howmuch.1","b":"tail.howmuch","t":"I'd have to add it up, love, and I'd only tell you if it came out."},
+  {"id":"sheila.tail.guess.2","b":"tail.guess","t":"It could be, love. I'd want to see it added up.","p":1},
+  {"id":"sheila.tail.told.2","b":"tail.told","t":"Is that a fact."},
+  {"id":"sheila.tail.youdid.1","b":"tail.youdid","t":"Not that I wrote down, love."}
  ]
 }

@@ -32,12 +32,17 @@ export function shapeOf(text, R, whom) {
   if (!asks) {
     if (starts(s, H.can)) return 'can';
     if (starts(s, H.plan)) return 'plan';
+    if (starts(s, H.ofyouWords)) return 'ofyou';
+    if (starts(s, H.selfWords)) return 'self';
     return 'told';
   }
   if (starts(s, H.meant)) return 'meant';
   if (starts(s, H.can)) return 'can';
+  if (starts(s, H.mewas)) return 'mewas';
   if (starts(s, H.me)) return 'me';
+  if (starts(s, H.howmuch)) return 'howmuch';
   for (const k of ['when', 'why', 'where', 'who', 'how', 'what']) if (starts(s, H[k])) return k !== 'who' && inside(s, H.yours) && !who() ? 'yours' : k;
+  if (starts(s, H.youdid)) return 'youdid';
   if (starts(s, H.you)) return 'you';
   if (starts(s, H.guess)) return 'guess';
   const w = who();

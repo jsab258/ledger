@@ -320,6 +320,13 @@
   {"id":"brenda.ask.pawned.1","b":"ask.pawned","t":"I don't know, love, and I've had my nose on that glass!"},
   {"id":"brenda.ride.notyet.1","b":"ride.notyet","t":"Not yet, love! It's past the chapel! Where do you think I live, on the bend?"},
   {"id":"brenda.ask.coal.1","b":"ask.coal","t":"That's Ada! He took it over himself so she'd not have to ask! We all know, love, only nobody's to tell her!"},
-  {"id":"brenda.ask.salt.1","b":"ask.salt","t":"Them shoes! I said, Mickey, that's never polish! He looked down as if they were somebody else's!"}
+  {"id":"brenda.ask.salt.1","b":"ask.salt","t":"Them shoes! I said, Mickey, that's never polish! He looked down as if they were somebody else's!"},
+  {"id":"brenda.tail.self.1","b":"tail.self","t":"Aw, love! You want feeding!"},
+  {"id":"brenda.tail.ofyou.1","b":"tail.ofyou","t":"I am, love! I've always been! Ask my Dennis!"},
+  {"id":"brenda.tail.mewas.1","b":"tail.mewas","t":"You did lovely, love! I'd have made a right mess of it!"},
+  {"id":"brenda.tail.howmuch.1","b":"tail.howmuch","t":"Hundreds, love! ... Well, a few!"},
+  {"id":"brenda.tail.guess.2","b":"tail.guess","t":"I shouldn't wonder, love!","p":1},
+  {"id":"brenda.tail.told.2","b":"tail.told","t":"Well, I didn't know that! And I'm stood here all day!"},
+  {"id":"brenda.tail.youdid.1","b":"tail.youdid","t":"I might have done, love! I've done most things!"}
  ]
 }

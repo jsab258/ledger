@@ -253,6 +253,13 @@
   {"id":"jason.ask.family.1","b":"ask.family","t":"None of your business."},
   {"id":"jason.feel.1","b":"feel","t":"Whatever."},
   {"id":"jason.ask.left.1","b":"ask.left","t":"Danny says he was wasted here. Danny says a lot of people were."},
-  {"id":"jason.ask.pawned.1","b":"ask.pawned","t":"Danny's asked. Nobody'll say."}
+  {"id":"jason.ask.pawned.1","b":"ask.pawned","t":"Danny's asked. Nobody'll say."},
+  {"id":"jason.tail.self.1","b":"tail.self","t":"So? Everybody is."},
+  {"id":"jason.tail.ofyou.1","b":"tail.ofyou","t":"No I'm not. ... Who said?"},
+  {"id":"jason.tail.mewas.1","b":"tail.mewas","t":"How should I know? ... You were all right."},
+  {"id":"jason.tail.howmuch.1","b":"tail.howmuch","t":"Dunno. A lot."},
+  {"id":"jason.tail.guess.2","b":"tail.guess","t":"Might be. I'm not bothered.","p":1},
+  {"id":"jason.tail.told.2","b":"tail.told","t":"Nobody told me that."},
+  {"id":"jason.tail.youdid.1","b":"tail.youdid","t":"No. ... When?"}
  ]
 }

@@ -322,6 +322,13 @@
   {"id":"haigh.feel.1","b":"feel","t":"It's the job, sir. Somebody has to be stood in it."},
   {"id":"haigh.ask.left.1","b":"ask.left","t":"I couldn't say, sir. I noticed he'd a different car."},
   {"id":"haigh.ask.whenround.1","b":"ask.whenround","t":"Once an hour, sir, and a bit over. Why, will you be wanting me?"},
-  {"id":"haigh.ask.badeyes.1","b":"ask.badeyes","if":"signed|signednamed","t":"You can put that to the sergeant, sir. He'll ask her to read him his calendar."}
+  {"id":"haigh.ask.badeyes.1","b":"ask.badeyes","if":"signed|signednamed","t":"You can put that to the sergeant, sir. He'll ask her to read him his calendar."},
+  {"id":"haigh.tail.self.1","b":"tail.self","t":"I'm sure, sir."},
+  {"id":"haigh.tail.ofyou.1","b":"tail.ofyou","t":"So I've been told, sir. There's a form for it."},
+  {"id":"haigh.tail.mewas.1","b":"tail.mewas","t":"I've nothing down against it, sir."},
+  {"id":"haigh.tail.howmuch.1","b":"tail.howmuch","t":"Enough, sir. I'd not put a number to it."},
+  {"id":"haigh.tail.guess.2","b":"tail.guess","t":"It's possible, sir. I'd not write it down.","p":1},
+  {"id":"haigh.tail.told.2","b":"tail.told","t":"Right you are, sir."},
+  {"id":"haigh.tail.youdid.1","b":"tail.youdid","t":"Not on duty, sir."}
  ]
 }
