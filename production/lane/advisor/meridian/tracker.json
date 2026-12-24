@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-24T13:16+01:00",
+ "updated": "2026-12-24T13:34+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
@@ -119,13 +119,13 @@
   },
   {
    "where": "cloud",
-   "state": "running",
-   "at": "2026-12-24T07:49",
+   "state": "done",
+   "at": "2026-12-24T13:29",
    "steps": [
     "1.1"
    ],
    "name": "The evening's words",
-   "what": "Typed talk understood nine times in ten, the empty hours filled, two new first players."
+   "what": "Typed talk is understood four times in five, before two in five; the aim was nine in ten. 3,208 lines are ready for the voices."
   },
   {
    "where": "cloud",
