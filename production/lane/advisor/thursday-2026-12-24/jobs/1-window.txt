@@ -17,7 +17,7 @@ Bodies: Haigh, Frank, Sheila, Ron and Darren are there. Ada, Peart, Rita, Jason 
 
 MEASURE after every part: 60 pictures a second on 3440 x 1440 as the game is set, eight people near, dusk and nine at night, walking and talking. Slower parts are made lighter before the next.
 
-JUDGE after 3 and after 4: two fresh players who know nothing, by pad, from the picture alone. Ask: what happened, who saw you, what now, where were you lost. Mend what both name.
+JUDGE after 3 and after 4 as ..\PLAYERS.md says (read it first). Ask: what happened, who saw you, what now, where were you lost. Mend what two name.
 
 He plays it alone, about Saturday. Keep the last three builds that start, and write STATE.md after each part: what can be played, what is rough, what comes next.
 

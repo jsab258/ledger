@@ -1,0 +1,21 @@
+The owner has said yes (24 December, 09:30) to about 12 GB of old leftovers being deleted, so that several jobs can work side by side. Do it in twenty minutes; nobody answers questions.
+
+His yes covers exactly this, inside C:\Users\Jafar\ledger-work\old (if a folder has not been moved yet: C:\Users\Jafar under the same name):
+1. movement\plays (films and logs of our own test players)
+2. movement\mocap\backup
+3. movement\measure\gta and movement\measure\gta_blind (measuring films)
+4. clothes\hhome (a downloaded clothes generator)
+5. clothes\src_driving (a second copy of the driving game)
+6. clothes\work\.chrome-* (test browsers)
+7. clothes\compare and clothes\drive\builds
+8. man\builds: all rounds but the newest two
+9. tests\copies
+10. harrow\try, harrow\film, harrow\harrow-src\tmp
+
+Before each one: look what lies in it. It stays, and is named in the report, if
+- it holds anything of the owner's: a folder marks, a pad_last20min.jsonl, a report, notes, or a picture named in a report (copy such single files into C:\Users\Jafar\ledger-work\old\KEPT first; then the rest may go)
+- anything in ..\game, or a tool that game still uses, points into it (search game for the path; tidy\REPORT.md and FOLDERS.md say what is still needed)
+- a link or junction leads into it or out of it. Never delete through a link; remove only the link.
+Never touch: driving\builds\played-22-dec, driving\ue, driving\assets, movement\mocap\raw, any folder keys, anything outside the ten points. Files in use stay.
+
+Start with 1, 4 and 5: other jobs wait for room at this moment. Delete for good, not into the recycle bin. Then write C:\Users\Jafar\ledger-work\cleanup\REPORT.md: each point, how many GB went, what stayed and why, how much is free now on C: and on F:, and up to five further large things that could go with their sizes, for his later yes.

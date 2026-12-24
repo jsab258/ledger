@@ -1,0 +1,32 @@
+# How our AI players play
+
+For every session that lets somebody try its work. Kept by the advisor; it grows each time the owner plays. Written 24 December 2026.
+
+**Why.** On 22 December fourteen AI players had tried the driving game for sixteen hours. The owner played it for ten minutes and found eight things. Four of them none of the fourteen had named; two players together found a quarter of what he found. They look at stills, their thumbs are too tidy, and what they praise he may hate. Our measured tables said "met" on everything.
+
+## A round is three players, not one
+
+1. **Eyes.** A fresh helper on a frozen copy. Told what the game wants to be, never what was wrong, mended or measured. Plays by pad, then watches the film of his own play at full speed, not stills. Says all a demanding player would hate, worst first, with the second it happened.
+2. **Hands.** A program, not a helper. It plays the owner's own recordings again (every `pad_last20min.jsonl` and every folder `marks`, in `..\game` and `..\old`) and it plays like a thumb: a tenth to a fifth of a second late, too far, corrected, thrown from side to side at full speed, handbrake in the middle, stick let go, stick held against a wall. It measures what the hand would feel: how the picture turns and shakes, pictures that come late, seconds until the man or the car obeys. Any standstill over 0.1 second is a fault.
+3. **Breaker.** Wants to get out of the street, into walls, stuck, rich, or everybody angry at once. Does things in the wrong order, stops in the middle, saves in the middle.
+
+## What the owner has found, and what would have caught it
+
+| When | He said | Look for it like this |
+|---|---|---|
+| 17 Dec | Prompts name the keyboard or the wrong pad; car sinks into sloping ground; a black slab under the bumper; grey boxes on the back seat; right stick dead while driving | Machine check of every word on screen; ground under all wheels on every slope; look into and under everything that moves; every stick in every state |
+| 21 Dec | Hands not on the wheel; car whips round; rolls for ever; far too fast; wheels do not turn or steer; ugly car; stiff people; a box vanishes in the hand; walks through things | Film from beside, from behind and close; compare with a real car of that age; follow each thing from hand to place |
+| 22 Dec | Turning circle too large; car slows when it turns; jerks left and right; front wheels point the wrong way; body and clothes bad; stick back makes him turn round; running glitchy; getting in and steering look wrong | Hands program; a still of the front wheels in every bend; the man alone, in motion, beside film of a real man |
+| 23 Dec | Jerk at speed makes him dizzy; pictures dropped after a hard crash; movement weak in general; street empty | His recording again; measure in the worst moment, not on average; count people in every view |
+| 24 Dec | First flick of the stick at speed still jerks; pictures dropped in a crash and under the handbrake | Everything that is made for the first time in that second: smoke, marks, sound, glass |
+
+He likes: the sound of car and tyres, the light at dusk, the street, the cars, small details nobody asked for, dry lines. Do not break these.
+
+## Rules
+
+- A player's silence proves nothing. "Met" in a table proves nothing until somebody has looked.
+- What two players name, or one player and the owner, beats a target. The target changes, and that is written down.
+- What the owner has named once is tried again in every round, in every build, for ever.
+- Never ask "would you play an hour". Ask: what did you hate first, where were you lost, what felt dead.
+- Judges of pictures differ by about three marks in a hundred on one and the same picture. Less than four marks is no gain. One cause at a time.
+- Write down who found what. After the owner has played, count how many of his finds our players had named before: that number is how good our players are. First count, 22 December: a quarter. It has to rise.
