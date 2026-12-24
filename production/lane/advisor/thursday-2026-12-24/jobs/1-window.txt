@@ -4,7 +4,7 @@ Save this text word for word as BRIEF.md; read it again after every summary; kee
 
 WHAT IT IS. LEDGER, a crime game in a British port town, October 1990. The owner's frame: he does something, somebody saw it, and the town makes something of it that he did not order. Britain, no drink, no gambling, no children; third person only; no markers, no arrows, no small map.
 
-TAKE. The game: copy C:\Users\Jafar\night here without .chrome, builds, shots, film, rounds, ref, venv, work\measure. The evening's rules and words: folder evening of github.com/jsab258/ledger, branch evening-1 (clone that folder only). Read there first: door\DOOR.md, REPORT.md, NOTES.md. Change nothing in rules or data: what is missing goes on a list for the session that owns them. play\standin.js is what you replace. Fetch the branch again before the end.
+TAKE. The game: copy C:\Users\Jafar\ledger-work\game here without .chrome, builds, shots, film, rounds, ref, venv, work\measure. The evening's rules and words: folder evening of github.com/jsab258/ledger, branch evening-1 (clone that folder only). Read there first: door\DOOR.md, REPORT.md, NOTES.md. Change nothing in rules or data: what is missing goes on a list for the session that owns them. play\standin.js is what you replace. Fetch the branch again before the end.
 
 ORDER, each playable before the next:
 1. The nine places on the street, the clock, dusk to night, who sees what from where (send the picture's own measuring as eyes). Two windows over the street, Ada's and Peart's: at thirty metres he must tell whether somebody stands there, and who. The whole evening hangs on that; settle it first.

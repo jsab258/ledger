@@ -7,7 +7,7 @@ LEDGER, a crime game in a British port town on the Humber, October 1990. The wor
 WHAT HE SAID of our voices so far: "very flat", Darren "very robotic and unemotional", lastly "okay, not really convincing". So the question is feeling and a believable northern voice, not clean sound. No paid service, no account, no real person's voice, no recording whose speaker has not agreed to it.
 
 TRY, in this order, two hours each at most, all on this PC:
-1. Pocket as we have it (F:\LedgerTools\pocket-tts; tests\tools\voice.mjs). Voices already cast: Sheila p267, Ron p227, Darren p286, Pauline p280, Danny p243. What can be got out of it with short sentences, pauses, a second clip of the same speaker that is angry, afraid, tired
+1. Pocket as we have it (F:\LedgerTools\pocket-tts; ..\old\tests\tools\voice.mjs). Voices already cast: Sheila p267, Ron p227, Darren p286, Pauline p280, Danny p243. What can be got out of it with short sentences, pauses, a second clip of the same speaker that is angry, afraid, tired
 2. ZONOS3-Mini (Zyphra), never tried by us
 3. Ming-3.0 0.5B and Phonon 31M: only if their own pages say that a voice can be given
 4. Two together: a stronger one records all lines beforehand, the fast one only speaks what is new
