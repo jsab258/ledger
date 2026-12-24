@@ -16,3 +16,9 @@ One folder for everything LEDGER does on this PC. Kept by the advisor, checked e
 4. A job folder over 15 GB, or `ledger-work` over 120 GB, is named in the evening and made smaller the same night.
 5. Never deleted: anything of the owner's (his recordings, every folder `marks`, every `pad_last20min.jsonl`), the build he played on 22 December, any folder `keys`, anything outside `ledger-work`. Never through a link.
 6. Every deletion is written down in `old\DELETED.md`: date, what, how many GB, why.
+
+## How the work is done
+
+7. A fault is mended at its cause. Before a patch: what lies underneath, and does it make other faults too? The wide turning circle was patched four times, and the patches made two new faults.
+8. Nothing is made ready for the first time while he plays: programs, pictures, sounds, people are prepared while loading, or in small slices in the milliseconds left over.
+9. A new version beats the last best one before blind judges or goes completely.
