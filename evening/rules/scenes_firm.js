@@ -109,7 +109,8 @@ function countOpens(X) {
   }
   nextCount(X);
 }
-const loose = (X) => sources(X.S).filter((p) => p.why === 'sold');
+// all of it still there: when some has gone on the glass there are no nine pounds to ask after
+const loose = (X) => sources(X.S).filter((p) => p.why === 'sold' && X.S.flows.some((f) => f.why === 'sold' && f.pence === p.pence));
 function nextCount(X) {
   const S = X.S, c = S.count, who = c.teller;
   if (!c.nine && loose(X).length) {
@@ -443,9 +444,14 @@ export function learnsTicket(X) {
   return ev;
 }
 // Work, for whoever asks for it: Brenda's boxes in the evening, Peart's returns by day. Pauline gives it out, and Ron once she has gone home.
+// Whatever of it he has been told of and has not done stays there, for as long as somebody would still be glad of it.
+export function jobsNow(X) {
+  const S = X.S, C = X.N.day, m = S.min, day = !wed(X) && m >= C.returnsFrom && m < C.returnsUntil;
+  return [[day, 'returns'], [wed(X) ? m >= C.boxesFrom && m < C.boxesUntil : day && !!S.did['offered:boxes'], 'boxes']].filter(([open, job]) => open && !S.did[job]).map(([, job]) => job);
+}
 export function jobNow(X) {
-  const S = X.S, C = X.N.day, m = S.min;
-  return wed(X) ? (m >= C.boxesFrom && m < C.boxesUntil && !S.did.boxes ? 'boxes' : null) : m >= C.returnsFrom && m < C.returnsUntil && !S.did.returns ? 'returns' : null;
+  const jobs = jobsNow(X);
+  return jobs.find((j) => !X.S.did['offered:' + j]) || jobs[0] || null;
 }
 export function asksWork(X, who) {
   const S = X.S, job = jobNow(X);
@@ -457,9 +463,13 @@ export function asksWork(X, who) {
 }
 export function doesWork(X) {
   const S = X.S, job = S.talk.job, who = S.talk.who;
-  S.did[job] = true;
-  sayFirst(X, who, ['work.yes']);
+  sayFirst(X, who, ['work.yes', 'help']);
   endTalk(X);
+  runs(X, job);
+}
+export function runs(X, job) {
+  const S = X.S;
+  S.did[job] = true;
   put(X, { do: 'thing', thing: 'work', is: job });
   flow(S, X.N.money[job], job === 'boxes' ? 'brenda' : 'peart', 'frank', job);
   put(X, { do: 'purse', pence: S.frank.pence });

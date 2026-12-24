@@ -313,7 +313,7 @@
   {"id":"sheila.remark.1","b":"remark","t":"Very good, love."},
   {"id":"sheila.remark.2","b":"remark","d":"does not look up","t":"I heard that."},
   {"id":"sheila.remark.3","b":"remark","t":"Have you finished?"},
-  {"id":"sheila.count.swept.1","b":"count.swept","if":"swept","t":"Darren Milner's down to twenty. He's swept round and not under."},
+  {"id":"sheila.count.swept.1","b":"count.swept","if":"swept !twomore !twooff !debt:takenews","t":"Darren Milner's down to twenty. He's swept round and not under."},
   {"id":"sheila.count.knows.tea.1","b":"count.knows.tea","if":"k:tea thursdaytea from:brenda:tea","t":"You'd a tea over the road, half past two, Brenda says. ... Mickey never missed.","c":"k:tea"},
   {"id":"sheila.ask.police.3","b":"ask.police","t":"I've not rung them in thirty-one years, love.","p":1},
   {"id":"sheila.ask.what.2","b":"ask.what","if":"haslast","t":"What I said, love. '{last}'","r":1,"p":1},

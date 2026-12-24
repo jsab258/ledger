@@ -7,9 +7,10 @@ import { loadData, PEOPLE } from './load.mjs';
 import { evening, KIND_NAMES } from './players.mjs';
 import { HARD, hard } from './hard.mjs';
 import { typed, sentencesFor, WAYS } from './typist.mjs';
+import { said, harvest } from './said.mjs';
 const D = loadData(), args = process.argv.slice(2), check = args.includes('--check'), file = new URL('../cases/lines.json', import.meta.url);
 const tries = Number(args.find((a) => /^\d+$/.test(a)) || 60), part = (args.find((a) => /^\d+\/\d+$/.test(a)) || '0/1').split('/').map(Number);
-const book = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { note: 'One evening for every written line: [kind, seed] or [hunter, seed, the line he is after], or [typed, seed, the line, the way there, what he types, how often].', lines: {} };
+const book = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { note: 'One evening for every written line: [kind, seed] or [hunter, seed, the line he is after], or [typed, seed, the line, the way there, what he types, how often], or [said, kind, seed, opening, the moment, what he types there].', lines: {} };
 const L = {};
 for (const w of PEOPLE) for (const l of D.words.lines[w]) L[l.id] = Object.assign({ who: w }, l);
 function goalOf(l) {
@@ -33,7 +34,7 @@ function goalOf(l) {
 function writeBook() {
   writeFileSync(file, JSON.stringify(book, null, 1).replace(/\[\s+"/g, '["').replace(/,\s+(-?\d+),\s+"/g, ', $1, "').replace(/,\s+(\d+)\s+\]/g, ', $1]').replace(/"\s+\]/g, '"]') + '\n');
 }
-const play = (r) => (r[0] === 'typed' ? typed(L[r[2]].who, r[1], r[3], r[4], r[5]) : r[0] === 'hard' ? hard(r[2], r[1]) : r[0] === 'hunter' ? evening('hunter', r[1], D, { goal: goalOf(L[r[2]]) }) : evening(r[0], r[1], D));
+const play = (r) => (r[0] === 'said' ? said(r) : r[0] === 'typed' ? typed(L[r[2]].who, r[1], r[3], r[4], r[5]) : r[0] === 'hard' ? hard(r[2], r[1]) : r[0] === 'hunter' ? evening('hunter', r[1], D, { goal: goalOf(L[r[2]]) }) : evening(r[0], r[1], D));
 if (args.includes('--scenes')) {
   // for a reader: each named line (a file of names, one to a row) where it happens, with what was said just before it
   const ids = readFileSync(args[args.indexOf('--scenes') + 1], 'utf8').split('\n').filter((x) => L[x]), of = {};
@@ -55,11 +56,16 @@ if (args.includes('--scenes')) {
   for (const id in book.lines) if (!L[id]) delete book.lines[id];
   writeBook();
   console.log(Object.keys(book.lines).length + ' of ' + Object.keys(L).length + ' lines have an evening');
+} else if (args.includes('--harvest')) {
+  // the quick way first: at every kind of moment of a few evenings, what might bring one of the missing lines is typed
+  Object.assign(book.lines, harvest(L, book.lines, Number(args.find((a) => /^\d+$/.test(a)) || 3), () => 0));
+  writeBook();
+  console.log(Object.keys(book.lines).length + ' of ' + Object.keys(L).length + ' lines have an evening');
 } else if (check) {
   const evenings = {}, lost = [];
   for (const id in L) if (!book.lines[id]) lost.push(id + ': no evening'); else (evenings[JSON.stringify(book.lines[id])] = evenings[JSON.stringify(book.lines[id])] || []).push(id);
   for (const k in evenings) {
-    const r = JSON.parse(k), e = r[2] && !L[r[2]] ? null : play(r);
+    const r = JSON.parse(k), e = r[0] !== 'said' && r[2] && !L[r[2]] ? null : play(r);
     for (const id of evenings[k]) if (!e || !e.S.said[id]) lost.push(`${id}: no longer said by ${r.join(' ')}`);
   }
   if (args.includes('--mend')) {

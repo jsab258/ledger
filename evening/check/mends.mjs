@@ -4,6 +4,7 @@
 import { Evening, N, D } from './script.mjs';
 import { PEOPLE } from './load.mjs';
 import { read } from '../rules/hear.js';
+import { knownOf } from '../rules/ledger.js';
 import { whereIs } from '../rules/stage.js';
 import { purseText } from '../play/tell.js';
 import { readFileSync } from 'node:fs';
@@ -86,6 +87,10 @@ const MENDS = {
   'the coal gets over the road': (s) => { const e = rank(e0(s)); e.do({ go: 'mickeys' }); if (e.S.talk) e.talk(); e.hand('see', 'desk'); e.day().talk(); e.do({ go: 'rank' }).until(2280).talk(); for (let i = 0; i < 12 && !e.S.did.coal && e.S.min < 2380; i++) { if (e.S.talk) e.talk(); else e.hand('carry', 'coal'); if (!e.S.talk && !e.S.did.coal) e.until(e.S.min + 5); } return e.S.did['saw:desk'] ? !!e.S.did.coal : null; },
   'take your twenty back is a no': (s) => { const e = danny(rank(e0(s)).talk()); if (!e.S.talk || e.S.talk.who !== 'danny') return null; say(e, 'yeah i do. take ur 20 back danny, i dont want it. keep the sandwich tho'); return !e.S.did.took20 && last(e).who === 'danny' && !e.S.talk; },
   'a yes to the cup is a yes to the cup': (s) => { const e = e0(s).talk(); e.until(1033); to(e, 'adas', 'ada'); if (!e.S.talk || e.S.talk.mode !== 'evening') return null; say(e, 'Thank you, a cup would be very welcome. You do not miss much from that window, do you?'); return e.S.talk && e.S.talk.mode === 'tea'; },
+  'boxes he was told of can still be run in the morning': (s) => { const e = rank(e0(s)); e.do({ go: 'mickeys' }); e.until(1300, (x) => x.S.did['offered:boxes']); if (!e.S.did['offered:boxes']) return null; if (e.S.talk) e.talk(); if (e.S.did.boxes) return null; e.day().talk(); e.do({ go: 'rank' }).until(2000).talk(); if (e.S.frank.at === 'station' || e.S.did.arrested) return null; const was = e.S.frank.pence; e.hand('work', 'boxes'); return e.S.did.boxes === true && e.S.frank.pence === was + 200; },
+  'no lie is held out to him for somebody he has owned up to': (s) => { const e = rank(e0(s)); e.burgle('coat', 1262, true).home().day().talk(); for (const [at, who] of [['ritas', 'rita'], ['pearts', 'peart'], ['mickeys', 'sheila']]) { to(e, at, who); if (!e.S.talk || e.S.talk.who !== who) continue; say(e, 'It was me broke that window'); if (!e.S.people[who].did.owned || !e.S.talk) { if (e.S.talk) e.talk(); continue; } if (e.choices().talk.some((c) => /\.(deny|blame)\./.test(c.id))) return false; e.talk(); } return true; },
+  'what Frank has of somebody ends when it is over, and is no more than he was told': (s) => { const e = rank(e0(s)); e.burgle('coat', 1262, true).do({ go: 'box' }).until(1357).hand('talk', 'darren').pick('sell').talk(); e.home().day().talk(); danny(e); if (!e.S.ledger.some((l) => l.line === 'danny.watch')) return null; const has = (who) => knownOf(e.S, D, who).map((n) => n.t).join(' | '); return !/Darren has the watch/.test(has('darren')) && e.S.ledger.filter((l) => ['word', 'over'].includes(l.line)).every((l) => Object.keys(l.fill).length <= 2 && !l.fill.from); },
+  'who has been near enough to hear him is not somebody he has nothing of': (s) => { const e = rank(e0(s)); e.burgle('coat', 1262, true).home().day().talk(); e.do({ go: 'rank' }).until(2000).talk(); to(e, 'rank', 'ron'); say(e, 'It was me broke that window, Ron'); const near = e.all.filter((o) => o.do === 'person' && o.what === 'is near enough to hear').map((o) => o.who); return near.length ? near.every((w) => !!knownOf(e.S, D, w).length) : null; },
   'a paid rent is not still wanted': (s) => { const e = rank(e0(s)); over(count(danny(e).pick('take'))); return e.S.did.rentpaid ? /paid/.test(purseText(e.S, D, PAGE)) : null; }
 };
 let bad = 0;

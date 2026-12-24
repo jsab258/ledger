@@ -11,7 +11,7 @@ import { breaks, takesWatch, watchGoes, watched, look, strikes, noise } from './
 import { setsOff, atTheBox, turnsHome, rings, called, tellsAll, tellsSeen, rodeOff, live, inHisSight } from './walks.js';
 import { openTalk, menu, chosen, typed, answer } from './talk.js';
 import { hurt, struckToday } from './scenes_street.js';
-import { hisPost, jobNow } from './scenes_firm.js';
+import { hisPost, jobNow, jobsNow, runs } from './scenes_firm.js';
 import { ritaThinks, dannyHolds } from './scenes_trade.js';
 import { noteDown, learns, lineOf } from './ledger.js';
 import { flow, owe } from './money.js';
@@ -351,7 +351,7 @@ const WHAT = {
     const S = X.S, ev = S.events.filter((e) => e.kind === 'debt').pop();
     S.did.swept = true;
     if (whereIs(X, 'ron') === 'rank') hold(S, 'ron', ev, { how: 'saw', by: 'frank', slots: { how: 'workoff' } }, X.N);
-    noteDown(S, 'day', 'swept', { line: 'debt.swept' });
+    noteDown(S, 'day', 'swept', { line: S.did.twomore || S.did.twooff ? 'debt.sweptmore' : 'debt.swept' });
     moment(X, 'Darren swept the yard');
   },
   // Half past two on a Thursday. She has nothing against him that she knows of, and she puts the kettle on.
@@ -876,6 +876,7 @@ export function handsHere(X) {
   if (T.watch === 'frank' && !S.did['saw:watch']) can('see', 'watch');
   // Mickey's list said coal, Thursday, and it is Thursday after dinner
   if (['mickeys', 'rank'].includes(a) && !wed(X) && S.min >= X.N.day.coalFrom && S.min < X.N.day.coalUntil && !S.did.coal && (S.did['saw:desk'] || (S.matters && S.matters.coal)) && !S.people.ada.did.struck && !S.people.ada.down) can('carry', 'coal');
+  if (['mickeys', 'rank', 'laveracks'].includes(a) && S.things.car < 1 + 1 && !S.did.arrested) for (const job of jobsNow(X)) if (S.did['offered:' + job]) can('work', job);
   if (a === 'mickeys' && (S.did.sheilaGone || !wed(X)) && whereIs(X, 'danny') !== 'mickeys') for (const w of X.D.street.finds) if (!S.did['saw:' + w]) can('see', w);
   if (a === 'mickeys') {
     if (T.watch === 'frank') can('hide', 'watch');
@@ -955,6 +956,9 @@ function hands(X, h) {
     case 'knock':
       spend(H.knockSeconds);
       if (!S.talk && !X.meets) knocks(X, h.on);
+      return 0;
+    case 'work':
+      runs(X, h.on);
       return 0;
     case 'carry':
       // who stops him on the way does not send him back for it: next time he has it in his arms

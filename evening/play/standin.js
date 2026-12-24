@@ -3,6 +3,7 @@
 import { knownOf, thoughtOf, newIn } from '../rules/ledger.js';
 import { roll, far } from '../rules/base.js';
 import { plain } from '../rules/hear.js';
+import { whereIs, inOffice, inStreet, atWindow } from '../rules/stage.js';
 const GO = ['mickeys', 'rank', 'laveracks', 'adas', 'pearts', 'ritas', 'lane', 'box', 'quay'];
 export function placesFrom(S, D) {
   if (S.talk || S.trip || S.over || S.frank.at === 'station') return [];
@@ -89,11 +90,13 @@ export function lookedAt(text, D, G) {
   const p = D.words.reading.people.find((x) => D.people[x.id] && x.any.some((n) => s.includes(' ' + n + ' ') || s.includes(' ' + n + 's ')));
   return p ? p.id : null;
 }
-// Whom he can look at from where he stands, who matters most first: the one he is talking to, else four at the most.
+// Whom he can look at from where he stands, who matters most first: the one he is talking to, else four at the most of
+// those who are there or at a window. (Typed, he may think of anybody.)
 export function inHisEye(S, D) {
   if (S.talk) return D.people[S.talk.who] ? [S.talk.who] : [];
   if (S.trip || S.over || !D.street.places[S.frank.at] || D.street.places[S.frank.at].away) return [];
-  return Object.keys(D.people).map((who) => ({ who, l: knownOf(S, D, who) })).filter((x) => x.l.length && x.who !== 'haigh').map((x) => Object.assign(x, thoughtOf(S, D, x.who))).sort((a, b) => b.w - a.w || b.min - a.min).slice(0, D.numbers.talk.choicesAtOnce).map((x) => x.who);
+  const X = { S, D, N: D.numbers }, here = (who) => whereIs(X, who) === S.frank.at || (inOffice(X, who) && ['mickeys', 'rank'].includes(S.frank.at)) || (inStreet(X, S.frank.at) && atWindow(X, who));
+  return Object.keys(D.people).filter((who) => S.people[who] && here(who)).map((who) => ({ who, l: knownOf(S, D, who) })).filter((x) => x.l.length && x.who !== 'haigh').map((x) => Object.assign(x, thoughtOf(S, D, x.who))).sort((a, b) => b.w - a.w || b.min - a.min).slice(0, D.numbers.talk.choicesAtOnce).map((x) => x.who);
 }
 // two: written. What is new stands there for a moment, one line of it; beside a talk stand the three newest of whoever he talks to.
 export const learntNow = (was, S, D) => newIn(was, S, D)[0] || null;

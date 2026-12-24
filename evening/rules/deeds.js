@@ -120,17 +120,19 @@ export function watchGoes(X, to) {
 
 // ---------- words that are acts ----------
 // Somebody who is not in the talk has heard what he said: it is to be seen that they could, so that nothing comes back from nowhere.
-export function couldHear(X, near) {
+export function couldHear(X, near, what) {
   for (const who of near || []) if (!X.S.talk || !(X.S.talk.ears || []).includes(who)) {
     if (X.S.talk) X.S.talk.ears = (X.S.talk.ears || []).concat(who);
     put(X, { do: 'person', who, what: 'is near enough to hear', at: whereIs(X, who) });
+    // he has seen it, so he has it with the rest (ledger.js, knownOf)
+    X.S.near = Object.assign({}, X.S.near, { [who]: { min: X.S.min, to: X.S.talk ? X.S.talk.who : null, what } });
   }
 }
 export function threatens(X, who, own) {
   const S = X.S, ev = happened(S, 'threat', { on: who, at: S.frank.at }), near = nearby(X, S.frank.at, who);
   witnessed(X, ev, who, near);
   if (own) for (const w in S.holds) for (const h of heldBy(S, w)) if (h.ev === ev.id) h.slots = Object.assign({}, h.slots, { own: true, words: own });
-  couldHear(X, near);
+  couldHear(X, near, 'threat');
   S.menace = X.N.report.menace;
   person(X, who).did.threatened = true;
   person(X, who).afraid = yields(X.N.people[who].nerve, S.menace, X.N);
@@ -142,7 +144,7 @@ export function offers(X, who, pence, taken) {
   const S = X.S, ev = happened(S, 'bribe', { on: who, at: S.frank.at, sum: pence });
   hold(S, who, ev, { how: 'party', sure: X.N.sure.party, slots: { sum: pence } }, X.N);
   for (const w of nearby(X, S.frank.at, who)) hold(S, w, ev, { how: 'heard', sure: X.N.sure.heardSaid, slots: { sum: pence } }, X.N);
-  couldHear(X, nearby(X, S.frank.at, who));
+  couldHear(X, nearby(X, S.frank.at, who), 'money');
   person(X, who).did.bribed = true;
   if (taken) {
     flow(S, pence, 'frank', who, 'quiet');
@@ -156,7 +158,7 @@ export function blames(X, who, of) {
   const S = X.S, ev = happened(S, 'blame', { on: null, to: who, of, at: S.frank.at });
   hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party, slots: { of } }, X.N);
   for (const w of nearby(X, S.frank.at, who)) hold(S, w, ev, { how: 'heard', by: 'frank', sure: X.N.sure.heardSaid, slots: { of } }, X.N);
-  couldHear(X, nearby(X, S.frank.at, who));
+  couldHear(X, nearby(X, S.frank.at, who), 'blame');
   person(X, who).did.blamed = true;
   S.did.blamed = true;
   S.did['blamed:' + of] = true;
@@ -188,7 +190,7 @@ export function ownsUp(X, who) {
   const ev = happened(S, 'owned', { on: null, at: S.frank.at });
   hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party, slots }, X.N);
   for (const w of nearby(X, S.frank.at, who)) hold(S, w, ev, { how: 'heard', by: 'frank', sure: X.N.sure.heardSaid, slots }, X.N);
-  couldHear(X, nearby(X, S.frank.at, who));
+  couldHear(X, nearby(X, S.frank.at, who), 'owned');
   person(X, who).did.owned = true;
   S.did['owned:' + who] = true;
   S.did.owned = true;
@@ -203,7 +205,7 @@ export function ownsBlow(X, who, which) {
   if (!blow) return null;
   const ev = happened(S, 'ownedblow', { on: blow.on, at: S.frank.at });
   hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party }, X.N);
-  couldHear(X, nearby(X, S.frank.at, who));
+  couldHear(X, nearby(X, S.frank.at, who), 'ownedblow');
   person(X, who).did.ownedblow = true;
   noteDown(S, 'day', 'ownedblow:' + who, { line: 'ownedblow', fill: { who, on: blow.on } });
   moment(X, 'owned to ' + who + ' that he hit somebody');

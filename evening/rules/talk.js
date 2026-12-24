@@ -6,7 +6,7 @@ import { SCENES } from './scenes.js';
 import { QUIET, quietSays } from './scenes_quiet.js';
 import { WORD, wordSays, asksAfter } from './scenes_word.js';
 import { minutesIn } from './clock.js';
-import { jobNow } from './scenes_firm.js';
+import { jobsNow, doesWork } from './scenes_firm.js';
 import { happened, hold } from './minds.js';
 import { plain, read, agrees } from './hear.js';
 import { made, plainly } from './sure.js';
@@ -98,7 +98,14 @@ export function typed(X, text) {
   if (t.maybe && (saysAll(s, R.meansNo) || takesBack(s, R, X.N))) return void answer(X, act('notmeant'));
   // the very next thing he says may be a bare no to it; later in the same talk it has to be said what is taken back
   if (t.undo && !t.maybe && ((t.undoAt === t.n && saysAll(s, R.meansNo)) || takesBack(s, R, X.N))) return void answer(X, act('notmeant'));
-  if (!t.job && jobNow(X) && ['ron', 'pauline'].includes(t.who) && S.did['offered:' + jobNow(X)] && takesOn(text, R, R.jobNames[jobNow(X)])) t.job = jobNow(X);
+  if (!t.job && ['ron', 'pauline'].includes(t.who)) t.job = jobsNow(X).find((j) => S.did['offered:' + j] && takesOn(text, R, R.jobNames[j])) || t.job;
+  // or he goes to whoever's they are
+  const theirs = { brenda: 'boxes', peart: 'returns' }[t.who];
+  if (theirs && jobsNow(X).includes(theirs) && S.did['offered:' + theirs] && R.jobNames[theirs].some((w) => s.includes(' ' + w + ' ')) && R.jobTakes.some((w) => s.includes(' ' + w + ' '))) {
+    t.job = theirs;
+    frankSays(X, act('yes'));
+    return void doesWork(X);
+  }
   // what he said last was meant to hurt, and he says that he did not mean it: that is what it is to be sorry
   if (takesBack(s, R, X.N) && R.unsaid.includes(t.lastAct)) return void answer(X, act('sorry'));
   // a yes and a no to the same thing in one breath is neither: he is asked what he said, and nothing of it is kept
@@ -153,6 +160,9 @@ export function answer(X, given) {
   t.maybe = null;
   // a name given for something that never happened needs no asking back
   if (A.act === 'blame' && !S.did.broke && !S.did.blow) A = Object.assign({}, A, { unsure: false });
+  // nor money held out with no sum named
+  if (A.act === 'pay' && !A.pence) A = Object.assign({}, A, { unsure: false });
+  if (A.act === 'sorry') person(X, t.who).did.saidsorry = true;
   // it might be a promise, a payment or a name given, and it might not: the other one asks before anything counts
   if (A.unsure && has(X, t.who, 'askback') && (X.D.words.phrases.deals[A.act + ':' + t.who] || X.D.words.phrases.deals[A.act])) {
     t.maybe = Object.assign({}, A, { unsure: false, asked: true });

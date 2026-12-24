@@ -3,12 +3,12 @@
 // (minds.js, travel.js), and nobody knows more of it than he was told. A wrong version is worth something. He can let it
 // stand, put it right, be in his bed by the hour that it gives, or turn it on somebody; and at the count Sheila asks him
 // once. Of a man who has done nothing it is what he asked about on the Wednesday that comes back.
-import { put, say, sayFirst, passesOn, has, warm, moment, person, later, inStreet, whereIs, awake, clockWords } from './stage.js';
+import { put, say, sayFirst, passesOn, has, warm, moment, person, later, inStreet, whereIs, awake } from './stage.js';
 import { ownsUp, denies, blames } from './deeds.js';
 import { endTalk } from './talk.js';
 import { happened, hold, heldBy, eventOf } from './minds.js';
 import { tell } from './travel.js';
-import { noteDown } from './ledger.js';
+import { noteDown, lineOf } from './ledger.js';
 import { roll } from './base.js';
 
 const DONE = ['window', 'blow', 'wire'], WINDOW = ['window', 'owned'], BYEYE = ['saw', 'heard', 'party', 'found'];
@@ -56,11 +56,10 @@ export function heardWrong(X, who, wrong) {
   X.S.did['heard:' + wrong] = who;
   passesOn(X, { when: 'hours', took: 'rings', how: 'brick' }[wrong], who);
 }
-// How it was put to him: from whom, at what hour, with what, and what was gone.
-export function toldAs(X, who, id) {
-  const h = X.S.holds[who].find((x) => x.id === id), s = h ? h.slots : {};
-  if (!h || h.kind !== 'window') return h ? { from: h.from } : {};
-  return { from: h.from, when: s.when === 'small hours' ? s.when : s.when ? X.D.words.phrases.about + ' ' + clockWords(s.when, X.D) : null, how: s.how || null, took: s.took || null };
+// How it was put to him. Only what was said: the one thing that is wrong in it; from whom and the rest of it he has not been told.
+export function toldAs(X, who, id, wrong) {
+  const h = X.S.holds[who].find((x) => x.id === id), s = h ? h.slots : {}, part = { when: 'when', took: 'took', how: 'how' }[wrong];
+  return part && s[part] ? { [part]: s[part] } : {};
 }
 // ---------- the talks ----------
 export const WORD = {
@@ -70,7 +69,7 @@ export const WORD = {
       S.did['word:' + who] = true;
       heardWrong(X, who, W.wrong);
       sayFirst(X, who, ['word.' + W.kind]);
-      noteDown(S, 'day', 'word:' + who, { line: 'word', fill: Object.assign({ who }, toldAs(X, who, W.hold)) });
+      noteDown(S, 'day', 'word:' + who, { line: 'word', fill: Object.assign({ who }, toldAs(X, who, W.hold, W.wrong)) });
       moment(X, who + ' said it to his face: ' + W.kind + (W.wrong ? ', wrong about ' + W.wrong : ''));
     },
     ended(X) { goesHome(X, X.S.word.who); }
@@ -125,7 +124,10 @@ export function wordSays(X, who, A) {
     person(X, who).did.putright = S.did.putright = true;
     warm(X, who, X.N.word.rightAdds);
     moment(X, 'put it right with ' + who);
-    return !!sayFirst(X, who, ['word.putright', 'truth']);
+    const said = sayFirst(X, who, ['word.putright', 'truth']), l = lineOf(S, 'word:' + who), h = S.holds[who].find((x) => x.id === W.hold);
+    // told from whom she had it, he has that as well
+    if (said && l && h && (said.if || '').includes('from:')) l.fill = Object.assign({}, l.fill, { from: h.from });
+    return !!said;
   }
   // a plain no is weighed by whoever likes him, and has only been told
   if (A.act === 'deny' && person(X, who).regard >= X.N.word.waitsFrom) talkedOut(X, who);
@@ -187,7 +189,7 @@ export const COMES = {
         heardWrong(X, o.w, o.wrong);
         put(X, { do: 'person', who: o.w, what: 'goes by, talking to somebody' });
         say(X, o.w, 'over.' + o.h.kind, { aloud: 'street' });
-        noteDown(S, 'day', 'word:' + o.w, { line: 'over', fill: Object.assign({ who: o.w }, toldAs(X, o.w, o.h.id)) });
+        noteDown(S, 'day', 'word:' + o.w, { line: 'over', fill: Object.assign({ who: o.w }, toldAs(X, o.w, o.h.id, o.wrong)) });
         moment(X, 'heard ' + o.w + ' tell it to somebody else');
         X.stops = true;
         return;

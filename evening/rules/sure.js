@@ -35,7 +35,8 @@ function outright(X, text) {
   const R = X.D.words.reading;
   for (const k in R.costs) {
     const C = R.costs[k];
-    if (((C.outright && plainly(text, C.outright, R) && !asksIn(text, R)) || (C.gives && holdsOut(text, C, R))) && thereFor(X, k, text)) {
+    // (owned to first and something asked after it: it was me, what of it)
+    if (((C.outright && plainly(text, C.outright, R) && (!asksIn(text, R) || (C.first && plainly(text, C.first, R)))) || (C.gives && holdsOut(text, C, R))) && thereFor(X, k, text)) {
       // it was me, and here it is back: he hands it over, and that owns to it
       const back = k === 'truth' && thereFor(X, 'give', text) && plainly(text, R.costs.give.plain, R);
       return back ? 'give' : thereFor(X, k, text);
