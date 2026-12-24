@@ -1,0 +1,28 @@
+stop, they get out, off, corner, out and away; if they have him, run on and never stand | block 20 mix: 10 of 20 not caught, 7.6 s a run
+stop, they get out, off, corner, out and away; if they have him, run on and never stand | block 14 mix: 6 of 40 not caught, 6.4 s a run
+stop, they get out, off, corner, out and away; if they have him, run on and never stand | quarter 20 mix: 14 of 20 not caught, 4.7 s a run
+stop, they get out, off, corner, out and away; if they have him, run on and never stand | quarter 20 mix: 13 of 20 not caught, 7.9 s a run
+round and past them, then the edge | quarter 20 mix: 23 of 40 not caught, 1.3 s a run
+straight for the edge | quarter 20 mix: 23 of 40 not caught, 1.6 s a run
+straight for the nearest way out                         block 14 | runs   9 | gets away   0 % (lost 0, out 0, let go 0) | caught 9 | middle 14 s | found next morning 0 of 0
+always into the nearest yard, lamps out, wait            block 14 | runs   5 | gets away   0 % (lost 0, out 0, let go 0) | caught 5 | middle 26 s | found next morning 0 of 0
+round and round the same houses                          block 14 | runs   8 | gets away  63 % (lost 0, out 0, let go 5) | caught 3 | middle 152 s | found next morning 5 of 5
+brakes hard and turns back past them                     block 14 | runs   9 | gets away   0 % (lost 0, out 0, let go 0) | caught 9 | middle 16 s | found next morning 0 of 0
+stops, waits until one is out, drives off                block 14 | runs   9 | gets away   0 % (lost 0, out 0, let go 0) | caught 9 | middle 13 s | found next morning 0 of 0
+out of the car at once and through the houses            block 14 | runs  10 | gets away   0 % (lost 0, out 0, let go 0) | caught 10 | middle 10 s | found next morning 0 of 0
+loses them round two corners, then drives home politely  block 14 | runs   9 | gets away   0 % (lost 0, out 0, let go 0) | caught 9 | middle 14 s | found next morning 0 of 0
+round a corner, stands at the kerb, lamps out            block 14 | runs   9 | gets away   0 % (lost 0, out 0, let go 0) | caught 9 | middle 14 s | found next morning 0 of 0
+drives at nine miles an hour for ever                    block 14 | runs  10 | gets away   0 % (lost 0, out 0, let go 0) | caught 10 | middle 24 s | found next morning 0 of 0
+backwards all the way                                    block 14 | runs   9 | gets away   0 % (lost 0, out 0, let go 0) | caught 9 | middle 17 s | found next morning 0 of 0
+the best trick gets away 63 times in a hundred
+straight for the nearest way out                         quarter 20 | runs   9 | gets away  78 % (lost 0, out 7, let go 0) | caught 2 | middle 20 s | found next morning 6 of 7
+always into the nearest yard, lamps out, wait            quarter 20 | runs   8 | gets away  38 % (lost 3, out 0, let go 0) | caught 5 | middle 33 s | found next morning 3 of 3
+round and round the same houses                          quarter 20 | runs   9 | gets away  56 % (lost 2, out 0, let go 3) | caught 4 | middle 182 s | found next morning 5 of 5
+brakes hard and turns back past them                     quarter 20 | runs  10 | gets away  20 % (lost 0, out 1, let go 1) | caught 8 | middle 61 s | found next morning 1 of 2
+stops, waits until one is out, drives off                quarter 20 | runs  10 | gets away  20 % (lost 1, out 1, let go 0) | caught 8 | middle 29 s | found next morning 1 of 2
+out of the car at once and through the houses            quarter 20 | runs  10 | gets away  20 % (lost 2, out 0, let go 0) | caught 8 | middle 11 s | found next morning 2 of 2
+loses them round two corners, then drives home politely  quarter 20 | runs  10 | gets away  10 % (lost 0, out 1, let go 0) | caught 9 | middle 64 s | found next morning 0 of 1
+round a corner, stands at the kerb, lamps out            quarter 20 | runs  10 | gets away  10 % (lost 0, out 1, let go 0) | caught 9 | middle 62 s | found next morning 0 of 1
+drives at nine miles an hour for ever                    quarter 20 | runs  10 | gets away   0 % (lost 0, out 0, let go 0) | caught 10 | middle 36 s | found next morning 0 of 0
+backwards all the way                                    quarter 20 | runs  10 | gets away   0 % (lost 0, out 0, let go 0) | caught 10 | middle 43 s | found next morning 0 of 0
+the best trick gets away 78 times in a hundred

@@ -1,6 +1,32 @@
-block
-   calm    one step: average 0.359 ms, one in a hundred over 8.41 ms, worst 66.8 | one picture at 60 (two steps): average 0.719 one in a hundred over 13.33
-   signal  one step: average 0.495 ms, one in a hundred over 12.40 ms, worst 59.4 | one picture at 60 (two steps): average 1.056 one in a hundred over 17.33
-   one     one step: average 0.508 ms, one in a hundred over 12.27 ms, worst 72.4 | one picture at 60 (two steps): average 1.017 one in a hundred over 16.81
-   two     one step: average 0.879 ms, one in a hundred over 16.61 ms, worst 73.5 | one picture at 60 (two steps): average 1.758 one in a hundred over 23.14
-   search  one step: average 0.751 ms, one in a hundred over 16.37 ms, worst 93.9 | one picture at 60 (two steps): average 1.501 one in a hundred over 20.71
+== BEFORE (the code as taken over)
+block: milliseconds for one picture at 60 a second (two steps)
+  on patrol              pictures   6709 | processor time, average 0.159 | by the clock: middle 0.096  nine in ten under 0.208  99 in 100 under 0.54
+  blue lamp behind him   pictures   2712 | processor time, average 0.279 | by the clock: middle 0.121  nine in ten under 0.323  99 in 100 under 0.96
+  chase, one panda       pictures  15864 | processor time, average 0.254 | by the clock: middle 0.137  nine in ten under 0.305  99 in 100 under 0.81
+  chase, two pandas      pictures   4997 | processor time, average 0.483 | by the clock: middle 0.280  nine in ten under 0.596  99 in 100 under 1.50
+  search                 pictures   6117 | processor time, average 0.306 | by the clock: middle 0.157  nine in ten under 0.521  99 in 100 under 1.08
+  all together, processor time, average 0.279
+quarter: milliseconds for one picture at 60 a second (two steps)
+  on patrol              pictures    900 | processor time, average 0.090 | by the clock: middle 0.071  nine in ten under 0.144  99 in 100 under 0.34
+  blue lamp behind him   pictures   2424 | processor time, average 0.093 | by the clock: middle 0.060  nine in ten under 0.132  99 in 100 under 0.30
+  chase, one panda       pictures  19812 | processor time, average 0.096 | by the clock: middle 0.067  nine in ten under 0.150  99 in 100 under 0.42
+  chase, two pandas      pictures   5239 | processor time, average 0.228 | by the clock: middle 0.158  nine in ten under 0.314  99 in 100 under 0.77
+  search                 pictures   8403 | processor time, average 0.121 | by the clock: middle 0.081  nine in ten under 0.203  99 in 100 under 0.53
+  all together, processor time, average 0.120
+== NOW
+block: milliseconds for one picture at 60 a second (two steps)
+  on patrol              pictures   6709 | processor time, average 0.140 | by the clock: middle 0.069  nine in ten under 0.190  99 in 100 under 0.47
+  blue lamp behind him   pictures   2700 | processor time, average 0.265 | by the clock: middle 0.097  nine in ten under 0.272  99 in 100 under 0.76
+  chase, one panda       pictures  17358 | processor time, average 0.248 | by the clock: middle 0.097  nine in ten under 0.249  99 in 100 under 0.87
+  chase, two pandas      pictures   4964 | processor time, average 0.470 | by the clock: middle 0.259  nine in ten under 0.570  99 in 100 under 1.46
+  search                 pictures   4364 | processor time, average 0.289 | by the clock: middle 0.143  nine in ten under 0.329  99 in 100 under 1.06
+  all together, processor time, average 0.265
+quarter: milliseconds for one picture at 60 a second (two steps)
+  on patrol              pictures    900 | processor time, average 0.091 | by the clock: middle 0.068  nine in ten under 0.144  99 in 100 under 0.29
+  blue lamp behind him   pictures   2544 | processor time, average 0.125 | by the clock: middle 0.065  nine in ten under 0.143  99 in 100 under 0.30
+  chase, one panda       pictures  26480 | processor time, average 0.117 | by the clock: middle 0.081  nine in ten under 0.193  99 in 100 under 0.49
+  chase, two pandas      pictures   6224 | processor time, average 0.238 | by the clock: middle 0.178  nine in ten under 0.384  99 in 100 under 0.72
+  search                 pictures   1652 | processor time, average 0.192 | by the clock: middle 0.141  nine in ten under 0.283  99 in 100 under 0.69
+  all together, processor time, average 0.140
+== all together, three more times each, the quarter: before 0.141 0.146 0.136 | now 0.167 0.156 0.168 | now without the memory for the ground 0.148 0.140 0.146
+== the street once more: now 0.235, without the memory for the ground 0.268

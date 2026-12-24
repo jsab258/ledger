@@ -105,7 +105,21 @@ Tested on two: the block of the game, and the whole quarter of 15 roads (`test/q
 Lanes matter more than anything: a chase is lost where sight can be broken. The test quarter has few places for that (numbers in NOTES.md).
 
 ## Cost
-@COST@
+Processor time for one picture at 60 a second (two steps), without the town's own collisions, traffic and walkers, on a quiet machine (`node test/cost.mjs 6`):
+
+| | before | now |
+|---|---|---|
+| street, patrol only | 0.159 ms | 0.140 |
+| street, blue lamp behind him | 0.279 | 0.265 |
+| street, chase with one panda | 0.254 | 0.248 |
+| street, chase with two | 0.483 | 0.470 |
+| street, search | 0.306 | 0.289 |
+| **street, all together** | **0.279** | **0.265** |
+| **the test quarter, all together** (mean of six) | **0.137** | **0.157** |
+
+In the street of today a picture costs a twentieth less. In the test quarter it costs 0.02 ms more, and I know why: the ground under the pandas is remembered so that the true ground need not be asked twenty-four times a step. That pays where the ground is as detailed as in the game's street. The test quarter has a nearly flat stand-in for a ground, cheaper to ask than to remember; without the memory it costs 0.145 there, as before. A picture lasts 16.7 ms.
+
+One step in a hundred takes about 0.4 to 1.5 ms. This was measured on this machine and not on his.
 
 ## Known when joining
 - `chase.look` has to change with the car Frank drives, else the police read the wrong number.
