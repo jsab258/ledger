@@ -1,15 +1,15 @@
 {
  "shape": 2,
- "updated": "2026-12-24T10:05+01:00",
+ "updated": "2026-12-24T11:07+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-24T08:49",
+   "state": "done",
+   "at": "2026-12-24T10:31",
    "steps": [],
    "name": "One folder instead of nine",
-   "what": "Everything lies in ledger-work now; the last tests run."
+   "what": "Everything lies in ledger-work, nothing was lost, and the old leftovers are cleared out."
   },
   {
    "where": "pc",
@@ -18,7 +18,7 @@
     "1.1"
    ],
    "name": "The night at the window",
-   "what": "The window, the witness, the constable, the morning after, in the joined game. First it hunts the jerk at the first flick and the dropped pictures in a crash.",
+   "what": "The window, the witness, the constable, the morning after. The standstills in a crash and at the first flick are found and mended; the night itself is being built.",
    "at": "2026-12-24T10:04"
   },
   {
@@ -28,7 +28,7 @@
     "1.6"
    ],
    "name": "Clothes with Kiln",
-   "what": "Frank's jacket first, Kiln against today's way; the better one stays.",
+   "what": "Frank's jacket first. Found: its folds were good and got lost on the way into the game; that way is being rebuilt.",
    "at": "2026-12-24T10:04"
   },
   {
@@ -59,7 +59,7 @@
     "3.12"
    ],
    "name": "Guns, in one go",
-   "what": "Made the way the driving was made: range, menace, a fight with cover, one shot in the street."
+   "what": "Range, menace, a fight with cover, one shot in the street. A test of the fast way, with many helpers at once."
   },
   {
    "where": "pc",
@@ -155,14 +155,6 @@
    "steps": [],
    "name": "The starter",
    "what": "Jobs now start by themselves on your PC, up to five at a time, never more than three with a game window. No more pasting."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-24T07:25",
-   "steps": [],
-   "name": "The night run",
-   "what": "One joined game; the steering jerk much smaller, not gone; new hair for Frank; Constable Haigh."
   }
  ],
  "parts_total": 1040,
