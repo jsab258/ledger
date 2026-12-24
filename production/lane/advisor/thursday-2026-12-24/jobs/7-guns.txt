@@ -4,7 +4,7 @@ Save this text as BRIEF.md, read it again after every summary; keep NOTES.md. Fi
 
 LEDGER, a third-person crime game in a British port town, October 1990. Guns are rare here and heavy: two in the whole game, a worn six-shot revolver and a sawn-off shotgun, invented makes. One shot frightens a street, brings the police and stays with the man who fired. Few rounds, short, frightening; and superb in the hand.
 
-START from the newest game (..\evening if it starts, else ..\window): copy assets, docs, evening, game, mocap, tools. Frank, his movement, the people, the light and the sound are there: nothing is built twice. Read first, on github.com/jsab258/ledger: branch lane-2026-11, production/lane/blueprint/combat (SUMMARY, GUNFIGHT-RULES, COVER-PENETRATION, COMBAT-SYSTEM); branch wip, production/research/feel-footage-2026-12/ROWS-GUNS.md. Our rules, months of work; where play proves one wrong, change it and say so.
+START from the newest game (..\evening if it starts, else ..\window): copy assets, docs, evening, game, mocap, tools. Frank, his movement, the people, the light and the sound are there: nothing is built twice. Read first, github.com/jsab258/ledger: branch lane-2026-11, production/lane/blueprint/combat; branch wip, production/research/feel-footage-2026-12/ROWS-GUNS.md. Where play proves a rule wrong, change it and say so.
 
 MEASURE, an hour at most, from footage of GTA VI and Red Dead Redemption 2 (yt-dlp, 1 GB at most, deleted at the end): draw, raise, camera in and out, sway, kick and return, pace of fire, reload, the walk while aiming, how a man hit in arm, leg or body moves, falls, crawls, how far a room or street reacts. A second helper measures the same clips blind. TARGETS.md is fixed before you build: theirs, ours, why.
 
@@ -15,7 +15,7 @@ BUILD an empty wharf yard with a shed, two cars, walls, crates, light and dark, 
 4. The one shot: fired in the yard, heard in the street: windows light up, people run, freeze, telephone; a constable without a gun comes, stops and keeps people back
 Hits show: the man holds the place, drops things, limps, lies, is helped. Blood sparse, no parts, no slow motion, no score, no markers. Glass, wood, brick, tin and car bodies each take a shot in their own way, in picture and sound. Aim by pad: L2, R2, right stick; the help it gives is small, measured and can be switched off. All numbers in guns.json, the sums apart from the picture, so it can go into the town and into Unreal.
 
-PLAY AND FIX. Every hour a round as ..\PLAYERS.md says (read it first): eyes, hands, breaker; their film beside the other games'. Trust them over your checks: what two share beats a target.
+PLAY AND FIX. Every hour film your own build, measure it with the same tool and in the same way as their clips, put both films side by side, close the widest gaps first; then a round as ..\PLAYERS.md says (read it first): eyes, hands, breaker. Trust them over your checks: what two share beats a target.
 
 SPEED 60 pictures a second at 3440 x 1440 as the game is set, in the fight too.
 
