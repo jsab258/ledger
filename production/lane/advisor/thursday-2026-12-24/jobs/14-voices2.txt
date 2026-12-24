@@ -1,0 +1,19 @@
+/goal Every one of the eleven speaks with the voice the owner chose. Met when a small page with new proposals for Mr Peart, the constable and Danny stands before eight on Friday morning, all lines of the eight he has settled are recorded, checked and handed over, and the three others follow within the hours left after his choice; or after 24 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. Read ..\HOUSE-RULES.md and your block in ..\SOLVED.md first; both bind you. You go on where ..\voices stopped: read its NOTES.md, JOIN.md, READY.md, REPORT.md completely and use its tools, its engine and its F:\LedgerTools\voices-2026-12; do not build them again.
+
+HIS CHOICE, by his own ear, Thursday 24 December 19:39, his words: "Pearts voices are female" and "VOICES sheila=1 ada=1 peart=none pauline=1 rita=2 darren=2 ron=3 jason=2 haigh=3 danny=3 brenda=1 take=B".
+What follows:
+1. Settled: Sheila 1, Ada 1, Pauline 1, Rita 2, Darren 2, Ron 3, Jason 2, Brenda 1. Darren and Ron were recorded with voice 1 before he chose: again, under the same names.
+2. take=B was the middle one of ten takes, not the liveliest. So do not choose for liveliness: the natural take in the middle, clean and right in every word.
+3. Haigh 3 and Ron 3 come from one volunteer (p256), Danny 3 and Darren 2 from another (p279). In one evening they would sound like brothers. Ron and Darren keep his choice. For Haigh and Danny make three new ones each that keep what he liked in his pick (compare pitch, pace, weight, colour with it) from other men; his own pick stands on the page as number 4, so that he may keep it.
+4. Mr Peart: his three came from young men, but age, fear and softness together lifted them to 160 to 222 Hz: that is a woman's voice. New: a man of 62, nervous, dry, who leaves sentences unfinished; between 95 and 135 Hz through the whole take, no soft falsetto, no more than a little fear in the calm line. p227 (38, Cumbria), once Ron's, is free now; look at the other men too.
+Before anything goes on his page, two fresh helpers who only get pictures and numbers cannot hear either; so prove by measure that each man reads as a man over every window of a second (pitch, formants, a gender classifier), and hold the same check over ALL men already chosen, in every mood.
+
+THE PAGE: like voices.html, only these three people, the same lines, four voices for Haigh and Danny, three for Peart, under four minutes; its address under PAGE READY in NOTES.md with the time. The advisor puts it before him and brings you his line.
+
+RECORD, in the order of how much one hears them in the evening: Darren, Ron, Ada, Pauline, Jason, Rita, Sheila, Brenda; then Haigh, Danny, Peart when he has chosen. The words: branch evening-2 of github.com/jsab258/ledger if its evening/REPORT.md begins with "Finished: yes", else evening-1; new and changed lines stand in evening/VOICES-NEW.txt, the first ones first. Look again every three hours.
+
+HAND OVER per person as before: ready\WHO, ready\WHO.json, a line in READY.md, also as WAV for the mouths. The sessions ..\window and ..\evening take them from there: write into ..\voices\ready so that nobody has to look in two places.
+
+HOUSE RULES. At most two helpers. Everything heavy at the lowest priority; one engine at a time; under 4 GB of free memory wait. Large files only in F:\LedgerTools\voices-2026-12, 10 GB of F: stay free; delete only what you or ..\voices made, never through a link. Never open a folder named keys. Free models and voices with consent only; nothing paid, no accounts, no system installs. Push nothing.

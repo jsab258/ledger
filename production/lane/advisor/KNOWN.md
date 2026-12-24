@@ -1,0 +1,193 @@
+# KNOWN: what LEDGER has decided, measured and tried (July to 24 December 2026, 19:35)
+
+Read whole before every order, proposal or answer about the game; then open the files named. His rule, 24 Dec 19:31: "I'm ok w revisiting decisions or redoing stuff if there's a good reason, but just ignoring/forgetting is not ok."
+R = ruled by him. M = measured. D = designed, may be overturned with a reason. N = tried and failed, do not repeat. ">" = replaces. A date without a year is 2026.
+Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip], [eve] evening-2. CAN canon.md; RUL RULINGS.md; ENF RULINGS-ENFORCED.md; REG production/lane/advisor/ADVISOR-COMMITMENTS.md by day and hour; WWH production/lane/advisor/what-we-have (its files A, B, C); THU production/lane/advisor/thursday-2026-12-24; BP production/lane/blueprint, B02 2.4.4 = its BLUEPRINT-02, part 2.4.4; B12 d39 = his decision 39 in BLUEPRINT-12; PR production/research; CW production/cloud-week; REA PR/lane/reassessment-2026-12; REGIST legacy/studio-v2/respec/decision-register.
+
+## The twenty most easily forgotten (this week's first)
+
+1. The town has seven districts, each with a picture and a plan (his 24 Dec 19:26): next section.
+2. Looks of named people come from production/casting, never from BP/data/people: Ada was made with the wrong hair.
+3. How anything he knows is shown: REGIST/D12 and B06 6.1.3, 6.2 first. A table and a film at the end were refused on 24 Dec.
+4. An ending ends on its last scene; nothing after it (7 Dec).
+5. Typed talk was measured in September, with a 300-line test since 21 Nov.
+6. Voices: the clip is the performance; our volunteers are 18 to 38 years old.
+7. A choice shows Frank's exact words, never a summary (1 Oct). 247 of 303 did not.
+8. Street sizes were measured in October, down to doors and kerbs.
+9. True brightness, then glow, then film curve: built on 10 Dec [stage]. No grain (15 Dec).
+10. 97 sounds and 1,626 street lines lie ready, unheard and unused.
+11. AI notice and a way to report a line, before friends play (3 January).
+12. Every screen looks like the evening paper (1 Oct); every button has his yes (7 Dec).
+13. Kiln is his own clothes tool and runs again since 24 Dec.
+14. Motion matching, Kimodo on Frank and movement out of AI film were all tried.
+15. The story is written, to its end.
+16. Canon broken by our own driving build: Mickey alive on the radio, arrow, ring, corner map, walkers with Ron's face.
+17. The Night Landing is dropped: never offer it.
+18. No dates or month forecasts to him (24 Dec); no prompt for him to paste where a job can start itself.
+19. "Nothing new after 20:00" was never his rule (21 Dec).
+20. His question is a question, not a go (13 Dec).
+
+## The town and its seven districts
+
+- R 5 Oct: "Adopt it, but update the map to the built street's length and its bend and climb at the far end": atlas-01 is the town's map. production/art/atlas-01/ADOPTED-2026-10-06.md, data/atlas.json
+- R The Hook (old port), Copper Row (market), the Exchange (offices, lawyers), the Parade (nightlife), Fairview (hills, homes), Ironside (works), Gullwing (faded resort). CAN. Materials, colours, heights, typical objects of each: atlas.json; who works and lives there: DISTRICTS.md beside it
+- Pictures of all seven and their plans: commit 492cb0b94e (tag archive/art/atlas-01), production/art/atlas-01/concepts and previews; also F:\LedgerTools\atlas-01-2026-09-22. Older than the content rule (a pub, betting, a school): for form and mood, "not to be reused as they stand". DISTRICTS.md
+- D Why the port looks so: work, water, war gaps, refits, hills inland. TOWN-FORM-BIBLE.md, same folder
+- M atlas-02: hillside houses by decade, what homes held, clothes by trade, timetables (the last two partly). production/art/atlas-02/research
+- Concept folders: Fairview with our own pictures, Copper Row text only, Mickey's cab office with plans and the Parade's night without drink. production/art/concept-fairview-2026-09-10, concept-copper-row-2026-09-10, mickeys-cars
+- R Size: the Hook and its docks first, docks cut first (28 Oct); "The rest will be built later if/when we know how to build at scale" (REG 24 Dec 19:23). Until then the six are fares, letters and passed time (B04 4.1.4); businesses there are facts in the Ledger (B02 2.17.6)
+- D The Hook's plan: 15 roads, 187 plots, 620 by 400 m, metres from the ferry landing. BP/data/map.json. Open: Quay Street 48 m (atlas, his ruling) against 57.1 (map.json), BLUEPRINT-11 C-396
+- R Quay Street: Mickey's on it; east a parade of six bays, west north shops, west south terraces (8 and 22 Sep, CAN). Bay 1 fishmonger, 3 to let, 4 launderette, 5 grocer; west newsagent, ironmonger, tea room (3 Oct, RUL). It climbs 1 in 12 and bends east
+
+## Streets, houses, shops, rooms
+
+- M Bricks 85 to 88 mm a course (Hull walls 79 to 81, so 82.5 stands, REG 24 Dec 19:35), sills, lintels, doors. PR/phase5-procedural/TERRACE-KIT-TABLE-2026-10-29.md
+- M Doors, windows, kerbs, covers, lamp posts, shop fronts, bins, pillar box, railings, signs, in millimetres: CW/targets; scripts that build them: CW/kit
+- N A drawn brick wall lost to a scan twice; bricks cut from a scan won. PR/street-checks/N16-4-BRICK-PHOTO-2026-11-16.md. N Automatic edge wear looks like piping. PR/texture-pipeline/VERDICT-2026-11-11.md
+- R White window frames, some painted surrounds, sky in the glass (3 Oct); concrete lamp posts 34 m apart, dark between (24 Nov); no skip or pallets until real; the KX100 phone box stays (2 Oct). RUL
+- R Old and worn, never filthy (22 Dec, CAN) > grime as the strategy (REGIST/D53)
+- R Names, brands, papers, cars all invented (CAN); wall names TANNER, SNIDE, GULL, QUAY FIRM, PARADE RATS; still owed: football club, local paper, pirate radio, TV channel, telephone firm
+- R Every interior designed, never generated (REGIST/D14); 64 rooms as data (BP/data/rooms.json), at least 24 to enter (B04 FIT-P34)
+- R Mickey's is a minicab office with a lit front room and a yard with two ways out (CAN; ENF 4 Oct). Pubs stand, boarded or serving food; the school is closed and empty
+- R Police station: ordinary premises with a back door and a records room (17 to 18 Dec, RUL) > a counter only (B12 d14)
+- R Shops shut one afternoon a week and Sundays, one corner shop always open, never blocking a story step (2 Dec, B12 d49)
+- Built 24 Dec: the whole Hook, one road finished (Back Parade), waiting for his yes before others are dressed. THU/hook. 30 to 34 pictures a second there
+
+## Named people
+
+- R All fourteen principals and thirty regulars: age, face, hair, clothes, voice, lines. production/casting/NAME/SHEET.md, regulars/REGULARS.md; the town's mix from the 1991 census: CASTING.md
+- R Frank Nowak, 32, 5 ft 9, lean, clean-shaven, short dark hair; black lace-up boots (30 Oct). Folder tom-nowak; "Tom" may never be seen or heard. His life before is never told; only Ellis, Alison and Ada ask (1 Dec, CAN)
+- R Sheila 53, bookkeeper; Ron 58, bald, moustache, navy donkey jacket; Darren 25, bleached perm, shell suit, no trainers; Ada 78, set grey hair, overall
+- R Danny Cammack 27, short on top, long behind (never called a mullet), leather blouson, gold; Agar 62, solicitor; Maureen Jensen, the Widow, 57; DS Ellis 40; Alison 30, reporter; Danby 33, a friend, never courted; June 38; Father Walsh 61; Garbutt, the Fixer, 48
+- D Rita 56, Brenda 50, Pauline 44 (dispatcher), Kevin 36 and Terry 52 (drivers): REGULARS.md. Peart, constable Haigh and Jason (20) have no sheet, only BP/data/people
+- R Faces frozen: Ron P2, Sheila S4 with its hair, Darren S6, Frank L1 (30 Sep, 8 Oct, RUL). Stubble for Frank: his to say
+- R Mickey died of his heart at the office; Ron found him; two approved lines about him, others add one small fact (30 Sep; B12 d60). A photograph and the answering machine only
+- R Names for Frank: the new owner, Nowak, Frank, Frankie, by knowing, not liking; Sheila holds his name back (CAN)
+
+## Bodies, hair, hands, clothes, movement
+
+- R MetaHumans, "but not just face": whole bodies (REG 23 Dec 14:56). They may be used in any engine; Epic's own clothes and sample clips only in Unreal. ledger-v2/research/license-allowlist.md
+- M Export body, all joints and true skin, or he looks like a doll. NOTEBOOK.md, Dec-9. Frank 60 of 100, GTA VI 83 (24 Dec, REA/11-NIGHT-REPORT.md)
+- R Hair: strands stay; what passes: production/art/hair-2026-09-29/PASS-LIST.md. N flat cards for main people. PR/hair/HAIR-TEST-RESULT-2026-11-08.md. M Hair in locks won on 24 Dec
+- Hands: nothing solved; a hand on a handle never tested. WWH/A-people.md 2
+- R Clothes: plain, 1990, no trainers, no holes, nobody stiff; judged by him in the game (3 Oct, 19 Nov). RUL
+- N Cuffs sewn in the cloth program, clothes swollen from the skin, hems before shoes. PR/playbook/CLOTHES-2026-11-08.md
+- R Kiln: "iterate on building/fixing/expanding kiln in parallel to building actual characters with it" (REG 24 Dec 08:08) > its pause. N Pleats, 0 of 16 flat: cloth must feel itself (DECISIONS.md, 20 Nov). Never raise its origins
+- Marvelous ended 26 Nov; all 52 projects exported 21 Nov; a month again is his money question (REG 24 Dec 00:22)
+- N Epic's walking clips: 134 of 223 slide over 3 cm. PR/sit-and-turn/WALK-2026-10-25.md. N Whole-body moves from AI film. PR/ai-video-motion/VERDICT-2026-11-11.md
+- M Kimodo ran on his card and on Frank (30 Nov): walk slides 2.8 cm. [wip] PR/motion-amd/RESULT-STAGE-B-2026-11-30.md. One licence unread
+- R The new walk of 23 Dec: "a lot better", then "still weak in general". REG 23 Dec 09:57, 22:13. R Stick back: he steps backwards. R Never films himself (9 Nov)
+- D Walk 1.6 m/s, slow 0.9, run 5.5; no jump, vaults at set places, crouch yes, swimming no. B01 FIT-G4, B07 OUT-08
+- M A stranger looks from 10 m for half a second and away by 2.4 m; who knows something, longer. PR/gaze-and-knowing/SUMMARY-2026-09-28.md. R Body language is part of the game's heart (REGIST/D29)
+
+## Voices, talk, typed talk
+
+- R No voice without his yes; no paid service, no hiring (24, 29 Sep). His ear, 24 Dec 19:39, engine ZONOS3: Sheila 1, Ada 1, Pauline 1, Rita 2, Darren 2, Ron 3, Jason 2, Brenda 1 > Ron p227, Darren p286; Haigh 3, Danny 3 open (same men as Ron, Darren); Peart anew, "female"; the middle take, not the liveliest. ENF. Ada, Ellis, the Widow, June and Walsh need older voices, Alison, Danby and Garbutt any (their sheets)
+- M How to get a feeling: one clip per mood, already in that mood. PR/voice-latency/POCKET-DELIVERY-2026-10-26.md. His blind pick 25 Sep: acted for Ron and Darren, calm for Sheila. Northern voices with consent: PR/casting/notes/voices.md
+- R Frank has no voice. Prepared lines use Epic's mouths from the sound, live ones the loudness (1 Oct). tools/ue/speech_faces.py; PR/talking-face-faults/NOTE.md
+- R What the town says unprompted is written ahead; live talk only when he starts it (24 Sep). A character says only what the simulation knows; rules decide, models only read. CAN, ENF
+- R A line without a voice shows as text (7 Dec). No thinking sound; after 2 s a written line (24 Nov). RUL
+- M Live talk took 2.4 to 2.6 s; invented details 30 per cent, then 7. WWH/C 2, 3
+- M Typed lines: small model 216 of 299, with six examples 274 but 1.4 s, without 0.33 s. PR/local-models/RESULTS.md. Test, never learn from it: production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl. In play on 24 Dec 57, then 65 to 67 of 100 fit (REG 18:42)
+- D A typed line never decides by itself; two meanings get "You what?" (B03 3.6.5, B06 6.7). Words never lay a hand on anybody (REG 24 Dec 18:42)
+- D Four lines and Leave at once (B03 3.6.6); each act reachable from lines as well as by typing (R, 25 Nov)
+- D 1,626 street lines with their rules: CW/lines/lines.json; stage 1's 1,698: production/lane/writing/stage1. R No dashes, dots or stock AI words on screen (17 Dec)
+- R No real name, brand or person in talk; real 1990 news only in bulletins and headlines (7 Dec, CAN)
+
+## Who sees, who tells, lies, police
+
+- R Seven things a witness can catch, five steps of knowing him; memory never wiped; everybody remembers (CAN, REGIST/D25). No reputation number anywhere (REGIST/D11, D34)
+- D Shape at 35 m, mark at 18, face at 8, known man at 25; day 1, lamp 0.7, dark street 0.25, doorway 0.12 (B02 2.2.3)
+- D Talk passes within 6 m, 0.8 a telling, dead under 0.2, cools in 1 to 7 days (B02 2.4). Every person has five dials: nerve, greed, mouth, law, grudge. BP/temper/TEMPER-MODEL.md
+- D Every deed of weight is said to his face within a day (B02 2.4.4). M on 24 Dec: wrong version in 98 of 100 evenings, an alibi exists (REG 19:00)
+- D One rule for each claim, lie, alibi, blame: weighed against what the hearer holds (B12 G03). R A retold deed may be "not quite right" (his yes, 23 Dec) > it only loses (1 Dec, B02 2.4.1). Open: may it make him guiltier
+- R A threat stops the report, never the talk (3 Oct). Neighbours usually report damage on their own street (18 Dec). Ron and Sheila never go to the police. After a deed near people look, some gather, witnesses talk low for an hour (23 Sep)
+- R Arrest needs a signed statement, an officer who saw, or a find (B02 2.6.3); then a short played interview (25 Nov). Nothing ends the game; Frank cannot die; hospital costs days, not money
+- R Officers weigh an offer by their own traits; Ellis £800, then £100 a week (24 Nov, 17 Dec). A constable killed: a murder squad for a week. BP/what-if/LONG-HEAT.md
+
+## Story and endings
+
+- R A living town where he builds a crime empire, above it a light spine, two or three endings, no fixed missions (24 Nov, RUL). Frame and main cast: CAN
+- D Written: 69 cards over seven weeks, 35 scenes, three closes, 25 side stories. production/lane/story/paper/SPINE-CARDS.md, SIDE-CARDS.md, scenes/; rounds 2 and 3 adopted 7 Dec: story/round-3-2026-12/ROUND-3.md
+- R Danny is the opponent; Ron walks in for him only if the bond held; every beat has a fallback; no redemption path (29 Nov, CAN; REGIST/D58). After the close credits, then the town goes on (B07 7.15)
+- R No more paper rounds, "Judge next in play", no aspect under 7.0 (7 Dec). M blind 7.6 overall. Small story calls are the advisor's
+- R Humour: dry British, seaside postcard, never American satire (CAN). Courting: women only, by each one's dials, no marriage (25 Nov)
+
+## Money, the firm, businesses, rivals
+
+- R Clock: 48 real minutes a day, seven weeks from Monday 15 October 1990, about 20 hours of main story (24 Nov)
+- R Rent £45 each Friday; the tin has £27, so eighteen short (2 Dec). Fares few, £2.50 to £3.50, each a person; "This is not a taxi sim game"
+- R Real 1990 prices, bought outright; papered buys need clean money; every holding brings trouble (28 Nov). production/lane/helper/JAFAR-DECISIONS-28-29-NOV.md
+- D The wash: £10 a day, 10 per cent of drivers' fares, 25 of his own. BP/economy/ECONOMY-PASS-2026-12.md (B02 2.7.3 still says 40 and 80)
+- D Five debts, £156 (B02 2.8.1); Rita pays about a third for hot goods (2.7.6); four rungs, held by what he has, no number (2.12.2)
+- D Rivals climb: noticed, visit, pressure, threat, sit-down; none skipped (B02 2.10.1). Fronts run through a named man (2.17). R Robbery of anyone, anywhere, from the start (25 Nov); a bank robbery: open, advice no
+
+## The first evening, the first ten minutes
+
+- R 23 Dec: production/lane/advisor/evening-2026-12/EVENING-1.md, his "A" without Danny's car (first to be added). Must prove: he does something, somebody saw it, the town makes something of it he did not order
+- R 24 Dec 07:46: the evening first, on the joined game, with four additions (paid honest work, the watch bought back for Ron, the car lost when short, people ask back). D It ends on Sheila's last sentence, nothing after
+- D First ten minutes: control within 1.5, hands within 3, something new every 3, no minute without a choice (B07 7.1); a hint only on hesitation, once (B06 6.5); never five minutes empty (B07 7.12)
+
+## What the player may know, screens, buttons
+
+- R 24 Dec 18:22: he need not know what others know, "But he should be able to know everything that frank knows / has seen/heard ... a smart mechanism rather than just a log/ledger." Then: test it, "maybe we do it in a written way but simple", no cigarettes. REG 18:22, 19:23
+- R Other minds are never shown as truth; what people know is learned by asking, listening, watching (2 Sep, REGIST/D12, D33). The Ledger is a notebook, not a corkboard (D37)
+- D A line within 3 s when Frank comes to believe something (B06 6.1.3); notes in Frank's own hand, told apart from guessed; wrong ones struck through, never erased (6.2)
+- R No minimap, marker, arrow or ring; a paper map with Frank only at a sign (24 Nov). No stats, no levels, no difficulty steps, only aids
+- R Look: evening paper, one red. production/design/ui/STYLE-GUIDE.md, all screens in step2. Texts: BP/data/ui-text.json
+- R Camera: 3.1 m behind, feet in frame, 79 degrees walking, 78 in the car (18 Dec) > 86
+- R Buttons, 7 Dec: BP/data/verbs.json; use on Cross, L2 draws. Later words: sprint only while L3 is held (21 Dec) > toggle; fight controls shown on screen (22 Dec); prompts name the pad in his hands (17 Dec)
+- D Saves after every deed; say once that it does (B07 7.8). R Reloading never stopped (REGIST/D35)
+
+## Driving, chases, stolen cars
+
+- R 22 Dec, the driving build: "easily the best piece of work we've ever produced". His loves and eight faults: production/lane/advisor/after-play-2026-12-22/PLAY-NOTES.md. Sound: "that's amazing work" (REG 23 Dec 17:47). Keep both
+- R Fun first, automatic gears that sound manual, slower cars, "this is not gta, there are real consequences for crashing" (21 Dec). A car hurts, never kills; other drivers always brake (CAN); no car leaves the quay (B04 4.2.4)
+- M The jerk came from the eye turning with the wheels. production/lane/advisor/pad-23-dec-evening/GTA6-CLIP.md. Standstills: things made for the first time while he plays
+- N Turning target set too low, then four aids built round it (NOTEBOOK.md, Dec-3). R Bad driving becomes slow talk in the town, never a chore (6 Dec, B12 d51)
+- R Any car may be taken, its driver pulled out: loud, reported (25 Nov). Chases 1 to 3 minutes, no roof routes; D no timer: lost after 7 s unseen (B01 DP5-C01). 24 Dec: rules without a picture, only 10 of 87 caught. THU/chase
+
+## Fighting, guns, sneaking, breaking in
+
+- R Fists knock out, never kill alone; a fall can; aim by facing, no lock-on, no health bar (12 Oct). BP/combat/COMBAT-SYSTEM.md. M A jab lands in 0.22 s. [wip] PR/feel-footage-2026-12/ROWS-FISTS.md
+- R Guns rare and late: a revolver and a sawn-off with birdshot, one shoulder, no scope, no ricochets (Dec, B12 d52 to d57). M Two shots a second, reload 2.7 s: ROWS-GUNS.md. BP/combat/GUNFIGHT-RULES-2026-12.md. R 24 Dec: guns as a one-shot beside the evening
+- N Two men grappling: arms nowhere near the neck (22 Dec, WWH/A 2d)
+- R Every job and beat has three ways: unseen, by talk, by cunning; force always too (25 Nov, B12 G25). Anyone down can be searched; a constable's tunic worn; a building set alight; a man held one night (25 Nov, RUL)
+- D Hiding is standing still in the dark, among people or behind things; watchers have four states (B01 1.4, CS-12). No lock game: a key, a back way or force; search 2 to 5 s (1.6.1, 1.6.2)
+
+## Street life, sound, light, water
+
+- D 63 street scenes by hour, never by dice: BP/data/happenings.json; R pastimes: boxing club, snooker hall, quay fishing, pigeon loft (24 Nov); 12 to 20 people on the parade at busy hours (B02 FIT-G9). R "would feel livelier with more npcs" (23 Dec)
+- M 97 CC0 sounds, remade in minutes: CW/sound/make_sound.py; 38 rules: BP/SOUND-PLAN.md; echo, walls, ducking: [stage] src/sound_hook.js. R CC0 only; his ear decides
+- R One invented radio station, instrumentals first; music only from places, never in a fight; no score yet (2 Dec, B12 d45). Tool: PR/lane/MUSIC-TOOL-2026-12-08.md. His picked small details: B12 d48
+- R Weather: grey base, drizzle, rain, bright spells more often, no fog, forecasts always right. BP/data/light-weather.json, B12 d46, d47
+- R THE LOOK, 22 Dec: four pictures (sun, grey, night, Mickey's inside), private repository ledger-reading, concept-look-2026-12-22. > the Hook sheet, retired; where the blueprint says Hook sheet, read these. Fargo and Peaky Blinders; "a game that needs to be fun, not dirty, boring and depressing". N OpenAI's own drawings; it only relights
+- M Light order: [stage] src/render/effects.js, bloom.js, contact.js; numbers B05 5.12.2; its look was judged 2 and 3 of 10. R Day half a stop brighter (15 Dec) > darker (B05 5.4.1)
+- D Dark corners tell how well Frank is seen (B06 6.1.4). R Night: pools of lamp light, never one orange wash. M Near black at most 45 per cent (B05 5.4.2)
+- M Wet ground is two layers; one film looks like milk. PR/street-wear/WET-GROUND-METHOD-2026-10-29.md; built: [look] src/render/grime.js
+
+## Speed, testing, Unreal
+
+- R 60 pictures a second at 3440 x 1440 on his card, never under 30 (23 Sep, ENF). M 58 to 60 with eight people, drawn at 1920 and enlarged (24 Dec). Measure alone, or say so
+- R Nothing reaches him before AI players rate it good (17 Dec). How they play: THU/PLAYERS.md; machine checks: [stage] harness/playtest (8 of his ten faults; two players 2.5). Never ask of a lab "would you play an hour" (22 Dec)
+- M Blind marks scatter by three; a step needs four and one cause. NOTEBOOK.md, Dec-7
+- R Nothing is multiplied before he approves one complete sample in the game (CLAUDE.md)
+- R The release is made in Unreal (10 Sep, CAN), but no Unreal while the browser prototype is made (22 Dec); it proves the fun and full depth, not AAA looks (23 Dec); Unreal when he says, after the evening. Built once: rules, words, sums cross. M Car code crossed to the last digit: REA/T4-WHAT-CROSSES.md
+- M One long run for what must feel right, steps for what has one right answer. RECIPE.md 9, 10; NOTEBOOK.md, Dec-1 to 33
+
+## Never shown, release, friends, money
+
+- R Never: alcohol, gambling, children, slurs, sexual content, drugs in use, torture, real brands or people. Tobacco yes; blood yes. CAN. No "gossip simulator", first person, multiplayer, crafting, mounts, scopes, explosions, armour, healing items, free fast travel. English only
+- R One full release by the end of 2027; method first, scope last, quality never (7 Dec). Price, demo, page after the prototype; PEGI 18; no achievements
+- R Live talk at release through our own server, a spending stop, written lines after it (24 Sep, RUL)
+- R Friends, 3 January: the whole evening, each his own way; no new parts after 1 January evening; he plays it on 2 January. REG 24 Dec 14:33. Friends before Unreal (21 Nov)
+- R Purchases are his alone; no paid voices, no hardware; total AI cost under today's plan. Work stops at 90 per cent of the week (24 Dec 08:46). Licences are never his question. RUL
+
+## How he wants to be spoken to and asked
+
+- R Plain words, short; one question with a recommendation, the page or picture first (7 Dec). CLAUDE.md
+- R Say first what was already decided; his later word wins; old rulings may be questioned, with a reason
+- R Every answer about a system ends with what a player will try there that is not designed yet (6 Dec)
+- R The advisor advises; sessions build (22 Dec). Never ask for what he already gave. Prompts, if any, in full in the chat, no links (21 Dec)
+- R Never the fault finder: AI players before him. No options before the evidence (22 Dec 12:50). Small story and detail calls are not his
+- R Updates reach him as a message he sees, with the time; silent at night. The Meridian page is always current (12 Dec)

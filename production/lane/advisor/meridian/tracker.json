@@ -1,8 +1,18 @@
 {
  "shape": 2,
- "updated": "2026-12-24T19:30+01:00",
+ "updated": "2026-12-24T19:40+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
+  {
+   "where": "pc",
+   "state": "waiting",
+   "wait": "after the voices, tonight at about two",
+   "steps": [
+    "1.2"
+   ],
+   "name": "Voices, second round",
+   "what": "New voices for Mr Peart, the constable and Danny on a small page for Friday morning; the rest of the lines recorded."
+  },
   {
    "where": "cloud",
    "state": "done",
@@ -98,7 +108,7 @@
     "1.2"
    ],
    "name": "Voices",
-   "what": "The page with three voices each is yours to hear. Darren and Ron are recorded, as proposals.",
+   "what": "You chose. Eight people are settled and are being recorded. Mr Peart gets new voices, they sounded like a woman; the constable and Danny get new ones to compare, because they share a speaker with Ron and Darren.",
    "at": "2026-12-24T10:04"
   },
   {

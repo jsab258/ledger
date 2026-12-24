@@ -122,3 +122,13 @@ Lessons of the autumn, branch lane-2026-11:
 4. A garment passed every count and broke in the game: arms up, stride and sitting, seen in the game beside the last good one, before you call it won (same file).
 5. What is seen at talking distance: outline, shoulder, lapel, length, sheen; stitches hardly (production/art/clothing/RUBRIC.md).
 6. For Ada, Rita and Danny the casting sheets bind, not the short lines in your order: production/casting. Danny's is a soft blouson.
+
+## voices2 (job 14, after voices)
+
+1. No voice without his yes (RULINGS-ENFORCED.md). His choice of 24 December 19:39 replaces the older casting (Sheila p267 stays, Ron p227 and Darren p286 go).
+2. How a feeling gets into a voice: one clip for each mood, already in that mood (production/research/voice-latency/POCKET-DELIVERY-2026-10-26.md). In September he picked the calm Sheila blind four times out of four.
+3. The volunteers are 18 to 38 years old: production/research/voice-alternatives-2026-09-24/vctk-inventory.json. Northern men with signed consent, OpenSLR 83: production/research/casting/notes/voices.md, 1a; share-alike, so only if none of ours will do, and named in the report.
+4. Accent: a run over 3 seconds or half of the take (ACCENT-WINDOWS-2026-09-29.md), each voice against its own volunteer.
+5. Every word compared; a lost "I" once passed (NOTEBOOK.md, 26 October). Keep every line as WAV: the mouths are made from it (tools/ue/speech_faces.py).
+6. A line without a voice shows as text (his word, 7 December): so nothing waits for you.
+
