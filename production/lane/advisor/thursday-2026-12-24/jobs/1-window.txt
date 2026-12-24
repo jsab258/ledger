@@ -19,6 +19,6 @@ MEASURE after every part: 60 pictures a second on 3440 x 1440 as the game is set
 
 JUDGE after 3 and after 4: two fresh players who know nothing, by pad, from the picture alone. Ask: what happened, who saw you, what now, where were you lost. Mend what both name.
 
-He plays it alone, about Saturday. So keep a build that starts at every step (builds\, the last three only), and write into STATE.md after each part, in three lines: what can be played now, what is rough, what comes next.
+He plays it alone, about Saturday. Keep the last three builds that start, and write STATE.md after each part: what can be played, what is rough, what comes next.
 
 HOUSE RULES. At most three helpers. One game window at a time; other sessions use the PC too, so measure speed only when no other window runs, and say so. Stay above 15 GB free on C:; delete only files you made yourself in this folder, never through a link or junction. Never open a folder named keys. I allow in this folder: npm and pip packages, ffmpeg, your own Blender and Chrome. Nothing paid, no accounts, no system installs. Push nothing.
