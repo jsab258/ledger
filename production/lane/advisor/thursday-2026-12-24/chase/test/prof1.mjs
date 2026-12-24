@@ -1,0 +1,1 @@
+import { run } from './run.mjs'; for (const [k, s] of [['fast', 5], ['novice', 6]]) { const t = performance.now(), r = run({ name: 'quarter', kind: k, seed: s, most: 100 }); console.log(k, r.T.t.toFixed(0), 's in', ((performance.now() - t) / 1000).toFixed(1)); }

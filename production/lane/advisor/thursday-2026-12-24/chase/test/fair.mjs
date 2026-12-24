@@ -1,0 +1,14 @@
+// Did the police ever know something they could not? Two towns run alike. At a moment when nobody sees or hears Frank, he is taken away in one of them and set down somewhere else, out of sight.
+// From then on, as long as nobody sees or hears him in either town, both pandas must do exactly the same, step for step. If they differ, something leaked.
+import { world, begin, DT } from './world.mjs'; const [from = 1, to = 12, name = 'quarter', hour = 20] = process.argv.slice(2);
+const make = (seed, kind) => { const T = world({ name, seed, hour: +hour, walkers: 0, traffic: false }); T.chase.R = structuredClone(T.chase.R); T.chase.R.police.called = 0; const bot = begin(T, kind, seed); T.steps = 0; return { T, bot }; };
+const go = (A, still) => { const { T, bot } = A; let pad = { steer: 0, throttle: 0, brake: 0, handbrake: 1 }; if (!still) { pad = bot.step(DT); T.lamps = bot.lamps; if (!bot.engine && T.car.engineOn) T.car.stopEngine(); } T.step(pad); if (++T.steps === 240) T.go(); };
+const sig = T => T.chase.crews.map(c => c.car.gone ? '' : [c.car.x, c.car.z, c.car.yaw, c.car.car.vx, c.drv.pad.steer, c.drv.pad.throttle, c.drv.pad.brake, c.s.role, c.s.tactic, c.s.gaze].join()).join('|') + T.chase.s.phase;
+let tests = 0, secs = 0, leaks = 0, none = 0; for (let seed = +from; seed <= +to; seed++) for (const kind of ['fast', 'hides']) {
+  const A = make(seed, kind), B = make(seed, kind); let cut = false, held = 0; for (let i = 0; i < 260 * 120; i++) {
+    go(A, false); if (!cut) { go(B, false); const s = A.T.chase.s; if (s.phase === 'chase' && s.unseen > 1.0 || s.phase === 'search' && s.unseen > 1) { // now he is somewhere else in B
+        const C = B.T.chase, car = B.T.car, L = []; for (const e of C.net.edges) if (!e.yard) for (let q = 10; q < e.len; q += 20) { const o = C.net.at(e, q, {}); if (Math.hypot(o.x - car.x, o.z - car.z) > 120) L.push([o.x + o.hz * 2, o.z - o.hx * 2, Math.atan2(o.hx, o.hz)]); } const hid = L.filter(q => C.crews.every(c => { if (c.car.gone) return true; const e = C.eyeOf(c); return C.W.ray(e.x, e.y, e.z, q[0], C.L.height(q[0], q[1]) + 1.2, q[1], .02) < .97; })); if (!hid.length) continue; const q = hid[(seed * 7) % hid.length]; car.place(...q); car.stopEngine(); car.shell.place(car.x, car.z, car.yaw); cut = true; tests++; }
+    } else { go(B, true); if (A.T.chase.anySee || B.T.chase.anySee) break; const heard = c => c.s.q.some(q => q.how !== 'radio'); if (A.T.chase.crews.some(heard) || B.T.chase.crews.some(heard)) break; held += DT; if (sig(A.T) !== sig(B.T)) { leaks++; console.log('LEAK', kind, seed, 'at', A.T.t.toFixed(2), 'after', held.toFixed(2), 's\n ', sig(A.T).slice(0, 220), '\n ', sig(B.T).slice(0, 220)); break; } if (held > 60) break; }
+    if (A.T.chase.s.results.length) break; }
+  if (!cut) none++; secs += held; }
+console.log(`${tests} exchanges, ${none} chases without a moment out of sight, ${secs.toFixed(0)} s compared step for step, ${leaks} leaks`); process.exit(leaks ? 1 : 0);

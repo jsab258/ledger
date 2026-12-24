@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-24T11:07+01:00",
+ "updated": "2026-12-24T12:18+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
@@ -103,24 +103,24 @@
   },
   {
    "where": "cloud",
-   "state": "running",
-   "at": "2026-12-24T07:49",
+   "state": "done",
+   "at": "2026-12-24T12:33",
    "steps": [
     "2.2"
    ],
    "name": "The town's own rules",
-   "what": "Our town takes over the evening's rules; people must meet before they can tell."
+   "what": "Our town now carries the evening's rules, and people must meet before they can tell. Joining it to the game is a job of its own after Monday."
   },
   {
    "where": "cloud",
-   "state": "running",
-   "at": "2026-12-24T08:23",
+   "state": "done",
+   "at": "2026-12-24T12:30",
    "steps": [
     "3.2",
     "3.3"
    ],
    "name": "Stolen cars and police",
-   "what": "Taking a car, being stopped, being chased, on the real driving, still without a picture."
+   "what": "Police stop you, chase you, call a second car and search, on the real driving, without a picture yet. They still catch too few: 10 of 87 who fled. Next, after Monday: a stronger chase, then into the game."
   },
   {
    "where": "cloud",

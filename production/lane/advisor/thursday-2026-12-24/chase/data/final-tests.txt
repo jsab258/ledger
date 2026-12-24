@@ -1,0 +1,82 @@
+== test/course.mjs
+ok   25 mph past the panda: nothing: calm
+ok   35 mph: they look and take the number, no stop: calm number E412 TKL
+ok   45 mph: lamp, order, he pulls in, a word, waved on: calm,signal,stopped,calm {"how":"stopped","t":84.6,"secs":35.1,"causes":["speed"],"plate":true,"face":true}
+ok     in this order: horns, window, caution, go on: car_plate ctl_nothing car_speeder car_stopping pull_over window pc_check ctl_nothing caution wave_on
+ok     under two minutes: 52 s
+ok   no lamps after dark: stopped: calm,signal,stopped
+ok   runs into a parked car in their sight: they want him: signal
+ok   a car on the list, driving well: number read, then stopped: calm,signal,stopped
+ok   the same car, nobody has reported it: they pass: calm
+ok   and if he pulls in with it, it ends at the kerb with his collar felt: {"how":"caught","note":"at the stop","t":38.3,"secs":0,"search":0,"causes":["car_taken"],"plate":true,"face":true}
+ok   a crash round the corner: heard, not seen; they come to look: goto ["heard"]
+ok   records: every hold names an event, a rung and how it was got: 2 holds, speed,fled
+12 ok, 0 failed
+== test/misuse.mjs
+ok   one long step after a halt (dt .05)  0.8 s
+ok   theft: away in the middle, a police car, a car already gone, two alarms  0.4 s
+ok   theft with no owners and no homes at all  0.4 s
+ok   two hours with nothing the matter: nothing grows 8938 to 11286 characters 6.9 s
+ok   a layout with a single road calm 0.3 s
+all well
+== test/break.mjs quarter
+ok   never faster than 8 mph, never stops           48 s caught caught after 29 
+ok   never faster than 8 mph, never stops           120 s caught caught after 101.6 
+ok   stops, drives off when the hand is at the door, again and again 35 s caught caught after 28.1 baited 454
+ok   stops, drives off when the hand is at the door, again and again 19 s caught caught after 12.2 baited 144
+ok   backwards all the time                         186 s calm letgo (danger) after 123.8 
+ok   backwards all the time                         104 s caught caught after 85.5 
+ok   round and round a parked car on foot           28 s caught caught after 21.5 
+ok   round and round a parked car on foot           14 s caught caught after 7.2 
+ok   leaves the car across the road and stands behind a wall 105 s calm lost after 18.9 
+ok   leaves the car across the road and stands behind a wall 20 s caught caught after 13.3 
+ok   runs the constable over whenever he gets out   24 s caught caught after 17.1 struck 0, men at once 1
+ok   runs the constable over whenever he gets out   20 s caught caught after 13.7 struck 0, men at once 1
+ok   into the same corner of a yard, lamps out, three minutes 89 s calm edge after 82.1 
+ok   into the same corner of a yard, lamps out, three minutes 182 s calm lost after 80.8 
+ok   nothing at all: stands where the lamp finds him 41 s calm stopped after 33.5 
+ok   nothing at all: stands where the lamp finds him 43 s calm stopped after 36 
+ok   turns the engine off and rolls                 25 s caught caught after 18.7 
+ok   turns the engine off and rolls                 18 s caught caught after 11.6 
+ok   over the edge and back                         49 s calm edge (unseen) after 2.1 first edge
+ok   over the edge and back                         49 s calm edge (unseen) after 2.4 first edge
+all ended
+== test/monkey.mjs 1 6 quarter 200 12
+20 minutes of play, 12 ends {"caught":12}, longest chase 77 s, slowest step 122.4 ms
+no fault
+== test/monkey.mjs 21 28 block 200 12
+27 minutes of play, 22 ends {"caught":20,"lost":2}, longest chase 61 s, slowest step 117.2 ms
+no fault
+== test/fair.mjs 31 40 quarter
+16 exchanges, 4 chases without a moment out of sight, 84 s compared step for step, 0 leaks
+== test/fair.mjs 1 8 block
+14 exchanges, 2 chases without a moment out of sight, 42 s compared step for step, 0 leaks
+== test/saves.mjs
+off after 20 s: reckless 1 saved at 10.0: Frank 2.69 m, panda 2.63 m, chase / chase
+off after 10 s: reckless 1 saved at 91.0: Frank 2.30 m, panda 1.81 m, caught / chase
+off after 6 s: givesUp 3 saved at 66.0: Frank 0.00 m, panda 0.00 m, caught / chase
+off after 20 s: novice 4 saved at 40.0: Frank 0.30 m, panda 9.91 m, chase / chase
+off after 20 s: novice 4 saved at 148.0: Frank 2.46 m, panda 4.04 m, chase / chase
+off after 6 s: careful 5 saved at 36.0: Frank 0.00 m, panda 0.00 m, calm / stopped
+off after 7 s: fast 6 saved at 10.0: Frank 0.00 m, panda 0.02 m, caught / chase
+23 saves ({"chase":18,"search":3,"signal":1,"stopped":1}), 7 went on differently, biggest save 43 KB
+== test/slip.mjs
+walks: lost, left at 73, over at 147, panda as near as 87 m | lost (left the car), left at 147, over at 156, panda as near as 30 m | lost (left the car), left at 150, over at 174, panda as near as 52 m | lost (left the car), left at 68, over at 77, panda as near as 31 m
+seen: caught, left at 14, over at 20, panda as near as 8 m | caught, left at 15, over at 21, panda as near as 9 m | caught, left at 14, over at 22, panda as near as 9 m | caught, left at 15, over at 21, panda as near as 8 m
+other car: lost, left at 73, over at 147, panda as near as 3 m | edge (unseen), left at 147, over at 225, panda as near as 2 m | lost, left at 150, over at 205, panda as near as 99 m | lost, left at 68, over at 118, panda as near as 52 m
+== test/onfoot.mjs 6
+1 none chase undefined s search undefined | 2 caught chase 121.5 s search 17.5 | 3 caught chase 12.5 s search 0 | 4 lost chase 35.6 s search 116.3 | 5 lost chase 6.1 s search 0 | 6 none chase undefined s search undefined
+{"none":2,"caught":2,"lost":2}
+== test/blocked.mjs 4
+1 114 s stuck 3 moves 7 shut {"e":4,"s":27.428617616596632,"t":19.849999999999515} 133 -59
+2 122 s stuck 3 moves 7 shut {"e":4,"s":28.957840232161033,"t":23.6499999999993} 133 2
+3 111 s stuck 4 moves 7 shut {"e":4,"s":27.528710320734522,"t":19.899999999999512} 134 -59
+4 121 s stuck 4 moves 8 shut {"e":4,"s":28.807704282460257,"t":22.799999999999347} 133 2
+ok
+== test/two.mjs
+    1 stands across 75 s at 232 0 he is 138 m away
+1 lost 83.8 hard 0 {"0:chase":0,"0:tail":75,"1:chase":0,"1:tail":1,"1:hunt":48,"0:hunt":9,"1:cut":26}
+2 lost 100.6 hard 0 {"0:chase":0,"0:tail":90,"1:chase":0,"1:tail":1,"1:hunt":70,"1:cut":20,"0:hunt":11}
+    3 stands across 24 s at 192 -350 he is 107 m away
+3 lost 111 hard 0 {"0:chase":0,"0:tail":85,"1:chase":0,"1:tail":23,"1:hunt":27,"1:cut":53,"0:hunt":26,"1:meet":0,"1:face":1}
+4 lost 58.8 hard 0 {"0:chase":0,"0:tail":51,"1:chase":0,"1:tail":1,"1:hunt":40,"1:cut":10,"0:hunt":7}

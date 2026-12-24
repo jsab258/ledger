@@ -1,0 +1,6 @@
+block
+   calm    one step: average 0.359 ms, one in a hundred over 8.41 ms, worst 66.8 | one picture at 60 (two steps): average 0.719 one in a hundred over 13.33
+   signal  one step: average 0.495 ms, one in a hundred over 12.40 ms, worst 59.4 | one picture at 60 (two steps): average 1.056 one in a hundred over 17.33
+   one     one step: average 0.508 ms, one in a hundred over 12.27 ms, worst 72.4 | one picture at 60 (two steps): average 1.017 one in a hundred over 16.81
+   two     one step: average 0.879 ms, one in a hundred over 16.61 ms, worst 73.5 | one picture at 60 (two steps): average 1.758 one in a hundred over 23.14
+   search  one step: average 0.751 ms, one in a hundred over 16.37 ms, worst 93.9 | one picture at 60 (two steps): average 1.501 one in a hundred over 20.71
