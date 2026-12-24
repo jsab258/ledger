@@ -4,17 +4,17 @@ Stopped on 24 December, 18.30, on order. No page, table or film is asked for any
 
 ## What holds
 
-- **Who saw, who was told, by whom, what changed on the way**: `facts.js` reads it out of the rules' own saved state. `node check/facts-proof.mjs 400` goes back to the raw records by another road: 17,778 rows, 10,940 tellings, 3,810 with something wrong in them, none unproved; of 17,778 rows spoilt on purpose all were caught.
+- **Who saw, who was told, by whom, what changed on the way**: `facts.js` reads it out of the rules' own saved state. `node check/facts-proof.mjs 400` goes back to the raw records by another road: 17,858 rows, 10,989 tellings, 3,820 with something wrong in them, none unproved; every row was spoilt once on purpose and every one was caught.
 - **The evening written down while it is played**: `record.js`. `begun()` at the start, `noted()` after every step. It asks the rules for nothing and changes nothing.
 - **A new evening by one button, with a name**: N on the keys, Y on the pad. The page gives back `{ what: 'new', name }` and fires `evening:new`. Names by typing or letter by letter with the pad (`index.js`, `name.js`, `pad.js`).
 - **The old ones kept**: `store.js`, with export to a file and back; it works when the browser keeps nothing, throws, is full or holds rubbish.
-- **Six example evenings** by players who behave differently (`example/`), and evenings by chance (`check/chance.mjs`).
+- **Six example evenings** by players who behave differently (`example/`), and evenings by chance (`check/chance.mjs`). `example/evenings.json` was made with the rules of 17a67e60; with today's rules Mirjam's evening breaks off (see COMES-BACK.md, last part), so do not make them anew before that is mended.
 - `after.html` opens by a double click. It still shows the cash book, which is out.
 
 ## What does not hold
 
-- **The cash book as it stands now is not proved.** It was rewritten after three strangers had read it, and `check/proof.mjs` was not. Commit 85a3d890 is the last one whose sentences are all proved (17,719 sentences, none open; of 6,025 spoilt ones 6,016 caught). `tell.js`, `end.js`, `sides.js`, `table.js`, `style.js`, `leaf.js` can go; `facts.js` and `words.js` stand without them.
-- `check/look.mjs` still reports ten faults, all on the cash book's pages or in the test itself: it writes a name with ë, which the test browser sends without a key press.
+- **The cash book as it stands now is not proved.** It was rewritten after three strangers had read it, and `check/proof.mjs` was not. Commit 5fee0788 has the last version whose sentences were all proved, with the rules of 17a67e60 (17,719 sentences, none open; of 6,025 spoilt ones 6,016 caught). `tell.js`, `end.js`, `sides.js`, `table.js` can go once `index.js` no longer calls them; `facts.js` and `words.js` stand without them.
+- `check/look.mjs` reported nine faults on the cash book's pages when last run; they were left. The tenth was the test's own: it wrote a name with ë, which the test browser sends without a key press.
 - `draft/bank.js`: 245 sentences for the scenes that were called off. Never tried, never proved, used by nothing.
 - Not written, because what they belonged to was stopped: JOIN.md, MISSING.md, REPORT.md, VOICES-NEW.txt.
 

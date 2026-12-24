@@ -154,7 +154,10 @@ if (isMain) {
   const many = Number(process.argv[2] || 400), from = Number(process.argv[3] || 1000), all = [];
   for (let i = 0; i < many; i++) { const kind = KIND_NAMES[i % KIND_NAMES.length]; all.push(Object.assign(look(byChance(kind, from + i)), { name: kind + ' ' + (from + i) })); }
   const SEEDS = { runs: ['Elif', 41], pays: ['Jonas', 41], decent: ['Priya', 43], bully: ['Marek', 41], nothing: ['Luca', 45], types: ['Mirjam', 41] };
-  const six = Object.keys(SEEDS).map((k) => Object.assign(look(example(k, SEEDS[k][1])), { name: SEEDS[k][0] }));
+  const six = [];
+  for (const k in SEEDS) {
+    try { six.push(Object.assign(look(example(k, SEEDS[k][1])), { name: SEEDS[k][0] })); } catch (e) { console.log(SEEDS[k][0] + '\'s evening cannot be played to its end: ' + e.message); }
+  }
   report('BY CHANCE', all);
   report('THE SIX', six);
   console.log('\n=== the six, one by one');
