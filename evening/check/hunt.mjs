@@ -68,7 +68,7 @@ if (args.includes('--scenes')) {
   const waiting = Object.keys(L).filter((id) => !book.lines[id] && (book.waiting || []).includes(id));
   for (const id in L) if (!book.lines[id]) { if (!waiting.includes(id)) lost.push(id + ': no evening'); } else (evenings[JSON.stringify(book.lines[id])] = evenings[JSON.stringify(book.lines[id])] || []).push(id);
   for (const k in evenings) {
-    const r = JSON.parse(k), e = r[0] !== 'said' && r[2] && !L[r[2]] ? null : play(r);
+    const r = JSON.parse(k), e = r[0] !== 'said' && r[2] && !L[r[2].replace(/^2:/, '')] ? null : play(r);
     for (const id of evenings[k]) if (!e || !e.S.said[id]) lost.push(`${id}: no longer said by ${r.join(' ')}`);
   }
   if (args.includes('--mend')) {

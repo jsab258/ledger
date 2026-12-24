@@ -327,7 +327,7 @@ export const HARD = {
 for (const id in WAYS) if (HARD[id]) delete WAYS[id]; else HARD[id] = WAYS[id];
 export function hard(id, seed) {
   const e = new Evening(seed);
-  const way = SINGLE[id] || WAYS[id] || HARD[id];
+  const way = id.startsWith('2:') ? SECOND[id.slice('2:'.length)] : SINGLE[id] || WAYS[id] || HARD[id]; // 2: the way of the second round, where there are two
   (Array.isArray(way) ? way[(seed - 1) % way.length] : way)(e);
   return { S: e.S, out: e.all };
 }
