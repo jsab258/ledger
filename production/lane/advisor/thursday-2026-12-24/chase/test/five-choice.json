@@ -1,1 +1,42 @@
-[{"street":"quarter","kind":"good","seed":4,"hour":20,"title":"trial","text":"trial"}]
+[
+ {
+  "street": "quarter",
+  "kind": "good",
+  "seed": 513,
+  "hour": 20,
+  "title": "Away, but they have his number",
+  "text": "A good driver, eight in the evening, too fast. He loses them after a little over a minute, even though a second car has come and stands across North Road. But they read his number in the first seconds. This is how it mostly ends for somebody who gets away: the chase is won, and at ten the next morning a constable stands at his door."
+ },
+ {
+  "street": "quarter",
+  "kind": "ordinary",
+  "seed": 34,
+  "hour": 20,
+  "title": "The car across the road",
+  "text": "An ordinary driver. He makes no great mistake, and the first car alone would hardly get him. The second car needs almost a minute to get here. Then it does not drive behind him: it asks itself where he has to come by, is there first, and stands across the road. The first time he gets round it. The second time he does not."
+ },
+ {
+  "street": "quarter",
+  "kind": "panics",
+  "seed": 32,
+  "hour": 14,
+  "title": "He loses his head",
+  "text": "By day, and somebody who panics: foot down all the time, brakes in the wrong place, hits a parked car after half a minute. No second car is free, and none is needed. The first one is close enough to be at his door before he gets going again."
+ },
+ {
+  "street": "block",
+  "kind": "trick stop, they get out, off, corner, out and away; if they have him, run on and never stand",
+  "seed": 3,
+  "hour": 14,
+  "title": "Out of the car and running",
+  "text": "The street as it is in the game now. He pulls in, waits until the constable is out, drives off, turns two corners, leaves the car and goes on by foot. They find it empty with the bonnet still warm and know that he cannot be far. The car is quicker than he is: it drives past him, and one of them gets out in front of him."
+ },
+ {
+  "street": "quarter",
+  "kind": "good",
+  "seed": 18,
+  "hour": 14,
+  "title": "Away, and nobody comes",
+  "text": "The rare one. A good driver by day, no second car is free at first, and they never get near enough to read his number. They lose him three times and find him twice. The third time he stays where nobody sees him, and the next morning nobody comes."
+ }
+]
