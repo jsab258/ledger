@@ -2,7 +2,7 @@
 
 Save this text as BRIEF.md, read it again after every summary; keep NOTES.md. First of all read your block in ..\SOLVED.md; it binds you.
 
-LEDGER, a third-person crime game in a British port town, October 1990. Guns are rare here and heavy: two in the whole game, a worn six-shot revolver and a sawn-off shotgun, invented makes. One shot frightens a street, brings the police and stays with the man who fired. Few rounds, short, frightening; and superb in the hand.
+LEDGER, a third-person crime game in a British port town, October 1990. Guns are rare here and heavy: two in the whole game, a worn six-shot revolver and a sawn-off shotgun, invented makes. One shot frightens a street, brings the police and stays with the man who fired. Few rounds, short; superb in the hand.
 
 START from the newest game (..\evening if it starts, else ..\window): copy assets, docs, evening, game, mocap, tools. Frank, his movement, the people, the light and the sound are there: nothing is built twice. Read first, github.com/jsab258/ledger: branch lane-2026-11, production/lane/blueprint/combat; branch wip, production/research/feel-footage-2026-12/ROWS-GUNS.md. Where play proves a rule wrong, change it and say so.
 
@@ -13,7 +13,7 @@ BUILD an empty wharf yard with a shed, two cars, walls, crates, light and dark, 
 2. Menace: a man at gunpoint gives up, runs, or reaches for his own, by his nerve; no shot needed; he remembers
 3. The fight: two armed men who take cover, move, shout, count Frank's shots, give up or flee; Frank uses cover, moves, blind fires, can yield; he never dies, he goes down
 4. The one shot: fired in the yard, heard in the street: windows light up, people run, freeze, telephone; a constable without a gun comes, stops and keeps people back
-Hits show: the man holds the place, drops things, limps, lies, is helped. Blood sparse, no parts, no slow motion, no score, no markers. Glass, wood, brick, tin and car bodies each take a shot in their own way, in picture and sound. Aim by pad: L2, R2, right stick; the help it gives is small, measured and can be switched off. All numbers in guns.json, the sums apart from the picture, so it can go into the town and into Unreal.
+Hits show: the man holds the place, drops things, limps, lies, is helped. Blood sparse, no parts, no slow motion, no score, no markers. Glass, wood, brick, tin and car bodies each take a shot in their own way, in picture and sound. Aim by pad: L2, R2, right stick; the help it gives is small, measured and can be switched off. All numbers in guns.json, one block a gun (two more guns will come), the sums apart from the picture, so it can go into the town and into Unreal.
 
 PLAY AND FIX. Every hour film your own build, measure it with the same tool as their clips, put both side by side, close the widest gaps first; then a round as ..\PLAYERS.md says (read it first): eyes, hands, breaker. Trust them over your checks: what two share beats a target.
 

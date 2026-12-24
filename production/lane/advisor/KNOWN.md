@@ -150,7 +150,7 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 ## Fighting, guns, sneaking, breaking in
 
 - R Fists knock out, never kill alone; a fall can; aim by facing, no lock-on, no health bar (12 Oct). BP/combat/COMBAT-SYSTEM.md. M A jab lands in 0.22 s. [wip] PR/feel-footage-2026-12/ROWS-FISTS.md
-- R Guns rare and late: a revolver and a sawn-off with birdshot, one shoulder, no scope, no ricochets (Dec, B12 d52 to d57). M Two shots a second, reload 2.7 s: ROWS-GUNS.md. BP/combat/GUNFIGHT-RULES-2026-12.md. R 24 Dec: guns as a one-shot beside the evening
+- R Guns rare and late: a revolver and a sawn-off with birdshot, one shoulder, no scope, no ricochets (Dec, B12 d52 to d57). M Two shots a second, reload 2.7 s: ROWS-GUNS.md. BP/combat/GUNFIGHT-RULES-2026-12.md. R 24 Dec: guns as a one-shot beside the evening; 21:02 two kinds are "thin", more later, "has to match canon". First choice from the approved July five: a .22 target pistol and a heavy war pistol that drops cases; no silencer, no rifles (main:game-design/weapons-spec.md 5.2; B12 d56)
 - N Two men grappling: arms nowhere near the neck (22 Dec, WWH/A 2d)
 - R Every job and beat has three ways: unseen, by talk, by cunning; force always too (25 Nov, B12 G25). Anyone down can be searched; a constable's tunic worn; a building set alight; a man held one night (25 Nov, RUL)
 - D Hiding is standing still in the dark, among people or behind things; watchers have four states (B01 1.4, CS-12). No lock game: a key, a back way or force; search 2 to 5 s (1.6.1, 1.6.2)
