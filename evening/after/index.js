@@ -73,11 +73,15 @@ function opens(root, draw, o) {
     if (H.D.leaves[H.at + by]) show(H.at + by);
   };
   H.finish = () => (writer && !writer.done ? (writer.finish(), true) : false);
-  H.end = (result) => {
+  // deaf from here on: it has been left for another page, or is over
+  H.leave = () => {
     ears.stop();
     win.removeEventListener('resize', again);
     if (watch) watch.disconnect();
     clearTimeout(timer);
+  };
+  H.end = (result) => {
+    H.leave();
     done(result);
   };
   H.close = () => {
@@ -166,9 +170,9 @@ export function showEnd(root, evening, others, options) {
 }
 // One page gives way to the next: whoever waits for the first is told what comes of the last.
 function showAgain(h, then) {
-  then.next.then((r) => h.end(r));
+  h.leave();
   h.R.box.remove();
-  h.stop && h.stop();
+  then.next.then((r) => h.end(r));
 }
 
 // ---------- evenings side by side ----------

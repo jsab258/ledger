@@ -26,7 +26,8 @@ export const names = (list, f) => {
   return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
 };
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-export const count = (n) => (n < NUMBERS.length ? NUMBERS[n] : n % 10 === 0 && n === 30 ? 'thirty' : String(n));
+const TENS = { 2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty', 6: 'sixty' };
+export const count = (n) => (n < NUMBERS.length ? NUMBERS[n] : n < 70 ? TENS[Math.floor(n / 10)] + (n % 10 ? '-' + NUMBERS[n % 10] : '') : String(n));
 
 // ---------- the hour, as the clock over the door has it ----------
 const DAY = 1440;

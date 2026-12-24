@@ -10,21 +10,21 @@ export function endLeaves(book, evening, unit) {
   const P = pages(evening), leaves = [];
   let folio = 62;
   // ---------- the first leaf: what became of it ----------
-  if (P.main) leaves.push(accountLeaf(book, P, folio, unit));
+  if (P.main) leaves.push(P.wide ? accountLeaf(book, P, folio, unit) : narrowLeaf(book, P, folio, unit));
   folio += 2;
   // ---------- what he did, and what went on without him ----------
-  const second = leaf(book, [186, 712, 816]), l = page(second, 'left', folio), r = page(second, 'right', folio + 1);
+  const second = leaf(book, [196, 712, 816]), l = page(second, 'left', folio), r = page(second, 'right', folio + 1);
   l.head.append(wet(el('span', '', (P.name ? P.name + ', ' : '') + 'Wednesday 17 October 1990')));
   dayBook(l.body, P, unit);
   r.head.append(wet(el('span', 'pencil', 'What he never knew')));
-  const never = P.unseen.filter((x) => x.ink === 'pencil'), saw = P.unseen.filter((x) => x.ink !== 'pencil'), blocks = [];
+  const never = P.unseen, blocks = [];
   const block = (title, lines, cls) => {
     if (lines.length) blocks.push([sub(title, cls), ...lines]);
   };
   if (never.length) blocks.push(never.map(asLine));
-  for (const w of P.words) block('What he said, and how it came back', w.map(asLine));
+  if (P.wide) for (const w of P.words) block('What he said, and how it came back', w.map(asLine));
   block('Who kept quiet', P.quiet.map(asLine));
-  block('What it cost him', P.cost.concat(saw, P.watch ? [P.watch] : []).map(asLine));
+  block('Where it left him', P.cost.concat(P.watch ? [P.watch] : []).map(asLine));
   if (P.going.length) {
     const line = (a, b, c, cls) => {
       const r = el('div', 'after-line after-round ' + cls);
@@ -40,7 +40,10 @@ export function endLeaves(book, evening, unit) {
   for (let guard = 0; blocks.length && guard < 6; guard++) {
     const third = leaf(book), a = page(third, 'left', folio), b = page(third, 'right', folio + 1);
     folio += 2;
+    // the last block of three goes over the fold, so that neither page is bare
+    const over = blocks.length > 2 ? blocks.splice(-1) : [];
     lay(a.body, blocks, unit);
+    blocks.push(...over);
     if (blocks.length) lay(b.body, blocks, unit);
     leaves.push({ l: third, title: 'The rest' });
   }
@@ -122,7 +125,7 @@ function dayBook(body, P, unit) {
 
 // ---------- the account, across both pages ----------
 function accountLeaf(book, P, folio, unit) {
-  const A = P.main, right = [], F = P.F;
+  const A = P.main, right = [];
   let x = X.right;
   for (const c of A.cols) {
     right.push({ c, x });
@@ -157,11 +160,9 @@ function accountLeaf(book, P, folio, unit) {
     table.append(wet(e, chars));
     return e;
   };
-  const did = { window: 'put the window in', blow: 'did it', want: 'said it, on the rank', crash: 'was driving', wire: 'pulled it out of the wall' }[A.kind];
-  const own = F.event(A.account.events[0].id).by === 'frank';
   put(0, X.time, stamp(A.min), 'ink');
-  put(0, X.name, own ? 'Frank' : 'Danny Cammack', 'ink');
-  if (did && own) put(0, X.how, did, 'ink');
+  put(0, X.name, A.deed.name, 'ink');
+  put(0, X.how, A.deed.detail, 'ink');
   for (const r of right) put(0, r.x, A.truth[r.c], 'ink');
   n = 1;
   let day = A.min >= 1440 ? 'Thu' : 'Wed';
@@ -187,25 +188,7 @@ function accountLeaf(book, P, folio, unit) {
     }
     n += r.then ? 2 : 1;
   }
-  // from whose row to whose: a stroke of the pen down the margin
-  const arcs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  arcs.setAttribute('class', 'after-arcs');
-  arcs.setAttribute('viewBox', '0 0 100 1000');
-  arcs.style.cssText = 'width:' + u(100) + ';height:' + u(1000);
-  const half = 24;
-  A.arcs = [];
-  for (const r of A.rows) {
-    const from = r.from && at[r.from];
-    if (!from || from.rule >= r.rule) continue;
-    const y1 = from.rule * PITCH * tight + half, y2 = r.rule * PITCH * tight + half, reach = Math.min(70, 16 + (r.rule - from.rule) * 6.4), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', 'M 106 ' + y1 + ' C ' + (106 - reach * 1.32) + ' ' + (y1 + 4) + ', ' + (106 - reach * 1.32) + ' ' + (y2 - 6) + ', 106 ' + y2 + ' m -9 -6 l 9 6 l -10 4');
-    p.setAttribute('stroke', r.ink === 'pencil' ? 'var(--pencil)' : 'var(--ink)');
-    p.dataset.from = r.from;
-    p.dataset.to = r.who;
-    arcs.append(p);
-    A.arcs.push(p);
-  }
-  table.append(wet(arcs, 40));
+  A.arcs = arcs(table, A.rows, at, tight, 0);
   // under it: how many, and the tale as it came back to him
   const foot = Math.max(n + 1, Math.floor(RULES / tight) - 3);
   const wrap = (x, w, s, rule) => {
@@ -221,4 +204,75 @@ function accountLeaf(book, P, folio, unit) {
   if (A.rows.some((r) => r.ink === 'pencil')) table.append(wet(key));
   return { l: L, title: A.title, account: A, at, table };
 }
+// From whose row to whose: a stroke of the pen down the margin.
+function arcs(table, rows, at, tight, left) {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), half = 24, list = [];
+  svg.setAttribute('class', 'after-arcs');
+  svg.setAttribute('viewBox', '0 0 100 1000');
+  svg.style.cssText = 'left:' + u(left) + ';width:' + u(100) + ';height:' + u(1000);
+  for (const r of rows) {
+    const from = r.from && at[r.from];
+    if (!from || from.rule >= r.rule) continue;
+    const y1 = from.rule * PITCH * tight + half, y2 = r.rule * PITCH * tight + half, reach = Math.min(70, 16 + (r.rule - from.rule) * 6.4), p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', 'M 106 ' + y1 + ' C ' + (106 - reach * 1.32) + ' ' + (y1 + 4) + ', ' + (106 - reach * 1.32) + ' ' + (y2 - 6) + ', 106 ' + y2 + ' m -9 -6 l 9 6 l -10 4');
+    p.setAttribute('stroke', r.ink === 'pencil' ? 'var(--pencil)' : 'var(--ink)');
+    svg.append(p);
+    list.push(p);
+  }
+  table.append(wet(svg, 40));
+  return list;
+}
 
+// ---------- two accounts, a page each ----------
+function narrowLeaf(book, P, folio, unit) {
+  const two = !!P.second, MID = 930, L = leaf(book, [X.time - 8, X.name - 8, X.how - 8, ...(two ? [MID + X.time - 8, MID + X.name - 8, MID + X.how - 8] : [])]), a = page(L, 'left', folio), b = page(L, 'right', folio + 1);
+  a.head.append(wet(el('span', '', P.main.title)));
+  a.head.style.left = u(X.time);
+  if (P.name) {
+    const who = wet(el('div', 'after-head', P.name));
+    who.style.cssText = 'left:auto;right:' + u(40);
+    a.p.append(who);
+  }
+  const table = el('div');
+  table.style.cssText = 'position:absolute;left:0;right:0;top:' + u(TOP) + ';bottom:0;font-size:' + u(31);
+  L.append(table);
+  const put = (rule, x, text, cls, w) => {
+    const e = el('div', 'after-line ' + cls, text);
+    e.style.cssText = 'position:absolute;left:' + u(x) + ';top:calc(var(--pitch) * ' + rule + ')' + (w ? ';width:' + u(w) : ';white-space:nowrap');
+    table.append(wet(e));
+    return rulesOf(e, unit);
+  };
+  const one = (A, left) => {
+    const at = {};
+    let n = 1, day = A.min >= 1440 ? 'Thu' : 'Wed';
+    put(0, left + X.time, stamp(A.min), 'ink');
+    put(0, left + X.name, A.deed.name, 'ink');
+    put(0, left + X.how, A.deed.detail, 'ink');
+    for (const r of A.rows) {
+      const d = r.min >= 1440 ? 'Thu' : 'Wed';
+      r.rule = n;
+      at[r.who] = r;
+      put(n, left + X.time, (d !== day ? d + ' ' : '') + clock(r.min), r.ink);
+      put(n, left + X.name, r.name, r.ink);
+      put(n, left + X.how, r.detail, r.ink);
+      day = d;
+      n += 1;
+    }
+    arcs(table, A.rows, at, 1, left);
+    n += 1;
+    for (const s of A.foot) n += put(n, left + X.time, s.text, s.ink, 780);
+    return n;
+  };
+  let n = one(P.main, 0) + 1;
+  for (const s of P.words.flat().filter((x) => x.id === 'words.said' || x.id === 'words.back')) n += put(n, X.time, s.text, s.ink, 790);
+  if (two) {
+    b.head.append(wet(el('span', '', P.second.title)));
+    b.head.style.left = u(X.time);
+    one(P.second, MID);
+  }
+  const key = el('div', 'after-line after-key');
+  key.append(el('span', 'pencil', 'In pencil: he was never told.'));
+  key.style.cssText = 'position:absolute;left:' + u(X.time) + ';top:' + u(RULES * PITCH);
+  if (P.main.rows.concat(two ? P.second.rows : []).some((r) => r.ink === 'pencil')) table.append(wet(key));
+  return { l: L, title: P.main.title, account: P.main };
+}

@@ -32,11 +32,11 @@ export const css = (fonts) => `
 .after-sub span { border-bottom: calc(var(--u) * 2.5) solid currentColor; }
 .after-gap { height: var(--pitch); }
 /* the day book: hour, what, in, out */
-.after-day { display: grid; grid-template-columns: calc(var(--u) * 140) 1fr calc(var(--u) * 102) calc(var(--u) * 92); }
+.after-day { display: grid; grid-template-columns: calc(var(--u) * 150) 1fr calc(var(--u) * 102) calc(var(--u) * 92); }
 .after-day > :nth-child(n+3) { text-align: right; padding-right: calc(var(--u) * 12); }
 .after-day .t { white-space: nowrap; }
 .after-sumline::before { content: ''; position: absolute; left: calc(var(--u) * 640); right: 0; top: calc(var(--u) * -9); height: calc(var(--u) * 2.5); background: currentColor; }
-.after-round { display: grid; grid-template-columns: 1fr calc(var(--u) * 82) calc(var(--u) * 356); }
+.after-round { display: grid; grid-template-columns: 1fr calc(var(--u) * 66) calc(var(--u) * 268); }
 .after-round > * { white-space: nowrap; }
 .after-small { font-size: calc(var(--u) * 26); }
 /* the account, across the fold */

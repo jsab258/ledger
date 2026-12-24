@@ -93,7 +93,7 @@ export function tableLeaves(book, evenings, unit) {
   for (const [most, many] of [[120, 6], [120, 4], [92, 3], [46, 4], [46, 2]]) {
     ron = told(cols, most);
     some = fair.slice(0, many);
-    const list = [...ron, ...(some.length ? [null, { sub: 'Only one of you' }, ...some] : []), ...(hints.length ? [null, { sub: 'None of you' }, ...hints.map((s) => Object.assign({}, s, { ink: 'pencil' }))] : [])];
+    const list = [...ron, ...(some.length ? [null, { sub: 'Only one of you' }, ...some] : []), ...(hints.length ? [null, { sub: n === 2 ? 'Neither of you' : 'None of you' }, ...hints.map((s) => Object.assign({}, s, { ink: 'pencil' }))] : [])];
     r.body.replaceChildren();
     if (put(r.body, list, 99) <= RULES) break;
   }

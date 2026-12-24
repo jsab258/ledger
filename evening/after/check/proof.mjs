@@ -45,7 +45,7 @@ export class Raw {
 }
 const peopleIn = (x) => [x.who, x.from, x.by, x.on, x.of, x.to, x.a, x.b, x.what === 'danny' ? 'danny' : null, x.what === 'glass' || x.what === 'suit' ? 'rita' : null, x.fill && x.fill.who, x.fill && x.fill.on, x.fill && x.fill.of, x.key && x.key.split(':')[1], x.thing && x.is, DID[x.did], LINE[x.line], x.line === 'watch.adaback' ? 'ada' : null, x.what === 'a knock at Mickey\'s door' ? 'haigh' : null].filter((w) => NAMES[w]);
 // flags and Ledger lines that are about one person by what they are
-const DID = { watchin: 'rita', brendarefused: 'brenda', ritawont: 'rita', bought: 'ron' }, LINE = { 'watch.ron': 'ron', promise: 'rita', 'watch.back': 'rita', 'watch.adaback': 'rita' };
+const DID = { watchin: 'rita', brendarefused: 'brenda', ritawont: 'rita', bought: 'ron' }, LINE = { 'last.lost': 'brenda', 'fare.lost': 'rita', 'fare.hers': 'rita', 'watch.ron': 'ron', promise: 'rita', 'watch.back': 'rita', 'watch.adaback': 'rita' };
 const timesIn = (x) => [x.min, x.fromMin].filter((m) => typeof m === 'number').concat(x.slots && typeof x.slots.when === 'number' ? [x.slots.when] : []);
 // Things that have a person's name on them whatever was done: her window, his returns.
 const THINGS = [/Rita Welburn's (window|fare|counter)/g, /Rita's (counter|fare|window)/g, /Peart's (shop|counter|returns)/g, /Darren Milner's (twenty-two pounds|news|pockets)/g, /Danny Cammack's twenty( pounds)?/g, /Ada Vane's( tea| telephone| window)?/g, /Brenda Laverack's boxes/g, /Sheila's (count|counter|book)/g, /Mickey's/g, /by the boards/g, /the fish shop/g, /his lad/g, /flask .*constable|constable a flask/g, /by Mickey's fire/g, /the lad (in|a light)/g, /Sent Danny Cammack word/g, /Ron on the rank/g, /Ron's question/g];
@@ -85,7 +85,9 @@ const CLAIMS = {
   'book.taken': (R, s) => ev(R, s, 'taken') && R.S.did.arrested, 'book.want': (R, s) => ev(R, s, 'want') && (R.S.want.words ? /"/.test(s.text) : /did not say/.test(s.text)),
   'book.watch': (R, s) => led(R, s, 'watch', 'watch.taken') && /cut/.test(s.text) === !!R.S.frank.cut, 'book.hid': (R, s) => led(R, s, 'hid', 'watch.hid'), 'book.dock': (R, s) => led(R, s, 'dock', 'watch.dock') && R.S.things.watch === 'dock', 'book.watchron': (R, s) => led(R, s, 'watchron', 'watch.ron') && R.S.things.watch === 'ron',
   'book.putback': (R, s) => led(R, s, 'putback', 'watch.putback') && R.S.did.putback, 'book.teacold': (R, s) => led(R, s, 'teacold', 'tea.forgotten'), 'book.watchback': (R, s) => { const l = R.get(s.rests[0]); return !!l && (l.line === 'watch.back' ? /^Gave/ : /^Ada/).test(s.text); },
-  'book.watchada': (R, s) => { const l = R.log[s.d.log]; return l.do === 'thing' && l.thing === 'watch' && l.is === 'ada'; }, 'book.twentyback': (R, s) => /twenty\.(refused|no)/.test(R.get(s.rests[0]).line) && R.S.did.twentyrefused, 'book.nofare': (R) => R.S.did.farerefused && !R.S.did.farepaid,
+  'book.watchada': (R, s) => { const l = R.log[s.d.log]; return l.do === 'thing' && l.thing === 'watch' && l.is === 'ada'; }, 'book.twentyback': (R, s) => /twenty\.(refused|no)/.test(R.get(s.rests[0]).line) && R.S.did.twentyrefused, 'book.nofare': (R, s) => !R.S.did.farepaid && /would not/.test(s.text) === !!R.S.did.ritawont, 'book.nolast': (R) => !R.S.did.lastpaid && !R.S.did.brendarefused,
+  'book.knock': (R, s) => /knocks on her window/.test(R.log[s.d.log].what) && !R.S.events.some((e) => e.kind === 'tea' && (e.min >= 1800) === (s.min >= 1800)) && !R.log.some((l) => l.do === 'talk' && l.who === 'ada' && l.open && l.min >= s.min && l.min < s.min + 40 && ['evening', 'tea'].includes(l.mode)),
+  'book.danny': (R, s) => R.S.did.dannycame && R.S.danny.thing === s.d.thing && R.log[s.d.log].who === 'danny' && R.log[s.d.log].do === 'talk',
   // who has it, from whom, when; and in pencil only what nobody told him
   'acc.row'(R, s, P) {
     if (!NAMES[s.d.who].test(s.text.split(' ').slice(0, 2).join(' '))) return false;
@@ -112,6 +114,14 @@ const CLAIMS = {
     const k = R.get(s.d.knew);
     return !!k;
   },
+  // the first line of an account: he did it, and that is what he did
+  'acc.deed'(R, s) {
+    const e = R.get('event:' + s.d.ev), by = { frank: /^Frank /, danny: /^Danny Cammack /, haigh: /^The constable /, jason: /^Danny's lad / }[e.by];
+    if (!same(e.min, s.min) || !by || !by.test(s.text)) return false;
+    if (e.kind === 'want') return /did not say/.test(s.text) === !R.S.want.words;
+    const says = { window: /window in/, blow: { hit: /hit/, shove: /shoved/, car: /drove at/ }[e.how], crash: /into/, wire: /wall/, threat: /face/, sold: e.to === 'ron' ? /let Ron/ : /sold/, taken: /took him/, blame: NAMES[e.to], message: /lad/, debt: { strike: /let it go/, takenews: /five/, keep: /stand/, workoff: /work it off/, pressed: /pockets/ }[e.how], twenty: /counter/, bribe: /held it out/, tea: /sat down/, help: { 'a light': /light/, 'the fire': /fire/, 'the board': /other end/, 'the boards': /held them/, 'a flask on the sill': /flask/, glass: /money/ }[e.what], indoors: /sat down/, stoodup: /never came/ }[e.kind];
+    return !!says && says.test(s.text);
+  },
   'acc.sum'(R, s, P) { const ids = P.main.account.ids, n = Object.keys(R.S.holds).filter((w) => R.S.holds[w].some((h) => ids.includes(h.ev))).length; if (s.d.n !== n) return false; const total = Object.values(s.d.of || { all: n }).reduce((a, b) => a + b, 0); return total === n && (n === 11 ? /all eleven/ : new RegExp(WORDS[n] + ' of eleven')).test(s.text); },
   'acc.told': (R, s) => { const l = R.log[s.d.log]; return l.who === 'brenda' && l.do === 'say' && /^ride\.story/.test(l.beat); },
   going(R, s) { const n = Object.keys(R.S.holds).filter((w) => R.S.holds[w].some((h) => s.d.ids.includes(h.ev))).length, l = R.holds(s.d.last).filter((h) => s.d.ids.includes(h.ev)); return n === s.d.n && s.n === n && l.some((h) => h.how === 'told' && same(h.min, s.d.at)) && !Object.keys(R.S.holds).some((w) => { const m = R.S.holds[w].filter((h) => s.d.ids.includes(h.ev)); return m.length && m.every((h) => h.how === 'told' && h.min > s.d.at + 0.001); }); },
@@ -124,7 +134,7 @@ const CLAIMS = {
   'quiet.own': (R, s) => s.d.own.every((w) => R.holds(w).some((h) => s.d.ids.includes(h.ev) && h.by === 'frank' && h.sure >= 0.5)) && !Object.keys(R.S.holds).some((w) => !['sheila', 'pauline', 'ron'].includes(w) && R.S.holds[w].some((h) => s.d.own.includes(h.from) && s.d.ids.includes(h.ev))),
   // what it cost him
   'cost.key': (R) => R.S.did.lostcar && R.S.did.rentshort, 'cost.night': (R) => R.S.did.nightin && R.S.events.some((e) => e.kind === 'taken' && e.min < 1890), 'cost.day': (R) => R.S.did.dayin && R.S.events.some((e) => e.kind === 'taken' && e.min >= 1890), 'cost.friday': (R) => R.S.did.friday, 'cost.ritawont': (R) => R.S.did.ritawont && !R.S.did.farepaid, 'cost.brendawont': (R) => R.S.did.brendarefused && !R.S.did.lastpaid,
-  'cost.owes': (R, s) => { const o = R.S.owed[s.d.owed]; return !!o && !o.paid && o.pence > 0 && (s.text.includes(WORDS[Math.floor(o.pence / 100)] || String(Math.floor(o.pence / 100))) || o.pence === 3000); },
+  'cost.owes': (R, s) => { const o = R.S.owed[s.d.owed]; return !!o && !o.paid && o.pence > 0 && s.text.includes(WORDS[Math.floor(o.pence / 100)] || { 25: 'twenty-five', 30: 'thirty', 60: 'sixty' }[o.pence / 100]); },
   'cost.afraid': (R, s) => s.d.afraid.every((w) => R.S.people[w].afraid) && !Object.keys(R.S.people).some((w) => R.S.people[w].afraid && !s.d.afraid.includes(w)), 'cost.less': (R, s) => s.d.less.every((w) => R.S.people[w].regard <= R.e.first.regard[w] - 0.099), 'cost.more': (R, s) => s.d.more.every((w) => R.S.people[w].regard >= R.e.first.regard[w] + 0.099),
   watch: (R, s) => { const w = R.S.things.watch; return s.d.is === w && ({ window: /window|took it in/, frank: /pocket/, office: /tin/, ron: /^Ron/, darren: /^Darren/, danny: /^Danny/, rita: /^Rita/, ada: /^Ada/, dock: /dock/, police: /station/ }[w]).test(s.text); },
   // his words, and how they came back
@@ -142,7 +152,7 @@ const CLAIMS = {
   'unseen.ears': (R, s) => { const h = R.get('hold:' + s.d.hold); return h.how === 'heard' && !R.log.some((l) => l.do === 'person' && l.who === s.d.who && /near enough/.test(l.what) && Math.abs(l.min - Math.floor(h.min)) <= 1); },
   'unseen.watch': (R, s) => R.log[s.d.log].thing === 'watch' && R.log[s.d.log].is === 'danny' && !R.S.did.watchseen, 'unseen.knock': (R, s) => /knock/.test(R.log[s.d.log].what) && !R.log.some((l) => l.do === 'say' && l.who === 'haigh' && /^(knock|glass)/.test(l.beat)),
   'unseen.wall': (R, s) => { const t = R.S.told[s.d.told]; return t.a === 'brenda' && t.b === 'sheila'; }, 'unseen.word': (R, s) => { const t = R.S.told[s.d.told]; return ['help', 'tea', 'indoors', 'sorry'].includes(t.kind) && NAMES[t.a].test(s.text.split(' told ')[0]) && NAMES[t.b].test(s.text.split(' told ')[1]); },
-  'unseen.rounds': (R, s) => !R.S.did.broke && s.d.logs.every((i) => R.log[i].who === 'haigh' && /tries Mickey/.test(R.log[i].what)), 'unseen.home': (R, s) => R.S.things.window === 'whole' && /comes home/.test(R.log[s.d.log].what), 'unseen.lad': (R, s) => /rides off/.test(R.log[s.d.log].what) && R.log[s.d.log].who === 'jason', 'unseen.kettle': (R, s) => R.S.did.adathursday && !R.S.did.thursdaytea && /knocks on her window/.test(R.log[s.d.log].what)
+  'unseen.rounds': (R, s) => !R.S.did.broke && s.d.logs.every((i) => R.log[i].who === 'haigh' && /tries Mickey/.test(R.log[i].what)), 'unseen.home': (R, s) => R.S.things.window === 'whole' && /comes home/.test(R.log[s.d.log].what), 'unseen.lad': (R, s) => /rides off/.test(R.log[s.d.log].what) && R.log[s.d.log].who === 'jason'
 };
 const ev = (R, s, kind) => { const e = R.get('event:' + s.d.ev); return !!e && e.kind === kind && same(e.min, s.min); };
 const led = (R, s, key, line) => { const l = R.get('ledger:' + key); return !!l && l.line === line && same(l.min, s.min); };
@@ -153,7 +163,7 @@ export function proves(R, s, P) {
   else { let ok = false; try { ok = claim(R, s, P); } catch (e) { bad.push('the proof fell over: ' + e.message); } if (!ok) bad.push('not so'); }
   return bad;
 }
-export const everyLine = (P) => [...P.book, ...(P.main ? [...P.main.rows, ...P.main.foot, P.main.told] : []), ...P.going, ...P.quiet, ...P.cost, ...P.words.flat(), ...P.unseen, P.watch].filter(Boolean);
+export const everyLine = (P) => [...P.book, ...(P.main ? [P.main.deed, ...P.main.rows, ...P.main.foot, P.main.told] : []), ...P.going, ...P.quiet, ...P.cost, ...P.words.flat(), ...P.unseen, P.watch].filter(Boolean);
 
 // ---------- the table: the same, with an evening before each record ----------
 export function provesSide(Rs, s) {
@@ -210,6 +220,11 @@ if (process.argv[1] && process.argv[1].endsWith('proof.mjs')) {
       const bad = proves(R, s, P);
       if (bad.length) fault(e, s, bad);
       else if (i % 4 === 0) for (const t of tamper(s)) { tampered += 1; if (proves(R, t, P).length) caught += 1; else missed[t.how + ' ' + s.id] = t.text; }
+    }
+    if (P.second) for (const s of [P.second.deed, ...P.second.rows, ...P.second.foot]) {
+      lines += 1;
+      const bad = proves(R, s, Object.assign({}, P, { main: P.second }));
+      if (bad.length) fault(e, s, bad);
     }
     for (const t of new Set(texts)) if (t.length > 12 && texts.filter((x) => x === t).length > 1 && !/^Told|^Taken|^To |^Hit|^Shoved|^Threat|^Asked|^Took|^Said|^Drove/.test(t)) fault(e, { id: 'twice', text: t }, ['said twice']);
   }

@@ -11,8 +11,10 @@ const HIT = { bins: 'a row of bins', van: 'a parked van', wall: 'a wall', gatepo
 const BLOW = { hit: 'Hit', shove: 'Shoved', car: 'Drove at' };
 
 export function pages(evening) {
-  const F = open(evening), all = accounts(F), main = all[0] || null;
-  return { F, name: evening.name || '', book: book(F), main: main ? sheet(F, main) : null, going: going(F, all.slice(1)), quiet: quiet(F, main), cost: cost(F), words: words(F, all), unseen: unseen(F, all), watch: watch(F) };
+  const F = open(evening), all = accounts(F), main = all[0] || null, wide = !!main && ['window', 'blow', 'wire', 'crash'].includes(main.kind);
+  // where nothing was broken and nobody struck, two things that went round stand side by side
+  const second = main && !wide ? all.slice(1).find((a) => a.rows.length > 2 && !['window', 'blow', 'wire', 'crash'].includes(a.kind)) : null;
+  return { F, name: evening.name || '', book: book(F), wide, main: main ? sheet(F, main) : null, second: second ? sheet(F, second) : null, going: going(F, all.filter((a) => a !== main && a !== second)), quiet: quiet(F, main), cost: cost(F), words: words(F, all), unseen: unseen(F, all), watch: watch(F) };
 }
 
 // ---------- what he did, and the money ----------
@@ -90,11 +92,25 @@ export function book(F) {
   if (want) add('want', want.min, !S.want.words ? 'Ron asked what he wants, and he did not say' : S.want.kind === 'nothing' ? 'Ron asked what he wants. "' + quoted(S.want.words, 40) + '"' : 'Told Ron: "' + quoted(S.want.words, 44) + '"', 72, ['event:' + want.id], { d: { ev: want.id, words: S.want.words || null } });
   const twenty = F.line('twenty') || F.line('twentyno');
   if (twenty && (twenty.line === 'twenty.refused' || twenty.line === 'twenty.no')) add('twentyback', twenty.min, 'Would not have Danny Cammack\'s twenty', 64, ['ledger:' + twenty.key], { d: { key: twenty.key } });
-  if (D.farerefused && F.line('farelost')) add('nofare', F.line('farelost').min, 'Let Rita Welburn\'s fare go', 52, ['ledger:farelost'], { d: { key: 'farelost' } });
+  if (!D.farepaid && F.line('farelost')) add('nofare', F.line('farelost').min, D.ritawont ? 'Rita Welburn would not get in his car' : 'Let Rita Welburn\'s fare go', 52, ['ledger:farelost'].concat(D.ritawont ? ['did:ritawont'] : []), { d: { key: 'farelost' } });
+  if (!D.lastpaid && !D.brendarefused && F.line('lastlost')) add('nolast', F.line('lastlost').min, 'Let Brenda Laverack\'s fare go', 51, ['ledger:lastlost'], { d: { key: 'lastlost' } });
+  // a knock on the glass that was put out for him to see, and nothing came of it
+  F.log.forEach((l, i) => {
+    if (l.do !== 'person' || l.who !== 'ada' || l.what !== 'knocks on her window and points at her door') return;
+    const thursday = l.min >= 1800;
+    if (thursday ? D.thursdaytea : D.adaAsked || D.tea) return;
+    add('knock', l.min, list.some((x) => x.id === 'book.knock') ? 'Ada Vane knocked for him again. He did not go over' : 'Ada Vane knocked on her glass for him. He did not go over', 49, ['log:' + i], { d: { log: i } });
+  });
+  if (D.dannycame && S.danny) {
+    const i = F.log.findIndex((l) => l.do === 'talk' && l.who === 'danny' && l.open);
+    if (i >= 0) add('danny', F.log[i].min, 'Danny Cammack came, about ' + DANNY[S.danny.thing], 53, ['log:' + i, 'danny:thing'].concat(S.danny.hold && F.hold('danny', S.danny.hold) ? ['hold:' + S.danny.hold, 'event:' + F.hold('danny', S.danny.hold).ev] : []), { d: { log: i, thing: S.danny.thing } });
+  }
   // the watch taken is one breath with the window when it is one minute
   list.sort((a, b) => a.min - b.min || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   return tidy(list);
 }
+// What he comes for, by the name the rules have for it.
+export const DANNY = { ladhit: 'his lad', ritahit: 'Rita Welburn', watch: 'the watch', message: 'the message', ladsaw: 'the window', square: 'the window', ladpaid: 'five pounds', reasoned: 'the window', told: 'the window', home: 'the window', either: 'the window', taken: 'the station', blow: 'who was hit', crash: 'the car', want: 'what was said on the rank', stoodup: 'being kept waiting', nothing: 'nothing at all' };
 const ORDER = ['book.window', 'book.watch', 'book.blow', 'book.denied', 'book.owned', 'book.taken', 'book.money'];
 // The same thing said to the same one twice stands once.
 function tidy(list) {
@@ -107,15 +123,15 @@ const whoWasTold = (F, e) => Object.keys(F.S.holds).find((w) => F.S.holds[w].som
 const TITLES = {
   window: () => 'Rita Welburn\'s window', blow: (a) => ({ hit: 'Hitting ', shove: 'Shoving ', car: 'Driving at ' }[a.events[0].how] || 'Hitting ') + name(a.on), wire: () => 'Ada Vane\'s telephone', crash: () => 'Car two', want: (a) => (a.truth.words === 'gist' ? 'Ron\'s question, and no answer' : 'What he told Ron he wants'),
   threat: (a) => 'Threatening ' + name(a.on), sold: () => 'Mickey\'s watch', taken: () => 'Going off with the constable', blame: (a) => 'Saying it was ' + name(a.events[0].of), message: () => 'His message to Danny Cammack', debt: () => 'Darren Milner\'s twenty-two pounds',
-  twenty: () => 'Danny Cammack\'s twenty pounds', bribe: (a) => 'Offering ' + name(a.on) + ' money', tea: () => 'Tea at Ada Vane\'s', help: (a) => 'A hand for ' + name(a.on), indoors: () => 'The lad by Mickey\'s fire', stoodup: () => 'Darren Milner left standing on the rank'
+  twenty: () => 'Danny Cammack\'s twenty pounds', bribe: (a) => 'Offering ' + name(a.on) + ' money', tea: () => 'Tea at Ada Vane\'s', help: (a) => 'A hand for ' + name(a.on), indoors: () => 'The lad by Mickey\'s fire', stoodup: () => 'Darren Milner kept waiting'
 };
-const COLUMNS = { window: ['when', 'how', 'took', 'by', 'sure'], blow: ['how', 'by', 'sure'], wire: ['by', 'sure'], crash: ['hit', 'by', 'sure'], bribe: ['sum'], want: ['words'] };
+const COLUMNS = { window: ['when', 'how', 'took', 'by', 'sure'], blow: ['how', 'by', 'sure'], wire: ['by', 'sure'], crash: ['hit', 'by', 'sure'], bribe: ['sum'] };
 export const HEADS = { when: 'what hour', how: 'with what', took: 'what went', by: 'who did it', sure: 'how sure', hit: 'into what', sum: 'how much', words: 'what they had' };
 const sureOf = (h) => (h.how === 'guess' ? 'a guess' : h.sure >= 0.9 ? 'certain' : h.sure >= 0.7 ? 'sure' : h.sure >= 0.5 ? 'fairly sure' : 'not sure');
 const cell = (part, v) => (v === undefined || v === null ? '' : part === 'how' ? HOW[v] || String(v) : part === 'took' ? TOOK[v] || String(v) : part === 'hit' ? HIT[v] || 'a ' + v : part === 'sum' ? (v === 'a lot' ? 'a great deal' : sum(v)) : v === 'gist' ? 'the gist' : 'word for word');
 const BY = { frank: 'Frank', 'the firm': 'one of Mickey\'s', 'a man': 'a man', 'no name': 'no name', either: 'Frank or Darren' };
 export function sheet(F, a) {
-  const cols = a.kind === 'want' && a.truth.words === 'gist' ? [] : COLUMNS[a.kind] || [], truth = {}, first = a.events[0];
+  const cols = COLUMNS[a.kind] || [], truth = {}, first = a.events[0];
   for (const c of cols) truth[c] = c === 'by' ? 'Frank' : c === 'when' ? clock(first.min) : c === 'took' && F.D.putback ? 'put back' : ['sure', 'words'].includes(c) || a.truth[c] === undefined ? '' : cell(c, a.truth[c]);
   const rows = a.rows.map((r) => {
     const cells = {};
@@ -129,6 +145,10 @@ export function sheet(F, a) {
     const line = say('acc.row', Name(r.who) + ' ' + how + '.' + (then ? ' ' + then + '.' : ''), r.rests, { min: r.min, ink: r.knew ? 'ink' : 'pencil', d: { who: r.who, first: r.first.id, hold: r.h.id, by: r.by, knew: r.knew } });
     return Object.assign(line, { who: r.who, name: Name(r.who), detail: how, then, cells, from: r.first.how === 'told' ? r.first.from : null });
   });
+  const by = first.by === 'frank' ? 'Frank' : Name(first.by), silent_ = a.kind === 'want' && a.truth.words === 'gist';
+  const did = silent_ ? 'was asked, and did not say' : { window: 'put the window in', blow: { hit: 'hit ', shove: 'shoved ', car: 'drove at ' }[first.how] + him(first.on), want: 'said it, on the rank', crash: 'put it into ' + (HIT[first.hit] || 'a ' + first.hit), wire: 'pulled it out of the wall', threat: 'said it to ' + his(first.on) + ' face', sold: first.to === 'ron' ? 'let Ron have it' : 'sold it', taken: 'took him off', blame: 'told ' + name(first.to), message: 'gave it to the lad', debt: { strike: 'let it go', takenews: 'let five of it go', keep: 'let it stand', workoff: 'said to work it off', pressed: 'went through his pockets' }[first.how], twenty: 'laid it on the counter', bribe: 'held it out', tea: 'sat down to it', help: { 'a light': 'gave him a light', 'the fire': 'had him in by the fire', 'the board': 'took the other end', 'the boards': 'held them up', 'a flask on the sill': 'promised a flask', glass: 'put money down' }[first.what], indoors: 'sat down by it', stoodup: 'never came' }[a.kind];
+  const deed = say('acc.deed', by + ' ' + did + '.', ['event:' + first.id], { min: first.min, d: { ev: first.id, by: first.by } });
+  Object.assign(deed, { name: by, detail: did });
   const has = a.rows.filter((r) => r.by === 'frank').length;
   const foot = [];
   if (a.kind === 'window') {
@@ -138,7 +158,7 @@ export function sheet(F, a) {
     foot.push(say('acc.sum', 'By Sheila\'s count ' + (n === 11 ? 'all eleven' : count(n) + ' of eleven') + ' had it. ' + cap(names(say_, (x) => x)) + '.', a.rows.map((r) => 'hold:' + r.h.id), { d: { n, of } }));
   } else foot.push(say('acc.sum', 'By Sheila\'s count ' + (a.rows.length === 11 ? 'all eleven' : count(a.rows.length) + ' of eleven') + ' had it.', a.rows.map((r) => 'hold:' + r.h.id), { d: { n: a.rows.length } }));
   const told = asTold(F, a);
-  return { key: a.key, kind: a.kind, title: TITLES[a.kind](a), min: first.min, cols, truth, rows, foot, told, has, account: a };
+  return { key: a.key, kind: a.kind, title: TITLES[a.kind](a), min: first.min, cols, truth, deed, rows, foot, told, has, account: a };
 }
 const guessedFrom = (F, who, h) => { const w = h.because.map((id) => F.hold(who, id)).find((x) => x && x.kind === 'window' && x.how === 'told'); return w ? w.from : null; };
 // Where he had it first and what he believes came later: what gave it to him.
@@ -156,7 +176,7 @@ function detail(F, a, who, h, v) {
     const from = h.from;
     if (v.how === 'rang') return 'from ' + short(from) + ', on the telephone';
     if (v.how === 'signed') return 'from ' + short(from) + ', signed for';
-    if (v.how === 'counter') return 'from Danny, at ' + (who === 'sheila' ? 'her' : 'Sheila\'s') + ' counter';
+    if (v.how === 'counter') return 'from Danny, at ' + (who === 'sheila' ? 'her' : 'the') + ' counter';
     return 'from ' + short(from) + (v.where ? ', ' + where(v.where, from, who) : '');
   }
   if (h.how === 'guess') {
@@ -201,8 +221,8 @@ export function going(F, list) {
   return list.filter((a) => a.rows.length > 2 && a.rows.some((r) => r.h.how === 'told')).slice(0, 6).map((a) => {
     const n = a.rows.length, told = a.rows.filter((r) => r.first.how === 'told'), last = told[told.length - 1];
     if (!last) return null;
-    const title = TITLES[a.kind](a), end = Name(last.who) + ', ' + stamp(last.min);
-    return Object.assign(say('going', title + ', ' + count(n) + ' of eleven. The last was ' + name(last.who) + ', ' + stamp(last.min) + '.', a.rows.map((r) => 'hold:' + r.first.id).concat(a.events.map((e) => 'event:' + e.id)), { ink: told.some((r) => r.knew) ? 'ink' : 'pencil', min: a.events[0].min, d: { key: a.key, ids: a.ids, n, last: last.who, at: last.min } }), { title: cap(title), n, last: end });
+    const title = TITLES[a.kind](a), end = cap(short(last.who)) + ', ' + stamp(last.min);
+    return Object.assign(say('going', title + ', ' + count(n) + ' of eleven. The last was ' + name(last.who) + ', ' + stamp(last.min) + '.', a.rows.map((r) => 'hold:' + r.first.id).concat(a.events.map((e) => 'event:' + e.id)), { ink: told.some((r) => r.knew) ? 'ink' : 'pencil', min: a.events[0].min, d: { key: a.key, ids: a.ids, n, last: last.who, at: last.min } }), { title: cap(title).replace(/^(Darren|Danny|Rita|Ada|Brenda) (Milner|Cammack|Welburn|Vane|Laverack)'s/, '$1\'s'), n, last: end });
   }).filter(Boolean);
 }
 
@@ -368,12 +388,12 @@ export function unseen(F, all) {
   const over = S.told.findIndex((t) => t.a === 'brenda' && t.b === 'sheila' && ['window', 'owned', 'blow'].includes(t.kind));
   if (over >= 0 && !knewOf(F, 'brenda', ['window', 'owned', 'blow'], S.told[over].min) && F.says((l) => l.who === 'sheila' && /brenda/i.test(l.text) && l.min >= 2470) < 0) add('wall', 60, 'At ' + clock(S.told[over].min) + ' on Thursday, over the wall, Brenda Laverack told Sheila.', ['told:' + over], { min: S.told[over].min, d: { told: over } });
   // a good word he never heard of: the first telling of each
-  const good = {};
+  const good = {}, breath = {}; // and one thing from one mouth to one ear at a time
   S.told.forEach((t, i) => {
     if (!['help', 'tea', 'indoors', 'sorry'].includes(t.kind) || good[t.ev] || knewOf(F, t.b, [t.kind], t.min) || knewOf(F, t.a, [t.kind], t.min)) return;
     const e = F.event(t.ev), text = { help: { 'a light': 'Frank had given the lad a light', 'the fire': 'Frank had had the lad in by the fire', 'the board': 'Frank had helped with the board', 'the boards': 'Frank had helped with her boards', 'a flask on the sill': 'Frank had promised the constable a flask', glass: 'Frank had put money down for the glass' }[e.what], tea: 'Frank had been in for ' + (t.a === 'ada' ? 'his tea' : 'tea at Ada Vane\'s'), indoors: 'the lad had been in by Mickey\'s fire', sorry: 'Frank had said sorry' + (e.on === t.a ? '' : ' to ' + (e.on === t.b ? him(t.b) : name(e.on))) }[t.kind];
-    if (!text) return;
-    good[t.ev] = true;
+    if (!text || breath[t.a + t.b + t.min]) return;
+    good[t.ev] = breath[t.a + t.b + t.min] = true;
     add('word', 40, cap(at(t.min)) + (t.where ? ', ' + where(t.where, t.a, t.b) : '') + ', ' + name(t.a) + ' told ' + name(t.b) + ' that ' + text + '.', ['told:' + i, 'event:' + t.ev], { min: t.min, d: { told: i } });
   });
   if (!deed) {
@@ -383,10 +403,6 @@ export function unseen(F, all) {
     if (home >= 0 && S.things.window === 'whole') add('home', 48, 'Rita Welburn came home at ' + clock(F.log[home].min) + ', and her window was in one piece.', ['log:' + home, 'thing:window'], { min: F.log[home].min, d: { log: home } });
     const lad = F.log.findIndex((l) => l.do === 'person' && l.who === 'jason' && l.what === 'rides off up the lane' && l.min < 1440);
     if (lad >= 0) add('lad', 46, 'Danny\'s lad stood at the phone box until ' + clock(F.log[lad].min) + ', and rode off up the lane.', ['log:' + lad], { min: F.log[lad].min, d: { log: lad } });
-  }
-  if (F.D.adathursday && !F.D.thursdaytea) {
-    const i = F.log.findIndex((l) => l.do === 'person' && l.who === 'ada' && l.what === 'knocks on her window and points at her door' && l.min >= 2280);
-    if (i >= 0) add('kettle', 44, 'Ada Vane knocked on her glass for him ' + at(F.log[i].min) + ', and he did not go over.', ['log:' + i, 'did:adathursday'], { ink: 'ink', min: F.log[i].min, d: { log: i } });
   }
   // one of a kind is enough of a kind, but for eyes and ears
   const seen = {};

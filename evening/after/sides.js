@@ -174,7 +174,8 @@ export function parted(cols) {
       if (g) g.list.push(x);
       else groups.push({ t, list: [x] });
     }
-    list.push({ who, n: groups.length, lines: [say('eyes', Name(who) + ' saw ' + names(same, (c) => c.name) + ' at Rita Welburn\'s window.', same.flatMap((c) => ['at:' + c.i, 'hold:' + saw(c.F).find((x) => x.who === who).h.id]), { who, of: same.map((c) => c.i) })].concat(groups.map((g) => say('end', names(g.list, (x) => x.c.name) + ' ' + g.t + '.', g.list.flatMap((x) => ['at:' + x.c.i].concat(x.a ? x.a.rests : ['not:answer:' + who], x.o.rests)), { who, of: g.list.map((x) => x.c.i), act: g.list[0].a ? g.list[0].a.kind : null, end: g.list[0].o.key }))) });
+    // another end counts for more than another way to the same one
+    list.push({ who, n: groups.length + 3 * new Set(ends.map((x) => x.o.key)).size, lines: [say('eyes', Name(who) + ' saw ' + names(same, (c) => c.name) + ' at Rita Welburn\'s window.', same.flatMap((c) => ['at:' + c.i, 'hold:' + saw(c.F).find((x) => x.who === who).h.id]), { who, of: same.map((c) => c.i) })].concat(groups.map((g) => say('end', names(g.list, (x) => x.c.name) + ' ' + g.t + '.', g.list.flatMap((x) => ['at:' + x.c.i].concat(x.a ? x.a.rests : ['not:answer:' + who], x.o.rests)), { who, of: g.list.map((x) => x.c.i), act: g.list[0].a ? g.list[0].a.kind : null, end: g.list[0].o.key }))) });
   }
   list.sort((a, b) => b.n - a.n || b.lines.length - a.lines.length);
   const out = list.slice(0, 2).map((x) => x.lines);
@@ -231,6 +232,6 @@ export const NONE = [
   [['message'], 'Nobody has sent Danny Cammack a message.']
 ];
 export function none(cols) {
-  return NONE.filter(([k, , ]) => !cols.some((c) => k.some((x) => c.F.D[x] || (x === 'message' && c.F.S.want.message)))).filter(([k]) => k[0] !== 'putback' && k[0] !== 'stoodinbox' && k[0] !== 'adabrought' || cols.some((c) => c.F.deed)).map(([k, t]) => say('none', t, cols.flatMap((c) => k.map((x) => 'at:' + c.i + ' not:' + x)), { k }));
+  return NONE.filter(([k, , ]) => !cols.some((c) => k.some((x) => c.F.D[x] || (x === 'message' && c.F.S.want.message)))).filter(([k]) => k[0] !== 'putback' && k[0] !== 'stoodinbox' && k[0] !== 'adabrought' || cols.some((c) => c.F.deed)).map(([k, t]) => say('none', cols.length === 2 ? t.replace(/None of you/g, 'Neither of you').replace('Neither of you were', 'Neither of you was') : t, cols.flatMap((c) => k.map((x) => 'at:' + c.i + ' not:' + x)), { k }));
 }
 export { believes, road, stamp, his };
