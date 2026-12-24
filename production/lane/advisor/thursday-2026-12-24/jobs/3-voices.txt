@@ -1,6 +1,6 @@
-/goal The owner can choose the voices of the evening on one page, and after that every line of the chosen eleven is spoken. Met when voices.html stands with three voices for each of the eleven, the best proposal is recorded for all written lines, and READY.md says so; or after 16 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide.
+/goal The owner can choose the voices of the evening on one page, and after that every line of the chosen eleven is spoken. Met when voices.html stands with three voices for each of the eleven, the best proposal is recorded for all written lines, and READY.md says so; or after 16 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
-Save this text word for word as BRIEF.md; read it again after every summary; keep NOTES.md.
+Save this text as BRIEF.md, read it again after every summary; keep NOTES.md.
 
 LEDGER, a crime game in a British port town on the Humber, October 1990. The words: folder evening of github.com/jsab258/ledger, branch evening-1 (clone that folder only): data\words\*.json, about 2,500 lines, eleven people, each line with a lasting name. Fetch it again before you record. Frank himself has no voice.
 
@@ -19,7 +19,7 @@ You cannot hear. So measure and say so: pitch and its range, speed, pauses, loud
 
 THE PAGE voices.html, for the phone and the PC, plain and large: one person after the other with a picture, three voices, the same three lines each (a calm one, one from the moment it hurts, one said to Frank after the window), a button "this one" and "none"; his choice is kept and can be copied as one line of text. Names of the engines only at the very end. At most ten minutes to hear it all.
 
-THEN RECORD all lines with your best proposal without waiting for him: line name as file name, 48 kHz made smaller for the game (opus or mp3, about 60 MB in all), same loudness, no clicks, silence cut. The line's beat and scene are in the data. If he chooses another voice, only that person is made again: one command per person, written in REPORT.md. The session in C:\Users\Jafar\ledger-work\window takes them from ready\, so add a line to READY.md per person when finished.
+THEN RECORD all lines with your best proposal without waiting for him: line name as file name, 48 kHz made smaller for the game (opus or mp3, about 60 MB in all), same loudness, no clicks, silence cut. The line's beat and scene are in the data. If he chooses another voice, only that person is made again: one command per person, written in REPORT.md. The session in ..\window takes them from ready\, so add a line to READY.md per person when finished.
 
 HOUSE RULES. No helpers but one for reading. Your work runs at the lowest priority on six threads, off the graphics card if possible. Large files go to F:\LedgerTools\voices-2026-12, not to C:. Stay above 15 GB free on C:; delete only files you made yourself, never through a link or junction. Never open a folder named keys. I allow: pip and npm packages in this folder, ffmpeg, these models from their makers' own pages (up to 15 GB in all). No system installs. Push nothing.
 

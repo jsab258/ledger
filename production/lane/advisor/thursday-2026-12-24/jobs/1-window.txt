@@ -1,10 +1,10 @@
-/goal The night at the pawnshop window is played in the joined game, from Wednesday seven in the evening to Thursday nine in the morning. Met only when a fresh player who knows nothing (a helper with pad input) has gone through it twice without a fault, two different ways, REPORT.md stands and PLAY.bat starts it; or after 30 hours of work (print the clock and the hours after every turn). Nobody answers; you decide.
+/goal The night at the pawnshop window is played in the joined game, from Wednesday seven in the evening to Thursday nine in the morning. Met only when a fresh player who knows nothing (a helper with pad input) has gone through it twice without a fault, two different ways, REPORT.md stands and PLAY.bat starts it; or after 30 hours of work (print the clock and the hours after every turn). Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
-Save this text word for word as BRIEF.md; read it again after every summary; keep NOTES.md.
+Save this text as BRIEF.md, read it again after every summary; keep NOTES.md.
 
 WHAT IT IS. LEDGER, a crime game in a British port town, October 1990. He does something, somebody saw it, the town makes something of it. Britain, no drink, no gambling, no children; third person only; no markers, no arrows, no small map.
 
-TAKE. The game: copy C:\Users\Jafar\ledger-work\game here without .chrome, builds, shots, film, rounds, ref, venv, work\measure. The evening's rules and words: folder evening of github.com/jsab258/ledger, branch evening-1 (clone that folder only). Read first: door\DOOR.md, REPORT.md. Change nothing in rules or data: what is missing goes on a list for the session that owns them. play\standin.js is what you replace.
+TAKE. The game: copy ..\game here without .chrome, builds, shots, film, rounds, ref, venv, work\measure. The evening's rules and words: folder evening of github.com/jsab258/ledger, branch evening-1 (clone that folder only). Read first: door\DOOR.md, REPORT.md. Change nothing in rules or data: what is missing goes on a list for the session that owns them. play\standin.js is what you replace.
 
 ORDER, each playable before the next:
 0. Two hours: his drive of this morning (pad_last20min.jsonl in game, copy it first). "Much better", but "the first flick of the stick to the side at high speed still jerks" and "dropped some frames during a crash or handbraking at high speed". Seen in it: a third of a second after the first hard flick the picture stands still for 0.3 to 0.4 s (07:03:46, 07:04:37 UTC), also 07:04:12 and 07:04:18. Something is made for the first time when the tyres slide (smoke, marks, sound?). Find it, make it beforehand.
@@ -13,7 +13,7 @@ ORDER, each playable before the next:
 3. The witness acts: comes to the window, stands still, telephones, walks to the box. Then the talk: the camera comes in, up to eight choices on the pad, a line he types himself; it stops the clock. Whoever listens near by is seen to be near.
 4. The constable: his beat, his lamp, the knock at Mickey's. Sleep. The morning: boards on the window, Rita, the witness, the constable again. The Ledger page in Sheila's hand. Saving at any moment.
 5. Sound from what the game has.
-Bodies: Haigh, Frank, Sheila, Ron and Darren are there. Ada, Peart, Rita, Jason come from C:\Users\Jafar\ledger-work\people as soon as READY.md there names them; until then use passers-by, dressed as near as possible. Voices the same way from C:\Users\Jafar\ledger-work\voices (READY.md, by the line's name); until then large words on the screen.
+Bodies: Haigh, Frank, Sheila, Ron and Darren are there. Ada, Peart, Rita, Jason come from ..\people as soon as READY.md there names them; until then use passers-by, dressed as near as possible. Voices the same way from ..\voices (READY.md, by the line's name); until then large words on the screen.
 
 MEASURE after every part: 60 pictures a second on 3440 x 1440 as the game is set, eight people near, dusk and nine at night, walking and talking. Slower parts are made lighter before the next.
 
