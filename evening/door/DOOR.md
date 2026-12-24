@@ -124,6 +124,16 @@ Nothing above is changed. A picture that knows none of this still runs the eveni
 
 **What he does and what he says.** When the player types what Frank does ("I turn the card round and read it", "I drive on without a word", "(nods)"), it comes back as `{ do: 'does', who: 'frank', to, text, held }` and not as `say`: nobody speaks it aloud. With `held: true` it is one of the things that can be done there, and it is done (he pays, he hands the watch over, he says nothing). With `held: false` nothing comes of it and whoever he is talking to waits; a picture may let him turn his head. More for his hands: `{ hands: 'see', on: 'card' }` once he has the card from Esbjerg, `{ hands: 'see', on: 'watch' }` while he has the watch on him, and `{ hands: 'carry', on: 'coal' }` on the Thursday after twelve for whoever has seen Mickey's list or asked about it (he is then at Ada's door, and the talk with her is open). One more body: Darren, who `comes round the corner with his chips` to the phone box at 22.36.
 
+**At the set.** Pauline may hold the headset out to him on the rank. When he takes it, `{ do: 'frank', at: 'mickeys' }` comes with it: he goes in and sits down in her place, and the calls come there. A wave is a thing that can be done: whoever is at a window over the street and has nothing against him `lifts a hand to him` (Ada, Mr Peart).
+
+**What Frank has in his head.** `rules/ledger.js` makes it out of his own notebook and of what was said to his face, and of nothing else. Nothing in it says whether a thing is true, only how he comes by it.
+
+- `knownOf(state, D, of)`: a list, newest first, of what he has of one person (`of: 'ada'`), or of everybody. Each: `t` (the words, ten at the most: "She saw me do it, she says."), `name`, `min`, `w` (the higher, the sooner it comes to him), `of`.
+- `thoughtOf(state, D, of)`: the one that comes to him first when he looks at somebody, or nothing.
+- `newIn(before, state, D)`: what he has now that he had not before the last step.
+
+`play.html` can show it in four ways, under "What Frank has": his notebook, as before (this is how it opens); not at all; when he looks at somebody or at a window; or written, one line when he learns it and at most three beside a talk. The words are in `data/words/notes.json`, they are read and never spoken. Which of them a picture takes is not settled here: see REPORT.md. Whichever it is, it changes nothing in the rules, and what he has heard stands among the things he can say in all of them.
+
 **Dots.** Three dots in a written line are a pause for the voice. They are never shown (his ruling of 17 December: no dashes and no dots on the screen): `paused` in `play/tell.js` starts a new line after a finished sentence and puts a comma in the middle of one.
 
 **The list.** Every entry of `choices` now carries `page`. Page 0 is what stands there at once: four things he can say, and the way out of the talk (`leave: true`), and his hands. Page 1 and 2 are the rest, for whoever asks for something else; `play/page.js` shows them behind "Something else". `says` is word for word what Frank then says (his ruling of 1 October); he has no voice, so it is the line that stands on the screen. What he has heard from somebody is among them when it fits whoever he is talking to. A picture that ignores `page` shows the whole list, as before.
