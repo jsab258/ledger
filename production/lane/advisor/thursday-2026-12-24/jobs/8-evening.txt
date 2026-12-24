@@ -1,6 +1,6 @@
 /goal The whole evening is played in the game, from Wednesday five o'clock to Sheila's count on Thursday, with every finished part of the other sessions in it. Met only when a fresh player who knows nothing (a helper with pad input) has gone through it three times without a fault, three different ways, REPORT.md stands and PLAY.bat starts it; or after 30 hours of work (print the clock and the hours after every turn). You decide alone. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
-Save this text as BRIEF.md, read it again after every summary; keep NOTES.md. First of all read your block in ..\SOLVED.md; it binds you.
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. First of all read your block in ..\SOLVED.md; it binds you.
 
 WHAT IT IS. LEDGER, a crime game in a British port town, October 1990. He does something, somebody saw it, the town makes something of it. Britain, no drink, no gambling, no children; third person only; no markers, no small map.
 
