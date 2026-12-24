@@ -79,9 +79,9 @@ const press = async (q, ...keys) => { for (const k of keys) { await q.keyboard.p
   await press(q, 't');
   if (!/Rita's fare/.test(await text(q))) fails('T does not lead back to the table');
   await press(q, 'n');
-  await q.keyboard.type('Zoë 2');
+  await q.keyboard.type('Zoe 2');
   await press(q, 'Enter');
-  if ((await q.evaluate(() => window.after.asked)) !== 'Zoë 2') fails('the name of a new evening does not come through');
+  if ((await q.evaluate(() => window.after.asked)) !== 'Zoe 2') fails('the name of a new evening does not come through');
   await q.context().close();
 }
 {

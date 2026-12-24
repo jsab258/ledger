@@ -100,7 +100,7 @@ function goOn(S, out, later) { // from here on he says as little as he can, and 
     } else a = { until: COUNT + 5 };
     const r = play(step, S, a, D);
     S = r.state; out = r.out;
-    for (const o of out) if (o.do === 'say' && o.who !== 'frank') later.push(o.who + ' ' + (LINES[o.line] && LINES[o.line].c && /from:brenda:denied/.test(LINES[o.line].if || '') ? 'passes on that he says it was not him' : o.beat));
+    for (const o of out) if (o.do === 'say' && o.who !== 'frank') later.push(o.who + ' ' + (LINES[o.line] && LINES[o.line].c && /from:brenda:denied/.test(LINES[o.line].if || '') ? 'passes on that he says it was not him' : o.beat) + '|' + o.text);
   }
   return S;
 }
@@ -122,7 +122,7 @@ function whatFollows(at, who) {
     for (const q of ['arrested', 'rentpaid', 'signednamed', 'lostcar', 'friday']) if (!!a.did[q] !== !!b.did[q]) d[q] = !!a.did[q];
     if (a.frank.pence !== b.frank.pence) d.pence = a.frank.pence - b.frank.pence;
     const ka = a.ledger.map((l) => l.line).filter((x) => !b.ledger.some((y) => y.line === x)); if (ka.length) d.book = ka;
-    const nw = [...new Set(res[k].later)].filter((x) => !base.later.includes(x) && !/\.(bye|arrive|leave|nothing|enough)$/.test(x)); // that he takes his leave in other words is no consequence if (nw.length) d.later = nw;
+    const nw = [...new Set([...new Set(res[k].later)].filter((x) => !base.later.includes(x)).map((x) => x.split('|')[0]))].filter((x) => !/\.(bye|arrive|leave|nothing|enough)$/.test(x)); if (nw.length) d.later = nw; // that somebody takes his leave in other words is no consequence
     o[k] = { d, reply: res[k].reply, says: res[k].says };
   }
   return o;
