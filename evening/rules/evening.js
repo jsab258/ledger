@@ -15,15 +15,18 @@ import { ritaThinks, dannyHolds } from './scenes_trade.js';
 import { noteDown, learns, lineOf } from './ledger.js';
 import { flow, owe } from './money.js';
 import { suspects } from './suspect.js';
+import { HAPPENS, quietOpener, quietMode, seenLate } from './scenes_quiet.js';
 import { plain } from './hear.js';
 
 export const VERSION = 1;
 
 // ---------- the beginning ----------
-export function begin(D, seed) {
-  const N = D.numbers, C = N.day;
+// how: { opening }, which of the ways it can begin (OPENINGS, by number, and round again); without it the first of them.
+export const OPENINGS = ['counter', 'kerb', 'note'];
+export function begin(D, seed, how) {
+  const N = D.numbers, C = N.day, opening = OPENINGS[((how && how.opening) || 0) % OPENINGS.length];
   const S = {
-    v: VERSION, seed, next: 1, min: N.clock.start, over: false, ending: '',
+    v: VERSION, seed, opening, next: 1, min: N.clock.start, over: false, ending: '',
     frank: { at: 'mickeys', how: 'still', pence: 0, cut: false, asleep: false },
     things: { window: 'whole', how: null, watch: 'window', brokeAt: null, deed: null, car: 0, adaPhone: 'works', toldConstable: '' },
     want: { kind: null, words: null, own: false, message: null },
@@ -44,8 +47,12 @@ export function begin(D, seed) {
   hold(S, 'darren', out, { how: 'told', from: 'rita', fromHold: mine.id, by: 'rita', sure: N.sure.heardSaid, hop: 1 }, N);
   hold(S, 'pauline', out, { how: 'told', from: 'rita', fromHold: mine.id, by: 'rita', sure: N.sure.heardSaid, hop: 1 }, N);
   S.officer.rounds = N.constable.beatAtGlass.map((m, i) => wobble(m, N.constable.beatWobble, seed, 'round' + i, N));
-  for (const m of [C.rank - C.jasonTellsDannyAfter, C.rank, C.sheilaIn, C.danny, C.darrenBack]) at(X, m, 'now'); // somebody may be there to speak to him
-  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, constablesNote: C.constablesNote, ladCue: C.ladCue, workWed: C.workWed, workWedLate: C.workWedLate, workThu: C.workThu, workThuLate: C.workThuLate, adaThursday: C.adaThursday, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
+  S.did.bricknight = roll(seed, 'brick', N) < N.quiet.brickOneIn;
+  for (const m of [C.rank - C.jasonTellsDannyAfter, C.rank, C.sheilaIn, C.setFrom, C.darrenBack]) at(X, m, 'now'); // somebody may be there to speak to him
+  const day = { adaKnocks: C.adaKnocks, peartBoard: C.peartBoard, paulineSends: C.paulineSends, paulineAgain: C.paulineSendsAgain, ritaGivesUp: C.ritaWaitsUntil, rankOver: C.rankOver, jasonLeaves: C.jasonLeaves, ritaBack: C.ritaBack, constablesNote: C.constablesNote, ladCue: C.ladCue, workWed: C.workWed, workWedLate: C.workWedLate, workThu: C.workThu, workThuLate: C.workThuLate, adaThursday: C.adaThursday, stringCue: C.stringFrom, stringEnds: C.stringUntil, brickComes: C.brickFrom, brickAda: C.brickAda, brickEnds: C.brickUntil, brickTold: C.brickTold, dannyComes: C.danny, ritaUp: C.ritaUp, adasPaper: C.adasPaper, boardsUp: C.boardsUp, ritaTellsRon: C.ronRank, signersLeave: C.signersLeave, nine: N.clock.nine, darrenSells: C.darrenSells, dannyThinks: C.dannyThinks, dannyGoes: C.danny + C.dannyStays, afternoon: C.constableAfternoon, card: C.brenda - 1, brenda: C.brenda, brendaAgain: C.brendaAsksAgain, brendaGoes: C.brendaWaitsUntil, count: C.count, lastCount: N.clock.lastEnd };
+  if (opening === 'kerb') delete day.adaKnocks;
+  if (opening === 'kerb') day.adaKerb = C.adaKerb;
+  if (opening === 'note') Object.assign(day, { ritaCalls: C.ritaCalls, adaKnocks: C.adaKnocksLate });
   for (const what in day) at(X, day[what], what);
   S.officer.rounds.forEach((m) => at(X, m, 'round'));
   for (const [list, name] of [[N.windows.adaAway, 'adaAway'], [N.windows.peartStands, 'peartStands']]) list.forEach((g, i) => {
@@ -55,7 +62,15 @@ export function begin(D, seed) {
   });
   for (const m of [C.adaBed, C.peartBed, C.peartShuts, C.signersBack]) at(X, m, 'glances');
   for (const m of D.people.meetings) if (m.chance === undefined || roll(seed, 'meets' + m.id, N) < m.chance) at(X, m.min, 'meeting', m.id);
-  openTalk(X, 'sheila', 'evening');
+  if (opening === 'kerb') {
+    S.frank.at = 'rank';
+    S.people.sheila.put = { at: 'rank', until: C.sheilaBus };
+  }
+  if (opening === 'note') {
+    S.did.sheilaGone = true;
+    S.people.ron.put = { at: 'rank', until: C.ronReads };
+    openTalk(X, 'ron', 'note');
+  } else openTalk(X, 'sheila', 'evening');
   offer(X);
   return { state: S, out: X.out };
 }
@@ -149,6 +164,7 @@ function advance(X, minutes, skip) {
     S.due = S.due.filter((d) => d !== next);
     const had = X.out.length;
     if (WHAT[next.what]) WHAT[next.what](X, next.arg);
+    else if (HAPPENS[next.what]) HAPPENS[next.what](X, next.arg);
     windows(X);
     if (X.out.length > had) X.out.splice(had, 0, clockOut(X));
     if (!S.talk && !S.over && S.frank.at !== 'station') {
@@ -217,7 +233,7 @@ function opener(X) {
       S.officer.missed = false;
       return go('haigh', a === 'mickeys' ? 'knock' : 'glass');
     }
-    return false;
+    return quietOpener(X, go);
   }
   if (a === 'ritas' && m >= C.ritaUp && !S.did.ritaboards) return go('rita', 'boards');
   if (!here) return false;
@@ -237,7 +253,7 @@ function opener(X) {
     S.did.countwaits = false;
     return go(S.did.sheilaleft ? 'pauline' : 'sheila', 'count');
   }
-  return false;
+  return quietOpener(X, go);
 }
 function darrenHasBusiness(X) {
   const S = X.S;
@@ -362,7 +378,7 @@ const WHAT = {
     const S = X.S;
     put(X, { do: 'person', who: 'rita', what: 'comes home and a light goes on over her shop' });
     if (S.things.window !== 'whole') ritaFinds(X);
-
+    else if (seenLate(X)) X.meets = { who: 'rita', mode: 'late' };
   },
   // He has a man for it, and her watch in an envelope as like as not: he puts a line through her door before he goes home.
   constablesNote(X) {
@@ -611,6 +627,11 @@ const WHAT = {
     watchGoes(X, 'danny');
     tellOwn(X, 'darren', 'danny', best(S, 'darren', 'sold'), 'the lock-ups');
   },
+  // Darren's own part of it, as he has it ready for whoever sent him
+  brickTold(X) {
+    const h = best(X.S, 'darren', 'brick');
+    if (h) tellOwn(X, 'darren', 'danny', h, 'the lock-ups');
+  },
   dannyThinks(X) {
     const S = X.S, N = X.N, ev = S.events.find((e) => e.id === S.things.deed);
     if (person(X, 'jason').paid >= N.witness.jasonPrice) hold(S, 'danny', happened(S, 'fiver', { on: 'jason', by: null }), { how: 'saw', by: null, sure: N.sure.known }, N);
@@ -760,6 +781,14 @@ function arrived(X, place) {
   S.trip = null;
   S.frank.at = place;
   sayFirst(X, t.who, ['ride.arrive'], { aloud: 'talk' });
+  if (t.who === 'ada') {
+    // she does not pay, and he is not to say so; she walks back
+    person(X, 'ada').put = { at: 'the chemist', until: X.N.day.adaHome };
+    warm(X, 'ada', X.N.word.tea);
+    S.did.adalift = S.did.saidthursday = true;
+    noteDown(S, 'day', 'fare:ada', { line: 'fare.ada' });
+    return void moment(X, 'drove ada');
+  }
   flow(S, N.money.fare, t.who, 'frank', t.who === 'rita' ? 'fare.rita' : 'fare.brenda');
   put(X, { do: 'purse', pence: S.frank.pence });
   noteDown(S, 'day', 'fare:' + t.who, { line: 'fare.' + t.who });
@@ -815,6 +844,7 @@ export function handsHere(X) {
       if (who !== 'jason') can('drive', who);
     }
   }
+  if (a === 'mickeys' && (S.did.sheilaGone || !wed(X)) && whereIs(X, 'danny') !== 'mickeys') for (const w of X.D.street.finds) if (!S.did['saw:' + w]) can('see', w);
   if (a === 'mickeys') {
     if (T.watch === 'frank') can('hide', 'watch');
     if (T.watch === 'office' && !S.did.sheilafoundwatch) can('fetch', 'watch');
@@ -842,6 +872,14 @@ function hands(X, h) {
     return !left && !S.talk && !X.meets;
   };
   switch (h.hands) {
+    case 'see':
+      // what there is of Mickey's to be looked at: it costs a few minutes, and some of it is of use to him with somebody else
+      S.did['saw:' + h.on] = true;
+      advance(X, X.N.day.seeMinutes);
+      put(X, { do: 'finds', what: h.on });
+      noteDown(S, 'day', 'saw:' + h.on, { line: 'saw.' + h.on });
+      moment(X, 'looked at: ' + h.on);
+      return 0;
     case 'look':
       spend(H.lookSeconds);
       looksRound(X);
@@ -937,6 +975,7 @@ function knocks(X, who) {
   const S = X.S, r = S.resolve[who], isWed = wed(X), C = X.N.day;
   let mode = 'idle';
   if (!isWed && r && live(r)) return void openTalk(X, who, 'day'); // a thing seen by day is rung about at once
+  if (quietMode(X, who)) return void openTalk(X, who, quietMode(X, who));
   if (who === 'ada') {
     if (S.did.adathursday && !S.did.thursdaytea && S.min >= C.adaThursday && S.min < C.adaThursdayUntil) return void openTalk(X, 'ada', 'tea');
     if (isWed) {

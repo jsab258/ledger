@@ -10,7 +10,7 @@ const kinds = only ? only.split(',') : KIND_NAMES.concat('prober');
 const bad = [], said = {}, chosen = {}, all = [];
 let evenings = 0, lines = 0;
 for (const kind of kinds) for (let i = from; i < from + each; i++) {
-  const e = evening(kind, i, D);
+  const e = evening(kind, i, D, { opening: i });
   evenings += 1;
   if (e.stuck) bad.push(`${kind} ${i}: dead end, ${e.stuck}`);
   for (const f of e.S.faults) bad.push(`${kind} ${i}: says what he does not hold: ${f.line} (${f.claims})`);

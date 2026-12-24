@@ -6,14 +6,14 @@ import { createInterface } from 'node:readline';
 import { HOME, loadData } from './load.mjs';
 import { begin, step } from '../rules/evening.js';
 import { play, placesFrom, bedtime, canStay } from '../play/standin.js';
-import { narrate, quiet, purseText, ledgerText, clockText } from '../play/tell.js';
+import { narrate, quiet, purseText, ledgerText, opening } from '../play/tell.js';
 const D = loadData(), G = JSON.parse(readFileSync(join(HOME, 'play/stage.json'), 'utf8'));
 const [seedText, ...moves] = process.argv.slice(2), seed = Number(seedText || 1), MEM = { shown: D.numbers.clock.start };
 const wrap = (t) => t.replace(/(.{1,96})(\s|$)/g, '$1\n').trimEnd();
 const show = (lines) => { for (const l of lines) console.log(l.kind === 'head' ? '\n' + l.text : l.kind === 'see' ? wrap(l.text) : l.kind === 'me' ? wrap('FRANK: ' + l.text) : wrap(l.who.toUpperCase() + ': ' + (l.how ? '(' + l.how + ') ' : '') + l.text)); };
 const handLabel = (h) => D.words.hands[[h.act, h.on, h.how].filter(Boolean).join('.')] || D.words.hands[[h.act, h.on].filter(Boolean).join('.')] || D.words.hands[h.act] || h.act;
-let r = begin(D, seed), S = r.state, offer = r.out.filter((o) => o.do === 'choices').pop();
-show([{ kind: 'head', text: clockText(S.min, D) }, { kind: 'see', text: G.intro + ' ' + G.places.mickeys.day }, { kind: 'see', text: purseText(S, D, G) }].concat(narrate(S, S, r.out, D, G, MEM)));
+let r = begin(D, seed, { opening: seed }), S = r.state, offer = r.out.filter((o) => o.do === 'choices').pop();
+show(opening(S, D, G).concat(narrate(S, S, r.out, D, G, MEM)));
 function list() {
   const l = [];
   if (S.talk) for (const c of offer.talk) l.push([c.hands ? '(' + c.says + ')' : c.says, { choose: c.id }]);

@@ -14,6 +14,11 @@ export function purseText(S, D, G) {
   const N = D.numbers.money, p = S.frank.pence, key = S.did.rentpaid ? 'paid' : p < N.rent ? 'short' : p > N.rent ? 'enough' : 'exact';
   return G.money[key].replace('{have}', p ? sumWords(p, D) : D.words.phrases.none).replace('{short}', sumWords(Math.max(0, N.rent - p), D)).replace('{over}', sumWords(Math.max(0, p - N.rent), D));
 }
+// The first thing on the page: where he is, whichever way the evening begins.
+export function opening(S, D, G) {
+  const at = G.openings[S.opening] || G.intro + ' ' + G.places.mickeys.day;
+  return [{ kind: 'head', text: clockText(S.min, D) }, { kind: 'see', text: at }, { kind: 'see', text: purseText(S, D, G) }];
+}
 export function sees(S, D, who) {
   if (S.frank.asleep || !D.street.places[S.frank.at] || D.street.places[S.frank.at].away) return false;
   const there = whereIs(X_OF(S, D), who), P = S.people[who];
@@ -79,6 +84,7 @@ export function narrate(before, S, out, D, G, mem) {
       if (o.what === 'glassStone' && S.frank.at !== 'ritas') continue;
       add('see', G.sound[o.what]);
     }
+    if (o.do === 'finds') add('see', G.finds[o.what]);
     if (o.do === 'thing' && !asleep && !(o.thing === 'watch' && o.is === 'office' && before.talk && before.talk.mode === 'count')) add('see', G.thing[o.thing + '=' + o.is]);
     if (o.do === 'nothing') add('see', o.on === 'car' ? G.nokeys : G.nothing[o.act] || G.nothing.any);
     if (o.do === 'person' && !asleep) {

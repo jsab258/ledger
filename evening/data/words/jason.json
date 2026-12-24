@@ -232,6 +232,27 @@
   {"id":"jason.ask.hook.1","b":"ask.hook","t":"Here. It's Danny's, all this."},
   {"id":"jason.ask.warn.1","b":"ask.warn","t":"Him? He'd not dare. Danny looks after her."},
   {"id":"jason.ask.plan.1","b":"ask.plan","t":"I'm telling Danny."},
-  {"id":"jason.ask.nights.1","b":"ask.nights","t":"How should I know? His light was on."}
+  {"id":"jason.ask.nights.1","b":"ask.nights","t":"How should I know? His light was on."},
+  {"id":"jason.tail.who.1","b":"tail.who","t":"Some bloke. I don't know. I don't get told names."},
+  {"id":"jason.tail.when.1","b":"tail.when","t":"Dunno. Before."},
+  {"id":"jason.tail.where.1","b":"tail.where","t":"Round here somewhere. How should I know?"},
+  {"id":"jason.tail.why.1","b":"tail.why","t":"Danny never says why. You don't ask him why."},
+  {"id":"jason.tail.how.1","b":"tail.how","t":"I don't know how, do I? I wasn't doing it."},
+  {"id":"jason.tail.what.1","b":"tail.what","t":"Stuff. I don't know what. Just stuff."},
+  {"id":"jason.tail.him.1","b":"tail.him","t":"Ask him, then. ... Don't say it was me told you to."},
+  {"id":"jason.tail.her.1","b":"tail.her","t":"I don't know her, do I? I just stand here."},
+  {"id":"jason.tail.you.1","b":"tail.you","t":"Might do. What's it to you?"},
+  {"id":"jason.tail.you.2","b":"tail.you","t":"No. ... Sometimes."},
+  {"id":"jason.tail.yours.1","b":"tail.yours","t":"Nothing. It's private."},
+  {"id":"jason.tail.me.1","b":"tail.me","t":"Don't ask me. You're the old one."},
+  {"id":"jason.tail.can.1","b":"tail.can","t":"What do I get for it? ... No. I can't, anyway. I've got to stop here."},
+  {"id":"jason.tail.guess.1","b":"tail.guess","t":"I'm not guessing. You'll tell Danny I said it."},
+  {"id":"jason.tail.told.1","b":"tail.told","t":"Yeah? ... I'm not writing that down."},
+  {"id":"jason.tail.plan.1","b":"tail.plan","t":"Go on, then. I'm not stopping you."},
+  {"id":"jason.tail.meant.1","b":"tail.meant","t":"It means what it means. God."},
+  {"id":"jason.ask.family.1","b":"ask.family","t":"None of your business."},
+  {"id":"jason.feel.1","b":"feel","t":"Whatever."},
+  {"id":"jason.ask.left.1","b":"ask.left","t":"Danny says he was wasted here. Danny says a lot of people were."},
+  {"id":"jason.ask.pawned.1","b":"ask.pawned","t":"Danny's asked. Nobody'll say."}
  ]
 }

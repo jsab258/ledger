@@ -5,7 +5,7 @@ import { play, placesFrom } from '../play/standin.js';
 import { roll } from '../rules/base.js';
 
 export function evening(kind, seed, D, opts) {
-  const r0 = begin(D, seed);
+  const r0 = begin(D, seed, { opening: (opts && opts.opening) || 0 });
   let S = r0.state, out = r0.out, n = 0;
   const log = [{ action: 'begin', out }], mem = { rolls: 0 };
   const chance = (p) => {

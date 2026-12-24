@@ -28,5 +28,10 @@
  "fetch.watch": "Get the watch out of the tin",
  "throw.watch": "Throw the watch in the dock",
  "sleep": "Go up to bed",
- "sleepout": "Sleep in the car, here on the quay"
+ "sleepout": "Sleep in the car, here on the quay",
+ "see.desk": "Go through Mickey's desk",
+ "see.photo": "Look at the photograph",
+ "see.daybook": "Read the day book",
+ "see.otherbook": "Open the other book",
+ "see.room": "Go up and look round Mickey's room"
 }

@@ -7,6 +7,7 @@ import { open } from './senses.js';
 import { plain } from './hear.js';
 import { best, heldBy, hold, named, holdsAny } from './minds.js';
 import { feels } from './witness.js';
+import { shapeOf } from './shape.js';
 
 export const put = (X, o) => {
   X.out.push(o);
@@ -133,11 +134,17 @@ export function tokens(X, who) {
     if (v) T[k] = true;
   };
   const isWed = wed(X), light = daylight(S.min, X.N);
+  on('opening:' + S.opening, true);
   on('wed', isWed);
   on('thu', !isWed);
   on(light, true);
   on('late', isWed && S.min >= X.N.constable.beatFrom);
   on('early', isWed && S.min < X.N.constable.beatFrom);
+  on('aftereight', isWed && S.min >= X.N.clock.sleepFrom);
+  on('bricklate', S.min >= X.N.day.brickFrom);
+  on('lessontime', !isWed && S.min >= X.N.day.lessonFrom && S.min < X.N.day.lessonUntil);
+  on('canpay:nine', F.pence >= X.N.money.redeem);
+  on('brick:' + W.brick, W.brick);
   on('beforenine', !isWed && S.min < X.N.clock.nine);
   on('aftermidnight', isWed && S.min + X.N.constable.ownedUpHome > X.N.day.homeByOneUntil); // too late to be home by one
   on('justrang', S.events.some((x) => x.kind === 'called' && x.by === who && S.min - x.min < X.N.talk.justRang));
@@ -162,7 +169,8 @@ export function tokens(X, who) {
   on('canpay:ticket', F.pence >= X.N.money.ticket);
   on('canpay:five', F.pence >= X.N.witness.jasonPrice);
   on('haspence', F.pence > 0);
-  on('short', F.pence < X.N.money.rent);
+  on('short', F.pence < X.N.money.rent && !S.did.rentpaid);
+  on('canrent', F.pence >= X.N.money.rent && !S.did.rentpaid);
   on('glasscostit', S.did.glasspaid && S.frank.pence < X.N.money.rent && S.frank.pence + X.N.money.glass >= X.N.money.rent); // he had the rent, and he paid for her window
   on('shortbyone', F.pence < X.N.money.rent && F.pence >= X.N.money.rent - X.N.money.pound);
   on('canpay:four', F.pence >= X.N.money.glassPart);
@@ -328,7 +336,7 @@ export function filled(X, who, text) {
     when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
     whenexact: slots.when && slots.when !== 'small hours' ? clockWords(slots.when, D) : P.smallhours,
     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
-    want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), ownsrc: src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
+    want: gist(want).replace(/[.\s]+$/, ''), wantsrc: src(want), winsrc: src(win) || src(best(S, who, 'window', (h) => h.from)) || src(best(S, who, 'owned', (h) => h.from)), ownsrc: src(best(S, who, 'owned', (h) => h.from)), takensrc: src(best(S, who, 'taken')), bricksrc: src(best(S, who, 'brick')), talesrc: S.brenda ? src(heldBy(S, who).find((h) => h.id === S.brenda.hold)) : '', crashsrc: src(crash), blowsrc: src(blow), blamesrc: src(blame),
     hit: crash ? P.hit[crash.slots.hit] || P.hit.wall : '', blowhow: blow ? P.blow[blow.slots.how] : '', blowon: blow ? D.people[S.events.find((e) => e.id === blow.ev).on].name : '',
     threat: firstOf((heldBy(S, who).filter((h) => h.kind === 'threat' && h.slots.words).pop() || { slots: {} }).slots.words),
     deal: dealt(X), Deal: capital(dealt(X)),
@@ -347,7 +355,7 @@ export function filled(X, who, text) {
   return done.replace(/(^|[^.][.?!] |(?:^|\s)\.\.\. )([a-z])/g, (_, a, b) => a + b.toUpperCase());
 }
 // Talk that is only talk is not counted as something that happened.
-const SMALLTALK = ['joke', 'remark', 'comein', 'hush', 'goahead', 'goon', 'exclaim', 'unsure', 'nope', 'reassure', 'praise', 'doubt', 'low', 'bye', 'enough', 'again', 'other', 'small', 'thanks', 'nothing', 'no', 'wait', 'steady', 'quick', 'evening.page', 'evening.when', 'evening.open', 'evening.bye', 'fare.open', 'fare.yes', 'ride.open', 'ride.watch', 'ride.arrive', 'last.open', 'last.yes', 'count.open', 'count.bye', 'count.line', 'counter.open', 'counter.twenty', 'counter.bye', 'counter.leave', 'want.open', 'want.shift', 'want.shifting', 'debt.open', 'debt.news', 'evening.greets', 'evening.bus', 'idle.open'];
+const SMALLTALK = ['feel', 'tail', 'tail.who', 'tail.when', 'tail.where', 'tail.why', 'tail.how', 'tail.what', 'tail.him', 'tail.her', 'tail.you', 'tail.yours', 'tail.me', 'tail.can', 'tail.guess', 'tail.meant', 'tail.told', 'tail.plan', 'string.open', 'stood.bye', 'set.open', 'setback.bye', 'joke', 'remark', 'comein', 'hush', 'goahead', 'goon', 'exclaim', 'unsure', 'nope', 'reassure', 'praise', 'doubt', 'low', 'bye', 'enough', 'again', 'other', 'small', 'thanks', 'nothing', 'no', 'wait', 'steady', 'quick', 'evening.page', 'evening.when', 'evening.open', 'evening.bye', 'fare.open', 'fare.yes', 'ride.open', 'ride.watch', 'ride.arrive', 'last.open', 'last.yes', 'count.open', 'count.bye', 'count.line', 'counter.open', 'counter.twenty', 'counter.bye', 'counter.leave', 'want.open', 'want.shift', 'want.shifting', 'debt.open', 'debt.news', 'evening.greets', 'evening.bus', 'idle.open'];
 // Choose the line that fits best: every condition true, unsaid, the most particular first; the seed settles a tie.
 export function choose(X, who, beat) {
   const T = tokens(X, who), list = X.D.words.lines[who].filter((l) => l.b === beat && fits(l.if, T));
@@ -379,13 +387,31 @@ export function hearsOf(X, text) {
   for (const k in M) if (M[k].some((w) => s.includes(' ' + w + ' '))) X.S.heardof[k] = true;
 }
 export function say(X, who, beat, o) {
-  const got = choose(X, who, beat), l = got.line;
-  if (!l) return null;
+  const got = choose(X, who, beat);
+  return got.line ? sayLine(X, who, got.line, got.T, beat, o) : null;
+}
+// One of all the lines of these beats, whether it has been said before or not: one nobody has heard yet, and else the one
+// said longest ago. For what a person says when there is nothing particular to say.
+export function sayOneOf(X, who, beats, o) {
+  const T = tokens(X, who), S = X.S, last = S.talk && S.talk.lastLine;
+  let got = null, most = 0;
+  for (const l of X.D.words.lines[who]) {
+    const at = beats.indexOf(l.b);
+    if (at < 0 || !fits(l.if, T)) continue;
+    const v = S.said[l.id] === undefined ? beats.length - at + roll(S.seed, l.id, X.N) : l.id === last ? -1 - 1 : -S.said[l.id] / X.N.clock.lastEnd;
+    if (!got || v > most) {
+      most = v;
+      got = l;
+    }
+  }
+  return got ? sayLine(X, who, got, T, got.b, o) : null;
+}
+function sayLine(X, who, l, T, beat, o) {
   X.S.said[l.id] = Math.round(X.S.min);
   if (X.replying === who) X.replying = null;
   if (l.x) X.shuts = true;
   for (const c of (l.c || '').split(' ')) {
-    if (c && !fits(c, got.T)) {
+    if (c && !fits(c, T)) {
       X.S.faults.push({ line: l.id, claims: c, min: X.S.min });
       put(X, { do: 'fault', line: l.id, claims: c });
     }
@@ -394,6 +420,7 @@ export function say(X, who, beat, o) {
   put(X, { do: 'say', who, line: l.id, beat, text, aloud: (o && o.aloud) || 'talk' });
   hearsOf(X, text);
   if (X.S.talk && X.S.talk.who === who && !beat.endsWith('ask.what')) X.S.talk.last = lastOf(text, X.N);
+  if (X.S.talk && X.S.talk.who === who) X.S.talk.lastLine = l.id;
   if (!SMALLTALK.some((w) => beat === w || beat.endsWith('.' + w) || beat.includes('ask.'))) moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
   for (const n of l.n || []) {
     const [w, b] = n.split(':');
@@ -407,8 +434,8 @@ export function sayFirst(X, who, beats, o) {
     const l = say(X, who, b, o);
     if (l) return l;
   }
-  // he has been spoken to, and has said all he has on it: he still answers
-  if (X.replying === who && !beats.includes('again')) return sayFirst(X, who, ['again', 'enough']);
+  // he has been spoken to, and has said all he has on it: he still answers, and says he has told him only when he has
+  if (X.replying === who && !beats.includes('again')) return (X.S.talk && X.S.talk.said && !X.S.talk.pressed && sayOneOf(X, who, X.D.words.reading.tails[shapeOf(X.S.talk.said, X.D.words.reading, who)], o)) || sayFirst(X, who, ['again', 'enough']);
   return null;
 }
 export const has = (X, who, beat) => !!choose(X, who, beat).line;

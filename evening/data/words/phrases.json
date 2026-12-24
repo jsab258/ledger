@@ -21,8 +21,7 @@
  "deals": {
   "note": "What he may have said, put back to him before it counts. {sum}: how much. {who}: whose name.",
   "pay": "you're giving me {sum}", "pay:haigh": "you're offering me {sum}", "sell": "you've the watch on you and you want nine for it", "strike": "I owe you nothing, all twenty-two of it, gone", "takenews": "that's us square, for what I told you", "keep": "you're leaving the twenty-two while Friday", "take": "you're having the twenty", "message": "I'm to tell Danny that",
-  "glass": "that's {sum} for my glass", "glasspart": "that's {sum} towards my glass", "oweglass": "you owe me twelve for the glass", "pledge": "you're leaving that suit with me", "give": "you're giving me that watch", "borrow": "you're asking me for money", "promise": "I'll have that eighteen by tomorrow", "blame": "it was {who} did it", "truth": "it was you did it", "excuse": "it was you did it", "right": "you'll go over and tell her it was you", "buy": "you've fourteen pounds for that watch", "threaten": "that's a threat, is it"
- },
+  "glass": "that's {sum} for my glass", "glasspart": "that's {sum} towards my glass", "oweglass": "you owe me twelve for the glass", "pledge": "you're leaving that suit with me", "give": "you're giving me that watch", "borrow": "you're asking me for money", "promise": "I'll have that eighteen by tomorrow", "blame": "it was {who} did it", "truth": "it was you did it", "excuse": "it was you did it", "right": "you'll go over and tell her it was you", "buy": "you've fourteen pounds for that watch", "threaten": "that's a threat, is it", "refuse": "I'm to have that back", "no:pauline": "you're not taking her", "no:ada": "you'll not have a cup", "no:sheila": "I'm to leave it lying there", "workoff": "I'm to do a bit of work for it", "quick": "you're going to drive fast", "suitback": "you want that suit back, for the five", "rent": "that's the rent, all eighteen", "tellkevin": "he's at the station" },
  "readback": ["i've been ", "ive been ", "i was ", "i caught it ", "i've ", "ive ", "i "],
  "retell": {
   "opens": ["tell them ", "tell 'em ", "you can tell them ", "you tell them ", "say ", "just say ", "that "],
@@ -39,5 +38,6 @@
  "want": { "hook": "Mickey's runs the Hook by Christmas", "rent": "Eighteen pounds by Friday", "alone": "He wants leaving alone", "danny": "Danny Cammack's had his last fare", "own": "He wants something", "nothing": "Nothing" },
  "names": { "stranger": "a man off the boats", "frank": "himself" },
  "turnedaside": "That's before the boat. It's not on the way to anywhere.",
- "knows": ["signed", "blow", "wire", "lied", "peart", "danny", "brenda", "owned", "blame", "taken", "window", "want", "crash", "debt", "tea"]
+ "knows": ["signed", "blow", "wire", "lied", "peart", "danny", "brenda", "owned", "blame", "taken", "window", "want", "crash", "debt", "tea", "brick"],
+ "counts": ["ticket", "coal", "card", "lesson", "set", "stood"]
 }

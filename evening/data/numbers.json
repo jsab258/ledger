@@ -71,7 +71,31 @@
   "brendaWaitsUntil": 2418,
   "count": 2475,
   "signersLeave": 1965,
-  "signersBack": 2010
+  "signersBack": 2010,
+  "stringFrom": 1205,
+  "stringUntil": 1330,
+  "stringMinutes": 20,
+  "standMinutes": 25,
+  "brickFrom": 1356,
+  "brickAda": 1358,
+  "brickUntil": 1378,
+  "brickTold": 2092,
+  "setFrom": 2195,
+  "setUntil": 2212,
+  "setMinutes": 20,
+  "seeMinutes": 6,
+  "adaKerb": 1024,
+  "adaKerbUntil": 1038,
+  "adaHome": 1085,
+  "ritaCalls": 1026,
+  "ritaCallsStays": 12,
+  "adaKnocksLate": 1052,
+  "ronReads": 1050,
+  "airDannyAfter": 5,
+  "airAdaAfter": 11,
+  "lessonFrom": 2235,
+  "lessonUntil": 2375,
+  "lessonMinutes": 35
  },
  "drive": {
   "fareOutSeconds": 50,
@@ -265,7 +289,11 @@
   "weekRita": 15000,
   "pound": 100,
   "tenner": 1000,
-  "glassPart": 400
+  "glassPart": 400,
+  "card": 200,
+  "redeem": 900,
+  "biscuit": 100,
+  "stood": 100
  },
  "suspect": {
   "knewSheWasOut": 0.3,
@@ -283,8 +311,9 @@
  "talk": {
   "choicesAtMost": 8, "soundsAtMost": 8, "soundsFromWords": 7,
   "read": { "ownTalk": 0.5, "ownPerson": 0.25, "name": 0.5, "question": 1.1, "anyQuestion": 0.9, "mention": 0.75, "sureFrom": 2, "fewWords": 2, "graveShare": 0.25, "sureShare": 0.4, "fewEnough": 5, "shortEnough": 8, "nameNear": 3, "earSure": 0.6, "earCertain": 0.85, "earNoDoubt": 0.93, "earFrom": 0.42, "earHalf": 0.35, "earLeast": 0.08, "phraseShare": 0.6, "phraseLong": 4, "partShare": 0.9, "rootLongerThan": 4, "tellingFrom": 4, "offer": 4 },
-  "gateSays": 0.6, "gateAsks": 0.5, "retoldWords": 13, "readBackWords": 7, "patience": 6, "justRang": 12, "leaveAloneMinutes": 15, "knowsAtMost": 5, "lastWords": 12, "lastAtMost": 24, "longestWords": 75, "smallFigures": 3,
-  "overheardMetres": 6
+  "gateSays": 0.6, "gateAsks": 0.5, "retoldWords": 13, "readBackWords": 7, "patience": 6, "patienceTyped": 18, "justRang": 12, "leaveAloneMinutes": 15, "knowsAtMost": 5, "lastWords": 12, "lastAtMost": 24, "longestWords": 75, "smallFigures": 3,
+  "overheardMetres": 6,
+  "countsAtMost": 3
  },
  "people": {
   "sheila": {"nerve": 0.6, "greed": 0.1, "mouth": 0.1, "law": 0.3, "grudge": 0.7, "regard": 0.6},
@@ -308,5 +337,6 @@
   "start": 2166136261,
   "times": 16777619,
   "span": 4294967296
- }
+ },
+ "quiet": {"brickOneIn": 0.75}
 }

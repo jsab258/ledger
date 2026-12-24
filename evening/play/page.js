@@ -1,6 +1,6 @@
 // The page of plain text. It keeps no rule: it shows what tell.js says, offers what the rules offer, and passes on what is chosen.
 const el = (id) => document.getElementById(id);
-const KEY = 'ledger-evening-1';
+const KEY = 'ledger-evening-2';
 const MEM = {};
 let S = null, last = { talk: [], hands: [] }, script = [], seed = 1, acts = 0;
 function paintLines(lines) {
@@ -131,17 +131,28 @@ function act(action) {
   const next = from ? from.nextElementSibling : el('story').firstElementChild;
   if (next) next.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
+// Each evening begins another way than the one before it on this machine.
+function nextOpening() {
+  let n = 0;
+  try {
+    n = (Number(localStorage.getItem(KEY + '-opening')) || 0) % OPENINGS.length;
+    localStorage.setItem(KEY + '-opening', String(n + 1));
+  } catch (e) {
+    n = seed % OPENINGS.length;
+  }
+  return n;
+}
 function startEvening(s) {
   seed = s;
   script = [];
   acts = 0;
   MEM.shown = undefined;
   el('story').replaceChildren();
-  const r = begin(DATA, seed);
+  const r = begin(DATA, seed, { opening: nextOpening() });
   S = r.state;
   last = r.out.filter((o) => o.do === 'choices').pop();
   MEM.shown = S.min;
-  paintLines([{ kind: 'head', text: clockText(S.min, DATA) }, { kind: 'see', text: PLACES.intro + ' ' + PLACES.places.mickeys.day }, { kind: 'see', text: purseText(S, DATA, PLACES) }].concat(narrate(S, S, r.out, DATA, PLACES, MEM)));
+  paintLines(opening(S, DATA, PLACES).concat(narrate(S, S, r.out, DATA, PLACES, MEM)));
   showSide();
   offerButtons();
   keepIt();

@@ -64,6 +64,13 @@ export const RITA = {
     sayFirst(X, 'rita', before && mode !== 'ride' && mode !== 'idle' ? [mode + '.again', 'boards.again', 'idle.open'] : [mode + '.open', 'idle.open']);
     if ((mode === 'boards' || mode === 'step') && best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess')) learns(S, 'rita', 'said', mode === 'step' ? 'rita.step' : S.did.ritanote ? 'rita.note' : 'rita.knows', {});
     else if (mode === 'boards' && S.did.ritanote) learns(S, 'rita', 'said', 'rita.note', {});
+    if (mode === 'boards' && S.things.brick === 'rita' && !S.did.stoodpaid && !S.did.broke) {
+      // she pays for what is done for her, whether she asked for it or not
+      S.did.stoodpaid = true;
+      flow(S, X.N.money.stood, 'rita', 'frank', 'stood');
+      put(X, { do: 'purse', pence: S.frank.pence });
+      noteDown(S, 'day', 'stoodpaid', { line: 'brick.paid' });
+    }
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, P = person(X, 'rita'), night = m === 'step' || m === 'boards';
@@ -309,7 +316,7 @@ export const DARREN = {
 
 // ---------- Danny ----------
 // The one thing he says: the heaviest he holds of Frank, and who gave it him.
-const THINGS = ['ladhit', 'ritahit', 'watch', 'message', 'ladsaw', 'square', 'ladpaid', 'reasoned', 'told', 'home', 'either', 'taken', 'blow', 'crash', 'want', 'stoodup', 'nothing'];
+const THINGS = ['ladhit', 'ritahit', 'watch', 'message', 'ladsaw', 'square', 'ladpaid', 'reasoned', 'told', 'home', 'either', 'taken', 'blow', 'crash', 'brick', 'want', 'stoodup', 'nothing'];
 export function dannyHolds(X, key) {
   const S = X.S, d = 'danny';
   const win = best(S, d, 'window', (h) => h.how === 'told');
@@ -328,6 +335,7 @@ export function dannyHolds(X, key) {
     case 'taken': return best(S, d, 'taken');
     case 'blow': return best(S, d, 'blow');
     case 'crash': return best(S, d, 'crash');
+    case 'brick': return best(S, d, 'brick');
     case 'want': return best(S, d, 'want');
     case 'stoodup': return best(S, d, 'stoodup');
     default: return null;
@@ -429,7 +437,7 @@ export const DANNY = {
 };
 
 // ---------- Brenda ----------
-const STORIES = ['blow', 'owned', 'window', 'taken', 'wire', 'crash', 'threat', 'bribe', 'blame', 'want', 'twenty', 'stoodup', 'debt', 'tea', 'help'];
+const STORIES = ['blow', 'owned', 'window', 'taken', 'wire', 'crash', 'threat', 'bribe', 'blame', 'want', 'twenty', 'stoodup', 'debt', 'tea', 'help', 'brick', 'lesson', 'string'];
 export const BRENDA = {
   opens(X, mode) {
     const S = X.S;

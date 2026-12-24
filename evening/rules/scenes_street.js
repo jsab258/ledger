@@ -165,6 +165,11 @@ export const ADA = {
       }
     }
     if (A.act === 'ask' && A.about === 'thursdays' && wed(X)) S.did.saidthursday = true;
+    if (m === 'ride' && (A.act === 'steady' || A.act === 'quick')) {
+      S.trip.how = A.act;
+      S.trip.set = true;
+      return void sayFirst(X, 'ada', ['ride.' + A.act]);
+    }
     if (m === 'tea' && A.act === 'sit') {
       S.did.satatwindow = true;
       put(X, { do: 'view', from: 'adas' });
@@ -189,6 +194,7 @@ export const ADA = {
   },
   ended(X, mode) {
     const S = X.S;
+    if (mode === 'ride') X.tripGoes = true;
     if (mode === 'door' && S.resolve.ada && S.resolve.ada.stage === 'waits' && !person(X, 'ada').down) {
       // she has heard him, and it was not good enough: she waits no longer
       S.due = S.due.filter((d) => !(d.what === 'setsOff' && d.arg === 'ada'));

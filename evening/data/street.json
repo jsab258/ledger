@@ -153,5 +153,6 @@
     "lane"
    ]
   }
- }
+ },
+ "finds": ["desk", "photo", "daybook", "otherbook", "room"]
 }

@@ -20,8 +20,8 @@ function inputsOf(action, S, D) {
     return [{ frank: { at: 'way', how: away ? 'car' : action.run ? 'run' : 'walk' } }, { time: Math.max(1, Math.round(secs)) }, { frank: { at: action.go, how: 'still' }, ifFree: true }];
   }
   if (action.bed) return (S.frank.at === 'mickeys' ? [] : inputsFor({ go: 'mickeys' }, S, D)).concat({ hands: 'sleep', ifFree: true, at: 'mickeys' });
-  // by day, with nothing in the street, a wait goes on until something comes
-  if (action.wait === true && S.min >= N.clock.nine) return [{ until: S.min + 4 * N.clock.minutesPerHour }];
+  // an hour at the most, and less when something comes: nobody's morning goes by in one press
+  if (action.wait === true && S.min >= N.clock.nine) return [{ until: S.min + N.clock.minutesPerHour }];
   if (action.wait) return [{ time: action.wait === true ? N.clock.realSecondsPerGameHour : action.wait }];
   if (action.until) return [{ until: action.until }];
   return [action];

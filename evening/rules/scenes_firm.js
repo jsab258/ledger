@@ -63,11 +63,21 @@ export const SHEILA = {
     if (mode === 'count') countShuts(X);
   }
 };
+// Pauline has heard it, and does the sum for him: what a fare pays, that there are not enough of them, and who else has money.
+export function paulineAdds(X) {
+  const S = X.S;
+  if (S.did.sum || whereIs(X, 'pauline') !== 'mickeys' || (person(X, 'sheila').did.struck)) return;
+  S.did.sum = true;
+  sayFirst(X, 'pauline', ['sum'], { aloud: 'street' });
+  noteDown(S, 'open', 'sum', { line: 'sum' });
+}
 export function leaves(X) {
   const S = X.S;
   if (S.did.sheilaGone) return;
   S.did.sheilaGone = true;
+  person(X, 'sheila').put = null;
   put(X, { do: 'person', who: 'sheila', what: 'goes for her bus' });
+  paulineAdds(X);
 }
 
 // What was left for him while he was out: said when he comes in, and only then in his Ledger.
@@ -106,7 +116,7 @@ function nextCount(X) {
     c.step = 'nine';
     return void sayFirst(X, who, ['count.nine']);
   }
-  if (!c.twenty && S.did.twentylies && counted(S.frank.pence, X.N).short) {
+  if (!c.twenty && S.did.twentylies && !S.did.rentpaid && counted(S.frank.pence, X.N).short) {
     c.twenty = true;
     S.did.askedtwenty = true;
     c.step = 'twenty';
@@ -114,11 +124,11 @@ function nextCount(X) {
   }
   if (!c.rent) {
     c.rent = true;
-    const r = counted(S.frank.pence, X.N);
+    const early = S.did.rentpaid, r = early ? { paid: true, over: S.frank.pence, short: 0 } : counted(S.frank.pence, X.N);
     S.did[r.paid ? 'rentpaid' : 'rentshort'] = true;
     c.short = r.short;
-    sayFirst(X, who, [r.paid ? 'count.paid' : 'count.short']);
-    if (r.paid) {
+    sayFirst(X, who, early ? ['count.paidearly', 'count.paid'] : [r.paid ? 'count.paid' : 'count.short']);
+    if (r.paid && !early) {
       flow(S, X.N.money.rent, 'frank', 'the landlord', 'rent');
       put(X, { do: 'purse', pence: S.frank.pence });
     }
@@ -126,8 +136,10 @@ function nextCount(X) {
     if (S.did.gaveword) say(X, who, 'count.word');
     for (const o of S.owed) if (!o.paid) say(X, who, 'count.owed.' + o.what);
     if (S.did.swept && has(X, who, 'count.swept')) say(X, who, 'count.swept');
+    let told = 0;
+    for (const b of X.D.words.phrases.counts) if (told < X.N.talk.countsAtMost && has(X, who, 'count.' + b) && say(X, who, 'count.' + b)) told += 1;
     if (S.did.twentylies) say(X, who, 'count.twentylies');
-    if (S.did.bought && has(X, who, 'count.bought')) say(X, who, 'count.bought');
+    if ((S.did.bought || S.did.redeemed) && has(X, who, 'count.bought')) say(X, who, 'count.bought');
     knowsAll(X, who);
     c.step = 'line';
     return void sayFirst(X, who, ['count.line']);
@@ -346,7 +358,7 @@ export const RON = {
     if (mode === 'want') X.S.did.rankdone = true;
   }
 };
-function learnsTicket(X) {
+export function learnsTicket(X) {
   const S = X.S, ev = S.events.find((e) => e.kind === 'ticket');
   S.did.ronstold = true;
   for (const w of nearby(X, S.frank.at, 'ron')) hold(S, w, ev, { how: 'heard', by: 'ron', sure: X.N.sure.heardSaid }, X.N); // said in the doorway: whoever is in the office has it

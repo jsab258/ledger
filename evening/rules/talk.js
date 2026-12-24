@@ -1,22 +1,29 @@
 // A talk, whoever it is with: what Frank may say or do next, his answer taken in, the other's line given. The clock
 // stands while it is open. Every talk can be left. What an answer does is settled in scenes*.js by the rules, never by the words.
-import { put, hearsOf, tokens, fits, say, sayFirst, has, heard, warm, moment, person, later, sumWords } from './stage.js';
+import { put, hearsOf, tokens, fits, say, sayFirst, sayOneOf, has, heard, warm, moment, person, later, sumWords } from './stage.js';
 import { threatens, offers, blames, denies, ownsUp, strikes, makesUp } from './deeds.js';
 import { SCENES } from './scenes.js';
+import { QUIET, quietSays } from './scenes_quiet.js';
 import { minutesIn } from './clock.js';
+import { jobNow } from './scenes_firm.js';
 import { happened, hold } from './minds.js';
 import { plain, read, agrees } from './hear.js';
+import { made, plainly } from './sure.js';
+import { shapeOf } from './shape.js';
 import { roll, copy } from './base.js';
 
 export function openTalk(X, who, mode, o) {
   const S = X.S;
   S.talk = { who, mode, used: {}, n: 0, idle: 0, how: (o && o.how) || 'met' };
-  S.knows[who] = true;
+  const quiet = QUIET[mode] || {};
+  if (!quiet.far) S.knows[who] = true;
   if (S.resolve[who]) S.did['faced:' + who] = true;
   put(X, { do: 'talk', who, mode, open: true });
   put(X, { do: 'clock', runs: false });
   const scene = SCENES[who];
-  if (scene.opens) scene.opens(X, mode);
+  if (quiet.opens) quiet.opens(X, mode);
+  else if (QUIET[mode]) sayFirst(X, who, [mode + '.open', 'idle.open']);
+  else if (scene.opens) scene.opens(X, mode);
   else sayFirst(X, who, [mode + '.open', 'open']);
   if (X.shuts) {
     // said through a door that does not open
@@ -33,7 +40,7 @@ export function endTalk(X) {
   S.talk = null;
   put(X, { do: 'talk', who: t.who, mode: t.mode, open: false });
   put(X, { do: 'clock', runs: true });
-  if (SCENES[t.who].ended) SCENES[t.who].ended(X, t.mode);
+  if (QUIET[t.mode]) { if (QUIET[t.mode].ended) QUIET[t.mode].ended(X); } else if (SCENES[t.who].ended) SCENES[t.who].ended(X, t.mode);
 }
 // Nothing left on the list but to go.
 function menuEmpty(X, t) {
@@ -61,7 +68,7 @@ const own = (X, t) => t && t.replace('{short}', sumWords(Math.max(0, X.N.money.r
 export function chosen(X, id) {
   const c = X.D.words.frank.find((x) => x.id === id);
   if (!c) return false;
-  X.S.talk.used[c.id] = true;
+  X.S.talk.used[c.id] = X.S.talk.pressed = true;
   X.S.asked[c.id] = (X.S.asked[c.id] || 0) + 1;
   const words = Array.isArray(c.t) ? c.t[Math.floor(roll(X.S.seed, c.id + X.S.asked[c.id], X.N) * c.t.length)] : own(X, c.t || null);
   answer(X, { act: c.a, about: c.o || null, pence: c.p === 'all' ? X.S.frank.pence : c.p ? X.N.money[c.p] || X.N.witness[c.p] : null, words, hands: !!c.hands, id: c.id });
@@ -70,20 +77,34 @@ export function chosen(X, id) {
 // His own words. Said as they stand on the list, they are that line; else they are read (hear.js), and a question he has
 // put in his own way is not offered to him again.
 export function typed(X, text) {
-  const s = plain(text), same = menu(X).find((c) => plain(c.says) === s || (c.words && plain(c.words) === s));
+  const S = X.S, s = plain(text), same = menu(X).find((c) => plain(c.says) === s || (c.words && plain(c.words) === s));
   if (same) return void chosen(X, same.id);
   const t = X.S.talk, R = X.D.words.reading;
-  if (t.maybe && (saysAll(s, R.meansYes) || saysAll(s, R.meansNo))) return void answer(X, { act: saysAll(s, R.meansYes) ? 'meant' : 'notmeant', about: null, pence: null, words: text.trim() });
-  if (t.undo && !t.maybe && (saysAll(s, R.meansNo) || R.takesBack.some((p) => s.includes(' ' + p + ' ')))) return void answer(X, { act: 'notmeant', about: null, pence: null, words: text.trim() });
-  if (t.maybe && s.startsWith(' yes ') && agrees(text, R, X.N.talk.read)) return void answer(X, { act: 'meant', about: null, pence: null, words: text.trim() });
-  if (t.job && (saysAll(s, R.meansYes) || agrees(text, R, X.N.talk.read))) return void answer(X, { act: 'yes', about: null, pence: null, words: text.trim() });
-  const A = read(text, X.S, X.D);
+  const yes = saysAll(s, R.meansYes) || agrees(text, R, X.N.talk.read), words = text.trim(), act = (a) => ({ act: a, about: null, pence: null, words });
+  t.pressed = false;
+  if (t.maybe && yes && !saysAll(s, R.meansNo)) return void answer(X, act('meant'));
+  if (t.maybe && (saysAll(s, R.meansNo) || takesBack(s, R))) return void answer(X, act('notmeant'));
+  // the very next thing he says may be a bare no to it; later in the same talk it has to be said what is taken back
+  if (t.undo && !t.maybe && ((t.undoAt === t.n && saysAll(s, R.meansNo)) || takesBack(s, R))) return void answer(X, act('notmeant'));
+  if (!t.job && jobNow(X) && ['ron', 'pauline'].includes(t.who) && S.did['offered:' + jobNow(X)] && takesOn(text, R, R.jobNames[jobNow(X)])) t.job = jobNow(X);
+  if (t.job && (yes || takesOn(text, R, R.jobWords))) return void answer(X, act('yes'));
+  const A = made(X, partsWay(read(text, X.S, X.D), text, R), text);
   hearsOf(X, text);
   for (const c of X.D.words.frank) if (c.w === t.who && c.a === A.act && (c.o || null) === (A.about || null) && !c.hands) {
     t.used[c.id] = true;
     if (c.a === 'ask') X.S.asked[c.id] = (X.S.asked[c.id] || 0) + 1;
   }
   answer(X, A);
+}
+const takesBack = (s, R) => R.takesBack.some((p) => s.includes(' ' + p + ' '));
+// He takes the work: said in any part of it that asks nothing and has no not in it.
+const takesOn = (text, R, list) => plainly(text, list, R);
+// A word of parting anywhere in what he says, and nothing asked in it, is a parting, whatever else he puts round it.
+function partsWay(A, text, R) {
+  const s = plain(text);
+  if (A.act === 'leave') return A;
+  if (text.includes('?') || R.costs[A.act] || R.bidsNot.some((p) => s.includes(' ' + p + ' ')) || !R.bids.some((p) => s.includes(' ' + p + ' '))) return A;
+  return Object.assign({}, A, { act: 'leave', about: null, pence: null, unsure: false });
 }
 // That is not what he said: the money goes back where it came from, and everything is as it was before he was misheard.
 function goesBack(X) {
@@ -101,7 +122,7 @@ export function answer(X, given) {
   t.n += 1;
   t.maybe = null;
   // it might be a promise, a payment or a name given, and it might not: the other one asks before anything counts
-  if (A.unsure && has(X, t.who, 'askback')) {
+  if (A.unsure && has(X, t.who, 'askback') && (X.D.words.phrases.deals[A.act + ':' + t.who] || X.D.words.phrases.deals[A.act])) {
     t.maybe = Object.assign({}, A, { unsure: false, asked: true });
     put(X, { do: 'say', who: 'frank', to: t.who, text: A.words, aloud: 'talk' });
     moment(X, t.who + ' asked did he mean: ' + A.act);
@@ -124,9 +145,18 @@ export function answer(X, given) {
   // what costs money, or lets somebody off some, and was typed: until he says the next thing he can still say it was not that
   const was = !A.id && X.D.words.reading.undoes.includes(A.act) ? copy(S) : null;
   if (was) was.talk.undo = null;
-  SCENES[t.who].answer(X, A);
-  if (S.talk === t) t.undo = was;
-  if (S.talk && S.talk === t && t.idle > X.N.talk.patience) {
+  const quiet = QUIET[t.mode] || {};
+  // over the air, or down a telephone, there is nothing his hands can do
+  if (quiet.far && X.D.words.reading.byHand.includes(A.act)) A = Object.assign({}, A, { act: 'lost', about: null });
+  if (!(quiet.answer && quiet.answer(X, A)) && !(S.talk === t && quietSays(X, t.who, A)) && S.talk === t) {
+    if (quiet.far) generic(X, t.who, A);
+    else SCENES[t.who].answer(X, A);
+  }
+  if (S.talk === t && was) {
+    t.undo = was;
+    t.undoAt = t.n;
+  }
+  if (S.talk && S.talk === t && t.idle > (A.id ? X.N.talk.patience : X.N.talk.patienceTyped)) {
     sayFirst(X, t.who, [t.mode + '.enough', 'enough']);
     endTalk(X);
   }
@@ -135,18 +165,25 @@ export function answer(X, given) {
 // About Danny one can ask a dozen things. That he has been told one of them does not mean he has been told this one: only
 // where he puts it in words that he has used before is it the same question.
 function askedBefore(X, who, A) {
-  const names = X.D.words.reading.people.filter((p) => p.id === A.about).flatMap((p) => p.any).join(' ').split(' '), key = who + '.' + A.about, had = X.S.put[key];
+  const names = X.D.words.reading.people.filter((p) => p.id === A.about || p.id === who).flatMap((p) => p.any).join(' ').split(' '), key = who + '.' + A.about, had = X.S.put[key];
   const now = plain(A.words || '').trim().split(' ').filter((w) => w.length >= X.N.talk.read.tellingFrom && !names.includes(w)), same = now.filter((w) => had && had.includes(w));
   X.S.put[key] = (had || []).concat(now.filter((w) => !had || !had.includes(w)));
-  return !had || !now.length || same.length * (1 + 1) > now.length;
+  return !!had && (!now.length || same.length * (1 + 1) >= now.length);
 }
 export function generic(X, who, given) {
   // how somebody is: asked of one he has hurt it is about that, asked of anybody else it is kindness
   const A = given.act === 'ask' && given.about === 'hurt' && !person(X, who).did.struck ? Object.assign({}, given, { act: 'care', about: null }) : given.act === 'care' && person(X, who).did.struck && !person(X, who).did.madeup ? Object.assign({}, given, { act: 'ask', about: 'hurt' }) : given;
   const S = X.S, t = S.talk, P = person(X, who), m = t ? t.mode : 'idle';
   const speak = (...beats) => sayFirst(X, who, beats.flatMap((b) => [m + '.' + b, b])) || sayFirst(X, who, ['again', 'enough']);
+  // nothing particular to say to it: what a person says to a when, a who, a thing asked of him or only told him
+  const shrug = () => sayOneOf(X, who, X.D.words.reading.tails[A.act === 'tail' && A.about ? A.about : shapeOf(A.words || '', X.D.words.reading, who)]) || speak('ask.other');
+  if (A.act === 'tail') {
+    t.idle += 1;
+    return void shrug();
+  }
   if (A.act === 'leave') {
-    sayFirst(X, who, [m + '.bye', 'bye']);
+    // in the car he has said goodbye before they are there
+    sayFirst(X, who, (m === 'ride' && !A.id && !S.did.onfoot && X.D.words.reading.bids.some((p) => plain(A.words || '').includes(' ' + p + ' ')) ? ['ride.notyet'] : []).concat([m + '.bye', 'bye']));
     return void endTalk(X);
   }
   if (A.act === 'hit' || A.act === 'shove') {
@@ -165,14 +202,14 @@ export function generic(X, who, given) {
   }
   if (A.act === 'ask') {
     if (A.about === 'plan' && !S.did.broke) S.did['plan' + who] = true; // he has said beforehand what he would do
-    const before = !X.D.words.reading.wide.includes(A.about) || askedBefore(X, who, A);
+    const before = askedBefore(X, who, A), said = X.D.words.lines[who].some((l) => (l.b === 'ask.' + A.about || l.b === m + '.ask.' + A.about) && S.said[l.id] !== undefined);
     t.idle += 1;
     // somebody he has put on the floor, and the one he asks has heard of it
     if (A.about !== who && tokens(X, who)['k:blow>' + A.about]) speak('ask.struck', 'again');
     // what has been answered once is not answered with an I don't know the second time
-    else if (X.D.words.lines[who].some((l) => (l.b === 'ask.' + A.about || l.b === m + '.ask.' + A.about) && S.said[l.id] !== undefined)) speak('ask.' + A.about, before ? 'again' : 'ask.other');
-    // nobody has a line for everything: what comes nearest to it, before an I don't know
-    else speak('ask.' + A.about, ...[].concat(X.D.words.reading.instead[A.about] || []), 'ask.other');
+    else if (said && !has(X, who, m + '.ask.' + A.about) && !has(X, who, 'ask.' + A.about)) before || A.id ? speak('again') : shrug();
+    // nobody has a line for everything: what comes nearest to it, and then what he would say to anything of that shape
+    else if (![m + '.ask.' + A.about, 'ask.' + A.about].concat([].concat(X.D.words.reading.instead[A.about] || []).flatMap((b) => [m + '.' + b, b])).some((b) => has(X, who, b) && sayFirst(X, who, [b]))) shrug();
     return;
   }
   if (A.act === 'threaten') {

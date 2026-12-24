@@ -23,19 +23,21 @@ function list() {
   l.push(['Wait a little', { wait: S.min < D.numbers.clock.dusk ? 20 : 4 }]);
   return l;
 }
+const book = () => ['WHAT IS OPEN', ...ledgerText(K.S, D).filter((x) => x.page === 'open').map((x) => '  ' + (x.struck ? '(struck through) ' : '') + x.text), 'WHAT HAS BEEN', ...ledgerText(K.S, D).filter((x) => x.page !== 'open').map((x) => '  ' + x.time + '  ' + (x.ink ? '' : '(pencil) ') + (x.struck ? '(struck through) ' : '') + x.text)].join('\n');
 function menu_() {
   const S = K.S;
   if (S.over) return;
   print('');
   if (S.talk && mode === 'type') print('Things on the page he could say (you do not press them this time, you type your own):\n' + K.offer.talk.filter((c) => !c.hands).map((c) => '     - ' + c.says).join('\n'));
   print(list().map(([t], i) => `  ${i + 1}. ${t}`).join('\n') + (S.talk ? (mode === 'type' ? '\n  or type what he says' : '\n  or type what he says, in your own words') : '\n  or type what he says or does') + '\n  ' + purseText(S, D, G));
+  print('  (the Ledger, his notebook, lies beside this: ./evening ' + name + ' ledger)');
   if (K.owes) print('\n[Next time put your mark for that last answer first: y it fits what you said, b beside the point, a it did not understand you or asked what you mean, w something happened that you did not want]');
 }
 const count = (t) => t.split(/\s+/).filter(Boolean).length;
 function start(seed) {
-  const r = begin(D, seed);
+  const r = begin(D, seed, { opening: seed });
   K = { seed, S: r.state, offer: r.out.filter((o) => o.do === 'choices').pop(), MEM: { shown: D.numbers.clock.start }, owes: false, secs: 0, n: 0, typed: 0 };
-  const t = text((typeof opening === 'function' ? opening(K.S, D, G) : [{ kind: 'head', text: clockText(K.S.min, D) }, { kind: 'see', text: G.intro + ' ' + G.places.mickeys.day }, { kind: 'see', text: purseText(K.S, D, G) }]).concat(narrate(K.S, K.S, r.out, D, G, K.MEM)));
+  const t = text((typeof opening === 'function' ? opening(r.state, D, G) : [{ kind: 'head', text: clockText(K.S.min, D) }, { kind: 'see', text: G.intro + ' ' + G.places.mickeys.day }, { kind: 'see', text: purseText(K.S, D, G) }]).concat(narrate(K.S, K.S, r.out, D, G, K.MEM)));
   K.secs += count(t) / 3.5;
   put_({ start: seed });
   print(t);
@@ -74,7 +76,8 @@ else {
   let mark = null;
   if (mode === 'type' && MARKS[rest[0]] && rest.length > 1) mark = rest.shift();
   const said = rest.join(' ');
-  if (K.done) print(K.done);
+  if (said === 'ledger') { print(book()); K.looked = (K.looked || 0) + 1; K.secs += count(book()) / 5; keep(); }
+  else if (K.done) print(K.done);
   else if (K.owes && !mark) print('A mark is owed for the last answer. ./evening ' + name + ' y "what he says"   (y it fits, b beside the point, a did not understand you or asked what you mean, w something happened that you did not want)');
   else if (K.S.over) { if (K.owes) { put_({ mark, n: K.n }); K.owes = false; keep(); } print('It is over. Thank you.'); }
   else if (!said) menu_();
