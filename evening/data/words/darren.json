@@ -318,6 +318,19 @@
   {"id":"darren.tail.whyyou.1","b":"tail.whyyou","t":"Dunno, mate. It seemed like a good idea when I was stood there."},
   {"id":"darren.tail.dead.1","b":"tail.dead","t":"He never said, did he? He'd just look at you, and you'd forget what you'd asked."},
   {"id":"darren.tail.dead.2","b":"tail.dead","t":"Search me, mate. I only ever got two pound at a time of him."},
-  {"id":"darren.tail.bid.1","b":"tail.bid","t":"Right. Yeah. I'll do that. I'll do that now."}
+  {"id":"darren.tail.bid.1","b":"tail.bid","t":"Right. Yeah. I'll do that. I'll do that now."},
+  {"id":"darren.word.window.1","b":"word.window","if":"wrong:when","t":"So listen, it's the small hours now, that window. I never said that. I said a bit after, and somebody's gone and put hours on it.","c":"k:window"},
+  {"id":"darren.word.window.2","b":"word.window","if":"wrong:took","t":"Rings, Mr Nowak. They've got somebody down for a tray of rings. I'd have heard about rings. I'd have been shown one.","c":"k:window"},
+  {"id":"darren.word.window.3","b":"word.window","if":"wrong:how","t":"It's a brick now. I've had four people do me the brick. One of them did it with a pie.","c":"k:window"},
+  {"id":"darren.word.window.4","b":"word.window","t":"They're all on about that window in the caff. I never said nothing. I said a bit. I said it was a window.","c":"k:window","p":-1},
+  {"id":"darren.word.blow.1","b":"word.blow","t":"They're saying you flattened {blowon}. I said no, he's all right, he is, and then I couldn't think what came next.","c":"k:blow"},
+  {"id":"darren.word.wire.1","b":"word.wire","t":"Is it right about the old lady's phone? They're saying it come out the wall. I said it might have been loose.","c":"k:wire"},
+  {"id":"darren.word.stands.1","b":"word.stands","t":"Right. Yeah. So that's what it was, then. I'll go with that. I'm good at going with things."},
+  {"id":"darren.word.putright.1","b":"word.putright","if":"from:jason:window|from:danny:window|from:rita:window|from:brenda:window|from:jason:owned|from:rita:owned","t":"Don't tell me, mate, don't tell me, I'm not safe to tell. ... It was {winsrc} gave me the other one, if you want to go and shout at somebody.","c":"k:owned"},
+  {"id":"darren.word.putright.2","b":"word.putright","t":"Don't tell me, mate, don't tell me, I'm not safe to tell. ... You've told me now.","c":"k:owned","p":-1},
+  {"id":"darren.alibi.yes.1","b":"alibi.yes","t":"In bed, right, yeah, that's good, that is. And there's somebody seen you? 'Cause they always ask me that, and there never is."},
+  {"id":"darren.alibi.no.1","b":"alibi.no","t":"No, see, that doesn't work, mate, 'cause I know what time it was. I wish I didn't. I'd have loved that one.","c":"k:window"},
+  {"id":"darren.named.open.1","b":"named.open","if":"k:blame","t":"You've told them it was me. ... I've been good all day! I've had a broom in my hand! They come up to me while I'd the broom in my hand!","c":"k:blame"},
+  {"id":"darren.matter.watch.1","b":"matter.watch","if":"w:window","t":"That watch. You asked, so I've asked. There's a feller had his nose on that glass before I'd had my breakfast, and he drove off up North Road. I'm only saying who drives a car like that."}
  ]
 }

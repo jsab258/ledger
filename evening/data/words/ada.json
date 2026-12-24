@@ -460,6 +460,22 @@
   {"id":"ada.tail.dead.1","b":"tail.dead","t":"He may have done. He'd not have told me, and I'd have known better than ask."},
   {"id":"ada.tail.dead.2","b":"tail.dead","t":"He kept a good deal to himself, and he brought the rest of it here and didn't say it."},
   {"id":"ada.tail.bid.1","b":"tail.bid","t":"I'll do as I think best. I generally have."},
-  {"id":"ada.ask.nights.2","b":"ask.nights","t":"The car went at ten and it was back before I went up. He never had a paper under his arm, Mr Nowak. I'd have seen."}
+  {"id":"ada.ask.nights.2","b":"ask.nights","t":"The car went at ten and it was back before I went up. He never had a paper under his arm, Mr Nowak. I'd have seen."},
+  {"id":"ada.word.window.1","b":"word.window","if":"wrong:when","d":"at the door with both hands on her stick","t":"I'm told it was the small hours. I was in bed in the small hours, Mr Nowak. I expect you were.","c":"k:window"},
+  {"id":"ada.word.window.2","b":"word.window","if":"wrong:took","d":"at the door with both hands on her stick","t":"A tray of rings, Mr Nowak. That's what's been said to me across a counter, and I was looked at while it was said.","c":"k:window"},
+  {"id":"ada.word.window.3","b":"word.window","if":"wrong:how","d":"at the door with both hands on her stick","t":"I'm told it was half a brick. I was told it by somebody who'd been told it. ... Was it, Mr Nowak?","c":"k:window"},
+  {"id":"ada.word.window.4","b":"word.window","d":"at the door with both hands on her stick","t":"I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.","c":"k:window","p":-1},
+  {"id":"ada.word.blow.1","b":"word.blow","d":"at the door with both hands on her stick","t":"I'm told you put {blowon} on the floor. I was told by somebody who enjoyed telling it.","c":"k:blow"},
+  {"id":"ada.word.stands.1","b":"word.stands","t":"I see. Then I'll leave it as I found it, and we'll see who else picks it up."},
+  {"id":"ada.word.putright.1","b":"word.putright","if":"from:peart:window|from:brenda:window|from:rita:window|from:sheila:window|from:peart:owned|from:rita:owned","t":"Thank you. I like a thing to be the size it was. ... I had it off {winsrc}, and I'll say so to whoever asks me.","c":"k:owned"},
+  {"id":"ada.word.putright.2","b":"word.putright","t":"Thank you. I like a thing to be the size it was.","c":"k:owned","p":-1},
+  {"id":"ada.alibi.yes.1","b":"alibi.yes","t":"In your bed. Then there's somebody will have seen your light go out, and I'll find out who. I'm not asking to be awkward, Mr Nowak."},
+  {"id":"ada.alibi.no.1","b":"alibi.no","if":"k:window:saw","t":"I sat in that window until midnight. It had been lying on the pavement since long before that.","c":"k:window:saw"},
+  {"id":"ada.alibi.no.2","b":"alibi.no","t":"That isn't the hour I have, Mr Nowak. You'd have done better to ask me what I had.","p":-1},
+  {"id":"ada.checked.yes.1","b":"checked.yes","d":"at the door with both hands on her stick","t":"I was asked did your light go out last night. It did. I said so, and I said when."},
+  {"id":"ada.checked.no.1","b":"checked.no","d":"at the door with both hands on her stick","t":"I was asked was your light out, Mr Nowak. I say what I've seen. I told them I hadn't seen it go."},
+  {"id":"ada.named.open.1","b":"named.open","if":"k:blame","d":"at the door with both hands on her stick","t":"I hear I broke a window. I'm seventy-eight. ... I've come over so you can say it to me.","c":"k:blame"},
+  {"id":"ada.matter.nights.1","b":"matter.nights","d":"at the door with both hands on her stick","t":"You asked me about ten o'clock. I've been through it in my head. It was every other night, Mr Nowak, and never once in a wind."},
+  {"id":"ada.matter.coal.1","b":"matter.coal","d":"at the door with both hands on her stick","t":"I hear you've been asking who V was. ... You might have come and asked V."}
  ]
 }

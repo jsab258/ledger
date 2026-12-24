@@ -24,6 +24,7 @@
   "help": { "travels": true, "weight": 0.25, "thins": [], "fills": {} },
   "twenty": { "travels": true, "weight": 0.5, "thins": [], "fills": {} },
   "asked": { "travels": false, "weight": 0.2 },
+  "alibi": { "travels": false, "weight": 0.2 },
   "denied": { "travels": false, "weight": 0.2 },
   "begged": { "travels": false, "weight": 0.2 },
   "promise": { "travels": false, "weight": 0.2 },

@@ -29,6 +29,7 @@
   { "id": "counterafter", "min": 2140, "a": "danny", "b": "rita", "at": "Rita's counter", "tie": 0.6 },
   { "id": "scraps", "min": 2172, "a": "darren", "b": "brenda", "at": "Laverack's", "tie": 0.5, "chance": 0.8, "seen": ["laveracks"] },
   { "id": "wall", "min": 2282, "a": "pauline", "b": "brenda", "at": "Laverack's wall", "tie": 0.5, "chance": 0.6 },
+  { "id": "tea", "min": 2384, "a": "pauline", "b": "sheila", "at": "Mickey's", "tie": 0.7, "seen": ["mickeys"] },
   { "id": "overthewall", "min": 2461, "a": "brenda", "b": "sheila", "at": "over the wall", "tie": 0.55 },
   { "id": "overthewall2", "min": 2462, "a": "brenda", "b": "pauline", "at": "over the wall", "tie": 0.5 }
  ]

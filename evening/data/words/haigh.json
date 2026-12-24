@@ -334,6 +334,9 @@
   {"id":"haigh.tail.dead.1","b":"tail.dead","t":"I only knew him to nod to, sir. And the flask."},
   {"id":"haigh.tail.dead.2","b":"tail.dead","t":"I never had cause to find out, sir. That's a compliment."},
   {"id":"haigh.tail.bid.1","b":"tail.bid","t":"I'll bear it in mind, sir."},
-  {"id":"haigh.ask.nights.2","b":"ask.nights","t":"At the end of the quay, sir, with his lamps off. He'd wind the window down and say it was a cold one, and I'd say it was."}
+  {"id":"haigh.ask.nights.2","b":"ask.nights","t":"At the end of the quay, sir, with his lamps off. He'd wind the window down and say it was a cold one, and I'd say it was."},
+  {"id":"haigh.alibi.yes.1","b":"alibi.yes","t":"In bed. I'll put that, sir. And I'll have a word with whoever you say saw you in it. That's not doubting you. That's the form."},
+  {"id":"haigh.alibi.no.1","b":"alibi.no","if":"k:window","t":"I've it as {whenexact}, sir. I don't know anybody was in bed at {whenexact}.","c":"k:window"},
+  {"id":"haigh.alibi.no.2","b":"alibi.no","t":"That's not the hour I was given, sir.","p":-1}
  ]
 }

@@ -343,6 +343,13 @@
   {"id":"ron.tail.dead.2","b":"tail.dead","t":"I couldn't tell you, boss. I stood at his back."},
   {"id":"ron.tail.bid.1","b":"tail.bid","t":"Aye, boss."},
   {"id":"ron.ask.itsyou.1","b":"ask.itsyou","if":"!ronstold","d":"takes his cap off, looks in it, and puts it back on","t":"Boss."},
-  {"id":"ron.ask.itsyou.2","b":"ask.itsyou","if":"ronstold","t":"I've told you, boss. It's under my cap."}
+  {"id":"ron.ask.itsyou.2","b":"ask.itsyou","if":"ronstold","t":"I've told you, boss. It's under my cap."},
+  {"id":"ron.checked.yes.1","b":"checked.yes","t":"There's been somebody asking were you in last night, boss. I said I'd shut the door on you at eleven. ... Well, I had."},
+  {"id":"ron.checked.no.1","b":"checked.no","d":"looking at the water","t":"There's been somebody asking were you in at eleven, boss. I said you were. ... You weren't, though."},
+  {"id":"ron.named.open.1","b":"named.open","if":"k:blame","d":"his cap in both hands","t":"They're saying I put her window in, boss. ... I've not said it weren't me. I thought you might want it left.","c":"k:blame"},
+  {"id":"ron.matter.nights.1","b":"matter.nights","t":"You asked where he went, boss. I've asked on the quay. There's a feller mends nets says he'd stand at the end with his lamps off, ten while eleven. He weren't meeting nobody. He'd just stand."},
+  {"id":"ron.matter.none.1","b":"matter.none","t":"You've not asked, boss. Where he went, or owt. ... Folk thought you'd ask."},
+  {"id":"ron.alibi.yes.1","b":"alibi.yes","t":"Aye, boss. I'd shut the door."},
+  {"id":"ron.alibi.no.1","b":"alibi.no","d":"looking at the water","t":"Aye, boss. If you like.","p":-1}
  ]
 }

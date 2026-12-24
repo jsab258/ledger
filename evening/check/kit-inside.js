@@ -61,8 +61,6 @@ function move(said, mark) {
   if (action.say) { K.typed += 1; K.owes = mode === 'type'; }
   print(shown);
   if (K.S.over) {
-    print('\nTHE LEDGER');
-    for (const x of ledgerText(K.S, D)) print((x.under ? '      ' : '  ') + x.time + '  ' + (x.ink ? '' : '(pencil) ') + (x.struck ? '(struck through) ' : '') + x.text);
     print('\nThe evening is over. You typed ' + K.typed + ' sentences.' + (K.owes ? ' One mark is still owed: ./evening ' + name + ' <mark> end' : ''));
   }
 }

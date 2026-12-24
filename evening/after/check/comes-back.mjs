@@ -41,7 +41,7 @@ function example(kind, seed) {
 const DEEDS = { window: ['window', 'owned', 'found', 'sold'], blow: ['blow', 'ownedblow'], wire: ['wire'] };
 const KIND = {}; for (const d in DEEDS) for (const k of DEEDS[d]) KIND[k] = d;
 const ATONCE = /^(hit|shove|car|door\.wire|takes\.|afternoon\.hit|threaten|insult|want\.jibe|ride\.(crash|arrive))/;
-const OPENS = /(\.open|\.adds|story\.\w+|ride\.guess|ride\.refuse|thing\.\w+|knows\.\w+|count\.(nine|watch|owed\.\w+)|ticket\.open|counter\.none)$/;
+const OPENS = /(\.open|\.adds|story\.\w+|ride\.guess|ride\.refuse|word\.\w+|over\.\w+|named\.open|count\.asks|thing\.\w+|knows\.\w+|count\.(nine|watch|owed\.\w+)|ticket\.open|counter\.none)$/;
 const claims = (l) => (l && l.c ? l.c.split(' ').filter((t) => t[0] !== '!') : []);
 const holds = (S, who, kind) => (S.holds[who] || []).filter((h) => h.kind === kind);
 // how the speaker came by it: his own eyes, from Frank himself, from somebody, or only from what is left lying

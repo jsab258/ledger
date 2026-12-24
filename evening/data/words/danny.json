@@ -289,6 +289,8 @@
   {"id":"danny.tail.whyyou.1","b":"tail.whyyou","t":"Because I can, nephew."},
   {"id":"danny.tail.dead.1","b":"tail.dead","t":"Nine years in that car and I couldn't tell you, nephew. That's him all over."},
   {"id":"danny.tail.dead.2","b":"tail.dead","t":"You'd have to have caught him at it, nephew. I never did."},
-  {"id":"danny.tail.bid.1","b":"tail.bid","t":"Since you ask so nicely, nephew."}
+  {"id":"danny.tail.bid.1","b":"tail.bid","t":"Since you ask so nicely, nephew."},
+  {"id":"danny.alibi.yes.1","b":"alibi.yes","t":"In bed. On your own? ... That's a shame, nephew. It's always better with a witness."},
+  {"id":"danny.alibi.no.1","b":"alibi.no","t":"That's a lovely story, nephew. It's the wrong time of night, but it's lovely.","c":"k:window"}
  ]
 }

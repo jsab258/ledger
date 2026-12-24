@@ -36,6 +36,7 @@ function showSide() {
   el('purse').textContent = inPounds(S.frank.pence) + (S.did.rentpaid ? ', and the rent is paid' : missing > 0 ? ', and ' + inPounds(missing) + ' still to find' : ', and that is the rent');
   el('has').textContent = [T.watch === 'frank' ? 'Mickey\'s watch' : '', S.frank.cut ? 'a cut hand' : '', T.car ? 'a dent in car two' : ''].filter(Boolean).join(', ') || 'nothing worth saying';
   const L = ledgerText(S, DATA), box = el('ledger');
+  box.hidden = false;
   box.replaceChildren();
   for (const page of ['open', 'day']) {
     const h = document.createElement('h3');
@@ -83,11 +84,15 @@ function offerButtons() {
   };
   el('typed').hidden = !S.talk;
   if (S.over) {
-    group('That is the evening.');
+    // the evening ends on the last thing Sheila says: nothing is told him after it, and nothing is explained
+    el('ledger').hidden = true;
+    group('');
     box.append(button('N', 'Another evening', '', () => startEvening(seed + 1)));
-    const pre = document.createElement('pre');
-    pre.textContent = 'How it went round (for whoever is looking for holes; the game never shows this):\n\n' + chainsText(S, DATA, chain).join('\n');
-    box.append(pre);
+    if (location.hash === '#holes') {
+      const pre = document.createElement('pre');
+      pre.textContent = 'How it went round (for whoever is looking for holes; the game never shows this):\n\n' + chainsText(S, DATA, chain).join('\n');
+      box.append(pre);
+    }
     return;
   }
   if (S.talk) {

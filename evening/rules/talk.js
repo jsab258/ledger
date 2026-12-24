@@ -4,6 +4,7 @@ import { put, hearsOf, tokens, fits, say, sayFirst, sayOneOf, has, heard, warm, 
 import { threatens, offers, blames, denies, ownsUp, strikes, makesUp } from './deeds.js';
 import { SCENES } from './scenes.js';
 import { QUIET, quietSays } from './scenes_quiet.js';
+import { WORD, wordSays, asksAfter } from './scenes_word.js';
 import { minutesIn } from './clock.js';
 import { jobNow } from './scenes_firm.js';
 import { happened, hold } from './minds.js';
@@ -12,17 +13,19 @@ import { made, plainly } from './sure.js';
 import { shapeOf } from './shape.js';
 import { roll, copy } from './base.js';
 
+// The talks that are the same thing whoever it is with: the quiet hours, and what comes back to him on the Thursday.
+const ofMode = (m) => QUIET[m] || WORD[m];
 export function openTalk(X, who, mode, o) {
   const S = X.S;
   S.talk = { who, mode, used: {}, n: 0, idle: 0, how: (o && o.how) || 'met' };
-  const quiet = QUIET[mode] || {};
+  const quiet = ofMode(mode) || {};
   if (!quiet.far) S.knows[who] = true;
   if (S.resolve[who]) S.did['faced:' + who] = true;
   put(X, { do: 'talk', who, mode, open: true });
   put(X, { do: 'clock', runs: false });
   const scene = SCENES[who];
   if (quiet.opens) quiet.opens(X, mode);
-  else if (QUIET[mode]) sayFirst(X, who, [mode + '.open', 'idle.open']);
+  else if (ofMode(mode)) sayFirst(X, who, [mode + '.open', 'idle.open']);
   else if (scene.opens) scene.opens(X, mode);
   else sayFirst(X, who, [mode + '.open', 'open']);
   if (X.shuts) {
@@ -40,7 +43,7 @@ export function endTalk(X) {
   S.talk = null;
   put(X, { do: 'talk', who: t.who, mode: t.mode, open: false });
   put(X, { do: 'clock', runs: true });
-  if (QUIET[t.mode]) { if (QUIET[t.mode].ended) QUIET[t.mode].ended(X); } else if (SCENES[t.who].ended) SCENES[t.who].ended(X, t.mode);
+  if (ofMode(t.mode)) { if (ofMode(t.mode).ended) ofMode(t.mode).ended(X); } else if (SCENES[t.who].ended) SCENES[t.who].ended(X, t.mode);
 }
 // Nothing left on the list but to go.
 function menuEmpty(X, t) {
@@ -150,10 +153,11 @@ export function answer(X, given) {
   // what costs money, or lets somebody off some, and was typed: until he says the next thing he can still say it was not that
   const was = !A.id && X.D.words.reading.undoes.includes(A.act) ? copy(S) : null;
   if (was) was.talk.undo = null;
-  const quiet = QUIET[t.mode] || {};
+  const quiet = ofMode(t.mode) || {};
+  asksAfter(X, A);
   // over the air, or down a telephone, there is nothing his hands can do
   if (quiet.far && X.D.words.reading.byHand.includes(A.act)) A = Object.assign({}, A, { act: 'lost', about: null });
-  if (!(quiet.answer && quiet.answer(X, A)) && !(S.talk === t && quietSays(X, t.who, A)) && S.talk === t) {
+  if (!(quiet.answer && quiet.answer(X, A)) && !(S.talk === t && (quietSays(X, t.who, A) || (S.talk === t && wordSays(X, t.who, A)))) && S.talk === t) {
     if (quiet.far) generic(X, t.who, A);
     else SCENES[t.who].answer(X, A);
   }

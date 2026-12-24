@@ -231,7 +231,7 @@ export function read(text, S, D) {
     const [act, on] = kind.split(':');
     if (act === 'tail' || R.light.includes(act)) return true;
     // nothing has been done yet: there is nothing to own, or to put right
-    if (R.afterwards.includes(act) && !S.did.broke && !S.did.blow) return false;
+    if (R.afterwards.includes(act) && !S.did.broke && !S.did.blow && !S.did.wire) return false;
     if (on === t.who || (R.only[on || act] && !R.only[on || act].includes(t.who))) return false;
     return !!open.can[kind] || (act === 'ask' && !open.listed[kind]);
   }

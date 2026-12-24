@@ -30,8 +30,8 @@
   "end": { "is": ["paid", "short", "owed"], "for": "the evening is over." },
   "fault": { "is": ["line", "claims"], "for": "never seen by a player: a written line claimed what its speaker does not hold. A check fails on it." }
  },
- "things": { "ritaWindow": ["broken", "boarded"], "watch": ["window", "frank", "office", "ron", "darren", "danny", "rita", "ada", "dock", "police"], "hand": ["cut"], "car": ["dented", "stove in"], "adaPhone": ["dead"], "twenty": ["on the counter", "taken", "back in his pocket"], "suit": ["pledged", "back"], "ritaLamp": ["out"], "flask": ["full", "empty"], "work": ["boxes", "returns"], "board": ["rubbed", "named"],
-  "card": ["frank"], "ticket": ["frank"], "lesson": ["quay"], "brick": ["frank", "sill", "rita"], "set": ["frank"] },
+ "things": { "ritaWindow": ["broken", "boarded"], "watch": ["window", "frank", "office", "ron", "darren", "danny", "rita", "ada", "dock", "police"], "hand": ["cut"], "car": ["dented", "stove in"], "adaPhone": ["dead"], "twenty": ["on the counter", "taken", "back in his pocket"], "suit": ["pledged", "back"], "ritaLamp": ["out"], "flask": ["full", "empty"], "work": ["boxes", "returns"], "board": ["rubbed", "named", "left"],
+  "card": ["frank"], "ticket": ["frank"], "lesson": ["quay"], "brick": ["frank", "sill", "rita"], "set": ["frank"], "key": ["frank"] },
  "person": [
   "knocks on her window and points at her door", "takes in his board", "is near enough to hear", "gets into the other car", "comes over the road with something in a tea towel", "goes for her bus", "looks at her watch and goes for the bus", "sits back",
   "takes a place at the window", "leaves the window", "is at the window", "is not at the window", "is at the phone box", "is at Mickey's door",
@@ -41,7 +41,7 @@
   "gets on his bike", "rides off up the lane", "goes down", "jumps clear and goes down", "gets up",
   "walks past and tries Mickey's door", "shines his torch on the glass", "goes in at Ada Vane's", "goes in at Mr Peart's", "takes him to the station",
   "comes home and a light goes on over her shop", "stands at the broken glass", "takes the watch in", "talks to", "goes off towards the station with a hat on", "goes off up the street",
-  "is stood in his doorway with a ball of string", "knocks on her window and points down the street", "is stood at Rita's window with one hand in his jacket", "goes out with her coat on", "is back at the radio", "goes in at Mickey's", "is stood at the kerb in her good coat", "goes off up the hill with her stick", "comes in at the door with her bag on her arm", "goes back over the road", "goes off to the boat queue"
+  "is stood in his doorway with a ball of string", "knocks on her window and points down the street", "is stood at Rita's window with one hand in his jacket", "goes out with her coat on", "is back at the radio", "goes in at Mickey's", "is stood at the kerb in her good coat", "goes off up the hill with her stick", "comes in at the door with her bag on her arm", "goes back over the road", "comes over to him", "goes by, talking to somebody", "goes off to the boat queue"
  ],
  "sounds": ["knock on glass", "glassStone", "glassCoat", "crash", "a scrape", "blow", "splash", "Oi!", "a door over the road", "a cough round the corner", "a knock at Mickey's door"]
 }

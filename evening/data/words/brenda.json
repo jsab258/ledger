@@ -331,6 +331,22 @@
   {"id":"brenda.tail.whyyou.1","b":"tail.whyyou","t":"I can't help it, love! It's how I'm made!"},
   {"id":"brenda.tail.dead.1","b":"tail.dead","t":"He'd never say, love! I'd ask him, and he'd say, salt and vinegar!"},
   {"id":"brenda.tail.dead.2","b":"tail.dead","t":"I don't know, love! He'd eat what you gave him and he'd look at the floor!"},
-  {"id":"brenda.tail.bid.1","b":"tail.bid","t":"I will, love! If I remember!"}
+  {"id":"brenda.tail.bid.1","b":"tail.bid","t":"I will, love! If I remember!"},
+  {"id":"brenda.word.window.1","b":"word.window","if":"wrong:when","d":"in her apron, on the step","t":"I'm only stopping a minute, I've fat on. The small hours, they're saying, that window! I said, well, who's up?","c":"k:window"},
+  {"id":"brenda.word.window.2","b":"word.window","if":"wrong:took","d":"in her apron, on the step","t":"It's rings now, love! A whole tray! I said, he'd have wanted a bag!","c":"k:window"},
+  {"id":"brenda.word.window.3","b":"word.window","if":"wrong:how","d":"in her apron, on the step","t":"They're all looking for the brick! I've had them looking behind my bins for it!","c":"k:window"},
+  {"id":"brenda.word.window.4","b":"word.window","d":"in her apron, on the step","t":"I'm only stopping a minute, I've fat on. They're saying it was somebody from this end, that window. I said, this end of what?","c":"k:window","p":-1},
+  {"id":"brenda.word.blow.1","b":"word.blow","d":"in her apron, on the step","t":"You never did that to {blowon}! Did you? They're doing it in my queue with a haddock!","c":"k:blow"},
+  {"id":"brenda.word.wire.1","b":"word.wire","d":"in her apron, on the step","t":"Her telephone! Out of the wall! I said, she's only ever rung for a cab, that woman, and she never gets one!","c":"k:wire"},
+  {"id":"brenda.word.stands.1","b":"word.stands","t":"Is that all you're going to say? I'll have to fill the rest in myself, then!"},
+  {"id":"brenda.word.putright.1","b":"word.putright","t":"Ooh, now you've told me! You shouldn't tell me, love! ... I'll tell it right, though. I'll tell it right to everybody.","c":"k:owned"},
+  {"id":"brenda.alibi.yes.1","b":"alibi.yes","t":"In your bed! Well, that's you out of it! And who's seen you in it? ... No, I'm only asking!"},
+  {"id":"brenda.alibi.no.1","b":"alibi.no","t":"No, love, it wasn't then! I've had it off somebody who knows what time it was! You want to go home and think of another one!","c":"k:window"},
+  {"id":"brenda.over.window.1","b":"over.window","if":"wrong:when","t":"The small hours! He'd have had to set an alarm!","c":"k:window"},
+  {"id":"brenda.over.window.2","b":"over.window","if":"wrong:took","t":"A tray of rings! And him with the one suit!","c":"k:window"},
+  {"id":"brenda.over.window.3","b":"over.window","if":"k:frank","t":"They're saying it's the nephew! I'm not saying it! I'm saying they're saying it!","c":"k:window k:frank","p":-1},
+  {"id":"brenda.over.window.4","b":"over.window","t":"Somebody from this end, they say! And I looked, and there's only four of us at this end!","c":"k:window","p":-1},
+  {"id":"brenda.matter.salt.1","b":"matter.salt","d":"in her apron, on the step","t":"You asked about them shoes, and I've not slept! ... He'd a flask filled off me, them nights. Two cups. And he never once brought one back dirty, he'd rinsed it in the sea!"},
+  {"id":"brenda.matter.none.1","b":"matter.none","d":"in her apron, on the step","t":"You've not asked, have you? About Mickey? Everybody's waiting for you to ask, love! I'd something all ready!"}
  ]
 }

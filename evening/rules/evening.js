@@ -16,6 +16,7 @@ import { noteDown, learns, lineOf } from './ledger.js';
 import { flow, owe } from './money.js';
 import { suspects } from './suspect.js';
 import { HAPPENS, quietOpener, quietMode, seenLate } from './scenes_quiet.js';
+import { COMES } from './scenes_word.js';
 import { plain } from './hear.js';
 
 export const VERSION = 1;
@@ -61,6 +62,9 @@ export function begin(D, seed, how) {
     at(X, from + g[1], 'glances');
   });
   for (const m of [C.adaBed, C.peartBed, C.peartShuts, C.signersBack]) at(X, m, 'glances');
+  C.wordAt.forEach((m, i) => at(X, m, 'wordComes', i));
+  at(X, C.ronHome - 1, 'whoIsIn');
+  at(X, C.adaBed - 1, 'whoIsIn');
   for (const m of D.people.meetings) if (m.chance === undefined || roll(seed, 'meets' + m.id, N) < m.chance) at(X, m.min, 'meeting', m.id);
   if (opening === 'kerb') {
     S.frank.at = 'rank';
@@ -165,6 +169,7 @@ function advance(X, minutes, skip) {
     const had = X.out.length;
     if (WHAT[next.what]) WHAT[next.what](X, next.arg);
     else if (HAPPENS[next.what]) HAPPENS[next.what](X, next.arg);
+    else if (COMES[next.what]) COMES[next.what](X, next.arg);
     windows(X);
     if (X.out.length > had) X.out.splice(had, 0, clockOut(X));
     if (!S.talk && !S.over && S.frank.at !== 'station') {

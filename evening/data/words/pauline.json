@@ -336,6 +336,24 @@
   {"id":"pauline.tail.whyyou.1","b":"tail.whyyou","t":"Habit, car two. ... You do it as well, Kevin."},
   {"id":"pauline.tail.dead.1","b":"tail.dead","t":"I only had his voice, car two. He never wasted it."},
   {"id":"pauline.tail.dead.2","b":"tail.dead","t":"He never let on, car two. He'd say 'received', and that was him for the night."},
-  {"id":"pauline.tail.bid.1","b":"tail.bid","t":"Will do, car two. ... Not you, Kevin."}
+  {"id":"pauline.tail.bid.1","b":"tail.bid","t":"Will do, car two. ... Not you, Kevin."},
+  {"id":"pauline.word.window.1","b":"word.window","if":"wrong:when","d":"one earphone off","t":"Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.","c":"k:window"},
+  {"id":"pauline.word.window.2","b":"word.window","if":"wrong:took","d":"one earphone off","t":"There's a tray of rings gone now, according to Kevin's last fare. ... Two trays, Kevin? ... It was one at dinner time, car two.","c":"k:window"},
+  {"id":"pauline.word.window.3","b":"word.window","if":"wrong:how","d":"one earphone off","t":"It's a brick now, car two. It was an elbow when I came on. ... Kevin's lady says she's seen it. She's seen the brick.","c":"k:window"},
+  {"id":"pauline.word.window.4","b":"word.window","d":"one earphone off","t":"That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.","c":"k:window","p":-1},
+  {"id":"pauline.word.blow.1","b":"word.blow","d":"one earphone off","t":"I've had it over this about {blowon}, car two. I said I'd not heard anything. ... I had, Kevin. You told me.","c":"k:blow"},
+  {"id":"pauline.word.wire.1","b":"word.wire","d":"one earphone off","t":"I've tried Ada Vane's number twice, car two, and it just rings. They're saying it's been had out of the wall. ... I didn't say who's saying, Kevin.","c":"k:wire"},
+  {"id":"pauline.word.stands.1","b":"word.stands","t":"Received. ... He says that's what it was, Kevin, so that's what it was. You can tell your lady."},
+  {"id":"pauline.word.putright.1","b":"word.putright","d":"takes the other earphone off as well","t":"Oh, car two. ... No, nothing, Kevin. Nobody said anything. The kettle's on. ... I'll tell him it was a cat.","c":"k:owned"},
+  {"id":"pauline.alibi.yes.1","b":"alibi.yes","t":"There you are, Kevin. He was in his bed. ... He says who saw you, car two. I'm not asking. He's asking."},
+  {"id":"pauline.alibi.no.1","b":"alibi.no","t":"That's not the time I've got written down, car two. ... I know I wrote it down. I write everything down.","c":"k:window"},
+  {"id":"pauline.named.danny.1","b":"named.danny","d":"one earphone off","t":"Danny Cammack's on the air, car two. He's been told he broke a window. ... He's laughing. ... He's not laughing, Kevin."},
+  {"id":"pauline.matter.nights.1","b":"matter.nights","d":"one earphone off","t":"You asked where he went, car two, so I've been back through the log. Every other night, ten o'clock, and Kevin says he passed him once with his lamps off. ... You never said, Kevin! Nineteen years!"},
+  {"id":"pauline.count.asks.1","b":"count.asks","d":"reads it with her glasses pushed up","t":"She's left me one thing to ask you, car two. She's wrote it on the back of the rent book. ... 'Was it him?' That's all it says.","c":"k:window|k:owned|k:blow|k:wire"},
+  {"id":"pauline.count.writes.true.1","b":"count.writes.true","t":"I'll put 'yes'. ... She's left a space just about that size."},
+  {"id":"pauline.count.writes.lie.1","b":"count.writes.lie","t":"I'll put 'no', car two. ... I'm putting what he said, Kevin. I'm not putting what you said."},
+  {"id":"pauline.count.writes.silence.1","b":"count.writes.silence","t":"I'll put a dash. That's what you put when nobody answers."},
+  {"id":"pauline.count.writes.named.1","b":"count.writes.named","t":"I'll put that, car two. ... I'm not reading it out, Kevin."},
+  {"id":"pauline.count.last.true.1","b":"count.last.true","t":"Night night, car two."}
  ]
 }

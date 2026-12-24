@@ -190,6 +190,7 @@ export function tokens(X, who) {
   on('told:tale', S.brenda && (heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || {}).from);
   // the pane went in quietly, and it has got to her as a brick
   on('wronghow', S.brenda && W.how === 'coat' && ((heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || { slots: { how: 'coat' } }).slots || {}).how !== 'coat');
+  if (S.word && S.word.who === who) on('wrong:' + S.word.wrong, S.word.wrong);
   if (S.talk) {
     on('talk:' + S.talk.mode, true);
     on('with:' + S.talk.who, true);

@@ -391,6 +391,16 @@
   {"id":"rita.tail.whyyou.1","b":"tail.whyyou","t":"It's my shop, Mr Nowak."},
   {"id":"rita.tail.dead.1","b":"tail.dead","t":"He never said, Mr Nowak. He wasn't one for saying."},
   {"id":"rita.tail.dead.2","b":"tail.dead","t":"He was my Friday mornings. I couldn't tell you what he did with the rest."},
-  {"id":"rita.tail.bid.1","b":"tail.bid","t":"I generally please myself, Mr Nowak."}
+  {"id":"rita.tail.bid.1","b":"tail.bid","t":"I generally please myself, Mr Nowak."},
+  {"id":"rita.word.window.1","b":"word.window","if":"wrong:when","d":"inside the door with her bag on her arm","t":"They're telling me in my own shop it was the small hours. I sweep up at eleven, Mr Nowak, and I'm told I did it in my sleep.","c":"k:window"},
+  {"id":"rita.word.window.2","b":"word.window","if":"wrong:how how:coat","d":"inside the door with her bag on her arm","t":"It's a brick now. I swept that floor, Mr Nowak. If there'd been a brick I'd have had it on the scales.","c":"k:window"},
+  {"id":"rita.word.window.3","b":"word.window","d":"inside the door with her bag on her arm","t":"I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.","c":"k:window","p":-1},
+  {"id":"rita.word.blow.1","b":"word.blow","d":"inside the door with her bag on her arm","t":"{blowon}, they're saying, on the floor. I've put the bell back on my door. It'll ring for you as well as anybody.","c":"k:blow"},
+  {"id":"rita.word.stands.1","b":"word.stands","t":"Then I'll go on hearing it. I've a stool."},
+  {"id":"rita.word.putright.1","b":"word.putright","t":"Well. That's the first thing anybody's brought me today that was what they said it was.","c":"k:owned"},
+  {"id":"rita.alibi.yes.1","b":"alibi.yes","t":"In bed. It's a good story, is bed, it doesn't cost anything. ... I'll ask at your door, Mr Nowak, and if it's so I'll say so."},
+  {"id":"rita.alibi.no.1","b":"alibi.no","t":"I'd the glass in a bucket by then. You want to find out what time a thing happened, Mr Nowak, before you're asleep for it.","c":"k:window"},
+  {"id":"rita.named.open.1","b":"named.open","if":"k:blame","t":"I'm told it was me. For the insurance. ... I've not got insurance, Mr Nowak. I've got a hammer.","c":"k:blame"},
+  {"id":"rita.matter.watch.1","b":"matter.watch","if":"w:window","d":"inside the door with her bag on her arm","t":"You asked about that watch. So has somebody else since, and he'd clean hands. I've moved it to the back of the window. I've not said why, and I'm not saying who."}
  ]
 }

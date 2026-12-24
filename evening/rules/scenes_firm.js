@@ -1,8 +1,9 @@
 // Mickey's own: Sheila and the count, Ron at the door, Pauline on the radio.
 import { put, say, sayFirst, warm, moment, person, wed, whereIs, atWindow, knowsOf, has, nearby } from './stage.js';
 import { watchGoes, ownsUp, blames, denies, kindTo } from './deeds.js';
+import { alibiHolds } from './scenes_word.js';
 import { endTalk, generic } from './talk.js';
-import { happened, hold, best } from './minds.js';
+import { happened, hold, best, heldBy } from './minds.js';
 import { noteDown, learns, lineOf, strikeOut } from './ledger.js';
 import { flow, owe, counted, sources } from './money.js';
 import { saysWhere } from './hear.js';
@@ -208,15 +209,82 @@ function countAnswer(X, A) {
       noteDown(S, 'day', 'lastline', { line: c.line ? 'last.words' : 'last.blank', fill: { words: c.line } });
       sayFirst(X, who, [c.line ? 'count.line.words' : 'count.line.blank']);
       moment(X, 'the line for Wednesday: ' + (A.id || 'his own words'));
-      return void ends(X);
+      // what he has had put in the book may be his answer to what she has not asked yet
+      if (!holdsDeed(X, who)) return void asksOnce(X);
+      return void (A.act === 'truth' || (A.act === 'deny' && c.line) || A.act === 'blame' ? closes(X, { truth: 'true', deny: 'lie', blame: 'named' }[A.act], A.about) : asksOnce(X));
     }
     if (A.act === 'leave') {
       noteDown(S, 'day', 'lastline', { line: 'last.blank' });
       sayFirst(X, who, ['count.line.blank']);
-      return void ends(X);
+      return void asksOnce(X);
     }
   }
+  if (c.step === 'asks') {
+    if (A.act === 'alibi' && S.things.deed) {
+      const ok = alibiHolds(X, who);
+      denies(X, who);
+      S.did['alibi:' + who] = ok ? 'holds' : 'falls';
+      sayFirst(X, who, [ok ? 'alibi.yes' : 'alibi.no', 'count.asks.lie']);
+      return void closes(X, 'lie', null, ok);
+    }
+    const as = { truth: 'true', excuse: 'true', right: 'true', yes: 'true', deny: 'lie', no: 'lie', nope: 'lie', blame: 'named', blank: 'silence', nothing: 'silence', leave: 'silence', unsure: 'silence' }[A.act];
+    if (as) return void closes(X, as, A.about);
+    // she asks once. Whatever else he says to it is not an answer, and that is written too
+    return void closes(X, 'silence');
+  }
+  if (c.step === 'stops') {
+    const as = { yes: 'yes', promise: 'yes', no: 'no', nope: 'no', later: 'unsure', unsure: 'unsure', leave: 'unsure', nothing: 'unsure' }[A.act];
+    if (as || t_(X).n > c.asked + 1) return void stays(X, as || 'unsure');
+  }
   generic(X, who, A);
+}
+const t_ = (X) => X.S.talk;
+// She holds something of what he did, and he has not told her himself.
+const holdsDeed = (X, who) => heldBy(X.S, who).some((h) => ['window', 'blow', 'wire'].includes(h.kind) && h.how !== 'guess');
+// Once, and plainly. Whoever has a deed of his in her book asks was it him; whoever has not asks is he stopping.
+function asksOnce(X) {
+  const S = X.S, c = S.count, who = c.teller, hers = person(X, who).did;
+  if (S.over) return;
+  c.asked = S.talk ? S.talk.n : 0;
+  if (holdsDeed(X, who)) {
+    if (hers.owned || hers.ownedblow) return void closes(X, 'true', null, true);
+    c.step = 'asks';
+    return void sayFirst(X, who, ['count.asks']);
+  }
+  if (!has(X, who, 'count.stops')) return void ends(X);
+  c.step = 'stops';
+  sayFirst(X, who, ['count.stops']);
+}
+// What she writes, what she does about it, and the last thing she says. It is weighed against what she holds: whether she
+// has his name for it, from somebody or from her own eyes.
+function closes(X, how, of, held) {
+  const S = X.S, c = S.count, who = c.teller, knows = (S.did.signednamed && heldBy(S, who).some((h) => h.kind === 'signed')) || heldBy(S, who).some((h) => ['window', 'owned', 'blow', 'wire'].includes(h.kind) && h.by === 'frank' && !h.shaken && h.how !== 'guess');
+  const as = how === 'true' || how === 'silence' ? how : how + (knows && !held ? '.known' : '.unknown');
+  if (how === 'true') ownsUp(X, who);
+  if (how === 'lie' && !held) denies(X, who);
+  if (how === 'named') blames(X, who, of && of !== who ? of : 'stranger');
+  S.verdict = { how, knows, as };
+  S.did['verdict:' + how] = S.did.verdict = true;
+  noteDown(S, 'day', 'verdict', { line: 'verdict.' + how });
+  moment(X, 'she asked him once: ' + as);
+  sayFirst(X, who, ['count.writes.' + as, 'count.writes.' + how]);
+  // whose name stands on the board, and whether he has the key of the drawer
+  if (how === 'true' && who === 'sheila' && !S.did.rentshort) givesKey(X);
+  c.board = as.endsWith('.known') ? 'left' : null;
+  ends(X, 'count.last.' + as);
+}
+function stays(X, how) {
+  const S = X.S, who = S.count.teller;
+  S.did['stays:' + how] = true;
+  moment(X, 'she asked was he stopping: ' + how);
+  sayFirst(X, who, ['count.stops.' + how]);
+  if (how === 'yes' && who === 'sheila' && !S.did.rentshort) givesKey(X);
+  ends(X, 'count.last.' + how);
+}
+function givesKey(X) {
+  X.S.did.key = true;
+  sayFirst(X, 'sheila', ['count.key']);
+  put(X, { do: 'thing', thing: 'key', is: 'frank' });
 }
 // What goes in the book is what he wants put there, without the telling her to.
 function asWritten(words) {
@@ -245,7 +313,8 @@ function countShuts(X) {
   noteDown(S, 'day', 'lastline', { line: 'last.blank' });
   ends(X);
 }
-export function ends(X) {
+// last: the beat of the very last thing that is said. Nothing comes after it.
+export function ends(X, last) {
   const S = X.S;
   if (!(S.ending || '').startsWith('struck')) {
     // short, and something of his goes in the envelope instead; paid, and his name goes up
@@ -254,8 +323,8 @@ export function ends(X) {
       put(X, { do: 'thing', thing: 'board', is: 'rubbed' });
       noteDown(S, 'day', 'cost', { line: 'rent.cost' });
       S.did.lostcar = true;
-    } else if (S.did.rentpaid) put(X, { do: 'thing', thing: 'board', is: 'named' });
-    sayFirst(X, S.count.teller, ['count.bye']);
+    } else if (S.did.rentpaid) put(X, { do: 'thing', thing: 'board', is: S.count.board || 'named' });
+    sayFirst(X, S.count.teller, (last ? [last] : []).concat('count.bye'));
   }
   S.over = true;
   endTalk(X);
